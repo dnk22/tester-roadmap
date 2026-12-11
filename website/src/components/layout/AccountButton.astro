@@ -120,15 +120,22 @@ import UiText from "../ui/UiText.astro";
       logoutError = null;
       render();
       const result = await auth.signOut();
-      if (result.ok && auth.store.getState().status === "guest") {
+      const localSessionEnded = auth.store.getState().status === "guest";
+      if (result.ok && localSessionEnded) {
         location.assign("/");
         return;
       }
       busy = false;
-      logoutError = result.ok ? "authFailed" : result.reason;
+      // The SDK can confirm local logout before its server revocation request fails.
+      logoutError = localSessionEnded
+        ? "authLocalLogoutUnconfirmed"
+        : result.ok
+          ? "authFailed"
+          : result.reason;
       if (panel.matches(":popover-open")) panel.hidePopover();
-      trigger.focus();
       render();
+      if (localSessionEnded) guest.querySelector("a")?.focus();
+      else trigger.focus();
     });
     retry.addEventListener("click", async () => {
       retry.disabled = true;

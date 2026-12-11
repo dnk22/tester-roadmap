@@ -192,6 +192,10 @@ export const messages = {
   ],
   accountMenu: ["Tài khoản", "Account"],
   logout: ["Đăng xuất", "Sign out"],
+  authLocalLogoutUnconfirmed: [
+    "Đã đăng xuất trên trình duyệt này, nhưng chưa xác nhận thu hồi phiên trên máy chủ.",
+    "You are signed out in this browser, but server revocation could not be confirmed.",
+  ],
   retrySession: ["Kiểm tra lại phiên đăng nhập", "Retry session check"],
   accountProgressUnavailable: [
     "Tiến độ tài khoản chưa được lưu. Tiến độ khách sẽ hiện lại sau khi bạn đăng xuất.",

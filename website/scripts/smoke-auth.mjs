@@ -44,6 +44,8 @@ try {
   const requests = [];
   const users = new Map();
   const blocked = [];
+  let omitSignupSession = false;
+  let failSignOut = false;
   await context.route("**/*", async (route) => {
     const request = route.request();
     const url = new URL(request.url());
@@ -95,6 +97,7 @@ try {
           app_metadata: {},
           created_at: new Date().toISOString(),
         };
+        if (omitSignupSession) return respond(200, { user });
         users.set(user.email, user);
         return respond(200, fixtureSession(user));
       }
@@ -108,6 +111,7 @@ try {
       }
       case "/auth/v1/logout":
         assert.equal(url.searchParams.get("scope"), "local");
+        if (failSignOut) return fail(422, "fixture_logout_failure");
         return route.fulfill({ status: 204, headers });
       default:
         throw new Error(`Unexpected fixture endpoint: ${url.pathname}`);
@@ -140,8 +144,14 @@ try {
   }
   async function signOut() {
     await openAccount(page);
-    await page.getByRole("button", { name: "Đăng xuất" }).click();
-    await page.waitForURL(origin + "/");
+    await Promise.all([
+      page.waitForEvent("framenavigated", {
+        predicate: (frame) => frame === page.mainFrame(),
+      }),
+      page.getByRole("button", { name: "Đăng xuất" }).click(),
+    ]);
+    assert.equal(page.url(), origin + "/");
+    await page.getByRole("link", { name: "Đăng nhập" }).waitFor();
   }
   await go(page, "/learn/demo/");
   await page.getByRole("button", { name: "Đánh dấu đã học Demo" }).click();
@@ -160,6 +170,16 @@ try {
   await page.getByRole("button", { name: "Hiện mật khẩu" }).first().click();
   assert.equal(await passwordField.getAttribute("type"), "text");
   await page.getByRole("button", { name: "Ẩn mật khẩu" }).first().click();
+  if (mock) {
+    omitSignupSession = true;
+    await register("TesterLab Example A", emailA);
+    await page
+      .getByRole("status")
+      .filter({ hasText: /Chưa nhận được phiên đăng nhập/u })
+      .waitFor();
+    assert.equal(new URL(page.url()).pathname, "/register/");
+    omitSignupSession = false;
+  }
   await register("TesterLab Example A", emailA);
   await page.waitForURL(origin + "/practice/demo/");
   await other
@@ -185,8 +205,20 @@ try {
   );
   assert.equal(await rawGuest(), originalGuest);
 
+  if (mock) {
+    // Expire only the SDK's disposable fixture to exercise its refresh path.
+    await page.evaluate(() => {
+      const key = "sb-testerlabtesting-auth-token";
+      const current = JSON.parse(localStorage.getItem(key));
+      current.expires_at = 1;
+      localStorage.setItem(key, JSON.stringify(current));
+    });
+  }
   await page.reload();
   const trigger = page.getByRole("button", { name: "Tài khoản" });
+  await trigger.waitFor();
+  if (mock)
+    assert.ok(requests.some((url) => url.includes("grant_type=refresh_token")));
   await trigger.focus();
   await page.keyboard.press("ArrowDown");
   await page.locator("#site-account:popover-open").waitFor();
@@ -208,6 +240,20 @@ try {
   );
   await go(page, "/login/");
   await page.waitForURL(origin + "/");
+  if (mock) {
+    failSignOut = true;
+    await openAccount(page);
+    await page.getByRole("button", { name: "Đăng xuất" }).click();
+    await page
+      .getByRole("status")
+      .filter({ hasText: /chưa xác nhận thu hồi phiên/u })
+      .waitFor();
+    await page.getByRole("link", { name: "Đăng nhập" }).waitFor();
+    failSignOut = false;
+    await go(page, "/login/");
+    await signIn(emailA, password);
+    await page.waitForURL(origin + "/");
+  }
   await signOut();
   await other.getByText(/Hoạt động Demo:/u).waitFor();
   assert.equal(await rawGuest(), originalGuest);
@@ -240,10 +286,14 @@ try {
   await signOut();
   await page.reload();
   await page.getByRole("link", { name: "Đăng nhập" }).waitFor();
+  if (mock)
+    console.log(
+      "Mocked network verified SDK refresh, missing signup session and sign-out failure.",
+    );
   assert.equal(await rawGuest(), originalGuest);
   assert.equal(
     requests.filter((url) => url.startsWith("/auth/v1/signup")).length,
-    3,
+    mock ? 4 : 3,
   );
   assert.deepEqual(blocked, []);
   assert.deepEqual(errors, []);
