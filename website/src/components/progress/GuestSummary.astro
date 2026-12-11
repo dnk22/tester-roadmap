@@ -1,4 +1,7 @@
 ---
+import ProgressBar from "../ui/ProgressBar.astro";
+import Button from "../ui/Button.astro";
+import UiText from "../ui/UiText.astro";
 import { ChartNoAxesCombined } from "@lucide/astro";
 import type { ProgressCatalog } from "../../utils/progressCatalog.ts";
 
@@ -7,9 +10,9 @@ const { catalog, detailed = false } = Astro.props as {
   detailed?: boolean;
 };
 const metrics = [
-  { key: "lessons", label: "Bài học đã hoàn thành" },
-  { key: "questions", label: "Câu hỏi đã trả lời" },
-  { key: "practices", label: "Bài thực hành hoàn thành" },
+  { key: "lessons", label: "Bài học đã hoàn thành", message: "metricLessons" },
+  { key: "questions", label: "Câu hỏi đã trả lời", message: "metricQuestions" },
+  { key: "practices", label: "Bài thực hành hoàn thành", message: "metricPractices" },
 ] as const;
 ---
 
@@ -19,59 +22,61 @@ const metrics = [
   data-catalog={JSON.stringify(catalog)}
 >
   <h2>
-    <ChartNoAxesCombined size={19} aria-hidden="true" /> Tiến độ của bạn
+    <ChartNoAxesCombined size={19} aria-hidden="true" /> <UiText k="yourProgress" />
   </h2>
-  <p data-storage-status>Tiến độ được lưu trên trình duyệt này.</p>
-  {metrics.map(({ key, label }) => (
+  <p data-storage-status><UiText k="storage" /></p>
+  {metrics.map(({ key, label, message }) => (
     <div class="metric">
       <div class="metric-label">
-        <span>{label}</span>
+        <UiText k={message} />
         <strong data-metric={key}>
           0/{catalog[key].filter((item) => !item.demo).length}
         </strong>
       </div>
-      <progress
+      <ProgressBar
         data-meter={key}
-        aria-label={label}
+        label={label} data-ui-aria={message}
         max={Math.max(1, catalog[key].filter((item) => !item.demo).length)}
         value="0"
-      ></progress>
+       />
     </div>
   ))}
   {detailed ? (
     <>
-      <h3>Tiến độ theo cấp độ</h3>
+      <h3><UiText k="levelProgress" /></h3>
       {catalog.levels.map((level) => (
         <div class="metric">
           <div class="metric-label">
             <span>{level.title}</span>
             <strong data-level-count={level.id}>—</strong>
           </div>
-          <progress
+          <ProgressBar
             data-level-meter={level.id}
-            aria-label={level.title}
+            label={level.title}
             value="0"
             max="1"
-          ></progress>
+           />
         </div>
       ))}
-      <h3>Hoạt động gần đây</h3>
-      <p data-empty-history>Chưa có hoạt động được lưu.</p>
+      <h3><UiText k="recentActivity" /></h3>
+      <p data-empty-history><UiText k="emptyHistory" /></p>
       <ul class="history" data-history></ul>
       <p class="demo-count" data-demo-count></p>
     </>
   ) : (
-    <a class="tl-button" href="/progress/">
-      Xem tiến độ
-    </a>
+    <Button href="/progress/">
+      <UiText k="viewProgress" />
+    </Button>
   )}
   <div class="sync-note">
-    <p>Tạo tài khoản để đồng bộ tiến độ khi tính năng tài khoản được mở.</p>
-    <a href="/register/">Tạo tài khoản</a>
+    <p><UiText k="syncNote" /></p>
+    <a href="/register/"><UiText k="createAccount" /></a>
   </div>
 </section>
 
 <script>
+  import { translate } from "../../i18n/client.ts";
+  import { LOCALE_CHANGED } from "../../i18n/locales.ts";
   import {
     GUEST_CHANGED,
     GUEST_KEY,
@@ -90,8 +95,8 @@ const metrics = [
       const summary = summarizeGuest(events);
       const status = root.querySelector("[data-storage-status]");
       if (status && !available)
-        status.textContent =
-          "Không thể đọc dữ liệu đã lưu. Dữ liệu sẽ không bị ghi đè.";
+        status.textContent = translate("storageUnavailable");
+      else if (status) status.textContent = translate("storage");
       for (const key of ["lessons", "questions", "practices"] as const) {
         const official = catalog[key].filter((item) => !item.demo);
         const count = official.filter((item) =>
@@ -126,7 +131,7 @@ const metrics = [
         if (label)
           label.textContent = items.length
             ? `${completed}/${items.length}`
-            : "Chưa xuất bản";
+            : translate("notPublished");
         if (meter) {
           meter.max = Math.max(1, items.length);
           meter.value = completed;
@@ -135,11 +140,11 @@ const metrics = [
       const history = root.querySelector("[data-history]");
       const empty = root.querySelector<HTMLElement>("[data-empty-history]");
       const labels = {
-        "lesson-opened": "Đã mở bài học",
-        "lesson-completed": "Đã học xong",
-        "question-answered": "Đã trả lời",
-        "practice-executed": "Đã chạy mô phỏng",
-        "practice-completed": "Đã đánh dấu hoàn thành",
+        "lesson-opened": translate("lessonOpened"),
+        "lesson-completed": translate("done"),
+        "question-answered": translate("answered"),
+        "practice-executed": translate("executed"),
+        "practice-completed": translate("practiceDone"),
       };
       if (history) {
         history.replaceChildren();
@@ -169,6 +174,7 @@ const metrics = [
     }
     render();
     window.addEventListener(GUEST_CHANGED, render);
+    window.addEventListener(LOCALE_CHANGED, render);
     window.addEventListener("storage", (event) => {
       if (event.key === GUEST_KEY || event.key === null) render();
     });
@@ -210,27 +216,6 @@ const metrics = [
   .metric-label strong {
     font-variant-numeric: tabular-nums;
     color: var(--tl-text);
-  }
-  progress {
-    appearance: none;
-    width: 100%;
-    height: 5px;
-    border: 0;
-    border-radius: 6px;
-    background: var(--tl-border);
-    overflow: hidden;
-  }
-  progress::-webkit-progress-bar {
-    background: var(--tl-border);
-    border-radius: 6px;
-  }
-  progress::-webkit-progress-value {
-    background: var(--tl-accent);
-    border-radius: 6px;
-  }
-  progress::-moz-progress-bar {
-    background: var(--tl-accent);
-    border-radius: 6px;
   }
   .sync-note {
     border-top: 1px solid var(--tl-border);

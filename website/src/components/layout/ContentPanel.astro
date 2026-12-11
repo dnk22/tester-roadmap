@@ -1,4 +1,5 @@
 ---
+import UiText from "../ui/UiText.astro";
 import TableOfContents from "@astrojs/starlight/components/TableOfContents.astro";
 import RelatedSections from "../common/RelatedSections.astro";
 import { getRelatedLinks, getSection } from "../../config/navigation.ts";
@@ -9,6 +10,7 @@ const content = Astro.locals.testerContent;
 const practice = content?.practice.find(({ href }) => href === path);
 const review = content?.review.find(({ href }) => href === path);
 const toc = Astro.locals.starlightRoute.toc;
+const titleKey = practice ? "instructions" : review ? "session" : "toc";
 const title = practice
   ? "Hướng dẫn"
   : review
@@ -19,20 +21,20 @@ const title = practice
 ---
 
 {title && (
-  <aside class="content-context" aria-label={title}>
+  <aside class="content-context" aria-label={title} data-ui-aria={titleKey}>
     <details id="content-panel" open>
-      <summary>{title}</summary>
+      <summary><UiText k={titleKey} /></summary>
       <div class="context-body">
         {practice && content ? (
           <>
-            <h2>{title}</h2>
+            <h2><UiText k={titleKey} /></h2>
             <dl>
-              <dt>Yêu cầu</dt>
+              <dt><UiText k="requirement" /></dt>
               <dd>{practice.data.requirement}</dd>
-              <dt>Nhiệm vụ</dt>
+              <dt><UiText k="task" /></dt>
               <dd>{practice.data.task}</dd>
             </dl>
-            <p>Chỉ xử lý cục bộ, không gửi dữ liệu qua mạng.</p>
+            <p><UiText k="localOnly" /></p>
             <RelatedSections
               current="practice"
               links={getRelatedLinks(
@@ -44,15 +46,13 @@ const title = practice
           </>
         ) : review ? (
           <>
-            <h2>{title}</h2>
+            <h2><UiText k={titleKey} /></h2>
             <dl>
-              <dt>Số câu hỏi</dt>
+              <dt><UiText k="questionTotal" /></dt>
               <dd>{review.data.questions.length}</dd>
             </dl>
             <p>
-              {review.data.status === "demo"
-                ? "Phiên thử nghiệm · Demo"
-                : "Câu hỏi tự kiểm tra"}
+              <UiText k={review.data.status === "demo" ? "demoSession" : "selfCheck"} />
             </p>
           </>
         ) : (

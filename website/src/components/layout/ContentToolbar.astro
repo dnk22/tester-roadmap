@@ -1,4 +1,5 @@
 ---
+import UiText from "../ui/UiText.astro";
 import { PanelLeft, PanelRight } from "@lucide/astro";
 import { getSection, getSectionItems } from "../../config/navigation.ts";
 import type { Section } from "../../config/navigation.ts";
@@ -23,20 +24,20 @@ const isIndex = getSection(path)?.href === path;
     type="button"
     class="shell-icon left-toggle"
     data-toggle-left
-    aria-label="Menu khu vực"
+    aria-label="Menu khu vực" data-ui-aria="sectionMenu"
     aria-controls="starlight__sidebar"
     aria-expanded="true"
   >
     <PanelLeft size={18} aria-hidden="true" />
   </button>
-  <nav aria-label="Đường dẫn">
-    <a href="/">Trang chủ</a>
+  <nav aria-label="Đường dẫn" data-ui-aria="breadcrumb">
+    <a href="/"><UiText k="home" /></a>
     <span aria-hidden="true">/</span>
     {isIndex ? (
-      <span aria-current="page">{section.label}</span>
+      <span aria-current="page"><UiText k={section.id} /></span>
     ) : (
       <>
-        <a href={section.href}>{section.label}</a>
+        <a href={section.href}><UiText k={section.id} /></a>
         {overview && overview !== path && phase && (
           <>
             <span aria-hidden="true">/</span>
@@ -56,7 +57,7 @@ const isIndex = getSection(path)?.href === path;
     type="button"
     class="shell-icon right-toggle"
     data-toggle-right
-    aria-label="Bảng thông tin"
+    aria-label="Bảng thông tin" data-ui-aria="infoPanel"
     aria-controls="content-panel"
     aria-expanded="true"
     hidden

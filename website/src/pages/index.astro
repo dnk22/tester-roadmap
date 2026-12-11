@@ -1,4 +1,7 @@
 ---
+import Button from "../components/ui/Button.astro";
+import UiText from "../components/ui/UiText.astro";
+import ProgressBar from "../components/ui/ProgressBar.astro";
 import { ArrowRight, FlaskConical, ClipboardList, Map } from "@lucide/astro";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import TechnicalIllustration from "../components/dashboard/TechnicalIllustration.astro";
@@ -41,25 +44,19 @@ const questionPhases = content.phases
       <div class="hero-intro">
         <div>
           <span class="tl-eyebrow">Hands-on Manual Testing</span>
-          <h1 id="_top">
-            Học kiểm thử phần mềm
-            <br /> bằng thực hành.
-          </h1>
+          <h1 id="_top"><UiText k="heroTitle" /></h1>
           <p class="tl-muted">
-            {content.levels.length} cấp độ · {content.phases.length} phase. Tự
-            học kiến thức, ôn tập và thử nghiệm trong môi trường kiểm thử tương
-            tác.
+            {content.levels.length} <UiText k="levels" /> · {content.phases.length} phase. <UiText k="heroDescription" />
           </p>
           <div class="tl-actions">
-            <a class="tl-button" href="/getting-started/">
-              Bắt đầu học <ArrowRight size={16} aria-hidden="true" />
-            </a>
-            <a class="tl-button secondary" href="/roadmap/">
-              Xem lộ trình
-            </a>
-            <a class="tl-button secondary" href="/practice/">
-              Luyện tập
-            </a>
+            <Button href="/getting-started/">
+              <UiText k="start" /> <ArrowRight size={16} aria-hidden="true" />
+            </Button>
+            <Button variant="secondary" href="/roadmap/"><UiText k="roadmap" /></Button>
+            <Button variant="secondary" href="/practice/">
+              <UiText k="practice" />
+            </Button>
+            <Button variant="secondary" href="/review/"><UiText k="review" /></Button>
           </div>
         </div>
         <TechnicalIllustration />
@@ -67,32 +64,27 @@ const questionPhases = content.phases
       <div class="resume-card">
         <div>
           <span class="tl-eyebrow" data-resume-label>
-            {first ? "Bắt đầu tại đây" : "Khám phá bản thử nghiệm"}
+            <UiText k={first ? "startHere" : "exploreDemo"} />
           </span>
           <h2 data-resume-title>
             {first?.title ?? demo?.title ?? "Bắt đầu với lộ trình"}
           </h2>
           <p class="tl-muted" data-resume-description>
-            {first
-              ? "Học theo lộ trình TesterLab."
-              : "Chưa có bài học chính thức. Demo giúp bạn trải nghiệm giao diện."}
+            <UiText k={first ? "followRoadmap" : "noLessons"} />
           </p>
           <div class="resume-progress" data-resume-progress hidden={!first}>
-            <progress aria-label="Tiến độ phase" value="0" max="1"></progress>
+            <ProgressBar label="Tiến độ phase" data-ui-aria="phaseProgress" />
             <span data-resume-count></span>
           </div>
           <div class="tl-actions">
-            <a
-              class="tl-button"
+            <Button
               data-resume-link
               href={first?.href ?? demo?.href ?? "/learn/"}
             >
-              {first ? "Mở bài học" : demo ? "Mở Demo" : "Khám phá học tập"}{" "}
+              <UiText k={first ? "openLesson" : demo ? "openDemo" : "exploreLearn"} />{" "}
               <ArrowRight size={16} aria-hidden="true" />
-            </a>
-            <a class="tl-button secondary" href="/learn/">
-              Nội dung
-            </a>
+            </Button>
+            <Button variant="secondary" href="/learn/"><UiText k="outline" /></Button>
           </div>
         </div>
         <TechnicalIllustration variant="test" />
@@ -107,41 +99,31 @@ const questionPhases = content.phases
           </span>
           <div>
             <h2>Playground</h2>
-            <p class="tl-muted">
-              Thực hành kiểm thử chức năng, quan sát kết quả và đối chiếu yêu
-              cầu.
-            </p>
+            <p class="tl-muted"><UiText k="playgroundDesc" /></p>
           </div>
         </div>
-        <a class="tl-button secondary" href="/practice/">
-          Mở bài luyện tập
-        </a>
+        <Button variant="secondary" href="/practice/"><UiText k="openPractice" /></Button>
       </section>
       <section class="tl-card questions-card">
         <h2>
-          <ClipboardList size={18} aria-hidden="true" /> Ôn tập kiến thức
+          <ClipboardList size={18} aria-hidden="true" /> <UiText k="reviewTitle" />
         </h2>
         <p class="question-count">
-          <strong>{questionCount}</strong> câu hỏi chính thức
+          <strong>{questionCount}</strong> <UiText k="officialQuestions" />
         </p>
         {questionPhases.length ? (
           <ul>
             {questionPhases.map((phase) => (
               <li>
                 <span>{phase.title}</span>
-                <span>{phase.count} câu</span>
+                <span>{phase.count} <UiText k="questionsUnit" /></span>
               </li>
             ))}
           </ul>
         ) : (
-          <p class="tl-muted">
-            Ngân hàng câu hỏi đang được chuẩn bị. Bạn có thể thử các câu hỏi
-            Demo.
-          </p>
+          <p class="tl-muted"><UiText k="bankEmpty" /></p>
         )}
-        <a class="tl-button secondary" href="/review/">
-          Khám phá câu hỏi
-        </a>
+        <Button variant="secondary" href="/review/"><UiText k="exploreQuestions" /></Button>
       </section>
     </aside>
     <div class="phase-region">
@@ -152,7 +134,7 @@ const questionPhases = content.phases
         <h2>
           <Map size={18} aria-hidden="true" /> Learning Roadmap
         </h2>
-        <a href="/roadmap/">Xem đầy đủ →</a>
+        <a href="/roadmap/"><UiText k="viewAll" /> →</a>
       </div>
       <div class="roadmap-levels">
         {content.levels.map((level) => (
@@ -167,11 +149,14 @@ const questionPhases = content.phases
 </StarlightPage>
 
 <script>
+  import { translate } from "../i18n/client.ts";
+  import { LOCALE_CHANGED } from "../i18n/locales.ts";
   import { readGuest, summarizeGuest } from "../utils/guestProgress.ts";
   import type { ProgressCatalog } from "../utils/progressCatalog.ts";
 
   const dashboard = document.querySelector<HTMLElement>("[data-dashboard]");
-  if (dashboard) {
+  function renderDashboard() {
+    if (!dashboard) return;
     const catalog = JSON.parse(
       dashboard.dataset.catalog ?? "{}",
     ) as ProgressCatalog;
@@ -188,20 +173,20 @@ const questionPhases = content.phases
       if (title) title.textContent = lesson.title;
       if (label)
         label.textContent = lesson.demo
-          ? "Tiếp tục Demo"
+          ? translate("continueDemo")
           : summary.lastLesson
-            ? "Tiếp tục học"
-            : "Bắt đầu tại đây";
+            ? translate("continueLearn")
+            : translate("startHere");
       if (description)
         description.textContent = lesson.demo
-          ? "Bản thử nghiệm, không tính vào tiến độ chính thức."
+          ? translate("demoExcluded")
           : (catalog.phases.find((phase) => phase.id === lesson.phaseId)
               ?.title ?? "");
       if (link) {
         link.href = lesson.href;
         link.textContent = summary.lastLesson
-          ? "Tiếp tục học →"
-          : "Mở bài học →";
+          ? translate("continueLearn") + " →"
+          : translate("openLesson") + " →";
       }
       const cards = [
         ...dashboard.querySelectorAll<HTMLElement>("[data-current-phase]"),
@@ -228,18 +213,20 @@ const questionPhases = content.phases
           meter.value = completed;
         }
         if (count)
-          count.textContent = `${completed}/${items.length} bài học hoàn thành`;
+          count.textContent = `${completed}/${items.length} ${translate("completedLessons")}`;
       }
     }
     for (const state of dashboard.querySelectorAll<HTMLElement>(
       "[data-lesson-state]",
     )) {
       if (summary.lessons.has(state.dataset.lessonState ?? "")) {
-        state.textContent = "Đã học xong";
+        state.textContent = translate("done");
         state.dataset.completed = "true";
       }
     }
   }
+  renderDashboard();
+  window.addEventListener(LOCALE_CHANGED, renderDashboard);
 </script>
 
 <style>
@@ -284,7 +271,7 @@ const questionPhases = content.phases
     gap: 20px;
   }
   .hero h1 {
-    font-size: clamp(26px, 3vw, 43px);
+    font-size: clamp(25px, 2.8vw, 38px);
     line-height: 1.25;
     letter-spacing: -0.045em;
     margin-block: 8px 12px;

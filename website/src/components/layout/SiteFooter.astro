@@ -1,4 +1,5 @@
 ---
+import UiText from "../ui/UiText.astro";
 import { ArrowLeft, ArrowRight } from "@lucide/astro";
 import LessonCompletion from "../progress/LessonCompletion.astro";
 import ContentList from "../common/ContentList.astro";
@@ -23,7 +24,7 @@ const lessons =
 
 {lessons.length > 0 && (
   <section aria-labelledby="phase-lessons">
-    <h2 id="phase-lessons">Bài học trong phase</h2>
+    <h2 id="phase-lessons"><UiText k="phaseLessons" /></h2>
     <p>{lessons.length} bài học đã xuất bản.</p>
     <ContentList items={lessons.map(({ href, data }) => ({ ...data, href }))} />
   </section>
@@ -52,8 +53,8 @@ const lessons =
 )}
 {path === "/" && (
   <footer class="site-footer">
-    <span>TesterLab · Tự học Manual Testing</span>
-    <a href="https://github.com/dnk22/tester-roadmap">Mã nguồn trên GitHub</a>
+    <span><UiText k="footer" /></span>
+    <a href="https://github.com/dnk22/tester-roadmap"><UiText k="github" /></a>
   </footer>
 )}
 

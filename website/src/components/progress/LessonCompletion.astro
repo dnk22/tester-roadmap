@@ -1,15 +1,18 @@
 ---
+import Button from "../ui/Button.astro";
+import UiText from "../ui/UiText.astro";
 const { lessonId, demo } = Astro.props as { lessonId: string; demo: boolean };
 ---
 
 <div class="lesson-completion" data-lesson-completion={lessonId}>
-  <button class="tl-button" type="button" data-complete disabled>
-    {demo ? "Đánh dấu đã học Demo" : "Đánh dấu đã học xong"}
-  </button>
+  <Button type="button" data-complete disabled>
+    <UiText k={demo ? "markDemo" : "markLesson"} />
+  </Button>
   <span role="status" data-completion-status></span>
 </div>
 
 <script>
+  import { translate } from "../../i18n/client.ts";
   import {
     readGuest,
     recordGuest,
@@ -29,15 +32,15 @@ const { lessonId, demo } = Astro.props as { lessonId: string; demo: boolean };
         readGuest().data?.events ?? [],
       ).lessons.has(id);
       button.disabled = completed;
-      status.textContent = completed ? "Đã lưu tiến độ trên trình duyệt." : "";
+      status.textContent = completed ? translate("saved") : "";
     };
     update();
-    if (!opened) status.textContent = "Không thể lưu trên trình duyệt này.";
+    if (!opened) status.textContent = translate("storageFail");
     button.addEventListener("click", () => {
       if (recordGuest({ kind: "lesson-completed", id })) update();
       else
         status.textContent =
-          "Không thể lưu tiến độ. Hãy kiểm tra bộ nhớ trình duyệt.";
+          translate("saveFail");
     });
   }
 </script>

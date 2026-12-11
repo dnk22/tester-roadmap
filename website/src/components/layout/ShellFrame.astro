@@ -1,4 +1,5 @@
 ---
+import UiText from "../ui/UiText.astro";
 import { X } from "@lucide/astro";
 import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
 import { getSection } from "../../config/navigation.ts";
@@ -8,13 +9,14 @@ import SectionLinks from "./SectionLinks.astro";
 const { hasSidebar } = Astro.locals.starlightRoute;
 const section = getSection(Astro.url.pathname);
 const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
+const home = Astro.url.pathname === "/";
 ---
 
 <div class="tester-shell" data-shell data-section={section?.id}>
   <header class="shell-header">
     <slot name="header" />
   </header>
-  {!bare && (
+  {!bare && !home && (
     <noscript>
       <div class="no-js-nav">
         <SectionLinks />
@@ -27,7 +29,7 @@ const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
         <nav
           id="starlight__sidebar"
           class="tester-tree"
-          aria-label="Điều hướng khu vực"
+          aria-label="Điều hướng khu vực" data-ui-aria="areaNav"
         >
           <slot name="sidebar" />
         </nav>
@@ -35,18 +37,19 @@ const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
     )}
     <div class="shell-body">
       {section && <ContentToolbar section={section} />}
+      {(section || Astro.url.pathname === "/getting-started/") && <p data-locale-fallback hidden lang="en">Learning content and questions are currently available in Vietnamese.</p>}
       <slot />
     </div>
   </div>
-  {!bare && (
+  {!bare && !home && (
     <dialog id="site-menu" aria-labelledby="site-menu-label">
       <div class="drawer-title">
-        <strong id="site-menu-label">Điều hướng TesterLab</strong>
+        <strong id="site-menu-label"><UiText k="drawerTitle" /></strong>
         <form method="dialog">
           <button
             type="submit"
             class="shell-icon"
-            aria-label="Đóng menu"
+            aria-label="Đóng menu" data-ui-aria="closeMenu"
             autofocus
           >
             <X size={22} aria-hidden="true" />
@@ -56,7 +59,7 @@ const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
       <SectionLinks />
       <div data-drawer-tree></div>
       <div class="drawer-footer">
-        <a href="/login/">Đăng nhập</a>
+        <a href="/login/"><UiText k="login" /></a>
         <SocialIcons />
       </div>
     </dialog>
@@ -65,7 +68,9 @@ const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
 
 <script>
   import { initializeShell } from "../../utils/shellClient.ts";
+  import { initializeLocale } from "../../i18n/client.ts";
   initializeShell();
+  initializeLocale();
 </script>
 
 <style>

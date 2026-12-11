@@ -1,4 +1,7 @@
 ---
+import Button from "../ui/Button.astro";
+import UiText from "../ui/UiText.astro";
+import Badge from "../ui/Badge.astro";
 import { ArrowRight, BookOpen } from "@lucide/astro";
 import type { SiteContent } from "../../utils/siteContent.ts";
 import TechnicalIllustration from "./TechnicalIllustration.astro";
@@ -28,12 +31,12 @@ const demos = content.learn.filter(({ data }) => data.status === "demo");
         </span>
         <h2>{phase.title}</h2>
       </div>
-      <a
-        class="tl-button secondary"
+      <Button
+        variant="secondary"
         href={content.phasePages.learn[phase.id] ?? `/learn/#${phase.id}`}
       >
-        Xem phase <ArrowRight size={15} aria-hidden="true" />
-      </a>
+        <UiText k="viewPhase" /> <ArrowRight size={15} aria-hidden="true" />
+      </Button>
     </div>
     {published.some(({ data }) => data.phaseId === phase.id) ? (
       <div class="lesson-grid">
@@ -43,25 +46,22 @@ const demos = content.learn.filter(({ data }) => data.status === "demo");
             <a class="lesson-tile" href={href}>
               <TechnicalIllustration variant="flow" />
               <strong>{data.title}</strong>
-              <span data-lesson-state={data.lessonId}>Chưa hoàn thành</span>
+              <span data-lesson-state={data.lessonId}><UiText k="notDone" /></span>
             </a>
           ))}
       </div>
     ) : (
-      <p class="tl-muted">
-        Nội dung chính thức đang được chuẩn bị. Khám phá lộ trình hoặc trải
-        nghiệm các bài Demo bên dưới.
-      </p>
+      <p class="tl-muted"><UiText k="phaseEmpty" /></p>
     )}
     {!available.length && demos.length > 0 && (
       <div class="lesson-grid">
         {demos.map(({ data, href }) => (
           <a class="lesson-tile" href={href}>
             <TechnicalIllustration variant="api" />
-            <span class="tl-eyebrow">Demo kỹ thuật</span>
+            <Badge tone="accent"><UiText k="techDemo" /></Badge>
             <strong>{data.title}</strong>
             <span data-lesson-state={data.lessonId}>
-              <BookOpen size={14} aria-hidden="true" /> Xem Demo
+              <BookOpen size={14} aria-hidden="true" /> <UiText k="viewDemo" />
             </span>
           </a>
         ))}
