@@ -1,11 +1,15 @@
 import { useLocale } from "../../i18n/useLocale.ts";
 import { t } from "../../i18n/messages.ts";
 import { useId, useState, type SubmitEvent } from "react";
-import { recordGuest } from "../../utils/guestProgress.ts";
+import {
+  useProgressMode,
+  recordLearningActivity,
+} from "../../features/auth/authProgress.ts";
 import type { Question } from "../../utils/contentSchemas.ts";
 
 export default function DemoQuestion({ question }: { question: Question }) {
   const locale = useLocale();
+  const progressMode = useProgressMode();
   const fieldName = useId();
   const [selected, setSelected] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -17,12 +21,12 @@ export default function DemoQuestion({ question }: { question: Question }) {
     if (selected && !submitted) {
       setSubmitted(true);
       setStorageError(
-        !recordGuest({
+        recordLearningActivity({
           kind: "question-answered",
           id: question.id,
           answerIds: [selected],
           correct,
-        }),
+        }) === "storage-error",
       );
     }
   }
@@ -67,7 +71,18 @@ export default function DemoQuestion({ question }: { question: Question }) {
           ? `${correct ? t("correct", locale) : t("incorrect", locale)} ${question.explanation}`
           : ""}
       </p>
-      {storageError && <p role="status">{t("historyFail", locale)}</p>}
+      {progressMode !== "guest" ? (
+        <p role="status">
+          {t(
+            progressMode === "account"
+              ? "accountProgressUnavailable"
+              : "progressSessionUnknown",
+            locale,
+          )}
+        </p>
+      ) : (
+        storageError && <p role="status">{t("historyFail", locale)}</p>
+      )}
     </form>
   );
 }

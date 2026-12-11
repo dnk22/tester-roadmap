@@ -70,7 +70,7 @@ const questionPhases = content.phases
         <TechnicalIllustration />
       </div>
       <div class="resume-card">
-        <div>
+        <div data-resume-guest>
           <span class="tl-eyebrow" data-resume-label>
             <UiText k={first ? "startHere" : "exploreDemo"} />
           </span>
@@ -98,6 +98,12 @@ const questionPhases = content.phases
               <UiText k="outline" />
             </Button>
           </div>
+        </div>
+        <div data-resume-account hidden>
+          <p class="tl-muted" data-resume-notice></p>
+          <Button variant="secondary" href="/learn/">
+            <UiText k="continueStudy" />
+          </Button>
         </div>
         <TechnicalIllustration variant="test" />
       </div>
@@ -174,6 +180,8 @@ const questionPhases = content.phases
 </StarlightPage>
 
 <script>
+  import { auth } from "../features/auth/authRuntime.ts";
+  import { progressMode } from "../features/auth/authProgress.ts";
   import { translate } from "../i18n/client.ts";
   import { LOCALE_CHANGED } from "../i18n/locales.ts";
   import { readGuest, summarizeGuest } from "../utils/guestProgress.ts";
@@ -185,10 +193,29 @@ const questionPhases = content.phases
     const catalog = JSON.parse(
       dashboard.dataset.catalog ?? "{}",
     ) as ProgressCatalog;
-    const summary = summarizeGuest(readGuest().data?.events ?? []);
+    const mode = progressMode(auth.store.getState());
+    const guestResume = dashboard.querySelector<HTMLElement>(
+      "[data-resume-guest]",
+    );
+    const accountResume = dashboard.querySelector<HTMLElement>(
+      "[data-resume-account]",
+    );
+    const notice = dashboard.querySelector("[data-resume-notice]");
+    if (guestResume) guestResume.hidden = mode !== "guest";
+    if (accountResume) accountResume.hidden = mode === "guest";
+    if (notice)
+      notice.textContent = translate(
+        mode === "account"
+          ? "accountProgressUnavailable"
+          : "progressSessionUnknown",
+      );
+    const summary = summarizeGuest(
+      mode === "guest" ? (readGuest().data?.events ?? []) : [],
+    );
     const lesson =
       catalog.lessons.find((item) => item.id === summary.lastLesson) ??
-      catalog.lessons.find((item) => !item.demo);
+      catalog.lessons.find((item) => !item.demo) ??
+      catalog.lessons.find((item) => item.demo);
     if (lesson) {
       const title = dashboard.querySelector("[data-resume-title]");
       const label = dashboard.querySelector("[data-resume-label]");
@@ -211,7 +238,11 @@ const questionPhases = content.phases
         link.href = lesson.href;
         const label = link.querySelector<HTMLElement>("[data-ui-text]");
         if (label) {
-          const key = summary.lastLesson ? "continueLearn" : "openLesson";
+          const key = summary.lastLesson
+            ? "continueLearn"
+            : lesson.demo
+              ? "openDemo"
+              : "openLesson";
           label.dataset.uiText = key;
           label.textContent = translate(key);
         }
@@ -247,13 +278,17 @@ const questionPhases = content.phases
     for (const state of dashboard.querySelectorAll<HTMLElement>(
       "[data-lesson-state]",
     )) {
-      if (summary.lessons.has(state.dataset.lessonState ?? "")) {
-        state.textContent = translate("done");
-        state.dataset.completed = "true";
-      }
+      const complete = summary.lessons.has(state.dataset.lessonState ?? "");
+      const initial = state.querySelector<HTMLElement>("[data-lesson-initial]");
+      const finished = state.querySelector<HTMLElement>(
+        "[data-lesson-finished]",
+      );
+      if (initial) initial.hidden = complete;
+      if (finished) finished.hidden = !complete;
     }
   }
   renderDashboard();
+  auth.store.subscribe(renderDashboard);
   window.addEventListener(LOCALE_CHANGED, renderDashboard);
 </script>
 

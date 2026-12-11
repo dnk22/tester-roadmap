@@ -2,3 +2,5 @@
 __pycache__/
 _renders/
 *.tmp
+.supabase/
+supabase/supabase.lock

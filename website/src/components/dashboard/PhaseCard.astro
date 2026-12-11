@@ -44,7 +44,12 @@ const demos = content.learn.filter(({ data }) => data.status === "demo");
               <TechnicalIllustration variant="flow" />
               <strong>{data.title}</strong>
               <span data-lesson-state={data.lessonId}>
-                <UiText k="notDone" />
+                <span data-lesson-initial>
+                  <UiText k="notDone" />
+                </span>
+                <span data-lesson-finished hidden>
+                  <UiText k="done" />
+                </span>
               </span>
             </a>
           ))}
@@ -64,7 +69,13 @@ const demos = content.learn.filter(({ data }) => data.status === "demo");
             </Badge>
             <strong>{data.title}</strong>
             <span data-lesson-state={data.lessonId}>
-              <BookOpen size={14} aria-hidden="true" /> <UiText k="viewDemo" />
+              <span data-lesson-initial>
+                <BookOpen size={14} aria-hidden="true" />{" "}
+                <UiText k="viewDemo" />
+              </span>
+              <span data-lesson-finished hidden>
+                <UiText k="done" />
+              </span>
             </span>
           </a>
         ))}
@@ -117,7 +128,10 @@ const demos = content.learn.filter(({ data }) => data.status === "demo");
     font-size: 12px;
     color: var(--tl-muted);
   }
-  .lesson-tile [data-completed="true"] {
+  .lesson-tile span[hidden] {
+    display: none;
+  }
+  .lesson-tile [data-lesson-finished] {
     color: var(--tl-success);
   }
 </style>

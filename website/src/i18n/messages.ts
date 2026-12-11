@@ -104,8 +104,8 @@ export const messages = {
   emptyHistory: ["Chưa có hoạt động được lưu.", "No saved activity yet."],
   viewProgress: ["Xem tiến độ", "View progress"],
   syncNote: [
-    "Tạo tài khoản để đồng bộ tiến độ khi tính năng tài khoản được mở.",
-    "Create an account to sync progress when accounts become available.",
+    "Tiến độ khách chỉ lưu trên trình duyệt này; tài khoản chưa có tính năng lưu tiến độ.",
+    "Guest progress stays in this browser; accounts do not save progress yet.",
   ],
   createAccount: ["Tạo tài khoản", "Create account"],
   storageUnavailable: [
@@ -126,17 +126,20 @@ export const messages = {
   loginTitle: ["Đăng nhập để tiếp tục học", "Sign in to continue learning"],
   registerTitle: ["Tạo tài khoản TesterLab", "Create your TesterLab account"],
   registerDesc: [
-    "Lưu lại quá trình học tập và thực hành của bạn.",
-    "Save your learning and practice history.",
+    "Tạo tài khoản bằng email và mật khẩu. Bạn vẫn có thể học ở chế độ khách.",
+    "Create an account with email and password. You can still learn as a guest.",
   ],
   loginDesc: [
-    "Học miễn phí, lưu tiến độ và tiếp tục trên mọi thiết bị khi tính năng tài khoản được mở.",
-    "Learn for free, save progress and continue across devices when accounts become available.",
+    "Đăng nhập bằng email và mật khẩu. Bạn vẫn có thể học không cần tài khoản.",
+    "Sign in with email and password. You can still learn without an account.",
   ],
-  keepProgress: ["Giữ lại tiến độ hiện tại", "Keep your current progress"],
+  keepProgress: [
+    "Tiến độ khách vẫn được giữ",
+    "Your guest progress stays here",
+  ],
   importNote: [
-    "Dữ liệu trên trình duyệt sẽ chỉ được chuyển vào tài khoản mới sau khi chức năng đồng bộ được triển khai.",
-    "Browser data will only be transferred to a new account once sync is implemented.",
+    "Tiến độ khách vẫn ở trình duyệt này. Hiện chưa chuyển hoặc lưu tiến độ vào tài khoản.",
+    "Guest progress stays in this browser. It is not imported or saved to an account yet.",
   ],
   displayName: ["Tên hiển thị", "Display name"],
   namePlaceholder: ["Tên của bạn", "Your name"],
@@ -151,12 +154,52 @@ export const messages = {
     "Passwords do not match.",
   ],
   authUnavailable: [
-    "Chức năng tài khoản đang được phát triển. Bạn vẫn có thể học bình thường.",
-    "Account features are under development. You can still learn normally.",
+    "Đăng nhập hoặc đăng ký chưa khả dụng ở môi trường này. Bạn vẫn có thể học không cần tài khoản.",
+    "Sign-in or registration is unavailable here. You can still learn without an account.",
   ],
-  authNoServer: [
-    "Chưa kết nối máy chủ. Không gửi hoặc lưu thông tin tài khoản.",
-    "No server connected. Account information was not sent or saved.",
+  authInitializing: [
+    "Đang kiểm tra phiên đăng nhập…",
+    "Checking your session…",
+  ],
+  authPending: ["Đang xử lý…", "Working…"],
+  authInvalidInput: [
+    "Hãy kiểm tra thông tin đã nhập. Mật khẩu mới cần ít nhất 8 ký tự.",
+    "Check the information you entered. New passwords need at least 8 characters.",
+  ],
+  authInvalidCredentials: [
+    "Không đăng nhập được. Hãy kiểm tra email và mật khẩu.",
+    "Unable to sign in. Check your email and password.",
+  ],
+  authSignupRejected: [
+    "Không tạo được tài khoản với thông tin này. Nếu đã có tài khoản, hãy đăng nhập.",
+    "Unable to create an account with these details. If you already have an account, sign in.",
+  ],
+  authSignupNoSession: [
+    "Chưa nhận được phiên đăng nhập. Hãy báo quản trị viên kiểm tra cấu hình đăng ký.",
+    "No sign-in session was returned. Ask the administrator to check registration settings.",
+  ],
+  authRateLimited: [
+    "Bạn đã thử quá nhiều lần. Hãy đợi rồi thử lại.",
+    "Too many attempts. Wait before trying again.",
+  ],
+  authNetwork: [
+    "Chưa kết nối được dịch vụ tài khoản. Hãy thử lại.",
+    "Could not reach the account service. Try again.",
+  ],
+  authFailed: [
+    "Chưa hoàn tất thao tác. Hãy thử lại.",
+    "The action did not complete. Try again.",
+  ],
+  accountMenu: ["Tài khoản", "Account"],
+  logout: ["Đăng xuất", "Sign out"],
+  retrySession: ["Kiểm tra lại phiên đăng nhập", "Retry session check"],
+  accountProgressUnavailable: [
+    "Tiến độ tài khoản chưa được lưu. Tiến độ khách sẽ hiện lại sau khi bạn đăng xuất.",
+    "Account progress is not saved yet. Your guest progress returns when you sign out.",
+  ],
+  progressSessionUnknown: [
+    "Chưa xác định được phiên đăng nhập nên tiến độ chưa được lưu.",
+    "The session is not confirmed yet, so progress was not saved.",
   ],
   hasAccount: ["Đã có tài khoản?", "Already have an account?"],
   noAccount: ["Chưa có tài khoản?", "Don't have an account?"],
