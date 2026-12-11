@@ -1,0 +1,45 @@
+# Engineering — Coding Conventions v1.0
+
+## 1. Design principles
+
+Content-first, convention over configuration, progressive enhancement and single source of truth. Keep the site usable for reading before client JS loads. Reuse Starlight's public extension points and native HTML first. Only add a dependency or abstraction if it solves a real in-scope need; note tradeoffs in PR.
+
+## 2. Runtime, dependencies and commands
+
+Node.js 24 LTS, pnpm pinned consistently in packageManager and CI, Astro/Starlight/React stable compatible releases. Resolve and audit registry versions, engines and peers; record exact selected versions. Commit lockfile; frozen install required in CI. Do not suppress conflicts with overrides or disable type checking just to pass.
+
+From website/: pnpm dev, pnpm check, pnpm build, pnpm preview, pnpm format, pnpm format:check. Add validate:content and test when implemented; document command and CI use. Use Prettier and prettier-plugin-astro, no repo-wide reformat of approved documents.
+
+## 3. Code structure
+
+| Item | Convention |
+|---|---|
+| Astro/React components | PascalCase.astro / PascalCase.tsx |
+| Custom hooks | useSomething.ts |
+| Utility files | camelCase.ts |
+| Constants | UPPER_SNAKE_CASE where appropriate |
+| Content/routes/assets | kebab-case |
+| Types | PascalCase; infer from schema where useful |
+| Imports | Clear relative or configured alias; avoid cyclic dependencies |
+
+Use strict TS and narrow types; no unvalidated any, non-null assertion or unsafe casts as shortcuts. Handle empty, invalid and missing data explicitly. Prefer pure functions for logic, local state for interactive islands, semantic CSS variables. Extract utilities/hooks when behavior is reused or meaningfully complex; avoid arbitrary line-count rules and empty folder scaffolds.
+
+Astro shell and static content must not import business logic from specific labs. React islands own input/state/feedback; pure calculation/validation helpers can be shared. Layout, learning, quiz and practice components have distinct responsibilities. Use clear props, stable keys, deterministic reset, accessible labels, visible focus and keyboard interaction. Do not store credentials in browser storage. Avoid dangerouslySetInnerHTML and arbitrary unsanitized HTML.
+
+## 4. Content integration
+
+Stable level/phase/lesson/question/practice IDs; validate references and unique paths. Use metadata to build sidebar and cross-links, not hand-maintained parallel lists. Use one Question Bank for Learn/Review; demo data labeled. Practice component keys resolve via registry, not arbitrary runtime import of user input. No backend or arbitrary third-party requests for demo. Content validation errors name the offending ID/file and reason.
+
+Starlight docs schema must accommodate non-lesson pages, not require lesson metadata everywhere. Use public API compatible with installed version. Images in src/assets/learning/ grouped by phase/lesson. Generated PDF copy in website/public/documents/ ignored when WEB-03 implements it; root docs PDFs remain tracked.
+
+## 5. UI and accessibility
+
+Use Website Architecture v1.0 tokens and layout targets. Blue accent, neutral surfaces, light/dark/system, semantic state colors with icon/text. WEB-01 only proves foundation; formal UI work WEB-02. Native controls, semantic landmarks, descriptive links, reduced motion and responsive sizing. Verify no page-wide horizontal overflow; scroll wide code/table/workspaces locally. Do not claim WCAG conformance without evidence.
+
+## 6. Testing and CI
+
+Test pure data transforms, schema validation, route/relationship helpers where applicable. Include failure paths (duplicate ID, dangling reference, invalid answer). Scope checks to actual implementation; full quiz/lab behavior test suite belongs to corresponding milestone. Use clean frozen install, typecheck, formatting, content validation, tests and static build in CI. Production preview smoke: direct routes, refresh, nav/sidebar, hydration, reset and basic responsive view. Record exact commands/results and any not-run gate. Tests must assert behavior; do not weaken them to get green.
+
+## 7. Git and PR
+
+main baseline; one feature branch per milestone (feat/web-01-foundation); content/phase-XX for future lessons; fix/... for scoped defects. Conventional Commits, no force push/merge without authorization. Keep diffs scoped, lockfile tracked, generated outputs/caches excluded. Never commit secrets. Update README and CHANGELOG. PR describes changes, architectural decisions, validation, screenshots if available, blockers and deferred work. Reviewer checks acceptance criteria, not only whether build is green.

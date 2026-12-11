@@ -1,0 +1,73 @@
+# Engineering — Content Authoring Guide v1.0
+
+## 1. Purpose and publication
+
+Website is the primary, detailed learning experience, not a PDF viewer. Lessons teach Vietnamese readers from zero IT experience to independent testing practice. Keep the approved 5 levels/12 phases; do not invent official subphase scope before discussion and approval. Demo fixtures are labeled and excluded from formal learning progress and official counts. Curriculum/lesson review precedes publication.
+
+PDF knowledge summary is a compact offline review document: key concepts, definitions, core examples/tables/diagrams and takeaway checklist as appropriate. It need not duplicate every web paragraph or interactive demo. It must be consistent with the approved lesson/phase. Architecture/specification PDFs remain full specifications. Root sources/ contains Markdown for PDFs; root docs/ only PDF. Lesson text belongs in website/src/content/docs/learn/. Pin approved phase summary and source in Overview when available (WEB-03).
+
+## 2. Lesson convention
+
+A lesson should answer: what is the concept, why does a tester need it, how does it work, how can the learner apply it, what mistakes should they avoid? Start with Introduction and Learning Objectives; prerequisites when needed. Theory builds from simple definitions to examples. Include visual explanation, real-world example, Tester Perspective, common mistakes and interactive demo when useful. End with Summary, References, Review Questions and Related Practice where available. Introduction, objectives, theory, summary and references required for official lessons, not for every technical page. Do not force empty sections.
+
+Keep English terms with Vietnamese explanations on first occurrence. Define jargon before use; distinguish examples from standards, approximations from guarantees, symptoms from proven root cause. Use short paragraphs, headings and comparison tables; no walls of text or decorative images. Avoid claiming that completion equals professional seniority.
+
+## 3. Authoring and relationships
+
+Prefer .md for static content, .mdx for components. Frontmatter includes title, description, lessonId, phaseId, order, status and references as applicable; exact schema follows implementation. Stable IDs link questions and practices, not duplicated prose. Add lesson, local assets, references, question data and practice metadata/component if needed; navigation derives from metadata. A question or lab may not reference unpublished/nonexistent material unless isolated demo fixtures. Avoid broken links, duplicate IDs and unapproved publication.
+
+## 4. Visual Learning
+
+| Media | Use |
+|---|---|
+| Illustration | Hardware, network, real-world concept |
+| Diagram | Flow, sequence, architecture, state, ERD |
+| Screenshot | Tool UI, request/response, defect evidence |
+| Comparison table | Similar concepts or decisions |
+| Interactive demo | Explore a concept with changing input |
+| Video | Supplement or demonstrate a workflow |
+
+Prefer original visuals, self-drawn SVG and Mermaid exported SVG. Use WebP for photos/illustrations, PNG for screenshots if needed. Store under website/src/assets/learning/<phase-id>/<lesson-id>/; shared visuals under src/assets/shared/. Use descriptive filenames, meaningful alt text, caption and source/license attribution when applicable. Diagram labels readable on mobile and in light/dark. Do not copy images from courses without permission; do not hotlink or imply AI illustrations are real evidence. Screenshots must remove personal data and secrets; use demo systems.
+
+Use responsive image dimensions, appropriate compression/lazy loading and avoid loading large video by default. Video generally external link; optional user-initiated embed, no autoplay. Do not commit full third-party videos. Inline demos help explain a concept; larger workflow/sandbox belongs in Practice. Clearly label simulated HTTP/data; do not suggest it sends real requests.
+
+## 5. References
+
+Use official documentation/standards first, then reputable articles, videos, courses, books and practice resources. Core knowledge should be available without buying a course. Required means essential and should be accessible; paid courses are optional/recommended supplements. Verify URL, relevance, language, access and version before publication; never invent author/date/duration. Link, paraphrase and cite; do not reproduce paid lessons or proprietary exam banks.
+
+Example frontmatter (illustrative, schema finalization belongs to milestones):
+
+```yaml
+references:
+  - title: HTTP Overview
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+    type: documentation
+    provider: MDN
+    language: en
+    access: free
+    importance: recommended
+    description: Tổng quan về giao thức HTTP.
+```
+
+Types: documentation, article, video, course, book, practice-resource, internal. Access: free, paid, mixed, unknown. Importance: required, recommended, optional. Optional durationMinutes/author/publishedAt/verifiedAt only if verified. Internal links use stable route/ID conventions. Check external link manually when publishing; avoid making all builds depend on flaky external networks.
+
+## 6. Quiz and Practice
+
+Question Bank is the only source for Learn and Review. Each question has a unique ID, clear stem, options, correctAnswers and an explanation. Distractors should test misconceptions, not tricks. Match question difficulty to learning objective. Multiple-choice must make selection instructions clear; do not use ambiguous single-choice. No fixed number of questions per lesson. Quiz is self-study, not secure examination.
+
+Practice requires a defined objective, requirement, task, example data and reset when stateful. Include hint/solution or rubric when useful. Intentional defects are isolated and documented in solutions, not in core site. A learner may discover a valid unexpected defect: accept evidence rather than assuming the seeded list is exhaustive. No real credentials, production requests or personal data. Link back to relevant lessons; explain limitations of simulations.
+
+## 7. Content Quality Gate
+
+Before publishing, verify:
+- Facts against credible sources; terminology and examples correct for level.
+- Introduction, objectives, theory, summary, references complete.
+- Visuals and examples materially help comprehension; no unnecessary advanced scope.
+- Tester Perspective where appropriate, common misconceptions corrected.
+- Images clear, attributed/licensed, accessible and responsive; links verified.
+- Quiz answers/explanations independently checked; lab requirements/tasks/reset sound.
+- No missing assets, duplicate IDs, broken internal links or unapproved scope.
+- Render in light/dark and mobile; review content, not only build success.
+- PDF summary consistent with web content and pinned only if approved.
+
+Review each official lesson with Product Owner/architect; preserve changelog for approved changes. WEB-01 only tests capability using explicit demos. Full authoring UI helpers and published course content come later.
