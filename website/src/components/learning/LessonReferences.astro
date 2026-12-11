@@ -1,0 +1,18 @@
+---
+import type { LessonData } from "../../utils/contentSchemas.ts";
+interface Props {
+  references: LessonData["references"];
+}
+const { references } = Astro.props;
+---
+
+{references.length > 0 && (
+  <ul>
+    {references.map(({ title, url, provider, language, description }) => (
+      <li>
+        <a href={url}>{title}</a> · {provider} · {language}
+        {description && ` — ${description}`}
+      </li>
+    ))}
+  </ul>
+)}

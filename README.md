@@ -13,7 +13,53 @@ Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 - [WEB-01 Implementation Specification v1.0 (Markdown)](sources/web-01-implementation-spec.md)
 - [WEB-01 Implementation Specification v1.0 (PDF)](docs/web-01-implementation-spec.pdf)
 
-**Website:** WEB-01.0 Engineering Preparation đã chốt; Mít triển khai WEB-01.1–01.6 trên feature branch, chưa bắt đầu code. **Chương trình đào tạo:** tạm dừng ở 01 Roadmap Architecture; 02 Competency Matrix và các mục 03–07 sẽ tiếp tục sau MVP website.
+**Website:** WEB-01 cung cấp nền tảng tĩnh và ba bản Demo, chưa xuất bản bài học chính thức. **Chương trình đào tạo:** tạm dừng ở 01 Roadmap Architecture; 02 Competency Matrix và các mục 03–07 sẽ tiếp tục sau MVP website.
+
+## Chạy website
+
+Cài Node.js **24.24.0** (theo `website/.node-version`) và **pnpm 11.29.1** (theo `website/package.json`). Website không cần file `.env` hoặc dịch vụ backend.
+
+```sh
+cd website
+node --version
+pnpm --version
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+- `/learn/` và `/learn/demo/`: lộ trình dự kiến, ví dụ nội dung và React island.
+- `/review/` và `/review/demo/`: câu hỏi từ Question Bank (JSON).
+- `/practice/` và `/practice/demo/`: bài mô phỏng cục bộ, có kết quả và đặt lại.
+
+### Kiểm tra
+
+```sh
+pnpm check
+pnpm format:check
+pnpm validate:content
+pnpm test
+pnpm build
+pnpm preview
+```
+
+`validate:content` đồng bộ và kiểm tra schema Astro. `build` kiểm tra quan hệ và định danh giữa collections, sau đó quét link nội bộ và ảnh trong HTML đã tạo. Để chạy smoke trong trình duyệt từ một terminal khác, chạy `pnpm exec playwright install chromium` một lần rồi chạy `pnpm smoke` trong `website/`. Smoke mặc định dùng preview ở cổng 4321; có thể chỉ định `SMOKE_URL` cho một preview khác. `SMOKE_SCREENSHOTS` (tùy chọn) nhận đường dẫn lưu ảnh ngoài repo.
+
+### Vercel: project `tester-lab`
+
+Import GitHub repo `dnk22/tester-roadmap` và đặt:
+
+| Setting | Giá trị |
+| --- | --- |
+| Framework Preset | Astro |
+| Root Directory | `website` |
+| Node.js Version | `24.x` |
+| Package Manager | pnpm, pin `11.29.1` trong `packageManager` |
+| Install Command | `pnpm install --frozen-lockfile` |
+| Build Command | `pnpm build` |
+| Output Directory | `dist` |
+| Production Branch | `main` |
+
+Website build HTML/CSS/JS tĩnh, không adapter Vercel, SSR, Functions, biến môi trường bắt buộc hay domain hardcode. Không commit `dist/` hoặc `.vercel/`. Không cần `vercel.json`; tạo Preview từ feature branch để kiểm thử trước khi phát hành từ `main`.
 
 ## Engineering & handoff
 
@@ -21,6 +67,7 @@ Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 - [Coding Conventions](engineering/coding-conventions.md)
 - [Content Authoring Guide](engineering/content-authoring-guide.md)
 - [Mít — WEB-01 Implementation Prompt](engineering/prompts/web-01-implementation.md)
+- [WEB-01 Implementation Report](engineering/web-01-implementation-report.md)
 
 Mít là primary developer; Codex hỗ trợ khi cần. Website là nội dung giảng dạy chi tiết; PDF kiến thức là summary. PDF specification vẫn đầy đủ. Markdown hướng dẫn nội bộ đặt tại engineering/; root docs/ chỉ PDF.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## WEB-01 — Project Foundation — 2026-12-11
+- Khởi tạo website tĩnh Astro/Starlight với React islands, header, theme và sidebar theo khu vực.
+- Thêm registry 5 level / 12 phase, schema, kiểm tra quan hệ dữ liệu và ba bản Demo. Không xuất bản bài học chính thức.
+- Bổ sung website CI, kiểm thử và hướng dẫn cấu hình Preview trên Vercel. Không thay đổi quy trình PDF.
+
 ## WEB-01.0 — Engineering Preparation v1.0 — 2026-12-11
 - Chốt specification WEB-01.1–01.6, mở rộng Visual Learning, media, references và content quality gate; phân biệt web lesson và PDF summary.
 - Bổ sung AGENTS.md, coding conventions, content authoring guide và prompt bàn giao Mít; Codex chỉ hỗ trợ khi cần.

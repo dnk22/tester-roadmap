@@ -1,0 +1,18 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import ContentList from "../../components/common/ContentList.astro";
+import { getSiteContent } from "../../utils/siteContent.ts";
+
+const { review } = await getSiteContent();
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Ôn tập",
+    description: "Danh mục câu hỏi có dữ liệu.",
+    tableOfContents: false,
+  }}
+>
+  <p>Câu hỏi được chọn từ một ngân hàng chung. Hiện chỉ có bản thử nghiệm.</p>
+  <ContentList items={review.map(({ href, data }) => ({ ...data, href }))} />
+</StarlightPage>

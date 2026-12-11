@@ -1,0 +1,13 @@
+{
+  "id": "demo-range-p1",
+  "slug": "demo",
+  "title": "Demo · Thử dữ liệu biên",
+  "description": "Nhập một số và đối chiếu kết quả với điều kiện mô phỏng.",
+  "phaseId": "phase-01",
+  "lessonIds": ["demo-request-response"],
+  "type": "simulator",
+  "componentKey": "range-check",
+  "status": "demo",
+  "requirement": "Ô số lượng chấp nhận số nguyên từ 1 đến 5, tính cả hai đầu.",
+  "task": "Thử lần lượt 0, 1, 5 và 6. Với mỗi giá trị, dự đoán kết quả trước khi nhấn Kiểm tra."
+}

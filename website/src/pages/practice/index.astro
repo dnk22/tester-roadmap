@@ -1,0 +1,18 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import ContentList from "../../components/common/ContentList.astro";
+import { getSiteContent } from "../../utils/siteContent.ts";
+
+const { practice } = await getSiteContent();
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Luyện tập",
+    description: "Danh mục bài thực hành.",
+    tableOfContents: false,
+  }}
+>
+  <p>Thử workspace trong trình duyệt với dữ liệu mô phỏng.</p>
+  <ContentList items={practice.map(({ href, data }) => ({ ...data, href }))} />
+</StarlightPage>
