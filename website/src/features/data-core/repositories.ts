@@ -27,6 +27,7 @@ import type {
 import type { DataResult } from "./dataErrors.ts";
 
 type ReadOptions = Readonly<{ signal?: AbortSignal }>;
+type WriteOptions = Readonly<{ signal?: AbortSignal }>;
 type OpenLessonRequest = { lessonId: string; operationId: string };
 export interface LearningRepository {
   getLessonStatusMap(
@@ -35,6 +36,7 @@ export interface LearningRepository {
   ): Promise<DataResult<LessonStatusMap>>;
   openLesson(
     request: OpenLessonRequest,
+    options?: WriteOptions,
   ): Promise<DataResult<MutationResult<LessonProgress>>>;
 }
 
@@ -45,6 +47,7 @@ export interface ReviewRepository {
   ): Promise<DataResult<QuestionProgress[]>>;
   submitQuiz(
     request: SubmitQuizRequest,
+    options?: WriteOptions,
   ): Promise<DataResult<MutationResult<QuizSubmissionResult>>>;
 }
 
@@ -55,9 +58,11 @@ export interface PracticeRepository {
   ): Promise<DataResult<PracticeProgress[]>>;
   openPractice(
     request: OpenPracticeRequest,
+    options?: WriteOptions,
   ): Promise<DataResult<MutationResult<PracticeProgress>>>;
   submitPractice(
     request: SubmitPracticeRequest,
+    options?: WriteOptions,
   ): Promise<DataResult<MutationResult<PracticeSubmissionResult>>>;
   getPracticeAttemptDetail(
     attemptId: string,
@@ -67,6 +72,7 @@ export interface PracticeRepository {
 export interface BookmarksRepository {
   setBookmark(
     request: SetBookmarkRequest,
+    options?: WriteOptions,
   ): Promise<DataResult<MutationResult<SetBookmarkResult>>>;
   getBookmarks(
     input?: PageInput & { targetType?: TargetType },
@@ -84,9 +90,11 @@ export interface ArtifactsRepository {
   ): Promise<DataResult<Page<ArtifactSummary>>>;
   saveArtifact(
     request: SaveArtifactRequest,
+    options?: WriteOptions,
   ): Promise<DataResult<MutationResult<PracticeArtifact>>>;
   deleteArtifact(
     request: DeleteArtifactRequest,
+    options?: WriteOptions,
   ): Promise<DataResult<MutationResult<DeleteArtifactResult>>>;
   getArtifactDetail(artifactId: string): Promise<DataResult<PracticeArtifact>>;
 }

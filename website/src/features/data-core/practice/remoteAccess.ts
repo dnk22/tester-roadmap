@@ -26,10 +26,15 @@ export function remotePracticeAccess(
     name: ReadRpc | WriteRpc,
     args: Record<string, unknown>,
     parse: Parser<T>,
+    signal?: AbortSignal,
   ): Promise<DataResult<T>> {
-    if (!isCurrent()) return { ok: false, reason: "CANCELLED" };
-    const response = await api.rpc(name, args);
-    if (!isCurrent()) return { ok: false, reason: "CANCELLED" };
+    if (!isCurrent() || signal?.aborted)
+      return { ok: false, reason: "CANCELLED" };
+    const query = api.rpc(name, args);
+    if (signal) query.abortSignal(signal);
+    const response = await query;
+    if (!isCurrent() || signal?.aborted)
+      return { ok: false, reason: "CANCELLED" };
     if (response.error)
       return {
         ok: false,
@@ -51,17 +56,23 @@ export function remotePracticeAccess(
       operationId: string,
       args: Record<string, unknown>,
       parse: Parser<T>,
+      signal?: AbortSignal,
     ): Promise<DataResult<MutationResult<T>>> {
-      return rpc(name, args, (value): MutationResult<T> | undefined => {
-        if (isJsonRecord(value) && value.status === "ALREADY_PROCESSED") {
-          const receipt = parseLessonMutation(value);
-          return receipt?.status === "ALREADY_PROCESSED" &&
-            receipt.operationId === operationId
-            ? receipt
-            : undefined;
-        }
-        return parse(value);
-      });
+      return rpc(
+        name,
+        args,
+        (value): MutationResult<T> | undefined => {
+          if (isJsonRecord(value) && value.status === "ALREADY_PROCESSED") {
+            const receipt = parseLessonMutation(value);
+            return receipt?.status === "ALREADY_PROCESSED" &&
+              receipt.operationId === operationId
+              ? receipt
+              : undefined;
+          }
+          return parse(value);
+        },
+        signal,
+      );
     },
   };
 }

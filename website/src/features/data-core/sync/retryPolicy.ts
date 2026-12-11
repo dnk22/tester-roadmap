@@ -39,7 +39,7 @@ export type PendingRetry =
   | {
       status: "FAILED";
       retryCount: number;
-      nextRetryAt: null;
+      nextRetryAt: number | null;
       lastErrorCode: DataError;
     };
 
@@ -56,7 +56,12 @@ export function planPendingRetry(
     return {
       status: "FAILED",
       retryCount,
-      nextRetryAt: null,
+      nextRetryAt:
+        reason === "RATE_LIMITED" &&
+        serverEarliestAt !== undefined &&
+        serverEarliestAt > now
+          ? serverEarliestAt
+          : null,
       lastErrorCode: reason,
     };
   return {

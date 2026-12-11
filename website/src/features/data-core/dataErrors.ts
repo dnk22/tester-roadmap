@@ -1,20 +1,26 @@
 import type { AuthError } from "../auth/authTypes.ts";
 
-export type DataError =
-  | "UNAUTHENTICATED"
-  | "FORBIDDEN"
-  | "VALIDATION_ERROR"
-  | "CONTENT_NOT_FOUND"
-  | "NOT_FOUND"
-  | "CONTENT_VERSION_MISMATCH"
-  | "OPERATION_CONFLICT"
-  | "IMPORT_NOT_ALLOWED"
-  | "NETWORK_ERROR"
-  | "RATE_LIMITED"
-  | "INTERNAL_ERROR"
-  | "STORAGE_UNAVAILABLE"
-  | "STORAGE_QUOTA"
-  | "CANCELLED";
+const DATA_ERROR_KEYS = [
+  "UNAUTHENTICATED",
+  "FORBIDDEN",
+  "VALIDATION_ERROR",
+  "CONTENT_NOT_FOUND",
+  "NOT_FOUND",
+  "CONTENT_VERSION_MISMATCH",
+  "OPERATION_CONFLICT",
+  "IMPORT_NOT_ALLOWED",
+  "NETWORK_ERROR",
+  "RATE_LIMITED",
+  "INTERNAL_ERROR",
+  "STORAGE_UNAVAILABLE",
+  "STORAGE_QUOTA",
+  "CANCELLED",
+] as const;
+export type DataError = (typeof DATA_ERROR_KEYS)[number];
+
+export function isDataError(value: unknown): value is DataError {
+  return DATA_ERROR_KEYS.some((reason) => reason === value);
+}
 
 export type DataResult<T> =
   { ok: true; value: T } | { ok: false; reason: DataError };

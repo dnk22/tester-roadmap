@@ -1,3 +1,9 @@
+import { createClient } from "@supabase/supabase-js";
+import { createPendingDispatch } from "../src/features/data-core/sync/pendingDispatch.ts";
+import {
+  cachePolicy,
+  projectAccountCache,
+} from "../src/features/data-core/sync/accountCache.ts";
 import {
   packPendingRequest,
   unpackPendingRequest,
@@ -99,5 +105,96 @@ test("the durable queue preserves operation identity without proof, credentials 
       submission: { kind: "RANGE", quantity: 2, score: 100 },
     }),
     undefined,
+  );
+});
+
+test("dispatch forwards the original operation ID through the shared SDK and recovers its Retry-After", async () => {
+  const tracker = createRetryAfterTracker(
+    origin,
+    async (input, init) => {
+      const url = new URL(String(input));
+      assert.equal(url.pathname, "/rest/v1/rpc/open_lesson");
+      assert.deepEqual(JSON.parse(String(init?.body)), {
+        p_lesson_id: "demo-request-response",
+        p_operation_id: id,
+      });
+      return Response.json(
+        { code: "P0001", message: "too many requests" },
+        { status: 429, headers: { "Retry-After": "45" } },
+      );
+    },
+    () => now,
+  );
+  const sdk = createClient(origin, "test-fixture-only", {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+    global: { fetch: tracker.fetch },
+  });
+  const dispatch = createPendingDispatch(sdk, () => true, tracker);
+  const input = {
+    kind: "OPEN_LESSON" as const,
+    input: { lessonId: "demo-request-response", operationId: id },
+  };
+  assert.deepEqual(await dispatch(input, new AbortController().signal), {
+    ok: false,
+    reason: "RATE_LIMITED",
+    retryAfterAt: now + 45_000,
+  });
+  const controller = new AbortController();
+  controller.abort();
+  assert.deepEqual(await dispatch(input, controller.signal), {
+    ok: false,
+    reason: "CANCELLED",
+    retryAfterAt: undefined,
+  });
+});
+
+test("cache configuration is canonical, account-only and excludes full history fields", () => {
+  assert.deepEqual(
+    cachePolicy({ family: "question-progress", questionIds: ["z", "a", "z"] }),
+    cachePolicy({ family: "question-progress", questionIds: ["a", "z"] }),
+  );
+  assert.equal(
+    cachePolicy({ family: "lesson-status-map" })?.staleAfterMs,
+    300_000,
+  );
+  assert.equal(
+    cachePolicy({ family: "question-progress", questionIds: ["a"] })
+      ?.staleAfterMs,
+    60_000,
+  );
+  assert.deepEqual(
+    projectAccountCache(
+      { family: "bootstrap" },
+      {
+        lessonStatusMap: { "demo-request-response": "IN_PROGRESS" },
+        summary: {
+          completedLessons: 0,
+          answeredQuestions: 0,
+          completedPractices: 0,
+          correctAnswers: 0,
+          totalAnswers: 0,
+        },
+        lastAccessedLessonId: null,
+        updatedAt: "2026-12-11T18:06:00Z",
+        sessionFixture: { secret: "not persisted" },
+        attempts: [{ secret: "not persisted" }],
+      },
+    ),
+    {
+      lessonStatusMap: { "demo-request-response": "IN_PROGRESS" },
+      summary: {
+        completedLessons: 0,
+        answeredQuestions: 0,
+        completedPractices: 0,
+        correctAnswers: 0,
+        totalAnswers: 0,
+      },
+      lastAccessedLessonId: null,
+      updatedAt: "2026-12-11T18:06:00Z",
+    },
   );
 });

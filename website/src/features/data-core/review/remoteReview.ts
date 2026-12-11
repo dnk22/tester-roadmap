@@ -202,11 +202,12 @@ export function createRemoteReviewRepository(
       return { ok: true, value: values };
     },
 
-    async submitQuiz(input) {
-      if (!isCurrent()) return { ok: false, reason: "CANCELLED" };
+    async submitQuiz(input, options) {
+      if (!isCurrent() || options?.signal?.aborted)
+        return { ok: false, reason: "CANCELLED" };
       const quiz = normalizeQuiz(input);
       if (!quiz) return { ok: false, reason: "VALIDATION_ERROR" };
-      const response = await api.rpc("submit_quiz", {
+      const query = api.rpc("submit_quiz", {
         p_attempt_id: quiz.attemptId,
         p_scope_type: quiz.scopeType,
         p_scope_id: quiz.scopeId,
@@ -215,7 +216,10 @@ export function createRemoteReviewRepository(
         p_started_at: quiz.startedAt,
         p_answers: quiz.answers,
       });
-      if (!isCurrent()) return { ok: false, reason: "CANCELLED" };
+      if (options?.signal) query.abortSignal(options.signal);
+      const response = await query;
+      if (!isCurrent() || options?.signal?.aborted)
+        return { ok: false, reason: "CANCELLED" };
       if (response.error)
         return {
           ok: false,

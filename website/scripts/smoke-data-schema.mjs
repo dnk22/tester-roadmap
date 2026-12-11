@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { chromium } from "playwright";
@@ -9,6 +11,7 @@ import { smokeReviewStorage } from "./smoke-review-storage.mjs";
 import { smokePracticeStorage } from "./smoke-practice-storage.mjs";
 import { smokeIdentityTransition } from "./smoke-identity-transition.mjs";
 import { smokePendingAdmission } from "./smoke-pending-admission.mjs";
+import { smokeAccountSync } from "./smoke-account-sync.mjs";
 
 const databasePath = "src/features/data-core/local/dataDatabase.ts";
 const modules = await Promise.all(
@@ -33,6 +36,10 @@ const modules = await Promise.all(
     "src/features/data-core/sync/pendingContract.ts",
     "src/features/data-core/sync/retryPolicy.ts",
     "src/features/data-core/sync/pendingStore.ts",
+    "src/features/data-core/sync/pendingWorker.ts",
+    "src/features/data-core/sync/syncInvalidation.ts",
+    "src/features/data-core/sync/accountCache.ts",
+    "src/features/data-core/sync/scopedAccountReads.ts",
     "src/features/data-core/identity/registrationProof.ts",
     "src/features/data-core/identity/remoteGuestImport.ts",
     "src/features/data-core/identity/transitionActions.ts",
@@ -53,6 +60,26 @@ const modules = await Promise.all(
 const dexieModule = await readFile(
   new URL("./dist/dexie.mjs", import.meta.resolve("dexie")),
 );
+const require = createRequire(import.meta.url);
+const reactQuery = require.resolve("@tanstack/react-query/package.json");
+const queryCore = createRequire(reactQuery).resolve(
+  "@tanstack/query-core/package.json",
+);
+const queryCoreDir = new URL("build/modern/", pathToFileURL(queryCore));
+const queryModules = await Promise.all(
+  (await readdir(queryCoreDir))
+    .filter((name) => name.endsWith(".js"))
+    .map(async (name) => [
+      "/query-core/" + name,
+      [
+        "text/javascript",
+        (await readFile(new URL(name, queryCoreDir), "utf8")).replaceAll(
+          "process.env.NODE_ENV",
+          '"production"',
+        ),
+      ],
+    ]),
+);
 const files = new Map([
   [
     "/",
@@ -62,6 +89,7 @@ const files = new Map([
     ],
   ],
   ...modules,
+  ...queryModules,
   ["/dexie.mjs", ["text/javascript", dexieModule]],
 ]);
 const server = createServer((request, response) => {
@@ -233,6 +261,10 @@ try {
     const pending = await browser.newPage();
     await pending.goto(`http://127.0.0.1:${address.port}/`);
     await smokePendingAdmission(pending);
+    await pending.close();
+    const sync = await browser.newPage();
+    await sync.goto(`http://127.0.0.1:${address.port}/`);
+    await smokeAccountSync(sync);
   } finally {
     await browser.close();
   }

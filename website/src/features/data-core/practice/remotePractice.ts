@@ -59,7 +59,7 @@ export function createRemotePracticeRepository(
       return { ok: true, value: items };
     },
 
-    async openPractice(input) {
+    async openPractice(input, options) {
       if (!validOpenPractice(input))
         return { ok: false, reason: "VALIDATION_ERROR" };
       return access.mutation(
@@ -75,10 +75,11 @@ export function createRemotePracticeRepository(
             ? progress
             : undefined;
         },
+        options?.signal,
       );
     },
 
-    async submitPractice(input) {
+    async submitPractice(input, options) {
       const parsed = normalizePracticeSubmit(input);
       if (!parsed) return { ok: false, reason: "VALIDATION_ERROR" };
       return access.mutation(
@@ -98,6 +99,7 @@ export function createRemotePracticeRepository(
             ? out
             : undefined;
         },
+        options?.signal,
       );
     },
 

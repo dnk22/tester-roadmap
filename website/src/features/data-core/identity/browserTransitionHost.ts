@@ -17,6 +17,13 @@ export function createBrowserTransitionHost() {
         );
       return navigator.locks.request(LOCK_NAME, { mode: "exclusive" }, work);
     },
+    shared<T>(work: () => Promise<T>): Promise<T> {
+      if (typeof navigator === "undefined" || !navigator.locks)
+        return Promise.reject(
+          new Error("Pending admission requires the origin-wide lock."),
+        );
+      return navigator.locks.request(LOCK_NAME, { mode: "shared" }, work);
+    },
     notify() {
       channel?.postMessage(CHANGED);
     },

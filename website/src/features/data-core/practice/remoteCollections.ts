@@ -37,7 +37,7 @@ export function createRemoteBookmarksRepository(
 ): BookmarksRepository {
   const access = remotePracticeAccess(client, isCurrent);
   return {
-    async setBookmark(input) {
+    async setBookmark(input, options) {
       const { operationId, targetType, targetId, bookmarked } = input;
       if (
         !isOperationId(operationId) ||
@@ -70,6 +70,7 @@ export function createRemoteBookmarksRepository(
           const row = parseBookmark(value);
           return row ? { ...row, bookmarked } : undefined;
         },
+        options?.signal,
       );
     },
 
@@ -173,7 +174,7 @@ export function createRemoteArtifactsRepository(
       );
     },
 
-    async saveArtifact(request) {
+    async saveArtifact(request, options) {
       const parsed = normalizeArtifact(request);
       if (!parsed) return { ok: false, reason: "VALIDATION_ERROR" };
       return access.mutation(
@@ -196,10 +197,11 @@ export function createRemoteArtifactsRepository(
             ? out
             : undefined;
         },
+        options?.signal,
       );
     },
 
-    async deleteArtifact({ artifactId, operationId }) {
+    async deleteArtifact({ artifactId, operationId }, options) {
       if (!isOperationId(artifactId) || !isOperationId(operationId))
         return { ok: false, reason: "VALIDATION_ERROR" };
       return access.mutation(
@@ -215,6 +217,7 @@ export function createRemoteArtifactsRepository(
           typeof value.deleted === "boolean"
             ? { artifactId, deleted: value.deleted }
             : undefined,
+        options?.signal,
       );
     },
   };

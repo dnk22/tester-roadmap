@@ -21,7 +21,7 @@ import {
   type GuestImportRequest,
 } from "./remoteGuestImport.ts";
 
-type AuthBoundary = {
+export type AuthBoundary = {
   state(): AuthState;
   signIn(fields: LoginCredentials): Promise<AuthResult<AuthUser>>;
   register(

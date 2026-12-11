@@ -71,15 +71,19 @@ export function createRemoteLearningRepository(
       return { ok: true, value: Object.fromEntries(result) };
     },
 
-    async openLesson({ lessonId, operationId }) {
-      if (!isCurrent()) return { ok: false, reason: "CANCELLED" };
+    async openLesson({ lessonId, operationId }, options) {
+      if (!isCurrent() || options?.signal?.aborted)
+        return { ok: false, reason: "CANCELLED" };
       if (!isContentId(lessonId) || !isOperationId(operationId))
         return { ok: false, reason: "VALIDATION_ERROR" };
-      const response = await api.rpc("open_lesson", {
+      const query = api.rpc("open_lesson", {
         p_lesson_id: lessonId,
         p_operation_id: operationId,
       });
-      if (!isCurrent()) return { ok: false, reason: "CANCELLED" };
+      if (options?.signal) query.abortSignal(options.signal);
+      const response = await query;
+      if (!isCurrent() || options?.signal?.aborted)
+        return { ok: false, reason: "CANCELLED" };
       if (response.error)
         return {
           ok: false,
