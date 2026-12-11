@@ -1,0 +1,6 @@
+---
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"progress"> { label: string; value?: number | string; max?: number | string; class?: string }
+const { label, value = 0, max = 1, class: className, ...attrs } = Astro.props;
+---
+<progress {...attrs} aria-label={label} value={value} max={max} class:list={["tl-progress", className]}></progress>

@@ -1,0 +1,6 @@
+---
+import { t, type MessageKey } from "../../i18n/messages.ts";
+interface Props { k: MessageKey }
+const { k } = Astro.props;
+---
+<span data-ui-text={k}>{t(k)}</span>
