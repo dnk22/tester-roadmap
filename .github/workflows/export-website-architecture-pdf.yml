@@ -1,18 +1,21 @@
-name: Export website architecture PDF
+name: Export website specifications PDF
 
 on:
   push:
     branches: [main]
     paths:
       - 'sources/website-architecture.md'
+      - 'sources/web-01-implementation-spec.md'
+      - 'sources/web-02-implementation-spec.md'
       - '.github/workflows/export-website-architecture-pdf.yml'
+      - 'scripts/pdf.css'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: website-architecture-pdf
+  group: website-specifications-pdf
   cancel-in-progress: false
 
 jobs:
@@ -26,20 +29,24 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y pandoc weasyprint fonts-dejavu-core poppler-utils
-      - name: Export and check PDF
+      - name: Export and validate PDFs
         run: |
-          pandoc sources/website-architecture.md -s --metadata pagetitle='Website Architecture v1.0' -o /tmp/website-architecture.html
-          weasyprint -s scripts/pdf.css /tmp/website-architecture.html docs/website-architecture.pdf
-          pdfinfo docs/website-architecture.pdf
-          pdftotext docs/website-architecture.pdf /tmp/website-architecture.txt
-          grep -q 'Website Architecture v1.0' /tmp/website-architecture.txt
-          grep -q 'Acceptance criteria MVP' /tmp/website-architecture.txt
-      - name: Commit PDF if changed
+          set -euo pipefail
+          mkdir -p docs
+          for name in website-architecture web-01-implementation-spec web-02-implementation-spec; do
+            pandoc "sources/$name.md" -s --metadata "pagetitle=$name" -o "/tmp/$name.html"
+            weasyprint -s scripts/pdf.css "/tmp/$name.html" "docs/$name.pdf"
+            pdfinfo "docs/$name.pdf"
+            pdftotext "docs/$name.pdf" "/tmp/$name.txt"
+            test -s "/tmp/$name.txt"
+            grep -qi 'WEB-' "/tmp/$name.txt"
+          done
+      - name: Commit PDFs if changed
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/website-architecture.pdf
+          git add docs/website-architecture.pdf docs/web-01-implementation-spec.pdf docs/web-02-implementation-spec.pdf
           if ! git diff --cached --quiet; then
-            git commit -m 'docs: export website architecture PDF'
+            git commit -m 'docs: export website specifications PDFs'
             git push origin HEAD:main
           fi

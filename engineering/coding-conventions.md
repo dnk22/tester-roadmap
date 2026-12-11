@@ -34,7 +34,7 @@ Starlight docs schema must accommodate non-lesson pages, not require lesson meta
 
 ## 5. UI and accessibility
 
-Use Website Architecture v1.0 tokens and layout targets. Blue accent, neutral surfaces, light/dark/system, semantic state colors with icon/text. WEB-01 only proves foundation; formal UI work WEB-02. Native controls, semantic landmarks, descriptive links, reduced motion and responsive sizing. Verify no page-wide horizontal overflow; scroll wide code/table/workspaces locally. Do not claim WCAG conformance without evidence.
+Use Website Architecture v1.1 and WEB-02 specification tokens and layout targets. Orange accent, neutral surfaces, light/dark/system, semantic state colors with icon/text. WEB-01 only proves foundation; formal UI work WEB-02. Native controls, semantic landmarks, descriptive links, reduced motion and responsive sizing. Verify no page-wide horizontal overflow; scroll wide code/table/workspaces locally. Do not claim WCAG conformance without evidence.
 
 ## 6. Testing and CI
 
@@ -42,4 +42,4 @@ Test pure data transforms, schema validation, route/relationship helpers where a
 
 ## 7. Git and PR
 
-main baseline; one feature branch per milestone (feat/web-01-foundation); content/phase-XX for future lessons; fix/... for scoped defects. Conventional Commits, no force push/merge without authorization. Keep diffs scoped, lockfile tracked, generated outputs/caches excluded. Never commit secrets. Update README and CHANGELOG. PR describes changes, architectural decisions, validation, screenshots if available, blockers and deferred work. Reviewer checks acceptance criteria, not only whether build is green.
+main baseline; one feature branch per milestone (e.g. feat/web-02-layout-navigation); content/phase-XX for future lessons; fix/... for scoped defects. Conventional Commits, no force push/merge without authorization. Keep diffs scoped, lockfile tracked, generated outputs/caches excluded. Never commit secrets. Update README and CHANGELOG. PR describes changes, architectural decisions, validation, blockers and deferred work. Reviewer checks acceptance criteria, not only whether build is green.

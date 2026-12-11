@@ -9,6 +9,7 @@ Public Vietnamese Manual Tester learning platform, Newbie to Middle. Product Own
 - [Roadmap Architecture](sources/01-roadmap-architecture.md)
 - [Website Architecture](sources/website-architecture.md)
 - [WEB-01 implementation specification](sources/web-01-implementation-spec.md)
+- [WEB-02 implementation specification](sources/web-02-implementation-spec.md) (applies after WEB-01 acceptance and merge)
 - [Coding conventions](engineering/coding-conventions.md)
 - [Content authoring guide](engineering/content-authoring-guide.md)
 - Read the applicable milestone prompt under engineering/prompts/.
@@ -34,4 +35,4 @@ Approved scope and the latest applicable milestone specification govern implemen
 
 ## Current scope
 
-WEB-01.0 is documentation preparation only. Mít executes WEB-01.1–01.6, not WEB-02+ or official course content. No deployment until authorized. Root PDF workflows are out of scope for website implementation. No empty placeholder directories or unrelated refactors.
+WEB-01 remains subject to PO review and merge. After that, Mít executes WEB-02 UI Foundation only on feat/web-02-layout-navigation. Use TesterLab brand, Orange Accent and Learning Dashboard. No Firebase/backend/auth, personal progress, full quiz/lab engine or official curriculum implementation. Vercel preview is authorized for WEB-02; no production promotion or merge without PO approval. No screenshot requirement. Root PDF workflows are managed separately. No empty placeholder directories or unrelated refactors.

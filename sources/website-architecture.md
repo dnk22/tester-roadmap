@@ -1,10 +1,10 @@
-# Website Architecture v1.0
+# Website Architecture v1.1
 
-**Tester Roadmap | Specification đã chốt | 11/12/2026**
+**TesterLab | Specification đã chốt | 11/12/2026**
 
 ## 1. Mục tiêu và phạm vi
 
-Tester Roadmap là website tự học Manual Testing công khai, từ Newbie đến Middle, kết hợp tài liệu, câu hỏi ôn tập và môi trường thực hành. Roadmap Architecture v1.0 (5 level, 12 phase) tiếp tục là baseline đào tạo; tài liệu này chỉ đặc tả nền tảng website, không thay thế syllabus.
+TesterLab (repository tester-roadmap) là website tự học Manual Testing công khai, từ Newbie đến Middle, kết hợp tài liệu, câu hỏi ôn tập và môi trường thực hành. Roadmap Architecture v1.0 (5 level, 12 phase) tiếp tục là baseline đào tạo; tài liệu này chỉ đặc tả nền tảng website, không thay thế syllabus.
 
 Ba khu vực độc lập nhưng liên kết: Học tập (Learn), Ôn tập (Review), Luyện tập (Practice). Không đăng nhập, phân quyền, CMS, LMS, database hay backend riêng cho MVP. Không yêu cầu công nghệ nổi bật; ưu tiên đọc dễ, thao tác rõ, thêm bài học đơn giản, tái sử dụng component và static deployment. Các lab cần HTTP API thật hoặc database sẽ được quyết định ở phase đào tạo tương ứng.
 
@@ -26,11 +26,11 @@ Không Next.js, Tailwind, Redux, Zustand, TanStack Query hoặc UI framework l�
 
 ## 3. Navigation và routing
 
-Header dùng chung: logo Tester Roadmap, Học tập, Ôn tập, Luyện tập, Search, Light/Dark/System, GitHub. Active menu theo route. Header cố định cao 60px. Logo dẫn về trang giới thiệu. Không có menu Tiến độ, Thử thách, Tóm tắt riêng trong MVP.
+Header dùng chung: logo TesterLab, Học tập, Ôn tập, Luyện tập, Search, Light/Dark/System, GitHub. Active menu theo route. Header cố định cao 60px. Logo dẫn về trang giới thiệu. Không có menu Tiến độ, Thử thách, Tóm tắt riêng trong MVP.
 
 | Route | Mục đích |
 |---|---|
-| / | Giới thiệu ngắn, roadmap và bắt đầu học |
+| / | Learning Dashboard: giới thiệu ngắn, bắt đầu học, phase hiện có, Review/Practice, roadmap |
 | /roadmap/ | Roadmap tổng thể, pin tài liệu chương trình |
 | /getting-started/ | Hướng dẫn học |
 | /learn/ | Danh mục học tập |
@@ -41,11 +41,12 @@ Header dùng chung: logo Tester Roadmap, Học tập, Ôn tập, Luyện tập, 
 | /review/phase-01/ | Ôn tập tổng hợp phase |
 | /review/phase-01/01-01-computer-software/ | Ôn tập theo bài nếu có |
 | /practice/ | Danh mục bài luyện tập |
+| /practice/phase-01/ | Danh mục lab theo phase nếu có |
 | /practice/phase-04/04-05-boundary-value/ | Ví dụ lab theo bài |
 
 Các URL trên là convention và ví dụ, không đồng nghĩa nội dung đã được viết. ID phase, lesson, question và practice ổn định; slug rõ nghĩa, không dùng hash router. Practice có ID riêng nếu một lesson có nhiều lab. Khi chuyển menu ưu tiên chủ đề tương ứng nếu có, nếu không về trang danh mục phù hợp. Có link xem lý thuyết, ôn tập, luyện tập hai chiều; không tạo broken link tới nội dung chưa xuất bản.
 
-Sidebar tổ chức Level → Phase → Subphase; có overview cho phase và phase review nếu phù hợp. Các nhánh mở/đóng, tự mở nhánh active, giữ trạng thái khi điều hướng trong cùng khu vực, scroll độc lập, có thể thu gọn. Học tập có thể hiển thị phase chưa có nội dung với trạng thái Coming soon; Ôn tập và Luyện tập chỉ hiện mục có nội dung. Không tạo bài giả. Giữ đủ 5 level và 12 phase theo roadmap baseline.
+Sidebar tổ chức Level → Phase → Lesson/Lab; có overview cho phase và phase review nếu phù hợp. Các nhánh mở/đóng, tự mở nhánh active, giữ trạng thái khi điều hướng trong cùng khu vực, scroll độc lập, có thể thu gọn. Học tập có thể hiển thị phase chưa có nội dung với trạng thái Coming soon; Ôn tập và Luyện tập chỉ hiện mục có nội dung. Không tạo bài giả. Giữ đủ 5 level và 12 phase theo roadmap baseline.
 
 ## 4. Learn System
 
@@ -141,7 +142,7 @@ Markdown specification là source of truth cho PDF; nội dung bài học chi ti
 
 ## 8. UI/UX Design System
 
-Minimal Documentation, tham khảo bố cục Algo Lab nhưng không sao chép giao diện hoặc asset. Neutral Slate, accent Blue; một accent cố định, Light/Dark/System (mặc định theo hệ điều hành), lưu preference localStorage. Màu chỉ nhấn active nav, button chính, link, focus; không dùng màu như tín hiệu duy nhất.
+Minimal Documentation + Technical Workspace, tham khảo Algo Lab và Homepage Learning Dashboard của https://learnsystem.design/ nhưng không sao chép giao diện hoặc asset. Neutral Slate, accent Orange; một accent cố định, Light/Dark/System (mặc định theo hệ điều hành), lưu preference localStorage. Màu chỉ nhấn active nav, button chính, link, focus; không dùng màu như tín hiệu duy nhất.
 
 | Token | Light | Dark |
 |---|---|---|
@@ -151,8 +152,10 @@ Minimal Documentation, tham khảo bố cục Algo Lab nhưng không sao chép g
 | Text primary | #1E293B | #E5E7EB |
 | Text secondary | #64748B | #9CA3AF |
 | Border | #E2E8F0 | #303640 |
-| Accent | #2563EB | #60A5FA |
-| Accent surface | #EFF6FF | #172554 |
+| Accent | #C2410C | #FB923C |
+| Accent hover | #9A3412 | #FDBA74 |
+| Accent surface | #FFF7ED | #431407 |
+| Accent foreground | #FFFFFF | #111318 |
 
 Semantic colors độc lập: success/passed #15803D, error/failed #B91C1C, warning/blocked #A16207, info #2563EB, neutral/not executed #64748B (light baseline). Dark variants và foreground trên button phải kiểm tra contrast thực tế; không áp dụng máy móc màu light cho dark. Status kết hợp label/icon, phân biệt validation error với test failed theo ngữ cảnh.
 
@@ -168,21 +171,21 @@ Spacing base 4px (4, 8, 12, 16, 20, 24, 32, 40, 48); radius 4/8/12px, border 1px
 
 Content padding 24–40px desktop. Từ 1280px ưu tiên 3 cột khi đủ không gian; 1024–1279px thu gọn panel phụ; 768–1023px sidebar drawer; dưới 768px một cột, drawer, TOC thu gọn. Kích thước là target, không ép fixed width gây overflow. Mobile phải đọc và làm quiz được; lab phức tạp có thể khuyến nghị desktop, vẫn hiển thị hướng dẫn. Chưa cần resize panel bằng drag.
 
-Accessibility mục tiêu WCAG AA: contrast, semantic HTML, keyboard, focus visible, label/aria, feedback trạng thái, reduced motion; kiểm tra trong acceptance, không tuyên bố đã đạt trước khi test. Search tích hợp Starlight/Pagefind; MVP ưu tiên nội dung học và trang danh mục có text indexable, không giả định mọi nội dung React client-side được index.
+Accessibility mục tiêu WCAG 2.2 AA: contrast, semantic HTML, keyboard, focus visible, label/aria, feedback trạng thái, reduced motion; kiểm tra trong acceptance, không tuyên bố đã đạt trước khi test. Search tích hợp Starlight/Pagefind; MVP ưu tiên nội dung học và trang danh mục có text indexable, không giả định mọi nội dung React client-side được index.
 
 ## 9. Implementation plan (WEB)
 
 | Milestone | Nội dung |
 |---|---|
 | WEB-01 | Astro/Starlight/React/TS/pnpm, project foundation, prototype 3 route/sidebars và custom page |
-| WEB-02 | Shared layout, header/sidebar/TOC, responsive, theme, navigation |
+| WEB-02 | UI Foundation: shared shell, header/sidebar/TOC, Orange theme, responsive, Homepage dashboard và khung ba khu vực; không phát triển engine chi tiết |
 | WEB-03 | Learning content convention, Markdown/MDX, PDF pin/sync, references, lesson navigation |
 | WEB-04 | Question Bank/schema, QuizCarousel, Lesson/Phase Review, liên kết Learn |
 | WEB-05 | Practice Shell, metadata, demo simulator/sandbox, reset/hint/solution |
 | WEB-06 | Test, CI, static build, Vercel deployment, acceptance |
-| WEB-07 | Sau MVP: learning progress, bookmarks, lịch sử quiz và lab nâng cao |
+| WEB-07+ | Sau Web Core: authentication, backend, progress, lịch sử, bookmarks và analytics; công nghệ và phân phase sẽ quyết định sau |
 
-MVP = WEB-01–06. Chỉ dùng ít nội dung demo có nhãn rõ để kiểm chứng platform; không xuất bản syllabus chưa được chốt như bài học chính thức. WEB-07 không bắt buộc; localStorage sau này không đồng bộ đa thiết bị và không chứng minh năng lực nghề nghiệp. Không tài khoản, server grading, leaderboard, chứng chỉ, CMS, AI grading, timer/thi thử, backend/database chung trong MVP.
+MVP = WEB-01–06. Chỉ dùng ít nội dung demo có nhãn rõ để kiểm chứng platform; không xuất bản syllabus chưa được chốt như bài học chính thức. WEB-07+ là định hướng, chưa chốt Firebase hay backend khác; Email/Password đơn giản là ý tưởng sẽ review lại. Chưa triển khai persistence cá nhân hoặc guest sync trong WEB-02. Dữ liệu tiến độ không chứng minh năng lực nghề nghiệp. Không tài khoản, server grading, leaderboard, chứng chỉ, CMS, AI grading, timer/thi thử, backend/database chung trong MVP.
 
 Git strategy website: feature branch → PR → review → merge; commit theo milestone, README/CHANGELOG và AGENTS.md khi triển khai. Không thay đổi nội dung đào tạo đã chốt ngoài scope. Tách website CI với tài liệu PDF khi cần.
 
@@ -198,6 +201,13 @@ Git strategy website: feature branch → PR → review → merge; commit theo mi
 
 ## 11. Quản trị và bước tiếp theo
 
-Đây là baseline Website Architecture v1.0 đã chốt qua thảo luận v0.1/v0.2 và Design System. Các giá trị UI là target cần kiểm chứng; exact dependency versions, chi tiết lab, bài giảng và reference cụ thể còn mở theo phase. Quy tắc schema, route fallback và test gates ở đây làm rõ cách thực thi, không mở rộng tính năng MVP.
+Đây là Website Architecture v1.1: đổi brand TesterLab, Orange Accent, Homepage Learning Dashboard và tinh giản WEB-02. Roadmap đào tạo v1.0 không đổi. Các giá trị UI là target cần kiểm chứng; exact dependency versions, chi tiết lab, bài giảng và reference cụ thể còn mở theo phase. Quy tắc schema, route fallback và test gates ở đây làm rõ cách thực thi, không mở rộng tính năng MVP.
 
-Sau khi commit specification, bước tiếp theo WEB-01. Sau khi MVP hoàn thành, quay lại Competency Matrix, Detailed Curriculum và các mục đào tạo tiếp theo. Không thay đổi Roadmap Architecture v1.0.
+Sau khi WEB-01 được nghiệm thu và merge, thực hiện WEB-02 theo specification riêng. Sau khi MVP hoàn thành, quay lại Competency Matrix, Detailed Curriculum và các mục đào tạo tiếp theo. Không thay đổi Roadmap Architecture v1.0.
+
+## 12. Revision v1.1 — WEB-02 UI Foundation
+
+- Chi tiết thực hiện tại [WEB-02 Implementation Specification](web-02-implementation-spec.md). Nếu có khác biệt về scope WEB-02, tài liệu này ưu tiên specification WEB-02 mới nhất.
+- Homepage không sidebar/toolbar; compact hero, CTA thực, current phase/lesson khi có, Review/Practice entry và roadmap preview. Progress/Account phụ thuộc milestone sau, không làm chức năng giả. Footer gọn.
+- Hai panel thu gọn độc lập trên desktop; document scroll, panel scroll riêng. Preference theo khu vực, URL là nguồn active route. Mobile dùng một navigation drawer; panel phụ chuyển thành collapsible. Mục tiêu 320 CSS px, touch target chính 44px.
+- WEB-02 chỉ dựng khung và dùng lại demo WEB-01; PDF sync, quiz engine, practice engine và nội dung chi tiết giữ ở milestone tương ứng. Không bắt buộc screenshot nghiệm thu; PO trực tiếp review Vercel Preview. Không chốt Firebase/BE, không cài SDK backend.
