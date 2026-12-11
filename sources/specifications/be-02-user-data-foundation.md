@@ -1,6 +1,14 @@
-# BE-02 — User Data Foundation v1.0
+# BE-02 — User Data Foundation v1.1
 
 PO approved 2026-12-11. Dependency BE-01 INTEGRATED. Task ID BE-02, branch feat/be-02-user-data, PR into dev. This specification supersedes BE-01 temporary learning-data boundaries and previous guest restore/import retry proposals ONLY within BE-02. Do not reopen BE-01. No production release authority.
+
+## Execution gate — PO scope restriction (2026-12-11, v1.1)
+
+The full BE-02 business rules and logical architecture remain the approved design baseline, but **only checkpoint BE-02.1 is authorized for implementation now**. This gate overrides any broader execution wording below. BE-02.2–BE-02.9 are on HOLD until the PO approves the physical PostgreSQL schema, ERD, IndexedDB physical schema, detailed API contract and security contract in a subsequent revision. Read latest origin/dev before starting any checkpoint and before any schema mutation; a scheduler invocation must not use a stale approval.
+
+Allowed in BE-02.1: install approved pinned Dexie/TanStack Query dependencies, configure browser-only shared QueryClient and resolved data context, domain types and narrow repository interfaces, error mapping, auth integration boundaries and tests. A minimal isolated test-only IndexedDB fixture may verify Dexie wiring; no production application object stores/indexes/migration version or provisional persisted data format may be finalized before IndexedDB schema approval. Preserve existing guest behavior and auth behavior until later checkpoint. Do not create/apply PostgreSQL migrations, RPCs, RLS/grants, seed hosted DB, production Dexie schemas, real remote persistence, guest migration, import/cleanup changes, or other BE-02.2+ work. No DEV or PROD database mutation.
+
+Use existing task ID BE-02 and deterministic branch feat/be-02-user-data. On finishing .1, commit checkpoint with test evidence, set task BLOCKED (waiting for architect/PO schema approval; not INTEGRATED), notify once, and stop. No full BE-02 PR/merge until full task authorized; optional draft PR only for checkpoint review. If branch/checkpoint already exists, reconcile with new revision, preserve valid .1 work and isolate/report any out-of-scope changes; do not destroy work or repeat .1. Do not resume beyond .1 until explicit new approved revision and recorded gate release. No recurring idle notifications.
 
 ## 1. Scope and non-goals
 
