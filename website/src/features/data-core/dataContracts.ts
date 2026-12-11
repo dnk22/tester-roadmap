@@ -188,3 +188,20 @@ export type SetBookmarkResult = Omit<Bookmark, "createdAt"> & {
   bookmarked: boolean;
   createdAt: ISODateTime | null;
 };
+export type QuizAttemptSummary = Omit<QuizAttemptDetail, "answers">;
+export type PracticeAttemptSummary = Omit<
+  PracticeAttemptDetail,
+  "resultSummary"
+>;
+export type ActivityItem = {
+  type:
+    | "LESSON_COMPLETED"
+    | "QUIZ_SUBMITTED"
+    | "PRACTICE_SUBMITTED"
+    | "BOOKMARK_SAVED"
+    | "ARTIFACT_SAVED";
+  id: string;
+  contentId: string;
+  occurredAt: ISODateTime;
+  summary: JsonObject;
+};

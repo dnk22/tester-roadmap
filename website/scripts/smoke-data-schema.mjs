@@ -12,6 +12,7 @@ import { smokePracticeStorage } from "./smoke-practice-storage.mjs";
 import { smokeIdentityTransition } from "./smoke-identity-transition.mjs";
 import { smokePendingAdmission } from "./smoke-pending-admission.mjs";
 import { smokeAccountSync } from "./smoke-account-sync.mjs";
+import { smokeHistoryStorage } from "./smoke-history-storage.mjs";
 
 const databasePath = "src/features/data-core/local/dataDatabase.ts";
 const modules = await Promise.all(
@@ -40,6 +41,10 @@ const modules = await Promise.all(
     "src/features/data-core/sync/syncInvalidation.ts",
     "src/features/data-core/sync/accountCache.ts",
     "src/features/data-core/sync/scopedAccountReads.ts",
+    "src/config/curriculum.ts",
+    "src/features/data-core/history/attemptCursor.ts",
+    "src/features/data-core/history/historyContract.ts",
+    "src/features/data-core/history/localHistory.ts",
     "src/features/data-core/identity/registrationProof.ts",
     "src/features/data-core/identity/remoteGuestImport.ts",
     "src/features/data-core/identity/transitionActions.ts",
@@ -265,6 +270,10 @@ try {
     const sync = await browser.newPage();
     await sync.goto(`http://127.0.0.1:${address.port}/`);
     await smokeAccountSync(sync);
+    await sync.close();
+    const hist = await browser.newPage();
+    await hist.goto(`http://127.0.0.1:${address.port}/`);
+    await smokeHistoryStorage(hist);
   } finally {
     await browser.close();
   }

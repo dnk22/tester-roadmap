@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { LEVELS, PHASES } from "../src/config/curriculum.ts";
 import { QUANTITY_RANGE } from "../src/labs/checkQuantity.ts";
 
 const content = new URL("../src/content/", import.meta.url);
@@ -117,3 +118,30 @@ if (process.argv.includes("--write")) {
   );
 }
 console.log(`Verified ${rows.length} BE-02 demo definitions.`);
+
+// The history RPC's accepted planned scope IDs come from the authored curriculum.
+const historyMigration = await readFile(
+  new URL(
+    "../../supabase/migrations/20261211182828_be02_history_analytics.sql",
+    import.meta.url,
+  ),
+  "utf8",
+);
+for (const [type, registry] of [
+  ["LEVEL", LEVELS],
+  ["PHASE", PHASES],
+]) {
+  const expected = registry.map(({ id }) => "'" + id + "'").join(",");
+  if (
+    !historyMigration.includes(
+      "p_scope_type='" +
+        type +
+        "' and p_scope_id <> all (array[" +
+        expected +
+        "])",
+    )
+  )
+    throw new Error(
+      "History scope list differs from the curriculum registry: " + type,
+    );
+}
