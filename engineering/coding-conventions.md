@@ -1,4 +1,4 @@
-# Engineering — Coding Conventions v1.4
+# Engineering — Coding Conventions v1.5
 
 ## 1. Design principles
 
@@ -59,3 +59,7 @@ Use the official Supabase browser SDK singleton and a minimal Zustand auth state
 ## 11. User Data Foundation (BE-02)
 
 Use narrow domain repository interfaces, shared hooks/services and resolved auth/data context; local Dexie and remote Supabase implementations, no per-component Guest/Account branching. Guest IndexedDB is authoritative; no persistent guest query cache. Account PostgreSQL is authoritative; one browser QueryClient per document, UID-scoped selected persistent cache, bounded pending writes and idempotent server operations. Zustand only for application state. Do not duplicate data in stores. Never write guest while auth is unresolved. Fence obsolete requests, partition data by identity, clear all local learning data on successful login/register/logout, keep browser preferences. Register import one shot even if failure, no pending/retry import, no existing-account merge. Backend owns status/score, transactions, RLS/grants and validation; Lesson Quiz >=50% completion, no manual reset. No GET side effects. Keep stable IDs/revision independent of content provider; demo fixtures only until Content Architecture approved. Central retention (100 quiz/50 practice, 100 recent activity display), preserve aggregates/artifacts and deduplication. No billing, CMS, full engines or official curriculum in BE-02. Follow detailed [BE-02 specification](../sources/specifications/be-02-user-data-foundation.md).
+
+## 12. BE-02 physical database and API contracts
+
+Follow the five normative v1.2 appendices linked from BE-02 spec. PostgreSQL snake_case, TEXT+CHECK, UUID, UTC, named constraints; no unilateral table/column/type/default/key/index or API signature changes. IndexedDB testerlab-data v1 exact 15 stores; shared DTO/repository mapping. Explicit api schema grants, owner RLS, security-invoker reads, least-privilege private write functions, per-user transaction lock and compact idempotency receipts, one-shot signup proof. Separate database CI, reproducible versioned migrations, local validation and architect review before verified DEV apply; no hosted reset or PROD. Preserve BE-02.1 checkpoint and continue .2–.9; no full engines/CMS.

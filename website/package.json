@@ -15,7 +15,8 @@
     "test": "node --test tests/*.test.ts tests/*.test.mjs",
     "smoke": "node scripts/smoke.mjs",
     "smoke:auth": "node scripts/smoke-auth.mjs",
-    "smoke:data-core": "node scripts/smoke-data-core.mjs"
+    "smoke:data-core": "node scripts/smoke-data-core.mjs",
+    "smoke:data-schema": "node scripts/smoke-data-schema.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",

@@ -1,5 +1,10 @@
 project_id = "testerlab-local"
 
+[api]
+enabled = true
+schemas = ["api"]
+max_rows = 1000
+
 [auth]
 enabled = true
 site_url = "http://127.0.0.1:4321"

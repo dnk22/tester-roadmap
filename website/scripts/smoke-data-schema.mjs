@@ -1,0 +1,185 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { once } from "node:events";
+import { chromium } from "playwright";
+import ts from "typescript";
+
+const source = await readFile(
+  new URL("../src/features/data-core/local/dataDatabase.ts", import.meta.url),
+  "utf8",
+);
+const databaseModule = ts.transpileModule(source, {
+  compilerOptions: {
+    target: ts.ScriptTarget.ES2022,
+    module: ts.ModuleKind.ESNext,
+  },
+}).outputText;
+const dexieModule = await readFile(
+  new URL("./dist/dexie.mjs", import.meta.resolve("dexie")),
+);
+const files = new Map([
+  [
+    "/",
+    [
+      "text/html; charset=utf-8",
+      `<!doctype html><title>Isolated schema test</title><script type="importmap">{"imports":{"dexie":"/dexie.mjs"}}</script>`,
+    ],
+  ],
+  ["/database.mjs", ["text/javascript", databaseModule]],
+  ["/dexie.mjs", ["text/javascript", dexieModule]],
+]);
+const server = createServer((request, response) => {
+  const file = files.get(request.url);
+  if (!file) {
+    response.writeHead(404).end();
+    return;
+  }
+  response.writeHead(200, { "Content-Type": file[0] }).end(file[1]);
+});
+server.listen(0, "127.0.0.1");
+await once(server, "listening");
+
+try {
+  const address = server.address();
+  assert.ok(address && typeof address === "object");
+  const browser = await chromium.launch({
+    executablePath: process.env.SMOKE_CHROMIUM,
+  });
+  try {
+    const page = await browser.newPage();
+    await page.goto(`http://127.0.0.1:${address.port}/`);
+    const result = await page.evaluate(async () => {
+      const { getUserDataDatabase, UserDataDatabase } =
+        await import("/database.mjs");
+      const db = getUserDataDatabase();
+      const reused = db === getUserDataDatabase();
+      await db.open();
+      const idb = db.backendDB();
+      const tx = idb.transaction([...idb.objectStoreNames], "readonly");
+      const stores = Object.fromEntries(
+        [...idb.objectStoreNames].map((name) => {
+          const store = tx.objectStore(name);
+          return [
+            name,
+            {
+              key: store.keyPath,
+              indexes: Object.fromEntries(
+                [...store.indexNames].map((index) => [
+                  index,
+                  store.index(index).keyPath,
+                ]),
+              ),
+            },
+          ];
+        }),
+      );
+      await db.guestBookmarks.add({
+        targetType: "LESSON",
+        targetId: "demo-fixture",
+        createdAt: 42,
+      });
+      try {
+        await db.transaction(
+          "rw",
+          [db.metadata, db.guestBookmarks],
+          async () => {
+            await db.metadata.add({ key: "rollback-sentinel", value: true });
+            await db.guestBookmarks.add({
+              targetType: "LESSON",
+              targetId: "demo-fixture",
+              createdAt: 43,
+            });
+          },
+        );
+        throw new Error("duplicate compound key unexpectedly succeeded");
+      } catch (error) {
+        if (error.name !== "ConstraintError") throw error;
+      }
+      const rolledBack =
+        (await db.metadata.get("rollback-sentinel")) === undefined;
+      db.close();
+      const reopened = new UserDataDatabase();
+      const persisted = await reopened.guestBookmarks.get([
+        "LESSON",
+        "demo-fixture",
+      ]);
+      await reopened.delete();
+      return {
+        name: idb.name,
+        version: db.verno,
+        reused,
+        stores,
+        rolledBack,
+        persisted,
+      };
+    });
+
+    const layout = {
+      guestLessonProgress: ["lessonId", "status", "lastAccessedAt"],
+      guestQuestionProgress: ["questionId", "lastResult"],
+      guestQuizAttempts: [
+        "id",
+        ["submittedAt", "id"],
+        ["scopeType", "scopeId", "submittedAt", "id"],
+      ],
+      guestPracticeProgress: ["practiceId", "completionStatus"],
+      guestPracticeAttempts: [
+        "id",
+        ["submittedAt", "id"],
+        ["practiceId", "submittedAt", "id"],
+      ],
+      guestArtifacts: ["id", "practiceId", ["updatedAt", "id"]],
+      guestBookmarks: [
+        ["targetType", "targetId"],
+        ["createdAt", "targetType", "targetId"],
+      ],
+      guestActivityDaily: ["activityDate"],
+      guestOperationReceipts: ["operationId", "processedAt"],
+      accountCache: [["userId", "cacheKey"], "userId", "expiresAt"],
+      pendingOperations: [
+        "operationId",
+        ["userId", "createdAt"],
+        ["userId", "status"],
+        "nextRetryAt",
+      ],
+      quizDrafts: [["ownerKey", "draftKey"], "ownerKey", "updatedAt"],
+      practiceDrafts: [["ownerKey", "practiceId"], "ownerKey", "updatedAt"],
+      metadata: ["key"],
+      legacyMigrationEvidence: ["eventId", "kind", "contentId"],
+    };
+    const stores = Object.fromEntries(
+      Object.entries(layout).map(([name, [key, ...indexes]]) => [
+        name,
+        {
+          key,
+          indexes: Object.fromEntries(
+            indexes.map((index) => [
+              Array.isArray(index) ? "[" + index.join("+") + "]" : index,
+              index,
+            ]),
+          ),
+        },
+      ]),
+    );
+    assert.deepEqual(result, {
+      name: "testerlab-data",
+      version: 1,
+      reused: true,
+      stores,
+      rolledBack: true,
+      persisted: {
+        targetType: "LESSON",
+        targetId: "demo-fixture",
+        createdAt: 42,
+      },
+    });
+    console.log(
+      "IndexedDB v1: 15 stores, compound keys/indexes, rollback, reopen & persistence passed.",
+    );
+  } finally {
+    await browser.close();
+  }
+} finally {
+  server.close();
+}
