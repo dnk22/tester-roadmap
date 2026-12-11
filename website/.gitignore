@@ -1,0 +1,8 @@
+.astro/
+dist/
+node_modules/
+playwright-report/
+test-results/
+public/documents/
+.env
+.env.*
