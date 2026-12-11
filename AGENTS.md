@@ -21,7 +21,7 @@ Approved scope and the latest applicable milestone specification govern implemen
 
 ## Architecture and repository
 
-- Keep website/ independent, Astro + Starlight + React + TypeScript, pnpm, static output. Astro-first; React islands only where interactive state is necessary. No global store, backend, auth, CMS, Tailwind or framework swap without approval.
+- Keep website/ independent, Astro + Starlight + React + TypeScript, pnpm, static output. Retain Astro + Starlight + React (PO-approved option A, 2026-12-11). Astro-first for content and layout; React islands at feature/workspace boundaries for complex interactive flows. Retain Starlight public APIs, content collections, search and theme; no migration or blanket UI rewrite. No global store, backend, auth, CMS, Tailwind or framework swap without approval.
 - Root docs/ contains PDF deliverables only; sources/ holds approved specification/PDF source Markdown; engineering/ holds development guides and prompts. Starlight content/docs/ inside website/ is separate. Lesson web content is richer than its PDF summary; specification PDFs retain complete scope.
 - Maintain one curriculum registry and one question bank. Stable IDs and validated references drive routes/navigation; no duplicate quiz data. Use demo fixtures clearly labeled; do not publish unapproved lessons.
 - Use supported framework APIs, not private imports or patched node_modules. Prefer built-ins, small components and actual reuse over speculative abstractions.
@@ -44,7 +44,7 @@ WEB-01 and WEB-02 (including .12/.13) are merged into main; post-WEB-02 developm
 ## Shared UI and internationalization (WEB-02.13)
 
 - Check components/ui before implementing a new control. Shared UI must not import feature code. Keep tokens in styles/tokens.css, reusable primitives in styles/ui.css, framework/global rules in foundation.css, and feature layout in scoped CSS. Do not hardcode theme colors in feature components.
-- Astro-first; React islands reuse the same CSS and tokens. Do not create duplicate design systems or speculative wrappers. Use semantic HTML, accessible labels, keyboard and focus management, pointer for interactive controls, and reduced motion. Prefer existing dependencies.
+- Astro-first for content; React islands may contain a complete interactive feature with shared local state. Reuse the same CSS and tokens; create React UI wrappers only for concrete needs. Do not create duplicate design systems or speculative wrappers. Use semantic HTML, accessible labels, keyboard and focus management, pointer for interactive controls, and reduced motion. Prefer existing dependencies.
 - Localize application UI through typed i18n message keys. Preserve stable IDs and guest learning data on language changes. Do not claim untranslated lessons/questions are English. Use explicit Vietnamese fallback. Maintain Starlight search and theme behavior.
 
 ## Scheduled execution and task identity

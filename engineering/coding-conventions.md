@@ -1,4 +1,4 @@
-# Engineering — Coding Conventions v1.1
+# Engineering — Coding Conventions v1.2
 
 ## 1. Design principles
 
@@ -47,3 +47,7 @@ After WEB-02, main is the production/release branch and dev is the integration/p
 ## 8. Shared UI and locale conventions
 
 UI primitives live in components/ui; layout and feature components compose them. Reuse first; no feature dependencies from UI primitives. Astro-first, shared CSS classes for React; extract only with actual reuse. Use design tokens, native controls, keyboard/focus, visible states and reduced motion. Separate styles/tokens.css, foundation.css and ui.css. Use typed i18n messages for UI labels and feedback; locale preference is independent of guest data. Vietnamese content fallback is explicit; no duplicate curriculum IDs. Do not fork Starlight theme or search.
+
+## 9. FE architecture decision — retain Astro + Starlight + React
+
+PO approved option A on 2026-12-11. Keep existing Astro static rendering, Starlight public extension points, MD/MDX collections, Pagefind, route metadata and theme. No framework migration or speculative refactor is authorized. Astro owns content/layout; React owns interactive feature/workspace state. Use one coherent React root for a quiz or complex practice workspace when controls need shared state; avoid splitting tightly coupled controls into independent islands. React Context is scoped to its root; cross-island auth/progress/state and server-state libraries require a separately approved application/data architecture. Prefer local state and pure TypeScript services; no new global store or dependency by this decision alone. Reuse shared CSS/tokens; add React UI wrappers only for real usage, not wholesale duplication. Keep learning content and stable IDs independent of UI and backend. Preserve guest data, accessibility, no-JS reading, and existing validation gates. Backend provider, auth, persistence and integration remain DRAFT until separately approved.
