@@ -1,5 +1,9 @@
 import { useId, useState, type SubmitEvent } from "react";
-import { readGuest, recordGuest, summarizeGuest } from "../utils/guestProgress.ts";
+import {
+  readGuest,
+  recordGuest,
+  summarizeGuest,
+} from "../utils/guestProgress.ts";
 import { checkQuantity } from "./checkQuantity.ts";
 
 const MESSAGES = {
@@ -24,7 +28,9 @@ export default function RangeCheck({ practiceId }: { practiceId: string }) {
     event.preventDefault();
     const outcome = checkQuantity(value);
     setResult(outcome);
-    setStorageError(!recordGuest({ kind: "practice-executed", id: practiceId, outcome }));
+    setStorageError(
+      !recordGuest({ kind: "practice-executed", id: practiceId, outcome }),
+    );
   }
   function reset() {
     setValue("");
@@ -32,8 +38,12 @@ export default function RangeCheck({ practiceId }: { practiceId: string }) {
     setStorageError(false);
   }
   function complete() {
-    const alreadyCompleted = summarizeGuest(readGuest().data?.events ?? []).practices.has(practiceId);
-    const saved = alreadyCompleted || recordGuest({ kind: "practice-completed", id: practiceId });
+    const alreadyCompleted = summarizeGuest(
+      readGuest().data?.events ?? [],
+    ).practices.has(practiceId);
+    const saved =
+      alreadyCompleted ||
+      recordGuest({ kind: "practice-completed", id: practiceId });
     setCompleted(saved);
     setStorageError(!saved);
   }
@@ -61,10 +71,17 @@ export default function RangeCheck({ practiceId }: { practiceId: string }) {
       <p role="status" data-feedback={result && FEEDBACK[result]}>
         {result ? MESSAGES[result] : "Chưa chạy mô phỏng."}
       </p>
-      <button type="button" className="secondary" disabled={!result || result === "invalid" || completed} onClick={complete}>
+      <button
+        type="button"
+        className="secondary"
+        disabled={!result || result === "invalid" || completed}
+        onClick={complete}
+      >
         {completed ? "Đã lưu hoàn thành Demo" : "Đánh dấu hoàn thành Demo"}
       </button>
-      {storageError && <p role="status">Không thể lưu lịch sử trên trình duyệt này.</p>}
+      {storageError && (
+        <p role="status">Không thể lưu lịch sử trên trình duyệt này.</p>
+      )}
     </form>
   );
 }

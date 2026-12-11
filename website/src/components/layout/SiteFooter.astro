@@ -28,7 +28,12 @@ const lessons =
     <ContentList items={lessons.map(({ href, data }) => ({ ...data, href }))} />
   </section>
 )}
-{currentLesson && <LessonCompletion lessonId={currentLesson.data.lessonId} demo={currentLesson.data.status === "demo"} />}
+{currentLesson && (
+  <LessonCompletion
+    lessonId={currentLesson.data.lessonId}
+    demo={currentLesson.data.status === "demo"}
+  />
+)}
 {(previous || next) && (
   <nav class="lesson-neighbors" aria-label="Bài trước và bài tiếp theo">
     {previous && (

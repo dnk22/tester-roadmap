@@ -2,8 +2,16 @@ export const GUEST_KEY = "testerlab.guest.v1";
 export const GUEST_CHANGED = "testerlab:guest-changed";
 
 type Action =
-  | { kind: "lesson-opened" | "lesson-completed" | "practice-completed"; id: string }
-  | { kind: "question-answered"; id: string; answerIds: string[]; correct: boolean }
+  | {
+      kind: "lesson-opened" | "lesson-completed" | "practice-completed";
+      id: string;
+    }
+  | {
+      kind: "question-answered";
+      id: string;
+      answerIds: string[];
+      correct: boolean;
+    }
   | { kind: "practice-executed"; id: string; outcome: string };
 
 export type GuestEvent = Action & { eventId: string; at: string };
@@ -24,7 +32,8 @@ function isEvent(value: unknown): value is GuestEvent {
     typeof value.eventId !== "string" ||
     typeof value.at !== "string" ||
     !Number.isFinite(Date.parse(value.at))
-  ) return false;
+  )
+    return false;
   switch (value.kind) {
     case "lesson-opened":
     case "lesson-completed":
@@ -53,7 +62,8 @@ export function decodeGuest(raw: string | null): GuestData | null {
     typeof data.guestId !== "string" ||
     !Array.isArray(data.events) ||
     !data.events.every(isEvent)
-  ) throw new Error("Unsupported guest data");
+  )
+    throw new Error("Unsupported guest data");
   return {
     schemaVersion: 1,
     guestId: data.guestId,
@@ -63,16 +73,25 @@ export function decodeGuest(raw: string | null): GuestData | null {
 
 export function summarizeGuest(events: readonly GuestEvent[]) {
   return {
-    lessons: new Set(events.filter((e) => e.kind === "lesson-completed").map((e) => e.id)),
-    questions: new Set(events.filter((e) => e.kind === "question-answered").map((e) => e.id)),
-    practices: new Set(events.filter((e) => e.kind === "practice-completed").map((e) => e.id)),
+    lessons: new Set(
+      events.filter((e) => e.kind === "lesson-completed").map((e) => e.id),
+    ),
+    questions: new Set(
+      events.filter((e) => e.kind === "question-answered").map((e) => e.id),
+    ),
+    practices: new Set(
+      events.filter((e) => e.kind === "practice-completed").map((e) => e.id),
+    ),
     lastLesson: events.findLast((e) => e.kind === "lesson-opened")?.id,
   };
 }
 
 export function readGuest() {
   try {
-    return { data: decodeGuest(localStorage.getItem(GUEST_KEY)), available: true };
+    return {
+      data: decodeGuest(localStorage.getItem(GUEST_KEY)),
+      available: true,
+    };
   } catch {
     return { data: null, available: false };
   }
@@ -89,9 +108,18 @@ export function recordGuest(action: Action): boolean {
       action.kind === "lesson-completed" ||
       action.kind === "practice-completed"
     ) {
-      if (data.events.some((event) => event.kind === action.kind && event.id === action.id)) return true;
+      if (
+        data.events.some(
+          (event) => event.kind === action.kind && event.id === action.id,
+        )
+      )
+        return true;
     }
-    data.events.push({ ...action, at: new Date().toISOString(), eventId: crypto.randomUUID() });
+    data.events.push({
+      ...action,
+      at: new Date().toISOString(),
+      eventId: crypto.randomUUID(),
+    });
     localStorage.setItem(GUEST_KEY, JSON.stringify(data));
     window.dispatchEvent(new Event(GUEST_CHANGED));
     return true;

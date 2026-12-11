@@ -13,7 +13,14 @@ export default function DemoQuestion({ question }: { question: Question }) {
     event.preventDefault();
     if (selected && !submitted) {
       setSubmitted(true);
-      setStorageError(!recordGuest({ kind: "question-answered", id: question.id, answerIds: [selected], correct }));
+      setStorageError(
+        !recordGuest({
+          kind: "question-answered",
+          id: question.id,
+          answerIds: [selected],
+          correct,
+        }),
+      );
     }
   }
 
@@ -57,7 +64,9 @@ export default function DemoQuestion({ question }: { question: Question }) {
           ? `${correct ? "Chính xác." : "Chưa đúng."} ${question.explanation}`
           : ""}
       </p>
-      {storageError && <p role="status">Không thể lưu lịch sử trên trình duyệt này.</p>}
+      {storageError && (
+        <p role="status">Không thể lưu lịch sử trên trình duyệt này.</p>
+      )}
     </form>
   );
 }

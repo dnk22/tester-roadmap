@@ -1,5 +1,10 @@
 ---
-import { BookOpen, ClipboardList, FlaskConical, ChartNoAxesCombined } from "@lucide/astro";
+import {
+  BookOpen,
+  ClipboardList,
+  FlaskConical,
+  ChartNoAxesCombined,
+} from "@lucide/astro";
 import {
   getRelatedLinks,
   getSection,
@@ -25,21 +30,30 @@ const phase =
     ({ id }) => content.phasePages[section?.id ?? "learn"][id] === path,
   )?.id;
 const links = content ? getRelatedLinks(lessonIds, content, phase) : {};
-const icons = { learn: BookOpen, review: ClipboardList, practice: FlaskConical };
+const icons = {
+  learn: BookOpen,
+  review: ClipboardList,
+  practice: FlaskConical,
+};
 ---
 
 <nav aria-label="Khu vực website" class="section-links">
   {SECTIONS.map(({ id, label, href }) => {
     const Icon = icons[id];
-    return <a
-      href={id === section?.id ? href : (links[id] ?? href)}
-      aria-current={id === section?.id ? "true" : undefined}
-    >
-      <Icon size={17} aria-hidden="true" />
-      <span>{label}</span>
-    </a>;
+    return (
+      <a
+        href={id === section?.id ? href : (links[id] ?? href)}
+        aria-current={id === section?.id ? "true" : undefined}
+      >
+        <Icon size={17} aria-hidden="true" />
+        <span>{label}</span>
+      </a>
+    );
   })}
-  <a href="/progress/" aria-current={path === "/progress/" ? "true" : undefined}>
+  <a
+    href="/progress/"
+    aria-current={path === "/progress/" ? "true" : undefined}
+  >
     <ChartNoAxesCombined size={17} aria-hidden="true" />
     <span>Tiến độ</span>
   </a>
@@ -72,7 +86,11 @@ const icons = { learn: BookOpen, review: ClipboardList, practice: FlaskConical }
     font-weight: 700;
   }
   @media (1024px <= width < 1200px) {
-    a { padding-inline: 8px; font-size: 13px; gap: 5px; }
+    a {
+      padding-inline: 8px;
+      font-size: 13px;
+      gap: 5px;
+    }
   }
   @media (width < 1024px) {
     .section-links {

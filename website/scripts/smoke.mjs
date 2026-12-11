@@ -137,10 +137,14 @@ try {
     await page.getByRole("link", { name: "Bắt đầu học" }).click();
     assert.equal(new URL(page.url()).pathname, "/getting-started/");
     await go("/login/");
-    await page.getByRole("heading", { name: "Đăng nhập để tiếp tục học" }).waitFor();
+    await page
+      .getByRole("heading", { name: "Đăng nhập để tiếp tục học" })
+      .waitFor();
     await page.getByRole("link", { name: "Đăng ký", exact: true }).click();
     assert.equal(new URL(page.url()).pathname, "/register/");
-    await page.getByRole("heading", { name: "Tạo tài khoản TesterLab" }).waitFor();
+    await page
+      .getByRole("heading", { name: "Tạo tài khoản TesterLab" })
+      .waitFor();
     await go("/roadmap/");
     assert.equal(await page.locator("main [id^='phase-']").count(), 12);
     assert.equal(await page.locator("main .level-card").count(), 5);
@@ -300,7 +304,13 @@ try {
     }
     await go("/progress/");
     await page.getByText("Hoạt động Demo:", { exact: false }).waitFor();
-    assert.ok(await page.evaluate(() => JSON.parse(localStorage.getItem("testerlab.guest.v1") || "{}").events?.some((event) => event.kind === "lesson-completed")));
+    assert.ok(
+      await page.evaluate(() =>
+        JSON.parse(
+          localStorage.getItem("testerlab.guest.v1") || "{}",
+        ).events?.some((event) => event.kind === "lesson-completed"),
+      ),
+    );
     assert.deepEqual(errors, []);
     console.log(
       `${device.name}: ${paths.length} URLs, 7 section refreshes, sidebar/drawer, panel collapse, TOC, two images, reference, hydration ×3, quiz, workspace/reset, theme and zero runtime errors.`,

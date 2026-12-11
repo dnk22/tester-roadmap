@@ -24,7 +24,13 @@ export function getProgressCatalog(content: SiteContent) {
     href,
     demo: data.status === "demo",
   }));
-  return { lessons, questions, practices, levels: content.levels, phases: content.phases };
+  return {
+    lessons,
+    questions,
+    practices,
+    levels: content.levels,
+    phases: content.phases,
+  };
 }
 
 export type ProgressCatalog = ReturnType<typeof getProgressCatalog>;

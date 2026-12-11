@@ -14,11 +14,13 @@ const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
   <header class="shell-header">
     <slot name="header" />
   </header>
-  {!bare && <noscript>
-    <div class="no-js-nav">
-      <SectionLinks />
-    </div>
-  </noscript>}
+  {!bare && (
+    <noscript>
+      <div class="no-js-nav">
+        <SectionLinks />
+      </div>
+    </noscript>
+  )}
   <div class="shell-grid">
     {hasSidebar && (
       <div class="sidebar-dock" data-sidebar-dock>
@@ -36,27 +38,29 @@ const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
       <slot />
     </div>
   </div>
-  {!bare && <dialog id="site-menu" aria-labelledby="site-menu-label">
-    <div class="drawer-title">
-      <strong id="site-menu-label">Điều hướng TesterLab</strong>
-      <form method="dialog">
-        <button
-          type="submit"
-          class="shell-icon"
-          aria-label="Đóng menu"
-          autofocus
-        >
-          <X size={22} aria-hidden="true" />
-        </button>
-      </form>
-    </div>
-    <SectionLinks />
-    <div data-drawer-tree></div>
-    <div class="drawer-footer">
-      <a href="/login/">Đăng nhập</a>
-      <SocialIcons />
-    </div>
-  </dialog>}
+  {!bare && (
+    <dialog id="site-menu" aria-labelledby="site-menu-label">
+      <div class="drawer-title">
+        <strong id="site-menu-label">Điều hướng TesterLab</strong>
+        <form method="dialog">
+          <button
+            type="submit"
+            class="shell-icon"
+            aria-label="Đóng menu"
+            autofocus
+          >
+            <X size={22} aria-hidden="true" />
+          </button>
+        </form>
+      </div>
+      <SectionLinks />
+      <div data-drawer-tree></div>
+      <div class="drawer-footer">
+        <a href="/login/">Đăng nhập</a>
+        <SocialIcons />
+      </div>
+    </dialog>
+  )}
 </div>
 
 <script>

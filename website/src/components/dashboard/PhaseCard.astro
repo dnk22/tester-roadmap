@@ -4,33 +4,54 @@ import type { SiteContent } from "../../utils/siteContent.ts";
 import TechnicalIllustration from "./TechnicalIllustration.astro";
 
 const { content } = Astro.props as { content: SiteContent };
-const published = content.learn.filter(({ data }) => data.status === "published");
-const available = content.phases.filter(({ id }) => published.some(({ data }) => data.phaseId === id));
+const published = content.learn.filter(
+  ({ data }) => data.status === "published",
+);
+const available = content.phases.filter(({ id }) =>
+  published.some(({ data }) => data.phaseId === id),
+);
 const phases = available.length ? available : content.phases.slice(0, 1);
 const demos = content.learn.filter(({ data }) => data.status === "demo");
 ---
 
 {phases.map((phase, index) => (
-  <section class="tl-card phase-card" data-current-phase={phase.id} hidden={index > 0}>
+  <section
+    class="tl-card phase-card"
+    data-current-phase={phase.id}
+    hidden={index > 0}
+  >
     <div class="phase-head">
       <div>
-        <span class="tl-eyebrow">{content.levels.find(({ id }) => id === phase.levelId)?.title} · Phase {String(phase.order).padStart(2, "0")}</span>
+        <span class="tl-eyebrow">
+          {content.levels.find(({ id }) => id === phase.levelId)?.title} · Phase{" "}
+          {String(phase.order).padStart(2, "0")}
+        </span>
         <h2>{phase.title}</h2>
       </div>
-      <a class="tl-button secondary" href={content.phasePages.learn[phase.id] ?? `/learn/#${phase.id}`}>Xem phase <ArrowRight size={15} aria-hidden="true" /></a>
+      <a
+        class="tl-button secondary"
+        href={content.phasePages.learn[phase.id] ?? `/learn/#${phase.id}`}
+      >
+        Xem phase <ArrowRight size={15} aria-hidden="true" />
+      </a>
     </div>
     {published.some(({ data }) => data.phaseId === phase.id) ? (
       <div class="lesson-grid">
-        {published.filter(({ data }) => data.phaseId === phase.id).map(({ data, href }) => (
-          <a class="lesson-tile" href={href}>
-            <TechnicalIllustration variant="flow" />
-            <strong>{data.title}</strong>
-            <span data-lesson-state={data.lessonId}>Chưa hoàn thành</span>
-          </a>
-        ))}
+        {published
+          .filter(({ data }) => data.phaseId === phase.id)
+          .map(({ data, href }) => (
+            <a class="lesson-tile" href={href}>
+              <TechnicalIllustration variant="flow" />
+              <strong>{data.title}</strong>
+              <span data-lesson-state={data.lessonId}>Chưa hoàn thành</span>
+            </a>
+          ))}
       </div>
     ) : (
-      <p class="tl-muted">Nội dung chính thức đang được chuẩn bị. Khám phá lộ trình hoặc trải nghiệm các bài Demo bên dưới.</p>
+      <p class="tl-muted">
+        Nội dung chính thức đang được chuẩn bị. Khám phá lộ trình hoặc trải
+        nghiệm các bài Demo bên dưới.
+      </p>
     )}
     {!available.length && demos.length > 0 && (
       <div class="lesson-grid">
@@ -39,7 +60,9 @@ const demos = content.learn.filter(({ data }) => data.status === "demo");
             <TechnicalIllustration variant="api" />
             <span class="tl-eyebrow">Demo kỹ thuật</span>
             <strong>{data.title}</strong>
-            <span data-lesson-state={data.lessonId}><BookOpen size={14} aria-hidden="true" /> Xem Demo</span>
+            <span data-lesson-state={data.lessonId}>
+              <BookOpen size={14} aria-hidden="true" /> Xem Demo
+            </span>
           </a>
         ))}
       </div>
@@ -48,12 +71,50 @@ const demos = content.learn.filter(({ data }) => data.status === "demo");
 ))}
 
 <style>
-  .phase-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  h2 { font-size: 18px; }
-  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; margin-top: 16px; }
-  .lesson-tile { display: grid; gap: 8px; padding: 12px; border: 1px solid transparent; border-radius: 12px; background: var(--tl-bg); color: var(--tl-text); text-decoration: none; transition: border-color 150ms, transform 150ms; }
-  .lesson-tile:hover { border-color: var(--tl-accent); transform: translateY(-2px); }
-  .lesson-tile strong { font-size: 14px; }
-  .lesson-tile span { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--tl-muted); }
-  .lesson-tile [data-completed="true"] { color: var(--tl-success); }
+  .phase-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .lesson-tile {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--tl-bg);
+    color: var(--tl-text);
+    text-decoration: none;
+    transition:
+      border-color 150ms,
+      transform 150ms;
+  }
+  .lesson-tile:hover {
+    border-color: var(--tl-accent);
+    transform: translateY(-2px);
+  }
+  .lesson-tile strong {
+    font-size: 14px;
+  }
+  .lesson-tile span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--tl-muted);
+  }
+  .lesson-tile [data-completed="true"] {
+    color: var(--tl-success);
+  }
 </style>

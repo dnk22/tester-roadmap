@@ -7,14 +7,28 @@ import { getSiteContent } from "../utils/siteContent.ts";
 const catalog = getProgressCatalog(await getSiteContent());
 ---
 
-<StarlightPage frontmatter={{ title: "Tiến độ học tập", template: "splash", tableOfContents: false, pagefind: false }}>
+<StarlightPage
+  frontmatter={{
+    title: "Tiến độ học tập",
+    template: "splash",
+    tableOfContents: false,
+    pagefind: false,
+  }}
+>
   <div class="progress-page">
     <GuestSummary catalog={catalog} detailed />
-    <a class="tl-button secondary" href="/learn/">Tiếp tục học tập</a>
+    <a class="tl-button secondary" href="/learn/">
+      Tiếp tục học tập
+    </a>
   </div>
 </StarlightPage>
 
 <style>
-  .progress-page { display: grid; gap: 20px; }
-  .progress-page > a { justify-self: start; }
+  .progress-page {
+    display: grid;
+    gap: 20px;
+  }
+  .progress-page > a {
+    justify-self: start;
+  }
 </style>

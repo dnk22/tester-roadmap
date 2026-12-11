@@ -10,16 +10,24 @@ const { lessonId, demo } = Astro.props as { lessonId: string; demo: boolean };
 </div>
 
 <script>
-  import { readGuest, recordGuest, summarizeGuest } from "../../utils/guestProgress.ts";
+  import {
+    readGuest,
+    recordGuest,
+    summarizeGuest,
+  } from "../../utils/guestProgress.ts";
 
-  for (const root of document.querySelectorAll<HTMLElement>("[data-lesson-completion]")) {
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-lesson-completion]",
+  )) {
     const id = root.dataset.lessonCompletion;
     const button = root.querySelector<HTMLButtonElement>("[data-complete]");
     const status = root.querySelector<HTMLElement>("[data-completion-status]");
     if (!id || !button || !status) continue;
     const opened = recordGuest({ kind: "lesson-opened", id });
     const update = () => {
-      const completed = summarizeGuest(readGuest().data?.events ?? []).lessons.has(id);
+      const completed = summarizeGuest(
+        readGuest().data?.events ?? [],
+      ).lessons.has(id);
       button.disabled = completed;
       status.textContent = completed ? "Đã lưu tiến độ trên trình duyệt." : "";
     };
@@ -27,7 +35,9 @@ const { lessonId, demo } = Astro.props as { lessonId: string; demo: boolean };
     if (!opened) status.textContent = "Không thể lưu trên trình duyệt này.";
     button.addEventListener("click", () => {
       if (recordGuest({ kind: "lesson-completed", id })) update();
-      else status.textContent = "Không thể lưu tiến độ. Hãy kiểm tra bộ nhớ trình duyệt.";
+      else
+        status.textContent =
+          "Không thể lưu tiến độ. Hãy kiểm tra bộ nhớ trình duyệt.";
     });
   }
 </script>

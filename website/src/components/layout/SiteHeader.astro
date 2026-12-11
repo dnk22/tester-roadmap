@@ -22,17 +22,33 @@ const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
       </button>
     )}
     <a class="brand" href="/" aria-label="TesterLab — Trang chủ">
-      <span class="brand-icon"><BookOpen size={20} aria-hidden="true" /></span>
-      <span>Tester<span class="brand-accent">Lab</span></span>
+      <span class="brand-icon">
+        <BookOpen size={20} aria-hidden="true" />
+      </span>
+      <span>
+        Tester<span class="brand-accent">Lab</span>
+      </span>
     </a>
   </div>
-  {!bare && <div class="desktop-nav"><SectionLinks /></div>}
+  {!bare && (
+    <div class="desktop-nav">
+      <SectionLinks />
+    </div>
+  )}
   <div class="tools">
-    {bare ? <a class="back-home" href="/" aria-label="Về trang chủ"><ArrowLeft size={16} aria-hidden="true" /><span>Trang chủ</span></a> : <Search />}
+    {bare ? (
+      <a class="back-home" href="/" aria-label="Về trang chủ">
+        <ArrowLeft size={16} aria-hidden="true" />
+        <span>Trang chủ</span>
+      </a>
+    ) : (
+      <Search />
+    )}
     <ThemeSelect />
     {!bare && (
       <a class="account-link" href="/login/" aria-label="Đăng nhập">
-        <UserRound size={18} aria-hidden="true" /><span>Đăng nhập</span>
+        <UserRound size={18} aria-hidden="true" />
+        <span>Đăng nhập</span>
       </a>
     )}
   </div>
@@ -46,9 +62,18 @@ const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
     gap: 16px;
     height: 100%;
   }
-  .project-header.bare { grid-template-columns: 1fr auto; }
-  .brand-group, .brand, .tools { display: flex; align-items: center; }
-  .brand-group { min-width: 0; }
+  .project-header.bare {
+    grid-template-columns: 1fr auto;
+  }
+  .brand-group,
+  .brand,
+  .tools {
+    display: flex;
+    align-items: center;
+  }
+  .brand-group {
+    min-width: 0;
+  }
   .brand {
     gap: 8px;
     min-height: 44px;
@@ -59,7 +84,9 @@ const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
     text-decoration: none;
     white-space: nowrap;
   }
-  .brand-accent { color: var(--tl-accent); }
+  .brand-accent {
+    color: var(--tl-accent);
+  }
   .brand-icon {
     display: grid;
     place-items: center;
@@ -70,9 +97,15 @@ const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
     color: var(--tl-accent-foreground);
     background: var(--tl-accent);
   }
-  .desktop-nav { justify-self: center; }
-  .tools { gap: 8px; justify-self: end; }
-  .account-link, .back-home {
+  .desktop-nav {
+    justify-self: center;
+  }
+  .tools {
+    gap: 8px;
+    justify-self: end;
+  }
+  .account-link,
+  .back-home {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -86,42 +119,110 @@ const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
-    transition: background 150ms, border-color 150ms;
+    transition:
+      background 150ms,
+      border-color 150ms;
   }
-  .account-link:hover, .back-home:hover {
+  .account-link:hover,
+  .back-home:hover {
     border-color: var(--tl-accent);
     background: var(--tl-accent-surface);
   }
-  .drawer-trigger { display: none; }
+  .drawer-trigger {
+    display: none;
+  }
   @media (width < 1200px) {
-    .project-header { gap: 8px; }
-    .tools { gap: 4px; }
-    .tools :global(site-search button[data-open-modal]) { width: 44px; min-width: 44px; padding-inline: 0; justify-content: center; }
+    .project-header {
+      gap: 8px;
+    }
+    .tools {
+      gap: 4px;
+    }
+    .tools :global(site-search button[data-open-modal]) {
+      width: 44px;
+      min-width: 44px;
+      padding-inline: 0;
+      justify-content: center;
+    }
     .tools :global(site-search button[data-open-modal] span),
-    .tools :global(site-search button[data-open-modal] kbd) { display: none; }
+    .tools :global(site-search button[data-open-modal] kbd) {
+      display: none;
+    }
   }
   @media (width < 1024px) {
-    .project-header { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
-    .desktop-nav { display: none; }
-    .drawer-trigger { display: inline-grid; }
-    .account-link { width: 44px; min-height: 44px; padding: 0; }
-    .account-link span { display: none; }
+    .project-header {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px;
+    }
+    .desktop-nav {
+      display: none;
+    }
+    .drawer-trigger {
+      display: inline-grid;
+    }
+    .account-link {
+      width: 44px;
+      min-height: 44px;
+      padding: 0;
+    }
+    .account-link span {
+      display: none;
+    }
   }
   @media (width < 480px) {
-    .brand { gap: 5px; font-size: 15px; }
-    .brand-icon { width: 27px; height: 27px; }
-    .brand-icon svg { width: 17px; height: 17px; }
-    .tools { gap: 0; }
-    .tools :global(starlight-theme-select label) { width: 44px !important; height: 44px; justify-content: center; }
-    .tools :global(starlight-theme-select select) { margin: 0; width: 100%; padding: 0; position: absolute; inset: 0; color: transparent; cursor: pointer; }
-    .tools :global(starlight-theme-select option) { color: var(--tl-text); }
-    .tools :global(starlight-theme-select .label-icon) { inset-inline-start: auto; font-size: 18px; }
-    .tools :global(starlight-theme-select label > svg:last-child) { display: none; }
-    .back-home { width: 44px; padding: 0; }
-    .back-home span { display: none; }
-    .back-home::after { content: ""; }
+    .brand {
+      gap: 5px;
+      font-size: 15px;
+    }
+    .brand-icon {
+      width: 27px;
+      height: 27px;
+    }
+    .brand-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+    .tools {
+      gap: 0;
+    }
+    .tools :global(starlight-theme-select label) {
+      width: 44px !important;
+      height: 44px;
+      justify-content: center;
+    }
+    .tools :global(starlight-theme-select select) {
+      margin: 0;
+      width: 100%;
+      padding: 0;
+      position: absolute;
+      inset: 0;
+      color: transparent;
+      cursor: pointer;
+    }
+    .tools :global(starlight-theme-select option) {
+      color: var(--tl-text);
+    }
+    .tools :global(starlight-theme-select .label-icon) {
+      inset-inline-start: auto;
+      font-size: 18px;
+    }
+    .tools :global(starlight-theme-select label > svg:last-child) {
+      display: none;
+    }
+    .back-home {
+      width: 44px;
+      padding: 0;
+    }
+    .back-home span {
+      display: none;
+    }
+    .back-home::after {
+      content: "";
+    }
   }
   @media (width < 360px) {
-    .brand-icon { display: none; }
+    .brand-icon {
+      display: none;
+    }
   }
 </style>

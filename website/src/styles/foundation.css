@@ -222,7 +222,8 @@
 .progress-page {
   line-height: 1.6;
 }
-:is(.learning-dashboard, .auth-stage, .progress-page) :where(h1, h2, h3, p, ul, ol) {
+:is(.learning-dashboard, .auth-stage, .progress-page)
+  :where(h1, h2, h3, p, ul, ol) {
   margin: 0;
 }
 :is(.learning-dashboard, .auth-stage, .progress-page) [hidden] {
@@ -265,7 +266,9 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background 150ms, border-color 150ms;
+  transition:
+    background 150ms,
+    border-color 150ms;
 }
 .tl-button:hover {
   background: var(--tl-accent-hover);
@@ -280,6 +283,6 @@
   border-color: var(--tl-accent);
 }
 .tl-button:disabled {
-  opacity: .65;
+  opacity: 0.65;
   cursor: not-allowed;
 }
