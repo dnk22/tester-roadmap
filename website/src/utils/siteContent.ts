@@ -90,7 +90,28 @@ export async function getSiteContent() {
       phaseId: data.phaseId,
       href: practiceHref(data),
     }));
+  const phasePages: Record<
+    "learn" | "review" | "practice",
+    Record<string, string>
+  > = {
+    learn: {},
+    review: {},
+    practice: {},
+  };
+  for (const { id, data } of docs) {
+    if (data.draft || data.status === "planned") continue;
+    const [section, phaseId, extra] = id.split("/");
+    if (
+      (section === "learn" || section === "review" || section === "practice") &&
+      phaseId &&
+      !extra &&
+      PHASES.some((phase) => phase.id === phaseId)
+    ) {
+      phasePages[section][phaseId] = `/${id}/`;
+    }
+  }
   return {
+    phasePages,
     levels: LEVELS.toSorted((a, b) => a.order - b.order),
     phases: PHASES.toSorted((a, b) => a.order - b.order),
     learn: visibleLessons,

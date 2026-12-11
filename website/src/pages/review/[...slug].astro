@@ -9,11 +9,15 @@ import { getSiteContent } from "../../utils/siteContent.ts";
 
 export async function getStaticPaths() {
   const content = await getSiteContent();
-  return content.review.map(({ data, href }) => ({
+  return content.review.map(({ data, href, phaseId }) => ({
     params: { slug: getRouteSlug(href, "review") },
     props: {
       set: data,
-      links: getRelatedLinks(data.lessonId ? [data.lessonId] : [], content),
+      links: getRelatedLinks(
+        data.lessonId ? [data.lessonId] : [],
+        content,
+        phaseId,
+      ),
     },
   }));
 }

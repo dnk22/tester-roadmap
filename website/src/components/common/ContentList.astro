@@ -1,4 +1,5 @@
 ---
+import Badge from "../ui/Badge.astro";
 interface Props {
   items: {
     title: string;
@@ -10,25 +11,47 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-{items.length ? (
+{items.length > 0 && (
   <ul class="content-list">
     {items.map(({ title, href, status, description }) => (
       <li>
-        <a href={href}>{title}</a>
-        {status === "demo" && <small>Demo</small>}
-        {description && <p>{description}</p>}
+        <a href={href}>
+          <strong>{title}</strong>
+          {status === "demo" && <Badge tone="accent">Demo</Badge>}
+          {description && <span>{description}</span>}
+        </a>
       </li>
     ))}
   </ul>
-) : (
-  <p>Chưa có nội dung để hiển thị.</p>
 )}
 
 <style>
-  small {
-    margin-inline-start: 0.5rem;
+  .content-list {
+    display: grid;
+    list-style: none;
+    padding: 0;
+    gap: 8px;
   }
-  .content-list li p {
+  .content-list li {
     margin: 0;
+  }
+  a {
+    display: block;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--tl-border);
+    border-radius: 8px;
+    color: var(--tl-text);
+    text-decoration: none;
+  }
+  a:hover {
+    border-color: var(--tl-accent);
+    background: var(--tl-accent-surface);
+  }
+
+  span {
+    display: block;
+    color: var(--tl-muted);
+    font-size: 14px;
   }
 </style>

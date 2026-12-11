@@ -1,123 +1,137 @@
 ---
-import Search from "@astrojs/starlight/components/Search.astro";
-import SiteTitle from "@astrojs/starlight/components/SiteTitle.astro";
-import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
-import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
-import { getRelatedLinks, getSection, SECTIONS } from "../../config/navigation";
-
-import { getSiteContent } from "../../utils/siteContent.ts";
+import { Menu, ArrowLeft } from "@lucide/astro";
+import BrandLogo from "./BrandLogo.astro";
+import HeaderSearch from "./HeaderSearch.astro";
+import LanguageSelector from "./LanguageSelector.astro";
+import ThemeSelector from "./ThemeSelector.astro";
+import AccountButton from "./AccountButton.astro";
+import SectionLinks from "./SectionLinks.astro";
+import IconButton from "../ui/IconButton.astro";
+import Button from "../ui/Button.astro";
+import UiText from "../ui/UiText.astro";
 
 const path = Astro.url.pathname;
-const activeSection = getSection(path);
-const content = activeSection ? await getSiteContent() : undefined;
-const lesson = content?.learn.find(({ href }) => href === path);
-const review = content?.review.find(({ href }) => href === path);
-const practice = content?.practice.find(({ href }) => href === path);
-const lessonIds = lesson
-  ? [lesson.data.lessonId]
-  : review?.data.lessonId
-    ? [review.data.lessonId]
-    : (practice?.data.lessonIds ?? []);
-const links = content ? getRelatedLinks(lessonIds, content) : undefined;
+const bare = ["/login/", "/register/"].includes(path);
+const home = path === "/";
+const showNav = !bare && !home;
 ---
 
-<div class="project-header">
-  <div class="brand">
-    <SiteTitle />
-  </div>
-  <nav aria-label="Khu vực website">
-    {SECTIONS.map(({ id, label, href }) => (
-      <a
-        href={links?.[id] ?? href}
-        aria-current={id === activeSection?.id ? "true" : undefined}
+<div class:list={["project-header", { bare, home }]}>
+  <div class="brand-group">
+    {showNav && (
+      <IconButton
+        class="drawer-trigger"
+        variant="ghost"
+        data-open-menu
+        label="Mở menu"
+        data-ui-aria="menu"
+        aria-haspopup="dialog"
+        aria-controls="site-menu"
       >
-        {label}
-      </a>
-    ))}
-  </nav>
+        <Menu size={22} aria-hidden="true" />
+      </IconButton>
+    )}
+    <BrandLogo />
+  </div>
+  {showNav && (
+    <div class="desktop-nav">
+      <SectionLinks />
+    </div>
+  )}
   <div class="tools">
-    <Search />
-    <ThemeSelect />
-    <SocialIcons />
+    {bare ? (
+      <Button
+        href="/"
+        variant="outline"
+        class="back-home"
+        data-ui-aria="home"
+        aria-label="Về trang chủ"
+      >
+        <ArrowLeft size={16} aria-hidden="true" />
+        <UiText k="home" />
+      </Button>
+    ) : (
+      <HeaderSearch />
+    )}
+    <LanguageSelector />
+    <ThemeSelector />
+    {!bare && <AccountButton />}
   </div>
 </div>
-
 <style>
   .project-header {
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 0.75rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
+    gap: 12px;
     height: 100%;
   }
-  .brand {
-    min-width: 0;
+  .project-header.bare,
+  .project-header.home {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
-  .brand :global(a) {
-    font-size: 1.125rem;
-    white-space: nowrap;
-  }
-  nav,
+  .brand-group,
   .tools {
     display: flex;
     align-items: center;
-    gap: 0.375rem;
+    min-width: 0;
   }
-  nav {
+  .desktop-nav {
     justify-self: center;
   }
-  nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.25rem;
-    padding-inline: 0.65rem;
-    border-radius: 0.375rem;
-    color: var(--sl-color-white);
-    font-size: 0.875rem;
-    text-decoration: none;
-    white-space: nowrap;
+  .tools {
+    gap: 8px;
+    justify-self: end;
   }
-  nav a:hover {
-    background-color: var(--sl-color-gray-6);
+  .brand-group :global(.drawer-trigger) {
+    display: none;
   }
-  nav a[aria-current] {
-    background-color: var(--roadmap-accent-surface);
-    color: var(--sl-color-text-accent);
-    font-weight: 700;
-  }
-  a:focus-visible {
-    outline: 2px solid var(--sl-color-text-accent);
-    outline-offset: 2px;
-  }
-  @media (max-width: 49.999em) {
+  @media (width < 1200px) {
     .project-header {
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-rows: 1fr auto;
-      column-gap: 0.25rem;
-      row-gap: 0.125rem;
-    }
-    nav {
-      grid-area: 2 / 1 / 3 / 3;
-      justify-self: start;
-    }
-    nav a {
-      min-height: 2.25rem;
-    }
-    .tools :global(starlight-theme-select) {
-      display: none;
-    }
-    :global(html:not([data-has-sidebar]))
-      .tools
-      :global(starlight-theme-select) {
-      display: block;
-    }
-  }
-  @media (max-width: 23.75em) {
-    .brand :global(a) {
-      font-size: 0.95rem;
+      gap: 6px;
     }
     .tools {
-      gap: 0.125rem;
+      gap: 4px;
+    }
+  }
+  @media (width < 1024px) {
+    .project-header {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px;
+    }
+    .desktop-nav {
+      display: none;
+    }
+    .brand-group :global(.drawer-trigger) {
+      display: inline-grid;
+    }
+  }
+  @media (width < 480px) {
+    .tools {
+      gap: 2px;
+    }
+    :global(.back-home) {
+      width: 44px;
+      padding: 0;
+    }
+    :global(.back-home [data-ui-text]) {
+      display: none;
+    }
+    .project-header:not(.home):not(.bare) :global(.brand-icon) {
+      display: none;
+    }
+  }
+  @media (width < 360px) {
+    .project-header:not(.home):not(.bare) :global(.brand) {
+      font-size: 13px;
+    }
+    .project-header:not(.home):not(.bare)
+      .brand-group
+      :global(.drawer-trigger) {
+      width: 36px;
+    }
+    .tools {
+      gap: 0;
     }
   }
 </style>

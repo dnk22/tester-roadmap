@@ -1,0 +1,63 @@
+---
+import Button from "../ui/Button.astro";
+import UiText from "../ui/UiText.astro";
+const { lessonId, demo } = Astro.props as { lessonId: string; demo: boolean };
+---
+
+<div class="lesson-completion" data-lesson-completion={lessonId}>
+  <Button type="button" data-complete disabled>
+    <UiText k={demo ? "markDemo" : "markLesson"} />
+  </Button>
+  <span role="status" data-completion-status></span>
+</div>
+
+<script>
+  import { LOCALE_CHANGED } from "../../i18n/locales.ts";
+  import { translate } from "../../i18n/client.ts";
+  import {
+    readGuest,
+    recordGuest,
+    summarizeGuest,
+  } from "../../utils/guestProgress.ts";
+
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-lesson-completion]",
+  )) {
+    const id = root.dataset.lessonCompletion;
+    const button = root.querySelector<HTMLButtonElement>("[data-complete]");
+    const status = root.querySelector<HTMLElement>("[data-completion-status]");
+    if (!id || !button || !status) continue;
+    const opened = recordGuest({ kind: "lesson-opened", id });
+    const update = () => {
+      const completed = summarizeGuest(
+        readGuest().data?.events ?? [],
+      ).lessons.has(id);
+      button.disabled = completed;
+      status.textContent = completed ? translate("saved") : "";
+    };
+    update();
+    window.addEventListener(LOCALE_CHANGED, update);
+    if (!opened) status.textContent = translate("storageFail");
+    button.addEventListener("click", () => {
+      if (recordGuest({ kind: "lesson-completed", id })) update();
+      else status.textContent = translate("saveFail");
+    });
+  }
+</script>
+
+<style>
+  .lesson-completion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-block: 24px;
+    padding: 16px;
+    border: 1px solid var(--tl-border);
+    border-radius: 12px;
+  }
+  [data-completion-status] {
+    color: var(--tl-muted);
+    font-size: 13px;
+  }
+</style>

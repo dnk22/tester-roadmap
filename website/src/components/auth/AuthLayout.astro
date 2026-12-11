@@ -1,0 +1,79 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import TechnicalIllustration from "../dashboard/TechnicalIllustration.astro";
+import AuthForm from "./AuthForm.astro";
+const { mode } = Astro.props as { mode: "login" | "register" };
+---
+
+<StarlightPage
+  frontmatter={{
+    title: mode === "login" ? "Đăng nhập" : "Đăng ký",
+    template: "splash",
+    tableOfContents: false,
+    pagefind: false,
+    head: [{ tag: "meta", attrs: { name: "robots", content: "noindex" } }],
+  }}
+>
+  <div class="auth-stage">
+    <div class="auth-art left" aria-hidden="true">
+      <span class="art-note">Expected = Actual?</span>
+      <TechnicalIllustration variant="test" />
+      <span class="art-note bottom">Boundary value analysis</span>
+    </div>
+    <AuthForm mode={mode} />
+    <div class="auth-art right" aria-hidden="true">
+      <span class="art-note">GET · POST · PATCH</span>
+      <TechnicalIllustration variant="api" />
+      <TechnicalIllustration variant="flow" />
+    </div>
+  </div>
+</StarlightPage>
+
+<style>
+  .auth-stage {
+    min-height: calc(100dvh - 160px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(20px, 4vw, 56px);
+    padding-block: 24px;
+  }
+  .auth-art {
+    display: grid;
+    gap: 16px;
+    align-content: center;
+    opacity: 0.85;
+  }
+  .auth-art.left {
+    transform: translateY(-12px);
+  }
+  .auth-art.right {
+    transform: translateY(18px);
+  }
+  .art-note {
+    justify-self: start;
+    padding: 8px 12px;
+    border: 1px solid var(--tl-border);
+    border-radius: 8px;
+    background: var(--tl-sidebar);
+    color: var(--tl-muted);
+    font-family: var(--sl-font-mono);
+    font-size: 12px;
+    transform: rotate(-3deg);
+  }
+  .art-note.bottom,
+  .right .art-note {
+    justify-self: end;
+    transform: rotate(3deg);
+  }
+  @media (width < 1024px) {
+    .auth-stage {
+      grid-template-columns: minmax(0, 420px);
+      justify-content: center;
+      min-height: calc(100dvh - 130px);
+    }
+    .auth-art {
+      display: none;
+    }
+  }
+</style>

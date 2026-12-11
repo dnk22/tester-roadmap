@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
-import { join } from "node:path";
 import { chromium } from "playwright";
 
 const origin = process.env.SMOKE_URL || "http://127.0.0.1:4321";
-const screenshots = process.env.SMOKE_SCREENSHOTS;
 const paths = [
   "/",
+  "/roadmap/",
+  "/progress/",
+  "/getting-started/",
   "/learn/",
   "/learn/demo/",
   "/learn/demo-markdown/",
@@ -22,7 +22,6 @@ const demos = {
   practice: "Demo · Thử dữ liệu biên",
 };
 
-if (screenshots) await mkdir(screenshots, { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.SMOKE_CHROMIUM,
 });
@@ -38,6 +37,12 @@ try {
     {
       name: "mobile",
       viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+    },
+    {
+      name: "narrow",
+      viewport: { width: 320, height: 760 },
       isMobile: true,
       hasTouch: true,
     },
@@ -73,29 +78,47 @@ try {
         `${device.name} overflow: ${path}`,
       );
     }
-    async function shot(name) {
-      if (!screenshots) return;
-      await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-      await page.screenshot({
-        path: join(screenshots, `${device.name}-${name}.png`),
-        fullPage: true,
-        animations: "disabled",
-      });
-    }
+    const opener = page.getByRole("button", { name: "Mở menu" });
+    const drawer = page.getByRole("dialog", { name: "Điều hướng TesterLab" });
+    const openNavigation = async () => {
+      if (device.isMobile) {
+        await opener.click();
+        await drawer.waitFor();
+      }
+      return page.getByRole("navigation", { name: "Khu vực website" });
+    };
+    const closeNavigation = async () => {
+      if (device.isMobile) {
+        await page.keyboard.press("Escape");
+        await drawer.waitFor({ state: "hidden" });
+        assert.ok(
+          await opener.evaluate(
+            (element) => document.activeElement === element,
+          ),
+        );
+      }
+    };
 
     for (const path of paths) {
       await go(path);
       const id = path.split("/")[1];
-      const nav = page.getByRole("navigation", { name: "Khu vực website" });
-      assert.equal(await nav.getByRole("link").count(), 3);
-      if (!id) continue;
+      if (path === "/") {
+        assert.equal(await page.locator("header .section-links").count(), 0);
+        assert.equal(await page.locator("#starlight__sidebar").count(), 0);
+        continue;
+      }
+      const nav = await openNavigation();
+      assert.equal(await nav.getByRole("link").count(), 4);
+      if (!(id in sections)) {
+        assert.equal(await page.locator("#starlight__sidebar").count(), 0);
+        await closeNavigation();
+        continue;
+      }
       const selected = await nav.locator("[aria-current]").textContent();
       assert.equal(selected?.trim(), sections[id], path);
       const sidebar = page.getByRole("navigation", {
         name: "Điều hướng khu vực",
       });
-      const toggle = sidebar.getByRole("button", { name: "Mục lục khu vực" });
-      if (device.isMobile) await toggle.click();
       await sidebar
         .getByRole("link", { name: new RegExp(demos[id]) })
         .waitFor({ state: "visible" });
@@ -109,11 +132,45 @@ try {
           0,
         );
       }
-      if (device.isMobile) await toggle.click();
+      await closeNavigation();
       const refresh = await page.reload({ waitUntil: "networkidle" });
       assert.equal(refresh?.status(), 200, path);
       assert.equal(new URL(page.url()).pathname, path);
     }
+
+    await go("/");
+    await page.getByRole("button", { name: "Ngôn ngữ" }).click();
+    await page.locator("[data-select-locale=en]").click();
+    await page
+      .getByRole("heading", { name: "Learn software testing by doing." })
+      .waitFor();
+    assert.equal(
+      await page.evaluate(() => localStorage.getItem("testerlab.locale")),
+      "en",
+    );
+    await page.reload({ waitUntil: "networkidle" });
+    await page
+      .getByRole("heading", { name: "Learn software testing by doing." })
+      .waitFor();
+    await page.getByRole("button", { name: "Language" }).click();
+    await page.locator("[data-select-locale=vi]").click();
+    await page.getByRole("link", { name: "Bắt đầu học" }).click();
+    assert.equal(new URL(page.url()).pathname, "/getting-started/");
+    await go("/login/");
+    await page
+      .getByRole("heading", { name: "Đăng nhập để tiếp tục học" })
+      .waitFor();
+    await page.getByRole("link", { name: "Đăng ký", exact: true }).click();
+    assert.equal(new URL(page.url()).pathname, "/register/");
+    await page
+      .getByRole("heading", { name: "Tạo tài khoản TesterLab" })
+      .waitFor();
+    await go("/roadmap/");
+    assert.equal(await page.locator("main [id^='phase-']").count(), 12);
+    assert.equal(await page.locator("main .level-card").count(), 5);
+    await go("/404.html");
+    await page.getByRole("heading", { name: "Không tìm thấy trang" }).waitFor();
+    assert.equal(await page.locator(".content-toolbar").count(), 0);
 
     await go("/learn/");
     assert.equal(await page.locator("main [id^='phase-']").count(), 12);
@@ -148,9 +205,10 @@ try {
     await page
       .getByText("Phản hồi mô phỏng: 200 OK", { exact: false })
       .waitFor();
-    await shot("learn");
 
-    const header = page.getByRole("navigation", { name: "Khu vực website" });
+    await page.getByRole("button", { name: "Đánh dấu đã học Demo" }).click();
+    await page.getByText("Đã lưu tiến độ trên trình duyệt.").waitFor();
+    const header = await openNavigation();
     await header.getByRole("link", { name: "Ôn tập" }).click();
     assert.equal(new URL(page.url()).pathname, "/review/demo/");
     await page.locator("astro-island:not([ssr])").waitFor();
@@ -167,7 +225,44 @@ try {
       .check();
     await page.getByRole("button", { name: "Kiểm tra đáp án" }).click();
     await page.getByText("Chính xác.", { exact: false }).waitFor();
-    await shot("review");
+    const right = page.getByRole("button", { name: "Bảng thông tin" });
+    const left = page.getByRole("button", { name: "Menu khu vực" });
+    if (!device.isMobile) {
+      assert.equal(
+        await page
+          .locator(".sidebar-dock")
+          .evaluate((el) => el.getBoundingClientRect().width),
+        280,
+      );
+      assert.equal(
+        await page
+          .locator(".content-context")
+          .evaluate((el) => el.getBoundingClientRect().width),
+        220,
+      );
+      await right.click();
+      assert.equal(await right.getAttribute("aria-expanded"), "false");
+      await left.click();
+      assert.equal(await left.getAttribute("aria-expanded"), "false");
+      assert.equal(await right.getAttribute("aria-expanded"), "false");
+      await page.getByText("Chính xác.", { exact: false }).waitFor();
+      await page.setViewportSize({ width: 1100, height: 860 });
+      assert.equal(await right.getAttribute("aria-expanded"), "false");
+      await page.setViewportSize({ width: 900, height: 860 });
+      await page.getByRole("button", { name: "Mở menu" }).waitFor();
+      await page.setViewportSize(device.viewport);
+      await left.waitFor();
+      assert.equal(await left.getAttribute("aria-expanded"), "false");
+      assert.equal(await right.getAttribute("aria-expanded"), "false");
+      await left.click();
+      await right.click();
+    } else {
+      const summary = page.locator("#content-panel summary");
+      await summary.click();
+      await page.getByText("Số câu hỏi", { exact: true }).waitFor();
+      await summary.click();
+      await page.getByText("Chính xác.", { exact: false }).waitFor();
+    }
 
     await page.getByRole("link", { name: "Luyện tập liên quan" }).click();
     assert.equal(new URL(page.url()).pathname, "/practice/demo/");
@@ -179,38 +274,71 @@ try {
     await quantity.fill("1");
     await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
     await page.getByText("Chấp nhận:", { exact: false }).waitFor();
-    await shot("practice");
+    if (!device.isMobile) {
+      await right.click();
+      assert.equal(await right.getAttribute("aria-expanded"), "false");
+      await page.getByText("Chấp nhận:", { exact: false }).waitFor();
+      await page.reload({ waitUntil: "networkidle" });
+      assert.equal(await right.getAttribute("aria-expanded"), "false");
+      await right.click();
+      assert.equal(await right.getAttribute("aria-expanded"), "true");
+      await quantity.fill("1");
+      await quantity.press("Enter");
+    }
     await page.getByRole("button", { name: "Đặt lại" }).click();
     assert.equal(await quantity.inputValue(), "");
     await page.getByText("Chưa chạy mô phỏng.").waitFor();
 
-    const headerTheme = page.locator("header starlight-theme-select select");
-    if (device.isMobile)
-      await page.getByRole("button", { name: "Mục lục khu vực" }).click();
-    const toggleTheme = device.isMobile
-      ? page.locator("sl-sidebar-pane starlight-theme-select select")
-      : headerTheme;
-    await toggleTheme.selectOption("dark");
+    const selectTheme = async (value) => {
+      await page
+        .getByRole("button", { name: "Giao diện", exact: true })
+        .click();
+      await page.locator(`[data-select-theme="${value}"]`).click();
+    };
+    await selectTheme("dark");
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     await page.reload({ waitUntil: "networkidle" });
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
-    assert.ok(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-      `${device.name} dark overflow`,
-    );
-    await shot("practice-dark");
-    if (device.isMobile)
-      await page.getByRole("button", { name: "Mục lục khu vực" }).click();
-    await toggleTheme.selectOption("auto");
+    await selectTheme("light");
     assert.equal(
       await page.locator("html").getAttribute("data-theme"),
       "light",
     );
+    await selectTheme("auto");
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.locator('html[data-theme="dark"]').waitFor();
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.locator('html[data-theme="light"]').waitFor();
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+
+    if (!device.isMobile) {
+      await page.keyboard.press("Control+k");
+      const search = page.locator("site-search dialog");
+      await search.waitFor({ state: "visible" });
+      await search.locator("input").fill("phản hồi");
+      await search
+        .getByRole("link", { name: /Từ yêu cầu đến phản hồi/ })
+        .first()
+        .waitFor();
+      await page.keyboard.press("Escape");
+      await search.waitFor({ state: "hidden" });
+    }
+    await go("/progress/");
+    await page.getByText("Hoạt động Demo:", { exact: false }).waitFor();
+    assert.ok(
+      await page.evaluate(() =>
+        JSON.parse(
+          localStorage.getItem("testerlab.guest.v1") || "{}",
+        ).events?.some((event) => event.kind === "lesson-completed"),
+      ),
+    );
     assert.deepEqual(errors, []);
     console.log(
-      `${device.name}: ${paths.length} URLs, 7 section refreshes, sidebar, TOC, two images, reference, hydration ×3, quiz, workspace/reset, theme and zero runtime errors.`,
+      `${device.name}: ${paths.length} URLs, 7 section refreshes, sidebar/drawer, panel collapse, TOC, two images, reference, hydration ×3, quiz, workspace/reset, theme and zero runtime errors.`,
     );
     await context.close();
   }

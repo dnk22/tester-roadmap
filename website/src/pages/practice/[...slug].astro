@@ -2,8 +2,7 @@
 import type { InferGetStaticPropsType } from "astro";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import DemoNotice from "../../components/common/DemoNotice.astro";
-import RelatedSections from "../../components/common/RelatedSections.astro";
-import { getRelatedLinks, getRouteSlug } from "../../config/navigation.ts";
+import { getRouteSlug } from "../../config/navigation.ts";
 import { getPracticeComponent } from "../../config/practiceComponents.ts";
 import { getSiteContent } from "../../utils/siteContent.ts";
 
@@ -11,11 +10,11 @@ export async function getStaticPaths() {
   const content = await getSiteContent();
   return content.practice.map(({ data, href }) => ({
     params: { slug: getRouteSlug(href, "practice") },
-    props: { practice: data, links: getRelatedLinks(data.lessonIds, content) },
+    props: { practice: data },
   }));
 }
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { practice, links } = Astro.props;
+const { practice } = Astro.props;
 if (practice.status !== "demo")
   throw new Error(`${practice.id} · Published labs require WEB-05.`);
 const Workspace = await getPracticeComponent(practice.componentKey);
@@ -29,50 +28,8 @@ const Workspace = await getPracticeComponent(practice.componentKey);
   }}
 >
   <DemoNotice />
-  <div class="workspace">
-    <aside aria-labelledby="demo-instructions">
-      <h2 id="demo-instructions">Hướng dẫn</h2>
-      <p>{practice.requirement}</p>
-      <p>{practice.task}</p>
-      <p>Chỉ xử lý cục bộ, không gửi dữ liệu qua mạng.</p>
-    </aside>
-    <section aria-labelledby="demo-workspace">
-      <h2 id="demo-workspace">Không gian thực hành</h2>
-      <Workspace />
-    </section>
-  </div>
-  <RelatedSections current="practice" links={links} />
+  <section aria-labelledby="demo-workspace">
+    <h2 id="demo-workspace">Không gian thực hành</h2>
+    <Workspace practiceId={practice.id} />
+  </section>
 </StarlightPage>
-
-<style>
-  .workspace {
-    display: grid;
-    gap: 1rem;
-    align-items: start;
-  }
-  .workspace > * {
-    margin: 0;
-    min-width: 0;
-  }
-  .workspace aside {
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.5rem;
-    padding: 0.875rem;
-  }
-  .workspace h2 {
-    margin-top: 0;
-  }
-  @media (min-width: 75rem) {
-    .workspace {
-      grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.75fr);
-    }
-    aside {
-      grid-column: 2;
-      grid-row: 1;
-    }
-    section {
-      grid-column: 1;
-      grid-row: 1;
-    }
-  }
-</style>

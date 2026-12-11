@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"input"> {
+  class?: string | null;
+}
+const { class: className, ...attrs } = Astro.props;
+---
+
+<input {...attrs} class:list={["tl-input", className]} />

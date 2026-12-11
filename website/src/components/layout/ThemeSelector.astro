@@ -1,0 +1,97 @@
+---
+import { Sun, Moon, Monitor } from "@lucide/astro";
+import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+import Dropdown from "../ui/Dropdown.astro";
+import DropdownItem from "../ui/DropdownItem.astro";
+import UiText from "../ui/UiText.astro";
+---
+
+<div class="theme-selector" data-theme-control>
+  <div hidden data-native-theme>
+    <ThemeSelect />
+  </div>
+  <Dropdown id="theme-options" label="Giao diện" class="theme-dropdown">
+    <Fragment slot="trigger">
+      <span data-theme-icon="light">
+        <Sun size={18} aria-hidden="true" />
+      </span>
+      <span data-theme-icon="dark" hidden>
+        <Moon size={18} aria-hidden="true" />
+      </span>
+      <span data-theme-icon="auto" hidden>
+        <Monitor size={18} aria-hidden="true" />
+      </span>
+    </Fragment>
+    <div class="tl-dropdown-heading">
+      <UiText k="theme" />
+    </div>
+    <DropdownItem data-select-theme="light">
+      <Sun slot="icon" size={18} aria-hidden="true" />
+      <strong>
+        <UiText k="light" />
+      </strong>
+    </DropdownItem>
+    <DropdownItem data-select-theme="dark">
+      <Moon slot="icon" size={18} aria-hidden="true" />
+      <strong>
+        <UiText k="dark" />
+      </strong>
+    </DropdownItem>
+    <DropdownItem data-select-theme="auto">
+      <Monitor slot="icon" size={18} aria-hidden="true" />
+      <strong>
+        <UiText k="system" />
+      </strong>
+    </DropdownItem>
+  </Dropdown>
+</div>
+<script>
+  import { LOCALE_CHANGED } from "../../i18n/locales.ts";
+  import { translate } from "../../i18n/client.ts";
+  const root = document.querySelector<HTMLElement>("[data-theme-control]");
+  const select = root?.querySelector<HTMLSelectElement>("select");
+  if (root && select) {
+    const update = () => {
+      const value = select.value;
+      for (const item of root.querySelectorAll<HTMLElement>(
+        "[data-select-theme]",
+      ))
+        item.setAttribute(
+          "aria-pressed",
+          String(item.dataset.selectTheme === value),
+        );
+      for (const icon of root.querySelectorAll("[data-theme-icon]"))
+        icon.toggleAttribute(
+          "hidden",
+          icon.getAttribute("data-theme-icon") !== value,
+        );
+      root
+        .querySelector("[data-dropdown-trigger]")
+        ?.setAttribute("aria-label", translate("theme"));
+    };
+    root.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const item = event.target.closest<HTMLElement>("[data-select-theme]");
+      const value = item?.dataset.selectTheme;
+      if (value && ["light", "dark", "auto"].includes(value)) {
+        select.value = value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        update();
+      }
+    });
+    select.addEventListener("change", update);
+    window.addEventListener(LOCALE_CHANGED, update);
+    customElements.whenDefined("starlight-theme-select").then(update);
+    update();
+  }
+</script>
+<style>
+  :global(.theme-dropdown .tl-dropdown-trigger) {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  [data-theme-icon][hidden] {
+    display: none;
+  }
+</style>

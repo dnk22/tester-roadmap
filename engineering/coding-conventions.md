@@ -43,3 +43,7 @@ Test pure data transforms, schema validation, route/relationship helpers where a
 ## 7. Git and PR
 
 main baseline; one feature branch per milestone (e.g. feat/web-02-layout-navigation); content/phase-XX for future lessons; fix/... for scoped defects. Conventional Commits, no force push/merge without authorization. Keep diffs scoped, lockfile tracked, generated outputs/caches excluded. Never commit secrets. Update README and CHANGELOG. PR describes changes, architectural decisions, validation, blockers and deferred work. Reviewer checks acceptance criteria, not only whether build is green.
+
+## 8. Shared UI and locale conventions
+
+UI primitives live in components/ui; layout and feature components compose them. Reuse first; no feature dependencies from UI primitives. Astro-first, shared CSS classes for React; extract only with actual reuse. Use design tokens, native controls, keyboard/focus, visible states and reduced motion. Separate styles/tokens.css, foundation.css and ui.css. Use typed i18n messages for UI labels and feedback; locale preference is independent of guest data. Vietnamese content fallback is explicit; no duplicate curriculum IDs. Do not fork Starlight theme or search.

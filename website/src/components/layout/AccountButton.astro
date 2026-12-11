@@ -1,0 +1,27 @@
+---
+import { UserRound } from "@lucide/astro";
+import Button from "../ui/Button.astro";
+import UiText from "../ui/UiText.astro";
+---
+
+<Button
+  href="/login/"
+  variant="outline"
+  class="account-link"
+  data-ui-aria="login"
+  aria-label="Đăng nhập"
+>
+  <UserRound size={18} aria-hidden="true" />
+  <UiText k="login" />
+</Button>
+<style>
+  @media (width < 1024px) {
+    :global(.account-link) {
+      width: 44px;
+      padding: 0;
+    }
+    :global(.account-link [data-ui-text]) {
+      display: none;
+    }
+  }
+</style>

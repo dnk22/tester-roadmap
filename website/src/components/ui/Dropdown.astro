@@ -1,0 +1,108 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  align?: "start" | "end";
+  class?: string;
+}
+const { id, label, align = "end", class: className } = Astro.props;
+---
+
+<div class:list={["tl-dropdown", className]} data-dropdown>
+  <button
+    type="button"
+    class="tl-dropdown-trigger"
+    data-dropdown-trigger
+    aria-label={label}
+    aria-expanded="false"
+    aria-controls={id}
+    popovertarget={id}
+  >
+    <slot name="trigger" />
+  </button>
+  <div
+    id={id}
+    class="tl-dropdown-panel"
+    popover="auto"
+    data-dropdown-panel
+    data-align={align}
+  >
+    <slot />
+  </div>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-dropdown]",
+  )) {
+    const trigger = root.querySelector<HTMLButtonElement>(
+      "[data-dropdown-trigger]",
+    );
+    const panel = root.querySelector<HTMLElement>("[data-dropdown-panel]");
+    if (!trigger || !panel) continue;
+    const position = () => {
+      const rect = trigger.getBoundingClientRect();
+      const width = Math.min(panel.offsetWidth || 264, innerWidth - 24);
+      const left =
+        panel.dataset.align === "start" ? rect.left : rect.right - width;
+      panel.style.left = `${Math.max(12, Math.min(left, innerWidth - width - 12))}px`;
+      panel.style.top = `${rect.bottom + 8}px`;
+      panel.style.maxHeight = `${Math.max(80, innerHeight - rect.bottom - 20)}px`;
+    };
+    panel.addEventListener("beforetoggle", () => position());
+    panel.addEventListener("toggle", () => {
+      const open = panel.matches(":popover-open");
+      trigger.setAttribute("aria-expanded", String(open));
+      if (open) position();
+    });
+    panel.addEventListener("keydown", (event) => {
+      const items = [
+        ...panel.querySelectorAll<HTMLElement>(
+          "[data-dropdown-item]:not([disabled])",
+        ),
+      ];
+      if (
+        !items.length ||
+        !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)
+      )
+        return;
+      event.preventDefault();
+      const index = items.indexOf(document.activeElement as HTMLElement);
+      const next =
+        event.key === "Home"
+          ? 0
+          : event.key === "End"
+            ? items.length - 1
+            : event.key === "ArrowDown"
+              ? (index + 1) % items.length
+              : index <= 0
+                ? items.length - 1
+                : index - 1;
+      items[next]?.focus();
+    });
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown") return;
+      event.preventDefault();
+      if (!panel.matches(":popover-open")) panel.showPopover();
+      panel.querySelector<HTMLElement>("[data-dropdown-item]")?.focus();
+    });
+    panel.addEventListener("click", (event) => {
+      if (
+        !(event.target instanceof Element) ||
+        !event.target.closest("[data-dropdown-item]")
+      )
+        return;
+      panel.hidePopover();
+      trigger.focus();
+    });
+    window.addEventListener("resize", () => {
+      if (panel.matches(":popover-open")) position();
+    });
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (panel.matches(":popover-open")) position();
+      },
+      { passive: true },
+    );
+  }
+</script>

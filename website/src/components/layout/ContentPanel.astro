@@ -1,0 +1,166 @@
+---
+import UiText from "../ui/UiText.astro";
+import TableOfContents from "@astrojs/starlight/components/TableOfContents.astro";
+import RelatedSections from "../common/RelatedSections.astro";
+import { getRelatedLinks, getSection } from "../../config/navigation.ts";
+
+const path = Astro.url.pathname;
+const section = getSection(path);
+const content = Astro.locals.testerContent;
+const practice = content?.practice.find(({ href }) => href === path);
+const review = content?.review.find(({ href }) => href === path);
+const toc = Astro.locals.starlightRoute.toc;
+const titleKey = practice ? "instructions" : review ? "session" : "toc";
+const title = practice
+  ? "Hướng dẫn"
+  : review
+    ? "Thông tin phiên"
+    : toc && section?.id === "learn"
+      ? "Mục lục bài"
+      : undefined;
+---
+
+{title && (
+  <aside class="content-context" aria-label={title} data-ui-aria={titleKey}>
+    <details id="content-panel" open>
+      <summary>
+        <UiText k={titleKey} />
+      </summary>
+      <div class="context-body">
+        {practice && content ? (
+          <>
+            <h2>
+              <UiText k={titleKey} />
+            </h2>
+            <dl>
+              <dt>
+                <UiText k="requirement" />
+              </dt>
+              <dd>{practice.data.requirement}</dd>
+              <dt>
+                <UiText k="task" />
+              </dt>
+              <dd>{practice.data.task}</dd>
+            </dl>
+            <p>
+              <UiText k="localOnly" />
+            </p>
+            <RelatedSections
+              current="practice"
+              links={getRelatedLinks(
+                practice.data.lessonIds,
+                content,
+                practice.phaseId,
+              )}
+            />
+          </>
+        ) : review ? (
+          <>
+            <h2>
+              <UiText k={titleKey} />
+            </h2>
+            <dl>
+              <dt>
+                <UiText k="questionTotal" />
+              </dt>
+              <dd>{review.data.questions.length}</dd>
+            </dl>
+            <p>
+              <UiText
+                k={review.data.status === "demo" ? "demoSession" : "selfCheck"}
+              />
+            </p>
+          </>
+        ) : (
+          <TableOfContents />
+        )}
+      </div>
+    </details>
+  </aside>
+)}
+
+<style>
+  .content-context {
+    padding: 12px 16px 0;
+    min-width: 0;
+  }
+  details {
+    border: 1px solid var(--tl-border);
+    border-radius: 8px;
+    background: var(--tl-sidebar);
+  }
+  summary {
+    cursor: pointer;
+    padding: 10px 12px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .context-body {
+    padding: 12px;
+    overflow-wrap: anywhere;
+    color: var(--tl-muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .context-body :global(h2) {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--tl-text);
+    margin-block: 0 8px;
+  }
+  .context-body :global(ul) {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+  }
+  .context-body :global(ul ul) {
+    padding-inline-start: 12px;
+  }
+  .context-body :global(li + li) {
+    margin-block-start: 6px;
+  }
+  .context-body :global(a) {
+    color: var(--tl-link);
+  }
+  .context-body :global(a[aria-current="true"]) {
+    color: var(--tl-accent);
+    font-weight: 700;
+  }
+  dt {
+    color: var(--tl-text);
+    font-weight: 600;
+  }
+  dd {
+    margin-inline-start: 0;
+    margin-block-end: 8px;
+  }
+  p {
+    margin-block: 8px;
+  }
+  @media (width >= 1024px) {
+    .content-context {
+      position: sticky;
+      inset-block-start: calc(var(--sl-nav-height) + var(--tl-toolbar));
+      padding: 20px 16px 16px 0;
+      max-height: calc(100dvh - var(--sl-nav-height) - var(--tl-toolbar));
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+    details:not([open]),
+    summary {
+      display: none;
+    }
+    .content-context:has(details:not([open])) {
+      display: none;
+    }
+  }
+  @media (width < 1024px) {
+    details[open] > summary {
+      border-block-end: 1px solid var(--tl-border);
+    }
+    .context-body > :global(h2) {
+      display: none;
+    }
+  }
+</style>
