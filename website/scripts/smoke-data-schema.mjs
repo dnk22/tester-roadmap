@@ -4,17 +4,33 @@ import { createServer } from "node:http";
 import { once } from "node:events";
 import { chromium } from "playwright";
 import ts from "typescript";
+import { smokeLearningStorage } from "./smoke-learning-storage.mjs";
 
-const source = await readFile(
-  new URL("../src/features/data-core/local/dataDatabase.ts", import.meta.url),
-  "utf8",
+const databasePath = "src/features/data-core/local/dataDatabase.ts";
+const modules = await Promise.all(
+  [
+    databasePath,
+    "src/features/data-core/local/localOwner.ts",
+    "src/features/data-core/dataErrors.ts",
+    "src/features/data-core/learning/lessonContract.ts",
+    "src/features/data-core/learning/localLearning.ts",
+    "src/features/data-core/learning/legacyMigration.ts",
+    "src/features/data-core/learning/legacyPlan.ts",
+    "src/utils/guestProgress.ts",
+  ].map(async (path) => {
+    const source = await readFile(
+      new URL("../" + path, import.meta.url),
+      "utf8",
+    );
+    const js = ts.transpileModule(source, {
+      compilerOptions: {
+        target: ts.ScriptTarget.ES2022,
+        module: ts.ModuleKind.ESNext,
+      },
+    }).outputText;
+    return ["/" + path, ["text/javascript", js]];
+  }),
 );
-const databaseModule = ts.transpileModule(source, {
-  compilerOptions: {
-    target: ts.ScriptTarget.ES2022,
-    module: ts.ModuleKind.ESNext,
-  },
-}).outputText;
 const dexieModule = await readFile(
   new URL("./dist/dexie.mjs", import.meta.resolve("dexie")),
 );
@@ -26,7 +42,7 @@ const files = new Map([
       `<!doctype html><title>Isolated schema test</title><script type="importmap">{"imports":{"dexie":"/dexie.mjs"}}</script>`,
     ],
   ],
-  ["/database.mjs", ["text/javascript", databaseModule]],
+  ...modules,
   ["/dexie.mjs", ["text/javascript", dexieModule]],
 ]);
 const server = createServer((request, response) => {
@@ -51,7 +67,7 @@ try {
     await page.goto(`http://127.0.0.1:${address.port}/`);
     const result = await page.evaluate(async () => {
       const { getUserDataDatabase, UserDataDatabase } =
-        await import("/database.mjs");
+        await import("/src/features/data-core/local/dataDatabase.ts");
       const db = getUserDataDatabase();
       const reused = db === getUserDataDatabase();
       await db.open();
@@ -177,6 +193,10 @@ try {
     console.log(
       "IndexedDB v1: 15 stores, compound keys/indexes, rollback, reopen & persistence passed.",
     );
+    await page.close();
+    const learning = await browser.newPage();
+    await learning.goto(`http://127.0.0.1:${address.port}/`);
+    await smokeLearningStorage(learning);
   } finally {
     await browser.close();
   }

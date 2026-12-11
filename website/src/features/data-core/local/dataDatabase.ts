@@ -24,11 +24,11 @@ type EpochFields<T, K extends keyof T> = Omit<T, K> & {
   [P in K]: null extends T[P] ? number | null : number;
 };
 
-type LessonRow = EpochFields<
+export type LessonRow = EpochFields<
   LessonProgress,
   "startedAt" | "completedAt" | "lastAccessedAt" | "updatedAt"
 >;
-type QuestionRow = EpochFields<
+export type QuestionRow = EpochFields<
   QuestionProgress,
   "firstAnsweredAt" | "lastAnsweredAt" | "updatedAt"
 >;
@@ -36,7 +36,7 @@ type QuizAttemptRow = EpochFields<
   QuizAttemptDetail,
   "startedAt" | "submittedAt"
 >;
-type PracticeRow = EpochFields<
+export type PracticeRow = EpochFields<
   PracticeProgress,
   "startedAt" | "completedAt" | "lastAttemptedAt" | "updatedAt"
 >;
@@ -99,7 +99,7 @@ type PracticeDraftRow = {
   updatedAt: number;
 };
 type MetadataRow = { key: string; value: JsonValue };
-type LegacyEvidenceRow = {
+export type LegacyEvidenceRow = {
   eventId: string;
   kind: string;
   contentId: string;
