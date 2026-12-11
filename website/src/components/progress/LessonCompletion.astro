@@ -12,13 +12,14 @@ const { lessonId, demo } = Astro.props as { lessonId: string; demo: boolean };
 </div>
 
 <script>
+  import { auth } from "../../features/auth/authRuntime.ts";
+  import {
+    progressMode,
+    recordLearningActivity,
+  } from "../../features/auth/authProgress.ts";
   import { LOCALE_CHANGED } from "../../i18n/locales.ts";
   import { translate } from "../../i18n/client.ts";
-  import {
-    readGuest,
-    recordGuest,
-    summarizeGuest,
-  } from "../../utils/guestProgress.ts";
+  import { readGuest, summarizeGuest } from "../../utils/guestProgress.ts";
 
   for (const root of document.querySelectorAll<HTMLElement>(
     "[data-lesson-completion]",
@@ -27,20 +28,46 @@ const { lessonId, demo } = Astro.props as { lessonId: string; demo: boolean };
     const button = root.querySelector<HTMLButtonElement>("[data-complete]");
     const status = root.querySelector<HTMLElement>("[data-completion-status]");
     if (!id || !button || !status) continue;
-    const opened = recordGuest({ kind: "lesson-opened", id });
+    let opened = false;
+    let statusOverride: "storageFail" | "saveFail" | null = null;
     const update = () => {
+      const mode = progressMode(auth.store.getState());
+      if (mode !== "guest") {
+        opened = false;
+        statusOverride = null;
+        button.disabled = true;
+        status.textContent = translate(
+          mode === "account"
+            ? "accountProgressUnavailable"
+            : "progressSessionUnknown",
+        );
+        return;
+      }
+      if (!opened) {
+        opened = true;
+        if (
+          recordLearningActivity({ kind: "lesson-opened", id }) ===
+          "storage-error"
+        )
+          statusOverride = "storageFail";
+      }
       const completed = summarizeGuest(
         readGuest().data?.events ?? [],
       ).lessons.has(id);
       button.disabled = completed;
-      status.textContent = completed ? translate("saved") : "";
+      status.textContent = completed
+        ? translate("saved")
+        : statusOverride
+          ? translate(statusOverride)
+          : "";
     };
+    auth.store.subscribe(update);
     update();
     window.addEventListener(LOCALE_CHANGED, update);
-    if (!opened) status.textContent = translate("storageFail");
     button.addEventListener("click", () => {
-      if (recordGuest({ kind: "lesson-completed", id })) update();
-      else status.textContent = translate("saveFail");
+      const result = recordLearningActivity({ kind: "lesson-completed", id });
+      statusOverride = result === "storage-error" ? "saveFail" : null;
+      update();
     });
   }
 </script>
