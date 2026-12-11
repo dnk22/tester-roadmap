@@ -24,7 +24,7 @@ Approval belongs to the PO; ChatGPT records approved scope/revision. Mít can ch
 | WEB-02 | RELEASED | sources/web-02-implementation-spec.md v1.0 including amendments 14–15 | WEB-01 | PR #2 merged main 2026-12-11; main 935e9043fb019fd15f1a71603e64ad1abecf4549; CI 48786947733; Vercel success. Includes WEB-02.12 and WEB-02.13. |
 | WEB-02.11 | INTEGRATED | engineering/development-workflow.md v1.0 (superseded by v1.1 policy) | WEB-02 | dev 2203fb4cd05df8d8bc89124152216e27a714281b; CI 48787485249; Vercel success. No repeat setup. |
 | BE-01 | INTEGRATED | sources/specifications/be-01-auth-foundation.md v1.0; blob 08a34a303fb60e7081fb72283bc31a5b6f63273f | WEB-02.11 | PO approved 2026-12-11: Supabase foundation, normal email/password registration/login, no SMTP; auth first, user data later. PR #3 merged into dev at c962281 by the maintainer; live Auth and Production acceptance not verified. |
-| BE-02 | APPROVED | sources/specifications/be-02-user-data-foundation.md v1.1; blob 1f95fad1310061f03e12b17eb7b0388103e60141 | BE-01 | PO scope restriction 2026-12-11: ONLY BE-02.1 Data Core Foundation authorized. BE-02.2–.9 HOLD pending approved physical PostgreSQL/IndexedDB schema, ERD, API and security contracts. Branch feat/be-02-user-data. At .1 checkpoint record evidence and BLOCKED; no DB mutations, no final PR/merge; await revised approval. Preserve existing work; no PROD changes. |
+| BE-02 | IN_PROGRESS | sources/specifications/be-02-user-data-foundation.md v1.1; blob 1f95fad1310061f03e12b17eb7b0388103e60141 | BE-01 | PO scope restriction 2026-12-11: ONLY BE-02.1 Data Core Foundation authorized. BE-02.2–.9 HOLD pending approved physical PostgreSQL/IndexedDB schema, ERD, API and security contracts. Branch feat/be-02-user-data. At .1 checkpoint record evidence and BLOCKED; no DB mutations, no final PR/merge; await revised approval. Preserve existing work; no PROD changes. |
 | CONTENT-ARCH | DRAFT | Content Architecture — discussion pending | TBD for implementation; BE-02 contracts baseline | Content providers, stable IDs, Lesson/Question/Practice format, assessment publication and future CMS; no implementation yet. |
 | WEB-03 | DRAFT | Pending approved Master Specification and milestone spec | TBD in Master Specification | No implementation. |
 | WEB-04 | DRAFT | Pending approved Master Specification and milestone spec | TBD in Master Specification | No implementation. |
@@ -45,6 +45,13 @@ Future milestone names and dependency order are provisional until approved. No o
 - Evidence: frozen install, Astro check, format, content validation, 25/25 tests, 14-page static build, no-config desktop/mobile/no-JS smoke and SDK browser smoke with intercepted transport passed. See `engineering/be-01-implementation-report.md` on the feature branch.
 - Remaining gates: approved Supabase DEV was configured and the feature Preview env was scoped to `feat/be-01-auth-foundation`; no Production settings changed. Live Supabase Auth and `dev` Preview linkage remain unverified: Vercel returned browser verification 403; the direct DEV test stopped before signup on a network timeout. No live Auth claim.
 - Next: do not repeat BE-01 implementation. Record remaining live Auth and review/acceptance evidence before any Production decision. No Production release authorization.
+
+### BE-02 — v1.1
+
+- Owner: Mít. Branch: `feat/be-02-user-data`. Base dev before claim: `ce6bef6e3b52928d2061a5ab78806f66b73753ba`.
+- Approved spec: `sources/specifications/be-02-user-data-foundation.md` v1.1, blob `1f95fad1310061f03e12b17eb7b0388103e60141`; PO scope restriction 2026-12-11.
+- Dependency: BE-01 integrated at `c96228106af08ffc8445b4f20d73f2ca8ccc884d`, [PR #3](https://github.com/dnk22/tester-roadmap/pull/3), successful candidate CI [#48803277314](https://github.com/dnk22/tester-roadmap/actions/runs/48803277314); live Auth remains unverified and does not block the .1-only implementation.
+- Status: IN_PROGRESS, checkpoint BE-02.1 only. No later checkpoint, production schema/storage format, remote DB writes, final PR or merge authorized.
 
 ## Approval template (architect/PO only)
 
