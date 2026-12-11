@@ -210,7 +210,7 @@ reset role;
 select pass('anon cannot read API views');
 
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000001';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}';
 do $$
 begin
   if (select array_agg(lesson_id) from api.lesson_progress) is distinct from array['demo-request-response'] then
@@ -237,7 +237,7 @@ reset role;
 select pass('A sees only own progress and cannot write scores or access private data');
 
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000002';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}';
 do $$
 begin
   if (select array_agg(lesson_id) from api.lesson_progress) is distinct from array['demo-markdown'] then
@@ -252,7 +252,7 @@ reset role;
 select pass('B sees only own lesson and own attempt answers');
 
 set local role testerlab_writer;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000001';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}';
 do $$
 begin
   if (select array_agg(lesson_id) from platform.lesson_progress) is distinct from array['demo-request-response'] then

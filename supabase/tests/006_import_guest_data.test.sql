@@ -36,7 +36,7 @@ end;
 $setup$;
 
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000091';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000091","role":"authenticated"}';
 do $$
 declare r jsonb; snapshot jsonb := current_setting('testerlab.fixture.full')::jsonb;
 begin
@@ -61,7 +61,7 @@ reset role;
 select pass('wrong proof does not consume grant; complete snapshot and replay each work');
 
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000092';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000092","role":"authenticated"}';
 do $$
 declare
   r jsonb;
@@ -90,18 +90,18 @@ set local role authenticated;
 do $$
 declare empty jsonb := current_setting('testerlab.fixture.empty')::jsonb;
 begin
-  perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000093',true);
+  perform set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-000000000093","role":"authenticated"}', true);
   begin
     perform api.import_guest_data('00000000-0000-4000-8000-000000000103',repeat('A',43),1,empty);
     raise exception 'no grant accepted';
   exception when raise_exception then
     if sqlerrm <> 'IMPORT_NOT_ALLOWED' then raise; end if;
   end;
-  perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000094',true);
+  perform set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-000000000094","role":"authenticated"}', true);
   if api.import_guest_data('00000000-0000-4000-8000-000000000104',repeat('A',43),1,empty)->>'errorCode'
        is distinct from 'IMPORT_NOT_ALLOWED' then raise exception 'expired proof imported'; end if;
 
-  perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000095',true);
+  perform set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-000000000095","role":"authenticated"}', true);
   perform api.open_lesson('demo-request-response','00000000-0000-4000-8000-000000000125');
   begin
     perform api.import_guest_data('00000000-0000-4000-8000-000000000105',repeat('A',43),1,empty);
@@ -110,7 +110,7 @@ begin
     if sqlerrm <> 'IMPORT_NOT_ALLOWED' then raise; end if;
   end;
 
-  perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000096',true);
+  perform set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-000000000096","role":"authenticated"}', true);
   if api.import_guest_data('00000000-0000-4000-8000-000000000106',repeat('A',43),1,empty)->>'status'
        is distinct from 'IMPORTED' then raise exception 'empty snapshot not imported'; end if;
 end;

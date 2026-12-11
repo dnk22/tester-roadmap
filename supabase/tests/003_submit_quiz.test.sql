@@ -25,7 +25,7 @@ insert into private.demo_content_registry(content_type,content_id,content_versio
 update private.retention_policies set quiz_history_limit = 1 where policy_key = 'DEFAULT';
 
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000040';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000040","role":"authenticated"}';
 do $$
 declare
   result jsonb;
@@ -128,7 +128,7 @@ select is((select attempt_count from platform.question_progress where question_i
 insert into platform.activity_daily(user_id, activity_date, questions_answered)
 values ('00000000-0000-4000-8000-000000000041', (clock_timestamp() at time zone 'UTC')::date, 2147483647);
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000041';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000041","role":"authenticated"}';
 do $$
 begin
   begin

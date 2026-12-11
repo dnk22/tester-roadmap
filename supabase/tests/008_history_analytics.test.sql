@@ -15,7 +15,7 @@ insert into auth.users(id) values ('00000000-0000-4000-8000-000000000350'),
 update private.retention_policies set quiz_history_limit=1 where policy_key='DEFAULT';
 
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000350';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000350","role":"authenticated"}';
 do $$
 declare q jsonb; g jsonb; s jsonb; feed jsonb;
 begin
@@ -74,7 +74,7 @@ reset role;
 select pass('retained quiz detail, separate formal/demo totals, UTC accounts and bounded timeline work');
 
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000351';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000351","role":"authenticated"}';
 do $$
 begin
   begin

@@ -13,6 +13,10 @@ import { smokeIdentityTransition } from "./smoke-identity-transition.mjs";
 import { smokePendingAdmission } from "./smoke-pending-admission.mjs";
 import { smokeAccountSync } from "./smoke-account-sync.mjs";
 import { smokeHistoryStorage } from "./smoke-history-storage.mjs";
+import {
+  smokeAccountLearningHost,
+  smokeLearningHost,
+} from "./smoke-learning-host.mjs";
 
 const databasePath = "src/features/data-core/local/dataDatabase.ts";
 const modules = await Promise.all(
@@ -34,6 +38,14 @@ const modules = await Promise.all(
     "src/features/data-core/practice/practiceContract.ts",
     "src/features/data-core/identity/dataTransitionStorage.ts",
     "src/features/data-core/identity/browserTransitionHost.ts",
+    "src/features/data-core/identity/browserLearningSyncHost.ts",
+    "src/features/data-core/identity/guestCutover.ts",
+    "src/features/data-core/learning/remoteLearning.ts",
+    "src/features/data-core/review/remoteReview.ts",
+    "src/features/data-core/practice/remotePractice.ts",
+    "src/features/data-core/practice/remoteCollections.ts",
+    "src/features/data-core/practice/remoteAccess.ts",
+    "src/features/data-core/remoteErrors.ts",
     "src/features/data-core/sync/pendingContract.ts",
     "src/features/data-core/sync/retryPolicy.ts",
     "src/features/data-core/sync/pendingStore.ts",
@@ -41,6 +53,8 @@ const modules = await Promise.all(
     "src/features/data-core/sync/syncInvalidation.ts",
     "src/features/data-core/sync/accountCache.ts",
     "src/features/data-core/sync/scopedAccountReads.ts",
+    "src/features/data-core/sync/browserAccountSync.ts",
+    "src/features/data-core/sync/pendingDispatch.ts",
     "src/config/curriculum.ts",
     "src/features/data-core/history/attemptCursor.ts",
     "src/features/data-core/history/historyContract.ts",
@@ -274,6 +288,14 @@ try {
     const hist = await browser.newPage();
     await hist.goto(`http://127.0.0.1:${address.port}/`);
     await smokeHistoryStorage(hist);
+    await hist.close();
+    const host = await browser.newPage();
+    await host.goto(`http://127.0.0.1:${address.port}/`);
+    await smokeLearningHost(host);
+    await host.close();
+    const accountHost = await browser.newPage();
+    await accountHost.goto(`http://127.0.0.1:${address.port}/`);
+    await smokeAccountLearningHost(accountHost);
   } finally {
     await browser.close();
   }

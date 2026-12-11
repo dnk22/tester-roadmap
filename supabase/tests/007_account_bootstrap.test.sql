@@ -17,7 +17,7 @@ set local role authenticated;
 do $$
 declare state jsonb;
 begin
-  perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000330',true);
+  perform set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-000000000330","role":"authenticated"}', true);
   state := api.get_bootstrap();
   if state->'lessonStatusMap' is distinct from '{"demo-request-response":"COMPLETED","demo-markdown":"IN_PROGRESS"}'::jsonb
      or state->>'lastAccessedLessonId' is distinct from 'demo-markdown'
@@ -25,7 +25,7 @@ begin
      or state ? 'email' or state ? 'userId' then
     raise exception 'incorrect authenticated bootstrap projection';
   end if;
-  perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000331',true);
+  perform set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-000000000331","role":"authenticated"}', true);
   state := api.get_bootstrap();
   if state->'lessonStatusMap' is distinct from '{}'::jsonb or state->'lastAccessedLessonId' is distinct from 'null'::jsonb then
     raise exception 'other owner saw private navigation state';

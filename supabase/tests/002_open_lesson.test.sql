@@ -28,7 +28,7 @@ insert into private.user_import_state (user_id, eligible_until, registration_pro
 values ('00000000-0000-4000-8000-000000000010', now() + interval '10 minutes', repeat('a', 64));
 
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000010';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000010","role":"authenticated"}';
 do $$
 declare
   first_result jsonb;
@@ -77,7 +77,7 @@ update platform.lesson_progress
        completed_at = started_at - interval '30 seconds',
        last_accessed_at = last_accessed_at - interval '10 seconds';
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000010';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000010","role":"authenticated"}';
 do $$
 declare
   old_access timestamptz;
@@ -97,7 +97,7 @@ reset role;
 select pass('reopening preserves completion and records a later access');
 
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000011';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000011","role":"authenticated"}';
 do $$
 begin
   if exists (select from api.lesson_progress) then
@@ -114,7 +114,7 @@ select pass('each owner has independent progress and receipt scope');
 
 delete from auth.users where id = '00000000-0000-4000-8000-000000000011';
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000011';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000011","role":"authenticated"}';
 do $$
 begin
   begin

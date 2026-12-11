@@ -21,7 +21,7 @@ insert into auth.users(id) values ('00000000-0000-4000-8000-000000000060'),
 update private.retention_policies set practice_history_limit = 1 where policy_key = 'DEFAULT';
 
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000060';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000060","role":"authenticated"}';
 do $$
 declare
   r jsonb;
@@ -113,7 +113,7 @@ select is((select concat_ws('/',attempt_count,passed_count,failed_count) from pl
 select is((select practice_submissions from platform.activity_daily), 3, 'daily count includes each accepted attempt once');
 
 set local role authenticated;
-set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000061';
+set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000061","role":"authenticated"}';
 do $$
 declare aid uuid := '00000000-0000-4000-8000-000000000062';
 begin
