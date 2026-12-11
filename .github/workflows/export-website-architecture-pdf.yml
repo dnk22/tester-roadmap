@@ -1,0 +1,45 @@
+name: Export website architecture PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sources/website-architecture.md'
+      - '.github/workflows/export-website-architecture-pdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: website-architecture-pdf
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install PDF dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc weasyprint fonts-dejavu-core poppler-utils
+      - name: Export and check PDF
+        run: |
+          pandoc sources/website-architecture.md -s --metadata pagetitle='Website Architecture v1.0' -o /tmp/website-architecture.html
+          weasyprint -s scripts/pdf.css /tmp/website-architecture.html docs/website-architecture.pdf
+          pdfinfo docs/website-architecture.pdf
+          pdftotext docs/website-architecture.pdf /tmp/website-architecture.txt
+          grep -q 'Website Architecture v1.0' /tmp/website-architecture.txt
+          grep -q 'Acceptance criteria MVP' /tmp/website-architecture.txt
+      - name: Commit PDF if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/website-architecture.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m 'docs: export website architecture PDF'
+            git push origin HEAD:main
+          fi
