@@ -149,3 +149,42 @@ export type QuizSubmissionResult = {
   questionResults: { questionId: string; isCorrect: boolean }[];
   lessonProgress: LessonProgress | null;
 };
+export type OpenPracticeRequest = { practiceId: string; operationId: string };
+export type SubmitPracticeRequest = {
+  attemptId: string;
+  practiceId: string;
+  practiceVersion: string;
+  startedAt: ISODateTime;
+  submission: JsonObject;
+};
+export type PracticeSubmissionResult = {
+  attemptId: string;
+  practiceId: string;
+  completionStatus: PracticeStatus;
+  assessmentResult: AssessmentResult;
+  score: number | null;
+  resultSummary: JsonObject;
+  submittedAt: ISODateTime;
+  practiceProgress: PracticeProgress;
+};
+export type SaveArtifactRequest = {
+  operationId: string;
+  artifactId: string;
+  practiceId: string;
+  artifactType: ArtifactType;
+  title: string;
+  content: JsonObject;
+  schemaVersion: number;
+};
+export type DeleteArtifactRequest = { operationId: string; artifactId: string };
+export type DeleteArtifactResult = { artifactId: string; deleted: boolean };
+export type SetBookmarkRequest = {
+  operationId: string;
+  targetType: TargetType;
+  targetId: string;
+  bookmarked: boolean;
+};
+export type SetBookmarkResult = Omit<Bookmark, "createdAt"> & {
+  bookmarked: boolean;
+  createdAt: ISODateTime | null;
+};

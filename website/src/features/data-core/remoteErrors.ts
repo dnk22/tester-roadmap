@@ -14,6 +14,7 @@ export function mapRemoteError(
       case "UNAUTHENTICATED":
       case "VALIDATION_ERROR":
       case "CONTENT_NOT_FOUND":
+      case "NOT_FOUND":
       case "CONTENT_VERSION_MISMATCH":
       case "OPERATION_CONFLICT":
         return error.message;

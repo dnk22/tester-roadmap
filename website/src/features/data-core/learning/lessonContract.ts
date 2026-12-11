@@ -30,12 +30,15 @@ export function isJsonRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export function isUtcTimestamp(value: unknown): value is string {
-  return (
-    typeof value === "string" &&
-    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(
+  if (typeof value !== "string") return false;
+  const prefix =
+    /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.\d{1,6})?(?:Z|\+00:00)$/.exec(
       value,
-    ) &&
-    Number.isFinite(Date.parse(value))
+    )?.[1];
+  if (!prefix || prefix.startsWith("0000")) return false;
+  const at = Date.parse(value);
+  return (
+    Number.isFinite(at) && new Date(at).toISOString().slice(0, 19) === prefix
   );
 }
 

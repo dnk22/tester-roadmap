@@ -40,12 +40,15 @@ export type PracticeRow = EpochFields<
   PracticeProgress,
   "startedAt" | "completedAt" | "lastAttemptedAt" | "updatedAt"
 >;
-type PracticeAttemptRow = EpochFields<
+export type PracticeAttemptRow = EpochFields<
   PracticeAttemptDetail,
   "startedAt" | "submittedAt"
 >;
-type ArtifactRow = EpochFields<PracticeArtifact, "createdAt" | "updatedAt">;
-type BookmarkRow = EpochFields<Bookmark, "createdAt">;
+export type ArtifactRow = EpochFields<
+  PracticeArtifact,
+  "createdAt" | "updatedAt"
+>;
+export type BookmarkRow = EpochFields<Bookmark, "createdAt">;
 type OwnerKey = `guest:${string}` | `account:${string}`;
 
 type ReceiptRow = {

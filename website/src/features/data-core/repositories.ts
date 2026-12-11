@@ -1,6 +1,16 @@
 import type {
   ArtifactSummary,
   Bookmark,
+  DeleteArtifactRequest,
+  DeleteArtifactResult,
+  OpenPracticeRequest,
+  PracticeArtifact,
+  PracticeAttemptDetail,
+  PracticeSubmissionResult,
+  SaveArtifactRequest,
+  SetBookmarkRequest,
+  SetBookmarkResult,
+  SubmitPracticeRequest,
   LessonProgress,
   LessonStatusMap,
   MutationResult,
@@ -18,18 +28,6 @@ import type { DataResult } from "./dataErrors.ts";
 
 type ReadOptions = Readonly<{ signal?: AbortSignal }>;
 type OpenLessonRequest = { lessonId: string; operationId: string };
-type OpenPracticeRequest = { practiceId: string; operationId: string };
-type SetBookmarkRequest = {
-  operationId: string;
-  targetType: TargetType;
-  targetId: string;
-  bookmarked: boolean;
-};
-type SetBookmarkResult = Omit<Bookmark, "createdAt"> & {
-  bookmarked: boolean;
-  createdAt: string | null;
-};
-
 export interface LearningRepository {
   getLessonStatusMap(
     lessonIds?: readonly string[],
@@ -58,6 +56,12 @@ export interface PracticeRepository {
   openPractice(
     request: OpenPracticeRequest,
   ): Promise<DataResult<MutationResult<PracticeProgress>>>;
+  submitPractice(
+    request: SubmitPracticeRequest,
+  ): Promise<DataResult<MutationResult<PracticeSubmissionResult>>>;
+  getPracticeAttemptDetail(
+    attemptId: string,
+  ): Promise<DataResult<PracticeAttemptDetail>>;
 }
 
 export interface BookmarksRepository {
@@ -78,6 +82,13 @@ export interface ArtifactsRepository {
     },
     options?: ReadOptions,
   ): Promise<DataResult<Page<ArtifactSummary>>>;
+  saveArtifact(
+    request: SaveArtifactRequest,
+  ): Promise<DataResult<MutationResult<PracticeArtifact>>>;
+  deleteArtifact(
+    request: DeleteArtifactRequest,
+  ): Promise<DataResult<MutationResult<DeleteArtifactResult>>>;
+  getArtifactDetail(artifactId: string): Promise<DataResult<PracticeArtifact>>;
 }
 
 export interface ProgressRepository {
