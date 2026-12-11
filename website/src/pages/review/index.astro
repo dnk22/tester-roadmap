@@ -1,18 +1,17 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import ContentList from "../../components/common/ContentList.astro";
+import AreaCatalog from "../../components/common/AreaCatalog.astro";
 import { getSiteContent } from "../../utils/siteContent.ts";
 
-const { review } = await getSiteContent();
+const content = await getSiteContent();
 ---
 
 <StarlightPage
   frontmatter={{
     title: "Ôn tập",
-    description: "Danh mục câu hỏi có dữ liệu.",
+    description: "Ngân hàng câu hỏi tự kiểm tra, tổ chức theo cấp độ và phase.",
     tableOfContents: false,
   }}
 >
-  <p>Câu hỏi được chọn từ một ngân hàng chung. Hiện chỉ có bản thử nghiệm.</p>
-  <ContentList items={review.map(({ href, data }) => ({ ...data, href }))} />
+  <AreaCatalog section="review" content={content} />
 </StarlightPage>

@@ -1,0 +1,120 @@
+---
+import { PanelLeft, PanelRight } from "@lucide/astro";
+import { getSection, getSectionItems } from "../../config/navigation.ts";
+import type { Section } from "../../config/navigation.ts";
+
+interface Props {
+  section: Section;
+}
+const { section } = Astro.props;
+const { entry } = Astro.locals.starlightRoute;
+const content = Astro.locals.testerContent;
+const path = Astro.url.pathname;
+const item =
+  content &&
+  getSectionItems(content, section.id).find(({ href }) => href === path);
+const phase = item && content?.phases.find(({ id }) => id === item.phaseId);
+const overview = phase && content?.phasePages[section.id][phase.id];
+const isIndex = getSection(path)?.href === path;
+---
+
+<div class="content-toolbar">
+  <button
+    type="button"
+    class="shell-icon left-toggle"
+    data-toggle-left
+    aria-label="Menu khu vực"
+    aria-controls="starlight__sidebar"
+    aria-expanded="true"
+  >
+    <PanelLeft size={18} aria-hidden="true" />
+  </button>
+  <nav aria-label="Đường dẫn">
+    <a href="/">Trang chủ</a>
+    <span aria-hidden="true">/</span>
+    {isIndex ? (
+      <span aria-current="page">{section.label}</span>
+    ) : (
+      <>
+        <a href={section.href}>{section.label}</a>
+        {overview && overview !== path && phase && (
+          <>
+            <span aria-hidden="true">/</span>
+            <a class="phase-crumb" href={overview}>
+              Phase {phase.order}
+            </a>
+          </>
+        )}
+        <span aria-hidden="true">/</span>
+        <span class="current" aria-current="page">
+          {entry.data.title}
+        </span>
+      </>
+    )}
+  </nav>
+  <button
+    type="button"
+    class="shell-icon right-toggle"
+    data-toggle-right
+    aria-label="Bảng thông tin"
+    aria-controls="content-panel"
+    aria-expanded="true"
+    hidden
+  >
+    <PanelRight size={18} aria-hidden="true" />
+  </button>
+</div>
+
+<style>
+  .content-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 16px;
+    min-height: var(--tl-toolbar);
+    background: var(--tl-bg);
+    border-block-end: 1px solid var(--tl-border);
+    position: sticky;
+    inset-block-start: var(--sl-nav-height);
+    z-index: 4;
+  }
+  nav {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--tl-muted);
+    white-space: nowrap;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--tl-accent);
+    text-decoration: underline;
+  }
+  [aria-current] {
+    color: var(--tl-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .shell-icon {
+    inline-size: 36px;
+    block-size: 36px;
+  }
+  @media (width < 1024px) {
+    .left-toggle,
+    .right-toggle {
+      display: none;
+    }
+    .phase-crumb {
+      display: none;
+    }
+    nav > span:has(+ .phase-crumb) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import { getSection } from "../../config/navigation.ts";
+const { entry } = Astro.locals.starlightRoute;
+const content = Astro.locals.testerContent;
+const path = Astro.url.pathname;
+const section = getSection(path);
+const lesson = content?.learn.find(({ href }) => href === path);
+const review = content?.review.find(({ href }) => href === path);
+const practice = content?.practice.find(({ href }) => href === path);
+const id = lesson?.data.lessonId ?? review?.data.id ?? practice?.data.id;
+const phaseId = lesson?.data.phaseId ?? review?.phaseId ?? practice?.phaseId;
+const phase = content?.phases.find(({ id }) => id === phaseId);
+const status =
+  lesson?.data.status ?? review?.data.status ?? practice?.data.status;
+const showMeta = !!(id || phase);
+---
+
+{showMeta && (
+  <div class="content-meta">
+    {status === "demo" && <strong>Demo</strong>}
+    {phase && <span>Phase {String(phase.order).padStart(2, "0")}</span>}
+    {id && <span>{id}</span>}
+  </div>
+)}
+<h1 id="_top">{entry.data.title}</h1>
+{section && entry.data.description && <p>{entry.data.description}</p>}
+
+<style>
+  .content-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    color: var(--tl-muted);
+    font-size: 12px;
+    margin-block-end: 8px;
+  }
+  .content-meta strong {
+    border-radius: 4px;
+    padding: 2px 6px;
+    background: var(--tl-accent-surface);
+    color: var(--tl-accent);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 4vw, 32px);
+    line-height: 1.25;
+    color: var(--tl-text);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  p {
+    max-width: 65ch;
+    margin-block-start: 8px !important;
+    color: var(--tl-muted);
+  }
+</style>

@@ -2,16 +2,27 @@ import {
   defineRouteMiddleware,
   type StarlightRouteData,
 } from "@astrojs/starlight/route-data";
-import { getSiteContent, type SiteContent } from "../utils/siteContent.ts";
-import { getSection, type Section } from "./navigation.ts";
+import { getSiteContent } from "../utils/siteContent.ts";
+import { getSection, getSectionItems } from "./navigation.ts";
 
 type SidebarEntry = StarlightRouteData["sidebar"][number];
 
 export const onRequest = defineRouteMiddleware(async ({ locals, url }) => {
-  // Read and validate the same collections used to prerender the route bodies.
-  const content = await getSiteContent();
   const section = getSection(url.pathname);
   if (!section) return;
+  // Reuse the validated content in the shell, not a separate client-side index.
+  const content = await getSiteContent();
+  locals.testerContent = content;
+
+  const currentItem = getSectionItems(content, section.id).find(
+    ({ href }) => href === url.pathname,
+  );
+  if (currentItem?.status === "demo") {
+    locals.starlightRoute.head.push({
+      tag: "meta",
+      attrs: { name: "robots", content: "noindex" },
+    });
+  }
 
   function link(
     label: string,
@@ -56,15 +67,26 @@ export const onRequest = defineRouteMiddleware(async ({ locals, url }) => {
         (item) => item.phaseId === phase.id && item.status === "published",
       );
       if (official.length) {
+        const overview = content.phasePages[section.id][phase.id];
         phaseEntries.push(
           group(
             phase.title,
-            official.map((item) => link(item.title, item.href)),
+            [
+              ...(overview ? [link("Tổng quan phase", overview)] : []),
+              ...official.map((item) => link(item.title, item.href)),
+            ],
             true,
           ),
         );
       } else if (section.id === "learn") {
-        phaseEntries.push(link(phase.title, `/learn/#${phase.id}`, "Dự kiến"));
+        const overview = content.phasePages.learn[phase.id];
+        phaseEntries.push(
+          link(
+            phase.title,
+            overview ?? `/learn/#${phase.id}`,
+            overview ? undefined : "Dự kiến",
+          ),
+        );
       }
     }
     if (phaseEntries.length)
@@ -76,15 +98,3 @@ export const onRequest = defineRouteMiddleware(async ({ locals, url }) => {
   locals.starlightRoute.hasSidebar = true;
   locals.starlightRoute.sidebar = sidebar;
 });
-
-function getSectionItems(content: SiteContent, section: Section["id"]) {
-  return content[section].map(({ data, href }) => ({
-    title: data.title,
-    status: data.status,
-    phaseId:
-      "phaseId" in data && data.phaseId
-        ? data.phaseId
-        : content.review.find((entry) => entry.href === href)?.phaseId,
-    href,
-  }));
-}

@@ -7,6 +7,12 @@ const MESSAGES = {
   invalid: "Hãy nhập một số nguyên hợp lệ.",
 } as const;
 
+const FEEDBACK = {
+  accepted: "success",
+  rejected: "error",
+  invalid: "warning",
+} as const;
+
 export default function RangeCheck() {
   const inputId = useId();
   const [value, setValue] = useState("");
@@ -40,7 +46,9 @@ export default function RangeCheck() {
           Đặt lại
         </button>
       </div>
-      <p role="status">{result ? MESSAGES[result] : "Chưa chạy mô phỏng."}</p>
+      <p role="status" data-feedback={result && FEEDBACK[result]}>
+        {result ? MESSAGES[result] : "Chưa chạy mô phỏng."}
+      </p>
     </form>
   );
 }

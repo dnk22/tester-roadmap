@@ -1,0 +1,264 @@
+---
+import {
+  ArrowRight,
+  BookOpen,
+  ClipboardCheck,
+  FlaskConical,
+} from "@lucide/astro";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import ContentList from "../components/common/ContentList.astro";
+import { SECTIONS } from "../config/navigation.ts";
+import { getSiteContent } from "../utils/siteContent.ts";
+
+const { levels, phases, learn, phasePages } = await getSiteContent();
+const published = learn.filter(({ data }) => data.status === "published");
+const phase =
+  phases.find(({ id }) => published.some(({ data }) => data.phaseId === id)) ??
+  phases[0];
+const phaseLessons = published.filter(({ data }) => data.phaseId === phase?.id);
+const demo = learn.find(({ data }) => data.status === "demo");
+const level = levels.find(({ id }) => id === phase?.levelId);
+const icons = {
+  learn: BookOpen,
+  review: ClipboardCheck,
+  practice: FlaskConical,
+};
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Tự học Manual Testing",
+    description:
+      "Lộ trình Manual Tester bằng tiếng Việt, từ Newbie đến Middle: học theo chủ đề, ôn câu hỏi và thử tình huống.",
+    template: "splash",
+    tableOfContents: false,
+  }}
+>
+  <div class="learning-dashboard">
+    <p class="intro">
+      Từ Newbie đến Middle: học theo từng chủ đề, ôn lại bằng câu hỏi và thử các
+      tình huống kiểm thử ngay trong trình duyệt.
+    </p>
+    <div class="dashboard-actions">
+      <a class="primary" href="/getting-started/">
+        Bắt đầu học <ArrowRight size={18} aria-hidden="true" />
+      </a>
+      <a class="secondary" href="/roadmap/">
+        Xem lộ trình
+      </a>
+    </div>
+
+    {phase && (
+      <section class="start-card" aria-labelledby="start-phase">
+        <div class="start-label">
+          {level?.title} · Phase {String(phase.order).padStart(2, "0")}
+        </div>
+        <h2 id="start-phase">{phase.title}</h2>
+        {phaseLessons.length ? (
+          <ContentList
+            items={phaseLessons.map(({ href, data }) => ({ ...data, href }))}
+          />
+        ) : (
+          <p>
+            Chưa có bài học chính thức. Xem lộ trình hoặc mở Demo để thử cách
+            một bài được trình bày.
+          </p>
+        )}
+        <div class="phase-links">
+          <a href={phasePages.learn[phase.id] ?? `/learn/#${phase.id}`}>
+            Xem phase
+          </a>
+          {demo && (
+            <a href={demo.href}>
+              Mở bài Demo <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </section>
+    )}
+
+    <section aria-labelledby="areas">
+      <h2 id="areas">Ba khu vực để học và thực hành</h2>
+      <div class="area-grid">
+        {SECTIONS.map(({ id, label, href, description }) => {
+          const Icon = icons[id];
+          return (
+            <a class="area-card" href={href}>
+              <Icon size={22} aria-hidden="true" />
+              <strong>{label}</strong>
+              <span>{description}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <section aria-labelledby="roadmap-preview">
+      <div class="roadmap-title">
+        <h2 id="roadmap-preview">Lộ trình học</h2>
+        <span>
+          {levels.length} cấp độ · {phases.length} phase
+        </span>
+      </div>
+      <ol class="roadmap-preview">
+        {levels.map(({ id, title, order }) => (
+          <li>
+            <a href={`/roadmap/#${id}`}>
+              <span>Level {order}</span>
+              <strong>{title}</strong>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</StarlightPage>
+
+<style>
+  .learning-dashboard {
+    color: var(--tl-text);
+  }
+  .intro {
+    max-width: 62ch;
+    color: var(--tl-muted);
+  }
+  .dashboard-actions,
+  .phase-links,
+  .roadmap-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .phase-links {
+    margin-top: 12px;
+  }
+  .dashboard-actions a,
+  .phase-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dashboard-actions a {
+    min-height: 44px;
+    padding-inline: 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .primary,
+  .primary:hover {
+    background: var(--tl-accent);
+    color: var(--tl-accent-foreground);
+  }
+  .primary:hover {
+    background: var(--tl-accent-hover);
+  }
+  .secondary {
+    border: 1px solid var(--tl-border);
+    color: var(--tl-text);
+  }
+  .secondary:hover {
+    background: var(--tl-surface);
+  }
+  section {
+    margin-block: 32px;
+  }
+  section:last-child {
+    margin-block-end: 16px;
+  }
+  .start-card {
+    padding: clamp(16px, 3vw, 24px);
+    border: 1px solid var(--tl-border);
+    border-inline-start: 3px solid var(--tl-accent);
+    border-radius: 12px;
+    background: var(--tl-sidebar);
+  }
+  .start-label {
+    color: var(--tl-accent);
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .learning-dashboard h2 {
+    margin-block: 0 12px;
+    font-size: clamp(20px, 4vw, 24px);
+  }
+  .start-card h2 {
+    margin-top: 6px;
+  }
+  .start-card p {
+    color: var(--tl-muted);
+    margin-block: 0;
+  }
+  .area-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .area-card {
+    display: grid;
+    gap: 6px;
+    padding: 16px;
+    border: 1px solid var(--tl-border);
+    border-radius: 8px;
+    color: var(--tl-text);
+    text-decoration: none;
+  }
+  .area-card svg {
+    color: var(--tl-accent);
+  }
+  .area-card span {
+    font-size: 14px;
+    color: var(--tl-muted);
+  }
+  .area-card:hover,
+  .roadmap-preview a:hover {
+    border-color: var(--tl-accent);
+    background: var(--tl-accent-surface);
+    color: var(--tl-text);
+  }
+  .roadmap-title {
+    justify-content: space-between;
+    gap: 0 12px;
+    margin-bottom: 12px;
+  }
+  .roadmap-title h2 {
+    margin: 0;
+  }
+  .roadmap-title span {
+    color: var(--tl-muted);
+    font-size: 13px;
+  }
+  .roadmap-preview {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+  }
+  .roadmap-preview a {
+    display: grid;
+    padding: 8px 10px;
+    border: 1px solid var(--tl-border);
+    border-radius: 8px;
+    color: var(--tl-text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .roadmap-preview span {
+    color: var(--tl-muted);
+    font-size: 12px;
+  }
+  .roadmap-preview strong {
+    font-size: 14px;
+  }
+  @media (width < 640px) {
+    .area-grid {
+      grid-template-columns: 1fr;
+    }
+    .roadmap-preview {
+      grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+    }
+  }
+</style>

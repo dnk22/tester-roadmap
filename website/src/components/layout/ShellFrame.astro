@@ -1,0 +1,184 @@
+---
+import { X } from "@lucide/astro";
+import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+import { getSection } from "../../config/navigation.ts";
+import ContentToolbar from "./ContentToolbar.astro";
+import SectionLinks from "./SectionLinks.astro";
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+const section = getSection(Astro.url.pathname);
+---
+
+<div class="tester-shell" data-shell data-section={section?.id}>
+  <header class="shell-header">
+    <slot name="header" />
+  </header>
+  <noscript>
+    <div class="no-js-nav">
+      <SectionLinks />
+    </div>
+  </noscript>
+  <div class="shell-grid">
+    {hasSidebar && (
+      <div class="sidebar-dock" data-sidebar-dock>
+        <nav
+          id="starlight__sidebar"
+          class="tester-tree"
+          aria-label="Điều hướng khu vực"
+        >
+          <slot name="sidebar" />
+        </nav>
+      </div>
+    )}
+    <div class="shell-body">
+      {section && <ContentToolbar section={section} />}
+      <slot />
+    </div>
+  </div>
+  <dialog id="site-menu" aria-labelledby="site-menu-label">
+    <div class="drawer-title">
+      <strong id="site-menu-label">Điều hướng TesterLab</strong>
+      <form method="dialog">
+        <button
+          type="submit"
+          class="shell-icon"
+          aria-label="Đóng menu"
+          autofocus
+        >
+          <X size={22} aria-hidden="true" />
+        </button>
+      </form>
+    </div>
+    <SectionLinks />
+    <div data-drawer-tree></div>
+    <div class="drawer-footer">
+      <SocialIcons />
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import { initializeShell } from "../../utils/shellClient.ts";
+  initializeShell();
+</script>
+
+<style>
+  .shell-header {
+    position: sticky;
+    inset-block-start: 0;
+    height: var(--sl-nav-height);
+    z-index: var(--sl-z-index-navbar);
+    padding-inline: clamp(12px, 2.25vw, 32px);
+    background: var(--tl-bg);
+    border-block-end: 1px solid var(--tl-border);
+  }
+  .tester-shell {
+    min-height: 100dvh;
+  }
+  .shell-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .shell-body {
+    min-width: 0;
+  }
+  .sidebar-dock {
+    display: none;
+  }
+  .tester-tree {
+    padding: 16px 12px;
+    overflow-wrap: anywhere;
+  }
+  .tester-tree :global(.md\:sl-hidden) {
+    display: none;
+  }
+  .tester-tree :global(a),
+  .tester-tree :global(summary) {
+    padding-block: 7px;
+  }
+  .tester-tree :global([aria-current="page"]) {
+    color: var(--tl-accent);
+    background: var(--tl-accent-surface);
+    box-shadow: inset 2px 0 var(--tl-accent);
+  }
+  .tester-tree :global(.large) {
+    font-size: 14px;
+  }
+  dialog {
+    position: fixed;
+    inset: 0 auto 0 0;
+    margin: 0;
+    width: min(340px, 92vw);
+    max-width: none;
+    max-height: none;
+    height: 100dvh;
+    padding: 12px;
+    border: 0;
+    border-inline-end: 1px solid var(--tl-border);
+    background: var(--tl-bg);
+    color: var(--tl-text);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: rgb(17 19 24 / 56%);
+  }
+  .drawer-title,
+  .drawer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 12px;
+  }
+  .drawer-title {
+    border-block-end: 1px solid var(--tl-border);
+    margin-block-end: 8px;
+  }
+  .drawer-footer {
+    padding-block: 12px;
+    border-block-start: 1px solid var(--tl-border);
+  }
+  .drawer-footer :global(a) {
+    display: grid;
+    align-items: center;
+    width: 44px;
+    min-height: 44px;
+  }
+  .no-js-nav {
+    display: none;
+  }
+  @media (width >= 1024px) {
+    .tester-shell:has(.sidebar-dock):not([data-left="closed"]) .shell-grid {
+      grid-template-columns: var(--sl-sidebar-width) minmax(0, 1fr);
+    }
+    .tester-shell:not([data-left="closed"]) .sidebar-dock {
+      display: block;
+    }
+    .sidebar-dock {
+      position: sticky;
+      inset-block-start: var(--sl-nav-height);
+      height: calc(100dvh - var(--sl-nav-height));
+      background: var(--tl-sidebar);
+      border-inline-end: 1px solid var(--tl-border);
+    }
+    .sidebar-dock .tester-tree {
+      height: 100%;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+  }
+  @media (width < 1024px) {
+    .no-js-nav {
+      display: block;
+      padding: 16px;
+    }
+    .tester-tree :global(a),
+    .tester-tree :global(summary) {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      min-height: 44px;
+    }
+  }
+</style>

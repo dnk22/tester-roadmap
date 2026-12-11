@@ -5,6 +5,7 @@ export default function DemoQuestion({ question }: { question: Question }) {
   const fieldName = useId();
   const [selected, setSelected] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const correct = question.correctAnswers.includes(selected);
 
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -42,9 +43,12 @@ export default function DemoQuestion({ question }: { question: Question }) {
           Kiểm tra đáp án
         </button>
       )}
-      <p role="status">
+      <p
+        role="status"
+        data-feedback={submitted ? (correct ? "success" : "error") : undefined}
+      >
         {submitted
-          ? `${question.correctAnswers.includes(selected) ? "Chính xác." : "Chưa đúng."} ${question.explanation}`
+          ? `${correct ? "Chính xác." : "Chưa đúng."} ${question.explanation}`
           : ""}
       </p>
     </form>

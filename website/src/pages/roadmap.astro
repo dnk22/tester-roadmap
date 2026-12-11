@@ -1,0 +1,28 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import CurriculumList from "../components/learning/CurriculumList.astro";
+---
+
+<StarlightPage
+  hasSidebar={false}
+  frontmatter={{
+    title: "Lộ trình Manual Tester",
+    description: "Năm cấp độ và mười hai phase từ Newbie đến Middle.",
+    tableOfContents: false,
+  }}
+>
+  <p>
+    Đi từ cách phần mềm hoạt động đến phân tích yêu cầu, thực thi kiểm thử và
+    quản lý rủi ro. Các phase chưa mở bài học được đánh dấu Dự kiến.
+  </p>
+  <p>
+    <a href="https://github.com/dnk22/tester-roadmap/blob/main/sources/01-roadmap-architecture.md">
+      Nguồn chương trình
+    </a>
+    {" · "}
+    <a href="https://github.com/dnk22/tester-roadmap/blob/main/docs/01-roadmap-architecture.pdf">
+      Bản PDF trên GitHub
+    </a>
+  </p>
+  <CurriculumList />
+</StarlightPage>

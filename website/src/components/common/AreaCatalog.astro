@@ -1,0 +1,78 @@
+---
+import { getSectionItems } from "../../config/navigation.ts";
+import type { SiteContent } from "../../utils/siteContent.ts";
+import ContentList from "./ContentList.astro";
+
+interface Props {
+  section: "review" | "practice";
+  content: SiteContent;
+}
+const { section, content } = Astro.props;
+const items = getSectionItems(content, section);
+const official = items.filter(({ status }) => status === "published");
+const demos = items.filter(({ status }) => status === "demo");
+const count =
+  section === "review"
+    ? content.review
+        .filter(({ data }) => data.status === "published")
+        .reduce((sum, { data }) => sum + data.questions.length, 0)
+    : official.length;
+const noun = section === "review" ? "câu hỏi" : "bài luyện tập";
+---
+
+{official.length ? (
+  <>
+    <p>
+      <strong>{count}</strong> {noun} đã xuất bản.
+    </p>
+    {content.levels.map((level) => {
+      const rows = content.phases
+        .filter(({ levelId }) => levelId === level.id)
+        .map((phase) => ({
+          phase,
+          entries: official.filter(({ phaseId }) => phaseId === phase.id),
+        }))
+        .filter(({ entries }) => entries.length > 0);
+      return (
+        rows.length > 0 && (
+          <section>
+            <h2>
+              Level {level.order} · {level.title}
+            </h2>
+            {rows.map(({ phase, entries }) => (
+              <>
+                <h3>{phase.title}</h3>
+                <ContentList items={entries} />
+              </>
+            ))}
+          </section>
+        )
+      );
+    })}
+  </>
+) : (
+  <p class="empty-state">
+    Chưa có {noun} chính thức. Các bản Demo bên dưới chỉ để thử giao diện và
+    tương tác.
+  </p>
+)}
+
+{demos.length > 0 && (
+  <section aria-labelledby="demo-catalog">
+    <h2 id="demo-catalog">Bản thử nghiệm</h2>
+    <ContentList items={demos} />
+  </section>
+)}
+
+<style>
+  .empty-state {
+    padding: 14px 16px;
+    background: var(--tl-sidebar);
+    border: 1px solid var(--tl-border);
+    border-radius: 8px;
+    color: var(--tl-muted);
+  }
+  section {
+    margin-block: 24px;
+  }
+</style>

@@ -8,10 +8,25 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [
     starlight({
-      title: "Tester Roadmap",
+      title: "TesterLab",
+      favicon: "/favicon.svg",
       routeMiddleware: "./src/config/starlightRoute.ts",
-      components: { Header: "./src/components/layout/SiteHeader.astro" },
-      customCss: ["./src/styles/foundation.css"],
+      components: {
+        Header: "./src/components/layout/SiteHeader.astro",
+        PageFrame: "./src/components/layout/ShellFrame.astro",
+        TwoColumnContent: "./src/components/layout/ContentColumns.astro",
+        PageSidebar: "./src/components/layout/ContentPanel.astro",
+        PageTitle: "./src/components/layout/ContentTitle.astro",
+        Footer: "./src/components/layout/SiteFooter.astro",
+      },
+      customCss: [
+        "@fontsource/be-vietnam-pro/400.css",
+        "@fontsource/be-vietnam-pro/500.css",
+        "@fontsource/be-vietnam-pro/600.css",
+        "@fontsource/be-vietnam-pro/700.css",
+        "@fontsource-variable/jetbrains-mono",
+        "./src/styles/foundation.css",
+      ],
       social: [
         {
           icon: "github",
