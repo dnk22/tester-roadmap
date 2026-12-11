@@ -1,0 +1,45 @@
+name: Export architecture PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/export-pdf.yml'
+      - 'docs/01-roadmap-architecture/roadmap-architecture.md'
+      - 'scripts/export-pdf.sh'
+      - 'scripts/pdf.css'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: architecture-pdf
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install PDF dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc weasyprint fonts-dejavu-core poppler-utils
+      - name: Export and check PDF
+        run: |
+          bash scripts/export-pdf.sh
+          pdfinfo docs/01-roadmap-architecture/roadmap-architecture.pdf
+          pdftotext docs/01-roadmap-architecture/roadmap-architecture.pdf /tmp/architecture.txt
+          grep -q 'Roadmap Architecture' /tmp/architecture.txt
+      - name: Commit PDF if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/01-roadmap-architecture/roadmap-architecture.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m 'docs: export roadmap architecture PDF'
+            git push origin HEAD:main
+          fi
