@@ -8,6 +8,7 @@ import { smokeLearningStorage } from "./smoke-learning-storage.mjs";
 import { smokeReviewStorage } from "./smoke-review-storage.mjs";
 import { smokePracticeStorage } from "./smoke-practice-storage.mjs";
 import { smokeIdentityTransition } from "./smoke-identity-transition.mjs";
+import { smokePendingAdmission } from "./smoke-pending-admission.mjs";
 
 const databasePath = "src/features/data-core/local/dataDatabase.ts";
 const modules = await Promise.all(
@@ -29,6 +30,9 @@ const modules = await Promise.all(
     "src/features/data-core/practice/practiceContract.ts",
     "src/features/data-core/identity/dataTransitionStorage.ts",
     "src/features/data-core/identity/browserTransitionHost.ts",
+    "src/features/data-core/sync/pendingContract.ts",
+    "src/features/data-core/sync/retryPolicy.ts",
+    "src/features/data-core/sync/pendingStore.ts",
     "src/features/data-core/identity/registrationProof.ts",
     "src/features/data-core/identity/remoteGuestImport.ts",
     "src/features/data-core/identity/transitionActions.ts",
@@ -225,6 +229,10 @@ try {
     const identity = await identityContext.newPage();
     await identity.goto(`http://127.0.0.1:${address.port}/`);
     await smokeIdentityTransition(identity);
+    await identityContext.close();
+    const pending = await browser.newPage();
+    await pending.goto(`http://127.0.0.1:${address.port}/`);
+    await smokePendingAdmission(pending);
   } finally {
     await browser.close();
   }

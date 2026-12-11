@@ -66,7 +66,7 @@ type AccountCacheRow = {
   updatedAt: number;
   expiresAt: number;
 };
-type PendingOperationRow = {
+export type PendingOperationRow = {
   operationId: string;
   userId: string;
   operationType: OperationType;
