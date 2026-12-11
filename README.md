@@ -83,3 +83,5 @@ Mít là primary developer; Codex hỗ trợ khi cần. Website là nội dung g
 ## Quy trình
 
 Thảo luận → chốt nội dung → cập nhật Markdown → xuất PDF → kiểm tra → commit. Markdown là nguồn chính. Markdown tập trung tại `sources/`; `docs/` chỉ chứa PDF. Mỗi mục sử dụng cùng tên file có tiền tố thứ tự trong hai thư mục. Không tự thay đổi nội dung đã chốt mà không ghi changelog.
+
+WEB-02.13: Shared UI primitives, compact homepage header, VI/EN application UI preference and icon-only theme dropdown. Existing routes and Vietnamese learning content remain canonical; English curriculum is deferred. Locale/theme changes preserve guest progress.

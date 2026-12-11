@@ -31,3 +31,8 @@
 - Chốt baseline Roadmap Architecture: 5 level, 12 phase, nguyên tắc đào tạo, gate sơ bộ, công cụ, dự án và nguồn tham chiếu.
 - Khởi tạo cấu trúc tài liệu; các mục tiếp theo chưa triển khai.
 - Tách Markdown vào `sources/`, PDF vào `docs/`; cập nhật README và quy trình xuất PDF, giữ nguyên nội dung tài liệu.
+
+## WEB-02.13 — Shared UI & Header Refinement
+
+- Shared UI controls and CSS tokens; compact homepage header, VI/EN UI preference and icon-only theme dropdown.
+- Homepage navigation moves to dashboard actions. Existing route IDs and guest progress retained.

@@ -36,3 +36,9 @@ Approved scope and the latest applicable milestone specification govern implemen
 ## Current scope
 
 WEB-01 remains subject to PO review and merge. After that, Mít executes WEB-02 UI Foundation only on feat/web-02-layout-navigation. Use TesterLab brand, Orange Accent and Learning Dashboard. No Firebase/backend/auth implementation, full quiz/lab engine or official curriculum implementation. Approved WEB-02.12 amendment adds auth UI only and versioned guest-local progress; see specification section 14. Vercel preview is authorized for WEB-02; no production promotion or merge without PO approval. No screenshot requirement. Root PDF workflows are managed separately. No empty placeholder directories or unrelated refactors.
+
+## Shared UI and internationalization (WEB-02.13)
+
+- Check components/ui before implementing a new control. Shared UI must not import feature code. Keep tokens in styles/tokens.css, reusable primitives in styles/ui.css, framework/global rules in foundation.css, and feature layout in scoped CSS. Do not hardcode theme colors in feature components.
+- Astro-first; React islands reuse the same CSS and tokens. Do not create duplicate design systems or speculative wrappers. Use semantic HTML, accessible labels, keyboard and focus management, pointer for interactive controls, and reduced motion. Prefer existing dependencies.
+- Localize application UI through typed i18n message keys. Preserve stable IDs and guest learning data on language changes. Do not claim untranslated lessons/questions are English. Use explicit Vietnamese fallback. Maintain Starlight search and theme behavior.
