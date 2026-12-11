@@ -1,4 +1,4 @@
-# AGENTS.md — Tester Roadmap
+# AGENTS.md — TesterLab
 
 ## Mission and roles
 
@@ -9,12 +9,13 @@ Public Vietnamese Manual Tester learning platform, Newbie to Middle. Product Own
 - [Roadmap Architecture](sources/01-roadmap-architecture.md)
 - [Website Architecture](sources/website-architecture.md)
 - [WEB-01 implementation specification](sources/web-01-implementation-spec.md)
-- [WEB-02 implementation specification](sources/web-02-implementation-spec.md) (applies after WEB-01 acceptance and merge)
+- [WEB-02 implementation specification](sources/web-02-implementation-spec.md) (completed baseline)
+- [Development workflow](engineering/development-workflow.md) (binding post-WEB-02 Git, CI and delivery rules)
 - [Coding conventions](engineering/coding-conventions.md)
 - [Content authoring guide](engineering/content-authoring-guide.md)
 - Read the applicable milestone prompt under engineering/prompts/.
 
-Approved scope and the latest applicable milestone specification govern implementation details. WEB-01 additions clarify prior content conventions (visual assets, references, PDF summary). Do not rewrite approved baseline files; flag conflicts or change proposals for review.
+Approved scope and the latest applicable milestone specification govern implementation details. For post-WEB-02 work, the development workflow supersedes historical branch/delivery instructions in WEB-01/02 specifications and prompts. WEB-01 additions clarify prior content conventions (visual assets, references, PDF summary). Do not rewrite approved baseline files; flag conflicts or change proposals for review.
 
 ## Architecture and repository
 
@@ -26,16 +27,17 @@ Approved scope and the latest applicable milestone specification govern implemen
 
 ## Working agreement
 
-1. Inspect main and existing work; do not reset or overwrite unrelated changes. Create the agreed feature branch from current main.
+1. Inspect remote main/dev and existing work; fetch latest dev, keep a clean working tree, and create the agreed feature/fix/content branch from dev. Only approved production hotfixes start from main. Do not reset or overwrite unrelated changes.
 2. Read spec, confirm scope, inspect relevant skills/docs, verify package versions/compatibility. Implement in small coherent milestones, commit meaningful changes.
 3. Keep Markdown/MDX, media assets, reference metadata and practice code in their intended directories. Follow content quality gate before publication.
 4. Run required checks from website/ once scaffold exists: pnpm install --frozen-lockfile, pnpm check, pnpm format:check, pnpm build, plus validate:content/test when scripts exist. Run production preview and browser smoke for the scope. Never report a check passed without running it.
-5. Update README and CHANGELOG; review final diff including lockfile, generated files and secrets. Push feature branch and create PR into main. Do not merge or force-push without explicit instruction.
-6. Report in Vietnamese: summary, versions, validation evidence, limitations, SHA, PR URL and deferred scope. If blocked, describe reproduction and safe next action; request Codex support only if needed.
+5. Update README/CHANGELOG as applicable; review final diff, lockfile, generated files and secrets. Push feature branch and create PR into dev. Merge into dev only with PO authorization (standing delegation may be explicit); require green checks and completed review. Never directly push feature work to main, force-push shared branches, merge a release into main or promote production without explicit PO approval.
+6. Report in Vietnamese after each milestone: summary, versions if changed, validation evidence, limitations, SHA, PR URL, preview and deferred scope. If blocked, describe reproduction, options, recommended safe next action and ask PO when a material decision is needed; request Codex support only if needed.
+7. Mít may execute successive approved milestones without a fresh prompt for each subphase. Proceed autonomously on in-scope implementation details, reuse, small UI refinements and bug fixes. Ask PO before changing architecture, adding dependencies, changing business rules/schema/API contracts beyond spec, large UX changes, scope, security/privacy or cost. Do not assume approval or implement unapproved work; continue independent approved tasks when possible.
 
 ## Current scope
 
-WEB-01 remains subject to PO review and merge. After that, Mít executes WEB-02 UI Foundation only on feat/web-02-layout-navigation. Use TesterLab brand, Orange Accent and Learning Dashboard. No Firebase/backend/auth implementation, full quiz/lab engine or official curriculum implementation. Approved WEB-02.12 amendment adds auth UI only and versioned guest-local progress; see specification section 14. Vercel preview is authorized for WEB-02; no production promotion or merge without PO approval. No screenshot requirement. Root PDF workflows are managed separately. No empty placeholder directories or unrelated refactors.
+WEB-01 and WEB-02 (including .12/.13) are merged into main; post-WEB-02 development uses dev. The current task is Web Core planning and workflow setup, not implementation of unapproved milestones. Existing static UI, shared controls, VI/EN UI preference, local guest progress and demos form the baseline. BE provider, real authentication/sync, APIs, database and full learning/review/practice engines remain subject to the approved Web Core Master Specification and milestone specs. Do not begin official curriculum authoring before Web Core acceptance. Preserve Astro-first static architecture unless a subsequent approved spec changes it. No screenshot requirement. Root PDF workflows are managed separately; sync generated main commits back to dev as described in the development workflow. No empty placeholders or unrelated refactors.
 
 ## Shared UI and internationalization (WEB-02.13)
 

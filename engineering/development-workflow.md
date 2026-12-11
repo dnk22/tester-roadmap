@@ -1,0 +1,72 @@
+# Engineering — Development Workflow v1.0
+
+Effective after WEB-02 merge. This is the current Git/CI/delivery policy and supersedes historical WEB-01/02 branch instructions. It does not alter approved curriculum or decide the backend provider.
+
+## 1. Roles and authority
+
+- Product Owner (PO): approve scope, architecture/business decisions, acceptance and production release.
+- ChatGPT: solution architecture, Master Specification, milestone planning and review.
+- Mít: primary developer; carry out approved milestones sequentially, run checks, create PRs, and report actual results.
+- Codex: support only when needed.
+
+Mít may choose in-scope component structure, utilities, reuse, minor styling, defect fixes and test implementation without repeated prompts. Ask PO before changing approved architecture, adding dependencies or services, modifying business rules or database/API contracts outside spec, security/privacy, costs, major UX or scope. Describe the issue, options, trade-offs and recommendation; do not implement a disputed decision before approval. Continue independent approved work if possible. No new feature implementation until its applicable specification is approved. Do not author official lessons before Web Core acceptance.
+
+## 2. Branch model
+
+| Branch | Base | Target | Purpose |
+| --- | --- | --- | --- |
+| main | — | — | Production, accepted releases |
+| dev | main after WEB-02 | main via release PR | Integration, stable preview |
+| feat/be-01-foundation | dev | dev | Example backend milestone |
+| feat/web-03-learning | dev | dev | Example web milestone |
+| fix/<scope> | dev | dev | Scoped defects |
+| content/phase-XX | dev | dev | Approved curriculum work, after Web Core |
+| hotfix/<scope> | main | main, then sync to dev | Explicitly authorized production fix |
+
+Milestone names above are examples, not new scope approvals. Keep main and dev long-lived. No force-push or unrelated changes on shared branches. Preserve other agents' work.
+
+## 3. Implementation loop
+
+1. Fetch remote branches, inspect open PRs and latest spec, start from up-to-date dev. For local CLI: git fetch origin; git switch dev; git pull --ff-only origin dev; git switch -c feat/<milestone>-<scope>.
+2. Implement coherent commits using Conventional Commits, shared UI and existing tests. Keep the branch scoped to its approved milestone.
+3. Run the required checks and applicable browser smoke. Push and open a PR targeting dev, not main.
+4. Include purpose, scope, decision log, exact test commands/results, limitations, commit SHA and Preview URL if available. No screenshot requirement. Review architecture and code quality.
+5. Merge into dev only when CI and required review pass and PO has authorized the merge; explicit standing delegation may cover dev merges. Use the updated dev preview for integration acceptance. Do not assume permission to merge.
+6. Continue the next approved milestone from latest dev after dependencies are integrated. Record a short milestone report. Escalate blockers without inventing test or deployment evidence.
+
+For ordinary feature PRs, squash or merge according to repository settings and review agreement. For dev-to-main releases and main-to-dev synchronization, prefer a merge commit to preserve ancestry; do not repeatedly squash long-lived branches.
+
+## 4. CI and validation
+
+Website CI runs on pull requests targeting dev/main, pushes to both branches, and manual dispatch. No path filters so the validate check is produced even for documentation-only PRs. Cancel obsolete runs for the same event/ref; unrelated branches and PRs do not cancel each other. Existing pinned action revisions, Node and pnpm remain unchanged. Read-only workflow permissions; no backend credentials needed for the current static build.
+
+Required automated steps in website/:
+
+- pnpm install --frozen-lockfile
+- pnpm check
+- pnpm format:check
+- pnpm validate:content
+- pnpm test
+- pnpm build
+
+Use the existing Playwright smoke (pnpm preview plus pnpm smoke, with Chromium installed) on affected milestones and before release. Report any tests not run. Full automated browser/security/integration gates can be defined in the future Master Specification, not silently added now. Do not weaken tests to pass CI.
+
+Recommended branch rules: require PR and successful Website CI / validate, disallow force-push and deletion of main/dev, require PO release approval. Repository settings enforcement depends on GitHub plan/permissions; the written policy applies even when rules are unavailable. This document does not claim rulesets have been enabled.
+
+## 5. Vercel deployment
+
+One existing tester-lab project: Astro, root website, Node 24.x, pinned pnpm, frozen install, pnpm build, dist. Production Branch main; automatic Git deployments for dev (Preview) and feature branches as needed. Main production URL and dev branch alias must be verified from real deployment evidence, never guessed. A successful GitHub CI run alone does not prove Vercel deployment success. Preview must not be indexed or contain real sensitive data; verify deployment protection or noindex before public sharing. Do not rely on noindex for security. Do not promote preview to production outside release approval.
+
+Keep Preview and Production environment variables separate when backend is approved. Never point dev or practice sandbox at production user data. LocalStorage is origin-scoped, so dev and main progress are independent. No backend, environment secret or new service is required for this workflow setup.
+
+## 6. Release and synchronization
+
+- PO reviews dev preview, approves release scope, then opens/authorizes a PR from dev to main. Inspect the full diff and dependencies, not only the latest commit. All included work must be release-ready; do not merge the entire dev branch if it contains unfinished functionality.
+- Future lessons use validated draft/published status. Draft data must not become a published route, navigation item or searchable content. Releasing a subset of dev requires an explicitly reviewed release branch from main with all dependencies; do not blindly cherry-pick incomplete changes.
+- Merge main only with explicit PO approval after CI/review and release checks. Verify Production deployment and representative routes. Keep rollback compatible with any future database changes; migration ordering and rollback policy are defined in the BE specification.
+- Sync main back into dev after production releases, approved hotfixes, or generated PDF commits on main. Merge main into dev using a scoped sync PR if there is a diff; do not overwrite integration work. Resolve conflicts with PO when a scope decision is necessary.
+- Existing root PDF export workflows remain main-only and independent from Website CI. Their authorized generated-document commits are not a precedent for direct feature pushes to main. Do not regenerate or overwrite historical specifications outside their scope.
+
+## 7. Handoff and next work
+
+Web Core planning comes next. Future Master Specification will define approved backend, authentication, learning, review, practice, analytics, i18n and testing milestones, dependencies and acceptance criteria. Mít executes only approved scope. Keep official curriculum work separate until the core is accepted. This workflow introduces no application or dependency changes.

@@ -1,14 +1,14 @@
-# Engineering — Coding Conventions v1.0
+# Engineering — Coding Conventions v1.1
 
 ## 1. Design principles
 
-Content-first, convention over configuration, progressive enhancement and single source of truth. Keep the site usable for reading before client JS loads. Reuse Starlight's public extension points and native HTML first. Only add a dependency or abstraction if it solves a real in-scope need; note tradeoffs in PR.
+Content-first, convention over configuration, progressive enhancement and single source of truth. Keep the site usable for reading before client JS loads. Reuse Starlight's public extension points and native HTML first. Only add an abstraction if it solves a real in-scope need. A new dependency requires PO approval; note tradeoffs in the PR.
 
 ## 2. Runtime, dependencies and commands
 
 Node.js 24 LTS, pnpm pinned consistently in packageManager and CI, Astro/Starlight/React stable compatible releases. Resolve and audit registry versions, engines and peers; record exact selected versions. Commit lockfile; frozen install required in CI. Do not suppress conflicts with overrides or disable type checking just to pass.
 
-From website/: pnpm dev, pnpm check, pnpm build, pnpm preview, pnpm format, pnpm format:check. Add validate:content and test when implemented; document command and CI use. Use Prettier and prettier-plugin-astro, no repo-wide reformat of approved documents.
+From website/: pnpm dev, pnpm check, pnpm build, pnpm preview, pnpm format, pnpm format:check. Run pnpm validate:content and pnpm test; document command and CI use. Use Prettier and prettier-plugin-astro, no repo-wide reformat of approved documents.
 
 ## 3. Code structure
 
@@ -34,15 +34,15 @@ Starlight docs schema must accommodate non-lesson pages, not require lesson meta
 
 ## 5. UI and accessibility
 
-Use Website Architecture v1.1 and WEB-02 specification tokens and layout targets. Orange accent, neutral surfaces, light/dark/system, semantic state colors with icon/text. WEB-01 only proves foundation; formal UI work WEB-02. Native controls, semantic landmarks, descriptive links, reduced motion and responsive sizing. Verify no page-wide horizontal overflow; scroll wide code/table/workspaces locally. Do not claim WCAG conformance without evidence.
+Use Website Architecture v1.1 and WEB-02 specification tokens and layout targets. Orange accent, neutral surfaces, light/dark/system, semantic state colors with icon/text. WEB-01/02 establish the current UI foundation; preserve shared primitives and validated behaviors during later milestones. Native controls, semantic landmarks, descriptive links, reduced motion and responsive sizing. Verify no page-wide horizontal overflow; scroll wide code/table/workspaces locally. Do not claim WCAG conformance without evidence.
 
 ## 6. Testing and CI
 
-Test pure data transforms, schema validation, route/relationship helpers where applicable. Include failure paths (duplicate ID, dangling reference, invalid answer). Scope checks to actual implementation; full quiz/lab behavior test suite belongs to corresponding milestone. Use clean frozen install, typecheck, formatting, content validation, tests and static build in CI. Production preview smoke: direct routes, refresh, nav/sidebar, hydration, reset and basic responsive view. Record exact commands/results and any not-run gate. Tests must assert behavior; do not weaken them to get green.
+Test pure data transforms, schema validation, route/relationship helpers where applicable. Include failure paths (duplicate ID, dangling reference, invalid answer). Scope checks to actual implementation; full quiz/lab behavior test suite belongs to corresponding milestone. Use clean frozen install, typecheck, formatting, content validation, tests and static build in CI for PRs targeting main/dev and pushes to either long-lived branch. Browser smoke remains required for affected milestones and release acceptance; it is not a new always-on CI gate in this setup. Production preview smoke: direct routes, refresh, nav/sidebar, hydration, reset and basic responsive view. Record exact commands/results and any not-run gate. Tests must assert behavior; do not weaken them to get green.
 
 ## 7. Git and PR
 
-main baseline; one feature branch per milestone (e.g. feat/web-02-layout-navigation); content/phase-XX for future lessons; fix/... for scoped defects. Conventional Commits, no force push/merge without authorization. Keep diffs scoped, lockfile tracked, generated outputs/caches excluded. Never commit secrets. Update README and CHANGELOG. PR describes changes, architectural decisions, validation, blockers and deferred work. Reviewer checks acceptance criteria, not only whether build is green.
+After WEB-02, main is the production/release branch and dev is the integration/preview branch. Start feat/<milestone>-<scope>, fix/<scope> and content/phase-XX branches from latest dev; open PRs to dev. Release through an explicitly approved dev-to-main PR; never release incomplete features merely because a lesson is ready. Approved emergency hotfixes start from main and are synchronized back to dev. Use Conventional Commits; never force-push shared branches or merge without authorization. Keep diffs scoped, lockfile tracked, generated outputs/caches excluded. Never commit secrets. Update README/CHANGELOG where applicable. PR describes scope, architectural decisions, validation, blockers and deferred work. Reviewer checks acceptance criteria, not only whether build is green. Follow [Development Workflow](development-workflow.md) for exact CI, Vercel, release and escalation policy.
 
 ## 8. Shared UI and locale conventions
 

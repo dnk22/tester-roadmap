@@ -16,7 +16,7 @@ Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 - [WEB-02 Implementation Specification v1.0 (Markdown)](sources/web-02-implementation-spec.md)
 - [WEB-02 Implementation Specification v1.0 (PDF)](docs/web-02-implementation-spec.pdf)
 
-**Website:** WEB-02 (`feat/web-02-layout-navigation`) bổ sung dashboard và khung Học tập / Ôn tập / Luyện tập trên nền static WEB-01. Ba bản Demo vẫn hoạt động; chưa xuất bản bài học chính thức. **Chương trình đào tạo:** tạm dừng ở 01 Roadmap Architecture; 02 Competency Matrix và các mục 03–07 sẽ tiếp tục sau MVP website.
+**Website:** WEB-02 đã merge vào `main`, bổ sung dashboard và khung Học tập / Ôn tập / Luyện tập trên nền static WEB-01. Ba bản Demo vẫn hoạt động; chưa xuất bản bài học chính thức. **Chương trình đào tạo:** tạm dừng ở 01 Roadmap Architecture; 02 Competency Matrix và các mục 03–07 sẽ tiếp tục sau khi Web Core được nghiệm thu.
 
 WEB-02.12: dashboard hai cột, header icon/label, /login/ và /register/ (chỉ giao diện), /progress/ và lịch sử Guest lưu trong localStorage theo origin. Demo được ghi nhận riêng, không tính vào học liệu chính thức. Không gửi hoặc lưu thông tin tài khoản. Backend và đồng bộ sau khi đăng ký thuộc BE-01 hoặc milestone sau.
 
@@ -67,12 +67,13 @@ Import GitHub repo `dnk22/tester-roadmap` và đặt:
 | Output Directory | `dist` |
 | Production Branch | `main` |
 
-Website build HTML/CSS/JS tĩnh, không adapter Vercel, SSR, Functions, biến môi trường bắt buộc hay domain hardcode. Không commit `dist/` hoặc `.vercel/`. Không cần `vercel.json`; tạo Preview từ feature branch để kiểm thử trước khi phát hành từ `main`.
+Website build HTML/CSS/JS tĩnh, không adapter Vercel, SSR, Functions, biến môi trường bắt buộc hay domain hardcode. Không commit `dist/` hoặc `.vercel/`. Không cần `vercel.json`. Vercel Production theo `main`, Integration Preview theo `dev`; feature branch có thể có preview riêng. Cả hai dùng cùng project. Mỗi origin có dữ liệu Guest local riêng. Backend DEV/PROD sẽ chốt trong milestone BE.
 
 ## Engineering & handoff
 
 - [AGENTS.md](AGENTS.md)
 - [Coding Conventions](engineering/coding-conventions.md)
+- [Development Workflow — Git, CI & Release](engineering/development-workflow.md)
 - [Content Authoring Guide](engineering/content-authoring-guide.md)
 - [Mít — WEB-01 Implementation Prompt](engineering/prompts/web-01-implementation.md)
 - [WEB-01 Implementation Report](engineering/web-01-implementation-report.md)

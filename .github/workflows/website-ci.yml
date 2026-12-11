@@ -2,19 +2,17 @@ name: Website CI
 
 on:
   pull_request:
-    branches: [main]
-    paths:
-      - "website/**"
-      - ".github/workflows/website-ci.yml"
+    branches: [main, dev]
   push:
-    branches: [main]
-    paths:
-      - "website/**"
-      - ".github/workflows/website-ci.yml"
+    branches: [main, dev]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: website-ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
