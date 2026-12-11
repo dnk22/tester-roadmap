@@ -1,4 +1,4 @@
-# Engineering — Coding Conventions v1.2
+# Engineering — Coding Conventions v1.3
 
 ## 1. Design principles
 
@@ -24,7 +24,7 @@ From website/: pnpm dev, pnpm check, pnpm build, pnpm preview, pnpm format, pnpm
 
 Use strict TS and narrow types; no unvalidated any, non-null assertion or unsafe casts as shortcuts. Handle empty, invalid and missing data explicitly. Prefer pure functions for logic, local state for interactive islands, semantic CSS variables. Extract utilities/hooks when behavior is reused or meaningfully complex; avoid arbitrary line-count rules and empty folder scaffolds.
 
-Astro shell and static content must not import business logic from specific labs. React islands own input/state/feedback; pure calculation/validation helpers can be shared. Layout, learning, quiz and practice components have distinct responsibilities. Use clear props, stable keys, deterministic reset, accessible labels, visible focus and keyboard interaction. Do not store credentials in browser storage. Avoid dangerouslySetInnerHTML and arbitrary unsanitized HTML.
+Astro shell and static content must not import business logic from specific labs. React islands own input/state/feedback; pure calculation/validation helpers can be shared. Layout, learning, quiz and practice components have distinct responsibilities. Use clear props, stable keys, deterministic reset, accessible labels, visible focus and keyboard interaction. Do not manually store passwords or duplicate auth tokens in browser storage; the approved provider SDK may manage its own session persistence. Avoid dangerouslySetInnerHTML and arbitrary unsanitized HTML.
 
 ## 4. Content integration
 
@@ -50,4 +50,8 @@ UI primitives live in components/ui; layout and feature components compose them.
 
 ## 9. FE architecture decision — retain Astro + Starlight + React
 
-PO approved option A on 2026-12-11. Keep existing Astro static rendering, Starlight public extension points, MD/MDX collections, Pagefind, route metadata and theme. No framework migration or speculative refactor is authorized. Astro owns content/layout; React owns interactive feature/workspace state. Use one coherent React root for a quiz or complex practice workspace when controls need shared state; avoid splitting tightly coupled controls into independent islands. React Context is scoped to its root; cross-island auth/progress/state and server-state libraries require a separately approved application/data architecture. Prefer local state and pure TypeScript services; no new global store or dependency by this decision alone. Reuse shared CSS/tokens; add React UI wrappers only for real usage, not wholesale duplication. Keep learning content and stable IDs independent of UI and backend. Preserve guest data, accessibility, no-JS reading, and existing validation gates. Backend provider, auth, persistence and integration remain DRAFT until separately approved.
+PO approved option A on 2026-12-11. Keep existing Astro static rendering, Starlight public extension points, MD/MDX collections, Pagefind, route metadata and theme. No framework migration or speculative refactor is authorized. Astro owns content/layout; React owns interactive feature/workspace state. Use one coherent React root for a quiz or complex practice workspace when controls need shared state; avoid splitting tightly coupled controls into independent islands. React Context is scoped to its root; cross-island auth/progress/state and server-state libraries require a separately approved application/data architecture. Prefer local state and pure TypeScript services; no new global store or dependency by this decision alone. Reuse shared CSS/tokens; add React UI wrappers only for real usage, not wholesale duplication. Keep learning content and stable IDs independent of UI and backend. Preserve guest data, accessibility, no-JS reading, and existing validation gates. Backend provider and auth-only foundation are approved in BE-01 v1.0; learning persistence and practice integration remain DRAFT.
+
+## 10. Authentication foundation (BE-01)
+
+Use the official Supabase browser SDK singleton and a minimal Zustand auth state shared across roots. Provider SDK owns session persistence and refresh. Store no passwords/tokens in application state, guest data or logs. Use public publishable key only; isolate DEV/PROD; optional auth must not block static/guest access. Maintain existing UI, validation, locale, theme and accessibility. No custom SMTP, OTP, verification emails, password recovery or user learning persistence in BE-01. Follow the approved milestone for auth guards and temporary data boundaries. TanStack Query and Dexie are approved architectural direction, deferred to data milestones.

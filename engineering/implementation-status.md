@@ -23,7 +23,8 @@ Approval belongs to the PO; ChatGPT records approved scope/revision. Mít can ch
 | WEB-01 | RELEASED | sources/web-01-implementation-spec.md v1.0 | — | PR #1 merged main 2026-12-11; inherited by WEB-02 release. No further implementation. |
 | WEB-02 | RELEASED | sources/web-02-implementation-spec.md v1.0 including amendments 14–15 | WEB-01 | PR #2 merged main 2026-12-11; main 935e9043fb019fd15f1a71603e64ad1abecf4549; CI 48786947733; Vercel success. Includes WEB-02.12 and WEB-02.13. |
 | WEB-02.11 | INTEGRATED | engineering/development-workflow.md v1.0 (superseded by v1.1 policy) | WEB-02 | dev 2203fb4cd05df8d8bc89124152216e27a714281b; CI 48787485249; Vercel success. No repeat setup. |
-| BE-01 | DRAFT | Pending approved Backend Architecture / Master Specification | WEB-02.11 | Provider, scope, contracts and acceptance not yet approved; no implementation. |
+| BE-01 | APPROVED | sources/specifications/be-01-auth-foundation.md v1.0; blob 08a34a303fb60e7081fb72283bc31a5b6f63273f | WEB-02.11 | PO approved 2026-12-11: Supabase foundation, normal email/password registration/login, no SMTP; auth first, user data later. Architect security/auth review and PO preview acceptance required; no standing merge authorization recorded. Branch feat/be-01-auth-foundation. |
+| BE-02 | DRAFT | User Data & Guest Migration — detailed spec pending | BE-01 | IndexedDB/Dexie, local/remote repositories, user progress, quiz/practice history, registration-only import, TanStack Query and bounded retry; do not implement yet. |
 | WEB-03 | DRAFT | Pending approved Master Specification and milestone spec | TBD in Master Specification | No implementation. |
 | WEB-04 | DRAFT | Pending approved Master Specification and milestone spec | TBD in Master Specification | No implementation. |
 | WEB-05 | DRAFT | Pending approved Master Specification and milestone spec | TBD in Master Specification | No implementation. |
