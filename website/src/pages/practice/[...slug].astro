@@ -30,6 +30,6 @@ const Workspace = await getPracticeComponent(practice.componentKey);
   <DemoNotice />
   <section aria-labelledby="demo-workspace">
     <h2 id="demo-workspace">Không gian thực hành</h2>
-    <Workspace />
+    <Workspace practiceId={practice.id} />
   </section>
 </StarlightPage>

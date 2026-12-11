@@ -1,5 +1,6 @@
 ---
 import RangeCheck from "./RangeCheck.tsx";
+const { practiceId } = Astro.props as { practiceId: string };
 ---
 
-<RangeCheck client:load />
+<RangeCheck practiceId={practiceId} client:load />

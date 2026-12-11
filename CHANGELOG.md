@@ -1,5 +1,11 @@
 # Changelog
 
+## WEB-02.12 — UI Refinement & Guest Learning
+
+- Thiết kế lại Header, Dashboard và Login/Register; thêm Tiến độ với dữ liệu guest thật.
+- Lưu lịch sử lesson, quiz, lab Demo qua localStorage có version và stable ID; không tính Demo vào tiến độ chính thức.
+- Chưa tích hợp authentication, backend hoặc đồng bộ dữ liệu.
+
 ## WEB-02 — Layout & Navigation — 2026-12-11
 
 - TesterLab có dashboard, hướng dẫn bắt đầu và lộ trình riêng; sidebar giữ nguyên 5 level và 12 phase từ registry.

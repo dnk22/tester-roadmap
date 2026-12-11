@@ -18,6 +18,8 @@ Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 
 **Website:** WEB-02 (`feat/web-02-layout-navigation`) bổ sung dashboard và khung Học tập / Ôn tập / Luyện tập trên nền static WEB-01. Ba bản Demo vẫn hoạt động; chưa xuất bản bài học chính thức. **Chương trình đào tạo:** tạm dừng ở 01 Roadmap Architecture; 02 Competency Matrix và các mục 03–07 sẽ tiếp tục sau MVP website.
 
+WEB-02.12: dashboard hai cột, header icon/label, /login/ và /register/ (chỉ giao diện), /progress/ và lịch sử Guest lưu trong localStorage theo origin. Demo được ghi nhận riêng, không tính vào học liệu chính thức. Không gửi hoặc lưu thông tin tài khoản. Backend và đồng bộ sau khi đăng ký thuộc BE-01 hoặc milestone sau.
+
 ## Chạy website
 
 Cài Node.js **24.24.0** (theo `website/.node-version`) và **pnpm 11.29.1** (theo `website/package.json`). Website không cần file `.env` hoặc dịch vụ backend.

@@ -1,4 +1,5 @@
 ---
+import { BookOpen, ClipboardList, FlaskConical, ChartNoAxesCombined } from "@lucide/astro";
 import {
   getRelatedLinks,
   getSection,
@@ -24,17 +25,24 @@ const phase =
     ({ id }) => content.phasePages[section?.id ?? "learn"][id] === path,
   )?.id;
 const links = content ? getRelatedLinks(lessonIds, content, phase) : {};
+const icons = { learn: BookOpen, review: ClipboardList, practice: FlaskConical };
 ---
 
 <nav aria-label="Khu vực website" class="section-links">
-  {SECTIONS.map(({ id, label, href }) => (
-    <a
+  {SECTIONS.map(({ id, label, href }) => {
+    const Icon = icons[id];
+    return <a
       href={id === section?.id ? href : (links[id] ?? href)}
       aria-current={id === section?.id ? "true" : undefined}
     >
-      {label}
-    </a>
-  ))}
+      <Icon size={17} aria-hidden="true" />
+      <span>{label}</span>
+    </a>;
+  })}
+  <a href="/progress/" aria-current={path === "/progress/" ? "true" : undefined}>
+    <ChartNoAxesCombined size={17} aria-hidden="true" />
+    <span>Tiến độ</span>
+  </a>
 </nav>
 
 <style>
@@ -45,8 +53,9 @@ const links = content ? getRelatedLinks(lessonIds, content, phase) : {};
   a {
     display: flex;
     align-items: center;
+    gap: 7px;
     min-height: 40px;
-    padding-inline: 12px;
+    padding-inline: 10px;
     border-radius: 8px;
     color: var(--tl-text);
     font-size: 14px;
@@ -61,6 +70,9 @@ const links = content ? getRelatedLinks(lessonIds, content, phase) : {};
     background: var(--tl-accent-surface);
     color: var(--tl-accent);
     font-weight: 700;
+  }
+  @media (1024px <= width < 1200px) {
+    a { padding-inline: 8px; font-size: 13px; gap: 5px; }
   }
   @media (width < 1024px) {
     .section-links {

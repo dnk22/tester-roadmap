@@ -13,6 +13,7 @@ const phase = content?.phases.find(({ id }) => id === phaseId);
 const status =
   lesson?.data.status ?? review?.data.status ?? practice?.data.status;
 const showMeta = !!(id || phase);
+const customTitle = ["/", "/login/", "/register/"].includes(path);
 ---
 
 {showMeta && (
@@ -22,7 +23,7 @@ const showMeta = !!(id || phase);
     {id && <span>{id}</span>}
   </div>
 )}
-<h1 id="_top">{entry.data.title}</h1>
+{!customTitle && <h1 id="_top">{entry.data.title}</h1>}
 {section && entry.data.description && <p>{entry.data.description}</p>}
 
 <style>

@@ -5,6 +5,7 @@ const origin = process.env.SMOKE_URL || "http://127.0.0.1:4321";
 const paths = [
   "/",
   "/roadmap/",
+  "/progress/",
   "/getting-started/",
   "/learn/",
   "/learn/demo/",
@@ -102,7 +103,7 @@ try {
       await go(path);
       const id = path.split("/")[1];
       const nav = await openNavigation();
-      assert.equal(await nav.getByRole("link").count(), 3);
+      assert.equal(await nav.getByRole("link").count(), 4);
       if (!(id in sections)) {
         assert.equal(await page.locator("#starlight__sidebar").count(), 0);
         await closeNavigation();
@@ -135,6 +136,11 @@ try {
     await go("/");
     await page.getByRole("link", { name: "Bắt đầu học" }).click();
     assert.equal(new URL(page.url()).pathname, "/getting-started/");
+    await go("/login/");
+    await page.getByRole("heading", { name: "Đăng nhập để tiếp tục học" }).waitFor();
+    await page.getByRole("link", { name: "Đăng ký", exact: true }).click();
+    assert.equal(new URL(page.url()).pathname, "/register/");
+    await page.getByRole("heading", { name: "Tạo tài khoản TesterLab" }).waitFor();
     await go("/roadmap/");
     assert.equal(await page.locator("main [id^='phase-']").count(), 12);
     assert.equal(await page.locator("main .level-card").count(), 5);
@@ -176,6 +182,8 @@ try {
       .getByText("Phản hồi mô phỏng: 200 OK", { exact: false })
       .waitFor();
 
+    await page.getByRole("button", { name: "Đánh dấu đã học Demo" }).click();
+    await page.getByText("Đã lưu tiến độ trên trình duyệt.").waitFor();
     const header = await openNavigation();
     await header.getByRole("link", { name: "Ôn tập" }).click();
     assert.equal(new URL(page.url()).pathname, "/review/demo/");
@@ -290,6 +298,9 @@ try {
       await page.keyboard.press("Escape");
       await search.waitFor({ state: "hidden" });
     }
+    await go("/progress/");
+    await page.getByText("Hoạt động Demo:", { exact: false }).waitFor();
+    assert.ok(await page.evaluate(() => JSON.parse(localStorage.getItem("testerlab.guest.v1") || "{}").events?.some((event) => event.kind === "lesson-completed")));
     assert.deepEqual(errors, []);
     console.log(
       `${device.name}: ${paths.length} URLs, 7 section refreshes, sidebar/drawer, panel collapse, TOC, two images, reference, hydration ×3, quiz, workspace/reset, theme and zero runtime errors.`,

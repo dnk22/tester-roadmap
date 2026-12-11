@@ -1,5 +1,6 @@
 ---
 import { ArrowLeft, ArrowRight } from "@lucide/astro";
+import LessonCompletion from "../progress/LessonCompletion.astro";
 import ContentList from "../common/ContentList.astro";
 import { getLessonNeighbors } from "../../config/navigation.ts";
 const path = Astro.url.pathname;
@@ -7,6 +8,7 @@ const content = Astro.locals.testerContent;
 const { previous, next } = content
   ? getLessonNeighbors(path, content.learn)
   : {};
+const currentLesson = content?.learn.find(({ href }) => href === path);
 const overview = content?.phases.find(
   ({ id }) => content.phasePages.learn[id] === path,
 );
@@ -26,6 +28,7 @@ const lessons =
     <ContentList items={lessons.map(({ href, data }) => ({ ...data, href }))} />
   </section>
 )}
+{currentLesson && <LessonCompletion lessonId={currentLesson.data.lessonId} demo={currentLesson.data.status === "demo"} />}
 {(previous || next) && (
   <nav class="lesson-neighbors" aria-label="Bài trước và bài tiếp theo">
     {previous && (

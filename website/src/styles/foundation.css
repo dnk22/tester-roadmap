@@ -210,3 +210,76 @@
   outline: 2px solid var(--sl-color-text-accent);
   outline-offset: 2px;
 }
+
+/* Dashboard and account UI share the existing semantic theme tokens. */
+:root:has([data-dashboard]) .content-columns,
+:root:has(.auth-stage) .content-columns {
+  --sl-content-width: 1440px;
+  --sl-content-pad-x: clamp(12px, 2vw, 32px);
+}
+.learning-dashboard,
+.auth-stage,
+.progress-page {
+  line-height: 1.6;
+}
+:is(.learning-dashboard, .auth-stage, .progress-page) :where(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+}
+:is(.learning-dashboard, .auth-stage, .progress-page) [hidden] {
+  display: none !important;
+}
+.tl-card {
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--tl-border);
+  border-radius: 16px;
+  background: var(--tl-sidebar);
+  min-width: 0;
+}
+.tl-eyebrow {
+  display: block;
+  color: var(--tl-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.tl-muted {
+  color: var(--tl-muted);
+}
+.tl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--tl-accent);
+  color: var(--tl-accent-foreground);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 150ms, border-color 150ms;
+}
+.tl-button:hover {
+  background: var(--tl-accent-hover);
+  color: var(--tl-accent-foreground);
+}
+.tl-button.secondary {
+  border-color: var(--tl-border);
+  background: var(--tl-surface);
+  color: var(--tl-text);
+}
+.tl-button.secondary:hover {
+  border-color: var(--tl-accent);
+}
+.tl-button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}

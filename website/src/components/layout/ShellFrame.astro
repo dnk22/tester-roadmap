@@ -7,17 +7,18 @@ import SectionLinks from "./SectionLinks.astro";
 
 const { hasSidebar } = Astro.locals.starlightRoute;
 const section = getSection(Astro.url.pathname);
+const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
 ---
 
 <div class="tester-shell" data-shell data-section={section?.id}>
   <header class="shell-header">
     <slot name="header" />
   </header>
-  <noscript>
+  {!bare && <noscript>
     <div class="no-js-nav">
       <SectionLinks />
     </div>
-  </noscript>
+  </noscript>}
   <div class="shell-grid">
     {hasSidebar && (
       <div class="sidebar-dock" data-sidebar-dock>
@@ -35,7 +36,7 @@ const section = getSection(Astro.url.pathname);
       <slot />
     </div>
   </div>
-  <dialog id="site-menu" aria-labelledby="site-menu-label">
+  {!bare && <dialog id="site-menu" aria-labelledby="site-menu-label">
     <div class="drawer-title">
       <strong id="site-menu-label">Điều hướng TesterLab</strong>
       <form method="dialog">
@@ -52,9 +53,10 @@ const section = getSection(Astro.url.pathname);
     <SectionLinks />
     <div data-drawer-tree></div>
     <div class="drawer-footer">
+      <a href="/login/">Đăng nhập</a>
       <SocialIcons />
     </div>
-  </dialog>
+  </dialog>}
 </div>
 
 <script>
@@ -142,7 +144,7 @@ const section = getSection(Astro.url.pathname);
   .drawer-footer :global(a) {
     display: grid;
     align-items: center;
-    width: 44px;
+    min-width: 44px;
     min-height: 44px;
   }
   .no-js-nav {
