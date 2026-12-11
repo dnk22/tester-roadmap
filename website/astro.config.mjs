@@ -1,6 +1,7 @@
 import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
+import { staticOutputValidation } from "./scripts/validate-output.mjs";
 
 export default defineConfig({
   output: "static",
@@ -24,5 +25,6 @@ export default defineConfig({
       locales: { root: { label: "Tiếng Việt", lang: "vi" } },
     }),
     react(),
+    staticOutputValidation(),
   ],
 });

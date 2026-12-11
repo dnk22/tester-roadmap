@@ -6,3 +6,5 @@ test-results/
 public/documents/
 .env
 .env.*
+
+.vercel/

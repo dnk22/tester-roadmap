@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@11.29.1",
   "engines": {
-    "node": "24.24.0",
+    "node": "24.x",
     "pnpm": "11.29.1"
   },
   "scripts": {
@@ -16,7 +16,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "validate:content": "astro sync",
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts tests/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",
@@ -33,6 +34,8 @@
     "@types/react-dom": "19.3.0",
     "prettier": "3.10.2",
     "prettier-plugin-astro": "1.1.2",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "parse5": "8.1.1",
+    "playwright": "1.66.0"
   }
 }
