@@ -14,6 +14,8 @@ Public Vietnamese Manual Tester learning platform, Newbie to Middle. Product Own
 - [Implementation status](engineering/implementation-status.md) (authoritative execution queue, read first on every scheduled check)
 - [Mít — scheduled execution protocol](engineering/prompts/mit-scheduled-execution.md) (30-minute polling and deduplication rules)
 - [Coding conventions](engineering/coding-conventions.md)
+- [Backend Architecture](sources/backend-architecture.md)
+- [BE-02 User Data Foundation](sources/specifications/be-02-user-data-foundation.md) (approved v1.0; applies after BE-01 integration)
 - [Content authoring guide](engineering/content-authoring-guide.md)
 - Read the applicable milestone prompt under engineering/prompts/.
 
@@ -21,7 +23,7 @@ Approved scope and the latest applicable milestone specification govern implemen
 
 ## Architecture and repository
 
-- Keep website/ independent, Astro + Starlight + React + TypeScript, pnpm, static output. Retain Astro + Starlight + React (PO-approved option A, 2026-12-11). Astro-first for content and layout; React islands at feature/workspace boundaries for complex interactive flows. Retain Starlight public APIs, content collections, search and theme; no migration or blanket UI rewrite. No global store, backend, auth, CMS, Tailwind or framework swap without approval. BE-01 explicitly authorizes Supabase browser SDK and Zustand for minimal shared auth state, subject to its approved scope.
+- Keep website/ independent, Astro + Starlight + React + TypeScript, pnpm, static output. Retain Astro + Starlight + React (PO-approved option A, 2026-12-11). Astro-first for content and layout; React islands at feature/workspace boundaries for complex interactive flows. Retain Starlight public APIs, content collections, search and theme; no migration or blanket UI rewrite. No global store, backend, auth, CMS, Tailwind or framework swap without approval. BE-01 authorizes Supabase SDK/Zustand; BE-02 additionally authorizes Dexie and TanStack Query within its approved scope.
 - Root docs/ contains PDF deliverables only; sources/ holds approved specification/PDF source Markdown; engineering/ holds development guides and prompts. Starlight content/docs/ inside website/ is separate. Lesson web content is richer than its PDF summary; specification PDFs retain complete scope.
 - Maintain one curriculum registry and one question bank. Stable IDs and validated references drive routes/navigation; no duplicate quiz data. Use demo fixtures clearly labeled; do not publish unapproved lessons.
 - Use supported framework APIs, not private imports or patched node_modules. Prefer built-ins, small components and actual reuse over speculative abstractions.
@@ -39,7 +41,7 @@ Approved scope and the latest applicable milestone specification govern implemen
 
 ## Current scope
 
-WEB-01 and WEB-02 (including .12/.13) are merged into main; post-WEB-02 development uses dev. BE-01 Backend Foundation & Authentication v1.0 is approved; see sources/specifications/be-01-auth-foundation.md and the execution queue. All subsequent data and practice work is still DRAFT. Existing static UI, shared controls, VI/EN UI preference, local guest progress and demos form the baseline. Supabase is the approved backend provider. Only BE-01 authentication and its minimal foundation are authorized now. User learning persistence, guest import, practice APIs, database tables and full learning/review/practice engines require subsequent approved milestone specs. Do not begin official curriculum authoring before Web Core acceptance. Preserve Astro-first static architecture unless a subsequent approved spec changes it. No screenshot requirement. Root PDF workflows are managed separately; sync generated main commits back to dev as described in the development workflow. No empty placeholders or unrelated refactors.
+WEB-01 and WEB-02 (including .12/.13) are merged into main; post-WEB-02 development uses dev. BE-01 Backend Foundation & Authentication is INTEGRATED; BE-02 User Data Foundation v1.0 is APPROVED, subject to the execution queue and dependency evidence. Existing static UI, shared controls, VI/EN UI preference, local guest progress and demos form the baseline. Supabase is the approved backend provider. BE-02 authorizes user-data persistence, scoped DB/API, Dexie, TanStack Query, one-shot guest import, cleanup on successful login/register/logout, and representative demos only. BE-02 supersedes BE-01 temporary learning data behavior; do not reopen BE-01. Content Architecture, official assessment publication, CMS, full learning/review/practice engines and practice sandbox APIs remain DRAFT. Live DEV Auth/Preview verification remains an acceptance gate, not a reason to repeat BE-01. Do not begin official curriculum authoring before Web Core acceptance. Preserve Astro-first static architecture unless a subsequent approved spec changes it. No screenshot requirement. Root PDF workflows are managed separately; sync generated main commits back to dev as described in the development workflow. No empty placeholders or unrelated refactors.
 
 ## Shared UI and internationalization (WEB-02.13)
 
