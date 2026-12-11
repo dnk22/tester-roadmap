@@ -24,7 +24,7 @@ Approval belongs to the PO; ChatGPT records approved scope/revision. Mít can ch
 | WEB-02 | RELEASED | sources/web-02-implementation-spec.md v1.0 including amendments 14–15 | WEB-01 | PR #2 merged main 2026-12-11; main 935e9043fb019fd15f1a71603e64ad1abecf4549; CI 48786947733; Vercel success. Includes WEB-02.12 and WEB-02.13. |
 | WEB-02.11 | INTEGRATED | engineering/development-workflow.md v1.0 (superseded by v1.1 policy) | WEB-02 | dev 2203fb4cd05df8d8bc89124152216e27a714281b; CI 48787485249; Vercel success. No repeat setup. |
 | BE-01 | INTEGRATED | sources/specifications/be-01-auth-foundation.md v1.0; blob 08a34a303fb60e7081fb72283bc31a5b6f63273f | WEB-02.11 | PO approved 2026-12-11: Supabase foundation, normal email/password registration/login, no SMTP; auth first, user data later. PR #3 merged into dev at c962281 by the maintainer; live Auth and Production acceptance not verified. |
-| BE-02 | BLOCKED | sources/specifications/be-02-user-data-foundation.md v1.1; blob 1f95fad1310061f03e12b17eb7b0388103e60141 | BE-01 | PO scope restriction 2026-12-11: ONLY BE-02.1 Data Core Foundation authorized. BE-02.2–.9 HOLD pending approved physical PostgreSQL/IndexedDB schema, ERD, API and security contracts. Branch feat/be-02-user-data. At .1 checkpoint record evidence and BLOCKED; no DB mutations, no final PR/merge; await revised approval. Preserve existing work; no PROD changes. |
+| BE-02 | IN_PROGRESS | sources/specifications/be-02-user-data-foundation.md v1.2; blob 55d66f878d2349e215cf06fabbf249a5dcb9865d (5 immutable appendix refs in spec) | BE-01 | PO approved full detailed contracts 2026-12-11; HOLD lifted. Preserve completed .1 checkpoint 511ecd5; resume same branch feat/be-02-user-data from .2 after revision impact check. .2–.9 authorized. Architect schema/security review before DEV migration; live DEV acceptance, review and explicit PO merge authorization required. No PROD changes. |
 | CONTENT-ARCH | DRAFT | Content Architecture — discussion pending | TBD for implementation; BE-02 contracts baseline | Content providers, stable IDs, Lesson/Question/Practice format, assessment publication and future CMS; no implementation yet. |
 | WEB-03 | DRAFT | Pending approved Master Specification and milestone spec | TBD in Master Specification | No implementation. |
 | WEB-04 | DRAFT | Pending approved Master Specification and milestone spec | TBD in Master Specification | No implementation. |
@@ -46,14 +46,14 @@ Future milestone names and dependency order are provisional until approved. No o
 - Remaining gates: approved Supabase DEV was configured and the feature Preview env was scoped to `feat/be-01-auth-foundation`; no Production settings changed. Live Supabase Auth and `dev` Preview linkage remain unverified: Vercel returned browser verification 403; the direct DEV test stopped before signup on a network timeout. No live Auth claim.
 - Next: do not repeat BE-01 implementation. Record remaining live Auth and review/acceptance evidence before any Production decision. No Production release authorization.
 
-### BE-02 — v1.1
+### BE-02 — v1.2
 
 - Owner: Mít. Branch: `feat/be-02-user-data`. Base dev before claim: `ce6bef6e3b52928d2061a5ab78806f66b73753ba`.
-- Approved spec: `sources/specifications/be-02-user-data-foundation.md` v1.1, blob `1f95fad1310061f03e12b17eb7b0388103e60141`; PO scope restriction 2026-12-11.
+- Approved spec: `sources/specifications/be-02-user-data-foundation.md` v1.2, blob `55d66f878d2349e215cf06fabbf249a5dcb9865d`; PO approved complete physical contracts and released v1.1 hold 2026-12-11. Five immutable appendix blobs listed in spec. Preserve previous revision history.
 - Dependency: BE-01 integrated at `c96228106af08ffc8445b4f20d73f2ca8ccc884d`, [PR #3](https://github.com/dnk22/tester-roadmap/pull/3), successful candidate CI [#48803277314](https://github.com/dnk22/tester-roadmap/actions/runs/48803277314); live Auth remains unverified and does not block the .1-only implementation.
-- Status: BLOCKED after completing BE-02.1. Checkpoint `511ecd50d7e218aefb08fb5e395c6b94831fafcd` on `feat/be-02-user-data`. No final PR or merge.
+- Status: IN_PROGRESS, BE-02.1 completed under v1.1; resume .2 after revision impact check. Checkpoint `511ecd50d7e218aefb08fb5e395c6b94831fafcd` on `feat/be-02-user-data`. No final PR or merge.
 - Evidence: frozen install, Astro check, format, content validation, 30/30 unit tests, static build (14 pages), Chromium Data Core fixture and desktop/mobile/320px/no-JS regression passed. [Checkpoint report](https://github.com/dnk22/tester-roadmap/blob/511ecd50d7e218aefb08fb5e395c6b94831fafcd/engineering/be-02.1-data-core-checkpoint.md).
-- Hold: await a PO-approved spec revision with physical PostgreSQL schema and ERD, IndexedDB schema, detailed API and security contracts. No BE-02.2–.9, migrations, hosted DB mutation, guest import/cleanup, final PR or merge. Preserve the existing branch/checkpoint; do not repeat .1.
+- Next: reconcile .1 interfaces against v1.2, preserve existing validated code, proceed with .2–.9 sequentially. No duplicate task or branch. No production mutation; architect schema/security review and local validation before hosted DEV apply; final PR into dev, no merge without explicit authority. Outstanding live Auth/Preview linkage remains an acceptance gate.
 
 ## Approval template (architect/PO only)
 

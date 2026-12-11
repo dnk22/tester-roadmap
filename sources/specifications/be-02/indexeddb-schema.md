@@ -1,0 +1,46 @@
+# BE-02 IndexedDB Physical Schema — v1.2
+
+Database testerlab-data, Dexie version(1), camelCase; timestamps integer epoch milliseconds, date YYYY-MM-DD UTC, UUID strings; nullable fields explicitly null; structured clone, no stringify of entire rows. Exactly 15 stores in v1. Guest stores single active guest identity in metadata, no redundant per-row owner. Account caches/pending and drafts scoped by owner. Auth session SDK-owned; preferences localStorage separate.
+
+```ts
+db.version(1).stores({
+  guestLessonProgress: "lessonId, status, lastAccessedAt",
+  guestQuestionProgress: "questionId, lastResult",
+  guestQuizAttempts: "id, [submittedAt+id], [scopeType+scopeId+submittedAt+id]",
+  guestPracticeProgress: "practiceId, completionStatus",
+  guestPracticeAttempts: "id, [submittedAt+id], [practiceId+submittedAt+id]",
+  guestArtifacts: "id, practiceId, [updatedAt+id]",
+  guestBookmarks: "[targetType+targetId], [createdAt+targetType+targetId]",
+  guestActivityDaily: "activityDate",
+  guestOperationReceipts: "operationId, processedAt",
+  accountCache: "[userId+cacheKey], userId, expiresAt",
+  pendingOperations: "operationId, [userId+createdAt], [userId+status], nextRetryAt",
+  quizDrafts: "[ownerKey+draftKey], ownerKey, updatedAt",
+  practiceDrafts: "[ownerKey+practiceId], ownerKey, updatedAt",
+  metadata: "key",
+  legacyMigrationEvidence: "eventId, kind, contentId",
+});
+```
+
+## Record contracts
+All fields required unless nullable explicitly; IDs/versions and enum values follow database-schema.md. Counter/score constraints match remote. Shared DTO types in api-contract.md with timestamp mapping ISO<->epoch. Local models:
+- guestLessonProgress: lessonId,status,startedAt,completedAt|null,lastAccessedAt,updatedAt.
+- guestQuestionProgress: questionId,lastQuestionVersion,lastResult,attemptCount,correctCount,incorrectCount,firstAnsweredAt,lastAnsweredAt,updatedAt.
+- guestQuizAttempts: id,scopeType,scopeId,quizMode,assessmentVersion,totalQuestions,correctAnswers,incorrectAnswers,startedAt,submittedAt,answers[] of {questionId,questionVersion,selectedAnswerIds:string[],isCorrect:boolean}. Embed answers, no second store. No score field stored; derive.
+- guestPracticeProgress: practiceId,completionStatus,latestAssessmentResult,attemptCount,passedCount,failedCount,startedAt,completedAt|null,lastAttemptedAt|null,updatedAt.
+- guestPracticeAttempts: id,practiceId,practiceVersion,completionStatus,assessmentResult,score:number|null,resultSummary:JSON object,startedAt,submittedAt.
+- guestArtifacts: id,practiceId,artifactType,title,content:JSON object,schemaVersion:integer,createdAt,updatedAt.
+- guestBookmarks: targetType,targetId,createdAt.
+- guestActivityDaily: activityDate,lessonsCompleted,quizSubmissions,questionsAnswered,practiceSubmissions.
+- guestOperationReceipts: operationId,operationType,payloadHash (SHA256 lowercase hex),resultReference:string|null,processedAt. Keep for guest lifetime independent of attempts; never import receipts. Compute hash outside Dexie transaction (Web Crypto promise); inside transaction verify current owner/generation and claim receipt atomically. Retry same ID/payload no-op or ALREADY_PROCESSED; different payload conflict. Retain attempts 100/50, preserve counters/artifacts. All local mutations affecting multiple stores atomic; no network call inside transaction.
+- accountCache: userId,cacheKey,data:validated structured object,schemaVersion:number,updatedAt,expiresAt. Key whitelist bootstrap,lesson-status-map,progress-summary,phase-progress:{phaseId},question-progress:{canonical scope},practice-progress:{canonical scope}; include scope/version in canonical cacheKey; no account data read until auth resolved and owner verified. Max age 24h; expiry = last successful fetch +24h, staleTime from main spec, no expiry refresh on read. Cache no auth tokens/answers history/artifact bodies. Bound persisted cache by whitelist, expiry and max 4 MiB total per UID (engineering cap; evict oldest cache, not pending or drafts); memory QueryClient separate. No guest persistent query cache. Account source of truth BE. Invalidation after mutation/cross-tab; old replay refresh rather than overwrite fresh state.
+- pendingOperations: operationId,userId,operationType,payload:JSON object,schemaVersion,status PENDING/SYNCING/FAILED,retryCount:integer,createdAt,updatedAt,nextRetryAt:number|null,lastErrorCode:string|null. Same operation type list as receipt; no IMPORT. Stable immutable payload persisted before first send; maximum 100 operations OR 4 MiB per active owner (reject new write with clear error if would exceed either; never evict unsynced). Retry after 2/5/15 seconds (3 auto retries after first send), only transient network/rate-limit failures with server Retry-After respected; offline does not burn retries until actual send; FAILED after budget; manual retry same ID only for retryable issue. Terminal validation/version/permission errors no auto retry; do not rewrite immutable payload, new operation only after user corrects input. Recover SYNCING after interrupted worker under queue coordination; cross-tab lease/lock with fencing and transactional ownership, never reset a live worker's SYNCING state. Process FIFO by createdAt+ID for related mutations; stable ordering across tabs; unrelated work may proceed only if safe. No account replay after owner change.
+- quizDrafts: ownerKey,draftKey,attemptId,scopeType,scopeId,quizMode,assessmentVersion,questionIds:string[],answers:Record<string,string[]>,currentQuestionIndex:integer,startedAt,updatedAt. ownerKey guest:<guestId> or account:<UID>; draftKey canonical scopeType/scopeId/quizMode tuple encoding (no delimiter collisions). One per scope/mode. Preserve actual randomized question IDs/order, assessment revision. Resume only compatible version; mismatch tell user restart. On submission freeze attempt payload; retain draft until confirmed success; avoid editing same pending attempt into different payload.
+- practiceDrafts: ownerKey,practiceId,practiceVersion,engineKey,draftSchemaVersion,data:validated structured object,startedAt,updatedAt. No credentials, tokens, Authorization headers, base64 files. Local only. Reset/confirmed submit clears relevant draft; failed submit retains. All drafts cleared on auth transition; not imported.
+- metadata: {key:string,value:validated structured value}. Keys guestId (UUID),activeOwner (guest:<id>/account:<id>/null),dataGeneration (fresh UUID fence),legacyMigration (source fingerprint, outcome, committed marker),schemaVersion (1). Only minimal non-learning metadata recreated after clear. No proof/session tokens.
+- legacyMigrationEvidence: eventId,kind,contentId,at:number,reason:string,legacyPayload:validated old event fields (no secrets). Local-only evidence not progress, not import. Preserve only valid legacy evidence; no invented full attempts. Cleared on auth transition.
+
+## Lifecycle and migration
+Use one browser database connection per document, close/reopen on versionchange and coordinate across tabs. All local writes (including delayed account cache responses) check persisted activeOwner/dataGeneration inside same transaction as write; never check just before network. On successful login/register/logout establish transition barrier and fresh generation, clear ALL learning stores including guest receipts/evidence/pending/drafts/cache and old localStorage key; cancel/fence in-memory queries; recreate only metadata; preserve theme/language/layout and SDK-managed session as appropriate. Account restoration same UID after ordinary reload hydrates, not treated as fresh login; unknown auth status blocks writes and does not clear. Fresh register snapshot before auth transition, attempt once in memory then clear regardless result/timeout; no draft/proof/pending import persistence. On unexpected reload after signup do not resume import. Failed auth without session change preserves guest. Logout pending flush or explicit discard before sign-out; external auth loss clears, notify data loss as appropriate. Cleanup failure blocks unsafe mode, report/retry cleanup. No localStorage.clear or blanket origin deletion. Test across tabs and late response.
+
+Legacy testerlab.guest.v1 actual shape {schemaVersion:1,guestId,events:[{eventId,at,kind,id,...}]}. Parse and validate; dedupe eventId, sort by time + eventId; lesson-opened -> IN_PROGRESS; legacy lesson-completed manual -> IN_PROGRESS and evidence (no fake passing quiz); question-answered -> counters if deterministic known demo mapping, no manufactured full quiz; practice-executed evidence if not real submitted attempt; practice-completed -> practice progress when valid. Never infer official results from demos. Invalid/corrupt/newer data report recoverable error; don't silently overwrite. Commit migrated stores and fingerprint/marker in same Dexie transaction, then remove old key after verified commit and only if source unchanged; if old source modified concurrently stop/reconcile, do not lose later events. Idempotent resume if crash after commit before removal. Block old writers during migration; ensure current auth is Guest. Guest snapshot export only business stores, not metadata/evidence/receipts/drafts/cache. Runtime validators enforce schema and limits; no blind TS cast. Storage quota errors surface, no silent data loss.

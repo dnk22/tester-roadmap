@@ -1,14 +1,19 @@
-# BE-02 — User Data Foundation v1.1
+# BE-02 — User Data Foundation v1.2
 
 PO approved 2026-12-11. Dependency BE-01 INTEGRATED. Task ID BE-02, branch feat/be-02-user-data, PR into dev. This specification supersedes BE-01 temporary learning-data boundaries and previous guest restore/import retry proposals ONLY within BE-02. Do not reopen BE-01. No production release authority.
 
-## Execution gate — PO scope restriction (2026-12-11, v1.1)
+## Execution gate — PO approval v1.2 (2026-12-11)
 
-The full BE-02 business rules and logical architecture remain the approved design baseline, but **only checkpoint BE-02.1 is authorized for implementation now**. This gate overrides any broader execution wording below. BE-02.2–BE-02.9 are on HOLD until the PO approves the physical PostgreSQL schema, ERD, IndexedDB physical schema, detailed API contract and security contract in a subsequent revision. Read latest origin/dev before starting any checkpoint and before any schema mutation; a scheduler invocation must not use a stale approval.
+PO approved the complete physical PostgreSQL and IndexedDB designs, detailed API, security, transactions and migration strategy. The v1.1 hold is lifted; **BE-02.2–BE-02.9 are authorized**. Keep existing BE-02 task/branch and completed BE-02.1 checkpoint. Reconcile the approved revision with the existing code, preserve validated work, update only affected interfaces/wiring, then continue .2. Do not repeat .1 or start duplicate PRs. No production writes, no merge without PO authority. Local validation and architect schema/security review before DEV migration, live DEV acceptance before final integration.
 
-Allowed in BE-02.1: install approved pinned Dexie/TanStack Query dependencies, configure browser-only shared QueryClient and resolved data context, domain types and narrow repository interfaces, error mapping, auth integration boundaries and tests. A minimal isolated test-only IndexedDB fixture may verify Dexie wiring; no production application object stores/indexes/migration version or provisional persisted data format may be finalized before IndexedDB schema approval. Preserve existing guest behavior and auth behavior until later checkpoint. Do not create/apply PostgreSQL migrations, RPCs, RLS/grants, seed hosted DB, production Dexie schemas, real remote persistence, guest migration, import/cleanup changes, or other BE-02.2+ work. No DEV or PROD database mutation.
+### Normative technical appendices (v1.2)
+- [api-contract.md](be-02/api-contract.md) — blob `23441fb80dbda260f336a13a9bc29da066d09565`
+- [database-erd.md](be-02/database-erd.md) — blob `0e85dfb4e586a6be60843876cb1bfa110dc3082c`
+- [database-schema.md](be-02/database-schema.md) — blob `45a7ce90bbc0183858f0dafd80d70ad4e07315c9`
+- [database-security.md](be-02/database-security.md) — blob `70b25129646f6a854fe49903f427d7278a3c5aee`
+- [indexeddb-schema.md](be-02/indexeddb-schema.md) — blob `428372a5ad44e892d0e65a7be61133b0a55d7a5f`
 
-Use existing task ID BE-02 and deterministic branch feat/be-02-user-data. On finishing .1, commit checkpoint with test evidence, set task BLOCKED (waiting for architect/PO schema approval; not INTEGRATED), notify once, and stop. No full BE-02 PR/merge until full task authorized; optional draft PR only for checkpoint review. If branch/checkpoint already exists, reconcile with new revision, preserve valid .1 work and isolate/report any out-of-scope changes; do not destroy work or repeat .1. Do not resume beyond .1 until explicit new approved revision and recorded gate release. No recurring idle notifications.
+The exact blob references above form the approved revision together with this document. These appendices supersede the earlier logical table/operation summaries in sections 5/6 and clarify technical defaults, limits and security. Use physical column definitions, keys, indexes, constraints, DTOs and RPC signatures from the appendices, not a new design. Any material deviation requires architect/PO approval. Core business rules are unchanged. No implementation of Content Architecture, CMS, official curriculum, full engines or sandbox. Check latest origin/dev before each checkpoint and database mutation.
 
 ## 1. Scope and non-goals
 
@@ -40,7 +45,7 @@ Migration testerlab.guest.v1: inspect existing event types and IDs, preserve val
 
 After auth resolved, initialize mode; Guest reads IndexedDB, no User Data API. Account get_bootstrap returns compact lesson status map, learning/review/practice summary counts, last accessed lesson ID, updatedAt; no duplicate identity, all history or artifact bodies. Bootstrap only on routes needing personal data, do not block static rendering. Reuse status map across sidebar/roadmap/dashboard in document and persist selected cache. Route needs: home summary/resume; roadmap phase/level; learn map; lesson open operation + progress; review overview scoped summary; quiz question progress/draft; practice overview/detail progress/draft; progress aggregates; history and bookmarks/artifacts paginated on demand. Never call per sidebar item. Account cache staleTime start: summary/phase/practice 2min, lesson map 5min, question scope 1min, bookmarks 2min, history 1min, analytics 5min. Persist only summary, lesson map, phase and practice summary, lightweight question scope where needed; history/artifacts not persistent server cache. Version/UID validation and bounded freshness/size, invalidate on mutation, account change and relevant cross-tab signal. Astro MPA navigation reinitializes RAM; don't assume shared QueryClient persists across documents.
 
-## 5. PostgreSQL logical schema (approved)
+## 5. PostgreSQL logical schema (historical overview; physical appendices normative)
 
 auth provider-owned; platform user data non-exposed; api restricted Data API surface (read models/RPC); private internal controls non-exposed. practice schema deferred. No profiles table yet. UUID user_id FK auth.users(id) with account deletion cascade; stable TEXT content IDs (no FK to future official CMS tables), validate against minimal demo registry. Use TIMESTAMPTZ UTC, server-owned write timestamps, bounded validated JSONB, explicit constraints. Below lists required fields; SQL naming/types/implementation may refine within contract, material schema changes require approval.
 
@@ -64,7 +69,7 @@ Constraints: nonnegative counters; question attempts=correct+incorrect; quiz tot
 
 Minimal demo registry (private or trusted server build fixture) validates ID/type, scope, assessment version, question revision and option/correct sets, practice engine/version and allowed payload. Reuse existing demo IDs; no new official lessons/CMS tables. Keep one fixture source, generate/validate FE and BE representations against same source. No production publication pipeline in BE-02. Version mismatch explicitly rejected; no silent regrade against new answers. Content Architecture later defines production provider, manifest/version publication coordination and old-revision access. Account grading server-owned; Guest grading local; imported guest history is self-reported, validated for consistency, never certification evidence.
 
-## 6. API contract
+## 6. API contract (overview; detailed appendix normative)
 
 Logical camelCase TS DTOs, snake_case RPC/DB names, consistent mapping; do not force universal REST wrapper. Authenticated caller identity from verified auth context, never trust client user_id. Read models support owner-scoped selection and stable cursor pagination (default page 20, bounded max 100; engineering defaults), no unrestricted data dumps. No write grants on score/progress base tables. Use Data API reads and PostgreSQL RPC for transactional business ops; Edge Functions only if justified/approved for later engine needs.
 
@@ -112,7 +117,7 @@ Expose only api schema operations needed. RLS all user data (defense in depth ev
 ## 10. Implementation checkpoints (one task, one PR)
 
 1. BE-02.1 Data Core: Dexie/QueryClient, typed repositories/context/errors; existing auth integration.
-2. BE-02.2 DB foundation: migrations, RLS/grants, API surface, minimal demo registry.
+2. BE-02.2 DB foundation: exact physical PostgreSQL and IndexedDB schemas, migrations, RLS/grants, minimal demo registry, API surface; only expose implemented/validated operations. Subsequent domain checkpoints implement full business RPC bodies per contract.
 3. BE-02.3 Learning: status map/openLesson, legacy migration, guest/remote parity.
 4. BE-02.4 Review: atomic quiz grading, question stats, 50% completion, demo integration.
 5. BE-02.5 Practice/Bookmarks: demo practice persistence and artifacts, bookmark set.
