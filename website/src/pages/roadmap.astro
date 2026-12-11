@@ -1,4 +1,5 @@
 ---
+import UiText from "../components/ui/UiText.astro";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import CurriculumList from "../components/learning/CurriculumList.astro";
 ---
@@ -16,13 +17,9 @@ import CurriculumList from "../components/learning/CurriculumList.astro";
     quản lý rủi ro. Các phase chưa mở bài học được đánh dấu Dự kiến.
   </p>
   <p>
-    <a href="https://github.com/dnk22/tester-roadmap/blob/main/sources/01-roadmap-architecture.md">
-      Nguồn chương trình
-    </a>
+    <a href="https://github.com/dnk22/tester-roadmap/blob/main/sources/01-roadmap-architecture.md"><UiText k="source" /></a>
     {" · "}
-    <a href="https://github.com/dnk22/tester-roadmap/blob/main/docs/01-roadmap-architecture.pdf">
-      Bản PDF trên GitHub
-    </a>
+    <a href="https://github.com/dnk22/tester-roadmap/blob/main/docs/01-roadmap-architecture.pdf"><UiText k="pdf" /></a>
   </p>
   <CurriculumList />
 </StarlightPage>

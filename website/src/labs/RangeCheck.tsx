@@ -1,3 +1,5 @@
+import { useLocale } from "../i18n/useLocale.ts";
+import { t } from "../i18n/messages.ts";
 import { useId, useState, type SubmitEvent } from "react";
 import {
   readGuest,
@@ -6,11 +8,7 @@ import {
 } from "../utils/guestProgress.ts";
 import { checkQuantity } from "./checkQuantity.ts";
 
-const MESSAGES = {
-  accepted: "Chấp nhận: số lượng nằm trong khoảng cho phép.",
-  rejected: "Từ chối: số lượng nằm ngoài khoảng cho phép.",
-  invalid: "Hãy nhập một số nguyên hợp lệ.",
-} as const;
+const MESSAGES = { accepted: "accepted", rejected: "rejected", invalid: "invalid" } as const;
 
 const FEEDBACK = {
   accepted: "success",
@@ -19,6 +17,7 @@ const FEEDBACK = {
 } as const;
 
 export default function RangeCheck({ practiceId }: { practiceId: string }) {
+  const locale = useLocale();
   const inputId = useId();
   const [value, setValue] = useState("");
   const [result, setResult] = useState<keyof typeof MESSAGES>();
@@ -50,8 +49,9 @@ export default function RangeCheck({ practiceId }: { practiceId: string }) {
 
   return (
     <form className="demo-controls" onSubmit={submit}>
-      <label htmlFor={inputId}>Số lượng mô phỏng</label>
+      <label htmlFor={inputId}>{t("quantity", locale)}</label>
       <input
+        className="tl-input"
         id={inputId}
         inputMode="numeric"
         autoComplete="off"
@@ -63,13 +63,13 @@ export default function RangeCheck({ practiceId }: { practiceId: string }) {
         }}
       />
       <div className="demo-actions">
-        <button type="submit">Kiểm tra</button>
+        <button type="submit">{t("check", locale)}</button>
         <button type="button" className="secondary" onClick={reset}>
           Đặt lại
         </button>
       </div>
       <p role="status" data-feedback={result && FEEDBACK[result]}>
-        {result ? MESSAGES[result] : "Chưa chạy mô phỏng."}
+        {result ? t(MESSAGES[result], locale) : t("notExecuted", locale)}
       </p>
       <button
         type="button"
@@ -77,10 +77,10 @@ export default function RangeCheck({ practiceId }: { practiceId: string }) {
         disabled={!result || result === "invalid" || completed}
         onClick={complete}
       >
-        {completed ? "Đã lưu hoàn thành Demo" : "Đánh dấu hoàn thành Demo"}
+        {completed ? t("savedDemo", locale) : t("completeDemo", locale)}
       </button>
       {storageError && (
-        <p role="status">Không thể lưu lịch sử trên trình duyệt này.</p>
+        <p role="status">{t("historyFail", locale)}</p>
       )}
     </form>
   );

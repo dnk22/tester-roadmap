@@ -102,6 +102,11 @@ try {
     for (const path of paths) {
       await go(path);
       const id = path.split("/")[1];
+      if (path === "/") {
+        assert.equal(await page.locator("header .section-links").count(), 0);
+        assert.equal(await page.locator("#starlight__sidebar").count(), 0);
+        continue;
+      }
       const nav = await openNavigation();
       assert.equal(await nav.getByRole("link").count(), 4);
       if (!(id in sections)) {
@@ -134,6 +139,14 @@ try {
     }
 
     await go("/");
+    await page.getByRole("button", { name: "Ngôn ngữ" }).click();
+    await page.locator("[data-select-locale=en]").click();
+    await page.getByRole("heading", { name: "Learn software testing by doing." }).waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem("testerlab.locale")), "en");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.getByRole("heading", { name: "Learn software testing by doing." }).waitFor();
+    await page.getByRole("button", { name: "Language" }).click();
+    await page.locator("[data-select-locale=vi]").click();
     await page.getByRole("link", { name: "Bắt đầu học" }).click();
     assert.equal(new URL(page.url()).pathname, "/getting-started/");
     await go("/login/");
@@ -269,17 +282,20 @@ try {
     assert.equal(await quantity.inputValue(), "");
     await page.getByText("Chưa chạy mô phỏng.").waitFor();
 
-    const theme = page.locator("header starlight-theme-select select");
-    await theme.selectOption("dark");
+    const selectTheme = async (value) => {
+      await page.getByRole("button", { name: "Giao diện", exact: true }).click();
+      await page.locator(`[data-select-theme="${value}"]`).click();
+    };
+    await selectTheme("dark");
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     await page.reload({ waitUntil: "networkidle" });
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
-    await theme.selectOption("light");
+    await selectTheme("light");
     assert.equal(
       await page.locator("html").getAttribute("data-theme"),
       "light",
     );
-    await theme.selectOption("auto");
+    await selectTheme("auto");
     await page.emulateMedia({ colorScheme: "dark" });
     await page.locator('html[data-theme="dark"]').waitFor();
     await page.emulateMedia({ colorScheme: "light" });

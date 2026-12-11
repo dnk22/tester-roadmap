@@ -1,4 +1,5 @@
 ---
+import UiText from "../ui/UiText.astro";
 import ContentList from "../common/ContentList.astro";
 import { getSiteContent } from "../../utils/siteContent.ts";
 
@@ -13,7 +14,7 @@ const demos = learn.filter(({ data }) => data.status === "demo");
 
 {showDemos && demos.length > 0 && (
   <section aria-labelledby="learn-demos">
-    <h2 id="learn-demos">Bản thử nghiệm</h2>
+    <h2 id="learn-demos"><UiText k="demoGroup" /></h2>
     <ContentList items={demos.map(({ data, href }) => ({ ...data, href }))} />
   </section>
 )}
@@ -56,7 +57,7 @@ const demos = learn.filter(({ data }) => data.status === "demo");
                     />
                   </>
                 ) : (
-                  <small>Dự kiến</small>
+                  <small><UiText k="planned" /></small>
                 )}
               </li>
             );

@@ -12,7 +12,7 @@ const related = SECTIONS.flatMap(({ id, label }) =>
 ---
 
 {related.length > 0 && (
-  <nav aria-label="Nội dung liên quan">
+  <nav aria-label="Nội dung liên quan" data-ui-aria="related">
     <ul>
       {related.map(({ label, href }) => (
         <li>

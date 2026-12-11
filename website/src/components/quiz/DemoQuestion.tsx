@@ -1,8 +1,11 @@
+import { useLocale } from "../../i18n/useLocale.ts";
+import { t } from "../../i18n/messages.ts";
 import { useId, useState, type SubmitEvent } from "react";
 import { recordGuest } from "../../utils/guestProgress.ts";
 import type { Question } from "../../utils/contentSchemas.ts";
 
 export default function DemoQuestion({ question }: { question: Question }) {
+  const locale = useLocale();
   const fieldName = useId();
   const [selected, setSelected] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -61,11 +64,11 @@ export default function DemoQuestion({ question }: { question: Question }) {
         data-feedback={submitted ? (correct ? "success" : "error") : undefined}
       >
         {submitted
-          ? `${correct ? "Chính xác." : "Chưa đúng."} ${question.explanation}`
+          ? `${correct ? t("correct", locale) : t("incorrect", locale)} ${question.explanation}`
           : ""}
       </p>
       {storageError && (
-        <p role="status">Không thể lưu lịch sử trên trình duyệt này.</p>
+        <p role="status">{t("historyFail", locale)}</p>
       )}
     </form>
   );

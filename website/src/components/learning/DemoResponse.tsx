@@ -1,6 +1,9 @@
+import { useLocale } from "../../i18n/useLocale.ts";
+import { t } from "../../i18n/messages.ts";
 import { useState } from "react";
 
 export default function DemoResponse() {
+  const locale = useLocale();
   const [isVisible, setIsVisible] = useState(false);
 
   return (
@@ -11,10 +14,10 @@ export default function DemoResponse() {
         aria-controls="demo-response"
         onClick={() => setIsVisible(!isVisible)}
       >
-        {isVisible ? "Ẩn phản hồi mẫu" : "Xem phản hồi mẫu"}
+        {isVisible ? t("hideResponse", locale) : t("showResponse", locale)}
       </button>
       <p id="demo-response" hidden={!isVisible} role="status">
-        Phản hồi mô phỏng: 200 OK · Số lượng: 2.
+        {t("sampleResponse", locale)}
       </p>
     </div>
   );

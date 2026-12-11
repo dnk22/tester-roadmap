@@ -1,4 +1,5 @@
 ---
+import Badge from "../ui/Badge.astro";
 interface Props {
   items: {
     title: string;
@@ -16,7 +17,7 @@ const { items } = Astro.props;
       <li>
         <a href={href}>
           <strong>{title}</strong>
-          {status === "demo" && <small>Demo</small>}
+          {status === "demo" && <Badge tone="accent">Demo</Badge>}
           {description && <span>{description}</span>}
         </a>
       </li>
@@ -47,12 +48,7 @@ const { items } = Astro.props;
     border-color: var(--tl-accent);
     background: var(--tl-accent-surface);
   }
-  small {
-    margin-inline-start: 8px;
-    color: var(--tl-accent);
-    font-size: 12px;
-    font-weight: 600;
-  }
+
   span {
     display: block;
     color: var(--tl-muted);
