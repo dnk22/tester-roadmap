@@ -74,6 +74,8 @@ Website build HTML/CSS/JS tĩnh, không adapter Vercel, SSR, Functions, biến m
 - [AGENTS.md](AGENTS.md)
 - [Coding Conventions](engineering/coding-conventions.md)
 - [Development Workflow — Git, CI & Release](engineering/development-workflow.md)
+- [Implementation Status — execution queue](engineering/implementation-status.md)
+- [Mít — scheduled execution protocol](engineering/prompts/mit-scheduled-execution.md)
 - [Content Authoring Guide](engineering/content-authoring-guide.md)
 - [Mít — WEB-01 Implementation Prompt](engineering/prompts/web-01-implementation.md)
 - [WEB-01 Implementation Report](engineering/web-01-implementation-report.md)

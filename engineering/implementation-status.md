@@ -1,0 +1,62 @@
+# TesterLab — Implementation Status
+
+This file on origin/dev is the authoritative execution queue. It is not a substitute for approved specifications. Read AGENTS.md and engineering/prompts/mit-scheduled-execution.md before taking work.
+
+## Status vocabulary
+
+| Status | Execution rule |
+| --- | --- |
+| DRAFT | Discussion only; no implementation. |
+| APPROVED | Eligible only for the explicitly approved revision, with integrated dependencies and no existing active claim. |
+| IN_PROGRESS | Resume the recorded branch/checkpoint; never start again from scratch. |
+| BLOCKED | Wait for a documented resolution/PO decision; do not repeat the same failed action or question. |
+| IN_REVIEW | Inspect the existing PR, review and CI; fix scoped feedback on the same branch; do not open a duplicate PR. |
+| INTEGRATED | Merged into dev or already present in its verified baseline. Do not reimplement. |
+| RELEASED | Included in a verified production release. Do not reimplement. |
+
+Approval belongs to the PO; ChatGPT records approved scope/revision. Mít can change execution status and evidence, not approve its own work. Explicit approval and spec revision are required even if a task name appears in architecture or roadmap. If a task is already integrated/released, register a new follow-up task ID rather than resetting the old task.
+
+## Queue
+
+| ID | Status | Spec / revision | Depends on | Evidence / next action |
+| --- | --- | --- | --- | --- |
+| WEB-01 | RELEASED | sources/web-01-implementation-spec.md v1.0 | — | PR #1 merged main 2026-12-11; inherited by WEB-02 release. No further implementation. |
+| WEB-02 | RELEASED | sources/web-02-implementation-spec.md v1.0 including amendments 14–15 | WEB-01 | PR #2 merged main 2026-12-11; main 935e9043fb019fd15f1a71603e64ad1abecf4549; CI 48786947733; Vercel success. Includes WEB-02.12 and WEB-02.13. |
+| WEB-02.11 | INTEGRATED | engineering/development-workflow.md v1.0 (superseded by v1.1 policy) | WEB-02 | dev 2203fb4cd05df8d8bc89124152216e27a714281b; CI 48787485249; Vercel success. No repeat setup. |
+| BE-01 | DRAFT | Pending approved Backend Architecture / Master Specification | WEB-02.11 | Provider, scope, contracts and acceptance not yet approved; no implementation. |
+| WEB-03 | DRAFT | Pending approved Master Specification and milestone spec | TBD in Master Specification | No implementation. |
+| WEB-04 | DRAFT | Pending approved Master Specification and milestone spec | TBD in Master Specification | No implementation. |
+| WEB-05 | DRAFT | Pending approved Master Specification and milestone spec | TBD in Master Specification | No implementation. |
+| WEB-06 | DRAFT | Pending approved Master Specification and milestone spec | TBD in Master Specification | No implementation. |
+
+Future milestone names and dependency order are provisional until approved. No official curriculum tasks are authorized. WEB-02.12 and WEB-02.13 are part of the released WEB-02 baseline, not separate eligible tasks.
+
+## Active execution records
+
+None. Do not infer work from an empty queue.
+
+For each newly claimed task, record ID, approved revision, exact spec path and approved blob/commit SHA, dependency evidence, owner, branch, base dev SHA, status, last meaningful checkpoint (commit SHA and completed substeps), PR URL/number when available, validation evidence, unresolved blocker and next action. Keep a durable checkpoint on the feature branch at safe boundaries; update the dev status on transitions, not every poll. Use normal fast-forward/expected-head updates and reconcile if another writer wins. Do not overwrite approvals or other task rows.
+
+## Approval template (architect/PO only)
+
+- ID: unique stable task ID
+- Status: APPROVED
+- Spec: repository-relative path, explicit revision, approved source blob/commit SHA
+- Approval evidence: PO decision reference/date
+- Dependencies: task IDs (each INTEGRATED or RELEASED before execution)
+- Scope / acceptance: reference to approved spec sections
+- Required review: self-review or architect/PO gate
+- Merge authorization: explicit standing or task-specific authority, otherwise request approval
+
+Changing a spec without recording an approved revision does not authorize execution. A new revision during active work requires impact review and reconciliation; never reset completed substeps or discard work automatically. An integrated/released task cannot be re-opened merely by changing its spec. Create a separately approved follow-up ID.
+
+## Baseline evidence
+
+- [WEB-01 PR #1](https://github.com/dnk22/tester-roadmap/pull/1)
+- [WEB-02 PR #2](https://github.com/dnk22/tester-roadmap/pull/2)
+- [Production CI](https://github.com/dnk22/tester-roadmap/actions/runs/48786947733)
+- [Production deployment](https://vercel.com/nguyn-khnh-duys-projects/tester-lab/5oBFBG9Hpq6AC4qxXxjJKjNGS48r)
+- [DEV setup CI](https://github.com/dnk22/tester-roadmap/actions/runs/48787485249)
+- [DEV setup deployment](https://vercel.com/nguyn-khnh-duys-projects/tester-lab/A6zFKxVXo8JQZ6rUqSQpBoQBPadn)
+
+A later main-only PDF export is documentation maintenance, not a new task.

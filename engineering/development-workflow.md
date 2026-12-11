@@ -1,4 +1,4 @@
-# Engineering — Development Workflow v1.0
+# Engineering — Development Workflow v1.1
 
 Effective after WEB-02 merge. This is the current Git/CI/delivery policy and supersedes historical WEB-01/02 branch instructions. It does not alter approved curriculum or decide the backend provider.
 
@@ -70,3 +70,7 @@ Keep Preview and Production environment variables separate when backend is appro
 ## 7. Handoff and next work
 
 Web Core planning comes next. Future Master Specification will define approved backend, authentication, learning, review, practice, analytics, i18n and testing milestones, dependencies and acceptance criteria. Mít executes only approved scope. Keep official curriculum work separate until the core is accepted. This workflow introduces no application or dependency changes.
+
+## 8. Scheduled execution and status management
+
+Mít's existing 30-minute scheduled check uses [Implementation Status](implementation-status.md) as the execution queue and follows [Scheduled Execution Protocol](prompts/mit-scheduled-execution.md). The architect records explicit PO-approved task IDs, spec revisions, dependencies and acceptance criteria on dev. Mít updates only execution state/evidence for those tasks, not approval or scope. Status-only transitions may be committed directly to dev using a normal fast-forward/expected-head check; never mix code or spec changes into those commits. Update only on a real state transition or meaningful checkpoint; unchanged polls do not produce writes. Inspect active branches and PRs as durable evidence, including after interruption or squash merge. No overlapping work for one ID; if a claim conflicts, re-fetch and reconcile rather than force-push. Completed tasks stay completed even when documentation is edited. New work on completed milestones requires an independently approved follow-up ID. Existing merge authorization rules remain in force; a task approval is not automatically a PR merge or production-release approval.

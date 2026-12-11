@@ -11,6 +11,8 @@ Public Vietnamese Manual Tester learning platform, Newbie to Middle. Product Own
 - [WEB-01 implementation specification](sources/web-01-implementation-spec.md)
 - [WEB-02 implementation specification](sources/web-02-implementation-spec.md) (completed baseline)
 - [Development workflow](engineering/development-workflow.md) (binding post-WEB-02 Git, CI and delivery rules)
+- [Implementation status](engineering/implementation-status.md) (authoritative execution queue, read first on every scheduled check)
+- [Mít — scheduled execution protocol](engineering/prompts/mit-scheduled-execution.md) (30-minute polling and deduplication rules)
 - [Coding conventions](engineering/coding-conventions.md)
 - [Content authoring guide](engineering/content-authoring-guide.md)
 - Read the applicable milestone prompt under engineering/prompts/.
@@ -44,3 +46,7 @@ WEB-01 and WEB-02 (including .12/.13) are merged into main; post-WEB-02 developm
 - Check components/ui before implementing a new control. Shared UI must not import feature code. Keep tokens in styles/tokens.css, reusable primitives in styles/ui.css, framework/global rules in foundation.css, and feature layout in scoped CSS. Do not hardcode theme colors in feature components.
 - Astro-first; React islands reuse the same CSS and tokens. Do not create duplicate design systems or speculative wrappers. Use semantic HTML, accessible labels, keyboard and focus management, pointer for interactive controls, and reduced motion. Prefer existing dependencies.
 - Localize application UI through typed i18n message keys. Preserve stable IDs and guest learning data on language changes. Do not claim untranslated lessons/questions are English. Use explicit Vietnamese fallback. Maintain Starlight search and theme behavior.
+
+## Scheduled execution and task identity
+
+Read the implementation status and scheduled execution protocol from latest origin/dev every 30-minute check. A changed commit, spec file or PDF is not an implementation authorization. Only an explicit APPROVED task ID + approved revision with integrated dependencies is eligible; claim it before coding. Reconcile existing branches, PRs, checkpoints and merged evidence before taking work. Resume the same task/branch rather than create duplicates. Do not reimplement INTEGRATED/RELEASED work; approved follow-ups use a new task ID. Never auto-retry a BLOCKED task without a recorded resolution or approval. No new eligible work means no code, commit, build, deployment or repeated notification. Narrow metadata-only execution-state updates on dev are allowed under the protocol; ordinary implementation changes still require feature PRs. Do not self-approve specifications or infer merge authorization from a task's APPROVED state.
