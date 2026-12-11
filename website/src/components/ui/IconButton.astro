@@ -1,6 +1,19 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-interface Props extends HTMLAttributes<"button"> { label: string; class?: string; variant?: "outline" | "ghost" }
+interface Props extends HTMLAttributes<"button"> {
+  label: string;
+  class?: string;
+  variant?: "outline" | "ghost";
+}
 const { label, class: className, variant = "outline", ...attrs } = Astro.props;
 ---
-<button {...attrs} type={attrs.type ?? "button"} class:list={["tl-icon-button", variant, className]} aria-label={label} title={label}><slot /></button>
+
+<button
+  {...attrs}
+  type={attrs.type ?? "button"}
+  class:list={["tl-icon-button", variant, className]}
+  aria-label={label}
+  title={label}
+>
+  <slot />
+</button>

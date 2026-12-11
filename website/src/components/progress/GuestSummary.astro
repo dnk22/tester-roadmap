@@ -13,7 +13,11 @@ const { catalog, detailed = false } = Astro.props as {
 const metrics = [
   { key: "lessons", label: "Bài học đã hoàn thành", message: "metricLessons" },
   { key: "questions", label: "Câu hỏi đã trả lời", message: "metricQuestions" },
-  { key: "practices", label: "Bài thực hành hoàn thành", message: "metricPractices" },
+  {
+    key: "practices",
+    label: "Bài thực hành hoàn thành",
+    message: "metricPractices",
+  },
 ] as const;
 ---
 
@@ -23,9 +27,12 @@ const metrics = [
   data-catalog={JSON.stringify(catalog)}
 >
   <h2>
-    <ChartNoAxesCombined size={19} aria-hidden="true" /> <UiText k="yourProgress" />
+    <ChartNoAxesCombined size={19} aria-hidden="true" />{" "}
+    <UiText k="yourProgress" />
   </h2>
-  <p data-storage-status><UiText k="storage" /></p>
+  <p data-storage-status>
+    <UiText k="storage" />
+  </p>
   {metrics.map(({ key, label, message }) => (
     <div class="metric">
       <div class="metric-label">
@@ -36,15 +43,18 @@ const metrics = [
       </div>
       <ProgressBar
         data-meter={key}
-        label={label} data-ui-aria={message}
+        label={label}
+        data-ui-aria={message}
         max={Math.max(1, catalog[key].filter((item) => !item.demo).length)}
         value="0"
-       />
+      />
     </div>
   ))}
   {detailed ? (
     <>
-      <h3><UiText k="levelProgress" /></h3>
+      <h3>
+        <UiText k="levelProgress" />
+      </h3>
       {catalog.levels.map((level) => (
         <div class="metric">
           <div class="metric-label">
@@ -56,11 +66,15 @@ const metrics = [
             label={level.title}
             value="0"
             max="1"
-           />
+          />
         </div>
       ))}
-      <h3><UiText k="recentActivity" /></h3>
-      <p data-empty-history><UiText k="emptyHistory" /></p>
+      <h3>
+        <UiText k="recentActivity" />
+      </h3>
+      <p data-empty-history>
+        <UiText k="emptyHistory" />
+      </p>
       <ul class="history" data-history></ul>
       <p class="demo-count" data-demo-count></p>
     </>
@@ -70,8 +84,12 @@ const metrics = [
     </Button>
   )}
   <div class="sync-note">
-    <p><UiText k="syncNote" /></p>
-    <a href="/register/"><UiText k="createAccount" /></a>
+    <p>
+      <UiText k="syncNote" />
+    </p>
+    <a href="/register/">
+      <UiText k="createAccount" />
+    </a>
   </div>
 </Card>
 

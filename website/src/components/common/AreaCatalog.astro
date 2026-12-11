@@ -53,18 +53,21 @@ const noun = section === "review" ? "câu hỏi" : "bài luyện tập";
     })}
   </>
 ) : (
-  <EmptyState><UiText k="officialEmpty" /></EmptyState>
+  <EmptyState>
+    <UiText k="officialEmpty" />
+  </EmptyState>
 )}
 
 {demos.length > 0 && (
   <section aria-labelledby="demo-catalog">
-    <h2 id="demo-catalog"><UiText k="demoGroup" /></h2>
+    <h2 id="demo-catalog">
+      <UiText k="demoGroup" />
+    </h2>
     <ContentList items={demos} />
   </section>
 )}
 
 <style>
-
   section {
     margin-block: 24px;
   }

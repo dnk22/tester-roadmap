@@ -67,9 +67,7 @@ export default function DemoQuestion({ question }: { question: Question }) {
           ? `${correct ? t("correct", locale) : t("incorrect", locale)} ${question.explanation}`
           : ""}
       </p>
-      {storageError && (
-        <p role="status">{t("historyFail", locale)}</p>
-      )}
+      {storageError && <p role="status">{t("historyFail", locale)}</p>}
     </form>
   );
 }

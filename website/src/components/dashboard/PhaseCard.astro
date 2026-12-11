@@ -19,11 +19,7 @@ const demos = content.learn.filter(({ data }) => data.status === "demo");
 ---
 
 {phases.map((phase, index) => (
-  <Card
-    class="phase-card"
-    data-current-phase={phase.id}
-    hidden={index > 0}
-  >
+  <Card class="phase-card" data-current-phase={phase.id} hidden={index > 0}>
     <div class="phase-head">
       <div>
         <span class="tl-eyebrow">
@@ -47,19 +43,25 @@ const demos = content.learn.filter(({ data }) => data.status === "demo");
             <a class="lesson-tile" href={href}>
               <TechnicalIllustration variant="flow" />
               <strong>{data.title}</strong>
-              <span data-lesson-state={data.lessonId}><UiText k="notDone" /></span>
+              <span data-lesson-state={data.lessonId}>
+                <UiText k="notDone" />
+              </span>
             </a>
           ))}
       </div>
     ) : (
-      <p class="tl-muted"><UiText k="phaseEmpty" /></p>
+      <p class="tl-muted">
+        <UiText k="phaseEmpty" />
+      </p>
     )}
     {!available.length && demos.length > 0 && (
       <div class="lesson-grid">
         {demos.map(({ data, href }) => (
           <a class="lesson-tile" href={href}>
             <TechnicalIllustration variant="api" />
-            <Badge tone="accent"><UiText k="techDemo" /></Badge>
+            <Badge tone="accent">
+              <UiText k="techDemo" />
+            </Badge>
             <strong>{data.title}</strong>
             <span data-lesson-state={data.lessonId}>
               <BookOpen size={14} aria-hidden="true" /> <UiText k="viewDemo" />

@@ -29,7 +29,8 @@ const home = Astro.url.pathname === "/";
         <nav
           id="starlight__sidebar"
           class="tester-tree"
-          aria-label="Điều hướng khu vực" data-ui-aria="areaNav"
+          aria-label="Điều hướng khu vực"
+          data-ui-aria="areaNav"
         >
           <slot name="sidebar" />
         </nav>
@@ -37,19 +38,26 @@ const home = Astro.url.pathname === "/";
     )}
     <div class="shell-body">
       {section && <ContentToolbar section={section} />}
-      {(section || Astro.url.pathname === "/getting-started/") && <p data-locale-fallback hidden lang="en">Learning content and questions are currently available in Vietnamese.</p>}
+      {(section || Astro.url.pathname === "/getting-started/") && (
+        <p data-locale-fallback hidden lang="en">
+          Learning content and questions are currently available in Vietnamese.
+        </p>
+      )}
       <slot />
     </div>
   </div>
   {!bare && !home && (
     <dialog id="site-menu" aria-labelledby="site-menu-label">
       <div class="drawer-title">
-        <strong id="site-menu-label"><UiText k="drawerTitle" /></strong>
+        <strong id="site-menu-label">
+          <UiText k="drawerTitle" />
+        </strong>
         <form method="dialog">
           <button
             type="submit"
             class="shell-icon"
-            aria-label="Đóng menu" data-ui-aria="closeMenu"
+            aria-label="Đóng menu"
+            data-ui-aria="closeMenu"
             autofocus
           >
             <X size={22} aria-hidden="true" />
@@ -59,7 +67,9 @@ const home = Astro.url.pathname === "/";
       <SectionLinks />
       <div data-drawer-tree></div>
       <div class="drawer-footer">
-        <a href="/login/"><UiText k="login" /></a>
+        <a href="/login/">
+          <UiText k="login" />
+        </a>
         <SocialIcons />
       </div>
     </dialog>

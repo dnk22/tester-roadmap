@@ -1,8 +1,14 @@
 ---
-interface Props { for?: string; class?: string }
+interface Props {
+  for?: string;
+  class?: string;
+}
 const { for: inputId, class: className } = Astro.props;
 ---
+
 <div class:list={["tl-form-field", className]}>
-  <label for={inputId}><slot name="label" /></label>
+  <label for={inputId}>
+    <slot name="label" />
+  </label>
   <slot />
 </div>

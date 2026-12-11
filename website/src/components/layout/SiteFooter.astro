@@ -24,7 +24,9 @@ const lessons =
 
 {lessons.length > 0 && (
   <section aria-labelledby="phase-lessons">
-    <h2 id="phase-lessons"><UiText k="phaseLessons" /></h2>
+    <h2 id="phase-lessons">
+      <UiText k="phaseLessons" />
+    </h2>
     <p>{lessons.length} bài học đã xuất bản.</p>
     <ContentList items={lessons.map(({ href, data }) => ({ ...data, href }))} />
   </section>
@@ -53,8 +55,12 @@ const lessons =
 )}
 {path === "/" && (
   <footer class="site-footer">
-    <span><UiText k="footer" /></span>
-    <a href="https://github.com/dnk22/tester-roadmap"><UiText k="github" /></a>
+    <span>
+      <UiText k="footer" />
+    </span>
+    <a href="https://github.com/dnk22/tester-roadmap">
+      <UiText k="github" />
+    </a>
   </footer>
 )}
 

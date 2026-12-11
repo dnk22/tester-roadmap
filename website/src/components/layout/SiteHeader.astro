@@ -15,41 +15,123 @@ const bare = ["/login/", "/register/"].includes(path);
 const home = path === "/";
 const showNav = !bare && !home;
 ---
+
 <div class:list={["project-header", { bare, home }]}>
   <div class="brand-group">
-    {showNav && <IconButton class="drawer-trigger" variant="ghost" data-open-menu label="Mở menu" data-ui-aria="menu" aria-haspopup="dialog" aria-controls="site-menu"><Menu size={22} aria-hidden="true" /></IconButton>}
+    {showNav && (
+      <IconButton
+        class="drawer-trigger"
+        variant="ghost"
+        data-open-menu
+        label="Mở menu"
+        data-ui-aria="menu"
+        aria-haspopup="dialog"
+        aria-controls="site-menu"
+      >
+        <Menu size={22} aria-hidden="true" />
+      </IconButton>
+    )}
     <BrandLogo />
   </div>
-  {showNav && <div class="desktop-nav"><SectionLinks /></div>}
+  {showNav && (
+    <div class="desktop-nav">
+      <SectionLinks />
+    </div>
+  )}
   <div class="tools">
-    {bare ? <Button href="/" variant="outline" class="back-home" data-ui-aria="home" aria-label="Về trang chủ"><ArrowLeft size={16} aria-hidden="true" /><UiText k="home" /></Button> : <HeaderSearch />}
+    {bare ? (
+      <Button
+        href="/"
+        variant="outline"
+        class="back-home"
+        data-ui-aria="home"
+        aria-label="Về trang chủ"
+      >
+        <ArrowLeft size={16} aria-hidden="true" />
+        <UiText k="home" />
+      </Button>
+    ) : (
+      <HeaderSearch />
+    )}
     <LanguageSelector />
     <ThemeSelector />
     {!bare && <AccountButton />}
   </div>
 </div>
 <style>
-  .project-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; height: 100%; }
-  .project-header.bare, .project-header.home { grid-template-columns: minmax(0, 1fr) auto; }
-  .brand-group, .tools { display: flex; align-items: center; min-width: 0; }
-  .desktop-nav { justify-self: center; }
-  .tools { gap: 8px; justify-self: end; }
-  .brand-group :global(.drawer-trigger) { display: none; }
-  @media (width < 1200px) { .project-header { gap: 6px; } .tools { gap: 4px; } }
+  .project-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+  }
+  .project-header.bare,
+  .project-header.home {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .brand-group,
+  .tools {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .desktop-nav {
+    justify-self: center;
+  }
+  .tools {
+    gap: 8px;
+    justify-self: end;
+  }
+  .brand-group :global(.drawer-trigger) {
+    display: none;
+  }
+  @media (width < 1200px) {
+    .project-header {
+      gap: 6px;
+    }
+    .tools {
+      gap: 4px;
+    }
+  }
   @media (width < 1024px) {
-    .project-header { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
-    .desktop-nav { display: none; }
-    .brand-group :global(.drawer-trigger) { display: inline-grid; }
+    .project-header {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px;
+    }
+    .desktop-nav {
+      display: none;
+    }
+    .brand-group :global(.drawer-trigger) {
+      display: inline-grid;
+    }
   }
   @media (width < 480px) {
-    .tools { gap: 2px; }
-    :global(.back-home) { width: 44px; padding: 0; }
-    :global(.back-home [data-ui-text]) { display: none; }
-    .project-header:not(.home):not(.bare) :global(.brand-icon) { display: none; }
+    .tools {
+      gap: 2px;
+    }
+    :global(.back-home) {
+      width: 44px;
+      padding: 0;
+    }
+    :global(.back-home [data-ui-text]) {
+      display: none;
+    }
+    .project-header:not(.home):not(.bare) :global(.brand-icon) {
+      display: none;
+    }
   }
   @media (width < 360px) {
-    .project-header:not(.home):not(.bare) :global(.brand) { font-size: 13px; }
-    .project-header:not(.home):not(.bare) .brand-group :global(.drawer-trigger) { width: 36px; }
-    .tools { gap: 0; }
+    .project-header:not(.home):not(.bare) :global(.brand) {
+      font-size: 13px;
+    }
+    .project-header:not(.home):not(.bare)
+      .brand-group
+      :global(.drawer-trigger) {
+      width: 36px;
+    }
+    .tools {
+      gap: 0;
+    }
   }
 </style>

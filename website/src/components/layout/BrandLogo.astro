@@ -1,14 +1,58 @@
 ---
 import { BookOpen } from "@lucide/astro";
 ---
+
 <a class="brand" href="/" aria-label="TesterLab — Trang chủ">
-  <span class="brand-icon"><BookOpen size={20} aria-hidden="true" /></span>
-  <span>Tester<span class="brand-accent">Lab</span></span>
+  <span class="brand-icon">
+    <BookOpen size={20} aria-hidden="true" />
+  </span>
+  <span>
+    Tester<span class="brand-accent">Lab</span>
+  </span>
 </a>
 <style>
-  .brand { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--tl-text); font-size: 18px; font-weight: 700; letter-spacing: -.04em; text-decoration: none; white-space: nowrap; }
-  .brand-accent { color: var(--tl-accent); }
-  .brand-icon { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: var(--tl-radius-md); background: var(--tl-accent); color: var(--tl-accent-foreground); }
-  @media (width < 480px) { .brand { font-size: 15px; gap: 5px; } .brand-icon { width: 27px; height: 27px; } .brand-icon svg { width: 17px; height: 17px; } }
-  @media (width < 360px) { .brand-icon { display: none; } }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--tl-text);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand-accent {
+    color: var(--tl-accent);
+  }
+  .brand-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--tl-radius-md);
+    background: var(--tl-accent);
+    color: var(--tl-accent-foreground);
+  }
+  @media (width < 480px) {
+    .brand {
+      font-size: 15px;
+      gap: 5px;
+    }
+    .brand-icon {
+      width: 27px;
+      height: 27px;
+    }
+    .brand-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+  @media (width < 360px) {
+    .brand-icon {
+      display: none;
+    }
+  }
 </style>

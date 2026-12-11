@@ -38,7 +38,11 @@ const icons = {
 };
 ---
 
-<nav aria-label="Khu vực website" data-ui-aria="navigation" class="section-links">
+<nav
+  aria-label="Khu vực website"
+  data-ui-aria="navigation"
+  class="section-links"
+>
   {SECTIONS.map(({ id, href }) => {
     const Icon = icons[id];
     return (
@@ -56,7 +60,9 @@ const icons = {
     aria-current={path === "/progress/" ? "true" : undefined}
   >
     <ChartNoAxesCombined size={17} aria-hidden="true" />
-    <span><UiText k="progress" /></span>
+    <span>
+      <UiText k="progress" />
+    </span>
   </a>
 </nav>
 

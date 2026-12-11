@@ -45,19 +45,26 @@ const questionPhases = content.phases
       <div class="hero-intro">
         <div>
           <span class="tl-eyebrow">Hands-on Manual Testing</span>
-          <h1 id="_top"><UiText k="heroTitle" /></h1>
+          <h1 id="_top">
+            <UiText k="heroTitle" />
+          </h1>
           <p class="tl-muted">
-            {content.levels.length} <UiText k="levels" /> · {content.phases.length} phase. <UiText k="heroDescription" />
+            {content.levels.length} <UiText k="levels" /> ·{" "}
+            {content.phases.length} phase. <UiText k="heroDescription" />
           </p>
           <div class="tl-actions">
             <Button href="/getting-started/">
               <UiText k="start" /> <ArrowRight size={16} aria-hidden="true" />
             </Button>
-            <Button variant="secondary" href="/roadmap/"><UiText k="roadmap" /></Button>
+            <Button variant="secondary" href="/roadmap/">
+              <UiText k="roadmap" />
+            </Button>
             <Button variant="secondary" href="/practice/">
               <UiText k="practice" />
             </Button>
-            <Button variant="secondary" href="/review/"><UiText k="review" /></Button>
+            <Button variant="secondary" href="/review/">
+              <UiText k="review" />
+            </Button>
           </div>
         </div>
         <TechnicalIllustration />
@@ -82,10 +89,14 @@ const questionPhases = content.phases
               data-resume-link
               href={first?.href ?? demo?.href ?? "/learn/"}
             >
-              <UiText k={first ? "openLesson" : demo ? "openDemo" : "exploreLearn"} />{" "}
+              <UiText
+                k={first ? "openLesson" : demo ? "openDemo" : "exploreLearn"}
+              />{" "}
               <ArrowRight size={16} aria-hidden="true" />
             </Button>
-            <Button variant="secondary" href="/learn/"><UiText k="outline" /></Button>
+            <Button variant="secondary" href="/learn/">
+              <UiText k="outline" />
+            </Button>
           </div>
         </div>
         <TechnicalIllustration variant="test" />
@@ -100,14 +111,19 @@ const questionPhases = content.phases
           </span>
           <div>
             <h2>Playground</h2>
-            <p class="tl-muted"><UiText k="playgroundDesc" /></p>
+            <p class="tl-muted">
+              <UiText k="playgroundDesc" />
+            </p>
           </div>
         </div>
-        <Button variant="secondary" href="/practice/"><UiText k="openPractice" /></Button>
+        <Button variant="secondary" href="/practice/">
+          <UiText k="openPractice" />
+        </Button>
       </Card>
       <Card class="questions-card">
         <h2>
-          <ClipboardList size={18} aria-hidden="true" /> <UiText k="reviewTitle" />
+          <ClipboardList size={18} aria-hidden="true" />{" "}
+          <UiText k="reviewTitle" />
         </h2>
         <p class="question-count">
           <strong>{questionCount}</strong> <UiText k="officialQuestions" />
@@ -117,14 +133,20 @@ const questionPhases = content.phases
             {questionPhases.map((phase) => (
               <li>
                 <span>{phase.title}</span>
-                <span>{phase.count} <UiText k="questionsUnit" /></span>
+                <span>
+                  {phase.count} <UiText k="questionsUnit" />
+                </span>
               </li>
             ))}
           </ul>
         ) : (
-          <p class="tl-muted"><UiText k="bankEmpty" /></p>
+          <p class="tl-muted">
+            <UiText k="bankEmpty" />
+          </p>
         )}
-        <Button variant="secondary" href="/review/"><UiText k="exploreQuestions" /></Button>
+        <Button variant="secondary" href="/review/">
+          <UiText k="exploreQuestions" />
+        </Button>
       </Card>
     </aside>
     <div class="phase-region">
@@ -135,7 +157,9 @@ const questionPhases = content.phases
         <h2>
           <Map size={18} aria-hidden="true" /> Learning Roadmap
         </h2>
-        <a href="/roadmap/"><UiText k="viewAll" /> →</a>
+        <a href="/roadmap/">
+          <UiText k="viewAll" /> →
+        </a>
       </div>
       <div class="roadmap-levels">
         {content.levels.map((level) => (

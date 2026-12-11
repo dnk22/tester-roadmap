@@ -141,10 +141,17 @@ try {
     await go("/");
     await page.getByRole("button", { name: "Ngôn ngữ" }).click();
     await page.locator("[data-select-locale=en]").click();
-    await page.getByRole("heading", { name: "Learn software testing by doing." }).waitFor();
-    assert.equal(await page.evaluate(() => localStorage.getItem("testerlab.locale")), "en");
+    await page
+      .getByRole("heading", { name: "Learn software testing by doing." })
+      .waitFor();
+    assert.equal(
+      await page.evaluate(() => localStorage.getItem("testerlab.locale")),
+      "en",
+    );
     await page.reload({ waitUntil: "networkidle" });
-    await page.getByRole("heading", { name: "Learn software testing by doing." }).waitFor();
+    await page
+      .getByRole("heading", { name: "Learn software testing by doing." })
+      .waitFor();
     await page.getByRole("button", { name: "Language" }).click();
     await page.locator("[data-select-locale=vi]").click();
     await page.getByRole("link", { name: "Bắt đầu học" }).click();
@@ -283,7 +290,9 @@ try {
     await page.getByText("Chưa chạy mô phỏng.").waitFor();
 
     const selectTheme = async (value) => {
-      await page.getByRole("button", { name: "Giao diện", exact: true }).click();
+      await page
+        .getByRole("button", { name: "Giao diện", exact: true })
+        .click();
       await page.locator(`[data-select-theme="${value}"]`).click();
     };
     await selectTheme("dark");

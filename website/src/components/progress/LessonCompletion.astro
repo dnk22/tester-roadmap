@@ -40,9 +40,7 @@ const { lessonId, demo } = Astro.props as { lessonId: string; demo: boolean };
     if (!opened) status.textContent = translate("storageFail");
     button.addEventListener("click", () => {
       if (recordGuest({ kind: "lesson-completed", id })) update();
-      else
-        status.textContent =
-          translate("saveFail");
+      else status.textContent = translate("saveFail");
     });
   }
 </script>

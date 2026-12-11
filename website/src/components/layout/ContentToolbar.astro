@@ -24,20 +24,27 @@ const isIndex = getSection(path)?.href === path;
     type="button"
     class="shell-icon left-toggle"
     data-toggle-left
-    aria-label="Menu khu vực" data-ui-aria="sectionMenu"
+    aria-label="Menu khu vực"
+    data-ui-aria="sectionMenu"
     aria-controls="starlight__sidebar"
     aria-expanded="true"
   >
     <PanelLeft size={18} aria-hidden="true" />
   </button>
   <nav aria-label="Đường dẫn" data-ui-aria="breadcrumb">
-    <a href="/"><UiText k="home" /></a>
+    <a href="/">
+      <UiText k="home" />
+    </a>
     <span aria-hidden="true">/</span>
     {isIndex ? (
-      <span aria-current="page"><UiText k={section.id} /></span>
+      <span aria-current="page">
+        <UiText k={section.id} />
+      </span>
     ) : (
       <>
-        <a href={section.href}><UiText k={section.id} /></a>
+        <a href={section.href}>
+          <UiText k={section.id} />
+        </a>
         {overview && overview !== path && phase && (
           <>
             <span aria-hidden="true">/</span>
@@ -57,7 +64,8 @@ const isIndex = getSection(path)?.href === path;
     type="button"
     class="shell-icon right-toggle"
     data-toggle-right
-    aria-label="Bảng thông tin" data-ui-aria="infoPanel"
+    aria-label="Bảng thông tin"
+    data-ui-aria="infoPanel"
     aria-controls="content-panel"
     aria-expanded="true"
     hidden

@@ -8,7 +8,11 @@ import {
 } from "../utils/guestProgress.ts";
 import { checkQuantity } from "./checkQuantity.ts";
 
-const MESSAGES = { accepted: "accepted", rejected: "rejected", invalid: "invalid" } as const;
+const MESSAGES = {
+  accepted: "accepted",
+  rejected: "rejected",
+  invalid: "invalid",
+} as const;
 
 const FEEDBACK = {
   accepted: "success",
@@ -63,7 +67,9 @@ export default function RangeCheck({ practiceId }: { practiceId: string }) {
         }}
       />
       <div className="demo-actions">
-        <button className="tl-button" type="submit">{t("check", locale)}</button>
+        <button className="tl-button" type="submit">
+          {t("check", locale)}
+        </button>
         <button type="button" className="tl-button secondary" onClick={reset}>
           {t("reset", locale)}
         </button>
@@ -79,9 +85,7 @@ export default function RangeCheck({ practiceId }: { practiceId: string }) {
       >
         {completed ? t("savedDemo", locale) : t("completeDemo", locale)}
       </button>
-      {storageError && (
-        <p role="status">{t("historyFail", locale)}</p>
-      )}
+      {storageError && <p role="status">{t("historyFail", locale)}</p>}
     </form>
   );
 }

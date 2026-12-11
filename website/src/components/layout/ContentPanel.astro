@@ -23,18 +23,28 @@ const title = practice
 {title && (
   <aside class="content-context" aria-label={title} data-ui-aria={titleKey}>
     <details id="content-panel" open>
-      <summary><UiText k={titleKey} /></summary>
+      <summary>
+        <UiText k={titleKey} />
+      </summary>
       <div class="context-body">
         {practice && content ? (
           <>
-            <h2><UiText k={titleKey} /></h2>
+            <h2>
+              <UiText k={titleKey} />
+            </h2>
             <dl>
-              <dt><UiText k="requirement" /></dt>
+              <dt>
+                <UiText k="requirement" />
+              </dt>
               <dd>{practice.data.requirement}</dd>
-              <dt><UiText k="task" /></dt>
+              <dt>
+                <UiText k="task" />
+              </dt>
               <dd>{practice.data.task}</dd>
             </dl>
-            <p><UiText k="localOnly" /></p>
+            <p>
+              <UiText k="localOnly" />
+            </p>
             <RelatedSections
               current="practice"
               links={getRelatedLinks(
@@ -46,13 +56,19 @@ const title = practice
           </>
         ) : review ? (
           <>
-            <h2><UiText k={titleKey} /></h2>
+            <h2>
+              <UiText k={titleKey} />
+            </h2>
             <dl>
-              <dt><UiText k="questionTotal" /></dt>
+              <dt>
+                <UiText k="questionTotal" />
+              </dt>
               <dd>{review.data.questions.length}</dd>
             </dl>
             <p>
-              <UiText k={review.data.status === "demo" ? "demoSession" : "selfCheck"} />
+              <UiText
+                k={review.data.status === "demo" ? "demoSession" : "selfCheck"}
+              />
             </p>
           </>
         ) : (

@@ -1,17 +1,60 @@
 ---
 import Search from "@astrojs/starlight/components/Search.astro";
 ---
-<div class="header-search"><Search /></div>
+
+<div class="header-search">
+  <Search />
+</div>
 <style>
-  .header-search :global(site-search button[data-open-modal]) { height: 44px; min-height: 44px; width: clamp(180px, 22vw, 330px); max-width: 100%; border: 1px solid var(--tl-border); background: var(--tl-sidebar); color: var(--tl-muted); border-radius: var(--tl-radius-md); gap: 10px; padding-inline: 12px; }
-  .header-search :global(site-search button[data-open-modal]:hover) { border-color: var(--tl-accent); }
-  .header-search :global(site-search button[data-open-modal] kbd) { margin-inline-start: auto; border: 1px solid var(--tl-border); border-radius: 5px; background: var(--tl-bg); }
+  .header-search :global(site-search button[data-open-modal]) {
+    height: 44px;
+    min-height: 44px;
+    width: clamp(180px, 22vw, 330px);
+    max-width: 100%;
+    border: 1px solid var(--tl-border);
+    background: var(--tl-sidebar);
+    color: var(--tl-muted);
+    border-radius: var(--tl-radius-md);
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .header-search :global(site-search button[data-open-modal]:hover) {
+    border-color: var(--tl-accent);
+  }
+  .header-search :global(site-search button[data-open-modal] kbd) {
+    margin-inline-start: auto;
+    border: 1px solid var(--tl-border);
+    border-radius: 5px;
+    background: var(--tl-bg);
+  }
   @media (width < 1200px) {
-    :global(.project-header:not(.home)) .header-search :global(site-search button[data-open-modal]) { width: 44px; min-width: 44px; padding: 0; justify-content: center; }
-    :global(.project-header:not(.home)) .header-search :global(site-search button[data-open-modal] span), :global(.project-header:not(.home)) .header-search :global(site-search button[data-open-modal] kbd) { display: none; }
+    :global(.project-header:not(.home))
+      .header-search
+      :global(site-search button[data-open-modal]) {
+      width: 44px;
+      min-width: 44px;
+      padding: 0;
+      justify-content: center;
+    }
+    :global(.project-header:not(.home))
+      .header-search
+      :global(site-search button[data-open-modal] span),
+    :global(.project-header:not(.home))
+      .header-search
+      :global(site-search button[data-open-modal] kbd) {
+      display: none;
+    }
   }
   @media (width < 640px) {
-    .header-search :global(site-search button[data-open-modal]) { width: 44px; min-width: 44px; padding: 0; justify-content: center; }
-    .header-search :global(site-search button[data-open-modal] span), .header-search :global(site-search button[data-open-modal] kbd) { display: none; }
+    .header-search :global(site-search button[data-open-modal]) {
+      width: 44px;
+      min-width: 44px;
+      padding: 0;
+      justify-content: center;
+    }
+    .header-search :global(site-search button[data-open-modal] span),
+    .header-search :global(site-search button[data-open-modal] kbd) {
+      display: none;
+    }
   }
 </style>

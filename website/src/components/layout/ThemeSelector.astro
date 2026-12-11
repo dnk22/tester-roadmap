@@ -5,18 +5,38 @@ import Dropdown from "../ui/Dropdown.astro";
 import DropdownItem from "../ui/DropdownItem.astro";
 import UiText from "../ui/UiText.astro";
 ---
+
 <div class="theme-selector" data-theme-control>
-  <div hidden data-native-theme><ThemeSelect /></div>
+  <div hidden data-native-theme>
+    <ThemeSelect />
+  </div>
   <Dropdown id="theme-options" label="Giao diện" class="theme-dropdown">
     <Fragment slot="trigger">
-      <Sun size={18} aria-hidden="true" data-theme-icon="light" />
-      <Moon size={18} aria-hidden="true" data-theme-icon="dark" hidden />
-      <Monitor size={18} aria-hidden="true" data-theme-icon="auto" hidden />
+      <span data-theme-icon="light"><Sun size={18} aria-hidden="true" /></span>
+      <span data-theme-icon="dark" hidden><Moon size={18} aria-hidden="true" /></span>
+      <span data-theme-icon="auto" hidden><Monitor size={18} aria-hidden="true" /></span>
     </Fragment>
-    <div class="tl-dropdown-heading"><UiText k="theme" /></div>
-    <DropdownItem data-select-theme="light"><Sun slot="icon" size={18} aria-hidden="true" /><strong><UiText k="light" /></strong></DropdownItem>
-    <DropdownItem data-select-theme="dark"><Moon slot="icon" size={18} aria-hidden="true" /><strong><UiText k="dark" /></strong></DropdownItem>
-    <DropdownItem data-select-theme="auto"><Monitor slot="icon" size={18} aria-hidden="true" /><strong><UiText k="system" /></strong></DropdownItem>
+    <div class="tl-dropdown-heading">
+      <UiText k="theme" />
+    </div>
+    <DropdownItem data-select-theme="light">
+      <Sun slot="icon" size={18} aria-hidden="true" />
+      <strong>
+        <UiText k="light" />
+      </strong>
+    </DropdownItem>
+    <DropdownItem data-select-theme="dark">
+      <Moon slot="icon" size={18} aria-hidden="true" />
+      <strong>
+        <UiText k="dark" />
+      </strong>
+    </DropdownItem>
+    <DropdownItem data-select-theme="auto">
+      <Monitor slot="icon" size={18} aria-hidden="true" />
+      <strong>
+        <UiText k="system" />
+      </strong>
+    </DropdownItem>
   </Dropdown>
 </div>
 <script>
@@ -27,9 +47,21 @@ import UiText from "../ui/UiText.astro";
   if (root && select) {
     const update = () => {
       const value = select.value;
-      for (const item of root.querySelectorAll<HTMLElement>("[data-select-theme]")) item.setAttribute("aria-pressed", String(item.dataset.selectTheme === value));
-      for (const icon of root.querySelectorAll("[data-theme-icon]")) icon.toggleAttribute("hidden", icon.getAttribute("data-theme-icon") !== value);
-      root.querySelector("[data-dropdown-trigger]")?.setAttribute("aria-label", translate("theme"));
+      for (const item of root.querySelectorAll<HTMLElement>(
+        "[data-select-theme]",
+      ))
+        item.setAttribute(
+          "aria-pressed",
+          String(item.dataset.selectTheme === value),
+        );
+      for (const icon of root.querySelectorAll("[data-theme-icon]"))
+        icon.toggleAttribute(
+          "hidden",
+          icon.getAttribute("data-theme-icon") !== value,
+        );
+      root
+        .querySelector("[data-dropdown-trigger]")
+        ?.setAttribute("aria-label", translate("theme"));
     };
     root.addEventListener("click", (event) => {
       if (!(event.target instanceof Element)) return;
@@ -48,6 +80,12 @@ import UiText from "../ui/UiText.astro";
   }
 </script>
 <style>
-  :global(.theme-dropdown .tl-dropdown-trigger) { width: 44px; padding: 0; justify-content: center; }
-  [data-theme-icon][hidden] { display: none; }
+  :global(.theme-dropdown .tl-dropdown-trigger) {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  [data-theme-icon][hidden] {
+    display: none;
+  }
 </style>

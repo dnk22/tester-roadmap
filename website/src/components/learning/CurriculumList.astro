@@ -14,7 +14,9 @@ const demos = learn.filter(({ data }) => data.status === "demo");
 
 {showDemos && demos.length > 0 && (
   <section aria-labelledby="learn-demos">
-    <h2 id="learn-demos"><UiText k="demoGroup" /></h2>
+    <h2 id="learn-demos">
+      <UiText k="demoGroup" />
+    </h2>
     <ContentList items={demos.map(({ data, href }) => ({ ...data, href }))} />
   </section>
 )}
@@ -57,7 +59,9 @@ const demos = learn.filter(({ data }) => data.status === "demo");
                     />
                   </>
                 ) : (
-                  <small><UiText k="planned" /></small>
+                  <small>
+                    <UiText k="planned" />
+                  </small>
                 )}
               </li>
             );
