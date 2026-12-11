@@ -103,8 +103,8 @@ export function createAuthController(
   return {
     store,
     initialize,
-    register: (fields: Registration) =>
-      act((service) => service.register(fields)),
+    register: (fields: Registration, registrationProofHash?: string) =>
+      act((service) => service.register(fields, registrationProofHash)),
     signIn: (fields: LoginCredentials) =>
       act((service) => service.signIn(fields)),
     signOut: () => act((service) => service.signOut()),

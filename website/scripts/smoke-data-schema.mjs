@@ -7,6 +7,7 @@ import ts from "typescript";
 import { smokeLearningStorage } from "./smoke-learning-storage.mjs";
 import { smokeReviewStorage } from "./smoke-review-storage.mjs";
 import { smokePracticeStorage } from "./smoke-practice-storage.mjs";
+import { smokeIdentityTransition } from "./smoke-identity-transition.mjs";
 
 const databasePath = "src/features/data-core/local/dataDatabase.ts";
 const modules = await Promise.all(
@@ -26,6 +27,11 @@ const modules = await Promise.all(
     "src/features/data-core/practice/localMutation.ts",
     "src/features/data-core/practice/localPractice.ts",
     "src/features/data-core/practice/practiceContract.ts",
+    "src/features/data-core/identity/dataTransitionStorage.ts",
+    "src/features/data-core/identity/browserTransitionHost.ts",
+    "src/features/data-core/identity/registrationProof.ts",
+    "src/features/data-core/identity/remoteGuestImport.ts",
+    "src/features/data-core/identity/transitionActions.ts",
   ].map(async (path) => {
     const source = await readFile(
       new URL("../" + path, import.meta.url),
@@ -214,6 +220,11 @@ try {
     const practice = await browser.newPage();
     await practice.goto(`http://127.0.0.1:${address.port}/`);
     await smokePracticeStorage(practice);
+    await practice.close();
+    const identityContext = await browser.newContext();
+    const identity = await identityContext.newPage();
+    await identity.goto(`http://127.0.0.1:${address.port}/`);
+    await smokeIdentityTransition(identity);
   } finally {
     await browser.close();
   }

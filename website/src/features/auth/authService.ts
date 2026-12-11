@@ -90,18 +90,29 @@ export function createAuthService(
   registrationEnabled: boolean,
 ) {
   return {
-    register({
-      email,
-      password,
-      displayName,
-    }: Registration): Promise<AuthResult<AuthUser>> {
+    register(
+      { email, password, displayName }: Registration,
+      registrationProofHash?: string,
+    ): Promise<AuthResult<AuthUser>> {
       if (!registrationEnabled)
         return Promise.resolve({ ok: false, reason: "authUnavailable" });
+      if (
+        registrationProofHash !== undefined &&
+        !/^[0-9a-f]{64}$/.test(registrationProofHash)
+      )
+        return Promise.resolve({ ok: false, reason: "authInvalidInput" });
       return attempt("register", async () => {
         const { data, error } = await provider.signUp({
           email,
           password,
-          options: { data: { display_name: displayName } },
+          options: {
+            data: {
+              display_name: displayName,
+              ...(registrationProofHash === undefined
+                ? {}
+                : { testerlab_registration_proof_hash: registrationProofHash }),
+            },
+          },
         });
         if (error)
           return { ok: false, reason: mapAuthError(error, "register") };
