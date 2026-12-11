@@ -1,11 +1,11 @@
 import { useLocale } from "../i18n/useLocale.ts";
 import { t } from "../i18n/messages.ts";
 import { useId, useState, type SubmitEvent } from "react";
+import { readGuest, summarizeGuest } from "../utils/guestProgress.ts";
 import {
-  readGuest,
-  recordGuest,
-  summarizeGuest,
-} from "../utils/guestProgress.ts";
+  useProgressMode,
+  recordLearningActivity,
+} from "../features/auth/authProgress.ts";
 import { checkQuantity } from "./checkQuantity.ts";
 
 const MESSAGES = {
@@ -22,6 +22,7 @@ const FEEDBACK = {
 
 export default function RangeCheck({ practiceId }: { practiceId: string }) {
   const locale = useLocale();
+  const progressMode = useProgressMode();
   const inputId = useId();
   const [value, setValue] = useState("");
   const [result, setResult] = useState<keyof typeof MESSAGES>();
@@ -32,7 +33,11 @@ export default function RangeCheck({ practiceId }: { practiceId: string }) {
     const outcome = checkQuantity(value);
     setResult(outcome);
     setStorageError(
-      !recordGuest({ kind: "practice-executed", id: practiceId, outcome }),
+      recordLearningActivity({
+        kind: "practice-executed",
+        id: practiceId,
+        outcome,
+      }) === "storage-error",
     );
   }
   function reset() {
@@ -41,12 +46,14 @@ export default function RangeCheck({ practiceId }: { practiceId: string }) {
     setStorageError(false);
   }
   function complete() {
+    if (progressMode !== "guest") return;
     const alreadyCompleted = summarizeGuest(
       readGuest().data?.events ?? [],
     ).practices.has(practiceId);
     const saved =
       alreadyCompleted ||
-      recordGuest({ kind: "practice-completed", id: practiceId });
+      recordLearningActivity({ kind: "practice-completed", id: practiceId }) ===
+        "saved";
     setCompleted(saved);
     setStorageError(!saved);
   }
@@ -80,12 +87,30 @@ export default function RangeCheck({ practiceId }: { practiceId: string }) {
       <button
         type="button"
         className="secondary"
-        disabled={!result || result === "invalid" || completed}
+        disabled={
+          progressMode !== "guest" ||
+          !result ||
+          result === "invalid" ||
+          completed
+        }
         onClick={complete}
       >
-        {completed ? t("savedDemo", locale) : t("completeDemo", locale)}
+        {progressMode === "guest" && completed
+          ? t("savedDemo", locale)
+          : t("completeDemo", locale)}
       </button>
-      {storageError && <p role="status">{t("historyFail", locale)}</p>}
+      {progressMode !== "guest" ? (
+        <p role="status">
+          {t(
+            progressMode === "account"
+              ? "accountProgressUnavailable"
+              : "progressSessionUnknown",
+            locale,
+          )}
+        </p>
+      ) : (
+        storageError && <p role="status">{t("historyFail", locale)}</p>
+      )}
     </form>
   );
 }

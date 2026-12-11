@@ -1,9 +1,37 @@
 import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
+import { existsSync, readFileSync } from "node:fs";
+import { parseEnv } from "node:util";
+import { parseAuthConfig } from "./src/features/auth/authConfig.ts";
 import { staticOutputValidation } from "./scripts/validate-output.mjs";
 
+// Validate before bundling so even a misconfigured secret never reaches JS output.
+const localEnv = Object.assign(
+  {},
+  ...[".env", ".env.local"].map((file) => {
+    const path = new URL(file, import.meta.url);
+    return existsSync(path) ? parseEnv(readFileSync(path, "utf8")) : {};
+  }),
+);
+const authConfig = parseAuthConfig(
+  process.env.PUBLIC_SUPABASE_URL ?? localEnv.PUBLIC_SUPABASE_URL,
+  process.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+    localEnv.PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+);
+const isProductionDeployment =
+  process.env.VERCEL_ENV === "production" ||
+  (process.env.VERCEL === "1" && process.env.VERCEL_GIT_COMMIT_REF === "main");
+
 export default defineConfig({
+  vite: {
+    define: {
+      __TESTERLAB_AUTH_CONFIG__: JSON.stringify(authConfig),
+      __TESTERLAB_PRODUCTION_DEPLOYMENT__: JSON.stringify(
+        isProductionDeployment,
+      ),
+    },
+  },
   output: "static",
   trailingSlash: "always",
   integrations: [

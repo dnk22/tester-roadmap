@@ -1,5 +1,5 @@
 ---
-import { CloudUpload } from "@lucide/astro";
+import { Info } from "@lucide/astro";
 import Button from "../ui/Button.astro";
 import Card from "../ui/Card.astro";
 import FormField from "../ui/FormField.astro";
@@ -9,6 +9,10 @@ import UiText from "../ui/UiText.astro";
 import Alert from "../ui/Alert.astro";
 const { mode } = Astro.props as { mode: "login" | "register" };
 const register = mode === "register";
+import {
+  MAX_DISPLAY_NAME_LENGTH,
+  MIN_PASSWORD_LENGTH,
+} from "../../features/auth/authInput.ts";
 ---
 
 <Card class="auth-card" data-auth-card>
@@ -21,7 +25,7 @@ const register = mode === "register";
   </p>
   {register && (
     <Alert class="import-note">
-      <CloudUpload size={20} aria-hidden="true" />
+      <Info size={20} aria-hidden="true" />
       <div>
         <strong>
           <UiText k="keepProgress" />
@@ -32,63 +36,65 @@ const register = mode === "register";
       </div>
     </Alert>
   )}
-  <form data-auth-form method="post" autocomplete="on">
-    {register && (
-      <FormField for="auth-name">
-        <span slot="label">
-          <UiText k="displayName" />
-        </span>
+  <form data-auth-form={mode} method="post" autocomplete="on">
+    <fieldset data-auth-fields disabled>
+      {register && (
+        <FormField for="auth-name">
+          <span slot="label">
+            <UiText k="displayName" />
+          </span>
+          <Input
+            id="auth-name"
+            name="displayName"
+            autocomplete="nickname"
+            required
+            maxlength={MAX_DISPLAY_NAME_LENGTH}
+            placeholder="Tên của bạn"
+            data-ui-placeholder="namePlaceholder"
+          />
+        </FormField>
+      )}
+      <FormField for="auth-email">
+        <span slot="label">Email</span>
         <Input
-          id="auth-name"
-          name="displayName"
-          autocomplete="nickname"
+          id="auth-email"
+          name="email"
+          type="email"
+          autocomplete="email"
           required
-          maxlength="80"
-          placeholder="Tên của bạn"
-          data-ui-placeholder="namePlaceholder"
+          placeholder="you@example.com"
         />
       </FormField>
-    )}
-    <FormField for="auth-email">
-      <span slot="label">Email</span>
-      <Input
-        id="auth-email"
-        name="email"
-        type="email"
-        autocomplete="email"
-        required
-        placeholder="you@example.com"
-      />
-    </FormField>
-    <FormField for="auth-password">
-      <span slot="label">
-        <UiText k="password" />
-      </span>
-      <PasswordInput
-        id="auth-password"
-        name="password"
-        required
-        minlength={register ? 8 : undefined}
-        autocomplete={register ? "new-password" : "current-password"}
-        placeholder="Nhập mật khẩu"
-        data-ui-placeholder="passwordPlaceholder"
-      />
-    </FormField>
-    {register && (
-      <FormField for="auth-confirmation">
+      <FormField for="auth-password">
         <span slot="label">
-          <UiText k="confirmPassword" />
+          <UiText k="password" />
         </span>
         <PasswordInput
-          id="auth-confirmation"
-          name="confirmation"
+          id="auth-password"
+          name="password"
           required
-          autocomplete="new-password"
-          placeholder="Nhập lại mật khẩu"
-          data-ui-placeholder="confirmPlaceholder"
+          minlength={register ? MIN_PASSWORD_LENGTH : undefined}
+          autocomplete={register ? "new-password" : "current-password"}
+          placeholder="Nhập mật khẩu"
+          data-ui-placeholder="passwordPlaceholder"
         />
       </FormField>
-    )}
+      {register && (
+        <FormField for="auth-confirmation">
+          <span slot="label">
+            <UiText k="confirmPassword" />
+          </span>
+          <PasswordInput
+            id="auth-confirmation"
+            name="confirmation"
+            required
+            autocomplete="new-password"
+            placeholder="Nhập lại mật khẩu"
+            data-ui-placeholder="confirmPlaceholder"
+          />
+        </FormField>
+      )}
+    </fieldset>
     <Button type="submit" data-auth-submit disabled fullWidth>
       <UiText k={register ? "createAccount" : "login"} />
     </Button>
@@ -98,7 +104,7 @@ const register = mode === "register";
       data-auth-feedback
       data-ui-text="authUnavailable"
     >
-      Chức năng tài khoản đang được phát triển. Bạn vẫn có thể học bình thường.
+      Đăng nhập chưa khả dụng. Bạn vẫn có thể học không cần tài khoản.
     </p>
   </form>
   <p class="auth-switch">
@@ -113,30 +119,117 @@ const register = mode === "register";
 </Card>
 <script>
   import { translate } from "../../i18n/client.ts";
+  import {
+    auth,
+    authConfig,
+    authRegistrationEnabled,
+  } from "../../features/auth/authRuntime.ts";
+  import {
+    safeReturnPath,
+    validateAuthInput,
+  } from "../../features/auth/authInput.ts";
+  import type { MessageKey } from "../../i18n/messages.ts";
   import { LOCALE_CHANGED } from "../../i18n/locales.ts";
   const form = document.querySelector<HTMLFormElement>("[data-auth-form]");
+  const fields = form?.querySelector<HTMLFieldSetElement>("[data-auth-fields]");
   const password = form?.querySelector<HTMLInputElement>('[name="password"]');
   const confirmation = form?.querySelector<HTMLInputElement>(
     '[name="confirmation"]',
   );
   const submit = form?.querySelector<HTMLButtonElement>("[data-auth-submit]");
   const feedback = form?.querySelector<HTMLElement>("[data-auth-feedback]");
-  if (form && password && submit && feedback) {
-    const validate = () =>
+  const mode = form?.dataset.authForm;
+  if (
+    form &&
+    fields &&
+    password &&
+    submit &&
+    feedback &&
+    (mode === "login" || mode === "register")
+  ) {
+    const registration = mode === "register";
+    const returnPath = safeReturnPath(
+      new URLSearchParams(location.search).get("returnTo"),
+    );
+    const alternate =
+      document.querySelector<HTMLAnchorElement>(".auth-switch a");
+    if (alternate && returnPath !== "/") {
+      const url = new URL(alternate.href);
+      url.searchParams.set("returnTo", returnPath);
+      alternate.href = url.href;
+    }
+    const show = (key: MessageKey | null) => {
+      if (key) feedback.dataset.uiText = key;
+      else delete feedback.dataset.uiText;
+      feedback.textContent = key ? translate(key) : "";
+    };
+    const validateConfirmation = () =>
       confirmation?.setCustomValidity(
         confirmation.value && confirmation.value !== password.value
           ? translate("passwordMismatch")
           : "",
       );
-    form.addEventListener("submit", (event) => {
+    let pending = false;
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      feedback.dataset.uiText = "authNoServer";
-      feedback.textContent = translate("authNoServer");
+      if (pending || fields.disabled || submit.disabled) return;
+      const data = new FormData(form);
+      const input = validateAuthInput(
+        {
+          email: String(data.get("email") ?? ""),
+          password: String(data.get("password") ?? ""),
+          displayName: String(data.get("displayName") ?? ""),
+          confirmation: String(data.get("confirmation") ?? ""),
+        },
+        mode,
+      );
+      if (!input.ok) {
+        show(input.reason);
+        return;
+      }
+      pending = true;
+      submit.disabled = true;
+      fields.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      show("authPending");
+      const result =
+        registration && "displayName" in input.value
+          ? await auth.register(input.value)
+          : await auth.signIn(input.value);
+      if (result.ok && auth.store.getState().user?.id === result.value.id) {
+        form.reset();
+        location.replace(returnPath);
+        return;
+      }
+      pending = false;
+      submit.disabled = false;
+      fields.disabled = false;
+      form.removeAttribute("aria-busy");
+      show(result.ok ? "authFailed" : result.reason);
     });
-    password.addEventListener("input", validate);
-    confirmation?.addEventListener("input", validate);
-    window.addEventListener(LOCALE_CHANGED, validate);
-    submit.disabled = false;
+    password.addEventListener("input", validateConfirmation);
+    confirmation?.addEventListener("input", validateConfirmation);
+    window.addEventListener(LOCALE_CHANGED, validateConfirmation);
+    auth.store.subscribe((state) => {
+      if (state.status === "authenticated" && !pending) location.replace("/");
+    });
+    if (authConfig) {
+      show("authInitializing");
+      void auth.initialize().then(() => {
+        const state = auth.store.getState();
+        if (state.status === "authenticated") {
+          location.replace("/");
+          return;
+        }
+        if (registration && !authRegistrationEnabled) {
+          show("authUnavailable");
+          return;
+        }
+        show(state.status === "error" ? state.reason : null);
+        fields.disabled = false;
+        submit.disabled = false;
+      });
+    }
   }
 </script>
 <style>
@@ -153,9 +246,16 @@ const register = mode === "register";
   p {
     font-size: 13px;
   }
-  form {
+  form,
+  fieldset {
     display: grid;
+    min-width: 0;
     gap: 14px;
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
   }
   .import-note {
     background: var(--tl-accent-surface);

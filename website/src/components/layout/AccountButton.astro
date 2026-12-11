@@ -1,20 +1,191 @@
 ---
-import { UserRound } from "@lucide/astro";
+import { LogOut, UserRound } from "@lucide/astro";
 import Button from "../ui/Button.astro";
+import Dropdown from "../ui/Dropdown.astro";
 import UiText from "../ui/UiText.astro";
 ---
 
-<Button
-  href="/login/"
-  variant="outline"
-  class="account-link"
-  data-ui-aria="login"
-  aria-label="Đăng nhập"
->
-  <UserRound size={18} aria-hidden="true" />
-  <UiText k="login" />
-</Button>
+<div class="account-control" data-account-control>
+  <div data-account-guest>
+    <Button
+      href="/login/"
+      variant="outline"
+      class="account-link"
+      data-ui-aria="login"
+      aria-label="Đăng nhập"
+    >
+      <UserRound size={18} aria-hidden="true" />
+      <UiText k="login" />
+    </Button>
+  </div>
+  <span
+    class="account-placeholder"
+    data-account-pending
+    hidden
+    aria-hidden="true"
+  ></span>
+  <div data-account-session hidden>
+    <Dropdown id="site-account" label="Tài khoản" class="account-dropdown">
+      <UserRound slot="trigger" size={18} aria-hidden="true" />
+      <div class="identity">
+        <strong data-account-name></strong>
+        <span data-account-email></span>
+      </div>
+      <button class="tl-dropdown-item" type="button" data-account-logout>
+        <LogOut size={16} aria-hidden="true" />
+        <UiText k="logout" />
+      </button>
+    </Dropdown>
+  </div>
+  <button
+    type="button"
+    class="tl-button secondary"
+    data-account-retry
+    data-ui-aria="retrySession"
+    aria-label="Kiểm tra lại phiên đăng nhập"
+    hidden
+  >
+    <UserRound size={18} aria-hidden="true" />
+  </button>
+  <p class="account-feedback" role="status" data-account-feedback hidden></p>
+</div>
+
+<script>
+  import { auth } from "../../features/auth/authRuntime.ts";
+  import type { MessageKey } from "../../i18n/messages.ts";
+  import { translate } from "../../i18n/client.ts";
+
+  const root = document.querySelector("[data-account-control]");
+  const guest = root?.querySelector<HTMLElement>("[data-account-guest]");
+  const pending = root?.querySelector<HTMLElement>("[data-account-pending]");
+  const session = root?.querySelector<HTMLElement>("[data-account-session]");
+  const name = root?.querySelector<HTMLElement>("[data-account-name]");
+  const email = root?.querySelector<HTMLElement>("[data-account-email]");
+  const trigger = root?.querySelector<HTMLElement>("[data-dropdown-trigger]");
+  const panel = root?.querySelector<HTMLElement>("[data-dropdown-panel]");
+  const logout = root?.querySelector<HTMLButtonElement>(
+    "[data-account-logout]",
+  );
+  const retry = root?.querySelector<HTMLButtonElement>("[data-account-retry]");
+  const feedback = root?.querySelector<HTMLElement>("[data-account-feedback]");
+  if (
+    guest &&
+    pending &&
+    session &&
+    name &&
+    email &&
+    trigger &&
+    panel &&
+    logout &&
+    retry &&
+    feedback
+  ) {
+    trigger.dataset.uiAria = "accountMenu";
+    trigger.setAttribute("aria-label", translate("accountMenu"));
+    let logoutError: MessageKey | null = null;
+    let busy = false;
+
+    function refocusOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape" && panel?.matches(":popover-open"))
+        trigger?.focus();
+    }
+    panel.addEventListener("keydown", refocusOnEscape);
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown") return;
+      if (!panel.matches(":popover-open")) panel.showPopover();
+      logout.focus();
+    });
+
+    const render = () => {
+      const state = auth.store.getState();
+      guest.hidden = state.status !== "guest";
+      session.hidden = state.user === null;
+      pending.hidden = state.status !== "initializing";
+      retry.hidden = state.status !== "error" || state.user !== null;
+      if (!state.user && panel.matches(":popover-open")) panel.hidePopover();
+      name.textContent = state.user?.displayName ?? "";
+      email.textContent = state.user?.email ?? "";
+      logout.disabled = busy;
+      const message =
+        logoutError ?? (state.status === "error" ? state.reason : null);
+      feedback.hidden = message === null;
+      if (message) feedback.dataset.uiText = message;
+      else delete feedback.dataset.uiText;
+      feedback.textContent = message ? translate(message) : "";
+    };
+
+    logout.addEventListener("click", async () => {
+      if (busy) return;
+      busy = true;
+      logoutError = null;
+      render();
+      const result = await auth.signOut();
+      const localSessionEnded = auth.store.getState().status === "guest";
+      if (result.ok && localSessionEnded) {
+        location.assign("/");
+        return;
+      }
+      busy = false;
+      // The SDK can confirm local logout before its server revocation request fails.
+      logoutError = localSessionEnded
+        ? "authLocalLogoutUnconfirmed"
+        : result.ok
+          ? "authFailed"
+          : result.reason;
+      if (panel.matches(":popover-open")) panel.hidePopover();
+      render();
+      if (localSessionEnded) guest.querySelector("a")?.focus();
+      else trigger.focus();
+    });
+    retry.addEventListener("click", async () => {
+      retry.disabled = true;
+      await auth.initialize(true);
+      retry.disabled = false;
+      if (auth.store.getState().status === "guest")
+        guest.querySelector("a")?.focus();
+    });
+    auth.store.subscribe(render);
+    render();
+    void auth.initialize();
+  }
+</script>
+
 <style>
+  .account-control [hidden] {
+    display: none;
+  }
+  .account-control {
+    position: relative;
+  }
+  .account-placeholder {
+    display: block;
+    width: 44px;
+    height: 36px;
+  }
+  .identity {
+    display: grid;
+    gap: 3px;
+    color: var(--tl-text);
+    padding: 6px 8px 12px;
+    overflow-wrap: anywhere;
+  }
+  .identity span {
+    color: var(--tl-muted);
+    font-size: 13px;
+  }
+  .account-feedback {
+    position: absolute;
+    z-index: 2;
+    inset-inline-end: 0;
+    top: calc(100% + 8px);
+    width: min(240px, 85vw);
+    padding: 8px 12px;
+    border: 1px solid var(--tl-border);
+    border-radius: 8px;
+    background: var(--tl-bg);
+    color: var(--tl-text);
+    font-size: 13px;
+  }
   @media (width < 1024px) {
     :global(.account-link) {
       width: 44px;

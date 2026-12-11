@@ -160,6 +160,8 @@ try {
     await page
       .getByRole("heading", { name: "Đăng nhập để tiếp tục học" })
       .waitFor();
+    assert.ok(await page.locator("[data-auth-submit]").isDisabled());
+    assert.ok(await page.locator("#auth-password").isDisabled());
     await page.getByRole("link", { name: "Đăng ký", exact: true }).click();
     assert.equal(new URL(page.url()).pathname, "/register/");
     await page
@@ -349,7 +351,14 @@ try {
     .getByRole("heading", { name: "Tình huống minh họa" })
     .waitFor();
   await noJsPage.getByRole("link", { name: "Overview of HTTP" }).waitFor();
-  console.log("No-JavaScript Learn reading and reference: pass.");
+  await noJsPage.goto(new URL("/login/", origin).href);
+  assert.ok(await noJsPage.locator("[data-auth-submit]").isDisabled());
+  assert.ok(await noJsPage.locator("#auth-password").isDisabled());
+  await noJsPage.locator("#auth-email").press("Enter");
+  assert.equal(new URL(noJsPage.url()).pathname, "/login/");
+  console.log(
+    "No-JavaScript Learn reading, reference and disabled auth form: pass.",
+  );
   await noJs.close();
 } finally {
   await browser.close();
