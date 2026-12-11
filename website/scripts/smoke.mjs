@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { smokeInitialPanels } from "./smoke-panel.mjs";
 
 const origin = process.env.SMOKE_URL || "http://127.0.0.1:4321";
 const paths = [
@@ -27,6 +28,7 @@ const browser = await chromium.launch({
 });
 
 try {
+  await smokeInitialPanels(browser, origin);
   for (const device of [
     {
       name: "desktop",

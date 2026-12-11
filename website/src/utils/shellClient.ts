@@ -19,24 +19,18 @@ export function initializeShell() {
   if (!shell) return;
 
   const desktop = matchMedia("(min-width: 1024px)");
-  const wide = matchMedia("(min-width: 1280px)");
   const dialog = shell.querySelector<HTMLDialogElement>("#site-menu");
   const opener = shell.querySelector<HTMLButtonElement>("[data-open-menu]");
   const sidebar = shell.querySelector<HTMLElement>("#starlight__sidebar");
   const desktopDock = shell.querySelector("[data-sidebar-dock]");
   const mobileDock = shell.querySelector("[data-drawer-tree]");
   const left = shell.querySelector<HTMLButtonElement>("[data-toggle-left]");
-  const right = shell.querySelector<HTMLButtonElement>("[data-toggle-right]");
-  const panel = shell.querySelector<HTMLDetailsElement>("#content-panel");
   const section = shell.dataset.section;
   const key = `testerlab.panels.${section}`;
 
   const syncLeft = (open: boolean) => {
     shell.dataset.left = open ? "open" : "closed";
     left?.setAttribute("aria-expanded", String(open));
-  };
-  const syncRight = () => {
-    if (right && panel) right.setAttribute("aria-expanded", String(panel.open));
   };
   syncLeft(readPreference(`${key}.left`) !== "closed");
   left?.addEventListener("click", () => {
@@ -48,26 +42,9 @@ export function initializeShell() {
   function resize() {
     if (desktop.matches && dialog?.open) dialog.close();
     if (sidebar) (desktop.matches ? desktopDock : mobileDock)?.append(sidebar);
-    if (panel) {
-      panel.open = desktop.matches
-        ? (readPreference(`${key}.right`) ??
-            (wide.matches ? "open" : "closed")) === "open"
-        : section === "practice";
-      syncRight();
-    }
   }
   resize();
   desktop.addEventListener("change", resize);
-  wide.addEventListener("change", resize);
-
-  if (right && panel) {
-    right.hidden = false;
-    right.addEventListener("click", () => {
-      panel.open = !panel.open;
-      remember(`${key}.right`, panel.open ? "open" : "closed");
-      syncRight();
-    });
-  }
 
   opener?.addEventListener("click", () => dialog?.showModal());
   dialog?.addEventListener("click", (event) => {

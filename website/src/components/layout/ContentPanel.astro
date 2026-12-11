@@ -26,6 +26,56 @@ const title = practice
       <summary>
         <UiText k={titleKey} />
       </summary>
+      <script is:inline>
+        // Run while parsing, before the article is rendered. The static open
+        // panel remains available when scripts are disabled.
+        (() => {
+          const panel = document.currentScript?.closest("details");
+          const shell = panel?.closest("[data-shell]");
+          const button = shell?.querySelector("[data-toggle-right]");
+          if (!panel || !shell || !button) return;
+
+          const section = shell.dataset.section;
+          const key = `testerlab.panels.${section}.right`;
+          const desktop = matchMedia("(min-width: 1024px)");
+          const wide = matchMedia("(min-width: 1280px)");
+          const syncButton = () => {
+            button.setAttribute("aria-expanded", String(panel.open));
+          };
+          const setOpen = (open) => {
+            panel.open = open;
+            syncButton();
+          };
+          function syncViewport() {
+            if (!desktop.matches) {
+              setOpen(section === "practice");
+              return;
+            }
+            let saved = null;
+            try {
+              saved = localStorage.getItem(key);
+            } catch {
+              // Use the viewport default when storage is unavailable.
+            }
+            setOpen(saved === null ? wide.matches : saved === "open");
+          }
+
+          syncViewport();
+          button.hidden = false;
+          desktop.addEventListener("change", syncViewport);
+          wide.addEventListener("change", syncViewport);
+          // Native summary toggles on mobile also update the button state.
+          panel.addEventListener("toggle", syncButton);
+          button.addEventListener("click", () => {
+            setOpen(!panel.open);
+            try {
+              localStorage.setItem(key, panel.open ? "open" : "closed");
+            } catch {
+              // The panel still works without persistence.
+            }
+          });
+        })();
+      </script>
       <div class="context-body">
         {practice && content ? (
           <>
