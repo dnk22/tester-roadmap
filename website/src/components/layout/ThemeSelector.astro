@@ -12,9 +12,15 @@ import UiText from "../ui/UiText.astro";
   </div>
   <Dropdown id="theme-options" label="Giao diện" class="theme-dropdown">
     <Fragment slot="trigger">
-      <span data-theme-icon="light"><Sun size={18} aria-hidden="true" /></span>
-      <span data-theme-icon="dark" hidden><Moon size={18} aria-hidden="true" /></span>
-      <span data-theme-icon="auto" hidden><Monitor size={18} aria-hidden="true" /></span>
+      <span data-theme-icon="light">
+        <Sun size={18} aria-hidden="true" />
+      </span>
+      <span data-theme-icon="dark" hidden>
+        <Moon size={18} aria-hidden="true" />
+      </span>
+      <span data-theme-icon="auto" hidden>
+        <Monitor size={18} aria-hidden="true" />
+      </span>
     </Fragment>
     <div class="tl-dropdown-heading">
       <UiText k="theme" />
