@@ -73,7 +73,7 @@ const metrics = [
         }
       }
       for (const level of catalog.levels) {
-        const phases = new Set(catalog.phases.filter((phase) => phase.levelId === level.id).map((phase) => phase.id));
+        const phases = new Set<string>(catalog.phases.filter((phase) => phase.levelId === level.id).map((phase) => phase.id));
         const items = catalog.lessons.filter((item) => !item.demo && phases.has(item.phaseId));
         const completed = items.filter((item) => summary.lessons.has(item.id)).length;
         const label = root.querySelector(`[data-level-count="${level.id}"]`);
@@ -135,7 +135,7 @@ const metrics = [
   }
   h2 svg { color: var(--tl-accent); }
   h3 { font-size: 15px; }
-  p, .metric-label, .history small { font-size: 13px; color: var(--tl-muted); }
+  p, .metric-label, .history :global(small) { font-size: 13px; color: var(--tl-muted); }
   .metric { display: grid; gap: 6px; }
   .metric-label { display: flex; justify-content: space-between; gap: 8px; }
   .metric-label strong { font-variant-numeric: tabular-nums; color: var(--tl-text); }
@@ -145,6 +145,6 @@ const metrics = [
   progress::-moz-progress-bar { background: var(--tl-accent); border-radius: 6px; }
   .sync-note { border-top: 1px solid var(--tl-border); padding-top: 12px; font-size: 13px; }
   .history { padding: 0; list-style: none; }
-  .history li { display: grid; padding-block: 10px; border-bottom: 1px solid var(--tl-border); }
-  .history li a { font-weight: 500; }
+  .history :global(li) { display: grid; padding-block: 10px; border-bottom: 1px solid var(--tl-border); }
+  .history :global(li a) { font-weight: 500; }
 </style>

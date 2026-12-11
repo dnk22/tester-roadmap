@@ -21,12 +21,11 @@ const questionPhases = content.phases.map((phase) => ({
 
 <StarlightPage frontmatter={{ title: "Tự học Manual Testing", description: "Học kiểm thử phần mềm bằng thực hành. Lộ trình từ Newbie đến Middle.", template: "splash", tableOfContents: false }}>
   <div class="learning-dashboard" data-dashboard data-catalog={JSON.stringify(catalog)}>
-    <div class="dashboard-main">
-      <section class="tl-card hero">
+    <section class="tl-card hero">
         <div class="hero-intro">
           <div>
             <span class="tl-eyebrow">Hands-on Manual Testing</span>
-            <h1>Học kiểm thử phần mềm<br /> bằng thực hành.</h1>
+            <h1 id="_top">Học kiểm thử phần mềm<br /> bằng thực hành.</h1>
             <p class="tl-muted">{content.levels.length} cấp độ · {content.phases.length} phase. Tự học kiến thức, ôn tập và thử nghiệm trong môi trường kiểm thử tương tác.</p>
             <div class="tl-actions">
               <a class="tl-button" href="/getting-started/">Bắt đầu học <ArrowRight size={16} aria-hidden="true" /></a>
@@ -53,17 +52,7 @@ const questionPhases = content.phases.map((phase) => ({
           <TechnicalIllustration variant="test" />
         </div>
       </section>
-      <div class="phase-region"><PhaseCard content={content} /></div>
-      <section class="tl-card roadmap-card">
-        <div class="roadmap-heading"><h2><Map size={18} aria-hidden="true" /> Learning Roadmap</h2><a href="/roadmap/">Xem đầy đủ →</a></div>
-        <div class="roadmap-levels">
-          {content.levels.map((level) => (
-            <a href={`/roadmap/#${level.id}`}><span>Level {level.order}</span><strong>{level.title}</strong></a>
-          ))}
-        </div>
-      </section>
-    </div>
-    <aside class="dashboard-aside" aria-label="Tiến độ và thực hành">
+      <aside class="dashboard-aside" aria-label="Tiến độ và thực hành">
       <GuestSummary catalog={catalog} />
       <section class="tl-card playground-card">
         <div class="playground-intro">
@@ -85,6 +74,15 @@ const questionPhases = content.phases.map((phase) => ({
         <a class="tl-button secondary" href="/review/">Khám phá câu hỏi</a>
       </section>
     </aside>
+      <div class="phase-region"><PhaseCard content={content} /></div>
+      <section class="tl-card roadmap-card">
+        <div class="roadmap-heading"><h2><Map size={18} aria-hidden="true" /> Learning Roadmap</h2><a href="/roadmap/">Xem đầy đủ →</a></div>
+        <div class="roadmap-levels">
+          {content.levels.map((level) => (
+            <a href={`/roadmap/#${level.id}`}><span>Level {level.order}</span><strong>{level.title}</strong></a>
+          ))}
+        </div>
+      </section>
   </div>
 </StarlightPage>
 
@@ -134,8 +132,12 @@ const questionPhases = content.phases.map((phase) => ({
 </script>
 
 <style>
-  .learning-dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(256px, 0.31fr); gap: 20px; align-items: start; }
-  .dashboard-main, .dashboard-aside { display: grid; gap: 20px; min-width: 0; }
+  .learning-dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(256px, 0.31fr); gap: 20px; align-items: start; grid-template-rows: auto auto 1fr; }
+  .dashboard-aside { display: grid; gap: 20px; min-width: 0; grid-column: 2; grid-row: 1 / span 3; }
+  .hero, .phase-region, .roadmap-card { grid-column: 1; min-width: 0; }
+  .hero { grid-row: 1; }
+  .phase-region { grid-row: 2; }
+  .roadmap-card { grid-row: 3; }
   .hero { display: grid; gap: 20px; }
   .hero-intro, .resume-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 20px; }
   .hero h1 { font-size: clamp(26px, 3vw, 43px); line-height: 1.25; letter-spacing: -.045em; margin-block: 8px 12px; }
@@ -162,12 +164,8 @@ const questionPhases = content.phases.map((phase) => ({
   .questions-card li { display: flex; justify-content: space-between; gap: 8px; padding-block: 10px; border-bottom: 1px solid var(--tl-border); font-size: 13px; }
   @media (width < 1024px) {
     .learning-dashboard { display: flex; flex-direction: column; }
-    .dashboard-main, .dashboard-aside { display: contents; }
-    .hero { order: 0; width: 100%; }
-    .dashboard-aside > :global(.guest-summary) { order: 1; width: 100%; }
-    .phase-region { order: 2; width: 100%; }
-    .playground-card, .questions-card { order: 3; width: 100%; }
-    .roadmap-card { order: 4; width: 100%; }
+    .hero, .dashboard-aside, .phase-region, .roadmap-card { width: 100%; }
+    .dashboard-aside { gap: 12px; }
   }
   @media (width < 640px) {
     .hero-intro, .resume-card { grid-template-columns: minmax(0, 1fr); }

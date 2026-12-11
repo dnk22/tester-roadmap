@@ -28,7 +28,7 @@ const bare = ["/login/", "/register/"].includes(Astro.url.pathname);
   </div>
   {!bare && <div class="desktop-nav"><SectionLinks /></div>}
   <div class="tools">
-    {bare ? <a class="back-home" href="/"><ArrowLeft size={16} aria-hidden="true" /><span>Trang chủ</span></a> : <Search />}
+    {bare ? <a class="back-home" href="/" aria-label="Về trang chủ"><ArrowLeft size={16} aria-hidden="true" /><span>Trang chủ</span></a> : <Search />}
     <ThemeSelect />
     {!bare && (
       <a class="account-link" href="/login/" aria-label="Đăng nhập">
