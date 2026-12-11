@@ -21,6 +21,7 @@ const { id, label, align = "end", class: className } = Astro.props;
       panel.style.top = `${rect.bottom + 8}px`;
       panel.style.maxHeight = `${Math.max(80, innerHeight - rect.bottom - 20)}px`;
     };
+    panel.addEventListener("beforetoggle", () => position());
     panel.addEventListener("toggle", () => {
       const open = panel.matches(":popover-open");
       trigger.setAttribute("aria-expanded", String(open));

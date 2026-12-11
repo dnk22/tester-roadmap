@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger";
-type Props = (HTMLAttributes<"button"> | HTMLAttributes<"a">) & { href?: string; variant?: Variant; size?: "sm" | "md" | "lg"; fullWidth?: boolean; loading?: boolean; class?: string; disabled?: boolean; type?: "button" | "submit" | "reset" };
+type Props = HTMLAttributes<"button"> & { href?: string; variant?: Variant; size?: "sm" | "md" | "lg"; fullWidth?: boolean; loading?: boolean; class?: string; disabled?: boolean; type?: "button" | "submit" | "reset" };
 const { href, variant = "primary", size = "md", fullWidth = false, loading = false, class: className, disabled, type = "button", ...attrs } = Astro.props;
 const classes = ["tl-button", variant, `tl-size-${size}`, { "tl-full": fullWidth }, className];
 ---

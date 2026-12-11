@@ -1,4 +1,5 @@
 ---
+import Card from "../components/ui/Card.astro";
 import Button from "../components/ui/Button.astro";
 import UiText from "../components/ui/UiText.astro";
 import ProgressBar from "../components/ui/ProgressBar.astro";
@@ -40,7 +41,7 @@ const questionPhases = content.phases
     data-dashboard
     data-catalog={JSON.stringify(catalog)}
   >
-    <section class="tl-card hero">
+    <Card class="hero">
       <div class="hero-intro">
         <div>
           <span class="tl-eyebrow">Hands-on Manual Testing</span>
@@ -89,10 +90,10 @@ const questionPhases = content.phases
         </div>
         <TechnicalIllustration variant="test" />
       </div>
-    </section>
+    </Card>
     <aside class="dashboard-aside" aria-label="Tiến độ và thực hành">
       <GuestSummary catalog={catalog} />
-      <section class="tl-card playground-card">
+      <Card class="playground-card">
         <div class="playground-intro">
           <span class="playground-icon">
             <FlaskConical size={25} aria-hidden="true" />
@@ -103,8 +104,8 @@ const questionPhases = content.phases
           </div>
         </div>
         <Button variant="secondary" href="/practice/"><UiText k="openPractice" /></Button>
-      </section>
-      <section class="tl-card questions-card">
+      </Card>
+      <Card class="questions-card">
         <h2>
           <ClipboardList size={18} aria-hidden="true" /> <UiText k="reviewTitle" />
         </h2>
@@ -124,12 +125,12 @@ const questionPhases = content.phases
           <p class="tl-muted"><UiText k="bankEmpty" /></p>
         )}
         <Button variant="secondary" href="/review/"><UiText k="exploreQuestions" /></Button>
-      </section>
+      </Card>
     </aside>
     <div class="phase-region">
       <PhaseCard content={content} />
     </div>
-    <section class="tl-card roadmap-card">
+    <Card class="roadmap-card">
       <div class="roadmap-heading">
         <h2>
           <Map size={18} aria-hidden="true" /> Learning Roadmap
@@ -144,7 +145,7 @@ const questionPhases = content.phases
           </a>
         ))}
       </div>
-    </section>
+    </Card>
   </div>
 </StarlightPage>
 
@@ -184,9 +185,12 @@ const questionPhases = content.phases
               ?.title ?? "");
       if (link) {
         link.href = lesson.href;
-        link.textContent = summary.lastLesson
-          ? translate("continueLearn") + " →"
-          : translate("openLesson") + " →";
+        const label = link.querySelector<HTMLElement>("[data-ui-text]");
+        if (label) {
+          const key = summary.lastLesson ? "continueLearn" : "openLesson";
+          label.dataset.uiText = key;
+          label.textContent = translate(key);
+        }
       }
       const cards = [
         ...dashboard.querySelectorAll<HTMLElement>("[data-current-phase]"),

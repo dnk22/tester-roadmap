@@ -1,4 +1,4 @@
-import { getLocale, LOCALE_CHANGED, normalizeLocale, type Locale } from "./locales.ts";
+import { getLocale, LOCALE_CHANGED, LOCALE_KEY, normalizeLocale, type Locale } from "./locales.ts";
 import { messages, t, type MessageKey } from "./messages.ts";
 
 export function currentLocale(): Locale {
@@ -60,6 +60,10 @@ export function initializeLocale() {
     applyLocale(normalizeLocale((event as CustomEvent<Locale>).detail));
   });
   window.addEventListener("storage", (event) => {
-    if (event.key === "testerlab.locale") applyLocale(getLocale());
+    if (event.key === LOCALE_KEY || event.key === null) {
+      const locale = getLocale();
+      document.documentElement.dataset.uiLocale = locale;
+      window.dispatchEvent(new CustomEvent(LOCALE_CHANGED, { detail: locale }));
+    }
   });
 }

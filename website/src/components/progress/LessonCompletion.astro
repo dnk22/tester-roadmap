@@ -12,6 +12,7 @@ const { lessonId, demo } = Astro.props as { lessonId: string; demo: boolean };
 </div>
 
 <script>
+  import { LOCALE_CHANGED } from "../../i18n/locales.ts";
   import { translate } from "../../i18n/client.ts";
   import {
     readGuest,
@@ -35,6 +36,7 @@ const { lessonId, demo } = Astro.props as { lessonId: string; demo: boolean };
       status.textContent = completed ? translate("saved") : "";
     };
     update();
+    window.addEventListener(LOCALE_CHANGED, update);
     if (!opened) status.textContent = translate("storageFail");
     button.addEventListener("click", () => {
       if (recordGuest({ kind: "lesson-completed", id })) update();

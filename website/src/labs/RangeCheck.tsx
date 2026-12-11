@@ -63,9 +63,9 @@ export default function RangeCheck({ practiceId }: { practiceId: string }) {
         }}
       />
       <div className="demo-actions">
-        <button type="submit">{t("check", locale)}</button>
-        <button type="button" className="secondary" onClick={reset}>
-          Đặt lại
+        <button className="tl-button" type="submit">{t("check", locale)}</button>
+        <button type="button" className="tl-button secondary" onClick={reset}>
+          {t("reset", locale)}
         </button>
       </div>
       <p role="status" data-feedback={result && FEEDBACK[result]}>

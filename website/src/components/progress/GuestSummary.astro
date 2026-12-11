@@ -1,4 +1,5 @@
 ---
+import Card from "../ui/Card.astro";
 import ProgressBar from "../ui/ProgressBar.astro";
 import Button from "../ui/Button.astro";
 import UiText from "../ui/UiText.astro";
@@ -16,8 +17,8 @@ const metrics = [
 ] as const;
 ---
 
-<section
-  class="tl-card guest-summary"
+<Card
+  class="guest-summary"
   data-guest-summary
   data-catalog={JSON.stringify(catalog)}
 >
@@ -72,10 +73,10 @@ const metrics = [
     <p><UiText k="syncNote" /></p>
     <a href="/register/"><UiText k="createAccount" /></a>
   </div>
-</section>
+</Card>
 
 <script>
-  import { translate } from "../../i18n/client.ts";
+  import { currentLocale, translate } from "../../i18n/client.ts";
   import { LOCALE_CHANGED } from "../../i18n/locales.ts";
   import {
     GUEST_CHANGED,
@@ -161,7 +162,7 @@ const metrics = [
           link.href = item.href;
           link.textContent = item.title;
           const detail = document.createElement("small");
-          detail.textContent = `${labels[event.kind]} · ${new Date(event.at).toLocaleString("vi-VN")}`;
+          detail.textContent = `${labels[event.kind]} · ${new Date(event.at).toLocaleString(currentLocale() === "en" ? "en-US" : "vi-VN")}`;
           li.append(link, detail);
           history.append(li);
           if (history.children.length >= 8) break;
@@ -170,7 +171,7 @@ const metrics = [
       }
       const demo = root.querySelector("[data-demo-count]");
       if (demo)
-        demo.textContent = `Hoạt động Demo: ${events.filter((event) => [...catalog.lessons, ...catalog.questions, ...catalog.practices].some((item) => item.demo && item.id === event.id)).length}. Không tính vào tiến độ chính thức.`;
+        demo.textContent = `${translate("demoActivity")} ${events.filter((event) => [...catalog.lessons, ...catalog.questions, ...catalog.practices].some((item) => item.demo && item.id === event.id)).length}. ${translate("demoCountNote")}`;
     }
     render();
     window.addEventListener(GUEST_CHANGED, render);

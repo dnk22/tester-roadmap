@@ -11,7 +11,7 @@ import UiText from "../ui/UiText.astro";
   <DropdownItem data-select-locale="en"><span slot="icon">EN</span><strong>English</strong><small>Tiếng Anh</small></DropdownItem>
 </Dropdown>
 <script>
-  import { getLocale, LOCALE_CHANGED, normalizeLocale, setLocale } from "../../i18n/locales.ts";
+  import { LOCALE_CHANGED, normalizeLocale, setLocale } from "../../i18n/locales.ts";
   import { currentLocale } from "../../i18n/client.ts";
   import { t } from "../../i18n/messages.ts";
   const root = document.querySelector<HTMLElement>(".language-selector");
@@ -24,7 +24,6 @@ import UiText from "../ui/UiText.astro";
       trigger?.setAttribute("aria-label", t("language", locale));
       for (const item of root.querySelectorAll<HTMLButtonElement>("[data-select-locale]")) item.setAttribute("aria-pressed", String(item.dataset.selectLocale === locale));
     };
-    document.documentElement.dataset.uiLocale = getLocale();
     update();
     root.addEventListener("click", (event) => {
       if (!(event.target instanceof Element)) return;

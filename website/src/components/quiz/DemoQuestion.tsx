@@ -51,12 +51,12 @@ export default function DemoQuestion({ question }: { question: Question }) {
         ))}
       </fieldset>
       {submitted ? (
-        <button type="button" onClick={reset}>
-          Làm lại câu hỏi
+        <button className="tl-button" type="button" onClick={reset}>
+          {t("retryQuestion", locale)}
         </button>
       ) : (
-        <button type="submit" disabled={!selected}>
-          Kiểm tra đáp án
+        <button className="tl-button" type="submit" disabled={!selected}>
+          {t("checkAnswer", locale)}
         </button>
       )}
       <p
