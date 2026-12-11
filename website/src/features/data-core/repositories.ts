@@ -9,6 +9,8 @@ import type {
   PracticeProgress,
   ProgressSummary,
   QuestionProgress,
+  QuizSubmissionResult,
+  SubmitQuizRequest,
   Scope,
   TargetType,
 } from "./dataContracts.ts";
@@ -43,6 +45,9 @@ export interface ReviewRepository {
     questionIds: readonly string[],
     options?: ReadOptions,
   ): Promise<DataResult<QuestionProgress[]>>;
+  submitQuiz(
+    request: SubmitQuizRequest,
+  ): Promise<DataResult<MutationResult<QuizSubmissionResult>>>;
 }
 
 export interface PracticeRepository {

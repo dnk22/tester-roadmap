@@ -131,3 +131,21 @@ export type ProgressSummary = BootstrapSummary & {
   currentAccuracyPercentage: number | null;
   attemptAccuracyPercentage: number | null;
 };
+export type SubmitQuizRequest = Scope & {
+  attemptId: string;
+  quizMode: QuizMode;
+  assessmentVersion: string;
+  startedAt: ISODateTime;
+  answers: { questionId: string; selectedAnswerIds: string[] }[];
+};
+export type QuizSubmissionResult = {
+  attemptId: string;
+  totalQuestions: number;
+  correctAnswers: number;
+  incorrectAnswers: number;
+  score: number;
+  passed: boolean | null;
+  submittedAt: ISODateTime;
+  questionResults: { questionId: string; isCorrect: boolean }[];
+  lessonProgress: LessonProgress | null;
+};

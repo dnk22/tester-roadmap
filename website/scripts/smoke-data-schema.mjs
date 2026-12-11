@@ -5,6 +5,7 @@ import { once } from "node:events";
 import { chromium } from "playwright";
 import ts from "typescript";
 import { smokeLearningStorage } from "./smoke-learning-storage.mjs";
+import { smokeReviewStorage } from "./smoke-review-storage.mjs";
 
 const databasePath = "src/features/data-core/local/dataDatabase.ts";
 const modules = await Promise.all(
@@ -17,6 +18,8 @@ const modules = await Promise.all(
     "src/features/data-core/learning/legacyMigration.ts",
     "src/features/data-core/learning/legacyPlan.ts",
     "src/utils/guestProgress.ts",
+    "src/features/data-core/review/localReview.ts",
+    "src/features/data-core/review/quizContract.ts",
   ].map(async (path) => {
     const source = await readFile(
       new URL("../" + path, import.meta.url),
@@ -197,6 +200,10 @@ try {
     const learning = await browser.newPage();
     await learning.goto(`http://127.0.0.1:${address.port}/`);
     await smokeLearningStorage(learning);
+    await learning.close();
+    const review = await browser.newPage();
+    await review.goto(`http://127.0.0.1:${address.port}/`);
+    await smokeReviewStorage(review);
   } finally {
     await browser.close();
   }
