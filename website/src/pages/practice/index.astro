@@ -1,5 +1,9 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import ContentList from "../../components/common/ContentList.astro";
+import { getSiteContent } from "../../utils/siteContent.ts";
+
+const { practice } = await getSiteContent();
 ---
 
 <StarlightPage
@@ -9,5 +13,6 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
     tableOfContents: false,
   }}
 >
-  <p>Thực hành trong trình duyệt với dữ liệu mô phỏng.</p>
+  <p>Thử workspace trong trình duyệt với dữ liệu mô phỏng.</p>
+  <ContentList items={practice.map(({ href, data }) => ({ ...data, href }))} />
 </StarlightPage>

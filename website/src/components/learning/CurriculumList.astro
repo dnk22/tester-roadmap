@@ -1,0 +1,65 @@
+---
+import ContentList from "../common/ContentList.astro";
+import { getSiteContent } from "../../utils/siteContent.ts";
+const { levels, phases, learn } = await getSiteContent();
+const demos = learn.filter(({ data }) => data.status === "demo");
+---
+
+<h2>Bản thử nghiệm</h2>
+<ContentList items={demos.map(({ data, href }) => ({ ...data, href }))} />
+<h2>Lộ trình 5 cấp độ · 12 phase</h2>
+<div class="curriculum-grid">
+  {levels.map((level) => (
+    <section class="level-card">
+      <h3>
+        Level {level.order} · {level.title}
+      </h3>
+      <ul>
+        {phases
+          .filter((phase) => phase.levelId === level.id)
+          .map((phase) => {
+            const lessons = learn.filter(
+              ({ data }) =>
+                data.status === "published" && data.phaseId === phase.id,
+            );
+            return (
+              <li id={phase.id}>
+                <strong>Phase {String(phase.order).padStart(2, "0")}</strong> ·{" "}
+                {phase.title}
+                {lessons.length ? (
+                  <ContentList
+                    items={lessons.map(({ data, href }) => ({ ...data, href }))}
+                  />
+                ) : (
+                  <small>Dự kiến</small>
+                )}
+              </li>
+            );
+          })}
+      </ul>
+    </section>
+  ))}
+</div>
+<style>
+  .curriculum-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  .level-card {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 1rem;
+  }
+  .level-card h3 {
+    margin: 0;
+  }
+  .level-card ul {
+    margin-block-end: 0;
+  }
+  .level-card li {
+    scroll-margin-block-start: 1.5rem;
+  }
+  .level-card small {
+    display: block;
+  }
+</style>

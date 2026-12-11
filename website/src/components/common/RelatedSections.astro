@@ -1,0 +1,24 @@
+---
+import { SECTIONS, type Section } from "../../config/navigation.ts";
+
+interface Props {
+  links: Partial<Record<Section["id"], string | undefined>>;
+  current: Section["id"];
+}
+const { links, current } = Astro.props;
+const related = SECTIONS.flatMap(({ id, label }) =>
+  id !== current && links[id] ? [{ label, href: links[id] }] : [],
+);
+---
+
+{related.length > 0 && (
+  <nav aria-label="Nội dung liên quan">
+    <ul>
+      {related.map(({ label, href }) => (
+        <li>
+          <a href={href}>{label} liên quan</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

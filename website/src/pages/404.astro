@@ -1,0 +1,16 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Không tìm thấy trang",
+    template: "splash",
+    pagefind: false,
+  }}
+>
+  <p>
+    Trang này chưa có hoặc địa chỉ không đúng.{" "}
+    <a href="/">Về trang giới thiệu</a> để chọn lại khu vực.
+  </p>
+</StarlightPage>

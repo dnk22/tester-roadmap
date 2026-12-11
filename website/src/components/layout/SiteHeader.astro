@@ -3,9 +3,22 @@ import Search from "@astrojs/starlight/components/Search.astro";
 import SiteTitle from "@astrojs/starlight/components/SiteTitle.astro";
 import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
 import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
-import { getSection, SECTIONS } from "../../config/navigation";
+import { getRelatedLinks, getSection, SECTIONS } from "../../config/navigation";
 
-const activeSection = getSection(Astro.url.pathname);
+import { getSiteContent } from "../../utils/siteContent.ts";
+
+const path = Astro.url.pathname;
+const activeSection = getSection(path);
+const content = activeSection ? await getSiteContent() : undefined;
+const lesson = content?.learn.find(({ href }) => href === path);
+const review = content?.review.find(({ href }) => href === path);
+const practice = content?.practice.find(({ href }) => href === path);
+const lessonIds = lesson
+  ? [lesson.data.lessonId]
+  : review?.data.lessonId
+    ? [review.data.lessonId]
+    : (practice?.data.lessonIds ?? []);
+const links = content ? getRelatedLinks(lessonIds, content) : undefined;
 ---
 
 <div class="project-header">
@@ -15,7 +28,7 @@ const activeSection = getSection(Astro.url.pathname);
   <nav aria-label="Khu vực website">
     {SECTIONS.map(({ id, label, href }) => (
       <a
-        href={href}
+        href={links?.[id] ?? href}
         aria-current={id === activeSection?.id ? "true" : undefined}
       >
         {label}

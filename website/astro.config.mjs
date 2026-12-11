@@ -19,6 +19,7 @@ export default defineConfig({
         },
       ],
       pagination: false,
+      disable404Route: true,
       defaultLocale: "root",
       locales: { root: { label: "Tiếng Việt", lang: "vi" } },
     }),
