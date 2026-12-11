@@ -1,4 +1,4 @@
-# Manual Tester Roadmap
+# TesterLab · Manual Tester Roadmap
 
 Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 
@@ -7,13 +7,16 @@ Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 - [01 — Roadmap Architecture (Markdown)](sources/01-roadmap-architecture.md)
 - [01 — Roadmap Architecture (PDF)](docs/01-roadmap-architecture.pdf)
 
-- [Website Architecture v1.0 (Markdown)](sources/website-architecture.md)
-- [Website Architecture v1.0 (PDF)](docs/website-architecture.pdf)
+- [Website Architecture v1.1 (Markdown)](sources/website-architecture.md)
+- [Website Architecture v1.1 (PDF)](docs/website-architecture.pdf)
 
 - [WEB-01 Implementation Specification v1.0 (Markdown)](sources/web-01-implementation-spec.md)
 - [WEB-01 Implementation Specification v1.0 (PDF)](docs/web-01-implementation-spec.pdf)
 
-**Website:** WEB-01 cung cấp nền tảng tĩnh và ba bản Demo, chưa xuất bản bài học chính thức. **Chương trình đào tạo:** tạm dừng ở 01 Roadmap Architecture; 02 Competency Matrix và các mục 03–07 sẽ tiếp tục sau MVP website.
+- [WEB-02 Implementation Specification v1.0 (Markdown)](sources/web-02-implementation-spec.md)
+- [WEB-02 Implementation Specification v1.0 (PDF)](docs/web-02-implementation-spec.pdf)
+
+**Website:** WEB-02 (`feat/web-02-layout-navigation`) bổ sung dashboard và khung Học tập / Ôn tập / Luyện tập trên nền static WEB-01. Ba bản Demo vẫn hoạt động; chưa xuất bản bài học chính thức. **Chương trình đào tạo:** tạm dừng ở 01 Roadmap Architecture; 02 Competency Matrix và các mục 03–07 sẽ tiếp tục sau MVP website.
 
 ## Chạy website
 
@@ -27,9 +30,12 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
+- `/`, `/getting-started/`, `/roadmap/`: dashboard, hướng dẫn học và lộ trình 5 level / 12 phase.
 - `/learn/` và `/learn/demo/`: lộ trình dự kiến, ví dụ nội dung và React island.
 - `/review/` và `/review/demo/`: câu hỏi từ Question Bank (JSON).
 - `/practice/` và `/practice/demo/`: bài mô phỏng cục bộ, có kết quả và đặt lại.
+
+Trên desktop, hai nút ở thanh đường dẫn thu gọn sidebar và bảng thông tin độc lập; lựa chọn nhớ riêng theo khu vực. Dưới 1024 px, menu chung chứa cả điều hướng chính và cây nội dung. Đổi giao diện Sáng/Tối/Hệ thống ngay trên header. Bấm Ctrl/Cmd + K để tìm bằng Pagefind.
 
 ### Kiểm tra
 
@@ -42,7 +48,7 @@ pnpm build
 pnpm preview
 ```
 
-`validate:content` đồng bộ và kiểm tra schema Astro. `build` kiểm tra quan hệ và định danh giữa collections, sau đó quét link nội bộ và ảnh trong HTML đã tạo. Để chạy smoke trong trình duyệt từ một terminal khác, chạy `pnpm exec playwright install chromium` một lần rồi chạy `pnpm smoke` trong `website/`. Smoke mặc định dùng preview ở cổng 4321; có thể chỉ định `SMOKE_URL` cho một preview khác. `SMOKE_SCREENSHOTS` (tùy chọn) nhận đường dẫn lưu ảnh ngoài repo.
+`validate:content` đồng bộ và kiểm tra schema Astro. `build` kiểm tra quan hệ và định danh giữa collections, sau đó quét link nội bộ và ảnh trong HTML đã tạo. Để chạy smoke trong trình duyệt từ một terminal khác, chạy `pnpm exec playwright install chromium` một lần rồi chạy `pnpm smoke` trong `website/`. Smoke mặc định dùng preview ở cổng 4321; có thể chỉ định `SMOKE_URL` cho một preview khác. Smoke kiểm tra desktop, mobile và bố cục 320 px; không cần ảnh nghiệm thu.
 
 ### Vercel: project `tester-lab`
 
@@ -68,6 +74,7 @@ Website build HTML/CSS/JS tĩnh, không adapter Vercel, SSR, Functions, biến m
 - [Content Authoring Guide](engineering/content-authoring-guide.md)
 - [Mít — WEB-01 Implementation Prompt](engineering/prompts/web-01-implementation.md)
 - [WEB-01 Implementation Report](engineering/web-01-implementation-report.md)
+- [Mít — WEB-02 Implementation Prompt](engineering/prompts/web-02-implementation.md)
 
 Mít là primary developer; Codex hỗ trợ khi cần. Website là nội dung giảng dạy chi tiết; PDF kiến thức là summary. PDF specification vẫn đầy đủ. Markdown hướng dẫn nội bộ đặt tại engineering/; root docs/ chỉ PDF.
 
