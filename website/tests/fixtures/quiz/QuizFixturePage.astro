@@ -1,0 +1,30 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import DemoNotice from "../../../src/components/common/DemoNotice.astro";
+import QuizFixture from "./QuizFixture.tsx";
+import { scenarios, makeFixture, fixtureNow } from "./quizFixtures.ts";
+
+export const getStaticPaths = (async () =>
+  Promise.all(
+    Object.entries(scenarios).map(async ([scenario, data]) => ({
+      params: { scenario },
+      props: { fixture: await makeFixture(data) },
+    })),
+  )) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { fixture } = Astro.props;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Demo Quiz Workspace",
+    description: "Isolated WEB-04.4 synthetic quiz fixture.",
+    pagefind: false,
+    head: [{ tag: "meta", attrs: { name: "robots", content: "noindex" } }],
+  }}
+  hasSidebar={false}
+>
+  <DemoNotice />
+  <QuizFixture client:load {fixture} now={fixtureNow} />
+</StarlightPage>
