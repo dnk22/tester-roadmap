@@ -1,8 +1,12 @@
-# Engineering — Coding Conventions v1.5
+# Engineering — Coding Conventions v1.6
 
 ## 1. Design principles
 
 Content-first, convention over configuration, progressive enhancement and single source of truth. Keep the site usable for reading before client JS loads. Reuse Starlight's public extension points and native HTML first. Only add an abstraction if it solves a real in-scope need. A new dependency requires PO approval; note tradeoffs in the PR.
+
+### Target architecture and environment parity (PO approved 2026-12-12)
+
+Build the target product directly, not separate DEV and PROD products. main is the released version, dev the next integrated version. At the same revision use identical runtime, UI, business rules and contracts across environments; isolate endpoints, credentials, data and operational settings through configuration. No branch/origin activation gates, legacy fallback, compatibility adapters, dual writes or migrations for disposable pre-release browser data unless explicitly approved. Remove obsolete paths within scope. Do not interpret this as permission to rewrite applied database migrations, weaken security, discard current account data or deploy PROD. If real users or external consumers are introduced, material breaking changes and data-loss decisions require separate PO approval. BE-02.10 supersedes the old legacy browser migration and isolated acceptance gate only.
 
 ## 2. Runtime, dependencies and commands
 
@@ -62,4 +66,4 @@ Use narrow domain repository interfaces, shared hooks/services and resolved auth
 
 ## 12. BE-02 physical database and API contracts
 
-Follow the five normative v1.2 appendices linked from BE-02 spec. PostgreSQL snake_case, TEXT+CHECK, UUID, UTC, named constraints; no unilateral table/column/type/default/key/index or API signature changes. IndexedDB testerlab-data v1 exact 15 stores; shared DTO/repository mapping. Explicit api schema grants, owner RLS, security-invoker reads, least-privilege private write functions, per-user transaction lock and compact idempotency receipts, one-shot signup proof. Separate database CI, reproducible versioned migrations, local validation and architect review before verified DEV apply; no hosted reset or PROD. Preserve BE-02.1 checkpoint and continue .2–.9; no full engines/CMS.
+Follow the five normative v1.2 appendices linked from BE-02 spec. PostgreSQL snake_case, TEXT+CHECK, UUID, UTC, named constraints; no unilateral table/column/type/default/key/index or API signature changes. IndexedDB testerlab-data v1 exact 15 stores; shared DTO/repository mapping. Explicit api schema grants, owner RLS, security-invoker reads, least-privilege private write functions, per-user transaction lock and compact idempotency receipts, one-shot signup proof. Separate database CI, reproducible versioned migrations, local validation and architect review before verified DEV apply; no hosted reset or PROD. BE-02.1–.9 are integrated; follow separate approved follow-ups, including BE-02.10 for runtime finalization. No full engines/CMS.
