@@ -1,4 +1,4 @@
-# CA-04 — Practice Architecture v0.1
+# CA-04 — Practice Architecture v0.2
 
 Date: 2026-12-12. PO approved PRA01–PRA35, including component-driven, feature-first source organization. Design only; CONTENT-ARCH remains DRAFT for implementation. CA-03 and CA-05 unchanged.
 
@@ -85,4 +85,4 @@ Browser-based isolated simulations for Newbie/Foundation, synthetic data only. N
 | PRA34 | Extract shared components only with actual reuse |
 | PRA35 | Standard feature development workflow |
 
-Next CA-06 versioning and i18n, CA-07 publication and CA-08 acceptance. CA-03/05 already agreed. No code, DB, official authoring or release authorization.
+CA-06 [Versioning & Internationalization](versioning-i18n.md) agreed: stable ID, semantic definition/engine version, compatible drafts retained across locale switch, explicit restart when incompatible, historical attempts/artifacts preserved. Next CA-07 publication and CA-08 acceptance. CA-03/05 already agreed. No code, DB, official authoring or release authorization.

@@ -1,4 +1,4 @@
-# Product Terminology — v0.2
+# Product Terminology — v0.3
 
 Date: 2026-12-12. PO approved as part of CA-02.3. Applies to all learner-facing FE (header, sidebar, page titles, dashboard, roadmap, progress, quiz/feedback, practice, empty/loading/error states, accessibility labels). Use existing typed i18n keys; avoid duplicated literal labels. This glossary is a product-copy contract, not a rename of database fields, IDs or internal architecture. Technical subject-matter terminology such as code review, authentication, HTTP and software domain concepts remains legitimate within educational content.
 
@@ -42,6 +42,10 @@ Chapter/lesson titles describe actual knowledge; localize naturally, retain usef
 Vietnamese learning prose must be natural and readable, retaining necessary English professional terms and immediately following them with the Vietnamese meaning/explanation in parentheses rendered in a smaller, legible text size. Apply when introducing a term and where clarification is useful; avoid redundant repetition that impedes reading. English learning prose uses normal English terminology without compulsory Vietnamese glosses. Do not replace approved product navigation labels with technical architecture terms. Preserve the existing explicit Vietnamese fallback for unavailable translations. Exact reusable inline markup/component and typography token are pending implementation; glosses remain accessible text, not hover-only or image text.
 
 This is an instructional typography convention, separate from the localized product navigation glossary. See [Lesson Architecture](lesson-architecture.md).
+
+## Locale fallback (CA-06)
+
+Vietnamese is initial canonical learning language; EN UI remains localized. Unavailable or stale English learning content uses coherent current Vietnamese content with a clear localized notice. Quiz assignments preserve assigned version and selected answers; use matching translation only. Never expose internal version numbers as learner labels. See [CA-06](versioning-i18n.md).
 
 ## Professional UI copy
 

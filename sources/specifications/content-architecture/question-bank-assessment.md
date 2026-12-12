@@ -1,4 +1,4 @@
-# CA-03 — Question Bank & Assessment v0.1
+# CA-03 — Question Bank & Assessment v0.2
 
 Date: 2026-12-12. PO approved QB01–QB21 and the logical architecture below. Design only; CONTENT-ARCH remains DRAFT for implementation. Applies to Newbie and Foundation first, then subsequent approved module slices. This supersedes earlier OPEN logical sampling/count/grading proposals in Learning Content Framework, Content Hierarchy, Content Metadata and Navigation & Routing; physical contracts, implementation and version/publication details remain OPEN.
 
@@ -23,7 +23,7 @@ One centralized Supabase PostgreSQL Question Bank, maintained through CMS. One c
 | version | Required question revision |
 | createdAt, updatedAt | Required audit timestamps |
 
-Limited safe Markdown for content/explanation (code, tables, images as needed); no executable MDX or unsanitized arbitrary HTML from CMS. Clear selection instructions, unambiguous answers, meaningful distractors testing misconceptions. No partial credit, custom weights, exam-specific metadata, or additional question types until justified by actual content. Locale/version storage and exact physical types/constraints remain CA-06/implementation decisions.
+Limited safe Markdown for content/explanation (code, tables, images as needed); no executable MDX or unsanitized arbitrary HTML from CMS. Clear selection instructions, unambiguous answers, meaningful distractors testing misconceptions. No partial credit, custom weights, exam-specific metadata, or additional question types until justified by actual content. CA-06 [Versioning & Internationalization](versioning-i18n.md) agrees semantic integer versions, shared option IDs/answers and VI/EN content localization; JSONB preferred pending physical schema.
 
 ## 3. Assessment definitions and assignment
 
@@ -46,11 +46,13 @@ Every submitted quiz answers the complete assigned set; single choice exactly on
 
 ## 5. Completion and persistence
 
-Lesson progress stays monotonic under BE-02: passing its designated quiz completes it; later failure does not remove completion. Module Quiz accessible before completing lessons. Passing it does not mark individual lessons complete. Persist the designated Module Quiz pass independently of bounded quiz history, in both Guest and Account contracts. Derive Module Completion from all current published lessons completed AND applicable Module Quiz pass. No mandatory Practice gate, no arbitrary combined mastery score and no redundant persisted domain totals. Historical results are retained under existing policy; when lessons are added, current completeness may change without deleting past results. CA-06 decides exact revision applicability, reassessment and archive policy. No new completion schema approved here.
+Lesson progress stays monotonic under BE-02: passing its designated quiz completes it; later failure does not remove completion. Module Quiz accessible before completing lessons. Passing it does not mark individual lessons complete. Persist the designated Module Quiz pass independently of bounded quiz history, in both Guest and Account contracts. Derive Module Completion from all current published lessons completed AND applicable Module Quiz pass. No mandatory Practice gate, no arbitrary combined mastery score and no redundant persisted domain totals. Historical results are retained under existing policy; when lessons are added, current completeness may change without deleting past results. CA-06 requires current module assessment version pass; membership/scope change increments version, ordinary bank edits do not. Preserve old pass evidence and historical grades; archived excluded from current counts. No new completion schema approved here.
 
 ## 6. Guest, Account, security
 
 Published Question Bank readable by Guest/Account under narrowly scoped public content API grants; draft/archived and nonpublished ancestors not publicly accessible. Guest uses downloaded published questions, local random assignment/grading and IndexedDB progress/history; may call Content API, never Account User Data API. Account uses Supabase RPC to authorize/select and persist minimal assignment bound to UID/attemptId and question versions. Submit attemptId and full answers; server verifies exact assigned set/version/ownership, grades, updates progress/statistics transactionally with idempotency; do not accept arbitrary client-selected subsets, scores or completion state. Existing authenticated read policies, private schemas, explicit grants/RLS, owner isolation and no privileged client keys remain binding. Admin mutations authorized separately; no broad anonymous access to user data. Self-study answers available for guest local grading and feedback are not secret; no anti-cheat/secure exam claims. Guest import remains one-shot and self-reported; exact module-pass import validation and assignment expiry/cleanup, offline/reload/identity transitions, revision handling and API shapes remain OPEN. No extra exam/session framework.
+
+CA-06 agrees fixed authoritative assignment snapshots, grade by assigned version, old module assessment pass not applicable to newer scope, and explicit restart on unavailable/expired snapshot. Translation must match assigned version; no resampling on language switch. Exact storage, expiry/cleanup and read-model needs-review/mode semantics pending physical contracts.
 
 ## 7. CMS and first slice
 
