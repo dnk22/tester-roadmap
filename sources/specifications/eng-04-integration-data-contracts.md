@@ -1,6 +1,6 @@
-# ENG-04 — Integration & Data Contracts v0.5
+# ENG-04 — Integration & Data Contracts v0.6
 
-Date: 2026-12-12. PO approves INT-01, INT-02 (INT01-A–J, INT02-A–H) and INT-03 (DB01–DB24, 2026-12-13 ICT). PO additionally approves INT-04 API01–API30 as amended for Guest online server grading. PO additionally approves INT-05 IDB01–IDB30, including compact import consent and nullable imported history snapshot. PO additionally approves INT-06 PG01–PG28. Partial design agreement; INT-07–08 pending. No new implementation admission, hosted DB change or release authority. Preserve WEB-03 v1.1, WEB-04 v1.2 immutable .1/.4 execution scopes (v1.3 target design), and WEB-05 v1.0 approved scope/revisions, existing execution claims and BE-02 integrated baseline. Physical contracts below remain open until explicitly approved. CA-02.1/02.2/02.3, CA-03–08 and Web Core First bind this design.
+Date: 2026-12-12. PO approves INT-01, INT-02 (INT01-A–J, INT02-A–H) and INT-03 (DB01–DB24, 2026-12-13 ICT). PO additionally approves INT-04 API01–API30 as amended for Guest online server grading. PO additionally approves INT-05 IDB01–IDB30, including compact import consent and nullable imported history snapshot. PO additionally approves INT-06 PG01–PG28. PO additionally approves INT-07 CP01–CP30. Partial design agreement; INT-08 pending. No new implementation admission, hosted DB change or release authority. Preserve WEB-03 v1.1, WEB-04 v1.2 immutable .1/.4 execution scopes (v1.3 target design), and WEB-05 v1.0 approved scope/revisions, existing execution claims and BE-02 integrated baseline. Physical contracts below remain open until explicitly approved. CA-02.1/02.2/02.3, CA-03–08 and Web Core First bind this design.
 
 ## INT-01 — Shared Content Registry & Manifest (AGREED)
 
@@ -65,7 +65,7 @@ PO approved DB01–DB24 on 2026-12-13 ICT. Baseline audit: BE-02 schema/ERD v1.2
 | platform.content_domains | id TEXT PK, status TEXT |
 | platform.content_modules | id TEXT PK, domain_id TEXT FK domains, status TEXT |
 | platform.content_lessons | id TEXT PK, module_id TEXT FK modules, version INTEGER >=1, status TEXT |
-| private.content_registry_state | registry_key TEXT PK DEFAULT singleton, schema_version INTEGER >=1, content_digest TEXT SHA-256 hex, source_revision TEXT, synced_at TIMESTAMPTZ |
+| private.content_registry_state | registry_key TEXT PK DEFAULT singleton, schema_version INTEGER >=1, content_digest TEXT SHA-256 hex, source_revision TEXT, synced_at TIMESTAMPTZ, question_bank_revision BIGINT >=0 DEFAULT 0 (INT-07) |
 | platform.question_bank | id TEXT PK, lesson_id TEXT FK lessons, question_type TEXT SINGLE_CHOICE/MULTIPLE_CHOICE, difficulty TEXT, content TEXT, options JSONB, correct_answer_ids JSONB, explanation TEXT, references JSONB nullable, translations JSONB nullable, version INTEGER >=1, status TEXT, created_at/updated_at TIMESTAMPTZ |
 | platform.assessment_definitions | id BIGINT generated identity PK (internal only), purpose TEXT LESSON_QUIZ/MODULE_QUIZ, lesson_id TEXT nullable FK lessons, module_id TEXT nullable FK modules, question_count INTEGER 1..200, version INTEGER >=1 |
 | platform.content_practices | id TEXT PK, module_id TEXT FK modules, component_key TEXT, engine_version INTEGER >=1, version INTEGER >=1, assessment_method TEXT AUTOMATIC/SELF_ASSESSMENT/UNASSESSED, config JSONB, status TEXT |
@@ -168,7 +168,7 @@ Reuse BE-02 Supabase SDK .schema("api"), explicit snake_case p_ args and camelCa
 Public content RPCs:
 | API | Input | Output |
 |---|---|---|
-| get_content_registry_state | none | schemaVersion, contentDigest; no internal credentials/provenance required |
+| get_content_registry_state | none | schemaVersion, contentDigest, questionBankRevision decimal string (INT-07); no internal credentials/provenance required |
 | get_question_bank_summary | validated scope or bounded batch/grouped scopes | eligible published counts, no per-domain N+1 |
 | get_published_questions | validated scope, cursor, limit | Page of question ID/version/lesson relationship/type/difficulty, safe presentation/option IDs and applicable translations; no correct IDs/explanations/answer-bearing translation fields |
 | grade_quiz | p_questions JSONB | read-only grading result below |
@@ -404,6 +404,75 @@ Acceptance: shared Guest/Account vectors (zero denominator, new/archived lesson,
 | PG27 | No optimistic confirmed completion |
 | PG28 | Distinct empty/loading/error/stale states |
 
+## INT-07 — Content Publication Pipeline (AGREED)
+
+PO approves CP01–CP30 on 2026-12-13 ICT. Refines CA-07 PUB01–20, INT-01/03/04/06 and Development Workflow v1.6. No hosted write, deployment setting change, main release or new execution admission. Target 22 PostgreSQL tables and 15 Dexie stores unchanged. Actual Vercel plan/settings and protected staging/cutover feasibility must be verified before bounded implementation; do not claim configured or available until verified.
+
+### Release categories and canonical sources
+
+UI/code-only changes use Git/Vercel, no DB sync if semantic registry/contracts unchanged. Compatible Question Bank-only changes use authorized DB content operation, no FE build. Curriculum/assessment/practice changes use Git build and registry sync when manifest differs, bank changes as required. Schema/contract changes require reviewed forward migrations and coordinated consumers. Git canonical curriculum/MDX/assets/definitions/feature code; Supabase canonical bank and account data. JSON import is transport, not second editable bank. One active relational registry, draft/published/archived only; review/approval via Git/authorized tooling, not additional content status. Published requires all published ancestors and valid current release; DEV publication does not imply PROD. Archive preserves ID/history, no hard delete or ID reuse. No official authoring before Web Core acceptance.
+
+### Manifest, bank revision and freshness
+
+Generate deterministic manifest from validated canonical inputs using shared WEB-03.1 foundation; generated artifact not committed as hand-maintained source, regenerate for exact candidate. schemaVersion, normalized semantic SHA-256 contentDigest (excludes provenance/time/hash itself), sourceRevision Git SHA. Record sourceRevision of actual sync; code-only changes with unchanged digest need no registry sync. Add question_bank_revision BIGINT NOT NULL DEFAULT 0 CHECK >=0 to private.content_registry_state, monotonic per environment, increment once per committed batch that changes actual bank data (including presentation/translation, even if semantic questionVersion unchanged), not on identical/no-op or failed apply. No new table. Expand public get_content_registry_state DTO {schemaVersion:number,contentDigest:string,questionBankRevision:string} (decimal string avoids unsafe JS bigint conversion). Bank revision separate from individual question/assessment/engine versions and manifest digest; no cross-environment revision equality requirement. Cache invalidate bank-dependent pages, counts and current-version metrics upon changed bank revision; appropriate freshness/refetch on bootstrap/focus/reconnect and creation, no request on each click or new sync service. Server verifies current eligibility/contracts regardless of client cache. Draft/archived excluded at DB boundary.
+
+### Dry run and transactional apply
+
+Repository TS scripts reuse schemas/normalization/validator. Proposed commands pnpm content:manifest, content:sync --dry-run / apply, questions:import --dry-run / apply, names refined within scope. Explicit target env/project, exact candidate/provenance and approved change set; no default PROD, browser privileged keys, secrets in repo/build/CI artifacts. Dry run read-only, deterministic diff (insert/update/archive/no-op/conflict, affected IDs/scopes/versions/coverage, breaking/destructive changes), expected active registry digest and bank revision plus expected current values/fingerprints where needed. Apply under exclusive publication transaction lock: compare expected state, reject stale dry run and re-review; apply parent/child registry, definitions, bank change set if coordinated; validate complete final state; update registry metadata and bank revision atomically; rollback on any error. Identical replay no duplicates or revision increment; already-applied state can report no-op, conflicting intervening state rejected. Never delete absent import IDs or clear/reinsert whole bank. Batch size bounded by actual transport/transaction measurements; 100–200 questions illustrative not mandatory. Separate batches allowed only if each preserves live eligibility/coverage; mutually dependent changes activate together. Draft preparation for new IDs can be separate if inaccessible and does not change current released semantics; no second active registry, no staging live row overwrite for existing published IDs.
+
+Import validated JSON: new stable ID insert, identical version/payload no-op, valid higher semantic version update, reject lower version or same-version semantic/answer/option-ID meaning changes; same-version presentation-only edits allowed with expected-value conflict check and review. Validate parent/ancestry, option IDs/sets/cardinality, semantic version, locale applicability, content bounds, references and safe Markdown. Explicit archive only, revalidate affected published lesson and module assessments. No publish if insufficient eligible bank: every published lesson has enough for designated count, module nonempty and >=1 eligible per published lesson, effective count max(configured,published lesson count)<=200 and sufficient unique pool; enforce approved byte caps and assignment constructibility, not counts alone. Module scope/rule changes bump assessment version per INT-06. No CMS/RBAC framework required for initial import. Retain bank-only compatible update without FE release.
+
+### DEV/PROD and controlled deployment
+
+Separate DEV and PROD Supabase projects, Vercel env/credentials and user data; dev integrated DEV, main approved released candidate, feature PR CI mandatory but preview build not required. Same revision/runtime/business behavior independent of host/branch; no data/user/Auth/receipt copy, only approved migrations/manifest/question changes. Ordinary CI/Vercel build generate/validate only, no hosted DEV or PROD writes. Local disposable migration/pgTAP/fixture tests, reviewed authorized hosted DEV operation separately. Preserve main-only explicit PO release authority and existing sync workflow.
+
+PROD target retains automatic Git build for main with staged production deployment (no automatic public-domain assignment) and explicit controlled promotion of exact tested production-target build, not arbitrary DEV Preview. Verify actual project settings, supported plan/permissions, staging protection, target production env and exact artifact before configuring or releasing. DEV retains automatic deploy on dev; feature builds optional, respect separately approved Vercel settings. No new CI deployment service, blue-green DB or distributed transaction. If provider staging/traffic controls unavailable, report blocker and obtain reviewed alternative (controlled maintenance/release), never silently auto-promote. Do not claim main SHA is publicly live until promotion verified.
+
+Coordinated release: approved module-sized change set and exact DEV acceptance -> inspect full diff, migration/readiness/recovery plan and PO authorization -> stage protected production-target build without public domain assignment -> prepare compatible draft data or offline change set (no public eligibility before matching FE) -> dry run against correct PROD, verify actual candidate, activate registry/bank and promote FE in approved short controlled cutover -> verify public domain exact revision, active digest/schema, bank coverage, routes, quiz/practice/progress and security -> evidence and sync main to dev. No assumption of atomic Vercel+Postgres commit. For content-changing releases, plan mismatch window explicitly; JS guard alone does not hide Astro static HTML. If strict no-mismatch availability required, use verified traffic/maintenance control and API guards for both sides, or block release until feasible. Compatible additive release may accept short bounded, disclosed operation unavailability under approved cutover; breaking contracts require separately reviewed maintenance and recovery, no speculative dual runtime. Hold no database lock during build/approval/promotion. No exposure of unfinished draft material through staged URLs.
+
+Runtime: compare schema/digest on content-dependent reads/assignment creation with cached registry state; matching digest/new bank revision invalidates bank reads; mismatched digest pauses incompatible operations and prompts refresh/reconcile, schema incompatibility explicit unavailable. Static reading remains when backend down; no local Quiz grading fallback. Exact compatibility guard must not block valid old Account snapshot submission or receipt replay merely due to new digest; validate authoritative assignment/eligibility separately. For strict server contract checks do not rely on client cache/digest alone; define bounded expected revision checks where needed. Preserve seven-day valid Account snapshot across ordinary bank edits; explicit revoke only reviewed serious issue/retirement policy, no blanket revoke for ordinary publication. Old valid module pass applies to old version only. Guest current-version grading rejects stale/ineligible set atomically, explicit restart. No history regrade. Archive vs revoke affected assignments decision recorded per release.
+
+### Concurrency, rollback and evidence
+
+Transaction-level shared publication advisory lock for consistent content-dependent multi-read operations (assignment creation, Guest grading, applicable assessment/practice/progress reads and writes as needed); exclusive lock for authorized registry/bank mutation. All affected paths including administrative writes must participate; no long transaction across network/build. Use consistent lock order when per-user lock also needed (proposed publication shared before user lock, no reverse path; receipt-first business validation after lock, do not gate replay on current digest); verify deadlock/concurrent publication tests. Single-statement consistent reads may use equivalent snapshot guarantees. No Redis/distributed service.
+
+Rollback: failed DB transaction leaves prior state/revision; failed build no activation; compatible FE rollback only after matching DB verified; after partial cross-system cutover pause affected operations/traffic, reconcile or approved targeted forward correction, do not pretend automatic distributed rollback. Semantic correction uses forward version, not lower version overwrite. Explicit archive with coverage/revoke review. Reviewed forward migration for incompatible schema; never routine restore whole database over user data. Preserve accepted results/history/durable counters/artifacts; actual incident data recovery separate approval.
+
+Record concise release evidence in Git/PR: release ID, source SHA, target project/environment, schema/digest/bank revision before/after, approved change set/dry-run/coverage, checks and DEV acceptance, deployment ID and actual public alias, sync/promotion/verification outcomes, rollback/cutover limitations, approval. No secret/user payload, no release history table. Applicable CI: existing frozen install/check/format/validate/test/build, database replay/pgTAP/security, manifest reproducibility, coverage and representative browser flows. Test idempotent import, stale dry run, conflict/rollback, ancestry, bank-only cache invalidation, concurrent assignment/grading vs publication, old valid assignment and receipt replay, incompatible guard, environment isolation and protected staged deployment verification. No hosted mutation or implementation admission now.
+
+| ID | AGREED |
+|---|---|
+| CP01 | Classify UI/bank/curriculum/schema releases |
+| CP02 | Compatible bank-only publication |
+| CP03 | draft/published/archived |
+| CP04 | Published ancestry |
+| CP05 | Generated manifest, no manual copy |
+| CP06 | Deterministic semantic digest |
+| CP07 | Bank revision field in registry state |
+| CP08 | Read-only registry dry run |
+| CP09 | Transactional registry sync |
+| CP10 | Expected revision conflict detection |
+| CP11 | Validated JSON bank import |
+| CP12 | Idempotent import, no implicit delete |
+| CP13 | Semantic question version validation |
+| CP14 | Assessment coverage before publish |
+| CP15 | Coverage on archive/update |
+| CP16 | DEV/PROD isolation |
+| CP17 | No user data transfer |
+| CP18 | Retain automatic Git builds |
+| CP19 | Staged production build |
+| CP20 | Explicit controlled promotion |
+| CP21 | Coordinated FE/DB cutover |
+| CP22 | Runtime compatibility guard |
+| CP23 | PostgreSQL publication locking |
+| CP24 | Preserve valid Account assignments |
+| CP25 | Guest stale version restart |
+| CP26 | Authorized repository CLI tooling |
+| CP27 | Ordinary CI no hosted writes |
+| CP28 | Targeted rollback/fix-forward |
+| CP29 | Git release evidence |
+| CP30 | No standalone publication service |
+
 ## Remaining design groups
 
 | Group | Status | Scope |
@@ -414,7 +483,7 @@ Acceptance: shared Guest/Account vectors (zero denominator, new/archived lesson,
 | INT-04 | AGREED | Supabase API/RPC/RLS, API01–30 amended Guest online server grading |
 | INT-05 | AGREED | IndexedDB Schema & Data Core; IDB01–30, 15-store Dexie v2, compact import |
 | INT-06 | AGREED | Progress & Completion Integration; PG01–28 |
-| INT-07 | PENDING | Content Publication Pipeline |
+| INT-07 | AGREED | Content Publication Pipeline; CP01–30 |
 | INT-08 | PENDING | WEB-06 integrated acceptance and execution dependency plan |
 
-Design only. No new checkpoint APPROVED, no official authoring, database mutation, main release or changes to previously approved execution revisions. Next INT-07. Separate follow-up ABUSE-01 DRAFT: system-wide abuse/spam design after ENG-04 discussion, before public launch review; not an executable checkpoint.
+Design only. No new checkpoint APPROVED, no official authoring, database mutation, main release or changes to previously approved execution revisions. Next INT-08. Separate follow-up ABUSE-01 DRAFT: system-wide abuse/spam design after ENG-04 discussion, before public launch review; not an executable checkpoint.
