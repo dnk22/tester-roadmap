@@ -1,3 +1,4 @@
+import { isExactSelection } from "../../../utils/exactSelection.ts";
 import type { SubmitQuizRequest } from "../dataContracts.ts";
 import {
   isContentId,
@@ -103,11 +104,10 @@ export function gradeDemoQuiz(
       )
     )
       return undefined;
-    const isCorrect =
-      question.correctAnswerIds.length === answer.selectedAnswerIds.length &&
-      question.correctAnswerIds.every((choice) =>
-        answer.selectedAnswerIds.includes(choice),
-      );
+    const isCorrect = isExactSelection(
+      question.correctAnswerIds,
+      answer.selectedAnswerIds,
+    );
     results.push({ ...answer, questionVersion: definition.version, isCorrect });
   }
   return results;
