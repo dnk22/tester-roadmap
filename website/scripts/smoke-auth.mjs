@@ -4,7 +4,6 @@ import { chromium } from "playwright";
 const origin = process.env.SMOKE_URL || "http://127.0.0.1:4321";
 const mock = process.env.SMOKE_AUTH_MODE === "mock";
 const fixtureUrl = "https://testerlabtesting.supabase.co";
-const guestKey = "testerlab.guest.v1";
 const password = "Local-only-test-35!";
 const emailA = `local-a-${Date.now()}@example.test`;
 const emailB = `local-b-${Date.now()}@example.test`;
@@ -53,7 +52,7 @@ try {
     if (
       !mock &&
       ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname) &&
-      url.pathname.startsWith("/auth/v1/")
+      /^\/(auth|rest)\/v1\//.test(url.pathname)
     ) {
       requests.push(url.pathname + url.search);
       return route.continue();
@@ -61,7 +60,7 @@ try {
     if (
       !mock ||
       url.origin !== fixtureUrl ||
-      !url.pathname.startsWith("/auth/v1/")
+      !/^\/(auth|rest)\/v1\//.test(url.pathname)
     ) {
       blocked.push(url.origin + url.pathname);
       return route.abort();
@@ -81,6 +80,32 @@ try {
         error_code: code,
         msg: "fixture-generated provider response",
       });
+    if (url.pathname.startsWith("/rest/v1/")) {
+      const body = request.postDataJSON();
+      if (url.pathname.endsWith("/import_guest_data")) {
+        assert.equal(body.p_data.lessonProgress.length <= 1, true);
+        return respond(200, {
+          importId: body.p_import_id,
+          status: "IMPORTED",
+          importedAt: new Date().toISOString(),
+        });
+      }
+      if (url.pathname.endsWith("/get_bootstrap"))
+        return respond(200, {
+          lessonStatusMap: {},
+          summary: {
+            completedLessons: 0,
+            answeredQuestions: 0,
+            completedPractices: 0,
+            correctAnswers: 0,
+            totalAnswers: 0,
+          },
+          lastAccessedLessonId: null,
+          updatedAt: new Date().toISOString(),
+        });
+      // This fixture exercises auth lifecycles, not remote read-model contracts.
+      return respond(200, []);
+    }
     const payload = request.postDataJSON();
     switch (url.pathname) {
       case "/auth/v1/signup": {
@@ -128,8 +153,26 @@ try {
   const passwordField = page.locator("#auth-password");
   const openAccount = (tab) =>
     tab.getByRole("button", { name: "Tài khoản" }).click();
-  const rawGuest = () =>
-    page.evaluate((key) => localStorage.getItem(key), guestKey);
+  const guestLessons = () =>
+    page.evaluate(async () => {
+      const open = indexedDB.open("testerlab-data");
+      const db = await new Promise((resolve, reject) => {
+        open.onsuccess = () => resolve(open.result);
+        open.onerror = () => reject(open.error);
+      });
+      try {
+        const count = db
+          .transaction("guestLessonProgress")
+          .objectStore("guestLessonProgress")
+          .count();
+        return await new Promise((resolve, reject) => {
+          count.onsuccess = () => resolve(count.result);
+          count.onerror = () => reject(count.error);
+        });
+      } finally {
+        db.close();
+      }
+    });
   async function register(name, email) {
     await page.locator("#auth-name").fill(name);
     await page.locator("#auth-email").fill(email);
@@ -154,12 +197,16 @@ try {
     await page.getByRole("link", { name: "Đăng nhập" }).waitFor();
   }
   await go(page, "/learn/demo/");
-  await page.getByRole("button", { name: "Đánh dấu đã học Demo" }).click();
-  await page.getByText("Đã lưu tiến độ trên trình duyệt.").waitFor();
-  const originalGuest = await rawGuest();
-  assert.ok(originalGuest);
+  await page
+    .locator("[data-demo-lesson-status]")
+    .filter({ hasText: /^IN_PROGRESS$/ })
+    .waitFor();
+  assert.equal(await guestLessons(), 1);
   await go(other, "/progress/");
-  await other.getByText(/Hoạt động Demo:/u).waitFor();
+  await other
+    .locator("[data-demo-quiz-count]")
+    .filter({ hasText: /^0$/ })
+    .waitFor();
 
   await go(page, "/register/?returnTo=%2Fpractice%2Fdemo%2F");
   assert.ok(
@@ -182,28 +229,8 @@ try {
   }
   await register("TesterLab Example A", emailA);
   await page.waitForURL(origin + "/practice/demo/");
-  await other
-    .locator("[data-account-progress]")
-    .filter({ hasText: /Tiến độ tài khoản chưa được lưu/u })
-    .waitFor();
-  assert.equal(await other.locator("[data-history]").isVisible(), false);
-  await page.locator(".demo-controls input").fill("2");
-  await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
-  assert.ok(
-    await page
-      .getByRole("button", { name: "Đánh dấu hoàn thành Demo" })
-      .isDisabled(),
-  );
-  await go(page, "/review/demo/");
-  await page.getByRole("radio").first().check();
-  await page.getByRole("button", { name: "Kiểm tra đáp án" }).click();
-  await go(page, "/learn/demo/");
-  assert.ok(
-    await page
-      .getByRole("button", { name: "Đánh dấu đã học Demo" })
-      .isDisabled(),
-  );
-  assert.equal(await rawGuest(), originalGuest);
+  await other.getByRole("button", { name: "Tài khoản" }).waitFor();
+  assert.equal(await guestLessons(), 0);
 
   if (mock) {
     // Expire only the SDK's disposable fixture to exercise its refresh path.
@@ -255,8 +282,11 @@ try {
     await page.waitForURL(origin + "/");
   }
   await signOut();
-  await other.getByText(/Hoạt động Demo:/u).waitFor();
-  assert.equal(await rawGuest(), originalGuest);
+  await other
+    .locator("[data-demo-quiz-count]")
+    .filter({ hasText: /^0$/ })
+    .waitFor();
+  assert.equal(await guestLessons(), 0);
 
   await go(page, "/register/");
   await register("TesterLab Example A", emailA);
@@ -282,7 +312,7 @@ try {
     await other.locator("[data-account-name]").textContent(),
     "TesterLab Example B",
   );
-  assert.equal(await rawGuest(), originalGuest);
+  assert.equal(await guestLessons(), 0);
   await signOut();
   await page.reload();
   await page.getByRole("link", { name: "Đăng nhập" }).waitFor();
@@ -290,7 +320,7 @@ try {
     console.log(
       "Mocked network verified SDK refresh, missing signup session and sign-out failure.",
     );
-  assert.equal(await rawGuest(), originalGuest);
+  assert.equal(await guestLessons(), 0);
   assert.equal(
     requests.filter((url) => url.startsWith("/auth/v1/signup")).length,
     mock ? 4 : 3,

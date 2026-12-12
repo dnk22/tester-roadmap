@@ -10,9 +10,6 @@ export async function smokeLearningStorage(page) {
     const { createLocalLearningRepository } = await import(
       modulePath + "learning/localLearning.ts"
     );
-    const { migrateLegacyGuest } = await import(
-      modulePath + "learning/legacyMigration.ts"
-    );
     const guestId = "00000000-0000-4000-8000-000000000001";
     const generation = "00000000-0000-4000-8000-000000000002";
     const lesson = "demo-request-response";
@@ -44,60 +41,16 @@ export async function smokeLearningStorage(page) {
         () => now,
       );
       const before = await repo.getLessonStatusMap();
-      let source = JSON.stringify({
-        schemaVersion: 1,
-        guestId,
-        events: [
-          {
-            eventId: "00000000-0000-4000-8000-000000000010",
-            id: lesson,
-            kind: "lesson-completed",
-            at,
-          },
-        ],
+      await repo.openLesson({
+        lessonId: lesson,
+        operationId: crypto.randomUUID(),
       });
-      let removeFails = true;
-      const legacy = {
-        getItem: () => source,
-        removeItem: () => {
-          if (removeFails) throw new Error("interrupted after database commit");
-          source = null;
-        },
-      };
-      const exclusive = (work) => work();
-      const interrupted = await migrateLegacyGuest(
-        db,
-        owner,
-        catalog,
-        legacy,
-        exclusive,
-      );
-      const evidence = await db.legacyMigrationEvidence.count();
+      const after = await repo.getLessonStatusMap();
       await db.metadata.update("dataGeneration", {
-        value: "cross-tab-rollover",
+        value: crypto.randomUUID(),
       });
       const oldOwner = await repo.getLessonStatusMap();
       await db.metadata.update("dataGeneration", { value: generation });
-      removeFails = false;
-      const newSource = source;
-      source = JSON.stringify({ schemaVersion: 1, guestId, events: [] });
-      const changed = await migrateLegacyGuest(
-        db,
-        owner,
-        catalog,
-        legacy,
-        exclusive,
-      );
-      const changedPreserved = source !== null;
-      source = newSource;
-      const resumed = await migrateLegacyGuest(
-        db,
-        owner,
-        catalog,
-        legacy,
-        exclusive,
-      );
-      const after = await repo.getLessonStatusMap();
 
       now += 750;
       const id = "00000000-0000-4000-8000-000000000011";
@@ -128,13 +81,7 @@ export async function smokeLearningStorage(page) {
         conflict,
         receipts,
         fenced,
-        interrupted,
-        evidence,
-        resumed,
-        changed,
-        changedPreserved,
         oldOwner,
-        sourceCleared: source === null,
       };
     } finally {
       await db.delete();
@@ -145,12 +92,6 @@ export async function smokeLearningStorage(page) {
     ok: true,
     value: { "demo-request-response": "IN_PROGRESS" },
   });
-  assert.equal(result.interrupted, "STORAGE_FAILED");
-  assert.equal(result.changed, "SOURCE_CHANGED");
-  assert.equal(result.changedPreserved, true);
-  assert.equal(result.resumed, "MIGRATED");
-  assert.equal(result.sourceCleared, true);
-  assert.equal(result.evidence, 1);
   assert.equal(result.first.ok && result.first.value.status, "IN_PROGRESS");
   assert.equal(
     result.replay.ok && result.replay.value.status,
@@ -162,8 +103,8 @@ export async function smokeLearningStorage(page) {
   });
   assert.deepEqual(result.fenced, { ok: false, reason: "CANCELLED" });
   assert.deepEqual(result.oldOwner, { ok: false, reason: "CANCELLED" });
-  assert.equal(result.receipts, 1);
+  assert.equal(result.receipts, 2);
   console.log(
-    "Dexie learning: legacy recovery, changed source preserved, idempotent open and owner fence passed.",
+    "Dexie learning: idempotent open, persisted progress and owner fence passed.",
   );
 }

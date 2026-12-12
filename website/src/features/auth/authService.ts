@@ -85,17 +85,12 @@ async function attempt<T>(
   }
 }
 
-export function createAuthService(
-  provider: Provider,
-  registrationEnabled: boolean,
-) {
+export function createAuthService(provider: Provider) {
   return {
     register(
       { email, password, displayName }: Registration,
       registrationProofHash?: string,
     ): Promise<AuthResult<AuthUser>> {
-      if (!registrationEnabled)
-        return Promise.resolve({ ok: false, reason: "authUnavailable" });
       if (
         registrationProofHash !== undefined &&
         !/^[0-9a-f]{64}$/.test(registrationProofHash)

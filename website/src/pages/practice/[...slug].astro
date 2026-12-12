@@ -1,10 +1,9 @@
 ---
-import PreviewDemoSlot from "../../components/demo-data/PreviewDemoSlot.astro";
+import DemoDataPanel from "../../components/demo-data/DemoDataPanel.tsx";
 import type { InferGetStaticPropsType } from "astro";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import DemoNotice from "../../components/common/DemoNotice.astro";
 import { getRouteSlug } from "../../config/navigation.ts";
-import { getPracticeComponent } from "../../config/practiceComponents.ts";
 import { getSiteContent } from "../../utils/siteContent.ts";
 
 export async function getStaticPaths() {
@@ -18,7 +17,6 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { practice } = Astro.props;
 if (practice.status !== "demo")
   throw new Error(`${practice.id} · Published labs require WEB-05.`);
-const Workspace = await getPracticeComponent(practice.componentKey);
 ---
 
 <StarlightPage
@@ -31,8 +29,6 @@ const Workspace = await getPracticeComponent(practice.componentKey);
   <DemoNotice />
   <section aria-labelledby="demo-workspace">
     <h2 id="demo-workspace">Không gian thực hành</h2>
-    <PreviewDemoSlot page="practice">
-      <Workspace practiceId={practice.id} />
-    </PreviewDemoSlot>
+    <DemoDataPanel page="practice" client:load />
   </section>
 </StarlightPage>

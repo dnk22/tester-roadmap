@@ -1,12 +1,7 @@
 ---
-import PreviewDemoSlot from "../components/demo-data/PreviewDemoSlot.astro";
+import DemoDataPanel from "../components/demo-data/DemoDataPanel.tsx";
 import UiText from "../components/ui/UiText.astro";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import GuestSummary from "../components/progress/GuestSummary.astro";
-import { getProgressCatalog } from "../utils/progressCatalog.ts";
-import { getSiteContent } from "../utils/siteContent.ts";
-
-const catalog = getProgressCatalog(await getSiteContent());
 ---
 
 <StarlightPage
@@ -18,9 +13,7 @@ const catalog = getProgressCatalog(await getSiteContent());
   }}
 >
   <div class="progress-page">
-    <PreviewDemoSlot page="progress">
-      <GuestSummary catalog={catalog} detailed />
-    </PreviewDemoSlot>
+    <DemoDataPanel page="progress" client:load />
     <a class="tl-button secondary" href="/learn/">
       <UiText k="continueStudy" />
     </a>

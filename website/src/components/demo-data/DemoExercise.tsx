@@ -51,9 +51,7 @@ export function DemoQuiz({
   }
   return (
     <form className="demo-controls" onSubmit={submit}>
-      <h3>
-        {t(lesson ? "previewLessonQuiz" : "previewStandaloneQuiz", locale)}
-      </h3>
+      <h3>{t(lesson ? "lessonQuiz" : "standaloneQuiz", locale)}</h3>
       {demoAssessment.questions.map((question) => (
         <fieldset key={question.id} disabled={busy}>
           <legend>{question.question}</legend>

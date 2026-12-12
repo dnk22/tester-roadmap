@@ -18,7 +18,7 @@ Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 
 **Website:** WEB-02 đã merge vào `main`, bổ sung dashboard và khung Học tập / Ôn tập / Luyện tập trên nền static WEB-01. Ba bản Demo vẫn hoạt động; chưa xuất bản bài học chính thức. **Chương trình đào tạo:** tạm dừng ở 01 Roadmap Architecture; 02 Competency Matrix và các mục 03–07 sẽ tiếp tục sau khi Web Core được nghiệm thu.
 
-BE-01 nối đăng ký, đăng nhập và đăng xuất email/mật khẩu với Supabase Auth khi môi trường có cấu hình. Không gửi email xác minh (không SMTP). Tiến độ khách vẫn ở trình duyệt; không chuyển vào tài khoản và chưa lưu tiến độ khi đăng nhập. Demo không tính vào tiến độ chính thức.
+Data Core là mặc định: Guest học và lưu tiến độ bằng IndexedDB trên từng origin; Account dùng Supabase khi có URL và publishable key hợp lệ. Đăng ký thử nhập dữ liệu IndexedDB của Guest một lần; đăng nhập tài khoản đã có không nhập. Dữ liệu Demo không tính vào tiến độ chính thức. Không đọc hoặc di chuyển dữ liệu LocalStorage learning cũ.
 
 ## Chạy website
 
@@ -67,11 +67,12 @@ Import GitHub repo `dnk22/tester-roadmap` và đặt:
 | Output Directory | `dist` |
 | Production Branch | `main` |
 
-Website build HTML/CSS/JS tĩnh, không adapter Vercel, SSR, Functions, biến môi trường bắt buộc hay domain hardcode. Không commit `dist/` hoặc `.vercel/`. Không cần `vercel.json`. Vercel Production theo `main`, Integration Preview theo `dev`; feature branch có thể có preview riêng. Cả hai dùng cùng project. Mỗi origin có dữ liệu Guest local riêng. Auth Preview chỉ kết nối Supabase DEV. Không cấu hình hoặc mở đăng ký trên Production trong BE-01.
+Website build HTML/CSS/JS tĩnh, không adapter Vercel, SSR, Functions, biến môi trường bắt buộc hay domain hardcode. Không commit `dist/` hoặc `.vercel/`. Không cần `vercel.json`. Vercel Production theo `main`, Integration Preview theo `dev`; feature branch có thể có preview riêng. Cả hai dùng cùng project. Mỗi origin có dữ liệu Guest local riêng. Auth Preview chỉ kết nối Supabase DEV. Build có cùng runtime trên mọi môi trường; không cấu hình hay triển khai Production trong BE-02.10.
 
-### Supabase Auth (BE-01)
+### Supabase Auth và Data Core
 
 - [Thiết lập Supabase Local, DEV và Vercel Preview](engineering/be-01-auth-setup.md)
+- [Data runtime và kiểm thử BE-02.10](engineering/be-02.10-data-runtime.md)
 - [Bằng chứng và giới hạn BE-01](engineering/be-01-implementation-report.md)
 
 ## Engineering & handoff

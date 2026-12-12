@@ -133,14 +133,6 @@ export const messages = {
     "Đăng nhập bằng email và mật khẩu. Bạn vẫn có thể học không cần tài khoản.",
     "Sign in with email and password. You can still learn without an account.",
   ],
-  keepProgress: [
-    "Tiến độ khách vẫn được giữ",
-    "Your guest progress stays here",
-  ],
-  importNote: [
-    "Tiến độ khách vẫn ở trình duyệt này. Hiện chưa chuyển hoặc lưu tiến độ vào tài khoản.",
-    "Guest progress stays in this browser. It is not imported or saved to an account yet.",
-  ],
   displayName: ["Tên hiển thị", "Display name"],
   namePlaceholder: ["Tên của bạn", "Your name"],
   password: ["Mật khẩu", "Password"],
@@ -197,14 +189,6 @@ export const messages = {
     "You are signed out in this browser, but server revocation could not be confirmed.",
   ],
   retrySession: ["Kiểm tra lại phiên đăng nhập", "Retry session check"],
-  accountProgressUnavailable: [
-    "Tiến độ tài khoản chưa được lưu. Tiến độ khách sẽ hiện lại sau khi bạn đăng xuất.",
-    "Account progress is not saved yet. Your guest progress returns when you sign out.",
-  ],
-  progressSessionUnknown: [
-    "Chưa xác định được phiên đăng nhập nên tiến độ chưa được lưu.",
-    "The session is not confirmed yet, so progress was not saved.",
-  ],
   hasAccount: ["Đã có tài khoản?", "Already have an account?"],
   noAccount: ["Chưa có tài khoản?", "Don't have an account?"],
   guestContinue: [
@@ -256,8 +240,6 @@ export const messages = {
     "Rejected: quantity is outside the allowed range.",
   ],
   invalid: ["Hãy nhập một số nguyên hợp lệ.", "Enter a valid integer."],
-  savedDemo: ["Đã lưu hoàn thành Demo", "Demo completion saved"],
-  completeDemo: ["Đánh dấu hoàn thành Demo", "Mark demo complete"],
   fallback: [
     "Học liệu và câu hỏi hiện có bằng tiếng Việt.",
     "Learning content and questions are currently available in Vietnamese.",
@@ -287,65 +269,58 @@ export const messages = {
     "No official content yet. The demos below are for testing the interface and interactions.",
   ],
   level: ["Cấp độ", "Level"],
-  previewDataBlocked: [
+  dataBlocked: [
     "Chưa xác minh được phiên hoặc dữ liệu học. Tải lại để thử lại.",
     "The session or learning data could not be verified. Reload to retry.",
   ],
-  previewImportTitle: [
-    "Chuyển tiến độ khách một lần",
-    "Transfer Guest progress once",
-  ],
-  previewImportDescription: [
+  importTitle: ["Chuyển tiến độ khách một lần", "Transfer Guest progress once"],
+  importDescription: [
     "Khi tạo tài khoản, TesterLab sẽ thử chuyển dữ liệu học của khách trên trình duyệt này vào tài khoản mới một lần. Đăng nhập vào tài khoản đã có không nhập dữ liệu khách.",
     "When you create an account, TesterLab will make one attempt to transfer Guest learning data from this browser to the new account. Signing in to an existing account does not import Guest data.",
   ],
-  previewImportLimit: [
+  importLimit: [
     "Dữ liệu khách vượt giới hạn. Bạn muốn tạo tài khoản mà không nhập dữ liệu này không?",
     "Guest data exceeds the limit. Create the account without importing it?",
   ],
-  previewImportIncomplete: [
+  importIncomplete: [
     "Tài khoản đã được tạo, nhưng dữ liệu khách chưa được xác nhận đã nhập đầy đủ.",
     "Your account was created, but complete Guest import could not be confirmed.",
   ],
-  previewSyncPending: [
+  syncPending: [
     "Một số thay đổi chưa đồng bộ. Đăng xuất và bỏ các thay đổi đó? Chọn Hủy để giữ lại và thử lại.",
     "Some changes have not synced. Sign out and discard them? Cancel to keep them and retry.",
   ],
-  previewDemoData: ["Dữ liệu BE-02 · Demo", "BE-02 Data · Demo"],
-  previewRecordOpen: ["Ghi nhận mở bài", "Record opening"],
-  previewDataQueued: ["Đã vào hàng đợi đồng bộ.", "Queued for sync."],
-  previewDataWriteError: [
+  demoData: ["Dữ liệu BE-02 · Demo", "BE-02 Data · Demo"],
+  recordOpen: ["Ghi nhận mở bài", "Record opening"],
+  dataWriteError: [
     "Không ghi nhận được thao tác. Kiểm tra phiên hoặc kết nối rồi thử lại.",
     "Could not record the action. Check your session or connection and retry.",
   ],
-  previewSaveBookmark: ["Lưu dấu trang", "Save bookmark"],
-  previewRemoveBookmark: ["Bỏ dấu trang", "Remove bookmark"],
-  previewNotesTitle: ["Ghi chú Demo", "Demo note"],
-  previewNotesLabel: ["Nội dung ghi chú Demo", "Demo note text"],
-  previewSaveNote: ["Lưu ghi chú Demo", "Save demo note"],
-  previewRemoveNote: ["Xóa ghi chú Demo", "Delete demo note"],
-  previewLoadData: ["Tải dữ liệu Demo", "Load demo data"],
-  previewQuizAttempts: ["Lượt nộp quiz Demo", "Demo quiz submissions"],
-  previewPracticeAttempts: [
-    "Lượt nộp thực hành Demo",
-    "Demo practice submissions",
-  ],
-  previewBookmarks: ["Dấu trang", "Bookmarks"],
-  previewArtifacts: ["Ghi chú thực hành", "Practice notes"],
-  previewOfficialCompleted: [
+  saveBookmark: ["Lưu dấu trang", "Save bookmark"],
+  removeBookmark: ["Bỏ dấu trang", "Remove bookmark"],
+  notesTitle: ["Ghi chú Demo", "Demo note"],
+  notesLabel: ["Nội dung ghi chú Demo", "Demo note text"],
+  saveNote: ["Lưu ghi chú Demo", "Save demo note"],
+  removeNote: ["Xóa ghi chú Demo", "Delete demo note"],
+  loadData: ["Tải dữ liệu Demo", "Load demo data"],
+  quizAttempts: ["Lượt nộp quiz Demo", "Demo quiz submissions"],
+  practiceAttempts: ["Lượt nộp thực hành Demo", "Demo practice submissions"],
+  bookmarks: ["Dấu trang", "Bookmarks"],
+  artifacts: ["Ghi chú thực hành", "Practice notes"],
+  officialCompleted: [
     "Bài chính thức đã hoàn thành",
     "Official lessons completed",
   ],
-  previewAttemptPending: [
+  attemptPending: [
     "Đang đồng bộ. Xem kết quả trong Tiến độ sau khi đã ghi nhận.",
     "Syncing. Check Progress for the confirmed result.",
   ],
-  previewLessonRule: [
+  lessonRule: [
     "Kết quả quiz từ 50% mới hoàn thành bài. Mở bài chỉ ghi nhận Đang học.",
     "A quiz score of at least 50% completes the lesson. Opening only records In progress.",
   ],
-  previewLessonQuiz: ["Quiz của bài Demo", "Demo lesson quiz"],
-  previewStandaloneQuiz: ["Quiz ôn tập độc lập", "Standalone review quiz"],
+  lessonQuiz: ["Quiz của bài Demo", "Demo lesson quiz"],
+  standaloneQuiz: ["Quiz ôn tập độc lập", "Standalone review quiz"],
 } as const;
 export type MessageKey = keyof typeof messages;
 

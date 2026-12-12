@@ -41,7 +41,7 @@ export async function smokeIdentityTransition(page) {
       displayName: "Fixture",
     };
     const db = new UserDataDatabase();
-    const storage = createDataTransitionStorage(db, localStorage);
+    const storage = createDataTransitionStorage(db);
     let state = { status: "guest", user: null };
     const setGuest = () => {
       state = { status: "guest", user: null };
@@ -199,12 +199,10 @@ export async function smokeIdentityTransition(page) {
         expiresAt: at + 1000,
       });
       localStorage.setItem("testerlab.guest.v1", "stale-legacy-fixture");
-      const broken = createDataTransitionStorage(db, {
-        getItem: (key) => localStorage.getItem(key),
-        removeItem: () => {
-          throw new Error("fixture storage unavailable");
-        },
-      });
+      const clearCache = db.accountCache.clear;
+      db.accountCache.clear = () =>
+        Promise.reject(new Error("fixture IndexedDB write failed"));
+      const broken = createDataTransitionStorage(db);
       setGuest();
       const blockedActions = createAuthDataActions({
         auth: {
@@ -223,6 +221,7 @@ export async function smokeIdentityTransition(page) {
       const cleanupBlocked = await blockedActions.reconcile();
       const cleanupBlockedOwner = (await broken.read()).activeOwner;
       const preservedCache = await db.accountCache.count();
+      db.accountCache.clear = clearCache;
       const recovered = await actions.reconcile();
       const recoveredCache = await db.accountCache.count();
 
@@ -276,7 +275,10 @@ export async function smokeIdentityTransition(page) {
   assert.equal(result.loggedOut.status, "READY");
   assert.equal(result.logoutCleanup, 0);
   assert.equal(result.login.status, "READY");
-  assert.deepEqual(result.loginCleanup, [0, null]);
+  assert.deepEqual(result.loginCleanup, [
+    0,
+    "legacy-fixture-without-rewriting-preferences",
+  ]);
   assert.equal(result.reload.status, "READY");
   assert.equal(result.reloadCleanup, 0);
   assert.deepEqual(result.cleanupBlocked, {

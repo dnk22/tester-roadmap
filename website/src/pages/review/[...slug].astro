@@ -1,10 +1,9 @@
 ---
-import PreviewDemoSlot from "../../components/demo-data/PreviewDemoSlot.astro";
+import DemoDataPanel from "../../components/demo-data/DemoDataPanel.tsx";
 import type { InferGetStaticPropsType } from "astro";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import DemoNotice from "../../components/common/DemoNotice.astro";
 import RelatedSections from "../../components/common/RelatedSections.astro";
-import DemoQuestion from "../../components/quiz/DemoQuestion.tsx";
 import { getRelatedLinks, getRouteSlug } from "../../config/navigation.ts";
 import { getSiteContent } from "../../utils/siteContent.ts";
 
@@ -24,24 +23,13 @@ export async function getStaticPaths() {
 }
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { set, links } = Astro.props;
-const [question] = set.questions;
-if (
-  !question ||
-  set.status !== "demo" ||
-  set.questions.length !== 1 ||
-  question.type !== "single-choice"
-) {
-  throw new Error(
-    `${set.id} · WEB-01 review supports only one demo single-choice question; full rendering requires WEB-04.`,
-  );
-}
+if (set.status !== "demo")
+  throw new Error(`${set.id} · Published questions require WEB-04.`);
 ---
 
 <StarlightPage frontmatter={{ title: set.title, tableOfContents: false }}>
   <DemoNotice />
   <h2>Thử một câu hỏi</h2>
-  <PreviewDemoSlot page="review">
-    <DemoQuestion question={question} client:load />
-  </PreviewDemoSlot>
+  <DemoDataPanel page="review" client:load />
   <RelatedSections current="review" links={links} />
 </StarlightPage>
