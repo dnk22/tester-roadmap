@@ -1,4 +1,4 @@
-# CONTENT-ARCH — Content Architecture v0.8
+# CONTENT-ARCH — Content Architecture v0.9
 
 **Date:** 2026-12-12  
 **Design status:** provisional baseline agreed by PO; evolving specification.  
@@ -25,7 +25,7 @@ The PO agrees provisionally to the 15 Knowledge Domains in [Knowledge Domains](c
 
 ## 3. Architecture direction to elaborate (not implementation-ready)
 
-Target conceptual hierarchy: Knowledge Domain -> Module -> Lesson. Optional difficulty, careerStages, prerequisites, skills, order and references; exact names, types, allowed values and ID formats not yet approved; primary hierarchy/cardinalities agreed in CA-02.1. Category groupings are navigation aids, not levels. Separate content identity from slug, order, language and user progress.
+Target conceptual hierarchy: Knowledge Domain -> Module -> Lesson. Primary hierarchy/cardinalities agreed in CA-02.1; logical metadata and semantic identity agreed in [CA-02.2 Content Identity & Metadata v0.1](content-architecture/content-metadata.md). Exact physical schemas, ID allocation and versioning remain pending. Category groupings are navigation aids, not levels. Separate content identity from slug, order, language and user progress.
 
 Retain Astro/Starlight and Git-based Markdown/MDX/YAML/JSON for lesson content as the working direction from prior discussion; evaluate precise schemas and safe authoring before final approval. The centralized Question Bank target is DB-backed, administered through CMS; do not treat Git JSON as the permanent independent question source. Exact delivery/build/runtime boundaries and timing of CMS versus seed/import authoring remain OPEN. Prefer native content rendering with registered interactive components and typed configurations over arbitrary custom component imports; future CMS should use data contracts, not arbitrary executable MDX. No CMS implementation authorized yet; its question-bank administration scope and timing require approval. One centralized Question Bank for Learn and Review; distinct Assessment definition; every lesson ends with a random quiz drawn from its domain/module/lesson. Existing BE-02 >=50% threshold is unchanged, but LESSON+ALL exact-set completion contract needs explicit revision for random subsets; see Learning Content Framework. Practice Definition references reusable engine/config; inline illustrative interactions do not automatically count as practice attempts. Backend grading needs a versioned assessment/content manifest; publication and deployment coordination still open. Official content may be published incrementally after its required product capabilities, content and release scope are accepted; see section 4A.
 
@@ -38,7 +38,7 @@ See [Learning Content Framework v0.4](content-architecture/learning-content-fram
 | ID | Topic | Design state |
 |---|---|---|
 | CA-01 | Curriculum, Knowledge Domains, boundaries, Detailed Module Tree and Learning Paths | Provisional domains/reference register agreed; Newbie (9) and Foundation (7) module trees agreed; learning content framework agreed; first-slice lesson design pending; other domains deferred |
-| CA-02 | Lesson Content Model, Markdown/MDX, interactive block registry and navigation | CA-02.1 revised hierarchy/sidebar direction agreed; CA-02.2 identity/metadata next; detailed routing/rendering pending |
+| CA-02 | Lesson Content Model, Markdown/MDX, interactive block registry and navigation | CA-02.1 hierarchy and CA-02.2 identity/metadata agreed; CA-02.3 navigation/routing next; rendering pending |
 | CA-03 | Question Bank and Assessment Definition | Centralized DB/CMS target; random lesson and module completion quizzes agreed; lesson/module >=50% and all published lessons + module pass agreed; schema, sampling, state/version and grading contracts pending |
 | CA-04 | Practice Definition and Engine Registry | Direction proposed; schema and engine families pending |
 | CA-05 | Media, References and PDF Resources | Pending; existing authoring guide baseline |
@@ -46,7 +46,7 @@ See [Learning Content Framework v0.4](content-architecture/learning-content-fram
 | CA-07 | Publication Pipeline and Assessment Manifest | Pending |
 | CA-08 | Content Validation, future CMS compatibility and final acceptance | Pending |
 
-Sequence is discussion order, not eight executable task IDs. Next discussion: CA-02.2 content identity/metadata, then CA-02.3 navigation and first Newbie/Foundation lesson slice, then assessment, practice, resources, versioning/publication/validation required for that slice. Other domain module trees deferred. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
+Sequence is discussion order, not eight executable task IDs. Next discussion: CA-02.3 navigation/routing, then lesson architecture and first Newbie/Foundation lesson slice, then assessment, practice, resources, versioning/publication/validation required for that slice. Other domain module trees deferred. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
 
 ## 4A. Incremental product delivery — PO decision 2026-12-12
 
@@ -73,7 +73,7 @@ Per PO 2026-12-12 architecture parity policy: no speculative legacy runtime, bac
 4. Commit docs-only updates to dev on current expected HEAD, preserving agent checkpoint/status updates. No need to wait for all CA topics to finish to record design decisions. Reconcile conflicting design notes via explicit revision, not silent rewrite. Prior versions remain in Git history.
 5. Implementation Status for CONTENT-ARCH remains DRAFT until an explicit implementation scope is approved. Individual bounded slices may be approved and executed before the entire architecture/curriculum is finalized. Design agreement or a commit does not authorize Mít. Only explicit PO approval of the slice implementation scope/revision, dependencies, acceptance criteria and execution queue entry permits coding. If implementation begins, use normal approved immutable revision protocol.
 
-Canonical working docs: this index, [Knowledge Domains](content-architecture/knowledge-domains.md), [Reference Frameworks](content-architecture/reference-frameworks.md), [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md), [Learning Content Framework](content-architecture/learning-content-framework.md), and [Content Hierarchy](content-architecture/content-hierarchy.md). Add other topic documents when discussed, not empty placeholders. Keep historical approved WEB/BE specs intact; record changed direction here and explicit applicability notes in current guides.
+Canonical working docs: this index, [Knowledge Domains](content-architecture/knowledge-domains.md), [Reference Frameworks](content-architecture/reference-frameworks.md), [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md), [Learning Content Framework](content-architecture/learning-content-framework.md), [Content Hierarchy](content-architecture/content-hierarchy.md), and [Content Identity & Metadata](content-architecture/content-metadata.md). Add other topic documents when discussed, not empty placeholders. Keep historical approved WEB/BE specs intact; record changed direction here and explicit applicability notes in current guides.
 
 ## 7. Revision / decision log
 
@@ -87,5 +87,6 @@ Canonical working docs: this index, [Knowledge Domains](content-architecture/kno
 | v0.6 | 2026-12-12 | Module Summary + cumulative Module Review approved; random end-of-lesson quiz filtered by domain and lesson; centralized DB-backed Question Bank with CMS admin authoring target; BE-02 random-assessment contract impact recorded | PO agreed product direction; detailed schema, sampling, grading and CMS timing OPEN; DRAFT |
 | v0.7 | 2026-12-12 | Combine module overview and summary at start; remove trailing summary; lesson quiz by domain/module/lesson, illustrative 5 questions; module quiz by domain/module; respective completion purpose | PO agreed structure; exact counts, module threshold and prerequisites OPEN; DRAFT |
 | v0.8 | 2026-12-12 | Revised CA-02.1 hierarchy/sidebar direction accepted; lesson quiz >=50%; module requires all published lessons completed AND module quiz >=50%; no quiz access gate or practice gate | PO agreed design; exact metadata, routing, assessment count/sampling and persistence OPEN; DRAFT |
+| v0.9 | 2026-12-12 | CA-02.2 M01–M13 semantic ID, logical metadata, publication states, Git curriculum + DB question bank/derived Content Registry and no duplicate content agreed | PO agreed logical design; physical schema/sync/routing OPEN; DRAFT |
 
-Detailed lesson tree, final taxonomy identifiers, relationships, UI/URL conventions, content schema, assessment publishing, engine contract and acceptance not yet approved. No app code, migration or CI configuration changes in v0.1–v0.8.
+Detailed lesson tree, physical identity allocation/schema, UI/URL conventions, assessment publishing, engine contract and acceptance not yet approved. No app code, migration or CI configuration changes in v0.1–v0.9.
