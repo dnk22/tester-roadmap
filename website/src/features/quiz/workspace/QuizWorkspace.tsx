@@ -1,0 +1,272 @@
+import { useEffect, useId, useRef, useState } from "react";
+import { t } from "../../../i18n/messages.ts";
+import { QuizCarousel, QuizNavigator } from "./QuizNavigator.tsx";
+import { QuizQuestion } from "./QuizQuestion.tsx";
+import { quizSubmission, readQuizDraft } from "./quizDraft.ts";
+import type {
+  QuizWorkspaceProps,
+  QuizWorkspaceResult,
+} from "./quizPresentation.ts";
+import "./quizWorkspace.css";
+
+export default function QuizWorkspace(props: QuizWorkspaceProps) {
+  return <Workspace key={props.assignment.attemptId} {...props} />;
+}
+
+function Workspace({
+  assignment,
+  content,
+  locale,
+  draft,
+  onDraftChange,
+  onSubmit,
+  onRetry,
+  bookmarks,
+  resolveInternalHref,
+}: QuizWorkspaceProps) {
+  const [outcome, setOutcome] = useState<QuizWorkspaceResult>();
+  const [pending, setPending] = useState<"submit" | "retry">();
+  const [error, setError] = useState<"submit" | "retry">();
+  const inFlight = useRef(false);
+  const questionHeading = useRef<HTMLHeadingElement>(null);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  const moveFocus = useRef(false);
+  const titleId = useId();
+  const questionId = useId();
+  const { questions, attemptId, purpose } = assignment;
+  const { activeIndex, answers } = readQuizDraft(assignment, draft);
+  const question = questions[activeIndex];
+  const result = outcome?.result;
+
+  useEffect(() => {
+    if (moveFocus.current) {
+      moveFocus.current = false;
+      questionHeading.current?.focus();
+    }
+  }, [activeIndex]);
+
+  useEffect(() => {
+    if (result) resultHeading.current?.focus();
+  }, [result]);
+
+  const title = t(
+    purpose === "LESSON_QUIZ"
+      ? "quizKnowledgeCheck"
+      : purpose === "MODULE_QUIZ"
+        ? "learningChapterQuiz"
+        : "quizCustom",
+    locale,
+  );
+
+  if (!question)
+    return (
+      <p className="tl-alert tl-alert-warning">
+        {t("quizUnavailable", locale)}
+      </p>
+    );
+
+  const presentation = Object.hasOwn(content, question.questionId)
+    ? content[question.questionId]
+    : undefined;
+  const nav = {
+    questions,
+    active: activeIndex,
+    locale,
+    answers,
+    onNavigate: navigate,
+  };
+  const selection = answers.get(question.questionId) ?? [];
+  const feedback = result?.questionResults.find(
+    (entry) => entry.questionId === question.questionId,
+  );
+  const request = quizSubmission(assignment, answers);
+  const isBookmarked =
+    bookmarks?.questionIds.includes(question.questionId) ?? false;
+
+  function navigate(index: number) {
+    const next = questions[index];
+    if (!next) return;
+    if (index === activeIndex) {
+      questionHeading.current?.focus();
+      return;
+    }
+    moveFocus.current = true;
+    onDraftChange({
+      attemptId,
+      activeQuestionId: next.questionId,
+      answers: Object.fromEntries(answers),
+    });
+  }
+
+  async function submit() {
+    if (!request || inFlight.current || outcome) return;
+    inFlight.current = true;
+    setError(undefined);
+    setPending("submit");
+    try {
+      const submitted = await onSubmit(request);
+      if (submitted.result.attemptId !== attemptId)
+        throw new Error("Result does not match this assignment.");
+      setOutcome(submitted);
+    } catch {
+      setError("submit");
+    } finally {
+      inFlight.current = false;
+      setPending(undefined);
+    }
+  }
+
+  async function retry() {
+    if (!onRetry || inFlight.current || !outcome) return;
+    inFlight.current = true;
+    setError(undefined);
+    setPending("retry");
+    try {
+      await onRetry();
+    } catch {
+      setError("retry");
+    } finally {
+      inFlight.current = false;
+      setPending(undefined);
+    }
+  }
+
+  return (
+    <section
+      className={`quiz-workspace not-content ${purpose === "LESSON_QUIZ" ? "quiz-workspace-compact" : ""}`}
+      aria-labelledby={titleId}
+      lang={locale}
+    >
+      <div className="quiz-layout tl-card">
+        <header className="quiz-header">
+          <h2 id={titleId}>{title}</h2>
+          {result ? (
+            <div className="quiz-overview" aria-live="polite">
+              <h3 ref={resultHeading} tabIndex={-1}>
+                {t("quizResults", locale)}
+              </h3>
+              <p>
+                <strong>
+                  {new Intl.NumberFormat(locale, {
+                    style: "percent",
+                    maximumFractionDigits: 1,
+                  }).format(result.score / 100)}
+                </strong>
+                {result.passed !== null && (
+                  <span className="tl-badge">
+                    {t(result.passed ? "quizPassed" : "quizNotPassed", locale)}
+                  </span>
+                )}
+              </p>
+            </div>
+          ) : (
+            <div className="quiz-overview">
+              <label htmlFor={`${titleId}-progress`}>
+                {t("quizAnswered", locale)}: {answers.size} / {questions.length}
+              </label>
+              <progress
+                id={`${titleId}-progress`}
+                className="tl-progress"
+                max={questions.length}
+                value={answers.size}
+              />
+            </div>
+          )}
+        </header>
+        <div className="quiz-nav-slot">
+          <QuizNavigator {...nav} />
+        </div>
+        <div className="quiz-main">
+          <div className="quiz-question-header">
+            <h3 id={questionId} ref={questionHeading} tabIndex={-1}>
+              {t("quizQuestion", locale)} {activeIndex + 1} / {questions.length}
+            </h3>
+            {bookmarks && (
+              <button
+                type="button"
+                className="tl-button secondary"
+                aria-pressed={isBookmarked}
+                onClick={() =>
+                  bookmarks.onChange(question.questionId, !isBookmarked)
+                }
+              >
+                <span aria-hidden="true">{isBookmarked ? "★" : "☆"}</span>
+                {t("quizBookmark", locale)}
+              </button>
+            )}
+          </div>
+          <QuizQuestion
+            question={question}
+            content={presentation}
+            inputName={questionId}
+            locale={locale}
+            selected={feedback?.selectedAnswerIds ?? selection}
+            disabled={!!pending || !!result}
+            feedback={feedback}
+            explanation={outcome?.explanations?.[question.questionId]}
+            resolveInternalHref={resolveInternalHref}
+            onSelect={(ids) => {
+              if (inFlight.current || result) return;
+              const next = new Map<string, readonly string[]>(answers);
+              next.set(question.questionId, ids);
+              onDraftChange({
+                attemptId,
+                activeQuestionId: question.questionId,
+                answers: Object.fromEntries(next),
+              });
+            }}
+          />
+          <QuizCarousel {...nav} />
+          <footer className="quiz-footer">
+            {error && (
+              <p className="tl-alert tl-alert-error" role="alert">
+                {t(
+                  error === "submit" ? "quizSubmitError" : "quizRetryError",
+                  locale,
+                )}
+              </p>
+            )}
+            {pending && (
+              <p role="status">
+                {t(
+                  pending === "submit" ? "quizSubmitting" : "quizRetrying",
+                  locale,
+                )}
+              </p>
+            )}
+            {!result && (
+              <>
+                {!request && (
+                  <p className="tl-muted">
+                    {t("quizSubmitIncomplete", locale)}
+                  </p>
+                )}
+                <button
+                  type="button"
+                  className="tl-button"
+                  disabled={!request || !!pending}
+                  onClick={() => void submit()}
+                >
+                  {t(
+                    error === "submit" ? "quizRetrySubmission" : "quizSubmit",
+                    locale,
+                  )}
+                </button>
+              </>
+            )}
+            {result && onRetry && (
+              <button
+                type="button"
+                className="tl-button"
+                disabled={!!pending}
+                onClick={() => void retry()}
+              >
+                {t("quizRetry", locale)}
+              </button>
+            )}
+          </footer>
+        </div>
+      </div>
+    </section>
+  );
+}
