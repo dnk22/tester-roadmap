@@ -173,6 +173,16 @@ try {
 
   // The same build served from an unapproved host still uses the old Guest
   // path and never runs the cutover. Use a separate origin, not a query flag.
+  await page.goto(`${origin}/register/`);
+  const importCopy = page.locator("[data-auth-import-copy]");
+  await importCopy.locator('[data-ui-text="previewImportTitle"]').waitFor();
+  assert.match(await importCopy.textContent(), /tài khoản mới một lần/);
+  await page.goto(`${alternate}/register/`);
+  await importCopy.locator('[data-ui-text="importNote"]').waitFor();
+  assert.equal(
+    await importCopy.locator('[data-ui-text="previewImportTitle"]').count(),
+    0,
+  );
   await page.goto(`${alternate}/learn/demo/`);
   await page.locator("[data-lesson-completion]").waitFor();
   await page.waitForFunction(

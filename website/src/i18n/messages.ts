@@ -291,6 +291,14 @@ export const messages = {
     "Chưa xác minh được phiên hoặc dữ liệu học. Tải lại để thử lại.",
     "The session or learning data could not be verified. Reload to retry.",
   ],
+  previewImportTitle: [
+    "Chuyển tiến độ khách một lần",
+    "Transfer Guest progress once",
+  ],
+  previewImportDescription: [
+    "Khi tạo tài khoản, TesterLab sẽ thử chuyển dữ liệu học của khách trên trình duyệt này vào tài khoản mới một lần. Đăng nhập vào tài khoản đã có không nhập dữ liệu khách.",
+    "When you create an account, TesterLab will make one attempt to transfer Guest learning data from this browser to the new account. Signing in to an existing account does not import Guest data.",
+  ],
   previewImportLimit: [
     "Dữ liệu khách vượt giới hạn. Bạn muốn tạo tài khoản mà không nhập dữ liệu này không?",
     "Guest data exceeds the limit. Create the account without importing it?",

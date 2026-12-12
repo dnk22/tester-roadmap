@@ -26,7 +26,7 @@ import {
   {register && (
     <Alert class="import-note">
       <Info size={20} aria-hidden="true" />
-      <div>
+      <div data-auth-import-copy>
         <strong>
           <UiText k="keepProgress" />
         </strong>
@@ -136,6 +136,7 @@ import {
     registerWithPreviewData,
     signInWithPreviewData,
   } from "../../features/demo-data/previewAuth.ts";
+  import { isIsolatedLearningOrigin } from "../../features/demo-data/originGate.ts";
   import { LOCALE_CHANGED } from "../../i18n/locales.ts";
   const form = document.querySelector<HTMLFormElement>("[data-auth-form]");
   const fields = form?.querySelector<HTMLFieldSetElement>("[data-auth-fields]");
@@ -157,6 +158,23 @@ import {
     (mode === "login" || mode === "register")
   ) {
     const registration = mode === "register";
+    if (registration && isIsolatedLearningOrigin()) {
+      const copy = form
+        .closest("[data-auth-card]")
+        ?.querySelector("[data-auth-import-copy]");
+      const replacements = {
+        keepProgress: "previewImportTitle",
+        importNote: "previewImportDescription",
+      } as const;
+      for (const [previous, current] of Object.entries(replacements)) {
+        const text = copy?.querySelector<HTMLElement>(
+          `[data-ui-text="${previous}"]`,
+        );
+        if (!text) continue;
+        text.dataset.uiText = current;
+        text.textContent = translate(current);
+      }
+    }
     const returnPath = safeReturnPath(
       new URLSearchParams(location.search).get("returnTo"),
     );
