@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"button"> {
+  selected?: boolean;
+  class?: string;
+}
+const { selected = false, class: className, ...attrs } = Astro.props;
+---
+
+<button
+  {...attrs}
+  type="button"
+  data-dropdown-item
+  class:list={["tl-dropdown-item", className]}
+  aria-pressed={selected}
+>
+  <span class="tl-dropdown-item-icon">
+    <slot name="icon" />
+  </span>
+  <span class="tl-dropdown-item-body">
+    <slot />
+  </span>
+  <span class="tl-dropdown-check" aria-hidden="true">
+    ✓
+  </span>
+</button>

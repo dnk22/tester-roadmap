@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+_renders/
+*.tmp
+.supabase/
+supabase/supabase.lock

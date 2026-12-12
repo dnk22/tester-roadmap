@@ -1,0 +1,76 @@
+---
+import { Globe, ChevronDown } from "@lucide/astro";
+import Dropdown from "../ui/Dropdown.astro";
+import DropdownItem from "../ui/DropdownItem.astro";
+import UiText from "../ui/UiText.astro";
+---
+
+<Dropdown id="language-options" label="Ngôn ngữ" class="language-selector">
+  <Fragment slot="trigger">
+    <Globe size={17} aria-hidden="true" />
+    <span data-locale-code>VI</span>
+    <ChevronDown size={13} aria-hidden="true" class="language-chevron" />
+  </Fragment>
+  <div class="tl-dropdown-heading">
+    <UiText k="language" />
+  </div>
+  <DropdownItem data-select-locale="vi" selected>
+    <span slot="icon">VI</span>
+    <strong>Tiếng Việt</strong>
+    <small>Vietnamese</small>
+  </DropdownItem>
+  <DropdownItem data-select-locale="en">
+    <span slot="icon">EN</span>
+    <strong>English</strong>
+    <small>Tiếng Anh</small>
+  </DropdownItem>
+</Dropdown>
+<script>
+  import {
+    LOCALE_CHANGED,
+    normalizeLocale,
+    setLocale,
+  } from "../../i18n/locales.ts";
+  import { currentLocale } from "../../i18n/client.ts";
+  import { t } from "../../i18n/messages.ts";
+  const root = document.querySelector<HTMLElement>(".language-selector");
+  if (root) {
+    const trigger = root.querySelector("[data-dropdown-trigger]");
+    const update = () => {
+      const locale = currentLocale();
+      const code = root.querySelector("[data-locale-code]");
+      if (code) code.textContent = locale.toUpperCase();
+      trigger?.setAttribute("aria-label", t("language", locale));
+      for (const item of root.querySelectorAll<HTMLButtonElement>(
+        "[data-select-locale]",
+      ))
+        item.setAttribute(
+          "aria-pressed",
+          String(item.dataset.selectLocale === locale),
+        );
+    };
+    update();
+    root.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const item = event.target.closest<HTMLElement>("[data-select-locale]");
+      if (item) setLocale(normalizeLocale(item.dataset.selectLocale));
+    });
+    window.addEventListener(LOCALE_CHANGED, update);
+  }
+</script>
+<style>
+  @media (width < 480px) {
+    .language-chevron {
+      display: none;
+    }
+  }
+  @media (width < 360px) {
+    :global(.language-selector .tl-dropdown-trigger) {
+      padding-inline: 8px;
+      gap: 4px;
+    }
+    :global(.language-selector .tl-dropdown-trigger > svg:first-child) {
+      display: none;
+    }
+  }
+</style>

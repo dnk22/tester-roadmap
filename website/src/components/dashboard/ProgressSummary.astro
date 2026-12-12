@@ -1,0 +1,90 @@
+---
+import { ChartNoAxesCombined } from "@lucide/astro";
+import { t } from "../../i18n/messages.ts";
+import type { ProgressCatalog } from "../../utils/progressCatalog.ts";
+import Button from "../ui/Button.astro";
+import Card from "../ui/Card.astro";
+import ProgressBar from "../ui/ProgressBar.astro";
+import UiText from "../ui/UiText.astro";
+
+interface Props {
+  catalog: Pick<ProgressCatalog, "lessons" | "questions" | "practices">;
+}
+
+const { catalog } = Astro.props;
+const metrics = [
+  { key: "lessons", message: "metricLessons" },
+  { key: "questions", message: "metricQuestions" },
+  { key: "practices", message: "metricPractices" },
+] as const;
+const totals = metrics.map(({ key, message }) => ({
+  message,
+  total: catalog[key].filter((item) => !item.demo).length,
+}));
+---
+
+<Card class="progress-summary" aria-labelledby="dashboard-progress-title">
+  <h2 id="dashboard-progress-title">
+    <ChartNoAxesCombined size={19} aria-hidden="true" />
+    <UiText k="yourProgress" />
+  </h2>
+  {totals.every(({ total }) => total === 0) && (
+    <p>
+      <UiText k="progressNothingPublished" />
+    </p>
+  )}
+  {totals.map(({ message, total }) => (
+    <div class="metric">
+      <div class="metric-label">
+        <UiText k={message} />
+        {/* Official per-user counts are not available in the Demo runtime. */}
+        <strong>{total === 0 ? "0/0" : `—/${total}`}</strong>
+      </div>
+      {total === 0 && (
+        <ProgressBar
+          label={t(message, "vi")}
+          data-ui-aria={message}
+          aria-valuetext="0/0"
+        />
+      )}
+    </div>
+  ))}
+  <Button href="/progress/">
+    <UiText k="viewProgress" />
+  </Button>
+</Card>
+
+<style>
+  .progress-summary {
+    display: grid;
+    gap: 16px;
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+  }
+  h2 svg {
+    color: var(--tl-accent);
+  }
+  p,
+  .metric-label {
+    font-size: 13px;
+    color: var(--tl-muted);
+  }
+  .metric {
+    display: grid;
+    gap: 6px;
+  }
+  .metric-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .metric-label strong {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--tl-text);
+  }
+</style>

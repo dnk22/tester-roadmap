@@ -1,0 +1,72 @@
+---
+title: Demo · Từ yêu cầu đến phản hồi
+description: Bản thử Markdown, MDX, hình ảnh, nguồn tham khảo và tương tác.
+lessonId: demo-request-response
+phaseId: phase-01
+order: 1
+status: demo
+references:
+  - title: Overview of HTTP
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+    type: documentation
+    provider: MDN
+    language: en
+    access: free
+    importance: optional
+    description: Tài liệu tham khảo về luồng request và response.
+---
+
+import { Image } from "astro:assets";
+import DemoNotice from "../../../components/common/DemoNotice.astro";
+import DemoResponse from "../../../components/learning/DemoResponse.tsx";
+import DemoLessonLinks from "../../../components/learning/DemoLessonLinks.astro";
+import illustration from "../../../assets/learning/phase-01/demo-request-response/request-illustration.svg";
+import diagram from "../../../assets/learning/phase-01/demo-request-response/request-flow.svg";
+
+<DemoNotice />
+
+## Tình huống minh họa
+
+Ví dụ giả lập: người dùng yêu cầu xem số lượng sản phẩm. Tester đối chiếu **yêu cầu gửi đi** và **dữ liệu trả về**, không chỉ nhìn mã trạng thái. Demo này không gửi HTTP request thật.
+
+<figure>
+  <Image
+    src={illustration}
+    alt="Hai thẻ trình duyệt và máy chủ đại diện cho hai đầu gửi và nhận"
+    loading="lazy"
+  />
+  <figcaption>Minh họa tự vẽ cho dữ liệu mô phỏng.</figcaption>
+</figure>
+
+## Sơ đồ request và response
+
+<figure>
+  <Image
+    src={diagram}
+    alt="Trình duyệt gửi request đến máy chủ, máy chủ trả response về trình duyệt"
+    loading="lazy"
+  />
+  <figcaption>Request đi từ trình duyệt; response quay trở lại.</figcaption>
+</figure>
+
+| Quan sát | Giá trị mẫu     | Đối chiếu                          |
+| -------- | --------------- | ---------------------------------- |
+| Request  | GET /demo/items | Đúng tài nguyên cần đọc            |
+| Response | 200 OK          | Request thành công ở mức giao thức |
+| Dữ liệu  | quantity = 2    | Có đúng với yêu cầu không?         |
+
+```json title="Phản hồi JSON mô phỏng"
+{
+  "quantity": 2
+}
+```
+
+## Thử tương tác
+
+<DemoResponse client:load />
+
+[Đọc thêm fixture Markdown](/learn/demo-markdown/) để đối chiếu định dạng.
+
+## Nguồn tham khảo và liên kết
+
+<DemoLessonLinks />

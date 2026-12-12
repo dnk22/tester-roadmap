@@ -1,0 +1,74 @@
+---
+import EmptyState from "../ui/EmptyState.astro";
+import UiText from "../ui/UiText.astro";
+import { getSectionItems } from "../../config/navigation.ts";
+import type { SiteContent } from "../../utils/siteContent.ts";
+import ContentList from "./ContentList.astro";
+
+interface Props {
+  section: "review" | "practice";
+  content: SiteContent;
+}
+const { section, content } = Astro.props;
+const items = getSectionItems(content, section);
+const official = items.filter(({ status }) => status === "published");
+const demos = items.filter(({ status }) => status === "demo");
+const count =
+  section === "review"
+    ? content.review
+        .filter(({ data }) => data.status === "published")
+        .reduce((sum, { data }) => sum + data.questions.length, 0)
+    : official.length;
+const noun = section === "review" ? "câu hỏi" : "bài luyện tập";
+---
+
+{official.length ? (
+  <>
+    <p>
+      <strong>{count}</strong> {noun} đã xuất bản.
+    </p>
+    {content.levels.map((level) => {
+      const rows = content.phases
+        .filter(({ levelId }) => levelId === level.id)
+        .map((phase) => ({
+          phase,
+          entries: official.filter(({ phaseId }) => phaseId === phase.id),
+        }))
+        .filter(({ entries }) => entries.length > 0);
+      return (
+        rows.length > 0 && (
+          <section>
+            <h2>
+              Level {level.order} · {level.title}
+            </h2>
+            {rows.map(({ phase, entries }) => (
+              <>
+                <h3>{phase.title}</h3>
+                <ContentList items={entries} />
+              </>
+            ))}
+          </section>
+        )
+      );
+    })}
+  </>
+) : (
+  <EmptyState>
+    <UiText k="officialEmpty" />
+  </EmptyState>
+)}
+
+{demos.length > 0 && (
+  <section aria-labelledby="demo-catalog">
+    <h2 id="demo-catalog">
+      <UiText k="demoGroup" />
+    </h2>
+    <ContentList items={demos} />
+  </section>
+)}
+
+<style>
+  section {
+    margin-block: 24px;
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+import RelatedSections from "../common/RelatedSections.astro";
+import LessonReferences from "./LessonReferences.astro";
+import { getRelatedLinks } from "../../config/navigation.ts";
+import { getSiteContent } from "../../utils/siteContent.ts";
+const content = await getSiteContent();
+const lesson = content.learn.find(({ href }) => href === Astro.url.pathname);
+---
+
+{lesson && (
+  <Fragment>
+    <LessonReferences references={lesson.data.references} />
+    <RelatedSections
+      current="learn"
+      links={getRelatedLinks([lesson.data.lessonId], content)}
+    />
+  </Fragment>
+)}

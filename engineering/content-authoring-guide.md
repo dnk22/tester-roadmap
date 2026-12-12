@@ -1,0 +1,88 @@
+# Engineering — Content Authoring Guide v1.15
+
+## 1. Purpose and publication
+
+Website is the primary, detailed learning experience, not a PDF viewer. Lessons teach Vietnamese readers from zero IT experience to independent testing practice. The currently implemented 5-level/12-phase taxonomy is historical baseline only. PO agreed a provisional skill-oriented 15-domain target in [CONTENT-ARCH v0.18](../sources/specifications/content-architecture.md). Follow the evolving target for design discussions; do not change runtime taxonomy, author official curriculum or invent module/lesson scope until applicable implementation/content approval. Demo fixtures are labeled and excluded from formal learning progress and official counts. Curriculum/lesson review precedes publication. PO decision 2026-12-12: Newbie and Foundation first, official authoring starts after WEB-03/04/05/06 Web Core acceptance, then approved module slices beginning N01; no need to complete all domains before release. Other domains deferred. Follow CONTENT-ARCH section 4A.
+
+PDF knowledge summary is a compact offline review document: key concepts, definitions, core examples/tables/diagrams and takeaway checklist as appropriate. It need not duplicate every web paragraph or interactive demo. It must be consistent with the approved lesson/module. Architecture/specification PDFs remain full specifications. Root sources/ contains Markdown for PDFs; root docs/ only PDF. Lesson text belongs in website/src/content/docs/learn/. Pin approved module PDF summary and source in Overview when available (WEB-03).
+
+## 2. Lesson convention
+
+Use [Product Terminology](../sources/specifications/content-architecture/product-terminology.md) for learner-facing labels, localized descriptive titles and feedback. Do not expose technical IDs, architecture labels, dev fixtures or raw errors. Public navigation follows [CA-02.3](../sources/specifications/content-architecture/navigation-routing.md). Distinguish educational simulations from development demos; future Mock Exams are out of scope.
+
+Follow [CA-02.4 Lesson Architecture](../sources/specifications/content-architecture/lesson-architecture.md). A lesson should answer what, why, how and how to apply knowledge in testing. Start with introduction and objectives. Interleave theory with relevant examples, visuals, diagrams, code and simulations immediately at the concept being taught; do not separate theory and examples into two distinct blocks. Include tester perspective and common mistakes when useful. End with key takeaways, relevant references and related practice/resources, then mandatory Knowledge Check, before previous/next links. Do not force empty sections, fixed length or unnecessary simulations.
+
+Vietnamese learning prose must be natural and readable, retaining necessary English professional terms and immediately following them with the Vietnamese meaning/explanation in parentheses rendered in a smaller, legible text size. Apply when introducing a term and where clarification is useful; avoid redundant repetition that impedes reading. English learning prose uses normal English terminology without compulsory Vietnamese glosses. Do not replace approved product navigation labels with technical architecture terms. Preserve the existing explicit Vietnamese fallback for unavailable translations. Exact reusable inline markup/component and typography token are pending implementation; glosses remain accessible text, not hover-only or image text. Define jargon before use; distinguish examples from standards, approximations from guarantees, symptoms from proven root cause. Use short paragraphs, headings and comparison tables; no walls of text or decorative images. Avoid claiming that completion equals professional seniority.
+
+## 3. Authoring and relationships
+
+Follow [CA-06 Versioning & Internationalization](../sources/specifications/content-architecture/versioning-i18n.md): stable IDs across locale, semantic versions only for substantive changes, current assessment version for module scope, question needs-review, no historical regrading. VI canonical learning content first; optional EN reviewed against current version, explicit coherent VI fallback. Preserve quiz assignment/version and compatible practice state on locale switch.
+
+Prefer .md for static content, .mdx for components. Target logical frontmatter follows [CA-02.2 Content Identity & Metadata](../sources/specifications/content-architecture/content-metadata.md): id, moduleId, slug, title, description, order, status and optional fields as applicable. Existing phaseId/lessonId conventions remain implemented legacy until approved refactor; exact physical schema follows implementation. Stable IDs link questions and practices, not duplicated prose. Add lesson, local assets, references, question data and practice metadata/component if needed; navigation derives from metadata. A question or lab may not reference unpublished/nonexistent material unless isolated demo fixtures. Avoid broken links, duplicate IDs and unapproved publication.
+
+## 4. Visual Learning
+
+Follow [CA-05 Media, References & PDF Resources](../sources/specifications/content-architecture/media-references-pdf.md): static Git/Astro assets, external videos, shared logical references and optional PDF summaries; exact delivery paths pending. Lesson PDF not required; Module Summary PDF encouraged, Domain Summary PDF after domain completion.
+
+Follow [CA-02.5 Interactive Content Architecture](../sources/specifications/content-architecture/interactive-content-architecture.md). Embed meaningful interactions at the corresponding concept, use registered typed components, isolated local state and static explanatory fallback; no inline practice submissions or completion effects. Implement only interactions required by approved slices. No arbitrary code from CMS/config.
+
+| Media | Use |
+|---|---|
+| Illustration | Hardware, network, real-world concept |
+| Diagram | Flow, sequence, architecture, state, ERD |
+| Screenshot | Tool UI, request/response, defect evidence |
+| Comparison table | Similar concepts or decisions |
+| Interactive demo | Explore a concept with changing input |
+| Video | Supplement or demonstrate a workflow |
+
+Prefer original visuals, self-drawn SVG and Mermaid exported SVG. Use WebP for photos/illustrations, PNG for screenshots if needed. Target asset path to be finalized for domain/module/lesson; current phase-based paths remain until approved refactor; shared visuals under src/assets/shared/. Use descriptive filenames, meaningful alt text, caption and source/license attribution when applicable. Diagram labels readable on mobile and in light/dark. Do not copy images from courses without permission; do not hotlink or imply AI illustrations are real evidence. Screenshots must remove personal data and secrets; use demo systems.
+
+Use responsive image dimensions, appropriate compression/lazy loading and avoid loading large video by default. Video generally external link; optional user-initiated embed, no autoplay. Do not commit full third-party videos. Place inline simulations directly alongside the relevant explanation; larger workflow/sandbox belongs in Practice. Clearly label simulated HTTP/data; do not suggest it sends real requests.
+
+## 5. References
+
+Use the shared CA-05 logical reference model for Lesson, Question feedback and Practice; no separate reference management subsystem.
+
+Use official documentation/standards first, then reputable articles, videos, courses, books and practice resources. Core knowledge should be available without buying a course. Required means essential and should be accessible; paid courses are optional/recommended supplements. Verify URL, relevance, language, access and version before publication; never invent author/date/duration. Link, paraphrase and cite; do not reproduce paid lessons or proprietary exam banks.
+
+Example frontmatter (illustrative, schema finalization belongs to milestones):
+
+```yaml
+references:
+  - title: HTTP Overview
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+    type: documentation
+    provider: MDN
+    language: en
+    access: free
+    importance: recommended
+    description: Tổng quan về giao thức HTTP.
+```
+
+Types: documentation, article, video, course, book, practice-resource, internal. Access: free, paid, mixed, unknown. Importance: required, recommended, optional. Optional durationMinutes/author/publishedAt/verifiedAt only if verified. Internal links use stable route/ID conventions. Check external link manually when publishing; avoid making all builds depend on flaky external networks.
+
+## 6. Quiz and Practice
+
+[Learning Content Framework](../sources/specifications/content-architecture/learning-content-framework.md) governs each module. Lesson content and lesson quiz required; Question Bank is the only source for Learn and Review, logically organized by domain and classified by lesson. Each module begins with a combined Module Overview/knowledge summary and references/links to its lessons, followed by ordered lessons, and ends with a cumulative Module Quiz (Module Review); no separate trailing Module Summary. Every lesson ends with a small random completion quiz from the centralized Question Bank filtered by domain/module/lesson (default 5, configurable per CA-03). Module Quiz samples the same bank by domain/module across its lessons and evaluates module completion. Overview and module quiz are not ordinary lessons. Optional internal practice and references/external practice remain unchanged. The centralized question bank target is DB-backed and CMS-administered; exact schema, CMS timing and authoring/import path remain open. Lesson completion requires the full assigned lesson quiz >=50%; module completion requires all published lessons completed and designated module quiz >=50%. Quiz access not gated on all lessons; practice optional. Follow [CA-03 Question Bank & Assessment](../sources/specifications/content-architecture/question-bank-assessment.md): Module Quiz default 10 configurable, at least one question per published lesson; random without duplicates, fixed assigned sets, no publication with insufficient eligible questions. Target authoring inventory 10–15 per lesson when count is 5, not a mandatory quota. Physical persistence/API/version rules remain open. Each question has a unique ID, clear stem, options, correctAnswers and an explanation. Distractors should test misconceptions, not tricks. Match question difficulty to learning objective. Add relevant verified further-reading links in quiz explanations where available, and in lessons. Multiple-choice must make selection instructions clear; do not use ambiguous single-choice. Single Choice and Multiple Choice only in MVP; safe limited Markdown and exact-match equal-weight grading. Custom Quiz may show per-question feedback; designated Lesson/Module Quiz feedback follows full submission. Validated import or minimal Question CMS first; no full CMS prerequisite. Quiz is self-study, not secure examination.
+
+Follow [CA-04 Practice Architecture](../sources/specifications/content-architecture/practice-architecture.md): developer-authored FE features grouped by simulator/sandbox/editor/project, canonical Git definition, allowlisted typed registry, reuse actual components and no Practice CMS Builder. Automatic account grading is independently backend-validated; self-assessment and unassessed exercises accurately labeled. Internal practice is optional. When absent, provide relevant external practice or reference links; do not create an artificial lab or claim completion from clicking a link. Flag missing suitable resources rather than invent links. Practice requires a defined objective, requirement, task, example data and reset when stateful. Include hint/solution or rubric when useful. Intentional defects are isolated and documented in solutions, not in core site. A learner may discover a valid unexpected defect: accept evidence rather than assuming the seeded list is exhaustive. No real credentials, production requests or personal data. Link back to relevant lessons; explain limitations of simulations.
+
+## 7. Content Quality Gate
+
+[CA-08 Content Validation & Acceptance](../sources/specifications/content-architecture/validation-acceptance.md) is the agreed five-gate acceptance policy. Review actual learning quality, question pedagogy, interactive accuracy, applicable technical/security regression and publication readiness. Record evidence and N/A reasons, no waivers for blocking defects. First selected slice Newbie/N01; no authoring until explicit scope approval.
+
+Follow [CA-07 Content Publication Pipeline](../sources/specifications/content-architecture/content-publication.md): generated manifest, derived registry, validated bank import and eligible assessment coverage, reviewed incremental release, no automatic hosted PROD writes from build, explicit PO release approval. Physical tooling and cutover remain pending.
+
+Before publishing, verify:
+- Facts against credible sources; terminology and examples correct for level.
+- Introduction, objectives, theory, summary, references complete.
+- Examples, visuals and relevant interactive simulations interleaved with the concept they explain; no separated theory/examples section or unnecessary advanced scope.
+- Vietnamese natural prose retains professional English terms with immediately following smaller, legible Vietnamese parenthetical explanations; English prose normal.
+- Tester Perspective where appropriate, common misconceptions corrected.
+- Images clear, attributed/licensed, accessible and responsive; links verified.
+- Every lesson has a random question-bank quiz scoped to its domain/module/lesson; every module has combined overview/summary and cumulative module completion quiz; quiz answers/explanations and relevant links independently checked; optional internal lab requirements/tasks/reset sound, or relevant external resources supplied.
+- No missing assets, duplicate IDs, broken internal links or unapproved scope; learner-facing product terminology and localization correct; no development fixtures or unfinished features in official navigation.
+- Render in light/dark and mobile; review content, not only build success. For interactive blocks verify model correctness, config validation, useful feedback, reset where appropriate, keyboard/accessibility, isolated state and readable static fallback.
+- PDF summary consistent with web content and pinned only if approved.
+
+Review each official lesson with Product Owner/architect; preserve changelog for approved changes. WEB-01 only tests capability using explicit demos. Full authoring UI helpers and published course content come later.

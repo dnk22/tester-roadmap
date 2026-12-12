@@ -1,0 +1,51 @@
+---
+import { getSection } from "../../config/navigation.ts";
+const section = getSection(Astro.url.pathname);
+---
+
+<div
+  class:list={["content-columns", { workspace: section?.id === "practice" }]}
+>
+  <slot name="right-sidebar" />
+  <div class="content-body">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .content-columns {
+    --tl-panel-width: 220px;
+    --sl-content-pad-x: clamp(24px, 2.8vw, 40px);
+    --sl-content-margin-inline: auto;
+    --sl-content-width: 880px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .workspace {
+    --tl-panel-width: 340px;
+    --sl-content-pad-x: clamp(16px, 2vw, 24px);
+    --sl-content-width: none;
+  }
+  .content-body {
+    min-width: 0;
+  }
+  @media (width >= 1024px) {
+    .content-columns:has(> :global(aside details[open])) {
+      grid-template-columns: minmax(0, 1fr) var(--tl-panel-width);
+    }
+    .content-columns > :global(aside) {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .content-body {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+  @media (width < 1024px) {
+    .content-columns {
+      --sl-content-pad-x: 16px;
+    }
+  }
+</style>

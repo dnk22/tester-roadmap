@@ -1,0 +1,110 @@
+---
+import UiText from "../ui/UiText.astro";
+import {
+  BookOpen,
+  ClipboardList,
+  FlaskConical,
+  ChartNoAxesCombined,
+} from "@lucide/astro";
+import {
+  getRelatedLinks,
+  getSection,
+  SECTIONS,
+} from "../../config/navigation.ts";
+
+const path = Astro.url.pathname;
+const section = getSection(path);
+const content = Astro.locals.testerContent;
+const lesson = content?.learn.find(({ href }) => href === path);
+const review = content?.review.find(({ href }) => href === path);
+const practice = content?.practice.find(({ href }) => href === path);
+const lessonIds = lesson
+  ? [lesson.data.lessonId]
+  : review?.data.lessonId
+    ? [review.data.lessonId]
+    : (practice?.data.lessonIds ?? []);
+const phase =
+  lesson?.data.phaseId ??
+  review?.phaseId ??
+  practice?.phaseId ??
+  content?.phases.find(
+    ({ id }) => content.phasePages[section?.id ?? "learn"][id] === path,
+  )?.id;
+const links = content ? getRelatedLinks(lessonIds, content, phase) : {};
+const icons = {
+  learn: BookOpen,
+  review: ClipboardList,
+  practice: FlaskConical,
+};
+---
+
+<nav
+  aria-label="Khu vực website"
+  data-ui-aria="navigation"
+  class="section-links"
+>
+  {SECTIONS.map(({ id, href }) => {
+    const Icon = icons[id];
+    return (
+      <a
+        href={id === section?.id ? href : (links[id] ?? href)}
+        aria-current={id === section?.id ? "true" : undefined}
+      >
+        <Icon size={17} aria-hidden="true" />
+        <UiText k={id} />
+      </a>
+    );
+  })}
+  <a
+    href="/progress/"
+    aria-current={path === "/progress/" ? "true" : undefined}
+  >
+    <ChartNoAxesCombined size={17} aria-hidden="true" />
+    <span>
+      <UiText k="progress" />
+    </span>
+  </a>
+</nav>
+
+<style>
+  .section-links {
+    display: flex;
+    gap: 4px;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding-inline: 10px;
+    border-radius: 8px;
+    color: var(--tl-text);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a:hover {
+    background: var(--tl-surface);
+  }
+  a[aria-current] {
+    background: var(--tl-accent-surface);
+    color: var(--tl-accent);
+    font-weight: 700;
+  }
+  @media (1024px <= width < 1200px) {
+    a {
+      padding-inline: 8px;
+      font-size: 13px;
+      gap: 5px;
+    }
+  }
+  @media (width < 1024px) {
+    .section-links {
+      display: grid;
+    }
+    a {
+      min-height: 44px;
+    }
+  }
+</style>

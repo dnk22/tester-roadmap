@@ -1,0 +1,18 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import AreaCatalog from "../../components/common/AreaCatalog.astro";
+import { getSiteContent } from "../../utils/siteContent.ts";
+
+const content = await getSiteContent();
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Luyện tập",
+    description:
+      "Bài luyện tập dùng dữ liệu mô phỏng, thực hiện ngay trong trình duyệt.",
+    tableOfContents: false,
+  }}
+>
+  <AreaCatalog section="practice" content={content} />
+</StarlightPage>

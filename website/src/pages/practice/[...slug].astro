@@ -1,0 +1,34 @@
+---
+import DemoDataPanel from "../../components/demo-data/DemoDataPanel.tsx";
+import type { InferGetStaticPropsType } from "astro";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import DemoNotice from "../../components/common/DemoNotice.astro";
+import { getRouteSlug } from "../../config/navigation.ts";
+import { getSiteContent } from "../../utils/siteContent.ts";
+
+export async function getStaticPaths() {
+  const content = await getSiteContent();
+  return content.practice.map(({ data, href }) => ({
+    params: { slug: getRouteSlug(href, "practice") },
+    props: { practice: data },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { practice } = Astro.props;
+if (practice.status !== "demo")
+  throw new Error(`${practice.id} · Published labs require WEB-05.`);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: practice.title,
+    description: practice.description,
+    tableOfContents: false,
+  }}
+>
+  <DemoNotice />
+  <section aria-labelledby="demo-workspace">
+    <h2 id="demo-workspace">Không gian thực hành</h2>
+    <DemoDataPanel page="practice" client:load />
+  </section>
+</StarlightPage>

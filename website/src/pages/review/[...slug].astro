@@ -1,0 +1,35 @@
+---
+import DemoDataPanel from "../../components/demo-data/DemoDataPanel.tsx";
+import type { InferGetStaticPropsType } from "astro";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import DemoNotice from "../../components/common/DemoNotice.astro";
+import RelatedSections from "../../components/common/RelatedSections.astro";
+import { getRelatedLinks, getRouteSlug } from "../../config/navigation.ts";
+import { getSiteContent } from "../../utils/siteContent.ts";
+
+export async function getStaticPaths() {
+  const content = await getSiteContent();
+  return content.review.map(({ data, href, phaseId }) => ({
+    params: { slug: getRouteSlug(href, "review") },
+    props: {
+      set: data,
+      links: getRelatedLinks(
+        data.lessonId ? [data.lessonId] : [],
+        content,
+        phaseId,
+      ),
+    },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { set, links } = Astro.props;
+if (set.status !== "demo")
+  throw new Error(`${set.id} · Published questions require WEB-04.`);
+---
+
+<StarlightPage frontmatter={{ title: set.title, tableOfContents: false }}>
+  <DemoNotice />
+  <h2>Thử một câu hỏi</h2>
+  <DemoDataPanel page="review" client:load />
+  <RelatedSections current="review" links={links} />
+</StarlightPage>

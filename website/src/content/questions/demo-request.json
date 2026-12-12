@@ -1,0 +1,24 @@
+{
+  "id": "demo-request-set",
+  "slug": "demo",
+  "title": "Demo · Đọc kết quả mô phỏng",
+  "lessonId": "demo-request-response",
+  "status": "demo",
+  "questions": [
+    {
+      "id": "demo-request-q1",
+      "type": "single-choice",
+      "question": "Khi phản hồi mô phỏng có status 200, bằng chứng nào xác nhận nội dung đúng yêu cầu?",
+      "options": [
+        { "id": "status-only", "text": "Chỉ cần thấy status 200." },
+        {
+          "id": "compare-body",
+          "text": "So sánh dữ liệu phản hồi với kết quả mong đợi."
+        },
+        { "id": "refresh", "text": "Tải lại trang mà không đọc dữ liệu." }
+      ],
+      "correctAnswers": ["compare-body"],
+      "explanation": "Status 200 cho biết request thành công ở mức giao thức. Muốn biết kết quả đúng nghiệp vụ, phải đối chiếu dữ liệu phản hồi với kết quả mong đợi."
+    }
+  ]
+}

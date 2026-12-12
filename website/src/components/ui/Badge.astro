@@ -1,0 +1,13 @@
+---
+interface Props {
+  tone?: "neutral" | "accent";
+  class?: string;
+}
+const { tone = "neutral", class: className } = Astro.props;
+---
+
+<small
+  class:list={["tl-badge", tone === "accent" && "tl-badge-accent", className]}
+>
+  <slot />
+</small>
