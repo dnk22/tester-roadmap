@@ -1,4 +1,4 @@
-# Engineering — Development Workflow v1.4
+# Engineering — Development Workflow v1.5
 
 Effective after WEB-02 merge. This is the current Git/CI/delivery policy and supersedes historical WEB-01/02 branch instructions. It does not alter approved curriculum or decide the backend provider.
 
@@ -39,6 +39,8 @@ Milestone names above are examples, not new scope approvals. Keep main and dev l
 For ordinary feature PRs, squash or merge according to repository settings and review agreement. For dev-to-main releases and main-to-dev synchronization, prefer a merge commit to preserve ancestry; do not repeatedly squash long-lived branches.
 
 ## 4. CI and validation
+
+Follow [CA-08 Content Validation & Acceptance](../sources/specifications/content-architecture/validation-acceptance.md): risk-based regression in addition to mandatory CI, five quality gates, record actual evidence and N/A reasons, no waiver for blocking defects. PASS WITH CONDITIONS only for explicitly accepted noncritical residual issues. First slice Newbie/N01 selected; implementation plan pending approval.
 
 Website CI runs on pull requests targeting dev/main, pushes to both branches, and manual dispatch. No path filters so the validate check is produced even for documentation-only PRs. Cancel obsolete runs for the same event/ref; unrelated branches and PRs do not cancel each other. Existing pinned action revisions, Node and pnpm remain unchanged. Read-only workflow permissions; no backend credentials needed for the current static build.
 
