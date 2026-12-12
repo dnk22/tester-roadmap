@@ -1,6 +1,6 @@
-# WEB-06 — Integrated Web Core v1.0
+# WEB-06 — Integrated Web Core v1.1
 
-Date: 2026-12-13 ICT. PO approves ENG-04 INT-08 WC01–WC26, 28-checkpoint roadmap (23 existing + five WEB-06). Design complete; WEB-06.1–.5 remain DRAFT, not executable. Only Stage A WEB-05.1–.4 approved under WEB-05 v1.1. No official content, hosted migrations, DEV cutover, PROD settings change or release authority. ENG-04 v1.0 is binding target architecture; existing integrated evidence/revisions immutable.
+Date: 2026-12-13 ICT. PO approves ENG-04 INT-08 WC01–WC26, 28-checkpoint roadmap (23 existing + five WEB-06). Design complete; WEB-06.1–.5 remain DRAFT, not executable. Only Stage A WEB-05.1–.4 approved under WEB-05 v1.1. No official content, hosted migrations, DEV cutover, PROD settings change or release authority. ENG-04 v1.1 is binding target architecture; existing integrated evidence/revisions immutable.
 
 ## Scope and sequence
 
@@ -49,4 +49,4 @@ Reuse CA-08 five quality gates, risk-based regression, existing frozen install/c
 
 Mandatory done: WEB-03/04/05 accepted, 22-table target/15-store Dexie v2 verified, critical journeys and shared rules/security/publication validated, no legacy active runtime, all applicable CI green, actual DEV deployment compatible with exact candidate and approved fixture context, fixture isolation, architect review and PO acceptance. Record SHA/PR/CI/deployment/environment/evidence/limitations/N/A and residual issues. PASS, PASS WITH CONDITIONS only noncritical explicitly accepted, FAIL for blockers; no waiver of data loss, unauthorized access, incorrect grading/progress, incompatible contract or unavailable required quiz/core journey. Acceptance does not authorize official content or main release.
 
-ABUSE-01 separate DRAFT design after ENG-04, may discuss while Stage A executes; assess dependency impact before affected implementation. Public launch gate separately approved, including reviewed abuse controls. N01 official content only after Web Core acceptance and separate module-specific PO scope. Main release always separately authorized.
+PO amendment 2026-12-13 ICT: ABUSE-01 remains DRAFT and is deferred until WEB-06.5 Web Core acceptance; not an execution or acceptance dependency for Web Core. Existing security controls, hard payload/count/timeout limits and acceptance criteria remain binding. Public launch gate separately approved, including reviewed abuse controls. N01 official content only after Web Core acceptance and separate module-specific PO scope. Main release always separately authorized.
