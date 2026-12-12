@@ -1,0 +1,118 @@
+---
+import { t } from "../../i18n/messages.ts";
+import LearningBreadcrumbs from "./LearningBreadcrumbs.astro";
+import type { LessonPage } from "./learningPage.ts";
+
+interface Props {
+  page: LessonPage;
+}
+const { page } = Astro.props;
+const { content, locale, previous, next } = page;
+const { description, difficulty, estimatedMinutes } = content.entry;
+const difficultyKeys = {
+  beginner: "learningBeginner",
+  intermediate: "learningIntermediate",
+  advanced: "learningAdvanced",
+} as const;
+---
+
+<article class="lesson-layout" lang={locale}>
+  <header>
+    <LearningBreadcrumbs {...page} />
+    {content.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
+    <p lang={content.contentLocale}>{description}</p>
+    {(difficulty || estimatedMinutes !== undefined) && (
+      <dl aria-label={t("learningMetadata", locale)} class="lesson-metadata">
+        {difficulty && (
+          <div>
+            <dt>{t("learningDifficulty", locale)}</dt>
+            <dd>{t(difficultyKeys[difficulty], locale)}</dd>
+          </div>
+        )}
+        {estimatedMinutes !== undefined && (
+          <div>
+            <dt>{t("learningDuration", locale)}</dt>
+            <dd>
+              {estimatedMinutes} {t("learningMinutes", locale)}
+            </dd>
+          </div>
+        )}
+      </dl>
+    )}
+    <slot name="bookmark" />
+    <slot name="progress" />
+  </header>
+  <div class="lesson-body" lang={content.contentLocale}>
+    <slot />
+  </div>
+  <slot name="references" />
+  <slot name="related-practice" />
+  <slot name="knowledge-check" />
+  <slot name="navigation">
+    {(previous || next) && (
+      <nav class="lesson-nav" aria-label={t("learningLessonNav", locale)}>
+        {previous && (
+          <a href={previous.href} rel="prev">
+            <span>{t("prev", locale)}</span>
+            <span lang={previous.locale}>{previous.title}</span>
+          </a>
+        )}
+        {next && (
+          <a href={next.href} rel="next">
+            <span>{t("next", locale)}</span>
+            <span lang={next.locale}>
+              {next.kind === "chapter-quiz"
+                ? t("learningChapterQuiz", locale)
+                : next.title}
+            </span>
+          </a>
+        )}
+      </nav>
+    )}
+  </slot>
+</article>
+
+<style>
+  .lesson-layout {
+    overflow-wrap: anywhere;
+    min-inline-size: 0;
+  }
+  .lesson-body {
+    margin-block-start: 1.5rem;
+  }
+  .lesson-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+  }
+  .lesson-metadata :is(dt, dd) {
+    margin: 0;
+  }
+  .lesson-metadata dt {
+    color: var(--tl-muted);
+  }
+  .lesson-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 2rem;
+    border-block-start: 1px solid var(--tl-border);
+    padding-block-start: 1rem;
+  }
+  .lesson-nav a {
+    flex: 1 1 14rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem;
+    border: 1px solid var(--tl-border);
+    border-radius: var(--tl-radius-md);
+  }
+  .lesson-nav a[rel="next"] {
+    margin-inline-start: auto;
+  }
+  .lesson-nav a:focus-visible {
+    outline: 2px solid var(--tl-accent);
+    outline-offset: 2px;
+  }
+</style>
