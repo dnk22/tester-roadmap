@@ -41,13 +41,5 @@ jobs:
           node-version-file: website/.node-version
       - name: Check demo SQL against source data
         run: node website/scripts/verify-demo-registry.mjs
-      - name: Start isolated local stack
-        run: npx --yes supabase@3.6.0 start >"$RUNNER_TEMP/testerlab-supabase-start.log"
-      - name: Rebuild database and run pgTAP
-        run: |
-          npx --yes supabase@3.6.0 db reset --no-seed
-          npx --yes supabase@3.6.0 test db
-          npx --yes supabase@3.6.0 db advisors --fail-on error
-      - name: Stop local stack
-        if: always()
-        run: npx --yes supabase@3.6.0 stop --no-backup
+      - name: Replay migrations, run pgTAP and check Advisors on an isolated database
+        run: bash supabase/ci/run-database-ci.sh
