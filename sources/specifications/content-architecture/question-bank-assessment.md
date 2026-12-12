@@ -1,4 +1,4 @@
-# CA-03 — Question Bank & Assessment v0.3
+# CA-03 — Question Bank & Assessment v0.4
 
 Date: 2026-12-12. PO approved QB01–QB21 and the logical architecture below. Design only; CONTENT-ARCH remains DRAFT for implementation. Applies to Newbie and Foundation first, then subsequent approved module slices. This supersedes earlier OPEN logical sampling/count/grading proposals in Learning Content Framework, Content Hierarchy, Content Metadata and Navigation & Routing; physical contracts, implementation and version/publication details remain OPEN.
 
@@ -50,9 +50,9 @@ Lesson progress stays monotonic under BE-02: passing its designated quiz complet
 
 ## 6. Guest, Account, security
 
-Published Question Bank readable by Guest/Account under narrowly scoped public content API grants; draft/archived and nonpublished ancestors not publicly accessible. Guest uses downloaded published questions, local random assignment/grading and IndexedDB progress/history; may call Content API, never Account User Data API. Account uses Supabase RPC to authorize/select and persist minimal assignment bound to UID/attemptId and question versions. Submit attemptId and full answers; server verifies exact assigned set/version/ownership, grades, updates progress/statistics transactionally with idempotency; do not accept arbitrary client-selected subsets, scores or completion state. Existing authenticated read policies, private schemas, explicit grants/RLS, owner isolation and no privileged client keys remain binding. Admin mutations authorized separately; no broad anonymous access to user data. Self-study answers available for guest local grading and feedback are not secret; no anti-cheat/secure exam claims. Guest import remains one-shot and self-reported; exact module-pass import validation and assignment expiry/cleanup, offline/reload/identity transitions, revision handling and API shapes remain OPEN. No extra exam/session framework.
+Published Question Bank presentation-only via narrowly scoped public content API; exclude correct IDs, explanation and answer-bearing translations until grading. Guest samples/assigns locally, calls public read-only grade_quiz with full local assigned question IDs/versions/answers, receives server grading and feedback, persists local progress/history/pass atomically in IndexedDB only after success. No offline grading, anonymous Auth, Guest server assignment or User Data writes. Account uses authenticated create/restore and submit RPC with authoritative UID-bound fixed snapshot; exact assigned set/ownership/version validation, transactional grading and persistence. Both share private server grading; Guest stale/ineligible version rejects whole submission, restart explicitly, no silent substitution. Public grader permits repeated answer harvesting, not secure examination; Guest local assignment and import remain self-reported. Existing RLS/grants/private schemas/owner isolation and authorized admin tooling binding. See WEB-04 v1.3 and ENG-04 INT-04 v0.3. No additional implementation authority.
 
-CA-06 agrees fixed authoritative assignment snapshots, grade by assigned version, old module assessment pass not applicable to newer scope, and explicit restart on unavailable/expired snapshot. Translation must match assigned version; no resampling on language switch. Exact storage, expiry/cleanup and read-model needs-review/mode semantics pending physical contracts.
+CA-06 agrees fixed Account authoritative assignment snapshots, Guest current-version-only server grading and explicit mismatch restart (PO amendment), old module assessment pass not applicable to newer scope, and explicit restart on unavailable/expired snapshot. Translation must match assigned version; no resampling on language switch. Exact storage, expiry/cleanup and read-model needs-review/mode semantics pending physical contracts.
 
 ## 7. CMS and first slice
 
@@ -84,8 +84,10 @@ Replace LEVEL/PHASE scopes with DOMAIN/MODULE; retain LESSON/GLOBAL. Revise LESS
 | QB14 | Custom Quiz may give per-question feedback |
 | QB15 | Equal weight, exact match, no partial credit |
 | QB16 | No time limit or product retry limit |
-| QB17 | Guest local, Account server-side grading |
+| QB17 | Guest and Account server-side grading; Guest local persistence, Account server persistence (PO amendment 2026-12-13) |
 | QB18 | Account assignment authorized server-side |
 | QB19 | Durable Module Quiz pass independent of history |
 | QB20 | Validated import first or minimal CMS; no comprehensive CMS prerequisite |
 | QB21 | Mock Exam out of MVP |
+
+Revision v0.4 (2026-12-13 ICT): PO replaces Guest offline/local grading with online read-only server grading, presentation-only public bank, unchanged local persistence and Account authoritative submission. ABUSE-01 deferred system-wide design.
