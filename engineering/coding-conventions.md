@@ -50,7 +50,7 @@ After WEB-02, main is the production/release branch and dev is the integration/p
 
 ## 8. Shared UI and locale conventions
 
-UI primitives live in components/ui; layout and feature components compose them. Reuse first; no feature dependencies from UI primitives. Astro-first, shared CSS classes for React; extract only with actual reuse. Use design tokens, native controls, keyboard/focus, visible states and reduced motion. Separate styles/tokens.css, foundation.css and ui.css. Use typed i18n messages for UI labels and feedback; locale preference is independent of guest data. Vietnamese content fallback is explicit; no duplicate curriculum IDs. Do not fork Starlight theme or search.
+UI primitives live in components/ui; layout and feature components compose them. Reuse first; no feature dependencies from UI primitives. Astro-first, shared CSS classes for React; extract only with actual reuse. Use design tokens, native controls, keyboard/focus, visible states and reduced motion. Separate styles/tokens.css, foundation.css and ui.css. Use typed i18n messages for UI labels and feedback; follow [Product Terminology](../sources/specifications/content-architecture/product-terminology.md) in all learner-facing UI, with descriptive localized titles and no raw implementation errors, technical IDs, development fixtures or unfinished features in published content; locale preference is independent of guest data. Vietnamese content fallback is explicit; no duplicate curriculum IDs. Do not fork Starlight theme or search.
 
 ## 9. FE architecture decision — retain Astro + Starlight + React
 

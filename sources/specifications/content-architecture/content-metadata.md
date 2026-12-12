@@ -1,4 +1,4 @@
-# CA-02.2 — Content Identity & Metadata v0.1
+# CA-02.2 — Content Identity & Metadata v0.2
 
 Date: 2026-12-12. PO approved M01–M13 from CA-02.2. Logical contract and direction agreed; physical TypeScript/Zod/PostgreSQL schema, file layout, publication and implementation tasks pending. CONTENT-ARCH remains DRAFT for execution.
 
@@ -41,4 +41,4 @@ Git-authored domain/module metadata, Overview and lesson Markdown/MDX, practice 
 | M12 | AGREED | No unnecessary metadata |
 | M13 | AGREED | No duplicated independent Git/DB curriculum |
 
-Next: CA-02.3 Navigation & Routing. See [Content Hierarchy](content-hierarchy.md) and [Learning Content Framework](learning-content-framework.md).
+CA-02.3 [Navigation & Routing](navigation-routing.md) and [Product Terminology](product-terminology.md) agreed. Public localized titles are descriptive; internal IDs and parent relationships unchanged. Next: CA-02.4 Lesson Architecture. See [Content Hierarchy](content-hierarchy.md) and [Learning Content Framework](learning-content-framework.md).
