@@ -25,6 +25,49 @@ async function open(page, scenario) {
   );
 }
 
+function luminance(channels) {
+  const [r, g, b] = channels.map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+async function assertVietnameseGloss(page) {
+  const glossary = page.locator(".term-gloss");
+  assert.equal(await glossary.textContent(), " (phân tích giá trị biên)");
+  assert.equal(await glossary.getAttribute("lang"), "vi");
+  const styles = await glossary.evaluate((element) => {
+    const child = getComputedStyle(element);
+    const parent = getComputedStyle(element.parentElement);
+    return {
+      ratio: parseFloat(child.fontSize) / parseFloat(parent.fontSize),
+      color: child.color,
+      parentColor: parent.color,
+      backgroundToken: child.getPropertyValue("--tl-bg").trim(),
+    };
+  });
+  assert.equal(styles.ratio, 0.875);
+  assert.equal(styles.color, styles.parentColor);
+  const foreground = luminance(
+    styles.color.match(/\d+/g).slice(0, 3).map(Number),
+  );
+  const hex = styles.backgroundToken.slice(1);
+  assert.match(hex, /^(?:[0-9a-f]{3}|[0-9a-f]{6})$/i);
+  const channels =
+    hex.length === 3
+      ? [...hex].map((digit) => digit + digit)
+      : hex.match(/../g);
+  const background = luminance(
+    channels.map((channel) => parseInt(channel, 16)),
+  );
+  const [bright, dim] = [foreground, background].sort((a, b) => b - a);
+  assert.ok(
+    (bright + 0.05) / (dim + 0.05) >= 4.5,
+    "inline gloss needs normal text contrast",
+  );
+}
+
 const palettes = new Set();
 
 try {
@@ -127,6 +170,33 @@ try {
         path("finish"),
       );
       assert.equal(await page.locator('.lesson-nav a[rel="prev"]').count(), 0);
+      await assertVietnameseGloss(page);
+      const objectives = page.getByRole("region", { name: "Mục tiêu học tập" });
+      assert.deepEqual(
+        await objectives.getByRole("listitem").allTextContents(),
+        ["Kiểm tra thuật ngữ trong nội dung mẫu."],
+      );
+      assert.equal(
+        await page.getByRole("region", { name: "Ý chính cần nhớ" }).isVisible(),
+        true,
+      );
+      assert.equal(
+        await page
+          .getByRole("region", { name: "Tài liệu tham khảo" })
+          .getByRole("link", { name: "Hướng dẫn trang Starlight" })
+          .count(),
+        1,
+      );
+      const practice = page.getByRole("region", {
+        name: "Thực hành liên quan",
+      });
+      assert.equal(
+        await practice
+          .getByRole("link", { name: "Demo kiểm thử dữ liệu biên" })
+          .getAttribute("href"),
+        "/practice/demo/",
+      );
+      assert.equal(await practice.getByRole("link").count(), 1);
 
       await open(page, "english");
       assert.equal(
@@ -147,7 +217,29 @@ try {
         (await reference.getAttribute("href")) ?? "",
         /^https:\/\/starlight\.astro\.build\//,
       );
-      assert.equal(await page.locator(".lesson-body section").count(), 0);
+      assert.equal(
+        await page
+          .locator(".lesson-body")
+          .getByRole("region", { name: "References" })
+          .count(),
+        0,
+      );
+      assert.equal(await references.getByRole("link").count(), 1);
+      assert.equal(
+        await page
+          .getByRole("region", { name: "Learning objectives" })
+          .isVisible(),
+        true,
+      );
+      assert.equal(
+        await page.getByRole("region", { name: "Key takeaways" }).count(),
+        0,
+      );
+      assert.equal(
+        await page.getByRole("region", { name: "Related practice" }).count(),
+        0,
+      );
+      assert.equal(await page.locator(".term-gloss").count(), 0);
 
       const navigation = page.getByRole("navigation", {
         name: "Lesson navigation",
@@ -189,7 +281,7 @@ try {
       assert.equal(await page.locator('.lesson-nav a[rel="next"]').count(), 0);
       assert.deepEqual(errors, []);
       console.log(
-        `${width}px/${scheme}: overview, empty, MD/MDX, fallback and keyboard navigation passed`,
+        `${width}px/${scheme}: overview, MD/MDX, objectives, glossary contrast, safe resources, empty/fallback and keyboard passed`,
       );
     } finally {
       await context.close();
@@ -204,6 +296,13 @@ try {
     assert.equal(
       await page
         .getByRole("heading", { name: "Nội dung Markdown" })
+        .isVisible(),
+      true,
+    );
+    assert.equal(await page.locator(".term-gloss").isVisible(), true);
+    assert.equal(
+      await page
+        .getByRole("region", { name: "Tài liệu tham khảo" })
         .isVisible(),
       true,
     );

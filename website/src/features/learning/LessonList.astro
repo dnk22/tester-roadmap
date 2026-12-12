@@ -1,0 +1,27 @@
+---
+import type { Locale } from "../../i18n/locales.ts";
+import { t } from "../../i18n/messages.ts";
+
+interface Props {
+  kind: "objectives" | "takeaways";
+  locale: Locale;
+  items: readonly string[];
+}
+const { kind, locale, items } = Astro.props;
+const points = items.map((item) => item.trim()).filter(Boolean);
+const heading = t(
+  kind === "objectives" ? "learningObjectives" : "learningTakeaways",
+  locale,
+);
+---
+
+{points.length > 0 && (
+  <section lang={locale} aria-label={heading}>
+    <h2>{heading}</h2>
+    <ul>
+      {points.map((point) => (
+        <li>{point}</li>
+      ))}
+    </ul>
+  </section>
+)}

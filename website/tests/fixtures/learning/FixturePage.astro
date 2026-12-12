@@ -3,8 +3,17 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import LearningOverview from "../../../src/features/learning/LearningOverview.astro";
 import LessonLayout from "../../../src/features/learning/LessonLayout.astro";
+import LessonReferences from "../../../src/features/learning/LessonReferences.astro";
+import RelatedPractice from "../../../src/features/learning/RelatedPractice.astro";
 import { getLearningPage } from "../../../src/features/learning/learningPage.ts";
-import { registry, scenarios, fixtureHref } from "./catalog.ts";
+import {
+  registry,
+  scenarios,
+  fixtureHref,
+  fixturePractice,
+  fixtureResourceHref,
+} from "./catalog.ts";
+import { Content as VietnameseComponents } from "./components.vi.mdx";
 import * as IntroVietnamese from "./intro.vi.md";
 import * as IntroEnglish from "./intro.en.mdx";
 import * as FinishVietnamese from "./finish.vi.md";
@@ -27,6 +36,8 @@ const body =
       ? IntroEnglish
       : IntroVietnamese;
 const Body = body.Content;
+const showViComponents =
+  content.entry.id === "fixture-intro" && content.contentLocale === "vi";
 ---
 
 <StarlightPage
@@ -43,16 +54,21 @@ const Body = body.Content;
   {page.kind === "lesson" ? (
     <LessonLayout {page}>
       <Body />
-      {locale === "en" && !content.isFallback && (
-        <section slot="references" aria-labelledby="fixture-references">
-          <h2 id="fixture-references">References</h2>
-          <p>
-            <a href="https://starlight.astro.build/guides/pages/">
-              Starlight page guide
-            </a>
-          </p>
-        </section>
-      )}
+      {showViComponents && <VietnameseComponents />}
+      <LessonReferences
+        slot="references"
+        references={page.content.entry.references}
+        {locale}
+        contentLocale={content.contentLocale}
+        resolveInternalHref={fixtureResourceHref}
+      />
+      <RelatedPractice
+        slot="related-practice"
+        practices={showViComponents ? fixturePractice : []}
+        {locale}
+        contentLocale={content.contentLocale}
+        resolveInternalHref={fixtureResourceHref}
+      />
     </LessonLayout>
   ) : (
     <LearningOverview {page} />
