@@ -94,6 +94,7 @@ end;
 $function$;
 alter function private.open_lesson_impl(text, uuid) owner to testerlab_writer;
 revoke all on function private.open_lesson_impl(text, uuid) from public, anon, authenticated;
+grant execute on function private.open_lesson_impl(text, uuid) to authenticated;
 revoke create on schema private from testerlab_writer;
 revoke testerlab_writer from current_user;
 
@@ -107,5 +108,4 @@ as $function$
 $function$;
 revoke all on function api.open_lesson(text, uuid) from public, anon, authenticated;
 grant usage on schema private to authenticated;
-grant execute on function private.open_lesson_impl(text, uuid) to authenticated;
 grant execute on function api.open_lesson(text, uuid) to authenticated;
