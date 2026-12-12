@@ -1,4 +1,4 @@
-# CONTENT-ARCH — Content Architecture v0.22
+# CONTENT-ARCH — Content Architecture v0.23
 
 **Date:** 2026-12-12  
 **Design status:** provisional baseline agreed by PO; evolving specification.  
@@ -55,7 +55,7 @@ See [Media, References & PDF Resources v0.1](content-architecture/media-referenc
 
 ### 3G. Practice architecture (AGREED)
 
-See [Practice Architecture v0.1](content-architecture/practice-architecture.md). PRA01–35: component-driven developer-authored FE features, feature-first organization by simulator/sandbox/editor/project, Git definitions, minimal typed registry, metadata-derived catalog, optional practice and existing BE-02 persistence with independent server assessment. No universal engine, Practice CMS Builder, real server sandbox or AI grading. Future BE/Storage lesson delivery is a direction only; current Git Markdown/MDX unchanged, no arbitrary remote executable MDX. Exact physical contracts and exercise inventory pending.
+See [Practice Architecture v0.2](content-architecture/practice-architecture.md). PRA01–35: component-driven developer-authored FE features, feature-first organization by simulator/sandbox/editor/project, Git definitions, minimal typed registry, metadata-derived catalog, optional practice and existing BE-02 persistence with independent server assessment. No universal engine, Practice CMS Builder, real server sandbox or AI grading. Future BE/Storage lesson delivery is a direction only; current Git Markdown/MDX unchanged, no arbitrary remote executable MDX. Exact physical contracts and exercise inventory pending.
 
 ### 3H. Content versioning and internationalization (AGREED)
 
@@ -82,13 +82,13 @@ See [Content Validation & Acceptance v0.1](content-architecture/validation-accep
 | CA-07 | Publication Pipeline and Assessment Manifest | PUB01–20 AGREED; exact manifest/import/sync/cutover contracts pending |
 | CA-08 | Content Validation, future CMS compatibility and final acceptance | VAL01–20 AGREED; applicable physical validation and slice evidence pending |
 
-Sequence is discussion order, not eight executable task IDs. CA-01–08 general logical design agreed for current scope. First slice selected by PO: Newbie / N01 Computer & Operating Systems. ENG-01 agreed and ENG-02 DESIGN COMPLETE; WEB-03.1 INTEGRATED via PR #9; PO approves sequential independent WEB-03.3/.4/.5 under WEB-03 v1.1, then WEB-04.1/.4 under WEB-04 v1.2. ENG-02 full question-list panel is on the LEFT; see [WEB-04 Quiz Engine](web-04-quiz-engine.md). ENG-03/04 design and checkpoint review remain pending; no other implementation authority implied. Other domain module trees deferred. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
+Sequence is discussion order, not eight executable task IDs. CA-01–08 general logical design agreed for current scope. First slice selected by PO: Newbie / N01 Computer & Operating Systems. ENG-01 agreed, ENG-02 and ENG-03 DESIGN COMPLETE; WEB-03.1 INTEGRATED via PR #9; PO approves sequential independent WEB-03.3/.4/.5 under WEB-03 v1.1, then WEB-04.1/.4 under WEB-04 v1.2. ENG-02 full question-list panel is on the LEFT; see [WEB-04 Quiz Engine](web-04-quiz-engine.md). ENG-03 approved under WEB-05 v1.0 (PE01–24); reusable N01/F04/F05 representative practice features with isolated test definitions. ENG-04 remains pending; WEB-05 checkpoints all DRAFT, no other implementation authority implied. Other domain module trees deferred. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
 
 ## 4A. Web Core First, then incremental content — PO decision 2026-12-12
 
 Supersedes the earlier incremental platform-plus-content gate. First complete WEB-03 Learning, WEB-04 Quiz, WEB-05 Practice and WEB-06 integrated Web Core acceptance using isolated representative fixtures; no official authoring before Web Core acceptance. Independent approved checkpoints may execute while other engine designs are discussed, only when dependencies and shared contracts are ready. No full future simulator inventory or CMS prerequisite. First official content Newbie/N01, then remaining Newbie/Foundation in approved module-sized slices; 13 other domains deferred. CA-01–08 business rules preserved except explicit navigation amendments: remove Getting Started and standalone Roadmap; area roots are visual domain overview, three hero CTAs to roots. See [WEB-03 Learning Engine](web-03-learning-engine.md) and CA-02.3 v0.3.
 
-For each official module agree lesson tree/outcomes, content, bank/assessment and relevant practices; CA-08 acceptance and CA-07 coordinated release apply. Main release requires separate PO approval, full diff, environment/manifest/bank readiness and PROD verification. No unapproved code, official authoring, hosted DB mutation or release. Existing BE milestones not reopened. WEB-03.1 INTEGRATED; WEB-03.3/.4/.5 approved for sequential execution with integrated dependencies, no taxonomy cutover. WEB-03.2/.6/.7 DRAFT; ENG-02 DESIGN COMPLETE; WEB-04.1/.4 approved after WEB-03.3/.4/.5 integration, other WEB-04 checkpoints and engines remain DRAFT until explicit implementation approval.
+For each official module agree lesson tree/outcomes, content, bank/assessment and relevant practices; CA-08 acceptance and CA-07 coordinated release apply. Main release requires separate PO approval, full diff, environment/manifest/bank readiness and PROD verification. No unapproved code, official authoring, hosted DB mutation or release. Existing BE milestones not reopened. WEB-03.1 INTEGRATED; WEB-03.3/.4/.5 approved for sequential execution with integrated dependencies, no taxonomy cutover. WEB-03.2/.6/.7 DRAFT; ENG-02 DESIGN COMPLETE; WEB-04.1/.4 approved after WEB-03.3/.4/.5 integration, other WEB-04 checkpoints remain DRAFT. ENG-03 DESIGN COMPLETE; WEB-05 all DRAFT pending separate admission; ENG-04 pending.
 
 ## 5. Integration impact register
 
@@ -109,6 +109,9 @@ Canonical working docs: this index, [Knowledge Domains](content-architecture/kno
 ### ENG-02 — Quiz Engine (DESIGN COMPLETE)
 
 See [WEB-04 Quiz Engine v1.2](web-04-quiz-engine.md). Shared workspace for Knowledge Check, Chapter Quiz and Custom Quiz; full question navigator on LEFT (not right), compact carousel/panel responsive behavior, fixed assignment/draft restore, 7-day assignment validity, Custom Quiz cap 200, Guest local and Account server-authorized grading. CA-03/06/07/08 remain binding. Logical QuizRepository (functional-first Local/Remote adapters reusing BE-02), Scope/Purpose/Mode, assignment/submission DTOs and eight checkpoints WEB-04.1–.8 approved under QE-A01–QE-A10. Physical DB/RPC/IndexedDB/manifest and cross-engine contracts remain ENG-04; checkpoint admission separate. PO explicitly approves bounded WEB-04.1 (pure core) and WEB-04.4 (fixture-only workspace), sequentially after WEB-03.3/.4/.5 integration. No other WEB-04 implementation authorized.
+
+### ENG-03 — Practice Engine (DESIGN COMPLETE)
+See [WEB-05 Practice Engine v1.0](web-05-practice-engine.md). PE01–24 approved: Git JSON definitions, componentKey/version and Zod registry, Standard/Split (task list LEFT) workspace, three assessment methods, reuse BE-02 repository operations and identity-scoped local draft/artifacts, logical numeric definition/engine versions. Three reusable real features for N01 System Observation, F04 Boundary Value Simulator and F05 Registration Sandbox + Bug Report; reusable code with isolated validation definitions until module-specific official publication after WEB-06. F04/F07 may reuse registration feature. Complex Project Lab deferred. Eight WEB-05 checkpoints DRAFT; .1–.4 can be admitted separately for bounded pure/fixture work; physical contracts ENG-04.
 
 ## 7. Revision / decision log
 
@@ -136,5 +139,6 @@ See [WEB-04 Quiz Engine v1.2](web-04-quiz-engine.md). Shared workspace for Knowl
 | v0.20 | 2026-12-12 | PO approves QE-A01–QE-A10, Local/Remote QuizRepository, logical DTOs and eight-checkpoint WEB-04 plan | ENG-02 DESIGN COMPLETE; physical integration ENG-04, all WEB-04 checkpoints DRAFT |
 | v0.21 | 2026-12-12 | PO merged WEB-03.1 PR #9 and approved bounded WEB-03.3/.4/.5 implementation under WEB-03 v1.1 | Sequential independent checkpoints; .2/.6/.7 and WEB-04 remain DRAFT |
 | v0.22 | 2026-12-12 | PO approves bounded WEB-04.1 Quiz Core and WEB-04.4 fixture-only Quiz Workspace under WEB-04 v1.2, after WEB-03.3/.4/.5 integration | Sequential independent checkpoints; remaining WEB-04 checkpoints and ENG-03/04 pending |
+| v0.23 | 2026-12-12 | PO approves ENG-03 PE01–24 and three reusable real practice features aligned with N01/F04/F05, WEB-05 v1.0 | ENG-03 DESIGN COMPLETE; WEB-05 execution separately admitted; ENG-04 pending |
 
-Detailed lesson tree, physical identity allocation/schema, detailed rendering, physical assessment publication/cutover, engine contract and exact slice acceptance not yet approved. The CONTENT-ARCH document revisions v0.1–v0.22 themselves authorize only explicitly queued bounded work; no migration or CI configuration changes authorized here.
+Detailed lesson tree, physical identity allocation/schema, detailed rendering, physical assessment publication/cutover, engine contract and exact slice acceptance not yet approved. The CONTENT-ARCH document revisions v0.1–v0.23 themselves authorize only explicitly queued bounded work; no migration or CI configuration changes authorized here.
