@@ -1,6 +1,6 @@
-# ENG-04 — Integration & Data Contracts v0.3
+# ENG-04 — Integration & Data Contracts v0.4
 
-Date: 2026-12-12. PO approves INT-01, INT-02 (INT01-A–J, INT02-A–H) and INT-03 (DB01–DB24, 2026-12-13 ICT). PO additionally approves INT-04 API01–API30 as amended for Guest online server grading. Partial design agreement; INT-05–08 pending. No new implementation admission, hosted DB change or release authority. Preserve WEB-03 v1.1, WEB-04 v1.2 immutable .1/.4 execution scopes (v1.3 target design), and WEB-05 v1.0 approved scope/revisions, existing execution claims and BE-02 integrated baseline. Physical contracts below remain open until explicitly approved. CA-02.1/02.2/02.3, CA-03–08 and Web Core First bind this design.
+Date: 2026-12-12. PO approves INT-01, INT-02 (INT01-A–J, INT02-A–H) and INT-03 (DB01–DB24, 2026-12-13 ICT). PO additionally approves INT-04 API01–API30 as amended for Guest online server grading. PO additionally approves INT-05 IDB01–IDB30, including compact import consent and nullable imported history snapshot. Partial design agreement; INT-06–08 pending. No new implementation admission, hosted DB change or release authority. Preserve WEB-03 v1.1, WEB-04 v1.2 immutable .1/.4 execution scopes (v1.3 target design), and WEB-05 v1.0 approved scope/revisions, existing execution claims and BE-02 integrated baseline. Physical contracts below remain open until explicitly approved. CA-02.1/02.2/02.3, CA-03–08 and Web Core First bind this design.
 
 ## INT-01 — Shared Content Registry & Manifest (AGREED)
 
@@ -89,7 +89,7 @@ Scope GLOBAL/DOMAIN/MODULE/LESSON; GLOBAL id global; designated purpose matching
 | platform.lesson_progress | Keep schema; designated lesson pass logic |
 | platform.question_progress | last_question_version TEXT -> INTEGER positive; lifetime counters retained |
 | platform.quiz_attempts | Add purpose TEXT; scope DOMAIN/MODULE instead of LEVEL/PHASE, remove LESSON+ALL constraint; assessment_version INTEGER nullable only custom; designated RANDOM; retain aggregate counts and timestamps; score derived 100*correct/total, passed iff 2*correct>=total for designated only, null custom |
-| platform.quiz_attempt_answers | question_version INTEGER; add position INTEGER (positive, unique per attempt) and question_snapshot JSONB original question presentation/grading/feedback; existing attempt FK cascade and PK retained |
+| platform.quiz_attempt_answers | question_version INTEGER; add position INTEGER (positive, unique per attempt) and question_snapshot JSONB original question presentation/grading/feedback (nullable only on explicitly consented compact Guest import under INT-05); existing attempt FK cascade and PK retained |
 | platform.practice_progress | Keep schema; independent monotonic completion/latest assessment |
 | platform.practice_attempts | practice_version INTEGER positive; add engine_version INTEGER positive; existing result/score/status/summary |
 | platform.practice_artifacts | Keep schema, independent lifetime and explicit delete |
@@ -236,6 +236,104 @@ Acceptance: contract tests and DB pgTAP/real concurrency/DEV representative anon
 | API29 | Shared server quiz grading; Guest/Account business parity tests |
 | API30 | Snapshot/import sizing INT-05, publication concurrency INT-07; separate future ABUSE-01 design |
 
+## INT-05 — IndexedDB Schema & Data Core (AGREED)
+
+PO approves IDB01–IDB30 on 2026-12-13 ICT, including conditional compact Guest Import with explicit consent, count/byte-based Guest Quiz History retention, and no persistent full Question Bank. Audit basis: dev e1a1cfa, BE-02 IndexedDB v1.2, BE-02.10 and actual dataDatabase.ts (15 stores, Dexie v1), dataContracts.ts, dataRuntime.ts and browserLearningSyncHost.ts. This target supersedes affected BE-02 physical local/API contracts on authorized coordinated cutover only; immutable integrated/active approvals and current runtime unchanged. INT-03 remains 22 tables, with a narrowly approved nullable history snapshot exception below.
+
+### Dexie v2 target
+
+Reuse testerlab-data, one Dexie database and current BE-02 Data Core (Supabase SDK, TanStack Query, limited Zustand auth/sync, local/remote feature repositories, identity/transition host, pending dispatcher, DataError). No extra DB, global store, generic CRUD/base repository, DI or offline sync framework. Keep camelCase, epoch-ms local timestamps, UUID strings, explicit nulls, structured clone, UTC date strings; remote DTO timestamps ISO UTC, cursor precision unchanged. Semantic versions positive integers. Preserve v1 declaration as required for Dexie upgrade; v2 schema adds guestModuleQuizPasses and removes legacyMigrationEvidence (already obsolete under BE-02.10). Target 15 stores:
+
+```ts
+db.version(2).stores({
+  guestLessonProgress: "lessonId, status, lastAccessedAt",
+  guestQuestionProgress: "questionId, lastResult",
+  guestQuizAttempts: "id, [submittedAt+id], [scopeType+scopeId+submittedAt+id]",
+  guestModuleQuizPasses: "[moduleId+assessmentVersion], moduleId",
+  guestPracticeProgress: "practiceId, completionStatus",
+  guestPracticeAttempts: "id, [submittedAt+id], [practiceId+submittedAt+id]",
+  guestArtifacts: "id, practiceId, [updatedAt+id]",
+  guestBookmarks: "[targetType+targetId], [createdAt+targetType+targetId]",
+  guestActivityDaily: "activityDate",
+  guestOperationReceipts: "operationId, processedAt",
+  accountCache: "[userId+cacheKey], userId, expiresAt",
+  pendingOperations: "operationId, [userId+createdAt], [userId+status], nextRetryAt",
+  quizDrafts: "[ownerKey+draftKey], ownerKey, updatedAt",
+  practiceDrafts: "[ownerKey+practiceId], ownerKey, updatedAt",
+  metadata: "key",
+  legacyMigrationEvidence: null
+});
+```
+
+One active Guest identity, no redundant owner per guest business row. Existing unchanged local records follow BE-02 unless amended here. guestQuestionProgress.lastQuestionVersion number; guestPracticeAttempts.practiceVersion and engineVersion positive numbers. guestModuleQuizPasses {moduleId,assessmentVersion:number,passedAt:epochMs,attemptId}, first pass per version durable independent of attempts/pruning, failure never removes pass. Current module/domain progress derived, no stores for aggregates.
+
+guestQuizAttempts embeds ordered answers: {id,purpose,scopeType,scopeId,quizMode,assessmentVersion:number|null,totalQuestions,correctAnswers,incorrectAnswers,startedAt,submittedAt,answers: [{questionId,questionVersion:number,position,selectedAnswerIds,isCorrect,questionSnapshot}]}. Position one-based per INT-03, score derived 0–100, passed derived only for designated purposes. Full Guest history snapshot after valid server response contains type, stem, options, correctAnswerIds, explanation, lessonId, actual locale (VI/EN or actual fallback) and relevant optional references, fixed assigned version. Retain only actual presentation language for each question, not both translations; locale change in history can retain original language with notice, never substitute newer question. No separate answers store. Normal Guest result commit and normal Account submit require complete supported snapshots; import-only compact exception below.
+
+### Quiz draft/assignment and submission
+
+Embed presentation-only ordered assignment in existing quizDrafts (no separate assignments store). Row: ownerKey, draftKey, attemptId, purpose, scope (scopeType/scopeId), mode, assessmentVersion:number|null, questions:AssignedQuestion[] (stable question/option IDs, versions, ordered presentation and compatible locale data without grading keys/explanation), answers:Record<string,string[]>, currentQuestionIndex, createdAt/expiresAt/updatedAt epochMs, submissionState EDITING/SUBMIT_PENDING. Draft key canonical collision-free tuple [purpose,scopeType,scopeId,mode], not locale, one active draft per owner+key. Restore same assignment/answers/order; incompatible/expired explicit restart, no resampling; if a submission is pending, never silently replace it. Account cached presentation is not authoritative; server assignment remains authoritative, restore via RPC as needed. Seven-day validity from INT-04. Freeze answers and stable attemptId on submit, no editing same unresolved attempt into a different payload. Draft retains frozen request or deterministic immutable equivalent. Save local draft during editing; no API per answer.
+
+Guest submission: validate whole local assignment/full answer set/expiry, freeze draft, public grade_quiz RPC with IDs/versions/answers, validate entire response incl exact IDs/versions/options/result counts/order and feedback, verify current persisted owner+generation and same attempt/payload inside Dexie transaction, atomically insert attempt, update question counters, designated lesson completion/current-version module pass as applicable, activity, receipt, prune per retention, and delete only matching completed draft. Network/Web Crypto outside transaction; existing guestOperationReceipts keyed by operationId (=attemptId) plus operationType/payloadHash, durable for guest lifetime. Replay same ID/hash no second increment; conflict reject; receipt checked before replaying a previously committed operation, do not replace newer draft or result. Two tabs/late response cannot double commit or write across identity. No result/confirmed completion if network/invalid response/storage failure; rollback all and retain draft, surface failure. Retry read-only grading online with same frozen answers; stale/ineligible question version rejects entire request, explicit restart; no offline grading fallback. No Guest pendingOperations queue or background sync framework: SUBMIT_PENDING draft suffices, explicit retry after reconnect. Guest Practice local grading unchanged. Pure TS quiz grading model remains fixture/reference only, not production local grading.
+
+Account create/restore online only, not queued; timeout retry same attemptId and same create request (reuse/preserve ID for unresolved create, never silently generate a new ID). Submit via existing durable UID-scoped pendingOperations, payload only attemptId/full answers; atomic local freeze and queue enqueue before first send, then remote receipt flow. Keep 100 ops or 4 MiB per UID, 3 automatic transient retries 2/5/15s and Retry-After, no retry on validation/version/permission/expired/revoked, offline does not burn retry budget. Keep immutable payload, existing cross-tab lease/fencing and related FIFO; no false synced grade/progress. Terminal failure visible, explicit restart/discard handling, no transferring answers to a different assignment. Server acceptance time controls expiry, successful prior receipt replay before expiry check. Confirmed response/receipt reconciles local pending and matching draft, targeted authoritative reads; old responses never overwrite newer cache. No local authoritative Account fallback.
+
+### Practice draft
+
+Keep practiceDrafts PK(ownerKey,practiceId); row ownerKey,practiceId,practiceVersion:number,componentKey,engineVersion:number,draftSchemaVersion:number,data:validated JsonObject,startedAt/updatedAt. Distinguish content, engine and local encoding versions. Restore compatible versions and locale switch, incompatible explicit restart, no per-feature migration framework. Reset clears only relevant draft, confirmed submit clears matching draft, failure retains; pending Account payload immutable via existing queue. No credentials, raw sensitive request/response logs, tokens or file blobs. Artifact lifetime independent.
+
+### Cache, isolation and migration
+
+Question bank pages/summary memory QueryClient only; no persistent bank store or full offline bank sync. Active assignment persisted in quizDrafts, submitted Guest history snapshot in guestQuizAttempts. No guaranteed new offline assignment or static page availability without loaded content; absent backend config still permits static reading/local eligible practice, Quiz cannot obtain grading (explicit unavailable), no demo/local grade fallback in target. Account L1 memory/L2 selective cache: bootstrap, lesson-status-map, progress-summary, domain/module-progress, module-quiz-pass, lightweight question/practice progress, replace legacy phase keys. No persistent history/details/artifact bodies/answer keys outside completed Guest history. Existing freshness policy; cache max24h from successful fetch, 4 MiB/UID, evict old cache only, not drafts or unsynced mutations. Keys include mode/owner/schema/scope/current applicability; targeted invalidation, no cache as auth truth.
+
+Reuse ownerKey guest:<guestId>/account:<UID>, activeOwner/dataGeneration persisted fencing, host/transition lifecycle, cross-tab invalidation and auth barrier. Check identity and generation INSIDE transaction on every delayed write. Preserve existing one-shot registration import, login/logout clearing, failed auth retention, bounded pending flush or explicit discard; include new module pass store, drafts, cache, receipts in lifecycle cleanup; no mixing Guest/Account, no resurrection on late grading response. Preserve SDK session and preference keys (theme/locale/layout); no localStorage.clear, blanket DB deletion, new identity manager. v1 -> v2 controlled upgrade, remove obsolete evidence store, invalidate obsolete taxonomy cache, target DTO/scope/version types, no mapping disposable demo taxonomy or legacy migration. Inspect actual consumers and incompatible rows; destructive disposal of confirmed DEV/demo data only with explicit PO approval, preserve compatible data where possible and do not silently erase unknown/real user data. Coordinate schema upgrade across tabs, fail closed on unresolved identity/storage, report blocked upgrade/quota errors. Account remote DB unaffected by local migration. No active runtime cutover until INT-02 coordinated authorization.
+
+### Import schema v2 and compact snapshot exception
+
+Keep one-shot BE-02 registration proof/grant, all-or-nothing DB transaction, 4 MiB UTF-8 serialized request limit, no retry/pending import, existing auth transition cleanup. Snapshot business fields only: lessonProgress, questionProgress, quizAttempts, moduleQuizPasses, practiceProgress, practiceAttempts, bookmarks, artifacts, dailyActivity; schemaVersion:2, importId, registrationProof. Exclude owner/guestId, drafts/open assignment, cache, pending, receipts, session/proof storage. Guest data remains self-reported even after online grading; validate consistency without claims of certification. Import module passes independent of retained attempts and version applicability; no manufactured history.
+
+Default full retained snapshot if entire actual request fits. If over 4 MiB, offer compact import with explicit pre-registration disclosure/consent: remove only historical question presentation/feedback snapshot from older quiz answers as needed, retain question ID/version/position/selected IDs/isCorrect, attempt summary/counts and every retained attempt, all progress/counters/module passes/activity/bookmarks/practice history/artifacts. No silent deletion/truncation; compact export does not modify original local history before approved auth transition. Measure serialized UTF-8 request including envelope/proof, not estimated record size. Consent to compact distinct from consent to proceed without import if still oversize. If even compact payload exceeds cap, notify before signup; user may cancel and retain Guest data or explicitly accept existing no-import/data-loss policy, no automatic splitting/increased cap. Exact UI and byte-selection algorithm refined in implementation; oldest history first deterministic, disclose extent. No rewriting grades or filling missing snapshots from current bank.
+
+**Approved INT-03/04 amendment:** platform.quiz_attempt_answers.question_snapshot JSONB may be NULL exclusively for compact imported Guest history. Ordinary authenticated submit must store full snapshot; only authorized validated one-shot import may omit it under explicit compact policy. No new table; nullable snapshot in history/detail/import contracts, explicit unavailable original content display; keep selected IDs/version/result/position and summary. No fake current-version display or regrading; enforce write-path validation, no client direct writes. Existing Account snapshots and retained historical results unaffected. No full version archive.
+
+### Retention and byte limits
+
+Keep quiz 100 attempts, practice 50, recent activity 100, artifact JSON 256 KiB, practice result64 KiB, Account cache4 MiB/UID, pending100/4 MiB, import4 MiB. Initial approved engineering targets for verification: question snapshot <=16 KiB per question, assignment snapshot <=2 MiB, Guest Quiz History <=16 MiB serialized snapshots and <=100 attempts. Measure representative VI/EN fixtures, worst cases and transport envelope against actual provider/browser limits before implementation acceptance; exact encoding and feasible relationship between 200-question cap and bytes require validation, report blocker/review if adjustment needed. No silent count reduction/partial assignment when byte cap exceeded, reject explicitly and validate authoring. Bound presentation/feedback RPC payload and response consistently; no local truncation to fabricate valid snapshot. Guest history prune oldest by (submittedAt,id) within atomic commit to satisfy count and byte cap, never prune lifetime counters, lesson completion, module pass, artifacts or pending solely to fit history/import. 4 MiB import limit is not total Guest DB quota. Storage errors explicit, no quota guarantee. System-wide abuse/rate-limit remains ABUSE-01 DRAFT.
+
+Acceptance direction: Dexie v1->v2 upgrade and new store/index tests, owner/session/prefs preserved as applicable, full/compact/oversize import with consent and no hidden omission, null snapshot history fallback, correct byte measurement for multibyte VI and envelope, retention/counts/pass/artifact preservation, Guest valid/invalid/timeout/version mismatch/offline grading denial, atomic rollback, duplicate two-tab submits, late identity response, Account immutable queue/expiry/replay, draft resume/reset/locale, no persistent full bank, cache fences and existing affected regressions. Browser/CI and relevant DB/API/DEV gates later in authorized checkpoints. No new execution admission or hosted writes.
+
+| ID | AGREED |
+|---|---|
+| IDB01 | Reuse BE-02 Data Core |
+| IDB02 | Keep testerlab-data |
+| IDB03 | Dexie schema v2 |
+| IDB04 | Remove legacyMigrationEvidence |
+| IDB05 | Add guestModuleQuizPasses |
+| IDB06 | Target 15 stores |
+| IDB07 | Integer semantic versions |
+| IDB08 | Embed attempt answers |
+| IDB09 | Guest history actual-language snapshot |
+| IDB10 | Embed assignment in quizDrafts |
+| IDB11 | Draft key Purpose/Scope/Mode |
+| IDB12 | Freeze immutable submission |
+| IDB13 | Guest online RPC grading |
+| IDB14 | Atomic Guest result transaction |
+| IDB15 | Guest commit idempotency by attemptId |
+| IDB16 | No Guest pending queue |
+| IDB17 | Reuse Account pending queue |
+| IDB18 | No automatic retry on expired assignment |
+| IDB19 | Practice definition/engine/draft schema versions |
+| IDB20 | No persisted full Question Bank |
+| IDB21 | Reuse selective L1/L2 Account cache |
+| IDB22 | Reuse owner/generation fencing |
+| IDB23 | Guest Import schema v2 |
+| IDB24 | Compact import only with explicit consent; nullable imported history snapshot |
+| IDB25 | Keep 4 MiB one-shot import |
+| IDB26 | Guest Quiz count + byte retention (initial 16 MiB history, 16 KiB/question, 2 MiB/assignment, verify) |
+| IDB27 | Never prune progress/durable pass/artifact for history retention |
+| IDB28 | No speculative legacy migration |
+| IDB29 | Preserve browser preferences and SDK Auth session |
+| IDB30 | Guest/Account parity and cross-tab regressions |
+
 ## Remaining design groups
 
 | Group | Status | Scope |
@@ -244,9 +342,9 @@ Acceptance: contract tests and DB pgTAP/real concurrency/DEV representative anon
 | INT-02 | AGREED | Taxonomy Cutover |
 | INT-03 | AGREED | PostgreSQL Schema & ERD; DB01–DB24, 22-table target |
 | INT-04 | AGREED | Supabase API/RPC/RLS, API01–30 amended Guest online server grading |
-| INT-05 | PENDING | IndexedDB Schema & Data Core |
+| INT-05 | AGREED | IndexedDB Schema & Data Core; IDB01–30, 15-store Dexie v2, compact import |
 | INT-06 | PENDING | Progress & Completion Integration |
 | INT-07 | PENDING | Content Publication Pipeline |
 | INT-08 | PENDING | WEB-06 integrated acceptance and execution dependency plan |
 
-Design only. No new checkpoint APPROVED, no official authoring, database mutation, main release or changes to previously approved execution revisions. Next INT-05. Separate follow-up ABUSE-01 DRAFT: system-wide abuse/spam design after ENG-04 discussion, before public launch review; not an executable checkpoint.
+Design only. No new checkpoint APPROVED, no official authoring, database mutation, main release or changes to previously approved execution revisions. Next INT-06. Separate follow-up ABUSE-01 DRAFT: system-wide abuse/spam design after ENG-04 discussion, before public launch review; not an executable checkpoint.
