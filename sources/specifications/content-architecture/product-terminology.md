@@ -1,4 +1,4 @@
-# Product Terminology — v0.1
+# Product Terminology — v0.2
 
 Date: 2026-12-12. PO approved as part of CA-02.3. Applies to all learner-facing FE (header, sidebar, page titles, dashboard, roadmap, progress, quiz/feedback, practice, empty/loading/error states, accessibility labels). Use existing typed i18n keys; avoid duplicated literal labels. This glossary is a product-copy contract, not a rename of database fields, IDs or internal architecture. Technical subject-matter terminology such as code review, authentication, HTTP and software domain concepts remains legitimate within educational content.
 
@@ -36,6 +36,12 @@ Date: 2026-12-12. PO approved as part of CA-02.3. Applies to all learner-facing 
 | foundation | Kiến thức nền tảng kiểm thử | Software Testing Fundamentals |
 
 Chapter/lesson titles describe actual knowledge; localize naturally, retain useful English technical terms with explanations. Do not show N01/F01, n01-l003, technical IDs, enum names, assessment versions or architecture terms as learner labels. Human-readable chapter/lesson ordinal is fine. Exact localized title list verified during module authoring; sidebar prototypes were illustrative, not finalized lesson tree. Never claim a fallback Vietnamese lesson/question is translated English.
+
+## Learning-content language (CA-02.4)
+
+Vietnamese learning prose must be natural and readable, retaining necessary English professional terms and immediately following them with the Vietnamese meaning/explanation in parentheses rendered in a smaller, legible text size. Apply when introducing a term and where clarification is useful; avoid redundant repetition that impedes reading. English learning prose uses normal English terminology without compulsory Vietnamese glosses. Do not replace approved product navigation labels with technical architecture terms. Preserve the existing explicit Vietnamese fallback for unavailable translations. Exact reusable inline markup/component and typography token are pending implementation; glosses remain accessible text, not hover-only or image text.
+
+This is an instructional typography convention, separate from the localized product navigation glossary. See [Lesson Architecture](lesson-architecture.md).
 
 ## Professional UI copy
 
