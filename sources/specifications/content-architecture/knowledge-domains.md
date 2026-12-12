@@ -1,4 +1,4 @@
-# CA-01 — Knowledge Domains v0.1
+# CA-01 — Knowledge Domains v0.2
 
 **Date:** 2026-12-12. **Status:** 15-domain list provisionally agreed by PO; group labels and coverage descriptions clarify the agreed direction. Detailed modules are candidates for next review, not approved lesson specifications. IDs below are display/order labels only, not immutable database IDs or route segments.
 
@@ -61,6 +61,8 @@ Full application development is not core tester scope. Examples: HTML/CSS to ins
 Target hierarchy Domain -> Module -> Lesson. Difficulty and optional career-stage tags independent of hierarchy; allow multiple or none, not a certification or access gate. Suggested difficulty beginner/intermediate/advanced, career labels fresher/junior/middle/senior/lead only when helpful; exact controlled values and sorting not yet approved. Prerequisites guide learning, do not lock lessons. Stable IDs independent of title/slug/order/taxonomy/locale. Learning paths (Manual QA, Automation QA, API, Mobile, Test Lead, etc.) are illustrative and reuse canonical content; no duplication or separate progress records. Exact path schema pending CA-01/CA-02.
 
 ## 5. Reference register and synthesis
+
+Expanded source hierarchy, professional certifications, standards and domain mapping: [Reference Frameworks v0.1](reference-frameworks.md). PO agreed to the expanded research direction; domain list unchanged. Detailed syllabus audit is required before each module group is finalized.
 
 Primary: [ISTQB certification portfolio](https://istqb.org/certifications/), [CTFL](https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/), [Advanced Test Analyst](https://istqb.org/certifications/certified-tester-advanced-level-test-analyst/). CTFL for common foundations; Test Analyst/Technical Test Analyst for analysis and technical testing; Test Management for management; Test Automation Engineering/Strategy for automation; Agile and specialist Mobile, Performance, Security, Usability/Accessibility for relevant domains. Refer to current official syllabi when authoring. Mapping is curricular synthesis, not a claim of ISTQB accreditation or direct one-to-one certifications for Web/API/DB.
 
