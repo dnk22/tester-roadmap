@@ -1,4 +1,4 @@
-# CONTENT-ARCH — Content Architecture v0.2
+# CONTENT-ARCH — Content Architecture v0.3
 
 **Date:** 2026-12-12  
 **Design status:** provisional baseline agreed by PO; evolving specification.  
@@ -33,7 +33,7 @@ Retain Astro/Starlight static output and Git-based Markdown/MDX/YAML/JSON as the
 
 | ID | Topic | Design state |
 |---|---|---|
-| CA-01 | Curriculum, Knowledge Domains, boundaries, Detailed Module Tree and Learning Paths | Provisional domain list and expanded reference register agreed; boundaries/module tree pending |
+| CA-01 | Curriculum, Knowledge Domains, boundaries, Detailed Module Tree and Learning Paths | Provisional domains/reference register agreed; CA-01A Newbie agreed, Foundation tools discussion open |
 | CA-02 | Lesson Content Model, Markdown/MDX, interactive block registry and navigation | Direction proposed; exact contract pending |
 | CA-03 | Question Bank and Assessment Definition | Direction proposed; schema and quiz scope pending |
 | CA-04 | Practice Definition and Engine Registry | Direction proposed; schema and engine families pending |
@@ -42,7 +42,7 @@ Retain Astro/Starlight static output and Git-based Markdown/MDX/YAML/JSON as the
 | CA-07 | Publication Pipeline and Assessment Manifest | Pending |
 | CA-08 | Content Validation, future CMS compatibility and final acceptance | Pending |
 
-Sequence is discussion order, not eight executable task IDs. Next discussion: CA-01 boundaries and Detailed Module Tree (especially Foundation vs Test Analysis & Design vs Functional Testing; Web/API/Database vs automation; Quality Engineering vs Management). Do not prematurely finalize hundreds of lessons or choose engine implementation.
+Sequence is discussion order, not eight executable task IDs. Next discussion: CA-01A Foundation practical tool skills and scope, then remaining domain boundaries/module trees. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
 
 ## 5. Integration impact register
 
@@ -58,14 +58,14 @@ Per PO 2026-12-12 architecture parity policy: no speculative legacy runtime, bac
 4. Commit docs-only updates to dev on current expected HEAD, preserving agent checkpoint/status updates. No need to wait for all CA topics to finish to record design decisions. Reconcile conflicting design notes via explicit revision, not silent rewrite. Prior versions remain in Git history.
 5. Implementation Status remains DRAFT throughout design. Design agreement or a commit does not authorize Mít. Only explicit final PO approval of an implementation scope/revision, dependencies, acceptance criteria and execution queue entry permits coding. If implementation begins, use normal approved immutable revision protocol.
 
-Canonical working docs: this index, [Knowledge Domains](content-architecture/knowledge-domains.md), and [Reference Frameworks](content-architecture/reference-frameworks.md). Add other topic documents when discussed, not empty placeholders. Keep historical approved WEB/BE specs intact; record changed direction here and explicit applicability notes in current guides.
+Canonical working docs: this index, [Knowledge Domains](content-architecture/knowledge-domains.md), [Reference Frameworks](content-architecture/reference-frameworks.md), and [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Add other topic documents when discussed, not empty placeholders. Keep historical approved WEB/BE specs intact; record changed direction here and explicit applicability notes in current guides.
 
 ## 7. Revision / decision log
 
 | Revision | Date | Decision | State |
 |---|---|---|---|
-| v0.1 | 2026-12-12 | Software Testing scope; skill-oriented classification; Newbie + Foundation; 15 provisional domains; ISTQB-led and Udemy-informed; technical depth bounded by tester tasks; rolling Git documentation before further discussion | PO agreed provisional baseline; CONTENT-ARCH remains DRAFT |
-
+| v0.1 | 2026-12-12 | Software Testing scope; skill-oriented classification; Newbie + Foundation; 15 provisional domains; ISTQB-led and Udemy-informed; technical depth bounded by tester tasks; rolling Git documentation before further discussion | PO agreed provisional baseline; CONTENT-ARCH remains DRAFT | 
 | v0.2 | 2026-12-12 | Extended reference frameworks and standards (AT*SQA, IIST, ICAgile, TMAP, ASQ, TMMi, specialist credentials, SFIA, ISO 29119, SWEBOK, OWASP, WCAG); domain mapping and incremental syllabus audit | PO agreed reference direction; 15 domains unchanged; DRAFT |
+| v0.3 | 2026-12-12 | Newbie nine modules and introductory depth agreed; Foundation six-module candidate recorded, practical tools open | Partial CA-01A agreement; DRAFT |
 
-Detailed module tree, final taxonomy identifiers, relationships, UI/URL conventions, content schema, assessment publishing, engine contract and acceptance not yet approved. No app code, migration or CI configuration changes in v0.1–v0.2.
+Detailed module tree, final taxonomy identifiers, relationships, UI/URL conventions, content schema, assessment publishing, engine contract and acceptance not yet approved. No app code, migration or CI configuration changes in v0.1–v0.3.

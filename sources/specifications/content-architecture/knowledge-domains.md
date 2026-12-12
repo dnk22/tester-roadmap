@@ -1,4 +1,4 @@
-# CA-01 — Knowledge Domains v0.2
+# CA-01 — Knowledge Domains v0.3
 
 **Date:** 2026-12-12. **Status:** 15-domain list provisionally agreed by PO; group labels and coverage descriptions clarify the agreed direction. Detailed modules are candidates for next review, not approved lesson specifications. IDs below are display/order labels only, not immutable database IDs or route segments.
 
@@ -28,8 +28,8 @@ Groups are navigation aids, not seniority bands or required sequences. No fixed 
 
 | Domain | Candidate modules (illustrative, not final) |
 |---|---|
-| Newbie | Computer & OS; Networking; Software Architecture; Web/Mobile apps; Data Fundamentals; SDLC; Roles; Environments |
-| Foundation | Six CTFL chapter-aligned modules: Fundamentals; Testing throughout SDLC; Static Testing; Analysis & Design; Managing Test Activities; Test Tools |
+| Newbie | AGREED: nine modules in [Foundational Knowledge](module-tree/foundational-knowledge.md), including Web/API, Identity/Access and delivery basics. |
+| Foundation | PROPOSED: six CTFL chapter-aligned modules in [Foundational Knowledge](module-tree/foundational-knowledge.md); practical tool scope OPEN |
 | Test Analysis & Design | Requirement Analysis; Test Conditions; Scenario/Case Design; Black-box; White-box; Experience-based; Advanced Techniques; Test Data; Traceability & Coverage |
 | Test Execution & Defect Management | Preparation; Execution; Investigation; Reporting; Defect Lifecycle; Confirmation/Regression; Test Summary; Jira/test-management tools |
 | Functional Testing | Business Logic; Workflow; Input Validation; Functional Auth/Access; State/Lifecycle; Integration; E2E; Data Consistency; Exceptions; Acceptance |
