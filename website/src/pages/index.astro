@@ -1,5 +1,4 @@
 ---
-import DemoDataPanel from "../components/demo-data/DemoDataPanel.tsx";
 import Card from "../components/ui/Card.astro";
 import Button from "../components/ui/Button.astro";
 import UiText from "../components/ui/UiText.astro";
@@ -8,6 +7,7 @@ import { ArrowRight, FlaskConical, ClipboardList, Map } from "@lucide/astro";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import TechnicalIllustration from "../components/dashboard/TechnicalIllustration.astro";
 import PhaseCard from "../components/dashboard/PhaseCard.astro";
+import ProgressSummary from "../components/dashboard/ProgressSummary.astro";
 import { getProgressCatalog } from "../utils/progressCatalog.ts";
 import { getSiteContent } from "../utils/siteContent.ts";
 
@@ -36,7 +36,7 @@ const questionPhases = content.phases
     tableOfContents: false,
   }}
 >
-  <div class="learning-dashboard">
+  <div class="learning-dashboard" data-dashboard>
     <Card class="hero">
       <div class="hero-intro">
         <div>
@@ -99,7 +99,7 @@ const questionPhases = content.phases
       </div>
     </Card>
     <aside class="dashboard-aside" aria-label="Tiến độ và thực hành">
-      <DemoDataPanel page="progress" client:load />
+      <ProgressSummary catalog={catalog} />
       <Card class="playground-card">
         <div class="playground-intro">
           <span class="playground-icon">
