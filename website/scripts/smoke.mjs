@@ -204,31 +204,40 @@ try {
       await reference.getAttribute("href"),
       "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
     );
-    await page.locator("astro-island:not([ssr])").waitFor();
+    await page.locator("astro-island:not([ssr])").first().waitFor();
     await page.getByRole("button", { name: "Xem phản hồi mẫu" }).click();
     await page
       .getByText("Phản hồi mô phỏng: 200 OK", { exact: false })
       .waitFor();
 
-    await page.getByRole("button", { name: "Đánh dấu đã học Demo" }).click();
-    await page.getByText("Đã lưu tiến độ trên trình duyệt.").waitFor();
+    const learnPanel = page.locator('[data-demo-data="learn"]');
+    await learnPanel.getByText("IN_PROGRESS", { exact: true }).waitFor();
+    await learnPanel.locator('[value="compare-body"]').check();
+    await learnPanel.getByRole("button", { name: "Kiểm tra đáp án" }).click();
+    await learnPanel.getByText("COMPLETED", { exact: true }).waitFor();
     const header = await openNavigation();
     await header.getByRole("link", { name: "Ôn tập" }).click();
     assert.equal(new URL(page.url()).pathname, "/review/demo/");
-    await page.locator("astro-island:not([ssr])").waitFor();
+    await page.locator("astro-island:not([ssr])").first().waitFor();
     await page
       .getByRole("radio", { name: "Chỉ cần thấy status 200." })
       .press("Space");
     await page.getByRole("button", { name: "Kiểm tra đáp án" }).click();
-    await page.getByText("Chưa đúng.", { exact: false }).waitFor();
-    await page.getByRole("button", { name: "Làm lại câu hỏi" }).click();
+    await page
+      .locator("[data-demo-latest-quiz]")
+      .filter({ hasText: "0/1" })
+      .waitFor();
+    await page.getByRole("button", { name: "Đặt lại", exact: true }).click();
     await page
       .getByRole("radio", {
         name: "So sánh dữ liệu phản hồi với kết quả mong đợi.",
       })
       .check();
     await page.getByRole("button", { name: "Kiểm tra đáp án" }).click();
-    await page.getByText("Chính xác.", { exact: false }).waitFor();
+    await page
+      .locator("[data-demo-latest-quiz]")
+      .filter({ hasText: "1/1" })
+      .waitFor();
     const right = page.getByRole("button", { name: "Bảng thông tin" });
     const left = page.getByRole("button", { name: "Menu khu vực" });
     if (!device.isMobile) {
@@ -249,7 +258,10 @@ try {
       await left.click();
       assert.equal(await left.getAttribute("aria-expanded"), "false");
       assert.equal(await right.getAttribute("aria-expanded"), "false");
-      await page.getByText("Chính xác.", { exact: false }).waitFor();
+      await page
+        .locator("[data-demo-latest-quiz]")
+        .filter({ hasText: "1/1" })
+        .waitFor();
       await page.setViewportSize({ width: 1100, height: 860 });
       assert.equal(await right.getAttribute("aria-expanded"), "false");
       await page.setViewportSize({ width: 900, height: 860 });
@@ -265,23 +277,35 @@ try {
       await summary.click();
       await page.getByText("Số câu hỏi", { exact: true }).waitFor();
       await summary.click();
-      await page.getByText("Chính xác.", { exact: false }).waitFor();
+      await page
+        .locator("[data-demo-latest-quiz]")
+        .filter({ hasText: "1/1" })
+        .waitFor();
     }
 
     await page.getByRole("link", { name: "Luyện tập liên quan" }).click();
     assert.equal(new URL(page.url()).pathname, "/practice/demo/");
-    await page.locator("astro-island:not([ssr])").waitFor();
+    await page.locator("astro-island:not([ssr])").first().waitFor();
     const quantity = page.getByRole("textbox", { name: "Số lượng mô phỏng" });
     await quantity.fill("0");
     await quantity.press("Enter");
-    await page.getByText("Từ chối:", { exact: false }).waitFor();
+    await page
+      .locator("[data-demo-latest-practice]")
+      .filter({ hasText: "Từ chối" })
+      .waitFor();
     await quantity.fill("1");
     await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
-    await page.getByText("Chấp nhận:", { exact: false }).waitFor();
+    await page
+      .locator("[data-demo-latest-practice]")
+      .filter({ hasText: "Chấp nhận" })
+      .waitFor();
     if (!device.isMobile) {
       await right.click();
       assert.equal(await right.getAttribute("aria-expanded"), "false");
-      await page.getByText("Chấp nhận:", { exact: false }).waitFor();
+      await page
+        .locator("[data-demo-latest-practice]")
+        .filter({ hasText: "Chấp nhận" })
+        .waitFor();
       await page.reload({ waitUntil: "networkidle" });
       assert.equal(await right.getAttribute("aria-expanded"), "false");
       await right.click();
@@ -291,7 +315,6 @@ try {
     }
     await page.getByRole("button", { name: "Đặt lại" }).click();
     assert.equal(await quantity.inputValue(), "");
-    await page.getByText("Chưa chạy mô phỏng.").waitFor();
 
     const selectTheme = async (value) => {
       await page
@@ -332,13 +355,13 @@ try {
       await search.waitFor({ state: "hidden" });
     }
     await go("/progress/");
-    await page.getByText("Hoạt động Demo:", { exact: false }).waitFor();
-    assert.ok(
-      await page.evaluate(() =>
-        JSON.parse(
-          localStorage.getItem("testerlab.guest.v1") || "{}",
-        ).events?.some((event) => event.kind === "lesson-completed"),
-      ),
+    await page
+      .locator("[data-demo-quiz-count]")
+      .filter({ hasText: /^3$/ })
+      .waitFor();
+    assert.equal(
+      await page.evaluate(() => localStorage.getItem("testerlab.guest.v1")),
+      null,
     );
     assert.deepEqual(errors, []);
     console.log(

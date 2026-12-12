@@ -28,7 +28,7 @@ import {
   isDemoLesson,
   isDemoTarget,
 } from "./demoCatalog.ts";
-import type { PreviewRuntime } from "./previewRuntime.ts";
+import type { DataRuntime } from "../data-core/dataRuntime.ts";
 
 const cancelled = { ok: false, reason: "CANCELLED" } as const;
 const knownPractice = (id: string) => Boolean(getDemoPractice(id));
@@ -43,7 +43,7 @@ export type DemoSnapshot = {
 };
 
 export async function loadDemoSnapshot(
-  runtime: PreviewRuntime,
+  runtime: DataRuntime,
 ): Promise<DataResult<DemoSnapshot>> {
   const { db, host, client } = runtime;
   const sync = host.account();
@@ -110,7 +110,7 @@ function writeResult(result: DataResult<unknown>): DataResult<"saved"> {
 }
 
 export async function recordDemoAction(
-  runtime: PreviewRuntime,
+  runtime: DataRuntime,
   request: PendingRequest,
 ): Promise<DataResult<"saved" | "queued">> {
   const { db, host } = runtime;

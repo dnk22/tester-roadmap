@@ -1,7 +1,6 @@
 import questionSet from "../../content/questions/demo-request.json";
 import practice from "../../content/practices/demo-range.json";
 import type { TargetType } from "../data-core/dataContracts.ts";
-import type { LegacyContent } from "../data-core/learning/legacyPlan.ts";
 import type { PracticeCatalog } from "../data-core/practice/practiceContract.ts";
 import type {
   DemoQuizCatalog,
@@ -55,13 +54,4 @@ export const isDemoTarget = (type: TargetType, id: string) => {
   if (type === "LESSON") return isDemoLesson(id);
   if (type === "PRACTICE") return isDemoPractice(id);
   return definitions.has(id);
-};
-
-export const legacyDemoCatalog: LegacyContent = {
-  isLesson: isDemoLesson,
-  isPractice: isDemoPractice,
-  getQuestion(id) {
-    const question = definitions.get(id);
-    return question && { ...question, version: DEMO_REVISION };
-  },
 };

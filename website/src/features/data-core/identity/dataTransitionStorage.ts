@@ -8,7 +8,6 @@ import type {
   QuestionProgress,
   QuizAttemptDetail,
 } from "../dataContracts.ts";
-import { GUEST_KEY, decodeGuest } from "../../../utils/guestProgress.ts";
 import { isContentId, isOperationId } from "../learning/lessonContract.ts";
 import {
   normalizeArtifact,
@@ -41,9 +40,7 @@ export type TransitionFence = {
 };
 
 export class TransitionStorageError extends Error {
-  constructor(
-    readonly reason: "STORAGE_ERROR" | "STALE_OWNER" | "LEGACY_PENDING",
-  ) {
+  constructor(readonly reason: "STORAGE_ERROR" | "STALE_OWNER") {
     super(reason);
   }
 }
@@ -221,7 +218,6 @@ function ownerKey(value: unknown): value is ActiveOwner {
 
 export function createDataTransitionStorage(
   db: UserDataDatabase,
-  legacy: Pick<Storage, "getItem" | "removeItem">,
   newId = () => crypto.randomUUID(),
 ) {
   async function read(): Promise<OwnerState> {
@@ -299,16 +295,7 @@ export function createDataTransitionStorage(
       [db.metadata, ...learningTables(db)],
       async () => {
         await expectFence(token);
-        // A coordinated caller must stop legacy writers first. Never clear other
-        // localStorage keys: locale, layout, theme and the SDK session are separate.
-        if (legacy.getItem(GUEST_KEY) !== null) {
-          legacy.removeItem(GUEST_KEY);
-          if (legacy.getItem(GUEST_KEY) !== null)
-            throw new TransitionStorageError("LEGACY_PENDING");
-        }
         for (const table of learningTables(db)) await table.clear();
-        if (legacy.getItem(GUEST_KEY) !== null)
-          throw new TransitionStorageError("LEGACY_PENDING");
         await db.metadata.clear();
         return writeOwner(next);
       },
@@ -324,12 +311,8 @@ export function createDataTransitionStorage(
         [db.metadata, ...(capture ? businessTables(db) : [])],
         async () => {
           await claim(before);
-          if (
-            capture &&
-            (!before.activeOwner?.startsWith("guest:") ||
-              legacy.getItem(GUEST_KEY) !== null)
-          )
-            throw new TransitionStorageError("LEGACY_PENDING");
+          if (capture && !before.activeOwner?.startsWith("guest:"))
+            throw new TransitionStorageError("STALE_OWNER");
           const snapshot = capture ? await readSnapshot(db) : undefined;
           await writeOwner({
             ...before,
@@ -382,18 +365,9 @@ export function createDataTransitionStorage(
         current.activeOwner === null &&
         current.generation === null
       ) {
-        const old = legacy.getItem(GUEST_KEY);
-        let guestId;
-        try {
-          guestId = decodeGuest(old)?.guestId;
-          if (guestId !== undefined && !isOperationId(guestId))
-            throw new Error("Invalid guest identifier");
-        } catch {
-          throw new TransitionStorageError("LEGACY_PENDING");
-        }
         return db.transaction("rw", db.metadata, async () => {
           await claim(current);
-          return writeOwner(assign(target, guestId));
+          return writeOwner(assign(target));
         });
       }
       const barrier = newId();

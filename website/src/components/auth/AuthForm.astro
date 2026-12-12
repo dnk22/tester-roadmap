@@ -28,10 +28,10 @@ import {
       <Info size={20} aria-hidden="true" />
       <div data-auth-import-copy>
         <strong>
-          <UiText k="keepProgress" />
+          <UiText k="importTitle" />
         </strong>
         <p>
-          <UiText k="importNote" />
+          <UiText k="importDescription" />
         </p>
       </div>
     </Alert>
@@ -122,21 +122,16 @@ import {
 </Card>
 <script>
   import { translate } from "../../i18n/client.ts";
-  import {
-    auth,
-    authConfig,
-    authRegistrationEnabled,
-  } from "../../features/auth/authRuntime.ts";
+  import { auth, authConfig } from "../../features/auth/authRuntime.ts";
   import {
     safeReturnPath,
     validateAuthInput,
   } from "../../features/auth/authInput.ts";
   import type { MessageKey } from "../../i18n/messages.ts";
   import {
-    registerWithPreviewData,
-    signInWithPreviewData,
-  } from "../../features/demo-data/previewAuth.ts";
-  import { isIsolatedLearningOrigin } from "../../features/demo-data/originGate.ts";
+    registerWithData,
+    signInWithData,
+  } from "../../features/data-core/identity/dataAuth.ts";
   import { LOCALE_CHANGED } from "../../i18n/locales.ts";
   const form = document.querySelector<HTMLFormElement>("[data-auth-form]");
   const fields = form?.querySelector<HTMLFieldSetElement>("[data-auth-fields]");
@@ -158,23 +153,6 @@ import {
     (mode === "login" || mode === "register")
   ) {
     const registration = mode === "register";
-    if (registration && isIsolatedLearningOrigin()) {
-      const copy = form
-        .closest("[data-auth-card]")
-        ?.querySelector("[data-auth-import-copy]");
-      const replacements = {
-        keepProgress: "previewImportTitle",
-        importNote: "previewImportDescription",
-      } as const;
-      for (const [previous, current] of Object.entries(replacements)) {
-        const text = copy?.querySelector<HTMLElement>(
-          `[data-ui-text="${previous}"]`,
-        );
-        if (!text) continue;
-        text.dataset.uiText = current;
-        text.textContent = translate(current);
-      }
-    }
     const returnPath = safeReturnPath(
       new URLSearchParams(location.search).get("returnTo"),
     );
@@ -221,10 +199,10 @@ import {
       show("authPending");
       const result =
         registration && "displayName" in input.value
-          ? await registerWithPreviewData(input.value, () =>
-              window.confirm(translate("previewImportLimit")),
+          ? await registerWithData(input.value, () =>
+              window.confirm(translate("importLimit")),
             )
-          : await signInWithPreviewData(input.value);
+          : await signInWithData(input.value);
       if (result.ok && auth.store.getState().status === "authenticated") {
         form.reset();
         if (result.notice) {
@@ -256,10 +234,6 @@ import {
         const state = auth.store.getState();
         if (state.status === "authenticated") {
           location.replace("/");
-          return;
-        }
-        if (registration && !authRegistrationEnabled) {
-          show("authUnavailable");
           return;
         }
         show(state.status === "error" ? state.reason : null);

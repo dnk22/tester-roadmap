@@ -4,11 +4,9 @@ import type { AuthConfig } from "./authConfig.ts";
 import { createAuthService } from "./authService.ts";
 import { createAuthController } from "./authStore.ts";
 
-declare const __TESTERLAB_PRODUCTION_DEPLOYMENT__: boolean;
 declare const __TESTERLAB_AUTH_CONFIG__: AuthConfig | null;
 
 export const authConfig = __TESTERLAB_AUTH_CONFIG__;
-export const authRegistrationEnabled = !__TESTERLAB_PRODUCTION_DEPLOYMENT__;
 
 let browserClient: Promise<SupabaseClient> | undefined;
 let retryAfter: ReturnType<typeof createRetryAfterTracker> | undefined;
@@ -42,9 +40,7 @@ export async function getBrowserSupabaseClient(): Promise<SupabaseClient | null>
 
 export const auth = createAuthController(async () => {
   const client = await getBrowserSupabaseClient();
-  return client
-    ? createAuthService(client.auth, authRegistrationEnabled)
-    : null;
+  return client ? createAuthService(client.auth) : null;
 });
 
 if (import.meta.hot) import.meta.hot.dispose(auth.dispose);

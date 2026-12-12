@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
-const origin = process.env.TESTERLAB_LOCAL_ACCEPTANCE_ORIGIN;
-const alternate = process.env.TESTERLAB_LOCAL_ALTERNATE_ORIGIN;
-assert.match(origin ?? "", /^http:\/\/127\.0\.0\.1:\d{4,5}$/);
-assert.equal(alternate, origin.replace("127.0.0.1", "localhost"));
+const origin = process.env.SMOKE_URL || "http://127.0.0.1:4321";
+const url = new URL(origin);
+assert.ok(["127.0.0.1", "localhost"].includes(url.hostname));
+const alternate = origin.replace(
+  url.hostname,
+  url.hostname === "localhost" ? "127.0.0.1" : "localhost",
+);
 
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
@@ -24,8 +27,8 @@ const legacy = {
   ],
 };
 const selector = (name) => `[data-${name}]`;
-const withPreview = async (page, section) => {
-  const root = page.locator(`[data-be02-preview="${section}"]`);
+const dataPanel = async (page, section) => {
+  const root = page.locator(`[data-demo-data="${section}"]`);
   await root.waitFor();
   await root.locator("button").first().waitFor();
   return root;
@@ -51,6 +54,7 @@ try {
     ({ origin, guestKey, legacy, marker }) => {
       if (location.origin === origin && !sessionStorage.getItem(marker)) {
         localStorage.setItem(guestKey, JSON.stringify(legacy));
+        localStorage.setItem("testerlab.locale", "vi");
         sessionStorage.setItem(marker, "1");
       }
     },
@@ -58,25 +62,36 @@ try {
   );
 
   await page.goto(`${origin}/learn/demo/`);
-  const learn = await withPreview(page, "learn");
+  const learn = await dataPanel(page, "learn");
   await waitForText(learn, "IN_PROGRESS");
+  const oldFixture = JSON.stringify(legacy);
   assert.equal(
     await page.evaluate((key) => localStorage.getItem(key), guestKey),
-    null,
+    oldFixture,
   );
-  await page.reload();
-  await waitForText(learn, "IN_PROGRESS");
-  assert.equal(
-    await page.evaluate((key) => localStorage.getItem(key), guestKey),
-    null,
-  );
-  assert.equal(
-    await page.locator(selector("be02-legacy-demo")).isVisible(),
-    false,
-  );
+  const guestId = await page.evaluate(async () => {
+    const request = indexedDB.open("testerlab-data");
+    const db = await new Promise((resolve, reject) => {
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    try {
+      const get = db
+        .transaction("metadata")
+        .objectStore("metadata")
+        .get("guestId");
+      return await new Promise((resolve, reject) => {
+        get.onsuccess = () => resolve(get.result.value);
+        get.onerror = () => reject(get.error);
+      });
+    } finally {
+      db.close();
+    }
+  });
+  assert.notEqual(guestId, legacy.guestId);
 
   await page.goto(`${origin}/progress/`);
-  const progress = await withPreview(page, "progress");
+  const progress = await dataPanel(page, "progress");
   await progress.locator(selector("demo-official")).waitFor();
   assert.equal(
     await progress.locator(selector("demo-quiz-count")).textContent(),
@@ -88,7 +103,7 @@ try {
   );
 
   await page.goto(`${origin}/review/demo/`);
-  const review = await withPreview(page, "review");
+  const review = await dataPanel(page, "review");
   await review.locator('[value="compare-body"]').check();
   await review
     .getByRole("button", { name: "Kiểm tra đáp án", exact: true })
@@ -104,9 +119,12 @@ try {
   await waitForText(learn, "COMPLETED");
   await learn.locator(selector("demo-bookmark")).click();
   await learn.locator('[data-demo-bookmark][aria-pressed="true"]').waitFor();
+  await page.reload();
+  await waitForText(learn, "COMPLETED");
+  await learn.locator('[data-demo-bookmark][aria-pressed="true"]').waitFor();
 
   await page.goto(`${origin}/practice/demo/`);
-  const practice = await withPreview(page, "practice");
+  const practice = await dataPanel(page, "practice");
   await practice.locator('input[inputmode="numeric"]').fill("0");
   await practice.getByRole("button", { name: "Kiểm tra", exact: true }).click();
   await waitForText(practice, "Đã lưu tiến độ trên trình duyệt.");
@@ -171,50 +189,20 @@ try {
   );
   assert.deepEqual(platformRequests, []);
 
-  // The same build served from an unapproved host still uses the old Guest
-  // path and never runs the cutover. Use a separate origin, not a query flag.
-  await page.goto(`${origin}/register/`);
-  const importCopy = page.locator("[data-auth-import-copy]");
-  await importCopy.locator('[data-ui-text="previewImportTitle"]').waitFor();
-  assert.match(await importCopy.textContent(), /tài khoản mới một lần/);
-  await page.goto(`${alternate}/register/`);
-  await importCopy.locator('[data-ui-text="importNote"]').waitFor();
-  assert.equal(
-    await importCopy.locator('[data-ui-text="previewImportTitle"]').count(),
-    0,
-  );
-  await page.goto(`${alternate}/learn/demo/`);
-  await page.locator("[data-lesson-completion]").waitFor();
-  await page.waitForFunction(
-    (key) => localStorage.getItem(key) !== null,
-    guestKey,
-  );
-  assert.equal(await page.locator(selector("be02-preview")).count(), 0);
-  assert.equal(
-    await page.locator(selector("be02-legacy-demo")).isVisible(),
-    true,
-  );
-  const another = await browser.newContext({
-    viewport: { width: 1440, height: 900 },
-  });
-  const corrupt = await another.newPage();
-  await corrupt.addInitScript(
-    (key) => localStorage.setItem(key, "invalid fixture"),
-    guestKey,
-  );
-  await corrupt.goto(`${origin}/learn/demo/`);
-  const blocked = await withPreview(corrupt, "learn");
-  await waitForText(
-    blocked,
-    "Chưa xác minh được phiên hoặc dữ liệu học. Tải lại để thử lại.",
-  );
-  assert.equal(
-    await corrupt.evaluate((key) => localStorage.getItem(key), guestKey),
-    "invalid fixture",
-  );
-  assert.equal(await blocked.locator('[value="compare-body"]').count(), 0);
+  for (const host of [origin, alternate]) {
+    await page.goto(`${host}/register/`);
+    const importCopy = page.locator("[data-auth-import-copy]");
+    await importCopy.locator('[data-ui-text="importTitle"]').waitFor();
+    assert.match(await importCopy.textContent(), /tài khoản mới một lần/);
+    assert.ok(await page.locator("[data-auth-submit]").isDisabled());
+    await page.goto(`${host}/learn/demo/`);
+    assert.equal(await page.locator('[data-demo-data="learn"]').count(), 1);
+    await dataPanel(page, "learn");
+    await page.locator("[data-demo-lesson-status]").waitFor();
+  }
+  assert.deepEqual(platformRequests, []);
   console.log(
-    "BE-02 isolated UI: legacy cutover, quiz rule, practice, artifacts, history, demo isolation, alias fence and malformed source passed.",
+    "Data Core Guest UI: same runtime on both loopback hosts, legacy ignored, quiz/practice, reload, bookmarks, artifacts and no account traffic passed.",
   );
 } finally {
   await browser.close();

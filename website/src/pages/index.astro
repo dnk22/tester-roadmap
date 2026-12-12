@@ -1,5 +1,5 @@
 ---
-import PreviewDemoSlot from "../components/demo-data/PreviewDemoSlot.astro";
+import DemoDataPanel from "../components/demo-data/DemoDataPanel.tsx";
 import Card from "../components/ui/Card.astro";
 import Button from "../components/ui/Button.astro";
 import UiText from "../components/ui/UiText.astro";
@@ -8,7 +8,6 @@ import { ArrowRight, FlaskConical, ClipboardList, Map } from "@lucide/astro";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import TechnicalIllustration from "../components/dashboard/TechnicalIllustration.astro";
 import PhaseCard from "../components/dashboard/PhaseCard.astro";
-import GuestSummary from "../components/progress/GuestSummary.astro";
 import { getProgressCatalog } from "../utils/progressCatalog.ts";
 import { getSiteContent } from "../utils/siteContent.ts";
 
@@ -37,11 +36,7 @@ const questionPhases = content.phases
     tableOfContents: false,
   }}
 >
-  <div
-    class="learning-dashboard"
-    data-dashboard
-    data-catalog={JSON.stringify(catalog)}
-  >
+  <div class="learning-dashboard">
     <Card class="hero">
       <div class="hero-intro">
         <div>
@@ -100,19 +95,11 @@ const questionPhases = content.phases
             </Button>
           </div>
         </div>
-        <div data-resume-account hidden>
-          <p class="tl-muted" data-resume-notice></p>
-          <Button variant="secondary" href="/learn/">
-            <UiText k="continueStudy" />
-          </Button>
-        </div>
         <TechnicalIllustration variant="test" />
       </div>
     </Card>
     <aside class="dashboard-aside" aria-label="Tiến độ và thực hành">
-      <PreviewDemoSlot page="progress">
-        <GuestSummary catalog={catalog} />
-      </PreviewDemoSlot>
+      <DemoDataPanel page="progress" client:load />
       <Card class="playground-card">
         <div class="playground-intro">
           <span class="playground-icon">
@@ -181,119 +168,6 @@ const questionPhases = content.phases
     </Card>
   </div>
 </StarlightPage>
-
-<script>
-  import { auth } from "../features/auth/authRuntime.ts";
-  import { progressMode } from "../features/auth/authProgress.ts";
-  import { translate } from "../i18n/client.ts";
-  import { LOCALE_CHANGED } from "../i18n/locales.ts";
-  import { readGuest, summarizeGuest } from "../utils/guestProgress.ts";
-  import type { ProgressCatalog } from "../utils/progressCatalog.ts";
-
-  const dashboard = document.querySelector<HTMLElement>("[data-dashboard]");
-  function renderDashboard() {
-    if (!dashboard) return;
-    const catalog = JSON.parse(
-      dashboard.dataset.catalog ?? "{}",
-    ) as ProgressCatalog;
-    const mode = progressMode(auth.store.getState());
-    const guestResume = dashboard.querySelector<HTMLElement>(
-      "[data-resume-guest]",
-    );
-    const accountResume = dashboard.querySelector<HTMLElement>(
-      "[data-resume-account]",
-    );
-    const notice = dashboard.querySelector("[data-resume-notice]");
-    if (guestResume) guestResume.hidden = mode !== "guest";
-    if (accountResume) accountResume.hidden = mode === "guest";
-    if (notice)
-      notice.textContent = translate(
-        mode === "account"
-          ? "accountProgressUnavailable"
-          : "progressSessionUnknown",
-      );
-    const summary = summarizeGuest(
-      mode === "guest" ? (readGuest().data?.events ?? []) : [],
-    );
-    const lesson =
-      catalog.lessons.find((item) => item.id === summary.lastLesson) ??
-      catalog.lessons.find((item) => !item.demo) ??
-      catalog.lessons.find((item) => item.demo);
-    if (lesson) {
-      const title = dashboard.querySelector("[data-resume-title]");
-      const label = dashboard.querySelector("[data-resume-label]");
-      const description = dashboard.querySelector("[data-resume-description]");
-      const link =
-        dashboard.querySelector<HTMLAnchorElement>("[data-resume-link]");
-      if (title) title.textContent = lesson.title;
-      if (label)
-        label.textContent = lesson.demo
-          ? translate("continueDemo")
-          : summary.lastLesson
-            ? translate("continueLearn")
-            : translate("startHere");
-      if (description)
-        description.textContent = lesson.demo
-          ? translate("demoExcluded")
-          : (catalog.phases.find((phase) => phase.id === lesson.phaseId)
-              ?.title ?? "");
-      if (link) {
-        link.href = lesson.href;
-        const label = link.querySelector<HTMLElement>("[data-ui-text]");
-        if (label) {
-          const key = summary.lastLesson
-            ? "continueLearn"
-            : lesson.demo
-              ? "openDemo"
-              : "openLesson";
-          label.dataset.uiText = key;
-          label.textContent = translate(key);
-        }
-      }
-      const cards = [
-        ...dashboard.querySelectorAll<HTMLElement>("[data-current-phase]"),
-      ];
-      if (cards.some((card) => card.dataset.currentPhase === lesson.phaseId)) {
-        for (const card of cards)
-          card.hidden = card.dataset.currentPhase !== lesson.phaseId;
-      }
-      const progress = dashboard.querySelector<HTMLElement>(
-        "[data-resume-progress]",
-      );
-      const items = catalog.lessons.filter(
-        (item) => !item.demo && item.phaseId === lesson.phaseId,
-      );
-      if (progress) {
-        progress.hidden = lesson.demo || items.length === 0;
-        const meter = progress.querySelector("progress");
-        const count = progress.querySelector("[data-resume-count]");
-        const completed = items.filter((item) =>
-          summary.lessons.has(item.id),
-        ).length;
-        if (meter) {
-          meter.max = Math.max(1, items.length);
-          meter.value = completed;
-        }
-        if (count)
-          count.textContent = `${completed}/${items.length} ${translate("completedLessons")}`;
-      }
-    }
-    for (const state of dashboard.querySelectorAll<HTMLElement>(
-      "[data-lesson-state]",
-    )) {
-      const complete = summary.lessons.has(state.dataset.lessonState ?? "");
-      const initial = state.querySelector<HTMLElement>("[data-lesson-initial]");
-      const finished = state.querySelector<HTMLElement>(
-        "[data-lesson-finished]",
-      );
-      if (initial) initial.hidden = complete;
-      if (finished) finished.hidden = !complete;
-    }
-  }
-  renderDashboard();
-  auth.store.subscribe(renderDashboard);
-  window.addEventListener(LOCALE_CHANGED, renderDashboard);
-</script>
 
 <style>
   .learning-dashboard {

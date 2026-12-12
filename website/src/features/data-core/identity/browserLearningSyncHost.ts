@@ -1,9 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { QueryClient } from "@tanstack/react-query";
-import { GUEST_KEY } from "../../../utils/guestProgress.ts";
 import type { JsonObject } from "../dataContracts.ts";
 import type { DataResult } from "../dataErrors.ts";
-import type { LegacyContent } from "../learning/legacyPlan.ts";
 import { isOperationId } from "../learning/lessonContract.ts";
 import type { UserDataDatabase } from "../local/dataDatabase.ts";
 import type { GuestDataOwner } from "../local/localOwner.ts";
@@ -15,7 +13,6 @@ import {
   createDataTransitionStorage,
   TransitionStorageError,
 } from "./dataTransitionStorage.ts";
-import { prepareGuestCutover } from "./guestCutover.ts";
 import { createOneShotGuestImport } from "./remoteGuestImport.ts";
 import {
   createAuthDataActions,
@@ -30,14 +27,11 @@ export function createBrowserLearningSyncHost(input: {
   };
   auth: AuthBoundary;
   queryClient: QueryClient;
-  legacyCatalog: LegacyContent;
-  legacyReady: () => boolean;
   // Existing Auth controller refreshes from the same provider SDK under the lock.
   refreshIdentity: () => Promise<void>;
-  legacy: Pick<Storage, "getItem" | "removeItem">;
 }) {
   const host = createBrowserTransitionHost();
-  const storage = createDataTransitionStorage(input.db, input.legacy);
+  const storage = createDataTransitionStorage(input.db);
   const { backend } = input;
   const importOnce = backend
     ? createOneShotGuestImport(backend.client)
@@ -65,44 +59,26 @@ export function createBrowserLearningSyncHost(input: {
     input.queryClient.clear();
   };
 
-  function legacyClear() {
-    try {
-      return input.legacyReady() && input.legacy.getItem(GUEST_KEY) === null;
-    } catch {
-      return false;
-    }
-  }
-
   const actions = createAuthDataActions({
     auth: input.auth,
     storage,
     importOnce,
     exclusive: (work) =>
       host.exclusive(async () => {
-        // A Web Lock coordinates upgraded documents, not older scripts.
-        if (closed || !input.legacyReady())
-          throw new TransitionStorageError("LEGACY_PENDING");
+        if (closed) throw new TransitionStorageError("STALE_OWNER");
         await input.refreshIdentity();
-        if (closed || !input.legacyReady())
-          throw new TransitionStorageError("LEGACY_PENDING");
-        const current = input.auth.state();
-        if (current.status === "authenticated" && !backend)
-          throw new TransitionStorageError("STALE_OWNER");
-        if (
-          current.status === "guest" &&
-          input.legacy.getItem(GUEST_KEY) !== null
-        ) {
-          guest = undefined;
-          await prepareGuestCutover({
-            db: input.db,
-            storage,
-            legacy: input.legacy,
-            catalog: input.legacyCatalog,
-            isGuestAndSafe: () =>
-              !closed &&
-              input.legacyReady() &&
-              input.auth.state().status === "guest",
-          });
+        if (closed) throw new TransitionStorageError("STALE_OWNER");
+        if (!backend) {
+          // No provider cannot confirm a logout. A fresh Guest is safe, but
+          // an existing or interrupted Account boundary must stay fenced.
+          const previous = await storage.read();
+          const accountFence =
+            previous.activeOwner?.startsWith("account:") ||
+            (previous.activeOwner === null &&
+              previous.generation !== null &&
+              previous.guestId === null);
+          if (accountFence || input.auth.state().status === "authenticated")
+            throw new TransitionStorageError("STALE_OWNER");
         }
         return work();
       }),
@@ -130,7 +106,6 @@ export function createBrowserLearningSyncHost(input: {
     if (
       closed ||
       !backend ||
-      !legacyClear() ||
       snapshot.status !== "authenticated" ||
       snapshot.user.id !== userId
     )
@@ -144,7 +119,6 @@ export function createBrowserLearningSyncHost(input: {
       return (
         owned &&
         !closed &&
-        legacyClear() &&
         state.status === "authenticated" &&
         state.user.id === userId
       );
@@ -176,10 +150,6 @@ export function createBrowserLearningSyncHost(input: {
       if (result.status === "BLOCKED") invalidate();
       return result;
     }
-    if (!legacyClear()) {
-      invalidate();
-      return { status: "BLOCKED", reason: "LEGACY_PENDING" } as const;
-    }
     const { activeOwner, guestId, generation } = result.owner;
     if (!isOperationId(generation)) {
       invalidate();
@@ -203,10 +173,7 @@ export function createBrowserLearningSyncHost(input: {
           ownerKey: `guest:${guestId}`,
           generation,
           isCurrent: () =>
-            !closed &&
-            guest === owner &&
-            legacyClear() &&
-            input.auth.state().status === "guest",
+            !closed && guest === owner && input.auth.state().status === "guest",
         };
         guest = owner;
       }

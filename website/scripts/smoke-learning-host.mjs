@@ -10,30 +10,14 @@ export async function smokeLearningHost(page) {
       base + "learning/localLearning.ts"
     );
     const { UserDataDatabase } = await import(base + "local/dataDatabase.ts");
-    const { GUEST_KEY } = await import("/src/utils/guestProgress.ts");
+    const GUEST_KEY = "testerlab.guest.v1";
     const { QueryClient } = await import("/query-core/queryClient.js");
     const db = new UserDataDatabase();
-    const guestId = crypto.randomUUID();
-    const legacy = (kind, id) =>
-      JSON.stringify({
-        schemaVersion: 1,
-        guestId,
-        events: [
-          {
-            kind,
-            id,
-            eventId: crypto.randomUUID(),
-            at: new Date().toISOString(),
-          },
-        ],
-      });
     const lesson = "demo-lesson-1";
-    const nextLesson = "demo-lesson-2";
-    const source = legacy("lesson-completed", lesson);
-    localStorage.setItem(GUEST_KEY, source);
+    const raw = "ignored legacy fixture";
+    localStorage.setItem(GUEST_KEY, raw);
     localStorage.setItem("testerlab.locale", "en");
     let state = { status: "guest", user: null };
-    let coordinated = false;
     let forbiddenAuthCalls = 0;
     const unexpectedCall = () => {
       forbiddenAuthCalls++;
@@ -48,39 +32,19 @@ export async function smokeLearningHost(page) {
         register: unexpectedCall,
       },
       queryClient: new QueryClient(),
-      legacyCatalog: {
-        isLesson: (id) => id === lesson || id === nextLesson,
-        isPractice: () => false,
-        getQuestion: () => undefined,
-      },
-      legacyReady: () => coordinated,
-      legacy: localStorage,
       refreshIdentity: async () => {},
     });
     try {
-      const withheld = await host.reconcile();
-      const unverified = {
-        reason: withheld.reason,
-        rawRetained: localStorage.getItem(GUEST_KEY) === source,
-        metadataRows: await db.metadata.count(),
-      };
-      coordinated = true;
       const ready = await host.reconcile();
       const originalOwner = host.guest();
-      const migration = {
-        ready: ready.status,
-        sameOwner: originalOwner?.ownerKey === `guest:${guestId}`,
-        status: (await db.guestLessonProgress.get(lesson))?.status,
-        attempts: await db.guestQuizAttempts.count(),
-        rawRemoved: localStorage.getItem(GUEST_KEY) === null,
-      };
+      const startsEmpty = (await db.guestLessonProgress.count()) === 0;
       const written = await host.runAsGuest((owner) =>
         createLocalLearningRepository(
           db,
           owner,
-          (id) => id === nextLesson,
+          (id) => id === lesson,
         ).openLesson({
-          lessonId: nextLesson,
+          lessonId: lesson,
           operationId: crypto.randomUUID(),
         }),
       );
@@ -90,29 +54,38 @@ export async function smokeLearningHost(page) {
         displayName: "Fixture",
       });
 
-      const late = legacy("lesson-opened", nextLesson);
-      localStorage.setItem(GUEST_KEY, late);
-      const stale = await host.runAsGuest(unexpectedCall);
-      const refused = await host.reconcile();
-      const preserved = localStorage.getItem(GUEST_KEY) === late;
-      const lateDidNotReplaceRows =
-        (await db.guestLessonProgress.count()) === 2;
-
-      localStorage.removeItem(GUEST_KEY);
+      const preserved = localStorage.getItem(GUEST_KEY) === raw;
       state = { status: "initializing", user: null };
       const unresolved = await host.reconcile();
       const noOwner = host.guest() === undefined;
       state = { status: "guest", user: null };
       const resumed = await host.reconcile();
+      const userId = crypto.randomUUID();
+      const ownerGeneration = crypto.randomUUID();
+      await db.metadata.bulkPut([
+        { key: "activeOwner", value: `account:${userId}` },
+        { key: "dataGeneration", value: ownerGeneration },
+      ]);
+      await db.metadata.delete("guestId");
+      await db.accountCache.add({
+        userId,
+        cacheKey: "fixture",
+        data: {},
+        schemaVersion: 1,
+        updatedAt: Date.now(),
+        expiresAt: Date.now() + 1000,
+      });
+      const offlineAccount = await host.reconcile();
+      const accountPreserved =
+        (await db.accountCache.count()) === 1 && host.guest() === undefined;
       return {
-        unverified,
-        migration,
+        offlineAccount,
+        accountPreserved,
+        ready: ready.status,
+        startsEmpty,
         written: written.ok,
         missingConfig: missingConfig.reason,
-        stale: stale.reason,
-        refused: refused.status,
         preserved,
-        lateDidNotReplaceRows,
         unresolved: unresolved.reason,
         noOwner,
         resumed: resumed.status,
@@ -126,24 +99,13 @@ export async function smokeLearningHost(page) {
     }
   });
   assert.deepEqual(result, {
-    unverified: {
-      reason: "LEGACY_PENDING",
-      rawRetained: true,
-      metadataRows: 0,
-    },
-    migration: {
-      ready: "READY",
-      sameOwner: true,
-      status: "IN_PROGRESS",
-      attempts: 0,
-      rawRemoved: true,
-    },
+    ready: "READY",
+    startsEmpty: true,
+    offlineAccount: { status: "BLOCKED", reason: "STALE_OWNER" },
+    accountPreserved: true,
     written: true,
     missingConfig: "authUnavailable",
-    stale: "CANCELLED",
-    refused: "BLOCKED",
     preserved: true,
-    lateDidNotReplaceRows: true,
     unresolved: "AUTH_UNRESOLVED",
     noOwner: true,
     resumed: "READY",
@@ -152,7 +114,7 @@ export async function smokeLearningHost(page) {
     forbiddenAuthCalls: 0,
   });
   console.log(
-    "Browser integration host: missing-config Guest, guarded legacy cutover, stale writer and unresolved Auth passed.",
+    "Browser integration host: missing-config Guest, ignored legacy data and unresolved Auth passed.",
   );
 }
 
@@ -163,7 +125,7 @@ export async function smokeAccountLearningHost(page) {
       base + "identity/browserLearningSyncHost.ts"
     );
     const { UserDataDatabase } = await import(base + "local/dataDatabase.ts");
-    const { GUEST_KEY } = await import("/src/utils/guestProgress.ts");
+    const GUEST_KEY = "testerlab.guest.v1";
     const { QueryClient } = await import("/query-core/queryClient.js");
     const db = new UserDataDatabase();
     const queryClient = new QueryClient({
@@ -174,22 +136,11 @@ export async function smokeAccountLearningHost(page) {
     const user = { id: crypto.randomUUID() };
     localStorage.setItem(
       GUEST_KEY,
-      JSON.stringify({
-        schemaVersion: 1,
-        guestId: crypto.randomUUID(),
-        events: [
-          {
-            kind: "lesson-completed",
-            id: demoId,
-            eventId: crypto.randomUUID(),
-            at: now,
-          },
-        ],
-      }),
+      "must never enter the registration snapshot",
     );
     let state = { status: "guest", user: null };
     const calls = [];
-    let legacyImportedAsStarted = false;
+    let indexedDbImportedAsStarted = false;
     const api = {
       rpc(name, args) {
         calls.push(name);
@@ -197,7 +148,7 @@ export async function smokeAccountLearningHost(page) {
           abortSignal: async () => {
             if (name === "import_guest_data") {
               const rows = args.p_data.lessonProgress;
-              legacyImportedAsStarted =
+              indexedDbImportedAsStarted =
                 rows.length === 1 &&
                 rows[0].lessonId === demoId &&
                 rows[0].status === "IN_PROGRESS" &&
@@ -261,19 +212,21 @@ export async function smokeAccountLearningHost(page) {
         },
       },
       queryClient,
-      legacyCatalog: {
-        isLesson: (id) => id === demoId,
-        isPractice: () => false,
-        getQuestion: () => undefined,
-      },
-      legacyReady: () => true, // Isolated test origin with no pre-upgrade scripts.
-      legacy: localStorage,
       refreshIdentity: async () => {},
     });
     try {
       const guest = await host.reconcile();
       const before = await host.bootstrap();
       const originOwner = host.guest();
+      const at = Date.parse(now);
+      await db.guestLessonProgress.add({
+        lessonId: demoId,
+        status: "IN_PROGRESS",
+        startedAt: at,
+        completedAt: null,
+        lastAccessedAt: at,
+        updatedAt: at,
+      });
       const refused = await host.signIn({
         email: "integration@example.invalid",
         password: "fixture-only-not-a-real-password",
@@ -299,7 +252,7 @@ export async function smokeAccountLearningHost(page) {
         noGuestApi: before.reason,
         failedAuthRetained,
         import: signed.guestImport?.status,
-        legacyImportedAsStarted,
+        indexedDbImportedAsStarted,
         twoReads: twoReads.every((value) => value.ok),
         guestCleared,
         oldGuestFenced,
@@ -320,7 +273,7 @@ export async function smokeAccountLearningHost(page) {
     noGuestApi: "CANCELLED",
     failedAuthRetained: true,
     import: "IMPORTED",
-    legacyImportedAsStarted: true,
+    indexedDbImportedAsStarted: true,
     twoReads: true,
     guestCleared: true,
     oldGuestFenced: true,
@@ -338,6 +291,6 @@ export async function smokeAccountLearningHost(page) {
     ],
   });
   console.log(
-    "Browser account host with simulated transport: migrated snapshot, one-shot import, cached bootstrap and confirmed logout cleanup passed.",
+    "Browser account host with simulated transport: IndexedDB snapshot, one-shot import, cached bootstrap and confirmed logout cleanup passed.",
   );
 }

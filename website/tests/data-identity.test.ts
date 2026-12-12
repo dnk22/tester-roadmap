@@ -124,7 +124,7 @@ test("Supabase signup receives only the registration hash, not the raw proof", a
       { status: 400 },
     );
   });
-  const auth = createAuthService(sdk.auth, true);
+  const auth = createAuthService(sdk.auth);
   const fields = {
     email: "fixture@example.test",
     password: "fixture-only-123",

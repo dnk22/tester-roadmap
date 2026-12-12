@@ -36,13 +36,13 @@ type Result =
       status: "READY";
       owner: OwnerState;
       guestImport?: GuestImportOutcome;
+      authFailure?: AuthError;
       oversizedGuestDiscarded?: true;
     }
   | { status: "REJECTED"; reason: AuthError }
   | {
       status: "BLOCKED";
-      reason:
-        "AUTH_UNRESOLVED" | "STORAGE_ERROR" | "STALE_OWNER" | "LEGACY_PENDING";
+      reason: "AUTH_UNRESOLVED" | "STORAGE_ERROR" | "STALE_OWNER";
     }
   | { status: "SNAPSHOT_TOO_LARGE" }
   | { status: "PENDING_DISCARD_REQUIRED" };
@@ -50,9 +50,7 @@ type Result =
 type Dependencies = {
   auth: AuthBoundary;
   storage: DataTransitionStorage;
-  // The integration supplies an origin-wide lock and pauses old writers
-  // before using these actions. Retaining an unverified legacy source blocks
-  // a registration snapshot rather than silently importing incomplete data.
+  // Identity transitions and data access share an origin-wide lock.
   exclusive<T>(work: () => Promise<T>): Promise<T>;
   boundaryChanged(): void;
   importOnce(
@@ -122,6 +120,7 @@ export function createAuthDataActions(deps: Dependencies) {
       status: "READY",
       owner,
       ...(guestImport === undefined ? {} : { guestImport }),
+      ...(!authResult.ok ? { authFailure: authResult.reason } : {}),
       ...(oversizedGuestDiscarded ? { oversizedGuestDiscarded: true } : {}),
     };
   }

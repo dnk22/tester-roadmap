@@ -8,7 +8,6 @@ import {
 } from "../../features/demo-data/demoCatalog.ts";
 import { createLessonOpenLifecycle } from "../../features/data-core/learning/lessonLifecycle.ts";
 import type { PendingRequest } from "../../features/data-core/sync/pendingContract.ts";
-import { isIsolatedLearningOrigin } from "../../features/demo-data/originGate.ts";
 import { DemoActivity, DemoArtifacts } from "./DemoActivity.tsx";
 import { DemoPractice, DemoQuiz } from "./DemoExercise.tsx";
 
@@ -16,8 +15,8 @@ type Page = "learn" | "review" | "practice" | "progress";
 type Props = { page: Page; lessonId?: string };
 const loadModule = () => import("../../features/demo-data/demoData.ts");
 const loadRuntime = () =>
-  import("../../features/demo-data/previewRuntime.ts").then(
-    ({ getIsolatedDemoRuntime }) => getIsolatedDemoRuntime(),
+  import("../../features/data-core/dataRuntime.ts").then(
+    ({ getBrowserDataRuntime }) => getBrowserDataRuntime(),
   );
 type Snapshot = import("../../features/demo-data/demoData.ts").DemoSnapshot;
 
@@ -27,17 +26,16 @@ function ownerTag() {
 }
 
 const serverOwner = () => "initializing";
-export default function PreviewDemo(props: Props) {
+export default function DemoDataPanel(props: Props) {
   const identity = useSyncExternalStore(
     auth.store.subscribe,
     ownerTag,
     serverOwner,
   );
-  const [active, setActive] = useState(false);
-  useEffect(() => setActive(isIsolatedLearningOrigin()), []);
-  return active ? (
-    <DemoSurface key={identity} {...props} identity={identity} />
-  ) : null;
+  useEffect(() => {
+    void auth.initialize();
+  }, []);
+  return <DemoSurface key={identity} {...props} identity={identity} />;
 }
 
 function DemoSurface({
@@ -72,7 +70,7 @@ function DemoSurface({
     if (!current()) return;
     if (!runtime || resolved?.status !== "READY") {
       setSnapshot(undefined);
-      setFeedback("previewDataBlocked");
+      setFeedback("dataBlocked");
       return;
     }
     if (
@@ -82,7 +80,7 @@ function DemoSurface({
     ) {
       const result = await opened.opened(lessonId);
       if (!current()) return;
-      if (!result.ok) setFeedback("previewDataWriteError");
+      if (!result.ok) setFeedback("dataWriteError");
     }
     const { loadDemoSnapshot } = await loadModule();
     const result = await loadDemoSnapshot(runtime);
@@ -90,14 +88,14 @@ function DemoSurface({
     if (result.ok) setSnapshot(result.value);
     else {
       setSnapshot(undefined);
-      setFeedback("previewDataBlocked");
+      setFeedback("dataBlocked");
     }
   }
 
   useEffect(() => {
     if (identity === "initializing") return;
     if (identity === "error") {
-      setFeedback("previewDataBlocked");
+      setFeedback("dataBlocked");
       setLoaded(true);
       return;
     }
@@ -106,7 +104,7 @@ function DemoSurface({
       try {
         await refresh(true);
       } catch {
-        if (alive && current()) setFeedback("previewDataBlocked");
+        if (alive && current()) setFeedback("dataBlocked");
       } finally {
         if (alive) setLoaded(true);
       }
@@ -130,12 +128,10 @@ function DemoSurface({
         setFeedback("saved");
         await refresh();
       } else {
-        setFeedback(
-          result.ok ? "previewAttemptPending" : "previewDataWriteError",
-        );
+        setFeedback(result.ok ? "attemptPending" : "dataWriteError");
       }
     } catch {
-      if (current()) setFeedback("previewDataWriteError");
+      if (current()) setFeedback("dataWriteError");
     } finally {
       if (current()) setBusy(false);
     }
@@ -147,7 +143,7 @@ function DemoSurface({
     try {
       await refresh();
     } catch {
-      if (current()) setFeedback("previewDataBlocked");
+      if (current()) setFeedback("dataBlocked");
     } finally {
       if (current()) setBusy(false);
     }
@@ -169,10 +165,10 @@ function DemoSurface({
   return (
     <section
       className="demo-controls"
-      data-be02-preview={page}
+      data-demo-data={page}
       aria-busy={busy || !loaded}
     >
-      <h2>{t("previewDemoData", locale)}</h2>
+      <h2>{t("demoData", locale)}</h2>
       <p role="status">
         {t(
           feedback ?? (!loaded ? "authInitializing" : "demoCountNote"),
@@ -185,13 +181,13 @@ function DemoSurface({
         disabled={busy || !loaded}
         onClick={() => void reload()}
       >
-        {t("previewLoadData", locale)}
+        {t("loadData", locale)}
       </button>
       {snapshot && (
         <>
           {page === "learn" && (
             <>
-              <p>{t("previewLessonRule", locale)}</p>
+              <p>{t("lessonRule", locale)}</p>
               <p data-demo-lesson-status>
                 {snapshot.lessons[lessonId] ?? "NOT_STARTED"}
               </p>
@@ -229,7 +225,7 @@ function DemoSurface({
                   })
                 }
               >
-                {t("previewRecordOpen", locale)}
+                {t("recordOpen", locale)}
               </button>
               <DemoPractice
                 locale={locale}
@@ -277,10 +273,7 @@ function DemoSurface({
                 })
               }
             >
-              {t(
-                bookmarked ? "previewRemoveBookmark" : "previewSaveBookmark",
-                locale,
-              )}
+              {t(bookmarked ? "removeBookmark" : "saveBookmark", locale)}
             </button>
           )}
           {page === "progress" && (

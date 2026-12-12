@@ -15,15 +15,15 @@ export function DemoActivity({
   return (
     <>
       <dl>
-        <dt>{t("previewOfficialCompleted", locale)}</dt>
+        <dt>{t("officialCompleted", locale)}</dt>
         <dd data-demo-official>{snapshot.summary.completedLessons}</dd>
-        <dt>{t("previewQuizAttempts", locale)}</dt>
+        <dt>{t("quizAttempts", locale)}</dt>
         <dd data-demo-quiz-count>{snapshot.summary.quizSubmissions ?? 0}</dd>
-        <dt>{t("previewPracticeAttempts", locale)}</dt>
+        <dt>{t("practiceAttempts", locale)}</dt>
         <dd data-demo-practice-count>
           {snapshot.summary.practiceSubmissions ?? 0}
         </dd>
-        <dt>{t("previewBookmarks", locale)}</dt>
+        <dt>{t("bookmarks", locale)}</dt>
         <dd>
           <ul>
             {snapshot.bookmarks.map((item) => (
@@ -34,7 +34,7 @@ export function DemoActivity({
           </ul>
         </dd>
       </dl>
-      <h3>{t("previewQuizAttempts", locale)}</h3>
+      <h3>{t("quizAttempts", locale)}</h3>
       <ol data-demo-quizzes>
         {snapshot.quizzes.map((item) => (
           <li key={item.id}>
@@ -42,7 +42,7 @@ export function DemoActivity({
           </li>
         ))}
       </ol>
-      <h3>{t("previewPracticeAttempts", locale)}</h3>
+      <h3>{t("practiceAttempts", locale)}</h3>
       <ol data-demo-practices>
         {snapshot.practices.map((item) => (
           <li key={item.id}>
@@ -82,7 +82,7 @@ export function DemoArtifacts({
         artifactId: crypto.randomUUID(),
         practiceId: DEMO_PRACTICE_ID,
         artifactType: "NOTE",
-        title: t("previewNotesTitle", locale),
+        title: t("notesTitle", locale),
         content: { text: note.trim() },
         schemaVersion: 1,
       },
@@ -92,7 +92,7 @@ export function DemoArtifacts({
   return (
     <>
       <form className="demo-controls" onSubmit={save}>
-        <label htmlFor={label}>{t("previewNotesLabel", locale)}</label>
+        <label htmlFor={label}>{t("notesLabel", locale)}</label>
         <textarea
           className="tl-input"
           id={label}
@@ -106,7 +106,7 @@ export function DemoArtifacts({
           type="submit"
           disabled={busy || !note.trim()}
         >
-          {t("previewSaveNote", locale)}
+          {t("saveNote", locale)}
         </button>
       </form>
       <ul data-demo-artifacts>
@@ -127,7 +127,7 @@ export function DemoArtifacts({
                 })
               }
             >
-              {t("previewRemoveNote", locale)}
+              {t("removeNote", locale)}
             </button>
           </li>
         ))}
