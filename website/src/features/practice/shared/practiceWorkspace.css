@@ -1,0 +1,64 @@
+.practice-workspace {
+  container: practice / inline-size;
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  color: var(--tl-text);
+  overflow-wrap: anywhere;
+}
+.practice-workspace :where(h2, h3, h4, p, ul, ol) {
+  margin-block: 0;
+}
+.practice-workspace-header {
+  display: grid;
+  gap: 0.65rem;
+}
+.practice-workspace-header > div {
+  display: grid;
+  gap: 0.45rem;
+}
+.practice-workspace .practice-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+}
+.practice-layout,
+.practice-task-panel,
+.practice-activity,
+.practice-references {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  min-inline-size: 0;
+}
+.practice-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+@container practice (min-width: 43rem) {
+  .practice-workspace[data-layout="split"] .practice-layout {
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
+  }
+}
+.practice-task-panel :where(ol, ul),
+.practice-references ul {
+  padding-inline-start: 1.25rem;
+}
+.practice-task-panel summary {
+  color: var(--tl-link);
+  cursor: pointer;
+}
+.practice-activity .tl-actions {
+  margin-block-start: 0.25rem;
+}
+.practice-workspace .practice-result {
+  display: grid;
+  gap: 0.4rem;
+}
+.practice-workspace
+  :where(button, input, summary, [tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--tl-link);
+  outline-offset: 3px;
+}
