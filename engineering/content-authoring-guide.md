@@ -1,8 +1,8 @@
-# Engineering — Content Authoring Guide v1.8
+# Engineering — Content Authoring Guide v1.9
 
 ## 1. Purpose and publication
 
-Website is the primary, detailed learning experience, not a PDF viewer. Lessons teach Vietnamese readers from zero IT experience to independent testing practice. The currently implemented 5-level/12-phase taxonomy is historical baseline only. PO agreed a provisional skill-oriented 15-domain target in [CONTENT-ARCH v0.11](../sources/specifications/content-architecture.md). Follow the evolving target for design discussions; do not change runtime taxonomy, author official curriculum or invent module/lesson scope until applicable implementation/content approval. Demo fixtures are labeled and excluded from formal learning progress and official counts. Curriculum/lesson review precedes publication. PO decision 2026-12-12: Newbie and Foundation first, official authoring allowed only within explicitly approved module slices; release after relevant platform and content acceptance, not after all Web Core or all domains are finished. Other domains deferred. Follow CONTENT-ARCH section 4A.
+Website is the primary, detailed learning experience, not a PDF viewer. Lessons teach Vietnamese readers from zero IT experience to independent testing practice. The currently implemented 5-level/12-phase taxonomy is historical baseline only. PO agreed a provisional skill-oriented 15-domain target in [CONTENT-ARCH v0.12](../sources/specifications/content-architecture.md). Follow the evolving target for design discussions; do not change runtime taxonomy, author official curriculum or invent module/lesson scope until applicable implementation/content approval. Demo fixtures are labeled and excluded from formal learning progress and official counts. Curriculum/lesson review precedes publication. PO decision 2026-12-12: Newbie and Foundation first, official authoring allowed only within explicitly approved module slices; release after relevant platform and content acceptance, not after all Web Core or all domains are finished. Other domains deferred. Follow CONTENT-ARCH section 4A.
 
 PDF knowledge summary is a compact offline review document: key concepts, definitions, core examples/tables/diagrams and takeaway checklist as appropriate. It need not duplicate every web paragraph or interactive demo. It must be consistent with the approved lesson/module. Architecture/specification PDFs remain full specifications. Root sources/ contains Markdown for PDFs; root docs/ only PDF. Lesson text belongs in website/src/content/docs/learn/. Pin approved module PDF summary and source in Overview when available (WEB-03).
 
@@ -19,6 +19,8 @@ Vietnamese learning prose must be natural and readable, retaining necessary Engl
 Prefer .md for static content, .mdx for components. Target logical frontmatter follows [CA-02.2 Content Identity & Metadata](../sources/specifications/content-architecture/content-metadata.md): id, moduleId, slug, title, description, order, status and optional fields as applicable. Existing phaseId/lessonId conventions remain implemented legacy until approved refactor; exact physical schema follows implementation. Stable IDs link questions and practices, not duplicated prose. Add lesson, local assets, references, question data and practice metadata/component if needed; navigation derives from metadata. A question or lab may not reference unpublished/nonexistent material unless isolated demo fixtures. Avoid broken links, duplicate IDs and unapproved publication.
 
 ## 4. Visual Learning
+
+Follow [CA-02.5 Interactive Content Architecture](../sources/specifications/content-architecture/interactive-content-architecture.md). Embed meaningful interactions at the corresponding concept, use registered typed components, isolated local state and static explanatory fallback; no inline practice submissions or completion effects. Implement only interactions required by approved slices. No arbitrary code from CMS/config.
 
 | Media | Use |
 |---|---|
@@ -70,7 +72,7 @@ Before publishing, verify:
 - Images clear, attributed/licensed, accessible and responsive; links verified.
 - Every lesson has a random question-bank quiz scoped to its domain/module/lesson; every module has combined overview/summary and cumulative module completion quiz; quiz answers/explanations and relevant links independently checked; optional internal lab requirements/tasks/reset sound, or relevant external resources supplied.
 - No missing assets, duplicate IDs, broken internal links or unapproved scope; learner-facing product terminology and localization correct; no development fixtures or unfinished features in official navigation.
-- Render in light/dark and mobile; review content, not only build success.
+- Render in light/dark and mobile; review content, not only build success. For interactive blocks verify model correctness, config validation, useful feedback, reset where appropriate, keyboard/accessibility, isolated state and readable static fallback.
 - PDF summary consistent with web content and pinned only if approved.
 
 Review each official lesson with Product Owner/architect; preserve changelog for approved changes. WEB-01 only tests capability using explicit demos. Full authoring UI helpers and published course content come later.

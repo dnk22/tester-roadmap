@@ -1,4 +1,4 @@
-# CA-02.4 — Lesson Architecture v0.1
+# CA-02.4 — Lesson Architecture v0.2
 
 Date: 2026-12-12. PO approved LES01–LES15 with amendments to interleaved explanation/illustration and bilingual terminology. Design only; CONTENT-ARCH remains DRAFT for execution. Applies to Newbie and Foundation first, reusable for later domains. Follow [Content Hierarchy](content-hierarchy.md), [Content Metadata](content-metadata.md), [Navigation & Routing](navigation-routing.md), [Product Terminology](product-terminology.md), and [Learning Content Framework](learning-content-framework.md).
 
@@ -30,7 +30,7 @@ Illustrative source layout under website/src/content/docs/learn/<domainSlug>/<mo
 
 ## 4. Inline interaction versus practice
 
-Inline simulation helps explore a concept freely, is embedded beside that concept, and does not automatically create Practice attempts, separate persisted progress or completion. Dedicated Practice has explicit learning objective/task/workspace and applicable result/history; optional, not a learning completion gate. Shared pure logic/components where appropriate. Keep simulations labeled, deterministic where useful, safe, responsive and accessible; do not imply synthetic data is real. Exact component registry, required interaction families and configs next in CA-02.5, based on first actual learning slice rather than all future domains.
+Inline simulation helps explore a concept freely, is embedded beside that concept, and does not automatically create Practice attempts, separate persisted progress or completion. Dedicated Practice has explicit learning objective/task/workspace and applicable result/history; optional, not a learning completion gate. Shared pure logic/components where appropriate. Keep simulations labeled, deterministic where useful, safe, responsive and accessible; do not imply synthetic data is real. CA-02.5 [Interactive Content Architecture](interactive-content-architecture.md) agrees minimal typed registry, six candidate families, isolated local state, selective hydration and incremental delivery. Exact component schemas and first-slice inventory remain open.
 
 ## 5. Decision register
 
@@ -52,4 +52,4 @@ Inline simulation helps explore a concept freely, is embedded beside that concep
 | LES14 | AGREED | No rigid section count/length, no empty sections |
 | LES15 | AGREED | Tester-oriented learning goals |
 
-Next: CA-02.5 Interactive Content Architecture. Exact implementation, first lesson tree, schema, component contracts, styling and publication remain pending. No official authoring/code/DB/release authorization.
+CA-02.5 agreed. Next in this thread: CA-04 Practice Architecture; CA-03 discussed separately. Exact implementation, first lesson tree, schema, component contracts, styling and publication remain pending. No official authoring/code/DB/release authorization.

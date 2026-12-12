@@ -1,4 +1,4 @@
-# CONTENT-ARCH — Content Architecture v0.11
+# CONTENT-ARCH — Content Architecture v0.12
 
 **Date:** 2026-12-12  
 **Design status:** provisional baseline agreed by PO; evolving specification.  
@@ -41,12 +41,16 @@ See [Learning Content Framework v0.4](content-architecture/learning-content-fram
 
 See [Lesson Architecture v0.1](content-architecture/lesson-architecture.md). Required introduction, objectives, substantive knowledge, key takeaways, references and end Knowledge Check. Interleave examples, illustrations, diagrams and relevant interactive simulations immediately with the concepts they explain, not as a separate theory/examples split. Natural Vietnamese prose retains necessary English professional terms followed by smaller parenthetical Vietnamese explanations; normal English prose. Markdown/MDX and native Starlight/shared UI first. Inline simulations are distinct from optional tracked practice. Exact rendering/component/schema and content authoring remain pending.
 
+### 3D. Interactive content architecture (AGREED)
+
+See [Interactive Content Architecture v0.1](content-architecture/interactive-content-architecture.md). Read–Observe–Interact, six candidate interaction families, minimal allowlisted registry with typed config and engine version, local state and no default persistence/completion effects. Reuse existing Astro/React/shared UI, selective hydration and readable fallback; no arbitrary executable CMS/config code. Implement only interactions required by approved module slices. Exact engines/config schemas and lesson-specific inventory remain pending.
+
 ## 4. Discussion sequence and decision status
 
 | ID | Topic | Design state |
 |---|---|---|
 | CA-01 | Curriculum, Knowledge Domains, boundaries, Detailed Module Tree and Learning Paths | Provisional domains/reference register agreed; Newbie (9) and Foundation (7) module trees agreed; learning content framework agreed; first-slice lesson design pending; other domains deferred |
-| CA-02 | Lesson Content Model, Markdown/MDX, interactive block registry and navigation | CA-02.1–04 hierarchy, metadata, navigation/routing, product terminology and lesson architecture agreed; CA-02.5 interactive content next |
+| CA-02 | Lesson Content Model, Markdown/MDX, interactive block registry and navigation | CA-02.1–05 hierarchy, metadata, navigation, terminology, lesson and interactive architecture agreed; physical implementation pending |
 | CA-03 | Question Bank and Assessment Definition | Centralized DB/CMS target; random lesson and module completion quizzes agreed; lesson/module >=50% and all published lessons + module pass agreed; schema, sampling, state/version and grading contracts pending |
 | CA-04 | Practice Definition and Engine Registry | Direction proposed; schema and engine families pending |
 | CA-05 | Media, References and PDF Resources | Pending; existing authoring guide baseline |
@@ -54,7 +58,7 @@ See [Lesson Architecture v0.1](content-architecture/lesson-architecture.md). Req
 | CA-07 | Publication Pipeline and Assessment Manifest | Pending |
 | CA-08 | Content Validation, future CMS compatibility and final acceptance | Pending |
 
-Sequence is discussion order, not eight executable task IDs. Next discussion: CA-02.5 interactive content architecture and first Newbie/Foundation lesson slice, then assessment, practice, resources, versioning/publication/validation required for that slice. Other domain module trees deferred. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
+Sequence is discussion order, not eight executable task IDs. Next discussion in this thread: CA-04 Practice Definition and Engine Registry; CA-03 Question Bank & Assessment is being discussed separately by PO and will be recorded independently. Then resources, versioning/publication/validation required for the first Newbie/Foundation slice. Other domain module trees deferred. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
 
 ## 4A. Incremental product delivery — PO decision 2026-12-12
 
@@ -81,7 +85,7 @@ Per PO 2026-12-12 architecture parity policy: no speculative legacy runtime, bac
 4. Commit docs-only updates to dev on current expected HEAD, preserving agent checkpoint/status updates. No need to wait for all CA topics to finish to record design decisions. Reconcile conflicting design notes via explicit revision, not silent rewrite. Prior versions remain in Git history.
 5. Implementation Status for CONTENT-ARCH remains DRAFT until an explicit implementation scope is approved. Individual bounded slices may be approved and executed before the entire architecture/curriculum is finalized. Design agreement or a commit does not authorize Mít. Only explicit PO approval of the slice implementation scope/revision, dependencies, acceptance criteria and execution queue entry permits coding. If implementation begins, use normal approved immutable revision protocol.
 
-Canonical working docs: this index, [Knowledge Domains](content-architecture/knowledge-domains.md), [Reference Frameworks](content-architecture/reference-frameworks.md), [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md), [Learning Content Framework](content-architecture/learning-content-framework.md), [Content Hierarchy](content-architecture/content-hierarchy.md), [Content Identity & Metadata](content-architecture/content-metadata.md), [Navigation & Routing](content-architecture/navigation-routing.md), [Product Terminology](content-architecture/product-terminology.md), and [Lesson Architecture](content-architecture/lesson-architecture.md). Add other topic documents when discussed, not empty placeholders. Keep historical approved WEB/BE specs intact; record changed direction here and explicit applicability notes in current guides.
+Canonical working docs: this index, [Knowledge Domains](content-architecture/knowledge-domains.md), [Reference Frameworks](content-architecture/reference-frameworks.md), [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md), [Learning Content Framework](content-architecture/learning-content-framework.md), [Content Hierarchy](content-architecture/content-hierarchy.md), [Content Identity & Metadata](content-architecture/content-metadata.md), [Navigation & Routing](content-architecture/navigation-routing.md), [Product Terminology](content-architecture/product-terminology.md), [Lesson Architecture](content-architecture/lesson-architecture.md), and [Interactive Content Architecture](content-architecture/interactive-content-architecture.md). Add other topic documents when discussed, not empty placeholders. Keep historical approved WEB/BE specs intact; record changed direction here and explicit applicability notes in current guides.
 
 ## 7. Revision / decision log
 
@@ -98,5 +102,6 @@ Canonical working docs: this index, [Knowledge Domains](content-architecture/kno
 | v0.9 | 2026-12-12 | CA-02.2 M01–M13 semantic ID, logical metadata, publication states, Git curriculum + DB question bank/derived Content Registry and no duplicate content agreed | PO agreed logical design; physical schema/sync/routing OPEN; DRAFT |
 | v0.10 | 2026-12-12 | CA-02.3 NAV01–25 approved: retain shell, hierarchical routes, /quizzes/, product glossary VI/EN, published-only UI, future Mock Exams deferred | PO agreed navigation/product copy; rendering, physical contracts and implementation OPEN; DRAFT |
 | v0.11 | 2026-12-12 | CA-02.4 LES01–15 approved with inline interleaved explanations/examples/visuals/simulators; natural VI with English technical terms and smaller parenthetical Vietnamese meanings; EN normal | PO agreed lesson design; interactive registry, physical implementation and lesson tree OPEN; DRAFT |
+| v0.12 | 2026-12-12 | CA-02.5 INT01–16 approved: inline interaction families, minimal typed registry, local state, no completion/persistence effects, Astro-first, incremental simulator delivery | PO agreed design; CA-04 next in this thread, CA-03 separately discussed; physical schemas/engines OPEN; DRAFT |
 
-Detailed lesson tree, physical identity allocation/schema, detailed rendering, assessment publishing, engine contract and acceptance not yet approved. No app code, migration or CI configuration changes in v0.1–v0.11.
+Detailed lesson tree, physical identity allocation/schema, detailed rendering, assessment publishing, engine contract and acceptance not yet approved. No app code, migration or CI configuration changes in v0.1–v0.12.
