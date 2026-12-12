@@ -170,7 +170,7 @@ try {
   await waitText(peerProgress, "[data-demo-quiz-count]", /^0$/);
   await waitText(peerProgress, "[data-demo-practice-count]", /^0$/);
   assert.equal(
-    await peerProgress.getByText("Disposable account note").count(),
+    await peerProgress.locator("[data-demo-artifacts] li").count(),
     0,
   );
 
@@ -188,7 +188,16 @@ try {
   await page.waitForURL(origin + "/progress/");
   await waitText(progress, "[data-demo-quiz-count]", /^1$/);
   await waitText(progress, "[data-demo-practice-count]", /^1$/);
-  await progress.getByText("Disposable account note").waitFor();
+  // The list exposes the note title, never its private body.
+  await progress
+    .locator("[data-demo-artifacts] li")
+    .filter({ hasText: "Ghi chú Demo" })
+    .waitFor();
+  assert.equal(await progress.getByText("Disposable account note").count(), 0);
+  assert.equal(
+    calls.filter((path) => path.endsWith("/set_bookmark")).length,
+    1,
+  );
   assert.equal(calls.filter((p) => p.endsWith("/import_guest_data")).length, 1);
   await signOut();
   assert.deepEqual(unexpected, []);
