@@ -1,14 +1,23 @@
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
-// Only run against a disposable local stack. No administrator key is used;
-// the caller destroys the entire local test stack after validation.
-const { TESTERLAB_LOCAL_API, TESTERLAB_LOCAL_PUBLIC_KEY } = process.env;
+// Only run against a disposable local stack. The privileged key is used only
+// to hard-delete the first disposable Auth user created by this run.
+const {
+  TESTERLAB_LOCAL_API,
+  TESTERLAB_LOCAL_PUBLIC_KEY,
+  TESTERLAB_LOCAL_SERVICE_ROLE_KEY,
+} = process.env;
 function requireCheck(passed, stage) {
   if (!passed) throw new Error(`Disposable stack check failed: ${stage}`);
 }
 
-requireCheck(TESTERLAB_LOCAL_API && TESTERLAB_LOCAL_PUBLIC_KEY, "local config");
+requireCheck(
+  TESTERLAB_LOCAL_API &&
+    TESTERLAB_LOCAL_PUBLIC_KEY &&
+    TESTERLAB_LOCAL_SERVICE_ROLE_KEY,
+  "local config",
+);
 const url = new URL(TESTERLAB_LOCAL_API);
 requireCheck(
   ["127.0.0.1", "::1", "[::1]", "localhost"].includes(url.hostname) &&
@@ -18,24 +27,39 @@ requireCheck(
     !TESTERLAB_LOCAL_PUBLIC_KEY.startsWith("sb_secret_"),
   "loopback public configuration",
 );
-// Legacy local CLI may label a JWT as ANON_KEY. Never accept a privileged one.
-if (!TESTERLAB_LOCAL_PUBLIC_KEY.startsWith("sb_publishable_")) {
-  let role;
+// Legacy local CLI may label JWT keys as ANON_KEY / SERVICE_ROLE_KEY.
+function keyRole(key) {
   try {
-    const claims = TESTERLAB_LOCAL_PUBLIC_KEY.split(".")[1];
-    role = JSON.parse(Buffer.from(claims, "base64url").toString("utf8")).role;
+    const [, claims] = key.split(".");
+    return JSON.parse(Buffer.from(claims, "base64url").toString("utf8")).role;
   } catch {
-    throw new Error("Disposable stack check failed: local key format");
+    return undefined;
   }
-  requireCheck(role === "anon", "anonymous public key");
 }
+requireCheck(
+  TESTERLAB_LOCAL_PUBLIC_KEY.startsWith("sb_publishable_") ||
+    keyRole(TESTERLAB_LOCAL_PUBLIC_KEY) === "anon",
+  "anonymous public key",
+);
+requireCheck(
+  TESTERLAB_LOCAL_SERVICE_ROLE_KEY.startsWith("sb_secret_") ||
+    keyRole(TESTERLAB_LOCAL_SERVICE_ROLE_KEY) === "service_role",
+  "disposable local cleanup key",
+);
 
-const client = () =>
-  createClient(url.origin, TESTERLAB_LOCAL_PUBLIC_KEY, {
+const client = (key = TESTERLAB_LOCAL_PUBLIC_KEY) =>
+  createClient(url.origin, key, {
     auth: {
       persistSession: false,
       autoRefreshToken: false,
       detectSessionInUrl: false,
+    },
+    global: {
+      fetch(input, init) {
+        const target = new URL(input instanceof Request ? input.url : input);
+        requireCheck(target.origin === url.origin, "same loopback origin");
+        return fetch(input, { ...init, redirect: "error" });
+      },
     },
   });
 const credentials = () => ({
@@ -50,13 +74,23 @@ const second = credentials();
 const bootstrap = (tab) => tab.schema("api").rpc("get_bootstrap");
 const lessonId = "demo-request-response";
 const operation = { p_lesson_id: lessonId, p_operation_id: randomUUID() };
-const open = (tab) => tab.schema("api").rpc("open_lesson", operation);
+const open = (tab, args = operation) =>
+  tab.schema("api").rpc("open_lesson", args);
+const helperDenied = async (tab) => {
+  const result = await tab.schema("private").rpc("current_auth_user_exists");
+  return result.error?.code === "PGRST106";
+};
 
 try {
   const anonymous = await bootstrap(guest);
   requireCheck(
     anonymous.error && [401, 403].includes(anonymous.status),
     "anonymous read denial",
+  );
+  const anonymousWrite = await open(guest);
+  requireCheck(
+    anonymousWrite.error && [401, 403].includes(anonymousWrite.status),
+    "anonymous write denial",
   );
   const sa = await a.auth.signUp(first);
   const sb = await b.auth.signUp(second);
@@ -97,6 +131,10 @@ try {
       ? "get_bootstrap rejected a verified account (UNAUTHENTICATED)"
       : "default demo state before open",
   );
+  requireCheck(
+    await helperDenied(a),
+    "private helper is not exposed by PostgREST",
+  );
   const recorded = await open(a);
   const repeated = await open(a);
   requireCheck(!recorded.error && !repeated.error, "owner open and replay");
@@ -126,6 +164,33 @@ try {
       afterLogin.data.lessonStatusMap?.[lessonId] === "IN_PROGRESS",
     "login loads the same account's persisted data",
   );
+  const removed = await client(
+    TESTERLAB_LOCAL_SERVICE_ROLE_KEY,
+  ).auth.admin.deleteUser(signedBackIn.data.user.id, false);
+  requireCheck(!removed.error, "hard-delete the first disposable Auth user");
+
+  // The existing SDK session still holds its own, unexpired access token. The
+  // Data API must reject this subject because its Auth row no longer exists.
+  const originalSession = signedBackIn.data.session;
+  const cachedSession = await a.auth.getSession();
+  requireCheck(
+    originalSession &&
+      cachedSession.data.session?.access_token ===
+        originalSession.access_token &&
+      (originalSession.expires_at ?? 0) > Date.now() / 1000,
+    "original unexpired token remains in SDK memory after deletion",
+  );
+  const deletedRead = await bootstrap(a);
+  const deletedWrite = await open(a, {
+    ...operation,
+    p_operation_id: randomUUID(),
+  });
+  requireCheck(
+    deletedRead.error?.message === "UNAUTHENTICATED" &&
+      deletedWrite.error?.message === "UNAUTHENTICATED",
+    "deleted-user token rejected at the account read and mutation boundary",
+  );
+  requireCheck(!(await bootstrap(b)).error, "second account remains usable");
 } finally {
   await Promise.allSettled([
     a.auth.signOut({ scope: "local" }),
@@ -133,5 +198,5 @@ try {
   ]);
 }
 console.log(
-  "Local Supabase SDK: signup, login, refresh, logout, demo write/replay, and A/B isolation passed.",
+  "Local Supabase SDK: signup, login, refresh, logout, demo replay, A/B isolation, anonymous/helper denial, and deleted-user rejection passed.",
 );

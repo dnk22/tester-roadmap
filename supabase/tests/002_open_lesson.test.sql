@@ -17,9 +17,11 @@ select is(
   'testerlab_writer'::name, 'private implementation has dedicated owner and fixed search path'
 );
 select ok(
-  has_column_privilege('testerlab_writer', 'auth.users', 'id', 'SELECT')
+  has_function_privilege('testerlab_writer', 'private.current_auth_user_exists()', 'EXECUTE')
+  and not has_schema_privilege('testerlab_writer', 'auth', 'USAGE')
+  and not has_column_privilege('testerlab_writer', 'auth.users', 'id', 'SELECT')
   and not has_table_privilege('testerlab_writer', 'auth.users', 'SELECT'),
-  'writer may only check auth identity existence'
+  'writer checks Auth existence only through its internal helper'
 );
 
 insert into auth.users (id) values ('00000000-0000-4000-8000-000000000010'),
