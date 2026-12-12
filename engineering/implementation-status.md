@@ -31,7 +31,7 @@ Approval belongs to the PO; ChatGPT records approved scope/revision. Mít can ch
 | WEB-03 | DRAFT | sources/specifications/web-03-learning-engine.md v1.1 | WEB-02, BE-02.10 | ENG-01 design agreed; parent not executable. .1 INTEGRATED, .3/.4/.5 approved independently with sequential dependency gates, .2/.6/.7 DRAFT. |
 | WEB-03.1 | INTEGRATED | sources/specifications/web-03-learning-engine.md v1.0; blob 99de8ee8782b75c806e2f6cf672b26aaf460917a | WEB-02 RELEASED, BE-02.10 INTEGRATED | Architect Review PASS; PO merged [PR #9](https://github.com/dnk22/tester-roadmap/pull/9) at 358f9b62dd4258e94ceff6ee25c20d26e9f4648a; candidate eb9824d; [PR CI](https://github.com/dnk22/tester-roadmap/actions/runs/48993513975) PASS and [post-merge Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/48996384103) PASS. Candidate-to-merge diff only unrelated docs. Pure content foundation integrated; do not repeat. |
 | WEB-03.2 | DRAFT | sources/specifications/web-03-learning-engine.md v1.1 | .1 INTEGRATED; coordinated ENG-04 taxonomy consumer contracts | No execution; active taxonomy/homepage/routes cutover pending. |
-| WEB-03.3 | APPROVED | sources/specifications/web-03-learning-engine.md v1.1; blob f7f147d4f26a7c7223d4e7b589569afc4378e1aa; approval commit 448aa8d | WEB-03.1 INTEGRATED | PO approved 2026-12-12: bounded Learning Layout & Renderer. Mít claim first, reuse/sync feat/web-03-learning-engine with latest dev (recreate if deleted), independent scoped PR; no active cutover, official content, DB or other checkpoint. |
+| WEB-03.3 | IN_PROGRESS | sources/specifications/web-03-learning-engine.md v1.1; blob f7f147d4f26a7c7223d4e7b589569afc4378e1aa; approval commit 448aa8d | WEB-03.1 INTEGRATED | PO approved 2026-12-12: bounded Learning Layout & Renderer. Mít claim first, reuse/sync feat/web-03-learning-engine with latest dev (recreate if deleted), independent scoped PR; no active cutover, official content, DB or other checkpoint. Claimed by Mít at `51b53af`. |
 | WEB-03.4 | APPROVED | sources/specifications/web-03-learning-engine.md v1.1; blob f7f147d4f26a7c7223d4e7b589569afc4378e1aa; approval commit 448aa8d | WEB-03.3 INTEGRATED | PO approved 2026-12-12: bounded Learning Components. Wait for .3 integration; scoped PR/review and separate PO merge. |
 | WEB-03.5 | APPROVED | sources/specifications/web-03-learning-engine.md v1.1; blob f7f147d4f26a7c7223d4e7b589569afc4378e1aa; approval commit 448aa8d | WEB-03.3 and WEB-03.4 INTEGRATED | PO approved 2026-12-12: bounded Interactive Content, two representative families only. Execute after .4 integration. Scoped PR/review and separate PO merge. |
 | WEB-03.6 | DRAFT | sources/specifications/web-03-learning-engine.md v1.1 | .1–.5 INTEGRATED; locale/route integration | No execution until separately approved. |
@@ -53,6 +53,13 @@ Future milestone names and dependency order are provisional until approved. No o
 - Integration: Architect Review PASS; PO merged PR #9 at `358f9b62dd4258e94ceff6ee25c20d26e9f4648a`. Verified candidate-to-merge changes are documentation only; [post-merge Website CI #48996384103](https://github.com/dnk22/tester-roadmap/actions/runs/48996384103) PASS. No hosted mutation or production release. Do not reimplement .1.
 - Next: claim WEB-03.3 v1.1 after fetching current dev; .4/.5 already approved but require integrated dependencies. No .2/.6/.7 or WEB-04 execution. Each scoped PR requires architect review and PO merge; do not claim another task while an active task exists.
 
+
+### WEB-03.3 — v1.1
+
+- Status: IN_PROGRESS. Owner: Mít. Branch: `feat/web-03-learning-engine`. Base dev: `51b53af2029f05e9d18ebaf60fb9940382319bb8`. Reuse the already-merged WEB-03.1 branch by fast-forward only; PR #9 is closed (merged); no duplicate .3 PR.
+- Approved spec: `sources/specifications/web-03-learning-engine.md` v1.1, blob `f7f147d4f26a7c7223d4e7b589569afc4378e1aa`, approval commit `448aa8d`. PO directed implementation on 2026-12-12, 23:20 ICT.
+- Dependency: WEB-03.1 INTEGRATED via PR #9 at `358f9b62dd4258e94ceff6ee25c20d26e9f4648a`, confirmed ancestor of this dev base with no website changes after merge; post-merge Website CI passed.
+- Next: independently validate the Astro layout/renderer with isolated fixtures, then open the scoped PR. Do not start WEB-03.4 before WEB-03.3 is INTEGRATED; WEB-03.5 waits for both. No route cutover or hosted changes.
 
 ### BE-01 — v1.0
 
