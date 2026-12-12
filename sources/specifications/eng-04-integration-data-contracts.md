@@ -1,6 +1,6 @@
-# ENG-04 — Integration & Data Contracts v0.6
+# ENG-04 — Integration & Data Contracts v1.0
 
-Date: 2026-12-12. PO approves INT-01, INT-02 (INT01-A–J, INT02-A–H) and INT-03 (DB01–DB24, 2026-12-13 ICT). PO additionally approves INT-04 API01–API30 as amended for Guest online server grading. PO additionally approves INT-05 IDB01–IDB30, including compact import consent and nullable imported history snapshot. PO additionally approves INT-06 PG01–PG28. PO additionally approves INT-07 CP01–CP30. Partial design agreement; INT-08 pending. No new implementation admission, hosted DB change or release authority. Preserve WEB-03 v1.1, WEB-04 v1.2 immutable .1/.4 execution scopes (v1.3 target design), and WEB-05 v1.0 approved scope/revisions, existing execution claims and BE-02 integrated baseline. Physical contracts below remain open until explicitly approved. CA-02.1/02.2/02.3, CA-03–08 and Web Core First bind this design.
+Date: 2026-12-12. PO approves INT-01, INT-02 (INT01-A–J, INT02-A–H) and INT-03 (DB01–DB24, 2026-12-13 ICT). PO additionally approves INT-04 API01–API30 as amended for Guest online server grading. PO additionally approves INT-05 IDB01–IDB30, including compact import consent and nullable imported history snapshot. PO additionally approves INT-06 PG01–PG28. PO additionally approves INT-07 CP01–CP30. PO additionally approves INT-08 WC01–WC26. ENG-04 DESIGN COMPLETE. Stage A WEB-05.1–.4 approved under WEB-05 v1.1 only; no hosted DB change or release authority. Preserve WEB-03 v1.1, WEB-04 v1.2 immutable .1/.4 execution scopes (v1.3 target design), and WEB-05 v1.0 approved scope/revisions, existing execution claims and BE-02 integrated baseline. Physical target contracts below agreed; implementation details and later bounded execution require separate approval. CA-02.1/02.2/02.3, CA-03–08 and Web Core First bind this design.
 
 ## INT-01 — Shared Content Registry & Manifest (AGREED)
 
@@ -473,7 +473,52 @@ Record concise release evidence in Git/PR: release ID, source SHA, target projec
 | CP29 | Git release evidence |
 | CP30 | No standalone publication service |
 
-## Remaining design groups
+## INT-08 — WEB-06 Integrated Acceptance & Execution Plan (AGREED)
+
+PO approves WC01–WC26 on 2026-12-13 ICT. ENG-04 DESIGN COMPLETE v1.0. See [WEB-06 Integrated Web Core v1.0](web-06-integrated-web-core.md) for full scope, dependencies, ownership, fixture and acceptance plan. 28 checkpoints (23 existing + 5 WEB-06), six already INTEGRATED including WEB-04.4 (reconciled by Mít at 9548391); 22 remaining. Only Stage A WEB-05.1–.4 individually APPROVED under WEB-05 v1.1, sequentially with prior integrated dependencies, scoped PR, architect review/green CI and separate PO merge. Stages B–E remain DRAFT pending explicit bounded admission. No hosted migration or official authoring/release authority.
+
+| Stage | Order |
+|---|---|
+| A | WEB-05.1 -> .2 -> .3 -> .4 (independent reusable Practice Core/Registry/Workspace/features) |
+| B | WEB-06.1 shared content/DB foundation -> .2 shared Data Core v2 |
+| C | WEB-04.2 bank -> .3 assessment/assignment -> .5 persistence -> WEB-05.5 practice persistence -> WEB-06.3 progress/publication integration |
+| D | WEB-03.2 taxonomy/routes -> WEB-04.6 quiz catalog -> WEB-05.6 practice catalog -> WEB-04.7 quiz integration -> WEB-05.7 practice integration -> WEB-03.6 locale/search -> WEB-06.4 coordinated activation |
+| E | WEB-03.7 -> WEB-04.8 -> WEB-05.8 -> WEB-06.5 integrated acceptance |
+
+B–D preparation in local/isolated context, no breaking hosted migration or active runtime cutover before reviewed complete candidate. Independent merge only if dev remains functional; breaking dependency group may use one explicitly scoped integration branch after separate approval of grouping, claim/evidence rules, exact dependencies, migration order and recovery. Reviewed prepared commits are not falsely INTEGRATED; default scheduled protocol stays unchanged until group-specific approval. No dual active runtime. Audit actual consumers before admission. WEB-06.1 owns shared registry/lock primitives, .2 shared data contracts/infra, .3 aggregate/publication orchestration, .4 coordinated cutover, .5 final acceptance; engine checkpoints own feature-specific bank/grading/persistence/UI. Avoid circular dependencies: Learning route/slot preparation precedes actual quiz/practice integration, full standalone acceptance after coordinated cutover. Existing integrated revisions remain immutable.
+
+Technical fixture curriculum target 1 domain/2 modules/4 lessons/40 questions, 4 lesson quizzes/2 chapter quizzes, Step Flow/Range Simulator and three reusable Practice features (N01/F04/F05 representative, not official definitions), locale/version/draft/archive/invalid/>200 edge variants isolated. No fixtures in official routes/search/progress/PROD artifact. Verify actual DEV integrated user journeys and applicable CA-08 five gates: Guest/Account grading and persistence, completion/versioning/retention, practice methods/layouts/artifacts, import/identity/cross-tab/pending/replay, RLS/security, publication compatibility and transactional recovery, responsive/keyboard/theme/VI/EN, Chromium and Safari/WebKit where feasible. No blanket 100% coverage, report limitations. PASS / PASS WITH CONDITIONS only noncritical PO accepted / FAIL, blockers cannot be waived. Exact candidate evidence and architect review plus PO acceptance. No new table/store/services. Web Core acceptance then separately approved N01 authoring, not automatic main release. ABUSE-01 DRAFT design next, parallel discussion with Stage A; assess dependencies before affected checkpoints, separate public launch gate.
+
+| ID | AGREED |
+|---|---|
+| WC01 | Web Core First, official content later |
+| WC02 | Five implementation stages |
+| WC03 | Prioritize WEB-05.1–.4 |
+| WC04 | WEB-06.1 Shared Content & Database Foundation |
+| WC05 | WEB-06.2 Shared Data Core v2 |
+| WC06 | WEB-06.3 Progress & Publication Integration |
+| WC07 | WEB-06.4 Coordinated Runtime Cutover |
+| WC08 | WEB-06.5 Integrated Acceptance |
+| WC09 | WEB-06 spans engine implementation |
+| WC10 | No breaking hosted migration before cutover |
+| WC11 | Approved integration branch for breaking group |
+| WC12 | No legacy runtime after cutover |
+| WC13 | 28 total checkpoints |
+| WC14 | Isolated 1 domain/2 modules/4 lessons fixture |
+| WC15 | Three reusable representative practices |
+| WC16 | Critical user journey acceptance |
+| WC17 | Risk-based regression |
+| WC18 | Responsive/theme/i18n/accessibility |
+| WC19 | Guest/Account parity and isolation |
+| WC20 | Publication and security acceptance |
+| WC21 | Actual DEV acceptance |
+| WC22 | PASS / PASS WITH CONDITIONS / FAIL |
+| WC23 | ABUSE-01 design after ENG-04, parallel Stage A |
+| WC24 | Separate public launch approval |
+| WC25 | Explicit checkpoint admission |
+| WC26 | N01 after Web Core acceptance and separate scope |
+
+## Design group status
 
 | Group | Status | Scope |
 |---|---|---|
@@ -484,6 +529,6 @@ Record concise release evidence in Git/PR: release ID, source SHA, target projec
 | INT-05 | AGREED | IndexedDB Schema & Data Core; IDB01–30, 15-store Dexie v2, compact import |
 | INT-06 | AGREED | Progress & Completion Integration; PG01–28 |
 | INT-07 | AGREED | Content Publication Pipeline; CP01–30 |
-| INT-08 | PENDING | WEB-06 integrated acceptance and execution dependency plan |
+| INT-08 | AGREED | WEB-06 integrated acceptance and execution dependency plan; WC01–26 |
 
-Design only. No new checkpoint APPROVED, no official authoring, database mutation, main release or changes to previously approved execution revisions. Next INT-08. Separate follow-up ABUSE-01 DRAFT: system-wide abuse/spam design after ENG-04 discussion, before public launch review; not an executable checkpoint.
+DESIGN COMPLETE. WEB-05.1–.4 only newly APPROVED under immutable WEB-05 v1.1; all other future checkpoints DRAFT. No official authoring, database mutation, main release or changes to previously approved execution revisions. Next ABUSE-01 design. Separate follow-up ABUSE-01 DRAFT: system-wide abuse/spam design after ENG-04 discussion, before public launch review; not an executable checkpoint.
