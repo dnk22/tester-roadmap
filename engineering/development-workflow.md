@@ -1,4 +1,4 @@
-# Engineering — Development Workflow v1.1
+# Engineering — Development Workflow v1.2
 
 Effective after WEB-02 merge. This is the current Git/CI/delivery policy and supersedes historical WEB-01/02 branch instructions. It does not alter approved curriculum or decide the backend provider.
 
@@ -22,6 +22,8 @@ Mít may choose in-scope component structure, utilities, reuse, minor styling, d
 | fix/<scope> | dev | dev | Scoped defects |
 | content/phase-XX | dev | dev | Approved curriculum work, after Web Core |
 | hotfix/<scope> | main | main, then sync to dev | Explicitly authorized production fix |
+
+PO decision 2026-12-12: main contains the released production revision; dev contains the next integrated product revision and is intended for end-user-equivalent acceptance. Do not fork product behavior by branch, origin or environment. The same revision uses the same architecture, UI and business rules everywhere; only operational settings and isolated backend/data/credentials may differ. Pre-release disposable legacy data need not be migrated or supported; do not add speculative backward compatibility. Real user data or externally consumed contracts require explicit review before destructive or breaking changes. Applied database migrations remain immutable. This policy does not authorize releases or hosted destructive actions.
 
 Milestone names above are examples, not new scope approvals. Keep main and dev long-lived. No force-push or unrelated changes on shared branches. Preserve other agents' work.
 
@@ -57,7 +59,7 @@ Recommended branch rules: require PR and successful Website CI / validate, disal
 
 One existing tester-lab project: Astro, root website, Node 24.x, pinned pnpm, frozen install, pnpm build, dist. Production Branch main; automatic Git deployments for dev (Preview) and feature branches as needed. Main production URL and dev branch alias must be verified from real deployment evidence, never guessed. A successful GitHub CI run alone does not prove Vercel deployment success. Preview must not be indexed or contain real sensitive data; verify deployment protection or noindex before public sharing. Do not rely on noindex for security. Do not promote preview to production outside release approval.
 
-Keep Preview and Production environment variables separate when backend is approved. Never point dev or practice sandbox at production user data. LocalStorage is origin-scoped, so dev and main progress are independent. No backend, environment secret or new service is required for this workflow setup.
+Keep Preview and Production environment variables separate when backend is approved. Never point dev or practice sandbox at production user data. Browser storage is origin-scoped; DEV and PROD account data must use separate backend projects. Normal product behavior must not depend on the deployment host or branch. Keep production credentials and release authority separate.
 
 ## 6. Release and synchronization
 
