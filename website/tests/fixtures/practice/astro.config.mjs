@@ -16,6 +16,14 @@ export default defineConfig({
             entrypoint: new URL("./PracticeFixturePage.astro", import.meta.url),
             prerender: true,
           });
+          injectRoute({
+            pattern: "/__fixtures/practice-feature/[scenario]",
+            entrypoint: new URL(
+              "./RepresentativePracticePage.astro",
+              import.meta.url,
+            ),
+            prerender: true,
+          });
         },
       },
     },
