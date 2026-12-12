@@ -1,8 +1,8 @@
-# Engineering — Content Authoring Guide v1.1
+# Engineering — Content Authoring Guide v1.2
 
 ## 1. Purpose and publication
 
-Website is the primary, detailed learning experience, not a PDF viewer. Lessons teach Vietnamese readers from zero IT experience to independent testing practice. The currently implemented 5-level/12-phase taxonomy is historical baseline only. PO agreed a provisional skill-oriented 15-domain target in [CONTENT-ARCH v0.4](../sources/specifications/content-architecture.md). Follow the evolving target for design discussions; do not change runtime taxonomy, author official curriculum or invent module/lesson scope until applicable implementation/content approval. Demo fixtures are labeled and excluded from formal learning progress and official counts. Curriculum/lesson review precedes publication. PO decision 2026-12-12: Newbie and Foundation first, official authoring allowed only within explicitly approved module slices; release after relevant platform and content acceptance, not after all Web Core or all domains are finished. Other domains deferred. Follow CONTENT-ARCH section 4A.
+Website is the primary, detailed learning experience, not a PDF viewer. Lessons teach Vietnamese readers from zero IT experience to independent testing practice. The currently implemented 5-level/12-phase taxonomy is historical baseline only. PO agreed a provisional skill-oriented 15-domain target in [CONTENT-ARCH v0.5](../sources/specifications/content-architecture.md). Follow the evolving target for design discussions; do not change runtime taxonomy, author official curriculum or invent module/lesson scope until applicable implementation/content approval. Demo fixtures are labeled and excluded from formal learning progress and official counts. Curriculum/lesson review precedes publication. PO decision 2026-12-12: Newbie and Foundation first, official authoring allowed only within explicitly approved module slices; release after relevant platform and content acceptance, not after all Web Core or all domains are finished. Other domains deferred. Follow CONTENT-ARCH section 4A.
 
 PDF knowledge summary is a compact offline review document: key concepts, definitions, core examples/tables/diagrams and takeaway checklist as appropriate. It need not duplicate every web paragraph or interactive demo. It must be consistent with the approved lesson/phase. Architecture/specification PDFs remain full specifications. Root sources/ contains Markdown for PDFs; root docs/ only PDF. Lesson text belongs in website/src/content/docs/learn/. Pin approved phase summary and source in Overview when available (WEB-03).
 
@@ -53,9 +53,9 @@ Types: documentation, article, video, course, book, practice-resource, internal.
 
 ## 6. Quiz and Practice
 
-Question Bank is the only source for Learn and Review. Each question has a unique ID, clear stem, options, correctAnswers and an explanation. Distractors should test misconceptions, not tricks. Match question difficulty to learning objective. Multiple-choice must make selection instructions clear; do not use ambiguous single-choice. No fixed number of questions per lesson. Quiz is self-study, not secure examination.
+[Learning Content Framework](../sources/specifications/content-architecture/learning-content-framework.md) governs each module. Lesson content and lesson quiz required; Question Bank is the only source for Learn and Review, logically organized by domain and classified by lesson. Every module includes concluding consolidation or assessment across its learning objectives. Exact cumulative quiz format remains open. Each question has a unique ID, clear stem, options, correctAnswers and an explanation. Distractors should test misconceptions, not tricks. Match question difficulty to learning objective. Add relevant verified further-reading links in quiz explanations where available, and in lessons. Multiple-choice must make selection instructions clear; do not use ambiguous single-choice. No fixed number of questions per lesson. Quiz is self-study, not secure examination.
 
-Practice requires a defined objective, requirement, task, example data and reset when stateful. Include hint/solution or rubric when useful. Intentional defects are isolated and documented in solutions, not in core site. A learner may discover a valid unexpected defect: accept evidence rather than assuming the seeded list is exhaustive. No real credentials, production requests or personal data. Link back to relevant lessons; explain limitations of simulations.
+Internal practice is optional. When absent, provide relevant external practice or reference links; do not create an artificial lab or claim completion from clicking a link. Flag missing suitable resources rather than invent links. Practice requires a defined objective, requirement, task, example data and reset when stateful. Include hint/solution or rubric when useful. Intentional defects are isolated and documented in solutions, not in core site. A learner may discover a valid unexpected defect: accept evidence rather than assuming the seeded list is exhaustive. No real credentials, production requests or personal data. Link back to relevant lessons; explain limitations of simulations.
 
 ## 7. Content Quality Gate
 
@@ -65,7 +65,7 @@ Before publishing, verify:
 - Visuals and examples materially help comprehension; no unnecessary advanced scope.
 - Tester Perspective where appropriate, common misconceptions corrected.
 - Images clear, attributed/licensed, accessible and responsive; links verified.
-- Quiz answers/explanations independently checked; lab requirements/tasks/reset sound.
+- Every lesson has a question-bank quiz; every module has concluding consolidation/assessment; quiz answers/explanations and relevant links independently checked; optional internal lab requirements/tasks/reset sound, or relevant external resources supplied.
 - No missing assets, duplicate IDs, broken internal links or unapproved scope.
 - Render in light/dark and mobile; review content, not only build success.
 - PDF summary consistent with web content and pinned only if approved.

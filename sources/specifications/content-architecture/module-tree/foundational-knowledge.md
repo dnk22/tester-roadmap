@@ -1,4 +1,4 @@
-# CA-01A — Foundational Knowledge v0.2
+# CA-01A — Foundational Knowledge v0.3
 
 Date: 2026-12-12. CONTENT-ARCH remains DRAFT. Newbie and Foundation module trees AGREED by PO; first product scope. No lesson authoring or implementation authorization. Module codes are discussion labels, not immutable content IDs.
 
@@ -82,9 +82,14 @@ Learning outcomes across Foundation: explain principles/terminology and test lif
 
 Newbie (9 modules) and Foundation (7 modules) are the first product scope. Defer detailed design of the other 13 domains. Use an incremental vertical-slice approach: settle the minimal reusable content architecture, lesson authoring/rendering, review/assessment and practice contracts needed for the current slice; approve a bounded implementation and content scope; deliver a coherent module end-to-end; validate and review it for a production release. Do not wait for all 15 domain trees or all future engine capabilities to finish. Future domains repeat the same workflow. Module-level release is a target cadence, not automatic deploy approval; required shared dependencies and end-to-end checks must pass. No official content or code authorization granted by this design decision alone. See [CONTENT-ARCH index](../../content-architecture.md) for delivery gates.
 
+## 5. Module learning framework (AGREED)
+
+All nine Newbie modules and seven Foundation modules follow [Learning Content Framework v0.1](../learning-content-framework.md). No change to approved module names/order or scope. Each module has lessons, lesson quizzes using its domain bank classified by lesson, and a concluding consolidation or assessment covering the module's overall objectives. Internal practice optional; provide relevant external practice/reference links when internal practice is absent. Include further-reading references in lessons and quiz explanations where available. F07 retains its integrated Foundation workflow and does not replace the individual module consolidations. Exact lesson tree, closing assessment format, questions, practice and resources remain to be designed for each slice.
+
 ## Revision log
 
 | Revision | Decision |
 |---|---|
 | v0.1 | PO approved Newbie nine-module tree and depth. Foundation candidate recorded. |
 | v0.2 | PO approved Foundation seven-module coverage, including practical workflow/tools; Newbie + Foundation first, incremental module delivery through production. Remaining domains deferred. |
+| v0.3 | PO agreed common module/lesson learning framework: required Learn and Quiz, optional internal Practice with external resources where absent, references and module consolidation/assessment. |
