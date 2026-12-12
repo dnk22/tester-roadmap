@@ -1,4 +1,4 @@
-# Engineering — Development Workflow v1.5
+# Engineering — Development Workflow v1.6
 
 Effective after WEB-02 merge. This is the current Git/CI/delivery policy and supersedes historical WEB-01/02 branch instructions. It does not alter approved curriculum or decide the backend provider.
 
@@ -9,7 +9,7 @@ Effective after WEB-02 merge. This is the current Git/CI/delivery policy and sup
 - Mít: primary developer; carry out approved milestones sequentially, run checks, create PRs, and report actual results.
 - Codex: support only when needed.
 
-Mít may choose in-scope component structure, utilities, reuse, minor styling, defect fixes and test implementation without repeated prompts. Ask PO before changing approved architecture, adding dependencies or services, modifying business rules or database/API contracts outside spec, security/privacy, costs, major UX or scope. Describe the issue, options, trade-offs and recommendation; do not implement a disputed decision before approval. Continue independent approved work if possible. No new feature implementation until its applicable specification is approved. Official lesson authoring may proceed within explicitly approved incremental slices (Newbie/Foundation first), with relevant platform/content acceptance before publication; no global Web Core completion prerequisite. See CONTENT-ARCH section 4A.
+Mít may choose in-scope component structure, utilities, reuse, minor styling, defect fixes and test implementation without repeated prompts. Ask PO before changing approved architecture, adding dependencies or services, modifying business rules or database/API contracts outside spec, security/privacy, costs, major UX or scope. Describe the issue, options, trade-offs and recommendation; do not implement a disputed decision before approval. Continue independent approved work if possible. No new feature implementation until its applicable specification is approved. Official lesson authoring starts only after WEB-03/04/05/06 Web Core acceptance, then explicitly approved incremental slices (Newbie/N01 first). Independent approved engine checkpoints may execute while other engine specs are discussed. See CONTENT-ARCH section 4A.
 
 ## 2. Branch model
 
@@ -77,7 +77,7 @@ Module-sized release cadence is the target, not automatic deployment. A slice mu
 
 ## 7. Handoff and next work
 
-Web Core planning comes next. Future Master Specification will define approved backend, authentication, learning, review, practice, analytics, i18n and testing milestones, dependencies and acceptance criteria. Mít executes only approved scope. PO decision 2026-12-12 supersedes the global core-first gate: deliver Newbie/Foundation in accepted end-to-end module slices, including required platform capabilities and content. Other domain detail deferred. Release authorization remains separate. This workflow introduces no application or dependency changes.
+Web Core planning comes next. Future Master Specification will define approved backend, authentication, learning, review, practice, analytics, i18n and testing milestones, dependencies and acceptance criteria. Mít executes only approved scope. Latest PO decision 2026-12-12 restores Web Core First: accept three engines and integrated Web Core with fixtures, then deliver official Newbie/Foundation in accepted module slices. Earlier simultaneous platform/content gate superseded. Other domain detail deferred. Release authorization remains separate. This workflow introduces no application or dependency changes.
 
 ## 8. Scheduled execution and status management
 

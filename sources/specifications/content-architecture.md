@@ -1,4 +1,4 @@
-# CONTENT-ARCH — Content Architecture v0.17
+# CONTENT-ARCH — Content Architecture v0.18
 
 **Date:** 2026-12-12  
 **Design status:** provisional baseline agreed by PO; evolving specification.  
@@ -31,7 +31,7 @@ Retain Astro/Starlight and Git-based Markdown/MDX/YAML/JSON for lesson content a
 
 ### 3A. Navigation and product terminology (AGREED)
 
-See [Navigation & Routing v0.2](content-architecture/navigation-routing.md) and [Product Terminology v0.2](content-architecture/product-terminology.md). Preserve existing product shell; public VI Bài học / Ôn tập / Thực hành, EN Lessons / Quizzes / Practice; Domain/Module displayed as Chủ đề/Chương and Topic/Chapter. Canonical areas /learn/, /quizzes/, /practice/; internal IDs unchanged. No development fixtures or unfinished features in published learner UI. Future Mock Exams reuse eligible questions from the central bank but are out of current scope.
+See [Navigation & Routing v0.3](content-architecture/navigation-routing.md) and [Product Terminology v0.2](content-architecture/product-terminology.md). Preserve existing product shell; public VI Bài học / Ôn tập / Thực hành, EN Lessons / Quizzes / Practice; Domain/Module displayed as Chủ đề/Chương and Topic/Chapter. Canonical areas /learn/, /quizzes/, /practice/; internal IDs unchanged. No development fixtures or unfinished features in published learner UI. Future Mock Exams reuse eligible questions from the central bank but are out of current scope.
 
 ### 3B. Agreed learning content framework (PO decision 2026-12-12)
 
@@ -82,18 +82,13 @@ See [Content Validation & Acceptance v0.1](content-architecture/validation-accep
 | CA-07 | Publication Pipeline and Assessment Manifest | PUB01–20 AGREED; exact manifest/import/sync/cutover contracts pending |
 | CA-08 | Content Validation, future CMS compatibility and final acceptance | VAL01–20 AGREED; applicable physical validation and slice evidence pending |
 
-Sequence is discussion order, not eight executable task IDs. CA-01–08 general logical design agreed for current scope. First slice selected by PO: Newbie / N01 Computer & Operating Systems. Next review implementation plan, detailed lesson tree and physical contracts; no implementation authorization implied. Other domain module trees deferred. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
+Sequence is discussion order, not eight executable task IDs. CA-01–08 general logical design agreed for current scope. First slice selected by PO: Newbie / N01 Computer & Operating Systems. ENG-01 approved; WEB-03.1 admitted separately. Next ENG-02/03/04 design and checkpoint review; no other implementation authority implied. Other domain module trees deferred. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
 
-## 4A. Incremental product delivery — PO decision 2026-12-12
+## 4A. Web Core First, then incremental content — PO decision 2026-12-12
 
-Supersedes the previous requirement to finish all curriculum design / full WEB-03–06 Web Core before official content. First product scope is Newbie (9 modules) and Foundation (7 modules); remaining 13 domains retain provisional names but their detailed design is deferred. Focus discussions on these two domains end-to-end. Deliver module-sized vertical slices when ready, rather than one big-bang curriculum/engine project.
+Supersedes the earlier incremental platform-plus-content gate. First complete WEB-03 Learning, WEB-04 Quiz, WEB-05 Practice and WEB-06 integrated Web Core acceptance using isolated representative fixtures; no official authoring before Web Core acceptance. Independent approved checkpoints may execute while other engine designs are discussed, only when dependencies and shared contracts are ready. No full future simulator inventory or CMS prerequisite. First official content Newbie/N01, then remaining Newbie/Foundation in approved module-sized slices; 13 other domains deferred. CA-01–08 business rules preserved except explicit navigation amendments: remove Getting Started and standalone Roadmap; area roots are visual domain overview, three hero CTAs to roots. See [WEB-03 Learning Engine](web-03-learning-engine.md) and CA-02.3 v0.3.
 
-- Establish only the shared content contract, taxonomy/navigation and Learn/Review/Practice capabilities necessary for the first releaseable slice; design for extensibility, not speculative future features.
-- For each slice, agree the lesson tree, learning outcomes, content/refs, question bank/assessment and relevant practices; record decisions in Git immediately. Require lesson content, domain/module/lesson-filtered bank quizzes, combined module overview/summary and cumulative completion quiz, relevant references and internal practice where appropriate or external practice/reference links where absent. Preserve approved lesson quiz completion. See section 3A.
-- Separately authorize bounded implementation/content tasks with exact revision and dependencies; Mít implements on feature/content branches, tests and submits PR into dev. Parallel design of next slice is allowed only within agreed current domain scope.
-- Accept the relevant product capabilities and actual module content together: navigation, rendering, review, practice where applicable, Guest/Account persistence, manifest/version consistency, security, responsive/accessibility, build/CI and preview evidence. Draft/unavailable content must not appear as published or count toward progress. CA-08 quality gates agreed; exact slice acceptance evidence pending; no need to finish unrelated engines.
-- Release a coherent accepted module (or minimal dependency bundle) to main only after explicit PO release authorization and environment/database/manifest readiness, green relevant checks and production verification. No automatic release, no assumption PROD backend already configured. Review full dev-to-main diff; no unready scope. Once real end-user data/contracts exist, breaking or destructive changes require explicit review per existing parity policy.
-- Repeat for remaining Newbie/Foundation modules; later domains follow the same incremental cycle. First module N01 selected by PO; exact task IDs/ordering and lesson tree OPEN. WEB-03/04/05/06 remain DRAFT pending revised bounded specs; no reopening integrated BE milestones. No code or hosted DB mutation authorized by this document.
+For each official module agree lesson tree/outcomes, content, bank/assessment and relevant practices; CA-08 acceptance and CA-07 coordinated release apply. Main release requires separate PO approval, full diff, environment/manifest/bank readiness and PROD verification. No unapproved code, official authoring, hosted DB mutation or release. Existing BE milestones not reopened. WEB-03.1 only approved; later checkpoints/engines DRAFT until explicit approval.
 
 ## 5. Integration impact register
 
@@ -132,5 +127,6 @@ Canonical working docs: this index, [Knowledge Domains](content-architecture/kno
 | v0.15 | 2026-12-12 | CA-06 VER01–13/I18N01–15 approved: stable semantic versions, current module pass applicability, snapshots, VI-first learning/EN fallback, shared identity/locale | PO agreed design; CA-07/08 and physical contracts OPEN; DRAFT |
 | v0.16 | 2026-12-12 | CA-07 PUB01–20 approved: generated manifest, derived registry, validated bank import/coverage, controlled incremental releases, isolated environments, non-destructive correction | PO agreed policy; physical contracts/cutover, CA-08 OPEN; DRAFT |
 | v0.17 | 2026-12-12 | CA-08 VAL01–20 approved: quality gates, scoped testing, acceptance blockers; PO selects Newbie/N01 first | General design agreed; implementation plan, detailed lesson tree and physical contracts OPEN; DRAFT |
+| v0.18 | 2026-12-12 | PO approves ENG-01, Web Core First, homepage/overview amendments, remove roadmap/getting-started; WEB-03.1 independently admitted | WEB-03.1 APPROVED only; remaining checkpoints and engines DRAFT |
 
-Detailed lesson tree, physical identity allocation/schema, detailed rendering, physical assessment publication/cutover, engine contract and exact slice acceptance not yet approved. No app code, migration or CI configuration changes in v0.1–v0.17.
+Detailed lesson tree, physical identity allocation/schema, detailed rendering, physical assessment publication/cutover, engine contract and exact slice acceptance not yet approved. No app code, migration or CI configuration changes in v0.1–v0.18.

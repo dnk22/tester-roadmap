@@ -1,10 +1,14 @@
-# CA-02.3 — Navigation & Routing v0.2
+# CA-02.3 — Navigation & Routing v0.3
 
 Date: 2026-12-12. AGREED: NAV01–NAV25, including product terminology. Design approval only; CONTENT-ARCH remains DRAFT for implementation. Public copy follows [Product Terminology](product-terminology.md). Internal Domain/Module/Lesson names and IDs remain unchanged.
 
 ## 1. Global navigation and homepage
 
-Preserve Astro/Starlight, existing header/layout, shared components, search, theme, VI/EN UI preference, account controls and responsive navigation. Three main areas: Bài học / Lessons, Ôn tập / Quizzes, Thực hành / Practice. No exam menu until a later approved feature is available. Keep homepage, roadmap, progress, login/register paths. Preserve existing homepage layout and progress section; replace Level/Phase content with topic/chapter content, use Software Testing rather than Manual Testing-only branding. Continue learning uses last relevant published lesson, or a suitable first published lesson. Domain cards, roadmap and question counts use published data for learning availability; planned inventory must be clearly distinguished from progress denominators. Retain playground entry when actual practice is available; no dead or fake controls.
+Preserve Astro/Starlight, existing header/layout, shared components, search, theme, VI/EN UI preference, account controls and responsive navigation. Three main areas: Bài học / Lessons, Ôn tập / Quizzes, Thực hành / Practice. No exam menu until a later approved feature is available. Keep homepage, progress, login/register paths. PO amendment: remove /getting-started/ and /roadmap/ and associated links/cards; hero and nested resume/discovery card retained. Exactly three hero CTAs in order Bắt đầu học -> /learn/, Ôn tập -> /quizzes/, Thực hành -> /practice/; locale-aware. Preserve existing homepage layout and progress section; replace Level/Phase content with topic/chapter content, use Software Testing rather than Manual Testing-only branding. Continue learning uses last relevant published lesson, or a suitable first published lesson. Domain cards and question counts use published data for learning availability; planned inventory must be clearly distinguished from progress denominators. Retain playground entry when actual practice is available; no dead or fake controls.
+
+## Area overview (PO amendment)
+
+First sidebar item in each area is Tổng quan / Overview, linking to root /learn/, /quizzes/, /practice/. Visual domain cards with localized titles/descriptions and accurate availability/counts. Learn click opens canonical domain overview; Quizzes and Practice click opens matching domain-scoped filter at existing root, not a second route hierarchy. Use meaningful empty states and no dead links for unavailable content. Practice only actual published exercises; no forced empty branches. Optional relevant filter/start actions, no fake stats. Retain header and design system. Full quiz/practice data and workspace owned by respective engines. Root VI and /en/ EN per ENG-01, shared identity and explicit fallback.
 
 ## 2. Lessons
 
@@ -15,7 +19,6 @@ Sidebar: area overview -> expandable topic -> topic overview -> expandable chapt
 | Route | Purpose |
 |---|---|
 | / | Learning dashboard |
-| /roadmap/ | Roadmap |
 | /progress/ | Progress |
 | /login/, /register/ | Existing authentication |
 | /learn/ | Topics |
@@ -43,7 +46,7 @@ Catalog/sidebar lists only published internal exercises with published relevant 
 
 ## 6. Publication and product language
 
-Only published content with published ancestors enters official learning navigation, search, assignment and current progress denominators. Draft/archived content not publicly routable for learning. Roadmap may show approved planned names with Coming Soon label; no draft lesson content, misleading links or fake completion counts. No development fixtures, demo panel, raw internal error, unfinished feature or internal taxonomy/IDs in production learner UI. This is a content publication policy, not branch/host-dependent product logic. Use real learning simulations only when pedagogically relevant, not development fixtures. Preserve explicit Vietnamese fallback when translation unavailable. User-facing language and i18n follow Product Terminology.
+Only published content with published ancestors enters official learning navigation, search, assignment and current progress denominators. Draft/archived content not publicly routable for learning. Area overview may show approved planned names with Coming Soon label; no draft lesson content, misleading links or fake completion counts. No development fixtures, demo panel, raw internal error, unfinished feature or internal taxonomy/IDs in production learner UI. This is a content publication policy, not branch/host-dependent product logic. Use real learning simulations only when pedagogically relevant, not development fixtures. Preserve explicit Vietnamese fallback when translation unavailable. User-facing language and i18n follow Product Terminology.
 
 ## 7. Decision register
 
@@ -61,7 +64,7 @@ Only published content with published ancestors enters official learning navigat
 | NAV10 | Published internal exercises only in Practice |
 | NAV11 | Independent practice URL |
 | NAV12 | Cross-navigation |
-| NAV13 | Roadmap planned names allowed |
+| NAV13 | SUPERSEDED: standalone roadmap removed; approved planned names may appear in area overview |
 | NAV14 | Published-only learning/search/progress |
 | NAV15 | Retain Astro/Starlight/shared components |
 | NAV16 | No navigation access gates |

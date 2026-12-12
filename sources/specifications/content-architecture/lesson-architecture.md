@@ -1,4 +1,4 @@
-# CA-02.4 — Lesson Architecture v0.2
+# CA-02.4 — Lesson Architecture v0.3
 
 Date: 2026-12-12. PO approved LES01–LES15 with amendments to interleaved explanation/illustration and bilingual terminology. Design only; CONTENT-ARCH remains DRAFT for execution. Applies to Newbie and Foundation first, reusable for later domains. Follow [Content Hierarchy](content-hierarchy.md), [Content Metadata](content-metadata.md), [Navigation & Routing](navigation-routing.md), [Product Terminology](product-terminology.md), and [Learning Content Framework](learning-content-framework.md).
 
@@ -26,7 +26,7 @@ Example VI: **Boundary Value Analysis** (phân tích giá trị biên) — paren
 
 Retain Astro/Starlight, Git Markdown (.md for static content) / MDX (.mdx where interactive components needed). Prefer native paragraphs, headings, tables, lists, images, code blocks and existing Starlight/shared components. Extract reusable enhanced blocks only where actual reuse warrants it: objectives, takeaways, tester perspective, common mistakes, interactive blocks and related resources. Reuse existing UI rather than creating custom components for every heading. Automatically resolve quiz, references and related practice via validated metadata/Content Registry, not duplicated author-entered IDs or per-lesson hardcoded question sets. Registry contains relationships/identity; question delivery uses DB bank, not compiled answers duplicated in lesson body.
 
-Illustrative source layout under website/src/content/docs/learn/<domainSlug>/<moduleSlug>/ with index.md for overview and lesson-slug.md/.mdx; assets under website/src/assets/learning/ and learning components under website/src/components/learning/. Actual file paths, renderer composition, metadata validation and asset naming pending bounded implementation specification. No premature new runtime or component library.
+Illustrative source layout under website/src/content/docs/learn/<domainSlug>/<moduleSlug>/ with index.md for overview and lesson-slug.md/.mdx; assets under website/src/assets/learning/ and learning components under website/src/components/learning/. ENG-01 [WEB-03 Learning Engine](../web-03-learning-engine.md) agrees frontmatter kind, shared registry, flexible authored body with automatic header/resources/quiz/navigation, native Starlight and minimal components. Actual renderer/locale integration follows checkpoint approval. Official authoring after Web Core acceptance. No premature new runtime or component library.
 
 ## 4. Inline interaction versus practice
 
