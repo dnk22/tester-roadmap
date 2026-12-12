@@ -92,6 +92,10 @@ export const messages = {
   exploreQuestions: ["Khám phá câu hỏi", "Explore questions"],
   progressTitle: ["Tiến độ học tập", "Learning progress"],
   yourProgress: ["Tiến độ của bạn", "Your progress"],
+  progressNothingPublished: [
+    "Chưa có nội dung chính thức được xuất bản.",
+    "No official content has been published yet.",
+  ],
   storage: [
     "Tiến độ được lưu trên trình duyệt này.",
     "Progress is saved in this browser.",

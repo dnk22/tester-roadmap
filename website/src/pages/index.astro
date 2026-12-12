@@ -3,16 +3,11 @@ import Card from "../components/ui/Card.astro";
 import Button from "../components/ui/Button.astro";
 import UiText from "../components/ui/UiText.astro";
 import ProgressBar from "../components/ui/ProgressBar.astro";
-import {
-  ArrowRight,
-  ChartNoAxesCombined,
-  FlaskConical,
-  ClipboardList,
-  Map,
-} from "@lucide/astro";
+import { ArrowRight, FlaskConical, ClipboardList, Map } from "@lucide/astro";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import TechnicalIllustration from "../components/dashboard/TechnicalIllustration.astro";
 import PhaseCard from "../components/dashboard/PhaseCard.astro";
+import ProgressSummary from "../components/dashboard/ProgressSummary.astro";
 import { getProgressCatalog } from "../utils/progressCatalog.ts";
 import { getSiteContent } from "../utils/siteContent.ts";
 
@@ -104,15 +99,7 @@ const questionPhases = content.phases
       </div>
     </Card>
     <aside class="dashboard-aside" aria-label="Tiến độ và thực hành">
-      <Card class="progress-card">
-        <h2>
-          <ChartNoAxesCombined size={18} aria-hidden="true" />{" "}
-          <UiText k="yourProgress" />
-        </h2>
-        <Button variant="secondary" href="/progress/">
-          <UiText k="viewProgress" />
-        </Button>
-      </Card>
+      <ProgressSummary catalog={catalog} />
       <Card class="playground-card">
         <div class="playground-intro">
           <span class="playground-icon">
@@ -264,7 +251,6 @@ const questionPhases = content.phases
     flex-wrap: wrap;
   }
   .roadmap-heading h2,
-  .progress-card h2,
   .questions-card h2 {
     display: flex;
     align-items: center;
@@ -299,7 +285,6 @@ const questionPhases = content.phases
     font-size: 11px;
   }
   .playground-card,
-  .progress-card,
   .questions-card {
     display: grid;
     gap: 16px;
