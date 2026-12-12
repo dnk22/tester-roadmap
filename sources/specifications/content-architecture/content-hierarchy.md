@@ -1,0 +1,23 @@
+# CA-02.1 — Content Hierarchy v0.1
+
+Date: 2026-12-12. PO accepted the revised hierarchy and sidebar direction. Design only; CONTENT-ARCH remains DRAFT for implementation.
+
+## Agreed structure
+
+Domain -> Module -> Lesson. Each module has one parent domain and each lesson one primary module. Category groups are navigation classifications, not additional hierarchy levels. Career stages/difficulty are metadata, not structural parents. Reuse canonical lessons by reference instead of duplication.
+
+- Domain overview introduces domain and links modules.
+- Module starts with Overview containing learning objectives, knowledge summary and references/links to corresponding lessons; no separate trailing Module Summary.
+- Ordered lessons contain learning material, references and optional internal practice or appropriate external practice/reference links; end with random lesson quiz.
+- Module ends with cumulative Module Quiz (Module Review), not a separate lesson. Overview and assessment pages do not count toward lesson counts.
+- A single centralized DB-backed question bank maintained through CMS is logically filterable by domain/module/lesson. Module quiz filters domain/module across lessons; lesson quiz filters all three. Five lesson questions illustrative. A practice may relate to lesson or module; references attach to relevant content.
+- Sidebar Learn: expandable domain and module, domain overview, module overview, ordered lesson links, final module quiz. No nested Learn/Review/Practice menu under each lesson. Current route should expand its ancestors. Lesson quiz is embedded at lesson end; links to practice and references belong in lesson. Detailed route paths, exact labels, responsive behavior, sidebar state and other Review/Practice navigation remain to be specified CA-02.3.
+- Stable content identity independent of slug/title/order. Exact ID format and metadata schema OPEN CA-02.2. Overview/quiz not counted as lessons; track lesson completion, question coverage/quiz outcomes and practice separately, no arbitrary weighted aggregate.
+
+## Completion
+
+Lesson completion requires answering the entire assigned random lesson quiz and scoring >=50%. Module completion requires all published lessons in that module completed AND a passed designated cumulative Module Quiz (>=50% on the complete assigned set). The module quiz is accessible without completing all lessons first. Passing it does not mark individual lessons complete. Optional practice is not a completion gate. The PO accepted the preceding completion proposal on 2026-12-12. Question count (5 per lesson is illustrative), sampling coverage, assignment integrity, module completion persistence/recalculation after curriculum changes, history and versioning remain OPEN in CA-03/06. Explicit revision of BE-02 LESSON+ALL exact-set contract and MODULE scope/state is required; no implementation authorized.
+
+## Open decisions
+
+Storage split (Git-authored lesson/overview content, database question bank) remains working direction; exact normalized registry/DB synchronization, ID formats, schema, publication, quiz assignment, CMS timing, practice relations and technical routing to be reviewed. No application, database or production changes authorized. See [Learning Content Framework](learning-content-framework.md).
