@@ -1,4 +1,4 @@
-# CA-01A — Foundational Knowledge v0.4
+# CA-01A — Foundational Knowledge v0.5
 
 Date: 2026-12-12. CONTENT-ARCH remains DRAFT. Newbie and Foundation module trees AGREED by PO; first product scope. No lesson authoring or implementation authorization. Module codes are discussion labels, not immutable content IDs.
 
@@ -84,7 +84,7 @@ Newbie (9 modules) and Foundation (7 modules) are the first product scope. Defer
 
 ## 5. Module learning framework (AGREED)
 
-All nine Newbie modules and seven Foundation modules follow [Learning Content Framework v0.2](../learning-content-framework.md). No change to approved module names/order or scope. Each module has lessons, random end-of-lesson quizzes using the centralized Question Bank filtered by domain and lesson, and both a Module Summary and cumulative Module Review covering the module's overall objectives. Target bank storage is DB with CMS admin authoring; implementation timing and contracts pending. Internal practice optional; provide relevant external practice/reference links when internal practice is absent. Include further-reading references in lessons and quiz explanations where available. F07 retains its integrated Foundation workflow and does not replace the individual module consolidations. Exact lesson tree, question sampling/coverage/count, practice and resources remain to be designed for each slice.
+All nine Newbie modules and seven Foundation modules follow [Learning Content Framework v0.3](../learning-content-framework.md). No change to approved module names/order or scope. Each module begins with a combined Module Overview/knowledge summary and references/links to its lessons, followed by ordered lessons, and ends with a cumulative Module Quiz (Module Review); no separate trailing Module Summary. Every lesson ends with a small random completion quiz from the centralized Question Bank filtered by domain/module/lesson (5 questions is illustrative, not a fixed count). Module Quiz samples the same bank by domain/module across its lessons and evaluates module completion. Overview and module quiz are not ordinary lessons. Optional internal practice and references/external practice remain unchanged. Target bank storage is DB with CMS admin authoring; implementation timing and contracts pending. Internal practice optional; provide relevant external practice/reference links when internal practice is absent. Include further-reading references in lessons and quiz explanations where available. F07 retains its integrated Foundation workflow and does not replace the individual module consolidations. Exact lesson tree, question sampling/coverage/count, module completion threshold/prerequisites, practice and resources remain to be designed for each slice.
 
 ## Revision log
 
@@ -94,3 +94,4 @@ All nine Newbie modules and seven Foundation modules follow [Learning Content Fr
 | v0.2 | PO approved Foundation seven-module coverage, including practical workflow/tools; Newbie + Foundation first, incremental module delivery through production. Remaining domains deferred. |
 | v0.3 | PO agreed common module/lesson learning framework: required Learn and Quiz, optional internal Practice with external resources where absent, references and module consolidation/assessment. |
 | v0.4 | PO approved Module Summary + Module Review; random lesson quizzes from centralized DB-backed, CMS-administered Question Bank target. |
+| v0.5 | PO merged Module Summary into initial Overview; final module quiz, scope filters and respective completion purpose agreed. |

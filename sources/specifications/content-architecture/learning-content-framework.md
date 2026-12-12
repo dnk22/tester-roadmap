@@ -1,4 +1,4 @@
-# Learning Content Framework — v0.2
+# Learning Content Framework — v0.3
 
 Date: 2026-12-12. PO-agreed product/content principles. Applies to Newbie and Foundation first, and to subsequent domains when designed. CONTENT-ARCH remains DRAFT for implementation. This is a logical content framework, not a finalized data schema, engine contract or publication authorization.
 
@@ -7,7 +7,7 @@ Date: 2026-12-12. PO-agreed product/content principles. Applies to Newbie and Fo
 | Content | Requirement |
 |---|---|
 | Learn / Lesson | Required. Every module contains lessons, with explicit learning objectives and coherent teaching content. |
-| Review / Quiz | Required. Every official lesson ends with a quiz randomly sampled from the eligible questions in the centralized Question Bank for that domain and lesson. No duplicated question banks for Learn and Review. |
+| Review / Quiz | Required. Every official lesson ends with a quiz randomly sampled from the eligible questions in the centralized Question Bank for that domain, module and lesson. No duplicated question banks for Learn and Review. |
 | Practice | Optional according to learning objectives. Use internal practice when useful; when no internal practice is provided, include relevant external practice or reference link(s) to support further learning. |
 | References | Add relevant reference/further-reading links to lessons and quiz questions when available. Provide references in the question explanation/feedback, not as a substitute for the explanation. Include external practice links where appropriate. |
 
@@ -15,26 +15,28 @@ A missing internal practice is not a missing required lesson or quiz. External l
 
 ## 2. Module consolidation and assessment
 
-Every module must include both a concise Module Summary and a cumulative Module Review quiz covering its overall learning objectives, sourced from the same centralized Question Bank across the module's lessons. Integrated practice remains optional according to the agreed learning objectives. PO approved this format on 2026-12-12. Exact question selection/count, coverage allocation, completion thresholds, scoring/persistence and UI placement remain OPEN. Do not silently add a new completion gate, mandatory practice or separate lesson that changes the lesson-progress denominator.
+PO decision 2026-12-12 supersedes the separate end-of-module Summary in v0.2. Each module begins with a combined Module Overview/knowledge summary and references/links to its lessons, followed by ordered lessons, and ends with a cumulative Module Quiz (Module Review); no separate trailing Module Summary. Every lesson ends with a small random completion quiz from the centralized Question Bank filtered by domain/module/lesson (5 questions is illustrative, not a fixed count). Module Quiz samples the same bank by domain/module across its lessons and evaluates module completion. Overview and module quiz are not ordinary lessons. Optional internal practice and references/external practice remain unchanged.
+
+The existing BE-02 lesson pass threshold >=50% remains unchanged. Exact module passing threshold, whether all lessons must also be completed, question counts, coverage allocation, assignment integrity, history and persistence remain OPEN in CA-03. Module quiz must not silently mark individual lessons complete. Design requires explicit revision to BE-02 LESSON+ALL exact-set assessment contract and review of MODULE scope/state. No code or database changes authorized.
 
 F07 (Practical Testing Workflow & Tools) is a Foundation module with a cross-module applied workflow; retain its agreed scope. It is not a replacement for the consolidation of F01–F06 or its own module review. A domain-level capstone may be considered separately; no additional module, mandatory domain exam or domain completion rule approved.
 
 ## 3. Question ownership and reuse
 
-Logical relationship: Domain -> Module -> Lesson; one centralized Question Bank logically classified by domain and lesson -> lesson quizzes and cumulative reviews. A question has a stable identity and is not copied for Learn, Review or a module-level quiz. The PO's target is database-backed question storage maintained through an admin CMS, not separate permanent JSON banks per domain or lesson. This is the agreed target source of truth; exact DB schema, admin authorization, editing/publishing flow, first-release authoring mechanism, CMS implementation timing and public/guest delivery remain OPEN. Git may be used for approved seed/import content if necessary; no second independent editable question bank.
+Logical relationship: Domain -> Module -> Lesson; one centralized Question Bank logically classified by domain, module and lesson -> lesson quizzes and cumulative reviews. A question has a stable identity and is not copied for Learn, Review or a module-level quiz. The PO's target is database-backed question storage maintained through an admin CMS, not separate permanent JSON banks per domain or lesson. This is the agreed target source of truth; exact DB schema, admin authorization, editing/publishing flow, first-release authoring mechanism, CMS implementation timing and public/guest delivery remain OPEN. Git may be used for approved seed/import content if necessary; no second independent editable question bank.
 
-Each end-of-lesson quiz randomly selects a question set filtered to the current domain and lesson. Exact sample size, insufficient-bank behavior, repeat/ordering policy, eligibility/versioning, session integrity and grading contracts remain OPEN in CA-03. A retry/new attempt may sample again; do not infer that an in-progress attempt can change its set. Module Review uses the same bank; its detailed coverage/sampling policy remains OPEN.
+Each end-of-lesson quiz randomly selects a question set filtered to the current domain, module and lesson. Exact sample size, insufficient-bank behavior, repeat/ordering policy, eligibility/versioning, session integrity and grading contracts remain OPEN in CA-03. A retry/new attempt may sample again; do not infer that an in-progress attempt can change its set. Module Review uses the same bank filtered by domain and module; its detailed coverage/sampling policy remains OPEN.
 
-BE-02 currently allows only LESSON + ALL for completion of the exact full assessment. Random subset selection is a new product decision and requires an explicit assessment/API/DB and Guest/Account contract revision before implementation. Preserve the existing >=50% threshold unless explicitly changed; the target score denominator is the complete assigned quiz set, not the entire bank (proposed pending CA-03 confirmation). Do not implement by accepting arbitrary client-chosen subsets or treating standalone review as a completion event. Module/domain reviews must not silently mark lessons complete. Scope, aggregation and API changes are pending design. Applied migrations remain immutable; no implementation authorized here.
+BE-02 currently allows only LESSON + ALL for completion of the exact full assessment. Random subset selection is a new product decision and requires an explicit assessment/API/DB and Guest/Account contract revision before implementation. Preserve the existing >=50% threshold unless explicitly changed; the target score denominator is the complete assigned quiz set, not the entire bank (proposed pending CA-03 confirmation). Do not implement by accepting arbitrary client-chosen subsets or treating standalone review as a completion event. The designated Module Quiz evaluates module completion; module/domain reviews must not silently mark lessons complete. Scope, aggregation and API changes are pending design. Applied migrations remain immutable; no implementation authorized here.
 
 ## 4. Publication
 
-Each incremental module slice includes required Learn content, lesson quizzes, module consolidation/assessment, and appropriate practice or linked resources, with accurate references and actual content/technical acceptance. A module with no internal Practice must not block release merely because of that absence if its agreed learning objectives and resource coverage are satisfied. Existing release authority and environment/data gates remain binding. Do not equate lesson/module completion or quiz results with professional certification.
+Each incremental module slice includes required Learn content, lesson quizzes, combined module overview/summary and cumulative completion quiz, and appropriate practice or linked resources, with accurate references and actual content/technical acceptance. A module with no internal Practice must not block release merely because of that absence if its agreed learning objectives and resource coverage are satisfied. Existing release authority and environment/data gates remain binding. Do not equate lesson/module completion or quiz results with professional certification.
 
 ## 5. Open decisions
 
-CA-02: lesson/summary rendering, metadata/identity, reference representation, hierarchy/navigation.
-CA-03: centralized DB-backed question schema and CMS admin workflow/timing; domain/lesson filtering, random lesson quiz sampling, cumulative module review, assigned attempt/version integrity, feedback/references, completion/history and BE-02 impact; Guest/Account delivery.
+CA-02: lesson/combined module overview rendering, metadata/identity, reference representation, hierarchy/navigation.
+CA-03: centralized DB-backed question schema and CMS admin workflow/timing; domain/module/lesson filtering, random lesson quiz sampling, cumulative module review, assigned attempt/version integrity, feedback/references, lesson/module completion/history and BE-02 impact; Guest/Account delivery.
 CA-04: internal vs external practice representation, engine and tracking boundaries.
 CA-05: reference metadata, verification, media and PDF summary rules.
 CA-06–08: versioning/i18n, publication/manifest and acceptance.
