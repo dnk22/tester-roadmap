@@ -2,6 +2,8 @@
 
 **Manual Tester — Newbie đến Middle | v1.0 | 11/12/2026**
 
+> **Revision notice — 12/12/2026:** This v1.0 five-level/twelve-phase document is the historical implemented curriculum baseline. The PO has provisionally agreed a skill-oriented Software Testing target with 15 Knowledge Domains in [CONTENT-ARCH v0.1](specifications/content-architecture.md). Use that working specification for further curriculum design. Detailed module tree and implementation remain DRAFT; no automatic change to existing routes/content or approval to author official lessons.
+
 ## 1. Mục tiêu và phạm vi
 
 Chương trình dành cho người bắt đầu từ số 0, phát triển từ hiểu hệ thống phần mềm đến khả năng kiểm thử độc lập và làm chủ chất lượng một module. Bốn trụ cột: Testing Foundation, Technical Foundation, Practical Testing và Professional Competency. Dùng ISTQB CTFL v4.0.1 làm chuẩn tham chiếu; tham khảo Advanced Test Analyst và SFIA cho năng lực nâng cao, không bắt buộc thi chứng chỉ.

@@ -1,0 +1,68 @@
+# CONTENT-ARCH — Content Architecture v0.1
+
+**Date:** 2026-12-12  
+**Design status:** provisional baseline agreed by PO; evolving specification.  
+**Execution status:** DRAFT — NO implementation authorization.  
+**Product:** TesterLab — Software Testing & Quality Engineering.
+
+## 1. Purpose
+
+Build a skill-oriented, extensible self-study platform, not a fixed Manual Tester career ladder or a full-stack developer curriculum. Preserve Learn, Review, Practice as complementary learning experiences. Newbie and Foundation remain foundational knowledge domains; the remaining domains organize testing knowledge and practical competencies, not job ranks. Content completion is not professional certification or proof of seniority.
+
+This milestone designs the shared content foundation before WEB-03 Learning Engine, WEB-04 Review Engine and WEB-05 Practice Engine. It does not authorize official lesson authoring, a CMS, changes to user-data storage, a new runtime, production release, or implementation of any engine. BE-02, BE-02-CI and BE-02.10 are integrated baseline dependencies; do not reopen them.
+
+## 2. Agreed provisional curriculum baseline (CA-01)
+
+The PO agrees provisionally to the 15 Knowledge Domains in [Knowledge Domains](content-architecture/knowledge-domains.md), replacing the old five career levels/twelve fixed phases as the target curriculum direction. The list may be revised after detailed analysis; its agreement does not approve every candidate module, lesson or technical schema.
+
+- ISTQB is the primary reference for testing terminology, knowledge and competencies. CTFL frames Foundation; advanced and specialist syllabi inform deeper domains.
+- English-language general Software Testing courses on Udemy inform applied skills, project workflows and tools. Course popularity does not establish instructional quality or mandatory scope.
+- Developer roadmaps are supplementary inputs: map only technical knowledge that helps testers understand, inspect, diagnose or test software. Do not reproduce full developer training.
+- Prefer skills and knowledge domains over career ranks. Fresher/Junior/Middle and other career-stage labels, when useful, are optional non-exclusive metadata for discovery/order, not parent categories, hard prerequisites or completion gates.
+- Newbie teaches IT/software foundations; Foundation teaches testing foundations. The structure must extend to automation and specialist testing beyond manual testing.
+- One canonical learning item per concept/objective, with references from other domains; avoid duplicated content. Learning Paths are a separate way to select/order existing items, not duplicated content or a new career hierarchy.
+
+## 3. Architecture direction to elaborate (not implementation-ready)
+
+Target conceptual hierarchy: Knowledge Domain -> Module -> Lesson. Optional difficulty, careerStages, prerequisites, skills, order and references; exact names, types, allowed values, IDs and cardinalities not yet approved. Category groupings are navigation aids, not levels. Separate content identity from slug, order, language and user progress.
+
+Retain Astro/Starlight static output and Git-based Markdown/MDX/YAML/JSON as the working direction from prior discussion; evaluate precise schemas and safe authoring before final approval. Prefer native content rendering with registered interactive components and typed configurations over arbitrary custom component imports; future CMS should use data contracts, not arbitrary executable MDX. No speculative CMS implementation. One Question Bank for Learn and Review; distinct Assessment definition; every official lesson has review questions and existing BE-02 completion rule (>=50% full lesson quiz) remains unless PO explicitly changes it. Practice Definition references reusable engine/config; inline illustrative interactions do not automatically count as practice attempts. Backend grading needs a versioned assessment/content manifest; publication and deployment coordination still open. No official content published before Web Core acceptance.
+
+## 4. Discussion sequence and decision status
+
+| ID | Topic | Design state |
+|---|---|---|
+| CA-01 | Curriculum, Knowledge Domains, boundaries, Detailed Module Tree and Learning Paths | Provisional domain list agreed; boundaries/module tree pending |
+| CA-02 | Lesson Content Model, Markdown/MDX, interactive block registry and navigation | Direction proposed; exact contract pending |
+| CA-03 | Question Bank and Assessment Definition | Direction proposed; schema and quiz scope pending |
+| CA-04 | Practice Definition and Engine Registry | Direction proposed; schema and engine families pending |
+| CA-05 | Media, References and PDF Resources | Pending; existing authoring guide baseline |
+| CA-06 | Content Versioning and Internationalization | Pending |
+| CA-07 | Publication Pipeline and Assessment Manifest | Pending |
+| CA-08 | Content Validation, future CMS compatibility and final acceptance | Pending |
+
+Sequence is discussion order, not eight executable task IDs. Next discussion: CA-01 boundaries and Detailed Module Tree (especially Foundation vs Test Analysis & Design vs Functional Testing; Web/API/Database vs automation; Quality Engineering vs Management). Do not prematurely finalize hundreds of lessons or choose engine implementation.
+
+## 5. Integration impact register
+
+Current dev uses Level -> Phase -> Lesson metadata/navigation and BE-02 Quiz Scope LESSON/PHASE/LEVEL/GLOBAL. Target Domain/Module taxonomy requires audit of curriculum registry, content collections/schema validation, Learn/Review/Practice navigation, routes, search, progress aggregation, question/practice relations, assessment manifest, RPC scope validation, generated types and cache keys. Existing lesson/question/practice progress uses stable content IDs, so conceptual identity can remain independent of taxonomy; do not promise zero DB/API changes. Decide target scopes and whether Learning Path needs persisted scope later; no new enum/column/API yet.
+
+Per PO 2026-12-12 architecture parity policy: no speculative legacy runtime, backward compatibility, dual writes, or migration of disposable pre-release browser data. Implement approved target directly when implementation is authorized. Keep already applied SQL migration history immutable; any schema changes require reviewed new migration. Do not reset or modify hosted DB/PROD in this documentation task. Preserve actual DEV/PROD environment isolation and identical business behavior at same revision.
+
+## 6. Rolling specification workflow (PO decision 2026-12-12)
+
+1. Before each discussion read latest origin/dev version of this document and its linked detailed sections; use repository as durable context rather than relying on chat memory.
+2. Discuss one bounded topic; after PO agrees, record the exact decision, constraints, open issues, affected contracts and rationale immediately in the relevant Markdown document; update revision and decision history in this index.
+3. Distinguish **AGREED BASELINE** (including explicitly provisional decisions), **PROPOSED**, **OPEN** and **SUPERSEDED**. Keep unresolved details visibly open; do not convert suggestions into approval.
+4. Commit docs-only updates to dev on current expected HEAD, preserving agent checkpoint/status updates. No need to wait for all CA topics to finish to record design decisions. Reconcile conflicting design notes via explicit revision, not silent rewrite. Prior versions remain in Git history.
+5. Implementation Status remains DRAFT throughout design. Design agreement or a commit does not authorize Mít. Only explicit final PO approval of an implementation scope/revision, dependencies, acceptance criteria and execution queue entry permits coding. If implementation begins, use normal approved immutable revision protocol.
+
+Canonical working docs: this index and [Knowledge Domains](content-architecture/knowledge-domains.md). Add other topic documents when discussed, not empty placeholders. Keep historical approved WEB/BE specs intact; record changed direction here and explicit applicability notes in current guides.
+
+## 7. Revision / decision log
+
+| Revision | Date | Decision | State |
+|---|---|---|---|
+| v0.1 | 2026-12-12 | Software Testing scope; skill-oriented classification; Newbie + Foundation; 15 provisional domains; ISTQB-led and Udemy-informed; technical depth bounded by tester tasks; rolling Git documentation before further discussion | PO agreed provisional baseline; CONTENT-ARCH remains DRAFT |
+
+Detailed module tree, final taxonomy identifiers, relationships, UI/URL conventions, content schema, assessment publishing, engine contract and acceptance not yet approved. No app code, migration or CI configuration changes in v0.1.

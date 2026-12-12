@@ -2,6 +2,8 @@
 
 **TesterLab | Specification đã chốt | 11/12/2026**
 
+> **Applicability notice (2026-12-12):** Historical WEB-01/02 baseline. Later BE-01/BE-02/BE-02.10 approved specifications and Implementation Status govern current auth/data and milestone scope. [CONTENT-ARCH v0.1](specifications/content-architecture.md) records the provisional skill-oriented curriculum target; the existing Level/Phase route and metadata conventions below are not the target design for future content. Runtime changes require separate approved implementation scope.
+
 ## 1. Mục tiêu và phạm vi
 
 TesterLab (repository tester-roadmap) là website tự học Manual Testing công khai, từ Newbie đến Middle, kết hợp tài liệu, câu hỏi ôn tập và môi trường thực hành. Roadmap Architecture v1.0 (5 level, 12 phase) tiếp tục là baseline đào tạo; tài liệu này chỉ đặc tả nền tảng website, không thay thế syllabus.
