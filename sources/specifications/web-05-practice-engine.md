@@ -1,6 +1,6 @@
-# WEB-05 — ENG-03 Practice Engine v1.0
+# WEB-05 — ENG-03 Practice Engine v1.1
 
-Date: 2026-12-12. PO approves PE01–PE24, including three reusable real practice features aligned with agreed Newbie/Foundation module coverage rather than disposable demo components. ENG-03 DESIGN COMPLETE. This records design approval and target scope, not execution admission for any WEB-05 checkpoint. No official curriculum publication before WEB-06 acceptance, no hosted DB mutation or PROD release. Follow CA-04 PRA01–35, CA-05/06/07/08, Product Terminology, ENG-01/02 and BE-02.
+Date: 2026-12-12. PO approves PE01–PE24, including three reusable real practice features aligned with agreed Newbie/Foundation module coverage rather than disposable demo components. ENG-03 DESIGN COMPLETE. PO additionally approves WC01–26 and sequential Stage A execution of WEB-05.1–.4 (2026-12-13 ICT); bounded sections below. WEB-05.5–.8 remain DRAFT. No official curriculum publication before WEB-06 acceptance, no hosted DB mutation or PROD release. Follow CA-04 PRA01–35, CA-05/06/07/08, Product Terminology, ENG-01/02 and BE-02.
 
 ## 1. Architecture and product boundaries
 
@@ -81,7 +81,7 @@ Build real, production-quality reusable component/model/validation and learner w
 
 Implementation scope tests both layouts, all three assessment methods, typed config/submission, meaningful feedback, reset/draft compatibility and artifact integration. Pure and UI fixture tests first; real Account grading, draft/artifact persistence and history only at .5 after physical contracts. Exact detailed scenario/rubric/learning objectives and canonical lesson/module IDs refined against official content slice; no invention of final lesson tree. Use reusable feature code, keep technical validation definitions and synthetic test data isolated from official catalog, published counts/search/progress and PROD content. Only after WEB-06 acceptance and module-specific content approval, add/approve canonical production definitions against final module/lesson IDs and reuse feature implementations without rewriting; adapt only where actual requirements differ. N01 first official module; F04/F05 publication follows module release sequence. This is not authorization to publish those modules early. No large Project Lab in Web Core; defer until F07/actual approved need.
 
-## 7. Implementation checkpoints — AGREED design; all DRAFT
+## 7. Implementation checkpoints — .1–.4 APPROVED; .5–.8 DRAFT
 
 | ID | Scope | Dependencies |
 |---|---|---|
@@ -89,12 +89,12 @@ Implementation scope tests both layouts, all three assessment methods, typed con
 | WEB-05.2 | Practice Registry: allowlist, config validation, shared content registry and derived lookup | .1; isolated fixture inputs, no DB manifest write |
 | WEB-05.3 | Practice Workspace: standard/split, shared tasks/controls/feedback, responsive UI | .1/.2; isolated fixtures |
 | WEB-05.4 | Representative Practices: three reusable features above, actual feature models/components and isolated test definitions | .2/.3; local fixture UI/logic, not live persistence |
-| WEB-05.5 | Practice Persistence: reuse BE-02 local/remote, draft/submission/assessment/artifact/history | .4, BE-02.10, approved ENG-04 physical contracts |
-| WEB-05.6 | Practice Catalog: domain cards/filters/detail routes/derived availability | .2/.3; coordinated navigation/runtime cutover contracts |
-| WEB-05.7 | Practice Integration: lesson relations, progress/bookmarks/history, actual published content integration points | .4–.6, Learning Engine integration, ENG-04 shared contracts |
-| WEB-05.8 | Practice Acceptance: unit/regression/security/browser/CI/DEV | .1–.7 |
+| WEB-05.5 | Practice Persistence: reuse BE-02 local/remote, draft/submission/assessment/artifact/history | .4, WEB-06.1/.2, WEB-04.5 preparation, BE-02.10; approved integration scope |
+| WEB-05.6 | Practice Catalog: domain cards/filters/detail routes/derived availability | .2/.3/.4/.5 preparation and WEB-06.3; coordinated WEB-03.2 route preparation |
+| WEB-05.7 | Practice Integration: lesson relations, progress/bookmarks/history, actual published content integration points | .4–.6 preparation, WEB-03.2 prepared Learning slots, WEB-06.3 |
+| WEB-05.8 | Practice Acceptance: unit/regression/security/browser/CI/DEV | .1–.7 and WEB-06.4 INTEGRATED |
 
-.1–.4 could be separately admitted before ENG-04 for isolated pure/fixture work, but no WEB-05 checkpoint is authorized now; keep existing ENG-01/02 approved queue and active claims untouched. Each task requires explicit PO bounded scope/revision, integrated dependencies, scoped PR and architect review/green CI/PO merge. Proposed feature branch feat/web-05-practice-engine; follow queue and Git workflow on actual admission. No new dependencies, official N01 authoring, live DB or main release inferred from this design.
+PO approves .1–.4 sequentially after WEB-04.4 INTEGRATED. Each task requires immutable approved revision, integrated dependencies, scoped PR and architect review/green CI/separate PO merge. Reuse feat/web-05-practice-engine after synchronizing to latest dev, recreate if deleted; no overlapping workers. Other checkpoints remain DRAFT, future preparation/atomic integration group rules in WEB-06 v1.0, not current execution authority. No new dependencies, official N01 authoring, live DB or main release inferred from this design.
 
 ## 8. Acceptance direction
 
@@ -129,4 +129,20 @@ Applicable CA-08 gates: schema/registry validation of malformed data, duplicate 
 | PE23 | Eight WEB-05 checkpoints |
 | PE24 | Physical integration contracts ENG-04 |
 
-ENG-03 DESIGN COMPLETE; ENG-04 next. No additional execution or release authority.
+ENG-03 DESIGN COMPLETE; ENG-04 DESIGN COMPLETE. Only .1–.4 bounded execution approved in v1.1. No hosted mutation or release authority.
+
+## 10. Stage A bounded execution (PO APPROVED, 2026-12-13 ICT)
+
+Common boundaries: independent pure/fixture-only work on current dev, reuse existing UI tokens/components, typed VI/EN, shared Zod/content schema helpers; no new dependencies or second active registry/runtime, no active taxonomy/routes/navigation/catalog/persistence/DB/IndexedDB/RPC/Auth changes, no official content or PROD release. Isolated test definitions/harness excluded from official collections, search, published counts and PROD artifact (not merely noindex). Do not implement later checkpoint scope early. No real sensitive data, network sandbox, arbitrary execution or fake persisted success. Before each PR run frozen install, pnpm check, format:check, validate:content, test, build; representative browser checks where UI changes, record actual commands/results/limitations, scoped review and separate PO merge. Preview per approved deployment settings; no unnecessary manual deployment. Existing runtime must regress cleanly. Follow scheduled protocol and execution queue; record one active task, exact v1.1 immutable approval. Stop if contract/scope/new dependency decision required.
+
+### WEB-05.1 — Practice Core
+Dependencies: WEB-03.1, BE-02.10, WEB-04.4 INTEGRATED. Implement pure feature-first core schema/types, stable ID/slug, positive definition/engine versions, four types/three assessment methods, objectives/tasks, primary module and same-module related lesson checks, locale applicability, reusable logical config/submission/result validation boundaries, deterministic completion-vs-assessment contract helpers only as useful. Reuse shared content/reference primitives, no duplicate active dataContracts. Unsupported/malformed config/relationships, duplicate IDs, stale locale and incompatible method validation tests; completion independent of assessment, no 50% generic grading. No registry UI, actual feature implementation, live repository or schema change. Output reusable pure types/validators and test evidence.
+
+### WEB-05.2 — Practice Registry
+Dependency .1 INTEGRATED. Implement minimal statically analyzable componentKey+engineVersion allowlist, config validation and derived published lookup (primary module, related lessons, domain via parent), explicit safe lazy loader interface where appropriate. Build validation must not load browser UI. Use isolated typed test entries, not fake production registered exercises; reject unsupported keys/versions, invalid config/method/ancestry, duplicates and unsafe dynamic imports; test stable lookup and locale fallback. No active catalog, second editable definitions or DB manifest sync. Real feature registrations in .4.
+
+### WEB-05.3 — Practice Workspace
+Dependency .2 INTEGRATED. Reusable Standard and Split (tasks LEFT, feature RIGHT) workspace with compositional inputs/slots, objective/context/tasks, controls, feedback, reset and relevant references; omit unsupported actions, controlled callbacks for feature state/submission/artifact integration (no fake persistence), responsive stacked/collapsible mobile, keyboard/focus, VI/EN, light/dark/system. Isolated fixture harness covering all methods, empty/error/disabled/pending/result/reset states, independent instances, no horizontal overflow at representative widths. No active route/catalog, live repository, artifact writes, official content or real feature implementation before .4.
+
+### WEB-05.4 — Representative Practices
+Dependency .3 INTEGRATED (also .2). Build exactly three reusable product features in section 6: System Observation (manual observation/explicit completion, optional NOTE integration point); Boundary Value Simulator (validated integer inclusive range, explicit 3-value BVA example, deterministic expected set/feedback, alternative legitimate configs); Registration Sandbox + Bug Report (synthetic form requirements, deliberate reproducible defects, expected/actual, local report editor/rubric, explicit save callback, no real network/credentials). Register actual components/validators through .2 allowlist, integrate .3 layouts; isolated technical fixture definitions, not canonical N01/F04/F05 content. Pure model/validation tests and representative browser flows for each feature: bounds/config variants, correct/wrong feedback, reset, independent instances, artifact callback/validation, self/unassessed completion, mobile/desktop keyboard/theme/locale. No production persistence, authoritative Account server grader, active routes or Project Lab; .5 owns real persistence and SQL parity. Do not claim saved artifact without actual storage. Preserve future reusable code and record integration points for .5.
