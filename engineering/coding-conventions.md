@@ -1,4 +1,4 @@
-# Engineering — Coding Conventions v1.6
+# Engineering — Coding Conventions v1.7
 
 ## 1. Design principles
 
@@ -32,7 +32,7 @@ Astro shell and static content must not import business logic from specific labs
 
 ## 4. Content integration
 
-Stable level/phase/lesson/question/practice IDs; validate references and unique paths. Use metadata to build sidebar and cross-links, not hand-maintained parallel lists. Use one Question Bank for Learn/Review; demo data labeled. Practice component keys resolve via registry, not arbitrary runtime import of user input. No arbitrary third-party requests for demos; BE-02 authorizes platform persistence for demo account activities only, not a practice sandbox backend. Content validation errors name the offending ID/file and reason.
+Stable level/phase/lesson/question/practice IDs; validate references and unique paths. Use metadata to build sidebar and cross-links, not hand-maintained parallel lists. Use one Question Bank for Learn/Review; demo data labeled. Practice component keys resolve via registry, not arbitrary runtime import of user input. Follow [CA-04 Practice Architecture](../sources/specifications/content-architecture/practice-architecture.md): colocate exercise feature UI/model/tests by simulator/sandbox/editor/project; one canonical Git definition, shared code only for actual reuse, no universal builder. Account assessment independently validated by backend; no new implementation scope authorized. No arbitrary third-party requests for demos; BE-02 authorizes platform persistence for demo account activities only, not a practice sandbox backend. Content validation errors name the offending ID/file and reason.
 
 Starlight docs schema must accommodate non-lesson pages, not require lesson metadata everywhere. Use public API compatible with installed version. Images in src/assets/learning/ grouped by phase/lesson. Generated PDF copy in website/public/documents/ ignored when WEB-03 implements it; root docs PDFs remain tracked.
 
