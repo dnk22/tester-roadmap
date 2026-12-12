@@ -1,4 +1,4 @@
-# WEB-03 — ENG-01 Learning Engine v1.1
+# WEB-03 — ENG-01 Learning Engine v1.2
 
 Date: 2026-12-12. PO approved LE01–LE22, locale routing A, flexible layout B, isolated test curriculum B+A, coherent feature-branch checkpoint strategy C; additional homepage and area overview requirements below. Web Core First supersedes previous content-first gate: approve and implement independent engine tasks as dependencies permit, accept WEB-03/04/05/06 before official N01 authoring. First official module remains Newbie/N01, provisional lesson inventory not locked. PO additionally approved WEB-03.3, .4 and .5 on 2026-12-12 after PR #9 merged WEB-03.1. WEB-03.1 remains bound to its immutable v1.0 revision; do not reimplement. No approval for .2, .6, .7, other engines or PROD.
 
@@ -29,12 +29,12 @@ Git strategy C: coherent feature branch feat/web-03-learning-engine, checkpoints
 | ID | Scope | Dependencies |
 |---|---|---|
 | WEB-03.1 | Pure shared Content Foundation schema/registry/route builder/validation/tests | WEB-02, BE-02.10 integrated/released baseline |
-| WEB-03.2 | Taxonomy cutover, homepage and three area overview navigation shells, remove obsolete routes | .1; coordinated consumer contract review |
+| WEB-03.2 | Taxonomy cutover, homepage and three area overview navigation shells, remove obsolete routes | WEB-06.1–.3 prepared under approved group; coordinated consumer contract review |
 | WEB-03.3 | Learning layout/overview/renderer | .1 INTEGRATED |
 | WEB-03.4 | Shared learning components/term/references | .3 |
 | WEB-03.5 | Interactive registry + representative components | .3; execute after .4 under PO-approved sequence |
-| WEB-03.6 | Locale routing/fallback/search/integration points | .1–.5 |
-| WEB-03.7 | Learning Engine standalone acceptance | .1–.6 |
+| WEB-03.6 | Locale routing/fallback/search/integration points | .1–.5 and WEB-04.7/WEB-05.7 preparation |
+| WEB-03.7 | Learning Engine standalone acceptance | .1–.6 and WEB-06.4 INTEGRATED |
 
 ### WEB-03.1 bounded implementation (APPROVED)
 
@@ -63,3 +63,6 @@ Adding valid fixture domain/chapter/lesson updates routes/sidebar/search/prev-ne
 ## Decision register
 
 LE01–LE22 approved: Astro/Starlight, no custom Markdown engine, shared content foundation, frontmatter/kind, generated registry/navigation, preserve layout, native content first, minimal components/Term, feature-first typed interactive registry, two representative components, local state, BE-02 lifecycle reuse, separate grading, integration contracts, localization/fallback, seven checkpoints, isolated fixtures, parallel work with dependencies. Additional PO decisions: UI01 keep hero/resume card; UI02 exactly three root CTAs; UI03 remove Getting Started and Roadmap; UI04 first sidebar item Overview for all three areas; UI05 visual domain-based overview, canonical/scoped links. WEB-04/05/06 remain DRAFT.
+
+## INT-08 dependency amendment (v1.2, 2026-12-13 ICT)
+PO approves five-stage design in WEB-06 v1.0; .2/.6/.7 remain DRAFT. .2 prepares taxonomy/routes/slots after Stage C, .6 after quiz/practice integration preparation; .7 after coordinated WEB-06.4 activation. No full engine acceptance prerequisite for cross-engine preparation. Preserve .1 v1.0 and .3–.5 v1.1 immutable integrated scopes. Preparation branch exception requires later explicit approval; no new execution.
