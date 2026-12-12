@@ -4,6 +4,8 @@ title: Fixture learning components
 
 import LessonList from "../../../src/features/learning/LessonList.astro";
 import Term from "../../../src/features/learning/Term.astro";
+import InteractiveBlock from "../../../src/features/learning/interactive/InteractiveBlock.astro";
+import { vietnameseFlow, memoryA, memoryB } from "./interactiveExamples.ts";
 
 <LessonList
   kind="objectives"
@@ -12,6 +14,10 @@ import Term from "../../../src/features/learning/Term.astro";
 />
 
 Đây là ví dụ trình bày <Term term="Boundary Value Analysis" gloss="phân tích giá trị biên" locale="vi" />.
+
+<InteractiveBlock definition={vietnameseFlow} locale="vi" />
+<InteractiveBlock definition={memoryA} locale="vi" />
+<InteractiveBlock definition={memoryB} locale="vi" />
 
 <LessonList
   kind="takeaways"

@@ -68,6 +68,109 @@ async function assertVietnameseGloss(page) {
   );
 }
 
+async function assertLearningInteractions(page) {
+  const flow = page.getByRole("region", {
+    name: "Quan sát một ví dụ theo từng bước",
+  });
+  await flow.scrollIntoViewIfNeeded();
+  const previous = flow.getByRole("button", { name: "Bước trước" });
+  const next = flow.getByRole("button", { name: "Bước sau" });
+  await next.waitFor();
+  assert.equal(await previous.getAttribute("aria-disabled"), "true");
+  assert.match(
+    await flow.locator("[aria-live]").textContent(),
+    /Bước 1\/3.*Chuẩn bị dữ liệu/s,
+  );
+  await next.press("Enter");
+  assert.match(
+    await flow.locator("[aria-live]").textContent(),
+    /Bước 2\/3.*Quan sát kết quả/s,
+  );
+  await next.press("Enter");
+  assert.equal(await next.getAttribute("aria-disabled"), "true");
+  assert.equal(
+    await next.evaluate((element) => element === document.activeElement),
+    true,
+  );
+  assert.match(
+    await flow.locator("[aria-live]").textContent(),
+    /Bước 3\/3.*Đối chiếu/s,
+  );
+  await next.press("Enter");
+  assert.match(await flow.locator("[aria-live]").textContent(), /Bước 3\/3/);
+  await previous.press("Enter");
+  assert.match(await flow.locator("[aria-live]").textContent(), /Bước 2\/3/);
+
+  const memoryA = page.getByRole("region", { name: "Ví dụ bộ nhớ A" });
+  const memoryB = page.getByRole("region", { name: "Ví dụ bộ nhớ B" });
+  await memoryA.scrollIntoViewIfNeeded();
+  const sliderA = memoryA.getByRole("slider", { name: "Nhu cầu bộ nhớ" });
+  await sliderA.waitFor();
+  assert.equal(await sliderA.inputValue(), "6");
+  assert.equal(
+    await memoryA.getByRole("status").textContent(),
+    "Còn dư: 2 GiB",
+  );
+  await sliderA.press("ArrowRight");
+  await sliderA.press("ArrowRight");
+  assert.equal(
+    await memoryA.getByRole("status").textContent(),
+    "Còn dư: 0 GiB",
+  );
+  await sliderA.press("ArrowRight");
+  assert.equal(await memoryA.getByRole("status").textContent(), "Thiếu: 1 GiB");
+  await sliderA.press("End");
+  assert.equal(await sliderA.inputValue(), "16");
+  assert.equal(await sliderA.getAttribute("aria-valuetext"), "16 GiB");
+  assert.equal(await memoryA.getByRole("status").textContent(), "Thiếu: 8 GiB");
+  await sliderA.press("Home");
+  assert.equal(await sliderA.inputValue(), "0");
+  assert.equal(
+    await memoryA.getByRole("status").textContent(),
+    "Còn dư: 8 GiB",
+  );
+  await sliderA.press("End");
+
+  await memoryB.scrollIntoViewIfNeeded();
+  const sliderB = memoryB.getByRole("slider", { name: "Nhu cầu bộ nhớ" });
+  await sliderB.waitFor();
+  assert.notEqual(
+    await sliderA.getAttribute("id"),
+    await sliderB.getAttribute("id"),
+  );
+  assert.equal(await sliderB.inputValue(), "2");
+  assert.equal(
+    await memoryB.getByRole("status").textContent(),
+    "Còn dư: 2 GiB",
+  );
+  await sliderB.press("End");
+  assert.equal(await memoryB.getByRole("status").textContent(), "Thiếu: 4 GiB");
+  await memoryA.getByRole("button", { name: "Đặt lại" }).press("Enter");
+  assert.equal(await sliderA.inputValue(), "6");
+  assert.equal(
+    await memoryA.getByRole("status").textContent(),
+    "Còn dư: 2 GiB",
+  );
+  assert.equal(await sliderB.inputValue(), "8");
+
+  await page.reload();
+  await flow.scrollIntoViewIfNeeded();
+  await next.waitFor();
+  assert.match(await flow.locator("[aria-live]").textContent(), /Bước 1\/3/);
+  await memoryB.scrollIntoViewIfNeeded();
+  await sliderB.waitFor();
+  assert.equal(
+    await sliderB.inputValue(),
+    "2",
+    "interaction state must not survive reload",
+  );
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  );
+}
+
 const palettes = new Set();
 
 try {
@@ -87,6 +190,9 @@ try {
       page.setDefaultTimeout(8000);
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
+      page.on("console", (message) => {
+        if (message.type() === "error") errors.push(message.text());
+      });
       page.on("response", (response) => {
         if (
           response.status() >= 400 &&
@@ -198,7 +304,22 @@ try {
       );
       assert.equal(await practice.getByRole("link").count(), 1);
 
+      await assertLearningInteractions(page);
+
       await open(page, "english");
+      const englishFlow = page.getByRole("region", {
+        name: "Observe an example step by step",
+      });
+      await englishFlow.scrollIntoViewIfNeeded();
+      const englishNext = englishFlow.getByRole("button", {
+        name: "Next step",
+      });
+      await englishNext.waitFor();
+      await englishNext.press("Enter");
+      assert.match(
+        await englishFlow.locator("[aria-live]").textContent(),
+        /Step 2\/3.*Observe the result/s,
+      );
       assert.equal(
         await page.locator(".lesson-layout").getAttribute("lang"),
         "en",
@@ -281,7 +402,7 @@ try {
       assert.equal(await page.locator('.lesson-nav a[rel="next"]').count(), 0);
       assert.deepEqual(errors, []);
       console.log(
-        `${width}px/${scheme}: overview, MD/MDX, objectives, glossary contrast, safe resources, empty/fallback and keyboard passed`,
+        `${width}px/${scheme}: overview, MD/MDX, objectives, glossary, resources, Step Flow, simulator bounds/reset/isolation and keyboard passed`,
       );
     } finally {
       await context.close();
@@ -300,6 +421,24 @@ try {
       true,
     );
     assert.equal(await page.locator(".term-gloss").isVisible(), true);
+    const flow = page.getByRole("region", {
+      name: "Quan sát một ví dụ theo từng bước",
+    });
+    assert.equal(await flow.getByRole("listitem").count(), 3);
+    assert.equal(
+      await flow.getByText("Đối chiếu", { exact: true }).isVisible(),
+      true,
+    );
+    assert.equal(await flow.getByRole("button").count(), 0);
+    const memory = page.getByRole("region", { name: "Ví dụ bộ nhớ A" });
+    assert.equal(await memory.getByText("Còn dư: 2 GiB").isVisible(), true);
+    assert.equal(
+      await memory.getByText(/không đo bộ nhớ của thiết bị/).isVisible(),
+      true,
+    );
+    assert.equal(await memory.getByRole("slider").count(), 0);
+    assert.equal(await memory.getByRole("button").count(), 0);
+
     assert.equal(
       await page
         .getByRole("region", { name: "Tài liệu tham khảo" })
@@ -324,7 +463,7 @@ try {
       true,
     );
     console.log(
-      "No JavaScript: Markdown and MDX body, navigation and fallback passed",
+      "No JavaScript: Markdown/MDX, complete flow, memory example and navigation passed",
     );
   } finally {
     await noJs.close();
