@@ -1,4 +1,5 @@
 ---
+import PreviewDemoSlot from "../../components/demo-data/PreviewDemoSlot.astro";
 import type { InferGetStaticPropsType } from "astro";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import DemoNotice from "../../components/common/DemoNotice.astro";
@@ -30,6 +31,8 @@ const Workspace = await getPracticeComponent(practice.componentKey);
   <DemoNotice />
   <section aria-labelledby="demo-workspace">
     <h2 id="demo-workspace">Không gian thực hành</h2>
-    <Workspace practiceId={practice.id} />
+    <PreviewDemoSlot page="practice">
+      <Workspace practiceId={practice.id} />
+    </PreviewDemoSlot>
   </section>
 </StarlightPage>

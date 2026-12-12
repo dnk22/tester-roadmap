@@ -287,6 +287,57 @@ export const messages = {
     "No official content yet. The demos below are for testing the interface and interactions.",
   ],
   level: ["Cấp độ", "Level"],
+  previewDataBlocked: [
+    "Chưa xác minh được phiên hoặc dữ liệu học. Tải lại để thử lại.",
+    "The session or learning data could not be verified. Reload to retry.",
+  ],
+  previewImportLimit: [
+    "Dữ liệu khách vượt giới hạn. Bạn muốn tạo tài khoản mà không nhập dữ liệu này không?",
+    "Guest data exceeds the limit. Create the account without importing it?",
+  ],
+  previewImportIncomplete: [
+    "Tài khoản đã được tạo, nhưng dữ liệu khách chưa được xác nhận đã nhập đầy đủ.",
+    "Your account was created, but complete Guest import could not be confirmed.",
+  ],
+  previewSyncPending: [
+    "Một số thay đổi chưa đồng bộ. Đăng xuất và bỏ các thay đổi đó? Chọn Hủy để giữ lại và thử lại.",
+    "Some changes have not synced. Sign out and discard them? Cancel to keep them and retry.",
+  ],
+  previewDemoData: ["Dữ liệu BE-02 · Demo", "BE-02 Data · Demo"],
+  previewRecordOpen: ["Ghi nhận mở bài", "Record opening"],
+  previewDataQueued: ["Đã vào hàng đợi đồng bộ.", "Queued for sync."],
+  previewDataWriteError: [
+    "Không ghi nhận được thao tác. Kiểm tra phiên hoặc kết nối rồi thử lại.",
+    "Could not record the action. Check your session or connection and retry.",
+  ],
+  previewSaveBookmark: ["Lưu dấu trang", "Save bookmark"],
+  previewRemoveBookmark: ["Bỏ dấu trang", "Remove bookmark"],
+  previewNotesTitle: ["Ghi chú Demo", "Demo note"],
+  previewNotesLabel: ["Nội dung ghi chú Demo", "Demo note text"],
+  previewSaveNote: ["Lưu ghi chú Demo", "Save demo note"],
+  previewRemoveNote: ["Xóa ghi chú Demo", "Delete demo note"],
+  previewLoadData: ["Tải dữ liệu Demo", "Load demo data"],
+  previewQuizAttempts: ["Lượt nộp quiz Demo", "Demo quiz submissions"],
+  previewPracticeAttempts: [
+    "Lượt nộp thực hành Demo",
+    "Demo practice submissions",
+  ],
+  previewBookmarks: ["Dấu trang", "Bookmarks"],
+  previewArtifacts: ["Ghi chú thực hành", "Practice notes"],
+  previewOfficialCompleted: [
+    "Bài chính thức đã hoàn thành",
+    "Official lessons completed",
+  ],
+  previewAttemptPending: [
+    "Đang đồng bộ. Xem kết quả trong Tiến độ sau khi đã ghi nhận.",
+    "Syncing. Check Progress for the confirmed result.",
+  ],
+  previewLessonRule: [
+    "Kết quả quiz từ 50% mới hoàn thành bài. Mở bài chỉ ghi nhận Đang học.",
+    "A quiz score of at least 50% completes the lesson. Opening only records In progress.",
+  ],
+  previewLessonQuiz: ["Quiz của bài Demo", "Demo lesson quiz"],
+  previewStandaloneQuiz: ["Quiz ôn tập độc lập", "Standalone review quiz"],
 } as const;
 export type MessageKey = keyof typeof messages;
 

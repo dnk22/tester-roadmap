@@ -51,6 +51,7 @@ import UiText from "../ui/UiText.astro";
 </div>
 
 <script>
+  import { signOutWithPreviewData } from "../../features/demo-data/previewAuth.ts";
   import { auth } from "../../features/auth/authRuntime.ts";
   import type { MessageKey } from "../../i18n/messages.ts";
   import { translate } from "../../i18n/client.ts";
@@ -119,7 +120,9 @@ import UiText from "../ui/UiText.astro";
       busy = true;
       logoutError = null;
       render();
-      const result = await auth.signOut();
+      const result = await signOutWithPreviewData(() =>
+        window.confirm(translate("previewSyncPending")),
+      );
       const localSessionEnded = auth.store.getState().status === "guest";
       if (result.ok && localSessionEnded) {
         location.assign("/");

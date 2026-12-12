@@ -4,6 +4,7 @@ import { defineConfig } from "astro/config";
 import { existsSync, readFileSync } from "node:fs";
 import { parseEnv } from "node:util";
 import { parseAuthConfig } from "./src/features/auth/authConfig.ts";
+import { resolveAcceptanceOrigin } from "./src/features/demo-data/acceptanceOrigin.ts";
 import { staticOutputValidation } from "./scripts/validate-output.mjs";
 
 // Validate before bundling so even a misconfigured secret never reaches JS output.
@@ -27,6 +28,9 @@ export default defineConfig({
   vite: {
     define: {
       __TESTERLAB_AUTH_CONFIG__: JSON.stringify(authConfig),
+      __TESTERLAB_ACCEPTANCE_ORIGIN__: JSON.stringify(
+        resolveAcceptanceOrigin(process.env),
+      ),
       __TESTERLAB_PRODUCTION_DEPLOYMENT__: JSON.stringify(
         isProductionDeployment,
       ),

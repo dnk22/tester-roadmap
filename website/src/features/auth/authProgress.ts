@@ -1,9 +1,11 @@
 import { useStore } from "zustand";
 import { recordGuest } from "../../utils/guestProgress.ts";
+import { isIsolatedLearningOrigin } from "../demo-data/originGate.ts";
 import { auth } from "./authRuntime.ts";
 import type { AuthState } from "./authTypes.ts";
 
 export function progressMode(state: AuthState) {
+  if (isIsolatedLearningOrigin()) return "pending";
   if (state.status === "guest") return "guest";
   if (state.user) return "account";
   return "pending";
