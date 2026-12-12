@@ -1,0 +1,54 @@
+---
+import { t } from "../../i18n/messages.ts";
+import type { LearningPage } from "./learningPage.ts";
+
+type Props = Pick<
+  LearningPage,
+  "areaHref" | "breadcrumbs" | "content" | "locale"
+>;
+const { areaHref, breadcrumbs, content, locale } = Astro.props;
+const items = [
+  { title: t("learningArea", locale), href: areaHref, locale },
+  ...breadcrumbs,
+];
+---
+
+<nav aria-label={t("breadcrumb", locale)}>
+  <ol class="crumbs">
+    {items.map((item) => (
+      <li>
+        {item.href ? (
+          <a href={item.href} lang={item.locale}>
+            {item.title}
+          </a>
+        ) : (
+          <span lang={item.locale}>{item.title}</span>
+        )}
+      </li>
+    ))}
+    <li aria-current="page" lang={content.contentLocale}>
+      {content.entry.title}
+    </li>
+  </ol>
+</nav>
+
+<style>
+  .crumbs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.65rem;
+    color: var(--tl-muted);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  .crumbs li {
+    margin: 0;
+  }
+  .crumbs li + li::before {
+    content: "/" / "";
+    margin-inline-end: 0.65rem;
+  }
+</style>

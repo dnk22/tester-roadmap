@@ -1,0 +1,66 @@
+---
+import Card from "../../components/ui/Card.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
+import { t } from "../../i18n/messages.ts";
+import LearningBreadcrumbs from "./LearningBreadcrumbs.astro";
+import type { LearningPage } from "./learningPage.ts";
+
+interface Props {
+  page: Exclude<LearningPage, { kind: "lesson" }>;
+}
+const { page } = Astro.props;
+const { content, locale, children } = page;
+const domain = page.kind === "domain";
+const subtitle = content.entry.kind === "domain" && content.entry.subtitle;
+---
+
+<div class="learning-overview" lang={locale}>
+  <LearningBreadcrumbs {...page} />
+  {content.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
+  <div lang={content.contentLocale}>
+    {subtitle && <p class="subtitle">{subtitle}</p>}
+    <p>{content.entry.description}</p>
+  </div>
+  <slot />
+  <h2>{t(domain ? "learningChapters" : "learningArea", locale)}</h2>
+  {children.length ? (
+    <ol class="learning-items">
+      {children.map((item) => (
+        <li>
+          <Card lang={item.locale}>
+            <h3>
+              {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+            </h3>
+            <p>{item.description}</p>
+          </Card>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <EmptyState>
+      <p>{t(domain ? "learningNoChapters" : "learningNoLessons", locale)}</p>
+    </EmptyState>
+  )}
+</div>
+
+<style>
+  .learning-overview {
+    overflow-wrap: anywhere;
+  }
+  .subtitle {
+    color: var(--tl-muted);
+  }
+  .learning-items {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    padding: 0;
+    list-style: none;
+  }
+  .learning-items :is(li, h3) {
+    margin: 0;
+  }
+  .learning-items p {
+    margin-block: 0.5rem 0;
+  }
+</style>

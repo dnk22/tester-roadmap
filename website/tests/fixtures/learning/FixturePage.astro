@@ -1,0 +1,60 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import LearningOverview from "../../../src/features/learning/LearningOverview.astro";
+import LessonLayout from "../../../src/features/learning/LessonLayout.astro";
+import { getLearningPage } from "../../../src/features/learning/learningPage.ts";
+import { registry, scenarios, fixtureHref } from "./catalog.ts";
+import * as IntroVietnamese from "./intro.vi.md";
+import * as IntroEnglish from "./intro.en.mdx";
+import * as FinishVietnamese from "./finish.vi.md";
+
+export const getStaticPaths = (() =>
+  Object.entries(scenarios).map(([scenario, { kind, id, locale }]) => {
+    const page = getLearningPage(registry, kind, id, locale, fixtureHref);
+    if (!page) throw new Error("Fixture must be published: " + scenario);
+    return { params: { scenario }, props: { page } };
+  })) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { page } = Astro.props;
+const { content, locale } = page;
+const lesson = page.kind === "lesson";
+const body =
+  content.entry.id === "fixture-finish"
+    ? FinishVietnamese
+    : content.contentLocale === "en"
+      ? IntroEnglish
+      : IntroVietnamese;
+const Body = body.Content;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: content.entry.title,
+    description: content.entry.description,
+    pagefind: false,
+    head: [{ tag: "meta", attrs: { name: "robots", content: "noindex" } }],
+  }}
+  lang={content.contentLocale}
+  hasSidebar={false}
+  headings={lesson ? body.getHeadings() : []}
+>
+  {page.kind === "lesson" ? (
+    <LessonLayout {page}>
+      <Body />
+      {locale === "en" && !content.isFallback && (
+        <section slot="references" aria-labelledby="fixture-references">
+          <h2 id="fixture-references">References</h2>
+          <p>
+            <a href="https://starlight.astro.build/guides/pages/">
+              Starlight page guide
+            </a>
+          </p>
+        </section>
+      )}
+    </LessonLayout>
+  ) : (
+    <LearningOverview {page} />
+  )}
+</StarlightPage>

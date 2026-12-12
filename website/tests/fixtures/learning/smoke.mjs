@@ -1,0 +1,235 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const origin = process.env.LEARNING_SMOKE_URL ?? "http://127.0.0.1:4384";
+const path = (scenario) => "/__fixtures/learning/" + scenario + "/";
+const browser = await chromium.launch({
+  executablePath: process.env.SMOKE_CHROMIUM,
+});
+
+async function open(page, scenario) {
+  const response = await page.goto(origin + path(scenario));
+  assert.equal(response?.status(), 200);
+  assert.equal(
+    await page.locator('meta[name="robots"]').getAttribute("content"),
+    "noindex",
+  );
+  assert.equal(await page.locator("[data-pagefind-body]").count(), 0);
+  assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1);
+  await page.evaluate(() => document.fonts.ready);
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+    scenario + " must not overflow",
+  );
+}
+
+const palettes = new Set();
+
+try {
+  for (const [width, scheme] of [
+    [1440, "light"],
+    [390, "dark"],
+    [320, "light"],
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width, height: 900 },
+      isMobile: width < 500,
+      hasTouch: width < 500,
+      colorScheme: scheme,
+    });
+    try {
+      const page = await context.newPage();
+      page.setDefaultTimeout(8000);
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      page.on("response", (response) => {
+        if (
+          response.status() >= 400 &&
+          new URL(response.url()).origin === origin
+        )
+          errors.push(response.status() + " " + response.url());
+      });
+
+      await open(page, "topic");
+      await page.locator(`html[data-theme="${scheme}"]`).waitFor();
+      palettes.add(
+        await page
+          .locator(".learning-overview")
+          .evaluate((element) =>
+            getComputedStyle(element).getPropertyValue("--tl-bg").trim(),
+          ),
+      );
+      const firstChapter = page.getByRole("link", {
+        name: "Chương thử nghiệm",
+        exact: true,
+      });
+      const emptyChapter = page.getByRole("link", {
+        name: "Chương chưa có bài",
+        exact: true,
+      });
+      assert.deepEqual(
+        await Promise.all([
+          firstChapter.getAttribute("href"),
+          emptyChapter.getAttribute("href"),
+        ]),
+        [path("chapter"), path("empty")],
+      );
+      assert.equal(await page.getByText("Hidden chapter").count(), 0);
+
+      await open(page, "chapter");
+      const chapterCrumbs = page.getByRole("navigation", { name: "Đường dẫn" });
+      assert.equal(
+        await chapterCrumbs
+          .getByRole("link", { name: "Chủ đề thử nghiệm" })
+          .getAttribute("href"),
+        path("topic"),
+      );
+      assert.equal(
+        await page
+          .getByRole("link", { name: "Bài thử thứ nhất" })
+          .getAttribute("href"),
+        path("start"),
+      );
+      assert.equal(
+        await page
+          .getByRole("link", { name: "Bài thử thứ hai" })
+          .getAttribute("href"),
+        path("finish"),
+      );
+      assert.equal(await page.getByText(/Hidden (draft|archive)/).count(), 0);
+
+      await open(page, "empty");
+      assert.equal(
+        await page.getByText("Chưa có bài học được xuất bản.").isVisible(),
+        true,
+      );
+      assert.equal(await page.locator(".learning-items").count(), 0);
+
+      await open(page, "start");
+      assert.equal(
+        await page
+          .getByRole("heading", { name: "Nội dung Markdown" })
+          .isVisible(),
+        true,
+      );
+      assert.equal(
+        await page.getByText("8 phút", { exact: true }).isVisible(),
+        true,
+      );
+      assert.equal(
+        await page.getByText("Cơ bản", { exact: true }).isVisible(),
+        true,
+      );
+      assert.equal(
+        await page.locator('.lesson-nav a[rel="next"]').getAttribute("href"),
+        path("finish"),
+      );
+      assert.equal(await page.locator('.lesson-nav a[rel="prev"]').count(), 0);
+
+      await open(page, "english");
+      assert.equal(
+        await page.locator(".lesson-layout").getAttribute("lang"),
+        "en",
+      );
+      assert.equal(
+        await page
+          .getByRole("complementary", { name: "MDX fixture aside" })
+          .isVisible(),
+        true,
+      );
+      const references = page.getByRole("region", { name: "References" });
+      const reference = references.getByRole("link", {
+        name: "Starlight page guide",
+      });
+      assert.match(
+        (await reference.getAttribute("href")) ?? "",
+        /^https:\/\/starlight\.astro\.build\//,
+      );
+      assert.equal(await page.locator(".lesson-body section").count(), 0);
+
+      const navigation = page.getByRole("navigation", {
+        name: "Lesson navigation",
+      });
+      const next = navigation.getByRole("link", {
+        name: "Next: Bài thử thứ hai",
+      });
+      await reference.focus();
+      await page.keyboard.press("Tab");
+      assert.equal(
+        await next.evaluate((element) => element.matches(":focus-visible")),
+        true,
+      );
+      await page.keyboard.press("Enter");
+      await page.waitForURL(origin + path("fallback"));
+      assert.equal(
+        await page
+          .getByText("This content is currently available in Vietnamese.")
+          .isVisible(),
+        true,
+      );
+      assert.equal(
+        await page.locator(".lesson-body").getAttribute("lang"),
+        "vi",
+      );
+      assert.equal(
+        await page
+          .getByRole("heading", { name: "Nội dung tiếng Việt" })
+          .isVisible(),
+        true,
+      );
+      assert.equal(await page.getByText("Outdated English title").count(), 0);
+      assert.equal(await page.locator(".lesson-metadata").count(), 0);
+      assert.equal(await page.locator(".lesson-layout section").count(), 0);
+      assert.equal(
+        await page.locator('.lesson-nav a[rel="prev"]').getAttribute("href"),
+        path("english"),
+      );
+      assert.equal(await page.locator('.lesson-nav a[rel="next"]').count(), 0);
+      assert.deepEqual(errors, []);
+      console.log(
+        `${width}px/${scheme}: overview, empty, MD/MDX, fallback and keyboard navigation passed`,
+      );
+    } finally {
+      await context.close();
+    }
+  }
+  assert.equal(palettes.size, 2, "light and dark must use different surfaces");
+
+  const noJs = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await noJs.newPage();
+    await open(page, "start");
+    assert.equal(
+      await page
+        .getByRole("heading", { name: "Nội dung Markdown" })
+        .isVisible(),
+      true,
+    );
+    await page.locator('.lesson-nav a[rel="next"]').click();
+    await page.waitForURL(origin + path("finish"));
+    await open(page, "english");
+    assert.equal(
+      await page
+        .getByRole("complementary", { name: "MDX fixture aside" })
+        .isVisible(),
+      true,
+    );
+    await page.locator('.lesson-nav a[rel="next"]').click();
+    await page.waitForURL(origin + path("fallback"));
+    assert.equal(
+      await page
+        .getByRole("heading", { name: "Nội dung tiếng Việt" })
+        .isVisible(),
+      true,
+    );
+    console.log(
+      "No JavaScript: Markdown and MDX body, navigation and fallback passed",
+    );
+  } finally {
+    await noJs.close();
+  }
+} finally {
+  await browser.close();
+}
