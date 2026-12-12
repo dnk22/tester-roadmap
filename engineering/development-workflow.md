@@ -1,4 +1,4 @@
-# Engineering — Development Workflow v1.3
+# Engineering — Development Workflow v1.4
 
 Effective after WEB-02 merge. This is the current Git/CI/delivery policy and supersedes historical WEB-01/02 branch instructions. It does not alter approved curriculum or decide the backend provider.
 
@@ -62,6 +62,8 @@ One existing tester-lab project: Astro, root website, Node 24.x, pinned pnpm, fr
 Keep Preview and Production environment variables separate when backend is approved. Never point dev or practice sandbox at production user data. Browser storage is origin-scoped; DEV and PROD account data must use separate backend projects. Normal product behavior must not depend on the deployment host or branch. Keep production credentials and release authority separate.
 
 ## 6. Release and synchronization
+
+Follow [CA-07 Content Publication Pipeline](../sources/specifications/content-architecture/content-publication.md) for approved content releases: generated manifest, derived registry, validated Question Bank import/coverage, explicit coordinated release and compatibility verification. Ordinary build/CI must not mutate hosted PROD. Vercel/Supabase cutover is not atomic; exact candidate ordering/activation and recovery plan must be reviewed before release. No user data transfer or routine destructive DB rollback.
 
 Module-sized release cadence is the target, not automatic deployment. A slice must include all required shared capabilities, validated content/assessments/practices where relevant, persistence, publication/manifest coordination and environment readiness; only accepted scope may reach main. Do not publish unfinished modules or require completion of unrelated future engines. See [CONTENT-ARCH](../sources/specifications/content-architecture.md).
 

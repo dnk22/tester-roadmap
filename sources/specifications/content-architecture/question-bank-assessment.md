@@ -1,4 +1,4 @@
-# CA-03 — Question Bank & Assessment v0.2
+# CA-03 — Question Bank & Assessment v0.3
 
 Date: 2026-12-12. PO approved QB01–QB21 and the logical architecture below. Design only; CONTENT-ARCH remains DRAFT for implementation. Applies to Newbie and Foundation first, then subsequent approved module slices. This supersedes earlier OPEN logical sampling/count/grading proposals in Learning Content Framework, Content Hierarchy, Content Metadata and Navigation & Routing; physical contracts, implementation and version/publication details remain OPEN.
 
@@ -57,6 +57,8 @@ CA-06 agrees fixed authoritative assignment snapshots, grade by assigned version
 ## 7. CMS and first slice
 
 Supabase is the canonical bank. First slice may use validated seed/import artifacts via authorized admin tooling, or a minimal Question Management CMS if useful; neither a permanent second editable bank nor a full CMS prerequisite. CMS target: create/edit, find/filter, review, publish/archive, select lessons from registry, explicit admin authorization. Saving does not automatically publish. Exact timing, workflow/roles, import conflict semantics, media handling and physical schema remain OPEN; no CMS implementation approved by this document.
+
+CA-07 [Content Publication Pipeline](content-publication.md) agrees canonical DB bank and validated JSON import/dry run/conflict detection, no deletion by omission, validation of affected published assessment coverage on mutations, and compatible question-only publishing without FE deploy. Exact import transaction/API and safe FE/DB cutover pending implementation.
 
 ## 8. BE-02 impact and open contracts
 
