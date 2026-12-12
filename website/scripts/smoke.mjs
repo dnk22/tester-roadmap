@@ -107,6 +107,28 @@ try {
       if (path === "/") {
         assert.equal(await page.locator("header .section-links").count(), 0);
         assert.equal(await page.locator("#starlight__sidebar").count(), 0);
+        assert.equal(await page.locator("[data-demo-data]").count(), 0);
+        const dashboard = page.locator(".learning-dashboard");
+        assert.equal(
+          await dashboard
+            .locator(".dashboard-aside")
+            .getByRole("link", {
+              name: "Xem tiến độ",
+              exact: true,
+            })
+            .getAttribute("href"),
+          "/progress/",
+        );
+        assert.equal(
+          await page
+            .locator(".content-columns")
+            .evaluate((element) =>
+              getComputedStyle(element)
+                .getPropertyValue("--sl-content-width")
+                .trim(),
+            ),
+          "1440px",
+        );
         continue;
       }
       const nav = await openNavigation();
