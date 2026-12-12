@@ -1,6 +1,6 @@
-# ENG-04 — Integration & Data Contracts v0.4
+# ENG-04 — Integration & Data Contracts v0.5
 
-Date: 2026-12-12. PO approves INT-01, INT-02 (INT01-A–J, INT02-A–H) and INT-03 (DB01–DB24, 2026-12-13 ICT). PO additionally approves INT-04 API01–API30 as amended for Guest online server grading. PO additionally approves INT-05 IDB01–IDB30, including compact import consent and nullable imported history snapshot. Partial design agreement; INT-06–08 pending. No new implementation admission, hosted DB change or release authority. Preserve WEB-03 v1.1, WEB-04 v1.2 immutable .1/.4 execution scopes (v1.3 target design), and WEB-05 v1.0 approved scope/revisions, existing execution claims and BE-02 integrated baseline. Physical contracts below remain open until explicitly approved. CA-02.1/02.2/02.3, CA-03–08 and Web Core First bind this design.
+Date: 2026-12-12. PO approves INT-01, INT-02 (INT01-A–J, INT02-A–H) and INT-03 (DB01–DB24, 2026-12-13 ICT). PO additionally approves INT-04 API01–API30 as amended for Guest online server grading. PO additionally approves INT-05 IDB01–IDB30, including compact import consent and nullable imported history snapshot. PO additionally approves INT-06 PG01–PG28. Partial design agreement; INT-07–08 pending. No new implementation admission, hosted DB change or release authority. Preserve WEB-03 v1.1, WEB-04 v1.2 immutable .1/.4 execution scopes (v1.3 target design), and WEB-05 v1.0 approved scope/revisions, existing execution claims and BE-02 integrated baseline. Physical contracts below remain open until explicitly approved. CA-02.1/02.2/02.3, CA-03–08 and Web Core First bind this design.
 
 ## INT-01 — Shared Content Registry & Manifest (AGREED)
 
@@ -334,6 +334,76 @@ Acceptance direction: Dexie v1->v2 upgrade and new store/index tests, owner/sess
 | IDB29 | Preserve browser preferences and SDK Auth session |
 | IDB30 | Guest/Account parity and cross-tab regressions |
 
+## INT-06 — Progress & Completion Integration (AGREED)
+
+PO approves PG01–PG28 on 2026-12-13 ICT. Read models over existing confirmed user data and current published content, no independent Progress Engine, materialized aggregate tables/stores or global Zustand progress store. Reuse BE-02, ENG-01/02/03, CA-03/06/08 and INT-01–05. PostgreSQL target remains 22 tables; Dexie target 15 stores. No implementation or official content authorization.
+
+### Completion
+
+Lesson NOT_STARTED derived from absence, IN_PROGRESS on actual open (not prefetch), COMPLETED only on confirmed designated LESSON_QUIZ full assigned-set pass, exact 2*correct>=total and nonzero total. Successful submission may create missing row; preserve prior COMPLETED even after failure; no manual completion, scroll/time/inline simulator, related practice, custom quiz or module quiz completion side effect. Stable ID completion monotonic across ordinary content/question version changes; genuinely replaced learning objective gets new ID. Account valid old assignment may grade original snapshot; historical outcomes retained, retired IDs excluded from current progress. Revoked/ineligible content behavior coordinated INT-07. No prerequisite locking.
+
+Module eligible if published ancestry and nonempty published lesson set, with required applicable assessment definition; invalid/unready published module fails publication validation, defensive unavailable state not completed. COMPLETED iff all current eligible lessons completed AND durable pass of current module assessment version. IN_PROGRESS if any eligible lesson opened/completed or historical designated module quiz pass/activity evidence; otherwise NOT_STARTED; no activity inference from unrelated Custom Quiz or Practice. Missing/zero eligible curriculum UNAVAILABLE (derived UI status, not persisted enum). Preserve historical pass first per version and no downgrade on later same-version failure, independent of history pruning. Old valid assignment may grant old-version pass only, not current. Adding/removing/archiving published lesson, changed assessed scope/count/rules increments module assessment version; routine bank edits, reorder, typo, translation/illustrations do not. Module progress may revert from completed when curriculum changes; never delete historical evidence. Chapter quiz accessible before all lessons done, never marks individual lessons complete. Practice not a gate.
+
+Domain COMPLETED iff nonempty eligible published module set all completed; IN_PROGRESS if any eligible module started/completed; NOT_STARTED otherwise; UNAVAILABLE for no eligible modules. Exclude unpublished planned curriculum, draft/archive/demo/technical fixtures from official numerator and denominator. Required published modules must meet coverage validation; do not silently treat invalid curriculum as completed. Separate lesson completion rate from module completion rate; 100% lessons alone does not imply completed module. Global/domain ratios use total eligible entities, not average of child percentages. No aggregate mastery score, XP/streak/leaderboard/certification.
+
+### Quiz and practice metrics
+
+Derive per-question display UNANSWERED (no ever-answer), CORRECT/INCORRECT (latest recorded result matches current semantic version), NEEDS_REVIEW (answered but last version differs). Do not persist status flag or regrade history. Keep five approved custom modes: UNANSWERED no ever-answer, INCORRECT latest recorded wrong even when stale, BOOKMARKED, ALL, RANDOM; no new mode. All quiz purposes update question stats only on confirmed complete submission. Coverage=100*ever-answered current published questions/published questions, includes stale versions. Current accuracy=100*current-version latest correct/current-version answered; exclude needs-review from both. Attempt accuracy=100*sum(correctCount)/sum(attemptCount) over current published scoped question IDs, includes historical versions and independent of retained attempts. All rates null for zero denominator, display counts with rates; no rounding before business decisions. Latest result follows accepted mutation order (Account server, Guest atomic local), not highest version or client time. Old valid Account answer may set lastVersion to older version, producing NEEDS_REVIEW; counters still increment once. No silent mode redefinition.
+
+Practice completion independent of latest PASSED/FAILED/SELF_ASSESSED/NOT_ASSESSED; stable completion monotonic, feature-specific rule, no generic quiz threshold. Completion rate completed/published practices. Scope GLOBAL all eligible, DOMAIN via primary module parent, MODULE primary module, LESSON explicit relation; count unique practice IDs, never sum duplicated lesson links. No generic accuracy blending different assessment methods. Reset/draft/artifact save alone no completion unless separately accepted feature submission. Guest local practice remains per ENG-03, Account server validation.
+
+### Target read models
+
+Evolve existing BootstrapSummary/ProgressSummary and dataContracts.ts on coordinated cutover; one shared typed DTO, logical nested shape (not a second API framework):
+- ProgressSummary {scope:QuizScope,learning:LearningProgressSummary,quiz:QuizProgressSummary,practice:PracticeProgressSummary,activity:ActivitySummary}.
+- learning: publishedLessons, completedLessons, inProgressLessons, publishedModules (eligible), completedModules, passedModuleQuizzes (applicable version), lessonCompletionPercentage:number|null, moduleCompletionPercentage:number|null. Lesson-only scope module counts/rate not applicable (null or explicit appropriate scoped shape, no fictional module).
+- quiz: publishedQuestions, answeredQuestions, unansweredQuestions, currentVersionAnsweredQuestions, currentCorrectQuestions, currentIncorrectQuestions, needsReviewQuestions, totalAnswers, correctAnswers, incorrectAnswers, coveragePercentage/currentAccuracyPercentage/attemptAccuracyPercentage:number|null. published=answered+unanswered; answered=currentVersionAnswered+needsReview; currentVersionAnswered=currentCorrect+currentIncorrect; totalAnswers=correct+incorrect. Scope via canonical relationships and current eligibility.
+- practice: publishedPractices, completedPractices, inProgressPractices, completionPercentage:number|null. No assessment distribution in every response unless actual UI needs.
+- activity: quizSubmissions/practiceSubmissions:number|null, global lifetime from activity_daily, non-global null when exact counts not reconstructible. Distinguish all-activity (can include archived/demo, label accurately) from official current curriculum metrics. Do not derive lifetime counts from pruned history.
+- Bootstrap compact lesson status map, lightweight summary, last eligible accessed lesson ID or null, updatedAt; preserve existing read operation and bounded response. Never fetch complete history/artifact bodies for summary.
+Reuse getBootstrap, getLessonStatusMap, getProgressSummary(scope), getModuleQuizPass, getQuestionProgress, getPracticeProgress, getDailyActivity, getRecentActivity. Grouped/batched read model for catalog/sidebar, no N+1; extend existing RPC or add bounded read-only RPC only on actual need, exact signature at checkpoint. Account scoped aggregation in PostgreSQL; Guest pure TS using validated published content facts and local progress, no entire persistent bank cache. Guest current-bank metrics require actual eligible ID/version facts, bounded paged or suitable grouped provider; offline/missing facts must be unavailable/stale, not fake zero. Shared DTO/invariants/test vectors, no Account authoritative local calculation from stale data. Physical read details within authorized integration.
+
+### UI, activity and invalidation
+
+Preserve current homepage hero/resume/discovery and three CTAs /learn/, /quizzes/, /practice/ with locale prefix as appropriate, separate resume card. Resolve latest accessed published routable lesson (including completed) from valid scope, deterministic timestamp/ID ordering, next eligible prior lesson if archived/unavailable, else Learn Overview. No automatic advance or new resume table; navigation next lesson/quiz as ENG-01. Keep /progress/ and existing visual components, adapt Domain/Module metrics; show lesson completion count/rate and chapter pass/completion separately, coverage/current accuracy/needs-review and practice completion, scoped overview, existing activity/history. No full dashboard redesign; examples illustrative not official counts.
+
+Reuse UTC activity_daily: increment lessons_completed only first transition to completed, quiz_submissions and questions_answered on confirmed accepted quiz once, practice_submissions on accepted practice once; no draft/create/retry/reset events, no module_completed counter (derived and mutable). Keep existing daily window/recent timeline, label UTC day bucket (cannot reconstruct local-day events from UTC aggregate alone). Historical activity may include archived/demo, not official numerator. No generic telemetry.
+
+Targeted query invalidation after confirmed commit/replay refresh: open lesson -> lesson status/resume/bootstrap; lesson quiz -> question progress/metrics, lesson status, ancestor and global summary, history/activity/bootstrap; module quiz -> question metrics, applicable module pass, ancestor/global summary, history/activity/bootstrap; custom -> affected question IDs, their scope/ancestor/global metrics, history/activity/bootstrap (no completion change); practice open/submit -> affected practice status/summary including linked lessons, history/activity on submit; bookmark -> bookmark reads and bookmarked selection counts; artifact save/delete -> list/detail and relevant activity; publication -> content-dependent reads and current applicability; identity transition -> all user-scoped caches. Preserve BE-02 owner/generation fences, cross-tab invalidation, no stale responses overwriting new state, no full QueryClient invalidation per ordinary action. Cache keys mode/owner/schema/scope and appropriate content compatibility/freshness; manifest digest does not necessarily change on bank-only publication, INT-07 to settle bank freshness/revision. Current pass checked against applicable assessment version, cache not authorization. Pending submission not confirmed, no optimistic completion; Guest result only after validated RPC and local atomic commit, Account server confirmed only. Zero eligible content unavailable/null, valid nonempty scope with no learning 0%, loading skeleton, errors explicit, cached stale labeled; static reading stays accessible.
+
+Acceptance: shared Guest/Account vectors (zero denominator, new/archived lesson, old pass version, monotonic completion, custom no gate, odd threshold, stale question status/modes, weighted counts not averages, unique practice scope, history prune, exact once counters, resume fallback); batch/no N+1, cache invalidation ancestor/global, publication revision and cross-tab/identity race, offline/pending/error UI, VI/EN shared identity. No fake official progress, no scope expansion.
+
+| ID | AGREED |
+|---|---|
+| PG01 | Progress read models, no independent engine |
+| PG02 | No aggregate table/store |
+| PG03 | Designated Knowledge Check completion |
+| PG04 | Monotonic lesson completion by stable ID |
+| PG05 | Module all lessons and applicable quiz pass |
+| PG06 | Domain derives eligible module completion |
+| PG07 | Lesson rate separate from chapter pass |
+| PG08 | Separate module completion rate |
+| PG09 | Current published curriculum metrics |
+| PG10 | Assessment membership/rule changes bump version |
+| PG11 | Four derived question display statuses |
+| PG12 | Coverage ever answered |
+| PG13 | Current accuracy matching version only |
+| PG14 | Attempt accuracy cumulative counters |
+| PG15 | Existing five custom modes |
+| PG16 | Needs-review not new mode |
+| PG17 | Independent practice completion/assessment |
+| PG18 | Unique practice aggregation |
+| PG19 | Evolve existing progress DTO |
+| PG20 | Grouped/batched reads, no N+1 |
+| PG21 | Resume latest eligible lesson |
+| PG22 | Existing homepage CTAs and /progress/ |
+| PG23 | Reuse daily/recent activity |
+| PG24 | No module completion counter |
+| PG25 | Targeted invalidation |
+| PG26 | Shared metric contracts and parity tests |
+| PG27 | No optimistic confirmed completion |
+| PG28 | Distinct empty/loading/error/stale states |
+
 ## Remaining design groups
 
 | Group | Status | Scope |
@@ -343,8 +413,8 @@ Acceptance direction: Dexie v1->v2 upgrade and new store/index tests, owner/sess
 | INT-03 | AGREED | PostgreSQL Schema & ERD; DB01–DB24, 22-table target |
 | INT-04 | AGREED | Supabase API/RPC/RLS, API01–30 amended Guest online server grading |
 | INT-05 | AGREED | IndexedDB Schema & Data Core; IDB01–30, 15-store Dexie v2, compact import |
-| INT-06 | PENDING | Progress & Completion Integration |
+| INT-06 | AGREED | Progress & Completion Integration; PG01–28 |
 | INT-07 | PENDING | Content Publication Pipeline |
 | INT-08 | PENDING | WEB-06 integrated acceptance and execution dependency plan |
 
-Design only. No new checkpoint APPROVED, no official authoring, database mutation, main release or changes to previously approved execution revisions. Next INT-06. Separate follow-up ABUSE-01 DRAFT: system-wide abuse/spam design after ENG-04 discussion, before public launch review; not an executable checkpoint.
+Design only. No new checkpoint APPROVED, no official authoring, database mutation, main release or changes to previously approved execution revisions. Next INT-07. Separate follow-up ABUSE-01 DRAFT: system-wide abuse/spam design after ENG-04 discussion, before public launch review; not an executable checkpoint.
