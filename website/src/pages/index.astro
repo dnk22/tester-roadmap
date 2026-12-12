@@ -1,4 +1,5 @@
 ---
+import PreviewDemoSlot from "../components/demo-data/PreviewDemoSlot.astro";
 import Card from "../components/ui/Card.astro";
 import Button from "../components/ui/Button.astro";
 import UiText from "../components/ui/UiText.astro";
@@ -109,7 +110,9 @@ const questionPhases = content.phases
       </div>
     </Card>
     <aside class="dashboard-aside" aria-label="Tiến độ và thực hành">
-      <GuestSummary catalog={catalog} />
+      <PreviewDemoSlot page="progress">
+        <GuestSummary catalog={catalog} />
+      </PreviewDemoSlot>
       <Card class="playground-card">
         <div class="playground-intro">
           <span class="playground-icon">

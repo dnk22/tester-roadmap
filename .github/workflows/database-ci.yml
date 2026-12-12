@@ -1,0 +1,53 @@
+name: Database CI
+
+on:
+  pull_request:
+    branches: [main, dev]
+    paths: &database_paths
+      - "supabase/**"
+      - "sources/specifications/be-02-user-data-foundation.md"
+      - "sources/specifications/be-02/**"
+      - "website/src/content/docs/learn/demo*"
+      - "website/src/content/questions/demo-request.json"
+      - "website/src/content/practices/demo-range.json"
+      - "website/src/features/auth/**"
+      - "website/src/features/data-core/**"
+      - "website/src/labs/checkQuantity.ts"
+      - "website/scripts/verify-demo-registry.mjs"
+      - "website/src/config/curriculum.ts"
+      - ".github/workflows/database-ci.yml"
+  push:
+    branches: [main, dev]
+    paths: *database_paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: database-ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+      - name: Check demo SQL against source data
+        run: node website/scripts/verify-demo-registry.mjs
+      - name: Start isolated local stack
+        run: npx --yes supabase@3.6.0 start >"$RUNNER_TEMP/testerlab-supabase-start.log"
+      - name: Rebuild database and run pgTAP
+        run: |
+          npx --yes supabase@3.6.0 db reset --no-seed
+          npx --yes supabase@3.6.0 test db
+          npx --yes supabase@3.6.0 db advisors --fail-on error
+      - name: Stop local stack
+        if: always()
+        run: npx --yes supabase@3.6.0 stop --no-backup

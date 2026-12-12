@@ -26,7 +26,7 @@ import {
   {register && (
     <Alert class="import-note">
       <Info size={20} aria-hidden="true" />
-      <div>
+      <div data-auth-import-copy>
         <strong>
           <UiText k="keepProgress" />
         </strong>
@@ -106,6 +106,9 @@ import {
     >
       Đăng nhập chưa khả dụng. Bạn vẫn có thể học không cần tài khoản.
     </p>
+    <a data-auth-proceed href="/" hidden>
+      <UiText k="continueStudy" />
+    </a>
   </form>
   <p class="auth-switch">
     <UiText k={register ? "hasAccount" : "noAccount"} />{" "}
@@ -129,6 +132,11 @@ import {
     validateAuthInput,
   } from "../../features/auth/authInput.ts";
   import type { MessageKey } from "../../i18n/messages.ts";
+  import {
+    registerWithPreviewData,
+    signInWithPreviewData,
+  } from "../../features/demo-data/previewAuth.ts";
+  import { isIsolatedLearningOrigin } from "../../features/demo-data/originGate.ts";
   import { LOCALE_CHANGED } from "../../i18n/locales.ts";
   const form = document.querySelector<HTMLFormElement>("[data-auth-form]");
   const fields = form?.querySelector<HTMLFieldSetElement>("[data-auth-fields]");
@@ -138,6 +146,7 @@ import {
   );
   const submit = form?.querySelector<HTMLButtonElement>("[data-auth-submit]");
   const feedback = form?.querySelector<HTMLElement>("[data-auth-feedback]");
+  const proceed = form?.querySelector<HTMLAnchorElement>("[data-auth-proceed]");
   const mode = form?.dataset.authForm;
   if (
     form &&
@@ -145,9 +154,27 @@ import {
     password &&
     submit &&
     feedback &&
+    proceed &&
     (mode === "login" || mode === "register")
   ) {
     const registration = mode === "register";
+    if (registration && isIsolatedLearningOrigin()) {
+      const copy = form
+        .closest("[data-auth-card]")
+        ?.querySelector("[data-auth-import-copy]");
+      const replacements = {
+        keepProgress: "previewImportTitle",
+        importNote: "previewImportDescription",
+      } as const;
+      for (const [previous, current] of Object.entries(replacements)) {
+        const text = copy?.querySelector<HTMLElement>(
+          `[data-ui-text="${previous}"]`,
+        );
+        if (!text) continue;
+        text.dataset.uiText = current;
+        text.textContent = translate(current);
+      }
+    }
     const returnPath = safeReturnPath(
       new URLSearchParams(location.search).get("returnTo"),
     );
@@ -194,10 +221,20 @@ import {
       show("authPending");
       const result =
         registration && "displayName" in input.value
-          ? await auth.register(input.value)
-          : await auth.signIn(input.value);
-      if (result.ok && auth.store.getState().user?.id === result.value.id) {
+          ? await registerWithPreviewData(input.value, () =>
+              window.confirm(translate("previewImportLimit")),
+            )
+          : await signInWithPreviewData(input.value);
+      if (result.ok && auth.store.getState().status === "authenticated") {
         form.reset();
+        if (result.notice) {
+          form.removeAttribute("aria-busy");
+          show(result.notice);
+          proceed.href = returnPath;
+          proceed.hidden = false;
+          proceed.focus();
+          return;
+        }
         location.replace(returnPath);
         return;
       }

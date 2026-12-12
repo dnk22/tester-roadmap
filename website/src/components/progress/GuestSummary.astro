@@ -99,6 +99,7 @@ const metrics = [
 </Card>
 
 <script>
+  import { isIsolatedLearningOrigin } from "../../features/demo-data/originGate.ts";
   import { auth } from "../../features/auth/authRuntime.ts";
   import { progressMode } from "../../features/auth/authProgress.ts";
   import { currentLocale, translate } from "../../i18n/client.ts";
@@ -115,6 +116,11 @@ const metrics = [
     "[data-guest-summary]",
   )) {
     const catalog = JSON.parse(root.dataset.catalog ?? "{}") as ProgressCatalog;
+    if (isIsolatedLearningOrigin()) {
+      root.hidden = true;
+      root.style.display = "none";
+      continue;
+    }
     function render() {
       const mode = progressMode(auth.store.getState());
       const guest = root.querySelector<HTMLElement>("[data-guest-metrics]");
