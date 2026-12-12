@@ -1,0 +1,28 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import DemoNotice from "../../../src/components/common/DemoNotice.astro";
+import WorkspaceFixture from "./WorkspaceFixture.tsx";
+import { fixtureData, practiceScenarios } from "./workspaceFixtureData.ts";
+
+export const getStaticPaths = (() =>
+  practiceScenarios.map((scenario) => ({
+    params: { scenario },
+    props: { fixture: fixtureData(scenario) },
+  }))) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { fixture } = Astro.props;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Demo Practice Workspace",
+    description: "Isolated WEB-05.3 practice fixture.",
+    pagefind: false,
+    head: [{ tag: "meta", attrs: { name: "robots", content: "noindex" } }],
+  }}
+  hasSidebar={false}
+>
+  <DemoNotice />
+  <WorkspaceFixture {fixture} client:load />
+</StarlightPage>
