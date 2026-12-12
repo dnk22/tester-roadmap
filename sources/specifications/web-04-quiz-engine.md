@@ -1,10 +1,10 @@
-# WEB-04 — ENG-02 Quiz Engine v1.0
+# WEB-04 — ENG-02 Quiz Engine v1.1
 
-Date: 2026-12-12. PO agreed ENG-02 design with explicit amendment: the full question list belongs on the LEFT of the Quiz Workspace, not the right. Web Core First; use representative isolated fixtures before official curriculum authoring. This records the agreed logical design and the recoverable Workspace decisions, not approval of a physical schema or any executable checkpoint. Follow CA-03, CA-05, CA-06, CA-07, CA-08, Product Terminology and ENG-01 shared content contracts. No separate Backend Server, official authoring, hosted DB changes or PROD release.
+Date: 2026-12-12. PO agreed ENG-02 design with explicit amendment: the full question list belongs on the LEFT of the Quiz Workspace, not the right. Web Core First; use representative isolated fixtures before official curriculum authoring. PO subsequently approved QE-A01–QE-A10, the logical repository/DTO contracts and eight-checkpoint plan, including the clarified Local/Remote Quiz Repository responsibilities. ENG-02 is DESIGN COMPLETE. This is design approval only, not approval of a physical schema or any executable checkpoint. Follow CA-03, CA-05, CA-06, CA-07, CA-08, Product Terminology and ENG-01 shared content contracts. No separate Backend Server, official authoring, hosted DB changes or PROD release.
 
 ## 1. Architecture and scope
 
-One reusable Quiz Engine for Knowledge Check (LESSON), Chapter Quiz (MODULE), and flexible Quizzes (GLOBAL/DOMAIN/MODULE/LESSON). Supabase canonical Question Bank, canonical question lessonId and derived parent relationships from shared Content Registry, no duplicated bank. Assessment Definition, Quiz Assignment, Quiz Attempt are distinct. Git-authored assessment definition and generated manifest/registry per CA-07. Reuse Astro/Starlight shell, React workspace/island, existing UI primitives, typed i18n and shared features/content registry; no new renderer, router, independent taxonomy, quiz-specific global framework or speculative exam subsystem. Keep quiz feature code separate from Learning and Practice consumers; depend on shared content contracts and BE-02 Data Core. Exact feature layout, QuizRepository method signatures and physical implementation checkpoints must be confirmed in bounded specifications before execution.
+One reusable Quiz Engine for Knowledge Check (LESSON), Chapter Quiz (MODULE), and flexible Quizzes (GLOBAL/DOMAIN/MODULE/LESSON). Supabase canonical Question Bank, canonical question lessonId and derived parent relationships from shared Content Registry, no duplicated bank. Assessment Definition, Quiz Assignment, Quiz Attempt are distinct. Git-authored assessment definition and generated manifest/registry per CA-07. Reuse Astro/Starlight shell, React workspace/island, existing UI primitives, typed i18n and shared features/content registry; no new renderer, router, independent taxonomy, quiz-specific global framework or speculative exam subsystem. Keep quiz feature code separate from Learning and Practice consumers; depend on shared content contracts and BE-02 Data Core. Feature-first organization, logical QuizRepository/DTOs and checkpoint plan are agreed below. Physical PostgreSQL/RPC/IndexedDB contracts remain ENG-04 and bounded implementation work.
 
 ## 2. Quiz Workspace — PO amendment
 
@@ -29,8 +29,157 @@ Keep shared domain operations behind a typed QuizRepository with Guest local and
 
 Target scopes DOMAIN/MODULE/LESSON/GLOBAL; purpose distinguishes designated Knowledge Check/Chapter Quiz and Custom Quiz. Only designated lesson quiz pass completes its lesson; Chapter Quiz pass persists separately from bounded attempt history and is applicable to current assessment version. Module completion derived from nonempty current published lesson set all completed AND applicable pass; no practice gate or prerequisite access lock. Custom Quiz records question progress/history only, never grants lesson/chapter completion. Preserve current BE-02 history/retention, monotonic lesson progress and identity isolation; CA-06 question needs-review and module reassessment policy binding. One-shot guest import remains self-reported; module-pass import validation, version applicability, read models and exact assignment/API/DB/IndexedDB contracts must be reviewed before implementation. No branch-dependent runtime or legacy compatibility layer. Applied SQL migrations immutable.
 
-## 5. Implementation and acceptance boundary
+## 5. Logical QuizRepository contract (AGREED)
 
-WEB-04 is design-agreed, not independently executable; no checkpoint is approved by this record. WEB-03.1 review continues unchanged. Shared content foundation is the dependency for taxonomy/scope integration; coordinate DB/content registry/manifest, user-data contract changes and cross-engine integration with ENG-04. Confirm exact QuizRepository signatures, schema/RPC/DTO, checkpoint sequence and dependency ownership before admitting a bounded task. Do not invent decision IDs or infer authorization from design approval.
+Functional-first, one reusable typed repository contract, two implementations. Reuse existing BE-02 Data Core identity resolution and dependency composition. No separate factory, Singleton Class requirement, BaseRepository, DI framework, global data store or second Quiz Engine. The shared Quiz Workspace calls hooks/services and the resolved repository, not per-component Guest/Account branches.
+
+| Responsibility | Local Quiz Repository (Guest) | Remote Quiz Repository (Account) |
+|---|---|---|
+| Question source | Shared published content provider (Supabase) | Same canonical bank; server-authorized assignment |
+| Sampling and assignment | TypeScript local sampling; IndexedDB authoritative | Supabase RPC sampling; server assignment authoritative |
+| Grading and progress/history | Local TypeScript exact-match rules; IndexedDB transaction | Server grades and persists transactionally via RPC |
+| Draft answers | IndexedDB, scoped to current guest identity | IndexedDB, UID-scoped; server assignment remains authoritative |
+| Offline | Continue when required content already downloaded | Continue cached valid assignment; submit through existing pending-operation lifecycle, subject to expiry/identity validation |
+| Result sync | Local only | Confirmed remote results authoritative and accessible across devices; no cross-device draft-sync requirement |
+
+Shared DTOs/business rules; contract tests ensure parity, not identical implementation language. Account does not create a local authoritative assignment or grade and write its own completion on network failure. Retain existing BE-02 fences, cleanup, cache, error handling and pending-operation semantics.
+
+Core repository operations (logical TypeScript signatures; import/reuse shared data-core types when implementing):
+
+```ts
+interface QuizRepository {
+  createAssignment(request: CreateQuizRequest): Promise<QuizAssignment>;
+  submitQuiz(request: SubmitQuizRequest): Promise<MutationResult<QuizResult>>;
+}
+```
+
+The submission signature retains BE-02 MutationResult/replay semantics as clarified in the Local/Remote Repository discussion. Do not mark a queued/unconfirmed Account submission as synced; resolve replay from authoritative read models as appropriate.
+
+Supporting read operations (logical capability list, not a mandate to duplicate existing repositories or expose all reads on a single interface):
+
+| Operation | Responsibility |
+|---|---|
+| getQuestionBankSummary() | Eligible bank counts by canonical scope |
+| getPublishedQuestions() | Shared published content provider; bounded fetching |
+| getQuestionProgress() | Reuse/adapt existing BE-02 progress read |
+| getQuizAssignment() | Restore fixed owner-scoped assignment |
+| getQuizHistory() | Reuse/adapt paginated BE-02 history |
+| getQuizAttemptDetail() | Reuse/adapt existing attempt detail |
+| getModuleQuizPass() | Applicable durable module pass read model |
+
+Together with createAssignment and submitQuiz these are nine operations. Reuse existing bookmark operations separately. Exact read parameters, error contracts, pagination and ownership composition follow ENG-04 and applicable checkpoint; no duplicate content provider.
+
+## 6. Logical DTOs (AGREED)
+
+```ts
+type QuizScopeType = "GLOBAL" | "DOMAIN" | "MODULE" | "LESSON";
+type QuizScope = { scopeType: QuizScopeType; scopeId: string };
+type QuizPurpose = "LESSON_QUIZ" | "MODULE_QUIZ" | "CUSTOM_QUIZ";
+type QuizMode = "RANDOM" | "ALL" | "UNANSWERED" | "INCORRECT" | "BOOKMARKED";
+
+type CreateQuizRequest =
+  | { attemptId: string; purpose: "LESSON_QUIZ"; lessonId: string }
+  | { attemptId: string; purpose: "MODULE_QUIZ"; moduleId: string }
+  | {
+      attemptId: string;
+      purpose: "CUSTOM_QUIZ";
+      scope: QuizScope;
+      mode: QuizMode;
+      count: number | "ALL";
+    };
+
+interface QuizAssignment {
+  attemptId: string;
+  purpose: QuizPurpose;
+  scope: QuizScope;
+  mode: QuizMode;
+  assessmentVersion: number | null;
+  questions: AssignedQuestion[];
+  createdAt: string;
+  expiresAt: string;
+}
+
+interface AssignedQuestion {
+  questionId: string;
+  questionVersion: number;
+  type: QuestionType;
+  content: string;
+  options: QuestionOption[];
+}
+
+interface SubmitQuizRequest {
+  attemptId: string;
+  answers: QuizAnswer[];
+}
+
+interface QuizAnswer {
+  questionId: string;
+  selectedAnswerIds: string[];
+}
+
+interface QuizResult {
+  attemptId: string;
+  totalQuestions: number;
+  correctAnswers: number;
+  incorrectAnswers: number;
+  score: number;
+  passed: boolean | null;
+  submittedAt: string;
+  questionResults: QuestionResult[];
+}
+
+interface QuestionResult {
+  questionId: string;
+  questionVersion: number;
+  selectedAnswerIds: string[];
+  correctAnswerIds: string[];
+  isCorrect: boolean;
+  explanation: string;
+}
+```
+
+These are logical workspace DTOs, not complete physical persisted snapshots. QuestionType/QuestionOption follow CA-03 with stable option IDs. QuizScope reuses the BE-02 Scope shape with target taxonomy, GLOBAL scopeId "global"; avoid independent duplicate shared types. Question versions and designated assessment versions are positive integers per CA-06; custom assessmentVersion may be null. Locale presentation/references, authoritative snapshot fields, result/read-model integration and exact physical encodings follow ENG-04. Preserve needed feedback/lesson/reference links. A custom quiz has passed=null and no designated completion side effect. UI refreshes authoritative affected progress via Data Core; do not infer completion from local score in Account mode.
+
+Purpose, scope and mode are independent: designated LESSON_QUIZ / LESSON / RANDOM and MODULE_QUIZ / MODULE / RANDOM use server/local authoritative assessment definition for count, scope and rules; client cannot override them. CUSTOM_QUIZ can use a valid scope and mode, never completes a lesson/module merely because its scope is LESSON/MODULE. Count and mode compatibility validated, existing approved presets/cap apply. Attempt ID is client-generated UUID before create; replay of same ID and same request returns the same assignment, never resamples; conflicting payload rejected. Submit only attemptId and full answer set; derive owner, scope, purpose, version and grading from assignment, not client-supplied score/status/owner. Preserve fixed version and order through refresh, retry and language switching; a deliberate new attempt has a new ID. Existing BE-02 receipt and owner-fencing rules remain binding.
+
+## 7. Feature organization (AGREED)
+
+Feature-first under website/src/features/quiz/: core/ (contracts, sampling, grading, validation), repositories/ (local and remote adapters), services/ (assignment/submission/draft lifecycle), hooks/ (workspace/navigation), components/ (workspace, carousel, left navigator, renderers), catalog/ (filters and quiz discovery), results/ (feedback/history). Directional structure, not mandatory empty folders; create only needed modules. Reuse features/content shared registry and route helpers, existing data-core contracts/identity/query/sync and shared UI. No duplicate taxonomy, global state or speculative abstractions. Keep pure core testable independently of Astro/React/DB.
+
+## 8. Checkpoint plan (AGREED design; all checkpoints DRAFT)
+
+| ID | Scope | Dependencies |
+|---|---|---|
+| WEB-04.1 | Quiz Core: pure TS contracts, random sampling, module coverage, exact-match grading, validation and unit tests | BE-02 baseline; independent of pending WEB-03.1 merge if limited to pure logic and minimal inputs |
+| WEB-04.2 | Question Bank: physical schema, translations/references/publication, Content Provider, published queries/RLS and fixture data | WEB-03.1 shared Content Foundation integrated; approved physical DB/content registry contracts |
+| WEB-04.3 | Assessment & Assignment: definition, fixed snapshot, server sampling, seven-day expiry, create idempotency and submit validation | .1, .2, approved assessment registry/physical contracts |
+| WEB-04.4 | Quiz Workspace: renderer, single/multiple choice, carousel, LEFT full navigator, draft interaction, responsive, feedback/results | .1; may use isolated fixtures before DB work completes |
+| WEB-04.5 | Quiz Persistence: Guest/Account repository adapters, IndexedDB, RPC integration, draft restore, history/progress/sync and identity | .2, .3, BE-02 Data Core and approved persistence/API contracts |
+| WEB-04.6 | Quiz Catalog: domain cards, cascading scope filters, five modes, count and start quiz | .2–.5 |
+| WEB-04.7 | Quiz Integration: embedded Knowledge Check, Chapter Quiz, bookmarks, completion/current-version pass and progress | Learning Engine integration points, .3–.6, ENG-04 agreed shared contracts |
+| WEB-04.8 | Quiz Acceptance: regression, security, Guest/Account parity, CI, browser and DEV acceptance | .1–.7 |
+
+WEB-04.1 can be independently admitted for pure contracts/algorithms/tests (no DB, runtime cutover or UI) once PO approves exact bounded scope/revision and queue entry. Do not define a competing Content Registry or duplicate WEB-03.1 taxonomy; consume shared types after integration. WEB-04.4 fixture-only work is possible when independently admitted and dependencies ready. Checkpoint design agreement is not execution authority. All eight remain DRAFT; no task claim, code or migration yet. Follow scoped PR/review/PO merge rules. Physical schema, RPC/IndexedDB types, manifest/registry and cross-engine integration are ENG-04 responsibilities; coordinate before any dependent implementation, not reopen ENG-02 logical design.
+
+## 9. Decision register
+
+| ID | AGREED |
+|---|---|
+| QE-A01 | Functional-first QuizRepository; local/remote adapters reuse BE-02 identity |
+| QE-A02 | Separate Scope, Purpose and Mode |
+| QE-A03 | Discriminated CreateQuizRequest; designated rules authoritative |
+| QE-A04 | Fixed Assignment Snapshot and idempotent creation |
+| QE-A05 | Submit only attemptId and answers; preserve MutationResult |
+| QE-A06 | Reuse BE-02 Data Core, shared Content Provider and existing reads/bookmarks |
+| QE-A07 | Feature-first organization without empty scaffolding |
+| QE-A08 | Eight WEB-04 checkpoints and dependencies |
+| QE-A09 | Pure WEB-04.1 may be admitted independently |
+| QE-A10 | Physical DB/API/IndexedDB/manifest contracts coordinated in ENG-04 |
+
+These are supplemental decision IDs approved by PO, not a reconstruction of unavailable earlier QE01–QE26 verbatim. Existing agreed UI/CA-03–08 decisions remain binding.
+
+## 10. Implementation and acceptance boundary
+
+WEB-04 is design-agreed, not independently executable; no checkpoint is approved by this record. WEB-03.1 review continues unchanged. Shared content foundation is the dependency for taxonomy/scope integration; coordinate DB/content registry/manifest, user-data contract changes and cross-engine integration with ENG-04. Logical QuizRepository/DTOs and checkpoint sequence are now agreed. Physical schema/RPC/IndexedDB, integration details and exact bounded task acceptance remain pending ENG-04 and checkpoint admission. Do not infer execution authorization from design approval.
 
 Validate assigned-set integrity, 7-day expiry/restart, exact grading, no duplicate answers/statistics, count/coverage/cap, filter modes, stale version handling, owner isolation and forged client values, Guest/Account parity, draft restore and locale switch, left-side navigator responsive behavior incl 1–10 and >10, no horizontal overflow, bookmark, feedback/results/retry, designated completion and current-version module pass, and applicable CI/DEV evidence. Use isolated fixtures, no official N01 content until WEB-06 accepted. Exact test scope per approved checkpoint; no new implementation/hosted/production authority.
