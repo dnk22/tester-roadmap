@@ -1,9 +1,0 @@
-.astro/
-dist/
-node_modules/
-pnpm-lock.yaml
-playwright-report/
-test-results/
-public/documents/
-
-.vercel/
