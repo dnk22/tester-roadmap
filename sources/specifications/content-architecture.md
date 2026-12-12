@@ -1,4 +1,4 @@
-# CONTENT-ARCH — Content Architecture v0.18
+# CONTENT-ARCH — Content Architecture v0.19
 
 **Date:** 2026-12-12  
 **Design status:** provisional baseline agreed by PO; evolving specification.  
@@ -82,13 +82,13 @@ See [Content Validation & Acceptance v0.1](content-architecture/validation-accep
 | CA-07 | Publication Pipeline and Assessment Manifest | PUB01–20 AGREED; exact manifest/import/sync/cutover contracts pending |
 | CA-08 | Content Validation, future CMS compatibility and final acceptance | VAL01–20 AGREED; applicable physical validation and slice evidence pending |
 
-Sequence is discussion order, not eight executable task IDs. CA-01–08 general logical design agreed for current scope. First slice selected by PO: Newbie / N01 Computer & Operating Systems. ENG-01 approved; WEB-03.1 admitted separately. Next ENG-02/03/04 design and checkpoint review; no other implementation authority implied. Other domain module trees deferred. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
+Sequence is discussion order, not eight executable task IDs. CA-01–08 general logical design agreed for current scope. First slice selected by PO: Newbie / N01 Computer & Operating Systems. ENG-01 and ENG-02 logical designs agreed; WEB-03.1 admitted separately. ENG-02 full question-list panel is on the LEFT; see [WEB-04 Quiz Engine](web-04-quiz-engine.md). ENG-03/04 design and checkpoint review remain pending; no other implementation authority implied. Other domain module trees deferred. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
 
 ## 4A. Web Core First, then incremental content — PO decision 2026-12-12
 
 Supersedes the earlier incremental platform-plus-content gate. First complete WEB-03 Learning, WEB-04 Quiz, WEB-05 Practice and WEB-06 integrated Web Core acceptance using isolated representative fixtures; no official authoring before Web Core acceptance. Independent approved checkpoints may execute while other engine designs are discussed, only when dependencies and shared contracts are ready. No full future simulator inventory or CMS prerequisite. First official content Newbie/N01, then remaining Newbie/Foundation in approved module-sized slices; 13 other domains deferred. CA-01–08 business rules preserved except explicit navigation amendments: remove Getting Started and standalone Roadmap; area roots are visual domain overview, three hero CTAs to roots. See [WEB-03 Learning Engine](web-03-learning-engine.md) and CA-02.3 v0.3.
 
-For each official module agree lesson tree/outcomes, content, bank/assessment and relevant practices; CA-08 acceptance and CA-07 coordinated release apply. Main release requires separate PO approval, full diff, environment/manifest/bank readiness and PROD verification. No unapproved code, official authoring, hosted DB mutation or release. Existing BE milestones not reopened. WEB-03.1 only approved; later checkpoints/engines DRAFT until explicit approval.
+For each official module agree lesson tree/outcomes, content, bank/assessment and relevant practices; CA-08 acceptance and CA-07 coordinated release apply. Main release requires separate PO approval, full diff, environment/manifest/bank readiness and PROD verification. No unapproved code, official authoring, hosted DB mutation or release. Existing BE milestones not reopened. WEB-03.1 only approved for execution; ENG-02 design agreed, WEB-04 checkpoints and other engines remain DRAFT until explicit implementation approval.
 
 ## 5. Integration impact register
 
@@ -105,6 +105,10 @@ Per PO 2026-12-12 architecture parity policy: no speculative legacy runtime, bac
 5. Implementation Status for CONTENT-ARCH remains DRAFT until an explicit implementation scope is approved. Individual bounded slices may be approved and executed before the entire architecture/curriculum is finalized. Design agreement or a commit does not authorize Mít. Only explicit PO approval of the slice implementation scope/revision, dependencies, acceptance criteria and execution queue entry permits coding. If implementation begins, use normal approved immutable revision protocol.
 
 Canonical working docs: this index, [Knowledge Domains](content-architecture/knowledge-domains.md), [Reference Frameworks](content-architecture/reference-frameworks.md), [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md), [Learning Content Framework](content-architecture/learning-content-framework.md), [Content Hierarchy](content-architecture/content-hierarchy.md), [Content Identity & Metadata](content-architecture/content-metadata.md), [Navigation & Routing](content-architecture/navigation-routing.md), [Product Terminology](content-architecture/product-terminology.md), [Lesson Architecture](content-architecture/lesson-architecture.md), [Interactive Content Architecture](content-architecture/interactive-content-architecture.md), [Question Bank & Assessment](content-architecture/question-bank-assessment.md), [Media, References & PDF Resources](content-architecture/media-references-pdf.md), [Practice Architecture](content-architecture/practice-architecture.md), [Content Versioning & Internationalization](content-architecture/versioning-i18n.md), [Content Publication Pipeline](content-architecture/content-publication.md), and [Content Validation & Acceptance](content-architecture/validation-acceptance.md). Add other topic documents when discussed, not empty placeholders. Keep historical approved WEB/BE specs intact; record changed direction here and explicit applicability notes in current guides.
+
+### ENG-02 — Quiz Engine (AGREED design)
+
+See [WEB-04 Quiz Engine v1.0](web-04-quiz-engine.md). Shared workspace for Knowledge Check, Chapter Quiz and Custom Quiz; full question navigator on LEFT (not right), compact carousel/panel responsive behavior, fixed assignment/draft restore, 7-day assignment validity, Custom Quiz cap 200, Guest local and Account server-authorized grading. CA-03/06/07/08 remain binding. Physical DB/API/QuizRepository contracts and checkpoint admission pending; no implementation authorized.
 
 ## 7. Revision / decision log
 
@@ -128,5 +132,6 @@ Canonical working docs: this index, [Knowledge Domains](content-architecture/kno
 | v0.16 | 2026-12-12 | CA-07 PUB01–20 approved: generated manifest, derived registry, validated bank import/coverage, controlled incremental releases, isolated environments, non-destructive correction | PO agreed policy; physical contracts/cutover, CA-08 OPEN; DRAFT |
 | v0.17 | 2026-12-12 | CA-08 VAL01–20 approved: quality gates, scoped testing, acceptance blockers; PO selects Newbie/N01 first | General design agreed; implementation plan, detailed lesson tree and physical contracts OPEN; DRAFT |
 | v0.18 | 2026-12-12 | PO approves ENG-01, Web Core First, homepage/overview amendments, remove roadmap/getting-started; WEB-03.1 independently admitted | WEB-03.1 APPROVED only; remaining checkpoints and engines DRAFT |
+| v0.19 | 2026-12-12 | PO approves ENG-02 logical design with question list on left; fixed assignment/draft, 7-day validity, max 200 Custom Quiz questions | Design agreed; WEB-03.1 only executable; WEB-04 physical contracts/checkpoints pending |
 
-Detailed lesson tree, physical identity allocation/schema, detailed rendering, physical assessment publication/cutover, engine contract and exact slice acceptance not yet approved. No app code, migration or CI configuration changes in v0.1–v0.18.
+Detailed lesson tree, physical identity allocation/schema, detailed rendering, physical assessment publication/cutover, engine contract and exact slice acceptance not yet approved. No app code, migration or CI configuration changes in v0.1–v0.19.
