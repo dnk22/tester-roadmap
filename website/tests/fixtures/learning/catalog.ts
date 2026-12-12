@@ -1,5 +1,6 @@
 import { createContentRegistry } from "../../../src/features/content/contentRegistry.ts";
 import type { ContentSource } from "../../../src/features/content/validateContent.ts";
+import type { PracticeLink } from "../../../src/features/learning/learningResources.ts";
 import type { Locale } from "../../../src/i18n/locales.ts";
 
 const fixture = (file: string, metadata: unknown): ContentSource => ({
@@ -29,6 +30,15 @@ const chapter = {
   status: "published",
 };
 
+const guide = {
+  type: "documentation",
+  url: "https://starlight.astro.build/guides/pages/",
+  provider: "Starlight",
+  language: "en",
+  access: "free",
+  importance: "recommended",
+};
+
 const intro = {
   kind: "lesson",
   id: "fixture-intro",
@@ -41,6 +51,7 @@ const intro = {
   estimatedMinutes: 8,
   difficulty: "beginner",
   status: "published",
+  references: [{ ...guide, title: "Hướng dẫn trang Starlight" }],
 };
 const finish = {
   ...intro,
@@ -50,6 +61,7 @@ const finish = {
   description: "Bản tiếng Việt còn hiệu lực.",
   estimatedMinutes: undefined,
   difficulty: undefined,
+  references: [],
   order: 2,
 };
 const emptyChapter = {
@@ -72,6 +84,15 @@ export const registry = createContentRegistry([
     translatedFromVersion: 2,
     title: "First test lesson",
     description: "Example MDX content in English.",
+    references: [
+      { ...guide, title: "Starlight page guide" },
+      {
+        ...guide,
+        type: "internal",
+        title: "Unavailable reference",
+        url: "/learn/unmounted-fixture/",
+      },
+    ],
   }),
   fixture("finish.vi", finish),
   fixture("finish.en.stale", {
@@ -134,3 +155,22 @@ for (const [name, { kind, id, locale }] of Object.entries(scenarios)) {
 }
 
 export const fixtureHref = (path: string) => links.get(path);
+
+const demoPracticeHref = "/practice/demo/";
+
+export const fixturePractice: readonly PracticeLink[] = [
+  {
+    kind: "internal",
+    title: "Demo kiểm thử dữ liệu biên",
+    url: demoPracticeHref,
+    description: "Bản thực hành mẫu dùng để kiểm tra liên kết.",
+  },
+  {
+    kind: "internal",
+    title: "Unavailable practice",
+    url: "/practice/unmounted-fixture/",
+  },
+];
+
+export const fixtureResourceHref = (path: string) =>
+  path === demoPracticeHref ? path : fixtureHref(path);

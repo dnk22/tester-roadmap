@@ -3,6 +3,8 @@ title: Fixture MDX
 ---
 
 import { Aside } from "@astrojs/starlight/components";
+import LessonList from "../../../src/features/learning/LessonList.astro";
+import Term from "../../../src/features/learning/Term.astro";
 
 ## MDX body
 
@@ -12,3 +14,12 @@ This is **MDX fixture content**, not an official lesson.
   The content of a native Starlight component remains readable without
   JavaScript.
 </Aside>
+
+A <Term term="Boundary Value Analysis" gloss="phân tích giá trị biên" locale="en" /> example stays in English.
+
+<LessonList
+  kind="objectives"
+  locale="en"
+  items={["Check that the summary appears with no JavaScript."]}
+/>
+<LessonList kind="takeaways" locale="en" items={[" "]} />

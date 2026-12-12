@@ -1,0 +1,32 @@
+---
+import ReferenceList from "../../components/learning/LessonReferences.astro";
+import type { Locale } from "../../i18n/locales.ts";
+import { t } from "../../i18n/messages.ts";
+import type { LessonMetadata } from "../content/contentSchemas.ts";
+import type { PublishedHref } from "./learningPage.ts";
+import { selectLessonReferences } from "./learningResources.ts";
+
+interface Props {
+  references: Readonly<LessonMetadata["references"]>;
+  locale: Locale;
+  contentLocale?: Locale;
+  resolveInternalHref: PublishedHref;
+}
+const {
+  references,
+  locale,
+  contentLocale = locale,
+  resolveInternalHref,
+} = Astro.props;
+const visible = selectLessonReferences(references, resolveInternalHref);
+const heading = t("learningReferences", locale);
+---
+
+{visible.length > 0 && (
+  <section lang={locale} aria-label={heading}>
+    <h2>{heading}</h2>
+    <div lang={contentLocale}>
+      <ReferenceList references={visible} />
+    </div>
+  </section>
+)}

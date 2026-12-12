@@ -1,0 +1,43 @@
+---
+import type { Locale } from "../../i18n/locales.ts";
+import { t } from "../../i18n/messages.ts";
+import type { PublishedHref } from "./learningPage.ts";
+import {
+  selectRelatedPractice,
+  type PracticeLink,
+} from "./learningResources.ts";
+
+interface Props {
+  practices: readonly PracticeLink[];
+  locale: Locale;
+  contentLocale?: Locale;
+  resolveInternalHref: PublishedHref;
+}
+const {
+  practices,
+  locale,
+  contentLocale = locale,
+  resolveInternalHref,
+} = Astro.props;
+const visible = selectRelatedPractice(practices, resolveInternalHref);
+const heading = t("learningRelatedPractice", locale);
+---
+
+{visible.length > 0 && (
+  <section lang={locale} aria-label={heading}>
+    <h2>{heading}</h2>
+    <ul>
+      {visible.map(({ href, title, description, kind }) => (
+        <li>
+          <a href={href} lang={contentLocale}>
+            {title}
+          </a>
+          {kind === "external" && (
+            <span> · {t("learningExternalPractice", locale)}</span>
+          )}
+          {description && <p lang={contentLocale}>{description}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -1,0 +1,20 @@
+---
+title: Fixture learning components
+---
+
+import LessonList from "../../../src/features/learning/LessonList.astro";
+import Term from "../../../src/features/learning/Term.astro";
+
+<LessonList
+  kind="objectives"
+  locale="vi"
+  items={["  Kiểm tra thuật ngữ trong nội dung mẫu.  ", " "]}
+/>
+
+Đây là ví dụ trình bày <Term term="Boundary Value Analysis" gloss="phân tích giá trị biên" locale="vi" />.
+
+<LessonList
+  kind="takeaways"
+  locale="vi"
+  items={["Đọc được cả thuật ngữ và phần giải nghĩa."]}
+/>
