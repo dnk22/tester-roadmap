@@ -1,4 +1,5 @@
 import { z } from "astro/zod";
+import { referenceSchema } from "../features/content/referenceSchema.ts";
 
 const label = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -13,43 +14,6 @@ const practiceId = z
 const order = z.number().int().positive();
 const status = z.enum(["planned", "published", "demo"]);
 
-const reference = z
-  .object({
-    title: label,
-    url: label,
-    type: z.enum([
-      "documentation",
-      "article",
-      "video",
-      "course",
-      "book",
-      "practice-resource",
-      "internal",
-    ]),
-    provider: label,
-    language: z.string().regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/),
-    access: z.enum(["free", "paid", "mixed", "unknown"]),
-    importance: z.enum(["required", "recommended", "optional"]),
-    description: label.optional(),
-    durationMinutes: z.number().positive().optional(),
-    author: label.optional(),
-    publishedAt: z.iso.date().optional(),
-    verifiedAt: z.iso.date().optional(),
-  })
-  .superRefine(({ type, url }, ctx) => {
-    const isValid =
-      type === "internal"
-        ? /^\/(?!\/)[^\\]*$/.test(url)
-        : z.url({ protocol: /^https?$/ }).safeParse(url).success;
-    if (!isValid)
-      ctx.addIssue({
-        code: "custom",
-        path: ["url"],
-        message:
-          "Expected a local route or an HTTP(S) reference matching its type.",
-      });
-  });
-
 const lessonFields = { lessonId, phaseId, order, status, description: label };
 
 export const lessonExtension = z
@@ -58,7 +22,7 @@ export const lessonExtension = z
     phaseId: phaseId.optional(),
     order: order.optional(),
     status: status.optional(),
-    references: z.array(reference).default([]),
+    references: z.array(referenceSchema).default([]),
   })
   .superRefine((data, ctx) => {
     if (
@@ -82,7 +46,7 @@ export const lessonData = z.object({
   ...lessonFields,
   title: label,
   draft: z.boolean(),
-  references: z.array(reference),
+  references: z.array(referenceSchema),
 });
 
 export const questionSchema = z
