@@ -1,0 +1,35 @@
+---
+import Card from "../../../components/ui/Card.astro";
+import type { Locale } from "../../../i18n/locales.ts";
+import {
+  admitInteractiveBlock,
+  type InteractiveDefinition,
+} from "./interactiveRegistry.ts";
+import RangeSimulator from "./range-simulator/RangeSimulator.tsx";
+import StepFlow from "./step-flow/StepFlow.tsx";
+import "./interactive.css";
+
+interface Props {
+  definition: InteractiveDefinition;
+  locale: Locale;
+}
+const { definition, locale } = Astro.props;
+const ids = (Astro.locals.learningInteractiveIds ??= new Set<string>());
+const block = admitInteractiveBlock(definition, ids, Astro.url.pathname);
+const headingId = "learning-interaction-" + block.id;
+---
+
+<Card class="learning-interactive" lang={locale} aria-labelledby={headingId}>
+  <h3 id={headingId}>{block.config.title}</h3>
+  {block.engineKey === "step-flow" ? (
+    <StepFlow client:visible steps={block.config.steps} {locale} />
+  ) : (
+    <RangeSimulator
+      client:visible
+      capacityGiB={block.config.capacityGiB}
+      maxDemandGiB={block.config.maxDemandGiB}
+      initialDemandGiB={block.config.initialDemandGiB}
+      {locale}
+    />
+  )}
+</Card>

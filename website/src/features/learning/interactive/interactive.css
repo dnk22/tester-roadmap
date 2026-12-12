@@ -1,0 +1,36 @@
+.learning-interactive {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.learning-interactive :is(h3, p, ol) {
+  margin-block: 0 0.5rem;
+}
+
+.learning-interactive .interactive-caption {
+  color: var(--tl-muted);
+}
+
+.learning-interactive .interactive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-block-start: 0.75rem;
+}
+
+.learning-interactive .interactive-actions .tl-button[aria-disabled="true"] {
+  color: var(--tl-muted);
+  cursor: default;
+}
+
+.learning-interactive .interactive-range {
+  display: grid;
+  margin-block-start: 0.75rem;
+  max-inline-size: 30rem;
+}
+
+.learning-interactive .interactive-range input {
+  accent-color: var(--tl-accent);
+  min-block-size: var(--tl-control-height);
+  inline-size: 100%;
+}

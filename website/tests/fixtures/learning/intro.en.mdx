@@ -5,6 +5,8 @@ title: Fixture MDX
 import { Aside } from "@astrojs/starlight/components";
 import LessonList from "../../../src/features/learning/LessonList.astro";
 import Term from "../../../src/features/learning/Term.astro";
+import InteractiveBlock from "../../../src/features/learning/interactive/InteractiveBlock.astro";
+import { englishFlow } from "./interactiveExamples.ts";
 
 ## MDX body
 
@@ -22,4 +24,5 @@ A <Term term="Boundary Value Analysis" gloss="phân tích giá trị biên" loca
   locale="en"
   items={["Check that the summary appears with no JavaScript."]}
 />
+<InteractiveBlock definition={englishFlow} locale="en" />
 <LessonList kind="takeaways" locale="en" items={[" "]} />
