@@ -1,4 +1,4 @@
-# CA-02.3 — Navigation & Routing v0.1
+# CA-02.3 — Navigation & Routing v0.2
 
 Date: 2026-12-12. AGREED: NAV01–NAV25, including product terminology. Design approval only; CONTENT-ARCH remains DRAFT for implementation. Public copy follows [Product Terminology](product-terminology.md). Internal Domain/Module/Lesson names and IDs remain unchanged.
 
@@ -35,7 +35,7 @@ PO acceptance of the immediately preceding proposal is interpreted as adopting /
 
 ## 4. Quizzes
 
-Single filtered question-bank experience, no static page for every combination. Cascading optional topic/chapter/lesson selection, using centralized bank and canonical parent relations. Candidate modes random/all/incorrect/unanswered/bookmarked and question limits discussed; detailed behavior, counts, caps, guest/account assignment, history and feedback OPEN CA-03. Designated lesson/chapter completion quizzes are distinct from flexible practice quizzes, share bank and reusable engine where appropriate. Flexible quizzes may update question progress/history but not lesson/chapter completion. Completion follows CA-02.1.
+Single filtered question-bank experience, no static page for every combination. Cascading optional topic/chapter/lesson selection, using centralized bank and canonical parent relations. [CA-03](question-bank-assessment.md) agrees random/all/incorrect/unanswered/bookmarked modes; count selection 5/10/20/30/50 or All bounded by API cap, fixed assignments, Guest local/Account server-authorized, feedback after full submit for designated quizzes and optional per-question feedback for flexible quizzes. Exact caps/batching/assignment lifecycle and history UI remain OPEN. Designated lesson/chapter completion quizzes are distinct from flexible practice quizzes, share bank and reusable engine where appropriate. Flexible quizzes may update question progress/history but not lesson/chapter completion. Completion follows CA-02.1.
 
 ## 5. Practice and cross-navigation
 
