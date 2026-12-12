@@ -1,4 +1,4 @@
-# Engineering — Development Workflow v1.2
+# Engineering — Development Workflow v1.3
 
 Effective after WEB-02 merge. This is the current Git/CI/delivery policy and supersedes historical WEB-01/02 branch instructions. It does not alter approved curriculum or decide the backend provider.
 
@@ -9,7 +9,7 @@ Effective after WEB-02 merge. This is the current Git/CI/delivery policy and sup
 - Mít: primary developer; carry out approved milestones sequentially, run checks, create PRs, and report actual results.
 - Codex: support only when needed.
 
-Mít may choose in-scope component structure, utilities, reuse, minor styling, defect fixes and test implementation without repeated prompts. Ask PO before changing approved architecture, adding dependencies or services, modifying business rules or database/API contracts outside spec, security/privacy, costs, major UX or scope. Describe the issue, options, trade-offs and recommendation; do not implement a disputed decision before approval. Continue independent approved work if possible. No new feature implementation until its applicable specification is approved. Do not author official lessons before Web Core acceptance.
+Mít may choose in-scope component structure, utilities, reuse, minor styling, defect fixes and test implementation without repeated prompts. Ask PO before changing approved architecture, adding dependencies or services, modifying business rules or database/API contracts outside spec, security/privacy, costs, major UX or scope. Describe the issue, options, trade-offs and recommendation; do not implement a disputed decision before approval. Continue independent approved work if possible. No new feature implementation until its applicable specification is approved. Official lesson authoring may proceed within explicitly approved incremental slices (Newbie/Foundation first), with relevant platform/content acceptance before publication; no global Web Core completion prerequisite. See CONTENT-ARCH section 4A.
 
 ## 2. Branch model
 
@@ -20,7 +20,7 @@ Mít may choose in-scope component structure, utilities, reuse, minor styling, d
 | feat/be-01-foundation | dev | dev | Example backend milestone |
 | feat/web-03-learning | dev | dev | Example web milestone |
 | fix/<scope> | dev | dev | Scoped defects |
-| content/phase-XX | dev | dev | Approved curriculum work, after Web Core |
+| content/<domain>-<module> | dev | dev | Explicitly approved incremental curriculum slice |
 | hotfix/<scope> | main | main, then sync to dev | Explicitly authorized production fix |
 
 PO decision 2026-12-12: main contains the released production revision; dev contains the next integrated product revision and is intended for end-user-equivalent acceptance. Do not fork product behavior by branch, origin or environment. The same revision uses the same architecture, UI and business rules everywhere; only operational settings and isolated backend/data/credentials may differ. Pre-release disposable legacy data need not be migrated or supported; do not add speculative backward compatibility. Real user data or externally consumed contracts require explicit review before destructive or breaking changes. Applied database migrations remain immutable. This policy does not authorize releases or hosted destructive actions.
@@ -63,6 +63,8 @@ Keep Preview and Production environment variables separate when backend is appro
 
 ## 6. Release and synchronization
 
+Module-sized release cadence is the target, not automatic deployment. A slice must include all required shared capabilities, validated content/assessments/practices where relevant, persistence, publication/manifest coordination and environment readiness; only accepted scope may reach main. Do not publish unfinished modules or require completion of unrelated future engines. See [CONTENT-ARCH](../sources/specifications/content-architecture.md).
+
 - PO reviews dev preview, approves release scope, then opens/authorizes a PR from dev to main. Inspect the full diff and dependencies, not only the latest commit. All included work must be release-ready; do not merge the entire dev branch if it contains unfinished functionality.
 - Future lessons use validated draft/published status. Draft data must not become a published route, navigation item or searchable content. Releasing a subset of dev requires an explicitly reviewed release branch from main with all dependencies; do not blindly cherry-pick incomplete changes.
 - Merge main only with explicit PO approval after CI/review and release checks. Verify Production deployment and representative routes. Keep rollback compatible with any future database changes; migration ordering and rollback policy are defined in the BE specification.
@@ -71,7 +73,7 @@ Keep Preview and Production environment variables separate when backend is appro
 
 ## 7. Handoff and next work
 
-Web Core planning comes next. Future Master Specification will define approved backend, authentication, learning, review, practice, analytics, i18n and testing milestones, dependencies and acceptance criteria. Mít executes only approved scope. Keep official curriculum work separate until the core is accepted. This workflow introduces no application or dependency changes.
+Web Core planning comes next. Future Master Specification will define approved backend, authentication, learning, review, practice, analytics, i18n and testing milestones, dependencies and acceptance criteria. Mít executes only approved scope. PO decision 2026-12-12 supersedes the global core-first gate: deliver Newbie/Foundation in accepted end-to-end module slices, including required platform capabilities and content. Other domain detail deferred. Release authorization remains separate. This workflow introduces no application or dependency changes.
 
 ## 8. Scheduled execution and status management
 

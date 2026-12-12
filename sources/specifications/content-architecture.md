@@ -1,4 +1,4 @@
-# CONTENT-ARCH — Content Architecture v0.3
+# CONTENT-ARCH — Content Architecture v0.4
 
 **Date:** 2026-12-12  
 **Design status:** provisional baseline agreed by PO; evolving specification.  
@@ -9,7 +9,7 @@
 
 Build a skill-oriented, extensible self-study platform, not a fixed Manual Tester career ladder or a full-stack developer curriculum. Preserve Learn, Review, Practice as complementary learning experiences. Newbie and Foundation remain foundational knowledge domains; the remaining domains organize testing knowledge and practical competencies, not job ranks. Content completion is not professional certification or proof of seniority.
 
-This milestone designs the shared content foundation before WEB-03 Learning Engine, WEB-04 Review Engine and WEB-05 Practice Engine. It does not authorize official lesson authoring, a CMS, changes to user-data storage, a new runtime, production release, or implementation of any engine. BE-02, BE-02-CI and BE-02.10 are integrated baseline dependencies; do not reopen them.
+This milestone designs the shared content foundation needed for incremental delivery of Learn, Review and Practice, in coordination with WEB-03/04/05/06. It does not authorize official lesson authoring, a CMS, changes to user-data storage, a new runtime, production release, or implementation of any engine. BE-02, BE-02-CI and BE-02.10 are integrated baseline dependencies; do not reopen them.
 
 ## 2. Agreed provisional curriculum baseline (CA-01)
 
@@ -27,13 +27,13 @@ The PO agrees provisionally to the 15 Knowledge Domains in [Knowledge Domains](c
 
 Target conceptual hierarchy: Knowledge Domain -> Module -> Lesson. Optional difficulty, careerStages, prerequisites, skills, order and references; exact names, types, allowed values, IDs and cardinalities not yet approved. Category groupings are navigation aids, not levels. Separate content identity from slug, order, language and user progress.
 
-Retain Astro/Starlight static output and Git-based Markdown/MDX/YAML/JSON as the working direction from prior discussion; evaluate precise schemas and safe authoring before final approval. Prefer native content rendering with registered interactive components and typed configurations over arbitrary custom component imports; future CMS should use data contracts, not arbitrary executable MDX. No speculative CMS implementation. One Question Bank for Learn and Review; distinct Assessment definition; every official lesson has review questions and existing BE-02 completion rule (>=50% full lesson quiz) remains unless PO explicitly changes it. Practice Definition references reusable engine/config; inline illustrative interactions do not automatically count as practice attempts. Backend grading needs a versioned assessment/content manifest; publication and deployment coordination still open. No official content published before Web Core acceptance.
+Retain Astro/Starlight static output and Git-based Markdown/MDX/YAML/JSON as the working direction from prior discussion; evaluate precise schemas and safe authoring before final approval. Prefer native content rendering with registered interactive components and typed configurations over arbitrary custom component imports; future CMS should use data contracts, not arbitrary executable MDX. No speculative CMS implementation. One Question Bank for Learn and Review; distinct Assessment definition; every official lesson has review questions and existing BE-02 completion rule (>=50% full lesson quiz) remains unless PO explicitly changes it. Practice Definition references reusable engine/config; inline illustrative interactions do not automatically count as practice attempts. Backend grading needs a versioned assessment/content manifest; publication and deployment coordination still open. Official content may be published incrementally after its required product capabilities, content and release scope are accepted; see section 4A.
 
 ## 4. Discussion sequence and decision status
 
 | ID | Topic | Design state |
 |---|---|---|
-| CA-01 | Curriculum, Knowledge Domains, boundaries, Detailed Module Tree and Learning Paths | Provisional domains/reference register agreed; CA-01A Newbie agreed, Foundation tools discussion open |
+| CA-01 | Curriculum, Knowledge Domains, boundaries, Detailed Module Tree and Learning Paths | Provisional domains/reference register agreed; Newbie (9) and Foundation (7) module trees agreed; first-slice lesson design pending; other domains deferred |
 | CA-02 | Lesson Content Model, Markdown/MDX, interactive block registry and navigation | Direction proposed; exact contract pending |
 | CA-03 | Question Bank and Assessment Definition | Direction proposed; schema and quiz scope pending |
 | CA-04 | Practice Definition and Engine Registry | Direction proposed; schema and engine families pending |
@@ -42,7 +42,18 @@ Retain Astro/Starlight static output and Git-based Markdown/MDX/YAML/JSON as the
 | CA-07 | Publication Pipeline and Assessment Manifest | Pending |
 | CA-08 | Content Validation, future CMS compatibility and final acceptance | Pending |
 
-Sequence is discussion order, not eight executable task IDs. Next discussion: CA-01A Foundation practical tool skills and scope, then remaining domain boundaries/module trees. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
+Sequence is discussion order, not eight executable task IDs. Next discussion: minimal CA-02 content model, identity/taxonomy/navigation and first Newbie/Foundation lesson slice, then assessment, practice, resources, versioning/publication/validation required for that slice. Other domain module trees deferred. See [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Do not prematurely finalize hundreds of lessons or choose engine implementation.
+
+## 4A. Incremental product delivery — PO decision 2026-12-12
+
+Supersedes the previous requirement to finish all curriculum design / full WEB-03–06 Web Core before official content. First product scope is Newbie (9 modules) and Foundation (7 modules); remaining 13 domains retain provisional names but their detailed design is deferred. Focus discussions on these two domains end-to-end. Deliver module-sized vertical slices when ready, rather than one big-bang curriculum/engine project.
+
+- Establish only the shared content contract, taxonomy/navigation and Learn/Review/Practice capabilities necessary for the first releaseable slice; design for extensibility, not speculative future features.
+- For each slice, agree the lesson tree, learning outcomes, content/refs, question bank/assessment and relevant practices; record decisions in Git immediately. Practices are appropriate to learning objectives, not mandatory artificial labs for every lesson. Preserve approved lesson quiz completion.
+- Separately authorize bounded implementation/content tasks with exact revision and dependencies; Mít implements on feature/content branches, tests and submits PR into dev. Parallel design of next slice is allowed only within agreed current domain scope.
+- Accept the relevant product capabilities and actual module content together: navigation, rendering, review, practice where applicable, Guest/Account persistence, manifest/version consistency, security, responsive/accessibility, build/CI and preview evidence. Draft/unavailable content must not appear as published or count toward progress. Exact checklist to finalize in CA-08 for first slice; no need to finish unrelated engines.
+- Release a coherent accepted module (or minimal dependency bundle) to main only after explicit PO release authorization and environment/database/manifest readiness, green relevant checks and production verification. No automatic release, no assumption PROD backend already configured. Review full dev-to-main diff; no unready scope. Once real end-user data/contracts exist, breaking or destructive changes require explicit review per existing parity policy.
+- Repeat for remaining Newbie/Foundation modules; later domains follow the same incremental cycle. First module and exact task IDs/ordering are OPEN. WEB-03/04/05/06 remain DRAFT pending revised bounded specs; no reopening integrated BE milestones. No code or hosted DB mutation authorized by this document.
 
 ## 5. Integration impact register
 
@@ -56,7 +67,7 @@ Per PO 2026-12-12 architecture parity policy: no speculative legacy runtime, bac
 2. Discuss one bounded topic; after PO agrees, record the exact decision, constraints, open issues, affected contracts and rationale immediately in the relevant Markdown document; update revision and decision history in this index.
 3. Distinguish **AGREED BASELINE** (including explicitly provisional decisions), **PROPOSED**, **OPEN** and **SUPERSEDED**. Keep unresolved details visibly open; do not convert suggestions into approval.
 4. Commit docs-only updates to dev on current expected HEAD, preserving agent checkpoint/status updates. No need to wait for all CA topics to finish to record design decisions. Reconcile conflicting design notes via explicit revision, not silent rewrite. Prior versions remain in Git history.
-5. Implementation Status remains DRAFT throughout design. Design agreement or a commit does not authorize Mít. Only explicit final PO approval of an implementation scope/revision, dependencies, acceptance criteria and execution queue entry permits coding. If implementation begins, use normal approved immutable revision protocol.
+5. Implementation Status for CONTENT-ARCH remains DRAFT until an explicit implementation scope is approved. Individual bounded slices may be approved and executed before the entire architecture/curriculum is finalized. Design agreement or a commit does not authorize Mít. Only explicit PO approval of the slice implementation scope/revision, dependencies, acceptance criteria and execution queue entry permits coding. If implementation begins, use normal approved immutable revision protocol.
 
 Canonical working docs: this index, [Knowledge Domains](content-architecture/knowledge-domains.md), [Reference Frameworks](content-architecture/reference-frameworks.md), and [Foundational Knowledge](content-architecture/module-tree/foundational-knowledge.md). Add other topic documents when discussed, not empty placeholders. Keep historical approved WEB/BE specs intact; record changed direction here and explicit applicability notes in current guides.
 
@@ -67,5 +78,6 @@ Canonical working docs: this index, [Knowledge Domains](content-architecture/kno
 | v0.1 | 2026-12-12 | Software Testing scope; skill-oriented classification; Newbie + Foundation; 15 provisional domains; ISTQB-led and Udemy-informed; technical depth bounded by tester tasks; rolling Git documentation before further discussion | PO agreed provisional baseline; CONTENT-ARCH remains DRAFT | 
 | v0.2 | 2026-12-12 | Extended reference frameworks and standards (AT*SQA, IIST, ICAgile, TMAP, ASQ, TMMi, specialist credentials, SFIA, ISO 29119, SWEBOK, OWASP, WCAG); domain mapping and incremental syllabus audit | PO agreed reference direction; 15 domains unchanged; DRAFT |
 | v0.3 | 2026-12-12 | Newbie nine modules and introductory depth agreed; Foundation six-module candidate recorded, practical tools open | Partial CA-01A agreement; DRAFT |
+| v0.4 | 2026-12-12 | Foundation seven modules and knowledge/tool coverage agreed; Newbie/Foundation first; incremental module-sized end-to-end delivery and production release after slice acceptance; other domains deferred | PO agreed delivery direction and module trees; implementation DRAFT |
 
-Detailed module tree, final taxonomy identifiers, relationships, UI/URL conventions, content schema, assessment publishing, engine contract and acceptance not yet approved. No app code, migration or CI configuration changes in v0.1–v0.3.
+Detailed lesson tree, final taxonomy identifiers, relationships, UI/URL conventions, content schema, assessment publishing, engine contract and acceptance not yet approved. No app code, migration or CI configuration changes in v0.1–v0.4.

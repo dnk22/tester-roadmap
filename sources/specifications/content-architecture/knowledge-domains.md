@@ -1,6 +1,6 @@
-# CA-01 — Knowledge Domains v0.3
+# CA-01 — Knowledge Domains v0.4
 
-**Date:** 2026-12-12. **Status:** 15-domain list provisionally agreed by PO; group labels and coverage descriptions clarify the agreed direction. Detailed modules are candidates for next review, not approved lesson specifications. IDs below are display/order labels only, not immutable database IDs or route segments.
+**Date:** 2026-12-12. **Status:** 15-domain list provisionally agreed by PO; group labels and coverage descriptions clarify the agreed direction. Newbie and Foundation module trees agreed; remaining domain modules are deferred candidates, not approved lesson specifications. First product scope is Newbie + Foundation, delivered incrementally. IDs below are display/order labels only, not immutable database IDs or route segments.
 
 ## 1. Curriculum baseline
 
@@ -29,7 +29,7 @@ Groups are navigation aids, not seniority bands or required sequences. No fixed 
 | Domain | Candidate modules (illustrative, not final) |
 |---|---|
 | Newbie | AGREED: nine modules in [Foundational Knowledge](module-tree/foundational-knowledge.md), including Web/API, Identity/Access and delivery basics. |
-| Foundation | PROPOSED: six CTFL chapter-aligned modules in [Foundational Knowledge](module-tree/foundational-knowledge.md); practical tool scope OPEN |
+| Foundation | AGREED: seven modules (six CTFL-aligned + practical workflow/tools) in [Foundational Knowledge](module-tree/foundational-knowledge.md). |
 | Test Analysis & Design | Requirement Analysis; Test Conditions; Scenario/Case Design; Black-box; White-box; Experience-based; Advanced Techniques; Test Data; Traceability & Coverage |
 | Test Execution & Defect Management | Preparation; Execution; Investigation; Reporting; Defect Lifecycle; Confirmation/Regression; Test Summary; Jira/test-management tools |
 | Functional Testing | Business Logic; Workflow; Input Validation; Functional Auth/Access; State/Lifecycle; Integration; E2E; Data Consistency; Exceptions; Acceptance |
@@ -76,5 +76,7 @@ English-language general course references from prior discussion:
 Developer roadmaps/official technical docs supplementary only: e.g. [MDN Learn](https://developer.mozilla.org/en-US/docs/Learn_web_development), [Chrome DevTools](https://developer.chrome.com/docs/devtools/), [Postman Learning](https://www.postman.com/learn/). These are reference candidates recorded from discussion, not a fresh URL/paid-course audit in this docs revision. Exact titles, links, enrollment, ratings, syllabus editions and lesson-level mapping must be verified before formal resource publication; volatile popularity statistics deliberately not frozen. No reproduction of paid course content or proprietary exam questions.
 
 ## 6. Open decisions
+
+PO priority: design and deliver Newbie/Foundation end-to-end first. Defer detailed module trees of domains 03–15 until their turn. See [incremental delivery policy](../content-architecture.md#4a-incremental-product-delivery--po-decision-2026-12-12).
 
 Review overlap and depth for each domain; finalize canonical module tree and prerequisites; decide group/navigation labels, stable IDs, difficulty/tag vocabulary and sorting; choose initial publication order and scope. No official lesson authoring or software implementation authorized. Update this document and CONTENT-ARCH index after each PO decision.
