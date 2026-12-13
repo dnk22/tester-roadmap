@@ -1,5 +1,29 @@
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { readCanonicalSources } from "./content/canonical-input.mjs";
+import { buildCanonicalSite } from "../src/features/content/canonicalSite.ts";
+import { createPracticeEngineRegistry } from "../src/features/practice/registry/practiceEngineRegistry.ts";
+import { representativePracticeEngines } from "../src/features/practice/registry/representativePracticeEngines.ts";
+
+const release = buildCanonicalSite({
+  sources: await readCanonicalSources(
+    fileURLToPath(new URL("../src/", import.meta.url)),
+  ),
+  sourceRevision: "a".repeat(40),
+  resolvePractice: createPracticeEngineRegistry(representativePracticeEngines)
+    .resolve,
+});
+const initialMetrics = {
+  lessons:
+    "0/" +
+    release.manifest.lessons.filter(({ status }) => status === "published")
+      .length,
+  practices:
+    "0/" +
+    release.manifest.practices.filter(({ status }) => status === "published")
+      .length,
+};
 
 const origin = process.env.SMOKE_URL ?? "http://127.0.0.1:4321";
 const paths = [
@@ -96,13 +120,13 @@ try {
         await page
           .locator('[data-runtime-metric="metricLessons"] strong')
           .innerText(),
-        "0/0",
+        initialMetrics.lessons,
       );
       assert.equal(
         await page
           .locator('[data-runtime-metric="metricPractices"] strong')
           .innerText(),
-        "0/0",
+        initialMetrics.practices,
       );
       assert.equal(
         await page
@@ -193,6 +217,14 @@ try {
     assert.equal(await page.locator("noscript .section-links").count(), 1);
     await page.goto(origin + prefix + "/login/");
     assert.ok(await page.locator("[data-auth-submit]").isDisabled());
+  }
+  for (const route of [...release.routes, ...release.englishRoutes]) {
+    assert.equal(
+      (await page.goto(origin + route.path)).status(),
+      200,
+      route.path,
+    );
+    assert.equal(await page.locator("main h1").count(), 1, route.path);
   }
   await context.close();
   console.log(
