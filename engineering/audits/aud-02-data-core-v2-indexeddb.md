@@ -1,6 +1,6 @@
 # AUD-02 — Data Core v2 & IndexedDB Migration
 
-Date: 2026-12-13 ICT. Reviewed source baseline dev a0b383ea5f116fdaf8c7b26511683818bcfb48c4 (same website tree as 7f6bb9c); AUD-01 subsequently approved in 17be5f7, WEB-06.1 admitted in b039222. WEB-06.2 proposed bounded scope below, DRAFT until explicit PO approval. WEB-06.1 must be INTEGRATED and F06 verified before .2 starts. No local/browser test execution, hosted mutation or runtime activation in this audit.
+Date: 2026-12-13 ICT. Reviewed source baseline dev a0b383ea5f116fdaf8c7b26511683818bcfb48c4 (same website tree as 7f6bb9c); AUD-01 subsequently approved in 17be5f7, WEB-06.1 admitted in b039222. PO approves DC01–DC17 and WEB-06.2 bounded preparation on 2026-12-13 ICT. WEB-06.1 must be INTEGRATED and F06 verified before .2 starts. No local/browser test execution, hosted mutation or runtime activation in this audit.
 
 ## 1. Actual source and gaps
 
@@ -13,7 +13,7 @@ Date: 2026-12-13 ICT. Reviewed source baseline dev a0b383ea5f116fdaf8c7b26511683
 - identity/remoteGuestImport.ts estimates UTF8 RPC envelope with fixed UUID/proof and separator allowance for jsonb; v1 SQL 20261211175527_be02_import_guest_data.sql checks p_data::text UTF8 length <=4194304, schema1. identity/transitionActions.ts currently offers discard oversized only, not compact. Need coherent v2 size and consent contract (F10).
 - website/scripts/smoke-data-schema.mjs uses isolated loopback Chromium and actual Dexie, transpilations and existing storage/identity/queue/history/host smoke. Reuse/extend with target-only isolated harness; no extra dependency or publicly deployed fixture. Existing smoke explicitly asserts v1 physical schema and legacy behavior.
 
-## 2. Proposed bounded WEB-06.2 v1.0 (DRAFT)
+## 2. Bounded WEB-06.2 v1.0 (APPROVED)
 
 ### DC-A — Shared target contracts
 
@@ -46,9 +46,33 @@ Reuse one-shot registration proof/grant and current auth transition; pure export
 
 ## 3. Execution boundary / acceptance
 
-Propose independent PR feat/web-06.2-data-core-v2 -> dev **only as inactive target preparation**, after WEB-06.1 INTEGRATED and F06 closed. Existing runtime stays Dexie v1 and existing RPC/data contracts, standard production build does not activate v2 or new cache/queue/import. No dual active runtime, compatibility adapter, branching on host/env, duplicate singleton, new dependency. If safe isolated preparation not achievable without breaking current runtime, stop for explicit integration group approval, do not merge broken dev. New target modules are source preparation only; final consumer replacement at WEB-06.4. Actual engine persistence belongs to WEB-04.5/WEB-05.5, combined progress/publication/import SQL belongs to WEB-06.3, cutover .4.
-Required frozen install/check/format/validate/test/build, current Chromium smoke and smoke:data-schema baseline, isolated target browser storage/upgrade/fence/queue tests; no active fixture/routes; applicable Database CI (data-core paths already trigger), 11 baseline migrations plus .1 additive, no migration in .2. Exact candidate/pre/post-merge CI, test evidence and limitations. No hosted apply, production release, destructive cleanup, real data inspection, API or official content. F09/F10/F11 preparatory evidence only; full closure at named target gates in Findings Register. B/C/D execution grouping requires further AUD-03–06. No admission of .2 until explicit PO decision.
+Approved independent PR feat/web-06.2-data-core-v2 -> dev **only as inactive target preparation**, after WEB-06.1 INTEGRATED and F06 closed. Existing runtime stays Dexie v1 and existing RPC/data contracts, standard production build does not activate v2 or new cache/queue/import. No dual active runtime, compatibility adapter, branching on host/env, duplicate singleton, new dependency. If safe isolated preparation not achievable without breaking current runtime, stop for explicit integration group approval, do not merge broken dev. New target modules are source preparation only; final consumer replacement at WEB-06.4. Actual engine persistence belongs to WEB-04.5/WEB-05.5, combined progress/publication/import SQL belongs to WEB-06.3, cutover .4.
+Required frozen install/check/format/validate/test/build, current Chromium smoke and smoke:data-schema baseline, isolated target browser storage/upgrade/fence/queue tests; no active fixture/routes; applicable Database CI (data-core paths already trigger), 11 baseline migrations plus .1 additive, no migration in .2. Exact candidate/pre/post-merge CI, test evidence and limitations. No hosted apply, production release, destructive cleanup, real data inspection, API or official content. F09/F10/F11 preparatory evidence only; full closure at named target gates in Findings Register. B/C/D execution grouping requires further AUD-03–06. Admission is conditional on WEB-06.1 INTEGRATED and F06 VERIFIED/CLOSED; C–E remain DRAFT.
 
 ## 4. Findings handoff
 
 F09 v1->v2 coupled activation: P1 integration dependency, prepare in .2, close .4 after coordinated migration, consumer/old-tab fences and data handling verified. F10 import envelope and compact consent: P1 integration requirement, pure size/compact/consent in .2, SQL/transition integration in .3, close .4/.5 after parity tests. F11 queue/draft atomicity and confirmed reconciliation: P1 integration requirement, prepare contracts .2, engine commits in WEB-04.5/WEB-05.5, close after both verified, .4/.5 confirm. No observed current runtime regression from these future-contract gaps. F01/F02 remain WEB-05.5, F05 acceptance, F06 .1, F07 .4, F08 .1/.3/.4/.5. No extra corrective checkpoint for target gaps.
+
+## 5. PO decisions DC01–DC17 (AGREED)
+
+| ID | Decision |
+|---|---|
+| DC01 | Reuse BE-02 Data Core |
+| DC02 | Shared target DTOs and pure progress rules |
+| DC03 | One testerlab-data database |
+| DC04 | Dexie v2, 15 stores |
+| DC05 | Isolated upgrade preparation and tests |
+| DC06 | Activate v2 only at coordinated cutover |
+| DC07 | No speculative legacy taxonomy conversion |
+| DC08 | Reuse owner/generation fence |
+| DC09 | Target cache whitelist and freshness keys |
+| DC10 | Reuse durable Account queue |
+| DC11 | Atomic draft freeze/enqueue preparation |
+| DC12 | Count and byte retention |
+| DC13 | Guest Import schema v2 |
+| DC14 | Explicit consent for compact import |
+| DC15 | Retain 4 MiB import cap |
+| DC16 | F09–F11 assigned closure gates |
+| DC17 | Independent preparation PR, preserve active runtime |
+
+No hosted mutation, official authoring or active runtime change; no other execution admission. Standing dev self-merge applies after exact-candidate required gates and verified integration.
