@@ -69,10 +69,13 @@ Integrated technical fixture context: one technical domain, two modules, four le
 
 Target acceptance: applicable frozen install/check/format/validate/test/build, target DB CI, smoke replacing legacy routes and negative 404s, full canonical source/manifest/registry parity, exact integrated candidate CI and verified DEV, 375–390/768/1280/1440 widths, keyboard/theme/VI/EN, no-JS reading, test isolation. Final detailed review Stage E. AUD-06 determines group preparation checkpoints, exact migration/activation sequencing and recovery; no group admission now.
 
-## 9. Proposed TC decisions (DRAFT)
+## 9. PO decisions TC01–TC17 (AGREED)
 
 TC01 one canonical Git loader/registry and manifest parity; TC02 canonical hierarchical Learn routes and published-only emission; TC03 preserve hero/resume/progress UI and exactly three CTAs, remove roadmap; TC04 Overview-first sidebar and real cross-links; TC05 bank-dependent catalog counts at runtime, no DB build query; TC06 shared validated URL filters with explicit invalid state, no silent broadening; TC07 single QuizWorkspace all three purposes and real persistence; TC08 published Practice catalog and explicit relation/allowlisted workspace; TC09 confirmed progress/history/bookmark/artifact and no fabricated controls; TC10 route-authoritative VI/EN, preference not URL override, shared identity/drafts; TC11 whole-unit fallback and truthful lang/SEO/Pagefind; TC12 localized safe auth return/navigation; TC13 remove legacy/demo runtime and routes, preserve immutable history/migrations; TC14 isolated fixture input/artifact/data context, no leakage or provider assumption; TC15 full consumer scan and replace obsolete CI/smoke with equivalent target tests; TC16 all seven Stage D scopes require explicit AUD-06 group admission and separate hosted cutover authorization; TC17 F19–F22 closure gates and final verification. No execution admission.
 
 ## 10. Findings handoff
 
 F19 route emission/manifest/legacy consumer mismatch; F20 locale routing and auth return safety; F21 filter ancestry and accidental scope broadening; F22 fixture/data/answer-key leakage and legacy smoke replacement. All target integration requirements, not observed active runtime regressions. See Findings Register. No standalone correction before Stage B or additive bank work.
+
+## 11. PO approval (2026-12-13 ICT)
+TC01–TC17 and dispositions F19–F22 are AGREED. Stage D bounded design approved, execution remains DRAFT pending explicit AUD-06 integration-group admission. No hosted apply, cleanup, fixture deployment, activation or main/PROD authorization. Preserve active claims and require actual candidate evidence and external dependency checks before cutover.
