@@ -1,13 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
-import { createPendingDispatch } from "../src/features/data-core/sync/pendingDispatch.ts";
+import { createPendingDispatch } from "./fixtures/historical-v1/data-core/sync/pendingDispatch.ts";
 import {
   cachePolicy,
   projectAccountCache,
-} from "../src/features/data-core/sync/accountCache.ts";
+} from "./fixtures/historical-v1/data-core/sync/accountCache.ts";
 import {
   packPendingRequest,
   unpackPendingRequest,
-} from "../src/features/data-core/sync/pendingContract.ts";
+} from "./fixtures/historical-v1/data-core/sync/pendingContract.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createRetryAfterTracker } from "../src/features/data-core/sync/retryAfterTransport.ts";

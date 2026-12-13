@@ -65,12 +65,24 @@ enable_confirmations = false
 CONFIG
 
 started=true
-# Keep the actual Auth, PostgREST and API gateway. No mocked services,
-# skipped health checks, fixture Supabase keys or linked project.
-if ! cli start --exclude realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor,mailpit > "$dir/start.log" 2>&1; then
+# Exercise the pinned default Auth/PostgREST stack, including the gateway
+# and Auth email transport. Its own health checks must all pass.
+if ! cli start > "$dir/start.log" 2>&1; then
   echo 'Disposable Supabase failed to start the real Auth/API stack.' >&2
-  # A failed start can log credentials; emit only bounded status diagnostics.
-  grep -E 'failed|unhealthy|not a valid' "$dir/start.log" | grep -viE 'key|token|secret|password|postgres://' | tail -20 >&2 || true
+  python3 - "$dir/start.log" <<'PYLOG' >&2
+import re
+import sys
+from pathlib import Path
+
+lines = Path(sys.argv[1]).read_text(errors="replace").splitlines()
+for line in lines[-48:]:
+    if re.search(r"(password\s*[=:]|authorization\s*:|\bapi[_ -]?key\s*[=:]|secret\s*[=:])", line, re.I):
+        continue
+    line = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", line)
+    line = re.sub(r"postgres(?:ql)?://[^\s'\"]+|eyJ[\w.-]{12,}|sb_(?:secret|publishable)_[-\w]+", "[redacted]", line)
+    if line:
+        print(line[:500])
+PYLOG
   exit 1
 fi
 pg_as_owner() {

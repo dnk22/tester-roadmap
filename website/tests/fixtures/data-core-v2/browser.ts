@@ -4,7 +4,7 @@ import {
   DATA_DATABASE_NAME,
   DATA_DATABASE_STORES_V1,
   UserDataDatabase,
-} from "../../../src/features/data-core/local/dataDatabase.ts";
+} from "../historical-v1/data-core/local/dataDatabase.ts";
 import {
   registerTargetDataSchema,
   assertTargetOwner,
@@ -27,6 +27,8 @@ import { admitTargetMutation } from "../../../src/features/data-core/sync/pendin
 import {
   createTargetRegistryQueue,
   enqueueTargetRegistryMutation,
+  disposeRegistryHead,
+  registryPendingNotice,
 } from "../../../src/features/data-core/sync/registryQueueV2.ts";
 
 import {
@@ -340,11 +342,13 @@ async function commonRegistryPending() {
     let online = false,
       tick = clock + 1;
     const sent: string[] = [];
+    let failure: "NETWORK_ERROR" | "CONTENT_VERSION_MISMATCH" | undefined;
     const queue = createTargetRegistryQueue(view, fence, {
       online: () => online,
       now: () => tick,
       send: async (operation) => {
         sent.push(operation.input.operationId);
+        if (failure) return { ok: false, reason: failure };
         return sent.length === 1
           ? { ok: false, reason: "RATE_LIMITED" }
           : { ok: true, value: { confirmed: true } };
@@ -414,7 +418,95 @@ async function commonRegistryPending() {
         (await view.table("accountCache").count()) === 1,
       "affected-only invalidation erased unrelated data",
     );
-    return "same-ID registry retry follows FIFO, Retry-After and exact cache scope";
+    const pending = view.table("pendingOperations");
+    const add = (operationId: string, now: number) =>
+      enqueueTargetRegistryMutation(
+        view,
+        fence,
+        {
+          kind: "OPEN_LESSON",
+          input: { operationId, lessonId: "lesson-1" },
+        },
+        now,
+      );
+    const failedId = id(703),
+      laterId = id(704);
+    const dispose = (operationId: string, action: "retry" | "discard") =>
+      disposeRegistryHead({
+        db: view,
+        fence,
+        operationId,
+        action,
+        now: () => tick,
+      });
+    check(
+      (await add(failedId, tick)).ok && (await add(laterId, tick + 1)).ok,
+      "fixture could not admit the next pair",
+    );
+    failure = "CONTENT_VERSION_MISMATCH";
+    const failed = await queue.dispatch();
+    check(
+      !failed.ok && failed.reason === failure,
+      "terminal mismatch went unnoticed",
+    );
+    const failedHead = await pending.get(failedId);
+    check(
+      registryPendingNotice(failedHead)?.id === failedId &&
+        registryPendingNotice(failedHead)?.retryable === false,
+      "failed head notice was not exact",
+    );
+    check(
+      !(await dispose(laterId, "discard")) &&
+        !(await dispose(failedId, "retry")),
+      "wrong entry was discarded or a terminal mismatch was retried",
+    );
+    const stopped = await queue.dispatch();
+    check(
+      stopped.ok &&
+        stopped.value === null &&
+        (await pending.get(laterId))?.status === "PENDING",
+      "later work bypassed the failed head",
+    );
+    check(
+      await dispose(failedId, "discard"),
+      "explicit discard did not settle the exact failed head",
+    );
+    failure = undefined;
+    const cleared = await queue.dispatch();
+    check(
+      cleared.ok && cleared.value?.operationId === laterId,
+      "valid operation did not resume after exact discard",
+    );
+
+    const transientId = id(705);
+    check(
+      (await add(transientId, tick)).ok,
+      "fixture transient operation was not queued",
+    );
+    const transient = await pending.get(transientId);
+    await pending.put({
+      ...transient,
+      status: "FAILED",
+      retryCount: 3,
+      lastErrorCode: "NETWORK_ERROR",
+      nextRetryAt: tick + 10,
+    });
+    check(
+      !(await dispose(transientId, "retry")),
+      "manual retry bypassed earliest time",
+    );
+    tick += 10;
+    check(
+      await dispose(transientId, "retry"),
+      "eligible transient retry was rejected",
+    );
+    const replayed = await queue.dispatch();
+    check(
+      replayed.ok && replayed.value?.operationId === transientId,
+      "manual retry did not reuse the original operation ID",
+    );
+    check((await pending.count()) === 0, "settled work left pending entries");
+    return "same-ID registry retry, exact cache scope, terminal head discard and manual retry preserve FIFO";
   } finally {
     view.close();
   }

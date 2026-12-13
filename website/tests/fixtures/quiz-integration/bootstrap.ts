@@ -3,7 +3,7 @@ import Dexie from "dexie";
 import { createClient } from "@supabase/supabase-js";
 import { createContentRegistry } from "../../../src/features/content/contentRegistry.ts";
 import { catalogTaxonomy } from "../../../src/features/content/catalogFilters.ts";
-import { DATA_DATABASE_NAME } from "../../../src/features/data-core/local/dataDatabase.ts";
+import { DATA_DATABASE_NAME } from "../historical-v1/data-core/local/dataDatabase.ts";
 import { registerTargetDataSchema } from "../../../src/features/data-core/local/dataDatabaseV2.ts";
 import { dispatchOneTargetAccountQuiz } from "../../../src/features/data-core/review/accountQuizPersistenceV2.ts";
 import type { AccountQuizRpcResult } from "../../../src/features/data-core/review/quizRpcContractsV2.ts";

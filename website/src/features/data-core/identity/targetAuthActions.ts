@@ -26,7 +26,7 @@ import {
   readTargetGuestBusinessDataV2,
   type createOneShotGuestImportV2,
 } from "./remoteGuestImportV2.ts";
-import type { AuthBoundary } from "./transitionActions.ts";
+import type { AuthBoundary } from "./authBoundary.ts";
 import type { Dexie } from "dexie";
 
 type Storage = ReturnType<typeof createTargetOwnerStorage>;

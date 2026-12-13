@@ -6,8 +6,8 @@ import { createRegistrationProof } from "../src/features/data-core/identity/regi
 import {
   createOneShotGuestImport,
   exceedsImportLimit,
-} from "../src/features/data-core/identity/remoteGuestImport.ts";
-import type { GuestSnapshot } from "../src/features/data-core/identity/dataTransitionStorage.ts";
+} from "./fixtures/historical-v1/data-core/identity/remoteGuestImport.ts";
+import type { GuestSnapshot } from "./fixtures/historical-v1/data-core/identity/dataTransitionStorage.ts";
 
 const empty: GuestSnapshot = {
   lessonProgress: [],

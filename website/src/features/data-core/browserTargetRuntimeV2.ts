@@ -15,7 +15,7 @@ import {
   createTargetAuthActions,
   type GuestRegistrationConsent,
 } from "./identity/targetAuthActions.ts";
-import type { AuthBoundary } from "./identity/transitionActions.ts";
+import type { AuthBoundary } from "./identity/authBoundary.ts";
 import { isOperationId } from "./learning/lessonContract.ts";
 import { DATA_DATABASE_NAME } from "./local/dataDatabaseSchema.ts";
 import {

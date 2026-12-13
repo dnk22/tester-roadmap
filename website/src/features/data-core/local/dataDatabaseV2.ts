@@ -16,7 +16,7 @@ import {
 } from "./recordsV2.ts";
 import { guestQuizRowSchema } from "../history/historyV2.ts";
 import { isOperationId } from "../learning/lessonContract.ts";
-import { ObsoleteDataOwnerError } from "./localOwner.ts";
+import { ObsoleteDataOwnerError } from "./obsoleteDataOwner.ts";
 
 export const TARGET_DATABASE_VERSION = 2;
 export const V2_SCHEMA_DELTA = Object.freeze({

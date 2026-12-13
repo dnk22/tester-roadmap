@@ -8,7 +8,7 @@ import { createContentFreshnessV2 } from "../contentFreshnessV2.ts";
 import { createTargetContentStateRpc } from "../contentRegistryStateV2.ts";
 import type { JsonObject } from "../dataContracts.ts";
 import { guestQuizRowSchema } from "../history/historyV2.ts";
-import { ObsoleteDataOwnerError } from "../local/localOwner.ts";
+import { ObsoleteDataOwnerError } from "../local/obsoleteDataOwner.ts";
 import {
   assertTargetOwner,
   type TargetOwnerFence,

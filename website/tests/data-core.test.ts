@@ -3,11 +3,11 @@ import test from "node:test";
 import { createStore } from "zustand/vanilla";
 import { createAuthController } from "../src/features/auth/authStore.ts";
 import type { AuthState } from "../src/features/auth/authTypes.ts";
-import { createDataContext } from "../src/features/data-core/dataContext.ts";
+import { createDataContext } from "./fixtures/historical-v1/data-core/dataContext.ts";
 import {
   dataQueryKey,
   getBrowserQueryClient,
-} from "../src/features/data-core/dataQueryClient.ts";
+} from "./fixtures/historical-v1/data-core/dataQueryClient.ts";
 import {
   mapAuthDataError,
   mapStorageError,

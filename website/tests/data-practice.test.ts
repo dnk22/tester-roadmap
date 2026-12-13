@@ -12,9 +12,9 @@ import {
   gradeDemoPractice,
   normalizeArtifact,
   parseDemoSubmission,
-} from "../src/features/data-core/practice/practiceContract.ts";
-import { createRemoteArtifactsRepository } from "../src/features/data-core/practice/remoteCollections.ts";
-import { createRemotePracticeRepository } from "../src/features/data-core/practice/remotePractice.ts";
+} from "./fixtures/historical-v1/data-core/practice/demoPracticeContract.ts";
+import { createRemoteArtifactsRepository } from "./fixtures/historical-v1/data-core/practice/remoteCollections.ts";
+import { createRemotePracticeRepository } from "./fixtures/historical-v1/data-core/practice/remotePractice.ts";
 
 const id = (n: number) =>
   `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;

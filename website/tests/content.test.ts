@@ -14,7 +14,7 @@ import {
   practiceHref,
   reviewHref,
   validateRelationships,
-} from "../src/utils/validateRelationships.ts";
+} from "./fixtures/historical-v1/content/validateRelationships.ts";
 
 const lesson: LessonData = {
   lessonId: "demo-example",
