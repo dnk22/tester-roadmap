@@ -95,7 +95,7 @@ function sameOptionOrder(
   );
 }
 
-const accountAssignedQuestionSchema = assignedQuestionSchema
+export const targetAssignedQuestionSchema = assignedQuestionSchema
   .extend({
     translations: z
       .strictObject({ en: englishPresentation })
@@ -123,7 +123,7 @@ export const accountQuizAssignmentSchema = z
     attemptId: operationIdSchema,
     ...assignmentIdentity,
     questions: z
-      .array(accountAssignedQuestionSchema)
+      .array(targetAssignedQuestionSchema)
       .min(1)
       .max(MAX_QUIZ_QUESTIONS)
       .refine(

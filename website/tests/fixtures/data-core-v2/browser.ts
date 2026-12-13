@@ -9,7 +9,12 @@ import {
   assertTargetOwner,
   type TargetOwnerFence,
 } from "../../../src/features/data-core/local/dataDatabaseV2.ts";
-import { targetQuizDraftKey } from "../../../src/features/data-core/local/draftsV2.ts";
+import {
+  targetQuizDraftKey,
+  targetQuizDraftSchema,
+} from "../../../src/features/data-core/local/draftsV2.ts";
+import { submitTargetGuestQuiz } from "../../../src/features/data-core/review/guestQuizPersistenceV2.ts";
+import { guestGradeResultSchema } from "../../../src/features/data-core/review/quizRpcContractsV2.ts";
 import { recordFirstTargetModulePass } from "../../../src/features/data-core/local/modulePassV2.ts";
 import {
   quizPrunePlan,
@@ -546,6 +551,288 @@ async function freshAndQueue() {
   return "fresh schema, queue cap, atomic freeze/rollback, idempotency and stale owner fence";
 }
 
+function fixtureQuizDraft(sequence: number) {
+  const shape = {
+    purpose: "MODULE_QUIZ" as const,
+    scope: { scopeType: "MODULE" as const, scopeId: "module-1" },
+    mode: "RANDOM" as const,
+    assessmentVersion: 2,
+  };
+  return targetQuizDraftSchema.parse({
+    ...shape,
+    ownerKey: guestOwner,
+    draftKey: targetQuizDraftKey(shape),
+    attemptId: id(sequence),
+    createdAt: clock,
+    updatedAt: clock,
+    expiresAt: clock + 7 * 86400000,
+    currentQuestionIndex: 0,
+    submissionState: "EDITING",
+    answers: { "question-1": ["a"] },
+    questions: [
+      {
+        questionId: "question-1",
+        questionVersion: 2,
+        lessonId: "lesson-1",
+        type: "SINGLE_CHOICE",
+        content: "  Original VI",
+        options: [
+          { id: "a", content: "Có" },
+          { id: "b", content: "Không" },
+        ],
+        translations: {
+          en: {
+            translatedFromVersion: 2,
+            content: "  Original EN ",
+            options: [
+              { id: "a", content: "Yes" },
+              { id: "b", content: "No" },
+            ],
+          },
+        },
+      },
+    ],
+  });
+}
+
+const fixtureGrade = guestGradeResultSchema.parse({
+  totalQuestions: 1,
+  correctAnswers: 1,
+  incorrectAnswers: 0,
+  score: 100,
+  questionResults: [
+    {
+      questionId: "question-1",
+      questionVersion: 2,
+      lessonId: "lesson-1",
+      content: "Later VI wording",
+      options: [
+        { id: "a", content: "New VI A" },
+        { id: "b", content: "New VI B" },
+      ],
+      selectedAnswerIds: ["a"],
+      correctAnswerIds: ["a"],
+      isCorrect: true,
+      explanation: "VI feedback",
+      references: [],
+      translations: {
+        en: {
+          translatedFromVersion: 2,
+          content: "Later EN wording",
+          options: [
+            { id: "a", content: "New A" },
+            { id: "b", content: "New B" },
+          ],
+          explanation: "EN feedback",
+          references: [],
+        },
+      },
+    },
+  ],
+});
+let releaseQuizGrade: (() => void) | undefined;
+const stableGuestFence: TargetOwnerFence = {
+  ownerKey: guestOwner,
+  generation,
+  isCurrent: () => true,
+};
+
+async function seedGuestQuizRace(sequence = 31) {
+  const db = target();
+  await db.open();
+  await metadata(db, guestOwner, 2);
+  await db.table("quizDrafts").put(fixtureQuizDraft(sequence));
+  db.close();
+}
+
+async function raceGuestGrade(sequence = 31) {
+  const db = target();
+  await db.open();
+  try {
+    return await submitTargetGuestQuiz({
+      db,
+      fence: stableGuestFence,
+      draft: fixtureQuizDraft(sequence),
+      locale: "en",
+      now: () => clock + 500,
+      grade: async () => {
+        await new Promise<void>((resolve) => {
+          releaseQuizGrade = resolve;
+        });
+        return { ok: true, value: fixtureGrade };
+      },
+    });
+  } finally {
+    db.close();
+  }
+}
+
+async function guestReplayAfterPrune() {
+  const db = target();
+  await db.open();
+  try {
+    check(
+      (await db.table("guestQuizAttempts").count()) === 1,
+      "one committed Guest attempt",
+    );
+    check(
+      (await db.table("guestModuleQuizPasses").count()) === 1,
+      "one first module pass",
+    );
+    check(
+      (await db.table("guestQuestionProgress").get("question-1"))
+        .attemptCount === 1,
+      "lifetime counter once",
+    );
+    check(
+      (await db.table("guestActivityDaily").toArray())[0]?.quizSubmissions ===
+        1,
+      "UTC counters once",
+    );
+    check(
+      (await db.table("quizDrafts").count()) === 0,
+      "only matched draft removed",
+    );
+    check(
+      (await db.table("pendingOperations").count()) === 0,
+      "Guest never enqueues",
+    );
+    await db.table("guestQuizAttempts").delete(id(31));
+    return await submitTargetGuestQuiz({
+      db,
+      fence: stableGuestFence,
+      draft: fixtureQuizDraft(31),
+      locale: "vi",
+      now: () => clock + 600,
+      grade: async () => {
+        throw new Error("Guest replay must not request a new grade");
+      },
+    });
+  } finally {
+    db.close();
+  }
+}
+
+async function guestGradeFallback() {
+  await seedGuestQuizRace(32);
+  const db = target();
+  await db.open();
+  try {
+    const draft = fixtureQuizDraft(32);
+    const base = { db, fence: stableGuestFence, draft, now: () => clock + 500 };
+    const unavailable = await submitTargetGuestQuiz({
+      ...base,
+      locale: "en",
+      grade: async () => ({ ok: false, reason: "NETWORK_ERROR" }),
+    });
+    check(
+      !unavailable.ok && unavailable.reason === "NETWORK_ERROR",
+      "offline preserved draft",
+    );
+    const frozen = targetQuizDraftSchema.parse(
+      await db.table("quizDrafts").get([guestOwner, draft.draftKey]),
+    );
+    check(
+      frozen.submissionLocale === "en" &&
+        frozen.submissionState === "SUBMIT_PENDING",
+      "locale and choices pinned",
+    );
+    check(
+      (await db.table("guestQuizAttempts").count()) === 0,
+      "no offline progress or history",
+    );
+    const first = fixtureGrade.questionResults[0];
+    check(first, "required fixture feedback");
+    const confirmed = await submitTargetGuestQuiz({
+      ...base,
+      locale: "vi",
+      grade: async () => ({
+        ok: true,
+        value: {
+          ...fixtureGrade,
+          questionResults: [{ ...first, translations: null }],
+        },
+      }),
+    });
+    check(
+      confirmed.ok && confirmed.value.kind === "COMMITTED",
+      "Guest retry should commit",
+    );
+    const stored = confirmed.value.history.answers[0]?.questionSnapshot;
+    check(
+      stored?.locale === "vi" &&
+        stored.content === "  Original VI" &&
+        stored.explanation === "VI feedback",
+      "ensure original VI presentation and current VI feedback, not mixed languages",
+    );
+    check(
+      confirmed.value.fallbackQuestionIds.join() === "question-1",
+      "explicit fallback after pinned EN",
+    );
+    return "Guest offline retains frozen draft; retry preserves original localized data and signals fallback";
+  } finally {
+    db.close();
+  }
+}
+
+async function guestGradeAtomicFailure() {
+  await seedGuestQuizRace(34);
+  const db = target();
+  await db.open();
+  try {
+    const draft = fixtureQuizDraft(34);
+    db.table("guestActivityDaily").hook("creating", () => {
+      throw new Error("fixture Guest activity write failure");
+    });
+    const failed = await submitTargetGuestQuiz({
+      db,
+      fence: stableGuestFence,
+      draft,
+      locale: "en",
+      now: () => clock + 500,
+      grade: async () => ({ ok: true, value: fixtureGrade }),
+    });
+    check(!failed.ok, "the forced activity-store failure must reject");
+    for (const name of [
+      "guestQuizAttempts",
+      "guestQuestionProgress",
+      "guestModuleQuizPasses",
+      "guestOperationReceipts",
+    ]) {
+      check(
+        (await db.table(name).count()) === 0,
+        "transaction leaves no partial " + name,
+      );
+    }
+    const frozen = targetQuizDraftSchema.parse(
+      await db.table("quizDrafts").get([guestOwner, draft.draftKey]),
+    );
+    check(
+      frozen.submissionState === "SUBMIT_PENDING",
+      "failed commit keeps the exact frozen draft",
+    );
+    return "Guest activity write failure rolls back history, progress, pass and receipt";
+  } finally {
+    db.close();
+  }
+}
+
+async function moveGuestGeneration() {
+  const db = target();
+  await db.open();
+  await metadata(db, accountOwner, 2, nextGeneration);
+  db.close();
+}
+async function verifyNoLateGuestGrade() {
+  const db = target();
+  await db.open();
+  const okay =
+    (await db.table("guestQuizAttempts").count()) === 0 &&
+    (await db.table("guestQuestionProgress").count()) === 0;
+  db.close();
+  return okay;
+}
+
 let blocker: IDBDatabase | undefined;
 let sawVersionChange = false;
 let sawBlocked = false;
@@ -583,6 +870,15 @@ Object.assign(window, {
     safeUpgrade,
     refusesIncompatible,
     freshAndQueue,
+    seedGuestQuizRace,
+    raceGuestGrade,
+    guestReplayAfterPrune,
+    guestGradeFallback,
+    guestGradeAtomicFailure,
+    moveGuestGeneration,
+    verifyNoLateGuestGrade,
+    quizGradeReady: () => Boolean(releaseQuizGrade),
+    releaseQuizGrade: () => releaseQuizGrade?.(),
     openBlocker,
     runBlockedUpgrade,
     closeBlocker: () => blocker?.close(),

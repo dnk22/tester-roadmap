@@ -17,6 +17,8 @@ try {
     "safeUpgrade",
     "refusesIncompatible",
     "freshAndQueue",
+    "guestGradeFallback",
+    "guestGradeAtomicFailure",
   ]) {
     const context = await browser.newContext();
     const page = await open(context);
@@ -31,6 +33,61 @@ try {
     );
     assert.deepEqual(unexpected, []);
     console.log("PASS " + result);
+    await context.close();
+  }
+  {
+    const context = await browser.newContext();
+    const first = await open(context);
+    const second = await open(context);
+    await first.evaluate(() => window.testerlabV2.seedGuestQuizRace());
+    const one = first.evaluate(() => window.testerlabV2.raceGuestGrade());
+    const two = second.evaluate(() => window.testerlabV2.raceGuestGrade());
+    await Promise.all(
+      [first, second].map((page) =>
+        page.waitForFunction(() => window.testerlabV2.quizGradeReady()),
+      ),
+    );
+    await Promise.all(
+      [first, second].map((page) =>
+        page.evaluate(() => window.testerlabV2.releaseQuizGrade()),
+      ),
+    );
+    const outcomes = await Promise.all([one, two]);
+    assert.deepEqual(outcomes.map((x) => x.ok && x.value.kind).sort(), [
+      "ALREADY_PROCESSED",
+      "COMMITTED",
+    ]);
+    const accepted = outcomes.find((x) => x.ok && x.value.kind === "COMMITTED");
+    assert.equal(
+      accepted.value.history.answers[0].questionSnapshot.content,
+      "  Original EN ",
+    );
+    const replay = await second.evaluate(() =>
+      window.testerlabV2.guestReplayAfterPrune(),
+    );
+    assert.equal(replay.value.kind, "ALREADY_PROCESSED");
+    console.log(
+      "PASS simultaneous Guest grade across two tabs, exactly one write, replay after prune",
+    );
+    await context.close();
+  }
+  {
+    const context = await browser.newContext();
+    const first = await open(context);
+    const second = await open(context);
+    await first.evaluate(() => window.testerlabV2.seedGuestQuizRace(33));
+    const late = first.evaluate(() => window.testerlabV2.raceGuestGrade(33));
+    await first.waitForFunction(() => window.testerlabV2.quizGradeReady());
+    await second.evaluate(() => window.testerlabV2.moveGuestGeneration());
+    await first.evaluate(() => window.testerlabV2.releaseQuizGrade());
+    assert.deepEqual(await late, { ok: false, reason: "CANCELLED" });
+    assert.equal(
+      await second.evaluate(() => window.testerlabV2.verifyNoLateGuestGrade()),
+      true,
+    );
+    console.log(
+      "PASS late Guest grade after owner generation change writes nothing",
+    );
     await context.close();
   }
   const context = await browser.newContext();
