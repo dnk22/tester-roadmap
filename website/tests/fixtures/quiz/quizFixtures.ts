@@ -28,7 +28,7 @@ const viPrompt = [
   "",
   "![Biểu tượng TesterLab](/favicon.svg)",
   "",
-  "Đọc [trang Demo](/review/demo/) hoặc xem <span>HTML không hỗ trợ</span>.",
+  "Đọc [danh mục Quiz (fixture)](/quizzes/) hoặc xem <span>HTML không hỗ trợ</span>.",
 ].join("\n");
 const enPrompt = "An **illustrative** example with `status`.";
 const explanation =
@@ -111,7 +111,7 @@ export async function makeFixture({
         ? [
             {
               title: "Demo ôn tập",
-              url: "/review/demo/",
+              url: "/quizzes/",
               provider: "TesterLab",
               type: "internal",
               language: "vi",

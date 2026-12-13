@@ -52,9 +52,7 @@ export default function QuizFixture({
                 : ids.filter((item) => item !== id),
             ),
         }}
-        resolveInternalHref={(url) =>
-          url === "/review/demo/" ? url : undefined
-        }
+        resolveInternalHref={(url) => (url === "/quizzes/" ? url : undefined)}
         onSubmit={async (request) => {
           setSubmitted(true);
           setSubmissions((n) => n + 1);

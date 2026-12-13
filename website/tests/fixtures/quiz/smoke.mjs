@@ -69,9 +69,9 @@ try {
     await image.evaluate((element) => element.decode());
     assert.equal(
       await workspace(page)
-        .getByRole("link", { name: "trang Demo" })
+        .getByRole("link", { name: "danh mục Quiz (fixture)" })
         .getAttribute("href"),
-      "/review/demo/",
+      "/quizzes/",
     );
     assert.equal(
       await workspace(page).locator(".quiz-markdown span[data-marker]").count(),
@@ -100,7 +100,7 @@ try {
       await workspace(page)
         .getByRole("link", { name: "Demo ôn tập" })
         .getAttribute("href"),
-      "/review/demo/",
+      "/quizzes/",
     );
     assert.equal(await option(page, "three").isDisabled(), true);
     await workspace(page)

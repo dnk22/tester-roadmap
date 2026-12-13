@@ -276,6 +276,42 @@ try {
       .getByRole("heading", { name: "Kết quả bài kiểm tra", exact: true })
       .waitFor();
   }
+  async function verifyExactDraftResume(purpose, scopeId) {
+    const select = page.locator('.quiz-option input[value="first"]');
+    await select.check();
+    const read = async () =>
+      (await browserRows(page, "quizDrafts")).find(
+        (draft) =>
+          draft.purpose === purpose && draft.scope?.scopeId === scopeId,
+      );
+    const saved = await poll(
+      read,
+      (draft) =>
+        draft?.submissionState === "EDITING" &&
+        draft.answers[draft.questions[0]?.questionId]?.[0] === "first",
+      "First answer did not persist in the expected owner draft before reload.",
+    );
+    assert.equal(saved.currentQuestionIndex, 0);
+    assert.doesNotMatch(
+      JSON.stringify(saved.questions),
+      /"correctAnswerIds"|"correctAnswers"|"explanation"|historical-feedback-wc-only/u,
+      "The fixed pre-submit browser snapshot must not contain grading keys or feedback.",
+    );
+    await page.reload();
+    if (purpose === "LESSON_QUIZ")
+      await page
+        .locator("[data-canonical-lesson-quiz]")
+        .scrollIntoViewIfNeeded();
+    await button("Tiếp tục lượt đã lưu").click();
+    await page.locator('.quiz-option input[value="first"]:checked').waitFor();
+    const restored = await read();
+    assert.equal(restored?.attemptId, saved.attemptId);
+    assert.equal(restored?.ownerKey, saved.ownerKey);
+    assert.deepEqual(restored?.questions, saved.questions);
+    assert.deepEqual(restored?.answers, saved.answers);
+    assert.equal(restored?.currentQuestionIndex, saved.currentQuestionIndex);
+    return saved.attemptId;
+  }
   const fixtureCheck = await go(paths.fallback);
   assert.equal(fixtureCheck.status(), 200);
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
@@ -321,7 +357,18 @@ try {
     .waitFor();
   await page.locator("[data-canonical-lesson-quiz]").scrollIntoViewIfNeeded();
   await button("Bắt đầu kiểm tra").click();
+  const guestResumedId = await verifyExactDraftResume(
+    "LESSON_QUIZ",
+    "stable-first",
+  );
   await answer(5);
+  assert.equal(
+    (await browserRows(page, "guestQuizAttempts")).filter(
+      ({ id }) => id === guestResumedId,
+    ).length,
+    1,
+    "The resumed Guest attempt must record exactly one result.",
+  );
   const guestRow = await poll(
     () => browserRows(page, "guestLessonProgress"),
     (rows) =>
@@ -614,6 +661,13 @@ try {
   );
   await go(paths.chapter);
   await button("Bắt đầu kiểm tra").click();
+  const accountResumedId = await verifyExactDraftResume(
+    "MODULE_QUIZ",
+    "stable-chapter-id",
+  );
+  console.log(
+    "PASS Quiz Guest and Account reload restore the identical owner, fixed question order and saved choices without pre-submit answers",
+  );
   const quizBefore = Number(
     sql("select count(*) from platform.quiz_attempts;"),
   );
@@ -636,6 +690,11 @@ try {
     ({ operationType }) => operationType === "SUBMIT_QUIZ",
   )?.operationId;
   assert.match(queuedId, /^[a-f0-9-]{36}$/u);
+  assert.equal(
+    queuedId,
+    accountResumedId,
+    "Offline submission must reuse the restored Account attempt ID.",
+  );
   await context.setOffline(false);
   await page
     .getByRole("heading", { name: "Kết quả bài kiểm tra", exact: true })
