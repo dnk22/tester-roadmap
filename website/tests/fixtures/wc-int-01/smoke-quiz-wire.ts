@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { createLocalSdkClient } from "./localSdkClient.ts";
 import { createTargetProgressRpc } from "../../../src/features/data-core/learning/progressRpcV2.ts";
+import { createTargetRegistryMutationRpc } from "../../../src/features/data-core/registryMutationRpcV2.ts";
 import { createTargetContentStateRpc } from "../../../src/features/data-core/contentRegistryStateV2.ts";
 import { createTargetQuizRpc } from "../../../src/features/data-core/review/quizRpcV2.ts";
 import { createTargetAccountQuizHistory } from "../../../src/features/data-core/review/quizHistoryListV2.ts";
@@ -206,6 +207,55 @@ const otherProgress = await ownerBProgress.summary({
   scopeId: "global",
 });
 assert.ok(otherProgress.ok && otherProgress.value.quiz.answeredQuestions === 0);
+const mutation = createTargetRegistryMutationRpc(
+  accountClient,
+  { schemaVersion: 1, contentDigest: "d".repeat(64) },
+  () => true,
+);
+const opened = await mutation({
+  kind: "OPEN_LESSON",
+  input: { operationId: attemptId(40560), lessonId: "wire-lesson-a" },
+});
+assert.ok(opened.ok);
+const replayedOpen = await mutation({
+  kind: "OPEN_LESSON",
+  input: { operationId: attemptId(40560), lessonId: "wire-lesson-a" },
+});
+assert.ok(
+  replayedOpen.ok &&
+    "status" in replayedOpen.value &&
+    replayedOpen.value.status === "ALREADY_PROCESSED",
+);
+const saved = await mutation({
+  kind: "SET_BOOKMARK",
+  input: {
+    operationId: attemptId(40561),
+    targetType: "LESSON",
+    targetId: "wire-lesson-a",
+    bookmarked: true,
+  },
+});
+assert.ok(saved.ok && "bookmarked" in saved.value && saved.value.bookmarked);
+const historical = createTargetRegistryMutationRpc(
+  accountClient,
+  null,
+  () => true,
+);
+const removed = await historical({
+  kind: "SET_BOOKMARK",
+  input: {
+    operationId: attemptId(40562),
+    targetType: "LESSON",
+    targetId: "wire-lesson-a",
+    bookmarked: false,
+  },
+});
+assert.ok(
+  removed.ok && "bookmarked" in removed.value && !removed.value.bookmarked,
+);
+console.log(
+  "PASS real PostgREST shared registry writes, exact replay and owner removal independent of compiled state.",
+);
 console.log(
   "PASS real PostgREST target bootstrap and fenced A/B progress projections.",
 );
