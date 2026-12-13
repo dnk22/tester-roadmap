@@ -167,7 +167,7 @@ try {
     const secondTab = context.waitForEvent("page");
     await page
       .locator('a[data-select-locale="en"]')
-      .click({ modifiers: ["Control"] });
+      .click({ modifiers: ["ControlOrMeta"] });
     const opened = await secondTab;
     await opened.waitForURL(preview.url + "/en/quizzes/" + scoped);
     await opened.close();
