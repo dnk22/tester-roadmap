@@ -282,6 +282,16 @@ try {
   assert.equal(await page.locator(".lesson-body").getAttribute("lang"), "vi");
   await page.getByRole("img", { name: "Sơ đồ kỹ thuật cô lập" }).waitFor();
   assert.equal(await page.locator(".learning-interactive").count(), 2);
+  await page
+    .locator("[data-runtime-lesson-status]:visible")
+    .filter({ hasText: /^In progress$/u })
+    .waitFor();
+  const beforeInteractions = await browserRows(page, "guestLessonProgress");
+  assert.equal(
+    beforeInteractions.find(({ lessonId }) => lessonId === "stable-second")
+      ?.status,
+    "IN_PROGRESS",
+  );
   const steps = page
     .locator(".learning-interactive")
     .filter({ hasText: "Chuỗi bước kỹ thuật" });
@@ -298,6 +308,11 @@ try {
   await range.getByRole("status").getByText("4 GiB", { exact: true }).waitFor();
   await range.getByRole("button", { name: "Đặt lại", exact: true }).click();
   assert.equal(await demand.getAttribute("aria-valuetext"), "4 GiB");
+  assert.deepEqual(
+    await browserRows(page, "guestLessonProgress"),
+    beforeInteractions,
+    "Inline Step Flow and Range Simulator must not complete or modify lesson progress",
+  );
   await go(paths.viLesson);
   await page.locator("[data-runtime-lesson]").waitFor();
   await button("Đánh dấu bài học").click();
@@ -316,6 +331,32 @@ try {
     "Guest grade did not commit to the real IndexedDB owner",
   );
   assert.ok(guestRow.length);
+  const stableIdentity = async () =>
+    (await browserRows(page, "metadata")).filter(({ key }) =>
+      ["activeOwner", "dataGeneration", "guestId"].includes(key),
+    );
+  const identity = await stableIdentity();
+  assert.equal(identity.length, 3);
+  for (const [locale, home, resume] of [
+    ["vi", "/", paths.viLesson],
+    ["en", "/en/", paths.enLesson],
+  ]) {
+    assert.equal((await go(home))?.status(), 200);
+    assert.equal(await page.locator("html").getAttribute("lang"), locale);
+    await page
+      .locator(
+        '[data-runtime-resume] [data-canonical-resume][href="' + resume + '"]',
+      )
+      .waitFor();
+    assert.deepEqual(
+      await stableIdentity(),
+      identity,
+      "Changing routed locale must not rotate Guest ownership",
+    );
+  }
+  console.log(
+    "PASS Learning inline interactions do not complete the lesson; actual eligible resume and Guest identity persist across VI/EN",
+  );
   assert.equal(
     sql("select count(*) from platform.quiz_attempts;"),
     "0",
