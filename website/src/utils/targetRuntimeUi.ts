@@ -3,6 +3,10 @@ import type { RegistryPendingNotice } from "../features/data-core/sync/registryQ
 import { t } from "../i18n/messages.ts";
 import { pathForLocale } from "../i18n/routing.ts";
 import { confirmedProgressRows } from "../components/dashboard/confirmedProgress.ts";
+import {
+  createLessonOpenAttempt,
+  type LessonOpenState,
+} from "../features/data-core/learning/lessonOpenAttempt.ts";
 import { createTargetGuestLesson } from "../features/data-core/learning/guestLessonV2.ts";
 import {
   createOwnerProgress,
@@ -66,6 +70,22 @@ export async function initializeTargetRuntimeUi() {
   const marked = lesson?.querySelector<HTMLButtonElement>(
     "[data-runtime-lesson-bookmark]",
   );
+  const openNotice = document.querySelector<HTMLElement>(
+    "[data-runtime-lesson-open-notice]",
+  );
+  const openMessages = openNotice?.querySelectorAll<HTMLElement>(
+    "[data-runtime-lesson-open-state]",
+  );
+  const openRetry = openNotice?.querySelector<HTMLButtonElement>(
+    "[data-runtime-lesson-open-retry]",
+  );
+  function showLessonOpen(state: LessonOpenState) {
+    const retryable = state === "not-admitted" || state === "unverified";
+    if (openNotice) openNotice.hidden = state !== "pending" && !retryable;
+    for (const message of openMessages ?? [])
+      message.hidden = message.dataset.runtimeLessonOpenState !== state;
+    if (openRetry) openRetry.hidden = !retryable;
+  }
   const notice = document.querySelector<HTMLElement>(
     "[data-runtime-queue-notice]",
   );
@@ -173,7 +193,16 @@ export async function initializeTargetRuntimeUi() {
   let selected: ReturnType<typeof runtime.owner>;
   let progress: ReturnType<typeof createOwnerProgress> | undefined;
   let guestLesson: ReturnType<typeof createTargetGuestLesson> | undefined;
-  let token: string | undefined;
+  let lessonOpen: ReturnType<typeof createLessonOpenAttempt> | undefined;
+  let unwatchLessonOpen: (() => void) | undefined;
+  let lastVisit:
+    | {
+        ownerKey: string;
+        generation: string;
+        operationId: string;
+        state: LessonOpenState;
+      }
+    | undefined;
   async function queryLesson(): Promise<LessonState | undefined> {
     if (guestLesson) return guestLesson.read();
     const owner = selected?.fence;
@@ -209,7 +238,10 @@ export async function initializeTargetRuntimeUi() {
       showFailure();
       selected = owner;
       unwatchQueue = owner?.queue?.observeRegistryFailure(showFailure);
-      token = undefined;
+      unwatchLessonOpen?.();
+      unwatchLessonOpen = undefined;
+      lessonOpen = undefined;
+      showLessonOpen("idle");
       guestLesson = undefined;
       lessonBusy = false;
       displayLesson();
@@ -226,21 +258,57 @@ export async function initializeTargetRuntimeUi() {
     }
     if (!owner?.fence.isCurrent()) return;
 
-    if (lessonId && runtime.index.lessons.has(lessonId) && !token) {
-      token = crypto.randomUUID();
+    if (lessonId && runtime.index.lessons.has(lessonId) && !lessonOpen) {
       guestLesson = owner.fence.ownerKey.startsWith("guest:")
         ? createTargetGuestLesson(runtime.db, owner.fence, lessonId)
         : undefined;
-      const direct = guestLesson,
-        operationId = token;
-      if (direct)
-        await runtime.share(() => direct.open(operationId)).catch(() => {});
-      else
-        await owner.queue?.commit({
-          kind: "OPEN_LESSON",
-          input: { lessonId, operationId },
-        });
+      const direct = guestLesson;
+      const { ownerKey, generation } = owner.fence;
+      const visit: NonNullable<typeof lastVisit> =
+        lastVisit?.ownerKey === ownerKey && lastVisit.generation === generation
+          ? lastVisit
+          : {
+              ownerKey,
+              generation,
+              operationId: crypto.randomUUID(),
+              state: "idle",
+            };
+      lastVisit = visit;
+      // Re-resolving the same persisted owner must not generate another ID.
+      // A request interrupted by this transition is not proof of admission.
+      if (visit.state === "recording") visit.state = "unverified";
+      const initialState = visit.state;
+      const attempt = createLessonOpenAttempt({
+        operationId: visit.operationId,
+        initialState,
+        isCurrent: () => selected === owner && owner.fence.isCurrent(),
+        async record(operationId) {
+          if (direct) {
+            const result = await runtime.share(() => direct.open(operationId));
+            return result.ok ? { ok: true, value: "confirmed" } : result;
+          }
+          return (
+            owner.queue?.enqueueLessonOpen(lessonId, operationId) ?? {
+              ok: false,
+              reason: "STORAGE_UNAVAILABLE",
+            }
+          );
+        },
+        onState(state) {
+          visit.state = state;
+          showLessonOpen(state);
+          if (state !== "recording") update();
+        },
+      });
+      lessonOpen = attempt;
+      unwatchLessonOpen = owner.queue?.observeRegistryDisposition(
+        attempt.observe,
+      );
+      showLessonOpen(initialState);
+      if (initialState === "idle") void attempt.run();
     }
+    if (owner.queue && lessonOpen)
+      void lessonOpen.reconcile(owner.queue.isLessonOpenPending);
     if (current !== generation || !owner.fence.isCurrent()) return;
     const [latest, latestProgress] = await Promise.all([
       lessonId ? queryLesson() : undefined,
@@ -278,6 +346,7 @@ export async function initializeTargetRuntimeUi() {
     }
   });
 
+  openRetry?.addEventListener("click", () => void lessonOpen?.run());
   retry?.addEventListener("click", () => {
     if (latestFailure)
       void selected?.queue?.disposeRegistryFailure(latestFailure.id, "retry");
@@ -290,7 +359,9 @@ export async function initializeTargetRuntimeUi() {
       void selected?.queue?.disposeRegistryFailure(latestFailure.id, "discard");
   });
 
-  const update = () => void refresh().catch(() => {});
+  function update() {
+    void refresh().catch(() => {});
+  }
   window.addEventListener(TARGET_OWNER_CHANGED, update);
   window.addEventListener(TARGET_CONFIRMED_CHANGED, update);
   window.addEventListener("focus", () => void refresh("focus").catch(() => {}));

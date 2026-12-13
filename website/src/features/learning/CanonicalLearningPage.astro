@@ -96,22 +96,47 @@ if (Astro.url.pathname !== route.path)
           contentLocale={page.content.contentLocale}
           resolveInternalHref={site.resolveLearningReference}
         />
-        <div
-          class="tl-actions"
-          slot="progress"
-          data-runtime-lesson={page.content.entry.id}
-          hidden
-        >
-          <p class="tl-muted" data-runtime-lesson-status role="status"></p>
-          <button
-            class="tl-button outline"
-            type="button"
-            data-runtime-lesson-bookmark
-            disabled
-            aria-pressed="false"
+        <div slot="progress">
+          <div
+            class="tl-actions"
+            data-runtime-lesson={page.content.entry.id}
+            hidden
           >
-            {t("runtimeBookmarkLesson", locale)}
-          </button>
+            <p class="tl-muted" data-runtime-lesson-status role="status"></p>
+            <button
+              class="tl-button outline"
+              type="button"
+              data-runtime-lesson-bookmark
+              disabled
+              aria-pressed="false"
+            >
+              {t("runtimeBookmarkLesson", locale)}
+            </button>
+          </div>
+          <aside
+            class="tl-alert tl-alert-warning"
+            data-runtime-lesson-open-notice
+            role="status"
+            hidden
+          >
+            <p data-runtime-lesson-open-state="not-admitted" hidden>
+              <UiText k="runtimeLessonOpenNotRecorded" />
+            </p>
+            <p data-runtime-lesson-open-state="pending" hidden>
+              <UiText k="runtimeLessonOpenPending" />
+            </p>
+            <p data-runtime-lesson-open-state="unverified" hidden>
+              <UiText k="runtimeLessonOpenUnverified" />
+            </p>
+            <button
+              class="tl-button outline"
+              type="button"
+              data-runtime-lesson-open-retry
+              hidden
+            >
+              <UiText k="runtimeLessonOpenRetry" />
+            </button>
+          </aside>
         </div>
         <div
           slot="knowledge-check"
@@ -166,7 +191,12 @@ if (Astro.url.pathname !== route.path)
 </LocalizedPage>
 
 <style>
-  [data-runtime-lesson][hidden] {
+  [data-runtime-lesson-open-notice] {
+    flex-wrap: wrap;
+  }
+  [data-runtime-lesson][hidden],
+  [data-runtime-lesson-open-notice][hidden],
+  [data-runtime-lesson-open-retry][hidden] {
     display: none;
   }
 </style>

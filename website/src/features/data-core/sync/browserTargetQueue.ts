@@ -20,6 +20,7 @@ import {
   createTargetRegistryQueue,
   disposeRegistryHead,
   registryPendingNotice,
+  type RegistryDisposition,
   type RegistryPendingNotice,
   enqueueTargetRegistryMutation,
   type QueuedRegistryMutation,
@@ -62,6 +63,7 @@ export function createBrowserTargetQueue(input: {
   lessonScopes(id: string): readonly QuizScope[] | undefined;
   practiceScopes(id: string): readonly QuizScope[] | undefined;
   onAcknowledgement(cacheKeys: readonly string[]): void;
+  onRegistryDisposition(event: RegistryDisposition): void;
 }) {
   const { db, client, fence, expectation } = input;
   const uid = fence.ownerKey.slice(8);
@@ -72,6 +74,11 @@ export function createBrowserTargetQueue(input: {
   const quiz = createTargetQuizRpc(client);
   const practice = createTargetPracticeRpc(client);
   const pendingNotice = eventPort<RegistryPendingNotice | undefined>();
+  const registryDisposition = eventPort<RegistryDisposition>();
+  function publishDisposition(event: RegistryDisposition) {
+    registryDisposition.publish(event);
+    input.onRegistryDisposition(event);
+  }
   let latestNotice: RegistryPendingNotice | undefined;
   const quizConfirmed = eventPort<AccountQuizRpcResult>();
   const practiceConfirmed = eventPort<PracticeRpcResult>();
@@ -146,6 +153,10 @@ export function createBrowserTargetQueue(input: {
       announce(result.value.operationId, {
         ok: true,
         value: result.value.value,
+      });
+      publishDisposition({
+        kind: "confirmed",
+        operationId: result.value.operationId,
       });
       input.onAcknowledgement(result.value.cacheKeys);
     }
@@ -254,6 +265,26 @@ export function createBrowserTargetQueue(input: {
   window.addEventListener("online", kick);
   window.addEventListener("focus", kick);
 
+  const enqueue = (request: QueuedRegistryMutation) =>
+    input.shared(() =>
+      enqueueTargetRegistryMutation(db, fence, request, Date.now()),
+    );
+
+  async function enqueueLessonOpen(
+    lessonId: string,
+    operationId: string,
+  ): Promise<TargetDataResult<"pending">> {
+    if (!active()) return cancelled;
+    const admitted = await enqueue({
+      kind: "OPEN_LESSON",
+      input: { lessonId, operationId },
+    });
+    if (!active()) return cancelled;
+    if (!admitted.ok) return admitted;
+    void kick();
+    return { ok: true, value: "pending" };
+  }
+
   async function commit(
     request: QueuedRegistryMutation,
     signal?: AbortSignal,
@@ -268,9 +299,7 @@ export function createBrowserTargetQueue(input: {
     targets.add(receive);
     waiters.set(id, targets);
     try {
-      const admitted = await input.shared(() =>
-        enqueueTargetRegistryMutation(db, fence, request, Date.now()),
-      );
+      const admitted = await enqueue(request);
       if (!admitted.ok) return admitted;
       await kick();
       if (!active() || signal?.aborted) return cancelled;
@@ -297,6 +326,27 @@ export function createBrowserTargetQueue(input: {
   return {
     kick,
     commit,
+    enqueueLessonOpen,
+    async isLessonOpenPending(operationId: string) {
+      if (!active()) return undefined;
+      try {
+        const row = await db.transaction("r", stores, async (tx) => {
+          await assertTargetOwner(tx, fence);
+          return tx
+            .table<TargetPendingRow, string>("pendingOperations")
+            .get(operationId);
+        });
+        if (active())
+          return row?.userId === uid && row.operationType === "OPEN_LESSON";
+      } catch {
+        // An unavailable store is not evidence that the operation is absent.
+      }
+      return undefined;
+    },
+    observeRegistryDisposition: registryDisposition.subscribe,
+    receiveRegistryDisposition(event: RegistryDisposition) {
+      if (active()) registryDisposition.publish(event);
+    },
     observeRegistryFailure(
       listener: (notice: RegistryPendingNotice | undefined) => void,
     ) {
@@ -310,7 +360,11 @@ export function createBrowserTargetQueue(input: {
       const changed = await input
         .shared(() => disposeRegistryHead({ db, fence, operationId, action }))
         .catch(() => false);
-      if (changed) void kick();
+      if (changed && active()) {
+        if (action === "discard")
+          publishDisposition({ kind: "discarded", operationId });
+        void kick();
+      }
       return changed;
     },
     subscribeQuiz: quizConfirmed.subscribe,

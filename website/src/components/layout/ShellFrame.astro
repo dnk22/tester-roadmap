@@ -162,7 +162,9 @@ const runtimeContent = buildBrowserRuntimeCatalog(
 </script>
 
 <style>
-  [data-runtime-blocked][hidden] {
+  [data-runtime-blocked][hidden],
+  [data-runtime-queue-notice][hidden],
+  [data-runtime-queue-retry][hidden] {
     display: none;
   }
   .shell-header {

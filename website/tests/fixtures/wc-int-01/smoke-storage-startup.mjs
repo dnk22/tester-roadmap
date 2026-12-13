@@ -24,6 +24,9 @@ const incompatibleDraft = {
 };
 const dexie = createRequire(import.meta.url).resolve("dexie/dist/dexie.js");
 const fixture = await createStaticFixture("wc-storage-startup");
+fixture.env.PUBLIC_SUPABASE_URL = "http://127.0.0.1:54321";
+fixture.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_disposable_storage_fixture";
 let browser;
 let server;
 try {
@@ -155,6 +158,23 @@ try {
       await page.locator("[data-runtime-lesson]:visible").count(),
       0,
     );
+    const providerWrites = [];
+    await context.route("http://127.0.0.1:54321/**", async (route) => {
+      if (route.request().url().includes("/auth/v1/token"))
+        providerWrites.push("unexpected-login");
+      return route.abort();
+    });
+    assert.equal((await page.goto(origin + "/en/login/"))?.status(), 200);
+    await storageIssue(page, "incompatible-data").waitFor();
+    await page.locator("#auth-email").fill("preserved-fixture@example.test");
+    await page.locator("#auth-password").fill("disposable-fixture-password");
+    await page.locator("[data-auth-submit]").click();
+    const feedback = page.locator("[data-auth-feedback]:visible");
+    await feedback.waitFor();
+    assert.match(await feedback.innerText(), /has been preserved/);
+    assert.doesNotMatch(await feedback.innerText(), /reload/);
+    assert.deepEqual(providerWrites, []);
+    assert.deepEqual(await storedState(page), stored);
     await context.close();
     console.log(
       "PASS incompatible legacy data preserves v1 owner/draft/bookmark with distinct English guidance",
@@ -209,6 +229,35 @@ try {
     await context.close();
     console.log(
       "PASS generic storage failure leaves lesson readable and does not leak errors",
+    );
+  }
+  {
+    const context = await newContext();
+    await context.addInitScript(() => {
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (...args) {
+        if (this.name === "metadata" && args[0]?.key === "activeOwner")
+          throw new DOMException(
+            "owner-state-error-sentinel",
+            "QuotaExceededError",
+          );
+        return put.apply(this, args);
+      };
+    });
+    const page = await context.newPage();
+    assert.equal((await page.goto(origin + paths.viLesson))?.status(), 200);
+    const issue = storageIssue(page, "unavailable");
+    await issue.waitFor();
+    assert.doesNotMatch(await issue.innerText(), /owner-state-error-sentinel/);
+    await page.locator("main h1").waitFor();
+    assert.equal(
+      await page.locator("[data-runtime-lesson]:visible").count(),
+      0,
+    );
+    assert.deepEqual((await storedState(page)).metadata, { schemaVersion: 2 });
+    await context.close();
+    console.log(
+      "PASS ownership bootstrap storage failure preserves initialized DB and exposes only safe guidance",
     );
   }
   {

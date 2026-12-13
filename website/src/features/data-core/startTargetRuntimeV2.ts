@@ -50,11 +50,13 @@ async function start() {
       subscribeIdentity: (listener) => auth.store.subscribe(listener),
       retryAfter: (id) => getBrowserRetryAfterTracker()?.take(id),
       onStorageBlocked: () => setStorageIssue("older-tab"),
+      onOwnerStorageIssue: (failed) =>
+        setStorageIssue(failed ? "unavailable" : undefined),
       onChange: () => window.dispatchEvent(new Event(TARGET_OWNER_CHANGED)),
       onAcknowledgement: () =>
         window.dispatchEvent(new Event(TARGET_CONFIRMED_CHANGED)),
     });
-    setStorageIssue();
+    if (storageIssue === "older-tab") setStorageIssue();
     return opened;
   } catch (error) {
     // Never delete data or open a second namespace to recover. The shell

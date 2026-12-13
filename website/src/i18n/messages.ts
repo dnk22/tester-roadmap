@@ -407,8 +407,8 @@ export const messages = {
     "Data from an older TesterLab version is incompatible and has been preserved. You can read lessons, but progress cannot be saved. Do not clear site data; contact the site administrator for help.",
   ],
   runtimeStorageUnavailable: [
-    "Chưa mở được bộ nhớ trình duyệt. Hãy kiểm tra quyền lưu dữ liệu cho trang này rồi tải lại. Bạn vẫn có thể đọc bài học.",
-    "Browser storage could not be opened. Check that this site can store data, then reload. You can still read lessons.",
+    "Chưa khởi động được dữ liệu học tập. Bạn vẫn có thể đọc bài. Hãy kiểm tra quyền lưu dữ liệu của trang rồi tải lại; nếu vẫn lỗi, hãy liên hệ người quản trị.",
+    "Learning data could not start. You can still read lessons. Check that this site can store data and reload; if the problem continues, contact the site administrator.",
   ],
   runtimePendingChangeFailed: [
     "Có một thay đổi chưa đồng bộ được.",
@@ -425,6 +425,19 @@ export const messages = {
     "Last confirmed progress.",
   ],
   runtimeBookmarkLesson: ["Đánh dấu bài học", "Bookmark lesson"],
+  runtimeLessonOpenNotRecorded: [
+    "Chưa ghi nhận lần mở bài. Bạn có thể thử lại.",
+    "This lesson visit was not recorded. You can try again.",
+  ],
+  runtimeLessonOpenPending: [
+    "Lần mở bài đã lưu trên trình duyệt, chưa được xác nhận.",
+    "This lesson visit was saved in your browser and is not yet confirmed.",
+  ],
+  runtimeLessonOpenUnverified: [
+    "Chưa xác nhận được lần mở bài này. Bạn có thể thử lại mà không ghi trùng.",
+    "This lesson visit could not be verified. You can retry without recording it twice.",
+  ],
+  runtimeLessonOpenRetry: ["Thử lại ghi nhận", "Retry recording"],
   runtimeLessonNotStarted: ["Chưa bắt đầu", "Not started"],
   runtimeLessonInProgress: ["Đang học", "In progress"],
   runtimeLessonCompleted: ["Đã hoàn thành", "Completed"],

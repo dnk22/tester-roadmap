@@ -1,7 +1,10 @@
 import { auth } from "../../auth/authRuntime.ts";
 import type { LoginCredentials, Registration } from "../../auth/authTypes.ts";
 import type { MessageKey } from "../../../i18n/messages.ts";
-import { getTargetRuntime } from "../startTargetRuntimeV2.ts";
+import {
+  getTargetRuntime,
+  getTargetStorageIssue,
+} from "../startTargetRuntimeV2.ts";
 
 type Runtime = NonNullable<Awaited<ReturnType<typeof getTargetRuntime>>>;
 type Result = Awaited<ReturnType<Runtime["register"]>>;
@@ -19,7 +22,16 @@ function failure(result: Result | undefined): Outcome {
     result?.status === "REGISTRATION_CONSENT"
   )
     return { ok: false, reason: "importConsentChanged" };
-  return { ok: false, reason: "dataBlocked" };
+  const issue = getTargetStorageIssue();
+  return {
+    ok: false,
+    reason:
+      issue === "incompatible-data"
+        ? "runtimeStorageIncompatible"
+        : issue === "unavailable"
+          ? "runtimeStorageUnavailable"
+          : "dataBlocked",
+  };
 }
 
 export async function signInWithData(

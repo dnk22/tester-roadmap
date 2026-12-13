@@ -27,6 +27,7 @@ import {
   type BrowserRuntimeCatalog,
 } from "./runtimeCatalogV2.ts";
 import { createBrowserTargetQueue } from "./sync/browserTargetQueue.ts";
+import type { RegistryDisposition } from "./sync/registryQueueV2.ts";
 
 type ActiveOwner = {
   fence: TargetOwnerFence;
@@ -41,6 +42,7 @@ type Options = {
   subscribeIdentity(listener: (state: AuthState) => void): () => void;
   retryAfter(operationId: string): number | undefined;
   onStorageBlocked?(): void;
+  onOwnerStorageIssue?(failed: boolean): void;
   onChange?(owner: ActiveOwner | undefined): void;
   onAcknowledgement?(cacheKeys: readonly string[]): void;
 };
@@ -74,8 +76,36 @@ export async function openBrowserTargetRuntime(options: Options) {
       ? undefined
       : new BroadcastChannel("testerlab:target-confirmed:v2");
   notices?.addEventListener("message", (event) => {
-    if (event.data === "confirmed") options.onAcknowledgement?.([]);
+    if (event.data === "confirmed") {
+      options.onAcknowledgement?.([]);
+      return;
+    }
+    const data: unknown = event.data;
+    const owner = live;
+    if (
+      owner?.fence.isCurrent() &&
+      data !== null &&
+      typeof data === "object" &&
+      "generation" in data &&
+      data.generation === owner.fence.generation &&
+      "operationId" in data &&
+      typeof data.operationId === "string" &&
+      isOperationId(data.operationId) &&
+      "kind" in data &&
+      (data.kind === "confirmed" || data.kind === "discarded")
+    )
+      owner.queue?.receiveRegistryDisposition({
+        kind: data.kind,
+        operationId: data.operationId,
+      });
   });
+  function broadcastRegistryDisposition(
+    fence: TargetOwnerFence,
+    event: RegistryDisposition,
+  ) {
+    if (fence.isCurrent())
+      notices?.postMessage({ ...event, generation: fence.generation });
+  }
   function acknowledged(cacheKeys: readonly string[] = []) {
     options.onAcknowledgement?.(cacheKeys);
     notices?.postMessage("confirmed");
@@ -174,6 +204,8 @@ export async function openBrowserTargetRuntime(options: Options) {
             practiceScopes: index.resolvePracticeScopes,
             retryAfter: options.retryAfter,
             onAcknowledgement: acknowledged,
+            onRegistryDisposition: (event) =>
+              broadcastRegistryDisposition(fence, event),
           })
         : undefined;
     live.queue = queue;
@@ -224,8 +256,14 @@ export async function openBrowserTargetRuntime(options: Options) {
 
   type ActionResult = Awaited<ReturnType<typeof actions.reconcile>>;
   function react(result: ActionResult) {
-    if (result.status === "READY") adopt(result.owner);
-    else if (result.status === "BLOCKED") dropOwner();
+    if (result.status === "READY") {
+      options.onOwnerStorageIssue?.(false);
+      adopt(result.owner);
+    } else if (result.status === "BLOCKED") {
+      if (result.reason === "STORAGE_ERROR")
+        options.onOwnerStorageIssue?.(true);
+      dropOwner();
+    }
     return result;
   }
   let reconcileInFlight: Promise<ActionResult> | undefined;

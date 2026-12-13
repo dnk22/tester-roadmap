@@ -31,6 +31,11 @@ export type QueuedRegistryMutation = Exclude<
   TargetMutation,
   { kind: "SUBMIT_QUIZ" | "SUBMIT_PRACTICE" }
 >;
+export type RegistryDisposition = Readonly<{
+  operationId: string;
+  kind: "confirmed" | "discarded";
+}>;
+
 type Confirmation = {
   operationId: string;
   value: unknown;
