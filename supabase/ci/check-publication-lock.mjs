@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { createInterface } from "node:readline";
 import { setTimeout as delay } from "node:timers/promises";
 
@@ -158,6 +159,35 @@ try {
       "and ((content_digest=repeat('d',64) and question_bank_revision=2) " +
       "or (content_digest=repeat('f',64) and question_bank_revision=3)) returning registry_key;",
     ), "singleton", "remove exactly the disposable test state");
+  }
+
+  // Invoke the real admin entry twice with identical expected-absent state.
+  // The contender must be stale only after the first atomic apply commits.
+  await b.query("reset role; set role postgres;");
+  const initial = JSON.parse(await a.query("select private.publication_snapshot_v2();"));
+  assert.equal(initial.state, null);
+  const manifest = Object.fromEntries(Object.entries(initial.manifest).sort(([left],[right]) =>
+    left < right ? -1 : left > right ? 1 : 0));
+  const digest = createHash("sha256").update(JSON.stringify(manifest), "utf8").digest("hex");
+  const facts = {schemaVersion:1,contentDigest:digest,sourceRevision:"9".repeat(40),questionBankRevision:"0"};
+  const sql = "private.publication_apply_v2('" + initial.fingerprint + "','null'::jsonb,'"
+    + JSON.stringify(facts) + "'::jsonb,'" + JSON.stringify({manifest,questions:[]}) + "'::jsonb,'[]'::jsonb)";
+  const firstApply = JSON.parse(await a.query("begin; select " + sql + ";"));
+  assert.equal(firstApply.status, "PUBLISHED");
+  try {
+    const staleApply = "do $fixture$ begin perform " + sql + "; "
+      + "raise exception 'competing apply must not reuse its stale snapshot'; "
+      + "exception when serialization_failure then if sqlerrm <> 'PUBLICATION_STALE_PLAN' "
+      + "then raise; end if; end $fixture$;";
+    await lockWaitsThenAcquires("commit;", staleApply, bPid);
+    await b.query("rollback;");
+    const accepted = JSON.parse(await b.query("select private.publication_snapshot_v2();"));
+    assert.deepEqual(accepted.state, facts);
+    console.log("PASS real publication apply serializes stale competing plans without a second mutation");
+  } finally {
+    assert.equal(await a.query("delete from private.content_registry_state "
+      + "where registry_key='singleton' and source_revision='" + facts.sourceRevision
+      + "' and content_digest='" + digest + "' and question_bank_revision=0 returning registry_key;"), "singleton");
   }
 
 } finally {

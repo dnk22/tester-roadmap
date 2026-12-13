@@ -16,7 +16,10 @@
     "smoke": "node scripts/smoke.mjs",
     "smoke:auth": "node scripts/smoke-auth.mjs",
     "smoke:data-core": "node scripts/smoke-data-core.mjs",
-    "smoke:data-schema": "node scripts/smoke-data-schema.mjs"
+    "smoke:data-schema": "node scripts/smoke-data-schema.mjs",
+    "content:manifest": "node scripts/content/generate-manifest.mjs",
+    "content:sync": "node scripts/content/publication.mjs manifest",
+    "questions:import": "node scripts/content/publication.mjs bank"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",

@@ -19,6 +19,7 @@ import { guestGradeResultSchema } from "../../../src/features/data-core/review/q
 import { recordFirstTargetModulePass } from "../../../src/features/data-core/local/modulePassV2.ts";
 import {
   quizPrunePlan,
+  jsonBytes,
   type GuestQuizRowV2,
 } from "../../../src/features/data-core/history/historyV2.ts";
 import { admitTargetMutation } from "../../../src/features/data-core/sync/pendingV2.ts";
@@ -37,6 +38,12 @@ import {
   readTargetQuizDraft,
   editTargetQuizDraft,
 } from "../../../src/features/data-core/review/quizAssignmentDraftV2.ts";
+
+import { captureGuestBusinessDataV2 } from "../../../src/features/data-core/identity/remoteGuestImportV2.ts";
+import {
+  planGuestImportV2,
+  prepareGuestImportArgsV2,
+} from "../../../src/features/data-core/identity/guestImportV2.ts";
 
 const id = (number: number) =>
   "00000000-0000-4000-8000-" + String(number).padStart(12, "0");
@@ -786,6 +793,92 @@ async function guestGradeFallback() {
       "explicit fallback after pinned EN",
     );
     return "Guest offline retains frozen draft; retry preserves original localized data and signals fallback";
+  } finally {
+    db.close();
+  }
+}
+
+async function guestImportCapture() {
+  await seedGuestQuizRace(36);
+  const db = target();
+  await db.open();
+  const fence = { ownerKey: guestOwner, generation };
+  const expectation = { schemaVersion: 1, contentDigest: "d".repeat(64) };
+  const wire = {
+    importId: id(369),
+    registrationProof: "a".repeat(43),
+    expectation,
+  };
+  try {
+    const draftsOnly = await captureGuestBusinessDataV2(db, stableGuestFence);
+    check(
+      draftsOnly.ok &&
+        Object.values(draftsOnly.value).every((rows) => rows.length === 0),
+      "unsaved drafts are not exportable business data",
+    );
+    const grade = await submitTargetGuestQuiz({
+      db,
+      fence: stableGuestFence,
+      draft: fixtureQuizDraft(36),
+      locale: "en",
+      now: () => clock + 500,
+      grade: async () => ({ ok: true, value: fixtureGrade }),
+    });
+    check(
+      grade.ok && grade.value.kind === "COMMITTED",
+      "fixture needs a completed guest attempt",
+    );
+    const saved = grade.value.history;
+    const snapshot = saved.answers[0]?.questionSnapshot;
+    check(snapshot, "full original presentation required");
+    snapshot.content += "a".repeat(16384 - jsonBytes(snapshot));
+    await db.table("guestQuizAttempts").put(saved);
+    const captured = await captureGuestBusinessDataV2(db, stableGuestFence);
+    check(
+      captured.ok &&
+        captured.value.quizAttempts.length === 1 &&
+        captured.value.questionProgress.length === 1,
+      "only confirmed local facts are exported",
+    );
+    const plan = await planGuestImportV2(captured.value, fence, expectation);
+    check(
+      plan.status === "compact" && plan.removedSnapshots === 1,
+      "old JSONB per-item boundary needs consent",
+    );
+    check(
+      !(await prepareGuestImportArgsV2(captured.value, fence, wire)),
+      "no silent compaction",
+    );
+    const approved = await prepareGuestImportArgsV2(captured.value, fence, {
+      ...wire,
+      compactConsentKey: plan.consentKey,
+    });
+    check(
+      approved?.p_data.quizAttempts[0]?.answers[0]?.questionSnapshot === null &&
+        approved.p_data.moduleQuizPasses.length === 1,
+      "compact only presentation and keep durable pass",
+    );
+    const original = await db.table("guestQuizAttempts").get(saved.id);
+    check(
+      original?.answers[0]?.questionSnapshot.content.length ===
+        snapshot.content.length,
+      "preview and prepare must not mutate IndexedDB",
+    );
+    await metadata(db, guestOwner, 2, nextGeneration);
+    const stale = await captureGuestBusinessDataV2(db, stableGuestFence);
+    check(
+      !stale.ok && stale.reason === "CANCELLED",
+      "old owner generation cannot recapture",
+    );
+    const newFence = { ...fence, generation: nextGeneration };
+    check(
+      !(await prepareGuestImportArgsV2(captured.value, newFence, {
+        ...wire,
+        compactConsentKey: plan.consentKey,
+      })),
+      "consent cannot cross owner generations",
+    );
+    return "Guest Import captures confirmed IndexedDB facts only and compact consent is owner-generation fenced";
   } finally {
     db.close();
   }
@@ -1620,6 +1713,7 @@ Object.assign(window, {
     guestReplayAfterPrune,
     guestGradeFallback,
     guestGradeAtomicFailure,
+    guestImportCapture,
     guestGradeDeadline,
     accountManualRetry,
     verifyGuestRestart,

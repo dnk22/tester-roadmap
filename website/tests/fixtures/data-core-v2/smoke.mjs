@@ -19,6 +19,7 @@ try {
     "freshAndQueue",
     "guestGradeFallback",
     "guestGradeAtomicFailure",
+    "guestImportCapture",
     "guestGradeDeadline",
     "accountManualRetry",
     "accountQuizTimeoutReplay",
