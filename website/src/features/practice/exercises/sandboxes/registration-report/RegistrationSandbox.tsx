@@ -89,8 +89,13 @@ function Sandbox({
       })
     : undefined;
 
-  function run() {
+  function clearReview() {
+    setAcknowledged([]);
     setConfirmed(false);
+  }
+
+  function run() {
+    clearReview();
     setRan(true);
     setObservation(
       runSyntheticRegistration(config, {
@@ -103,14 +108,13 @@ function Sandbox({
   function clearObservation() {
     setObservation(undefined);
     setRan(false);
-    setConfirmed(false);
+    clearReview();
   }
 
   function reset() {
     setAlias("");
     setAge("");
     setReport(blank);
-    setAcknowledged([]);
     clearObservation();
   }
 
@@ -219,8 +223,7 @@ function Sandbox({
               onChange={(event) => {
                 const value = event.target.value;
                 setReport((current) => ({ ...current, [field]: value }));
-                setAcknowledged([]);
-                setConfirmed(false);
+                clearReview();
               }}
             />
           </div>

@@ -155,6 +155,33 @@ test("registry validates without loading UI; only explicit calls run the registe
   assert.equal(calls, 1);
 });
 
+test("published lookups expose the normalized JSON config", () => {
+  const config = { label: "  fixture " };
+  const registry = createPracticeRegistry(
+    [source({ ...definition, config })],
+    curriculum,
+    [
+      {
+        ...registration,
+        configSchema: z.strictObject({
+          label: z.string().trim(),
+          seed: z.number().int().default(2),
+        }),
+      },
+    ],
+  );
+  const normalized = { label: "fixture", seed: 2 };
+  assert.deepEqual(
+    registry.resolveById(definition.id)?.definition.config,
+    normalized,
+  );
+  assert.deepEqual(
+    registry.resolveBySlug(definition.slug)?.definition.config,
+    normalized,
+  );
+  assert.deepEqual(config, { label: "  fixture " });
+});
+
 test("published lookups derive domain, module and related lessons in stable slug order", () => {
   const other = {
     ...definition,

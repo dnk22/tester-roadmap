@@ -177,27 +177,80 @@ try {
       "Chấp nhận",
       "Từ chối vì không đúng khoảng tuổi",
     ]);
-    await field(scope, "Tiêu đề lỗi").fill("Từ chối tuổi tối đa");
-    await field(scope, "Các bước tái hiện (mỗi bước một dòng)").fill(
-      "Nhập bí danh giả\nNhập tuổi 60",
-    );
-    await field(scope, "Kết quả mong đợi").fill("Chấp nhận tuổi 60");
-    await field(scope, "Kết quả thực tế").fill("Mô phỏng từ chối tuổi 60");
+    const report = [
+      ["Tiêu đề lỗi", "Từ chối tuổi tối đa"],
+      [
+        "Các bước tái hiện (mỗi bước một dòng)",
+        "Nhập bí danh giả\nNhập tuổi 60",
+      ],
+      ["Kết quả mong đợi", "Chấp nhận tuổi 60"],
+      ["Kết quả thực tế", "Mô phỏng từ chối tuổi 60"],
+    ];
+    for (const [label, value] of report) await field(scope, label).fill(value);
     assert.ok(await action(scope, "Xác nhận tự đánh giá").isDisabled());
     await action(scope, "Gửi bản nháp báo cáo").click();
     await page
       .locator("[data-artifact-draft=BUG_REPORT]")
       .getByText(/Không lưu dữ liệu/)
       .waitFor();
-    for (const item of await scope.getByRole("checkbox").all())
-      await item.check();
-    await action(scope, "Xác nhận tự đánh giá").press("Enter");
-    await result(scope, "Đã tự đánh giá").waitFor();
+    const confirm = action(scope, "Xác nhận tự đánh giá");
+    const run = action(scope, "Chạy dữ liệu thử");
+    const acknowledge = async () => {
+      for (const item of await scope.getByRole("checkbox").all())
+        await item.check();
+    };
+    const assertReviewCleared = async () => {
+      assert.equal(await scope.locator("input:checked").count(), 0);
+      assert.equal(await scope.locator(".practice-result").count(), 0);
+      assert.ok(await confirm.isDisabled());
+    };
+    const assertDraft = async () => {
+      for (const [label, value] of report)
+        assert.equal(await field(scope, label).inputValue(), value);
+      assert.ok(await action(scope, "Gửi bản nháp báo cáo").isEnabled());
+    };
+    const confirmReview = async () => {
+      await acknowledge();
+      await confirm.press("Enter");
+      await result(scope, "Đã tự đánh giá").waitFor();
+    };
+
+    await confirmReview();
+    await run.click(); // Same input still starts a fresh review.
+    await assertReviewCleared();
+    await assertDraft();
+    await confirmReview();
+
+    await alias.fill("tester-updated");
+    await assertReviewCleared();
+    assert.equal(await scope.locator("dd").count(), 0);
+    await assertDraft();
+    await run.click();
+    await assertReviewCleared();
+    await confirmReview();
+
+    await age.fill("abc");
+    await assertReviewCleared();
+    await acknowledge();
+    assert.ok(await confirm.isDisabled());
+    await run.click();
+    await scope.getByRole("alert").waitFor();
+    await assertReviewCleared();
+    await assertDraft();
+    await age.fill("58");
+    await run.click();
+    await assertReviewCleared();
+    await confirmReview();
+
     await field(scope, "Kết quả thực tế").fill("Mô phỏng báo lỗi khoảng tuổi");
-    assert.ok(await action(scope, "Xác nhận tự đánh giá").isDisabled());
+    await assertReviewCleared();
+    await confirmReview();
     await action(scope, "Đặt lại").click();
     assert.equal(await alias.inputValue(), "");
-    assert.equal(await scope.locator("input:checked").count(), 0);
+    assert.equal(await age.inputValue(), "");
+    for (const [label] of report)
+      assert.equal(await field(scope, label).inputValue(), "");
+    await assertReviewCleared();
     await check();
     await page.close();
   }
@@ -215,7 +268,7 @@ try {
     await page.close();
   }
   console.log(
-    "All three practice features passed on desktop/mobile, including alternate config, model feedback, keyboard, reset, isolation, locale, theme and callback without storage.",
+    "All three practice features passed on desktop/mobile, including alternate config, model feedback, registration review invalidation and draft retention, keyboard, reset, isolation, locale, theme and callback without storage.",
   );
 } finally {
   await browser.close();
