@@ -34,9 +34,9 @@ import type {
   GuestGradeResult,
 } from "./quizRpcContractsV2.ts";
 import {
-  DEFAULT_QUIZ_REQUEST_TIMEOUT_MS,
-  withQuizRequestDeadline,
-} from "./quizRequestDeadlineV2.ts";
+  DEFAULT_DATA_REQUEST_TIMEOUT_MS,
+  withDataRequestDeadline,
+} from "../sync/requestDeadlineV2.ts";
 
 const receiptStore = "guestOperationReceipts";
 const draftStores = ["metadata", "quizDrafts", receiptStore];
@@ -228,7 +228,7 @@ export async function submitTargetGuestQuiz(input: {
 }): Promise<TargetDataResult<GuestQuizConfirmation>> {
   const { db, draft, grade, signal } = input;
   const now = input.now ?? Date.now;
-  const timeout = input.timeoutMs ?? DEFAULT_QUIZ_REQUEST_TIMEOUT_MS;
+  const timeout = input.timeoutMs ?? DEFAULT_DATA_REQUEST_TIMEOUT_MS;
   if (!Number.isSafeInteger(timeout) || timeout < 1) return invalid;
   const cancelled = { ok: false, reason: "CANCELLED" } as const;
   const fence: TargetOwnerFence = {
@@ -311,7 +311,7 @@ export async function submitTargetGuestQuiz(input: {
 
     // Network and hashing are outside Dexie transactions. The pending draft
     // stays intact if the caller cancels or the grade deadline expires.
-    const result = await withQuizRequestDeadline(
+    const result = await withDataRequestDeadline(
       (abort) => grade(answers, abort),
       timeout,
       signal,

@@ -1,4 +1,9 @@
 import { useId, useState } from "react";
+import {
+  blankRegistrationDraft,
+  registrationDraftSchema,
+  type RegistrationDraftState,
+} from "../../../core/practiceDraftModelV2.ts";
 import { PracticeWorkspace } from "../../../shared/PracticeWorkspace.tsx";
 import type { PracticeExerciseProps } from "../../../shared/practiceExercise.ts";
 import {
@@ -23,7 +28,6 @@ const reportFields = {
   actual: ["Kết quả thực tế", "Actual result"],
 } as const;
 const reportFieldOrder = ["title", "steps", "expected", "actual"] as const;
-const blank = { title: "", steps: "", expected: "", actual: "" };
 const decisionLabels: Record<RegistrationDecision, readonly [string, string]> =
   {
     accepted: ["Chấp nhận", "Accepted"],
@@ -66,19 +70,24 @@ export default function RegistrationSandbox({
 function Sandbox({
   config,
   onArtifactRequest,
+  lifecycle,
   ...workspace
 }: Omit<PracticeExerciseProps, "config"> & {
   config: RegistrationFixtureConfig;
 }) {
   const prefix = useId();
-  const [alias, setAlias] = useState("");
-  const [age, setAge] = useState("");
-  const [observation, setObservation] =
-    useState<ReturnType<typeof runSyntheticRegistration>>();
+  const [localDraft, setLocalDraft] = useState(blankRegistrationDraft);
+  const parsed = registrationDraftSchema.safeParse(lifecycle?.draft);
+  const form = lifecycle
+    ? (parsed.data ?? blankRegistrationDraft())
+    : localDraft;
+  const { alias, age, report, acknowledged, lastRun } = form;
+  const observation = lastRun
+    ? runSyntheticRegistration(config, lastRun)
+    : undefined;
   const [ran, setRan] = useState(false);
-  const [report, setReport] = useState(blank);
-  const [acknowledged, setAcknowledged] = useState<ReportRubricItem[]>([]);
   const [confirmed, setConfirmed] = useState(false);
+  const locked = lifecycle?.locked === true;
   const vi = workspace.locale === "vi";
   const language = vi ? 0 : 1;
   const draft = bugReportDraft(report);
@@ -89,53 +98,61 @@ function Sandbox({
       })
     : undefined;
 
-  function clearReview() {
-    setAcknowledged([]);
+  function edit(next: RegistrationDraftState) {
+    if (lifecycle) lifecycle.edit(next);
+    else setLocalDraft(next);
     setConfirmed(false);
   }
 
   function run() {
-    clearReview();
     setRan(true);
-    setObservation(
-      runSyntheticRegistration(config, {
-        alias,
-        age: /^\d{1,3}$/.test(age.trim()) ? Number(age) : undefined,
-      }),
-    );
+    const scenario = { alias: alias.trim(), age: Number(age.trim()) };
+    const valid =
+      /^\d{1,3}$/.test(age.trim()) &&
+      runSyntheticRegistration(config, scenario);
+    edit({ ...form, lastRun: valid ? scenario : null, acknowledged: [] });
   }
 
-  function clearObservation() {
-    setObservation(undefined);
+  function editInput(key: "alias" | "age", value: string) {
     setRan(false);
-    clearReview();
+    edit({ ...form, [key]: value, lastRun: null, acknowledged: [] });
   }
 
   function reset() {
-    setAlias("");
-    setAge("");
-    setReport(blank);
-    clearObservation();
+    setRan(false);
+    if (lifecycle) lifecycle.reset();
+    else edit(blankRegistrationDraft());
   }
 
   return (
     <PracticeWorkspace
       {...workspace}
       layout="split"
-      feedback={confirmed && outcome ? { kind: "result", outcome } : undefined}
+      feedback={
+        lifecycle
+          ? lifecycle.feedback
+          : confirmed && outcome
+            ? { kind: "result", outcome }
+            : undefined
+      }
       submit={{
         label: vi ? "Xác nhận tự đánh giá" : "Confirm self-assessment",
-        disabled: !outcome || confirmed,
+        disabled:
+          locked ||
+          lifecycle?.canSubmit === false ||
+          !outcome ||
+          (!lifecycle && confirmed),
         request: () => {
-          if (outcome) setConfirmed(true);
+          if (outcome && lifecycle) lifecycle.submit();
+          else if (outcome) setConfirmed(true);
         },
       }}
-      reset={{ request: reset }}
+      reset={{ request: reset, disabled: locked }}
       artifact={
         onArtifactRequest
           ? {
               label: vi ? "Gửi bản nháp báo cáo" : "Send report draft",
-              disabled: !draft,
+              disabled: locked || !draft,
               request: () => {
                 if (draft) onArtifactRequest(draft);
               },
@@ -158,10 +175,8 @@ function Sandbox({
           autoComplete="off"
           maxLength={32}
           value={alias}
-          onChange={(event) => {
-            setAlias(event.target.value);
-            clearObservation();
-          }}
+          disabled={locked}
+          onChange={(event) => editInput("alias", event.target.value)}
         />
       </div>
       <div className="tl-form-field">
@@ -175,14 +190,17 @@ function Sandbox({
           autoComplete="off"
           maxLength={3}
           value={age}
-          onChange={(event) => {
-            setAge(event.target.value);
-            clearObservation();
-          }}
+          disabled={locked}
+          onChange={(event) => editInput("age", event.target.value)}
         />
       </div>
       <div className="tl-actions">
-        <button type="button" className="tl-button secondary" onClick={run}>
+        <button
+          type="button"
+          className="tl-button secondary"
+          onClick={run}
+          disabled={locked}
+        >
           {vi ? "Chạy dữ liệu thử" : "Run sample"}
         </button>
       </div>
@@ -220,16 +238,22 @@ function Sandbox({
               maxLength={
                 field === "title" ? 120 : field === "steps" ? 2000 : 1000
               }
-              onChange={(event) => {
-                const value = event.target.value;
-                setReport((current) => ({ ...current, [field]: value }));
-                clearReview();
-              }}
+              disabled={locked}
+              onChange={(event) =>
+                edit({
+                  ...form,
+                  report: { ...report, [field]: event.target.value },
+                  acknowledged: [],
+                })
+              }
             />
           </div>
         ))}
       </div>
-      <fieldset className="practice-choice-set">
+      <fieldset
+        className="practice-choice-set"
+        disabled={locked || Boolean(lifecycle && !observation)}
+      >
         <legend>{vi ? "Tự kiểm tra báo cáo" : "Review your report"}</legend>
         {reportRubric.map((key) => (
           <label key={key}>
@@ -237,12 +261,10 @@ function Sandbox({
               type="checkbox"
               checked={acknowledged.includes(key)}
               onChange={() => {
-                setConfirmed(false);
-                setAcknowledged((items) =>
-                  items.includes(key)
-                    ? items.filter((item) => item !== key)
-                    : [...items, key],
-                );
+                const next = acknowledged.includes(key)
+                  ? acknowledged.filter((item) => item !== key)
+                  : [...acknowledged, key];
+                edit({ ...form, acknowledged: next });
               }}
             />
             {rubricLabels[key][language]}

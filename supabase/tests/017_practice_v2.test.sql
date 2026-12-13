@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path=extensions,public,pg_catalog;
-select plan(37);
+select plan(40);
 
 create function pg_temp.as_account(p_uid uuid,p_query text) returns jsonb
 language plpgsql as $$
@@ -189,5 +189,16 @@ select throws_ok($q$ select pg_temp.practice(523,'fixture-overlap','{"values":[4
 select is((select count(*) from private.operation_receipts where operation_type='SUBMIT_PRACTICE' and operation_stage='MUTATION'),
   56::bigint,'all accepted attempts leave one staged receipt, none added by replay');
 
+select is(pg_temp.as_account('00000000-0000-4000-8000-000000050001',
+  $$select api.get_artifact_detail('00000000-0000-4000-8000-000000050090')$$)#>>'{content,text}',
+  'Retained separately','owner may still read previously saved artifact after version change');
+select throws_ok($q$select pg_temp.as_account('00000000-0000-4000-8000-000000050002',
+  $$select api.get_artifact_detail('00000000-0000-4000-8000-000000050090')$$)$q$,
+  'P0001','NOT_FOUND','foreign Account cannot see an artifact body after retention');
+create temp table deleted_practice_artifact as select pg_temp.as_account('00000000-0000-4000-8000-000000050001',
+  $$select api.delete_artifact('00000000-0000-4000-8000-000000050091','00000000-0000-4000-8000-000000050090')$$) as body;
+select ok((select body->'deleted'='true'::jsonb from deleted_practice_artifact)
+  and not exists(select from platform.practice_artifacts where id='00000000-0000-4000-8000-000000050090'),
+  'explicit owner delete works independently of current registry and retained attempts');
 select * from finish();
 rollback;

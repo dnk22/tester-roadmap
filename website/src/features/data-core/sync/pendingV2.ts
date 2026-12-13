@@ -160,6 +160,42 @@ function samePayload(a: JsonObject[string], b: JsonObject[string]): boolean {
   );
 }
 
+/** Called with the common per-UID browser lock held by the dispatcher. */
+export async function firstTargetPending(tx: Transaction, userId: string) {
+  const rows = await tx
+    .table<TargetPendingRow, string>("pendingOperations")
+    .where("[userId+createdAt]")
+    .between([userId, 0], [userId, Number.MAX_SAFE_INTEGER], true, true)
+    .toArray();
+  return rows.toSorted(
+    (a, b) =>
+      a.createdAt - b.createdAt ||
+      (a.operationId < b.operationId
+        ? -1
+        : a.operationId > b.operationId
+          ? 1
+          : 0),
+  )[0];
+}
+
+export function sameTargetPendingClaim(
+  actual: TargetPendingRow,
+  claim: TargetPendingRow,
+) {
+  return (
+    actual.userId === claim.userId &&
+    actual.operationId === claim.operationId &&
+    actual.schemaVersion === claim.schemaVersion &&
+    actual.operationType === claim.operationType &&
+    actual.status === "SYNCING" &&
+    claim.status === "SYNCING" &&
+    actual.createdAt === claim.createdAt &&
+    actual.updatedAt === claim.updatedAt &&
+    actual.retryCount === claim.retryCount &&
+    samePayload(actual.payload, claim.payload)
+  );
+}
+
 type DraftExpectation = {
   key: string;
   updatedAt: number;

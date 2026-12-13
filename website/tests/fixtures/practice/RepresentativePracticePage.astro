@@ -23,7 +23,9 @@ const { fixture } = Astro.props;
 <StarlightPage
   frontmatter={{
     title: "Demo Practice Features",
-    description: "Technical WEB-05.4 fixture. No persistent writes.",
+    description: fixture.scenario.startsWith("persist-")
+      ? "Isolated WEB-05.5 browser persistence fixture. Synthetic data only."
+      : "Technical WEB-05.4 fixture. No persistent writes.",
     pagefind: false,
     head: [{ tag: "meta", attrs: { name: "robots", content: "noindex" } }],
   }}

@@ -9,7 +9,7 @@ const engines = createPracticeEngineRegistry<unknown>(
   representativePracticeEngines,
 );
 
-type AssessmentDefinition = Pick<
+export type AssessmentDefinition = Pick<
   PracticeDefinition,
   | "id"
   | "version"
@@ -20,6 +20,20 @@ type AssessmentDefinition = Pick<
   | "config"
   | "status"
 >;
+
+export function resolvePracticePersistence(definition: AssessmentDefinition) {
+  if (definition.status !== "published") return undefined;
+  const engine = engines.resolve(
+    definition.componentKey,
+    definition.engineVersion,
+  );
+  return engine?.assess &&
+    engine.draft &&
+    engine.type === definition.type &&
+    engine.assessmentMethod === definition.assessmentMethod
+    ? engine
+    : undefined;
+}
 
 /** Resolve only the published, code-owned engine and version for this envelope. */
 export function assessPracticeV2(
@@ -35,20 +49,14 @@ export function assessPracticeV2(
     submission.data.engineVersion !== definition.engineVersion
   )
     return undefined;
-  const engine = engines.resolve(
-    definition.componentKey,
-    definition.engineVersion,
+  const engine = resolvePracticePersistence(definition);
+  const assessed = engine?.assess?.(
+    definition.config,
+    submission.data.submission,
   );
   if (
-    !engine?.assess ||
-    engine.type !== definition.type ||
-    engine.assessmentMethod !== definition.assessmentMethod
-  )
-    return undefined;
-  const assessed = engine.assess(definition.config, submission.data.submission);
-  if (
     !assessed ||
-    assessed.outcome.assessmentMethod !== engine.assessmentMethod
+    assessed.outcome.assessmentMethod !== definition.assessmentMethod
   )
     return undefined;
   return {

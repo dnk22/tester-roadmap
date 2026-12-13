@@ -45,6 +45,21 @@ const boundary = {
   title: ["Phân tích giá trị biên", "Boundary Value Simulator"],
 } as const;
 
+const registration = {
+  componentKey: "registration-report",
+  config: {
+    minimumAliasLength: 3,
+    maximumAliasLength: 12,
+    minimumAge: 18,
+    maximumAge: 60,
+    defects: ["accept-short-alias", "reject-upper-age"],
+  },
+  title: [
+    "Đăng ký mô phỏng và báo cáo lỗi",
+    "Registration Sandbox and Bug Report",
+  ],
+} as const;
+
 export const representativeScenarios = {
   observation,
   "observation-no-notes": {
@@ -56,20 +71,10 @@ export const representativeScenarios = {
     ...boundary,
     config: { minimum: -4, maximum: 4, technique: "three-value" },
   },
-  registration: {
-    componentKey: "registration-report",
-    config: {
-      minimumAliasLength: 3,
-      maximumAliasLength: 12,
-      minimumAge: 18,
-      maximumAge: 60,
-      defects: ["accept-short-alias", "reject-upper-age"],
-    },
-    title: [
-      "Đăng ký mô phỏng và báo cáo lỗi",
-      "Registration Sandbox and Bug Report",
-    ],
-  },
+  registration,
+  "persist-observation": observation,
+  "persist-boundary": boundary,
+  "persist-registration": registration,
   twins: boundary,
 } as const;
 export type RepresentativeScenario = keyof typeof representativeScenarios;

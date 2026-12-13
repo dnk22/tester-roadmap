@@ -1,4 +1,5 @@
 import Dexie from "dexie";
+import { practiceScenarios } from "./practice.ts";
 import {
   DATA_DATABASE_NAME,
   DATA_DATABASE_STORES_V1,
@@ -1603,6 +1604,14 @@ async function runBlockedUpgrade() {
 }
 Object.assign(window, {
   testerlabV2: {
+    ...practiceScenarios({
+      target,
+      seedOwner: (db, owner) => metadata(db, owner, 2),
+      ids: id,
+      now: clock,
+      guest: stableGuestFence,
+      account: safeAccountFence,
+    }),
     safeUpgrade,
     refusesIncompatible,
     freshAndQueue,

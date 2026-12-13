@@ -26,6 +26,11 @@ try {
     "accountQuizTerminal",
     "accountQuizRetryAfter",
     "guestAssignmentFromWholeBank",
+    "guestPracticeRetention",
+    "guestPracticeRollback",
+    "accountPracticeRetry",
+    "accountWrongPracticeSelection",
+    "accountPracticeQueueCap",
   ]) {
     const context = await browser.newContext();
     const page = await open(context);
@@ -40,6 +45,87 @@ try {
     );
     assert.deepEqual(unexpected, []);
     console.log("PASS " + result);
+    await context.close();
+  }
+  for (const sameOwner of [true, false]) {
+    const context = await browser.newContext();
+    const first = await open(context);
+    const second = await open(context);
+    const draft = await first.evaluate(() =>
+      window.testerlabV2.seedGuestPracticeRace(),
+    );
+    if (sameOwner) {
+      const results = await Promise.all([
+        first.evaluate(
+          (input) => window.testerlabV2.raceGuestPractice(input),
+          draft,
+        ),
+        second.evaluate(
+          (input) => window.testerlabV2.raceGuestPractice(input),
+          draft,
+        ),
+      ]);
+      assert.deepEqual(results.map((item) => item.value?.kind).sort(), [
+        "ALREADY_PROCESSED",
+        "COMMITTED",
+      ]);
+    } else {
+      await second.evaluate(() => window.testerlabV2.moveGuestGeneration());
+      const response = await first.evaluate(
+        (input) => window.testerlabV2.raceGuestPractice(input),
+        draft,
+      );
+      assert.deepEqual(response, { ok: false, reason: "CANCELLED" });
+    }
+    assert.equal(
+      await first.evaluate(
+        (committed) => window.testerlabV2.verifyGuestPracticeRace(committed),
+        sameOwner,
+      ),
+      true,
+    );
+    console.log(
+      sameOwner
+        ? "PASS simultaneous Guest Practice in two tabs writes exactly once"
+        : "PASS Guest Practice cannot write after owner generation changes",
+    );
+    await context.close();
+  }
+  for (const sameOwner of [true, false]) {
+    const context = await browser.newContext();
+    const first = await open(context);
+    const second = await open(context);
+    await first.evaluate(() => window.testerlabV2.seedPracticeRace());
+    const pending = first.evaluate(() =>
+      window.testerlabV2.holdPracticeAccountReply(),
+    );
+    await first.waitForFunction(() => window.testerlabV2.practiceReplyReady());
+    const peer = await second.evaluate(() =>
+      window.testerlabV2.holdPracticeAccountReply(),
+    );
+    assert.deepEqual(peer, { ok: true, value: "IDLE" });
+    if (sameOwner)
+      await second.evaluate(() =>
+        window.testerlabV2.replaceDuringPracticeReply(),
+      );
+    else
+      await second.evaluate(() => window.testerlabV2.moveAccountGeneration());
+    await first.evaluate(() => window.testerlabV2.releasePracticeReply());
+    const result = await pending;
+    if (sameOwner) assert.ok(result.ok && result.value.kind === "CONFIRMED");
+    else assert.deepEqual(result, { ok: false, reason: "CANCELLED" });
+    assert.equal(
+      await second.evaluate(
+        (commit) => window.testerlabV2.verifyPracticeReply(commit),
+        sameOwner,
+      ),
+      true,
+    );
+    console.log(
+      sameOwner
+        ? "PASS one Practice sender across tabs; preserves newer draft and unrelated cache"
+        : "PASS previous Practice owner generation cannot clear newer queue/draft or cache",
+    );
     await context.close();
   }
   {

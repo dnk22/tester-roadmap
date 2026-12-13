@@ -26,6 +26,8 @@ import { tryBrowserQueueLock } from "../sync/pendingWorker.ts";
 import { planPendingRetry } from "../sync/retryPolicy.ts";
 import {
   admitTargetMutation,
+  firstTargetPending,
+  sameTargetPendingClaim,
   unpackTargetMutation,
   type TargetPendingRow,
 } from "../sync/pendingV2.ts";
@@ -39,9 +41,9 @@ import {
   type AccountQuizRpcResult,
 } from "./quizRpcContractsV2.ts";
 import {
-  DEFAULT_QUIZ_REQUEST_TIMEOUT_MS,
-  withQuizRequestDeadline,
-} from "./quizRequestDeadlineV2.ts";
+  DEFAULT_DATA_REQUEST_TIMEOUT_MS,
+  withDataRequestDeadline,
+} from "../sync/requestDeadlineV2.ts";
 
 const writeStores = ["metadata", "quizDrafts", "pendingOperations"];
 const cancelled = { ok: false, reason: "CANCELLED" } as const;
@@ -179,19 +181,7 @@ export async function claimTargetAccountQuiz(
       async (tx): Promise<TargetDataResult<PendingQuizClaim | null>> => {
         await assertTargetOwner(tx, fence);
         const table = tx.table<TargetPendingRow, string>("pendingOperations");
-        const rows = await table
-          .where("[userId+createdAt]")
-          .between([userId, 0], [userId, Number.MAX_SAFE_INTEGER], true, true)
-          .toArray();
-        const first = rows.toSorted(
-          (a, b) =>
-            a.createdAt - b.createdAt ||
-            (a.operationId < b.operationId
-              ? -1
-              : a.operationId > b.operationId
-                ? 1
-                : 0),
-        )[0];
+        const first = await firstTargetPending(tx, userId);
         if (
           !first ||
           first.operationType !== "SUBMIT_QUIZ" ||
@@ -224,21 +214,6 @@ export async function claimTargetAccountQuiz(
   } catch (error) {
     return { ok: false, reason: learningStorageError(error) };
   }
-}
-
-function sameRow(a: TargetPendingRow, b: TargetPendingRow) {
-  return (
-    a.userId === b.userId &&
-    a.operationId === b.operationId &&
-    a.schemaVersion === b.schemaVersion &&
-    a.operationType === b.operationType &&
-    a.status === "SYNCING" &&
-    b.status === "SYNCING" &&
-    a.updatedAt === b.updatedAt &&
-    a.createdAt === b.createdAt &&
-    a.retryCount === b.retryCount &&
-    JSON.stringify(a.payload) === JSON.stringify(b.payload)
-  );
 }
 
 function resultMatches(reply: AccountQuizRpcResult, claim: PendingQuizClaim) {
@@ -357,7 +332,8 @@ export async function reconcileTargetAccountQuiz(
         await assertTargetOwner(tx, fence);
         const pending = tx.table<TargetPendingRow, string>("pendingOperations");
         const actual = await pending.get(claim.row.operationId);
-        if (!actual || !sameRow(actual, claim.row)) return cancelled;
+        if (!actual || !sameTargetPendingClaim(actual, claim.row))
+          return cancelled;
         const affectedCacheKeys = await invalidateQuizCache(
           tx,
           claim.row.userId,
@@ -402,7 +378,7 @@ async function storeQuizDispatchFailure(
     await assertTargetOwner(tx, fence);
     const table = tx.table<TargetPendingRow, string>("pendingOperations");
     const current = await table.get(claim.row.operationId);
-    if (!current || !sameRow(current, claim.row)) return;
+    if (!current || !sameTargetPendingClaim(current, claim.row)) return;
     const retry = unsent
       ? {
           status: "PENDING" as const,
@@ -462,7 +438,7 @@ export async function dispatchOneTargetAccountQuiz(input: {
   };
   const userId = ownerId(fence);
   const now = input.now ?? Date.now;
-  const timeout = input.timeoutMs ?? DEFAULT_QUIZ_REQUEST_TIMEOUT_MS;
+  const timeout = input.timeoutMs ?? DEFAULT_DATA_REQUEST_TIMEOUT_MS;
   const idle = { ok: true, value: "IDLE" } as const;
   if (!userId || !Number.isSafeInteger(timeout) || timeout < 1) return invalid;
   if (!fence.isCurrent()) return cancelled;
@@ -489,7 +465,7 @@ export async function dispatchOneTargetAccountQuiz(input: {
           return idle;
         }
         const work = claim.value;
-        const result = await withQuizRequestDeadline(
+        const result = await withDataRequestDeadline(
           (abort) => send(work.submission, abort),
           timeout,
           signal,

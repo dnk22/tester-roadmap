@@ -1,17 +1,17 @@
-export const DEFAULT_QUIZ_REQUEST_TIMEOUT_MS = 8_000;
+export const DEFAULT_DATA_REQUEST_TIMEOUT_MS = 8_000;
 
-type StoppedQuizRequest = {
+type StoppedDataRequest = {
   ok: false;
   reason: "CANCELLED" | "NETWORK_ERROR";
   retryAfterAt?: never;
 };
 
 /** Unknown server outcome on timeout, explicit cancellation on caller abort. */
-export async function withQuizRequestDeadline<T>(
+export async function withDataRequestDeadline<T>(
   send: (signal: AbortSignal) => Promise<T>,
   timeoutMs: number,
   outer?: AbortSignal,
-): Promise<T | StoppedQuizRequest> {
+): Promise<T | StoppedDataRequest> {
   const controller = new AbortController();
   const abort = () => controller.abort();
   outer?.addEventListener("abort", abort, { once: true });
@@ -19,7 +19,7 @@ export async function withQuizRequestDeadline<T>(
   const timer = setTimeout(abort, timeoutMs);
   try {
     if (controller.signal.aborted) return { ok: false, reason: "CANCELLED" };
-    const stopped = new Promise<StoppedQuizRequest>((resolve) => {
+    const stopped = new Promise<StoppedDataRequest>((resolve) => {
       controller.signal.addEventListener(
         "abort",
         () =>
@@ -32,7 +32,7 @@ export async function withQuizRequestDeadline<T>(
     });
     return await Promise.race([
       Promise.resolve()
-        .then<T | StoppedQuizRequest>(() => {
+        .then<T | StoppedDataRequest>(() => {
           if (controller.signal.aborted)
             return {
               ok: false,
