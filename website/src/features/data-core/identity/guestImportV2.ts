@@ -220,7 +220,7 @@ type CompactImportPlan = {
 type ImportDecision =
   | FullImportPlan
   | CompactImportPlan
-  | { status: "too-large"; size: Size }
+  | { status: "too-large"; size: Size; consentKey: string }
   | { status: "invalid" };
 
 function validFence(fence: GuestImportFence) {
@@ -268,7 +268,13 @@ async function prepare(
         (row) => serverJsonbBytes(row.content) > ARTIFACT_BYTES,
       )
     )
-      return { plan: { status: "too-large", size } };
+      return {
+        plan: {
+          status: "too-large",
+          size,
+          consentKey: await snapshotConsentKey(fence, data, expected),
+        },
+      };
     const byId = new Map(data.quizAttempts.map((row) => [row.id, row]));
     const ordered = parsed.data.quizAttempts
       .toSorted(byOldestAttempt)
@@ -323,6 +329,7 @@ async function prepare(
           plan: {
             status: "too-large",
             size: measureGuestImport(data, expected),
+            consentKey,
           },
         };
     }
@@ -335,7 +342,8 @@ async function prepare(
       if (fits(reduced)) break;
     }
     const final = measureGuestImport(data, expected);
-    if (!fits(final)) return { plan: { status: "too-large", size: final } };
+    if (!fits(final))
+      return { plan: { status: "too-large", size: final, consentKey } };
     return {
       plan: {
         status: "compact",

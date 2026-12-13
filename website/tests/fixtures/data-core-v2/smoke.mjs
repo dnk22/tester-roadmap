@@ -15,6 +15,8 @@ try {
   };
   for (const scenario of [
     "safeUpgrade",
+    "targetOwnerBoundary",
+    "targetAuthRegistration",
     "refusesIncompatible",
     "freshAndQueue",
     "guestGradeFallback",

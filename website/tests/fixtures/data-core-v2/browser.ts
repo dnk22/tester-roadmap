@@ -40,6 +40,13 @@ import {
   editTargetQuizDraft,
 } from "../../../src/features/data-core/review/quizAssignmentDraftV2.ts";
 
+import type {
+  AuthState,
+  AuthUser,
+} from "../../../src/features/auth/authTypes.ts";
+import { createTargetAuthActions } from "../../../src/features/data-core/identity/targetAuthActions.ts";
+import { createBrowserTransitionHost } from "../../../src/features/data-core/identity/browserTransitionHost.ts";
+import { createTargetOwnerStorage } from "../../../src/features/data-core/identity/ownerStorageV2.ts";
 import { captureGuestBusinessDataV2 } from "../../../src/features/data-core/identity/remoteGuestImportV2.ts";
 import {
   planGuestImportV2,
@@ -98,6 +105,191 @@ async function reject(run: () => Promise<unknown>, detail: string) {
     rejected = true;
   }
   check(rejected, detail);
+}
+
+async function targetOwnerBoundary() {
+  const old = new UserDataDatabase();
+  await old.open();
+  old.close();
+
+  const view = target();
+  await view.open();
+  let counter = 2000;
+  const owners = createTargetOwnerStorage(view, () => id(++counter));
+  const unowned = await owners.read();
+  check(
+    unowned.activeOwner === null && unowned.generation === null,
+    "empty upgraded v1 cannot imitate an interrupted Account transition",
+  );
+  const guest = await owners.reconcile({ mode: "guest" });
+  check(
+    guest.activeOwner &&
+      guest.activeOwner.startsWith("guest:") &&
+      guest.generation,
+    "the actual Guest was not adopted",
+  );
+  const original: TargetOwnerFence = {
+    ownerKey: guest.activeOwner,
+    generation: guest.generation,
+    isCurrent: () => true,
+  };
+  await view.table("guestModuleQuizPasses").put({
+    moduleId: "module-1",
+    assessmentVersion: 1,
+    passedAt: clock,
+  });
+  const token = await owners.begin(guest, async (tx) => {
+    await assertTargetOwner(tx, original);
+    return tx.table("guestModuleQuizPasses").count();
+  });
+  check(token.snapshot === 1, "capture and generation fence must be atomic");
+  await reject(
+    () =>
+      view.transaction("r", "metadata", (tx) =>
+        assertTargetOwner(tx, original),
+      ),
+    "a source generation passed the barrier",
+  );
+  await reject(() => owners.begin(guest), "a stale owner moved the barrier");
+  const recovered = await owners.restore(token);
+  check(
+    recovered.guestId === guest.guestId &&
+      recovered.generation !== guest.generation &&
+      (await view.table("guestModuleQuizPasses").count()) === 1,
+    "declined transition did not preserve Guest data",
+  );
+  const second = await owners.begin(recovered);
+  const account = await owners.finish(second, {
+    mode: "account",
+    userId: id(4),
+  });
+  check(
+    account.activeOwner === accountOwner &&
+      account.guestId === null &&
+      (await view.table("guestModuleQuizPasses").count()) === 0,
+    "the v2 module pass survived an Account owner transition",
+  );
+  await reject(
+    () => owners.restore(second),
+    "a used Account barrier was restored",
+  );
+  view.close();
+  return "empty v1 upgrade, atomic v2 owner capture, stale fence and module-pass isolation";
+}
+
+async function targetAuthRegistration() {
+  const view = target();
+  await view.open();
+  const host = createBrowserTransitionHost();
+  try {
+    const owners = createTargetOwnerStorage(view);
+    const user: AuthUser = {
+      id: account,
+      email: "fixture@example.test",
+      displayName: "Fixture",
+    };
+    let state: AuthState = { status: "guest", user: null };
+    let attempts = 0;
+    let imports = 0;
+    let signsOut = 0;
+    const actions = createTargetAuthActions({
+      db: view,
+      storage: owners,
+      auth: {
+        state: () => state,
+        signIn: async () => ({ ok: false, reason: "authInvalidCredentials" }),
+        register: async (_fields, proofHash) => {
+          attempts++;
+          check(
+            /^[a-f0-9]{64}$/u.test(proofHash ?? ""),
+            "signup did not receive an in-memory registration proof hash",
+          );
+          const barrier = await owners.read();
+          check(
+            !barrier.activeOwner && barrier.guestId,
+            "Guest owner was not fenced before SDK signup",
+          );
+          state = { status: "authenticated", user };
+          return { ok: true, value: user };
+        },
+        signOut: async () => {
+          signsOut++;
+          state = { status: "guest", user: null };
+          return { ok: true, value: null };
+        },
+      },
+      expectation: { schemaVersion: 1, contentDigest: "a".repeat(64) },
+      exclusive: host.exclusive,
+      canAdopt: () => true,
+      boundaryChanged: () => {},
+      flushPending: async () => false,
+      newImport: () => async (args, isCurrent) => {
+        imports++;
+        check(isCurrent(), "registration import used an obsolete account");
+        check(
+          args.p_data.lessonProgress.length === 1 &&
+            args.p_schema_version === 2,
+          "did not freeze the actual v2 Guest snapshot",
+        );
+        return {
+          status: "IMPORTED",
+          importId: args.p_import_id,
+          importedAt: new Date(clock).toISOString(),
+        };
+      },
+    });
+    const ready = await actions.reconcile();
+    check(
+      ready.status === "READY" && ready.owner.activeOwner?.startsWith("guest:"),
+      "Guest not confirmed",
+    );
+    await view.table("guestLessonProgress").put({
+      lessonId: "lesson-1",
+      status: "IN_PROGRESS",
+      startedAt: clock,
+      completedAt: null,
+      lastAccessedAt: clock,
+      updatedAt: clock,
+    });
+    const fields = {
+      email: user.email,
+      password: "fixture-only-password",
+      displayName: user.displayName,
+    };
+    const registered = await actions.register(fields);
+    check(
+      registered.status === "READY" &&
+        registered.guestImport?.status === "IMPORTED" &&
+        registered.owner.activeOwner === accountOwner &&
+        attempts === 1 &&
+        imports === 1,
+      "exactly one verified Account signup/import did not commit",
+    );
+    check(
+      (await view.table("guestLessonProgress").count()) === 0,
+      "registration kept Guest rows under the Account owner",
+    );
+    check(
+      (await actions.register(fields)).status === "BLOCKED",
+      "existing Account was offered Guest import",
+    );
+    check(
+      (await actions.signOut()).status === "PENDING_DISCARD_REQUIRED" &&
+        signsOut === 0,
+      "unconfirmed queue was dropped before explicit approval",
+    );
+    const signedOut = await actions.signOut(true);
+    check(
+      signedOut.status === "READY" &&
+        signedOut.owner.activeOwner?.startsWith("guest:") &&
+        signedOut.owner.generation !== ready.owner.generation,
+      "explicit logout did not adopt a fresh Guest generation",
+    );
+    return "real IndexedDB/Auth boundary: atomic Guest capture, one-shot import and explicit pending discard";
+  } finally {
+    host.close();
+    view.close();
+  }
 }
 
 async function safeUpgrade() {
@@ -1757,6 +1949,8 @@ Object.assign(window, {
       account: safeAccountFence,
     }),
     safeUpgrade,
+    targetOwnerBoundary,
+    targetAuthRegistration,
     refusesIncompatible,
     freshAndQueue,
     seedGuestQuizRace,

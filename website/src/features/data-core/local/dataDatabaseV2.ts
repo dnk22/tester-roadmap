@@ -223,12 +223,15 @@ export function registerTargetDataSchema(
     .upgrade(async (tx) => {
       const { issues, owner } = await inspectV1ForTarget(tx, options?.catalog);
       if (issues.length || !owner) throw new TargetUpgradeBlocked(issues);
-      const newGeneration = (
-        options?.newGeneration ?? (() => crypto.randomUUID())
-      )();
+      // An unowned v1 database must not look like an interrupted Account
+      // transition. The schema-version fence alone invalidates old clients.
+      const newGeneration = owner.activeOwner
+        ? (options?.newGeneration ?? (() => crypto.randomUUID()))()
+        : null;
       if (
-        !isOperationId(newGeneration) ||
-        newGeneration === owner.dataGeneration
+        owner.activeOwner &&
+        (!isOperationId(newGeneration) ||
+          newGeneration === owner.dataGeneration)
       )
         throw new TargetUpgradeBlocked([{ store: "metadata", count: 1 }]);
       await tx.table("accountCache").clear();

@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "astro/zod";
-import type { Dexie } from "dexie";
+import type { Dexie, Transaction } from "dexie";
 import { jsonBytes } from "../history/historyV2.ts";
 import { learningStorageError } from "../learning/localLearning.ts";
 import {
@@ -39,34 +39,40 @@ const stores = {
   dailyActivity: "guestActivityDaily",
 } as const;
 
+const cancelled = { ok: false, reason: "CANCELLED" } as const;
+
+export async function readTargetGuestBusinessDataV2(
+  tx: Transaction,
+  fence: TargetOwnerFence,
+): Promise<TargetDataResult<GuestCaptureV2>> {
+  if (!fence.isCurrent()) return cancelled;
+  if (!fence.ownerKey.startsWith("guest:"))
+    return { ok: false, reason: "VALIDATION_ERROR" };
+  await assertTargetOwner(tx, fence);
+  const rows = await Promise.all(
+    Object.entries(stores).map(async ([field, store]) => [
+      field,
+      await tx.table(store).toArray(),
+    ]),
+  );
+  await assertTargetOwner(tx, fence);
+  const captured = guestCaptureV2Schema.safeParse(Object.fromEntries(rows));
+  return captured.success
+    ? { ok: true, value: captured.data }
+    : { ok: false, reason: "VALIDATION_ERROR" };
+}
+
 export async function captureGuestBusinessDataV2(
   db: Dexie,
   fence: TargetOwnerFence,
 ): Promise<TargetDataResult<GuestCaptureV2>> {
-  const cancelled = { ok: false, reason: "CANCELLED" } as const;
-  if (!fence.isCurrent()) return cancelled;
-  if (!fence.ownerKey.startsWith("guest:"))
-    return { ok: false, reason: "VALIDATION_ERROR" };
   try {
     const captured = await db.transaction(
       "r",
       ["metadata", ...Object.values(stores)],
-      async (tx) => {
-        await assertTargetOwner(tx, fence);
-        const rows = await Promise.all(
-          Object.entries(stores).map(async ([field, store]) => [
-            field,
-            await tx.table(store).toArray(),
-          ]),
-        );
-        await assertTargetOwner(tx, fence);
-        return guestCaptureV2Schema.safeParse(Object.fromEntries(rows));
-      },
+      (tx) => readTargetGuestBusinessDataV2(tx, fence),
     );
-    if (!fence.isCurrent()) return cancelled;
-    return captured.success
-      ? { ok: true, value: captured.data }
-      : { ok: false, reason: "VALIDATION_ERROR" };
+    return fence.isCurrent() ? captured : cancelled;
   } catch (error) {
     return fence.isCurrent()
       ? { ok: false, reason: learningStorageError(error) }
