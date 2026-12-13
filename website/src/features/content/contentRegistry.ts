@@ -175,7 +175,9 @@ export function createContentRegistryFromValidated(
     const previous = siblings[index - 1];
     const following = siblings[index + 1];
     const quiz =
-      lesson.entry.status === "published" ? quizPath(moduleId, locale) : undefined;
+      lesson.entry.status === "published"
+        ? quizPath(moduleId, locale)
+        : undefined;
     return {
       previous: previous ? { kind: "lesson" as const, lesson: previous } : null,
       next: following

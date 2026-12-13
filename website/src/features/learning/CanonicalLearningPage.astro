@@ -109,52 +109,52 @@ if (Astro.url.pathname !== route.path)
         <div slot="progress">
           {!draft && (
             <>
-                <div
-                  class="tl-actions"
-                  data-runtime-lesson={page.content.entry.id}
-                  hidden
+              <div
+                class="tl-actions"
+                data-runtime-lesson={page.content.entry.id}
+                hidden
+              >
+                <p class="tl-muted" data-runtime-lesson-status role="status"></p>
+                <button
+                  class="tl-button outline"
+                  type="button"
+                  data-runtime-lesson-bookmark
+                  disabled
+                  aria-pressed="false"
                 >
-                  <p class="tl-muted" data-runtime-lesson-status role="status"></p>
-                  <button
-                    class="tl-button outline"
-                    type="button"
-                    data-runtime-lesson-bookmark
-                    disabled
-                    aria-pressed="false"
-                  >
-                    {t("runtimeBookmarkLesson", locale)}
-                  </button>
-                  <p
-                    class="tl-muted"
-                    data-runtime-lesson-bookmark-status
-                    role="status"
-                    hidden
-                  ></p>
-                </div>
-                <aside
-                  class="tl-alert tl-alert-warning"
-                  data-runtime-lesson-open-notice
+                  {t("runtimeBookmarkLesson", locale)}
+                </button>
+                <p
+                  class="tl-muted"
+                  data-runtime-lesson-bookmark-status
                   role="status"
                   hidden
+                ></p>
+              </div>
+              <aside
+                class="tl-alert tl-alert-warning"
+                data-runtime-lesson-open-notice
+                role="status"
+                hidden
+              >
+                <p data-runtime-lesson-open-state="not-admitted" hidden>
+                  <UiText k="runtimeLessonOpenNotRecorded" />
+                </p>
+                <p data-runtime-lesson-open-state="pending" hidden>
+                  <UiText k="runtimeLessonOpenPending" />
+                </p>
+                <p data-runtime-lesson-open-state="unverified" hidden>
+                  <UiText k="runtimeLessonOpenUnverified" />
+                </p>
+                <button
+                  class="tl-button outline"
+                  type="button"
+                  data-runtime-lesson-open-retry
+                  hidden
                 >
-                  <p data-runtime-lesson-open-state="not-admitted" hidden>
-                    <UiText k="runtimeLessonOpenNotRecorded" />
-                  </p>
-                  <p data-runtime-lesson-open-state="pending" hidden>
-                    <UiText k="runtimeLessonOpenPending" />
-                  </p>
-                  <p data-runtime-lesson-open-state="unverified" hidden>
-                    <UiText k="runtimeLessonOpenUnverified" />
-                  </p>
-                  <button
-                    class="tl-button outline"
-                    type="button"
-                    data-runtime-lesson-open-retry
-                    hidden
-                  >
-                    <UiText k="runtimeLessonOpenRetry" />
-                  </button>
-                </aside>
+                  <UiText k="runtimeLessonOpenRetry" />
+                </button>
+              </aside>
             </>
           )}
         </div>
