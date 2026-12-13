@@ -1,13 +1,16 @@
 ---
-import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import LocalizedPage from "../pages/LocalizedPage.astro";
+import { localeFromPath } from "../../i18n/routing.ts";
+import { t } from "../../i18n/messages.ts";
+const locale = localeFromPath(Astro.url.pathname);
 import TechnicalIllustration from "../dashboard/TechnicalIllustration.astro";
 import AuthForm from "./AuthForm.astro";
 const { mode } = Astro.props as { mode: "login" | "register" };
 ---
 
-<StarlightPage
+<LocalizedPage
   frontmatter={{
-    title: mode === "login" ? "Đăng nhập" : "Đăng ký",
+    title: t(mode === "login" ? "loginTitle" : "registerTitle", locale),
     template: "splash",
     tableOfContents: false,
     pagefind: false,
@@ -27,7 +30,7 @@ const { mode } = Astro.props as { mode: "login" | "register" };
       <TechnicalIllustration variant="flow" />
     </div>
   </div>
-</StarlightPage>
+</LocalizedPage>
 
 <style>
   .auth-stage {

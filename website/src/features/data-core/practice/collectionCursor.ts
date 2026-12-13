@@ -78,6 +78,7 @@ export function bookmarkBoundary(
 
 export function artifactBoundary(
   input: ArtifactList = {},
+  ownerScope: readonly string[] = [],
 ): Boundary<ArtifactKey> | undefined {
   if (input.artifactType !== undefined && !isArtifactType(input.artifactType))
     return undefined;
@@ -87,6 +88,7 @@ export function artifactBoundary(
   if (n === undefined) return undefined;
   const scope = JSON.stringify([
     "artifacts",
+    ...ownerScope,
     input.practiceId ?? null,
     input.artifactType ?? null,
   ]);

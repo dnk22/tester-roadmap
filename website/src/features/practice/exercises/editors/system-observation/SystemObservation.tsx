@@ -1,4 +1,6 @@
+import { t } from "../../../../../i18n/messages.ts";
 import { useId, useState } from "react";
+import { observationDraftSchema } from "../../../core/practiceDraftModelV2.ts";
 import { PracticeWorkspace } from "../../../shared/PracticeWorkspace.tsx";
 import type { PracticeExerciseProps } from "../../../shared/practiceExercise.ts";
 import {
@@ -38,11 +40,16 @@ export default function SystemObservation({
 function Observation({
   config,
   onArtifactRequest,
+  lifecycle,
   ...workspace
 }: Omit<PracticeExerciseProps, "config"> & { config: ObservationConfig }) {
-  const [observed, setObserved] = useState<ObservationTopic[]>([]);
+  const [localObserved, setObserved] = useState<ObservationTopic[]>([]);
   const [complete, setComplete] = useState(false);
-  const [note, setNote] = useState("");
+  const [localNote, setNote] = useState("");
+  const persisted = observationDraftSchema.safeParse(lifecycle?.draft);
+  const observed = lifecycle ? (persisted.data?.observed ?? []) : localObserved;
+  const note = lifecycle ? (persisted.data?.note ?? "") : localNote;
+  const locked = lifecycle?.locked === true;
   const noteId = useId();
   const vi = workspace.locale === "vi";
   const result = completeObservation(config, { observed, confirmed: true });
@@ -59,17 +66,31 @@ function Observation({
       {...workspace}
       layout="standard"
       feedback={
-        complete && result ? { kind: "result", outcome: result } : undefined
+        lifecycle
+          ? lifecycle.feedback
+          : complete && result
+            ? { kind: "result", outcome: result }
+            : undefined
       }
       submit={{
         label: vi ? "Xác nhận đã quan sát" : "Confirm observations",
-        disabled: !result || complete,
+        disabled:
+          locked ||
+          lifecycle?.canSubmit === false ||
+          !result ||
+          (!lifecycle && complete),
         request: () => {
-          if (result) setComplete(true);
+          if (result && lifecycle) lifecycle.submit();
+          else if (result) setComplete(true);
         },
       }}
       reset={{
+        disabled: locked,
         request: () => {
+          if (lifecycle) {
+            lifecycle.reset();
+            return;
+          }
           setObserved([]);
           setNote("");
           setComplete(false);
@@ -78,8 +99,12 @@ function Observation({
       artifact={
         showNote
           ? {
-              label: vi ? "Gửi bản nháp ghi chú" : "Send note draft",
-              disabled: !draft,
+              label: lifecycle
+                ? t("practiceSaveNote", workspace.locale)
+                : vi
+                  ? "Gửi bản nháp ghi chú"
+                  : "Send note draft",
+              disabled: locked || !draft,
               request: () => {
                 if (draft) onArtifactRequest(draft);
               },
@@ -87,7 +112,7 @@ function Observation({
           : undefined
       }
     >
-      <fieldset className="practice-choice-set">
+      <fieldset className="practice-choice-set" disabled={locked}>
         <legend>{vi ? "Các mục đã tự quan sát" : "Items you observed"}</legend>
         {config.topics.map((topic) => (
           <label key={topic}>
@@ -95,12 +120,14 @@ function Observation({
               type="checkbox"
               checked={observed.includes(topic)}
               onChange={() => {
-                setComplete(false);
-                setObserved((items) =>
-                  items.includes(topic)
-                    ? items.filter((item) => item !== topic)
-                    : [...items, topic],
-                );
+                const next = observed.includes(topic)
+                  ? observed.filter((item) => item !== topic)
+                  : [...observed, topic];
+                if (lifecycle) lifecycle.edit({ observed: next, note });
+                else {
+                  setComplete(false);
+                  setObserved(next);
+                }
               }}
             />
             <span>{prompts[topic][vi ? 0 : 1]}</span>
@@ -118,7 +145,12 @@ function Observation({
             rows={3}
             maxLength={2000}
             value={note}
-            onChange={(event) => setNote(event.target.value)}
+            disabled={locked}
+            onChange={(event) => {
+              if (lifecycle)
+                lifecycle.edit({ observed, note: event.target.value });
+              else setNote(event.target.value);
+            }}
           />
           <small>
             {vi

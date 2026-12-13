@@ -1,0 +1,23 @@
+.tl-quiz-integration {
+  display: grid;
+  gap: 0.75rem;
+}
+.tl-quiz-integration > button {
+  justify-self: start;
+}
+.quiz-attempt-state {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: var(--radius-md, 0.5rem);
+}
+.quiz-attempt-state > * {
+  margin-block: 0.25rem;
+}
+.quiz-history-attempts {
+  display: grid;
+  gap: 0.75rem;
+  padding-inline-start: 1.25rem;
+}
+.quiz-history-attempts > li > button {
+  margin-inline-start: 0.75rem;
+}

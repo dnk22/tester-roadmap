@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import CanonicalLearningPage from "../../features/learning/CanonicalLearningPage.astro";
+import { loadCanonicalSite } from "../../features/content/loadCanonicalSite.ts";
+
+export const getStaticPaths = (async () => {
+  const { routes } = await loadCanonicalSite();
+  return routes.map((route) => ({
+    params: { canonical: route.path.slice("/learn/".length, -1) },
+    props: { route },
+  }));
+}) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { route } = Astro.props;
+---
+
+<CanonicalLearningPage {route} />

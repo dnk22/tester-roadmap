@@ -298,9 +298,9 @@ try {
       });
       assert.equal(
         await practice
-          .getByRole("link", { name: "Demo kiểm thử dữ liệu biên" })
+          .getByRole("link", { name: "Danh mục thực hành (fixture)" })
           .getAttribute("href"),
-        "/practice/demo/",
+        "/practice/",
       );
       assert.equal(await practice.getByRole("link").count(), 1);
 

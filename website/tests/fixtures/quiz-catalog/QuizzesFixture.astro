@@ -1,0 +1,11 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import QuizCatalogFixture from "./QuizCatalogFixture.tsx";
+Astro.locals.canonicalArea = "quizzes";
+---
+
+<StarlightPage
+  frontmatter={{ title: "Ôn tập", pagefind: false, tableOfContents: false }}
+>
+  <QuizCatalogFixture client:load />
+</StarlightPage>

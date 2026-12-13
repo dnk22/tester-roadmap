@@ -33,6 +33,11 @@ export function chapterQuizPath(
   return learningPath(locale, domainSlug, moduleSlug, CHAPTER_QUIZ_SEGMENT);
 }
 
+/** Only use with a slug from the validated practice registry. */
+export function practicePath(slug: string, locale: Locale = "vi") {
+  return areaPath("practice", locale) + slug + "/";
+}
+
 export function filteredAreaPath(
   area: FilterArea,
   { domainId, moduleId, lessonId }: ContentFilters,
@@ -45,3 +50,14 @@ export function filteredAreaPath(
   const query = params.toString();
   return areaPath(area, locale) + (query ? "?" + query : "");
 }
+
+/** Unapproved aliases must not resurrect routes removed at coordinated cutover. */
+export const retiredContentPaths = [
+  "/getting-started/",
+  "/roadmap/",
+  "/learn/demo/",
+  "/learn/demo-markdown/",
+  "/review/",
+  "/review/demo/",
+  "/practice/demo/",
+] as const;

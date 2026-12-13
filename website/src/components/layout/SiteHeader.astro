@@ -1,4 +1,10 @@
 ---
+import {
+  localeFromPath,
+  pathForLocale,
+  withoutLocale,
+} from "../../i18n/routing.ts";
+import { t } from "../../i18n/messages.ts";
 import { Menu, ArrowLeft } from "@lucide/astro";
 import BrandLogo from "./BrandLogo.astro";
 import HeaderSearch from "./HeaderSearch.astro";
@@ -11,8 +17,9 @@ import Button from "../ui/Button.astro";
 import UiText from "../ui/UiText.astro";
 
 const path = Astro.url.pathname;
-const bare = ["/login/", "/register/"].includes(path);
-const home = path === "/";
+const locale = localeFromPath(path);
+const bare = ["/login/", "/register/"].includes(withoutLocale(path));
+const home = withoutLocale(path) === "/";
 const showNav = !bare && !home;
 ---
 
@@ -23,7 +30,7 @@ const showNav = !bare && !home;
         class="drawer-trigger"
         variant="ghost"
         data-open-menu
-        label="Mở menu"
+        label={t("menu", locale)}
         data-ui-aria="menu"
         aria-haspopup="dialog"
         aria-controls="site-menu"
@@ -41,11 +48,11 @@ const showNav = !bare && !home;
   <div class="tools">
     {bare ? (
       <Button
-        href="/"
+        href={pathForLocale("/", locale)}
         variant="outline"
         class="back-home"
         data-ui-aria="home"
-        aria-label="Về trang chủ"
+        aria-label={t("home", locale)}
       >
         <ArrowLeft size={16} aria-hidden="true" />
         <UiText k="home" />

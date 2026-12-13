@@ -1,31 +1,44 @@
 import { auth } from "../../auth/authRuntime.ts";
 import type { LoginCredentials, Registration } from "../../auth/authTypes.ts";
 import type { MessageKey } from "../../../i18n/messages.ts";
-import type { DataRuntime } from "../dataRuntime.ts";
+import {
+  getTargetRuntime,
+  getTargetStorageIssue,
+} from "../startTargetRuntimeV2.ts";
 
-const lifecycle = () =>
-  import("../dataRuntime.ts").then(({ getBrowserDataRuntime }) =>
-    getBrowserDataRuntime(),
-  );
-
+type Runtime = NonNullable<Awaited<ReturnType<typeof getTargetRuntime>>>;
+type Result = Awaited<ReturnType<Runtime["register"]>>;
+type Consent = Extract<Result, { status: "REGISTRATION_CONSENT" }>["plan"];
 type Outcome =
   { ok: true; notice?: MessageKey } | { ok: false; reason: MessageKey };
 
-function failure(
-  result: Awaited<ReturnType<DataRuntime["host"]["signIn"]>> | undefined,
-): Outcome {
+function failure(result: Result | undefined): Outcome {
   if (result?.status === "REJECTED")
     return { ok: false, reason: result.reason };
   if (result?.status === "READY" && result.authFailure)
     return { ok: false, reason: result.authFailure };
-  return { ok: false, reason: "dataBlocked" };
+  if (
+    result?.status === "CONSENT_CHANGED" ||
+    result?.status === "REGISTRATION_CONSENT"
+  )
+    return { ok: false, reason: "importConsentChanged" };
+  const issue = getTargetStorageIssue();
+  return {
+    ok: false,
+    reason:
+      issue === "incompatible-data"
+        ? "runtimeStorageIncompatible"
+        : issue === "unavailable"
+          ? "runtimeStorageUnavailable"
+          : "dataBlocked",
+  };
 }
 
 export async function signInWithData(
   fields: LoginCredentials,
 ): Promise<Outcome> {
-  const runtime = await lifecycle();
-  const result = await runtime?.host.signIn(fields);
+  const runtime = await getTargetRuntime();
+  const result = await runtime?.signIn(fields);
   if (
     result?.status === "READY" &&
     !result.authFailure &&
@@ -37,26 +50,29 @@ export async function signInWithData(
 
 export async function registerWithData(
   fields: Registration,
-  approveDiscard: () => boolean,
+  approve: (plan: Consent) => boolean,
 ): Promise<Outcome> {
-  const runtime = await lifecycle();
-  let result = await runtime?.host.register(fields);
-  if (result?.status === "SNAPSHOT_TOO_LARGE") {
-    if (!approveDiscard()) return { ok: false, reason: "importLimit" };
-    result = await runtime?.host.register(fields, true);
+  const runtime = await getTargetRuntime();
+  let result = await runtime?.register(fields);
+  if (result?.status === "REGISTRATION_CONSENT") {
+    const { plan } = result;
+    if (!approve(plan)) return { ok: false, reason: "importConsentCancelled" };
+    result = await runtime?.register(fields, {
+      kind: plan.status,
+      key: plan.consentKey,
+    });
   }
   if (
     result?.status === "READY" &&
     !result.authFailure &&
     auth.store.getState().status === "authenticated"
   ) {
-    const status = result.guestImport?.status;
-    return {
-      ok: true,
-      ...(result.oversizedGuestDiscarded || (status && status !== "IMPORTED")
-        ? { notice: "importIncomplete" as const }
-        : {}),
-    };
+    if (
+      result.withoutImport ||
+      (result.guestImport && result.guestImport.status !== "IMPORTED")
+    )
+      return { ok: true, notice: "importIncomplete" };
+    return { ok: true };
   }
   return failure(result);
 }
@@ -64,11 +80,11 @@ export async function registerWithData(
 export async function signOutWithData(
   approveDiscard: () => boolean,
 ): Promise<Outcome> {
-  const runtime = await lifecycle();
-  let result = await runtime?.host.signOut();
+  const runtime = await getTargetRuntime();
+  let result = await runtime?.signOut();
   if (result?.status === "PENDING_DISCARD_REQUIRED") {
     if (!approveDiscard()) return { ok: false, reason: "syncPending" };
-    result = await runtime?.host.signOut(true);
+    result = await runtime?.signOut(true);
   }
   if (
     result?.status === "READY" &&

@@ -49,6 +49,8 @@ export type QuizMarkdownNode =
 export type LocalizedMarkdown = Readonly<{
   vi: readonly QuizMarkdownNode[];
   en?: readonly QuizMarkdownNode[];
+  /** Guest history can only retain the actual rendered language. */
+  originalLocale?: "en";
 }>;
 
 export type QuestionPresentation = Readonly<{
@@ -70,6 +72,7 @@ export type QuizWorkspaceResult = Readonly<{
 
 export type QuizBookmarkControls = {
   questionIds: readonly string[];
+  busy?: boolean;
   onChange: (questionId: string, bookmarked: boolean) => void;
 };
 
@@ -82,14 +85,20 @@ export type QuizWorkspaceProps = {
   onSubmit: (request: {
     attemptId: string;
     answers: { questionId: string; selectedAnswerIds: string[] }[];
-  }) => Promise<QuizWorkspaceResult>;
+  }) => Promise<QuizWorkspaceResult | undefined>;
+  locked?: boolean;
+  focusOnOpen?: boolean;
+  confirmed?: QuizWorkspaceResult;
   // Caller owns generation and supplies a new assignment ID; no silent resampling.
   onRetry?: () => Promise<void>;
   bookmarks?: QuizBookmarkControls;
   resolveInternalHref?: (path: string) => string | undefined;
+  resolveLessonHref?: (lessonId: string) => string | undefined;
 };
 
 export function localizedMarkdown(content: LocalizedMarkdown, locale: Locale) {
+  if (content.originalLocale === "en" && content.en)
+    return { nodes: content.en, locale: "en", fallback: false } as const;
   return locale === "en" && content.en
     ? ({ nodes: content.en, locale: "en", fallback: false } as const)
     : ({ nodes: content.vi, locale: "vi", fallback: locale === "en" } as const);
@@ -114,7 +123,7 @@ export function selectQuestionPresentation(
     ]),
   );
   const inEnglish =
-    locale === "en" &&
+    (locale === "en" || prompt.originalLocale === "en") &&
     !!prompt.en &&
     Object.values(options).every((option) => !!option.en);
   return {

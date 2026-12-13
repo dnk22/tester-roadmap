@@ -14,9 +14,17 @@
     "validate:content": "astro sync",
     "test": "node --test tests/*.test.ts tests/*.test.mjs",
     "smoke": "node scripts/smoke.mjs",
-    "smoke:auth": "node scripts/smoke-auth.mjs",
-    "smoke:data-core": "node scripts/smoke-data-core.mjs",
-    "smoke:data-schema": "node scripts/smoke-data-schema.mjs"
+    "verify:artifact": "node scripts/verify-target-artifact.mjs",
+    "content:manifest": "node scripts/content/generate-manifest.mjs",
+    "content:sync": "node scripts/content/publication.mjs manifest",
+    "questions:import": "node scripts/content/publication.mjs bank",
+    "smoke:canonical": "node tests/fixtures/canonical-site/smoke.mjs",
+    "smoke:quiz-catalog": "node tests/fixtures/quiz-catalog/smoke.mjs",
+    "smoke:practice-catalog": "node tests/fixtures/practice-catalog/smoke.mjs",
+    "smoke:quiz-integration": "node tests/fixtures/quiz-integration/smoke.mjs",
+    "smoke:practice-integration": "node tests/fixtures/practice-integration/smoke.mjs",
+    "smoke:routed-locale": "node tests/fixtures/routed-locale/smoke.mjs",
+    "smoke:routed-auth": "node tests/fixtures/routed-locale/auth.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",

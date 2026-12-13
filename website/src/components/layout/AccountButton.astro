@@ -1,18 +1,23 @@
 ---
+import { t } from "../../i18n/messages.ts";
+import { localeFromPath, pathForLocale } from "../../i18n/routing.ts";
+const locale = localeFromPath(Astro.url.pathname);
+const home = pathForLocale("/", locale);
 import { LogOut, UserRound } from "@lucide/astro";
 import Button from "../ui/Button.astro";
 import Dropdown from "../ui/Dropdown.astro";
 import UiText from "../ui/UiText.astro";
 ---
 
-<div class="account-control" data-account-control>
+<div class="account-control" data-account-control data-account-home={home}>
   <div data-account-guest>
     <Button
-      href="/login/"
+      href={pathForLocale("/login/", locale)}
       variant="outline"
       class="account-link"
+      data-login-return
       data-ui-aria="login"
-      aria-label="Đăng nhập"
+      aria-label={t("login", locale)}
     >
       <UserRound size={18} aria-hidden="true" />
       <UiText k="login" />
@@ -25,7 +30,11 @@ import UiText from "../ui/UiText.astro";
     aria-hidden="true"
   ></span>
   <div data-account-session hidden>
-    <Dropdown id="site-account" label="Tài khoản" class="account-dropdown">
+    <Dropdown
+      id="site-account"
+      label={t("accountMenu", locale)}
+      class="account-dropdown"
+    >
       <UserRound slot="trigger" size={18} aria-hidden="true" />
       <div class="identity">
         <strong data-account-name></strong>
@@ -42,7 +51,7 @@ import UiText from "../ui/UiText.astro";
     class="tl-button secondary"
     data-account-retry
     data-ui-aria="retrySession"
-    aria-label="Kiểm tra lại phiên đăng nhập"
+    aria-label={t("retrySession", locale)}
     hidden
   >
     <UserRound size={18} aria-hidden="true" />
@@ -56,7 +65,7 @@ import UiText from "../ui/UiText.astro";
   import type { MessageKey } from "../../i18n/messages.ts";
   import { translate } from "../../i18n/client.ts";
 
-  const root = document.querySelector("[data-account-control]");
+  const root = document.querySelector<HTMLElement>("[data-account-control]");
   const guest = root?.querySelector<HTMLElement>("[data-account-guest]");
   const pending = root?.querySelector<HTMLElement>("[data-account-pending]");
   const session = root?.querySelector<HTMLElement>("[data-account-session]");
@@ -125,7 +134,7 @@ import UiText from "../ui/UiText.astro";
       );
       const localSessionEnded = auth.store.getState().status === "guest";
       if (result.ok && localSessionEnded) {
-        location.assign("/");
+        location.assign(root?.dataset.accountHome ?? "/");
         return;
       }
       busy = false;

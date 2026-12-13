@@ -50,7 +50,8 @@ const captureNodes: RehypePlugin = () => (tree, file) => {
   if (frontmatter) frontmatter.quizNodes = tree.children.flatMap(project);
 };
 
-// Build/server side only: the island receives projected nodes, not HTML or a parser.
+// The same safe structural projection serves build fixtures and lazy runtime Quiz content.
+// Never use the generated HTML as input to the UI.
 let renderer: ReturnType<typeof createMarkdownProcessor> | undefined;
 
 export async function prepareQuizMarkdown(

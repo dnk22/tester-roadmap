@@ -1,16 +1,23 @@
 ---
+import { localeFromPath } from "../../i18n/routing.ts";
+import { t } from "../../i18n/messages.ts";
 import { Sun, Moon, Monitor } from "@lucide/astro";
 import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
 import Dropdown from "../ui/Dropdown.astro";
 import DropdownItem from "../ui/DropdownItem.astro";
 import UiText from "../ui/UiText.astro";
+const locale = localeFromPath(Astro.url.pathname);
 ---
 
 <div class="theme-selector" data-theme-control>
   <div hidden data-native-theme>
     <ThemeSelect />
   </div>
-  <Dropdown id="theme-options" label="Giao diện" class="theme-dropdown">
+  <Dropdown
+    id="theme-options"
+    label={t("theme", locale)}
+    class="theme-dropdown"
+  >
     <Fragment slot="trigger">
       <span data-theme-icon="light">
         <Sun size={18} aria-hidden="true" />
@@ -46,7 +53,6 @@ import UiText from "../ui/UiText.astro";
   </Dropdown>
 </div>
 <script>
-  import { LOCALE_CHANGED } from "../../i18n/locales.ts";
   import { translate } from "../../i18n/client.ts";
   const root = document.querySelector<HTMLElement>("[data-theme-control]");
   const select = root?.querySelector<HTMLSelectElement>("select");
@@ -80,7 +86,6 @@ import UiText from "../ui/UiText.astro";
       }
     });
     select.addEventListener("change", update);
-    window.addEventListener(LOCALE_CHANGED, update);
     customElements.whenDefined("starlight-theme-select").then(update);
     update();
   }

@@ -16,7 +16,7 @@ const items = [
 <nav aria-label={t("breadcrumb", locale)}>
   <ol class="crumbs">
     {items.map((item) => (
-      <li>
+      <li data-pagefind-ignore={item.locale !== locale ? "all" : undefined}>
         {item.href ? (
           <a href={item.href} lang={item.locale}>
             {item.title}

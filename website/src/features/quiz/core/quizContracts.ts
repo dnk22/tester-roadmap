@@ -1,4 +1,3 @@
-import type { createContentRegistry } from "../../content/contentRegistry.ts";
 import type {
   ISODateTime,
   MutationResult,
@@ -14,10 +13,17 @@ import type {
 } from "./quizSchemas.ts";
 
 export type QuizPurpose = CreateQuizRequest["purpose"];
-export type QuizCurriculum = Pick<
-  ReturnType<typeof createContentRegistry>,
-  "resolveDomain" | "resolveModule" | "resolveLesson" | "listLessons"
->;
+/** Small published ancestry surface used for eligibility, never answer data. */
+export type QuizCurriculum = {
+  resolveDomain(id: string): { entry: { id: string } } | undefined;
+  resolveModule(
+    id: string,
+  ): { entry: { id: string; domainId: string } } | undefined;
+  resolveLesson(
+    id: string,
+  ): { entry: { id: string; moduleId: string } } | undefined;
+  listLessons(moduleId: string): readonly { entry: { id: string } }[];
+};
 
 export type QuestionFacts = {
   lastResult?: QuestionProgress["lastResult"];

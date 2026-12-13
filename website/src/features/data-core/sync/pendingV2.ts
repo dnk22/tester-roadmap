@@ -160,6 +160,42 @@ function samePayload(a: JsonObject[string], b: JsonObject[string]): boolean {
   );
 }
 
+/** Called with the common per-UID browser lock held by the dispatcher. */
+export async function firstTargetPending(tx: Transaction, userId: string) {
+  const rows = await tx
+    .table<TargetPendingRow, string>("pendingOperations")
+    .where("[userId+createdAt]")
+    .between([userId, 0], [userId, Number.MAX_SAFE_INTEGER], true, true)
+    .toArray();
+  return rows.toSorted(
+    (a, b) =>
+      a.createdAt - b.createdAt ||
+      (a.operationId < b.operationId
+        ? -1
+        : a.operationId > b.operationId
+          ? 1
+          : 0),
+  )[0];
+}
+
+export function sameTargetPendingClaim(
+  actual: TargetPendingRow,
+  claim: TargetPendingRow,
+) {
+  return (
+    actual.userId === claim.userId &&
+    actual.operationId === claim.operationId &&
+    actual.schemaVersion === claim.schemaVersion &&
+    actual.operationType === claim.operationType &&
+    actual.status === "SYNCING" &&
+    claim.status === "SYNCING" &&
+    actual.createdAt === claim.createdAt &&
+    actual.updatedAt === claim.updatedAt &&
+    actual.retryCount === claim.retryCount &&
+    samePayload(actual.payload, claim.payload)
+  );
+}
+
 type DraftExpectation = {
   key: string;
   updatedAt: number;
@@ -231,16 +267,20 @@ export async function admitTargetMutation(
         draft.data.updatedAt !== expected.updatedAt ||
         draft.data.attemptId !== packed.operationId ||
         draft.data.expiresAt <= now ||
-        now < draft.data.updatedAt ||
+        now < draft.data.createdAt ||
         draft.data.submissionState !== "EDITING" ||
         !matchesAssignmentAnswers(
           draft.data.questions,
           mutation.input.answers,
         ) ||
-        !mutation.input.answers.every((answer) =>
+        !mutation.input.answers.every((answer, index) =>
           samePayload(
             answer.selectedAnswerIds,
-            draft.data.answers[answer.questionId] ?? [],
+            draft.data.questions[index]?.options
+              .filter(({ id }) =>
+                draft.data.answers[answer.questionId]?.includes(id),
+              )
+              .map(({ id }) => id) ?? [],
           ),
         )
       )
@@ -249,7 +289,14 @@ export async function admitTargetMutation(
       await drafts.put({
         ...draft.data,
         submissionState: "SUBMIT_PENDING",
-        updatedAt: now,
+        answers: Object.fromEntries(
+          mutation.input.answers.map(({ questionId, selectedAnswerIds }) => [
+            questionId,
+            selectedAnswerIds,
+          ]),
+        ),
+        // An edit may advance the compare-and-swap token within one clock tick.
+        updatedAt: Math.max(now, draft.data.updatedAt),
       });
     } else if (mutation.kind === "SUBMIT_PRACTICE") {
       if (!expected || expected.key !== mutation.input.practiceId)

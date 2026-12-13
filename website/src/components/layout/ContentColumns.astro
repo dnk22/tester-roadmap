@@ -1,11 +1,8 @@
 ---
-import { getSection } from "../../config/navigation.ts";
-const section = getSection(Astro.url.pathname);
+const section = Astro.locals.canonicalArea;
 ---
 
-<div
-  class:list={["content-columns", { workspace: section?.id === "practice" }]}
->
+<div class:list={["content-columns", { workspace: section === "practice" }]}>
   <slot name="right-sidebar" />
   <div class="content-body">
     <slot />

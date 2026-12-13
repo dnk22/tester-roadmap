@@ -1,0 +1,86 @@
+---
+import { localeFromPath, pathForLocale } from "../../i18n/routing.ts";
+import Button from "../ui/Button.astro";
+import Card from "../ui/Card.astro";
+import UiText from "../ui/UiText.astro";
+import ProgressSummary from "./ProgressSummary.astro";
+import type {
+  ConfirmedProgress,
+  PublishedProgressTotals,
+} from "./confirmedProgress.ts";
+
+interface Props {
+  catalog: PublishedProgressTotals;
+  confirmed?: ConfirmedProgress;
+}
+const { catalog, confirmed } = Astro.props;
+---
+
+<div class="progress-page">
+  <ProgressSummary {catalog} {confirmed} showLink={false} />
+  <Card aria-labelledby="confirmed-activity-title">
+    <h2 id="confirmed-activity-title">
+      <UiText k="canonicalActivity" />
+    </h2>
+    <p class="tl-muted" data-runtime-activity-status>
+      <UiText k="canonicalProgressUnavailable" />
+    </p>
+    <dl data-runtime-activity hidden>
+      <div>
+        <dt>
+          <UiText k="confirmedQuizSubmissions" />
+        </dt>
+        <dd data-runtime-activity-value="quizSubmissions">—</dd>
+      </div>
+      <div>
+        <dt>
+          <UiText k="confirmedPracticeSubmissions" />
+        </dt>
+        <dd data-runtime-activity-value="practiceSubmissions">—</dd>
+      </div>
+    </dl>
+  </Card>
+  <Card aria-labelledby="confirmed-history-title">
+    <h2 id="confirmed-history-title">
+      <UiText k="canonicalHistory" />
+    </h2>
+    <slot name="history">
+      <p class="tl-muted">
+        <UiText k="canonicalProgressUnavailable" />
+      </p>
+    </slot>
+  </Card>
+  <Button
+    href={pathForLocale("/learn/", localeFromPath(Astro.url.pathname))}
+    variant="secondary"
+  >
+    <UiText k="continueStudy" />
+  </Button>
+</div>
+
+<style>
+  .progress-page {
+    display: grid;
+    gap: 20px;
+  }
+  [data-runtime-activity] {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+  [data-runtime-activity][hidden] {
+    display: none;
+  }
+  [data-runtime-activity] div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  [data-runtime-activity] dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-page > :global(a) {
+    justify-self: start;
+  }
+</style>

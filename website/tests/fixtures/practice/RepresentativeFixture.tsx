@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from "react";
 import { useLocale } from "../../../src/i18n/useLocale.ts";
 import { representativePracticeEngines } from "../../../src/features/practice/registry/representativePracticeEngines.ts";
 import type { PracticeArtifactDraft } from "../../../src/features/practice/shared/practiceExercise.ts";
+import PersistentGuestPracticeFixture from "./PersistentGuestPracticeFixture.tsx";
 import type { RepresentativeFixtureData } from "./representativeFixtureData.ts";
 
 const features = new Map(
@@ -39,6 +40,14 @@ function FixtureInstance({ fixture }: { fixture: RepresentativeFixtureData }) {
       <p>{vi ? "Hoạt động chưa sẵn sàng." : "This activity is unavailable."}</p>
     );
 
+  if (fixture.scenario.startsWith("persist-"))
+    return (
+      <PersistentGuestPracticeFixture
+        Feature={Feature}
+        view={view}
+        locale={locale}
+      />
+    );
   return (
     <section>
       <Suspense

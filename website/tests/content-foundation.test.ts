@@ -535,6 +535,11 @@ test("routes: canonicalizes scoped filters and rejects wrong, archived and unsup
   assert.equal(registry.filterPath("quizzes", { domainId: "" }), undefined);
   assert.equal(
     registry.filterPath("practice", { lessonId: lesson.id }),
-    undefined,
+    "/practice/?domain=" +
+      topic.id +
+      "&module=" +
+      chapter.id +
+      "&lesson=" +
+      lesson.id,
   );
 });

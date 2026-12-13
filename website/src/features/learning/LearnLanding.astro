@@ -1,0 +1,57 @@
+---
+import Card from "../../components/ui/Card.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
+import UiText from "../../components/ui/UiText.astro";
+import { t } from "../../i18n/messages.ts";
+import { localeFromPath } from "../../i18n/routing.ts";
+import type { CanonicalSite } from "../content/canonicalSite.ts";
+import { loadCanonicalSite } from "../content/loadCanonicalSite.ts";
+interface Props {
+  site?: Pick<CanonicalSite, "registry">;
+}
+const { site } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const topics = (site ?? (await loadCanonicalSite())).registry.listDomains(
+  locale,
+);
+---
+
+{topics.length ? (
+  <ul class="topics" aria-label={t("canonicalTopics", locale)}>
+    {topics.map(({ entry, href, contentLocale }) => (
+      <li>
+        <Card
+          lang={contentLocale}
+          data-pagefind-ignore={contentLocale !== locale ? "all" : undefined}
+        >
+          <h2>
+            <a href={href}>{entry.title}</a>
+          </h2>
+          <p>{entry.description}</p>
+        </Card>
+      </li>
+    ))}
+  </ul>
+) : (
+  <EmptyState>
+    <p>
+      <UiText k="canonicalNoTopics" />
+    </p>
+  </EmptyState>
+)}
+
+<style>
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .topics :is(li, h2) {
+    margin: 0;
+  }
+  .topics p {
+    margin-block: 0.5rem 0;
+  }
+</style>

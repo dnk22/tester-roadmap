@@ -4,8 +4,8 @@ import { createClient } from "@supabase/supabase-js";
 import {
   gradeDemoQuiz,
   normalizeQuiz,
-} from "../src/features/data-core/review/quizContract.ts";
-import { createRemoteReviewRepository } from "../src/features/data-core/review/remoteReview.ts";
+} from "./fixtures/historical-v1/data-core/review/quizContract.ts";
+import { createRemoteReviewRepository } from "./fixtures/historical-v1/data-core/review/remoteReview.ts";
 import type { SubmitQuizRequest } from "../src/features/data-core/dataContracts.ts";
 
 const attemptId = "00000000-0000-4000-8000-000000000011";

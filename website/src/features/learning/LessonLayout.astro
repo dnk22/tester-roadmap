@@ -16,8 +16,8 @@ const difficultyKeys = {
 } as const;
 ---
 
-<article class="lesson-layout" lang={locale}>
-  <header>
+<article class="lesson-layout" lang={content.contentLocale}>
+  <header lang={locale}>
     <LearningBreadcrumbs {...page} />
     {content.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
     <p lang={content.contentLocale}>{description}</p>
@@ -50,17 +50,35 @@ const difficultyKeys = {
   <slot name="knowledge-check" />
   <slot name="navigation">
     {(previous || next) && (
-      <nav class="lesson-nav" aria-label={t("learningLessonNav", locale)}>
+      <nav
+        class="lesson-nav"
+        lang={locale}
+        aria-label={t("learningLessonNav", locale)}
+      >
         {previous && (
           <a href={previous.href} rel="prev">
             <span>{t("prev", locale)}</span>
-            <span lang={previous.locale}>{previous.title}</span>
+            <span
+              lang={previous.locale}
+              data-pagefind-ignore={
+                previous.locale !== locale ? "all" : undefined
+              }
+            >
+              {previous.title}
+            </span>
           </a>
         )}
         {next && (
           <a href={next.href} rel="next">
             <span>{t("next", locale)}</span>
-            <span lang={next.locale}>
+            <span
+              lang={next.kind === "chapter-quiz" ? locale : next.locale}
+              data-pagefind-ignore={
+                next.kind !== "chapter-quiz" && next.locale !== locale
+                  ? "all"
+                  : undefined
+              }
+            >
               {next.kind === "chapter-quiz"
                 ? t("learningChapterQuiz", locale)
                 : next.title}

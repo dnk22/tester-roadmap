@@ -11,8 +11,8 @@ import {
   parseActivity,
   parseQuizAttemptDetail,
   validActivityWindow,
-} from "../src/features/data-core/history/historyContract.ts";
-import { createRemoteHistoryRepository } from "../src/features/data-core/history/remoteHistory.ts";
+} from "./fixtures/historical-v1/data-core/history/historyContract.ts";
+import { createRemoteHistoryRepository } from "./fixtures/historical-v1/data-core/history/remoteHistory.ts";
 
 const ts = "2026-12-11T13:00:00.123456+00:00";
 const fixtureId = (n: number) =>

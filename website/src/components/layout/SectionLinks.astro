@@ -1,4 +1,10 @@
 ---
+import {
+  localeFromPath,
+  pathForLocale,
+  withoutLocale,
+} from "../../i18n/routing.ts";
+import { t } from "../../i18n/messages.ts";
 import UiText from "../ui/UiText.astro";
 import {
   BookOpen,
@@ -6,58 +12,38 @@ import {
   FlaskConical,
   ChartNoAxesCombined,
 } from "@lucide/astro";
-import {
-  getRelatedLinks,
-  getSection,
-  SECTIONS,
-} from "../../config/navigation.ts";
+import { canonicalSections } from "../../config/canonicalNavigation.ts";
 
 const path = Astro.url.pathname;
-const section = getSection(path);
-const content = Astro.locals.testerContent;
-const lesson = content?.learn.find(({ href }) => href === path);
-const review = content?.review.find(({ href }) => href === path);
-const practice = content?.practice.find(({ href }) => href === path);
-const lessonIds = lesson
-  ? [lesson.data.lessonId]
-  : review?.data.lessonId
-    ? [review.data.lessonId]
-    : (practice?.data.lessonIds ?? []);
-const phase =
-  lesson?.data.phaseId ??
-  review?.phaseId ??
-  practice?.phaseId ??
-  content?.phases.find(
-    ({ id }) => content.phasePages[section?.id ?? "learn"][id] === path,
-  )?.id;
-const links = content ? getRelatedLinks(lessonIds, content, phase) : {};
+const locale = localeFromPath(path);
+const canonicalArea = Astro.locals.canonicalArea;
 const icons = {
+  quizzes: ClipboardList,
   learn: BookOpen,
-  review: ClipboardList,
   practice: FlaskConical,
 };
 ---
 
 <nav
-  aria-label="Khu vực website"
+  aria-label={t("navigation", locale)}
   data-ui-aria="navigation"
   class="section-links"
 >
-  {SECTIONS.map(({ id, href }) => {
-    const Icon = icons[id];
+  {Object.entries(canonicalSections).map(([id, { label, href }]) => {
+    const Icon = icons[id as keyof typeof canonicalSections];
     return (
       <a
-        href={id === section?.id ? href : (links[id] ?? href)}
-        aria-current={id === section?.id ? "true" : undefined}
+        href={pathForLocale(href, locale)}
+        aria-current={canonicalArea === id ? "true" : undefined}
       >
         <Icon size={17} aria-hidden="true" />
-        <UiText k={id} />
+        <UiText k={label} />
       </a>
     );
   })}
   <a
-    href="/progress/"
-    aria-current={path === "/progress/" ? "true" : undefined}
+    href={pathForLocale("/progress/", locale)}
+    aria-current={withoutLocale(path) === "/progress/" ? "true" : undefined}
   >
     <ChartNoAxesCombined size={17} aria-hidden="true" />
     <span>

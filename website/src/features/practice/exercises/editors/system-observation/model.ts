@@ -15,7 +15,7 @@ export const observationConfig = z.strictObject({
   offerNotes: z.boolean(),
 });
 
-const observationSubmission = z.strictObject({
+export const observationSubmission = z.strictObject({
   observed: topics,
   confirmed: z.literal(true),
 });

@@ -1,7 +1,10 @@
 import type Dexie from "dexie";
 import type { Transaction } from "dexie";
 import { z } from "astro/zod";
-import { DATA_DATABASE_NAME, DATA_DATABASE_STORES_V1 } from "./dataDatabase.ts";
+import {
+  DATA_DATABASE_NAME,
+  DATA_DATABASE_STORES_V1,
+} from "./dataDatabaseSchema.ts";
 import {
   artifactRowV2Schema,
   bookmarkRowV2Schema,
@@ -13,7 +16,7 @@ import {
 } from "./recordsV2.ts";
 import { guestQuizRowSchema } from "../history/historyV2.ts";
 import { isOperationId } from "../learning/lessonContract.ts";
-import { ObsoleteDataOwnerError } from "./localOwner.ts";
+import { ObsoleteDataOwnerError } from "./obsoleteDataOwner.ts";
 
 export const TARGET_DATABASE_VERSION = 2;
 export const V2_SCHEMA_DELTA = Object.freeze({
@@ -223,12 +226,15 @@ export function registerTargetDataSchema(
     .upgrade(async (tx) => {
       const { issues, owner } = await inspectV1ForTarget(tx, options?.catalog);
       if (issues.length || !owner) throw new TargetUpgradeBlocked(issues);
-      const newGeneration = (
-        options?.newGeneration ?? (() => crypto.randomUUID())
-      )();
+      // An unowned v1 database must not look like an interrupted Account
+      // transition. The schema-version fence alone invalidates old clients.
+      const newGeneration = owner.activeOwner
+        ? (options?.newGeneration ?? (() => crypto.randomUUID()))()
+        : null;
       if (
-        !isOperationId(newGeneration) ||
-        newGeneration === owner.dataGeneration
+        owner.activeOwner &&
+        (!isOperationId(newGeneration) ||
+          newGeneration === owner.dataGeneration)
       )
         throw new TargetUpgradeBlocked([{ store: "metadata", count: 1 }]);
       await tx.table("accountCache").clear();

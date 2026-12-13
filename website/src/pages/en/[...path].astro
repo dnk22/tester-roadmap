@@ -1,0 +1,55 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { englishShellPages } from "../../i18n/routing.ts";
+import AuthLayout from "../../components/auth/AuthLayout.astro";
+import HomePage from "../../components/pages/HomePage.astro";
+import NotFoundPage from "../../components/pages/NotFoundPage.astro";
+import PracticeOverviewPage from "../../components/pages/PracticeOverviewPage.astro";
+import ProgressPage from "../../components/pages/ProgressPage.astro";
+import QuizzesPage from "../../components/pages/QuizzesPage.astro";
+import { loadCanonicalSite } from "../../features/content/loadCanonicalSite.ts";
+import CanonicalLearningPage from "../../features/learning/CanonicalLearningPage.astro";
+import { loadPracticeCatalog } from "../../features/practice/catalog/loadPracticeCatalog.ts";
+import CanonicalPracticePage from "../../features/practice/catalog/CanonicalPracticePage.astro";
+
+export const getStaticPaths = (async () => {
+  const [{ englishRoutes }, { catalog }] = await Promise.all([
+    loadCanonicalSite(),
+    loadPracticeCatalog(),
+  ]);
+  return [
+    ...englishShellPages.map(({ kind, path }) => ({
+      params: { path: path === "/" ? undefined : path.slice(1, -1) },
+      props: { kind },
+    })),
+    ...englishRoutes.map((route) => ({
+      params: { path: route.path.slice("/en/".length, -1) },
+      props: { kind: "learning" as const, route },
+    })),
+    ...catalog.englishRoutes.map((route) => ({
+      params: { path: route.path.slice("/en/".length, -1) },
+      props: { kind: "exercise" as const, route },
+    })),
+  ];
+}) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const page: Props = Astro.props;
+---
+
+{page.kind === "home" ? (
+  <HomePage />
+) : page.kind === "quizzes" ? (
+  <QuizzesPage />
+) : page.kind === "practice" ? (
+  <PracticeOverviewPage />
+) : page.kind === "progress" ? (
+  <ProgressPage />
+) : page.kind === "login" || page.kind === "register" ? (
+  <AuthLayout mode={page.kind} />
+) : page.kind === "learning" ? (
+  <CanonicalLearningPage route={page.route} />
+) : page.kind === "exercise" ? (
+  <CanonicalPracticePage route={page.route} />
+) : (
+  <NotFoundPage />
+)}

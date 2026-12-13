@@ -1,7 +1,15 @@
 import { z } from "astro/zod";
+import {
+  contentExpectationArgs,
+  type ContentExpectation,
+} from "../contentExpectationV2.ts";
 import type { JsonValue } from "../dataContracts.ts";
 import {
+  ARTIFACT_BYTES,
+  ASSIGNMENT_BYTES,
   guestQuizRowSchema,
+  PRACTICE_RESULT_BYTES,
+  QUESTION_SNAPSHOT_BYTES,
   jsonBytes,
   PRACTICE_HISTORY_COUNT,
   QUIZ_HISTORY_COUNT,
@@ -43,7 +51,12 @@ export const guestCaptureV2Schema = z.strictObject({
     JSON.stringify([row.moduleId, row.assessmentVersion]),
   ),
   practiceProgress: unique(
-    practiceProgressRowV2Schema,
+    practiceProgressRowV2Schema.refine(
+      (row) =>
+        (row.completionStatus !== "COMPLETED" || row.attemptCount > 0) &&
+        (row.latestAssessmentResult !== "PASSED" || row.passedCount > 0) &&
+        (row.latestAssessmentResult !== "FAILED" || row.failedCount > 0),
+    ),
     (row) => row.practiceId,
   ),
   practiceAttempts: unique(practiceAttemptRowV2Schema, (row) => row.id).refine(
@@ -116,8 +129,10 @@ function rpcArgs(
   data: ExportData,
   importId: string,
   registrationProof: string,
+  expected: NonNullable<ReturnType<typeof contentExpectationArgs>>,
 ) {
   return {
+    ...expected,
     p_import_id: importId,
     p_registration_proof: registrationProof,
     p_schema_version: 2,
@@ -173,9 +188,14 @@ export function serverJsonbBytes(value: JsonValue): number {
 }
 
 type Size = { wireBytes: number; jsonbBytes: number };
-export function measureGuestImport(data: ExportData): Size {
+function measureGuestImport(
+  data: ExportData,
+  expected: NonNullable<ReturnType<typeof contentExpectationArgs>>,
+): Size {
   return {
-    wireBytes: jsonBytes(rpcArgs(data, exampleImportId, exampleProof)),
+    wireBytes: jsonBytes(
+      rpcArgs(data, exampleImportId, exampleProof, expected),
+    ),
     jsonbBytes: serverJsonbBytes(data),
   };
 }
@@ -185,7 +205,7 @@ function fits(size: Size) {
     size.jsonbBytes <= TARGET_IMPORT_LIMIT
   );
 }
-type GuestFence = {
+export type GuestImportFence = {
   ownerKey: Extract<TargetOwnerKey, `guest:${string}`>;
   generation: string;
 };
@@ -200,20 +220,26 @@ type CompactImportPlan = {
 type ImportDecision =
   | FullImportPlan
   | CompactImportPlan
-  | { status: "too-large"; size: Size }
+  | { status: "too-large"; size: Size; consentKey: string }
   | { status: "invalid" };
 
-function validFence(fence: GuestFence) {
+function validFence(fence: GuestImportFence) {
   return (
     fence.ownerKey.startsWith("guest:") &&
     isOperationId(fence.ownerKey.slice(6)) &&
     isOperationId(fence.generation)
   );
 }
-async function snapshotConsentKey(fence: GuestFence, data: ExportData) {
+async function snapshotConsentKey(
+  fence: GuestImportFence,
+  data: ExportData,
+  expected: NonNullable<ReturnType<typeof contentExpectationArgs>>,
+) {
   const digest = await crypto.subtle.digest(
     "SHA-256",
-    encoder.encode(JSON.stringify([fence.ownerKey, fence.generation, data])),
+    encoder.encode(
+      JSON.stringify([fence.ownerKey, fence.generation, expected, data]),
+    ),
   );
   return Array.from(new Uint8Array(digest), (byte) =>
     byte.toString(16).padStart(2, "0"),
@@ -222,7 +248,8 @@ async function snapshotConsentKey(fence: GuestFence, data: ExportData) {
 
 async function prepare(
   input: unknown,
-  fence: GuestFence,
+  fence: GuestImportFence,
+  expected: NonNullable<ReturnType<typeof contentExpectationArgs>>,
 ): Promise<{
   plan: ImportDecision;
   data?: ExportData;
@@ -232,37 +259,97 @@ async function prepare(
     if (!parsed.success || !validFence(fence))
       return { plan: { status: "invalid" } };
     const data = exportData(parsed.data);
-    const size = measureGuestImport(data);
-    if (fits(size)) return { plan: { status: "full", size }, data };
-    const consentKey = await snapshotConsentKey(fence, data);
+    const size = measureGuestImport(data, expected);
+    if (
+      data.practiceAttempts.some(
+        (row) => serverJsonbBytes(row.resultSummary) > PRACTICE_RESULT_BYTES,
+      ) ||
+      data.artifacts.some(
+        (row) => serverJsonbBytes(row.content) > ARTIFACT_BYTES,
+      )
+    )
+      return {
+        plan: {
+          status: "too-large",
+          size,
+          consentKey: await snapshotConsentKey(fence, data, expected),
+        },
+      };
     const byId = new Map(data.quizAttempts.map((row) => [row.id, row]));
+    const ordered = parsed.data.quizAttempts
+      .toSorted(byOldestAttempt)
+      .map(({ id }) => byId.get(id)!);
+    const itemSizes = new Map(
+      ordered.map((attempt) => [attempt.id, serverJsonbBytes(attempt)]),
+    );
+    const mustCompact = ordered.some(
+      (attempt) =>
+        itemSizes.get(attempt.id)! > ASSIGNMENT_BYTES ||
+        attempt.answers.some(
+          ({ questionSnapshot }) =>
+            questionSnapshot &&
+            serverJsonbBytes(questionSnapshot) > QUESTION_SNAPSHOT_BYTES,
+        ),
+    );
+    if (fits(size) && !mustCompact)
+      return { plan: { status: "full", size }, data };
+    const consentKey = await snapshotConsentKey(fence, data, expected);
     const reduced = { ...size };
-    let removedSnapshots = 0,
-      changedAttempts = 0;
-    for (const row of parsed.data.quizAttempts.toSorted(byOldestAttempt)) {
-      const attempt = byId.get(row.id)!;
-      let changed = false;
+    const changed = new Set<string>();
+    let removedSnapshots = 0;
+    function dropSnapshot(
+      attempt: ExportData["quizAttempts"][number],
+      answer: (typeof attempt.answers)[number],
+    ) {
+      const snapshot = answer.questionSnapshot;
+      if (!snapshot) return;
+      const difference = serverJsonbBytes(snapshot) - 4;
+      reduced.wireBytes -= jsonBytes(snapshot) - 4;
+      reduced.jsonbBytes -= difference;
+      itemSizes.set(attempt.id, itemSizes.get(attempt.id)! - difference);
+      answer.questionSnapshot = null;
+      removedSnapshots++;
+      changed.add(attempt.id);
+    }
+    // Hard per-item PostgreSQL caps come before the aggregate wire limit.
+    for (const attempt of ordered) {
       for (const answer of attempt.answers) {
-        const snapshot = answer.questionSnapshot;
-        if (!snapshot) continue;
-        reduced.wireBytes -= jsonBytes(snapshot) - 4;
-        reduced.jsonbBytes -= serverJsonbBytes(snapshot) - 4;
-        answer.questionSnapshot = null;
-        removedSnapshots++;
-        changed = true;
-        if (fits(reduced)) break;
+        if (
+          answer.questionSnapshot &&
+          serverJsonbBytes(answer.questionSnapshot) > QUESTION_SNAPSHOT_BYTES
+        )
+          dropSnapshot(attempt, answer);
       }
-      if (changed) changedAttempts++;
+      for (const answer of attempt.answers) {
+        if (itemSizes.get(attempt.id)! <= ASSIGNMENT_BYTES) break;
+        dropSnapshot(attempt, answer);
+      }
+      if (itemSizes.get(attempt.id)! > ASSIGNMENT_BYTES)
+        return {
+          plan: {
+            status: "too-large",
+            size: measureGuestImport(data, expected),
+            consentKey,
+          },
+        };
+    }
+    // When only the aggregate cap is exceeded, compact oldest retained feedback first.
+    for (const attempt of ordered) {
+      for (const answer of attempt.answers) {
+        if (fits(reduced)) break;
+        dropSnapshot(attempt, answer);
+      }
       if (fits(reduced)) break;
     }
-    const final = measureGuestImport(data);
-    if (!fits(final)) return { plan: { status: "too-large", size: final } };
+    const final = measureGuestImport(data, expected);
+    if (!fits(final))
+      return { plan: { status: "too-large", size: final, consentKey } };
     return {
       plan: {
         status: "compact",
         size: final,
         removedSnapshots,
-        changedAttempts,
+        changedAttempts: changed.size,
         consentKey,
       },
       data,
@@ -272,17 +359,25 @@ async function prepare(
   }
 }
 
-export async function planGuestImportV2(input: unknown, fence: GuestFence) {
-  return (await prepare(input, fence)).plan;
+export async function planGuestImportV2(
+  input: unknown,
+  fence: GuestImportFence,
+  expectation: ContentExpectation,
+): Promise<ImportDecision> {
+  const expected = contentExpectationArgs(expectation);
+  return expected
+    ? (await prepare(input, fence, expected)).plan
+    : { status: "invalid" };
 }
 
 /** Run again against the current captured business data; no proof or consent is persisted. */
 export async function prepareGuestImportArgsV2(
   input: unknown,
-  fence: GuestFence,
+  fence: GuestImportFence,
   request: {
     importId: string;
     registrationProof: string;
+    expectation: ContentExpectation;
     compactConsentKey?: string;
   },
 ) {
@@ -291,7 +386,9 @@ export async function prepareGuestImportArgsV2(
     !/^[a-zA-Z0-9_-]{43}$/u.test(request.registrationProof)
   )
     return undefined;
-  const { plan, data } = await prepare(input, fence);
+  const expected = contentExpectationArgs(request.expectation);
+  if (!expected) return undefined;
+  const { plan, data } = await prepare(input, fence, expected);
   if (
     !data ||
     (plan.status !== "full" &&
@@ -299,5 +396,5 @@ export async function prepareGuestImportArgsV2(
         plan.consentKey !== request.compactConsentKey))
   )
     return undefined;
-  return rpcArgs(data, request.importId, request.registrationProof);
+  return rpcArgs(data, request.importId, request.registrationProof, expected);
 }

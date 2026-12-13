@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { boundaryDraftSchema } from "../../../core/practiceDraftModelV2.ts";
 import { PracticeWorkspace } from "../../../shared/PracticeWorkspace.tsx";
 import type { PracticeExerciseProps } from "../../../shared/practiceExercise.ts";
 import {
@@ -26,11 +27,16 @@ function Simulator({
   content,
   locale,
   metadata,
+  lifecycle,
 }: Omit<PracticeExerciseProps, "config"> & { config: BoundaryConfig }) {
-  const [values, setValues] = useState<number[]>([]);
+  const [localValues, setValues] = useState<number[]>([]);
+  const parsed = boundaryDraftSchema.safeParse(lifecycle?.draft);
+  const values = lifecycle ? (parsed.data?.values ?? []) : localValues;
+  const locked = lifecycle?.locked === true;
   const [submitted, setSubmitted] = useState(false);
   const vi = locale === "vi";
-  const result = submitted ? gradeBoundary(config, { values }) : undefined;
+  const result =
+    !lifecycle && submitted ? gradeBoundary(config, { values }) : undefined;
 
   return (
     <PracticeWorkspace
@@ -39,46 +45,58 @@ function Simulator({
       locale={locale}
       metadata={metadata}
       submit={{
-        request: () => setSubmitted(true),
-        disabled: values.length === 0 || submitted,
+        request: () => (lifecycle ? lifecycle.submit() : setSubmitted(true)),
+        disabled:
+          locked ||
+          lifecycle?.canSubmit === false ||
+          values.length === 0 ||
+          (!lifecycle && submitted),
       }}
       reset={{
+        disabled: locked,
         request: () => {
+          if (lifecycle) {
+            lifecycle.reset();
+            return;
+          }
           setValues([]);
           setSubmitted(false);
         },
       }}
       feedback={
-        result
-          ? {
-              kind: "result",
-              outcome: result.outcome,
-              detail: (
-                <>
-                  <p>
-                    {vi ? "Bộ giá trị cần chọn:" : "Expected values:"}{" "}
-                    {result.expected.join(", ")}.
-                  </p>
-                  <p>
-                    {vi
-                      ? "Với mỗi đầu mút, chọn chính đầu mút, số liền trước và số liền sau. Giá trị trùng chỉ chọn một lần."
-                      : "For each boundary, select the boundary and the integers immediately below and above it. Select overlapping values once."}
-                  </p>
-                  {result.missing.length > 0 && (
+        lifecycle
+          ? lifecycle.feedback
+          : result
+            ? {
+                kind: "result",
+                outcome: result.outcome,
+                detail: (
+                  <>
                     <p>
-                      {vi ? "Còn thiếu:" : "Missing:"}{" "}
-                      {result.missing.join(", ")}.
+                      {vi ? "Bộ giá trị cần chọn:" : "Expected values:"}{" "}
+                      {result.expected.join(", ")}.
                     </p>
-                  )}
-                  {result.extra.length > 0 && (
                     <p>
-                      {vi ? "Chọn thừa:" : "Extra:"} {result.extra.join(", ")}.
+                      {vi
+                        ? "Với mỗi đầu mút, chọn chính đầu mút, số liền trước và số liền sau. Giá trị trùng chỉ chọn một lần."
+                        : "For each boundary, select the boundary and the integers immediately below and above it. Select overlapping values once."}
                     </p>
-                  )}
-                </>
-              ),
-            }
-          : undefined
+                    {result.missing.length > 0 && (
+                      <p>
+                        {vi ? "Còn thiếu:" : "Missing:"}{" "}
+                        {result.missing.join(", ")}.
+                      </p>
+                    )}
+                    {result.extra.length > 0 && (
+                      <p>
+                        {vi ? "Chọn thừa:" : "Extra:"} {result.extra.join(", ")}
+                        .
+                      </p>
+                    )}
+                  </>
+                ),
+              }
+            : undefined
       }
     >
       <p>
@@ -86,7 +104,10 @@ function Simulator({
           ? `Khoảng hợp lệ từ ${config.minimum} đến ${config.maximum}, gồm cả hai đầu mút.`
           : `The valid range is ${config.minimum} to ${config.maximum}, inclusive.`}
       </p>
-      <fieldset className="practice-choice-set practice-boundary-options">
+      <fieldset
+        className="practice-choice-set practice-boundary-options"
+        disabled={locked}
+      >
         <legend>
           {vi
             ? "Chọn bộ phân tích giá trị biên 3 điểm"
@@ -98,12 +119,14 @@ function Simulator({
               type="checkbox"
               checked={values.includes(value)}
               onChange={() => {
-                setSubmitted(false);
-                setValues((selected) =>
-                  selected.includes(value)
-                    ? selected.filter((item) => item !== value)
-                    : [...selected, value],
-                );
+                const next = values.includes(value)
+                  ? values.filter((item) => item !== value)
+                  : [...values, value];
+                if (lifecycle) lifecycle.edit({ values: next });
+                else {
+                  setSubmitted(false);
+                  setValues(next);
+                }
               }}
             />
             {value}

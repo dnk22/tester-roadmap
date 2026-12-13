@@ -21,20 +21,29 @@ function Workspace({
   onDraftChange,
   onSubmit,
   onRetry,
+  locked,
+  focusOnOpen,
+  confirmed,
   bookmarks,
   resolveInternalHref,
+  resolveLessonHref,
 }: QuizWorkspaceProps) {
-  const [outcome, setOutcome] = useState<QuizWorkspaceResult>();
+  const [localOutcome, setOutcome] = useState<QuizWorkspaceResult>();
+  const outcome = confirmed ?? localOutcome;
   const [pending, setPending] = useState<"submit" | "retry">();
   const [error, setError] = useState<"submit" | "retry">();
   const inFlight = useRef(false);
+  const workspaceHeading = useRef<HTMLHeadingElement>(null);
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const moveFocus = useRef(false);
   const titleId = useId();
   const questionId = useId();
   const { questions, attemptId, purpose } = assignment;
-  const { activeIndex, answers } = readQuizDraft(assignment, draft);
+  const [reviewIndex, setReviewIndex] = useState<number>();
+  const { activeIndex: draftIndex, answers } = readQuizDraft(assignment, draft);
+  const activeIndex =
+    locked || outcome ? (reviewIndex ?? draftIndex) : draftIndex;
   const question = questions[activeIndex];
   const result = outcome?.result;
 
@@ -44,6 +53,10 @@ function Workspace({
       questionHeading.current?.focus();
     }
   }, [activeIndex]);
+
+  useEffect(() => {
+    if (focusOnOpen && !result) workspaceHeading.current?.focus();
+  }, [attemptId, focusOnOpen, result]);
 
   useEffect(() => {
     if (result) resultHeading.current?.focus();
@@ -91,6 +104,10 @@ function Workspace({
       return;
     }
     moveFocus.current = true;
+    if (locked || outcome) {
+      setReviewIndex(index);
+      return;
+    }
     onDraftChange({
       attemptId,
       activeQuestionId: next.questionId,
@@ -99,12 +116,13 @@ function Workspace({
   }
 
   async function submit() {
-    if (!request || inFlight.current || outcome) return;
+    if (!request || inFlight.current || outcome || locked) return;
     inFlight.current = true;
     setError(undefined);
     setPending("submit");
     try {
       const submitted = await onSubmit(request);
+      if (!submitted) return;
       if (submitted.result.attemptId !== attemptId)
         throw new Error("Result does not match this assignment.");
       setOutcome(submitted);
@@ -139,7 +157,13 @@ function Workspace({
     >
       <div className="quiz-layout tl-card">
         <header className="quiz-header">
-          <h2 id={titleId}>{title}</h2>
+          <h2
+            id={titleId}
+            ref={workspaceHeading}
+            tabIndex={focusOnOpen ? -1 : undefined}
+          >
+            {title}
+          </h2>
           {result ? (
             <div className="quiz-overview" aria-live="polite">
               <h3 ref={resultHeading} tabIndex={-1}>
@@ -186,6 +210,7 @@ function Workspace({
                 type="button"
                 className="tl-button secondary"
                 aria-pressed={isBookmarked}
+                disabled={bookmarks.busy}
                 onClick={() =>
                   bookmarks.onChange(question.questionId, !isBookmarked)
                 }
@@ -201,12 +226,13 @@ function Workspace({
             inputName={questionId}
             locale={locale}
             selected={feedback?.selectedAnswerIds ?? selection}
-            disabled={!!pending || !!result}
+            disabled={!!pending || !!result || !!locked}
             feedback={feedback}
             explanation={outcome?.explanations?.[question.questionId]}
             resolveInternalHref={resolveInternalHref}
+            resolveLessonHref={resolveLessonHref}
             onSelect={(ids) => {
-              if (inFlight.current || result) return;
+              if (inFlight.current || result || locked) return;
               const next = new Map<string, readonly string[]>(answers);
               next.set(question.questionId, ids);
               onDraftChange({
@@ -234,7 +260,7 @@ function Workspace({
                 )}
               </p>
             )}
-            {!result && (
+            {!result && !locked && (
               <>
                 {!request && (
                   <p className="tl-muted">

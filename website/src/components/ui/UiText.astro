@@ -1,9 +1,11 @@
 ---
+import { localeFromPath } from "../../i18n/routing.ts";
 import { t, type MessageKey } from "../../i18n/messages.ts";
 interface Props {
   k: MessageKey;
 }
 const { k } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
 ---
 
-<span data-ui-text={k}>{t(k)}</span>
+<span data-ui-text={k}>{t(k, locale)}</span>

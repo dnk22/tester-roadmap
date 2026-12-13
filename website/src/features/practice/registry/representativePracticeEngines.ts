@@ -1,3 +1,13 @@
+import {
+  boundaryDraftV1,
+  observationDraftV1,
+  registrationDraftV1,
+} from "../core/practiceDraftModelV2.ts";
+import {
+  assessBoundaryV1,
+  assessObservationV1,
+  assessRegistrationReportV1,
+} from "../core/practiceAssessmentV2.ts";
 import { observationConfig } from "../exercises/editors/system-observation/model.ts";
 import { registrationFixtureConfig } from "../exercises/sandboxes/registration-report/model.ts";
 import { boundaryConfig } from "../exercises/simulators/boundary-values/model.ts";
@@ -11,6 +21,8 @@ export const representativePracticeEngines = [
     type: "DOCUMENTATION_EDITOR",
     assessmentMethod: "UNASSESSED",
     configSchema: observationConfig,
+    assess: assessObservationV1,
+    draft: observationDraftV1,
     load: () =>
       import("../exercises/editors/system-observation/SystemObservation.tsx"),
   },
@@ -20,6 +32,8 @@ export const representativePracticeEngines = [
     type: "SIMULATOR",
     assessmentMethod: "AUTOMATIC",
     configSchema: boundaryConfig,
+    assess: assessBoundaryV1,
+    draft: boundaryDraftV1,
     load: () =>
       import("../exercises/simulators/boundary-values/BoundaryValueSimulator.tsx"),
   },
@@ -29,6 +43,8 @@ export const representativePracticeEngines = [
     type: "TESTING_SANDBOX",
     assessmentMethod: "SELF_ASSESSMENT",
     configSchema: registrationFixtureConfig,
+    assess: assessRegistrationReportV1,
+    draft: registrationDraftV1,
     load: () =>
       import("../exercises/sandboxes/registration-report/RegistrationSandbox.tsx"),
   },

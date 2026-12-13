@@ -21,13 +21,18 @@ const subtitle = content.entry.kind === "domain" && content.entry.subtitle;
     {subtitle && <p class="subtitle">{subtitle}</p>}
     <p>{content.entry.description}</p>
   </div>
-  <slot />
+  <article lang={content.contentLocale}>
+    <slot />
+  </article>
   <h2>{t(domain ? "learningChapters" : "learningArea", locale)}</h2>
   {children.length ? (
     <ol class="learning-items">
       {children.map((item) => (
         <li>
-          <Card lang={item.locale}>
+          <Card
+            lang={item.locale}
+            data-pagefind-ignore={item.locale !== locale ? "all" : undefined}
+          >
             <h3>
               {item.href ? <a href={item.href}>{item.title}</a> : item.title}
             </h3>

@@ -1,8 +1,15 @@
 ---
+import { localeFromPath, pathForLocale } from "../../i18n/routing.ts";
+import { t } from "../../i18n/messages.ts";
 import { BookOpen } from "@lucide/astro";
+const locale = localeFromPath(Astro.url.pathname);
 ---
 
-<a class="brand" href="/" aria-label="TesterLab — Trang chủ">
+<a
+  class="brand"
+  href={pathForLocale("/", locale)}
+  aria-label={"TesterLab · " + t("home", locale)}
+>
   <span class="brand-icon">
     <BookOpen size={20} aria-hidden="true" />
   </span>

@@ -86,3 +86,27 @@ Before publishing, verify:
 - PDF summary consistent with web content and pinned only if approved.
 
 Review each official lesson with Product Owner/architect; preserve changelog for approved changes. WEB-01 only tests capability using explicit demos. Full authoring UI helpers and published course content come later.
+
+### Canonical Web Core input
+
+Generic Starlight documentation has its usual title/description and owns its
+native route. Canonical Topic, Chapter and Lesson source is MD/MDX under
+`website/src/content/docs/learn/`, using an **underscore-prefixed filename**
+such as `_index.mdx` or `_boundary-values.md`. This marker prevents the
+ordinary Starlight docs loader from generating a second path. The public URL
+comes exclusively from canonical frontmatter IDs, explicit parent IDs and
+slugs; folders and filenames do not establish ancestry, identity or public URLs.
+
+Use one JSON file per canonical assessment under
+`website/src/content/assessments/`, and one definition per practice under
+`website/src/content/practices/`. The same authored metadata feeds the
+semantic manifest and route registry. Only published, eligible documents are
+compiled into the public native Markdown/MDX article graph. Draft and archived
+metadata remains in the private manifest input and reserves its URL against
+accidental reuse by generic docs; its body, images or islands must not ship
+or index. Do not copy authored material into a second editable catalog. No
+official training content is introduced by the Web Core technical fixtures.
+
+A new production build always rediscovers the input. Restart a running
+`pnpm dev` after adding canonical files; changes to already loaded inputs
+are watched.

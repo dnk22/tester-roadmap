@@ -1,0 +1,75 @@
+---
+import { localeFromPath } from "../../i18n/routing.ts";
+import { areaPath } from "../../features/content/contentRoutes.ts";
+import { ArrowRight } from "@lucide/astro";
+import type { CanonicalSite } from "../../features/content/canonicalSite.ts";
+import type { BootstrapV2 } from "../../features/data-core/learning/progressV2.ts";
+import Button from "../ui/Button.astro";
+import UiText from "../ui/UiText.astro";
+import TechnicalIllustration from "./TechnicalIllustration.astro";
+
+interface Props {
+  site: Pick<CanonicalSite, "registry" | "resumeHref">;
+  confirmed?: Pick<BootstrapV2, "lastAccessedLessonId">;
+}
+const { site, confirmed } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const href = site.resumeHref(confirmed?.lastAccessedLessonId, locale);
+const lesson =
+  confirmed?.lastAccessedLessonId &&
+  site.registry.resolveLesson(confirmed.lastAccessedLessonId, locale);
+---
+
+<div class="resume-card" data-runtime-resume>
+  <div>
+    {lesson && lesson.href === href ? (
+      <h2 lang={lesson.contentLocale} data-runtime-resume-title>
+        {lesson.entry.title}
+      </h2>
+    ) : (
+      <>
+        <h2 data-runtime-resume-title>
+          <UiText k="canonicalDiscover" />
+        </h2>
+        <p class="tl-muted" data-runtime-resume-description>
+          <UiText k="canonicalDiscoverDescription" />
+        </p>
+      </>
+    )}
+    <Button href={href} data-canonical-resume>
+      <UiText
+        k={
+          href === areaPath("learn", locale)
+            ? "canonicalDiscover"
+            : "continueLearn"
+        }
+      />
+      <ArrowRight size={16} aria-hidden="true" />
+    </Button>
+  </div>
+  <TechnicalIllustration variant="test" />
+</div>
+
+<style>
+  .resume-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: clamp(16px, 2vw, 24px);
+    background: var(--tl-bg);
+    border-radius: 14px;
+  }
+  h2 {
+    font-size: 21px;
+    margin-block: 5px;
+  }
+  .resume-card :global(.tl-button) {
+    margin-block-start: 12px;
+  }
+  @media (width < 560px) {
+    .resume-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

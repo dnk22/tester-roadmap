@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createLessonOpenLifecycle } from "../src/features/data-core/learning/lessonLifecycle.ts";
+import { createLessonOpenLifecycle } from "./fixtures/historical-v1/data-core/learning/lessonLifecycle.ts";
 import { createClient } from "@supabase/supabase-js";
 import { parseLessonMutation } from "../src/features/data-core/learning/lessonContract.ts";
-import { createRemoteLearningRepository } from "../src/features/data-core/learning/remoteLearning.ts";
+import { createRemoteLearningRepository } from "./fixtures/historical-v1/data-core/learning/remoteLearning.ts";
 
 const lessonId = "demo-request-response";
 

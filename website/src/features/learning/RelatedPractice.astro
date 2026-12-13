@@ -27,15 +27,21 @@ const heading = t("learningRelatedPractice", locale);
   <section lang={locale} aria-label={heading}>
     <h2>{heading}</h2>
     <ul>
-      {visible.map(({ href, title, description, kind }) => (
-        <li>
-          <a href={href} lang={contentLocale}>
+      {visible.map(({ href, title, description, kind, locale: cardLocale }) => (
+        <li
+          data-pagefind-ignore={
+            (cardLocale ?? contentLocale) !== locale ? "all" : undefined
+          }
+        >
+          <a href={href} lang={cardLocale ?? contentLocale}>
             {title}
           </a>
           {kind === "external" && (
             <span> · {t("learningExternalPractice", locale)}</span>
           )}
-          {description && <p lang={contentLocale}>{description}</p>}
+          {description && (
+            <p lang={cardLocale ?? contentLocale}>{description}</p>
+          )}
         </li>
       ))}
     </ul>

@@ -156,14 +156,14 @@ for (const [name, { kind, id, locale }] of Object.entries(scenarios)) {
 
 export const fixtureHref = (path: string) => links.get(path);
 
-const demoPracticeHref = "/practice/demo/";
+const practiceCatalogHref = "/practice/";
 
 export const fixturePractice: readonly PracticeLink[] = [
   {
     kind: "internal",
-    title: "Demo kiểm thử dữ liệu biên",
-    url: demoPracticeHref,
-    description: "Bản thực hành mẫu dùng để kiểm tra liên kết.",
+    title: "Danh mục thực hành (fixture)",
+    url: practiceCatalogHref,
+    description: "Đích nội bộ hiện có để kiểm tra liên kết của fixture.",
   },
   {
     kind: "internal",
@@ -173,4 +173,4 @@ export const fixturePractice: readonly PracticeLink[] = [
 ];
 
 export const fixtureResourceHref = (path: string) =>
-  path === demoPracticeHref ? path : fixtureHref(path);
+  path === practiceCatalogHref ? path : fixtureHref(path);

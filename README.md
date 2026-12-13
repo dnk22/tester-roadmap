@@ -16,9 +16,9 @@ Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 - [WEB-02 Implementation Specification v1.0 (Markdown)](sources/web-02-implementation-spec.md)
 - [WEB-02 Implementation Specification v1.0 (PDF)](docs/web-02-implementation-spec.pdf)
 
-**Website:** WEB-02 đã merge vào `main`, bổ sung dashboard và khung Học tập / Ôn tập / Luyện tập trên nền static WEB-01. Ba bản Demo vẫn hoạt động; chưa xuất bản bài học chính thức. **Chương trình đào tạo:** tạm dừng ở 01 Roadmap Architecture; 02 Competency Matrix và các mục 03–07 sẽ tiếp tục sau khi Web Core được nghiệm thu.
+**Website:** Web Core triển khai cấu trúc Học tập / Ôn tập / Luyện tập trên nền Astro tĩnh. Nội dung chính thức chỉ được xuất bản qua manifest đã duyệt; nếu chưa có, website hiển thị trạng thái trống. Các trang Demo và lộ trình thử nghiệm cũ đã được gỡ khỏi bản build Web Core. Việc tích hợp DEV và phát hành Production tuân theo quy trình riêng.
 
-Data Core là mặc định: Guest học và lưu tiến độ bằng IndexedDB trên từng origin; Account dùng Supabase khi có URL và publishable key hợp lệ. Đăng ký thử nhập dữ liệu IndexedDB của Guest một lần; đăng nhập tài khoản đã có không nhập. Dữ liệu Demo không tính vào tiến độ chính thức. Không đọc hoặc di chuyển dữ liệu LocalStorage learning cũ.
+Guest lưu dữ liệu bằng IndexedDB trên từng origin. Account dùng Supabase khi URL và publishable key được cấu hình; đăng ký mới có thể nhập dữ liệu Guest một lần theo xác nhận, còn đăng nhập không nhập. Ôn tập yêu cầu ngân hàng câu hỏi đã công bố và kết nối để chấm bài; câu trả lời đúng không nằm trong bản build. Website không đọc dữ liệu học tập LocalStorage cũ.
 
 ## Chạy website
 
@@ -32,10 +32,11 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-- `/`, `/getting-started/`, `/roadmap/`: dashboard, hướng dẫn học và lộ trình 5 level / 12 phase.
-- `/learn/` và `/learn/demo/`: lộ trình dự kiến, ví dụ nội dung và React island.
-- `/review/` và `/review/demo/`: câu hỏi từ Question Bank (JSON).
-- `/practice/` và `/practice/demo/`: bài mô phỏng cục bộ, có kết quả và đặt lại.
+- `/`: trang chủ; `/progress/`: tiến độ.
+- `/learn/`: các chủ đề và bài học đã xuất bản.
+- `/quizzes/`: ôn tập theo phạm vi và chế độ.
+- `/practice/`: danh mục thực hành đã xuất bản.
+- `/en/`: giao diện tiếng Anh; bài học chưa có bản dịch hợp lệ hiển thị nội dung tiếng Việt.
 
 Trên desktop, hai nút ở thanh đường dẫn thu gọn sidebar và bảng thông tin độc lập; lựa chọn nhớ riêng theo khu vực. Dưới 1024 px, menu chung chứa cả điều hướng chính và cây nội dung. Đổi giao diện Sáng/Tối/Hệ thống ngay trên header. Bấm Ctrl/Cmd + K để tìm bằng Pagefind.
 
@@ -47,6 +48,7 @@ pnpm format:check
 pnpm validate:content
 pnpm test
 pnpm build
+pnpm verify:artifact
 pnpm preview
 ```
 
@@ -67,7 +69,9 @@ Import GitHub repo `dnk22/tester-roadmap` và đặt:
 | Output Directory | `dist` |
 | Production Branch | `main` |
 
-Website build HTML/CSS/JS tĩnh, không adapter Vercel, SSR, Functions, biến môi trường bắt buộc hay domain hardcode. Không commit `dist/` hoặc `.vercel/`. Không cần `vercel.json`. Vercel Production theo `main`, Integration Preview theo `dev`; feature branch có thể có preview riêng. Cả hai dùng cùng project. Mỗi origin có dữ liệu Guest local riêng. Auth Preview chỉ kết nối Supabase DEV. Build có cùng runtime trên mọi môi trường; không cấu hình hay triển khai Production trong BE-02.10.
+Website build HTML/CSS/JS tĩnh, không adapter Vercel, SSR, Functions, biến môi trường bắt buộc hay domain hardcode. Không commit `dist/` hoặc `.vercel/`. Không cần `vercel.json`. Vercel Production theo `main`, Integration Preview theo `dev`; feature branch không tự build Preview. Cả hai dùng cùng project. Mỗi origin có dữ liệu Guest local riêng. Auth Preview chỉ kết nối Supabase DEV. Build có cùng runtime trên mọi môi trường; không cấu hình hay triển khai Production trong BE-02.10.
+
+Database CI kiểm tra ba đường migration (database trống và nâng cấp từ 11/12 migration), cùng một bài kiểm thử trình duyệt trên Supabase Auth/PostgREST cô lập. Fixture chỉ được xuất bản vào stack dùng một lần; không đưa vào artifact chính, DEV hoặc Production.
 
 ### Supabase Auth và Data Core
 

@@ -31,6 +31,7 @@ async function open(scenario, width) {
     viewport: { width, height: 900 },
     colorScheme: "light",
   });
+  page.setDefaultTimeout(12_000);
   const failures = [];
   page.on("pageerror", (error) => failures.push(error.message));
   page.on("console", (message) => {
@@ -69,9 +70,9 @@ try {
     await image.evaluate((element) => element.decode());
     assert.equal(
       await workspace(page)
-        .getByRole("link", { name: "trang Demo" })
+        .getByRole("link", { name: "danh mục Quiz (fixture)" })
         .getAttribute("href"),
-      "/review/demo/",
+      "/quizzes/",
     );
     assert.equal(
       await workspace(page).locator(".quiz-markdown span[data-marker]").count(),
@@ -82,8 +83,7 @@ try {
     assert.equal(await mark.getAttribute("aria-pressed"), "true");
     await option(page, "three").press("Space");
     assert.equal(await option(page, "three").isChecked(), true);
-    await page.getByRole("button", { name: "Ngôn ngữ", exact: true }).click();
-    await page.locator("[data-select-locale=en]").click();
+    await page.getByLabel("Fixture locale", { exact: true }).selectOption("en");
     await heading(page, "Knowledge Check").waitFor();
     assert.equal(await option(page, "three").isChecked(), true);
     await workspace(page).getByText("illustrative", { exact: true }).waitFor();
@@ -100,7 +100,7 @@ try {
       await workspace(page)
         .getByRole("link", { name: "Demo ôn tập" })
         .getAttribute("href"),
-      "/review/demo/",
+      "/quizzes/",
     );
     assert.equal(await option(page, "three").isDisabled(), true);
     await workspace(page)
@@ -197,8 +197,7 @@ try {
     await page.getByRole("button", { name: "Remount fixture" }).click();
     await heading(page, "Câu 11 / 11").waitFor();
     assert.equal(await option(page, "three").isChecked(), true);
-    await page.getByRole("button", { name: "Ngôn ngữ", exact: true }).click();
-    await page.locator("[data-select-locale=en]").click();
+    await page.getByLabel("Fixture locale", { exact: true }).selectOption("en");
     await heading(page, "Question 11 / 11").waitFor();
     await workspace(page)
       .getByText("This content is currently available in Vietnamese.", {

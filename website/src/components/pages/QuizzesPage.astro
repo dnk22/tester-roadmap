@@ -1,0 +1,24 @@
+---
+import LocalizedPage from "./LocalizedPage.astro";
+import { localeFromPath } from "../../i18n/routing.ts";
+import { t } from "../../i18n/messages.ts";
+import { catalogTaxonomy } from "../../features/content/catalogFilters.ts";
+import { loadCanonicalSite } from "../../features/content/loadCanonicalSite.ts";
+import CustomQuizRoute from "../../features/quiz/integration/QuizRoute.tsx";
+
+const locale = localeFromPath(Astro.url.pathname);
+Astro.locals.canonicalArea = "quizzes";
+const { registry } = await loadCanonicalSite();
+const taxonomy = catalogTaxonomy(registry, locale);
+---
+
+<LocalizedPage
+  frontmatter={{
+    title: t("canonicalQuizzes", locale),
+    description: t("quizPageDescription", locale),
+    pagefind: false,
+    tableOfContents: false,
+  }}
+>
+  <CustomQuizRoute {taxonomy} {locale} client:load />
+</LocalizedPage>

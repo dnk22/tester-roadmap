@@ -54,11 +54,7 @@ function publishedPool(
   });
 }
 
-function sample(
-  pool: readonly QuizQuestion[],
-  count: number,
-  random: () => number,
-) {
+function sample<T>(pool: readonly T[], count: number, random: () => number) {
   if (pool.length < count) {
     throw new QuizCoreError(
       "INSUFFICIENT_QUESTIONS",
@@ -89,8 +85,8 @@ function sample(
   return remaining.slice(0, count);
 }
 
-function sampleModule(
-  pool: readonly QuizQuestion[],
+function sampleModule<T extends { id: string; lessonId: string }>(
+  pool: readonly T[],
   lessonIds: readonly string[],
   count: number,
   random: () => number,
@@ -108,7 +104,7 @@ function sampleModule(
       "Chapter quiz requires published lessons.",
     );
 
-  const questionsByLesson = new Map<string, QuizQuestion[]>();
+  const questionsByLesson = new Map<string, T[]>();
   for (const question of pool) {
     const bucket = questionsByLesson.get(question.lessonId);
     if (bucket) bucket.push(question);
@@ -133,8 +129,8 @@ function sampleModule(
 }
 
 type CustomQuizRequest = Extract<CreateQuizRequest, { purpose: "CUSTOM_QUIZ" }>;
-function filterByMode(
-  pool: readonly QuizQuestion[],
+export function filterQuizMode<T extends { id: string }>(
+  pool: readonly T[],
   mode: CustomQuizRequest["mode"],
   facts?: ReadonlyMap<string, QuestionFacts>,
 ) {
@@ -152,12 +148,59 @@ function filterByMode(
   });
 }
 
+/**
+ * Target (QP06) parity: the caller supplies the complete eligible scope from
+ * one bank revision. ALL over the cap is one disclosed attempt, not a batch or
+ * a guarantee of coverage across attempts. The integrated Stage A fixtures
+ * retain their pre-target cap error until their owning mode is replaced.
+ */
+export function selectTargetCustomQuizQuestions<T extends { id: string }>(
+  request: Pick<CustomQuizRequest, "mode" | "count">,
+  eligible: readonly T[],
+  random: () => number,
+  facts?: ReadonlyMap<string, QuestionFacts>,
+) {
+  if (new Set(eligible.map(({ id }) => id)).size !== eligible.length)
+    throw new QuizCoreError(
+      "INVALID_QUESTION_POOL",
+      "Expected unique eligible question IDs.",
+    );
+  const matching = filterQuizMode(eligible, request.mode, facts);
+  if (request.count !== "ALL") return sample(matching, request.count, random);
+  if (matching.length === 0)
+    throw new QuizCoreError(
+      "INSUFFICIENT_QUESTIONS",
+      "No questions match the requested scope and mode.",
+    );
+  return matching.length > MAX_QUIZ_QUESTIONS
+    ? sample(matching, MAX_QUIZ_QUESTIONS, random)
+    : matching;
+}
+
+export function selectTargetDesignatedQuizQuestions<
+  T extends { id: string; lessonId: string },
+>(
+  eligible: readonly T[],
+  definition: { purpose: "LESSON_QUIZ" | "MODULE_QUIZ"; count?: number },
+  random: () => number,
+  publishedLessonIds: readonly string[] = [],
+) {
+  if (definition.purpose === "LESSON_QUIZ")
+    return sample(eligible, definition.count ?? LESSON_DEFAULT_COUNT, random);
+  return sampleModule(
+    eligible,
+    publishedLessonIds,
+    definition.count ?? MODULE_DEFAULT_COUNT,
+    random,
+  );
+}
+
 function selectCustom(
   request: CustomQuizRequest,
   pool: readonly QuizQuestion[],
   input: AssignmentInputs,
 ) {
-  const matching = filterByMode(pool, request.mode, input.facts);
+  const matching = filterQuizMode(pool, request.mode, input.facts);
   if (request.count === "ALL") {
     if (matching.length > MAX_QUIZ_QUESTIONS)
       throw new QuizCoreError(

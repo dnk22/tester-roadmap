@@ -1,4 +1,5 @@
 import { z } from "astro/zod";
+import { LOCALES } from "../../../i18n/locales.ts";
 import { semanticVersionSchema } from "../../content/contentSchemas.ts";
 import { practicePayloadSchema } from "../../practice/core/practiceSchemas.ts";
 import {
@@ -7,7 +8,7 @@ import {
 } from "../../quiz/core/quizSchemas.ts";
 import { assignmentFits } from "../history/historyV2.ts";
 import {
-  assignedQuestionSchema,
+  targetAssignedQuestionSchema,
   assignmentIdentity,
   epochSchema,
   matchesAssignmentAnswers,
@@ -37,16 +38,26 @@ export const targetQuizDraftSchema = z
     draftKey: z.string(),
     attemptId: operationIdSchema,
     ...assignmentIdentity,
-    questions: z.array(assignedQuestionSchema).min(1).max(MAX_QUIZ_QUESTIONS),
+    questions: z
+      .array(targetAssignedQuestionSchema)
+      .min(1)
+      .max(MAX_QUIZ_QUESTIONS),
     answers: z.record(targetContentId, z.array(targetContentId)),
     currentQuestionIndex: z.number().int().min(0),
     createdAt: epochSchema,
     expiresAt: epochSchema,
     updatedAt: epochSchema,
     submissionState: z.enum(["EDITING", "SUBMIT_PENDING"]),
+    submissionLocale: z.enum(LOCALES).optional(),
   })
   .refine((row) => {
-    if (!validQuizIdentity(row)) return false;
+    if (
+      !validQuizIdentity(row) ||
+      (row.submissionLocale !== undefined &&
+        (!row.ownerKey.startsWith("guest:") ||
+          row.submissionState !== "SUBMIT_PENDING"))
+    )
+      return false;
     const questions = new Map(
       row.questions.map((question) => [question.questionId, question]),
     );

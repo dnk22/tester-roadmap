@@ -13,6 +13,7 @@ import type {
 import {
   MAX_QUIZ_QUESTIONS,
   quizModeSchema,
+  quizQuestionTextSchema,
   quizScopeSchema,
   submitQuizRequestSchema,
   type QuizScope,
@@ -49,7 +50,7 @@ export function validQuizIdentity(value: QuizIdentity) {
 
 const optionSchema = z.strictObject({
   id: targetContentId,
-  content: z.string().trim().min(1),
+  content: quizQuestionTextSchema,
 });
 const identifierSet = z
   .array(targetContentId)
@@ -68,7 +69,7 @@ const orderedOptions = z
 const presentation = {
   lessonId: targetContentId,
   type: z.enum(["SINGLE_CHOICE", "MULTIPLE_CHOICE"]),
-  content: z.string().trim().min(1),
+  content: quizQuestionTextSchema,
   options: orderedOptions,
 };
 
@@ -77,6 +78,38 @@ export const assignedQuestionSchema = z.strictObject({
   questionVersion: semanticVersionSchema,
   ...presentation,
 }) satisfies z.ZodType<AssignedQuestion>;
+
+const englishPresentation = z.strictObject({
+  translatedFromVersion: semanticVersionSchema,
+  content: quizQuestionTextSchema,
+  options: orderedOptions,
+});
+
+function sameOptionOrder(
+  canonical: z.infer<typeof orderedOptions>,
+  translated: z.infer<typeof orderedOptions>,
+) {
+  return (
+    translated.length === canonical.length &&
+    canonical.every(({ id }, index) => translated[index]?.id === id)
+  );
+}
+
+export const targetAssignedQuestionSchema = assignedQuestionSchema
+  .extend({
+    translations: z
+      .strictObject({ en: englishPresentation })
+      .nullable()
+      .optional(),
+  })
+  .refine((value) => {
+    const en = value.translations?.en;
+    return (
+      !en ||
+      (en.translatedFromVersion === value.questionVersion &&
+        sameOptionOrder(value.options, en.options))
+    );
+  }, "Expected translation to match the fixed assignment version and option order.");
 
 export const assignmentIdentity = {
   purpose: quizPurposeSchema,
@@ -90,7 +123,7 @@ export const accountQuizAssignmentSchema = z
     attemptId: operationIdSchema,
     ...assignmentIdentity,
     questions: z
-      .array(assignedQuestionSchema)
+      .array(targetAssignedQuestionSchema)
       .min(1)
       .max(MAX_QUIZ_QUESTIONS)
       .refine(
@@ -137,7 +170,7 @@ export const questionSnapshotSchema = z
     ...presentation,
     locale: z.enum(LOCALES),
     correctAnswerIds: identifierSet,
-    explanation: z.string().trim().min(1),
+    explanation: quizQuestionTextSchema,
     references: z.array(referenceSchema).optional(),
   })
   .superRefine((snapshot, ctx) => {
@@ -154,6 +187,28 @@ export const questionSnapshotSchema = z
       });
   });
 export type QuestionSnapshot = z.infer<typeof questionSnapshotSchema>;
+
+// Account captures the original applicable EN feedback as well as canonical
+// VI. Guest/compact import keeps its single-language parser and payload.
+export const accountQuestionSnapshotSchema = questionSnapshotSchema
+  .safeExtend({
+    translations: z
+      .strictObject({
+        en: englishPresentation.extend({
+          explanation: quizQuestionTextSchema,
+          references: z.array(referenceSchema).optional(),
+        }),
+      })
+      .nullable()
+      .optional(),
+  })
+  .refine(
+    (snapshot) =>
+      !snapshot.translations ||
+      (snapshot.locale === "vi" &&
+        sameOptionOrder(snapshot.options, snapshot.translations.en.options)),
+    "Bilingual Account history requires original VI with matching EN options.",
+  );
 
 export function originalQuestionView(
   snapshot: QuestionSnapshot | null,

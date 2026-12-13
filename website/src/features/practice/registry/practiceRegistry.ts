@@ -61,6 +61,13 @@ export function createPracticeRegistry<TLoaded>(
   }
 
   return {
+    authoredRoutes: definitions.map(({ id, slug, status }) => ({
+      id,
+      slug,
+      status,
+    })),
+    listPublished: (locale: Locale = "vi") =>
+      published.map((entry) => present(entry, locale)),
     resolveById: (id: string, locale: Locale = "vi") =>
       resolveEntry(byId.get(id), locale),
     resolveBySlug: (slug: string, locale: Locale = "vi") =>

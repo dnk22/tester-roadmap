@@ -1,0 +1,59 @@
+---
+import LocalizedPage from "../../../components/pages/LocalizedPage.astro";
+import { localeFromPath } from "../../../i18n/routing.ts";
+import { normalizeStaticPath } from "../../content/canonicalSite.ts";
+import { selectLessonReferences } from "../../learning/learningResources.ts";
+import { loadPracticeCatalog } from "./loadPracticeCatalog.ts";
+import PracticeRoute from "../integration/PracticeRoute.tsx";
+import PracticeDetail from "./PracticeDetail.astro";
+interface Props {
+  route: { id: string; path: string };
+}
+const { route } = Astro.props;
+const locale = localeFromPath(route.path);
+const { site, catalog } = await loadPracticeCatalog();
+const detail = catalog.detail(route.id, locale),
+  workspace = catalog.workspace(route.id, locale);
+if (!detail || !workspace || Astro.url.pathname !== route.path)
+  throw new Error("Missing canonical Practice route: " + route.path);
+Astro.locals.canonicalArea = "practice";
+const routes = new Set(
+  [...catalog.routes, ...catalog.englishRoutes].map(({ path }) => path),
+);
+function resolveReference(href: string) {
+  const lesson = site.resolveLearningReference(href);
+  if (lesson) return lesson;
+  if (!href.startsWith("/") || href.startsWith("//") || href.includes("\\"))
+    return undefined;
+  const url = new URL(href, "https://static-output.invalid");
+  const path = normalizeStaticPath(url.pathname);
+  return routes.has(path) ? path + url.search + url.hash : undefined;
+}
+const safeWorkspace = {
+  ...workspace,
+  content: {
+    ...workspace.content,
+    presentation: {
+      ...workspace.content.presentation,
+      references: selectLessonReferences(
+        workspace.content.presentation.references,
+        resolveReference,
+      ),
+    },
+  },
+};
+---
+
+<LocalizedPage
+  actualLocale={detail.contentLocale}
+  hasEnglish={catalog.detail(route.id, "en")?.contentLocale === "en"}
+  frontmatter={{
+    title: detail.presentation.title,
+    description: detail.presentation.description,
+    tableOfContents: false,
+  }}
+>
+  <PracticeDetail {detail} {locale} resolveInternalHref={resolveReference}>
+    <PracticeRoute slot="workspace" {...safeWorkspace} {locale} client:load />
+  </PracticeDetail>
+</LocalizedPage>

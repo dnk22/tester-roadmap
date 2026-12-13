@@ -37,14 +37,14 @@ export function validateAuthInput(
   return { ok: true, value: { email, password, displayName } };
 }
 
-export function safeReturnPath(value: string | null): string {
+export function safeReturnPath(value: string | null, fallback = "/"): string {
   // Accept a local path only and reject ambiguous encodings in its path.
   if (
     !value?.startsWith("/") ||
     value.startsWith("//") ||
     /[\\\x00-\x20\x7f]/u.test(value)
   )
-    return "/";
+    return fallback;
   try {
     const target = new URL(value, "https://testerlab.invalid");
     const path = decodeURIComponent(target.pathname);
@@ -53,11 +53,11 @@ export function safeReturnPath(value: string | null): string {
       path.startsWith("//") ||
       /[\\%\x00-\x20\x7f]/u.test(path) ||
       path.split("/").some((segment) => segment === "." || segment === "..") ||
-      /^\/(?:login|register)(?:\/|$)/iu.test(path)
+      /^\/(?:en\/)?(?:login|register)(?:\/|$)/iu.test(path)
     )
-      return "/";
+      return fallback;
     return target.pathname + target.search + target.hash;
   } catch {
-    return "/";
+    return fallback;
   }
 }
