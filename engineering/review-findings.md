@@ -212,7 +212,7 @@ IG01–IG17 agreed at 0f9551783cd574d7a6cd1de7e46746ca7e3e0b81; IG14 expressly a
 
 ## 9. AUD-07 finding (2026-12-13 ICT)
 
-Static acceptance planning audit. [AUD-07](audits/aud-07-integrated-acceptance.md) commit 99ade7a. Stage E scopes and F05 gate proposal pending PO approval; no test run or hosted changes.
+Static acceptance planning audit. [AUD-07](audits/aud-07-integrated-acceptance.md) commit 99ade7a. Stage E scopes, F05 gate and F25 disposition approved by PO at 97c7a1c; no test run or hosted changes.
 
 | ID | Severity / classification | Status | Proposed owner / target | Gate |
 |---|---|---|---|---|
@@ -221,3 +221,7 @@ Static acceptance planning audit. [AUD-07](audits/aud-07-integrated-acceptance.m
 ### F25 — Source integration does not prove actual current Hosted DEV deployment
 
 Evidence: [WEB-06.2 recorded integration](https://github.com/dnk22/tester-roadmap/blob/83852744b91863dd00a3009e84c73375d1df9c8e/engineering/implementation-status.md) reports PR #21 merge 51462b23e1d27c3879c476ab83e51c7f7a4e2fb4 and green source CI but Vercel daily deployment quota rejected the dev build; stable DEV remained ebe72e80ba6bc3b3fbd25991cc4a9f038ae50b30 at last check. Provider rejection reported by Mít, not independently rechecked in this audit. Inactive target preparation .2 remains INTEGRATED; not a code regression. Do not reopen .2, bypass quota, create repeated redeploys or incur costs without approval. At .06.4 preflight verify actual provider capacity/permission/settings and viable candidate build/alias plan before hosted DB changes; if unavailable record blocker. Exact normal DEV alias deployment must match final candidate relevant source trees and compatible schema/manifest/DB endpoint, with actual normal smoke; latest READY unrelated preview/green CI insufficient. F23 traffic/isolation and amended IG14 local full fixture scope remain binding. Close after actual evidence at .06.4, verify .06.5; not closed by source merge or design. If deployed candidate becomes stale after corrections, reverify before acceptance.
+
+## PO disposition amendment — AUD-07 (2026-12-13 ICT)
+
+AC01–AC17 AGREED at 97c7a1cca91bf5dbf62fb83d6ec4c92b18c45539. F05: mandatory reproducible exact-candidate integrated local browser acceptance command/runbook using existing Playwright and disposable actual Supabase stack; separate mandatory acceptance invocation, not a new full-stack requirement on every unrelated PR. WEB-05.8 owns closure, WEB-06.5 verifies final execution, existing CI unchanged. F25: verify deployment readiness before hosted migration, actual normal Hosted DEV compatible candidate smoke before .06.4 integration and .06.5 final acceptance; no quota bypass, repeated redeploy or cost authorization. Both remain DEFERRED until actual evidence. Verify F01–F25 applicable closure at final independent review; only explicitly PO-accepted noncritical residuals may remain conditional. No mandatory gate waiver or self-acceptance. Local full fixture journeys plus normal Hosted DEV smoke per amended IG14.
