@@ -237,10 +237,14 @@ export async function admitTargetMutation(
           draft.data.questions,
           mutation.input.answers,
         ) ||
-        !mutation.input.answers.every((answer) =>
+        !mutation.input.answers.every((answer, index) =>
           samePayload(
             answer.selectedAnswerIds,
-            draft.data.answers[answer.questionId] ?? [],
+            draft.data.questions[index]?.options
+              .filter(({ id }) =>
+                draft.data.answers[answer.questionId]?.includes(id),
+              )
+              .map(({ id }) => id) ?? [],
           ),
         )
       )
@@ -249,6 +253,12 @@ export async function admitTargetMutation(
       await drafts.put({
         ...draft.data,
         submissionState: "SUBMIT_PENDING",
+        answers: Object.fromEntries(
+          mutation.input.answers.map(({ questionId, selectedAnswerIds }) => [
+            questionId,
+            selectedAnswerIds,
+          ]),
+        ),
         updatedAt: now,
       });
     } else if (mutation.kind === "SUBMIT_PRACTICE") {

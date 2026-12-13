@@ -19,6 +19,9 @@ try {
     "freshAndQueue",
     "guestGradeFallback",
     "guestGradeAtomicFailure",
+    "accountQuizTimeoutReplay",
+    "accountQuizInvalidReceipt",
+    "accountQuizTerminal",
   ]) {
     const context = await browser.newContext();
     const page = await open(context);
@@ -87,6 +90,52 @@ try {
     );
     console.log(
       "PASS late Guest grade after owner generation change writes nothing",
+    );
+    await context.close();
+  }
+  {
+    const context = await browser.newContext();
+    const first = await open(context);
+    const second = await open(context);
+    await first.evaluate(() => window.testerlabV2.seedAccountQuizRace());
+    const pending = first.evaluate(() =>
+      window.testerlabV2.raceAccountConfirm(),
+    );
+    await first.waitForFunction(() => window.testerlabV2.accountConfirmReady());
+    const skipped = await second.evaluate(() =>
+      window.testerlabV2.raceAccountConfirm(),
+    );
+    assert.deepEqual(skipped, { ok: true, value: "IDLE" });
+    await second.evaluate(() => window.testerlabV2.replaceAccountQuizDraft());
+    await first.evaluate(() => window.testerlabV2.releaseAccountQuiz());
+    assert.deepEqual(await pending, { ok: true, value: "CONFIRMED" });
+    assert.equal(
+      await second.evaluate(() => window.testerlabV2.verifyAccountRace()),
+      true,
+    );
+    console.log(
+      "PASS one Account dispatcher across tabs; newer draft and unrelated caches survive",
+    );
+    await context.close();
+  }
+  {
+    const context = await browser.newContext();
+    const first = await open(context);
+    const second = await open(context);
+    await first.evaluate(() => window.testerlabV2.seedAccountQuizRace());
+    const pending = first.evaluate(() =>
+      window.testerlabV2.raceAccountConfirm(),
+    );
+    await first.waitForFunction(() => window.testerlabV2.accountConfirmReady());
+    await second.evaluate(() => window.testerlabV2.moveAccountGeneration());
+    await first.evaluate(() => window.testerlabV2.releaseAccountQuiz());
+    assert.deepEqual(await pending, { ok: false, reason: "CANCELLED" });
+    assert.equal(
+      await second.evaluate(() => window.testerlabV2.verifyAccountGeneration()),
+      true,
+    );
+    console.log(
+      "PASS late Account confirmation after re-entering same UID cannot clear queue or cache",
     );
     await context.close();
   }

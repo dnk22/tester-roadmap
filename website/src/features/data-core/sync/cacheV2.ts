@@ -74,6 +74,42 @@ export function targetCacheKey(input: {
   return { queryKey, cacheKey: JSON.stringify(queryKey) };
 }
 
+export function decodeTargetCacheKey(cacheKey: string) {
+  try {
+    const value: unknown = JSON.parse(cacheKey);
+    if (
+      !Array.isArray(value) ||
+      value.length !== 10 ||
+      value[0] !== "account" ||
+      value[3] !== 2 ||
+      typeof value[1] !== "string" ||
+      typeof value[2] !== "string" ||
+      typeof value[7] !== "string" ||
+      (value[8] !== null && typeof value[8] !== "string") ||
+      (value[9] !== null && typeof value[9] !== "number")
+    )
+      return undefined;
+    const family = accountCacheFamilies.find((item) => item === value[4]);
+    const scope = quizScopeSchema.safeParse({
+      scopeType: value[5],
+      scopeId: value[6],
+    });
+    if (!family || !scope.success) return undefined;
+    const key = targetCacheKey({
+      userId: value[1],
+      generation: value[2],
+      family,
+      scope: scope.data,
+      contentDigest: value[7],
+      bankRevision: value[8] ?? "0",
+      assessmentVersion: value[9] ?? undefined,
+    });
+    return key?.cacheKey === cacheKey ? key : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export type TargetCacheRow = {
   userId: string;
   cacheKey: string;
