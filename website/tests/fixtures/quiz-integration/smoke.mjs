@@ -424,6 +424,7 @@ try {
 
     await page.goto(preview.url + "/progress/");
     await ready();
+    await page.locator("#confirmed-history-title").scrollIntoViewIfNeeded();
     await page
       .getByRole("button", { name: "Lịch sử bài kiểm tra", exact: true })
       .click();

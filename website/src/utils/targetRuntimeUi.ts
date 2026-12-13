@@ -41,6 +41,13 @@ export async function initializeTargetRuntimeUi() {
   const progressNodes = [
     ...document.querySelectorAll<HTMLElement>("[data-runtime-progress]"),
   ];
+  const activity = document.querySelector<HTMLElement>(
+    "[data-runtime-activity]",
+  );
+  const activityStatus = document.querySelector<HTMLElement>(
+    "[data-runtime-activity-status]",
+  );
+  const activityFields = ["quizSubmissions", "practiceSubmissions"] as const;
   const resume = document.querySelector<HTMLElement>("[data-runtime-resume]");
   const lesson = document.querySelector<HTMLElement>("[data-runtime-lesson]");
   const lessonId = lesson?.dataset.runtimeLesson;
@@ -100,6 +107,17 @@ export async function initializeTargetRuntimeUi() {
         }
       }
     }
+    const counts = view?.summary.activity;
+    if (activity) {
+      activity.hidden = !counts;
+      for (const key of activityFields) {
+        const field = activity.querySelector(
+          '[data-runtime-activity-value="' + key + '"]',
+        );
+        if (field) field.textContent = String(counts?.[key] ?? "—");
+      }
+    }
+    if (activityStatus) activityStatus.hidden = !!counts;
     if (!resume) return;
     const current = view?.lastAccessedLessonId
       ? runtime.index.lessons.get(view.lastAccessedLessonId)
@@ -188,7 +206,7 @@ export async function initializeTargetRuntimeUi() {
       displayLesson();
       displayProgress();
       progress =
-        owner && (resume || progressNodes.length)
+        owner && (resume || progressNodes.length || activity)
           ? createOwnerProgress({
               db: runtime.db,
               client: runtime.client,
@@ -215,13 +233,13 @@ export async function initializeTargetRuntimeUi() {
         });
     }
     if (current !== generation || !owner.fence.isCurrent()) return;
-    const [latest, activity] = await Promise.all([
+    const [latest, latestProgress] = await Promise.all([
       lessonId ? queryLesson() : undefined,
       progress?.load(trigger),
     ]);
     if (current !== generation || !owner.fence.isCurrent()) return;
     if (lessonId) displayLesson(latest);
-    if (progress) displayProgress(activity);
+    if (progress) displayProgress(latestProgress);
   }
 
   marked?.addEventListener("click", async () => {

@@ -22,11 +22,23 @@ const { catalog, confirmed } = Astro.props;
     <h2 id="confirmed-activity-title">
       <UiText k="canonicalActivity" />
     </h2>
-    <slot name="activity">
-      <p class="tl-muted">
-        <UiText k="canonicalProgressUnavailable" />
-      </p>
-    </slot>
+    <p class="tl-muted" data-runtime-activity-status>
+      <UiText k="canonicalProgressUnavailable" />
+    </p>
+    <dl data-runtime-activity hidden>
+      <div>
+        <dt>
+          <UiText k="confirmedQuizSubmissions" />
+        </dt>
+        <dd data-runtime-activity-value="quizSubmissions">—</dd>
+      </div>
+      <div>
+        <dt>
+          <UiText k="confirmedPracticeSubmissions" />
+        </dt>
+        <dd data-runtime-activity-value="practiceSubmissions">—</dd>
+      </div>
+    </dl>
   </Card>
   <Card aria-labelledby="confirmed-history-title">
     <h2 id="confirmed-history-title">
@@ -50,6 +62,23 @@ const { catalog, confirmed } = Astro.props;
   .progress-page {
     display: grid;
     gap: 20px;
+  }
+  [data-runtime-activity] {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+  [data-runtime-activity][hidden] {
+    display: none;
+  }
+  [data-runtime-activity] div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  [data-runtime-activity] dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
   }
   .progress-page > :global(a) {
     justify-self: start;

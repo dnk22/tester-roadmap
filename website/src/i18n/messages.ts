@@ -111,6 +111,8 @@ export const messages = {
     "No topics are published yet.",
   ],
   canonicalActivity: ["Hoạt động", "Activity"],
+  confirmedQuizSubmissions: ["Lượt nộp bài kiểm tra", "Quiz submissions"],
+  confirmedPracticeSubmissions: ["Lượt nộp thực hành", "Practice submissions"],
   canonicalHistory: ["Lịch sử", "History"],
   canonicalDiscover: ["Khám phá bài học", "Explore lessons"],
   canonicalDiscoverDescription: [
@@ -236,7 +238,6 @@ export const messages = {
   answered: ["Đã trả lời", "Answered"],
   executed: ["Đã chạy mô phỏng", "Simulation executed"],
   practiceDone: ["Đã đánh dấu hoàn thành", "Marked complete"],
-  demoActivity: ["Hoạt động Demo:", "Demo activity:"],
   demoCountNote: [
     "Không tính vào tiến độ chính thức.",
     "Excluded from official progress.",

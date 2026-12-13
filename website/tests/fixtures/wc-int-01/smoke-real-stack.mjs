@@ -463,6 +463,15 @@ try {
   const priorPracticeCount = Number(
     sql("select count(*) from platform.practice_attempts;"),
   );
+  const displayedPractice = peer.locator(
+    '[data-runtime-activity-value="practiceSubmissions"]',
+  );
+  await poll(
+    () => displayedPractice.textContent(),
+    (value) => value === String(priorPracticeCount),
+    "Initial Account activity did not show confirmed Practice count.",
+  );
+
   await go(paths.boundaries);
   await workspace.waitFor();
   await workspace.getByRole("checkbox", { name: "18", exact: true }).check();
@@ -475,6 +484,12 @@ try {
     Number(sql("select count(*) from platform.practice_attempts;")),
     priorPracticeCount + 1,
   );
+  await poll(
+    () => displayedPractice.textContent(),
+    (value) => value === String(priorPracticeCount + 1),
+    "Confirmed Practice did not update the open Account peer.",
+  );
+
   assert.equal(
     sql(
       "select count(*) from private.operation_receipts where operation_type='SUBMIT_PRACTICE' and operation_stage='MUTATION';",

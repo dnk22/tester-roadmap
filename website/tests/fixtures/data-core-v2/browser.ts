@@ -198,6 +198,7 @@ async function targetAuthRegistration() {
     let attempts = 0;
     let imports = 0;
     let signsOut = 0;
+    let enqueueAtFinalDrain = false;
     const actions = createTargetAuthActions({
       db: view,
       storage: owners,
@@ -228,7 +229,28 @@ async function targetAuthRegistration() {
       exclusive: host.exclusive,
       canAdopt: () => true,
       boundaryChanged: () => {},
-      flushPending: async () => false,
+      flushPending: async (owner) => {
+        if (!enqueueAtFinalDrain) return false;
+        check(
+          owner.activeOwner === accountOwner && owner.generation,
+          "missing Account fence",
+        );
+        const added = await enqueueTargetRegistryMutation(
+          view,
+          {
+            ownerKey: accountOwner,
+            generation: owner.generation,
+            isCurrent: () => true,
+          },
+          {
+            kind: "OPEN_LESSON",
+            input: { operationId: id(743), lessonId: "lesson-1" },
+          },
+          clock,
+        );
+        check(added.ok, "late operation was not durably stored");
+        return true; // the read before this interleaving saw an empty queue
+      },
       newImport: () => async (args, isCurrent) => {
         imports++;
         check(isCurrent(), "registration import used an obsolete account");
@@ -284,6 +306,13 @@ async function targetAuthRegistration() {
         signsOut === 0,
       "unconfirmed queue was dropped before explicit approval",
     );
+    enqueueAtFinalDrain = true;
+    check(
+      (await actions.signOut()).status === "PENDING_DISCARD_REQUIRED" &&
+        signsOut === 0 &&
+        (await view.table("pendingOperations").count()) === 1,
+      "the final atomic logout guard lost a newly queued operation",
+    );
     const signedOut = await actions.signOut(true);
     check(
       signedOut.status === "READY" &&
@@ -291,7 +320,7 @@ async function targetAuthRegistration() {
         signedOut.owner.generation !== ready.owner.generation,
       "explicit logout did not adopt a fresh Guest generation",
     );
-    return "real IndexedDB/Auth boundary: atomic Guest capture, one-shot import and explicit pending discard";
+    return "IndexedDB Auth boundary: atomic Guest capture, one-shot import and no logout of newly queued work without consent";
   } finally {
     host.close();
     view.close();
