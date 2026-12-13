@@ -114,3 +114,17 @@ are watched.
 ## N01 first official slice — PO-approved serial authoring
 
 Follow repository-root sources/specifications/n01-content-production.md v1.0, immutable blob 9f843c3e059174ab6493e866f82e0bd7e7d4ef36, and origin/dev queue. N01 only, six approved lesson objectives, three separate sequential PRs Lesson/Quiz/Practice. Keep all normal builds unpublished until separate coordinated activation approval; use disposable local preview/validation. Each part stops IN_REVIEW for Architect/PO acceptance before merge and next part, no Mít self-merge. Existing actual canonical contracts supersede older illustrative paths. No hosted operations or other modules. See execution protocol.
+
+## Environment-based content visibility
+
+Follow [Content Visibility v1.0](../sources/specifications/content-visibility.md).
+On the branch being reviewed, run `cd website && pnpm dev`; navigate to
+`/learn/` or `/practice/`. No status edits or placeholder assessments are
+needed for draft rendering. Restart after adding canonical files. Draft
+lessons have no recorded progress, bookmark or Knowledge Check; draft Practice
+uses the standalone in-memory engine, without persistent attempt or artifact
+callbacks. Archived content is invisible everywhere. Only the exact Vercel
+Preview deployment of `dev` may render drafts, behind verified DEV protection.
+Ordinary static builds, CI, feature deployments and Production stay
+published-only. Release manifest compatibility (F28) and fixture isolation
+(F29) remain mandatory on the combined N01 candidate before PR #24 merges.

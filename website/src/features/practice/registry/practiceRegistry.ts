@@ -37,7 +37,7 @@ export function createPracticeRegistry<TLoaded>(
 ) {
   const engines = createPracticeEngineRegistry(registrations);
   const definitions = validatePractices(sources, curriculum, engines.resolve);
-  const published: ScopedPractice[] = [];
+  const visible: ScopedPractice[] = [];
 
   for (const definition of definitions) {
     if (!isContentVisible(definition.status, includeDrafts)) continue;
@@ -57,12 +57,12 @@ export function createPracticeRegistry<TLoaded>(
       })
     )
       continue;
-    published.push({ definition, domainId: module.domainId });
+    visible.push({ definition, domainId: module.domainId });
   }
-  published.sort(bySlug);
-  const byId = new Map(published.map((entry) => [entry.definition.id, entry]));
+  visible.sort(bySlug);
+  const byId = new Map(visible.map((entry) => [entry.definition.id, entry]));
   const byRoute = new Map(
-    published.map((entry) => [entry.definition.slug, entry]),
+    visible.map((entry) => [entry.definition.slug, entry]),
   );
 
   function resolveEntry(entry: ScopedPractice | undefined, locale: Locale) {
@@ -70,7 +70,7 @@ export function createPracticeRegistry<TLoaded>(
   }
 
   function lookup(select: (entry: ScopedPractice) => boolean, locale: Locale) {
-    return published.filter(select).map((entry) => present(entry, locale));
+    return visible.filter(select).map((entry) => present(entry, locale));
   }
 
   return {
@@ -82,7 +82,7 @@ export function createPracticeRegistry<TLoaded>(
     listPublished: (locale: Locale = "vi") =>
       lookup(({ definition }) => definition.status === "published", locale),
     listVisible: (locale: Locale = "vi") =>
-      published.map((entry) => present(entry, locale)),
+      visible.map((entry) => present(entry, locale)),
     resolveById: (id: string, locale: Locale = "vi") =>
       resolveEntry(byId.get(id), locale),
     resolveBySlug: (slug: string, locale: Locale = "vi") =>

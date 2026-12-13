@@ -174,7 +174,8 @@ export function createContentRegistryFromValidated(
     const index = siblings.findIndex(({ entry }) => entry.id === lessonId);
     const previous = siblings[index - 1];
     const following = siblings[index + 1];
-    const quiz = quizPath(moduleId, locale);
+    const quiz =
+      lesson.entry.status === "published" ? quizPath(moduleId, locale) : undefined;
     return {
       previous: previous ? { kind: "lesson" as const, lesson: previous } : null,
       next: following
@@ -192,9 +193,18 @@ export function createContentRegistryFromValidated(
   ) {
     const selection = resolveCatalogSelection(
       {
-        domain: (id) => resolveDomain(id)?.entry,
-        module: (id) => resolveModule(id)?.entry,
-        lesson: (id) => resolveLesson(id)?.entry,
+        domain: (id) =>
+          area === "quizzes"
+            ? published(vi.domain.get(id))
+            : resolveDomain(id)?.entry,
+        module: (id) =>
+          area === "quizzes"
+            ? published(vi.module.get(id))
+            : resolveModule(id)?.entry,
+        lesson: (id) =>
+          area === "quizzes"
+            ? published(vi.lesson.get(id))
+            : resolveLesson(id)?.entry,
       },
       filters,
     );

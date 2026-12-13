@@ -102,8 +102,8 @@ export function canonicalInput() {
         });
         logger.info("Canonical manifest digest " + site.manifest.contentDigest);
 
-        // All statuses are read as metadata; only verified published body
-        // modules reach Vite. A broad lazy glob still emits hidden MDX islands.
+        // All statuses are validated. Only bodies eligible in this environment
+        // reach Vite. A broad lazy glob still emits hidden MDX islands.
         const emittedSources = new Set(
           [...site.routes, ...site.englishRoutes].flatMap((route) =>
             "source" in route ? [route.source] : [],
