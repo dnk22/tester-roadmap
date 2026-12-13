@@ -1,6 +1,6 @@
 # TesterLab — Review Findings Register
 
-Rolling engineering record. Latest audit: 2026-12-13 ICT, Stage A, reviewed dev `c6b24d614942c7c813ff02825197b954942ad016` (PRs #15–18 merged, eight exact candidate/post-merge Website CI runs green). This register is the durable source of findings, not an execution queue. Actual execution authority is in [Implementation Status](implementation-status.md). No finding closes merely because a task is approved or its PR opened.
+Rolling engineering record. Latest audit: AUD-01, 2026-12-13 ICT, reviewed dev `7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0`; [audit report](audits/aud-01-shared-content-database-foundation.md). Original Stage A audit at `c6b24d614942c7c813ff02825197b954942ad016` (PRs #15–18 merged, eight exact candidate/post-merge Website CI runs green). This register is the durable source of findings, not an execution queue. Actual execution authority is in [Implementation Status](implementation-status.md). No finding closes merely because a task is approved or its PR opened.
 
 ## 1. Stage A re-audit and dispositions (PO decision 2026-12-13 ICT)
 
@@ -59,3 +59,25 @@ Both findings are closed after [PR #19](https://github.com/dnk22/tester-roadmap/
 - Status lifecycle OPEN -> IN_PROGRESS -> IN_REVIEW -> VERIFIED/CLOSED only after exact change integrated and appropriate tests/evidence; DEFERRED remains outstanding until verified (use disposition/target, not CLOSED). Record blocked or PO-accepted noncritical residual with reason; cannot waive mandatory security/data/grade/completion gates. No deletion of historical findings.
 - Every implementation admission reads this register and includes due finding IDs and acceptance evidence in its bounded scope. Mít reads it each scheduled check, reports finding resolution in PR/status; can update status/evidence for owned approved work only, via narrow metadata-only commit or PR, not self-change priority/disposition/approval. Preserve history; concurrent changes re-fetch/reconcile. Review final register before WEB-06.5 acceptance; unresolved mandatory finding blocks applicable gate.
 - WEB-05.4-FIX is an additional corrective task outside the original 28-checkpoint roadmap, not a reset or renumbering. Original Stage A 4/4 INTEGRATED, original roadmap 10/28 integrated; next-stage readiness requires F03/F04 verified and correction integrated. B–E remain DRAFT until separately admitted. ABUSE-01 remains deferred until Web Core acceptance.
+
+## 3. AUD-01 findings (2026-12-13 ICT)
+
+Read-only source and Hosted DEV catalog/ledger audit. Reviewed SHA 7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0. No new execution admission; these are proposed dispositions for bounded Stage B–D work. See [AUD-01](audits/aud-01-shared-content-database-foundation.md) (commit c974d9c).
+
+| ID | Severity / classification | Status | Proposed owner / target | Gate |
+|---|---|---|---|---|
+| F06 | P2 latent physical-contract mismatch | OPEN | Mít / WEB-06.1 | Before manifest acceptance |
+| F07 | P1 cutover dependency, not current runtime defect | DEFERRED | Mít / WEB-06.4 | Before coordinated activation |
+| F08 | P1 integration requirement, not current runtime defect | DEFERRED | Mít / WEB-06.1 primitive, WEB-06.3 integration | Before WEB-06.4, verify WEB-06.5 |
+
+### F06 — Semantic version int4 parity
+
+Evidence: [contentSchemas.ts](https://github.com/dnk22/tester-roadmap/blob/7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0/website/src/features/content/contentSchemas.ts) positiveInteger is z.number().int().positive(), reused for practice version and engineVersion; [quizSchemas.ts](https://github.com/dnk22/tester-roadmap/blob/7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0/website/src/features/quiz/core/quizSchemas.ts) likewise; ENG-04 INT-03 target uses PostgreSQL INTEGER for semantic versions. Static contract mismatch: 2147483648 fits JS safe integer but exceeds int4; no live failed publication because none exists. Proposed fix in WEB-06.1, no standalone correction: share a bounded semantic version schema (1..2147483647), use for lesson/practice/engine/assessment/question version validation as appropriate, test max/max+1/zero/fraction and physical DB parity. Do not arbitrarily narrow UI order or duration, or change legacy active string version contract. Close on merged candidate and tests; no current implementation claim.
+
+### F07 — Legacy demo verifier coupling to active source
+
+Evidence: [database-ci.yml](https://github.com/dnk22/tester-roadmap/blob/7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0/.github/workflows/database-ci.yml), [verify-demo-registry.mjs](https://github.com/dnk22/tester-roadmap/blob/7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0/website/scripts/verify-demo-registry.mjs), [run-database-ci.sh](https://github.com/dnk22/tester-roadmap/blob/7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0/supabase/ci/run-database-ci.sh). CI depends on current legacy demo sources/LEVELS/PHASES and compares with an immutable seed migration. Removing legacy files or changing old migration breaks gate. Current gate is correct for active legacy runtime; not a current CI failure. Defer to WEB-06.4, preserve during .1–preparation. At cutover replace obsolete live-source verification with immutable migration replay/checksum and target manifest/registry tests, adjust paths and obsolete pgTAP assumptions with equivalent or stronger target assertions, no weakening or rewriting applied SQL. Closure: full local replay + Website/Database CI, no active legacy references and target negative security/business checks.
+
+### F08 — Publication lock integration and ordering
+
+Evidence: [open_lesson migration](https://github.com/dnk22/tester-roadmap/blob/7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0/supabase/migrations/20261211172342_be02_open_lesson.sql#L36-L37), [submit_quiz migration](https://github.com/dnk22/tester-roadmap/blob/7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0/supabase/migrations/20261211173156_be02_submit_quiz.sql#L94-L95): existing UID bigint advisory locks. Hosted catalog read also finds direct demo registry dependencies in nine functions. Publication not implemented, so no observed deadlock. Proposed WEB-06.1 minimal private shared/exclusive transaction lock primitive, reserved distinct two-int key space and tests; actual content-dependent participation in WEB-04.3/WEB-05.5/WEB-06.3, consistent publication-before-UID ordering and replay exception; full two-session concurrency regression and administrative participation at WEB-06.3, verify cutover .4 and acceptance .5. Close after all mandatory paths/evidence; primitive alone not closure. No legacy mutation or extra infra.
