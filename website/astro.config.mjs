@@ -1,12 +1,12 @@
 import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig } from "astro/config";
 import { existsSync, readFileSync } from "node:fs";
 import { parseEnv } from "node:util";
 import { parseAuthConfig } from "./src/features/auth/authConfig.ts";
 import { canonicalInput } from "./scripts/content/canonical-input.mjs";
 import { staticOutputValidation } from "./scripts/validate-output.mjs";
-import { fontsourceVariants } from "./scripts/fontsource-variants.mjs";
+import { pinnedFontsource } from "./scripts/fontsource-variants.mjs";
 
 // Validate before bundling so even a misconfigured secret never reaches JS output.
 const localEnv = Object.assign(
@@ -31,25 +31,23 @@ export default defineConfig({
     {
       name: "Be Vietnam Pro",
       cssVariable: "--tl-font-sans",
-      provider: fontProviders.local(),
+      provider: pinnedFontsource,
       fallbacks: ["sans-serif"],
       display: "swap",
       options: {
-        variants: fontsourceVariants(
-          [400, 500, 600, 700].map(
-            (weight) => `@fontsource/be-vietnam-pro/${weight}.css`,
-          ),
+        stylesheets: [400, 500, 600, 700].map(
+          (weight) => `@fontsource/be-vietnam-pro/${weight}.css`,
         ),
       },
     },
     {
       name: "JetBrains Mono Variable",
       cssVariable: "--tl-font-mono",
-      provider: fontProviders.local(),
+      provider: pinnedFontsource,
       fallbacks: ["monospace"],
       display: "swap",
       options: {
-        variants: fontsourceVariants(["@fontsource-variable/jetbrains-mono"]),
+        stylesheets: ["@fontsource-variable/jetbrains-mono"],
       },
     },
   ],

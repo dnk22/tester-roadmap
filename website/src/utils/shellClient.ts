@@ -1,11 +1,3 @@
-function readPreference(key: string) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
 function remember(key: string, value: string) {
   try {
     localStorage.setItem(key, value);
@@ -32,7 +24,7 @@ export function initializeShell() {
     shell.dataset.left = open ? "open" : "closed";
     left?.setAttribute("aria-expanded", String(open));
   };
-  syncLeft(readPreference(`${key}.left`) !== "closed");
+  syncLeft(shell.dataset.left !== "closed");
   left?.addEventListener("click", () => {
     const open = shell.dataset.left === "closed";
     syncLeft(open);

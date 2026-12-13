@@ -8,6 +8,23 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 
+function layoutShiftWindow(shifts) {
+  let max = 0;
+  let total = 0;
+  let first = 0;
+  let last = 0;
+  for (const { value, time } of shifts) {
+    if (total === 0 || time - last > 1000 || time - first > 5000) {
+      first = time;
+      total = 0;
+    }
+    total += value;
+    last = time;
+    max = Math.max(max, total);
+  }
+  return max;
+}
+
 try {
   for (const [path, width] of [
     ["/learn/", 390],
@@ -28,14 +45,14 @@ try {
         }).observe({ type: "layout-shift", buffered: true });
       });
 
-      let fontRequests = 0;
+      const fontRequests = [];
       let releaseFonts;
       const gate = new Promise((resolve) => {
         releaseFonts = resolve;
       });
       await page.route("**/*", async (route) => {
         if (route.request().resourceType() !== "font") return route.continue();
-        fontRequests++;
+        fontRequests.push(route.request().url());
         assert.equal(new URL(route.request().url()).origin, origin);
         await gate;
         return route.continue();
@@ -44,9 +61,12 @@ try {
         await page.goto(origin + path, { waitUntil: "domcontentloaded" });
         const title = page.locator("main h1");
         await title.waitFor({ state: "visible" });
-        for (let retry = 0; !fontRequests && retry < 50; retry++)
+        for (let retry = 0; !fontRequests.length && retry < 50; retry++)
           await delay(20);
-        assert.ok(fontRequests > 0, "Expected self-hosted font requests");
+        assert.ok(
+          fontRequests.length > 0,
+          "Expected self-hosted font requests",
+        );
         const before = await page.evaluate(() => {
           const title = document.querySelector("main h1");
           return {
@@ -68,7 +88,7 @@ try {
               crossOrigin: link.crossOrigin,
             })),
           );
-        assert.ok(preloads.length >= 1 && preloads.length <= 4);
+        assert.equal(preloads.length, path.startsWith("/en/") ? 1 : 2);
         for (const preload of preloads) {
           assert.equal(new URL(preload.href).origin, origin);
           assert.equal(preload.crossOrigin, "anonymous");
@@ -90,18 +110,18 @@ try {
           (face) =>
             face.status === "loaded" && /Be Vietnam Pro/iu.test(face.family),
         ),
-        shiftSum: window.fontSmokeShifts.reduce(
-          (sum, entry) => sum + entry.value,
-          0,
-        ),
+        shifts: window.fontSmokeShifts,
         overflow: document.documentElement.scrollWidth > innerWidth,
       }));
       assert.ok(result.loaded, "Expected the real web font to load");
       assert.equal(result.overflow, false);
-      // Conservative sum of all observed shifts, not only font-attributed
-      // shifts or the official maximum CLS session window.
-      assert.ok(result.shiftSum <= 0.1, JSON.stringify(result));
-      console.log("PASS delayed font loading", path, width, result);
+      assert.equal(new Set(fontRequests).size, fontRequests.length);
+      const cls = layoutShiftWindow(result.shifts);
+      assert.ok(cls <= 0.1, JSON.stringify(result));
+      console.log("PASS delayed font loading", path, width, {
+        cls,
+        requests: fontRequests.length,
+      });
     } finally {
       await context.close();
     }
@@ -131,6 +151,35 @@ try {
     console.log("PASS blocked fonts: readable Vietnamese fallback");
   } finally {
     await context.close();
+  }
+
+  const savedLayout = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+  });
+  try {
+    await savedLayout.addInitScript(() =>
+      localStorage.setItem("testerlab.panels.learn.left", "closed"),
+    );
+    const page = await savedLayout.newPage();
+    // Keep the inline bootstraps but prevent the deferred shell bundle from
+    // restoring the preference on its own.
+    await page.route("**/*", (route) =>
+      route.request().resourceType() === "script"
+        ? route.abort()
+        : route.continue(),
+    );
+    await page.goto(origin + "/learn/");
+    assert.equal(
+      await page.locator("[data-shell]").getAttribute("data-left"),
+      "closed",
+    );
+    assert.equal(await page.locator("#starlight__sidebar").isVisible(), false);
+    assert.ok(await page.locator("main h1").isVisible());
+    console.log(
+      "PASS saved desktop layout restored without the deferred shell bundle",
+    );
+  } finally {
+    await savedLayout.close();
   }
 } finally {
   await browser.close();

@@ -34,6 +34,20 @@ const runtimeContent = buildBrowserRuntimeCatalog(
   data-routed-locale={locale}
   data-section={canonical}
 >
+  {canonical && <script is:inline>
+    // Restore the grid preference before any visible shell content is parsed.
+    (() => {
+      const shell = document.currentScript?.parentElement;
+      if (!shell) return;
+      try {
+        const key = `testerlab.panels.${shell.dataset.section}.left`;
+        if (localStorage.getItem(key) === "closed")
+          shell.dataset.left = "closed";
+      } catch {
+        // The default grid remains usable when storage is unavailable.
+      }
+    })();
+  </script>}
   <header class="shell-header">
     <slot name="header" />
   </header>

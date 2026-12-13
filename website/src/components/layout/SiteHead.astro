@@ -1,8 +1,16 @@
 ---
 import { Font } from "astro:assets";
 import DefaultHead from "@astrojs/starlight/components/Head.astro";
+import { localeFromPath } from "../../i18n/routing.ts";
+const subsets =
+  localeFromPath(Astro.url.pathname) === "vi"
+    ? ["latin", "vietnamese"]
+    : ["latin"];
 ---
 
-<Font cssVariable="--tl-font-sans" preload={[{ weight: 400 }]} />
+<Font
+  cssVariable="--tl-font-sans"
+  preload={subsets.map((subset) => ({ weight: 400, subset }))}
+/>
 <Font cssVariable="--tl-font-mono" />
 <DefaultHead />

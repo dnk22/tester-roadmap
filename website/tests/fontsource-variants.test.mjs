@@ -13,11 +13,13 @@ test("pinned font packages preserve all regular text weights and subsets", () =>
       assert.equal(variant.weight, String(weight));
       assert.equal(variant.display, "swap");
       assert.ok(variant.unicodeRange.length);
-      assert.ok(existsSync(variant.src[0]));
+      assert.ok(existsSync(variant.src[0].url));
     }
-    const names = variants.map((variant) => variant.src[0].pathname);
-    assert.ok(names.some((name) => name.includes("-latin-")));
-    assert.ok(names.some((name) => name.includes("-vietnamese-")));
+    assert.deepEqual(variants.map(({ meta }) => meta.subset).sort(), [
+      "latin",
+      "latin-ext",
+      "vietnamese",
+    ]);
   }
 });
 
@@ -26,6 +28,6 @@ test("monospace stays local with its variable weight range", () => {
   assert.ok(variants.length >= 2);
   for (const variant of variants) {
     assert.match(variant.weight, /^\d+ \d+$/u);
-    assert.ok(existsSync(variant.src[0]));
+    assert.ok(existsSync(variant.src[0].url));
   }
 });
