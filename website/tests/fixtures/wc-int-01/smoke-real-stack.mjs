@@ -326,24 +326,57 @@ try {
     await page.locator(".quiz-workspace").innerText(),
     /cô lập [34]\./u,
   );
-  await go("/quizzes/");
-  await page
-    .getByLabel("Chế độ ôn tập", { exact: true })
-    .selectOption("UNANSWERED");
-  await page.getByLabel("Số câu hỏi", { exact: true }).selectOption("5");
-  await button("Bắt đầu ôn tập").click();
-  await page.locator(".quiz-question-header").waitFor();
-  const custom = (await browserRows(page, "quizDrafts")).find(
-    ({ purpose }) => purpose === "CUSTOM_QUIZ",
-  );
-  assert.equal(custom?.questions.length, 5);
   const priorAnswers = new Set(
     (await browserRows(page, "guestQuestionProgress")).map(
       ({ questionId }) => questionId,
     ),
   );
-  assert.ok(
-    custom.questions.every(({ questionId }) => !priorAnswers.has(questionId)),
+  assert.equal(
+    priorAnswers.size,
+    5,
+    "Guest lesson grade did not persist exactly five answered facts",
+  );
+  await go("/quizzes/");
+  const mode = page.getByLabel("Chế độ ôn tập", { exact: true });
+  const count = page.getByLabel("Số câu hỏi", { exact: true });
+  // Wait until the connected catalog has read the current owner and bank
+  // before selecting. After the mode change wait for the evaluated facts,
+  // not merely the native <select> value or a stale enabled button.
+  await page
+    .locator(".quiz-catalog [role=status]")
+    .getByText("40", { exact: true })
+    .waitFor();
+  await mode.selectOption("UNANSWERED");
+  await page
+    .locator(".quiz-catalog [role=status]")
+    .getByText(String(40 - priorAnswers.size), { exact: true })
+    .waitFor();
+  await count.selectOption("5");
+  assert.equal(
+    await mode.inputValue(),
+    "UNANSWERED",
+    "Catalog lost the selected mode before start",
+  );
+  assert.equal(await count.inputValue(), "5");
+  await button("Bắt đầu ôn tập").click();
+  await page.locator(".quiz-question-header").waitFor();
+  const drafts = (await browserRows(page, "quizDrafts")).filter(
+    ({ purpose }) => purpose === "CUSTOM_QUIZ",
+  );
+  assert.equal(drafts.length, 1);
+  const [custom] = drafts;
+  assert.equal(
+    custom.mode,
+    "UNANSWERED",
+    "Browser created a different mode than the evaluated catalog",
+  );
+  assert.equal(custom.questions.length, 5);
+  assert.deepEqual(
+    custom.questions
+      .map(({ questionId }) => questionId)
+      .filter((id) => priorAnswers.has(id)),
+    [],
+    "UNANSWERED included prior answered question IDs",
   );
   await button("Về bộ lọc ôn tập").click();
   await go(paths.observation);

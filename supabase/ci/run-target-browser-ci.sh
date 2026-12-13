@@ -60,7 +60,7 @@ enabled = true
 site_url = "http://127.0.0.1"
 
 [auth.email]
-enable_signup = true
+enabled = true
 enable_confirmations = false
 CONFIG
 
