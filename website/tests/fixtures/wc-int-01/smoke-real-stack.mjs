@@ -679,11 +679,14 @@ try {
     ),
     "NOT_ASSESSED,PASSED,SELF_ASSESSED",
   );
+  const newAccountArtifacts =
+    "((a.artifact_type='NOTE' and a.content->>'text'='Account practice note fixture') " +
+    "or (a.artifact_type='BUG_REPORT' and a.title='Account fixture defect'))";
   assert.equal(
     sql(
-      "select count(*) from platform.practice_artifacts " +
-        "where (artifact_type='NOTE' and content->>'text'='Account practice note fixture') " +
-        "or (artifact_type='BUG_REPORT' and title='Account fixture defect');",
+      "select count(*) from platform.practice_artifacts a where " +
+        newAccountArtifacts +
+        ";",
     ),
     "2",
     "New Account artifacts must be confirmed in PostgreSQL, not just in the workspace.",
@@ -694,7 +697,9 @@ try {
         "from private.operation_receipts r join platform.practice_artifacts a " +
         "on r.result_reference=a.id and r.user_id=a.user_id " +
         "where r.operation_type='SAVE_ARTIFACT' and r.operation_stage='MUTATION' " +
-        "and a.title in ('Account practice note fixture','Account fixture defect');",
+        "and " +
+        newAccountArtifacts +
+        ";",
     ),
     "2:2",
     "Exactly one owner-bound receipt must acknowledge each new Account artifact.",
