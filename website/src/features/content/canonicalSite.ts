@@ -74,6 +74,7 @@ export function buildCanonicalSite(input: {
   sourceRevision: string;
   resolvePractice: ResolvePracticeEngine;
   otherRoutes?: Iterable<{ path: string; owner: string }>;
+  includeDrafts?: boolean;
 }) {
   const sourceFiles = new Set<string>();
   for (const { source } of [
@@ -93,7 +94,11 @@ export function buildCanonicalSite(input: {
     input.resolvePractice,
   );
   const validated = validateContent(input.sources.content);
-  const registry = createContentRegistryFromValidated(validated);
+  const releaseRegistry = createContentRegistryFromValidated(validated);
+  const includeDrafts = input.includeDrafts === true;
+  const registry = includeDrafts
+    ? createContentRegistryFromValidated(validated, true)
+    : releaseRegistry;
   function routesForLocale(locale: Locale) {
     const routes: CanonicalLearningRoute[] = [];
     for (const domain of registry.listDomains(locale)) {
@@ -195,7 +200,8 @@ export function buildCanonicalSite(input: {
     locale: Locale = "vi",
   ) {
     const candidate =
-      confirmedLessonId && registry.resolveLesson(confirmedLessonId, locale);
+      confirmedLessonId &&
+      releaseRegistry.resolveLesson(confirmedLessonId, locale);
     return candidate && resolveLearningHref(candidate.href)
       ? candidate.href
       : areaPath("learn", locale);
@@ -203,6 +209,8 @@ export function buildCanonicalSite(input: {
   return {
     manifest,
     registry,
+    releaseRegistry,
+    includeDrafts,
     curriculum: validated.canonical,
     routes,
     englishRoutes,

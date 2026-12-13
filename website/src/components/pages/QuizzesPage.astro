@@ -8,8 +8,8 @@ import CustomQuizRoute from "../../features/quiz/integration/QuizRoute.tsx";
 
 const locale = localeFromPath(Astro.url.pathname);
 Astro.locals.canonicalArea = "quizzes";
-const { registry } = await loadCanonicalSite();
-const taxonomy = catalogTaxonomy(registry, locale);
+const { releaseRegistry } = await loadCanonicalSite();
+const taxonomy = catalogTaxonomy(releaseRegistry, locale);
 ---
 
 <LocalizedPage

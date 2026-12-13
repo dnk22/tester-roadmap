@@ -43,21 +43,33 @@ export function buildBrowserRuntimeCatalog(
   site: Pick<
     CanonicalSite,
     "manifest" | "registry" | "resolveLearningHref" | "routes" | "englishRoutes"
-  >,
+  > &
+    Partial<Pick<CanonicalSite, "releaseRegistry">>,
   locale: Locale,
 ): BrowserRuntimeCatalog {
-  const taxonomy = catalogTaxonomy(site.registry, locale);
+  const registry = site.releaseRegistry ?? site.registry;
+  const taxonomy = catalogTaxonomy(registry, locale);
   return {
     expectation: contentExpectationSchema.parse({
       schemaVersion: site.manifest.schemaVersion,
       contentDigest: site.manifest.contentDigest,
     }),
     taxonomy,
-    learningPaths: (locale === "en" ? site.englishRoutes : site.routes).map(
-      ({ path }) => path,
-    ),
+    learningPaths: (locale === "en" ? site.englishRoutes : site.routes)
+      .filter(({ kind, id }) => {
+        switch (kind) {
+          case "domain":
+            return Boolean(registry.resolveDomain(id, locale));
+          case "module":
+          case "chapter-quiz":
+            return Boolean(registry.resolveModule(id, locale));
+          case "lesson":
+            return Boolean(registry.resolveLesson(id, locale));
+        }
+      })
+      .map(({ path }) => path),
     lessons: taxonomy.lessons.flatMap(({ id }) => {
-      const found = site.registry.resolveLesson(id, locale);
+      const found = registry.resolveLesson(id, locale);
       if (!found || !site.resolveLearningHref(found.href))
         throw new Error("Invalid public runtime lesson " + id);
       return [
