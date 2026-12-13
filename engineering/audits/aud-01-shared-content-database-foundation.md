@@ -1,6 +1,6 @@
 # AUD-01 — Shared Content Registry & Database Foundation
 
-Date: 2026-12-13 ICT. Reviewed immutable dev 7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0; Stage A and WEB-05.4-FIX integrated. F03/F04 closed; F01/F02/F05 deferred unchanged. Audit PASS for additive foundation approach, proposed WEB-06.1 bounded scope below; not execution admission. B–E remain DRAFT. No application code, hosted mutation, deployment or release. Read-only DEV catalog/ledger inspection; no local migration replay, full grant/RLS audit or benchmark performed.
+Date: 2026-12-13 ICT. Reviewed immutable dev 7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0; Stage A and WEB-05.4-FIX integrated. F03/F04 closed; F01/F02/F05 deferred unchanged. Audit PASS for additive foundation approach, PO approved SF01–SF12 and WEB-06.1 bounded execution on 2026-12-13 ICT; remaining WEB-06.2 and Stages C–E DRAFT. No application code, hosted mutation, deployment or release. Read-only DEV catalog/ledger inspection; no local migration replay, full grant/RLS audit or benchmark performed.
 
 ## Evidence and existing foundation
 
@@ -14,7 +14,7 @@ Date: 2026-12-13 ICT. Reviewed immutable dev 7f6bb9ce61e19fc8ea3a3e4bfa0253e10c4
 - Existing positive integer schemas accept values exceeding PG int4 max (F06); narrow semantic versions before manifest boundary and ensure parity in quiz/practice/domain relevant schemas. No need new general validator framework.
 - Current F04 comparison uses JSON.stringify object key order; valid normalized config is retained. Manifest canonical serialization must recursively sort object keys, independent of insertion order; preserve semantic array order, sort entity rows and set-like related lesson IDs. No F04 reopen. Explicit test in WEB-06.1.
 
-## Proposed WEB-06.1 bounded specification (DRAFT)
+## WEB-06.1 bounded specification v1.0 (APPROVED)
 
 ### A. Canonical preparation and manifest
 
@@ -47,8 +47,27 @@ Provide minimal private transaction shared/exclusive helper(s) with one reserved
 
 ### D. Execution and evidence
 
-Proposed independent scoped PR feat/web-06.1-shared-content-foundation -> dev under standing delegation only after explicit PO approval. This additive migration is safe to merge as source if existing runtime still functions and local DB CI replay verifies unchanged BE-02 behaviors; normal Git/CI only, no hosted apply. If cannot satisfy this boundary, stop and propose separately approved integration group, not disable baseline tests. No B–D approval implied. Validate frozen install/check/format/validate:content/test/build, standard Chromium legacy smoke, no fixture leakage, migration ledger replay (11 original + new forward migration files), >=96 original pgTAP plus target table/constraint/ACL and new lock tests, Advisors, no secrets or linked hosted context. Extend existing Database CI paths if needed for new manifest/assessment/registry test dependencies without new infra. Capture exact PR/candidate/merge SHA and pre/post CI, schema inventory and limitations, register finding closure F06 only when relevant boundary tests pass. No user data cleanup, no seed of actual target registry, no new bank API, runtime guard, publication apply, Dexie or progress work. Next WEB-06.2 audit separately; actual migration ordering and activation authorization in WEB-06.4.
+Approved independent scoped PR feat/web-06.1-shared-content-foundation -> dev under standing delegation. This additive migration is safe to merge as source if existing runtime still functions and local DB CI replay verifies unchanged BE-02 behaviors; normal Git/CI only, no hosted apply. If cannot satisfy this boundary, stop and propose separately approved integration group, not disable baseline tests. No other B–D checkpoint approval implied. Validate frozen install/check/format/validate:content/test/build, standard Chromium legacy smoke, no fixture leakage, migration ledger replay (11 original + new forward migration files), >=96 original pgTAP plus target table/constraint/ACL and new lock tests, Advisors, no secrets or linked hosted context. Extend existing Database CI paths if needed for new manifest/assessment/registry test dependencies without new infra. Capture exact PR/candidate/merge SHA and pre/post CI, schema inventory and limitations, register finding closure F06 only when relevant boundary tests pass. No user data cleanup, no seed of actual target registry, no new bank API, runtime guard, publication apply, Dexie or progress work. Next WEB-06.2 audit separately; actual migration ordering and activation authorization in WEB-06.4.
 
 ## Findings handoff
 
 F06 — semantic int4 boundary mismatch: fix in WEB-06.1 before manifest, reuse bounded semantic version schema as appropriate; test 1, 2147483647, 2147483648, 0/fraction. Do not unnecessarily cap unrelated UI order/duration or change legacy string version runtime. F07 — legacy CI seed verifier coupling: deferred to WEB-06.4, preserve old migration bytes, replace obsolete active source dependency with immutable replay validation and target manifest/registry gate; audit all CI paths and old pgTAP assumptions with equivalent target security/business assertions, do not silently drop coverage. F08 — publication locking integration: .1 primitive, later full integration in WEB-06.3 and verify .4/.5, no new system service. See engineering/review-findings.md for durable evidence.
+
+## PO decisions SF01–SF12 (AGREED)
+
+| ID | Decision |
+|---|---|
+| SF01 | Reuse Content Foundation |
+| SF02 | Reuse designatedAssessmentSchema |
+| SF03 | Generate manifest from validated canonical inputs |
+| SF04 | Canonical serialization and SHA-256 |
+| SF05 | Seven registry tables |
+| SF06 | Additive forward migration |
+| SF07 | Preserve active legacy runtime until cutover |
+| SF08 | No hosted DEV apply |
+| SF09 | Shared/exclusive publication lock primitive |
+| SF10 | Resolve F06 in WEB-06.1 |
+| SF11 | F07 deferred to .4; F08 primitive now and integration later |
+| SF12 | Independent scoped PR and standing dev self-merge delegation |
+
+Approval applies only to WEB-06.1, after integrated dependencies and F03/F04 closure. No hosted mutation, official authoring or release. Remaining checkpoints require separate approval.
