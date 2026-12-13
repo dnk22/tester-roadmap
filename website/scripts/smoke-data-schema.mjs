@@ -28,6 +28,7 @@ const modules = await Promise.all(
     "src/features/data-core/learning/localLearning.ts",
     "src/features/data-core/review/localReview.ts",
     "src/features/data-core/review/quizContract.ts",
+    "src/utils/exactSelection.ts",
     "src/features/data-core/practice/collectionCursor.ts",
     "src/features/data-core/practice/localCollections.ts",
     "src/features/data-core/practice/localMutation.ts",

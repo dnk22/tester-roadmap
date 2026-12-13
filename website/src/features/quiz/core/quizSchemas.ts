@@ -169,6 +169,8 @@ export const submitQuizRequestSchema = z.strictObject({
     ),
 });
 
+export { scopeSchema as quizScopeSchema, quizMode as quizModeSchema };
+
 export type QuizScope = z.infer<typeof scopeSchema>;
 export type CreateQuizRequest = z.infer<typeof createQuizRequestSchema>;
 export type SubmitQuizRequest = z.infer<typeof submitQuizRequestSchema>;
