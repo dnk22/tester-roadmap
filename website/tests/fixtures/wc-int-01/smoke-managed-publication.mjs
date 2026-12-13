@@ -86,6 +86,44 @@ function sql(input, failure) {
   return result.stdout.trim();
 }
 
+function removeRehearsalAccount(email) {
+  assert.match(email, /^n01-empty-[a-f0-9-]{36}@example\.test$/u);
+  return execFileSync(
+    "docker",
+    [
+      "exec",
+      "--user",
+      "postgres",
+      "-i",
+      container,
+      "psql",
+      "-XAtq",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-h",
+      "/var/run/postgresql",
+      "-U",
+      "supabase_admin",
+      "-d",
+      "postgres",
+    ],
+    {
+      input: `
+        begin;
+        create temp table n01_rehearsal_account on commit drop as
+          select id from auth.users where email = '${email}';
+        delete from auth.users where id in (select id from n01_rehearsal_account);
+        select count(*) || ':' || (
+          select count(*) from private.user_import_state
+          where user_id in (select id from n01_rehearsal_account)
+        ) from n01_rehearsal_account;
+        commit;`,
+      encoding: "utf8",
+      timeout: 25_000,
+    },
+  ).trim();
+}
+
 try {
   const baseline = await fixture.checkout("baseline", {
     authoredContent: false,
@@ -177,6 +215,8 @@ try {
   assert.equal(fixture.build(candidate), baselineManifest.contentDigest);
   const preview = await fixture.openPreview(candidate);
   let browser;
+  const email = `n01-empty-${randomUUID()}@example.test`;
+  let confirmed = false;
   try {
     browser = await chromium.launch({
       executablePath: process.env.SMOKE_CHROMIUM,
@@ -214,9 +254,7 @@ try {
     );
     const password = "ci-fixture-" + randomUUID();
     await page.locator("#auth-name").fill("Empty Registry Tester");
-    await page
-      .locator("#auth-email")
-      .fill(`n01-empty-${randomUUID()}@example.test`);
+    await page.locator("#auth-email").fill(email);
     await page.locator("#auth-password").fill(password);
     await page.locator("#auth-confirmation").fill(password);
     const [account] = await Promise.all([
@@ -233,14 +271,19 @@ try {
       quizSubmissions: 0,
       practiceSubmissions: 0,
     });
-    assert.deepEqual(JSON.parse(sql(read)), after);
-    console.log(
-      "PASS exact N01 draft artifact matches empty release with real Guest and Account requests, without republishing",
-    );
+    confirmed = true;
   } finally {
     await browser?.close();
     preview.server.kill();
+    // Remove only this probe's account and verify its import state cascaded,
+    // so the following full-catalog journeys start with their original state.
+    const cleanup = removeRehearsalAccount(email);
+    if (confirmed) assert.equal(cleanup, "1:0");
   }
+  assert.deepEqual(JSON.parse(sql(read)), after);
+  console.log(
+    "PASS exact N01 draft artifact matches empty release with real Guest and Account requests, without republishing",
+  );
 } finally {
   await fixture.dispose();
   rmSync(dir, { recursive: true, force: true });
