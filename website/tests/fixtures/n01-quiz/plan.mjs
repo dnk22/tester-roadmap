@@ -17,19 +17,13 @@ import { representativePracticeEngines } from "../../../src/features/practice/re
 const input = await readCanonicalSources(
   fileURLToPath(new URL("../../../src/", import.meta.url)),
 );
-const detachedPractice = process.argv[2];
-if (detachedPractice) {
-  assert.ok(
-    !input.practices.some(({ data }) => data.id === "n01-system-observation"),
-  );
-  input.practices.push({
-    source: "exact-stacked-practice.json",
-    data: JSON.parse(await readFile(detachedPractice, "utf8")),
-  });
-}
-assert.equal(input.practices.length, 1, "use the exact N01 Practice candidate");
+assert.equal(
+  input.practices.length,
+  1,
+  "use the exact integrated N01 Practice",
+);
 assert.equal(input.practices[0]?.data.id, "n01-system-observation");
-assert.equal(input.practices[0]?.data.status, "draft");
+assert.equal(input.practices[0]?.data.status, "published");
 
 const bankDirectory = new URL(
   "../../../../question-bank/newbie/n01/",
@@ -48,12 +42,11 @@ const authored = bankChangeSetSchema.parse(
   ).flat(),
 );
 assert.equal(authored.length, 72);
-assert.ok(authored.every(({ question }) => question.status === "draft"));
+assert.ok(authored.every(({ question }) => question.status === "published"));
 const sourceRevision = execFileSync("git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
 }).trim();
 const engines = createPracticeEngineRegistry(representativePracticeEngines);
-const normal = buildContentManifest(input, sourceRevision, engines.resolve);
 const empty = sortedManifest({
   schemaVersion: 1,
   domains: [],
@@ -62,33 +55,18 @@ const empty = sortedManifest({
   assessments: [],
   practices: [],
 });
-assert.deepEqual(sortedManifest(normal), empty);
-const published = (entries) =>
-  entries.map(({ source, data }) => {
-    assert.equal(data.status, "draft");
-    return { source, data: { ...data, status: "published" } };
-  });
-
-// Only this in-memory copy is marked published. This script cannot contact a
-// database; it checks the existing planner before the disposable stack phase.
-const manifest = verifyPublicationManifest(
-  buildContentManifest(
-    {
-      content: published(input.content),
-      assessments: input.assessments,
-      practices: published(input.practices),
-    },
-    sourceRevision,
-    engines.resolve,
-  ),
+const baseline = buildContentManifest(
+  { content: [], assessments: [], practices: [] },
+  sourceRevision,
+  engines.resolve,
 );
-const questions = authored.map(({ question, reviewedPresentation }) => ({
-  question: { ...question, status: "published" },
-  reviewedPresentation,
-}));
+const manifest = verifyPublicationManifest(
+  buildContentManifest(input, sourceRevision, engines.resolve),
+);
+assert.notEqual(manifest.contentDigest, baseline.contentDigest);
 const before = {
   schemaVersion: 1,
-  contentDigest: normal.contentDigest,
+  contentDigest: baseline.contentDigest,
   questionBankRevision: "0",
   sourceRevision,
 };
@@ -100,7 +78,7 @@ const plan = createPublicationPlan({
     fingerprint: fingerprint({ manifest: empty, questions: [] }),
   },
   manifest,
-  questions,
+  questions: authored,
   sourceRevision,
   target: "offline-disposable-n01",
   initialize: false,
@@ -128,8 +106,8 @@ for (const [family, count] of Object.entries({
 console.log(
   JSON.stringify(
     {
-      normalDigest: normal.contentDigest,
-      rehearsalDigest: manifest.contentDigest,
+      baselineDigest: baseline.contentDigest,
+      releaseDigest: manifest.contentDigest,
       bankFingerprint: fingerprint(plan.effective.questions),
       scope: plan.review.affectedScopes,
       plannedRows: plan.review.rows.length,

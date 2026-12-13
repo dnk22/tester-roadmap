@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -209,9 +210,31 @@ try {
   fixture.env.PUBLIC_SUPABASE_URL = api.origin;
   fixture.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY = publicKey;
   const candidate = await fixture.checkout("candidate");
-  const source = await readCanonicalSources(join(candidate, "src"));
+  // Exercise the unreleased source on this disposable copy even after N01
+  // is published; keep the actual lesson bodies and the real API checks.
+  const sourceRoot = join(candidate, "src");
+  const source = await readCanonicalSources(sourceRoot);
   assert.equal(source.content.length, 8);
-  assert.ok(source.content.every(({ data }) => data.status === "draft"));
+  assert.equal(source.practices.length, 1);
+  for (const { source: path, data } of source.content) {
+    assert.ok(data.id === "newbie" || data.id.startsWith("newbie-n01"));
+    const file = join(sourceRoot, path);
+    const body = await readFile(file, "utf8");
+    assert.match(body, /^status: "(draft|published)"$/mu);
+    await writeFile(
+      file,
+      body.replace(/^status: "(draft|published)"$/mu, 'status: "draft"'),
+    );
+  }
+  const practice = source.practices[0];
+  assert.equal(practice.data.id, "n01-system-observation");
+  await writeFile(
+    join(sourceRoot, practice.source),
+    JSON.stringify({
+      ...practice.data,
+      status: "draft",
+    }),
+  );
   assert.equal(fixture.build(candidate), baselineManifest.contentDigest);
   const preview = await fixture.openPreview(candidate);
   let browser;
