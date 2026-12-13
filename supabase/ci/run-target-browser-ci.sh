@@ -163,4 +163,5 @@ export TESTERLAB_BROWSER_DB_URL="${values[1]}"
 export TESTERLAB_BROWSER_PUBLISHABLE_KEY="${values[2]}"
 export TESTERLAB_DISPOSABLE_REAL_STACK=1
 cd website
+node tests/fixtures/wc-int-01/smoke-managed-publication.mjs
 node tests/fixtures/wc-int-01/smoke-real-stack.mjs

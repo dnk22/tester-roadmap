@@ -19,3 +19,11 @@ Next: FIX-02, Lesson Open admission, visible retry and confirmation (F26). Prese
 - Two independent source reviews caught ownership bootstrap and Auth guidance gaps in FIX-01, and a lost peer acknowledgement/discard ambiguity in FIX-02. Re-ran startup after correcting them: five browser cases pass, including incompatible EN login (no provider write or misleading reload instruction) and a failed initial owner metadata write with the new database preserved. Four focused tracker cases also verify asynchronous admission, queue status, peer/discard, missing-row and owner fencing. Mandatory final CI and actual normal DEV smoke remain required.
 
 Next: FIX-03, an offline-planned, administrator-only managed publication handoff; the existing publication CLI remains loopback-only.
+
+## FIX-03 — managed publication handoff (F23.2)
+
+- [Operator handoff](wc-int-01-managed-initialization.md) describes the exact DEV target, role, direct TLS/CA, operator and isolated credential handling, normal clean source provenance, read-only snapshot/dry run, exact reviewed fingerprint, expected-state atomic application, verification and stop conditions. The approved hosted window is required before any hosted mutation; preparation did not run one.
+- The new helper produces review artifacts and separately gated SQL files offline; it never runs psql or accepts authored records. The original loopback publisher, all 21 migrations and database permissions are unchanged.
+- Three focused unit tests passed; zero Astro diagnostics and shell/Node syntax checks. A real disposable CI rehearsal is added to the existing browser lane (wrong target, read-only checks, exact empty initialization, stale expected-state rejection); awaiting actual CI results. This cannot establish Hosted DEV direct operator or maintenance permissions.
+
+Next: FIX-04 read-only hosted verification and disposable maintenance rehearsal; live toggles and all writers still require exact authorized proof.
