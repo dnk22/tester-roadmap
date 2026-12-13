@@ -1,0 +1,8 @@
+---
+import { Font } from "astro:assets";
+import DefaultHead from "@astrojs/starlight/components/Head.astro";
+---
+
+<Font cssVariable="--tl-font-sans" preload={[{ weight: 400 }]} />
+<Font cssVariable="--tl-font-mono" />
+<DefaultHead />

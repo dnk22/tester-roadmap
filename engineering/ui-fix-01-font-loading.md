@@ -1,0 +1,7 @@
+# UI-FIX-01 — font loading and layout stability
+
+PO-approved scoped correction, branch fix/ui-stability from dev c5859ea8dc57766bd24574c736586acff51433e8. Shared typography only; retain current Be Vietnam Pro 400/500/600/700 and JetBrains Mono Variable, no new dependencies or lockfile changes. Existing Fontsource declarations use swap and plain system fallbacks, so late font loading can reflow auto-sized text. This is a source-derived hypothesis, not a measured baseline.
+
+Use Astro's local Fonts API and existing pinned package files, preserve unicode ranges (including Vietnamese) and weights, preload only body regular weight; defer monospace and other weights. Astro generates metric-adjusted generic fallback, with readable swap behavior and no JS font loader. Shared Starlight Head wraps the original component to retain SEO and theme setup. Keep draft/release semantics and all DB contracts unchanged.
+
+Acceptance: existing Website CI, new font declaration unit tests, delayed and failed font requests in real Chromium on normal VI/EN routes, preload locality/crossorigin and fallback metrics, no horizontal overflow; conservative observed shift sum <=0.1 in delayed smoke. This metric is not font-attributed CLS or field data. Manual cold DEV draft lesson, Safari and real-device slow network review remain pending. Implementation via GitHub connector; local full build/browser blocked by unavailable network/package manager in this environment. Do not claim tests pass until CI evidence exists.

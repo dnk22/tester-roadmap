@@ -23,8 +23,8 @@
   --tl-control-height: 44px;
   --tl-motion-fast: 150ms;
   --tl-shadow-popover: 0 12px 36px rgb(0 0 0 / 20%);
-  --sl-font: "Be Vietnam Pro", system-ui, sans-serif;
-  --sl-font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --sl-font: var(--tl-font-sans, system-ui, sans-serif);
+  --sl-font-mono: var(--tl-font-mono, ui-monospace, monospace);
   --sl-line-height: 1.75;
   --sl-line-height-headings: 1.3;
   --sl-text-h1: 2rem;

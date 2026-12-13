@@ -51,3 +51,4 @@ jobs:
             sleep .2
           done
           pnpm smoke
+          node scripts/smoke-font-loading.mjs

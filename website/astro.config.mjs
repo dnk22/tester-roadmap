@@ -1,11 +1,12 @@
 import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import { existsSync, readFileSync } from "node:fs";
 import { parseEnv } from "node:util";
 import { parseAuthConfig } from "./src/features/auth/authConfig.ts";
 import { canonicalInput } from "./scripts/content/canonical-input.mjs";
 import { staticOutputValidation } from "./scripts/validate-output.mjs";
+import { fontsourceVariants } from "./scripts/fontsource-variants.mjs";
 
 // Validate before bundling so even a misconfigured secret never reaches JS output.
 const localEnv = Object.assign(
@@ -26,6 +27,32 @@ export default defineConfig({
       __TESTERLAB_AUTH_CONFIG__: JSON.stringify(authConfig),
     },
   },
+  fonts: [
+    {
+      name: "Be Vietnam Pro",
+      cssVariable: "--tl-font-sans",
+      provider: fontProviders.local(),
+      fallbacks: ["sans-serif"],
+      display: "swap",
+      options: {
+        variants: fontsourceVariants(
+          [400, 500, 600, 700].map(
+            (weight) => `@fontsource/be-vietnam-pro/${weight}.css`,
+          ),
+        ),
+      },
+    },
+    {
+      name: "JetBrains Mono Variable",
+      cssVariable: "--tl-font-mono",
+      provider: fontProviders.local(),
+      fallbacks: ["monospace"],
+      display: "swap",
+      options: {
+        variants: fontsourceVariants(["@fontsource-variable/jetbrains-mono"]),
+      },
+    },
+  ],
   output: "static",
   trailingSlash: "always",
   prerenderConflictBehavior: "error",
@@ -36,6 +63,7 @@ export default defineConfig({
       favicon: "/favicon.svg",
       routeMiddleware: "./src/config/starlightRoute.ts",
       components: {
+        Head: "./src/components/layout/SiteHead.astro",
         Header: "./src/components/layout/SiteHeader.astro",
         PageFrame: "./src/components/layout/ShellFrame.astro",
         TwoColumnContent: "./src/components/layout/ContentColumns.astro",
@@ -43,14 +71,7 @@ export default defineConfig({
         PageTitle: "./src/components/layout/ContentTitle.astro",
         Footer: "./src/components/layout/SiteFooter.astro",
       },
-      customCss: [
-        "@fontsource/be-vietnam-pro/400.css",
-        "@fontsource/be-vietnam-pro/500.css",
-        "@fontsource/be-vietnam-pro/600.css",
-        "@fontsource/be-vietnam-pro/700.css",
-        "@fontsource-variable/jetbrains-mono",
-        "./src/styles/foundation.css",
-      ],
+      customCss: ["./src/styles/foundation.css"],
       social: [
         {
           icon: "github",
