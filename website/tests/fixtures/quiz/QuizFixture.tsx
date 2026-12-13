@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { gradeQuiz } from "../../../src/features/quiz/core/quizGrading.ts";
 import QuizWorkspace from "../../../src/features/quiz/workspace/QuizWorkspace.tsx";
-import { useLocale } from "../../../src/i18n/useLocale.ts";
+import type { Locale } from "../../../src/i18n/locales.ts";
 import type { QuizFixture as Fixture } from "./quizFixtures.ts";
 
 export default function QuizFixture({
@@ -11,7 +11,7 @@ export default function QuizFixture({
   fixture: Fixture;
   now: number;
 }) {
-  const locale = useLocale();
+  const [locale, setLocale] = useState<Locale>("vi");
   const [assignment, setAssignment] = useState(fixture.snapshot.assignment);
   const [draft, setDraft] = useState(fixture.draft);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
@@ -24,6 +24,17 @@ export default function QuizFixture({
   return (
     <>
       <div className="tl-actions">
+        <label htmlFor="quiz-fixture-locale">Fixture locale</label>
+        <select
+          id="quiz-fixture-locale"
+          value={locale}
+          onChange={(event) =>
+            setLocale(event.currentTarget.value === "en" ? "en" : "vi")
+          }
+        >
+          <option value="vi">Tiếng Việt</option>
+          <option value="en">English</option>
+        </select>
         <button
           type="button"
           className="tl-button secondary"
