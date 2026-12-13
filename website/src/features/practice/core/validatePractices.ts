@@ -2,6 +2,7 @@ import type { z } from "astro/zod";
 import type { validateContent } from "../../content/validateContent.ts";
 import {
   practiceDefinitionSchema,
+  practicePayloadSchema,
   type PracticeAssessmentMethod,
   type PracticeDefinition,
   type PracticeType,
@@ -69,6 +70,84 @@ function validateRelationships(
   }
 }
 
+// Zod validates JSON values, but engine transforms can also emit containers
+// with cycles, inherited properties or properties JSON would silently drop.
+function hasJsonContainers(
+  value: unknown,
+  ancestors = new Set<object>(),
+): boolean {
+  if (value === null || typeof value !== "object") return true;
+  if (ancestors.has(value)) return false;
+  const prototype = Object.getPrototypeOf(value);
+  const array = Array.isArray(value);
+  if (
+    array
+      ? prototype !== Array.prototype
+      : prototype !== Object.prototype && prototype !== null
+  )
+    return false;
+  const properties = Reflect.ownKeys(value).filter(
+    (key) => !array || key !== "length",
+  );
+  if (array && properties.length !== value.length) return false;
+
+  ancestors.add(value);
+  const valid = properties.every((key, index) => {
+    if (typeof key !== "string" || (array && key !== String(index)))
+      return false;
+    const property = Object.getOwnPropertyDescriptor(value, key);
+    return Boolean(
+      property?.enumerable &&
+      "value" in property &&
+      hasJsonContainers(property.value, ancestors),
+    );
+  });
+  ancestors.delete(value);
+  return valid;
+}
+
+function parseJsonConfig(value: unknown) {
+  if (!hasJsonContainers(value)) return undefined;
+  const result = practicePayloadSchema.safeParse(value);
+  return result.success ? result.data : undefined;
+}
+
+function normalizeConfig(
+  input: PracticeDefinition["config"],
+  schema: PracticeEngineContract["configSchema"],
+  report: (field: string, reason: string) => void,
+) {
+  const result = schema.safeParse(structuredClone(input));
+  if (!result.success) {
+    for (const issue of result.error.issues)
+      report(["config", ...issue.path.map(String)].join("."), issue.message);
+    return;
+  }
+  const config = parseJsonConfig(result.data);
+  if (!config) {
+    report("config", "Normalized engine config must be a JSON object.");
+    return;
+  }
+
+  const serialized = JSON.stringify(config);
+  function matches(candidate: PracticeDefinition["config"]) {
+    const parsed = schema.safeParse(structuredClone(candidate));
+    return (
+      parsed.success &&
+      JSON.stringify(parseJsonConfig(parsed.data)) === serialized
+    );
+  }
+  if (!matches(input)) {
+    report("config", "Engine config normalization must be deterministic.");
+    return;
+  }
+  if (!matches(config)) {
+    report("config", "Engine config normalization must be idempotent.");
+    return;
+  }
+  return config;
+}
+
 function validateEngine(
   practice: PracticeDefinition,
   resolveEngine: ResolvePracticeEngine,
@@ -90,10 +169,7 @@ function validateEngine(
     report("type", "Practice type does not match the engine.");
   if (engine.assessmentMethod !== practice.assessmentMethod)
     report("assessmentMethod", "Assessment method does not match the engine.");
-  const config = engine.configSchema.safeParse(practice.config);
-  if (!config.success)
-    for (const issue of config.error.issues)
-      report(["config", ...issue.path.map(String)].join("."), issue.message);
+  return normalizeConfig(practice.config, engine.configSchema, report);
 }
 
 export function validatePractices(
@@ -139,8 +215,8 @@ export function validatePractices(
     else slugs.set(practice.slug, source);
 
     validateRelationships(practice, curriculum, report);
-    validateEngine(practice, resolveEngine, report);
-    definitions.push(practice);
+    const config = validateEngine(practice, resolveEngine, report);
+    if (config) definitions.push({ ...practice, config });
   }
 
   if (issues.length) throw new PracticeValidationError(issues);

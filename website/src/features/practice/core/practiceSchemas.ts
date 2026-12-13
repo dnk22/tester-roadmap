@@ -25,7 +25,7 @@ const assessmentMethodSchema = z.enum([
   "SELF_ASSESSMENT",
   "UNASSESSED",
 ]);
-const payloadSchema = z.record(z.string(), z.json());
+export const practicePayloadSchema = z.record(z.string(), z.json());
 
 const taskSchema = z.strictObject({
   id,
@@ -73,7 +73,7 @@ export const practiceDefinitionSchema = z
     estimatedMinutes,
     componentKey: id,
     engineVersion: version,
-    config: payloadSchema,
+    config: practicePayloadSchema,
     assessmentMethod: assessmentMethodSchema,
     version,
     status,
@@ -162,7 +162,7 @@ export const practiceSubmissionSchema = z.strictObject({
   startedAt: z
     .string()
     .refine(isUtcTimestamp, "Expected a valid UTC timestamp."),
-  submission: payloadSchema,
+  submission: practicePayloadSchema,
 });
 
 export type PracticeSubmission = z.infer<typeof practiceSubmissionSchema>;

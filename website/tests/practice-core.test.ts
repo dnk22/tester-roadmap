@@ -137,12 +137,20 @@ const resolve: ResolvePracticeEngine = (key, version) =>
       }
     : undefined;
 
-function validate(data: unknown) {
+function validate(data: unknown, resolveEngine = resolve) {
   return validatePractices(
     [{ source: "practice-fixture.json", data }],
     curriculum,
-    resolve,
+    resolveEngine,
   );
+}
+
+function withConfigSchema(configSchema: z.ZodType): ResolvePracticeEngine {
+  return () => ({
+    type: "SIMULATOR",
+    assessmentMethod: "AUTOMATIC",
+    configSchema,
+  });
 }
 
 test("practice definition admits referenced and standalone exercises from a validated curriculum", () => {
@@ -304,6 +312,70 @@ test("practice validates explicit component/version, type, assessment and model 
   assert.throws(
     () => validate({ ...fixture, config: { seed: 2, extra: 3 } }),
     /config: Unrecognized key/,
+  );
+});
+
+test("engine normalization returns defaults and trims without changing source input", () => {
+  const resolver = withConfigSchema(
+    z.strictObject({
+      seed: z.number().int().default(2),
+      labels: z.array(z.string().trim()),
+    }),
+  );
+  const config = { labels: ["  first ", " second"] };
+  const data = { ...fixture, config };
+  const [normalized] = validate(data, resolver);
+  assert.deepEqual(normalized?.config, {
+    seed: 2,
+    labels: ["first", "second"],
+  });
+  assert.deepEqual(validate(data, resolver), [normalized]);
+  assert.deepEqual(validate(normalized, resolver), [normalized]);
+  assert.deepEqual(config, { labels: ["  first ", " second"] });
+});
+
+test("engine normalization rejects non-JSON-object output with source and practice context", () => {
+  const cycle: Record<string, unknown> = {};
+  cycle.self = cycle;
+  for (const output of [
+    null,
+    true,
+    [1],
+    new Date(),
+    { nested: { score: Infinity } },
+    { nested: { date: new Date() } },
+    { seed: undefined },
+    { seed: () => 1 },
+    { nested: Object.create({ score: 5 }) },
+    cycle,
+  ]) {
+    const resolver = withConfigSchema(z.unknown().transform(() => output));
+    assert.throws(
+      () => validate(fixture, resolver),
+      /practice-fixture\.json · practice-1 · config:.*JSON object/,
+    );
+  }
+});
+
+test("engine normalization rejects output that changes or fails on revalidation", () => {
+  const model = z.strictObject({ seed: z.number().int() });
+  for (const schema of [
+    model.transform(({ seed }) => ({ seed: seed + 1 })),
+    model.transform(({ seed }) => ({ normalizedSeed: seed })),
+  ]) {
+    assert.throws(
+      () => validate(fixture, withConfigSchema(schema)),
+      /config:.*idempotent/,
+    );
+  }
+});
+
+test("engine normalization rejects unstable defaults for the same source", () => {
+  let seed = 0;
+  const schema = z.strictObject({ seed: z.number().default(() => ++seed) });
+  assert.throws(
+    () => validate({ ...fixture, config: {} }, withConfigSchema(schema)),
+    /config:.*deterministic/,
   );
 });
 
