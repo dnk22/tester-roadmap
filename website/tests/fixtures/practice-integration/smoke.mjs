@@ -14,7 +14,7 @@ import {
 } from "../practice-catalog/catalog.mjs";
 import { reading, interactive, chapter } from "../canonical-site/catalog.mjs";
 const isolated = await createStaticFixture("practice-integration");
-const site = await isolated.checkout("site");
+const site = await isolated.checkout("site", { authoredContent: false });
 try {
   seedPracticeFixture(site);
   async function replaceDefinition(id, values) {

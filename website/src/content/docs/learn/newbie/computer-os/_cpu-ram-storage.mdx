@@ -1,0 +1,94 @@
+---
+kind: "lesson"
+id: "newbie-n01-cpu-ram-storage"
+slug: "cpu-ram-storage"
+title: "CPU, RAM và bộ nhớ lưu trữ"
+description: "Đọc số liệu tài nguyên đơn giản và tách triệu chứng chậm khỏi nguyên nhân."
+order: 2
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n01"
+version: 1
+estimatedMinutes: 14
+difficulty: "beginner"
+references:
+  - title: "Bộ phận máy tính và cách chúng phối hợp"
+    url: "https://www.ibm.com/think/topics/hardware"
+    provider: "IBM"
+    type: "article"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-13"
+  - title: "Đọc mức sử dụng bộ nhớ trong Activity Monitor"
+    url: "https://support.apple.com/en-ca/guide/activity-monitor/actmntr1004/mac"
+    provider: "Apple Support"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import Term from "../../../../../features/learning/Term.astro";
+
+Khi mở một ảnh lớn, máy đọc tệp, xử lý ảnh và đưa hình lên màn hình. Ba hoạt động đó cần tài nguyên khác nhau. Biết tài nguyên nào đang bận giúp bạn chọn phép quan sát tiếp theo, không giúp kết luận ngay nguyên nhân lỗi.
+
+## Mục tiêu
+
+- Giải thích vì sao CPU, RAM và lưu trữ không thay thế được nhau.
+- Phân biệt dung lượng, mức sử dụng và hoạt động đọc/ghi.
+- Ghi nhận một hiện tượng chậm theo thao tác và số liệu quan sát được.
+
+## Ba vai trò khi mở ảnh
+
+<Term
+  term="CPU"
+  gloss="bộ xử lý trung tâm, thực hiện các chỉ dẫn"
+  locale="vi"
+/>
+thi hành lệnh của chương trình. Ví dụ, khi ứng dụng giải mã ảnh, CPU có thể bận
+hơn trong một khoảng ngắn. Một số công việc có thể được phần cứng chuyên dụng hỗ
+trợ; bài này chỉ cần nhận ra vai trò xử lý.
+
+<Term term="RAM" gloss="bộ nhớ làm việc tạm thời của máy" locale="vi" /> giữ dữ
+liệu và trạng thái cần dùng trong lúc chương trình chạy. Dữ liệu trong RAM thông
+thường không giữ được sau khi mất điện. Vì vậy một nội dung đang chỉnh sửa chưa
+chắc mở lại được nếu chưa lưu; nếu ứng dụng tự lưu thì đó là một hành vi phần
+mềm riêng cần kiểm tra.
+
+<Term term="Storage" gloss="bộ nhớ lưu trữ giữ tệp khi tắt máy" locale="vi" />
+như SSD hoặc ổ đĩa: ứng dụng **đọc** ảnh cũ từ lưu trữ, rồi **ghi** tệp mới nếu
+bạn chọn lưu. Tệp ghi thành công còn đó sau khi tắt máy; dữ liệu chỉ nằm trong
+RAM thì không.
+
+## Đọc một quan sát mẫu
+
+Các số dưới đây là ví dụ minh họa, không phải số đo của máy bạn.
+
+| Nhìn thấy                                                    | Đọc đúng                                              | Chưa thể nói                                         |
+| ------------------------------------------------------------ | ----------------------------------------------------- | ---------------------------------------------------- |
+| CPU lên 90% trong lúc mở ảnh, rồi về gần mức trước đó        | Bộ xử lý bận hơn trong khoảng đo                      | “CPU bị hỏng” hoặc “CPU chắc chắn là điểm nghẽn”     |
+| RAM dùng 7/8 GB; chỉ báo áp lực bộ nhớ tăng khi mở nhiều ảnh | Máy đang chịu áp lực bộ nhớ ở lần quan sát này        | “Mọi app sẽ chậm” hoặc “ứng dụng rò rỉ bộ nhớ”       |
+| Ổ 256 GB còn trống 400 MB lúc lưu một tệp lớn                | Dung lượng trống là giới hạn đáng kiểm tra            | “Ổ bị hỏng”, hay “số MB đó chắc chắn là nguyên nhân” |
+| Máy đọc/ghi mạnh trong lúc sao chép, dù ổ còn nhiều chỗ      | Hoạt động I/O đang diễn ra; khác với dung lượng trống | “Ổ đầy” chỉ vì nó đang bận                           |
+
+<Term
+  term="Memory pressure"
+  gloss="áp lực khi hệ thống phải xoay xở bộ nhớ"
+  locale="vi"
+/>
+hữu ích hơn việc nhìn một con số RAM đã dùng riêng lẻ. Máy có thể chủ động dùng
+RAM để giữ dữ liệu hay truy cập; dùng nhiều không tự động đồng nghĩa lỗi. Công
+cụ từng hệ điều hành có cách đo khác nhau.
+
+## Ghi bằng chứng theo thời điểm
+
+Ví dụ: “Với ảnh mẫu A, cửa sổ phản hồi sau khoảng 6 giây; CPU toàn máy tăng trong khoảng mở rồi giảm. Với ảnh mẫu nhỏ B, cửa sổ phản hồi trong khoảng 1 giây, cùng máy và ứng dụng.” Hãy ghi phần nào là số ước lượng, và không đổi đồng thời ảnh, máy lẫn ứng dụng khi so sánh.
+
+Nếu lưu thất bại, ghi nơi lưu, kích thước tệp và thông báo. Không lấp đầy ổ đĩa thật để thử. Một so sánh an toàn hữu ích hơn một kết luận vội rằng phải nâng cấp máy.
+
+## Ghi nhớ
+
+- CPU thực hiện lệnh; RAM phục vụ công việc đang chạy; lưu trữ giữ tệp.
+- Dung lượng cho biết chứa được bao nhiêu; mức dùng và đọc/ghi trả lời những câu hỏi khác.
+- Gắn số liệu với cùng thao tác, cùng thời điểm và điều kiện đo.

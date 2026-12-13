@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { chromium } from "playwright";
+import { readCanonicalSources } from "../../../scripts/content/canonical-input.mjs";
 import { MANAGED_DEV_TARGET } from "../../../scripts/content/managed-publication-plan.ts";
+import { buildContentManifest } from "../../../src/features/content/manifest/contentManifest.ts";
+import { createStaticFixture } from "../staticBuildFixture.mjs";
 
 // This is the only runner with SQL execution. The actual managed handoff
 // generator is offline and this fixture refuses all other environments.
@@ -16,6 +21,11 @@ assert.equal(db.username, "postgres");
 assert.equal(db.pathname, "/postgres");
 assert.ok(db.port && !db.search && !db.hash);
 assert.match(container, /^supabase_db_testerlab-browser-[a-z0-9]{8}$/u);
+const api = new URL(process.env.TESTERLAB_BROWSER_API_URL);
+const publicKey = process.env.TESTERLAB_BROWSER_PUBLISHABLE_KEY;
+assert.equal(api.href, `http://127.0.0.1:${api.port}/`);
+assert.ok(api.port);
+assert.match(publicKey, /^sb_publishable_[A-Za-z0-9_-]+$/u);
 
 const target = "local:" + db.port + "/postgres";
 const dir = mkdtempSync(join(tmpdir(), "testerlab-managed-publication-"));
@@ -23,6 +33,7 @@ const revision = execFileSync("git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
 }).trim();
 const operator = "scripts/content/prepare-managed-initialization.mjs";
+const fixture = await createStaticFixture("n01-empty-stack");
 function prepare(args, error) {
   const result = spawnSync(process.execPath, [operator, ...args], {
     encoding: "utf8",
@@ -75,7 +86,58 @@ function sql(input, failure) {
   return result.stdout.trim();
 }
 
+function removeRehearsalAccount(email) {
+  assert.match(email, /^n01-empty-[a-f0-9-]{36}@example\.test$/u);
+  return execFileSync(
+    "docker",
+    [
+      "exec",
+      "--user",
+      "postgres",
+      "-i",
+      container,
+      "psql",
+      "-XAtq",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-h",
+      "/var/run/postgresql",
+      "-U",
+      "supabase_admin",
+      "-d",
+      "postgres",
+    ],
+    {
+      input: `
+        begin;
+        create temp table n01_rehearsal_account on commit drop as
+          select id from auth.users where email = '${email}';
+        delete from auth.users where id in (select id from n01_rehearsal_account);
+        select count(*) || ':' || (
+          select count(*) from private.user_import_state
+          where user_id in (select id from n01_rehearsal_account)
+        ) from n01_rehearsal_account;
+        commit;`,
+      encoding: "utf8",
+      timeout: 25_000,
+    },
+  ).trim();
+}
+
 try {
+  const baseline = await fixture.checkout("baseline", {
+    authoredContent: false,
+  });
+  const baselineManifest = buildContentManifest(
+    await readCanonicalSources(join(baseline, "src")),
+    revision,
+    () => undefined,
+  );
+  assert.ok(
+    Object.values(baselineManifest)
+      .filter(Array.isArray)
+      .every((rows) => rows.length === 0),
+  );
   const read = prepare(["snapshot", "--target", target]);
   const managed = prepare(["snapshot", "--target", MANAGED_DEV_TARGET]);
   sql(managed, /PUBLICATION_TARGET_MISMATCH/u);
@@ -98,6 +160,7 @@ try {
   const review = JSON.parse(readFileSync(join(dir, "review.json"), "utf8"));
   assert.equal(review.expected, null);
   assert.deepEqual(review.rows, []);
+  assert.equal(review.after.contentDigest, baselineManifest.contentDigest);
   const dry = sql(readFileSync(join(dir, "dry-run.sql"), "utf8"));
   assert.equal(JSON.parse(dry).validation.checkedQuestions, 0);
   assert.equal(sql(read), initial);
@@ -142,6 +205,86 @@ try {
   // replan from observed state, not reset the registry.
   assert.match(after.state.contentDigest, /^[a-f0-9]{64}$/u);
   assert.equal(after.state.sourceRevision, revision);
+
+  fixture.env.PUBLIC_SUPABASE_URL = api.origin;
+  fixture.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY = publicKey;
+  const candidate = await fixture.checkout("candidate");
+  const source = await readCanonicalSources(join(candidate, "src"));
+  assert.equal(source.content.length, 8);
+  assert.ok(source.content.every(({ data }) => data.status === "draft"));
+  assert.equal(fixture.build(candidate), baselineManifest.contentDigest);
+  const preview = await fixture.openPreview(candidate);
+  let browser;
+  const email = `n01-empty-${randomUUID()}@example.test`;
+  let confirmed = false;
+  try {
+    browser = await chromium.launch({
+      executablePath: process.env.SMOKE_CHROMIUM,
+    });
+    const page = await browser.newPage();
+    const rpc = (name) =>
+      page.waitForResponse(
+        (response) =>
+          response.url() === api.origin + "/rest/v1/rpc/" + name &&
+          response.request().method() === "POST",
+      );
+    const [registry, bank] = await Promise.all([
+      rpc("get_content_registry_state"),
+      rpc("get_published_questions"),
+      page.goto(preview.url + "/en/progress/"),
+    ]);
+    assert.equal(registry.status(), 200);
+    assert.equal(
+      (await registry.json()).contentDigest,
+      baselineManifest.contentDigest,
+    );
+    assert.equal(bank.status(), 200);
+    assert.equal(
+      bank.request().postDataJSON().p_expected_content_digest,
+      baselineManifest.contentDigest,
+    );
+    assert.equal(
+      (await page.request.get(preview.url + "/en/learn/newbie/")).status(),
+      404,
+    );
+
+    const progress = "/en/progress/";
+    await page.goto(
+      preview.url + "/en/register/?returnTo=" + encodeURIComponent(progress),
+    );
+    const password = "ci-fixture-" + randomUUID();
+    await page.locator("#auth-name").fill("Empty Registry Tester");
+    await page.locator("#auth-email").fill(email);
+    await page.locator("#auth-password").fill(password);
+    await page.locator("#auth-confirmation").fill(password);
+    const [account] = await Promise.all([
+      rpc("get_bootstrap"),
+      page.waitForURL(preview.url + progress),
+      page.locator("[data-auth-submit]").click(),
+    ]);
+    assert.equal(account.status(), 200);
+    assert.equal(
+      account.request().postDataJSON().p_expected_content_digest,
+      baselineManifest.contentDigest,
+    );
+    assert.deepEqual((await account.json()).summary.activity, {
+      quizSubmissions: 0,
+      practiceSubmissions: 0,
+    });
+    confirmed = true;
+  } finally {
+    await browser?.close();
+    preview.server.kill();
+    // Remove only this probe's account and verify its import state cascaded,
+    // so the following full-catalog journeys start with their original state.
+    const cleanup = removeRehearsalAccount(email);
+    if (confirmed) assert.equal(cleanup, "1:0");
+  }
+  assert.deepEqual(JSON.parse(sql(read)), after);
+  console.log(
+    "PASS exact N01 draft artifact matches empty release with real Guest and Account requests, without republishing",
+  );
 } finally {
+  await fixture.dispose();
   rmSync(dir, { recursive: true, force: true });
 }

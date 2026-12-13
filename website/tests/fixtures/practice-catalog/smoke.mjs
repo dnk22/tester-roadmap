@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { glob, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
+import { readCanonicalSources } from "../../../scripts/content/canonical-input.mjs";
 import { createStaticFixture } from "../staticBuildFixture.mjs";
 import {
   firstPath,
@@ -21,7 +22,7 @@ import {
 
 const fixture = await createStaticFixture("practice-catalog");
 try {
-  const copy = await fixture.checkout("seeded");
+  const copy = await fixture.checkout("seeded", { authoredContent: false });
   seedPracticeFixture(copy);
   const digest = fixture.build(copy);
   execFileSync(
@@ -45,6 +46,14 @@ try {
   );
   assert.equal(manifest.contentDigest, digest);
   assert.deepEqual(manifest.practices.map(({ status }) => status).sort(), [
+    "archived",
+    "published",
+    "published",
+    "published",
+    "published",
+  ]);
+  const authored = await readCanonicalSources(join(copy, "src"));
+  assert.deepEqual(authored.practices.map(({ data }) => data.status).sort(), [
     "archived",
     "draft",
     "published",
@@ -283,7 +292,7 @@ try {
     ["legacy", seedLegacyConflict, /Route collision at \/practice\/demo\//u],
     ["engine", seedEngineConflict, /unsupported-engine\.json.*engine/iu],
   ]) {
-    const invalid = await fixture.checkout(name);
+    const invalid = await fixture.checkout(name, { authoredContent: false });
     seedPracticeFixture(invalid);
     seed(invalid);
     fixture.build(invalid, error);

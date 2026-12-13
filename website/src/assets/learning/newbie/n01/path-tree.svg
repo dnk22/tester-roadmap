@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 192" width="360" height="192">
+  <title>Thư mục mốc và đường dẫn tương đối</title>
+  <rect x="4" y="4" width="352" height="184" rx="10" fill="#fff7ed" stroke="#bd4b00" stroke-width="2"/>
+  <path d="M38 57v22h25m13 15v22h24" fill="none" stroke="#934008" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#371b09" font-family="system-ui, sans-serif" font-size="16">
+    <text x="25" y="44" font-weight="700">testerlab/</text>
+    <text x="70" y="85">mau/</text>
+    <text x="108" y="122">anh.jpg</text>
+    <text x="25" y="161">Từ thư mục mốc:</text>
+    <text x="160" y="161" font-family="monospace" font-weight="700">mau/anh.jpg</text>
+  </g>
+</svg>

@@ -9,7 +9,11 @@ import {
   LESSON_DEFAULT_COUNT,
   MODULE_DEFAULT_COUNT,
 } from "../../quiz/core/quizSchemas.ts";
-import { manifestDigest, sortedManifest } from "./canonicalManifest.ts";
+import {
+  assessmentScope,
+  manifestDigest,
+  sortedManifest,
+} from "./canonicalManifest.ts";
 import {
   contentManifestSchema,
   MANIFEST_SCHEMA_VERSION,
@@ -17,6 +21,7 @@ import {
   sourceRevisionSchema,
   type ContentManifest,
   type ManifestAssessment,
+  type SemanticManifest,
 } from "./contentManifestSchema.ts";
 import {
   ManifestValidationError,
@@ -67,13 +72,33 @@ function validateAssessments(sources: ManifestSources["assessments"]) {
   return assessments;
 }
 
-export function buildContentManifest(
+function releaseProjection(authoring: SemanticManifest): SemanticManifest {
+  const modules = authoring.modules.filter(({ status }) => status !== "draft");
+  const lessons = authoring.lessons.filter(({ status }) => status !== "draft");
+  const moduleIds = new Set(modules.map(({ id }) => id));
+  const lessonIds = new Set(lessons.map(({ id }) => id));
+  return {
+    schemaVersion: authoring.schemaVersion,
+    domains: authoring.domains.filter(({ status }) => status !== "draft"),
+    modules,
+    lessons,
+    assessments: authoring.assessments.filter((assessment) =>
+      (assessment.purpose === "LESSON_QUIZ" ? lessonIds : moduleIds).has(
+        assessmentScope(assessment),
+      ),
+    ),
+    practices: authoring.practices.filter(({ status }) => status !== "draft"),
+  };
+}
+
+export function buildContentModel(
   sources: ManifestSources,
   sourceRevisionInput: string,
   resolveEngine: ResolvePracticeEngine,
-): ContentManifest {
+) {
   const sourceRevision = sourceRevisionSchema.parse(sourceRevisionInput);
-  const { canonical } = validateContent(sources.content);
+  const authoring = validateContent(sources.content);
+  const { canonical } = authoring;
   const definitions = validatePractices(
     sources.practices,
     canonical,
@@ -124,13 +149,39 @@ export function buildContentManifest(
     ),
   });
   validateManifestRelationships(semantic);
-  const sorted = sortedManifest(semantic);
-  return { ...sorted, sourceRevision, contentDigest: manifestDigest(sorted) };
+  const release = releaseProjection(semantic);
+  validateManifestRelationships(release);
+  const sorted = sortedManifest(release);
+  const manifest: ContentManifest = {
+    ...sorted,
+    sourceRevision,
+    contentDigest: manifestDigest(sorted),
+  };
+  return { authoring, manifest };
+}
+
+export function buildContentManifest(
+  sources: ManifestSources,
+  sourceRevision: string,
+  resolveEngine: ResolvePracticeEngine,
+): ContentManifest {
+  return buildContentModel(sources, sourceRevision, resolveEngine).manifest;
 }
 
 export function verifyContentManifest(input: unknown): ContentManifest {
   const { contentDigest, sourceRevision, ...semantic } =
     contentManifestSchema.parse(input);
+  if (
+    [
+      semantic.domains,
+      semantic.modules,
+      semantic.lessons,
+      semantic.practices,
+    ].some((rows) => rows.some(({ status }) => status === "draft"))
+  )
+    throw new ManifestValidationError([
+      "Draft rows are excluded from the release manifest.",
+    ]);
   validateManifestRelationships(semantic);
   const sorted = sortedManifest(semantic);
   if (manifestDigest(sorted) !== contentDigest)

@@ -242,3 +242,46 @@ test("invalid durable registry or incompatible local definition is rejected", ()
     ]),
   );
 });
+
+test("both released and archived identities must survive each release", () => {
+  for (const status of ["published", "archived"]) {
+    const prior = {
+      ...semantic,
+      lessons: semantic.lessons.map((lesson) => ({ ...lesson, status })),
+    };
+    const priorState = {
+      ...current,
+      manifest: prior,
+      state: {
+        ...current.state,
+        contentDigest: release(sourceRevision, prior).contentDigest,
+      },
+    };
+    const draft = {
+      ...prior,
+      lessons: prior.lessons.map((lesson) => ({ ...lesson, status: "draft" })),
+    };
+    assert.throws(
+      () => verifyPublicationManifest(release(sourceRevision, draft)),
+      /Draft rows are excluded/,
+    );
+    assert.throws(
+      () =>
+        createPublicationPlan({
+          ...request,
+          current: priorState,
+          manifest: release(sourceRevision, draft),
+        }),
+      /Known lesson rows cannot return to draft/,
+    );
+    assert.throws(
+      () =>
+        createPublicationPlan({
+          ...request,
+          current: priorState,
+          manifest: release(sourceRevision, { ...prior, lessons: [] }),
+        }),
+      /Explicit archive required/,
+    );
+  }
+});

@@ -192,17 +192,10 @@ test("provenance and cosmetic or translated presentation never enter semantic da
   );
 });
 
-test("canonical digest includes semantic statuses, memberships, counts, and versions", () => {
+test("canonical digest includes released statuses, memberships, counts, and versions", () => {
   const s = seed();
   const base = buildContentManifest(s, revision, resolve).contentDigest;
-  const draft = edit(s.content[0]!, {
-    id: "draft-domain",
-    slug: "draft-domain",
-    status: "draft",
-    order: 2,
-  });
   const semanticChanges = [
-    { ...s, content: [...s.content, draft] },
     {
       ...s,
       content: [...s.content.slice(0, 2), edit(s.content[2]!, { version: 2 })],
@@ -237,20 +230,244 @@ test("canonical digest includes semantic statuses, memberships, counts, and vers
     revision,
     resolve,
   );
-  const after = buildContentManifest(
+  assert.ok(before.lessons.some(({ status }) => status === "archived"));
+  assert.throws(
+    () =>
+      buildContentManifest(
+        {
+          ...s,
+          content: contents.map((entry) =>
+            entry === archived
+              ? edit(entry, { moduleId: "draft-module" })
+              : entry,
+          ),
+        },
+        revision,
+        resolve,
+      ),
+    /Invalid module ancestry for lesson archived-lesson/,
+  );
+});
+
+test("draft entity creation, editing and removal keep release scope and digest stable", () => {
+  const sources = seed();
+  const baseline = buildContentManifest(sources, revision, resolve);
+  const [domain, module, lesson] = sources.content;
+  const draftDomain = edit(domain!, {
+    id: "draft-domain",
+    slug: "draft-domain",
+    order: 2,
+    status: "draft",
+  });
+  const draftModule = edit(module!, {
+    id: "draft-module",
+    slug: "draft-module",
+    domainId: "draft-domain",
+    status: "draft",
+  });
+  const draftLesson = edit(lesson!, {
+    id: "draft-lesson",
+    slug: "draft-lesson",
+    moduleId: "draft-module",
+    status: "draft",
+  });
+  const draftAssessment = edit(sources.assessments[0]!, {
+    lessonId: "draft-lesson",
+  });
+  const drafts = {
+    content: [draftDomain, draftModule, draftLesson],
+    assessments: [
+      draftAssessment,
+      edit(sources.assessments[1]!, { moduleId: "draft-module" }),
+    ],
+    practices: [
+      {
+        source: "draft-practice",
+        data: {
+          ...practice,
+          moduleId: "draft-module",
+          lessonIds: ["draft-lesson"],
+          status: "draft",
+        },
+      },
+    ],
+  };
+  const mixed = {
+    content: [...sources.content, ...drafts.content],
+    assessments: [...sources.assessments, ...drafts.assessments],
+    practices: drafts.practices,
+  };
+  assert.deepEqual(buildContentManifest(mixed, revision, resolve), baseline);
+  const edited = buildContentManifest(
     {
-      ...s,
-      content: contents.map((entry) =>
-        entry === archived ? edit(entry, { moduleId: "draft-module" }) : entry,
+      ...mixed,
+      content: [
+        ...sources.content,
+        draftDomain,
+        draftModule,
+        edit(draftLesson, { title: "Edited", version: 2 }),
+      ],
+    },
+    "b".repeat(40),
+    resolve,
+  );
+  assert.equal(edited.contentDigest, baseline.contentDigest);
+  assert.notEqual(edited.sourceRevision, baseline.sourceRevision);
+  const empty = { content: [], assessments: [], practices: [] };
+  assert.deepEqual(
+    buildContentManifest(drafts, revision, resolve),
+    buildContentManifest(empty, revision, resolve),
+  );
+  const published = buildContentManifest(
+    {
+      content: drafts.content.map((row) => edit(row, { status: "published" })),
+      assessments: drafts.assessments,
+      practices: drafts.practices.map((row) =>
+        edit(row, { status: "published" }),
       ),
     },
     revision,
     resolve,
   );
-  assert.notEqual(after.contentDigest, before.contentDigest);
-  assert.equal(
-    after.modules.find(({ id }) => id === "draft-module")?.status,
-    "draft",
+  assert.notEqual(
+    published.contentDigest,
+    buildContentManifest(empty, revision, resolve).contentDigest,
+  );
+  const archived = buildContentManifest(
+    {
+      content: drafts.content.map((row) => edit(row, { status: "archived" })),
+      assessments: drafts.assessments,
+      practices: drafts.practices.map((row) =>
+        edit(row, { status: "archived" }),
+      ),
+    },
+    revision,
+    resolve,
+  );
+  assert.notEqual(archived.contentDigest, published.contentDigest);
+  assert.deepEqual(archived.assessments, published.assessments);
+  assert.deepEqual(archived.practices[0]?.lessonIds, ["draft-lesson"]);
+
+  assert.throws(
+    () =>
+      buildContentManifest(
+        {
+          ...mixed,
+          assessments: [
+            ...mixed.assessments,
+            { ...draftAssessment, source: "duplicate draft scope" },
+          ],
+        },
+        revision,
+        resolve,
+      ),
+    /Duplicate assessment scope/,
+  );
+  assert.throws(
+    () =>
+      buildContentManifest(
+        {
+          ...mixed,
+          practices: [edit(drafts.practices[0]!, { config: {} })],
+        },
+        revision,
+        resolve,
+      ),
+    /config/iu,
+  );
+  assert.throws(
+    () =>
+      buildContentManifest(
+        {
+          ...mixed,
+          content: [
+            ...sources.content,
+            edit(draftDomain, { order: 1 }),
+            draftModule,
+            draftLesson,
+          ],
+        },
+        revision,
+        resolve,
+      ),
+    /order: duplicate among siblings/iu,
+  );
+  assert.throws(
+    () =>
+      buildContentManifest(
+        {
+          ...mixed,
+          content: [
+            ...sources.content,
+            edit(draftDomain, { id: "fixture-domain" }),
+            draftModule,
+            draftLesson,
+          ],
+        },
+        revision,
+        resolve,
+      ),
+    /duplicate/iu,
+  );
+  assert.throws(
+    () =>
+      buildContentManifest(
+        {
+          ...mixed,
+          content: [
+            ...sources.content,
+            draftDomain,
+            draftModule,
+            edit(draftLesson, { moduleId: "missing" }),
+          ],
+        },
+        revision,
+        resolve,
+      ),
+    /module/iu,
+  );
+  assert.throws(
+    () =>
+      buildContentManifest(
+        {
+          ...mixed,
+          content: [
+            ...sources.content,
+            draftDomain,
+            draftModule,
+            edit(draftLesson, { version: 0 }),
+          ],
+        },
+        revision,
+        resolve,
+      ),
+    /version/iu,
+  );
+  assert.throws(
+    () =>
+      buildContentManifest(
+        {
+          ...mixed,
+          content: [
+            ...sources.content,
+            edit(draftLesson, { moduleId: "fixture-module", order: 2 }),
+          ],
+          assessments: sources.assessments,
+          practices: [
+            {
+              source: "archived practice",
+              data: {
+                ...practice,
+                status: "archived",
+                lessonIds: ["draft-lesson"],
+              },
+            },
+          ],
+        },
+        revision,
+        resolve,
+      ),
+    /Invalid related lesson draft-lesson/iu,
   );
 });
 

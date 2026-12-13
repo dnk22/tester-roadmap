@@ -1,0 +1,85 @@
+---
+kind: "lesson"
+id: "newbie-n01-programs-processes-resources"
+slug: "programs-processes-resources"
+title: "Chương trình, tiến trình và tài nguyên"
+description: "Phân biệt phần mềm đã cài với lần đang chạy và ghi lại ứng dụng chậm, treo hay thoát."
+order: 5
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n01"
+version: 1
+estimatedMinutes: 13
+difficulty: "beginner"
+references:
+  - title: "Xem thông tin tiến trình trên Mac"
+    url: "https://support.apple.com/en-au/guide/activity-monitor/-actmntr1001/mac"
+    provider: "Apple Support"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "Công cụ cấu hình Windows: Task Manager"
+    url: "https://support.microsoft.com/en-us/windows/experience/system-configuration-tools-in-windows?facet1=startup"
+    provider: "Microsoft Support"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-13"
+---
+
+import Term from "../../../../../features/learning/Term.astro";
+
+Bạn đóng cửa sổ trình xem ảnh nhưng vẫn thấy một mục liên quan trong công cụ hệ thống. Điều này không nhất thiết là lỗi. Cửa sổ, chương trình trên ổ và phần đang chạy là ba thứ khác nhau.
+
+## Mục tiêu
+
+- Phân biệt chương trình đã cài, tiến trình đang chạy và một phiên mở ứng dụng.
+- Quan sát CPU/RAM của ứng dụng qua công cụ có sẵn mà không dừng tiến trình hệ thống.
+- Dùng đúng từ khi mô tả chậm, treo hoặc thoát bất ngờ.
+
+## Từ chương trình đến tiến trình
+
+<Term
+  term="Program"
+  gloss="chương trình, các chỉ dẫn có sẵn trước khi chạy"
+  locale="vi"
+/>
+có thể nằm trên ổ khi không được mở.
+<Term
+  term="Process"
+  gloss="tiến trình, một đơn vị thực thi được hệ điều hành quản lý"
+  locale="vi"
+/>
+có bộ nhớ và tài nguyên khi đang hoạt động. Một chương trình có thể có nhiều lần
+chạy độc lập nếu hỗ trợ, và một ứng dụng có thể dùng nhiều tiến trình phối hợp
+dù bạn chỉ mở một cửa sổ.
+
+Mở hai cửa sổ không bảo đảm tạo hai tiến trình mới. Đóng cửa sổ cũng không bảo đảm tiến trình kết thúc: ứng dụng có thể còn cửa sổ khác, đang làm việc nền hoặc chờ. Khi tiến trình đã kết thúc, nó không tiếp tục thực thi; mục lịch sử hay thông báo cũ không chứng minh nó vẫn chạy.
+
+## Chỉ quan sát, không can thiệp
+
+Dùng **Task Manager** trên Windows, **Activity Monitor** trên Mac, hoặc **System Monitor** nếu bản phân phối Linux đã có sẵn công cụ đó. Không cần quyền quản trị để quan sát ứng dụng mẫu của mình trên thiết lập thông thường.
+
+1. Mở công cụ quan sát và nhận diện ứng dụng thử nghiệm của bạn. Không thao tác trên tiến trình lạ.
+2. Ghi số liệu tương đối trước khi mở một ảnh mẫu, trong lúc mở và khi thao tác đã xong.
+3. So sánh vài lần với cùng tệp mẫu. Ghi rõ bạn xem theo tiến trình hay toàn hệ thống, và có ứng dụng khác đang bận hay không.
+
+Một mục CPU cao tức thời, hoặc một tiến trình nền vẫn còn, không tự động có nghĩa lỗi. Chỉ xem số liệu; không dùng lệnh dừng cưỡng bức hay tắt dịch vụ.
+
+## Chậm, treo và thoát không giống nhau
+
+| Bạn quan sát                                                              | Cách ghi                                                 |
+| ------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Click lúc 10:05:01, ảnh xuất hiện sau khoảng 8 giây, cửa sổ lại dùng được | Phản hồi chậm trong lần thử này                          |
+| Cửa sổ vẫn hiện nhưng không nhận thao tác trong 30 giây đã quan sát       | Không phản hồi trong khoảng đo; ghi thời gian và hành vi |
+| Cửa sổ tự biến mất khi bấm Mở, hệ điều hành báo ứng dụng đã thoát         | Thoát bất ngờ; ghi thông báo và bước trước đó            |
+
+Đóng cửa sổ theo thao tác người dùng không phải thoát bất ngờ. Nếu cửa sổ biến mất mà bạn chưa kiểm tra tiến trình hoặc thông báo, ghi “cửa sổ biến mất” thay vì khẳng định ứng dụng bị crash hay đã kết thúc.
+
+## Ghi nhớ
+
+- Chương trình là thứ có thể chạy; tiến trình là phần hệ điều hành đang thực thi hoặc quản lý.
+- Cửa sổ không ánh xạ một-một với tiến trình.
+- Mô tả thao tác, thời gian và dấu hiệu trước; nguyên nhân đến sau.

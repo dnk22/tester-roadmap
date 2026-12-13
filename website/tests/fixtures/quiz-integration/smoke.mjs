@@ -39,7 +39,7 @@ const byScope = ({ scopeType, scopeId }) =>
       id !== retiredQuestion &&
       (scopeType !== "LESSON" || lessonId === scopeId),
   );
-const root = await fixture.checkout("site");
+const root = await fixture.checkout("site", { authoredContent: false });
 try {
   seedCanonicalFixture(root);
   await isolateInjectedBrowserPort(root);

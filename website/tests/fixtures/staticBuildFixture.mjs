@@ -3,7 +3,7 @@ import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { constants } from "node:fs";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
-import { resolve, join } from "node:path";
+import { resolve, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 
@@ -25,7 +25,7 @@ export async function createStaticFixture(prefix) {
   for (const key of ["XDG_CACHE_HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME"])
     if (process.env[key]) env[key] = process.env[key];
 
-  async function checkout(name) {
+  async function checkout(name, { authoredContent = true } = {}) {
     const root = join(temp, name);
     await mkdir(root);
     for (const entry of [
@@ -36,7 +36,19 @@ export async function createStaticFixture(prefix) {
       "tsconfig.json",
       "package.json",
     ])
-      await cp(join(website, entry), join(root, entry), { recursive: true });
+      await cp(join(website, entry), join(root, entry), {
+        recursive: true,
+        filter: (file) => {
+          if (authoredContent) return true;
+          const path = relative(website, file).split(sep).join("/");
+          return (
+            !/^src\/content\/docs\/learn\/(?:.*\/)?_[^/]+\.(?:md|mdx)$/u.test(
+              path,
+            ) &&
+            !/^src\/content\/(?:assessments|practices)\/.*\.json$/u.test(path)
+          );
+        },
+      });
     await cp(join(website, "node_modules"), join(root, "node_modules"), {
       recursive: true,
       verbatimSymlinks: true,

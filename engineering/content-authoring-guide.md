@@ -99,13 +99,22 @@ slugs; folders and filenames do not establish ancestry, identity or public URLs.
 
 Use one JSON file per canonical assessment under
 `website/src/content/assessments/`, and one definition per practice under
-`website/src/content/practices/`. The same authored metadata feeds the
-semantic manifest and route registry. Only published, eligible documents are
-compiled into the public native Markdown/MDX article graph. Draft and archived
-metadata remains in the private manifest input and reserves its URL against
-accidental reuse by generic docs; its body, images or islands must not ship
-or index. Do not copy authored material into a second editable catalog. No
-official training content is introduced by the Web Core technical fixtures.
+`website/src/content/practices/`. The build validates the full authoring model,
+including draft ancestry, orders, locales, practice configuration and reserved
+URLs. The release manifest retains published and archived records. Assessments
+inherit release eligibility from their owning lesson or module. Retained
+relations must resolve as authored, including related practice lessons.
+
+The release digest stays stable when never-released drafts are added, edited
+or removed. Publication and archival change the digest when release semantics
+change and follow the coordinated publication process. Keep previously released
+identities and archive them explicitly when retiring them. Only eligible
+published articles, images and islands are emitted for public browsing and
+search. Question-bank publication is separate and requires a released owner.
+
+Technical fixtures that seed a curriculum start from disposable copies with
+the canonical authoring inputs omitted. Normal artifact checks and the
+explicit N01 review preview use the checked-in authored files.
 
 A new production build always rediscovers the input. Restart a running
 `pnpm dev` after adding canonical files; changes to already loaded inputs
