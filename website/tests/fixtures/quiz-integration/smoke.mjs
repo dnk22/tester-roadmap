@@ -1,0 +1,590 @@
+import assert from "node:assert/strict";
+import { cp, appendFile, mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { chromium } from "playwright";
+import { createStaticFixture } from "../staticBuildFixture.mjs";
+import {
+  seedCanonicalFixture,
+  chapter,
+  reading,
+} from "../canonical-site/catalog.mjs";
+
+const fixture = await createStaticFixture("quiz-integration");
+const options = [
+  { id: "a", content: "Đáp án fixture **A**" },
+  { id: "b", content: "Đáp án fixture B" },
+];
+const lessonIds = ["stable-first", "stable-second"];
+const questions = Array.from({ length: 12 }, (_, index) => ({
+  id: "fixture-question-" + String(index).padStart(2, "0"),
+  lessonId: lessonIds[index < 6 ? 0 : 1],
+  type: "SINGLE_CHOICE",
+  difficulty: "beginner",
+  version: 1,
+  content: "Câu hỏi **định dạng** " + index,
+  options,
+  translations: null,
+}));
+let gradeCalls = 0;
+let bankCalls = 0;
+let version = "1";
+let catalogOffline = false;
+let retiredQuestion;
+const byScope = ({ scopeType, scopeId }) =>
+  questions.filter(
+    ({ id, lessonId }) =>
+      id !== retiredQuestion &&
+      (scopeType !== "LESSON" || lessonId === scopeId),
+  );
+const root = await fixture.checkout("site");
+try {
+  seedCanonicalFixture(root);
+  await mkdir(join(root, "src/fixtures/quiz-integration"), { recursive: true });
+  await cp(
+    new URL("./bootstrap.ts", import.meta.url),
+    join(root, "src/fixtures/quiz-integration/bootstrap.ts"),
+  );
+  for (const [relative, importFrom] of [
+    [
+      "learn/[...canonical].astro",
+      "../../fixtures/quiz-integration/bootstrap.ts",
+    ],
+    ["quizzes.astro", "../fixtures/quiz-integration/bootstrap.ts"],
+    ["progress.astro", "../fixtures/quiz-integration/bootstrap.ts"],
+  ])
+    await appendFile(
+      join(root, "src/pages", relative),
+      '\n<script>import "' + importFrom + '";</script>\n',
+    );
+  fixture.build(root);
+  const preview = await fixture.openPreview(root);
+  const browser = await chromium.launch({
+    executablePath: process.env.SMOKE_CHROMIUM || undefined,
+    args: ["--no-sandbox"],
+  });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 390, height: 840 },
+    });
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(String(error)));
+    await page.route(preview.url + "/rest/v1/rpc/**", async (route) => {
+      const call = new URL(route.request().url()).pathname.split("/").at(-1);
+      const body = route.request().postDataJSON();
+      if (catalogOffline && call === "get_content_registry_state")
+        return route.abort("failed");
+      let payload;
+      if (call === "get_content_registry_state")
+        payload = {
+          schemaVersion: 1,
+          contentDigest: "1".repeat(64),
+          questionBankRevision: version,
+        };
+      else if (call === "get_published_questions") {
+        bankCalls++;
+        payload = {
+          questionBankRevision: version,
+          questions: byScope(body.p_scope),
+          nextCursor: null,
+        };
+      } else if (call === "get_question_bank_summary") {
+        const { scopeType } = body.p_scope;
+        const items = byScope(body.p_scope);
+        payload = {
+          questionBankRevision: version,
+          total: items.length,
+          groups:
+            scopeType === "GLOBAL"
+              ? [{ scopeId: "stable-topic-id", count: items.length }]
+              : scopeType === "DOMAIN"
+                ? [{ scopeId: "stable-chapter-id", count: items.length }]
+                : scopeType === "MODULE"
+                  ? lessonIds.map((lessonId) => ({
+                      scopeId: lessonId,
+                      count: items.filter((item) => item.lessonId === lessonId)
+                        .length,
+                    }))
+                  : [],
+        };
+      } else if (call === "grade_quiz") {
+        if (
+          body.p_questions.some(
+            ({ questionId }) => questionId === retiredQuestion,
+          )
+        )
+          return route.fulfill({
+            status: 400,
+            json: { code: "P0001", message: "CONTENT_NOT_FOUND" },
+          });
+        gradeCalls++;
+        const questionResults = body.p_questions.map((requested) => {
+          const seed = questions.find(({ id }) => id === requested.questionId);
+          assert.ok(seed);
+          assert.deepEqual(Object.keys(requested).sort(), [
+            "questionId",
+            "questionVersion",
+            "selectedAnswerIds",
+          ]);
+          return {
+            ...requested,
+            lessonId: seed.lessonId,
+            content: seed.content,
+            options,
+            correctAnswerIds: ["a"],
+            isCorrect: requested.selectedAnswerIds.join() === "a",
+            explanation: "**Đã xác nhận** fixture",
+            references: [],
+            translations: null,
+          };
+        });
+        const correctAnswers = questionResults.filter(
+          ({ isCorrect }) => isCorrect,
+        ).length;
+        payload = {
+          totalQuestions: questionResults.length,
+          correctAnswers,
+          incorrectAnswers: questionResults.length - correctAnswers,
+          score: (100 * correctAnswers) / questionResults.length,
+          questionResults,
+        };
+      } else {
+        assert.fail("Unexpected RPC " + call);
+      }
+      await route.fulfill({ json: payload });
+    });
+    const ready = () => page.locator('body[data-fixture-ready="1"]').waitFor();
+    const start = () =>
+      page
+        .getByRole("button", { name: "Bắt đầu kiểm tra", exact: true })
+        .click();
+    const submit = () =>
+      page.getByRole("button", { name: "Nộp bài", exact: true }).click();
+    const quizzed = () =>
+      page.getByRole("heading", { name: "Kết quả bài kiểm tra" }).waitFor();
+    const pick = (id = "a") =>
+      page.locator('.quiz-option input[value="' + id + '"]').check();
+    const table = (target, name) =>
+      target.evaluate(
+        (store) =>
+          new Promise((resolve, reject) => {
+            const request = indexedDB.open("testerlab-data");
+            request.onerror = () => reject(request.error);
+            request.onsuccess = () => {
+              const db = request.result;
+              const query = db
+                .transaction(store, "readonly")
+                .objectStore(store)
+                .getAll();
+              query.onerror = () => {
+                db.close();
+                reject(query.error);
+              };
+              query.onsuccess = () => {
+                db.close();
+                resolve(query.result);
+              };
+            };
+          }),
+        name,
+      );
+    await page.goto(preview.url + reading);
+    await ready();
+    assert.equal(bankCalls, 0);
+    await start();
+    await page.locator(".quiz-question-header").waitFor();
+    assert.equal(
+      await page
+        .locator(".quiz-main .quiz-markdown strong")
+        .first()
+        .innerText(),
+      "định dạng",
+    );
+    await pick();
+    await page.evaluate(() => localStorage.setItem("fixture-offline", "1"));
+    await submit();
+    await page.getByRole("button", { name: "Thử nộp lại" }).waitFor();
+    assert.equal(gradeCalls, 0);
+    assert.deepEqual(await table(page, "guestLessonProgress"), []);
+    assert.equal(
+      await page.locator("body").getAttribute("data-fixture-confirmed"),
+      null,
+    );
+    await page.reload();
+    await ready();
+    await page
+      .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: true })
+      .click();
+    await page.getByRole("button", { name: "Thử nộp lại" }).waitFor();
+    await page.locator('.quiz-option input[value="a"]:checked').waitFor();
+    assert.equal(
+      await page.locator('.quiz-option input[value="a"]').isDisabled(),
+      true,
+    );
+    await page.evaluate(() => localStorage.removeItem("fixture-offline"));
+    await page.getByRole("button", { name: "Thử nộp lại" }).click();
+    await quizzed();
+    assert.equal(gradeCalls, 1);
+    assert.equal(
+      (await table(page, "guestLessonProgress"))[0]?.status,
+      "COMPLETED",
+    );
+    assert.equal(
+      await page.locator("body").getAttribute("data-fixture-confirmed"),
+      "1",
+    );
+    await page
+      .getByRole("link", { name: "Xem lại bài học", exact: true })
+      .waitFor();
+    const bookmark = page.getByRole("button", { name: "Đánh dấu câu hỏi" });
+    await bookmark.click();
+    await page
+      .locator('button[aria-pressed="true"]')
+      .filter({ hasText: "Đánh dấu câu hỏi" })
+      .waitFor();
+
+    await page.goto(preview.url + chapter + "quiz/");
+    await ready();
+    await start();
+    await pick();
+    await page.getByRole("button", { name: "Câu tiếp", exact: true }).click();
+    await pick();
+    await submit();
+    await quizzed();
+    assert.equal(gradeCalls, 2);
+
+    await page.goto(preview.url + "/quizzes/");
+    await ready();
+    const mode = page.getByLabel("Chế độ ôn tập", { exact: true });
+    const count = page.getByLabel("Số câu hỏi", { exact: true });
+    const customStart = page.getByRole("button", {
+      name: "Bắt đầu ôn tập",
+      exact: true,
+    });
+    async function five(customMode, expectedIds) {
+      await mode.selectOption(customMode);
+      await count.selectOption("5");
+      await customStart.click();
+      await page.locator(".quiz-question-header").waitFor();
+      const draft = (await table(page, "quizDrafts")).find(
+        ({ mode, purpose }) => mode === customMode && purpose === "CUSTOM_QUIZ",
+      );
+      assert.equal(draft?.questions.length, 5);
+      if (expectedIds)
+        assert.ok(
+          draft.questions.every(({ questionId }) =>
+            expectedIds.includes(questionId),
+          ),
+        );
+      await page
+        .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
+        .click();
+    }
+    await five("RANDOM");
+    const answered = (await table(page, "guestQuestionProgress")).map(
+      ({ questionId }) => questionId,
+    );
+    await five(
+      "UNANSWERED",
+      questions.map(({ id }) => id).filter((id) => !answered.includes(id)),
+    );
+    await mode.selectOption("ALL");
+    await customStart.click();
+    await pick("b");
+    await page
+      .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
+      .click();
+    catalogOffline = true;
+    await page.reload();
+    await ready();
+    await page.getByLabel("Chế độ ôn tập", { exact: true }).selectOption("ALL");
+    await page
+      .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: false })
+      .click();
+    await page.locator('.quiz-option input[value="b"]:checked').waitFor();
+    catalogOffline = false;
+    const currentBookmark = page.getByRole("button", {
+      name: "Đánh dấu câu hỏi",
+      exact: true,
+    });
+    for (let i = 0; i < questions.length; i++) {
+      if (i > 0) {
+        await page
+          .getByRole("button", { name: "Câu tiếp", exact: true })
+          .click();
+        await pick(i < 6 ? "b" : "a");
+      }
+      if (i < 6) {
+        await currentBookmark.waitFor();
+        if ((await currentBookmark.getAttribute("aria-pressed")) !== "true")
+          await currentBookmark.click();
+        await page
+          .locator('button[aria-pressed="true"]')
+          .filter({ hasText: "Đánh dấu câu hỏi" })
+          .waitFor();
+      }
+    }
+    await submit();
+    await quizzed();
+    assert.equal(gradeCalls, 3);
+    await page
+      .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
+      .click();
+    const incorrect = (await table(page, "guestQuestionProgress"))
+      .filter(({ lastResult }) => lastResult === "INCORRECT")
+      .map(({ questionId }) => questionId);
+    await five("INCORRECT", incorrect);
+    await five(
+      "BOOKMARKED",
+      (await table(page, "guestBookmarks")).map(({ targetId }) => targetId),
+    );
+
+    await page.goto(preview.url + "/progress/");
+    await ready();
+    await page
+      .getByRole("button", { name: "Lịch sử bài kiểm tra", exact: true })
+      .click();
+    const details = page.getByRole("button", {
+      name: "Xem kết quả",
+      exact: true,
+    });
+    await details.nth(2).waitFor();
+    assert.equal(await details.count(), 3);
+    await details.last().click();
+    await page
+      .getByRole("link", { name: "Xem lại bài học", exact: true })
+      .waitFor();
+    assert.deepEqual(errors, []);
+    await page.goto(preview.url + reading);
+    await ready();
+    await start();
+    await pick();
+    const beforeRetire = (await table(page, "quizDrafts")).find(
+      ({ purpose }) => purpose === "LESSON_QUIZ",
+    );
+    retiredQuestion = beforeRetire.questions[0].questionId;
+    version = "2";
+    await submit();
+    const restart = page.getByRole("button", {
+      name: "Làm lượt mới",
+      exact: true,
+    });
+    await restart.waitFor();
+    assert.equal(
+      await page.getByRole("heading", { name: "Kết quả bài kiểm tra" }).count(),
+      0,
+    );
+    await restart.click();
+    await page.waitForFunction(
+      (previousId) =>
+        new Promise((resolve, reject) => {
+          const open = indexedDB.open("testerlab-data");
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const db = open.result;
+            const read = db
+              .transaction("quizDrafts", "readonly")
+              .objectStore("quizDrafts")
+              .getAll();
+            read.onerror = () => {
+              db.close();
+              reject(read.error);
+            };
+            read.onsuccess = () => {
+              db.close();
+              resolve(
+                read.result.some(
+                  (row) =>
+                    row.purpose === "LESSON_QUIZ" &&
+                    row.attemptId !== previousId,
+                ),
+              );
+            };
+          };
+        }),
+      beforeRetire.attemptId,
+    );
+    await page.locator(".quiz-question-header").waitFor();
+    const afterRetire = (await table(page, "quizDrafts")).find(
+      ({ purpose }) => purpose === "LESSON_QUIZ",
+    );
+    assert.notEqual(afterRetire.attemptId, beforeRetire.attemptId);
+    assert.notEqual(afterRetire.questions[0].questionId, retiredQuestion);
+    const accountContext = await browser.newContext({
+      viewport: { width: 320, height: 720 },
+    });
+    await accountContext.addInitScript(() =>
+      localStorage.setItem("fixture-account", "1"),
+    );
+    const account = await accountContext.newPage();
+    account.on("pageerror", (error) => errors.push(String(error)));
+    let fixed;
+    let creation = 0;
+    let restore = 0;
+    let submitted = 0;
+    await account.route(preview.url + "/rest/v1/**", async (route) => {
+      const path = new URL(route.request().url());
+      const call = path.pathname.split("/").at(-1);
+      const body =
+        route.request().method() === "POST"
+          ? route.request().postDataJSON()
+          : null;
+      let reply;
+      if (call === "get_content_registry_state") {
+        reply = {
+          schemaVersion: 1,
+          contentDigest: "1".repeat(64),
+          questionBankRevision: "1",
+        };
+      } else if (call === "create_quiz_assignment") {
+        creation++;
+        assert.equal(creation, 1);
+        assert.deepEqual(body.p_request, {
+          purpose: "LESSON_QUIZ",
+          lessonId: "stable-first",
+        });
+        const now = Date.now();
+        const q = questions[0];
+        fixed = {
+          attemptId: body.p_attempt_id,
+          purpose: "LESSON_QUIZ",
+          scope: { scopeType: "LESSON", scopeId: q.lessonId },
+          mode: "RANDOM",
+          assessmentVersion: 1,
+          questions: [
+            {
+              questionId: q.id,
+              questionVersion: q.version,
+              lessonId: q.lessonId,
+              type: q.type,
+              content: q.content,
+              options: q.options,
+              translations: null,
+            },
+          ],
+          createdAt: new Date(now).toISOString(),
+          expiresAt: new Date(now + 7 * 86400000).toISOString(),
+        };
+        return route.abort("failed");
+      } else if (call === "get_quiz_assignment") {
+        restore++;
+        assert.equal(body.p_attempt_id, fixed.attemptId);
+        reply = fixed;
+      } else if (call === "question_progress" || call === "bookmarks") {
+        assert.equal(
+          path.searchParams.get("user_id"),
+          "eq.00000000-0000-4000-8000-000000000101",
+        );
+        reply = [];
+      } else if (call === "submit_quiz") {
+        submitted++;
+        assert.equal(body.p_attempt_id, fixed.attemptId);
+        assert.deepEqual(body.p_answers, [
+          { questionId: questions[0].id, selectedAnswerIds: ["a"] },
+        ]);
+        reply = {
+          attemptId: fixed.attemptId,
+          submittedAt: new Date().toISOString(),
+          passed: true,
+          totalQuestions: 1,
+          correctAnswers: 1,
+          incorrectAnswers: 0,
+          score: 100,
+          questionResults: [
+            {
+              ...fixed.questions[0],
+              selectedAnswerIds: ["a"],
+              correctAnswerIds: ["a"],
+              isCorrect: true,
+              explanation: "Kết quả tài khoản fixture.",
+              references: [],
+            },
+          ],
+        };
+        delete reply.questionResults[0].type;
+      } else if (call === "get_quiz_attempt_detail") {
+        return route.fulfill({
+          status: 400,
+          json: { code: "P0001", message: "NOT_FOUND" },
+        });
+      } else {
+        assert.fail("Unexpected Account call: " + call);
+      }
+      await route.fulfill({ json: reply });
+    });
+    const accountReady = async () => {
+      await account.locator('body[data-fixture-ready="1"]').waitFor();
+      await account
+        .locator("[data-canonical-lesson-quiz]")
+        .scrollIntoViewIfNeeded();
+    };
+    const startAccount = () =>
+      account
+        .getByRole("button", { name: "Bắt đầu kiểm tra", exact: true })
+        .click();
+    await account.goto(preview.url + reading);
+    await accountReady();
+    await startAccount();
+    await account
+      .getByRole("alert")
+      .filter({ hasText: "Cần kết nối mạng" })
+      .waitFor();
+    await account.reload();
+    await accountReady();
+    await startAccount();
+    await account.locator('.quiz-option input[value="a"]').check();
+    assert.equal(restore, 1);
+    assert.equal(
+      (await table(account, "quizDrafts")).some(({ draftKey }) =>
+        draftKey.startsWith("@create:"),
+      ),
+      false,
+    );
+    await account.evaluate(() => localStorage.setItem("fixture-offline", "1"));
+    await account.getByRole("button", { name: "Nộp bài", exact: true }).click();
+    await account.getByText("Đang chờ xác nhận.", { exact: false }).waitFor();
+    assert.equal(submitted, 0);
+    assert.equal(
+      await account.locator("body").getAttribute("data-fixture-confirmed"),
+      null,
+    );
+    await account.reload();
+    await accountReady();
+    await account
+      .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: true })
+      .click();
+    await account.locator('.quiz-option input[value="a"]:checked').waitFor();
+    assert.equal(
+      await account.locator('.quiz-option input[value="a"]').isDisabled(),
+      true,
+    );
+    await account.evaluate(() => {
+      localStorage.removeItem("fixture-offline");
+      document.dispatchEvent(new Event("fixture-online"));
+    });
+    await account
+      .getByRole("heading", { name: "Kết quả bài kiểm tra" })
+      .waitFor();
+    assert.equal(submitted, 1);
+    assert.equal(
+      await account.locator("body").getAttribute("data-fixture-confirmed"),
+      "1",
+    );
+    assert.equal(
+      await account.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      true,
+    );
+    assert.deepEqual(errors, []);
+    await accountContext.close();
+
+    console.log(
+      "PASS three canonical Quiz purposes, existing Markdown, real IndexedDB Guest draft/offline/commit, bookmark and bounded history; Account lost create ACK uses same ID after reload, immutable offline queue/reload and confirmed replay (simulated loopback wire).",
+    );
+  } finally {
+    await browser.close();
+    preview.server.kill();
+  }
+} finally {
+  await fixture.dispose();
+}

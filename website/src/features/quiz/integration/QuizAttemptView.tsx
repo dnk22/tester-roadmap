@@ -1,0 +1,361 @@
+import { useEffect, useRef, useState } from "react";
+import type { Locale } from "../../../i18n/locales.ts";
+import { t } from "../../../i18n/messages.ts";
+import type { TargetQuizDraft } from "../../data-core/local/draftsV2.ts";
+import QuizWorkspace from "../workspace/QuizWorkspace.tsx";
+import type {
+  QuestionPresentation,
+  QuizWorkspaceResult,
+} from "../workspace/quizPresentation.ts";
+import type { TargetQuizHost } from "./quizHost.ts";
+import { quizAttemptMessage } from "./quizErrorMessage.ts";
+import { QuizHistoryDetailView } from "./QuizHistoryView.tsx";
+import type { QuizStart } from "./quizSession.ts";
+import {
+  accountWorkspaceResult,
+  assignmentPresentation,
+  guestConfirmedPresentation,
+  guestWorkspaceResult,
+  workspaceAssignment,
+} from "./quizSnapshots.ts";
+import { useQuizAttempt } from "./useQuizAttempt.ts";
+import { useQuizBookmarks } from "./useQuizBookmarks.ts";
+import "./quizIntegration.css";
+
+type Outcome = ReturnType<typeof useQuizAttempt>["outcome"];
+type Display = {
+  content: Record<string, QuestionPresentation>;
+  outcome?: QuizWorkspaceResult;
+};
+type Props = {
+  host: TargetQuizHost;
+  start: QuizStart;
+  locale: Locale;
+  immediate?: boolean;
+  freshCatalogFor?: (attemptId?: string) => void;
+  onBack?: () => void;
+};
+
+function usePresentation(
+  draft: TargetQuizDraft | undefined,
+  outcome: Outcome,
+  locale: Locale,
+) {
+  const [done, setDone] = useState<{
+    draft: TargetQuizDraft;
+    outcome: Outcome;
+    locale: Locale;
+    value?: Display;
+  }>();
+  const attemptId = draft?.attemptId;
+  useEffect(() => {
+    if (!draft) return;
+    let current = true;
+    void (async () => {
+      const { prepareQuizMarkdown } =
+        await import("../workspace/prepareQuizMarkdown.ts");
+      if (!current) return;
+      const content =
+        outcome?.kind === "guest"
+          ? await guestConfirmedPresentation(outcome.data, prepareQuizMarkdown)
+          : await assignmentPresentation(
+              draft,
+              prepareQuizMarkdown,
+              () => current,
+            );
+      if (!content || !current) return;
+      const confirmed =
+        outcome?.kind === "guest"
+          ? await guestWorkspaceResult(outcome.data, prepareQuizMarkdown)
+          : outcome?.kind === "account"
+            ? await accountWorkspaceResult(
+                outcome.data,
+                locale,
+                prepareQuizMarkdown,
+              )
+            : undefined;
+      if (current)
+        setDone({
+          draft,
+          outcome,
+          locale,
+          value: { content, outcome: confirmed },
+        });
+    })().catch(() => {
+      if (current) setDone({ draft, outcome, locale });
+    });
+    return () => {
+      current = false;
+    };
+    // Questions are immutable for the attempt ID. An edit only advances
+    // the draft CAS token and must not redraw the parser surface.
+  }, [attemptId, outcome, locale]);
+  return done?.draft.attemptId === attemptId &&
+    done?.outcome === outcome &&
+    done?.locale === locale
+    ? done
+    : undefined;
+}
+
+export default function QuizAttemptView({
+  host,
+  start,
+  locale,
+  immediate,
+  freshCatalogFor,
+  onBack,
+}: Props) {
+  const { session } = host;
+  const attempt = useQuizAttempt(session, start, locale);
+  const invoked = useRef(false);
+  const historyHeading = useRef<HTMLHeadingElement>(null);
+  const receiptStatus = useRef<HTMLParagraphElement>(null);
+  const active = attempt.view;
+  const draft = active?.draft;
+  const display = usePresentation(draft, attempt.outcome, locale);
+  const bookmarks = useQuizBookmarks(session, draft);
+  const outcome = attempt.outcome;
+  const error = attempt.error;
+  const ended =
+    error === "ASSIGNMENT_EXPIRED" ||
+    error === "ASSIGNMENT_REVOKED" ||
+    error === "ASSIGNMENT_UNAVAILABLE" ||
+    error === "CONTENT_NOT_FOUND" ||
+    error === "CONTENT_VERSION_MISMATCH";
+  const locked =
+    !!attempt.busy ||
+    attempt.persistFailed ||
+    draft?.submissionState === "SUBMIT_PENDING" ||
+    Boolean(outcome) ||
+    ended;
+  const replacesConsumed =
+    error === "ALREADY_SUBMITTED" ? draft?.attemptId : undefined;
+  const pending = attempt.pending?.ok ? attempt.pending.value : undefined;
+  const failed = pending?.status === "FAILED" ? pending.reason : undefined;
+
+  useEffect(() => {
+    if (immediate && !invoked.current) {
+      invoked.current = true;
+      void attempt.open(
+        "replaceAttemptId" in start ? start.replaceAttemptId : undefined,
+      );
+    }
+  }, [immediate, attempt, start]);
+
+  useEffect(() => {
+    if (outcome?.kind === "history") historyHeading.current?.focus();
+    if (outcome?.kind === "receipt") receiptStatus.current?.focus();
+  }, [outcome]);
+
+  return (
+    <div className="tl-quiz-integration not-content" lang={locale}>
+      {onBack && (
+        <button
+          type="button"
+          className="tl-button secondary"
+          disabled={!!attempt.busy}
+          onClick={() => {
+            void attempt.flushDraft().then((safe) => {
+              if (safe) onBack();
+            });
+          }}
+        >
+          {t("quizBackToCatalog", locale)}
+        </button>
+      )}
+      {error && !(outcome && error === "ALREADY_SUBMITTED") && (
+        <p role="alert" className="tl-alert tl-alert-warning">
+          {t(quizAttemptMessage(error), locale)}
+        </p>
+      )}
+      {bookmarks.error && (
+        <p role="alert" className="tl-alert tl-alert-warning">
+          {t(quizAttemptMessage(bookmarks.error), locale)}
+        </p>
+      )}
+      {attempt.persistFailed && !outcome && (
+        <button
+          type="button"
+          className="tl-button secondary"
+          onClick={() => void attempt.reload()}
+        >
+          {t("quizReloadDraft", locale)}
+        </button>
+      )}
+      {!draft && (
+        <button
+          type="button"
+          className="tl-button"
+          disabled={!!attempt.busy}
+          onClick={() => void attempt.open()}
+        >
+          {t(
+            attempt.available ? "quizResumeAttempt" : "quizOpenAttempt",
+            locale,
+          )}
+        </button>
+      )}
+      {attempt.busy === "open" && (
+        <p role="status">{t("quizRetrying", locale)}</p>
+      )}
+      {outcome?.kind === "history" && (
+        <>
+          <h2 tabIndex={-1} ref={historyHeading}>
+            {t("quizResults", locale)}
+          </h2>
+          <QuizHistoryDetailView
+            host={host}
+            detail={outcome.data}
+            locale={locale}
+          />
+        </>
+      )}
+      {outcome && ["unverified", "receipt"].includes(outcome.kind) && (
+        <p role="status" tabIndex={-1} ref={receiptStatus}>
+          {t(
+            outcome.kind === "receipt"
+              ? "quizReceiptOnly"
+              : "quizAttemptUnverified",
+            locale,
+          )}
+        </p>
+      )}
+      {(outcome?.kind === "unverified" || outcome?.kind === "receipt") && (
+        <button
+          type="button"
+          disabled={!!attempt.busy}
+          className="tl-button secondary"
+          onClick={() => void attempt.verifyOutcome()}
+        >
+          {t("catalogRefresh", locale)}
+        </button>
+      )}
+      {outcome &&
+        !["guest", "account", "unverified"].includes(outcome.kind) && (
+          <button
+            type="button"
+            className="tl-button secondary"
+            disabled={!!attempt.busy}
+            onClick={() =>
+              freshCatalogFor
+                ? freshCatalogFor(replacesConsumed)
+                : void attempt.open(replacesConsumed)
+            }
+          >
+            {t("quizRetry", locale)}
+          </button>
+        )}
+      {draft && !outcome && draft.submissionState === "SUBMIT_PENDING" && (
+        <div className="quiz-attempt-state">
+          <p role="status">
+            {t(
+              session.account
+                ? "quizAttemptPending"
+                : "quizAttemptPendingGuest",
+              locale,
+            )}
+          </p>
+          {!session.account && !ended && (
+            <button
+              type="button"
+              className="tl-button"
+              disabled={!!attempt.busy || attempt.persistFailed}
+              onClick={() => void attempt.submit()}
+            >
+              {t("quizRetrySubmission", locale)}
+            </button>
+          )}
+          {session.account && failed && (
+            <>
+              <p role="alert">{t(quizAttemptMessage(failed), locale)}</p>
+              {(failed === "NETWORK_ERROR" || failed === "RATE_LIMITED") && (
+                <button
+                  type="button"
+                  className="tl-button"
+                  onClick={() => void attempt.accountRetry("retry")}
+                >
+                  {t("quizRetrySubmission", locale)}
+                </button>
+              )}
+              {(failed === "ASSIGNMENT_EXPIRED" ||
+                failed === "ASSIGNMENT_REVOKED" ||
+                failed === "ASSIGNMENT_UNAVAILABLE") && (
+                <button
+                  type="button"
+                  className="tl-button"
+                  onClick={() =>
+                    void attempt.accountRetry("restart", freshCatalogFor)
+                  }
+                >
+                  {t("quizRetry", locale)}
+                </button>
+              )}
+              {failed !== "NETWORK_ERROR" &&
+                failed !== "RATE_LIMITED" &&
+                failed !== "ASSIGNMENT_EXPIRED" &&
+                failed !== "ASSIGNMENT_REVOKED" &&
+                failed !== "ASSIGNMENT_UNAVAILABLE" && (
+                  <button
+                    type="button"
+                    className="tl-button secondary"
+                    onClick={() =>
+                      void attempt.accountRetry("discard", freshCatalogFor)
+                    }
+                  >
+                    {t("quizDiscardFailed", locale)}
+                  </button>
+                )}
+            </>
+          )}
+        </div>
+      )}
+      {draft &&
+        !outcome &&
+        ended &&
+        (!session.account || draft.submissionState === "EDITING") && (
+          <button
+            type="button"
+            className="tl-button secondary"
+            disabled={!!attempt.busy}
+            onClick={() =>
+              freshCatalogFor
+                ? freshCatalogFor(draft.attemptId)
+                : void attempt.open(draft.attemptId)
+            }
+          >
+            {t("quizRetry", locale)}
+          </button>
+        )}
+      {draft &&
+        active &&
+        (!outcome || outcome.kind === "guest" || outcome.kind === "account") &&
+        (display?.value ? (
+          <QuizWorkspace
+            assignment={workspaceAssignment(draft)}
+            draft={active.draftView}
+            locale={locale}
+            content={display.value.content}
+            confirmed={display.value.outcome}
+            locked={locked}
+            focusOnOpen
+            onDraftChange={attempt.change}
+            onSubmit={attempt.submit}
+            bookmarks={bookmarks.controls}
+            onRetry={async () => {
+              if (freshCatalogFor) freshCatalogFor();
+              else await attempt.open();
+            }}
+            resolveInternalHref={host.resolveInternalHref}
+            resolveLessonHref={host.resolveLessonHref}
+          />
+        ) : (
+          <p role={display ? "alert" : "status"}>
+            {t(
+              display ? "quizUnavailable" : "quizPreparingPresentation",
+              locale,
+            )}
+          </p>
+        ))}
+    </div>
+  );
+}

@@ -22,6 +22,7 @@ export function QuizQuestion({
   feedback,
   explanation,
   resolveInternalHref,
+  resolveLessonHref,
   onSelect,
 }: {
   question: AssignedQuestion;
@@ -33,10 +34,13 @@ export function QuizQuestion({
   feedback?: Feedback;
   explanation?: LocalizedMarkdown;
   resolveInternalHref?: (path: string) => string | undefined;
+  resolveLessonHref?: (lessonId: string) => string | undefined;
   onSelect: (ids: readonly string[]) => void;
 }) {
   const view = selectQuestionPresentation(question, content, locale);
   const single = question.type === "SINGLE_CHOICE";
+  const lessonHref =
+    feedback && quizLocalUrl(resolveLessonHref?.(feedback.lessonId));
   return (
     <>
       {view.fallback && (
@@ -44,7 +48,11 @@ export function QuizQuestion({
           {t("learningInVietnamese", locale)}
         </p>
       )}
-      <QuizMarkdown content={view.prompt} locale={view.locale} />
+      <QuizMarkdown
+        content={view.prompt}
+        locale={view.locale}
+        resolveInternalHref={resolveInternalHref}
+      />
       <fieldset className="quiz-options" disabled={disabled || !!feedback}>
         <legend>
           {t(single ? "quizSelectOne" : "quizSelectMany", locale)}
@@ -106,7 +114,13 @@ export function QuizQuestion({
               <QuizMarkdown
                 locale={locale}
                 content={explanation ?? { vi: [feedback.explanation] }}
+                resolveInternalHref={resolveInternalHref}
               />
+            )}
+            {lessonHref && (
+              <p>
+                <a href={lessonHref}>{t("quizReviewLesson", locale)}</a>
+              </p>
             )}
             {!!feedback.references.length && (
               <ul aria-label={t("learningReferences", locale)}>
@@ -116,11 +130,11 @@ export function QuizQuestion({
                     type === "internal"
                       ? path && quizLocalUrl(resolveInternalHref?.(path))
                       : /^https?:\/\//iu.test(url) && quizLinkUrl(url);
-                  return href ? (
+                  return (
                     <li key={index}>
-                      <a href={href}>{title}</a>
+                      {href ? <a href={href}>{title}</a> : <span>{title}</span>}
                     </li>
-                  ) : null;
+                  );
                 })}
               </ul>
             )}

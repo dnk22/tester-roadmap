@@ -1,3 +1,4 @@
+import Dexie from "dexie";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "astro/zod";
 import { semanticVersionSchema } from "../../content/contentSchemas.ts";
@@ -13,6 +14,13 @@ import {
   attemptFilter,
   attemptPage,
 } from "../history/attemptCursor.ts";
+import { guestQuizRowSchema } from "../history/historyV2.ts";
+import { learningStorageError } from "../learning/localLearning.ts";
+import {
+  assertTargetOwner,
+  type TargetOwnerFence,
+} from "../local/dataDatabaseV2.ts";
+import type { TargetDataResult } from "../sync/errorsV2.ts";
 import { mapRemoteError } from "../remoteErrors.ts";
 import {
   nonnegativeCount,
@@ -112,6 +120,7 @@ export function createTargetAccountQuizHistory(
       )
       // Keep server precision while making UTC explicit even on a localized Postgres session.
       .setHeader("Prefer", "timezone=UTC")
+      .eq("user_id", session.userId)
       .order("submitted_at", { ascending: false })
       .order("id", { ascending: false })
       .limit(boundary.limit + 1);
@@ -147,5 +156,121 @@ export function createTargetAccountQuizHistory(
       rows.push(row);
     }
     return { ok: true, value: attemptPage(boundary, rows) } as const;
+  };
+}
+
+const cancelledGuest = { ok: false, reason: "CANCELLED" } as const;
+const invalidGuest = { ok: false, reason: "VALIDATION_ERROR" } as const;
+
+export function createTargetGuestQuizHistory(
+  db: Dexie,
+  fence: TargetOwnerFence,
+) {
+  async function read<T>(
+    signal: AbortSignal | undefined,
+    call: (tx: import("dexie").Transaction) => Promise<TargetDataResult<T>>,
+  ): Promise<TargetDataResult<T>> {
+    const active = {
+      ...fence,
+      isCurrent: () => fence.isCurrent() && !signal?.aborted,
+    };
+    if (!active.isCurrent()) return cancelledGuest;
+    if (!fence.ownerKey.startsWith("guest:")) return invalidGuest;
+    try {
+      const result = await db.transaction(
+        "r",
+        ["metadata", "guestQuizAttempts"],
+        async (tx) => {
+          await assertTargetOwner(tx, active);
+          const data = await call(tx);
+          await assertTargetOwner(tx, active);
+          return data;
+        },
+      );
+      return active.isCurrent() ? result : cancelledGuest;
+    } catch (error) {
+      return active.isCurrent()
+        ? { ok: false, reason: learningStorageError(error) }
+        : cancelledGuest;
+    }
+  }
+
+  return {
+    list(input: PageInput & { scope?: QuizScope } = {}, signal?: AbortSignal) {
+      const parsed = quizScopeSchema.optional().safeParse(input.scope);
+      if (!parsed.success) return Promise.resolve(invalidGuest);
+      const scope = parsed.data;
+      const boundary = attemptBoundary(
+        "guest",
+        "quiz",
+        [
+          "v2",
+          fence.ownerKey,
+          fence.generation,
+          scope?.scopeType ?? null,
+          scope?.scopeId ?? null,
+        ],
+        input,
+      );
+      if (!boundary) return Promise.resolve(invalidGuest);
+
+      return read(signal, async (tx) => {
+        const table = tx.table("guestQuizAttempts");
+        const after = boundary.after && [
+          Date.parse(boundary.after[0]),
+          boundary.after[1],
+        ];
+        const ordered = scope
+          ? table
+              .where("[scopeType+scopeId+submittedAt+id]")
+              .between(
+                [scope.scopeType, scope.scopeId, Dexie.minKey, Dexie.minKey],
+                [
+                  scope.scopeType,
+                  scope.scopeId,
+                  ...(after ?? [Dexie.maxKey, Dexie.maxKey]),
+                ],
+                true,
+                false,
+              )
+              .reverse()
+          : after
+            ? table.where("[submittedAt+id]").below(after).reverse()
+            : table.orderBy("[submittedAt+id]").reverse();
+        const data = (await ordered.limit(boundary.limit + 1).toArray()).map(
+          (raw) => {
+            const row = guestQuizRowSchema.parse(raw);
+            return {
+              id: row.id,
+              purpose: row.purpose,
+              scope: quizScopeSchema.parse({
+                scopeType: row.scopeType,
+                scopeId: row.scopeId,
+              }),
+              mode: row.quizMode,
+              assessmentVersion: row.assessmentVersion,
+              totalQuestions: row.totalQuestions,
+              correctAnswers: row.correctAnswers,
+              incorrectAnswers: row.incorrectAnswers,
+              startedAt: new Date(row.startedAt).toISOString(),
+              submittedAt: new Date(row.submittedAt).toISOString(),
+            };
+          },
+        );
+        return { ok: true, value: attemptPage(boundary, data) };
+      });
+    },
+    detail(id: string, signal?: AbortSignal) {
+      if (!operationIdSchema.safeParse(id).success)
+        return Promise.resolve(invalidGuest);
+      return read(signal, async (tx) => {
+        const raw: unknown = await tx.table("guestQuizAttempts").get(id);
+        if (raw === undefined) return { ok: false, reason: "NOT_FOUND" };
+        const decoded = guestQuizRowSchema.safeParse(raw);
+        return decoded.success && decoded.data.id === id
+          ? { ok: true, value: decoded.data }
+          : { ok: false, reason: "INTERNAL_ERROR" };
+      });
+    },
   };
 }

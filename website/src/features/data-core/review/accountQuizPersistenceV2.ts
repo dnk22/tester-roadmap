@@ -295,6 +295,7 @@ export async function reconcileTargetAccountQuiz(
   claim: PendingQuizClaim,
   input: unknown,
   ancestorScopes: readonly QuizScope[] = [],
+  resolveAncestors?: (lessonId: string) => readonly QuizScope[] | undefined,
 ): Promise<
   TargetDataResult<{
     result: AccountQuizRpcResult;
@@ -321,6 +322,19 @@ export async function reconcileTargetAccountQuiz(
     for (const { lessonId } of result.questionResults)
       affected.push({ scopeType: "LESSON", scopeId: lessonId });
   }
+  let missingAncestors = false;
+  if (resolveAncestors) {
+    const lessons = new Set(
+      affected
+        .filter(({ scopeType }) => scopeType === "LESSON")
+        .map(({ scopeId }) => scopeId),
+    );
+    for (const id of lessons) {
+      const parents = resolveAncestors(id);
+      if (parents) affected.push(...parents);
+      else missingAncestors = true;
+    }
+  }
   if (affected.some((scope) => !quizScopeSchema.safeParse(scope).success))
     return invalid;
 
@@ -338,7 +352,7 @@ export async function reconcileTargetAccountQuiz(
           tx,
           claim.row.userId,
           fence,
-          affected,
+          missingAncestors ? [] : affected,
         );
         const stillMatching = await getMatchingDraft(
           tx,
@@ -430,6 +444,7 @@ export async function dispatchOneTargetAccountQuiz(input: {
     signal: AbortSignal,
   ) => Promise<SendResult>;
   ancestorScopes?: readonly QuizScope[];
+  resolveAncestors?: (lessonId: string) => readonly QuizScope[] | undefined;
 }): Promise<TargetDataResult<QuizDispatchOutcome>> {
   const { db, send, isOnline, signal } = input;
   const fence = {
@@ -490,6 +505,7 @@ export async function dispatchOneTargetAccountQuiz(input: {
           claim.value,
           result.value,
           input.ancestorScopes,
+          input.resolveAncestors,
         );
         if (!confirmed.ok) {
           if (confirmed.reason === "INTERNAL_ERROR" && fence.isCurrent())

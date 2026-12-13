@@ -460,6 +460,66 @@ export const messages = {
   quizUnanswered: ["Chưa trả lời", "Unanswered"],
   quizPrevious: ["Câu trước", "Previous question"],
   quizNext: ["Câu tiếp", "Next question"],
+  quizAssignmentEnded: [
+    "Lượt này không còn hiệu lực.",
+    "This attempt is no longer available.",
+  ],
+  quizNeedsConnection: [
+    "Cần kết nối mạng; câu trả lời đã lưu được giữ nguyên.",
+    "An internet connection is needed; saved answers are kept.",
+  ],
+  quizRateLimited: [
+    "Chưa thể gửi lại ngay. Hãy thử sau.",
+    "Cannot retry yet. Try again later.",
+  ],
+  quizDraftConflict: [
+    "Bản nháp đã đổi ở nơi khác. Hãy đọc lại trước khi tiếp tục.",
+    "The draft changed elsewhere. Reload it before continuing.",
+  ],
+  quizOpenAttempt: ["Bắt đầu kiểm tra", "Start assessment"],
+  quizResumeAttempt: ["Tiếp tục lượt đã lưu", "Resume saved attempt"],
+  quizAttemptPending: [
+    "Đang chờ xác nhận. Tiến độ chưa được cập nhật.",
+    "Waiting for confirmation. This is not completed progress.",
+  ],
+  quizAttemptPendingGuest: [
+    "Câu trả lời đã lưu. Kết nối mạng để thử nộp lại.",
+    "Answers are saved. Reconnect to retry submission.",
+  ],
+  quizReceiptOnly: [
+    "Đã xác nhận lượt nộp. Chưa hiển thị được chi tiết gốc.",
+    "Submission confirmed. The original detail could not be displayed.",
+  ],
+  quizAttemptUnverified: [
+    "Chưa xác minh được kết quả. Kiểm tra lại lịch sử.",
+    "The outcome could not be verified. Check history again.",
+  ],
+  quizDiscardFailed: [
+    "Bỏ lượt gửi lỗi trên thiết bị này",
+    "Discard failed local submission",
+  ],
+  quizBackToCatalog: ["Về bộ lọc ôn tập", "Back to quiz filters"],
+  quizHistoryTitle: ["Lịch sử bài kiểm tra", "Quiz history"],
+  quizHistoryEmpty: [
+    "Chưa có lượt kiểm tra được xác nhận.",
+    "No confirmed quiz attempts yet.",
+  ],
+  quizHistoryDetails: ["Xem kết quả", "View result"],
+  quizHistoryMore: ["Xem thêm lượt", "Load more attempts"],
+  quizHistoricalQuestionUnavailable: [
+    "Không còn nội dung gốc của câu hỏi.",
+    "The original question is no longer available.",
+  ],
+  quizHistoricalLessonUnavailable: [
+    "Bài học này không còn khả dụng.",
+    "This lesson is no longer available.",
+  ],
+  quizReloadDraft: ["Đọc lại bản nháp", "Reload draft"],
+  quizPreparingPresentation: [
+    "Đang tải nội dung câu hỏi…",
+    "Loading question content…",
+  ],
+  quizReviewLesson: ["Xem lại bài học", "Review the lesson"],
   quizSelectOne: ["Chọn một đáp án", "Select one answer"],
   quizSelectMany: ["Chọn các đáp án đúng", "Select all correct answers"],
   quizSubmit: ["Nộp bài", "Submit quiz"],

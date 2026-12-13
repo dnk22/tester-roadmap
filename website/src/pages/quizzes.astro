@@ -2,7 +2,7 @@
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { catalogTaxonomy } from "../features/content/catalogFilters.ts";
 import { loadCanonicalSite } from "../features/content/loadCanonicalSite.ts";
-import QuizCatalog from "../features/quiz/catalog/QuizCatalog.tsx";
+import CustomQuizRoute from "../features/quiz/integration/QuizRoute.tsx";
 
 Astro.locals.canonicalArea = "quizzes";
 const { registry } = await loadCanonicalSite();
@@ -16,5 +16,5 @@ const taxonomy = catalogTaxonomy(registry, "vi");
     tableOfContents: false,
   }}
 >
-  <QuizCatalog {taxonomy} locale="vi" client:load />
+  <CustomQuizRoute {taxonomy} locale="vi" client:load />
 </StarlightPage>

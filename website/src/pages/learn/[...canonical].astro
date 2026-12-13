@@ -7,6 +7,7 @@ import { loadCanonicalSite } from "../../features/content/loadCanonicalSite.ts";
 import LearningOverview from "../../features/learning/LearningOverview.astro";
 import LessonLayout from "../../features/learning/LessonLayout.astro";
 import LessonReferences from "../../features/learning/LessonReferences.astro";
+import { DesignatedQuizRoute } from "../../features/quiz/integration/QuizRoute.tsx";
 import { getLearningPage } from "../../features/learning/learningPage.ts";
 
 export const getStaticPaths = (async () => {
@@ -38,6 +39,21 @@ const description =
 const native = "source" in route ? await site.article(route.source) : undefined;
 const Article = native?.Content;
 const locale = page?.content.contentLocale ?? "vi";
+const definition = site.manifest.assessments.find(
+  (assessment) =>
+    (route.kind === "lesson" &&
+      assessment.purpose === "LESSON_QUIZ" &&
+      assessment.lessonId === route.id) ||
+    (route.kind === "chapter-quiz" &&
+      assessment.purpose === "MODULE_QUIZ" &&
+      assessment.moduleId === route.id),
+);
+const assessment =
+  definition &&
+  (() => {
+    const { questionCount, ...rest } = definition;
+    return { ...rest, count: questionCount };
+  })();
 if (Astro.url.pathname !== route.path)
   throw new Error("Astro emitted unexpected path for " + route.path);
 ---
@@ -61,7 +77,15 @@ if (Astro.url.pathname !== route.path)
         <div
           slot="knowledge-check"
           data-canonical-lesson-quiz={page.content.entry.id}
-        ></div>
+        >
+          {assessment && (
+            <DesignatedQuizRoute
+              {assessment}
+              locale={page.locale}
+              client:visible
+            />
+          )}
+        </div>
         <div
           slot="related-practice"
           data-canonical-related-practice={page.content.entry.id}
@@ -72,11 +96,15 @@ if (Astro.url.pathname !== route.path)
     <LearningOverview {page}>{Article && <Article />}</LearningOverview>
   ) : (
     <div data-canonical-chapter-quiz={route.id}>
-      <EmptyState>
-        <p>
-          <UiText k="canonicalQuizUnavailable" />
-        </p>
-      </EmptyState>
+      {assessment ? (
+        <DesignatedQuizRoute {assessment} locale="vi" client:load />
+      ) : (
+        <EmptyState>
+          <p>
+            <UiText k="canonicalQuizUnavailable" />
+          </p>
+        </EmptyState>
+      )}
     </div>
   )}
 </StarlightPage>

@@ -1,3 +1,4 @@
+import type { Transaction } from "dexie";
 import type { Dexie } from "dexie";
 import type {
   QuestionFacts,
@@ -70,6 +71,7 @@ async function saveDraft(
   fence: TargetOwnerFence,
   draft: TargetQuizDraft,
   replaceAttemptId?: string,
+  finalize?: (tx: Transaction, draft: TargetQuizDraft) => Promise<void>,
 ): Promise<TargetDataResult<TargetQuizDraft>> {
   try {
     const saved = await db.transaction(
@@ -87,8 +89,11 @@ async function saveDraft(
         if (raw !== undefined) {
           const match = targetQuizDraftSchema.safeParse(raw);
           if (!match.success) return conflict;
-          if (match.data.attemptId === draft.attemptId)
+          if (match.data.attemptId === draft.attemptId) {
+            await finalize?.(tx, match.data);
+            await assertTargetOwner(tx, fence);
             return { ok: true, value: match.data } as const;
+          }
           if (
             match.data.attemptId !== replaceAttemptId ||
             (match.data.submissionState === "SUBMIT_PENDING" &&
@@ -104,6 +109,7 @@ async function saveDraft(
           return conflict;
         }
         await table.put(draft);
+        await finalize?.(tx, draft);
         await assertTargetOwner(tx, fence);
         return { ok: true, value: draft } as const;
       },
@@ -203,6 +209,7 @@ export async function saveTargetAccountQuizAssignment(input: {
   fence: TargetOwnerFence;
   assignment: unknown;
   replaceAttemptId?: string;
+  finalize?: (tx: Transaction, draft: TargetQuizDraft) => Promise<void>;
 }): Promise<TargetDataResult<TargetQuizDraft>> {
   const { db, fence, replaceAttemptId } = input;
   if (!fence.isCurrent()) return cancelled;
@@ -222,7 +229,7 @@ export async function saveTargetAccountQuizAssignment(input: {
     submissionState: "EDITING",
   });
   return draft.success
-    ? saveDraft(db, fence, draft.data, replaceAttemptId)
+    ? saveDraft(db, fence, draft.data, replaceAttemptId, input.finalize)
     : invalid;
 }
 
@@ -233,6 +240,13 @@ export async function prepareTargetGuestQuizDraft(input: {
   registry: QuizCurriculum;
   assessment?: unknown;
   facts?: ReadonlyMap<string, QuestionFacts>;
+  readFacts?: (
+    ids: readonly string[],
+    signal?: AbortSignal,
+  ) => Promise<TargetDataResult<ReadonlyMap<string, QuestionFacts>>>;
+  verifyCurrentBank?: (
+    signal?: AbortSignal,
+  ) => Promise<TargetDataResult<unknown>>;
   loadPage: LoadPage;
   random: () => number;
   now?: () => number;
@@ -319,9 +333,30 @@ export async function prepareTargetGuestQuizDraft(input: {
       )
     )
       return { ok: false, reason: "CONTENT_VERSION_MISMATCH" };
+    const ownerFacts =
+      input.readFacts &&
+      body.purpose === "CUSTOM_QUIZ" &&
+      body.mode !== "RANDOM" &&
+      body.mode !== "ALL"
+        ? await input.readFacts(
+            bank.value.map(({ id }) => id),
+            signal,
+          )
+        : { ok: true as const, value: facts };
+    if (!fence.isCurrent()) return cancelled;
+    if (!ownerFacts.ok) return ownerFacts;
+    const current = await input.verifyCurrentBank?.(signal);
+    if (!fence.isCurrent()) return cancelled;
+    if (current && !current.ok) return current;
+
     const selected =
       body.purpose === "CUSTOM_QUIZ"
-        ? selectTargetCustomQuizQuestions(body, bank.value, random, facts)
+        ? selectTargetCustomQuizQuestions(
+            body,
+            bank.value,
+            random,
+            ownerFacts.value,
+          )
         : definition.success
           ? selectTargetDesignatedQuizQuestions(
               bank.value,

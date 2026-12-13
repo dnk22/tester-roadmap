@@ -27,11 +27,29 @@ export type QuizCatalogStart = {
   mode: QuizMode;
   count: CatalogCount;
   revision: string;
+  replaceAttemptId?: string;
+};
+
+export type QuizCatalogResume = Pick<
+  QuizCatalogStart,
+  "purpose" | "scope" | "mode"
+> & {
+  resumeOnly: true;
+  expectedAttemptId?: string;
+};
+type SavedDraft = { attemptId: string; count: number };
+type AttemptControls = {
+  saved(
+    intent: QuizCatalogResume,
+  ): Promise<TargetDataResult<SavedDraft | null>>;
+  resume(intent: QuizCatalogResume): void;
+  replacement?: { mode: QuizMode; attemptId?: string };
 };
 
 type Props = {
   taxonomy: CatalogTaxonomy;
   locale: Locale;
+  attempts?: AttemptControls;
 } & (
   | { reader?: undefined; ownerEpoch?: undefined; onStart?: undefined }
   | {
@@ -55,13 +73,16 @@ export default function QuizCatalog({
   reader,
   onStart,
   ownerEpoch,
+  attempts,
 }: Props) {
   const { selection, resolver, select, choose, clear } = useCatalogURLFilters(
     taxonomy,
     "quizzes",
     locale,
   );
-  const [mode, setMode] = useState<QuizMode>("RANDOM");
+  const [mode, setMode] = useState<QuizMode>(
+    attempts?.replacement?.mode ?? "RANDOM",
+  );
   const [preferredCount, setPreferredCount] = useState<CatalogCount>(10);
   const [epoch, setEpoch] = useState(0);
   const count = mode === "ALL" ? "ALL" : preferredCount;
@@ -115,6 +136,49 @@ export default function QuizCatalog({
     })();
     return () => controller.abort();
   }, [intent]);
+
+  const resumeIntent = useMemo(
+    () =>
+      selection?.ok && attempts
+        ? ({
+            purpose: "CUSTOM_QUIZ",
+            resumeOnly: true,
+            scope: selection.scope,
+            mode,
+          } as const)
+        : undefined,
+    [selection, attempts, mode, ownerEpoch, epoch],
+  );
+  const [saved, setSaved] = useState<{
+    intent: QuizCatalogResume;
+    result: TargetDataResult<SavedDraft | null>;
+  }>();
+  useEffect(() => {
+    if (!attempts || !resumeIntent) return;
+    let current = true;
+    void attempts
+      .saved(resumeIntent)
+      .then((result) => {
+        if (current) setSaved({ intent: resumeIntent, result });
+      })
+      .catch(() => {
+        if (current)
+          setSaved({
+            intent: resumeIntent,
+            result: { ok: false, reason: "INTERNAL_ERROR" },
+          });
+      });
+    return () => {
+      current = false;
+    };
+  }, [attempts, resumeIntent]);
+  const draftStatus =
+    saved?.intent === resumeIntent ? saved?.result : undefined;
+  const currentDraft = draftStatus?.ok ? draftStatus.value : undefined;
+  const replace =
+    currentDraft && attempts?.replacement?.attemptId === currentDraft.attemptId;
+  const canStartNew =
+    !attempts || (draftStatus?.ok && (!currentDraft || replace));
 
   const data = accepted?.intent === intent ? accepted?.result : undefined;
   const availability = data?.ok ? data.value : undefined;
@@ -195,6 +259,7 @@ export default function QuizCatalog({
           event.preventDefault();
           if (
             !onStart ||
+            !canStartNew ||
             !availability ||
             required === undefined ||
             !selection?.ok ||
@@ -207,6 +272,7 @@ export default function QuizCatalog({
             mode,
             count,
             revision: availability.revision,
+            ...(replace ? { replaceAttemptId: currentDraft.attemptId } : {}),
           });
         }}
       >
@@ -281,10 +347,25 @@ export default function QuizCatalog({
             {t("catalogRefresh", locale)}
           </button>
         )}
+        {attempts && resumeIntent && currentDraft && !replace && (
+          <button
+            type="button"
+            className="tl-button secondary"
+            onClick={() =>
+              attempts.resume({
+                ...resumeIntent,
+                expectedAttemptId: currentDraft.attemptId,
+              })
+            }
+          >
+            {t("quizResumeAttempt", locale)} ({currentDraft.count}{" "}
+            {t("questionsUnit", locale)})
+          </button>
+        )}
         <button
           type="submit"
           className="tl-button primary"
-          disabled={!onStart || !required}
+          disabled={!onStart || !required || !canStartNew}
         >
           {t("catalogStart", locale)}
         </button>
