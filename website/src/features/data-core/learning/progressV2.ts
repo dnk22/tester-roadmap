@@ -247,3 +247,82 @@ export function activityMetrics(
     practiceSubmissions: exact?.practiceSubmissions ?? null,
   };
 }
+
+type GuestModuleProgressFacts = {
+  moduleId: string;
+  lessonIds: readonly string[];
+  assessmentVersion: number | null;
+};
+
+export type GuestPublishedProgressScope = {
+  scope: QuizScope;
+  lessonIds: readonly string[];
+  modules?: readonly GuestModuleProgressFacts[];
+  practiceIds: readonly string[];
+  /** Complete, revision-consistent eligible facts only. Undefined means unavailable. */
+  questionVersions?: ReadonlyMap<string, number>;
+};
+
+export type GuestProgressFactsV2 = {
+  lessons: ReadonlyMap<string, LessonStatus>;
+  questions: ReadonlyMap<string, QuestionProgressFact>;
+  practices: ReadonlyMap<string, LessonStatus>;
+  passes: ReadonlyMap<string, readonly number[]>;
+  retainedDesignatedModules: ReadonlySet<string>;
+  totalActivity?: { quizSubmissions: number; practiceSubmissions: number };
+};
+
+export type GuestAggregateProgressV2 =
+  | { kind: "COMPLETE"; summary: ProgressSummaryV2 }
+  | { kind: "BANK_UNAVAILABLE"; partial: Omit<ProgressSummaryV2, "quiz"> };
+
+/** Same formulas as Account SQL; no aggregation from incomplete bank pages. */
+export function aggregateGuestProgressV2(
+  published: GuestPublishedProgressScope,
+  local: GuestProgressFactsV2,
+): GuestAggregateProgressV2 | undefined {
+  const { scope, lessonIds, modules, practiceIds, questionVersions } =
+    published;
+  const lessonStatuses = [...new Set(lessonIds)].map((id) =>
+    local.lessons.get(id),
+  );
+  const eligibleModules = modules?.filter(
+    (module) =>
+      module.lessonIds.length !== 0 && module.assessmentVersion !== null,
+  );
+  const derivedModules = eligibleModules?.map((module) => {
+    const versions = local.passes.get(module.moduleId) ?? [];
+    const { assessmentVersion } = module;
+    return {
+      currentPass:
+        assessmentVersion !== null && versions.includes(assessmentVersion),
+      state: moduleCompletion({
+        eligible: true,
+        lessons: [...new Set(module.lessonIds)].map((id) =>
+          local.lessons.get(id),
+        ),
+        assessmentVersion,
+        passedVersions: versions,
+        startedDesignatedQuiz: local.retainedDesignatedModules.has(
+          module.moduleId,
+        ),
+      }),
+    };
+  });
+  const learning = learningMetrics(scope, lessonStatuses, derivedModules);
+  const practice = practiceMetrics(practiceIds, local.practices);
+  if (!learning || !practice) return undefined;
+  const activity = activityMetrics(
+    scope.scopeType === "GLOBAL" ? local.totalActivity : undefined,
+  );
+  const quiz = quizMetrics(questionVersions, local.questions);
+  return quiz
+    ? {
+        kind: "COMPLETE",
+        summary: { scope, learning, quiz, practice, activity },
+      }
+    : {
+        kind: "BANK_UNAVAILABLE",
+        partial: { scope, learning, practice, activity },
+      };
+}

@@ -1,6 +1,7 @@
 /** Real, disposable PostgREST only. Never point this test at Hosted DEV/PROD. */
 import assert from "node:assert/strict";
 import { createLocalSdkClient } from "./localSdkClient.ts";
+import { createTargetProgressRpc } from "../../../src/features/data-core/learning/progressRpcV2.ts";
 import { createTargetContentStateRpc } from "../../../src/features/data-core/contentRegistryStateV2.ts";
 import { createTargetQuizRpc } from "../../../src/features/data-core/review/quizRpcV2.ts";
 import { createTargetAccountQuizHistory } from "../../../src/features/data-core/review/quizHistoryListV2.ts";
@@ -183,6 +184,31 @@ const summary = await createTargetAccountQuizHistory(accountClient, {
   isCurrent: () => true,
 })();
 assert.ok(summary.ok && summary.value.items[0]?.id === firstId);
+const progress = createTargetProgressRpc(
+  accountClient,
+  { schemaVersion: 1, contentDigest: "d".repeat(64) },
+  () => true,
+);
+const bootstrap = await progress.bootstrap();
+assert.ok(
+  bootstrap.ok &&
+    bootstrap.value.summary.quiz.publishedQuestions === 2 &&
+    bootstrap.value.summary.quiz.answeredQuestions === 2 &&
+    bootstrap.value.summary.activity.quizSubmissions === 1,
+);
+const ownerBProgress = createTargetProgressRpc(
+  createLocalSdkClient(url, jwtB),
+  { schemaVersion: 1, contentDigest: "d".repeat(64) },
+  () => true,
+);
+const otherProgress = await ownerBProgress.summary({
+  scopeType: "GLOBAL",
+  scopeId: "global",
+});
+assert.ok(otherProgress.ok && otherProgress.value.quiz.answeredQuestions === 0);
+console.log(
+  "PASS real PostgREST target bootstrap and fenced A/B progress projections.",
+);
 console.log(
   "PASS real PostgREST through target SDK adapter: Guest grade, exact Account replay, owner summary.",
 );
