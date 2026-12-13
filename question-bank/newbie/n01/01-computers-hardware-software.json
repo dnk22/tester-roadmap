@@ -1,0 +1,518 @@
+[
+  {
+    "question": {
+      "id": "n01-01-q01",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong ví dụ chụp ảnh, mục nào là phần cứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Màn hình điều khiển của ứng dụng"
+        },
+        {
+          "id": "b",
+          "content": "Tệp ảnh vừa chụp"
+        },
+        {
+          "id": "c",
+          "content": "Cảm biến hình ảnh của camera"
+        },
+        {
+          "id": "d",
+          "content": "Ứng dụng Camera"
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Cảm biến là bộ phận vật lý. Giao diện và ứng dụng thuộc về phần mềm; tệp ảnh là dữ liệu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q02",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Mục nào là dữ liệu khi bạn mở lại một ảnh đã lưu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tệp ảnh được chọn"
+        },
+        {
+          "id": "b",
+          "content": "Bộ nhớ lưu trữ của điện thoại"
+        },
+        {
+          "id": "c",
+          "content": "Hệ điều hành của điện thoại"
+        },
+        {
+          "id": "d",
+          "content": "Chương trình xem ảnh"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Tệp ảnh là nội dung được chương trình đọc. Nơi giữ tệp và chương trình đọc tệp không phải là chính dữ liệu đó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q03",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong một lần chụp ảnh, bước nào thể hiện xử lý thay vì đầu vào, đầu ra hoặc lưu trữ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Camera nhận ánh sáng"
+        },
+        {
+          "id": "b",
+          "content": "Ảnh xem trước xuất hiện"
+        },
+        {
+          "id": "c",
+          "content": "Tệp ảnh được giữ trên ổ lưu trữ"
+        },
+        {
+          "id": "d",
+          "content": "Chương trình biến dữ liệu camera thành ảnh có thể hiển thị"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Biến đổi dữ liệu là xử lý. Nhận tín hiệu là đầu vào, hiển thị là đầu ra, còn giữ tệp là lưu trữ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q04",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn thấy ảnh xem trước xuất hiện ngay sau khi chụp. Kết luận nào được bằng chứng hỗ trợ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tệp đã được ghi chắc chắn"
+        },
+        {
+          "id": "b",
+          "content": "Ứng dụng đã hiển thị được ảnh xem trước"
+        },
+        {
+          "id": "c",
+          "content": "Ảnh sẽ mở được sau khi thoát ứng dụng"
+        },
+        {
+          "id": "d",
+          "content": "Ảnh đã có mặt trong thư viện ảnh"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Ảnh xem trước chứng minh một đầu ra đã xuất hiện; không xác nhận riêng bước ghi và mở lại tệp.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q05",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau khi chụp, cách nào kiểm tra khả năng đọc lại dữ liệu, thay vì chỉ xác nhận màn hình đã hiện ảnh?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nhìn ảnh xem trước lâu hơn"
+        },
+        {
+          "id": "b",
+          "content": "Bấm phóng to ảnh xem trước"
+        },
+        {
+          "id": "c",
+          "content": "Thoát màn hình chụp rồi thử mở lại ảnh đã lưu"
+        },
+        {
+          "id": "d",
+          "content": "Xem biểu tượng camera có còn hiện không"
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Mở lại mục đã lưu kiểm tra đường đọc tệp. Các lựa chọn khác chỉ quan sát giao diện hoặc dữ liệu đang hiện.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q06",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả mô tả đúng về các thành phần khi chụp một bức ảnh.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Camera vật lý nhận đầu vào"
+        },
+        {
+          "id": "b",
+          "content": "Tệp ảnh là một bộ phận của máy"
+        },
+        {
+          "id": "c",
+          "content": "Hệ điều hành là phần cứng vì chạy cùng máy"
+        },
+        {
+          "id": "d",
+          "content": "Ứng dụng Camera là phần mềm"
+        }
+      ],
+      "correctAnswers": ["a", "d"],
+      "explanation": "Camera là thiết bị; ứng dụng được thực thi là phần mềm. Tệp là dữ liệu, còn hệ điều hành cũng là phần mềm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q07",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng Camera không phản hồi nhưng phần Cài đặt vẫn mở được. Cách ghi nào hữu ích nhất cho người kiểm thử?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi ứng dụng Camera không phản hồi và Cài đặt vẫn mở được trong cùng lần thử"
+        },
+        {
+          "id": "b",
+          "content": "Ghi toàn bộ điện thoại đã hỏng"
+        },
+        {
+          "id": "c",
+          "content": "Ghi hệ điều hành không khởi động được"
+        },
+        {
+          "id": "d",
+          "content": "Ghi cảm biến là nguyên nhân vì tên ứng dụng là Camera"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Hai thao tác có kết quả khác nhau là bằng chứng cụ thể. Chúng không xác định được bộ phận gây lỗi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q08",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi chuyển một tệp ảnh mẫu sang máy khác mà không chép ứng dụng, thứ gì trực tiếp được chuyển?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hệ điều hành của máy ban đầu"
+        },
+        {
+          "id": "b",
+          "content": "Giao diện chương trình xem ảnh"
+        },
+        {
+          "id": "c",
+          "content": "Phần cứng đã chụp ảnh"
+        },
+        {
+          "id": "d",
+          "content": "Dữ liệu ảnh"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Tệp chứa dữ liệu. Máy đích vẫn cần phần mềm thích hợp để đọc hoặc hiển thị nó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q09",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả mục thuộc về phần mềm trong ví dụ điện thoại.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tấm màn hình cảm ứng"
+        },
+        {
+          "id": "b",
+          "content": "Hệ điều hành iOS"
+        },
+        {
+          "id": "c",
+          "content": "Ứng dụng xem ảnh"
+        },
+        {
+          "id": "d",
+          "content": "Tệp ảnh mẫu"
+        }
+      ],
+      "correctAnswers": ["b", "c"],
+      "explanation": "Hệ điều hành và ứng dụng là chương trình. Tấm màn hình là phần cứng; tệp ảnh là dữ liệu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q10",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi người dùng bấm nút phóng to và nhìn thấy ảnh lớn hơn, việc ảnh hiện lớn hơn là bước nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đầu vào"
+        },
+        {
+          "id": "b",
+          "content": "Lưu trữ"
+        },
+        {
+          "id": "c",
+          "content": "Đầu ra"
+        },
+        {
+          "id": "d",
+          "content": "Tên của phần cứng"
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Thao tác chạm là đầu vào; sự thay đổi bạn thấy trên màn hình là đầu ra.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q11",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Để phân biệt “không nhận thao tác” với “nhận thao tác nhưng không có ảnh”, nên ghi gì trước?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tên hãng máy và suy đoán bộ phận hỏng"
+        },
+        {
+          "id": "b",
+          "content": "Bước đã bấm, dấu hiệu phản hồi và kết quả xuất hiện hoặc không xuất hiện"
+        },
+        {
+          "id": "c",
+          "content": "Chỉ kích cỡ ảnh mong đợi"
+        },
+        {
+          "id": "d",
+          "content": "Chỉ kết quả đã lưu ở lần thử khác"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Bước, phản hồi và đầu ra mô tả được đoạn nào quan sát thấy. Tên hãng hoặc kết quả khác lần thử không thay thế dữ kiện này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q12",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả các mệnh đề là quan sát trực tiếp, nếu đúng như người thử đã thấy.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cảm biến hỏng vì ảnh tối"
+        },
+        {
+          "id": "b",
+          "content": "Màn hình hoàn toàn đen sau khi bấm chụp"
+        },
+        {
+          "id": "c",
+          "content": "Hệ điều hành chắc chắn không xử lý được ảnh"
+        },
+        {
+          "id": "d",
+          "content": "Không tìm thấy ảnh mới trong thư viện sau khi chụp"
+        }
+      ],
+      "correctAnswers": ["b", "d"],
+      "explanation": "Màn hình đen và không tìm thấy ảnh là điều đã thấy; phần cảm biến hỏng và nguyên nhân do hệ điều hành là giả thuyết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

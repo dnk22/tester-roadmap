@@ -1,0 +1,518 @@
+[
+  {
+    "question": {
+      "id": "n01-04-q01",
+      "lessonId": "newbie-n01-files-folders-paths",
+      "type": "SINGLE_CHOICE",
+      "content": "Phần mở rộng cuối của tên tệp bao-cao.pdf.txt là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": ".pdf"
+        },
+        {
+          "id": "b",
+          "content": ".txt"
+        },
+        {
+          "id": "c",
+          "content": ".pdf.txt"
+        },
+        {
+          "id": "d",
+          "content": "bao-cao"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Phần mở rộng cuối là phần sau dấu chấm cuối. Giao diện có thể ẩn nó nên cần xem tên đầy đủ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tệp, thư mục và đường dẫn",
+          "url": "/learn/newbie/computer-os/files-folders-paths/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-04-q02",
+      "lessonId": "newbie-n01-files-folders-paths",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau khi đổi tên ghi-chu.txt thành ghi-chu.jpg, điều gì chắc chắn xảy ra nếu chỉ đổi tên?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nội dung trở thành dữ liệu ảnh"
+        },
+        {
+          "id": "b",
+          "content": "Kích thước ảnh được thiết lập theo đuôi mới"
+        },
+        {
+          "id": "c",
+          "content": "Tệp trở thành một thư mục kiểu ảnh"
+        },
+        {
+          "id": "d",
+          "content": "Tên đã đổi; nội dung không tự chuyển định dạng"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Đổi tên không chuyển đổi dữ liệu. Để biết định dạng thực cần kiểm tra nội dung bằng công cụ phù hợp.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tệp, thư mục và đường dẫn",
+          "url": "/learn/newbie/computer-os/files-folders-paths/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-04-q03",
+      "lessonId": "newbie-n01-files-folders-paths",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi mốc là thư mục testerlab, mau/anh.jpg được đọc thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tìm thư mục mau bên trong testerlab rồi tìm anh.jpg trong mau"
+        },
+        {
+          "id": "b",
+          "content": "Tìm ảnh có tên testerlab ở gốc ổ đĩa"
+        },
+        {
+          "id": "c",
+          "content": "Tìm bất kỳ ảnh nào tên anh.jpg trên máy"
+        },
+        {
+          "id": "d",
+          "content": "Mở tệp anh.jpg trong mọi thư mục mau"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Đường dẫn tương đối được giải theo mốc cụ thể, không phải yêu cầu tìm toàn máy.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tệp, thư mục và đường dẫn",
+          "url": "/learn/newbie/computer-os/files-folders-paths/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-04-q04",
+      "lessonId": "newbie-n01-files-folders-paths",
+      "type": "SINGLE_CHOICE",
+      "content": "Điều gì cần biết thêm nếu hai máy đều dùng chuỗi đường dẫn tương đối mau/anh.jpg nhưng mở ra hai tệp khác nhau?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dung lượng RAM của từng máy"
+        },
+        {
+          "id": "b",
+          "content": "Phần trăm pin lúc mở"
+        },
+        {
+          "id": "c",
+          "content": "Thư mục mốc lúc giải đường dẫn trên từng máy"
+        },
+        {
+          "id": "d",
+          "content": "Tên người tạo chương trình xem ảnh"
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Cùng chuỗi tương đối từ hai mốc khác nhau có thể trỏ đến hai vị trí khác nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tệp, thư mục và đường dẫn",
+          "url": "/learn/newbie/computer-os/files-folders-paths/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-04-q05",
+      "lessonId": "newbie-n01-files-folders-paths",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong các đường dẫn sau, mục nào là đường dẫn tuyệt đối trên hệ thống dạng Unix?",
+      "options": [
+        {
+          "id": "a",
+          "content": "mau/anh.jpg"
+        },
+        {
+          "id": "b",
+          "content": "./mau/anh.jpg"
+        },
+        {
+          "id": "c",
+          "content": "anh.jpg"
+        },
+        {
+          "id": "d",
+          "content": "/tmp/testerlab/mau/anh.jpg"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Dấu gạch chéo đầu chỉ mốc gốc. Các ví dụ còn lại cần thư mục mốc để xác định vị trí.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tệp, thư mục và đường dẫn",
+          "url": "/learn/newbie/computer-os/files-folders-paths/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-04-q06",
+      "lessonId": "newbie-n01-files-folders-paths",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả nhận định đúng về thông tin mô tả tệp.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kích thước là một ví dụ về metadata của tệp"
+        },
+        {
+          "id": "b",
+          "content": "Hai tệp có cùng kích thước thì chắc chắn cùng nội dung"
+        },
+        {
+          "id": "c",
+          "content": "Thời điểm sửa đổi là một ví dụ về metadata"
+        },
+        {
+          "id": "d",
+          "content": "Phần mở rộng tự chứng minh chính xác định dạng"
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Metadata mô tả tệp, không thay thế nội dung. Tên và kích thước không đủ để chứng minh hai tệp giống nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tệp, thư mục và đường dẫn",
+          "url": "/learn/newbie/computer-os/files-folders-paths/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-04-q07",
+      "lessonId": "newbie-n01-files-folders-paths",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong thư mục mẫu, Anh.jpg và anh.jpg có luôn chỉ cùng một tệp không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Luôn như nhau nếu có chung đuôi jpg"
+        },
+        {
+          "id": "b",
+          "content": "Còn tùy cách hệ thống tệp, thiết lập và ứng dụng xử lý hoa/thường"
+        },
+        {
+          "id": "c",
+          "content": "Luôn khác trên mọi máy"
+        },
+        {
+          "id": "d",
+          "content": "Chỉ cần biết tên ứng dụng là kết luận được"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Cách xử lý chữ hoa/thường có thể khác theo môi trường. Phải ghi môi trường cụ thể thay vì suy từ tên.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tệp, thư mục và đường dẫn",
+          "url": "/learn/newbie/computer-os/files-folders-paths/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-04-q08",
+      "lessonId": "newbie-n01-files-folders-paths",
+      "type": "SINGLE_CHOICE",
+      "content": "Mở ảnh được nhưng lưu bản sao báo không tìm thấy vị trí. Quan sát nào nên ghi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ ghi rằng phần mở rộng đã sai"
+        },
+        {
+          "id": "b",
+          "content": "Đổi tên tệp gốc rồi thử lại"
+        },
+        {
+          "id": "c",
+          "content": "Mở ảnh thành công; lưu bản sao vào vị trí mẫu đã chọn báo không tìm thấy vị trí"
+        },
+        {
+          "id": "d",
+          "content": "Tệp nguồn bị hỏng vì lưu thất bại"
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Đọc thành công và ghi thất bại là hai kết quả riêng; thông báo chỉ ra điều kiện tại vị trí lưu cần kiểm tra.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tệp, thư mục và đường dẫn",
+          "url": "/learn/newbie/computer-os/files-folders-paths/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-04-q09",
+      "lessonId": "newbie-n01-files-folders-paths",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả thông tin hữu ích khi mô tả lỗi ghi tệp mà không lộ dữ liệu riêng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Vị trí lưu dùng tên thư mục mẫu"
+        },
+        {
+          "id": "b",
+          "content": "Mật khẩu máy người thử"
+        },
+        {
+          "id": "c",
+          "content": "Thông báo lỗi thực tế"
+        },
+        {
+          "id": "d",
+          "content": "Đường dẫn thật có tên cá nhân dù không cần thiết"
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Vị trí mẫu và thông báo hỗ trợ tái hiện. Mật khẩu và tên cá nhân không cần thiết cho ca này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tệp, thư mục và đường dẫn",
+          "url": "/learn/newbie/computer-os/files-folders-paths/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-04-q10",
+      "lessonId": "newbie-n01-files-folders-paths",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi hai tệp cùng có tên anh.jpg nhưng nằm trong hai thư mục mẫu khác nhau, dữ kiện nào phân biệt rõ nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phần mở rộng của chúng"
+        },
+        {
+          "id": "b",
+          "content": "Vị trí đầy đủ hoặc đường dẫn có mốc rõ ràng"
+        },
+        {
+          "id": "c",
+          "content": "Tên của nút Mở"
+        },
+        {
+          "id": "d",
+          "content": "Kích thước hiển thị của cửa sổ"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Tên tệp có thể lặp ở những nơi khác nhau, nên phải gắn với vị trí.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tệp, thư mục và đường dẫn",
+          "url": "/learn/newbie/computer-os/files-folders-paths/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-04-q11",
+      "lessonId": "newbie-n01-files-folders-paths",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn muốn kiểm tra khả năng xuất tệp mà vẫn giữ nguyên ảnh mẫu gốc. Cách nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi đè lên bản gốc để chắc chắn định dạng"
+        },
+        {
+          "id": "b",
+          "content": "Xóa bản gốc trước khi lưu bản mới"
+        },
+        {
+          "id": "c",
+          "content": "Đổi quyền của thư mục hệ thống để thử"
+        },
+        {
+          "id": "d",
+          "content": "Lưu bản sao vào thư mục mẫu có quyền ghi, không thay đổi bản gốc"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Tách bản sao và nguồn giúp kiểm tra thao tác ghi mà không phá hủy dữ liệu thử.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tệp, thư mục và đường dẫn",
+          "url": "/learn/newbie/computer-os/files-folders-paths/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-04-q12",
+      "lessonId": "newbie-n01-files-folders-paths",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả khả năng cần xem xét riêng nếu mở được tệp nhưng không ghi được bản xuất.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thư mục đích không tồn tại"
+        },
+        {
+          "id": "b",
+          "content": "Đích không cho phép ghi"
+        },
+        {
+          "id": "c",
+          "content": "Việc đọc thành công chứng minh ghi cũng phải thành công"
+        },
+        {
+          "id": "d",
+          "content": "Mọi ca lỗi ghi đều do cùng một nguyên nhân"
+        }
+      ],
+      "correctAnswers": ["a", "b"],
+      "explanation": "Vị trí và quyền ở đích có thể gây lỗi ghi, kể cả khi đọc nguồn thành công. Cần giữ chúng là các giả thuyết riêng cho đến khi có bằng chứng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tệp, thư mục và đường dẫn",
+          "url": "/learn/newbie/computer-os/files-folders-paths/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
