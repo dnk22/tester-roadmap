@@ -1,11 +1,12 @@
-import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   catalogFilterHref,
-  createCatalogFilterResolver,
-  type CatalogFilterKey,
-  type CatalogSelection,
   type CatalogTaxonomy,
 } from "../../content/catalogFilters.ts";
+import CatalogScopeFields, {
+  CatalogSelect,
+} from "../../content/CatalogScopeFields.tsx";
+import { useCatalogURLFilters } from "../../content/useCatalogURLFilters.ts";
 import type { QuizMode } from "../../data-core/dataContracts.ts";
 import type { TargetDataResult } from "../../data-core/sync/errorsV2.ts";
 import type { Locale } from "../../../i18n/locales.ts";
@@ -48,49 +49,6 @@ const modeLabels: Record<QuizMode, MessageKey> = {
   BOOKMARKED: "catalogBookmarked",
 };
 
-function setCatalogURL(
-  selection: Extract<CatalogSelection, { ok: true }>,
-  locale: Locale,
-  method: "pushState" | "replaceState",
-) {
-  const exact = new URL(
-    catalogFilterHref("quizzes", selection, locale),
-    window.location.origin,
-  );
-  exact.hash = window.location.hash;
-  if (exact.href !== window.location.href)
-    window.history[method](window.history.state, "", exact.href);
-}
-
-function CatalogSelect({
-  label,
-  value,
-  disabled,
-  onValue,
-  children,
-}: {
-  label: string;
-  value: string | number;
-  disabled?: boolean;
-  onValue: (value: string) => void;
-  children: ReactNode;
-}) {
-  const id = useId();
-  return (
-    <div className="catalog-select">
-      <label htmlFor={id}>{label}</label>
-      <select
-        id={id}
-        value={value}
-        disabled={disabled}
-        onChange={(event) => onValue(event.currentTarget.value)}
-      >
-        {children}
-      </select>
-    </div>
-  );
-}
-
 export default function QuizCatalog({
   taxonomy,
   locale,
@@ -98,29 +56,15 @@ export default function QuizCatalog({
   onStart,
   ownerEpoch,
 }: Props) {
-  const resolver = useMemo(
-    () => createCatalogFilterResolver(taxonomy),
-    [taxonomy],
+  const { selection, resolver, select, choose, clear } = useCatalogURLFilters(
+    taxonomy,
+    "quizzes",
+    locale,
   );
-  const [selection, setSelection] = useState<CatalogSelection | null>(null);
   const [mode, setMode] = useState<QuizMode>("RANDOM");
   const [preferredCount, setPreferredCount] = useState<CatalogCount>(10);
   const [epoch, setEpoch] = useState(0);
   const count = mode === "ALL" ? "ALL" : preferredCount;
-
-  useEffect(() => {
-    const readURL = () => {
-      const result = resolver.parse(
-        new URLSearchParams(window.location.search),
-      );
-      if (result.ok && result.normalizes)
-        setCatalogURL(result, locale, "replaceState");
-      setSelection(result);
-    };
-    readURL();
-    window.addEventListener("popstate", readURL);
-    return () => window.removeEventListener("popstate", readURL);
-  }, [resolver, locale]);
 
   useEffect(() => {
     if (!reader) return;
@@ -176,23 +120,11 @@ export default function QuizCatalog({
   const availability = data?.ok ? data.value : undefined;
   const required =
     availability && catalogAttemptCount(availability.eligible, count, mode);
-  const choices = selection ? resolver.choices(selection) : null;
+  const choices = selection ? resolver.choices(selection) : undefined;
   const invalid = selection?.ok === false;
   const showTopics =
     selection === null ||
     (selection.ok && selection.scope.scopeType === "GLOBAL");
-
-  function select(next: CatalogSelection) {
-    if (!next.ok) {
-      setSelection(next);
-      return;
-    }
-    setCatalogURL(next, locale, "pushState");
-    setSelection(next);
-  }
-  function choose(key: CatalogFilterKey, value: string) {
-    if (selection?.ok) select(resolver.choose(selection, key, value));
-  }
 
   const stateMessage: MessageKey | undefined = invalid
     ? "catalogInvalid"
@@ -278,54 +210,10 @@ export default function QuizCatalog({
           });
         }}
       >
-        <fieldset className="catalog-filters" disabled={!selection?.ok}>
-          <legend>{t("catalogScope", locale)}</legend>
-          <CatalogSelect
-            label={t("catalogDomain", locale)}
-            value={selection?.ok ? (selection.filters.domainId ?? "") : ""}
-            onValue={(value) => choose("domain", value)}
-          >
-            <option value="">{t("catalogAny", locale)}</option>
-            {choices?.domains.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-              </option>
-            ))}
-          </CatalogSelect>
-          <CatalogSelect
-            label={t("catalogModule", locale)}
-            disabled={!selection?.ok || !selection.filters.domainId}
-            value={selection?.ok ? (selection.filters.moduleId ?? "") : ""}
-            onValue={(value) => choose("module", value)}
-          >
-            <option value="">{t("catalogAny", locale)}</option>
-            {choices?.modules.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-              </option>
-            ))}
-          </CatalogSelect>
-          <CatalogSelect
-            label={t("learningArea", locale)}
-            disabled={!selection?.ok || !selection.filters.moduleId}
-            value={selection?.ok ? (selection.filters.lessonId ?? "") : ""}
-            onValue={(value) => choose("lesson", value)}
-          >
-            <option value="">{t("catalogAny", locale)}</option>
-            {choices?.lessons.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-              </option>
-            ))}
-          </CatalogSelect>
-        </fieldset>
+        <CatalogScopeFields {...{ selection, choices, choose, locale }} />
         {selection &&
           (!selection.ok || selection.scope.scopeType !== "GLOBAL") && (
-            <button
-              type="button"
-              className="tl-button outline"
-              onClick={() => select(resolver.reset())}
-            >
+            <button type="button" className="tl-button outline" onClick={clear}>
               {t("catalogClear", locale)}
             </button>
           )}

@@ -168,6 +168,7 @@ export function buildCanonicalSite(input: {
   return {
     manifest,
     registry,
+    curriculum: validated.canonical,
     routes,
     byPath,
     resolveLearningHref,

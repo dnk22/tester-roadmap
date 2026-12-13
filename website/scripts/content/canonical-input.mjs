@@ -73,9 +73,12 @@ export function canonicalInput() {
         logger,
       }) => {
         const root = fileURLToPath(config.srcDir);
-        const [input, pageFiles] = await Promise.all([
+        const [input, pageFiles, publicHTML] = await Promise.all([
           readCanonicalSources(root),
           listExplicitPages(root),
+          Array.fromAsync(
+            glob("**/*.{html,htm}", { cwd: fileURLToPath(config.publicDir) }),
+          ),
         ]);
         for (const { source } of [
           ...input.content,
@@ -118,6 +121,9 @@ export function canonicalInput() {
           ";\n" +
           "export const pageFiles=" +
           JSON.stringify(pageFiles) +
+          ";\n" +
+          "export const publicHTML=" +
+          JSON.stringify(publicHTML) +
           ";\n" +
           "export const articles={" +
           imports.join(",") +

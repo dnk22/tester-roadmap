@@ -8,6 +8,9 @@ import {
 } from "../features/content/canonicalSite.ts";
 import { loadCanonicalSite } from "../features/content/loadCanonicalSite.ts";
 import { canonicalSections } from "./canonicalNavigation.ts";
+import { catalogTaxonomy } from "../features/content/catalogFilters.ts";
+import { loadPracticeCatalog } from "../features/practice/catalog/loadPracticeCatalog.ts";
+import { practiceSidebar } from "../features/practice/catalog/practiceCatalog.ts";
 import { getSiteContent } from "../utils/siteContent.ts";
 import { getSection, getSectionItems } from "./navigation.ts";
 
@@ -38,17 +41,28 @@ export const onRequest = defineRouteMiddleware(async ({ locals, url }) => {
     (url.pathname === canonicalSections.learn.href ? "learn" : undefined);
   if (canonical) {
     locals.canonicalArea = canonical;
-    const items: CanonicalNavigationEntry[] =
-      canonical === "learn"
-        ? buildCanonicalLearningSidebar(await loadCanonicalSite(), url.pathname)
-        : [
-            {
-              type: "link",
-              label: "Tổng quan",
-              href: canonicalSections[canonical].href,
-              current: url.pathname === canonicalSections[canonical].href,
-            },
-          ];
+    let items: CanonicalNavigationEntry[];
+    if (canonical === "learn")
+      items = buildCanonicalLearningSidebar(
+        await loadCanonicalSite(),
+        url.pathname,
+      );
+    else if (canonical === "practice") {
+      const { site, catalog } = await loadPracticeCatalog();
+      items = practiceSidebar(
+        catalogTaxonomy(site.registry, "vi"),
+        catalog.cards("vi"),
+        url.pathname,
+      );
+    } else
+      items = [
+        {
+          type: "link",
+          label: "Tổng quan",
+          href: canonicalSections[canonical].href,
+          current: url.pathname === canonicalSections[canonical].href,
+        },
+      ];
     locals.starlightRoute.hasSidebar = true;
     locals.starlightRoute.sidebar = items.map(asStarlight);
     return;

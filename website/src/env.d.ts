@@ -10,6 +10,7 @@ declare module "virtual:testerlab/canonical-input" {
   export const sources: import("./features/content/manifest/contentManifest.ts").ManifestSources;
   export const sourceRevision: string;
   export const pageFiles: string[];
+  export const publicHTML: string[];
   export const articles: Record<
     string,
     () => Promise<

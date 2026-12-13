@@ -5,6 +5,7 @@ import { buildCanonicalSite } from "./canonicalSite.ts";
 import {
   articles,
   pageFiles,
+  publicHTML,
   sources,
   sourceRevision,
 } from "virtual:testerlab/canonical-input";
@@ -50,6 +51,12 @@ async function assemble() {
         owner: filePath ?? "Starlight docs " + id,
       })),
     ...pageFiles.flatMap(toStaticPageOwner),
+    // Astro may prefer an already copied public/index.html over a generated
+    // route; account for static HTML owners before the artifact is built.
+    ...publicHTML.map((file) => ({
+      path: genericDocPath(file.replace(/\.html?$/u, "")),
+      owner: "public/" + file,
+    })),
   ];
   const site = buildCanonicalSite({
     sources,
@@ -59,6 +66,7 @@ async function assemble() {
   });
   return {
     ...site,
+    staticRouteOwners: otherRoutes,
     article(source: string) {
       const article = articles[source];
       if (!article) throw new Error("Missing native author source: " + source);

@@ -58,6 +58,27 @@ export const messages = {
   ],
   catalogRefresh: ["Đọc lại", "Refresh"],
   catalogStart: ["Bắt đầu ôn tập", "Start quiz"],
+  practiceCatalogScope: ["Phạm vi thực hành", "Practice scope"],
+  practiceCatalogUnit: ["bài thực hành", "exercises"],
+  practiceCatalogUnpublished: [
+    "Chưa có bài thực hành được xuất bản.",
+    "No exercises are published yet.",
+  ],
+  practiceCatalogEmpty: [
+    "Không có bài thực hành liên kết với phạm vi đã chọn.",
+    "No exercises are linked to the selected scope.",
+  ],
+  practiceCatalogMatches: ["Bài thực hành phù hợp", "Matching exercises"],
+  practiceCatalogObjectives: ["Mục tiêu", "Objectives"],
+  practiceCatalogHint: ["Gợi ý", "Hint"],
+  practiceCatalogTasks: ["Nhiệm vụ thực hành", "Practice tasks"],
+  practiceCatalogContext: ["Bối cảnh", "Context"],
+  practiceCatalogRelated: ["Bài học liên quan", "Related lessons"],
+  practiceCatalogWorkspace: ["Không gian thực hành", "Practice workspace"],
+  practiceCatalogWorkspaceUnavailable: [
+    "Không gian thực hành chưa sẵn sàng.",
+    "The practice workspace is not ready yet.",
+  ],
   canonicalTopics: ["Chủ đề", "Topics"],
   canonicalNoTopics: [
     "Chưa có chủ đề được xuất bản.",

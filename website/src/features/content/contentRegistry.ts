@@ -181,7 +181,6 @@ export function createContentRegistryFromValidated({
     filters: ContentFilters = {},
     locale: Locale = "vi",
   ) {
-    if (area === "practice" && filters.lessonId !== undefined) return undefined;
     const selection = resolveCatalogSelection(
       {
         domain: (id) => resolveDomain(id)?.entry,

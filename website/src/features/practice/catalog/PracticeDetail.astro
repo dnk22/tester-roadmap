@@ -1,0 +1,161 @@
+---
+import Button from "../../../components/ui/Button.astro";
+import EmptyState from "../../../components/ui/EmptyState.astro";
+import UiText from "../../../components/ui/UiText.astro";
+import { t } from "../../../i18n/messages.ts";
+import type { Locale } from "../../../i18n/locales.ts";
+import LessonReferences from "../../learning/LessonReferences.astro";
+import type { buildPracticeCatalog } from "./practiceCatalog.ts";
+
+type Detail = NonNullable<
+  ReturnType<ReturnType<typeof buildPracticeCatalog>["detail"]>
+>;
+interface Props {
+  detail: Detail;
+  locale: Locale;
+  resolveInternalHref: (path: string) => string | undefined;
+}
+const { detail, locale, resolveInternalHref } = Astro.props;
+const { presentation, contentLocale, related } = detail;
+const difficultyKeys = {
+  beginner: "learningBeginner",
+  intermediate: "learningIntermediate",
+  advanced: "learningAdvanced",
+} as const;
+---
+
+<article
+  class="practice-detail"
+  lang={contentLocale}
+  data-canonical-practice-view={detail.id}
+>
+  <nav aria-label={t("breadcrumb", locale)}>
+    <Button href="/practice/" variant="ghost">
+      <UiText k="canonicalPractice" />
+    </Button>
+    <span aria-hidden="true">/</span>{" "}
+    <span>
+      {detail.domainTitle} · {detail.moduleTitle}
+    </span>
+  </nav>
+  {detail.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
+  <p>{presentation.description}</p>
+  {(detail.difficulty || detail.estimatedMinutes !== undefined) && (
+    <dl>
+      {detail.difficulty && (
+        <div>
+          <dt>{t("learningDifficulty", locale)}</dt>
+          <dd>{t(difficultyKeys[detail.difficulty], locale)}</dd>
+        </div>
+      )}
+      {detail.estimatedMinutes !== undefined && (
+        <div>
+          <dt>{t("learningDuration", locale)}</dt>
+          <dd>
+            {detail.estimatedMinutes} {t("learningMinutes", locale)}
+          </dd>
+        </div>
+      )}
+    </dl>
+  )}
+  <section aria-labelledby="practice-objectives">
+    <h2 id="practice-objectives">
+      <UiText k="practiceCatalogObjectives" />
+    </h2>
+    <ul>
+      {presentation.objectives.map((text) => (
+        <li>{text}</li>
+      ))}
+    </ul>
+  </section>
+  <section aria-labelledby="practice-context">
+    <h2 id="practice-context">
+      <UiText k="practiceCatalogContext" />
+    </h2>
+    <p>{presentation.context}</p>
+  </section>
+  <section aria-labelledby="practice-tasks">
+    <h2 id="practice-tasks">
+      <UiText k="practiceCatalogTasks" />
+    </h2>
+    <ol>
+      {presentation.tasks.map(({ description, hint }) => (
+        <li>
+          <p>{description}</p>
+          {hint && (
+            <details>
+              <summary>
+                <UiText k="practiceCatalogHint" />
+              </summary>
+              <p>{hint}</p>
+            </details>
+          )}
+        </li>
+      ))}
+    </ol>
+  </section>
+  {related.length > 0 && (
+    <section aria-labelledby="practice-related">
+      <h2 id="practice-related">
+        <UiText k="practiceCatalogRelated" />
+      </h2>
+      <ul>
+        {related.map(({ href, title, locale }) => (
+          <li>
+            <a href={href} lang={locale}>
+              {title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <LessonReferences
+    references={presentation.references}
+    {locale}
+    {contentLocale}
+    {resolveInternalHref}
+  />
+  <section
+    aria-labelledby="practice-workspace"
+    data-canonical-practice-workspace={detail.id}
+  >
+    <h2 id="practice-workspace">
+      <UiText k="practiceCatalogWorkspace" />
+    </h2>
+    <slot name="workspace">
+      <EmptyState>
+        <p>
+          <UiText k="practiceCatalogWorkspaceUnavailable" />
+        </p>
+      </EmptyState>
+    </slot>
+  </section>
+</article>
+
+<style>
+  .practice-detail {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  nav,
+  dl {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  dl div {
+    display: flex;
+    gap: 0.35rem;
+  }
+  dd,
+  .practice-detail :is(h2, p) {
+    margin-block: 0;
+  }
+  dd {
+    margin-inline-start: 0;
+  }
+</style>

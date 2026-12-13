@@ -1,34 +1,69 @@
 ---
-import DemoDataPanel from "../../components/demo-data/DemoDataPanel.tsx";
-import type { InferGetStaticPropsType } from "astro";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import DemoDataPanel from "../../components/demo-data/DemoDataPanel.tsx";
 import DemoNotice from "../../components/common/DemoNotice.astro";
 import { getRouteSlug } from "../../config/navigation.ts";
-import { getSiteContent } from "../../utils/siteContent.ts";
+import { normalizeStaticPath } from "../../features/content/canonicalSite.ts";
+import { loadPracticeCatalog } from "../../features/practice/catalog/loadPracticeCatalog.ts";
+import PracticeDetail from "../../features/practice/catalog/PracticeDetail.astro";
 
-export async function getStaticPaths() {
-  const content = await getSiteContent();
-  return content.practice.map(({ data, href }) => ({
-    params: { slug: getRouteSlug(href, "practice") },
-    props: { practice: data },
-  }));
-}
+export const getStaticPaths = (async () => {
+  const { catalog, legacy } = await loadPracticeCatalog();
+  return [
+    ...legacy.map(({ href, data }) => ({
+      params: { slug: getRouteSlug(href, "practice") },
+      props: { kind: "legacy" as const, practice: data },
+    })),
+    ...catalog.routes.map((route) => ({
+      params: { slug: route.slug },
+      props: { kind: "canonical" as const, route },
+    })),
+  ];
+}) satisfies GetStaticPaths;
+
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { practice } = Astro.props;
-if (practice.status !== "demo")
-  throw new Error(`${practice.id} · Published labs require WEB-05.`);
+const props: Props = Astro.props;
+const { site, catalog } = await loadPracticeCatalog();
+const detail =
+  props.kind === "canonical" ? catalog.detail(props.route.id) : undefined;
+if (props.kind === "canonical") {
+  if (!detail || Astro.url.pathname !== props.route.path)
+    throw new Error("Missing canonical Practice route: " + props.route.path);
+  Astro.locals.canonicalArea = "practice";
+} else if (props.practice.status !== "demo") {
+  throw new Error(props.practice.id + " · expected legacy Demo.");
+}
+const legacy = props.kind === "legacy" ? props.practice : undefined;
+const title = detail?.presentation.title ?? legacy!.title;
+const description = detail?.presentation.description ?? legacy!.description;
+function resolveReference(href: string) {
+  const lesson = site.resolveLearningReference(href);
+  if (lesson) return lesson;
+  if (!href.startsWith("/") || href.startsWith("//") || href.includes("\\"))
+    return undefined;
+  const url = new URL(href, "https://static-output.invalid");
+  const path = normalizeStaticPath(url.pathname);
+  return catalog.routes.some((route) => route.path === path)
+    ? path + url.search + url.hash
+    : undefined;
+}
 ---
 
-<StarlightPage
-  frontmatter={{
-    title: practice.title,
-    description: practice.description,
-    tableOfContents: false,
-  }}
->
-  <DemoNotice />
-  <section aria-labelledby="demo-workspace">
-    <h2 id="demo-workspace">Không gian thực hành</h2>
-    <DemoDataPanel page="practice" client:load />
-  </section>
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }}>
+  {detail ? (
+    <PracticeDetail
+      {detail}
+      locale="vi"
+      resolveInternalHref={resolveReference}
+    />
+  ) : (
+    <>
+      <DemoNotice />
+      <section aria-labelledby="demo-workspace">
+        <h2 id="demo-workspace">Không gian thực hành</h2>
+        <DemoDataPanel page="practice" client:load />
+      </section>
+    </>
+  )}
 </StarlightPage>
