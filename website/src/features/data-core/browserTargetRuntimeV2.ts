@@ -40,6 +40,7 @@ type Options = {
   refreshIdentity(): Promise<void>;
   subscribeIdentity(listener: (state: AuthState) => void): () => void;
   retryAfter(operationId: string): number | undefined;
+  onStorageBlocked?(): void;
   onChange?(owner: ActiveOwner | undefined): void;
   onAcknowledgement?(cacheKeys: readonly string[]): void;
 };
@@ -56,11 +57,15 @@ export async function openBrowserTargetRuntime(options: Options) {
   const index = createRuntimeCatalogIndex(content, options.locale);
   const db = new Dexie(DATA_DATABASE_NAME);
   registerTargetDataSchema(db, { catalog: index.upgradeCatalog });
+  const onBlocked = () => options.onStorageBlocked?.();
+  db.on("blocked", onBlocked);
   try {
     await db.open();
   } catch (error) {
     db.close();
     throw error;
+  } finally {
+    db.on.blocked.unsubscribe(onBlocked);
   }
 
   const gate = createBrowserTransitionHost();

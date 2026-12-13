@@ -6,11 +6,25 @@ import {
 import { currentLocale } from "../../i18n/client.ts";
 import { openBrowserTargetRuntime } from "./browserTargetRuntimeV2.ts";
 import { contentExpectationSchema } from "./contentExpectationV2.ts";
+import { TargetUpgradeBlocked } from "./local/dataDatabaseV2.ts";
 import type { BrowserRuntimeCatalog } from "./runtimeCatalogV2.ts";
 
 export const TARGET_OWNER_CHANGED = "testerlab:target-owner";
 export const TARGET_CONFIRMED_CHANGED = "testerlab:target-confirmed";
+export const TARGET_STORAGE_CHANGED = "testerlab:target-storage";
+type TargetStorageIssue = "older-tab" | "incompatible-data" | "unavailable";
+let storageIssue: TargetStorageIssue | undefined;
 let runtime: ReturnType<typeof start> | undefined;
+
+function setStorageIssue(issue?: TargetStorageIssue) {
+  if (issue === storageIssue) return;
+  storageIssue = issue;
+  window.dispatchEvent(new Event(TARGET_STORAGE_CHANGED));
+}
+
+export function getTargetStorageIssue() {
+  return storageIssue;
+}
 
 async function start() {
   try {
@@ -20,9 +34,9 @@ async function start() {
       shell.dataset.runtimeContent,
     );
     if (!contentExpectationSchema.safeParse(content.expectation).success)
-      return undefined;
+      throw new Error("Invalid target runtime content expectation.");
     const client = (await getBrowserSupabaseClient()) ?? undefined;
-    return await openBrowserTargetRuntime({
+    const opened = await openBrowserTargetRuntime({
       content,
       locale: currentLocale(),
       client,
@@ -35,13 +49,21 @@ async function start() {
       refreshIdentity: () => auth.initialize(true),
       subscribeIdentity: (listener) => auth.store.subscribe(listener),
       retryAfter: (id) => getBrowserRetryAfterTracker()?.take(id),
+      onStorageBlocked: () => setStorageIssue("older-tab"),
       onChange: () => window.dispatchEvent(new Event(TARGET_OWNER_CHANGED)),
       onAcknowledgement: () =>
         window.dispatchEvent(new Event(TARGET_CONFIRMED_CHANGED)),
     });
-  } catch {
-    // Opening incompatible legacy data must never delete that data or
-    // create a second namespace. Static content remains readable.
+    setStorageIssue();
+    return opened;
+  } catch (error) {
+    // Never delete data or open a second namespace to recover. The shell
+    // reports only the reason category, never storage payloads or row details.
+    setStorageIssue(
+      error instanceof TargetUpgradeBlocked
+        ? "incompatible-data"
+        : "unavailable",
+    );
     return undefined;
   }
 }

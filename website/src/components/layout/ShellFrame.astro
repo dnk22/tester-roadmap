@@ -66,7 +66,15 @@ const runtimeContent = buildBrowserRuntimeCatalog(
         hidden
         role="status"
       >
-        <UiText k="runtimeStorageBlocked" />
+        <p data-runtime-storage-issue="older-tab" hidden>
+          <UiText k="runtimeStorageOlderTab" />
+        </p>
+        <p data-runtime-storage-issue="incompatible-data" hidden>
+          <UiText k="runtimeStorageIncompatible" />
+        </p>
+        <p data-runtime-storage-issue="unavailable" hidden>
+          <UiText k="runtimeStorageUnavailable" />
+        </p>
       </aside>
       <aside
         class="tl-alert tl-alert-warning"
@@ -154,6 +162,9 @@ const runtimeContent = buildBrowserRuntimeCatalog(
 </script>
 
 <style>
+  [data-runtime-blocked][hidden] {
+    display: none;
+  }
   .shell-header {
     position: sticky;
     inset-block-start: 0;

@@ -1,0 +1,12 @@
+# WC-INT-01-FIX v1.0 — corrective evidence and handoff
+
+Scope: the seven packages in the immutable approved specification (approval commit `85c69b06b0ca968254cdfdbdf5f520f1a453c06b`, blob `e245b34e67f7b53ce42f1de6c472d31bcab28b02`). Source baseline `9d45a112b4e4304dda127f66ba49d2cc3d048e07`; continue on [draft PR #23](https://github.com/dnk22/tester-roadmap/pull/23). The parent remains BLOCKED for cutover. None of the checks below change Hosted DEV, merge the PR, or authorize Stage E.
+
+## FIX-01 — IndexedDB startup (F09)
+
+- The pinned Dexie 4.4.7 native IndexedDB `blocked` event now shows a recovery notice during the pending open. It uses the same request; closing the old tab lets the original open complete with no reload. No timer, duplicate connection, different database name or deletion.
+- An intentional `TargetUpgradeBlocked` rejection is distinct from other startup failures. The bilingual UI contains no row details, payloads or identifiers. An incompatible v1 database remains unmodified, the article stays readable, and the notice explains the next step rather than suggesting reload alone. No destructive disposition has been approved.
+- Actual Chromium 160.0.8195.19: four built-site cases in `node tests/fixtures/wc-int-01/smoke-storage-startup.mjs`. An EN incompatible v1 draft/bookmark and its owner metadata survive exactly; closing a real old native connection in a separate VI tab resumes v2 with the same compatible bookmark and an updated generation; denied browser storage exposes only the generic safe category; fresh first open records the lesson without a notice. The first run also caught that the lesson action's flex display overrode its `hidden` attribute; the final run verifies the action and inactive notices are actually hidden.
+- `pnpm exec astro build --config tests/fixtures/data-core-v2/astro.config.mjs`, matching local production preview and `node tests/fixtures/data-core-v2/smoke.mjs`: 32/32 real IndexedDB/Web Locks/owner-fence regression cases pass, including compatible upgrade, preserved incompatible records and stale generation rejection. Frozen pnpm 11.29.1 install, type check and 219 website tests pass. All evidence here is local source/package evidence; FIX-07 must rerun applicable gates against the final candidate.
+
+Next: FIX-02, Lesson Open admission, visible retry and confirmation (F26). Preserve immutable migrations and exact previous acceptance evidence.

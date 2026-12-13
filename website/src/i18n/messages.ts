@@ -398,9 +398,17 @@ export const messages = {
     "Khi tạo tài khoản, TesterLab sẽ thử chuyển dữ liệu học của khách trên trình duyệt này vào tài khoản mới một lần. Đăng nhập vào tài khoản đã có không nhập dữ liệu khách.",
     "When you create an account, TesterLab will make one attempt to transfer Guest learning data from this browser to the new account. Signing in to an existing account does not import Guest data.",
   ],
-  runtimeStorageBlocked: [
-    "Chưa mở được dữ liệu trên trình duyệt này. Hãy đóng các tab TesterLab cũ rồi tải lại. Dữ liệu của bạn không bị xóa.",
-    "Browser data could not be opened. Close older TesterLab tabs and reload. Your data was not deleted.",
+  runtimeStorageOlderTab: [
+    "Một tab TesterLab cũ đang giữ dữ liệu. Hãy đóng các tab TesterLab khác; tab này sẽ tự tiếp tục. Dữ liệu của bạn không bị xóa.",
+    "An older TesterLab tab is still using your data. Close the other TesterLab tabs; this tab will continue automatically. Your data was not deleted.",
+  ],
+  runtimeStorageIncompatible: [
+    "Dữ liệu từ phiên bản TesterLab cũ chưa tương thích và vẫn được giữ nguyên. Bạn có thể đọc bài học, nhưng chưa thể lưu tiến độ. Đừng xóa dữ liệu trang; hãy liên hệ người quản trị để được hướng dẫn.",
+    "Data from an older TesterLab version is incompatible and has been preserved. You can read lessons, but progress cannot be saved. Do not clear site data; contact the site administrator for help.",
+  ],
+  runtimeStorageUnavailable: [
+    "Chưa mở được bộ nhớ trình duyệt. Hãy kiểm tra quyền lưu dữ liệu cho trang này rồi tải lại. Bạn vẫn có thể đọc bài học.",
+    "Browser storage could not be opened. Check that this site can store data, then reload. You can still read lessons.",
   ],
   runtimePendingChangeFailed: [
     "Có một thay đổi chưa đồng bộ được.",

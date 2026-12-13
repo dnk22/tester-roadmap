@@ -11,8 +11,10 @@ import {
 import { createTargetProgressRpc } from "../features/data-core/learning/progressRpcV2.ts";
 import {
   getTargetRuntime,
+  getTargetStorageIssue,
   TARGET_CONFIRMED_CHANGED,
   TARGET_OWNER_CHANGED,
+  TARGET_STORAGE_CHANGED,
 } from "../features/data-core/startTargetRuntimeV2.ts";
 
 type Trigger = "bootstrap" | "focus" | "reconnect";
@@ -27,15 +29,22 @@ const statusText = {
 } as const;
 
 export async function initializeTargetRuntimeUi() {
-  const initialized = await getTargetRuntime();
-  if (!initialized) {
-    const blocked = document.querySelector<HTMLElement>(
-      "[data-runtime-blocked]",
-    );
-    if (blocked && document.querySelector("[data-runtime-content]"))
-      blocked.hidden = false;
-    return;
+  const storageNotice = document.querySelector<HTMLElement>(
+    "[data-runtime-blocked]",
+  );
+  const storageMessages = storageNotice?.querySelectorAll<HTMLElement>(
+    "[data-runtime-storage-issue]",
+  );
+  function showStorageIssue() {
+    const issue = getTargetStorageIssue();
+    for (const message of storageMessages ?? [])
+      message.hidden = message.dataset.runtimeStorageIssue !== issue;
+    if (storageNotice) storageNotice.hidden = !issue;
   }
+  showStorageIssue();
+  window.addEventListener(TARGET_STORAGE_CHANGED, showStorageIssue);
+  const initialized = await getTargetRuntime();
+  if (!initialized) return;
   const runtime = initialized;
   const locale = currentLocale();
   const progressNodes = [
