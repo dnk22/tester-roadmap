@@ -38,11 +38,13 @@ export function buildPracticeCatalog<T>(input: {
   registrations: readonly PracticeEngineRegistration<T>[];
   otherRoutes?: Iterable<{ path: string; owner: string }>;
   legacyRoutes?: Iterable<{ path: string; owner: string }>;
+  includeDrafts?: boolean;
 }) {
   const practices = createPracticeRegistry(
     input.sources,
     input.site.curriculum,
     input.registrations,
+    input.includeDrafts,
   );
   const otherRoutes = [...(input.otherRoutes ?? [])];
   verifyRouteOwners([
@@ -79,7 +81,7 @@ export function buildPracticeCatalog<T>(input: {
           ").",
       );
   }
-  const routes = practices.listPublished().map(({ definition }) => ({
+  const routes = practices.listVisible().map(({ definition }) => ({
     id: definition.id,
     slug: definition.slug,
     path: practicePath(definition.slug),
@@ -95,7 +97,7 @@ export function buildPracticeCatalog<T>(input: {
       domainId,
       presentation,
       contentLocale,
-    }: ReturnType<typeof practices.listPublished>[number],
+    }: ReturnType<typeof practices.listVisible>[number],
     locale: Locale,
   ): PracticeCatalogCard {
     return {
@@ -111,7 +113,7 @@ export function buildPracticeCatalog<T>(input: {
   }
 
   function cards(locale: Locale): PracticeCatalogCard[] {
-    return practices.listPublished(locale).map((entry) => card(entry, locale));
+    return practices.listVisible(locale).map((entry) => card(entry, locale));
   }
 
   function relatedToLesson(

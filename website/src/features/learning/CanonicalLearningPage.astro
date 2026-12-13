@@ -47,6 +47,7 @@ const english =
     ? site.registry.resolveModule(route.id, "en")
     : getLearningPage(site.registry, route.kind, route.id, "en", resolveHref)
         ?.content;
+const draft = page?.content.entry.status === "draft";
 const definition = site.manifest.assessments.find(
   (assessment) =>
     (route.kind === "lesson" &&
@@ -57,6 +58,7 @@ const definition = site.manifest.assessments.find(
       assessment.moduleId === route.id),
 );
 const assessment =
+  !draft &&
   definition &&
   (() => {
     const { questionCount, ...rest } = definition;
@@ -81,12 +83,20 @@ if (Astro.url.pathname !== route.path)
 
 <LocalizedPage
   frontmatter={{ title, description }}
+  contentDraft={draft}
   {actualLocale}
   hasEnglish={english?.contentLocale === "en"}
   headings={native?.getHeadings() ?? []}
 >
+  {draft && (
+    <p class="tl-alert tl-alert-warning" data-content-draft role="status">
+      {locale === "vi"
+        ? "Bản nháp — nội dung đang phát triển, không ghi nhận tiến độ."
+        : "Draft — content in development, progress is not recorded."}
+    </p>
+  )}
   {page?.kind === "lesson" ? (
-    <div data-canonical-lesson-view={page.content.entry.id}>
+    <div data-canonical-lesson-view={draft ? undefined : page.content.entry.id}>
       <LessonLayout {page}>
         {Article && <Article />}
         <LessonReferences
@@ -96,65 +106,73 @@ if (Astro.url.pathname !== route.path)
           contentLocale={page.content.contentLocale}
           resolveInternalHref={site.resolveLearningReference}
         />
-        <div slot="progress">
-          <div
-            class="tl-actions"
-            data-runtime-lesson={page.content.entry.id}
-            hidden
-          >
-            <p class="tl-muted" data-runtime-lesson-status role="status"></p>
-            <button
-              class="tl-button outline"
-              type="button"
-              data-runtime-lesson-bookmark
-              disabled
-              aria-pressed="false"
+        {!draft && (
+          <div slot="progress">
+            <div
+              class="tl-actions"
+              data-runtime-lesson={page.content.entry.id}
+              hidden
             >
-              {t("runtimeBookmarkLesson", locale)}
-            </button>
-            <p
-              class="tl-muted"
-              data-runtime-lesson-bookmark-status
+              <p class="tl-muted" data-runtime-lesson-status role="status"></p>
+              <button
+                class="tl-button outline"
+                type="button"
+                data-runtime-lesson-bookmark
+                disabled
+                aria-pressed="false"
+              >
+                {t("runtimeBookmarkLesson", locale)}
+              </button>
+              <p
+                class="tl-muted"
+                data-runtime-lesson-bookmark-status
+                role="status"
+                hidden
+              ></p>
+            </div>
+            <aside
+              class="tl-alert tl-alert-warning"
+              data-runtime-lesson-open-notice
               role="status"
               hidden
-            ></p>
-          </div>
-          <aside
-            class="tl-alert tl-alert-warning"
-            data-runtime-lesson-open-notice
-            role="status"
-            hidden
-          >
-            <p data-runtime-lesson-open-state="not-admitted" hidden>
-              <UiText k="runtimeLessonOpenNotRecorded" />
-            </p>
-            <p data-runtime-lesson-open-state="pending" hidden>
-              <UiText k="runtimeLessonOpenPending" />
-            </p>
-            <p data-runtime-lesson-open-state="unverified" hidden>
-              <UiText k="runtimeLessonOpenUnverified" />
-            </p>
-            <button
-              class="tl-button outline"
-              type="button"
-              data-runtime-lesson-open-retry
-              hidden
             >
-              <UiText k="runtimeLessonOpenRetry" />
-            </button>
-          </aside>
-        </div>
+              <p data-runtime-lesson-open-state="not-admitted" hidden>
+                <UiText k="runtimeLessonOpenNotRecorded" />
+              </p>
+              <p data-runtime-lesson-open-state="pending" hidden>
+                <UiText k="runtimeLessonOpenPending" />
+              </p>
+              <p data-runtime-lesson-open-state="unverified" hidden>
+                <UiText k="runtimeLessonOpenUnverified" />
+              </p>
+              <button
+                class="tl-button outline"
+                type="button"
+                data-runtime-lesson-open-retry
+                hidden
+              >
+                <UiText k="runtimeLessonOpenRetry" />
+              </button>
+            </aside>
+          </div>
+        )}
         <div
           slot="knowledge-check"
-          data-canonical-lesson-quiz={page.content.entry.id}
+          data-canonical-lesson-quiz={draft ? undefined : page.content.entry.id}
         >
-          {assessment && (
+          {assessment ? (
             <DesignatedQuizRoute
               {assessment}
               locale={page.locale}
               client:visible
             />
-          )}
+          ) : draft ? (
+            <EmptyState>
+              <p>
+                <UiText k="canonicalQuizUnavailable" />
+              </p>
+            </EmptyState>
+          ) : null}
         </div>
         <div
           slot="related-practice"

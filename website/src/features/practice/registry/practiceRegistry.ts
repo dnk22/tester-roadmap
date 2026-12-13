@@ -1,3 +1,4 @@
+import { isContentVisible } from "../../content/contentVisibility.ts";
 import type { Locale } from "../../../i18n/locales.ts";
 import {
   localizePractice,
@@ -32,18 +33,30 @@ export function createPracticeRegistry<TLoaded>(
   sources: readonly PracticeSource[],
   curriculum: PracticeCurriculum,
   registrations: readonly PracticeEngineRegistration<TLoaded>[],
+  includeDrafts = false,
 ) {
   const engines = createPracticeEngineRegistry(registrations);
   const definitions = validatePractices(sources, curriculum, engines.resolve);
   const published: ScopedPractice[] = [];
 
   for (const definition of definitions) {
-    if (definition.status !== "published") continue;
+    if (!isContentVisible(definition.status, includeDrafts)) continue;
     const module = curriculum.module.get(definition.moduleId);
     if (!module)
       throw new Error(
         "Missing validated practice module: " + definition.moduleId,
       );
+    const domain = curriculum.domain.get(module.domainId);
+    if (
+      !domain ||
+      !isContentVisible(domain.status, includeDrafts) ||
+      !isContentVisible(module.status, includeDrafts) ||
+      definition.lessonIds.some((id) => {
+        const lesson = curriculum.lesson.get(id);
+        return !lesson || !isContentVisible(lesson.status, includeDrafts);
+      })
+    )
+      continue;
     published.push({ definition, domainId: module.domainId });
   }
   published.sort(bySlug);
@@ -67,6 +80,8 @@ export function createPracticeRegistry<TLoaded>(
       status,
     })),
     listPublished: (locale: Locale = "vi") =>
+      lookup(({ definition }) => definition.status === "published", locale),
+    listVisible: (locale: Locale = "vi") =>
       published.map((entry) => present(entry, locale)),
     resolveById: (id: string, locale: Locale = "vi") =>
       resolveEntry(byId.get(id), locale),

@@ -129,7 +129,7 @@ export function createContentRegistryFromValidated(
   function resolveLesson(id: string, locale: Locale = "vi") {
     const lesson = visible(vi.lesson.get(id));
     const module = lesson && visible(vi.module.get(lesson.moduleId));
-    const domain = module && published(vi.domain.get(module.domainId));
+    const domain = module && visible(vi.domain.get(module.domainId));
     return lesson && module && domain
       ? localize<LessonMetadata>(
           lesson,
