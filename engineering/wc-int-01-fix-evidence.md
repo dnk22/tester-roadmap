@@ -27,3 +27,10 @@ Next: FIX-03, an offline-planned, administrator-only managed publication handoff
 - Three focused unit tests passed; zero Astro diagnostics and shell/Node syntax checks. A real disposable CI rehearsal is added to the existing browser lane (wrong target, read-only checks, exact empty initialization, stale expected-state rejection); awaiting actual CI results. This cannot establish Hosted DEV direct operator or maintenance permissions.
 
 Next: FIX-04 read-only hosted verification and disposable maintenance rehearsal; live toggles and all writers still require exact authorized proof.
+
+## FIX-04 — maintenance and migration preflight (F23.1)
+
+- [DEV cutover runbook](wc-int-01-dev-cutover.md) records actual read-only managed evidence: 11 exact applied migrations, 13 app tables, six hash-matching Demo definitions, zero Auth users/sessions or checked user rows, ordinary managed role and known grant options. Advisors: 0 Security/Health, four Performance INFO unused indexes. Management connector read access confirmed, but no hosted maintenance toggle or writer probe was executed. Direct TLS/operator and effective provider-mode proof remain gates.
+- The existing disposable browser CI lane now rehearses the same order: only PostgreSQL reachable, exact baseline 11, pinned ten-file dry run with unchanged ledger, local application and 21/21, 22 tables and security checks, then real Auth/PostgREST startup. Release steps, compatibility stop conditions, in-flight writers and safe restoration/fix-forward boundaries are documented. Syntax/diff checks pass; real run remains CI evidence pending.
+
+Next: FIX-05 read-only Vercel capacity and exact-candidate plan; no diagnostic deployment or project changes.

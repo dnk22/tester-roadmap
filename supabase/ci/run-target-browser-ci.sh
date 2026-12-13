@@ -68,27 +68,54 @@ pg_as_owner() {
   docker exec --user postgres -i "$TESTERLAB_BROWSER_DB_CONTAINER" \
     psql -XAtq -v ON_ERROR_STOP=1 -h /var/run/postgresql -U postgres -d postgres "$@"
 }
+migrations=(supabase/migrations/*.sql)
+[[ ${#migrations[@]} -eq 21 ]]
 verify_ledger() {
-  local file
-  for file in supabase/migrations/*.sql; do
+  local wanted=${1:-21} file
+  for file in "${migrations[@]:0:wanted}"; do
     basename "$file" | cut -d_ -f1
   done > "$dir/expected-ledger"
   pg_as_owner -c 'select version from supabase_migrations.schema_migrations order by version' > "$dir/actual-ledger"
   diff -u "$dir/expected-ledger" "$dir/actual-ledger"
-  [[ $(wc -l < "$dir/actual-ledger") -eq 21 ]]
+  [[ $(wc -l < "$dir/actual-ledger") -eq $wanted ]]
 }
-
+assert_local_traffic_closed() {
+  local path code
+  for path in /rest/v1/ /graphql/v1 /auth/v1/health; do
+    code=0
+    curl --silent --noproxy '*' --connect-timeout 1 --max-time 2 \
+      "http://127.0.0.1:$api_port$path" >/dev/null 2>&1 || code=$?
+    [[ $code == 7 ]] || {
+      printf 'Disposable traffic barrier not proven at %s (curl %s)\n' "$path" "$code" >&2
+      return 1
+    }
+  done
+}
 started=true
-# PostgREST refuses to start if the only exposed schema is missing. Replay
-# the real, immutable chain via the ordinary migration role while only
-# PostgreSQL is running, then preserve this disposable volume on stop.
+# Rehearse the actual hosted migration order with the real locally started
+# PostgreSQL but no public data/Auth process. This proves the disposable
+# writer barrier, not any particular setting on Hosted DEV.
 cli db start
+assert_local_traffic_closed
 pg_as_owner -f - < supabase/ci/assert-migration-role.sql
 sha256sum --strict --check supabase/ci/be-02-migrations.sha256
 sha256sum --strict --check supabase/ci/web-core-prefix.sha256
-cp -- supabase/migrations/*.sql "$dir/supabase/migrations/"
+cp -- "${migrations[@]:0:11}" "$dir/supabase/migrations/"
+cli migration up --local
+verify_ledger 11
+[[ $(pg_as_owner -c 'select count(*) from auth.users') == 0 ]]
+[[ $(pg_as_owner -c 'select count(*) from private.demo_content_registry') == 6 ]]
+cp -- "${migrations[@]:11}" "$dir/supabase/migrations/"
+printf '%s\n' "${migrations[@]:11}" | sed 's,.*/,,' > "$dir/expected-dry-suffix"
+cli db push --dry-run --skip-vault --yes --output-format json > "$dir/observed-dry-run" 2>&1
+node supabase/ci/assert-dry-run.mjs "$dir/observed-dry-run" "$dir/expected-dry-suffix"
+verify_ledger 11
 cli migration up --local
 verify_ledger
+assert_local_traffic_closed
+pg_as_owner -f - < supabase/ci/assert-final-security.sql
+[[ $(pg_as_owner -c "select count(*) from pg_catalog.pg_tables where schemaname in ('platform','private')") == 22 ]]
+echo 'Disposable cutover: 11 -> 21 exact migrations, 22 app tables, direct DB available while REST/GraphQL/Auth are unreachable.'
 cli stop
 # Exercise the pinned default Auth/PostgREST stack, including the gateway
 # and Auth email transport. Its own health checks must all pass.
