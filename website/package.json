@@ -20,7 +20,8 @@
     "content:manifest": "node scripts/content/generate-manifest.mjs",
     "content:sync": "node scripts/content/publication.mjs manifest",
     "questions:import": "node scripts/content/publication.mjs bank",
-    "smoke:canonical": "node tests/fixtures/canonical-site/smoke.mjs"
+    "smoke:canonical": "node tests/fixtures/canonical-site/smoke.mjs",
+    "smoke:quiz-catalog": "node tests/fixtures/quiz-catalog/smoke.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",

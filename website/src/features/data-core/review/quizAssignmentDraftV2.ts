@@ -15,10 +15,9 @@ import {
   selectTargetDesignatedQuizQuestions,
 } from "../../quiz/core/quizSampling.ts";
 import {
-  questionBankPageSchema,
-  type PublishedQuestion,
-  type QuestionBankCursor,
-} from "../../quiz/provider/questionBankContract.ts";
+  readCompleteQuestionBank,
+  type LoadQuestionBankPage as LoadPage,
+} from "../../quiz/provider/readCompleteQuestionBank.ts";
 import { learningStorageError } from "../learning/localLearning.ts";
 import {
   assertTargetOwner,
@@ -32,54 +31,21 @@ import {
 import type { TargetDataResult } from "../sync/errorsV2.ts";
 import { accountQuizAssignmentSchema } from "./quizContractsV2.ts";
 
-type LoadPage = (
-  scope: QuizScope,
-  cursor: QuestionBankCursor | null,
-  signal?: AbortSignal,
-) => Promise<TargetDataResult<unknown>>;
 const invalid = { ok: false, reason: "VALIDATION_ERROR" } as const;
 const cancelled = { ok: false, reason: "CANCELLED" } as const;
 const conflict = { ok: false, reason: "OPERATION_CONFLICT" } as const;
 
-export async function loadCompleteEligibleQuestionBank(
+export function loadCompleteEligibleQuestionBank(
   scope: QuizScope,
   loadPage: LoadPage,
   signal?: AbortSignal,
-): Promise<TargetDataResult<PublishedQuestion[]>> {
-  const loaded: PublishedQuestion[] = [];
-  let cursor: QuestionBankCursor | null = null;
-  let revision: string | undefined;
-  let previous = "";
-  do {
-    if (signal?.aborted) return cancelled;
-    const response = await loadPage(scope, cursor, signal);
-    if (signal?.aborted) return cancelled;
-    if (!response.ok) return response;
-    const page = questionBankPageSchema.safeParse(response.value);
-    if (!page.success) return { ok: false, reason: "INTERNAL_ERROR" };
-    if (revision !== undefined && page.data.questionBankRevision !== revision)
-      return { ok: false, reason: "CONTENT_VERSION_MISMATCH" };
-    revision = page.data.questionBankRevision;
-    for (const question of page.data.questions) {
-      if (question.id <= previous)
-        return { ok: false, reason: "INTERNAL_ERROR" };
-      previous = question.id;
-      loaded.push(question);
-    }
-    const next = page.data.nextCursor;
-    if (
-      next &&
-      (page.data.questions.length === 0 ||
-        next.afterId !== previous ||
-        next.questionBankRevision !== revision ||
-        next.scope.scopeId !== scope.scopeId ||
-        next.scope.scopeType !== scope.scopeType)
-    )
-      return { ok: false, reason: "INTERNAL_ERROR" };
-    cursor = next;
-  } while (cursor);
-  if (signal?.aborted) return cancelled;
-  return { ok: true, value: loaded };
+) {
+  return readCompleteQuestionBank(
+    scope,
+    loadPage,
+    (question) => question,
+    signal,
+  );
 }
 
 function belongsToScope(

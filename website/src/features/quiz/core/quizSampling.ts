@@ -129,7 +129,7 @@ function sampleModule<T extends { id: string; lessonId: string }>(
 }
 
 type CustomQuizRequest = Extract<CreateQuizRequest, { purpose: "CUSTOM_QUIZ" }>;
-function filterByMode<T extends { id: string }>(
+export function filterQuizMode<T extends { id: string }>(
   pool: readonly T[],
   mode: CustomQuizRequest["mode"],
   facts?: ReadonlyMap<string, QuestionFacts>,
@@ -165,7 +165,7 @@ export function selectTargetCustomQuizQuestions<T extends { id: string }>(
       "INVALID_QUESTION_POOL",
       "Expected unique eligible question IDs.",
     );
-  const matching = filterByMode(eligible, request.mode, facts);
+  const matching = filterQuizMode(eligible, request.mode, facts);
   if (request.count !== "ALL") return sample(matching, request.count, random);
   if (matching.length === 0)
     throw new QuizCoreError(
@@ -200,7 +200,7 @@ function selectCustom(
   pool: readonly QuizQuestion[],
   input: AssignmentInputs,
 ) {
-  const matching = filterByMode(pool, request.mode, input.facts);
+  const matching = filterQuizMode(pool, request.mode, input.facts);
   if (request.count === "ALL") {
     if (matching.length > MAX_QUIZ_QUESTIONS)
       throw new QuizCoreError(

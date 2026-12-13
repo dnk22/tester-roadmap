@@ -12,6 +12,52 @@ export const messages = {
     "Câu hỏi cho phần này chưa có sẵn.",
     "Questions for this section are not available yet.",
   ],
+  catalogScope: ["Phạm vi câu hỏi", "Question scope"],
+  catalogDomain: ["Chủ đề", "Topic"],
+  catalogModule: ["Chương", "Chapter"],
+  catalogAny: ["Tất cả trong phạm vi", "All within scope"],
+  catalogMode: ["Chế độ ôn tập", "Quiz mode"],
+  catalogRandom: ["Ngẫu nhiên", "Random"],
+  catalogAll: ["Tất cả", "All"],
+  catalogUnanswered: ["Chưa trả lời", "Unanswered"],
+  catalogIncorrect: ["Trả lời sai", "Incorrect"],
+  catalogBookmarked: ["Đã đánh dấu", "Bookmarked"],
+  catalogInvalid: [
+    "Bộ lọc không hợp lệ. Hãy xóa bộ lọc để chọn lại.",
+    "This filter is invalid. Clear it to choose again.",
+  ],
+  catalogClear: ["Xóa bộ lọc", "Clear filters"],
+  catalogLoading: [
+    "Đang xác minh số câu hỏi…",
+    "Checking available questions…",
+  ],
+  catalogUnavailable: [
+    "Chưa đọc được số câu hỏi. Vui lòng thử lại.",
+    "Question counts are not available. Try again.",
+  ],
+  catalogContentNotReady: [
+    "Nội dung chưa đồng bộ. Chưa thể bắt đầu.",
+    "Content is not ready. The quiz cannot start yet.",
+  ],
+  catalogStale: [
+    "Ngân hàng câu hỏi đã thay đổi. Hãy đọc lại dữ liệu.",
+    "The Question Bank changed. Refresh to continue.",
+  ],
+  catalogEmpty: [
+    "Không có câu hỏi phù hợp bộ lọc và chế độ này.",
+    "No questions match this filter and mode.",
+  ],
+  catalogEligible: ["Số câu hỏi khả dụng", "Eligible questions"],
+  catalogCountTooHigh: [
+    "Không đủ câu hỏi cho số câu đã chọn.",
+    "There are not enough questions for this count.",
+  ],
+  catalogBoundedAll: [
+    "Một lượt tối đa 200 câu khác nhau; nhiều lượt không bảo đảm bao phủ hết.",
+    "One attempt contains at most 200 distinct questions. Multiple attempts do not guarantee full coverage.",
+  ],
+  catalogRefresh: ["Đọc lại", "Refresh"],
+  catalogStart: ["Bắt đầu ôn tập", "Start quiz"],
   canonicalTopics: ["Chủ đề", "Topics"],
   canonicalNoTopics: [
     "Chưa có chủ đề được xuất bản.",

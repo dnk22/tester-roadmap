@@ -1,3 +1,4 @@
+import { resolveCatalogSelection } from "./catalogFilters.ts";
 import type { Locale } from "../../i18n/locales.ts";
 import type {
   ContentMetadata,
@@ -180,35 +181,18 @@ export function createContentRegistryFromValidated({
     filters: ContentFilters = {},
     locale: Locale = "vi",
   ) {
-    const { domainId, moduleId, lessonId } = filters;
-    if (area === "practice" && lessonId !== undefined) return undefined;
-    const lesson = lessonId === undefined ? undefined : resolveLesson(lessonId);
-    if (
-      lessonId !== undefined &&
-      (!lesson ||
-        (moduleId !== undefined && lesson.entry.moduleId !== moduleId))
-    )
-      return undefined;
-    const resolvedModuleId = lesson?.entry.moduleId ?? moduleId;
-    const module =
-      resolvedModuleId === undefined
-        ? undefined
-        : resolveModule(resolvedModuleId);
-    if (
-      resolvedModuleId !== undefined &&
-      (!module ||
-        (domainId !== undefined && module.entry.domainId !== domainId))
-    )
-      return undefined;
-    const resolvedDomainId = module?.entry.domainId ?? domainId;
-    if (resolvedDomainId !== undefined && !resolveDomain(resolvedDomainId))
-      return undefined;
-
-    return filteredAreaPath(
-      area,
-      { domainId: resolvedDomainId, moduleId: resolvedModuleId, lessonId },
-      locale,
+    if (area === "practice" && filters.lessonId !== undefined) return undefined;
+    const selection = resolveCatalogSelection(
+      {
+        domain: (id) => resolveDomain(id)?.entry,
+        module: (id) => resolveModule(id)?.entry,
+        lesson: (id) => resolveLesson(id)?.entry,
+      },
+      filters,
     );
+    return selection.ok
+      ? filteredAreaPath(area, selection.filters, locale)
+      : undefined;
   }
 
   return {

@@ -14,6 +14,7 @@ import {
   targetQuizDraftKey,
   targetQuizDraftSchema,
 } from "../../../src/features/data-core/local/draftsV2.ts";
+import { readGuestQuizCatalogFacts } from "../../../src/features/data-core/review/quizCatalogFactsV2.ts";
 import { submitTargetGuestQuiz } from "../../../src/features/data-core/review/guestQuizPersistenceV2.ts";
 import { guestGradeResultSchema } from "../../../src/features/data-core/review/quizRpcContractsV2.ts";
 import { recordFirstTargetModulePass } from "../../../src/features/data-core/local/modulePassV2.ts";
@@ -793,6 +794,56 @@ async function guestGradeFallback() {
       "explicit fallback after pinned EN",
     );
     return "Guest offline retains frozen draft; retry preserves original localized data and signals fallback";
+  } finally {
+    db.close();
+  }
+}
+
+async function guestQuizCatalogFacts() {
+  await seedGuestQuizRace(37);
+  const db = target();
+  await db.open();
+  try {
+    const confirmed = await submitTargetGuestQuiz({
+      db,
+      fence: stableGuestFence,
+      draft: fixtureQuizDraft(37),
+      locale: "en",
+      now: () => clock + 500,
+      grade: async () => ({ ok: true, value: fixtureGrade }),
+    });
+    check(
+      confirmed.ok && confirmed.value.kind === "COMMITTED",
+      "requires real confirmed Guest facts",
+    );
+    await db.table("guestBookmarks").bulkPut([
+      {
+        targetType: "QUESTION",
+        targetId: "question-1",
+        createdAt: clock + 600,
+      },
+      {
+        targetType: "LESSON",
+        targetId: "other-question",
+        createdAt: clock + 600,
+      },
+    ]);
+    const read = readGuestQuizCatalogFacts(db, stableGuestFence);
+    const received = await read(["question-1", "other-question"]);
+    check(
+      received.ok &&
+        received.value.size === 1 &&
+        received.value.get("question-1")?.bookmarked &&
+        received.value.get("question-1")?.lastResult === "CORRECT",
+      "real read uses exact question IDs and bookmark type",
+    );
+    await metadata(db, guestOwner, 2, nextGeneration);
+    const stale = await read(["question-1"]);
+    check(
+      !stale.ok && stale.reason === "CANCELLED",
+      "old owner generation cannot obtain facts",
+    );
+    return "Quiz Catalog Guest facts use actual IndexedDB and reject the previous owner generation";
   } finally {
     db.close();
   }
@@ -1714,6 +1765,7 @@ Object.assign(window, {
     guestGradeFallback,
     guestGradeAtomicFailure,
     guestImportCapture,
+    guestQuizCatalogFacts,
     guestGradeDeadline,
     accountManualRetry,
     verifyGuestRestart,

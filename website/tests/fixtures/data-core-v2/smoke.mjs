@@ -20,6 +20,7 @@ try {
     "guestGradeFallback",
     "guestGradeAtomicFailure",
     "guestImportCapture",
+    "guestQuizCatalogFacts",
     "guestGradeDeadline",
     "accountManualRetry",
     "accountQuizTimeoutReplay",

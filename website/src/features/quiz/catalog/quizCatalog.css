@@ -1,0 +1,58 @@
+.quiz-catalog,
+.catalog-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.catalog-topics,
+.catalog-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+}
+
+.catalog-topics {
+  list-style: none;
+  padding: 0;
+}
+
+.catalog-topics :is(li, h2) {
+  margin: 0;
+}
+
+.catalog-topics h2 {
+  font-size: 1rem;
+}
+
+.catalog-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.catalog-form legend {
+  margin-bottom: 0.5rem;
+  color: var(--tl-text);
+  font-weight: 600;
+}
+
+.catalog-select {
+  display: grid;
+  gap: 0.4rem;
+  min-inline-size: 0;
+}
+
+.catalog-filters select {
+  min-height: 2.75rem;
+  width: 100%;
+  padding: 0.5rem;
+  color: var(--tl-text);
+  background: var(--tl-bg);
+  border: 1px solid var(--tl-border);
+  border-radius: var(--tl-radius-md);
+}
+
+.catalog-form button {
+  justify-self: start;
+}

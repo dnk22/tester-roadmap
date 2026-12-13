@@ -1,9 +1,12 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import EmptyState from "../components/ui/EmptyState.astro";
-import UiText from "../components/ui/UiText.astro";
+import { catalogTaxonomy } from "../features/content/catalogFilters.ts";
+import { loadCanonicalSite } from "../features/content/loadCanonicalSite.ts";
+import QuizCatalog from "../features/quiz/catalog/QuizCatalog.tsx";
 
 Astro.locals.canonicalArea = "quizzes";
+const { registry } = await loadCanonicalSite();
+const taxonomy = catalogTaxonomy(registry, "vi");
 ---
 
 <StarlightPage
@@ -13,9 +16,5 @@ Astro.locals.canonicalArea = "quizzes";
     tableOfContents: false,
   }}
 >
-  <EmptyState>
-    <p>
-      <UiText k="canonicalQuizUnavailable" />
-    </p>
-  </EmptyState>
+  <QuizCatalog {taxonomy} locale="vi" client:load />
 </StarlightPage>
