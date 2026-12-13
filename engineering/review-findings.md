@@ -10,8 +10,8 @@ Stage A readiness PASS: four integrated original checkpoints; no rollback or bro
 |---|---|---|---|---|
 | F01 | P1 integration requirement, not Stage A defect | DEFERRED | Mít / WEB-05.5 | Resolve before practice integration/cutover |
 | F02 | P1 integration requirement, not Stage A defect | DEFERRED | Mít / WEB-05.5 | Resolve before practice integration/cutover |
-| F03 | P2 confirmed state-lifecycle defect (static trace) | OPEN | Mít / WEB-05.4-FIX | Required before WEB-06.1 |
-| F04 | P2 latent normalization contract defect; high dependency impact | OPEN | Mít / WEB-05.4-FIX | Required before WEB-06.1 |
+| F03 | P2 confirmed state-lifecycle defect (static trace) | VERIFIED/CLOSED | Mít / WEB-05.4-FIX | Required before WEB-06.1 |
+| F04 | P2 latent normalization contract defect; high dependency impact | VERIFIED/CLOSED | Mít / WEB-05.4-FIX | Required before WEB-06.1 |
 | F05 | P2 test automation/evidence gap | DEFERRED | Mít / WEB-05.8, verify WEB-06.5 | Resolve before final acceptance |
 
 ### F01 — Feature lifecycle / persistence
@@ -43,6 +43,14 @@ Disposition: WEB-05.4-FIX. Use successful engine parse output as normalized defi
 Source: [website-ci.yml](https://github.com/dnk22/tester-roadmap/blob/c6b24d614942c7c813ff02825197b954942ad016/.github/workflows/website-ci.yml), [package.json](https://github.com/dnk22/tester-roadmap/blob/c6b24d614942c7c813ff02825197b954942ad016/website/package.json), [fixture config](https://github.com/dnk22/tester-roadmap/blob/c6b24d614942c7c813ff02825197b954942ad016/website/tests/fixtures/practice/astro.config.mjs), [PR #18](https://github.com/dnk22/tester-roadmap/pull/18). CI runs frozen install/check/format/validate/test/build; no browser fixture step. Existing isolated scripts and Mít's local smoke evidence meet current Stage A scope. No Safari/device/hosted fixture evidence. Adding heavy browser jobs before cutover would risk redundant or obsolete acceptance setup.
 
 Disposition: DEFERRED to WEB-05.8, verify WEB-06.5. Define reproducible automated browser acceptance command/gate with pinned tooling, isolated fixture build and normal build fixture exclusion, regression of F03 and representative flows, actual integrated DEV critical flows at final acceptance; attach logs/run IDs, document unrun Safari/physical-device limitations and any approved exceptions. CI versus separately invoked acceptance gate to be settled at bounded admission (no new infrastructure implied). Do not weaken existing tests or deploy fixture config publicly.
+
+### WEB-05.4-FIX — verified closure (2026-12-13 ICT)
+
+Both findings are closed after [PR #19](https://github.com/dnk22/tester-roadmap/pull/19). Squash-merged as e95937557d3d0958efe8f2d7f38f8d5d466490b3; the website tree is identical to candidate 8a006a1c55971737093a3dc6b215ed8d28b5d461. Candidate [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/49061780274) and [post-merge Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/49061938386) PASS. [Stable DEV](https://tester-lab-dev.vercel.app/) confirmed READY on this exact non-production merge before the status-only follow-up. F03/F04 verified and closed in Findings Register. No public fixture routes, storage, DB, dependencies, hosted mutations, or Production changes. Stages B–E remain DRAFT.
+
+- **F03:** Isolated Chromium at 1440px and 320px verifies that changing alias/age and explicitly rerunning (same input or invalid input) clears the rubric and confirmation without losing the draft. Invalid runs cannot confirm; a valid run requires fresh acknowledgement. Report edits still invalidate review, and only explicit reset clears the report. The same regression script against dev baseline 2565301 failed at the same-input rerun because 3 checkboxes remained checked instead of 0.
+- **F04:** Five new unit regression cases failed against the previous implementation and passed on the candidate. They verify defaults/trim, repeatability, source immutability, JSON-only output (including cyclic/invalid data rejection), rejection of nondeterministic or non-idempotent schemas, and registry lookup of normalized output. All six representative scenarios retained their existing configs.
+- **Gates:** Node 24.24.0 / pnpm 11.29.1 frozen install, check (234 files, 0 diagnostics), format, content validation, 142/142 tests, normal build (14 pages, 261 checked references, fixture route 404), isolated build (25 pages, 398 checked references), and both Chromium suites passed. Existing local sitemap warning unchanged; no Safari, physical-device or hosted fixture test claimed.
 
 ## 2. Closure and review process (applies to future reviews)
 
