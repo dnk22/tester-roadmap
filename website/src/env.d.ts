@@ -3,12 +3,14 @@ declare namespace App {
     canonicalArea?: import("./features/content/contentRoutes.ts").ContentArea;
     localeDocument?: import("./i18n/routing.ts").LocaleDocument;
     learningInteractiveIds?: Set<string>;
+    contentDraft?: boolean;
   }
 }
 
 declare module "virtual:testerlab/canonical-input" {
   export const sources: import("./features/content/manifest/contentManifest.ts").ManifestSources;
   export const sourceRevision: string;
+  export const includeDrafts: boolean;
   export const pageFiles: string[];
   export const publicHTML: string[];
   export const articles: Record<

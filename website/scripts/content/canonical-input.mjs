@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { glob, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { allowDraftVisibility } from "../../src/features/content/contentVisibility.ts";
 import { buildCanonicalSite } from "../../src/features/content/canonicalSite.ts";
 import { createPracticeEngineRegistry } from "../../src/features/practice/registry/practiceEngineRegistry.ts";
 import { representativePracticeEngines } from "../../src/features/practice/registry/representativePracticeEngines.ts";
@@ -66,6 +67,7 @@ export function canonicalInput() {
     hooks: {
       "astro:config:setup": async ({
         config,
+        command,
         updateConfig,
         addWatchFile,
         logger,
@@ -88,6 +90,7 @@ export function canonicalInput() {
         // session after adding files so config setup discovers them.
 
         const revision = getSourceRevision(root);
+        const includeDrafts = allowDraftVisibility(command, process.env);
         const engines = createPracticeEngineRegistry(
           representativePracticeEngines,
         );
@@ -95,11 +98,12 @@ export function canonicalInput() {
           sources: input,
           sourceRevision: revision,
           resolvePractice: engines.resolve,
+          includeDrafts,
         });
         logger.info("Canonical manifest digest " + site.manifest.contentDigest);
 
-        // All statuses are read as metadata; only verified published body
-        // modules reach Vite. A broad lazy glob still emits hidden MDX islands.
+        // All statuses are validated. Only bodies eligible in this environment
+        // reach Vite. A broad lazy glob still emits hidden MDX islands.
         const emittedSources = new Set(
           [...site.routes, ...site.englishRoutes].flatMap((route) =>
             "source" in route ? [route.source] : [],
@@ -118,6 +122,9 @@ export function canonicalInput() {
           ";\n" +
           "export const sourceRevision=" +
           JSON.stringify(revision) +
+          ";\n" +
+          "export const includeDrafts=" +
+          JSON.stringify(includeDrafts) +
           ";\n" +
           "export const pageFiles=" +
           JSON.stringify(pageFiles) +

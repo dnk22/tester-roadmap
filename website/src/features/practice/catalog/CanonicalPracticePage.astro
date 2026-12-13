@@ -6,6 +6,7 @@ import { selectLessonReferences } from "../../learning/learningResources.ts";
 import { loadPracticeCatalog } from "./loadPracticeCatalog.ts";
 import PracticeRoute from "../integration/PracticeRoute.tsx";
 import PracticeDetail from "./PracticeDetail.astro";
+import DraftPracticePreview from "./DraftPracticePreview.tsx";
 interface Props {
   route: { id: string; path: string };
 }
@@ -29,6 +30,7 @@ function resolveReference(href: string) {
   const path = normalizeStaticPath(url.pathname);
   return routes.has(path) ? path + url.search + url.hash : undefined;
 }
+const draft = workspace.definition.status === "draft";
 const safeWorkspace = {
   ...workspace,
   content: {
@@ -46,6 +48,7 @@ const safeWorkspace = {
 
 <LocalizedPage
   actualLocale={detail.contentLocale}
+  contentDraft={draft}
   hasEnglish={catalog.detail(route.id, "en")?.contentLocale === "en"}
   frontmatter={{
     title: detail.presentation.title,
@@ -54,6 +57,12 @@ const safeWorkspace = {
   }}
 >
   <PracticeDetail {detail} {locale} resolveInternalHref={resolveReference}>
-    <PracticeRoute slot="workspace" {...safeWorkspace} {locale} client:load />
+    <Fragment slot="workspace">
+      {draft ? (
+        <DraftPracticePreview {...safeWorkspace} {locale} client:load />
+      ) : (
+        <PracticeRoute {...safeWorkspace} {locale} client:load />
+      )}
+    </Fragment>
   </PracticeDetail>
 </LocalizedPage>

@@ -87,6 +87,16 @@ export const onRequest = defineRouteMiddleware(
         );
       }
     }
+    if (locals.contentDraft) {
+      route.entry.data.pagefind = false;
+      route.head = route.head.filter(
+        ({ tag, attrs }) => !(tag === "meta" && attrs?.name === "robots"),
+      );
+      route.head.push({
+        tag: "meta",
+        attrs: { name: "robots", content: "noindex,nofollow" },
+      });
+    }
     const canonical =
       locals.canonicalArea ??
       (url.pathname === pathForLocale(canonicalSections.learn.href, locale)

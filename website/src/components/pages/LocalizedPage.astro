@@ -7,11 +7,13 @@ import { localeDocumentFor, localeFromPath } from "../../i18n/routing.ts";
 type Props = StarlightPageProps & {
   actualLocale?: Locale;
   hasEnglish?: boolean;
+  contentDraft?: boolean;
 };
 const {
   frontmatter,
   actualLocale = localeFromPath(Astro.url.pathname),
   hasEnglish = true,
+  contentDraft = false,
   ...rest
 } = Astro.props;
 const document = localeDocumentFor(
@@ -20,13 +22,14 @@ const document = localeDocumentFor(
   hasEnglish,
 );
 Astro.locals.localeDocument = document;
+Astro.locals.contentDraft = contentDraft;
 ---
 
 <StarlightPage
   {...rest}
   frontmatter={{
     ...frontmatter,
-    pagefind: document.fallback ? false : frontmatter.pagefind,
+    pagefind: document.fallback || contentDraft ? false : frontmatter.pagefind,
   }}
 >
   <slot />

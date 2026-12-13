@@ -5,6 +5,7 @@ import { representativePracticeEngines } from "../practice/registry/representati
 import { buildCanonicalSite } from "./canonicalSite.ts";
 import {
   articles,
+  includeDrafts,
   pageFiles,
   publicHTML,
   sources,
@@ -74,6 +75,7 @@ async function assemble() {
     sourceRevision,
     resolvePractice: engineRegistry.resolve,
     otherRoutes,
+    includeDrafts,
   });
   return {
     ...site,

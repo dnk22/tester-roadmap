@@ -38,6 +38,7 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm verify:artifact
+      - run: node tests/fixtures/content-visibility/smoke.mjs
       - run: pnpm exec playwright install --with-deps chromium
       - name: Normal built-site smoke
         run: |

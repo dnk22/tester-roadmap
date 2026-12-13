@@ -12,6 +12,7 @@ async function assemble() {
       sources: sources.practices,
       registrations: representativePracticeEngines,
       otherRoutes: site.staticRouteOwners,
+      includeDrafts: site.includeDrafts,
     }),
   };
 }
