@@ -14,7 +14,6 @@ import {
   type ManifestSources,
 } from "./manifest/contentManifest.ts";
 import type { ResolvePracticeEngine } from "../practice/core/validatePractices.ts";
-import { validateContent } from "./validateContent.ts";
 
 export type CanonicalLearningRoute =
   | { kind: ContentKind; id: string; path: string; source: string }
@@ -87,12 +86,11 @@ export function buildCanonicalSite(input: {
     sourceFiles.add(source);
   }
   // The full authoring model also reserves routes for drafts and archives.
-  const manifest = buildContentModel(
+  const { authoring: validated, manifest } = buildContentModel(
     input.sources,
     input.sourceRevision,
     input.resolvePractice,
   );
-  const validated = validateContent(input.sources.content);
   const releaseRegistry = createContentRegistryFromValidated(validated);
   const includeDrafts = input.includeDrafts === true;
   const registry = includeDrafts

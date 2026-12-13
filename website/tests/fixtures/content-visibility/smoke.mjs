@@ -110,8 +110,10 @@ try {
   assert.match(practice, /data-content-draft/u);
   assert.match(practice, /noindex,nofollow/u);
   assert.doesNotMatch(practice, /data-practice-connected=/u);
-  env.VERCEL_ENV = "production";
-  env.VERCEL_GIT_COMMIT_REF = "main";
+  Object.assign(env, {
+    VERCEL_ENV: "production",
+    VERCEL_GIT_COMMIT_REF: "main",
+  });
   assert.equal(build(site), normalDigest);
   await assert.rejects(readFile(join(site, "dist", route, "index.html")));
   await assert.rejects(
