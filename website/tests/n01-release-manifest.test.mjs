@@ -8,22 +8,49 @@ import { buildContentManifest } from "../src/features/content/manifest/contentMa
 import { createPracticeEngineRegistry } from "../src/features/practice/registry/practiceEngineRegistry.ts";
 import { representativePracticeEngines } from "../src/features/practice/registry/representativePracticeEngines.ts";
 
-test("the exact N01 canonical drafts resolve to the empty baseline release", async () => {
-  const sources = await readCanonicalSources(
-    fileURLToPath(new URL("../src/", import.meta.url)),
-  );
-  assert.equal(sources.content.length, 8);
-  assert.ok(sources.content.every(({ data }) => data.status === "draft"));
-  const sourceRevision = "a".repeat(40);
-  assert.ok(
-    sources.practices.some(
-      ({ data }) =>
-        data.id === "n01-system-observation" && data.status === "draft",
-    ),
-  );
-  const resolvePractice = createPracticeEngineRegistry(
-    representativePracticeEngines,
-  ).resolve;
+const resolvePractice = createPracticeEngineRegistry(
+  representativePracticeEngines,
+).resolve;
+
+const sourceRevision = "a".repeat(40);
+const checkedInSources = await readCanonicalSources(
+  fileURLToPath(new URL("../src/", import.meta.url)),
+);
+
+test("the exact N01 release contains six lessons, seven assessments and one practice", () => {
+  const site = buildCanonicalSite({
+    sources: checkedInSources,
+    sourceRevision,
+    resolvePractice,
+  });
+  assert.equal(site.manifest.domains.length, 1);
+  assert.equal(site.manifest.modules.length, 1);
+  assert.equal(site.manifest.lessons.length, 6);
+  assert.equal(site.manifest.assessments.length, 7);
+  assert.equal(site.manifest.practices.length, 1);
+  assert.equal(site.manifest.practices[0].id, "n01-system-observation");
+  const expectedKinds = [
+    "chapter-quiz",
+    "domain",
+    ...Array(6).fill("lesson"),
+    "module",
+  ];
+  for (const routes of [site.routes, site.englishRoutes]) {
+    assert.deepEqual(routes.map(({ kind }) => kind).sort(), expectedKinds);
+  }
+});
+
+test("draft N01 metadata still resolves to the empty baseline release", () => {
+  const draft = (entries) =>
+    entries.map(({ source, data }) => ({
+      source,
+      data: { ...data, status: "draft" },
+    }));
+  const sources = {
+    ...checkedInSources,
+    content: draft(checkedInSources.content),
+    practices: draft(checkedInSources.practices),
+  };
   const baseline = buildContentManifest(
     { content: [], assessments: [], practices: [] },
     "b".repeat(40),

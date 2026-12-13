@@ -5,7 +5,6 @@ import { fileURLToPath } from "node:url";
 import { readCanonicalSources } from "../scripts/content/canonical-input.mjs";
 import { bankChangeSetSchema } from "../scripts/content/publication-plan.ts";
 import { buildCanonicalSite } from "../src/features/content/canonicalSite.ts";
-import { createContentRegistry } from "../src/features/content/contentRegistry.ts";
 import { createPracticeEngineRegistry } from "../src/features/practice/registry/practiceEngineRegistry.ts";
 import { representativePracticeEngines } from "../src/features/practice/registry/representativePracticeEngines.ts";
 import { createQuizSnapshot } from "../src/features/quiz/core/quizAssignment.ts";
@@ -44,14 +43,13 @@ const site = buildCanonicalSite({
   sources,
   sourceRevision: "a".repeat(40),
   resolvePractice: engines.resolve,
-  includeDrafts: true,
 });
 const lessons = [...site.curriculum.lesson.values()].filter(
   (lesson) => lesson.moduleId === moduleId,
 );
 const lessonIds = lessons.map(({ id }) => id).sort();
 
-test("exact N01 source links six well-formed draft question sets and seven assessments", () => {
+test("exact N01 source links six well-formed published question sets and seven assessments", () => {
   assert.equal(groups.length, 6);
   assert.equal(bank.length, 72);
   assert.equal(new Set(bank.map(({ content }) => content)).size, 72);
@@ -71,7 +69,7 @@ test("exact N01 source links six well-formed draft question sets and seven asses
     lessonIds,
   );
   for (const question of bank) {
-    assert.equal(question.status, "draft");
+    assert.equal(question.status, "published");
     assert.equal(question.translations, null);
     assert.equal(question.version, 1);
     assert.equal(question.options.length, 4);
@@ -107,25 +105,14 @@ test("exact N01 source links six well-formed draft question sets and seven asses
     assessments.filter(({ purpose }) => purpose === "MODULE_QUIZ"),
     [{ purpose: "MODULE_QUIZ", moduleId, version: 1, count: 10 }],
   );
-  assert.deepEqual(site.manifest.assessments, []);
-  assert.deepEqual(site.manifest.lessons, []);
-  assert.equal(site.registry.quizPath(moduleId, "vi"), undefined);
+  assert.equal(site.manifest.assessments.length, 7);
+  assert.deepEqual(site.manifest.lessons.map(({ id }) => id).sort(), lessonIds);
+  assert.ok(site.registry.quizPath(moduleId, "vi"));
 });
 
-test("in-memory N01 snapshot rehearsal keeps scope, counts, exact sets and threshold", () => {
-  // All authoritative files stay draft. Only this local reference-model test
-  // promotes a copy in memory; this is not database/Auth acceptance.
-  const registry = createContentRegistry(
-    sources.content.map(({ source, data }) => ({
-      source,
-      data: { ...data, status: "published" },
-    })),
-  );
-  const questions = bank.map(({ translations: _, ...question }) => ({
-    ...question,
-    status: "published",
-  }));
-  const options = { registry, questions, now, random: () => 0 };
+test("published N01 snapshot keeps scope, counts, exact sets and threshold", () => {
+  const questions = bank.map(({ translations: _, ...question }) => question);
+  const options = { registry: site.registry, questions, now, random: () => 0 };
   for (const assessment of assessments) {
     if (assessment.purpose !== "LESSON_QUIZ") continue;
     const { lessonId } = assessment;

@@ -164,7 +164,14 @@ try {
     );
   const baseline = registrySnapshot();
   assert.equal(baseline.state.questionBankRevision, "0");
-  assert.equal(baseline.state.sourceRevision, fixture.sourceRevision);
+  const emptyRevisionFile = process.env.TESTERLAB_BROWSER_EMPTY_REVISION_FILE;
+  assert.match(
+    emptyRevisionFile,
+    /\/testerlab-browser-[A-Za-z0-9]{8}\/empty-revision\.txt$/u,
+  );
+  const baselineRevision = (await readFile(emptyRevisionFile, "utf8")).trim();
+  assert.match(baselineRevision, /^[a-f0-9]{40}$/u);
+  assert.equal(baseline.state.sourceRevision, baselineRevision);
   assert.equal(baseline.questionCount, 0);
 
   // The previous step committed an empty registry and rejected a stale

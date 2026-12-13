@@ -5,7 +5,7 @@ slug: "newbie"
 title: "Nền tảng CNTT và phần mềm"
 description: "Bắt đầu từ máy tính và hệ điều hành, không cần biết lập trình."
 order: 1
-status: "draft"
+status: "published"
 locale: "vi"
 group: "foundational-knowledge"
 ---

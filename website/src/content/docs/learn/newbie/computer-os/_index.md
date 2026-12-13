@@ -5,7 +5,7 @@ slug: "computer-os"
 title: "Máy tính và hệ điều hành"
 description: "Hiểu thiết bị, tài nguyên, tệp và quyền truy cập để ghi nhận vấn đề kiểm thử rõ ràng."
 order: 1
-status: "draft"
+status: "published"
 locale: "vi"
 domainId: "newbie"
 difficulty: "beginner"
