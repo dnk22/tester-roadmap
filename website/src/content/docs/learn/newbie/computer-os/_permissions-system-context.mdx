@@ -1,0 +1,92 @@
+---
+kind: "lesson"
+id: "newbie-n01-permissions-system-context"
+slug: "permissions-system-context"
+title: "Quyền truy cập và môi trường hệ thống"
+description: "Tách quyền tệp khỏi quyền trong ứng dụng và ghi bối cảnh đủ để người khác thử lại."
+order: 6
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n01"
+version: 1
+estimatedMinutes: 14
+difficulty: "beginner"
+references:
+  - title: "Quyền đọc và ghi đối với tệp và thư mục trên Mac"
+    url: "https://support.apple.com/en-gb/guide/mac-help/-mchlp1203/mac"
+    provider: "Apple Support"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "Tài khoản người dùng cục bộ trên Windows"
+    url: "https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/local-accounts"
+    provider: "Microsoft Learn"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-13"
+  - title: "Tìm thông tin về thiết bị Windows"
+    url: "https://support.microsoft.com/en-us/windows/experience/find-information-about-your-windows-device"
+    provider: "Microsoft Support"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-13"
+---
+
+import Term from "../../../../../features/learning/Term.astro";
+
+Bạn mở được ảnh mẫu nhưng không lưu được bản chỉnh sửa vào cùng vị trí. Việc đọc được tệp cho thấy một thao tác được phép hoặc đã thành công; nó không nói gì chắc chắn về quyền ghi.
+
+## Mục tiêu
+
+- Giải thích sự khác nhau giữa quyền đọc, ghi và quyền quản trị.
+- Phân biệt quyền đối với tệp trên máy với đăng nhập và phân quyền trong ứng dụng.
+- Ghi một thông báo thiếu quyền kèm môi trường và bước tái hiện an toàn.
+
+## Ba lớp cần tách khi quan sát
+
+<Term
+  term="Permission"
+  gloss="quyền làm một thao tác trên một đối tượng"
+  locale="vi"
+/>
+có phạm vi. Với tệp, **đọc** cho phép xem nội dung; **ghi** cho phép đổi hoặc
+lưu dữ liệu theo quyền áp dụng. Quyền tạo tệp mới có thể phụ thuộc thư mục đích.
+Ứng dụng cũng có thể cần được hệ điều hành cho phép tiếp cận một thư mục hoặc
+thiết bị.
+
+Tài khoản **người dùng tiêu chuẩn** dùng máy trong quyền được cấp; tài khoản **quản trị** có thể thay đổi nhiều thiết lập hệ thống hơn và vẫn có thể phải xác nhận riêng. Nó không đồng nghĩa với quyền không giới hạn. <Term term="Least privilege" gloss="chỉ cấp mức quyền cần cho công việc" locale="vi" /> giúp kết quả kiểm thử phản ánh cách người dùng bình thường làm việc. Không nâng quyền chỉ để làm thông báo biến mất.
+
+| Ví dụ                                                                       | Lớp cần phân biệt                                                                 |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Trình xem đọc ảnh được nhưng thao tác lưu vào thư mục chỉ đọc bị từ chối    | Quyền tệp/thư mục trên máy                                                        |
+| Ứng dụng không thấy ảnh trong thư viện khi quyền truy cập ảnh chưa được cấp | Quyền do hệ điều hành áp dụng cho ứng dụng                                        |
+| Bạn đã đăng nhập vào ứng dụng, nhưng không được sửa tài liệu người khác     | Xác thực cho biết bạn là ai; phân quyền trong ứng dụng quyết định bạn được làm gì |
+
+Bài này không yêu cầu đổi quyền, thử vượt hạn chế hay truy cập dữ liệu của người khác. Chỉ quan sát tệp mẫu và màn hình thông tin mà bạn được phép xem.
+
+## Từ “không có quyền” đến một báo cáo dùng được
+
+<Term
+  term="Environment"
+  gloss="môi trường xảy ra hiện tượng: máy, hệ điều hành và thiết lập liên quan"
+  locale="vi"
+/>
+giúp người khác lặp lại đúng điều kiện. Ghi loại thiết bị, hệ điều hành và phiên
+bản, phiên bản ứng dụng, ngôn ngữ/vùng nếu liên quan, loại tài khoản thử và vị
+trí lưu mẫu. Không ghi mật khẩu, email cá nhân, số sê-ri, tên người dùng trong
+đường dẫn hoặc nội dung riêng tư trên ảnh chụp.
+
+> **Ví dụ giả lập:** Máy Windows 11 24H2, ứng dụng mẫu 2.4, người dùng tiêu chuẩn, giao diện VI. Mở ảnh thử từ thư mục mẫu chỉ đọc rồi chọn Lưu đè. Mong đợi: ứng dụng giải thích không thể ghi và giữ nguyên tệp. Thực tế: xuất hiện “Access denied”; mở lại cho thấy tệp mẫu vẫn giữ nội dung cũ.
+
+Nếu đáng kiểm tra thêm, chọn **Lưu bản sao** sang thư mục mẫu được phép ghi và ghi kết quả riêng. Nếu bản sao lưu được, bạn có thêm bằng chứng khoanh vùng theo nơi lưu; đó chưa phải kết luận là hệ điều hành hay ứng dụng xử lý sai. Không đổi quyền của thư mục chỉ đọc để ép thao tác thành công.
+
+## Ghi nhớ
+
+- Quyền đọc, ghi, dùng thiết bị và quyền trong ứng dụng không phải một quyền chung.
+- Giữ nguyên quyền của người dùng thực tế; dùng dữ liệu mẫu, không nâng quyền.
+- Nêu rõ môi trường, bước thử, mong đợi, thực tế và phần còn là giả thuyết.

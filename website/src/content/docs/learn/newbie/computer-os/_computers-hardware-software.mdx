@@ -1,0 +1,100 @@
+---
+kind: "lesson"
+id: "newbie-n01-computers-hardware-software"
+slug: "computers-hardware-software"
+title: "Máy tính, phần cứng và phần mềm"
+description: "Đi theo một thao tác chụp ảnh để phân biệt thiết bị, hệ điều hành, ứng dụng và dữ liệu."
+order: 1
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n01"
+version: 1
+estimatedMinutes: 12
+difficulty: "beginner"
+references:
+  - title: "Bộ phận máy tính và cách chúng phối hợp"
+    url: "https://www.ibm.com/think/topics/hardware"
+    provider: "IBM"
+    type: "article"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-13"
+  - title: "Vai trò của hệ điều hành"
+    url: "https://www.ibm.com/think/topics/operating-systems"
+    provider: "IBM"
+    type: "article"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-13"
+---
+
+import Term from "../../../../../features/learning/Term.astro";
+import captureFlow from "../../../../../assets/learning/newbie/n01/capture-flow.svg";
+
+Bạn chạm nút chụp ảnh trên điện thoại. Ảnh xuất hiện ngay trên màn hình và có thể mở lại sau khi thoát ứng dụng. Đây là một kết quả quen thuộc, nhưng không phải chỉ có một bộ phận tạo ra kết quả đó.
+
+## Mục tiêu
+
+- Phân biệt phần cứng, phần mềm và dữ liệu.
+- Mô tả đầu vào, xử lý, đầu ra và lưu trữ trong một thao tác quen thuộc.
+- Viết một nhận xét kiểm thử mà không gán nguyên nhân khi chưa có bằng chứng.
+
+## Thiết bị, chương trình hay nội dung?
+
+<Term term="Hardware" gloss="phần cứng, các bộ phận vật lý" locale="vi" /> gồm
+màn hình, cảm biến camera, bộ xử lý và thiết bị lưu trữ. Bạn có thể thay một màn
+hình, nhưng không thể thay một quy tắc làm nét ảnh bằng cách chỉ đổi tên tệp.
+
+<Term
+  term="Software"
+  gloss="phần mềm, chương trình và các chỉ dẫn cho máy"
+  locale="vi"
+/>
+gồm hệ điều hành lẫn ứng dụng. Trong ví dụ này, hệ điều hành quản lý việc dùng
+camera và lưu tệp; ứng dụng Camera quyết định cách hiển thị nút chụp, xem trước
+và các lựa chọn chụp.
+
+<Term
+  term="Data"
+  gloss="dữ liệu được chương trình đọc, tạo hoặc lưu"
+  locale="vi"
+/>
+là tín hiệu camera nhận được, ảnh đã tạo và thông tin đi kèm ảnh. Ảnh được
+Camera tạo ra nhưng bản thân ảnh không phải ứng dụng Camera.
+
+| Nếu nói tới…                              | Đang nói về…                    |
+| ----------------------------------------- | ------------------------------- |
+| Camera vật lý trên điện thoại             | Phần cứng                       |
+| Android hoặc iOS trên thiết bị            | Hệ điều hành, một loại phần mềm |
+| Màn hình điều khiển trong ứng dụng Camera | Giao diện của ứng dụng          |
+| Tệp ảnh mà bạn mở lại                     | Dữ liệu                         |
+
+Từ “camera” có thể chỉ cả linh kiện lẫn ứng dụng. Khi báo lỗi, hãy ghi rõ “ứng dụng Camera” hoặc “camera sau” thay vì dùng tên chung.
+
+## Một ảnh đi qua những bước nào?
+
+1. **Đầu vào:** bạn chạm nút chụp; cảm biến camera nhận ánh sáng.
+2. **Xử lý:** thiết bị và phần mềm chuyển tín hiệu thành ảnh, có thể điều chỉnh sáng hoặc màu.
+3. **Đầu ra:** ứng dụng hiển thị ảnh xem trước.
+4. **Lưu trữ:** ảnh được ghi thành dữ liệu có thể mở lại, nếu thao tác lưu hoàn tất.
+
+<img
+  src={captureFlow.src}
+  width="360"
+  height="252"
+  alt="Minh họa chụp ảnh: chạm và nhận ánh sáng, xử lý tín hiệu, xem trước trên màn hình và ghi tệp để mở lại."
+/>
+
+Sơ đồ tách các vai trò để dễ hiểu; chương trình thực tế có thể xử lý các bước chồng lên nhau. **Xem được ảnh tức thời không chứng minh đã lưu được tệp.** Để kiểm tra lưu, thử mở lại ảnh từ thư viện mẫu sau khi rời màn hình chụp.
+
+## Ghi điều bạn nhìn thấy
+
+“Màn hình xem trước hiển thị ảnh, nhưng ảnh không có trong thư viện sau khi mở lại” là một kết quả người khác có thể kiểm tra. “Camera vật lý hỏng” là suy đoán; cùng hiện tượng có thể xuất phát từ đường lưu, quyền hoặc thao tác chưa hoàn tất. Hãy ghi máy, hệ điều hành, ứng dụng và bước kiểm tra trước khi nêu giả thuyết. Chỉ dùng ảnh mẫu không có thông tin riêng tư.
+
+## Ghi nhớ
+
+- Phần cứng là thiết bị; phần mềm là chương trình; dữ liệu là thứ chương trình xử lý.
+- Hệ điều hành không đồng nghĩa với ứng dụng đang mở.
+- Đầu ra nhìn thấy và dữ liệu đã lưu là hai điều cần kiểm tra riêng.

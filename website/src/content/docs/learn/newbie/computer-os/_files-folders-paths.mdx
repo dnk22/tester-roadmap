@@ -1,0 +1,98 @@
+---
+kind: "lesson"
+id: "newbie-n01-files-folders-paths"
+slug: "files-folders-paths"
+title: "Tệp, thư mục và đường dẫn"
+description: "Đọc đường dẫn tuyệt đối/tương đối và mô tả vấn đề đọc, ghi bằng dữ liệu mẫu."
+order: 4
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n01"
+version: 1
+estimatedMinutes: 14
+difficulty: "beginner"
+references:
+  - title: "Phần mở rộng tên tệp thường gặp trên Windows"
+    url: "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows"
+    provider: "Microsoft Support"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-13"
+  - title: "Định dạng đường dẫn tệp trên Windows"
+    url: "https://learn.microsoft.com/en-us/dotnet/standard/io/file-path-formats"
+    provider: "Microsoft Learn"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-13"
+---
+
+import Term from "../../../../../features/learning/Term.astro";
+import pathTree from "../../../../../assets/learning/newbie/n01/path-tree.svg";
+
+Bạn mở tệp `anh-mau.jpg` trong thư mục Tải xuống. Đồng nghiệp mở một tệp có cùng tên trong thư mục dự án nhưng không thấy cùng kết quả. Trước khi so sánh ứng dụng, hãy kiểm tra hai người có thật sự dùng cùng dữ liệu và vị trí hay không.
+
+## Mục tiêu
+
+- Phân biệt tệp, thư mục, phần mở rộng và thông tin mô tả tệp.
+- Đọc đường dẫn tuyệt đối và tương đối theo thư mục mốc.
+- Viết quan sát về đọc/ghi tệp mà không sửa hay xóa dữ liệu thật.
+
+## Tên gần đúng chưa đủ
+
+**Tệp** chứa dữ liệu; **thư mục** nhóm tệp và có thể chứa thư mục khác. <Term term="File extension" gloss="phần mở rộng sau dấu chấm cuối trong tên tệp" locale="vi" /> như `.jpg` hay `.txt` thường giúp hệ điều hành hoặc ứng dụng nhận diện cách mở. Tên `bao-cao.pdf.txt` có phần mở rộng cuối là `.txt`. Một số giao diện ẩn phần mở rộng, nên hãy kiểm tra tên đầy đủ trong phần thông tin của bản mẫu.
+
+Đổi tên `ghi-chu.txt` thành `ghi-chu.jpg` không tự biến văn bản thành ảnh. Nếu ứng dụng cần biết định dạng, cần xem nội dung bằng công cụ phù hợp; tệp hỏng và tệp khác định dạng cũng là hai khả năng khác nhau.
+
+<Term
+  term="Metadata"
+  gloss="thông tin mô tả tệp, không phải nội dung bên trong"
+  locale="vi"
+/>
+gồm kích thước và thời điểm sửa đổi. Hai tệp có cùng tên hoặc kích thước chưa
+chắc có nội dung giống nhau. Khi ghi bằng chứng, dùng tệp mẫu và không đưa đường
+dẫn chứa tên cá nhân vào báo cáo.
+
+## Đường dẫn trả lời “tệp nào, ở đâu?”
+
+<Term
+  term="Absolute path"
+  gloss="đường dẫn đầy đủ từ một mốc gốc"
+  locale="vi"
+/>
+xác định vị trí không cần biết thư mục đang đứng. Ví dụ Windows:
+`C:\TesterLab\mau\anh.jpg`. Ví dụ trên môi trường dạng Unix:
+`/tmp/testerlab/mau/anh.jpg`. Hai ví dụ chỉ minh họa cách viết, không phải đường
+dẫn bạn phải có.
+
+<Term
+  term="Relative path"
+  gloss="đường dẫn được đọc từ một thư mục mốc"
+  locale="vi"
+/>
+như `mau/anh.jpg` khi mốc là `testerlab/`. Đổi mốc thì kết quả đổi, dù chuỗi bạn
+viết giống hệt. Sơ đồ dùng tên chung, không phải dữ liệu thật.
+
+<img
+  src={pathTree.src}
+  width="360"
+  height="192"
+  alt="Thư mục testerlab chứa thư mục mau, bên trong có anh.jpg. Từ testerlab, đường dẫn tương đối là mau/anh.jpg."
+/>
+
+Dấu phân cách, ký tự được phép và cách phân biệt chữ hoa/thường tùy hệ thống tệp, thiết lập và ứng dụng. Không giả định `Anh.jpg` và `anh.jpg` luôn trỏ cùng tệp, cũng không khẳng định mọi máy cùng hệ điều hành đều xử lý hai tên đó giống nhau.
+
+## Đọc được không đồng nghĩa ghi được
+
+Một trình xem có thể mở ảnh từ thư mục bạn được phép đọc nhưng không ghi bản xuất vào thư mục đó. Nơi lưu còn ít dung lượng, đường dẫn không tồn tại hay tên không hợp lệ cũng có thể làm thao tác ghi thất bại.
+
+Với một thư mục mẫu bạn sở hữu, ghi riêng: bước mở, bước lưu bản sao, tên tệp, nơi lưu, dung lượng trống nếu liên quan và thông báo thấy được. “Mở ảnh thành công; Lưu bản sao vào thư mục mẫu báo không tìm thấy vị trí” rõ hơn “tệp bị hỏng”. Không ghi đè lên bản gốc để thử.
+
+## Ghi nhớ
+
+- Phần mở rộng là dấu hiệu về tên, không phải bằng chứng định dạng.
+- Đường dẫn tương đối cần mốc; quy tắc tên tệp phụ thuộc môi trường.
+- Vị trí, đọc, ghi và dung lượng cần được ghi nhận riêng.

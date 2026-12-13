@@ -1,0 +1,86 @@
+---
+kind: "lesson"
+id: "newbie-n01-operating-systems"
+slug: "operating-systems"
+title: "Hệ điều hành"
+description: "Nhận ra lớp quản lý tài nguyên, phân biệt phiên bản hệ điều hành và phiên bản ứng dụng."
+order: 3
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n01"
+version: 1
+estimatedMinutes: 12
+difficulty: "beginner"
+references:
+  - title: "Vai trò của hệ điều hành"
+    url: "https://www.ibm.com/think/topics/operating-systems"
+    provider: "IBM"
+    type: "article"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-13"
+  - title: "Tìm thông tin về thiết bị Windows"
+    url: "https://support.microsoft.com/en-us/windows/experience/find-information-about-your-windows-device"
+    provider: "Microsoft Support"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-13"
+---
+
+import Term from "../../../../../features/learning/Term.astro";
+
+Một ứng dụng xem ảnh cần đọc tệp và vẽ ảnh lên màn hình, nhưng không tự điều khiển trực tiếp mọi loại ổ đĩa hay màn hình. Hệ điều hành cung cấp cách dùng những tài nguyên đó và quyết định ứng dụng được làm gì.
+
+## Mục tiêu
+
+- Giải thích hai vai trò của hệ điều hành: quản lý tài nguyên và làm cầu nối.
+- Nhận biết một số hệ điều hành trên máy tính và thiết bị di động.
+- Tách phiên bản hệ điều hành, phiên bản ứng dụng và thiết lập khi ghi môi trường.
+
+## Điều gì xảy ra khi mở một tệp?
+
+<Term
+  term="Operating system (OS)"
+  gloss="hệ điều hành, phần mềm quản lý thiết bị và tài nguyên"
+  locale="vi"
+/>
+nhận yêu cầu từ ứng dụng, kiểm tra quyền đọc, sắp xếp việc sử dụng CPU và bộ
+nhớ, phối hợp với thiết bị lưu trữ và hiển thị. Ứng dụng quyết định dữ liệu nào
+cần hiển thị và người dùng tương tác ra sao.
+
+| Trong ví dụ mở ảnh                       | Trách nhiệm chính                                         |
+| ---------------------------------------- | --------------------------------------------------------- |
+| Bạn bấm nút phóng to                     | Ứng dụng nhận thao tác và tính cách hiển thị              |
+| Máy đọc tệp và vẽ lên màn hình           | Hệ điều hành điều phối truy cập tài nguyên và thiết bị    |
+| Tệp nằm ngoài nơi ứng dụng được phép đọc | Hệ điều hành hoặc môi trường chạy có thể từ chối truy cập |
+
+“Cầu nối” không có nghĩa hệ điều hành hiểu nội dung mọi ảnh: một ứng dụng vẫn cần hỗ trợ đúng định dạng. Trên cùng một máy, hai trình xem ảnh có thể xử lý một tệp khác nhau.
+
+## Nhận biết đúng môi trường
+
+Ví dụ máy tính dùng Windows, macOS hoặc một bản phân phối Linux như Ubuntu. Điện thoại có thể dùng Android hoặc iOS. Tên họ hệ điều hành chưa đủ để tái hiện: bản hệ điều hành, bản ứng dụng và thiết lập liên quan có thể khác nhau.
+
+- **Hệ điều hành:** trên Windows, vào **Settings → System → About** để xem thông tin hệ thống. Trên hệ khác, dùng mục thông tin thiết bị tương ứng.
+- **Ứng dụng:** tìm mục **About** hoặc thông tin phiên bản trong chính ứng dụng hay nguồn cài đặt. Không lấy số ở mục About của hệ điều hành thay cho bản ứng dụng.
+- **Thiết lập liên quan:** ngôn ngữ, cỡ chữ, thiết bị đầu vào hay quyền tệp có thể ảnh hưởng ca thử; ghi mục có liên quan, không ghi số sê-ri hay thông tin tài khoản.
+
+<Term
+  term="Compatibility"
+  gloss="khả năng ứng dụng hoạt động trong một môi trường cụ thể"
+  locale="vi"
+/>
+có thể phụ thuộc nền tảng, phiên bản tối thiểu hoặc tính năng cần có. Việc cài
+được một ứng dụng chưa chứng minh mọi chức năng đều chạy đúng.
+
+## Ví dụ khi kiểm thử
+
+Đừng ghi “bản mới bị lỗi trên máy tính”. Hãy ghi rõ: “Ứng dụng mẫu 2.4, Windows 11 24H2, giao diện tiếng Việt. Mở hộp chọn ảnh rồi nhấn Hủy: hộp đóng nhưng nút Mở không phản hồi.” Các số phiên bản trên chỉ là dữ liệu minh họa. Giữ nguyên tệp và thao tác khi so sánh môi trường khác. Nếu hiện tượng chỉ có ở một môi trường, đó là phạm vi tái hiện, chưa phải bằng chứng hệ điều hành gây lỗi.
+
+## Ghi nhớ
+
+- Hệ điều hành điều phối tài nguyên và cung cấp dịch vụ; ứng dụng giải quyết tác vụ người dùng.
+- Tên thiết bị, phiên bản hệ điều hành và phiên bản ứng dụng là ba dữ kiện khác nhau.
+- Ghi thiết lập có liên quan và khoanh vùng nơi tái hiện trước khi kết luận.
