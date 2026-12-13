@@ -47,7 +47,7 @@ const exclusive = "select private.lock_content_publication_exclusive();";
 const timeout = setTimeout(() => {
   a.terminate();
   b.terminate();
-}, 25_000);
+}, 45_000);
 
 async function lockWaitsThenAcquires(holderRelease, contender, contenderPid) {
   // Start the request on B; A proves it is queued before releasing.
@@ -190,6 +190,62 @@ try {
       + "' and content_digest='" + digest + "' and question_bank_revision=0 returning registry_key;"), "singleton");
   }
 
+
+  // Each actual current-contract entry waits behind a different committed
+  // state change. An invalidated request may not leave progress, a receipt,
+  // a fixed assignment or a spent registration grant.
+  const lockActor = "00000000-0000-4000-8000-000000064001";
+  const proof = "a".repeat(43);
+  const historical = "0".repeat(64);
+  assert.equal(await a.query("select count(*) from private.content_registry_state;"), "0");
+  await a.query("reset role; insert into auth.users(id) values ('" + lockActor + "'); set role postgres;");
+  try {
+    await a.query(
+      "insert into private.content_registry_state(schema_version,content_digest,source_revision,synced_at) " +
+      "values(1,'" + historical + "',repeat('8',40),now()); " +
+      "insert into private.user_import_state(user_id,eligible_until,registration_proof_hash) values ('" +
+      lockActor + "',now()+interval '10 minutes','" +
+      createHash("sha256").update(proof,"utf8").digest("hex") + "');",
+    );
+    const argsFor = (digest) => "1,'" + digest + "'";
+    const reads = [
+      ["anon", "Guest grade", (d) => `api.grade_quiz('[{"questionId":"lock-question","questionVersion":1,"selectedAnswerIds":["a"]}]',${argsFor(d)})`],
+      ["authenticated", "Account create", (d) => `api.create_quiz_assignment('00000000-0000-4000-8000-000000064201','{"purpose":"LESSON_QUIZ","lessonId":"lock-lesson"}',${argsFor(d)})`],
+      ["authenticated", "Practice submit", (d) => `api.submit_practice('00000000-0000-4000-8000-000000064202','lock-practice',1,1,now(),'{"observed":["cpu"],"confirmed":true}',${argsFor(d)})`],
+      ["authenticated", "Guest Import", (d) => `api.import_guest_data('00000000-0000-4000-8000-000000064203','${proof}',2,'{}',${argsFor(d)})`],
+      ["authenticated", "Account bootstrap", (d) => `api.get_bootstrap(${argsFor(d)})`],
+      ["authenticated", "Account summary", (d) => `api.get_progress_summary('GLOBAL','global',${argsFor(d)})`],
+    ];
+    let previous = historical;
+    for (const [role, label, call] of reads) {
+      await b.query("reset role; set role " + role + "; set request.jwt.claims = '" +
+        JSON.stringify(role === "anon" ? { role } : { role, sub: lockActor }) + "';");
+      const next = createHash("sha256").update(label,"utf8").digest("hex");
+      await a.query("begin; " + exclusive + "update private.content_registry_state " +
+        "set content_digest='" + next + "' where registry_key='singleton';");
+      const denied = "do $fixture$ begin perform " + call(previous) + "; " +
+        "raise exception 'read or write accepted a stale expectation'; " +
+        "exception when raise_exception then if sqlerrm <> 'CONTENT_NOT_READY' then raise; end if; " +
+        "end $fixture$;";
+      await lockWaitsThenAcquires("commit;", denied, bPid);
+      await b.query("rollback;");
+      assert.equal(await a.query(
+        "select (select count(*) from private.operation_receipts) + " +
+        "(select count(*) from private.quiz_assignments) + " +
+        "(select count(*) from platform.practice_attempts) + " +
+        "(select count(*) from platform.lesson_progress);"
+      ), "0", label + " left a side effect");
+      assert.equal(await a.query("select status from private.user_import_state where user_id='" + lockActor + "';"),
+        "ELIGIBLE", label + " spent the one-shot grant");
+      console.log("PASS " + label + " waits, then rejects the stale build without a write");
+      previous = next;
+    }
+    const fresh = JSON.parse(await b.query("select api.get_bootstrap(" + argsFor(previous) + ");"));
+    assert.deepEqual(fresh.lessonStatusMap, {});
+  } finally {
+    await a.query("delete from private.content_registry_state where source_revision=repeat('8',40); " +
+      "reset role; delete from auth.users where id='" + lockActor + "';");
+  }
 } finally {
   clearTimeout(timeout);
   a.close();

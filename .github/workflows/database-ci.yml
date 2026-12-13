@@ -7,14 +7,21 @@ on:
       - "supabase/**"
       - "sources/specifications/be-02-user-data-foundation.md"
       - "sources/specifications/be-02/**"
-      - "website/src/content/docs/learn/demo*"
-      - "website/src/content/questions/demo-request.json"
-      - "website/src/content/practices/demo-range.json"
+      - "website/src/content/**"
+      - "website/src/content.config.ts"
+      - "website/src/features/content/**"
+      - "website/src/features/quiz/**"
+      - "website/src/features/practice/**"
+      - "website/src/features/learning/**"
+      - "website/scripts/content/**"
+      - "website/tests/fixtures/**"
+      - "website/astro.config.mjs"
+      - "website/package.json"
+      - "website/pnpm-lock.yaml"
       - "website/src/features/auth/**"
       - "website/src/features/data-core/**"
-      - "website/src/labs/checkQuantity.ts"
-      - "website/scripts/verify-demo-registry.mjs"
-      - "website/src/config/curriculum.ts"
+      - "website/src/i18n/**"
+      - "website/src/pages/**"
       - ".github/workflows/database-ci.yml"
   push:
     branches: [main, dev]
@@ -31,15 +38,20 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        prefix: [0, 11, 12]
+    env:
+      TESTERLAB_DB_START_PREFIX: ${{ matrix.prefix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0 # Immutable test contracts for the 11/12-prefix jobs.
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: website/.node-version
-      - name: Check demo SQL against source data
-        run: node website/scripts/verify-demo-registry.mjs
-      - name: Replay migrations, run pgTAP and check Advisors on an isolated database
+      - name: Replay or upgrade, verify target pgTAP, locks and Advisors on an isolated database
         run: bash supabase/ci/run-database-ci.sh

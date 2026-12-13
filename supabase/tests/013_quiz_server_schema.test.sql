@@ -41,9 +41,12 @@ select lives_ok($q$insert into platform.module_quiz_passes
   (user_id,module_id,assessment_version,passed_at,attempt_id) values
   ('00000000-0000-4000-8000-000000040300','fixture-module',2,now(),'00000000-0000-4000-8000-000000040304')$q$,
   'module pass does not require the historical attempt to remain stored');
-select is((select count(*)::integer from pg_class c join pg_namespace n on n.oid = c.relnamespace
-  where n.nspname in ('platform','private') and c.relkind = 'r'),
-  23,'intermediate schema has two new tables before coordinated demo retirement');
+select ok((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
+  where n.nspname in ('platform','private') and c.relkind = 'r') = 22
+  and to_regclass('private.quiz_assignments') is not null
+  and to_regclass('platform.module_quiz_passes') is not null
+  and to_regclass('private.demo_content_registry') is null,
+  'both quiz tables exist within the final 22 after guarded Demo retirement');
 
 select * from finish();
 rollback;

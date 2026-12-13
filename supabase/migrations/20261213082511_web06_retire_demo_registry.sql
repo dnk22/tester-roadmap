@@ -5,6 +5,9 @@ declare
   row_count integer;
   seed_digest text;
 begin
+  -- Match the bounded current-content RPCs and abort rather than keeping a
+  -- cutover transaction waiting on stale readers indefinitely.
+  perform pg_catalog.set_config('lock_timeout', '3s', true);
   perform private.lock_content_publication_exclusive();
   lock table private.demo_content_registry in access exclusive mode nowait;
 
@@ -36,7 +39,7 @@ begin
     select from pg_catalog.pg_proc p
     join pg_catalog.pg_namespace n on n.oid = p.pronamespace
     where n.nspname in ('api', 'platform', 'private')
-      and p.prosrc ~ '\mdemo_content_registry\M'
+      and p.prosrc ~* '\mdemo_content_registry\M'
   ) then
     raise exception using errcode = 'P0001', message = 'DEMO_REGISTRY_CONSUMER_REMAINS',
       detail = 'An application function still references the legacy registry. Nothing was dropped.';
