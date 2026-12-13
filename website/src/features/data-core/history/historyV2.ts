@@ -1,4 +1,5 @@
 import { z } from "astro/zod";
+import { isExactSelection } from "../../../utils/exactSelection.ts";
 import { semanticVersionSchema } from "../../content/contentSchemas.ts";
 import {
   MAX_QUIZ_QUESTIONS,
@@ -127,7 +128,9 @@ function validAttempt(row: AttemptFacts) {
       return (
         (snapshot.type !== "SINGLE_CHOICE" ||
           answer.selectedAnswerIds.length === 1) &&
-        answer.selectedAnswerIds.every((id) => known.has(id))
+        answer.selectedAnswerIds.every((id) => known.has(id)) &&
+        answer.isCorrect ===
+          isExactSelection(snapshot.correctAnswerIds, answer.selectedAnswerIds)
       );
     })
   );

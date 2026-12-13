@@ -45,6 +45,7 @@ test("fixed Account presentation keeps original Markdown and both presentation v
   const en = question.translations.en;
   for (const translated of [
     { ...en, translatedFromVersion: 1 },
+    { ...en, options: [...en.options].reverse() },
     { ...en, options: [{ id: "other", content: "Other" }, en.options[1]] },
     { ...en, explanation: "not allowed in presentation" },
   ]) {
@@ -91,6 +92,37 @@ test("Account retains original bilingual detail; Guest and compact detail do not
     answers: [answer],
   };
   assert.deepEqual(accountQuizHistorySchema.parse(attempt), attempt);
+  assert.equal(
+    accountQuizHistorySchema.safeParse({
+      ...attempt,
+      correctAnswers: 0,
+      incorrectAnswers: 1,
+      answers: [{ ...answer, isCorrect: false }],
+    }).success,
+    false,
+  );
+  assert.equal(
+    accountQuizHistorySchema.safeParse({
+      ...attempt,
+      answers: [
+        {
+          ...answer,
+          questionSnapshot: {
+            ...answer.questionSnapshot,
+            translations: {
+              en: {
+                ...answer.questionSnapshot.translations.en,
+                options: [
+                  ...answer.questionSnapshot.translations.en.options,
+                ].reverse(),
+              },
+            },
+          },
+        },
+      ],
+    }).success,
+    false,
+  );
   assert.equal(
     accountQuizHistorySchema.safeParse({
       ...attempt,

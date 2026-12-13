@@ -87,7 +87,7 @@ from public, anon, authenticated, service_role, testerlab_writer, testerlab_regi
 -- Never infer a target purpose, position, or original snapshot from demo rows.
 -- This guard runs under locks in the same migration transaction as the DDL.
 lock table platform.question_progress, platform.quiz_attempts, platform.quiz_attempt_answers,
-  private.operation_receipts in access exclusive mode;
+  private.operation_receipts in access exclusive mode nowait;
 do $migration$
 begin
   if exists (select from platform.question_progress)
@@ -828,3 +828,540 @@ grant create on schema private to testerlab_quiz_grader;
 alter function private.grade_guest_quiz_impl(jsonb,integer,text) owner to testerlab_quiz_grader;
 revoke create on schema private from testerlab_quiz_grader;
 revoke testerlab_quiz_grader from current_user;
+
+-- Account can sample current eligible questions for a server-owned snapshot.
+-- Permission is never granted to the browser, and no scope reads User Data as another UID.
+grant select (id,status) on platform.content_domains to testerlab_writer;
+grant select (id,domain_id,status) on platform.content_modules to testerlab_writer;
+grant select (id,module_id,status) on platform.content_lessons to testerlab_writer;
+grant select (registry_key,schema_version,content_digest) on private.content_registry_state to testerlab_writer;
+grant select (id,lesson_id,question_type,difficulty,version,content,options,correct_answer_ids,
+  explanation,"references",translations,status) on platform.question_bank to testerlab_writer;
+grant select (purpose,lesson_id,module_id,version,question_count)
+  on platform.assessment_definitions to testerlab_writer;
+alter policy question_reader_published_domain on platform.content_domains
+  to testerlab_question_reader, testerlab_quiz_grader, testerlab_writer;
+alter policy question_reader_published_module on platform.content_modules
+  to testerlab_question_reader, testerlab_quiz_grader, testerlab_writer;
+alter policy question_reader_published_lesson on platform.content_lessons
+  to testerlab_question_reader, testerlab_quiz_grader, testerlab_writer;
+alter policy question_reader_active_state on private.content_registry_state
+  to testerlab_question_reader, testerlab_quiz_grader, testerlab_writer;
+alter policy question_reader_published_question on platform.question_bank
+  to testerlab_question_reader, testerlab_quiz_grader, testerlab_writer;
+create policy quiz_writer_available_assessment on platform.assessment_definitions
+for select to testerlab_writer using (
+  (purpose = 'LESSON_QUIZ' and exists (select from platform.content_lessons l where l.id = lesson_id))
+  or (purpose = 'MODULE_QUIZ' and exists (select from platform.content_modules m where m.id = module_id))
+);
+
+create function private.normalized_quiz_create_request(p_request jsonb)
+returns jsonb language plpgsql immutable security invoker set search_path = ''
+as $$
+declare
+  purpose text := p_request->>'purpose';
+  mode text := p_request->>'mode';
+  requested_count jsonb := p_request->'count';
+begin
+  if jsonb_typeof(p_request) is distinct from 'object'
+    or octet_length(convert_to(p_request::text,'UTF8')) > 2048 then
+    raise exception using errcode = '22023', message = 'VALIDATION_ERROR';
+  end if;
+  if purpose = 'LESSON_QUIZ' then
+    if p_request - array['purpose','lessonId'] = '{}'::jsonb
+      and jsonb_typeof(p_request->'lessonId') = 'string'
+      and private.is_question_bank_id(p_request->>'lessonId') then return p_request; end if;
+  elsif purpose = 'MODULE_QUIZ' then
+    if p_request - array['purpose','moduleId'] = '{}'::jsonb
+      and jsonb_typeof(p_request->'moduleId') = 'string'
+      and private.is_question_bank_id(p_request->>'moduleId') then return p_request; end if;
+  elsif purpose = 'CUSTOM_QUIZ' and p_request - array['purpose','scope','mode','count'] = '{}'::jsonb
+    and mode in ('RANDOM','ALL','UNANSWERED','INCORRECT','BOOKMARKED') then
+    perform private.validate_question_bank_scope(p_request->'scope');
+    if requested_count = '"ALL"'::jsonb then return p_request; end if;
+    if mode <> 'ALL' and jsonb_typeof(requested_count) = 'number'
+      and requested_count in ('5'::jsonb,'10'::jsonb,'20'::jsonb,'30'::jsonb,'50'::jsonb) then
+      return jsonb_set(p_request, '{count}', to_jsonb((p_request->>'count')::numeric::integer));
+    end if;
+  end if;
+  raise exception using errcode = '22023', message = 'VALIDATION_ERROR';
+end
+$$;
+
+create function private.account_quiz_assignment_dto(p_assignment private.quiz_assignments)
+returns jsonb language sql stable security invoker set search_path = '' set timezone = 'UTC'
+return jsonb_build_object(
+  'attemptId', p_assignment.id, 'purpose', p_assignment.purpose,
+  'scope', jsonb_build_object('scopeType', p_assignment.scope_type, 'scopeId', p_assignment.scope_id),
+  'mode', p_assignment.quiz_mode, 'assessmentVersion', p_assignment.assessment_version,
+  'questions', (select jsonb_agg(private.quiz_assignment_question(q) order by n)
+    from jsonb_array_elements(p_assignment.question_snapshot) with ordinality as item(q,n)),
+  'createdAt', p_assignment.created_at, 'expiresAt', p_assignment.expires_at
+);
+
+-- Invoked only after the enclosing path authenticates the actor. Foreign and
+-- absent rows have the same result; only an owned receipt can explain absence.
+create function private.require_fixed_quiz_assignment(p_actor uuid,p_attempt uuid,p_now timestamptz)
+returns private.quiz_assignments language plpgsql stable security invoker set search_path = ''
+as $$
+declare a private.quiz_assignments%rowtype;
+begin
+  select * into a from private.quiz_assignments
+    where id = p_attempt and user_id = p_actor;
+  if not found then
+    if exists (select from private.operation_receipts
+      where user_id = p_actor and operation_id = p_attempt
+        and operation_stage = 'MUTATION' and operation_type = 'SUBMIT_QUIZ') then
+      raise exception using errcode = 'P0001', message = 'ALREADY_SUBMITTED';
+    end if;
+    if exists (select from private.operation_receipts
+      where user_id = p_actor and operation_id = p_attempt and operation_stage = 'QUIZ_CREATE') then
+      raise exception using errcode = 'P0001', message = 'ASSIGNMENT_UNAVAILABLE';
+    end if;
+    raise exception using errcode = 'P0001', message = 'NOT_FOUND';
+  end if;
+  if a.revoked_at is not null then
+    raise exception using errcode = 'P0001', message = 'ASSIGNMENT_REVOKED';
+  end if;
+  if a.expires_at <= p_now then
+    raise exception using errcode = 'P0001', message = 'ASSIGNMENT_EXPIRED';
+  end if;
+  return a;
+end
+$$;
+
+create function private.pick_account_quiz_questions(
+  p_actor uuid,p_scope_type text,p_scope_id text,p_mode text,p_count integer,p_required_lessons integer
+)
+returns jsonb language plpgsql volatile security invoker set search_path = ''
+as $$
+declare
+  selected_ids text[];
+  eligible_lessons integer;
+  snapshot jsonb;
+begin
+  -- Keep the metadata pool separate from reading the chosen grading snapshots.
+  -- For designated module quizzes the first item per published lesson is mandatory.
+  with pool as materialized (
+    select q.id, q.lesson_id, random() as pick_order
+    from platform.question_bank q
+    join platform.content_lessons l on l.id=q.lesson_id
+    join platform.content_modules m on m.id=l.module_id
+    where (p_scope_type='GLOBAL' or (p_scope_type='DOMAIN' and m.domain_id=p_scope_id)
+      or (p_scope_type='MODULE' and m.id=p_scope_id) or (p_scope_type='LESSON' and l.id=p_scope_id))
+      and (p_mode in ('RANDOM','ALL')
+        or (p_mode='UNANSWERED' and not exists (
+          select from platform.question_progress progress
+          where progress.user_id=p_actor and progress.question_id=q.id
+        ))
+        or (p_mode='INCORRECT' and exists (
+          select from platform.question_progress progress
+          where progress.user_id=p_actor and progress.question_id=q.id and progress.last_result='INCORRECT'
+        ))
+        or (p_mode='BOOKMARKED' and exists (
+          select from platform.bookmarks b
+          where b.user_id=p_actor and b.target_type='QUESTION' and b.target_id=q.id
+        )))
+  ), ranked as (
+    select id, pick_order, row_number() over (partition by lesson_id order by pick_order,id) as lesson_rank
+    from pool
+  ), picked as (
+    select id,pick_order from ranked
+    order by (p_required_lessons > 0 and lesson_rank = 1) desc,pick_order,id
+    limit coalesce(p_count,200)
+  )
+  select (select array_agg(id order by pick_order,id) from picked),
+         (select count(distinct lesson_id)::integer from pool)
+    into selected_ids,eligible_lessons;
+
+  if coalesce(cardinality(selected_ids),0) = 0
+    or (p_count is not null and cardinality(selected_ids) <> p_count)
+    or (p_required_lessons > 0 and eligible_lessons <> p_required_lessons) then
+    raise exception using errcode = 'P0001', message = 'INSUFFICIENT_QUESTIONS';
+  end if;
+  select jsonb_agg(private.build_quiz_question_snapshot(
+    q.id,q.lesson_id,q.question_type,q.difficulty,q.version,q.content,q.options,
+    q.correct_answer_ids,q.explanation,q."references",q.translations
+  ) order by picked.position) into snapshot
+  from unnest(selected_ids) with ordinality as picked(id,position)
+  join platform.question_bank q on q.id=picked.id collate "C";
+  if jsonb_array_length(snapshot) <> cardinality(selected_ids)
+    or octet_length(convert_to(snapshot::text,'UTF8')) > 2097152 then
+    raise exception using errcode = '22023', message = 'VALIDATION_ERROR';
+  end if;
+  return snapshot;
+end
+$$;
+
+create function private.create_account_quiz_assignment_impl(
+  p_attempt_id uuid,p_request jsonb,p_expected_schema_version integer,p_expected_content_digest text
+)
+returns jsonb language plpgsql volatile security definer
+set search_path = '' set timezone = 'UTC' set lock_timeout = '3s'
+as $$
+declare
+  actor uuid := private.require_learning_actor();
+  request jsonb := private.normalized_quiz_create_request(p_request);
+  purpose text := request->>'purpose';
+  scope_type text;
+  scope_id text;
+  mode text := 'RANDOM';
+  version integer;
+  item_count integer;
+  required_lessons integer := 0;
+  accepted_at timestamptz;
+  snapshot jsonb;
+  hash text;
+  prior private.operation_receipts%rowtype;
+  assignment private.quiz_assignments%rowtype;
+  response jsonb;
+begin
+  if p_attempt_id is null then
+    raise exception using errcode = '22023', message = 'VALIDATION_ERROR';
+  end if;
+  hash := encode(sha256(convert_to(jsonb_build_object(
+    'operation','CREATE_QUIZ_ASSIGNMENT','request',request
+  )::text,'UTF8')),'hex');
+  perform private.lock_content_publication_shared();
+  perform pg_advisory_xact_lock(hashtextextended('testerlab:user:'||actor::text,0));
+  accepted_at := clock_timestamp();
+
+  select * into prior from private.operation_receipts r
+    where r.user_id=actor and r.operation_id=p_attempt_id and r.operation_stage='QUIZ_CREATE';
+  if found then
+    if prior.payload_hash <> hash then
+      raise exception using errcode = 'P0001', message = 'OPERATION_CONFLICT';
+    end if;
+    assignment := private.require_fixed_quiz_assignment(actor,p_attempt_id,accepted_at);
+    return private.account_quiz_assignment_dto(assignment);
+  end if;
+  select * into prior from private.operation_receipts r
+    where r.user_id=actor and r.operation_id=p_attempt_id and r.operation_stage='MUTATION';
+  if found then
+    if prior.operation_type='SUBMIT_QUIZ' then
+      raise exception using errcode = 'P0001', message = 'ALREADY_SUBMITTED';
+    end if;
+    raise exception using errcode = 'P0001', message = 'OPERATION_CONFLICT';
+  end if;
+
+  perform private.require_quiz_content(p_expected_schema_version,p_expected_content_digest);
+  if purpose = 'LESSON_QUIZ' then
+    scope_type := 'LESSON';
+    scope_id := request->>'lessonId';
+    select a.version,a.question_count into version,item_count
+    from platform.assessment_definitions a where a.lesson_id=scope_id and a.purpose='LESSON_QUIZ';
+    if not found then raise exception using errcode='P0001',message='CONTENT_NOT_FOUND'; end if;
+  elsif purpose = 'MODULE_QUIZ' then
+    scope_type := 'MODULE';
+    scope_id := request->>'moduleId';
+    select a.version,a.question_count into version,item_count
+    from platform.assessment_definitions a where a.module_id=scope_id and a.purpose='MODULE_QUIZ';
+    if not found then raise exception using errcode='P0001',message='CONTENT_NOT_FOUND'; end if;
+    select count(*)::integer into required_lessons
+    from platform.content_lessons l where l.module_id=scope_id;
+    if required_lessons not between 1 and 200 then
+      raise exception using errcode='P0001',message='INSUFFICIENT_QUESTIONS';
+    end if;
+    item_count := greatest(item_count,required_lessons);
+  else
+    scope_type := request #>> '{scope,scopeType}';
+    scope_id := request #>> '{scope,scopeId}';
+    mode := request->>'mode';
+    if request->>'count' <> 'ALL' then item_count := (request->>'count')::integer; end if;
+    if (scope_type='DOMAIN' and not exists (select from platform.content_domains d where d.id=scope_id))
+      or (scope_type='MODULE' and not exists (select from platform.content_modules m where m.id=scope_id))
+      or (scope_type='LESSON' and not exists (select from platform.content_lessons l where l.id=scope_id)) then
+      raise exception using errcode='P0001',message='CONTENT_NOT_FOUND';
+    end if;
+  end if;
+  delete from private.quiz_assignments a
+  where a.user_id=actor and a.id in (
+    select stale.id from private.quiz_assignments stale
+    where stale.user_id=actor and (stale.expires_at <= accepted_at or stale.revoked_at is not null)
+    order by stale.expires_at,stale.id limit 20
+  );
+  if (select count(*) from private.quiz_assignments a where a.user_id=actor
+    and a.expires_at > accepted_at and a.revoked_at is null) >= 20 then
+    raise exception using errcode='P0001',message='ASSIGNMENT_LIMIT_REACHED';
+  end if;
+
+  snapshot := private.pick_account_quiz_questions(actor,scope_type,scope_id,mode,item_count,required_lessons);
+  insert into private.quiz_assignments (
+    id,user_id,purpose,scope_type,scope_id,quiz_mode,assessment_version,question_snapshot,created_at,expires_at
+  ) values (
+    p_attempt_id,actor,purpose,scope_type,scope_id,mode,version,snapshot,accepted_at,accepted_at+interval '168 hours'
+  ) on conflict (id) do nothing returning * into assignment;
+  if not found then raise exception using errcode='P0001',message='OPERATION_CONFLICT'; end if;
+  response := private.account_quiz_assignment_dto(assignment);
+  if octet_length(convert_to((response || jsonb_build_object('questions',snapshot))::text,'UTF8')) > 2097152 then
+    raise exception using errcode='22023',message='VALIDATION_ERROR';
+  end if;
+  update private.user_import_state set status='EXPIRED' where user_id=actor and status='ELIGIBLE';
+  insert into private.operation_receipts (
+    user_id,operation_id,operation_stage,operation_type,payload_hash,processed_at,result_reference
+  ) values (actor,p_attempt_id,'QUIZ_CREATE','CREATE_QUIZ_ASSIGNMENT',hash,accepted_at,p_attempt_id);
+  return response;
+end
+$$;
+
+create function private.get_account_quiz_assignment_impl(p_attempt_id uuid)
+returns jsonb language plpgsql stable security definer set search_path = '' set timezone = 'UTC'
+as $$
+declare actor uuid := private.require_learning_actor();
+begin
+  if p_attempt_id is null then raise exception using errcode='22023',message='VALIDATION_ERROR'; end if;
+  return private.account_quiz_assignment_dto(
+    private.require_fixed_quiz_assignment(actor,p_attempt_id,statement_timestamp())
+  );
+end
+$$;
+
+create function api.create_quiz_assignment(
+  p_attempt_id uuid,p_request jsonb,p_expected_schema_version integer,p_expected_content_digest text
+)
+returns jsonb language sql volatile security invoker set search_path = ''
+return private.create_account_quiz_assignment_impl(
+  p_attempt_id,p_request,p_expected_schema_version,p_expected_content_digest
+);
+create function api.get_quiz_assignment(p_attempt_id uuid)
+returns jsonb language sql stable security invoker set search_path = ''
+return private.get_account_quiz_assignment_impl(p_attempt_id);
+
+revoke all on function private.normalized_quiz_create_request(jsonb),
+  private.account_quiz_assignment_dto(private.quiz_assignments),private.require_fixed_quiz_assignment(uuid,uuid,timestamptz),
+  private.pick_account_quiz_questions(uuid,text,text,text,integer,integer),
+  private.create_account_quiz_assignment_impl(uuid,jsonb,integer,text),
+  private.get_account_quiz_assignment_impl(uuid),
+  api.create_quiz_assignment(uuid,jsonb,integer,text),api.get_quiz_assignment(uuid)
+from public,anon,authenticated,service_role,testerlab_registration_writer,testerlab_question_reader,testerlab_quiz_grader;
+grant execute on function private.normalized_quiz_create_request(jsonb),
+  private.validate_question_bank_scope(jsonb),private.require_quiz_content(integer,text),
+  private.account_quiz_assignment_dto(private.quiz_assignments),private.require_fixed_quiz_assignment(uuid,uuid,timestamptz),
+  private.pick_account_quiz_questions(uuid,text,text,text,integer,integer),
+  private.build_quiz_question_snapshot(text,text,text,text,integer,text,jsonb,jsonb,text,jsonb,jsonb),
+  private.question_bank_presentation(text,text,text,text,integer,text,jsonb,jsonb),
+  private.quiz_assignment_question(jsonb),private.lock_content_publication_shared()
+to testerlab_writer;
+grant execute on function private.create_account_quiz_assignment_impl(uuid,jsonb,integer,text),
+  private.get_account_quiz_assignment_impl(uuid),
+  api.create_quiz_assignment(uuid,jsonb,integer,text),api.get_quiz_assignment(uuid)
+to authenticated;
+
+grant testerlab_writer to current_user;
+grant create on schema private to testerlab_writer;
+alter function private.create_account_quiz_assignment_impl(uuid,jsonb,integer,text) owner to testerlab_writer;
+alter function private.get_account_quiz_assignment_impl(uuid) owner to testerlab_writer;
+revoke create on schema private from testerlab_writer;
+revoke testerlab_writer from current_user;
+
+create function private.normalized_quiz_submit_answers(p_answers jsonb)
+returns jsonb language plpgsql immutable security invoker set search_path = ''
+as $$
+begin
+  if jsonb_typeof(p_answers) is distinct from 'array' then
+    raise exception using errcode='22023',message='VALIDATION_ERROR';
+  end if;
+  if jsonb_array_length(p_answers) not between 1 and 200
+    or octet_length(convert_to(p_answers::text,'UTF8')) > 2097152
+    or exists (
+      select from jsonb_array_elements(p_answers) as input(answer)
+      where case when jsonb_typeof(answer) = 'object' then
+        answer - array['questionId','selectedAnswerIds'] <> '{}'::jsonb
+        or jsonb_typeof(answer->'questionId') is distinct from 'string'
+        or not private.is_question_bank_id(answer->>'questionId')
+        or case when jsonb_typeof(answer->'selectedAnswerIds') = 'array' then
+          jsonb_array_length(answer->'selectedAnswerIds') = 0
+          or exists (
+            select from jsonb_array_elements(answer->'selectedAnswerIds') as item(id)
+            where jsonb_typeof(id) <> 'string' or not private.is_question_bank_id(id #>> '{}')
+          )
+          or (select count(distinct id) from jsonb_array_elements(answer->'selectedAnswerIds') as item(id))
+            <> jsonb_array_length(answer->'selectedAnswerIds')
+        else true end
+      else true end
+    ) or (select count(distinct answer->>'questionId') from jsonb_array_elements(p_answers) as input(answer))
+      <> jsonb_array_length(p_answers) then
+    raise exception using errcode='22023',message='VALIDATION_ERROR';
+  end if;
+  -- Sorting is only for idempotency. Submission history uses assignment position.
+  return (
+    select jsonb_object_agg(answer->>'questionId',(select jsonb_agg(id order by id collate "C")
+      from jsonb_array_elements_text(answer->'selectedAnswerIds') as item(id)))
+    from jsonb_array_elements(p_answers) as input(answer)
+  );
+end
+$$;
+
+create function private.submit_account_quiz_impl(p_attempt_id uuid,p_answers jsonb)
+returns jsonb language plpgsql volatile security definer
+set search_path = '' set timezone = 'UTC' set lock_timeout = '3s'
+as $$
+declare
+  actor uuid := private.require_learning_actor();
+  choices jsonb := private.normalized_quiz_submit_answers(p_answers);
+  hash text;
+  accepted_at timestamptz;
+  prior private.operation_receipts%rowtype;
+  assignment private.quiz_assignments%rowtype;
+  question jsonb;
+  result jsonb;
+  feedback jsonb[] := '{}';
+  response jsonb;
+  position integer := 0;
+  total_questions integer;
+  correct integer := 0;
+  passed boolean;
+  lesson_completed boolean := false;
+  history_limit integer;
+begin
+  if p_attempt_id is null then raise exception using errcode='22023',message='VALIDATION_ERROR'; end if;
+  hash := encode(sha256(convert_to(jsonb_build_object('operation','SUBMIT_QUIZ','answers',choices)::text,'UTF8')),'hex');
+  perform private.lock_content_publication_shared();
+  perform pg_advisory_xact_lock(hashtextextended('testerlab:user:'||actor::text,0));
+  accepted_at := clock_timestamp();
+
+  select * into prior from private.operation_receipts r
+    where r.user_id=actor and r.operation_id=p_attempt_id and r.operation_stage='MUTATION';
+  if found then
+    if prior.operation_type <> 'SUBMIT_QUIZ' or prior.payload_hash <> hash then
+      raise exception using errcode='P0001',message='OPERATION_CONFLICT';
+    end if;
+    return jsonb_build_object('status','ALREADY_PROCESSED','operationId',p_attempt_id,
+      'processedAt',prior.processed_at,'resultReference',prior.result_reference);
+  end if;
+
+  assignment := private.require_fixed_quiz_assignment(actor,p_attempt_id,accepted_at);
+  total_questions := jsonb_array_length(assignment.question_snapshot);
+  if total_questions <> jsonb_array_length(p_answers) then
+    raise exception using errcode='22023',message='VALIDATION_ERROR';
+  end if;
+  -- Validate and grade the entire assigned set before any persistent change.
+  -- There is deliberately no current bank lookup for an unrevoked fixed snapshot.
+  for question in select value from jsonb_array_elements(assignment.question_snapshot) loop
+    result := private.quiz_graded_question(question,choices->(question->>'questionId'));
+    correct := correct + (result->>'isCorrect')::boolean::integer;
+    feedback := array_append(feedback,result);
+  end loop;
+  passed := case when assignment.purpose='CUSTOM_QUIZ' then null else 2*correct >= total_questions end;
+  response := jsonb_build_object(
+    'attemptId',p_attempt_id,'totalQuestions',total_questions,'correctAnswers',correct,
+    'incorrectAnswers',total_questions-correct,'score',100::numeric*correct/total_questions,
+    'passed',passed,'submittedAt',accepted_at,'questionResults',to_jsonb(feedback)
+  );
+  if octet_length(convert_to(response::text,'UTF8')) > 2097152 then
+    raise exception using errcode='22023',message='VALIDATION_ERROR';
+  end if;
+  select quiz_history_limit into strict history_limit from private.retention_policies where policy_key='DEFAULT';
+
+  insert into platform.quiz_attempts (
+    id,user_id,scope_type,scope_id,quiz_mode,assessment_version,purpose,total_questions,correct_answers,
+    incorrect_answers,started_at,submitted_at
+  ) values (
+    p_attempt_id,actor,assignment.scope_type,assignment.scope_id,assignment.quiz_mode,
+    assignment.assessment_version,assignment.purpose,total_questions,correct,total_questions-correct,
+    assignment.created_at,accepted_at
+  ) on conflict (id) do nothing;
+  if not found then raise exception using errcode='P0001',message='OPERATION_CONFLICT'; end if;
+
+  for question in select value from jsonb_array_elements(assignment.question_snapshot) loop
+    position := position + 1;
+    result := feedback[position];
+    insert into platform.quiz_attempt_answers (
+      attempt_id,question_id,question_version,position,selected_answer_ids,is_correct,question_snapshot
+    ) values (
+      p_attempt_id,question->>'questionId',(question->>'questionVersion')::integer,position,
+      result->'selectedAnswerIds',(result->>'isCorrect')::boolean,question-array['questionId','questionVersion']
+    );
+    insert into platform.question_progress as q (
+      user_id,question_id,last_question_version,last_result,attempt_count,correct_count,
+      incorrect_count,first_answered_at,last_answered_at,updated_at
+    ) values (
+      actor,question->>'questionId',(question->>'questionVersion')::integer,
+      case when (result->>'isCorrect')::boolean then 'CORRECT' else 'INCORRECT' end,
+      1,(result->>'isCorrect')::boolean::integer,(not (result->>'isCorrect')::boolean)::integer,
+      accepted_at,accepted_at,accepted_at
+    ) on conflict (user_id,question_id) do update
+      set last_question_version=excluded.last_question_version,last_result=excluded.last_result,
+        attempt_count=q.attempt_count+1,correct_count=q.correct_count+excluded.correct_count,
+        incorrect_count=q.incorrect_count+excluded.incorrect_count,
+        last_answered_at=greatest(q.last_answered_at,accepted_at),updated_at=greatest(q.updated_at,accepted_at);
+  end loop;
+
+  if passed and assignment.purpose='LESSON_QUIZ' then
+    insert into platform.lesson_progress as lesson (
+      user_id,lesson_id,status,started_at,completed_at,last_accessed_at,updated_at
+    ) values (
+      actor,assignment.scope_id,'COMPLETED',assignment.created_at,accepted_at,accepted_at,accepted_at
+    ) on conflict (user_id,lesson_id) do update
+      set status='COMPLETED',completed_at=greatest(lesson.started_at,accepted_at),
+        updated_at=greatest(lesson.updated_at,lesson.started_at,accepted_at)
+      where lesson.status <> 'COMPLETED';
+    lesson_completed := found;
+  elsif passed and assignment.purpose='MODULE_QUIZ' then
+    insert into platform.module_quiz_passes (user_id,module_id,assessment_version,passed_at,attempt_id)
+    values(actor,assignment.scope_id,assignment.assessment_version,accepted_at,p_attempt_id)
+    on conflict(user_id,module_id,assessment_version) do nothing;
+  end if;
+
+  insert into platform.activity_daily as day (
+    user_id,activity_date,lessons_completed,quiz_submissions,questions_answered
+  ) values (
+    actor,(accepted_at at time zone 'UTC')::date,lesson_completed::integer,1,total_questions
+  ) on conflict (user_id,activity_date) do update
+    set lessons_completed=day.lessons_completed+excluded.lessons_completed,
+      quiz_submissions=day.quiz_submissions+1,questions_answered=day.questions_answered+excluded.questions_answered;
+
+  delete from platform.quiz_attempts a where a.user_id=actor and a.id in (
+    select retained.id from platform.quiz_attempts retained where retained.user_id=actor
+    order by retained.submitted_at desc,retained.id desc offset history_limit
+  );
+  update private.user_import_state set status='EXPIRED' where user_id=actor and status='ELIGIBLE';
+  insert into private.operation_receipts (
+    user_id,operation_id,operation_stage,operation_type,payload_hash,result_reference,processed_at
+  ) values (actor,p_attempt_id,'MUTATION','SUBMIT_QUIZ',hash,p_attempt_id,accepted_at);
+  delete from private.quiz_assignments where id=p_attempt_id and user_id=actor;
+  return response;
+end
+$$;
+
+create function api.submit_quiz(p_attempt_id uuid,p_answers jsonb)
+returns jsonb language sql volatile security invoker set search_path = ''
+return private.submit_account_quiz_impl(p_attempt_id,p_answers);
+
+revoke all on function private.normalized_quiz_submit_answers(jsonb),
+  private.submit_account_quiz_impl(uuid,jsonb), api.submit_quiz(uuid,jsonb)
+from public,anon,authenticated,service_role,testerlab_registration_writer,testerlab_question_reader,testerlab_quiz_grader;
+grant execute on function private.normalized_quiz_submit_answers(jsonb),private.quiz_graded_question(jsonb,jsonb),
+  private.grade_quiz_selection(text,jsonb,jsonb,jsonb) to testerlab_writer;
+grant execute on function private.submit_account_quiz_impl(uuid,jsonb),api.submit_quiz(uuid,jsonb) to authenticated;
+
+grant testerlab_writer to current_user;
+grant create on schema private to testerlab_writer;
+alter function private.submit_account_quiz_impl(uuid,jsonb) owner to testerlab_writer;
+revoke create on schema private from testerlab_writer;
+
+create or replace function private.get_quiz_attempt_detail_impl(p_attempt_id uuid)
+returns jsonb language plpgsql stable security definer set search_path = '' set timezone = 'UTC'
+as $$
+declare
+  actor uuid := private.require_learning_actor();
+  attempt platform.quiz_attempts%rowtype;
+  answers jsonb;
+begin
+  select * into attempt from platform.quiz_attempts a where a.user_id=actor and a.id=p_attempt_id;
+  if not found then raise exception using errcode='P0001',message='NOT_FOUND'; end if;
+  select jsonb_agg(jsonb_build_object(
+    'questionId',a.question_id,'questionVersion',a.question_version,'position',a.position,
+    'selectedAnswerIds',a.selected_answer_ids,'isCorrect',a.is_correct,'questionSnapshot',a.question_snapshot
+  ) order by a.position) into answers
+  from platform.quiz_attempt_answers a where a.attempt_id=attempt.id;
+  return jsonb_build_object(
+    'id',attempt.id,'purpose',attempt.purpose,'scopeType',attempt.scope_type,'scopeId',attempt.scope_id,
+    'quizMode',attempt.quiz_mode,'assessmentVersion',attempt.assessment_version,
+    'totalQuestions',attempt.total_questions,'correctAnswers',attempt.correct_answers,
+    'incorrectAnswers',attempt.incorrect_answers,'startedAt',attempt.started_at,
+    'submittedAt',attempt.submitted_at,'answers',answers
+  );
+end
+$$;
+revoke testerlab_writer from current_user;

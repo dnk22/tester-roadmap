@@ -85,13 +85,13 @@ const englishPresentation = z.strictObject({
   options: orderedOptions,
 });
 
-function identicalOptionIds(
+function sameOptionOrder(
   canonical: z.infer<typeof orderedOptions>,
   translated: z.infer<typeof orderedOptions>,
 ) {
-  const ids = new Set(translated.map((option) => option.id));
   return (
-    ids.size === canonical.length && canonical.every(({ id }) => ids.has(id))
+    translated.length === canonical.length &&
+    canonical.every(({ id }, index) => translated[index]?.id === id)
   );
 }
 
@@ -107,9 +107,9 @@ const accountAssignedQuestionSchema = assignedQuestionSchema
     return (
       !en ||
       (en.translatedFromVersion === value.questionVersion &&
-        identicalOptionIds(value.options, en.options))
+        sameOptionOrder(value.options, en.options))
     );
-  }, "Expected translation to match the fixed assignment version and option IDs.");
+  }, "Expected translation to match the fixed assignment version and option order.");
 
 export const assignmentIdentity = {
   purpose: quizPurposeSchema,
@@ -206,7 +206,7 @@ export const accountQuestionSnapshotSchema = questionSnapshotSchema
     (snapshot) =>
       !snapshot.translations ||
       (snapshot.locale === "vi" &&
-        identicalOptionIds(snapshot.options, snapshot.translations.en.options)),
+        sameOptionOrder(snapshot.options, snapshot.translations.en.options)),
     "Bilingual Account history requires original VI with matching EN options.",
   );
 
