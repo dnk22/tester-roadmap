@@ -110,3 +110,7 @@ official training content is introduced by the Web Core technical fixtures.
 A new production build always rediscovers the input. Restart a running
 `pnpm dev` after adding canonical files; changes to already loaded inputs
 are watched.
+
+## N01 first official slice — PO-approved serial authoring
+
+Follow repository-root sources/specifications/n01-content-production.md v1.0, immutable blob 9f843c3e059174ab6493e866f82e0bd7e7d4ef36, and origin/dev queue. N01 only, six approved lesson objectives, three separate sequential PRs Lesson/Quiz/Practice. Keep all normal builds unpublished until separate coordinated activation approval; use disposable local preview/validation. Each part stops IN_REVIEW for Architect/PO acceptance before merge and next part, no Mít self-merge. Existing actual canonical contracts supersede older illustrative paths. No hosted operations or other modules. See execution protocol.
