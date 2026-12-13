@@ -1,6 +1,6 @@
 # TesterLab — Review Findings Register
 
-Rolling engineering record. Latest audit: AUD-06, 2026-12-13 ICT, reviewed source dev `37dcc62bdbb8fc34581324adcaa188cf5d409dba`; [audit report](audits/aud-06-integration-branch-execution-strategy.md). AUD-05 approved at 3a01edd (TC01–TC17 and F19–F22 dispositions); AUD-04 approved at d3da1c2; AUD-03 approved at 41defe7; AUD-02 approved at 79ac050; AUD-01 reviewed dev `7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0`; SF01–SF12 subsequently approved at 17be5f7. Original Stage A audit at `c6b24d614942c7c813ff02825197b954942ad016` (PRs #15–18 merged, eight exact candidate/post-merge Website CI runs green). This register is the durable source of findings, not an execution queue. Actual execution authority is in [Implementation Status](implementation-status.md). No finding closes merely because a task is approved or its PR opened.
+Rolling engineering record. Latest audit: AUD-07, 2026-12-13 ICT, reviewed source dev `83852744b91863dd00a3009e84c73375d1df9c8e`; [audit report](audits/aud-07-integrated-acceptance.md). AUD-06 approved at 0f95517 (IG14 amended local full journeys + normal Hosted DEV smoke); AUD-05 approved at 3a01edd (TC01–TC17 and F19–F22 dispositions); AUD-04 approved at d3da1c2; AUD-03 approved at 41defe7; AUD-02 approved at 79ac050; AUD-01 reviewed dev `7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0`; SF01–SF12 subsequently approved at 17be5f7. Original Stage A audit at `c6b24d614942c7c813ff02825197b954942ad016` (PRs #15–18 merged, eight exact candidate/post-merge Website CI runs green). This register is the durable source of findings, not an execution queue. Actual execution authority is in [Implementation Status](implementation-status.md). No finding closes merely because a task is approved or its PR opened.
 
 ## 1. Stage A re-audit and dispositions (PO decision 2026-12-13 ICT)
 
@@ -209,3 +209,15 @@ Evidence: [scheduled protocol v1.2](https://github.com/dnk22/tester-roadmap/blob
 
 ## PO disposition amendment — AUD-06 (2026-12-13 ICT)
 IG01–IG17 agreed at 0f9551783cd574d7a6cd1de7e46746ca7e3e0b81; IG14 expressly accepts full local disposable fixture journeys plus actual normal Hosted DEV smoke. F22/F23 no longer require a separate hosted fixture environment or hosted fixture journeys. All normal artifact/search/API/metric isolation, local real RPC/Auth/DB/browser journeys, hosted candidate/config/ledger/compatibility/auth/Guest smoke and cutover/traffic/recovery checks remain mandatory. No hosted fixture provisioning, seeding or expense authorized. F24 group protocol approved; closure still requires actual execution/CI/integration evidence. F23/F24 remain DEFERRED; no closure inferred from design approval. Prior proposed hosted acceptance wording is superseded. Record environment-specific evidence and limitations separately.
+
+## 9. AUD-07 finding (2026-12-13 ICT)
+
+Static acceptance planning audit. [AUD-07](audits/aud-07-integrated-acceptance.md) commit 99ade7a. Stage E scopes and F05 gate proposal pending PO approval; no test run or hosted changes.
+
+| ID | Severity / classification | Status | Proposed owner / target | Gate |
+|---|---|---|---|---|
+| F25 | P1 deployment capacity / exact hosted candidate evidence | DEFERRED | Mít + Architect/PO / WEB-06.4, WEB-06.5 | Actual compatible DEV deployment required |
+
+### F25 — Source integration does not prove actual current Hosted DEV deployment
+
+Evidence: [WEB-06.2 recorded integration](https://github.com/dnk22/tester-roadmap/blob/83852744b91863dd00a3009e84c73375d1df9c8e/engineering/implementation-status.md) reports PR #21 merge 51462b23e1d27c3879c476ab83e51c7f7a4e2fb4 and green source CI but Vercel daily deployment quota rejected the dev build; stable DEV remained ebe72e80ba6bc3b3fbd25991cc4a9f038ae50b30 at last check. Provider rejection reported by Mít, not independently rechecked in this audit. Inactive target preparation .2 remains INTEGRATED; not a code regression. Do not reopen .2, bypass quota, create repeated redeploys or incur costs without approval. At .06.4 preflight verify actual provider capacity/permission/settings and viable candidate build/alias plan before hosted DB changes; if unavailable record blocker. Exact normal DEV alias deployment must match final candidate relevant source trees and compatible schema/manifest/DB endpoint, with actual normal smoke; latest READY unrelated preview/green CI insufficient. F23 traffic/isolation and amended IG14 local full fixture scope remain binding. Close after actual evidence at .06.4, verify .06.5; not closed by source merge or design. If deployed candidate becomes stale after corrections, reverify before acceptance.
