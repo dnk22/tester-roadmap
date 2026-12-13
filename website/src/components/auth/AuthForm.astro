@@ -1,4 +1,7 @@
 ---
+import { t } from "../../i18n/messages.ts";
+import { localeFromPath, pathForLocale } from "../../i18n/routing.ts";
+import { loadReturnRoutes } from "../../features/auth/loadReturnRoutes.ts";
 import { Info } from "@lucide/astro";
 import Button from "../ui/Button.astro";
 import Card from "../ui/Card.astro";
@@ -9,6 +12,9 @@ import UiText from "../ui/UiText.astro";
 import Alert from "../ui/Alert.astro";
 const { mode } = Astro.props as { mode: "login" | "register" };
 const register = mode === "register";
+const locale = localeFromPath(Astro.url.pathname);
+const home = pathForLocale("/", locale);
+const returnRoutes = await loadReturnRoutes();
 import {
   MAX_DISPLAY_NAME_LENGTH,
   MIN_PASSWORD_LENGTH,
@@ -36,7 +42,13 @@ import {
       </div>
     </Alert>
   )}
-  <form data-auth-form={mode} method="post" autocomplete="on">
+  <form
+    data-auth-form={mode}
+    data-auth-return-routes={JSON.stringify(returnRoutes)}
+    data-auth-locale={locale}
+    method="post"
+    autocomplete="on"
+  >
     <fieldset data-auth-fields disabled>
       {register && (
         <FormField for="auth-name">
@@ -49,7 +61,7 @@ import {
             autocomplete="nickname"
             required
             maxlength={MAX_DISPLAY_NAME_LENGTH}
-            placeholder="Tên của bạn"
+            placeholder={t("namePlaceholder", locale)}
             data-ui-placeholder="namePlaceholder"
           />
         </FormField>
@@ -75,7 +87,7 @@ import {
           required
           minlength={register ? MIN_PASSWORD_LENGTH : undefined}
           autocomplete={register ? "new-password" : "current-password"}
-          placeholder="Nhập mật khẩu"
+          placeholder={t("passwordPlaceholder", locale)}
           data-ui-placeholder="passwordPlaceholder"
         />
       </FormField>
@@ -89,7 +101,7 @@ import {
             name="confirmation"
             required
             autocomplete="new-password"
-            placeholder="Nhập lại mật khẩu"
+            placeholder={t("confirmPlaceholder", locale)}
             data-ui-placeholder="confirmPlaceholder"
           />
         </FormField>
@@ -104,35 +116,37 @@ import {
       data-auth-feedback
       data-ui-text="authUnavailable"
     >
-      Đăng nhập chưa khả dụng. Bạn vẫn có thể học không cần tài khoản.
+      {t("authUnavailable", locale)}
     </p>
-    <a data-auth-proceed href="/" hidden>
+    <a data-auth-proceed href={home} hidden>
       <UiText k="continueStudy" />
     </a>
   </form>
   <p class="auth-switch">
     <UiText k={register ? "hasAccount" : "noAccount"} />{" "}
-    <a href={register ? "/login/" : "/register/"}>
+    <a href={pathForLocale(register ? "/login/" : "/register/", locale)}>
       <UiText k={register ? "login" : "register"} />
     </a>
   </p>
-  <a class="continue-guest" href="/learn/">
+  <a class="continue-guest" href={pathForLocale("/learn/", locale)}>
     <UiText k="guestContinue" /> →
   </a>
 </Card>
 <script>
   import { translate } from "../../i18n/client.ts";
   import { auth, authConfig } from "../../features/auth/authRuntime.ts";
-  import {
-    safeReturnPath,
-    validateAuthInput,
-  } from "../../features/auth/authInput.ts";
+  import { validateAuthInput } from "../../features/auth/authInput.ts";
   import type { MessageKey } from "../../i18n/messages.ts";
   import {
     registerWithData,
     signInWithData,
   } from "../../features/data-core/identity/dataAuth.ts";
-  import { LOCALE_CHANGED } from "../../i18n/locales.ts";
+  import { LOCALE_CHANGED, normalizeLocale } from "../../i18n/locales.ts";
+  import { pathForLocale } from "../../i18n/routing.ts";
+  import {
+    routedReturnPath,
+    type ReturnRoutes,
+  } from "../../features/auth/routedAuth.ts";
   const form = document.querySelector<HTMLFormElement>("[data-auth-form]");
   const fields = form?.querySelector<HTMLFieldSetElement>("[data-auth-fields]");
   const password = form?.querySelector<HTMLInputElement>('[name="password"]');
@@ -153,12 +167,20 @@ import {
     (mode === "login" || mode === "register")
   ) {
     const registration = mode === "register";
-    const returnPath = safeReturnPath(
+    const locale = normalizeLocale(form.dataset.authLocale);
+    const home = pathForLocale("/", locale);
+    const routes: ReturnRoutes = JSON.parse(
+      form.dataset.authReturnRoutes ??
+        '{"paths":[],"taxonomy":{"domains":[],"modules":[],"lessons":[]}}',
+    );
+    const returnPath = routedReturnPath(
       new URLSearchParams(location.search).get("returnTo"),
+      locale,
+      routes,
     );
     const alternate =
       document.querySelector<HTMLAnchorElement>(".auth-switch a");
-    if (alternate && returnPath !== "/") {
+    if (alternate && returnPath !== home) {
       const url = new URL(alternate.href);
       url.searchParams.set("returnTo", returnPath);
       alternate.href = url.href;
@@ -226,14 +248,15 @@ import {
     confirmation?.addEventListener("input", validateConfirmation);
     window.addEventListener(LOCALE_CHANGED, validateConfirmation);
     auth.store.subscribe((state) => {
-      if (state.status === "authenticated" && !pending) location.replace("/");
+      if (state.status === "authenticated" && !pending)
+        location.replace(returnPath);
     });
     if (authConfig) {
       show("authInitializing");
       void auth.initialize().then(() => {
         const state = auth.store.getState();
         if (state.status === "authenticated") {
-          location.replace("/");
+          location.replace(returnPath);
           return;
         }
         show(state.status === "error" ? state.reason : null);

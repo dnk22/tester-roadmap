@@ -50,18 +50,9 @@ try {
     join(site, "src/pages/practice/[...slug].astro"),
     "\n" + template + "\n",
   );
-  await writeFile(
-    join(site, "src/pages/fixture-practice-language.astro"),
-    `---
-import PracticeRoute from "../features/practice/integration/PracticeRoute.tsx";
-import { loadPracticeCatalog } from "../features/practice/catalog/loadPracticeCatalog.ts";
-const { catalog } = await loadPracticeCatalog();
-const workspace = catalog.workspace("stable-practice-both", "en");
----
-<html lang="en"><body>
-  <script>import "../fixtures/practice-integration/bootstrap.ts";</script>
-  {workspace && <PracticeRoute {...workspace} locale="en" client:load />}
-</body></html>`,
+  await appendFile(
+    join(site, "src/pages/en/[...path].astro"),
+    "\n" + template + "\n",
   );
   isolated.build(site);
   const preview = await isolated.openPreview(site);
@@ -304,7 +295,9 @@ const workspace = catalog.workspace("stable-practice-both", "en");
     const saved = (await table("practiceDrafts")).find(
       ({ practiceId }) => practiceId === "stable-practice-both",
     );
-    await page.goto(preview.url + "/fixture-practice-language/");
+    await page.getByRole("button", { name: "Ngôn ngữ", exact: true }).click();
+    await page.locator('a[data-select-locale="en"]').click();
+    await page.waitForURL(preview.url + "/en" + bothPath);
     await ready();
     await workspace();
     assert.equal(await field("Synthetic alias").inputValue(), "saved-one");

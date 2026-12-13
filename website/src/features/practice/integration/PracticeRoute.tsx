@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { guardLocaleTransition } from "../../../i18n/localeTransition.ts";
 import { t } from "../../../i18n/messages.ts";
 import type {
   PracticeArtifact,
@@ -36,6 +37,15 @@ function ConnectedPractice({
   metadata,
 }: ConnectedProps) {
   const lifecycle = usePracticeAttempt(session, definition.config);
+  const lifecycleRef = useRef(lifecycle);
+  lifecycleRef.current = lifecycle;
+  useEffect(
+    () =>
+      guardLocaleTransition(async () => ({
+        ok: await lifecycleRef.current.flush(),
+      })),
+    [session],
+  );
   const [module, setModule] = useState<LoadedPracticeExercise>();
   const [loadError, setLoadError] = useState(false);
   const [savedArtifact, setSavedArtifact] = useState<PracticeArtifact>();

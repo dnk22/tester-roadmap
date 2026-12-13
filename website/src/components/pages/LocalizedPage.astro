@@ -1,0 +1,33 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import type { StarlightPageProps } from "@astrojs/starlight/components/StarlightPage.astro";
+import type { Locale } from "../../i18n/locales.ts";
+import { localeDocumentFor, localeFromPath } from "../../i18n/routing.ts";
+
+type Props = StarlightPageProps & {
+  actualLocale?: Locale;
+  hasEnglish?: boolean;
+};
+const {
+  frontmatter,
+  actualLocale = localeFromPath(Astro.url.pathname),
+  hasEnglish = true,
+  ...rest
+} = Astro.props;
+const document = localeDocumentFor(
+  Astro.url.pathname,
+  actualLocale,
+  hasEnglish,
+);
+Astro.locals.localeDocument = document;
+---
+
+<StarlightPage
+  {...rest}
+  frontmatter={{
+    ...frontmatter,
+    pagefind: document.fallback ? false : frontmatter.pagefind,
+  }}
+>
+  <slot />
+</StarlightPage>

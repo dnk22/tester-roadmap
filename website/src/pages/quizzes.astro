@@ -1,20 +1,5 @@
 ---
-import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import { catalogTaxonomy } from "../features/content/catalogFilters.ts";
-import { loadCanonicalSite } from "../features/content/loadCanonicalSite.ts";
-import CustomQuizRoute from "../features/quiz/integration/QuizRoute.tsx";
-
-Astro.locals.canonicalArea = "quizzes";
-const { registry } = await loadCanonicalSite();
-const taxonomy = catalogTaxonomy(registry, "vi");
+import QuizzesPage from "../components/pages/QuizzesPage.astro";
 ---
 
-<StarlightPage
-  frontmatter={{
-    title: "Ôn tập",
-    description: "Ôn tập kiến thức kiểm thử.",
-    tableOfContents: false,
-  }}
->
-  <CustomQuizRoute {taxonomy} locale="vi" client:load />
-</StarlightPage>
+<QuizzesPage />

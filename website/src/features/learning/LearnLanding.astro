@@ -2,20 +2,28 @@
 import Card from "../../components/ui/Card.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
 import UiText from "../../components/ui/UiText.astro";
+import { t } from "../../i18n/messages.ts";
+import { localeFromPath } from "../../i18n/routing.ts";
 import type { CanonicalSite } from "../content/canonicalSite.ts";
 import { loadCanonicalSite } from "../content/loadCanonicalSite.ts";
 interface Props {
   site?: Pick<CanonicalSite, "registry">;
 }
 const { site } = Astro.props;
-const topics = (site ?? (await loadCanonicalSite())).registry.listDomains();
+const locale = localeFromPath(Astro.url.pathname);
+const topics = (site ?? (await loadCanonicalSite())).registry.listDomains(
+  locale,
+);
 ---
 
 {topics.length ? (
-  <ul class="topics" aria-label="Chủ đề">
-    {topics.map(({ entry, href }) => (
+  <ul class="topics" aria-label={t("canonicalTopics", locale)}>
+    {topics.map(({ entry, href, contentLocale }) => (
       <li>
-        <Card>
+        <Card
+          lang={contentLocale}
+          data-pagefind-ignore={contentLocale !== locale ? "all" : undefined}
+        >
           <h2>
             <a href={href}>{entry.title}</a>
           </h2>

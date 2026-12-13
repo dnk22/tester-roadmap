@@ -1,3 +1,6 @@
+import { localeFromPath } from "../../i18n/routing.ts";
+import type { Locale } from "../../i18n/locales.ts";
+import { t } from "../../i18n/messages.ts";
 import type { ContentKind } from "./contentSchemas.ts";
 import { createContentRegistryFromValidated } from "./contentRegistry.ts";
 import { areaPath, chapterQuizPath, learningPath } from "./contentRoutes.ts";
@@ -86,39 +89,49 @@ export function buildCanonicalSite(input: {
   );
   const validated = validateContent(input.sources.content);
   const registry = createContentRegistryFromValidated(validated);
-  const routes: CanonicalLearningRoute[] = [];
-  for (const domain of registry.listDomains()) {
-    routes.push({
-      kind: "domain",
-      id: domain.entry.id,
-      path: domain.href,
-      source: domain.entry.source,
-    });
-    for (const chapter of registry.listModules(domain.entry.id)) {
+  function routesForLocale(locale: Locale) {
+    const routes: CanonicalLearningRoute[] = [];
+    for (const domain of registry.listDomains(locale)) {
       routes.push({
-        kind: "module",
-        id: chapter.entry.id,
-        path: chapter.href,
-        source: chapter.entry.source,
+        kind: "domain",
+        id: domain.entry.id,
+        path: domain.href,
+        source: domain.entry.source,
       });
-      for (const lesson of registry.listLessons(chapter.entry.id)) {
+      for (const chapter of registry.listModules(domain.entry.id, locale)) {
         routes.push({
-          kind: "lesson",
-          id: lesson.entry.id,
-          path: lesson.href,
-          source: lesson.entry.source,
+          kind: "module",
+          id: chapter.entry.id,
+          path: chapter.href,
+          source: chapter.entry.source,
         });
-      }
-      const quiz = registry.quizPath(chapter.entry.id);
-      if (
-        quiz &&
-        manifest.assessments.some(
-          (a) => a.purpose === "MODULE_QUIZ" && a.moduleId === chapter.entry.id,
+        for (const lesson of registry.listLessons(chapter.entry.id, locale)) {
+          routes.push({
+            kind: "lesson",
+            id: lesson.entry.id,
+            path: lesson.href,
+            source: lesson.entry.source,
+          });
+        }
+        const quiz = registry.quizPath(chapter.entry.id, locale);
+        if (
+          quiz &&
+          manifest.assessments.some(
+            (a) =>
+              a.purpose === "MODULE_QUIZ" && a.moduleId === chapter.entry.id,
+          )
         )
-      )
-        routes.push({ kind: "chapter-quiz", id: chapter.entry.id, path: quiz });
+          routes.push({
+            kind: "chapter-quiz",
+            id: chapter.entry.id,
+            path: quiz,
+          });
+      }
     }
+    return routes;
   }
+  const routes = routesForLocale("vi");
+  const englishRoutes = routesForLocale("en");
   // Reserve also the paths that must not emit. A generic document at an
   // archived/draft URL would otherwise look like a covered canonical route.
   const owners = [...(input.otherRoutes ?? [])];
@@ -127,30 +140,36 @@ export function buildCanonicalSite(input: {
     module: modules,
     lesson: lessons,
   } = validated.canonical;
-  for (const d of domains.values())
-    owners.push({ path: learningPath("vi", d.slug), owner: d.source });
-  for (const m of modules.values()) {
-    const d = domains.get(m.domainId)!;
-    owners.push(
-      { path: learningPath("vi", d.slug, m.slug), owner: m.source },
-      {
-        path: chapterQuizPath("vi", d.slug, m.slug),
-        owner: "chapter quiz " + m.id,
-      },
-    );
-  }
-  for (const l of lessons.values()) {
-    const m = modules.get(l.moduleId)!;
-    const d = domains.get(m.domainId)!;
-    owners.push({
-      path: learningPath("vi", d.slug, m.slug, l.slug),
-      owner: l.source,
-    });
+  for (const locale of ["vi", "en"] as const) {
+    for (const d of domains.values())
+      owners.push({ path: learningPath(locale, d.slug), owner: d.source });
+    for (const m of modules.values()) {
+      const d = domains.get(m.domainId)!;
+      owners.push(
+        { path: learningPath(locale, d.slug, m.slug), owner: m.source },
+        {
+          path: chapterQuizPath(locale, d.slug, m.slug),
+          owner: "chapter quiz " + m.id,
+        },
+      );
+    }
+    for (const l of lessons.values()) {
+      const m = modules.get(l.moduleId)!;
+      const d = domains.get(m.domainId)!;
+      owners.push({
+        path: learningPath(locale, d.slug, m.slug, l.slug),
+        owner: l.source,
+      });
+    }
   }
   verifyRouteOwners(owners);
-  const byPath = new Map(routes.map((route) => [route.path, route]));
+  const byPath = new Map(
+    [...routes, ...englishRoutes].map((route) => [route.path, route]),
+  );
   const resolveLearningHref = (path: string) =>
-    path === learnPath || byPath.has(path) ? path : undefined;
+    path === learnPath || path === areaPath("learn", "en") || byPath.has(path)
+      ? path
+      : undefined;
   function resolveLearningReference(href: string) {
     if (!href.startsWith("/") || href.startsWith("//") || href.includes("\\"))
       return undefined;
@@ -158,18 +177,22 @@ export function buildCanonicalSite(input: {
     const path = resolveLearningHref(normalizeStaticPath(url.pathname));
     return path ? path + url.search + url.hash : undefined;
   }
-  function resumeHref(confirmedLessonId: string | null | undefined) {
+  function resumeHref(
+    confirmedLessonId: string | null | undefined,
+    locale: Locale = "vi",
+  ) {
     const candidate =
-      confirmedLessonId && registry.resolveLesson(confirmedLessonId);
+      confirmedLessonId && registry.resolveLesson(confirmedLessonId, locale);
     return candidate && resolveLearningHref(candidate.href)
       ? candidate.href
-      : learnPath;
+      : areaPath("learn", locale);
   }
   return {
     manifest,
     registry,
     curriculum: validated.canonical,
     routes,
+    englishRoutes,
     byPath,
     resolveLearningHref,
     resolveLearningReference,
@@ -190,29 +213,32 @@ export function buildCanonicalLearningSidebar(
     current: href === currentPath,
   });
   const { registry } = site;
+  const locale = localeFromPath(currentPath);
   return [
-    link("Tổng quan", learnPath),
-    ...registry.listDomains().map((domain): CanonicalNavigationEntry => ({
+    link(t("overview", locale), areaPath("learn", locale)),
+    ...registry.listDomains(locale).map((domain): CanonicalNavigationEntry => ({
       type: "group",
       label: domain.entry.title,
       expanded: currentPath.startsWith(domain.href),
       entries: [
-        link("Tổng quan chủ đề", domain.href),
+        link(t("canonicalTopicOverview", locale), domain.href),
         ...registry
-          .listModules(domain.entry.id)
+          .listModules(domain.entry.id, locale)
           .map((chapter): CanonicalNavigationEntry => {
-            const quiz = registry.quizPath(chapter.entry.id);
+            const quiz = registry.quizPath(chapter.entry.id, locale);
             const quizHref = quiz && site.resolveLearningHref(quiz);
             return {
               type: "group",
               label: chapter.entry.title,
               expanded: currentPath.startsWith(chapter.href),
               entries: [
-                link("Tổng quan chương", chapter.href),
+                link(t("canonicalChapterOverview", locale), chapter.href),
                 ...registry
-                  .listLessons(chapter.entry.id)
+                  .listLessons(chapter.entry.id, locale)
                   .map((lesson) => link(lesson.entry.title, lesson.href)),
-                ...(quizHref ? [link("Ôn tập chương", quizHref)] : []),
+                ...(quizHref
+                  ? [link(t("learningChapterQuizNav", locale), quizHref)]
+                  : []),
               ],
             };
           }),

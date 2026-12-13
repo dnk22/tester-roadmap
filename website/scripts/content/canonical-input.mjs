@@ -102,15 +102,17 @@ export function canonicalInput() {
 
         // All statuses are read as metadata; only verified published body
         // modules reach Vite. A broad lazy glob still emits hidden MDX islands.
-        const imports = site.routes.flatMap((route) =>
-          "source" in route
-            ? [
-                JSON.stringify(route.source) +
-                  ":()=>import(" +
-                  JSON.stringify(join(root, route.source)) +
-                  ")",
-              ]
-            : [],
+        const emittedSources = new Set(
+          [...site.routes, ...site.englishRoutes].flatMap((route) =>
+            "source" in route ? [route.source] : [],
+          ),
+        );
+        const imports = [...emittedSources].map(
+          (source) =>
+            JSON.stringify(source) +
+            ":()=>import(" +
+            JSON.stringify(join(root, source)) +
+            ")",
         );
         const contents =
           "export const sources=" +

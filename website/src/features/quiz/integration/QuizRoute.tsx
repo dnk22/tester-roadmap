@@ -1,15 +1,53 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../../../i18n/locales.ts";
 import { t } from "../../../i18n/messages.ts";
-import type { CatalogTaxonomy } from "../../content/catalogFilters.ts";
+import {
+  createCatalogFilterResolver,
+  type CatalogTaxonomy,
+} from "../../content/catalogFilters.ts";
 import QuizCatalog, {
   type QuizCatalogResume,
   type QuizCatalogStart,
 } from "../catalog/QuizCatalog.tsx";
 import type { DesignatedAssessment } from "../core/quizSchemas.ts";
 import QuizAttemptView from "./QuizAttemptView.tsx";
+import { takeQuizLocaleResume } from "./quizLocaleResume.ts";
 import { useTargetQuizHost, type TargetQuizHost } from "./quizHost.ts";
 
+function DesignatedConnected({
+  host,
+  assessment,
+  locale,
+}: {
+  host: TargetQuizHost;
+  assessment: DesignatedAssessment;
+  locale: Locale;
+}) {
+  const [resumeAttemptId, setResumeAttemptId] = useState<string>();
+  useEffect(() => {
+    const hint = takeQuizLocaleResume(host.session.fence.generation);
+    const matchingScope =
+      assessment.purpose === "LESSON_QUIZ"
+        ? hint?.identity.scope.scopeType === "LESSON" &&
+          hint.identity.scope.scopeId === assessment.lessonId
+        : hint?.identity.scope.scopeType === "MODULE" &&
+          hint.identity.scope.scopeId === assessment.moduleId;
+    if (
+      matchingScope &&
+      hint?.identity.purpose === assessment.purpose &&
+      hint.identity.mode === "RANDOM"
+    )
+      setResumeAttemptId(hint.attemptId);
+  }, [host, assessment]);
+  return (
+    <QuizAttemptView
+      host={host}
+      start={assessment}
+      locale={locale}
+      resumeAttemptId={resumeAttemptId}
+    />
+  );
+}
 export function DesignatedQuizRoute({
   assessment,
   locale,
@@ -19,10 +57,10 @@ export function DesignatedQuizRoute({
 }) {
   const host = useTargetQuizHost();
   return host ? (
-    <QuizAttemptView
+    <DesignatedConnected
       key={host.session.fence.generation}
       host={host}
-      start={assessment}
+      assessment={assessment}
       locale={locale}
     />
   ) : (
@@ -66,6 +104,25 @@ function ConnectedQuizCatalog({
     [host.session, replacement],
   );
   const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const hint = takeQuizLocaleResume(host.session.fence.generation);
+    const selection = createCatalogFilterResolver(taxonomy).parse(
+      new URL(location.href).searchParams,
+    );
+    if (
+      hint?.identity.purpose === "CUSTOM_QUIZ" &&
+      selection.ok &&
+      hint.identity.scope.scopeId === selection.scope.scopeId &&
+      hint.identity.scope.scopeType === selection.scope.scopeType
+    )
+      setStart({
+        purpose: "CUSTOM_QUIZ",
+        scope: hint.identity.scope,
+        mode: hint.identity.mode,
+        resumeOnly: true,
+        expectedAttemptId: hint.attemptId,
+      });
+  }, [host, taxonomy]);
   const used = useRef(false);
   useEffect(() => {
     if (used.current) ref.current?.focus();

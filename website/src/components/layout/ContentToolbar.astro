@@ -1,4 +1,6 @@
 ---
+import { localeFromPath, pathForLocale } from "../../i18n/routing.ts";
+import { t } from "../../i18n/messages.ts";
 import UiText from "../ui/UiText.astro";
 import { PanelLeft, PanelRight } from "@lucide/astro";
 import { getSection, getSectionItems } from "../../config/navigation.ts";
@@ -12,6 +14,7 @@ const { section } = Astro.props;
 const { entry } = Astro.locals.starlightRoute;
 const content = Astro.locals.testerContent;
 const path = Astro.url.pathname;
+const locale = localeFromPath(path);
 const canonical =
   Astro.locals.canonicalArea && canonicalSections[Astro.locals.canonicalArea];
 const item =
@@ -28,7 +31,7 @@ const isIndex = getSection(path)?.href === path;
     type="button"
     class="shell-icon left-toggle"
     data-toggle-left
-    aria-label="Menu khu vực"
+    aria-label={t("sectionMenu", locale)}
     data-ui-aria="sectionMenu"
     aria-controls="starlight__sidebar"
     aria-expanded="true"
@@ -36,21 +39,21 @@ const isIndex = getSection(path)?.href === path;
     <PanelLeft size={18} aria-hidden="true" />
   </button>
   {canonical ? (
-    <nav aria-label="Đường dẫn" data-ui-aria="breadcrumb">
-      {canonical.href === path ? (
+    <nav aria-label={t("breadcrumb", locale)} data-ui-aria="breadcrumb">
+      {pathForLocale(canonical.href, locale) === path ? (
         <span aria-current="page">
           <UiText k={canonical.label} />
         </span>
       ) : (
-        <a href={canonical.href}>
+        <a href={pathForLocale(canonical.href, locale)}>
           <UiText k={canonical.label} />
         </a>
       )}
     </nav>
   ) : (
     section && (
-      <nav aria-label="Đường dẫn" data-ui-aria="breadcrumb">
-        <a href="/">
+      <nav aria-label={t("breadcrumb", locale)} data-ui-aria="breadcrumb">
+        <a href={pathForLocale("/", locale)}>
           <UiText k="home" />
         </a>
         <span aria-hidden="true">/</span>
@@ -84,7 +87,7 @@ const isIndex = getSection(path)?.href === path;
     type="button"
     class="shell-icon right-toggle"
     data-toggle-right
-    aria-label="Bảng thông tin"
+    aria-label={t("infoPanel", locale)}
     data-ui-aria="infoPanel"
     aria-controls="content-panel"
     aria-expanded="true"

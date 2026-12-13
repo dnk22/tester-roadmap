@@ -1,21 +1,5 @@
 ---
-import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import { catalogTaxonomy } from "../../features/content/catalogFilters.ts";
-import { loadPracticeCatalog } from "../../features/practice/catalog/loadPracticeCatalog.ts";
-import PracticeCatalog from "../../features/practice/catalog/PracticeCatalog.tsx";
-
-Astro.locals.canonicalArea = "practice";
-const { site, catalog } = await loadPracticeCatalog();
-const taxonomy = catalogTaxonomy(site.registry, "vi");
-const cards = catalog.cards("vi");
+import PracticeOverviewPage from "../../components/pages/PracticeOverviewPage.astro";
 ---
 
-<StarlightPage
-  frontmatter={{
-    title: "Thực hành",
-    description: "Tìm bài thực hành theo chủ đề, chương hoặc bài học.",
-    tableOfContents: false,
-  }}
->
-  <PracticeCatalog taxonomy={taxonomy} cards={cards} locale="vi" client:load />
-</StarlightPage>
+<PracticeOverviewPage />

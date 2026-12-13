@@ -1,23 +1,25 @@
 ---
+import { localeFromPath } from "../../i18n/routing.ts";
+import { t } from "../../i18n/messages.ts";
 import UiText from "../ui/UiText.astro";
 import TableOfContents from "@astrojs/starlight/components/TableOfContents.astro";
 import RelatedSections from "../common/RelatedSections.astro";
 import { getRelatedLinks, getSection } from "../../config/navigation.ts";
 
 const path = Astro.url.pathname;
+const locale = localeFromPath(path);
 const section = getSection(path);
 const content = Astro.locals.testerContent;
 const practice = content?.practice.find(({ href }) => href === path);
 const review = content?.review.find(({ href }) => href === path);
 const toc = Astro.locals.starlightRoute.toc;
 const titleKey = practice ? "instructions" : review ? "session" : "toc";
-const title = practice
-  ? "Hướng dẫn"
-  : review
-    ? "Thông tin phiên"
-    : toc && section?.id === "learn"
-      ? "Mục lục bài"
-      : undefined;
+const title =
+  practice ||
+  review ||
+  (toc && (section?.id === "learn" || Astro.locals.canonicalArea === "learn"))
+    ? t(titleKey, locale)
+    : undefined;
 ---
 
 {title && (

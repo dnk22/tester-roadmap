@@ -50,6 +50,7 @@ try {
       "../../fixtures/quiz-integration/bootstrap.ts",
     ],
     ["quizzes.astro", "../fixtures/quiz-integration/bootstrap.ts"],
+    ["en/[...path].astro", "../../fixtures/quiz-integration/bootstrap.ts"],
     ["progress.astro", "../fixtures/quiz-integration/bootstrap.ts"],
   ])
     await appendFile(
@@ -153,6 +154,12 @@ try {
       await route.fulfill({ json: payload });
     });
     const ready = () => page.locator('body[data-fixture-ready="1"]').waitFor();
+    const switchLocale = async (source, target, path) => {
+      await page.getByRole("button", { name: source, exact: true }).click();
+      await page.locator(`a[data-select-locale="${target}"]`).click();
+      await page.waitForURL(preview.url + path);
+      await ready();
+    };
     const start = () =>
       page
         .getByRole("button", { name: "Bắt đầu kiểm tra", exact: true })
@@ -205,6 +212,23 @@ try {
     await page.getByRole("button", { name: "Thử nộp lại" }).waitFor();
     assert.equal(gradeCalls, 0);
     assert.deepEqual(await table(page, "guestLessonProgress"), []);
+    const frozen = (await table(page, "quizDrafts")).find(
+      ({ purpose }) => purpose === "LESSON_QUIZ",
+    );
+    await switchLocale("Ngôn ngữ", "en", "/en" + reading);
+    await page
+      .getByRole("button", { name: "Retry submission", exact: true })
+      .waitFor();
+    const pendingAgain = (await table(page, "quizDrafts")).find(
+      ({ draftKey }) => draftKey === frozen.draftKey,
+    );
+    assert.equal(pendingAgain.attemptId, frozen.attemptId);
+    assert.equal(pendingAgain.submissionLocale, "vi");
+    assert.equal(gradeCalls, 0);
+    await switchLocale("Language", "vi", reading);
+    await page
+      .getByRole("button", { name: "Thử nộp lại", exact: true })
+      .waitFor();
     assert.equal(
       await page.locator("body").getAttribute("data-fixture-confirmed"),
       null,
@@ -301,6 +325,55 @@ try {
       .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: false })
       .click();
     await page.locator('.quiz-option input[value="b"]:checked').waitFor();
+    const savedCustom = (await table(page, "quizDrafts")).find(
+      ({ mode }) => mode === "ALL",
+    );
+    await switchLocale("Ngôn ngữ", "en", "/en/quizzes/");
+    await page.locator('.quiz-option input[value="b"]:checked').waitFor();
+    const restored = (await table(page, "quizDrafts")).find(
+      ({ draftKey }) => draftKey === savedCustom.draftKey,
+    );
+    assert.equal(restored.attemptId, savedCustom.attemptId);
+    assert.deepEqual(restored.questions, savedCustom.questions);
+    await switchLocale("Language", "vi", "/quizzes/");
+    await page.locator('.quiz-option input[value="b"]:checked').waitFor();
+
+    // Reopening the exact language path with a different filter may not
+    // restore the old Global assignment under a scoped catalog route.
+    const otherScope =
+      "/en/quizzes/?domain=stable-topic-id&module=stable-chapter-id&lesson=stable-first";
+    await page.evaluate(
+      ({ target, draft }) => {
+        sessionStorage.setItem(
+          "testerlab.quiz-locale-resume",
+          JSON.stringify({
+            target,
+            generation: "00000000-0000-4000-8000-000000000102",
+            attemptId: draft.attemptId,
+            identity: {
+              purpose: draft.purpose,
+              scope: draft.scope,
+              mode: draft.mode,
+            },
+            expires: Date.now() + 60_000,
+          }),
+        );
+      },
+      { target: otherScope, draft: restored },
+    );
+    await page.goto(preview.url + otherScope);
+    await ready();
+    await page
+      .getByRole("combobox", { name: "Quiz mode", exact: true })
+      .waitFor();
+    assert.equal(await page.locator(".quiz-question-header").count(), 0);
+    await page.goto(preview.url + "/quizzes/");
+    await ready();
+    await page.getByLabel("Chế độ ôn tập", { exact: true }).selectOption("ALL");
+    await page
+      .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: false })
+      .click();
+    await page.locator('.quiz-option input[value="b"]:checked').waitFor();
     catalogOffline = false;
     const currentBookmark = page.getByRole("button", {
       name: "Đánh dấu câu hỏi",
@@ -390,6 +463,50 @@ try {
       "The exact Lesson draft key did not receive a new attempt after restart.",
     );
     assert.notEqual(afterRetire.questions[0].questionId, retiredQuestion);
+    // An earlier attempt may be replaced before the localized destination
+    // mounts. The one-shot navigation hint must not restore the new draft or
+    // sample any question. This models the lost tab/document snapshot.
+    const bankBeforeStale = bankCalls;
+    const previousScope = frozen.scope;
+    await page.evaluate(
+      ({ target, previous, previousScope }) => {
+        sessionStorage.setItem(
+          "testerlab.quiz-locale-resume",
+          JSON.stringify({
+            target,
+            generation: "00000000-0000-4000-8000-000000000102",
+            attemptId: previous,
+            identity: {
+              purpose: "LESSON_QUIZ",
+              scope: previousScope,
+              mode: "RANDOM",
+            },
+            expires: Date.now() + 60_000,
+          }),
+        );
+      },
+      {
+        target: "/en" + reading,
+        previous: beforeRetire.attemptId,
+        previousScope,
+      },
+    );
+    await page.goto(preview.url + "/en" + reading);
+    await ready();
+    await page.locator("[data-canonical-lesson-quiz]").scrollIntoViewIfNeeded();
+    await page
+      .getByRole("alert")
+      .filter({ hasText: "The draft changed elsewhere." })
+      .waitFor();
+    assert.equal(await page.locator(".quiz-question-header").count(), 0);
+    assert.equal(bankCalls, bankBeforeStale);
+    assert.equal(
+      (await table(page, "quizDrafts")).find(
+        ({ draftKey }) => draftKey === afterRetire.draftKey,
+      ).attemptId,
+      afterRetire.attemptId,
+    );
+
     const accountContext = await browser.newContext({
       viewport: { width: 320, height: 720 },
     });

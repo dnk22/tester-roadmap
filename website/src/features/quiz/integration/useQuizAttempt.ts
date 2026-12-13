@@ -120,13 +120,21 @@ export function useQuizAttempt(
     return !life.current?.signal.aborted && session.fence.isCurrent();
   }
 
-  async function open(replaces?: string) {
+  async function open(replaces?: string, resumeAttemptId?: string) {
     if (running.current || !active()) return;
     running.current = true;
     setBusy("open");
     setError(undefined);
     try {
-      const result = await session.start(start, replaces, life.current?.signal);
+      const expected =
+        resumeAttemptId ??
+        ("expectedAttemptId" in start ? start.expectedAttemptId : undefined);
+      const result = await session.start(
+        start,
+        replaces,
+        life.current?.signal,
+        expected,
+      );
       if (!active()) return;
       if (!result.ok) {
         setError(result.reason);
@@ -134,7 +142,12 @@ export function useQuizAttempt(
           const found = current.current
             ? ({ ok: true, value: current.current } as const)
             : await session.read(start);
-          if (active() && found.ok && found.value) {
+          if (
+            active() &&
+            found.ok &&
+            found.value &&
+            (!expected || found.value.attemptId === expected)
+          ) {
             recoverable(found.value);
             const detail = await session.historyDetail(
               found.value.attemptId,
@@ -158,7 +171,12 @@ export function useQuizAttempt(
           !current.current
         ) {
           const old = await session.read(start);
-          if (active() && old.ok) recoverable(old.value);
+          if (
+            active() &&
+            old.ok &&
+            (!expected || old.value?.attemptId === expected)
+          )
+            recoverable(old.value);
         }
         return;
       }
@@ -330,8 +348,26 @@ export function useQuizAttempt(
   }
 
   async function flushDraft() {
-    await write.current;
-    return active() && !writeFailed.current;
+    let observed: Promise<void>;
+    do {
+      observed = write.current;
+      await observed;
+    } while (observed !== write.current);
+    if (!active() || writeFailed.current) return false;
+    if (!running.current) return true;
+    const draft = current.current;
+    if (!draft) return false;
+    const persisted = await session.readExact(draft.draftKey);
+    return (
+      active() &&
+      persisted.ok &&
+      persisted.value?.attemptId === draft.attemptId &&
+      persisted.value.submissionState === "SUBMIT_PENDING"
+    );
+  }
+  const localeDraft = () => outcomeKnownDraft();
+  function outcomeKnownDraft() {
+    return outcome ? undefined : current.current;
   }
 
   async function verifyOutcome() {
@@ -402,5 +438,6 @@ export function useQuizAttempt(
     accountRetry,
     verifyOutcome,
     flushDraft,
+    localeDraft,
   };
 }

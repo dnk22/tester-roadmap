@@ -28,7 +28,11 @@ const heading = t("learningRelatedPractice", locale);
     <h2>{heading}</h2>
     <ul>
       {visible.map(({ href, title, description, kind, locale: cardLocale }) => (
-        <li>
+        <li
+          data-pagefind-ignore={
+            (cardLocale ?? contentLocale) !== locale ? "all" : undefined
+          }
+        >
           <a href={href} lang={cardLocale ?? contentLocale}>
             {title}
           </a>

@@ -6,6 +6,30 @@ export const messages = {
   review: ["Ôn tập", "Review"],
   practice: ["Luyện tập", "Practice"],
   progress: ["Tiến độ", "Progress"],
+  lessonsTitle: ["Bài học", "Lessons"],
+  websiteDescription: [
+    "Học kiến thức kiểm thử, ôn tập và thực hành cùng TesterLab.",
+    "Learn testing, review your knowledge and practice with TesterLab.",
+  ],
+  practiceAndProgress: ["Tiến độ và thực hành", "Progress and practice"],
+  quizPageDescription: [
+    "Ôn tập kiến thức kiểm thử.",
+    "Review your testing knowledge.",
+  ],
+  practicePageDescription: [
+    "Tìm bài thực hành theo chủ đề, chương hoặc bài học.",
+    "Find exercises by topic, chapter or lesson.",
+  ],
+  learningProgressTitle: ["Tiến độ học tập", "Learning progress"],
+  notFoundTitle: ["Không tìm thấy trang", "Page not found"],
+  notFoundDescription: [
+    "Trang này chưa có hoặc địa chỉ không đúng.",
+    "This page may have moved or the address may be incorrect.",
+  ],
+  localeChangeBlocked: [
+    "Không thể đổi ngôn ngữ. Hãy đọc lại bản nháp rồi thử lại.",
+    "Could not switch language. Reload your draft and try again.",
+  ],
   canonicalQuizzes: ["Ôn tập", "Quizzes"],
   canonicalPractice: ["Thực hành", "Practice"],
   canonicalQuizUnavailable: [
@@ -79,6 +103,8 @@ export const messages = {
     "Không gian thực hành chưa sẵn sàng.",
     "The practice workspace is not ready yet.",
   ],
+  canonicalTopicOverview: ["Tổng quan chủ đề", "Topic overview"],
+  canonicalChapterOverview: ["Tổng quan chương", "Chapter overview"],
   canonicalTopics: ["Chủ đề", "Topics"],
   canonicalNoTopics: [
     "Chưa có chủ đề được xuất bản.",
@@ -450,6 +476,7 @@ export const messages = {
   learningIntermediate: ["Trung cấp", "Intermediate"],
   learningAdvanced: ["Nâng cao", "Advanced"],
   learningLessonNav: ["Điều hướng bài học", "Lesson navigation"],
+  learningChapterQuizNav: ["Ôn tập chương", "Chapter Quiz"],
   learningChapterQuiz: ["Kiểm tra cuối chương", "Chapter Quiz"],
   quizCustom: ["Ôn tập kiến thức", "Quizzes"],
   quizKnowledgeCheck: ["Kiểm tra kiến thức", "Knowledge Check"],

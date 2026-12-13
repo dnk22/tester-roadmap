@@ -1,0 +1,38 @@
+---
+import type { Locale } from "../../i18n/locales.ts";
+import DropdownItem from "../ui/DropdownItem.astro";
+interface Props {
+  language: Locale;
+  href?: string;
+  selected: boolean;
+  label: string;
+  subtitle: string;
+}
+const { language, href, selected, label, subtitle } = Astro.props;
+---
+
+{href ? (
+  <a
+    href={href}
+    hreflang={language}
+    data-dropdown-item
+    data-select-locale={language}
+    class="tl-dropdown-item"
+    aria-current={selected ? "true" : undefined}
+  >
+    <span class="tl-dropdown-item-icon">{language.toUpperCase()}</span>
+    <span class="tl-dropdown-item-body">
+      <strong>{label}</strong>
+      <small>{subtitle}</small>
+    </span>
+    <span class="tl-dropdown-check" aria-hidden="true">
+      ✓
+    </span>
+  </a>
+) : (
+  <DropdownItem data-select-locale={language} {selected}>
+    <span slot="icon">{language.toUpperCase()}</span>
+    <strong>{label}</strong>
+    <small>{subtitle}</small>
+  </DropdownItem>
+)}

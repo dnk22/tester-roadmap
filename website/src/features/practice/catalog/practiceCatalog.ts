@@ -1,4 +1,6 @@
 import type { Locale } from "../../../i18n/locales.ts";
+import { localeFromPath, pathForLocale } from "../../../i18n/routing.ts";
+import { t } from "../../../i18n/messages.ts";
 import type {
   CanonicalNavigationEntry,
   CanonicalSite,
@@ -43,16 +45,21 @@ export function buildPracticeCatalog<T>(input: {
   verifyRouteOwners([
     ...otherRoutes,
     ...(input.legacyRoutes ?? []),
-    ...practices.authoredRoutes.map(({ id, slug }) => ({
-      path: practicePath(slug),
-      owner: "Practice " + id,
-    })),
+    ...practices.authoredRoutes.flatMap(({ id, slug }) =>
+      (["vi", "en"] as const).map((locale) => ({
+        path: practicePath(slug, locale),
+        owner: "Practice " + id,
+      })),
+    ),
   ]);
   // Practice detail paths are reserved for registered definitions. Generic
   // docs or static pages may not create an apparently eligible orphan.
   for (const { path, owner } of otherRoutes) {
     const canonical = normalizeStaticPath(path);
-    if (canonical.startsWith("/practice/") && canonical !== "/practice/")
+    if (
+      (canonical.startsWith("/practice/") && canonical !== "/practice/") ||
+      (canonical.startsWith("/en/practice/") && canonical !== "/en/practice/")
+    )
       throw new Error(
         "Unexpected route in Practice namespace: " +
           canonical +
@@ -67,6 +74,10 @@ export function buildPracticeCatalog<T>(input: {
     path: practicePath(definition.slug),
   }));
   const emitted = new Map(routes.map(({ id, path }) => [id, path]));
+  const englishRoutes = routes.map((route) => ({
+    ...route,
+    path: pathForLocale(route.path, "en"),
+  }));
   function card(
     {
       definition,
@@ -96,11 +107,12 @@ export function buildPracticeCatalog<T>(input: {
     lessonId: string,
     locale: Locale,
   ): PracticeCatalogCard[] {
-    // Until the locale routing checkpoint emits independent EN routes, use
-    // the actual published detail URL. Relation is never inferred by chapter.
+    // Both locales emit only this exact set of published Practice IDs.
     return practices.listForLesson(lessonId, locale).flatMap((entry) => {
       const path = emitted.get(entry.definition.id);
-      return path ? [{ ...card(entry, locale), href: path }] : [];
+      return path
+        ? [{ ...card(entry, locale), href: pathForLocale(path, locale) }]
+        : [];
     });
   }
 
@@ -145,7 +157,9 @@ export function buildPracticeCatalog<T>(input: {
       difficulty: definition.difficulty,
       estimatedMinutes: definition.estimatedMinutes,
       moduleTitle: module.entry.title,
+      moduleLocale: module.contentLocale,
       domainTitle: domain.entry.title,
+      domainLocale: domain.contentLocale,
       assessmentMethod: definition.assessmentMethod,
     };
   }
@@ -179,7 +193,7 @@ export function buildPracticeCatalog<T>(input: {
       metadata: { difficulty, estimatedMinutes },
     };
   }
-  return { routes, cards, detail, relatedToLesson, workspace };
+  return { routes, englishRoutes, cards, detail, relatedToLesson, workspace };
 }
 
 export function selectPracticeCards(
@@ -247,12 +261,14 @@ export function practiceSidebar(
   cards: readonly PracticeCatalogCard[],
   currentPath: string,
 ): CanonicalNavigationEntry[] {
+  const locale = localeFromPath(currentPath);
+  const overview = pathForLocale("/practice/", locale);
   return [
     {
       type: "link",
-      label: "Tổng quan",
-      href: "/practice/",
-      current: currentPath === "/practice/",
+      label: t("overview", locale),
+      href: overview,
+      current: currentPath === overview,
     },
     ...groupPracticeCards(taxonomy, cards).map(
       ({ label, modules }): CanonicalNavigationEntry => ({

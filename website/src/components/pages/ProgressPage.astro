@@ -1,0 +1,25 @@
+---
+import LocalizedPage from "./LocalizedPage.astro";
+import { localeFromPath } from "../../i18n/routing.ts";
+import { t } from "../../i18n/messages.ts";
+import ProgressPageLayout from "../dashboard/ProgressPageLayout.astro";
+import { publishedProgressTotals } from "../dashboard/confirmedProgress.ts";
+import QuizHistoryView from "../../features/quiz/integration/QuizHistoryView.tsx";
+import { loadCanonicalSite } from "../../features/content/loadCanonicalSite.ts";
+
+const locale = localeFromPath(Astro.url.pathname);
+const { manifest } = await loadCanonicalSite();
+---
+
+<LocalizedPage
+  frontmatter={{
+    title: t("learningProgressTitle", locale),
+    template: "splash",
+    tableOfContents: false,
+    pagefind: false,
+  }}
+>
+  <ProgressPageLayout catalog={publishedProgressTotals(manifest)}>
+    <QuizHistoryView slot="history" {locale} client:visible />
+  </ProgressPageLayout>
+</LocalizedPage>

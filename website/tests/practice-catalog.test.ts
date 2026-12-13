@@ -192,7 +192,7 @@ test("published routes use global slugs and detail reuses emitted Learning hrefs
 
   const fallback = result.detail("stable-a", "en");
   assert.ok(fallback?.isFallback);
-  assert.equal(fallback.related[0]?.href, detail.related[0]?.href);
+  assert.equal(fallback.related[0]?.href, "/en" + detail.related[0]?.href);
   const sidebar = practiceSidebar(
     catalogTaxonomy(site.registry, "vi"),
     result.cards("vi"),

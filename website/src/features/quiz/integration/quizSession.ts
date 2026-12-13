@@ -250,6 +250,7 @@ export function createTargetQuizSession(input: {
     start: QuizStart,
     replaces?: string,
     signal?: AbortSignal,
+    resumeAttemptId?: string,
   ): Promise<TargetDataResult<TargetQuizDraft>> {
     const parsed = draftStart(start);
     if (!parsed) return invalid;
@@ -259,6 +260,13 @@ export function createTargetQuizSession(input: {
     };
     const existing = await readTargetQuizDraft(db, active, parsed.key);
     if (!existing.ok) return existing;
+    if (
+      resumeAttemptId &&
+      (!existing.value ||
+        replaces ||
+        existing.value.attemptId !== resumeAttemptId)
+    )
+      return { ok: false, reason: "OPERATION_CONFLICT" };
     if (existing.value && !replaces) {
       if (
         start.purpose === "CUSTOM_QUIZ" &&

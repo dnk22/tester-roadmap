@@ -1,4 +1,6 @@
 ---
+import { localeFromPath } from "../../i18n/routing.ts";
+import { areaPath } from "../../features/content/contentRoutes.ts";
 import { ArrowRight } from "@lucide/astro";
 import type { CanonicalSite } from "../../features/content/canonicalSite.ts";
 import type { BootstrapV2 } from "../../features/data-core/learning/progressV2.ts";
@@ -11,16 +13,17 @@ interface Props {
   confirmed?: Pick<BootstrapV2, "lastAccessedLessonId">;
 }
 const { site, confirmed } = Astro.props;
-const href = site.resumeHref(confirmed?.lastAccessedLessonId);
+const locale = localeFromPath(Astro.url.pathname);
+const href = site.resumeHref(confirmed?.lastAccessedLessonId, locale);
 const lesson =
   confirmed?.lastAccessedLessonId &&
-  site.registry.resolveLesson(confirmed.lastAccessedLessonId);
+  site.registry.resolveLesson(confirmed.lastAccessedLessonId, locale);
 ---
 
 <div class="resume-card">
   <div>
     {lesson && lesson.href === href ? (
-      <h2>{lesson.entry.title}</h2>
+      <h2 lang={lesson.contentLocale}>{lesson.entry.title}</h2>
     ) : (
       <>
         <h2>
@@ -32,7 +35,13 @@ const lesson =
       </>
     )}
     <Button href={href} data-canonical-resume>
-      <UiText k={href === "/learn/" ? "canonicalDiscover" : "continueLearn"} />
+      <UiText
+        k={
+          href === areaPath("learn", locale)
+            ? "canonicalDiscover"
+            : "continueLearn"
+        }
+      />
       <ArrowRight size={16} aria-hidden="true" />
     </Button>
   </div>

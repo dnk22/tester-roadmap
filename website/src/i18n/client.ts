@@ -3,6 +3,7 @@ import {
   LOCALE_CHANGED,
   LOCALE_KEY,
   normalizeLocale,
+  pinnedLocale,
   type Locale,
 } from "./locales.ts";
 import { messages, t, type MessageKey } from "./messages.ts";
@@ -10,7 +11,10 @@ import { messages, t, type MessageKey } from "./messages.ts";
 export function currentLocale(): Locale {
   return typeof document === "undefined"
     ? "vi"
-    : normalizeLocale(document.documentElement.dataset.uiLocale ?? getLocale());
+    : (pinnedLocale() ??
+        normalizeLocale(
+          document.documentElement.dataset.uiLocale ?? getLocale(),
+        ));
 }
 
 export function translate(key: MessageKey) {
@@ -22,6 +26,7 @@ function isKey(value: string | undefined): value is MessageKey {
 }
 
 export function applyLocale(locale: Locale) {
+  if (pinnedLocale()) return;
   document.documentElement.dataset.uiLocale = locale;
   for (const node of document.querySelectorAll<HTMLElement>("[data-ui-text]")) {
     if (!isKey(node.dataset.uiText)) continue;
@@ -104,6 +109,11 @@ export function applyLocale(locale: Locale) {
 }
 
 export function initializeLocale() {
+  const route = pinnedLocale();
+  if (route) {
+    document.documentElement.dataset.uiLocale = route;
+    return;
+  }
   applyLocale(getLocale());
   window.addEventListener(LOCALE_CHANGED, (event) => {
     applyLocale(normalizeLocale((event as CustomEvent<Locale>).detail));

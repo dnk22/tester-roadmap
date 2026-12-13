@@ -1,4 +1,5 @@
 ---
+import { withoutLocale } from "../../i18n/routing.ts";
 import { getSection } from "../../config/navigation.ts";
 const { entry } = Astro.locals.starlightRoute;
 const content = Astro.locals.testerContent;
@@ -13,7 +14,9 @@ const phase = content?.phases.find(({ id }) => id === phaseId);
 const status =
   lesson?.data.status ?? review?.data.status ?? practice?.data.status;
 const showMeta = !!(id || phase);
-const customTitle = ["/", "/login/", "/register/"].includes(path);
+const customTitle = ["/", "/login/", "/register/"].includes(
+  withoutLocale(path),
+);
 ---
 
 {showMeta && (
@@ -23,7 +26,11 @@ const customTitle = ["/", "/login/", "/register/"].includes(path);
     {id && <span>{id}</span>}
   </div>
 )}
-{!customTitle && <h1 id="_top">{entry.data.title}</h1>}
+{!customTitle && (
+  <h1 id="_top" lang={Astro.locals.localeDocument?.contentLocale}>
+    {entry.data.title}
+  </h1>
+)}
 {section && entry.data.description && <p>{entry.data.description}</p>}
 
 <style>

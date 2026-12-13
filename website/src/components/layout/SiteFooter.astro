@@ -1,4 +1,6 @@
 ---
+import { withoutLocale } from "../../i18n/routing.ts";
+
 import DemoDataPanel from "../demo-data/DemoDataPanel.tsx";
 import UiText from "../ui/UiText.astro";
 import { ArrowLeft, ArrowRight } from "@lucide/astro";
@@ -54,7 +56,7 @@ const lessons =
     )}
   </nav>
 )}
-{path === "/" && (
+{withoutLocale(path) === "/" && (
   <footer class="site-footer">
     <span>
       <UiText k="footer" />

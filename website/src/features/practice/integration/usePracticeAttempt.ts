@@ -329,9 +329,17 @@ export function usePracticeAttempt(
     }
   }
   async function flush() {
-    await writes.current;
-    return active() && !failed.current;
+    let observed: Promise<void>;
+    do {
+      observed = writes.current;
+      await observed;
+    } while (observed !== writes.current);
+    if (!active() || failed.current) return false;
+    if (!running.current) return true;
+    const persisted = await session.restore();
+    return active() && persisted.ok && persisted.value.kind === "PENDING";
   }
+
   return {
     state,
     data,

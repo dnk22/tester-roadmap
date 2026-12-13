@@ -17,7 +17,7 @@ function sourceOf(entry: {
   return entry.filePath ?? `${entry.collection}/${entry.id}`;
 }
 
-function readLessons(docs: readonly CollectionEntry<"docs">[]) {
+function readLessons(docs: readonly CollectionEntry<"docs" | "legacyDocs">[]) {
   const lessons: LessonEntry[] = [];
   for (const doc of docs) {
     const source = sourceOf(doc);
@@ -45,12 +45,15 @@ function readLessons(docs: readonly CollectionEntry<"docs">[]) {
 }
 
 export async function getSiteContent() {
-  const [docs, questionEntries, practiceEntries] = await Promise.all([
-    getCollection("docs"),
-    getCollection("questions"),
-    getCollection("practices"),
-  ]);
-  const lessons = readLessons(docs);
+  const [docs, legacyDocs, questionEntries, practiceEntries] =
+    await Promise.all([
+      getCollection("docs"),
+      getCollection("legacyDocs"),
+      getCollection("questions"),
+      getCollection("practices"),
+    ]);
+  const allDocs = [...docs, ...legacyDocs];
+  const lessons = readLessons(allDocs);
   const questionSets = questionEntries.map((entry) => ({
     source: sourceOf(entry),
     data: entry.data,
@@ -98,7 +101,7 @@ export async function getSiteContent() {
     review: {},
     practice: {},
   };
-  for (const { id, data } of docs) {
+  for (const { id, data } of allDocs) {
     if (data.draft || data.status === "planned") continue;
     const [section, phaseId, extra] = id.split("/");
     if (

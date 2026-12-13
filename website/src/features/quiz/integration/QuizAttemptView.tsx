@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../../../i18n/locales.ts";
+import { guardLocaleTransition } from "../../../i18n/localeTransition.ts";
+import { stageQuizLocaleResume } from "./quizLocaleResume.ts";
 import { t } from "../../../i18n/messages.ts";
 import type { TargetQuizDraft } from "../../data-core/local/draftsV2.ts";
 import QuizWorkspace from "../workspace/QuizWorkspace.tsx";
@@ -32,6 +34,7 @@ type Props = {
   start: QuizStart;
   locale: Locale;
   immediate?: boolean;
+  resumeAttemptId?: string;
   freshCatalogFor?: (attemptId?: string) => void;
   onBack?: () => void;
 };
@@ -102,11 +105,36 @@ export default function QuizAttemptView({
   start,
   locale,
   immediate,
+  resumeAttemptId,
   freshCatalogFor,
   onBack,
 }: Props) {
   const { session } = host;
   const attempt = useQuizAttempt(session, start, locale);
+  const attemptRef = useRef(attempt);
+  attemptRef.current = attempt;
+  useEffect(
+    () =>
+      guardLocaleTransition(async (target) => {
+        if (!(await attemptRef.current.flushDraft())) return { ok: false };
+        const draft = attemptRef.current.localeDraft();
+        if (!draft) return { ok: true };
+        return {
+          ok: true,
+          commit: () =>
+            stageQuizLocaleResume(target, {
+              generation: session.fence.generation,
+              attemptId: draft.attemptId,
+              identity: {
+                purpose: draft.purpose,
+                scope: draft.scope,
+                mode: draft.mode,
+              },
+            }),
+        };
+      }),
+    [session],
+  );
   const invoked = useRef(false);
   const historyHeading = useRef<HTMLHeadingElement>(null);
   const receiptStatus = useRef<HTMLParagraphElement>(null);
@@ -134,13 +162,14 @@ export default function QuizAttemptView({
   const failed = pending?.status === "FAILED" ? pending.reason : undefined;
 
   useEffect(() => {
-    if (immediate && !invoked.current) {
+    if ((immediate || resumeAttemptId) && !invoked.current) {
       invoked.current = true;
       void attempt.open(
         "replaceAttemptId" in start ? start.replaceAttemptId : undefined,
+        resumeAttemptId,
       );
     }
-  }, [immediate, attempt, start]);
+  }, [immediate, resumeAttemptId, attempt, start]);
 
   useEffect(() => {
     if (outcome?.kind === "history") historyHeading.current?.focus();

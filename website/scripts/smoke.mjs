@@ -216,6 +216,7 @@ try {
     await go("/");
     await page.getByRole("button", { name: "Ngôn ngữ" }).click();
     await page.locator("[data-select-locale=en]").click();
+    await page.waitForURL(origin + "/en/");
     await page
       .getByRole("heading", { name: "Learn software testing by doing." })
       .waitFor();
@@ -229,6 +230,7 @@ try {
       .waitFor();
     await page.getByRole("button", { name: "Language" }).click();
     await page.locator("[data-select-locale=vi]").click();
+    await page.waitForURL(origin + "/");
     await page.getByRole("link", { name: "Bắt đầu học" }).click();
     assert.equal(new URL(page.url()).pathname, "/learn/");
     await go("/login/");
@@ -421,11 +423,10 @@ try {
       await page.keyboard.press("Control+k");
       const search = page.locator("site-search dialog");
       await search.waitFor({ state: "visible" });
-      await search.locator("input").fill("phản hồi");
-      await search
-        .getByRole("link", { name: /Từ yêu cầu đến phản hồi/ })
-        .first()
-        .waitFor();
+      await search.locator("input").fill("Bài học");
+      await search.locator('a[href="/learn/"]').first().waitFor();
+      const demoResults = search.locator('a[href*="/demo"]');
+      assert.equal(await demoResults.count(), 0);
       await page.keyboard.press("Escape");
       await search.waitFor({ state: "hidden" });
     }

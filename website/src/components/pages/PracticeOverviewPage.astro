@@ -1,0 +1,25 @@
+---
+import LocalizedPage from "./LocalizedPage.astro";
+import { localeFromPath } from "../../i18n/routing.ts";
+import { t } from "../../i18n/messages.ts";
+import { catalogTaxonomy } from "../../features/content/catalogFilters.ts";
+import { loadPracticeCatalog } from "../../features/practice/catalog/loadPracticeCatalog.ts";
+import PracticeCatalog from "../../features/practice/catalog/PracticeCatalog.tsx";
+
+const locale = localeFromPath(Astro.url.pathname);
+Astro.locals.canonicalArea = "practice";
+const { site, catalog } = await loadPracticeCatalog();
+const taxonomy = catalogTaxonomy(site.registry, locale);
+const cards = catalog.cards(locale);
+---
+
+<LocalizedPage
+  frontmatter={{
+    title: t("canonicalPractice", locale),
+    description: t("practicePageDescription", locale),
+    tableOfContents: false,
+    pagefind: false,
+  }}
+>
+  <PracticeCatalog taxonomy={taxonomy} cards={cards} {locale} client:load />
+</LocalizedPage>

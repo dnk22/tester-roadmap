@@ -1,4 +1,11 @@
 ---
+import {
+  localeFromPath,
+  pathForLocale,
+  usesRoutedLocale,
+  withoutLocale,
+} from "../../i18n/routing.ts";
+import { t } from "../../i18n/messages.ts";
 import UiText from "../ui/UiText.astro";
 import {
   BookOpen,
@@ -14,8 +21,9 @@ import {
 
 import { canonicalSections } from "../../config/canonicalNavigation.ts";
 const path = Astro.url.pathname;
+const locale = localeFromPath(path);
 const canonicalArea = Astro.locals.canonicalArea;
-const useCanonical = Boolean(canonicalArea) || path === "/progress/";
+const useCanonical = usesRoutedLocale(path, canonicalArea);
 const section = getSection(path);
 const content = Astro.locals.testerContent;
 const lesson = content?.learn.find(({ href }) => href === path);
@@ -43,7 +51,7 @@ const icons = {
 ---
 
 <nav
-  aria-label="Khu vực website"
+  aria-label={t("navigation", locale)}
   data-ui-aria="navigation"
   class="section-links"
 >
@@ -52,7 +60,7 @@ const icons = {
         const Icon = icons[id as keyof typeof canonicalSections];
         return (
           <a
-            href={href}
+            href={pathForLocale(href, locale)}
             aria-current={canonicalArea === id ? "true" : undefined}
           >
             <Icon size={17} aria-hidden="true" />
@@ -73,8 +81,8 @@ const icons = {
         );
       })}
   <a
-    href="/progress/"
-    aria-current={path === "/progress/" ? "true" : undefined}
+    href={pathForLocale("/progress/", locale)}
+    aria-current={withoutLocale(path) === "/progress/" ? "true" : undefined}
   >
     <ChartNoAxesCombined size={17} aria-hidden="true" />
     <span>

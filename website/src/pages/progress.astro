@@ -1,22 +1,5 @@
 ---
-import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import ProgressPageLayout from "../components/dashboard/ProgressPageLayout.astro";
-import { publishedProgressTotals } from "../components/dashboard/confirmedProgress.ts";
-import QuizHistoryView from "../features/quiz/integration/QuizHistoryView.tsx";
-import { loadCanonicalSite } from "../features/content/loadCanonicalSite.ts";
-
-const { manifest } = await loadCanonicalSite();
+import ProgressPage from "../components/pages/ProgressPage.astro";
 ---
 
-<StarlightPage
-  frontmatter={{
-    title: "Tiến độ học tập",
-    template: "splash",
-    tableOfContents: false,
-    pagefind: false,
-  }}
->
-  <ProgressPageLayout catalog={publishedProgressTotals(manifest)}>
-    <QuizHistoryView slot="history" locale="vi" client:visible />
-  </ProgressPageLayout>
-</StarlightPage>
+<ProgressPage />

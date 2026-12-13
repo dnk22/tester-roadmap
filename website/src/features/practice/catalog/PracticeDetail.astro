@@ -3,6 +3,7 @@ import Button from "../../../components/ui/Button.astro";
 import EmptyState from "../../../components/ui/EmptyState.astro";
 import UiText from "../../../components/ui/UiText.astro";
 import { t } from "../../../i18n/messages.ts";
+import { pathForLocale } from "../../../i18n/routing.ts";
 import type { Locale } from "../../../i18n/locales.ts";
 import LessonReferences from "../../learning/LessonReferences.astro";
 import type { buildPracticeCatalog } from "./practiceCatalog.ts";
@@ -29,20 +30,23 @@ const difficultyKeys = {
   lang={contentLocale}
   data-canonical-practice-view={detail.id}
 >
-  <nav aria-label={t("breadcrumb", locale)}>
-    <Button href="/practice/" variant="ghost">
+  <nav lang={locale} aria-label={t("breadcrumb", locale)}>
+    <Button href={pathForLocale("/practice/", locale)} variant="ghost">
       <UiText k="canonicalPractice" />
     </Button>
     <span aria-hidden="true">/</span>{" "}
     <span>
-      {detail.domainTitle} · {detail.moduleTitle}
+      <span lang={detail.domainLocale}>{detail.domainTitle}</span> ·
+      <span lang={detail.moduleLocale}>{detail.moduleTitle}</span>
     </span>
   </nav>
   <div class="practice-static-instructions">
-    {detail.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
+    {detail.isFallback && (
+      <p lang={locale}>{t("learningInVietnamese", locale)}</p>
+    )}
     <p>{presentation.description}</p>
     {(detail.difficulty || detail.estimatedMinutes !== undefined) && (
-      <dl>
+      <dl lang={locale}>
         {detail.difficulty && (
           <div>
             <dt>{t("learningDifficulty", locale)}</dt>
@@ -60,7 +64,7 @@ const difficultyKeys = {
       </dl>
     )}
     <section aria-labelledby="practice-objectives">
-      <h2 id="practice-objectives">
+      <h2 lang={locale} id="practice-objectives">
         <UiText k="practiceCatalogObjectives" />
       </h2>
       <ul>
@@ -70,13 +74,13 @@ const difficultyKeys = {
       </ul>
     </section>
     <section aria-labelledby="practice-context">
-      <h2 id="practice-context">
+      <h2 lang={locale} id="practice-context">
         <UiText k="practiceCatalogContext" />
       </h2>
       <p>{presentation.context}</p>
     </section>
     <section aria-labelledby="practice-tasks">
-      <h2 id="practice-tasks">
+      <h2 lang={locale} id="practice-tasks">
         <UiText k="practiceCatalogTasks" />
       </h2>
       <ol>
@@ -85,7 +89,7 @@ const difficultyKeys = {
             <p>{description}</p>
             {hint && (
               <details>
-                <summary>
+                <summary lang={locale}>
                   <UiText k="practiceCatalogHint" />
                 </summary>
                 <p>{hint}</p>
@@ -98,7 +102,7 @@ const difficultyKeys = {
   </div>
   {related.length > 0 && (
     <section aria-labelledby="practice-related">
-      <h2 id="practice-related">
+      <h2 lang={locale} id="practice-related">
         <UiText k="practiceCatalogRelated" />
       </h2>
       <ul>
@@ -121,10 +125,11 @@ const difficultyKeys = {
     />
   </div>
   <section
+    lang={locale}
     aria-labelledby="practice-workspace"
     data-canonical-practice-workspace={detail.id}
   >
-    <h2 id="practice-workspace">
+    <h2 lang={locale} id="practice-workspace">
       <UiText k="practiceCatalogWorkspace" />
     </h2>
     <slot name="workspace">
