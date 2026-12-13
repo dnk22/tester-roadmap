@@ -318,10 +318,18 @@ export function createTargetPracticeSession(
     mode?: RegistryMode,
   ) {
     if (!fence.isCurrent() || signal?.aborted) return cancelled;
-    if (!account) {
+    if (!account || mode !== "resume") {
       const owned = await bounded((abort) => reads.artifact(id, abort), signal);
-      if (!owned.ok && owned.reason !== "NOT_FOUND") return owned;
-      if (!owned.ok) return { ok: true, value: null } as const;
+      if (!owned.ok) {
+        if (
+          account &&
+          (owned.reason === "NETWORK_ERROR" || owned.reason === "RATE_LIMITED")
+        )
+          return { ...owned, retryAdmission: true as const };
+        return !account && owned.reason === "NOT_FOUND"
+          ? ({ ok: true, value: null } as const)
+          : owned;
+      }
     }
     const result = account
       ? await accountMutation(

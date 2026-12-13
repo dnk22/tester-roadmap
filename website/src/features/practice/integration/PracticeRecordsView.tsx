@@ -152,7 +152,9 @@ export function PracticeRecordsView({
       setFeedback(
         message || result.reason === "CANCELLED" ? undefined : "error",
       );
-      sent.resume = result.reason !== "STORAGE_QUOTA";
+      sent.resume =
+        result.reason !== "STORAGE_QUOTA" &&
+        !("retryAdmission" in result && result.retryAdmission);
       return;
     }
     deletion.current = undefined;

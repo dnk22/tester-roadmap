@@ -158,10 +158,48 @@ export async function exerciseRegistryAcknowledgement(browser, open) {
       kind: "DELETE_ARTIFACT",
       input: { operationId: id(105), artifactId: note.artifactId },
     };
-    const deleted = commit(remove);
+    const otherPractice = {
+      ...detail(note),
+      id: id(112),
+      practiceId: "other-practice",
+    };
+    await origin.evaluate(
+      (value) => window.testerlabV2.registryAckSetDetail(value),
+      otherPractice,
+    );
+    assert.deepEqual(
+      await origin.evaluate(
+        ([artifactId, operationId]) =>
+          window.testerlabV2.registryAckDelete(artifactId, operationId),
+        [otherPractice.id, id(113)],
+      ),
+      { ok: false, reason: "NOT_FOUND" },
+    );
+    assert.equal(
+      (await calls()).length,
+      3,
+      "A different Practice must not dispatch a deletion.",
+    );
+    const deleted = origin.evaluate(
+      ({ artifactId, operationId }) =>
+        window.testerlabV2.registryAckDelete(artifactId, operationId),
+      remove.input,
+    );
     await next(3, remove.input.operationId, "delete_artifact");
     await respond(3, { artifactId: note.artifactId, deleted: true });
     assert.deepEqual(await deleted, { ok: true, value: "confirmed" });
+    await origin.evaluate(
+      (artifactId) => window.testerlabV2.registryAckRemoveDetail(artifactId),
+      note.artifactId,
+    );
+    assert.deepEqual(
+      await origin.evaluate(
+        ({ artifactId, operationId }) =>
+          window.testerlabV2.registryAckDelete(artifactId, operationId, true),
+        remove.input,
+      ),
+      { ok: true, value: "confirmed" },
+    );
 
     const rejected = {
       ...remove,

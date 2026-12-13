@@ -156,6 +156,17 @@ export function registryAcknowledgementScenarios(
     registryAckSetDetail(detail: PracticeArtifact) {
       details.set(detail.id, detail);
     },
+    registryAckRemoveDetail(id: string) {
+      details.delete(id);
+    },
+    registryAckDelete(id: string, operationId: string, resume = false) {
+      return session!.deleteArtifact(
+        id,
+        operationId,
+        undefined,
+        resume ? "resume" : "start",
+      );
+    },
     registryAckSignal(event: RegistryDisposition) {
       queue!.receiveRegistryDisposition(event);
     },
