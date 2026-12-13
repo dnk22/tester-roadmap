@@ -1,3 +1,4 @@
+import { isContentVisible } from "./contentVisibility.ts";
 import { resolveCatalogSelection } from "./catalogFilters.ts";
 import type { Locale } from "../../i18n/locales.ts";
 import type {
@@ -50,10 +51,11 @@ function localize<T extends ContentMetadata>(
 function indexChildren<T extends ContentMetadata>(
   items: Iterable<ContentEntry<T>>,
   parentOf: (item: T) => string,
+  includeDrafts: boolean,
 ) {
   const index = new Map<string, ContentEntry<T>[]>();
   for (const item of items) {
-    if (item.status !== "published") continue;
+    if (!isContentVisible(item.status, includeDrafts)) continue;
     const parent = parentOf(item);
     const siblings = index.get(parent);
     if (siblings) siblings.push(item);
@@ -76,24 +78,31 @@ export function createContentRegistry(sources: readonly ContentSource[]) {
   return createContentRegistryFromValidated(validateContent(sources));
 }
 
-export function createContentRegistryFromValidated({
-  canonical: vi,
-  english: en,
-}: ReturnType<typeof validateContent>) {
+export function createContentRegistryFromValidated(
+  { canonical: vi, english: en }: ReturnType<typeof validateContent>,
+  includeDrafts = false,
+) {
+  function visible<T extends ContentMetadata>(entry?: ContentEntry<T>) {
+    return entry && isContentVisible(entry.status, includeDrafts)
+      ? entry
+      : undefined;
+  }
   const domains = [...vi.domain.values()]
-    .filter((domain) => domain.status === "published")
+    .filter((domain) => isContentVisible(domain.status, includeDrafts))
     .sort((a, b) => a.order - b.order);
   const modules = indexChildren<ModuleMetadata>(
     vi.module.values(),
     (m) => m.domainId,
+    includeDrafts,
   );
   const lessons = indexChildren<LessonMetadata>(
     vi.lesson.values(),
     (l) => l.moduleId,
+    includeDrafts,
   );
 
   function resolveDomain(id: string, locale: Locale = "vi") {
-    const domain = published(vi.domain.get(id));
+    const domain = visible(vi.domain.get(id));
     return domain
       ? localize<DomainMetadata>(
           domain,
@@ -105,8 +114,8 @@ export function createContentRegistryFromValidated({
   }
 
   function resolveModule(id: string, locale: Locale = "vi") {
-    const module = published(vi.module.get(id));
-    const domain = module && published(vi.domain.get(module.domainId));
+    const module = visible(vi.module.get(id));
+    const domain = module && visible(vi.domain.get(module.domainId));
     return module && domain
       ? localize<ModuleMetadata>(
           module,
@@ -118,9 +127,9 @@ export function createContentRegistryFromValidated({
   }
 
   function resolveLesson(id: string, locale: Locale = "vi") {
-    const lesson = published(vi.lesson.get(id));
-    const module = lesson && published(vi.module.get(lesson.moduleId));
-    const domain = module && published(vi.domain.get(module.domainId));
+    const lesson = visible(vi.lesson.get(id));
+    const module = lesson && visible(vi.module.get(lesson.moduleId));
+    const domain = module && visible(vi.domain.get(module.domainId));
     return lesson && module && domain
       ? localize<LessonMetadata>(
           lesson,
@@ -136,7 +145,7 @@ export function createContentRegistryFromValidated({
   }
 
   function listModules(domainId: string, locale: Locale = "vi") {
-    if (!published(vi.domain.get(domainId))) return [];
+    if (!visible(vi.domain.get(domainId))) return [];
     return (modules.get(domainId) ?? [])
       .map(({ id }) => resolveModule(id, locale))
       .filter(defined);
@@ -165,7 +174,10 @@ export function createContentRegistryFromValidated({
     const index = siblings.findIndex(({ entry }) => entry.id === lessonId);
     const previous = siblings[index - 1];
     const following = siblings[index + 1];
-    const quiz = quizPath(moduleId, locale);
+    const quiz =
+      lesson.entry.status === "published"
+        ? quizPath(moduleId, locale)
+        : undefined;
     return {
       previous: previous ? { kind: "lesson" as const, lesson: previous } : null,
       next: following
@@ -183,9 +195,18 @@ export function createContentRegistryFromValidated({
   ) {
     const selection = resolveCatalogSelection(
       {
-        domain: (id) => resolveDomain(id)?.entry,
-        module: (id) => resolveModule(id)?.entry,
-        lesson: (id) => resolveLesson(id)?.entry,
+        domain: (id) =>
+          area === "quizzes"
+            ? published(vi.domain.get(id))
+            : resolveDomain(id)?.entry,
+        module: (id) =>
+          area === "quizzes"
+            ? published(vi.module.get(id))
+            : resolveModule(id)?.entry,
+        lesson: (id) =>
+          area === "quizzes"
+            ? published(vi.lesson.get(id))
+            : resolveLesson(id)?.entry,
       },
       filters,
     );

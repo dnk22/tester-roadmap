@@ -14,6 +14,7 @@ import {
   type ManifestSources,
 } from "./manifest/contentManifest.ts";
 import type { ResolvePracticeEngine } from "../practice/core/validatePractices.ts";
+import { validateContent } from "./validateContent.ts";
 
 export type CanonicalLearningRoute =
   | { kind: ContentKind; id: string; path: string; source: string }
@@ -73,6 +74,7 @@ export function buildCanonicalSite(input: {
   sourceRevision: string;
   resolvePractice: ResolvePracticeEngine;
   otherRoutes?: Iterable<{ path: string; owner: string }>;
+  includeDrafts?: boolean;
 }) {
   const sourceFiles = new Set<string>();
   for (const { source } of [
@@ -85,12 +87,17 @@ export function buildCanonicalSite(input: {
     sourceFiles.add(source);
   }
   // The full authoring model also reserves routes for drafts and archives.
-  const { manifest, authoring: validated } = buildContentModel(
+  const manifest = buildContentModel(
     input.sources,
     input.sourceRevision,
     input.resolvePractice,
   );
-  const registry = createContentRegistryFromValidated(validated);
+  const validated = validateContent(input.sources.content);
+  const releaseRegistry = createContentRegistryFromValidated(validated);
+  const includeDrafts = input.includeDrafts === true;
+  const registry = includeDrafts
+    ? createContentRegistryFromValidated(validated, true)
+    : releaseRegistry;
   function routesForLocale(locale: Locale) {
     const routes: CanonicalLearningRoute[] = [];
     for (const domain of registry.listDomains(locale)) {
@@ -192,7 +199,8 @@ export function buildCanonicalSite(input: {
     locale: Locale = "vi",
   ) {
     const candidate =
-      confirmedLessonId && registry.resolveLesson(confirmedLessonId, locale);
+      confirmedLessonId &&
+      releaseRegistry.resolveLesson(confirmedLessonId, locale);
     return candidate && resolveLearningHref(candidate.href)
       ? candidate.href
       : areaPath("learn", locale);
@@ -200,6 +208,8 @@ export function buildCanonicalSite(input: {
   return {
     manifest,
     registry,
+    releaseRegistry,
+    includeDrafts,
     curriculum: validated.canonical,
     routes,
     englishRoutes,
