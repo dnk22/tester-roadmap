@@ -1,3 +1,4 @@
+import type { PracticeEngineAssessment } from "../core/practiceAssessmentV2.ts";
 import { practiceDefinitionSchema } from "../core/practiceSchemas.ts";
 import type { PracticeEngineContract } from "../core/validatePractices.ts";
 
@@ -7,6 +8,7 @@ export type PracticeEngineRegistration<TLoaded = unknown> = Readonly<
     engineVersion: number;
     // Only code supplies module loaders. Content supplies no path or executable.
     load?: () => Promise<TLoaded>;
+    assess?: PracticeEngineAssessment;
   }
 >;
 

@@ -16,7 +16,7 @@ export const boundaryConfig = z
     message: "The inclusive maximum must not precede the minimum.",
   });
 
-const boundarySubmission = z.strictObject({
+export const boundarySubmission = z.strictObject({
   values: z
     .array(z.int())
     .min(1)

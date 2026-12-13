@@ -14,14 +14,6 @@ import {
   utcTimestampSchema,
 } from "./quizContractsV2.ts";
 
-export const quizContentExpectationSchema = z.strictObject({
-  schemaVersion: semanticVersionSchema,
-  contentDigest: z.string().regex(/^[a-f0-9]{64}$/u),
-});
-export type QuizContentExpectation = z.infer<
-  typeof quizContentExpectationSchema
->;
-
 const answerIds = z
   .array(targetContentId)
   .min(1)

@@ -9,6 +9,10 @@ import {
   jsonBytes,
   ASSIGNMENT_BYTES,
 } from "../history/historyV2.ts";
+import {
+  contentExpectationArgs,
+  type ContentExpectation,
+} from "../contentExpectationV2.ts";
 import { mapRemoteError } from "../remoteErrors.ts";
 import { targetErrorCode, type TargetDataResult } from "../sync/errorsV2.ts";
 import {
@@ -20,23 +24,11 @@ import {
   accountQuizRpcResultSchema,
   guestGradeRequestSchema,
   guestGradeResultSchema,
-  quizContentExpectationSchema,
   type GuestGradeRequest,
-  type QuizContentExpectation,
 } from "./quizRpcContractsV2.ts";
 
 const invalid = { ok: false, reason: "VALIDATION_ERROR" } as const;
 const inconsistent = { ok: false, reason: "INTERNAL_ERROR" } as const;
-
-function expectedArgs(expectation: QuizContentExpectation) {
-  const parsed = quizContentExpectationSchema.safeParse(expectation);
-  return parsed.success
-    ? {
-        p_expected_schema_version: parsed.data.schemaVersion,
-        p_expected_content_digest: parsed.data.contentDigest,
-      }
-    : undefined;
-}
 
 function sameAnswers(
   answer: { questionId: string; selectedAnswerIds: readonly string[] },
@@ -79,10 +71,10 @@ export function createTargetQuizRpc(client: Pick<SupabaseClient, "schema">) {
   return {
     async gradeGuest(
       items: GuestGradeRequest,
-      expectation: QuizContentExpectation,
+      expectation: ContentExpectation,
       signal?: AbortSignal,
     ) {
-      const args = expectedArgs(expectation);
+      const args = contentExpectationArgs(expectation);
       const parsed = guestGradeRequestSchema.safeParse(items);
       if (!args || !parsed.success || jsonBytes(parsed.data) > ASSIGNMENT_BYTES)
         return invalid;
@@ -111,10 +103,10 @@ export function createTargetQuizRpc(client: Pick<SupabaseClient, "schema">) {
 
     async createAccount(
       input: unknown,
-      expectation: QuizContentExpectation,
+      expectation: ContentExpectation,
       signal?: AbortSignal,
     ) {
-      const args = expectedArgs(expectation);
+      const args = contentExpectationArgs(expectation);
       const parsed = createQuizRequestSchema.safeParse(input);
       if (!args || !parsed.success) return invalid;
       const { attemptId, ...body } = parsed.data;

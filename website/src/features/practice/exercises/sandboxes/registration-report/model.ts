@@ -35,7 +35,12 @@ const inputSchema = z.strictObject({
 export type RegistrationFixtureConfig = z.infer<
   typeof registrationFixtureConfig
 >;
-export type RegistrationDecision = "accepted" | "alias-length" | "age-range";
+export const registrationDecision = z.enum([
+  "accepted",
+  "alias-length",
+  "age-range",
+]);
+export type RegistrationDecision = z.infer<typeof registrationDecision>;
 
 export function runSyntheticRegistration(
   config: RegistrationFixtureConfig,
@@ -111,3 +116,10 @@ export function bugReportDraft(
   });
   return content && { artifactType: "BUG_REPORT", title, content };
 }
+
+/** Submitted evidence is structured; the UI's ranScenario flag is not an authority. */
+export const registrationReportSubmission = z.strictObject({
+  scenario: inputSchema,
+  report,
+  acknowledged: review.shape.acknowledged,
+});
