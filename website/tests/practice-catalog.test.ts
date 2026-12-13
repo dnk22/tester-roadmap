@@ -181,6 +181,15 @@ test("published routes use global slugs and detail reuses emitted Learning hrefs
     ["/learn/fixture-domain/fixture-module/fixture-lesson/"],
   );
   assert.ok(!("config" in detail));
+  assert.deepEqual(
+    result.relatedToLesson(first, "vi").map(({ id, href }) => ({ id, href })),
+    [
+      { id: "stable-a", href: "/practice/alpha/" },
+      { id: "stable-both", href: "/practice/both/" },
+    ],
+  );
+  assert.deepEqual(result.relatedToLesson("no-eligible-practice", "vi"), []);
+
   const fallback = result.detail("stable-a", "en");
   assert.ok(fallback?.isFallback);
   assert.equal(fallback.related[0]?.href, detail.related[0]?.href);

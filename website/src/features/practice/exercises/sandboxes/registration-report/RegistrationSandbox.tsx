@@ -1,3 +1,4 @@
+import { t } from "../../../../../i18n/messages.ts";
 import { useId, useState } from "react";
 import {
   blankRegistrationDraft,
@@ -151,7 +152,11 @@ function Sandbox({
       artifact={
         onArtifactRequest
           ? {
-              label: vi ? "Gửi bản nháp báo cáo" : "Send report draft",
+              label: lifecycle
+                ? t("practiceSaveReport", workspace.locale)
+                : vi
+                  ? "Gửi bản nháp báo cáo"
+                  : "Send report draft",
               disabled: locked || !draft,
               request: () => {
                 if (draft) onArtifactRequest(draft);

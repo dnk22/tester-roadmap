@@ -6,6 +6,8 @@ import DemoNotice from "../../components/common/DemoNotice.astro";
 import { getRouteSlug } from "../../config/navigation.ts";
 import { normalizeStaticPath } from "../../features/content/canonicalSite.ts";
 import { loadPracticeCatalog } from "../../features/practice/catalog/loadPracticeCatalog.ts";
+import PracticeRoute from "../../features/practice/integration/PracticeRoute.tsx";
+import { selectLessonReferences } from "../../features/learning/learningResources.ts";
 import PracticeDetail from "../../features/practice/catalog/PracticeDetail.astro";
 
 export const getStaticPaths = (async () => {
@@ -48,15 +50,34 @@ function resolveReference(href: string) {
     ? path + url.search + url.hash
     : undefined;
 }
+const workspace = detail && catalog.workspace(detail.id, "vi");
+const safeWorkspace = workspace && {
+  ...workspace,
+  content: {
+    ...workspace.content,
+    presentation: {
+      ...workspace.content.presentation,
+      references: selectLessonReferences(
+        workspace.content.presentation.references,
+        resolveReference,
+      ),
+    },
+  },
+};
 ---
 
 <StarlightPage frontmatter={{ title, description, tableOfContents: false }}>
   {detail ? (
-    <PracticeDetail
-      {detail}
-      locale="vi"
-      resolveInternalHref={resolveReference}
-    />
+    <PracticeDetail {detail} locale="vi" resolveInternalHref={resolveReference}>
+      {safeWorkspace && (
+        <PracticeRoute
+          slot="workspace"
+          {...safeWorkspace}
+          locale="vi"
+          client:load
+        />
+      )}
+    </PracticeDetail>
   ) : (
     <>
       <DemoNotice />

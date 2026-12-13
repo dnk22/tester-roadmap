@@ -3,9 +3,12 @@ import {
   type PracticeDefinition,
 } from "../core/practiceSchemas.ts";
 import { createPracticeEngineRegistry } from "./practiceEngineRegistry.ts";
-import { representativePracticeEngines } from "./representativePracticeEngines.ts";
+import {
+  representativePracticeEngines,
+  type LoadedPracticeExercise,
+} from "./representativePracticeEngines.ts";
 
-const engines = createPracticeEngineRegistry<unknown>(
+const engines = createPracticeEngineRegistry<LoadedPracticeExercise>(
   representativePracticeEngines,
 );
 
@@ -30,7 +33,8 @@ export function resolvePracticePersistence(definition: AssessmentDefinition) {
   return engine?.assess &&
     engine.draft &&
     engine.type === definition.type &&
-    engine.assessmentMethod === definition.assessmentMethod
+    engine.assessmentMethod === definition.assessmentMethod &&
+    engine.configSchema.safeParse(definition.config).success
     ? engine
     : undefined;
 }

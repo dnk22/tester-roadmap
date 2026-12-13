@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { createLocalSdkClient } from "./localSdkClient.ts";
 import { createTargetAccountPracticeHistory } from "../../../src/features/data-core/practice/practiceHistoryListV2.ts";
+import { accountPracticeAccessV2 } from "../../../src/features/data-core/practice/accountPracticeAccessV2.ts";
+import { createTargetRegistryMutationRpc } from "../../../src/features/data-core/registryMutationRpcV2.ts";
 import { createTargetPracticeRpc } from "../../../src/features/data-core/practice/practiceRpcV2.ts";
 import type { PracticeDefinition } from "../../../src/features/practice/core/practiceSchemas.ts";
 import { assessPracticeV2 } from "../../../src/features/practice/registry/assessPracticeV2.ts";
@@ -162,6 +164,101 @@ assert.deepEqual(await otherGeneration({ cursor: history.value.nextCursor }), {
   ok: false,
   reason: "VALIDATION_ERROR",
 });
+const scoped = accountPracticeAccessV2({
+  client: ownerClient,
+  ...querySession,
+  practiceId: "wire-observation",
+});
+const other = accountPracticeAccessV2({
+  client: createLocalSdkClient(url, jwtB),
+  ...querySession,
+  userId: "00000000-0000-4000-8000-000000040351",
+  practiceId: "wire-observation",
+});
+const currentProgress = await scoped.progress();
+assert.ok(
+  currentProgress.ok && currentProgress.value?.completionStatus === "COMPLETED",
+);
+assert.deepEqual(await other.progress(), { ok: true, value: null });
+const mutate = createTargetRegistryMutationRpc(
+  ownerClient,
+  expected,
+  querySession.isCurrent,
+);
+const artifactIds = [
+  "00000000-0000-4000-8000-000000040356",
+  "00000000-0000-4000-8000-000000040357",
+];
+for (const [index, artifactId] of artifactIds.entries()) {
+  const result = await mutate({
+    kind: "SAVE_ARTIFACT",
+    input: {
+      practiceId: "wire-observation",
+      artifactId,
+      operationId: artifactId,
+      artifactType: "NOTE",
+      title: "Fixture note " + index,
+      content: { text: "Private fixture text" },
+      schemaVersion: 1,
+    },
+  });
+  assert.ok(result.ok);
+}
+const artifactPage = await scoped.artifacts({ limit: 1 });
+assert.ok(artifactPage.ok && artifactPage.value.nextCursor);
+assert.equal(artifactPage.value.items.length, 1);
+assert.ok(!("content" in artifactPage.value.items[0]!));
+const continuationArtifacts = await scoped.artifacts({
+  cursor: artifactPage.value.nextCursor,
+  limit: 1,
+});
+assert.ok(
+  continuationArtifacts.ok && continuationArtifacts.value.items.length === 1,
+);
+assert.deepEqual(
+  await other.artifacts({ cursor: artifactPage.value.nextCursor }),
+  { ok: false, reason: "VALIDATION_ERROR" },
+);
+assert.deepEqual(await other.artifact(artifactIds[0]!), {
+  ok: false,
+  reason: "NOT_FOUND",
+});
+const artifact = await scoped.artifact(artifactIds[0]!);
+assert.ok(
+  artifact.ok && artifact.value.content.text === "Private fixture text",
+);
+assert.deepEqual(await scoped.bookmark(), { ok: true, value: false });
+assert.ok(
+  (
+    await mutate({
+      kind: "SET_BOOKMARK",
+      input: {
+        targetType: "PRACTICE",
+        targetId: "wire-observation",
+        bookmarked: true,
+        operationId: "00000000-0000-4000-8000-000000040358",
+      },
+    })
+  ).ok,
+);
+assert.deepEqual(await scoped.bookmark(), { ok: true, value: true });
+assert.deepEqual(await other.bookmark(), { ok: true, value: false });
+assert.ok(
+  (
+    await mutate({
+      kind: "DELETE_ARTIFACT",
+      input: {
+        artifactId: artifactIds[0],
+        operationId: "00000000-0000-4000-8000-000000040359",
+      },
+    })
+  ).ok,
+);
+const retained = await scoped.attempts();
+assert.ok(retained.ok && retained.value.items.length === 1);
+console.log(
+  "PASS real Account Practice access: scoped progress, bounded artifact summaries/cursor, A/B detail and bookmarks, independent delete/history.",
+);
 console.log(
   "PASS Practice three-engine TypeScript/SQL parity, bounded evidence, same-ID races, owner history pagination and A/B isolation over real loopback PostgREST.",
 );

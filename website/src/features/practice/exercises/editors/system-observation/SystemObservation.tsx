@@ -1,3 +1,4 @@
+import { t } from "../../../../../i18n/messages.ts";
 import { useId, useState } from "react";
 import { observationDraftSchema } from "../../../core/practiceDraftModelV2.ts";
 import { PracticeWorkspace } from "../../../shared/PracticeWorkspace.tsx";
@@ -98,7 +99,11 @@ function Observation({
       artifact={
         showNote
           ? {
-              label: vi ? "Gửi bản nháp ghi chú" : "Send note draft",
+              label: lifecycle
+                ? t("practiceSaveNote", workspace.locale)
+                : vi
+                  ? "Gửi bản nháp ghi chú"
+                  : "Send note draft",
               disabled: locked || !draft,
               request: () => {
                 if (draft) onArtifactRequest(draft);

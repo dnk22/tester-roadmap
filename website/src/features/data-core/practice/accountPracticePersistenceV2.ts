@@ -1,6 +1,9 @@
 import type { Dexie, Transaction } from "dexie";
 import type { AssessmentDefinition } from "../../practice/registry/assessPracticeV2.ts";
-import type { QuizScope } from "../../quiz/core/quizSchemas.ts";
+import {
+  quizScopeSchema,
+  type QuizScope,
+} from "../../quiz/core/quizSchemas.ts";
 import { isOperationId } from "../learning/lessonContract.ts";
 import { learningStorageError } from "../learning/localLearning.ts";
 import {
@@ -340,6 +343,9 @@ export async function dispatchOneTargetAccountPractice(input: {
   signal?: AbortSignal;
   send: (request: Submission, signal: AbortSignal) => Promise<Receive>;
   affectedScopes?: readonly QuizScope[];
+  resolveAffectedScopes?: (
+    practiceId: string,
+  ) => readonly QuizScope[] | undefined;
 }): Promise<TargetDataResult<Dispatch>> {
   const { db, isOnline, send, signal } = input;
   const fence = {
@@ -401,13 +407,24 @@ export async function dispatchOneTargetAccountPractice(input: {
           await saveDispatchFailure(db, fence, claim, now(), "INTERNAL_ERROR");
           return inconsistent;
         }
+        // The FIFO head is not necessarily the currently visible practice.
+        // Resolve from the claimed payload; unknown ancestry invalidates the
+        // Practice family rather than accidentally keeping another scope stale.
+        const affected = input.resolveAffectedScopes
+          ? input.resolveAffectedScopes(claim.submission.practiceId)
+          : input.affectedScopes;
+        const validScopes = affected?.every(
+          (scope) => quizScopeSchema.safeParse(scope).success,
+        )
+          ? affected
+          : undefined;
         const ack = await acknowledgePractice(
           db,
           fence,
           uid,
           claim,
           confirmation.data,
-          input.affectedScopes,
+          validScopes,
         );
         return fence.isCurrent() ? ack : cancelled;
       },

@@ -8,6 +8,8 @@ import LearningOverview from "../../features/learning/LearningOverview.astro";
 import LessonLayout from "../../features/learning/LessonLayout.astro";
 import LessonReferences from "../../features/learning/LessonReferences.astro";
 import { DesignatedQuizRoute } from "../../features/quiz/integration/QuizRoute.tsx";
+import RelatedPractice from "../../features/learning/RelatedPractice.astro";
+import { loadPracticeCatalog } from "../../features/practice/catalog/loadPracticeCatalog.ts";
 import { getLearningPage } from "../../features/learning/learningPage.ts";
 
 export const getStaticPaths = (async () => {
@@ -54,6 +56,15 @@ const assessment =
     const { questionCount, ...rest } = definition;
     return { ...rest, count: questionCount };
   })();
+const practiceCatalog =
+  page?.kind === "lesson" ? (await loadPracticeCatalog()).catalog : undefined;
+const related =
+  page?.kind === "lesson" && practiceCatalog
+    ? practiceCatalog.relatedToLesson(page.content.entry.id, page.locale)
+    : [];
+const emittedPractice = new Set(
+  practiceCatalog?.routes.map(({ path }) => path),
+);
 if (Astro.url.pathname !== route.path)
   throw new Error("Astro emitted unexpected path for " + route.path);
 ---
@@ -89,7 +100,23 @@ if (Astro.url.pathname !== route.path)
         <div
           slot="related-practice"
           data-canonical-related-practice={page.content.entry.id}
-        ></div>
+        >
+          <RelatedPractice
+            practices={related.map(
+              ({ href, title, description, contentLocale }) => ({
+                kind: "internal" as const,
+                url: href,
+                title,
+                description,
+                locale: contentLocale,
+              }),
+            )}
+            locale={page.locale}
+            resolveInternalHref={(href) =>
+              emittedPractice.has(href) ? href : undefined
+            }
+          />
+        </div>
       </LessonLayout>
     </div>
   ) : page ? (

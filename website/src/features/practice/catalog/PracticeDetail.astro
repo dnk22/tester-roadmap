@@ -38,62 +38,64 @@ const difficultyKeys = {
       {detail.domainTitle} · {detail.moduleTitle}
     </span>
   </nav>
-  {detail.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
-  <p>{presentation.description}</p>
-  {(detail.difficulty || detail.estimatedMinutes !== undefined) && (
-    <dl>
-      {detail.difficulty && (
-        <div>
-          <dt>{t("learningDifficulty", locale)}</dt>
-          <dd>{t(difficultyKeys[detail.difficulty], locale)}</dd>
-        </div>
-      )}
-      {detail.estimatedMinutes !== undefined && (
-        <div>
-          <dt>{t("learningDuration", locale)}</dt>
-          <dd>
-            {detail.estimatedMinutes} {t("learningMinutes", locale)}
-          </dd>
-        </div>
-      )}
-    </dl>
-  )}
-  <section aria-labelledby="practice-objectives">
-    <h2 id="practice-objectives">
-      <UiText k="practiceCatalogObjectives" />
-    </h2>
-    <ul>
-      {presentation.objectives.map((text) => (
-        <li>{text}</li>
-      ))}
-    </ul>
-  </section>
-  <section aria-labelledby="practice-context">
-    <h2 id="practice-context">
-      <UiText k="practiceCatalogContext" />
-    </h2>
-    <p>{presentation.context}</p>
-  </section>
-  <section aria-labelledby="practice-tasks">
-    <h2 id="practice-tasks">
-      <UiText k="practiceCatalogTasks" />
-    </h2>
-    <ol>
-      {presentation.tasks.map(({ description, hint }) => (
-        <li>
-          <p>{description}</p>
-          {hint && (
-            <details>
-              <summary>
-                <UiText k="practiceCatalogHint" />
-              </summary>
-              <p>{hint}</p>
-            </details>
-          )}
-        </li>
-      ))}
-    </ol>
-  </section>
+  <div class="practice-static-instructions">
+    {detail.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
+    <p>{presentation.description}</p>
+    {(detail.difficulty || detail.estimatedMinutes !== undefined) && (
+      <dl>
+        {detail.difficulty && (
+          <div>
+            <dt>{t("learningDifficulty", locale)}</dt>
+            <dd>{t(difficultyKeys[detail.difficulty], locale)}</dd>
+          </div>
+        )}
+        {detail.estimatedMinutes !== undefined && (
+          <div>
+            <dt>{t("learningDuration", locale)}</dt>
+            <dd>
+              {detail.estimatedMinutes} {t("learningMinutes", locale)}
+            </dd>
+          </div>
+        )}
+      </dl>
+    )}
+    <section aria-labelledby="practice-objectives">
+      <h2 id="practice-objectives">
+        <UiText k="practiceCatalogObjectives" />
+      </h2>
+      <ul>
+        {presentation.objectives.map((text) => (
+          <li>{text}</li>
+        ))}
+      </ul>
+    </section>
+    <section aria-labelledby="practice-context">
+      <h2 id="practice-context">
+        <UiText k="practiceCatalogContext" />
+      </h2>
+      <p>{presentation.context}</p>
+    </section>
+    <section aria-labelledby="practice-tasks">
+      <h2 id="practice-tasks">
+        <UiText k="practiceCatalogTasks" />
+      </h2>
+      <ol>
+        {presentation.tasks.map(({ description, hint }) => (
+          <li>
+            <p>{description}</p>
+            {hint && (
+              <details>
+                <summary>
+                  <UiText k="practiceCatalogHint" />
+                </summary>
+                <p>{hint}</p>
+              </details>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
   {related.length > 0 && (
     <section aria-labelledby="practice-related">
       <h2 id="practice-related">
@@ -110,12 +112,14 @@ const difficultyKeys = {
       </ul>
     </section>
   )}
-  <LessonReferences
-    references={presentation.references}
-    {locale}
-    {contentLocale}
-    {resolveInternalHref}
-  />
+  <div class="practice-static-instructions">
+    <LessonReferences
+      references={presentation.references}
+      {locale}
+      {contentLocale}
+      {resolveInternalHref}
+    />
+  </div>
   <section
     aria-labelledby="practice-workspace"
     data-canonical-practice-workspace={detail.id}
@@ -134,6 +138,14 @@ const difficultyKeys = {
 </article>
 
 <style>
+  .practice-static-instructions {
+    display: grid;
+    gap: 1rem;
+  }
+  .practice-detail:has(:global([data-practice-connected="true"]))
+    .practice-static-instructions {
+    display: none;
+  }
   .practice-detail {
     display: grid;
     gap: 1rem;

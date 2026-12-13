@@ -1,3 +1,4 @@
+import type { Locale } from "../../i18n/locales.ts";
 import { referenceSchema } from "../content/referenceSchema.ts";
 import type { PublishedHref } from "./learningPage.ts";
 
@@ -50,6 +51,7 @@ export type PracticeLink = {
   title: string;
   url: string;
   description?: string;
+  locale?: Locale;
 };
 
 export function selectRelatedPractice(

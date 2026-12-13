@@ -66,19 +66,42 @@ export function buildPracticeCatalog<T>(input: {
     slug: definition.slug,
     path: practicePath(definition.slug),
   }));
+  const emitted = new Map(routes.map(({ id, path }) => [id, path]));
+  function card(
+    {
+      definition,
+      domainId,
+      presentation,
+      contentLocale,
+    }: ReturnType<typeof practices.listPublished>[number],
+    locale: Locale,
+  ): PracticeCatalogCard {
+    return {
+      id: definition.id,
+      href: practicePath(definition.slug, locale),
+      domainId,
+      moduleId: definition.moduleId,
+      lessonIds: [...definition.lessonIds],
+      title: presentation.title,
+      description: presentation.description,
+      contentLocale,
+    };
+  }
+
   function cards(locale: Locale): PracticeCatalogCard[] {
-    return practices
-      .listPublished(locale)
-      .map(({ definition, domainId, presentation, contentLocale }) => ({
-        id: definition.id,
-        href: practicePath(definition.slug, locale),
-        domainId,
-        moduleId: definition.moduleId,
-        lessonIds: [...definition.lessonIds],
-        title: presentation.title,
-        description: presentation.description,
-        contentLocale,
-      }));
+    return practices.listPublished(locale).map((entry) => card(entry, locale));
+  }
+
+  function relatedToLesson(
+    lessonId: string,
+    locale: Locale,
+  ): PracticeCatalogCard[] {
+    // Until the locale routing checkpoint emits independent EN routes, use
+    // the actual published detail URL. Relation is never inferred by chapter.
+    return practices.listForLesson(lessonId, locale).flatMap((entry) => {
+      const path = emitted.get(entry.definition.id);
+      return path ? [{ ...card(entry, locale), href: path }] : [];
+    });
   }
 
   function detail(id: string, locale: Locale = "vi") {
@@ -126,7 +149,37 @@ export function buildPracticeCatalog<T>(input: {
       assessmentMethod: definition.assessmentMethod,
     };
   }
-  return { routes, cards, detail };
+  function workspace(id: string, locale: Locale) {
+    const found = practices.resolveById(id, locale);
+    if (!found) return undefined;
+    const { definition, presentation, contentLocale, isFallback } = found;
+    const {
+      version,
+      componentKey,
+      engineVersion,
+      type,
+      assessmentMethod,
+      config,
+      status,
+      difficulty,
+      estimatedMinutes,
+    } = definition;
+    return {
+      definition: {
+        id,
+        version,
+        componentKey,
+        engineVersion,
+        type,
+        assessmentMethod,
+        config,
+        status,
+      },
+      content: { presentation, contentLocale, isFallback },
+      metadata: { difficulty, estimatedMinutes },
+    };
+  }
+  return { routes, cards, detail, relatedToLesson, workspace };
 }
 
 export function selectPracticeCards(

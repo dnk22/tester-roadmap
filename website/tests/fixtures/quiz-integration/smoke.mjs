@@ -374,40 +374,21 @@ try {
       0,
     );
     await restart.click();
-    await page.waitForFunction(
-      (previousId) =>
-        new Promise((resolve, reject) => {
-          const open = indexedDB.open("testerlab-data");
-          open.onerror = () => reject(open.error);
-          open.onsuccess = () => {
-            const db = open.result;
-            const read = db
-              .transaction("quizDrafts", "readonly")
-              .objectStore("quizDrafts")
-              .getAll();
-            read.onerror = () => {
-              db.close();
-              reject(read.error);
-            };
-            read.onsuccess = () => {
-              db.close();
-              resolve(
-                read.result.some(
-                  (row) =>
-                    row.purpose === "LESSON_QUIZ" &&
-                    row.attemptId !== previousId,
-                ),
-              );
-            };
-          };
-        }),
-      beforeRetire.attemptId,
+    let afterRetire;
+    for (let retry = 0; retry < 100; retry++) {
+      const row = (await table(page, "quizDrafts")).find(
+        ({ draftKey }) => draftKey === beforeRetire.draftKey,
+      );
+      if (row && row.attemptId !== beforeRetire.attemptId) {
+        afterRetire = row;
+        break;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    assert.ok(
+      afterRetire,
+      "The exact Lesson draft key did not receive a new attempt after restart.",
     );
-    await page.locator(".quiz-question-header").waitFor();
-    const afterRetire = (await table(page, "quizDrafts")).find(
-      ({ purpose }) => purpose === "LESSON_QUIZ",
-    );
-    assert.notEqual(afterRetire.attemptId, beforeRetire.attemptId);
     assert.notEqual(afterRetire.questions[0].questionId, retiredQuestion);
     const accountContext = await browser.newContext({
       viewport: { width: 320, height: 720 },

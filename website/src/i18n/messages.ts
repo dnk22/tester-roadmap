@@ -494,6 +494,68 @@ export const messages = {
     "Chưa xác minh được kết quả. Kiểm tra lại lịch sử.",
     "The outcome could not be verified. Check history again.",
   ],
+  practiceBoundaryExpected: ["Bộ giá trị cần chọn", "Expected values"],
+  practiceBoundaryRule: [
+    "Với mỗi đầu mút, chọn đầu mút và hai số nguyên liền kề.",
+    "For each boundary, choose it and its two neighboring integers.",
+  ],
+  practiceBoundaryMissing: ["Còn thiếu", "Missing"],
+  practiceBoundaryExtra: ["Chọn thừa", "Extra"],
+  practiceObservedTotal: [
+    "Số mục đã xác nhận quan sát",
+    "Confirmed observations",
+  ],
+  practiceReportRetained: [
+    "Đã ghi nhận lượt tự đánh giá; lưu báo cáo là thao tác riêng.",
+    "Self-assessment recorded; saving the report is a separate action.",
+  ],
+  practiceOpenRecordError: [
+    "Chưa ghi nhận được lần mở bài.",
+    "The exercise visit has not been recorded.",
+  ],
+  practiceProgressOpen: ["Đang thực hành", "In progress"],
+  practiceProgressComplete: [
+    "Đã hoàn thành bài thực hành",
+    "Exercise completed",
+  ],
+  practiceDraftIncompatible: [
+    "Bản nháp không tương thích với phiên bản này.",
+    "This draft is incompatible with the current version.",
+  ],
+  practiceDraftRestart: ["Bắt đầu bản nháp mới", "Start a new draft"],
+  practiceSubmissionQueued: [
+    "Đang chờ đồng bộ. Tiến độ chưa được xác nhận.",
+    "Waiting to sync. Progress is not confirmed.",
+  ],
+  practiceSaving: ["Đang lưu…", "Saving…"],
+  practiceDraftNotSaved: [
+    "Chưa lưu được bản nháp. Đọc lại trước khi tiếp tục.",
+    "The draft could not be saved. Reload it before continuing.",
+  ],
+  practiceConfirmedNoDetail: [
+    "Đã xác nhận lượt nộp. Chưa hiển thị được chi tiết gốc.",
+    "Submission confirmed. The original details could not be displayed.",
+  ],
+  practiceUnverified: [
+    "Chưa xác minh được lượt nộp. Không ghi nhận thêm tiến độ.",
+    "Submission not verified. No additional progress is shown.",
+  ],
+  practiceBookmark: ["Đánh dấu bài thực hành", "Bookmark this exercise"],
+  practiceEvidence: ["Tư liệu đã lưu", "Saved artifacts"],
+  practiceSaveNote: ["Lưu ghi chú", "Save note"],
+  practiceSaveReport: ["Lưu báo cáo", "Save report"],
+  practiceSaved: ["Đã lưu tư liệu.", "Artifact saved."],
+  practiceDeleted: ["Đã xóa tư liệu.", "Artifact deleted."],
+  practiceDeleteEvidence: ["Xóa tư liệu này", "Delete this artifact"],
+  practiceHistory: ["Lịch sử thực hành", "Practice history"],
+  practiceNoHistory: [
+    "Chưa có dữ liệu đã xác nhận.",
+    "No confirmed records yet.",
+  ],
+  practiceRecordError: [
+    "Không đọc được dữ liệu đã lưu.",
+    "Could not read the saved records.",
+  ],
   quizDiscardFailed: [
     "Bỏ lượt gửi lỗi trên thiết bị này",
     "Discard failed local submission",

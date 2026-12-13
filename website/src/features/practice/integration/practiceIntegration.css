@@ -1,0 +1,13 @@
+.practice-connected,
+.practice-records {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.practice-connected > button {
+  justify-self: start;
+}
+.practice-records dd {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
