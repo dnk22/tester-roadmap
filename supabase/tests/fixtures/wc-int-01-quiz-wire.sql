@@ -3,6 +3,8 @@ begin;
 insert into auth.users(id) values
   ('00000000-0000-4000-8000-000000040350'),
   ('00000000-0000-4000-8000-000000040351');
+insert into private.user_import_state(user_id,eligible_until,registration_proof_hash)
+values ('00000000-0000-4000-8000-000000040350',now()+interval '10 minutes',repeat('a',64));
 insert into private.content_registry_state
   (schema_version,content_digest,source_revision,synced_at,question_bank_revision)
 values (1,repeat('d',64),repeat('e',40),now(),1);

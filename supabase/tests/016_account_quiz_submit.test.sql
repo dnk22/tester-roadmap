@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path=extensions,public,pg_catalog;
-select plan(23);
+select plan(25);
 
 create function pg_temp.submit_as(p_uid uuid,p_rpc text)
 returns jsonb language plpgsql as $$
@@ -44,6 +44,10 @@ select api.create_quiz_assignment('00000000-0000-4000-8000-000000040340',
   '{"purpose":"MODULE_QUIZ","moduleId":"module"}',1,repeat('d',64))
 $q$) as result;
 
+-- Isolate the submit closure independently of create having already closed it.
+insert into private.user_import_state(user_id,eligible_until,registration_proof_hash)
+values ('00000000-0000-4000-8000-000000040330',now()+interval '10 minutes',repeat('a',64));
+
 select throws_ok($t$select pg_temp.submit_as('00000000-0000-4000-8000-000000040331',$q$select api.submit_quiz(
   '00000000-0000-4000-8000-000000040340','[{"questionId":"q-a","selectedAnswerIds":["a"]}]')$q$)$t$,
   'P0001','NOT_FOUND','foreign assignment cannot submit');
@@ -71,6 +75,8 @@ select ok(not exists(select from platform.quiz_attempts) and not exists(select f
   and not exists(select from platform.question_progress) and not exists(select from platform.module_quiz_passes)
   and exists(select from private.quiz_assignments where id='00000000-0000-4000-8000-000000040340'),
   'transaction rollback restores the previous counters, pass and active assignment');
+select ok((select status='ELIGIBLE' and processed_at is null from private.user_import_state
+  where user_id='00000000-0000-4000-8000-000000040330'),'failed submit does not close a registration grant');
 drop trigger refuse_daily_fixture on platform.activity_daily;
 
 -- Old valid assignment keeps its original version, keys and EN even after
@@ -81,6 +87,10 @@ create temp table submission_evidence as select pg_temp.submit_as('00000000-0000
 select api.submit_quiz('00000000-0000-4000-8000-000000040340',
   '[{"questionId":"q-b","selectedAnswerIds":["a"]},{"questionId":"q-a","selectedAnswerIds":["a"]}]')
 $q$) as result;
+select ok((select grant_row.status='EXPIRED' and grant_row.processed_at=(e.result->>'submittedAt')::timestamptz
+  from private.user_import_state grant_row,submission_evidence e
+  where grant_row.user_id='00000000-0000-4000-8000-000000040330'),
+  'accepted submit closes the grant with exact processed_at');
 select is((select (result->>'score')::numeric from submission_evidence),50::numeric,
   'fixed original produces exact 50 percent, not current-bank grading');
 select is((select result->'passed' from submission_evidence),'true'::jsonb,'designated exact half passes');

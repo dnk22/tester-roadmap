@@ -54,11 +54,7 @@ function publishedPool(
   });
 }
 
-function sample(
-  pool: readonly QuizQuestion[],
-  count: number,
-  random: () => number,
-) {
+function sample<T>(pool: readonly T[], count: number, random: () => number) {
   if (pool.length < count) {
     throw new QuizCoreError(
       "INSUFFICIENT_QUESTIONS",
@@ -133,8 +129,8 @@ function sampleModule(
 }
 
 type CustomQuizRequest = Extract<CreateQuizRequest, { purpose: "CUSTOM_QUIZ" }>;
-function filterByMode(
-  pool: readonly QuizQuestion[],
+function filterByMode<T extends { id: string }>(
+  pool: readonly T[],
   mode: CustomQuizRequest["mode"],
   facts?: ReadonlyMap<string, QuestionFacts>,
 ) {
@@ -150,6 +146,35 @@ function filterByMode(
     if (mode === "INCORRECT") return fact?.lastResult === "INCORRECT";
     return fact?.bookmarked === true;
   });
+}
+
+/**
+ * Target (QP06) parity: the caller supplies the complete eligible scope from
+ * one bank revision. ALL over the cap is one disclosed attempt, not a batch or
+ * a guarantee of coverage across attempts. The integrated Stage A fixtures
+ * retain their pre-target cap error until their owning mode is replaced.
+ */
+export function selectTargetCustomQuizQuestions<T extends { id: string }>(
+  request: Pick<CustomQuizRequest, "mode" | "count">,
+  eligible: readonly T[],
+  random: () => number,
+  facts?: ReadonlyMap<string, QuestionFacts>,
+) {
+  if (new Set(eligible.map(({ id }) => id)).size !== eligible.length)
+    throw new QuizCoreError(
+      "INVALID_QUESTION_POOL",
+      "Expected unique eligible question IDs.",
+    );
+  const matching = filterByMode(eligible, request.mode, facts);
+  if (request.count !== "ALL") return sample(matching, request.count, random);
+  if (matching.length === 0)
+    throw new QuizCoreError(
+      "INSUFFICIENT_QUESTIONS",
+      "No questions match the requested scope and mode.",
+    );
+  return matching.length > MAX_QUIZ_QUESTIONS
+    ? sample(matching, MAX_QUIZ_QUESTIONS, random)
+    : matching;
 }
 
 function selectCustom(

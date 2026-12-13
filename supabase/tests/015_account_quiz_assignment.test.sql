@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path=extensions,public,pg_catalog;
-select plan(23);
+select plan(25);
 
 create function pg_temp.quiz_as(p_uid uuid,p_rpc text)
 returns jsonb language plpgsql as $$
@@ -20,6 +20,8 @@ $$;
 
 insert into auth.users(id) values ('00000000-0000-4000-8000-000000040310'),
   ('00000000-0000-4000-8000-000000040311');
+insert into private.user_import_state(user_id,eligible_until,registration_proof_hash)
+values ('00000000-0000-4000-8000-000000040310',now()+interval '10 minutes',repeat('a',64));
 insert into private.content_registry_state
   (schema_version,content_digest,source_revision,synced_at,question_bank_revision)
   values(1,repeat('d',64),repeat('e',40),now(),2);
@@ -56,10 +58,17 @@ select throws_ok($t$select pg_temp.quiz_as('00000000-0000-4000-8000-000000040310
   '00000000-0000-4000-8000-000000040320','{"purpose":"MODULE_QUIZ","moduleId":"fixture-module","attemptId":"client"}',1,repeat('d',64))$q$)$t$,
   '22023','VALIDATION_ERROR','duplicate attempt ID is not accepted in request body');
 
+select ok((select status='ELIGIBLE' and processed_at is null from private.user_import_state
+  where user_id='00000000-0000-4000-8000-000000040310'),'failed create does not close a valid registration grant');
+
 create temp table assignment_evidence as select pg_temp.quiz_as('00000000-0000-4000-8000-000000040310',$q$
   select api.create_quiz_assignment('00000000-0000-4000-8000-000000040320',
     '{"purpose":"MODULE_QUIZ","moduleId":"fixture-module"}',1,repeat('d',64))
 $q$) as result;
+select ok((select grant_row.status='EXPIRED' and grant_row.processed_at=(e.result->>'createdAt')::timestamptz
+  from private.user_import_state grant_row,assignment_evidence e
+  where grant_row.user_id='00000000-0000-4000-8000-000000040310'),
+  'accepted create closes the registration grant with exact processed_at');
 select is((select jsonb_array_length(result->'questions') from assignment_evidence),2,
   'effective module count increases to cover both published lessons');
 select is((select array_agg(q->>'lessonId' order by q->>'lessonId')

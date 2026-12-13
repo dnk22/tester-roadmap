@@ -1,4 +1,22 @@
 -- WC-INT-01 M1, WEB-04.3. Group source only, never an intermediate hosted deploy.
+-- Never infer a target purpose, position, or original snapshot from demo rows.
+-- This guard runs under locks in the same migration transaction as the DDL.
+-- The pinned CLI sends parsed statements as a batch but a top-level LOCK
+-- requires an explicit transaction block. Inside DO the lock is retained by
+-- the batch while allowing its usual atomic migration-ledger bookkeeping.
+do $migration$
+begin
+  lock table platform.question_progress, platform.quiz_attempts, platform.quiz_attempt_answers,
+    private.operation_receipts in access exclusive mode nowait;
+  if exists (select from platform.question_progress)
+    or exists (select from platform.quiz_attempts)
+    or exists (select from platform.quiz_attempt_answers) then
+    raise exception using errcode = 'P0001', message = 'QUIZ_MIGRATION_BLOCKED',
+      detail = 'Legacy Quiz rows require explicit disposition before target migration.';
+  end if;
+end
+$migration$;
+
 -- Shared exact-set grading: trusted current/fixed snapshots enter here; caller
 -- selections are untrusted and checked for type, membership and cardinality.
 create function private.grade_quiz_selection(
@@ -83,21 +101,6 @@ revoke all on function
   private.build_quiz_question_snapshot(text,text,text,text,integer,text,jsonb,jsonb,text,jsonb,jsonb),
   private.quiz_assignment_question(jsonb)
 from public, anon, authenticated, service_role, testerlab_writer, testerlab_registration_writer;
-
--- Never infer a target purpose, position, or original snapshot from demo rows.
--- This guard runs under locks in the same migration transaction as the DDL.
-lock table platform.question_progress, platform.quiz_attempts, platform.quiz_attempt_answers,
-  private.operation_receipts in access exclusive mode nowait;
-do $migration$
-begin
-  if exists (select from platform.question_progress)
-    or exists (select from platform.quiz_attempts)
-    or exists (select from platform.quiz_attempt_answers) then
-    raise exception using errcode = 'P0001', message = 'QUIZ_MIGRATION_BLOCKED',
-      detail = 'Legacy Quiz rows require explicit disposition before target migration.';
-  end if;
-end
-$migration$;
 
 create function private.valid_quiz_identity(
   p_purpose text, p_scope_type text, p_scope_id text, p_mode text, p_assessment_version integer
@@ -1096,7 +1099,8 @@ begin
   if octet_length(convert_to((response || jsonb_build_object('questions',snapshot))::text,'UTF8')) > 2097152 then
     raise exception using errcode='22023',message='VALIDATION_ERROR';
   end if;
-  update private.user_import_state set status='EXPIRED' where user_id=actor and status='ELIGIBLE';
+  update private.user_import_state set status='EXPIRED', processed_at=accepted_at
+    where user_id=actor and status='ELIGIBLE';
   insert into private.operation_receipts (
     user_id,operation_id,operation_stage,operation_type,payload_hash,processed_at,result_reference
   ) values (actor,p_attempt_id,'QUIZ_CREATE','CREATE_QUIZ_ASSIGNMENT',hash,accepted_at,p_attempt_id);
@@ -1315,7 +1319,8 @@ begin
     select retained.id from platform.quiz_attempts retained where retained.user_id=actor
     order by retained.submitted_at desc,retained.id desc offset history_limit
   );
-  update private.user_import_state set status='EXPIRED' where user_id=actor and status='ELIGIBLE';
+  update private.user_import_state set status='EXPIRED', processed_at=accepted_at
+    where user_id=actor and status='ELIGIBLE';
   insert into private.operation_receipts (
     user_id,operation_id,operation_stage,operation_type,payload_hash,result_reference,processed_at
   ) values (actor,p_attempt_id,'MUTATION','SUBMIT_QUIZ',hash,p_attempt_id,accepted_at);
