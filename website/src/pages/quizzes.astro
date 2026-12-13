@@ -1,0 +1,21 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
+import UiText from "../components/ui/UiText.astro";
+
+Astro.locals.canonicalArea = "quizzes";
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Ôn tập",
+    description: "Ôn tập kiến thức kiểm thử.",
+    tableOfContents: false,
+  }}
+>
+  <EmptyState>
+    <p>
+      <UiText k="canonicalQuizUnavailable" />
+    </p>
+  </EmptyState>
+</StarlightPage>

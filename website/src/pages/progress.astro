@@ -1,7 +1,10 @@
 ---
-import DemoDataPanel from "../components/demo-data/DemoDataPanel.tsx";
-import UiText from "../components/ui/UiText.astro";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import ProgressPageLayout from "../components/dashboard/ProgressPageLayout.astro";
+import { publishedProgressTotals } from "../components/dashboard/confirmedProgress.ts";
+import { loadCanonicalSite } from "../features/content/loadCanonicalSite.ts";
+
+const { manifest } = await loadCanonicalSite();
 ---
 
 <StarlightPage
@@ -12,20 +15,5 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
     pagefind: false,
   }}
 >
-  <div class="progress-page">
-    <DemoDataPanel page="progress" client:load />
-    <a class="tl-button secondary" href="/learn/">
-      <UiText k="continueStudy" />
-    </a>
-  </div>
+  <ProgressPageLayout catalog={publishedProgressTotals(manifest)} />
 </StarlightPage>
-
-<style>
-  .progress-page {
-    display: grid;
-    gap: 20px;
-  }
-  .progress-page > a {
-    justify-self: start;
-  }
-</style>

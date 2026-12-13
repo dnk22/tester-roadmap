@@ -3,12 +3,14 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import AreaCatalog from "../../components/common/AreaCatalog.astro";
 import { getSiteContent } from "../../utils/siteContent.ts";
 
+// The catalog itself remains the legacy adapter until WEB-05.6.
+Astro.locals.canonicalArea = "practice";
 const content = await getSiteContent();
 ---
 
 <StarlightPage
   frontmatter={{
-    title: "Luyện tập",
+    title: "Thực hành",
     description:
       "Bài luyện tập dùng dữ liệu mô phỏng, thực hiện ngay trong trình duyệt.",
     tableOfContents: false,

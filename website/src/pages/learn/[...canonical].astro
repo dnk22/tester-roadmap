@@ -1,0 +1,82 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
+import UiText from "../../components/ui/UiText.astro";
+import { loadCanonicalSite } from "../../features/content/loadCanonicalSite.ts";
+import LearningOverview from "../../features/learning/LearningOverview.astro";
+import LessonLayout from "../../features/learning/LessonLayout.astro";
+import LessonReferences from "../../features/learning/LessonReferences.astro";
+import { getLearningPage } from "../../features/learning/learningPage.ts";
+
+export const getStaticPaths = (async () => {
+  const site = await loadCanonicalSite();
+  return site.routes.map((route) => ({
+    params: { canonical: route.path.slice("/learn/".length, -1) },
+    props: { route },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { route } = Astro.props;
+const site = await loadCanonicalSite();
+Astro.locals.canonicalArea = "learn";
+const resolveHref = site.resolveLearningHref;
+const page =
+  route.kind === "chapter-quiz"
+    ? undefined
+    : getLearningPage(site.registry, route.kind, route.id, "vi", resolveHref);
+const chapter =
+  route.kind === "chapter-quiz"
+    ? site.registry.resolveModule(route.id)
+    : undefined;
+if (!page && !chapter) throw new Error("Missing published route " + route.path);
+const title =
+  page?.content.entry.title ?? "Ôn tập chương: " + chapter?.entry.title;
+const description =
+  page?.content.entry.description ?? chapter?.entry.description;
+const native = "source" in route ? await site.article(route.source) : undefined;
+const Article = native?.Content;
+const locale = page?.content.contentLocale ?? "vi";
+if (Astro.url.pathname !== route.path)
+  throw new Error("Astro emitted unexpected path for " + route.path);
+---
+
+<StarlightPage
+  frontmatter={{ title, description }}
+  lang={locale}
+  headings={native?.getHeadings() ?? []}
+>
+  {page?.kind === "lesson" ? (
+    <div data-canonical-lesson-view={page.content.entry.id}>
+      <LessonLayout {page}>
+        {Article && <Article />}
+        <LessonReferences
+          slot="references"
+          references={page.content.entry.references}
+          locale={page.locale}
+          contentLocale={page.content.contentLocale}
+          resolveInternalHref={site.resolveLearningReference}
+        />
+        <div
+          slot="knowledge-check"
+          data-canonical-lesson-quiz={page.content.entry.id}
+        ></div>
+        <div
+          slot="related-practice"
+          data-canonical-related-practice={page.content.entry.id}
+        ></div>
+      </LessonLayout>
+    </div>
+  ) : page ? (
+    <LearningOverview {page}>{Article && <Article />}</LearningOverview>
+  ) : (
+    <div data-canonical-chapter-quiz={route.id}>
+      <EmptyState>
+        <p>
+          <UiText k="canonicalQuizUnavailable" />
+        </p>
+      </EmptyState>
+    </div>
+  )}
+</StarlightPage>

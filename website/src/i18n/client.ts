@@ -53,7 +53,7 @@ export function applyLocale(locale: Locale) {
   if (searchLabel) searchLabel.textContent = t("search", locale);
   searchButton?.setAttribute("aria-label", t("search", locale));
   for (const node of document.querySelectorAll<HTMLElement>(
-    "#starlight__sidebar :is(a, summary, .sl-badge)",
+    "#starlight__sidebar:not([data-canonical-sidebar]) :is(a, summary, .sl-badge)",
   )) {
     const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {

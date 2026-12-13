@@ -4,6 +4,7 @@ import { defineConfig } from "astro/config";
 import { existsSync, readFileSync } from "node:fs";
 import { parseEnv } from "node:util";
 import { parseAuthConfig } from "./src/features/auth/authConfig.ts";
+import { canonicalInput } from "./scripts/content/canonical-input.mjs";
 import { staticOutputValidation } from "./scripts/validate-output.mjs";
 
 // Validate before bundling so even a misconfigured secret never reaches JS output.
@@ -27,7 +28,9 @@ export default defineConfig({
   },
   output: "static",
   trailingSlash: "always",
+  prerenderConflictBehavior: "error",
   integrations: [
+    canonicalInput(),
     starlight({
       title: "TesterLab",
       favicon: "/favicon.svg",

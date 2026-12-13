@@ -11,6 +11,7 @@ const paths = [
   "/learn/",
   "/learn/demo/",
   "/learn/demo-markdown/",
+  "/quizzes/",
   "/review/",
   "/review/demo/",
   "/practice/",
@@ -26,15 +27,33 @@ const demos = {
 async function assertDashboardProgress(page) {
   const summary = page.getByRole("region", { name: "Tiến độ của bạn" });
   await summary.waitFor();
-  for (const name of [
-    "Bài học đã hoàn thành",
-    "Câu hỏi đã trả lời",
-    "Bài thực hành hoàn thành",
-  ]) {
+  for (const name of ["Bài học đã hoàn thành", "Bài thực hành hoàn thành"]) {
     const meter = summary.getByRole("progressbar", { name, exact: true });
     assert.equal(await meter.getAttribute("value"), "0");
   }
-  assert.equal(await summary.getByText("0/0", { exact: true }).count(), 3);
+  assert.equal(await summary.getByText("0/0", { exact: true }).count(), 2);
+  assert.equal(
+    await summary
+      .getByRole("progressbar", { name: "Câu hỏi đã trả lời", exact: true })
+      .count(),
+    0,
+  );
+  await summary.getByText("—", { exact: true }).waitFor();
+  assert.deepEqual(
+    await page
+      .locator("[data-primary-learning-actions] a")
+      .evaluateAll((items) => items.map((item) => item.getAttribute("href"))),
+    ["/learn/", "/quizzes/", "/practice/"],
+  );
+  assert.equal(
+    await page.locator("[data-canonical-resume]").getAttribute("href"),
+    "/learn/",
+  );
+  assert.equal(
+    await page.getByRole("link", { name: "Xem lộ trình", exact: true }).count(),
+    0,
+  );
+  assert.equal(await page.getByText("Playground", { exact: true }).count(), 0);
   assert.equal(
     await summary
       .getByRole("link", { name: "Xem tiến độ", exact: true })
@@ -143,6 +162,28 @@ try {
       }
       const nav = await openNavigation();
       assert.equal(await nav.getByRole("link").count(), 4);
+      if (path === "/learn/" || path === "/quizzes/" || path === "/practice/") {
+        assert.equal(
+          (await nav.locator("[aria-current]").textContent())?.trim(),
+          path === "/learn/"
+            ? "Bài học"
+            : path === "/quizzes/"
+              ? "Ôn tập"
+              : "Thực hành",
+        );
+        const canonical = page.locator("#starlight__sidebar");
+        await canonical
+          .getByRole("link", { name: "Tổng quan", exact: true })
+          .waitFor({ state: "visible" });
+        assert.equal(
+          await canonical.getByRole("link").count(),
+          1,
+          "empty published catalog",
+        );
+        await closeNavigation();
+        assert.equal((await page.reload()).status(), 200, path);
+        continue;
+      }
       if (!(id in sections)) {
         assert.equal(await page.locator("#starlight__sidebar").count(), 0);
         await closeNavigation();
@@ -189,7 +230,7 @@ try {
     await page.getByRole("button", { name: "Language" }).click();
     await page.locator("[data-select-locale=vi]").click();
     await page.getByRole("link", { name: "Bắt đầu học" }).click();
-    assert.equal(new URL(page.url()).pathname, "/getting-started/");
+    assert.equal(new URL(page.url()).pathname, "/learn/");
     await go("/login/");
     await page
       .getByRole("heading", { name: "Đăng nhập để tiếp tục học" })
@@ -209,8 +250,10 @@ try {
     assert.equal(await page.locator(".content-toolbar").count(), 0);
 
     await go("/learn/");
-    assert.equal(await page.locator("main [id^='phase-']").count(), 12);
-    assert.equal(await page.locator("main .level-card").count(), 5);
+    await page
+      .getByText("Chưa có chủ đề được xuất bản.", { exact: true })
+      .waitFor();
+    assert.equal(await page.locator("main .level-card").count(), 0);
     await go("/learn/demo-markdown/");
     await page
       .getByText("Dòng này được render từ Markdown", { exact: false })
@@ -388,9 +431,36 @@ try {
     }
     await go("/progress/");
     await page
-      .locator("[data-demo-quiz-count]")
-      .filter({ hasText: /^3$/ })
+      .getByRole("heading", { name: "Hoạt động", exact: true })
       .waitFor();
+    await page.getByRole("heading", { name: "Lịch sử", exact: true }).waitFor();
+    assert.equal(await page.locator("[data-demo-data]").count(), 0);
+    const demoAttempts = await page.evaluate(
+      () =>
+        new Promise((resolve, reject) => {
+          const open = indexedDB.open("testerlab-data");
+          open.onupgradeneeded = () => open.transaction.abort();
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const db = open.result;
+            const tx = db.transaction("guestQuizAttempts", "readonly");
+            const count = tx.objectStore("guestQuizAttempts").count();
+            tx.oncomplete = () => {
+              db.close();
+              resolve(count.result);
+            };
+            tx.onerror = () => {
+              db.close();
+              reject(tx.error);
+            };
+          };
+        }),
+    );
+    assert.equal(
+      demoAttempts,
+      3,
+      "legacy Demo remains isolated and persists independently",
+    );
     await go("/");
     await assertDashboardProgress(page);
     assert.equal(
@@ -399,7 +469,7 @@ try {
     );
     assert.deepEqual(errors, []);
     console.log(
-      `${device.name}: ${paths.length} URLs, 7 section refreshes, sidebar/drawer, panel collapse, TOC, two images, reference, hydration ×3, quiz, workspace/reset, theme and zero runtime errors.`,
+      `${device.name}: ${paths.length} URLs, legacy/canonical section refreshes, sidebar/drawer, panel collapse, TOC, two images, reference, hydration ×3, quiz, workspace/reset, theme and zero runtime errors.`,
     );
     await context.close();
   }

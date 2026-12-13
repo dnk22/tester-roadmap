@@ -72,7 +72,13 @@ function defined<T>(result: T | undefined): result is T {
 }
 
 export function createContentRegistry(sources: readonly ContentSource[]) {
-  const { canonical: vi, english: en } = validateContent(sources);
+  return createContentRegistryFromValidated(validateContent(sources));
+}
+
+export function createContentRegistryFromValidated({
+  canonical: vi,
+  english: en,
+}: ReturnType<typeof validateContent>) {
   const domains = [...vi.domain.values()]
     .filter((domain) => domain.status === "published")
     .sort((a, b) => a.order - b.order);

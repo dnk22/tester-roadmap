@@ -6,6 +6,28 @@ export const messages = {
   review: ["Ôn tập", "Review"],
   practice: ["Luyện tập", "Practice"],
   progress: ["Tiến độ", "Progress"],
+  canonicalQuizzes: ["Ôn tập", "Quizzes"],
+  canonicalPractice: ["Thực hành", "Practice"],
+  canonicalQuizUnavailable: [
+    "Câu hỏi cho phần này chưa có sẵn.",
+    "Questions for this section are not available yet.",
+  ],
+  canonicalTopics: ["Chủ đề", "Topics"],
+  canonicalNoTopics: [
+    "Chưa có chủ đề được xuất bản.",
+    "No topics are published yet.",
+  ],
+  canonicalActivity: ["Hoạt động", "Activity"],
+  canonicalHistory: ["Lịch sử", "History"],
+  canonicalDiscover: ["Khám phá bài học", "Explore lessons"],
+  canonicalDiscoverDescription: [
+    "Tìm chủ đề và bài học trong mục Bài học.",
+    "Find topics and lessons in the Lessons area.",
+  ],
+  canonicalProgressUnavailable: [
+    "Chưa có dữ liệu tiến độ đã xác nhận.",
+    "No confirmed progress is available yet.",
+  ],
   login: ["Đăng nhập", "Sign in"],
   register: ["Đăng ký", "Sign up"],
   language: ["Ngôn ngữ", "Language"],

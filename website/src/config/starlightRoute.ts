@@ -2,12 +2,57 @@ import {
   defineRouteMiddleware,
   type StarlightRouteData,
 } from "@astrojs/starlight/route-data";
+import {
+  buildCanonicalLearningSidebar,
+  type CanonicalNavigationEntry,
+} from "../features/content/canonicalSite.ts";
+import { loadCanonicalSite } from "../features/content/loadCanonicalSite.ts";
+import { canonicalSections } from "./canonicalNavigation.ts";
 import { getSiteContent } from "../utils/siteContent.ts";
 import { getSection, getSectionItems } from "./navigation.ts";
 
 type SidebarEntry = StarlightRouteData["sidebar"][number];
 
+function asStarlight(entry: CanonicalNavigationEntry): SidebarEntry {
+  return entry.type === "link"
+    ? {
+        type: "link",
+        label: entry.label,
+        href: entry.href,
+        isCurrent: entry.current,
+        badge: undefined,
+        attrs: {},
+      }
+    : {
+        type: "group",
+        label: entry.label,
+        entries: entry.entries.map(asStarlight),
+        collapsed: !entry.expanded,
+        badge: undefined,
+      };
+}
+
 export const onRequest = defineRouteMiddleware(async ({ locals, url }) => {
+  const canonical =
+    locals.canonicalArea ??
+    (url.pathname === canonicalSections.learn.href ? "learn" : undefined);
+  if (canonical) {
+    locals.canonicalArea = canonical;
+    const items: CanonicalNavigationEntry[] =
+      canonical === "learn"
+        ? buildCanonicalLearningSidebar(await loadCanonicalSite(), url.pathname)
+        : [
+            {
+              type: "link",
+              label: "Tổng quan",
+              href: canonicalSections[canonical].href,
+              current: url.pathname === canonicalSections[canonical].href,
+            },
+          ];
+    locals.starlightRoute.hasSidebar = true;
+    locals.starlightRoute.sidebar = items.map(asStarlight);
+    return;
+  }
   const section = getSection(url.pathname);
   if (!section) return;
   // Reuse the validated content in the shell, not a separate client-side index.
@@ -83,7 +128,7 @@ export const onRequest = defineRouteMiddleware(async ({ locals, url }) => {
         phaseEntries.push(
           link(
             phase.title,
-            overview ?? `/learn/#${phase.id}`,
+            overview ?? `/roadmap/#${phase.id}`,
             overview ? undefined : "Dự kiến",
           ),
         );

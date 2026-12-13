@@ -1,37 +1,26 @@
 ---
+import { ArrowRight, FlaskConical } from "@lucide/astro";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Card from "../components/ui/Card.astro";
 import Button from "../components/ui/Button.astro";
 import UiText from "../components/ui/UiText.astro";
-import ProgressBar from "../components/ui/ProgressBar.astro";
-import { ArrowRight, FlaskConical, ClipboardList, Map } from "@lucide/astro";
-import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import TechnicalIllustration from "../components/dashboard/TechnicalIllustration.astro";
-import PhaseCard from "../components/dashboard/PhaseCard.astro";
+import { publishedProgressTotals } from "../components/dashboard/confirmedProgress.ts";
 import ProgressSummary from "../components/dashboard/ProgressSummary.astro";
-import { getProgressCatalog } from "../utils/progressCatalog.ts";
-import { getSiteContent } from "../utils/siteContent.ts";
+import LearningResume from "../components/dashboard/LearningResume.astro";
+import LearnLanding from "../features/learning/LearnLanding.astro";
+import { canonicalHomeActions } from "../features/content/canonicalSite.ts";
+import { loadCanonicalSite } from "../features/content/loadCanonicalSite.ts";
 
-const content = await getSiteContent();
-const catalog = getProgressCatalog(content);
-const official = catalog.lessons.filter((item) => !item.demo);
-const first = official[0];
-const demo = catalog.lessons.find((item) => item.demo);
-const questionCount = catalog.questions.filter((item) => !item.demo).length;
-const questionPhases = content.phases
-  .map((phase) => ({
-    ...phase,
-    count: catalog.questions.filter(
-      (item) => !item.demo && item.phaseId === phase.id,
-    ).length,
-  }))
-  .filter(({ count }) => count > 0);
+const site = await loadCanonicalSite();
+const catalog = publishedProgressTotals(site.manifest);
+const hasTopics = site.registry.listDomains().length > 0;
 ---
 
 <StarlightPage
   frontmatter={{
-    title: "Tự học Manual Testing",
-    description:
-      "Học kiểm thử phần mềm bằng thực hành. Lộ trình từ Newbie đến Middle.",
+    title: "TesterLab",
+    description: "Học kiến thức kiểm thử, ôn tập và thực hành cùng TesterLab.",
     template: "splash",
     tableOfContents: false,
   }}
@@ -40,132 +29,53 @@ const questionPhases = content.phases
     <Card class="hero">
       <div class="hero-intro">
         <div>
-          <span class="tl-eyebrow">Hands-on Manual Testing</span>
+          <span class="tl-eyebrow">TesterLab</span>
           <h1 id="_top">
             <UiText k="heroTitle" />
           </h1>
           <p class="tl-muted">
-            {content.levels.length} <UiText k="levels" /> ·{" "}
-            {content.phases.length} phase. <UiText k="heroDescription" />
+            <UiText k="heroDescription" />
           </p>
-          <div class="tl-actions">
-            <Button href="/getting-started/">
-              <UiText k="start" /> <ArrowRight size={16} aria-hidden="true" />
-            </Button>
-            <Button variant="secondary" href="/roadmap/">
-              <UiText k="roadmap" />
-            </Button>
-            <Button variant="secondary" href="/practice/">
-              <UiText k="practice" />
-            </Button>
-            <Button variant="secondary" href="/review/">
-              <UiText k="review" />
-            </Button>
+          <div class="tl-actions" data-primary-learning-actions>
+            {canonicalHomeActions.map(({ message, href }, index) => (
+              <Button
+                href={href}
+                variant={index === 0 ? "primary" : "secondary"}
+              >
+                <UiText k={message} />
+                {index === 0 && <ArrowRight size={16} aria-hidden="true" />}
+              </Button>
+            ))}
           </div>
         </div>
         <TechnicalIllustration />
       </div>
-      <div class="resume-card">
-        <div data-resume-guest>
-          <span class="tl-eyebrow" data-resume-label>
-            <UiText k={first ? "startHere" : "exploreDemo"} />
-          </span>
-          <h2 data-resume-title>
-            {first?.title ?? demo?.title ?? "Bắt đầu với lộ trình"}
-          </h2>
-          <p class="tl-muted" data-resume-description>
-            <UiText k={first ? "followRoadmap" : "noLessons"} />
-          </p>
-          <div class="resume-progress" data-resume-progress hidden={!first}>
-            <ProgressBar label="Tiến độ phase" data-ui-aria="phaseProgress" />
-            <span data-resume-count></span>
-          </div>
-          <div class="tl-actions">
-            <Button
-              data-resume-link
-              href={first?.href ?? demo?.href ?? "/learn/"}
-            >
-              <UiText
-                k={first ? "openLesson" : demo ? "openDemo" : "exploreLearn"}
-              />{" "}
-              <ArrowRight size={16} aria-hidden="true" />
-            </Button>
-            <Button variant="secondary" href="/learn/">
-              <UiText k="outline" />
-            </Button>
-          </div>
-        </div>
-        <TechnicalIllustration variant="test" />
-      </div>
+      <LearningResume {site} />
     </Card>
     <aside class="dashboard-aside" aria-label="Tiến độ và thực hành">
-      <ProgressSummary catalog={catalog} />
-      <Card class="playground-card">
-        <div class="playground-intro">
-          <span class="playground-icon">
-            <FlaskConical size={25} aria-hidden="true" />
-          </span>
-          <div>
-            <h2>Playground</h2>
-            <p class="tl-muted">
-              <UiText k="playgroundDesc" />
-            </p>
-          </div>
-        </div>
-        <Button variant="secondary" href="/practice/">
-          <UiText k="openPractice" />
-        </Button>
-      </Card>
-      <Card class="questions-card">
-        <h2>
-          <ClipboardList size={18} aria-hidden="true" />{" "}
-          <UiText k="reviewTitle" />
-        </h2>
-        <p class="question-count">
-          <strong>{questionCount}</strong> <UiText k="officialQuestions" />
-        </p>
-        {questionPhases.length ? (
-          <ul>
-            {questionPhases.map((phase) => (
-              <li>
-                <span>{phase.title}</span>
-                <span>
-                  {phase.count} <UiText k="questionsUnit" />
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : (
+      <ProgressSummary {catalog} />
+      {catalog.practices > 0 && (
+        <Card class="playground">
+          <h2>
+            <FlaskConical size={18} aria-hidden="true" /> Playground
+          </h2>
           <p class="tl-muted">
-            <UiText k="bankEmpty" />
+            <UiText k="playgroundDesc" />
           </p>
-        )}
-        <Button variant="secondary" href="/review/">
-          <UiText k="exploreQuestions" />
-        </Button>
-      </Card>
+          <Button href="/practice/" variant="secondary">
+            <UiText k="canonicalPractice" />
+          </Button>
+        </Card>
+      )}
     </aside>
-    <div class="phase-region">
-      <PhaseCard content={content} />
-    </div>
-    <Card class="roadmap-card">
-      <div class="roadmap-heading">
-        <h2>
-          <Map size={18} aria-hidden="true" /> Learning Roadmap
+    {hasTopics && (
+      <section class="topic-region" aria-labelledby="home-topics-title">
+        <h2 id="home-topics-title">
+          <UiText k="canonicalTopics" />
         </h2>
-        <a href="/roadmap/">
-          <UiText k="viewAll" /> →
-        </a>
-      </div>
-      <div class="roadmap-levels">
-        {content.levels.map((level) => (
-          <a href={`/roadmap/#${level.id}`}>
-            <span>Level {level.order}</span>
-            <strong>{level.title}</strong>
-          </a>
-        ))}
-      </div>
-    </Card>
+        <LearnLanding {site} />
+      </section>
+    )}
   </div>
 </StarlightPage>
 
@@ -175,36 +85,15 @@ const questionPhases = content.phases
     grid-template-columns: minmax(0, 1fr) minmax(256px, 0.31fr);
     gap: 20px;
     align-items: start;
-    grid-template-rows: auto auto 1fr;
   }
-  .dashboard-aside {
-    display: grid;
-    gap: 20px;
-    min-width: 0;
-    grid-column: 2;
-    grid-row: 1 / span 3;
-  }
+  .dashboard-aside,
   .hero,
-  .phase-region,
-  .roadmap-card {
-    grid-column: 1;
-    min-width: 0;
-  }
-  .hero {
-    grid-row: 1;
-  }
-  .phase-region {
-    grid-row: 2;
-  }
-  .roadmap-card {
-    grid-row: 3;
-  }
-  .hero {
+  .playground {
     display: grid;
     gap: 20px;
+    min-width: 0;
   }
-  .hero-intro,
-  .resume-card {
+  .hero-intro {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     align-items: center;
@@ -216,147 +105,29 @@ const questionPhases = content.phases
     letter-spacing: -0.045em;
     margin-block: 8px 12px;
   }
+  .topic-region {
+    min-width: 0;
+  }
   .hero-intro p {
     max-width: 52ch;
-  }
-  .resume-card {
-    background: var(--tl-bg);
-    border-radius: 14px;
-    padding: clamp(16px, 2vw, 24px);
-  }
-  .resume-card h2 {
-    font-size: 21px;
-    margin-block: 5px;
-  }
-  .resume-progress {
-    display: grid;
-    gap: 5px;
-    margin-block: 12px;
-    font-size: 12px;
-    color: var(--tl-muted);
-  }
-  .resume-progress progress {
-    width: 100%;
-    height: 6px;
-    accent-color: var(--tl-accent);
   }
   .tl-actions {
     margin-top: 16px;
   }
-  .roadmap-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .roadmap-heading h2,
-  .questions-card h2 {
+  .playground h2 {
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: 16px;
   }
-  .roadmap-heading a {
-    font-size: 13px;
-  }
-  .roadmap-levels {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 14px;
-  }
-  .roadmap-levels a {
-    display: grid;
-    padding: 12px;
-    background: var(--tl-bg);
-    border: 1px solid transparent;
-    border-radius: 10px;
-    font-size: 13px;
-    color: var(--tl-text);
-    text-decoration: none;
-    overflow-wrap: anywhere;
-  }
-  .roadmap-levels a:hover {
-    border-color: var(--tl-accent);
-  }
-  .roadmap-levels span {
-    color: var(--tl-muted);
-    font-size: 11px;
-  }
-  .playground-card,
-  .questions-card {
-    display: grid;
-    gap: 16px;
-  }
-  .playground-intro {
-    display: flex;
-    align-items: start;
-    gap: 12px;
-  }
-  .playground-intro h2 {
-    font-size: 16px;
-    margin-bottom: 5px;
-  }
-  .playground-icon {
-    display: grid;
-    place-items: center;
-    flex: 0 0 44px;
-    height: 44px;
-    color: var(--tl-accent);
-    background: var(--tl-accent-surface);
-    border-radius: 10px;
-  }
-  .dashboard-aside p {
-    font-size: 13px;
-  }
-  .question-count strong {
-    font-size: 32px;
-    color: var(--tl-text);
-    font-variant-numeric: tabular-nums;
-  }
-  .questions-card ul {
-    list-style: none;
-    padding: 0;
-  }
-  .questions-card li {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    padding-block: 10px;
-    border-bottom: 1px solid var(--tl-border);
-    font-size: 13px;
-  }
-  @media (width < 1024px) {
+  @media (width < 900px) {
     .learning-dashboard {
-      display: flex;
-      flex-direction: column;
-    }
-    .hero,
-    .dashboard-aside,
-    .phase-region,
-    .roadmap-card {
-      width: 100%;
-    }
-    .dashboard-aside {
-      gap: 12px;
-    }
-  }
-  @media (width < 640px) {
-    .hero-intro,
-    .resume-card {
       grid-template-columns: minmax(0, 1fr);
     }
-    .hero-intro > :global(svg),
-    .resume-card > :global(svg) {
-      max-width: 260px;
-      margin-inline: auto;
-    }
-    .roadmap-levels {
-      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-    }
-    .learning-dashboard {
-      gap: 12px;
+  }
+  @media (width < 560px) {
+    .hero-intro {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
