@@ -270,3 +270,12 @@ Architect reviewed corrective d469fdfe223639c98bb5905ff8e8a144f12b56bc: F27 CLOS
 ## 14. Hosted FE/DB mismatch — WC-HOSTED-01 option B (2026-12-13 ICT)
 
 Read-only checks: Vercel stable DEV alias READY on deployment dpl_4ZmGg5htmFFVxd2uoKNpDELr1Vy9, dev b4a575dc86b7689957ba3ae25dce13c00db2ceb1; automatic build triggered by N01 claim metadata. Supabase DEV chqshdbntttxzrahlcma ledger 11 entries, latest 20261212001839. Source changes since 9fb8e53 are docs/spec only. Existing F22/F23/F25 remain open for actual hosted verification; no confirmed data loss or business-flow smoke from this read-only observation. PO approves option B now under sources/specifications/wc-hosted-01.md, immutable blob 97f46d8e9048019d69e015a84e2b08de776fdb40, Codex operator; no Mít hosted changes. Preserve exact verified gates and report actual results, no new build by default or PROD/publication. No hosted changes performed by Architect.
+
+## 15. N01 draft authoring and release compatibility (2026-12-13 ICT)
+
+| ID | Severity | Status | Owner | Evidence / closure gate |
+| --- | --- | --- | --- | --- |
+| F28 | P1 runtime/publication compatibility | OPEN | Codex / N01-LESSON-FIX | PR #24 f216d7c23c80311cc25c76538dfb5c1c4da2db33, all draft but normal digest changes from fb054c66... to 69ad90bc...; initializer rejects draft-inclusive manifest and runtime checks active digest. Full validated authoring vs release projection retaining published/archived, exact empty digest preservation, no digest bypass or hosted writes. |
+| F29 | P2 fixture isolation, merge blocker | OPEN | Codex / N01-LESSON-FIX | Canonical fixture domain order collision and empty-baseline assumption; Website CI 49119211454 PASS, Database CI 49119211440 FAIL. Isolate fixtures, preserve authored order and mandatory real-stack assertions, exact final CI. |
+
+PO approved FIX-01–04 under sources/specifications/n01-lesson-fix.md immutable blob aeabb83a37406093750647583b7d08b13c165a88. No closure until independent exact-candidate review. Prior Hosted DEV actual ledger 21/21, registry digest fb054c668053a16506ecf1f63a01d554c117fae5106737ddd467f00fabfdb858 independently verified; operational maintenance/TLS/smoke handoff remains separate. No source change or hosted action by this approval.
