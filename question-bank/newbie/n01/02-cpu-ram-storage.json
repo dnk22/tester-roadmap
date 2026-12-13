@@ -1,0 +1,518 @@
+[
+  {
+    "question": {
+      "id": "n01-02-q01",
+      "lessonId": "newbie-n01-cpu-ram-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi một ứng dụng đang thực hiện lệnh để hiển thị ảnh, thành phần nào đảm nhiệm việc thực thi lệnh?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ổ lưu trữ"
+        },
+        {
+          "id": "b",
+          "content": "CPU"
+        },
+        {
+          "id": "c",
+          "content": "RAM"
+        },
+        {
+          "id": "d",
+          "content": "Tệp ảnh"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "CPU thực thi lệnh. RAM giữ dữ liệu đang dùng, còn ổ lưu trữ giữ tệp để dùng lại.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "CPU, RAM và bộ nhớ lưu trữ",
+          "url": "/learn/newbie/computer-os/cpu-ram-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-02-q02",
+      "lessonId": "newbie-n01-cpu-ram-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Mục nào cần giữ bản sao tệp ảnh để có thể mở lại sau khi tắt máy?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ số CPU"
+        },
+        {
+          "id": "b",
+          "content": "Dữ liệu tạm đang nằm trong RAM"
+        },
+        {
+          "id": "c",
+          "content": "Màn hình xem trước"
+        },
+        {
+          "id": "d",
+          "content": "Bộ nhớ lưu trữ"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Lưu trữ giữ tệp qua lần tắt máy; RAM phục vụ công việc đang chạy và không thay thế bản lưu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "CPU, RAM và bộ nhớ lưu trữ",
+          "url": "/learn/newbie/computer-os/cpu-ram-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-02-q03",
+      "lessonId": "newbie-n01-cpu-ram-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "RAM báo dùng 6 trên 8 GB. Số 8 GB trong quan sát này biểu thị gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tổng dung lượng RAM được báo trong lần xem"
+        },
+        {
+          "id": "b",
+          "content": "Số GB trống trên ổ lưu trữ"
+        },
+        {
+          "id": "c",
+          "content": "Số GB dữ liệu đã ghi xuống ổ"
+        },
+        {
+          "id": "d",
+          "content": "Mức sử dụng CPU"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "6 GB là mức RAM đang dùng và 8 GB là tổng được báo. Không thể dùng hai số đó để suy ra dung lượng đĩa hay tải CPU.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "CPU, RAM và bộ nhớ lưu trữ",
+          "url": "/learn/newbie/computer-os/cpu-ram-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-02-q04",
+      "lessonId": "newbie-n01-cpu-ram-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Ổ còn nhiều chỗ nhưng hoạt động đọc/ghi cao khi sao chép tệp. Cách hiểu nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dung lượng ổ tăng trong lúc sao chép"
+        },
+        {
+          "id": "b",
+          "content": "Hoạt động đọc/ghi cao có nghĩa là ổ đầy"
+        },
+        {
+          "id": "c",
+          "content": "Ổ đang hoạt động; số liệu này không thay thế số đo chỗ trống"
+        },
+        {
+          "id": "d",
+          "content": "Ổ không thể đọc nếu còn chỗ trống"
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Tốc độ hoặc mức hoạt động I/O và dung lượng trống là hai đại lượng khác nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "CPU, RAM và bộ nhớ lưu trữ",
+          "url": "/learn/newbie/computer-os/cpu-ram-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-02-q05",
+      "lessonId": "newbie-n01-cpu-ram-storage",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả cách đọc đúng về một lần quan sát tài nguyên.",
+      "options": [
+        {
+          "id": "a",
+          "content": "CPU 90% trong lần đo cho biết bộ xử lý bận ở thời điểm đó"
+        },
+        {
+          "id": "b",
+          "content": "CPU 90% chứng minh bộ xử lý bị hỏng"
+        },
+        {
+          "id": "c",
+          "content": "Ổ còn ít chỗ là một điều kiện đáng kiểm tra khi lưu tệp lớn"
+        },
+        {
+          "id": "d",
+          "content": "Ổ đọc/ghi nhiều luôn có nghĩa là đã hết chỗ"
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Tải tức thời và chỗ trống cung cấp bằng chứng, không tự xác định hỏng hóc hay nguyên nhân cuối cùng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "CPU, RAM và bộ nhớ lưu trữ",
+          "url": "/learn/newbie/computer-os/cpu-ram-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-02-q06",
+      "lessonId": "newbie-n01-cpu-ram-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn mở nhiều ảnh và chỉ báo áp lực bộ nhớ tăng. Cách ghi nào giữ đúng giới hạn của bằng chứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mọi ứng dụng chắc chắn sẽ chậm"
+        },
+        {
+          "id": "b",
+          "content": "Áp lực bộ nhớ tăng trong lúc mở nhiều ảnh ở lần thử này"
+        },
+        {
+          "id": "c",
+          "content": "Ảnh đã làm CPU quá nhiệt"
+        },
+        {
+          "id": "d",
+          "content": "Ứng dụng chắc chắn rò rỉ bộ nhớ"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Chỉ báo tăng cho biết điều kiện trong lần thử. Không đủ để khẳng định rò rỉ hay hành vi của các ứng dụng khác.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "CPU, RAM và bộ nhớ lưu trữ",
+          "url": "/learn/newbie/computer-os/cpu-ram-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-02-q07",
+      "lessonId": "newbie-n01-cpu-ram-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn cần so sánh vì sao cùng thao tác mở ảnh lúc nhanh lúc chậm. Cặp quan sát nào có ích nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tổng RAM hôm nay và đời máy của bạn bè"
+        },
+        {
+          "id": "b",
+          "content": "Dung lượng ổ tuần trước và tên ứng dụng hiện tại"
+        },
+        {
+          "id": "c",
+          "content": "Mức dùng CPU của máy khác và kích thước màn hình"
+        },
+        {
+          "id": "d",
+          "content": "Thời gian mở ảnh và các số đo tài nguyên lấy ở những thao tác và thời điểm tương ứng"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Gắn hành vi với số đo cùng lần thử và điều kiện tương ứng giúp so sánh được; số liệu ngoài bối cảnh khó dùng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "CPU, RAM và bộ nhớ lưu trữ",
+          "url": "/learn/newbie/computer-os/cpu-ram-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-02-q08",
+      "lessonId": "newbie-n01-cpu-ram-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi bấm lưu tệp lớn, ổ gần hết chỗ. Nhận xét nào phù hợp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ổ gần hết chỗ là điều kiện có liên quan; ghi lại kích cỡ tệp, chỗ trống và kết quả lưu"
+        },
+        {
+          "id": "b",
+          "content": "Lưu thất bại chứng minh ổ hỏng"
+        },
+        {
+          "id": "c",
+          "content": "Xóa một tệp hệ thống để kiểm tra ngay"
+        },
+        {
+          "id": "d",
+          "content": "Tổng RAM bằng kích cỡ tệp nên chắc chắn lưu được"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Chỗ trống là giới hạn đáng kiểm tra. Một thông báo lỗi không đủ kết luận hỏng ổ, và không cần sửa dữ liệu thật để ghi bằng chứng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "CPU, RAM và bộ nhớ lưu trữ",
+          "url": "/learn/newbie/computer-os/cpu-ram-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-02-q09",
+      "lessonId": "newbie-n01-cpu-ram-storage",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả thông tin giúp phân biệt dung lượng với hoạt động tức thời.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Số phần trăm CPU được đổi trực tiếp thành GB trống"
+        },
+        {
+          "id": "b",
+          "content": "Ổ còn trống bao nhiêu GB lúc thử"
+        },
+        {
+          "id": "c",
+          "content": "Mức đọc/ghi tăng hay giảm lúc thao tác"
+        },
+        {
+          "id": "d",
+          "content": "Tệp đang hiện thì luôn không có đọc/ghi"
+        }
+      ],
+      "correctAnswers": ["b", "c"],
+      "explanation": "Chỗ trống đo dung lượng còn lại. Mức đọc/ghi cho thấy hoạt động đang diễn ra, không suy ra trực tiếp từ việc tệp đã hiện.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "CPU, RAM và bộ nhớ lưu trữ",
+          "url": "/learn/newbie/computer-os/cpu-ram-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-02-q10",
+      "lessonId": "newbie-n01-cpu-ram-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Quan sát 7/8 GB RAM được dùng, nhưng không đo được hiện tượng chậm. Kết luận nào đúng mức?",
+      "options": [
+        {
+          "id": "a",
+          "content": "CPU chắc chắn hoạt động bình thường"
+        },
+        {
+          "id": "b",
+          "content": "Ổ lưu trữ đã hết chỗ"
+        },
+        {
+          "id": "c",
+          "content": "Ứng dụng rò rỉ bộ nhớ"
+        },
+        {
+          "id": "d",
+          "content": "Chỉ biết mức RAM ở lần đo; chưa biết điều đó có liên quan đến chậm hay không"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Mức dùng bộ nhớ tự nó không chứng minh hiện tượng hay quan hệ nhân quả.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "CPU, RAM và bộ nhớ lưu trữ",
+          "url": "/learn/newbie/computer-os/cpu-ram-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-02-q11",
+      "lessonId": "newbie-n01-cpu-ram-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Với hai phép đo “ổ 256 GB” và “còn 400 MB”, phép đo nào trả lời câu hỏi còn chứa thêm được khoảng bao nhiêu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Số 400 MB còn trống"
+        },
+        {
+          "id": "b",
+          "content": "Mức sử dụng CPU cùng thời điểm"
+        },
+        {
+          "id": "c",
+          "content": "Số 256 GB tổng dung lượng"
+        },
+        {
+          "id": "d",
+          "content": "Dung lượng RAM của ứng dụng"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Tổng dung lượng là sức chứa của ổ; dung lượng trống là phần chưa dùng. Dữ liệu cần ghi mới phải xét phần trống.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "CPU, RAM và bộ nhớ lưu trữ",
+          "url": "/learn/newbie/computer-os/cpu-ram-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-02-q12",
+      "lessonId": "newbie-n01-cpu-ram-storage",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả quan sát mô tả đúng vai trò khác nhau của bộ phận hệ thống.",
+      "options": [
+        {
+          "id": "a",
+          "content": "RAM giữ dữ liệu tạm cho chương trình đang chạy"
+        },
+        {
+          "id": "b",
+          "content": "RAM giữ tệp lâu dài sau khi mất điện"
+        },
+        {
+          "id": "c",
+          "content": "CPU thực thi lệnh của chương trình"
+        },
+        {
+          "id": "d",
+          "content": "Tổng dung lượng ổ cho biết tỷ lệ bận của CPU"
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "RAM phục vụ xử lý đang diễn ra, CPU thi hành lệnh. Giữ dữ liệu dài hạn và đo tải CPU là các việc khác.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "CPU, RAM và bộ nhớ lưu trữ",
+          "url": "/learn/newbie/computer-os/cpu-ram-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
