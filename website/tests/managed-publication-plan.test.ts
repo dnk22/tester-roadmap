@@ -89,8 +89,25 @@ test("managed initialization refuses nonempty, active or wrong-provenance input"
         },
         snapshot,
       ),
-    /MANIFEST_NOT_EMPTY/,
+    /Draft rows are excluded/,
   );
+  for (const status of ["published", "archived"] as const) {
+    const nonempty = { ...empty, domains: [{ id: "some-domain", status }] };
+    assert.throws(
+      () =>
+        managedInitialization(
+          MANAGED_DEV_TARGET,
+          revision,
+          {
+            ...nonempty,
+            sourceRevision: revision,
+            contentDigest: manifestDigest(nonempty),
+          },
+          snapshot,
+        ),
+      /MANIFEST_NOT_EMPTY/,
+    );
+  }
   const active = {
     schemaVersion: 1,
     contentDigest: manifest.contentDigest,

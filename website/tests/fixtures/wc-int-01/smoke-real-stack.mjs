@@ -115,7 +115,7 @@ async function browserRows(page, table) {
 }
 
 const fixture = await createStaticFixture("real-stack");
-const root = await fixture.checkout("site");
+const root = await fixture.checkout("site", { authoredContent: false });
 fixture.env.PUBLIC_SUPABASE_URL = apiUrl.origin;
 fixture.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY = key;
 let preview, browser;

@@ -21,7 +21,7 @@ import {
 
 const fixture = await createStaticFixture("practice-catalog");
 try {
-  const copy = await fixture.checkout("seeded");
+  const copy = await fixture.checkout("seeded", { authoredContent: false });
   seedPracticeFixture(copy);
   const digest = fixture.build(copy);
   execFileSync(
@@ -283,7 +283,7 @@ try {
     ["legacy", seedLegacyConflict, /Route collision at \/practice\/demo\//u],
     ["engine", seedEngineConflict, /unsupported-engine\.json.*engine/iu],
   ]) {
-    const invalid = await fixture.checkout(name);
+    const invalid = await fixture.checkout(name, { authoredContent: false });
     seedPracticeFixture(invalid);
     seed(invalid);
     fixture.build(invalid, error);

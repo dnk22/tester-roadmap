@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFile, rm, glob } from "node:fs/promises";
 import { join } from "node:path";
 import { createStaticFixture } from "../staticBuildFixture.mjs";
+import { readCanonicalSources } from "../../../scripts/content/canonical-input.mjs";
 import { chromium } from "playwright";
 import {
   absent,
@@ -21,7 +22,7 @@ const { checkout, build, openPreview, sourceRevision, env, dispose } =
   await createStaticFixture("canonical");
 
 try {
-  const seeded = await checkout("seeded");
+  const seeded = await checkout("seeded", { authoredContent: false });
   seedCanonicalFixture(seeded);
   const digest = build(seeded);
   assert.ok(digest);
@@ -47,10 +48,18 @@ try {
   );
   assert.deepEqual(manifest.lessons.map(({ status }) => status).sort(), [
     "archived",
-    "draft",
     "published",
     "published",
   ]);
+  const authored = await readCanonicalSources(join(seeded, "src"));
+  assert.deepEqual(
+    authored.content
+      .map(({ data }) => data)
+      .filter(({ kind }) => kind === "lesson")
+      .map(({ status }) => status)
+      .sort(),
+    ["archived", "draft", "published", "published"],
+  );
   const files = [];
   for await (const p of glob("**/*", {
     cwd: join(seeded, "dist"),
@@ -199,7 +208,7 @@ try {
     server.kill();
   }
   await rm(seeded, { recursive: true, force: true });
-  const collision = await checkout("collision");
+  const collision = await checkout("collision", { authoredContent: false });
   seedCanonicalFixture(collision);
   seedReservedCollision(collision);
   build(
@@ -207,7 +216,7 @@ try {
     /Route collision at \/learn\/sample-topic\/sample-chapter\/unreleased\//u,
   );
   await rm(collision, { recursive: true, force: true });
-  const explicit = await checkout("explicit");
+  const explicit = await checkout("explicit", { authoredContent: false });
   seedCanonicalFixture(explicit);
   seedExplicitCollision(explicit);
   build(
@@ -215,7 +224,7 @@ try {
     /Route collision at \/learn\/sample-topic\/sample-chapter\/historical\//u,
   );
   await rm(explicit, { recursive: true, force: true });
-  const misplaced = await checkout("misplaced");
+  const misplaced = await checkout("misplaced", { authoredContent: false });
   seedMisplacedCanonical(misplaced);
   build(
     misplaced,

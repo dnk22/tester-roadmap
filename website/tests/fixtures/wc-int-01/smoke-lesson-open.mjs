@@ -15,7 +15,7 @@ fixture.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY = accountLessonFixtureKey;
 let browser;
 let server;
 try {
-  const root = await fixture.checkout("site");
+  const root = await fixture.checkout("site", { authoredContent: false });
   await seedFullCatalog(root);
   const digest = fixture.build(root);
   assert.match(digest, /^[a-f0-9]{64}$/u);

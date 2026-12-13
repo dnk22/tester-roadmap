@@ -30,7 +30,7 @@ fixture.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY =
 let browser;
 let server;
 try {
-  const root = await fixture.checkout("site");
+  const root = await fixture.checkout("site", { authoredContent: false });
   await seedFullCatalog(root);
   fixture.build(root);
   const preview = await fixture.openPreview(root);

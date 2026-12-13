@@ -60,3 +60,24 @@ Rollback: compatible FE redeploy only if DB/contracts match; otherwise targeted 
 Next CA-08 validation and acceptance. Physical contracts, first slice, tooling, implementation/authoring and production release not approved by this document.
 
 Revision v0.2 (2026-12-13 ICT): PO approves INT-07 CP01–30 in ENG-04 v0.6; binding physical target and publication workflow, provider settings not changed, no execution/release approval.
+
+## Draft isolation for schema version 1
+
+N01-LESSON-FIX defines the release input at the shared canonical build boundary.
+The full authoring model validates every definition, reserves draft and archived
+routes and supplies the server-side route registry. The release manifest keeps
+published and archived domains, modules, lessons and practices. Assessment
+definitions follow their owning lesson or module. A retained record with an
+excluded parent or related lesson fails validation.
+
+The digest still hashes the deterministic semantic payload with SHA-256.
+Source revision is provenance. Changes to never-released drafts leave runtime
+compatibility intact, while publication and archival can change the digest.
+The publication planner and SQL expected-state, fingerprint, locking, version
+and explicit archival checks continue to apply. Draft owners are absent from
+the release, so their questions cannot enter the active bank through this
+release path.
+
+Synthetic curriculum tests seed disposable copies without the checked-in
+canonical inputs. The actual N01 draft build, public artifact checks and
+isolated article review use the authored canonical source.

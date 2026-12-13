@@ -9,9 +9,8 @@ import {
   learningPath,
   retiredContentPaths,
 } from "./contentRoutes.ts";
-import { validateContent } from "./validateContent.ts";
 import {
-  buildContentManifest,
+  buildContentModel,
   type ManifestSources,
 } from "./manifest/contentManifest.ts";
 import type { ResolvePracticeEngine } from "../practice/core/validatePractices.ts";
@@ -85,14 +84,12 @@ export function buildCanonicalSite(input: {
       throw new Error("Duplicate canonical source entry: " + source);
     sourceFiles.add(source);
   }
-  // Each projection receives the same build input. All authored statuses join
-  // the manifest, while the existing registry only resolves published ancestry.
-  const manifest = buildContentManifest(
+  // The full authoring model also reserves routes for drafts and archives.
+  const { manifest, authoring: validated } = buildContentModel(
     input.sources,
     input.sourceRevision,
     input.resolvePractice,
   );
-  const validated = validateContent(input.sources.content);
   const registry = createContentRegistryFromValidated(validated);
   function routesForLocale(locale: Locale) {
     const routes: CanonicalLearningRoute[] = [];

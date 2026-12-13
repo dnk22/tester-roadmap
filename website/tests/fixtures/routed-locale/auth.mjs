@@ -8,7 +8,7 @@ const backend = "https://testerlabtesting.supabase.co";
 fixture.env.PUBLIC_SUPABASE_URL = backend;
 fixture.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_disposable_locale_test";
-const root = await fixture.checkout("site");
+const root = await fixture.checkout("site", { authoredContent: false });
 try {
   await seedBilingual(root);
   fixture.build(root);

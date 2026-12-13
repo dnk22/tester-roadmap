@@ -38,7 +38,7 @@ function build(
   });
 }
 
-test("manifest retains every canonical status while routes use published parent IDs and native render entries", () => {
+test("authoring retains every status while release and routes select eligible rows", () => {
   const sources = bundle();
   sources.content[2]!.source = "odd-author-filename.mdx";
   sources.content.push(
@@ -56,9 +56,9 @@ test("manifest retains every canonical status while routes use published parent 
     }),
   );
   const site = build(sources);
+  assert.equal(site.curriculum.lesson.get("in-progress")?.status, "draft");
   assert.deepEqual(site.manifest.lessons.map(({ status }) => status).sort(), [
     "archived",
-    "draft",
     "published",
   ]);
   assert.deepEqual(

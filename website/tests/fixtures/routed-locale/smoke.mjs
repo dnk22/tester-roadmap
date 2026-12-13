@@ -18,7 +18,7 @@ import {
   nonePath,
 } from "../practice-catalog/catalog.mjs";
 const fixture = await createStaticFixture("routed-locale");
-const root = await fixture.checkout("site");
+const root = await fixture.checkout("site", { authoredContent: false });
 try {
   await seedBilingual(root);
   fixture.build(root);
@@ -324,7 +324,9 @@ try {
     preview.server.kill();
   }
   await rm(root, { recursive: true, force: true });
-  const collision = await fixture.checkout("collision");
+  const collision = await fixture.checkout("collision", {
+    authoredContent: false,
+  });
   const conflicting = join(collision, "src/content/docs/en/quizzes");
   await mkdir(conflicting, { recursive: true });
   await writeFile(
