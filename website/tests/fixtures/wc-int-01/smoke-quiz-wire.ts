@@ -1,5 +1,8 @@
 /** Real, disposable PostgREST only. Never point this test at Hosted DEV/PROD. */
 import assert from "node:assert/strict";
+import { createClient } from "@supabase/supabase-js";
+import { createTargetQuizRpc } from "../../../src/features/data-core/review/quizRpcV2.ts";
+import { createTargetAccountQuizHistory } from "../../../src/features/data-core/review/quizHistoryListV2.ts";
 import { accountQuizAssignmentSchema } from "../../../src/features/data-core/review/quizContractsV2.ts";
 import { accountQuizHistorySchema } from "../../../src/features/data-core/history/historyV2.ts";
 import { questionBankPageSchema } from "../../../src/features/quiz/provider/questionBankContract.ts";
@@ -138,6 +141,60 @@ assert.equal(
 );
 assert.deepEqual(await success("/quiz_history", undefined, jwtB), []);
 
+// Use the real SDK/target adapter with this fixture's native PostgREST root.
+const rewrite: typeof fetch = (input, init) => {
+  const target = new URL(String(input));
+  assert.equal(target.origin, url.origin);
+  assert.ok(target.pathname.startsWith("/rest/v1/"));
+  target.pathname = target.pathname.slice("/rest/v1".length);
+  const headers = new Headers(init?.headers);
+  // The native fixture has no Supabase gateway to translate the inert test
+  // API key into anon. Actual signed fixture JWTs pass through untouched.
+  if (headers.get("authorization") === "Bearer inert-wire-fixture-key")
+    headers.delete("authorization");
+  return fetch(target, { ...init, headers });
+};
+const guestClient = createClient(url.origin, "inert-wire-fixture-key", {
+  auth: {
+    persistSession: false,
+    autoRefreshToken: false,
+    detectSessionInUrl: false,
+  },
+  global: { fetch: rewrite },
+});
+const accountClient = createClient(url.origin, "inert-wire-fixture-key", {
+  accessToken: async () => jwtA,
+  global: { fetch: rewrite },
+});
+const targetGrade = await createTargetQuizRpc(guestClient).gradeGuest(
+  guestQuestions,
+  {
+    schemaVersion: 1,
+    contentDigest: "d".repeat(64),
+  },
+);
+assert.ok(
+  targetGrade.ok && targetGrade.value.score === 50,
+  targetGrade.ok ? "Guest score" : targetGrade.reason,
+);
+const replayed = await createTargetQuizRpc(accountClient).submitAccount({
+  attemptId: firstId,
+  answers,
+});
+assert.ok(
+  replayed.ok &&
+    "status" in replayed.value &&
+    replayed.value.status === "ALREADY_PROCESSED",
+);
+const summary = await createTargetAccountQuizHistory(accountClient, {
+  userId: "00000000-0000-4000-8000-000000040350",
+  generation: "00000000-0000-4000-8000-000000040352",
+  isCurrent: () => true,
+})();
+assert.ok(summary.ok && summary.value.items[0]?.id === firstId);
+console.log(
+  "PASS real PostgREST through target SDK adapter: Guest grade, exact Account replay, owner summary.",
+);
 const concurrent = await Promise.all(
   Array.from({ length: 22 }, (_, index) =>
     api(

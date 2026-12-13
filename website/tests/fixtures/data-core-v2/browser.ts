@@ -28,6 +28,9 @@ import {
 } from "../../../src/features/data-core/review/accountQuizPersistenceV2.ts";
 import { targetCacheKey } from "../../../src/features/data-core/sync/cacheV2.ts";
 
+import { createContentRegistry } from "../../../src/features/content/contentRegistry.ts";
+import { prepareTargetGuestQuizDraft } from "../../../src/features/data-core/review/quizAssignmentDraftV2.ts";
+
 const id = (number: number) =>
   "00000000-0000-4000-8000-" + String(number).padStart(12, "0");
 const guest = id(1),
@@ -944,7 +947,10 @@ async function accountQuizTimeoutReplay() {
       },
     });
     check(
-      acknowledged.ok && acknowledged.value === "CONFIRMED",
+      acknowledged.ok &&
+        acknowledged.value !== "IDLE" &&
+        acknowledged.value.result &&
+        "status" in acknowledged.value.result,
       "prior receipt succeeds after assignment expiry",
     );
     check(
@@ -1058,6 +1064,42 @@ async function verifyAccountRace() {
   return row?.attemptId === id(43) && pending === 0 && remaining === 2;
 }
 
+async function accountQuizRetryAfter() {
+  await seedAccountQuiz(45);
+  const db = target();
+  await db.open();
+  try {
+    const retryAt = clock + 24_000;
+    const result = await dispatchOneTargetAccountQuiz({
+      db,
+      fence: safeAccountFence,
+      isOnline: () => true,
+      now: () => clock + 100,
+      send: async () => ({
+        ok: false,
+        reason: "RATE_LIMITED",
+        retryAfterAt: retryAt,
+      }),
+    });
+    check(
+      !result.ok && result.reason === "RATE_LIMITED",
+      "preserve server rate-limit outcome",
+    );
+    const row = await db
+      .table("pendingOperations")
+      .get(accountQuizFixture(45).attemptId);
+    check(
+      row.retryCount === 1 &&
+        row.nextRetryAt === retryAt &&
+        row.status === "PENDING",
+      "bounded retry must not precede verified Retry-After",
+    );
+    return "Account Retry-After delays the same immutable operation";
+  } finally {
+    db.close();
+  }
+}
+
 async function accountQuizTerminal() {
   await seedAccountQuiz(44);
   const db = target();
@@ -1116,6 +1158,122 @@ async function verifyAccountGeneration() {
   return queue === 1 && cache === 3;
 }
 
+async function guestAssignmentFromWholeBank() {
+  const db = target();
+  await db.open();
+  try {
+    await metadata(db, guestOwner, 2);
+    const metadataInput = (
+      kind: string,
+      id: string,
+      order: number,
+      extra: Record<string, unknown>,
+    ) => ({
+      source: id + ".mdx",
+      data: {
+        kind,
+        id,
+        order,
+        slug: id,
+        title: id,
+        description: id,
+        status: "published",
+        ...extra,
+      },
+    });
+    const registry = createContentRegistry([
+      metadataInput("domain", "domain-1", 1, {
+        group: "foundational-knowledge",
+      }),
+      metadataInput("module", "module-1", 1, { domainId: "domain-1" }),
+      metadataInput("lesson", "lesson-1", 1, {
+        moduleId: "module-1",
+        version: 2,
+      }),
+      metadataInput("lesson", "lesson-2", 2, {
+        moduleId: "module-1",
+        version: 2,
+      }),
+    ]);
+    const scope = { scopeType: "MODULE" as const, scopeId: "module-1" };
+    const item = (id: string, lessonId: string) => ({
+      id,
+      lessonId,
+      version: 2,
+      type: "SINGLE_CHOICE",
+      difficulty: "beginner",
+      content: "Fixture",
+      options: [
+        { id: "a", content: "A" },
+        { id: "b", content: "B" },
+      ],
+      translations: null,
+    });
+    const first = {
+      questionBankRevision: "4",
+      questions: [item("q-a", "lesson-1")],
+      nextCursor: { scope, afterId: "q-a", questionBankRevision: "4" },
+    };
+    const second = {
+      questionBankRevision: "4",
+      questions: [item("q-b", "lesson-2"), item("q-c", "lesson-2")],
+      nextCursor: null,
+    };
+    let pages = 0;
+    const config = {
+      db,
+      registry,
+      fence: stableGuestFence,
+      random: () => 0,
+      now: () => clock,
+      request: {
+        purpose: "MODULE_QUIZ",
+        moduleId: "module-1",
+        attemptId: id(50),
+      },
+      assessment: {
+        purpose: "MODULE_QUIZ",
+        moduleId: "module-1",
+        version: 2,
+        count: 1,
+      },
+    };
+    const created = await prepareTargetGuestQuizDraft({
+      ...config,
+      loadPage: async (_scope, cursor) => {
+        pages++;
+        return { ok: true, value: cursor ? second : first };
+      },
+    });
+    check(
+      created.ok && created.value.questions.length === 2,
+      "module selects one per lesson after loading second page",
+    );
+    check(
+      pages === 2 && (await db.table("quizDrafts").count()) === 1,
+      "only the full selection made one draft",
+    );
+    const saved = (await db.table("quizDrafts").toArray())[0];
+    check(
+      saved.questions.length === 2 && !JSON.stringify(saved).includes("q-c"),
+      "no whole bank is persisted",
+    );
+    const restored = await prepareTargetGuestQuizDraft({
+      ...config,
+      loadPage: async () => {
+        throw new Error("same attempt must not resample from the bank");
+      },
+    });
+    check(
+      restored.ok && restored.value.attemptId === created.value.attemptId,
+      "fixed local Guest attempt is restored",
+    );
+    return "Guest scoped COMPLETE revision pages, module coverage, draft only and no resampling";
+  } finally {
+    db.close();
+  }
+}
+
 let blocker: IDBDatabase | undefined;
 let sawVersionChange = false;
 let sawBlocked = false;
@@ -1161,6 +1319,8 @@ Object.assign(window, {
     accountQuizTimeoutReplay,
     accountQuizInvalidReceipt,
     accountQuizTerminal,
+    accountQuizRetryAfter,
+    guestAssignmentFromWholeBank,
     moveAccountGeneration,
     verifyAccountGeneration,
     seedAccountQuizRace,

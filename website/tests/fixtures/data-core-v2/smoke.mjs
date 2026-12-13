@@ -22,6 +22,8 @@ try {
     "accountQuizTimeoutReplay",
     "accountQuizInvalidReceipt",
     "accountQuizTerminal",
+    "accountQuizRetryAfter",
+    "guestAssignmentFromWholeBank",
   ]) {
     const context = await browser.newContext();
     const page = await open(context);
@@ -108,7 +110,9 @@ try {
     assert.deepEqual(skipped, { ok: true, value: "IDLE" });
     await second.evaluate(() => window.testerlabV2.replaceAccountQuizDraft());
     await first.evaluate(() => window.testerlabV2.releaseAccountQuiz());
-    assert.deepEqual(await pending, { ok: true, value: "CONFIRMED" });
+    const confirmed = await pending;
+    assert.equal(confirmed.ok && confirmed.value.kind, "CONFIRMED");
+    assert.equal(confirmed.value.result.status, "ALREADY_PROCESSED");
     assert.equal(
       await second.evaluate(() => window.testerlabV2.verifyAccountRace()),
       true,

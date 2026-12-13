@@ -85,8 +85,8 @@ function sample<T>(pool: readonly T[], count: number, random: () => number) {
   return remaining.slice(0, count);
 }
 
-function sampleModule(
-  pool: readonly QuizQuestion[],
+function sampleModule<T extends { id: string; lessonId: string }>(
+  pool: readonly T[],
   lessonIds: readonly string[],
   count: number,
   random: () => number,
@@ -104,7 +104,7 @@ function sampleModule(
       "Chapter quiz requires published lessons.",
     );
 
-  const questionsByLesson = new Map<string, QuizQuestion[]>();
+  const questionsByLesson = new Map<string, T[]>();
   for (const question of pool) {
     const bucket = questionsByLesson.get(question.lessonId);
     if (bucket) bucket.push(question);
@@ -175,6 +175,24 @@ export function selectTargetCustomQuizQuestions<T extends { id: string }>(
   return matching.length > MAX_QUIZ_QUESTIONS
     ? sample(matching, MAX_QUIZ_QUESTIONS, random)
     : matching;
+}
+
+export function selectTargetDesignatedQuizQuestions<
+  T extends { id: string; lessonId: string },
+>(
+  eligible: readonly T[],
+  definition: { purpose: "LESSON_QUIZ" | "MODULE_QUIZ"; count?: number },
+  random: () => number,
+  publishedLessonIds: readonly string[] = [],
+) {
+  if (definition.purpose === "LESSON_QUIZ")
+    return sample(eligible, definition.count ?? LESSON_DEFAULT_COUNT, random);
+  return sampleModule(
+    eligible,
+    publishedLessonIds,
+    definition.count ?? MODULE_DEFAULT_COUNT,
+    random,
+  );
 }
 
 function selectCustom(

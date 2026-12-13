@@ -456,6 +456,14 @@ async function sendWithQuizDeadline(
  * One inactive Quiz turn under the same lock used by the Account queue. Non-Quiz
  * work stays FIFO for the common host; this function never installs a worker.
  */
+type QuizDispatchOutcome =
+  | "IDLE"
+  | {
+      kind: "CONFIRMED";
+      result: AccountQuizRpcResult;
+      affectedCacheKeys: string[];
+    };
+
 export async function dispatchOneTargetAccountQuiz(input: {
   db: Dexie;
   fence: TargetOwnerFence;
@@ -468,7 +476,7 @@ export async function dispatchOneTargetAccountQuiz(input: {
     signal: AbortSignal,
   ) => Promise<SendResult>;
   ancestorScopes?: readonly QuizScope[];
-}): Promise<TargetDataResult<"IDLE" | "CONFIRMED">> {
+}): Promise<TargetDataResult<QuizDispatchOutcome>> {
   const { db, send, isOnline, signal } = input;
   const fence = {
     ...input.fence,
@@ -484,7 +492,7 @@ export async function dispatchOneTargetAccountQuiz(input: {
   try {
     const worked = await tryBrowserQueueLock(
       userId,
-      async (): Promise<TargetDataResult<"IDLE" | "CONFIRMED">> => {
+      async (): Promise<TargetDataResult<QuizDispatchOutcome>> => {
         if (!fence.isCurrent()) return cancelled;
         if (!isOnline()) return idle;
         const claim = await claimTargetAccountQuiz(db, fence, now());
@@ -540,7 +548,8 @@ export async function dispatchOneTargetAccountQuiz(input: {
             );
           return confirmed;
         }
-        return { ok: true, value: "CONFIRMED" };
+        if (!fence.isCurrent()) return cancelled;
+        return { ok: true, value: { kind: "CONFIRMED", ...confirmed.value } };
       },
       signal,
     );
