@@ -33,6 +33,10 @@ import type {
   GuestGradeRequest,
   GuestGradeResult,
 } from "./quizRpcContractsV2.ts";
+import {
+  DEFAULT_QUIZ_REQUEST_TIMEOUT_MS,
+  withQuizRequestDeadline,
+} from "./quizRequestDeadlineV2.ts";
 
 const receiptStore = "guestOperationReceipts";
 const draftStores = ["metadata", "quizDrafts", receiptStore];
@@ -219,10 +223,14 @@ export async function submitTargetGuestQuiz(input: {
     signal?: AbortSignal,
   ) => Promise<TargetDataResult<GuestGradeResult>>;
   now?: () => number;
+  timeoutMs?: number;
   signal?: AbortSignal;
 }): Promise<TargetDataResult<GuestQuizConfirmation>> {
   const { db, draft, grade, signal } = input;
   const now = input.now ?? Date.now;
+  const timeout = input.timeoutMs ?? DEFAULT_QUIZ_REQUEST_TIMEOUT_MS;
+  if (!Number.isSafeInteger(timeout) || timeout < 1) return invalid;
+  const cancelled = { ok: false, reason: "CANCELLED" } as const;
   const fence: TargetOwnerFence = {
     ...input.fence,
     isCurrent: () => input.fence.isCurrent() && !signal?.aborted,
@@ -275,7 +283,7 @@ export async function submitTargetGuestQuiz(input: {
       )
         return { kind: "TERMINAL", result: conflict } as const;
       const at = now();
-      if (!epochSchema.safeParse(at).success || at < saved.updatedAt)
+      if (!epochSchema.safeParse(at).success || at < saved.createdAt)
         return { kind: "TERMINAL", result: invalid } as const;
       if (at >= saved.expiresAt)
         return { kind: "TERMINAL", result: expired } as const;
@@ -291,22 +299,29 @@ export async function submitTargetGuestQuiz(input: {
         ...saved,
         submissionState: "SUBMIT_PENDING",
         submissionLocale: input.locale,
-        updatedAt: at,
+        // Preserve the logical edit token even when the wall clock has not advanced.
+        updatedAt: Math.max(at, saved.updatedAt),
       });
       await tx.table("quizDrafts").put(pinned);
       await assertTargetOwner(tx, fence);
       return { kind: "FROZEN", draft: pinned } as const;
     });
+    if (!fence.isCurrent()) return cancelled;
     if (frozen.kind === "TERMINAL") return frozen.result;
 
-    // Network and hashing are outside Dexie transactions.
-    const result = await grade(answers, signal);
+    // Network and hashing are outside Dexie transactions. The pending draft
+    // stays intact if the caller cancels or the grade deadline expires.
+    const result = await withQuizRequestDeadline(
+      (abort) => grade(answers, abort),
+      timeout,
+      signal,
+    );
+    if (!fence.isCurrent()) return cancelled;
     if (!result.ok) return result;
-    if (!fence.isCurrent()) return { ok: false, reason: "CANCELLED" };
     const receivedAt = now();
     const bound = bindGuestQuizResult(frozen.draft, result.value, receivedAt);
 
-    return await db.transaction(
+    const completed = await db.transaction(
       "rw",
       gradeStores,
       async (tx): Promise<TargetDataResult<GuestQuizConfirmation>> => {
@@ -357,7 +372,10 @@ export async function submitTargetGuestQuiz(input: {
         return { ok: true, value: { kind: "COMMITTED", ...bound } };
       },
     );
+    return fence.isCurrent() ? completed : cancelled;
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return fence.isCurrent()
+      ? { ok: false, reason: learningStorageError(error) }
+      : cancelled;
   }
 }

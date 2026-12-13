@@ -62,9 +62,9 @@ export function bindGuestQuizResult(
       ) ||
       (question.type === "SINGLE_CHOICE" &&
         feedback.correctAnswerIds.length !== 1) ||
-      feedback.options.length !== question.options.length ||
-      !question.options.every(
-        ({ id }, position) => id === feedback.options[position]?.id,
+      !isExactSelection(
+        question.options.map(({ id }) => id),
+        feedback.options.map(({ id }) => id),
       )
     )
       return undefined;

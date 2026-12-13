@@ -38,6 +38,10 @@ import {
   accountQuizRpcResultSchema,
   type AccountQuizRpcResult,
 } from "./quizRpcContractsV2.ts";
+import {
+  DEFAULT_QUIZ_REQUEST_TIMEOUT_MS,
+  withQuizRequestDeadline,
+} from "./quizRequestDeadlineV2.ts";
 
 const writeStores = ["metadata", "quizDrafts", "pendingOperations"];
 const cancelled = { ok: false, reason: "CANCELLED" } as const;
@@ -88,6 +92,7 @@ export async function enqueueTargetAccountQuiz(
         { key: draftKey, updatedAt },
       ),
     );
+    if (!fence.isCurrent()) return cancelled;
     if (result === "ENQUEUED" || result === "ALREADY_QUEUED")
       return { ok: true, value: result };
     return {
@@ -178,17 +183,15 @@ export async function claimTargetAccountQuiz(
           .where("[userId+createdAt]")
           .between([userId, 0], [userId, Number.MAX_SAFE_INTEGER], true, true)
           .toArray();
-        const first = rows
-          .filter((row) => row.status !== "FAILED")
-          .toSorted(
-            (a, b) =>
-              a.createdAt - b.createdAt ||
-              (a.operationId < b.operationId
-                ? -1
-                : a.operationId > b.operationId
-                  ? 1
-                  : 0),
-          )[0];
+        const first = rows.toSorted(
+          (a, b) =>
+            a.createdAt - b.createdAt ||
+            (a.operationId < b.operationId
+              ? -1
+              : a.operationId > b.operationId
+                ? 1
+                : 0),
+        )[0];
         if (
           !first ||
           first.operationType !== "SUBMIT_QUIZ" ||
@@ -282,6 +285,35 @@ function resultMatches(reply: AccountQuizRpcResult, claim: PendingQuizClaim) {
   );
 }
 
+async function invalidateQuizCache(
+  tx: Transaction,
+  userId: string,
+  fence: TargetOwnerFence,
+  affected: readonly QuizScope[],
+): Promise<string[]> {
+  const cache = tx.table<TargetCacheRow, [string, string]>("accountCache");
+  const removed = (await cache.where("userId").equals(userId).toArray()).filter(
+    (row) => {
+      const key = decodeTargetCacheKey(row.cacheKey);
+      if (
+        !key ||
+        row.schemaVersion !== 2 ||
+        key.queryKey[1] !== userId ||
+        key.queryKey[2] !== fence.generation
+      )
+        return false;
+      return affected.length === 0
+        ? (targetInvalidation.quiz as readonly string[]).includes(
+            key.queryKey[4],
+          )
+        : shouldInvalidateTargetKey(key, "quiz", affected);
+    },
+  );
+  if (removed.length)
+    await cache.bulkDelete(removed.map(({ cacheKey }) => [userId, cacheKey]));
+  return removed.map(({ cacheKey }) => cacheKey);
+}
+
 export async function reconcileTargetAccountQuiz(
   db: Dexie,
   fence: TargetOwnerFence,
@@ -305,7 +337,11 @@ export async function reconcileTargetAccountQuiz(
     return inconsistent;
   const result = decoded.data;
   const affected: QuizScope[] = [...ancestorScopes];
-  if (claim.draft) affected.push(claim.draft.scope);
+  if (claim.draft) {
+    affected.push(claim.draft.scope);
+    for (const { lessonId } of claim.draft.questions)
+      affected.push({ scopeType: "LESSON", scopeId: lessonId });
+  }
   if (!("status" in result)) {
     for (const { lessonId } of result.questionResults)
       affected.push({ scopeType: "LESSON", scopeId: lessonId });
@@ -322,31 +358,12 @@ export async function reconcileTargetAccountQuiz(
         const pending = tx.table<TargetPendingRow, string>("pendingOperations");
         const actual = await pending.get(claim.row.operationId);
         if (!actual || !sameRow(actual, claim.row)) return cancelled;
-        const userId = claim.row.userId;
-        const cache = tx.table<TargetCacheRow, [string, string]>(
-          "accountCache",
+        const affectedCacheKeys = await invalidateQuizCache(
+          tx,
+          claim.row.userId,
+          fence,
+          affected,
         );
-        const removed = (
-          await cache.where("userId").equals(userId).toArray()
-        ).filter((row) => {
-          const key = decodeTargetCacheKey(row.cacheKey);
-          if (
-            !key ||
-            row.schemaVersion !== 2 ||
-            key.queryKey[1] !== userId ||
-            key.queryKey[2] !== fence.generation
-          )
-            return false;
-          return affected.length === 0
-            ? (targetInvalidation.quiz as readonly string[]).includes(
-                key.queryKey[4],
-              )
-            : shouldInvalidateTargetKey(key, "quiz", affected);
-        });
-        if (removed.length)
-          await cache.bulkDelete(
-            removed.map(({ cacheKey }) => [userId, cacheKey]),
-          );
         const stillMatching = await getMatchingDraft(
           tx,
           fence,
@@ -362,7 +379,7 @@ export async function reconcileTargetAccountQuiz(
           ok: true,
           value: {
             result,
-            affectedCacheKeys: removed.map(({ cacheKey }) => cacheKey),
+            affectedCacheKeys,
           },
         } as const;
       },
@@ -413,45 +430,6 @@ async function storeQuizDispatchFailure(
 type SendResult = TargetDataResult<AccountQuizRpcResult> & {
   retryAfterAt?: number;
 };
-async function sendWithQuizDeadline(
-  send: (
-    answers: AccountQuizSubmit,
-    signal: AbortSignal,
-  ) => Promise<SendResult>,
-  submission: AccountQuizSubmit,
-  timeoutMs: number,
-  outer?: AbortSignal,
-): Promise<SendResult> {
-  const controller = new AbortController();
-  const abort = () => controller.abort();
-  outer?.addEventListener("abort", abort, { once: true });
-  if (outer?.aborted) controller.abort();
-  const timer = setTimeout(abort, timeoutMs);
-  try {
-    if (controller.signal.aborted) return cancelled;
-    const stopped = new Promise<SendResult>((resolve) => {
-      controller.signal.addEventListener(
-        "abort",
-        () =>
-          resolve({
-            ok: false,
-            reason: outer?.aborted ? "CANCELLED" : "NETWORK_ERROR",
-          }),
-        { once: true },
-      );
-    });
-    return await Promise.race([
-      send(submission, controller.signal).catch(
-        () => ({ ok: false, reason: "NETWORK_ERROR" }) as const,
-      ),
-      stopped,
-    ]);
-  } finally {
-    clearTimeout(timer);
-    outer?.removeEventListener("abort", abort);
-  }
-}
-
 /**
  * One inactive Quiz turn under the same lock used by the Account queue. Non-Quiz
  * work stays FIFO for the common host; this function never installs a worker.
@@ -484,7 +462,7 @@ export async function dispatchOneTargetAccountQuiz(input: {
   };
   const userId = ownerId(fence);
   const now = input.now ?? Date.now;
-  const timeout = input.timeoutMs ?? 8_000;
+  const timeout = input.timeoutMs ?? DEFAULT_QUIZ_REQUEST_TIMEOUT_MS;
   const idle = { ok: true, value: "IDLE" } as const;
   if (!userId || !Number.isSafeInteger(timeout) || timeout < 1) return invalid;
   if (!fence.isCurrent()) return cancelled;
@@ -510,9 +488,9 @@ export async function dispatchOneTargetAccountQuiz(input: {
           );
           return idle;
         }
-        const result = await sendWithQuizDeadline(
-          send,
-          claim.value.submission,
+        const work = claim.value;
+        const result = await withQuizRequestDeadline(
+          (abort) => send(work.submission, abort),
           timeout,
           signal,
         );
@@ -528,7 +506,7 @@ export async function dispatchOneTargetAccountQuiz(input: {
               ? result.retryAfterAt
               : undefined,
           );
-          return result;
+          return fence.isCurrent() ? result : cancelled;
         }
         const confirmed = await reconcileTargetAccountQuiz(
           db,
@@ -554,6 +532,122 @@ export async function dispatchOneTargetAccountQuiz(input: {
       signal,
     );
     return worked ?? idle;
+  } catch (error) {
+    return { ok: false, reason: learningStorageError(error) };
+  }
+}
+
+/** Explicit user action only. Terminal replacement never runs from a timer or an automatic retry. */
+type QuizDisposition =
+  | "REQUEUED"
+  | "CLEARED_FOR_RESTART"
+  | { kind: "DISCARDED_RECONCILE"; affectedCacheKeys: string[] };
+
+export async function disposeFailedTargetAccountQuiz(input: {
+  db: Dexie;
+  fence: TargetOwnerFence;
+  attemptId: string;
+  draftKey: string;
+  action:
+    "RETRY_SAME_ATTEMPT" | "RESTART_EXPIRED_ASSIGNMENT" | "DISCARD_FAILED";
+  now: number;
+}): Promise<TargetDataResult<QuizDisposition>> {
+  const { db, fence, attemptId, draftKey, action, now } = input;
+  const userId = ownerId(fence);
+  if (
+    !userId ||
+    !isOperationId(attemptId) ||
+    !epochSchema.safeParse(now).success
+  )
+    return invalid;
+  if (!fence.isCurrent()) return cancelled;
+  try {
+    const result = await tryBrowserQueueLock(userId, () =>
+      db.transaction(
+        "rw",
+        [...writeStores, "accountCache"],
+        async (tx): Promise<TargetDataResult<QuizDisposition>> => {
+          await assertTargetOwner(tx, fence);
+          const pending = tx.table<TargetPendingRow, string>(
+            "pendingOperations",
+          );
+          const target = await pending.get(attemptId);
+          if (!target || target.userId !== userId || target.status !== "FAILED")
+            return invalid;
+          const operation = unpackTargetMutation(target);
+          if (
+            operation?.kind !== "SUBMIT_QUIZ" ||
+            operation.input.attemptId !== attemptId
+          )
+            return invalid;
+          const drafts = tx.table("quizDrafts");
+          const current = targetQuizDraftSchema.safeParse(
+            await drafts.get([fence.ownerKey, draftKey]),
+          );
+          const matched =
+            current.success &&
+            matchesClaimedAnswers(current.data, operation.input)
+              ? current.data
+              : undefined;
+          if (action === "DISCARD_FAILED") {
+            // A failed local acknowledgement does not prove the server did
+            // not commit. Clear the confirmed-read cache and require refetch.
+            const affectedCacheKeys = await invalidateQuizCache(
+              tx,
+              userId,
+              fence,
+              [],
+            );
+            const discardedDraft =
+              matched ?? (await getMatchingDraft(tx, fence, operation.input));
+            if (discardedDraft)
+              await drafts.delete([fence.ownerKey, discardedDraft.draftKey]);
+            await pending.delete(attemptId);
+            await assertTargetOwner(tx, fence);
+            return {
+              ok: true,
+              value: { kind: "DISCARDED_RECONCILE", affectedCacheKeys },
+            };
+          }
+          if (!matched) return invalid;
+
+          if (action === "RETRY_SAME_ATTEMPT") {
+            if (
+              target.lastErrorCode !== "NETWORK_ERROR" &&
+              target.lastErrorCode !== "RATE_LIMITED"
+            )
+              return invalid;
+            const serverAt =
+              target.lastErrorCode === "RATE_LIMITED"
+                ? target.nextRetryAt
+                : null;
+            await pending.put({
+              ...target,
+              status: "PENDING",
+              retryCount: 0,
+              updatedAt: Math.max(now, target.updatedAt),
+              nextRetryAt:
+                serverAt !== null && serverAt > now ? serverAt : null,
+              lastErrorCode: null,
+            });
+            await assertTargetOwner(tx, fence);
+            return { ok: true, value: "REQUEUED" };
+          }
+          if (action !== "RESTART_EXPIRED_ASSIGNMENT") return invalid;
+          if (
+            target.lastErrorCode !== "ASSIGNMENT_EXPIRED" &&
+            target.lastErrorCode !== "ASSIGNMENT_REVOKED" &&
+            target.lastErrorCode !== "ASSIGNMENT_UNAVAILABLE"
+          )
+            return invalid;
+          await drafts.delete([fence.ownerKey, draftKey]);
+          await pending.delete(attemptId);
+          await assertTargetOwner(tx, fence);
+          return { ok: true, value: "CLEARED_FOR_RESTART" };
+        },
+      ),
+    );
+    return fence.isCurrent() ? (result ?? cancelled) : cancelled;
   } catch (error) {
     return { ok: false, reason: learningStorageError(error) };
   }

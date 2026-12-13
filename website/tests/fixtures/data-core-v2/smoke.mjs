@@ -19,6 +19,8 @@ try {
     "freshAndQueue",
     "guestGradeFallback",
     "guestGradeAtomicFailure",
+    "guestGradeDeadline",
+    "accountManualRetry",
     "accountQuizTimeoutReplay",
     "accountQuizInvalidReceipt",
     "accountQuizTerminal",
@@ -140,6 +142,27 @@ try {
     );
     console.log(
       "PASS late Account confirmation after re-entering same UID cannot clear queue or cache",
+    );
+    await context.close();
+  }
+  {
+    const context = await browser.newContext();
+    const first = await open(context);
+    const second = await open(context);
+    await first.evaluate(() => window.testerlabV2.seedGuestQuizRace(51));
+    const old = first.evaluate(() => window.testerlabV2.raceGuestGrade(51));
+    await first.waitForFunction(() => window.testerlabV2.quizGradeReady());
+    await second.evaluate(() =>
+      window.testerlabV2.guestAssignmentFromWholeBank(51),
+    );
+    await first.evaluate(() => window.testerlabV2.releaseQuizGrade());
+    assert.deepEqual(await old, { ok: false, reason: "OPERATION_CONFLICT" });
+    assert.equal(
+      await second.evaluate(() => window.testerlabV2.verifyGuestRestart()),
+      true,
+    );
+    console.log(
+      "PASS explicit Guest restart replaces only the expected draft; late original grade writes nothing",
     );
     await context.close();
   }

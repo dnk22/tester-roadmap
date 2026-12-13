@@ -24,12 +24,18 @@ import { admitTargetMutation } from "../../../src/features/data-core/sync/pendin
 
 import {
   dispatchOneTargetAccountQuiz,
+  disposeFailedTargetAccountQuiz,
   enqueueTargetAccountQuiz,
 } from "../../../src/features/data-core/review/accountQuizPersistenceV2.ts";
 import { targetCacheKey } from "../../../src/features/data-core/sync/cacheV2.ts";
 
 import { createContentRegistry } from "../../../src/features/content/contentRegistry.ts";
-import { prepareTargetGuestQuizDraft } from "../../../src/features/data-core/review/quizAssignmentDraftV2.ts";
+import {
+  prepareTargetGuestQuizDraft,
+  saveTargetAccountQuizAssignment,
+  readTargetQuizDraft,
+  editTargetQuizDraft,
+} from "../../../src/features/data-core/review/quizAssignmentDraftV2.ts";
 
 const id = (number: number) =>
   "00000000-0000-4000-8000-" + String(number).padStart(12, "0");
@@ -862,12 +868,86 @@ function acknowledgedQuiz(attemptId: string) {
   };
 }
 
-async function seedAccountQuiz(sequence: number) {
+async function seedAccountQuiz(sequence: number, differentScope = false) {
   const db = target();
   await db.open();
   await metadata(db, accountOwner, 2);
-  const draft = accountQuizFixture(sequence);
-  await db.table("quizDrafts").put(draft);
+  const initial = accountQuizFixture(sequence);
+  const scope = differentScope
+    ? { scopeType: "MODULE" as const, scopeId: "other-module" }
+    : initial.scope;
+  const sample = {
+    ...initial,
+    scope,
+    draftKey: targetQuizDraftKey({ ...initial, scope }),
+  };
+  const saved = await saveTargetAccountQuizAssignment({
+    db,
+    fence: safeAccountFence,
+    assignment: {
+      attemptId: sample.attemptId,
+      purpose: sample.purpose,
+      scope: sample.scope,
+      mode: sample.mode,
+      assessmentVersion: sample.assessmentVersion,
+      questions: sample.questions,
+      createdAt: new Date(sample.createdAt).toISOString(),
+      expiresAt: new Date(sample.expiresAt).toISOString(),
+    },
+  });
+  check(
+    saved.ok && Object.keys(saved.value.answers).length === 0,
+    "fresh saved Account assignment starts ungraded and empty",
+  );
+  const edit = await editTargetQuizDraft({
+    db,
+    fence: safeAccountFence,
+    draftKey: sample.draftKey,
+    attemptId: sample.attemptId,
+    expectedUpdatedAt: saved.value.updatedAt,
+    questionIndex: 0,
+    answers: sample.answers,
+    now: clock + 1,
+  });
+  check(edit.ok, "actual Account draft edit before queue");
+  const stale = await editTargetQuizDraft({
+    db,
+    fence: safeAccountFence,
+    draftKey: sample.draftKey,
+    attemptId: sample.attemptId,
+    expectedUpdatedAt: saved.value.updatedAt,
+    questionIndex: 0,
+    answers: {},
+    now: clock + 2,
+  });
+  check(
+    !stale.ok && stale.reason === "OPERATION_CONFLICT",
+    "stale edit cannot overwrite the current draft",
+  );
+  const restored = await readTargetQuizDraft(
+    db,
+    safeAccountFence,
+    sample.draftKey,
+  );
+  check(
+    restored.ok && restored.value?.answers["question-1"]?.[0] === "a",
+    "fenced Account restore retains selected IDs",
+  );
+  const secondEdit = await editTargetQuizDraft({
+    db,
+    fence: safeAccountFence,
+    draftKey: sample.draftKey,
+    attemptId: sample.attemptId,
+    expectedUpdatedAt: edit.value.updatedAt,
+    questionIndex: 0,
+    answers: sample.answers,
+    now: clock + 1,
+  });
+  check(
+    secondEdit.ok && secondEdit.value.updatedAt > clock + 1,
+    "same-tick edits advance the CAS token",
+  );
+  const draft = secondEdit.value;
   const state = await enqueueTargetAccountQuiz(
     db,
     safeAccountFence,
@@ -877,6 +957,29 @@ async function seedAccountQuiz(sequence: number) {
   check(
     state.ok && state.value === "ENQUEUED",
     "Account atomically enqueues and freezes",
+  );
+  const pending = await readTargetQuizDraft(
+    db,
+    safeAccountFence,
+    sample.draftKey,
+  );
+  check(
+    pending.ok && pending.value?.submissionState === "SUBMIT_PENDING",
+    "queue freezes the same draft",
+  );
+  const frozenEdit = await editTargetQuizDraft({
+    db,
+    fence: safeAccountFence,
+    draftKey: sample.draftKey,
+    attemptId: sample.attemptId,
+    expectedUpdatedAt: pending.value.updatedAt,
+    questionIndex: 0,
+    answers: {},
+    now: clock + 2,
+  });
+  check(
+    !frozenEdit.ok && frozenEdit.reason === "OPERATION_CONFLICT",
+    "editing cannot mutate the frozen payload",
   );
   const repeat = await enqueueTargetAccountQuiz(
     db,
@@ -966,6 +1069,7 @@ async function accountQuizTimeoutReplay() {
 
 async function accountQuizInvalidReceipt() {
   await seedAccountQuiz(41);
+  await seedAccountQuiz(47, true);
   const db = target();
   await db.open();
   try {
@@ -984,12 +1088,55 @@ async function accountQuizInvalidReceipt() {
       !result.ok && result.reason === "INTERNAL_ERROR",
       "invalid receipt must fail safe",
     );
+    const drafts = db.table("quizDrafts");
+    const queue = db.table("pendingOperations");
     check(
-      (await db.table("pendingOperations").count()) === 1 &&
-        (await db.table("quizDrafts").count()) === 1,
+      (await queue.count()) === 2 && (await drafts.count()) === 2,
       "invalid receipt cannot purge pending or frozen draft",
     );
-    return "Account malformed confirmation retains all durable work";
+    let calls = 0;
+    const dispatch = () =>
+      dispatchOneTargetAccountQuiz({
+        db,
+        fence: safeAccountFence,
+        isOnline: () => true,
+        now: () => clock + 5,
+        send: async ({ attemptId }) => {
+          calls += 1;
+          check(
+            attemptId === id(47),
+            "only the later attempt is eligible after disposition",
+          );
+          return { ok: true, value: acknowledgedQuiz(attemptId) };
+        },
+      });
+    const stopped = await dispatch();
+    check(
+      stopped.ok && stopped.value === "IDLE" && calls === 0,
+      "FAILED head cannot be skipped",
+    );
+    const discarded = await disposeFailedTargetAccountQuiz({
+      db,
+      fence: safeAccountFence,
+      attemptId: idOfAttempt,
+      draftKey: accountQuizFixture(41).draftKey,
+      action: "DISCARD_FAILED",
+      now: clock + 4,
+    });
+    check(
+      discarded.ok &&
+        typeof discarded.value === "object" &&
+        discarded.value.kind === "DISCARDED_RECONCILE" &&
+        (await queue.count()) === 1 &&
+        (await drafts.count()) === 1,
+      "explicit discard removes only failed local work and requires authoritative reconciliation",
+    );
+    const later = await dispatch();
+    check(
+      later.ok && later.value !== "IDLE" && Number(calls) === 1,
+      "remaining operation drains after explicit discard",
+    );
+    return "Account invalid receipt retains the FIFO head until explicit, owner-fenced discard";
   } finally {
     db.close();
   }
@@ -1003,12 +1150,16 @@ async function seedAccountQuizRace() {
     ["question-progress", "module-1"],
     ["question-progress", "other-module"],
     ["practice-progress", "module-1"],
+    ["question-progress", "lesson-1"],
   ] as const) {
     const key = targetCacheKey({
       userId: account,
       generation,
       family,
-      scope: { scopeType: "MODULE", scopeId },
+      scope: {
+        scopeType: scopeId === "lesson-1" ? "LESSON" : "MODULE",
+        scopeId,
+      },
       contentDigest: "a".repeat(64),
       bankRevision: "1",
     });
@@ -1059,9 +1210,30 @@ async function verifyAccountRace() {
     .table("quizDrafts")
     .get([accountOwner, accountQuizFixture(43).draftKey]);
   const pending = await db.table("pendingOperations").count();
-  const remaining = await db.table("accountCache").count();
+  const remaining = (await db.table("accountCache").toArray()).map(
+    ({ cacheKey }) => cacheKey,
+  );
   db.close();
-  return row?.attemptId === id(43) && pending === 0 && remaining === 2;
+  const expected = (["question-progress", "practice-progress"] as const).map(
+    (family) =>
+      targetCacheKey({
+        userId: account,
+        generation,
+        family,
+        scope: {
+          scopeType: "MODULE",
+          scopeId: family === "question-progress" ? "other-module" : "module-1",
+        },
+        contentDigest: "a".repeat(64),
+        bankRevision: "1",
+      })?.cacheKey,
+  );
+  return (
+    row?.attemptId === id(43) &&
+    pending === 0 &&
+    remaining.length === 2 &&
+    expected.every((key) => key !== undefined && remaining.includes(key))
+  );
 }
 
 async function accountQuizRetryAfter() {
@@ -1138,7 +1310,25 @@ async function accountQuizTerminal() {
       idle.ok && idle.value === "IDLE",
       "terminal result preserved without resend",
     );
-    return "Account terminal revoked assignment stays visible and does not retry";
+    const failed = accountQuizFixture(44);
+    const cleared = await disposeFailedTargetAccountQuiz({
+      db,
+      fence: safeAccountFence,
+      attemptId: failed.attemptId,
+      draftKey: failed.draftKey,
+      action: "RESTART_EXPIRED_ASSIGNMENT",
+      now: clock + 21,
+    });
+    check(
+      cleared.ok && cleared.value === "CLEARED_FOR_RESTART",
+      "only an explicit restart clears the failed draft",
+    );
+    check(
+      (await db.table("pendingOperations").count()) === 0 &&
+        (await db.table("quizDrafts").count()) === 0,
+      "terminal draft and row cleared atomically",
+    );
+    return "Account terminal failure is inert until explicit restart";
   } finally {
     db.close();
   }
@@ -1155,10 +1345,10 @@ async function verifyAccountGeneration() {
   const queue = await db.table("pendingOperations").count();
   const cache = await db.table("accountCache").count();
   db.close();
-  return queue === 1 && cache === 3;
+  return queue === 1 && cache === 4;
 }
 
-async function guestAssignmentFromWholeBank() {
+async function guestAssignmentFromWholeBank(replaceSequence?: number) {
   const db = target();
   await db.open();
   try {
@@ -1224,6 +1414,8 @@ async function guestAssignmentFromWholeBank() {
       db,
       registry,
       fence: stableGuestFence,
+      replaceAttemptId:
+        replaceSequence === undefined ? undefined : id(replaceSequence),
       random: () => 0,
       now: () => clock,
       request: {
@@ -1274,6 +1466,109 @@ async function guestAssignmentFromWholeBank() {
   }
 }
 
+async function guestGradeDeadline() {
+  await seedGuestQuizRace(35);
+  const db = target();
+  await db.open();
+  try {
+    const draft = fixtureQuizDraft(35);
+    const sameTick = await editTargetQuizDraft({
+      db,
+      fence: stableGuestFence,
+      draftKey: draft.draftKey,
+      attemptId: draft.attemptId,
+      expectedUpdatedAt: draft.updatedAt,
+      questionIndex: 0,
+      answers: draft.answers,
+      now: draft.updatedAt,
+    });
+    check(
+      sameTick.ok && sameTick.value.updatedAt > draft.updatedAt,
+      "Guest CAS advances within the same tick",
+    );
+    const pending = await submitTargetGuestQuiz({
+      db,
+      fence: stableGuestFence,
+      draft: sameTick.value,
+      locale: "en",
+      now: () => draft.updatedAt,
+      timeoutMs: 8,
+      grade: async () => new Promise(() => {}),
+    });
+    check(
+      !pending.ok && pending.reason === "NETWORK_ERROR",
+      "bounded Guest deadline",
+    );
+    const frozen = targetQuizDraftSchema.parse(
+      await db.table("quizDrafts").get([guestOwner, draft.draftKey]),
+    );
+    check(
+      frozen.submissionState === "SUBMIT_PENDING" &&
+        frozen.submissionLocale === "en",
+      "timeout does not discard pinned draft",
+    );
+    check(
+      (await db.table("guestQuizAttempts").count()) === 0 &&
+        (await db.table("guestOperationReceipts").count()) === 0,
+      "timeout is not confirmation or local progress",
+    );
+    return "Guest deadline retains the exact frozen draft without fabricating result";
+  } finally {
+    db.close();
+  }
+}
+
+async function accountManualRetry() {
+  await seedAccountQuiz(46);
+  const db = target();
+  await db.open();
+  try {
+    const draft = accountQuizFixture(46),
+      pending = db.table("pendingOperations");
+    const existing = await pending.get(draft.attemptId);
+    await pending.put({
+      ...existing,
+      status: "FAILED",
+      retryCount: 3,
+      nextRetryAt: clock + 40_000,
+      lastErrorCode: "RATE_LIMITED",
+    });
+    const result = await disposeFailedTargetAccountQuiz({
+      db,
+      fence: safeAccountFence,
+      attemptId: draft.attemptId,
+      draftKey: draft.draftKey,
+      action: "RETRY_SAME_ATTEMPT",
+      now: clock + 500,
+    });
+    check(
+      result.ok && result.value === "REQUEUED",
+      "manual action requeues that exact failed attempt",
+    );
+    const restored = await pending.get(draft.attemptId);
+    check(
+      restored.retryCount === 0 &&
+        restored.status === "PENDING" &&
+        restored.nextRetryAt === clock + 40_000 &&
+        JSON.stringify(restored.payload) === JSON.stringify(existing.payload),
+      "manual same-ID retry respects rate-limit time and immutable payload",
+    );
+    return "Account explicit manual retry preserves the same operation and server delay";
+  } finally {
+    db.close();
+  }
+}
+async function verifyGuestRestart() {
+  const db = target();
+  await db.open();
+  const drafts = await db.table("quizDrafts").toArray();
+  const attempts = await db.table("guestQuizAttempts").count();
+  db.close();
+  return (
+    attempts === 0 && drafts.length === 1 && drafts[0]?.attemptId === id(50)
+  );
+}
+
 let blocker: IDBDatabase | undefined;
 let sawVersionChange = false;
 let sawBlocked = false;
@@ -1316,6 +1611,9 @@ Object.assign(window, {
     guestReplayAfterPrune,
     guestGradeFallback,
     guestGradeAtomicFailure,
+    guestGradeDeadline,
+    accountManualRetry,
+    verifyGuestRestart,
     accountQuizTimeoutReplay,
     accountQuizInvalidReceipt,
     accountQuizTerminal,

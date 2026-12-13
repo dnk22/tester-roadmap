@@ -106,7 +106,7 @@ async function saveDraft(
   replaceAttemptId?: string,
 ): Promise<TargetDataResult<TargetQuizDraft>> {
   try {
-    return await db.transaction(
+    const saved = await db.transaction(
       "rw",
       ["metadata", "quizDrafts", "guestOperationReceipts"],
       async (tx) => {
@@ -125,15 +125,108 @@ async function saveDraft(
             return { ok: true, value: match.data } as const;
           if (
             match.data.attemptId !== replaceAttemptId ||
-            match.data.submissionState === "SUBMIT_PENDING"
+            (match.data.submissionState === "SUBMIT_PENDING" &&
+              !fence.ownerKey.startsWith("guest:"))
           )
             return conflict;
+          if (
+            fence.ownerKey.startsWith("guest:") &&
+            (await tx.table("guestOperationReceipts").get(match.data.attemptId))
+          )
+            return conflict;
+        } else if (replaceAttemptId !== undefined) {
+          return conflict;
         }
         await table.put(draft);
         await assertTargetOwner(tx, fence);
         return { ok: true, value: draft } as const;
       },
     );
+    return fence.isCurrent() ? saved : cancelled;
+  } catch (error) {
+    return { ok: false, reason: learningStorageError(error) };
+  }
+}
+
+export async function readTargetQuizDraft(
+  db: Dexie,
+  fence: TargetOwnerFence,
+  draftKey: string,
+): Promise<TargetDataResult<TargetQuizDraft | null>> {
+  if (!fence.isCurrent()) return cancelled;
+  try {
+    const found = await db.transaction(
+      "r",
+      ["metadata", "quizDrafts"],
+      async (tx) => {
+        await assertTargetOwner(tx, fence);
+        const raw: unknown = await tx
+          .table("quizDrafts")
+          .get([fence.ownerKey, draftKey]);
+        if (raw === undefined) return null;
+        return targetQuizDraftSchema.parse(raw);
+      },
+    );
+    return fence.isCurrent() ? { ok: true, value: found } : cancelled;
+  } catch (error) {
+    return { ok: false, reason: learningStorageError(error) };
+  }
+}
+
+export async function editTargetQuizDraft(input: {
+  db: Dexie;
+  fence: TargetOwnerFence;
+  draftKey: string;
+  attemptId: string;
+  expectedUpdatedAt: number;
+  answers: TargetQuizDraft["answers"];
+  questionIndex: number;
+  now: number;
+}): Promise<TargetDataResult<TargetQuizDraft>> {
+  const {
+    db,
+    fence,
+    draftKey,
+    attemptId,
+    expectedUpdatedAt,
+    answers,
+    questionIndex,
+    now,
+  } = input;
+  if (!fence.isCurrent()) return cancelled;
+  if (!Number.isSafeInteger(now) || now < 0) return invalid;
+  try {
+    const outcome = await db.transaction(
+      "rw",
+      ["metadata", "quizDrafts"],
+      async (tx) => {
+        await assertTargetOwner(tx, fence);
+        const table = tx.table("quizDrafts");
+        const parsed = targetQuizDraftSchema.safeParse(
+          await table.get([fence.ownerKey, draftKey]),
+        );
+        if (
+          !parsed.success ||
+          parsed.data.attemptId !== attemptId ||
+          parsed.data.updatedAt !== expectedUpdatedAt ||
+          parsed.data.submissionState !== "EDITING"
+        )
+          return conflict;
+        if (now >= parsed.data.expiresAt)
+          return { ok: false, reason: "ASSIGNMENT_EXPIRED" } as const;
+        const next = targetQuizDraftSchema.safeParse({
+          ...parsed.data,
+          currentQuestionIndex: questionIndex,
+          answers,
+          updatedAt: Math.max(now, parsed.data.updatedAt + 1),
+        });
+        if (!next.success) return invalid;
+        await table.put(next.data);
+        await assertTargetOwner(tx, fence);
+        return { ok: true, value: next.data } as const;
+      },
+    );
+    return fence.isCurrent() ? outcome : cancelled;
   } catch (error) {
     return { ok: false, reason: learningStorageError(error) };
   }
@@ -237,18 +330,14 @@ export async function prepareTargetGuestQuizDraft(input: {
         return { done, draft: draft.success ? draft.data : undefined };
       },
     );
+    if (!fence.isCurrent()) return cancelled;
     if (existing.done) return conflict;
     if (existing.draft?.attemptId === body.attemptId) {
-      if (!fence.isCurrent()) return cancelled;
       return existing.draft.expiresAt <= (input.now ?? Date.now)()
         ? { ok: false, reason: "ASSIGNMENT_EXPIRED" }
         : { ok: true, value: existing.draft };
     }
-    if (
-      existing.draft &&
-      (existing.draft.attemptId !== replaceAttemptId ||
-        existing.draft.submissionState === "SUBMIT_PENDING")
-    )
+    if (existing.draft && existing.draft.attemptId !== replaceAttemptId)
       return conflict;
 
     const bank = await loadCompleteEligibleQuestionBank(
@@ -256,8 +345,8 @@ export async function prepareTargetGuestQuizDraft(input: {
       loadPage,
       signal,
     );
-    if (!bank.ok) return bank;
     if (!fence.isCurrent()) return cancelled;
+    if (!bank.ok) return bank;
     if (
       bank.value.some(
         (question) => !belongsToScope(registry, scope, question.lessonId),
@@ -307,6 +396,7 @@ export async function prepareTargetGuestQuizDraft(input: {
       ? saveDraft(db, fence, draft.data, replaceAttemptId)
       : invalid;
   } catch (error) {
+    if (!fence.isCurrent()) return cancelled;
     if (error instanceof QuizCoreError) {
       if (
         error.code === "INSUFFICIENT_QUESTIONS" ||

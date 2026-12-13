@@ -231,7 +231,7 @@ export async function admitTargetMutation(
         draft.data.updatedAt !== expected.updatedAt ||
         draft.data.attemptId !== packed.operationId ||
         draft.data.expiresAt <= now ||
-        now < draft.data.updatedAt ||
+        now < draft.data.createdAt ||
         draft.data.submissionState !== "EDITING" ||
         !matchesAssignmentAnswers(
           draft.data.questions,
@@ -259,7 +259,8 @@ export async function admitTargetMutation(
             selectedAnswerIds,
           ]),
         ),
-        updatedAt: now,
+        // An edit may advance the compare-and-swap token within one clock tick.
+        updatedAt: Math.max(now, draft.data.updatedAt),
       });
     } else if (mutation.kind === "SUBMIT_PRACTICE") {
       if (!expected || expected.key !== mutation.input.practiceId)
