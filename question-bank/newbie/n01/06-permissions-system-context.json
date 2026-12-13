@@ -1,0 +1,518 @@
+[
+  {
+    "question": {
+      "id": "n01-06-q01",
+      "lessonId": "newbie-n01-permissions-system-context",
+      "type": "SINGLE_CHOICE",
+      "content": "Tài khoản thử mở xem ảnh được nhưng lưu đè vào thư mục chỉ đọc bị từ chối. Phân biệt nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đọc thành công không đồng nghĩa với quyền ghi"
+        },
+        {
+          "id": "b",
+          "content": "Mở ảnh thành công chứng minh tài khoản có toàn quyền quản trị"
+        },
+        {
+          "id": "c",
+          "content": "Nếu ghi thất bại thì mở ảnh cũng đã thất bại"
+        },
+        {
+          "id": "d",
+          "content": "Đăng nhập thành công tự cấp quyền ghi mọi thư mục"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Đọc và ghi là hai thao tác khác nhau. Quyền còn phụ thuộc đối tượng hoặc thư mục đích.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quyền truy cập và môi trường hệ thống",
+          "url": "/learn/newbie/computer-os/permissions-system-context/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-06-q02",
+      "lessonId": "newbie-n01-permissions-system-context",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn đã đăng nhập vào ứng dụng nhưng không được sửa tài liệu người khác. Đây trực tiếp minh họa điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ổ lưu trữ không đủ dung lượng"
+        },
+        {
+          "id": "b",
+          "content": "Hệ điều hành không chạy"
+        },
+        {
+          "id": "c",
+          "content": "Xác thực thành công không đồng nghĩa được phân quyền thực hiện mọi thao tác"
+        },
+        {
+          "id": "d",
+          "content": "Thiết bị chưa nhận được cử chỉ chạm"
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Xác thực xác định người dùng, còn phân quyền quyết định có được sửa tài liệu cụ thể hay không.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quyền truy cập và môi trường hệ thống",
+          "url": "/learn/newbie/computer-os/permissions-system-context/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-06-q03",
+      "lessonId": "newbie-n01-permissions-system-context",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng không thấy ảnh thư viện vì chưa được cấp quyền truy cập ảnh. Lớp quyền nào cần ghi nhận?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Quyền sửa tài liệu của tài khoản ở ứng dụng khác"
+        },
+        {
+          "id": "b",
+          "content": "Quyền mà hệ điều hành áp dụng cho ứng dụng khi truy cập thư viện"
+        },
+        {
+          "id": "c",
+          "content": "Quyền tạo tài khoản quản trị ở website"
+        },
+        {
+          "id": "d",
+          "content": "Chỉ quyền sửa tên hoặc phần mở rộng tệp"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Truy cập một tài nguyên của thiết bị có thể cần quyền của hệ điều hành cấp cho ứng dụng. Nó khác trạng thái đăng nhập.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quyền truy cập và môi trường hệ thống",
+          "url": "/learn/newbie/computer-os/permissions-system-context/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-06-q04",
+      "lessonId": "newbie-n01-permissions-system-context",
+      "type": "SINGLE_CHOICE",
+      "content": "Một thao tác bình thường thất bại ở tài khoản tiêu chuẩn. Vì sao không nên ngay lập tức nâng lên quản trị?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Vì tài khoản quản trị không thể dùng ứng dụng"
+        },
+        {
+          "id": "b",
+          "content": "Vì chắc chắn lỗi chỉ do mật khẩu"
+        },
+        {
+          "id": "c",
+          "content": "Vì quyền ghi tệp giống nhau ở mọi tài khoản"
+        },
+        {
+          "id": "d",
+          "content": "Vì đổi quyền làm thay đổi điều kiện cần tái hiện của người dùng thật"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Giữ mức quyền có liên quan để người khác lặp lại đúng ca thử. Nâng quyền có thể che hiện tượng chứ không giải thích nó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quyền truy cập và môi trường hệ thống",
+          "url": "/learn/newbie/computer-os/permissions-system-context/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-06-q05",
+      "lessonId": "newbie-n01-permissions-system-context",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi ca thử là “lưu bản sao vào nơi được phép ghi”, lựa chọn nào phù hợp nguyên tắc quyền tối thiểu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng tệp mẫu và thư mục mẫu được phép ghi với tài khoản tiêu chuẩn"
+        },
+        {
+          "id": "b",
+          "content": "Đổi quyền thư mục hệ thống và dùng bản gốc của người khác"
+        },
+        {
+          "id": "c",
+          "content": "Bật quyền quản trị cho mọi thao tác dù không cần"
+        },
+        {
+          "id": "d",
+          "content": "Chia sẻ mật khẩu quản trị cho người khác thử"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Chỉ cần quyền ghi ở nơi thử. Không cần thay đổi quyền rộng hơn hoặc dùng dữ liệu thật.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quyền truy cập và môi trường hệ thống",
+          "url": "/learn/newbie/computer-os/permissions-system-context/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-06-q06",
+      "lessonId": "newbie-n01-permissions-system-context",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả dữ kiện phù hợp để ghi trong báo cáo thiếu quyền.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mật khẩu tài khoản thử"
+        },
+        {
+          "id": "b",
+          "content": "Loại tài khoản thử, ví dụ người dùng tiêu chuẩn"
+        },
+        {
+          "id": "c",
+          "content": "Thông báo chính xác, ví dụ “Access denied”"
+        },
+        {
+          "id": "d",
+          "content": "Số sê-ri của máy người dùng"
+        }
+      ],
+      "correctAnswers": ["b", "c"],
+      "explanation": "Loại tài khoản và thông báo là dữ kiện tái hiện có ích. Không đính kèm mật khẩu và mã nhận dạng thiết bị không cần thiết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quyền truy cập và môi trường hệ thống",
+          "url": "/learn/newbie/computer-os/permissions-system-context/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-06-q07",
+      "lessonId": "newbie-n01-permissions-system-context",
+      "type": "SINGLE_CHOICE",
+      "content": "Lưu đè vào thư mục mẫu chỉ đọc bị từ chối nhưng lưu bản sao ở thư mục mẫu khác thành công. Kết luận nào đúng mức?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tệp đã hỏng vì lần đầu báo từ chối"
+        },
+        {
+          "id": "b",
+          "content": "Hệ điều hành chắc chắn sai"
+        },
+        {
+          "id": "c",
+          "content": "Kết quả khác nhau theo nơi lưu; cần ghi riêng hai lần và chưa quy lỗi"
+        },
+        {
+          "id": "d",
+          "content": "Ứng dụng không thể ghi bất kỳ tệp nào"
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Thử bản sao giúp khoanh vùng điều kiện theo nơi lưu, không đủ bằng chứng xác định bộ phận có lỗi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quyền truy cập và môi trường hệ thống",
+          "url": "/learn/newbie/computer-os/permissions-system-context/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-06-q08",
+      "lessonId": "newbie-n01-permissions-system-context",
+      "type": "SINGLE_CHOICE",
+      "content": "Mục nào là kết quả mong đợi tốt khi người dùng chuẩn lưu đè lên tệp mẫu chỉ đọc?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thực tế đã hiện “Access denied”, nên không cần mô tả mong đợi"
+        },
+        {
+          "id": "b",
+          "content": "Ứng dụng tự nâng quyền để ghi đè"
+        },
+        {
+          "id": "c",
+          "content": "Ứng dụng cứ ghi đè dù thư mục không cho phép"
+        },
+        {
+          "id": "d",
+          "content": "Ứng dụng giải thích không thể ghi và giữ nguyên tệp mẫu"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Mong đợi mô tả hành vi phải có: thông báo dễ hiểu và dữ liệu nguồn không thay đổi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quyền truy cập và môi trường hệ thống",
+          "url": "/learn/newbie/computer-os/permissions-system-context/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-06-q09",
+      "lessonId": "newbie-n01-permissions-system-context",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả mô tả đúng về tài khoản quản trị và người dùng tiêu chuẩn.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tài khoản tiêu chuẩn chỉ thao tác trong quyền được cấp"
+        },
+        {
+          "id": "b",
+          "content": "Quản trị không bao giờ cần xác nhận thêm"
+        },
+        {
+          "id": "c",
+          "content": "Quản trị có thể đổi nhiều thiết lập hơn, không có nghĩa được làm mọi việc"
+        },
+        {
+          "id": "d",
+          "content": "Tài khoản tiêu chuẩn luôn không xem được tệp ảnh"
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Hai loại tài khoản khác khả năng quản lý, nhưng quyền cụ thể vẫn theo đối tượng và điều kiện.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quyền truy cập và môi trường hệ thống",
+          "url": "/learn/newbie/computer-os/permissions-system-context/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-06-q10",
+      "lessonId": "newbie-n01-permissions-system-context",
+      "type": "SINGLE_CHOICE",
+      "content": "Tên đường dẫn của máy thử có tên người dùng cá nhân. Nên đưa vào báo cáo thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thay bằng đường dẫn thư mục mẫu và giữ thông tin nào cần cho việc tái hiện"
+        },
+        {
+          "id": "b",
+          "content": "Chép nguyên đường dẫn và thêm email để chắc chắn"
+        },
+        {
+          "id": "c",
+          "content": "Bỏ luôn thông báo lỗi để tránh lộ dữ liệu"
+        },
+        {
+          "id": "d",
+          "content": "Đổi quyền của thư mục trước rồi viết đường dẫn"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Có thể mô tả vị trí bằng tên mẫu trong khi giữ thông báo, thao tác và điều kiện quan trọng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quyền truy cập và môi trường hệ thống",
+          "url": "/learn/newbie/computer-os/permissions-system-context/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-06-q11",
+      "lessonId": "newbie-n01-permissions-system-context",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong ghi nhận “không lưu được”, chi tiết nào giúp phân biệt quyền với các lỗi khác tốt nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ tên nhà sản xuất máy"
+        },
+        {
+          "id": "b",
+          "content": "Chỉ hình nền màn hình"
+        },
+        {
+          "id": "c",
+          "content": "Đoán ứng dụng gặp lỗi tương thích"
+        },
+        {
+          "id": "d",
+          "content": "Nơi lưu mẫu, tài khoản thử và thông báo thực tế đúng lúc lưu"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Nơi lưu, quyền của người thực hiện và thông báo tạo bối cảnh đủ kiểm tra. Một giả thuyết mơ hồ không làm được việc đó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quyền truy cập và môi trường hệ thống",
+          "url": "/learn/newbie/computer-os/permissions-system-context/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-06-q12",
+      "lessonId": "newbie-n01-permissions-system-context",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả cách viết báo cáo được bài học đề xuất.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi kết quả mong đợi riêng với kết quả thực tế"
+        },
+        {
+          "id": "b",
+          "content": "Khẳng định hệ điều hành gây lỗi ngay khi thấy “Access denied”"
+        },
+        {
+          "id": "c",
+          "content": "Giữ mức quyền ban đầu của ca thử"
+        },
+        {
+          "id": "d",
+          "content": "Ghi mật khẩu thử cạnh thông báo lỗi"
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Tách mong đợi và thực tế giúp đánh giá hành vi. Giữ quyền ban đầu bảo toàn điều kiện tái hiện, còn quy lỗi cần thêm bằng chứng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quyền truy cập và môi trường hệ thống",
+          "url": "/learn/newbie/computer-os/permissions-system-context/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

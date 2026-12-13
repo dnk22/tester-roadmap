@@ -1,0 +1,518 @@
+[
+  {
+    "question": {
+      "id": "n01-05-q01",
+      "lessonId": "newbie-n01-programs-processes-resources",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng đã cài nhưng chưa mở, và tiện ích theo dõi không cho thấy nó đang chạy. Phân biệt nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chương trình đó vẫn là một tiến trình đang chạy"
+        },
+        {
+          "id": "b",
+          "content": "Bộ cài luôn là cửa sổ nền"
+        },
+        {
+          "id": "c",
+          "content": "Chương trình đã cài tồn tại nhưng chưa có bằng chứng về tiến trình đang chạy của nó"
+        },
+        {
+          "id": "d",
+          "content": "Hệ điều hành sẽ không thể chạy chương trình này"
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Chương trình là thứ có thể chạy. Tiến trình mô tả phần đang được thực thi hoặc quản lý; hành vi lần sau chưa biết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chương trình, tiến trình và tài nguyên",
+          "url": "/learn/newbie/computer-os/programs-processes-resources/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-05-q02",
+      "lessonId": "newbie-n01-programs-processes-resources",
+      "type": "SINGLE_CHOICE",
+      "content": "Một ứng dụng hiện hai cửa sổ. Có thể kết luận gì về số lượng tiến trình?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Luôn có đúng hai tiến trình"
+        },
+        {
+          "id": "b",
+          "content": "Không suy ra chắc chắn từ số cửa sổ; cần quan sát công cụ theo dõi"
+        },
+        {
+          "id": "c",
+          "content": "Mỗi ứng dụng chỉ có một tiến trình hoặc không có"
+        },
+        {
+          "id": "d",
+          "content": "Cửa sổ thứ hai chắc chắn là ứng dụng khác"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Một cửa sổ không ánh xạ một-một với một tiến trình. Số cửa sổ không phải số đo tiến trình.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chương trình, tiến trình và tài nguyên",
+          "url": "/learn/newbie/computer-os/programs-processes-resources/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-05-q03",
+      "lessonId": "newbie-n01-programs-processes-resources",
+      "type": "SINGLE_CHOICE",
+      "content": "Click Mở và sau khoảng tám giây ảnh hiện, cửa sổ tiếp tục dùng được. Cách ghi nào sát nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ứng dụng đã tự thoát"
+        },
+        {
+          "id": "b",
+          "content": "Tiến trình bị dừng vĩnh viễn"
+        },
+        {
+          "id": "c",
+          "content": "Cửa sổ không phản hồi trong mọi lần thử"
+        },
+        {
+          "id": "d",
+          "content": "Phản hồi chậm trong lần thử này, khoảng tám giây"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Kết quả vẫn xuất hiện và tiếp tục dùng được. Ghi thời gian và giới hạn kết luận trong lần quan sát.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chương trình, tiến trình và tài nguyên",
+          "url": "/learn/newbie/computer-os/programs-processes-resources/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-05-q04",
+      "lessonId": "newbie-n01-programs-processes-resources",
+      "type": "SINGLE_CHOICE",
+      "content": "Cửa sổ vẫn hiện nhưng không nhận thao tác trong 30 giây đã quan sát. Cách ghi nào sát nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cửa sổ không phản hồi trong khoảng 30 giây đã đo"
+        },
+        {
+          "id": "b",
+          "content": "Ứng dụng chắc chắn sẽ không bao giờ hồi phục"
+        },
+        {
+          "id": "c",
+          "content": "Ứng dụng đã đóng dù cửa sổ vẫn hiện"
+        },
+        {
+          "id": "d",
+          "content": "Chương trình chưa được cài"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Ghi đúng thời gian và dấu hiệu. Không dự đoán trạng thái sau khoảng đo hoặc khẳng định cửa sổ đã biến mất.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chương trình, tiến trình và tài nguyên",
+          "url": "/learn/newbie/computer-os/programs-processes-resources/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-05-q05",
+      "lessonId": "newbie-n01-programs-processes-resources",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn thấy cửa sổ biến mất và hệ điều hành báo ứng dụng đã thoát sau khi bấm Mở. Nên ghi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đã mở thành công vì cửa sổ trước đó vẫn có"
+        },
+        {
+          "id": "b",
+          "content": "Cửa sổ thiếu quyền ghi vì nó đã biến mất"
+        },
+        {
+          "id": "c",
+          "content": "Thoát bất ngờ sau thao tác Mở và nội dung thông báo"
+        },
+        {
+          "id": "d",
+          "content": "Chỉ ghi hệ điều hành chậm"
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Cửa sổ biến mất kèm thông báo đã thoát khác với chờ lâu hoặc không phản hồi. Ghi thao tác liền trước để hỗ trợ tái hiện.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chương trình, tiến trình và tài nguyên",
+          "url": "/learn/newbie/computer-os/programs-processes-resources/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-05-q06",
+      "lessonId": "newbie-n01-programs-processes-resources",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả thao tác là quan sát không can thiệp.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng trình theo dõi sẵn có để xem tiến trình của ứng dụng mẫu"
+        },
+        {
+          "id": "b",
+          "content": "Dừng tiến trình hệ thống để giảm nhiễu"
+        },
+        {
+          "id": "c",
+          "content": "Buộc tắt ứng dụng khi nó phản hồi chậm"
+        },
+        {
+          "id": "d",
+          "content": "Ghi mức CPU và RAM của ứng dụng mẫu tại lúc thử"
+        }
+      ],
+      "correctAnswers": ["a", "d"],
+      "explanation": "Xem và ghi số liệu không thay đổi trạng thái đang đo. Dừng tiến trình sẽ can thiệp và có thể làm mất bằng chứng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chương trình, tiến trình và tài nguyên",
+          "url": "/learn/newbie/computer-os/programs-processes-resources/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-05-q07",
+      "lessonId": "newbie-n01-programs-processes-resources",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau khi đóng cửa sổ của ứng dụng, công cụ vẫn cho thấy một tiến trình liên quan. Diễn giải nào đúng nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tiến trình bắt buộc phải là phần mềm khác"
+        },
+        {
+          "id": "b",
+          "content": "Đã đóng cửa sổ nhưng vẫn quan sát được tiến trình liên quan"
+        },
+        {
+          "id": "c",
+          "content": "Người dùng không thật sự đóng cửa sổ"
+        },
+        {
+          "id": "d",
+          "content": "Tiến trình đó chắc chắn làm máy bị chậm"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Đóng cửa sổ không đồng nghĩa mọi tiến trình đã kết thúc. Cần ghi hai dữ kiện riêng và không suy ra nguyên nhân chậm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chương trình, tiến trình và tài nguyên",
+          "url": "/learn/newbie/computer-os/programs-processes-resources/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-05-q08",
+      "lessonId": "newbie-n01-programs-processes-resources",
+      "type": "SINGLE_CHOICE",
+      "content": "Vì sao nên ghi thời điểm CPU/RAM thay vì chỉ chụp một con số không bối cảnh?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Vì thời điểm cùng thao tác giúp đối chiếu số đo với hiện tượng"
+        },
+        {
+          "id": "b",
+          "content": "Vì CPU/RAM không bao giờ thay đổi"
+        },
+        {
+          "id": "c",
+          "content": "Vì thời điểm cho biết chính xác nguyên nhân"
+        },
+        {
+          "id": "d",
+          "content": "Vì chỉ cần thời gian là bỏ được thông báo lỗi"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "CPU/RAM biến động theo công việc. Gắn chúng với thời điểm và thao tác giúp so sánh mà không đồng nghĩa với chẩn đoán.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chương trình, tiến trình và tài nguyên",
+          "url": "/learn/newbie/computer-os/programs-processes-resources/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-05-q09",
+      "lessonId": "newbie-n01-programs-processes-resources",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả mô tả là bằng chứng hành vi thay vì chẩn đoán nguyên nhân.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ứng dụng chắc chắn lỗi do thiếu RAM"
+        },
+        {
+          "id": "b",
+          "content": "Ảnh xuất hiện sau tám giây kể từ khi bấm"
+        },
+        {
+          "id": "c",
+          "content": "Cửa sổ không nhận thao tác trong khoảng đo đã ghi"
+        },
+        {
+          "id": "d",
+          "content": "CPU hỏng vì cửa sổ không nhận thao tác"
+        }
+      ],
+      "correctAnswers": ["b", "c"],
+      "explanation": "Thời điểm xuất hiện ảnh và khả năng nhận thao tác là những sự kiện đã quan sát. Phần còn lại là giả thuyết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chương trình, tiến trình và tài nguyên",
+          "url": "/learn/newbie/computer-os/programs-processes-resources/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-05-q10",
+      "lessonId": "newbie-n01-programs-processes-resources",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn muốn so sánh hai lần chạy. Ghi cách nào giúp người khác biết đã thử trạng thái nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ ghi “máy chậm”"
+        },
+        {
+          "id": "b",
+          "content": "Chỉ ghi màu giao diện của máy"
+        },
+        {
+          "id": "c",
+          "content": "Chỉ ghi tên miền của website hướng dẫn"
+        },
+        {
+          "id": "d",
+          "content": "Ghi đã mở hay vừa đóng cửa sổ, thao tác thử, khoảng đo và kết quả"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Trạng thái ban đầu, thao tác và kết quả phân biệt được hai lần chạy. Một nhãn chung dễ gộp các hiện tượng khác nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chương trình, tiến trình và tài nguyên",
+          "url": "/learn/newbie/computer-os/programs-processes-resources/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-05-q11",
+      "lessonId": "newbie-n01-programs-processes-resources",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong trình theo dõi, ứng dụng mẫu có tên tiến trình nhưng không có cửa sổ mở. Kết luận nào cẩn trọng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có tiến trình đang được quan sát, nhưng không thấy cửa sổ tương ứng"
+        },
+        {
+          "id": "b",
+          "content": "Không còn tiến trình nào chạy vì không thấy giao diện"
+        },
+        {
+          "id": "c",
+          "content": "Ứng dụng chắc chắn đã bị gỡ"
+        },
+        {
+          "id": "d",
+          "content": "Tên tiến trình cho biết chính xác nhiệm vụ nó đang làm"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Cửa sổ và tiến trình là hai cách quan sát khác nhau; không thấy cửa sổ không phủ định thông tin tiến trình.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chương trình, tiến trình và tài nguyên",
+          "url": "/learn/newbie/computer-os/programs-processes-resources/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-05-q12",
+      "lessonId": "newbie-n01-programs-processes-resources",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả thông tin có ích khi báo ứng dụng thoát bất ngờ.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thao tác ngay trước khi cửa sổ biến mất"
+        },
+        {
+          "id": "b",
+          "content": "Tên đăng nhập riêng trong đường dẫn ảnh"
+        },
+        {
+          "id": "c",
+          "content": "Thông báo thực tế từ hệ điều hành, nếu có"
+        },
+        {
+          "id": "d",
+          "content": "Dừng tiến trình hệ thống rồi coi kết quả là lần thử gốc"
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Thao tác và thông báo là bằng chứng có thể ghi an toàn. Không cần lộ tên đăng nhập hay thay đổi môi trường gốc.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chương trình, tiến trình và tài nguyên",
+          "url": "/learn/newbie/computer-os/programs-processes-resources/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

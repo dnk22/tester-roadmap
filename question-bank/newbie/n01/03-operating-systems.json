@@ -1,0 +1,518 @@
+[
+  {
+    "question": {
+      "id": "n01-03-q01",
+      "lessonId": "newbie-n01-operating-systems",
+      "type": "SINGLE_CHOICE",
+      "content": "Mục nào là hệ điều hành trên một thiết bị di động?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ứng dụng chỉnh ảnh"
+        },
+        {
+          "id": "b",
+          "content": "Thư viện ảnh đã lưu"
+        },
+        {
+          "id": "c",
+          "content": "Màn hình cảm ứng"
+        },
+        {
+          "id": "d",
+          "content": "Android"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Android là hệ điều hành. Ứng dụng chỉnh ảnh chạy trên hệ điều hành và thư viện ảnh chứa dữ liệu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hệ điều hành",
+          "url": "/learn/newbie/computer-os/operating-systems/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-03-q02",
+      "lessonId": "newbie-n01-operating-systems",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn bấm phóng to và chương trình quyết định cách trình bày ảnh. Trách nhiệm chính đó thuộc về đâu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ứng dụng xem ảnh"
+        },
+        {
+          "id": "b",
+          "content": "Phiên bản ổ lưu trữ"
+        },
+        {
+          "id": "c",
+          "content": "Cảm biến nguồn điện"
+        },
+        {
+          "id": "d",
+          "content": "Thư mục chứa ảnh"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Ứng dụng quyết định hành vi của chức năng phóng to. Hệ điều hành hỗ trợ truy cập tài nguyên và hiển thị kết quả.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hệ điều hành",
+          "url": "/learn/newbie/computer-os/operating-systems/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-03-q03",
+      "lessonId": "newbie-n01-operating-systems",
+      "type": "SINGLE_CHOICE",
+      "content": "Vai trò chính của hệ điều hành khi nhiều ứng dụng cùng cần tài nguyên là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tạo nội dung của mọi tệp người dùng"
+        },
+        {
+          "id": "b",
+          "content": "Quyết định chức năng mới của từng ứng dụng"
+        },
+        {
+          "id": "c",
+          "content": "Điều phối việc sử dụng tài nguyên và thiết bị"
+        },
+        {
+          "id": "d",
+          "content": "Thay người dùng kiểm tra ảnh đẹp hay xấu"
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Hệ điều hành điều phối bộ xử lý, bộ nhớ, lưu trữ và thiết bị. Mỗi ứng dụng vẫn chịu trách nhiệm cho tác vụ cụ thể.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hệ điều hành",
+          "url": "/learn/newbie/computer-os/operating-systems/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-03-q04",
+      "lessonId": "newbie-n01-operating-systems",
+      "type": "SINGLE_CHOICE",
+      "content": "Vì sao nên ghi riêng phiên bản hệ điều hành và phiên bản ứng dụng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai số phiên bản luôn giống nhau nên ghi riêng cho đẹp"
+        },
+        {
+          "id": "b",
+          "content": "Đó là hai thành phần có thể thay đổi độc lập và liên quan khác nhau đến hiện tượng"
+        },
+        {
+          "id": "c",
+          "content": "Phiên bản ứng dụng cho biết chính xác loại phần cứng"
+        },
+        {
+          "id": "d",
+          "content": "Không có sự khác biệt nào giữa ứng dụng và hệ điều hành"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Hai thành phần có chu kỳ cập nhật riêng. Ghi cả hai giúp người khác tái tạo môi trường thay vì suy từ một con số.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hệ điều hành",
+          "url": "/learn/newbie/computer-os/operating-systems/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-03-q05",
+      "lessonId": "newbie-n01-operating-systems",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai máy cùng ứng dụng, nhưng máy cỡ chữ lớn làm nút bị cắt. Dữ kiện bổ sung nào quan trọng nhất cho ca thử này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Địa chỉ email của người thử"
+        },
+        {
+          "id": "b",
+          "content": "Tên tệp ảnh riêng tư trong thư viện"
+        },
+        {
+          "id": "c",
+          "content": "Số sê-ri thiết bị"
+        },
+        {
+          "id": "d",
+          "content": "Mức cỡ chữ đang dùng trên mỗi máy"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Cỡ chữ là thiết lập có khả năng ảnh hưởng đến cách bố trí. Email và số sê-ri vừa không cần thiết vừa là thông tin riêng tư.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hệ điều hành",
+          "url": "/learn/newbie/computer-os/operating-systems/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-03-q06",
+      "lessonId": "newbie-n01-operating-systems",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả mục có thể giúp mô tả môi trường của lỗi giao diện trên hai thiết bị.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phiên bản hệ điều hành"
+        },
+        {
+          "id": "b",
+          "content": "Mật khẩu của tài khoản kiểm thử"
+        },
+        {
+          "id": "c",
+          "content": "Phiên bản ứng dụng đang thử"
+        },
+        {
+          "id": "d",
+          "content": "Toàn bộ ảnh cá nhân có trên máy"
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Phiên bản ứng dụng và hệ điều hành hỗ trợ tái hiện. Không thu thập mật khẩu hoặc nội dung không liên quan.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hệ điều hành",
+          "url": "/learn/newbie/computer-os/operating-systems/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-03-q07",
+      "lessonId": "newbie-n01-operating-systems",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn thấy macOS và ứng dụng mở ảnh trong danh sách thông tin. Dữ kiện nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "macOS là hệ điều hành, trình mở ảnh là một ứng dụng"
+        },
+        {
+          "id": "b",
+          "content": "macOS là tên định dạng ảnh"
+        },
+        {
+          "id": "c",
+          "content": "Trình mở ảnh là toàn bộ hệ điều hành"
+        },
+        {
+          "id": "d",
+          "content": "macOS chỉ là tên tệp thử"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "macOS quản lý tài nguyên và môi trường chạy; trình mở ảnh thực hiện tác vụ đọc và hiển thị ảnh.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hệ điều hành",
+          "url": "/learn/newbie/computer-os/operating-systems/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-03-q08",
+      "lessonId": "newbie-n01-operating-systems",
+      "type": "SINGLE_CHOICE",
+      "content": "Một ứng dụng báo không đọc được ảnh ở một thư mục. Nên ghi thế nào trước khi xác định nguyên nhân?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Khẳng định lỗi chắc chắn do tính năng phóng to"
+        },
+        {
+          "id": "b",
+          "content": "Bỏ qua thông báo vì ảnh là dữ liệu"
+        },
+        {
+          "id": "c",
+          "content": "Ghi ảnh mẫu nào, nơi thử, phiên bản liên quan và thông báo thực tế"
+        },
+        {
+          "id": "d",
+          "content": "Thay đổi quyền hệ thống ngay để loại bỏ trường hợp lỗi"
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Thông báo, vị trí và môi trường là bằng chứng cân nhắc trước khi quy lỗi. Đổi quyền có thể làm mất điều kiện tái hiện.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hệ điều hành",
+          "url": "/learn/newbie/computer-os/operating-systems/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-03-q09",
+      "lessonId": "newbie-n01-operating-systems",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả cách tìm đúng loại thông tin cần ghi.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Lấy số phiên bản ứng dụng từ phần About của hệ điều hành"
+        },
+        {
+          "id": "b",
+          "content": "Xem thông tin hệ thống để biết phiên bản hệ điều hành"
+        },
+        {
+          "id": "c",
+          "content": "Đoán phiên bản ứng dụng từ tên nhà sản xuất máy"
+        },
+        {
+          "id": "d",
+          "content": "Tìm mục thông tin phiên bản của chính ứng dụng để ghi bản ứng dụng"
+        }
+      ],
+      "correctAnswers": ["b", "d"],
+      "explanation": "Thông tin hệ thống cho phiên bản hệ điều hành. Phiên bản chương trình lấy từ chính ứng dụng hoặc thông tin cài đặt phù hợp, không suy từ hãng máy.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hệ điều hành",
+          "url": "/learn/newbie/computer-os/operating-systems/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-03-q10",
+      "lessonId": "newbie-n01-operating-systems",
+      "type": "SINGLE_CHOICE",
+      "content": "Trên cùng một bản ứng dụng và cùng hệ điều hành, một máy hiển thị nhãn khác do ngôn ngữ. Dữ kiện nên thêm vào báo cáo là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ngôn ngữ hoặc vùng đang được chọn ở lần thử"
+        },
+        {
+          "id": "b",
+          "content": "Địa chỉ nhà của người dùng"
+        },
+        {
+          "id": "c",
+          "content": "Số sê-ri của từng thiết bị"
+        },
+        {
+          "id": "d",
+          "content": "Dung lượng thư viện ảnh cá nhân"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Ngôn ngữ có liên quan trực tiếp đến nhãn; chỉ ghi thiết lập cần thiết để người khác thử lại.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hệ điều hành",
+          "url": "/learn/newbie/computer-os/operating-systems/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-03-q11",
+      "lessonId": "newbie-n01-operating-systems",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi mở một ảnh, hệ điều hành làm cầu nối theo cách nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tự quyết định chất lượng nghệ thuật của bức ảnh"
+        },
+        {
+          "id": "b",
+          "content": "Thay ứng dụng chọn lệnh phóng to nào người dùng đã bấm"
+        },
+        {
+          "id": "c",
+          "content": "Gửi tệp ảnh cá nhân sang mọi ứng dụng"
+        },
+        {
+          "id": "d",
+          "content": "Cung cấp cách để chương trình yêu cầu đọc tệp và hiển thị thông qua tài nguyên máy"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Hệ điều hành cung cấp dịch vụ truy cập tài nguyên. Nó không thay thế nhiệm vụ hoặc ý định của ứng dụng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hệ điều hành",
+          "url": "/learn/newbie/computer-os/operating-systems/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-03-q12",
+      "lessonId": "newbie-n01-operating-systems",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả câu ghi môi trường đủ cụ thể mà không gán nguyên nhân.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ứng dụng bản X trên hệ điều hành bản Y, ngôn ngữ tiếng Việt, nút bị cắt khi bật chữ lớn"
+        },
+        {
+          "id": "b",
+          "content": "Máy này hỏng vì dùng hệ điều hành bản Y"
+        },
+        {
+          "id": "c",
+          "content": "Cùng tệp mẫu và cùng bản ứng dụng, bản hệ điều hành A hiện ảnh, bản B báo lỗi đọc"
+        },
+        {
+          "id": "d",
+          "content": "Xóa dữ liệu người dùng rồi thử vì hệ điều hành quá cũ"
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Hai câu mô tả điều kiện và kết quả mà không quy lỗi hay can thiệp vào dữ liệu thật.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hệ điều hành",
+          "url": "/learn/newbie/computer-os/operating-systems/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
