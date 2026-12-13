@@ -83,16 +83,14 @@ test("draft learning and Practice never enter the published runtime", () => {
   const normal = buildCanonicalSite(input);
   const dev = buildCanonicalSite({ ...input, includeDrafts: true });
   assert.deepEqual(normal.routes, []);
-  assert.deepEqual(dev.routes.map(({ kind }) => kind), [
-    "domain",
-    "module",
-    "lesson",
-  ]);
-  assert.deepEqual(dev.englishRoutes.map(({ kind }) => kind), [
-    "domain",
-    "module",
-    "lesson",
-  ]);
+  assert.deepEqual(
+    dev.routes.map(({ kind }) => kind),
+    ["domain", "module", "lesson"],
+  );
+  assert.deepEqual(
+    dev.englishRoutes.map(({ kind }) => kind),
+    ["domain", "module", "lesson"],
+  );
   assert.equal(dev.registry.quizPath("fixture-module"), undefined);
   assert.equal(dev.resumeHref("fixture-lesson"), "/learn/");
   assert.equal(
