@@ -7,6 +7,7 @@ import {
 } from "../../quiz/core/quizSchemas.ts";
 import type { JsonValue } from "../dataContracts.ts";
 import {
+  accountQuestionSnapshotSchema,
   epochSchema,
   nonnegativeCount,
   operationIdSchema,
@@ -57,6 +58,31 @@ const compactAnswer = z.strictObject({
   ...answerShape,
   questionSnapshot: boundedSnapshot.nullable(),
 });
+const boundedAccountSnapshot = accountQuestionSnapshotSchema.refine(
+  (snapshot) => jsonBytes(snapshot) <= QUESTION_SNAPSHOT_BYTES,
+  "Question snapshot exceeds 16 KiB.",
+);
+const completeAccountAnswer = z.strictObject({
+  ...answerShape,
+  questionSnapshot: boundedAccountSnapshot,
+});
+const compactAccountAnswer = z.strictObject({
+  ...answerShape,
+  questionSnapshot: boundedAccountSnapshot.nullable(),
+});
+function originalsMatchVersion(row: {
+  answers: {
+    questionVersion: number;
+    questionSnapshot: z.infer<typeof boundedAccountSnapshot> | null;
+  }[];
+}) {
+  return row.answers.every(
+    ({ questionVersion, questionSnapshot }) =>
+      !questionSnapshot?.translations ||
+      questionSnapshot.translations.en.translatedFromVersion ===
+        questionVersion,
+  );
+}
 
 const attemptShape = {
   id: operationIdSchema,
@@ -126,9 +152,13 @@ export const authenticatedQuizResultHistorySchema = z
     ...attemptShape,
     startedAt: utcTimestampSchema,
     submittedAt: utcTimestampSchema,
-    answers: z.array(completeAnswer).min(1).max(MAX_QUIZ_QUESTIONS),
+    answers: z.array(completeAccountAnswer).min(1).max(MAX_QUIZ_QUESTIONS),
   })
   .refine(validAttempt, "Invalid order, scope or assessment counts.")
+  .refine(
+    originalsMatchVersion,
+    "Original EN must match the saved question version.",
+  )
   .refine(
     (row) => Date.parse(row.startedAt) <= Date.parse(row.submittedAt),
     "Submission precedes attempt.",
@@ -139,9 +169,13 @@ export const accountQuizHistorySchema = z
     ...attemptShape,
     startedAt: utcTimestampSchema,
     submittedAt: utcTimestampSchema,
-    answers: z.array(compactAnswer).min(1).max(MAX_QUIZ_QUESTIONS),
+    answers: z.array(compactAccountAnswer).min(1).max(MAX_QUIZ_QUESTIONS),
   })
   .refine(validAttempt, "Invalid order, scope or assessment counts.")
+  .refine(
+    originalsMatchVersion,
+    "Original EN must match the saved question version.",
+  )
   .refine(
     (row) => Date.parse(row.startedAt) <= Date.parse(row.submittedAt),
     "Submission precedes attempt.",

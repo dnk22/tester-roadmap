@@ -2,17 +2,17 @@
 do $$
 declare
   writers text[] := array['testerlab_writer', 'testerlab_registration_writer'];
-  scoped_roles text[] := writers || array['testerlab_question_reader'];
+  scoped_roles text[] := writers || array['testerlab_question_reader', 'testerlab_quiz_grader'];
   restricted_roles text[] := scoped_roles || array['anon', 'authenticated'];
 begin
   if (select count(*) from pg_roles where rolname = any(scoped_roles)
       and not (rolcanlogin or rolinherit or rolbypassrls or rolsuper
-        or rolcreatedb or rolcreaterole or rolreplication)) <> 3 then
+        or rolcreatedb or rolcreaterole or rolreplication)) <> 4 then
     raise exception 'Unexpected application reader/writer attributes';
   end if;
   if (select count(*) from pg_auth_members
       where roleid in (select oid from pg_roles where rolname = any(scoped_roles))
-      and member = 'postgres'::regrole and admin_option and not set_option and not inherit_option) <> 3
+      and member = 'postgres'::regrole and admin_option and not set_option and not inherit_option) <> 4
     or exists (
       select from pg_auth_members m
       where m.member in (select oid from pg_roles where rolname = any(scoped_roles))
@@ -53,6 +53,22 @@ begin
     or has_function_privilege('testerlab_question_reader', 'private.lock_content_publication_exclusive()', 'execute')
   then
     raise exception 'Unapproved data, mutation, grading, or exclusive publication access for the question reader';
+  end if;
+  if exists (
+    select from pg_class c join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname in ('platform','private','api') and c.relkind in ('r','p','v')
+      and (
+        has_table_privilege('testerlab_quiz_grader', c.oid, 'insert,update,delete,references,trigger,truncate')
+        or has_any_column_privilege('testerlab_quiz_grader', c.oid, 'insert,update,references')
+        or (c.oid not in (
+          'platform.content_domains'::regclass, 'platform.content_modules'::regclass,
+          'platform.content_lessons'::regclass, 'platform.question_bank'::regclass,
+          'private.content_registry_state'::regclass
+        ) and has_any_column_privilege('testerlab_quiz_grader', c.oid, 'select'))
+      )
+  ) or has_function_privilege('testerlab_quiz_grader', 'private.lock_content_publication_exclusive()', 'execute')
+  then
+    raise exception 'Unapproved User Data, mutation or exclusive lock access for the read-only grader';
   end if;
   if not exists (
     select from pg_proc
