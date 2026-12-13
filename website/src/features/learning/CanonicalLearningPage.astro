@@ -112,6 +112,12 @@ if (Astro.url.pathname !== route.path)
             >
               {t("runtimeBookmarkLesson", locale)}
             </button>
+            <p
+              class="tl-muted"
+              data-runtime-lesson-bookmark-status
+              role="status"
+              hidden
+            ></p>
           </div>
           <aside
             class="tl-alert tl-alert-warning"

@@ -10,6 +10,7 @@ import {
   enqueueTargetAccountPractice,
 } from "../../data-core/practice/accountPracticePersistenceV2.ts";
 import { guestPracticeAccessV2 } from "../../data-core/practice/guestPracticeAccessV2.ts";
+import { normalizeArtifact } from "../../data-core/practice/practiceContract.ts";
 import { submitTargetGuestPractice } from "../../data-core/practice/guestPracticePersistenceV2.ts";
 import type { PracticeRpcResult } from "../../data-core/practice/practiceRpcContractsV2.ts";
 import {
@@ -19,6 +20,11 @@ import {
 } from "../../data-core/practice/practiceDraftsTargetV2.ts";
 import type { TargetDataResult } from "../../data-core/sync/errorsV2.ts";
 import type { TargetMutation } from "../../data-core/sync/pendingV2.ts";
+import {
+  unconfirmed,
+  type RegistryMode,
+  type RegistryResult,
+} from "../../data-core/sync/registryAcknowledgementV2.ts";
 import {
   DEFAULT_DATA_REQUEST_TIMEOUT_MS,
   withDataRequestDeadline,
@@ -58,7 +64,8 @@ export type PracticeOwnerSource = {
   commitRegistry?: (
     mutation: PracticeMutation,
     signal?: AbortSignal,
-  ) => Promise<TargetDataResult<unknown>>;
+    mode?: RegistryMode,
+  ) => Promise<RegistryResult<unknown>>;
   subscribeAccount?: (
     notify: (result: PracticeRpcResult) => void,
   ) => () => void;
@@ -112,10 +119,14 @@ export function createTargetPracticeSession(
     );
     return fence.isCurrent() && !signal?.aborted ? result : cancelled;
   }
-  function accountMutation(mutation: PracticeMutation, signal?: AbortSignal) {
+  function accountMutation(
+    mutation: PracticeMutation,
+    signal?: AbortSignal,
+    mode?: RegistryMode,
+  ) {
     const commit = input.commitRegistry;
-    return commit
-      ? bounded((abort) => commit(mutation, abort), signal)
+    return commit && fence.isCurrent() && !signal?.aborted
+      ? commit(mutation, signal, mode)
       : Promise.resolve(unavailable);
   }
   function restore() {
@@ -151,12 +162,17 @@ export function createTargetPracticeSession(
     );
   }
 
-  async function open(operationId: string, signal?: AbortSignal) {
+  async function open(
+    operationId: string,
+    signal?: AbortSignal,
+    mode?: RegistryMode,
+  ) {
     if (!current() || signal?.aborted) return unavailable;
     const result = account
       ? await accountMutation(
           { kind: "OPEN_PRACTICE", input: { practiceId, operationId } },
           signal,
+          mode,
         )
       : await local.open(operationId);
     if (!fence.isCurrent() || signal?.aborted) return cancelled;
@@ -215,6 +231,7 @@ export function createTargetPracticeSession(
     bookmarked: boolean,
     operationId: string,
     signal?: AbortSignal,
+    mode?: RegistryMode,
   ) {
     if (!fence.isCurrent() || signal?.aborted) return cancelled;
     if (bookmarked && !current()) return unavailable;
@@ -230,12 +247,16 @@ export function createTargetPracticeSession(
             },
           },
           signal,
+          mode,
         )
       : await local.setBookmark(operationId, bookmarked);
     if (!fence.isCurrent() || signal?.aborted) return cancelled;
     if (!result?.ok) return result ?? unavailable;
     input.refreshConfirmed?.(practiceId);
-    return bounded((abort) => reads.bookmark(abort), signal);
+    const bookmark = await bounded((abort) => reads.bookmark(abort), signal);
+    return account && !bookmark.ok && bookmark.reason !== "CANCELLED"
+      ? unconfirmed("unknown")
+      : bookmark;
   }
   function newArtifact(draft: PracticeArtifactDraft): SaveArtifactRequest {
     return {
@@ -249,37 +270,64 @@ export function createTargetPracticeSession(
   async function saveArtifact(
     request: SaveArtifactRequest,
     signal?: AbortSignal,
+    mode?: RegistryMode,
   ) {
     if (!current() || signal?.aborted) return unavailable;
     if (request.practiceId !== practiceId || request.schemaVersion !== 1)
       return invalid;
+    const submitted = normalizeArtifact(request);
+    if (!submitted) return invalid;
     const result = account
       ? await accountMutation(
           { kind: "SAVE_ARTIFACT", input: { ...request, schemaVersion: 1 } },
           signal,
+          mode,
         )
       : await local.saveArtifact(request);
     if (!fence.isCurrent() || signal?.aborted) return cancelled;
     if (!result?.ok) return result ?? unavailable;
     input.refreshConfirmed?.(practiceId);
-    return bounded(
+    const detail = await bounded(
       (abort) => reads.artifact(request.artifactId, abort),
       signal,
     );
+    if (!account) return detail;
+    if (!detail.ok)
+      return detail.reason === "CANCELLED" ? detail : unconfirmed("unknown");
+    const saved = detail.value;
+    // The exact operation was acknowledged above. Return only its matching
+    // authoritative artifact, not a subsequent update or a different record.
+    const normalized = normalizeArtifact({
+      ...submitted,
+      content: saved.content,
+    });
+    return saved.id === submitted.artifactId &&
+      saved.practiceId === submitted.practiceId &&
+      saved.artifactType === submitted.artifactType &&
+      saved.title === submitted.title &&
+      saved.schemaVersion === submitted.schemaVersion &&
+      normalized &&
+      JSON.stringify(normalized.content) === JSON.stringify(submitted.content)
+      ? detail
+      : unconfirmed("unknown");
   }
   async function deleteArtifact(
     id: string,
     operationId: string,
     signal?: AbortSignal,
+    mode?: RegistryMode,
   ) {
     if (!fence.isCurrent() || signal?.aborted) return cancelled;
-    const owned = await bounded((abort) => reads.artifact(id, abort), signal);
-    if (!owned.ok && owned.reason !== "NOT_FOUND") return owned;
-    if (!owned.ok) return { ok: true, value: null } as const;
+    if (!account) {
+      const owned = await bounded((abort) => reads.artifact(id, abort), signal);
+      if (!owned.ok && owned.reason !== "NOT_FOUND") return owned;
+      if (!owned.ok) return { ok: true, value: null } as const;
+    }
     const result = account
       ? await accountMutation(
           { kind: "DELETE_ARTIFACT", input: { artifactId: id, operationId } },
           signal,
+          mode,
         )
       : await local.deleteArtifact(operationId, id);
     if (!fence.isCurrent() || signal?.aborted) return cancelled;

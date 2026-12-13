@@ -619,6 +619,22 @@ export const messages = {
   practiceSaveNote: ["Lưu ghi chú", "Save note"],
   practiceSaveReport: ["Lưu báo cáo", "Save report"],
   practiceSaved: ["Đã lưu tư liệu.", "Artifact saved."],
+  registryMutationPending: [
+    "Yêu cầu đang chờ xác nhận. Bấm lại để kiểm tra.",
+    "Waiting for confirmation. Try again to check the status.",
+  ],
+  registryMutationUnverified: [
+    "Chưa xác minh được kết quả. Bấm lại để kiểm tra.",
+    "The result could not be verified. Try again to check the status.",
+  ],
+  registryMutationDiscarded: [
+    "Yêu cầu đã được bỏ.",
+    "The request was discarded.",
+  ],
+  runtimeBookmarkMutationFailed: [
+    "Không lưu được dấu trang.",
+    "The bookmark could not be saved.",
+  ],
   practiceDeleted: ["Đã xóa tư liệu.", "Artifact deleted."],
   practiceDeleteEvidence: ["Xóa tư liệu này", "Delete this artifact"],
   practiceHistory: ["Lịch sử thực hành", "Practice history"],

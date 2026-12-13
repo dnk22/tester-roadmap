@@ -6,6 +6,7 @@ import type {
   ArtifactSummary,
   PracticeArtifact,
 } from "../../data-core/dataContracts.ts";
+import { registryFeedback } from "../../data-core/sync/registryAcknowledgementV2.ts";
 import { practiceLabels } from "../shared/practiceLabels.ts";
 import {
   PracticeResultDetail,
@@ -35,8 +36,12 @@ export function PracticeRecordsView({
   const [attempt, setAttempt] = useState<Attempt>();
   const [artifact, setArtifact] = useState<PracticeArtifact>();
   const [feedback, setFeedback] = useState<"error" | "loading" | "deleted">();
+  const [mutationStatus, setMutationStatus] =
+    useState<ReturnType<typeof registryFeedback>>();
   const req = useRef<AbortController>(undefined);
-  const deletion = useRef<{ id: string; operation: string }>(undefined);
+  const deletion = useRef<{ id: string; operation: string; resume: boolean }>(
+    undefined,
+  );
   const details = useRef<HTMLHeadingElement>(null);
   const lastUpdate = useRef(refresh);
   useEffect(() => () => req.current?.abort(), []);
@@ -48,6 +53,7 @@ export function PracticeRecordsView({
     const controller = new AbortController();
     req.current = controller;
     setFeedback("loading");
+    setMutationStatus(undefined);
     return {
       signal: controller.signal,
       current: () => !controller.signal.aborted && session.fence.isCurrent(),
@@ -131,15 +137,22 @@ export function PracticeRecordsView({
     const { signal, current } = request();
     const id = artifact.id;
     if (deletion.current?.id !== id)
-      deletion.current = { id, operation: session.newId() };
+      deletion.current = { id, operation: session.newId(), resume: false };
+    const sent = deletion.current;
     const result = await session.deleteArtifact(
       id,
-      deletion.current.operation,
+      sent.operation,
       signal,
+      sent.resume ? "resume" : "start",
     );
     if (!current()) return;
     if (!result.ok) {
-      setFeedback("error");
+      const message = registryFeedback(result.reason);
+      setMutationStatus(message);
+      setFeedback(
+        message || result.reason === "CANCELLED" ? undefined : "error",
+      );
+      sent.resume = result.reason !== "STORAGE_QUOTA";
       return;
     }
     deletion.current = undefined;
@@ -170,6 +183,7 @@ export function PracticeRecordsView({
           {t("practiceEvidence", locale)}
         </button>
       </div>
+      {mutationStatus && <p role="status">{t(mutationStatus, locale)}</p>}
       {feedback === "loading" && (
         <p role="status">{t("catalogLoading", locale)}</p>
       )}

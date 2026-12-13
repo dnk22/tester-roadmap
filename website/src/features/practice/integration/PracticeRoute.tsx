@@ -7,6 +7,7 @@ import type {
   SaveArtifactRequest,
 } from "../../data-core/dataContracts.ts";
 import type { AssessmentDefinition } from "../registry/assessPracticeV2.ts";
+import { registryFeedback } from "../../data-core/sync/registryAcknowledgementV2.ts";
 import type { LoadedPracticeExercise } from "../registry/representativePracticeEngines.ts";
 import type {
   PracticeArtifactDraft,
@@ -52,18 +53,25 @@ function ConnectedPractice({
   const [artifactState, setArtifactState] = useState<
     "saving" | "saved" | "error"
   >();
+  const [artifactStatus, setArtifactStatus] =
+    useState<ReturnType<typeof registryFeedback>>();
   const [bookmarked, setBookmarked] = useState<boolean>();
   const [progress, setProgress] = useState<PracticeProgress>();
   const [bookmarkBusy, setBookmarkBusy] = useState(false);
   const [bookmarkError, setBookmarkError] = useState(false);
+  const [bookmarkStatus, setBookmarkStatus] =
+    useState<ReturnType<typeof registryFeedback>>();
   const actor = useRef<AbortController>(undefined);
   const artifactSent = useRef<{
     payload: string;
     request: SaveArtifactRequest;
+    resume: boolean;
   }>(undefined);
-  const bookmarkSent = useRef<{ next: boolean; operationId: string }>(
-    undefined,
-  );
+  const bookmarkSent = useRef<{
+    next: boolean;
+    operationId: string;
+    resume: boolean;
+  }>(undefined);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -104,40 +112,67 @@ function ConnectedPractice({
     if (!active() || artifactState === "saving") return;
     // A lost acknowledgment retries the exact artifact and operation IDs.
     const payload = JSON.stringify(draft);
-    if (artifactSent.current?.payload !== payload)
-      artifactSent.current = { payload, request: session.newArtifact(draft) };
+    const same = artifactSent.current?.payload === payload;
+    if (!same)
+      artifactSent.current = {
+        payload,
+        request: session.newArtifact(draft),
+        resume: false,
+      };
+    const sent = artifactSent.current;
+    if (!sent) return;
     setArtifactState("saving");
+    setArtifactStatus(undefined);
     const result = await session.saveArtifact(
-      artifactSent.current.request,
+      sent.request,
       actor.current?.signal,
+      sent.resume ? "resume" : "start",
     );
     if (!active()) return;
     if (result.ok) {
       setSavedArtifact(result.value);
       setArtifactState("saved");
       artifactSent.current = undefined;
-    } else setArtifactState("error");
+    } else {
+      const message = registryFeedback(result.reason);
+      setArtifactStatus(message);
+      setArtifactState(
+        message || result.reason === "CANCELLED" ? undefined : "error",
+      );
+      sent.resume = result.reason !== "STORAGE_QUOTA";
+    }
   }
   async function toggleBookmark() {
     if (!active() || typeof bookmarked !== "boolean" || bookmarkBusy) return;
-    if (bookmarkSent.current?.next !== !bookmarked)
+    const same = bookmarkSent.current?.next === !bookmarked;
+    if (!same)
       bookmarkSent.current = {
         next: !bookmarked,
         operationId: session.newId(),
+        resume: false,
       };
+    const sent = bookmarkSent.current;
+    if (!sent) return;
     setBookmarkBusy(true);
     setBookmarkError(false);
+    setBookmarkStatus(undefined);
     const result = await session.setBookmark(
-      bookmarkSent.current.next,
-      bookmarkSent.current.operationId,
+      sent.next,
+      sent.operationId,
       actor.current?.signal,
+      sent.resume ? "resume" : "start",
     );
     if (!active()) return;
     setBookmarkBusy(false);
     if (result.ok) {
       setBookmarked(result.value);
       bookmarkSent.current = undefined;
-    } else setBookmarkError(true);
+    } else {
+      const message = registryFeedback(result.reason);
+      setBookmarkStatus(message);
+      setBookmarkError(!message && result.reason !== "CANCELLED");
+      sent.resume = result.reason !== "STORAGE_QUOTA";
+    }
   }
 
   const Engine = module?.default;
@@ -184,9 +219,14 @@ function ConnectedPractice({
         </button>
       )}
       {bookmarkError && <p role="alert">{practiceLabels[locale].error}</p>}
-      {lifecycle.openError && (
+      {bookmarkStatus && <p role="status">{t(bookmarkStatus, locale)}</p>}
+      {(lifecycle.openError || lifecycle.openStatus) && (
         <div>
-          <p role="alert">{t("practiceOpenRecordError", locale)}</p>
+          {lifecycle.openStatus ? (
+            <p role="status">{t(lifecycle.openStatus, locale)}</p>
+          ) : (
+            <p role="alert">{t("practiceOpenRecordError", locale)}</p>
+          )}
           <button
             type="button"
             className="tl-button secondary"
@@ -288,6 +328,7 @@ function ConnectedPractice({
       {artifactState === "error" && (
         <p role="alert">{practiceLabels[locale].error}</p>
       )}
+      {artifactStatus && <p role="status">{t(artifactStatus, locale)}</p>}
       <PracticeRecordsView
         session={session}
         locale={locale}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { TargetQuizDraft } from "../../data-core/local/draftsV2.ts";
 import type { TargetDataError } from "../../data-core/sync/errorsV2.ts";
+import { registryFeedback } from "../../data-core/sync/registryAcknowledgementV2.ts";
 import type { TargetQuizSession } from "./quizSession.ts";
 
 export function useQuizBookmarks(
@@ -13,14 +14,20 @@ export function useQuizBookmarks(
   }>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<TargetDataError>();
+  const [status, setStatus] = useState<ReturnType<typeof registryFeedback>>();
   const controller = useRef<AbortController>(undefined);
   const inFlight = useRef(false);
+  const operations = useRef(
+    new Map<string, { operationId: string; value: boolean; resume: boolean }>(),
+  );
   const attemptId = draft?.attemptId;
   useEffect(() => {
     if (!draft || !session.bookmarksEnabled) return;
     const actor = new AbortController();
     controller.current = actor;
     setError(undefined);
+    setStatus(undefined);
+    operations.current.clear();
     setBusy(false);
     inFlight.current = false;
     const active = () => !actor.signal.aborted && session.fence.isCurrent();
@@ -57,17 +64,35 @@ export function useQuizBookmarks(
     inFlight.current = true;
     setBusy(true);
     setError(undefined);
+    setStatus(undefined);
+    let sent = operations.current.get(id);
+    if (!sent || sent.value !== value) {
+      sent = { operationId: session.newBookmarkId(), value, resume: false };
+      operations.current.set(id, sent);
+    }
     try {
-      const result = await session.setBookmark(draft, id, value, signal);
+      const result = await session.setBookmark(draft, id, value, signal, sent);
       if (!active()) return;
-      if (result.ok)
+      if (result.ok) {
+        operations.current.delete(id);
         setSaved({
           attemptId: draft.attemptId,
           ids: result.value
             ? [...new Set([...saved.ids, id])]
             : saved.ids.filter((savedId) => id !== savedId),
         });
-      else setError(result.reason);
+      } else {
+        const message = registryFeedback(result.reason);
+        if (message) setStatus(message);
+        else if (
+          result.reason !== "REGISTRY_PENDING" &&
+          result.reason !== "REGISTRY_UNVERIFIED" &&
+          result.reason !== "REGISTRY_DISCARDED" &&
+          result.reason !== "CANCELLED"
+        )
+          setError(result.reason);
+        sent.resume = result.reason !== "STORAGE_QUOTA";
+      }
     } catch {
       if (active()) setError("NETWORK_ERROR");
     } finally {
@@ -79,6 +104,7 @@ export function useQuizBookmarks(
   }
   return {
     error,
+    status,
     controls:
       saved?.attemptId === attemptId && saved
         ? {

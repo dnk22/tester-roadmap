@@ -1,5 +1,6 @@
 import { currentLocale } from "../i18n/client.ts";
 import type { RegistryPendingNotice } from "../features/data-core/sync/registryQueueV2.ts";
+import { registryFeedback } from "../features/data-core/sync/registryAcknowledgementV2.ts";
 import { t } from "../i18n/messages.ts";
 import { pathForLocale } from "../i18n/routing.ts";
 import { confirmedProgressRows } from "../components/dashboard/confirmedProgress.ts";
@@ -70,6 +71,18 @@ export async function initializeTargetRuntimeUi() {
   const marked = lesson?.querySelector<HTMLButtonElement>(
     "[data-runtime-lesson-bookmark]",
   );
+  const bookmarkStatus = lesson?.querySelector<HTMLElement>(
+    "[data-runtime-lesson-bookmark-status]",
+  );
+  function showBookmarkStatus(
+    message?:
+      ReturnType<typeof registryFeedback> | "runtimeBookmarkMutationFailed",
+  ) {
+    if (bookmarkStatus) {
+      bookmarkStatus.textContent = message ? t(message, locale) : "";
+      bookmarkStatus.hidden = !message;
+    }
+  }
   const openNotice = document.querySelector<HTMLElement>(
     "[data-runtime-lesson-open-notice]",
   );
@@ -191,6 +204,8 @@ export async function initializeTargetRuntimeUi() {
 
   let generation = 0;
   let selected: ReturnType<typeof runtime.owner>;
+  let bookmarkRequest:
+    { next: boolean; operationId: string; resume: boolean } | undefined;
   let progress: ReturnType<typeof createOwnerProgress> | undefined;
   let guestLesson: ReturnType<typeof createTargetGuestLesson> | undefined;
   let lessonOpen: ReturnType<typeof createLessonOpenAttempt> | undefined;
@@ -233,6 +248,8 @@ export async function initializeTargetRuntimeUi() {
     const current = ++generation,
       owner = runtime.owner();
     if (selected !== owner) {
+      bookmarkRequest = undefined;
+      showBookmarkStatus();
       progress?.dispose();
       unwatchQueue?.();
       showFailure();
@@ -323,23 +340,39 @@ export async function initializeTargetRuntimeUi() {
     const current = selected;
     if (!lessonModel || lessonBusy || !lessonId || !current?.fence.isCurrent())
       return;
-    const next = !lessonModel.bookmarked,
-      operationId = crypto.randomUUID();
+    const sent = (bookmarkRequest ??= {
+      next: !lessonModel.bookmarked,
+      operationId: crypto.randomUUID(),
+      resume: false,
+    });
     lessonBusy = true;
     marked.disabled = true;
+    showBookmarkStatus();
     const guest = guestLesson;
     try {
-      if (guest) await runtime.share(() => guest.bookmark(operationId, next));
-      else
-        await current.queue?.commit({
-          kind: "SET_BOOKMARK",
-          input: {
-            operationId,
-            targetType: "LESSON",
-            targetId: lessonId,
-            bookmarked: next,
-          },
-        });
+      const result = guest
+        ? await runtime.share(() => guest.bookmark(sent.operationId, sent.next))
+        : await current.queue?.commit(
+            {
+              kind: "SET_BOOKMARK",
+              input: {
+                operationId: sent.operationId,
+                targetType: "LESSON",
+                targetId: lessonId,
+                bookmarked: sent.next,
+              },
+            },
+            undefined,
+            sent.resume ? "resume" : "start",
+          );
+      if (selected !== current || !current.fence.isCurrent()) return;
+      if (result?.ok) bookmarkRequest = undefined;
+      else if (result?.reason !== "CANCELLED") {
+        showBookmarkStatus(
+          registryFeedback(result?.reason) ?? "runtimeBookmarkMutationFailed",
+        );
+        sent.resume = result?.reason !== "STORAGE_QUOTA";
+      }
     } finally {
       lessonBusy = false;
       void refresh();

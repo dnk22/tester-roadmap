@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { JsonObject } from "../../data-core/dataContracts.ts";
 import type { TargetPracticeDraft } from "../../data-core/local/draftsV2.ts";
 import type { TargetDataError } from "../../data-core/sync/errorsV2.ts";
+import { registryFeedback } from "../../data-core/sync/registryAcknowledgementV2.ts";
 import {
   readConfirmedPractice,
   type ConfirmedPractice,
@@ -30,9 +31,12 @@ export function usePracticeAttempt(
   const [outcome, setOutcome] = useState<Outcome>();
   const [refreshIndex, setRefreshIndex] = useState(0);
   const [openError, setOpenError] = useState(false);
+  const [openStatus, setOpenStatus] =
+    useState<ReturnType<typeof registryFeedback>>();
   const opening = useRef<AbortSignal>(undefined);
   const actor = useRef<AbortController>(undefined);
   const viewId = useRef<string>(undefined);
+  const resumeOpen = useRef(false);
   const running = useRef(false);
   const writes = useRef(Promise.resolve());
   const writeCount = useRef(0);
@@ -78,11 +82,21 @@ export function usePracticeAttempt(
     opening.current = signal;
     viewId.current ??= session.newId();
     setOpenError(false);
+    setOpenStatus(undefined);
     try {
-      const reply = await session.open(viewId.current, signal);
+      const reply = await session.open(
+        viewId.current,
+        signal,
+        resumeOpen.current ? "resume" : "start",
+      );
       if (!active() || signal?.aborted) return;
       if (reply.ok) setRefreshIndex((value) => value + 1);
-      else if (reply.reason !== "CANCELLED") setOpenError(true);
+      else if (reply.reason !== "CANCELLED") {
+        const message = registryFeedback(reply.reason);
+        setOpenStatus(message);
+        setOpenError(!message);
+        resumeOpen.current = reply.reason !== "STORAGE_QUOTA";
+      }
     } catch {
       if (active() && !signal?.aborted) setOpenError(true);
     } finally {
@@ -349,6 +363,7 @@ export function usePracticeAttempt(
     outcome,
     refreshIndex,
     openError,
+    openStatus,
     retryOpen: () => openView(actor.current?.signal),
     edit,
     reset,

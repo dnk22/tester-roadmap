@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type Dexie from "dexie";
+import type { Transaction } from "dexie";
 import { liveQuery } from "dexie";
 import type { QuizScope } from "../../quiz/core/quizSchemas.ts";
 import type { ContentExpectation } from "../contentExpectationV2.ts";
@@ -7,6 +8,7 @@ import {
   assertTargetOwner,
   type TargetOwnerFence,
 } from "../local/dataDatabaseV2.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import { dispatchOneTargetAccountPractice } from "../practice/accountPracticePersistenceV2.ts";
 import type { PracticeRpcResult } from "../practice/practiceRpcContractsV2.ts";
 import { createTargetPracticeRpc } from "../practice/practiceRpcV2.ts";
@@ -15,7 +17,25 @@ import { dispatchOneTargetAccountQuiz } from "../review/accountQuizPersistenceV2
 import type { AccountQuizRpcResult } from "../review/quizRpcContractsV2.ts";
 import { createTargetQuizRpc } from "../review/quizRpcV2.ts";
 import { targetErrorCode, type TargetDataResult } from "./errorsV2.ts";
-import { firstTargetPending, type TargetPendingRow } from "./pendingV2.ts";
+import {
+  admitTargetMutation,
+  firstTargetPending,
+  packTargetMutation,
+  type PackedTargetMutation,
+  type TargetPendingRow,
+} from "./pendingV2.ts";
+import {
+  DEFAULT_DATA_REQUEST_TIMEOUT_MS,
+  withDataRequestDeadline,
+} from "./requestDeadlineV2.ts";
+import {
+  matchingRegistryRequest,
+  readRegistryAcknowledgement,
+  registryRequestFingerprint,
+  unconfirmed,
+  type RegistryMode,
+  type RegistryResult,
+} from "./registryAcknowledgementV2.ts";
 import {
   createTargetRegistryQueue,
   disposeRegistryHead,
@@ -27,8 +47,6 @@ import {
 } from "./registryQueueV2.ts";
 
 const cancelled = { ok: false, reason: "CANCELLED" } as const;
-const pending = { ok: false, reason: "NETWORK_ERROR" } as const;
-type Outcome = TargetDataResult<unknown>;
 
 function eventPort<T>() {
   const listeners = new Set<(value: T) => void>();
@@ -94,10 +112,6 @@ export function createBrowserTargetQueue(input: {
       return [];
     },
   });
-  const waiters = new Map<string, Set<(result: Outcome) => void>>();
-  function announce(operationId: string, result: Outcome) {
-    for (const listener of waiters.get(operationId) ?? []) listener(result);
-  }
   function tracked<T>(id: string, result: TargetDataResult<T>) {
     return !result.ok && result.reason === "RATE_LIMITED"
       ? { ...result, retryAfterAt: input.retryAfter(id) }
@@ -150,10 +164,6 @@ export function createBrowserTargetQueue(input: {
     }
     const result = await registry.dispatch(signal);
     if (result.ok && result.value && active()) {
-      announce(result.value.operationId, {
-        ok: true,
-        value: result.value.value,
-      });
       publishDisposition({
         kind: "confirmed",
         operationId: result.value.operationId,
@@ -285,41 +295,139 @@ export function createBrowserTargetQueue(input: {
     return { ok: true, value: "pending" };
   }
 
+  const resultStores = [...stores, "accountCache"];
+  async function readCommit(
+    tx: Transaction,
+    packed: PackedTargetMutation,
+    fingerprint: string,
+  ): Promise<RegistryResult<"confirmed"> | undefined> {
+    const key = packed.operationId;
+    const proof = await readRegistryAcknowledgement(
+      tx,
+      fence,
+      key,
+      fingerprint,
+      Date.now(),
+    );
+    if (proof === "confirmed") return { ok: true, value: "confirmed" };
+    if (proof === "discarded") return unconfirmed("discarded");
+    if (proof === "conflict")
+      return { ok: false, reason: "OPERATION_CONFLICT" };
+    const row = await tx
+      .table<TargetPendingRow, string>("pendingOperations")
+      .get(key);
+    if (!row) return undefined;
+    if (row.userId !== uid || !matchingRegistryRequest(row, packed))
+      return { ok: false, reason: "OPERATION_CONFLICT" };
+    if (row.status === "FAILED")
+      return { ok: false, reason: targetErrorCode(row.lastErrorCode) };
+    return unconfirmed("pending");
+  }
+
   async function commit(
     request: QueuedRegistryMutation,
     signal?: AbortSignal,
-  ): Promise<Outcome> {
-    if (!active() || signal?.aborted) return cancelled;
-    const id = request.input.operationId;
-    let confirmed: Outcome | undefined;
-    const receive = (value: Outcome) => {
-      confirmed = value;
-    };
-    const targets = waiters.get(id) ?? new Set<(result: Outcome) => void>();
-    targets.add(receive);
-    waiters.set(id, targets);
+    mode: RegistryMode = "start",
+  ): Promise<RegistryResult<"confirmed">> {
+    const requestSignal = signal
+      ? AbortSignal.any([abort.signal, signal])
+      : abort.signal;
+    const current = () => active() && !requestSignal.aborted;
+    if (!current()) return cancelled;
+    const packed = packTargetMutation(request);
+    if (!packed || request.kind === "OPEN_LESSON")
+      return { ok: false, reason: "VALIDATION_ERROR" };
     try {
-      const admitted = await enqueue(request);
-      if (!admitted.ok) return admitted;
-      await kick();
-      if (!active() || signal?.aborted) return cancelled;
-      if (confirmed) return confirmed;
-      const row = await db.transaction("r", stores, async (tx) => {
-        await assertTargetOwner(tx, fence);
-        return tx.table<TargetPendingRow, string>("pendingOperations").get(id);
+      const fingerprint = await registryRequestFingerprint(packed);
+      if (!current()) return cancelled;
+      const admitted = await withDataRequestDeadline(
+        (deadline) =>
+          input
+            .shared(() =>
+              db.transaction(
+                "rw",
+                resultStores,
+                async (tx): Promise<RegistryResult<"confirmed">> => {
+                  if (!current() || deadline.aborted) return cancelled;
+                  const known = await readCommit(tx, packed, fingerprint);
+                  if (!current() || deadline.aborted) return cancelled;
+                  if (known) return known;
+                  // An expired/lost acknowledgement is no authority to resurrect work.
+                  if (mode === "resume") return unconfirmed("unknown");
+                  const state = await admitTargetMutation(
+                    tx,
+                    fence,
+                    request,
+                    Date.now(),
+                  );
+                  if (state === "CONFLICT")
+                    return { ok: false, reason: "OPERATION_CONFLICT" };
+                  if (state === "QUEUE_FULL")
+                    return { ok: false, reason: "STORAGE_QUOTA" };
+                  if (state === "INVALID")
+                    return { ok: false, reason: "VALIDATION_ERROR" };
+                  return unconfirmed("pending");
+                },
+              ),
+            )
+            .catch((error): RegistryResult<"confirmed"> => ({
+              ok: false,
+              reason: targetStorageError(error),
+            })),
+        DEFAULT_DATA_REQUEST_TIMEOUT_MS,
+        requestSignal,
+      );
+      if (!current()) return cancelled;
+      if (!admitted.ok && admitted.reason === "NETWORK_ERROR")
+        return unconfirmed("unknown");
+      if (admitted.ok || admitted.reason !== "REGISTRY_PENDING" || !online())
+        return admitted;
+      void kick();
+      // IDB reconciliation also works when the dispatching tab disappears or
+      // its BroadcastChannel message is absent, late, or out of order.
+      return await new Promise<RegistryResult<"confirmed">>((resolve) => {
+        let latest: RegistryResult<"confirmed"> = admitted;
+        let subscription: { unsubscribe(): void } | undefined;
+        let settled = false;
+        const timeout = setTimeout(
+          () => finish(latest),
+          DEFAULT_DATA_REQUEST_TIMEOUT_MS,
+        );
+        const cancel = () => finish(cancelled);
+        function finish(result: RegistryResult<"confirmed">) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeout);
+          subscription?.unsubscribe();
+          requestSignal.removeEventListener("abort", cancel);
+          resolve(current() ? result : cancelled);
+        }
+        requestSignal.addEventListener("abort", cancel, { once: true });
+        if (!current()) return cancel();
+        subscription = liveQuery(() =>
+          db.transaction("r", resultStores, (tx) =>
+            readCommit(tx, packed, fingerprint),
+          ),
+        ).subscribe({
+          next(observed) {
+            latest = observed ?? unconfirmed("unknown");
+            if (latest.ok || latest.reason !== "REGISTRY_PENDING")
+              finish(latest);
+          },
+          error(error) {
+            finish(
+              targetStorageError(error) === "CANCELLED"
+                ? cancelled
+                : unconfirmed("unknown"),
+            );
+          },
+        });
+        if (settled) subscription.unsubscribe();
       });
-      if (row?.userId === uid && row.lastErrorCode)
-        return { ok: false, reason: targetErrorCode(row.lastErrorCode) };
-      // No local reply may mean a peer confirmed the operation. Do not
-      // invent success or send again outside the durable FIFO.
-      return pending;
-    } catch {
-      return active()
-        ? { ok: false, reason: "STORAGE_UNAVAILABLE" }
+    } catch (error) {
+      return current()
+        ? { ok: false, reason: targetStorageError(error) }
         : cancelled;
-    } finally {
-      targets.delete(receive);
-      if (!targets.size) waiters.delete(id);
     }
   }
 
@@ -379,7 +487,6 @@ export function createBrowserTargetQueue(input: {
       observed.unsubscribe();
       window.removeEventListener("online", kick);
       window.removeEventListener("focus", kick);
-      waiters.clear();
     },
   };
 }

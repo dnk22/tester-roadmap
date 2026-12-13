@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { exerciseRegistryAcknowledgement } from "./registryAcknowledgement.mjs";
 
 const origin = process.env.DATA_CORE_V2_SMOKE_URL ?? "http://127.0.0.1:4391";
 const browser = await chromium.launch({
@@ -13,6 +14,7 @@ try {
     await page.waitForFunction(() => window.testerlabV2);
     return page;
   };
+  await exerciseRegistryAcknowledgement(browser, open);
   for (const scenario of [
     "safeUpgrade",
     "targetOwnerBoundary",

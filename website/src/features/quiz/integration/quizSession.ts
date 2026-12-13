@@ -14,6 +14,11 @@ import {
 } from "../../data-core/review/quizHistoryListV2.ts";
 import { readTargetQuizPending } from "../../data-core/review/quizPendingViewV2.ts";
 import { setGuestQuizBookmark } from "../../data-core/review/quizBookmarksV2.ts";
+import {
+  unconfirmed,
+  type RegistryMode,
+  type RegistryResult,
+} from "../../data-core/sync/registryAcknowledgementV2.ts";
 import { loadCompleteEligibleQuestionBank } from "../../data-core/review/quizAssignmentDraftV2.ts";
 import type { TargetOwnerFence } from "../../data-core/local/dataDatabaseV2.ts";
 import {
@@ -142,7 +147,8 @@ export function createTargetQuizSession(input: {
       bookmarked: boolean;
     },
     signal?: AbortSignal,
-  ) => Promise<TargetDataResult<unknown>>;
+    mode?: RegistryMode,
+  ) => Promise<RegistryResult<unknown>>;
   subscribeConfirmedAccount?: (
     listen: (result: AccountQuizRpcResult) => void,
   ) => () => void;
@@ -442,14 +448,15 @@ export function createTargetQuizSession(input: {
     id: string,
     bookmarked: boolean,
     signal?: AbortSignal,
-  ): Promise<TargetDataResult<boolean>> {
+    request?: { operationId: string; resume: boolean },
+  ): Promise<RegistryResult<boolean>> {
     const active = () => fence.isCurrent() && !signal?.aborted;
     if (!active()) return cancelled;
     const question = draft.questions.find(
       ({ questionId }) => questionId === id,
     );
     if (!question || draft.ownerKey !== fence.ownerKey) return invalid;
-    const operationId = newId();
+    const operationId = request?.operationId ?? newId();
     if (account) {
       if (!input.commitAccountBookmark) return notReady;
       const reply = await input.commitAccountBookmark(
@@ -460,6 +467,7 @@ export function createTargetQuizSession(input: {
           operationId,
         },
         signal,
+        request?.resume ? "resume" : "start",
       );
       if (!active()) return cancelled;
       if (!reply.ok) return reply;
@@ -503,7 +511,10 @@ export function createTargetQuizSession(input: {
     if (!active()) return cancelled;
     const facts = await readFacts([id], signal);
     if (!active()) return cancelled;
-    if (!facts.ok) return facts;
+    if (!facts.ok)
+      return account && facts.reason !== "CANCELLED"
+        ? unconfirmed("unknown")
+        : facts;
     return { ok: true, value: facts.value.get(id)?.bookmarked === true };
   }
 
@@ -589,6 +600,7 @@ export function createTargetQuizSession(input: {
     fence,
     account,
     readFacts,
+    newBookmarkId: newId,
     setBookmark,
     bookmarksEnabled: !account || !!input.commitAccountBookmark,
     read,

@@ -1,5 +1,6 @@
 import Dexie from "dexie";
 import { practiceScenarios } from "./practice.ts";
+import { registryAcknowledgementScenarios } from "./registryAcknowledgement.ts";
 import {
   DATA_DATABASE_NAME,
   DATA_DATABASE_STORES_V1,
@@ -442,10 +443,20 @@ async function commonRegistryPending() {
         sent.join(",") === [first, first, second].join(","),
       "FIFO or operation identity changed",
     );
+    const remaining = await view.table("accountCache").toArray();
+    const unrelated = targetCacheKey({
+      ...cacheSpec,
+      scope: { scopeType: "LESSON", scopeId: "other-lesson" },
+    });
     check(
       (await view.table("pendingOperations").count()) === 0 &&
-        (await view.table("accountCache").count()) === 1,
-      "affected-only invalidation erased unrelated data",
+        remaining.length === 2 &&
+        remaining.some((row) => row.cacheKey === unrelated?.cacheKey) &&
+        remaining.some(
+          (row) =>
+            row.cacheKey.endsWith(second) && row.data.state === "confirmed",
+        ),
+      "affected-only invalidation must retain the unrelated read and the exact Practice acknowledgement",
     );
     const pending = view.table("pendingOperations");
     const add = (operationId: string, now: number) =>
@@ -2189,6 +2200,11 @@ async function runBlockedUpgrade() {
 }
 Object.assign(window, {
   testerlabV2: {
+    ...registryAcknowledgementScenarios(
+      target,
+      (db) => metadata(db, accountOwner, 2),
+      safeAccountFence,
+    ),
     ...practiceScenarios({
       target,
       seedOwner: (db, owner) => metadata(db, owner, 2),

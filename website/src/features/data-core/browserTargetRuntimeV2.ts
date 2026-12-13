@@ -226,8 +226,12 @@ export async function openBrowserTargetRuntime(options: Options) {
         accountQueued: queue?.kick,
         shareAuth: gate.shared,
         commitAccountBookmark: queue
-          ? (request, signal) =>
-              queue.commit({ kind: "SET_BOOKMARK", input: request }, signal)
+          ? (request, signal, mode) =>
+              queue.commit(
+                { kind: "SET_BOOKMARK", input: request },
+                signal,
+                mode,
+              )
           : undefined,
         subscribeConfirmedAccount: queue?.subscribeQuiz,
         confirmed: () => acknowledged(),

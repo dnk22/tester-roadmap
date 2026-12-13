@@ -202,6 +202,7 @@ export default function QuizAttemptView({
           {t(quizAttemptMessage(bookmarks.error), locale)}
         </p>
       )}
+      {bookmarks.status && <p role="status">{t(bookmarks.status, locale)}</p>}
       {attempt.persistFailed && !outcome && (
         <button
           type="button"

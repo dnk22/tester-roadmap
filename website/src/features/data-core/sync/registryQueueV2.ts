@@ -22,6 +22,10 @@ import {
 } from "./pendingV2.ts";
 import { tryBrowserQueueLock } from "./queueLock.ts";
 import {
+  registryRequestFingerprint,
+  storeRegistryAcknowledgement,
+} from "./registryAcknowledgementV2.ts";
+import {
   DEFAULT_DATA_REQUEST_TIMEOUT_MS,
   withDataRequestDeadline,
 } from "./requestDeadlineV2.ts";
@@ -165,6 +169,10 @@ export function createTargetRegistryQueue(
     reply: TargetDataResult<unknown>,
     unsent = false,
   ): Promise<TargetDataResult<Confirmation | null>> {
+    const fingerprint =
+      reply.ok && work.operation.kind !== "OPEN_LESSON"
+        ? await registryRequestFingerprint(work.row)
+        : undefined;
     return db.transaction("rw", [...stores, "accountCache"], async (tx) => {
       await assertTargetOwner(tx, fence);
       const pending = tx.table<TargetPendingRow, string>("pendingOperations");
@@ -209,6 +217,14 @@ export function createTargetRegistryQueue(
       await bumpTargetReadEpoch(tx);
       if (affected.length)
         await cache.bulkDelete(affected.map(({ cacheKey }) => [uid, cacheKey]));
+      if (fingerprint)
+        await storeRegistryAcknowledgement(
+          tx,
+          fence,
+          current.operationId,
+          { state: "confirmed", fingerprint },
+          clock(),
+        );
       await assertTargetOwner(tx, fence);
       return {
         ok: true,
@@ -302,15 +318,24 @@ export async function disposeRegistryHead(input: {
   try {
     return (
       (await tryBrowserQueueLock(uid, () =>
-        db.transaction("rw", stores, async (tx) => {
+        db.transaction("rw", [...stores, "accountCache"], async (tx) => {
           await assertTargetOwner(tx, fence);
           const row = await firstTargetPending(tx, uid);
           const notice = registryPendingNotice(row);
           if (!row || !notice || notice.id !== operationId) return false;
           const table = tx.table<TargetPendingRow, string>("pendingOperations");
           const now = (input.now ?? Date.now)();
-          if (action === "discard") await table.delete(notice.id);
-          else {
+          if (action === "discard") {
+            await table.delete(notice.id);
+            if (row.operationType !== "OPEN_LESSON")
+              await storeRegistryAcknowledgement(
+                tx,
+                fence,
+                notice.id,
+                { state: "discarded" },
+                now,
+              );
+          } else {
             if (
               !notice.retryable ||
               (notice.earliest !== null && notice.earliest > now)
