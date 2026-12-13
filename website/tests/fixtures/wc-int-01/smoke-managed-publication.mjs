@@ -30,16 +30,23 @@ assert.match(publicKey, /^sb_publishable_[A-Za-z0-9_-]+$/u);
 
 const target = "local:" + db.port + "/postgres";
 const dir = mkdtempSync(join(tmpdir(), "testerlab-managed-publication-"));
-const revision = execFileSync("git", ["rev-parse", "HEAD"], {
-  encoding: "utf8",
-}).trim();
 const operator = "scripts/content/prepare-managed-initialization.mjs";
+const emptyRevisionFile = process.env.TESTERLAB_BROWSER_EMPTY_REVISION_FILE;
+assert.match(
+  emptyRevisionFile,
+  /\/testerlab-browser-[A-Za-z0-9]{8}\/empty-revision\.txt$/u,
+);
 const fixture = await createStaticFixture("n01-empty-stack");
-function prepare(args, error) {
-  const result = spawnSync(process.execPath, [operator, ...args], {
-    encoding: "utf8",
-    timeout: 30_000,
-  });
+function prepare(checkout, args, error) {
+  const result = spawnSync(
+    process.execPath,
+    [join(checkout, operator), ...args],
+    {
+      cwd: checkout,
+      encoding: "utf8",
+      timeout: 30_000,
+    },
+  );
   if (error) {
     assert.equal(result.status, 1);
     assert.match(result.stderr, error);
@@ -129,6 +136,31 @@ try {
   const baseline = await fixture.checkout("baseline", {
     authoredContent: false,
   });
+  // The initializer only accepts exact, clean, normally empty Git source.
+  // Exercise that contract on a real disposable commit without teaching CI
+  // to bypass the guard once the application's normal release is nonempty.
+  await writeFile(
+    join(baseline, ".gitignore"),
+    "/node_modules/\n/test-results/\n",
+  );
+  const git = (...args) =>
+    execFileSync("git", args, { cwd: baseline, encoding: "utf8" }).trim();
+  git("init", "--quiet");
+  git("add", ".");
+  git(
+    "-c",
+    "user.name=TesterLab CI",
+    "-c",
+    "user.email=testerlab-ci@example.test",
+    "-c",
+    "commit.gpgsign=false",
+    "commit",
+    "--quiet",
+    "-m",
+    "test: pin the disposable empty release",
+  );
+  const revision = git("rev-parse", "HEAD");
+  assert.equal(git("status", "--porcelain"), "");
   const baselineManifest = buildContentManifest(
     await readCanonicalSources(join(baseline, "src")),
     revision,
@@ -139,8 +171,12 @@ try {
       .filter(Array.isArray)
       .every((rows) => rows.length === 0),
   );
-  const read = prepare(["snapshot", "--target", target]);
-  const managed = prepare(["snapshot", "--target", MANAGED_DEV_TARGET]);
+  const read = prepare(baseline, ["snapshot", "--target", target]);
+  const managed = prepare(baseline, [
+    "snapshot",
+    "--target",
+    MANAGED_DEV_TARGET,
+  ]);
   sql(managed, /PUBLICATION_TARGET_MISMATCH/u);
   const initial = sql(read);
   assert.equal(JSON.parse(initial).state, null);
@@ -157,7 +193,7 @@ try {
     "--out",
     dir,
   ];
-  prepare(["plan", ...args]);
+  prepare(baseline, ["plan", ...args]);
   const review = JSON.parse(readFileSync(join(dir, "review.json"), "utf8"));
   assert.equal(review.expected, null);
   assert.deepEqual(review.rows, []);
@@ -168,6 +204,7 @@ try {
   const evidence = join(dir, "dry-result.json");
   writeFileSync(evidence, dry, { mode: 0o600 });
   prepare(
+    baseline,
     [
       "apply-sql",
       ...args,
@@ -178,7 +215,7 @@ try {
     ],
     /REVIEW_FINGERPRINT_MISMATCH/u,
   );
-  prepare([
+  prepare(baseline, [
     "apply-sql",
     ...args,
     "--dry-run-result",
@@ -304,6 +341,10 @@ try {
     if (confirmed) assert.equal(cleanup, "1:0");
   }
   assert.deepEqual(JSON.parse(sql(read)), after);
+  await writeFile(emptyRevisionFile, revision + "\n", {
+    mode: 0o600,
+    flag: "wx",
+  });
   console.log(
     "PASS exact N01 draft artifact matches empty release with real Guest and Account requests, without republishing",
   );
