@@ -36,6 +36,12 @@ const question = {
 const cursor = { scope, afterId: question.id, questionBankRevision };
 const page = { questionBankRevision, questions: [question], nextCursor: null };
 
+const buildExpectation = { schemaVersion: 1, contentDigest: "d".repeat(64) };
+const wireExpectation = {
+  p_expected_schema_version: 1,
+  p_expected_content_digest: buildExpectation.contentDigest,
+};
+
 function providerFor(response: unknown, status = 200) {
   const requests: { url: URL; schema: string | null; body: unknown }[] = [];
   const client = createClient("https://fixture.invalid", "inert-fixture", {
@@ -55,7 +61,10 @@ function providerFor(response: unknown, status = 200) {
       },
     },
   });
-  return { provider: createQuestionBankProvider(client), requests };
+  return {
+    provider: createQuestionBankProvider(client, buildExpectation),
+    requests,
+  };
 }
 
 test("uses the two approved RPCs with exact schema, scope, cursor and bounds", async () => {
@@ -71,6 +80,7 @@ test("uses the two approved RPCs with exact schema, scope, cursor and bounds", a
   assert.equal(first.requests[0]?.schema, "api");
   assert.deepEqual(first.requests[0]?.body, {
     p_scope: scope,
+    ...wireExpectation,
     p_cursor: null,
     p_limit: 1,
   });
@@ -86,6 +96,7 @@ test("uses the two approved RPCs with exact schema, scope, cursor and bounds", a
   });
   assert.deepEqual(next.requests[0]?.body, {
     p_scope: scope,
+    ...wireExpectation,
     p_cursor: cursor,
     p_limit: 20,
   });
@@ -104,7 +115,10 @@ test("uses the two approved RPCs with exact schema, scope, cursor and bounds", a
     grouped.requests[0]?.url.pathname,
     "/rest/v1/rpc/get_question_bank_summary",
   );
-  assert.deepEqual(grouped.requests[0]?.body, { p_scope: scope });
+  assert.deepEqual(grouped.requests[0]?.body, {
+    p_scope: scope,
+    ...wireExpectation,
+  });
 });
 
 test("invalid or cross-scope inputs fail without sending an RPC", async () => {

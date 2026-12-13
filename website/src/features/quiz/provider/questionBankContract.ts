@@ -1,5 +1,6 @@
 import { z } from "astro/zod";
 import type { Locale } from "../../../i18n/locales.ts";
+import { bankRevisionSchema } from "../../data-core/contentExpectationV2.ts";
 import { semanticVersionSchema } from "../../content/contentSchemas.ts";
 import {
   quizContentIdSchema,
@@ -13,15 +14,10 @@ import {
 export const QUESTION_BANK_DEFAULT_PAGE_SIZE = 20;
 export const QUESTION_BANK_MAX_PAGE_SIZE = 100;
 
-const revision = z
-  .string()
-  .regex(/^(0|[1-9][0-9]{0,18})$/u)
-  .refine((value) => value.length < 19 || value <= "9223372036854775807");
-
 export const questionBankCursorSchema = z.strictObject({
   scope: quizScopeSchema,
   afterId: quizContentIdSchema,
-  questionBankRevision: revision,
+  questionBankRevision: bankRevisionSchema,
 });
 
 const options = z
@@ -58,13 +54,13 @@ const publishedQuestionSchema = z
   }, "Expected a current, fully translated unit with identical option IDs.");
 
 export const questionBankPageSchema = z.strictObject({
-  questionBankRevision: revision,
+  questionBankRevision: bankRevisionSchema,
   questions: z.array(publishedQuestionSchema).max(QUESTION_BANK_MAX_PAGE_SIZE),
   nextCursor: questionBankCursorSchema.nullable(),
 });
 
 export const questionBankSummarySchema = z.strictObject({
-  questionBankRevision: revision,
+  questionBankRevision: bankRevisionSchema,
   total: z.number().int().nonnegative(),
   groups: z.array(
     z.strictObject({

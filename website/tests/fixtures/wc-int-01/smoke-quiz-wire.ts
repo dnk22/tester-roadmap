@@ -1,6 +1,7 @@
 /** Real, disposable PostgREST only. Never point this test at Hosted DEV/PROD. */
 import assert from "node:assert/strict";
 import { createLocalSdkClient } from "./localSdkClient.ts";
+import { createTargetContentStateRpc } from "../../../src/features/data-core/contentRegistryStateV2.ts";
 import { createTargetQuizRpc } from "../../../src/features/data-core/review/quizRpcV2.ts";
 import { createTargetAccountQuizHistory } from "../../../src/features/data-core/review/quizHistoryListV2.ts";
 import { accountQuizAssignmentSchema } from "../../../src/features/data-core/review/quizContractsV2.ts";
@@ -62,7 +63,10 @@ const detailPath = "/rpc/get_quiz_attempt_detail";
 const scope = { scopeType: "GLOBAL", scopeId: "global" };
 
 const publicBank = questionBankPageSchema.parse(
-  await success("/rpc/get_published_questions", { p_scope: scope }),
+  await success("/rpc/get_published_questions", {
+    p_scope: scope,
+    ...expected,
+  }),
 );
 assert.equal(publicBank.questions.length, 2);
 assert.doesNotMatch(JSON.stringify(publicBank), /correctAnswerIds|explanation/);
@@ -144,6 +148,15 @@ assert.deepEqual(await success("/quiz_history", undefined, jwtB), []);
 // Use the real SDK/target adapter with this fixture's native PostgREST root.
 const guestClient = createLocalSdkClient(url);
 const accountClient = createLocalSdkClient(url, jwtA);
+const activeState = await createTargetContentStateRpc(guestClient)();
+assert.deepEqual(activeState, {
+  ok: true,
+  value: {
+    schemaVersion: 1,
+    contentDigest: "d".repeat(64),
+    questionBankRevision: "1",
+  },
+});
 const targetGrade = await createTargetQuizRpc(guestClient).gradeGuest(
   guestQuestions,
   {

@@ -1,4 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import {
+  contentExpectationArgs,
+  type ContentExpectation,
+} from "../../data-core/contentExpectationV2.ts";
 import type { DataError } from "../../data-core/dataErrors.ts";
 import { mapRemoteError } from "../../data-core/remoteErrors.ts";
 import { quizScopeSchema, type QuizScope } from "../core/quizSchemas.ts";
@@ -41,21 +45,26 @@ function isOrdered(ids: readonly string[], first = "") {
 
 export function createQuestionBankProvider(
   client: Pick<SupabaseClient, "schema">,
+  content: ContentExpectation,
 ) {
   const api = client.schema("api");
+  const expected = contentExpectationArgs(content);
   return {
     async getSummary(
       scope: QuizScope,
+      signal?: AbortSignal,
     ): Promise<BankResult<QuestionBankSummary>> {
+      if (signal?.aborted) return { ok: false, reason: "CANCELLED" };
       const parsedScope = quizScopeSchema.safeParse(scope);
-      if (!parsedScope.success)
+      if (!expected || !parsedScope.success)
         return { ok: false, reason: "VALIDATION_ERROR" };
-      const { data, error, status } = await api.rpc(
-        "get_question_bank_summary",
-        {
-          p_scope: parsedScope.data,
-        },
-      );
+      const request = api.rpc("get_question_bank_summary", {
+        p_scope: parsedScope.data,
+        ...expected,
+      });
+      if (signal) request.abortSignal(signal);
+      const { data, error, status } = await request;
+      if (signal?.aborted) return { ok: false, reason: "CANCELLED" };
       if (error) return { ok: false, reason: bankError(error, status) };
       const parsed = questionBankSummarySchema.safeParse(data);
       if (!parsed.success) return { ok: false, reason: "INTERNAL_ERROR" };
@@ -75,12 +84,15 @@ export function createQuestionBankProvider(
       scope: QuizScope,
       cursor: QuestionBankCursor | null = null,
       limit = QUESTION_BANK_DEFAULT_PAGE_SIZE,
+      signal?: AbortSignal,
     ): Promise<BankResult<QuestionBankPage>> {
+      if (signal?.aborted) return { ok: false, reason: "CANCELLED" };
       const parsedScope = quizScopeSchema.safeParse(scope);
       const parsedCursor = questionBankCursorSchema
         .nullable()
         .safeParse(cursor);
       if (
+        !expected ||
         !parsedScope.success ||
         !parsedCursor.success ||
         (parsedCursor.data !== null &&
@@ -91,11 +103,15 @@ export function createQuestionBankProvider(
       )
         return { ok: false, reason: "VALIDATION_ERROR" };
 
-      const { data, error, status } = await api.rpc("get_published_questions", {
+      const request = api.rpc("get_published_questions", {
         p_scope: parsedScope.data,
+        ...expected,
         p_cursor: parsedCursor.data,
         p_limit: limit,
       });
+      if (signal) request.abortSignal(signal);
+      const { data, error, status } = await request;
+      if (signal?.aborted) return { ok: false, reason: "CANCELLED" };
       if (error) return { ok: false, reason: bankError(error, status) };
       const parsed = questionBankPageSchema.safeParse(data);
       if (!parsed.success) return { ok: false, reason: "INTERNAL_ERROR" };

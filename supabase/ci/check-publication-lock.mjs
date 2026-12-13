@@ -123,7 +123,7 @@ try {
     const stalePage = `do $fixture$
     begin
       perform api.get_published_questions(
-        '{"scopeType":"GLOBAL","scopeId":"global"}',
+        '{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('d',64),
         '{"scope":{"scopeType":"GLOBAL","scopeId":"global"},"afterId":"sample","questionBankRevision":"1"}'
       );
       raise exception 'stale cursor should not page after a committed publication';
@@ -133,16 +133,30 @@ try {
     $fixture$;`;
     await lockWaitsThenAcquires("commit;", stalePage, bPid);
     const revision = await b.query(
-      "select api.get_published_questions('{\"scopeType\":\"GLOBAL\",\"scopeId\":\"global\"}')->>'questionBankRevision';",
+      "select api.get_published_questions('{\"scopeType\":\"GLOBAL\",\"scopeId\":\"global\"}',1,repeat('d',64))->>'questionBankRevision';",
     );
     assert.equal(revision, "2", "a fresh request should use the committed revision");
     await b.query("rollback;");
     console.log("PASS bank page sees the committed revision after lock wait; stale cursor must restart");
+    await a.query("begin; " + exclusive +
+      "update private.content_registry_state set content_digest=repeat('f',64),question_bank_revision=3 " +
+      "where registry_key='singleton';");
+    const obsoleteBuild = 'do $fixture$ begin ' +
+      "perform api.get_question_bank_summary('{\"scopeType\":\"GLOBAL\",\"scopeId\":\"global\"}',1,repeat('d',64)); " +
+      "raise exception 'old build accepted after new registry committed'; " +
+      "exception when raise_exception then if sqlerrm <> 'CONTENT_NOT_READY' then raise; end if; end $fixture$;";
+    await lockWaitsThenAcquires("commit;", obsoleteBuild, bPid);
+    const active = await b.query("select (api.get_content_registry_state()->>'questionBankRevision');");
+    assert.equal(active,"3","first state read sees new contract after lock release");
+    await b.query("rollback;");
+    console.log("PASS old build expectation cannot return new question summary after publication lock wait");
+
   } finally {
     assert.equal(await a.query(
       "delete from private.content_registry_state " +
-      "where registry_key = 'singleton' and content_digest = repeat('d',64) " +
-      "and source_revision = repeat('e',40) and question_bank_revision = 2 returning registry_key;",
+      "where registry_key = 'singleton' and source_revision = repeat('e',40) " +
+      "and ((content_digest=repeat('d',64) and question_bank_revision=2) " +
+      "or (content_digest=repeat('f',64) and question_bank_revision=3)) returning registry_key;",
     ), "singleton", "remove exactly the disposable test state");
   }
 
