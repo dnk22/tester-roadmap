@@ -286,3 +286,11 @@ PO approves Codex sole corrective implementer under repository-root sources/spec
 | ID | Status | Spec / revision | Depends on | Evidence / next action |
 | --- | --- | --- | --- | --- |
 | N01-LESSON-FIX | APPROVED | [N01-LESSON-FIX v1.0](../sources/specifications/n01-lesson-fix.md); immutable blob aeabb83a37406093750647583b7d08b13c165a88 | N01-LESSON draft PR #24 at f216d7c23c80311cc25c76538dfb5c1c4da2db33; source Web Core INTEGRATED | Codex only, same branch/PR, FIX-01–04; F28/F29. Preserve full draft validation, release digest compatibility and fixtures. Stop IN_REVIEW, no merge/hosted writes. |
+
+## PO decision — FIX-05 Environment-based Content Visibility (2026-12-13 ICT)
+
+Approved sources/specifications/content-visibility.md v1.0 (immutable blob 9af1ce2d2e803c20c174cb91ef77751c4348b81d). ChatGPT implements separate branch fix/environment-content-visibility / PR to dev; Codex retains FIX-01–04 on PR #24. Draft visibility on local Astro dev and exact protected Vercel dev Preview only; ordinary builds/CI/main/PROD published-only; archived hidden. Draft runtime operations and question-bank admission prohibited; keep release digest independent and F28/F29 gates. Prefer visibility PR first, then reconcile dev into PR #24 and independently review combined candidate. Mít pauses competing changes; no next part or merge before PO acceptance. Supersedes only previous all-environment draft invisibility and isolated manual review requirement. No hosted writes or manual deployment.
+
+| ID | Status | Spec / revision | Depends on | Evidence / next action |
+| --- | --- | --- | --- | --- |
+| N01-LESSON-FIX-05 | APPROVED | [Content Visibility v1.0](../sources/specifications/content-visibility.md); immutable blob 9af1ce2d2e803c20c174cb91ef77751c4348b81d | Web Core source integrated; combined N01 acceptance requires FIX-01–04 | ChatGPT separate fix/environment-content-visibility PR to dev. Local/DEV visibility only, no draft runtime admission. Hold PR #24 until combined review. |
