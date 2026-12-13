@@ -42,6 +42,7 @@ try {
   const newContext = async () => {
     const context = await browser.newContext();
     context.setDefaultTimeout(12_000);
+    await context.route("http://127.0.0.1:54321/**", (route) => route.abort());
     return context;
   };
   const shellNotice = (page) => page.locator("[data-runtime-blocked]");

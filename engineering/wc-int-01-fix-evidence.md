@@ -49,3 +49,7 @@ Next: FIX-06 mandatory journey map, missing real browser lifecycle evidence, and
 - The fixture also runs the explicit registration import boundaries with real Auth, browser storage and PostgREST: compact historical presentation with original confirmed progress retained; cancellation preserves Guest data and creates no account; explicit oversize no-import with no transfer or silent cleanup on cancel. Full test results are pending exact candidate CI.
 
 Next: final gates and handoff for independent review, not cutover.
+
+## FIX-07 — exact final gates
+
+[Mandatory journey index and commands](wc-int-01-acceptance-index.md). The existing real disposable browser lane now runs the corrective Chromium cases and 32 actual IndexedDB/Web Locks boundary cases alongside the real local Auth/PostgREST journeys. The ordinary Website CI keeps normal artifact and no-JS/responsive smoke checks. Unchanged migrations, pinned dependencies and loopback-only publication are checked against baseline. Match final Website/Database runs to the feature head and actual merge-test trees before review handoff. An earlier green result does not cover the expanded journeys or final gate. Read-only operational blockers remain in the DEV cutover runbook.

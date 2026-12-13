@@ -251,6 +251,7 @@ try {
     const context = await browser.newContext({
       viewport: { width, height: 850 },
     });
+    context.setDefaultTimeout(20_000);
     await context.route("**/*", (route) => {
       const origin = new URL(route.request().url()).origin;
       return origin === preview.url || origin === apiUrl.origin

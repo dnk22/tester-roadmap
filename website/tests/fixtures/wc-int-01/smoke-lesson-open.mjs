@@ -26,6 +26,9 @@ try {
   });
   const context = await browser.newContext();
   context.setDefaultTimeout(12_000);
+  await context.route(accountLessonFixtureBackend + "/**", (route) =>
+    route.abort(),
+  );
   await context.addInitScript(() => {
     const observed = { operationIds: [], failures: 0 };
     window.lessonFixture = observed;

@@ -87,7 +87,7 @@ export async function runGuestImportBoundaries({
       assert.equal((await go(paths.viLesson))?.status(), 200);
       await page
         .locator("[data-runtime-lesson-status]:visible")
-        .getByText("Đang học", { exact: true })
+        .filter({ hasText: /^Đang học$/u })
         .waitFor();
       if (scenario === "compact") {
         await page
@@ -123,6 +123,13 @@ export async function runGuestImportBoundaries({
         .fill(`tester-${scenario}-${emailSuffix}@example.test`);
       await page.locator("#auth-password").fill(password);
       await page.locator("#auth-confirmation").fill(password);
+      const requests = { signup: 0, import: 0 };
+      page.on("request", (request) => {
+        if (request.method() !== "POST") return;
+        const { pathname } = new URL(request.url());
+        if (pathname === "/auth/v1/signup") requests.signup++;
+        if (pathname === "/rest/v1/rpc/import_guest_data") requests.import++;
+      });
       const submit = page.locator("[data-auth-submit]");
       async function consent(accept) {
         const confirmation = page.waitForEvent("dialog");
@@ -146,6 +153,7 @@ export async function runGuestImportBoundaries({
         })
         .waitFor();
       assert.equal(Number(sql("select count(*) from auth.users;")), people);
+      assert.deepEqual(requests, { signup: 0, import: 0 });
       assert.deepEqual(await browserRows(page, retained), initial);
 
       await consent(true);
@@ -160,6 +168,10 @@ export async function runGuestImportBoundaries({
       }
       await page.waitForURL(origin + "/en/progress/");
       assert.equal(Number(sql("select count(*) from auth.users;")), people + 1);
+      assert.deepEqual(requests, {
+        signup: 1,
+        import: scenario === "compact" ? 1 : 0,
+      });
       assert.deepEqual(await browserRows(page, retained), []);
       assert.equal(
         Number(sql("select count(*) from platform.practice_artifacts;")),

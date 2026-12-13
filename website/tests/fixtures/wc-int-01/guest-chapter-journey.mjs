@@ -25,6 +25,7 @@ export async function runGuestChapterJourney({
     .getByText("20", { exact: true })
     .waitFor();
   await count.selectOption("5");
+  assert.equal(await count.inputValue(), "5");
   await button("Bắt đầu ôn tập").click();
   await answer(5);
   const custom = (await attempts()).find(
@@ -133,7 +134,7 @@ export async function runGuestChapterJourney({
   assert.equal((await go("/progress/"))?.status(), 200);
   await page
     .locator('[data-runtime-metric="metricLessons"] [data-runtime-value]')
-    .getByText("3/4", { exact: true })
+    .filter({ hasText: /^3\/4$/u })
     .waitFor();
   console.log(
     "PASS Guest Custom does not complete learning; Chapter scope, pass, lesson FAIL/PASS and module completion are derived from real browser records",

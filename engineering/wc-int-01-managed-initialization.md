@@ -11,9 +11,9 @@
 
 Provider documentation: [Direct PostgreSQL and TLS](https://supabase.com/docs/guides/database/connecting-to-postgres), [PostgreSQL SSL enforcement](https://supabase.com/docs/guides/platform/ssl-enforcement), [psql variables and commands](https://www.postgresql.org/docs/current/app-psql.html).
 
-## Operator commands only after hosted window authorization
+## Local operator preparation before the window
 
-Run from `website/` and use a restricted local folder outside the repository. Keep snapshot and generated SQL local; do not paste them or any credentials into chat, Git, CI logs or a public artifact. The helper is offline: it does not start psql, read any credentials, or automatically execute the SQL it emits. The existing `scripts/content/publication.mjs` continues to reject anything other than exact IPv4 loopback.
+Prepare the approved clean checkout, install pinned dependencies and check that the offline generator emits its guarded snapshot query before closing traffic or applying any migrations. This subsection is local-only. Run from `website/` and use a restricted local folder outside the repository. Keep snapshot and generated SQL local; do not paste them or any credentials into chat, Git, CI logs or a public artifact. The helper is offline: it does not start psql, read any credentials, or automatically execute the SQL it emits. The existing `scripts/content/publication.mjs` continues to reject anything other than exact IPv4 loopback.
 
 ```bash
 set -euo pipefail
@@ -28,7 +28,11 @@ test "$(git rev-parse HEAD)" = "$APPROVED_SOURCE_SHA"
 test -z "$(git status --porcelain)"
 test -f "$VERIFIED_DEV_CA_FILE"
 pnpm install --frozen-lockfile
+node scripts/content/prepare-managed-initialization.mjs snapshot \
+  --target "$target" > "$work/snapshot.sql"
 ```
+
+## Live operator commands only after hosted window authorization
 
 Use an interactive password prompt on the operator's own terminal; never put the password in the command line or a URL. The clean subprocess environment below deliberately excludes `PGHOSTADDR`, service/option overrides, and previously exported credentials. A vendor or operating-system credential manager can be used only if separately verified and scoped to this exact connection.
 
@@ -40,8 +44,6 @@ db_dev() {
     PGSSLROOTCERT="$VERIFIED_DEV_CA_FILE" PGGSSENCMODE=disable PGCONNECT_TIMEOUT=5 \
     psql -XAtqW -v ON_ERROR_STOP=1 "$@"
 }
-node scripts/content/prepare-managed-initialization.mjs snapshot \
-  --target "$target" > "$work/snapshot.sql"
 db_dev -f "$work/snapshot.sql" > "$work/snapshot.json"
 node scripts/content/prepare-managed-initialization.mjs plan \
   --target "$target" --source-revision "$APPROVED_SOURCE_SHA" \

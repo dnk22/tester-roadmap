@@ -16,8 +16,13 @@ export TESTERLAB_BROWSER_DB_CONTAINER="supabase_db_$project"
 mkdir -p "$SUPABASE_HOME" "$dir/supabase/migrations"
 cli() { npx --yes supabase@3.6.0 --workdir "$dir" "$@"; }
 started=false
+storage_preview_pid=
 cleanup() {
   local result=$?
+  if [[ -n $storage_preview_pid ]]; then
+    kill "$storage_preview_pid" 2>/dev/null || true
+    wait "$storage_preview_pid" 2>/dev/null || true
+  fi
   if [[ $started == true ]]; then cli stop --no-backup >"$dir/stop.log" 2>&1 || result=1; fi
   rm -rf -- "$dir"
   exit "$result"
@@ -192,3 +197,30 @@ export TESTERLAB_DISPOSABLE_REAL_STACK=1
 cd website
 node tests/fixtures/wc-int-01/smoke-managed-publication.mjs
 node tests/fixtures/wc-int-01/smoke-real-stack.mjs
+node tests/fixtures/wc-int-01/smoke-storage-startup.mjs
+node tests/fixtures/wc-int-01/smoke-lesson-open.mjs
+
+# The precise owner/storage regression remains in the isolated fixture
+# configuration: it is never built into the normal site or hosted here.
+storage_port=$(python3 - <<'PYPORT'
+import socket
+with socket.socket() as sock:
+    sock.bind(('127.0.0.1', 0))
+    print(sock.getsockname()[1])
+PYPORT
+)
+storage_origin="http://127.0.0.1:$storage_port"
+config=tests/fixtures/data-core-v2/astro.config.mjs
+pnpm exec astro build --config "$config"
+pnpm exec astro preview --config "$config" --host 127.0.0.1 --port "$storage_port" > "$dir/storage-preview.log" 2>&1 &
+storage_preview_pid=$!
+ready=false
+for try in $(seq 1 60); do
+  if curl --noproxy '*' -fsS "$storage_origin/__fixtures/data-core-v2/" >/dev/null 2>&1; then
+    ready=true
+    break
+  fi
+  sleep .25
+done
+[[ $ready == true ]]
+DATA_CORE_V2_SMOKE_URL="$storage_origin" node tests/fixtures/data-core-v2/smoke.mjs
