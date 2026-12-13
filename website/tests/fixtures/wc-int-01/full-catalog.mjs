@@ -18,6 +18,11 @@ export const paths = {
   fallback: "/en" + fallback,
   chapter: "/learn/sample-topic/sample-chapter/quiz/",
   secondChapter: "/learn/sample-topic/another-chapter/quiz/",
+  secondLesson: fallback,
+  secondModuleLessons: [
+    "/learn/sample-topic/another-chapter/unlinked/",
+    "/learn/sample-topic/another-chapter/another-reading/",
+  ],
   observation: firstPath,
   boundaries: secondPath,
   report: bothPath,

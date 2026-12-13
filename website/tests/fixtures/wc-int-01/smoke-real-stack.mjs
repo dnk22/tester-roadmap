@@ -7,6 +7,8 @@ import { chromium } from "playwright";
 import { createClient } from "@supabase/supabase-js";
 import { createStaticFixture } from "../staticBuildFixture.mjs";
 import { paths, seedFullCatalog, sentinel } from "./full-catalog.mjs";
+import { runGuestChapterJourney } from "./guest-chapter-journey.mjs";
+import { runGuestImportBoundaries } from "./guest-import-journey.mjs";
 
 assert.equal(process.env.TESTERLAB_DISPOSABLE_REAL_STACK, "1");
 function isolatedUrl(name) {
@@ -263,9 +265,9 @@ try {
   const go = (path) => page.goto(preview.url + path);
   const button = (name) => page.getByRole("button", { name, exact: true });
   const field = (name) => page.getByRole("textbox", { name, exact: true });
-  async function answer(count) {
+  async function answer(count, option = "first") {
     for (let i = 0; i < count; i++) {
-      await page.locator('.quiz-option input[value="first"]').check();
+      await page.locator(`.quiz-option input[value="${option}"]`).check();
       if (i < count - 1) await button("Câu tiếp").click();
     }
     await button("Nộp bài").click();
@@ -319,13 +321,6 @@ try {
     "Guest grading created server history",
   );
 
-  assert.equal((await go(paths.secondChapter)).status(), 200);
-  await button("Bắt đầu kiểm tra").click();
-  await page.locator(".quiz-question-header").waitFor();
-  assert.match(
-    await page.locator(".quiz-workspace").innerText(),
-    /cô lập [34]\./u,
-  );
   const priorAnswers = new Set(
     (await browserRows(page, "guestQuestionProgress")).map(
       ({ questionId }) => questionId,
@@ -379,6 +374,10 @@ try {
     "UNANSWERED included prior answered question IDs",
   );
   await button("Về bộ lọc ôn tập").click();
+  await runGuestChapterJourney({ page, go, answer, button, browserRows });
+  assert.equal(sql("select count(*) from platform.quiz_attempts;"), "0");
+  assert.equal(sql("select count(*) from platform.module_quiz_passes;"), "0");
+  assert.equal(sql("select count(*) from private.operation_receipts;"), "0");
   await go(paths.observation);
   const workspace = page.locator(".practice-workspace");
   await workspace.waitFor();
@@ -460,6 +459,13 @@ try {
   );
   assert.equal(sql("select count(*) from platform.practice_attempts;"), "3");
   assert.equal(sql("select count(*) from platform.practice_artifacts;"), "2");
+  assert.equal(
+    sql(
+      "select count(*) from platform.module_quiz_passes where module_id='wc-second-chapter' and assessment_version=1;",
+    ),
+    "1",
+    "The real Auth registration exchange did not import the Guest Chapter pass",
+  );
   assert.equal((await browserRows(page, "guestPracticeAttempts")).length, 0);
   await page.getByText("Completed", { exact: true }).first().waitFor();
 
@@ -596,7 +602,13 @@ try {
     Number(sql("select count(*) from platform.quiz_attempts;")),
     quizBefore + 1,
   );
-  assert.equal(sql("select count(*) from platform.module_quiz_passes;"), "1");
+  assert.equal(
+    sql(
+      "select count(*) from platform.module_quiz_passes where module_id='stable-chapter-id';",
+    ),
+    "1",
+  );
+  assert.equal(sql("select count(*) from platform.module_quiz_passes;"), "2");
   const refreshedQuestionCount = await poll(
     () => questionsMetric.textContent(),
     (value) => /^\d+\/40$/u.test(value ?? "") && value !== priorQuestionCount,
@@ -626,6 +638,40 @@ try {
     !(await page.evaluate(() => JSON.stringify(localStorage))).includes(
       sentinel,
     ),
+  );
+
+  // A second real Auth session must see the same authoritative module
+  // state. A chapter pass on its own does not complete the other lessons.
+  const accountReadback = isolatedClient();
+  const signedA = await accountReadback.auth.signInWithPassword({
+    email: accountA,
+    password,
+  });
+  assert.equal(signedA.error, null);
+  const readChapter = () =>
+    accountReadback.schema("api").rpc("get_progress_summary", {
+      ...expectation,
+      p_scope_type: "MODULE",
+      p_scope_id: "stable-chapter-id",
+    });
+  const chapterBefore = await readChapter();
+  assert.equal(chapterBefore.error, null);
+  assert.equal(chapterBefore.data.learning.passedModuleQuizzes, 1);
+  assert.equal(chapterBefore.data.learning.completedModules, 0);
+  assert.equal(chapterBefore.data.learning.completedLessons, 1);
+  assert.equal((await go(paths.secondLesson))?.status(), 200);
+  await page.locator("[data-canonical-lesson-quiz]").scrollIntoViewIfNeeded();
+  await button("Bắt đầu kiểm tra").click();
+  await answer(5);
+  const chapterAfter = await poll(
+    readChapter,
+    (result) => result.data?.learning.completedModules === 1,
+    "A second real Account session did not see the authoritative Chapter completion.",
+  );
+  assert.equal(chapterAfter.data.learning.completedLessons, 2);
+  assert.equal(chapterAfter.data.learning.passedModuleQuizzes, 1);
+  console.log(
+    "PASS exact Account Chapter pass is insufficient until all eligible lessons complete; a second real Auth session sees completion",
   );
 
   // A deleted UID's previously valid local test session cannot keep reading
@@ -668,6 +714,14 @@ try {
   assert.deepEqual(errors, []);
   await otherContext.close();
   await context.close();
+  await runGuestImportBoundaries({
+    newContext,
+    origin: preview.url,
+    browserRows,
+    sql,
+    emailSuffix: suffix,
+    password,
+  });
   console.log(
     "PASS exact native fixture: browser → real local Supabase Auth and PostgREST → PostgreSQL; Guest grading and Practice, registration import, isolated Accounts, offline queued Quiz, receipt protection and deleted UID denial.",
   );

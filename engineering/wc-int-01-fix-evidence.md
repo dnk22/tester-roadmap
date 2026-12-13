@@ -34,3 +34,18 @@ Next: FIX-04 read-only hosted verification and disposable maintenance rehearsal;
 - The existing disposable browser CI lane now rehearses the same order: only PostgreSQL reachable, exact baseline 11, pinned ten-file dry run with unchanged ledger, local application and 21/21, 22 tables and security checks, then real Auth/PostgREST startup. Release steps, compatibility stop conditions, in-flight writers and safe restoration/fix-forward boundaries are documented. Syntax/diff checks pass; real run remains CI evidence pending.
 
 Next: FIX-05 read-only Vercel capacity and exact-candidate plan; no diagnostic deployment or project changes.
+
+## FIX-05 — Vercel preflight (F25)
+
+- [Read-only deployment evidence](wc-int-01-dev-cutover.md#fix-05-deployment-readiness) distinguishes the actual stable DEV metadata-only build, scoped and verified DEV backend configuration, deployment records, and unverified quota/operator/staging authority. No manual deploy, settings change, feature preview, alias change or Production action.
+- The exact-candidate DEV plan preserves existing branch protections and the no-feature-preview policy; unsupported/untested paths are not assumed. Final real hosted readiness is an unresolved cutover blocker, not a reason to skip independent local checks.
+
+Next: FIX-06 mandatory journey map, missing real browser lifecycle evidence, and FIX-07 exact final CI.
+
+## FIX-06 — full local journey gaps
+
+- [Database CI on 424bd18](https://github.com/dnk22/tester-roadmap/actions/runs/49102239405) proved 0/11/12 SQL lanes and the [disposable browser rehearsal](https://github.com/dnk22/tester-roadmap/actions/runs/49102239405/job/151042870508): pinned exact ten-file dry run with intact 11-entry ledger, 21 migrations/22 app tables after local migration, no reachable REST/GraphQL/Auth while operator SQL remains available, read-only publication planning and wrong-connection/stale fallback refusal, exact normal empty initialization, then real Auth/PostgREST. This is scoped prior evidence until exact corrected final CI runs again.
+- The old fixture only opened the Guest Chapter Quiz. The expanded native journey now checks actual scoped Custom submission has no completion effect, Chapter submission of both lesson scopes, persisted versioned pass, one incomplete/failed lesson blocks completion, exact production Guest module projection from real IndexedDB rows, current/previous pass version, displayed lesson count, and the Authoritative Account equivalent via a second real Auth session.
+- The fixture also runs the explicit registration import boundaries with real Auth, browser storage and PostgREST: compact historical presentation with original confirmed progress retained; cancellation preserves Guest data and creates no account; explicit oversize no-import with no transfer or silent cleanup on cancel. Full test results are pending exact candidate CI.
+
+Next: final gates and handoff for independent review, not cutover.
