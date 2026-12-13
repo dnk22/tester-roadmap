@@ -1,0 +1,60 @@
+{
+  "id": "n01-system-observation",
+  "slug": "n01-system-observation",
+  "moduleId": "newbie-n01",
+  "lessonIds": [
+    "newbie-n01-computers-hardware-software",
+    "newbie-n01-cpu-ram-storage",
+    "newbie-n01-operating-systems",
+    "newbie-n01-files-folders-paths",
+    "newbie-n01-programs-processes-resources",
+    "newbie-n01-permissions-system-context"
+  ],
+  "title": "Quan sát hệ thống trước khi kết luận",
+  "description": "Đọc bốn dấu hiệu cơ bản của hệ thống và viết một ghi nhận kiểm thử phân biệt sự kiện với giả thuyết.",
+  "objectives": [
+    "Ghi được hệ điều hành, mức dùng CPU, bộ nhớ RAM đang dùng và dung lượng lưu trữ còn trống.",
+    "Mô tả điều đã thấy về ứng dụng, tiến trình hoặc tệp mà không suy đoán nguyên nhân.",
+    "Nêu một giả thuyết và thông tin còn thiếu để người khác có thể kiểm tra tiếp."
+  ],
+  "context": "Một người báo: “Mở ảnh thì ứng dụng đứng vài giây.” Hãy thử với một tệp mẫu không nhạy cảm trên máy của bạn và chỉ quan sát bằng công cụ có sẵn. Nếu không tiện dùng máy, dùng tình huống minh họa: Windows 11; CPU 18% tại lúc xem; RAM dùng 6 trên 8 GB; ổ lưu trữ còn 72 GB; cửa sổ ứng dụng không phản hồi khoảng ba giây rồi hiện ảnh. Đây là số liệu giả định, không phải số đo thiết bị của bạn. TesterLab không đọc thông tin máy, tệp hoặc quyền hệ thống.",
+  "tasks": [
+    {
+      "id": "identify-environment",
+      "description": "Chọn máy của bạn hoặc tình huống minh họa. Ghi nguồn quan sát và tên hệ điều hành; nếu đang dùng máy của mình, có thể ghi thêm phiên bản hệ điều hành nếu dễ tìm.",
+      "hint": "Ví dụ: “Nguồn: tình huống minh họa; hệ điều hành: Windows 11.” Tên ứng dụng mở ảnh không phải là tên hệ điều hành."
+    },
+    {
+      "id": "observe-resources",
+      "description": "Dùng trình theo dõi hệ thống có sẵn hoặc số liệu minh họa để ghi mức dùng CPU tại lúc xem, RAM đang dùng so với tổng RAM và dung lượng ổ còn trống. Đánh dấu từng ô sau khi bạn đã xem mục tương ứng.",
+      "hint": "Ghi rõ đơn vị và thời điểm quan sát, chẳng hạn “CPU: 18% tại lúc xem; RAM: 6/8 GB; ổ còn 72 GB”. Số đo tức thời không cho biết nguyên nhân."
+    },
+    {
+      "id": "record-behavior",
+      "description": "Viết một câu về thao tác, kết quả mong đợi và kết quả thực tế. Với ví dụ về tệp hoặc quyền, chỉ ghi điều bạn đã thấy như phần mở rộng hay thông báo từ chối; không đổi quyền truy cập, đóng tiến trình hay sửa tệp hệ thống.",
+      "hint": "“Mở tệp ảnh mẫu; mong ảnh hiển thị; cửa sổ không phản hồi khoảng ba giây rồi hiện ảnh.” Nếu bạn dùng tình huống cho sẵn, ghi rõ đó là ví dụ."
+    },
+    {
+      "id": "separate-hypothesis",
+      "description": "Tách một giả thuyết khỏi ghi nhận trên và nói cần thêm bằng chứng gì. Tự soát: đủ nguồn, bốn mục quan sát, một kết quả có thể kiểm tra lại và một giả thuyết riêng.",
+      "hint": "Ví dụ: “Giả thuyết: ứng dụng có thể bận đọc tệp. Cần quan sát lại đúng lúc xảy ra hiện tượng.” Đừng viết “RAM gây lỗi” chỉ từ một số đo."
+    },
+    {
+      "id": "confirm-observation",
+      "description": "Xác nhận sau khi đã đối chiếu đủ bốn mục. Bài này không chấm điểm hay tự kiểm chứng ghi nhận. Khi có nút Lưu ghi chú, bạn có thể lưu phần ghi nhận đã bỏ thông tin riêng tư; chế độ xem nháp không lưu.",
+      "hint": "Không nhập tên thiết bị, số sê-ri, đường dẫn chứa tên người dùng, email, ảnh chụp màn hình hoặc thông tin tài khoản."
+    }
+  ],
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "type": "DOCUMENTATION_EDITOR",
+  "componentKey": "system-observation",
+  "engineVersion": 1,
+  "config": {
+    "topics": ["os", "cpu", "ram", "storage"],
+    "offerNotes": true
+  },
+  "assessmentMethod": "UNASSESSED",
+  "version": 1,
+  "status": "draft"
+}
