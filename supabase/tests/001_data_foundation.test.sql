@@ -105,7 +105,7 @@ select is(
   (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
    where n.nspname in ('platform', 'private') and c.relkind = 'r' and c.relrowsecurity
     and c.relname not in ('content_domains', 'content_modules', 'content_lessons',
-      'assessment_definitions', 'content_practices', 'content_practice_lessons', 'content_registry_state')),
+      'assessment_definitions', 'content_practices', 'content_practice_lessons', 'content_registry_state', 'question_bank')),
   13::bigint, 'all 13 baseline platform/private tables have RLS'
 );
 select is(
@@ -116,7 +116,7 @@ select is(
 select is(
   (select count(*) from pg_indexes where schemaname in ('platform', 'private')
     and tablename not in ('content_domains', 'content_modules', 'content_lessons',
-      'assessment_definitions', 'content_practices', 'content_practice_lessons', 'content_registry_state')),
+      'assessment_definitions', 'content_practices', 'content_practice_lessons', 'content_registry_state', 'question_bank')),
   24::bigint, 'only the approved baseline primary and secondary indexes exist'
 );
 select is(
@@ -141,8 +141,11 @@ select ok(
   has_schema_privilege('authenticated', 'api', 'USAGE')
   and not has_schema_privilege('authenticated', 'platform', 'USAGE')
   and not has_schema_privilege('authenticated', 'private', 'CREATE')
-  and not has_schema_privilege('anon', 'api', 'USAGE'),
-  'only authenticated users have API schema access'
+  and has_schema_privilege('anon', 'api', 'USAGE')
+  and not has_schema_privilege('anon', 'api', 'CREATE')
+  and not has_schema_privilege('anon', 'platform', 'USAGE')
+  and not has_schema_privilege('anon', 'private', 'USAGE'),
+  'both client roles can address api, anon cannot access private schemas or create API objects'
 );
 select ok(
   not has_column_privilege('authenticated', 'platform.practice_artifacts', 'content', 'SELECT')
@@ -164,8 +167,10 @@ select ok(
 select is(
   (select count(*) from pg_proc
    where pronamespace = 'api'::regnamespace
-     and (prosecdef or has_function_privilege('anon', oid, 'EXECUTE'))),
-  0::bigint, 'API functions may not elevate privileges or grant anonymous execution'
+     and (prosecdef or (has_function_privilege('anon', oid, 'EXECUTE')
+       and oid not in ('api.get_question_bank_summary(jsonb)'::regprocedure,
+                       'api.get_published_questions(jsonb,jsonb,integer)'::regprocedure)))),
+  0::bigint, 'API functions remain invokers and only the two public bank reads may grant anon EXECUTE'
 );
 select is(
   (select concat_ws('/', quiz_history_limit, practice_history_limit, recent_activity_limit)

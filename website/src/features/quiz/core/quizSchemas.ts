@@ -86,19 +86,31 @@ export const designatedAssessmentSchema = z.discriminatedUnion("purpose", [
   }),
 ]);
 
-const questionType = z.enum(["SINGLE_CHOICE", "MULTIPLE_CHOICE"]);
-const questionOption = z.strictObject({ id: contentId, content: text });
+export const quizQuestionTypeSchema = z.enum([
+  "SINGLE_CHOICE",
+  "MULTIPLE_CHOICE",
+]);
+export const quizQuestionOptionSchema = z.strictObject({
+  id: contentId,
+  content: text,
+});
+export const quizQuestionTextSchema = text;
+export const quizQuestionDifficultySchema = z.enum([
+  "beginner",
+  "intermediate",
+  "advanced",
+]);
 
 const questionSchema = z
   .strictObject({
     id: contentId,
     lessonId: contentId,
-    type: questionType,
+    type: quizQuestionTypeSchema,
     content: text,
-    options: z.array(questionOption).min(2),
+    options: z.array(quizQuestionOptionSchema).min(2),
     correctAnswers: z.array(contentId).min(1),
     explanation: text,
-    difficulty: z.enum(["beginner", "intermediate", "advanced"]),
+    difficulty: quizQuestionDifficultySchema,
     references: z.array(referenceSchema).default([]),
     status: publication,
     version,
@@ -169,7 +181,11 @@ export const submitQuizRequestSchema = z.strictObject({
     ),
 });
 
-export { scopeSchema as quizScopeSchema, quizMode as quizModeSchema };
+export {
+  contentId as quizContentIdSchema,
+  scopeSchema as quizScopeSchema,
+  quizMode as quizModeSchema,
+};
 
 export type QuizScope = z.infer<typeof scopeSchema>;
 export type CreateQuizRequest = z.infer<typeof createQuizRequestSchema>;

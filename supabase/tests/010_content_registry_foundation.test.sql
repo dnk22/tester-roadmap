@@ -5,7 +5,8 @@ select plan(35);
 
 select is(
   (select count(*)::integer from pg_class c join pg_namespace n on n.oid = c.relnamespace
-   where n.nspname in ('platform', 'private') and c.relkind = 'r'),
+   where n.nspname in ('platform', 'private') and c.relkind = 'r'
+   and c.relname <> 'question_bank'),
   20, 'additive schema has 13 baseline and 7 new tables'
 );
 select is(
@@ -30,7 +31,17 @@ select ok(not exists (
     'platform.content_practices'::regclass, 'platform.content_practice_lessons'::regclass,
     'private.content_registry_state'::regclass
   )
-), 'all new tables remain closed with no RLS policies');
+  and not (
+    polroles = array['testerlab_question_reader'::regrole::oid]
+    and polcmd = 'r'
+    and (polrelid, polname) in (
+      ('platform.content_domains'::regclass, 'question_reader_published_domain'),
+      ('platform.content_modules'::regclass, 'question_reader_published_module'),
+      ('platform.content_lessons'::regclass, 'question_reader_published_lesson'),
+      ('private.content_registry_state'::regclass, 'question_reader_active_state')
+    )
+  )
+), 'registry policies are closed except for four approved SELECT-only reader policies');
 
 select ok(not exists (
   select from unnest(array['anon', 'authenticated', 'service_role', 'testerlab_writer', 'testerlab_registration_writer']) as actors(actor)
@@ -54,8 +65,12 @@ select is((
     'private.lock_content_publication_shared()'::regprocedure,
     'private.lock_content_publication_exclusive()'::regprocedure
   ) and proowner = 'postgres'::regrole and not prosecdef and proconfig @> array['search_path=""']
-  and not exists (select from aclexplode(proacl) where grantee <> proowner)
-), 3, 'helper functions are private, fixed-path invokers with owner-only execution');
+  and not exists (select from aclexplode(proacl) where grantee <> proowner
+    and not (
+      pg_proc.oid = 'private.lock_content_publication_shared()'::regprocedure
+      and grantee = 'testerlab_question_reader'::regrole and not is_grantable
+    ))
+), 3, 'registry helpers remain fixed-path invokers; reader gets only the shared lock');
 select ok(not exists (
   select from unnest(array['anon', 'authenticated', 'service_role', 'testerlab_writer', 'testerlab_registration_writer']) as actors(actor)
   cross join unnest(array[

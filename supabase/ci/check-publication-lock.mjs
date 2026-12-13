@@ -71,8 +71,10 @@ async function lockWaitsThenAcquires(holderRelease, contender, contenderPid) {
 }
 
 try {
-  await a.query("set statement_timeout = '8s';");
-  await b.query("set statement_timeout = '8s';");
+  // The disposable fixture login can switch roles; the baseline lock tests
+  // still execute under the ordinary non-superuser migration role.
+  await a.query("set role postgres; set statement_timeout = '8s';");
+  await b.query("set role postgres; set statement_timeout = '8s';");
   const aPid = await a.query("select pg_catalog.pg_backend_pid();");
   const bPid = await b.query("select pg_catalog.pg_backend_pid();");
   assert.match(bPid, /^\d+$/u);
@@ -104,6 +106,46 @@ try {
   await lockWaitsThenAcquires("rollback;", shared, bPid);
   await b.query("commit;");
   console.log("PASS shared waits behind exclusive; rollback releases it");
+
+  // The provider must take its read snapshot *after* waiting, not before.
+  // Only the disposable, unseeded CI cluster is a valid target for this fixture.
+  assert.equal(
+    await a.query("select count(*) from private.content_registry_state;"),
+    "0",
+    "the disposable registry must be empty",
+  );
+  await b.query("reset role; set role anon;");
+  await a.query("begin; " + exclusive +
+    "insert into private.content_registry_state " +
+    "(schema_version, content_digest, source_revision, synced_at, question_bank_revision) " +
+    "values (1, repeat('d',64), repeat('e',40), now(), 2);");
+  try {
+    const stalePage = `do $fixture$
+    begin
+      perform api.get_published_questions(
+        '{"scopeType":"GLOBAL","scopeId":"global"}',
+        '{"scope":{"scopeType":"GLOBAL","scopeId":"global"},"afterId":"sample","questionBankRevision":"1"}'
+      );
+      raise exception 'stale cursor should not page after a committed publication';
+    exception when raise_exception then
+      if sqlerrm <> 'CONTENT_VERSION_MISMATCH' then raise; end if;
+    end
+    $fixture$;`;
+    await lockWaitsThenAcquires("commit;", stalePage, bPid);
+    const revision = await b.query(
+      "select api.get_published_questions('{\"scopeType\":\"GLOBAL\",\"scopeId\":\"global\"}')->>'questionBankRevision';",
+    );
+    assert.equal(revision, "2", "a fresh request should use the committed revision");
+    await b.query("rollback;");
+    console.log("PASS bank page sees the committed revision after lock wait; stale cursor must restart");
+  } finally {
+    assert.equal(await a.query(
+      "delete from private.content_registry_state " +
+      "where registry_key = 'singleton' and content_digest = repeat('d',64) " +
+      "and source_revision = repeat('e',40) and question_bank_revision = 2 returning registry_key;",
+    ), "singleton", "remove exactly the disposable test state");
+  }
+
 } finally {
   clearTimeout(timeout);
   a.close();
