@@ -138,18 +138,10 @@ try {
     "PASS managed handoff refuses wrong target/stale state, verifies a read-only dry run and atomically initializes only the normal empty content",
   );
 
-  // Remove only the exact rehearsal singleton from this disposable fixture.
-  // The next browser suite starts with its own independently reviewed input.
+  // Keep this committed baseline: the next disposable fixture step must
+  // replan from observed state, not reset the registry.
   assert.match(after.state.contentDigest, /^[a-f0-9]{64}$/u);
   assert.equal(after.state.sourceRevision, revision);
-  assert.equal(
-    sql(`delete from private.content_registry_state where registry_key = 'singleton'
-    and schema_version = 1 and question_bank_revision = 0
-    and source_revision = '${revision}' and content_digest = '${after.state.contentDigest}'
-    returning registry_key;`),
-    "singleton",
-  );
-  assert.equal(JSON.parse(sql(read)).state, null);
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

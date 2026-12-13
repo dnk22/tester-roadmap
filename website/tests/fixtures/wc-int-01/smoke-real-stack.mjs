@@ -155,33 +155,63 @@ try {
   assert.equal(questions.length, 40);
   const target = `local:${dbUrl.port}/postgres`,
     plan = join(root, "isolated-plan.json");
-  for (const op of ["--dry-run", "--apply"])
-    execFileSync(
-      process.execPath,
-      [
-        "scripts/content/publication.mjs",
-        "manifest",
-        op,
-        "--source-revision",
-        fixture.sourceRevision,
-        "--target",
-        target,
-        "--plan",
-        plan,
-        "--input",
-        manifest,
-        "--questions",
-        pack,
-        "--initialize",
-      ],
-      {
-        cwd: root,
-        env: { ...process.env, TESTERLAB_PUBLISH_DB_URL: dbUrl.href },
-        stdio: ["ignore", "pipe", "pipe"],
-      },
+  const registrySnapshot = () =>
+    JSON.parse(
+      sql(`select jsonb_build_object(
+      'state', snapshot->'state', 'fingerprint', snapshot->'fingerprint',
+      'questionCount', jsonb_array_length(snapshot->'questions'))
+      from (select private.publication_snapshot_v2() as snapshot) current_state;`),
     );
+  const baseline = registrySnapshot();
+  assert.equal(baseline.state.questionBankRevision, "0");
+  assert.equal(baseline.state.sourceRevision, fixture.sourceRevision);
+  assert.equal(baseline.questionCount, 0);
 
-  console.log("Fixture compiled and published to the disposable database.");
+  // The previous step committed an empty registry and rejected a stale
+  // initialization. Exercise forward recovery with a fresh, reviewed plan.
+  const publish = (op) =>
+    JSON.parse(
+      execFileSync(
+        process.execPath,
+        [
+          "scripts/content/publication.mjs",
+          "manifest",
+          op,
+          "--source-revision",
+          fixture.sourceRevision,
+          "--target",
+          target,
+          "--plan",
+          plan,
+          "--input",
+          manifest,
+          "--questions",
+          pack,
+        ],
+        {
+          cwd: root,
+          encoding: "utf8",
+          env: { ...process.env, TESTERLAB_PUBLISH_DB_URL: dbUrl.href },
+          stdio: ["ignore", "pipe", "pipe"],
+        },
+      ),
+    );
+  const dry = publish("--dry-run");
+  assert.equal(dry.status, "DRY_RUN");
+  assert.equal(dry.kind, "COORDINATED");
+  assert.deepEqual(registrySnapshot(), baseline);
+  const applied = publish("--apply");
+  assert.equal(applied.status, "PUBLISHED");
+  assert.equal(applied.state.contentDigest, buildDigest);
+  assert.equal(applied.state.questionBankRevision, "1");
+  const published = registrySnapshot();
+  assert.equal(published.questionCount, 40);
+  assert.equal(publish("--apply").status, "UNCHANGED_VERIFIED");
+  assert.deepEqual(registrySnapshot(), published);
+
+  console.log(
+    "PASS disposable fix-forward: fresh read-only plan, exact fixture release and harmless replay after stale initialization, without resetting the committed registry",
+  );
   const api = isolatedClient();
   const anonymous = api.schema("api");
   const state = await poll(
