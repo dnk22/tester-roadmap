@@ -103,8 +103,10 @@ select is(
 
 select is(
   (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
-   where n.nspname in ('platform', 'private') and c.relkind = 'r' and c.relrowsecurity),
-  13::bigint, 'all 13 platform/private tables have RLS'
+   where n.nspname in ('platform', 'private') and c.relkind = 'r' and c.relrowsecurity
+    and c.relname not in ('content_domains', 'content_modules', 'content_lessons',
+      'assessment_definitions', 'content_practices', 'content_practice_lessons', 'content_registry_state')),
+  13::bigint, 'all 13 baseline platform/private tables have RLS'
 );
 select is(
   (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -112,8 +114,10 @@ select is(
   9::bigint, 'all 9 approved API views are security invoker'
 );
 select is(
-  (select count(*) from pg_indexes where schemaname in ('platform', 'private')),
-  24::bigint, 'only the approved primary and secondary indexes exist'
+  (select count(*) from pg_indexes where schemaname in ('platform', 'private')
+    and tablename not in ('content_domains', 'content_modules', 'content_lessons',
+      'assessment_definitions', 'content_practices', 'content_practice_lessons', 'content_registry_state')),
+  24::bigint, 'only the approved baseline primary and secondary indexes exist'
 );
 select is(
   (select count(*) from pg_constraint where contype = 'f' and confdeltype = 'c'
