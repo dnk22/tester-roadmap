@@ -6,6 +6,7 @@ const kebabCase = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const contentId = z.string().max(128).regex(kebabCase);
 const label = z.string().trim().min(1);
 const positiveInteger = z.number().int().positive();
+export const semanticVersionSchema = positiveInteger.max(2_147_483_647);
 const difficulty = z.enum(["beginner", "intermediate", "advanced"]);
 const careerStage = z.enum(["fresher", "junior", "middle", "senior", "lead"]);
 
@@ -67,8 +68,8 @@ export const lessonMetadataSchema = z
     ...learningTags,
     kind: z.literal("lesson"),
     moduleId: contentId,
-    version: positiveInteger,
-    translatedFromVersion: positiveInteger.optional(),
+    version: semanticVersionSchema,
+    translatedFromVersion: semanticVersionSchema.optional(),
     estimatedMinutes: positiveInteger.optional(),
     prerequisites: uniqueList(contentId).default([]),
     references: z.array(referenceSchema).default([]),

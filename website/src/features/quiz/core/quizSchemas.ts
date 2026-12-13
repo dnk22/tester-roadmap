@@ -1,4 +1,5 @@
 import { z } from "astro/zod";
+import { semanticVersionSchema } from "../../content/contentSchemas.ts";
 import { referenceSchema } from "../../content/referenceSchema.ts";
 import type { QuizMode, Scope } from "../../data-core/dataContracts.ts";
 import { isOperationId } from "../../data-core/learning/lessonContract.ts";
@@ -12,7 +13,7 @@ const contentId = z
   .string()
   .max(128)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u);
-const version = z.number().int().positive();
+const version = semanticVersionSchema;
 const text = z
   .string()
   .refine((value) => value.trim().length > 0, "Expected nonblank text.");

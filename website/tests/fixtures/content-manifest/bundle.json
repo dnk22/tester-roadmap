@@ -1,0 +1,63 @@
+{
+  "content": [
+    {
+      "source": "fixture-domain",
+      "data": {
+        "kind": "domain",
+        "id": "fixture-domain",
+        "slug": "fixture-domain",
+        "title": "Miền thử nghiệm",
+        "description": "Không phải nội dung chính thức",
+        "order": 1,
+        "status": "published",
+        "group": "foundational-knowledge"
+      }
+    },
+    {
+      "source": "fixture-module",
+      "data": {
+        "kind": "module",
+        "id": "fixture-module",
+        "slug": "fixture-module",
+        "title": "Mô-đun thử nghiệm",
+        "description": "Không phải nội dung chính thức",
+        "order": 1,
+        "status": "published",
+        "domainId": "fixture-domain"
+      }
+    },
+    {
+      "source": "fixture-lesson",
+      "data": {
+        "kind": "lesson",
+        "id": "fixture-lesson",
+        "slug": "fixture-lesson",
+        "title": "Bài thử nghiệm",
+        "description": "Không phải nội dung chính thức",
+        "order": 1,
+        "status": "published",
+        "moduleId": "fixture-module",
+        "version": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "source": "fixture-lesson-quiz",
+      "data": {
+        "purpose": "LESSON_QUIZ",
+        "lessonId": "fixture-lesson",
+        "version": 1
+      }
+    },
+    {
+      "source": "fixture-module-quiz",
+      "data": {
+        "purpose": "MODULE_QUIZ",
+        "moduleId": "fixture-module",
+        "version": 1
+      }
+    }
+  ],
+  "practices": []
+}

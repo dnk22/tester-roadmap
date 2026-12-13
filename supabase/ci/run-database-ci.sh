@@ -102,4 +102,8 @@ echo 'Role, ACL and RLS checks unchanged after pgTAP'
 awk -F '[=, ]+' '/^Files=[0-9]+, Tests=[0-9]+,/ { complete = ($2 >= 9 && $4 >= 96) }
   END { exit !complete }' "$workdir/pgtap.log" || fail 'The full BE-02 pgTAP baseline did not execute'
 
+# Two independent psql backends on the same disposable fixture database.
+node "$fixture_dir/check-publication-lock.mjs" docker exec -i "$TESTERLAB_CI_DB_CONTAINER" \
+  psql -XAtq -v ON_ERROR_STOP=1 -h /var/run/postgresql -U postgres -d postgres
+
 cli db advisors --local --level info --fail-on error
