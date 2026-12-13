@@ -1,6 +1,6 @@
 /** Real, disposable PostgREST only. Never point this test at Hosted DEV/PROD. */
 import assert from "node:assert/strict";
-import { createClient } from "@supabase/supabase-js";
+import { createLocalSdkClient } from "./localSdkClient.ts";
 import { createTargetQuizRpc } from "../../../src/features/data-core/review/quizRpcV2.ts";
 import { createTargetAccountQuizHistory } from "../../../src/features/data-core/review/quizHistoryListV2.ts";
 import { accountQuizAssignmentSchema } from "../../../src/features/data-core/review/quizContractsV2.ts";
@@ -142,30 +142,8 @@ assert.equal(
 assert.deepEqual(await success("/quiz_history", undefined, jwtB), []);
 
 // Use the real SDK/target adapter with this fixture's native PostgREST root.
-const rewrite: typeof fetch = (input, init) => {
-  const target = new URL(String(input));
-  assert.equal(target.origin, url.origin);
-  assert.ok(target.pathname.startsWith("/rest/v1/"));
-  target.pathname = target.pathname.slice("/rest/v1".length);
-  const headers = new Headers(init?.headers);
-  // The native fixture has no Supabase gateway to translate the inert test
-  // API key into anon. Actual signed fixture JWTs pass through untouched.
-  if (headers.get("authorization") === "Bearer inert-wire-fixture-key")
-    headers.delete("authorization");
-  return fetch(target, { ...init, headers });
-};
-const guestClient = createClient(url.origin, "inert-wire-fixture-key", {
-  auth: {
-    persistSession: false,
-    autoRefreshToken: false,
-    detectSessionInUrl: false,
-  },
-  global: { fetch: rewrite },
-});
-const accountClient = createClient(url.origin, "inert-wire-fixture-key", {
-  accessToken: async () => jwtA,
-  global: { fetch: rewrite },
-});
+const guestClient = createLocalSdkClient(url);
+const accountClient = createLocalSdkClient(url, jwtA);
 const targetGrade = await createTargetQuizRpc(guestClient).gradeGuest(
   guestQuestions,
   {

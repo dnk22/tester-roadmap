@@ -14,6 +14,14 @@ import {
 import { assessmentResultSchema } from "../local/recordsV2.ts";
 import { parsePracticeProgress } from "./practiceContract.ts";
 
+export function canonicalPracticeUtc(value: string) {
+  return value.replace(
+    /(?:\.(\d{1,6}))?(?:Z|\+00:00)$/,
+    (_match, fraction: string | undefined) =>
+      "." + (fraction ?? "").padEnd(6, "0") + "Z",
+  );
+}
+
 function assessmentMatches(summary: PracticeResultSummary, result: string) {
   switch (summary.componentKey) {
     case "system-observation":
@@ -60,15 +68,21 @@ const practiceConfirmationSchema = z
     attemptId: operationIdSchema,
     practiceProgress: practiceProgressSchema,
   })
-  .refine(
-    (result) =>
+  .refine((result) => {
+    const submitted = canonicalPracticeUtc(result.submittedAt);
+    const latest = canonicalPracticeUtc(
+      result.practiceProgress.lastAttemptedAt,
+    );
+    return (
       assessmentMatches(result.resultSummary, result.assessmentResult) &&
       result.practiceProgress.practiceId === result.practiceId &&
       result.practiceProgress.attemptCount >= 1 &&
-      result.practiceProgress.latestAssessmentResult ===
-        result.assessmentResult &&
-      result.practiceProgress.lastAttemptedAt === result.submittedAt,
-  );
+      latest >= submitted &&
+      (latest > submitted ||
+        result.practiceProgress.latestAssessmentResult ===
+          result.assessmentResult)
+    );
+  });
 
 const practiceReceiptSchema = z.strictObject({
   status: z.literal("ALREADY_PROCESSED"),
@@ -94,6 +108,7 @@ export const targetPracticeDetailSchema = z
   .refine(
     (result) =>
       result.engineVersion === result.resultSummary.engineVersion &&
-      Date.parse(result.submittedAt) >= Date.parse(result.startedAt) &&
+      canonicalPracticeUtc(result.submittedAt) >=
+        canonicalPracticeUtc(result.startedAt) &&
       assessmentMatches(result.resultSummary, result.assessmentResult),
   );

@@ -1,5 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { practiceSubmissionSchema } from "../../practice/core/practiceSchemas.ts";
+import { isExactSelection } from "../../../utils/exactSelection.ts";
+import type { PracticeResultSummary } from "../../practice/core/practiceAssessmentV2.ts";
+import {
+  practiceSubmissionSchema,
+  type PracticeSubmission,
+} from "../../practice/core/practiceSchemas.ts";
 import {
   contentExpectationArgs,
   type ContentExpectation,
@@ -9,6 +14,7 @@ import { mapRemoteError } from "../remoteErrors.ts";
 import { operationIdSchema } from "../review/quizContractsV2.ts";
 import { targetErrorCode, type TargetDataResult } from "../sync/errorsV2.ts";
 import {
+  canonicalPracticeUtc,
   practiceRpcResultSchema,
   targetPracticeDetailSchema,
 } from "./practiceRpcContractsV2.ts";
@@ -16,6 +22,35 @@ import {
 const invalid = { ok: false, reason: "VALIDATION_ERROR" } as const;
 const cancelled = { ok: false, reason: "CANCELLED" } as const;
 const responseError = { ok: false, reason: "INTERNAL_ERROR" } as const;
+
+function submittedSummaryMatches(
+  submission: PracticeSubmission["submission"],
+  summary: PracticeResultSummary,
+) {
+  switch (summary.componentKey) {
+    case "system-observation":
+      return (
+        Array.isArray(submission.observed) &&
+        submission.observed.every((value) => typeof value === "string") &&
+        isExactSelection(submission.observed, summary.observed)
+      );
+    case "boundary-values": {
+      const selected = submission.values;
+      return (
+        Array.isArray(selected) &&
+        selected.length === summary.selected.length &&
+        new Set(selected).size === summary.selected.length &&
+        summary.selected.every((value) => selected.includes(value))
+      );
+    }
+    case "registration-report":
+      return (
+        "scenario" in submission &&
+        "report" in submission &&
+        "acknowledged" in submission
+      );
+  }
+}
 
 /** Inactive target API client. Server authority is independent of Guest assessment. */
 export function createTargetPracticeRpc(
@@ -83,7 +118,12 @@ export function createTargetPracticeRpc(
           : result.attemptId === submission.attemptId &&
             result.practiceId === submission.practiceId &&
             result.resultSummary.engineVersion === submission.engineVersion &&
-            Date.parse(result.submittedAt) >= Date.parse(submission.startedAt);
+            canonicalPracticeUtc(result.submittedAt) >=
+              canonicalPracticeUtc(submission.startedAt) &&
+            submittedSummaryMatches(
+              submission.submission,
+              result.resultSummary,
+            );
       return matches ? ({ ok: true, value: result } as const) : responseError;
     },
 
