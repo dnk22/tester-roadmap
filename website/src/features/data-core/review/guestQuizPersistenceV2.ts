@@ -141,7 +141,7 @@ async function recordQuestionProgress(
           old?.incorrectCount ?? 0,
           Number(!answer.isCorrect),
         ),
-        firstAnsweredAt: old?.firstAnsweredAt ?? at,
+        firstAnsweredAt: Math.min(old?.firstAnsweredAt ?? at, at),
         lastAnsweredAt: Math.max(old?.lastAnsweredAt ?? at, at),
         updatedAt: Math.max(old?.updatedAt ?? at, at),
       }),
@@ -171,13 +171,13 @@ async function recordDesignatedProgress(
   const raw: unknown = await lessons.get(history.scopeId);
   const lesson = raw === undefined ? undefined : lessonRowV2Schema.parse(raw);
   if (lesson?.status === "COMPLETED") return false;
-  const startedAt = lesson?.startedAt ?? at;
+  const startedAt = Math.min(lesson?.startedAt ?? at, at);
   await lessons.put(
     lessonRowV2Schema.parse({
       lessonId: history.scopeId,
       status: "COMPLETED",
       startedAt,
-      completedAt: Math.max(startedAt, at),
+      completedAt: at,
       lastAccessedAt: lesson?.lastAccessedAt ?? at,
       updatedAt: Math.max(lesson?.updatedAt ?? at, at),
     }),

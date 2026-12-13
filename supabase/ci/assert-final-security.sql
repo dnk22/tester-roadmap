@@ -2,17 +2,17 @@
 do $$
 declare
   writers text[] := array['testerlab_writer', 'testerlab_registration_writer'];
-  scoped_roles text[] := writers || array['testerlab_question_reader', 'testerlab_quiz_grader'];
+  scoped_roles text[] := writers || array['testerlab_question_reader', 'testerlab_quiz_grader', 'testerlab_import_reader'];
   restricted_roles text[] := scoped_roles || array['anon', 'authenticated'];
 begin
   if (select count(*) from pg_roles where rolname = any(scoped_roles)
       and not (rolcanlogin or rolinherit or rolbypassrls or rolsuper
-        or rolcreatedb or rolcreaterole or rolreplication)) <> 4 then
+        or rolcreatedb or rolcreaterole or rolreplication)) <> cardinality(scoped_roles) then
     raise exception 'Unexpected application reader/writer attributes';
   end if;
   if (select count(*) from pg_auth_members
       where roleid in (select oid from pg_roles where rolname = any(scoped_roles))
-      and member = 'postgres'::regrole and admin_option and not set_option and not inherit_option) <> 4
+      and member = 'postgres'::regrole and admin_option and not set_option and not inherit_option) <> cardinality(scoped_roles)
     or exists (
       select from pg_auth_members m
       where m.member in (select oid from pg_roles where rolname = any(scoped_roles))
@@ -69,6 +69,25 @@ begin
   ) or has_function_privilege('testerlab_quiz_grader', 'private.lock_content_publication_exclusive()', 'execute')
   then
     raise exception 'Unapproved User Data, mutation or exclusive lock access for the read-only grader';
+  end if;
+  if exists (
+    select from pg_class c join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname in ('platform','private','api','auth') and c.relkind in ('r','p','v')
+      and (
+        has_table_privilege('testerlab_import_reader',c.oid,'insert,update,delete,references,trigger,truncate')
+        or has_any_column_privilege('testerlab_import_reader',c.oid,'insert,update,references')
+        or (c.oid not in (
+          'platform.content_domains'::regclass,'platform.content_modules'::regclass,
+          'platform.content_lessons'::regclass,'platform.content_practices'::regclass,
+          'platform.assessment_definitions'::regclass,'platform.question_bank'::regclass
+        ) and has_any_column_privilege('testerlab_import_reader',c.oid,'select'))
+      )
+  ) or has_column_privilege('testerlab_import_reader','platform.question_bank','correct_answer_ids','select')
+    or has_column_privilege('testerlab_import_reader','platform.question_bank','content','select')
+    or has_function_privilege('authenticated','private.import_known_content_v2(text,text,integer)','execute')
+    or has_function_privilege('testerlab_import_reader','private.lock_content_publication_exclusive()','execute')
+  then
+    raise exception 'Historical import reader exceeded its metadata-only authority';
   end if;
   if not exists (
     select from pg_proc

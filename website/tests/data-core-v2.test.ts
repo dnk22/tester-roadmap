@@ -355,6 +355,8 @@ test("200-question byte cap rejects rather than reducing count and retention is 
   assert.ok(prune.retainedBytes <= QUIZ_HISTORY_BYTES);
 });
 
+const importExpectation = { schemaVersion: 1, contentDigest: "a".repeat(64) };
+
 test("compact import requires current snapshot consent, preserves positions, proof stays out of data", async () => {
   const snapshot = capture(
     Array.from({ length: 75 }, (_, idx) =>
@@ -362,11 +364,15 @@ test("compact import requires current snapshot consent, preserves positions, pro
     ),
   );
   const original = snapshot.quizAttempts.find((item) => item.id === idAt(26))!;
-  const decision = await planGuestImportV2(snapshot, fence);
+  const decision = await planGuestImportV2(snapshot, fence, importExpectation);
   assert.equal(decision.status, "compact");
   if (decision.status !== "compact") return;
   assert.ok(decision.removedSnapshots > 0 && decision.changedAttempts > 0);
-  const auth = { importId: uid, registrationProof: proof };
+  const auth = {
+    importId: uid,
+    registrationProof: proof,
+    expectation: importExpectation,
+  };
   assert.equal(
     await prepareGuestImportArgsV2(snapshot, fence, auth),
     undefined,
@@ -376,6 +382,19 @@ test("compact import requires current snapshot consent, preserves positions, pro
   assert.ok(request);
   assert.equal(request.p_schema_version, 2);
   assert.equal(request.p_registration_proof, proof);
+  assert.equal(request.p_expected_schema_version, 1);
+  assert.equal(
+    request.p_expected_content_digest,
+    importExpectation.contentDigest,
+  );
+  assert.equal(
+    await prepareGuestImportArgsV2(snapshot, fence, {
+      ...allowed,
+      expectation: { ...importExpectation, contentDigest: "b".repeat(64) },
+    }),
+    undefined,
+  );
+
   assert.equal(
     request.p_data.quizAttempts.length,
     snapshot.quizAttempts.length,
@@ -415,12 +434,39 @@ test("compact import requires current snapshot consent, preserves positions, pro
   );
 });
 
+test("single old snapshot at the JSONB boundary requires explicit compact consent before signup", async () => {
+  const candidate = row(88, 1, "x");
+  const snapshot = candidate.answers[0]!.questionSnapshot;
+  const limit = 16 * 1024;
+  snapshot.content += "a".repeat(limit - jsonBytes(snapshot));
+  assert.equal(jsonBytes(snapshot), limit);
+  assert.ok(serverJsonbBytes(snapshot) > limit);
+  const fixture = capture([candidate]);
+  const plan = await planGuestImportV2(fixture, fence, importExpectation);
+  assert.ok(plan.status === "compact" && plan.removedSnapshots === 1);
+  const args = {
+    importId: uid,
+    registrationProof: proof,
+    expectation: importExpectation,
+  };
+  assert.equal(await prepareGuestImportArgsV2(fixture, fence, args), undefined);
+  const prepared = await prepareGuestImportArgsV2(fixture, fence, {
+    ...args,
+    compactConsentKey: plan.consentKey,
+  });
+  assert.equal(
+    prepared?.p_data.quizAttempts[0]?.answers[0]?.questionSnapshot,
+    null,
+  );
+  assert.equal(jsonBytes(snapshot), limit);
+});
 test("UTF-8/JSONB sizing uses byte-exact envelope, exponent expansion and separators", async () => {
   const small = capture([row(50)]);
-  const plan = await planGuestImportV2(small, fence);
+  const plan = await planGuestImportV2(small, fence, importExpectation);
   const request = await prepareGuestImportArgsV2(small, fence, {
     importId: uid,
     registrationProof: proof,
+    expectation: importExpectation,
   });
   assert.equal(plan.status, "full");
   assert.ok(request && plan.status === "full");
@@ -441,11 +487,15 @@ test("UTF-8/JSONB sizing uses byte-exact envelope, exponent expansion and separa
     targetId: "placeholder-" + i + "-with-room",
     createdAt: epoch,
   }));
-  assert.equal((await planGuestImportV2(large, fence)).status, "too-large");
+  assert.equal(
+    (await planGuestImportV2(large, fence, importExpectation)).status,
+    "too-large",
+  );
   assert.equal(
     await prepareGuestImportArgsV2(large, fence, {
       importId: uid,
       registrationProof: proof,
+      expectation: importExpectation,
     }),
     undefined,
   );
@@ -641,7 +691,7 @@ test("real envelope accepts the exact import limit and refuses one more byte", a
     createdAt: epoch,
     updatedAt: epoch,
   }));
-  const initial = await planGuestImportV2(input, fence);
+  const initial = await planGuestImportV2(input, fence, importExpectation);
   assert.equal(initial.status, "full");
   if (initial.status !== "full") return;
   const final = input.artifacts[16]!;
@@ -649,7 +699,7 @@ test("real envelope accepts the exact import limit and refuses one more byte", a
     TARGET_IMPORT_LIMIT -
     Math.max(initial.size.wireBytes, initial.size.jsonbBytes);
   final.content.text = "x".repeat(room + 1);
-  const exact = await planGuestImportV2(input, fence);
+  const exact = await planGuestImportV2(input, fence, importExpectation);
   assert.equal(exact.status, "full");
   if (exact.status !== "full") return;
   assert.equal(
@@ -657,5 +707,8 @@ test("real envelope accepts the exact import limit and refuses one more byte", a
     TARGET_IMPORT_LIMIT,
   );
   final.content.text += "x";
-  assert.equal((await planGuestImportV2(input, fence)).status, "too-large");
+  assert.equal(
+    (await planGuestImportV2(input, fence, importExpectation)).status,
+    "too-large",
+  );
 });
