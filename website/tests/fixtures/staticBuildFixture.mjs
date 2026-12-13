@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { constants } from "node:fs";
-import { cp, mkdir, mkdtemp, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -112,4 +112,18 @@ export async function createStaticFixture(prefix) {
     env,
     dispose: () => rm(temp, { recursive: true, force: true }),
   };
+}
+
+// Contract-isolation tests inject their own controlled browser port.
+// Do not call this from the native Auth/PostgREST acceptance suite.
+export async function isolateInjectedBrowserPort(root) {
+  assert.match(
+    root,
+    /\/test-results\/(?:quiz|practice)-integration-[^/]+\/site$/u,
+  );
+  const shell = join(root, "src/components/layout/ShellFrame.astro");
+  const source = await readFile(shell, "utf8");
+  const startup = "  void initializeTargetRuntimeUi();";
+  assert.equal(source.split(startup).length, 2);
+  await writeFile(shell, source.replace(startup, ""));
 }

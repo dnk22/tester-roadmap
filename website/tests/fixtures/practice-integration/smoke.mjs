@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { appendFile, cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
-import { createStaticFixture } from "../staticBuildFixture.mjs";
+import {
+  createStaticFixture,
+  isolateInjectedBrowserPort,
+} from "../staticBuildFixture.mjs";
 import {
   seedPracticeFixture,
   firstPath,
@@ -37,6 +40,7 @@ try {
       defects: ["reject-upper-age"],
     },
   });
+  await isolateInjectedBrowserPort(site);
   await mkdir(join(site, "src/fixtures/practice-integration"), {
     recursive: true,
   });

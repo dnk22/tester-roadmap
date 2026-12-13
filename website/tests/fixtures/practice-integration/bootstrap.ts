@@ -1,7 +1,7 @@
 // Copied into an isolated Astro build only; never imported by ordinary builds.
 import Dexie from "dexie";
 import { createClient } from "@supabase/supabase-js";
-import { DATA_DATABASE_NAME } from "../historical-v1/data-core/local/dataDatabase.ts";
+import { DATA_DATABASE_NAME } from "../../../src/features/data-core/local/dataDatabaseSchema.ts";
 import { registerTargetDataSchema } from "../../../src/features/data-core/local/dataDatabaseV2.ts";
 import { dispatchOneTargetAccountPractice } from "../../../src/features/data-core/practice/accountPracticePersistenceV2.ts";
 import { createTargetPracticeRpc } from "../../../src/features/data-core/practice/practiceRpcV2.ts";

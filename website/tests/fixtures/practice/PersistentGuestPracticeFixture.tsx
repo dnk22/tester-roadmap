@@ -7,7 +7,7 @@ import {
 } from "react";
 import Dexie from "dexie";
 import type { Locale } from "../../../src/i18n/locales.ts";
-import { DATA_DATABASE_NAME } from "../historical-v1/data-core/local/dataDatabase.ts";
+import { DATA_DATABASE_NAME } from "../../../src/features/data-core/local/dataDatabaseSchema.ts";
 import type { JsonObject } from "../../../src/features/data-core/dataContracts.ts";
 import {
   registerTargetDataSchema,

@@ -64,7 +64,32 @@ enable_signup = true
 enable_confirmations = false
 CONFIG
 
+pg_as_owner() {
+  docker exec --user postgres -i "$TESTERLAB_BROWSER_DB_CONTAINER" \
+    psql -XAtq -v ON_ERROR_STOP=1 -h /var/run/postgresql -U postgres -d postgres "$@"
+}
+verify_ledger() {
+  local file
+  for file in supabase/migrations/*.sql; do
+    basename "$file" | cut -d_ -f1
+  done > "$dir/expected-ledger"
+  pg_as_owner -c 'select version from supabase_migrations.schema_migrations order by version' > "$dir/actual-ledger"
+  diff -u "$dir/expected-ledger" "$dir/actual-ledger"
+  [[ $(wc -l < "$dir/actual-ledger") -eq 21 ]]
+}
+
 started=true
+# PostgREST refuses to start if the only exposed schema is missing. Replay
+# the real, immutable chain via the ordinary migration role while only
+# PostgreSQL is running, then preserve this disposable volume on stop.
+cli db start
+pg_as_owner -f - < supabase/ci/assert-migration-role.sql
+sha256sum --strict --check supabase/ci/be-02-migrations.sha256
+sha256sum --strict --check supabase/ci/web-core-prefix.sha256
+cp -- supabase/migrations/*.sql "$dir/supabase/migrations/"
+cli migration up --local
+verify_ledger
+cli stop
 # Exercise the pinned default Auth/PostgREST stack, including the gateway
 # and Auth email transport. Its own health checks must all pass.
 if ! cli start > "$dir/start.log" 2>&1; then
@@ -85,16 +110,7 @@ for line in lines[-48:]:
 PYLOG
   exit 1
 fi
-pg_as_owner() {
-  docker exec --user postgres -i "$TESTERLAB_BROWSER_DB_CONTAINER" \
-    psql -XAtq -v ON_ERROR_STOP=1 -h /var/run/postgresql -U postgres -d postgres "$@"
-}
-pg_as_owner -f - < supabase/ci/assert-migration-role.sql
-sha256sum --strict --check supabase/ci/be-02-migrations.sha256
-sha256sum --strict --check supabase/ci/web-core-prefix.sha256
-cp -- supabase/migrations/*.sql "$dir/supabase/migrations/"
-cli migration up --local
-[[ "$(pg_as_owner -c 'select count(*) from supabase_migrations.schema_migrations')" == 21 ]]
+verify_ledger
 pg_as_owner -c "notify pgrst, 'reload schema';"
 # The production publication CLI requires the SQL connection itself to
 # report loopback, not a Docker NAT bridge. Give it a psql shim confined to

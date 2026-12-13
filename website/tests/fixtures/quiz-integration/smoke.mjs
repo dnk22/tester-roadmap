@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { cp, appendFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
-import { createStaticFixture } from "../staticBuildFixture.mjs";
+import {
+  createStaticFixture,
+  isolateInjectedBrowserPort,
+} from "../staticBuildFixture.mjs";
 import {
   seedCanonicalFixture,
   chapter,
@@ -39,6 +42,7 @@ const byScope = ({ scopeType, scopeId }) =>
 const root = await fixture.checkout("site");
 try {
   seedCanonicalFixture(root);
+  await isolateInjectedBrowserPort(root);
   await mkdir(join(root, "src/fixtures/quiz-integration"), { recursive: true });
   await cp(
     new URL("./bootstrap.ts", import.meta.url),
@@ -153,17 +157,24 @@ try {
       }
       await route.fulfill({ json: payload });
     });
-    const ready = () => page.locator('body[data-fixture-ready="1"]').waitFor();
+    const ready = async () => {
+      await page.locator('body[data-fixture-ready="1"]').waitFor();
+      const lesson = page.locator("[data-canonical-lesson-quiz]");
+      if (await lesson.count()) await lesson.scrollIntoViewIfNeeded();
+    };
     const switchLocale = async (source, target, path) => {
       await page.getByRole("button", { name: source, exact: true }).click();
       await page.locator(`a[data-select-locale="${target}"]`).click();
       await page.waitForURL(preview.url + path);
       await ready();
     };
-    const start = () =>
-      page
+    const start = async () => {
+      const lesson = page.locator("[data-canonical-lesson-quiz]");
+      if (await lesson.count()) await lesson.scrollIntoViewIfNeeded();
+      await page
         .getByRole("button", { name: "Bắt đầu kiểm tra", exact: true })
         .click();
+    };
     const submit = () =>
       page.getByRole("button", { name: "Nộp bài", exact: true }).click();
     const quizzed = () =>

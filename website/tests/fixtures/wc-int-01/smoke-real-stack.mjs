@@ -282,11 +282,13 @@ try {
   const steps = page
     .locator(".learning-interactive")
     .filter({ hasText: "Chuỗi bước kỹ thuật" });
+  await steps.scrollIntoViewIfNeeded();
   await steps.getByRole("button", { name: "Bước sau", exact: true }).click();
   await steps.getByText("Đọc phản hồi", { exact: true }).waitFor();
   const range = page
     .locator(".learning-interactive")
     .filter({ hasText: "Mô phỏng ngưỡng kỹ thuật" });
+  await range.scrollIntoViewIfNeeded();
   const demand = range.getByRole("slider");
   await demand.fill("12");
   assert.equal(await demand.getAttribute("aria-valuetext"), "12 GiB");
@@ -299,6 +301,7 @@ try {
   await page
     .getByRole("button", { name: "Đánh dấu bài học", pressed: true })
     .waitFor();
+  await page.locator("[data-canonical-lesson-quiz]").scrollIntoViewIfNeeded();
   await button("Bắt đầu kiểm tra").click();
   await answer(5);
   const guestRow = await poll(
@@ -427,6 +430,58 @@ try {
   assert.equal((await browserRows(page, "guestPracticeAttempts")).length, 0);
   await page.getByText("Completed", { exact: true }).first().waitFor();
 
+  // Same signed-in browser origin, separate tab. A confirmed submission in
+  // one tab must invalidate the peer's view without a reload.
+  const peer = await context.newPage();
+  await peer.goto(preview.url + "/en/progress/");
+  const questionsMetric = peer.locator(
+    '[data-runtime-metric="metricQuestions"] [data-runtime-value]',
+  );
+  const priorQuestionCount = await poll(
+    () => questionsMetric.textContent(),
+    (value) => /^\d+\/40$/u.test(value ?? ""),
+    "Initial Account progress was never confirmed in the second tab.",
+  );
+  // The static preview stays reachable here; the Data API is unavailable.
+  // A new document may show only a validated snapshot for this exact owner.
+  const offlinePeer = await context.newPage();
+  await offlinePeer.addInitScript(() => {
+    Object.defineProperty(navigator, "onLine", { get: () => false });
+  });
+  await offlinePeer.route(apiUrl.origin + "/**", (route) => route.abort());
+  await offlinePeer.goto(preview.url + "/en/progress/");
+  await offlinePeer
+    .getByText("Last confirmed progress.", { exact: true })
+    .waitFor();
+  assert.equal(
+    await offlinePeer
+      .locator('[data-runtime-metric="metricQuestions"] [data-runtime-value]')
+      .textContent(),
+    priorQuestionCount,
+  );
+  await offlinePeer.close();
+  const priorPracticeCount = Number(
+    sql("select count(*) from platform.practice_attempts;"),
+  );
+  await go(paths.boundaries);
+  await workspace.waitFor();
+  await workspace.getByRole("checkbox", { name: "18", exact: true }).check();
+  await workspace.getByRole("button", { name: "Nộp bài", exact: true }).click();
+  await page
+    .locator(".practice-result")
+    .getByText("Đã hoàn thành lượt này.", { exact: true })
+    .waitFor();
+  assert.equal(
+    Number(sql("select count(*) from platform.practice_attempts;")),
+    priorPracticeCount + 1,
+  );
+  assert.equal(
+    sql(
+      "select count(*) from private.operation_receipts where operation_type='SUBMIT_PRACTICE' and operation_stage='MUTATION';",
+    ),
+    "1",
+  );
+
   // The second real browser account starts empty and cannot see A's history
   // or note even though the exact same published content is available to both.
   const otherContext = await newContext(1280);
@@ -494,6 +549,16 @@ try {
     quizBefore + 1,
   );
   assert.equal(sql("select count(*) from platform.module_quiz_passes;"), "1");
+  const refreshedQuestionCount = await poll(
+    () => questionsMetric.textContent(),
+    (value) => /^\d+\/40$/u.test(value ?? "") && value !== priorQuestionCount,
+    "Committed Quiz did not invalidate the open Account peer.",
+  );
+  assert.ok(
+    Number(refreshedQuestionCount.split("/")[0]) >
+      Number(priorQuestionCount.split("/")[0]),
+  );
+
   assert.equal(
     sql(
       "select count(*) from private.operation_receipts where operation_id='" +
@@ -537,6 +602,21 @@ try {
   await button("Đăng xuất").click();
   await page.waitForURL(preview.url + "/");
   await page.getByRole("link", { name: "Đăng nhập", exact: true }).waitFor();
+  await peer.getByRole("link", { name: "Sign in", exact: true }).waitFor();
+  assert.equal((await browserRows(page, "accountCache")).length, 0);
+  assert.equal((await browserRows(page, "pendingOperations")).length, 0);
+
+  const grantsBefore = sql("select count(*) from private.user_import_state;");
+  await go("/en/login/?returnTo=" + encodeURIComponent(paths.enLesson));
+  await page.locator("#auth-email").fill(accountA);
+  await page.locator("#auth-password").fill(password);
+  await page.locator("[data-auth-submit]").click();
+  await page.waitForURL(preview.url + paths.enLesson);
+  await page.getByText("Completed", { exact: true }).first().waitFor();
+  assert.equal(
+    sql("select count(*) from private.user_import_state;"),
+    grantsBefore,
+  );
   assert.deepEqual(errors, []);
   await otherContext.close();
   await context.close();
