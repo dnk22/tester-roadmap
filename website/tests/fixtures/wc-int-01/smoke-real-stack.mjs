@@ -467,19 +467,44 @@ try {
   assert.equal(sql("select count(*) from platform.quiz_attempts;"), "0");
   assert.equal(sql("select count(*) from platform.module_quiz_passes;"), "0");
   assert.equal(sql("select count(*) from private.operation_receipts;"), "0");
-  await go(paths.observation);
   const workspace = page.locator(".practice-workspace");
-  await workspace.waitFor();
-  await field("Ghi chú (không bắt buộc)").fill("Ghi chú cô lập WC");
-  await workspace.getByRole("checkbox").check();
-  await button("Lưu ghi chú").click();
-  await page.getByText("Đã lưu tư liệu.", { exact: true }).waitFor();
-  await button("Xác nhận đã quan sát").click();
-  await page
-    .locator(".practice-result")
-    .getByText("Không chấm điểm", { exact: true })
-    .waitFor();
-
+  async function observePractice(note) {
+    await go(paths.observation);
+    await workspace.waitFor();
+    await field("Ghi chú (không bắt buộc)").fill(note);
+    await workspace.getByRole("checkbox").check();
+    await button("Lưu ghi chú").click();
+    await page.getByText("Đã lưu tư liệu.", { exact: true }).waitFor();
+    await button("Xác nhận đã quan sát").click();
+    await page
+      .locator(".practice-result")
+      .getByText("Không chấm điểm", { exact: true })
+      .waitFor();
+  }
+  async function reportPractice(title) {
+    await go(paths.report);
+    await workspace.waitFor();
+    await field("Bí danh giả lập").fill("fixture-only");
+    await field("Tuổi giả lập").fill("60");
+    await button("Chạy dữ liệu thử").click();
+    for (const [label, value] of [
+      ["Tiêu đề lỗi", title],
+      ["Các bước tái hiện (mỗi bước một dòng)", "Nhập bí danh\nNhập tuổi 60"],
+      ["Kết quả mong đợi", "Chấp nhận tuổi tối đa"],
+      ["Kết quả thực tế", "Từ chối trong fixture"],
+    ])
+      await field(label).fill(value);
+    await button("Lưu báo cáo").click();
+    await page.getByText("Đã lưu tư liệu.", { exact: true }).waitFor();
+    for (const choice of await workspace.getByRole("checkbox").all())
+      await choice.check();
+    await button("Xác nhận tự đánh giá").click();
+    await page
+      .locator(".practice-result")
+      .getByText("Đã tự đánh giá", { exact: true })
+      .waitFor();
+  }
+  await observePractice("Ghi chú cô lập WC");
   await go(paths.boundaries);
   await workspace.waitFor();
   await workspace.getByRole("checkbox", { name: "18", exact: true }).check();
@@ -493,27 +518,7 @@ try {
     .getByText("Đã hoàn thành lượt này.", { exact: true })
     .waitFor();
 
-  await go(paths.report);
-  await workspace.waitFor();
-  await field("Bí danh giả lập").fill("fixture-only");
-  await field("Tuổi giả lập").fill("60");
-  await button("Chạy dữ liệu thử").click();
-  for (const [label, value] of [
-    ["Tiêu đề lỗi", "Đầu mút bị từ chối"],
-    ["Các bước tái hiện (mỗi bước một dòng)", "Nhập bí danh\nNhập tuổi 60"],
-    ["Kết quả mong đợi", "Chấp nhận tuổi tối đa"],
-    ["Kết quả thực tế", "Từ chối trong fixture"],
-  ])
-    await field(label).fill(value);
-  await button("Lưu báo cáo").click();
-  await page.getByText("Đã lưu tư liệu.", { exact: true }).waitFor();
-  for (const choice of await workspace.getByRole("checkbox").all())
-    await choice.check();
-  await button("Xác nhận tự đánh giá").click();
-  await page
-    .locator(".practice-result")
-    .getByText("Đã tự đánh giá", { exact: true })
-    .waitFor();
+  await reportPractice("Đầu mút bị từ chối");
   assert.equal((await browserRows(page, "guestPracticeAttempts")).length, 3);
   assert.equal(
     sql("select count(*) from platform.practice_attempts;"),
@@ -602,7 +607,10 @@ try {
 
   await go(paths.boundaries);
   await workspace.waitFor();
-  await workspace.getByRole("checkbox", { name: "18", exact: true }).check();
+  for (const value of [17, 18, 19, 59, 60, 61])
+    await workspace
+      .getByRole("checkbox", { name: String(value), exact: true })
+      .check();
   await workspace.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await page
     .locator(".practice-result")
@@ -623,6 +631,40 @@ try {
       "select count(*) from private.operation_receipts where operation_type='SUBMIT_PRACTICE' and operation_stage='MUTATION';",
     ),
     "1",
+  );
+
+  await observePractice("Account practice note fixture");
+  await reportPractice("Account fixture defect");
+  assert.equal(
+    Number(sql("select count(*) from platform.practice_attempts;")),
+    priorPracticeCount + 3,
+  );
+  assert.equal(
+    sql(
+      "select string_agg(a.assessment_result, ',' order by a.assessment_result) " +
+        "from platform.practice_attempts a join private.operation_receipts r " +
+        "on r.result_reference=a.id and r.user_id=a.user_id " +
+        "where r.operation_type='SUBMIT_PRACTICE' and r.operation_stage='MUTATION' " +
+        "and a.completion_status='COMPLETED';",
+    ),
+    "NOT_ASSESSED,PASSED,SELF_ASSESSED",
+  );
+  assert.equal(
+    sql(
+      "select count(*) from platform.practice_artifacts " +
+        "where (artifact_type='NOTE' and content->>'text'='Account practice note fixture') " +
+        "or (artifact_type='BUG_REPORT' and title='Account fixture defect');",
+    ),
+    "2",
+    "New Account artifacts must be confirmed in PostgreSQL, not just in the workspace.",
+  );
+  await poll(
+    () => displayedPractice.textContent(),
+    (value) => value === String(priorPracticeCount + 3),
+    "Both newly confirmed Account methods should refresh the open peer.",
+  );
+  console.log(
+    "PASS Practice all three methods use real Guest persistence and Account RPCs, with server grading, durable artifacts and peer refresh",
   );
 
   // The second real browser account starts empty and cannot see A's history
