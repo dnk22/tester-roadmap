@@ -20,16 +20,18 @@ const lesson =
   site.registry.resolveLesson(confirmed.lastAccessedLessonId, locale);
 ---
 
-<div class="resume-card">
+<div class="resume-card" data-runtime-resume>
   <div>
     {lesson && lesson.href === href ? (
-      <h2 lang={lesson.contentLocale}>{lesson.entry.title}</h2>
+      <h2 lang={lesson.contentLocale} data-runtime-resume-title>
+        {lesson.entry.title}
+      </h2>
     ) : (
       <>
-        <h2>
+        <h2 data-runtime-resume-title>
           <UiText k="canonicalDiscover" />
         </h2>
-        <p class="tl-muted">
+        <p class="tl-muted" data-runtime-resume-description>
           <UiText k="canonicalDiscoverDescription" />
         </p>
       </>

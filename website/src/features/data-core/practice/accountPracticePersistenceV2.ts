@@ -1,3 +1,4 @@
+import { bumpTargetReadEpoch } from "../sync/readEpochV2.ts";
 import type { Dexie, Transaction } from "dexie";
 import type { AssessmentDefinition } from "../../practice/registry/assessPracticeV2.ts";
 import {
@@ -5,7 +6,7 @@ import {
   type QuizScope,
 } from "../../quiz/core/quizSchemas.ts";
 import { isOperationId } from "../learning/lessonContract.ts";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
   type TargetOwnerFence,
@@ -29,7 +30,7 @@ import {
   unpackTargetMutation,
   type TargetPendingRow,
 } from "../sync/pendingV2.ts";
-import { tryBrowserQueueLock } from "../sync/pendingWorker.ts";
+import { tryBrowserQueueLock } from "../sync/queueLock.ts";
 import {
   withDataRequestDeadline,
   DEFAULT_DATA_REQUEST_TIMEOUT_MS,
@@ -143,7 +144,7 @@ export async function enqueueTargetAccountPractice(input: {
     return fence.isCurrent() ? result : cancelled;
   } catch (error) {
     return fence.isCurrent()
-      ? { ok: false, reason: learningStorageError(error) }
+      ? { ok: false, reason: targetStorageError(error) }
       : cancelled;
   }
 }
@@ -286,6 +287,7 @@ async function acknowledgePractice(
         scopes,
       );
       await pending.delete(claim.row.operationId);
+      await bumpTargetReadEpoch(tx);
       await assertTargetOwner(tx, fence);
       return {
         ok: true,
@@ -433,7 +435,7 @@ export async function dispatchOneTargetAccountPractice(input: {
     return fence.isCurrent() ? (result ?? idle) : cancelled;
   } catch (error) {
     return fence.isCurrent()
-      ? { ok: false, reason: learningStorageError(error) }
+      ? { ok: false, reason: targetStorageError(error) }
       : cancelled;
   }
 }
@@ -514,7 +516,7 @@ export async function disposeFailedTargetAccountPractice(input: {
     return fence.isCurrent() ? (result ?? cancelled) : cancelled;
   } catch (error) {
     return fence.isCurrent()
-      ? { ok: false, reason: learningStorageError(error) }
+      ? { ok: false, reason: targetStorageError(error) }
       : cancelled;
   }
 }

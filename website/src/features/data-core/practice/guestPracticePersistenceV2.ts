@@ -1,7 +1,7 @@
 import type { Dexie, Transaction } from "dexie";
 import type { AssessmentDefinition } from "../../practice/registry/assessPracticeV2.ts";
 import { practicePrunePlan } from "../history/historyV2.ts";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
   type TargetOwnerFence,
@@ -214,7 +214,7 @@ export async function submitTargetGuestPractice(input: {
     return fence.isCurrent() ? result : cancelled;
   } catch (error) {
     return fence.isCurrent()
-      ? { ok: false, reason: learningStorageError(error) }
+      ? { ok: false, reason: targetStorageError(error) }
       : cancelled;
   }
 }

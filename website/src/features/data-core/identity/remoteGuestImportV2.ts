@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "astro/zod";
 import type { Dexie, Transaction } from "dexie";
 import { jsonBytes } from "../history/historyV2.ts";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
   type TargetOwnerFence,
@@ -75,7 +75,7 @@ export async function captureGuestBusinessDataV2(
     return fence.isCurrent() ? captured : cancelled;
   } catch (error) {
     return fence.isCurrent()
-      ? { ok: false, reason: learningStorageError(error) }
+      ? { ok: false, reason: targetStorageError(error) }
       : cancelled;
   }
 }

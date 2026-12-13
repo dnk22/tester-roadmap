@@ -30,15 +30,6 @@ export function pathForLocale(path: string, locale: Locale) {
   return locale === "en" ? "/en" + base : base;
 }
 
-export function usesRoutedLocale(path: string, canonicalArea?: string) {
-  return (
-    !!canonicalArea ||
-    localeFromPath(path) === "en" ||
-    localizedShellPaths.some((entry) => entry === path) ||
-    path === "/404.html"
-  );
-}
-
 export type LocaleDocument = {
   contentLocale: Locale;
   canonicalPath: string;

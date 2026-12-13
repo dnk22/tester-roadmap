@@ -13,7 +13,10 @@ import type {
   CatalogSelection,
   CatalogTaxonomy,
 } from "../../content/catalogFilters.ts";
-import { practicePath } from "../../content/contentRoutes.ts";
+import {
+  practicePath,
+  retiredContentPaths,
+} from "../../content/contentRoutes.ts";
 import { createPracticeRegistry } from "../registry/practiceRegistry.ts";
 import type { PracticeEngineRegistration } from "../registry/practiceEngineRegistry.ts";
 import type { PracticeSource } from "../core/validatePractices.ts";
@@ -45,6 +48,14 @@ export function buildPracticeCatalog<T>(input: {
   verifyRouteOwners([
     ...otherRoutes,
     ...(input.legacyRoutes ?? []),
+    ...retiredContentPaths
+      .filter((path) => path.startsWith("/practice/"))
+      .flatMap((path) =>
+        (["vi", "en"] as const).map((locale) => ({
+          path: pathForLocale(path, locale),
+          owner: "Retired Practice route",
+        })),
+      ),
     ...practices.authoredRoutes.flatMap(({ id, slug }) =>
       (["vi", "en"] as const).map((locale) => ({
         path: practicePath(slug, locale),

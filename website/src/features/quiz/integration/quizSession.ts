@@ -132,6 +132,7 @@ export function createTargetQuizSession(input: {
   newId?: () => string;
   random?: () => number;
   accountQueued?: () => void;
+  shareAuth?<T>(work: () => Promise<T>): Promise<T>;
   /** The one app dispatcher queues and reconciles this UUID before resolving. */
   commitAccountBookmark?: (
     mutation: {
@@ -591,7 +592,10 @@ export function createTargetQuizSession(input: {
     setBookmark,
     bookmarksEnabled: !account || !!input.commitAccountBookmark,
     read,
-    start: startQuiz,
+    start: (...params: Parameters<typeof startQuiz>) =>
+      account && input.shareAuth
+        ? input.shareAuth(() => startQuiz(...params))
+        : startQuiz(...params),
     edit,
     submit,
     retryAccount,

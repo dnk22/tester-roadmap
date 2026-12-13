@@ -1,7 +1,10 @@
 import type Dexie from "dexie";
 import type { Transaction } from "dexie";
 import { z } from "astro/zod";
-import { DATA_DATABASE_NAME, DATA_DATABASE_STORES_V1 } from "./dataDatabase.ts";
+import {
+  DATA_DATABASE_NAME,
+  DATA_DATABASE_STORES_V1,
+} from "./dataDatabaseSchema.ts";
 import {
   artifactRowV2Schema,
   bookmarkRowV2Schema,

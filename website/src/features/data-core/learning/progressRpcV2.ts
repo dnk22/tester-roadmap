@@ -135,7 +135,7 @@ export const progressSummaryV2Schema = z
     );
   });
 
-const bootstrapSchema = z
+export const bootstrapSchema = z
   .strictObject({
     lessonStatusMap: statusMap,
     summary: progressSummaryV2Schema,

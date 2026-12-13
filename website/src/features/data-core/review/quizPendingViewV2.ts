@@ -1,6 +1,6 @@
 import type Dexie from "dexie";
 import { isExactSelection } from "../../../utils/exactSelection.ts";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
   type TargetOwnerFence,
@@ -73,6 +73,6 @@ export async function readTargetQuizPending(
     );
     return fence.isCurrent() ? result : cancelled;
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }

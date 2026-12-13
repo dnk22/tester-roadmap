@@ -294,11 +294,25 @@ try {
       "review/demo",
       "practice/demo",
     ]) {
-      const output = await readFile(
-        join(root, "dist", path, "index.html"),
-        "utf8",
-      );
-      assert.ok(!output.includes("data-pagefind-body"), path);
+      for (const language of ["", "/en"]) {
+        assert.equal(
+          (await page.goto(preview.url + language + "/" + path + "/")).status(),
+          404,
+          path,
+        );
+        await assert.rejects(
+          readFile(
+            join(
+              root,
+              "dist",
+              language === "" ? "." : "en",
+              path,
+              "index.html",
+            ),
+          ),
+          { code: "ENOENT" },
+        );
+      }
     }
     const index = JSON.parse(
       await readFile(join(root, "dist/pagefind/pagefind-entry.json"), "utf8"),

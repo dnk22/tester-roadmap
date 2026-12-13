@@ -1,14 +1,10 @@
 import { useEffect, useState } from "react";
 import { currentLocale } from "./client.ts";
-import { LOCALE_CHANGED, type Locale } from "./locales.ts";
+import type { Locale } from "./locales.ts";
 
+/** For isolated interactive fixtures that do not receive host props. */
 export function useLocale(): Locale {
   const [locale, setLocale] = useState<Locale>("vi");
-  useEffect(() => {
-    const update = () => setLocale(currentLocale());
-    update();
-    window.addEventListener(LOCALE_CHANGED, update);
-    return () => window.removeEventListener(LOCALE_CHANGED, update);
-  }, []);
+  useEffect(() => setLocale(currentLocale()), []);
   return locale;
 }

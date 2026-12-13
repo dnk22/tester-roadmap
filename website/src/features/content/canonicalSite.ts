@@ -1,9 +1,14 @@
-import { localeFromPath } from "../../i18n/routing.ts";
+import { localeFromPath, pathForLocale } from "../../i18n/routing.ts";
 import type { Locale } from "../../i18n/locales.ts";
 import { t } from "../../i18n/messages.ts";
 import type { ContentKind } from "./contentSchemas.ts";
 import { createContentRegistryFromValidated } from "./contentRegistry.ts";
-import { areaPath, chapterQuizPath, learningPath } from "./contentRoutes.ts";
+import {
+  areaPath,
+  chapterQuizPath,
+  learningPath,
+  retiredContentPaths,
+} from "./contentRoutes.ts";
 import { validateContent } from "./validateContent.ts";
 import {
   buildContentManifest,
@@ -134,7 +139,15 @@ export function buildCanonicalSite(input: {
   const englishRoutes = routesForLocale("en");
   // Reserve also the paths that must not emit. A generic document at an
   // archived/draft URL would otherwise look like a covered canonical route.
-  const owners = [...(input.otherRoutes ?? [])];
+  const owners = [
+    ...(input.otherRoutes ?? []),
+    ...retiredContentPaths.flatMap((path) =>
+      (["vi", "en"] as const).map((locale) => ({
+        path: pathForLocale(path, locale),
+        owner: "Retired route",
+      })),
+    ),
+  ];
   const {
     domain: domains,
     module: modules,

@@ -5,7 +5,7 @@ import {
   type AssessmentDefinition,
 } from "../../practice/registry/assessPracticeV2.ts";
 import { jsonBytes, PRACTICE_RESULT_BYTES } from "../history/historyV2.ts";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
   type TargetOwnerFence,
@@ -140,7 +140,7 @@ export async function restoreTargetPracticeDraft(
     return fence.isCurrent() ? { ok: true, value: result } : cancelled;
   } catch (error) {
     return fence.isCurrent()
-      ? { ok: false, reason: learningStorageError(error) }
+      ? { ok: false, reason: targetStorageError(error) }
       : cancelled;
   }
 }
@@ -210,7 +210,7 @@ export async function writeTargetPracticeDraft(input: {
     return fence.isCurrent() ? result : cancelled;
   } catch (error) {
     return fence.isCurrent()
-      ? { ok: false, reason: learningStorageError(error) }
+      ? { ok: false, reason: targetStorageError(error) }
       : cancelled;
   }
 }

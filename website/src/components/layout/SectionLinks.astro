@@ -2,7 +2,6 @@
 import {
   localeFromPath,
   pathForLocale,
-  usesRoutedLocale,
   withoutLocale,
 } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
@@ -13,39 +12,14 @@ import {
   FlaskConical,
   ChartNoAxesCombined,
 } from "@lucide/astro";
-import {
-  getRelatedLinks,
-  getSection,
-  SECTIONS,
-} from "../../config/navigation.ts";
-
 import { canonicalSections } from "../../config/canonicalNavigation.ts";
+
 const path = Astro.url.pathname;
 const locale = localeFromPath(path);
 const canonicalArea = Astro.locals.canonicalArea;
-const useCanonical = usesRoutedLocale(path, canonicalArea);
-const section = getSection(path);
-const content = Astro.locals.testerContent;
-const lesson = content?.learn.find(({ href }) => href === path);
-const review = content?.review.find(({ href }) => href === path);
-const practice = content?.practice.find(({ href }) => href === path);
-const lessonIds = lesson
-  ? [lesson.data.lessonId]
-  : review?.data.lessonId
-    ? [review.data.lessonId]
-    : (practice?.data.lessonIds ?? []);
-const phase =
-  lesson?.data.phaseId ??
-  review?.phaseId ??
-  practice?.phaseId ??
-  content?.phases.find(
-    ({ id }) => content.phasePages[section?.id ?? "learn"][id] === path,
-  )?.id;
-const links = content ? getRelatedLinks(lessonIds, content, phase) : {};
 const icons = {
   quizzes: ClipboardList,
   learn: BookOpen,
-  review: ClipboardList,
   practice: FlaskConical,
 };
 ---
@@ -55,31 +29,18 @@ const icons = {
   data-ui-aria="navigation"
   class="section-links"
 >
-  {useCanonical
-    ? Object.entries(canonicalSections).map(([id, { label, href }]) => {
-        const Icon = icons[id as keyof typeof canonicalSections];
-        return (
-          <a
-            href={pathForLocale(href, locale)}
-            aria-current={canonicalArea === id ? "true" : undefined}
-          >
-            <Icon size={17} aria-hidden="true" />
-            <UiText k={label} />
-          </a>
-        );
-      })
-    : SECTIONS.map(({ id, href }) => {
-        const Icon = icons[id];
-        return (
-          <a
-            href={id === section?.id ? href : (links[id] ?? href)}
-            aria-current={id === section?.id ? "true" : undefined}
-          >
-            <Icon size={17} aria-hidden="true" />
-            <UiText k={id} />
-          </a>
-        );
-      })}
+  {Object.entries(canonicalSections).map(([id, { label, href }]) => {
+    const Icon = icons[id as keyof typeof canonicalSections];
+    return (
+      <a
+        href={pathForLocale(href, locale)}
+        aria-current={canonicalArea === id ? "true" : undefined}
+      >
+        <Icon size={17} aria-hidden="true" />
+        <UiText k={label} />
+      </a>
+    );
+  })}
   <a
     href={pathForLocale("/progress/", locale)}
     aria-current={withoutLocale(path) === "/progress/" ? "true" : undefined}

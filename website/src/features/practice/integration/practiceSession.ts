@@ -47,7 +47,7 @@ const cancelled = { ok: false, reason: "CANCELLED" } as const;
 
 export type PracticeOwnerSource = {
   db: Dexie;
-  client: Pick<SupabaseClient, "schema">;
+  client?: Pick<SupabaseClient, "schema">;
   fence: TargetOwnerFence;
   sessionOwner(): string | null;
   contentCompatible(definition: AssessmentDefinition): boolean;
@@ -83,17 +83,21 @@ export function createTargetPracticeSession(
   const practiceId = definition.id;
   const engine = resolvePracticePersistence(definition);
   const current = () =>
-    fence.isCurrent() && Boolean(engine) && input.contentCompatible(definition);
+    fence.isCurrent() &&
+    (!account || Boolean(client)) &&
+    Boolean(engine) &&
+    input.contentCompatible(definition);
   const local = guestPracticeAccessV2({ db, fence, practiceId, now });
-  const remote = userId
-    ? accountPracticeAccessV2({
-        client,
-        practiceId,
-        userId,
-        generation: fence.generation,
-        isCurrent: fence.isCurrent,
-      })
-    : undefined;
+  const remote =
+    userId && client
+      ? accountPracticeAccessV2({
+          client,
+          practiceId,
+          userId,
+          generation: fence.generation,
+          isCurrent: fence.isCurrent,
+        })
+      : undefined;
   const reads = remote ?? local;
 
   async function bounded<T>(

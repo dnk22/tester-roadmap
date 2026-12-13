@@ -17,6 +17,7 @@ try {
     "safeUpgrade",
     "targetOwnerBoundary",
     "targetAuthRegistration",
+    "commonRegistryPending",
     "refusesIncompatible",
     "freshAndQueue",
     "guestGradeFallback",

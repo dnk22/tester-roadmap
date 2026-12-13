@@ -2,32 +2,37 @@
 import {
   localeFromPath,
   pathForLocale,
-  usesRoutedLocale,
   withoutLocale,
 } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
 import UiText from "../ui/UiText.astro";
 import { X } from "@lucide/astro";
 import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
-import { getSection } from "../../config/navigation.ts";
 import ContentToolbar from "./ContentToolbar.astro";
 import SectionLinks from "./SectionLinks.astro";
 
+import { loadCanonicalSite } from "../../features/content/loadCanonicalSite.ts";
+import { buildBrowserRuntimeCatalog } from "../../features/data-core/runtimeCatalogV2.ts";
 const path = Astro.url.pathname;
 const locale = localeFromPath(path);
 const { hasSidebar } = Astro.locals.starlightRoute;
-const section = getSection(Astro.url.pathname);
 const canonical = Astro.locals.canonicalArea;
 const bare = ["/login/", "/register/"].includes(withoutLocale(path));
 const home = withoutLocale(path) === "/";
-const routed = usesRoutedLocale(path, canonical);
+const runtimeContent = buildBrowserRuntimeCatalog(
+  await loadCanonicalSite(),
+  locale,
+);
 ---
 
 <div
   class="tester-shell"
   data-shell
-  data-routed-locale={routed ? locale : undefined}
-  data-section={canonical ?? section?.id}
+  data-runtime-content={
+    runtimeContent ? JSON.stringify(runtimeContent) : undefined
+  }
+  data-routed-locale={locale}
+  data-section={canonical}
 >
   <header class="shell-header">
     <slot name="header" />
@@ -54,14 +59,41 @@ const routed = usesRoutedLocale(path, canonical);
       </div>
     )}
     <div class="shell-body">
-      {(section || canonical) && <ContentToolbar section={section} />}
-      {!canonical &&
-        (section || Astro.url.pathname === "/getting-started/") && (
-          <p data-locale-fallback hidden lang="en">
-            Learning content and questions are currently available in
-            Vietnamese.
-          </p>
-        )}
+      {canonical && <ContentToolbar />}
+      <aside
+        class="tl-alert tl-alert-warning"
+        data-runtime-blocked
+        hidden
+        role="status"
+      >
+        <UiText k="runtimeStorageBlocked" />
+      </aside>
+      <aside
+        class="tl-alert tl-alert-warning"
+        data-runtime-queue-notice
+        hidden
+        role="status"
+      >
+        <p>
+          <UiText k="runtimePendingChangeFailed" />
+        </p>
+        <div class="tl-actions">
+          <button
+            type="button"
+            class="tl-button secondary"
+            data-runtime-queue-retry
+          >
+            <UiText k="runtimeRetryChange" />
+          </button>
+          <button
+            type="button"
+            class="tl-button outline"
+            data-runtime-queue-discard
+          >
+            <UiText k="runtimeDiscardChange" />
+          </button>
+        </div>
+      </aside>
       <slot />
     </div>
   </div>
@@ -86,10 +118,7 @@ const routed = usesRoutedLocale(path, canonical);
       <SectionLinks />
       <div data-drawer-tree></div>
       <div class="drawer-footer">
-        <a
-          href={pathForLocale("/login/", locale)}
-          data-login-return={routed ? "" : undefined}
-        >
+        <a href={pathForLocale("/login/", locale)} data-login-return>
           <UiText k="login" />
         </a>
         <SocialIcons />
@@ -101,8 +130,10 @@ const routed = usesRoutedLocale(path, canonical);
 <script>
   import { initializeShell } from "../../utils/shellClient.ts";
   import { initializeLocale } from "../../i18n/client.ts";
+  import { initializeTargetRuntimeUi } from "../../utils/targetRuntimeUi.ts";
   initializeShell();
   initializeLocale();
+  void initializeTargetRuntimeUi();
   for (const link of document.querySelectorAll<HTMLAnchorElement>(
     "[data-login-return]",
   )) {

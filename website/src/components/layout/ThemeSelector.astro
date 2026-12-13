@@ -53,7 +53,6 @@ const locale = localeFromPath(Astro.url.pathname);
   </Dropdown>
 </div>
 <script>
-  import { LOCALE_CHANGED } from "../../i18n/locales.ts";
   import { translate } from "../../i18n/client.ts";
   const root = document.querySelector<HTMLElement>("[data-theme-control]");
   const select = root?.querySelector<HTMLSelectElement>("select");
@@ -87,7 +86,6 @@ const locale = localeFromPath(Astro.url.pathname);
       }
     });
     select.addEventListener("change", update);
-    window.addEventListener(LOCALE_CHANGED, update);
     customElements.whenDefined("starlight-theme-select").then(update);
     update();
   }

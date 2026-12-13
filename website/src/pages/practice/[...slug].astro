@@ -1,47 +1,17 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
-import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import DemoDataPanel from "../../components/demo-data/DemoDataPanel.tsx";
-import DemoNotice from "../../components/common/DemoNotice.astro";
 import CanonicalPracticePage from "../../features/practice/catalog/CanonicalPracticePage.astro";
-import { getRouteSlug } from "../../config/navigation.ts";
 import { loadPracticeCatalog } from "../../features/practice/catalog/loadPracticeCatalog.ts";
 
 export const getStaticPaths = (async () => {
-  const { catalog, legacy } = await loadPracticeCatalog();
-  return [
-    ...legacy.map(({ href, data }) => ({
-      params: { slug: getRouteSlug(href, "practice") },
-      props: { kind: "legacy" as const, practice: data },
-    })),
-    ...catalog.routes.map((route) => ({
-      params: { slug: route.slug },
-      props: { kind: "canonical" as const, route },
-    })),
-  ];
+  const { catalog } = await loadPracticeCatalog();
+  return catalog.routes.map((route) => ({
+    params: { slug: route.slug },
+    props: { route },
+  }));
 }) satisfies GetStaticPaths;
-
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const props: Props = Astro.props;
-if (props.kind === "legacy" && props.practice.status !== "demo")
-  throw new Error(props.practice.id + " · expected legacy Demo.");
+const { route }: Props = Astro.props;
 ---
 
-{props.kind === "canonical" ? (
-  <CanonicalPracticePage route={props.route} />
-) : (
-  <StarlightPage
-    frontmatter={{
-      title: props.practice.title,
-      description: props.practice.description,
-      tableOfContents: false,
-      pagefind: false,
-    }}
-  >
-    <DemoNotice />
-    <section aria-labelledby="demo-workspace">
-      <h2 id="demo-workspace">Không gian thực hành</h2>
-      <DemoDataPanel page="practice" client:load />
-    </section>
-  </StarlightPage>
-)}
+<CanonicalPracticePage {route} />

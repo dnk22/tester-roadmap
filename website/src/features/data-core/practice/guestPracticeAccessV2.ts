@@ -7,7 +7,7 @@ import type {
 } from "../dataContracts.ts";
 import { attemptBoundary, attemptPage } from "../history/attemptCursor.ts";
 import { ARTIFACT_BYTES, jsonBytes } from "../history/historyV2.ts";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
   type TargetOwnerFence,
@@ -97,7 +97,7 @@ export function guestPracticeAccessV2({
       );
       return active.isCurrent() ? result : cancelled;
     } catch (error) {
-      return { ok: false, reason: learningStorageError(error) };
+      return { ok: false, reason: targetStorageError(error) };
     }
   }
   async function mutate(
@@ -143,7 +143,7 @@ export function guestPracticeAccessV2({
       );
       return fence.isCurrent() ? reply : cancelled;
     } catch (error) {
-      return { ok: false, reason: learningStorageError(error) };
+      return { ok: false, reason: targetStorageError(error) };
     }
   }
 

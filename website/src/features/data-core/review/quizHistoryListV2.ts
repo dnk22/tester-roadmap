@@ -15,7 +15,7 @@ import {
   attemptPage,
 } from "../history/attemptCursor.ts";
 import { guestQuizRowSchema } from "../history/historyV2.ts";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
   type TargetOwnerFence,
@@ -190,7 +190,7 @@ export function createTargetGuestQuizHistory(
       return active.isCurrent() ? result : cancelledGuest;
     } catch (error) {
       return active.isCurrent()
-        ? { ok: false, reason: learningStorageError(error) }
+        ? { ok: false, reason: targetStorageError(error) }
         : cancelledGuest;
     }
   }

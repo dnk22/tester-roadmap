@@ -24,6 +24,10 @@ import {
   type GuestQuizRowV2,
 } from "../../../src/features/data-core/history/historyV2.ts";
 import { admitTargetMutation } from "../../../src/features/data-core/sync/pendingV2.ts";
+import {
+  createTargetRegistryQueue,
+  enqueueTargetRegistryMutation,
+} from "../../../src/features/data-core/sync/registryQueueV2.ts";
 
 import {
   dispatchOneTargetAccountQuiz,
@@ -288,6 +292,130 @@ async function targetAuthRegistration() {
     return "real IndexedDB/Auth boundary: atomic Guest capture, one-shot import and explicit pending discard";
   } finally {
     host.close();
+    view.close();
+  }
+}
+
+async function commonRegistryPending() {
+  const view = target();
+  await view.open();
+  try {
+    await metadata(view, accountOwner, 2);
+    const fence: TargetOwnerFence = {
+      ownerKey: accountOwner,
+      generation,
+      isCurrent: () => true,
+    };
+    const first = id(701),
+      second = id(702);
+    check(
+      (
+        await enqueueTargetRegistryMutation(
+          view,
+          fence,
+          {
+            kind: "OPEN_LESSON",
+            input: { operationId: first, lessonId: "lesson-1" },
+          },
+          clock,
+        )
+      ).ok,
+      "lesson registry operation not queued",
+    );
+    check(
+      (
+        await enqueueTargetRegistryMutation(
+          view,
+          fence,
+          {
+            kind: "OPEN_PRACTICE",
+            input: { operationId: second, practiceId: "practice-1" },
+          },
+          clock + 1,
+        )
+      ).ok,
+      "practice registry operation not queued",
+    );
+
+    let online = false,
+      tick = clock + 1;
+    const sent: string[] = [];
+    const queue = createTargetRegistryQueue(view, fence, {
+      online: () => online,
+      now: () => tick,
+      send: async (operation) => {
+        sent.push(operation.input.operationId);
+        return sent.length === 1
+          ? { ok: false, reason: "RATE_LIMITED" }
+          : { ok: true, value: { confirmed: true } };
+      },
+      retryAfter: () => clock + 7000,
+      scopes: (operation) =>
+        operation.kind === "OPEN_LESSON"
+          ? [{ scopeType: "LESSON", scopeId: "lesson-1" }]
+          : [],
+    });
+    const cacheSpec = {
+      userId: account,
+      generation,
+      family: "lesson-status-map" as const,
+      contentDigest: "a".repeat(64),
+      bankRevision: "1",
+    };
+    for (const scopeId of ["lesson-1", "other-lesson"]) {
+      const key = targetCacheKey({
+        ...cacheSpec,
+        scope: { scopeType: "LESSON", scopeId },
+      });
+      check(key, "fixture cache key");
+      await view.table("accountCache").put({
+        userId: account,
+        cacheKey: key.cacheKey,
+        schemaVersion: 2,
+        data: {},
+        updatedAt: clock,
+        expiresAt: clock + 86_400_000,
+      });
+    }
+    const offline = await queue.dispatch();
+    check(
+      offline.ok && !offline.value && sent.length === 0,
+      "offline must not affect the only FIFO head",
+    );
+    online = true;
+    const rate = await queue.dispatch();
+    check(
+      !rate.ok && rate.reason === "RATE_LIMITED",
+      "did not record an actual rate failure",
+    );
+    tick = clock + 6999;
+    const waiting = await queue.dispatch();
+    check(
+      waiting.ok && waiting.value === null && sent.join(",") === first,
+      "scheduled Retry-After was bypassed",
+    );
+    tick = clock + 7000;
+    const confirmation = await queue.dispatch();
+    check(
+      confirmation.ok &&
+        confirmation.value?.operationId === first &&
+        confirmation.value.cacheKeys.length === 1,
+      "confirmed result did not invalidate the exact affected scope",
+    );
+    const next = await queue.dispatch();
+    check(
+      next.ok &&
+        next.value?.operationId === second &&
+        sent.join(",") === [first, first, second].join(","),
+      "FIFO or operation identity changed",
+    );
+    check(
+      (await view.table("pendingOperations").count()) === 0 &&
+        (await view.table("accountCache").count()) === 1,
+      "affected-only invalidation erased unrelated data",
+    );
+    return "same-ID registry retry follows FIFO, Retry-After and exact cache scope";
+  } finally {
     view.close();
   }
 }
@@ -1951,6 +2079,7 @@ Object.assign(window, {
     safeUpgrade,
     targetOwnerBoundary,
     targetAuthRegistration,
+    commonRegistryPending,
     refusesIncompatible,
     freshAndQueue,
     seedGuestQuizRace,

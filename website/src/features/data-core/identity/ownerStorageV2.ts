@@ -24,6 +24,8 @@ export class TargetOwnerStorageError extends Error {
   }
 }
 
+export class TargetPendingWorkRemains extends Error {}
+
 const identifiers = [
   "schemaVersion",
   "activeOwner",
@@ -127,13 +129,21 @@ export function createTargetOwnerStorage(
     async begin<T>(
       before: TargetOwnerState,
       capture?: (tx: Transaction) => Promise<T>,
+      requireEmptyPending = false,
     ) {
       const barrier = rotate(before.generation);
-      const tables = capture
-        ? ["metadata", ...targetGuestBusinessStores]
-        : ["metadata"];
+      const tables = [
+        "metadata",
+        ...(capture ? targetGuestBusinessStores : []),
+        ...(requireEmptyPending ? ["pendingOperations"] : []),
+      ];
       return db.transaction("rw", tables, async (tx) => {
         await claim(tx, before);
+        if (
+          requireEmptyPending &&
+          (await tx.table("pendingOperations").count()) !== 0
+        )
+          throw new TargetPendingWorkRemains();
         if (capture && !before.activeOwner?.startsWith("guest:"))
           throw new TargetOwnerStorageError("STALE_OWNER");
         const snapshot = capture ? await capture(tx) : undefined;

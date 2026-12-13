@@ -4,16 +4,12 @@ import {
   pathForLocale,
   withoutLocale,
 } from "../../i18n/routing.ts";
-import { getSiteContent } from "../../utils/siteContent.ts";
 import { catalogTaxonomy } from "../content/catalogFilters.ts";
 import { loadPracticeCatalog } from "../practice/catalog/loadPracticeCatalog.ts";
 import type { ReturnRoutes } from "./routedAuth.ts";
 
 async function collect(): Promise<ReturnRoutes> {
-  const [{ site, catalog, legacy }, content] = await Promise.all([
-    loadPracticeCatalog(),
-    getSiteContent(),
-  ]);
+  const { site, catalog } = await loadPracticeCatalog();
   const global = localizedShellPaths.filter(
     (path) => !["/login/", "/register/", "/404/"].includes(path),
   );
@@ -26,9 +22,6 @@ async function collect(): Promise<ReturnRoutes> {
       ...catalog.englishRoutes,
     ].map(({ path }) => path),
     ...site.staticRouteOwners.map(({ path }) => path),
-    ...legacy.map(({ href }) => href),
-    ...content.review.map(({ href }) => href),
-    "/review/",
   ];
   const paths = [...new Set(candidates)].filter(
     (path) => !["/login/", "/register/", "/404/"].includes(withoutLocale(path)),

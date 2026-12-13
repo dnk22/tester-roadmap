@@ -50,3 +50,14 @@ export function filteredAreaPath(
   const query = params.toString();
   return areaPath(area, locale) + (query ? "?" + query : "");
 }
+
+/** Unapproved aliases must not resurrect routes removed at coordinated cutover. */
+export const retiredContentPaths = [
+  "/getting-started/",
+  "/roadmap/",
+  "/learn/demo/",
+  "/learn/demo-markdown/",
+  "/review/",
+  "/review/demo/",
+  "/practice/demo/",
+] as const;

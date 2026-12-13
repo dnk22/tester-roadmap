@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(git -C "$(dirname -- "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
+export LC_ALL=C DOCKER_HOST=unix:///var/run/docker.sock
+unset DOCKER_CONTEXT SUPABASE_STACK SUPABASE_SERVICES_HOSTNAME SUPABASE_ACCESS_TOKEN \
+  SUPABASE_DB_PASSWORD SUPABASE_PROJECT_ID SUPABASE_PROJECT_REF SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY
+export SUPABASE_EXPERIMENTAL_STACK_ENABLED=0
+umask 077
+
+dir=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/testerlab-browser-XXXXXXXX")
+project=$(basename "$dir" | tr '[:upper:]' '[:lower:]')
+export SUPABASE_HOME="$dir/home"
+export TESTERLAB_BROWSER_DB_CONTAINER="supabase_db_$project"
+[[ $TESTERLAB_BROWSER_DB_CONTAINER =~ ^supabase_db_testerlab-browser-[a-z0-9]{8}$ ]]
+mkdir -p "$SUPABASE_HOME" "$dir/supabase/migrations"
+cli() { npx --yes supabase@3.6.0 --workdir "$dir" "$@"; }
+started=false
+cleanup() {
+  local result=$?
+  if [[ $started == true ]]; then cli stop --no-backup >"$dir/stop.log" 2>&1 || result=1; fi
+  rm -rf -- "$dir"
+  exit "$result"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+read -r api_port db_port shadow_port < <(python3 - <<'PY'
+import socket
+sockets=[socket.socket() for _ in range(3)]
+for item in sockets:
+    item.bind(('0.0.0.0', 0))
+print(' '.join(str(item.getsockname()[1]) for item in sockets))
+PY
+)
+for port in "$api_port" "$db_port" "$shadow_port"; do
+  [[ $port =~ ^[0-9]+$ && $port -gt 1024 ]]
+done
+cat > "$dir/supabase/config.toml" <<CONFIG
+project_id = "$project"
+
+[api]
+enabled = true
+port = $api_port
+schemas = ["api"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = $db_port
+shadow_port = $shadow_port
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1"
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+CONFIG
+
+started=true
+# Keep the actual Auth, PostgREST and API gateway. No mocked services,
+# skipped health checks, fixture Supabase keys or linked project.
+if ! cli start --exclude realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor,mailpit > "$dir/start.log" 2>&1; then
+  echo 'Disposable Supabase failed to start the real Auth/API stack.' >&2
+  # A failed start can log credentials; emit only bounded status diagnostics.
+  grep -E 'failed|unhealthy|not a valid' "$dir/start.log" | grep -viE 'key|token|secret|password|postgres://' | tail -20 >&2 || true
+  exit 1
+fi
+pg_as_owner() {
+  docker exec --user postgres -i "$TESTERLAB_BROWSER_DB_CONTAINER" \
+    psql -XAtq -v ON_ERROR_STOP=1 -h /var/run/postgresql -U postgres -d postgres "$@"
+}
+pg_as_owner -f - < supabase/ci/assert-migration-role.sql
+sha256sum --strict --check supabase/ci/be-02-migrations.sha256
+sha256sum --strict --check supabase/ci/web-core-prefix.sha256
+cp -- supabase/migrations/*.sql "$dir/supabase/migrations/"
+cli migration up --local
+[[ "$(pg_as_owner -c 'select count(*) from supabase_migrations.schema_migrations')" == 21 ]]
+pg_as_owner -c "notify pgrst, 'reload schema';"
+# The production publication CLI requires the SQL connection itself to
+# report loopback, not a Docker NAT bridge. Give it a psql shim confined to
+# the named disposable container and that container's actual TCP port.
+internal_port="$(pg_as_owner -c 'show port;')"
+[[ $internal_port =~ ^[0-9]+$ ]]
+export TESTERLAB_BROWSER_INTERNAL_PORT="$internal_port"
+mkdir "$dir/bin"
+cat > "$dir/bin/psql" <<'PSQL'
+#!/usr/bin/env bash
+set -euo pipefail
+[[ ${TESTERLAB_BROWSER_DB_CONTAINER:-} =~ ^supabase_db_testerlab-browser-[a-z0-9]{8}$ ]]
+[[ ${PGHOST:-} == 127.0.0.1 && ${PGPORT:-} == "$TESTERLAB_BROWSER_INTERNAL_PORT" ]]
+[[ ${PGUSER:-} == postgres && ${PGDATABASE:-} == postgres ]]
+[[ $# -eq 3 && $1 == -XAtqw && $2 == -v && $3 == ON_ERROR_STOP=1 ]]
+exec docker exec --user postgres -i -e "PGPASSWORD=${PGPASSWORD:-}" -e "PGOPTIONS=${PGOPTIONS:-}" \
+  "$TESTERLAB_BROWSER_DB_CONTAINER" psql -h 127.0.0.1 -p "$PGPORT" -U postgres -d postgres "$@"
+PSQL
+chmod 700 "$dir/bin/psql"
+export PATH="$dir/bin:$PATH"
+
+# Machine-readable local status includes other variables never passed on.
+# Only pass the disposable web publishable key and ordinary migration login.
+cli status --output json --override-name 'api.url=CI_API,db.url=CI_DB,auth.publishable_key=CI_PUBLIC_KEY' >"$dir/status.json" 2>"$dir/status.log"
+node --input-type=module - "$dir/status.json" "$api_port" "$db_port" "$internal_port" > "$dir/browser.env" <<'NODE'
+import {readFileSync} from "node:fs";
+const [file,wantedApi,wantedDb,internalPort] = process.argv.slice(2);
+const state = JSON.parse(readFileSync(file,"utf8"));
+const [api,db,key] = [state.CI_API ?? state.API_URL ?? state.api?.url,
+  state.CI_DB ?? state.DB_URL ?? state.db?.url,
+  state.CI_PUBLIC_KEY ?? state.PUBLISHABLE_KEY ?? state.auth?.publishable_key];
+let a, d;
+try { a = new URL(api); d = new URL(db); }
+catch { throw new Error("Invalid local endpoint."); }
+if (a.href!==`http://127.0.0.1:${wantedApi}/` || d.hostname!=="127.0.0.1" ||
+    d.port!==wantedDb || d.pathname!=="/postgres" || d.username!=="postgres" ||
+    !/^sb_publishable_[A-Za-z0-9_-]+$/u.test(key))
+  throw new Error("Unexpected local API, database or publishable key.");
+d.port=internalPort;
+d.search="";
+d.hash="";
+console.log(a.origin);
+console.log(d.href);
+console.log(key);
+NODE
+mapfile -t values < "$dir/browser.env"
+[[ ${#values[@]} -eq 3 ]]
+export TESTERLAB_BROWSER_API_URL="${values[0]}"
+export TESTERLAB_BROWSER_DB_URL="${values[1]}"
+export TESTERLAB_BROWSER_PUBLISHABLE_KEY="${values[2]}"
+export TESTERLAB_DISPOSABLE_REAL_STACK=1
+cd website
+node tests/fixtures/wc-int-01/smoke-real-stack.mjs

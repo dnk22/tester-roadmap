@@ -10,12 +10,10 @@ import { sourceRevisionSchema } from "../../src/features/content/manifest/conten
 
 const inputId = "virtual:testerlab/canonical-input";
 const resolvedId = "\0" + inputId;
-const legacyPractice = "content/practices/demo-range.json";
 
-async function sources(root, pattern, parse, exclude) {
+async function sources(root, pattern, parse) {
   const results = [];
   for await (const source of glob(pattern, { cwd: root })) {
-    if (source === exclude) continue;
     const body = await readFile(join(root, source), "utf8");
     try {
       results.push({ source, data: parse(body) });
@@ -36,7 +34,7 @@ export async function readCanonicalSources(root) {
       (body) => parseFrontmatter(body).frontmatter,
     ),
     sources(root, "content/assessments/**/*.json", JSON.parse),
-    sources(root, "content/practices/**/*.json", JSON.parse, legacyPractice),
+    sources(root, "content/practices/**/*.json", JSON.parse),
   ]);
   return { content, assessments, practices };
 }

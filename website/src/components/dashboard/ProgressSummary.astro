@@ -18,34 +18,36 @@ interface Props {
   showLink?: boolean;
 }
 const { catalog, confirmed, showLink = true } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
 const rows = confirmedProgressRows(catalog, confirmed);
 ---
 
-<Card class="progress-summary" aria-labelledby="dashboard-progress-title">
+<Card
+  class="progress-summary"
+  aria-labelledby="dashboard-progress-title"
+  data-runtime-progress
+>
   <h2 id="dashboard-progress-title">
     <ChartNoAxesCombined size={19} aria-hidden="true" />
     <UiText k="yourProgress" />
   </h2>
-  {!confirmed && (
-    <p>
-      <UiText k="canonicalProgressUnavailable" />
-    </p>
-  )}
+  <p data-runtime-progress-note hidden={!!confirmed}>
+    <UiText k="canonicalProgressUnavailable" />
+  </p>
   {rows.map(({ message, total, current, label }) => (
-    <div class="metric">
+    <div class="metric" data-runtime-metric={message}>
       <div class="metric-label">
         <UiText k={message} />
-        <strong>{label}</strong>
+        <strong data-runtime-value>{label}</strong>
       </div>
-      {total !== null && current !== null && (
-        <ProgressBar
-          label={t(message, "vi")}
-          data-ui-aria={message}
-          value={current}
-          max={Math.max(total, 1)}
-          aria-valuetext={label}
-        />
-      )}
+      <ProgressBar
+        label={t(message, locale)}
+        data-ui-aria={message}
+        hidden={total === null || current === null}
+        value={current ?? 0}
+        max={Math.max(total ?? 1, 1)}
+        aria-valuetext={label}
+      />
     </div>
   ))}
   {showLink && (
@@ -84,6 +86,10 @@ const rows = confirmedProgressRows(catalog, confirmed);
     display: flex;
     justify-content: space-between;
     gap: 8px;
+  }
+  [data-runtime-progress-note][hidden],
+  :global([data-runtime-metric] progress[hidden]) {
+    display: none;
   }
   .metric-label strong {
     flex-shrink: 0;

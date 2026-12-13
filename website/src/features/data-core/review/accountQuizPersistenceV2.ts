@@ -1,3 +1,4 @@
+import { bumpTargetReadEpoch } from "../sync/readEpochV2.ts";
 import type { Dexie, Transaction } from "dexie";
 import { isExactSelection } from "../../../utils/exactSelection.ts";
 import {
@@ -6,7 +7,7 @@ import {
 } from "../../quiz/core/quizSchemas.ts";
 import { ASSIGNMENT_BYTES, jsonBytes } from "../history/historyV2.ts";
 import { isOperationId } from "../learning/lessonContract.ts";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
   type TargetOwnerFence,
@@ -22,7 +23,7 @@ import {
   type TargetCacheRow,
 } from "../sync/cacheV2.ts";
 import type { TargetDataError, TargetDataResult } from "../sync/errorsV2.ts";
-import { tryBrowserQueueLock } from "../sync/pendingWorker.ts";
+import { tryBrowserQueueLock } from "../sync/queueLock.ts";
 import { planPendingRetry } from "../sync/retryPolicy.ts";
 import {
   admitTargetMutation,
@@ -107,7 +108,7 @@ export async function enqueueTargetAccountQuiz(
             : "VALIDATION_ERROR",
     };
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }
 
@@ -212,7 +213,7 @@ export async function claimTargetAccountQuiz(
       },
     );
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }
 
@@ -364,6 +365,7 @@ export async function reconcileTargetAccountQuiz(
             .table("quizDrafts")
             .delete([fence.ownerKey, stillMatching.draftKey]);
         await pending.delete(claim.row.operationId);
+        await bumpTargetReadEpoch(tx);
         await assertTargetOwner(tx, fence);
         return {
           ok: true,
@@ -375,7 +377,7 @@ export async function reconcileTargetAccountQuiz(
       },
     );
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }
 
@@ -525,7 +527,7 @@ export async function dispatchOneTargetAccountQuiz(input: {
     );
     return worked ?? idle;
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }
 
@@ -641,6 +643,6 @@ export async function disposeFailedTargetAccountQuiz(input: {
     );
     return fence.isCurrent() ? (result ?? cancelled) : cancelled;
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }

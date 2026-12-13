@@ -7,7 +7,7 @@ import {
   quizPrunePlan,
   type GuestQuizRowV2,
 } from "../history/historyV2.ts";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import { confirmedDesignatedPass } from "../learning/progressV2.ts";
 import {
   assertTargetOwner,
@@ -375,7 +375,7 @@ export async function submitTargetGuestQuiz(input: {
     return fence.isCurrent() ? completed : cancelled;
   } catch (error) {
     return fence.isCurrent()
-      ? { ok: false, reason: learningStorageError(error) }
+      ? { ok: false, reason: targetStorageError(error) }
       : cancelled;
   }
 }

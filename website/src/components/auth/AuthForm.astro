@@ -141,7 +141,7 @@ import {
     registerWithData,
     signInWithData,
   } from "../../features/data-core/identity/dataAuth.ts";
-  import { LOCALE_CHANGED, normalizeLocale } from "../../i18n/locales.ts";
+  import { normalizeLocale } from "../../i18n/locales.ts";
   import { pathForLocale } from "../../i18n/routing.ts";
   import {
     routedReturnPath,
@@ -221,8 +221,15 @@ import {
       show("authPending");
       const result =
         registration && "displayName" in input.value
-          ? await registerWithData(input.value, () =>
-              window.confirm(translate("importLimit")),
+          ? await registerWithData(input.value, (plan) =>
+              window.confirm(
+                plan.status === "compact"
+                  ? translate("importCompactConfirm").replace(
+                      "{count}",
+                      String(plan.removedSnapshots),
+                    )
+                  : translate("importLimit"),
+              ),
             )
           : await signInWithData(input.value);
       if (result.ok && auth.store.getState().status === "authenticated") {
@@ -246,7 +253,6 @@ import {
     });
     password.addEventListener("input", validateConfirmation);
     confirmation?.addEventListener("input", validateConfirmation);
-    window.addEventListener(LOCALE_CHANGED, validateConfirmation);
     auth.store.subscribe((state) => {
       if (state.status === "authenticated" && !pending)
         location.replace(returnPath);

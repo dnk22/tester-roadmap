@@ -1,0 +1,275 @@
+import { currentLocale } from "../i18n/client.ts";
+import type { RegistryPendingNotice } from "../features/data-core/sync/registryQueueV2.ts";
+import { t } from "../i18n/messages.ts";
+import { pathForLocale } from "../i18n/routing.ts";
+import { confirmedProgressRows } from "../components/dashboard/confirmedProgress.ts";
+import { createTargetGuestLesson } from "../features/data-core/learning/guestLessonV2.ts";
+import {
+  createOwnerProgress,
+  type OwnerProgressView,
+} from "../features/data-core/learning/progressOwnerV2.ts";
+import { createTargetProgressRpc } from "../features/data-core/learning/progressRpcV2.ts";
+import {
+  getTargetRuntime,
+  TARGET_CONFIRMED_CHANGED,
+  TARGET_OWNER_CHANGED,
+} from "../features/data-core/startTargetRuntimeV2.ts";
+
+type Trigger = "bootstrap" | "focus" | "reconnect";
+type LessonState = {
+  status: "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+  bookmarked: boolean;
+};
+const statusText = {
+  NOT_STARTED: "runtimeLessonNotStarted",
+  IN_PROGRESS: "runtimeLessonInProgress",
+  COMPLETED: "runtimeLessonCompleted",
+} as const;
+
+export async function initializeTargetRuntimeUi() {
+  const initialized = await getTargetRuntime();
+  if (!initialized) {
+    const blocked = document.querySelector<HTMLElement>(
+      "[data-runtime-blocked]",
+    );
+    if (blocked && document.querySelector("[data-runtime-content]"))
+      blocked.hidden = false;
+    return;
+  }
+  const runtime = initialized;
+  const locale = currentLocale();
+  const progressNodes = [
+    ...document.querySelectorAll<HTMLElement>("[data-runtime-progress]"),
+  ];
+  const resume = document.querySelector<HTMLElement>("[data-runtime-resume]");
+  const lesson = document.querySelector<HTMLElement>("[data-runtime-lesson]");
+  const lessonId = lesson?.dataset.runtimeLesson;
+  const lessonStatus = lesson?.querySelector<HTMLElement>(
+    "[data-runtime-lesson-status]",
+  );
+  const marked = lesson?.querySelector<HTMLButtonElement>(
+    "[data-runtime-lesson-bookmark]",
+  );
+  const notice = document.querySelector<HTMLElement>(
+    "[data-runtime-queue-notice]",
+  );
+  const retry = notice?.querySelector<HTMLButtonElement>(
+    "[data-runtime-queue-retry]",
+  );
+  const discard = notice?.querySelector<HTMLButtonElement>(
+    "[data-runtime-queue-discard]",
+  );
+  let latestFailure: RegistryPendingNotice | undefined;
+  let unwatchQueue: (() => void) | undefined;
+  function showFailure(value?: RegistryPendingNotice) {
+    latestFailure = value;
+    if (notice) notice.hidden = !value;
+    if (retry) retry.hidden = !value?.retryable;
+  }
+  const publicTotals = {
+    lessons: runtime.content.lessons.length,
+    practices: runtime.content.practices.length,
+  };
+
+  function displayProgress(view?: OwnerProgressView) {
+    for (const root of progressNodes) {
+      const note = root.querySelector<HTMLElement>(
+        "[data-runtime-progress-note]",
+      );
+      if (note) {
+        note.hidden = !!view && !view.cached;
+        note.textContent = t(
+          view?.cached
+            ? "runtimeProgressCached"
+            : "canonicalProgressUnavailable",
+          locale,
+        );
+      }
+      for (const row of confirmedProgressRows(publicTotals, view?.summary)) {
+        const metric = root.querySelector(
+          `[data-runtime-metric="${row.message}"]`,
+        );
+        const label = metric?.querySelector("[data-runtime-value]");
+        if (label) label.textContent = row.label;
+        const progress = metric?.querySelector("progress");
+        if (progress) {
+          progress.hidden = row.current === null || row.total === null;
+          progress.max = Math.max(row.total ?? 1, 1);
+          progress.value = row.current ?? 0;
+          progress.setAttribute("aria-valuetext", row.label);
+        }
+      }
+    }
+    if (!resume) return;
+    const current = view?.lastAccessedLessonId
+      ? runtime.index.lessons.get(view.lastAccessedLessonId)
+      : undefined;
+    const title = resume.querySelector<HTMLElement>(
+      "[data-runtime-resume-title]",
+    );
+    if (title) {
+      title.textContent = current?.title ?? t("canonicalDiscover", locale);
+      title.lang = current?.contentLocale ?? locale;
+    }
+    const description = resume.querySelector<HTMLElement>(
+      "[data-runtime-resume-description]",
+    );
+    if (description) description.hidden = !!current;
+    const link = resume.querySelector<HTMLAnchorElement>(
+      "[data-canonical-resume]",
+    );
+    if (!link) return;
+    link.href = current?.href ?? pathForLocale("/learn/", locale);
+    const text = link.querySelector("[data-ui-text]");
+    if (text)
+      text.textContent = t(
+        current ? "continueLearn" : "canonicalDiscover",
+        locale,
+      );
+  }
+  let lessonModel: LessonState | undefined;
+  let lessonBusy = false;
+  function displayLesson(model?: LessonState) {
+    lessonModel = model;
+    if (lesson) lesson.hidden = !model;
+    if (lessonStatus)
+      lessonStatus.textContent = model
+        ? t(statusText[model.status], locale)
+        : "";
+    if (marked) {
+      marked.disabled = !model || lessonBusy;
+      marked.setAttribute("aria-pressed", String(model?.bookmarked ?? false));
+    }
+  }
+
+  let generation = 0;
+  let selected: ReturnType<typeof runtime.owner>;
+  let progress: ReturnType<typeof createOwnerProgress> | undefined;
+  let guestLesson: ReturnType<typeof createTargetGuestLesson> | undefined;
+  let token: string | undefined;
+  async function queryLesson(): Promise<LessonState | undefined> {
+    if (guestLesson) return guestLesson.read();
+    const owner = selected?.fence;
+    if (!owner?.isCurrent() || !lessonId || !runtime.client) return undefined;
+    const rpc = createTargetProgressRpc(
+      runtime.client,
+      runtime.content.expectation,
+      owner.isCurrent,
+    );
+    const [result, bookmark] = await Promise.all([
+      rpc.lessonStatus([lessonId]),
+      runtime.client
+        .schema("api")
+        .from("bookmarks")
+        .select("target_id")
+        .eq("target_type", "LESSON")
+        .eq("target_id", lessonId)
+        .maybeSingle(),
+    ]);
+    if (!owner.isCurrent() || !result.ok || bookmark.error) return undefined;
+    return {
+      status: result.value[lessonId] ?? "NOT_STARTED",
+      bookmarked: bookmark.data?.target_id === lessonId,
+    };
+  }
+
+  async function refresh(trigger: Trigger = "bootstrap") {
+    const current = ++generation,
+      owner = runtime.owner();
+    if (selected !== owner) {
+      progress?.dispose();
+      unwatchQueue?.();
+      showFailure();
+      selected = owner;
+      unwatchQueue = owner?.queue?.observeRegistryFailure(showFailure);
+      token = undefined;
+      guestLesson = undefined;
+      lessonBusy = false;
+      displayLesson();
+      displayProgress();
+      progress =
+        owner && (resume || progressNodes.length)
+          ? createOwnerProgress({
+              db: runtime.db,
+              client: runtime.client,
+              fence: owner.fence,
+              content: runtime.content,
+            })
+          : undefined;
+    }
+    if (!owner?.fence.isCurrent()) return;
+
+    if (lessonId && runtime.index.lessons.has(lessonId) && !token) {
+      token = crypto.randomUUID();
+      guestLesson = owner.fence.ownerKey.startsWith("guest:")
+        ? createTargetGuestLesson(runtime.db, owner.fence, lessonId)
+        : undefined;
+      const direct = guestLesson,
+        operationId = token;
+      if (direct)
+        await runtime.share(() => direct.open(operationId)).catch(() => {});
+      else
+        await owner.queue?.commit({
+          kind: "OPEN_LESSON",
+          input: { lessonId, operationId },
+        });
+    }
+    if (current !== generation || !owner.fence.isCurrent()) return;
+    const [latest, activity] = await Promise.all([
+      lessonId ? queryLesson() : undefined,
+      progress?.load(trigger),
+    ]);
+    if (current !== generation || !owner.fence.isCurrent()) return;
+    if (lessonId) displayLesson(latest);
+    if (progress) displayProgress(activity);
+  }
+
+  marked?.addEventListener("click", async () => {
+    const current = selected;
+    if (!lessonModel || lessonBusy || !lessonId || !current?.fence.isCurrent())
+      return;
+    const next = !lessonModel.bookmarked,
+      operationId = crypto.randomUUID();
+    lessonBusy = true;
+    marked.disabled = true;
+    const guest = guestLesson;
+    try {
+      if (guest) await runtime.share(() => guest.bookmark(operationId, next));
+      else
+        await current.queue?.commit({
+          kind: "SET_BOOKMARK",
+          input: {
+            operationId,
+            targetType: "LESSON",
+            targetId: lessonId,
+            bookmarked: next,
+          },
+        });
+    } finally {
+      lessonBusy = false;
+      void refresh();
+    }
+  });
+
+  retry?.addEventListener("click", () => {
+    if (latestFailure)
+      void selected?.queue?.disposeRegistryFailure(latestFailure.id, "retry");
+  });
+  discard?.addEventListener("click", () => {
+    if (
+      latestFailure &&
+      window.confirm(t("runtimeDiscardChangeConfirm", locale))
+    )
+      void selected?.queue?.disposeRegistryFailure(latestFailure.id, "discard");
+  });
+
+  const update = () => void refresh().catch(() => {});
+  window.addEventListener(TARGET_OWNER_CHANGED, update);
+  window.addEventListener(TARGET_CONFIRMED_CHANGED, update);
+  window.addEventListener("focus", () => void refresh("focus").catch(() => {}));
+  window.addEventListener(
+    "online",
+    () => void refresh("reconnect").catch(() => {}),
+  );
+  update();
+}

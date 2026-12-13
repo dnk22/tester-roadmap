@@ -68,13 +68,7 @@ try {
       );
     }
   }
-  for (const path of [
-    firstPath,
-    secondPath,
-    bothPath,
-    nonePath,
-    "/practice/demo/",
-  ])
+  for (const path of [firstPath, secondPath, bothPath, nonePath])
     assert.ok(files.includes(join(copy, "dist", path, "index.html")), path);
   for (const path of forbidden)
     assert.ok(!files.includes(join(copy, "dist", path, "index.html")), path);
@@ -174,14 +168,8 @@ try {
         .getAttribute("href"),
       "/learn/sample-topic/sample-chapter/reading/",
     );
-    assert.equal(
-      await page
-        .locator(
-          "[data-demo-data], iframe, astro-island[component-url*='SystemObservation']",
-        )
-        .count(),
-      0,
-    );
+    await page.locator(".practice-workspace").waitFor();
+    assert.equal(await page.locator("[data-demo-data], iframe").count(), 0);
     const sidebar = page.getByRole("navigation", {
       name: "Điều hướng khu vực",
     });
@@ -270,8 +258,7 @@ try {
     await drawer.waitFor({ state: "hidden" });
     assert.ok(await menu.evaluate((el) => document.activeElement === el));
 
-    assert.equal((await page.goto(url + "/practice/demo/")).status(), 200);
-    await page.locator('[data-demo-data="practice"]').waitFor();
+    assert.equal((await page.goto(url + "/practice/demo/")).status(), 404);
   } finally {
     await browser?.close();
     server.kill();
@@ -303,7 +290,7 @@ try {
     await rm(invalid, { recursive: true, force: true });
   }
   console.log(
-    "PASS Practice published-only catalog/detail, exact explicit related lessons and valid-empty, shared filters and history, hidden/unknown routes, strict build collisions/engine validation, no runtime workspace, legacy and 320px/no-JS.",
+    "PASS Practice published-only catalog/detail, exact explicit related lessons and valid-empty, shared filters and history, hidden/unknown routes, strict build collisions/engine validation, active Guest workspace, retired legacy path and 320px/no-JS.",
   );
 } finally {
   await fixture.dispose();

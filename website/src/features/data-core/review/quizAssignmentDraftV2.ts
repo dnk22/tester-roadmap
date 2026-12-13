@@ -19,7 +19,7 @@ import {
   readCompleteQuestionBank,
   type LoadQuestionBankPage as LoadPage,
 } from "../../quiz/provider/readCompleteQuestionBank.ts";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
   type TargetOwnerFence,
@@ -116,7 +116,7 @@ async function saveDraft(
     );
     return fence.isCurrent() ? saved : cancelled;
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }
 
@@ -141,7 +141,7 @@ export async function readTargetQuizDraft(
     );
     return fence.isCurrent() ? { ok: true, value: found } : cancelled;
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }
 
@@ -200,7 +200,7 @@ export async function editTargetQuizDraft(input: {
     );
     return fence.isCurrent() ? outcome : cancelled;
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }
 
@@ -407,6 +407,6 @@ export async function prepareTargetGuestQuizDraft(input: {
         return { ok: false, reason: "INSUFFICIENT_QUESTIONS" };
       return invalid;
     }
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }

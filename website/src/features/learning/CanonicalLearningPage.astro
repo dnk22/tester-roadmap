@@ -97,6 +97,23 @@ if (Astro.url.pathname !== route.path)
           resolveInternalHref={site.resolveLearningReference}
         />
         <div
+          class="tl-actions"
+          slot="progress"
+          data-runtime-lesson={page.content.entry.id}
+          hidden
+        >
+          <p class="tl-muted" data-runtime-lesson-status role="status"></p>
+          <button
+            class="tl-button outline"
+            type="button"
+            data-runtime-lesson-bookmark
+            disabled
+            aria-pressed="false"
+          >
+            {t("runtimeBookmarkLesson", locale)}
+          </button>
+        </div>
+        <div
           slot="knowledge-check"
           data-canonical-lesson-quiz={page.content.entry.id}
         >

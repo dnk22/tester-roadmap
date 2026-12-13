@@ -7,7 +7,7 @@ import {
   contentExpectationSchema,
   type ContentExpectation,
 } from "../contentExpectationV2.ts";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
   type TargetOwnerFence,
@@ -71,7 +71,7 @@ export async function readAccountQuizCreate(
     );
     return fence.isCurrent() ? result : cancelled;
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }
 
@@ -155,7 +155,7 @@ export async function reserveAccountQuizCreate(input: {
     );
     return fence.isCurrent() ? response : cancelled;
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }
 
@@ -196,7 +196,7 @@ export async function transitionAccountQuizCreate(
     );
     return fence.isCurrent() ? result : cancelled;
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }
 

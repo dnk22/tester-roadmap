@@ -4,7 +4,7 @@ import { z } from "astro/zod";
 import type { ReadQuizFacts } from "../../quiz/catalog/catalogReader.ts";
 import type { QuestionFacts } from "../../quiz/core/quizContracts.ts";
 import { quizContentIdSchema } from "../../quiz/core/quizSchemas.ts";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
   isTargetOwnerKey,
@@ -95,7 +95,7 @@ export function readGuestQuizCatalogFacts(
           : malformed;
     } catch (error) {
       return current()
-        ? { ok: false, reason: learningStorageError(error) }
+        ? { ok: false, reason: targetStorageError(error) }
         : canceled;
     }
   };

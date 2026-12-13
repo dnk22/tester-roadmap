@@ -10,7 +10,6 @@ import {
   localeDocumentFor,
   localeFromPath,
   pathForLocale,
-  usesRoutedLocale,
 } from "../src/i18n/routing.ts";
 
 const routes: ReturnRoutes = {
@@ -116,7 +115,6 @@ test("shared VI/EN routes use truthful native fallback metadata", () => {
   assert.equal(localeFromPath("/en"), "en");
   assert.equal(localeFromPath("/english/"), "vi");
   assert.equal(pathForLocale("/en/learn/foo/", "vi"), "/learn/foo/");
-  assert.equal(usesRoutedLocale("/learn/demo/"), false);
   assert.deepEqual(localeDocumentFor("/en/learn/foo/", "vi", true), {
     contentLocale: "vi",
     canonicalPath: "/learn/foo/",

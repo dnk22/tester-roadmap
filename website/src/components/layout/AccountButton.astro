@@ -1,13 +1,8 @@
 ---
 import { t } from "../../i18n/messages.ts";
-import {
-  localeFromPath,
-  pathForLocale,
-  usesRoutedLocale,
-} from "../../i18n/routing.ts";
+import { localeFromPath, pathForLocale } from "../../i18n/routing.ts";
 const locale = localeFromPath(Astro.url.pathname);
 const home = pathForLocale("/", locale);
-const routed = usesRoutedLocale(Astro.url.pathname, Astro.locals.canonicalArea);
 import { LogOut, UserRound } from "@lucide/astro";
 import Button from "../ui/Button.astro";
 import Dropdown from "../ui/Dropdown.astro";
@@ -20,7 +15,7 @@ import UiText from "../ui/UiText.astro";
       href={pathForLocale("/login/", locale)}
       variant="outline"
       class="account-link"
-      data-login-return={routed ? "" : undefined}
+      data-login-return
       data-ui-aria="login"
       aria-label={t("login", locale)}
     >

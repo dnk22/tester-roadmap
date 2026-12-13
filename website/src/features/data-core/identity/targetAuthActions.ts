@@ -15,6 +15,7 @@ import {
 } from "./guestImportV2.ts";
 import {
   TargetOwnerStorageError,
+  TargetPendingWorkRemains,
   type ResolvedTargetIdentity,
   type TargetOwnerState,
   type createTargetOwnerStorage,
@@ -289,7 +290,14 @@ export function createTargetAuthActions(input: {
         if (!matches(identity(), before)) return unavailable;
         if (!flushed && !discardPending)
           return { status: "PENDING_DISCARD_REQUIRED" };
-        const token = await storage.begin(owner);
+        let token: Token;
+        try {
+          token = await storage.begin(owner, undefined, !discardPending);
+        } catch (error) {
+          if (error instanceof TargetPendingWorkRemains)
+            return { status: "PENDING_DISCARD_REQUIRED" };
+          throw error;
+        }
         input.boundaryChanged();
         const result = await auth.signOut();
         return complete(token, before, { mode: "guest" }, result);

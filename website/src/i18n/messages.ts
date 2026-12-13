@@ -397,6 +397,40 @@ export const messages = {
     "Khi tạo tài khoản, TesterLab sẽ thử chuyển dữ liệu học của khách trên trình duyệt này vào tài khoản mới một lần. Đăng nhập vào tài khoản đã có không nhập dữ liệu khách.",
     "When you create an account, TesterLab will make one attempt to transfer Guest learning data from this browser to the new account. Signing in to an existing account does not import Guest data.",
   ],
+  runtimeStorageBlocked: [
+    "Chưa mở được dữ liệu trên trình duyệt này. Hãy đóng các tab TesterLab cũ rồi tải lại. Dữ liệu của bạn không bị xóa.",
+    "Browser data could not be opened. Close older TesterLab tabs and reload. Your data was not deleted.",
+  ],
+  runtimePendingChangeFailed: [
+    "Có một thay đổi chưa đồng bộ được.",
+    "One saved change could not sync.",
+  ],
+  runtimeRetryChange: ["Thử lại thay đổi", "Retry change"],
+  runtimeDiscardChange: ["Bỏ thay đổi chưa đồng bộ", "Discard unsynced change"],
+  runtimeDiscardChangeConfirm: [
+    "Bỏ riêng thay đổi chưa đồng bộ này? Dữ liệu đã xác nhận không bị xóa.",
+    "Discard just this unsynced change? Confirmed data will not be deleted.",
+  ],
+  runtimeProgressCached: [
+    "Dữ liệu gần nhất đã xác nhận.",
+    "Last confirmed progress.",
+  ],
+  runtimeBookmarkLesson: ["Đánh dấu bài học", "Bookmark lesson"],
+  runtimeLessonNotStarted: ["Chưa bắt đầu", "Not started"],
+  runtimeLessonInProgress: ["Đang học", "In progress"],
+  runtimeLessonCompleted: ["Đã hoàn thành", "Completed"],
+  importCompactConfirm: [
+    "Có thể giữ kết quả và tiến độ nếu bỏ phần nội dung và giải thích cũ của {count} câu hỏi đã làm. Bạn đồng ý nhập theo cách này không?",
+    "Your results and progress can be kept if the original text and explanations for {count} historical answers are omitted. Import that way?",
+  ],
+  importConsentChanged: [
+    "Dữ liệu khách đã thay đổi. Hãy thử lại để xem lựa chọn mới trước khi đăng ký.",
+    "Guest data changed. Try again to review your options before signing up.",
+  ],
+  importConsentCancelled: [
+    "Bạn chưa đăng ký. Dữ liệu khách vẫn được giữ nguyên.",
+    "You did not sign up. Your guest data is still here.",
+  ],
   importLimit: [
     "Dữ liệu khách vượt giới hạn. Bạn muốn tạo tài khoản mà không nhập dữ liệu này không?",
     "Guest data exceeds the limit. Create the account without importing it?",

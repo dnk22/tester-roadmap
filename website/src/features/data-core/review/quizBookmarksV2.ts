@@ -1,5 +1,5 @@
 import type Dexie from "dexie";
-import { learningStorageError } from "../learning/localLearning.ts";
+import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
   type TargetOwnerFence,
@@ -97,6 +97,6 @@ export async function setGuestQuizBookmark(input: {
     );
     return fence.isCurrent() ? result : cancelled;
   } catch (error) {
-    return { ok: false, reason: learningStorageError(error) };
+    return { ok: false, reason: targetStorageError(error) };
   }
 }

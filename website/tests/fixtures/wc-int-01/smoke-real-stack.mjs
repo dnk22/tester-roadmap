@@ -1,0 +1,550 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { chromium } from "playwright";
+import { createClient } from "@supabase/supabase-js";
+import { createStaticFixture } from "../staticBuildFixture.mjs";
+import { paths, seedFullCatalog, sentinel } from "./full-catalog.mjs";
+
+assert.equal(process.env.TESTERLAB_DISPOSABLE_REAL_STACK, "1");
+function isolatedUrl(name) {
+  try {
+    return new URL(process.env[name]);
+  } catch {
+    throw new Error("Invalid disposable stack endpoint.");
+  }
+}
+const apiUrl = isolatedUrl("TESTERLAB_BROWSER_API_URL");
+const dbUrl = isolatedUrl("TESTERLAB_BROWSER_DB_URL");
+const key = process.env.TESTERLAB_BROWSER_PUBLISHABLE_KEY;
+const container = process.env.TESTERLAB_BROWSER_DB_CONTAINER;
+assert.equal(apiUrl.protocol, "http:");
+assert.equal(apiUrl.hostname, "127.0.0.1");
+assert.ok(
+  apiUrl.port &&
+    apiUrl.pathname === "/" &&
+    !apiUrl.username &&
+    !apiUrl.search &&
+    !apiUrl.hash,
+);
+assert.equal(dbUrl.hostname, "127.0.0.1");
+assert.equal(dbUrl.pathname, "/postgres");
+assert.equal(dbUrl.username, "postgres");
+assert.match(container, /^supabase_db_testerlab-browser-[a-z0-9]{8}$/u);
+assert.match(key, /^sb_publishable_[A-Za-z0-9_-]+$/u);
+const guardedFetch = (request, init) => {
+  const url = new URL(request instanceof Request ? request.url : request);
+  if (url.origin !== apiUrl.origin)
+    throw new Error("Unexpected endpoint in disposable suite.");
+  return fetch(request, { ...init, redirect: "error" });
+};
+function isolatedClient() {
+  return createClient(apiUrl.origin, key, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+    global: { fetch: guardedFetch },
+  });
+}
+function sql(code) {
+  return execFileSync(
+    "docker",
+    [
+      "exec",
+      "--user",
+      "postgres",
+      "-i",
+      container,
+      "psql",
+      "-XAtq",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-h",
+      "/var/run/postgresql",
+      "-U",
+      "supabase_admin",
+      "-d",
+      "postgres",
+    ],
+    { input: code, encoding: "utf8", maxBuffer: 64 * 1024 },
+  ).trim();
+}
+async function poll(read, predicate, reason) {
+  for (let i = 0; i < 80; i++) {
+    const value = await read();
+    if (predicate(value)) return value;
+    await new Promise((resolve) => setTimeout(resolve, 125));
+  }
+  assert.fail(reason);
+}
+async function browserRows(page, table) {
+  return page.evaluate(
+    (table) =>
+      new Promise((resolve, reject) => {
+        const request = indexedDB.open("testerlab-data");
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          try {
+            const query = db
+              .transaction(table, "readonly")
+              .objectStore(table)
+              .getAll();
+            query.onerror = () => {
+              db.close();
+              reject(query.error);
+            };
+            query.onsuccess = () => {
+              db.close();
+              resolve(query.result);
+            };
+          } catch (error) {
+            db.close();
+            reject(error);
+          }
+        };
+      }),
+    table,
+  );
+}
+
+const fixture = await createStaticFixture("real-stack");
+const root = await fixture.checkout("site");
+fixture.env.PUBLIC_SUPABASE_URL = apiUrl.origin;
+fixture.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY = key;
+let preview, browser;
+try {
+  const questions = await seedFullCatalog(root);
+  const pack = join(root, "isolated-bank.json");
+  await writeFile(pack, JSON.stringify(questions), { mode: 0o600 });
+  const buildDigest = fixture.build(root);
+  const manifest = execFileSync(
+    process.execPath,
+    [
+      "scripts/content/generate-manifest.mjs",
+      "--source-revision",
+      fixture.sourceRevision,
+    ],
+    { cwd: root, encoding: "utf8" },
+  ).trim();
+  const authored = JSON.parse(await readFile(manifest, "utf8"));
+  assert.equal(authored.contentDigest, buildDigest);
+  assert.equal(
+    authored.domains.filter(({ status }) => status === "published").length,
+    1,
+  );
+  assert.equal(authored.assessments.length, 6);
+  assert.equal(
+    authored.modules.filter(({ status }) => status === "published").length,
+    2,
+  );
+  assert.equal(
+    authored.lessons.filter(({ status }) => status === "published").length,
+    4,
+  );
+  assert.equal(
+    authored.practices.filter(({ status }) => status === "published").length,
+    3,
+  );
+  assert.equal(questions.length, 40);
+  const target = `local:${dbUrl.port}/postgres`,
+    plan = join(root, "isolated-plan.json");
+  for (const op of ["--dry-run", "--apply"])
+    execFileSync(
+      process.execPath,
+      [
+        "scripts/content/publication.mjs",
+        "manifest",
+        op,
+        "--source-revision",
+        fixture.sourceRevision,
+        "--target",
+        target,
+        "--plan",
+        plan,
+        "--input",
+        manifest,
+        "--questions",
+        pack,
+        "--initialize",
+      ],
+      {
+        cwd: root,
+        env: { ...process.env, TESTERLAB_PUBLISH_DB_URL: dbUrl.href },
+        stdio: ["ignore", "pipe", "pipe"],
+      },
+    );
+
+  console.log("Fixture compiled and published to the disposable database.");
+  const api = isolatedClient();
+  const anonymous = api.schema("api");
+  const state = await poll(
+    () => anonymous.rpc("get_content_registry_state", {}),
+    (r) => r.data?.contentDigest === buildDigest,
+    "real PostgREST did not confirm the fixture digest",
+  );
+  const expectation = {
+    p_expected_schema_version: 1,
+    p_expected_content_digest: buildDigest,
+  };
+  assert.equal(state.data.questionBankRevision, "1");
+  const page1 = await anonymous.rpc("get_published_questions", {
+    ...expectation,
+    p_scope: { scopeType: "GLOBAL", scopeId: "global" },
+    p_limit: 3,
+  });
+  assert.equal(page1.error, null);
+  assert.equal(page1.data.questions.length, 3);
+  assert.ok(page1.data.nextCursor);
+  const page2 = await anonymous.rpc("get_published_questions", {
+    ...expectation,
+    p_scope: { scopeType: "GLOBAL", scopeId: "global" },
+    p_limit: 3,
+    p_cursor: page1.data.nextCursor,
+  });
+  assert.equal(page2.error, null);
+  assert.equal(page2.data.questionBankRevision, "1");
+  assert.equal(page2.data.questions.length, 3);
+  assert.equal(
+    new Set(
+      [...page1.data.questions, ...page2.data.questions].map(({ id }) => id),
+    ).size,
+    6,
+  );
+  for (const result of [page1, page2]) {
+    assert.doesNotMatch(
+      JSON.stringify(result.data),
+      /correctAnswers|correctAnswerIds|correct_answer_ids|explanation|historical-feedback-wc-only/u,
+    );
+  }
+  const anonymousWrite = await anonymous.rpc("open_lesson", {
+    p_lesson_id: "stable-first",
+    p_operation_id: randomUUID(),
+    ...expectation,
+  });
+  assert.ok(anonymousWrite.error);
+  assert.ok(
+    (
+      await anonymous
+        .from("question_bank")
+        .select("correct_answer_ids")
+        .limit(1)
+    ).error,
+  );
+
+  console.log(
+    "Real public Data API catalog and anonymous restrictions confirmed.",
+  );
+  preview = await fixture.openPreview(root);
+  browser = await chromium.launch({
+    executablePath: process.env.SMOKE_CHROMIUM || undefined,
+    args: ["--no-sandbox"],
+  });
+  const errors = [];
+  async function newContext(width) {
+    const context = await browser.newContext({
+      viewport: { width, height: 850 },
+    });
+    await context.route("**/*", (route) => {
+      const origin = new URL(route.request().url()).origin;
+      return origin === preview.url || origin === apiUrl.origin
+        ? route.continue()
+        : route.abort();
+    });
+    return context;
+  }
+  const context = await newContext(390);
+  const page = await context.newPage();
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const go = (path) => page.goto(preview.url + path);
+  const button = (name) => page.getByRole("button", { name, exact: true });
+  const field = (name) => page.getByRole("textbox", { name, exact: true });
+  async function answer(count) {
+    for (let i = 0; i < count; i++) {
+      await page.locator('.quiz-option input[value="first"]').check();
+      if (i < count - 1) await button("Câu tiếp").click();
+    }
+    await button("Nộp bài").click();
+    await page
+      .getByRole("heading", { name: "Kết quả bài kiểm tra", exact: true })
+      .waitFor();
+  }
+  const fixtureCheck = await go(paths.fallback);
+  assert.equal(fixtureCheck.status(), 200);
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  assert.equal(await page.locator(".lesson-body").getAttribute("lang"), "vi");
+  await page.getByRole("img", { name: "Sơ đồ kỹ thuật cô lập" }).waitFor();
+  assert.equal(await page.locator(".learning-interactive").count(), 2);
+  const steps = page
+    .locator(".learning-interactive")
+    .filter({ hasText: "Chuỗi bước kỹ thuật" });
+  await steps.getByRole("button", { name: "Bước sau", exact: true }).click();
+  await steps.getByText("Đọc phản hồi", { exact: true }).waitFor();
+  const range = page
+    .locator(".learning-interactive")
+    .filter({ hasText: "Mô phỏng ngưỡng kỹ thuật" });
+  const demand = range.getByRole("slider");
+  await demand.fill("12");
+  assert.equal(await demand.getAttribute("aria-valuetext"), "12 GiB");
+  await range.getByRole("status").getByText("4 GiB", { exact: true }).waitFor();
+  await range.getByRole("button", { name: "Đặt lại", exact: true }).click();
+  assert.equal(await demand.getAttribute("aria-valuetext"), "4 GiB");
+  await go(paths.viLesson);
+  await page.locator("[data-runtime-lesson]").waitFor();
+  await button("Đánh dấu bài học").click();
+  await page
+    .getByRole("button", { name: "Đánh dấu bài học", pressed: true })
+    .waitFor();
+  await button("Bắt đầu kiểm tra").click();
+  await answer(5);
+  const guestRow = await poll(
+    () => browserRows(page, "guestLessonProgress"),
+    (rows) =>
+      rows.some(
+        (row) => row.lessonId === "stable-first" && row.status === "COMPLETED",
+      ),
+    "Guest grade did not commit to the real IndexedDB owner",
+  );
+  assert.ok(guestRow.length);
+  assert.equal(
+    sql("select count(*) from platform.quiz_attempts;"),
+    "0",
+    "Guest grading created server history",
+  );
+
+  assert.equal((await go(paths.secondChapter)).status(), 200);
+  await button("Bắt đầu kiểm tra").click();
+  await page.locator(".quiz-question-header").waitFor();
+  assert.match(
+    await page.locator(".quiz-workspace").innerText(),
+    /cô lập [34]\./u,
+  );
+  await go("/quizzes/");
+  await page
+    .getByLabel("Chế độ ôn tập", { exact: true })
+    .selectOption("UNANSWERED");
+  await page.getByLabel("Số câu hỏi", { exact: true }).selectOption("5");
+  await button("Bắt đầu ôn tập").click();
+  await page.locator(".quiz-question-header").waitFor();
+  const custom = (await browserRows(page, "quizDrafts")).find(
+    ({ purpose }) => purpose === "CUSTOM_QUIZ",
+  );
+  assert.equal(custom?.questions.length, 5);
+  const priorAnswers = new Set(
+    (await browserRows(page, "guestQuestionProgress")).map(
+      ({ questionId }) => questionId,
+    ),
+  );
+  assert.ok(
+    custom.questions.every(({ questionId }) => !priorAnswers.has(questionId)),
+  );
+  await button("Về bộ lọc ôn tập").click();
+  await go(paths.observation);
+  const workspace = page.locator(".practice-workspace");
+  await workspace.waitFor();
+  await field("Ghi chú (không bắt buộc)").fill("Ghi chú cô lập WC");
+  await workspace.getByRole("checkbox").check();
+  await button("Lưu ghi chú").click();
+  await page.getByText("Đã lưu tư liệu.", { exact: true }).waitFor();
+  await button("Xác nhận đã quan sát").click();
+  await page
+    .locator(".practice-result")
+    .getByText("Không chấm điểm", { exact: true })
+    .waitFor();
+
+  await go(paths.boundaries);
+  await workspace.waitFor();
+  await workspace.getByRole("checkbox", { name: "18", exact: true }).check();
+  await workspace.getByRole("button", { name: "Nộp bài", exact: true }).click();
+  await page
+    .locator(".practice-result")
+    .getByText("Chưa đạt yêu cầu", { exact: true })
+    .waitFor();
+  await page
+    .locator(".practice-result")
+    .getByText("Đã hoàn thành lượt này.", { exact: true })
+    .waitFor();
+
+  await go(paths.report);
+  await workspace.waitFor();
+  await field("Bí danh giả lập").fill("fixture-only");
+  await field("Tuổi giả lập").fill("60");
+  await button("Chạy dữ liệu thử").click();
+  for (const [label, value] of [
+    ["Tiêu đề lỗi", "Đầu mút bị từ chối"],
+    ["Các bước tái hiện (mỗi bước một dòng)", "Nhập bí danh\nNhập tuổi 60"],
+    ["Kết quả mong đợi", "Chấp nhận tuổi tối đa"],
+    ["Kết quả thực tế", "Từ chối trong fixture"],
+  ])
+    await field(label).fill(value);
+  await button("Lưu báo cáo").click();
+  await page.getByText("Đã lưu tư liệu.", { exact: true }).waitFor();
+  for (const choice of await workspace.getByRole("checkbox").all())
+    await choice.check();
+  await button("Xác nhận tự đánh giá").click();
+  await page
+    .locator(".practice-result")
+    .getByText("Đã tự đánh giá", { exact: true })
+    .waitFor();
+  assert.equal((await browserRows(page, "guestPracticeAttempts")).length, 3);
+  assert.equal(
+    sql("select count(*) from platform.practice_attempts;"),
+    "0",
+    "Guest practice wrote server history",
+  );
+
+  console.log(
+    "Native bilingual fixture, Guest quiz and three Practice journeys completed.",
+  );
+  const suffix = randomUUID().slice(0, 8);
+  const accountA = `tester-a-${suffix}@example.test`,
+    accountB = `tester-b-${suffix}@example.test`;
+  const password = "ci-fixture-" + randomUUID();
+  const fromRegister = async (target, email, returnTo) => {
+    await target.goto(
+      preview.url + "/en/register/?returnTo=" + encodeURIComponent(returnTo),
+    );
+    await target.locator("#auth-name").fill("Isolated Tester");
+    await target.locator("#auth-email").fill(email);
+    await target.locator("#auth-password").fill(password);
+    await target.locator("#auth-confirmation").fill(password);
+    await target.locator("[data-auth-submit]").click();
+    await target.waitForURL(preview.url + returnTo);
+  };
+  await fromRegister(page, accountA, paths.enLesson);
+  assert.equal(
+    sql(
+      "select count(*) from private.user_import_state where status='IMPORTED';",
+    ),
+    "1",
+  );
+  assert.equal(sql("select count(*) from platform.practice_attempts;"), "3");
+  assert.equal(sql("select count(*) from platform.practice_artifacts;"), "2");
+  assert.equal((await browserRows(page, "guestPracticeAttempts")).length, 0);
+  await page.getByText("Completed", { exact: true }).first().waitFor();
+
+  // The second real browser account starts empty and cannot see A's history
+  // or note even though the exact same published content is available to both.
+  const otherContext = await newContext(1280);
+  const other = await otherContext.newPage();
+  await fromRegister(other, accountB, "/en/progress/");
+  const separate = isolatedClient();
+  const signed = await separate.auth.signInWithPassword({
+    email: accountB,
+    password,
+  });
+  assert.equal(signed.error, null);
+  const readB = await separate.schema("api").rpc("get_bootstrap", expectation);
+  assert.equal(readB.error, null);
+  assert.equal(readB.data.summary.activity.practiceSubmissions, 0);
+  const publishedHistory = await separate
+    .schema("api")
+    .from("practice_history")
+    .select("id");
+  assert.equal(publishedHistory.error, null);
+  assert.deepEqual(publishedHistory.data, []);
+  const actualA = sql(
+    "select id from platform.practice_artifacts order by id limit 1;",
+  );
+  assert.match(actualA, /^[a-f0-9-]{36}$/u);
+  const crossOwner = await separate
+    .schema("api")
+    .rpc("get_artifact_detail", { p_artifact_id: actualA });
+  assert.equal(crossOwner.error?.code, "P0001");
+  assert.equal(crossOwner.error?.message, "NOT_FOUND");
+  assert.equal((await separate.auth.refreshSession()).error, null);
+
+  console.log(
+    "Live registrations, import, refresh and account isolation confirmed.",
+  );
+  await go(paths.chapter);
+  await button("Bắt đầu kiểm tra").click();
+  const quizBefore = Number(
+    sql("select count(*) from platform.quiz_attempts;"),
+  );
+  for (let i = 0; i < 10; i++) {
+    await page.locator('.quiz-option input[value="first"]').check();
+    if (i < 9) await button("Câu tiếp").click();
+  }
+  await context.setOffline(true);
+  await button("Nộp bài").click();
+  const durable = await poll(
+    () => browserRows(page, "pendingOperations"),
+    (rows) => rows.some((row) => row.operationType === "SUBMIT_QUIZ"),
+    "Account did not durably queue the offline submission",
+  );
+  assert.equal(
+    Number(sql("select count(*) from platform.quiz_attempts;")),
+    quizBefore,
+  );
+  const queuedId = durable.find(
+    ({ operationType }) => operationType === "SUBMIT_QUIZ",
+  )?.operationId;
+  assert.match(queuedId, /^[a-f0-9-]{36}$/u);
+  await context.setOffline(false);
+  await page
+    .getByRole("heading", { name: "Kết quả bài kiểm tra", exact: true })
+    .waitFor();
+  assert.equal(
+    Number(sql("select count(*) from platform.quiz_attempts;")),
+    quizBefore + 1,
+  );
+  assert.equal(sql("select count(*) from platform.module_quiz_passes;"), "1");
+  assert.equal(
+    sql(
+      "select count(*) from private.operation_receipts where operation_id='" +
+        queuedId +
+        "' and operation_stage='MUTATION' and operation_type='SUBMIT_QUIZ' and result_reference='" +
+        queuedId +
+        "';",
+    ),
+    "1",
+  );
+  await poll(
+    () => browserRows(page, "pendingOperations"),
+    (rows) => !rows.some(({ operationId }) => operationId === queuedId),
+    "confirmed receipt failed to settle the matching local operation",
+  );
+  assert.ok(
+    !(await page.evaluate(() => JSON.stringify(localStorage))).includes(
+      sentinel,
+    ),
+  );
+
+  // A deleted UID's previously valid local test session cannot keep reading
+  // or apply a write. Never print a session or a key from the test stack.
+  const removed = signed.data.user.id;
+  assert.match(removed, /^[a-f0-9-]{36}$/u);
+  sql("delete from auth.users where id='" + removed + "';");
+  const signedRoutes = separate.schema("api");
+  for (const result of [
+    await signedRoutes.rpc("get_bootstrap", expectation),
+    await signedRoutes.rpc("open_lesson", {
+      ...expectation,
+      p_lesson_id: "stable-first",
+      p_operation_id: randomUUID(),
+    }),
+  ]) {
+    assert.equal(result.error?.code, "P0001");
+    assert.equal(result.error?.message, "UNAUTHENTICATED");
+  }
+
+  await button("Tài khoản").click();
+  await button("Đăng xuất").click();
+  await page.waitForURL(preview.url + "/");
+  await page.getByRole("link", { name: "Đăng nhập", exact: true }).waitFor();
+  assert.deepEqual(errors, []);
+  await otherContext.close();
+  await context.close();
+  console.log(
+    "PASS exact native fixture: browser → real local Supabase Auth and PostgREST → PostgreSQL; Guest grading and Practice, registration import, isolated Accounts, offline queued Quiz, receipt protection and deleted UID denial.",
+  );
+} finally {
+  await browser?.close();
+  preview?.server.kill();
+  await fixture.dispose();
+}

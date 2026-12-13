@@ -3,7 +3,6 @@ declare namespace App {
     canonicalArea?: import("./features/content/contentRoutes.ts").ContentArea;
     localeDocument?: import("./i18n/routing.ts").LocaleDocument;
     learningInteractiveIds?: Set<string>;
-    testerContent?: import("./utils/siteContent.ts").SiteContent;
   }
 }
 
