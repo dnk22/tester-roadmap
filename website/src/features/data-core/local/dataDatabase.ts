@@ -18,6 +18,25 @@ import type {
 export const DATA_DATABASE_NAME = "testerlab-data";
 export const DATA_DATABASE_VERSION = 1;
 
+export const DATA_DATABASE_STORES_V1 = Object.freeze({
+  guestLessonProgress: "lessonId, status, lastAccessedAt",
+  guestQuestionProgress: "questionId, lastResult",
+  guestQuizAttempts: "id, [submittedAt+id], [scopeType+scopeId+submittedAt+id]",
+  guestPracticeProgress: "practiceId, completionStatus",
+  guestPracticeAttempts: "id, [submittedAt+id], [practiceId+submittedAt+id]",
+  guestArtifacts: "id, practiceId, [updatedAt+id]",
+  guestBookmarks: "[targetType+targetId], [createdAt+targetType+targetId]",
+  guestActivityDaily: "activityDate",
+  guestOperationReceipts: "operationId, processedAt",
+  accountCache: "[userId+cacheKey], userId, expiresAt",
+  pendingOperations:
+    "operationId, [userId+createdAt], [userId+status], nextRetryAt",
+  quizDrafts: "[ownerKey+draftKey], ownerKey, updatedAt",
+  practiceDrafts: "[ownerKey+practiceId], ownerKey, updatedAt",
+  metadata: "key",
+  legacyMigrationEvidence: "eventId, kind, contentId",
+});
+
 // The physical keys below match the v1.2 contract. String DTO timestamps map
 // to epoch milliseconds only in local records, not in remote page cursors.
 type EpochFields<T, K extends keyof T> = Omit<T, K> & {
@@ -130,26 +149,19 @@ export class UserDataDatabase extends Dexie {
 
   constructor() {
     super(DATA_DATABASE_NAME);
-    this.version(DATA_DATABASE_VERSION).stores({
-      guestLessonProgress: "lessonId, status, lastAccessedAt",
-      guestQuestionProgress: "questionId, lastResult",
-      guestQuizAttempts:
-        "id, [submittedAt+id], [scopeType+scopeId+submittedAt+id]",
-      guestPracticeProgress: "practiceId, completionStatus",
-      guestPracticeAttempts:
-        "id, [submittedAt+id], [practiceId+submittedAt+id]",
-      guestArtifacts: "id, practiceId, [updatedAt+id]",
-      guestBookmarks: "[targetType+targetId], [createdAt+targetType+targetId]",
-      guestActivityDaily: "activityDate",
-      guestOperationReceipts: "operationId, processedAt",
-      accountCache: "[userId+cacheKey], userId, expiresAt",
-      pendingOperations:
-        "operationId, [userId+createdAt], [userId+status], nextRetryAt",
-      quizDrafts: "[ownerKey+draftKey], ownerKey, updatedAt",
-      practiceDrafts: "[ownerKey+practiceId], ownerKey, updatedAt",
-      metadata: "key",
-      legacyMigrationEvidence: "eventId, kind, contentId",
-    });
+    this.version(DATA_DATABASE_VERSION).stores(DATA_DATABASE_STORES_V1);
+    // Dexie can accept a newer physical IndexedDB schema after a reconnect.
+    // Refuse it before v1 repositories can transact; no v2 is registered here.
+    this.on(
+      "ready",
+      () => {
+        if (this.backendDB().version !== DATA_DATABASE_VERSION * 10)
+          throw new Error(
+            "Unsupported testerlab-data version for the active v1 runtime.",
+          );
+      },
+      true,
+    );
   }
 }
 
