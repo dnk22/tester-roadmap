@@ -19,7 +19,7 @@ import UiText from "../ui/UiText.astro";
       data-ui-aria="login"
       aria-label={t("login", locale)}
     >
-      <UserRound size={18} aria-hidden="true" />
+      <UserRound size={16} aria-hidden="true" />
       <UiText k="login" />
     </Button>
   </div>
@@ -171,8 +171,16 @@ import UiText from "../ui/UiText.astro";
   }
   .account-placeholder {
     display: block;
-    width: 44px;
-    height: 36px;
+    width: var(--tl-header-control-size);
+    height: var(--tl-header-control-size);
+  }
+  :global(.account-dropdown .tl-dropdown-trigger),
+  [data-account-retry] {
+    width: var(--tl-header-control-size);
+    padding-inline: 0;
+  }
+  :global(.account-link) {
+    padding-inline: 16px;
   }
   .identity {
     display: grid;

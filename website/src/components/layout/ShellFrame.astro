@@ -173,8 +173,8 @@ const runtimeContent = buildBrowserRuntimeCatalog(
     height: var(--sl-nav-height);
     z-index: var(--sl-z-index-navbar);
     padding-inline: clamp(12px, 2.25vw, 32px);
-    background: var(--tl-bg);
-    border-block-end: 1px solid var(--tl-border);
+    background: var(--tl-header-bg);
+    border-block-end: 1px solid var(--tl-header-border);
   }
   .tester-shell {
     min-height: 100dvh;
@@ -253,6 +253,9 @@ const runtimeContent = buildBrowserRuntimeCatalog(
     display: none;
   }
   @media (width >= 1024px) {
+    .shell-header {
+      padding-inline: 0;
+    }
     .tester-shell:has(.sidebar-dock):not([data-left="closed"]) .shell-grid {
       grid-template-columns: var(--sl-sidebar-width) minmax(0, 1fr);
     }

@@ -7,32 +7,35 @@ import Search from "@astrojs/starlight/components/Search.astro";
 </div>
 <style>
   .header-search :global(site-search button[data-open-modal]) {
-    height: 44px;
-    min-height: 44px;
-    width: clamp(180px, 22vw, 330px);
+    height: var(--tl-header-control-size);
+    min-height: var(--tl-header-control-size);
+    width: 176px;
     max-width: 100%;
-    border: 1px solid var(--tl-border);
-    background: var(--tl-sidebar);
-    color: var(--tl-muted);
-    border-radius: var(--tl-radius-md);
-    gap: 10px;
-    padding-inline: 12px;
+    border: 1px solid var(--tl-header-border);
+    background: var(--tl-header-subtle);
+    color: var(--tl-header-muted);
+    border-radius: var(--tl-radius-lg);
+    gap: 8px;
+    padding-inline: 8px;
+    font-size: 13px;
+    line-height: 19px;
   }
   .header-search :global(site-search button[data-open-modal]:hover) {
-    border-color: var(--tl-accent);
+    border-color: var(--tl-header-outline);
   }
   .header-search :global(site-search button[data-open-modal] kbd) {
     margin-inline-start: auto;
-    border: 1px solid var(--tl-border);
-    border-radius: 5px;
-    background: var(--tl-bg);
+    border: 1px solid var(--tl-header-border);
+    border-radius: var(--tl-radius-md);
+    background: var(--tl-header-bg);
+    font-size: 11px;
   }
   @media (width < 1200px) {
     :global(.project-header:not(.home))
       .header-search
       :global(site-search button[data-open-modal]) {
-      width: 44px;
-      min-width: 44px;
+      width: var(--tl-header-control-size);
+      min-width: var(--tl-header-control-size);
       padding: 0;
       justify-content: center;
     }
@@ -47,8 +50,8 @@ import Search from "@astrojs/starlight/components/Search.astro";
   }
   @media (width < 640px) {
     .header-search :global(site-search button[data-open-modal]) {
-      width: 44px;
-      min-width: 44px;
+      width: var(--tl-header-control-size);
+      min-width: var(--tl-header-control-size);
       padding: 0;
       justify-content: center;
     }

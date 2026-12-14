@@ -11,10 +11,10 @@ const locale = localeFromPath(Astro.url.pathname);
   aria-label={"TesterLab · " + t("home", locale)}
 >
   <span class="brand-icon">
-    <BookOpen size={20} aria-hidden="true" />
+    <BookOpen size={16} aria-hidden="true" />
   </span>
-  <span>
-    Tester<span class="brand-accent">Lab</span>
+  <span class="brand-wordmark">
+    <span>Tester</span><span class="brand-accent">Lab</span>
   </span>
 </a>
 <style>
@@ -23,25 +23,34 @@ const locale = localeFromPath(Astro.url.pathname);
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    color: var(--tl-text);
-    font-size: 18px;
+    color: var(--tl-header-text);
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: -0.04em;
+    line-height: 24px;
+    letter-spacing: -0.1px;
     text-decoration: none;
     white-space: nowrap;
   }
+  .brand-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
   .brand-accent {
-    color: var(--tl-accent);
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--tl-header-active-bg);
+    color: var(--tl-header-active-text);
   }
   .brand-icon {
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     border-radius: var(--tl-radius-md);
-    background: var(--tl-accent);
-    color: var(--tl-accent-foreground);
+    background: var(--tl-header-primary);
+    color: var(--tl-header-on-primary);
   }
   @media (width < 480px) {
     .brand {
@@ -53,8 +62,11 @@ const locale = localeFromPath(Astro.url.pathname);
       height: 27px;
     }
     .brand-icon svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
+    }
+    .brand-accent {
+      padding-inline: 4px;
     }
   }
   @media (width < 360px) {

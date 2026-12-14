@@ -92,9 +92,12 @@ const locale = localeFromPath(Astro.url.pathname);
 </script>
 <style>
   :global(.theme-dropdown .tl-dropdown-trigger) {
-    width: 44px;
+    width: var(--tl-header-control-size);
     padding: 0;
     justify-content: center;
+  }
+  :global(.theme-dropdown .tl-dropdown-panel) {
+    width: min(200px, calc(100vw - 24px));
   }
   [data-theme-icon][hidden] {
     display: none;

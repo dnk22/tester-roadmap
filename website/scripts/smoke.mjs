@@ -201,6 +201,51 @@ try {
     );
   }
 
+  // Check desktop header alignment and the existing responsive modes.
+  for (const width of [1024, 1199, 1200, 1280, 1440, 390, 320]) {
+    const context = await browser.newContext({
+      viewport: { width, height: 850 },
+      hasTouch: width < 1024,
+    });
+    const page = await context.newPage();
+    for (const { prefix } of variants) {
+      await page.goto(origin + prefix + "/learn/");
+      const header = page.locator(".project-header");
+      await header.locator(".account-link").waitFor();
+      const layout = await header.evaluate((node) => {
+        const rect = (selector) =>
+          document.querySelector(selector).getBoundingClientRect();
+        const brand = rect(".brand-group");
+        const brandLink = rect(".brand");
+        const nav = rect(".desktop-nav");
+        const tools = rect(".tools");
+        const sidebar = rect(".sidebar-dock");
+        const search = rect("site-search button[data-open-modal]");
+        const theme = rect(".theme-dropdown .tl-dropdown-trigger");
+        return {
+          aligned: Math.abs(brand.right - sidebar.right) <= 1,
+          navSeparated: nav.right <= tools.left + 1,
+          fits: tools.right <= innerWidth + 1 && brandLink.right <= tools.left,
+          search: search.width,
+          controlHeight: theme.height,
+          headerHeight: node.getBoundingClientRect().height,
+        };
+      });
+      assert.ok(layout.fits, `header fits: ${width} ${prefix}`);
+      assert.ok(Math.abs(layout.headerHeight - 56) <= 1);
+      if (width >= 1024) {
+        assert.ok(layout.aligned, `brand/sidebar: ${width} ${prefix}`);
+        assert.ok(layout.navSeparated, `header overlap: ${width} ${prefix}`);
+        assert.equal(layout.controlHeight, 32);
+        assert.equal(layout.search, width < 1200 ? 32 : 176);
+      } else {
+        assert.equal(layout.controlHeight, 44);
+        assert.equal(layout.search, 44);
+      }
+    }
+    await context.close();
+  }
+
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   for (const prefix of ["", "/en"])

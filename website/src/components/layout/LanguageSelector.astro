@@ -2,7 +2,6 @@
 import { Globe, ChevronDown } from "@lucide/astro";
 import Dropdown from "../ui/Dropdown.astro";
 import LanguageOption from "./LanguageOption.astro";
-import UiText from "../ui/UiText.astro";
 import { localeFromPath } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
 import { loadLocaleSwitch } from "../../i18n/loadLocaleSwitch.ts";
@@ -22,24 +21,19 @@ const switchPlan = await loadLocaleSwitch(path, other);
     class="language-selector"
   >
     <Fragment slot="trigger">
-      <Globe size={17} aria-hidden="true" />
+      <Globe size={16} aria-hidden="true" />
       <span data-locale-code>{locale.toUpperCase()}</span>
-      <ChevronDown size={13} aria-hidden="true" class="language-chevron" />
+      <ChevronDown size={16} aria-hidden="true" class="language-chevron" />
     </Fragment>
-    <div class="tl-dropdown-heading">
-      <UiText k="language" />
-    </div>
     <LanguageOption
       language="vi"
       label="Tiếng Việt"
-      subtitle="Vietnamese"
       href={locale === "vi" ? undefined : switchPlan?.path}
       selected={locale === "vi"}
     />
     <LanguageOption
       language="en"
       label="English"
-      subtitle="Tiếng Anh"
       href={locale === "en" ? undefined : switchPlan?.path}
       selected={locale === "en"}
     />
@@ -121,6 +115,27 @@ const switchPlan = await loadLocaleSwitch(path, other);
 <style>
   .language-control {
     position: relative;
+  }
+  :global(.language-selector .tl-dropdown-trigger) {
+    padding-inline: 8px;
+  }
+  :global(.language-selector .tl-dropdown-panel) {
+    width: min(176px, calc(100vw - 24px));
+  }
+  :global(.language-selector .tl-dropdown-item-icon) {
+    font-family: var(--sl-font-mono);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  :global(.language-selector .tl-dropdown-item-body strong) {
+    font-weight: 500;
+  }
+  .language-chevron {
+    transition: transform var(--tl-motion-fast);
+  }
+  :global(.language-selector .tl-dropdown-trigger[aria-expanded="true"])
+    .language-chevron {
+    transform: rotate(180deg);
   }
   .tl-locale-status {
     position: absolute;
