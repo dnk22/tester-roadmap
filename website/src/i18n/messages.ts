@@ -370,8 +370,8 @@ export const messages = {
   roadmapTitle: ["Lộ trình Manual Tester", "Manual Tester roadmap"],
   github: ["Mã nguồn trên GitHub", "Source on GitHub"],
   footer: [
-    "TesterLab · Tự học Manual Testing",
-    "TesterLab · Learn Manual Testing",
+    "TesterLab · Tự học Testing",
+    "TesterLab · Self-study Testing",
   ],
   prev: ["Bài trước:", "Previous:"],
   next: ["Bài tiếp theo:", "Next:"],
