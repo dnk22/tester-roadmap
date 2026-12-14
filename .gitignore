@@ -4,3 +4,4 @@ _renders/
 *.tmp
 .supabase/
 supabase/supabase.lock
+.venv-pdf/
