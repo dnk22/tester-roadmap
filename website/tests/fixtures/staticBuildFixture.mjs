@@ -85,7 +85,7 @@ export async function createStaticFixture(prefix) {
     }
   }
 
-  async function openPreview(root) {
+  async function openServer(root, command) {
     const socket = createServer();
     await new Promise((success, failure) =>
       socket.once("error", failure).listen(0, "127.0.0.1", success),
@@ -97,7 +97,8 @@ export async function createStaticFixture(prefix) {
       process.execPath,
       [
         resolve(root, "node_modules/astro/bin/astro.mjs"),
-        "preview",
+        command,
+        ...(command === "dev" ? ["--ignore-lock"] : []),
         "--host",
         "127.0.0.1",
         "--port",
@@ -105,7 +106,8 @@ export async function createStaticFixture(prefix) {
       ],
       { cwd: root, env, stdio: "ignore" },
     );
-    for (let retry = 0; retry < 40; retry++) {
+    const attempts = command === "dev" ? 150 : 40;
+    for (let retry = 0; retry < attempts; retry++) {
       try {
         if ((await fetch(url + "/")).ok) return { url, server };
       } catch {}
@@ -113,13 +115,14 @@ export async function createStaticFixture(prefix) {
       await delay(200);
     }
     server.kill();
-    throw new Error("Disposable canonical preview did not start.");
+    throw new Error("Disposable canonical " + command + " did not start.");
   }
 
   return {
     checkout,
     build,
-    openPreview,
+    openPreview: (root) => openServer(root, "preview"),
+    openDev: (root) => openServer(root, "dev"),
     sourceRevision,
     env,
     dispose: () => rm(temp, { recursive: true, force: true }),

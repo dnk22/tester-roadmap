@@ -12,6 +12,7 @@ import {
   reading,
 } from "../canonical-site/catalog.mjs";
 
+const development = process.argv.includes("--dev");
 const fixture = await createStaticFixture("quiz-integration");
 const options = [
   { id: "a", content: "Đáp án fixture **A**" },
@@ -61,8 +62,10 @@ try {
       join(root, "src/pages", relative),
       '\n<script>import "' + importFrom + '";</script>\n',
     );
-  fixture.build(root);
-  const preview = await fixture.openPreview(root);
+  if (!development) fixture.build(root);
+  const preview = development
+    ? await fixture.openDev(root)
+    : await fixture.openPreview(root);
   const browser = await chromium.launch({
     executablePath: process.env.SMOKE_CHROMIUM || undefined,
     args: ["--no-sandbox"],
@@ -721,7 +724,9 @@ try {
     await accountContext.close();
 
     console.log(
-      "PASS three canonical Quiz purposes, existing Markdown, real IndexedDB Guest draft/offline/commit, bookmark and bounded history; Account lost create ACK uses same ID after reload, immutable offline queue/reload and confirmed replay (simulated loopback wire).",
+      "PASS " +
+        (development ? "dev" : "preview") +
+        ": three canonical Quiz purposes, existing Markdown, real IndexedDB Guest draft/offline/commit, bookmark and bounded history; Account lost create ACK uses same ID after reload, immutable offline queue/reload and confirmed replay (simulated loopback wire).",
     );
   } finally {
     await browser.close();

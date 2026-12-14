@@ -453,14 +453,12 @@ export default function QuizAttemptView({
             resolveInternalHref={host.resolveInternalHref}
             resolveLessonHref={host.resolveLessonHref}
           />
+        ) : lesson ? (
+          <LessonQuizCard locale={locale}>
+            {presentationStatus}
+          </LessonQuizCard>
         ) : (
-          lesson ? (
-            <LessonQuizCard locale={locale}>
-              {presentationStatus}
-            </LessonQuizCard>
-          ) : (
-            presentationStatus
-          )
+          presentationStatus
         ))}
       {lesson &&
         reviewLinks &&

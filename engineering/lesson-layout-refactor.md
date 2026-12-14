@@ -17,3 +17,11 @@ The new Stitch lesson-quiz reference replaces the earlier deferral for LL-07 onl
 Use the same bordered frame for start/resume, runtime unavailable, loading, errors, pending and active/results. Reserve initial state and feedback space; variable question content can grow naturally, not clip. Show two ordinary filtered Custom Quiz links after confirmed results/history: same lesson and same module via the existing filteredAreaPath helper, with localized route and canonical ancestry. Do not automatically create a Custom Quiz or broaden its filter. Keep Chapter/Custom Quiz layout unchanged.
 
 Add fixture assertions for compact navigator, footer, initial frame, confirmed feedback and exact filtered hrefs. Exact candidate CI/browser evidence remains required; local-only start failure remains a separate unresolved investigation. Do not merge without PO.
+
+## LQ-FIX-01 — Quiz presentation reliability (PO approved, 2026-12-14 ICT)
+
+Investigation report from Mít: confirmed at PR head `d548acc` and pre-LL-07 `origin/dev` `5c60512`. Guest assignment and IndexedDB creation/restoration succeed in development; lazy import fails before parsing because Vite dev bundle of `@astrojs/markdown-remark` accesses Node's `process.env.ASTRO_PERFORMANCE_BENCHMARK`. Same-SHA preview succeeds. No LL-07 revert.
+
+Corrective scope: browser-safe adapter using existing pinned unified/remark-parse/remark-gfm; direct MDAST projection to the existing QuizMarkdownNode contract, including safe reference links, local images, lists, tables and code. Keep raw HTML excluded and reuse URL allowlist. No new dependency, runtime global polyfill, grading/session/storage or backend change. Distinguish import and projection failures; safe dev diagnostic only; re-run projection without new assignment or reload document for failed module import. History no longer silently substitutes unformatted text for parser failure.
+
+Validation required: frozen install, check, format, tests, content validation, build, existing production fixture and new `pnpm smoke:quiz-dev` (same isolated fixture, Dev Server instead of preview). Unit assertions include Markdown structure and unsafe links/assets. Candidate browser execution and device/real Account acceptance are not established by this document. Do not merge before evidence and PO approval.

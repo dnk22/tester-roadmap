@@ -261,7 +261,21 @@ test("preserves nested lists, non-default numbering, GFM and code structure", as
     ].join("\n"),
   );
   const serialized = JSON.stringify(nodes);
-  for (const tag of ["ol", "ul", "li", "strong", "em", "del", "blockquote", "thead", "tbody", "th", "td", "pre", "code"])
+  for (const tag of [
+    "ol",
+    "ul",
+    "li",
+    "strong",
+    "em",
+    "del",
+    "blockquote",
+    "thead",
+    "tbody",
+    "th",
+    "td",
+    "pre",
+    "code",
+  ])
     assert.ok(serialized.includes('"tag":"' + tag + '"'), tag);
   assert.match(serialized, /"start":3/u);
   assert.match(serialized, /"tag":"td","children":\[\]/u);
@@ -274,6 +288,9 @@ test("does not project dangerous links, remote images or raw HTML attributes", a
     '[one](javascript:alert(1)) [two](//example.com) ![alt](https://example.com/img) <img src="/favicon.svg" onerror="alert(1)">',
   );
   const serialized = JSON.stringify(nodes);
-  assert.doesNotMatch(serialized, /javascript:|example\.com|onerror|favicon\.svg|"tag":"a"|"tag":"img"/u);
+  assert.doesNotMatch(
+    serialized,
+    /javascript:|example\.com|onerror|favicon\.svg|"tag":"a"|"tag":"img"/u,
+  );
   assert.match(serialized, /one.*two.*alt/u);
 });

@@ -33,7 +33,10 @@ export function QuizPresentationFailure({
         className="tl-button secondary"
         onClick={stage === "import" ? () => location.reload() : onRetry}
       >
-        {t(stage === "import" ? "quizPresentationReload" : "quizPresentationRetry", locale)}
+        {t(
+          stage === "import" ? "quizPresentationReload" : "quizPresentationRetry",
+          locale,
+        )}
       </button>
     </div>
   );
