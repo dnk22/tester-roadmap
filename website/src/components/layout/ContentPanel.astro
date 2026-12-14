@@ -39,10 +39,7 @@ const title =
             syncButton();
           };
           function syncViewport() {
-            if (!desktop.matches) {
-              setOpen(section === "practice");
-              return;
-            }
+            if (!desktop.matches) return;
             let saved = null;
             try {
               saved = localStorage.getItem(key);
@@ -59,6 +56,7 @@ const title =
           // Native summary toggles on mobile also update the button state.
           panel.addEventListener("toggle", syncButton);
           button.addEventListener("click", () => {
+            if (!desktop.matches) return;
             setOpen(!panel.open);
             try {
               localStorage.setItem(key, panel.open ? "open" : "closed");
@@ -71,77 +69,193 @@ const title =
       <div class="context-body">
         <TableOfContents />
       </div>
+      <script is:inline>
+        (() => {
+          const details = document.currentScript?.closest("details");
+          const aside = details?.closest("aside");
+          const shell = aside?.closest("[data-shell]");
+          const body = details?.querySelector(".context-body");
+          const target = shell?.querySelector("[data-mobile-toc-body]");
+          const dropdown = target?.closest("[data-dropdown]");
+          const popup = dropdown?.querySelector("[data-dropdown-panel]");
+          if (
+            !details || !aside || !body || !target || !dropdown || !popup ||
+            typeof popup.showPopover !== "function"
+          ) return;
+
+          const desktop = matchMedia("(min-width: 1024px)");
+          // Move the existing TOC, not a duplicate heading tree.
+          for (const link of body.querySelectorAll("a")) {
+            link.setAttribute("data-dropdown-item", "");
+          }
+          function sync() {
+            if (desktop.matches) {
+              if (popup.matches(":popover-open")) popup.hidePopover();
+              details.append(body);
+              aside.removeAttribute("data-toc-relocated");
+              dropdown.removeAttribute("data-toc-ready");
+            } else {
+              target.append(body);
+              aside.setAttribute("data-toc-relocated", "");
+              dropdown.setAttribute("data-toc-ready", "");
+            }
+          }
+          desktop.addEventListener("change", sync);
+          sync();
+        })();
+      </script>
     </details>
   </aside>
 )}
 
 <style>
+  .content-context,
+  .context-body {
+    --toc-track: var(--tl-header-border);
+    --toc-heading: var(--tl-header-muted);
+    --toc-heading-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'/%3E%3C/svg%3E");
+  }
   .content-context {
     padding: 12px 16px 0;
     min-width: 0;
   }
   details {
-    border: 1px solid var(--tl-border);
-    border-radius: 8px;
-    background: var(--tl-sidebar);
+    border: 1px solid var(--toc-track);
+    border-radius: var(--tl-radius-md);
+    background: var(--tl-header-bg);
   }
   summary {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     cursor: pointer;
+    list-style: none;
     padding: 10px 12px;
     min-height: 44px;
-    font-size: 14px;
+    color: var(--toc-heading);
+    font-size: 12px;
     font-weight: 600;
+    line-height: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "";
+    margin-inline-start: auto;
+    width: 8px;
+    height: 8px;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform var(--tl-motion-disclosure) var(--tl-motion-ease);
+  }
+  details[open] > summary::after {
+    transform: rotate(225deg);
+  }
+  summary::before,
+  .context-body :global(h2)::before {
+    content: "";
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    mask: var(--toc-heading-icon) center / contain no-repeat;
   }
   .context-body {
     padding: 12px;
     overflow-wrap: anywhere;
-    color: var(--tl-muted);
-    font-size: 14px;
-    line-height: 1.6;
+    color: var(--tl-header-muted);
+    font-size: 13px;
+    line-height: 19px;
   }
   .context-body :global(h2) {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--tl-text);
-    margin-block: 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 0 16px;
+    color: var(--toc-heading);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
   .context-body :global(ul) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     list-style: none;
     padding: 0;
-    margin: 8px 0 0;
+    margin: 0;
+  }
+  .context-body :global(ul:not(li ul)) {
+    border-inline-start: 1px solid var(--toc-track);
   }
   .context-body :global(ul ul) {
     padding-inline-start: 12px;
+    margin-block-start: 4px;
   }
-  .context-body :global(li + li) {
-    margin-block-start: 6px;
+  .context-body :global(li) {
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
   .context-body :global(a) {
-    color: var(--tl-link);
+    display: block;
+    position: relative;
+    padding: 6px 8px 6px 12px;
+    border-radius: 0 8px 8px 0;
+    color: var(--tl-header-muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 19px;
+    text-decoration: none;
+    transition:
+      color var(--tl-motion-fast),
+      background-color var(--tl-motion-fast);
+  }
+  .context-body :global(ul:not(li ul) > li > a) {
+    margin-inline-start: -1px;
+    border-inline-start: 1px solid transparent;
+  }
+  .context-body :global(a:hover) {
+    color: var(--tl-header-text);
+  }
+  .context-body :global(ul:not(li ul) > li > a:hover) {
+    border-inline-start-color: var(--tl-header-outline);
   }
   .context-body :global(a[aria-current="true"]) {
-    color: var(--tl-accent);
-    font-weight: 700;
+    background: var(--tl-header-active-bg);
+    color: var(--tl-header-active-text);
+    font-weight: 500;
   }
-  dt {
-    color: var(--tl-text);
-    font-weight: 600;
+  .context-body :global(ul:not(li ul) > li > a[aria-current="true"]) {
+    border-inline-start-color: var(--tl-header-primary);
   }
-  dd {
+  .context-body :global(ul ul a) {
     margin-inline-start: 0;
-    margin-block-end: 8px;
-  }
-  p {
-    margin-block: 8px;
+    border-inline-start: 0;
+    border-radius: var(--tl-radius-md);
   }
   @media (width >= 1024px) {
     .content-context {
       position: sticky;
       inset-block-start: calc(var(--sl-nav-height) + var(--tl-toolbar));
-      padding: 20px 16px 16px 0;
+      padding: 16px 24px 16px 0;
       max-height: calc(100dvh - var(--sl-nav-height) - var(--tl-toolbar));
       overflow-y: auto;
       scrollbar-gutter: stable;
+    }
+    details {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .context-body {
+      padding: 0;
     }
     details:not([open]),
     summary {
@@ -152,11 +266,41 @@ const title =
     }
   }
   @media (width < 1024px) {
-    details[open] > summary {
-      border-block-end: 1px solid var(--tl-border);
-    }
-    .context-body > :global(h2) {
+    .content-context[data-toc-relocated] {
       display: none;
+    }
+    details[open] > summary {
+      border-block-end: 1px solid var(--toc-track);
+    }
+    details .context-body :global(h2) {
+      display: none;
+    }
+    .context-body :global(a) {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports selector(details::details-content) {
+        details::details-content {
+          display: grid;
+          grid-template-rows: 0fr;
+          opacity: 0;
+          overflow: clip;
+          transition:
+            grid-template-rows var(--tl-motion-disclosure) var(--tl-motion-ease),
+            opacity var(--tl-motion-disclosure) var(--tl-motion-ease),
+            content-visibility var(--tl-motion-disclosure) allow-discrete;
+        }
+        details[open]::details-content {
+          grid-template-rows: 1fr;
+          opacity: 1;
+        }
+        .context-body {
+          min-height: 0;
+          overflow: clip;
+        }
+      }
     }
   }
 </style>

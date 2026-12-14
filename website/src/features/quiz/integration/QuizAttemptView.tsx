@@ -5,12 +5,19 @@ import { stageQuizLocaleResume } from "./quizLocaleResume.ts";
 import { t } from "../../../i18n/messages.ts";
 import type { TargetQuizDraft } from "../../data-core/local/draftsV2.ts";
 import QuizWorkspace from "../workspace/QuizWorkspace.tsx";
+import { LESSON_DEFAULT_COUNT } from "../core/quizSchemas.ts";
+import { LessonQuizCard } from "./LessonQuizCard.tsx";
 import type {
   QuestionPresentation,
   QuizWorkspaceResult,
 } from "../workspace/quizPresentation.ts";
 import type { TargetQuizHost } from "./quizHost.ts";
 import { quizAttemptMessage } from "./quizErrorMessage.ts";
+import {
+  QuizPresentationFailure,
+  reportPresentationFailure,
+  type PresentationFailure,
+} from "./QuizPresentationFailure.tsx";
 import { QuizHistoryDetailView } from "./QuizHistoryView.tsx";
 import type { QuizStart } from "./quizSession.ts";
 import {
@@ -37,6 +44,7 @@ type Props = {
   resumeAttemptId?: string;
   freshCatalogFor?: (attemptId?: string) => void;
   onBack?: () => void;
+  reviewHref?: string;
 };
 
 function usePresentation(
@@ -49,15 +57,20 @@ function usePresentation(
     outcome: Outcome;
     locale: Locale;
     value?: Display;
+    failure?: PresentationFailure;
+    revision: number;
   }>();
+  const [revision, setRevision] = useState(0);
   const attemptId = draft?.attemptId;
   useEffect(() => {
     if (!draft) return;
     let current = true;
+    let stage: PresentationFailure = "import";
     void (async () => {
       const { prepareQuizMarkdown } =
         await import("../workspace/prepareQuizMarkdown.ts");
       if (!current) return;
+      stage = "projection";
       const content =
         outcome?.kind === "guest"
           ? await guestConfirmedPresentation(outcome.data, prepareQuizMarkdown)
@@ -83,21 +96,41 @@ function usePresentation(
           outcome,
           locale,
           value: { content, outcome: confirmed },
+          revision,
         });
-    })().catch(() => {
-      if (current) setDone({ draft, outcome, locale });
+    })().catch((error: unknown) => {
+      if (!current) return;
+      reportPresentationFailure(stage, error);
+      setDone({ draft, outcome, locale, failure: stage, revision });
     });
     return () => {
       current = false;
     };
     // Questions are immutable for the attempt ID. An edit only advances
     // the draft CAS token and must not redraw the parser surface.
-  }, [attemptId, outcome, locale]);
-  return done?.draft.attemptId === attemptId &&
+  }, [attemptId, outcome, locale, revision]);
+  const display =
+    done?.draft.attemptId === attemptId &&
     done?.outcome === outcome &&
-    done?.locale === locale
-    ? done
-    : undefined;
+    done?.locale === locale &&
+    done?.revision === revision
+      ? done
+      : undefined;
+  // Keep the assignment visible while confirmed feedback is prepared.
+  const preparingResult =
+    !display &&
+    (outcome?.kind === "guest" || outcome?.kind === "account") &&
+    !!done &&
+    done.draft.attemptId === attemptId &&
+    done.locale === locale &&
+    done.revision === revision &&
+    !done.outcome &&
+    !!done.value;
+  return {
+    display: preparingResult ? done : display,
+    preparingResult,
+    retry: () => setRevision((previous) => previous + 1),
+  };
 }
 
 export default function QuizAttemptView({
@@ -108,8 +141,10 @@ export default function QuizAttemptView({
   resumeAttemptId,
   freshCatalogFor,
   onBack,
+  reviewHref,
 }: Props) {
   const { session } = host;
+  const lesson = start.purpose === "LESSON_QUIZ";
   const attempt = useQuizAttempt(session, start, locale);
   const attemptRef = useRef(attempt);
   attemptRef.current = attempt;
@@ -140,7 +175,20 @@ export default function QuizAttemptView({
   const receiptStatus = useRef<HTMLParagraphElement>(null);
   const active = attempt.view;
   const draft = active?.draft;
-  const display = usePresentation(draft, attempt.outcome, locale);
+  const {
+    display,
+    preparingResult,
+    retry: retryPresentation,
+  } = usePresentation(draft, attempt.outcome, locale);
+  const presentationStatus = display?.failure ? (
+    <QuizPresentationFailure
+      locale={locale}
+      stage={display.failure}
+      onRetry={retryPresentation}
+    />
+  ) : (
+    <p role="status">{t("quizPreparingPresentation", locale)}</p>
+  );
   const bookmarks = useQuizBookmarks(session, draft);
   const outcome = attempt.outcome;
   const error = attempt.error;
@@ -160,6 +208,10 @@ export default function QuizAttemptView({
     error === "ALREADY_SUBMITTED" ? draft?.attemptId : undefined;
   const pending = attempt.pending?.ok ? attempt.pending.value : undefined;
   const failed = pending?.status === "FAILED" ? pending.reason : undefined;
+  const submitting =
+    attempt.busy === "submit" ||
+    preparingResult ||
+    (!outcome && pending?.status === "SYNCING");
 
   useEffect(() => {
     if ((immediate || resumeAttemptId) && !invoked.current) {
@@ -177,7 +229,10 @@ export default function QuizAttemptView({
   }, [outcome]);
 
   return (
-    <div className="tl-quiz-integration not-content" lang={locale}>
+    <div
+      className={`tl-quiz-integration not-content ${lesson ? "lesson-quiz-integration" : ""}`}
+      lang={locale}
+    >
       {onBack && (
         <button
           type="button"
@@ -192,11 +247,13 @@ export default function QuizAttemptView({
           {t("quizBackToCatalog", locale)}
         </button>
       )}
-      {error && !(outcome && error === "ALREADY_SUBMITTED") && (
-        <p role="alert" className="tl-alert tl-alert-warning">
-          {t(quizAttemptMessage(error), locale)}
-        </p>
-      )}
+      {error &&
+        !(lesson && !draft) &&
+        !(outcome && error === "ALREADY_SUBMITTED") && (
+          <p role="alert" className="tl-alert tl-alert-warning">
+            {t(quizAttemptMessage(error), locale)}
+          </p>
+        )}
       {bookmarks.error && (
         <p role="alert" className="tl-alert tl-alert-warning">
           {t(quizAttemptMessage(bookmarks.error), locale)}
@@ -212,7 +269,36 @@ export default function QuizAttemptView({
           {t("quizReloadDraft", locale)}
         </button>
       )}
-      {!draft && (
+      {!draft && lesson && (
+        <LessonQuizCard
+          locale={locale}
+          count={start.count ?? LESSON_DEFAULT_COUNT}
+        >
+          <button
+            type="button"
+            className="tl-button"
+            disabled={!!attempt.busy}
+            onClick={() => void attempt.open()}
+          >
+            {t(
+              attempt.available ? "quizResumeAttempt" : "quizOpenAttempt",
+              locale,
+            )}
+            <span aria-hidden="true">▷</span>
+          </button>
+          <div className="lesson-quiz-start-status">
+            <p role="status">
+              {attempt.busy === "open" ? t("quizRetrying", locale) : ""}
+            </p>
+            {error && (
+              <p role="alert" className="lesson-quiz-start-error">
+                {t(quizAttemptMessage(error), locale)}
+              </p>
+            )}
+          </div>
+        </LessonQuizCard>
+      )}
+      {!draft && !lesson && (
         <button
           type="button"
           className="tl-button"
@@ -225,7 +311,7 @@ export default function QuizAttemptView({
           )}
         </button>
       )}
-      {attempt.busy === "open" && (
+      {attempt.busy === "open" && (!lesson || !!draft) && (
         <p role="status">{t("quizRetrying", locale)}</p>
       )}
       {outcome?.kind === "history" && (
@@ -262,20 +348,30 @@ export default function QuizAttemptView({
       )}
       {outcome &&
         !["guest", "account", "unverified"].includes(outcome.kind) && (
-          <button
-            type="button"
-            className="tl-button secondary"
-            disabled={!!attempt.busy}
-            onClick={() =>
-              freshCatalogFor
-                ? freshCatalogFor(replacesConsumed)
-                : void attempt.open(replacesConsumed)
-            }
-          >
-            {t("quizRetry", locale)}
-          </button>
+          <div className="quiz-primary-actions">
+            <button
+              type="button"
+              className="tl-button secondary"
+              disabled={!!attempt.busy}
+              onClick={() =>
+                freshCatalogFor
+                  ? freshCatalogFor(replacesConsumed)
+                  : void attempt.open(replacesConsumed)
+              }
+            >
+              {t(reviewHref ? "quizRetryShort" : "quizRetry", locale)}
+            </button>
+            {outcome.kind === "history" && reviewHref && (
+              <a className="tl-button" href={reviewHref}>
+                {t("quizMorePractice", locale)}
+              </a>
+            )}
+          </div>
         )}
-      {draft && !outcome && draft.submissionState === "SUBMIT_PENDING" && (
+      {draft &&
+        !outcome &&
+        !submitting &&
+        draft.submissionState === "SUBMIT_PENDING" && (
         <div className="quiz-attempt-state">
           <p role="status">
             {t(
@@ -367,6 +463,9 @@ export default function QuizAttemptView({
             content={display.value.content}
             confirmed={display.value.outcome}
             locked={locked}
+            submitting={submitting}
+            preparingResult={preparingResult}
+            reviewHref={reviewHref}
             focusOnOpen
             onDraftChange={attempt.change}
             onSubmit={attempt.submit}
@@ -377,15 +476,16 @@ export default function QuizAttemptView({
             }}
             resolveInternalHref={host.resolveInternalHref}
             resolveLessonHref={host.resolveLessonHref}
+            resolveLessonTitle={host.resolveLessonTitle}
           />
+        ) : lesson ? (
+          <LessonQuizCard locale={locale}>
+            {presentationStatus}
+          </LessonQuizCard>
         ) : (
-          <p role={display ? "alert" : "status"}>
-            {t(
-              display ? "quizUnavailable" : "quizPreparingPresentation",
-              locale,
-            )}
-          </p>
+          presentationStatus
         ))}
+
     </div>
   );
 }

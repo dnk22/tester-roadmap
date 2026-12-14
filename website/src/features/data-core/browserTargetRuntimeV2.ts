@@ -240,6 +240,7 @@ export async function openBrowserTargetRuntime(options: Options) {
         session,
         resolveInternalHref: index.resolveInternalHref,
         resolveLessonHref: (id) => index.lessons.get(id)?.href,
+        resolveLessonTitle: (id) => index.lessons.get(id)?.title,
       });
     }
     publishTargetPracticeHost({

@@ -9,10 +9,14 @@ import { loadCanonicalSite } from "../content/loadCanonicalSite.ts";
 import LearningOverview from "./LearningOverview.astro";
 import LessonLayout from "./LessonLayout.astro";
 import LessonReferences from "./LessonReferences.astro";
-import { DesignatedQuizRoute } from "../quiz/integration/QuizRoute.tsx";
+import {
+  DesignatedLessonQuizUnavailable,
+  DesignatedQuizRoute,
+} from "../quiz/integration/QuizRoute.tsx";
 import RelatedPractice from "./RelatedPractice.astro";
 import { loadPracticeCatalog } from "../practice/catalog/loadPracticeCatalog.ts";
 import { getLearningPage } from "./learningPage.ts";
+import { filteredAreaPath } from "../content/contentRoutes.ts";
 
 interface Props {
   route: CanonicalLearningRoute;
@@ -26,6 +30,7 @@ const page =
   route.kind === "chapter-quiz"
     ? undefined
     : getLearningPage(site.registry, route.kind, route.id, locale, resolveHref);
+Astro.locals.learningPage = page;
 const chapter =
   route.kind === "chapter-quiz"
     ? site.registry.resolveModule(route.id, locale)
@@ -64,6 +69,24 @@ const assessment =
     const { questionCount, ...rest } = definition;
     return { ...rest, count: questionCount };
   })();
+const reviewHref =
+  assessment && page?.kind === "lesson"
+    ? filteredAreaPath(
+        "quizzes",
+        {
+          domainId: page.breadcrumbs[0]?.id,
+          moduleId: page.content.entry.moduleId,
+          lessonId: page.content.entry.id,
+        },
+        locale,
+      )
+    : assessment && chapter
+      ? filteredAreaPath(
+          "quizzes",
+          { domainId: chapter.entry.domainId, moduleId: chapter.entry.id },
+          locale,
+        )
+      : undefined;
 const practiceCatalog =
   page?.kind === "lesson" ? (await loadPracticeCatalog()).catalog : undefined;
 const related =
@@ -106,62 +129,6 @@ if (Astro.url.pathname !== route.path)
           contentLocale={page.content.contentLocale}
           resolveInternalHref={site.resolveLearningReference}
         />
-        <div slot="progress">
-          {!draft && (
-            <>
-              <div
-                class="tl-actions"
-                data-runtime-lesson={page.content.entry.id}
-                hidden
-              >
-                <p
-                  class="tl-muted"
-                  data-runtime-lesson-status
-                  role="status"
-                ></p>
-                <button
-                  class="tl-button outline"
-                  type="button"
-                  data-runtime-lesson-bookmark
-                  disabled
-                  aria-pressed="false"
-                >
-                  {t("runtimeBookmarkLesson", locale)}
-                </button>
-                <p
-                  class="tl-muted"
-                  data-runtime-lesson-bookmark-status
-                  role="status"
-                  hidden
-                ></p>
-              </div>
-              <aside
-                class="tl-alert tl-alert-warning"
-                data-runtime-lesson-open-notice
-                role="status"
-                hidden
-              >
-                <p data-runtime-lesson-open-state="not-admitted" hidden>
-                  <UiText k="runtimeLessonOpenNotRecorded" />
-                </p>
-                <p data-runtime-lesson-open-state="pending" hidden>
-                  <UiText k="runtimeLessonOpenPending" />
-                </p>
-                <p data-runtime-lesson-open-state="unverified" hidden>
-                  <UiText k="runtimeLessonOpenUnverified" />
-                </p>
-                <button
-                  class="tl-button outline"
-                  type="button"
-                  data-runtime-lesson-open-retry
-                  hidden
-                >
-                  <UiText k="runtimeLessonOpenRetry" />
-                </button>
-              </aside>
-            </>
-          )}
-        </div>
         <div
           slot="knowledge-check"
           data-canonical-lesson-quiz={draft ? undefined : page.content.entry.id}
@@ -170,14 +137,11 @@ if (Astro.url.pathname !== route.path)
             <DesignatedQuizRoute
               {assessment}
               locale={page.locale}
+              {reviewHref}
               client:visible
             />
           ) : draft ? (
-            <EmptyState>
-              <p>
-                <UiText k="canonicalQuizUnavailable" />
-              </p>
-            </EmptyState>
+            <DesignatedLessonQuizUnavailable locale={page.locale} />
           ) : null}
         </div>
         <div
@@ -208,7 +172,7 @@ if (Astro.url.pathname !== route.path)
     <div data-canonical-chapter-quiz={route.id} lang={locale}>
       {chapter?.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
       {assessment ? (
-        <DesignatedQuizRoute {assessment} {locale} client:load />
+        <DesignatedQuizRoute {assessment} {locale} {reviewHref} client:load />
       ) : (
         <EmptyState>
           <p>
@@ -219,14 +183,3 @@ if (Astro.url.pathname !== route.path)
     </div>
   )}
 </LocalizedPage>
-
-<style>
-  [data-runtime-lesson-open-notice] {
-    flex-wrap: wrap;
-  }
-  [data-runtime-lesson][hidden],
-  [data-runtime-lesson-open-notice][hidden],
-  [data-runtime-lesson-open-retry][hidden] {
-    display: none;
-  }
-</style>

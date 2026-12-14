@@ -5,6 +5,7 @@ type QuizHost = Readonly<{
   session: TargetQuizSession;
   resolveInternalHref: (path: string) => string | undefined;
   resolveLessonHref: (lessonId: string) => string | undefined;
+  resolveLessonTitle?: (lessonId: string) => string | undefined;
 }>;
 
 let host: QuizHost | undefined;

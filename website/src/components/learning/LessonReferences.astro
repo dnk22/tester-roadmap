@@ -1,4 +1,6 @@
 ---
+import { ExternalLink, FileText } from "@lucide/astro";
+import "./lessonReferences.css";
 import type { LessonData } from "../../utils/contentSchemas.ts";
 interface Props {
   references: LessonData["references"];
@@ -7,11 +9,24 @@ const { references } = Astro.props;
 ---
 
 {references.length > 0 && (
-  <ul>
-    {references.map(({ title, url, provider, language, description }) => (
+  <ul class="lesson-reference-list not-content">
+    {references.map(({ title, url, type, provider, language, description }) => (
       <li>
-        <a href={url}>{title}</a> · {provider} · {language}
-        {description && ` — ${description}`}
+        <a href={url} class="lesson-reference-row" aria-label={title}>
+          <FileText size={18} aria-hidden="true" />
+          <span class="lesson-reference-copy">
+            <span class="lesson-reference-title">{title}</span>
+            {description && (
+              <span class="lesson-reference-description">{description}</span>
+            )}
+          </span>
+          <span class="lesson-reference-provider">
+            {provider} · {language}
+          </span>
+          {type !== "internal" && (
+            <ExternalLink size={16} aria-hidden="true" />
+          )}
+        </a>
       </li>
     ))}
   </ul>

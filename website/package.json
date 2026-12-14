@@ -24,6 +24,7 @@
     "smoke:quiz-catalog": "node tests/fixtures/quiz-catalog/smoke.mjs",
     "smoke:practice-catalog": "node tests/fixtures/practice-catalog/smoke.mjs",
     "smoke:quiz-integration": "node tests/fixtures/quiz-integration/smoke.mjs",
+    "smoke:quiz-dev": "node tests/fixtures/quiz-integration/smoke.mjs --dev",
     "smoke:practice-integration": "node tests/fixtures/practice-integration/smoke.mjs",
     "smoke:routed-locale": "node tests/fixtures/routed-locale/smoke.mjs",
     "smoke:routed-auth": "node tests/fixtures/routed-locale/auth.mjs"

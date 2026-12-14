@@ -1,7 +1,12 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { t } from "../../../i18n/messages.ts";
-import { QuizCarousel, QuizNavigator } from "./QuizNavigator.tsx";
+import {
+  LessonQuizNavigator,
+  QuizCarousel,
+  QuizNavigator,
+} from "./QuizNavigator.tsx";
 import { QuizQuestion } from "./QuizQuestion.tsx";
+import { QuizCheckIcon } from "./QuizCheckIcon.tsx";
 import { quizSubmission, readQuizDraft } from "./quizDraft.ts";
 import type {
   QuizWorkspaceProps,
@@ -22,11 +27,15 @@ function Workspace({
   onSubmit,
   onRetry,
   locked,
+  submitting,
+  preparingResult,
+  reviewHref,
   focusOnOpen,
   confirmed,
   bookmarks,
   resolveInternalHref,
   resolveLessonHref,
+  resolveLessonTitle,
 }: QuizWorkspaceProps) {
   const [localOutcome, setOutcome] = useState<QuizWorkspaceResult>();
   const outcome = confirmed ?? localOutcome;
@@ -40,12 +49,26 @@ function Workspace({
   const titleId = useId();
   const questionId = useId();
   const { questions, attemptId, purpose } = assignment;
+  const compact = purpose === "LESSON_QUIZ";
   const [reviewIndex, setReviewIndex] = useState<number>();
   const { activeIndex: draftIndex, answers } = readQuizDraft(assignment, draft);
   const activeIndex =
     locked || outcome ? (reviewIndex ?? draftIndex) : draftIndex;
   const question = questions[activeIndex];
   const result = outcome?.result;
+  const showOverlay = pending === "submit" || !!submitting;
+  const resultLabel = result
+    ? [
+        `${result.correctAnswers}/${result.totalQuestions} ${t("quizCorrectCount", locale)}`,
+        new Intl.NumberFormat(locale, {
+          style: "percent",
+          maximumFractionDigits: 1,
+        }).format(result.score / 100),
+        ...(result.passed === null
+          ? []
+          : [t(result.passed ? "quizPassed" : "quizNotPassed", locale)]),
+      ].join(" · ")
+    : "";
 
   useEffect(() => {
     if (moveFocus.current) {
@@ -151,20 +174,54 @@ function Workspace({
 
   return (
     <section
-      className={`quiz-workspace not-content ${purpose === "LESSON_QUIZ" ? "quiz-workspace-compact" : ""}`}
+      className={`quiz-workspace not-content ${compact ? "quiz-workspace-compact" : ""}`}
       aria-labelledby={titleId}
+      aria-busy={showOverlay}
       lang={locale}
     >
-      <div className="quiz-layout tl-card">
+      <div className="quiz-layout tl-card" inert={showOverlay}>
         <header className="quiz-header">
           <h2
             id={titleId}
             ref={workspaceHeading}
             tabIndex={focusOnOpen ? -1 : undefined}
           >
+            {compact && (
+              <span className="quiz-compact-title-icon">
+                <QuizCheckIcon size={18} />
+              </span>
+            )}
             {title}
           </h2>
-          {result ? (
+          {compact ? (
+            <>
+              {result ? (
+                <h3
+                  className="quiz-compact-count quiz-result-badge"
+                  data-passed={result.passed ?? undefined}
+                  ref={resultHeading}
+                  tabIndex={-1}
+                  aria-label={t("quizResults", locale)}
+                  aria-live="polite"
+                >
+                  {resultLabel}
+                </h3>
+              ) : (
+                <span
+                  className="quiz-compact-count"
+                  title={t("quizAnswered", locale)}
+                  aria-label={`${t("quizAnswered", locale)}: ${answers.size} / ${questions.length}`}
+                >
+                  {answers.size} / {questions.length}
+                </span>
+              )}
+              <LessonQuizNavigator
+                {...nav}
+                bookmarkedIds={bookmarks?.questionIds}
+                results={result?.questionResults}
+              />
+            </>
+          ) : result ? (
             <div className="quiz-overview" aria-live="polite">
               <h3 ref={resultHeading} tabIndex={-1}>
                 {t("quizResults", locale)}
@@ -197,9 +254,11 @@ function Workspace({
             </div>
           )}
         </header>
-        <div className="quiz-nav-slot">
-          <QuizNavigator {...nav} />
-        </div>
+        {!compact && (
+          <div className="quiz-nav-slot">
+            <QuizNavigator {...nav} />
+          </div>
+        )}
         <div className="quiz-main">
           <div className="quiz-question-header">
             <h3 id={questionId} ref={questionHeading} tabIndex={-1}>
@@ -231,6 +290,7 @@ function Workspace({
             explanation={outcome?.explanations?.[question.questionId]}
             resolveInternalHref={resolveInternalHref}
             resolveLessonHref={resolveLessonHref}
+            resolveLessonTitle={resolveLessonTitle}
             onSelect={(ids) => {
               if (inFlight.current || result || locked) return;
               const next = new Map<string, readonly string[]>(answers);
@@ -242,7 +302,7 @@ function Workspace({
               });
             }}
           />
-          <QuizCarousel {...nav} />
+          {!compact && <QuizCarousel {...nav} />}
           <footer className="quiz-footer">
             {error && (
               <p className="tl-alert tl-alert-error" role="alert">
@@ -252,47 +312,61 @@ function Workspace({
                 )}
               </p>
             )}
-            {pending && (
-              <p role="status">
-                {t(
-                  pending === "submit" ? "quizSubmitting" : "quizRetrying",
-                  locale,
-                )}
+            {pending === "retry" && (
+              <p role="status">{t("quizRetrying", locale)}</p>
+            )}
+            {!result && (!locked || showOverlay) && (
+              <p className="quiz-footer-validation">
+                {!request && t("quizSubmitIncomplete", locale)}
               </p>
             )}
-            {!result && !locked && (
-              <>
-                {!request && (
-                  <p className="tl-muted">
-                    {t("quizSubmitIncomplete", locale)}
-                  </p>
+            <div className="quiz-footer-actions">
+              {compact && <QuizCarousel {...nav} compact />}
+              <div className="quiz-primary-actions">
+                {!result && (!locked || showOverlay) && (
+                  <button
+                    type="button"
+                    className="tl-button"
+                    disabled={!request || !!pending || !!locked}
+                    onClick={() => void submit()}
+                  >
+                    {t(
+                      error === "submit" ? "quizRetrySubmission" : "quizSubmit",
+                      locale,
+                    )}
+                  </button>
                 )}
-                <button
-                  type="button"
-                  className="tl-button"
-                  disabled={!request || !!pending}
-                  onClick={() => void submit()}
-                >
-                  {t(
-                    error === "submit" ? "quizRetrySubmission" : "quizSubmit",
-                    locale,
-                  )}
-                </button>
-              </>
-            )}
-            {result && onRetry && (
-              <button
-                type="button"
-                className="tl-button"
-                disabled={!!pending}
-                onClick={() => void retry()}
-              >
-                {t("quizRetry", locale)}
-              </button>
-            )}
+                {result && onRetry && (
+                  <button
+                    type="button"
+                    className={`tl-button${reviewHref ? " secondary" : ""}`}
+                    disabled={!!pending}
+                    onClick={() => void retry()}
+                  >
+                    {t(reviewHref ? "quizRetryShort" : "quizRetry", locale)}
+                  </button>
+                )}
+                {result && reviewHref && (
+                  <a className="tl-button" href={reviewHref}>
+                    {t("quizMorePractice", locale)}
+                  </a>
+                )}
+              </div>
+            </div>
           </footer>
         </div>
       </div>
+      {showOverlay && (
+        <div className="quiz-submit-overlay" role="status">
+          <span className="quiz-submit-spinner" aria-hidden="true" />
+          <strong>
+            {t(
+              preparingResult ? "quizPreparingResult" : "quizSubmitting",
+              locale,
+            )}
+          </strong>
+        </div>
+      )}
     </section>
   );
 }

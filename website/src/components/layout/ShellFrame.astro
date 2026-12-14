@@ -26,7 +26,7 @@ const runtimeContent = buildBrowserRuntimeCatalog(
 ---
 
 <div
-  class="tester-shell"
+  class:list={["tester-shell", { bare }]}
   data-shell
   data-runtime-content={
     runtimeContent ? JSON.stringify(runtimeContent) : undefined
@@ -34,9 +34,11 @@ const runtimeContent = buildBrowserRuntimeCatalog(
   data-routed-locale={locale}
   data-section={canonical}
 >
-  <header class="shell-header">
-    <slot name="header" />
-  </header>
+  {!bare && (
+    <header class="shell-header">
+      <slot name="header" />
+    </header>
+  )}
   {!bare && !home && (
     <noscript>
       <div class="no-js-nav">
@@ -173,11 +175,15 @@ const runtimeContent = buildBrowserRuntimeCatalog(
     height: var(--sl-nav-height);
     z-index: var(--sl-z-index-navbar);
     padding-inline: clamp(12px, 2.25vw, 32px);
-    background: var(--tl-bg);
-    border-block-end: 1px solid var(--tl-border);
+    background: var(--tl-header-bg);
+    border-block-end: 1px solid var(--tl-header-border);
   }
   .tester-shell {
     min-height: 100dvh;
+  }
+  .tester-shell.bare {
+    --sl-nav-height: 0px;
+    --tl-toolbar: 0px;
   }
   .shell-grid {
     display: grid;
@@ -190,23 +196,23 @@ const runtimeContent = buildBrowserRuntimeCatalog(
   .sidebar-dock {
     display: none;
   }
-  .tester-tree {
+  .tester-tree:not([data-canonical-sidebar]) {
     padding: 16px 12px;
     overflow-wrap: anywhere;
   }
   .tester-tree :global(.md\:sl-hidden) {
     display: none;
   }
-  .tester-tree :global(a),
-  .tester-tree :global(summary) {
+  .tester-tree:not([data-canonical-sidebar]) :global(a),
+  .tester-tree:not([data-canonical-sidebar]) :global(summary) {
     padding-block: 7px;
   }
-  .tester-tree :global([aria-current="page"]) {
+  .tester-tree:not([data-canonical-sidebar]) :global([aria-current="page"]) {
     color: var(--tl-accent);
     background: var(--tl-accent-surface);
     box-shadow: inset 2px 0 var(--tl-accent);
   }
-  .tester-tree :global(.large) {
+  .tester-tree:not([data-canonical-sidebar]) :global(.large) {
     font-size: 14px;
   }
   dialog {
@@ -227,6 +233,69 @@ const runtimeContent = buildBrowserRuntimeCatalog(
   }
   dialog::backdrop {
     background: rgb(17 19 24 / 56%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #site-menu[open] {
+      animation: tl-drawer-enter var(--tl-motion-drawer) var(--tl-motion-ease);
+    }
+    #site-menu[open]::backdrop {
+      animation: tl-drawer-backdrop-enter var(--tl-motion-drawer)
+        var(--tl-motion-ease);
+    }
+    @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+      #site-menu {
+        transform: translateX(-100%);
+        transition:
+          transform var(--tl-motion-drawer) var(--tl-motion-ease),
+          display var(--tl-motion-drawer) allow-discrete,
+          overlay var(--tl-motion-drawer) allow-discrete;
+      }
+      #site-menu[open] {
+        transform: translateX(0);
+        animation: none;
+      }
+      #site-menu::backdrop {
+        opacity: 0;
+        transition:
+          opacity var(--tl-motion-drawer) var(--tl-motion-ease),
+          display var(--tl-motion-drawer) allow-discrete,
+          overlay var(--tl-motion-drawer) allow-discrete;
+      }
+      #site-menu[open]::backdrop {
+        opacity: 1;
+        animation: none;
+      }
+      @starting-style {
+        #site-menu[open] {
+          transform: translateX(-100%);
+        }
+        #site-menu[open]::backdrop {
+          opacity: 0;
+        }
+      }
+      @media (width >= 1024px) {
+        #site-menu,
+        #site-menu::backdrop {
+          transition: none;
+        }
+      }
+    }
+  }
+  @keyframes tl-drawer-enter {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes tl-drawer-backdrop-enter {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
   .drawer-title,
   .drawer-footer {
@@ -253,6 +322,9 @@ const runtimeContent = buildBrowserRuntimeCatalog(
     display: none;
   }
   @media (width >= 1024px) {
+    .shell-header {
+      padding-inline: 0;
+    }
     .tester-shell:has(.sidebar-dock):not([data-left="closed"]) .shell-grid {
       grid-template-columns: var(--sl-sidebar-width) minmax(0, 1fr);
     }
@@ -266,6 +338,10 @@ const runtimeContent = buildBrowserRuntimeCatalog(
       background: var(--tl-sidebar);
       border-inline-end: 1px solid var(--tl-border);
     }
+    .sidebar-dock:has([data-canonical-sidebar]) {
+      background: var(--tl-header-subtle);
+      border-inline-end-color: var(--tl-header-border);
+    }
     .sidebar-dock .tester-tree {
       height: 100%;
       overflow-y: auto;
@@ -277,8 +353,8 @@ const runtimeContent = buildBrowserRuntimeCatalog(
       display: block;
       padding: 16px;
     }
-    .tester-tree :global(a),
-    .tester-tree :global(summary) {
+    .tester-tree:not([data-canonical-sidebar]) :global(a),
+    .tester-tree:not([data-canonical-sidebar]) :global(summary) {
       display: flex;
       align-items: center;
       flex-wrap: wrap;

@@ -91,6 +91,55 @@ try {
   await page.goto(base + reading, { waitUntil: "networkidle" });
   const button = page.getByRole("button", { name: "Tải PDF", exact: true });
   assert.ok(await button.isEnabled());
+  const pdfAlignment = await button.evaluate((node) => {
+    const midpoint = (element) => {
+      const { top, height } = element.getBoundingClientRect();
+      return top + height / 2;
+    };
+    return [...node.children].every(
+      (element) => Math.abs(midpoint(element) - midpoint(node)) <= 1,
+    );
+  });
+  assert.ok(pdfAlignment, "PDF icons and label share a vertical center");
+  const metadata = page.locator(".lesson-metadata");
+  if (await metadata.count()) {
+    assert.ok(
+      await metadata.evaluate((node) =>
+        [...node.querySelectorAll("dd")].every(
+          (item) =>
+            item.title.length > 0 &&
+            item.title === item.previousElementSibling?.textContent?.trim(),
+        ),
+      ),
+      "Metadata tooltips match localized field labels",
+    );
+    assert.ok(
+      await metadata.evaluate((node) => {
+        const items = [...node.querySelectorAll("dd")];
+        const center = (element) => {
+          const { top, height } = element.getBoundingClientRect();
+          return top + height / 2;
+        };
+        const pdf = document.querySelector("lesson-pdf-download button");
+        return items.every(
+          (item) =>
+            getComputedStyle(item).paddingInlineStart === "0px" &&
+            Math.abs(center(item) - center(pdf)) <= 1,
+        );
+      }),
+      "Metadata and PDF share a vertical center without Markdown indentation",
+    );
+  }
+  assert.equal(
+    await page.locator("[data-runtime-lesson-status]").getAttribute("title"),
+    "Trạng thái học tập",
+  );
+  assert.equal(await page.locator("main h1").count(), 1);
+  assert.equal(await page.locator(".lesson-header h1#_top").count(), 1);
+  assert.equal(
+    await page.locator(".lesson-header lesson-pdf-download").count(),
+    1,
+  );
   assert.equal(
     seen.filter(pdfRequests).length,
     0,
@@ -167,10 +216,13 @@ try {
     exact: true,
   });
   assert.ok(await unavailable.isDisabled());
-  assert.ok(
-    await page
-      .getByText("Bản tóm tắt PDF chưa có cho phiên bản này.")
-      .isVisible(),
+  assert.equal(
+    await unavailable.getAttribute("aria-describedby"),
+    "lesson-pdf-unavailable",
+  );
+  assert.equal(
+    (await page.locator("#lesson-pdf-unavailable").textContent())?.trim(),
+    "Bản tóm tắt PDF chưa có cho phiên bản này.",
   );
   console.log(
     JSON.stringify({

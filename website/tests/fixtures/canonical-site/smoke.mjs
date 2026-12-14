@@ -131,6 +131,49 @@ try {
     });
     assert.equal((await page.goto(url + reading)).status(), 200);
     await page.getByRole("heading", { name: "Điều kiện thử nghiệm" }).waitFor();
+    const toolbar = page.locator(".content-toolbar");
+    const breadcrumbs = toolbar.locator('nav[data-ui-aria="breadcrumb"]');
+    assert.equal(await breadcrumbs.count(), 1);
+    const fullBreadcrumb = breadcrumbs.locator("[data-breadcrumb-full]");
+    assert.equal(
+      await fullBreadcrumb.locator("a").first().getAttribute("href"),
+      "/learn/",
+    );
+    assert.equal(
+      await fullBreadcrumb.locator("a").last().getAttribute("href"),
+      chapter,
+    );
+    assert.equal(
+      await fullBreadcrumb.locator('[aria-current="page"]').count(),
+      1,
+    );
+    assert.equal(await page.locator(".lesson-layout .crumbs").count(), 0);
+    assert.equal(
+      await toolbar.evaluate((node) => node.getBoundingClientRect().height),
+      40,
+    );
+    assert.equal(
+      await toolbar
+        .locator("[data-toggle-left]")
+        .evaluate((node) => node.getBoundingClientRect().width),
+      38,
+    );
+    const toc = page.locator("#content-panel .context-body");
+    const topLink = toc.locator("ul:not(li ul) > li > a").first();
+    await topLink.waitFor();
+    assert.equal(
+      await topLink.evaluate((node) => getComputedStyle(node).borderLeftWidth),
+      "1px",
+    );
+    const nestedLink = toc.locator("ul ul a").first();
+    if (await nestedLink.count()) {
+      assert.equal(
+        await nestedLink.evaluate(
+          (node) => getComputedStyle(node).borderLeftWidth,
+        ),
+        "0px",
+      );
+    }
     assert.equal(
       await page
         .getByRole("link", { name: "Xem mốc MDX" })
@@ -146,6 +189,41 @@ try {
       "/learn/",
     );
     assert.equal(await sidebar.locator("details[open]").count(), 2);
+    const moduleSummary = sidebar
+      .locator('details:has(a[aria-current="page"]) > summary')
+      .last();
+    await moduleSummary.click();
+    assert.equal(await sidebar.locator("details[open]").count(), 1);
+    // Native disclosure state changes immediately; only presentation animates.
+    await moduleSummary.focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await sidebar.locator("details[open]").count(), 2);
+    assert.equal(
+      await sidebar.locator('a[data-sidebar-icon="home"]').getAttribute("href"),
+      "/learn/",
+    );
+    const activeLesson = sidebar.locator('a[aria-current="page"]');
+    assert.equal(
+      await activeLesson.getAttribute("data-sidebar-icon"),
+      "document",
+    );
+    assert.notEqual(
+      await activeLesson.evaluate(
+        (node) => getComputedStyle(node, "::before").maskImage,
+      ),
+      "none",
+    );
+    assert.equal(
+      await activeLesson.evaluate((node) => getComputedStyle(node).boxShadow),
+      "none",
+    );
+    assert.notEqual(
+      await sidebar
+        .locator("summary")
+        .first()
+        .evaluate((node) => getComputedStyle(node, "::before").maskImage),
+      "none",
+    );
     assert.equal(
       await sidebar.locator('[aria-current="page"]').getAttribute("href"),
       reading,
@@ -189,11 +267,55 @@ try {
       hasTouch: true,
     });
     await mobile.goto(url + reading);
+    const mobileBreadcrumb = mobile.locator("[data-adaptive-breadcrumb]");
+    await mobileBreadcrumb
+      .locator("[data-breadcrumb-compact]")
+      .waitFor({ state: "visible" });
+    const more = mobileBreadcrumb.getByRole("button", {
+      name: "Hiển thị đầy đủ đường dẫn",
+    });
+    const contentBefore = await mobile.locator("main").boundingBox();
+    const toolbarBefore = await mobile.locator(".content-toolbar").boundingBox();
+    await more.click();
+    const popup = mobile.locator("#learning-breadcrumb-overflow");
+    await popup.waitFor();
+    assert.equal(
+      await popup.locator("a").last().getAttribute("href"),
+      chapter,
+    );
+    assert.equal(await popup.locator('[aria-current="page"]').count(), 1);
+    const popupWidth = await popup.evaluate(
+      (node) => node.getBoundingClientRect().width,
+    );
+    assert.equal(popupWidth, await mobile.evaluate(() => innerWidth - 24));
+    assert.deepEqual(await mobile.locator("main").boundingBox(), contentBefore);
+    assert.deepEqual(
+      await mobile.locator(".content-toolbar").boundingBox(),
+      toolbarBefore,
+    );
+    await mobile.keyboard.press("Escape");
+    await popup.waitFor({ state: "hidden" });
     assert.ok(
       await mobile.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    assert.equal(
+      await mobile.locator(".brand-group [data-open-menu]").count(),
+      0,
+    );
+    assert.equal(await mobile.locator("starlight-toc").count(), 1);
+    const tocTrigger = mobile.locator(".mobile-toc > [data-dropdown-trigger]");
+    await tocTrigger.click();
+    const tocPopup = mobile.locator("#mobile-toc");
+    await tocPopup.waitFor();
+    assert.ok(await tocPopup.locator("starlight-toc a").count());
+    assert.deepEqual(await mobile.locator("main").boundingBox(), contentBefore);
+    await mobile.keyboard.press("Escape");
+    await tocPopup.waitFor({ state: "hidden" });
+    await tocTrigger.click();
+    await tocPopup.locator("starlight-toc a").last().click();
+    await tocPopup.waitFor({ state: "hidden" });
     await mobile.getByRole("button", { name: "Mở menu" }).click();
     const drawer = mobile.getByRole("dialog", { name: "Điều hướng TesterLab" });
     await drawer.waitFor();

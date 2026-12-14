@@ -4,6 +4,7 @@ declare namespace App {
     localeDocument?: import("./i18n/routing.ts").LocaleDocument;
     learningInteractiveIds?: Set<string>;
     contentDraft?: boolean;
+    learningPage?: import("./features/learning/learningPage.ts").LearningPage;
   }
 }
 

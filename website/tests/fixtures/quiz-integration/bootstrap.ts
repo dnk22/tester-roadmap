@@ -149,7 +149,11 @@ async function start() {
     ],
     emitted,
   );
-  publishTargetQuizHost({ session, ...links });
+  publishTargetQuizHost({
+    session,
+    ...links,
+    resolveLessonTitle: (id) => registry.resolveLesson(id, "vi")?.entry.title,
+  });
   document.body.dataset.fixtureReady = "1";
 }
 void start();

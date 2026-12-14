@@ -11,6 +11,7 @@ import QuizCatalog, {
 } from "../catalog/QuizCatalog.tsx";
 import type { DesignatedAssessment } from "../core/quizSchemas.ts";
 import QuizAttemptView from "./QuizAttemptView.tsx";
+import { LessonQuizCard } from "./LessonQuizCard.tsx";
 import { takeQuizLocaleResume } from "./quizLocaleResume.ts";
 import { useTargetQuizHost, type TargetQuizHost } from "./quizHost.ts";
 
@@ -18,10 +19,12 @@ function DesignatedConnected({
   host,
   assessment,
   locale,
+  reviewHref,
 }: {
   host: TargetQuizHost;
   assessment: DesignatedAssessment;
   locale: Locale;
+  reviewHref?: string;
 }) {
   const [resumeAttemptId, setResumeAttemptId] = useState<string>();
   useEffect(() => {
@@ -45,15 +48,35 @@ function DesignatedConnected({
       start={assessment}
       locale={locale}
       resumeAttemptId={resumeAttemptId}
+      reviewHref={reviewHref}
     />
   );
 }
+export function DesignatedLessonQuizUnavailable({
+  locale,
+}: {
+  locale: Locale;
+}) {
+  return (
+    <div
+      className="tl-quiz-integration lesson-quiz-integration not-content"
+      lang={locale}
+    >
+      <LessonQuizCard locale={locale}>
+        <p role="status">{t("canonicalQuizUnavailable", locale)}</p>
+      </LessonQuizCard>
+    </div>
+  );
+}
+
 export function DesignatedQuizRoute({
   assessment,
   locale,
+  reviewHref,
 }: {
   assessment: DesignatedAssessment;
   locale: Locale;
+  reviewHref?: string;
 }) {
   const host = useTargetQuizHost();
   return host ? (
@@ -62,7 +85,10 @@ export function DesignatedQuizRoute({
       host={host}
       assessment={assessment}
       locale={locale}
+      reviewHref={reviewHref}
     />
+  ) : assessment.purpose === "LESSON_QUIZ" ? (
+    <DesignatedLessonQuizUnavailable locale={locale} />
   ) : (
     <p className="tl-muted">{t("canonicalQuizUnavailable", locale)}</p>
   );

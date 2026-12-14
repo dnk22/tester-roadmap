@@ -87,6 +87,9 @@ export type QuizWorkspaceProps = {
     answers: { questionId: string; selectedAnswerIds: string[] }[];
   }) => Promise<QuizWorkspaceResult | undefined>;
   locked?: boolean;
+  submitting?: boolean;
+  preparingResult?: boolean;
+  reviewHref?: string;
   focusOnOpen?: boolean;
   confirmed?: QuizWorkspaceResult;
   // Caller owns generation and supplies a new assignment ID; no silent resampling.
@@ -94,6 +97,7 @@ export type QuizWorkspaceProps = {
   bookmarks?: QuizBookmarkControls;
   resolveInternalHref?: (path: string) => string | undefined;
   resolveLessonHref?: (lessonId: string) => string | undefined;
+  resolveLessonTitle?: (lessonId: string) => string | undefined;
 };
 
 export function localizedMarkdown(content: LocalizedMarkdown, locale: Locale) {

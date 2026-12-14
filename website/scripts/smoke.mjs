@@ -70,6 +70,42 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 
+async function assertTitlePanel(page, customTitle, path) {
+  const marker = page.locator("[data-tl-custom-page-title]");
+  assert.equal(await marker.count(), customTitle ? 1 : 0, path);
+  if (!customTitle) {
+    assert.ok(
+      await page.locator("main > .content-panel #_top").isVisible(),
+      path,
+    );
+    return;
+  }
+  const panel = marker.locator("xpath=../..");
+  const layout = await panel.evaluate((node) => {
+    const container = node.querySelector(":scope > .sl-container");
+    const markerOnly =
+      node.children.length === 1 && container?.children.length === 1;
+    const content = node.nextElementSibling;
+    return {
+      markerOnly,
+      hidden: getComputedStyle(node).display === "none",
+      height: node.getBoundingClientRect().height,
+      nextVisible:
+        content?.matches(".content-panel") &&
+        getComputedStyle(content).display !== "none",
+      nextBorder: content && getComputedStyle(content).borderTopWidth,
+    };
+  });
+  assert.ok(layout.nextVisible, path);
+  if (layout.markerOnly) {
+    assert.ok(layout.hidden, path);
+    assert.equal(layout.height, 0, path);
+    assert.equal(layout.nextBorder, "0px", path);
+  } else {
+    assert.equal(layout.hidden, false, path);
+  }
+}
+
 try {
   for (const width of widths) {
     const context = await browser.newContext({
@@ -90,6 +126,23 @@ try {
           expected,
         );
         assert.equal(await page.locator("#_top").count(), 1, expected);
+        await assertTitlePanel(
+          page,
+          ["/", "/login/", "/register/"].includes(path),
+          expected,
+        );
+        const authPage = ["/login/", "/register/"].includes(path);
+        assert.equal(
+          await page.locator(".shell-header").count(),
+          authPage ? 0 : 1,
+        );
+        if (authPage) {
+          assert.equal(await page.locator(".project-header").count(), 0);
+          assert.equal(
+            await page.locator(".continue-guest").getAttribute("href"),
+            v.prefix + "/learn/",
+          );
+        }
         assert.ok(
           await page.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth,
@@ -148,6 +201,18 @@ try {
         await button.click();
         const drawer = page.getByRole("dialog");
         await drawer.waitFor();
+        const motion = await drawer.evaluate((node) => {
+          const style = getComputedStyle(node);
+          return {
+            transition: style.transitionProperty.includes("transform"),
+            animation: style.animationName.includes("tl-drawer-enter"),
+          };
+        });
+        assert.ok(motion.transition || motion.animation, "drawer motion");
+        await page.waitForFunction(() => {
+          const drawer = document.querySelector("#site-menu");
+          return Math.abs(drawer.getBoundingClientRect().left) < 1;
+        });
         assert.equal(
           await drawer
             .locator(`a[href="${v.prefix}/learn/"]`)
@@ -180,13 +245,35 @@ try {
       }
     }
     if (width === 390) {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.locator("[data-open-menu]").click();
+      const drawer = page.locator("#site-menu");
+      await drawer.waitFor();
+      assert.equal(
+        await drawer.evaluate((node) => getComputedStyle(node).animationName),
+        "none",
+      );
+      assert.equal(
+        await drawer.evaluate((node) => node.getBoundingClientRect().left),
+        0,
+      );
+      await page.keyboard.press("Escape");
+      await drawer.waitFor({ state: "hidden" });
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      const openAccount = async () => {
+        if (!(await page.locator("#site-account").isVisible()))
+          await page.locator(".account-dropdown > [data-dropdown-trigger]").click();
+      };
+      await openAccount();
       await page.getByRole("button", { name: "Theme", exact: true }).click();
       await page.locator('[data-select-theme="dark"]').click();
       await page.locator('html[data-theme="dark"]').waitFor();
+      await openAccount();
       await page.getByRole("button", { name: "Language", exact: true }).click();
       await page.locator('a[data-select-locale="vi"]').click();
       await page.waitForURL(origin + "/learn/");
       await page.locator('html[lang="vi"][data-theme="dark"]').waitFor();
+      await openAccount();
       await page
         .getByRole("button", { name: "Giao diện", exact: true })
         .click();
@@ -199,6 +286,100 @@ try {
     console.log(
       `PASS ${width}px: 14 native VI/EN routes, checked navigational shell, responsive and no page errors`,
     );
+  }
+
+  // Check desktop header alignment and the existing responsive modes.
+  for (const width of [1024, 1199, 1200, 1280, 1440, 390, 320]) {
+    const context = await browser.newContext({
+      viewport: { width, height: 850 },
+      hasTouch: width < 1024,
+    });
+    const page = await context.newPage();
+    for (const { prefix } of variants) {
+      await page.goto(origin + prefix + "/learn/");
+      const header = page.locator(".project-header");
+      const accountTrigger = header.locator(
+        ".account-dropdown > [data-dropdown-trigger]",
+      );
+      await accountTrigger.waitFor();
+      assert.equal(
+        await header.locator(".brand-group [data-open-menu]").count(),
+        0,
+      );
+      assert.equal(
+        await header
+          .locator(".tools > .language-control, .tools > .theme-selector")
+          .count(),
+        0,
+      );
+      await accountTrigger.click();
+      const account = page.locator("#site-account");
+      await account.locator("[data-account-guest] a").waitFor();
+      assert.equal(
+        await account
+          .locator("[data-account-preferences] .language-control")
+          .count(),
+        1,
+      );
+      assert.equal(
+        await account
+          .locator("[data-account-preferences] .theme-selector")
+          .count(),
+        1,
+      );
+      assert.equal(
+        await account.locator("[data-account-logout]").isVisible(),
+        false,
+      );
+      assert.equal(
+        await account.evaluate((panel) => {
+          const guest = panel.querySelector("[data-account-guest]");
+          const preferences = panel.querySelector("[data-account-preferences]");
+          return !!(
+            guest.compareDocumentPosition(preferences) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+          );
+        }),
+        true,
+      );
+      await page.keyboard.press("Escape");
+      await account.waitFor({ state: "hidden" });
+      if (width < 1024)
+        assert.ok(
+          await page.locator(".content-toolbar [data-open-menu]").isVisible(),
+        );
+      const layout = await header.evaluate((node) => {
+        const rect = (selector) =>
+          document.querySelector(selector).getBoundingClientRect();
+        const brand = rect(".brand-group");
+        const brandLink = rect(".brand");
+        const nav = rect(".desktop-nav");
+        const tools = rect(".tools");
+        const sidebar = rect(".sidebar-dock");
+        const search = rect("site-search button[data-open-modal]");
+        const control = rect(".account-dropdown > [data-dropdown-trigger]");
+        return {
+          aligned: Math.abs(brand.right - sidebar.right) <= 1,
+          navSeparated: nav.right <= tools.left + 1,
+          fits: tools.right <= innerWidth + 1 && brandLink.right <= tools.left,
+          search: search.width,
+          controlHeight: control.height,
+          headerHeight: node.getBoundingClientRect().height,
+        };
+      });
+      assert.ok(layout.fits, `header fits: ${width} ${prefix}`);
+      assert.ok(Math.abs(layout.headerHeight - 56) <= 1);
+      if (width >= 1024) {
+        assert.ok(layout.aligned, `brand/sidebar: ${width} ${prefix}`);
+        assert.ok(layout.navSeparated, `header overlap: ${width} ${prefix}`);
+        assert.equal(layout.controlHeight, 32);
+        assert.equal(layout.search, width < 1200 ? 32 : 176);
+      } else {
+        assert.equal(layout.controlHeight, 44);
+        assert.equal(layout.search, 44);
+      }
+    }
+    await context.close();
   }
 
   const context = await browser.newContext({ javaScriptEnabled: false });
@@ -225,6 +406,7 @@ try {
       route.path,
     );
     assert.equal(await page.locator("main h1").count(), 1, route.path);
+    await assertTitlePanel(page, route.kind === "lesson", route.path);
   }
   await context.close();
   console.log(

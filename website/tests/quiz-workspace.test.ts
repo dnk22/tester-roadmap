@@ -175,7 +175,7 @@ test("admits only local assets, approved-shaped links and simple anchors", () =>
   assert.equal(quizLocalUrl("https://example.com/asset"), undefined);
 });
 
-test("projects supported Markdown using Astro while excluding raw HTML and unapproved attributes/links", async () => {
+test("projects supported Markdown while excluding raw HTML and unapproved attributes/links", async () => {
   const nodes = await prepareQuizMarkdown(
     [
       "**Bold** and `code`.",
@@ -215,4 +215,82 @@ test("concurrent projection does not share content across callers", async () => 
   const projected = await Promise.all(inputs.map(prepareQuizMarkdown));
   for (const [index, nodes] of projected.entries())
     assert.deepEqual(nodes, [{ tag: "p", children: [inputs[index]] }]);
+});
+
+test("projects reference links, local reference images and first definitions", async () => {
+  const nodes = await prepareQuizMarkdown(
+    [
+      "[Bài học][lesson] ![Hình][image] [Blocked][unsafe]",
+      "",
+      "[lesson]: /learn/",
+      "[lesson]: /practice/",
+      "[image]: /favicon.svg",
+      "[unsafe]: javascript:alert(1)",
+    ].join("\n"),
+  );
+  assert.deepEqual(nodes, [
+    {
+      tag: "p",
+      children: [
+        { tag: "a", href: "/learn/", children: ["Bài học"] },
+        " ",
+        { tag: "img", src: "/favicon.svg", alt: "Hình", children: [] },
+        " ",
+        "Blocked",
+      ],
+    },
+  ]);
+});
+
+test("preserves nested lists, non-default numbering, GFM and code structure", async () => {
+  const nodes = await prepareQuizMarkdown(
+    [
+      "3. **Một**",
+      "   - *Hai*",
+      "   - ~~Ba~~",
+      "",
+      "> `CPU`",
+      "",
+      "| A | B |",
+      "| - | - |",
+      "| C |",
+      "",
+      "```text",
+      "  x < y",
+      "```",
+    ].join("\n"),
+  );
+  const serialized = JSON.stringify(nodes);
+  for (const tag of [
+    "ol",
+    "ul",
+    "li",
+    "strong",
+    "em",
+    "del",
+    "blockquote",
+    "thead",
+    "tbody",
+    "th",
+    "td",
+    "pre",
+    "code",
+  ])
+    assert.ok(serialized.includes('"tag":"' + tag + '"'), tag);
+  assert.match(serialized, /"start":3/u);
+  assert.match(serialized, /"tag":"td","children":\[\]/u);
+  assert.match(serialized, /  x < y\\n/u);
+  assert.deepEqual(await prepareQuizMarkdown(""), []);
+});
+
+test("does not project dangerous links, remote images or raw HTML attributes", async () => {
+  const nodes = await prepareQuizMarkdown(
+    '[one](javascript:alert(1)) [two](//example.com) ![alt](https://example.com/img) <img src="/favicon.svg" onerror="alert(1)">',
+  );
+  const serialized = JSON.stringify(nodes);
+  assert.doesNotMatch(
+    serialized,
+    /javascript:|example\.com|onerror|favicon\.svg|"tag":"a"|"tag":"img"/u,
+  );
+  assert.match(serialized, /one.*two.*alt/u);
 });
