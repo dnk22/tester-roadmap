@@ -131,6 +131,45 @@ try {
     });
     assert.equal((await page.goto(url + reading)).status(), 200);
     await page.getByRole("heading", { name: "Điều kiện thử nghiệm" }).waitFor();
+    const toolbar = page.locator(".content-toolbar");
+    const breadcrumbs = toolbar.locator('nav[data-ui-aria="breadcrumb"]');
+    assert.equal(await breadcrumbs.count(), 1);
+    assert.equal(
+      await breadcrumbs.locator("a").first().getAttribute("href"),
+      "/learn/",
+    );
+    assert.equal(
+      await breadcrumbs.locator("a").last().getAttribute("href"),
+      chapter,
+    );
+    assert.equal(await breadcrumbs.locator('[aria-current="page"]').count(), 1);
+    assert.equal(await page.locator(".lesson-layout .crumbs").count(), 0);
+    assert.equal(
+      await toolbar.evaluate((node) => node.getBoundingClientRect().height),
+      40,
+    );
+    assert.equal(
+      await toolbar
+        .locator("[data-toggle-left]")
+        .evaluate((node) => node.getBoundingClientRect().width),
+      38,
+    );
+    const toc = page.locator("#content-panel .context-body");
+    const topLink = toc.locator("ul:not(li ul) > li > a").first();
+    await topLink.waitFor();
+    assert.equal(
+      await topLink.evaluate((node) => getComputedStyle(node).borderLeftWidth),
+      "1px",
+    );
+    const nestedLink = toc.locator("ul ul a").first();
+    if (await nestedLink.count()) {
+      assert.equal(
+        await nestedLink.evaluate(
+          (node) => getComputedStyle(node).borderLeftWidth,
+        ),
+        "0px",
+      );
+    }
     assert.equal(
       await page
         .getByRole("link", { name: "Xem mốc MDX" })

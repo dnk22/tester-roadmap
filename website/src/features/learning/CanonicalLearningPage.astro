@@ -26,6 +26,7 @@ const page =
   route.kind === "chapter-quiz"
     ? undefined
     : getLearningPage(site.registry, route.kind, route.id, locale, resolveHref);
+Astro.locals.learningPage = page;
 const chapter =
   route.kind === "chapter-quiz"
     ? site.registry.resolveModule(route.id, locale)

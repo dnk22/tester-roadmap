@@ -2,7 +2,6 @@
 import Card from "../../components/ui/Card.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
 import { t } from "../../i18n/messages.ts";
-import LearningBreadcrumbs from "./LearningBreadcrumbs.astro";
 import type { LearningPage } from "./learningPage.ts";
 
 interface Props {
@@ -15,7 +14,6 @@ const subtitle = content.entry.kind === "domain" && content.entry.subtitle;
 ---
 
 <div class="learning-overview" lang={locale}>
-  <LearningBreadcrumbs {...page} />
   {content.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
   <div lang={content.contentLocale}>
     {subtitle && <p class="subtitle">{subtitle}</p>}

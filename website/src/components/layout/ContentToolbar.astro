@@ -4,11 +4,13 @@ import { t } from "../../i18n/messages.ts";
 import UiText from "../ui/UiText.astro";
 import { PanelLeft, PanelRight } from "@lucide/astro";
 import { canonicalSections } from "../../config/canonicalNavigation.ts";
+import LearningBreadcrumbs from "../../features/learning/LearningBreadcrumbs.astro";
 
 const path = Astro.url.pathname;
 const locale = localeFromPath(path);
 const canonical =
   Astro.locals.canonicalArea && canonicalSections[Astro.locals.canonicalArea];
+const learningPage = Astro.locals.learningPage;
 ---
 
 <div class="content-toolbar">
@@ -23,19 +25,23 @@ const canonical =
   >
     <PanelLeft size={18} aria-hidden="true" />
   </button>
-  {canonical && (
-    <nav aria-label={t("breadcrumb", locale)} data-ui-aria="breadcrumb">
-      {pathForLocale(canonical.href, locale) === path ? (
-        <span aria-current="page">
-          <UiText k={canonical.label} />
-        </span>
-      ) : (
-        <a href={pathForLocale(canonical.href, locale)}>
-          <UiText k={canonical.label} />
-        </a>
-      )}
-    </nav>
-  )}
+  <div class="toolbar-breadcrumb">
+    {learningPage ? (
+      <LearningBreadcrumbs {...learningPage} />
+    ) : canonical ? (
+      <nav aria-label={t("breadcrumb", locale)} data-ui-aria="breadcrumb">
+        {pathForLocale(canonical.href, locale) === path ? (
+          <span aria-current="page">
+            <UiText k={canonical.label} />
+          </span>
+        ) : (
+          <a href={pathForLocale(canonical.href, locale)}>
+            <UiText k={canonical.label} />
+          </a>
+        )}
+      </nav>
+    ) : null}
+  </div>
   <button
     type="button"
     class="shell-icon right-toggle"
@@ -55,42 +61,56 @@ const canonical =
     display: flex;
     align-items: center;
     gap: 8px;
-    padding-inline: 16px;
+    padding-inline: 24px;
     min-height: var(--tl-toolbar);
-    background: var(--tl-bg);
-    border-block-end: 1px solid var(--tl-border);
+    background: var(--tl-header-bg);
     position: sticky;
     inset-block-start: var(--sl-nav-height);
     z-index: 4;
   }
+  .toolbar-breadcrumb {
+    flex: 1;
+    min-width: 0;
+  }
   nav {
     display: flex;
-    flex: 1;
     min-width: 0;
     align-items: center;
     gap: 8px;
     font-size: 13px;
-    color: var(--tl-muted);
+    color: var(--tl-header-muted);
     white-space: nowrap;
   }
   a {
-    color: inherit;
-    text-decoration: none;
+    color: var(--tl-header-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   a:hover {
-    color: var(--tl-accent);
-    text-decoration: underline;
+    text-decoration-color: var(--tl-header-primary);
   }
   [aria-current] {
-    color: var(--tl-text);
+    color: var(--tl-header-muted);
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .shell-icon {
-    inline-size: 36px;
-    block-size: 36px;
+    inline-size: 38px;
+    block-size: 38px;
+    flex-shrink: 0;
+    color: var(--tl-header-muted);
+    transition:
+      background-color var(--tl-motion-fast),
+      color var(--tl-motion-fast);
+  }
+  .shell-icon:hover {
+    background: var(--tl-header-hover);
+    color: var(--tl-header-text);
   }
   @media (width < 1024px) {
+    .content-toolbar {
+      padding-inline: 16px;
+    }
     .left-toggle,
     .right-toggle {
       display: none;

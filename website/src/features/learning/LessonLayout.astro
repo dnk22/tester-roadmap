@@ -1,6 +1,5 @@
 ---
 import { t } from "../../i18n/messages.ts";
-import LearningBreadcrumbs from "./LearningBreadcrumbs.astro";
 import type { LessonPage } from "./learningPage.ts";
 
 interface Props {
@@ -18,7 +17,6 @@ const difficultyKeys = {
 
 <article class="lesson-layout" lang={content.contentLocale}>
   <header lang={locale}>
-    <LearningBreadcrumbs {...page} />
     {content.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
     <p lang={content.contentLocale}>{description}</p>
     {(difficulty || estimatedMinutes !== undefined) && (

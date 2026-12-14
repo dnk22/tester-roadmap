@@ -13,7 +13,11 @@ const items = [
 ];
 ---
 
-<nav aria-label={t("breadcrumb", locale)}>
+<nav
+  aria-label={t("breadcrumb", locale)}
+  data-ui-aria="breadcrumb"
+  lang={locale}
+>
   <ol class="crumbs">
     {items.map((item) => (
       <li data-pagefind-ignore={item.locale !== locale ? "all" : undefined}>
@@ -33,22 +37,48 @@ const items = [
 </nav>
 
 <style>
+  nav {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: 3px;
+  }
+  nav::-webkit-scrollbar {
+    display: none;
+  }
   .crumbs {
     margin: 0;
     padding: 0;
     list-style: none;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.65rem;
-    color: var(--tl-muted);
-    font-size: 0.875rem;
-    overflow-wrap: anywhere;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    font-size: 13px;
+    line-height: 19px;
+    color: var(--tl-header-muted);
+    white-space: nowrap;
   }
   .crumbs li {
     margin: 0;
   }
   .crumbs li + li::before {
     content: "/" / "";
-    margin-inline-end: 0.65rem;
+    margin-inline-end: 8px;
+    color: var(--tl-header-muted);
+  }
+  a {
+    color: var(--tl-header-primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--tl-header-primary) 40%,
+      transparent
+    );
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--tl-motion-fast);
+  }
+  a:hover {
+    text-decoration-color: var(--tl-header-primary);
   }
 </style>
