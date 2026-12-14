@@ -34,7 +34,7 @@ const heading = t("learningRelatedPractice", locale);
             (cardLocale ?? contentLocale) !== locale ? "all" : undefined
           }
         >
-          <a href={href} class="related-practice-card">
+          <a href={href} class="related-practice-card" aria-label={title}>
             <span class="related-practice-icon">
               <FlaskConical size={18} aria-hidden="true" />
             </span>

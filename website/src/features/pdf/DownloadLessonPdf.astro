@@ -1,4 +1,5 @@
 ---
+import { Download, FileText } from "@lucide/astro";
 import Button from "../../components/ui/Button.astro";
 import { t } from "../../i18n/messages.ts";
 import type { Locale } from "../../i18n/locales.ts";
@@ -19,6 +20,7 @@ const messageId = "lesson-pdf-unavailable";
   data-filename={filename}
   data-pending={t("lessonPdfPending", locale)}
   data-error={t("lessonPdfError", locale)}
+  title={!href ? t("lessonPdfUnavailable", locale) : undefined}
 >
   <Button
     variant="outline"
@@ -26,10 +28,12 @@ const messageId = "lesson-pdf-unavailable";
     disabled={!href}
     aria-describedby={!href ? messageId : undefined}
   >
+    <FileText class="pdf-file-icon" size={16} aria-hidden="true" />
     {label}
+    <Download class="pdf-download-icon" size={15} aria-hidden="true" />
   </Button>
   {!href && (
-    <span id={messageId} class="tl-muted">
+    <span id={messageId} class="pdf-sr-only">
       {t("lessonPdfUnavailable", locale)}
     </span>
   )}
@@ -69,12 +73,56 @@ const messageId = "lesson-pdf-unavailable";
 <style>
   lesson-pdf-download {
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    font-size: 0.875rem;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-inline-size: 0;
+    max-inline-size: 16rem;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  lesson-pdf-download :global(button) {
+    gap: 4px;
+    min-height: 36px;
+    padding: 6px 8px;
+    background: var(--tl-header-subtle);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+  }
+  lesson-pdf-download :global(.pdf-file-icon) {
+    color: var(--tl-accent);
+    flex-shrink: 0;
+  }
+  lesson-pdf-download :global(.pdf-download-icon) {
+    color: var(--tl-muted);
+    flex-shrink: 0;
+  }
+  lesson-pdf-download :global(button:disabled) {
+    cursor: not-allowed;
+  }
+  lesson-pdf-download :global(button[aria-busy="true"]) {
+    cursor: progress;
+  }
+  .pdf-sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  [data-pdf-status] {
+    color: var(--tl-muted);
+    overflow-wrap: anywhere;
+    text-align: end;
   }
   [data-pdf-status]:empty {
     display: none;
+  }
+  @media (width < 768px) {
+    lesson-pdf-download :global(button) {
+      min-height: 44px;
+    }
   }
 </style>

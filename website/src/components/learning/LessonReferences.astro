@@ -11,7 +11,7 @@ const { references } = Astro.props;
   <ul class="lesson-reference-list">
     {references.map(({ title, url, type, provider, language, description }) => (
       <li>
-        <a href={url} class="lesson-reference-row">
+        <a href={url} class="lesson-reference-row" aria-label={title}>
           <FileText size={18} aria-hidden="true" />
           <span class="lesson-reference-copy">
             <span class="lesson-reference-title">{title}</span>

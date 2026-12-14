@@ -91,6 +91,12 @@ try {
   await page.goto(base + reading, { waitUntil: "networkidle" });
   const button = page.getByRole("button", { name: "Tải PDF", exact: true });
   assert.ok(await button.isEnabled());
+  assert.equal(await page.locator("main h1").count(), 1);
+  assert.equal(await page.locator(".lesson-header h1#_top").count(), 1);
+  assert.equal(
+    await page.locator(".lesson-header lesson-pdf-download").count(),
+    1,
+  );
   assert.equal(
     seen.filter(pdfRequests).length,
     0,
@@ -167,10 +173,13 @@ try {
     exact: true,
   });
   assert.ok(await unavailable.isDisabled());
-  assert.ok(
-    await page
-      .getByText("Bản tóm tắt PDF chưa có cho phiên bản này.")
-      .isVisible(),
+  assert.equal(
+    await unavailable.getAttribute("aria-describedby"),
+    "lesson-pdf-unavailable",
+  );
+  assert.equal(
+    (await page.locator("#lesson-pdf-unavailable").textContent())?.trim(),
+    "Bản tóm tắt PDF chưa có cho phiên bản này.",
   );
   console.log(
     JSON.stringify({
