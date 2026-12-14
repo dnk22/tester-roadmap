@@ -91,6 +91,35 @@ try {
   await page.goto(base + reading, { waitUntil: "networkidle" });
   const button = page.getByRole("button", { name: "Tải PDF", exact: true });
   assert.ok(await button.isEnabled());
+  const pdfAlignment = await button.evaluate((node) => {
+    const midpoint = (element) => {
+      const { top, height } = element.getBoundingClientRect();
+      return top + height / 2;
+    };
+    return [...node.children].every(
+      (element) => Math.abs(midpoint(element) - midpoint(node)) <= 1,
+    );
+  });
+  assert.ok(pdfAlignment, "PDF icons and label share a vertical center");
+  const metadata = page.locator(".lesson-metadata");
+  if (await metadata.count()) {
+    assert.ok(
+      await metadata.evaluate((node) => {
+        const items = [...node.querySelectorAll("dd")];
+        const center = (element) => {
+          const { top, height } = element.getBoundingClientRect();
+          return top + height / 2;
+        };
+        const pdf = document.querySelector("lesson-pdf-download button");
+        return items.every(
+          (item) =>
+            getComputedStyle(item).paddingInlineStart === "0px" &&
+            Math.abs(center(item) - center(pdf)) <= 1,
+        );
+      }),
+      "Metadata and PDF share a vertical center without Markdown indentation",
+    );
+  }
   assert.equal(await page.locator("main h1").count(), 1);
   assert.equal(await page.locator(".lesson-header h1#_top").count(), 1);
   assert.equal(

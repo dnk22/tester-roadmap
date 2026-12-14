@@ -16,6 +16,7 @@ const messageId = "lesson-pdf-unavailable";
 ---
 
 <lesson-pdf-download
+  class="not-content"
   data-resource={href}
   data-filename={filename}
   data-pending={t("lessonPdfPending", locale)}
@@ -29,7 +30,7 @@ const messageId = "lesson-pdf-unavailable";
     aria-describedby={!href ? messageId : undefined}
   >
     <FileText class="pdf-file-icon" size={16} aria-hidden="true" />
-    {label}
+    <span class="pdf-label">{label}</span>
     <Download class="pdf-download-icon" size={15} aria-hidden="true" />
   </Button>
   {!href && (
@@ -82,21 +83,36 @@ const messageId = "lesson-pdf-unavailable";
     line-height: 16px;
   }
   lesson-pdf-download :global(button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     gap: 4px;
-    min-height: 36px;
+    min-height: 30px;
+    margin: 0;
     padding: 6px 8px;
     background: var(--tl-header-subtle);
     font-size: 12px;
     line-height: 16px;
     font-weight: 500;
   }
-  lesson-pdf-download :global(.pdf-file-icon) {
-    color: var(--tl-accent);
+  .pdf-label {
+    margin: 0;
+    white-space: nowrap;
+  }
+  lesson-pdf-download :global(button > svg) {
+    display: block;
+    margin: 0;
     flex-shrink: 0;
   }
+  lesson-pdf-download :global(.pdf-file-icon) {
+    inline-size: 16px;
+    block-size: 16px;
+    color: var(--tl-accent);
+  }
   lesson-pdf-download :global(.pdf-download-icon) {
+    inline-size: 15px;
+    block-size: 15px;
     color: var(--tl-muted);
-    flex-shrink: 0;
   }
   lesson-pdf-download :global(button:disabled) {
     cursor: not-allowed;
