@@ -6,7 +6,7 @@ const customTitle = ["/", "/login/", "/register/"].includes(
 );
 ---
 
-{!customTitle && (
+{!customTitle && Astro.locals.learningPage?.kind !== "lesson" && (
   <h1 id="_top" lang={Astro.locals.localeDocument?.contentLocale}>
     {entry.data.title}
   </h1>

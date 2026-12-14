@@ -192,10 +192,10 @@ export async function initializeTargetRuntimeUi() {
   function displayLesson(model?: LessonState) {
     lessonModel = model;
     if (lesson) lesson.hidden = !model;
-    if (lessonStatus)
-      lessonStatus.textContent = model
-        ? t(statusText[model.status], locale)
-        : "";
+    if (lessonStatus) {
+      lessonStatus.textContent = model ? t(statusText[model.status], locale) : "";
+      lessonStatus.dataset.lessonStatus = model?.status ?? "";
+    }
     if (marked) {
       marked.disabled = !model || lessonBusy;
       marked.setAttribute("aria-pressed", String(model?.bookmarked ?? false));

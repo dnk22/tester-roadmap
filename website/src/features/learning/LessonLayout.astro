@@ -1,8 +1,6 @@
 ---
 import { t } from "../../i18n/messages.ts";
-import { summaries } from "virtual:testerlab/pdf-summaries";
-import DownloadLessonPdf from "../pdf/DownloadLessonPdf.astro";
-import { chooseSummary, summaryResource } from "../pdf/core/summary.ts";
+import LessonHeader from "./LessonHeader.astro";
 import type { LessonPage } from "./learningPage.ts";
 
 interface Props {
@@ -10,51 +8,10 @@ interface Props {
 }
 const { page } = Astro.props;
 const { content, locale, previous, next } = page;
-const { description, difficulty, estimatedMinutes, id, version } =
-  content.entry;
-const summary = chooseSummary(summaries, id, content.contentLocale, version);
-const difficultyKeys = {
-  beginner: "learningBeginner",
-  intermediate: "learningIntermediate",
-  advanced: "learningAdvanced",
-} as const;
 ---
 
 <article class="lesson-layout" lang={content.contentLocale}>
-  <header lang={locale}>
-    {content.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
-    <p lang={content.contentLocale}>{description}</p>
-    <div class="lesson-meta-row">
-      {(difficulty || estimatedMinutes !== undefined) && (
-        <dl aria-label={t("learningMetadata", locale)} class="lesson-metadata">
-          {difficulty && (
-            <div>
-              <dt>{t("learningDifficulty", locale)}</dt>
-              <dd>{t(difficultyKeys[difficulty], locale)}</dd>
-            </div>
-          )}
-          {estimatedMinutes !== undefined && (
-            <div>
-              <dt>{t("learningDuration", locale)}</dt>
-              <dd>
-                {estimatedMinutes} {t("learningMinutes", locale)}
-              </dd>
-            </div>
-          )}
-        </dl>
-      )}
-      <DownloadLessonPdf
-        {locale}
-        href={summary && summaryResource(summary)}
-        filename={
-          summary && `${summary.slug}.${summary.locale}.v${summary.version}.pdf`
-        }
-        fallback={locale === "en" && summary?.locale === "vi"}
-      />
-    </div>
-    <slot name="bookmark" />
-    <slot name="progress" />
-  </header>
+  <LessonHeader {page} />
   <div class="lesson-body" lang={content.contentLocale}>
     <slot />
   </div>
@@ -110,24 +67,6 @@ const difficultyKeys = {
   }
   .lesson-body {
     margin-block-start: 1.5rem;
-  }
-  .lesson-meta-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
-  }
-  .lesson-metadata {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
-    font-size: 0.875rem;
-  }
-  .lesson-metadata :is(dt, dd) {
-    margin: 0;
-  }
-  .lesson-metadata dt {
-    color: var(--tl-muted);
   }
   .lesson-nav {
     display: flex;
