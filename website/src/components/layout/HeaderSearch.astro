@@ -25,9 +25,11 @@ import Search from "@astrojs/starlight/components/Search.astro";
   }
   .header-search :global(site-search button[data-open-modal] kbd) {
     margin-inline-start: auto;
-    border: 1px solid var(--tl-header-border);
-    border-radius: var(--tl-radius-md);
-    background: var(--tl-header-bg);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     font-size: 11px;
   }
   @media (width < 1200px) {
