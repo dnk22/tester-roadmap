@@ -70,7 +70,43 @@ export function QuizNavigator(props: NavProps) {
   );
 }
 
-export function QuizCarousel(props: NavProps) {
+export function LessonQuizNavigator({
+  questions,
+  active,
+  answers,
+  locale,
+  onNavigate,
+  bookmarkedIds,
+}: NavProps & { bookmarkedIds?: readonly string[] }) {
+  return (
+    <nav className="lesson-quiz-navigator" aria-label={t("quizAllQuestions", locale)}>
+      <ol className="quiz-positions">
+        {questions.map(({ questionId }, index) => {
+          const answered = answers.has(questionId);
+          const bookmarked = bookmarkedIds?.includes(questionId);
+          return (
+            <li key={questionId}>
+              <button
+                type="button"
+                className="quiz-compact-position"
+                data-answered={answered}
+                aria-current={index === active ? "step" : undefined}
+                aria-label={`${t("quizGoToQuestion", locale)} ${index + 1}: ${t(answered ? "quizAnswered" : "quizUnanswered", locale)}${bookmarked ? ", " + t("quizBookmark", locale) : ""}`}
+                onClick={() => onNavigate(index)}
+              >
+                {index + 1}
+                {answered && <span aria-hidden="true">✓</span>}
+                {bookmarked && <span className="quiz-position-bookmark" aria-hidden="true">★</span>}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+export function QuizCarousel(props: NavProps & { compact?: boolean }) {
   const { questions, active, locale, onNavigate } = props;
   return (
     <nav
@@ -84,6 +120,7 @@ export function QuizCarousel(props: NavProps) {
           disabled={active === 0}
           onClick={() => onNavigate(active - 1)}
         >
+          {props.compact && <span aria-hidden="true">←</span>}
           {t("quizPrevious", locale)}
         </button>
         <button
@@ -93,9 +130,10 @@ export function QuizCarousel(props: NavProps) {
           onClick={() => onNavigate(active + 1)}
         >
           {t("quizNext", locale)}
+          {props.compact && <span aria-hidden="true">→</span>}
         </button>
       </div>
-      {questions.length <= 10 && <Positions {...props} />}
+      {!props.compact && questions.length <= 10 && <Positions {...props} />}
     </nav>
   );
 }

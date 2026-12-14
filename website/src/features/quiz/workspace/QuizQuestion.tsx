@@ -61,7 +61,20 @@ export function QuizQuestion({
           const checked = selected.includes(id);
           const wasCorrect = feedback?.correctAnswerIds.includes(id);
           return (
-            <label className="quiz-option" key={id} data-option={id}>
+            <label
+              className="quiz-option"
+              key={id}
+              data-option={id}
+              data-feedback={
+                feedback
+                  ? wasCorrect
+                    ? "correct"
+                    : checked
+                      ? "incorrect"
+                      : undefined
+                  : undefined
+              }
+            >
               <input
                 name={inputName}
                 type={single ? "radio" : "checkbox"}

@@ -1,6 +1,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { t } from "../../../i18n/messages.ts";
-import { QuizCarousel, QuizNavigator } from "./QuizNavigator.tsx";
+import {
+  LessonQuizNavigator,
+  QuizCarousel,
+  QuizNavigator,
+} from "./QuizNavigator.tsx";
 import { QuizQuestion } from "./QuizQuestion.tsx";
 import { quizSubmission, readQuizDraft } from "./quizDraft.ts";
 import type {
@@ -40,6 +44,7 @@ function Workspace({
   const titleId = useId();
   const questionId = useId();
   const { questions, attemptId, purpose } = assignment;
+  const compact = purpose === "LESSON_QUIZ";
   const [reviewIndex, setReviewIndex] = useState<number>();
   const { activeIndex: draftIndex, answers } = readQuizDraft(assignment, draft);
   const activeIndex =
@@ -151,7 +156,7 @@ function Workspace({
 
   return (
     <section
-      className={`quiz-workspace not-content ${purpose === "LESSON_QUIZ" ? "quiz-workspace-compact" : ""}`}
+      className={`quiz-workspace not-content ${compact ? "quiz-workspace-compact" : ""}`}
       aria-labelledby={titleId}
       lang={locale}
     >
@@ -162,9 +167,29 @@ function Workspace({
             ref={workspaceHeading}
             tabIndex={focusOnOpen ? -1 : undefined}
           >
+            {compact && (
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="quiz-compact-title-icon">
+                <rect x="5" y="3" width="14" height="18" rx="2" />
+                <path d="m9 9 1 1 2-2m2 2h2m-7 5 1 1 2-2m2 2h2" />
+              </svg>
+            )}
             {title}
           </h2>
-          {result ? (
+          {compact ? (
+            <>
+              <span
+                className="quiz-compact-count"
+                title={t("quizAnswered", locale)}
+                aria-label={`${t("quizAnswered", locale)}: ${answers.size} / ${questions.length}`}
+              >
+                {answers.size} / {questions.length}
+              </span>
+              <LessonQuizNavigator
+                {...nav}
+                bookmarkedIds={bookmarks?.questionIds}
+              />
+            </>
+          ) : result ? (
             <div className="quiz-overview" aria-live="polite">
               <h3 ref={resultHeading} tabIndex={-1}>
                 {t("quizResults", locale)}
@@ -197,9 +222,38 @@ function Workspace({
             </div>
           )}
         </header>
-        <div className="quiz-nav-slot">
-          <QuizNavigator {...nav} />
-        </div>
+        {!compact && (
+          <div className="quiz-nav-slot">
+            <QuizNavigator {...nav} />
+          </div>
+        )}
+        {compact && result && (
+          <div
+            className="quiz-compact-result"
+            aria-live="polite"
+            data-passed={result.passed ?? undefined}
+          >
+            <div>
+              <h3 ref={resultHeading} tabIndex={-1}>
+                {t("quizResults", locale)}
+              </h3>
+              <p>
+                {result.correctAnswers} / {result.totalQuestions} {t("quizCorrectCount", locale)}
+              </p>
+            </div>
+            <div className="quiz-compact-score">
+              <strong>
+                {new Intl.NumberFormat(locale, {
+                  style: "percent",
+                  maximumFractionDigits: 1,
+                }).format(result.score / 100)}
+              </strong>
+              {result.passed !== null && (
+                <span>{t(result.passed ? "quizPassed" : "quizNotPassed", locale)}</span>
+              )}
+            </div>
+          </div>
+        )}
         <div className="quiz-main">
           <div className="quiz-question-header">
             <h3 id={questionId} ref={questionHeading} tabIndex={-1}>
@@ -242,7 +296,7 @@ function Workspace({
               });
             }}
           />
-          <QuizCarousel {...nav} />
+          {!compact && <QuizCarousel {...nav} />}
           <footer className="quiz-footer">
             {error && (
               <p className="tl-alert tl-alert-error" role="alert">
@@ -260,6 +314,7 @@ function Workspace({
                 )}
               </p>
             )}
+            {compact && <QuizCarousel {...nav} compact />}
             {!result && !locked && (
               <>
                 {!request && (

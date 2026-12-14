@@ -706,6 +706,7 @@ export const messages = {
   ],
   quizRetrySubmission: ["Thử nộp lại", "Retry submission"],
   quizResults: ["Kết quả bài kiểm tra", "Quiz results"],
+  quizCorrectCount: ["câu đúng", "correct"],
   quizPassed: ["Đạt", "Passed"],
   quizNotPassed: ["Chưa đạt", "Not passed"],
   quizCorrectOption: ["Đáp án đúng", "Correct answer"],
