@@ -104,6 +104,16 @@ try {
   const metadata = page.locator(".lesson-metadata");
   if (await metadata.count()) {
     assert.ok(
+      await metadata.evaluate((node) =>
+        [...node.querySelectorAll("dd")].every(
+          (item) =>
+            item.title.length > 0 &&
+            item.title === item.previousElementSibling?.textContent?.trim(),
+        ),
+      ),
+      "Metadata tooltips match localized field labels",
+    );
+    assert.ok(
       await metadata.evaluate((node) => {
         const items = [...node.querySelectorAll("dd")];
         const center = (element) => {
@@ -120,6 +130,10 @@ try {
       "Metadata and PDF share a vertical center without Markdown indentation",
     );
   }
+  assert.equal(
+    await page.locator("[data-runtime-lesson-status]").getAttribute("title"),
+    "Trạng thái học tập",
+  );
   assert.equal(await page.locator("main h1").count(), 1);
   assert.equal(await page.locator(".lesson-header h1#_top").count(), 1);
   assert.equal(

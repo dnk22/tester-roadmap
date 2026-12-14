@@ -531,6 +531,7 @@ export const messages = {
   learningDuration: ["Thời lượng ước tính", "Estimated reading time"],
   learningMinutes: ["phút", "min"],
   learningDifficulty: ["Độ khó", "Difficulty"],
+  learningProgressStatus: ["Trạng thái học tập", "Learning status"],
   learningBeginner: ["Cơ bản", "Beginner"],
   learningIntermediate: ["Trung cấp", "Intermediate"],
   learningAdvanced: ["Nâng cao", "Advanced"],

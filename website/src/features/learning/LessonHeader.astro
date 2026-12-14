@@ -1,5 +1,5 @@
 ---
-import { Bookmark, Clock, Signal } from "@lucide/astro";
+import { Bookmark, Clock, Gauge, Mountain, Sprout } from "@lucide/astro";
 import { t } from "../../i18n/messages.ts";
 import IconButton from "../../components/ui/IconButton.astro";
 import UiText from "../../components/ui/UiText.astro";
@@ -28,6 +28,12 @@ const difficultyKeys = {
   intermediate: "learningIntermediate",
   advanced: "learningAdvanced",
 } as const;
+const difficultyIcons = {
+  beginner: Sprout,
+  intermediate: Gauge,
+  advanced: Mountain,
+};
+const DifficultyIcon = difficultyIcons[difficulty ?? "beginner"];
 const draft = status === "draft";
 ---
 
@@ -38,8 +44,8 @@ const draft = status === "draft";
         {difficulty && (
           <div>
             <dt class="lesson-sr-only">{t("learningDifficulty", locale)}</dt>
-            <dd>
-              <Signal size={15} aria-hidden="true" />
+            <dd title={t("learningDifficulty", locale)}>
+              <DifficultyIcon size={15} aria-hidden="true" />
               {t(difficultyKeys[difficulty], locale)}
             </dd>
           </div>
@@ -47,7 +53,7 @@ const draft = status === "draft";
         {estimatedMinutes !== undefined && (
           <div>
             <dt class="lesson-sr-only">{t("learningDuration", locale)}</dt>
-            <dd>
+            <dd title={t("learningDuration", locale)}>
               <Clock size={15} aria-hidden="true" />
               {estimatedMinutes} {t("learningMinutes", locale)}
             </dd>
@@ -80,6 +86,7 @@ const draft = status === "draft";
             <p
               class="lesson-progress-status"
               data-runtime-lesson-status
+              title={t("learningProgressStatus", locale)}
               role="status"
             ></p>
           </div>
