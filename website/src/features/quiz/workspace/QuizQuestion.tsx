@@ -2,9 +2,8 @@ import type { Locale } from "../../../i18n/locales.ts";
 import { t } from "../../../i18n/messages.ts";
 import type { AssignedQuestion, QuizResult } from "../core/quizContracts.ts";
 import { QuizMarkdown } from "./QuizMarkdown.tsx";
+import { QuizFeedbackResources } from "./QuizFeedbackResources.tsx";
 import {
-  quizLinkUrl,
-  quizLocalUrl,
   type QuestionPresentation,
   selectQuestionPresentation,
   type LocalizedMarkdown,
@@ -23,6 +22,7 @@ export function QuizQuestion({
   explanation,
   resolveInternalHref,
   resolveLessonHref,
+  resolveLessonTitle,
   onSelect,
 }: {
   question: AssignedQuestion;
@@ -35,12 +35,11 @@ export function QuizQuestion({
   explanation?: LocalizedMarkdown;
   resolveInternalHref?: (path: string) => string | undefined;
   resolveLessonHref?: (lessonId: string) => string | undefined;
+  resolveLessonTitle?: (lessonId: string) => string | undefined;
   onSelect: (ids: readonly string[]) => void;
 }) {
   const view = selectQuestionPresentation(question, content, locale);
   const single = question.type === "SINGLE_CHOICE";
-  const lessonHref =
-    feedback && quizLocalUrl(resolveLessonHref?.(feedback.lessonId));
   return (
     <>
       {view.fallback && (
@@ -90,34 +89,34 @@ export function QuizQuestion({
                   )
                 }
               />
-              <span>
+              <span className="quiz-option-copy">
                 <QuizMarkdown
                   content={view.options[id] ?? { vi: [original] }}
                   locale={view.locale}
                   inline
                 />
-                {feedback && (
+              </span>
+              {feedback && (wasCorrect || checked) && (
                   <span className="quiz-option-status">
                     {wasCorrect && (
-                      <span className="tl-badge">
+                      <span className="tl-badge quiz-feedback-badge">
                         {t("quizCorrectOption", locale)}
                       </span>
                     )}
                     {checked && (
-                      <span className="tl-badge">
+                      <span className="tl-badge quiz-feedback-badge">
                         {t("quizSelectedOption", locale)}
                       </span>
                     )}
                   </span>
-                )}
-              </span>
+              )}
             </label>
           );
         })}
       </fieldset>
       {feedback && (
         <div
-          className={`quiz-feedback tl-alert tl-alert-${feedback.isCorrect ? "success" : "warning"}`}
+          className={`quiz-feedback tl-alert tl-alert-${feedback.isCorrect ? "success" : "error"}`}
         >
           <div>
             <strong>
@@ -130,27 +129,14 @@ export function QuizQuestion({
                 resolveInternalHref={resolveInternalHref}
               />
             )}
-            {lessonHref && (
-              <p>
-                <a href={lessonHref}>{t("quizReviewLesson", locale)}</a>
-              </p>
-            )}
-            {!!feedback.references.length && (
-              <ul aria-label={t("learningReferences", locale)}>
-                {feedback.references.map(({ type, url, title }, index) => {
-                  const path = quizLocalUrl(url);
-                  const href =
-                    type === "internal"
-                      ? path && quizLocalUrl(resolveInternalHref?.(path))
-                      : /^https?:\/\//iu.test(url) && quizLinkUrl(url);
-                  return (
-                    <li key={index}>
-                      {href ? <a href={href}>{title}</a> : <span>{title}</span>}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+            <QuizFeedbackResources
+              locale={locale}
+              lessonId={feedback.lessonId}
+              references={feedback.references}
+              resolveInternalHref={resolveInternalHref}
+              resolveLessonHref={resolveLessonHref}
+              resolveLessonTitle={resolveLessonTitle}
+            />
           </div>
         </div>
       )}

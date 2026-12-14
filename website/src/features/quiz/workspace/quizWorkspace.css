@@ -455,3 +455,81 @@
     min-height: var(--tl-control-height);
   }
 }
+
+.quiz-option:has(.quiz-option-status) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.quiz-option-status {
+  justify-content: end;
+  max-inline-size: 11rem;
+}
+.quiz-option[data-feedback="correct"],
+.quiz-workspace-compact .quiz-option[data-feedback="correct"] {
+  border-color: var(--tl-success);
+  background: color-mix(in srgb, var(--tl-success) 9%, var(--tl-bg));
+}
+.quiz-option[data-feedback="incorrect"],
+.quiz-workspace-compact .quiz-option[data-feedback="incorrect"] {
+  border-color: var(--tl-error);
+  background: color-mix(in srgb, var(--tl-error) 9%, var(--tl-bg));
+}
+.quiz-option[data-feedback="correct"] input {
+  accent-color: var(--tl-success);
+}
+.quiz-option[data-feedback="incorrect"] input {
+  accent-color: var(--tl-error);
+}
+.quiz-option[data-feedback="correct"] .quiz-feedback-badge {
+  color: var(--tl-success);
+  border: 1px solid currentColor;
+  background: var(--tl-bg);
+}
+.quiz-option[data-feedback="incorrect"] .quiz-feedback-badge {
+  color: var(--tl-error);
+  border: 1px solid currentColor;
+  background: var(--tl-bg);
+}
+.quiz-feedback {
+  background: var(--tl-surface);
+  border-radius: var(--tl-radius-md);
+}
+.quiz-feedback > div {
+  display: grid;
+  gap: 8px;
+  inline-size: 100%;
+}
+.quiz-feedback.tl-alert-success > div > strong {
+  color: var(--tl-success);
+}
+.quiz-feedback.tl-alert-error > div > strong {
+  color: var(--tl-error);
+}
+.quiz-feedback-resources,
+.quiz-feedback-references {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+}
+.quiz-feedback-resources:empty {
+  display: none;
+}
+.quiz-review-lesson {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 13px;
+}
+.quiz-feedback-references > strong {
+  font-size: 13px;
+}
+@container quiz (width < 400px) {
+  .quiz-option:has(.quiz-option-status) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .quiz-option-status {
+    grid-column: 2;
+    justify-content: start;
+    max-inline-size: none;
+  }
+}

@@ -691,6 +691,7 @@ export const messages = {
     "Loading question content…",
   ],
   quizReviewLesson: ["Xem lại bài học", "Review the lesson"],
+  quizReviewLabel: ["Xem lại:", "Review:"]
   quizSelectOne: ["Chọn một đáp án", "Select one answer"],
   quizSelectMany: ["Chọn các đáp án đúng", "Select all correct answers"],
   quizSubmit: ["Nộp bài", "Submit quiz"],

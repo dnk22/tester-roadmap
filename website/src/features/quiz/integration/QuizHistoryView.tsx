@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../../../i18n/locales.ts";
 import { t } from "../../../i18n/messages.ts";
 import { QuizMarkdown } from "../workspace/QuizMarkdown.tsx";
+import { QuizFeedbackResources } from "../workspace/QuizFeedbackResources.tsx";
 import {
-  quizLinkUrl,
   type QuizMarkdownNode,
 } from "../workspace/quizPresentation.ts";
 import { useTargetQuizHost, type TargetQuizHost } from "./quizHost.ts";
@@ -14,6 +14,7 @@ import {
 } from "./QuizPresentationFailure.tsx";
 import { historicalQuestion, type QuizHistoryDetail } from "./quizSnapshots.ts";
 import "./quizIntegration.css";
+import "../workspace/quizWorkspace.css";
 
 type HistoryResponse = Extract<
   Awaited<ReturnType<TargetQuizHost["session"]["history"]>>,
@@ -115,32 +116,17 @@ function HistoryQuestionView({
         ))}
       </ul>
       {mark(rendered.feedback)}
-      <p lang={locale}>
-        {lesson ? (
-          <a href={lesson}>{t("quizReviewLesson", locale)}</a>
-        ) : (
-          t("quizHistoricalLessonUnavailable", locale)
-        )}
-      </p>
-      {!!item.references.length && (
-        <ul aria-label={t("learningReferences", locale)}>
-          {item.references.map((ref, i) => {
-            const href =
-              ref.type === "internal"
-                ? host.resolveInternalHref(ref.url)
-                : quizLinkUrl(ref.url);
-            return (
-              <li key={i}>
-                {href ? (
-                  <a href={href}>{ref.title}</a>
-                ) : (
-                  <span>{ref.title}</span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+      {!lesson && (
+        <p lang={locale}>{t("quizHistoricalLessonUnavailable", locale)}</p>
       )}
+      <QuizFeedbackResources
+        locale={locale}
+        lessonId={item.lessonId}
+        references={item.references}
+        resolveInternalHref={host.resolveInternalHref}
+        resolveLessonHref={host.resolveLessonHref}
+        resolveLessonTitle={host.resolveLessonTitle}
+      />
     </div>
   );
 }

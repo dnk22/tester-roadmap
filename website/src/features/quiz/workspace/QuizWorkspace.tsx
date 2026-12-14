@@ -35,6 +35,7 @@ function Workspace({
   bookmarks,
   resolveInternalHref,
   resolveLessonHref,
+  resolveLessonTitle,
 }: QuizWorkspaceProps) {
   const [localOutcome, setOutcome] = useState<QuizWorkspaceResult>();
   const outcome = confirmed ?? localOutcome;
@@ -289,6 +290,7 @@ function Workspace({
             explanation={outcome?.explanations?.[question.questionId]}
             resolveInternalHref={resolveInternalHref}
             resolveLessonHref={resolveLessonHref}
+            resolveLessonTitle={resolveLessonTitle}
             onSelect={(ids) => {
               if (inFlight.current || result || locked) return;
               const next = new Map<string, readonly string[]>(answers);

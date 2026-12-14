@@ -97,6 +97,7 @@ export type QuizWorkspaceProps = {
   bookmarks?: QuizBookmarkControls;
   resolveInternalHref?: (path: string) => string | undefined;
   resolveLessonHref?: (lessonId: string) => string | undefined;
+  resolveLessonTitle?: (lessonId: string) => string | undefined;
 };
 
 export function localizedMarkdown(content: LocalizedMarkdown, locale: Locale) {

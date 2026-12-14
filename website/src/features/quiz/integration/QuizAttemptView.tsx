@@ -470,6 +470,7 @@ export default function QuizAttemptView({
             }}
             resolveInternalHref={host.resolveInternalHref}
             resolveLessonHref={host.resolveLessonHref}
+            resolveLessonTitle={host.resolveLessonTitle}
           />
         ) : lesson ? (
           <LessonQuizCard locale={locale}>
