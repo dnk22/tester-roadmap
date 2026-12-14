@@ -91,7 +91,13 @@
   color: var(--tl-error);
 }
 .lesson-quiz-start-status p:empty {
-  display: none;
+  margin: 0;
+}
+@container lesson-quiz (width < 400px) {
+  .lesson-quiz-start {
+    min-block-size: 20rem;
+    padding-inline: 16px;
+  }
 }
 .lesson-quiz-integration :is(button, a):focus-visible {
   outline: 2px solid var(--tl-link);

@@ -11,7 +11,10 @@ import QuizCatalog, {
 } from "../catalog/QuizCatalog.tsx";
 import type { DesignatedAssessment } from "../core/quizSchemas.ts";
 import QuizAttemptView from "./QuizAttemptView.tsx";
-import { LessonQuizCard, type LessonQuizReviewLinks } from "./LessonQuizCard.tsx";
+import {
+  LessonQuizCard,
+  type LessonQuizReviewLinks,
+} from "./LessonQuizCard.tsx";
 import { takeQuizLocaleResume } from "./quizLocaleResume.ts";
 import { useTargetQuizHost, type TargetQuizHost } from "./quizHost.ts";
 
@@ -52,9 +55,16 @@ function DesignatedConnected({
     />
   );
 }
-export function DesignatedLessonQuizUnavailable({ locale }: { locale: Locale }) {
+export function DesignatedLessonQuizUnavailable({
+  locale,
+}: {
+  locale: Locale;
+}) {
   return (
-    <div className="tl-quiz-integration lesson-quiz-integration not-content" lang={locale}>
+    <div
+      className="tl-quiz-integration lesson-quiz-integration not-content"
+      lang={locale}
+    >
       <LessonQuizCard locale={locale}>
         <p role="status">{t("canonicalQuizUnavailable", locale)}</p>
       </LessonQuizCard>

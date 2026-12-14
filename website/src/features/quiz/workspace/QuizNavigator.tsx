@@ -79,7 +79,10 @@ export function LessonQuizNavigator({
   bookmarkedIds,
 }: NavProps & { bookmarkedIds?: readonly string[] }) {
   return (
-    <nav className="lesson-quiz-navigator" aria-label={t("quizAllQuestions", locale)}>
+    <nav
+      className="lesson-quiz-navigator"
+      aria-label={t("quizAllQuestions", locale)}
+    >
       <ol className="quiz-positions">
         {questions.map(({ questionId }, index) => {
           const answered = answers.has(questionId);
@@ -91,12 +94,16 @@ export function LessonQuizNavigator({
                 className="quiz-compact-position"
                 data-answered={answered}
                 aria-current={index === active ? "step" : undefined}
-                aria-label={`${t("quizGoToQuestion", locale)} ${index + 1}: ${t(answered ? "quizAnswered" : "quizUnanswered", locale)}${bookmarked ? ", " + t("quizBookmark", locale) : ""}`}
+                aria-label={`${t("quizGoToQuestion", locale)} ${index + 1}: ${t(answered ? "quizAnswered" : "quizUnanswered", locale)}${bookmarked ? ", " + t("catalogBookmarked", locale) : ""}`}
                 onClick={() => onNavigate(index)}
               >
                 {index + 1}
                 {answered && <span aria-hidden="true">✓</span>}
-                {bookmarked && <span className="quiz-position-bookmark" aria-hidden="true">★</span>}
+                {bookmarked && (
+                  <span className="quiz-position-bookmark" aria-hidden="true">
+                    ★
+                  </span>
+                )}
               </button>
             </li>
           );
