@@ -52,7 +52,12 @@ import UiText from "../ui/UiText.astro";
         <UserRound size={16} aria-hidden="true" />
         <UiText k="login" />
       </a>
-      <button class="tl-dropdown-item" type="button" data-account-logout data-dropdown-focus>
+      <button
+        class="tl-dropdown-item"
+        type="button"
+        data-account-logout
+        data-dropdown-focus
+      >
         <LogOut size={16} aria-hidden="true" />
         <UiText k="logout" />
       </button>
@@ -82,7 +87,9 @@ import UiText from "../ui/UiText.astro";
   const pending = root?.querySelector<HTMLElement>("[data-account-pending]");
   const session = root?.querySelector<HTMLElement>("[data-account-session]");
   const identity = root?.querySelector<HTMLElement>("[data-account-identity]");
-  const mobileLogin = root?.querySelector<HTMLAnchorElement>("[data-account-mobile-login]");
+  const mobileLogin = root?.querySelector<HTMLAnchorElement>(
+    "[data-account-mobile-login]",
+  );
   const desktop = matchMedia("(min-width: 1024px)");
   const supportsPopup = typeof HTMLElement.prototype.showPopover === "function";
   const compact = () => !desktop.matches && supportsPopup;
@@ -115,7 +122,12 @@ import UiText from "../ui/UiText.astro";
     let busy = false;
 
     function refocusOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape" && panel?.matches(":popover-open"))
+      if (
+        event.key === "Escape" &&
+        event.target instanceof Element &&
+        event.target.closest("[data-dropdown-panel]") === panel &&
+        panel?.matches(":popover-open")
+      )
         trigger?.focus();
     }
     panel.addEventListener("keydown", refocusOnEscape);
@@ -129,8 +141,11 @@ import UiText from "../ui/UiText.astro";
       logout.hidden = state.user === null;
       pending.hidden = state.status !== "initializing" || compact();
       retry.hidden = state.status !== "error" || state.user !== null;
-      if ((session.hidden || (hadUser && !state.user)) &&
-          panel.matches(":popover-open")) panel.hidePopover();
+      if (
+        (session.hidden || (hadUser && !state.user)) &&
+        panel.matches(":popover-open")
+      )
+        panel.hidePopover();
       hadUser = state.user !== null;
       name.textContent = state.user?.displayName ?? "";
       email.textContent = state.user?.email ?? "";
@@ -255,7 +270,8 @@ import UiText from "../ui/UiText.astro";
     .account-preferences :global(.language-chevron) {
       display: block;
     }
-    .account-preferences :global(.language-selector .tl-dropdown-trigger > svg:first-child) {
+    .account-preferences
+      :global(.language-selector .tl-dropdown-trigger > svg:first-child) {
       display: block;
     }
     :global(.account-link) {

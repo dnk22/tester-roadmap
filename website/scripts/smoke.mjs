@@ -248,13 +248,20 @@ try {
       await page.keyboard.press("Escape");
       await drawer.waitFor({ state: "hidden" });
       await page.emulateMedia({ reducedMotion: "no-preference" });
+      const openAccount = async () => {
+        if (!(await page.locator("#site-account").isVisible()))
+          await page.locator(".account-dropdown > [data-dropdown-trigger]").click();
+      };
+      await openAccount();
       await page.getByRole("button", { name: "Theme", exact: true }).click();
       await page.locator('[data-select-theme="dark"]').click();
       await page.locator('html[data-theme="dark"]').waitFor();
+      await openAccount();
       await page.getByRole("button", { name: "Language", exact: true }).click();
       await page.locator('a[data-select-locale="vi"]').click();
       await page.waitForURL(origin + "/learn/");
       await page.locator('html[lang="vi"][data-theme="dark"]').waitFor();
+      await openAccount();
       await page
         .getByRole("button", { name: "Giao diện", exact: true })
         .click();
@@ -279,7 +286,28 @@ try {
     for (const { prefix } of variants) {
       await page.goto(origin + prefix + "/learn/");
       const header = page.locator(".project-header");
-      await header.locator(".account-link").waitFor();
+      await header
+        .locator(
+          width < 1024
+            ? ".account-dropdown > [data-dropdown-trigger]"
+            : ".account-link",
+        )
+        .waitFor();
+      assert.equal(
+        await header.locator(".brand-group [data-open-menu]").count(),
+        0,
+      );
+      assert.equal(
+        await header.locator(".tools > [data-header-preferences]").count(),
+        width < 1024 ? 0 : 1,
+      );
+      if (width < 1024) {
+        assert.equal(
+          await header.locator("[data-account-preferences] [data-header-preferences]").count(),
+          1,
+        );
+        assert.ok(await page.locator(".content-toolbar [data-open-menu]").isVisible());
+      }
       const layout = await header.evaluate((node) => {
         const rect = (selector) =>
           document.querySelector(selector).getBoundingClientRect();
@@ -289,13 +317,17 @@ try {
         const tools = rect(".tools");
         const sidebar = rect(".sidebar-dock");
         const search = rect("site-search button[data-open-modal]");
-        const theme = rect(".theme-dropdown .tl-dropdown-trigger");
+        const control = rect(
+          innerWidth < 1024
+            ? ".account-dropdown > [data-dropdown-trigger]"
+            : ".theme-dropdown .tl-dropdown-trigger",
+        );
         return {
           aligned: Math.abs(brand.right - sidebar.right) <= 1,
           navSeparated: nav.right <= tools.left + 1,
           fits: tools.right <= innerWidth + 1 && brandLink.right <= tools.left,
           search: search.width,
-          controlHeight: theme.height,
+          controlHeight: control.height,
           headerHeight: node.getBoundingClientRect().height,
         };
       });

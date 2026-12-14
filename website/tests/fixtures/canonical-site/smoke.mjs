@@ -300,6 +300,22 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    assert.equal(
+      await mobile.locator(".brand-group [data-open-menu]").count(),
+      0,
+    );
+    assert.equal(await mobile.locator("starlight-toc").count(), 1);
+    const tocTrigger = mobile.locator(".mobile-toc > [data-dropdown-trigger]");
+    await tocTrigger.click();
+    const tocPopup = mobile.locator("#mobile-toc");
+    await tocPopup.waitFor();
+    assert.ok(await tocPopup.locator("starlight-toc a").count());
+    assert.deepEqual(await mobile.locator("main").boundingBox(), contentBefore);
+    await mobile.keyboard.press("Escape");
+    await tocPopup.waitFor({ state: "hidden" });
+    await tocTrigger.click();
+    await tocPopup.locator("starlight-toc a").last().click();
+    await tocPopup.waitFor({ state: "hidden" });
     await mobile.getByRole("button", { name: "Mở menu" }).click();
     const drawer = mobile.getByRole("dialog", { name: "Điều hướng TesterLab" });
     await drawer.waitFor();

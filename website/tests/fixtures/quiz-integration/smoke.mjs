@@ -187,6 +187,8 @@ try {
       if (await lesson.count()) await lesson.scrollIntoViewIfNeeded();
     };
     const switchLocale = async (source, target, path) => {
+      if (!(await page.locator("#site-account").isVisible()))
+        await page.locator(".account-dropdown > [data-dropdown-trigger]").click();
       await page.getByRole("button", { name: source, exact: true }).click();
       await page.locator(`a[data-select-locale="${target}"]`).click();
       await page.waitForURL(preview.url + path);

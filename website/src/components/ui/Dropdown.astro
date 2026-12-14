@@ -68,7 +68,8 @@ const { id, label, align = "end", class: className } = Astro.props;
       if (
         !(event.target instanceof Element) ||
         event.target.closest("[data-dropdown-panel]") !== panel
-      ) return;
+      )
+        return;
       const items = itemsForPanel();
       if (
         !items.length ||
