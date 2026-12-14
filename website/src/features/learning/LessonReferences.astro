@@ -23,10 +23,19 @@ const heading = t("learningReferences", locale);
 ---
 
 {visible.length > 0 && (
-  <section lang={locale} aria-label={heading}>
+  <section class="lesson-reference-section" lang={locale} aria-label={heading}>
     <h2>{heading}</h2>
     <div lang={contentLocale}>
       <ReferenceList references={visible} />
     </div>
   </section>
 )}
+
+<style>
+  .lesson-reference-section {
+    margin-block-start: 40px;
+  }
+  .lesson-reference-section h2 {
+    margin: 0 0 16px;
+  }
+</style>
