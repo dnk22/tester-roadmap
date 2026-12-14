@@ -1,0 +1,46 @@
+@page {
+  size: A4 portrait;
+  margin: 18mm;
+  @bottom-left {
+    content: "TesterLab";
+    font: 8pt "Be Vietnam Pro", sans-serif;
+    color: #4b5563;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 8pt "Be Vietnam Pro", sans-serif;
+    color: #4b5563;
+  }
+}
+body {
+  font: 11pt/1.5 "Be Vietnam Pro", sans-serif;
+  color: #111827;
+  margin: 0;
+}
+.lesson-header { border-bottom: 2px solid #9b2f00; padding-bottom: 10pt; margin-bottom: 16pt; }
+.brand { font-size: 14pt; font-weight: 700; border-bottom: 1px solid #e5e7eb; padding-bottom: 8pt; }
+.brand span { color: #9b2f00; background: #fff4ed; padding: 1pt 3pt; }
+.brand small { float: right; color: #4b5563; font-size: 8pt; font-weight: 400; margin-top: 4pt; }
+.hierarchy, .metadata { color: #4b5563; font-size: 9pt; }
+.hierarchy { text-transform: uppercase; margin-top: 12pt; }
+h1 { font-size: 24pt; line-height: 1.25; margin: 8pt 0; }
+h2 { font-size: 16pt; margin: 16pt 0 6pt; }
+h3 { font-size: 13pt; font-weight: 600; margin: 12pt 0 5pt; }
+h4, h5, h6 { font-size: 11pt; font-weight: 600; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+p, ul, ol { margin: 6pt 0; orphans: 3; widows: 3; }
+ul, ol { padding-left: 18pt; }
+li { margin: 3pt 0; }
+strong { font-weight: 700; }
+a { color: #9b2f00; text-decoration: underline; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; font-size: 10pt; margin: 10pt 0; table-layout: fixed; }
+thead { display: table-header-group; }
+th, td { border: 1px solid #e5e7eb; padding: 5pt; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #f3f4f6; font-weight: 600; text-align: left; }
+tr { break-inside: avoid; }
+img, svg { max-width: 100%; max-height: 230mm; object-fit: contain; }
+figure { margin: 10pt 0; break-inside: avoid; }
+figcaption { font-size: 9pt; color: #4b5563; text-align: center; }
+code { font-family: "JetBrains Mono Variable", monospace; font-size: 9pt; overflow-wrap: anywhere; }
+pre { background: #f3f4f6; padding: 8pt; white-space: pre-wrap; overflow-wrap: anywhere; }
+blockquote { border-left: 2px solid #9b2f00; padding-left: 10pt; margin: 8pt 0; color: #4b5563; }

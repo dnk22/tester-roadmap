@@ -24,7 +24,9 @@
     "smoke:quiz-integration": "node tests/fixtures/quiz-integration/smoke.mjs",
     "smoke:practice-integration": "node tests/fixtures/practice-integration/smoke.mjs",
     "smoke:routed-locale": "node tests/fixtures/routed-locale/smoke.mjs",
-    "smoke:routed-auth": "node tests/fixtures/routed-locale/auth.mjs"
+    "smoke:routed-auth": "node tests/fixtures/routed-locale/auth.mjs",
+    "pdf:generate": "python3 ../scripts/lesson-pdf/pipeline.py generate",
+    "pdf:validate": "python3 ../scripts/lesson-pdf/pipeline.py validate"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",
