@@ -516,6 +516,17 @@ export const messages = {
   learningRelatedPractice: ["Thực hành liên quan", "Related practice"],
   learningExternalPractice: ["Thực hành bên ngoài", "External exercise"],
   learningMetadata: ["Thông tin bài học", "Lesson information"],
+  lessonPdfDownload: ["Tải PDF", "Download PDF"],
+  lessonPdfDownloadVI: ["Tải PDF tiếng Việt", "Download Vietnamese PDF"],
+  lessonPdfUnavailable: [
+    "Bản tóm tắt PDF chưa có cho phiên bản này.",
+    "No PDF summary is available for this version.",
+  ],
+  lessonPdfPending: ["Đang tạo PDF…", "Generating PDF…"],
+  lessonPdfError: [
+    "Không tạo được PDF. Thử lại nhé.",
+    "Unable to create the PDF. Please try again.",
+  ],
   learningDuration: ["Thời lượng ước tính", "Estimated reading time"],
   learningMinutes: ["phút", "min"],
   learningDifficulty: ["Độ khó", "Difficulty"],
