@@ -9,7 +9,10 @@ export type SummaryIdentity = {
 };
 export type SummarySource = SummaryIdentity & { markdown: string };
 export type SummaryAssets = Readonly<Record<string, string>>;
-export type SummaryDocument = SummarySource & { assets: SummaryAssets };
+export type SummaryDocument = SummarySource & {
+  assets: SummaryAssets;
+  hierarchy?: readonly string[];
+};
 
 export function summaryPath(summary: SummaryIdentity): string {
   const prefix = summary.domainId + "-";

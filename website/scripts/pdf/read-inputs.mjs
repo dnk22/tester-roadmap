@@ -15,5 +15,24 @@ export async function readPdfInputs(root, sources) {
     canonical.filter((entry) => entry.kind === "lesson"),
     canonical.filter((entry) => entry.kind === "module"),
   );
-  return summaries;
+  return summaries.map((summary) => {
+    const titleFor = (id, kind) =>
+      (
+        canonical.find(
+          (entry) =>
+            entry.id === id &&
+            entry.kind === kind &&
+            entry.locale === summary.locale,
+        ) ??
+        canonical.find(
+          (entry) =>
+            entry.id === id && entry.kind === kind && entry.locale === "vi",
+        )
+      )?.title;
+    const hierarchy = [
+      titleFor(summary.domainId, "domain"),
+      titleFor(summary.moduleId, "module"),
+    ].filter(Boolean);
+    return { ...summary, hierarchy };
+  });
 }

@@ -18,12 +18,12 @@ export const summaryTable: CustomTableLayout = {
 const margins = 18 * (72 / 25.4);
 
 export function lessonSummary(document: SummaryDocument): TDocumentDefinitions {
-  const { title, domainId, moduleId, locale, version } = document;
+  const { title, hierarchy = [], locale, version } = document;
   return {
     info: {
       title,
       author: "TesterLab",
-      subject: `${moduleId} / ${locale} / v${version}`,
+      subject: `${locale.toUpperCase()} / v${version}`,
     },
     pageSize: "A4",
     pageOrientation: "portrait",
@@ -51,7 +51,7 @@ export function lessonSummary(document: SummaryDocument): TDocumentDefinitions {
     content: [
       { text: title, style: "title" },
       {
-        text: `${domainId} / ${moduleId}  ·  ${locale.toUpperCase()}  ·  v${version}`,
+        text: `${[hierarchy.join(" / "), locale.toUpperCase(), "v" + version].filter(Boolean).join("  ·  ")}`,
         style: "metadata",
       },
       ...parseMarkdown(document.markdown, document.assets),

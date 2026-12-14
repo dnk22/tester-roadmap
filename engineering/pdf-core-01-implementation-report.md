@@ -34,20 +34,22 @@ PDF-07 N01 Summary content are not part of this checkpoint.
 - Frozen install, Astro check, Prettier check, normal content and PDF source
   validation, 239 unit tests, static build and artifact verification passed.
   The regular build emits 36 HTML pages; static scan validated 935 links and
-  images. No official N01 PDF or Summary has been added.
+  images. Five Chromium viewports (320–1440 px) passed the normal smoke,
+  and the isolated content-visibility build preserved DEV/Production rules.
+  No official N01 PDF or Summary has been added.
 - On isolated Linux Chromium/Playwright, the synthetic Markdown produces an
   actual download on keyboard activation. It verifies no initial PDF/TTF/JSON
   requests, one eligible versioned resource, stale EN rejection, explicit VI
   fallback, 320 px wrapping, missing Summary disabled and retry after a
   failed request. Windows/macOS font layout is not assumed.
-- The final fixture run created 5 A4 pages at 55,299 bytes in Node and
-  55,935 bytes in Chromium. Poppler layout text matched exactly, including
+- A recorded fixture run with localized hierarchy created 5 A4 pages at
+  55,563 bytes in Node and 56,238 bytes in Chromium. Poppler layout text matched exactly, including
   Vietnamese accents. Font inspection reported embedded subset Unicode fonts;
   URLs were PDF link annotations. Checked repeated table headers, image
   captions, wrapped code and page numbers on rendered pages.
-- One observed desktop headless run: 512 ms cold and 197 ms warm from click
-  to completed download. Chromium CDP used heap readings were 6,245 KiB
-  before and 11,176 KiB after two downloads (not peak or device estimates).
+- One observed desktop headless run: 427 ms cold and 149 ms warm from click
+  to completed download. Chromium CDP used heap readings were 6,274 KiB
+  before and 11,144 KiB after two downloads (not peak or device estimates).
   The initial lesson fetched no PDF assets in the browser test; the deferred
   renderer chunk was about 856 KB minified / 316 KB gzip, excluding fonts.
 - Known limitations: supported SVG is static vector markup; raw HTML,

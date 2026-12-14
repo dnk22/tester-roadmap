@@ -9,7 +9,7 @@ import {
   interactive,
   seedCanonicalFixture,
 } from "../canonical-site/catalog.mjs";
-import { readSummaryFile } from "../../../src/features/pdf/adapters/node/readSummaries.ts";
+import { readPdfInputs } from "../../../scripts/pdf/read-inputs.mjs";
 import { renderNodePdf } from "../../../src/features/pdf/adapters/node/render.ts";
 
 const fixture = fileURLToPath(new URL("./", import.meta.url));
@@ -122,7 +122,14 @@ try {
   assert.ok(cold.bytes.subarray(0, 8).toString().startsWith("%PDF-"));
   const warm = await run();
   const heapAfterKiB = await heap();
-  const node = await renderNodePdf(await readSummaryFile(source));
+  const nodeInput = (await readPdfInputs(join(site, "src"))).find(
+    (entry) => entry.lessonId === "stable-first" && entry.locale === "vi",
+  );
+  assert.deepEqual(nodeInput?.hierarchy, [
+    "Chủ đề kỹ thuật",
+    "Chương kỹ thuật",
+  ]);
+  const node = await renderNodePdf(nodeInput);
   const pages = (bytes) =>
     bytes.toString("latin1").match(/\/Type \/Page\b/gu)?.length;
   assert.equal(pages(cold.bytes), pages(node));
