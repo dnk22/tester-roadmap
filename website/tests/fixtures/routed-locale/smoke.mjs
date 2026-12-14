@@ -156,14 +156,22 @@ try {
     assert.ok(!vi.some(({ url }) => url.startsWith("/en/")));
     await peer.close();
 
-    const language = async (label, code) => {
+    const openAccount = async () => {
+      if (!(await page.locator("#site-account").isVisible()))
+        await page.locator(".account-dropdown > [data-dropdown-trigger]").click();
+    };
+    const openLanguage = async (label) => {
+      await openAccount();
       await page.getByRole("button", { name: label, exact: true }).click();
+    };
+    const language = async (label, code) => {
+      await openLanguage(label);
       await page.locator(`a[data-select-locale="${code}"]`).click();
     };
     const scoped =
       "?domain=stable-topic-id&module=stable-chapter-id&lesson=stable-first";
     await page.goto(preview.url + "/quizzes/?lesson=stable-first");
-    await page.getByRole("button", { name: "Ngôn ngữ", exact: true }).click();
+    await openLanguage("Ngôn ngữ");
     const secondTab = context.waitForEvent("page");
     await page
       .locator('a[data-select-locale="en"]')
@@ -172,7 +180,7 @@ try {
     await opened.waitForURL(preview.url + "/en/quizzes/" + scoped);
     await opened.close();
     if (!(await page.locator('a[data-select-locale="en"]').isVisible()))
-      await page.getByRole("button", { name: "Ngôn ngữ", exact: true }).click();
+      await openLanguage("Ngôn ngữ");
     await page.locator('a[data-select-locale="en"]').click();
     await page.waitForURL(preview.url + "/en/quizzes/" + scoped);
     assert.equal(await html.getAttribute("lang"), "en");
@@ -213,6 +221,7 @@ try {
       assert.equal(target.searchParams.get("lesson"), "stable-first");
     }
     await page.goto(preview.url + "/en/quizzes/");
+    await openAccount();
     await page.locator("[data-account-guest] a").waitFor();
     await page.evaluate(
       (query) => history.pushState(null, "", query),

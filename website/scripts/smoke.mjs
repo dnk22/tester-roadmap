@@ -131,6 +131,18 @@ try {
           ["/", "/login/", "/register/"].includes(path),
           expected,
         );
+        const authPage = ["/login/", "/register/"].includes(path);
+        assert.equal(
+          await page.locator(".shell-header").count(),
+          authPage ? 0 : 1,
+        );
+        if (authPage) {
+          assert.equal(await page.locator(".project-header").count(), 0);
+          assert.equal(
+            await page.locator(".continue-guest").getAttribute("href"),
+            v.prefix + "/learn/",
+          );
+        }
         assert.ok(
           await page.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth,
@@ -286,28 +298,56 @@ try {
     for (const { prefix } of variants) {
       await page.goto(origin + prefix + "/learn/");
       const header = page.locator(".project-header");
-      await header
-        .locator(
-          width < 1024
-            ? ".account-dropdown > [data-dropdown-trigger]"
-            : ".account-link",
-        )
-        .waitFor();
+      const accountTrigger = header.locator(
+        ".account-dropdown > [data-dropdown-trigger]",
+      );
+      await accountTrigger.waitFor();
       assert.equal(
         await header.locator(".brand-group [data-open-menu]").count(),
         0,
       );
       assert.equal(
-        await header.locator(".tools > [data-header-preferences]").count(),
-        width < 1024 ? 0 : 1,
+        await header
+          .locator(".tools > .language-control, .tools > .theme-selector")
+          .count(),
+        0,
       );
-      if (width < 1024) {
-        assert.equal(
-          await header.locator("[data-account-preferences] [data-header-preferences]").count(),
-          1,
+      await accountTrigger.click();
+      const account = page.locator("#site-account");
+      await account.locator("[data-account-guest] a").waitFor();
+      assert.equal(
+        await account
+          .locator("[data-account-preferences] .language-control")
+          .count(),
+        1,
+      );
+      assert.equal(
+        await account
+          .locator("[data-account-preferences] .theme-selector")
+          .count(),
+        1,
+      );
+      assert.equal(
+        await account.locator("[data-account-logout]").isVisible(),
+        false,
+      );
+      assert.equal(
+        await account.evaluate((panel) => {
+          const guest = panel.querySelector("[data-account-guest]");
+          const preferences = panel.querySelector("[data-account-preferences]");
+          return !!(
+            guest.compareDocumentPosition(preferences) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+          );
+        }),
+        true,
+      );
+      await page.keyboard.press("Escape");
+      await account.waitFor({ state: "hidden" });
+      if (width < 1024)
+        assert.ok(
+          await page.locator(".content-toolbar [data-open-menu]").isVisible(),
         );
-        assert.ok(await page.locator(".content-toolbar [data-open-menu]").isVisible());
-      }
       const layout = await header.evaluate((node) => {
         const rect = (selector) =>
           document.querySelector(selector).getBoundingClientRect();
@@ -317,11 +357,7 @@ try {
         const tools = rect(".tools");
         const sidebar = rect(".sidebar-dock");
         const search = rect("site-search button[data-open-modal]");
-        const control = rect(
-          innerWidth < 1024
-            ? ".account-dropdown > [data-dropdown-trigger]"
-            : ".theme-dropdown .tl-dropdown-trigger",
-        );
+        const control = rect(".account-dropdown > [data-dropdown-trigger]");
         return {
           aligned: Math.abs(brand.right - sidebar.right) <= 1,
           navSeparated: nav.right <= tools.left + 1,
