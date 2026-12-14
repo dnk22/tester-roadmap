@@ -26,7 +26,7 @@ const runtimeContent = buildBrowserRuntimeCatalog(
 ---
 
 <div
-  class="tester-shell"
+  class:list={["tester-shell", { bare }]}
   data-shell
   data-runtime-content={
     runtimeContent ? JSON.stringify(runtimeContent) : undefined
@@ -34,9 +34,11 @@ const runtimeContent = buildBrowserRuntimeCatalog(
   data-routed-locale={locale}
   data-section={canonical}
 >
-  <header class="shell-header">
-    <slot name="header" />
-  </header>
+  {!bare && (
+    <header class="shell-header">
+      <slot name="header" />
+    </header>
+  )}
   {!bare && !home && (
     <noscript>
       <div class="no-js-nav">
@@ -178,6 +180,10 @@ const runtimeContent = buildBrowserRuntimeCatalog(
   }
   .tester-shell {
     min-height: 100dvh;
+  }
+  .tester-shell.bare {
+    --sl-nav-height: 0px;
+    --tl-toolbar: 0px;
   }
   .shell-grid {
     display: grid;

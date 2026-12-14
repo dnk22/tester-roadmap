@@ -1,29 +1,20 @@
 ---
-import {
-  localeFromPath,
-  pathForLocale,
-  withoutLocale,
-} from "../../i18n/routing.ts";
+import { localeFromPath, withoutLocale } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
-import { Menu, ArrowLeft } from "@lucide/astro";
+import { Menu } from "@lucide/astro";
 import BrandLogo from "./BrandLogo.astro";
 import HeaderSearch from "./HeaderSearch.astro";
-import LanguageSelector from "./LanguageSelector.astro";
-import ThemeSelector from "./ThemeSelector.astro";
 import AccountButton from "./AccountButton.astro";
 import SectionLinks from "./SectionLinks.astro";
 import IconButton from "../ui/IconButton.astro";
-import Button from "../ui/Button.astro";
-import UiText from "../ui/UiText.astro";
 
 const path = Astro.url.pathname;
 const locale = localeFromPath(path);
-const bare = ["/login/", "/register/"].includes(withoutLocale(path));
 const home = withoutLocale(path) === "/";
-const showNav = !bare && !home;
+const showNav = !home;
 ---
 
-<div class:list={["project-header", { bare, home }]}>
+<div class:list={["project-header", { home }]}>
   <div class="brand-group">
     {showNav && !Astro.locals.canonicalArea && (
       <IconButton
@@ -46,66 +37,11 @@ const showNav = !bare && !home;
     </div>
   )}
   <div class="tools">
-    {bare ? (
-      <Button
-        href={pathForLocale("/", locale)}
-        variant="outline"
-        class="back-home"
-        data-ui-aria="home"
-        aria-label={t("home", locale)}
-      >
-        <ArrowLeft size={16} aria-hidden="true" />
-        <UiText k="home" />
-      </Button>
-    ) : (
-      <HeaderSearch />
-    )}
-    <div class="header-preferences" data-header-preferences>
-      <LanguageSelector />
-      <ThemeSelector />
-    </div>
-    {!bare && <AccountButton />}
+    <HeaderSearch />
+    <AccountButton />
   </div>
 </div>
-<script>
-  const header = document.querySelector<HTMLElement>(".project-header");
-  const preferences = header?.querySelector<HTMLElement>(
-    "[data-header-preferences]",
-  );
-  const account = header?.querySelector<HTMLElement>("[data-account-control]");
-  const destination = account?.querySelector<HTMLElement>(
-    "[data-account-preferences]",
-  );
-  const tools = header?.querySelector<HTMLElement>(".tools");
-  if (
-    preferences &&
-    account &&
-    destination &&
-    tools &&
-    typeof HTMLElement.prototype.showPopover === "function"
-  ) {
-    const desktop = matchMedia("(min-width: 1024px)");
-    const sync = () => {
-      for (const panel of preferences.querySelectorAll<HTMLElement>(
-        "[data-dropdown-panel]:popover-open",
-      ))
-        panel.hidePopover();
-      if (desktop.matches) {
-        tools.insertBefore(preferences, account);
-      } else {
-        destination.append(preferences);
-      }
-    };
-    desktop.addEventListener("change", sync);
-    sync();
-  }
-</script>
 <style>
-  .header-preferences {
-    display: flex;
-    align-items: center;
-    gap: inherit;
-  }
   .project-header {
     --tl-header-control-size: 32px;
     display: grid;
@@ -116,7 +52,6 @@ const showNav = !bare && !home;
     padding-inline-end: 24px;
     color: var(--tl-header-text);
   }
-  .project-header.bare,
   .project-header.home {
     grid-template-columns: minmax(0, 1fr) auto;
     padding-inline: 24px;
@@ -131,7 +66,7 @@ const showNav = !bare && !home;
   .brand-group {
     padding-inline-start: 16px;
   }
-  .project-header:is(.home, .bare) .brand-group {
+  .project-header.home .brand-group {
     padding-inline-start: 0;
   }
   .desktop-nav {
@@ -221,7 +156,7 @@ const showNav = !bare && !home;
       gap: 4px;
       padding-inline: 0;
     }
-    .project-header:is(.home, .bare) {
+    .project-header.home {
       gap: 4px;
       padding-inline: 0;
     }
@@ -239,22 +174,15 @@ const showNav = !bare && !home;
     .tools {
       gap: 2px;
     }
-    :global(.back-home) {
-      width: 44px;
-      padding: 0;
-    }
-    :global(.back-home [data-ui-text]) {
-      display: none;
-    }
-    .project-header:not(.home):not(.bare) :global(.brand-icon) {
+    .project-header:not(.home) :global(.brand-icon) {
       display: none;
     }
   }
   @media (width < 360px) {
-    .project-header:not(.home):not(.bare) :global(.brand) {
+    .project-header:not(.home) :global(.brand) {
       font-size: 13px;
     }
-    .project-header:not(.home):not(.bare)
+    .project-header:not(.home)
       .brand-group
       :global(.drawer-trigger) {
       width: 36px;
