@@ -9,10 +9,11 @@ import { loadCanonicalSite } from "../content/loadCanonicalSite.ts";
 import LearningOverview from "./LearningOverview.astro";
 import LessonLayout from "./LessonLayout.astro";
 import LessonReferences from "./LessonReferences.astro";
-import { DesignatedQuizRoute } from "../quiz/integration/QuizRoute.tsx";
+import { DesignatedQuizRoute, DesignatedLessonQuizUnavailable } from "../quiz/integration/QuizRoute.tsx";
 import RelatedPractice from "./RelatedPractice.astro";
 import { loadPracticeCatalog } from "../practice/catalog/loadPracticeCatalog.ts";
 import { getLearningPage } from "./learningPage.ts";
+import { filteredAreaPath } from "../content/contentRoutes.ts";
 
 interface Props {
   route: CanonicalLearningRoute;
@@ -65,6 +66,28 @@ const assessment =
     const { questionCount, ...rest } = definition;
     return { ...rest, count: questionCount };
   })();
+const reviewLinks =
+  page?.kind === "lesson" && !draft
+    ? {
+        lesson: filteredAreaPath(
+          "quizzes",
+          {
+            domainId: page.breadcrumbs[0]?.id,
+            moduleId: page.content.entry.moduleId,
+            lessonId: page.content.entry.id,
+          },
+          locale,
+        ),
+        module: filteredAreaPath(
+          "quizzes",
+          {
+            domainId: page.breadcrumbs[0]?.id,
+            moduleId: page.content.entry.moduleId,
+          },
+          locale,
+        ),
+      }
+    : undefined;
 const practiceCatalog =
   page?.kind === "lesson" ? (await loadPracticeCatalog()).catalog : undefined;
 const related =
@@ -115,14 +138,11 @@ if (Astro.url.pathname !== route.path)
             <DesignatedQuizRoute
               {assessment}
               locale={page.locale}
+              {reviewLinks}
               client:visible
             />
           ) : draft ? (
-            <EmptyState>
-              <p>
-                <UiText k="canonicalQuizUnavailable" />
-              </p>
-            </EmptyState>
+            <DesignatedLessonQuizUnavailable locale={page.locale} />
           ) : null}
         </div>
         <div

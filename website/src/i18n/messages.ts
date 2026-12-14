@@ -540,6 +540,13 @@ export const messages = {
   learningChapterQuiz: ["Kiểm tra cuối chương", "Chapter Quiz"],
   quizCustom: ["Ôn tập kiến thức", "Quizzes"],
   quizKnowledgeCheck: ["Kiểm tra kiến thức", "Knowledge Check"],
+  quizLessonIntro: [
+    "Hoàn thành {count} câu hỏi ngắn để củng cố kiến thức vừa học.",
+    "Answer {count} short questions to reinforce what you just learned.",
+  ],
+  quizMorePractice: ["Ôn tập thêm", "More practice"],
+  quizReviewMoreLesson: ["Ôn tập thêm bài này", "More questions for this lesson"],
+  quizReviewMoreModule: ["Ôn tập thêm chương này", "More questions for this chapter"],
   quizQuestion: ["Câu", "Question"],
   quizAllQuestions: ["Danh sách câu hỏi", "All questions"],
   quizGoToQuestion: ["Chuyển tới câu", "Go to question"],
