@@ -54,12 +54,22 @@ const { id, label, align = "end", class: className } = Astro.props;
       trigger.setAttribute("aria-expanded", String(open));
       if (open) position();
     });
-    panel.addEventListener("keydown", (event) => {
-      const items = [
+    const itemsForPanel = () =>
+      [
         ...panel.querySelectorAll<HTMLElement>(
-          "[data-dropdown-item]:not([disabled])",
+          "[data-dropdown-item]:not([disabled]), [data-dropdown-trigger]:not([disabled])",
         ),
-      ];
+      ].filter(
+        (item) =>
+          item.closest("[data-dropdown-panel]") === panel &&
+          item.getClientRects().length > 0,
+      );
+    panel.addEventListener("keydown", (event) => {
+      if (
+        !(event.target instanceof Element) ||
+        event.target.closest("[data-dropdown-panel]") !== panel
+      ) return;
+      const items = itemsForPanel();
       if (
         !items.length ||
         !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)
@@ -83,16 +93,17 @@ const { id, label, align = "end", class: className } = Astro.props;
       if (event.key !== "ArrowDown") return;
       event.preventDefault();
       if (!panel.matches(":popover-open")) panel.showPopover();
-      panel.querySelector<HTMLElement>("[data-dropdown-item]")?.focus();
+      itemsForPanel()[0]?.focus();
     });
     panel.addEventListener("click", (event) => {
       if (
         !(event.target instanceof Element) ||
-        !event.target.closest("[data-dropdown-item]")
+        !event.target.closest("[data-dropdown-item]") ||
+        event.target.closest("[data-dropdown-panel]") !== panel
       )
         return;
-      panel.hidePopover();
-      trigger.focus();
+      if (panel.matches(":popover-open")) panel.hidePopover();
+      trigger.focus({ preventScroll: true });
     });
     window.addEventListener("resize", () => {
       if (panel.matches(":popover-open")) position();

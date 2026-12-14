@@ -25,7 +25,7 @@ const showNav = !bare && !home;
 
 <div class:list={["project-header", { bare, home }]}>
   <div class="brand-group">
-    {showNav && (
+    {showNav && !Astro.locals.canonicalArea && (
       <IconButton
         class="drawer-trigger"
         variant="ghost"

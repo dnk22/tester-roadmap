@@ -39,10 +39,7 @@ const title =
             syncButton();
           };
           function syncViewport() {
-            if (!desktop.matches) {
-              setOpen(section === "practice");
-              return;
-            }
+            if (!desktop.matches) return;
             let saved = null;
             try {
               saved = localStorage.getItem(key);
@@ -59,6 +56,7 @@ const title =
           // Native summary toggles on mobile also update the button state.
           panel.addEventListener("toggle", syncButton);
           button.addEventListener("click", () => {
+            if (!desktop.matches) return;
             setOpen(!panel.open);
             try {
               localStorage.setItem(key, panel.open ? "open" : "closed");
@@ -71,6 +69,41 @@ const title =
       <div class="context-body">
         <TableOfContents />
       </div>
+      <script is:inline>
+        (() => {
+          const details = document.currentScript?.closest("details");
+          const aside = details?.closest("aside");
+          const shell = aside?.closest("[data-shell]");
+          const body = details?.querySelector(".context-body");
+          const target = shell?.querySelector("[data-mobile-toc-body]");
+          const dropdown = target?.closest("[data-dropdown]");
+          const popup = dropdown?.querySelector("[data-dropdown-panel]");
+          if (
+            !details || !aside || !body || !target || !dropdown || !popup ||
+            typeof popup.showPopover !== "function"
+          ) return;
+
+          const desktop = matchMedia("(min-width: 1024px)");
+          // Move the existing TOC, not a duplicate heading tree.
+          for (const link of body.querySelectorAll("a")) {
+            link.setAttribute("data-dropdown-item", "");
+          }
+          function sync() {
+            if (desktop.matches) {
+              if (popup.matches(":popover-open")) popup.hidePopover();
+              details.append(body);
+              aside.removeAttribute("data-toc-relocated");
+              dropdown.removeAttribute("data-toc-ready");
+            } else {
+              target.append(body);
+              aside.setAttribute("data-toc-relocated", "");
+              dropdown.setAttribute("data-toc-ready", "");
+            }
+          }
+          desktop.addEventListener("change", sync);
+          sync();
+        })();
+      </script>
     </details>
   </aside>
 )}
@@ -230,11 +263,19 @@ const title =
     }
   }
   @media (width < 1024px) {
+    .content-context[data-toc-relocated] {
+      display: none;
+    }
     details[open] > summary {
       border-block-end: 1px solid var(--toc-track);
     }
-    .context-body :global(h2) {
+    details .context-body :global(h2) {
       display: none;
+    }
+    .context-body :global(a) {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
     }
     @media (prefers-reduced-motion: no-preference) {
       @supports selector(details::details-content) {

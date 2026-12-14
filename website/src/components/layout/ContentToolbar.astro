@@ -2,7 +2,8 @@
 import { localeFromPath, pathForLocale } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
 import UiText from "../ui/UiText.astro";
-import { PanelLeft, PanelRight } from "@lucide/astro";
+import { List, Menu, PanelLeft, PanelRight } from "@lucide/astro";
+import Dropdown from "../ui/Dropdown.astro";
 import { canonicalSections } from "../../config/canonicalNavigation.ts";
 import LearningBreadcrumbs from "../../features/learning/LearningBreadcrumbs.astro";
 
@@ -11,6 +12,8 @@ const locale = localeFromPath(path);
 const canonical =
   Astro.locals.canonicalArea && canonicalSections[Astro.locals.canonicalArea];
 const learningPage = Astro.locals.learningPage;
+const hasToc =
+  Astro.locals.canonicalArea === "learn" && !!Astro.locals.starlightRoute.toc;
 ---
 
 <div class="content-toolbar">
@@ -24,6 +27,16 @@ const learningPage = Astro.locals.learningPage;
     aria-expanded="true"
   >
     <PanelLeft size={18} aria-hidden="true" />
+  </button>
+  <button
+    type="button"
+    class="shell-icon mobile-menu"
+    data-open-menu
+    aria-label={t("menu", locale)}
+    aria-haspopup="dialog"
+    aria-controls="site-menu"
+  >
+    <Menu size={20} aria-hidden="true" />
   </button>
   <div class="toolbar-breadcrumb">
     {learningPage ? (
@@ -54,6 +67,12 @@ const learningPage = Astro.locals.learningPage;
   >
     <PanelRight size={18} aria-hidden="true" />
   </button>
+  {hasToc && (
+    <Dropdown id="mobile-toc" label={t("toc", locale)} class="mobile-toc">
+      <List slot="trigger" size={20} aria-hidden="true" />
+      <div data-mobile-toc-body />
+    </Dropdown>
+  )}
 </div>
 
 <style>
@@ -107,6 +126,25 @@ const learningPage = Astro.locals.learningPage;
     background: var(--tl-header-hover);
     color: var(--tl-header-text);
   }
+  .mobile-menu,
+  :global(.mobile-toc) {
+    display: none;
+  }
+  :global(.mobile-toc .tl-dropdown-trigger) {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--tl-header-muted);
+  }
+  :global(.mobile-toc .tl-dropdown-panel) {
+    width: min(400px, calc(100vw - 24px));
+    padding: 12px;
+    border-color: var(--tl-header-border);
+    border-radius: 10px;
+    background: var(--tl-header-bg);
+  }
   @media (width < 1024px) {
     .content-toolbar {
       padding-inline: 16px;
@@ -114,6 +152,15 @@ const learningPage = Astro.locals.learningPage;
     .left-toggle,
     .right-toggle {
       display: none;
+    }
+    .mobile-menu {
+      display: grid;
+      inline-size: 44px;
+      block-size: 44px;
+    }
+    :global(.mobile-toc[data-toc-ready]) {
+      display: block;
+      flex-shrink: 0;
     }
   }
 </style>
