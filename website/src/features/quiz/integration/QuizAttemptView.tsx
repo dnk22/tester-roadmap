@@ -6,11 +6,7 @@ import { t } from "../../../i18n/messages.ts";
 import type { TargetQuizDraft } from "../../data-core/local/draftsV2.ts";
 import QuizWorkspace from "../workspace/QuizWorkspace.tsx";
 import { LESSON_DEFAULT_COUNT } from "../core/quizSchemas.ts";
-import {
-  LessonQuizCard,
-  LessonQuizReviewActions,
-  type LessonQuizReviewLinks,
-} from "./LessonQuizCard.tsx";
+import { LessonQuizCard } from "./LessonQuizCard.tsx";
 import type {
   QuestionPresentation,
   QuizWorkspaceResult,
@@ -48,7 +44,7 @@ type Props = {
   resumeAttemptId?: string;
   freshCatalogFor?: (attemptId?: string) => void;
   onBack?: () => void;
-  reviewLinks?: LessonQuizReviewLinks;
+  reviewHref?: string;
 };
 
 function usePresentation(
@@ -120,8 +116,19 @@ function usePresentation(
     done?.revision === revision
       ? done
       : undefined;
+  // Keep the assignment visible while confirmed feedback is prepared.
+  const preparingResult =
+    !display &&
+    (outcome?.kind === "guest" || outcome?.kind === "account") &&
+    !!done &&
+    done.draft.attemptId === attemptId &&
+    done.locale === locale &&
+    done.revision === revision &&
+    !done.outcome &&
+    !!done.value;
   return {
-    display,
+    display: preparingResult ? done : display,
+    preparingResult,
     retry: () => setRevision((previous) => previous + 1),
   };
 }
@@ -134,7 +141,7 @@ export default function QuizAttemptView({
   resumeAttemptId,
   freshCatalogFor,
   onBack,
-  reviewLinks,
+  reviewHref,
 }: Props) {
   const { session } = host;
   const lesson = start.purpose === "LESSON_QUIZ";
@@ -168,7 +175,7 @@ export default function QuizAttemptView({
   const receiptStatus = useRef<HTMLParagraphElement>(null);
   const active = attempt.view;
   const draft = active?.draft;
-  const { display, retry: retryPresentation } = usePresentation(
+  const { display, preparingResult, retry: retryPresentation } = usePresentation(
     draft,
     attempt.outcome,
     locale,
@@ -201,6 +208,7 @@ export default function QuizAttemptView({
     error === "ALREADY_SUBMITTED" ? draft?.attemptId : undefined;
   const pending = attempt.pending?.ok ? attempt.pending.value : undefined;
   const failed = pending?.status === "FAILED" ? pending.reason : undefined;
+  const submitting = attempt.busy === "submit" || preparingResult;
 
   useEffect(() => {
     if ((immediate || resumeAttemptId) && !invoked.current) {
@@ -337,20 +345,27 @@ export default function QuizAttemptView({
       )}
       {outcome &&
         !["guest", "account", "unverified"].includes(outcome.kind) && (
-          <button
-            type="button"
-            className="tl-button secondary"
-            disabled={!!attempt.busy}
-            onClick={() =>
-              freshCatalogFor
-                ? freshCatalogFor(replacesConsumed)
-                : void attempt.open(replacesConsumed)
-            }
-          >
-            {t("quizRetry", locale)}
-          </button>
+          <div className="quiz-primary-actions">
+            <button
+              type="button"
+              className="tl-button secondary"
+              disabled={!!attempt.busy}
+              onClick={() =>
+                freshCatalogFor
+                  ? freshCatalogFor(replacesConsumed)
+                  : void attempt.open(replacesConsumed)
+              }
+            >
+              {t("quizRetry", locale)}
+            </button>
+            {outcome.kind === "history" && reviewHref && (
+              <a className="tl-button" href={reviewHref}>
+                {t("quizMorePractice", locale)}
+              </a>
+            )}
+          </div>
         )}
-      {draft && !outcome && draft.submissionState === "SUBMIT_PENDING" && (
+      {draft && !outcome && !submitting && draft.submissionState === "SUBMIT_PENDING" && (
         <div className="quiz-attempt-state">
           <p role="status">
             {t(
@@ -442,6 +457,9 @@ export default function QuizAttemptView({
             content={display.value.content}
             confirmed={display.value.outcome}
             locked={locked}
+            submitting={submitting}
+            preparingResult={preparingResult}
+            reviewHref={reviewHref}
             focusOnOpen
             onDraftChange={attempt.change}
             onSubmit={attempt.submit}
@@ -460,13 +478,7 @@ export default function QuizAttemptView({
         ) : (
           presentationStatus
         ))}
-      {lesson &&
-        reviewLinks &&
-        (outcome?.kind === "history" ||
-          ((outcome?.kind === "guest" || outcome?.kind === "account") &&
-            display?.value?.outcome)) && (
-          <LessonQuizReviewActions links={reviewLinks} locale={locale} />
-        )}
+
     </div>
   );
 }

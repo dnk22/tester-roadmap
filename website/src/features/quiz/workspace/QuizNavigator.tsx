@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import type { Locale } from "../../../i18n/locales.ts";
 import { t } from "../../../i18n/messages.ts";
-import type { AssignedQuestion } from "../core/quizContracts.ts";
+import type { AssignedQuestion, QuizResult } from "../core/quizContracts.ts";
 
 type NavProps = {
   questions: readonly AssignedQuestion[];
@@ -77,7 +77,11 @@ export function LessonQuizNavigator({
   locale,
   onNavigate,
   bookmarkedIds,
-}: NavProps & { bookmarkedIds?: readonly string[] }) {
+  results,
+}: NavProps & {
+  bookmarkedIds?: readonly string[];
+  results?: QuizResult["questionResults"];
+}) {
   return (
     <nav
       className="lesson-quiz-navigator"
@@ -87,18 +91,36 @@ export function LessonQuizNavigator({
         {questions.map(({ questionId }, index) => {
           const answered = answers.has(questionId);
           const bookmarked = bookmarkedIds?.includes(questionId);
+          const result = results?.find((entry) => entry.questionId === questionId);
+          const status = result
+            ? result.isCorrect
+              ? "correct"
+              : "incorrect"
+            : answered
+              ? "answered"
+              : "unanswered";
+          const statusLabel = t(
+            result
+              ? result.isCorrect
+                ? "correct"
+                : "incorrect"
+              : answered
+                ? "quizAnswered"
+                : "quizUnanswered",
+            locale,
+          );
           return (
             <li key={questionId}>
               <button
                 type="button"
                 className="quiz-compact-position"
-                data-answered={answered}
+                data-status={status}
+                title={statusLabel}
                 aria-current={index === active ? "step" : undefined}
-                aria-label={`${t("quizGoToQuestion", locale)} ${index + 1}: ${t(answered ? "quizAnswered" : "quizUnanswered", locale)}${bookmarked ? ", " + t("catalogBookmarked", locale) : ""}`}
+                aria-label={`${t("quizGoToQuestion", locale)} ${index + 1}: ${statusLabel}${bookmarked ? ", " + t("catalogBookmarked", locale) : ""}`}
                 onClick={() => onNavigate(index)}
               >
                 {index + 1}
-                {answered && <span aria-hidden="true">✓</span>}
                 {bookmarked && (
                   <span className="quiz-position-bookmark" aria-hidden="true">
                     ★
@@ -125,18 +147,22 @@ export function QuizCarousel(props: NavProps & { compact?: boolean }) {
           type="button"
           className="tl-button secondary"
           disabled={active === 0}
+          aria-label={t("quizPrevious", locale)}
+          title={t("quizPrevious", locale)}
           onClick={() => onNavigate(active - 1)}
         >
           {props.compact && <span aria-hidden="true">←</span>}
-          {t("quizPrevious", locale)}
+          <span className="quiz-carousel-label">{t("quizPrevious", locale)}</span>
         </button>
         <button
           type="button"
           className="tl-button secondary"
           disabled={active === questions.length - 1}
+          aria-label={t("quizNext", locale)}
+          title={t("quizNext", locale)}
           onClick={() => onNavigate(active + 1)}
         >
-          {t("quizNext", locale)}
+          <span className="quiz-carousel-label">{t("quizNext", locale)}</span>
           {props.compact && <span aria-hidden="true">→</span>}
         </button>
       </div>

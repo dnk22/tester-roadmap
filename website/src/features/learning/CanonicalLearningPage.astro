@@ -4,6 +4,7 @@ import { localeFromPath } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
 import type { CanonicalLearningRoute } from "../content/canonicalSite.ts";
 import EmptyState from "../../components/ui/EmptyState.astro";
+import UiText from "../../components/ui/UiText.astro";
 import { loadCanonicalSite } from "../content/loadCanonicalSite.ts";
 import LearningOverview from "./LearningOverview.astro";
 import LessonLayout from "./LessonLayout.astro";
@@ -68,28 +69,24 @@ const assessment =
     const { questionCount, ...rest } = definition;
     return { ...rest, count: questionCount };
   })();
-const reviewLinks =
-  page?.kind === "lesson" && !draft
-    ? {
-        lesson: filteredAreaPath(
+const reviewHref =
+  assessment && page?.kind === "lesson"
+    ? filteredAreaPath(
+        "quizzes",
+        {
+          domainId: page.breadcrumbs[0]?.id,
+          moduleId: page.content.entry.moduleId,
+          lessonId: page.content.entry.id,
+        },
+        locale,
+      )
+    : assessment && chapter
+      ? filteredAreaPath(
           "quizzes",
-          {
-            domainId: page.breadcrumbs[0]?.id,
-            moduleId: page.content.entry.moduleId,
-            lessonId: page.content.entry.id,
-          },
+          { domainId: chapter.entry.domainId, moduleId: chapter.entry.id },
           locale,
-        ),
-        module: filteredAreaPath(
-          "quizzes",
-          {
-            domainId: page.breadcrumbs[0]?.id,
-            moduleId: page.content.entry.moduleId,
-          },
-          locale,
-        ),
-      }
-    : undefined;
+        )
+      : undefined;
 const practiceCatalog =
   page?.kind === "lesson" ? (await loadPracticeCatalog()).catalog : undefined;
 const related =
@@ -140,7 +137,7 @@ if (Astro.url.pathname !== route.path)
             <DesignatedQuizRoute
               {assessment}
               locale={page.locale}
-              {reviewLinks}
+              {reviewHref}
               client:visible
             />
           ) : draft ? (
@@ -175,7 +172,7 @@ if (Astro.url.pathname !== route.path)
     <div data-canonical-chapter-quiz={route.id} lang={locale}>
       {chapter?.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
       {assessment ? (
-        <DesignatedQuizRoute {assessment} {locale} client:load />
+        <DesignatedQuizRoute {assessment} {locale} {reviewHref} client:load />
       ) : (
         <EmptyState>
           <p>
