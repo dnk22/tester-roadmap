@@ -95,7 +95,9 @@ export function QuizFeedbackResources({
               return (
                 <li key={index}>
                   {href ? (
-                    <a href={href} className="lesson-reference-row">{row}</a>
+                    <a href={href} className="lesson-reference-row">
+                      {row}
+                    </a>
                   ) : (
                     <span className="lesson-reference-row">{row}</span>
                   )}

@@ -91,7 +91,9 @@ export function LessonQuizNavigator({
         {questions.map(({ questionId }, index) => {
           const answered = answers.has(questionId);
           const bookmarked = bookmarkedIds?.includes(questionId);
-          const result = results?.find((entry) => entry.questionId === questionId);
+          const result = results?.find(
+            (entry) => entry.questionId === questionId,
+          );
           const status = result
             ? result.isCorrect
               ? "correct"

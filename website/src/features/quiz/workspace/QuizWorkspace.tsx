@@ -343,7 +343,7 @@ function Workspace({
                     disabled={!!pending}
                     onClick={() => void retry()}
                   >
-                    {t("quizRetry", locale)}
+                    {t(reviewHref ? "quizRetryShort" : "quizRetry", locale)}
                   </button>
                 )}
                 {result && reviewHref && (
@@ -360,7 +360,10 @@ function Workspace({
         <div className="quiz-submit-overlay" role="status">
           <span className="quiz-submit-spinner" aria-hidden="true" />
           <strong>
-            {t(preparingResult ? "quizPreparingResult" : "quizSubmitting", locale)}
+            {t(
+              preparingResult ? "quizPreparingResult" : "quizSubmitting",
+              locale,
+            )}
           </strong>
         </div>
       )}

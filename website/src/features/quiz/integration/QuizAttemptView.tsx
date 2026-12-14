@@ -175,11 +175,11 @@ export default function QuizAttemptView({
   const receiptStatus = useRef<HTMLParagraphElement>(null);
   const active = attempt.view;
   const draft = active?.draft;
-  const { display, preparingResult, retry: retryPresentation } = usePresentation(
-    draft,
-    attempt.outcome,
-    locale,
-  );
+  const {
+    display,
+    preparingResult,
+    retry: retryPresentation,
+  } = usePresentation(draft, attempt.outcome, locale);
   const presentationStatus = display?.failure ? (
     <QuizPresentationFailure
       locale={locale}
@@ -208,7 +208,10 @@ export default function QuizAttemptView({
     error === "ALREADY_SUBMITTED" ? draft?.attemptId : undefined;
   const pending = attempt.pending?.ok ? attempt.pending.value : undefined;
   const failed = pending?.status === "FAILED" ? pending.reason : undefined;
-  const submitting = attempt.busy === "submit" || preparingResult;
+  const submitting =
+    attempt.busy === "submit" ||
+    preparingResult ||
+    (!outcome && pending?.status === "SYNCING");
 
   useEffect(() => {
     if ((immediate || resumeAttemptId) && !invoked.current) {
@@ -356,7 +359,7 @@ export default function QuizAttemptView({
                   : void attempt.open(replacesConsumed)
               }
             >
-              {t("quizRetry", locale)}
+              {t(reviewHref ? "quizRetryShort" : "quizRetry", locale)}
             </button>
             {outcome.kind === "history" && reviewHref && (
               <a className="tl-button" href={reviewHref}>
@@ -365,7 +368,10 @@ export default function QuizAttemptView({
             )}
           </div>
         )}
-      {draft && !outcome && !submitting && draft.submissionState === "SUBMIT_PENDING" && (
+      {draft &&
+        !outcome &&
+        !submitting &&
+        draft.submissionState === "SUBMIT_PENDING" && (
         <div className="quiz-attempt-state">
           <p role="status">
             {t(

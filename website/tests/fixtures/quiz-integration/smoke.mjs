@@ -30,6 +30,7 @@ const questions = Array.from({ length: 12 }, (_, index) => ({
   translations: null,
 }));
 let gradeCalls = 0;
+let gradeGate;
 let bankCalls = 0;
 let version = "1";
 let catalogOffline = false;
@@ -125,6 +126,7 @@ try {
             json: { code: "P0001", message: "CONTENT_NOT_FOUND" },
           });
         gradeCalls++;
+        if (gradeGate) await gradeGate;
         const questionResults = body.p_questions.map((requested) => {
           const seed = questions.find(({ id }) => id === requested.questionId);
           assert.ok(seed);
@@ -141,7 +143,17 @@ try {
             correctAnswerIds: ["a"],
             isCorrect: requested.selectedAnswerIds.join() === "a",
             explanation: "**Đã xác nhận** fixture",
-            references: [],
+            references: [
+              {
+                title: "Fixture documentation",
+                url: "https://example.com/documentation",
+                type: "documentation",
+                provider: "Fixture",
+                language: "en",
+                access: "free",
+                importance: "recommended",
+              },
+            ],
             translations: null,
           };
         });
@@ -215,7 +227,7 @@ try {
     await lessonBox.locator(".lesson-quiz-start").waitFor();
     assert.equal(await lessonBox.count(), 1);
     assert.equal(
-      await lessonBox.locator(".lesson-quiz-review-actions").count(),
+      await lessonBox.getByRole("link", { name: "Ôn thêm", exact: true }).count(),
       0,
     );
     const startHeight = (await lessonBox.boundingBox()).height;
@@ -227,7 +239,7 @@ try {
     assert.equal(await lessonBox.locator(".quiz-footer .quiz-carousel").count(), 1);
     assert.equal(await lessonBox.locator(".quiz-compact-position").count(), 1);
     assert.equal(
-      await lessonBox.locator(".lesson-quiz-review-actions").count(),
+      await lessonBox.getByRole("link", { name: "Ôn thêm", exact: true }).count(),
       0,
     );
     assert.equal(
@@ -238,6 +250,12 @@ try {
       "định dạng",
     );
     await pick();
+    await lessonBox.locator('.quiz-compact-position[data-status="answered"]').waitFor();
+    assert.doesNotMatch(
+      await lessonBox.locator(".quiz-compact-position").innerText(),
+      /✓/u,
+    );
+    assert.equal(await lessonBox.locator(".quiz-footer-actions .quiz-carousel").count(), 1);
     await page.evaluate(() => localStorage.setItem("fixture-offline", "1"));
     await submit();
     await page.getByRole("button", { name: "Thử nộp lại" }).waitFor();
@@ -276,22 +294,45 @@ try {
       true,
     );
     await page.evaluate(() => localStorage.removeItem("fixture-offline"));
-    await page.getByRole("button", { name: "Thử nộp lại" }).click();
+    let releaseGrade;
+    gradeGate = new Promise((resolve) => {
+      releaseGrade = resolve;
+    });
+    try {
+      await page.getByRole("button", { name: "Thử nộp lại" }).click();
+      await lessonBox.locator(".quiz-submit-overlay").waitFor();
+      assert.equal(
+        await lessonBox.locator(".quiz-layout").getAttribute("inert"),
+        "",
+      );
+    } finally {
+      releaseGrade();
+      gradeGate = undefined;
+    }
     await quizzed();
+    assert.equal(await lessonBox.locator(".quiz-submit-overlay").count(), 0);
     assert.equal(gradeCalls, 1);
     const moreLesson = lessonBox.getByRole("link", {
-      name: "Ôn tập thêm bài này",
+      name: "Ôn thêm",
+      exact: true,
     });
-    const moreModule = lessonBox.getByRole("link", {
-      name: "Ôn tập thêm chương này",
-    });
+    assert.equal(await moreLesson.count(), 1);
     assert.equal(
       await moreLesson.getAttribute("href"),
       "/quizzes/?domain=stable-topic-id&module=stable-chapter-id&lesson=stable-first",
     );
+    assert.equal(await lessonBox.locator(".quiz-footer-actions .quiz-primary-actions a").count(), 1);
+    assert.equal(await lessonBox.locator(".quiz-header .quiz-result-badge").count(), 1);
+    assert.equal(await lessonBox.locator('.quiz-compact-position[data-status="correct"]').count(), 1);
+    assert.equal(await lessonBox.locator('.quiz-option[data-feedback="correct"] > .quiz-option-status').count(), 1);
+    await lessonBox.locator(".quiz-review-lesson a").waitFor();
     assert.equal(
-      await moreModule.getAttribute("href"),
-      "/quizzes/?domain=stable-topic-id&module=stable-chapter-id",
+      await lessonBox.locator(".quiz-review-lesson a").innerText(),
+      "stable-first",
+    );
+    assert.equal(
+      await lessonBox.locator('.lesson-reference-row[href="https://example.com/documentation"]').count(),
+      1,
     );
     assert.equal(await lessonBox.locator('[data-feedback="correct"]').count(), 1);
     assert.equal(
@@ -302,9 +343,7 @@ try {
       await page.locator("body").getAttribute("data-fixture-confirmed"),
       "1",
     );
-    await page
-      .getByRole("link", { name: "Xem lại bài học", exact: true })
-      .waitFor();
+    await page.locator(".quiz-review-lesson a").waitFor();
     const bookmark = page.getByRole("button", { name: "Đánh dấu câu hỏi" });
     await bookmark.click();
     await page
@@ -321,6 +360,10 @@ try {
     await submit();
     await quizzed();
     assert.equal(gradeCalls, 2);
+    assert.equal(
+      await page.getByRole("link", { name: "Ôn thêm", exact: true }).getAttribute("href"),
+      "/quizzes/?domain=stable-topic-id&module=stable-chapter-id",
+    );
 
     await page.goto(preview.url + "/quizzes/");
     await ready();
@@ -470,9 +513,7 @@ try {
     await details.nth(2).waitFor();
     assert.equal(await details.count(), 3);
     await details.last().click();
-    await page
-      .getByRole("link", { name: "Xem lại bài học", exact: true })
-      .waitFor();
+    await page.locator(".quiz-review-lesson a").waitFor();
     assert.deepEqual(errors, []);
     await page.goto(preview.url + reading);
     await ready();

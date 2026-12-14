@@ -3,9 +3,7 @@ import type { Locale } from "../../../i18n/locales.ts";
 import { t } from "../../../i18n/messages.ts";
 import { QuizMarkdown } from "../workspace/QuizMarkdown.tsx";
 import { QuizFeedbackResources } from "../workspace/QuizFeedbackResources.tsx";
-import {
-  type QuizMarkdownNode,
-} from "../workspace/quizPresentation.ts";
+import type { QuizMarkdownNode } from "../workspace/quizPresentation.ts";
 import { useTargetQuizHost, type TargetQuizHost } from "./quizHost.ts";
 import {
   QuizPresentationFailure,

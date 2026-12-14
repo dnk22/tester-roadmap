@@ -97,18 +97,18 @@ export function QuizQuestion({
                 />
               </span>
               {feedback && (wasCorrect || checked) && (
-                  <span className="quiz-option-status">
-                    {wasCorrect && (
-                      <span className="tl-badge quiz-feedback-badge">
-                        {t("quizCorrectOption", locale)}
-                      </span>
-                    )}
-                    {checked && (
-                      <span className="tl-badge quiz-feedback-badge">
-                        {t("quizSelectedOption", locale)}
-                      </span>
-                    )}
-                  </span>
+                <span className="quiz-option-status">
+                  {wasCorrect && (
+                    <span className="tl-badge quiz-feedback-badge">
+                      {t("quizCorrectOption", locale)}
+                    </span>
+                  )}
+                  {checked && (
+                    <span className="tl-badge quiz-feedback-badge">
+                      {t("quizSelectedOption", locale)}
+                    </span>
+                  )}
+                </span>
               )}
             </label>
           );

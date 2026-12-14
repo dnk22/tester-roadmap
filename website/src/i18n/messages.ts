@@ -712,6 +712,7 @@ export const messages = {
   quizCorrectOption: ["Đáp án đúng", "Correct answer"],
   quizSelectedOption: ["Đã chọn", "Selected"],
   quizRetry: ["Làm lượt mới", "Start a new attempt"],
+  quizRetryShort: ["Làm lại", "Retry"],
   quizRetrying: ["Đang chuẩn bị lượt mới…", "Preparing a new attempt…"],
   quizRetryError: [
     "Chưa mở được lượt mới. Kết quả vẫn còn.",
