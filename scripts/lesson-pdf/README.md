@@ -21,7 +21,7 @@ pnpm build
 pnpm pdf:validate --dist
 ```
 
-Scope resolves approved locale variants by lesson/module ID; missing requested sources are errors. Generation requires matching MDX and registry identity; source-only approval commits on dev are allowed without PDF. After acceptance, developer commits generated PDF and manifest with the Lesson PR; do not change approved summary content. Current outputs skip rendering; changed Markdown/template/generator/dependency/font/local image inputs force regeneration. A changed shared image conservatively invalidates all PDF resources. Explicit force overrides skip. Toolchain/library pins and native setup reduce drift; binary equality across OS versions is not promised.
+Scope resolves approved locale variants by lesson/module ID; missing requested sources are errors. Generation requires matching MDX and registry identity; source-only approval commits on dev are allowed without PDF and skipped by unscoped --all. PDF links may be HTTP(S), mailto or document fragments; use verified absolute references rather than local file links. After acceptance, developer commits generated PDF and manifest with the Lesson PR; do not change approved summary content. Current outputs skip rendering; changed Markdown/template/generator/dependency/font/local image inputs force regeneration. A changed shared image conservatively invalidates all PDF resources. Explicit force overrides skip. Toolchain/library pins and native setup reduce drift; binary equality across OS versions is not promised.
 
 ## Layout and publication
 

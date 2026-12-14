@@ -24,8 +24,7 @@ for (const lesson of canonical.lesson.values()) {
       version: lesson.version,
       published,
       current:
-        entry.locale === "vi" ||
-        entry.translatedFromVersion === lesson.version,
+        entry.locale === "vi" || entry.translatedFromVersion === lesson.version,
     });
   }
 }

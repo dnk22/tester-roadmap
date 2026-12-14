@@ -91,6 +91,8 @@ class PipelineTests(unittest.TestCase):
 
     def test_source_only_and_grandfathered(self):
         self.pipeline([]).validate(args())
+        self.pipeline([]).generate(args(), self.render)
+        self.assertEqual(self.renders, 0)
         self.entry["published"] = True
         self.pipeline().validate(args())
         self.enable()

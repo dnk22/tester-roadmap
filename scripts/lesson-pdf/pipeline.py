@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from html.parser import HTMLParser
 from string import Template
 from urllib.parse import unquote, urlsplit
 
@@ -307,6 +308,9 @@ class Pipeline:
     def generate(self, args, renderer=None):
         renderer = renderer or self.render
         for key, item in self.selected(args):
+            if key not in self.registry and not args.lesson and not args.module:
+                print(f"Awaiting MDX: {key}")
+                continue
             _, data, _, stem = item
             output, manifest, public = self.location(key, data, stem)
             pdf_path, meta_path = safe(self.root, output), safe(self.root, manifest)
@@ -355,6 +359,15 @@ class Pipeline:
         fragment = subprocess.check_output(
             ["pandoc", "--sandbox", "--from=markdown-raw_html-raw_attribute-raw_tex",
              "--to=html5", "--no-highlight"], input=body, text=True)
+        class LinkValidator(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                if tag == "a":
+                    href = dict(attrs).get("href", "")
+                    scheme = urlsplit(href).scheme.lower()
+                    require(href.startswith("#") or scheme in ("http", "https", "mailto"),
+                            f"Unsupported PDF link: {href}")
+
+        LinkValidator().feed(fragment)
         denied = []
         font_files = set()
         fonts = self.fonts(self.root)
