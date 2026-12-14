@@ -60,12 +60,41 @@ const showNav = !bare && !home;
     ) : (
       <HeaderSearch />
     )}
-    <LanguageSelector />
-    <ThemeSelector />
+    <div class="header-preferences" data-header-preferences>
+      <LanguageSelector />
+      <ThemeSelector />
+    </div>
     {!bare && <AccountButton />}
   </div>
 </div>
+<script>
+  const header = document.querySelector<HTMLElement>(".project-header");
+  const preferences = header?.querySelector<HTMLElement>("[data-header-preferences]");
+  const account = header?.querySelector<HTMLElement>("[data-account-control]");
+  const destination = account?.querySelector<HTMLElement>("[data-account-preferences]");
+  const tools = header?.querySelector<HTMLElement>(".tools");
+  if (preferences && account && destination && tools &&
+      typeof HTMLElement.prototype.showPopover === "function") {
+    const desktop = matchMedia("(min-width: 1024px)");
+    const sync = () => {
+      for (const panel of preferences.querySelectorAll<HTMLElement>("[data-dropdown-panel]:popover-open"))
+        panel.hidePopover();
+      if (desktop.matches) {
+        tools.insertBefore(preferences, account);
+      } else {
+        destination.append(preferences);
+      }
+    };
+    desktop.addEventListener("change", sync);
+    sync();
+  }
+</script>
 <style>
+  .header-preferences {
+    display: flex;
+    align-items: center;
+    gap: inherit;
+  }
   .project-header {
     --tl-header-control-size: 32px;
     display: grid;

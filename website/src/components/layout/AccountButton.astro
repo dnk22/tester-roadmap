@@ -36,11 +36,23 @@ import UiText from "../ui/UiText.astro";
       class="account-dropdown"
     >
       <UserRound slot="trigger" size={18} aria-hidden="true" />
-      <div class="identity">
+      <div class="identity" data-account-identity hidden>
         <strong data-account-name></strong>
         <span data-account-email></span>
       </div>
-      <button class="tl-dropdown-item" type="button" data-account-logout>
+      <div class="account-preferences" data-account-preferences></div>
+      <a
+        class="tl-dropdown-item"
+        data-dropdown-item
+        data-account-mobile-login
+        data-login-return
+        href={pathForLocale("/login/", locale)}
+        hidden
+      >
+        <UserRound size={16} aria-hidden="true" />
+        <UiText k="login" />
+      </a>
+      <button class="tl-dropdown-item" type="button" data-account-logout data-dropdown-focus>
         <LogOut size={16} aria-hidden="true" />
         <UiText k="logout" />
       </button>
@@ -69,6 +81,11 @@ import UiText from "../ui/UiText.astro";
   const guest = root?.querySelector<HTMLElement>("[data-account-guest]");
   const pending = root?.querySelector<HTMLElement>("[data-account-pending]");
   const session = root?.querySelector<HTMLElement>("[data-account-session]");
+  const identity = root?.querySelector<HTMLElement>("[data-account-identity]");
+  const mobileLogin = root?.querySelector<HTMLAnchorElement>("[data-account-mobile-login]");
+  const desktop = matchMedia("(min-width: 1024px)");
+  const supportsPopup = typeof HTMLElement.prototype.showPopover === "function";
+  const compact = () => !desktop.matches && supportsPopup;
   const name = root?.querySelector<HTMLElement>("[data-account-name]");
   const email = root?.querySelector<HTMLElement>("[data-account-email]");
   const trigger = root?.querySelector<HTMLElement>("[data-dropdown-trigger]");
@@ -82,6 +99,8 @@ import UiText from "../ui/UiText.astro";
     guest &&
     pending &&
     session &&
+    identity &&
+    mobileLogin &&
     name &&
     email &&
     trigger &&
@@ -100,19 +119,19 @@ import UiText from "../ui/UiText.astro";
         trigger?.focus();
     }
     panel.addEventListener("keydown", refocusOnEscape);
-    trigger.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowDown") return;
-      if (!panel.matches(":popover-open")) panel.showPopover();
-      logout.focus();
-    });
-
+    let hadUser = false;
     const render = () => {
       const state = auth.store.getState();
-      guest.hidden = state.status !== "guest";
-      session.hidden = state.user === null;
-      pending.hidden = state.status !== "initializing";
+      guest.hidden = state.status !== "guest" || compact();
+      session.hidden = state.user === null && !compact();
+      identity.hidden = state.user === null;
+      mobileLogin.hidden = !compact() || state.status !== "guest";
+      logout.hidden = state.user === null;
+      pending.hidden = state.status !== "initializing" || compact();
       retry.hidden = state.status !== "error" || state.user !== null;
-      if (!state.user && panel.matches(":popover-open")) panel.hidePopover();
+      if ((session.hidden || (hadUser && !state.user)) &&
+          panel.matches(":popover-open")) panel.hidePopover();
+      hadUser = state.user !== null;
       name.textContent = state.user?.displayName ?? "";
       email.textContent = state.user?.email ?? "";
       logout.disabled = busy;
@@ -146,16 +165,19 @@ import UiText from "../ui/UiText.astro";
           : result.reason;
       if (panel.matches(":popover-open")) panel.hidePopover();
       render();
-      if (localSessionEnded) guest.querySelector("a")?.focus();
+      if (localSessionEnded && !compact()) guest.querySelector("a")?.focus();
       else trigger.focus();
     });
     retry.addEventListener("click", async () => {
       retry.disabled = true;
       await auth.initialize(true);
       retry.disabled = false;
-      if (auth.store.getState().status === "guest")
-        guest.querySelector("a")?.focus();
+      if (auth.store.getState().status === "guest") {
+        if (compact()) trigger.focus();
+        else guest.querySelector("a")?.focus();
+      }
     });
+    desktop.addEventListener("change", render);
     auth.store.subscribe(render);
     render();
     void auth.initialize();
@@ -206,7 +228,36 @@ import UiText from "../ui/UiText.astro";
     color: var(--tl-text);
     font-size: 13px;
   }
+  .account-preferences:empty {
+    display: none;
+  }
   @media (width < 1024px) {
+    .account-preferences {
+      padding-block: 4px;
+      border-block-end: 1px solid var(--tl-header-border);
+    }
+    .account-preferences :global(.header-preferences) {
+      display: grid;
+      gap: 4px;
+    }
+    .account-preferences :global(.tl-dropdown-trigger) {
+      width: 100%;
+      min-height: 44px;
+      justify-content: flex-start;
+      padding-inline: 8px;
+      border: 0;
+    }
+    .account-preferences :global(.preference-label) {
+      display: inline;
+      flex: 1;
+      text-align: start;
+    }
+    .account-preferences :global(.language-chevron) {
+      display: block;
+    }
+    .account-preferences :global(.language-selector .tl-dropdown-trigger > svg:first-child) {
+      display: block;
+    }
     :global(.account-link) {
       width: 44px;
       padding: 0;

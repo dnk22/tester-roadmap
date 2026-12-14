@@ -57,7 +57,7 @@ const { id, label, align = "end", class: className } = Astro.props;
     const itemsForPanel = () =>
       [
         ...panel.querySelectorAll<HTMLElement>(
-          "[data-dropdown-item]:not([disabled]), [data-dropdown-trigger]:not([disabled])",
+          "[data-dropdown-item]:not([disabled]), [data-dropdown-trigger]:not([disabled]), [data-dropdown-focus]:not([disabled])",
         ),
       ].filter(
         (item) =>

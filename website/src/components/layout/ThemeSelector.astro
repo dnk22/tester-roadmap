@@ -28,6 +28,7 @@ const locale = localeFromPath(Astro.url.pathname);
       <span data-theme-icon="auto" hidden>
         <Monitor size={18} aria-hidden="true" />
       </span>
+      <span class="preference-label"><UiText k="theme" /></span>
     </Fragment>
     <div class="tl-dropdown-heading">
       <UiText k="theme" />
@@ -91,6 +92,9 @@ const locale = localeFromPath(Astro.url.pathname);
   }
 </script>
 <style>
+  .preference-label {
+    display: none;
+  }
   :global(.theme-dropdown .tl-dropdown-trigger) {
     width: var(--tl-header-control-size);
     padding: 0;

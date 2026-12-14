@@ -2,6 +2,7 @@
 import { Globe, ChevronDown } from "@lucide/astro";
 import Dropdown from "../ui/Dropdown.astro";
 import LanguageOption from "./LanguageOption.astro";
+import UiText from "../ui/UiText.astro";
 import { localeFromPath } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
 import { loadLocaleSwitch } from "../../i18n/loadLocaleSwitch.ts";
@@ -22,6 +23,7 @@ const switchPlan = await loadLocaleSwitch(path, other);
   >
     <Fragment slot="trigger">
       <Globe size={16} aria-hidden="true" />
+      <span class="preference-label"><UiText k="language" /></span>
       <span data-locale-code>{locale.toUpperCase()}</span>
       <ChevronDown size={16} aria-hidden="true" class="language-chevron" />
     </Fragment>
@@ -113,6 +115,9 @@ const switchPlan = await loadLocaleSwitch(path, other);
   }
 </script>
 <style>
+  .preference-label {
+    display: none;
+  }
   .language-control {
     position: relative;
   }
