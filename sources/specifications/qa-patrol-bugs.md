@@ -27,3 +27,17 @@
 - Actual result: Kết quả được trả về, nhưng cửa sổ công bố “Search this site”, nút “Clear” và dòng “5 results for CPU” bằng tiếng Anh.
 - Reproduction: 2/2 trang VI được thử, cùng truy vấn.
 - Evidence: Cây trợ năng của Chromium trên hai trang đều có các chuỗi nêu trên; ngôn ngữ tài liệu được kiểm tra là `vi`.
+
+### QA-0003 — Quiz và Thực hành báo chưa sẵn sàng trong lúc đang tải
+- Found: 15/12/2026, khoảng 02:14–02:17 ICT; Hosted DEV `af9509426bb1c428dfa1802a824f418ce7bf0fbe`, deployment `dpl_FBK6XimBF4kbwtU8sf4WgMJ5rvtz`.
+- Area / URL: [Quiz chương N01](https://tester-lab-dev.vercel.app/learn/newbie/computer-os/quiz/), [Ôn tập lọc theo N01](https://tester-lab-dev.vercel.app/quizzes/?domain=newbie&module=newbie-n01) và [Quan sát hệ thống trước khi kết luận](https://tester-lab-dev.vercel.app/practice/n01-system-observation/).
+- Environment: Chromium desktop (chiều rộng nội dung 1348 px × chiều cao 936 px), giao diện tiếng Việt, Guest, kết nối mạng bình thường.
+- Severity: Low.
+- Steps to reproduce:
+  1. Mở lần lượt từng đường dẫn trong một lượt điều hướng mới.
+  2. Quan sát thông báo ngay khi nội dung chính xuất hiện, trước khi các nút thao tác dùng được.
+  3. Chờ trang tải xong mà không tải lại hoặc thay đổi bộ lọc.
+- Expected result: Trong lúc chờ, giao diện không báo câu hỏi hay bài thực hành chưa sẵn sàng khi chưa xác định được trạng thái.
+- Actual result: Hai trang Quiz thoáng báo “Câu hỏi cho phần này chưa có sẵn.”; trang Thực hành báo “Không gian thực hành chưa sẵn sàng.”. Không cần can thiệp, thông báo tự biến mất; Quiz có thể bắt đầu, bộ lọc N01 báo 72 câu và bài thực hành hiển thị các ô quan sát.
+- Reproduction: 2/2 lượt điều hướng kiểm tra lại trên mỗi tuyến.
+- Evidence: Hai bản chụp cây trợ năng trước và sau khi tải của từng tuyến xác nhận nội dung thông báo và trạng thái nút; đã nộp Quiz chương và lưu được ghi chú mẫu trên cùng deployment.
