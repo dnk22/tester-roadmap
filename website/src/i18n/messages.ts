@@ -137,6 +137,7 @@ export const messages = {
   areaNav: ["Điều hướng khu vực", "Section navigation"],
   drawerTitle: ["Điều hướng TesterLab", "TesterLab navigation"],
   breadcrumb: ["Đường dẫn", "Breadcrumb"],
+  breadcrumbMore: ["Hiển thị đầy đủ đường dẫn", "Show full breadcrumb"],
   sectionMenu: ["Menu khu vực", "Section menu"],
   infoPanel: ["Bảng thông tin", "Information panel"],
   overview: ["Tổng quan", "Overview"],

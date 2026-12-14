@@ -134,15 +134,19 @@ try {
     const toolbar = page.locator(".content-toolbar");
     const breadcrumbs = toolbar.locator('nav[data-ui-aria="breadcrumb"]');
     assert.equal(await breadcrumbs.count(), 1);
+    const fullBreadcrumb = breadcrumbs.locator("[data-breadcrumb-full]");
     assert.equal(
-      await breadcrumbs.locator("a").first().getAttribute("href"),
+      await fullBreadcrumb.locator("a").first().getAttribute("href"),
       "/learn/",
     );
     assert.equal(
-      await breadcrumbs.locator("a").last().getAttribute("href"),
+      await fullBreadcrumb.locator("a").last().getAttribute("href"),
       chapter,
     );
-    assert.equal(await breadcrumbs.locator('[aria-current="page"]').count(), 1);
+    assert.equal(
+      await fullBreadcrumb.locator('[aria-current="page"]').count(),
+      1,
+    );
     assert.equal(await page.locator(".lesson-layout .crumbs").count(), 0);
     assert.equal(
       await toolbar.evaluate((node) => node.getBoundingClientRect().height),
@@ -263,6 +267,34 @@ try {
       hasTouch: true,
     });
     await mobile.goto(url + reading);
+    const mobileBreadcrumb = mobile.locator("[data-adaptive-breadcrumb]");
+    await mobileBreadcrumb
+      .locator("[data-breadcrumb-compact]")
+      .waitFor({ state: "visible" });
+    const more = mobileBreadcrumb.getByRole("button", {
+      name: "Hiển thị đầy đủ đường dẫn",
+    });
+    const contentBefore = await mobile.locator("main").boundingBox();
+    const toolbarBefore = await mobile.locator(".content-toolbar").boundingBox();
+    await more.click();
+    const popup = mobile.locator("#learning-breadcrumb-overflow");
+    await popup.waitFor();
+    assert.equal(
+      await popup.locator("a").last().getAttribute("href"),
+      chapter,
+    );
+    assert.equal(await popup.locator('[aria-current="page"]').count(), 1);
+    const popupWidth = await popup.evaluate(
+      (node) => node.getBoundingClientRect().width,
+    );
+    assert.equal(popupWidth, await mobile.evaluate(() => innerWidth - 24));
+    assert.deepEqual(await mobile.locator("main").boundingBox(), contentBefore);
+    assert.deepEqual(
+      await mobile.locator(".content-toolbar").boundingBox(),
+      toolbarBefore,
+    );
+    await mobile.keyboard.press("Escape");
+    await popup.waitFor({ state: "hidden" });
     assert.ok(
       await mobile.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

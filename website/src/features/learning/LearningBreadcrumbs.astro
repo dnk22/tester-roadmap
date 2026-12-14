@@ -1,5 +1,7 @@
 ---
 import { t } from "../../i18n/messages.ts";
+import { Check, Ellipsis, FileText, Folder, House } from "@lucide/astro";
+import Dropdown from "../../components/ui/Dropdown.astro";
 import type { LearningPage } from "./learningPage.ts";
 
 type Props = Pick<
@@ -11,14 +13,17 @@ const items = [
   { title: t("learningArea", locale), href: areaHref, locale },
   ...breadcrumbs,
 ];
+const first = items[0]!;
+const CurrentIcon = content.entry.kind === "lesson" ? FileText : Folder;
 ---
 
 <nav
   aria-label={t("breadcrumb", locale)}
   data-ui-aria="breadcrumb"
+  data-adaptive-breadcrumb
   lang={locale}
 >
-  <ol class="crumbs">
+  <ol class="crumbs full-crumbs" data-breadcrumb-full>
     {items.map((item) => (
       <li data-pagefind-ignore={item.locale !== locale ? "all" : undefined}>
         {item.href ? (
@@ -34,10 +39,120 @@ const items = [
       {content.entry.title}
     </li>
   </ol>
+  {breadcrumbs.length > 0 && (
+    <ol
+      class="crumbs compact-crumbs"
+      data-breadcrumb-compact
+      data-pagefind-ignore="all"
+      hidden
+    >
+      <li class="first-crumb">
+        {first.href ? (
+          <a href={first.href} lang={first.locale}>{first.title}</a>
+        ) : (
+          <span lang={first.locale}>{first.title}</span>
+        )}
+      </li>
+      <li class="overflow-crumb">
+        <Dropdown
+          id="learning-breadcrumb-overflow"
+          label={t("breadcrumbMore", locale)}
+          align="start"
+          class="breadcrumb-dropdown"
+        >
+          <Ellipsis slot="trigger" size={18} aria-hidden="true" />
+          {items.map((item, index) => {
+            const Icon = index === 0 ? House : Folder;
+            return item.href ? (
+              <a
+                class="tl-dropdown-item"
+                data-dropdown-item
+                href={item.href}
+                lang={item.locale}
+              >
+                <Icon size={16} aria-hidden="true" />
+                <span>{item.title}</span>
+              </a>
+            ) : (
+              <span class="breadcrumb-popup-label" lang={item.locale}>
+                <Icon size={16} aria-hidden="true" />
+                <span>{item.title}</span>
+              </span>
+            );
+          })}
+          <span
+            class="breadcrumb-popup-current"
+            aria-current="page"
+            lang={content.contentLocale}
+          >
+            <CurrentIcon size={16} aria-hidden="true" />
+            <span>{content.entry.title}</span>
+            <Check size={16} aria-hidden="true" />
+          </span>
+        </Dropdown>
+      </li>
+      <li
+        class="current-crumb"
+        aria-current="page"
+        lang={content.contentLocale}
+        title={content.entry.title}
+      >
+        <span>{content.entry.title}</span>
+      </li>
+    </ol>
+  )}
 </nav>
+
+<script>
+  // Keep the original row available for intrinsic-width measurement, even
+  // while collapsed. Observing the compact row would oscillate at the cutoff.
+  if (
+    typeof ResizeObserver !== "undefined" &&
+    typeof HTMLElement.prototype.showPopover === "function"
+  ) {
+    for (const root of document.querySelectorAll<HTMLElement>(
+      "[data-adaptive-breadcrumb]",
+    )) {
+      const full = root.querySelector<HTMLElement>("[data-breadcrumb-full]");
+      const compact = root.querySelector<HTMLElement>(
+        "[data-breadcrumb-compact]",
+      );
+      const trigger = compact?.querySelector<HTMLButtonElement>(
+        "[data-dropdown-trigger]",
+      );
+      const panel = compact?.querySelector<HTMLElement>("[data-dropdown-panel]");
+      if (!full || !compact || !trigger || !panel) continue;
+
+      function update() {
+        if (!full || !compact || !trigger || !panel) return;
+        const collapsed = full.getBoundingClientRect().width > root.clientWidth;
+        if (collapsed === !compact.hidden) return;
+        const active = document.activeElement;
+        const focusFull = collapsed && full.contains(active);
+        const focusCompact = !collapsed && compact.contains(active);
+        if (!collapsed && panel.matches(":popover-open")) panel.hidePopover();
+        root.toggleAttribute("data-breadcrumb-collapsed", collapsed);
+        full.inert = collapsed;
+        if (collapsed) full.setAttribute("aria-hidden", "true");
+        else full.removeAttribute("aria-hidden");
+        compact.hidden = !collapsed;
+        root.scrollLeft = 0;
+        if (focusFull) trigger.focus({ preventScroll: true });
+        if (focusCompact)
+          full.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+      }
+
+      const observer = new ResizeObserver(update);
+      observer.observe(root);
+      observer.observe(full);
+      update();
+    }
+  }
+</script>
 
 <style>
   nav {
+    position: relative;
     min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
@@ -46,6 +161,9 @@ const items = [
   nav::-webkit-scrollbar {
     display: none;
   }
+  nav[data-breadcrumb-collapsed] {
+    overflow: hidden;
+  }
   .crumbs {
     margin: 0;
     padding: 0;
@@ -53,11 +171,23 @@ const items = [
     display: flex;
     align-items: center;
     gap: 8px;
-    width: max-content;
     font-size: 13px;
     line-height: 19px;
     color: var(--tl-header-muted);
     white-space: nowrap;
+  }
+  .full-crumbs {
+    width: max-content;
+  }
+  nav[data-breadcrumb-collapsed] .full-crumbs {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .compact-crumbs[hidden] {
+    display: none;
   }
   .crumbs li {
     margin: 0;
@@ -67,7 +197,24 @@ const items = [
     margin-inline-end: 8px;
     color: var(--tl-header-muted);
   }
-  a {
+  .compact-crumbs li {
+    display: flex;
+    align-items: center;
+  }
+  .first-crumb,
+  .overflow-crumb {
+    flex: 0 0 auto;
+  }
+  .current-crumb {
+    min-width: 0;
+    flex: 1;
+  }
+  .current-crumb span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .crumbs li > a {
     color: var(--tl-header-primary);
     text-decoration: underline;
     text-decoration-color: color-mix(
@@ -78,7 +225,83 @@ const items = [
     text-underline-offset: 4px;
     transition: text-decoration-color var(--tl-motion-fast);
   }
-  a:hover {
+  .crumbs li > a:hover {
     text-decoration-color: var(--tl-header-primary);
+  }
+  :global(.breadcrumb-dropdown .tl-dropdown-trigger) {
+    width: 32px;
+    min-height: 28px;
+    height: 28px;
+    padding: 0;
+    border-color: transparent;
+    border-radius: 6px;
+    color: var(--tl-header-muted);
+    background: var(--tl-header-hover);
+  }
+  :global(.breadcrumb-dropdown .tl-dropdown-trigger:hover),
+  :global(.breadcrumb-dropdown .tl-dropdown-trigger[aria-expanded="true"]) {
+    color: var(--tl-header-text);
+    border-color: var(--tl-header-outline);
+  }
+  :global(.breadcrumb-dropdown .tl-dropdown-panel) {
+    width: max-content;
+    min-width: min(200px, calc(100vw - 24px));
+    max-width: min(400px, calc(100vw - 24px));
+    padding: 4px;
+    border-color: var(--tl-header-border);
+    border-radius: 10px;
+    color: var(--tl-header-text);
+    background: var(--tl-header-bg);
+    white-space: normal;
+  }
+  :global(.breadcrumb-dropdown .tl-dropdown-item),
+  .breadcrumb-popup-label,
+  .breadcrumb-popup-current {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 19px;
+    overflow-wrap: anywhere;
+  }
+  :global(.breadcrumb-dropdown .tl-dropdown-item) {
+    color: var(--tl-header-primary);
+    text-decoration: none;
+  }
+  :global(.breadcrumb-dropdown .tl-dropdown-item:hover) {
+    background: var(--tl-header-hover);
+  }
+  .breadcrumb-popup-label {
+    color: var(--tl-header-muted);
+  }
+  .breadcrumb-popup-current {
+    background: var(--tl-header-active-bg);
+    color: var(--tl-header-active-text);
+    font-weight: 500;
+  }
+  :global(.breadcrumb-dropdown .tl-dropdown-panel svg) {
+    flex-shrink: 0;
+  }
+  :global(.breadcrumb-dropdown .tl-dropdown-panel span) {
+    min-width: 0;
+  }
+  .breadcrumb-popup-current > span {
+    flex: 1;
+  }
+  @media (width < 1024px) {
+    :global(.breadcrumb-dropdown .tl-dropdown-panel) {
+      width: calc(100vw - 24px);
+      max-width: calc(100vw - 24px);
+    }
+    :global(.breadcrumb-dropdown .tl-dropdown-item),
+    .breadcrumb-popup-label,
+    .breadcrumb-popup-current {
+      min-height: 44px;
+    }
   }
 </style>
