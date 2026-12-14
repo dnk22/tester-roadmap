@@ -51,30 +51,48 @@ export function QuizFeedbackResources({
 }) {
   const lessonHref = quizLocalUrl(resolveLessonHref?.(lessonId));
   const lessonTitle = resolveLessonTitle?.(lessonId);
-  const visible = references.map((ref) => {
-    const path = quizLocalUrl(ref.url);
-    const href =
-      ref.type === "internal"
-        ? path && quizLocalUrl(resolveInternalHref?.(path))
-        : /^https?:\/\//iu.test(ref.url) && quizLinkUrl(ref.url);
-    return { ref, href };
-  });
+  const review = new Map<string, string>();
+  const external = new Map<string, Reference>();
+  if (lessonHref)
+    review.set(lessonHref, lessonTitle ?? t("quizReviewLesson", locale));
 
+  // The authoring contract includes internal lesson references. Combine them
+  // with the canonical lesson link instead of rendering the same URL twice.
+  for (const ref of references) {
+    if (ref.type === "internal") {
+      const path = quizLocalUrl(ref.url);
+      const href = path && quizLocalUrl(resolveInternalHref?.(path));
+      if (href && !review.has(href)) review.set(href, ref.title);
+    } else if (/^https?:\/\//iu.test(ref.url)) {
+      const href = quizLinkUrl(ref.url);
+      if (href && !external.has(href)) external.set(href, ref);
+    }
+  }
+
+  const reviewLinks = [...review];
   return (
     <div className="quiz-feedback-resources" lang={locale}>
-      {lessonHref && (
+      {reviewLinks.length > 0 && (
         <div className="quiz-review-lesson">
           <strong>{t("quizReviewLabel", locale)}</strong>
-          <a href={lessonHref}>
-            {lessonTitle ?? t("quizReviewLesson", locale)}
-          </a>
+          {reviewLinks.length === 1 ? (
+            <a href={reviewLinks[0][0]}>{reviewLinks[0][1]}</a>
+          ) : (
+            <ul className="quiz-review-links">
+              {reviewLinks.map(([href, title]) => (
+                <li key={href}>
+                  <a href={href}>{title}</a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
-      {visible.length > 0 && (
+      {external.size > 0 && (
         <div className="quiz-feedback-references">
           <strong>{t("learningReferences", locale)}</strong>
           <ul className="lesson-reference-list">
-            {visible.map(({ ref, href }, index) => {
+            {[...external].map(([href, ref]) => {
               const row = (
                 <>
                   <ReferenceIcon />
@@ -89,18 +107,14 @@ export function QuizFeedbackResources({
                   <span className="lesson-reference-provider">
                     {ref.provider} · {ref.language}
                   </span>
-                  {href && ref.type !== "internal" && <ReferenceIcon external />}
+                  <ReferenceIcon external />
                 </>
               );
               return (
-                <li key={index}>
-                  {href ? (
-                    <a href={href} className="lesson-reference-row">
-                      {row}
-                    </a>
-                  ) : (
-                    <span className="lesson-reference-row">{row}</span>
-                  )}
+                <li key={href}>
+                  <a href={href} className="lesson-reference-row">
+                    {row}
+                  </a>
                 </li>
               );
             })}

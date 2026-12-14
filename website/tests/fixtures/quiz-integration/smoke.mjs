@@ -145,6 +145,15 @@ try {
             explanation: "**Đã xác nhận** fixture",
             references: [
               {
+                title: "Fixture lesson",
+                url: seed.lessonId === "stable-first" ? reading : chapter + "interactive/",
+                type: "internal",
+                provider: "TesterLab",
+                language: "vi",
+                access: "free",
+                importance: "recommended",
+              },
+              {
                 title: "Fixture documentation",
                 url: "https://example.com/documentation",
                 type: "documentation",
@@ -329,6 +338,17 @@ try {
     assert.equal(
       await lessonBox.locator(".quiz-review-lesson a").innerText(),
       "stable-first",
+    );
+    assert.equal(await lessonBox.locator(".quiz-review-lesson a").count(), 1);
+    assert.equal(
+      await lessonBox.locator(".quiz-feedback-references a").count(),
+      1,
+    );
+    assert.equal(
+      await lessonBox.locator(".quiz-feedback-badge").evaluateAll((badges) =>
+        badges.every((badge) => getComputedStyle(badge).borderTopWidth === "0px"),
+      ),
+      true,
     );
     assert.equal(
       await lessonBox.locator('.lesson-reference-row[href="https://example.com/documentation"]').count(),
@@ -751,6 +771,8 @@ try {
       .getByRole("heading", { name: "Kết quả bài kiểm tra" })
       .waitFor();
     assert.equal(submitted, 1);
+    assert.equal(await account.locator(".quiz-review-lesson a").count(), 1);
+    assert.equal(await account.locator(".quiz-feedback-references").count(), 0);
     assert.equal(
       await account.locator("body").getAttribute("data-fixture-confirmed"),
       "1",

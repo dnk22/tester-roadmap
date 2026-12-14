@@ -473,15 +473,16 @@
 .quiz-option[data-feedback="incorrect"] input {
   accent-color: var(--tl-error);
 }
+.quiz-option .quiz-feedback-badge {
+  border: 0;
+}
 .quiz-option[data-feedback="correct"] .quiz-feedback-badge {
   color: var(--tl-success);
-  border: 1px solid currentColor;
-  background: var(--tl-bg);
+  background: color-mix(in srgb, var(--tl-success) 12%, var(--tl-bg));
 }
 .quiz-option[data-feedback="incorrect"] .quiz-feedback-badge {
   color: var(--tl-error);
-  border: 1px solid currentColor;
-  background: var(--tl-bg);
+  background: color-mix(in srgb, var(--tl-error) 12%, var(--tl-bg));
 }
 .quiz-feedback {
   background: var(--tl-surface);
@@ -513,6 +514,11 @@
   align-items: baseline;
   gap: 4px;
   font-size: 13px;
+}
+.quiz-review-links {
+  flex-basis: 100%;
+  margin: 0;
+  padding-inline-start: 1.25rem;
 }
 .quiz-feedback-references > strong {
   font-size: 13px;
