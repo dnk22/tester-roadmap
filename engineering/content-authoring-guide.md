@@ -4,7 +4,7 @@
 
 Website is the primary, detailed learning experience, not a PDF viewer. Lessons teach Vietnamese readers from zero IT experience to independent testing practice. The currently implemented 5-level/12-phase taxonomy is historical baseline only. PO agreed a provisional skill-oriented 15-domain target in [CONTENT-ARCH v0.18](../sources/specifications/content-architecture.md). Follow the evolving target for design discussions; do not change runtime taxonomy, author official curriculum or invent module/lesson scope until applicable implementation/content approval. Demo fixtures are labeled and excluded from formal learning progress and official counts. Curriculum/lesson review precedes publication. PO decision 2026-12-12: Newbie and Foundation first, official authoring starts after WEB-03/04/05/06 Web Core acceptance, then approved module slices beginning N01; no need to complete all domains before release. Other domains deferred. Follow CONTENT-ARCH section 4A.
 
-PDF knowledge summary is a compact offline review document: key concepts, definitions, core examples/tables/diagrams and takeaway checklist as appropriate. It need not duplicate every web paragraph or interactive demo. It must be consistent with the approved lesson/module. Architecture/specification PDFs remain full specifications. Root sources/ contains Markdown for PDFs; root docs/ only PDF. Lesson text belongs in website/src/content/docs/learn/. Pin approved module PDF summary and source in Overview when available (WEB-03).
+PDF knowledge summary is a compact offline review document: key concepts, definitions, core examples/tables/diagrams and takeaway checklist as appropriate. It need not duplicate every web paragraph or interactive demo. It must be consistent with the approved lesson/module. Architecture/specification documents remain Markdown only. Lesson summary source target: sources/learning/<domain>/<module>/<lesson>.md; static PDF target: website/public/resources/pdf/learning/<domain>/<module>/<lesson>.pdf. Keep the hierarchy aligned with the learning content and do not duplicate PDF outputs in root docs/. Lesson text belongs in website/src/content/docs/learn/. The Lesson PDF pipeline is a separate implementation checkpoint.
 
 ## 2. Lesson convention
 
@@ -22,7 +22,7 @@ Prefer .md for static content, .mdx for components. Target logical frontmatter f
 
 ## 4. Visual Learning
 
-Follow [CA-05 Media, References & PDF Resources](../sources/specifications/content-architecture/media-references-pdf.md): static Git/Astro assets, external videos, shared logical references and optional PDF summaries; exact delivery paths pending. Lesson PDF not required; Module Summary PDF encouraged, Domain Summary PDF after domain completion.
+Follow [CA-05 Media, References & PDF Resources](../sources/specifications/content-architecture/media-references-pdf.md): static Git/Astro assets, external videos, shared logical references and learner-facing Lesson PDF summaries. Follow the latest CA-05 amendment for repository storage and scope; final publication requirements and generation pipeline are subject to the separately approved checkpoint.
 
 Follow [CA-02.5 Interactive Content Architecture](../sources/specifications/content-architecture/interactive-content-architecture.md). Embed meaningful interactions at the corresponding concept, use registered typed components, isolated local state and static explanatory fallback; no inline practice submissions or completion effects. Implement only interactions required by approved slices. No arbitrary code from CMS/config.
 

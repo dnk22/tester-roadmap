@@ -5,16 +5,12 @@ Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 ## Tài liệu
 
 - [01 — Roadmap Architecture (Markdown)](sources/01-roadmap-architecture.md)
-- [01 — Roadmap Architecture (PDF)](docs/01-roadmap-architecture.pdf)
 
 - [Website Architecture v1.1 (Markdown)](sources/website-architecture.md)
-- [Website Architecture v1.1 (PDF)](docs/website-architecture.pdf)
 
 - [WEB-01 Implementation Specification v1.0 (Markdown)](sources/web-01-implementation-spec.md)
-- [WEB-01 Implementation Specification v1.0 (PDF)](docs/web-01-implementation-spec.pdf)
 
 - [WEB-02 Implementation Specification v1.0 (Markdown)](sources/web-02-implementation-spec.md)
-- [WEB-02 Implementation Specification v1.0 (PDF)](docs/web-02-implementation-spec.pdf)
 
 **Website:** Web Core triển khai cấu trúc Học tập / Ôn tập / Luyện tập trên nền Astro tĩnh. Nội dung chính thức chỉ được xuất bản qua manifest đã duyệt; nếu chưa có, website hiển thị trạng thái trống. Các trang Demo và lộ trình thử nghiệm cũ đã được gỡ khỏi bản build Web Core. Việc tích hợp DEV và phát hành Production tuân theo quy trình riêng.
 
@@ -91,10 +87,10 @@ Database CI kiểm tra ba đường migration (database trống và nâng cấp 
 - [WEB-01 Implementation Report](engineering/web-01-implementation-report.md)
 - [Mít — WEB-02 Implementation Prompt](engineering/prompts/web-02-implementation.md)
 
-Mít là primary developer; Codex hỗ trợ khi cần. Website là nội dung giảng dạy chi tiết; PDF kiến thức là summary. PDF specification vẫn đầy đủ. Markdown hướng dẫn nội bộ đặt tại engineering/; root docs/ chỉ PDF.
+Mít là primary developer; Codex hỗ trợ khi cần. Website là nội dung giảng dạy chi tiết; PDF kiến thức là summary. Tài liệu kiến trúc, đặc tả và hướng dẫn nội bộ chỉ lưu Markdown tại sources/ và engineering/. PDF dành riêng cho tài liệu kiến thức bài học.
 
 ## Quy trình
 
-Thảo luận → chốt nội dung → cập nhật Markdown → xuất PDF → kiểm tra → commit. Markdown là nguồn chính. Markdown tập trung tại `sources/`; `docs/` chỉ chứa PDF. Mỗi mục sử dụng cùng tên file có tiền tố thứ tự trong hai thư mục. Không tự thay đổi nội dung đã chốt mà không ghi changelog.
+Thảo luận → chốt nội dung → cập nhật Markdown Summary → xuất PDF bài học → kiểm tra → commit. Markdown là nguồn chính. Cấu trúc mục tiêu: `sources/learning/<domain>/<module>/<lesson>.md` và `website/public/resources/pdf/learning/<domain>/<module>/<lesson>.pdf`, phản ánh cây nội dung và ngôn ngữ tương ứng. Không tạo PDF kiến trúc/implementation; pipeline Lesson PDF riêng chưa được triển khai. Không tự thay đổi nội dung đã chốt mà không ghi changelog.
 
 WEB-02.13: Shared UI primitives, compact homepage header, VI/EN application UI preference and icon-only theme dropdown. Existing routes and Vietnamese learning content remain canonical; English curriculum is deferred. Locale/theme changes preserve guest progress.
