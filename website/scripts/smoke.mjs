@@ -148,6 +148,18 @@ try {
         await button.click();
         const drawer = page.getByRole("dialog");
         await drawer.waitFor();
+        const motion = await drawer.evaluate((node) => {
+          const style = getComputedStyle(node);
+          return {
+            transition: style.transitionProperty.includes("transform"),
+            animation: style.animationName.includes("tl-drawer-enter"),
+          };
+        });
+        assert.ok(motion.transition || motion.animation, "drawer motion");
+        await page.waitForFunction(() => {
+          const drawer = document.querySelector("#site-menu");
+          return Math.abs(drawer.getBoundingClientRect().left) < 1;
+        });
         assert.equal(
           await drawer
             .locator(`a[href="${v.prefix}/learn/"]`)
@@ -180,6 +192,21 @@ try {
       }
     }
     if (width === 390) {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.locator("[data-open-menu]").click();
+      const drawer = page.locator("#site-menu");
+      await drawer.waitFor();
+      assert.equal(
+        await drawer.evaluate((node) => getComputedStyle(node).animationName),
+        "none",
+      );
+      assert.equal(
+        await drawer.evaluate((node) => node.getBoundingClientRect().left),
+        0,
+      );
+      await page.keyboard.press("Escape");
+      await drawer.waitFor({ state: "hidden" });
+      await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.getByRole("button", { name: "Theme", exact: true }).click();
       await page.locator('[data-select-theme="dark"]').click();
       await page.locator('html[data-theme="dark"]').waitFor();

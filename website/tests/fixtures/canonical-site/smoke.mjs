@@ -146,6 +146,15 @@ try {
       "/learn/",
     );
     assert.equal(await sidebar.locator("details[open]").count(), 2);
+    const moduleSummary = sidebar
+      .locator('details:has(a[aria-current="page"]) > summary')
+      .last();
+    await moduleSummary.click();
+    assert.equal(await sidebar.locator("details[open]").count(), 1);
+    // Native disclosure state changes immediately; only presentation animates.
+    await moduleSummary.focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await sidebar.locator("details[open]").count(), 2);
     assert.equal(
       await sidebar.locator('a[data-sidebar-icon="home"]').getAttribute("href"),
       "/learn/",

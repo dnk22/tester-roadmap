@@ -22,6 +22,9 @@
   --tl-radius-xl: 16px;
   --tl-control-height: 44px;
   --tl-motion-fast: 150ms;
+  --tl-motion-disclosure: 200ms;
+  --tl-motion-drawer: 240ms;
+  --tl-motion-ease: cubic-bezier(0.2, 0, 0, 1);
   --tl-shadow-popover: 0 12px 36px rgb(0 0 0 / 20%);
   --sl-font: "Be Vietnam Pro", system-ui, sans-serif;
   --sl-font-mono: "JetBrains Mono Variable", ui-monospace, monospace;

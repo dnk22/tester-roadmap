@@ -93,6 +93,7 @@
   height: 16px;
   margin: 0;
   color: var(--tl-tree-icon);
+  transition: transform var(--tl-motion-disclosure) var(--tl-motion-ease);
 }
 .tester-tree[data-canonical-sidebar] :is(a[data-sidebar-icon], summary)::before {
   content: "";
@@ -178,5 +179,46 @@
     > summary::after {
     inset-inline-start: -8px;
     width: 6px;
+  }
+}
+
+/* Keep native details/summary, including keyboard and Starlight persistence.
+   The content box, not the whole group, animates so nested branches can
+   expand independently. Discrete visibility keeps closing content visible
+   until the height transition finishes. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(details::details-content) {
+    .tester-tree[data-canonical-sidebar] details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        grid-template-rows var(--tl-motion-disclosure) var(--tl-motion-ease),
+        opacity var(--tl-motion-disclosure) var(--tl-motion-ease),
+        content-visibility var(--tl-motion-disclosure) allow-discrete;
+    }
+    .tester-tree[data-canonical-sidebar] details[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .tester-tree[data-canonical-sidebar] details > ul {
+      min-height: 0;
+    }
+  }
+  @supports not selector(details::details-content) {
+    .tester-tree[data-canonical-sidebar] details[open] > ul {
+      animation: tl-tree-enter var(--tl-motion-disclosure) var(--tl-motion-ease);
+    }
+  }
+}
+@keyframes tl-tree-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
