@@ -14,24 +14,24 @@ version: 1
 
 ## Kiến thức minh họa
 
-**Nội dung đậm**, *nội dung nghiêng*, và `inline code`.
+**Nội dung đậm**, _nội dung nghiêng_, và `inline code`.
 
 1. Quan sát một hiện tượng.
    - Ghi nhận bối cảnh.
    - Tách dữ kiện khỏi giả thuyết.
 2. Đối chiếu kết quả.
 
-| Thuộc tính | Ý nghĩa | Ví dụ |
-| --- | --- | --- |
-| Quan sát 1 | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
-| Quan sát 2 | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
-| Quan sát 3 | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
-| Quan sát 4 | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
-| Quan sát 5 | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
-| Quan sát 6 | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
-| Quan sát 7 | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
-| Quan sát 8 | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
-| Quan sát 9 | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
+| Thuộc tính  | Ý nghĩa                           | Ví dụ                                          |
+| ----------- | --------------------------------- | ---------------------------------------------- |
+| Quan sát 1  | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
+| Quan sát 2  | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
+| Quan sát 3  | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
+| Quan sát 4  | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
+| Quan sát 5  | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
+| Quan sát 6  | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
+| Quan sát 7  | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
+| Quan sát 8  | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
+| Quan sát 9  | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
 | Quan sát 10 | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
 | Quan sát 11 | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
 | Quan sát 12 | Đo lường trong điều kiện xác định | Không kết luận nguyên nhân chỉ từ một số liệu. |
@@ -68,11 +68,15 @@ version: 1
 
 ![Sơ đồ tổng hợp](diagram.svg)
 
+![Mẫu PNG tổng hợp](sample.png)
+
+![Mẫu JPEG tổng hợp](sample.jpg)
+
 ## Mã và liên kết
 
-~~~text
+```text
 GET /api/example?parameter=long-string-that-must-wrap-without-being-clipped-012345678901234567890123456789012345678901234567890
-~~~
+```
 
 > Ghi nhận những gì quan sát được trước khi kết luận nguyên nhân.
 

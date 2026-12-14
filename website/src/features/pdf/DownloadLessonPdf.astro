@@ -1,0 +1,80 @@
+---
+import Button from "../../components/ui/Button.astro";
+import { t } from "../../i18n/messages.ts";
+import type { Locale } from "../../i18n/locales.ts";
+
+interface Props {
+  locale: Locale;
+  href?: string;
+  filename?: string;
+  fallback?: boolean;
+}
+const { locale, href, filename, fallback } = Astro.props;
+const label = t(fallback ? "lessonPdfDownloadVI" : "lessonPdfDownload", locale);
+const messageId = "lesson-pdf-unavailable";
+---
+
+<lesson-pdf-download
+  data-resource={href}
+  data-filename={filename}
+  data-pending={t("lessonPdfPending", locale)}
+  data-error={t("lessonPdfError", locale)}
+>
+  <Button
+    variant="outline"
+    size="sm"
+    disabled={!href}
+    aria-describedby={!href ? messageId : undefined}
+  >
+    {label}
+  </Button>
+  {!href && (
+    <span id={messageId} class="tl-muted">
+      {t("lessonPdfUnavailable", locale)}
+    </span>
+  )}
+  <span data-pdf-status role="status" aria-live="polite"></span>
+</lesson-pdf-download>
+
+<script>
+  class LessonPdfDownload extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector("button");
+      const status = this.querySelector<HTMLElement>("[data-pdf-status]");
+      const { resource, filename, pending, error } = this.dataset;
+      if (!resource || !filename || !button || !status) return;
+      button.onclick = async () => {
+        if (button.disabled) return;
+        button.disabled = true;
+        button.setAttribute("aria-busy", "true");
+        status.textContent = pending ?? "";
+        try {
+          const { downloadLessonSummary } =
+            await import("./adapters/browser/render.ts");
+          await downloadLessonSummary(resource, filename);
+          status.textContent = "";
+        } catch {
+          status.textContent = error ?? "";
+        } finally {
+          button.disabled = false;
+          button.removeAttribute("aria-busy");
+        }
+      };
+    }
+  }
+  if (!customElements.get("lesson-pdf-download"))
+    customElements.define("lesson-pdf-download", LessonPdfDownload);
+</script>
+
+<style>
+  lesson-pdf-download {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+  [data-pdf-status]:empty {
+    display: none;
+  }
+</style>

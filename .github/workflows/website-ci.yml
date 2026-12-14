@@ -35,11 +35,13 @@ jobs:
       - run: pnpm check
       - run: pnpm format:check
       - run: pnpm validate:content
+      - run: pnpm pdf:validate
       - run: pnpm test
       - run: pnpm build
       - run: pnpm verify:artifact
       - run: node tests/fixtures/content-visibility/smoke.mjs
       - run: pnpm exec playwright install --with-deps chromium
+      - run: node tests/fixtures/lesson-pdf/smoke.mjs
       - name: Normal built-site smoke
         run: |
           set -euo pipefail

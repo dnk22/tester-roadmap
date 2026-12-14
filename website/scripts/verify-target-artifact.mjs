@@ -30,11 +30,16 @@ for (const file of files) {
     !retired.has(name.replace(/^en\//u, "")),
     "Retired route served: " + name,
   );
+  assert.ok(!/\.pdf$/iu.test(name), "Pre-generated PDF served: " + name);
   if (!/(?:\.(?:html|js|json)$|^pagefind\/)/u.test(name)) continue;
   let bytes = await readFile(path);
   if (bytes[0] === 0x1f && bytes[1] === 0x8b) bytes = gunzipSync(bytes);
   const body = bytes.toString("utf8");
   assert.ok(!oldOrIsolated.test(body), "Legacy or isolated marker in " + name);
+  assert.ok(
+    !body.includes("Tài liệu kiểm thử PDF — Tiếng Việt"),
+    "PDF fixture emitted: " + name,
+  );
   assert.ok(
     !/sb_secret_[A-Za-z0-9_-]{12,}/u.test(body),
     "Private key marker in " + name,
