@@ -91,6 +91,6 @@ Mít là primary developer; Codex hỗ trợ khi cần. Website là nội dung g
 
 ## Quy trình
 
-Thảo luận → PO duyệt → ChatGPT commit Markdown Summary và specs lên dev → Mít/developer tách branch, viết MDX và chạy `pnpm pdf:generate` → commit MDX/PDF/metadata cùng Lesson PR → CI chỉ validate → PO review/merge. Markdown là nguồn kiến thức chính. Cấu trúc mục tiêu: `sources/learning/<domain>/<module>/<slug>.<locale>.md` và `website/public/resources/pdf/learning/<domain>/<module>/<slug>.<locale>.pdf`. Draft PDF không nằm trong public. Không xuất PDF kỹ thuật, không có CI tự generate/commit. Xem [Lesson PDF Pipeline v1.0](sources/specifications/lesson-pdf-pipeline.md) (design approved, implementation/acceptance pending; command chưa được triển khai). Không tự thay đổi nội dung đã chốt.
+Thảo luận → PO duyệt → ChatGPT commit Markdown Summary tại `website/src/content/summaries/<domain>/<module>/<slug>.<locale>.md` và specs tại `sources/specifications/` lên dev → Mít triển khai MDX trên branch riêng → CI validate → PO review/merge. Không sao chép Summary hoặc commit PDF. Xem [Lesson PDF Pipeline v2.0](sources/specifications/lesson-pdf-pipeline.md): TypeScript Node/browser generator, PoC và implementation pending; PDF-06/07 deferred.
 
 WEB-02.13: Shared UI primitives, compact homepage header, VI/EN application UI preference and icon-only theme dropdown. Existing routes and Vietnamese learning content remain canonical; English curriculum is deferred. Locale/theme changes preserve guest progress.
