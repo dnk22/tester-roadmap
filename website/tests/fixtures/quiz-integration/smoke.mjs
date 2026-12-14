@@ -208,8 +208,19 @@ try {
     await page.goto(preview.url + reading);
     await ready();
     assert.equal(bankCalls, 0);
+    const lessonBox = page.locator(".lesson-quiz-integration");
+    await lessonBox.locator(".lesson-quiz-start").waitFor();
+    assert.equal(await lessonBox.count(), 1);
+    assert.equal(await lessonBox.locator(".lesson-quiz-review-actions").count(), 0);
+    const startHeight = (await lessonBox.boundingBox()).height;
+    assert.ok(startHeight >= 288);
     await start();
     await page.locator(".quiz-question-header").waitFor();
+    assert.equal(await lessonBox.locator(".lesson-quiz-navigator").count(), 1);
+    assert.equal(await lessonBox.locator(".quiz-nav-slot").count(), 0);
+    assert.equal(await lessonBox.locator(".quiz-footer .quiz-carousel").count(), 1);
+    assert.equal(await lessonBox.locator(".quiz-compact-position").count(), 1);
+    assert.equal(await lessonBox.locator(".lesson-quiz-review-actions").count(), 0);
     assert.equal(
       await page
         .locator(".quiz-main .quiz-markdown strong")
@@ -259,6 +270,17 @@ try {
     await page.getByRole("button", { name: "Thử nộp lại" }).click();
     await quizzed();
     assert.equal(gradeCalls, 1);
+    const moreLesson = lessonBox.getByRole("link", { name: "Ôn tập thêm bài này" });
+    const moreModule = lessonBox.getByRole("link", { name: "Ôn tập thêm chương này" });
+    assert.equal(
+      await moreLesson.getAttribute("href"),
+      "/quizzes/?domain=stable-topic-id&module=stable-chapter-id&lesson=stable-first",
+    );
+    assert.equal(
+      await moreModule.getAttribute("href"),
+      "/quizzes/?domain=stable-topic-id&module=stable-chapter-id",
+    );
+    assert.equal(await lessonBox.locator('[data-feedback="correct"]').count(), 1);
     assert.equal(
       (await table(page, "guestLessonProgress"))[0]?.status,
       "COMPLETED",

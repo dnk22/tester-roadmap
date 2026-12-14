@@ -6,6 +6,7 @@ import {
   QuizNavigator,
 } from "./QuizNavigator.tsx";
 import { QuizQuestion } from "./QuizQuestion.tsx";
+import { QuizCheckIcon } from "./QuizCheckIcon.tsx";
 import { quizSubmission, readQuizDraft } from "./quizDraft.ts";
 import type {
   QuizWorkspaceProps,
@@ -168,10 +169,9 @@ function Workspace({
             tabIndex={focusOnOpen ? -1 : undefined}
           >
             {compact && (
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="quiz-compact-title-icon">
-                <rect x="5" y="3" width="14" height="18" rx="2" />
-                <path d="m9 9 1 1 2-2m2 2h2m-7 5 1 1 2-2m2 2h2" />
-              </svg>
+              <span className="quiz-compact-title-icon">
+                <QuizCheckIcon size={18} />
+              </span>
             )}
             {title}
           </h2>
@@ -238,7 +238,8 @@ function Workspace({
                 {t("quizResults", locale)}
               </h3>
               <p>
-                {result.correctAnswers} / {result.totalQuestions} {t("quizCorrectCount", locale)}
+                {result.correctAnswers} / {result.totalQuestions}{" "}
+                {t("quizCorrectCount", locale)}
               </p>
             </div>
             <div className="quiz-compact-score">
@@ -249,7 +250,9 @@ function Workspace({
                 }).format(result.score / 100)}
               </strong>
               {result.passed !== null && (
-                <span>{t(result.passed ? "quizPassed" : "quizNotPassed", locale)}</span>
+                <span>
+                  {t(result.passed ? "quizPassed" : "quizNotPassed", locale)}
+                </span>
               )}
             </div>
           </div>

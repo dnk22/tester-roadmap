@@ -26,7 +26,7 @@
 .lesson-quiz-integration {
   container: lesson-quiz / inline-size;
   gap: 0;
-  min-block-size: 15rem;
+  min-block-size: 18rem;
   min-inline-size: 0;
   border: 1px solid var(--tl-border);
   border-radius: var(--tl-radius-lg);
@@ -41,7 +41,7 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  min-block-size: 15rem;
+  min-block-size: 18rem;
   padding: 32px 24px;
   border-radius: inherit;
   background: var(--tl-header-subtle);
@@ -82,10 +82,23 @@
   font-size: 13px;
 }
 .lesson-quiz-start-status {
-  min-block-size: 19px;
+  min-block-size: 38px;
+  max-inline-size: 32rem;
+  display: grid;
+  align-content: start;
 }
-.lesson-quiz-start > .tl-alert {
-  align-self: stretch;
+.lesson-quiz-start-status .lesson-quiz-start-error {
+  color: var(--tl-error);
+}
+.lesson-quiz-start-status p:empty {
+  display: none;
+}
+.lesson-quiz-integration :is(button, a):focus-visible {
+  outline: 2px solid var(--tl-link);
+  outline-offset: 2px;
+}
+.lesson-quiz-integration .quiz-workspace-compact .quiz-layout {
+  background: var(--tl-bg);
 }
 .lesson-quiz-review-actions {
   display: flex;

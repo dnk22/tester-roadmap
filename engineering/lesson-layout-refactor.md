@@ -9,3 +9,11 @@ Reference: Stitch HTML `cpu_ram_v_b_nh_l_u_tr_testerlab.html` and PO amendments.
 - LL-09: reuse DownloadLessonPdf and existing async generation; FileText + Download icons, compact unavailable description remains accessible and via desktop title, no fake success. PDF-F03 candidate UI correction; PDF-F01/F02/F04 and PDF-07 remain deferred, no new Summary.
 
 Validation: preserve canonical lesson/quiz markup and existing test suite. Extend PDF fixture checks for unique H1 and accessible disabled explanation. CI and visual/browser acceptance must be verified against exact resulting candidate. No independent test claim from this design note. Do not merge PR #30 without PO.
+
+## LL-07 — PO-approved follow-up (2026-12-14 ICT)
+
+The new Stitch lesson-quiz reference replaces the earlier deferral for LL-07 only. Keep one existing quiz session/workspace, native single/multiple-choice inputs, bookmark persistence, submit completeness, grading, retries, explanations and locale resume. Lesson-only compact start card, header count and one horizontal navigator, question body, semantic feedback, combined footer. No new dependencies, question data, flag store or scoring behavior.
+
+Use the same bordered frame for start/resume, runtime unavailable, loading, errors, pending and active/results. Reserve initial state and feedback space; variable question content can grow naturally, not clip. Show two ordinary filtered Custom Quiz links after confirmed results/history: same lesson and same module via the existing filteredAreaPath helper, with localized route and canonical ancestry. Do not automatically create a Custom Quiz or broaden its filter. Keep Chapter/Custom Quiz layout unchanged.
+
+Add fixture assertions for compact navigator, footer, initial frame, confirmed feedback and exact filtered hrefs. Exact candidate CI/browser evidence remains required; local-only start failure remains a separate unresolved investigation. Do not merge without PO.

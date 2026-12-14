@@ -6,7 +6,11 @@ import { t } from "../../../i18n/messages.ts";
 import type { TargetQuizDraft } from "../../data-core/local/draftsV2.ts";
 import QuizWorkspace from "../workspace/QuizWorkspace.tsx";
 import { LESSON_DEFAULT_COUNT } from "../core/quizSchemas.ts";
-import { LessonQuizCard, LessonQuizReviewActions, type LessonQuizReviewLinks } from "./LessonQuizCard.tsx";
+import {
+  LessonQuizCard,
+  LessonQuizReviewActions,
+  type LessonQuizReviewLinks,
+} from "./LessonQuizCard.tsx";
 import type {
   QuestionPresentation,
   QuizWorkspaceResult,
@@ -182,7 +186,10 @@ export default function QuizAttemptView({
   }, [outcome]);
 
   return (
-    <div className={`tl-quiz-integration not-content ${lesson ? "lesson-quiz-integration" : ""}`} lang={locale}>
+    <div
+      className={`tl-quiz-integration not-content ${lesson ? "lesson-quiz-integration" : ""}`}
+      lang={locale}
+    >
       {onBack && (
         <button
           type="button"
@@ -197,11 +204,13 @@ export default function QuizAttemptView({
           {t("quizBackToCatalog", locale)}
         </button>
       )}
-      {error && !(lesson && !draft) && !(outcome && error === "ALREADY_SUBMITTED") && (
-        <p role="alert" className="tl-alert tl-alert-warning">
-          {t(quizAttemptMessage(error), locale)}
-        </p>
-      )}
+      {error &&
+        !(lesson && !draft) &&
+        !(outcome && error === "ALREADY_SUBMITTED") && (
+          <p role="alert" className="tl-alert tl-alert-warning">
+            {t(quizAttemptMessage(error), locale)}
+          </p>
+        )}
       {bookmarks.error && (
         <p role="alert" className="tl-alert tl-alert-warning">
           {t(quizAttemptMessage(bookmarks.error), locale)}
@@ -218,24 +227,32 @@ export default function QuizAttemptView({
         </button>
       )}
       {!draft && lesson && (
-        <LessonQuizCard locale={locale} count={start.count ?? LESSON_DEFAULT_COUNT}>
-          {error && (
-            <p role="alert" className="tl-alert tl-alert-warning">
-              {t(quizAttemptMessage(error), locale)}
-            </p>
-          )}
+        <LessonQuizCard
+          locale={locale}
+          count={start.count ?? LESSON_DEFAULT_COUNT}
+        >
           <button
             type="button"
             className="tl-button"
             disabled={!!attempt.busy}
             onClick={() => void attempt.open()}
           >
-            {t(attempt.available ? "quizResumeAttempt" : "quizOpenAttempt", locale)}
+            {t(
+              attempt.available ? "quizResumeAttempt" : "quizOpenAttempt",
+              locale,
+            )}
             <span aria-hidden="true">▷</span>
           </button>
-          <p role="status" className="lesson-quiz-start-status">
-            {attempt.busy === "open" ? t("quizRetrying", locale) : ""}
-          </p>
+          <div className="lesson-quiz-start-status">
+            <p role="status">
+              {attempt.busy === "open" ? t("quizRetrying", locale) : ""}
+            </p>
+            {error && (
+              <p role="alert" className="lesson-quiz-start-error">
+                {t(quizAttemptMessage(error), locale)}
+              </p>
+            )}
+          </div>
         </LessonQuizCard>
       )}
       {!draft && !lesson && (
@@ -408,7 +425,10 @@ export default function QuizAttemptView({
           lesson ? (
             <LessonQuizCard locale={locale}>
               <p role={display ? "alert" : "status"}>
-                {t(display ? "quizUnavailable" : "quizPreparingPresentation", locale)}
+                {t(
+                  display ? "quizUnavailable" : "quizPreparingPresentation",
+                  locale,
+                )}
               </p>
             </LessonQuizCard>
           ) : (
@@ -417,9 +437,11 @@ export default function QuizAttemptView({
             </p>
           )
         ))}
-      {lesson && reviewLinks &&
+      {lesson &&
+        reviewLinks &&
         (outcome?.kind === "history" ||
-          ((outcome?.kind === "guest" || outcome?.kind === "account") && display?.value?.outcome)) && (
+          ((outcome?.kind === "guest" || outcome?.kind === "account") &&
+            display?.value?.outcome)) && (
           <LessonQuizReviewActions links={reviewLinks} locale={locale} />
         )}
     </div>
