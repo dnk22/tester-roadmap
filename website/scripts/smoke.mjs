@@ -70,6 +70,42 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 
+async function assertTitlePanel(page, customTitle, path) {
+  const marker = page.locator("[data-tl-custom-page-title]");
+  assert.equal(await marker.count(), customTitle ? 1 : 0, path);
+  if (!customTitle) {
+    assert.ok(
+      await page.locator("main > .content-panel #_top").isVisible(),
+      path,
+    );
+    return;
+  }
+  const panel = marker.locator("xpath=../..");
+  const layout = await panel.evaluate((node) => {
+    const container = node.querySelector(":scope > .sl-container");
+    const markerOnly =
+      node.children.length === 1 && container?.children.length === 1;
+    const content = node.nextElementSibling;
+    return {
+      markerOnly,
+      hidden: getComputedStyle(node).display === "none",
+      height: node.getBoundingClientRect().height,
+      nextVisible:
+        content?.matches(".content-panel") &&
+        getComputedStyle(content).display !== "none",
+      nextBorder: content && getComputedStyle(content).borderTopWidth,
+    };
+  });
+  assert.ok(layout.nextVisible, path);
+  if (layout.markerOnly) {
+    assert.ok(layout.hidden, path);
+    assert.equal(layout.height, 0, path);
+    assert.equal(layout.nextBorder, "0px", path);
+  } else {
+    assert.equal(layout.hidden, false, path);
+  }
+}
+
 try {
   for (const width of widths) {
     const context = await browser.newContext({
@@ -90,6 +126,11 @@ try {
           expected,
         );
         assert.equal(await page.locator("#_top").count(), 1, expected);
+        await assertTitlePanel(
+          page,
+          ["/", "/login/", "/register/"].includes(path),
+          expected,
+        );
         assert.ok(
           await page.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth,
@@ -297,6 +338,7 @@ try {
       route.path,
     );
     assert.equal(await page.locator("main h1").count(), 1, route.path);
+    await assertTitlePanel(page, route.kind === "lesson", route.path);
   }
   await context.close();
   console.log(

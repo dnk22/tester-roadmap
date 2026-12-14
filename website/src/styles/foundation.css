@@ -2,6 +2,24 @@
 @import "./ui.css";
 @import "./sidebar.css";
 
+/* Starlight retains a title ContentPanel even when our PageTitle override
+   delegates the H1 to the page. Collapse it only if no notice/content remains. */
+.content-body
+  main
+  > .content-panel:has(
+    > .sl-container:only-child > [data-tl-custom-page-title]:only-child
+  ) {
+  display: none;
+}
+.content-body
+  main
+  > .content-panel:has(
+    > .sl-container:only-child > [data-tl-custom-page-title]:only-child
+  )
+  + .content-panel {
+  border-block-start: 0;
+}
+
 :root[data-has-toc] {
   --sl-mobile-toc-height: 0px;
 }
