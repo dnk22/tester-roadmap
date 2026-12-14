@@ -7,6 +7,11 @@ import {
   type QuizMarkdownNode,
 } from "../workspace/quizPresentation.ts";
 import { useTargetQuizHost, type TargetQuizHost } from "./quizHost.ts";
+import {
+  QuizPresentationFailure,
+  reportPresentationFailure,
+  type PresentationFailure,
+} from "./QuizPresentationFailure.tsx";
 import { historicalQuestion, type QuizHistoryDetail } from "./quizSnapshots.ts";
 import "./quizIntegration.css";
 
@@ -31,10 +36,17 @@ function HistoryQuestionView({
     options: readonly (readonly QuizMarkdownNode[])[];
     feedback: readonly QuizMarkdownNode[];
   }>();
+  const [failed, setFailed] = useState<{
+    input: HistoryQuestion;
+    stage: PresentationFailure;
+  }>();
+  const [revision, retry] = useState(0);
   useEffect(() => {
     let active = true;
+    let stage: PresentationFailure = "import";
     void import("../workspace/prepareQuizMarkdown.ts")
       .then(async ({ prepareQuizMarkdown }) => {
+        stage = "projection";
         const [stem, options, feedback] = await Promise.all([
           prepareQuizMarkdown(item.str),
           Promise.all(
@@ -45,20 +57,28 @@ function HistoryQuestionView({
         if (active && host.session.fence.isCurrent())
           setRendered({ input: item, stem, options, feedback });
       })
-      .catch(() => {
-        if (active && host.session.fence.isCurrent())
-          setRendered({
-            input: item,
-            stem: [item.str],
-            options: item.options.map(({ content }) => [content]),
-            feedback: [item.explanation],
-          });
+      .catch((error: unknown) => {
+        if (active && host.session.fence.isCurrent()) {
+          reportPresentationFailure(stage, error);
+          setFailed({ input: item, stage });
+        }
       });
     return () => {
       active = false;
     };
-  }, [host, item]);
+  }, [host, item, revision]);
   const lesson = host.resolveLessonHref(item.lessonId);
+  if (failed?.input === item)
+    return (
+      <QuizPresentationFailure
+        locale={locale}
+        stage={failed.stage}
+        onRetry={() => {
+          setFailed(undefined);
+          retry((previous) => previous + 1);
+        }}
+      />
+    );
   if (!rendered || rendered.input !== item)
     return <p role="status">{t("quizPreparingPresentation", locale)}</p>;
   const mark = (nodes: readonly QuizMarkdownNode[], inline = false) => (

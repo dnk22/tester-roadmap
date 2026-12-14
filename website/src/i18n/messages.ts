@@ -719,6 +719,16 @@ export const messages = {
   ],
   quizBookmark: ["Đánh dấu câu hỏi", "Bookmark question"],
   quizUnavailable: ["Bài kiểm tra chưa sẵn sàng.", "This quiz is unavailable."],
+  quizPresentationFailed: [
+    "Không thể hiển thị nội dung bài kiểm tra.",
+    "Could not display quiz content.",
+  ],
+  quizPresentationPreserved: [
+    "Lỗi hiển thị không xóa lượt làm bài hoặc kết quả đã lưu.",
+    "This display error does not delete saved attempts or results.",
+  ],
+  quizPresentationRetry: ["Thử hiển thị lại", "Retry display"],
+  quizPresentationReload: ["Tải lại trang", "Reload page"],
   lessonQuiz: ["Quiz của bài Demo", "Demo lesson quiz"],
   standaloneQuiz: ["Quiz ôn tập độc lập", "Standalone review quiz"],
 } as const;

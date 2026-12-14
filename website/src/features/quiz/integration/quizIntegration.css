@@ -118,3 +118,15 @@
   text-align: center;
   text-decoration: none;
 }
+
+.quiz-presentation-failure {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px;
+  text-align: center;
+}
+.quiz-presentation-failure [role="alert"] {
+  color: var(--tl-error);
+  font-weight: 600;
+}

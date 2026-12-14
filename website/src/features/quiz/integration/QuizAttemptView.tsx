@@ -17,6 +17,11 @@ import type {
 } from "../workspace/quizPresentation.ts";
 import type { TargetQuizHost } from "./quizHost.ts";
 import { quizAttemptMessage } from "./quizErrorMessage.ts";
+import {
+  QuizPresentationFailure,
+  reportPresentationFailure,
+  type PresentationFailure,
+} from "./QuizPresentationFailure.tsx";
 import { QuizHistoryDetailView } from "./QuizHistoryView.tsx";
 import type { QuizStart } from "./quizSession.ts";
 import {
@@ -56,15 +61,20 @@ function usePresentation(
     outcome: Outcome;
     locale: Locale;
     value?: Display;
+    failure?: PresentationFailure;
+    revision: number;
   }>();
+  const [revision, setRevision] = useState(0);
   const attemptId = draft?.attemptId;
   useEffect(() => {
     if (!draft) return;
     let current = true;
+    let stage: PresentationFailure = "import";
     void (async () => {
       const { prepareQuizMarkdown } =
         await import("../workspace/prepareQuizMarkdown.ts");
       if (!current) return;
+      stage = "projection";
       const content =
         outcome?.kind === "guest"
           ? await guestConfirmedPresentation(outcome.data, prepareQuizMarkdown)
@@ -90,21 +100,30 @@ function usePresentation(
           outcome,
           locale,
           value: { content, outcome: confirmed },
+          revision,
         });
-    })().catch(() => {
-      if (current) setDone({ draft, outcome, locale });
+    })().catch((error: unknown) => {
+      if (!current) return;
+      reportPresentationFailure(stage, error);
+      setDone({ draft, outcome, locale, failure: stage, revision });
     });
     return () => {
       current = false;
     };
     // Questions are immutable for the attempt ID. An edit only advances
     // the draft CAS token and must not redraw the parser surface.
-  }, [attemptId, outcome, locale]);
-  return done?.draft.attemptId === attemptId &&
+  }, [attemptId, outcome, locale, revision]);
+  const display =
+    done?.draft.attemptId === attemptId &&
     done?.outcome === outcome &&
-    done?.locale === locale
-    ? done
-    : undefined;
+    done?.locale === locale &&
+    done?.revision === revision
+      ? done
+      : undefined;
+  return {
+    display,
+    retry: () => setRevision((previous) => previous + 1),
+  };
 }
 
 export default function QuizAttemptView({
@@ -149,7 +168,20 @@ export default function QuizAttemptView({
   const receiptStatus = useRef<HTMLParagraphElement>(null);
   const active = attempt.view;
   const draft = active?.draft;
-  const display = usePresentation(draft, attempt.outcome, locale);
+  const { display, retry: retryPresentation } = usePresentation(
+    draft,
+    attempt.outcome,
+    locale,
+  );
+  const presentationStatus = display?.failure ? (
+    <QuizPresentationFailure
+      locale={locale}
+      stage={display.failure}
+      onRetry={retryPresentation}
+    />
+  ) : (
+    <p role="status">{t("quizPreparingPresentation", locale)}</p>
+  );
   const bookmarks = useQuizBookmarks(session, draft);
   const outcome = attempt.outcome;
   const error = attempt.error;
@@ -424,17 +456,10 @@ export default function QuizAttemptView({
         ) : (
           lesson ? (
             <LessonQuizCard locale={locale}>
-              <p role={display ? "alert" : "status"}>
-                {t(
-                  display ? "quizUnavailable" : "quizPreparingPresentation",
-                  locale,
-                )}
-              </p>
+              {presentationStatus}
             </LessonQuizCard>
           ) : (
-            <p role={display ? "alert" : "status"}>
-              {t(display ? "quizUnavailable" : "quizPreparingPresentation", locale)}
-            </p>
+            presentationStatus
           )
         ))}
       {lesson &&
