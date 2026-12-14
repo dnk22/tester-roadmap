@@ -20,7 +20,12 @@ import { practiceSidebar } from "../features/practice/catalog/practiceCatalog.ts
 
 type SidebarEntry = StarlightRouteData["sidebar"][number];
 
-function asStarlight(entry: CanonicalNavigationEntry): SidebarEntry {
+type SidebarIcon = "home" | "document" | "quiz" | "practice";
+
+function asStarlight(
+  entry: CanonicalNavigationEntry,
+  iconForHref: (href: string) => SidebarIcon,
+): SidebarEntry {
   return entry.type === "link"
     ? {
         type: "link",
@@ -28,12 +33,12 @@ function asStarlight(entry: CanonicalNavigationEntry): SidebarEntry {
         href: entry.href,
         isCurrent: entry.current,
         badge: undefined,
-        attrs: {},
+        attrs: { "data-sidebar-icon": iconForHref(entry.href) },
       }
     : {
         type: "group",
         label: entry.label,
-        entries: entry.entries.map(asStarlight),
+        entries: entry.entries.map((child) => asStarlight(child, iconForHref)),
         collapsed: !entry.expanded,
         badge: undefined,
       };
@@ -105,18 +110,29 @@ export const onRequest = defineRouteMiddleware(
     if (canonical) {
       locals.canonicalArea = canonical;
       let items: CanonicalNavigationEntry[];
-      if (canonical === "learn")
-        items = buildCanonicalLearningSidebar(
-          await loadCanonicalSite(),
-          url.pathname,
-        );
-      else if (canonical === "practice") {
+      const areaOverview = pathForLocale(
+        canonicalSections[canonical].href,
+        locale,
+      );
+      let iconForHref = (href: string): SidebarIcon =>
+        href === areaOverview ? "home" : "document";
+      if (canonical === "learn") {
+        const canonicalSite = await loadCanonicalSite();
+        items = buildCanonicalLearningSidebar(canonicalSite, url.pathname);
+        iconForHref = (href) =>
+          href === areaOverview
+            ? "home"
+            : canonicalSite.byPath.get(href)?.kind === "chapter-quiz"
+              ? "quiz"
+              : "document";
+      } else if (canonical === "practice") {
         const { site, catalog } = await loadPracticeCatalog();
         items = practiceSidebar(
           catalogTaxonomy(site.registry, locale),
           catalog.cards(locale),
           url.pathname,
         );
+        iconForHref = (href) => (href === areaOverview ? "home" : "practice");
       } else
         items = [
           {
@@ -129,7 +145,9 @@ export const onRequest = defineRouteMiddleware(
           },
         ];
       locals.starlightRoute.hasSidebar = true;
-      locals.starlightRoute.sidebar = items.map(asStarlight);
+      locals.starlightRoute.sidebar = items.map((entry) =>
+        asStarlight(entry, iconForHref),
+      );
       return;
     }
   },

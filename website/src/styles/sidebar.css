@@ -1,0 +1,182 @@
+/* Canonical sidebar presentation. The native Starlight tree owns disclosure state. */
+.tester-tree[data-canonical-sidebar] {
+  --tl-tree-line: var(--tl-header-border);
+  --tl-tree-icon: var(--tl-header-muted);
+  --tl-tree-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpath d='M9 21v-7h6v7'/%3E%3C/svg%3E");
+  --tl-tree-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z'/%3E%3C/svg%3E");
+  --tl-tree-folder-filled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z'/%3E%3C/svg%3E");
+  --tl-tree-document: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h8'/%3E%3C/svg%3E");
+  --tl-tree-quiz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='8' height='4' x='8' y='2' rx='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M8 10h8M8 14h8M8 18h5'/%3E%3C/svg%3E");
+  --tl-tree-practice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2v8L4 20a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-10V2M8 2h8M7 16h10'/%3E%3C/svg%3E");
+  padding: 24px 16px;
+  background: var(--tl-header-subtle);
+  color: var(--tl-header-text);
+  overflow-wrap: anywhere;
+}
+:root[data-theme="light"] .tester-tree[data-canonical-sidebar] {
+  --tl-tree-icon: #6b7280;
+}
+.tester-tree[data-canonical-sidebar] ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tester-tree[data-canonical-sidebar] ul.top-level {
+  gap: 16px;
+}
+.tester-tree[data-canonical-sidebar] li {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.tester-tree[data-canonical-sidebar] ul.top-level > li + li:has(> details) {
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--tl-tree-line);
+}
+.tester-tree[data-canonical-sidebar] ul:not(.top-level) {
+  margin-inline-start: 12px;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--tl-tree-line);
+}
+.tester-tree[data-canonical-sidebar] ul:not(.top-level) ul {
+  margin-inline-start: 14px;
+  padding-block: 4px;
+}
+.tester-tree[data-canonical-sidebar] :is(a, summary) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: var(--tl-radius-md);
+  color: var(--tl-header-muted);
+  font-size: 13px;
+  line-height: 1.375;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--tl-motion-fast),
+    color var(--tl-motion-fast);
+}
+.tester-tree[data-canonical-sidebar] a[data-sidebar-icon="home"] {
+  padding-block: 8px;
+  color: var(--tl-header-text);
+  font-weight: 500;
+}
+.tester-tree[data-canonical-sidebar] summary {
+  color: var(--tl-header-text);
+  font-weight: 600;
+  list-style: none;
+}
+.tester-tree[data-canonical-sidebar] summary::-webkit-details-marker {
+  display: none;
+}
+.tester-tree[data-canonical-sidebar] summary .group-label {
+  flex: 1;
+  min-width: 0;
+}
+.tester-tree[data-canonical-sidebar] summary .large {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.tester-tree[data-canonical-sidebar] summary .caret {
+  order: -2;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  color: var(--tl-tree-icon);
+}
+.tester-tree[data-canonical-sidebar] :is(a[data-sidebar-icon], summary)::before {
+  content: "";
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  background: var(--tl-tree-icon);
+  mask: var(--tl-tree-document) center / contain no-repeat;
+}
+.tester-tree[data-canonical-sidebar] a[data-sidebar-icon="home"]::before {
+  flex-basis: 18px;
+  width: 18px;
+  height: 18px;
+  mask-image: var(--tl-tree-home);
+}
+.tester-tree[data-canonical-sidebar] a[data-sidebar-icon="quiz"]::before {
+  mask-image: var(--tl-tree-quiz);
+}
+.tester-tree[data-canonical-sidebar] a[data-sidebar-icon="practice"]::before {
+  mask-image: var(--tl-tree-practice);
+}
+.tester-tree[data-canonical-sidebar] summary::before {
+  order: -1;
+  flex-basis: 18px;
+  width: 18px;
+  height: 18px;
+  mask-image: var(--tl-tree-folder);
+}
+.tester-tree[data-canonical-sidebar]
+  ul:not(.top-level)
+  details:has(a[aria-current="page"])
+  > summary::before {
+  background: var(--tl-header-primary);
+  mask-image: var(--tl-tree-folder-filled);
+}
+.tester-tree[data-canonical-sidebar]
+  ul:not(.top-level)
+  > li
+  > a::after,
+.tester-tree[data-canonical-sidebar]
+  ul:not(.top-level)
+  > li
+  > details
+  > summary::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -12px;
+  inset-block-start: 50%;
+  width: 10px;
+  height: 1px;
+  background: var(--tl-tree-line);
+  pointer-events: none;
+}
+.tester-tree[data-canonical-sidebar] :is(a, summary):hover {
+  background: var(--tl-header-hover);
+  color: var(--tl-header-text);
+}
+.tester-tree[data-canonical-sidebar] a[aria-current="page"] {
+  background: var(--tl-header-active-bg);
+  color: var(--tl-header-active-text);
+  font-weight: 500;
+  box-shadow: none;
+}
+.tester-tree[data-canonical-sidebar] a[aria-current="page"]::before {
+  background: var(--tl-header-primary);
+}
+@media (width < 1024px) {
+  .tester-tree[data-canonical-sidebar] :is(a, summary) {
+    min-height: 44px;
+  }
+  .tester-tree[data-canonical-sidebar] ul:not(.top-level) {
+    margin-inline-start: 8px;
+    padding-inline-start: 8px;
+  }
+  .tester-tree[data-canonical-sidebar]
+    ul:not(.top-level)
+    > li
+    > a::after,
+  .tester-tree[data-canonical-sidebar]
+    ul:not(.top-level)
+    > li
+    > details
+    > summary::after {
+    inset-inline-start: -8px;
+    width: 6px;
+  }
+}

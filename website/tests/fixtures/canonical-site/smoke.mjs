@@ -147,6 +147,32 @@ try {
     );
     assert.equal(await sidebar.locator("details[open]").count(), 2);
     assert.equal(
+      await sidebar.locator('a[data-sidebar-icon="home"]').getAttribute("href"),
+      "/learn/",
+    );
+    const activeLesson = sidebar.locator('a[aria-current="page"]');
+    assert.equal(
+      await activeLesson.getAttribute("data-sidebar-icon"),
+      "document",
+    );
+    assert.notEqual(
+      await activeLesson.evaluate(
+        (node) => getComputedStyle(node, "::before").maskImage,
+      ),
+      "none",
+    );
+    assert.equal(
+      await activeLesson.evaluate((node) => getComputedStyle(node).boxShadow),
+      "none",
+    );
+    assert.notEqual(
+      await sidebar
+        .locator("summary")
+        .first()
+        .evaluate((node) => getComputedStyle(node, "::before").maskImage),
+      "none",
+    );
+    assert.equal(
       await sidebar.locator('[aria-current="page"]').getAttribute("href"),
       reading,
     );

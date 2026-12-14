@@ -1,5 +1,6 @@
 @import "./tokens.css";
 @import "./ui.css";
+@import "./sidebar.css";
 
 :root[data-has-toc] {
   --sl-mobile-toc-height: 0px;
