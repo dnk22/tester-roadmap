@@ -236,6 +236,29 @@ try {
     await lessonBox.locator(".lesson-quiz-start").waitFor();
     assert.equal(await lessonBox.count(), 1);
     assert.equal(
+      await page.locator(".lesson-layout").evaluate((layout) => {
+        const quiz = layout.querySelector("[data-canonical-lesson-quiz]");
+        const practice = layout.querySelector(
+          "[data-canonical-related-practice]",
+        );
+        const navigation = layout.querySelector(".lesson-nav");
+        return (
+          !!quiz &&
+          !!practice &&
+          !!navigation &&
+          !!(
+            quiz.compareDocumentPosition(practice) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+          ) &&
+          !!(
+            practice.compareDocumentPosition(navigation) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+          )
+        );
+      }),
+      true,
+    );
+    assert.equal(
       await lessonBox.getByRole("link", { name: "Ôn thêm", exact: true }).count(),
       0,
     );

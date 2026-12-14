@@ -17,8 +17,8 @@ const { content, locale, previous, next } = page;
     <slot />
   </div>
   <slot name="references" />
-  <slot name="related-practice" />
   <slot name="knowledge-check" />
+  <slot name="related-practice" />
   <slot name="navigation">
     {(previous || next) && (
       <nav
