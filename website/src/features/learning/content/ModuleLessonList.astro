@@ -1,0 +1,27 @@
+---
+import type { Locale } from "../../../i18n/locales.ts";
+import { t } from "../../../i18n/messages.ts";
+import type { LearningItem } from "../learningPage.ts";
+
+interface Props {
+  items: readonly LearningItem[];
+  locale: Locale;
+}
+
+const { items, locale } = Astro.props;
+---
+
+<section aria-labelledby="module-lesson-list">
+  <h2 id="module-lesson-list">{t("learningArea", locale)}</h2>
+  <ol class="lc-module-list">
+    {items.map((item) => (
+      <li
+        lang={item.locale}
+        data-pagefind-ignore={item.locale !== locale ? "all" : undefined}
+      >
+        {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+        <p>{item.description}</p>
+      </li>
+    ))}
+  </ol>
+</section>

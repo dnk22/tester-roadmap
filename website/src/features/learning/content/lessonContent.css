@@ -1,0 +1,347 @@
+.learning-content {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+/* Starlight renders anchored headings inline inside a block wrapper. */
+.learning-content h2,
+.learning-content .sl-heading-wrapper.level-h2 {
+  margin-block: 2.5rem 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+.learning-content h3,
+.learning-content .sl-heading-wrapper.level-h3 {
+  margin-block: 1.5rem 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+.learning-content h4,
+.learning-content .sl-heading-wrapper.level-h4 {
+  margin-block: 1.5rem 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+}
+.learning-content p {
+  margin-block: 0 1rem;
+}
+.learning-content li + li {
+  margin-block-start: 0.5rem;
+}
+.learning-content :not(pre) > code,
+.learning-content table {
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.learning-content table {
+  display: table;
+  inline-size: 100%;
+  margin-block: 1rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--tl-border);
+  border-radius: var(--tl-radius-md);
+  max-inline-size: 100%;
+}
+.learning-content .lc-table-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  margin-block: 1rem;
+  border: 1px solid var(--tl-border);
+  border-radius: var(--tl-radius-md);
+}
+.learning-content .lc-table-scroll:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 2px;
+}
+.learning-content .lc-table-scroll table {
+  min-inline-size: 20rem;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.learning-content table :is(th, td) {
+  padding: 0.75rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+  border: 0;
+}
+.learning-content :is(thead th, tbody tr:not(:last-child) td) {
+  border-bottom: 1px solid var(--tl-border);
+}
+.learning-content table th:first-child {
+  border-start-start-radius: var(--tl-radius-md);
+}
+.learning-content table th:last-child {
+  border-start-end-radius: var(--tl-radius-md);
+}
+.learning-content table th {
+  background: var(--tl-surface);
+  font-weight: 600;
+}
+.learning-content
+  :is(.lc-block, .lc-definition, .lc-callout, .lc-concept-grid) {
+  margin-block: 1rem;
+}
+.learning-content :is(.lc-block, .lc-definition, .lc-callout, .lc-card) {
+  min-inline-size: 0;
+  padding: 1rem;
+  border-radius: var(--tl-radius-lg);
+}
+.learning-content :is(.lc-block, .lc-definition, .lc-callout-scenario) {
+  background: var(--tl-sidebar);
+}
+/* Block internals use explicit layout gaps instead of Markdown sibling margins. */
+.learning-content
+  :is(.lc-block, .lc-definition, .lc-callout, .lc-card, .lc-flow)
+  :is(p, svg, div, dl, dt, dd, ul, span) {
+  margin-block: 0;
+}
+.learning-content
+  :is(.lc-card-body, .lc-callout-group > div, .lc-definition dd)
+  > *
+  + * {
+  margin-block-start: 1rem;
+}
+.learning-content .lc-block h2,
+.learning-content .lc-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.learning-content .lc-block h2 {
+  margin-block: 0 0.75rem;
+}
+.learning-content :is(.lc-block, .lc-callout, .lc-definition) svg {
+  flex-shrink: 0;
+}
+.learning-content .lc-block ul {
+  padding-inline-start: 1.75rem;
+}
+.learning-content .lc-block li {
+  padding-inline-start: 0;
+}
+.learning-content .lc-block li::marker {
+  color: var(--tl-accent);
+}
+.learning-content .lc-block-objectives li {
+  position: relative;
+}
+.learning-content .lc-block-objectives li::marker {
+  content: "";
+}
+.learning-content .lc-block-objectives li::before,
+.learning-content .lc-block-objectives li::after {
+  content: "";
+  position: absolute;
+  color: var(--tl-accent);
+}
+.learning-content .lc-block-objectives li::before {
+  inset: 0.375rem auto auto -1.625rem;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 0.1rem solid;
+  border-radius: 50%;
+}
+.learning-content .lc-block-objectives li::after {
+  inset: 0.6875rem auto auto -1.375rem;
+  inline-size: 0.5rem;
+  block-size: 0.3125rem;
+  border: solid;
+  border-width: 0 0 0.1rem 0.1rem;
+  transform: rotate(-45deg);
+}
+.learning-content .lc-kicker {
+  color: var(--tl-muted);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+}
+.learning-content .lc-definition {
+  padding-block: 0.75rem;
+}
+.learning-content .lc-definition :is(dl, dd) {
+  margin: 0;
+}
+.learning-content .lc-definition dl {
+  display: grid;
+  gap: 0.25rem;
+  padding-block-start: 0.5rem;
+}
+.learning-content .lc-definition dt {
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+}
+.learning-content :is(.lc-card, .lc-callout-tester, .lc-callout-mistake) {
+  border: 1px solid var(--tl-border);
+}
+.learning-content :is(.lc-callout, .lc-callout-group) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.learning-content .lc-callout-scenario {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.75rem;
+}
+.learning-content .lc-callout-scenario .lc-tile {
+  grid-row: 1 / 3;
+}
+.learning-content .lc-callout-example {
+  border-inline-start: 0.25rem solid var(--tl-accent);
+  background: var(--tl-accent-surface);
+}
+.learning-content .lc-callout-example .lc-kicker {
+  color: var(--tl-link);
+}
+.learning-content .lc-callout-mistake {
+  gap: 1rem;
+}
+.learning-content .lc-callout-mistake .lc-kicker {
+  color: var(--tl-warning);
+}
+.learning-content .lc-callout-group > strong {
+  font-weight: 600;
+}
+.learning-content .lc-concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: stretch;
+  gap: 0.75rem;
+}
+/* Keep four parallel roles in a balanced pair of rows, never three plus one. */
+.learning-content .lc-concept-grid:has(> .lc-card:nth-child(4):last-child) {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(13rem, 50% - 0.375rem)), 1fr)
+  );
+}
+.learning-content .lc-concept-grid > .lc-card {
+  /* The grid owns spacing; reset Starlight's stacked Markdown sibling margin. */
+  margin-block: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+/* Share heading and example baselines within each natural row, including long translations. */
+@supports (grid-template-rows: subgrid) {
+  .learning-content .lc-concept-grid > .lc-card {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+  .learning-content .lc-concept-grid:has(.lc-card-example) > .lc-card {
+    grid-row: span 3;
+  }
+}
+.learning-content .lc-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.learning-content .lc-card-default .lc-tile {
+  background: none;
+  color: var(--tl-muted);
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+.learning-content .lc-card-illustrated .lc-card-heading {
+  flex-direction: column;
+}
+.learning-content .lc-card-heading strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.learning-content .lc-card-heading p span {
+  font-size: 0.875rem;
+  color: var(--tl-muted);
+}
+.learning-content .lc-tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--tl-radius-md);
+  background: var(--tl-accent-surface);
+  color: var(--tl-accent);
+}
+.learning-content .lc-card-example {
+  border-top: 1px solid var(--tl-border);
+  padding-block-start: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--tl-muted);
+}
+.learning-content .lc-figure {
+  container-type: inline-size;
+  margin: 1.5rem 0;
+  text-align: center;
+}
+.learning-content .lc-figure img {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-inline: auto;
+}
+.learning-content .lc-figure figcaption {
+  color: var(--tl-muted);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  margin-block-start: 0.5rem;
+}
+.learning-content .lc-flow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem;
+  border-radius: var(--tl-radius-lg);
+  background: var(--tl-sidebar);
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+.learning-content .lc-flow > div {
+  flex: 1;
+  align-self: stretch;
+  align-content: start;
+  min-inline-size: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+.learning-content .lc-flow svg {
+  color: var(--tl-accent);
+  flex: none;
+}
+@container (width < 38rem) {
+  .learning-content .lc-flow {
+    flex-direction: column;
+  }
+  .learning-content .lc-flow > svg {
+    transform: rotate(90deg);
+  }
+}
+
+.learning-content .lc-module-list {
+  padding-inline-start: 1.5rem;
+  margin-block-end: 1rem;
+}
+.learning-content .lc-module-list li {
+  padding-inline-start: 0.25rem;
+}
+.learning-content .lc-module-list li::marker,
+.learning-content .lc-module-list a {
+  font-weight: 600;
+}
+.learning-content .lc-module-list p {
+  margin-block: 0.25rem 0;
+}

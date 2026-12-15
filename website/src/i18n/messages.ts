@@ -533,6 +533,10 @@ export const messages = {
   learningIntermediate: ["Trung cấp", "Intermediate"],
   learningAdvanced: ["Nâng cao", "Advanced"],
   learningLessonNav: ["Điều hướng bài học", "Lesson navigation"],
+  learningChapterQuizIntro: [
+    "Khi học xong các bài, hãy ôn lại kiến thức qua bài kiểm tra cuối chương.",
+    "After finishing the lessons, use the chapter quiz to review what you learned.",
+  ],
   learningChapterQuizNav: ["Ôn tập chương", "Chapter Quiz"],
   learningChapterQuiz: ["Kiểm tra cuối chương", "Chapter Quiz"],
   quizCustom: ["Ôn tập kiến thức", "Quizzes"],

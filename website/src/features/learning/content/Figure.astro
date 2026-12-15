@@ -1,0 +1,12 @@
+---
+interface Props {
+  caption?: string;
+  image?: { src: string; width: number; height: number; alt: string };
+}
+const { caption, image } = Astro.props;
+---
+
+<figure class="lc-figure">
+  {image ? <img {...image} loading="eager" decoding="async" /> : <slot />}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
