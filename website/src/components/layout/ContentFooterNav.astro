@@ -1,31 +1,37 @@
 ---
-import { ArrowLeft } from "@lucide/astro";
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
 import type { Locale } from "../../i18n/locales.ts";
 
 interface Props {
   locale: Locale;
   label: string;
+  forward?: { href: string; label: string };
   back?: { href: string; label: string };
 }
-const { locale, label, back } = Astro.props;
+const { locale, label, back, forward } = Astro.props;
 ---
 
 <nav
   class:list={[
     "content-footer-nav",
-    back ? "content-footer-return" : "lesson-nav",
+    back || forward ? "content-footer-return" : "lesson-nav",
   ]}
   lang={locale}
   aria-label={label}
 >
-  {back ? (
+  {back && (
     <a href={back.href}>
       <ArrowLeft size={16} aria-hidden="true" />
       {back.label}
     </a>
-  ) : (
-    <slot />
   )}
+  {forward && (
+    <a class="forward" href={forward.href}>
+      {forward.label}
+      <ArrowRight size={16} aria-hidden="true" />
+    </a>
+  )}
+  {!back && !forward && <slot />}
 </nav>
 
 <style>
@@ -35,6 +41,14 @@ const { locale, label, back } = Astro.props;
   .content-footer-return {
     margin-block-start: 2rem;
     padding-block-start: 1rem;
+  }
+  .content-footer-return:has(.forward) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  .content-footer-return .forward {
+    margin: 0 0 0 auto;
   }
   .content-footer-return a {
     display: inline-flex;

@@ -1,85 +1,127 @@
 ---
-import "./content/lessonContent.css";
-import ModuleLessonList from "./content/ModuleLessonList.astro";
+import { ArrowRight } from "@lucide/astro";
+import ContentFooterNav from "../../components/layout/ContentFooterNav.astro";
+import Button from "../../components/ui/Button.astro";
 import Card from "../../components/ui/Card.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
 import { t } from "../../i18n/messages.ts";
+import "./content/lessonContent.css";
+import ContentHeader from "./ContentHeader.astro";
+import ResourceLinks from "./ResourceLinks.astro";
 import type { LearningPage } from "./learningPage.ts";
+import { itemMetadata } from "./learningMetadata.ts";
 
 interface Props {
   chapterQuizHref?: string;
   page: Exclude<LearningPage, { kind: "lesson" }>;
 }
 const { page, chapterQuizHref } = Astro.props;
-const { content, locale, children } = page;
-const domain = page.kind === "domain";
-const subtitle = content.entry.kind === "domain" && content.entry.subtitle;
+const { content, locale, children, kind } = page;
+const domain = kind === "domain";
+const { entry, contentLocale, isFallback } = content;
+const published = children.filter((item) => item.published);
+const back = domain ? page.areaHref : page.breadcrumbs[0]?.href;
+const firstLesson = !domain && published[0]?.href;
+const label = t(
+  domain ? "canonicalTopicOverview" : "canonicalChapterOverview",
+  locale,
+);
 ---
 
-<div class="learning-overview" lang={locale}>
-  {content.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
-  <div lang={content.contentLocale}>
-    {subtitle && <p class="subtitle">{subtitle}</p>}
-    <p>{content.entry.description}</p>
-  </div>
-  <article
-    class:list={[!domain && "learning-content"]}
-    lang={content.contentLocale}
-  >
+<article class="learning-overview" lang={locale}>
+  <ContentHeader
+    {locale}
+    {contentLocale}
+    fallback={isFallback}
+    title={entry.title}
+    description={entry.description}
+    difficulty={entry.kind === "module" ? entry.difficulty : undefined}
+    metadataLabel={label}
+    overview={{
+      kind,
+      count: published.length,
+      subtitle: entry.kind === "domain" ? entry.subtitle : undefined,
+    }}
+  />
+  <div class="learning-content overview-body" lang={contentLocale}>
     <slot />
-    {!domain && children.length > 0 && (
-      <ModuleLessonList items={children} {locale} />
-    )}
-    {!domain && chapterQuizHref && (
-      <p lang={locale}>
-        {t("learningChapterQuizIntro", locale)}{" "}
-        <a href={chapterQuizHref}>{t("learningChapterQuizNav", locale)}</a>
-      </p>
-    )}
-  </article>
-  {domain && <h2>{t("learningChapters", locale)}</h2>}
-  {domain && children.length > 0 && (
-    <ol class="learning-items">
-      {children.map((item) => (
-        <li>
-          <Card
-            lang={item.locale}
-            data-pagefind-ignore={item.locale !== locale ? "all" : undefined}
-          >
-            <h3>
-              {item.href ? <a href={item.href}>{item.title}</a> : item.title}
-            </h3>
-            <p>{item.description}</p>
-          </Card>
-        </li>
-      ))}
-    </ol>
-  )}
-  {children.length === 0 && (
+  </div>
+  {children.length ? (
+    <ResourceLinks
+      {locale}
+      {contentLocale}
+      heading={t(
+        domain ? "learningTopicChapters" : "learningChapterLessons",
+        locale,
+      )}
+      headingId={domain ? "domain-chapter-list" : "module-lesson-list"}
+      links={children.map((item) => ({
+        ...item,
+        metadata: itemMetadata(item, locale),
+      }))}
+      kind="curriculum"
+    />
+  ) : (
     <EmptyState>
       <p>{t(domain ? "learningNoChapters" : "learningNoLessons", locale)}</p>
     </EmptyState>
   )}
-</div>
+  {!domain && chapterQuizHref && (
+    <Card class="overview-quiz not-content" aria-labelledby="chapter-quiz">
+      <h2 id="chapter-quiz">{t("learningChapterQuiz", locale)}</h2>
+      <p>{t("learningChapterQuizIntro", locale)}</p>
+      <Button href={chapterQuizHref}>
+        {t("learningStartChapterQuiz", locale)}{" "}
+        <ArrowRight size={16} aria-hidden="true" />
+      </Button>
+    </Card>
+  )}
+  {(back || firstLesson) && (
+    <ContentFooterNav
+      {locale}
+      {label}
+      back={
+        back
+          ? {
+              href: back,
+              label: t(
+                domain ? "learningCatalogReturn" : "learningTopicReturn",
+                locale,
+              ),
+            }
+          : undefined
+      }
+      forward={
+        firstLesson
+          ? { href: firstLesson, label: t("start", locale) }
+          : undefined
+      }
+    />
+  )}
+</article>
 
 <style>
   .learning-overview {
+    max-inline-size: 55rem;
+    margin-inline: auto;
     overflow-wrap: anywhere;
   }
-  .subtitle {
-    color: var(--tl-muted);
+  .overview-body {
+    margin-block-start: 1.5rem;
   }
-  .learning-items {
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    padding: 0;
-    list-style: none;
+  .overview-body > :global(:first-child) {
+    margin-block-start: 0;
   }
-  .learning-items :is(li, h3) {
+  .learning-overview :global(.overview-quiz) {
+    margin-block-start: 2.5rem;
+  }
+  .overview-quiz h2 {
     margin: 0;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
   }
-  .learning-items p {
-    margin-block: 0.5rem 0;
+  .overview-quiz p {
+    margin-block: 0.5rem 1rem;
   }
 </style>

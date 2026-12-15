@@ -17,6 +17,13 @@ export type LearningItem = {
   href?: string;
 };
 
+export type OverviewItem = LearningItem & {
+  published: boolean;
+  difficulty?: Chapter["entry"]["difficulty"];
+  estimatedMinutes?: number;
+  lessonCount?: number;
+};
+
 type LessonLink = {
   title: string;
   locale: Locale;
@@ -33,8 +40,8 @@ type Context = {
 
 type Overview = Context &
   (
-    | { kind: "domain"; content: Domain; children: LearningItem[] }
-    | { kind: "module"; content: Chapter; children: LearningItem[] }
+    | { kind: "domain"; content: Domain; children: OverviewItem[] }
+    | { kind: "module"; content: Chapter; children: OverviewItem[] }
   );
 
 export type LessonPage = Context & {
@@ -76,7 +83,14 @@ export function getLearningPage(
         locale,
         areaHref,
         breadcrumbs: [],
-        children: registry.listModules(id, locale).map(item),
+        children: registry.listModules(id, locale).map((chapter) => ({
+          ...item(chapter),
+          published: chapter.entry.status === "published",
+          difficulty: chapter.entry.difficulty,
+          lessonCount: registry
+            .listLessons(chapter.entry.id, locale)
+            .filter(({ entry }) => entry.status === "published").length,
+        })),
       }
     );
   }
@@ -92,7 +106,12 @@ export function getLearningPage(
       locale,
       areaHref,
       breadcrumbs: [item(domain)],
-      children: registry.listLessons(id, locale).map(item),
+      children: registry.listLessons(id, locale).map((lesson) => ({
+        ...item(lesson),
+        published: lesson.entry.status === "published",
+        difficulty: lesson.entry.difficulty,
+        estimatedMinutes: lesson.entry.estimatedMinutes,
+      })),
     };
   }
 

@@ -490,6 +490,18 @@ export const messages = {
   ],
   learningArea: ["Bài học", "Lessons"],
   learningChapters: ["Chương", "Chapters"],
+  learningTopicChapters: ["Các chương trong chủ đề", "Chapters in this topic"],
+  learningChapterLessons: [
+    "Các bài học trong chương",
+    "Lessons in this chapter",
+  ],
+  learningChapterUnit: ["chương", "chapter"],
+  learningChapterUnits: ["chương", "chapters"],
+  learningLessonUnit: ["bài học", "lesson"],
+  learningLessonUnits: ["bài học", "lessons"],
+  learningCatalogReturn: ["Về danh sách bài học", "Back to lessons"],
+  learningTopicReturn: ["Về tổng quan chủ đề", "Back to topic overview"],
+  learningStartChapterQuiz: ["Bắt đầu kiểm tra", "Start chapter quiz"],
   learningNoChapters: [
     "Chưa có chương được xuất bản.",
     "No chapters published yet.",

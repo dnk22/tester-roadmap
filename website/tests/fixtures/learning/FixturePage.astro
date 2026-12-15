@@ -27,6 +27,8 @@ export const getStaticPaths = (() =>
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { page } = Astro.props;
+Astro.locals.canonicalArea = "learn";
+Astro.locals.learningPage = page;
 const { content, locale } = page;
 const lesson = page.kind === "lesson";
 const body =
@@ -45,6 +47,7 @@ const showViComponents =
     title: content.entry.title,
     description: content.entry.description,
     pagefind: false,
+    ...(!lesson ? { tableOfContents: false } : {}),
     head: [{ tag: "meta", attrs: { name: "robots", content: "noindex" } }],
   }}
   lang={content.contentLocale}

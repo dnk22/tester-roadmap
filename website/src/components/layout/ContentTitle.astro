@@ -3,20 +3,14 @@ import { withoutLocale } from "../../i18n/routing.ts";
 const { entry } = Astro.locals.starlightRoute;
 const customTitle =
   ["/", "/login/", "/register/"].includes(withoutLocale(Astro.url.pathname)) ||
-  Astro.locals.learningPage?.kind === "lesson" ||
+  !!Astro.locals.learningPage ||
   !!Astro.locals.practicePage;
 ---
 
 {customTitle ? (
   <span data-tl-custom-page-title hidden></span>
 ) : (
-  <h1
-    id="_top"
-    class:list={[
-      Astro.locals.learningPage?.kind === "module" && "learning-module-title",
-    ]}
-    lang={Astro.locals.localeDocument?.contentLocale}
-  >
+  <h1 id="_top" lang={Astro.locals.localeDocument?.contentLocale}>
     {entry.data.title}
   </h1>
 )}
@@ -29,9 +23,5 @@ const customTitle =
     color: var(--tl-text);
     font-weight: 700;
     overflow-wrap: anywhere;
-  }
-  h1.learning-module-title {
-    font-size: 1.875rem;
-    line-height: 2.5rem;
   }
 </style>
