@@ -237,9 +237,30 @@ try {
     const list = page.getByRole("listbox", { name: "Chủ đề", exact: true });
     const numStarts = (await control("starts")).length;
     const numReads = (await control("requests")).length;
+    await scope.click();
+    await list.waitFor();
+    assert.equal(await list.getAttribute("data-keyboard-active"), null);
+    const selectedOption = list.getByRole("option", { selected: true });
+    assert.ok(
+      await selectedOption.evaluate((option) => {
+        const panel = option.closest('[role="listbox"]');
+        const row = option.getBoundingClientRect();
+        const bounds = panel.getBoundingClientRect();
+        const styles = getComputedStyle(option);
+        return (
+          Math.abs(row.left - bounds.left - panel.clientLeft) < 1 &&
+          Math.abs(row.width - panel.clientWidth) < 1 &&
+          styles.outlineStyle === "none" &&
+          styles.borderTopLeftRadius === "0px" &&
+          getComputedStyle(option.querySelector("svg")).visibility === "visible"
+        );
+      }),
+    );
+    await scope.press("Escape");
     await scope.focus();
     await scope.press("Enter");
     await list.waitFor();
+    assert.notEqual(await list.getAttribute("data-keyboard-active"), null);
     assert.equal(await scope.getAttribute("aria-expanded"), "true");
     await scope.press("End");
     assert.notEqual(

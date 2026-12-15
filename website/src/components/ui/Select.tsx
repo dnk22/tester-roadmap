@@ -61,6 +61,7 @@ export default function Select({
   const highlight = useRef<HTMLDivElement>(null);
   const search = useRef({ text: "", expires: 0 });
   const [open, setOpen] = useState(false);
+  const [keyboardActive, setKeyboardActive] = useState(false);
   const [active, setActive] = useState<string>();
   const chosen = options.find((option) => option.value === value);
   const enabled = options.filter((option) => !option.disabled);
@@ -71,12 +72,14 @@ export default function Select({
 
   function close(restore = false) {
     setOpen(false);
+    setKeyboardActive(false);
     setActive(undefined);
     search.current = { text: "", expires: 0 };
     if (restore) trigger.current?.focus({ preventScroll: true });
   }
-  function reveal(next?: string) {
+  function reveal(next?: string, keyboard = false) {
     if (unavailable) return;
+    setKeyboardActive(keyboard);
     setActive(
       next ?? (chosen && !chosen.disabled ? chosen.value : enabled[0]?.value),
     );
@@ -154,7 +157,15 @@ export default function Select({
         close();
         return;
       }
-      const desired = (content?.getBoundingClientRect().height ?? 0) + 10;
+      const panelStyles = getComputedStyle(list);
+      const verticalInsets = [
+        panelStyles.paddingTop,
+        panelStyles.paddingBottom,
+        panelStyles.borderTopWidth,
+        panelStyles.borderBottomWidth,
+      ].reduce((sum, value) => sum + (parseFloat(value) || 0), 0);
+      const desired =
+        (content?.getBoundingClientRect().height ?? 0) + verticalInsets;
       const place = selectPlacement(
         box,
         { left: x + inset, right: x + width - inset, top, bottom },
@@ -213,7 +224,7 @@ export default function Select({
       event.preventDefault();
       if (event.repeat) return;
       if (open) commit(active);
-      else reveal();
+      else reveal(undefined, true);
       return;
     }
     if (["Home", "End", "ArrowDown", "ArrowUp"].includes(key)) {
@@ -236,7 +247,7 @@ export default function Select({
                     Math.min(last, index + (key === "ArrowDown" ? 1 : -1)),
                   )
                 ];
-      if (next) reveal(next.value);
+      if (next) reveal(next.value, true);
       return;
     }
     if (key.length !== 1 || !key.trim()) return;
@@ -253,7 +264,7 @@ export default function Select({
       !prior || !!repeated,
       trigger.current?.closest("[lang]")?.getAttribute("lang") || undefined,
     );
-    if (next !== undefined) reveal(next);
+    if (next !== undefined) reveal(next, true);
   }
 
   return (
@@ -277,7 +288,9 @@ export default function Select({
         }
         disabled={unavailable}
         onKeyDown={keydown}
-        onClick={() => (open ? close() : reveal())}
+        onClick={(event) =>
+          open ? close() : reveal(undefined, event.detail === 0)
+        }
       >
         <span title={chosen?.label}>{chosen?.label ?? placeholder ?? "—"}</span>
         <SelectIcon />
@@ -289,6 +302,7 @@ export default function Select({
         role="listbox"
         aria-labelledby={labelId}
         popover="auto"
+        data-keyboard-active={keyboardActive ? "" : undefined}
         hidden={!open}
       >
         <div role="presentation">
@@ -305,7 +319,7 @@ export default function Select({
               onClick={() => commit(option.value)}
             >
               <span>{option.label}</span>
-              {option.value === chosen?.value && <SelectIcon check />}
+              <SelectIcon check />
             </div>
           ))}
         </div>
