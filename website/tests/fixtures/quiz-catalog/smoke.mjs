@@ -308,7 +308,15 @@ try {
         optionsBox.x + optionsBox.width <= 312,
     );
     assert.ok(optionsBox.height < 400 && optionsBox.height > 44);
-    await options.getByRole("option", { name: "Disabled option" }).tap();
+    const disabledOption = options.getByRole("option", {
+      name: "Disabled option",
+    });
+    assert.ok(await disabledOption.isDisabled());
+    const disabledBox = await disabledOption.boundingBox();
+    await mobile.touchscreen.tap(
+      disabledBox.x + disabledBox.width / 2,
+      disabledBox.y + disabledBox.height / 2,
+    );
     assert.equal(await commits.innerText(), "0");
     assert.equal(await select.getAttribute("aria-expanded"), "true");
     await select.press("Home");
