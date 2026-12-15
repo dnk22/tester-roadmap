@@ -1,197 +1,164 @@
 ---
-import Button from "../../../components/ui/Button.astro";
-import EmptyState from "../../../components/ui/EmptyState.astro";
-import UiText from "../../../components/ui/UiText.astro";
+import { ArrowLeft, Bookmark } from "@lucide/astro";
+import IconButton from "../../../components/ui/IconButton.astro";
 import { t } from "../../../i18n/messages.ts";
-import { pathForLocale } from "../../../i18n/routing.ts";
 import type { Locale } from "../../../i18n/locales.ts";
+import ContentHeader from "../../learning/ContentHeader.astro";
+import LearningBlock from "../../learning/content/LearningBlock.astro";
+import LearningCallout from "../../learning/content/LearningCallout.astro";
+import "../../learning/content/lessonContent.css";
 import LessonReferences from "../../learning/LessonReferences.astro";
-import type { buildPracticeCatalog } from "./practiceCatalog.ts";
+import ResourceLinks from "../../learning/ResourceLinks.astro";
+import type { PracticeDetailView } from "./practiceCatalog.ts";
 
-type Detail = NonNullable<
-  ReturnType<ReturnType<typeof buildPracticeCatalog>["detail"]>
->;
 interface Props {
-  detail: Detail;
+  detail: PracticeDetailView;
   locale: Locale;
-  embedded?: boolean;
+  runtime?: boolean;
   resolveInternalHref: (path: string) => string | undefined;
 }
-const { detail, locale, embedded, resolveInternalHref } = Astro.props;
+const { detail, locale, runtime, resolveInternalHref } = Astro.props;
 const { presentation, contentLocale, related } = detail;
-const difficultyKeys = {
-  beginner: "learningBeginner",
-  intermediate: "learningIntermediate",
-  advanced: "learningAdvanced",
-} as const;
 ---
 
 <article
-  class:list={["practice-detail", embedded && "practice-detail-standard"]}
+  class="practice-detail not-content"
+  data-page-layout={detail.layout.layout}
   lang={contentLocale}
   data-canonical-practice-view={detail.id}
 >
-  <nav lang={locale} aria-label={t("breadcrumb", locale)}>
-    <Button href={pathForLocale("/practice/", locale)} variant="ghost">
-      <UiText k="canonicalPractice" />
-    </Button>
-    <span aria-hidden="true">/</span>{" "}
-    <span>
-      <span lang={detail.domainLocale}>{detail.domainTitle}</span> ·
-      <span lang={detail.moduleLocale}>{detail.moduleTitle}</span>
-    </span>
-  </nav>
-  <div class="practice-static-instructions">
-    {detail.isFallback && (
-      <p lang={locale}>{t("learningInVietnamese", locale)}</p>
-    )}
-    <p>{presentation.description}</p>
-    {(detail.difficulty || detail.estimatedMinutes !== undefined) && (
-      <dl lang={locale}>
-        {detail.difficulty && (
-          <div>
-            <dt>{t("learningDifficulty", locale)}</dt>
-            <dd>{t(difficultyKeys[detail.difficulty], locale)}</dd>
-          </div>
-        )}
-        {detail.estimatedMinutes !== undefined && (
-          <div>
-            <dt>{t("learningDuration", locale)}</dt>
-            <dd>
-              {detail.estimatedMinutes} {t("learningMinutes", locale)}
-            </dd>
-          </div>
-        )}
-      </dl>
-    )}
-    <section aria-labelledby="practice-objectives">
-      <h2 lang={locale} id="practice-objectives">
-        <UiText k="practiceCatalogObjectives" />
-      </h2>
-      <ul>
-        {presentation.objectives.map((text) => (
-          <li>{text}</li>
-        ))}
-      </ul>
-    </section>
-    <section aria-labelledby="practice-context">
-      <h2 lang={locale} id="practice-context">
-        <UiText k="practiceCatalogContext" />
-      </h2>
-      <p>{presentation.context}</p>
-    </section>
-    {!embedded && (
-      <section aria-labelledby="practice-tasks">
-        <h2 lang={locale} id="practice-tasks">
-          <UiText k="practiceCatalogTasks" />
-        </h2>
-        <ol>
-          {presentation.tasks.map(({ description, hint }) => (
-            <li>
-              <p>{description}</p>
-              {hint && (
-                <details>
-                  <summary lang={locale}>
-                    <UiText k="practiceCatalogHint" />
-                  </summary>
-                  <p>{hint}</p>
-                </details>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
-    )}
-  </div>
-  <div class="practice-static-instructions">
-    <LessonReferences
-      references={presentation.references}
-      {locale}
-      {contentLocale}
-      {resolveInternalHref}
-    />
-  </div>
-  <section
-    lang={locale}
-    aria-labelledby="practice-workspace"
-    data-canonical-practice-workspace={detail.id}
+  <ContentHeader
+    {locale}
+    {contentLocale}
+    title={presentation.title}
+    description={presentation.description}
+    fallback={detail.isFallback}
+    difficulty={detail.difficulty}
+    estimatedMinutes={detail.estimatedMinutes}
+    metadataLabel={t("practiceMetadata", locale)}
   >
-    <h2 lang={locale} id="practice-workspace">
-      <UiText k="practiceCatalogWorkspace" />
-    </h2>
+    <Fragment slot="status">
+      {runtime && (
+        <div data-practice-progress hidden>
+          <dt class="lesson-sr-only">{t("learningProgressStatus", locale)}</dt>
+          <dd>
+            <span class="lesson-progress-status" role="status"></span>
+          </dd>
+        </div>
+      )}
+    </Fragment>
+    {runtime && (
+      <>
+        <IconButton
+          label={t("practiceBookmark", locale)}
+          class="lesson-bookmark"
+          data-practice-bookmark
+          disabled
+          hidden
+          aria-pressed="false"
+        >
+          <Bookmark size={18} aria-hidden="true" />
+        </IconButton>
+        <p
+          class="tl-muted lesson-bookmark-feedback"
+          data-practice-bookmark-feedback
+          hidden
+        ></p>
+      </>
+    )}
+  </ContentHeader>
+  <div class="learning-content practice-static-instructions">
+    {presentation.context && (
+      <LearningCallout
+        variant="scenario"
+        {locale}
+        label={t("practiceCatalogContext", locale)}
+      >
+        <p lang={contentLocale}>{presentation.context}</p>
+      </LearningCallout>
+    )}
+    {presentation.objectives.length > 0 && (
+      <LearningBlock
+        kind="objectives"
+        {locale}
+        id="practice-objectives"
+        label={t("practiceCatalogObjectives", locale)}
+      >
+        <ul lang={contentLocale}>
+          {presentation.objectives.map((text) => (
+            <li>{text}</li>
+          ))}
+        </ul>
+      </LearningBlock>
+    )}
+  </div>
+  <div lang={locale} data-canonical-practice-workspace={detail.id}>
+    <h2 id="practice-workspace">{t("practiceCatalogWorkspace", locale)}</h2>
+    <noscript>
+      <p class="tl-muted">{t("practiceCatalogWorkspaceUnavailable", locale)}</p>
+    </noscript>
     <slot name="workspace">
-      <EmptyState>
-        <p>
-          <UiText k="practiceCatalogWorkspaceUnavailable" />
-        </p>
-      </EmptyState>
+      <p class="tl-muted">{t("practiceCatalogWorkspaceUnavailable", locale)}</p>
     </slot>
-  </section>
-  {related.length > 0 && (
-    <section aria-labelledby="practice-related">
-      <h2 lang={locale} id="practice-related">
-        <UiText k="practiceCatalogRelated" />
-      </h2>
-      <ul>
-        {related.map(({ href, title, locale }) => (
-          <li>
-            <a href={href} lang={locale}>
-              {title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+  </div>
+  <LessonReferences
+    references={presentation.references}
+    {locale}
+    {contentLocale}
+    {resolveInternalHref}
+  />
+  <ResourceLinks
+    links={related}
+    heading={t("practiceCatalogRelated", locale)}
+    headingId="practice-related"
+    kind="lesson"
+    {locale}
+    {contentLocale}
+  />
+  <footer lang={locale}>
+    <a href={detail.breadcrumb.areaHref}>
+      <ArrowLeft size={16} aria-hidden="true" />
+      {t("practiceCatalogReturn", locale)}
+    </a>
+  </footer>
 </article>
-
 <style>
+  .practice-detail {
+    color: var(--tl-text);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .practice-detail[data-page-layout="standard"] {
+    max-inline-size: 55rem;
+    margin-inline: auto;
+  }
   .practice-static-instructions {
     display: grid;
     gap: 1rem;
+    margin-block: 1.5rem 2rem;
   }
-  .practice-detail:not(.practice-detail-standard):has(
-      :global([data-practice-connected="true"])
-    )
-    .practice-static-instructions {
-    display: none;
-  }
-  .practice-detail {
-    display: grid;
-    gap: 1rem;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-  nav,
-  dl {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  dl div {
-    display: flex;
-    gap: 0.35rem;
-  }
-  dd,
-  .practice-detail :is(h2, p) {
+  .practice-static-instructions > :global(:is(.lc-block, .lc-callout)) {
     margin-block: 0;
   }
-  dd {
-    margin-inline-start: 0;
+  .practice-detail :global(h2) {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 600;
   }
-</style>
-
-<style>
-  :global(main:has(.practice-detail-standard) #_top) {
-    max-inline-size: 55rem;
-    margin-inline: auto;
-    font-size: 1.875rem;
-    line-height: 2.5rem;
+  #practice-workspace {
+    margin: 0 0 1rem;
   }
-  .practice-detail-standard {
-    max-inline-size: 55rem;
-    margin-inline: auto;
-    min-inline-size: 0;
+  footer {
+    margin-block-start: 2rem;
+    border-block-start: 1px solid var(--tl-border);
+    padding-block-start: 1rem;
+  }
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    color: var(--tl-link);
+    font-weight: 500;
   }
 </style>

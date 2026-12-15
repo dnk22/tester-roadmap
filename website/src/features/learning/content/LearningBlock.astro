@@ -6,16 +6,16 @@ import { t } from "../../../i18n/messages.ts";
 interface Props {
   kind: "objectives" | "takeaways";
   locale: Locale;
+  label?: string;
   id: string;
 }
 
 const { kind, locale, id } = Astro.props;
 const objectives = kind === "objectives";
 const Icon = objectives ? ListChecks : NotebookPen;
-const label = t(
-  objectives ? "learningObjectives" : "learningTakeaways",
-  locale,
-);
+const label =
+  Astro.props.label ??
+  t(objectives ? "learningObjectives" : "learningTakeaways", locale);
 ---
 
 <section

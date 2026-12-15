@@ -22,7 +22,7 @@ type Action = Readonly<{
 }>;
 type WorkspaceProps = {
   layout: "standard" | "split";
-  embedded?: boolean;
+  pageLayout?: import("../registry/practiceEngineRegistry.ts").PracticeLayout;
   inlineGuidance?: boolean;
   locale: Locale;
   content: Pick<
@@ -46,9 +46,9 @@ const difficultyKeys = {
 } as const;
 
 export function PracticeWorkspace({
-  layout,
-  embedded,
-  inlineGuidance,
+  layout: standaloneLayout,
+  pageLayout,
+  inlineGuidance: standaloneGuidance,
   locale,
   content,
   metadata,
@@ -60,9 +60,13 @@ export function PracticeWorkspace({
   artifact,
   feedback,
 }: WorkspaceProps) {
+  const embedded = pageLayout !== undefined;
+  const layout = pageLayout?.layout ?? standaloneLayout;
+  const inlineGuidance = pageLayout?.inlineGuidance ?? standaloneGuidance;
   const titleId = useId();
   const activityId = useId();
   const activityHeading = useRef<HTMLHeadingElement>(null);
+  const activity = useRef<HTMLElement>(null);
   const feedbackRegion = useRef<HTMLDivElement>(null);
   const labels = practiceLabels[locale];
   const { presentation, contentLocale, isFallback } = content;
@@ -78,7 +82,7 @@ export function PracticeWorkspace({
       className="practice-workspace"
       data-layout={layout}
       data-inline-guidance={inlineGuidance || undefined}
-      aria-labelledby={embedded ? activityId : titleId}
+      aria-labelledby={embedded ? "practice-workspace" : titleId}
       lang={locale}
     >
       {breadcrumbs}
@@ -111,6 +115,23 @@ export function PracticeWorkspace({
       {!embedded && isFallback && (
         <p className="tl-alert tl-alert-info">{labels.fallback}</p>
       )}
+      {!embedded && (
+        <>
+          {presentation.context && (
+            <p lang={contentLocale}>{presentation.context}</p>
+          )}
+          {!!presentation.objectives.length && (
+            <div>
+              <h3>{labels.objectives}</h3>
+              <ul lang={contentLocale}>
+                {presentation.objectives.map((objective, index) => (
+                  <li key={index}>{objective}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </>
+      )}
       <div className="practice-layout">
         {!inlineGuidance && (
           <PracticeTaskPanel
@@ -121,11 +142,16 @@ export function PracticeWorkspace({
         )}
         <section
           className="tl-card practice-activity"
-          aria-labelledby={activityId}
+          ref={activity}
+          tabIndex={embedded ? -1 : undefined}
+          aria-label={embedded ? labels.workspace : undefined}
+          aria-labelledby={embedded ? undefined : activityId}
         >
-          <h3 id={activityId} ref={activityHeading} tabIndex={-1}>
-            {labels.workspace}
-          </h3>
+          {!embedded && (
+            <h3 id={activityId} ref={activityHeading} tabIndex={-1}>
+              {labels.workspace}
+            </h3>
+          )}
           {Children.toArray(children).length > 0 ? (
             children
           ) : (
@@ -149,7 +175,7 @@ export function PracticeWorkspace({
                   type="button"
                   onClick={() => {
                     reset.request();
-                    activityHeading.current?.focus();
+                    (embedded ? activity : activityHeading).current?.focus();
                   }}
                   disabled={pending || reset.disabled}
                 >

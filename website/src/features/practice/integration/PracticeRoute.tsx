@@ -24,11 +24,13 @@ import {
   type TargetPracticeSession,
 } from "./practiceSession.ts";
 import { usePracticeAttempt } from "./usePracticeAttempt.ts";
+import { usePracticeHeader } from "./usePracticeHeader.ts";
+import { PracticePlaceholder } from "../shared/PracticePlaceholder.tsx";
 import "./practiceIntegration.css";
 
 type Props = Pick<PracticeExerciseProps, "content" | "locale" | "metadata"> & {
   definition: AssessmentDefinition;
-  embedded?: boolean;
+  pageLayout: NonNullable<PracticeExerciseProps["pageLayout"]>;
 };
 type ConnectedProps = Props & { session: TargetPracticeSession };
 
@@ -38,7 +40,7 @@ function ConnectedPractice({
   content,
   locale,
   metadata,
-  embedded,
+  pageLayout,
 }: ConnectedProps) {
   const lifecycle = usePracticeAttempt(session, definition.config);
   const lifecycleRef = useRef(lifecycle);
@@ -233,31 +235,44 @@ function ConnectedPractice({
           ? practiceResultFeedback(lifecycle.outcome.result, locale)
           : undefined;
 
+  const header = usePracticeHeader({
+    bookmarked: session.canWriteCollections ? bookmarked : undefined,
+    busy: bookmarkBusy,
+    toggle: toggleBookmark,
+    feedback: bookmarkError
+      ? practiceLabels[locale].error
+      : bookmarkStatus && t(bookmarkStatus, locale),
+    error: bookmarkError,
+    progress,
+    status:
+      progress &&
+      t(
+        progress.completionStatus === "COMPLETED"
+          ? "practiceProgressComplete"
+          : "practiceProgressOpen",
+        locale,
+      ) +
+        (progress.attemptCount > 0
+          ? " · " + practiceLabels[locale][progress.latestAssessmentResult]
+          : ""),
+  });
   return (
     <div
+      ref={header}
       className="practice-connected not-content"
       data-practice-connected={
         Engine && !queueLocked && !incompatible && !!model ? "true" : undefined
       }
       lang={locale}
     >
-      {(!Engine || !model) && !loadError && (
-        <p role="status">{t("catalogLoading", locale)}</p>
+      {(!Engine || !model) && (
+        <PracticePlaceholder
+          pageLayout={pageLayout}
+          content={content}
+          locale={locale}
+          state={loadError ? "unavailable" : "loading"}
+        />
       )}
-      {loadError && <p role="alert">{practiceLabels[locale].unavailable}</p>}
-      {session.canWriteCollections && typeof bookmarked === "boolean" && (
-        <button
-          type="button"
-          className="tl-button secondary"
-          aria-pressed={bookmarked}
-          disabled={bookmarkBusy}
-          onClick={() => void toggleBookmark()}
-        >
-          {t("practiceBookmark", locale)}
-        </button>
-      )}
-      {bookmarkError && <p role="alert">{practiceLabels[locale].error}</p>}
-      {bookmarkStatus && <p role="status">{t(bookmarkStatus, locale)}</p>}
       {(lifecycle.openError || lifecycle.openStatus) && (
         <div>
           {lifecycle.openStatus ? (
@@ -273,19 +288,6 @@ function ConnectedPractice({
             {t("catalogRefresh", locale)}
           </button>
         </div>
-      )}
-      {progress && (
-        <p data-confirmed-practice-status={progress.completionStatus}>
-          {t(
-            progress.completionStatus === "COMPLETED"
-              ? "practiceProgressComplete"
-              : "practiceProgressOpen",
-            locale,
-          )}
-          {progress.attemptCount > 0 && (
-            <> · {practiceLabels[locale][progress.latestAssessmentResult]}</>
-          )}
-        </p>
       )}
       {incompatible && (
         <div>
@@ -358,7 +360,7 @@ function ConnectedPractice({
           content={content}
           locale={locale}
           metadata={metadata}
-          embedded={embedded}
+          pageLayout={pageLayout}
           observationNote={
             v2Observation && session.canWriteCollections
               ? {
@@ -411,6 +413,13 @@ export default function PracticeRoute(props: Props) {
     () => owner && createTargetPracticeSession(owner, definition),
     [owner, definition],
   );
+  // An absent owner during initial hydration is not a rejected session.
+  const [waiting, setWaiting] = useState(true);
+  useEffect(() => {
+    if (owner) return;
+    const timer = window.setTimeout(() => setWaiting(false), 3000);
+    return () => window.clearTimeout(timer);
+  }, [owner]);
   return session?.current() && session.engine?.load ? (
     <ConnectedPractice
       key={
@@ -424,8 +433,9 @@ export default function PracticeRoute(props: Props) {
       session={session}
     />
   ) : (
-    <p className="tl-muted">
-      {t("practiceCatalogWorkspaceUnavailable", props.locale)}
-    </p>
+    <PracticePlaceholder
+      {...props}
+      state={!owner && waiting ? "loading" : "unavailable"}
+    />
   );
 }

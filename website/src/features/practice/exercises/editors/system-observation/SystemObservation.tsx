@@ -25,7 +25,7 @@ export default function SystemObservation(props: PracticeExerciseProps) {
 function ObservationReport({
   lifecycle,
   observationNote,
-  embedded,
+  pageLayout,
   ...workspace
 }: PracticeExerciseProps) {
   const vi = workspace.locale === "vi";
@@ -166,7 +166,7 @@ function ObservationReport({
     <PracticeWorkspace
       {...workspace}
       layout="standard"
-      embedded={embedded}
+      pageLayout={pageLayout}
       inlineGuidance
       feedback={
         lifecycle

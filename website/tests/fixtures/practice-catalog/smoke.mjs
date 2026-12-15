@@ -23,7 +23,13 @@ import {
 const fixture = await createStaticFixture("practice-catalog");
 try {
   const copy = await fixture.checkout("seeded", { authoredContent: false });
-  seedPracticeFixture(copy);
+  // Observation v1 is history-only. Exercise an active Standard engine with panel guidance.
+  seedPracticeFixture(copy, {
+    type: "SIMULATOR",
+    componentKey: "boundary-values",
+    assessmentMethod: "AUTOMATIC",
+    config: { minimum: 18, maximum: 60, technique: "three-value" },
+  });
   const digest = fixture.build(copy);
   execFileSync(
     process.execPath,

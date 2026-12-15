@@ -1,11 +1,23 @@
+.practice-placeholder,
 .practice-workspace {
   container: practice / inline-size;
+  inline-size: 100%;
   display: grid;
   gap: 1rem;
   min-inline-size: 0;
   color: var(--tl-text);
   overflow-wrap: anywhere;
 }
+.practice-workspace[data-layout="standard"] {
+  max-inline-size: 55rem;
+  margin-inline: auto;
+}
+@media (scripting: none) {
+  .practice-placeholder [role="status"] {
+    display: none;
+  }
+}
+.practice-placeholder :where(h3, p, ol),
 .practice-workspace :where(h2, h3, h4, p, ul, ol) {
   margin-block: 0;
 }
@@ -37,14 +49,26 @@
   gap: 1rem;
   align-items: start;
 }
-@container practice (min-width: 43rem) {
-  .practice-workspace[data-layout="split"] .practice-layout {
+@container practice (min-width: 48rem) {
+  :is(.practice-workspace, .practice-placeholder)[data-layout="split"]
+    .practice-layout {
     grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
   }
 }
 .practice-task-panel :where(ol, ul),
 .practice-references ul {
   padding-inline-start: 1.25rem;
+}
+.practice-task-panel h3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+.practice-task-panel ol {
+  line-height: 1.75;
+}
+.practice-task-panel li + li {
+  margin-block-start: 0.75rem;
 }
 .practice-task-panel summary {
   color: var(--tl-link);

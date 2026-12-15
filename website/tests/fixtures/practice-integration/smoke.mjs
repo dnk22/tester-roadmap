@@ -182,7 +182,7 @@ try {
     const plain = await browser.newPage({ javaScriptEnabled: false });
     await plain.goto(preview.url + firstPath);
     await plain
-      .getByRole("heading", { name: "Mục tiêu", exact: true })
+      .getByRole("heading", { name: "Mục tiêu thực hành", exact: true })
       .waitFor();
     assert.equal(await plain.locator(".practice-workspace").count(), 0);
     await plain.close();
@@ -228,7 +228,9 @@ try {
       (await table("guestPracticeProgress"))[0].completionStatus,
       "COMPLETED",
     );
-    await button("Tư liệu đã lưu").click();
+    await page
+      .getByRole("tab", { name: "Tư liệu đã lưu", exact: true })
+      .click();
     await button("Phiếu quan sát hệ thống").click();
     await page.getByText(/Ghi chú tổng hợp từ fixture cục bộ/).waitFor();
     await button("Xóa tư liệu này").click();
@@ -302,7 +304,7 @@ try {
             .getByText("Đã hoàn thành lượt này.", { exact: true })
             .waitFor();
           await check
-            .getByRole("button", { name: "Tư liệu đã lưu", exact: true })
+            .getByRole("tab", { name: "Tư liệu đã lưu", exact: true })
             .click();
           assert.equal(
             await check
@@ -341,7 +343,24 @@ try {
     );
     assert.equal(boundary.completionStatus, "COMPLETED");
     assert.equal(boundary.latestAssessmentResult, "FAILED");
-    await button("Lịch sử thực hành").click();
+    const historyTab = page.getByRole("tab", {
+      name: "Lịch sử thực hành",
+      exact: true,
+    });
+    await historyTab.focus();
+    await historyTab.press("ArrowRight");
+    assert.equal(
+      await page
+        .getByRole("tab", { name: "Tư liệu đã lưu" })
+        .evaluate((el) => el === document.activeElement),
+      true,
+    );
+    assert.equal(await page.getByRole("tab", { selected: true }).count(), 0);
+    await page.keyboard.press("Home");
+    await page.keyboard.press("Enter");
+    await page
+      .getByRole("tab", { name: "Lịch sử thực hành", selected: true })
+      .waitFor();
     await button("Xem kết quả").click();
     await page
       .locator(".practice-records")
@@ -365,8 +384,8 @@ try {
       await page
         .getByText("Ghi nhận trạng thái thử nghiệm", { exact: true })
         .count(),
-      2,
-    ); // one visible + one static fallback
+      1,
+    ); // one owner, including after hydration
     assert.equal(
       await page
         .getByText("Ghi nhận trạng thái thử nghiệm", { exact: true })

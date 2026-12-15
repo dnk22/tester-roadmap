@@ -39,5 +39,5 @@ export type PracticeExerciseProps = Pick<
       retry: boolean,
     ) => Promise<"saved" | "retry" | "rejected">;
   };
-  embedded?: boolean;
+  pageLayout?: import("../registry/practiceEngineRegistry.ts").PracticeLayout;
 };
