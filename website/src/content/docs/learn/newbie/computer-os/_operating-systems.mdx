@@ -28,59 +28,109 @@ references:
     access: "free"
     importance: "recommended"
     verifiedAt: "2026-12-13"
+  - title: "Xem phiên bản hệ điều hành Android"
+    url: "https://support.google.com/android/answer/7680439?hl=en"
+    provider: "Google"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
+  - title: "Phân biệt cỡ chữ và cỡ hiển thị trên Android"
+    url: "https://support.google.com/accessibility/android/answer/11183305?hl=en-uk"
+    provider: "Google"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
+import Definition from "../../../../../features/learning/content/Definition.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+import { AppWindow, ArrowLeftRight, HardDrive, Settings } from "@lucide/astro";
 
-Một ứng dụng xem ảnh cần đọc tệp và vẽ ảnh lên màn hình, nhưng không tự điều khiển trực tiếp mọi loại ổ đĩa hay màn hình. Hệ điều hành cung cấp cách dùng những tài nguyên đó và quyết định ứng dụng được làm gì.
+Trong một ứng dụng xem ảnh, bạn chạm **Mở** để đọc tệp, rồi **Phóng to** để nhìn chi tiết. Ứng dụng quyết định ảnh nào được mở và phóng to thế nào. Nhưng để lấy được dữ liệu và hiển thị nó, ứng dụng dùng tài nguyên mà hệ điều hành điều phối.
 
-## Mục tiêu
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
-- Giải thích hai vai trò của hệ điều hành: quản lý tài nguyên và làm cầu nối.
-- Nhận biết một số hệ điều hành trên máy tính và thiết bị di động.
-- Tách phiên bản hệ điều hành, phiên bản ứng dụng và thiết lập khi ghi môi trường.
+- Giải thích hệ điều hành vừa quản lý tài nguyên vừa cung cấp dịch vụ cho ứng dụng.
+- Nhận ra tên hệ điều hành trên máy tính, điện thoại và tách khỏi tên ứng dụng.
+- Ghi phiên bản, thiết lập và hành vi cụ thể để người khác thử lại.
+
+</LearningBlock>
 
 ## Điều gì xảy ra khi mở một tệp?
 
-<Term
-  term="Operating system (OS)"
-  gloss="hệ điều hành, phần mềm quản lý thiết bị và tài nguyên"
-  locale="vi"
-/>
-nhận yêu cầu từ ứng dụng, kiểm tra quyền đọc, sắp xếp việc sử dụng CPU và bộ
-nhớ, phối hợp với thiết bị lưu trữ và hiển thị. Ứng dụng quyết định dữ liệu nào
-cần hiển thị và người dùng tương tác ra sao.
+<Definition term="Operating system (OS)" gloss="hệ điều hành" locale="vi">
 
-| Trong ví dụ mở ảnh                       | Trách nhiệm chính                                         |
-| ---------------------------------------- | --------------------------------------------------------- |
-| Bạn bấm nút phóng to                     | Ứng dụng nhận thao tác và tính cách hiển thị              |
-| Máy đọc tệp và vẽ lên màn hình           | Hệ điều hành điều phối truy cập tài nguyên và thiết bị    |
-| Tệp nằm ngoài nơi ứng dụng được phép đọc | Hệ điều hành hoặc môi trường chạy có thể từ chối truy cập |
+Phần mềm quản lý tài nguyên của thiết bị và cung cấp dịch vụ để ứng dụng sử dụng các tài nguyên đó.
 
-“Cầu nối” không có nghĩa hệ điều hành hiểu nội dung mọi ảnh: một ứng dụng vẫn cần hỗ trợ đúng định dạng. Trên cùng một máy, hai trình xem ảnh có thể xử lý một tệp khác nhau.
+</Definition>
+
+<Figure caption="Mô hình rút gọn khi mở ảnh cục bộ: yêu cầu đi về phía nơi lưu, dữ liệu hoặc thông tin lỗi được trả về. Việc hiển thị ảnh là bước khác.">
+  <div
+    class="lc-flow"
+    role="img"
+    aria-label="Trình xem ảnh gửi yêu cầu đọc tệp tới dịch vụ hệ điều hành. Dịch vụ điều phối việc lấy dữ liệu từ bộ lưu trữ và trả dữ liệu hoặc thông tin lỗi về trình xem."
+  >
+    <div>
+      <AppWindow aria-hidden="true" />
+      Trình xem cần nội dung tệp
+    </div>
+    <ArrowLeftRight aria-hidden="true" />
+    <div>
+      <Settings aria-hidden="true" />
+      Hệ điều hành xử lý yêu cầu đọc
+    </div>
+    <ArrowLeftRight aria-hidden="true" />
+    <div>
+      <HardDrive aria-hidden="true" />
+      Nơi lưu giữ tệp
+    </div>
+  </div>
+</Figure>
+
+Thử nhìn từ hai phía. Ứng dụng chọn tệp theo thao tác của người dùng và quyết định cách vẽ bản phóng to. Hệ điều hành cung cấp cách đọc tệp, phối hợp quyền truy cập và phân chia CPU, RAM, thiết bị giữa ứng dụng xem ảnh và các công việc khác, chẳng hạn sao chép tệp đang chạy. Hai ứng dụng cùng dùng một hệ điều hành vẫn có thể hỗ trợ định dạng ảnh khác nhau.
+
+<LearningCallout variant="mistake" locale="vi" misconception="Hai trình xem dùng cùng hệ điều hành nên chắc chắn mở được mọi tệp như nhau.">
+
+Thử cùng **tệp mẫu** ở hai trình xem, ghi riêng khả năng đọc tệp và khả năng hiển thị đúng định dạng. Nếu chỉ một trình xem báo lỗi, bạn đã thu hẹp phạm vi tái hiện, chưa xác định được nguyên nhân.
+
+</LearningCallout>
 
 ## Nhận biết đúng môi trường
 
-Ví dụ máy tính dùng Windows, macOS hoặc một bản phân phối Linux như Ubuntu. Điện thoại có thể dùng Android hoặc iOS. Tên họ hệ điều hành chưa đủ để tái hiện: bản hệ điều hành, bản ứng dụng và thiết lập liên quan có thể khác nhau.
+Windows, macOS và các bản phân phối Linux như Ubuntu là những ví dụ quen thuộc trên máy tính. Android và iOS là ví dụ trên điện thoại. Tên hệ điều hành không thay thế phiên bản; tên thiết bị cũng không nói ứng dụng nào đã được cài.
 
-- **Hệ điều hành:** trên Windows, vào **Settings → System → About** để xem thông tin hệ thống. Trên hệ khác, dùng mục thông tin thiết bị tương ứng.
-- **Ứng dụng:** tìm mục **About** hoặc thông tin phiên bản trong chính ứng dụng hay nguồn cài đặt. Không lấy số ở mục About của hệ điều hành thay cho bản ứng dụng.
-- **Thiết lập liên quan:** ngôn ngữ, cỡ chữ, thiết bị đầu vào hay quyền tệp có thể ảnh hưởng ca thử; ghi mục có liên quan, không ghi số sê-ri hay thông tin tài khoản.
+| Dữ kiện                                  | Nơi xem hợp lý                                                                             | Vì sao ghi riêng?                                                    |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| Thiết bị và phiên bản OS                 | Mục thông tin thiết bị/hệ thống; ví dụ trên Android xem Android version trong About phone. | Cùng họ hệ điều hành không có nghĩa cùng phiên bản hoặc thiết bị.    |
+| Tên và bản ứng dụng                      | Mục Giới thiệu trong ứng dụng hoặc thông tin ứng dụng đã cài, nếu có.                      | App và OS có thể cập nhật riêng.                                     |
+| Cỡ chữ, ngôn ngữ hoặc cấu hình liên quan | Mục hiển thị, ngôn ngữ, hoặc thiết lập đúng với ca thử.                                    | Cùng phiên bản vẫn có thể hiện nhãn, kích thước và bố cục khác nhau. |
 
-<Term
-  term="Compatibility"
-  gloss="khả năng ứng dụng hoạt động trong một môi trường cụ thể"
-  locale="vi"
-/>
-có thể phụ thuộc nền tảng, phiên bản tối thiểu hoặc tính năng cần có. Việc cài
-được một ứng dụng chưa chứng minh mọi chức năng đều chạy đúng.
+<Term term="Compatibility" gloss="khả năng tương thích" locale="vi" /> cần xét
+**môi trường và tính năng cụ thể**. Yêu cầu của nhà phát hành cho biết phạm vi
+hỗ trợ; việc cài được ứng dụng không chứng minh mọi chức năng chạy đúng. Để kiểm
+một luồng, ghi yêu cầu hỗ trợ và kết quả thực tế trên môi trường đó.
 
 ## Ví dụ khi kiểm thử
 
-Đừng ghi “bản mới bị lỗi trên máy tính”. Hãy ghi rõ: “Ứng dụng mẫu 2.4, Windows 11 24H2, giao diện tiếng Việt. Mở hộp chọn ảnh rồi nhấn Hủy: hộp đóng nhưng nút Mở không phản hồi.” Các số phiên bản trên chỉ là dữ liệu minh họa. Giữ nguyên tệp và thao tác khi so sánh môi trường khác. Nếu hiện tượng chỉ có ở một môi trường, đó là phạm vi tái hiện, chưa phải bằng chứng hệ điều hành gây lỗi.
+<LearningCallout variant="tester" locale="vi">
 
-## Ghi nhớ
+Dùng cùng máy, bản ứng dụng và ảnh thử. Ở cỡ chữ mặc định, nút **Lưu bản sao** hiện đủ. Với cỡ chữ lớn, phần cuối nhãn bị cắt. Ghi cỡ chữ, nơi thay đổi, bước đến màn hình và yêu cầu về khả năng đọc nếu có. Cỡ chữ là điều kiện tái hiện; câu “hệ điều hành vẽ sai” vẫn chưa được kiểm chứng.
 
-- Hệ điều hành điều phối tài nguyên và cung cấp dịch vụ; ứng dụng giải quyết tác vụ người dùng.
-- Tên thiết bị, phiên bản hệ điều hành và phiên bản ứng dụng là ba dữ kiện khác nhau.
-- Ghi thiết lập có liên quan và khoanh vùng nơi tái hiện trước khi kết luận.
+</LearningCallout>
+
+Một ca khác có thể báo không đọc được ảnh ở thư mục mẫu. Hãy giữ nguyên điều kiện, ghi vị trí và thông báo thật. Tệp, quyền truy cập và cách ứng dụng xử lý là các khả năng khác nhau. Ảnh chụp dùng nội dung mẫu, không kèm tài khoản, số sê-ri hay thông tin khác không cần để tái hiện.
+
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
+
+- Hệ điều hành điều phối tài nguyên và cung cấp dịch vụ; ứng dụng quyết định hành vi tính năng.
+- Phiên bản OS, phiên bản ứng dụng và thiết lập là ba dữ kiện riêng.
+- Ghi đúng môi trường và phép thử trước khi kết luận lớp nào gây lỗi.
+
+</LearningBlock>

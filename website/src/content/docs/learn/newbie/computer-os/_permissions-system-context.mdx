@@ -35,17 +35,40 @@ references:
     access: "free"
     importance: "recommended"
     verifiedAt: "2026-12-13"
+  - title: "Quyền hệ điều hành cấp cho ứng dụng Android"
+    url: "https://support.google.com/android/answer/9431959?hl=en"
+    provider: "Google"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
+  - title: "Nguyên tắc quyền tối thiểu"
+    url: "https://csrc.nist.gov/glossary/term/least_privilege"
+    provider: "NIST"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+import { AppWindow, Folder, User } from "@lucide/astro";
 
-Bạn mở được ảnh mẫu nhưng không lưu được bản chỉnh sửa vào cùng vị trí. Việc đọc được tệp cho thấy một thao tác được phép hoặc đã thành công; nó không nói gì chắc chắn về quyền ghi.
+Bạn mở được ảnh mẫu nhưng bị từ chối khi lưu đè lên tệp ở thư mục chỉ đọc. Khi lưu một bản sao ở nơi đã được phép ghi, thao tác lại thành công. Đều là “lưu”, nhưng hai thao tác có đích khác nhau. Để báo lỗi hữu ích, hãy ghi **ai làm, làm gì, trên tài nguyên nào**.
 
-## Mục tiêu
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
-- Giải thích sự khác nhau giữa quyền đọc, ghi và quyền quản trị.
-- Phân biệt quyền đối với tệp trên máy với đăng nhập và phân quyền trong ứng dụng.
-- Ghi một thông báo thiếu quyền kèm môi trường và bước tái hiện an toàn.
+- Tách quyền đọc/ghi tệp, quyền do hệ điều hành cấp cho app và quyền trong app.
+- Giải thích tài khoản tiêu chuẩn, quản trị và quyền tối thiểu.
+- Ghi đủ bối cảnh, mong đợi và thực tế mà không lộ thông tin riêng.
+
+</LearningBlock>
 
 ## Ba lớp cần tách khi quan sát
 
@@ -54,39 +77,62 @@ Bạn mở được ảnh mẫu nhưng không lưu được bản chỉnh sửa 
   gloss="quyền làm một thao tác trên một đối tượng"
   locale="vi"
 />
-có phạm vi. Với tệp, **đọc** cho phép xem nội dung; **ghi** cho phép đổi hoặc
-lưu dữ liệu theo quyền áp dụng. Quyền tạo tệp mới có thể phụ thuộc thư mục đích.
-Ứng dụng cũng có thể cần được hệ điều hành cho phép tiếp cận một thư mục hoặc
-thiết bị.
+luôn có phạm vi. Không có một quyền chung trả lời cả ba câu hỏi dưới đây.
 
-Tài khoản **người dùng tiêu chuẩn** dùng máy trong quyền được cấp; tài khoản **quản trị** có thể thay đổi nhiều thiết lập hệ thống hơn và vẫn có thể phải xác nhận riêng. Nó không đồng nghĩa với quyền không giới hạn. <Term term="Least privilege" gloss="chỉ cấp mức quyền cần cho công việc" locale="vi" /> giúp kết quả kiểm thử phản ánh cách người dùng bình thường làm việc. Không nâng quyền chỉ để làm thông báo biến mất.
+<ConceptGrid>
+  <ConceptCard variant="compact" icon={Folder} title="Tệp và thư mục">
 
-| Ví dụ                                                                       | Lớp cần phân biệt                                                                 |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Trình xem đọc ảnh được nhưng thao tác lưu vào thư mục chỉ đọc bị từ chối    | Quyền tệp/thư mục trên máy                                                        |
-| Ứng dụng không thấy ảnh trong thư viện khi quyền truy cập ảnh chưa được cấp | Quyền do hệ điều hành áp dụng cho ứng dụng                                        |
-| Bạn đã đăng nhập vào ứng dụng, nhưng không được sửa tài liệu người khác     | Xác thực cho biết bạn là ai; phân quyền trong ứng dụng quyết định bạn được làm gì |
+**Được đọc nguồn và ghi đích nào?** Xem được ảnh không chứng minh bạn được lưu đè. Tạo bản sao còn phụ thuộc nơi đích có cho ghi không.
 
-Bài này không yêu cầu đổi quyền, thử vượt hạn chế hay truy cập dữ liệu của người khác. Chỉ quan sát tệp mẫu và màn hình thông tin mà bạn được phép xem.
+  </ConceptCard>
+  <ConceptCard variant="compact" icon={AppWindow} title="Hệ điều hành cấp cho ứng dụng">
+
+**App được dùng tài nguyên nào của thiết bị?** Nếu một tính năng cần quyền đọc phạm vi ảnh cụ thể, quyền cấp qua hệ điều hành là điều kiện cần kiểm riêng. Không phải mọi cách chọn ảnh đều đòi quyền toàn bộ thư viện.
+
+  </ConceptCard>
+  <ConceptCard variant="compact" icon={User} title="Quyền trong ứng dụng">
+
+**Tài khoản trong app được làm gì với tài liệu này?** Ví dụ tài khoản được xem bản nháp được chia sẻ nhưng không được sửa. Đó không phải quyền ghi thư mục trên thiết bị.
+
+  </ConceptCard>
+</ConceptGrid>
+
+<Term term="Authentication" gloss="xác thực danh tính" locale="vi" /> trả lời
+“bạn là ai?”.
+<Term term="Authorization" gloss="phân quyền thực hiện thao tác" locale="vi" />
+trả lời “bạn được làm gì với tài nguyên này?”. Đăng nhập thành công không mặc
+nhiên cho phép chỉnh sửa tài liệu và không đổi quyền ở thư mục lưu.
+
+### Tài khoản tiêu chuẩn và quyền tối thiểu
+
+Tài khoản tiêu chuẩn thực hiện công việc thường ngày trong phạm vi được cấp. Tài khoản quản trị có thể thay đổi nhiều thiết lập hơn, tùy hệ thống và chính sách; điều đó không đồng nghĩa mọi thao tác đều được phép. <Term term="Least privilege" gloss="chỉ dùng quyền cần cho tác vụ" locale="vi" /> nghĩa là ca thử chỉ cần quyền ghi bản sao vào nơi mẫu phù hợp, không cần mở quyền rộng hơn.
+
+<LearningCallout variant="mistake" locale="vi" misconception="Chuyển sang quyền quản trị và lưu được nghĩa là đã kiểm xong lỗi của người dùng tiêu chuẩn.">
+
+Đổi loại tài khoản làm đổi điều kiện cần kiểm. Nếu ca thử dành cho người dùng tiêu chuẩn, hãy giữ vai trò đó, ghi thông báo thật và dùng tệp/thư mục mẫu đã chuẩn bị. Không đổi quyền để thông báo biến mất.
+
+</LearningCallout>
 
 ## Từ “không có quyền” đến một báo cáo dùng được
 
-<Term
-  term="Environment"
-  gloss="môi trường xảy ra hiện tượng: máy, hệ điều hành và thiết lập liên quan"
-  locale="vi"
-/>
-giúp người khác lặp lại đúng điều kiện. Ghi loại thiết bị, hệ điều hành và phiên
-bản, phiên bản ứng dụng, ngôn ngữ/vùng nếu liên quan, loại tài khoản thử và vị
-trí lưu mẫu. Không ghi mật khẩu, email cá nhân, số sê-ri, tên người dùng trong
-đường dẫn hoặc nội dung riêng tư trên ảnh chụp.
+<LearningCallout variant="tester" locale="vi">
 
-> **Ví dụ giả lập:** Máy Windows 11 24H2, ứng dụng mẫu 2.4, người dùng tiêu chuẩn, giao diện VI. Mở ảnh thử từ thư mục mẫu chỉ đọc rồi chọn Lưu đè. Mong đợi: ứng dụng giải thích không thể ghi và giữ nguyên tệp. Thực tế: xuất hiện “Access denied”; mở lại cho thấy tệp mẫu vẫn giữ nội dung cũ.
+**Điều kiện:** ứng dụng mẫu 2.4, tài khoản tiêu chuẩn, cùng ảnh thử ở thư mục mẫu chỉ đọc.
 
-Nếu đáng kiểm tra thêm, chọn **Lưu bản sao** sang thư mục mẫu được phép ghi và ghi kết quả riêng. Nếu bản sao lưu được, bạn có thêm bằng chứng khoanh vùng theo nơi lưu; đó chưa phải kết luận là hệ điều hành hay ứng dụng xử lý sai. Không đổi quyền của thư mục chỉ đọc để ép thao tác thành công.
+**Mong đợi theo yêu cầu:** nếu người dùng chọn Lưu đè ở nơi không được phép ghi, ứng dụng báo rõ và giữ nguyên tệp gốc.
 
-## Ghi nhớ
+**Thực tế trong ví dụ:** mở ảnh được; khi chọn Lưu đè, ứng dụng báo “Không có quyền ghi”. Mở lại tệp mẫu thấy nội dung cũ vẫn còn. Khi lưu một bản sao ở thư mục mẫu được ghi, thao tác thành công.
 
-- Quyền đọc, ghi, dùng thiết bị và quyền trong ứng dụng không phải một quyền chung.
-- Giữ nguyên quyền của người dùng thực tế; dùng dữ liệu mẫu, không nâng quyền.
-- Nêu rõ môi trường, bước thử, mong đợi, thực tế và phần còn là giả thuyết.
+</LearningCallout>
+
+Hai phép thử giúp khoanh vùng theo đích lưu; chúng không chứng minh hệ điều hành hay ứng dụng đã làm sai. Nếu thông báo chỉ nói “Không lưu được”, kiểm riêng đường dẫn, quyền và dung lượng ở đích thay vì gọi luôn là lỗi phân quyền.
+
+Khi người khác cần thử lại, ghi hệ điều hành và phiên bản, bản ứng dụng, thiết bị, ngôn ngữ/vùng hoặc thiết lập có liên quan, loại tài khoản, bước thử, đích và thông báo. Thay phần đường dẫn có tên riêng bằng giá trị mẫu nhưng giữ cấu trúc cần thiết. Không đưa mật khẩu, email cá nhân hoặc số sê-ri vào báo cáo.
+
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
+
+- Quyền của tệp, quyền hệ điều hành cấp cho app và quyền trong app trả lời ba câu hỏi riêng.
+- Giữ điều kiện quyền khi tái hiện, không nâng quyền để tránh lỗi.
+- Phân biệt môi trường, bước thử, mong đợi, điều thực sự thấy và giả thuyết.
+
+</LearningBlock>

@@ -27,59 +27,114 @@ references:
     access: "free"
     importance: "recommended"
     verifiedAt: "2026-12-13"
+  - title: "Phân biệt đóng cửa sổ và thoát ứng dụng trên macOS"
+    url: "https://support.apple.com/guide/mac-help/quit-apps-mchl834d18c2/mac"
+    provider: "Apple Support"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
+  - title: "Tiện ích giám sát trên môi trường GNOME"
+    url: "https://help.gnome.org/gnome-system-monitor/"
+    provider: "GNOME"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "optional"
+    verifiedAt: "2026-12-16"
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
 
-Bạn đóng cửa sổ trình xem ảnh nhưng vẫn thấy một mục liên quan trong công cụ hệ thống. Điều này không nhất thiết là lỗi. Cửa sổ, chương trình trên ổ và phần đang chạy là ba thứ khác nhau.
+Bạn đóng cửa sổ của trình xem ảnh, nhưng tiện ích giám sát vẫn hiện một mục liên quan. Hai màn hình có thể cùng mô tả đúng: cửa sổ đã đóng, còn tiến trình vẫn có mặt tại thời điểm kiểm tra. Đó chưa phải lỗi, cũng chưa giải thích được máy chậm.
 
-## Mục tiêu
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
-- Phân biệt chương trình đã cài, tiến trình đang chạy và một phiên mở ứng dụng.
-- Quan sát CPU/RAM của ứng dụng qua công cụ có sẵn mà không dừng tiến trình hệ thống.
-- Dùng đúng từ khi mô tả chậm, treo hoặc thoát bất ngờ.
+- Phân biệt chương trình đã cài, tiến trình và cửa sổ hiển thị.
+- Ghi chỉ số CPU/RAM theo thao tác và thời điểm, không can thiệp tiến trình.
+- Tách phản hồi chậm, không phản hồi trong khoảng quan sát và thoát bất ngờ.
+
+</LearningBlock>
 
 ## Từ chương trình đến tiến trình
 
-<Term
-  term="Program"
-  gloss="chương trình, các chỉ dẫn có sẵn trước khi chạy"
-  locale="vi"
-/>
-có thể nằm trên ổ khi không được mở.
-<Term
-  term="Process"
-  gloss="tiến trình, một đơn vị thực thi được hệ điều hành quản lý"
-  locale="vi"
-/>
-có bộ nhớ và tài nguyên khi đang hoạt động. Một chương trình có thể có nhiều lần
-chạy độc lập nếu hỗ trợ, và một ứng dụng có thể dùng nhiều tiến trình phối hợp
-dù bạn chỉ mở một cửa sổ.
+<Term term="Program" gloss="chương trình" locale="vi" /> là tập các chỉ dẫn phần
+mềm, có thể đã cài mà chưa được chạy.
+<Term term="Process" gloss="tiến trình" locale="vi" /> là một lần thực thi do hệ
+điều hành quản lý và cấp tài nguyên. Một ứng dụng có thể dùng nhiều tiến trình
+để làm những việc khác nhau, kể cả khi chỉ thấy một cửa sổ.
 
-Mở hai cửa sổ không bảo đảm tạo hai tiến trình mới. Đóng cửa sổ cũng không bảo đảm tiến trình kết thúc: ứng dụng có thể còn cửa sổ khác, đang làm việc nền hoặc chờ. Khi tiến trình đã kết thúc, nó không tiếp tục thực thi; mục lịch sử hay thông báo cũ không chứng minh nó vẫn chạy.
+Cửa sổ là phần giao diện. Đóng một cửa sổ không tự chứng minh mọi tiến trình đã kết thúc. Nếu tiện ích vẫn hiện mục liên quan mà không có cửa sổ, hãy ghi hai dữ kiện riêng. Tiến trình có thể chạy nền; còn mục trong lịch sử không chứng minh nó vẫn đang chạy.
+
+<LearningCallout variant="mistake" locale="vi" misconception="Đếm hai cửa sổ là biết ứng dụng đang có hai tiến trình.">
+
+Cửa sổ và tiến trình là hai cách quan sát. Nếu cần đối chiếu, xem danh sách tiến trình trong công cụ hệ thống, ghi đúng thời điểm và những mục bạn nhận diện được. Không suy số tiến trình chỉ từ cửa sổ.
+
+</LearningCallout>
 
 ## Chỉ quan sát, không can thiệp
 
-Dùng **Task Manager** trên Windows, **Activity Monitor** trên Mac, hoặc **System Monitor** nếu bản phân phối Linux đã có sẵn công cụ đó. Không cần quyền quản trị để quan sát ứng dụng mẫu của mình trên thiết lập thông thường.
+Dùng **Task Manager** trên Windows, **Activity Monitor** trên macOS hoặc tiện ích **System Monitor** nếu có sẵn trên môi trường Linux đang dùng. Chỉ quan sát ứng dụng mẫu của mình; không chọn chức năng kết thúc tiến trình, đổi quyền hoặc tắt dịch vụ để thử.
 
-1. Mở công cụ quan sát và nhận diện ứng dụng thử nghiệm của bạn. Không thao tác trên tiến trình lạ.
-2. Ghi số liệu tương đối trước khi mở một ảnh mẫu, trong lúc mở và khi thao tác đã xong.
-3. So sánh vài lần với cùng tệp mẫu. Ghi rõ bạn xem theo tiến trình hay toàn hệ thống, và có ứng dụng khác đang bận hay không.
+1. **Trước thao tác:** ghi ứng dụng đã mở sẵn hay vừa khởi chạy, tệp mẫu nào sẽ dùng và bạn xem số liệu theo tiến trình hay toàn máy.
+2. **Trong thao tác:** lấy mốc bấm Mở làm giây 0; ghi thời điểm đọc CPU hoặc RAM.
+3. **Sau thao tác:** ghi lúc kết quả xuất hiện và thao tác tiếp có được không. Nếu lặp lại, giữ điều kiện tương đương hoặc ghi rõ khác biệt.
 
-Một mục CPU cao tức thời, hoặc một tiến trình nền vẫn còn, không tự động có nghĩa lỗi. Chỉ xem số liệu; không dùng lệnh dừng cưỡng bức hay tắt dịch vụ.
+<LearningCallout variant="example" locale="vi">
+
+Ghi “Mở ảnh ở giây 0; CPU toàn máy 55% ở giây 3; ảnh hiện ở giây 9; giây 10 có thể phóng to.” Bản ghi nối được số liệu với hành vi. Nó không nói CPU 55% làm ảnh mở chậm, cũng không nói 55% là số riêng của trình xem.
+
+</LearningCallout>
 
 ## Chậm, treo và thoát không giống nhau
 
-| Bạn quan sát                                                              | Cách ghi                                                 |
-| ------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Click lúc 10:05:01, ảnh xuất hiện sau khoảng 8 giây, cửa sổ lại dùng được | Phản hồi chậm trong lần thử này                          |
-| Cửa sổ vẫn hiện nhưng không nhận thao tác trong 30 giây đã quan sát       | Không phản hồi trong khoảng đo; ghi thời gian và hành vi |
-| Cửa sổ tự biến mất khi bấm Mở, hệ điều hành báo ứng dụng đã thoát         | Thoát bất ngờ; ghi thông báo và bước trước đó            |
+Ba diễn biến dưới đây bắt đầu từ cùng thao tác **Mở ảnh mẫu**. Thứ tự mốc giúp phân biệt kết quả; số giây chỉ là minh họa, không phải ngưỡng chẩn đoán.
 
-Đóng cửa sổ theo thao tác người dùng không phải thoát bất ngờ. Nếu cửa sổ biến mất mà bạn chưa kiểm tra tiến trình hoặc thông báo, ghi “cửa sổ biến mất” thay vì khẳng định ứng dụng bị crash hay đã kết thúc.
+<ConceptGrid>
+  <ConceptCard title="Chờ rồi dùng tiếp được">
 
-## Ghi nhớ
+1. **Giây 0:** bấm Mở.
+2. **Giây 9:** ảnh xuất hiện.
+3. **Giây 10:** nút phóng to nhận thao tác.
 
-- Chương trình là thứ có thể chạy; tiến trình là phần hệ điều hành đang thực thi hoặc quản lý.
-- Cửa sổ không ánh xạ một-một với tiến trình.
-- Mô tả thao tác, thời gian và dấu hiệu trước; nguyên nhân đến sau.
+Ghi thời gian chờ và lần giao diện phản hồi được.
+
+  </ConceptCard>
+  <ConceptCard title="Không nhận thao tác trong thời gian quan sát">
+
+1. **Giây 0:** bấm Mở.
+2. **Giây 4:** cửa sổ còn hiện, nút Hủy không phản hồi.
+3. **Giây 22:** hết khoảng quan sát, nút vẫn không phản hồi.
+
+Ghi đúng khoảng đã đo; chưa biết sau đó có hồi phục không.
+
+  </ConceptCard>
+  <ConceptCard title="Thoát ngoài dự kiến">
+
+1. **Giây 0:** bấm Mở.
+2. **Giây 2:** cửa sổ biến mất ngoài dự kiến.
+3. **Tiếp đó:** hệ điều hành báo ứng dụng đã thoát.
+
+Ghi thông báo và bước liền trước; không suy nguyên nhân từ riêng hiện tượng thoát.
+
+  </ConceptCard>
+</ConceptGrid>
+
+<LearningCallout variant="tester" locale="vi">
+
+Nếu chỉ thấy cửa sổ biến mất, viết **“cửa sổ biến mất”**. Để phân biệt với việc ứng dụng đã thoát, kiểm thêm thông báo hoặc trạng thái tiến trình nếu công cụ cho phép. Người dùng tự đóng cửa sổ cũng không phải sự cố thoát bất ngờ. Dùng dữ liệu mẫu và không đính kèm tên tài khoản trong ảnh chụp.
+
+</LearningCallout>
+
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
+
+- Chương trình đã cài, tiến trình và cửa sổ là ba dữ kiện khác nhau.
+- Gắn số liệu tài nguyên với mốc thao tác và phạm vi đo, không dùng một số đo để quy nguyên nhân.
+- Mô tả điều đã thấy trước khi chọn nhãn “chậm”, “không phản hồi” hoặc “thoát bất ngờ”.
+
+</LearningBlock>

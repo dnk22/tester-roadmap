@@ -27,68 +27,113 @@ references:
     language: "en"
     access: "free"
     importance: "recommended"
+  - title: "Đọc hoạt động CPU trên macOS"
+    url: "https://support.apple.com/guide/activity-monitor/view-cpu-activity-actmntr43452/mac"
+    provider: "Apple Support"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
+  - title: "Phân biệt hoạt động đọc và ghi trên ổ đĩa"
+    url: "https://support.apple.com/en-my/guide/activity-monitor/actmntr1005/mac"
+    provider: "Apple Support"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import { Cpu, HardDrive, MemoryStick } from "@lucide/astro";
 
-Khi mở một ảnh lớn, máy đọc tệp, xử lý ảnh và đưa hình lên màn hình. Ba hoạt động đó cần tài nguyên khác nhau. Biết tài nguyên nào đang bận giúp bạn chọn phép quan sát tiếp theo, không giúp kết luận ngay nguyên nhân lỗi.
+<LearningCallout variant="scenario" locale="vi">
 
-## Mục tiêu
+Bạn mở lại một bộ ảnh mẫu trên cùng máy. Lần đầu ảnh sẵn sàng sau 3 giây; lần sau mất 11 giây. Chênh lệch này đo được. Còn nhận định “máy thiếu RAM” mới là giả thuyết. Muốn kiểm tra, trước hết cần biết mỗi tài nguyên làm gì và đang nhìn đúng chỉ số nào.
 
-- Giải thích vì sao CPU, RAM và lưu trữ không thay thế được nhau.
-- Phân biệt dung lượng, mức sử dụng và hoạt động đọc/ghi.
-- Ghi nhận một hiện tượng chậm theo thao tác và số liệu quan sát được.
+</LearningCallout>
+
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
+
+- Phân biệt vai trò của CPU, RAM và ổ lưu trữ khi mở và lưu ảnh.
+- Đọc mức sử dụng CPU, RAM đang dùng, dung lượng trống và hoạt động đọc/ghi.
+- So sánh hai lần thử, ghi điều quan sát được và nêu bằng chứng còn thiếu.
+
+</LearningBlock>
 
 ## Ba vai trò khi mở ảnh
 
-<Term
-  term="CPU"
-  gloss="bộ xử lý trung tâm, thực hiện các chỉ dẫn"
-  locale="vi"
-/>
-thi hành lệnh của chương trình. Ví dụ, khi ứng dụng giải mã ảnh, CPU có thể bận
-hơn trong một khoảng ngắn. Một số công việc có thể được phần cứng chuyên dụng hỗ
-trợ; bài này chỉ cần nhận ra vai trò xử lý.
+Mở một ảnh nghĩa là lấy dữ liệu đã lưu và dùng nó để hiển thị. Khi bạn chỉnh ảnh, ứng dụng còn phải giữ dữ liệu đang dùng và thi hành các lệnh chỉnh sửa. Ba vai trò dưới đây bổ trợ nhau, không phải ba bước luôn diễn ra theo một thứ tự.
 
-<Term term="RAM" gloss="bộ nhớ làm việc tạm thời của máy" locale="vi" /> giữ dữ
-liệu và trạng thái cần dùng trong lúc chương trình chạy. Dữ liệu trong RAM thông
-thường không giữ được sau khi mất điện. Vì vậy một nội dung đang chỉnh sửa chưa
-chắc mở lại được nếu chưa lưu; nếu ứng dụng tự lưu thì đó là một hành vi phần
-mềm riêng cần kiểm tra.
+<ConceptGrid>
+  <ConceptCard variant="compact" title="Bộ xử lý trung tâm" gloss="CPU" glossLang="en" icon={Cpu}>
 
-<Term term="Storage" gloss="bộ nhớ lưu trữ giữ tệp khi tắt máy" locale="vi" />
-như SSD hoặc ổ đĩa: ứng dụng **đọc** ảnh cũ từ lưu trữ, rồi **ghi** tệp mới nếu
-bạn chọn lưu. Tệp ghi thành công còn đó sau khi tắt máy; dữ liệu chỉ nằm trong
-RAM thì không.
+Thi hành các lệnh của chương trình. Khi ứng dụng xử lý ảnh, CPU có thể bận trong một lúc; một phần công việc cũng có thể do phần cứng chuyên dụng hỗ trợ.
+
+  </ConceptCard>
+  <ConceptCard variant="compact" title="Bộ nhớ làm việc" gloss="RAM" glossLang="en" icon={MemoryStick}>
+
+Giữ tạm dữ liệu và chỉ dẫn đang dùng. Khi mất điện, RAM thông thường không giữ nội dung. Ảnh vừa chỉnh hiện trên màn hình chưa chắc đã có bản lưu.
+
+  </ConceptCard>
+  <ConceptCard variant="compact" title="Bộ nhớ lưu trữ" gloss="Storage" glossLang="en" icon={HardDrive}>
+
+SSD hoặc HDD giữ tệp đã được ghi thành công để mở lại sau khi tắt máy. Mở một ảnh cũ lấy dữ liệu từ nơi lưu; ghi một bản mới tạo hoặc cập nhật tệp.
+
+  </ConceptCard>
+</ConceptGrid>
+
+<LearningCallout variant="example" locale="vi">
+
+Bạn xoay ảnh rồi thấy đúng chiều ngay. Điều đó xác nhận phần hiển thị đã đổi, không xác nhận đã **ghi** bản mới. Nếu yêu cầu là lưu bản đã xoay, hãy lưu một bản sao rồi **đọc lại** đúng tệp vừa tạo. Tính năng tự lưu, nếu có, cần kiểm riêng.
+
+</LearningCallout>
 
 ## Đọc một quan sát mẫu
 
-Các số dưới đây là ví dụ minh họa, không phải số đo của máy bạn.
+Chỉ số cùng xuất hiện trong một tiện ích không có nghĩa chúng đo cùng thứ. Bảng này dùng số giả lập: bạn mở cùng một bộ ảnh, thấy hoạt động đọc/ghi nhiều hơn trong lần B nhưng chưa biết tác vụ nào tạo ra phần chênh lệch.
 
-| Nhìn thấy                                                    | Đọc đúng                                              | Chưa thể nói                                         |
-| ------------------------------------------------------------ | ----------------------------------------------------- | ---------------------------------------------------- |
-| CPU lên 90% trong lúc mở ảnh, rồi về gần mức trước đó        | Bộ xử lý bận hơn trong khoảng đo                      | “CPU bị hỏng” hoặc “CPU chắc chắn là điểm nghẽn”     |
-| RAM dùng 7/8 GB; chỉ báo áp lực bộ nhớ tăng khi mở nhiều ảnh | Máy đang chịu áp lực bộ nhớ ở lần quan sát này        | “Mọi app sẽ chậm” hoặc “ứng dụng rò rỉ bộ nhớ”       |
-| Ổ 256 GB còn trống 400 MB lúc lưu một tệp lớn                | Dung lượng trống là giới hạn đáng kiểm tra            | “Ổ bị hỏng”, hay “số MB đó chắc chắn là nguyên nhân” |
-| Máy đọc/ghi mạnh trong lúc sao chép, dù ổ còn nhiều chỗ      | Hoạt động I/O đang diễn ra; khác với dung lượng trống | “Ổ đầy” chỉ vì nó đang bận                           |
+<div class="lc-table-scroll" role="region" aria-label="Đối chiếu số liệu tài nguyên giữa hai lần mở bộ ảnh mẫu" tabIndex="0">
 
-<Term
-  term="Memory pressure"
-  gloss="áp lực khi hệ thống phải xoay xở bộ nhớ"
-  locale="vi"
-/>
-hữu ích hơn việc nhìn một con số RAM đã dùng riêng lẻ. Máy có thể chủ động dùng
-RAM để giữ dữ liệu hay truy cập; dùng nhiều không tự động đồng nghĩa lỗi. Công
-cụ từng hệ điều hành có cách đo khác nhau.
+| Dữ kiện cùng máy               | Lần A          | Lần B         | Cách đọc                                                        |
+| ------------------------------ | -------------- | ------------- | --------------------------------------------------------------- |
+| Thời gian đến khi mở được ảnh  | 3 giây         | 11 giây       | Kết quả hành vi cần đối chiếu.                                  |
+| CPU toàn máy tại mốc quan sát  | 44%            | 57%           | Mức CPU đang dùng, không phải tốc độ xử lý.                     |
+| RAM đang dùng / tổng hiển thị  | 5,8 / 8 GB     | 6,1 / 8 GB    | Tử số thay đổi; mẫu số là RAM tổng, không phải chỗ trống của ổ. |
+| Chỗ trống ở ổ đang dùng        | 23 GB          | 23 GB         | Cho biết dung lượng còn lại, không cho biết ổ bận đến đâu.      |
+| Hoạt động đọc/ghi trong lúc mở | Thấp hơn lần B | Tăng cùng lúc | Ghi hoạt động, không suy ổ đầy hay hỏng.                        |
+
+</div>
+
+<LearningCallout variant="mistake" locale="vi" misconception="RAM dùng nhiều là bằng chứng máy đang thiếu RAM hoặc ứng dụng đang rò rỉ bộ nhớ.">
+
+Ghi cùng lúc hành vi của ứng dụng và chỉ số liên quan. Chẳng hạn, <Term term="Memory pressure" gloss="áp lực bộ nhớ" locale="vi" /> trên macOS phản ánh cách hệ thống đáp ứng nhu cầu bộ nhớ, không phải một ngưỡng phần trăm cố định và không phải phép đo rò rỉ. Nếu thao tác vẫn phản hồi bình thường, đừng ghi là “máy chậm” chỉ vì thấy một con số cao.
+
+</LearningCallout>
 
 ## Ghi bằng chứng theo thời điểm
 
-Ví dụ: “Với ảnh mẫu A, cửa sổ phản hồi sau khoảng 6 giây; CPU toàn máy tăng trong khoảng mở rồi giảm. Với ảnh mẫu nhỏ B, cửa sổ phản hồi trong khoảng 1 giây, cùng máy và ứng dụng.” Hãy ghi phần nào là số ước lượng, và không đổi đồng thời ảnh, máy lẫn ứng dụng khi so sánh.
+<LearningCallout variant="tester" locale="vi">
 
-Nếu lưu thất bại, ghi nơi lưu, kích thước tệp và thông báo. Không lấp đầy ổ đĩa thật để thử. Một so sánh an toàn hữu ích hơn một kết luận vội rằng phải nâng cấp máy.
+**Đã thấy:** lần B ảnh sẵn sàng sau 11 giây, công cụ báo đọc/ghi tăng trong lúc mở. **Chưa biết:** việc đọc/ghi đó có làm thao tác mở chậm hay không. Ghi liệu có tác vụ sao chép đang chạy, sau đó thử lại cùng máy, ứng dụng, tệp và thao tác khi không có lượt sao chép nền. Ghi cả lần khớp và lần không khớp giả thuyết.
 
-## Ghi nhớ
+</LearningCallout>
 
-- CPU thực hiện lệnh; RAM phục vụ công việc đang chạy; lưu trữ giữ tệp.
-- Dung lượng cho biết chứa được bao nhiêu; mức dùng và đọc/ghi trả lời những câu hỏi khác.
-- Gắn số liệu với cùng thao tác, cùng thời điểm và điều kiện đo.
+1. **Đặt mốc rõ:** bấm Mở là mốc bắt đầu; ảnh dùng được là mốc kết thúc. Nếu số giây chỉ là ước lượng, ghi rõ.
+2. **So chỉ số cùng phạm vi:** số toàn máy và số thuộc một tiến trình trả lời hai câu hỏi khác nhau. Ghi thao tác và thời điểm đi kèm.
+3. **Chỉ thay điều kiện cần kiểm:** nếu đồng thời đổi tệp, máy và phiên bản ứng dụng, bạn không thể gán chênh lệch cho riêng một yếu tố.
+
+Với lỗi khi **lưu** tệp lớn, ưu tiên ghi đúng nơi lưu, số chỗ trống, kích thước tệp và thông báo. Dung lượng thấp là điều kiện đáng kiểm tra, không phải chẩn đoán ổ hỏng. Không làm đầy ổ thật để tạo lỗi.
+
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
+
+- CPU thi hành lệnh, RAM giữ dữ liệu đang dùng, ổ giữ tệp đã ghi.
+- Tổng dung lượng, chỗ trống và hoạt động đọc/ghi là những thông tin khác nhau.
+- Kết hợp số đo với thao tác và thời điểm; giữ giả thuyết tách khỏi kết quả đã thấy.
+
+</LearningBlock>

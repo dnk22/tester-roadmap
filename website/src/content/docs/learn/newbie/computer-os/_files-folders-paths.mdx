@@ -28,71 +28,102 @@ references:
     access: "free"
     importance: "recommended"
     verifiedAt: "2026-12-13"
+  - title: "Mốc phân giải đường dẫn trên Linux"
+    url: "https://man7.org/linux/man-pages/man7/path_resolution.7.html"
+    provider: "Linux man-pages"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
+  - title: "Vì sao cách xử lý chữ hoa, chữ thường có thể khác nhau"
+    url: "https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity"
+    provider: "Microsoft Learn"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
-import pathTree from "../../../../../assets/learning/newbie/n01/path-tree.svg";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
 
-Bạn mở tệp `anh-mau.jpg` trong thư mục Tải xuống. Đồng nghiệp mở một tệp có cùng tên trong thư mục dự án nhưng không thấy cùng kết quả. Trước khi so sánh ứng dụng, hãy kiểm tra hai người có thật sự dùng cùng dữ liệu và vị trí hay không.
+Hai đồng nghiệp mở cùng chuỗi `mau/anh.jpg` trong hai dự án mẫu. Một người thấy ảnh bìa, người kia thấy biểu đồ. Trước khi báo “ứng dụng trả sai ảnh”, hãy kiểm họ đang đọc từ thư mục nào và có thật sự chỉ đến cùng một tệp không.
 
-## Mục tiêu
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
 - Phân biệt tệp, thư mục, phần mở rộng và thông tin mô tả tệp.
-- Đọc đường dẫn tuyệt đối và tương đối theo thư mục mốc.
-- Viết quan sát về đọc/ghi tệp mà không sửa hay xóa dữ liệu thật.
+- Đọc đường dẫn tuyệt đối và tương đối, không mặc định mọi môi trường áp dụng cùng quy tắc tên.
+- Ghi riêng kết quả mở và lưu bản sao mà không làm hỏng tệp gốc.
+
+</LearningBlock>
 
 ## Tên gần đúng chưa đủ
 
-**Tệp** chứa dữ liệu; **thư mục** nhóm tệp và có thể chứa thư mục khác. <Term term="File extension" gloss="phần mở rộng sau dấu chấm cuối trong tên tệp" locale="vi" /> như `.jpg` hay `.txt` thường giúp hệ điều hành hoặc ứng dụng nhận diện cách mở. Tên `bao-cao.pdf.txt` có phần mở rộng cuối là `.txt`. Một số giao diện ẩn phần mở rộng, nên hãy kiểm tra tên đầy đủ trong phần thông tin của bản mẫu.
+<Term term="File" gloss="tệp" locale="vi" /> chứa dữ liệu.
+<Term term="Folder" gloss="thư mục" locale="vi" /> tổ chức các tệp và có thể
+chứa thư mục khác. Hai thư mục có thể cùng chứa một tệp tên `anh.jpg`, nhưng tên
+đó không cho biết ảnh nằm ở đâu hoặc có nội dung gì.
 
-Đổi tên `ghi-chu.txt` thành `ghi-chu.jpg` không tự biến văn bản thành ảnh. Nếu ứng dụng cần biết định dạng, cần xem nội dung bằng công cụ phù hợp; tệp hỏng và tệp khác định dạng cũng là hai khả năng khác nhau.
+Trong tên `ke-hoach.csv.bak`, phần sau dấu chấm cuối là `.bak`. <Term term="File extension" gloss="phần mở rộng tên tệp" locale="vi" /> thường giúp nhận diện cách mở, nhưng giao diện có thể ẩn nó. Khi cần đối chiếu, hãy xem tên đầy đủ của tệp mẫu.
 
-<Term
-  term="Metadata"
-  gloss="thông tin mô tả tệp, không phải nội dung bên trong"
-  locale="vi"
-/>
-gồm kích thước và thời điểm sửa đổi. Hai tệp có cùng tên hoặc kích thước chưa
-chắc có nội dung giống nhau. Khi ghi bằng chứng, dùng tệp mẫu và không đưa đường
-dẫn chứa tên cá nhân vào báo cáo.
+<LearningCallout variant="mistake" locale="vi" misconception="Đổi phần mở rộng sang .png thì dữ liệu trong tệp tự biến thành ảnh.">
+
+Nếu bạn chỉ đổi tên `mau-toa-do.csv` thành `mau-toa-do.png`, dữ liệu bên trong không được chuyển đổi. Kiểm định dạng bằng nội dung hoặc công cụ phù hợp, không chỉ nhìn tên. “Tên có vẻ đúng” và “tệp mở được” là hai quan sát khác nhau.
+
+</LearningCallout>
+
+<Term term="Metadata" gloss="thông tin mô tả tệp" locale="vi" /> gồm những thuộc
+tính như kích thước và thời điểm sửa đổi. Chúng giúp nhận ra hai người có thể
+dùng bản khác nhau. Ngược lại, cùng tên và cùng kích thước không chứng minh hai
+bản có nội dung giống nhau.
 
 ## Đường dẫn trả lời “tệp nào, ở đâu?”
 
-<Term
-  term="Absolute path"
-  gloss="đường dẫn đầy đủ từ một mốc gốc"
-  locale="vi"
-/>
-xác định vị trí không cần biết thư mục đang đứng. Ví dụ Windows:
-`C:\TesterLab\mau\anh.jpg`. Ví dụ trên môi trường dạng Unix:
-`/tmp/testerlab/mau/anh.jpg`. Hai ví dụ chỉ minh họa cách viết, không phải đường
-dẫn bạn phải có.
+<Term term="Absolute path" gloss="đường dẫn tuyệt đối" locale="vi" /> chỉ vị trí
+từ gốc, không phụ thuộc thư mục đang đứng. Chẳng hạn `/du-an/a/mau/anh.jpg` bắt
+đầu ở gốc `/` trên hệ thống dạng Unix; `C:\du-an\a\mau\anh.jpg` bắt đầu ở gốc ổ
+C trên Windows. Đây là đường dẫn mẫu, không phải vị trí phải tạo trên thiết bị.
 
-<Term
-  term="Relative path"
-  gloss="đường dẫn được đọc từ một thư mục mốc"
-  locale="vi"
-/>
-như `mau/anh.jpg` khi mốc là `testerlab/`. Đổi mốc thì kết quả đổi, dù chuỗi bạn
-viết giống hệt. Sơ đồ dùng tên chung, không phải dữ liệu thật.
+<Term term="Relative path" gloss="đường dẫn tương đối" locale="vi" /> bắt đầu từ
+một **mốc**. Trong hai dự án dưới đây, `mau/anh.jpg` giống nhau, nhưng từ
+`/du-an/a` và `/du-an/b` nó trỏ đến hai vị trí khác nhau.
 
-<img
-  src={pathTree.src}
-  width="360"
-  height="192"
-  alt="Thư mục testerlab chứa thư mục mau, bên trong có anh.jpg. Từ testerlab, đường dẫn tương đối là mau/anh.jpg."
-/>
+<Figure caption="Đọc cùng đoạn mau/anh.jpg từ hai thư mục mốc a và b. Một đoạn giống nhau không đồng nghĩa cùng tệp.">
 
-Dấu phân cách, ký tự được phép và cách phân biệt chữ hoa/thường tùy hệ thống tệp, thiết lập và ứng dụng. Không giả định `Anh.jpg` và `anh.jpg` luôn trỏ cùng tệp, cũng không khẳng định mọi máy cùng hệ điều hành đều xử lý hai tên đó giống nhau.
+```text
+/du-an/
+├── a/       ← mốc A
+│   └── mau/
+│       └── anh.jpg
+└── b/       ← mốc B
+    └── mau/
+        └── anh.jpg
+```
+
+</Figure>
+
+Khi báo lỗi, ghi **mốc + đoạn tương đối** hoặc ghi đường dẫn đầy đủ đã ẩn danh. Đừng đoán `Anh.jpg` và `anh.jpg` luôn là một hay luôn là hai tệp khác nhau: kết quả phụ thuộc hệ thống tệp, thiết lập và cách ứng dụng tra tên ở nơi đang thử.
 
 ## Đọc được không đồng nghĩa ghi được
 
-Một trình xem có thể mở ảnh từ thư mục bạn được phép đọc nhưng không ghi bản xuất vào thư mục đó. Nơi lưu còn ít dung lượng, đường dẫn không tồn tại hay tên không hợp lệ cũng có thể làm thao tác ghi thất bại.
+Đọc hỏi “ứng dụng lấy được dữ liệu từ **nguồn** không?”; ghi hỏi “ứng dụng tạo hoặc cập nhật được dữ liệu ở **đích** không?”. Thư mục đích có thể không tồn tại, không cho ghi hoặc thiếu chỗ, dù nguồn mở bình thường.
 
-Với một thư mục mẫu bạn sở hữu, ghi riêng: bước mở, bước lưu bản sao, tên tệp, nơi lưu, dung lượng trống nếu liên quan và thông báo thấy được. “Mở ảnh thành công; Lưu bản sao vào thư mục mẫu báo không tìm thấy vị trí” rõ hơn “tệp bị hỏng”. Không ghi đè lên bản gốc để thử.
+<LearningCallout variant="tester" locale="vi">
 
-## Ghi nhớ
+**Quan sát:** từ dự án mẫu A, mở `mau/anh.jpg` thành công; xuất bản sao ở `xuat/anh-thu.jpg` báo “Không tìm thấy vị trí”. **Điều cần kiểm:** mốc của đường dẫn xuất và việc thư mục đích có tồn tại. Ghi nguyên văn thông báo, rồi thử lưu một bản sao ở nơi mẫu đã biết tồn tại và được phép ghi. Không sửa hay ghi đè ảnh gốc.
 
-- Phần mở rộng là dấu hiệu về tên, không phải bằng chứng định dạng.
-- Đường dẫn tương đối cần mốc; quy tắc tên tệp phụ thuộc môi trường.
-- Vị trí, đọc, ghi và dung lượng cần được ghi nhận riêng.
+</LearningCallout>
+
+Trong ghi nhận, giữ phần vị trí cần để lặp lại ca thử, thay tên tài khoản, máy và thư mục cá nhân bằng giá trị mẫu. Nếu báo lỗi ghi, không biến câu “có thể do đích không ghi được” thành câu “tệp ảnh bị hỏng”.
+
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
+
+- Phần mở rộng là dấu hiệu từ tên, không xác nhận định dạng thực.
+- Đường dẫn tương đối chỉ rõ vị trí khi biết thư mục mốc.
+- Mở nguồn và lưu ở đích là hai kết quả; hãy thử bằng bản sao và ghi điều đã quan sát.
+
+</LearningBlock>
