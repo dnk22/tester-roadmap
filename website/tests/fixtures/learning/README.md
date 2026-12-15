@@ -13,3 +13,5 @@ Check wrapping at narrow widths as well as the constrained Vietnamese fallback s
 For ConceptComparison, use two ConceptCards in a ConceptGrid, with meaningful labels rather than color alone.
 Use Markdown paragraphs directly in slots: HTML paragraph tags around multiline Markdown can create nested paragraphs and stray margins.
 Check real lessons in the normal preview too. The normal build must not contain these routes or sample text.
+
+For v1.2, verify the Scenario icon/title share one row with full-width prose below, native objective dots do not overlap wrapped text, Definition has a common leading edge, and structured Common Mistake labels display red X / green check icons while preserving 16/8/16px spacing. Compare subtle accent backgrounds and icon tiles in both themes. The same components are used in the normal site.

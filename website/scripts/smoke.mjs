@@ -114,6 +114,45 @@ async function assertLearningBlockLayout(page, go) {
   );
   if (!lesson) return;
   assert.equal((await go(lesson.path)).status(), 200);
+  const scenario = await page.locator(".lc-callout-scenario").evaluate((box) => {
+    const [header, body] = box.children;
+    const h = header.getBoundingClientRect();
+    const b = body.getBoundingClientRect();
+    return {
+      iconInHeader: Boolean(header.querySelector("svg")),
+      aligned: Math.abs(h.left - b.left) < 1,
+      fullWidth: Math.abs(h.width - b.width) < 1,
+      below: b.top >= h.bottom,
+    };
+  });
+  assert.ok(Object.values(scenario).every(Boolean), "Scenario layout");
+  const objectives = page.locator(".lc-block-objectives li");
+  assert.ok((await objectives.count()) > 0);
+  assert.ok(
+    await objectives.evaluateAll((items) =>
+      items.every(
+        (item) =>
+          getComputedStyle(item).listStyleType === "disc" &&
+          getComputedStyle(item, "::before").content === "none" &&
+          getComputedStyle(item, "::after").content === "none",
+      ),
+    ),
+    "Objectives use native dots without pseudo-element overlays",
+  );
+  assert.ok(
+    await page.locator(".lc-definition").evaluateAll((definitions) =>
+      definitions.every((box) => {
+        const term = box.querySelector("dt").getBoundingClientRect();
+        const description = box
+          .querySelector("dd > :first-child")
+          .getBoundingClientRect();
+        return Math.abs(term.left - description.left) < 1;
+      }),
+    ),
+    "Definition term and explanation share a leading edge",
+  );
+  assert.equal(await page.locator(".lc-mistake-icon").count(), 1);
+  assert.equal(await page.locator(".lc-correction-icon").count(), 1);
   const spacing = await page.locator(".lc-callout-mistake").evaluate((box) => {
     const [header, misconception, correction] = box.children;
     const gap = (before, after) =>
