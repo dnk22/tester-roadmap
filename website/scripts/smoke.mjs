@@ -106,6 +106,46 @@ async function assertTitlePanel(page, customTitle, path) {
   }
 }
 
+async function assertConceptCardAlignment(page, go) {
+  const lesson = release.routes.find(
+    (route) =>
+      route.kind === "lesson" &&
+      route.id === "newbie-n01-computers-hardware-software",
+  );
+  if (!lesson) return;
+  assert.equal((await go(lesson.path)).status(), 200);
+  const grids = page.locator(".lc-concept-grid");
+  assert.ok((await grids.count()) > 0);
+  for (const grid of await grids.all()) {
+    const cards = await grid.locator(":scope > .lc-card").evaluateAll((nodes) =>
+      nodes.map((card) => {
+        const { left, top, bottom } = card.getBoundingClientRect();
+        return {
+          left,
+          top,
+          bottom,
+          margin: getComputedStyle(card).marginBlock,
+        };
+      }),
+    );
+    assert.ok(cards.length >= 2);
+    for (const [index, card] of cards.entries()) {
+      assert.equal(card.margin, "0px", "Only the grid supplies card spacing");
+      const previous = cards[index - 1];
+      if (previous && card.left > previous.left) {
+        assert.ok(
+          Math.abs(card.top - previous.top) < 1,
+          "Same row: aligned tops",
+        );
+        assert.ok(
+          Math.abs(card.bottom - previous.bottom) < 1,
+          "Same row: aligned bottoms",
+        );
+      }
+    }
+  }
+}
+
 try {
   for (const width of widths) {
     const context = await browser.newContext({
@@ -262,7 +302,9 @@ try {
       await page.emulateMedia({ reducedMotion: "no-preference" });
       const openAccount = async () => {
         if (!(await page.locator("#site-account").isVisible()))
-          await page.locator(".account-dropdown > [data-dropdown-trigger]").click();
+          await page
+            .locator(".account-dropdown > [data-dropdown-trigger]")
+            .click();
       };
       await openAccount();
       await page.getByRole("button", { name: "Theme", exact: true }).click();
@@ -281,6 +323,7 @@ try {
       await page.emulateMedia({ colorScheme: "light" });
       await page.locator('html[data-theme="light"]').waitFor();
     }
+    await assertConceptCardAlignment(page, go);
     assert.deepEqual(errors, [], `runtime errors at width ${width}`);
     await context.close();
     console.log(
