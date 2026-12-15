@@ -1,4 +1,4 @@
-# Engineering — Coding Conventions v1.7
+# Engineering — Coding Conventions v1.8
 
 ## 1. Design principles
 
@@ -67,3 +67,6 @@ Use narrow domain repository interfaces, shared hooks/services and resolved auth
 ## 12. BE-02 physical database and API contracts
 
 Follow the five normative v1.2 appendices linked from BE-02 spec. PostgreSQL snake_case, TEXT+CHECK, UUID, UTC, named constraints; no unilateral table/column/type/default/key/index or API signature changes. IndexedDB testerlab-data v1 exact 15 stores; shared DTO/repository mapping. Explicit api schema grants, owner RLS, security-invoker reads, least-privilege private write functions, per-user transaction lock and compact idempotency receipts, one-shot signup proof. Separate database CI, reproducible versioned migrations, local validation and architect review before verified DEV apply; no hosted reset or PROD. BE-02.1–.9 are integrated; follow separate approved follow-ups, including BE-02.10 for runtime finalization. No full engines/CMS.
+
+## 13. Shared Dropdown and Select conventions (PO approved 2026-12-15 ICT)
+Follow [Shared Dropdown & Select Architecture v1.0](../sources/specifications/shared-dropdown-select-architecture.md) DS-01–12. Component First: existing Astro Dropdown is action/navigation; shared controlled React Select is custom value selection. Shared CSS/tokens and compatible utilities, no feature-local duplicate popups, no UI primitive importing feature code. Use accessible select-only combobox/listbox semantics, keyboard/focus, adaptive placement, disabled/empty states and mobile touch/overlay testing. Native radio/checkbox/button and untouched native selects remain valid; for authorized new/redesigned product custom selects the shared core is mandatory. No blanket migration, dependency addition or scope expansion. The specific DS rules supersede generic native-first wording for custom value selection only.
