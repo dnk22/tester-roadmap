@@ -1,5 +1,6 @@
 ---
-import { ArrowLeft, Bookmark } from "@lucide/astro";
+import { Bookmark } from "@lucide/astro";
+import ContentFooterNav from "../../../components/layout/ContentFooterNav.astro";
 import IconButton from "../../../components/ui/IconButton.astro";
 import { t } from "../../../i18n/messages.ts";
 import type { Locale } from "../../../i18n/locales.ts";
@@ -115,12 +116,14 @@ const { presentation, contentLocale, related } = detail;
     {locale}
     {contentLocale}
   />
-  <footer lang={locale}>
-    <a href={detail.breadcrumb.areaHref}>
-      <ArrowLeft size={16} aria-hidden="true" />
-      {t("practiceCatalogReturn", locale)}
-    </a>
-  </footer>
+  <ContentFooterNav
+    {locale}
+    label={t("canonicalPractice", locale)}
+    back={{
+      href: detail.breadcrumb.areaHref,
+      label: t("practiceCatalogReturn", locale),
+    }}
+  />
 </article>
 <style>
   .practice-detail {
@@ -147,18 +150,5 @@ const { presentation, contentLocale, related } = detail;
   }
   #practice-workspace {
     margin: 0 0 1rem;
-  }
-  footer {
-    margin-block-start: 2rem;
-    border-block-start: 1px solid var(--tl-border);
-    padding-block-start: 1rem;
-  }
-  footer a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-block-size: 2.75rem;
-    color: var(--tl-link);
-    font-weight: 500;
   }
 </style>
