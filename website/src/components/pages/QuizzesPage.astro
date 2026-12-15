@@ -1,4 +1,13 @@
 ---
+import {
+  Shuffle,
+  Layers,
+  CircleQuestionMark,
+  CircleX,
+  Bookmark,
+  ArrowRight,
+  ClipboardCheck,
+} from "@lucide/astro";
 import LocalizedPage from "./LocalizedPage.astro";
 import { localeFromPath } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
@@ -9,7 +18,9 @@ import CustomQuizRoute from "../../features/quiz/integration/QuizRoute.tsx";
 const locale = localeFromPath(Astro.url.pathname);
 Astro.locals.canonicalArea = "quizzes";
 const { releaseRegistry } = await loadCanonicalSite();
-const taxonomy = catalogTaxonomy(releaseRegistry, locale);
+const taxonomy = catalogTaxonomy(releaseRegistry, locale, {
+  markFallback: true,
+});
 ---
 
 <LocalizedPage
@@ -20,5 +31,16 @@ const taxonomy = catalogTaxonomy(releaseRegistry, locale);
     tableOfContents: false,
   }}
 >
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <Shuffle id="qs-RANDOM" />
+      <Layers id="qs-ALL" />
+      <CircleQuestionMark id="qs-UNANSWERED" />
+      <CircleX id="qs-INCORRECT" />
+      <Bookmark id="qs-BOOKMARKED" />
+      <ArrowRight id="qs-arrow" />
+      <ClipboardCheck id="qs-summary" />
+    </defs>
+  </svg>
   <CustomQuizRoute {taxonomy} {locale} client:load />
 </LocalizedPage>

@@ -12,22 +12,25 @@ const locale = localeFromPath(path);
 const canonical =
   Astro.locals.canonicalArea && canonicalSections[Astro.locals.canonicalArea];
 const learningPage = Astro.locals.learningPage ?? Astro.locals.practicePage;
+const mobileOnly = Astro.locals.canonicalArea === "quizzes";
 const hasToc =
   Astro.locals.canonicalArea === "learn" && !!Astro.locals.starlightRoute.toc;
 ---
 
-<div class="content-toolbar">
-  <button
-    type="button"
-    class="shell-icon left-toggle"
-    data-toggle-left
-    aria-label={t("sectionMenu", locale)}
-    data-ui-aria="sectionMenu"
-    aria-controls="starlight__sidebar"
-    aria-expanded="true"
-  >
-    <PanelLeft size={18} aria-hidden="true" />
-  </button>
+<div class:list={["content-toolbar", { "mobile-only": mobileOnly }]}>
+  {!mobileOnly && (
+    <button
+      type="button"
+      class="shell-icon left-toggle"
+      data-toggle-left
+      aria-label={t("sectionMenu", locale)}
+      data-ui-aria="sectionMenu"
+      aria-controls="starlight__sidebar"
+      aria-expanded="true"
+    >
+      <PanelLeft size={18} aria-hidden="true" />
+    </button>
+  )}
   <button
     type="button"
     class="shell-icon mobile-menu"
@@ -55,18 +58,20 @@ const hasToc =
       </nav>
     ) : null}
   </div>
-  <button
-    type="button"
-    class="shell-icon right-toggle"
-    data-toggle-right
-    aria-label={t("infoPanel", locale)}
-    data-ui-aria="infoPanel"
-    aria-controls="content-panel"
-    aria-expanded="true"
-    hidden
-  >
-    <PanelRight size={18} aria-hidden="true" />
-  </button>
+  {!mobileOnly && (
+    <button
+      type="button"
+      class="shell-icon right-toggle"
+      data-toggle-right
+      aria-label={t("infoPanel", locale)}
+      data-ui-aria="infoPanel"
+      aria-controls="content-panel"
+      aria-expanded="true"
+      hidden
+    >
+      <PanelRight size={18} aria-hidden="true" />
+    </button>
+  )}
   {hasToc && (
     <Dropdown id="mobile-toc" label={t("toc", locale)} class="mobile-toc">
       <List slot="trigger" size={20} aria-hidden="true" />
@@ -144,6 +149,11 @@ const hasToc =
     border-color: var(--tl-header-border);
     border-radius: 10px;
     background: var(--tl-header-bg);
+  }
+  @media (width >= 1024px) {
+    .mobile-only {
+      display: none;
+    }
   }
   @media (width < 1024px) {
     .content-toolbar {

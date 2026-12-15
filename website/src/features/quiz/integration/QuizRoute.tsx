@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../../../i18n/locales.ts";
-import { t } from "../../../i18n/messages.ts";
+import { t, type MessageKey } from "../../../i18n/messages.ts";
 import {
   createCatalogFilterResolver,
   type CatalogTaxonomy,
@@ -104,13 +104,25 @@ function ConnectedQuizCatalog({
   locale: Locale;
 }) {
   const [start, setStart] = useState<QuizCatalogStart | QuizCatalogResume>();
-  const [replacement, setReplacement] = useState<{
-    mode: QuizCatalogStart["mode"];
-    attemptId?: string;
-  }>();
+  const [visible, setVisible] = useState(false);
+  const [failure, setFailure] = useState<MessageKey>();
+  const used = useRef(false);
+  function launch(value: QuizCatalogStart | QuizCatalogResume) {
+    if (!host.session.fence.isCurrent()) return;
+    used.current = true;
+    applied.current = location.href;
+    setFailure(undefined);
+    setStart(value);
+  }
+  const [initialMode, setInitialMode] = useState<QuizCatalogStart["mode"]>();
+  const resolver = useMemo(
+    () => createCatalogFilterResolver(taxonomy),
+    [taxonomy],
+  );
+  const applied = useRef("");
   const attempts = useMemo(
     () => ({
-      replacement,
+      initialMode,
       saved: async (intent: QuizCatalogResume) => {
         const response = await host.session.read(intent);
         if (!response.ok) return response;
@@ -118,71 +130,98 @@ function ConnectedQuizCatalog({
         return {
           ok: true as const,
           value: draft
-            ? { attemptId: draft.attemptId, count: draft.questions.length }
+            ? {
+                attemptId: draft.attemptId,
+                count: draft.questions.length,
+                answered: draft.questions.filter(
+                  (q) => draft.answers[q.questionId]?.length,
+                ).length,
+                pending: draft.submissionState === "SUBMIT_PENDING",
+              }
             : null,
         };
       },
-      resume: (intent: QuizCatalogResume) => {
-        used.current = true;
-        setStart(intent);
-      },
+      resume: launch,
     }),
-    [host.session, replacement],
+    [host.session, initialMode],
   );
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const hint = takeQuizLocaleResume(host.session.fence.generation);
-    const selection = createCatalogFilterResolver(taxonomy).parse(
-      new URL(location.href).searchParams,
-    );
+    const selection = resolver.parse(new URL(location.href).searchParams);
     if (
       hint?.identity.purpose === "CUSTOM_QUIZ" &&
       selection.ok &&
       hint.identity.scope.scopeId === selection.scope.scopeId &&
       hint.identity.scope.scopeType === selection.scope.scopeType
     )
-      setStart({
+      launch({
         purpose: "CUSTOM_QUIZ",
         scope: hint.identity.scope,
         mode: hint.identity.mode,
         resumeOnly: true,
         expectedAttemptId: hint.attemptId,
       });
-  }, [host, taxonomy]);
-  const used = useRef(false);
+  }, [host, resolver]);
   useEffect(() => {
-    if (used.current) ref.current?.focus();
-  }, [start]);
+    if (used.current && (visible || !start)) ref.current?.focus();
+  }, [visible, start]);
+  function back() {
+    setInitialMode(start?.mode);
+    setVisible(false);
+    setStart(undefined);
+  }
   return (
     <div ref={ref} tabIndex={-1}>
-      {start ? (
-        <>
-          <QuizAttemptView
-            host={host}
-            start={start}
-            locale={locale}
-            immediate
-            onBack={() => {
-              setReplacement(undefined);
-              setStart(undefined);
-            }}
-            freshCatalogFor={(attemptId) => {
-              setReplacement({ mode: start.mode, attemptId });
-              setStart(undefined);
-            }}
-          />
-        </>
-      ) : (
+      {!visible && (
         <QuizCatalog
           taxonomy={taxonomy}
           locale={locale}
           reader={host.session.catalog}
           ownerEpoch={host.session.fence.generation}
           attempts={attempts}
-          onStart={(value) => {
-            used.current = true;
-            setStart(value);
+          onStart={launch}
+          opening={!!start}
+          failure={failure}
+          dismissFailure={() => setFailure(undefined)}
+        />
+      )}
+      {start && (
+        <QuizAttemptView
+          host={host}
+          start={start}
+          locale={locale}
+          immediate
+          onBack={back}
+          onHistoryChange={async (flush, current) => {
+            const changed = () => {
+              const selection = resolver.parse(
+                new URLSearchParams(location.search),
+              );
+              return (
+                !selection.ok ||
+                selection.scope.scopeId !== start.scope.scopeId ||
+                selection.scope.scopeType !== start.scope.scopeType
+              );
+            };
+            if (!changed()) return;
+            const safe = await flush();
+            if (!current() || !changed() || !host.session.fence.isCurrent())
+              return;
+            if (safe) back();
+            else history.pushState(history.state, "", applied.current);
           }}
+          freshCatalogFor={back}
+          onSetupResult={
+            visible
+              ? undefined
+              : (message) => {
+                  if (message) {
+                    setFailure(message);
+                    setStart(undefined);
+                  } else setVisible(true);
+                }
+          }
         />
       )}
     </div>

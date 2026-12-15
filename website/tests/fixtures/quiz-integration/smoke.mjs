@@ -460,19 +460,23 @@ try {
 
     await page.goto(preview.url + "/quizzes/");
     await ready();
-    const mode = page.getByLabel("Chế độ ôn tập", { exact: true });
-    const count = page.getByLabel("Số câu hỏi", { exact: true });
+    const mode = (value) =>
+      page.locator(`input[name="mode"][value="${value}"]`);
+    const count = page.locator('input[name="count"][value="5"]');
     const customStart = page.getByRole("button", {
       name: "Bắt đầu ôn tập",
       exact: true,
     });
     async function five(customMode, expectedIds) {
-      await mode.selectOption(customMode);
-      await count.selectOption("5");
+      await mode(customMode).check();
+      await count.check();
       await customStart.click();
       await page.locator(".quiz-question-header").waitFor();
       const draft = (await table(page, "quizDrafts")).find(
-        ({ mode, purpose }) => mode === customMode && purpose === "CUSTOM_QUIZ",
+        ({ mode, purpose, scope }) =>
+          mode === customMode &&
+          purpose === "CUSTOM_QUIZ" &&
+          scope.scopeType === "GLOBAL",
       );
       assert.equal(draft?.questions.length, 5);
       if (expectedIds)
@@ -485,7 +489,114 @@ try {
         .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
         .click();
     }
+    const capture = async (name) => {
+      const dir = process.env.QUIZ_VISUAL_DIR;
+      if (!dir) return;
+      await mkdir(dir, { recursive: true });
+      await page.screenshot({ path: join(dir, name + ".png") });
+    };
+    await page.locator(".qs-counts").waitFor();
+    assert.equal(
+      await page.locator('input[name="count"]:checked').inputValue(),
+      "10",
+    );
+    for (const width of [320, 390, 768, 1007, 1008, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 1020 });
+      await page.waitForFunction(() => document.fonts.status === "loaded");
+      const layout = await page.evaluate(() => {
+        const bounds = (selector) =>
+          document.querySelector(selector).getBoundingClientRect();
+        return {
+          width: bounds(".quiz-catalog").width,
+          summary: bounds(".qs-summary").width,
+          fixed:
+            getComputedStyle(document.querySelector(".qs-action")).position ===
+            "fixed",
+          overflow: document.documentElement.scrollWidth > innerWidth,
+          toolbar: bounds(".content-toolbar").height > 0,
+        };
+      });
+      assert.equal(layout.fixed, layout.width < 960);
+      if (!layout.fixed) assert.equal(layout.summary, 320);
+      assert.equal(layout.toolbar, width < 1024);
+      assert.equal(layout.overflow, false);
+      assert.equal(
+        await page
+          .locator("#starlight__sidebar, #content-panel, .catalog-topics")
+          .count(),
+        0,
+      );
+      assert.equal(await page.locator("main h1").count(), 1);
+      assert.equal(await page.locator(".qs-action button").count(), 1);
+      await capture("setup-" + width);
+    }
+    await page.setViewportSize({ width: 390, height: 840 });
+    const topic = page.getByRole("combobox", { name: "Chủ đề", exact: true });
+    await topic.click();
+    const topics = page.getByRole("listbox", { name: "Chủ đề", exact: true });
+    await topics.waitFor();
+    await capture("setup-scope-open");
+    const availableTopic = topics.getByRole("option", { selected: false });
+    const chosenTopic = await availableTopic.innerText();
+    await availableTopic.click();
+    assert.equal(new URL(page.url()).search, "");
+    await customStart.click();
+    await page.locator(".quiz-question-header").waitFor();
+    assert.equal(new URL(page.url()).search, "?domain=stable-topic-id");
+    await pick();
+    await page.evaluate(() => {
+      location.hash = "_top";
+    });
+    await page.goBack();
+    await page.locator(".quiz-option input:checked").waitFor();
+    await page.goBack();
+    await page.locator(".qs-counts").waitFor();
+    assert.equal(new URL(page.url()).search, "");
+    await page.goForward();
+    await page.locator(".qs-saved").waitFor();
+    assert.equal(await topic.innerText(), chosenTopic);
+    await topic.click();
+    await topics.waitFor();
+    assert.equal(
+      await topics.getByRole("option", { selected: true }).innerText(),
+      chosenTopic,
+    );
+    await topic.press("Escape");
+    await page.goBack();
+    await page.locator(".qs-counts").waitFor();
     await five("RANDOM");
+    const newSession = page.getByRole("button", {
+      name: "Làm lượt mới",
+      exact: true,
+    });
+    await newSession.click();
+    const modal = page.getByRole("dialog");
+    await modal.waitFor();
+    await capture("setup-replace");
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await modal.evaluate((el) => el.contains(document.activeElement)),
+    );
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Escape");
+    await modal.waitFor({ state: "hidden" });
+    assert.ok(await newSession.evaluate((el) => el === document.activeElement));
+    const customId = async () =>
+      (await table(page, "quizDrafts")).find(
+        (d) =>
+          d.purpose === "CUSTOM_QUIZ" &&
+          d.mode === "RANDOM" &&
+          d.scope.scopeType === "GLOBAL",
+      )?.attemptId;
+    const original = await customId();
+    assert.ok(original);
+    await newSession.click();
+    await modal.getByRole("button", { name: "Làm lượt mới" }).click();
+    await page.locator(".quiz-question-header").waitFor();
+    assert.ok(await customId());
+    assert.notEqual(await customId(), original);
+    assert.equal(await page.locator(".quiz-catalog").count(), 0);
+    await page.getByRole("button", { name: "Về bộ lọc ôn tập" }).click();
     const answered = (await table(page, "guestQuestionProgress")).map(
       ({ questionId }) => questionId,
     );
@@ -493,7 +604,7 @@ try {
       "UNANSWERED",
       questions.map(({ id }) => id).filter((id) => !answered.includes(id)),
     );
-    await mode.selectOption("ALL");
+    await mode("ALL").check();
     await customStart.click();
     await pick("b");
     await page
@@ -502,7 +613,9 @@ try {
     catalogOffline = true;
     await page.reload();
     await ready();
-    await page.getByLabel("Chế độ ôn tập", { exact: true }).selectOption("ALL");
+    await mode("ALL").check();
+    await page.getByText(/Chưa đọc được số câu hỏi/).waitFor();
+    assert.ok(await newSession.isDisabled());
     await page
       .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: false })
       .click();
@@ -545,13 +658,11 @@ try {
     );
     await page.goto(preview.url + otherScope);
     await ready();
-    await page
-      .getByRole("combobox", { name: "Quiz mode", exact: true })
-      .waitFor();
+    await page.getByRole("group", { name: "Quiz mode", exact: true }).waitFor();
     assert.equal(await page.locator(".quiz-question-header").count(), 0);
     await page.goto(preview.url + "/quizzes/");
     await ready();
-    await page.getByLabel("Chế độ ôn tập", { exact: true }).selectOption("ALL");
+    await mode("ALL").check();
     await page
       .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: false })
       .click();

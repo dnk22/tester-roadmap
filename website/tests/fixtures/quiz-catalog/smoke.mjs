@@ -33,10 +33,18 @@ try {
         ([method, arg]) => window.quizCatalogFixture[method](arg),
         [method, arg],
       );
+    const choose = async (name, option) => {
+      await page.getByRole("combobox", { name, exact: true }).click();
+      await page
+        .getByRole("listbox", { name, exact: true })
+        .getByRole("option", { name: option, exact: true })
+        .click();
+    };
     const reading = page.getByRole("status");
     const start = page.getByRole("button", { name: "Bắt đầu ôn tập" });
-    const mode = page.getByLabel("Chế độ ôn tập");
-    const count = page.getByLabel("Số câu hỏi", { exact: true });
+    const mode = (value) =>
+      page.locator(`input[name="mode"][value="${value}"]`);
+    const count = page.locator('input[name="count"]:checked');
     const ready = () => page.waitForFunction(() => window.quizCatalogFixture);
     const waitCount = (value) =>
       reading.getByText(String(value), { exact: true }).waitFor();
@@ -79,13 +87,18 @@ try {
       assert.ok(await start.isDisabled());
     }
 
-    await page.getByRole("button", { name: "Xóa bộ lọc" }).click();
+    await page.getByRole("button", { name: "Đặt lại" }).click();
     await waitCount(205);
     assert.deepEqual(
       (await control("requests")).map(({ scope }) => scope),
       [{ scopeType: "GLOBAL", scopeId: "global" }],
     );
-    await page.getByRole("link", { name: "Chủ đề Một" }).click();
+    assert.equal(new URL(page.url()).search, "?module=m-two&lesson=l-one");
+    await start.click();
+    assert.equal(new URL(page.url()).search, "");
+    await choose("Chủ đề", "Chủ đề Một");
+    assert.equal(new URL(page.url()).search, "");
+    await start.click();
     await waitCount(12);
     assert.equal(new URL(page.url()).search, "?domain=d-one");
     await page.goBack();
@@ -94,35 +107,33 @@ try {
     await waitCount(12);
     assert.equal(new URL(page.url()).search, "?domain=d-one");
 
-    await page.getByLabel("Chương", { exact: true }).selectOption("m-one");
-    await page.getByLabel("Bài học", { exact: true }).selectOption("l-one");
+    await choose("Chương", "Chương Một");
+    await choose("Bài học", "Bài Một");
     await waitCount(12);
     await control("hold");
-    await mode.selectOption("BOOKMARKED");
+    await mode("BOOKMARKED").check();
     await page.waitForFunction(() => window.quizCatalogFixture.pending());
     assert.ok(await start.isDisabled());
-    await page.getByLabel("Chủ đề", { exact: true }).selectOption("d-two");
+    await choose("Chủ đề", "Chủ đề Hai");
     await waitCount(7);
-    assert.equal(new URL(page.url()).search, "?domain=d-two");
+    assert.equal(new URL(page.url()).search, "?domain=d-one");
     assert.equal(await control("aborted"), true);
     await control("release");
     await waitCount(7);
     assert.equal(await reading.getByText("1", { exact: true }).count(), 0);
 
     await control("hold");
-    await mode.selectOption("INCORRECT");
+    await mode("INCORRECT").check();
     await page.waitForFunction(() => window.quizCatalogFixture.pending());
     await control("swap");
     await waitCount(3);
     assert.equal(await control("aborted"), true);
     await control("release");
     await waitCount(3);
-    assert.ok(
-      await start.isDisabled(),
-      "numeric count 10 may not be lowered automatically",
-    );
-    await count.selectOption("ALL");
+    assert.equal(await count.inputValue(), "ALL");
+    assert.equal(await page.locator(".qs-counts label").count(), 1);
     await start.click();
+    assert.equal(new URL(page.url()).search, "?domain=d-two");
     assert.deepEqual((await control("starts")).at(-1), {
       purpose: "CUSTOM_QUIZ",
       scope: { scopeType: "DOMAIN", scopeId: "d-two" },
@@ -131,7 +142,7 @@ try {
       revision: "9007199254740994",
     });
 
-    await mode.selectOption("UNANSWERED");
+    await mode("UNANSWERED").check();
     await waitCount(17);
     await control("fail", "CONTENT_VERSION_MISMATCH");
     await reading.getByText(/Ngân hàng câu hỏi đã thay đổi/).waitFor();
@@ -141,31 +152,140 @@ try {
     await reading.getByText(/Nội dung chưa đồng bộ/).waitFor();
     assert.ok(await start.isDisabled());
     await control("fail", undefined);
-    await page.getByLabel("Chương", { exact: true }).selectOption("m-two");
-    await page.getByLabel("Bài học", { exact: true }).selectOption("l-three");
-    await mode.selectOption("BOOKMARKED");
+    await choose("Chương", "Chương Hai");
+    await choose("Bài học", "Bài Ba");
+    await mode("BOOKMARKED").check();
     await reading.getByText(/Không có câu hỏi phù hợp/).waitFor();
     await waitCount(0);
     assert.ok(await start.isDisabled());
-    await mode.selectOption("ALL");
-    await page.getByRole("button", { name: "Xóa bộ lọc" }).click();
+    assert.equal(await page.locator(".qs-counts").count(), 0);
+    const trigger = page.locator(".qs-trigger");
+    await trigger.hover();
+    await trigger.focus();
+    assert.match(
+      await trigger.evaluate(
+        (element) =>
+          document.getElementById(element.getAttribute("aria-describedby"))
+            .textContent,
+      ),
+      /Không có câu hỏi phù hợp/,
+    );
+    await page.keyboard.press("Enter");
+    await page
+      .locator(".catalog-form")
+      .evaluate((form) => form.requestSubmit());
+    assert.equal((await control("starts")).length, 3);
+    await mode("ALL").check();
+    await page.getByRole("button", { name: "Đặt lại" }).click();
     await waitCount(206);
     await reading.getByText(/tối đa 200 câu khác nhau/).waitFor();
     assert.equal(await count.inputValue(), "ALL");
-    assert.ok(await count.isDisabled());
+    assert.equal(await page.locator(".qs-counts label").count(), 1);
     await start.click();
     const starts = await control("starts");
     assert.equal(
       starts.length,
-      2,
+      4,
       "start is never executed by URL, history, mode or refresh",
     );
-    assert.deepEqual(starts[1].scope, {
+    assert.deepEqual(starts[3].scope, {
       scopeType: "GLOBAL",
       scopeId: "global",
     });
-    assert.equal(starts[1].count, "ALL");
+    assert.equal(starts[3].count, "ALL");
 
+    await mode("RANDOM").check();
+    for (const value of [80, 48, 24, 8, 3, 0, 200, 201]) {
+      await control("available", value);
+      await waitCount(value);
+      const marks = [5, 10, 20, 30, 50].filter((n) => n <= value).map(String);
+      if (value) marks.push("ALL");
+      assert.deepEqual(
+        await page
+          .locator(".qs-counts input")
+          .evaluateAll((nodes) => nodes.map((n) => n.value)),
+        marks,
+      );
+      if (value === 80)
+        await page.locator('input[name="count"][value="50"]').check();
+      if ([48, 24, 8, 3].includes(value))
+        assert.equal(await count.inputValue(), "ALL");
+      assert.equal(await start.isDisabled(), value === 0);
+    }
+    await control("fail", "NETWORK_ERROR");
+    await reading.getByText(/Chưa đọc được/).waitFor();
+    assert.equal(await page.locator(".qs-counts").count(), 0);
+    assert.ok(await start.isDisabled());
+    await page.getByRole("button", { name: "Đọc lại" }).click();
+    await control("fail", undefined);
+    await waitCount(201);
+    await choose("Chủ đề", "Chủ đề Hai");
+    await page.goto(url + "/learn/");
+    await page.goBack();
+    await ready();
+    await waitCount(205);
+    assert.equal(
+      await page
+        .getByRole("combobox", { name: "Chủ đề", exact: true })
+        .innerText(),
+      "Tất cả",
+    );
+    const scope = page.getByRole("combobox", { name: "Chủ đề", exact: true });
+    assert.equal(await scope.innerText(), "Tất cả");
+    const chapter = page.getByRole("combobox", { name: "Chương", exact: true });
+    assert.ok(await chapter.isDisabled());
+    const list = page.getByRole("listbox", { name: "Chủ đề", exact: true });
+    const numStarts = (await control("starts")).length;
+    const numReads = (await control("requests")).length;
+    await scope.click();
+    await list.waitFor();
+    assert.equal(await list.getAttribute("data-keyboard-active"), null);
+    const selectedOption = list.getByRole("option", { selected: true });
+    assert.ok(
+      await selectedOption.evaluate((option) => {
+        const panel = option.closest('[role="listbox"]');
+        const row = option.getBoundingClientRect();
+        const bounds = panel.getBoundingClientRect();
+        const styles = getComputedStyle(option);
+        return (
+          Math.abs(row.left - bounds.left - panel.clientLeft) < 1 &&
+          Math.abs(row.width - panel.clientWidth) < 1 &&
+          styles.outlineStyle === "none" &&
+          styles.borderTopLeftRadius === "0px" &&
+          getComputedStyle(option.querySelector("svg")).visibility === "visible"
+        );
+      }),
+    );
+    await scope.press("Escape");
+    await scope.focus();
+    await scope.press("Enter");
+    await list.waitFor();
+    assert.notEqual(await list.getAttribute("data-keyboard-active"), null);
+    assert.equal(await scope.getAttribute("aria-expanded"), "true");
+    await scope.press("End");
+    assert.notEqual(
+      await scope.getAttribute("aria-activedescendant"),
+      await list.getByRole("option", { selected: true }).getAttribute("id"),
+    );
+    assert.equal((await control("requests")).length, numReads);
+    await scope.press("Escape");
+    assert.equal(await scope.getAttribute("aria-expanded"), "false");
+    assert.ok(await scope.evaluate((el) => document.activeElement === el));
+    await scope.press("c");
+    await list.waitFor();
+    await scope.press("h");
+    await scope.press("Enter");
+    assert.equal(await scope.innerText(), "Chủ đề Một");
+    assert.ok(await chapter.isEnabled());
+    assert.equal(new URL(page.url()).search, "");
+    assert.equal((await control("starts")).length, numStarts);
+    await scope.press("Space");
+    await scope.press("Home");
+    await scope.press("Tab");
+    assert.equal(await scope.innerText(), "Chủ đề Một");
+    assert.ok(await chapter.evaluate((el) => document.activeElement === el));
+    await choose("Chủ đề", "Tất cả");
+    assert.ok(await chapter.isDisabled());
     const mobile = await browser.newPage({
       viewport: { width: 320, height: 740 },
       isMobile: true,
@@ -184,6 +304,98 @@ try {
     await mobile.keyboard.press("Tab");
     assert.ok(
       await mobile.evaluate(() => document.activeElement?.tagName !== "BODY"),
+    );
+    await mobile.setViewportSize({ width: 320, height: 670 });
+    const state = (method, arg) =>
+      mobile.evaluate(
+        ([method, arg]) => window.selectFixture[method](arg),
+        [method, arg],
+      );
+    await mobile.getByRole("button", { name: "Open Select fixture" }).tap();
+    const dialog = mobile.getByRole("dialog", { name: "Select fixture" });
+    const select = dialog.getByRole("combobox", { name: "Shared choice" });
+    const options = dialog.getByRole("listbox", { name: "Shared choice" });
+    assert.equal(await select.getAttribute("aria-describedby"), "sample-help");
+    const commits = dialog.locator("[data-commits]");
+    assert.equal(await select.innerText(), "Choose a value");
+    await select.tap();
+    await options.waitFor();
+    const selectBox = await select.boundingBox();
+    const optionsBox = await options.boundingBox();
+    assert.ok(optionsBox.y + optionsBox.height < selectBox.y);
+    assert.ok(
+      optionsBox.width >= selectBox.width - 1 &&
+        optionsBox.x >= 8 &&
+        optionsBox.x + optionsBox.width <= 312,
+    );
+    assert.ok(optionsBox.height < 400 && optionsBox.height > 44);
+    const disabledOption = options.getByRole("option", {
+      name: "Disabled option",
+    });
+    assert.ok(await disabledOption.isDisabled());
+    const disabledBox = await disabledOption.boundingBox();
+    await mobile.touchscreen.tap(
+      disabledBox.x + disabledBox.width / 2,
+      disabledBox.y + disabledBox.height / 2,
+    );
+    assert.equal(await commits.innerText(), "0");
+    assert.equal(await select.getAttribute("aria-expanded"), "true");
+    await select.press("Home");
+    await select.press("ArrowDown");
+    const active = async () =>
+      options
+        .getByRole("option", { name: /^Option 1 with/ })
+        .getAttribute("id");
+    assert.equal(
+      await select.getAttribute("aria-activedescendant"),
+      await active(),
+    );
+    await select.press("End");
+    assert.ok(await options.evaluate((el) => el.scrollTop > 0));
+    assert.ok(
+      await options
+        .getByRole("option", { name: /^Option 35 with/ })
+        .evaluate((el) => {
+          const row = el.getBoundingClientRect(),
+            list = el.closest('[role="listbox"]').getBoundingClientRect();
+          return row.bottom <= list.bottom && row.top >= list.top;
+        }),
+    );
+    await select.press("Escape");
+    await options.waitFor({ state: "hidden" });
+    assert.ok(await dialog.isVisible());
+    assert.ok(await select.evaluate((el) => el === document.activeElement));
+    await select.tap();
+    await options.getByRole("option", { name: "All", exact: true }).tap();
+    assert.equal(await select.innerText(), "All");
+    assert.equal(await commits.innerText(), "1");
+    await select.tap();
+    await options.getByRole("option", { name: "All", exact: true }).tap();
+    assert.equal(await commits.innerText(), "1");
+    await select.tap();
+    await state("lastOnly");
+    await options.waitFor({ state: "hidden" });
+    assert.equal(await select.innerText(), "Choose a value");
+    assert.equal(await commits.innerText(), "1");
+    await state("reset");
+    await select.tap();
+    await state("setDisabled", true);
+    await options.waitFor({ state: "hidden" });
+    assert.ok(await select.isDisabled());
+    await state("setDisabled", false);
+    await state("empty");
+    assert.ok(await select.isDisabled());
+    await state("setValue", "value-2");
+    await state("reset");
+    assert.match(await select.innerText(), /^Option 3 with/);
+    await select.tap();
+    await dialog.getByRole("button", { name: "After select" }).tap();
+    await options.waitFor({ state: "hidden" });
+    assert.equal(await commits.innerText(), "1");
+    await dialog.getByRole("button", { name: "Close fixture" }).tap();
+    await dialog.waitFor({ state: "hidden" });
+    console.log(
+      "PASS shared Select controlled contract, modal focus layer, narrow long list flip/scroll/wrap, touch, disabled/empty and dynamic invalidation.",
     );
     console.log(
       "PASS Quiz Catalog normalized direct lesson URL, duplicate/archived/mismatched no-request, Back/Forward, cascades, stale group/owner fencing, five modes, bounded ALL, explicit start, and 320px Chromium.",
