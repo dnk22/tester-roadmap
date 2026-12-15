@@ -73,6 +73,7 @@ pg_as_owner() {
   docker exec --user postgres -i "$TESTERLAB_BROWSER_DB_CONTAINER" \
     psql -XAtq -v ON_ERROR_STOP=1 -h /var/run/postgresql -U postgres -d postgres "$@"
 }
+bash supabase/ci/check-integrated-migrations.sh
 migrations=(supabase/migrations/*.sql)
 # The integrated Web Core baseline has 21 migrations. Future reviewed
 # forward migrations must be replayed too; never silently ignore a suffix.
