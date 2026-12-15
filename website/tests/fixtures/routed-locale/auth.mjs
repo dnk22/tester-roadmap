@@ -97,11 +97,17 @@ try {
     await go("/en/login/?returnTo=" + encodeURIComponent("/en/register/"));
     await page.waitForURL(preview.url + "/en/");
     await page.getByRole("button", { name: "Account", exact: true }).click();
-    await page.getByRole("button", { name: "Sign out", exact: true }).click();
-    await page.waitForURL(preview.url + "/en/");
-    const account = page.locator("#site-account");
-    if (!(await account.isVisible()))
-      await page.locator(".account-dropdown > [data-dropdown-trigger]").click();
+    // Sign-out reloads the current URL. waitForURL alone can resolve before it.
+    await Promise.all([
+      page.waitForEvent(
+        "framenavigated",
+        (frame) =>
+          frame === page.mainFrame() && frame.url() === preview.url + "/en/",
+      ),
+      page.getByRole("button", { name: "Sign out", exact: true }).click(),
+    ]);
+    await page.getByRole("button", { name: "Account", exact: true }).click();
+    const account = page.locator("#site-account:popover-open");
     await account.getByRole("link", { name: "Sign in", exact: true }).waitFor();
     assert.equal(logins, 1);
     assert.equal(logouts, 1);
