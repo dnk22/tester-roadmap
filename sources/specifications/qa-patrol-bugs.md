@@ -44,3 +44,17 @@
 
 - Retest (15/12/2026, phiên QA 20:08 ICT): Hosted DEV `5866be22b4d3359eecc00aba8d83999a0642dffa`, deployment `dpl_Fp8icnaZvGXacAvGdhDPWwVkcFjm`. Cùng hiện tượng nay được xác nhận trong Quiz nhúng cuối [Bài 1: Máy tính, phần cứng và phần mềm](https://tester-lab-dev.vercel.app/learn/newbie/computer-os/computers-hardware-software/), Chrome desktop 1363 × 936, VI, Guest.
 - Tái hiện 2/2: dùng mục lục đến mục “4. Data (Dữ liệu)” rồi tải lại. Dưới “Kiểm tra kiến thức” thoáng hiện “Câu hỏi cho phần này chưa có sẵn.” trong DOM; sau đó thông báo tự mất và nút “Bắt đầu kiểm tra” xuất hiện, khả dụng mà không cần tải lại lần nữa. Quan sát DOM trước/sau, không đo thời lượng hiển thị chính xác và không nộp Quiz.
+
+### QA-0004 — Guest không thể bắt đầu Quiz khi nội dung báo chưa đồng bộ
+- Found: 16/12/2026, 02:08–02:10 ICT; Hosted DEV `baed5084deff697858939bb7483d845d900caaf0`, deployment `dpl_G7UwGSFKgAey75gn67745yPCNce3`.
+- Area / URL: [Quiz nhúng Bài 1](https://tester-lab-dev.vercel.app/learn/newbie/computer-os/computers-hardware-software/), [Quiz chương N01](https://tester-lab-dev.vercel.app/learn/newbie/computer-os/quiz/) và [Ôn tập](https://tester-lab-dev.vercel.app/quizzes/).
+- Environment: Chrome desktop 1363 × 936, Guest, VI, giao diện sáng/tối.
+- Severity: High (chặn bắt đầu cả ba luồng đã thử trên DEV).
+- Steps to reproduce:
+  1. Mở Bài 1, cuộn đến “Kiểm tra kiến thức” và chọn “Bắt đầu kiểm tra”.
+  2. Mở Quiz chương N01, chọn “Bắt đầu kiểm tra”.
+  3. Mở Ôn tập, để phạm vi “Tất cả” và chế độ “Ngẫu nhiên”, rồi chờ trang kiểm tra số câu. Khi nút bắt đầu không khả dụng, chọn “Đọc lại”.
+- Expected result: Với nội dung đã phát hành, Guest có thể bắt đầu và thấy câu hỏi đầu tiên.
+- Actual result: Cả ba luồng báo “Nội dung chưa đồng bộ. Chưa thể bắt đầu.”; không vào được câu đầu. Ôn tập hiển thị số câu “—” và vô hiệu hóa “Bắt đầu ôn tập”. Khác QA-0003, trạng thái này không tự hết trong các lượt thử.
+- Reproduction: 2/2 trên mỗi luồng, kể cả sau tải lại hoặc chọn “Đọc lại”.
+- Evidence: Thông báo và trạng thái nút quan sát trực tiếp trong Chrome; không kiểm thử tài khoản đăng nhập hoặc thiết bị di động.
