@@ -41,3 +41,6 @@
 - Actual result: Hai trang Quiz thoáng báo “Câu hỏi cho phần này chưa có sẵn.”; trang Thực hành báo “Không gian thực hành chưa sẵn sàng.”. Không cần can thiệp, thông báo tự biến mất; Quiz có thể bắt đầu, bộ lọc N01 báo 72 câu và bài thực hành hiển thị các ô quan sát.
 - Reproduction: 2/2 lượt điều hướng kiểm tra lại trên mỗi tuyến.
 - Evidence: Hai bản chụp cây trợ năng trước và sau khi tải của từng tuyến xác nhận nội dung thông báo và trạng thái nút; đã nộp Quiz chương và lưu được ghi chú mẫu trên cùng deployment.
+
+- Retest (15/12/2026, phiên QA 20:08 ICT): Hosted DEV `5866be22b4d3359eecc00aba8d83999a0642dffa`, deployment `dpl_Fp8icnaZvGXacAvGdhDPWwVkcFjm`. Cùng hiện tượng nay được xác nhận trong Quiz nhúng cuối [Bài 1: Máy tính, phần cứng và phần mềm](https://tester-lab-dev.vercel.app/learn/newbie/computer-os/computers-hardware-software/), Chrome desktop 1363 × 936, VI, Guest.
+- Tái hiện 2/2: dùng mục lục đến mục “4. Data (Dữ liệu)” rồi tải lại. Dưới “Kiểm tra kiến thức” thoáng hiện “Câu hỏi cho phần này chưa có sẵn.” trong DOM; sau đó thông báo tự mất và nút “Bắt đầu kiểm tra” xuất hiện, khả dụng mà không cần tải lại lần nữa. Quan sát DOM trước/sau, không đo thời lượng hiển thị chính xác và không nộp Quiz.
