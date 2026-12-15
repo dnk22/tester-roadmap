@@ -86,7 +86,9 @@ export default function PracticeCatalog({
           : undefined;
   return (
     <div className="practice-catalog not-content" lang={locale}>
+      {/* The URL owns restored scope; native history must not replay unsubmitted controls. */}
       <form
+        autoComplete="off"
         onSubmit={(event) => {
           event.preventDefault();
           apply();

@@ -203,7 +203,9 @@ export default function QuizCatalog({
 
   return (
     <div className="quiz-catalog not-content" lang={locale}>
+      {/* The URL owns restored scope; native history must not replay unsubmitted controls. */}
       <form
+        autoComplete="off"
         className="catalog-form"
         onSubmit={(event) => {
           event.preventDefault();

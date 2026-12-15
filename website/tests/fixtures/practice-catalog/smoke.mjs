@@ -223,6 +223,50 @@ try {
     await verifyLinks([firstPath, secondPath, bothPath, nonePath]);
     assert.deepEqual(noBackend, []);
 
+    // Browsers can restore a select's previous native value on Back without a
+    // change event. Both the visible cascade and the next Apply must agree
+    // with the committed URL, not the abandoned draft from before navigation.
+    const chapter = page.getByLabel("Chương", { exact: true });
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const appliedChapter of ["", "stable-chapter-id"]) {
+        const committed =
+          url +
+          "/practice/?domain=stable-topic-id" +
+          (appliedChapter ? "&module=" + appliedChapter : "") +
+          "#_top";
+        await page.goto(committed);
+        await verifyLinks([firstPath, secondPath, bothPath, nonePath]);
+        assert.equal(await chapter.inputValue(), appliedChapter);
+        const draftChapter = appliedChapter ? "" : "stable-chapter-id";
+        await chapter.selectOption(draftChapter);
+        assert.equal(await chapter.inputValue(), draftChapter);
+        assert.equal(await lesson.isEnabled(), Boolean(draftChapter));
+        assert.equal(page.url(), committed);
+        await results.locator("a").first().click();
+        await page.waitForURL(url + firstPath);
+        await page.goBack();
+        await verifyLinks([firstPath, secondPath, bothPath, nonePath]);
+        const assertCommitted = async () => {
+          assert.equal(page.url(), committed);
+          assert.equal(await chapter.inputValue(), appliedChapter);
+          assert.equal(await lesson.isEnabled(), Boolean(appliedChapter));
+          assert.equal(
+            await lesson.locator("option").count(),
+            appliedChapter ? 3 : 1,
+          );
+        };
+        await assertCommitted();
+        await apply.click();
+        await assertCommitted();
+        await page.goForward();
+        await page.waitForURL(url + firstPath);
+        await page.goBack();
+        await verifyLinks([firstPath, secondPath, bothPath, nonePath]);
+        await assertCommitted();
+      }
+    }
+
     await page.goto(url + firstPath);
     assert.equal(
       await page
