@@ -13,6 +13,7 @@
 - Actual result: Công tắc trên Sign in và hai công tắc trên Sign up đều có tên tiếng Việt “Hiện mật khẩu”.
 - Reproduction: 2/2 tuyến EN được thử.
 - Evidence: Cây trợ năng của Chromium: `checkbox Description: Hiện mật khẩu, Value: 0`; các tiêu đề xung quanh là “Sign in to continue learning” và “Create your TesterLab account”.
+- Retest (16/12/2026, 04:13–04:15 ICT): Hosted DEV `baed5084deff697858939bb7483d845d900caaf0`, deployment `dpl_G7UwGSFKgAey75gn67745yPCNce3`; Chrome desktop 1363 × 936, EN, sáng, Guest. Cả 3/3 công tắc trên hai tuyến bắt đầu với tên “Hiện mật khẩu” ngay cả sau khi form dùng được. Khi bật rồi tắt, đúng công tắc vừa thao tác lần lượt đổi thành “Hide password” và “Show password”; Confirm password vẫn tiếng Việt nếu chỉ thao tác ở Password. Tải lại 2/2 tuyến đưa tên về “Hiện mật khẩu” dù tài liệu vẫn `lang=en`. Chức năng hiện/ẩn mật khẩu hoạt động; không nhập thông tin.
 
 ### QA-0002 — Hộp tìm kiếm tiếng Việt thông báo kết quả bằng tiếng Anh
 - Found: 15/12/2026, khoảng 00:19 ICT; Hosted DEV `af9509426bb1c428dfa1802a824f418ce7bf0fbe`, deployment `dpl_FBK6XimBF4kbwtU8sf4WgMJ5rvtz`.
