@@ -143,7 +143,12 @@ function projectMarkdown(root: MarkdownNode): QuizMarkdownNode[] {
           element("table", [
             element("thead", [row(header, "th")]),
             ...(body.length
-              ? [element("tbody", body.map((item) => row(item, "td")))]
+              ? [
+                  element(
+                    "tbody",
+                    body.map((item) => row(item, "td")),
+                  ),
+                ]
               : []),
           ]),
         ];
