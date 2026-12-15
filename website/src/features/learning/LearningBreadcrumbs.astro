@@ -48,7 +48,9 @@ const CurrentIcon = content.entry.kind === "lesson" ? FileText : Folder;
     >
       <li class="first-crumb">
         {first.href ? (
-          <a href={first.href} lang={first.locale}>{first.title}</a>
+          <a href={first.href} lang={first.locale}>
+            {first.title}
+          </a>
         ) : (
           <span lang={first.locale}>{first.title}</span>
         )}
@@ -120,7 +122,9 @@ const CurrentIcon = content.entry.kind === "lesson" ? FileText : Folder;
       const trigger = compact?.querySelector<HTMLButtonElement>(
         "[data-dropdown-trigger]",
       );
-      const panel = compact?.querySelector<HTMLElement>("[data-dropdown-panel]");
+      const panel = compact?.querySelector<HTMLElement>(
+        "[data-dropdown-panel]",
+      );
       if (!full || !compact || !trigger || !panel) continue;
 
       function update() {

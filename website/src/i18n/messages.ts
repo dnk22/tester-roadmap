@@ -369,10 +369,7 @@ export const messages = {
   pdf: ["Bản PDF trên GitHub", "PDF on GitHub"],
   roadmapTitle: ["Lộ trình Manual Tester", "Manual Tester roadmap"],
   github: ["Mã nguồn trên GitHub", "Source on GitHub"],
-  footer: [
-    "TesterLab · Tự học Testing",
-    "TesterLab · Self-study Testing",
-  ],
+  footer: ["TesterLab · Tự học Testing", "TesterLab · Self-study Testing"],
   prev: ["Bài trước:", "Previous:"],
   next: ["Bài tiếp theo:", "Next:"],
   notFound: ["Không tìm thấy trang", "Page not found"],

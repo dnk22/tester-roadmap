@@ -146,7 +146,10 @@ try {
             references: [
               {
                 title: "Fixture lesson",
-                url: seed.lessonId === "stable-first" ? reading : chapter + "interactive/",
+                url:
+                  seed.lessonId === "stable-first"
+                    ? reading
+                    : chapter + "interactive/",
                 type: "internal",
                 provider: "TesterLab",
                 language: "vi",
@@ -188,7 +191,9 @@ try {
     };
     const switchLocale = async (source, target, path) => {
       if (!(await page.locator("#site-account").isVisible()))
-        await page.locator(".account-dropdown > [data-dropdown-trigger]").click();
+        await page
+          .locator(".account-dropdown > [data-dropdown-trigger]")
+          .click();
       await page.getByRole("button", { name: source, exact: true }).click();
       await page.locator(`a[data-select-locale="${target}"]`).click();
       await page.waitForURL(preview.url + path);
@@ -261,7 +266,9 @@ try {
       true,
     );
     assert.equal(
-      await lessonBox.getByRole("link", { name: "Ôn thêm", exact: true }).count(),
+      await lessonBox
+        .getByRole("link", { name: "Ôn thêm", exact: true })
+        .count(),
       0,
     );
     const startHeight = (await lessonBox.boundingBox()).height;
@@ -270,10 +277,15 @@ try {
     await page.locator(".quiz-question-header").waitFor();
     assert.equal(await lessonBox.locator(".lesson-quiz-navigator").count(), 1);
     assert.equal(await lessonBox.locator(".quiz-nav-slot").count(), 0);
-    assert.equal(await lessonBox.locator(".quiz-footer .quiz-carousel").count(), 1);
+    assert.equal(
+      await lessonBox.locator(".quiz-footer .quiz-carousel").count(),
+      1,
+    );
     assert.equal(await lessonBox.locator(".quiz-compact-position").count(), 1);
     assert.equal(
-      await lessonBox.getByRole("link", { name: "Ôn thêm", exact: true }).count(),
+      await lessonBox
+        .getByRole("link", { name: "Ôn thêm", exact: true })
+        .count(),
       0,
     );
     assert.equal(
@@ -284,12 +296,17 @@ try {
       "định dạng",
     );
     await pick();
-    await lessonBox.locator('.quiz-compact-position[data-status="answered"]').waitFor();
+    await lessonBox
+      .locator('.quiz-compact-position[data-status="answered"]')
+      .waitFor();
     assert.doesNotMatch(
       await lessonBox.locator(".quiz-compact-position").innerText(),
       /✓/u,
     );
-    assert.equal(await lessonBox.locator(".quiz-footer-actions .quiz-carousel").count(), 1);
+    assert.equal(
+      await lessonBox.locator(".quiz-footer-actions .quiz-carousel").count(),
+      1,
+    );
     await page.evaluate(() => localStorage.setItem("fixture-offline", "1"));
     await submit();
     await page.getByRole("button", { name: "Thử nộp lại" }).waitFor();
@@ -355,10 +372,28 @@ try {
       await moreLesson.getAttribute("href"),
       "/quizzes/?domain=stable-topic-id&module=stable-chapter-id&lesson=stable-first",
     );
-    assert.equal(await lessonBox.locator(".quiz-footer-actions .quiz-primary-actions a").count(), 1);
-    assert.equal(await lessonBox.locator(".quiz-header .quiz-result-badge").count(), 1);
-    assert.equal(await lessonBox.locator('.quiz-compact-position[data-status="correct"]').count(), 1);
-    assert.equal(await lessonBox.locator('.quiz-option[data-feedback="correct"] > .quiz-option-status').count(), 1);
+    assert.equal(
+      await lessonBox
+        .locator(".quiz-footer-actions .quiz-primary-actions a")
+        .count(),
+      1,
+    );
+    assert.equal(
+      await lessonBox.locator(".quiz-header .quiz-result-badge").count(),
+      1,
+    );
+    assert.equal(
+      await lessonBox
+        .locator('.quiz-compact-position[data-status="correct"]')
+        .count(),
+      1,
+    );
+    assert.equal(
+      await lessonBox
+        .locator('.quiz-option[data-feedback="correct"] > .quiz-option-status')
+        .count(),
+      1,
+    );
     await lessonBox.locator(".quiz-review-lesson a").waitFor();
     assert.equal(
       await lessonBox.locator(".quiz-review-lesson a").innerText(),
@@ -370,16 +405,27 @@ try {
       1,
     );
     assert.equal(
-      await lessonBox.locator(".quiz-feedback-badge").evaluateAll((badges) =>
-        badges.every((badge) => getComputedStyle(badge).borderTopWidth === "0px"),
-      ),
+      await lessonBox
+        .locator(".quiz-feedback-badge")
+        .evaluateAll((badges) =>
+          badges.every(
+            (badge) => getComputedStyle(badge).borderTopWidth === "0px",
+          ),
+        ),
       true,
     );
     assert.equal(
-      await lessonBox.locator('.lesson-reference-row[href="https://example.com/documentation"]').count(),
+      await lessonBox
+        .locator(
+          '.lesson-reference-row[href="https://example.com/documentation"]',
+        )
+        .count(),
       1,
     );
-    assert.equal(await lessonBox.locator('[data-feedback="correct"]').count(), 1);
+    assert.equal(
+      await lessonBox.locator('[data-feedback="correct"]').count(),
+      1,
+    );
     assert.equal(
       (await table(page, "guestLessonProgress"))[0]?.status,
       "COMPLETED",
@@ -406,7 +452,9 @@ try {
     await quizzed();
     assert.equal(gradeCalls, 2);
     assert.equal(
-      await page.getByRole("link", { name: "Ôn thêm", exact: true }).getAttribute("href"),
+      await page
+        .getByRole("link", { name: "Ôn thêm", exact: true })
+        .getAttribute("href"),
       "/quizzes/?domain=stable-topic-id&module=stable-chapter-id",
     );
 

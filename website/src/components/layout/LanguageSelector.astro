@@ -23,7 +23,9 @@ const switchPlan = await loadLocaleSwitch(path, other);
   >
     <Fragment slot="trigger">
       <Globe size={16} aria-hidden="true" />
-      <span class="preference-label"><UiText k="language" /></span>
+      <span class="preference-label">
+        <UiText k="language" />
+      </span>
       <span data-locale-code>{locale.toUpperCase()}</span>
       <ChevronDown size={16} aria-hidden="true" class="language-chevron" />
     </Fragment>

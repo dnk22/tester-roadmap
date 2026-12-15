@@ -123,7 +123,8 @@ const showNav = !home;
     color: var(--tl-header-active-text);
   }
   .tools :global(.tl-dropdown-item-icon),
-  .tools :global(.tl-dropdown-item[aria-pressed="true"] .tl-dropdown-item-icon) {
+  .tools
+    :global(.tl-dropdown-item[aria-pressed="true"] .tl-dropdown-item-icon) {
     flex-basis: 20px;
     height: 20px;
     border: 0;
@@ -182,9 +183,7 @@ const showNav = !home;
     .project-header:not(.home) :global(.brand) {
       font-size: 13px;
     }
-    .project-header:not(.home)
-      .brand-group
-      :global(.drawer-trigger) {
+    .project-header:not(.home) .brand-group :global(.drawer-trigger) {
       width: 36px;
     }
     .tools {

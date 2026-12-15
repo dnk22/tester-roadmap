@@ -73,11 +73,15 @@ const draft = status === "draft";
     </div>
     <div class="lesson-header-divider" aria-hidden="true"></div>
     <div class="lesson-title">
-      <h1 id="_top" lang={content.contentLocale}>{title}</h1>
+      <h1 id="_top" lang={content.contentLocale}>
+        {title}
+      </h1>
       {content.isFallback && (
         <p class="lesson-fallback">{t("learningInVietnamese", locale)}</p>
       )}
-      <p class="lesson-description" lang={content.contentLocale}>{description}</p>
+      <p class="lesson-description" lang={content.contentLocale}>
+        {description}
+      </p>
     </div>
     {!draft && (
       <>
@@ -142,7 +146,9 @@ const draft = status === "draft";
   }
   .lesson-header-grid {
     display: grid;
-    grid-template-columns: minmax(0, max-content) minmax(0, max-content) minmax(0, 1fr) 36px;
+    grid-template-columns:
+      minmax(0, max-content) minmax(0, max-content) minmax(0, 1fr)
+      36px;
     align-items: center;
     gap: 8px;
   }
