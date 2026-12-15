@@ -6,7 +6,8 @@ import type { TargetQuizSession } from "./quizSession.ts";
 
 export function useQuizBookmarks(
   session: TargetQuizSession,
-  draft: TargetQuizDraft | undefined,
+  draft:
+    Pick<TargetQuizDraft, "ownerKey" | "questions" | "attemptId"> | undefined,
 ) {
   const [saved, setSaved] = useState<{
     attemptId: string;

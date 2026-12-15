@@ -31,6 +31,7 @@ const { id, label, align = "end", class: className } = Astro.props;
   </div>
 </div>
 <script>
+  import { positionPopover } from "./positionPopover.ts";
   for (const root of document.querySelectorAll<HTMLElement>(
     "[data-dropdown]",
   )) {
@@ -40,13 +41,7 @@ const { id, label, align = "end", class: className } = Astro.props;
     const panel = root.querySelector<HTMLElement>("[data-dropdown-panel]");
     if (!trigger || !panel) continue;
     const position = () => {
-      const rect = trigger.getBoundingClientRect();
-      const width = Math.min(panel.offsetWidth || 264, innerWidth - 24);
-      const left =
-        panel.dataset.align === "start" ? rect.left : rect.right - width;
-      panel.style.left = `${Math.max(12, Math.min(left, innerWidth - width - 12))}px`;
-      panel.style.top = `${rect.bottom + 8}px`;
-      panel.style.maxHeight = `${Math.max(80, innerHeight - rect.bottom - 20)}px`;
+      positionPopover(trigger, panel);
     };
     panel.addEventListener("beforetoggle", () => position());
     panel.addEventListener("toggle", () => {

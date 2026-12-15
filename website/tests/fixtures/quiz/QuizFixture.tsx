@@ -50,6 +50,7 @@ export default function QuizFixture({
       <QuizWorkspace
         key={instance}
         assignment={assignment}
+        variant="standard"
         content={fixture.content}
         locale={locale}
         draft={draft}

@@ -2,7 +2,7 @@
 import { localeFromPath, pathForLocale } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
 import UiText from "../ui/UiText.astro";
-import { List, PanelLeft, PanelRight } from "@lucide/astro";
+import { Bookmark, List, PanelLeft, PanelRight } from "@lucide/astro";
 import Dropdown from "../ui/Dropdown.astro";
 import { canonicalSections } from "../../config/canonicalNavigation.ts";
 import LearningBreadcrumbs from "../../features/learning/LearningBreadcrumbs.astro";
@@ -72,6 +72,19 @@ const hasToc =
       <PanelRight size={18} aria-hidden="true" />
     </button>
   )}
+  {(mobileOnly ||
+    (Astro.locals.canonicalArea === "learn" && !learningPage)) && (
+    <>
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <List id="qw-list" />
+          <Bookmark id="qw-bookmark" />
+          <Bookmark id="qw-bookmarked" fill="currentColor" />
+        </defs>
+      </svg>
+      {!hasToc && <div data-quiz-map-slot></div>}
+    </>
+  )}
   {hasToc && (
     <Dropdown id="mobile-toc" label={t("toc", locale)} class="mobile-toc">
       <List slot="trigger" size={20} aria-hidden="true" />
@@ -91,6 +104,9 @@ const hasToc =
     position: sticky;
     inset-block-start: var(--sl-nav-height);
     z-index: 4;
+  }
+  [data-quiz-map-slot]:empty {
+    display: none;
   }
   .toolbar-breadcrumb {
     flex: 1;

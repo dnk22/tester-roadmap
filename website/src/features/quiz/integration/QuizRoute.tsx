@@ -3,6 +3,7 @@ import type { Locale } from "../../../i18n/locales.ts";
 import { t, type MessageKey } from "../../../i18n/messages.ts";
 import {
   createCatalogFilterResolver,
+  catalogFilterHref,
   type CatalogTaxonomy,
 } from "../../content/catalogFilters.ts";
 import QuizCatalog, {
@@ -15,16 +16,24 @@ import { LessonQuizCard } from "./LessonQuizCard.tsx";
 import { takeQuizLocaleResume } from "./quizLocaleResume.ts";
 import { useTargetQuizHost, type TargetQuizHost } from "./quizHost.ts";
 
+import {
+  parseWorkspace,
+  workspaceHref,
+  workspaceScopeTitle,
+} from "./workspaceRoute.ts";
+import { areaPath } from "../../content/contentRoutes.ts";
 function DesignatedConnected({
   host,
   assessment,
   locale,
   reviewHref,
+  chapterTitle,
 }: {
   host: TargetQuizHost;
   assessment: DesignatedAssessment;
   locale: Locale;
   reviewHref?: string;
+  chapterTitle?: string;
 }) {
   const [resumeAttemptId, setResumeAttemptId] = useState<string>();
   useEffect(() => {
@@ -49,6 +58,7 @@ function DesignatedConnected({
       locale={locale}
       resumeAttemptId={resumeAttemptId}
       reviewHref={reviewHref}
+      chapterTitle={chapterTitle}
     />
   );
 }
@@ -73,10 +83,12 @@ export function DesignatedQuizRoute({
   assessment,
   locale,
   reviewHref,
+  chapterTitle,
 }: {
   assessment: DesignatedAssessment;
   locale: Locale;
   reviewHref?: string;
+  chapterTitle?: string;
 }) {
   const host = useTargetQuizHost();
   return host ? (
@@ -86,6 +98,7 @@ export function DesignatedQuizRoute({
       assessment={assessment}
       locale={locale}
       reviewHref={reviewHref}
+      chapterTitle={chapterTitle}
     />
   ) : assessment.purpose === "LESSON_QUIZ" ? (
     <DesignatedLessonQuizUnavailable locale={locale} />
@@ -94,32 +107,25 @@ export function DesignatedQuizRoute({
   );
 }
 
+type CatalogProps = { taxonomy: CatalogTaxonomy; locale: Locale };
 function ConnectedQuizCatalog({
   host,
   taxonomy,
   locale,
-}: {
+  initialMode,
+}: CatalogProps & {
   host: TargetQuizHost;
-  taxonomy: CatalogTaxonomy;
-  locale: Locale;
+  initialMode?: QuizCatalogStart["mode"];
 }) {
   const [start, setStart] = useState<QuizCatalogStart | QuizCatalogResume>();
-  const [visible, setVisible] = useState(false);
   const [failure, setFailure] = useState<MessageKey>();
-  const used = useRef(false);
+  const applied = useRef("");
   function launch(value: QuizCatalogStart | QuizCatalogResume) {
-    if (!host.session.fence.isCurrent()) return;
-    used.current = true;
+    if (!host.session.fence.isCurrent() || applied.current) return;
     applied.current = location.href;
     setFailure(undefined);
     setStart(value);
   }
-  const [initialMode, setInitialMode] = useState<QuizCatalogStart["mode"]>();
-  const resolver = useMemo(
-    () => createCatalogFilterResolver(taxonomy),
-    [taxonomy],
-  );
-  const applied = useRef("");
   const attempts = useMemo(
     () => ({
       initialMode,
@@ -145,103 +151,137 @@ function ConnectedQuizCatalog({
     }),
     [host.session, initialMode],
   );
-  const ref = useRef<HTMLDivElement>(null);
+  // Never re-run the open effect from a restored page or let an obsolete
+  // completion navigate over a newer browser history selection.
   useEffect(() => {
-    const hint = takeQuizLocaleResume(host.session.fence.generation);
-    const selection = resolver.parse(new URL(location.href).searchParams);
-    if (
-      hint?.identity.purpose === "CUSTOM_QUIZ" &&
-      selection.ok &&
-      hint.identity.scope.scopeId === selection.scope.scopeId &&
-      hint.identity.scope.scopeType === selection.scope.scopeType
-    )
-      launch({
-        purpose: "CUSTOM_QUIZ",
-        scope: hint.identity.scope,
-        mode: hint.identity.mode,
-        resumeOnly: true,
-        expectedAttemptId: hint.attemptId,
-      });
-  }, [host, resolver]);
-  useEffect(() => {
-    if (used.current && (visible || !start)) ref.current?.focus();
-  }, [visible, start]);
-  function back() {
-    setInitialMode(start?.mode);
-    setVisible(false);
-    setStart(undefined);
-  }
+    const cancel = () => {
+      applied.current = "";
+      setStart(undefined);
+    };
+    window.addEventListener("popstate", cancel);
+    return () => window.removeEventListener("popstate", cancel);
+  }, []);
   return (
-    <div ref={ref} tabIndex={-1}>
-      {!visible && (
-        <QuizCatalog
-          taxonomy={taxonomy}
-          locale={locale}
-          reader={host.session.catalog}
-          ownerEpoch={host.session.fence.generation}
-          attempts={attempts}
-          onStart={launch}
-          opening={!!start}
-          failure={failure}
-          dismissFailure={() => setFailure(undefined)}
-        />
-      )}
+    <>
+      <QuizCatalog
+        taxonomy={taxonomy}
+        locale={locale}
+        reader={host.session.catalog}
+        ownerEpoch={host.session.fence.generation}
+        attempts={attempts}
+        workspaceEntry={!!initialMode}
+        onStart={launch}
+        opening={!!start}
+        failure={failure}
+        dismissFailure={() => setFailure(undefined)}
+      />
       {start && (
         <QuizAttemptView
           host={host}
           start={start}
           locale={locale}
           immediate
-          onBack={back}
-          onHistoryChange={async (flush, current) => {
-            const changed = () => {
-              const selection = resolver.parse(
-                new URLSearchParams(location.search),
-              );
-              return (
-                !selection.ok ||
-                selection.scope.scopeId !== start.scope.scopeId ||
-                selection.scope.scopeType !== start.scope.scopeType
-              );
-            };
-            if (!changed()) return;
-            const safe = await flush();
-            if (!current() || !changed() || !host.session.fence.isCurrent())
+          onSetupResult={(failure, id) => {
+            if (
+              !host.session.fence.isCurrent() ||
+              applied.current !== location.href
+            )
               return;
-            if (safe) back();
-            else history.pushState(history.state, "", applied.current);
+            const selection = createCatalogFilterResolver(taxonomy).parse(
+              new URLSearchParams(location.search),
+            );
+            if (
+              !failure &&
+              id &&
+              selection.ok &&
+              selection.scope.scopeType === start.scope.scopeType &&
+              selection.scope.scopeId === start.scope.scopeId
+            ) {
+              location.assign(
+                workspaceHref(locale, selection.filters, start.mode, id),
+              );
+              return;
+            }
+            setFailure(failure ?? "workspaceUnavailable");
+            setStart(undefined);
+            applied.current = "";
           }}
-          freshCatalogFor={back}
-          onSetupResult={
-            visible
-              ? undefined
-              : (message) => {
-                  if (message) {
-                    setFailure(message);
-                    setStart(undefined);
-                  } else setVisible(true);
-                }
-          }
         />
       )}
-    </div>
+    </>
   );
 }
 
 export default function CustomQuizRoute({
   taxonomy,
   locale,
-}: {
-  taxonomy: CatalogTaxonomy;
-  locale: Locale;
-}) {
+  workspace,
+}: CatalogProps & { workspace?: boolean }) {
   const host = useTargetQuizHost();
+  const [query, setQuery] = useState<string>();
+  useEffect(() => {
+    const restore = (event: PageTransitionEvent) => {
+      if (event.persisted) location.reload();
+    };
+    window.addEventListener("pageshow", restore);
+    if (workspace) setQuery(location.search);
+    return () => window.removeEventListener("pageshow", restore);
+  }, [workspace]);
+  const route = useMemo(
+    () =>
+      query === undefined
+        ? undefined
+        : parseWorkspace(new URLSearchParams(query), taxonomy),
+    [query, taxonomy],
+  );
+  if (workspace) {
+    if (query === undefined)
+      return (
+        <p id="_top" role="status">
+          {t("catalogLoading", locale)}
+        </p>
+      );
+    const back = route
+      ? catalogFilterHref("quizzes", route.selection, locale)
+      : areaPath("quizzes", locale);
+    if (!route || !host)
+      return (
+        <div id="_top" className="not-content">
+          <p role="status">
+            {t(
+              route ? "canonicalQuizUnavailable" : "workspaceUnavailable",
+              locale,
+            )}
+          </p>
+          <a href={back}>{t("quizBackToCatalog", locale)}</a>
+        </div>
+      );
+    const { intent, selection } = route;
+    if (intent.expectedAttemptId)
+      return (
+        <QuizAttemptView
+          key={host.session.fence.generation + intent.expectedAttemptId}
+          host={host}
+          start={intent}
+          locale={locale}
+          immediate
+          chapterTitle={workspaceScopeTitle(intent.scope, taxonomy)}
+          onBack={() => location.assign(back)}
+          freshCatalogFor={() =>
+            location.assign(
+              workspaceHref(locale, selection.filters, intent.mode),
+            )
+          }
+        />
+      );
+  }
   return host ? (
     <ConnectedQuizCatalog
       key={host.session.fence.generation}
       host={host}
       taxonomy={taxonomy}
       locale={locale}
+      initialMode={route?.intent.mode}
     />
   ) : (
     <QuizCatalog taxonomy={taxonomy} locale={locale} />

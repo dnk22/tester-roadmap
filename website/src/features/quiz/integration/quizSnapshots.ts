@@ -131,6 +131,49 @@ export function historicalQuestion(
   };
 }
 
+/** Presentation only. Never create a draft or read today's bank for a past result. */
+export function projectHistory(history: QuizHistoryDetail, locale: Locale) {
+  const answers: GuestQuizRowV2["answers"] = [];
+  const questions: TargetQuizDraft["questions"] = [];
+  for (const answer of history.answers) {
+    const rendered = historicalQuestion(answer, locale);
+    if (!answer.questionSnapshot || !rendered) return;
+    const { questionId, questionVersion } = answer;
+    const snapshot = {
+      lessonId: rendered.lessonId,
+      type: answer.questionSnapshot.type,
+      content: rendered.str,
+      options: rendered.options,
+    };
+    questions.push({ questionId, questionVersion, ...snapshot });
+    answers.push({
+      ...answer,
+      questionSnapshot: {
+        ...snapshot,
+        correctAnswerIds: rendered.correctIds,
+        explanation: rendered.explanation,
+        references: rendered.references,
+        locale: rendered.locale,
+      },
+    });
+  }
+  const row: GuestQuizRowV2 = {
+    ...history,
+    answers,
+    startedAt: new Date(history.startedAt).getTime(),
+    submittedAt: new Date(history.submittedAt).getTime(),
+  };
+  return {
+    row,
+    assignment: { questions, purpose: row.purpose, attemptId: row.id },
+    draftView: {
+      attemptId: row.id,
+      answers: Object.fromEntries(
+        answers.map((a) => [a.questionId, a.selectedAnswerIds]),
+      ),
+    },
+  };
+}
 export async function guestWorkspaceResult(
   history: GuestQuizRowV2,
   prepare: Prepare,

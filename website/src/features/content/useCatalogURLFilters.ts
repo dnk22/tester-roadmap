@@ -14,6 +14,7 @@ export function useCatalogURLFilters(
   area: FilterArea,
   locale: Locale,
   apply: "immediate" | "explicit" = "immediate",
+  preserveEntry = false,
 ) {
   const resolver = useMemo(
     () => createCatalogFilterResolver(taxonomy),
@@ -27,7 +28,7 @@ export function useCatalogURLFilters(
       const parsed = resolver.parse(
         new URLSearchParams(window.location.search),
       );
-      if (parsed.ok && parsed.normalizes)
+      if (!preserveEntry && parsed.ok && parsed.normalizes)
         setCatalogURL(area, parsed, locale, "replaceState");
       setSelection(parsed);
     };
@@ -42,7 +43,7 @@ export function useCatalogURLFilters(
       window.removeEventListener("popstate", hydrate);
       if (apply === "explicit") window.removeEventListener("pageshow", restore);
     };
-  }, [resolver, area, locale, apply]);
+  }, [resolver, area, locale, apply, preserveEntry]);
 
   function select(next: CatalogSelection) {
     if (next.ok && apply === "immediate")

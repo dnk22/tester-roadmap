@@ -38,7 +38,7 @@ const page: Props = Astro.props;
 
 {page.kind === "home" ? (
   <HomePage />
-) : page.kind === "quizzes" ? (
+) : page.kind === "quizzes" || page.kind === "workspace" ? (
   <QuizzesPage />
 ) : page.kind === "practice" ? (
   <PracticeOverviewPage />

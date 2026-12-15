@@ -3,6 +3,7 @@ import type { Locale } from "./locales.ts";
 export const englishShellPages = [
   { kind: "home", path: "/" },
   { kind: "quizzes", path: "/quizzes/" },
+  { kind: "workspace", path: "/quizzes/workspace/" },
   { kind: "practice", path: "/practice/" },
   { kind: "progress", path: "/progress/" },
   { kind: "login", path: "/login/" },

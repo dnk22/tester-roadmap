@@ -224,8 +224,9 @@ try {
         const expected = v.prefix + path;
         assert.equal((await go(expected)).status(), 200, expected);
         if (path === "/practice/" && initialMetrics.practices !== "0/0") {
-          await page.waitForURL((url) =>
-            url.pathname.startsWith(expected) && url.pathname !== expected,
+          await page.waitForURL(
+            (url) =>
+              url.pathname.startsWith(expected) && url.pathname !== expected,
           );
           await page.locator("[data-canonical-practice-view]").waitFor();
           assert.equal(await page.locator(".practice-catalog").count(), 0);

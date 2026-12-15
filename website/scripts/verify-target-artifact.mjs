@@ -17,6 +17,14 @@ const retired = new Set([
 ]);
 const oldOrIsolated =
   /demo-request-q1|demo-range-p1|demo-request-response|compare-body|data-demo-data|BE-02 Data · Demo|Demo quiz submissions|Demo practice submissions|draftkernelfixture|archivekernelfixture|draftartfixture|isolated-full-candidate-wc|historical-feedback-wc-only|wc-technical-q-/u;
+for (const prefix of ["", "en/"]) {
+  const workspace = await readFile(
+    join(dist, prefix + "quizzes/workspace/index.html"),
+    "utf8",
+  );
+  assert.match(workspace, /name="robots" content="noindex"/);
+  assert.ok(!workspace.includes("data-pagefind-body"));
+}
 let checked = 0;
 for (const file of files) {
   if (!file.isFile()) continue;

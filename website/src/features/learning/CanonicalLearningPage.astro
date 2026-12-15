@@ -116,7 +116,11 @@ if (Astro.url.pathname !== route.path)
 ---
 
 <LocalizedPage
-  frontmatter={{ title, description }}
+  frontmatter={{
+    title,
+    description,
+    ...(chapter && !headings.length ? { tableOfContents: false } : {}),
+  }}
   contentDraft={draft}
   {actualLocale}
   hasEnglish={english?.contentLocale === "en"}
@@ -190,7 +194,13 @@ if (Astro.url.pathname !== route.path)
     <div data-canonical-chapter-quiz={route.id} lang={locale}>
       {chapter?.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
       {assessment ? (
-        <DesignatedQuizRoute {assessment} {locale} {reviewHref} client:load />
+        <DesignatedQuizRoute
+          {assessment}
+          {locale}
+          {reviewHref}
+          chapterTitle={chapter?.entry.title}
+          client:load
+        />
       ) : (
         <EmptyState>
           <p>
