@@ -32,26 +32,31 @@ export function catalogTaxonomy(
     "listDomains" | "listModules" | "listLessons"
   >,
   locale: Locale,
+  options?: { markFallback: boolean },
 ): CatalogTaxonomy {
+  const label = (entry: { title: string; locale: Locale }) =>
+    options?.markFallback && entry.locale !== locale
+      ? entry.title + " (VI)"
+      : entry.title;
   const domains: CatalogTaxonomy["domains"] = [];
   const modules: CatalogTaxonomy["modules"] = [];
   const lessons: CatalogTaxonomy["lessons"] = [];
   for (const { entry: domain } of registry.listDomains(locale)) {
     domains.push({
       id: domain.id,
-      label: domain.title,
+      label: label(domain),
       description: domain.description,
     });
     for (const { entry: module } of registry.listModules(domain.id, locale)) {
       modules.push({
         id: module.id,
-        label: module.title,
+        label: label(module),
         domainId: module.domainId,
       });
       for (const { entry: lesson } of registry.listLessons(module.id, locale))
         lessons.push({
           id: lesson.id,
-          label: lesson.title,
+          label: label(lesson),
           moduleId: lesson.moduleId,
         });
     }

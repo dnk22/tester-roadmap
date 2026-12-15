@@ -460,15 +460,16 @@ try {
 
     await page.goto(preview.url + "/quizzes/");
     await ready();
-    const mode = page.getByLabel("Chế độ ôn tập", { exact: true });
-    const count = page.getByLabel("Số câu hỏi", { exact: true });
+    const mode = (value) =>
+      page.locator(`input[name="mode"][value="${value}"]`);
+    const count = page.locator('input[name="count"][value="5"]');
     const customStart = page.getByRole("button", {
       name: "Bắt đầu ôn tập",
       exact: true,
     });
     async function five(customMode, expectedIds) {
-      await mode.selectOption(customMode);
-      await count.selectOption("5");
+      await mode(customMode).check();
+      await count.check();
       await customStart.click();
       await page.locator(".quiz-question-header").waitFor();
       const draft = (await table(page, "quizDrafts")).find(
@@ -486,6 +487,29 @@ try {
         .click();
     }
     await five("RANDOM");
+    const newSession = page.getByRole("button", {
+      name: "Làm lượt mới",
+      exact: true,
+    });
+    await newSession.click();
+    const modal = page.getByRole("dialog");
+    await modal.waitFor();
+    await page.keyboard.press("Escape");
+    await modal.waitFor({ state: "hidden" });
+    assert.ok(await newSession.evaluate((el) => el === document.activeElement));
+    const customId = async () =>
+      (await table(page, "quizDrafts")).find(
+        (d) => d.purpose === "CUSTOM_QUIZ" && d.mode === "RANDOM",
+      )?.attemptId;
+    const original = await customId();
+    assert.ok(original);
+    await newSession.click();
+    await modal.getByRole("button", { name: "Làm lượt mới" }).click();
+    await page.locator(".quiz-question-header").waitFor();
+    assert.ok(await customId());
+    assert.notEqual(await customId(), original);
+    assert.equal(await page.locator(".quiz-catalog").count(), 0);
+    await page.getByRole("button", { name: "Về bộ lọc ôn tập" }).click();
     const answered = (await table(page, "guestQuestionProgress")).map(
       ({ questionId }) => questionId,
     );
@@ -493,7 +517,7 @@ try {
       "UNANSWERED",
       questions.map(({ id }) => id).filter((id) => !answered.includes(id)),
     );
-    await mode.selectOption("ALL");
+    await mode("ALL").check();
     await customStart.click();
     await pick("b");
     await page
@@ -502,7 +526,7 @@ try {
     catalogOffline = true;
     await page.reload();
     await ready();
-    await page.getByLabel("Chế độ ôn tập", { exact: true }).selectOption("ALL");
+    await mode("ALL").check();
     await page
       .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: false })
       .click();
@@ -545,13 +569,11 @@ try {
     );
     await page.goto(preview.url + otherScope);
     await ready();
-    await page
-      .getByRole("combobox", { name: "Quiz mode", exact: true })
-      .waitFor();
+    await page.getByRole("group", { name: "Quiz mode", exact: true }).waitFor();
     assert.equal(await page.locator(".quiz-question-header").count(), 0);
     await page.goto(preview.url + "/quizzes/");
     await ready();
-    await page.getByLabel("Chế độ ôn tập", { exact: true }).selectOption("ALL");
+    await mode("ALL").check();
     await page
       .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: false })
       .click();

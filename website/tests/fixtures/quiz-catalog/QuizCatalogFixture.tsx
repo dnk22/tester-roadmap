@@ -41,6 +41,7 @@ export default function QuizCatalogFixture() {
   const pending = useRef<
     { release: () => void; signal?: AbortSignal } | undefined
   >(undefined);
+  const [override, setOverride] = useState<number>();
   const [owner, setOwner] = useState("guest");
   const [failure, setFailure] = useState<Failure>();
   const read = useCallback<ReadQuizCatalog>(
@@ -76,11 +77,12 @@ export default function QuizCatalogFixture() {
           mode,
           revision: owner === "guest" ? "9007199254740993" : "9007199254740994",
           eligible:
-            mode === "BOOKMARKED" && scope.scopeId === "l-three"
+            override ??
+            (mode === "BOOKMARKED" && scope.scopeId === "l-three"
               ? 0
               : owner === "guest"
                 ? eligible
-                : eligible + 1,
+                : eligible + 1),
           topicCounts:
             scope.scopeType === "GLOBAL"
               ? new Map([
@@ -91,13 +93,14 @@ export default function QuizCatalogFixture() {
         },
       };
     },
-    [owner, failure],
+    [owner, failure, override],
   );
 
   useEffect(() => {
     const control = {
       requests: () => requests.current,
       starts: () => starts.current,
+      available: setOverride,
       hold: () => {
         hold.current = true;
       },

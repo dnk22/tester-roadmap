@@ -13,6 +13,7 @@ export function useCatalogURLFilters(
   taxonomy: CatalogTaxonomy,
   area: FilterArea,
   locale: Locale,
+  apply: "immediate" | "explicit" = "immediate",
 ) {
   const resolver = useMemo(
     () => createCatalogFilterResolver(taxonomy),
@@ -36,7 +37,8 @@ export function useCatalogURLFilters(
   }, [resolver, area, locale]);
 
   function select(next: CatalogSelection) {
-    if (next.ok) setCatalogURL(area, next, locale, "pushState");
+    if (next.ok && apply === "immediate")
+      setCatalogURL(area, next, locale, "pushState");
     setSelection(next);
   }
 
@@ -44,6 +46,9 @@ export function useCatalogURLFilters(
     selection,
     resolver,
     select,
+    commit: () => {
+      if (selection?.ok) setCatalogURL(area, selection, locale, "pushState");
+    },
     choose: (key: CatalogFilterKey, value: string) => {
       if (selection?.ok) select(resolver.choose(selection, key, value));
     },

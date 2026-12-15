@@ -36,6 +36,55 @@ export const messages = {
     "Câu hỏi cho phần này chưa có sẵn.",
     "Questions for this section are not available yet.",
   ],
+  setupTitle: ["Ôn tập kiến thức", "Review your knowledge"],
+  setupIntro: [
+    "Chọn phạm vi, chế độ và số câu hỏi cho lượt ôn tập của bạn.",
+    "Choose a scope, mode and number of questions for your quiz.",
+  ],
+  setupLesson: ["Bài học", "Lesson"],
+  setupOptions: ["Chế độ & số câu hỏi", "Mode & question count"],
+  setupSummary: ["Tóm tắt bài ôn tập", "Quiz summary"],
+  setupRandom: [
+    "Trộn ngẫu nhiên các câu hỏi trong phạm vi đã chọn.",
+    "Mix questions from your chosen scope.",
+  ],
+  setupAll: [
+    "Ôn tất cả câu hỏi trong giới hạn một lượt.",
+    "Review every question up to the attempt limit.",
+  ],
+  setupUnanswered: [
+    "Thử những câu bạn chưa trả lời.",
+    "Try questions you haven’t answered yet.",
+  ],
+  setupIncorrect: [
+    "Làm lại những câu bạn trả lời sai gần nhất.",
+    "Revisit questions you got wrong last time.",
+  ],
+  setupBookmarked: [
+    "Ôn lại những câu bạn đã đánh dấu.",
+    "Review your bookmarked questions.",
+  ],
+  setupAvailable: ["Khả dụng", "Available"],
+  setupSaved: ["Lượt đã lưu", "Saved attempt"],
+  setupReplace: ["Thay lượt đã lưu?", "Replace your saved attempt?"],
+  setupReplaceNote: [
+    "Lượt mới sẽ thay thế lượt đã lưu. Bạn sẽ không thể quay lại các câu trả lời hiện tại.",
+    "A new quiz will replace your saved attempt. You won’t be able to return to your current answers.",
+  ],
+  setupCancel: ["Hủy", "Cancel"],
+  setupOpening: ["Đang mở lượt ôn tập…", "Opening quiz…"],
+  setupDraftError: [
+    "Không thể kiểm tra lượt đã lưu. Vui lòng thử lại.",
+    "Could not check for a saved quiz. Try again.",
+  ],
+  setupDraftLoading: [
+    "Đang kiểm tra lượt đã lưu…",
+    "Checking for a saved quiz…",
+  ],
+  setupPending: [
+    "Hãy tiếp tục lượt đã lưu để kiểm tra trạng thái nộp bài.",
+    "Resume your saved quiz to check its submission status.",
+  ],
   catalogScope: ["Phạm vi câu hỏi", "Question scope"],
   catalogDomain: ["Chủ đề", "Topic"],
   catalogModule: ["Chương", "Chapter"],

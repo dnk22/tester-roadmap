@@ -459,27 +459,27 @@ try {
     "Guest lesson grade did not persist exactly five answered facts",
   );
   await go("/quizzes/");
-  const mode = page.getByLabel("Chế độ ôn tập", { exact: true });
-  const count = page.getByLabel("Số câu hỏi", { exact: true });
+  const mode = (value) => page.locator(`input[name="mode"][value="${value}"]`);
+  const count = page.locator('input[name="count"][value="5"]');
   // Wait until the connected catalog has read the current owner and bank
   // before selecting. After the mode change wait for the evaluated facts,
-  // not merely the native <select> value or a stale enabled button.
+  // not merely the native radio value or a stale enabled button.
   await page
     .locator(".quiz-catalog [role=status]")
     .getByText("40", { exact: true })
     .waitFor();
-  await mode.selectOption("UNANSWERED");
+  await mode("UNANSWERED").check();
   await page
     .locator(".quiz-catalog [role=status]")
     .getByText(String(40 - priorAnswers.size), { exact: true })
     .waitFor();
-  await count.selectOption("5");
+  await count.check();
   assert.equal(
-    await mode.inputValue(),
+    await page.locator('input[name="mode"]:checked').inputValue(),
     "UNANSWERED",
     "Catalog lost the selected mode before start",
   );
-  assert.equal(await count.inputValue(), "5");
+  assert.ok(await count.isChecked());
   await button("Bắt đầu ôn tập").click();
   await page.locator(".quiz-question-header").waitFor();
   const drafts = (await browserRows(page, "quizDrafts")).filter(

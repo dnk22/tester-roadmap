@@ -2,6 +2,7 @@
 import { withoutLocale } from "../../i18n/routing.ts";
 const { entry } = Astro.locals.starlightRoute;
 const customTitle =
+  Astro.locals.canonicalArea === "quizzes" ||
   ["/", "/login/", "/register/"].includes(withoutLocale(Astro.url.pathname)) ||
   !!Astro.locals.learningPage ||
   !!Astro.locals.practicePage;

@@ -35,8 +35,9 @@ try {
       );
     const reading = page.getByRole("status");
     const start = page.getByRole("button", { name: "Bắt đầu ôn tập" });
-    const mode = page.getByLabel("Chế độ ôn tập");
-    const count = page.getByLabel("Số câu hỏi", { exact: true });
+    const mode = (value) =>
+      page.locator(`input[name="mode"][value="${value}"]`);
+    const count = page.locator('input[name="count"]:checked');
     const ready = () => page.waitForFunction(() => window.quizCatalogFixture);
     const waitCount = (value) =>
       reading.getByText(String(value), { exact: true }).waitFor();
@@ -79,13 +80,18 @@ try {
       assert.ok(await start.isDisabled());
     }
 
-    await page.getByRole("button", { name: "Xóa bộ lọc" }).click();
+    await page.getByRole("button", { name: "Đặt lại" }).click();
     await waitCount(205);
     assert.deepEqual(
       (await control("requests")).map(({ scope }) => scope),
       [{ scopeType: "GLOBAL", scopeId: "global" }],
     );
-    await page.getByRole("link", { name: "Chủ đề Một" }).click();
+    assert.equal(new URL(page.url()).search, "?module=m-two&lesson=l-one");
+    await start.click();
+    assert.equal(new URL(page.url()).search, "");
+    await page.getByLabel("Chủ đề", { exact: true }).selectOption("d-one");
+    assert.equal(new URL(page.url()).search, "");
+    await start.click();
     await waitCount(12);
     assert.equal(new URL(page.url()).search, "?domain=d-one");
     await page.goBack();
@@ -98,31 +104,29 @@ try {
     await page.getByLabel("Bài học", { exact: true }).selectOption("l-one");
     await waitCount(12);
     await control("hold");
-    await mode.selectOption("BOOKMARKED");
+    await mode("BOOKMARKED").check();
     await page.waitForFunction(() => window.quizCatalogFixture.pending());
     assert.ok(await start.isDisabled());
     await page.getByLabel("Chủ đề", { exact: true }).selectOption("d-two");
     await waitCount(7);
-    assert.equal(new URL(page.url()).search, "?domain=d-two");
+    assert.equal(new URL(page.url()).search, "?domain=d-one");
     assert.equal(await control("aborted"), true);
     await control("release");
     await waitCount(7);
     assert.equal(await reading.getByText("1", { exact: true }).count(), 0);
 
     await control("hold");
-    await mode.selectOption("INCORRECT");
+    await mode("INCORRECT").check();
     await page.waitForFunction(() => window.quizCatalogFixture.pending());
     await control("swap");
     await waitCount(3);
     assert.equal(await control("aborted"), true);
     await control("release");
     await waitCount(3);
-    assert.ok(
-      await start.isDisabled(),
-      "numeric count 10 may not be lowered automatically",
-    );
-    await count.selectOption("ALL");
+    assert.equal(await count.inputValue(), "ALL");
+    assert.equal(await page.locator(".qs-counts label").count(), 1);
     await start.click();
+    assert.equal(new URL(page.url()).search, "?domain=d-two");
     assert.deepEqual((await control("starts")).at(-1), {
       purpose: "CUSTOM_QUIZ",
       scope: { scopeType: "DOMAIN", scopeId: "d-two" },
@@ -131,7 +135,7 @@ try {
       revision: "9007199254740994",
     });
 
-    await mode.selectOption("UNANSWERED");
+    await mode("UNANSWERED").check();
     await waitCount(17);
     await control("fail", "CONTENT_VERSION_MISMATCH");
     await reading.getByText(/Ngân hàng câu hỏi đã thay đổi/).waitFor();
@@ -143,29 +147,71 @@ try {
     await control("fail", undefined);
     await page.getByLabel("Chương", { exact: true }).selectOption("m-two");
     await page.getByLabel("Bài học", { exact: true }).selectOption("l-three");
-    await mode.selectOption("BOOKMARKED");
+    await mode("BOOKMARKED").check();
     await reading.getByText(/Không có câu hỏi phù hợp/).waitFor();
     await waitCount(0);
     assert.ok(await start.isDisabled());
-    await mode.selectOption("ALL");
-    await page.getByRole("button", { name: "Xóa bộ lọc" }).click();
+    assert.equal(await page.locator(".qs-counts").count(), 0);
+    const trigger = page.locator(".qs-trigger");
+    await trigger.hover();
+    await trigger.focus();
+    assert.match(
+      await trigger.evaluate(
+        (element) =>
+          document.getElementById(element.getAttribute("aria-describedby"))
+            .textContent,
+      ),
+      /Không có câu hỏi phù hợp/,
+    );
+    await page.keyboard.press("Enter");
+    await page
+      .locator(".catalog-form")
+      .evaluate((form) => form.requestSubmit());
+    assert.equal((await control("starts")).length, 3);
+    await mode("ALL").check();
+    await page.getByRole("button", { name: "Đặt lại" }).click();
     await waitCount(206);
     await reading.getByText(/tối đa 200 câu khác nhau/).waitFor();
     assert.equal(await count.inputValue(), "ALL");
-    assert.ok(await count.isDisabled());
+    assert.equal(await page.locator(".qs-counts label").count(), 1);
     await start.click();
     const starts = await control("starts");
     assert.equal(
       starts.length,
-      2,
+      4,
       "start is never executed by URL, history, mode or refresh",
     );
-    assert.deepEqual(starts[1].scope, {
+    assert.deepEqual(starts[3].scope, {
       scopeType: "GLOBAL",
       scopeId: "global",
     });
-    assert.equal(starts[1].count, "ALL");
+    assert.equal(starts[3].count, "ALL");
 
+    await mode("RANDOM").check();
+    for (const value of [80, 48, 24, 8, 3, 0, 200, 201]) {
+      await control("available", value);
+      await waitCount(value);
+      const marks = [5, 10, 20, 30, 50].filter((n) => n <= value).map(String);
+      if (value) marks.push("ALL");
+      assert.deepEqual(
+        await page
+          .locator(".qs-counts input")
+          .evaluateAll((nodes) => nodes.map((n) => n.value)),
+        marks,
+      );
+      if (value === 80)
+        await page.locator('input[name="count"][value="50"]').check();
+      if ([48, 24, 8, 3].includes(value))
+        assert.equal(await count.inputValue(), "ALL");
+      assert.equal(await start.isDisabled(), value === 0);
+    }
+    await control("fail", "NETWORK_ERROR");
+    await reading.getByText(/Chưa đọc được/).waitFor();
+    assert.equal(await page.locator(".qs-counts").count(), 0);
+    assert.ok(await start.isDisabled());
+    await page.getByRole("button", { name: "Đọc lại" }).click();
+    await control("fail", undefined);
+    await waitCount(201);
     const mobile = await browser.newPage({
       viewport: { width: 320, height: 740 },
       isMobile: true,

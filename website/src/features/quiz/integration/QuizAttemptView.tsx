@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../../../i18n/locales.ts";
 import { guardLocaleTransition } from "../../../i18n/localeTransition.ts";
 import { stageQuizLocaleResume } from "./quizLocaleResume.ts";
-import { t } from "../../../i18n/messages.ts";
+import { t, type MessageKey } from "../../../i18n/messages.ts";
 import type { TargetQuizDraft } from "../../data-core/local/draftsV2.ts";
 import QuizWorkspace from "../workspace/QuizWorkspace.tsx";
 import { LESSON_DEFAULT_COUNT } from "../core/quizSchemas.ts";
@@ -44,6 +44,7 @@ type Props = {
   resumeAttemptId?: string;
   freshCatalogFor?: (attemptId?: string) => void;
   onBack?: () => void;
+  onSetupResult?: (failure?: MessageKey) => void;
   reviewHref?: string;
 };
 
@@ -141,6 +142,7 @@ export default function QuizAttemptView({
   resumeAttemptId,
   freshCatalogFor,
   onBack,
+  onSetupResult,
   reviewHref,
 }: Props) {
   const { session } = host;
@@ -227,6 +229,27 @@ export default function QuizAttemptView({
     if (outcome?.kind === "history") historyHeading.current?.focus();
     if (outcome?.kind === "receipt") receiptStatus.current?.focus();
   }, [outcome]);
+
+  // Keep custom setup (including its single busy CTA) until the existing
+  // immediate open has a draft/result. Failed opens return to a fresh reading.
+  useEffect(() => {
+    if (!onSetupResult || attempt.busy) return;
+    if (draft || outcome) onSetupResult();
+    else if (error) onSetupResult(quizAttemptMessage(error));
+  }, [onSetupResult, attempt.busy, draft, outcome, error]);
+
+  useEffect(() => {
+    if (!onBack) return;
+    const restoreScope = () => {
+      void attemptRef.current.flushDraft().then((safe) => {
+        if (safe) onBack();
+      });
+    };
+    window.addEventListener("popstate", restoreScope);
+    return () => window.removeEventListener("popstate", restoreScope);
+  }, [onBack]);
+
+  if (onSetupResult) return null;
 
   return (
     <div

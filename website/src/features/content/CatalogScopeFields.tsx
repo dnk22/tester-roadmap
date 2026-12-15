@@ -43,18 +43,22 @@ export default function CatalogScopeFields({
   choose,
   locale,
   scopeLabel,
+  lessonLabel,
+  anyLabel,
 }: {
   selection: CatalogSelection | null;
   choices?: CatalogTaxonomy;
   choose: (key: CatalogFilterKey, value: string) => void;
   locale: Locale;
   scopeLabel?: string;
+  lessonLabel?: string;
+  anyLabel?: string;
 }) {
   const options = (
     items: readonly { id: string; label: string }[] | undefined,
   ) => [
     <option value="" key="__all">
-      {t("catalogAny", locale)}
+      {anyLabel ?? t("catalogAny", locale)}
     </option>,
     ...(items?.map((item) => (
       <option key={item.id} value={item.id}>
@@ -81,7 +85,7 @@ export default function CatalogScopeFields({
         {options(choices?.modules)}
       </CatalogSelect>
       <CatalogSelect
-        label={t("learningArea", locale)}
+        label={lessonLabel ?? t("learningArea", locale)}
         disabled={!selection?.ok || !selection.filters.moduleId}
         value={selection?.ok ? (selection.filters.lessonId ?? "") : ""}
         onValue={(value) => choose("lesson", value)}

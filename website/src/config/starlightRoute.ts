@@ -12,7 +12,7 @@ import {
   localeFromPath,
   pathForLocale,
 } from "../i18n/routing.ts";
-import { t } from "../i18n/messages.ts";
+
 import { canonicalSections } from "./canonicalNavigation.ts";
 import { catalogTaxonomy } from "../features/content/catalogFilters.ts";
 import { loadPracticeCatalog } from "../features/practice/catalog/loadPracticeCatalog.ts";
@@ -109,6 +109,11 @@ export const onRequest = defineRouteMiddleware(
         : undefined);
     if (canonical) {
       locals.canonicalArea = canonical;
+      if (canonical === "quizzes") {
+        route.hasSidebar = false;
+        route.sidebar = [];
+        return;
+      }
       let items: CanonicalNavigationEntry[];
       const areaOverview = pathForLocale(
         canonicalSections[canonical].href,
@@ -125,7 +130,7 @@ export const onRequest = defineRouteMiddleware(
             : canonicalSite.byPath.get(href)?.kind === "chapter-quiz"
               ? "quiz"
               : "document";
-      } else if (canonical === "practice") {
+      } else {
         const { site, catalog } = await loadPracticeCatalog();
         items = practiceSidebar(
           catalogTaxonomy(site.registry, locale),
@@ -133,17 +138,7 @@ export const onRequest = defineRouteMiddleware(
           url.pathname,
         );
         iconForHref = (href) => (href === areaOverview ? "home" : "practice");
-      } else
-        items = [
-          {
-            type: "link",
-            label: t("overview", locale),
-            href: pathForLocale(canonicalSections[canonical].href, locale),
-            current:
-              url.pathname ===
-              pathForLocale(canonicalSections[canonical].href, locale),
-          },
-        ];
+      }
       locals.starlightRoute.hasSidebar = true;
       locals.starlightRoute.sidebar = items.map((entry) =>
         asStarlight(entry, iconForHref),

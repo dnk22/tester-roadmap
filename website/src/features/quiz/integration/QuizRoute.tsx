@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../../../i18n/locales.ts";
-import { t } from "../../../i18n/messages.ts";
+import { t, type MessageKey } from "../../../i18n/messages.ts";
 import {
   createCatalogFilterResolver,
   type CatalogTaxonomy,
@@ -104,6 +104,15 @@ function ConnectedQuizCatalog({
   locale: Locale;
 }) {
   const [start, setStart] = useState<QuizCatalogStart | QuizCatalogResume>();
+  const [visible, setVisible] = useState(false);
+  const [failure, setFailure] = useState<MessageKey>();
+  const used = useRef(false);
+  function launch(value: QuizCatalogStart | QuizCatalogResume) {
+    if (!host.session.fence.isCurrent()) return;
+    used.current = true;
+    setFailure(undefined);
+    setStart(value);
+  }
   const [replacement, setReplacement] = useState<{
     mode: QuizCatalogStart["mode"];
     attemptId?: string;
@@ -118,14 +127,18 @@ function ConnectedQuizCatalog({
         return {
           ok: true as const,
           value: draft
-            ? { attemptId: draft.attemptId, count: draft.questions.length }
+            ? {
+                attemptId: draft.attemptId,
+                count: draft.questions.length,
+                answered: draft.questions.filter(
+                  (q) => draft.answers[q.questionId]?.length,
+                ).length,
+                pending: draft.submissionState === "SUBMIT_PENDING",
+              }
             : null,
         };
       },
-      resume: (intent: QuizCatalogResume) => {
-        used.current = true;
-        setStart(intent);
-      },
+      resume: launch,
     }),
     [host.session, replacement],
   );
@@ -141,7 +154,7 @@ function ConnectedQuizCatalog({
       hint.identity.scope.scopeId === selection.scope.scopeId &&
       hint.identity.scope.scopeType === selection.scope.scopeType
     )
-      setStart({
+      launch({
         purpose: "CUSTOM_QUIZ",
         scope: hint.identity.scope,
         mode: hint.identity.mode,
@@ -149,40 +162,46 @@ function ConnectedQuizCatalog({
         expectedAttemptId: hint.attemptId,
       });
   }, [host, taxonomy]);
-  const used = useRef(false);
   useEffect(() => {
-    if (used.current) ref.current?.focus();
-  }, [start]);
+    if (used.current && (visible || !start)) ref.current?.focus();
+  }, [visible, start]);
+  function back(attemptId?: string) {
+    setReplacement(start ? { mode: start.mode, attemptId } : undefined);
+    setVisible(false);
+    setStart(undefined);
+  }
   return (
     <div ref={ref} tabIndex={-1}>
-      {start ? (
-        <>
-          <QuizAttemptView
-            host={host}
-            start={start}
-            locale={locale}
-            immediate
-            onBack={() => {
-              setReplacement(undefined);
-              setStart(undefined);
-            }}
-            freshCatalogFor={(attemptId) => {
-              setReplacement({ mode: start.mode, attemptId });
-              setStart(undefined);
-            }}
-          />
-        </>
-      ) : (
+      {!visible && (
         <QuizCatalog
           taxonomy={taxonomy}
           locale={locale}
           reader={host.session.catalog}
           ownerEpoch={host.session.fence.generation}
           attempts={attempts}
-          onStart={(value) => {
-            used.current = true;
-            setStart(value);
-          }}
+          onStart={launch}
+          opening={!!start}
+          failure={failure}
+        />
+      )}
+      {start && (
+        <QuizAttemptView
+          host={host}
+          start={start}
+          locale={locale}
+          immediate
+          onBack={() => back()}
+          freshCatalogFor={back}
+          onSetupResult={
+            visible
+              ? undefined
+              : (message) => {
+                  if (message) {
+                    setFailure(message);
+                    setStart(undefined);
+                  } else setVisible(true);
+                }
+          }
         />
       )}
     </div>
