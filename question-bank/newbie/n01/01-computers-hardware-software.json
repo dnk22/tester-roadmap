@@ -23,7 +23,9 @@
           "content": "Ứng dụng Camera"
         }
       ],
-      "correctAnswers": ["c"],
+      "correctAnswers": [
+        "c"
+      ],
       "explanation": "Cảm biến là bộ phận vật lý. Giao diện và ứng dụng thuộc về phần mềm; tệp ảnh là dữ liệu.",
       "difficulty": "beginner",
       "references": [
@@ -66,7 +68,9 @@
           "content": "Chương trình xem ảnh"
         }
       ],
-      "correctAnswers": ["a"],
+      "correctAnswers": [
+        "a"
+      ],
       "explanation": "Tệp ảnh là nội dung được chương trình đọc. Nơi giữ tệp và chương trình đọc tệp không phải là chính dữ liệu đó.",
       "difficulty": "beginner",
       "references": [
@@ -109,7 +113,9 @@
           "content": "Chương trình biến dữ liệu camera thành ảnh có thể hiển thị"
         }
       ],
-      "correctAnswers": ["d"],
+      "correctAnswers": [
+        "d"
+      ],
       "explanation": "Biến đổi dữ liệu là xử lý. Nhận tín hiệu là đầu vào, hiển thị là đầu ra, còn giữ tệp là lưu trữ.",
       "difficulty": "beginner",
       "references": [
@@ -152,7 +158,9 @@
           "content": "Ảnh đã có mặt trong thư viện ảnh"
         }
       ],
-      "correctAnswers": ["b"],
+      "correctAnswers": [
+        "b"
+      ],
       "explanation": "Ảnh xem trước chứng minh một đầu ra đã xuất hiện; không xác nhận riêng bước ghi và mở lại tệp.",
       "difficulty": "beginner",
       "references": [
@@ -176,27 +184,29 @@
       "id": "n01-01-q05",
       "lessonId": "newbie-n01-computers-hardware-software",
       "type": "SINGLE_CHOICE",
-      "content": "Sau khi chụp, cách nào kiểm tra khả năng đọc lại dữ liệu, thay vì chỉ xác nhận màn hình đã hiện ảnh?",
+      "content": "Sau khi chụp ảnh, thao tác nào trực tiếp kiểm tra khả năng đọc lại dữ liệu đã lưu?",
       "options": [
         {
           "id": "a",
-          "content": "Nhìn ảnh xem trước lâu hơn"
+          "content": "Phóng to ảnh trong màn hình xem trước."
         },
         {
           "id": "b",
-          "content": "Bấm phóng to ảnh xem trước"
+          "content": "Kiểm tra thông báo lưu ảnh thành công."
         },
         {
           "id": "c",
-          "content": "Thoát màn hình chụp rồi thử mở lại ảnh đã lưu"
+          "content": "Rời màn hình chụp và mở lại ảnh từ thư viện."
         },
         {
           "id": "d",
-          "content": "Xem biểu tượng camera có còn hiện không"
+          "content": "Chụp thêm một ảnh để kiểm tra camera."
         }
       ],
-      "correctAnswers": ["c"],
-      "explanation": "Mở lại mục đã lưu kiểm tra đường đọc tệp. Các lựa chọn khác chỉ quan sát giao diện hoặc dữ liệu đang hiện.",
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Mở lại ảnh từ nơi lưu kiểm tra khả năng đọc lại ở lần thử đó. Thông báo thành công, ảnh xem trước hoặc lần chụp khác không trực tiếp xác nhận ảnh cần kiểm tra có thể mở lại.",
       "difficulty": "beginner",
       "references": [
         {
@@ -210,7 +220,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -219,27 +229,30 @@
       "id": "n01-01-q06",
       "lessonId": "newbie-n01-computers-hardware-software",
       "type": "MULTIPLE_CHOICE",
-      "content": "Chọn tất cả mô tả đúng về các thành phần khi chụp một bức ảnh.",
+      "content": "Chọn tất cả mô tả đúng về vai trò của các thành phần khi soạn thảo văn bản.",
       "options": [
         {
           "id": "a",
-          "content": "Camera vật lý nhận đầu vào"
+          "content": "Bàn phím là thiết bị đầu vào."
         },
         {
           "id": "b",
-          "content": "Tệp ảnh là một bộ phận của máy"
+          "content": "Màn hình giữ tài liệu để mở lại sau khi tắt máy."
         },
         {
           "id": "c",
-          "content": "Hệ điều hành là phần cứng vì chạy cùng máy"
+          "content": "SSD thực hiện các phép tính để định dạng văn bản."
         },
         {
           "id": "d",
-          "content": "Ứng dụng Camera là phần mềm"
+          "content": "Ứng dụng soạn thảo là phần mềm."
         }
       ],
-      "correctAnswers": ["a", "d"],
-      "explanation": "Camera là thiết bị; ứng dụng được thực thi là phần mềm. Tệp là dữ liệu, còn hệ điều hành cũng là phần mềm.",
+      "correctAnswers": [
+        "a",
+        "d"
+      ],
+      "explanation": "Bàn phím tiếp nhận thao tác và ứng dụng soạn thảo là phần mềm. Màn hình cung cấp đầu ra; SSD lưu trữ dữ liệu, không đảm nhiệm việc xử lý định dạng văn bản.",
       "difficulty": "beginner",
       "references": [
         {
@@ -253,7 +266,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -262,27 +275,29 @@
       "id": "n01-01-q07",
       "lessonId": "newbie-n01-computers-hardware-software",
       "type": "SINGLE_CHOICE",
-      "content": "Ứng dụng Camera không phản hồi nhưng phần Cài đặt vẫn mở được. Cách ghi nào hữu ích nhất cho người kiểm thử?",
+      "content": "Ứng dụng Camera không phản hồi nhưng phần Cài đặt vẫn mở được. Cách ghi nào phản ánh đúng nhất bằng chứng của lần thử?",
       "options": [
         {
           "id": "a",
-          "content": "Ghi ứng dụng Camera không phản hồi và Cài đặt vẫn mở được trong cùng lần thử"
+          "content": "Camera không phản hồi; Cài đặt vẫn mở được."
         },
         {
           "id": "b",
-          "content": "Ghi toàn bộ điện thoại đã hỏng"
+          "content": "Camera không phản hồi; hệ điều hành bị lỗi."
         },
         {
           "id": "c",
-          "content": "Ghi hệ điều hành không khởi động được"
+          "content": "Cài đặt mở được; camera vật lý đã hỏng."
         },
         {
           "id": "d",
-          "content": "Ghi cảm biến là nguyên nhân vì tên ứng dụng là Camera"
+          "content": "Cài đặt mở được; phần mềm hệ thống không có lỗi."
         }
       ],
-      "correctAnswers": ["a"],
-      "explanation": "Hai thao tác có kết quả khác nhau là bằng chứng cụ thể. Chúng không xác định được bộ phận gây lỗi.",
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Phương án đúng ghi lại cả hai kết quả quan sát. Chúng không đủ để xác nhận nguyên nhân, cũng không chứng minh hệ điều hành hay toàn bộ phần mềm hệ thống không có lỗi.",
       "difficulty": "beginner",
       "references": [
         {
@@ -296,7 +311,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -305,27 +320,29 @@
       "id": "n01-01-q08",
       "lessonId": "newbie-n01-computers-hardware-software",
       "type": "SINGLE_CHOICE",
-      "content": "Khi chuyển một tệp ảnh mẫu sang máy khác mà không chép ứng dụng, thứ gì trực tiếp được chuyển?",
+      "content": "Bạn chuyển một tệp văn bản sang máy khác mà không cài thêm ứng dụng. Phát biểu nào đúng về thứ đã được chuyển?",
       "options": [
         {
           "id": "a",
-          "content": "Hệ điều hành của máy ban đầu"
+          "content": "Phần mềm soạn thảo đã được cài đặt trên máy đích."
         },
         {
           "id": "b",
-          "content": "Giao diện chương trình xem ảnh"
+          "content": "Hệ điều hành của máy nguồn đã được sao chép."
         },
         {
           "id": "c",
-          "content": "Phần cứng đã chụp ảnh"
+          "content": "Cấu hình phần cứng của máy nguồn đã được chuyển."
         },
         {
           "id": "d",
-          "content": "Dữ liệu ảnh"
+          "content": "Nội dung tài liệu được chuyển; máy đích cần phần mềm phù hợp để đọc."
         }
       ],
-      "correctAnswers": ["d"],
-      "explanation": "Tệp chứa dữ liệu. Máy đích vẫn cần phần mềm thích hợp để đọc hoặc hiển thị nó.",
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Tệp chứa dữ liệu văn bản. Việc chuyển tệp không đồng nghĩa với chuyển phần cứng, hệ điều hành hoặc ứng dụng; máy đích cần phần mềm phù hợp để đọc.",
       "difficulty": "beginner",
       "references": [
         {
@@ -339,7 +356,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -348,27 +365,30 @@
       "id": "n01-01-q09",
       "lessonId": "newbie-n01-computers-hardware-software",
       "type": "MULTIPLE_CHOICE",
-      "content": "Chọn tất cả mục thuộc về phần mềm trong ví dụ điện thoại.",
+      "content": "Chọn tất cả mô tả đúng về phần mềm hệ thống và phần mềm ứng dụng.",
       "options": [
         {
           "id": "a",
-          "content": "Tấm màn hình cảm ứng"
+          "content": "Tấm màn hình cảm ứng là phần mềm hệ thống."
         },
         {
           "id": "b",
-          "content": "Hệ điều hành iOS"
+          "content": "Hệ điều hành iOS là phần mềm hệ thống."
         },
         {
           "id": "c",
-          "content": "Ứng dụng xem ảnh"
+          "content": "Ứng dụng xem ảnh là phần mềm ứng dụng."
         },
         {
           "id": "d",
-          "content": "Tệp ảnh mẫu"
+          "content": "Tệp ảnh mẫu là phần mềm ứng dụng."
         }
       ],
-      "correctAnswers": ["b", "c"],
-      "explanation": "Hệ điều hành và ứng dụng là chương trình. Tấm màn hình là phần cứng; tệp ảnh là dữ liệu.",
+      "correctAnswers": [
+        "b",
+        "c"
+      ],
+      "explanation": "iOS là hệ điều hành thuộc phần mềm hệ thống, còn ứng dụng xem ảnh phục vụ công việc cụ thể của người dùng. Tấm màn hình là phần cứng và tệp ảnh mẫu là dữ liệu.",
       "difficulty": "beginner",
       "references": [
         {
@@ -382,7 +402,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -391,27 +411,29 @@
       "id": "n01-01-q10",
       "lessonId": "newbie-n01-computers-hardware-software",
       "type": "SINGLE_CHOICE",
-      "content": "Khi người dùng bấm nút phóng to và nhìn thấy ảnh lớn hơn, việc ảnh hiện lớn hơn là bước nào?",
+      "content": "Khi người dùng tăng cỡ chữ trong trình soạn thảo, việc chữ lớn hơn xuất hiện trên màn hình thể hiện vai trò nào?",
       "options": [
         {
           "id": "a",
-          "content": "Đầu vào"
+          "content": "Đầu vào (Input)"
         },
         {
           "id": "b",
-          "content": "Lưu trữ"
+          "content": "Lưu trữ (Storage)"
         },
         {
           "id": "c",
-          "content": "Đầu ra"
+          "content": "Đầu ra (Output)"
         },
         {
           "id": "d",
-          "content": "Tên của phần cứng"
+          "content": "Xử lý (Processing)"
         }
       ],
-      "correctAnswers": ["c"],
-      "explanation": "Thao tác chạm là đầu vào; sự thay đổi bạn thấy trên màn hình là đầu ra.",
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Thao tác chọn cỡ chữ là đầu vào; chương trình thực hiện thay đổi định dạng là xử lý; chữ lớn hơn được hiển thị là đầu ra. Lưu trữ là giữ lại dữ liệu để dùng sau.",
       "difficulty": "beginner",
       "references": [
         {
@@ -425,7 +447,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -434,27 +456,29 @@
       "id": "n01-01-q11",
       "lessonId": "newbie-n01-computers-hardware-software",
       "type": "SINGLE_CHOICE",
-      "content": "Để phân biệt “không nhận thao tác” với “nhận thao tác nhưng không có ảnh”, nên ghi gì trước?",
+      "content": "Để phân biệt “không nhận thao tác” với “nhận thao tác nhưng không có ảnh”, thông tin nào hữu ích nhất?",
       "options": [
         {
           "id": "a",
-          "content": "Tên hãng máy và suy đoán bộ phận hỏng"
+          "content": "Thiết bị, phiên bản ứng dụng và thời điểm thử."
         },
         {
           "id": "b",
-          "content": "Bước đã bấm, dấu hiệu phản hồi và kết quả xuất hiện hoặc không xuất hiện"
+          "content": "Thao tác chụp, dấu hiệu phản hồi và ảnh có xuất hiện hay không."
         },
         {
           "id": "c",
-          "content": "Chỉ kích cỡ ảnh mong đợi"
+          "content": "Ảnh mong đợi, kích thước ảnh và định dạng tệp."
         },
         {
           "id": "d",
-          "content": "Chỉ kết quả đã lưu ở lần thử khác"
+          "content": "Thao tác chụp và ảnh đã lưu ở lần thử trước."
         }
       ],
-      "correctAnswers": ["b"],
-      "explanation": "Bước, phản hồi và đầu ra mô tả được đoạn nào quan sát thấy. Tên hãng hoặc kết quả khác lần thử không thay thế dữ kiện này.",
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Thao tác, phản hồi và kết quả trong cùng lần thử giúp phân biệt hai hiện tượng quan sát được. Môi trường và kết quả mong đợi cũng hữu ích nhưng riêng chúng không đủ để phân biệt hai trường hợp.",
       "difficulty": "beginner",
       "references": [
         {
@@ -468,7 +492,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -496,8 +520,283 @@
           "content": "Không tìm thấy ảnh mới trong thư viện sau khi chụp"
         }
       ],
-      "correctAnswers": ["b", "d"],
+      "correctAnswers": [
+        "b",
+        "d"
+      ],
       "explanation": "Màn hình đen và không tìm thấy ảnh là điều đã thấy; phần cảm biến hỏng và nguyên nhân do hệ điều hành là giả thuyết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "published",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q13",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Vì sao điện thoại thông minh cũng được xem là một máy tính?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Vì điện thoại có màn hình cảm ứng."
+        },
+        {
+          "id": "b",
+          "content": "Vì điện thoại có thể thực hiện chương trình để xử lý dữ liệu."
+        },
+        {
+          "id": "c",
+          "content": "Vì điện thoại có khả năng kết nối Internet."
+        },
+        {
+          "id": "d",
+          "content": "Vì điện thoại có thể gọi điện và gửi tin nhắn."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Đặc điểm cốt lõi là khả năng thực hiện chỉ dẫn của chương trình để xử lý dữ liệu, không phải một chức năng riêng lẻ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "published",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q14",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả vai trò mà màn hình cảm ứng đảm nhiệm.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tiếp nhận thao tác chạm."
+        },
+        {
+          "id": "b",
+          "content": "Lưu trữ lâu dài các tệp của người dùng."
+        },
+        {
+          "id": "c",
+          "content": "Hiển thị kết quả cho người dùng."
+        },
+        {
+          "id": "d",
+          "content": "Thực hiện toàn bộ phép tính của ứng dụng."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "c"
+      ],
+      "explanation": "Màn hình cảm ứng có cả vai trò đầu vào và đầu ra.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "published",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q15",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Cặp nào lần lượt là System Software (phần mềm hệ thống) và Application Software (phần mềm ứng dụng)?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chrome và Android."
+        },
+        {
+          "id": "b",
+          "content": "Microsoft Word và Windows."
+        },
+        {
+          "id": "c",
+          "content": "Android và Chrome."
+        },
+        {
+          "id": "d",
+          "content": "Camera và Microsoft Word."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Android là hệ điều hành thuộc phần mềm hệ thống. Chrome là phần mềm ứng dụng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "published",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q16",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong một máy tính thông thường, phát biểu nào mô tả đúng vai trò của hệ điều hành?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hệ điều hành thay thế hoàn toàn các thiết bị phần cứng."
+        },
+        {
+          "id": "b",
+          "content": "Hệ điều hành chính là dữ liệu mà ứng dụng xử lý."
+        },
+        {
+          "id": "c",
+          "content": "Hệ điều hành chỉ cung cấp giao diện cho người dùng."
+        },
+        {
+          "id": "d",
+          "content": "Hệ điều hành quản lý tài nguyên và cung cấp dịch vụ cho ứng dụng."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Hệ điều hành điều phối tài nguyên và hỗ trợ các ứng dụng sử dụng tài nguyên của hệ thống.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "published",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q17",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi soạn thảo văn bản, người dùng bấm Lưu và mở lại được tài liệu. Hành vi nào minh họa trực tiếp vai trò Storage (lưu trữ)?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi nội dung tài liệu thành tệp để sử dụng lại."
+        },
+        {
+          "id": "b",
+          "content": "Nhấn các phím trên bàn phím."
+        },
+        {
+          "id": "c",
+          "content": "Chương trình xử lý định dạng văn bản."
+        },
+        {
+          "id": "d",
+          "content": "Màn hình hiển thị nội dung tài liệu."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Storage giữ dữ liệu để truy cập lại; ba lựa chọn còn lại tương ứng với đầu vào, xử lý và đầu ra.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Máy tính, phần cứng và phần mềm",
+          "url": "/learn/newbie/computer-os/computers-hardware-software/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "published",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n01-01-q18",
+      "lessonId": "newbie-n01-computers-hardware-software",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả cặp thành phần và chức năng được mô tả đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "RAM — lưu giữ tệp lâu dài sau khi tắt nguồn."
+        },
+        {
+          "id": "b",
+          "content": "CPU — thực thi chỉ dẫn."
+        },
+        {
+          "id": "c",
+          "content": "SSD — lưu giữ dữ liệu lâu dài."
+        },
+        {
+          "id": "d",
+          "content": "Loa — tiếp nhận thao tác nhập văn bản."
+        }
+      ],
+      "correctAnswers": [
+        "b",
+        "c"
+      ],
+      "explanation": "CPU thực thi chỉ dẫn; SSD lưu trữ dữ liệu lâu dài. RAM thông thường là bộ nhớ làm việc tạm thời và loa là thiết bị đầu ra.",
       "difficulty": "beginner",
       "references": [
         {
