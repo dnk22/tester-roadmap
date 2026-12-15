@@ -31,15 +31,17 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-read -r api_port db_port shadow_port < <(python3 - <<'PY'
+# Allocate the published ports together so the disposable stack does not
+# fall back to a service's shared local default (e.g. Mailpit at 54324).
+read -r api_port db_port shadow_port studio_port smtp_ui_port analytics_port inspector_port < <(python3 - <<'PY'
 import socket
-sockets=[socket.socket() for _ in range(3)]
+sockets=[socket.socket() for _ in range(7)]
 for item in sockets:
     item.bind(('0.0.0.0', 0))
 print(' '.join(str(item.getsockname()[1]) for item in sockets))
 PY
 )
-for port in "$api_port" "$db_port" "$shadow_port"; do
+for port in "$api_port" "$db_port" "$shadow_port" "$studio_port" "$smtp_ui_port" "$analytics_port" "$inspector_port"; do
   [[ $port =~ ^[0-9]+$ && $port -gt 1024 ]]
 done
 cat > "$dir/supabase/config.toml" <<CONFIG
@@ -57,6 +59,18 @@ port = $db_port
 shadow_port = $shadow_port
 major_version = 17
 
+[studio]
+port = $studio_port
+
+[local_smtp]
+port = $smtp_ui_port
+
+[analytics]
+port = $analytics_port
+
+[edge_runtime]
+inspector_port = $inspector_port
+
 [db.seed]
 enabled = false
 
@@ -73,10 +87,14 @@ pg_as_owner() {
   docker exec --user postgres -i "$TESTERLAB_BROWSER_DB_CONTAINER" \
     psql -XAtq -v ON_ERROR_STOP=1 -h /var/run/postgresql -U postgres -d postgres "$@"
 }
+bash supabase/ci/check-integrated-migrations.sh
 migrations=(supabase/migrations/*.sql)
-[[ ${#migrations[@]} -eq 22 ]]
+# The integrated Web Core baseline has 21 migrations. Future reviewed
+# forward migrations must be replayed too; never silently ignore a suffix.
+[[ ${#migrations[@]} -ge 21 ]]
+migration_count=${#migrations[@]}
 verify_ledger() {
-  local wanted=${1:-22} file
+  local wanted=${1:-$migration_count} file
   for file in "${migrations[@]:0:wanted}"; do
     basename "$file" | cut -d_ -f1
   done > "$dir/expected-ledger"
@@ -120,7 +138,7 @@ verify_ledger
 assert_local_traffic_closed
 pg_as_owner -f - < supabase/ci/assert-final-security.sql
 [[ $(pg_as_owner -c "select count(*) from pg_catalog.pg_tables where schemaname in ('platform','private')") == 22 ]]
-echo 'Disposable cutover: 11 -> 22 exact migrations, 22 app tables, direct DB available while REST/GraphQL/Auth are unreachable.'
+printf 'Disposable cutover: 11 -> %s exact migrations, 22 app tables, direct DB available while REST/GraphQL/Auth are unreachable.\n' "$migration_count"
 cli stop
 # Exercise the pinned default Auth/PostgREST stack, including the gateway
 # and Auth email transport. Its own health checks must all pass.

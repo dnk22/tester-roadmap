@@ -39,6 +39,7 @@ trap 'exit 143' TERM
 # Fail before touching Docker if any previously integrated migration changed.
 sha256sum --strict --check "$fixture_dir/be-02-migrations.sha256"
 sha256sum --strict --check "$fixture_dir/web-core-prefix.sha256"
+bash "$fixture_dir/check-integrated-migrations.sh"
 prefix=${TESTERLAB_DB_START_PREFIX:-0}
 [[ $prefix == 0 || $prefix == 11 || $prefix == 12 ]] || fail 'Invalid disposable migration prefix'
 
