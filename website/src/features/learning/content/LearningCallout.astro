@@ -50,15 +50,13 @@ const misconception =
   aria-label={label}
 >
   <p class="lc-kicker">
-    {
-      variant === "scenario" ? (
-        <span class="lc-tile">
-          <Icon size={20} aria-hidden="true" />
-        </span>
-      ) : (
+    {variant === "scenario" ? (
+      <span class="lc-tile">
         <Icon size={20} aria-hidden="true" />
-      )
-    }
+      </span>
+    ) : (
+      <Icon size={20} aria-hidden="true" />
+    )}
     {label}
   </p>
   {misconception && (
