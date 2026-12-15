@@ -212,6 +212,15 @@ try {
     await page.getByRole("button", { name: "Đọc lại" }).click();
     await control("fail", undefined);
     await waitCount(201);
+    await page.getByLabel("Chủ đề", { exact: true }).selectOption("d-two");
+    await page.goto(url + "/learn/");
+    await page.goBack();
+    await ready();
+    await waitCount(205);
+    assert.equal(
+      await page.getByLabel("Chủ đề", { exact: true }).inputValue(),
+      "",
+    );
     const mobile = await browser.newPage({
       viewport: { width: 320, height: 740 },
       isMobile: true,

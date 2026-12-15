@@ -110,16 +110,19 @@ function ConnectedQuizCatalog({
   function launch(value: QuizCatalogStart | QuizCatalogResume) {
     if (!host.session.fence.isCurrent()) return;
     used.current = true;
+    applied.current = location.href;
     setFailure(undefined);
     setStart(value);
   }
-  const [replacement, setReplacement] = useState<{
-    mode: QuizCatalogStart["mode"];
-    attemptId?: string;
-  }>();
+  const [initialMode, setInitialMode] = useState<QuizCatalogStart["mode"]>();
+  const resolver = useMemo(
+    () => createCatalogFilterResolver(taxonomy),
+    [taxonomy],
+  );
+  const applied = useRef("");
   const attempts = useMemo(
     () => ({
-      replacement,
+      initialMode,
       saved: async (intent: QuizCatalogResume) => {
         const response = await host.session.read(intent);
         if (!response.ok) return response;
@@ -140,14 +143,12 @@ function ConnectedQuizCatalog({
       },
       resume: launch,
     }),
-    [host.session, replacement],
+    [host.session, initialMode],
   );
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const hint = takeQuizLocaleResume(host.session.fence.generation);
-    const selection = createCatalogFilterResolver(taxonomy).parse(
-      new URL(location.href).searchParams,
-    );
+    const selection = resolver.parse(new URL(location.href).searchParams);
     if (
       hint?.identity.purpose === "CUSTOM_QUIZ" &&
       selection.ok &&
@@ -161,12 +162,12 @@ function ConnectedQuizCatalog({
         resumeOnly: true,
         expectedAttemptId: hint.attemptId,
       });
-  }, [host, taxonomy]);
+  }, [host, resolver]);
   useEffect(() => {
     if (used.current && (visible || !start)) ref.current?.focus();
   }, [visible, start]);
-  function back(attemptId?: string) {
-    setReplacement(start ? { mode: start.mode, attemptId } : undefined);
+  function back() {
+    setInitialMode(start?.mode);
     setVisible(false);
     setStart(undefined);
   }
@@ -182,6 +183,7 @@ function ConnectedQuizCatalog({
           onStart={launch}
           opening={!!start}
           failure={failure}
+          dismissFailure={() => setFailure(undefined)}
         />
       )}
       {start && (
@@ -190,7 +192,25 @@ function ConnectedQuizCatalog({
           start={start}
           locale={locale}
           immediate
-          onBack={() => back()}
+          onBack={back}
+          onHistoryChange={async (flush, current) => {
+            const changed = () => {
+              const selection = resolver.parse(
+                new URLSearchParams(location.search),
+              );
+              return (
+                !selection.ok ||
+                selection.scope.scopeId !== start.scope.scopeId ||
+                selection.scope.scopeType !== start.scope.scopeType
+              );
+            };
+            if (!changed()) return;
+            const safe = await flush();
+            if (!current() || !changed() || !host.session.fence.isCurrent())
+              return;
+            if (safe) back();
+            else history.pushState(history.state, "", applied.current);
+          }}
           freshCatalogFor={back}
           onSetupResult={
             visible

@@ -44,6 +44,10 @@ type Props = {
   resumeAttemptId?: string;
   freshCatalogFor?: (attemptId?: string) => void;
   onBack?: () => void;
+  onHistoryChange?: (
+    flush: () => Promise<boolean>,
+    current: () => boolean,
+  ) => Promise<void>;
   onSetupResult?: (failure?: MessageKey) => void;
   reviewHref?: string;
 };
@@ -142,6 +146,7 @@ export default function QuizAttemptView({
   resumeAttemptId,
   freshCatalogFor,
   onBack,
+  onHistoryChange,
   onSetupResult,
   reviewHref,
 }: Props) {
@@ -238,16 +243,25 @@ export default function QuizAttemptView({
     else if (error) onSetupResult(quizAttemptMessage(error));
   }, [onSetupResult, attempt.busy, draft, outcome, error]);
 
+  // Reconcile the latest history selection once opening/submission settles.
+  // An obsolete flush must not dismiss a newer attempt or consume Forward.
   useEffect(() => {
-    if (!onBack) return;
+    if (!onHistoryChange || onSetupResult || attempt.busy) return;
+    let navigation = 0;
     const restoreScope = () => {
-      void attemptRef.current.flushDraft().then((safe) => {
-        if (safe) onBack();
-      });
+      const id = ++navigation;
+      void onHistoryChange(
+        () => attemptRef.current.flushDraft(),
+        () => navigation === id,
+      );
     };
+    restoreScope();
     window.addEventListener("popstate", restoreScope);
-    return () => window.removeEventListener("popstate", restoreScope);
-  }, [onBack]);
+    return () => {
+      navigation++;
+      window.removeEventListener("popstate", restoreScope);
+    };
+  }, [onHistoryChange, onSetupResult, attempt.busy]);
 
   if (onSetupResult) return null;
 

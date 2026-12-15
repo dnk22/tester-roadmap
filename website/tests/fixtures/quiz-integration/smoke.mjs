@@ -486,6 +486,72 @@ try {
         .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
         .click();
     }
+    const capture = async (name) => {
+      const dir = process.env.QUIZ_VISUAL_DIR;
+      if (!dir) return;
+      await mkdir(dir, { recursive: true });
+      await page.screenshot({ path: join(dir, name + ".png") });
+    };
+    await page.locator(".qs-counts").waitFor();
+    assert.equal(
+      await page.locator('input[name="count"]:checked').inputValue(),
+      "10",
+    );
+    for (const width of [320, 390, 768, 1007, 1008, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 1020 });
+      await page.waitForFunction(() => document.fonts.status === "loaded");
+      const layout = await page.evaluate(() => {
+        const bounds = (selector) =>
+          document.querySelector(selector).getBoundingClientRect();
+        return {
+          width: bounds(".quiz-catalog").width,
+          summary: bounds(".qs-summary").width,
+          fixed:
+            getComputedStyle(document.querySelector(".qs-action")).position ===
+            "fixed",
+          overflow: document.documentElement.scrollWidth > innerWidth,
+          toolbar: bounds(".content-toolbar").height > 0,
+        };
+      });
+      assert.equal(layout.fixed, layout.width < 960);
+      if (!layout.fixed) assert.equal(layout.summary, 320);
+      assert.equal(layout.toolbar, width < 1024);
+      assert.equal(layout.overflow, false);
+      assert.equal(
+        await page
+          .locator("#starlight__sidebar, #content-panel, .catalog-topics")
+          .count(),
+        0,
+      );
+      assert.equal(await page.locator("main h1").count(), 1);
+      assert.equal(await page.locator(".qs-action button").count(), 1);
+      await capture("setup-" + width);
+    }
+    await page.setViewportSize({ width: 390, height: 840 });
+    await page
+      .getByLabel("Chủ đề", { exact: true })
+      .selectOption("stable-topic-id");
+    assert.equal(new URL(page.url()).search, "");
+    await customStart.click();
+    await page.locator(".quiz-question-header").waitFor();
+    assert.equal(new URL(page.url()).search, "?domain=stable-topic-id");
+    await pick();
+    await page.evaluate(() => {
+      location.hash = "_top";
+    });
+    await page.goBack();
+    await page.locator(".quiz-option input:checked").waitFor();
+    await page.goBack();
+    await page.locator(".qs-counts").waitFor();
+    assert.equal(new URL(page.url()).search, "");
+    await page.goForward();
+    await page.locator(".qs-saved").waitFor();
+    assert.equal(
+      await page.getByLabel("Chủ đề", { exact: true }).inputValue(),
+      "stable-topic-id",
+    );
+    await page.goBack();
+    await page.locator(".qs-counts").waitFor();
     await five("RANDOM");
     const newSession = page.getByRole("button", {
       name: "Làm lượt mới",
@@ -494,6 +560,12 @@ try {
     await newSession.click();
     const modal = page.getByRole("dialog");
     await modal.waitFor();
+    await capture("setup-replace");
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await modal.evaluate((el) => el.contains(document.activeElement)),
+    );
+    await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Escape");
     await modal.waitFor({ state: "hidden" });
     assert.ok(await newSession.evaluate((el) => el === document.activeElement));
@@ -527,6 +599,8 @@ try {
     await page.reload();
     await ready();
     await mode("ALL").check();
+    await page.getByText(/Chưa đọc được số câu hỏi/).waitFor();
+    assert.ok(await newSession.isDisabled());
     await page
       .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: false })
       .click();

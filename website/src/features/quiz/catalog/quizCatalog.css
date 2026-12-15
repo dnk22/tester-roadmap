@@ -40,7 +40,7 @@
   background: var(--tl-bg);
   border-radius: var(--tl-radius-lg);
 }
-.quiz-catalog :is(.qs-heading, h2, .qs-summary dl div, .qs-eligible) {
+.quiz-catalog :where(.qs-heading, h2, .qs-summary dl div, .qs-eligible) {
   display: flex;
   align-items: center;
   gap: 10px;

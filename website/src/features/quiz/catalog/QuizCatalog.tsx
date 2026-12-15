@@ -40,7 +40,7 @@ type AttemptControls = {
     intent: QuizCatalogResume,
   ): Promise<TargetDataResult<SavedDraft | null>>;
   resume(intent: QuizCatalogResume): void;
-  replacement?: { mode: QuizMode; attemptId?: string };
+  initialMode?: QuizMode;
 };
 
 type Props = {
@@ -49,6 +49,7 @@ type Props = {
   attempts?: AttemptControls;
   opening?: boolean;
   failure?: MessageKey;
+  dismissFailure?: () => void;
 } & (
   | { reader?: undefined; ownerEpoch?: undefined; onStart?: undefined }
   | {
@@ -67,6 +68,7 @@ export default function QuizCatalog({
   attempts,
   opening,
   failure,
+  dismissFailure,
 }: Props) {
   const { selection, resolver, commit, choose, clear } = useCatalogURLFilters(
     taxonomy,
@@ -74,9 +76,7 @@ export default function QuizCatalog({
     locale,
     "explicit",
   );
-  const [mode, setMode] = useState<QuizMode>(
-    attempts?.replacement?.mode ?? "RANDOM",
-  );
+  const [mode, setMode] = useState<QuizMode>(attempts?.initialMode ?? "RANDOM");
   const [preferredCount, setPreferredCount] = useState<CatalogCount>();
   const [epoch, setEpoch] = useState(0);
 
@@ -255,6 +255,8 @@ export default function QuizCatalog({
       </header>
       <form
         className="catalog-form"
+        autoComplete="off"
+        onChange={dismissFailure}
         aria-busy={opening}
         onSubmit={(event) => {
           event.preventDefault();
@@ -272,7 +274,10 @@ export default function QuizCatalog({
                 type="button"
                 className="tl-button ghost"
                 disabled={!selection}
-                onClick={clear}
+                onClick={() => {
+                  dismissFailure?.();
+                  clear();
+                }}
               >
                 {t("reset", locale)}
               </button>
@@ -280,7 +285,7 @@ export default function QuizCatalog({
             <CatalogScopeFields
               {...{ selection, choices, choose, locale }}
               lessonLabel={t("setupLesson", locale)}
-              anyLabel={t("catalogAll", locale)}
+              anyLabel={selection?.ok ? t("catalogAll", locale) : "—"}
             />
           </section>
           <SetupOptions
