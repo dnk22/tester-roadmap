@@ -14,6 +14,13 @@ import {
   boundaryChoices,
   boundaryConfig,
 } from "../exercises/simulators/boundary-values/model.ts";
+import {
+  blankObservationReport,
+  formatObservationNote,
+  observationReportConfig,
+  observationReportDraft,
+  validateObservationFields,
+} from "../exercises/editors/system-observation/report.ts";
 import type { PracticeSubmission } from "./practiceSchemas.ts";
 
 type DraftData = PracticeSubmission["submission"];
@@ -66,6 +73,39 @@ export const observationDraftV1: PracticeDraftCodec = {
     const parsed = observationDraftSchema.safeParse(draft);
     return parsed.success
       ? { observed: parsed.data.observed, confirmed: true }
+      : undefined;
+  },
+};
+
+export const observationDraftV2: PracticeDraftCodec = {
+  version: 2,
+  blank: blankObservationReport,
+  normalize(config, state) {
+    if (!observationReportConfig.safeParse(config).success) return undefined;
+    const result = observationReportDraft.safeParse(state);
+    if (!result.success) return undefined;
+    const { data } = result;
+    const validation = validateObservationFields(data);
+    if (data.confirmed && !validation.submission) return undefined;
+    if (data.note) {
+      const reviewed = validateObservationFields({
+        ...data,
+        confirmed: true,
+      }).submission;
+      if (!reviewed || (data.note.state === "pending" && !data.confirmed))
+        return undefined;
+      const locale =
+        data.note.request.title === "Phiếu quan sát hệ thống" ? "vi" : "en";
+      const expected = formatObservationNote(reviewed, locale);
+      if (!expected || expected.content.text !== data.note.request.content.text)
+        return undefined;
+    }
+    return data;
+  },
+  submission(draft) {
+    const parsed = observationReportDraft.safeParse(draft);
+    return parsed.success && parsed.data.note?.state !== "pending"
+      ? validateObservationFields(parsed.data).submission
       : undefined;
   },
 };

@@ -5,11 +5,14 @@ import type { PracticeArtifactDraft } from "../../../src/features/practice/share
 import PersistentGuestPracticeFixture from "./PersistentGuestPracticeFixture.tsx";
 import type { RepresentativeFixtureData } from "./representativeFixtureData.ts";
 
+const historicalObservation = lazy(
+  () => import("./HistoricalObservationFixture.tsx"),
+);
 const features = new Map(
-  representativePracticeEngines.map(({ componentKey, load }) => [
-    componentKey,
-    lazy(load),
-  ]),
+  representativePracticeEngines.flatMap(
+    ({ componentKey, engineVersion, load }) =>
+      load ? [[componentKey + "@" + engineVersion, lazy(load)] as const] : [],
+  ),
 );
 
 export default function RepresentativeFixture({
@@ -33,7 +36,13 @@ function FixtureInstance({ fixture }: { fixture: RepresentativeFixtureData }) {
   const locale = useLocale();
   const view = fixture.views[locale];
   const [received, setReceived] = useState<PracticeArtifactDraft>();
-  const Feature = features.get(fixture.componentKey);
+  const Feature =
+    fixture.componentKey === "system-observation" &&
+    view.definition.engineVersion === 1
+      ? historicalObservation
+      : features.get(
+          fixture.componentKey + "@" + view.definition.engineVersion,
+        );
   const vi = locale === "vi";
   if (!Feature)
     return (

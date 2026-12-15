@@ -70,7 +70,7 @@ function writePractice(root, id, slug, lessonIds, title, overrides = {}) {
     }),
   );
 }
-export function seedPracticeFixture(root) {
+export function seedPracticeFixture(root, firstEngine = {}) {
   seedCanonicalFixture(root);
   insertDoc(root, "learn/_unlinked.md", {
     kind: "lesson",
@@ -108,6 +108,7 @@ export function seedPracticeFixture(root) {
     "alpha-observation",
     ["stable-first"],
     "Thực hành A",
+    firstEngine,
   );
   writePractice(
     root,

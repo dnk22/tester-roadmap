@@ -31,6 +31,7 @@ function resolveReference(href: string) {
   return routes.has(path) ? path + url.search + url.hash : undefined;
 }
 const draft = workspace.definition.status === "draft";
+Astro.locals.practicePage = detail.breadcrumb;
 const safeWorkspace = {
   ...workspace,
   content: {
@@ -56,12 +57,27 @@ const safeWorkspace = {
     tableOfContents: false,
   }}
 >
-  <PracticeDetail {detail} {locale} resolveInternalHref={resolveReference}>
+  <PracticeDetail
+    {detail}
+    {locale}
+    runtime={!draft}
+    resolveInternalHref={resolveReference}
+  >
     <Fragment slot="workspace">
       {draft ? (
-        <DraftPracticePreview {...safeWorkspace} {locale} client:load />
+        <DraftPracticePreview
+          {...safeWorkspace}
+          {locale}
+          pageLayout={detail.layout}
+          client:load
+        />
       ) : (
-        <PracticeRoute {...safeWorkspace} {locale} client:load />
+        <PracticeRoute
+          {...safeWorkspace}
+          {locale}
+          pageLayout={detail.layout}
+          client:load
+        />
       )}
     </Fragment>
   </PracticeDetail>

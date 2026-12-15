@@ -27,6 +27,7 @@ function Simulator({
   content,
   locale,
   metadata,
+  pageLayout,
   lifecycle,
 }: Omit<PracticeExerciseProps, "config"> & { config: BoundaryConfig }) {
   const [localValues, setValues] = useState<number[]>([]);
@@ -44,6 +45,7 @@ function Simulator({
       content={content}
       locale={locale}
       metadata={metadata}
+      pageLayout={pageLayout}
       submit={{
         request: () => (lifecycle ? lifecycle.submit() : setSubmitted(true)),
         disabled:

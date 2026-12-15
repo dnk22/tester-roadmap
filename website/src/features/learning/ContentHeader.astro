@@ -1,0 +1,85 @@
+---
+import { Clock, Gauge, Mountain, Sprout } from "@lucide/astro";
+import { t } from "../../i18n/messages.ts";
+import type { Locale } from "../../i18n/locales.ts";
+import "./contentHeader.css";
+
+interface Props {
+  locale: Locale;
+  contentLocale: Locale;
+  fallback: boolean;
+  title: string;
+  description: string;
+  difficulty?: "beginner" | "intermediate" | "advanced";
+  estimatedMinutes?: number;
+  metadataLabel: string;
+}
+const {
+  locale,
+  contentLocale,
+  fallback,
+  title,
+  description,
+  difficulty,
+  estimatedMinutes,
+  metadataLabel,
+} = Astro.props;
+const difficultyKeys = {
+  beginner: "learningBeginner",
+  intermediate: "learningIntermediate",
+  advanced: "learningAdvanced",
+} as const;
+const difficultyIcons = {
+  beginner: Sprout,
+  intermediate: Gauge,
+  advanced: Mountain,
+};
+const DifficultyIcon = difficultyIcons[difficulty ?? "beginner"];
+---
+
+<header class="lesson-header not-content" lang={locale}>
+  <div
+    class="lesson-header-grid"
+    data-compact={!Astro.slots.has("action") || undefined}
+  >
+    {(difficulty ||
+      estimatedMinutes !== undefined ||
+      Astro.slots.has("status")) && (
+      <dl aria-label={metadataLabel} class="lesson-metadata">
+        {difficulty && (
+          <div>
+            <dt class="lesson-sr-only">{t("learningDifficulty", locale)}</dt>
+            <dd title={t("learningDifficulty", locale)}>
+              <DifficultyIcon size={15} aria-hidden="true" />
+              {t(difficultyKeys[difficulty], locale)}
+            </dd>
+          </div>
+        )}
+        {estimatedMinutes !== undefined && (
+          <div>
+            <dt class="lesson-sr-only">{t("learningDuration", locale)}</dt>
+            <dd title={t("learningDuration", locale)}>
+              <Clock size={15} aria-hidden="true" />
+              {estimatedMinutes} {t("learningMinutes", locale)}
+            </dd>
+          </div>
+        )}
+        <slot name="status" />
+      </dl>
+    )}
+    <slot name="action" />
+    <div class="lesson-header-divider" aria-hidden="true"></div>
+    <div class="lesson-title">
+      <h1 id="_top" lang={contentLocale}>
+        {title}
+      </h1>
+      {fallback && (
+        <p class="lesson-fallback">{t("learningInVietnamese", locale)}</p>
+      )}
+      <p class="lesson-description" lang={contentLocale}>
+        {description}
+      </p>
+    </div>
+    <slot />
+  </div>
+</header>

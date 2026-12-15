@@ -179,7 +179,7 @@ dry_suffix "${#migrations[@]}" "${#migrations[@]}"
 # never add a persistent grant or alter the migration login.
 psql_as_migration_owner -f - < "$fixture_dir/assert-final-security.sql" > "$workdir/security-before"
 cat "$workdir/security-before"
-for test_id in 005 {012..027}; do
+for test_id in 005 {012..028}; do
   required=(supabase/tests/"$test_id"_*.test.sql)
   [[ ${#required[@]} == 1 && -f ${required[0]} ]] || fail "Missing or ambiguous target pgTAP $test_id"
 done
@@ -188,7 +188,7 @@ for file in supabase/tests/[0-9][0-9][0-9]_*.test.sql; do
   [[ ${file##*/} < 012_ ]] || target_tests+=("$file")
 done
 set +e
-( set -e; run_suite target 377 "${target_tests[@]}" )
+( set -e; run_suite target 395 "${target_tests[@]}" )
 tap_result=$?
 set -e
 psql_as_migration_owner -f - < "$fixture_dir/assert-final-security.sql" > "$workdir/security-after"

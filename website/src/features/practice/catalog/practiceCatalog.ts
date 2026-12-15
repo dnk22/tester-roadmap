@@ -14,6 +14,8 @@ import type {
   CatalogTaxonomy,
 } from "../../content/catalogFilters.ts";
 import {
+  areaPath,
+  filteredAreaPath,
   practicePath,
   retiredContentPaths,
 } from "../../content/contentRoutes.ts";
@@ -21,6 +23,9 @@ import { createPracticeRegistry } from "../registry/practiceRegistry.ts";
 import type { PracticeEngineRegistration } from "../registry/practiceEngineRegistry.ts";
 import type { PracticeSource } from "../core/validatePractices.ts";
 
+export type PracticeDetailView = NonNullable<
+  ReturnType<ReturnType<typeof buildPracticeCatalog>["detail"]>
+>;
 export type PracticeCatalogCard = {
   id: string;
   href: string;
@@ -161,8 +166,33 @@ export function buildPracticeCatalog<T>(input: {
         locale: lesson.contentLocale,
       };
     });
+    const domainId = domain.entry.id;
+    const moduleId = module.entry.id;
     return {
       id,
+      layout: practices.resolveEngine(id)?.presentation ?? {
+        layout: "standard" as const,
+      },
+      breadcrumb: {
+        locale,
+        areaHref: areaPath("practice", locale),
+        breadcrumbs: [
+          {
+            title: domain.entry.title,
+            locale: domain.contentLocale,
+            href: filteredAreaPath("practice", { domainId }, locale),
+          },
+          {
+            title: module.entry.title,
+            locale: module.contentLocale,
+            href: filteredAreaPath("practice", { domainId, moduleId }, locale),
+          },
+        ],
+        content: {
+          entry: { kind: "practice" as const, title: presentation.title },
+          contentLocale,
+        },
+      },
       presentation,
       contentLocale,
       isFallback,

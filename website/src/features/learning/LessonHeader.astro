@@ -1,11 +1,12 @@
 ---
-import { Bookmark, Clock, Gauge, Mountain, Sprout } from "@lucide/astro";
+import { Bookmark } from "@lucide/astro";
 import { t } from "../../i18n/messages.ts";
 import IconButton from "../../components/ui/IconButton.astro";
 import UiText from "../../components/ui/UiText.astro";
 import { summaries } from "virtual:testerlab/pdf-summaries";
 import DownloadLessonPdf from "../pdf/DownloadLessonPdf.astro";
 import { chooseSummary, summaryResource } from "../pdf/core/summary.ts";
+import ContentHeader from "./ContentHeader.astro";
 import type { LessonPage } from "./learningPage.ts";
 
 interface Props {
@@ -23,345 +24,80 @@ const {
   status,
 } = content.entry;
 const summary = chooseSummary(summaries, id, content.contentLocale, version);
-const difficultyKeys = {
-  beginner: "learningBeginner",
-  intermediate: "learningIntermediate",
-  advanced: "learningAdvanced",
-} as const;
-const difficultyIcons = {
-  beginner: Sprout,
-  intermediate: Gauge,
-  advanced: Mountain,
-};
-const DifficultyIcon = difficultyIcons[difficulty ?? "beginner"];
 const draft = status === "draft";
 ---
 
-<header class="lesson-header not-content" lang={locale}>
-  <div class="lesson-header-grid">
-    {(difficulty || estimatedMinutes !== undefined) && (
-      <dl aria-label={t("learningMetadata", locale)} class="lesson-metadata">
-        {difficulty && (
-          <div>
-            <dt class="lesson-sr-only">{t("learningDifficulty", locale)}</dt>
-            <dd title={t("learningDifficulty", locale)}>
-              <DifficultyIcon size={15} aria-hidden="true" />
-              {t(difficultyKeys[difficulty], locale)}
-            </dd>
-          </div>
-        )}
-        {estimatedMinutes !== undefined && (
-          <div>
-            <dt class="lesson-sr-only">{t("learningDuration", locale)}</dt>
-            <dd title={t("learningDuration", locale)}>
-              <Clock size={15} aria-hidden="true" />
-              {estimatedMinutes} {t("learningMinutes", locale)}
-            </dd>
-          </div>
-        )}
-      </dl>
-    )}
-    <div class="lesson-pdf-action">
-      <DownloadLessonPdf
-        {locale}
-        href={summary && summaryResource(summary)}
-        filename={
-          summary && `${summary.slug}.${summary.locale}.v${summary.version}.pdf`
-        }
-        fallback={locale === "en" && summary?.locale === "vi"}
-      />
-    </div>
-    <div class="lesson-header-divider" aria-hidden="true"></div>
-    <div class="lesson-title">
-      <h1 id="_top" lang={content.contentLocale}>
-        {title}
-      </h1>
-      {content.isFallback && (
-        <p class="lesson-fallback">{t("learningInVietnamese", locale)}</p>
-      )}
-      <p class="lesson-description" lang={content.contentLocale}>
-        {description}
-      </p>
-    </div>
-    {!draft && (
-      <>
-        <div data-runtime-lesson={id} hidden>
-          <div class="lesson-progress-item">
-            <p
-              class="lesson-progress-status"
-              data-runtime-lesson-status
-              title={t("learningProgressStatus", locale)}
-              role="status"
-            ></p>
-          </div>
-          <IconButton
-            label={t("runtimeBookmarkLesson", locale)}
-            class="lesson-bookmark"
-            data-runtime-lesson-bookmark
-            disabled
-            aria-pressed="false"
-          >
-            <Bookmark size={18} aria-hidden="true" />
-          </IconButton>
+<ContentHeader
+  {locale}
+  {title}
+  {description}
+  {difficulty}
+  {estimatedMinutes}
+  contentLocale={content.contentLocale}
+  fallback={content.isFallback}
+  metadataLabel={t("learningMetadata", locale)}
+>
+  <div slot="action" class="lesson-pdf-action">
+    <DownloadLessonPdf
+      {locale}
+      href={summary && summaryResource(summary)}
+      filename={
+        summary && `${summary.slug}.${summary.locale}.v${summary.version}.pdf`
+      }
+      fallback={locale === "en" && summary?.locale === "vi"}
+    />
+  </div>
+  {!draft && (
+    <>
+      <div data-runtime-lesson={id} hidden>
+        <div class="lesson-progress-item">
           <p
-            class="tl-muted lesson-bookmark-feedback"
-            data-runtime-lesson-bookmark-status
+            class="lesson-progress-status"
+            data-runtime-lesson-status
+            title={t("learningProgressStatus", locale)}
             role="status"
-            hidden
           ></p>
         </div>
-        <aside
-          class="tl-alert tl-alert-warning lesson-open-notice"
-          data-runtime-lesson-open-notice
+        <IconButton
+          label={t("runtimeBookmarkLesson", locale)}
+          class="lesson-bookmark"
+          data-runtime-lesson-bookmark
+          disabled
+          aria-pressed="false"
+        >
+          <Bookmark size={18} aria-hidden="true" />
+        </IconButton>
+        <p
+          class="tl-muted lesson-bookmark-feedback"
+          data-runtime-lesson-bookmark-status
           role="status"
           hidden
+        ></p>
+      </div>
+      <aside
+        class="tl-alert tl-alert-warning lesson-open-notice"
+        data-runtime-lesson-open-notice
+        role="status"
+        hidden
+      >
+        <p data-runtime-lesson-open-state="not-admitted" hidden>
+          <UiText k="runtimeLessonOpenNotRecorded" />
+        </p>
+        <p data-runtime-lesson-open-state="pending" hidden>
+          <UiText k="runtimeLessonOpenPending" />
+        </p>
+        <p data-runtime-lesson-open-state="unverified" hidden>
+          <UiText k="runtimeLessonOpenUnverified" />
+        </p>
+        <button
+          class="tl-button outline"
+          type="button"
+          data-runtime-lesson-open-retry
+          hidden
         >
-          <p data-runtime-lesson-open-state="not-admitted" hidden>
-            <UiText k="runtimeLessonOpenNotRecorded" />
-          </p>
-          <p data-runtime-lesson-open-state="pending" hidden>
-            <UiText k="runtimeLessonOpenPending" />
-          </p>
-          <p data-runtime-lesson-open-state="unverified" hidden>
-            <UiText k="runtimeLessonOpenUnverified" />
-          </p>
-          <button
-            class="tl-button outline"
-            type="button"
-            data-runtime-lesson-open-retry
-            hidden
-          >
-            <UiText k="runtimeLessonOpenRetry" />
-          </button>
-        </aside>
-      </>
-    )}
-  </div>
-</header>
-
-<style>
-  .lesson-header {
-    container-type: inline-size;
-    min-inline-size: 0;
-  }
-  .lesson-header-grid {
-    display: grid;
-    grid-template-columns:
-      minmax(0, max-content) minmax(0, max-content) minmax(0, 1fr)
-      36px;
-    align-items: center;
-    gap: 8px;
-  }
-  .lesson-header-grid > *,
-  .lesson-title > *,
-  .lesson-metadata :is(dt, dd),
-  .lesson-progress-status,
-  .lesson-bookmark-feedback {
-    margin: 0;
-  }
-  .lesson-metadata {
-    grid-column: 1;
-    grid-row: 1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 8px;
-    padding: 0;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
-    color: var(--tl-text);
-  }
-  .lesson-metadata > div {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-inline-size: 0;
-    margin: 0;
-  }
-  .lesson-metadata dd {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin: 0;
-    padding: 0;
-    font-variant-numeric: tabular-nums;
-  }
-  .lesson-metadata > div + div::before,
-  .lesson-header-grid:has(.lesson-metadata) .lesson-progress-item::before {
-    content: "";
-    inline-size: 1px;
-    block-size: 14px;
-    flex: 0 0 1px;
-    background: var(--tl-border);
-  }
-  .lesson-metadata :global(svg) {
-    display: block;
-    inline-size: 15px;
-    block-size: 15px;
-    margin: 0;
-    flex-shrink: 0;
-    color: var(--tl-muted);
-  }
-  .lesson-sr-only {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .lesson-pdf-action {
-    grid-column: 3 / 5;
-    grid-row: 1;
-    justify-self: end;
-    min-inline-size: 0;
-    max-inline-size: 100%;
-  }
-  .lesson-header-divider {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    border-block-start: 1px solid var(--tl-border);
-  }
-  .lesson-title {
-    grid-column: 1 / 4;
-    grid-row: 3;
-    min-inline-size: 0;
-  }
-  .lesson-title h1 {
-    margin-block-start: 8px;
-    font-size: 1.875rem;
-    line-height: 2.5rem;
-    font-weight: 700;
-    color: var(--tl-text);
-    overflow-wrap: anywhere;
-  }
-  .lesson-title .lesson-description {
-    margin-block-start: 4px;
-    font-size: 15px;
-    line-height: 24px;
-    color: var(--tl-muted);
-  }
-  .lesson-fallback {
-    margin-block-start: 4px;
-    font-size: 13px;
-    color: var(--tl-muted);
-  }
-  [data-runtime-lesson]:not([hidden]) {
-    display: contents;
-  }
-  [data-runtime-lesson][hidden],
-  [data-runtime-lesson-bookmark-status][hidden],
-  [data-runtime-lesson-open-notice][hidden],
-  [data-runtime-lesson-open-state][hidden],
-  [data-runtime-lesson-open-retry][hidden] {
-    display: none;
-  }
-  .lesson-progress-item {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: start;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-inline-size: 0;
-    margin: 0;
-  }
-  .lesson-progress-item:has(.lesson-progress-status:empty) {
-    display: none;
-  }
-  .lesson-progress-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 8px;
-    border-radius: 9999px;
-    background: var(--tl-surface);
-    color: var(--tl-muted);
-    font-size: 12px;
-    line-height: 16px;
-    font-weight: 500;
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-  }
-  .lesson-progress-status:empty {
-    display: none;
-  }
-  .lesson-progress-status::before {
-    content: "";
-    inline-size: 6px;
-    block-size: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
-  }
-  .lesson-progress-status[data-lesson-status="IN_PROGRESS"] {
-    background: var(--tl-accent-surface);
-    color: var(--tl-accent);
-  }
-  .lesson-progress-status[data-lesson-status="COMPLETED"] {
-    background: var(--tl-surface);
-    color: var(--tl-success);
-  }
-  .lesson-header-grid :global(.lesson-bookmark) {
-    grid-column: 4;
-    grid-row: 3;
-    align-self: start;
-    justify-self: end;
-    margin-block-start: 8px;
-    inline-size: 36px;
-    min-height: 36px;
-    background: var(--tl-bg);
-    color: var(--tl-muted);
-  }
-  .lesson-header-grid :global(.lesson-bookmark[aria-pressed="true"]) {
-    background: var(--tl-accent-surface);
-    color: var(--tl-accent);
-    border-color: var(--tl-accent);
-  }
-  .lesson-header-grid :global(.lesson-bookmark[aria-pressed="true"] svg) {
-    fill: currentColor;
-  }
-  .lesson-header-grid :global(.lesson-bookmark:disabled) {
-    opacity: 0.65;
-    cursor: not-allowed;
-  }
-  .lesson-bookmark-feedback,
-  .lesson-open-notice {
-    grid-column: 1 / -1;
-    min-inline-size: 0;
-  }
-  .lesson-bookmark-feedback {
-    font-size: 13px;
-  }
-  .lesson-open-notice {
-    flex-wrap: wrap;
-  }
-  @container (width < 520px) {
-    .lesson-header-grid {
-      grid-template-columns: minmax(0, max-content) minmax(0, 1fr) 44px;
-    }
-    .lesson-progress-item {
-      grid-column: 2 / -1;
-    }
-    .lesson-pdf-action {
-      grid-column: 1 / -1;
-      grid-row: 2;
-    }
-    .lesson-header-divider {
-      grid-row: 3;
-    }
-    .lesson-title {
-      grid-column: 1 / 3;
-      grid-row: 4;
-    }
-    .lesson-header-grid :global(.lesson-bookmark) {
-      grid-column: 3;
-      grid-row: 4;
-      inline-size: 44px;
-      min-height: 44px;
-    }
-  }
-</style>
+          <UiText k="runtimeLessonOpenRetry" />
+        </button>
+      </aside>
+    </>
+  )}
+</ContentHeader>

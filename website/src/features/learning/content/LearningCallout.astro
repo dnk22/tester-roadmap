@@ -12,7 +12,11 @@ import type { Locale } from "../../../i18n/locales.ts";
 type Props = { locale: Locale } & (
   | { variant: "example" | "tester" }
   | { variant: "mistake"; misconception?: string }
-  | { variant: "scenario"; icon?: typeof MessageCircleQuestionMark }
+  | {
+      variant: "scenario";
+      label?: string;
+      icon?: typeof MessageCircleQuestionMark;
+    }
 );
 
 const props = Astro.props;
@@ -35,7 +39,8 @@ const variants = {
     en: "Common mistake",
   },
 };
-const label = variants[variant][locale];
+const label =
+  (props.variant === "scenario" && props.label) || variants[variant][locale];
 const Icon =
   props.variant === "scenario" && props.icon
     ? props.icon

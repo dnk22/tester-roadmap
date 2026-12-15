@@ -1,3 +1,4 @@
+import { fillObservationReport } from "../practice/fillObservationReport.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -508,11 +509,9 @@ try {
   async function observePractice(note) {
     await go(paths.observation);
     await workspace.waitFor();
-    await field("Ghi chú (không bắt buộc)").fill(note);
-    await workspace.getByRole("checkbox").check();
-    await button("Lưu ghi chú").click();
+    await fillObservationReport(page, note);
+    await button("Lưu ghi chú và hoàn thành").click();
     await page.getByText("Đã lưu tư liệu.", { exact: true }).waitFor();
-    await button("Xác nhận đã quan sát").click();
     await page
       .locator(".practice-result")
       .getByText("Không chấm điểm", { exact: true })
@@ -686,8 +685,23 @@ try {
     ),
     "NOT_ASSESSED,PASSED,SELF_ASSESSED",
   );
+  const expectedAccountNote = [
+    "Nguồn: tình huống minh họa (dữ liệu giả định)",
+    "",
+    "Hệ điều hành: Windows 11",
+    "CPU: 18% (Khi mở ảnh mẫu)",
+    "RAM: 6/8 GB",
+    "Dung lượng trống: 72 GB",
+    "",
+    "Thao tác: Mở tệp ảnh mẫu",
+    "Mong đợi: Ảnh hiển thị",
+    "Thực tế: Account practice note fixture",
+    "Giả thuyết: Chưa đủ bằng chứng",
+    "Bằng chứng cần thêm: Quan sát lại với cùng ảnh mẫu",
+  ].join("\n");
   const newAccountArtifacts =
-    "((a.artifact_type='NOTE' and a.content->>'text'='Account practice note fixture') " +
+    "((a.artifact_type='NOTE' and a.title='Phiếu quan sát hệ thống' " +
+    `and a.practice_id='stable-practice-a' and a.content->>'text'='${expectedAccountNote.replaceAll("'", "''")}') ` +
     "or (a.artifact_type='BUG_REPORT' and a.title='Account fixture defect'))";
   assert.equal(
     sql(

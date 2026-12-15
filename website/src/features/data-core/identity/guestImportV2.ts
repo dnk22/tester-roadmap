@@ -1,4 +1,5 @@
 import { z } from "astro/zod";
+import { practiceResultSummarySchema } from "../../practice/core/practiceAssessmentV2.ts";
 import {
   contentExpectationArgs,
   type ContentExpectation,
@@ -59,9 +60,26 @@ export const guestCaptureV2Schema = z.strictObject({
     ),
     (row) => row.practiceId,
   ),
-  practiceAttempts: unique(practiceAttemptRowV2Schema, (row) => row.id).refine(
-    (rows) => rows.length <= PRACTICE_HISTORY_COUNT,
-  ),
+  practiceAttempts: unique(
+    practiceAttemptRowV2Schema.refine((row) => {
+      if (
+        row.engineVersion === 1 &&
+        row.resultSummary.componentKey !== "system-observation"
+      )
+        return true;
+      const summary = practiceResultSummarySchema.safeParse(row.resultSummary);
+      return (
+        summary.success &&
+        summary.data.componentKey === "system-observation" &&
+        summary.data.engineVersion === row.engineVersion &&
+        row.practiceVersion === row.engineVersion &&
+        row.assessmentResult === "NOT_ASSESSED" &&
+        row.completionStatus === "COMPLETED" &&
+        row.score === null
+      );
+    }),
+    (row) => row.id,
+  ).refine((rows) => rows.length <= PRACTICE_HISTORY_COUNT),
   bookmarks: unique(bookmarkRowV2Schema, (row) =>
     JSON.stringify([row.targetType, row.targetId]),
   ),

@@ -91,7 +91,9 @@ export function PracticeResultDetail({
   if (summary.componentKey === "system-observation")
     return (
       <p>
-        {t("practiceObservedTotal", locale)}: {summary.observed.length}.
+        {summary.engineVersion === 1
+          ? `${t("practiceObservedTotal", locale)}: ${summary.observed.length}.`
+          : `${t(summary.source === "sample" ? "practiceObservationSample" : "practiceObservationDevice", locale)} · ${t("practiceObservationFields", locale)}: ${summary.completedFields}/9.`}
       </p>
     );
   return <p>{t("practiceReportRetained", locale)}</p>;

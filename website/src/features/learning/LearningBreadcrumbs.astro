@@ -1,20 +1,46 @@
 ---
 import { t } from "../../i18n/messages.ts";
-import { Check, Ellipsis, FileText, Folder, House } from "@lucide/astro";
+import {
+  Check,
+  FlaskConical,
+  Ellipsis,
+  FileText,
+  Folder,
+  House,
+} from "@lucide/astro";
 import Dropdown from "../../components/ui/Dropdown.astro";
+
 import type { LearningPage } from "./learningPage.ts";
 
-type Props = Pick<
-  LearningPage,
-  "areaHref" | "breadcrumbs" | "content" | "locale"
->;
+type Props = Pick<LearningPage, "areaHref" | "locale"> & {
+  breadcrumbs: readonly Pick<
+    LearningPage["breadcrumbs"][number],
+    "href" | "title" | "locale"
+  >[];
+  content: {
+    contentLocale: LearningPage["locale"];
+    entry: { title: string; kind: LearningPage["kind"] | "practice" };
+  };
+};
 const { areaHref, breadcrumbs, content, locale } = Astro.props;
 const items = [
-  { title: t("learningArea", locale), href: areaHref, locale },
+  {
+    title: t(
+      content.entry.kind === "practice" ? "canonicalPractice" : "learningArea",
+      locale,
+    ),
+    href: areaHref,
+    locale,
+  },
   ...breadcrumbs,
 ];
 const first = items[0]!;
-const CurrentIcon = content.entry.kind === "lesson" ? FileText : Folder;
+const CurrentIcon =
+  content.entry.kind === "practice"
+    ? FlaskConical
+    : content.entry.kind === "lesson"
+      ? FileText
+      : Folder;
 ---
 
 <nav

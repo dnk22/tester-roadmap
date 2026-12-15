@@ -260,23 +260,27 @@ test("report rubric requires a simulated attempt and explicit complete acknowled
   );
 });
 
-test("exactly three real entries use versioned code-owned loaders", () => {
+test("exactly three current engines use code-owned loaders and v1 Observation is historical only", () => {
   const registry = createPracticeEngineRegistry<LoadedPracticeExercise>(
     representativePracticeEngines,
   );
   assert.deepEqual(
-    representativePracticeEngines.map(({ componentKey, assessmentMethod }) => [
-      componentKey,
-      assessmentMethod,
-    ]),
+    representativePracticeEngines
+      .filter(({ load }) => load)
+      .map(({ componentKey, engineVersion, assessmentMethod }) => [
+        componentKey,
+        engineVersion,
+        assessmentMethod,
+      ]),
     [
-      ["system-observation", "UNASSESSED"],
-      ["boundary-values", "AUTOMATIC"],
-      ["registration-report", "SELF_ASSESSMENT"],
+      ["system-observation", 2, "UNASSESSED"],
+      ["boundary-values", 1, "AUTOMATIC"],
+      ["registration-report", 1, "SELF_ASSESSMENT"],
     ],
   );
-  for (const { componentKey } of representativePracticeEngines) {
-    assert.equal(typeof registry.resolve(componentKey, 1)?.load, "function");
-    assert.equal(registry.resolve(componentKey, 2), undefined);
-  }
+  assert.equal(registry.resolve("system-observation", 1)?.load, undefined);
+  assert.equal(
+    typeof registry.resolve("system-observation", 1)?.assess,
+    "function",
+  );
 });

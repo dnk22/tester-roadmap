@@ -11,7 +11,7 @@ const path = Astro.url.pathname;
 const locale = localeFromPath(path);
 const canonical =
   Astro.locals.canonicalArea && canonicalSections[Astro.locals.canonicalArea];
-const learningPage = Astro.locals.learningPage;
+const learningPage = Astro.locals.learningPage ?? Astro.locals.practicePage;
 const hasToc =
   Astro.locals.canonicalArea === "learn" && !!Astro.locals.starlightRoute.toc;
 ---

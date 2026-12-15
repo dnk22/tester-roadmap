@@ -3,8 +3,14 @@ import type { PracticeEngineAssessment } from "../core/practiceAssessmentV2.ts";
 import { practiceDefinitionSchema } from "../core/practiceSchemas.ts";
 import type { PracticeEngineContract } from "../core/validatePractices.ts";
 
+export type PracticeLayout = Readonly<{
+  layout: "standard" | "split";
+  inlineGuidance?: boolean;
+}>;
+
 export type PracticeEngineRegistration<TLoaded = unknown> = Readonly<
   PracticeEngineContract & {
+    presentation?: PracticeLayout;
     componentKey: string;
     engineVersion: number;
     // Only code supplies module loaders. Content supplies no path or executable.

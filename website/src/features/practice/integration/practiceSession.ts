@@ -291,9 +291,10 @@ export function createTargetPracticeSession(
       (abort) => reads.artifact(request.artifactId, abort),
       signal,
     );
-    if (!account) return detail;
     if (!detail.ok)
-      return detail.reason === "CANCELLED" ? detail : unconfirmed("unknown");
+      return !account || detail.reason === "CANCELLED"
+        ? detail
+        : unconfirmed("unknown");
     const saved = detail.value;
     // The exact operation was acknowledged above. Return only its matching
     // authoritative artifact, not a subsequent update or a different record.
