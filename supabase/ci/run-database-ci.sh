@@ -187,7 +187,7 @@ for file in supabase/tests/[0-9][0-9][0-9]_*.test.sql; do
   [[ ${file##*/} < 012_ ]] || target_tests+=("$file")
 done
 set +e
-( set -e; run_suite target 389 "${target_tests[@]}" )
+( set -e; run_suite target 395 "${target_tests[@]}" )
 tap_result=$?
 set -e
 psql_as_migration_owner -f - < "$fixture_dir/assert-final-security.sql" > "$workdir/security-after"

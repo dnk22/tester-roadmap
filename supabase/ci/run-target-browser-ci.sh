@@ -74,9 +74,9 @@ pg_as_owner() {
     psql -XAtq -v ON_ERROR_STOP=1 -h /var/run/postgresql -U postgres -d postgres "$@"
 }
 migrations=(supabase/migrations/*.sql)
-[[ ${#migrations[@]} -eq 21 ]]
+[[ ${#migrations[@]} -eq 22 ]]
 verify_ledger() {
-  local wanted=${1:-21} file
+  local wanted=${1:-22} file
   for file in "${migrations[@]:0:wanted}"; do
     basename "$file" | cut -d_ -f1
   done > "$dir/expected-ledger"
@@ -120,7 +120,7 @@ verify_ledger
 assert_local_traffic_closed
 pg_as_owner -f - < supabase/ci/assert-final-security.sql
 [[ $(pg_as_owner -c "select count(*) from pg_catalog.pg_tables where schemaname in ('platform','private')") == 22 ]]
-echo 'Disposable cutover: 11 -> 21 exact migrations, 22 app tables, direct DB available while REST/GraphQL/Auth are unreachable.'
+echo 'Disposable cutover: 11 -> 22 exact migrations, 22 app tables, direct DB available while REST/GraphQL/Auth are unreachable.'
 cli stop
 # Exercise the pinned default Auth/PostgREST stack, including the gateway
 # and Auth email transport. Its own health checks must all pass.
