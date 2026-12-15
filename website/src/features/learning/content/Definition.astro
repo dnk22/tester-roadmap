@@ -1,0 +1,28 @@
+---
+import { BookOpen } from "@lucide/astro";
+import type { Locale } from "../../../i18n/locales.ts";
+import Term from "../Term.astro";
+
+interface Props {
+  term: string;
+  gloss?: string;
+  locale: Locale;
+}
+
+const { term, gloss, locale } = Astro.props;
+---
+
+<div class="lc-definition" lang={locale}>
+  <p class="lc-kicker">
+    <BookOpen size={18} aria-hidden="true" />{" "}
+    {locale === "vi" ? "Định nghĩa" : "Definition"}
+  </p>
+  <dl>
+    <dt>
+      <Term {term} {gloss} {locale} />
+    </dt>
+    <dd>
+      <slot />
+    </dd>
+  </dl>
+</div>

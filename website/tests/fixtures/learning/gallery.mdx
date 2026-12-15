@@ -1,0 +1,138 @@
+---
+title: Learning Component Gallery
+---
+
+import {
+  ArrowLeftRight,
+  Cloud,
+  File,
+  Search,
+  MessageCircleQuestionMark,
+  Smartphone,
+} from "@lucide/astro";
+import Term from "../../../src/features/learning/Term.astro";
+import LearningBlock from "../../../src/features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../src/features/learning/content/LearningCallout.astro";
+import Definition from "../../../src/features/learning/content/Definition.astro";
+import ConceptGrid from "../../../src/features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../src/features/learning/content/ConceptCard.astro";
+import Figure from "../../../src/features/learning/content/Figure.astro";
+
+Thử so sánh hai bản nháp sau khi chỉnh sửa **cùng một ghi chú mẫu**. Đây là dữ liệu giả lập.
+
+<LearningBlock kind="objectives" locale="vi" id="objectives">
+
+- Phân biệt bản nháp trên thiết bị và bản được chia sẻ.
+- Xác định phiên bản mới nhất bằng cách so sánh nội dung ở hai nơi sau khi nối lại mạng.
+
+</LearningBlock>
+
+<Definition term="Draft" gloss="bản nháp" locale="vi">
+
+Bản đang chỉnh sửa, chưa phải bản cuối cùng.
+
+</Definition>
+
+So sánh <Term term="Revision" gloss="lần sửa đổi" locale="vi" /> của hai bản ghi.
+
+<ConceptGrid>
+  <ConceptCard title="Bản trên máy">
+
+Vừa thay tiêu đề.
+
+  </ConceptCard>
+  <ConceptCard title="Bản chia sẻ với những người cùng biên tập">
+
+Tiêu đề chưa đổi khi người khác mở lại cùng ghi chú từ một thiết bị thứ hai.
+
+  </ConceptCard>
+</ConceptGrid>
+
+<LearningCallout variant="scenario" locale="vi" icon={File}>
+
+Bạn đã đổi tên ghi chú khi mất mạng. Người cùng nhóm vẫn thấy tên cũ.
+
+</LearningCallout>
+
+<ConceptGrid>
+  <ConceptCard variant="illustrated" title="Điện thoại" icon={Smartphone} gloss="Phone" glossLang="en">
+
+Mở bản vừa sửa.
+
+  </ConceptCard>
+  <ConceptCard variant="illustrated" title="Dịch vụ lưu trữ" icon={Cloud} gloss="Cloud storage" glossLang="en">
+
+Xem phiên bản được chia sẻ gần nhất và đối chiếu với nội dung đang hiển thị trên máy.
+
+  </ConceptCard>
+</ConceptGrid>
+
+<Figure caption="Hai nơi có thể trao đổi bản sửa đổi khi có kết nối.">
+  <div
+    class="lc-flow"
+    role="img"
+    aria-label="Thiết bị và dịch vụ trao đổi hai chiều."
+  >
+    <div>
+      <Smartphone aria-hidden="true" />
+      Thiết bị
+    </div>
+    <ArrowLeftRight aria-hidden="true" />
+    <div>
+      <Cloud aria-hidden="true" />
+      Dịch vụ
+    </div>
+  </div>
+</Figure>
+
+<LearningCallout variant="example" locale="vi">
+
+Đối chiếu **cùng một ghi chú** trên cả hai màn hình.
+
+</LearningCallout>
+
+| Nơi kiểm tra | Tiêu đề          |
+| ------------ | ---------------- |
+| Trên máy     | Bản tin tháng Ba |
+| Bản chia sẻ  | Bản tin          |
+
+<div lang="en">
+<LearningCallout variant="tester" locale="en">
+  <ConceptGrid>
+    <ConceptCard variant="compact" icon={MessageCircleQuestionMark} title="Hypothesis">
+
+The note has not synced.
+
+    </ConceptCard>
+    <ConceptCard variant="compact" icon={Search} title="Observation from the second device after reopening the same shared note" example="Shared title: Bulletin">
+
+The shared note still has its original title.
+
+    </ConceptCard>
+
+  </ConceptGrid>
+</LearningCallout>
+
+<LearningCallout variant="mistake" locale="en">
+
+A changed title alone does not tell us which revision the other editor can read.
+
+</LearningCallout>
+
+Vietnamese fallback: the following sample is not translated.
+
+<div class="narrow" lang="vi">
+<LearningCallout variant="mistake" locale="vi" misconception="Đổi tên trên điện thoại nghĩa là mọi người đã đọc được bản mới nhất.">
+
+Mở lại bản chia sẻ trên thiết bị khác, so sánh tiêu đề và nội dung.
+
+</LearningCallout>
+</div>
+</div>
+
+<LearningBlock kind="takeaways" locale="vi" id="takeaways">
+
+- Ghi nhận đúng nơi đã kiểm tra.
+- Tách quan sát khỏi giả thuyết.
+
+</LearningBlock>

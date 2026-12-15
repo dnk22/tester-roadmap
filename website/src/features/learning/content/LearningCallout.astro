@@ -1,0 +1,82 @@
+---
+import {
+  CircleCheck,
+  CircleX,
+  FlaskConical,
+  Lightbulb,
+  MessageCircleQuestionMark,
+  TriangleAlert,
+} from "@lucide/astro";
+import type { Locale } from "../../../i18n/locales.ts";
+
+type Props = { locale: Locale } & (
+  | { variant: "example" | "tester" }
+  | { variant: "mistake"; misconception?: string }
+  | { variant: "scenario"; icon?: typeof MessageCircleQuestionMark }
+);
+
+const props = Astro.props;
+const { variant, locale } = props;
+const variants = {
+  scenario: {
+    Icon: MessageCircleQuestionMark,
+    vi: "Tình huống",
+    en: "Scenario",
+  },
+  example: { Icon: Lightbulb, vi: "Ví dụ", en: "Example" },
+  tester: {
+    Icon: FlaskConical,
+    vi: "Góc nhìn Tester",
+    en: "Tester perspective",
+  },
+  mistake: {
+    Icon: TriangleAlert,
+    vi: "Nhầm lẫn thường gặp",
+    en: "Common mistake",
+  },
+};
+const label = variants[variant][locale];
+const Icon =
+  props.variant === "scenario" && props.icon
+    ? props.icon
+    : variants[variant].Icon;
+const misconception =
+  props.variant === "mistake" && props.misconception?.trim();
+---
+
+<aside
+  class:list={["lc-callout", `lc-callout-${variant}`]}
+  lang={locale}
+  aria-label={label}
+>
+  <p class="lc-kicker">
+    {variant === "scenario" ? (
+      <span class="lc-tile">
+        <Icon size={20} aria-hidden="true" />
+      </span>
+    ) : (
+      <Icon size={20} aria-hidden="true" />
+    )}
+    {label}
+  </p>
+  {misconception && (
+    <div class="lc-callout-group">
+      <strong class="lc-callout-group-label">
+        <CircleX class="lc-mistake-icon" size={18} aria-hidden="true" />
+        {locale === "vi" ? "Nhầm lẫn" : "Misconception"}
+      </strong>
+      <p>{misconception}</p>
+    </div>
+  )}
+  <div class="lc-callout-group">
+    {misconception && (
+      <strong class="lc-callout-group-label">
+        <CircleCheck class="lc-correction-icon" size={18} aria-hidden="true" />
+        {locale === "vi" ? "Cách kiểm tra phù hợp" : "How to check"}
+      </strong>
+    )}
+    <div>
+      <slot />
+    </div>
+  </div>
+</aside>

@@ -38,7 +38,7 @@ Starlight docs schema must accommodate non-lesson pages, not require lesson meta
 
 ## 5. UI and accessibility
 
-Use Website Architecture v1.1 and WEB-02 specification tokens and layout targets. Orange accent, neutral surfaces, light/dark/system, semantic state colors with icon/text. WEB-01/02 establish the current UI foundation; preserve shared primitives and validated behaviors during later milestones. Native controls, semantic landmarks, descriptive links, reduced motion and responsive sizing. Verify no page-wide horizontal overflow; scroll wide code/table/workspaces locally. Do not claim WCAG conformance without evidence.
+Use Website Architecture v1.1 and WEB-02 layout targets with the superseding [System Color Foundation v1.0](../sources/specifications/ui-color-foundation.md) and [Lesson Content Design System v1.2](../sources/specifications/content-architecture/lesson-content-design-system.md). Orange accent, neutral surfaces, light/dark/system, semantic state colors with icon/text. WEB-01/02 establish the current UI foundation; preserve shared primitives and validated behaviors during later milestones. Native controls, semantic landmarks, descriptive links, reduced motion and responsive sizing. Verify no page-wide horizontal overflow; scroll wide code/table/workspaces locally. Do not claim WCAG conformance without evidence.
 
 ## 6. Testing and CI
 

@@ -1,6 +1,7 @@
 ---
 import { ArrowLeft, ArrowRight } from "@lucide/astro";
 import { t } from "../../i18n/messages.ts";
+import "./content/lessonContent.css";
 import LessonHeader from "./LessonHeader.astro";
 import type { LessonPage } from "./learningPage.ts";
 
@@ -13,7 +14,7 @@ const { content, locale, previous, next } = page;
 
 <article class="lesson-layout" lang={content.contentLocale}>
   <LessonHeader {page} />
-  <div class="lesson-body" lang={content.contentLocale}>
+  <div class="lesson-body learning-content" lang={content.contentLocale}>
     <slot />
   </div>
   <slot name="references" />
