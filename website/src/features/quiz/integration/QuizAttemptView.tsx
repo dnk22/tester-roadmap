@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../../../i18n/locales.ts";
 import { guardLocaleTransition } from "../../../i18n/localeTransition.ts";
 import { stageQuizLocaleResume } from "./quizLocaleResume.ts";
-import { t } from "../../../i18n/messages.ts";
+import { t, type MessageKey } from "../../../i18n/messages.ts";
 import type { TargetQuizDraft } from "../../data-core/local/draftsV2.ts";
+import { matchesHistory } from "./workspaceRoute.ts";
+import { ReturnToSetup } from "./ReturnToSetup.tsx";
 import QuizWorkspace from "../workspace/QuizWorkspace.tsx";
 import { LESSON_DEFAULT_COUNT } from "../core/quizSchemas.ts";
 import { LessonQuizCard } from "./LessonQuizCard.tsx";
@@ -21,6 +23,7 @@ import {
 import { QuizHistoryDetailView } from "./QuizHistoryView.tsx";
 import type { QuizStart } from "./quizSession.ts";
 import {
+  projectHistory,
   accountWorkspaceResult,
   assignmentPresentation,
   guestConfirmedPresentation,
@@ -44,6 +47,8 @@ type Props = {
   resumeAttemptId?: string;
   freshCatalogFor?: (attemptId?: string) => void;
   onBack?: () => void;
+  chapterTitle?: string;
+  onSetupResult?: (failure?: MessageKey, id?: string) => void;
   reviewHref?: string;
 };
 
@@ -53,7 +58,7 @@ function usePresentation(
   locale: Locale,
 ) {
   const [done, setDone] = useState<{
-    draft: TargetQuizDraft;
+    attemptId: string;
     outcome: Outcome;
     locale: Locale;
     value?: Display;
@@ -61,9 +66,10 @@ function usePresentation(
     revision: number;
   }>();
   const [revision, setRevision] = useState(0);
-  const attemptId = draft?.attemptId;
+  const attemptId =
+    outcome?.kind === "guest" ? outcome.data.id : draft?.attemptId;
   useEffect(() => {
-    if (!draft) return;
+    if (!attemptId || (!draft && outcome?.kind !== "guest")) return;
     let current = true;
     let stage: PresentationFailure = "import";
     void (async () => {
@@ -75,7 +81,7 @@ function usePresentation(
         outcome?.kind === "guest"
           ? await guestConfirmedPresentation(outcome.data, prepareQuizMarkdown)
           : await assignmentPresentation(
-              draft,
+              draft!,
               prepareQuizMarkdown,
               () => current,
             );
@@ -92,7 +98,7 @@ function usePresentation(
             : undefined;
       if (current)
         setDone({
-          draft,
+          attemptId,
           outcome,
           locale,
           value: { content, outcome: confirmed },
@@ -101,7 +107,7 @@ function usePresentation(
     })().catch((error: unknown) => {
       if (!current) return;
       reportPresentationFailure(stage, error);
-      setDone({ draft, outcome, locale, failure: stage, revision });
+      setDone({ attemptId, outcome, locale, failure: stage, revision });
     });
     return () => {
       current = false;
@@ -110,7 +116,7 @@ function usePresentation(
     // the draft CAS token and must not redraw the parser surface.
   }, [attemptId, outcome, locale, revision]);
   const display =
-    done?.draft.attemptId === attemptId &&
+    done?.attemptId === attemptId &&
     done?.outcome === outcome &&
     done?.locale === locale &&
     done?.revision === revision
@@ -121,7 +127,7 @@ function usePresentation(
     !display &&
     (outcome?.kind === "guest" || outcome?.kind === "account") &&
     !!done &&
-    done.draft.attemptId === attemptId &&
+    done.attemptId === attemptId &&
     done.locale === locale &&
     done.revision === revision &&
     !done.outcome &&
@@ -141,10 +147,13 @@ export default function QuizAttemptView({
   resumeAttemptId,
   freshCatalogFor,
   onBack,
+  chapterTitle,
+  onSetupResult,
   reviewHref,
 }: Props) {
   const { session } = host;
   const lesson = start.purpose === "LESSON_QUIZ";
+  const custom = start.purpose === "CUSTOM_QUIZ";
   const attempt = useQuizAttempt(session, start, locale);
   const attemptRef = useRef(attempt);
   attemptRef.current = attempt;
@@ -153,7 +162,7 @@ export default function QuizAttemptView({
       guardLocaleTransition(async (target) => {
         if (!(await attemptRef.current.flushDraft())) return { ok: false };
         const draft = attemptRef.current.localeDraft();
-        if (!draft) return { ok: true };
+        if (!draft || custom) return { ok: true };
         return {
           ok: true,
           commit: () =>
@@ -168,18 +177,35 @@ export default function QuizAttemptView({
             }),
         };
       }),
-    [session],
+    [session, custom],
   );
   const invoked = useRef(false);
   const historyHeading = useRef<HTMLHeadingElement>(null);
   const receiptStatus = useRef<HTMLParagraphElement>(null);
   const active = attempt.view;
   const draft = active?.draft;
+  const outcome = attempt.outcome;
+  const history = useMemo(
+    () =>
+      !lesson &&
+      outcome?.kind === "history" &&
+      (start.purpose !== "CUSTOM_QUIZ" ||
+        ("resumeOnly" in start &&
+          start.expectedAttemptId &&
+          matchesHistory(outcome.data, start, start.expectedAttemptId)))
+        ? projectHistory(outcome.data, locale)
+        : undefined,
+    [outcome, locale, lesson, start],
+  );
+  const projected = useMemo(
+    () => (history ? { kind: "guest" as const, data: history.row } : outcome),
+    [history, outcome],
+  );
   const {
     display,
     preparingResult,
     retry: retryPresentation,
-  } = usePresentation(draft, attempt.outcome, locale);
+  } = usePresentation(draft, projected, locale);
   const presentationStatus = display?.failure ? (
     <QuizPresentationFailure
       locale={locale}
@@ -189,8 +215,12 @@ export default function QuizAttemptView({
   ) : (
     <p role="status">{t("quizPreparingPresentation", locale)}</p>
   );
-  const bookmarks = useQuizBookmarks(session, draft);
-  const outcome = attempt.outcome;
+  const bookmarks = useQuizBookmarks(
+    session,
+    history
+      ? { ...history.assignment, ownerKey: session.fence.ownerKey }
+      : draft,
+  );
   const error = attempt.error;
   const ended =
     error === "ASSIGNMENT_EXPIRED" ||
@@ -228,26 +258,56 @@ export default function QuizAttemptView({
     if (outcome?.kind === "receipt") receiptStatus.current?.focus();
   }, [outcome]);
 
+  // Keep custom setup (including its single busy CTA) until the existing
+  // immediate open has a draft/result. Failed opens return to a fresh reading.
+  useEffect(() => {
+    if (!onSetupResult || attempt.busy) return;
+    if (error) onSetupResult(quizAttemptMessage(error));
+    else if (draft || outcome?.kind === "history")
+      onSetupResult(
+        undefined,
+        draft?.attemptId ??
+          (outcome?.kind === "history" ? outcome.data.id : undefined),
+      );
+  }, [onSetupResult, attempt.busy, draft, outcome, error]);
+
+  if (onSetupResult) return null;
+  const failedOpen = custom && !draft && !history && !!(error || outcome);
+  const complete =
+    !!history || outcome?.kind === "account" || outcome?.kind === "guest";
+  const assignment =
+    history?.assignment ?? (draft && workspaceAssignment(draft));
+  const draftView = history?.draftView ?? active?.draftView;
   return (
     <div
       className={`tl-quiz-integration not-content ${lesson ? "lesson-quiz-integration" : ""}`}
       lang={locale}
     >
       {onBack && (
-        <button
-          type="button"
-          className="tl-button secondary"
-          disabled={!!attempt.busy}
-          onClick={() => {
-            void attempt.flushDraft().then((safe) => {
-              if (safe) onBack();
-            });
-          }}
-        >
-          {t("quizBackToCatalog", locale)}
-        </button>
+        <ReturnToSetup
+          locale={locale}
+          onBack={onBack}
+          busy={!!attempt.busy || submitting}
+          failed={attempt.persistFailed}
+          flush={attempt.flushForReturn}
+          status={
+            failedOpen
+              ? "unavailable"
+              : complete
+                ? "complete"
+                : !outcome && draft?.submissionState === "EDITING" && !ended
+                  ? "editing"
+                  : "unconfirmed"
+          }
+        />
+      )}
+      {failedOpen && (
+        <p role="alert">
+          {t(ended ? "quizAssignmentEnded" : "workspaceUnavailable", locale)}
+        </p>
       )}
       {error &&
+        !failedOpen &&
         !(lesson && !draft) &&
         !(outcome && error === "ALREADY_SUBMITTED") && (
           <p role="alert" className="tl-alert tl-alert-warning">
@@ -298,7 +358,7 @@ export default function QuizAttemptView({
           </div>
         </LessonQuizCard>
       )}
-      {!draft && !lesson && (
+      {!draft && !lesson && !custom && (
         <button
           type="button"
           className="tl-button"
@@ -314,7 +374,7 @@ export default function QuizAttemptView({
       {attempt.busy === "open" && (!lesson || !!draft) && (
         <p role="status">{t("quizRetrying", locale)}</p>
       )}
-      {outcome?.kind === "history" && (
+      {outcome?.kind === "history" && !history && !custom && (
         <>
           <h2 tabIndex={-1} ref={historyHeading}>
             {t("quizResults", locale)}
@@ -347,6 +407,8 @@ export default function QuizAttemptView({
         </button>
       )}
       {outcome &&
+        !history &&
+        !failedOpen &&
         !["guest", "account", "unverified"].includes(outcome.kind) && (
           <div className="quiz-primary-actions">
             <button
@@ -452,13 +514,18 @@ export default function QuizAttemptView({
             {t("quizRetry", locale)}
           </button>
         )}
-      {draft &&
-        active &&
-        (!outcome || outcome.kind === "guest" || outcome.kind === "account") &&
+      {assignment &&
+        draftView &&
+        (history ||
+          !outcome ||
+          outcome.kind === "guest" ||
+          outcome.kind === "account") &&
         (display?.value ? (
           <QuizWorkspace
-            assignment={workspaceAssignment(draft)}
-            draft={active.draftView}
+            assignment={assignment}
+            variant={lesson ? "compact" : "standard"}
+            scopeTitle={chapterTitle}
+            draft={draftView}
             locale={locale}
             content={display.value.content}
             confirmed={display.value.outcome}

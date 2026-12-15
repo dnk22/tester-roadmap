@@ -55,6 +55,7 @@ try {
       "learn/[...canonical].astro",
       "../../fixtures/quiz-integration/bootstrap.ts",
     ],
+    ["quizzes/workspace.astro", "../../fixtures/quiz-integration/bootstrap.ts"],
     ["quizzes.astro", "../fixtures/quiz-integration/bootstrap.ts"],
     ["en/[...path].astro", "../../fixtures/quiz-integration/bootstrap.ts"],
     ["progress.astro", "../fixtures/quiz-integration/bootstrap.ts"],
@@ -72,10 +73,13 @@ try {
     args: ["--no-sandbox"],
   });
   try {
-    const page = await browser.newPage({
+    const guest = await browser.newContext({
       viewport: { width: 390, height: 840 },
+      hasTouch: true,
     });
+    const page = await guest.newPage();
     const errors = [];
+    page.setDefaultTimeout(12000);
     page.on("pageerror", (error) => errors.push(String(error)));
     await page.route(preview.url + "/rest/v1/rpc/**", async (route) => {
       const call = new URL(route.request().url()).pathname.split("/").at(-1);
@@ -460,19 +464,34 @@ try {
 
     await page.goto(preview.url + "/quizzes/");
     await ready();
-    const mode = page.getByLabel("Chế độ ôn tập", { exact: true });
-    const count = page.getByLabel("Số câu hỏi", { exact: true });
+    async function backToSetup() {
+      await page
+        .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
+        .click();
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: "Có", exact: true })
+        .click();
+      await page.locator(".quiz-catalog").waitFor();
+      await ready();
+    }
+    const mode = (value) =>
+      page.locator(`input[name="mode"][value="${value}"]`);
+    const count = page.locator('input[name="count"][value="5"]');
     const customStart = page.getByRole("button", {
       name: "Bắt đầu ôn tập",
       exact: true,
     });
     async function five(customMode, expectedIds) {
-      await mode.selectOption(customMode);
-      await count.selectOption("5");
+      await mode(customMode).check();
+      await count.check();
       await customStart.click();
       await page.locator(".quiz-question-header").waitFor();
       const draft = (await table(page, "quizDrafts")).find(
-        ({ mode, purpose }) => mode === customMode && purpose === "CUSTOM_QUIZ",
+        ({ mode, purpose, scope }) =>
+          mode === customMode &&
+          purpose === "CUSTOM_QUIZ" &&
+          scope.scopeType === "GLOBAL",
       );
       assert.equal(draft?.questions.length, 5);
       if (expectedIds)
@@ -481,11 +500,172 @@ try {
             expectedIds.includes(questionId),
           ),
         );
-      await page
-        .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
-        .click();
+      await backToSetup();
     }
+    const capture = async (name) => {
+      const dir = process.env.QUIZ_VISUAL_DIR;
+      if (!dir) return;
+      await mkdir(dir, { recursive: true });
+      await page.screenshot({
+        animations: "disabled",
+        path: join(dir, name + ".png"),
+      });
+    };
+    await page.locator(".qs-counts").waitFor();
+    assert.equal(
+      await page.locator('input[name="count"]:checked').inputValue(),
+      "10",
+    );
+    for (const width of [320, 390, 768, 1007, 1008, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 1020 });
+      await page.waitForFunction(() => document.fonts.status === "loaded");
+      const layout = await page.evaluate(() => {
+        const bounds = (selector) =>
+          document.querySelector(selector).getBoundingClientRect();
+        return {
+          width: bounds(".quiz-catalog").width,
+          summary: bounds(".qs-summary").width,
+          fixed:
+            getComputedStyle(document.querySelector(".qs-action")).position ===
+            "fixed",
+          overflow: document.documentElement.scrollWidth > innerWidth,
+          toolbar: bounds(".content-toolbar").height > 0,
+        };
+      });
+      assert.equal(layout.fixed, layout.width < 960);
+      if (!layout.fixed) assert.equal(layout.summary, 320);
+      assert.equal(layout.toolbar, width < 1024);
+      assert.equal(layout.overflow, false);
+      assert.equal(
+        await page
+          .locator("#starlight__sidebar, #content-panel, .catalog-topics")
+          .count(),
+        0,
+      );
+      assert.equal(await page.locator("main h1").count(), 1);
+      assert.equal(await page.locator(".qs-action button").count(), 1);
+      await capture("setup-" + width);
+    }
+    await page.setViewportSize({ width: 390, height: 840 });
+    const topic = page.getByRole("combobox", { name: "Chủ đề", exact: true });
+    await topic.click();
+    const topics = page.getByRole("listbox", { name: "Chủ đề", exact: true });
+    await topics.waitFor();
+    await capture("setup-scope-open");
+    const availableTopic = topics.getByRole("option", { selected: false });
+    const chosenTopic = await availableTopic.innerText();
+    await availableTopic.click();
+    assert.equal(new URL(page.url()).search, "");
+    await customStart.click();
+    await page.locator(".quiz-question-header").waitFor();
+    const activeTopic = new URL(page.url());
+    assert.equal(activeTopic.pathname, "/quizzes/workspace/");
+    assert.equal(activeTopic.searchParams.get("domain"), "stable-topic-id");
+    assert.equal(activeTopic.searchParams.get("mode"), "RANDOM");
+    assert.ok(activeTopic.searchParams.get("attempt"));
+    await pick();
+    const returnAction = page.getByRole("button", {
+      name: "Về bộ lọc ôn tập",
+      exact: true,
+    });
+    await returnAction.tap();
+    const leave = page.getByRole("dialog");
+    await leave.waitFor();
+    assert.equal(await leave.getByRole("button").count(), 2);
+    await capture("return-vi-light-390");
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await returnAction.evaluate((el) => el === document.activeElement),
+    );
+    await returnAction.click();
+    await leave.getByRole("button", { name: "Không", exact: true }).tap();
+    assert.equal(page.url(), activeTopic.href);
+    assert.equal(await page.locator(".quiz-option input:checked").count(), 1);
+    const mapButton = page.locator(".qw-popup .tl-dropdown-trigger");
+    await mapButton.tap();
+    await page.locator(".qw-popup .quiz-position").first().waitFor();
+    await page.locator(".qw-popup .quiz-position").nth(1).tap();
+    assert.ok(
+      await page
+        .locator(".quiz-question-header h3")
+        .evaluate((el) => el === document.activeElement),
+    );
+    await mapButton.tap();
+    await page.locator(".qw-popup .quiz-position").first().tap();
+    await mapButton.tap();
+    await page.locator(".content-toolbar [data-open-menu]").tap();
+    await page.getByRole("dialog", { name: "Điều hướng TesterLab" }).waitFor();
+    assert.ok(await page.locator(".qw-popup .quiz-navigator").isHidden());
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => {
+      window.scrollTo(0, 0);
+    });
+    await capture("custom-vi-light-390");
+    await page.setViewportSize({ width: 1440, height: 940 });
+    await page.locator(".qw-layout>.quiz-navigator").waitFor();
+    await capture("custom-vi-light-1440");
+    await page.setViewportSize({ width: 390, height: 840 });
+    await page.evaluate(() => {
+      location.hash = "_top";
+    });
+    await page.goBack();
+    await page.locator(".quiz-option input:checked").waitFor();
+    await page.goBack();
+    await page.locator(".qs-saved").waitFor();
+    assert.equal(new URL(page.url()).search, "?domain=stable-topic-id");
+    await page.goForward();
+    await page.locator(".quiz-option input:checked").waitFor();
+    assert.equal(page.url(), activeTopic.href);
+    await page.goBack();
+    await page.locator(".qs-saved").waitFor();
+    await page.goBack();
+    await page.locator(".qs-counts").waitFor();
+    assert.equal(new URL(page.url()).search, "");
+    await page.goForward();
+    await page.locator(".qs-saved").waitFor();
+    assert.equal(await topic.innerText(), chosenTopic);
+    await topic.click();
+    await topics.waitFor();
+    assert.equal(
+      await topics.getByRole("option", { selected: true }).innerText(),
+      chosenTopic,
+    );
+    await topic.press("Escape");
+    await page.goBack();
+    await page.locator(".qs-counts").waitFor();
     await five("RANDOM");
+    const newSession = page.getByRole("button", {
+      name: "Làm lượt mới",
+      exact: true,
+    });
+    await newSession.click();
+    const modal = page.getByRole("dialog");
+    await modal.waitFor();
+    await capture("setup-replace");
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await modal.evaluate((el) => el.contains(document.activeElement)),
+    );
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Escape");
+    await modal.waitFor({ state: "hidden" });
+    assert.ok(await newSession.evaluate((el) => el === document.activeElement));
+    const customId = async () =>
+      (await table(page, "quizDrafts")).find(
+        (d) =>
+          d.purpose === "CUSTOM_QUIZ" &&
+          d.mode === "RANDOM" &&
+          d.scope.scopeType === "GLOBAL",
+      )?.attemptId;
+    const original = await customId();
+    assert.ok(original);
+    await newSession.click();
+    await modal.getByRole("button", { name: "Làm lượt mới" }).click();
+    await page.locator(".quiz-question-header").waitFor();
+    assert.ok(await customId());
+    assert.notEqual(await customId(), original);
+    assert.equal(await page.locator(".quiz-catalog").count(), 0);
+    await backToSetup();
     const answered = (await table(page, "guestQuestionProgress")).map(
       ({ questionId }) => questionId,
     );
@@ -493,16 +673,16 @@ try {
       "UNANSWERED",
       questions.map(({ id }) => id).filter((id) => !answered.includes(id)),
     );
-    await mode.selectOption("ALL");
+    await mode("ALL").check();
     await customStart.click();
     await pick("b");
-    await page
-      .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
-      .click();
+    await backToSetup();
     catalogOffline = true;
     await page.reload();
     await ready();
-    await page.getByLabel("Chế độ ôn tập", { exact: true }).selectOption("ALL");
+    await mode("ALL").check();
+    await page.getByText(/Chưa đọc được số câu hỏi/).waitFor();
+    assert.ok(await newSession.isDisabled());
     await page
       .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: false })
       .click();
@@ -510,14 +690,24 @@ try {
     const savedCustom = (await table(page, "quizDrafts")).find(
       ({ mode }) => mode === "ALL",
     );
-    await switchLocale("Ngôn ngữ", "en", "/en/quizzes/");
+    const allPath =
+      "/quizzes/workspace/?mode=ALL&attempt=" + savedCustom.attemptId;
+    await switchLocale("Ngôn ngữ", "en", "/en" + allPath);
     await page.locator('.quiz-option input[value="b"]:checked').waitFor();
     const restored = (await table(page, "quizDrafts")).find(
       ({ draftKey }) => draftKey === savedCustom.draftKey,
     );
     assert.equal(restored.attemptId, savedCustom.attemptId);
     assert.deepEqual(restored.questions, savedCustom.questions);
-    await switchLocale("Language", "vi", "/quizzes/");
+    await page.evaluate(
+      () => (document.documentElement.dataset.theme = "dark"),
+    );
+    await capture("custom-en-dark-390");
+    await page.setViewportSize({ width: 1440, height: 940 });
+    await page.locator(".qw-layout>.quiz-navigator").waitFor();
+    await capture("custom-en-dark-1440");
+    await page.setViewportSize({ width: 390, height: 840 });
+    await switchLocale("Language", "vi", allPath);
     await page.locator('.quiz-option input[value="b"]:checked').waitFor();
 
     // Reopening the exact language path with a different filter may not
@@ -545,13 +735,11 @@ try {
     );
     await page.goto(preview.url + otherScope);
     await ready();
-    await page
-      .getByRole("combobox", { name: "Quiz mode", exact: true })
-      .waitFor();
+    await page.getByRole("group", { name: "Quiz mode", exact: true }).waitFor();
     assert.equal(await page.locator(".quiz-question-header").count(), 0);
     await page.goto(preview.url + "/quizzes/");
     await ready();
-    await page.getByLabel("Chế độ ôn tập", { exact: true }).selectOption("ALL");
+    await mode("ALL").check();
     await page
       .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: false })
       .click();
@@ -581,9 +769,27 @@ try {
     await submit();
     await quizzed();
     assert.equal(gradeCalls, 3);
+    await capture("result-vi-light-390");
+    await page.keyboard.press("Escape");
     await page
-      .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
-      .click();
+      .locator(".qw-popup .quiz-navigator")
+      .waitFor({ state: "hidden" });
+    await page.locator(".quiz-carousel button").first().click();
+    assert.ok(await page.locator(".qw-popup .quiz-navigator").isHidden());
+    await capture("review-vi-light-390");
+    await page.setViewportSize({ width: 1440, height: 940 });
+    await page.locator(".qw-layout>.quiz-navigator").waitFor();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await capture("review-vi-light-1440");
+    await page.setViewportSize({ width: 390, height: 840 });
+    await page.reload();
+    await ready();
+    await quizzed();
+    assert.equal(new URL(page.url()).pathname, "/quizzes/workspace/");
+    assert.equal(gradeCalls, 3);
+    assert.ok(await page.locator(".quiz-option input").first().isDisabled());
+    await page.keyboard.press("Escape");
+    await backToSetup();
     const incorrect = (await table(page, "guestQuestionProgress"))
       .filter(({ lastResult }) => lastResult === "INCORRECT")
       .map(({ questionId }) => questionId);
@@ -688,6 +894,108 @@ try {
       afterRetire.attemptId,
     );
 
+    const url = preview.url + "/quizzes/workspace/?";
+    const wrong = "00000000-0000-4000-8000-000000000011";
+    const beforeDenied = await table(page, "quizDrafts");
+    for (const query of [
+      "mode=RANDOM&attempt=malformed",
+      "domain=unknown&mode=ALL",
+      "mode=ALL&attempt=" + wrong,
+      "mode=ALL&attempt=" + activeTopic.searchParams.get("attempt"),
+      "mode=RANDOM&attempt=" + original,
+      "mode=ALL&attempt=" + afterRetire.attemptId,
+      "lesson=stable-first&mode=ALL&attempt=" + savedCustom.attemptId,
+    ]) {
+      await page.goto(url + query);
+      await ready();
+      await page.getByText(/Không thể mở lượt ôn tập này/).waitFor();
+      assert.equal(
+        await page.locator(".quiz-option,.quiz-catalog,.quiz-feedback").count(),
+        0,
+      );
+    }
+    assert.equal(bankCalls, bankBeforeStale);
+    assert.deepEqual(await table(page, "quizDrafts"), beforeDenied);
+    assert.equal(gradeCalls, 3);
+    await page.goto(url + "lesson=stable-first");
+    await ready();
+    await count.check();
+    await page.reload();
+    await ready();
+    await count.check();
+    assert.deepEqual(await table(page, "quizDrafts"), beforeDenied);
+    await customStart.evaluate((el) => {
+      if (!(el instanceof HTMLButtonElement)) throw new Error("Expected Start");
+      el.click();
+      el.click();
+    });
+    await page.locator(".quiz-question-header").waitFor();
+    const live = new URL(page.url());
+    const exact = live.searchParams.get("attempt");
+    assert.ok(exact);
+    assert.equal(
+      (await table(page, "quizDrafts")).length,
+      beforeDenied.length + 1,
+    );
+    const peer = await guest.newPage();
+    await peer.goto(live.href);
+    await peer.locator(".quiz-option input").first().check();
+    await peer.waitForFunction(async (id) => {
+      const db = await new Promise((resolve) => {
+        const r = indexedDB.open("testerlab-data");
+        r.onsuccess = () => resolve(r.result);
+      });
+      const row = await new Promise((resolve) => {
+        const r = db
+          .transaction("quizDrafts")
+          .objectStore("quizDrafts")
+          .getAll();
+        r.onsuccess = () => resolve(r.result.find((d) => d.attemptId === id));
+      });
+      db.close();
+      return Object.keys(row.answers).length > 0;
+    }, exact);
+    await returnAction.click();
+    await leave.getByRole("button", { name: "Có", exact: true }).click();
+    await leave.getByRole("alert").waitFor();
+    assert.equal(page.url(), live.href);
+    await capture("conflict-vi-light-390");
+    await leave.getByRole("button", { name: "Không", exact: true }).click();
+    await peer.close();
+    await page.reload();
+    await ready();
+    await page.locator(".quiz-option input:checked").waitFor();
+    await backToSetup();
+    assert.equal(
+      new URL(page.url()).search,
+      "?domain=stable-topic-id&module=stable-chapter-id&lesson=stable-first",
+    );
+    await page.goto(preview.url + allPath);
+    await quizzed();
+    await page.keyboard.press("Escape");
+    await page
+      .getByRole("button", { name: "Làm lượt mới", exact: true })
+      .click();
+    await customStart.waitFor();
+    assert.ok(!new URL(page.url()).searchParams.has("attempt"));
+    await customStart.click();
+    await page.locator(".quiz-question-header").waitFor();
+    assert.notEqual(
+      new URL(page.url()).searchParams.get("attempt"),
+      savedCustom.attemptId,
+    );
+    assert.equal(gradeCalls, 3);
+    const replay = new URL(page.url());
+    const replayDraft = (await table(page, "quizDrafts")).find(
+      (row) => row.attemptId === replay.searchParams.get("attempt"),
+    );
+    assert.ok(replayDraft);
+    const bankBeforeExpiry = bankCalls;
+    await page.clock.setFixedTime(new Date(replayDraft.expiresAt + 1));
+    await page.reload();
+    await page.getByText("Lượt này không còn hiệu lực.").waitFor();
+    assert.equal(await page.locator(".quiz-option").count(), 0);
+    assert.equal(bankCalls, bankBeforeExpiry);
     const accountContext = await browser.newContext({
       viewport: { width: 320, height: 720 },
     });
@@ -746,6 +1054,11 @@ try {
         return route.abort("failed");
       } else if (call === "get_quiz_assignment") {
         restore++;
+        if (body.p_attempt_id === replayDraft.attemptId)
+          return route.fulfill({
+            status: 400,
+            json: { code: "P0001", message: "ASSIGNMENT_REVOKED" },
+          });
         assert.equal(body.p_attempt_id, fixed.attemptId);
         reply = fixed;
       } else if (call === "question_progress" || call === "bookmarks") {
@@ -856,6 +1169,30 @@ try {
       ),
       true,
     );
+    // A matching local account draft must not bypass an online revocation.
+    await account.evaluate(async (draft) => {
+      const db = await new Promise((resolve) => {
+        const r = indexedDB.open("testerlab-data");
+        r.onsuccess = () => resolve(r.result);
+      });
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(["quizDrafts", "metadata"], "readwrite");
+        const owner = tx.objectStore("metadata").get("activeOwner");
+        owner.onsuccess = () =>
+          tx
+            .objectStore("quizDrafts")
+            .put({ ...draft, ownerKey: owner.result.value });
+        tx.oncomplete = resolve;
+        tx.onerror = reject;
+      });
+      db.close();
+    }, replayDraft);
+    await account.goto(replay.href);
+    await account.getByText("Lượt này không còn hiệu lực.").waitFor();
+    assert.equal(await account.locator(".quiz-option").count(), 0);
+    assert.equal(creation, 1);
+    assert.equal(restore, 2);
+    assert.equal(submitted, 1);
     assert.deepEqual(errors, []);
     await accountContext.close();
 

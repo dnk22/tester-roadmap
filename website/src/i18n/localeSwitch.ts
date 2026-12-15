@@ -1,3 +1,8 @@
+import {
+  workspaceHref,
+  parseWorkspace,
+  workspacePath,
+} from "../features/quiz/integration/workspaceRoute.ts";
 import type { Locale } from "./locales.ts";
 import { withoutLocale } from "./routing.ts";
 import {
@@ -29,6 +34,20 @@ export function localeSwitchTarget(
   const targetBase = withoutLocale(target.pathname);
   if (sourceBase !== targetBase) return target;
 
+  if (targetBase === workspacePath) {
+    if (!context.taxonomy) return;
+    const route = parseWorkspace(source.searchParams, context.taxonomy);
+    if (!route) return;
+    return new URL(
+      workspaceHref(
+        locale,
+        route.selection.filters,
+        route.intent.mode,
+        route.intent.expectedAttemptId,
+      ),
+      source.origin,
+    );
+  }
   if (
     (targetBase === "/quizzes/" || targetBase === "/practice/") &&
     context.taxonomy

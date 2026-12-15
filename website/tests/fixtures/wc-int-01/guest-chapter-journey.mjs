@@ -19,13 +19,13 @@ export async function runGuestChapterJourney({
   const priorPasses = await passes();
   const scopedCatalog = "/quizzes/?domain=stable-topic-id&module=" + chapterId;
   assert.equal((await go(scopedCatalog))?.status(), 200);
-  const count = page.getByLabel("Số câu hỏi", { exact: true });
+  const count = page.locator('input[name="count"][value="5"]');
   await page
     .locator(".quiz-catalog [role=status]")
     .getByText("20", { exact: true })
     .waitFor();
-  await count.selectOption("5");
-  assert.equal(await count.inputValue(), "5");
+  await count.check();
+  assert.ok(await count.isChecked());
   await button("Bắt đầu ôn tập").click();
   await answer(5);
   const custom = (await attempts()).find(

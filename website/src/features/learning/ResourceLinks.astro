@@ -9,20 +9,25 @@ import type { Locale } from "../../i18n/locales.ts";
 import { t } from "../../i18n/messages.ts";
 
 type Resource = {
-  href: string;
+  href?: string;
+  metadata?: string;
   title: string;
   description?: string;
   locale?: Locale;
   kind?: "internal" | "external";
 };
-interface Props {
+type Props = {
   heading: string;
   locale: Locale;
   contentLocale: Locale;
-  links: readonly Resource[];
-  kind: "lesson" | "practice";
   headingId?: string;
-}
+} & (
+  | {
+      kind: "lesson" | "practice";
+      links: readonly (Resource & { href: string })[];
+    }
+  | { kind: "curriculum"; links: readonly Resource[] }
+);
 const {
   heading,
   locale,
@@ -31,51 +36,86 @@ const {
   kind: target,
   headingId,
 } = Astro.props;
+const ordered = target === "curriculum";
+const List = ordered ? "ol" : "ul";
 const Icon = target === "lesson" ? BookOpen : FlaskConical;
 ---
 
 {visible.length > 0 && (
-  <section class="related-practice-section" lang={locale} aria-label={heading}>
+  <section
+    class:list={[
+      "related-practice-section",
+      ordered && "curriculum not-content",
+    ]}
+    lang={locale}
+    aria-label={heading}
+  >
     <h2 id={headingId}>{heading}</h2>
-    <ul class="related-practice-list">
-      {visible.map(({ href, title, description, kind, locale: cardLocale }) => (
-        <li
-          data-pagefind-ignore={
-            (cardLocale ?? contentLocale) !== locale ? "all" : undefined
-          }
-        >
-          <a
-            href={href}
-            lang={cardLocale ?? contentLocale}
-            class="related-practice-card"
-            aria-label={title}
-          >
-            <span class="related-practice-icon">
-              <Icon size={18} aria-hidden="true" />
-            </span>
-            <span
-              class="related-practice-copy"
-              lang={cardLocale ?? contentLocale}
+    <List
+      class:list={["related-practice-list", ordered && "learning-items"]}
+      role="list"
+    >
+      {visible.map(
+        (
+          { href, title, description, metadata, kind, locale: cardLocale },
+          index,
+        ) => {
+          const Row = href ? "a" : "div";
+          return (
+            <li
+              data-pagefind-ignore={
+                (cardLocale ?? contentLocale) !== locale ? "all" : undefined
+              }
             >
-              <span class="related-practice-title">{title}</span>
-              {description && (
-                <span class="related-practice-description">{description}</span>
-              )}
-              {kind === "external" && (
-                <span class="related-practice-description" lang={locale}>
-                  {t("learningExternalPractice", locale)}
+              <Row
+                href={href}
+                lang={cardLocale ?? contentLocale}
+                class="related-practice-card"
+                aria-label={href ? title : undefined}
+              >
+                <span class="related-practice-icon" aria-hidden="true">
+                  {ordered ? index + 1 : <Icon size={18} aria-hidden="true" />}
                 </span>
-              )}
-            </span>
-            {kind === "external" ? (
-              <ExternalLink size={18} aria-hidden="true" />
-            ) : (
-              <ArrowRight size={18} aria-hidden="true" />
-            )}
-          </a>
-        </li>
-      ))}
-    </ul>
+                <span
+                  class="related-practice-copy"
+                  lang={cardLocale ?? contentLocale}
+                >
+                  <span class="related-practice-title">{title}</span>
+                  {description && (
+                    <span class="related-practice-description">
+                      {description}
+                    </span>
+                  )}
+                  {metadata && (
+                    <span class="item-metadata" lang={locale}>
+                      {metadata}
+                    </span>
+                  )}
+                  {ordered &&
+                    cardLocale !== locale &&
+                    contentLocale === locale && (
+                      <span class="item-metadata" lang={locale}>
+                        {t("learningInVietnamese", locale)}
+                      </span>
+                    )}
+                  {kind === "external" && (
+                    <span class="related-practice-description" lang={locale}>
+                      {t("learningExternalPractice", locale)}
+                    </span>
+                  )}
+                </span>
+                {href &&
+                  (kind === "external" ? (
+                    <ExternalLink size={18} aria-hidden="true" />
+                  ) : (
+                    <ArrowRight size={18} aria-hidden="true" />
+                  ))}
+              </Row>
+            </li>
+          );
+        },
+      )}
+    </List>
   </section>
 )}
 
@@ -114,7 +154,7 @@ const Icon = target === "lesson" ? BookOpen : FlaskConical;
       border-color var(--tl-motion-fast),
       color var(--tl-motion-fast);
   }
-  .related-practice-card:hover {
+  a.related-practice-card:hover {
     background: var(--tl-bg);
     border-color: var(--tl-accent);
     color: var(--tl-accent);
@@ -151,8 +191,35 @@ const Icon = target === "lesson" ? BookOpen : FlaskConical;
     color: var(--tl-muted);
     transition: transform var(--tl-motion-fast);
   }
-  .related-practice-card:hover > :global(svg) {
+  a.related-practice-card:hover > :global(svg) {
     color: var(--tl-accent);
     transform: translateX(2px);
+  }
+  .curriculum h2 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+  }
+  .curriculum .related-practice-card {
+    gap: clamp(0.5rem, 2vw, 1rem);
+    padding: clamp(0.75rem, 2vw, 1rem);
+  }
+  .curriculum .related-practice-icon {
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .curriculum .related-practice-title {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  .curriculum .related-practice-description {
+    font-size: 0.9375rem;
+    line-height: 1.5rem;
+  }
+  .item-metadata {
+    color: var(--tl-muted);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
   }
 </style>

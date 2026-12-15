@@ -249,3 +249,17 @@
 .lesson-header-grid[data-compact] .lesson-bookmark-feedback[hidden] {
   display: none;
 }
+
+/* Static overviews have neither a bookmark nor a download action. */
+.lesson-header-grid[data-overview] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lesson-header-grid[data-overview] .lesson-title {
+  grid-column: 1 / -1;
+}
+.lesson-header-grid[data-overview] h1 {
+  margin-block-start: 0;
+}
+.lesson-header-grid[data-overview] .lesson-metadata {
+  min-block-size: 0;
+}

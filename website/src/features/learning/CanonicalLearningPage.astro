@@ -6,6 +6,7 @@ import type { CanonicalLearningRoute } from "../content/canonicalSite.ts";
 import EmptyState from "../../components/ui/EmptyState.astro";
 import UiText from "../../components/ui/UiText.astro";
 import { loadCanonicalSite } from "../content/loadCanonicalSite.ts";
+import { overviewHeadings } from "./overviewHeadings.ts";
 import LearningOverview from "./LearningOverview.astro";
 import LessonLayout from "./LessonLayout.astro";
 import LessonReferences from "./LessonReferences.astro";
@@ -54,6 +55,7 @@ const description =
   page?.content.entry.description ?? chapter?.entry.description;
 const native = "source" in route ? await site.article(route.source) : undefined;
 const Article = native?.Content;
+const headings = native?.getHeadings() ?? [];
 const actualLocale =
   page?.content.contentLocale ?? chapter?.contentLocale ?? locale;
 const english =
@@ -114,11 +116,20 @@ if (Astro.url.pathname !== route.path)
 ---
 
 <LocalizedPage
-  frontmatter={{ title, description }}
+  frontmatter={{
+    title,
+    description,
+    ...(chapter && !headings.length ? { tableOfContents: false } : {}),
+  }}
   contentDraft={draft}
   {actualLocale}
   hasEnglish={english?.contentLocale === "en"}
-  headings={native?.getHeadings() ?? []}
+  {headings}
+  renderedHeadings={
+    page && page.kind !== "lesson"
+      ? (html) => overviewHeadings(html, headings)
+      : undefined
+  }
 >
   {draft && (
     <p class="tl-alert tl-alert-warning" data-content-draft role="status">
@@ -183,7 +194,13 @@ if (Astro.url.pathname !== route.path)
     <div data-canonical-chapter-quiz={route.id} lang={locale}>
       {chapter?.isFallback && <p>{t("learningInVietnamese", locale)}</p>}
       {assessment ? (
-        <DesignatedQuizRoute {assessment} {locale} {reviewHref} client:load />
+        <DesignatedQuizRoute
+          {assessment}
+          {locale}
+          {reviewHref}
+          chapterTitle={chapter?.entry.title}
+          client:load
+        />
       ) : (
         <EmptyState>
           <p>

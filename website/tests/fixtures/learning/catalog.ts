@@ -73,8 +73,37 @@ const emptyChapter = {
   order: 2,
 };
 
+const single = {
+  ...domain,
+  id: "fixture-single",
+  slug: "fixture-single",
+  title:
+    "Tìm hiểu cách ghi nhận điều kiện kiểm thử trên nhiều thiết bị và phiên bản hệ điều hành khác nhau",
+  subtitle: "Từ quan sát ban đầu đến một báo cáo có thể tái hiện",
+  order: 2,
+};
+const zero = {
+  ...domain,
+  id: "fixture-zero",
+  slug: "fixture-zero",
+  title: "Chủ đề chưa có chương",
+  order: 3,
+};
+
 export const registry = createContentRegistry([
   fixture("domain", domain),
+  fixture("single", single),
+  fixture("zero", zero),
+  fixture("single-chapter", {
+    ...chapter,
+    id: "single-chapter",
+    slug: "single-chapter",
+    domainId: single.id,
+    title:
+      "Theo dõi hiện tượng và đối chiếu kết quả quan sát giữa hai môi trường thử nghiệm",
+    description:
+      "So sánh phiên bản, quyền truy cập, thiết bị và cách mở cùng một tệp để mô tả sự khác biệt mà không suy đoán nguyên nhân.",
+  }),
   fixture("chapter", chapter),
   fixture("empty", emptyChapter),
   fixture("intro.vi", intro),
@@ -83,7 +112,8 @@ export const registry = createContentRegistry([
     locale: "en",
     translatedFromVersion: 2,
     title: "First test lesson",
-    description: "Example MDX content in English.",
+    description:
+      "Compare what happens to the same document when it is opened in different environments, including the application version, device settings and access permissions.",
     references: [
       { ...guide, title: "Starlight page guide" },
       {
@@ -134,6 +164,9 @@ type Scenario = {
   locale: Locale;
 };
 export const scenarios = {
+  single: { kind: "domain", id: single.id, locale: "vi" },
+  zero: { kind: "domain", id: zero.id, locale: "vi" },
+  mixed: { kind: "module", id: chapter.id, locale: "en" },
   topic: { kind: "domain", id: domain.id, locale: "vi" },
   chapter: { kind: "module", id: chapter.id, locale: "vi" },
   empty: { kind: "module", id: emptyChapter.id, locale: "vi" },

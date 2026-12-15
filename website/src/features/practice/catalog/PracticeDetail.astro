@@ -1,6 +1,5 @@
 ---
 import { Bookmark } from "@lucide/astro";
-import ContentFooterNav from "../../../components/layout/ContentFooterNav.astro";
 import IconButton from "../../../components/ui/IconButton.astro";
 import { t } from "../../../i18n/messages.ts";
 import type { Locale } from "../../../i18n/locales.ts";
@@ -115,14 +114,6 @@ const { presentation, contentLocale, related } = detail;
     kind="lesson"
     {locale}
     {contentLocale}
-  />
-  <ContentFooterNav
-    {locale}
-    label={t("canonicalPractice", locale)}
-    back={{
-      href: detail.breadcrumb.areaHref,
-      label: t("practiceCatalogReturn", locale),
-    }}
   />
 </article>
 <style>

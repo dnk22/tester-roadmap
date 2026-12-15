@@ -269,6 +269,7 @@ try {
 
     await page.setViewportSize({ width: 320, height: 740 });
     await page.goto(preview.url + "/en/practice/");
+    await page.waitForURL(preview.url + "/en" + firstPath);
     await page.getByRole("button", { name: "Open menu", exact: true }).click();
     const drawer = page.getByRole("dialog", { name: "TesterLab navigation" });
     assert.equal(

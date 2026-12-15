@@ -26,3 +26,29 @@ export function catalogAttemptCount(
   if (count === "ALL") return Math.min(eligible, MAX_QUIZ_QUESTIONS);
   return count <= eligible ? count : undefined;
 }
+
+/** Only a confirmed reading may turn a preference into a usable count. */
+export function catalogCountChoices(
+  eligible: number | undefined,
+  mode: QuizMode,
+  preference?: CatalogCount,
+) {
+  const marks = catalogCounts.filter(
+    (mark) =>
+      eligible !== undefined &&
+      (mark === "ALL" || mark <= MAX_QUIZ_QUESTIONS) &&
+      catalogAttemptCount(eligible, mark, mode) !== undefined,
+  );
+  const preferred = preference ?? 10;
+  const selected = marks.includes(preferred)
+    ? preferred
+    : marks.find((mark) => mark === "ALL");
+  return {
+    marks,
+    selected,
+    total:
+      eligible !== undefined && selected !== undefined
+        ? catalogAttemptCount(eligible, selected, mode)
+        : undefined,
+  };
+}

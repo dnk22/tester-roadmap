@@ -131,3 +131,36 @@ test("navigation does not guess a neighbouring lesson or a chapter quiz URL", ()
     locale: "en",
   });
 });
+
+test("overview metadata reflects the registry, including absent optional fields", () => {
+  const page = getLearningPage(
+    registry,
+    "module",
+    "fixture-chapter",
+    "vi",
+    fixtureHref,
+  );
+  assert.equal(page?.kind, "module");
+  assert.deepEqual(
+    page.children.map(({ estimatedMinutes, difficulty }) => [
+      estimatedMinutes,
+      difficulty,
+    ]),
+    [
+      [8, "beginner"],
+      [undefined, undefined],
+    ],
+  );
+  const topic = getLearningPage(
+    registry,
+    "domain",
+    "fixture-topic",
+    "vi",
+    fixtureHref,
+  );
+  assert.equal(topic?.kind, "domain");
+  assert.deepEqual(
+    topic.children.map(({ lessonCount }) => lessonCount),
+    [2, 0],
+  );
+});

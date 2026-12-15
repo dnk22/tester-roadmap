@@ -13,7 +13,10 @@ const attemptId = "40000000-0000-4000-8000-000000000004";
 const options = [
   { id: "one", content: "Giá trị **đầu tiên**." },
   { id: "two", content: "Giá trị thứ hai." },
-  { id: "three", content: "Giá trị thứ ba." },
+  {
+    id: "three",
+    content: "Giá trị thứ ba." + " Dữ liệu mẫu có nội dung dài.".repeat(6),
+  },
 ];
 const viPrompt = [
   "Ví dụ **minh họa** với `status`.",
@@ -73,6 +76,19 @@ const registry = createContentRegistry([
 ]);
 
 export const scenarios = {
+  five: { count: 5, purpose: "CUSTOM_QUIZ", failFirst: false, restore: false },
+  thirty: {
+    count: 30,
+    purpose: "CUSTOM_QUIZ",
+    failFirst: false,
+    restore: false,
+  },
+  fifty: {
+    count: 50,
+    purpose: "CUSTOM_QUIZ",
+    failFirst: false,
+    restore: false,
+  },
   single: {
     count: 1,
     purpose: "LESSON_QUIZ",

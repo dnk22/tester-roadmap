@@ -36,6 +36,55 @@ export const messages = {
     "Câu hỏi cho phần này chưa có sẵn.",
     "Questions for this section are not available yet.",
   ],
+  setupTitle: ["Ôn tập kiến thức", "Review your knowledge"],
+  setupIntro: [
+    "Chọn phạm vi, chế độ và số câu hỏi cho lượt ôn tập của bạn.",
+    "Choose a scope, mode and number of questions for your quiz.",
+  ],
+  setupLesson: ["Bài học", "Lesson"],
+  setupOptions: ["Chế độ & số câu hỏi", "Mode & question count"],
+  setupSummary: ["Tóm tắt bài ôn tập", "Quiz summary"],
+  setupRandom: [
+    "Trộn ngẫu nhiên các câu hỏi trong phạm vi đã chọn.",
+    "Mix questions from your chosen scope.",
+  ],
+  setupAll: [
+    "Ôn tất cả câu hỏi trong giới hạn một lượt.",
+    "Review every question up to the attempt limit.",
+  ],
+  setupUnanswered: [
+    "Thử những câu bạn chưa trả lời.",
+    "Try questions you haven’t answered yet.",
+  ],
+  setupIncorrect: [
+    "Làm lại những câu bạn trả lời sai gần nhất.",
+    "Revisit questions you got wrong last time.",
+  ],
+  setupBookmarked: [
+    "Ôn lại những câu bạn đã đánh dấu.",
+    "Review your bookmarked questions.",
+  ],
+  setupAvailable: ["Khả dụng", "Available"],
+  setupSaved: ["Lượt đã lưu", "Saved attempt"],
+  setupReplace: ["Thay lượt đã lưu?", "Replace your saved attempt?"],
+  setupReplaceNote: [
+    "Lượt mới sẽ thay thế lượt đã lưu. Bạn sẽ không thể quay lại các câu trả lời hiện tại.",
+    "A new quiz will replace your saved attempt. You won’t be able to return to your current answers.",
+  ],
+  setupCancel: ["Hủy", "Cancel"],
+  setupOpening: ["Đang mở lượt ôn tập…", "Opening quiz…"],
+  setupDraftError: [
+    "Không thể kiểm tra lượt đã lưu. Vui lòng thử lại.",
+    "Could not check for a saved quiz. Try again.",
+  ],
+  setupDraftLoading: [
+    "Đang kiểm tra lượt đã lưu…",
+    "Checking for a saved quiz…",
+  ],
+  setupPending: [
+    "Hãy tiếp tục lượt đã lưu để kiểm tra trạng thái nộp bài.",
+    "Resume your saved quiz to check its submission status.",
+  ],
   catalogScope: ["Phạm vi câu hỏi", "Question scope"],
   catalogDomain: ["Chủ đề", "Topic"],
   catalogModule: ["Chương", "Chapter"],
@@ -490,6 +539,18 @@ export const messages = {
   ],
   learningArea: ["Bài học", "Lessons"],
   learningChapters: ["Chương", "Chapters"],
+  learningTopicChapters: ["Các chương trong chủ đề", "Chapters in this topic"],
+  learningChapterLessons: [
+    "Các bài học trong chương",
+    "Lessons in this chapter",
+  ],
+  learningChapterUnit: ["chương", "chapter"],
+  learningChapterUnits: ["chương", "chapters"],
+  learningLessonUnit: ["bài học", "lesson"],
+  learningLessonUnits: ["bài học", "lessons"],
+  learningCatalogReturn: ["Về danh sách bài học", "Back to lessons"],
+  learningTopicReturn: ["Về tổng quan chủ đề", "Back to topic overview"],
+  learningStartChapterQuiz: ["Bắt đầu kiểm tra", "Start chapter quiz"],
   learningNoChapters: [
     "Chưa có chương được xuất bản.",
     "No chapters published yet.",
@@ -686,6 +747,31 @@ export const messages = {
     "Bỏ lượt gửi lỗi trên thiết bị này",
     "Discard failed local submission",
   ],
+  workspaceMark: ["Đánh dấu", "Bookmark"],
+  workspaceGlobal: ["Ôn tập kiến thức", "Knowledge review"],
+  workspaceUnavailable: [
+    "Không thể mở lượt ôn tập này. Hãy quay lại bộ lọc để kiểm tra lượt đã lưu.",
+    "This attempt is unavailable. Return to the filters to check your saved attempt.",
+  ],
+  workspaceLeave: ["Về bộ lọc ôn tập?", "Return to quiz filters?"],
+  workspaceEditing: [
+    "Bài làm sẽ được lưu trước khi bạn rời đi. Bạn có thể tiếp tục từ bộ lọc.",
+    "Your draft will be saved before you leave. You can resume it from the filters.",
+  ],
+  workspaceComplete: [
+    "Bạn đã nộp bài. Lượt này không còn là bản nháp.",
+    "You submitted this attempt. It is no longer a draft.",
+  ],
+  workspaceUnconfirmed: [
+    "Chưa xác nhận được kết quả. Hãy kiểm tra lại trạng thái khi quay lại.",
+    "The result is not confirmed. Check the status when you return.",
+  ],
+  workspaceFailed: [
+    "Chưa thể xác nhận bản nháp đã lưu. Hãy thử lại hoặc chọn Không để kiểm tra bài làm.",
+    "We could not verify your saved draft. Try again or choose No to check your work.",
+  ],
+  workspaceYes: ["Có", "Yes"],
+  workspaceNo: ["Không", "No"],
   quizBackToCatalog: ["Về bộ lọc ôn tập", "Back to quiz filters"],
   quizHistoryTitle: ["Lịch sử bài kiểm tra", "Quiz history"],
   quizHistoryEmpty: [

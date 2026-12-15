@@ -1,0 +1,838 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập kiến thức — TesterLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-accent': '#C2410C',
+        'light-primary': '#9B2F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFF4ED',
+        'light-on-primary-container': '#9B2F00',
+        'light-secondary': '#59413A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F4F6',
+        'light-on-secondary-container': '#111827',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111827',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F9FAFB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9FAFB',
+        'light-surface-container': '#F3F4F6',
+        'light-surface-container-high': '#E5E7EB',
+        'light-on-surface': '#111827',
+        'light-on-surface-variant': '#4B5563',
+        'light-on-surface-muted': '#6B7280',
+        'light-outline': '#9CA3AF',
+        'light-outline-variant': '#E5E7EB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#4A1C0A',
+        'dark-on-primary-container': '#FFDBD0',
+        'dark-secondary': '#E1BFB5',
+        'dark-on-secondary': '#3C2D28',
+        'dark-secondary-container': '#27272A',
+        'dark-on-secondary-container': '#F4F4F5',
+        'dark-background': '#111113',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#111113',
+        'dark-surface-subtle': '#18181B',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#27272A',
+        'dark-surface-container-high': '#3F3F46',
+        'dark-on-surface': '#F4F4F5',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-on-surface-muted': '#71717A',
+        'dark-outline': '#52525B',
+        'dark-outline-variant': '#27272A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'panel-slide': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-light-surface-subtle text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface-subtle" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (exact TesterLab shell parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="h-14 flex items-center">
+
+        <!-- Brand Slot -->
+        <div class="md:w-[272px] shrink-0 px-gutter-md flex items-center">
+          <a href="#bai-hoc" class="flex items-center gap-gutter-sm shrink-0">
+            <span class="w-7 h-7 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="inline-flex items-center gap-0.5 font-headline text-title-md font-semibold" data-design-text-token="title-md">
+              <span class="text-light-on-surface">Tester</span><span class="px-1.5 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container">Lab</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Primary Tabs + Global Utilities -->
+        <div class="flex-1 min-w-0 px-gutter-lg flex items-center justify-between gap-gutter-md">
+          <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-gutter-xs shrink-0">
+            <a href="#bai-hoc" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md font-medium transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-md">Bài học</span>
+            </a>
+
+            <!-- Active Tab: Ôn tập -->
+            <a href="#on-tap" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" aria-current="page" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md font-medium transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">quiz</span>
+              <span data-design-text-token="label-md">Ôn tập</span>
+            </a>
+
+            <a href="#thuc-hanh" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md font-medium transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+              <span data-design-text-token="label-md">Thực hành</span>
+            </a>
+
+            <a href="#tien-do" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md font-medium transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span>
+              <span data-design-text-token="label-md">Tiến độ</span>
+            </a>
+          </nav>
+
+          <!-- Global Utilities -->
+          <div class="flex items-center gap-gutter-sm ml-auto shrink-0">
+            <div class="hidden sm:flex items-center justify-between gap-gutter-sm w-44 px-gutter-sm py-gutter-xs rounded-lg border border-light-outline-variant bg-light-surface-subtle text-light-on-surface-muted hover:border-light-outline transition-colors duration-state-change cursor-pointer">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Tìm kiếm</span>
+              </span>
+              <kbd class="px-gutter-xs py-0.5 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-muted" data-design-text-token="mono-sm">Ctrl K</kbd>
+            </div>
+
+            <div class="relative" id="lang-switcher">
+              <button id="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-sm font-medium transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">language</span>
+                <span id="lang-label" data-design-text-token="label-sm">VI</span>
+                <span id="lang-chevron" class="material-symbols-outlined text-[16px] transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="lang-menu" role="listbox" aria-label="Chọn ngôn ngữ" hidden="" class="absolute right-0 top-full mt-1.5 w-44 rounded-lg border border-light-outline-variant bg-light-surface p-1 z-40 shadow-sm flex flex-col gap-0.5">
+                <button type="button" role="option" aria-selected="true" data-lang-code="VI" class="lang-option w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm font-medium transition-colors duration-state-change text-left">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">VI</span>
+                    <span data-design-text-token="label-sm">Tiếng Việt</span>
+                  </span>
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" data-lang-check="" aria-hidden="true">check</span>
+                </button>
+                <button type="button" role="option" aria-selected="false" data-lang-code="EN" class="lang-option w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-sm font-medium transition-colors duration-state-change text-left">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-light-on-surface-muted" data-design-text-token="mono-sm">EN</span>
+                    <span data-design-text-token="label-sm">English</span>
+                  </span>
+                  <span class="material-symbols-outlined text-[16px] text-light-primary hidden" data-lang-check="" aria-hidden="true">check</span>
+                </button>
+              </div>
+            </div>
+
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Chuyển giao diện" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">desktop_windows</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md font-medium hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Đăng nhập</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sub-header Contextual Bar -->
+    <div class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-lg h-12 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <a href="#bo-loc" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-sm font-medium transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm">Về bộ lọc ôn tập</span>
+          </a>
+
+          <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-gutter-xs text-light-on-surface-muted truncate">
+            <span class="font-label text-label-sm font-medium text-light-on-surface-variant" data-design-text-token="label-sm">Ôn tập</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <span class="font-label text-label-sm font-medium text-light-on-surface" data-design-text-token="label-sm">Chương 1: Máy tính và hệ điều hành</span>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Quiz Workspace -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Workspace Title & Progress Header -->
+      <section class="flex flex-col gap-gutter-md bg-light-surface rounded-xl border border-light-outline-variant p-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ôn tập kiến thức</h1>
+            
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-sm font-medium text-light-on-surface-variant tabular-nums" id="progress-percent-text" data-design-text-token="label-sm">Tiến độ: 0%</span>
+          </div>
+        </div>
+
+        <!-- Linear Progress Bar -->
+        <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress-bar">
+          <div id="quiz-progress-fill" class="h-full bg-light-primary rounded-full transition-all duration-state-change ease-state-change" style="width: 0%;"></div>
+        </div>
+      </section>
+
+      <!-- Active Quiz Grid (2 Columns: Focused Question Card + Right Question Map Rail) -->
+      <section id="quiz-active-workspace" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-gutter-lg items-start">
+
+        <!-- Left Main Column: Question Card -->
+        <article class="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+
+          <!-- Question Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="question-counter-badge" class="inline-flex items-center px-gutter-sm py-1 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm font-medium tabular-nums" data-design-text-token="label-sm">Câu 1 / 10</span>
+              <span id="question-topic-chip" class="inline-flex items-center px-gutter-sm py-1 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm font-medium" data-design-text-token="label-sm">Thiết bị &amp; Giao diện</span>
+            </div>
+
+            <button id="flag-question-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-sm font-medium transition-colors duration-state-change">
+              <span id="flag-question-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true" style="font-variation-settings: &quot;FILL&quot; 0;">bookmark_border</span>
+              <span id="flag-question-label" data-design-text-token="label-sm">Đánh dấu câu hỏi</span>
+            </button>
+          </div>
+
+          <!-- Question Text -->
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="question-prompt" class="font-headline text-headline-sm text-light-on-surface text-pretty" data-design-text-token="headline-sm">Hai máy cùng ứng dụng, nhưng máy cỡ chữ lớn làm nút bị cắt. Dữ kiện bổ sung nào quan trọng nhất cho ca thử này?</h2>
+            <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">
+              Chọn một đáp án đúng nhất bên dưới (hoặc nhấn phím 1–4).
+            </p>
+          </div>
+
+          <!-- Answer Options List -->
+          <div id="options-container" class="flex flex-col gap-gutter-sm" role="radiogroup" aria-labelledby="question-prompt"><button type="button" role="radio" aria-checked="false" class="w-full flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-subtle hover:border-light-outline text-left transition-colors duration-state-change"><span class="flex items-center gap-gutter-md min-w-0"><span class="w-7 h-7 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm font-medium inline-flex items-center justify-center shrink-0" data-design-text-token="label-sm">A</span><span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Địa chỉ email của người thử</span></span><span class="material-symbols-outlined text-[20px] text-light-outline shrink-0" aria-hidden="true">radio_button_unchecked</span></button><button type="button" role="radio" aria-checked="false" class="w-full flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-subtle hover:border-light-outline text-left transition-colors duration-state-change"><span class="flex items-center gap-gutter-md min-w-0"><span class="w-7 h-7 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm font-medium inline-flex items-center justify-center shrink-0" data-design-text-token="label-sm">B</span><span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Tên tệp ảnh riêng tư trong thư viện</span></span><span class="material-symbols-outlined text-[20px] text-light-outline shrink-0" aria-hidden="true">radio_button_unchecked</span></button><button type="button" role="radio" aria-checked="false" class="w-full flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-subtle hover:border-light-outline text-left transition-colors duration-state-change"><span class="flex items-center gap-gutter-md min-w-0"><span class="w-7 h-7 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm font-medium inline-flex items-center justify-center shrink-0" data-design-text-token="label-sm">C</span><span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Số sê-ri thiết bị</span></span><span class="material-symbols-outlined text-[20px] text-light-outline shrink-0" aria-hidden="true">radio_button_unchecked</span></button><button type="button" role="radio" aria-checked="false" class="w-full flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-subtle hover:border-light-outline text-left transition-colors duration-state-change"><span class="flex items-center gap-gutter-md min-w-0"><span class="w-7 h-7 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm font-medium inline-flex items-center justify-center shrink-0" data-design-text-token="label-sm">D</span><span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Mức cỡ chữ đang dùng trên mỗi máy</span></span><span class="material-symbols-outlined text-[20px] text-light-outline shrink-0" aria-hidden="true">radio_button_unchecked</span></button></div>
+
+          <!-- Card Footer Navigation (Clean, no duplicate 1-10 strip) -->
+          <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <button id="prev-question-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md font-medium hover:bg-light-surface-container disabled:opacity-40 disabled:pointer-events-none transition-colors duration-state-change" disabled="">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Câu trước</span>
+            </button>
+
+            <span class="hidden sm:inline-flex items-center gap-gutter-xs font-label text-label-sm font-medium text-light-on-surface-muted" data-design-text-token="label-sm">
+              <kbd class="px-1.5 py-0.5 rounded bg-light-surface-subtle border border-light-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">←</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-light-surface-subtle border border-light-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">→</kbd>
+              <span>để chuyển câu</span>
+            </span>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button id="next-question-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md font-medium hover:opacity-90 transition-opacity duration-state-change">
+                <span id="next-question-label" data-design-text-token="label-md">Câu tiếp</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <button id="submit-quiz-btn" type="button" hidden="" disabled="" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md font-medium hover:opacity-90 disabled:bg-light-surface-container disabled:text-light-on-surface-variant disabled:cursor-not-allowed transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">task_alt</span>
+                <span data-design-text-token="label-md">Nộp bài</span>
+              </button>
+            </div>
+          </div>
+
+        </article>
+
+        <!-- Right Rail: Unified Question Map -->
+        <aside class="flex flex-col gap-gutter-md lg:sticky lg:top-20">
+
+          <!-- Question Navigator Card -->
+          <div class="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Danh sách câu hỏi</h3>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm font-medium tabular-nums">
+                <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">check_circle</span>
+                <span id="nav-summary-count" data-design-text-token="label-sm">0 / 10 đã trả lời</span>
+              </span>
+            </div>
+
+            <!-- Scrollable 5-column Question Grid -->
+            <div class="max-h-[220px] overflow-y-auto pt-1.5 pr-1">
+              <div id="question-grid" class="grid grid-cols-5 gap-gutter-sm"><button type="button" aria-label="Câu 1" class="relative h-9 rounded font-label text-label-sm font-medium tabular-nums inline-flex items-center justify-center transition-colors duration-state-change border-2 border-light-primary bg-light-surface text-light-primary ring-2 ring-light-primary/20 font-semibold">1</button><button type="button" aria-label="Câu 2" class="relative h-9 rounded font-label text-label-sm font-medium tabular-nums inline-flex items-center justify-center transition-colors duration-state-change border border-light-outline-variant bg-light-surface-subtle text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">2</button><button type="button" aria-label="Câu 3" class="relative h-9 rounded font-label text-label-sm font-medium tabular-nums inline-flex items-center justify-center transition-colors duration-state-change border border-light-outline-variant bg-light-surface-subtle text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">3</button><button type="button" aria-label="Câu 4" class="relative h-9 rounded font-label text-label-sm font-medium tabular-nums inline-flex items-center justify-center transition-colors duration-state-change border border-light-outline-variant bg-light-surface-subtle text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">4</button><button type="button" aria-label="Câu 5" class="relative h-9 rounded font-label text-label-sm font-medium tabular-nums inline-flex items-center justify-center transition-colors duration-state-change border border-light-outline-variant bg-light-surface-subtle text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">5</button><button type="button" aria-label="Câu 6" class="relative h-9 rounded font-label text-label-sm font-medium tabular-nums inline-flex items-center justify-center transition-colors duration-state-change border border-light-outline-variant bg-light-surface-subtle text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">6</button><button type="button" aria-label="Câu 7" class="relative h-9 rounded font-label text-label-sm font-medium tabular-nums inline-flex items-center justify-center transition-colors duration-state-change border border-light-outline-variant bg-light-surface-subtle text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">7</button><button type="button" aria-label="Câu 8" class="relative h-9 rounded font-label text-label-sm font-medium tabular-nums inline-flex items-center justify-center transition-colors duration-state-change border border-light-outline-variant bg-light-surface-subtle text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">8</button><button type="button" aria-label="Câu 9" class="relative h-9 rounded font-label text-label-sm font-medium tabular-nums inline-flex items-center justify-center transition-colors duration-state-change border border-light-outline-variant bg-light-surface-subtle text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">9</button><button type="button" aria-label="Câu 10" class="relative h-9 rounded font-label text-label-sm font-medium tabular-nums inline-flex items-center justify-center transition-colors duration-state-change border border-light-outline-variant bg-light-surface-subtle text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">10</button></div>
+            </div>
+
+            <!-- Compact Visual Legend -->
+            <div class="pt-gutter-sm border-t border-light-outline-variant grid grid-cols-3 gap-gutter-xs">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-sm border-2 border-light-primary bg-light-surface ring-2 ring-light-primary/20 shrink-0"></span>
+                <span class="font-label text-label-sm font-medium text-light-on-surface-variant" data-design-text-token="label-sm">Đang xem</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-sm bg-light-primary border border-light-primary shrink-0"></span>
+                <span class="font-label text-label-sm font-medium text-light-on-surface-variant" data-design-text-token="label-sm">Đã làm</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[14px] text-light-primary shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bookmark</span>
+                <span class="font-label text-label-sm font-medium text-light-on-surface-variant" data-design-text-token="label-sm">Đánh dấu</span>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+
+      </section>
+
+      <!-- Post-Submit Results View (Hidden until submitted) -->
+      <section id="quiz-results-view" hidden="" class="flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div id="result-badge-box" class="w-12 h-12 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">emoji_events</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Kết quả ôn tập</h2>
+                <span id="result-status-pill" class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm font-medium" data-design-text-token="label-sm">Đạt</span>
+              </div>
+              <p id="result-summary-text" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+                Bạn trả lời đúng 8 / 10 câu (80%).
+              </p>
+            </div>
+          </div>
+
+          <button id="retry-quiz-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md font-medium hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md">Làm lại bộ câu hỏi</span>
+          </button>
+        </div>
+
+        <!-- Per-question Review List -->
+        <div id="results-breakdown" class="flex flex-col gap-gutter-md">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const QUESTIONS = [
+        {
+          id: 1,
+          topic: 'Thiết bị & Giao diện',
+          prompt: 'Hai máy cùng ứng dụng, nhưng máy cỡ chữ lớn làm nút bị cắt. Dữ kiện bổ sung nào quan trọng nhất cho ca thử này?',
+          options: [
+            'Địa chỉ email của người thử',
+            'Tên tệp ảnh riêng tư trong thư viện',
+            'Số sê-ri thiết bị',
+            'Mức cỡ chữ đang dùng trên mỗi máy'
+          ],
+          correct: 3,
+          explanation: 'Cỡ chữ hệ thống ảnh hưởng trực tiếp đến bố cục nút bấm; cần ghi lại mức cỡ chữ trên từng máy để tái hiện lỗi.'
+        },
+        {
+          id: 2,
+          topic: 'Phần cứng & Phần mềm',
+          prompt: 'Khi ứng dụng hiển thị màn hình trắng dù màn hình điện thoại vẫn sáng và cảm ứng bình thường, nhận định nào hợp lý nhất để kiểm tra trước?',
+          options: [
+            'Màn hình thiết bị đã hỏng phần cứng',
+            'Ứng dụng hoặc dữ liệu tải về đang gặp sự cố hiển thị',
+            'Pin thiết bị đã chai hoàn toàn',
+            'Cáp sạc không tương thích'
+          ],
+          correct: 1,
+          explanation: 'Màn hình vẫn sáng và nhận cảm ứng cho thấy phần cứng hiển thị hoạt động; cần kiểm tra trạng thái ứng dụng và kết nối/dữ liệu.'
+        },
+        {
+          id: 3,
+          topic: 'CPU & RAM',
+          prompt: 'Một thiết bị mở nhiều ứng dụng cùng lúc và bị tải lại trang liên tục khi chuyển qua lại giữa các app. Tài nguyên nào nhiều khả năng đang thiếu?',
+          options: [
+            'Dung lượng bộ nhớ lưu trữ (SSD/ROM)',
+            'Bộ nhớ tạm thời (RAM)',
+            'Độ phân giải màn hình',
+            'Tốc độ loa ngoài'
+          ],
+          correct: 1,
+          explanation: 'RAM giữ trạng thái các ứng dụng đang chạy; khi thiếu RAM, hệ điều hành buộc phải giải phóng và tải lại ứng dụng nền.'
+        },
+        {
+          id: 4,
+          topic: 'Lưu trữ & Tệp tin',
+          prompt: 'Người dùng báo không thể lưu ảnh chụp màn hình mới, dù ứng dụng vẫn chạy mượt. Dữ kiện nào cần kiểm tra đầu tiên?',
+          options: [
+            'Dung lượng lưu trữ còn trống và quyền ghi tệp',
+            'Tần số quét màn hình (Hz)',
+            'Tên nhà mạng di động',
+            'Phiên bản Bluetooth'
+          ],
+          correct: 0,
+          explanation: 'Lưu tệp phụ thuộc vào dung lượng lưu trữ trống và quyền truy cập bộ nhớ của ứng dụng.'
+        },
+        {
+          id: 5,
+          topic: 'Quan sát hệ thống',
+          prompt: 'Trong báo cáo lỗi, vì sao tester nên tách riêng "những gì quan sát được" khỏi "suy đoán nguyên nhân"?',
+          options: [
+            'Để báo cáo dài hơn và chuyên nghiệp hơn',
+            'Giúp lập trình viên có bằng chứng trung thực và tránh đi sai hướng điều tra',
+            'Vì công cụ quản lý lỗi không cho phép viết suy đoán',
+            'Để không cần đính kèm ảnh chụp màn hình'
+          ],
+          correct: 1,
+          explanation: 'Dữ kiện quan sát khách quan giúp đội ngũ tái hiện chính xác vấn đề trước khi kết luận nguyên nhân gốc.'
+        },
+        {
+          id: 6,
+          topic: 'Hệ điều hành',
+          prompt: 'Cùng một bản cài đặt ứng dụng, tính năng thông báo đẩy hoạt động trên máy A nhưng không hiện trên máy B. Điểm khác biệt nào cần đối chiếu trước?',
+          options: [
+            'Màu vỏ của hai thiết bị',
+            'Phiên bản hệ điều hành và quyền thông báo của ứng dụng trên máy B',
+            'Thời gian mua máy',
+            'Hình nền màn hình khóa'
+          ],
+          correct: 1,
+          explanation: 'Hệ điều hành quản lý quyền thông báo; sự khác biệt về phiên bản OS hoặc cấu hình quyền thường gây ra lỗi này.'
+        },
+        {
+          id: 7,
+          topic: 'Nhập - Xử lý - Xuất',
+          prompt: 'Người dùng bấm nút "Gửi" nhưng không thấy phản hồi trên giao diện, dù dữ liệu thực tế đã được lưu trên máy chủ. Khâu nào đang gặp trục trặc?',
+          options: [
+            'Khâu nhập dữ liệu (Input)',
+            'Khâu xuất phản hồi ra giao diện (Output)',
+            'Khâu lưu trữ trên máy chủ',
+            'Nguồn điện của thiết bị'
+          ],
+          correct: 1,
+          explanation: 'Dữ liệu đã vào và được lưu thành công, chỉ thiếu phần hiển thị trạng thái phản hồi (Output) cho người dùng.'
+        },
+        {
+          id: 8,
+          topic: 'Mạng & Kết nối',
+          prompt: 'Khi kiểm thử ứng dụng ở điều kiện mạng yếu, hiện tượng nào là dấu hiệu cần ghi nhận rõ ràng trong ca thử?',
+          options: [
+            'Màu chữ tiêu đề trang chủ',
+            'Thời gian chờ, thông báo lỗi hiển thị và trạng thái nút bấm khi mất kết nối',
+            'Số lượng ứng dụng đã cài trên máy',
+            'Độ sáng màn hình hiện tại'
+          ],
+          correct: 1,
+          explanation: 'Trong điều kiện mạng yếu, hành vi chờ tải, thông báo lỗi và việc chống bấm trùng nút là các dấu hiệu cốt lõi.'
+        },
+        {
+          id: 9,
+          topic: 'Trình duyệt & Thiết bị',
+          prompt: 'Lỗi giao diện chỉ xuất hiện trên Safari di động mà không thấy trên Chrome máy tính. Bước tiếp theo phù hợp nhất là gì?',
+          options: [
+            'Đóng lỗi vì không tái hiện được trên Chrome',
+            'Ghi rõ trình duyệt, phiên bản OS và kích thước màn hình nơi lỗi xảy ra',
+            'Yêu cầu người dùng đổi sang dùng Chrome',
+            'Cài lại toàn bộ hệ điều hành máy tính'
+          ],
+          correct: 1,
+          explanation: 'Môi trường trình duyệt và kích thước màn hình khác nhau có thể gây lỗi đặc thù; cần ghi đầy đủ cấu hình tái hiện.'
+        },
+        {
+          id: 10,
+          topic: 'Tổng hợp kiến thức',
+          prompt: 'Mục tiêu chính của việc hiểu rõ phần cứng, phần mềm và hệ điều hành đối với một tester là gì?',
+          options: [
+            'Tự sửa chữa phần cứng điện thoại khi hỏng',
+            'Khoanh vùng đúng ngữ cảnh, đọc đúng dấu hiệu và viết báo cáo lỗi có giá trị',
+            'Thay thế hoàn toàn công việc của lập trình viên',
+            'Ghi nhớ toàn bộ thông số kỹ thuật của mọi dòng máy'
+          ],
+          correct: 1,
+          explanation: 'Hiểu nền tảng giúp tester quan sát chính xác, thu thập đúng bằng chứng và phối hợp hiệu quả khi xử lý sự cố.'
+        }
+      ];
+
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      let currentIndex = 0;
+      let answers = new Array(QUESTIONS.length).fill(null);
+      let flagged = new Set();
+
+      const promptEl = document.getElementById('question-prompt');
+      const counterBadgeEl = document.getElementById('question-counter-badge');
+      const topicChipEl = document.getElementById('question-topic-chip');
+      const optionsContainerEl = document.getElementById('options-container');
+      const prevBtn = document.getElementById('prev-question-btn');
+      const nextBtn = document.getElementById('next-question-btn');
+      const nextLabel = document.getElementById('next-question-label');
+      const flagBtn = document.getElementById('flag-question-btn');
+      const flagIcon = document.getElementById('flag-question-icon');
+      const flagLabel = document.getElementById('flag-question-label');
+      const gridEl = document.getElementById('question-grid');
+      const navSummaryCount = document.getElementById('nav-summary-count');
+      const topAnsweredPill = document.getElementById('top-answered-pill');
+      const topFlaggedPill = document.getElementById('top-flagged-pill');
+      const progressPercentText = document.getElementById('progress-percent-text');
+      const progressBar = document.getElementById('quiz-progress-bar');
+      const progressFill = document.getElementById('quiz-progress-fill');
+      const submitBtn = document.getElementById('submit-quiz-btn');
+      const submitHelperText = document.getElementById('submit-helper-text');
+      const submitStatusIcon = document.getElementById('submit-status-icon');
+      const activeWorkspace = document.getElementById('quiz-active-workspace');
+      const resultsView = document.getElementById('quiz-results-view');
+      const resultsBreakdown = document.getElementById('results-breakdown');
+      const resultSummaryText = document.getElementById('result-summary-text');
+      const resultStatusPill = document.getElementById('result-status-pill');
+
+      function renderQuestion() {
+        const q = QUESTIONS[currentIndex];
+        counterBadgeEl.textContent = `Câu ${currentIndex + 1} / ${QUESTIONS.length}`;
+        topicChipEl.textContent = q.topic;
+        promptEl.textContent = q.prompt;
+
+        // Flag button state
+        const isFlagged = flagged.has(currentIndex);
+        flagBtn.setAttribute('aria-pressed', String(isFlagged));
+        if (isFlagged) {
+          flagBtn.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded border border-light-primary bg-light-primary-container text-light-on-primary-container font-label text-label-sm font-medium transition-colors duration-state-change';
+          flagIcon.textContent = 'bookmark';
+          flagIcon.style.fontVariationSettings = "'FILL' 1";
+          flagLabel.textContent = 'Đã đánh dấu';
+        } else {
+          flagBtn.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-sm font-medium transition-colors duration-state-change';
+          flagIcon.textContent = 'bookmark_border';
+          flagIcon.style.fontVariationSettings = "'FILL' 0";
+          flagLabel.textContent = 'Đánh dấu câu hỏi';
+        }
+
+        // Options
+        optionsContainerEl.innerHTML = '';
+        q.options.forEach((optText, idx) => {
+          const isSelected = answers[currentIndex] === idx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(isSelected));
+          btn.className = isSelected
+            ? 'w-full flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg border-2 border-light-primary bg-light-primary-container/50 text-left transition-colors duration-state-change'
+            : 'w-full flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-subtle hover:border-light-outline text-left transition-colors duration-state-change';
+
+          const left = document.createElement('span');
+          left.className = 'flex items-center gap-gutter-md min-w-0';
+
+          const badge = document.createElement('span');
+          badge.className = isSelected
+            ? 'w-7 h-7 rounded bg-light-primary text-light-on-primary font-label text-label-sm font-medium inline-flex items-center justify-center shrink-0'
+            : 'w-7 h-7 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm font-medium inline-flex items-center justify-center shrink-0';
+          badge.setAttribute('data-design-text-token', 'label-sm');
+          badge.textContent = LETTERS[idx];
+
+          const label = document.createElement('span');
+          label.className = 'font-body text-body-md text-light-on-surface text-pretty';
+          label.setAttribute('data-design-text-token', 'body-md');
+          label.textContent = optText;
+
+          left.appendChild(badge);
+          left.appendChild(label);
+
+          const rightIcon = document.createElement('span');
+          rightIcon.className = isSelected
+            ? 'material-symbols-outlined text-[20px] text-light-primary shrink-0'
+            : 'material-symbols-outlined text-[20px] text-light-outline shrink-0';
+          rightIcon.setAttribute('aria-hidden', 'true');
+          rightIcon.textContent = isSelected ? 'radio_button_checked' : 'radio_button_unchecked';
+
+          btn.appendChild(left);
+          btn.appendChild(rightIcon);
+
+          btn.addEventListener('click', () => {
+            answers[currentIndex] = idx;
+            renderAll();
+          });
+
+          optionsContainerEl.appendChild(btn);
+        });
+
+        // Prev / Next / Submit buttons
+        prevBtn.disabled = currentIndex === 0;
+        const isLast = currentIndex === QUESTIONS.length - 1;
+        nextBtn.hidden = isLast;
+        submitBtn.hidden = !isLast;
+      }
+
+      function renderGridAndProgress() {
+        const answeredCount = answers.filter((a) => a !== null).length;
+        const flaggedCount = flagged.size;
+        const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+
+        if (topAnsweredPill) topAnsweredPill.textContent = `${answeredCount} / ${QUESTIONS.length} đã trả lời`;
+        if (topFlaggedPill) topFlaggedPill.textContent = `${flaggedCount} đánh dấu`;
+        progressPercentText.textContent = `Tiến độ: ${pct}%`;
+        progressBar.setAttribute('aria-valuenow', String(pct));
+        progressFill.style.width = `${pct}%`;
+
+        // Submit button enabled only when all questions answered
+        const remaining = QUESTIONS.length - answeredCount;
+        submitBtn.disabled = remaining > 0;
+
+        // Question grid
+        gridEl.innerHTML = '';
+        QUESTIONS.forEach((_, idx) => {
+          const isAnswered = answers[idx] !== null;
+          const isFlagged = flagged.has(idx);
+          const isCurrent = idx === currentIndex;
+
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.setAttribute('aria-label', `Câu ${idx + 1}`);
+          cell.className = 'relative h-9 rounded font-label text-label-sm font-medium tabular-nums inline-flex items-center justify-center transition-colors duration-state-change ';
+
+          if (isCurrent) {
+            cell.className += isAnswered
+              ? 'border-2 border-light-primary bg-light-primary-container text-light-on-primary-container ring-2 ring-light-primary/20 font-semibold'
+              : 'border-2 border-light-primary bg-light-surface text-light-primary ring-2 ring-light-primary/20 font-semibold';
+          } else if (isAnswered) {
+            cell.className += 'border border-light-primary bg-light-primary text-light-on-primary hover:opacity-90';
+          } else {
+            cell.className += 'border border-light-outline-variant bg-light-surface-subtle text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface';
+          }
+
+          cell.textContent = String(idx + 1);
+
+          if (isFlagged) {
+            const badge = document.createElement('span');
+            badge.className = 'absolute -top-1.5 -right-1 w-4 h-4 rounded-full bg-light-surface border border-light-outline-variant text-light-primary inline-flex items-center justify-center';
+            badge.setAttribute('aria-hidden', 'true');
+            const icon = document.createElement('span');
+            icon.className = 'material-symbols-outlined text-[11px]';
+            icon.style.fontVariationSettings = "'FILL' 1";
+            icon.textContent = 'bookmark';
+            badge.appendChild(icon);
+            cell.appendChild(badge);
+          }
+
+          cell.addEventListener('click', () => {
+            currentIndex = idx;
+            renderAll();
+          });
+
+          gridEl.appendChild(cell);
+        });
+
+        navSummaryCount.textContent = `${answeredCount} / ${QUESTIONS.length} đã trả lời`;
+      }
+
+      function renderAll() {
+        renderQuestion();
+        renderGridAndProgress();
+      }
+
+      // Navigation handlers
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderAll();
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < QUESTIONS.length - 1) {
+          currentIndex++;
+        } else {
+          currentIndex = 0;
+        }
+        renderAll();
+      });
+
+      flagBtn.addEventListener('click', () => {
+        if (flagged.has(currentIndex)) {
+          flagged.delete(currentIndex);
+        } else {
+          flagged.add(currentIndex);
+        }
+        renderAll();
+      });
+
+      // Submit handler
+      submitBtn.addEventListener('click', () => {
+        let correctCount = 0;
+        resultsBreakdown.innerHTML = '';
+
+        QUESTIONS.forEach((q, idx) => {
+          const userAns = answers[idx];
+          const isCorrect = userAns === q.correct;
+          if (isCorrect) correctCount++;
+
+          const card = document.createElement('div');
+          card.className = 'bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm';
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-gutter-sm';
+
+          const title = document.createElement('span');
+          title.className = 'font-title text-title-sm text-light-on-surface';
+          title.textContent = `Câu ${idx + 1}: ${q.topic}`;
+
+          const badge = document.createElement('span');
+          badge.className = isCorrect
+            ? 'px-gutter-sm py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm font-medium'
+            : 'px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-error font-label text-label-sm font-medium';
+          badge.textContent = isCorrect ? 'Đúng' : 'Chưa đúng';
+
+          header.appendChild(title);
+          header.appendChild(badge);
+
+          const prompt = document.createElement('p');
+          prompt.className = 'font-body text-body-md text-light-on-surface';
+          prompt.textContent = q.prompt;
+
+          const answerLine = document.createElement('p');
+          answerLine.className = 'font-body text-body-sm text-light-on-surface-variant';
+          answerLine.textContent = `Đáp án đúng: ${LETTERS[q.correct]}. ${q.options[q.correct]}`;
+
+          const explain = document.createElement('p');
+          explain.className = 'font-body text-body-sm text-light-on-surface-muted bg-light-surface-subtle rounded p-gutter-sm border border-light-outline-variant';
+          explain.textContent = q.explanation;
+
+          card.appendChild(header);
+          card.appendChild(prompt);
+          card.appendChild(answerLine);
+          card.appendChild(explain);
+          resultsBreakdown.appendChild(card);
+        });
+
+        const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+        const passed = pct >= 70;
+        resultSummaryText.textContent = `Bạn trả lời đúng ${correctCount} / ${QUESTIONS.length} câu (${pct}%).`;
+        resultStatusPill.textContent = passed ? 'Đạt' : 'Cần ôn thêm';
+        resultStatusPill.className = passed
+          ? 'px-gutter-sm py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm font-medium'
+          : 'px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-error font-label text-label-sm font-medium';
+
+        activeWorkspace.hidden = true;
+        resultsView.hidden = false;
+      });
+
+      document.getElementById('retry-quiz-btn').addEventListener('click', () => {
+        answers = new Array(QUESTIONS.length).fill(null);
+        flagged = new Set();
+        currentIndex = 0;
+        activeFilter = 'all';
+        resultsView.hidden = true;
+        activeWorkspace.hidden = false;
+        renderAll();
+      });
+
+      // Keyboard shortcuts (1-4, Left/Right)
+      document.addEventListener('keydown', (e) => {
+        if (!resultsView.hidden) return;
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          answers[currentIndex] = Number(e.key) - 1;
+          renderAll();
+        } else if (e.key === 'ArrowRight') {
+          nextBtn.click();
+        } else if (e.key === 'ArrowLeft') {
+          prevBtn.click();
+        }
+      });
+
+      // Language dropdown
+      const langToggle = document.getElementById('lang-toggle');
+      const langMenu = document.getElementById('lang-menu');
+      const langLabel = document.getElementById('lang-label');
+      if (langToggle && langMenu) {
+        langToggle.addEventListener('click', () => {
+          const isOpen = !langMenu.hidden;
+          langMenu.hidden = isOpen;
+          langToggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+        langMenu.querySelectorAll('.lang-option').forEach((opt) => {
+          opt.addEventListener('click', () => {
+            langLabel.textContent = opt.getAttribute('data-lang-code');
+            langMenu.hidden = true;
+            langToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

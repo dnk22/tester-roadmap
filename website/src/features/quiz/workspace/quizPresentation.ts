@@ -77,7 +77,9 @@ export type QuizBookmarkControls = {
 };
 
 export type QuizWorkspaceProps = {
-  assignment: QuizAssignment;
+  assignment: Pick<QuizAssignment, "questions" | "attemptId" | "purpose">;
+  variant?: "compact" | "standard";
+  scopeTitle?: string;
   content: Readonly<Record<string, QuestionPresentation>>;
   locale: Locale;
   draft: QuizDraft;

@@ -330,18 +330,3 @@
     transform: rotate(90deg);
   }
 }
-
-.learning-content .lc-module-list {
-  padding-inline-start: 1.5rem;
-  margin-block-end: 1rem;
-}
-.learning-content .lc-module-list li {
-  padding-inline-start: 0.25rem;
-}
-.learning-content .lc-module-list li::marker,
-.learning-content .lc-module-list a {
-  font-weight: 600;
-}
-.learning-content .lc-module-list p {
-  margin-block: 0.25rem 0;
-}

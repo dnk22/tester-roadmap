@@ -223,6 +223,22 @@ try {
       for (const path of paths) {
         const expected = v.prefix + path;
         assert.equal((await go(expected)).status(), 200, expected);
+        if (path === "/practice/" && initialMetrics.practices !== "0/0") {
+          await page.waitForURL(
+            (url) =>
+              url.pathname.startsWith(expected) && url.pathname !== expected,
+          );
+          await page.locator("[data-canonical-practice-view]").waitFor();
+          assert.equal(await page.locator(".practice-catalog").count(), 0);
+          assert.equal(await page.locator("main h1").count(), 1);
+          assert.ok(
+            await page.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+            expected,
+          );
+          continue;
+        }
         assert.equal(
           await page.locator("html").getAttribute("lang"),
           v.locale,
@@ -231,9 +247,25 @@ try {
         assert.equal(await page.locator("#_top").count(), 1, expected);
         await assertTitlePanel(
           page,
-          ["/", "/login/", "/register/"].includes(path),
+          ["/", "/login/", "/register/", "/quizzes/"].includes(path),
           expected,
         );
+        if (path === "/quizzes/") {
+          assert.ok(
+            await page.locator("main .quiz-catalog h1#_top").isVisible(),
+            expected,
+          );
+          assert.equal(
+            await page.locator("#starlight__sidebar, #content-panel").count(),
+            0,
+            expected,
+          );
+          assert.equal(
+            await page.locator(".content-toolbar").isVisible(),
+            width < 1024,
+            expected,
+          );
+        }
         const authPage = ["/login/", "/register/"].includes(path);
         assert.equal(
           await page.locator(".shell-header").count(),
@@ -512,7 +544,41 @@ try {
       route.path,
     );
     assert.equal(await page.locator("main h1").count(), 1, route.path);
-    await assertTitlePanel(page, route.kind === "lesson", route.path);
+    const overview = route.kind === "domain" || route.kind === "module";
+    await assertTitlePanel(
+      page,
+      overview || route.kind === "lesson",
+      route.path,
+    );
+    if (overview) {
+      const article = page.locator("main .learning-overview");
+      assert.ok(
+        await article.locator(".lesson-header h1#_top").isVisible(),
+        route.path,
+      );
+      const locale = route.path.startsWith("/en/") ? "en" : "vi";
+      const children =
+        route.kind === "domain"
+          ? release.registry.listModules(route.id, locale)
+          : release.registry.listLessons(route.id, locale);
+      assert.deepEqual(
+        await article
+          .locator("ol.learning-items > li > a")
+          .evaluateAll((links) => links.map((link) => link.pathname)),
+        children.map((child) => child.href),
+        route.path,
+      );
+      const quiz =
+        route.kind === "module" && release.registry.quizPath(route.id, locale);
+      const quizHref = quiz && release.resolveLearningHref(quiz);
+      assert.deepEqual(
+        await article
+          .locator(".overview-quiz a")
+          .evaluateAll((links) => links.map((link) => link.pathname)),
+        quizHref ? [quizHref] : [],
+        route.path,
+      );
+    }
   }
   await context.close();
   console.log(

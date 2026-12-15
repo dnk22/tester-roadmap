@@ -444,7 +444,7 @@ export function createTargetQuizSession(input: {
   }
 
   async function setBookmark(
-    draft: TargetQuizDraft,
+    draft: Pick<TargetQuizDraft, "ownerKey" | "questions">,
     id: string,
     bookmarked: boolean,
     signal?: AbortSignal,

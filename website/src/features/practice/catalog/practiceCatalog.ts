@@ -1,6 +1,5 @@
 import type { Locale } from "../../../i18n/locales.ts";
-import { localeFromPath, pathForLocale } from "../../../i18n/routing.ts";
-import { t } from "../../../i18n/messages.ts";
+import { pathForLocale } from "../../../i18n/routing.ts";
 import type {
   CanonicalNavigationEntry,
   CanonicalSite,
@@ -304,34 +303,25 @@ export function practiceSidebar(
   cards: readonly PracticeCatalogCard[],
   currentPath: string,
 ): CanonicalNavigationEntry[] {
-  const locale = localeFromPath(currentPath);
-  const overview = pathForLocale("/practice/", locale);
-  return [
-    {
-      type: "link",
-      label: t("overview", locale),
-      href: overview,
-      current: currentPath === overview,
-    },
-    ...groupPracticeCards(taxonomy, cards).map(
-      ({ label, modules }): CanonicalNavigationEntry => ({
+  // The Practice catalog is temporarily bypassed; retain the exercise tree.
+  return groupPracticeCards(taxonomy, cards).map(
+    ({ label, modules }): CanonicalNavigationEntry => ({
+      type: "group",
+      label,
+      expanded: modules.some(({ cards }) =>
+        cards.some(({ href }) => href === currentPath),
+      ),
+      entries: modules.map((module) => ({
         type: "group",
-        label,
-        expanded: modules.some(({ cards }) =>
-          cards.some(({ href }) => href === currentPath),
-        ),
-        entries: modules.map((module) => ({
-          type: "group",
-          label: module.label,
-          expanded: module.cards.some(({ href }) => href === currentPath),
-          entries: module.cards.map(({ title, href }) => ({
-            type: "link",
-            label: title,
-            href,
-            current: href === currentPath,
-          })),
+        label: module.label,
+        expanded: module.cards.some(({ href }) => href === currentPath),
+        entries: module.cards.map(({ title, href }) => ({
+          type: "link",
+          label: title,
+          href,
+          current: href === currentPath,
         })),
-      }),
-    ),
-  ];
+      })),
+    }),
+  );
 }

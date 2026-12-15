@@ -459,27 +459,27 @@ try {
     "Guest lesson grade did not persist exactly five answered facts",
   );
   await go("/quizzes/");
-  const mode = page.getByLabel("Chế độ ôn tập", { exact: true });
-  const count = page.getByLabel("Số câu hỏi", { exact: true });
+  const mode = (value) => page.locator(`input[name="mode"][value="${value}"]`);
+  const count = page.locator('input[name="count"][value="5"]');
   // Wait until the connected catalog has read the current owner and bank
   // before selecting. After the mode change wait for the evaluated facts,
-  // not merely the native <select> value or a stale enabled button.
+  // not merely the native radio value or a stale enabled button.
   await page
     .locator(".quiz-catalog [role=status]")
     .getByText("40", { exact: true })
     .waitFor();
-  await mode.selectOption("UNANSWERED");
+  await mode("UNANSWERED").check();
   await page
     .locator(".quiz-catalog [role=status]")
     .getByText(String(40 - priorAnswers.size), { exact: true })
     .waitFor();
-  await count.selectOption("5");
+  await count.check();
   assert.equal(
-    await mode.inputValue(),
+    await page.locator('input[name="mode"]:checked').inputValue(),
     "UNANSWERED",
     "Catalog lost the selected mode before start",
   );
-  assert.equal(await count.inputValue(), "5");
+  assert.ok(await count.isChecked());
   await button("Bắt đầu ôn tập").click();
   await page.locator(".quiz-question-header").waitFor();
   const drafts = (await browserRows(page, "quizDrafts")).filter(
@@ -501,6 +501,11 @@ try {
     "UNANSWERED included prior answered question IDs",
   );
   await button("Về bộ lọc ôn tập").click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Có", exact: true })
+    .click();
+  await page.locator(".quiz-catalog").waitFor();
   await runGuestChapterJourney({ page, go, answer, button, browserRows });
   assert.equal(sql("select count(*) from platform.quiz_attempts;"), "0");
   assert.equal(sql("select count(*) from platform.module_quiz_passes;"), "0");
@@ -884,6 +889,46 @@ try {
     "PASS exact Account Chapter pass is insufficient until all eligible lessons complete; a second real Auth session sees completion",
   );
 
+  // QW-14: an exact link recovers the fixed, current owner's assignment and
+  // confirmed snapshot, never another account's or a fresh sampled quiz.
+  await go("/quizzes/workspace/?lesson=stable-first&mode=RANDOM");
+  await count.check();
+  await button("Bắt đầu ôn tập").click();
+  await page.locator(".quiz-question-header").waitFor();
+  const customUrl = new URL(page.url());
+  const customAttempt = customUrl.searchParams.get("attempt");
+  assert.match(customAttempt, /^[a-f0-9-]{36}$/u);
+  assert.equal(customUrl.pathname, "/quizzes/workspace/");
+  const assignment = async () =>
+    (await browserRows(page, "quizDrafts")).find(
+      (d) => d.attemptId === customAttempt,
+    );
+  const before = await assignment();
+  assert.equal(before.questions.length, 5);
+  await page.reload();
+  await page.locator(".quiz-question-header").waitFor();
+  assert.deepEqual(await assignment(), before);
+  await answer(5);
+  await page.reload();
+  await page.locator(".quiz-feedback").waitFor();
+  assert.equal(page.url(), customUrl.href);
+  assert.equal(await page.locator(".quiz-option input:enabled").count(), 0);
+  await other.goto(customUrl.href);
+  await other.getByText(/Không thể mở lượt ôn tập này/).waitFor();
+  assert.equal(await other.locator(".quiz-question-header").count(), 0);
+  assert.equal((await browserRows(other, "quizDrafts")).length, 0);
+  assert.equal(
+    sql(
+      "select count(*) from platform.quiz_attempts where id='" +
+        customAttempt +
+        "';",
+    ),
+    "1",
+  );
+  console.log(
+    "PASS QW exact account reload, submit, confirmed review and cross-account denial.",
+  );
+  await go(paths.secondLesson);
   // A deleted UID's previously valid local test session cannot keep reading
   // or apply a write. Never print a session or a key from the test stack.
   const removed = signed.data.user.id;

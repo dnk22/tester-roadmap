@@ -51,16 +51,20 @@ const lessonIds = lessons.map(({ id }) => id).sort();
 
 test("exact N01 source links six well-formed published question sets and seven assessments", () => {
   assert.equal(groups.length, 6);
-  assert.equal(bank.length, 72);
-  assert.equal(new Set(bank.map(({ content }) => content)).size, 72);
+  assert.equal(bank.length, 78);
+  assert.equal(new Set(bank.map(({ id }) => id)).size, 78);
+  assert.equal(new Set(bank.map(({ content }) => content)).size, 78);
   assert.equal(new Set(bank.map(({ lessonId }) => lessonId)).size, 6);
   assert.equal(lessonIds.length, 6);
   assert.deepEqual(
     groups
       .map((group) => {
-        assert.equal(group.length, 12);
         const ids = new Set(group.map(({ question }) => question.lessonId));
         assert.equal(ids.size, 1);
+        assert.equal(
+          group.length,
+          ids.has("newbie-n01-computers-hardware-software") ? 18 : 12,
+        );
         const kinds = new Set(group.map(({ question }) => question.type));
         assert.equal(kinds.size, 2);
         return [...ids][0];
@@ -68,10 +72,31 @@ test("exact N01 source links six well-formed published question sets and seven a
       .sort(),
     lessonIds,
   );
+  const revisedIds = new Set(
+    [5, 6, 7, 8, 9, 10, 11].map((n) => `n01-01-q${String(n).padStart(2, "0")}`),
+  );
+  const firstLesson = bank.filter(
+    ({ lessonId }) => lessonId === "newbie-n01-computers-hardware-software",
+  );
+  assert.equal(
+    firstLesson.filter(({ type }) => type === "SINGLE_CHOICE").length,
+    13,
+  );
+  assert.equal(
+    firstLesson.filter(({ type }) => type === "MULTIPLE_CHOICE").length,
+    5,
+  );
+  assert.deepEqual(
+    firstLesson.map(({ id }) => id).sort(),
+    Array.from(
+      { length: 18 },
+      (_, i) => `n01-01-q${String(i + 1).padStart(2, "0")}`,
+    ),
+  );
   for (const question of bank) {
     assert.equal(question.status, "published");
     assert.equal(question.translations, null);
-    assert.equal(question.version, 1);
+    assert.equal(question.version, revisedIds.has(question.id) ? 2 : 1);
     assert.equal(question.options.length, 4);
     assert.equal(
       new Set(question.options.map(({ content }) => content)).size,

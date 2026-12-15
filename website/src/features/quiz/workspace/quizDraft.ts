@@ -15,7 +15,10 @@ export function quizSelection(
   return question.type === "SINGLE_CHOICE" && ordered.length > 1 ? [] : ordered;
 }
 
-export function readQuizDraft(assignment: QuizAssignment, draft: QuizDraft) {
+export function readQuizDraft(
+  assignment: Pick<QuizAssignment, "questions" | "attemptId">,
+  draft: QuizDraft,
+) {
   const matching = assignment.attemptId === draft.attemptId;
   const answers = new Map<string, string[]>();
   for (const question of assignment.questions) {
@@ -36,7 +39,7 @@ export function readQuizDraft(assignment: QuizAssignment, draft: QuizDraft) {
 }
 
 export function quizSubmission(
-  assignment: QuizAssignment,
+  assignment: Pick<QuizAssignment, "questions" | "attemptId">,
   answers: ReadonlyMap<string, readonly string[]>,
 ) {
   if (!assignment.questions.length) return undefined;
