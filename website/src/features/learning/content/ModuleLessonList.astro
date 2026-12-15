@@ -19,7 +19,7 @@ const { items, locale } = Astro.props;
         lang={item.locale}
         data-pagefind-ignore={item.locale !== locale ? "all" : undefined}
       >
-        <a href={item.href}>{item.title}</a>
+        {item.href ? <a href={item.href}>{item.title}</a> : item.title}
         <p>{item.description}</p>
       </li>
     ))}

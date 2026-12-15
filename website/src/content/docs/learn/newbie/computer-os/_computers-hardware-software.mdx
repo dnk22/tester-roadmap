@@ -93,6 +93,8 @@ Các bộ phận vật lý tham gia tiếp nhận, xử lý, lưu trữ hoặc x
 
 </Definition>
 
+<div class="lc-table-scroll" role="region" aria-label="Nhóm vai trò phần cứng" tabIndex="0">
+
 | Nhóm theo vai trò | Thiết bị làm gì?                       | Ví dụ                               |
 | ----------------- | -------------------------------------- | ----------------------------------- |
 | Đầu vào           | Tiếp nhận thông tin hoặc thao tác      | Bàn phím, chuột, camera, microphone |
@@ -100,6 +102,8 @@ Các bộ phận vật lý tham gia tiếp nhận, xử lý, lưu trữ hoặc x
 | Bộ nhớ làm việc   | Giữ tạm dữ liệu và chỉ dẫn đang dùng   | RAM                                 |
 | Lưu trữ           | Giữ tệp và chương trình để sử dụng lại | SSD, HDD                            |
 | Đầu ra            | Cung cấp kết quả ra bên ngoài          | Màn hình, loa, máy in               |
+
+</div>
 
 <LearningCallout variant="example" locale="vi">
 
@@ -136,9 +140,9 @@ Các chương trình, chỉ dẫn và thành phần liên quan giúp hệ thốn
 Hai nhóm trên là cách làm quen, không phải toàn bộ cách phân loại. Chẳng hạn, còn có công cụ lập trình và phần mềm nhúng.
 
 <Figure caption="Mô hình khái niệm của một điện thoại thông thường; không phải mọi hệ thống đều có cùng kiến trúc.">
-  <p class="lc-flow">
+  <div class="lc-flow">
     Ứng dụng Camera ↔ Dịch vụ hệ điều hành ↔ Cảm biến, bộ xử lý và bộ nhớ
-  </p>
+  </div>
 </Figure>
 
 Khi chụp, ứng dụng gửi yêu cầu qua dịch vụ hệ điều hành. Hệ thống phối hợp quyền truy cập, camera, bộ xử lý và bộ nhớ. Kết quả trả về để ứng dụng hiển thị hoặc lưu. Bài 3 sẽ giải thích sâu hơn vai trò của hệ điều hành.
@@ -151,12 +155,16 @@ Thông tin được biểu diễn dưới dạng máy tính có thể tiếp nh�
 
 </Definition>
 
+<div class="lc-table-scroll" role="region" aria-label="So sánh phần cứng, phần mềm và dữ liệu" tabIndex="0">
+
 | Phần cứng     | Phần mềm        | Dữ liệu            |
 | ------------- | --------------- | ------------------ |
 | Camera vật lý | Ứng dụng Camera | Ảnh được chụp      |
 | Bàn phím      | Microsoft Word  | Nội dung văn bản   |
 | Màn hình      | Trình duyệt     | Nội dung trang web |
 | Microphone    | Ứng dụng ghi âm | Bản ghi âm         |
+
+</div>
 
 Hãy phân biệt theo vai trò trong tình huống. Bản thân chương trình cũng có thể được lưu dưới dạng dữ liệu. Khi mô tả lỗi, nói rõ bạn đang đề cập đến camera vật lý, ứng dụng Camera hay tệp ảnh.
 
@@ -195,6 +203,8 @@ Giả sử thấy ảnh xem trước nhưng không tìm được ảnh mới khi
 
 </LearningCallout>
 
+<div class="lc-table-scroll" role="region" aria-label="Thông tin ghi nhận khi kiểm thử" tabIndex="0">
+
 | Cần ghi                            | Ví dụ                                                                 |
 | ---------------------------------- | --------------------------------------------------------------------- |
 | Môi trường                         | Thiết bị, phiên bản hệ điều hành và ứng dụng                          |
@@ -202,6 +212,8 @@ Giả sử thấy ảnh xem trước nhưng không tìm được ảnh mới khi
 | Kết quả thực tế (Actual Result)    | Không tìm thấy ảnh vừa chụp                                           |
 | Kết quả mong đợi (Expected Result) | Ảnh xuất hiện trong thư viện nếu yêu cầu quy định như vậy             |
 | Bằng chứng                         | Ảnh hoặc video thao tác với dữ liệu mẫu không chứa thông tin riêng tư |
+
+</div>
 
 Đây là thói quen ghi nhận, chưa phải một Bug Report hoàn chỉnh. Nếu bạn nghi ngờ một nguyên nhân, ghi rõ đó là giả thuyết và cho biết còn thiếu bằng chứng nào.
 

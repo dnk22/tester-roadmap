@@ -34,14 +34,30 @@
   line-height: 1.375rem;
 }
 .learning-content table {
-  inline-size: max-content;
-  min-inline-size: min(100%, 22rem);
+  inline-size: 100%;
   max-inline-size: 100%;
   margin-block: 1rem;
   border-collapse: separate;
   border-spacing: 0;
   border: 1px solid var(--tl-border);
   border-radius: 0.5rem;
+}
+.learning-content .lc-table-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  margin-block: 1rem;
+  border: 1px solid var(--tl-border);
+  border-radius: 0.5rem;
+}
+.learning-content .lc-table-scroll:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 2px;
+}
+.learning-content .lc-table-scroll table {
+  display: table;
+  min-inline-size: 22rem;
+  margin: 0;
+  border: 0;
 }
 .learning-content table :is(th, td) {
   padding: 0.75rem;
@@ -135,6 +151,9 @@
   border-radius: 0.75rem;
   background: var(--tl-surface);
   font-weight: 600;
+}
+.learning-content .lc-flow > :last-child {
+  margin-block-end: 0;
 }
 .learning-content .lc-module-list {
   padding-inline-start: 1.5rem;
