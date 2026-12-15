@@ -34,7 +34,9 @@ export function QuizPresentationFailure({
         onClick={stage === "import" ? () => location.reload() : onRetry}
       >
         {t(
-          stage === "import" ? "quizPresentationReload" : "quizPresentationRetry",
+          stage === "import"
+            ? "quizPresentationReload"
+            : "quizPresentationRetry",
           locale,
         )}
       </button>

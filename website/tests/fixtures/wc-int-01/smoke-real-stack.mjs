@@ -891,8 +891,16 @@ try {
   await button("Tài khoản").click();
   await button("Đăng xuất").click();
   await page.waitForURL(preview.url + "/");
-  await page.getByRole("link", { name: "Đăng nhập", exact: true }).waitFor();
-  await peer.getByRole("link", { name: "Sign in", exact: true }).waitFor();
+  // Signed-out links live inside the account popup, not the page header.
+  for (const [view, label] of [
+    [page, "Đăng nhập"],
+    [peer, "Sign in"],
+  ]) {
+    const account = view.locator("#site-account");
+    if (!(await account.isVisible()))
+      await view.locator(".account-dropdown > [data-dropdown-trigger]").click();
+    await account.getByRole("link", { name: label, exact: true }).waitFor();
+  }
   assert.equal((await browserRows(page, "accountCache")).length, 0);
   assert.equal((await browserRows(page, "pendingOperations")).length, 0);
 

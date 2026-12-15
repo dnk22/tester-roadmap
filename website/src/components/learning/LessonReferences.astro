@@ -23,9 +23,7 @@ const { references } = Astro.props;
           <span class="lesson-reference-provider">
             {provider} · {language}
           </span>
-          {type !== "internal" && (
-            <ExternalLink size={16} aria-hidden="true" />
-          )}
+          {type !== "internal" && <ExternalLink size={16} aria-hidden="true" />}
         </a>
       </li>
     ))}

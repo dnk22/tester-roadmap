@@ -158,7 +158,9 @@ try {
 
     const openAccount = async () => {
       if (!(await page.locator("#site-account").isVisible()))
-        await page.locator(".account-dropdown > [data-dropdown-trigger]").click();
+        await page
+          .locator(".account-dropdown > [data-dropdown-trigger]")
+          .click();
     };
     const openLanguage = async (label) => {
       await openAccount();

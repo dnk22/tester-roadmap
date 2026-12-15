@@ -73,9 +73,7 @@ test("exact N01 source links six well-formed published question sets and seven a
     lessonIds,
   );
   const revisedIds = new Set(
-    [5, 6, 7, 8, 9, 10, 11].map(
-      (n) => `n01-01-q${String(n).padStart(2, "0")}`,
-    ),
+    [5, 6, 7, 8, 9, 10, 11].map((n) => `n01-01-q${String(n).padStart(2, "0")}`),
   );
   const firstLesson = bank.filter(
     ({ lessonId }) => lessonId === "newbie-n01-computers-hardware-software",

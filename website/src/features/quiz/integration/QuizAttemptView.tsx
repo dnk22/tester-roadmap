@@ -372,69 +372,69 @@ export default function QuizAttemptView({
         !outcome &&
         !submitting &&
         draft.submissionState === "SUBMIT_PENDING" && (
-        <div className="quiz-attempt-state">
-          <p role="status">
-            {t(
-              session.account
-                ? "quizAttemptPending"
-                : "quizAttemptPendingGuest",
-              locale,
+          <div className="quiz-attempt-state">
+            <p role="status">
+              {t(
+                session.account
+                  ? "quizAttemptPending"
+                  : "quizAttemptPendingGuest",
+                locale,
+              )}
+            </p>
+            {!session.account && !ended && (
+              <button
+                type="button"
+                className="tl-button"
+                disabled={!!attempt.busy || attempt.persistFailed}
+                onClick={() => void attempt.submit()}
+              >
+                {t("quizRetrySubmission", locale)}
+              </button>
             )}
-          </p>
-          {!session.account && !ended && (
-            <button
-              type="button"
-              className="tl-button"
-              disabled={!!attempt.busy || attempt.persistFailed}
-              onClick={() => void attempt.submit()}
-            >
-              {t("quizRetrySubmission", locale)}
-            </button>
-          )}
-          {session.account && failed && (
-            <>
-              <p role="alert">{t(quizAttemptMessage(failed), locale)}</p>
-              {(failed === "NETWORK_ERROR" || failed === "RATE_LIMITED") && (
-                <button
-                  type="button"
-                  className="tl-button"
-                  onClick={() => void attempt.accountRetry("retry")}
-                >
-                  {t("quizRetrySubmission", locale)}
-                </button>
-              )}
-              {(failed === "ASSIGNMENT_EXPIRED" ||
-                failed === "ASSIGNMENT_REVOKED" ||
-                failed === "ASSIGNMENT_UNAVAILABLE") && (
-                <button
-                  type="button"
-                  className="tl-button"
-                  onClick={() =>
-                    void attempt.accountRetry("restart", freshCatalogFor)
-                  }
-                >
-                  {t("quizRetry", locale)}
-                </button>
-              )}
-              {failed !== "NETWORK_ERROR" &&
-                failed !== "RATE_LIMITED" &&
-                failed !== "ASSIGNMENT_EXPIRED" &&
-                failed !== "ASSIGNMENT_REVOKED" &&
-                failed !== "ASSIGNMENT_UNAVAILABLE" && (
+            {session.account && failed && (
+              <>
+                <p role="alert">{t(quizAttemptMessage(failed), locale)}</p>
+                {(failed === "NETWORK_ERROR" || failed === "RATE_LIMITED") && (
                   <button
                     type="button"
-                    className="tl-button secondary"
-                    onClick={() =>
-                      void attempt.accountRetry("discard", freshCatalogFor)
-                    }
+                    className="tl-button"
+                    onClick={() => void attempt.accountRetry("retry")}
                   >
-                    {t("quizDiscardFailed", locale)}
+                    {t("quizRetrySubmission", locale)}
                   </button>
                 )}
-            </>
-          )}
-        </div>
-      )}
+                {(failed === "ASSIGNMENT_EXPIRED" ||
+                  failed === "ASSIGNMENT_REVOKED" ||
+                  failed === "ASSIGNMENT_UNAVAILABLE") && (
+                  <button
+                    type="button"
+                    className="tl-button"
+                    onClick={() =>
+                      void attempt.accountRetry("restart", freshCatalogFor)
+                    }
+                  >
+                    {t("quizRetry", locale)}
+                  </button>
+                )}
+                {failed !== "NETWORK_ERROR" &&
+                  failed !== "RATE_LIMITED" &&
+                  failed !== "ASSIGNMENT_EXPIRED" &&
+                  failed !== "ASSIGNMENT_REVOKED" &&
+                  failed !== "ASSIGNMENT_UNAVAILABLE" && (
+                    <button
+                      type="button"
+                      className="tl-button secondary"
+                      onClick={() =>
+                        void attempt.accountRetry("discard", freshCatalogFor)
+                      }
+                    >
+                      {t("quizDiscardFailed", locale)}
+                    </button>
+                  )}
+              </>
+            )}
+          </div>
+        )}
       {draft &&
         !outcome &&
         ended &&
@@ -479,13 +479,10 @@ export default function QuizAttemptView({
             resolveLessonTitle={host.resolveLessonTitle}
           />
         ) : lesson ? (
-          <LessonQuizCard locale={locale}>
-            {presentationStatus}
-          </LessonQuizCard>
+          <LessonQuizCard locale={locale}>{presentationStatus}</LessonQuizCard>
         ) : (
           presentationStatus
         ))}
-
     </div>
   );
 }
