@@ -531,9 +531,12 @@ try {
       await capture("setup-" + width);
     }
     await page.setViewportSize({ width: 390, height: 840 });
-    await page
-      .getByLabel("Chủ đề", { exact: true })
-      .selectOption("stable-topic-id");
+    const topic = page.getByRole("combobox", { name: "Chủ đề", exact: true });
+    await topic.click();
+    const topics = page.getByRole("listbox", { name: "Chủ đề", exact: true });
+    await topics.waitFor();
+    await capture("setup-scope-open");
+    await topics.getByRole("option", { selected: false }).click();
     assert.equal(new URL(page.url()).search, "");
     await customStart.click();
     await page.locator(".quiz-question-header").waitFor();
@@ -550,8 +553,10 @@ try {
     await page.goForward();
     await page.locator(".qs-saved").waitFor();
     assert.equal(
-      await page.getByLabel("Chủ đề", { exact: true }).inputValue(),
-      "stable-topic-id",
+      await topic.innerText(),
+      await topics
+        .getByRole("option", { selected: true, includeHidden: true })
+        .innerText(),
     );
     await page.goBack();
     await page.locator(".qs-counts").waitFor();

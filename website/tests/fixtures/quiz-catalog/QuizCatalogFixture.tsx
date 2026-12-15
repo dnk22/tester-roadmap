@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import Select, {
+  type SelectOption,
+} from "../../../src/components/ui/Select.tsx";
 import QuizCatalog, {
   type QuizCatalogStart,
 } from "../../../src/features/quiz/catalog/QuizCatalog.tsx";
@@ -29,6 +32,83 @@ const taxonomy = {
     { id: "l-three", label: "Bài Ba", moduleId: "m-two" },
   ],
 };
+
+const manyOptions: SelectOption[] = [
+  { value: "", label: "All" },
+  { value: "blocked", label: "Disabled option", disabled: true },
+  ...Array.from({ length: 35 }, (_, i) => ({
+    value: "value-" + i,
+    label:
+      "Option " +
+      (i + 1) +
+      " with a deliberately long label for narrow viewport wrapping",
+  })),
+];
+function SelectFixture() {
+  const [value, setValue] = useState<string>();
+  const [options, setOptions] = useState(manyOptions);
+  const [disabled, setDisabled] = useState(false);
+  const [calls, setCalls] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    Object.assign(window, {
+      selectFixture: {
+        setValue,
+        setDisabled,
+        empty: () => setOptions([]),
+        reset: () => setOptions(manyOptions),
+        lastOnly: () => setOptions(manyOptions.slice(-1)),
+      },
+    });
+  }, []);
+  return (
+    <>
+      <button className="tl-button" onClick={() => dialog.current?.showModal()}>
+        Open Select fixture
+      </button>
+      <dialog
+        ref={dialog}
+        aria-label="Select fixture"
+        style={{
+          width: "min(360px, calc(100% - 24px))",
+          maxWidth: "none",
+          maxHeight: "90vh",
+          padding: "16px",
+          margin: "auto",
+          color: "var(--tl-text)",
+          background: "var(--tl-bg)",
+        }}
+      >
+        <button
+          type="button"
+          className="tl-button"
+          onClick={() => dialog.current?.close()}
+        >
+          Close fixture
+        </button>
+        <p id="sample-help">Options for the isolated Select test.</p>
+        <div style={{ height: "190px" }} aria-hidden="true" />
+        <div style={{ height: "95px", overflow: "auto" }}>
+          <Select
+            label="Shared choice"
+            id="sample-choice"
+            value={value}
+            placeholder="Choose a value"
+            describedBy="sample-help"
+            options={options}
+            disabled={disabled}
+            onChange={(next) => {
+              setValue(next);
+              setCalls((n) => n + 1);
+            }}
+          />
+        </div>
+        <button type="button">After select</button>
+        <output data-commits>{calls}</output>
+      </dialog>
+    </>
+  );
+}
 
 type Request = { scope: QuizScope; mode: QuizMode; owner: string };
 type Failure =
@@ -117,12 +197,15 @@ export default function QuizCatalogFixture() {
   }, []);
 
   return (
-    <QuizCatalog
-      taxonomy={taxonomy}
-      locale="vi"
-      reader={read}
-      ownerEpoch={owner}
-      onStart={(input) => starts.current.push(input)}
-    />
+    <>
+      <SelectFixture />
+      <QuizCatalog
+        taxonomy={taxonomy}
+        locale="vi"
+        reader={read}
+        ownerEpoch={owner}
+        onStart={(input) => starts.current.push(input)}
+      />
+    </>
   );
 }

@@ -92,7 +92,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
-.quiz-catalog :is(legend, .catalog-select label) {
+.quiz-catalog :is(legend, .tl-select label) {
   font-size: 14px;
   font-weight: 500;
 }
@@ -106,21 +106,6 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
-}
-.quiz-catalog .catalog-select select {
-  min-width: 0;
-  min-height: 44px;
-  font-size: 16px;
-  text-overflow: ellipsis;
-  border-color: var(--tl-neutral);
-  cursor: pointer;
-}
-.quiz-catalog select:disabled {
-  cursor: not-allowed;
-  color: var(--tl-muted);
-  background: var(--tl-sidebar);
-  opacity: 1;
-  border-color: var(--tl-border);
 }
 .quiz-catalog :is(.qs-modes, .qs-counts) label {
   display: flex;
@@ -302,7 +287,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
-  .quiz-catalog .catalog-select:first-of-type {
+  .quiz-catalog .tl-select:first-of-type {
     grid-column: 1/-1;
   }
   .quiz-catalog .qs-counts {

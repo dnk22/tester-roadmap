@@ -256,7 +256,6 @@ export default function QuizCatalog({
       <form
         className="catalog-form"
         autoComplete="off"
-        onChange={dismissFailure}
         aria-busy={opening}
         onSubmit={(event) => {
           event.preventDefault();
@@ -283,18 +282,29 @@ export default function QuizCatalog({
               </button>
             </div>
             <CatalogScopeFields
-              {...{ selection, choices, choose, locale }}
+              {...{ selection, choices, locale }}
+              control="shared"
+              choose={(key, value) => {
+                dismissFailure?.();
+                choose(key, value);
+              }}
               lessonLabel={t("setupLesson", locale)}
-              anyLabel={selection?.ok ? t("catalogAll", locale) : "—"}
+              anyLabel={t("catalogAll", locale)}
             />
           </section>
           <SetupOptions
             locale={locale}
             mode={mode}
-            onMode={setMode}
+            onMode={(next) => {
+              dismissFailure?.();
+              setMode(next);
+            }}
             disabled={!selection?.ok}
             counts={counts}
-            onCount={setPreferredCount}
+            onCount={(next) => {
+              dismissFailure?.();
+              setPreferredCount(next);
+            }}
           />
         </div>
         <SetupSummary
