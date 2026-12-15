@@ -1,5 +1,7 @@
 ---
 import {
+  CircleCheck,
+  CircleX,
   FlaskConical,
   Lightbulb,
   MessageCircleQuestionMark,
@@ -47,23 +49,31 @@ const misconception =
   lang={locale}
   aria-label={label}
 >
-  {variant === "scenario" && (
-    <span class="lc-tile">
-      <Icon size={20} aria-hidden="true" />
-    </span>
-  )}
   <p class="lc-kicker">
-    {variant !== "scenario" && <Icon size={20} aria-hidden="true" />} {label}
+    {
+      variant === "scenario" ? (
+        <span class="lc-tile">
+          <Icon size={20} aria-hidden="true" />
+        </span>
+      ) : (
+        <Icon size={20} aria-hidden="true" />
+      )
+    }
+    {label}
   </p>
   {misconception && (
     <div class="lc-callout-group">
-      <strong>{locale === "vi" ? "Nhầm lẫn" : "Misconception"}</strong>
+      <strong class="lc-callout-group-label">
+        <CircleX class="lc-mistake-icon" size={18} aria-hidden="true" />
+        {locale === "vi" ? "Nhầm lẫn" : "Misconception"}
+      </strong>
       <p>{misconception}</p>
     </div>
   )}
   <div class="lc-callout-group">
     {misconception && (
-      <strong>
+      <strong class="lc-callout-group-label">
+        <CircleCheck class="lc-correction-icon" size={18} aria-hidden="true" />
         {locale === "vi" ? "Cách kiểm tra phù hợp" : "How to check"}
       </strong>
     )}
