@@ -98,83 +98,35 @@ try {
       viewport: { width: 1440, height: 900 },
     });
     page.setDefaultTimeout(8000);
-    const scoped = page.getByRole("status");
-    const results = page.locator(".practice-card-list");
-    const noBackend = [];
-    page.on("request", (request) => {
-      if (/\/rest\/v1|\/auth\/v1/u.test(new URL(request.url()).pathname))
-        noBackend.push(request.url());
-    });
-    const verifyLinks = async (expected) => {
-      await scoped
-        .getByText(String(expected.length), { exact: true })
-        .waitFor();
-      assert.deepEqual(
-        await results
-          .locator("a")
-          .evaluateAll((items) => items.map((a) => a.getAttribute("href"))),
-        expected,
-      );
-    };
-    await page.goto(url + "/practice/?lesson=stable-first");
-    await verifyLinks([firstPath, bothPath]);
-    assert.equal(
-      new URL(page.url()).search,
-      "?domain=stable-topic-id&module=stable-chapter-id&lesson=stable-first",
-    );
-    await page
-      .getByLabel("Bài học", { exact: true })
-      .selectOption("stable-second");
-    await verifyLinks([secondPath, bothPath]);
-    await page.goBack();
-    await verifyLinks([firstPath, bothPath]);
-    await page.goForward();
-    await verifyLinks([secondPath, bothPath]);
-    await page.getByLabel("Bài học", { exact: true }).selectOption("");
-    await verifyLinks([firstPath, secondPath, bothPath, nonePath]);
+    // Catalog is temporarily bypassed. Preserve scope validation and the
+    // canonical first eligible exercise in both locales.
+    for (const [query, target] of [
+      ["", firstPath],
+      ["?lesson=stable-first", firstPath],
+      ["?lesson=stable-second", secondPath],
+      ["?domain=stable-topic-id&module=stable-chapter-id", firstPath],
+    ]) {
+      await page.goto(url + "/practice/" + query);
+      await page.waitForURL(url + target);
+      assert.equal(await page.locator(".practice-catalog").count(), 0);
+    }
+    await page.goto(url + "/en/practice/?lesson=stable-second");
+    await page.waitForURL(url + "/en" + secondPath);
 
     await page.goto(url + "/practice/?lesson=stable-unlinked");
-    await scoped.getByText(/Không có bài thực hành liên kết/).waitFor();
-    assert.equal(
-      await page.getByLabel("Bài học", { exact: true }).inputValue(),
-      "stable-unlinked",
-    );
-    assert.equal(await results.locator("a").count(), 0);
+    await page.getByText(/Không có bài thực hành liên kết/).waitFor();
+    assert.equal(await page.locator(".practice-card-list a").count(), 0);
     for (const query of [
       "?domain=empty-topic&lesson=stable-first",
       "?lesson=stable-first&lesson=stable-first",
       "?lesson=stable-draft",
     ]) {
       await page.goto(url + "/practice/" + query);
-      await scoped.getByText(/Bộ lọc không hợp lệ/).waitFor();
-      assert.equal(await page.locator(".practice-card-list a").count(), 0);
+      await page.getByText(/Bộ lọc không hợp lệ/).waitFor();
       assert.equal(new URL(page.url()).search, query);
     }
-    await page.getByRole("button", { name: "Xóa bộ lọc" }).click();
-    await verifyLinks([firstPath, secondPath, bothPath, nonePath]);
-    assert.equal(
-      await page
-        .getByRole("link", { name: "Chủ đề không có bài thực hành" })
-        .count(),
-      0,
-    );
-    const topic = page
-      .locator(".practice-topic-list")
-      .getByRole("link", { name: "Chủ đề kỹ thuật" });
-    await page
-      .locator(".practice-topic-list")
-      .getByText("Isolated technical fixture, not curriculum.", { exact: true })
-      .waitFor();
-    await topic.focus();
-    await page.keyboard.press("Enter");
-    await verifyLinks([firstPath, secondPath, bothPath, nonePath]);
-    assert.equal(
-      await page.evaluate(() =>
-        document.activeElement?.hasAttribute("data-practice-filter-surface"),
-      ),
-      true,
-    );
-    assert.deepEqual(noBackend, []);
+    await page.getByRole("link", { name: "Xóa bộ lọc" }).click();
+    await page.waitForURL(url + firstPath);
 
     await page.goto(url + firstPath);
     assert.equal(
@@ -190,8 +142,9 @@ try {
     });
     assert.equal(
       await sidebar.getByRole("link").first().getAttribute("href"),
-      "/practice/",
+      firstPath,
     );
+    assert.equal(await sidebar.locator('a[href="/practice/"]').count(), 0);
     assert.equal(await sidebar.locator("details[open]").count(), 2);
     assert.equal(
       await sidebar.locator('[aria-current="page"]').getAttribute("href"),

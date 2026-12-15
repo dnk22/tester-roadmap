@@ -4,13 +4,24 @@ import { localeFromPath } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
 import { catalogTaxonomy } from "../../features/content/catalogFilters.ts";
 import { loadPracticeCatalog } from "../../features/practice/catalog/loadPracticeCatalog.ts";
-import PracticeCatalog from "../../features/practice/catalog/PracticeCatalog.tsx";
+import { groupPracticeCards } from "../../features/practice/catalog/practiceCatalog.ts";
+import { areaPath } from "../../features/content/contentRoutes.ts";
 
 const locale = localeFromPath(Astro.url.pathname);
 Astro.locals.canonicalArea = "practice";
 const { site, catalog } = await loadPracticeCatalog();
 const taxonomy = catalogTaxonomy(site.registry, locale);
-const cards = catalog.cards(locale);
+// Keep the same curriculum and per-chapter ordering as the sidebar. Never
+// redirect to a draft, even on the DEV build that exposes draft previews.
+const published = catalog
+  .cards(locale)
+  .filter(
+    ({ id }) => catalog.workspace(id, locale)?.definition.status === "published",
+  );
+const cards = groupPracticeCards(taxonomy, published).flatMap(({ modules }) =>
+  modules.flatMap(({ cards }) => cards),
+);
+const first = cards[0];
 ---
 
 <LocalizedPage
@@ -21,5 +32,63 @@ const cards = catalog.cards(locale);
     pagefind: false,
   }}
 >
-  <PracticeCatalog taxonomy={taxonomy} cards={cards} {locale} client:load />
+  <div
+    data-practice-entry
+    data-taxonomy={JSON.stringify(taxonomy)}
+    data-cards={JSON.stringify(cards)}
+    data-invalid={t("catalogInvalid", locale)}
+    data-empty={t("practiceCatalogEmpty", locale)}
+  >
+    {
+      first ? (
+        <>
+          <p role="status" data-entry-status hidden />
+          <a data-entry-fallback href={areaPath("practice", locale)} hidden>
+            {t("catalogClear", locale)}
+          </a>
+          <noscript>
+            <p>
+              <a href={first.href}>{first.title}</a>
+            </p>
+          </noscript>
+        </>
+      ) : (
+        <p role="status">{t("practiceCatalogUnpublished", locale)}</p>
+      )
+    }
+  </div>
 </LocalizedPage>
+
+<script>
+  import { createCatalogFilterResolver } from "../../features/content/catalogFilters.ts";
+  import {
+    selectPracticeCards,
+    type PracticeCatalogCard,
+  } from "../../features/practice/catalog/practiceCatalog.ts";
+
+  const entry = document.querySelector<HTMLElement>("[data-practice-entry]");
+  if (entry) {
+    const taxonomy = JSON.parse(entry.dataset.taxonomy ?? "{}");
+    const cards: PracticeCatalogCard[] = JSON.parse(entry.dataset.cards ?? "[]");
+    if (cards.length) {
+      const selection = createCatalogFilterResolver(taxonomy).parse(
+        new URLSearchParams(window.location.search),
+      );
+      const first = selectPracticeCards(cards, selection)[0];
+      if (first) {
+        window.location.replace(first.href);
+      } else {
+        const status = entry.querySelector<HTMLElement>("[data-entry-status]");
+        const fallback = entry.querySelector<HTMLElement>(
+          "[data-entry-fallback]",
+        );
+        if (status) {
+          status.textContent =
+            (selection.ok ? entry.dataset.empty : entry.dataset.invalid) ?? "";
+          status.hidden = false;
+        }
+        if (fallback) fallback.hidden = false;
+      }
+    }
+  }
+</script>

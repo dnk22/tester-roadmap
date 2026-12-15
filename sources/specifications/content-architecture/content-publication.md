@@ -81,3 +81,6 @@ release path.
 Synthetic curriculum tests seed disposable copies without the checked-in
 canonical inputs. The actual N01 draft build, public artifact checks and
 isolated article review use the authored canonical source.
+
+## 2026-12-15 ICT — approved DEV-only orchestration amendment
+See [DEV Content Publication Synchronization v1.0](../dev-content-publication-automation.md), immutable blob `bd8254c778a15da422597e1cd1a3ec482c4471be`, SYNC-01 and SYNC-02 in Implementation Status. Reuse INT-07 planner/SQL. The narrowly scoped dedicated trusted DEV publication workflow may apply reviewed merged content only after its implementation PR is approved and integrated and exact CI, identity, TLS, protection, deployment compatibility and dry-run gates pass. Ordinary CI/builds remain isolated/read-only, local publication CLI remains loopback-only, and PROD requires separate release approval. This is not permission to mutate arbitrary hosted state or automatically activate incompatible content.

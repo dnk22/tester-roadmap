@@ -223,6 +223,21 @@ try {
       for (const path of paths) {
         const expected = v.prefix + path;
         assert.equal((await go(expected)).status(), 200, expected);
+        if (path === "/practice/" && initialMetrics.practices !== "0/0") {
+          await page.waitForURL((url) =>
+            url.pathname.startsWith(expected) && url.pathname !== expected,
+          );
+          await page.locator("[data-canonical-practice-view]").waitFor();
+          assert.equal(await page.locator(".practice-catalog").count(), 0);
+          assert.equal(await page.locator("main h1").count(), 1);
+          assert.ok(
+            await page.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+            expected,
+          );
+          continue;
+        }
         assert.equal(
           await page.locator("html").getAttribute("lang"),
           v.locale,
