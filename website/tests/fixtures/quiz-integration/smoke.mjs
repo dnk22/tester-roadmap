@@ -55,6 +55,7 @@ try {
       "learn/[...canonical].astro",
       "../../fixtures/quiz-integration/bootstrap.ts",
     ],
+    ["quizzes/workspace.astro", "../../fixtures/quiz-integration/bootstrap.ts"],
     ["quizzes.astro", "../fixtures/quiz-integration/bootstrap.ts"],
     ["en/[...path].astro", "../../fixtures/quiz-integration/bootstrap.ts"],
     ["progress.astro", "../fixtures/quiz-integration/bootstrap.ts"],
@@ -76,6 +77,7 @@ try {
       viewport: { width: 390, height: 840 },
     });
     const errors = [];
+    page.setDefaultTimeout(12000);
     page.on("pageerror", (error) => errors.push(String(error)));
     await page.route(preview.url + "/rest/v1/rpc/**", async (route) => {
       const call = new URL(route.request().url()).pathname.split("/").at(-1);
@@ -460,6 +462,17 @@ try {
 
     await page.goto(preview.url + "/quizzes/");
     await ready();
+    async function backToSetup() {
+      await page
+        .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
+        .click();
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: "Có", exact: true })
+        .click();
+      await page.locator(".quiz-catalog").waitFor();
+      await ready();
+    }
     const mode = (value) =>
       page.locator(`input[name="mode"][value="${value}"]`);
     const count = page.locator('input[name="count"][value="5"]');
@@ -485,9 +498,7 @@ try {
             expectedIds.includes(questionId),
           ),
         );
-      await page
-        .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
-        .click();
+      await backToSetup();
     }
     const capture = async (name) => {
       const dir = process.env.QUIZ_VISUAL_DIR;
@@ -542,13 +553,25 @@ try {
     assert.equal(new URL(page.url()).search, "");
     await customStart.click();
     await page.locator(".quiz-question-header").waitFor();
-    assert.equal(new URL(page.url()).search, "?domain=stable-topic-id");
+    const activeTopic = new URL(page.url());
+    assert.equal(activeTopic.pathname, "/quizzes/workspace/");
+    assert.equal(activeTopic.searchParams.get("domain"), "stable-topic-id");
+    assert.equal(activeTopic.searchParams.get("mode"), "RANDOM");
+    assert.ok(activeTopic.searchParams.get("attempt"));
     await pick();
     await page.evaluate(() => {
       location.hash = "_top";
     });
     await page.goBack();
     await page.locator(".quiz-option input:checked").waitFor();
+    await page.goBack();
+    await page.locator(".qs-saved").waitFor();
+    assert.equal(new URL(page.url()).search, "?domain=stable-topic-id");
+    await page.goForward();
+    await page.locator(".quiz-option input:checked").waitFor();
+    assert.equal(page.url(), activeTopic.href);
+    await page.goBack();
+    await page.locator(".qs-saved").waitFor();
     await page.goBack();
     await page.locator(".qs-counts").waitFor();
     assert.equal(new URL(page.url()).search, "");
@@ -596,7 +619,7 @@ try {
     assert.ok(await customId());
     assert.notEqual(await customId(), original);
     assert.equal(await page.locator(".quiz-catalog").count(), 0);
-    await page.getByRole("button", { name: "Về bộ lọc ôn tập" }).click();
+    await backToSetup();
     const answered = (await table(page, "guestQuestionProgress")).map(
       ({ questionId }) => questionId,
     );
@@ -607,9 +630,7 @@ try {
     await mode("ALL").check();
     await customStart.click();
     await pick("b");
-    await page
-      .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
-      .click();
+    await backToSetup();
     catalogOffline = true;
     await page.reload();
     await ready();
@@ -623,14 +644,16 @@ try {
     const savedCustom = (await table(page, "quizDrafts")).find(
       ({ mode }) => mode === "ALL",
     );
-    await switchLocale("Ngôn ngữ", "en", "/en/quizzes/");
+    const allPath =
+      "/quizzes/workspace/?mode=ALL&attempt=" + savedCustom.attemptId;
+    await switchLocale("Ngôn ngữ", "en", "/en" + allPath);
     await page.locator('.quiz-option input[value="b"]:checked').waitFor();
     const restored = (await table(page, "quizDrafts")).find(
       ({ draftKey }) => draftKey === savedCustom.draftKey,
     );
     assert.equal(restored.attemptId, savedCustom.attemptId);
     assert.deepEqual(restored.questions, savedCustom.questions);
-    await switchLocale("Language", "vi", "/quizzes/");
+    await switchLocale("Language", "vi", allPath);
     await page.locator('.quiz-option input[value="b"]:checked').waitFor();
 
     // Reopening the exact language path with a different filter may not
@@ -692,9 +715,14 @@ try {
     await submit();
     await quizzed();
     assert.equal(gradeCalls, 3);
-    await page
-      .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
-      .click();
+    await page.reload();
+    await ready();
+    await quizzed();
+    assert.equal(new URL(page.url()).pathname, "/quizzes/workspace/");
+    assert.equal(gradeCalls, 3);
+    assert.ok(await page.locator(".quiz-option input").first().isDisabled());
+    await page.keyboard.press("Escape");
+    await backToSetup();
     const incorrect = (await table(page, "guestQuestionProgress"))
       .filter(({ lastResult }) => lastResult === "INCORRECT")
       .map(({ questionId }) => questionId);

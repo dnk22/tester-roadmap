@@ -13,6 +13,7 @@ export const getStaticPaths = (async () =>
     })),
   )) satisfies GetStaticPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+Astro.locals.canonicalArea = "quizzes";
 const { fixture } = Astro.props;
 ---
 
@@ -21,10 +22,13 @@ const { fixture } = Astro.props;
     title: "Demo Quiz Workspace",
     description: "Isolated WEB-04.4 synthetic quiz fixture.",
     pagefind: false,
+    tableOfContents: false,
     head: [{ tag: "meta", attrs: { name: "robots", content: "noindex" } }],
   }}
   hasSidebar={false}
 >
-  <DemoNotice />
+  <div id="_top">
+    <DemoNotice />
+  </div>
   <QuizFixture client:load {fixture} now={fixtureNow} />
 </StarlightPage>

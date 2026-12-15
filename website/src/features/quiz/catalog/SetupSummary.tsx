@@ -1,4 +1,6 @@
-import { useId, useLayoutEffect, useRef } from "react";
+import { FixedBottomActionBar } from "../../../components/ui/FixedBottomActionBar.tsx";
+import { ConfirmDialog } from "../../../components/ui/ConfirmDialog.tsx";
+import { useId, useState } from "react";
 import type { Locale } from "../../../i18n/locales.ts";
 import { t, type MessageKey } from "../../../i18n/messages.ts";
 import type {
@@ -31,8 +33,7 @@ function ReplaceAttempt({
   onReplace,
   draft,
 }: Pick<Props, "locale" | "blocked" | "onReplace"> & { draft: SavedDraft }) {
-  const modal = useRef<HTMLDialogElement>(null);
-  const title = useId();
+  const [open, setOpen] = useState(false);
   return (
     <>
       <button
@@ -40,93 +41,26 @@ function ReplaceAttempt({
         className="tl-button ghost"
         disabled={!!blocked}
         aria-haspopup="dialog"
-        onClick={() => modal.current?.showModal()}
+        onClick={() => setOpen(true)}
       >
         {t("quizRetry", locale)}
       </button>
-      <dialog
-        ref={modal}
-        aria-labelledby={title}
-        aria-describedby={title + "-note"}
-      >
-        <h2 id={title}>{t("setupReplace", locale)}</h2>
-        <p id={title + "-note"}>{t("setupReplaceNote", locale)}</p>
-        <div className="tl-actions">
-          <button
-            type="button"
-            className="tl-button secondary"
-            onClick={() => modal.current?.close()}
-          >
-            {t("setupCancel", locale)}
-          </button>
-          <button
-            type="button"
-            className="tl-button"
-            disabled={!!blocked}
-            onClick={() => {
-              if (!modal.current?.open || blocked) return;
-              modal.current.close();
-              onReplace(draft.attemptId);
-            }}
-          >
-            {t("quizRetry", locale)}
-          </button>
-        </div>
-      </dialog>
+      <ConfirmDialog
+        open={open}
+        title={t("setupReplace", locale)}
+        description={t("setupReplaceNote", locale)}
+        cancel={t("setupCancel", locale)}
+        confirm={t("quizRetry", locale)}
+        disabled={!!blocked}
+        onCancel={() => setOpen(false)}
+        onConfirm={() => {
+          setOpen(false);
+          onReplace(draft.attemptId);
+        }}
+      />
     </>
   );
 }
-
-// A single action changes positioning with the setup container, not the
-// device width. Reserve its measured size including wrapping and safe area.
-function useActionClearance() {
-  const ref = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const bar = ref.current;
-    if (!bar) return;
-    const root = document.documentElement;
-    const viewport = window.visualViewport;
-    function measure() {
-      if (!bar) return;
-      const fixed = getComputedStyle(bar).position === "fixed";
-      const inset =
-        fixed && viewport && viewport.scale === 1
-          ? Math.max(
-              0,
-              window.innerHeight - viewport.height - viewport.offsetTop,
-            )
-          : 0;
-      bar.style.bottom = inset + "px";
-      root.style.setProperty(
-        "--qs-clearance",
-        (fixed ? bar.getBoundingClientRect().height + inset : 0) + "px",
-      );
-      const active = document.activeElement;
-      if (
-        fixed &&
-        active instanceof HTMLElement &&
-        active.closest(".catalog-form") &&
-        !bar.contains(active) &&
-        !active.closest("dialog") &&
-        active.getBoundingClientRect().bottom > bar.getBoundingClientRect().top
-      )
-        active.scrollIntoView({ block: "nearest" });
-    }
-    const observer = new ResizeObserver(measure);
-    observer.observe(bar, { box: "border-box" });
-    measure();
-    window.addEventListener("resize", measure);
-    viewport?.addEventListener("resize", measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-      viewport?.removeEventListener("resize", measure);
-      root.style.removeProperty("--qs-clearance");
-    };
-  }, []);
-  return ref;
-}
-
 export function SetupSummary({
   locale,
   taxonomy,
@@ -141,7 +75,6 @@ export function SetupSummary({
   retry,
   onReplace,
 }: Props) {
-  const bar = useActionClearance();
   const reason = useId();
   const label = (items: CatalogTaxonomy["domains"], id?: string) =>
     !selection?.ok
@@ -202,7 +135,7 @@ export function SetupSummary({
         )}
         {draft && !opening && blocked && <p>{t(blocked, locale)}</p>}
       </div>
-      <div className="qs-action" ref={bar}>
+      <FixedBottomActionBar className="qs-action">
         <div className="qs-mobile-count">
           <strong>
             {draft ? draft.count : (total ?? "—")} {t("questionsUnit", locale)}
@@ -233,7 +166,7 @@ export function SetupSummary({
             {t(blocked, locale)}
           </p>
         )}
-      </div>
+      </FixedBottomActionBar>
       {draft && (
         <ReplaceAttempt
           key={draft.attemptId}

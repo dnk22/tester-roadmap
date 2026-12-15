@@ -747,6 +747,31 @@ export const messages = {
     "Bỏ lượt gửi lỗi trên thiết bị này",
     "Discard failed local submission",
   ],
+  workspaceGlobal: ["Ôn tập kiến thức", "Knowledge review"],
+  workspaceUnavailable: [
+    "Không thể mở lượt ôn tập này. Hãy quay lại bộ lọc để kiểm tra lượt đã lưu.",
+    "This attempt is unavailable. Return to the filters to check your saved attempt.",
+  ],
+  workspaceLeave: ["Về bộ lọc ôn tập?", "Return to quiz filters?"],
+  workspaceEditing: [
+    "Bài làm sẽ được lưu trước khi bạn rời đi. Bạn có thể tiếp tục từ bộ lọc.",
+    "Your draft will be saved before you leave. You can resume it from the filters.",
+  ],
+  workspaceComplete: [
+    "Bạn đã nộp bài. Lượt này không còn là bản nháp.",
+    "You submitted this attempt. It is no longer a draft.",
+  ],
+  workspaceUnconfirmed: [
+    "Chưa xác nhận được kết quả. Hãy kiểm tra lại trạng thái khi quay lại.",
+    "The result is not confirmed. Check the status when you return.",
+  ],
+  workspaceFailed: [
+    "Chưa thể xác nhận bản nháp đã lưu. Hãy thử lại hoặc chọn Không để kiểm tra bài làm.",
+    "We could not verify your saved draft. Try again or choose No to check your work.",
+  ],
+  workspaceYes: ["Có", "Yes"],
+  workspaceNo: ["Không", "No"],
+  workspaceRemaining: ["Số câu chưa trả lời", "Questions left"],
   quizBackToCatalog: ["Về bộ lọc ôn tập", "Back to quiz filters"],
   quizHistoryTitle: ["Lịch sử bài kiểm tra", "Quiz history"],
   quizHistoryEmpty: [

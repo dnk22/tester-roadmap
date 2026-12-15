@@ -9,10 +9,17 @@ import {
   type LocalizedMarkdown,
 } from "./quizPresentation.ts";
 
+function optionLetter(index: number) {
+  let label = "";
+  for (let value = index + 1; value > 0; value = Math.floor((value - 1) / 26))
+    label = String.fromCharCode(65 + ((value - 1) % 26)) + label;
+  return label;
+}
 type Feedback = QuizResult["questionResults"][number];
 
 export function QuizQuestion({
   question,
+  standard,
   content,
   inputName,
   locale,
@@ -26,6 +33,7 @@ export function QuizQuestion({
   onSelect,
 }: {
   question: AssignedQuestion;
+  standard?: boolean;
   content?: QuestionPresentation;
   inputName: string;
   locale: Locale;
@@ -56,7 +64,7 @@ export function QuizQuestion({
         <legend>
           {t(single ? "quizSelectOne" : "quizSelectMany", locale)}
         </legend>
-        {question.options.map(({ id, content: original }) => {
+        {question.options.map(({ id, content: original }, index) => {
           const checked = selected.includes(id);
           const wasCorrect = feedback?.correctAnswerIds.includes(id);
           return (
@@ -74,6 +82,11 @@ export function QuizQuestion({
                   : undefined
               }
             >
+              {standard && (
+                <span className="qw-letter" aria-hidden="true">
+                  {optionLetter(index)}
+                </span>
+              )}
               <input
                 name={inputName}
                 type={single ? "radio" : "checkbox"}

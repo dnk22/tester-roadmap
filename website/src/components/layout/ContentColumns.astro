@@ -50,17 +50,20 @@ const section = Astro.locals.canonicalArea;
       --sl-content-pad-x: 16px;
     }
   }
-  .content-columns.quizzes {
+  .content-columns.quizzes,
+  .content-columns:has(:global([data-canonical-chapter-quiz])) {
     --sl-content-width: 1200px;
     --sl-content-pad-x: 16px;
   }
   @media (width >= 768px) {
-    .content-columns.quizzes {
+    .content-columns.quizzes,
+    .content-columns:has(:global([data-canonical-chapter-quiz])) {
       --sl-content-pad-x: 24px;
     }
   }
   @media (width >= 1024px) {
-    .content-columns.quizzes {
+    .content-columns.quizzes,
+    .content-columns:has(:global([data-canonical-chapter-quiz])) {
       --sl-content-pad-x: 32px;
     }
   }

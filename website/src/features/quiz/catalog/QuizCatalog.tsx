@@ -47,6 +47,7 @@ type Props = {
   taxonomy: CatalogTaxonomy;
   locale: Locale;
   attempts?: AttemptControls;
+  workspaceEntry?: boolean;
   opening?: boolean;
   failure?: MessageKey;
   dismissFailure?: () => void;
@@ -69,12 +70,14 @@ export default function QuizCatalog({
   opening,
   failure,
   dismissFailure,
+  workspaceEntry,
 }: Props) {
   const { selection, resolver, commit, choose, clear } = useCatalogURLFilters(
     taxonomy,
     "quizzes",
     locale,
     "explicit",
+    workspaceEntry,
   );
   const [mode, setMode] = useState<QuizMode>(attempts?.initialMode ?? "RANDOM");
   const [preferredCount, setPreferredCount] = useState<CatalogCount>();
@@ -248,7 +251,11 @@ export default function QuizCatalog({
     } else start();
   }
   return (
-    <div className="quiz-catalog not-content" lang={locale}>
+    <div
+      data-action-region=""
+      className="quiz-catalog not-content"
+      lang={locale}
+    >
       <header>
         <h1 id="_top">{t("setupTitle", locale)}</h1>
         <p>{t("setupIntro", locale)}</p>

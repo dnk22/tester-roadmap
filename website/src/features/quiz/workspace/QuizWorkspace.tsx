@@ -3,6 +3,7 @@ import { t } from "../../../i18n/messages.ts";
 import {
   LessonQuizNavigator,
   QuizCarousel,
+  BookmarkIcon,
   QuizNavigator,
 } from "./QuizNavigator.tsx";
 import { QuizQuestion } from "./QuizQuestion.tsx";
@@ -12,7 +13,9 @@ import type {
   QuizWorkspaceProps,
   QuizWorkspaceResult,
 } from "./quizPresentation.ts";
+import { FixedBottomActionBar } from "../../../components/ui/FixedBottomActionBar.tsx";
 import "./quizWorkspace.css";
+import "./standard.css";
 
 export default function QuizWorkspace(props: QuizWorkspaceProps) {
   return <Workspace key={props.assignment.attemptId} {...props} />;
@@ -20,6 +23,8 @@ export default function QuizWorkspace(props: QuizWorkspaceProps) {
 
 function Workspace({
   assignment,
+  variant = "standard",
+  scopeTitle,
   content,
   locale,
   draft,
@@ -46,10 +51,15 @@ function Workspace({
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const moveFocus = useRef(false);
-  const titleId = useId();
+  const generated = useId();
+  const titleId =
+    variant !== "compact" && assignment.purpose === "CUSTOM_QUIZ"
+      ? "_top"
+      : generated;
+  const Title = titleId === "_top" ? "h1" : "h2";
   const questionId = useId();
-  const { questions, attemptId, purpose } = assignment;
-  const compact = purpose === "LESSON_QUIZ";
+  const { questions, attemptId } = assignment;
+  const compact = variant === "compact";
   const [reviewIndex, setReviewIndex] = useState<number>();
   const { activeIndex: draftIndex, answers } = readQuizDraft(assignment, draft);
   const activeIndex =
@@ -85,15 +95,10 @@ function Workspace({
     if (result) resultHeading.current?.focus();
   }, [result]);
 
-  const title = t(
-    purpose === "LESSON_QUIZ"
-      ? "quizKnowledgeCheck"
-      : purpose === "MODULE_QUIZ"
-        ? "learningChapterQuiz"
-        : "quizCustom",
-    locale,
-  );
-
+  const title = compact
+    ? t("quizKnowledgeCheck", locale)
+    : (scopeTitle ?? t("workspaceGlobal", locale));
+  const Footer = compact ? "div" : FixedBottomActionBar;
   if (!question)
     return (
       <p className="tl-alert tl-alert-warning">
@@ -174,14 +179,18 @@ function Workspace({
 
   return (
     <section
-      className={`quiz-workspace not-content ${compact ? "quiz-workspace-compact" : ""}`}
+      className={`quiz-workspace not-content ${compact ? "quiz-workspace-compact" : "qw-standard"}`}
       aria-labelledby={titleId}
+      data-action-region={compact ? undefined : ""}
       aria-busy={showOverlay}
       lang={locale}
     >
-      <div className="quiz-layout tl-card" inert={showOverlay}>
-        <header className="quiz-header">
-          <h2
+      <div
+        className={compact ? "quiz-layout tl-card" : "qw-layout"}
+        inert={showOverlay}
+      >
+        <header className={compact ? "quiz-header" : "qw-header tl-card"}>
+          <Title
             id={titleId}
             ref={workspaceHeading}
             tabIndex={focusOnOpen ? -1 : undefined}
@@ -192,7 +201,7 @@ function Workspace({
               </span>
             )}
             {title}
-          </h2>
+          </Title>
           {compact ? (
             <>
               {result ? (
@@ -221,45 +230,32 @@ function Workspace({
                 results={result?.questionResults}
               />
             </>
-          ) : result ? (
-            <div className="quiz-overview" aria-live="polite">
-              <h3 ref={resultHeading} tabIndex={-1}>
-                {t("quizResults", locale)}
-              </h3>
-              <p>
-                <strong>
-                  {new Intl.NumberFormat(locale, {
-                    style: "percent",
-                    maximumFractionDigits: 1,
-                  }).format(result.score / 100)}
-                </strong>
-                {result.passed !== null && (
-                  <span className="tl-badge">
-                    {t(result.passed ? "quizPassed" : "quizNotPassed", locale)}
-                  </span>
-                )}
-              </p>
-            </div>
           ) : (
-            <div className="quiz-overview">
-              <label htmlFor={`${titleId}-progress`}>
-                {t("quizAnswered", locale)}: {answers.size} / {questions.length}
-              </label>
-              <progress
-                id={`${titleId}-progress`}
-                className="tl-progress"
-                max={questions.length}
-                value={answers.size}
-              />
-            </div>
+            !result && (
+              <>
+                <label htmlFor={titleId + "-progress"}>
+                  {t("quizAnswered", locale)}:{" "}
+                  {Math.floor((100 * answers.size) / questions.length)}%
+                </label>
+                <progress
+                  id={titleId + "-progress"}
+                  className="tl-progress"
+                  max={questions.length}
+                  value={answers.size}
+                />
+              </>
+            )
           )}
         </header>
         {!compact && (
-          <div className="quiz-nav-slot">
-            <QuizNavigator {...nav} />
-          </div>
+          <QuizNavigator
+            {...nav}
+            bookmarkedIds={bookmarks?.questionIds}
+            resultLabel={resultLabel}
+            busy={showOverlay}
+          />
         )}
-        <div className="quiz-main">
+        <div className={compact ? "quiz-main" : "quiz-main tl-card"}>
           <div className="quiz-question-header">
             <h3 id={questionId} ref={questionHeading} tabIndex={-1}>
               {t("quizQuestion", locale)} {activeIndex + 1} / {questions.length}
@@ -274,12 +270,17 @@ function Workspace({
                   bookmarks.onChange(question.questionId, !isBookmarked)
                 }
               >
-                <span aria-hidden="true">{isBookmarked ? "★" : "☆"}</span>
+                {compact ? (
+                  <span aria-hidden="true">{isBookmarked ? "★" : "☆"}</span>
+                ) : (
+                  <BookmarkIcon selected={isBookmarked} />
+                )}
                 {t("quizBookmark", locale)}
               </button>
             )}
           </div>
           <QuizQuestion
+            standard={!compact}
             question={question}
             content={presentation}
             inputName={questionId}
@@ -302,7 +303,7 @@ function Workspace({
               });
             }}
           />
-          {!compact && <QuizCarousel {...nav} />}
+
           <footer className="quiz-footer">
             {error && (
               <p className="tl-alert tl-alert-error" role="alert">
@@ -315,18 +316,21 @@ function Workspace({
             {pending === "retry" && (
               <p role="status">{t("quizRetrying", locale)}</p>
             )}
-            {!result && (!locked || showOverlay) && (
+            {compact && !result && (!locked || showOverlay) && (
               <p className="quiz-footer-validation">
                 {!request && t("quizSubmitIncomplete", locale)}
               </p>
             )}
-            <div className="quiz-footer-actions">
-              {compact && <QuizCarousel {...nav} compact />}
+            <Footer className="quiz-footer-actions">
+              <QuizCarousel {...nav} compact={compact} />
               <div className="quiz-primary-actions">
                 {!result && (!locked || showOverlay) && (
                   <button
                     type="button"
                     className="tl-button"
+                    aria-describedby={
+                      !compact && !request ? questionId + "-reason" : undefined
+                    }
                     disabled={!request || !!pending || !!locked}
                     onClick={() => void submit()}
                   >
@@ -352,7 +356,16 @@ function Workspace({
                   </a>
                 )}
               </div>
-            </div>
+              {!compact && !result && !request && !locked && (
+                <p
+                  className="quiz-footer-validation"
+                  id={questionId + "-reason"}
+                >
+                  {t("workspaceRemaining", locale)}:{" "}
+                  {questions.length - answers.size}
+                </p>
+              )}
+            </Footer>
           </footer>
         </div>
       </div>

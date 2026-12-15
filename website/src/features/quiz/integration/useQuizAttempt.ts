@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../../../i18n/locales.ts";
+import { matchesHistory } from "./workspaceRoute.ts";
 import { isExactSelection } from "../../../utils/exactSelection.ts";
 import type { GuestQuizRowV2 } from "../../data-core/history/historyV2.ts";
 import type { TargetQuizDraft } from "../../data-core/local/draftsV2.ts";
@@ -53,11 +54,12 @@ export function useQuizAttempt(
   useEffect(() => {
     const controller = new AbortController();
     life.current = controller;
-    void session.read(start).then((result) => {
-      if (controller.signal.aborted || !session.fence.isCurrent()) return;
-      if (!result.ok) setError(result.reason);
-      else setAvailable(Boolean(result.value));
-    });
+    if (!("resumeOnly" in start))
+      void session.read(start).then((result) => {
+        if (controller.signal.aborted || !session.fence.isCurrent()) return;
+        if (!result.ok) setError(result.reason);
+        else setAvailable(Boolean(result.value));
+      });
     return () => {
       controller.abort();
     };
@@ -137,6 +139,27 @@ export function useQuizAttempt(
       );
       if (!active()) return;
       if (!result.ok) {
+        // An exact URL can recover a submitted attempt after the draft was
+        // consumed/replaced, but cannot authorize creation or another draft.
+        if ("resumeOnly" in start && expected) {
+          if (
+            result.reason === "OPERATION_CONFLICT" ||
+            result.reason === "NOT_FOUND" ||
+            result.reason === "ALREADY_SUBMITTED"
+          ) {
+            const detail = await session.historyDetail(
+              expected,
+              life.current?.signal,
+            );
+            if (!active()) return;
+            if (detail.ok && matchesHistory(detail.value, start, expected)) {
+              setOutcome({ kind: "history", data: detail.value });
+              return;
+            }
+          }
+          setError(result.reason);
+          return;
+        }
         setError(result.reason);
         if (result.reason === "ALREADY_SUBMITTED") {
           const found = current.current
@@ -365,6 +388,18 @@ export function useQuizAttempt(
       persisted.value.submissionState === "SUBMIT_PENDING"
     );
   }
+  async function flushForReturn() {
+    if (!(await flushDraft()) || running.current || !active()) return false;
+    const last = current.current;
+    if (!last || outcome) return true;
+    const row = await session.readExact(last.draftKey);
+    return (
+      active() &&
+      row.ok &&
+      row.value?.attemptId === last.attemptId &&
+      row.value.updatedAt === last.updatedAt
+    );
+  }
   const localeDraft = () => outcomeKnownDraft();
   function outcomeKnownDraft() {
     return outcome ? undefined : current.current;
@@ -438,6 +473,7 @@ export function useQuizAttempt(
     accountRetry,
     verifyOutcome,
     flushDraft,
+    flushForReturn,
     localeDraft,
   };
 }

@@ -1,0 +1,28 @@
+:root:has(.tl-confirm[open]) {
+  overflow: hidden;
+}
+dialog.tl-confirm {
+  width: min(420px, calc(100% - 32px));
+  margin: auto;
+  padding: 20px;
+  color: var(--tl-text);
+  background: var(--tl-bg);
+  border: 1px solid var(--tl-border);
+  border-radius: var(--tl-radius-lg);
+}
+dialog.tl-confirm::backdrop {
+  background: color-mix(in srgb, var(--tl-text) 35%, transparent);
+}
+dialog.tl-confirm p {
+  margin-block: 16px;
+}
+dialog.tl-confirm .tl-actions {
+  justify-content: flex-end;
+}
+dialog.tl-confirm h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+dialog.tl-confirm [role="alert"] {
+  color: var(--tl-error);
+}

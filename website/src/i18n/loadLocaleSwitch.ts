@@ -20,7 +20,11 @@ export async function loadLocaleSwitch(
   };
   if (base === "/login/" || base === "/register/")
     return { path, context: { ...context, returns: available } };
-  if (base === "/quizzes/" || base === "/practice/")
+  if (
+    base === "/quizzes/workspace/" ||
+    base === "/quizzes/" ||
+    base === "/practice/"
+  )
     context.taxonomy = available.taxonomy;
   if (!available.paths.includes(path))
     return {

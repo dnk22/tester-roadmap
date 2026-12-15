@@ -1,3 +1,8 @@
+import {
+  workspaceHref,
+  parseWorkspace,
+  workspacePath,
+} from "../quiz/integration/workspaceRoute.ts";
 import type { Locale } from "../../i18n/locales.ts";
 import { pathForLocale, withoutLocale } from "../../i18n/routing.ts";
 import type { CatalogTaxonomy } from "../content/catalogFilters.ts";
@@ -44,6 +49,17 @@ export function routedReturnPath(
       ? candidate
       : "";
   const area = withoutLocale(path);
+  if (area === workspacePath) {
+    const route = parseWorkspace(source.searchParams, available.taxonomy);
+    return route
+      ? workspaceHref(
+          locale,
+          route.selection.filters,
+          route.intent.mode,
+          route.intent.expectedAttemptId,
+        )
+      : fallback;
+  }
   if (area === "/quizzes/" || area === "/practice/") {
     const selection = createCatalogFilterResolver(available.taxonomy).parse(
       source.searchParams,

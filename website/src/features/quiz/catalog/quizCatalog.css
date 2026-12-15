@@ -1,12 +1,6 @@
-:root:has(.quiz-catalog) {
-  scroll-padding-bottom: calc(var(--qs-clearance, 0px) + 16px);
-}
-:root:has(.quiz-catalog dialog[open]) {
-  overflow: hidden;
-}
 .quiz-catalog {
   container: quiz-setup / inline-size;
-  padding-bottom: var(--qs-clearance, 0px);
+
   color: var(--tl-text);
   font-size: 15px;
   line-height: 24px;
@@ -225,17 +219,10 @@
   border-top: 1px solid var(--tl-border);
 }
 .quiz-catalog .qs-action {
-  position: fixed;
-  z-index: 3;
-  bottom: 0;
-  inset-inline: 0;
   display: grid;
   grid-template-columns: minmax(0, auto) minmax(50%, 1fr);
   gap: 8px 12px;
   align-items: center;
-  background: var(--tl-bg);
-  border-top: 1px solid var(--tl-border);
-  padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
 }
 .quiz-catalog .qs-trigger[tabindex] {
   cursor: not-allowed;
@@ -258,24 +245,6 @@
 .quiz-catalog .qs-trigger:focus + p,
 .quiz-catalog .qs-trigger:hover + p {
   color: var(--tl-link);
-}
-.quiz-catalog dialog {
-  width: min(420px, calc(100% - 32px));
-  margin: auto;
-  padding: 20px;
-  color: var(--tl-text);
-  background: var(--tl-bg);
-  border: 1px solid var(--tl-border);
-  border-radius: var(--tl-radius-lg);
-}
-.quiz-catalog dialog::backdrop {
-  background: color-mix(in srgb, var(--tl-text) 35%, transparent);
-}
-.quiz-catalog dialog p {
-  margin-block: 16px;
-}
-.quiz-catalog dialog .tl-actions {
-  justify-content: flex-end;
 }
 @container quiz-setup (width >= 342px) {
   .quiz-catalog .qs-counts {
