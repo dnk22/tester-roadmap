@@ -40,3 +40,7 @@ Execution: PO scope correction 2026-12-15 ICT. QUIZ-SETUP-01 is the sole admitte
 
 ## PO-approved v1.2 corrective amendment — 2026-12-15 ICT
 Mít resumes existing QUIZ-SETUP-01, feat/quiz-setup-filter / PR #40 (prior candidate 3b3f3121f4997a5f1d6001474df395c9e4c2a503). The former fresh-branch instruction describes original execution only. Do not create another branch/PR. Implement DS-01–12 core Select + Quiz-only integration; rerun applicable QS-10 and DS-12 acceptance on exact new candidate including open-popup screenshots, keyboard, touch, dynamic options, cascading All/reset, error dismissal, no implicit form submit or URL apply and neighboring existing controls. Earlier green evidence does not waive affected checks. Retain all other QS scope and gates; stop IN_REVIEW, no self-merge or hosted mutation.
+
+## Phase 2 handoff amendment (PO-approved 2026-12-15 ICT)
+
+[Quiz Workspace Design System v1.0](quiz-workspace-design-system.md), approved blob `eccaa2d1b5f4c13563a63ab804af335bdca15f68`, QW-14 establishes distinct URL /quizzes/workspace/ and localized equivalent; overrides same-route handoff only in subsequent QW implementation. PR #40 remains under QS v1.2 and DS-01–12, no scope expansion/reopen; its approval and evidence unaffected by this future integration note. QW may narrowly adapt Start/Resume routing and extract shared ConfirmDialog/FixedBottomActionBar if needed, preserve QS behavior, validation, UI and owner contracts. QW task can claim only after QS integrated. Existing direct filter links preserved; no auto-create on URL load.
