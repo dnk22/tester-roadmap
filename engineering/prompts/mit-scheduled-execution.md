@@ -81,3 +81,8 @@ Approved repository-root sources/specifications/content-module-delivery-workflow
 ## PO decision — Lesson PDF pipeline (2026-12-14 ICT)
 
 Follow [Lesson PDF Pipeline v2.0](../../sources/specifications/lesson-pdf-pipeline.md) for the revised Summary location and Lesson workflow. The TypeScript renderer remains pending PoC and implementation. PDF-06/07 deferred. Existing execution queue, task approval and merge rules remain unchanged.
+
+
+## PO decision — MA-01–MA-05 internal delegation (2026-12-15 ICT)
+
+On each existing poll, additionally consult [Multi-Agent Execution Protocol v1.0](../multi-agent-execution-protocol.md) (approved blob `d341e7d3d94d4935c29d8556e308a9ca8ce0913a`) and [Agent Roles](../agent-roles.md) (approved blob `519304c9a0de43d464c953d4ff71fb4e05c5e758`). After verified approved parent claim, Mít may choose solo or bounded internal sub-agent work, respecting actual permissions and capacity, role/task contract, model disclosure, one-writer isolation and no child Git/queue/hosted changes. Reconcile any active child before restarting; no overlapping worker, nested delegation, external Work/Codex call, new costs, idle spawn or repeated quota retries. Mít verifies integrated exact candidate and reports actual child/solo evidence, keeps existing task statuses, CI, no-self-merge/merge delegation and release rules. This is standing execution governance only; apply at next safe checkpoint, no new task, forced restart, duplicate PR, new schedule or new publication authority.
