@@ -1,4 +1,4 @@
-# CA-02.3 — Navigation & Routing v0.5
+# CA-02.3 — Navigation & Routing v0.6
 
 Date: 2026-12-12. AGREED: NAV01–NAV25, including product terminology. Design approval only; CONTENT-ARCH remains DRAFT for implementation. Public copy follows [Product Terminology](product-terminology.md). Internal Domain/Module/Lesson names and IDs remain unchanged.
 
@@ -8,7 +8,7 @@ Preserve Astro/Starlight, existing header/layout, shared components, search, the
 
 ## Area overview (PO amendment)
 
-PO-approved CL target design (2026-12-15 ICT; execution limited to Quiz setup now, Practice catalog deferred): Learning retains first sidebar item Tổng quan / Overview and visual domain cards linking to canonical domain overview. Quiz and Practice catalog roots have no curriculum sidebar or TOC; desktop no ContentToolbar/breadcrumb, mobile retains existing shared toolbar/breadcrumb/drawer toggle and global navigation drawer without curriculum tree. Remove topic discovery cards from both catalogs. Use shared cascading filters, meaningful states, published actual content and existing canonical routes/deep links. Practice uses explicit Apply and immediate valid URL scope/reset; Quiz setup uses draft config then explicit Start/Resume into existing shared Workspace. Preserve Practice Detail and Chapter Quiz shell, global header, locale and identity. See [Catalog UI Design System v1.0](catalog-ui-design-system.md) and [Quiz Setup Design System v1.0](quiz-setup-design-system.md); these supersede conflicting catalog-only presentation rules.
+PO-approved CL target design (2026-12-15 ICT; execution limited to Quiz setup now, Practice catalog deferred): Learning retains first sidebar item Tổng quan / Overview and visual domain cards linking to canonical domain overview. Quiz and Practice catalog roots have no curriculum sidebar or TOC; desktop no ContentToolbar/breadcrumb, mobile retains existing shared toolbar/breadcrumb/drawer toggle and global navigation drawer without curriculum tree. Remove topic discovery cards from both catalogs. Use shared cascading filters, meaningful states, published actual content and existing canonical routes/deep links. Practice uses explicit Apply and immediate valid URL scope/reset; Quiz setup uses draft config then explicit Start/Resume into existing shared Workspace. Preserve Practice Detail and Chapter Quiz shell, global header, locale and identity. See [Catalog UI Design System v1.2](catalog-ui-design-system.md) and [Quiz Setup Design System v1.2](quiz-setup-design-system.md); these supersede conflicting catalog-only presentation rules.
 
 ## 2. Lessons
 
@@ -26,7 +26,10 @@ Sidebar: area overview -> expandable topic -> topic overview -> expandable chapt
 | /learn/:domainSlug/:moduleSlug/ | Chapter overview |
 | /learn/:domainSlug/:moduleSlug/:lessonSlug/ | Lesson including Knowledge Check |
 | /learn/:domainSlug/:moduleSlug/quiz/ | Chapter Quiz |
-| /quizzes/ | Central question bank and practice filters |
+| /quizzes/ | Quiz Setup / Workspace Filter |
+| /quizzes/workspace/ | QW static Custom Quiz workspace entry (after QW integration) |
+| /quizzes/workspace/?lesson=n01-l003&mode=RANDOM | Scoped direct entry; explicit Start/Resume, no auto-create |
+| /quizzes/workspace/?lesson=n01-l003&mode=RANDOM&attempt=<uuid> | Exact owner-validated attempt/review |
 | /quizzes/?domain=newbie | Topic filter |
 | /quizzes/?domain=newbie&module=n01 | Chapter filter |
 | /quizzes/?lesson=n01-l003 | Lesson filter |
@@ -83,3 +86,7 @@ Mock Exams is future scope only; certification blueprint, time limits, eligibili
 ## 8. Catalog layout amendment (PO-approved 2026-12-15 ICT)
 
 CL-01–CL-18 and QS-01–QS-10 supersede conflicting catalog presentation clauses only. Keep all canonical URL builders, stable filter IDs/ancestry, /en/ routes and cross-navigation from Lesson/Module/Practice. No new routes or data/business contracts. Superseded execution order: QUIZ-SETUP-01 alone admitted now, including Quiz-specific CL shell/filter requirements; Practice catalog design retained for future phase, no implementation authorization or current Practice behavior change. PR #39 rejected/closed unmerged, no predecessor CL merge. QW active-question redesign not admitted. See linked specs above for exact scope, responsive navigation, explicit filter application and Quiz availability rules.
+
+## 9. QW URL amendment — PO approved 2026-12-15 ICT
+
+[Quiz Workspace Design System v1.0](quiz-workspace-design-system.md) QW-14 supersedes previous same-route/no-new-route clauses only once QW integrates. Keep /quizzes/ setup and all existing filter/deep links; add static /quizzes/workspace/ and localized /en/quizzes/workspace/ with validated scope/mode and opaque exact attempt locator. Start/Resume explicitly resolves durable attempt before navigation; direct URL without attempt is scoped entry with explicit Start/Resume, never auto-create. Exact attempt read only under existing owner fence, no token/answers/identity in URL, no silent replacement. Refresh/back/forward/locale/retry/result recovery per QW-14. Lesson embedded Knowledge Check and canonical Chapter Quiz remain unchanged; new optional scoped custom workspace deep link via canonical builder. No new router, SSR, API, schema, draft codec or auth change. QW implementation gated on #40 integration; Practice catalog still deferred. Existing QS implementation/handoff remains unchanged until QW integration.
