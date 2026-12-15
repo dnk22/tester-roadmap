@@ -512,7 +512,41 @@ try {
       route.path,
     );
     assert.equal(await page.locator("main h1").count(), 1, route.path);
-    await assertTitlePanel(page, route.kind === "lesson", route.path);
+    const overview = route.kind === "domain" || route.kind === "module";
+    await assertTitlePanel(
+      page,
+      overview || route.kind === "lesson",
+      route.path,
+    );
+    if (overview) {
+      const article = page.locator("main .learning-overview");
+      assert.ok(
+        await article.locator(".lesson-header h1#_top").isVisible(),
+        route.path,
+      );
+      const locale = route.path.startsWith("/en/") ? "en" : "vi";
+      const children =
+        route.kind === "domain"
+          ? release.registry.listModules(route.id, locale)
+          : release.registry.listLessons(route.id, locale);
+      assert.deepEqual(
+        await article
+          .locator("ol.learning-items > li > a")
+          .evaluateAll((links) => links.map((link) => link.pathname)),
+        children.map((child) => child.href),
+        route.path,
+      );
+      const quiz =
+        route.kind === "module" && release.registry.quizPath(route.id, locale);
+      const quizHref = quiz && release.resolveLearningHref(quiz);
+      assert.deepEqual(
+        await article
+          .locator(".overview-quiz a")
+          .evaluateAll((links) => links.map((link) => link.pathname)),
+        quizHref ? [quizHref] : [],
+        route.path,
+      );
+    }
   }
   await context.close();
   console.log(
