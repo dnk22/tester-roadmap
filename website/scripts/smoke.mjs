@@ -114,17 +114,19 @@ async function assertLearningBlockLayout(page, go) {
   );
   if (!lesson) return;
   assert.equal((await go(lesson.path)).status(), 200);
-  const scenario = await page.locator(".lc-callout-scenario").evaluate((box) => {
-    const [header, body] = box.children;
-    const h = header.getBoundingClientRect();
-    const b = body.getBoundingClientRect();
-    return {
-      iconInHeader: Boolean(header.querySelector("svg")),
-      aligned: Math.abs(h.left - b.left) < 1,
-      fullWidth: Math.abs(h.width - b.width) < 1,
-      below: b.top >= h.bottom,
-    };
-  });
+  const scenario = await page
+    .locator(".lc-callout-scenario")
+    .evaluate((box) => {
+      const [header, body] = box.children;
+      const h = header.getBoundingClientRect();
+      const b = body.getBoundingClientRect();
+      return {
+        iconInHeader: Boolean(header.querySelector("svg")),
+        aligned: Math.abs(h.left - b.left) < 1,
+        fullWidth: Math.abs(h.width - b.width) < 1,
+        below: b.top >= h.bottom,
+      };
+    });
   assert.ok(Object.values(scenario).every(Boolean), "Scenario layout");
   const objectives = page.locator(".lc-block-objectives li");
   assert.ok((await objectives.count()) > 0);

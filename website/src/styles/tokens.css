@@ -22,9 +22,17 @@
   --tl-error-surface: color-mix(in srgb, var(--tl-error) 6%, var(--tl-bg));
   --tl-warning-surface: color-mix(in srgb, var(--tl-warning) 6%, var(--tl-bg));
   --tl-info-surface: color-mix(in srgb, var(--tl-info) 6%, var(--tl-bg));
-  --tl-success-border: color-mix(in srgb, var(--tl-success) 45%, var(--tl-border));
+  --tl-success-border: color-mix(
+    in srgb,
+    var(--tl-success) 45%,
+    var(--tl-border)
+  );
   --tl-error-border: color-mix(in srgb, var(--tl-error) 45%, var(--tl-border));
-  --tl-warning-border: color-mix(in srgb, var(--tl-warning) 45%, var(--tl-border));
+  --tl-warning-border: color-mix(
+    in srgb,
+    var(--tl-warning) 45%,
+    var(--tl-border)
+  );
   --tl-info-border: color-mix(in srgb, var(--tl-info) 45%, var(--tl-border));
   --tl-link: var(--tl-accent-hover);
   --tl-toolbar: 48px;
