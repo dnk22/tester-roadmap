@@ -63,7 +63,10 @@ try {
     const reference = scope.getByRole("link", {
       name: "Bài thực hành Demo có sẵn",
     });
-    assert.equal(await reference.getAttribute("href"), "/practice/demo/");
+    assert.equal(
+      await reference.getAttribute("href"),
+      "/__fixtures/practice/standard/",
+    );
     const hint = scope.locator("summary");
     await hint.focus();
     await hint.press("Enter");

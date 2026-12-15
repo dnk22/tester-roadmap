@@ -12,6 +12,11 @@ export default defineConfig({
       hooks: {
         "astro:config:setup": ({ injectRoute }) => {
           injectRoute({
+            pattern: "/__fixtures/practice-gallery/[state]",
+            entrypoint: new URL("./PracticeGallery.astro", import.meta.url),
+            prerender: true,
+          });
+          injectRoute({
             pattern: "/__fixtures/practice/[scenario]",
             entrypoint: new URL("./PracticeFixturePage.astro", import.meta.url),
             prerender: true,

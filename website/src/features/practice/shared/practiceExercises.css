@@ -40,3 +40,112 @@
 .practice-registration-result dd {
   margin-inline-start: 0;
 }
+
+.practice-report-fields {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.practice-form-section {
+  container-type: inline-size;
+  min-inline-size: 0;
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--tl-border);
+}
+.practice-form-section h4 {
+  margin-block: 0 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+.practice-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.75rem 1rem;
+}
+.practice-form-section > .tl-form-field + .tl-form-field {
+  margin-block-start: 0.75rem;
+}
+.practice-form-section .tl-form-field {
+  min-inline-size: 0;
+}
+.practice-form-section .tl-form-field label {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.practice-form-section .tl-input {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.practice-form-section small {
+  color: var(--tl-muted);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+.practice-form-section [aria-invalid="true"] {
+  border-color: var(--tl-error);
+}
+.practice-optional-label {
+  color: var(--tl-muted);
+  font-size: 0.8125rem;
+}
+.practice-observation-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  align-items: stretch;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}
+.practice-observation-metrics > div {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--tl-radius-md);
+  background: var(--tl-surface);
+  overflow-wrap: anywhere;
+}
+.practice-observation-metrics dd {
+  margin: 0;
+  font-weight: 600;
+}
+.practice-report-confirm {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+}
+.practice-report-preview pre {
+  padding: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--tl-surface);
+  border-radius: var(--tl-radius-md);
+}
+.practice-report-actions {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.practice-report-actions > :first-child {
+  margin-inline-end: auto;
+}
+.practice-report-actions .tl-button {
+  min-block-size: 2.75rem;
+  white-space: normal;
+}
+@container (width >= 36rem) {
+  .practice-form-grid > .tl-form-field {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+  }
+}
+@container (width < 36rem) {
+  .practice-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

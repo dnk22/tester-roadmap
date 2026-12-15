@@ -1,0 +1,101 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { representativeFixture } from "./representativeFixtureData.ts";
+import { fixtureData } from "./workspaceFixtureData.ts";
+import PracticeDetail from "../../../src/features/practice/catalog/PracticeDetail.astro";
+import DraftPracticePreview from "../../../src/features/practice/catalog/DraftPracticePreview.tsx";
+import { PracticePlaceholder } from "../../../src/features/practice/shared/PracticePlaceholder.tsx";
+import GalleryRecords from "./GalleryRecords.tsx";
+
+export const getStaticPaths = (() =>
+  (["standard", "split", "loading", "unavailable"] as const).map((state) => ({
+    params: { state },
+    props: { state },
+  }))) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { state } = Astro.props;
+const split = state === "split";
+const locale = split ? "en" : "vi";
+const { definition, presentation, contentLocale, isFallback } =
+  representativeFixture(split ? "registration" : "observation-v2").views[
+    locale
+  ];
+const layout = split
+  ? { layout: "split" as const }
+  : { layout: "standard" as const, inlineGuidance: true };
+const content = {
+  contentLocale,
+  isFallback,
+  presentation: {
+    ...presentation,
+    title: split
+      ? "Gallery · A long registration scenario with multiple observations and detailed requirements"
+      : "Thư viện nội bộ · Quan sát nhiều điều kiện trước khi mô tả hiện tượng",
+    tasks: fixtureData("split").views[locale].presentation.tasks,
+    references: fixtureData("standard").views[locale].presentation.references,
+  },
+};
+const breadcrumb = {
+  locale: contentLocale,
+  areaHref: "/__fixtures/practice/standard/",
+  breadcrumbs: [],
+  content: {
+    contentLocale,
+    entry: { kind: "practice" as const, title: content.presentation.title },
+  },
+};
+const detail = {
+  ...content,
+  layout,
+  breadcrumb,
+  id: definition.id,
+  difficulty: "beginner" as const,
+  estimatedMinutes: 15,
+  moduleTitle: "Demo",
+  domainTitle: "Demo",
+  domainLocale: contentLocale,
+  moduleLocale: contentLocale,
+  assessmentMethod: definition.assessmentMethod,
+  related: [
+    {
+      id: "demo",
+      href: "/__fixtures/practice/split/",
+      locale: contentLocale,
+      title: split
+        ? "Read the related example with a long heading spanning multiple lines"
+        : "Đọc ví dụ minh họa cách mô tả hành vi khi có nhiều dữ kiện chưa được kiểm chứng",
+    },
+  ],
+};
+Astro.locals.practicePage = breadcrumb;
+Astro.locals.canonicalArea = "practice";
+---
+
+<StarlightPage
+  frontmatter={{
+    title: content.presentation.title,
+    description: content.presentation.description,
+    pagefind: false,
+    tableOfContents: false,
+    head: [{ tag: "meta", attrs: { name: "robots", content: "noindex" } }],
+  }}
+  hasSidebar={false}
+>
+  <PracticeDetail {detail} {locale} resolveInternalHref={(path) => path}>
+    <Fragment slot="workspace">
+      {state === "loading" || state === "unavailable" ? (
+        <PracticePlaceholder {content} {locale} pageLayout={layout} {state} />
+      ) : (
+        <DraftPracticePreview
+          client:load
+          {content}
+          {locale}
+          pageLayout={layout}
+          definition={{ ...definition, status: "draft" }}
+        />
+      )}
+      <GalleryRecords client:load {locale} />
+    </Fragment>
+  </PracticeDetail>
+</StarlightPage>

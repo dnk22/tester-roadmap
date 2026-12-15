@@ -1,6 +1,8 @@
 ---
 import { ArrowLeft, ArrowRight } from "@lucide/astro";
+import ContentFooterNav from "../../components/layout/ContentFooterNav.astro";
 import { t } from "../../i18n/messages.ts";
+import "./content/lessonContent.css";
 import LessonHeader from "./LessonHeader.astro";
 import type { LessonPage } from "./learningPage.ts";
 
@@ -13,7 +15,7 @@ const { content, locale, previous, next } = page;
 
 <article class="lesson-layout" lang={content.contentLocale}>
   <LessonHeader {page} />
-  <div class="lesson-body" lang={content.contentLocale}>
+  <div class="lesson-body learning-content" lang={content.contentLocale}>
     <slot />
   </div>
   <slot name="references" />
@@ -21,11 +23,7 @@ const { content, locale, previous, next } = page;
   <slot name="related-practice" />
   <slot name="navigation">
     {(previous || next) && (
-      <nav
-        class="lesson-nav"
-        lang={locale}
-        aria-label={t("learningLessonNav", locale)}
-      >
+      <ContentFooterNav {locale} label={t("learningLessonNav", locale)}>
         {previous && (
           <a href={previous.href} rel="prev">
             <span class="lesson-nav-label">
@@ -62,7 +60,7 @@ const { content, locale, previous, next } = page;
             </span>
           </a>
         )}
-      </nav>
+      </ContentFooterNav>
     )}
   </slot>
 </article>
@@ -74,61 +72,5 @@ const { content, locale, previous, next } = page;
   }
   .lesson-body {
     margin-block-start: 1.5rem;
-  }
-  .lesson-nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-block-start: 40px;
-    padding-block-start: 24px;
-    border-block-start: 1px solid var(--tl-border);
-  }
-  .lesson-nav a {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-    min-inline-size: 0;
-    margin: 0;
-    padding: 16px;
-    border-radius: var(--tl-radius-lg);
-    text-decoration: none;
-    color: var(--tl-text);
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 600;
-    transition:
-      color var(--tl-motion-fast),
-      background-color var(--tl-motion-fast);
-  }
-  .lesson-nav a[rel="next"] {
-    grid-column: 2;
-    align-items: flex-end;
-    text-align: end;
-  }
-  .lesson-nav-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--tl-muted);
-    font-size: 12px;
-    line-height: 16px;
-    font-weight: 500;
-  }
-  .lesson-nav a:hover {
-    color: var(--tl-accent);
-    background: var(--tl-surface);
-  }
-  .lesson-nav a:focus-visible {
-    outline: 2px solid var(--tl-accent);
-    outline-offset: 2px;
-  }
-  @media (width < 768px) {
-    .lesson-nav {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .lesson-nav a[rel="next"] {
-      grid-column: 1;
-    }
   }
 </style>

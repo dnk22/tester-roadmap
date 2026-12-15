@@ -108,6 +108,8 @@ export const targetPracticeDetailSchema = z
   .refine(
     (result) =>
       result.engineVersion === result.resultSummary.engineVersion &&
+      (result.resultSummary.componentKey !== "system-observation" ||
+        result.practiceVersion === result.engineVersion) &&
       canonicalPracticeUtc(result.submittedAt) >=
         canonicalPracticeUtc(result.startedAt) &&
       assessmentMatches(result.resultSummary, result.assessmentResult),

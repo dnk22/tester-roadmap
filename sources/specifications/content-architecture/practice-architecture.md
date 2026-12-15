@@ -86,3 +86,8 @@ Browser-based isolated simulations for Newbie/Foundation, synthetic data only. N
 | PRA35 | Standard feature development workflow |
 
 CA-06 [Versioning & Internationalization](versioning-i18n.md) agreed: stable ID, semantic definition/engine version, compatible drafts retained across locale switch, explicit restart when incompatible, historical attempts/artifacts preserved. Next CA-07 publication and CA-08 acceptance. CA-03/05 already agreed. No code, DB, official authoring or release authorization.
+
+
+## Practice UI and authoring amendment (PO approved 2026-12-15 ICT)
+
+[Practice UI Design System v1.0](practice-ui-design-system.md) governs layout, shared component reuse, form/action/feedback standards, internal component gallery and mandatory browser-based visual acceptance for authorized Practice work. Automated visual regression is optional; existing Playwright, logic, CI and data/security gates remain. Start with intended learner artifact/outcome before choosing workspace. [N01 System Observation refinement](../n01-system-observation-refinement.md) is the approved first reference design; technical contracts/version and execution admission remain separate. No universal builder, new dependency, hosted mutation or release authority.

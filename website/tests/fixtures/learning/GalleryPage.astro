@@ -1,0 +1,50 @@
+---
+import "@fontsource/be-vietnam-pro/400.css";
+import "@fontsource/be-vietnam-pro/600.css";
+import "@fontsource/be-vietnam-pro/700.css";
+import "../../../src/styles/tokens.css";
+import "../../../src/features/learning/content/lessonContent.css";
+import { Content } from "./gallery.mdx";
+
+export const getStaticPaths = () =>
+  ["light", "dark"].map((theme) => ({ params: { theme } }));
+const { theme } = Astro.params;
+---
+
+<!doctype html>
+<html lang="vi" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Learning Component Gallery</title>
+  </head>
+  <body data-pagefind-ignore="all">
+    <main class="learning-content">
+      <h1 lang="en">Learning Component Gallery</h1>
+      <Content />
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    padding: 1rem;
+    font-family: var(--sl-font);
+    color: var(--tl-text);
+    background: var(--tl-bg);
+  }
+  main {
+    max-inline-size: 55rem;
+    margin-inline: auto;
+  }
+  main :global(*),
+  main :global(*::before),
+  main :global(*::after) {
+    box-sizing: border-box;
+  }
+  main :global(.narrow) {
+    max-inline-size: 20rem;
+  }
+</style>

@@ -126,6 +126,11 @@ ${sentinel}
       ...patch,
     });
   }
+  await replace("stable-practice-a", {
+    engineVersion: 2,
+    version: 2,
+    config: { topics: ["os", "cpu", "ram", "storage"], offerNotes: true },
+  });
   await replace("stable-practice-b", {
     type: "SIMULATOR",
     componentKey: "boundary-values",

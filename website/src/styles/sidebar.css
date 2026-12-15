@@ -13,9 +13,6 @@
   color: var(--tl-header-text);
   overflow-wrap: anywhere;
 }
-:root[data-theme="light"] .tester-tree[data-canonical-sidebar] {
-  --tl-tree-icon: #6b7280;
-}
 .tester-tree[data-canonical-sidebar] ul {
   display: flex;
   flex-direction: column;
@@ -95,7 +92,8 @@
   color: var(--tl-tree-icon);
   transition: transform var(--tl-motion-disclosure) var(--tl-motion-ease);
 }
-.tester-tree[data-canonical-sidebar] :is(a[data-sidebar-icon], summary)::before {
+.tester-tree[data-canonical-sidebar]
+  :is(a[data-sidebar-icon], summary)::before {
   content: "";
   flex: 0 0 16px;
   width: 16px;
@@ -129,10 +127,7 @@
   background: var(--tl-header-primary);
   mask-image: var(--tl-tree-folder-filled);
 }
-.tester-tree[data-canonical-sidebar]
-  ul:not(.top-level)
-  > li
-  > a::after,
+.tester-tree[data-canonical-sidebar] ul:not(.top-level) > li > a::after,
 .tester-tree[data-canonical-sidebar]
   ul:not(.top-level)
   > li
@@ -168,10 +163,7 @@
     margin-inline-start: 8px;
     padding-inline-start: 8px;
   }
-  .tester-tree[data-canonical-sidebar]
-    ul:not(.top-level)
-    > li
-    > a::after,
+  .tester-tree[data-canonical-sidebar] ul:not(.top-level) > li > a::after,
   .tester-tree[data-canonical-sidebar]
     ul:not(.top-level)
     > li

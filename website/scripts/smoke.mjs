@@ -106,6 +106,109 @@ async function assertTitlePanel(page, customTitle, path) {
   }
 }
 
+async function assertLearningBlockLayout(page, go) {
+  const lesson = release.routes.find(
+    (route) =>
+      route.kind === "lesson" &&
+      route.id === "newbie-n01-computers-hardware-software",
+  );
+  if (!lesson) return;
+  assert.equal((await go(lesson.path)).status(), 200);
+  const scenario = await page
+    .locator(".lc-callout-scenario")
+    .evaluate((box) => {
+      const [header, body] = box.children;
+      const h = header.getBoundingClientRect();
+      const b = body.getBoundingClientRect();
+      return {
+        iconInHeader: Boolean(header.querySelector("svg")),
+        aligned: Math.abs(h.left - b.left) < 1,
+        fullWidth: Math.abs(h.width - b.width) < 1,
+        below: b.top >= h.bottom,
+      };
+    });
+  assert.ok(Object.values(scenario).every(Boolean), "Scenario layout");
+  const objectives = page.locator(".lc-block-objectives li");
+  assert.ok((await objectives.count()) > 0);
+  assert.ok(
+    await objectives.evaluateAll((items) =>
+      items.every(
+        (item) =>
+          getComputedStyle(item).listStyleType === "disc" &&
+          getComputedStyle(item, "::before").content === "none" &&
+          getComputedStyle(item, "::after").content === "none",
+      ),
+    ),
+    "Objectives use native dots without pseudo-element overlays",
+  );
+  assert.ok(
+    await page.locator(".lc-definition").evaluateAll((definitions) =>
+      definitions.every((box) => {
+        const term = box.querySelector("dt").getBoundingClientRect();
+        const description = box
+          .querySelector("dd > :first-child")
+          .getBoundingClientRect();
+        return Math.abs(term.left - description.left) < 1;
+      }),
+    ),
+    "Definition term and explanation share a leading edge",
+  );
+  assert.equal(await page.locator(".lc-mistake-icon").count(), 1);
+  assert.equal(await page.locator(".lc-correction-icon").count(), 1);
+  const spacing = await page.locator(".lc-callout-mistake").evaluate((box) => {
+    const [header, misconception, correction] = box.children;
+    const gap = (before, after) =>
+      after.getBoundingClientRect().top - before.getBoundingClientRect().bottom;
+    return {
+      rem: parseFloat(getComputedStyle(document.documentElement).fontSize),
+      first: gap(header, misconception),
+      between: gap(misconception, correction),
+      labels: [misconception, correction].map((group) =>
+        gap(group.firstElementChild, group.lastElementChild),
+      ),
+    };
+  });
+  assert.ok(spacing.first >= spacing.rem && spacing.between >= spacing.rem);
+  assert.ok(spacing.labels.every((gap) => gap >= spacing.rem / 2));
+  const grids = page.locator(".lc-concept-grid");
+  assert.ok((await grids.count()) > 0);
+  for (const grid of await grids.all()) {
+    const cards = await grid.locator(":scope > .lc-card").evaluateAll((nodes) =>
+      nodes.map((card) => {
+        const { left, top, bottom } = card.getBoundingClientRect();
+        return {
+          left,
+          top,
+          bottom,
+          bodyTop: card
+            .querySelector(".lc-card-body > :first-child")
+            .getBoundingClientRect().top,
+          margin: getComputedStyle(card).marginBlock,
+        };
+      }),
+    );
+    assert.ok(cards.length >= 2);
+    for (const [index, card] of cards.entries()) {
+      assert.equal(card.margin, "0px", "Only the grid supplies card spacing");
+      const previous = cards[index - 1];
+      if (previous && card.left > previous.left) {
+        assert.ok(
+          Math.abs(card.top - previous.top) < 1,
+          "Same row: aligned tops",
+        );
+        assert.ok(
+          Math.abs(card.bottom - previous.bottom) < 1,
+          "Same row: aligned bottoms",
+        );
+        assert.ok(
+          Math.abs(card.bodyTop - previous.bodyTop) < 1,
+          "Same row: descriptions align below wrapping headings",
+        );
+      }
+    }
+  }
+}
+
 try {
   for (const width of widths) {
     const context = await browser.newContext({
@@ -262,7 +365,9 @@ try {
       await page.emulateMedia({ reducedMotion: "no-preference" });
       const openAccount = async () => {
         if (!(await page.locator("#site-account").isVisible()))
-          await page.locator(".account-dropdown > [data-dropdown-trigger]").click();
+          await page
+            .locator(".account-dropdown > [data-dropdown-trigger]")
+            .click();
       };
       await openAccount();
       await page.getByRole("button", { name: "Theme", exact: true }).click();
@@ -281,6 +386,7 @@ try {
       await page.emulateMedia({ colorScheme: "light" });
       await page.locator('html[data-theme="light"]').waitFor();
     }
+    await assertLearningBlockLayout(page, go);
     assert.deepEqual(errors, [], `runtime errors at width ${width}`);
     await context.close();
     console.log(

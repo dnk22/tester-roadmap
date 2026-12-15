@@ -12,12 +12,15 @@ import {
   PracticeResultDetail,
   readConfirmedPractice,
 } from "./PracticeResultDetail.tsx";
+import {
+  PracticeRecordTabs,
+  type RecordPane as Pane,
+} from "./PracticeRecordTabs.tsx";
 import type { TargetPracticeSession } from "./practiceSession.ts";
 
 type Successful<T> = Extract<Awaited<T>, { ok: true; value: unknown }>["value"];
 type Attempts = Successful<ReturnType<TargetPracticeSession["attempts"]>>;
 type Attempt = Successful<ReturnType<TargetPracticeSession["attempt"]>>;
-type Pane = "attempts" | "artifacts";
 
 export function PracticeRecordsView({
   session,
@@ -165,26 +168,11 @@ export function PracticeRecordsView({
     tab === "attempts" ? attempts?.nextCursor : artifacts?.nextCursor;
   const result = attempt && readConfirmedPractice(attempt);
   return (
-    <section
-      className="practice-records"
-      aria-label={t("practiceHistory", locale)}
+    <PracticeRecordTabs
+      locale={locale}
+      tab={tab}
+      select={(next) => void list(next)}
     >
-      <div className="tl-actions">
-        <button
-          type="button"
-          className="tl-button secondary"
-          onClick={() => void list("attempts")}
-        >
-          {t("practiceHistory", locale)}
-        </button>
-        <button
-          type="button"
-          className="tl-button secondary"
-          onClick={() => void list("artifacts")}
-        >
-          {t("practiceEvidence", locale)}
-        </button>
-      </div>
       {mutationStatus && <p role="status">{t(mutationStatus, locale)}</p>}
       {feedback === "loading" && (
         <p role="status">{t("catalogLoading", locale)}</p>
@@ -195,7 +183,9 @@ export function PracticeRecordsView({
       {feedback === "deleted" && (
         <p role="status">{t("practiceDeleted", locale)}</p>
       )}
-      {tab === "attempts" &&
+      {feedback !== "loading" &&
+        feedback !== "error" &&
+        tab === "attempts" &&
         attempts &&
         (attempts.items.length ? (
           <ul>
@@ -223,7 +213,9 @@ export function PracticeRecordsView({
         ) : (
           <p>{t("practiceNoHistory", locale)}</p>
         ))}
-      {tab === "artifacts" &&
+      {feedback !== "loading" &&
+        feedback !== "error" &&
+        tab === "artifacts" &&
         artifacts &&
         (artifacts.items.length ? (
           <ul>
@@ -240,9 +232,9 @@ export function PracticeRecordsView({
             ))}
           </ul>
         ) : (
-          <p>{t("practiceNoHistory", locale)}</p>
+          <p>{t("practiceNoEvidence", locale)}</p>
         ))}
-      {tab && cursor && (
+      {feedback !== "loading" && feedback !== "error" && tab && cursor && (
         <button
           type="button"
           className="tl-button secondary"
@@ -274,7 +266,9 @@ export function PracticeRecordsView({
           <dl>
             {Object.entries(artifact.content).map(([key, value]) => (
               <div key={key}>
-                <dt>{key}</dt>
+                <dt>
+                  {key === "text" ? t("practiceNoteContents", locale) : key}
+                </dt>
                 <dd>
                   {Array.isArray(value) ? value.join("\n") : String(value)}
                 </dd>
@@ -293,6 +287,6 @@ export function PracticeRecordsView({
           )}
         </div>
       )}
-    </section>
+    </PracticeRecordTabs>
   );
 }

@@ -1,3 +1,4 @@
+import { observationReportSubmission } from "../../practice/exercises/editors/system-observation/report.ts";
 import { isExactSelection } from "../../../utils/exactSelection.ts";
 import type { PracticeResultSummary } from "../../practice/core/practiceAssessmentV2.ts";
 import type { PracticeSubmission } from "../../practice/core/practiceSchemas.ts";
@@ -45,6 +46,10 @@ export function submittedSummaryMatches(
 ) {
   switch (summary.componentKey) {
     case "system-observation":
+      if (summary.engineVersion === 2) {
+        const input = observationReportSubmission.safeParse(submission);
+        return input.success && input.data.source === summary.source;
+      }
       return (
         Array.isArray(submission.observed) &&
         submission.observed.every((value) => typeof value === "string") &&

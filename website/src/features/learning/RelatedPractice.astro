@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ExternalLink, FlaskConical } from "@lucide/astro";
+import ResourceLinks from "./ResourceLinks.astro";
 import type { Locale } from "../../i18n/locales.ts";
 import { t } from "../../i18n/messages.ts";
 import type { PublishedHref } from "./learningPage.ts";
@@ -24,120 +24,10 @@ const visible = selectRelatedPractice(practices, resolveInternalHref);
 const heading = t("learningRelatedPractice", locale);
 ---
 
-{visible.length > 0 && (
-  <section class="related-practice-section" lang={locale} aria-label={heading}>
-    <h2>{heading}</h2>
-    <ul class="related-practice-list">
-      {visible.map(({ href, title, description, kind, locale: cardLocale }) => (
-        <li
-          data-pagefind-ignore={
-            (cardLocale ?? contentLocale) !== locale ? "all" : undefined
-          }
-        >
-          <a href={href} class="related-practice-card" aria-label={title}>
-            <span class="related-practice-icon">
-              <FlaskConical size={18} aria-hidden="true" />
-            </span>
-            <span
-              class="related-practice-copy"
-              lang={cardLocale ?? contentLocale}
-            >
-              <span class="related-practice-title">{title}</span>
-              {description && (
-                <span class="related-practice-description">{description}</span>
-              )}
-              {kind === "external" && (
-                <span class="related-practice-description" lang={locale}>
-                  {t("learningExternalPractice", locale)}
-                </span>
-              )}
-            </span>
-            {kind === "external" ? (
-              <ExternalLink size={18} aria-hidden="true" />
-            ) : (
-              <ArrowRight size={18} aria-hidden="true" />
-            )}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-)}
-
-<style>
-  .related-practice-section {
-    margin-block-start: 40px;
-  }
-  .related-practice-section h2 {
-    margin: 0 0 16px;
-  }
-  .related-practice-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .related-practice-list li {
-    margin: 0;
-    padding: 0;
-  }
-  .related-practice-card {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-inline-size: 0;
-    padding: 16px;
-    border: 1px solid var(--tl-border);
-    border-radius: var(--tl-radius-lg);
-    background: var(--tl-header-subtle);
-    color: var(--tl-text);
-    text-decoration: none;
-    transition:
-      background-color var(--tl-motion-fast),
-      border-color var(--tl-motion-fast),
-      color var(--tl-motion-fast);
-  }
-  .related-practice-card:hover {
-    background: var(--tl-bg);
-    border-color: var(--tl-accent);
-    color: var(--tl-accent);
-  }
-  .related-practice-icon {
-    display: inline-grid;
-    place-items: center;
-    flex: 0 0 36px;
-    block-size: 36px;
-    border-radius: var(--tl-radius-md);
-    background: var(--tl-accent-surface);
-    color: var(--tl-accent);
-  }
-  .related-practice-copy {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 4px;
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-  }
-  .related-practice-title {
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 600;
-  }
-  .related-practice-description {
-    color: var(--tl-muted);
-    font-size: 13px;
-    line-height: 19px;
-  }
-  .related-practice-card > :global(svg) {
-    flex-shrink: 0;
-    color: var(--tl-muted);
-    transition: transform var(--tl-motion-fast);
-  }
-  .related-practice-card:hover > :global(svg) {
-    color: var(--tl-accent);
-    transform: translateX(2px);
-  }
-</style>
+<ResourceLinks
+  {locale}
+  {heading}
+  {contentLocale}
+  links={visible}
+  kind="practice"
+/>

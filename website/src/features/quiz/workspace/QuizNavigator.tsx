@@ -154,7 +154,9 @@ export function QuizCarousel(props: NavProps & { compact?: boolean }) {
           onClick={() => onNavigate(active - 1)}
         >
           {props.compact && <span aria-hidden="true">←</span>}
-          <span className="quiz-carousel-label">{t("quizPrevious", locale)}</span>
+          <span className="quiz-carousel-label">
+            {t("quizPrevious", locale)}
+          </span>
         </button>
         <button
           type="button"

@@ -50,7 +50,7 @@ export function fixtureData(scenario: PracticeScenario) {
         : "AUTOMATIC";
   const reference = {
     title: "Bài thực hành Demo có sẵn",
-    url: "/practice/demo/",
+    url: "/__fixtures/practice/standard/",
     type: "internal",
     provider: "TesterLab",
     language: "vi",
