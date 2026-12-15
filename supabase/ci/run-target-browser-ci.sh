@@ -74,9 +74,12 @@ pg_as_owner() {
     psql -XAtq -v ON_ERROR_STOP=1 -h /var/run/postgresql -U postgres -d postgres "$@"
 }
 migrations=(supabase/migrations/*.sql)
-[[ ${#migrations[@]} -eq 21 ]]
+# The integrated Web Core baseline has 21 migrations. Future reviewed
+# forward migrations must be replayed too; never silently ignore a suffix.
+[[ ${#migrations[@]} -ge 21 ]]
+migration_count=${#migrations[@]}
 verify_ledger() {
-  local wanted=${1:-21} file
+  local wanted=${1:-$migration_count} file
   for file in "${migrations[@]:0:wanted}"; do
     basename "$file" | cut -d_ -f1
   done > "$dir/expected-ledger"
@@ -120,7 +123,7 @@ verify_ledger
 assert_local_traffic_closed
 pg_as_owner -f - < supabase/ci/assert-final-security.sql
 [[ $(pg_as_owner -c "select count(*) from pg_catalog.pg_tables where schemaname in ('platform','private')") == 22 ]]
-echo 'Disposable cutover: 11 -> 21 exact migrations, 22 app tables, direct DB available while REST/GraphQL/Auth are unreachable.'
+printf 'Disposable cutover: 11 -> %s exact migrations, 22 app tables, direct DB available while REST/GraphQL/Auth are unreachable.\n' "$migration_count"
 cli stop
 # Exercise the pinned default Auth/PostgREST stack, including the gateway
 # and Auth email transport. Its own health checks must all pass.

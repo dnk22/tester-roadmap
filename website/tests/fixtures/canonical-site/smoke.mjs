@@ -150,7 +150,7 @@ try {
     assert.equal(await page.locator(".lesson-layout .crumbs").count(), 0);
     assert.equal(
       await toolbar.evaluate((node) => node.getBoundingClientRect().height),
-      40,
+      48,
     );
     assert.equal(
       await toolbar

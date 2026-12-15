@@ -99,7 +99,10 @@ try {
     await page.getByRole("button", { name: "Account", exact: true }).click();
     await page.getByRole("button", { name: "Sign out", exact: true }).click();
     await page.waitForURL(preview.url + "/en/");
-    await page.getByRole("link", { name: "Sign in", exact: true }).waitFor();
+    const account = page.locator("#site-account");
+    if (!(await account.isVisible()))
+      await page.locator(".account-dropdown > [data-dropdown-trigger]").click();
+    await account.getByRole("link", { name: "Sign in", exact: true }).waitFor();
     assert.equal(logins, 1);
     assert.equal(logouts, 1);
     assert.deepEqual(errors, []);
