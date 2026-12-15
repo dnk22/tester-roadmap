@@ -79,9 +79,15 @@ const title =
           const dropdown = target?.closest("[data-dropdown]");
           const popup = dropdown?.querySelector("[data-dropdown-panel]");
           if (
-            !details || !aside || !body || !target || !dropdown || !popup ||
+            !details ||
+            !aside ||
+            !body ||
+            !target ||
+            !dropdown ||
+            !popup ||
             typeof popup.showPopover !== "function"
-          ) return;
+          )
+            return;
 
           const desktop = matchMedia("(min-width: 1024px)");
           // Move the existing TOC, not a duplicate heading tree.

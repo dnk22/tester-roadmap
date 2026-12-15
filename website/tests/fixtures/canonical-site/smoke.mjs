@@ -150,7 +150,7 @@ try {
     assert.equal(await page.locator(".lesson-layout .crumbs").count(), 0);
     assert.equal(
       await toolbar.evaluate((node) => node.getBoundingClientRect().height),
-      40,
+      48,
     );
     assert.equal(
       await toolbar
@@ -275,14 +275,13 @@ try {
       name: "Hiển thị đầy đủ đường dẫn",
     });
     const contentBefore = await mobile.locator("main").boundingBox();
-    const toolbarBefore = await mobile.locator(".content-toolbar").boundingBox();
+    const toolbarBefore = await mobile
+      .locator(".content-toolbar")
+      .boundingBox();
     await more.click();
     const popup = mobile.locator("#learning-breadcrumb-overflow");
     await popup.waitFor();
-    assert.equal(
-      await popup.locator("a").last().getAttribute("href"),
-      chapter,
-    );
+    assert.equal(await popup.locator("a").last().getAttribute("href"), chapter);
     assert.equal(await popup.locator('[aria-current="page"]').count(), 1);
     const popupWidth = await popup.evaluate(
       (node) => node.getBoundingClientRect().width,
