@@ -114,6 +114,12 @@ export const onRequest = defineRouteMiddleware(
         canonicalSections[canonical].href,
         locale,
       );
+      if (canonical !== "learn" && url.pathname === areaOverview) {
+        locals.catalogRoot = true;
+        route.hasSidebar = false;
+        route.sidebar = [];
+        return;
+      }
       let iconForHref = (href: string): SidebarIcon =>
         href === areaOverview ? "home" : "document";
       if (canonical === "learn") {

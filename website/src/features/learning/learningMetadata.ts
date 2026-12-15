@@ -20,7 +20,10 @@ export function childCount(
   return count + " " + unit;
 }
 
-export function itemMetadata(item: OverviewItem, locale: Locale) {
+export function itemMetadata(
+  item: Pick<OverviewItem, "difficulty" | "estimatedMinutes" | "lessonCount">,
+  locale: Locale,
+) {
   return [
     item.difficulty && t(difficultyKeys[item.difficulty], locale),
     item.estimatedMinutes &&

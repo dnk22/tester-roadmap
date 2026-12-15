@@ -43,18 +43,23 @@ export default function CatalogScopeFields({
   choose,
   locale,
   scopeLabel,
+  reset,
+  children,
 }: {
   selection: CatalogSelection | null;
   choices?: CatalogTaxonomy;
   choose: (key: CatalogFilterKey, value: string) => void;
   locale: Locale;
   scopeLabel?: string;
+  reset: () => void;
+  children?: ReactNode;
 }) {
+  const headingId = useId();
   const options = (
     items: readonly { id: string; label: string }[] | undefined,
   ) => [
     <option value="" key="__all">
-      {t("catalogAny", locale)}
+      {selection?.ok ? t("catalogAny", locale) : "—"}
     </option>,
     ...(items?.map((item) => (
       <option key={item.id} value={item.id}>
@@ -63,31 +68,48 @@ export default function CatalogScopeFields({
     )) ?? []),
   ];
   return (
-    <fieldset className="catalog-filters" disabled={!selection?.ok}>
-      <legend>{scopeLabel ?? t("catalogScope", locale)}</legend>
-      <CatalogSelect
-        label={t("catalogDomain", locale)}
-        value={selection?.ok ? (selection.filters.domainId ?? "") : ""}
-        onValue={(value) => choose("domain", value)}
+    <div className="tl-card catalog-scope">
+      <div className="catalog-scope-header">
+        <h2 id={headingId}>{scopeLabel ?? t("catalogScope", locale)}</h2>
+        <button
+          type="button"
+          className="tl-button ghost"
+          onClick={reset}
+          disabled={!selection}
+        >
+          {t("reset", locale)}
+        </button>
+      </div>
+      <fieldset
+        className="catalog-filters"
+        aria-labelledby={headingId}
+        disabled={!selection?.ok}
       >
-        {options(choices?.domains)}
-      </CatalogSelect>
-      <CatalogSelect
-        label={t("catalogModule", locale)}
-        disabled={!selection?.ok || !selection.filters.domainId}
-        value={selection?.ok ? (selection.filters.moduleId ?? "") : ""}
-        onValue={(value) => choose("module", value)}
-      >
-        {options(choices?.modules)}
-      </CatalogSelect>
-      <CatalogSelect
-        label={t("learningArea", locale)}
-        disabled={!selection?.ok || !selection.filters.moduleId}
-        value={selection?.ok ? (selection.filters.lessonId ?? "") : ""}
-        onValue={(value) => choose("lesson", value)}
-      >
-        {options(choices?.lessons)}
-      </CatalogSelect>
-    </fieldset>
+        <CatalogSelect
+          label={t("catalogDomain", locale)}
+          value={selection?.ok ? (selection.filters.domainId ?? "") : ""}
+          onValue={(value) => choose("domain", value)}
+        >
+          {options(choices?.domains)}
+        </CatalogSelect>
+        <CatalogSelect
+          label={t("catalogModule", locale)}
+          disabled={!selection?.ok || !selection.filters.domainId}
+          value={selection?.ok ? (selection.filters.moduleId ?? "") : ""}
+          onValue={(value) => choose("module", value)}
+        >
+          {options(choices?.modules)}
+        </CatalogSelect>
+        <CatalogSelect
+          label={t("catalogLesson", locale)}
+          disabled={!selection?.ok || !selection.filters.moduleId}
+          value={selection?.ok ? (selection.filters.lessonId ?? "") : ""}
+          onValue={(value) => choose("lesson", value)}
+        >
+          {options(choices?.lessons)}
+        </CatalogSelect>
+      </fieldset>
+      {children}
+    </div>
   );
 }

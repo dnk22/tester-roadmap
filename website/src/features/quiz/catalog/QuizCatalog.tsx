@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  catalogFilterHref,
-  type CatalogTaxonomy,
-} from "../../content/catalogFilters.ts";
+import type { CatalogTaxonomy } from "../../content/catalogFilters.ts";
 import CatalogScopeFields, {
   CatalogSelect,
 } from "../../content/CatalogScopeFields.tsx";
@@ -75,11 +72,13 @@ export default function QuizCatalog({
   ownerEpoch,
   attempts,
 }: Props) {
-  const { selection, resolver, select, choose, clear } = useCatalogURLFilters(
-    taxonomy,
-    "quizzes",
-    locale,
-  );
+  const {
+    draft: selection,
+    resolver,
+    apply,
+    choose,
+    reset,
+  } = useCatalogURLFilters(taxonomy, "quizzes", locale);
   const [mode, setMode] = useState<QuizMode>(
     attempts?.replacement?.mode ?? "RANDOM",
   );
@@ -186,10 +185,6 @@ export default function QuizCatalog({
     availability && catalogAttemptCount(availability.eligible, count, mode);
   const choices = selection ? resolver.choices(selection) : undefined;
   const invalid = selection?.ok === false;
-  const showTopics =
-    selection === null ||
-    (selection.ok && selection.scope.scopeType === "GLOBAL");
-
   const stateMessage: MessageKey | undefined = invalid
     ? "catalogInvalid"
     : !reader
@@ -207,52 +202,7 @@ export default function QuizCatalog({
             : undefined;
 
   return (
-    <div className="quiz-catalog" lang={locale}>
-      {showTopics && taxonomy.domains.length > 0 && (
-        <ul
-          className="catalog-topics"
-          aria-label={t("canonicalTopics", locale)}
-        >
-          {taxonomy.domains.map((topic) => {
-            const target = resolver.choose(
-              resolver.reset(),
-              "domain",
-              topic.id,
-            );
-            if (!target.ok) return null;
-            const total = availability?.topicCounts.get(topic.id);
-            return (
-              <li className="tl-card" key={topic.id}>
-                <h2>
-                  <a
-                    href={catalogFilterHref("quizzes", target, locale)}
-                    onClick={(event) => {
-                      if (
-                        event.button !== 0 ||
-                        event.metaKey ||
-                        event.altKey ||
-                        event.ctrlKey ||
-                        event.shiftKey
-                      )
-                        return;
-                      event.preventDefault();
-                      select(target);
-                    }}
-                  >
-                    {topic.label}
-                  </a>
-                </h2>
-                {topic.description && <p>{topic.description}</p>}
-                {total !== undefined && (
-                  <p>
-                    {total} {t("questionsUnit", locale)}
-                  </p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      )}
+    <div className="quiz-catalog not-content" lang={locale}>
       <form
         className="catalog-form"
         onSubmit={(event) => {
@@ -266,6 +216,7 @@ export default function QuizCatalog({
             !intent
           )
             return;
+          apply();
           onStart({
             purpose: "CUSTOM_QUIZ",
             scope: selection.scope,
@@ -276,13 +227,9 @@ export default function QuizCatalog({
           });
         }}
       >
-        <CatalogScopeFields {...{ selection, choices, choose, locale }} />
-        {selection &&
-          (!selection.ok || selection.scope.scopeType !== "GLOBAL") && (
-            <button type="button" className="tl-button outline" onClick={clear}>
-              {t("catalogClear", locale)}
-            </button>
-          )}
+        <CatalogScopeFields
+          {...{ selection, choices, choose, locale, reset }}
+        />
         <div className="catalog-filters">
           <CatalogSelect
             label={t("catalogMode", locale)}
@@ -325,7 +272,7 @@ export default function QuizCatalog({
             ))}
           </CatalogSelect>
         </div>
-        <div role="status" aria-live="polite">
+        <div className="catalog-status" role="status" aria-live="polite">
           {stateMessage && <p>{t(stateMessage, locale)}</p>}
           {availability && (
             <p>
@@ -351,12 +298,13 @@ export default function QuizCatalog({
           <button
             type="button"
             className="tl-button secondary"
-            onClick={() =>
+            onClick={() => {
+              apply();
               attempts.resume({
                 ...resumeIntent,
                 expectedAttemptId: currentDraft.attemptId,
-              })
-            }
+              });
+            }}
           >
             {t("quizResumeAttempt", locale)} ({currentDraft.count}{" "}
             {t("questionsUnit", locale)})

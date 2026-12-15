@@ -1,8 +1,16 @@
 ---
-const section = Astro.locals.canonicalArea;
+const { canonicalArea, catalogRoot } = Astro.locals;
 ---
 
-<div class:list={["content-columns", { workspace: section === "practice" }]}>
+<div
+  class:list={[
+    "content-columns",
+    {
+      workspace: !catalogRoot && canonicalArea === "practice",
+      catalog: catalogRoot,
+    },
+  ]}
+>
   <slot name="right-sidebar" />
   <div class="content-body">
     <slot />
@@ -44,5 +52,35 @@ const section = Astro.locals.canonicalArea;
     .content-columns {
       --sl-content-pad-x: 16px;
     }
+  }
+  .content-columns.catalog {
+    --sl-content-width: 75rem;
+    --sl-content-pad-x: 2rem;
+  }
+  @media (width < 1024px) {
+    .content-columns.catalog {
+      --sl-content-pad-x: 1.5rem;
+    }
+  }
+  @media (width < 768px) {
+    .content-columns.catalog {
+      --sl-content-pad-x: 1rem;
+    }
+  }
+  .catalog :global(.sl-markdown-content > astro-island > :first-child) {
+    margin-block-start: 0;
+  }
+  .catalog :global(main > .content-panel) {
+    padding-block: 2rem;
+    border-block-start: 0;
+  }
+  .catalog :global(main > .content-panel:has(.catalog-heading)) {
+    padding-block-end: 0;
+  }
+  .catalog
+    :global(
+      main:has(.tl-quiz-integration) > .content-panel:has(.catalog-heading)
+    ) {
+    display: none;
   }
 </style>

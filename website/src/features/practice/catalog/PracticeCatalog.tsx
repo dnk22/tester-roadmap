@@ -1,12 +1,10 @@
-import { useMemo, useRef } from "react";
+import type { ReactNode } from "react";
 import type { Locale } from "../../../i18n/locales.ts";
 import { t } from "../../../i18n/messages.ts";
 import CatalogScopeFields from "../../content/CatalogScopeFields.tsx";
-import {
-  catalogFilterHref,
-  type CatalogTaxonomy,
-} from "../../content/catalogFilters.ts";
+import type { CatalogTaxonomy } from "../../content/catalogFilters.ts";
 import { useCatalogURLFilters } from "../../content/useCatalogURLFilters.ts";
+import { itemMetadata } from "../../learning/learningMetadata.ts";
 import {
   groupPracticeCards,
   practiceOptions,
@@ -19,139 +17,136 @@ type Props = {
   cards: readonly PracticeCatalogCard[];
   taxonomy: CatalogTaxonomy;
   locale: Locale;
+  children: ReactNode;
 };
 
-export default function PracticeCatalog({ cards, taxonomy, locale }: Props) {
-  const { selection, resolver, select, choose, clear } = useCatalogURLFilters(
-    taxonomy,
-    "practice",
-    locale,
+function ExerciseCard({
+  card,
+  locale,
+  icon,
+}: {
+  card: PracticeCatalogCard;
+  locale: Locale;
+  icon: ReactNode;
+}) {
+  const metadata = itemMetadata(card, locale);
+  return (
+    <li>
+      <a className="tl-card practice-card" href={card.href}>
+        <span className="practice-card-icon" aria-hidden="true">
+          {icon}
+        </span>
+        <span className="practice-card-title" lang={card.contentLocale}>
+          {card.title}
+        </span>
+        <span className="tl-muted" lang={card.contentLocale}>
+          {card.description}
+        </span>
+        {card.contentLocale !== locale && (
+          <small className="tl-muted">
+            {t("learningInVietnamese", locale)}
+          </small>
+        )}
+        <span className="practice-card-footer">
+          {metadata && <small className="tl-muted">{metadata}</small>}
+          <span>
+            {t("practiceCatalogOpen", locale)} <span aria-hidden="true">→</span>
+          </span>
+        </span>
+      </a>
+    </li>
   );
-  const filtersSurface = useRef<HTMLDivElement>(null);
-  const options = selection
+}
+
+export default function PracticeCatalog({
+  cards,
+  taxonomy,
+  locale,
+  children,
+}: Props) {
+  const { draft, applied, resolver, choose, reset, apply } =
+    useCatalogURLFilters(taxonomy, "practice", locale);
+  const options = draft
     ? practiceOptions(
-        resolver.choices(selection),
+        resolver.choices(draft),
         cards,
-        selection.ok ? selection : undefined,
+        draft.ok ? draft : undefined,
       )
     : undefined;
-  const topics = useMemo(
-    () => groupPracticeCards(taxonomy, cards),
-    [taxonomy, cards],
-  );
-  const matching = selection?.ok ? selectPracticeCards(cards, selection) : [];
+  const matching = applied?.ok ? selectPracticeCards(cards, applied) : [];
   const groups = groupPracticeCards(taxonomy, matching);
-  const showTopics =
-    selection === null ||
-    (selection.ok && selection.scope.scopeType === "GLOBAL");
-
+  const message = !applied
+    ? "practiceCatalogLoading"
+    : !applied.ok
+      ? "catalogInvalid"
+      : !cards.length
+        ? "practiceCatalogUnpublished"
+        : !matching.length
+          ? "practiceCatalogEmpty"
+          : undefined;
   return (
-    <div className="practice-catalog" lang={locale}>
-      {showTopics && topics.length > 0 && (
-        <ul
-          className="practice-topic-list"
-          aria-label={t("canonicalTopics", locale)}
-        >
-          {topics.map((topic) => {
-            const target = resolver.choose(
-              resolver.reset(),
-              "domain",
-              topic.id,
-            );
-            if (!target.ok) return null;
-            const count = topic.modules.reduce(
-              (total, { cards }) => total + cards.length,
-              0,
-            );
-            return (
-              <li className="tl-card" key={topic.id}>
-                <h2>
-                  <a
-                    href={catalogFilterHref("practice", target, locale)}
-                    onClick={(event) => {
-                      if (
-                        event.button !== 0 ||
-                        event.metaKey ||
-                        event.ctrlKey ||
-                        event.shiftKey ||
-                        event.altKey
-                      )
-                        return;
-                      event.preventDefault();
-                      select(target);
-                      filtersSurface.current?.focus();
-                    }}
-                  >
-                    {topic.label}
-                  </a>
-                </h2>
-                {topic.description && <p>{topic.description}</p>}
-                <p>
-                  {count} {t("practiceCatalogUnit", locale)}
-                </p>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-      <div tabIndex={-1} ref={filtersSurface} data-practice-filter-surface>
+    <div className="practice-catalog not-content" lang={locale}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          apply();
+        }}
+      >
         <CatalogScopeFields
-          selection={selection}
+          selection={draft}
           choices={options}
           choose={choose}
           locale={locale}
+          reset={reset}
           scopeLabel={t("practiceCatalogScope", locale)}
-        />
-      </div>
-      {selection &&
-        (!selection.ok || selection.scope.scopeType !== "GLOBAL") && (
-          <button className="tl-button outline" type="button" onClick={clear}>
-            {t("catalogClear", locale)}
+        >
+          <button
+            type="submit"
+            className="tl-button primary"
+            disabled={!draft?.ok}
+          >
+            {t("practiceCatalogApply", locale)}
           </button>
-        )}
-      <div role="status" aria-live="polite">
-        {selection?.ok === false ? (
-          <p>{t("catalogInvalid", locale)}</p>
-        ) : cards.length === 0 ? (
-          <p>{t("practiceCatalogUnpublished", locale)}</p>
-        ) : selection?.ok ? (
-          matching.length === 0 ? (
-            <p>{t("practiceCatalogEmpty", locale)}</p>
-          ) : (
-            <p>
-              {t("practiceCatalogMatches", locale)}:{" "}
-              <strong>{matching.length}</strong>
-            </p>
-          )
-        ) : null}
+        </CatalogScopeFields>
+      </form>
+      <div className="practice-results">
+        <div className="catalog-status" role="status" aria-live="polite">
+          {applied?.ok && (
+            <h2>
+              {t("practiceCatalogMatches", locale)}{" "}
+              <strong className="tl-badge tl-badge-accent">
+                {matching.length}
+              </strong>
+            </h2>
+          )}
+          {message && <p className="tl-empty-state">{t(message, locale)}</p>}
+        </div>
+        {groups.map((group) => (
+          <div key={group.id} className="practice-group">
+            {groups.length > 1 && <h3>{group.label}</h3>}
+            {group.modules.map((module) => {
+              const Heading = groups.length > 1 ? "h4" : "h3";
+              return (
+                <div key={module.id} className="practice-group">
+                  {(groups.length > 1 || group.modules.length > 1) && (
+                    <Heading>{module.label}</Heading>
+                  )}
+                  <ul className="practice-card-list" role="list">
+                    {module.cards.map((card) => (
+                      <ExerciseCard
+                        key={card.id}
+                        card={card}
+                        locale={locale}
+                        icon={children}
+                      />
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        ))}
       </div>
-      {groups.map((group) => (
-        <section key={group.id} aria-labelledby={"practice-topic-" + group.id}>
-          <h2 id={"practice-topic-" + group.id}>{group.label}</h2>
-          {group.modules.map((module) => (
-            <section
-              key={module.id}
-              aria-labelledby={"practice-module-" + module.id}
-            >
-              <h3 id={"practice-module-" + module.id}>{module.label}</h3>
-              <ul className="practice-card-list">
-                {module.cards.map((card) => (
-                  <li
-                    key={card.id}
-                    className="tl-card"
-                    lang={card.contentLocale}
-                  >
-                    <h4>
-                      <a href={card.href}>{card.title}</a>
-                    </h4>
-                    <p>{card.description}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </section>
-      ))}
     </div>
   );
 }

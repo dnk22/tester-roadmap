@@ -170,6 +170,26 @@ export default function QuizAttemptView({
       }),
     [session],
   );
+  // Only a custom attempt can outlive its catalog history entry. Returning
+  // to another scope must use the same durability guard as Back to filters.
+  useEffect(() => {
+    if (!onBack || start.purpose !== "CUSTOM_QUIZ") return;
+    const applied = new URL(location.href);
+    let active = true;
+    const restoreScope = async () => {
+      if (location.search === applied.search) return;
+      const safe = await attemptRef.current.flushDraft().catch(() => false);
+      if (!active || location.search === applied.search) return;
+      if (safe) onBack();
+      else history.replaceState(history.state, "", applied.href);
+    };
+    window.addEventListener("popstate", restoreScope);
+    return () => {
+      active = false;
+      window.removeEventListener("popstate", restoreScope);
+    };
+  }, [onBack, start.purpose]);
+
   const invoked = useRef(false);
   const historyHeading = useRef<HTMLHeadingElement>(null);
   const receiptStatus = useRef<HTMLParagraphElement>(null);

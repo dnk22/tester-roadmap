@@ -466,6 +466,20 @@ try {
       name: "Bắt đầu ôn tập",
       exact: true,
     });
+    async function checkCatalogDrawer() {
+      assert.equal(await page.locator(".catalog-heading").isVisible(), false);
+      assert.equal(
+        await page.locator("#starlight__sidebar, #content-panel").count(),
+        0,
+      );
+      const menu = page.locator("[data-open-menu]");
+      await menu.click();
+      await page.locator("#site-menu[open]").waitFor();
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(() =>
+        document.activeElement?.hasAttribute("data-open-menu"),
+      );
+    }
     async function five(customMode, expectedIds) {
       await mode.selectOption(customMode);
       await count.selectOption("5");
@@ -475,6 +489,7 @@ try {
         ({ mode, purpose }) => mode === customMode && purpose === "CUSTOM_QUIZ",
       );
       assert.equal(draft?.questions.length, 5);
+      if (customMode === "RANDOM") await pick("b");
       if (expectedIds)
         assert.ok(
           draft.questions.every(({ questionId }) =>
@@ -485,7 +500,32 @@ try {
         .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
         .click();
     }
+    const topic = page.getByLabel("Chủ đề", { exact: true });
+    await topic.selectOption("stable-topic-id");
+    assert.equal(new URL(page.url()).search, "");
     await five("RANDOM");
+    assert.equal(new URL(page.url()).search, "?domain=stable-topic-id");
+    await page
+      .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: false })
+      .waitFor();
+    assert.equal(await topic.inputValue(), "stable-topic-id");
+    await page.goBack();
+    await page.waitForFunction(
+      () =>
+        location.search === "" &&
+        document.querySelector(".catalog-scope select")?.value === "",
+    );
+    await page.goForward();
+    await page
+      .getByRole("button", { name: "Tiếp tục lượt đã lưu", exact: false })
+      .click();
+    await page.locator(".quiz-question-header").waitFor();
+    await page.locator('.quiz-option input[value="b"]:checked').waitFor();
+    await checkCatalogDrawer();
+    await page.goBack();
+    await topic.waitFor();
+    assert.equal(await topic.inputValue(), "");
+    assert.equal(await page.locator(".catalog-heading").isVisible(), true);
     const answered = (await table(page, "guestQuestionProgress")).map(
       ({ questionId }) => questionId,
     );
@@ -581,6 +621,7 @@ try {
     await submit();
     await quizzed();
     assert.equal(gradeCalls, 3);
+    await checkCatalogDrawer();
     await page
       .getByRole("button", { name: "Về bộ lọc ôn tập", exact: true })
       .click();

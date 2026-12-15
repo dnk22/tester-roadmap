@@ -116,21 +116,35 @@ try {
         expected,
       );
     };
+    const apply = page.getByRole("button", { name: "Lọc bài thực hành" });
+    const reset = page.getByRole("button", { name: "Đặt lại", exact: true });
+    const lesson = page.getByLabel("Bài học", { exact: true });
+    const scopedUrl =
+      url +
+      "/practice/?domain=stable-topic-id&module=stable-chapter-id&lesson=";
     await page.goto(url + "/practice/?lesson=stable-first");
     await verifyLinks([firstPath, bothPath]);
     assert.equal(
       new URL(page.url()).search,
       "?domain=stable-topic-id&module=stable-chapter-id&lesson=stable-first",
     );
-    await page
-      .getByLabel("Bài học", { exact: true })
-      .selectOption("stable-second");
+    await lesson.selectOption("stable-second");
+    await verifyLinks([firstPath, bothPath]);
+    assert.equal(page.url(), scopedUrl + "stable-first");
+    await apply.focus();
+    await page.keyboard.press("Enter");
+    await verifyLinks([secondPath, bothPath]);
+    assert.equal(page.url(), scopedUrl + "stable-second");
+    await page.reload();
     await verifyLinks([secondPath, bothPath]);
     await page.goBack();
     await verifyLinks([firstPath, bothPath]);
     await page.goForward();
     await verifyLinks([secondPath, bothPath]);
-    await page.getByLabel("Bài học", { exact: true }).selectOption("");
+    assert.equal(await lesson.inputValue(), "stable-second");
+    await lesson.selectOption("");
+    await verifyLinks([secondPath, bothPath]);
+    await apply.click();
     await verifyLinks([firstPath, secondPath, bothPath, nonePath]);
 
     await page.goto(url + "/practice/?lesson=stable-unlinked");
@@ -150,7 +164,9 @@ try {
       assert.equal(await page.locator(".practice-card-list a").count(), 0);
       assert.equal(new URL(page.url()).search, query);
     }
-    await page.getByRole("button", { name: "Xóa bộ lọc" }).click();
+    assert.ok(await apply.isDisabled());
+    await reset.click();
+    assert.equal(page.url(), url + "/practice/");
     await verifyLinks([firstPath, secondPath, bothPath, nonePath]);
     assert.equal(
       await page
@@ -158,22 +174,53 @@ try {
         .count(),
       0,
     );
-    const topic = page
-      .locator(".practice-topic-list")
-      .getByRole("link", { name: "Chủ đề kỹ thuật" });
-    await page
-      .locator(".practice-topic-list")
-      .getByText("Isolated technical fixture, not curriculum.", { exact: true })
-      .waitFor();
-    await topic.focus();
-    await page.keyboard.press("Enter");
-    await verifyLinks([firstPath, secondPath, bothPath, nonePath]);
     assert.equal(
-      await page.evaluate(() =>
-        document.activeElement?.hasAttribute("data-practice-filter-surface"),
-      ),
-      true,
+      await page
+        .locator(
+          ".practice-topic-list, #starlight__sidebar, #content-panel, [data-toggle-left]",
+        )
+        .count(),
+      0,
     );
+    assert.equal(await page.locator(".content-toolbar").isVisible(), false);
+    assert.equal(await results.locator(".practice-card-icon svg").count(), 4);
+    assert.equal(await results.locator("a :is(a,button,input)").count(), 0);
+    assert.equal(
+      await results
+        .locator("a")
+        .evaluateAll(
+          (links) =>
+            new Set(links.map((link) => link.getBoundingClientRect().left))
+              .size,
+        ),
+      3,
+    );
+    await page
+      .getByLabel("Chủ đề", { exact: true })
+      .selectOption("stable-topic-id");
+    await page
+      .getByLabel("Chương", { exact: true })
+      .selectOption("stable-chapter-id");
+    await lesson.selectOption("stable-first");
+    await apply.click();
+    await verifyLinks([firstPath, bothPath]);
+    await page.getByLabel("Chủ đề", { exact: true }).selectOption("");
+    assert.ok(await lesson.isDisabled());
+    assert.equal(await lesson.inputValue(), "");
+    assert.equal(page.url(), scopedUrl + "stable-first");
+    await verifyLinks([firstPath, bothPath]);
+    await results.locator("a").first().focus();
+    await page.keyboard.press("Enter");
+    await page.waitForURL(url + firstPath);
+    await page.goBack();
+    await verifyLinks([firstPath, bothPath]);
+    assert.equal(await lesson.inputValue(), "stable-first");
+    await reset.click();
+    await verifyLinks([firstPath, secondPath, bothPath, nonePath]);
+    await page.goBack();
+    await verifyLinks([firstPath, bothPath]);
+    await page.goForward();
+    await verifyLinks([firstPath, secondPath, bothPath, nonePath]);
     assert.deepEqual(noBackend, []);
 
     await page.goto(url + firstPath);

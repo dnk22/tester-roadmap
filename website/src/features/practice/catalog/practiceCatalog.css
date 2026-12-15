@@ -1,30 +1,96 @@
 .practice-catalog {
   display: grid;
+  gap: 2rem;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.practice-results,
+.practice-group {
+  display: grid;
   gap: 1rem;
+  min-inline-size: 0;
 }
-
-.practice-catalog button {
-  justify-self: start;
+.practice-group :is(h3, h4) {
+  margin: 0;
 }
-
-.practice-topic-list,
+.practice-results h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.practice-results .tl-badge {
+  flex-shrink: 0;
+  padding-inline: 0.625rem;
+  border-radius: 999px;
+  color: var(--tl-link);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
 .practice-card-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 1rem;
   list-style: none;
+  margin: 0;
   padding: 0;
 }
-
-.practice-catalog :is(li, p, h2, h3, h4) {
-  margin-block: 0;
+@container (width >= 36rem) {
+  .practice-card-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .practice-catalog button[type="submit"] {
+    justify-self: end;
+  }
 }
-
-.practice-catalog h3 {
-  margin-block-start: 0.75rem;
+@container (width >= 60rem) {
+  .practice-card-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
-
-.practice-catalog :is(li, section) {
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
+.practice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.5rem;
+  height: 100%;
+  text-decoration: none;
+  color: var(--tl-text);
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  transition: border-color var(--tl-motion-fast);
+}
+.practice-card:is(:hover, :focus-visible) {
+  border-color: var(--tl-accent);
+}
+.practice-card-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--tl-radius-md);
+  background: var(--tl-accent-surface);
+  color: var(--tl-accent);
+}
+.practice-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.practice-card:is(:hover, :focus-visible) .practice-card-title,
+.practice-card-footer {
+  color: var(--tl-link);
+}
+.practice-card-footer {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.practice-card small {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 400;
 }

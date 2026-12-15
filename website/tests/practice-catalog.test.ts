@@ -90,7 +90,10 @@ function practice(
   };
 }
 const rows = [
-  practice("stable-a", "alpha", [first]),
+  practice("stable-a", "alpha", [first], {
+    difficulty: "beginner",
+    estimatedMinutes: 15,
+  }),
   practice("stable-b", "beta", [second]),
   practice("stable-both", "both", [first, second]),
   practice("stable-none", "none", []),
@@ -108,6 +111,10 @@ test("Practice filters intersect explicit lessons, not parent chapter; valid emp
   const taxonomy = catalogTaxonomy(site.registry, "vi");
   const resolver = createCatalogFilterResolver(taxonomy);
   const cards = catalog.cards("vi");
+  assert.equal(cards[0]?.difficulty, "beginner");
+  assert.equal(cards[0]?.estimatedMinutes, 15);
+  assert.equal(cards[1]?.estimatedMinutes, undefined);
+  assert.equal(catalog.cards("en")[0]?.contentLocale, "vi");
   assert.deepEqual(
     selectPracticeCards(
       cards,

@@ -26,6 +26,11 @@
 :root:has([data-section]) {
   scroll-padding-top: calc(var(--sl-nav-height) + var(--tl-toolbar) + 12px);
 }
+@media (width >= 1024px) {
+  :root:has([data-catalog-root]) {
+    --tl-toolbar: 0px;
+  }
+}
 :root:has(#site-menu[open]) {
   overflow: hidden;
 }

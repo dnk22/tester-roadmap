@@ -32,6 +32,8 @@ export type PracticeCatalogCard = {
   domainId: string;
   moduleId: string;
   lessonIds: readonly string[];
+  difficulty?: "beginner" | "intermediate" | "advanced";
+  estimatedMinutes?: number;
   title: string;
   description: string;
   contentLocale: Locale;
@@ -111,6 +113,8 @@ export function buildPracticeCatalog<T>(input: {
       domainId,
       moduleId: definition.moduleId,
       lessonIds: [...definition.lessonIds],
+      difficulty: definition.difficulty,
+      estimatedMinutes: definition.estimatedMinutes,
       title: presentation.title,
       description: presentation.description,
       contentLocale,

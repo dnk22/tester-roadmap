@@ -37,6 +37,7 @@ export const messages = {
     "Questions for this section are not available yet.",
   ],
   catalogScope: ["Phạm vi câu hỏi", "Question scope"],
+  catalogLesson: ["Bài học", "Lesson"],
   catalogDomain: ["Chủ đề", "Topic"],
   catalogModule: ["Chương", "Chapter"],
   catalogAny: ["Tất cả trong phạm vi", "All within scope"],
@@ -47,10 +48,9 @@ export const messages = {
   catalogIncorrect: ["Trả lời sai", "Incorrect"],
   catalogBookmarked: ["Đã đánh dấu", "Bookmarked"],
   catalogInvalid: [
-    "Bộ lọc không hợp lệ. Hãy xóa bộ lọc để chọn lại.",
-    "This filter is invalid. Clear it to choose again.",
+    "Bộ lọc không hợp lệ. Hãy đặt lại bộ lọc để chọn lại.",
+    "This filter is invalid. Reset it to choose again.",
   ],
-  catalogClear: ["Xóa bộ lọc", "Clear filters"],
   catalogLoading: [
     "Đang xác minh số câu hỏi…",
     "Checking available questions…",
@@ -83,7 +83,12 @@ export const messages = {
   catalogRefresh: ["Đọc lại", "Refresh"],
   catalogStart: ["Bắt đầu ôn tập", "Start quiz"],
   practiceCatalogScope: ["Phạm vi thực hành", "Practice scope"],
-  practiceCatalogUnit: ["bài thực hành", "exercises"],
+  practiceCatalogApply: ["Lọc bài thực hành", "Filter exercises"],
+  practiceCatalogOpen: ["Mở bài thực hành", "Open exercise"],
+  practiceCatalogLoading: [
+    "Đang tải danh sách bài thực hành…",
+    "Loading exercises…",
+  ],
   practiceCatalogUnpublished: [
     "Chưa có bài thực hành được xuất bản.",
     "No exercises are published yet.",

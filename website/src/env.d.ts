@@ -1,5 +1,6 @@
 declare namespace App {
   interface Locals {
+    catalogRoot?: boolean;
     canonicalArea?: import("./features/content/contentRoutes.ts").ContentArea;
     localeDocument?: import("./i18n/routing.ts").LocaleDocument;
     learningInteractiveIds?: Set<string>;

@@ -79,20 +79,25 @@ try {
       assert.ok(await start.isDisabled());
     }
 
-    await page.getByRole("button", { name: "Xóa bộ lọc" }).click();
+    await page.getByRole("button", { name: "Đặt lại", exact: true }).click();
     await waitCount(205);
     assert.deepEqual(
       (await control("requests")).map(({ scope }) => scope),
       [{ scopeType: "GLOBAL", scopeId: "global" }],
     );
-    await page.getByRole("link", { name: "Chủ đề Một" }).click();
+    assert.equal(
+      await page
+        .locator(".catalog-topics, #starlight__sidebar, #content-panel")
+        .count(),
+      0,
+    );
+    assert.equal(await page.locator(".content-toolbar").isVisible(), false);
+    const initialSearch = "?module=m-two&lesson=l-one";
+    assert.equal(new URL(page.url()).search, initialSearch);
+    await page.getByLabel("Chủ đề", { exact: true }).selectOption("d-one");
     await waitCount(12);
-    assert.equal(new URL(page.url()).search, "?domain=d-one");
-    await page.goBack();
-    await waitCount(205);
-    await page.goForward();
-    await waitCount(12);
-    assert.equal(new URL(page.url()).search, "?domain=d-one");
+    assert.equal(new URL(page.url()).search, initialSearch);
+    assert.equal((await control("starts")).length, 0);
 
     await page.getByLabel("Chương", { exact: true }).selectOption("m-one");
     await page.getByLabel("Bài học", { exact: true }).selectOption("l-one");
@@ -103,7 +108,7 @@ try {
     assert.ok(await start.isDisabled());
     await page.getByLabel("Chủ đề", { exact: true }).selectOption("d-two");
     await waitCount(7);
-    assert.equal(new URL(page.url()).search, "?domain=d-two");
+    assert.equal(new URL(page.url()).search, initialSearch);
     assert.equal(await control("aborted"), true);
     await control("release");
     await waitCount(7);
@@ -123,6 +128,7 @@ try {
     );
     await count.selectOption("ALL");
     await start.click();
+    assert.equal(new URL(page.url()).search, "?domain=d-two");
     assert.deepEqual((await control("starts")).at(-1), {
       purpose: "CUSTOM_QUIZ",
       scope: { scopeType: "DOMAIN", scopeId: "d-two" },
@@ -148,7 +154,7 @@ try {
     await waitCount(0);
     assert.ok(await start.isDisabled());
     await mode.selectOption("ALL");
-    await page.getByRole("button", { name: "Xóa bộ lọc" }).click();
+    await page.getByRole("button", { name: "Đặt lại", exact: true }).click();
     await waitCount(206);
     await reading.getByText(/tối đa 200 câu khác nhau/).waitFor();
     assert.equal(await count.inputValue(), "ALL");
@@ -165,6 +171,14 @@ try {
       scopeId: "global",
     });
     assert.equal(starts[1].count, "ALL");
+    assert.equal(new URL(page.url()).search, "");
+    await page.goBack();
+    await waitCount(18);
+    assert.equal(new URL(page.url()).search, "?domain=d-two");
+    await page.goForward();
+    await waitCount(206);
+    assert.equal(new URL(page.url()).search, "");
+    assert.equal((await control("starts")).length, 2);
 
     const mobile = await browser.newPage({
       viewport: { width: 320, height: 740 },

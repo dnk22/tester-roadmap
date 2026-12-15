@@ -19,7 +19,8 @@ export function useCatalogURLFilters(
     [taxonomy],
   );
   // Static output cannot know the browser query. Null means unread, not Global.
-  const [selection, setSelection] = useState<CatalogSelection | null>(null);
+  const [draft, setDraft] = useState<CatalogSelection | null>(null);
+  const [applied, setApplied] = useState<CatalogSelection | null>(null);
 
   useEffect(() => {
     const hydrate = () => {
@@ -28,26 +29,41 @@ export function useCatalogURLFilters(
       );
       if (parsed.ok && parsed.normalizes)
         setCatalogURL(area, parsed, locale, "replaceState");
-      setSelection(parsed);
+      setDraft(parsed);
+      setApplied(parsed);
     };
     hydrate();
+    const restore = (event: PageTransitionEvent) => {
+      if (event.persisted) hydrate();
+    };
     window.addEventListener("popstate", hydrate);
-    return () => window.removeEventListener("popstate", hydrate);
+    window.addEventListener("pageshow", restore);
+    return () => {
+      window.removeEventListener("popstate", hydrate);
+      window.removeEventListener("pageshow", restore);
+    };
   }, [resolver, area, locale]);
 
-  function select(next: CatalogSelection) {
-    if (next.ok) setCatalogURL(area, next, locale, "pushState");
-    setSelection(next);
+  function apply(next = draft) {
+    if (!next?.ok) return;
+    setCatalogURL(area, next, locale, "pushState");
+    setApplied(next);
   }
 
   return {
-    selection,
+    draft,
+    applied,
     resolver,
-    select,
+    apply: () => apply(),
     choose: (key: CatalogFilterKey, value: string) => {
-      if (selection?.ok) select(resolver.choose(selection, key, value));
+      setDraft((current) => current && resolver.choose(current, key, value));
     },
-    clear: () => select(resolver.reset()),
+    reset: () => {
+      const global = resolver.reset();
+      setDraft(global);
+      // Quiz scope is committed only by an explicit Start or Resume.
+      if (area === "practice") apply(global);
+    },
   };
 }
 

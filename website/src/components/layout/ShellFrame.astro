@@ -33,6 +33,7 @@ const runtimeContent = buildBrowserRuntimeCatalog(
   }
   data-routed-locale={locale}
   data-section={canonical}
+  data-catalog-root={Astro.locals.catalogRoot}
 >
   {!bare && (
     <header class="shell-header">
@@ -126,7 +127,7 @@ const runtimeContent = buildBrowserRuntimeCatalog(
         </form>
       </div>
       <SectionLinks />
-      <div data-drawer-tree></div>
+      {!Astro.locals.catalogRoot && <div data-drawer-tree></div>}
       <div class="drawer-footer">
         <a href={pathForLocale("/login/", locale)} data-login-return>
           <UiText k="login" />
