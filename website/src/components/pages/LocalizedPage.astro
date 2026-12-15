@@ -8,12 +8,14 @@ type Props = StarlightPageProps & {
   actualLocale?: Locale;
   hasEnglish?: boolean;
   contentDraft?: boolean;
+  renderedHeadings?: (html: string) => StarlightPageProps["headings"];
 };
 const {
   frontmatter,
   actualLocale = localeFromPath(Astro.url.pathname),
   hasEnglish = true,
   contentDraft = false,
+  renderedHeadings,
   ...rest
 } = Astro.props;
 const document = localeDocumentFor(
@@ -23,14 +25,28 @@ const document = localeDocumentFor(
 );
 Astro.locals.localeDocument = document;
 Astro.locals.contentDraft = contentDraft;
+
+// Only static overviews need component headings before Starlight builds the TOC.
+// Reuse this exact Astro-rendered slot, never external HTML or a second render.
+const rendered = renderedHeadings
+  ? await Astro.slots.render("default")
+  : undefined;
+const headings =
+  renderedHeadings && rendered !== undefined
+    ? renderedHeadings(rendered)
+    : rest.headings;
 ---
 
 <StarlightPage
   {...rest}
+  {headings}
   frontmatter={{
     ...frontmatter,
+    ...(renderedHeadings && !headings?.length
+      ? { tableOfContents: false }
+      : {}),
     pagefind: document.fallback || contentDraft ? false : frontmatter.pagefind,
   }}
 >
-  <slot />
+  {rendered !== undefined ? <Fragment set:html={rendered} /> : <slot />}
 </StarlightPage>

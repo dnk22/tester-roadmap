@@ -4,11 +4,17 @@ import "@fontsource/be-vietnam-pro/600.css";
 import "@fontsource/be-vietnam-pro/700.css";
 import "../../../src/styles/tokens.css";
 import "../../../src/features/learning/content/lessonContent.css";
+import { loadCanonicalSite } from "../../../src/features/content/loadCanonicalSite.ts";
 import { Content } from "./gallery.mdx";
 
 export const getStaticPaths = () =>
   ["light", "dark"].map((theme) => ({ params: { theme } }));
 const { theme } = Astro.params;
+// Use only a chapter with a real, emitted quiz destination for the CTA sample.
+const { routes } = await loadCanonicalSite();
+const quiz = routes.find(({ kind }) => kind === "chapter-quiz");
+const chapter =
+  quiz && routes.find(({ kind, id }) => kind === "module" && id === quiz.id);
 ---
 
 <!doctype html>
@@ -22,6 +28,42 @@ const { theme } = Astro.params;
   <body data-pagefind-ignore="all">
     <main class="learning-content">
       <h1 lang="en">Learning Component Gallery</h1>
+      <nav aria-label="Tổng quan">
+        <h2>Tổng quan chủ đề và chương</h2>
+        <ul>
+          <li>
+            <a href="/__fixtures/learning/zero/">Chưa có chương</a>
+          </li>
+          <li>
+            <a href="/__fixtures/learning/single/">
+              Một chương, nội dung dài, không có liên kết
+            </a>
+          </li>
+          <li>
+            <a href="/__fixtures/learning/topic/">Nhiều chương</a>
+          </li>
+          <li>
+            <a href="/__fixtures/learning/empty/">Chưa có bài học</a>
+          </li>
+          <li>
+            <a href="/__fixtures/learning/chapter/">
+              Bài học có và không có thông tin bổ sung, chưa có kiểm tra
+            </a>
+          </li>
+          <li>
+            <a href="/__fixtures/learning/mixed/" lang="en">
+              Long English copy with Vietnamese fallback
+            </a>
+          </li>
+          {chapter && (
+            <li>
+              <a href={chapter.path}>
+                Chương có bài kiểm tra trong bản dựng này
+              </a>
+            </li>
+          )}
+        </ul>
+      </nav>
       <Content />
     </main>
   </body>
@@ -34,6 +76,9 @@ const { theme } = Astro.params;
     font-family: var(--sl-font);
     color: var(--tl-text);
     background: var(--tl-bg);
+  }
+  nav a {
+    color: var(--tl-link);
   }
   main {
     max-inline-size: 55rem;

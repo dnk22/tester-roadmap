@@ -201,6 +201,31 @@ try {
           errors.push(response.status() + " " + response.url());
       });
 
+      await open(page, "zero");
+      assert.equal(await page.locator(".learning-items").count(), 0);
+      assert.equal(
+        await page.getByText("Chưa có chương được xuất bản.").isVisible(),
+        true,
+      );
+
+      await open(page, "single");
+      assert.equal(await page.locator("ol.learning-items > li").count(), 1);
+      assert.equal(await page.locator(".learning-items a").count(), 0);
+
+      await open(page, "mixed");
+      assert.equal(await page.locator(".lesson-fallback").isVisible(), true);
+      assert.deepEqual(
+        await page
+          .locator(".learning-items a")
+          .evaluateAll((links) => links.map((link) => link.lang)),
+        ["en", "vi"],
+      );
+      assert.equal(
+        await page.locator(".learning-items .item-metadata").count(),
+        1,
+      );
+      assert.equal(await page.locator(".overview-quiz").count(), 0);
+
       await open(page, "topic");
       await page.locator(`html[data-theme="${scheme}"]`).waitFor();
       palettes.add(
@@ -228,13 +253,20 @@ try {
       assert.equal(await page.getByText("Hidden chapter").count(), 0);
 
       await open(page, "chapter");
+      assert.equal(
+        await page.locator(".content-footer-nav .forward").getAttribute("href"),
+        path("start"),
+      );
       const chapterCrumbs = page.getByRole("navigation", { name: "Đường dẫn" });
+      const disclosure = chapterCrumbs.locator("[data-dropdown-trigger]");
+      if (await disclosure.isVisible()) await disclosure.click();
       assert.equal(
         await chapterCrumbs
           .getByRole("link", { name: "Chủ đề thử nghiệm" })
           .getAttribute("href"),
         path("topic"),
       );
+      if (await disclosure.isVisible()) await page.keyboard.press("Escape");
       assert.equal(
         await page
           .getByRole("link", { name: "Bài thử thứ nhất" })
