@@ -13,9 +13,6 @@
   color: var(--tl-header-text);
   overflow-wrap: anywhere;
 }
-:root[data-theme="light"] .tester-tree[data-canonical-sidebar] {
-  --tl-tree-icon: #6b7280;
-}
 .tester-tree[data-canonical-sidebar] ul {
   display: flex;
   flex-direction: column;
