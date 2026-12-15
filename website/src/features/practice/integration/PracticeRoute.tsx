@@ -13,6 +13,7 @@ import type {
   PracticeArtifactDraft,
   PracticeExerciseProps,
 } from "../shared/practiceExercise.ts";
+import { observationDraftSchema } from "../core/practiceDraftModelV2.ts";
 import { practiceLabels } from "../shared/practiceLabels.ts";
 import type { PracticeWorkspaceFeedback } from "../shared/PracticeWorkspace.tsx";
 import { PracticeRecordsView } from "./PracticeRecordsView.tsx";
@@ -27,6 +28,7 @@ import "./practiceIntegration.css";
 
 type Props = Pick<PracticeExerciseProps, "content" | "locale" | "metadata"> & {
   definition: AssessmentDefinition;
+  embedded?: boolean;
 };
 type ConnectedProps = Props & { session: TargetPracticeSession };
 
@@ -36,6 +38,7 @@ function ConnectedPractice({
   content,
   locale,
   metadata,
+  embedded,
 }: ConnectedProps) {
   const lifecycle = usePracticeAttempt(session, definition.config);
   const lifecycleRef = useRef(lifecycle);
@@ -49,6 +52,9 @@ function ConnectedPractice({
   );
   const [module, setModule] = useState<LoadedPracticeExercise>();
   const [loadError, setLoadError] = useState(false);
+  const v2Observation =
+    definition.componentKey === "system-observation" &&
+    definition.engineVersion === 2;
   const [savedArtifact, setSavedArtifact] = useState<PracticeArtifact>();
   const [artifactState, setArtifactState] = useState<
     "saving" | "saved" | "error"
@@ -142,6 +148,34 @@ function ConnectedPractice({
       sent.resume = result.reason !== "STORAGE_QUOTA";
     }
   }
+  async function savePlannedNote(request: SaveArtifactRequest, retry: boolean) {
+    if (!active()) return "retry" as const;
+    setArtifactState("saving");
+    setArtifactStatus(undefined);
+    try {
+      const result = await session.saveArtifact(
+        request,
+        actor.current?.signal,
+        retry ? "resume" : "start",
+      );
+      if (!active()) return "retry" as const;
+      if (result.ok) {
+        setSavedArtifact(result.value);
+        setArtifactState("saved");
+        return "saved" as const;
+      }
+      setArtifactStatus(registryFeedback(result.reason));
+      setArtifactState("error");
+      return result.reason === "VALIDATION_ERROR" ||
+        result.reason === "STORAGE_QUOTA"
+        ? ("rejected" as const)
+        : ("retry" as const);
+    } catch {
+      if (active()) setArtifactState("error");
+      return "retry" as const;
+    }
+  }
+
   async function toggleBookmark() {
     if (!active() || typeof bookmarked !== "boolean" || bookmarkBusy) return;
     const same = bookmarkSent.current?.next === !bookmarked;
@@ -180,6 +214,10 @@ function ConnectedPractice({
   const pending = model?.kind === "PENDING";
   const incompatible = model?.kind === "INCOMPATIBLE";
   const failed = model?.kind === "FAILED";
+  const legacyNote =
+    incompatible && v2Observation && model.draft.engineVersion === 1
+      ? observationDraftSchema.safeParse(model.draft.data).data?.note
+      : undefined;
   const queueLocked = pending || failed;
   const feedback: PracticeWorkspaceFeedback | undefined =
     pending || lifecycle.busy === "submit"
@@ -252,11 +290,28 @@ function ConnectedPractice({
       {incompatible && (
         <div>
           <p role="alert">{t("practiceDraftIncompatible", locale)}</p>
+          {legacyNote?.trim() && (
+            <details>
+              <summary>{t("practiceObservationLegacyNote", locale)}</summary>
+              <textarea
+                className="tl-input"
+                aria-label={t("practiceObservationLegacyNote", locale)}
+                value={legacyNote}
+                readOnly
+              />
+            </details>
+          )}
           <button
             type="button"
             className="tl-button"
             disabled={!!lifecycle.busy}
-            onClick={() => void lifecycle.reset("RESTART_INCOMPATIBLE")}
+            onClick={() => {
+              if (
+                !v2Observation ||
+                window.confirm(t("practiceObservationRestart", locale))
+              )
+                void lifecycle.reset("RESTART_INCOMPATIBLE");
+            }}
           >
             {t("practiceDraftRestart", locale)}
           </button>
@@ -303,6 +358,15 @@ function ConnectedPractice({
           content={content}
           locale={locale}
           metadata={metadata}
+          embedded={embedded}
+          observationNote={
+            v2Observation && session.canWriteCollections
+              ? {
+                  prepare: session.newArtifact,
+                  save: savePlannedNote,
+                }
+              : undefined
+          }
           lifecycle={{
             draft: lifecycle.data,
             locked: lifecycle.unwritten || !!lifecycle.busy,
@@ -310,10 +374,11 @@ function ConnectedPractice({
             edit: lifecycle.edit,
             reset: () => void lifecycle.reset(),
             submit: () => void lifecycle.submit(),
+            flush: lifecycle.flush,
             feedback,
           }}
           onArtifactRequest={
-            session.canWriteCollections
+            !v2Observation && session.canWriteCollections
               ? (draft) => void saveArtifact(draft)
               : undefined
           }

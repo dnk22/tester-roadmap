@@ -62,6 +62,8 @@ const registration = {
 
 export const representativeScenarios = {
   observation,
+  "observation-v2": observation,
+  "persist-observation-v2": observation,
   "observation-no-notes": {
     ...observation,
     config: { topics: ["ram"], offerNotes: false },
@@ -81,8 +83,10 @@ export type RepresentativeScenario = keyof typeof representativeScenarios;
 
 export function representativeFixture(scenario: RepresentativeScenario) {
   const { componentKey, config, title } = representativeScenarios[scenario];
+  const version = scenario.endsWith("-v2") ? 2 : 1;
   const engine = representativePracticeEngines.find(
-    (entry) => entry.componentKey === componentKey,
+    (entry) =>
+      entry.componentKey === componentKey && entry.engineVersion === version,
   );
   if (!engine) throw new Error("Unknown test feature.");
   const id = "demo-feature-" + scenario;
@@ -91,8 +95,8 @@ export function representativeFixture(scenario: RepresentativeScenario) {
     slug: id,
     moduleId: "fixture-module",
     lessonIds: [],
-    engineVersion: 1,
-    version: 1,
+    engineVersion: version,
+    version,
     type: engine.type,
     componentKey,
     config,
@@ -109,7 +113,7 @@ export function representativeFixture(scenario: RepresentativeScenario) {
       },
     ],
     english: {
-      translatedFromVersion: 1,
+      translatedFromVersion: version,
       title: "Demo · " + title[1],
       description: "Technical fixture, not official learning content.",
       objectives: ["Verify the behavior of this feature."],

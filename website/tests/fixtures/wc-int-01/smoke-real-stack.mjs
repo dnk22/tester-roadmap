@@ -1,3 +1,4 @@
+import { fillObservationReport } from "../practice/fillObservationReport.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -508,11 +509,9 @@ try {
   async function observePractice(note) {
     await go(paths.observation);
     await workspace.waitFor();
-    await field("Ghi chú (không bắt buộc)").fill(note);
-    await workspace.getByRole("checkbox").check();
-    await button("Lưu ghi chú").click();
+    await fillObservationReport(page, note);
+    await button("Lưu ghi chú và hoàn thành").click();
     await page.getByText("Đã lưu tư liệu.", { exact: true }).waitFor();
-    await button("Xác nhận đã quan sát").click();
     await page
       .locator(".practice-result")
       .getByText("Không chấm điểm", { exact: true })

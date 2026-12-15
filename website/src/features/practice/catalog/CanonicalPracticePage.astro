@@ -31,6 +31,9 @@ function resolveReference(href: string) {
   return routes.has(path) ? path + url.search + url.hash : undefined;
 }
 const draft = workspace.definition.status === "draft";
+const embedded =
+  workspace.definition.componentKey === "system-observation" &&
+  workspace.definition.engineVersion === 2;
 const safeWorkspace = {
   ...workspace,
   content: {
@@ -56,12 +59,17 @@ const safeWorkspace = {
     tableOfContents: false,
   }}
 >
-  <PracticeDetail {detail} {locale} resolveInternalHref={resolveReference}>
+  <PracticeDetail
+    {detail}
+    {locale}
+    {embedded}
+    resolveInternalHref={resolveReference}
+  >
     <Fragment slot="workspace">
       {draft ? (
         <DraftPracticePreview {...safeWorkspace} {locale} client:load />
       ) : (
-        <PracticeRoute {...safeWorkspace} {locale} client:load />
+        <PracticeRoute {...safeWorkspace} {locale} {embedded} client:load />
       )}
     </Fragment>
   </PracticeDetail>

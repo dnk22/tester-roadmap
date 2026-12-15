@@ -369,10 +369,7 @@ export const messages = {
   pdf: ["Bản PDF trên GitHub", "PDF on GitHub"],
   roadmapTitle: ["Lộ trình Manual Tester", "Manual Tester roadmap"],
   github: ["Mã nguồn trên GitHub", "Source on GitHub"],
-  footer: [
-    "TesterLab · Tự học Testing",
-    "TesterLab · Self-study Testing",
-  ],
+  footer: ["TesterLab · Tự học Testing", "TesterLab · Self-study Testing"],
   prev: ["Bài trước:", "Previous:"],
   next: ["Bài tiếp theo:", "Next:"],
   notFound: ["Không tìm thấy trang", "Page not found"],
@@ -594,6 +591,17 @@ export const messages = {
   ],
   practiceBoundaryMissing: ["Còn thiếu", "Missing"],
   practiceBoundaryExtra: ["Chọn thừa", "Extra"],
+  practiceObservationLegacyNote: [
+    "Ghi chú chưa lưu từ bản nháp cũ (có thể sao chép)",
+    "Unsaved note from the old draft (you can copy it)",
+  ],
+  practiceObservationRestart: [
+    "Bản nháp cũ không tương thích. Bắt đầu lại sẽ xóa bản nháp cũ, không xóa lịch sử hoặc ghi chú đã lưu. Tiếp tục?",
+    "The old draft is incompatible. Restart clears that draft, not history or saved notes. Continue?",
+  ],
+  practiceObservationSample: ["Tình huống minh họa", "Synthetic sample"],
+  practiceObservationDevice: ["Quan sát trên thiết bị", "Device observation"],
+  practiceObservationFields: ["Mục hợp lệ", "Valid fields"],
   practiceObservedTotal: [
     "Số mục đã xác nhận quan sát",
     "Confirmed observations",

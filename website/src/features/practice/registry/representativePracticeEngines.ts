@@ -1,19 +1,22 @@
 import {
   boundaryDraftV1,
   observationDraftV1,
+  observationDraftV2,
   registrationDraftV1,
 } from "../core/practiceDraftModelV2.ts";
 import {
   assessBoundaryV1,
   assessObservationV1,
+  assessObservationV2,
   assessRegistrationReportV1,
 } from "../core/practiceAssessmentV2.ts";
+import { observationReportConfig } from "../exercises/editors/system-observation/report.ts";
 import { observationConfig } from "../exercises/editors/system-observation/model.ts";
 import { registrationFixtureConfig } from "../exercises/sandboxes/registration-report/model.ts";
 import { boundaryConfig } from "../exercises/simulators/boundary-values/model.ts";
 import type { PracticeEngineRegistration } from "./practiceEngineRegistry.ts";
 
-/** Code-owned feature allowlist. The standard website does not consume it yet. */
+/** Code-owned feature allowlist. v1 recognises historical content but has no current executable UI. */
 export const representativePracticeEngines = [
   {
     componentKey: "system-observation",
@@ -23,6 +26,16 @@ export const representativePracticeEngines = [
     configSchema: observationConfig,
     assess: assessObservationV1,
     draft: observationDraftV1,
+    load: undefined,
+  },
+  {
+    componentKey: "system-observation",
+    engineVersion: 2,
+    type: "DOCUMENTATION_EDITOR",
+    assessmentMethod: "UNASSESSED",
+    configSchema: observationReportConfig,
+    assess: assessObservationV2,
+    draft: observationDraftV2,
     load: () =>
       import("../exercises/editors/system-observation/SystemObservation.tsx"),
   },
@@ -51,5 +64,7 @@ export const representativePracticeEngines = [
 ] as const satisfies readonly PracticeEngineRegistration[];
 
 export type LoadedPracticeExercise = Awaited<
-  ReturnType<(typeof representativePracticeEngines)[number]["load"]>
+  ReturnType<
+    NonNullable<(typeof representativePracticeEngines)[number]["load"]>
+  >
 >;

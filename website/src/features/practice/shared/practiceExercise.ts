@@ -21,6 +21,7 @@ export type PracticeExerciseLifecycle = Readonly<{
   feedback?: PracticeWorkspaceFeedback;
   edit: (data: JsonObject) => void;
   submit: () => void;
+  flush?: () => Promise<boolean>;
   reset: () => void;
 }>;
 
@@ -31,4 +32,12 @@ export type PracticeExerciseProps = Pick<
   config: unknown;
   lifecycle?: PracticeExerciseLifecycle;
   onArtifactRequest?: (draft: PracticeArtifactDraft) => void;
+  observationNote?: {
+    prepare: (draft: PracticeArtifactDraft) => SaveArtifactRequest;
+    save: (
+      request: SaveArtifactRequest,
+      retry: boolean,
+    ) => Promise<"saved" | "retry" | "rejected">;
+  };
+  embedded?: boolean;
 };

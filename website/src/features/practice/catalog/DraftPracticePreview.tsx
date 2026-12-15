@@ -27,7 +27,7 @@ export default function DraftPracticePreview({
         entry.componentKey === definition.componentKey &&
         entry.engineVersion === definition.engineVersion,
     );
-    if (engine)
+    if (engine?.load)
       void engine.load().then(
         (value) => {
           if (active) setLoaded(value);

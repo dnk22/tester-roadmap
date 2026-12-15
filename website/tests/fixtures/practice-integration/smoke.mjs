@@ -1,3 +1,4 @@
+import { fillObservationReport } from "../practice/fillObservationReport.mjs";
 import assert from "node:assert/strict";
 import { appendFile, cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -22,6 +23,11 @@ try {
     const original = JSON.parse(await readFile(file, "utf8"));
     await writeFile(file, JSON.stringify({ ...original, ...values }));
   }
+  await replaceDefinition("stable-practice-a", {
+    engineVersion: 2,
+    version: 2,
+    config: { topics: ["os", "cpu", "ram", "storage"], offerNotes: true },
+  });
   await replaceDefinition("stable-practice-b", {
     type: "SIMULATOR",
     componentKey: "boundary-values",
@@ -159,7 +165,7 @@ try {
     const plain = await browser.newPage({ javaScriptEnabled: false });
     await plain.goto(preview.url + firstPath);
     await plain
-      .getByText("Ghi nhận trạng thái thử nghiệm", { exact: true })
+      .getByRole("heading", { name: "Mục tiêu", exact: true })
       .waitFor();
     assert.equal(await plain.locator(".practice-workspace").count(), 0);
     await plain.close();
@@ -177,12 +183,10 @@ try {
       "IN_PROGRESS",
     );
     assert.deepEqual(await table("guestPracticeAttempts"), []);
-    const note = field("Ghi chú (không bắt buộc)");
-    await note.fill("Ghi chú tổng hợp từ fixture cục bộ");
-    await page.getByRole("checkbox").check();
-    await button("Lưu ghi chú").click();
+    assert.ok(await button("Hoàn thành không lưu").isDisabled());
+    await fillObservationReport(page, "Ghi chú tổng hợp từ fixture cục bộ");
+    await button("Lưu ghi chú và hoàn thành").click();
     await page.getByText("Đã lưu tư liệu.", { exact: true }).waitFor();
-    await button("Xác nhận đã quan sát").click();
     await title("Không chấm điểm").waitFor();
     await title("Đã hoàn thành lượt này.").waitFor();
     await button("Đánh dấu bài thực hành").click();
@@ -199,10 +203,8 @@ try {
       "COMPLETED",
     );
     await button("Tư liệu đã lưu").click();
-    await button("Ghi chú quan sát hệ thống").click();
-    await page
-      .getByText("Ghi chú tổng hợp từ fixture cục bộ", { exact: true })
-      .waitFor();
+    await button("Phiếu quan sát hệ thống").click();
+    await page.getByText(/Ghi chú tổng hợp từ fixture cục bộ/).waitFor();
     await button("Xóa tư liệu này").click();
     await page.getByText("Đã xóa tư liệu.", { exact: true }).waitFor();
     assert.equal((await table("guestArtifacts")).length, 0);

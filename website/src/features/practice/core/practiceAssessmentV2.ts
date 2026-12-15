@@ -5,6 +5,11 @@ import {
   completeObservation,
 } from "../exercises/editors/system-observation/model.ts";
 import {
+  observationReportConfig,
+  observationReportSubmission,
+  observationSource,
+} from "../exercises/editors/system-observation/report.ts";
+import {
   boundaryConfig,
   boundarySubmission,
   gradeBoundary,
@@ -35,14 +40,24 @@ const exactDifference = (
   );
 };
 
+const observationSummary = z.discriminatedUnion("engineVersion", [
+  z.strictObject({
+    componentKey: z.literal("system-observation"),
+    engineVersion: z.literal(1),
+    observed: observationSubmission.shape.observed,
+  }),
+  z.strictObject({
+    componentKey: z.literal("system-observation"),
+    engineVersion: z.literal(2),
+    source: observationSource,
+    completedFields: z.literal(9),
+  }),
+]);
+
 export const practiceResultSummarySchema = z.discriminatedUnion(
   "componentKey",
   [
-    z.strictObject({
-      componentKey: z.literal("system-observation"),
-      engineVersion: z.literal(1),
-      observed: observationSubmission.shape.observed,
-    }),
+    observationSummary,
     z
       .strictObject({
         componentKey: z.literal("boundary-values"),
@@ -96,6 +111,26 @@ export const assessObservationV1: PracticeEngineAssessment = (config, body) => {
       componentKey: "system-observation",
       engineVersion: 1,
       observed: input.data.observed.toSorted(),
+    },
+  };
+};
+
+export const assessObservationV2: PracticeEngineAssessment = (config, body) => {
+  const input = observationReportSubmission.safeParse(body);
+  if (!observationReportConfig.safeParse(config).success || !input.success)
+    return undefined;
+  return {
+    submission: input.data,
+    outcome: {
+      assessmentMethod: "UNASSESSED",
+      assessmentResult: "NOT_ASSESSED",
+      completed: true,
+    },
+    resultSummary: {
+      componentKey: "system-observation",
+      engineVersion: 2,
+      source: input.data.source,
+      completedFields: 9,
     },
   };
 };

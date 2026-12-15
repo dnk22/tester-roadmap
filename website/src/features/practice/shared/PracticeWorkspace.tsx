@@ -22,6 +22,8 @@ type Action = Readonly<{
 }>;
 type WorkspaceProps = {
   layout: "standard" | "split";
+  embedded?: boolean;
+  inlineGuidance?: boolean;
   locale: Locale;
   content: Pick<
     ReturnType<typeof localizePractice>,
@@ -45,6 +47,8 @@ const difficultyKeys = {
 
 export function PracticeWorkspace({
   layout,
+  embedded,
+  inlineGuidance,
   locale,
   content,
   metadata,
@@ -73,42 +77,48 @@ export function PracticeWorkspace({
     <section
       className="practice-workspace"
       data-layout={layout}
-      aria-labelledby={titleId}
+      data-inline-guidance={inlineGuidance || undefined}
+      aria-labelledby={embedded ? activityId : titleId}
       lang={locale}
     >
       {breadcrumbs}
-      <header className="practice-workspace-header">
-        <div>
-          <h2 id={titleId} lang={contentLocale}>
-            {presentation.title}
-          </h2>
-          <p lang={contentLocale}>{presentation.description}</p>
-        </div>
-        {headerAction}
-        {(metadata?.difficulty || metadata?.estimatedMinutes !== undefined) && (
-          <ul className="practice-meta">
-            {metadata.difficulty && (
-              <li className="tl-badge">
-                {t(difficultyKeys[metadata.difficulty], locale)}
-              </li>
-            )}
-            {metadata.estimatedMinutes !== undefined && (
-              <li className="tl-badge">
-                {metadata.estimatedMinutes} {t("learningMinutes", locale)}
-              </li>
-            )}
-          </ul>
-        )}
-      </header>
-      {isFallback && (
+      {!embedded && (
+        <header className="practice-workspace-header">
+          <div>
+            <h2 id={titleId} lang={contentLocale}>
+              {presentation.title}
+            </h2>
+            <p lang={contentLocale}>{presentation.description}</p>
+          </div>
+          {headerAction}
+          {(metadata?.difficulty ||
+            metadata?.estimatedMinutes !== undefined) && (
+            <ul className="practice-meta">
+              {metadata.difficulty && (
+                <li className="tl-badge">
+                  {t(difficultyKeys[metadata.difficulty], locale)}
+                </li>
+              )}
+              {metadata.estimatedMinutes !== undefined && (
+                <li className="tl-badge">
+                  {metadata.estimatedMinutes} {t("learningMinutes", locale)}
+                </li>
+              )}
+            </ul>
+          )}
+        </header>
+      )}
+      {!embedded && isFallback && (
         <p className="tl-alert tl-alert-info">{labels.fallback}</p>
       )}
       <div className="practice-layout">
-        <PracticeTaskPanel
-          content={presentation}
-          contentLocale={contentLocale}
-          locale={locale}
-        />
+        {!inlineGuidance && (
+          <PracticeTaskPanel
+            content={presentation}
+            contentLocale={contentLocale}
+            locale={locale}
+          />
+        )}
         <section
           className="tl-card practice-activity"
           aria-labelledby={activityId}
@@ -197,7 +207,7 @@ export function PracticeWorkspace({
           )}
         </section>
       </div>
-      {presentation.references.length > 0 && (
+      {!embedded && presentation.references.length > 0 && (
         <section className="practice-references">
           <h3>{t("learningReferences", locale)}</h3>
           <ul>

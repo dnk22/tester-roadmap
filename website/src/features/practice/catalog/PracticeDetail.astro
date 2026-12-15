@@ -14,9 +14,10 @@ type Detail = NonNullable<
 interface Props {
   detail: Detail;
   locale: Locale;
+  embedded?: boolean;
   resolveInternalHref: (path: string) => string | undefined;
 }
-const { detail, locale, resolveInternalHref } = Astro.props;
+const { detail, locale, embedded, resolveInternalHref } = Astro.props;
 const { presentation, contentLocale, related } = detail;
 const difficultyKeys = {
   beginner: "learningBeginner",
@@ -26,7 +27,7 @@ const difficultyKeys = {
 ---
 
 <article
-  class="practice-detail"
+  class:list={["practice-detail", embedded && "practice-detail-standard"]}
   lang={contentLocale}
   data-canonical-practice-view={detail.id}
 >
@@ -79,43 +80,29 @@ const difficultyKeys = {
       </h2>
       <p>{presentation.context}</p>
     </section>
-    <section aria-labelledby="practice-tasks">
-      <h2 lang={locale} id="practice-tasks">
-        <UiText k="practiceCatalogTasks" />
-      </h2>
-      <ol>
-        {presentation.tasks.map(({ description, hint }) => (
-          <li>
-            <p>{description}</p>
-            {hint && (
-              <details>
-                <summary lang={locale}>
-                  <UiText k="practiceCatalogHint" />
-                </summary>
-                <p>{hint}</p>
-              </details>
-            )}
-          </li>
-        ))}
-      </ol>
-    </section>
+    {!embedded && (
+      <section aria-labelledby="practice-tasks">
+        <h2 lang={locale} id="practice-tasks">
+          <UiText k="practiceCatalogTasks" />
+        </h2>
+        <ol>
+          {presentation.tasks.map(({ description, hint }) => (
+            <li>
+              <p>{description}</p>
+              {hint && (
+                <details>
+                  <summary lang={locale}>
+                    <UiText k="practiceCatalogHint" />
+                  </summary>
+                  <p>{hint}</p>
+                </details>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
   </div>
-  {related.length > 0 && (
-    <section aria-labelledby="practice-related">
-      <h2 lang={locale} id="practice-related">
-        <UiText k="practiceCatalogRelated" />
-      </h2>
-      <ul>
-        {related.map(({ href, title, locale }) => (
-          <li>
-            <a href={href} lang={locale}>
-              {title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
   <div class="practice-static-instructions">
     <LessonReferences
       references={presentation.references}
@@ -140,6 +127,22 @@ const difficultyKeys = {
       </EmptyState>
     </slot>
   </section>
+  {related.length > 0 && (
+    <section aria-labelledby="practice-related">
+      <h2 lang={locale} id="practice-related">
+        <UiText k="practiceCatalogRelated" />
+      </h2>
+      <ul>
+        {related.map(({ href, title, locale }) => (
+          <li>
+            <a href={href} lang={locale}>
+              {title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </article>
 
 <style>
@@ -174,5 +177,13 @@ const difficultyKeys = {
   }
   dd {
     margin-inline-start: 0;
+  }
+</style>
+
+<style>
+  .practice-detail-standard {
+    max-inline-size: 55rem;
+    margin-inline: auto;
+    min-inline-size: 0;
   }
 </style>
