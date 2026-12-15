@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { guestCaptureV2Schema } from "../src/features/data-core/identity/guestImportV2.ts";
 import {
   blankObservationReport,
   editObservationReport,
   formatObservationNote,
   observationDecimal,
+  observationReportDraft,
   observationReportSubmission,
   validateObservationFields,
   type ObservationReportDraft,
@@ -128,4 +130,80 @@ test("confirmed assessment returns only compact evidence, preserving v1 history 
   assert.match(String(note?.content.text), /dữ liệu giả định/);
   assert.match(String(note?.content.text), /RAM: 0\/8.25 GB/);
   assert.match(String(note?.content.text), /Chưa đủ bằng chứng/);
+});
+
+test("Guest import permits v2 compact evidence and denies mixed version or report text", () => {
+  const attempt = {
+    id: "00000000-0000-4000-8000-000000000014",
+    practiceId: "n01-system-observation",
+    practiceVersion: 2,
+    engineVersion: 2,
+    completionStatus: "COMPLETED",
+    assessmentResult: "NOT_ASSESSED",
+    score: null,
+    startedAt: 1,
+    submittedAt: 2,
+    resultSummary: {
+      componentKey: "system-observation",
+      engineVersion: 2,
+      source: "device",
+      completedFields: 9,
+    },
+  };
+  const check = (row: unknown) =>
+    guestCaptureV2Schema.shape.practiceAttempts.safeParse([row]).success;
+  assert.equal(check(attempt), true);
+  assert.equal(check({ ...attempt, practiceVersion: 1 }), false);
+  assert.equal(
+    check({
+      ...attempt,
+      resultSummary: { ...attempt.resultSummary, report: { os: "private" } },
+    }),
+    false,
+  );
+  assert.equal(
+    check({
+      ...attempt,
+      engineVersion: 1,
+      practiceVersion: 1,
+      resultSummary: {
+        componentKey: "system-observation",
+        engineVersion: 1,
+        observed: ["cpu"],
+      },
+    }),
+    true,
+  );
+});
+
+test("pending note plan blocks submit and only reproduces the exact saved report", () => {
+  const draft = report(),
+    submission = validateObservationFields(draft).submission;
+  assert.ok(submission);
+  const note = formatObservationNote(submission, "vi");
+  assert.ok(note);
+  const request = {
+    ...note,
+    practiceId: "n01-system-observation",
+    schemaVersion: 1,
+    artifactId: "00000000-0000-4000-8000-000000000025",
+    operationId: "00000000-0000-4000-8000-000000000026",
+  };
+  const pending = { ...draft, note: { state: "pending", request } };
+  assert.deepEqual(observationDraftV2.normalize(config, pending), pending);
+  assert.equal(observationDraftV2.submission(pending), undefined);
+  const saved = { ...pending, note: { ...pending.note, state: "saved" } };
+  assert.ok(observationDraftV2.submission(saved));
+  assert.equal(
+    observationDraftV2.normalize(config, {
+      ...pending,
+      report: { ...draft.report, actual: "different observation" },
+    }),
+    undefined,
+  );
+  const parsed = observationReportDraft.parse(saved);
+  assert.equal(
+    editObservationReport(parsed, "actual", "different observation").note,
+    undefined,
+  );
 });

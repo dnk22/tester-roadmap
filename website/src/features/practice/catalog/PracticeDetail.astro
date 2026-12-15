@@ -150,7 +150,9 @@ const difficultyKeys = {
     display: grid;
     gap: 1rem;
   }
-  .practice-detail:has(:global([data-practice-connected="true"]))
+  .practice-detail:not(.practice-detail-standard):has(
+      :global([data-practice-connected="true"])
+    )
     .practice-static-instructions {
     display: none;
   }
@@ -181,6 +183,12 @@ const difficultyKeys = {
 </style>
 
 <style>
+  :global(main:has(.practice-detail-standard) #_top) {
+    max-inline-size: 55rem;
+    margin-inline: auto;
+    font-size: 1.875rem;
+    line-height: 2.5rem;
+  }
   .practice-detail-standard {
     max-inline-size: 55rem;
     margin-inline: auto;

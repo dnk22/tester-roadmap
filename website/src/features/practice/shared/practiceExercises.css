@@ -136,6 +136,14 @@
   min-block-size: 2.75rem;
   white-space: normal;
 }
+@container (width >= 36rem) {
+  .practice-form-grid > .tl-form-field {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+  }
+}
 @container (width < 36rem) {
   .practice-form-grid {
     grid-template-columns: minmax(0, 1fr);

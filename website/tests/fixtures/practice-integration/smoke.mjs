@@ -23,7 +23,24 @@ try {
     const original = JSON.parse(await readFile(file, "utf8"));
     await writeFile(file, JSON.stringify({ ...original, ...values }));
   }
+  const observation = JSON.parse(
+    await readFile(
+      new URL(
+        "../../../src/content/practices/n01-system-observation.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  const { title, description, objectives, context, tasks, estimatedMinutes } =
+    observation;
   await replaceDefinition("stable-practice-a", {
+    title,
+    description,
+    objectives,
+    context,
+    tasks,
+    estimatedMinutes,
     engineVersion: 2,
     version: 2,
     config: { topics: ["os", "cpu", "ram", "storage"], offerNotes: true },
@@ -189,6 +206,15 @@ try {
     await page.getByText("Đã lưu tư liệu.", { exact: true }).waitFor();
     await title("Không chấm điểm").waitFor();
     await title("Đã hoàn thành lượt này.").waitFor();
+    if (process.env.PRACTICE_VISUAL_DIR) {
+      await mkdir(process.env.PRACTICE_VISUAL_DIR, { recursive: true });
+      await page.screenshot({
+        path: join(process.env.PRACTICE_VISUAL_DIR, "Practice-N01-ket-qua.jpg"),
+        fullPage: true,
+        type: "jpeg",
+      });
+    }
+
     await button("Đánh dấu bài thực hành").click();
     await page
       .getByRole("button", { name: "Đánh dấu bài thực hành", pressed: true })
@@ -209,6 +235,89 @@ try {
     await page.getByText("Đã xóa tư liệu.", { exact: true }).waitFor();
     assert.equal((await table("guestArtifacts")).length, 0);
     assert.equal((await table("guestPracticeAttempts")).length, 1);
+
+    const visualDir = process.env.PRACTICE_VISUAL_DIR;
+    if (visualDir) await mkdir(visualDir, { recursive: true });
+    for (const colorScheme of ["light", "dark"]) {
+      const responsive = await browser.newContext({ colorScheme });
+      try {
+        const check = await responsive.newPage();
+        for (const width of [320, 390, 768, 1024, 1440]) {
+          await check.setViewportSize({ width, height: 850 });
+          await check.goto(preview.url + firstPath);
+          await check.locator(".practice-workspace").waitFor();
+          await check.locator(`html[data-theme="${colorScheme}"]`).waitFor();
+          assert.equal(await check.locator("main h1").count(), 1);
+          assert.ok(
+            await check.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+          );
+          assert.ok(
+            await check
+              .getByRole("button", { name: "Hoàn thành không lưu" })
+              .isDisabled(),
+          );
+          if (
+            visualDir &&
+            ((width === 1440 && colorScheme === "light") ||
+              (width === 390 && colorScheme === "dark"))
+          ) {
+            await check.screenshot({
+              path: join(visualDir, `Practice-N01-${colorScheme}-${width}.jpg`),
+              fullPage: true,
+              type: "jpeg",
+            });
+          }
+        }
+        if (colorScheme === "light") {
+          const os = check.getByRole("textbox", {
+            name: "Hệ điều hành (Bắt buộc)",
+            exact: true,
+          });
+          await os.fill("Windows 11");
+          await check.reload();
+          await check.waitForFunction(() =>
+            Array.from(
+              document.querySelectorAll(".practice-workspace input"),
+            ).some((input) => input.value === "Windows 11"),
+          );
+          assert.equal(await os.inputValue(), "Windows 11");
+          const device = check.getByRole("radio", {
+            name: "Quan sát thủ công trên thiết bị",
+            exact: true,
+          });
+          check.once("dialog", (dialog) => void dialog.dismiss());
+          await device.click();
+          assert.equal(await os.inputValue(), "Windows 11");
+          check.once("dialog", (dialog) => void dialog.accept());
+          await device.click();
+          assert.equal(await os.inputValue(), "");
+          await fillObservationReport(check, "Ảnh hiện ngay, không thấy lỗi");
+          await check
+            .getByRole("button", { name: "Hoàn thành không lưu", exact: true })
+            .click();
+          await check
+            .locator(".practice-result")
+            .getByText("Đã hoàn thành lượt này.", { exact: true })
+            .waitFor();
+          await check
+            .getByRole("button", { name: "Tư liệu đã lưu", exact: true })
+            .click();
+          assert.equal(
+            await check
+              .getByRole("button", {
+                name: "Phiếu quan sát hệ thống",
+                exact: true,
+              })
+              .count(),
+            0,
+          );
+        }
+      } finally {
+        await responsive.close();
+      }
+    }
 
     await page.setViewportSize({ width: 320, height: 740 });
     await page.goto(preview.url + secondPath);
@@ -301,6 +410,8 @@ try {
     const saved = (await table("practiceDrafts")).find(
       ({ practiceId }) => practiceId === "stable-practice-both",
     );
+    if (!(await page.locator("#site-account").isVisible()))
+      await page.locator(".account-dropdown > [data-dropdown-trigger]").click();
     await page.getByRole("button", { name: "Ngôn ngữ", exact: true }).click();
     await page.locator('a[data-select-locale="en"]').click();
     await page.waitForURL(preview.url + "/en" + bothPath);
