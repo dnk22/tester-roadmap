@@ -231,9 +231,25 @@ try {
         assert.equal(await page.locator("#_top").count(), 1, expected);
         await assertTitlePanel(
           page,
-          ["/", "/login/", "/register/"].includes(path),
+          ["/", "/login/", "/register/", "/quizzes/"].includes(path),
           expected,
         );
+        if (path === "/quizzes/") {
+          assert.ok(
+            await page.locator("main .quiz-catalog h1#_top").isVisible(),
+            expected,
+          );
+          assert.equal(
+            await page.locator("#starlight__sidebar, #content-panel").count(),
+            0,
+            expected,
+          );
+          assert.equal(
+            await page.locator(".content-toolbar").isVisible(),
+            width < 1024,
+            expected,
+          );
+        }
         const authPage = ["/login/", "/register/"].includes(path);
         assert.equal(
           await page.locator(".shell-header").count(),

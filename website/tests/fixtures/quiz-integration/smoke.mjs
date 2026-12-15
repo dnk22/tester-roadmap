@@ -473,7 +473,10 @@ try {
       await customStart.click();
       await page.locator(".quiz-question-header").waitFor();
       const draft = (await table(page, "quizDrafts")).find(
-        ({ mode, purpose }) => mode === customMode && purpose === "CUSTOM_QUIZ",
+        ({ mode, purpose, scope }) =>
+          mode === customMode &&
+          purpose === "CUSTOM_QUIZ" &&
+          scope.scopeType === "GLOBAL",
       );
       assert.equal(draft?.questions.length, 5);
       if (expectedIds)
@@ -571,7 +574,10 @@ try {
     assert.ok(await newSession.evaluate((el) => el === document.activeElement));
     const customId = async () =>
       (await table(page, "quizDrafts")).find(
-        (d) => d.purpose === "CUSTOM_QUIZ" && d.mode === "RANDOM",
+        (d) =>
+          d.purpose === "CUSTOM_QUIZ" &&
+          d.mode === "RANDOM" &&
+          d.scope.scopeType === "GLOBAL",
       )?.attemptId;
     const original = await customId();
     assert.ok(original);
