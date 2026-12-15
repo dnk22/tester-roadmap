@@ -41,7 +41,7 @@ const authored = bankChangeSetSchema.parse(
     )
   ).flat(),
 );
-assert.equal(authored.length, 72);
+assert.equal(authored.length, 78);
 assert.ok(authored.every(({ question }) => question.status === "published"));
 const sourceRevision = execFileSync("git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
@@ -86,14 +86,14 @@ const plan = createPublicationPlan({
 assert.equal(plan.review.kind, "COORDINATED");
 assert.deepEqual(plan.review.affectedScopes, { lessons: 6, modules: 1 });
 assert.equal(plan.review.after.questionBankRevision, "1");
-assert.equal(plan.review.rows.length, 88);
+assert.equal(plan.review.rows.length, 94);
 for (const [family, count] of Object.entries({
   domain: 1,
   module: 1,
   lesson: 6,
   assessment: 7,
   practice: 1,
-  question: 72,
+  question: 78,
 }))
   assert.equal(
     plan.review.rows.filter(
