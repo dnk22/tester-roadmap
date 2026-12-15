@@ -2,7 +2,7 @@
 import { localeFromPath, pathForLocale } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
 import UiText from "../ui/UiText.astro";
-import { List, Menu, PanelLeft, PanelRight } from "@lucide/astro";
+import { List, PanelLeft, PanelRight } from "@lucide/astro";
 import Dropdown from "../ui/Dropdown.astro";
 import { canonicalSections } from "../../config/canonicalNavigation.ts";
 import LearningBreadcrumbs from "../../features/learning/LearningBreadcrumbs.astro";
@@ -36,7 +36,7 @@ const hasToc =
     aria-haspopup="dialog"
     aria-controls="site-menu"
   >
-    <Menu size={20} aria-hidden="true" />
+    <PanelLeft size={18} aria-hidden="true" />
   </button>
   <div class="toolbar-breadcrumb">
     {learningPage ? (
