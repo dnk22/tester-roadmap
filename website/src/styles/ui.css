@@ -282,7 +282,7 @@
 }
 .tl-dropdown-item[aria-pressed="true"] {
   border-color: var(--tl-accent);
-  background: var(--tl-accent-surface);
+  background: var(--tl-accent-surface-selected);
 }
 .tl-dropdown-item-icon {
   display: grid;
