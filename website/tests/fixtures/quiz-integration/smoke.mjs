@@ -536,7 +536,9 @@ try {
     const topics = page.getByRole("listbox", { name: "Chủ đề", exact: true });
     await topics.waitFor();
     await capture("setup-scope-open");
-    await topics.getByRole("option", { selected: false }).click();
+    const availableTopic = topics.getByRole("option", { selected: false });
+    const chosenTopic = await availableTopic.innerText();
+    await availableTopic.click();
     assert.equal(new URL(page.url()).search, "");
     await customStart.click();
     await page.locator(".quiz-question-header").waitFor();
@@ -552,12 +554,14 @@ try {
     assert.equal(new URL(page.url()).search, "");
     await page.goForward();
     await page.locator(".qs-saved").waitFor();
+    assert.equal(await topic.innerText(), chosenTopic);
+    await topic.click();
+    await topics.waitFor();
     assert.equal(
-      await topic.innerText(),
-      await topics
-        .getByRole("option", { selected: true, includeHidden: true })
-        .innerText(),
+      await topics.getByRole("option", { selected: true }).innerText(),
+      chosenTopic,
     );
+    await topic.press("Escape");
     await page.goBack();
     await page.locator(".qs-counts").waitFor();
     await five("RANDOM");
