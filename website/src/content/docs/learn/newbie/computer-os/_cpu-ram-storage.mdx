@@ -100,15 +100,17 @@ Chỉ số cùng xuất hiện trong một tiện ích không có nghĩa chúng 
 
 <div class="lc-table-scroll" role="region" aria-label="Đối chiếu số liệu tài nguyên giữa hai lần mở bộ ảnh mẫu" tabIndex="0">
 
-| Dữ kiện cùng máy               | Lần A          | Lần B         | Cách đọc                                                        |
-| ------------------------------ | -------------- | ------------- | --------------------------------------------------------------- |
-| Thời gian đến khi mở được ảnh  | 3 giây         | 11 giây       | Kết quả hành vi cần đối chiếu.                                  |
-| CPU toàn máy tại mốc quan sát  | 44%            | 57%           | Mức CPU đang dùng, không phải tốc độ xử lý.                     |
-| RAM đang dùng / tổng hiển thị  | 5,8 / 8 GB     | 6,1 / 8 GB    | Tử số thay đổi; mẫu số là RAM tổng, không phải chỗ trống của ổ. |
-| Chỗ trống ở ổ đang dùng        | 23 GB          | 23 GB         | Cho biết dung lượng còn lại, không cho biết ổ bận đến đâu.      |
-| Hoạt động đọc/ghi trong lúc mở | Thấp hơn lần B | Tăng cùng lúc | Ghi hoạt động, không suy ổ đầy hay hỏng.                        |
+| Dữ kiện cùng máy               | Lần A      | Lần B      |
+| ------------------------------ | ---------- | ---------- |
+| Thời gian đến khi mở được ảnh  | 3 giây     | 11 giây    |
+| CPU toàn máy tại mốc quan sát  | 44%        | 57%        |
+| RAM đang dùng / tổng hiển thị  | 5,8 / 8 GB | 6,1 / 8 GB |
+| Chỗ trống ở ổ đang dùng        | 23 GB      | 23 GB      |
+| Hoạt động đọc/ghi trong lúc mở | Thấp hơn   | Cao hơn    |
 
 </div>
+
+8 GB là tổng RAM hiển thị, không phải chỗ trống của ổ. Mức sử dụng CPU không phải tốc độ xử lý. Ổ còn 23 GB ở cả hai lần, dù hoạt động đọc/ghi tăng trong lần B. Đây là những số đo khác nhau, không thay thế nhau.
 
 <LearningCallout variant="mistake" locale="vi" misconception="RAM dùng nhiều là bằng chứng máy đang thiếu RAM hoặc ứng dụng đang rò rỉ bộ nhớ.">
 
