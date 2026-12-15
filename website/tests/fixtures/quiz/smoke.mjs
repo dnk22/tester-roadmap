@@ -238,7 +238,7 @@ try {
     const { page, failures } = await open(scenario, 1440);
     for (const width of [1440, 1024, 1008, 1007, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 850 });
-      const mobile = width < 1024;
+      const mobile = width < 1008;
       const trigger = page.locator(".qw-popup .tl-dropdown-trigger");
       await trigger.waitFor({ state: mobile ? "visible" : "hidden" });
       await checkWidth(page);
@@ -262,6 +262,7 @@ try {
       assert.equal(await buttons.last().getAttribute("aria-current"), "step");
       if (process.env.QUIZ_VISUAL_DIR)
         await page.screenshot({
+          animations: "disabled",
           path:
             process.env.QUIZ_VISUAL_DIR +
             "/" +
@@ -285,6 +286,7 @@ try {
       );
       if (process.env.QUIZ_VISUAL_DIR)
         await page.screenshot({
+          animations: "disabled",
           path:
             process.env.QUIZ_VISUAL_DIR + "/" + scenario + "-" + width + ".png",
         });
@@ -294,7 +296,7 @@ try {
     await page.close();
   }
   console.log(
-    "Quiz fixtures: 1/10/11/200, 1440/768/320px, right/toolbar popup navigation, keyboard/focus, controlled restore, VI/EN/fallback, theme, Markdown, bookmark, guard/error/result/retry passed.",
+    "Quiz fixtures: 1/5/10/11/30/50/200, 1440/1024/1008/1007/768/390/320px, right/toolbar popup navigation, keyboard/focus, controlled restore, VI/EN/fallback, theme, Markdown, bookmark, guard/error/result/retry passed.",
   );
 } finally {
   await browser.close();

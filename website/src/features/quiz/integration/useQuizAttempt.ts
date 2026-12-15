@@ -393,12 +393,19 @@ export function useQuizAttempt(
     const last = current.current;
     if (!last || outcome) return true;
     const row = await session.readExact(last.draftKey);
-    return (
-      active() &&
+    if (!active()) return false;
+    if (
       row.ok &&
       row.value?.attemptId === last.attemptId &&
       row.value.updatedAt === last.updatedAt
-    );
+    )
+      return true;
+    if (row.ok) {
+      writeFailed.current = true;
+      setPersistFailed(true);
+      setError("OPERATION_CONFLICT");
+    }
+    return false;
   }
   const localeDraft = () => outcomeKnownDraft();
   function outcomeKnownDraft() {

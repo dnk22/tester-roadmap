@@ -47,6 +47,7 @@ function Workspace({
   const [pending, setPending] = useState<"submit" | "retry">();
   const [error, setError] = useState<"submit" | "retry">();
   const inFlight = useRef(false);
+
   const workspaceHeading = useRef<HTMLHeadingElement>(null);
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
@@ -275,7 +276,9 @@ function Workspace({
                 ) : (
                   <BookmarkIcon selected={isBookmarked} />
                 )}
-                {t("quizBookmark", locale)}
+                <span className="quiz-bookmark-label">
+                  {t("quizBookmark", locale)}
+                </span>
               </button>
             )}
           </div>

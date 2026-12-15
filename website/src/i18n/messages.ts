@@ -747,6 +747,7 @@ export const messages = {
     "Bỏ lượt gửi lỗi trên thiết bị này",
     "Discard failed local submission",
   ],
+  workspaceMark: ["Đánh dấu", "Bookmark"],
   workspaceGlobal: ["Ôn tập kiến thức", "Knowledge review"],
   workspaceUnavailable: [
     "Không thể mở lượt ôn tập này. Hãy quay lại bộ lọc để kiểm tra lượt đã lưu.",

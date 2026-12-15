@@ -27,7 +27,11 @@ const { fixture } = Astro.props;
   }}
   hasSidebar={false}
 >
-  <div id="_top">
+  <div
+    id={
+      fixture.snapshot.assignment.purpose === "CUSTOM_QUIZ" ? undefined : "_top"
+    }
+  >
     <DemoNotice />
   </div>
   <QuizFixture client:load {fixture} now={fixtureNow} />

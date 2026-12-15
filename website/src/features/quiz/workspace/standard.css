@@ -21,7 +21,7 @@
   flex: 1 1 20rem;
 }
 .qw-header label,
-.quiz-navigator header span,
+.quiz-navigator header > span,
 .qw-legend {
   font-size: 13px;
   color: var(--tl-muted);
@@ -129,7 +129,7 @@
   justify-content: start;
   max-width: none;
 }
-.qw-letter {
+.qw-standard .qw-letter {
   display: grid;
   place-items: center;
   padding-inline: 4px;
@@ -334,5 +334,18 @@
   .qw-standard .quiz-primary-actions {
     flex: 1;
     justify-content: end;
+  }
+}
+
+@container quiz (width < 340px) {
+  .qw-standard .quiz-question-header .quiz-bookmark-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .qw-standard .quiz-question-header button {
+    min-inline-size: 44px;
   }
 }

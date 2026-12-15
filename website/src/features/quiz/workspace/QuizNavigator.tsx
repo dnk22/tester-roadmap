@@ -52,22 +52,33 @@ export function QuizNavigator({
   const [open, setOpen] = useState(false);
   const shown = useRef(false);
   useLayoutEffect(() => {
+    // First render is inline, also the no-Popover fallback. Keep observing
+    // the original quiz layout after the map moves into the toolbar.
+    const container = grid.current?.closest<HTMLElement>(".qw-layout");
+    if (!container) return;
     const mobile = matchMedia("(width < 1024px)");
     const adapt = () => {
-      setOpen(false);
       setSlot(
-        mobile.matches && "showPopover" in HTMLElement.prototype
+        mobile.matches &&
+          container.clientWidth < 960 &&
+          "showPopover" in HTMLElement.prototype
           ? document.querySelector<HTMLElement>("[data-quiz-map-slot]")
           : null,
       );
     };
     adapt();
     mobile.addEventListener("change", adapt);
-    return () => mobile.removeEventListener("change", adapt);
+    const observer = new ResizeObserver(adapt);
+    observer.observe(container);
+    return () => {
+      observer.disconnect();
+      mobile.removeEventListener("change", adapt);
+    };
   }, []);
   useLayoutEffect(() => {
     const el = panel.current,
       button = trigger.current;
+    setOpen(false);
     if (!el || !button || !slot) return;
     const position = () => {
       if (el.matches(":popover-open")) positionPopover(button, el);
@@ -88,7 +99,12 @@ export function QuizNavigator({
   useLayoutEffect(() => {
     if (slot === undefined || busy || !resultLabel || shown.current) return;
     shown.current = true;
-    if (slot && panel.current && !document.querySelector("dialog[open]"))
+    if (
+      slot &&
+      panel.current &&
+      !document.querySelector("dialog[open]") &&
+      !panel.current.matches(":popover-open")
+    )
       panel.current.showPopover();
     heading.current?.focus();
   }, [slot, resultLabel, busy]);
@@ -111,8 +127,13 @@ export function QuizNavigator({
           ref={heading}
           aria-live="polite"
           aria-label={resultLabel ? t("quizResults", locale) : label}
+          aria-describedby={resultLabel ? id + "-summary" : undefined}
         >
-          {resultLabel || label}
+          {resultLabel ? (
+            <span id={id + "-summary"}>{resultLabel}</span>
+          ) : (
+            label
+          )}
         </h3>
         {!resultLabel && (
           <span>
@@ -155,7 +176,7 @@ export function QuizNavigator({
         <span>{t("quizAnswered", locale)}</span>
         <span>
           <BookmarkIcon selected />
-          {t("quizBookmark", locale)}
+          {t("workspaceMark", locale)}
         </span>
       </div>
     </nav>

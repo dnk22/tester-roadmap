@@ -47,8 +47,13 @@ export function ConfirmDialog({
       }}
     >
       <h2 id={id}>{title}</h2>
-      <p id={id + "-note"}>{description}</p>
-      {error && <p role="alert">{error}</p>}
+      {error ? (
+        <p id={id + "-note"} role="alert">
+          {error}
+        </p>
+      ) : (
+        <p id={id + "-note"}>{description}</p>
+      )}
       <div className="tl-actions">
         <button
           type="button"
