@@ -295,6 +295,72 @@ try {
     assert.deepEqual(failures, []);
     await page.close();
   }
+  {
+    const { page, failures } = await open("fifty", 390);
+    const trigger = page.locator(".qw-popup .tl-dropdown-trigger");
+    const panel = page.locator(".qw-popup .tl-dropdown-panel");
+    await trigger.press("Enter");
+    await pos(panel, 50).press("Enter");
+    await heading(page, "Câu 50 / 50").waitFor();
+    await trigger.press("Enter");
+    await panel.waitFor();
+    // Resize while the map is open; the active cell must stay within its own
+    // scroller, and neither it nor the panel may cover the fixed actions.
+    for (const [width, height] of [
+      [320, 400],
+      [390, 450],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height });
+      const geometry = await page.waitForFunction(() => {
+        const panel = document.querySelector(".qw-popup .tl-dropdown-panel");
+        const cell = panel?.querySelector("[aria-current=step]");
+        const list = panel?.querySelector(".quiz-positions");
+        const bar = document.querySelector(".qw-standard .tl-action-bar");
+        if (!panel || !cell || !list || !bar) return;
+        const bounds = panel.getBoundingClientRect();
+        const footerTop = bar.getBoundingClientRect().top;
+        const viewport = list.getBoundingClientRect();
+        const active = cell.getBoundingClientRect();
+        if (
+          getComputedStyle(bar).position === "fixed" &&
+          bounds.bottom <= footerTop - 7 &&
+          active.top >= viewport.top - 1 &&
+          active.bottom <= viewport.bottom + 1 &&
+          viewport.bottom <= bounds.bottom &&
+          list.scrollHeight > list.clientHeight
+        )
+          return {
+            panelBottom: bounds.bottom,
+            footerTop,
+            listHeight: viewport.height,
+          };
+      });
+      console.log(width + "x" + height, await geometry.jsonValue());
+      if (process.env.QUIZ_VISUAL_DIR)
+        await page.screenshot({
+          animations: "disabled",
+          path:
+            process.env.QUIZ_VISUAL_DIR +
+            "/fifty-" +
+            width +
+            "x" +
+            height +
+            "-map.png",
+        });
+    }
+    await pos(panel, 49).press("Enter");
+    await heading(page, "Câu 49 / 50").waitFor();
+    assert.ok(await panel.isHidden());
+    assert.equal(
+      await heading(page, "Câu 49 / 50").evaluate(
+        (el) => el === document.activeElement,
+      ),
+      true,
+    );
+    assert.deepEqual(failures, []);
+    await page.close();
+  }
   console.log(
     "Quiz fixtures: 1/5/10/11/30/50/200, 1440/1024/1008/1007/768/390/320px, right/toolbar popup navigation, keyboard/focus, controlled restore, VI/EN/fallback, theme, Markdown, bookmark, guard/error/result/retry passed.",
   );

@@ -27,6 +27,15 @@ export function BookmarkIcon({ selected = false }: { selected?: boolean }) {
   );
 }
 
+function keepCurrentVisible(list: HTMLOListElement | null) {
+  const current = list?.querySelector<HTMLElement>("[aria-current]");
+  if (!list || !current) return;
+  const cell = current.getBoundingClientRect(),
+    box = list.getBoundingClientRect();
+  if (cell.bottom > box.bottom || cell.top < box.top)
+    list.scrollTop += cell.top - box.top - (box.height - cell.height) / 2;
+}
+
 type StandardNav = NavProps & {
   bookmarkedIds?: readonly string[];
   resultLabel: string;
@@ -47,6 +56,7 @@ export function QuizNavigator({
   const panel = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const grid = useRef<HTMLOListElement>(null);
+  const workspace = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const [slot, setSlot] = useState<HTMLElement | null>();
   const [open, setOpen] = useState(false);
@@ -56,6 +66,7 @@ export function QuizNavigator({
     // the original quiz layout after the map moves into the toolbar.
     const container = grid.current?.closest<HTMLElement>(".qw-layout");
     if (!container) return;
+    workspace.current = container;
     const mobile = matchMedia("(width < 1024px)");
     const adapt = () => {
       setSlot(
@@ -80,20 +91,43 @@ export function QuizNavigator({
       button = trigger.current;
     setOpen(false);
     if (!el || !button || !slot) return;
+    const bar = workspace.current?.querySelector<HTMLElement>(".tl-action-bar");
+    const viewport = window.visualViewport;
     const position = () => {
-      if (el.matches(":popover-open")) positionPopover(button, el);
+      if (!el.matches(":popover-open")) return;
+      positionPopover(button, el);
+      if (bar && getComputedStyle(bar).position === "fixed") {
+        // Use the bar's measured location, including wrap and safe-area/keyboard inset.
+        const room =
+          bar.getBoundingClientRect().top - parseFloat(el.style.top) - 8;
+        el.style.maxHeight =
+          Math.max(0, Math.min(room, parseFloat(el.style.maxHeight))) + "px";
+      }
+      keepCurrentVisible(grid.current);
     };
     const toggle = () => {
       setOpen(el.matches(":popover-open"));
       position();
     };
     el.addEventListener("toggle", toggle);
-    window.addEventListener("resize", position);
-    window.visualViewport?.addEventListener("resize", position);
+    const observer = new ResizeObserver(position);
+    if (bar) observer.observe(bar, { box: "border-box" });
+    let frame = 0;
+    const resize = () => {
+      cancelAnimationFrame(frame);
+      // Measure after the shared action bar has applied a visual viewport inset.
+      frame = requestAnimationFrame(position);
+    };
+    window.addEventListener("resize", resize);
+    viewport?.addEventListener("resize", resize);
+    viewport?.addEventListener("scroll", resize);
     return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
       el.removeEventListener("toggle", toggle);
-      window.removeEventListener("resize", position);
-      window.visualViewport?.removeEventListener("resize", position);
+      window.removeEventListener("resize", resize);
+      viewport?.removeEventListener("resize", resize);
+      viewport?.removeEventListener("scroll", resize);
     };
   }, [slot]);
   useLayoutEffect(() => {
@@ -110,14 +144,7 @@ export function QuizNavigator({
   }, [slot, resultLabel, busy]);
   useLayoutEffect(() => {
     if (!open && slot) return;
-    const current = grid.current?.querySelector<HTMLElement>("[aria-current]");
-    const list = grid.current;
-    if (list && current) {
-      const cell = current.getBoundingClientRect(),
-        box = list.getBoundingClientRect();
-      if (cell.bottom > box.bottom || cell.top < box.top)
-        list.scrollTop += cell.top - box.top - (box.height - cell.height) / 2;
-    }
+    keepCurrentVisible(grid.current);
   }, [active, open, slot]);
   const map = (
     <nav className="quiz-navigator tl-card" aria-label={label}>

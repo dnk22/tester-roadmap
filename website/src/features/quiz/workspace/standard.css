@@ -271,17 +271,19 @@
   padding: 0;
   background: var(--tl-bg);
 }
+.qw-popup .tl-dropdown-panel:popover-open {
+  grid-template-rows: minmax(0, 1fr);
+}
 .qw-popup .quiz-navigator {
+  grid-template-rows: auto minmax(52px, 1fr) auto;
+  min-block-size: 0;
   padding: 14px;
   background: var(--tl-bg);
   border: none;
 }
 .qw-popup .quiz-positions {
-  max-block-size: clamp(
-    100px,
-    calc(100dvh - var(--sl-nav-height) - var(--tl-toolbar) - 184px),
-    460px
-  );
+  max-block-size: 460px;
+  overscroll-behavior: contain;
 }
 @container quiz (min-width:768px) {
   .qw-layout > .tl-card {
