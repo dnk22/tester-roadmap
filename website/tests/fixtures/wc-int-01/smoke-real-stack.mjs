@@ -685,8 +685,23 @@ try {
     ),
     "NOT_ASSESSED,PASSED,SELF_ASSESSED",
   );
+  const expectedAccountNote = [
+    "Nguồn: tình huống minh họa (dữ liệu giả định)",
+    "",
+    "Hệ điều hành: Windows 11",
+    "CPU: 18% (Khi mở ảnh mẫu)",
+    "RAM: 6/8 GB",
+    "Dung lượng trống: 72 GB",
+    "",
+    "Thao tác: Mở tệp ảnh mẫu",
+    "Mong đợi: Ảnh hiển thị",
+    "Thực tế: Account practice note fixture",
+    "Giả thuyết: Chưa đủ bằng chứng",
+    "Bằng chứng cần thêm: Quan sát lại với cùng ảnh mẫu",
+  ].join("\n");
   const newAccountArtifacts =
-    "((a.artifact_type='NOTE' and a.content->>'text'='Account practice note fixture') " +
+    "((a.artifact_type='NOTE' and a.title='Phiếu quan sát hệ thống' " +
+    `and a.practice_id='stable-practice-a' and a.content->>'text'='${expectedAccountNote.replaceAll("'", "''")}') ` +
     "or (a.artifact_type='BUG_REPORT' and a.title='Account fixture defect'))";
   assert.equal(
     sql(
