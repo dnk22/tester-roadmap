@@ -925,6 +925,7 @@ try {
     await count.check();
     assert.deepEqual(await table(page, "quizDrafts"), beforeDenied);
     await customStart.evaluate((el) => {
+      if (!(el instanceof HTMLButtonElement)) throw new Error("Expected Start");
       el.click();
       el.click();
     });
