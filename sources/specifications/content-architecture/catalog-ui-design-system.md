@@ -61,3 +61,7 @@ Superseding PO decision: QUIZ-SETUP-01 alone authorized after OL/#38 integration
 
 ## PO-approved Select amendment — 2026-12-15 ICT
 CL-06/12 now follow DS-01–12. Quiz-only execution on existing QUIZ-SETUP-01 / PR #40; no new branch/PR or Practice migration. QS v1.2 governs this amendment; earlier v1.1 approval and evidence are historical, other CL scope/constraints unchanged.
+
+## QW amendment (2026-12-15 ICT)
+
+[Quiz Workspace Design System v1.0](quiz-workspace-design-system.md), approved blob `eccaa2d1b5f4c13563a63ab804af335bdca15f68`, finalizes CL-16–18 presentation and QW-14 canonical static /quizzes/workspace/ route. Supersedes CL-07/15 same-route/no-new-route requirement only after QW integration. CL/QS historical admission unchanged, no new implementation in #40. QW-01–15 assigned to Mít after QS/#40 integrated; Practice CL-09/10 remains deferred, no Practice changes. Preserve existing quiz purposes, shared runtime and data contracts.
