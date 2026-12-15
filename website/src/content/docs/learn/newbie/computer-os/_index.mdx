@@ -1,0 +1,47 @@
+---
+kind: "module"
+id: "newbie-n01"
+slug: "computer-os"
+title: "Máy tính và hệ điều hành"
+description: "Hiểu thiết bị, tài nguyên, tệp và quyền truy cập để ghi nhận vấn đề kiểm thử rõ ràng."
+order: 1
+status: "published"
+locale: "vi"
+domainId: "newbie"
+difficulty: "beginner"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+
+Hai người mở cùng một tệp ảnh trên hai thiết bị. Một người thấy ảnh ngay, người kia phải đợi vài giây. Phần cứng, hệ điều hành, ứng dụng hay tệp ảnh có liên quan không? Hiểu cách các thành phần phối hợp giúp bạn đặt câu hỏi đúng trước khi kết luận.
+
+## Vì sao Tester cần biết?
+
+Kiểm thử không chỉ là thao tác rồi so sánh kết quả. Thiết bị, phiên bản hệ điều hành và ứng dụng tạo nên môi trường của lần thử. Biết một số chỉ số tài nguyên nói lên điều gì giúp bạn ghi nhận đúng bằng chứng, để người khác có thể tái hiện thay vì phải đoán.
+
+<LearningBlock kind="objectives" locale="vi" id="muc-tieu-chuong">
+
+- Phân biệt phần cứng, phần mềm và dữ liệu.
+- Giải thích vai trò của CPU, RAM, lưu trữ và hệ điều hành.
+- Phân biệt chương trình với tiến trình đang chạy.
+- Hiểu cách tổ chức tệp, thư mục và đường dẫn.
+- Nhận biết tác động của quyền truy cập và môi trường hệ thống.
+- Ghi nhận vấn đề có thể tái hiện mà không vội kết luận nguyên nhân.
+
+</LearningBlock>
+
+## Bản đồ kiến thức
+
+<Figure caption="Mô hình giản lược cho hệ thống có hệ điều hành. Khi kiểm thử, ghi thao tác và bằng chứng ở môi trường cụ thể để người khác tái hiện.">
+  <p class="lc-flow">
+    Thao tác người dùng → Ứng dụng (chương trình, tiến trình) ↔ Dịch vụ hệ điều
+    hành (tài nguyên, tệp, quyền) ↔ Phần cứng (CPU, RAM, lưu trữ)
+  </p>
+</Figure>
+
+Phần mềm cung cấp chỉ dẫn. Phần cứng thực hiện xử lý vật lý. Hệ điều hành điều phối để ứng dụng sử dụng tài nguyên, tệp và các quyền phù hợp. Đây là bản đồ để phân biệt vai trò, không phải sơ đồ đầy đủ của mọi thiết bị.
+
+## Một cách quan sát xuyên suốt
+
+Ghi **thao tác → môi trường → kết quả thực tế → kết quả mong đợi**. Ví dụ: cùng một tệp mẫu, thiết bị nào mở chậm, trong ứng dụng và phiên bản nào, mất khoảng bao lâu? Nếu nghi một thành phần có liên quan, ghi đó là giả thuyết và nêu thông tin còn thiếu. Không cần cài công cụ hay thay đổi cấu hình hệ thống để học chương này.

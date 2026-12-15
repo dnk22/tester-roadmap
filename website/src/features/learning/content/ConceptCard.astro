@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  gloss?: string;
+  glossLang?: "vi" | "en";
+}
+const { title, gloss, glossLang } = Astro.props;
+---
+
+<div class="lc-card">
+  <p>
+    <strong>{title}</strong>
+    {gloss && (
+      <>
+        {" "}
+        <span lang={glossLang}>({gloss})</span>
+      </>
+    )}
+  </p>
+  <slot />
+</div>

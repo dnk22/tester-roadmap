@@ -1,0 +1,26 @@
+---
+import { ListChecks, NotebookPen } from "@lucide/astro";
+import type { Locale } from "../../../i18n/locales.ts";
+import { t } from "../../../i18n/messages.ts";
+
+interface Props {
+  kind: "objectives" | "takeaways";
+  locale: Locale;
+  id: string;
+}
+
+const { kind, locale, id } = Astro.props;
+const objectives = kind === "objectives";
+const Icon = objectives ? ListChecks : NotebookPen;
+const label = t(
+  objectives ? "learningObjectives" : "learningTakeaways",
+  locale,
+);
+---
+
+<section class="lc-block" aria-labelledby={id} lang={locale}>
+  <h2 id={id}>
+    <Icon size={20} aria-hidden="true" /> {label}
+  </h2>
+  <slot />
+</section>

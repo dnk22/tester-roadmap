@@ -11,7 +11,9 @@ const definition = locale === "vi" ? gloss?.trim() : undefined;
 ---
 
 <span>
-  <span lang="en">{term}</span>
+  <span lang="en" class="term-name">
+    {term}
+  </span>
   {definition && (
     <span lang="vi" class="term-gloss">
       {" ("}
@@ -22,6 +24,9 @@ const definition = locale === "vi" ? gloss?.trim() : undefined;
 </span>
 
 <style>
+  .term-name {
+    font-weight: 600;
+  }
   .term-gloss {
     font-size: 0.875em;
     color: inherit;

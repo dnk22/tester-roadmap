@@ -369,10 +369,7 @@ export const messages = {
   pdf: ["Bản PDF trên GitHub", "PDF on GitHub"],
   roadmapTitle: ["Lộ trình Manual Tester", "Manual Tester roadmap"],
   github: ["Mã nguồn trên GitHub", "Source on GitHub"],
-  footer: [
-    "TesterLab · Tự học Testing",
-    "TesterLab · Self-study Testing",
-  ],
+  footer: ["TesterLab · Tự học Testing", "TesterLab · Self-study Testing"],
   prev: ["Bài trước:", "Previous:"],
   next: ["Bài tiếp theo:", "Next:"],
   notFound: ["Không tìm thấy trang", "Page not found"],
@@ -536,6 +533,10 @@ export const messages = {
   learningIntermediate: ["Trung cấp", "Intermediate"],
   learningAdvanced: ["Nâng cao", "Advanced"],
   learningLessonNav: ["Điều hướng bài học", "Lesson navigation"],
+  learningChapterQuizIntro: [
+    "Khi học xong các bài, hãy ôn lại kiến thức qua bài kiểm tra cuối chương.",
+    "After finishing the lessons, use the chapter quiz to review what you learned.",
+  ],
   learningChapterQuizNav: ["Ôn tập chương", "Chapter Quiz"],
   learningChapterQuiz: ["Kiểm tra cuối chương", "Chapter Quiz"],
   quizCustom: ["Ôn tập kiến thức", "Quizzes"],

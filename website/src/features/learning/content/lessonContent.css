@@ -1,0 +1,151 @@
+.learning-content {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.learning-content h2 {
+  margin-block: 2.5rem 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+.learning-content h3 {
+  margin-block: 1.5rem 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+.learning-content h4 {
+  margin-block: 1.5rem 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+}
+.learning-content p {
+  margin-block: 0 1rem;
+}
+.learning-content li + li {
+  margin-block-start: 0.5rem;
+}
+.learning-content :not(pre) > code,
+.learning-content table {
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.learning-content table {
+  inline-size: max-content;
+  min-inline-size: min(100%, 22rem);
+  max-inline-size: 100%;
+  margin-block: 1rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--tl-border);
+  border-radius: 0.5rem;
+}
+.learning-content table :is(th, td) {
+  padding: 0.75rem;
+  white-space: normal;
+}
+.learning-content table th {
+  background: var(--tl-surface);
+}
+.learning-content
+  :is(.lc-block, .lc-definition, .lc-callout, .lc-concept-grid) {
+  margin-block: 1rem;
+}
+.learning-content :is(.lc-block, .lc-definition, .lc-callout, .lc-card) {
+  min-inline-size: 0;
+  padding: clamp(0.75rem, 2vw, 1rem);
+  border-radius: 0.75rem;
+}
+.learning-content .lc-block {
+  background: var(--tl-surface);
+}
+.learning-content .lc-block h2,
+.learning-content .lc-callout .lc-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0 0.75rem;
+}
+.learning-content .lc-block svg,
+.learning-content .lc-callout svg {
+  flex-shrink: 0;
+}
+.learning-content :is(.lc-definition, .lc-card, .lc-callout-tester) {
+  border: 1px solid var(--tl-border);
+}
+.learning-content .lc-definition :is(dl, dd) {
+  margin: 0;
+}
+.learning-content .lc-definition dt {
+  font-weight: 600;
+}
+.learning-content .lc-kicker {
+  color: var(--tl-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-block: 0 0.5rem;
+}
+.learning-content .lc-callout-example {
+  border-inline-start: 0.25rem solid var(--tl-accent);
+  background: var(--tl-accent-surface);
+}
+.learning-content .lc-callout-mistake {
+  border: 1px solid var(--tl-border);
+}
+.learning-content .lc-callout-mistake .lc-kicker {
+  color: var(--tl-warning);
+}
+.learning-content
+  :is(.lc-block, .lc-definition, .lc-callout, .lc-card)
+  > :last-child,
+.learning-content .lc-definition dd > :last-child {
+  margin-block-end: 0;
+}
+.learning-content .lc-concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+}
+.learning-content .lc-card > p:first-child {
+  margin-block-end: 0.5rem;
+}
+.learning-content .lc-figure {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+.learning-content .lc-figure img {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-inline: auto;
+}
+.learning-content .lc-figure figcaption {
+  color: var(--tl-muted);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  margin-block-start: 0.5rem;
+}
+.learning-content .lc-flow {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--tl-surface);
+  font-weight: 600;
+}
+.learning-content .lc-module-list {
+  padding-inline-start: 1.5rem;
+}
+.learning-content .lc-module-list li {
+  padding-inline-start: 0.25rem;
+}
+.learning-content .lc-module-list li::marker,
+.learning-content .lc-module-list a {
+  font-weight: 600;
+}
+.learning-content .lc-module-list p {
+  margin-block: 0.25rem 0;
+}

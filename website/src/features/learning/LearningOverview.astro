@@ -1,13 +1,16 @@
 ---
+import "./content/lessonContent.css";
+import ModuleLessonList from "./content/ModuleLessonList.astro";
 import Card from "../../components/ui/Card.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
 import { t } from "../../i18n/messages.ts";
 import type { LearningPage } from "./learningPage.ts";
 
 interface Props {
+  chapterQuizHref?: string;
   page: Exclude<LearningPage, { kind: "lesson" }>;
 }
-const { page } = Astro.props;
+const { page, chapterQuizHref } = Astro.props;
 const { content, locale, children } = page;
 const domain = page.kind === "domain";
 const subtitle = content.entry.kind === "domain" && content.entry.subtitle;
@@ -19,11 +22,23 @@ const subtitle = content.entry.kind === "domain" && content.entry.subtitle;
     {subtitle && <p class="subtitle">{subtitle}</p>}
     <p>{content.entry.description}</p>
   </div>
-  <article lang={content.contentLocale}>
+  <article
+    class:list={[!domain && "learning-content"]}
+    lang={content.contentLocale}
+  >
     <slot />
+    {!domain && children.length > 0 && (
+      <ModuleLessonList items={children} {locale} />
+    )}
+    {!domain && chapterQuizHref && (
+      <p lang={locale}>
+        {t("learningChapterQuizIntro", locale)}{" "}
+        <a href={chapterQuizHref}>{t("learningChapterQuizNav", locale)}</a>
+      </p>
+    )}
   </article>
-  <h2>{t(domain ? "learningChapters" : "learningArea", locale)}</h2>
-  {children.length ? (
+  {domain && <h2>{t("learningChapters", locale)}</h2>}
+  {domain && children.length > 0 && (
     <ol class="learning-items">
       {children.map((item) => (
         <li>
@@ -39,7 +54,8 @@ const subtitle = content.entry.kind === "domain" && content.entry.subtitle;
         </li>
       ))}
     </ol>
-  ) : (
+  )}
+  {children.length === 0 && (
     <EmptyState>
       <p>{t(domain ? "learningNoChapters" : "learningNoLessons", locale)}</p>
     </EmptyState>

@@ -31,6 +31,15 @@ const page =
     ? undefined
     : getLearningPage(site.registry, route.kind, route.id, locale, resolveHref);
 Astro.locals.learningPage = page;
+const chapterQuizHref =
+  page?.kind === "module"
+    ? (locale === "vi" ? site.routes : site.englishRoutes).find(
+        (candidate) =>
+          candidate.kind === "chapter-quiz" &&
+          candidate.id === route.id &&
+          localeFromPath(candidate.path) === locale,
+      )?.path
+    : undefined;
 const chapter =
   route.kind === "chapter-quiz"
     ? site.registry.resolveModule(route.id, locale)
@@ -167,7 +176,9 @@ if (Astro.url.pathname !== route.path)
       </LessonLayout>
     </div>
   ) : page ? (
-    <LearningOverview {page}>{Article && <Article />}</LearningOverview>
+    <LearningOverview {page} {chapterQuizHref}>
+      {Article && <Article />}
+    </LearningOverview>
   ) : (
     <div data-canonical-chapter-quiz={route.id} lang={locale}>
       {chapter?.isFallback && <p>{t("learningInVietnamese", locale)}</p>}

@@ -1,0 +1,36 @@
+---
+import { FlaskConical, Lightbulb, TriangleAlert } from "@lucide/astro";
+import type { Locale } from "../../../i18n/locales.ts";
+
+interface Props {
+  variant: "example" | "tester" | "mistake";
+  locale: Locale;
+}
+
+const { variant, locale } = Astro.props;
+const variants = {
+  example: { Icon: Lightbulb, vi: "Ví dụ", en: "Example" },
+  tester: {
+    Icon: FlaskConical,
+    vi: "Góc nhìn Tester",
+    en: "Tester perspective",
+  },
+  mistake: {
+    Icon: TriangleAlert,
+    vi: "Nhầm lẫn thường gặp",
+    en: "Common mistake",
+  },
+};
+const { Icon, [locale]: label } = variants[variant];
+---
+
+<aside
+  class:list={["lc-callout", `lc-callout-${variant}`]}
+  lang={locale}
+  aria-label={label}
+>
+  <p class="lc-kicker">
+    <Icon size={20} aria-hidden="true" /> {label}
+  </p>
+  <slot />
+</aside>
