@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { chromium, expect } from "playwright/test";
 
 const origin = process.env.QUIZ_SMOKE_URL ?? "http://127.0.0.1:4385";
 const browser = await chromium.launch({
@@ -17,6 +17,23 @@ const pos = (scope, index) =>
   scope.getByRole("button", {
     name: new RegExp(`(?:Chuyển tới câu|Go to question) ${index}:`),
   });
+
+async function checkIncompleteSubmit(page) {
+  const submit = action(page, "Nộp bài");
+  await expect(submit).toBeDisabled();
+  await expect(submit).toHaveAccessibleDescription(
+    "Trả lời tất cả câu hỏi để nộp bài.",
+  );
+  assert.equal(
+    await workspace(page).locator(".quiz-footer-validation").count(),
+    0,
+  );
+  const reason = await submit.getAttribute("aria-describedby");
+  assert.equal(
+    await page.evaluate((id) => document.getElementById(id)?.hidden, reason),
+    true,
+  );
+}
 
 async function checkWidth(page) {
   assert.ok(
@@ -56,7 +73,7 @@ try {
     const { page, failures } = await open("single", 1440);
     await heading(page, "Ôn tập kiến thức").waitFor();
     assert.equal(await workspace(page).locator(".quiz-position").count(), 1);
-    assert.equal(await action(page, "Nộp bài").isDisabled(), true);
+    await checkIncompleteSubmit(page);
     assert.equal(await workspace(page).getByText("Giải thích mẫu").count(), 0);
     assert.equal(await workspace(page).locator("table").count(), 1);
     assert.equal(
@@ -86,6 +103,10 @@ try {
     await page.getByLabel("Fixture locale", { exact: true }).selectOption("en");
     await heading(page, "Knowledge review").waitFor();
     assert.equal(await option(page, "three").isChecked(), true);
+    await expect(action(page, "Submit quiz")).toBeEnabled();
+    await expect(action(page, "Submit quiz")).not.toHaveAttribute(
+      "aria-describedby",
+    );
     await workspace(page).getByText("illustrative", { exact: true }).waitFor();
     await action(page, "Submit quiz").click();
     await heading(page, "Quiz results").waitFor();
@@ -299,6 +320,7 @@ try {
     const { page, failures } = await open("fifty", 390);
     const trigger = page.locator(".qw-popup .tl-dropdown-trigger");
     const panel = page.locator(".qw-popup .tl-dropdown-panel");
+    await checkIncompleteSubmit(page);
     await trigger.press("Enter");
     await pos(panel, 50).press("Enter");
     await heading(page, "Câu 50 / 50").waitFor();

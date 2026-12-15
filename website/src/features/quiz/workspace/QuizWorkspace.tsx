@@ -359,14 +359,10 @@ function Workspace({
                   </a>
                 )}
               </div>
-              {!compact && !result && !request && !locked && (
-                <p
-                  className="quiz-footer-validation"
-                  id={questionId + "-reason"}
-                >
-                  {t("workspaceRemaining", locale)}:{" "}
-                  {questions.length - answers.size}
-                </p>
+              {!compact && !request && !result && (!locked || showOverlay) && (
+                <span hidden id={questionId + "-reason"}>
+                  {t("quizSubmitIncomplete", locale)}
+                </span>
               )}
             </Footer>
           </footer>

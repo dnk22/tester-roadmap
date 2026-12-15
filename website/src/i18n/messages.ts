@@ -772,7 +772,6 @@ export const messages = {
   ],
   workspaceYes: ["Có", "Yes"],
   workspaceNo: ["Không", "No"],
-  workspaceRemaining: ["Số câu chưa trả lời", "Questions left"],
   quizBackToCatalog: ["Về bộ lọc ôn tập", "Back to quiz filters"],
   quizHistoryTitle: ["Lịch sử bài kiểm tra", "Quiz history"],
   quizHistoryEmpty: [

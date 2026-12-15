@@ -151,10 +151,6 @@
   justify-content: space-between;
   flex-wrap: wrap;
 }
-.qw-standard .quiz-footer-validation {
-  flex-basis: 100%;
-  text-align: end;
-}
 .qw-standard .quiz-carousel .tl-button {
   min-width: 44px;
 }
