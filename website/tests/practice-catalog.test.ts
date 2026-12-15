@@ -198,14 +198,9 @@ test("published routes use global slugs and detail reuses emitted Learning hrefs
     result.cards("vi"),
     "/practice/alpha/",
   );
-  assert.deepEqual(sidebar[0], {
-    type: "link",
-    label: "Tổng quan",
-    href: "/practice/",
-    current: false,
-  });
-  assert.ok(sidebar[1]?.type === "group" && sidebar[1].expanded);
-  const chapter = sidebar[1].entries[0];
+  assert.equal(sidebar.some((row) => row.type === "link"), false);
+  assert.ok(sidebar[0]?.type === "group" && sidebar[0].expanded);
+  const chapter = sidebar[0].entries[0];
   assert.ok(chapter?.type === "group" && chapter.expanded);
   assert.equal(
     chapter.entries.filter((row) => row.type === "link" && row.current).length,
