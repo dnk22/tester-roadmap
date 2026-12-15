@@ -31,15 +31,17 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-read -r api_port db_port shadow_port < <(python3 - <<'PY'
+# Allocate the published ports together so the disposable stack does not
+# fall back to a service's shared local default (e.g. Mailpit at 54324).
+read -r api_port db_port shadow_port studio_port smtp_ui_port analytics_port inspector_port < <(python3 - <<'PY'
 import socket
-sockets=[socket.socket() for _ in range(3)]
+sockets=[socket.socket() for _ in range(7)]
 for item in sockets:
     item.bind(('0.0.0.0', 0))
 print(' '.join(str(item.getsockname()[1]) for item in sockets))
 PY
 )
-for port in "$api_port" "$db_port" "$shadow_port"; do
+for port in "$api_port" "$db_port" "$shadow_port" "$studio_port" "$smtp_ui_port" "$analytics_port" "$inspector_port"; do
   [[ $port =~ ^[0-9]+$ && $port -gt 1024 ]]
 done
 cat > "$dir/supabase/config.toml" <<CONFIG
@@ -56,6 +58,18 @@ max_rows = 1000
 port = $db_port
 shadow_port = $shadow_port
 major_version = 17
+
+[studio]
+port = $studio_port
+
+[local_smtp]
+port = $smtp_ui_port
+
+[analytics]
+port = $analytics_port
+
+[edge_runtime]
+inspector_port = $inspector_port
 
 [db.seed]
 enabled = false
