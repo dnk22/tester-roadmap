@@ -32,3 +32,8 @@ Current source review identified potential note loss when confirmed submission c
 ## 5. Scope boundary
 
 System Observation design and Practice UI Design System approved. Technical contract/version decision, implementation task admission, actual UI/runtime acceptance and coordinated DEV publication remain pending. Do not modify active N01-LESSON-01-REFINEMENT or Quiz PR, other lesson content, scheduler or QA-PATROL. Later practices follow the shared standard after reference acceptance, with feature-specific objectives, requirements and assessment.
+
+
+## 6. Technical design and implementation admission (2026-12-15 ICT)
+
+PO approves [N01-SYSTEM-OBSERVATION-REFINEMENT Technical Design v1.0](n01-system-observation-technical-design.md), immutable blob b51bfbb313ef4f65f5cefeb6b523edce3fc2d62a. This supersedes the pending technical/version/admission wording above only for the specified scope. Practice/engine/draft codec version 2, structured report with explicit confirmation, independent NOTE save/skip and exact receipt, narrow forward backend validation/import migration, historical reads preserved. Mít may implement one scoped PR, including shared UI and isolated gallery, per execution queue. No hosted mutation, no self-merge; actual acceptance and coordinated publication pending.
