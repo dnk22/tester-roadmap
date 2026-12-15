@@ -12,9 +12,23 @@ difficulty: "beginner"
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+import {
+  Image,
+  Pointer,
+  AppWindow,
+  Settings,
+  Cpu,
+  ArrowRight,
+  ArrowLeftRight,
+} from "@lucide/astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
 
+<LearningCallout variant="scenario" locale="vi" icon={Image}>
+
 Hai người mở cùng một tệp ảnh trên hai thiết bị. Một người thấy ảnh ngay, người kia phải đợi vài giây. Phần cứng, hệ điều hành, ứng dụng hay tệp ảnh có liên quan không? Hiểu cách các thành phần phối hợp giúp bạn đặt câu hỏi đúng trước khi kết luận.
+
+</LearningCallout>
 
 ## Vì sao Tester cần biết?
 
@@ -34,9 +48,30 @@ Kiểm thử không chỉ là thao tác rồi so sánh kết quả. Thiết bị
 ## Bản đồ kiến thức
 
 <Figure caption="Mô hình giản lược cho hệ thống có hệ điều hành. Khi kiểm thử, ghi thao tác và bằng chứng ở môi trường cụ thể để người khác tái hiện.">
-  <div class="lc-flow">
-    Thao tác người dùng → Ứng dụng (chương trình, tiến trình) ↔ Dịch vụ hệ điều
-    hành (tài nguyên, tệp, quyền) ↔ Phần cứng (CPU, RAM, lưu trữ)
+  <div
+    class="lc-flow"
+    role="img"
+    aria-label="Thao tác người dùng gửi tới ứng dụng. Ứng dụng trao đổi hai chiều với dịch vụ hệ điều hành; dịch vụ hệ điều hành trao đổi hai chiều với phần cứng."
+  >
+    <div>
+      <Pointer aria-hidden="true" />
+      Thao tác người dùng
+    </div>
+    <ArrowRight aria-hidden="true" />
+    <div>
+      <AppWindow aria-hidden="true" />
+      Ứng dụng (chương trình, tiến trình)
+    </div>
+    <ArrowLeftRight aria-hidden="true" />
+    <div>
+      <Settings aria-hidden="true" />
+      Dịch vụ hệ điều hành (tài nguyên, tệp, quyền)
+    </div>
+    <ArrowLeftRight aria-hidden="true" />
+    <div>
+      <Cpu aria-hidden="true" />
+      Phần cứng (CPU, RAM, lưu trữ)
+    </div>
   </div>
 </Figure>
 

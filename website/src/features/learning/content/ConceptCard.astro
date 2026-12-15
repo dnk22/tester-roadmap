@@ -1,21 +1,38 @@
 ---
+import type { Monitor } from "@lucide/astro";
+
 interface Props {
   title: string;
   gloss?: string;
   glossLang?: "vi" | "en";
+  variant?: "default" | "illustrated" | "compact";
+  icon?: typeof Monitor;
+  example?: string;
 }
-const { title, gloss, glossLang } = Astro.props;
+const {
+  title,
+  gloss,
+  glossLang,
+  variant = "default",
+  icon: Icon,
+  example,
+} = Astro.props;
 ---
 
-<div class="lc-card">
-  <p>
-    <strong>{title}</strong>
-    {gloss && (
-      <>
-        {" "}
-        <span lang={glossLang}>({gloss})</span>
-      </>
+<div class:list={["lc-card", `lc-card-${variant}`]}>
+  <div class="lc-card-heading">
+    {Icon && (
+      <span class="lc-tile">
+        <Icon size={20} aria-hidden="true" />
+      </span>
     )}
-  </p>
-  <slot />
+    <p>
+      <strong>{title}</strong>
+      {gloss && <span lang={glossLang}>({gloss})</span>}
+    </p>
+  </div>
+  <div class="lc-card-body">
+    <slot />
+  </div>
+  {example && <p class="lc-card-example">{example}</p>}
 </div>

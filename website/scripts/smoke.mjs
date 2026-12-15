@@ -106,7 +106,7 @@ async function assertTitlePanel(page, customTitle, path) {
   }
 }
 
-async function assertConceptCardAlignment(page, go) {
+async function assertLearningBlockLayout(page, go) {
   const lesson = release.routes.find(
     (route) =>
       route.kind === "lesson" &&
@@ -114,6 +114,21 @@ async function assertConceptCardAlignment(page, go) {
   );
   if (!lesson) return;
   assert.equal((await go(lesson.path)).status(), 200);
+  const spacing = await page.locator(".lc-callout-mistake").evaluate((box) => {
+    const [header, misconception, correction] = box.children;
+    const gap = (before, after) =>
+      after.getBoundingClientRect().top - before.getBoundingClientRect().bottom;
+    return {
+      rem: parseFloat(getComputedStyle(document.documentElement).fontSize),
+      first: gap(header, misconception),
+      between: gap(misconception, correction),
+      labels: [misconception, correction].map((group) =>
+        gap(group.firstElementChild, group.lastElementChild),
+      ),
+    };
+  });
+  assert.ok(spacing.first >= spacing.rem && spacing.between >= spacing.rem);
+  assert.ok(spacing.labels.every((gap) => gap >= spacing.rem / 2));
   const grids = page.locator(".lc-concept-grid");
   assert.ok((await grids.count()) > 0);
   for (const grid of await grids.all()) {
@@ -124,6 +139,9 @@ async function assertConceptCardAlignment(page, go) {
           left,
           top,
           bottom,
+          bodyTop: card
+            .querySelector(".lc-card-body > :first-child")
+            .getBoundingClientRect().top,
           margin: getComputedStyle(card).marginBlock,
         };
       }),
@@ -140,6 +158,10 @@ async function assertConceptCardAlignment(page, go) {
         assert.ok(
           Math.abs(card.bottom - previous.bottom) < 1,
           "Same row: aligned bottoms",
+        );
+        assert.ok(
+          Math.abs(card.bodyTop - previous.bodyTop) < 1,
+          "Same row: descriptions align below wrapping headings",
         );
       }
     }
@@ -323,7 +345,7 @@ try {
       await page.emulateMedia({ colorScheme: "light" });
       await page.locator('html[data-theme="light"]').waitFor();
     }
-    await assertConceptCardAlignment(page, go);
+    await assertLearningBlockLayout(page, go);
     assert.deepEqual(errors, [], `runtime errors at width ${width}`);
     await context.close();
     console.log(

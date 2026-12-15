@@ -44,10 +44,27 @@ import LearningCallout from "../../../../../features/learning/content/LearningCa
 import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
 import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
-import Term from "../../../../../features/learning/Term.astro";
-import captureFlow from "../../../../../assets/learning/newbie/n01/capture-flow.svg";
+import {
+  Monitor,
+  Laptop,
+  Smartphone,
+  Camera,
+  Settings,
+  AppWindow,
+  Cpu,
+  ArrowLeftRight,
+  Pointer,
+  Eye,
+  HardDrive,
+  Search,
+  MessageCircleQuestionMark,
+} from "@lucide/astro";
+
+<LearningCallout variant="scenario" icon={Camera} locale="vi">
 
 Bạn chạm nút chụp ảnh trên điện thoại. Cảm biến nhận ánh sáng, hệ thống xử lý tín hiệu, ứng dụng hiện ảnh xem trước và có thể lưu ảnh để mở lại. Một thao tác quen thuộc giúp ta nhìn ra vai trò khác nhau của các thành phần trong máy tính.
+
+</LearningCallout>
 
 <LearningBlock kind="objectives" locale="vi" id="muc-tieu-bai-hoc">
 
@@ -67,19 +84,38 @@ Thiết bị hoặc hệ thống thực hiện chỉ dẫn của chương trình
 </Definition>
 
 <ConceptGrid>
-  <ConceptCard title="Máy tính để bàn" gloss="Desktop" glossLang="en">
-    <p>Máy để tại một vị trí, chẳng hạn máy bạn dùng để mở và chỉnh sửa ảnh.</p>
+  <ConceptCard
+    variant="illustrated"
+    icon={Monitor}
+    title="Máy tính để bàn"
+    gloss="Desktop"
+    glossLang="en"
+  >
+
+Máy để tại một vị trí, chẳng hạn máy bạn dùng để mở và chỉnh sửa ảnh.
+
   </ConceptCard>
-  <ConceptCard title="Máy tính xách tay" gloss="Laptop" glossLang="en">
-    <p>
-      Máy có thể mang theo; màn hình và bàn phím thường tích hợp trong cùng
-      thiết bị.
-    </p>
+  <ConceptCard
+    variant="illustrated"
+    icon={Laptop}
+    title="Máy tính xách tay"
+    gloss="Laptop"
+    glossLang="en"
+  >
+
+Máy có thể mang theo; màn hình và bàn phím thường tích hợp trong cùng thiết bị.
+
   </ConceptCard>
-  <ConceptCard title="Điện thoại thông minh" gloss="Smartphone" glossLang="en">
-    <p>
-      Máy tính cầm tay có thể chạy ứng dụng, xử lý tín hiệu camera và lưu ảnh.
-    </p>
+  <ConceptCard
+    variant="illustrated"
+    icon={Smartphone}
+    title="Điện thoại thông minh"
+    gloss="Smartphone"
+    glossLang="en"
+  >
+
+Máy tính cầm tay có thể chạy ứng dụng, xử lý tín hiệu camera và lưu ảnh.
+
   </ConceptCard>
 </ConceptGrid>
 
@@ -122,26 +158,54 @@ Các chương trình, chỉ dẫn và thành phần liên quan giúp hệ thốn
 </Definition>
 
 <ConceptGrid>
-  <ConceptCard title="Phần mềm hệ thống" gloss="System software" glossLang="en">
-    <p>
-      Quản lý và hỗ trợ hoạt động của hệ thống. Hệ điều hành là ví dụ: Windows,
-      macOS, Android, iOS.
-    </p>
+  <ConceptCard
+    variant="compact"
+    icon={Settings}
+    title="Phần mềm hệ thống"
+    gloss="System software"
+    glossLang="en"
+    example="Hệ điều hành: Windows, macOS, Android, iOS."
+  >
+
+Quản lý và hỗ trợ hoạt động của hệ thống.
+
   </ConceptCard>
   <ConceptCard
+    variant="compact"
+    icon={AppWindow}
     title="Phần mềm ứng dụng"
     gloss="Application software"
     glossLang="en"
+    example="Ví dụ: Chrome, Word, Camera và Zalo."
   >
-    <p>Giúp người dùng làm việc cụ thể. Ví dụ: Chrome, Word, Camera và Zalo.</p>
+
+Giúp người dùng làm việc cụ thể.
+
   </ConceptCard>
 </ConceptGrid>
 
 Hai nhóm trên là cách làm quen, không phải toàn bộ cách phân loại. Chẳng hạn, còn có công cụ lập trình và phần mềm nhúng.
 
 <Figure caption="Mô hình khái niệm của một điện thoại thông thường; không phải mọi hệ thống đều có cùng kiến trúc.">
-  <div class="lc-flow">
-    Ứng dụng Camera ↔ Dịch vụ hệ điều hành ↔ Cảm biến, bộ xử lý và bộ nhớ
+  <div
+    class="lc-flow"
+    role="img"
+    aria-label="Ứng dụng Camera trao đổi hai chiều với dịch vụ hệ điều hành. Dịch vụ này trao đổi hai chiều với phần cứng."
+  >
+    <div>
+      <Camera aria-hidden="true" />
+      Ứng dụng Camera
+    </div>
+    <ArrowLeftRight aria-hidden="true" />
+    <div>
+      <Settings aria-hidden="true" />
+      Dịch vụ hệ điều hành
+    </div>
+    <ArrowLeftRight aria-hidden="true" />
+    <div>
+      <Cpu aria-hidden="true" />
+      Phần cứng: cảm biến, bộ xử lý và bộ nhớ
+    </div>
   </div>
 </Figure>
 
@@ -170,28 +234,58 @@ Hãy phân biệt theo vai trò trong tình huống. Bản thân chương trình
 
 ## 5. Máy tính xử lý thông tin như thế nào?
 
-<Figure
-  image={{
-    src: captureFlow.src,
-    width: 360,
-    height: 252,
-    alt: "Bốn vai trò trong ví dụ chụp ảnh: chạm và nhận ánh sáng, xử lý tín hiệu, xem trước và ghi tệp để mở lại.",
-  }}
-  caption="Tách bốn vai trò để dễ quan sát; không coi đây là thứ tự bắt buộc."
-/>
+<ConceptGrid>
+  <ConceptCard
+    variant="compact"
+    icon={Pointer}
+    title="Đầu vào"
+    gloss="Input"
+    glossLang="en"
+  >
 
-1. **Đầu vào** (<Term term="Input" locale="vi" />): bạn chạm nút chụp, cảm biến nhận ánh sáng.
-2. **Xử lý** (<Term term="Processing" locale="vi" />): thiết bị chuyển tín hiệu thành ảnh và có thể điều chỉnh độ sáng hoặc màu.
-3. **Đầu ra** (<Term term="Output" locale="vi" />): ứng dụng cung cấp kết quả, chẳng hạn hiện ảnh xem trước.
-4. **Lưu trữ** (<Term term="Storage" locale="vi" />): hệ thống ghi ảnh thành tệp có thể mở lại, nếu lưu thành công.
+Tiếp nhận thao tác hoặc dữ liệu: bạn chạm nút chụp, cảm biến nhận ánh sáng.
+
+  </ConceptCard>
+  <ConceptCard
+    variant="compact"
+    icon={Cpu}
+    title="Xử lý"
+    gloss="Processing"
+    glossLang="en"
+  >
+
+Thực hiện chỉ dẫn để chuyển tín hiệu thành ảnh và có thể điều chỉnh độ sáng hoặc màu.
+
+  </ConceptCard>
+  <ConceptCard
+    variant="compact"
+    icon={Eye}
+    title="Đầu ra"
+    gloss="Output"
+    glossLang="en"
+  >
+
+Cung cấp kết quả, chẳng hạn ứng dụng hiện ảnh xem trước.
+
+  </ConceptCard>
+  <ConceptCard
+    variant="compact"
+    icon={HardDrive}
+    title="Lưu trữ"
+    gloss="Storage"
+    glossLang="en"
+  >
+
+Giữ dữ liệu để sử dụng lại: hệ thống ghi ảnh thành tệp có thể mở lại nếu lưu thành công.
+
+  </ConceptCard>
+</ConceptGrid>
 
 Các vai trò có thể chồng lấn, lặp lại hoặc diễn ra theo thứ tự khác. Không phải thao tác nào cũng tạo tệp.
 
-<LearningCallout variant="mistake" locale="vi">
+<LearningCallout variant="mistake" locale="vi" misconception="Thấy ảnh xem trước nghĩa là ảnh đã được lưu.">
 
-**Nhầm:** Thấy ảnh xem trước nghĩa là ảnh đã được lưu.
-
-**Kiểm tra lại:** Rời màn hình chụp rồi thử mở ảnh mẫu từ nơi lưu theo yêu cầu. Mở được chỉ xác nhận bạn đọc lại được ảnh ở lần thử đó. Nếu thất bại, riêng hiện tượng này chưa xác định được nguyên nhân.
+Rời màn hình chụp rồi thử mở ảnh mẫu từ nơi lưu theo yêu cầu. Mở được chỉ xác nhận bạn đọc lại được ảnh ở lần thử đó. Nếu thất bại, riêng hiện tượng này chưa xác định được nguyên nhân.
 
 </LearningCallout>
 
@@ -199,7 +293,26 @@ Các vai trò có thể chồng lấn, lặp lại hoặc diễn ra theo thứ t
 
 <LearningCallout variant="tester" locale="vi">
 
-Giả sử thấy ảnh xem trước nhưng không tìm được ảnh mới khi mở lại thư viện. **“Camera bị hỏng”** là kết luận chưa có đủ bằng chứng. **“Sau khi chụp, ứng dụng hiển thị ảnh xem trước nhưng khi mở lại thư viện không thấy ảnh mới”** là điều người khác có thể kiểm tra.
+<ConceptGrid>
+  <ConceptCard
+    variant="compact"
+    icon={MessageCircleQuestionMark}
+    title="Kết luận chưa đủ bằng chứng"
+  >
+
+“Camera bị hỏng.”
+
+  </ConceptCard>
+  <ConceptCard
+    variant="compact"
+    icon={Search}
+    title="Ghi nhận có thể kiểm chứng"
+  >
+
+“Sau khi chụp, ứng dụng hiển thị ảnh xem trước nhưng khi mở lại thư viện không thấy ảnh mới.”
+
+  </ConceptCard>
+</ConceptGrid>
 
 </LearningCallout>
 

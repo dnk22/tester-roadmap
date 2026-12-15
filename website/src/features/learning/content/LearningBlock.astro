@@ -18,7 +18,11 @@ const label = t(
 );
 ---
 
-<section class="lc-block" aria-labelledby={id} lang={locale}>
+<section
+  class:list={["lc-block", `lc-block-${kind}`]}
+  aria-labelledby={id}
+  lang={locale}
+>
   <h2 id={id}>
     <Icon size={20} aria-hidden="true" /> {label}
   </h2>
