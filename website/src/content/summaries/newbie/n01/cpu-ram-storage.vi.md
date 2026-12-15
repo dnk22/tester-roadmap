@@ -10,7 +10,7 @@ version: 1
 
 ## Tổng quan và mục tiêu
 
-Hai lần mở cùng một bộ ảnh trên cùng máy, một lần mất 3 giây và một lần mất 11 giây. Sự chênh lệch là điều đo được; chưa đủ để nói máy thiếu RAM hay CPU quá chậm. Bài này giúp bạn:
+Cùng máy, một bộ ảnh mở trong 3 giây ở lần A và 11 giây ở lần B. Đo được chênh lệch chưa phải đã biết nguyên nhân. Bài này giúp bạn:
 
 - Phân biệt CPU, RAM và thiết bị lưu trữ theo việc chúng làm.
 - Đọc số liệu CPU, bộ nhớ, dung lượng trống và hoạt động đọc/ghi.
@@ -33,13 +33,13 @@ Hai lần mở cùng một bộ ảnh trên cùng máy, một lần mất 3 giâ
 | Ổ 256 GB, còn 4 GB                 | 256 GB là dung lượng tổng; khoảng 4 GB còn chứa thêm được.            |
 | Đang đọc và ghi nhiều khi chép ảnh | Ổ đang hoạt động; không có nghĩa ổ sắp đầy.                           |
 
-Đọc số theo phạm vi mà công cụ hiển thị. Chỉ báo **memory pressure (áp lực bộ nhớ)** trên macOS phản ánh mức độ hệ thống đáp ứng nhu cầu bộ nhớ, không phải ngưỡng cố định của phần trăm RAM. Một lần thấy RAM dùng nhiều mà thao tác vẫn phản hồi bình thường không chứng minh thiếu RAM.
+Đọc số theo phạm vi mà công cụ hiển thị. Chỉ báo **memory pressure (áp lực bộ nhớ)** trên macOS phản ánh mức độ hệ thống đáp ứng nhu cầu bộ nhớ, không phải ngưỡng cố định của phần trăm RAM. RAM dùng nhiều không tự chứng minh thiếu RAM.
 
 ## 3. Ghi bằng chứng theo thời điểm
 
 Để so sánh, giữ cùng máy, ứng dụng, bộ ảnh mẫu và thao tác. Ghi lúc bắt đầu, lúc ảnh sẵn sàng, hoạt động nền quan sát được và các chỉ số lấy quanh cùng thời điểm. Tách những gì đã thấy khỏi điều chưa biết.
 
-Ví dụ minh họa: lần A mở bộ ảnh trong 3 giây. Lần B mất 11 giây, và công cụ cũng hiển thị hoạt động đọc/ghi tăng lúc đó. Hai hiện tượng trùng thời điểm, nhưng chưa chỉ ra nguyên nhân. Có thể lặp lại khi không sao chép tệp nền và ghi các điều kiện khác biệt; không thay nhiều điều kiện cùng lúc rồi gán kết quả cho một điều kiện.
+Ví dụ minh họa: lần A mở bộ ảnh trong 3 giây. Lần B mất 11 giây, và công cụ cũng hiển thị hoạt động đọc/ghi tăng lúc đó. Đó là hai dấu hiệu cùng lúc, chưa rõ nguyên nhân. Thử lại khi không chép tệp nền, giữ nguyên mọi điều kiện khác có thể kiểm soát.
 
 Khi ổ gần đầy và xuất tệp báo lỗi, ghi thao tác, dung lượng trống tại thời điểm đó và thông báo thực tế. Không suy ra ổ hỏng hoặc bảo đảm thao tác sẽ thất bại chỉ vì thấy một con số thấp.
 
@@ -52,6 +52,4 @@ Khi ổ gần đầy và xuất tệp báo lỗi, ghi thao tác, dung lượng t
 ## Tài liệu tham khảo
 
 - [IBM — What is computer hardware?](https://www.ibm.com/think/topics/hardware): vai trò của linh kiện vật lý.
-- [Apple — View CPU activity](https://support.apple.com/guide/activity-monitor/view-cpu-activity-actmntr43452/mac): phạm vi chỉ số CPU trên macOS.
-- [Apple — View memory usage](https://support.apple.com/en-euro/guide/activity-monitor/actmntr1004/mac): ý nghĩa của áp lực bộ nhớ.
-- [Apple — View disk activity](https://support.apple.com/en-my/guide/activity-monitor/actmntr1005/mac): các phép đo đọc và ghi.
+- Apple Activity Monitor: [CPU](https://support.apple.com/guide/activity-monitor/view-cpu-activity-actmntr43452/mac), [áp lực bộ nhớ](https://support.apple.com/en-euro/guide/activity-monitor/actmntr1004/mac) và [hoạt động ổ lưu trữ](https://support.apple.com/en-my/guide/activity-monitor/actmntr1005/mac).
