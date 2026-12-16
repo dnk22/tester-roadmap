@@ -49,12 +49,11 @@ export async function runQuizDbRuntimeJourney({
         };
         page.on("pageerror", (error) => errors.push(String(error)));
         page.on("request", registerCall);
-        const quizUrl = preview.url + "/quizzes/workspace/";
+        const quizPath = "/quizzes/workspace/?mode=RANDOM";
+        const quizUrl = preview.url + quizPath;
         if (account) {
           await page.goto(
-            preview.url +
-              "/login/?returnTo=" +
-              encodeURIComponent("/quizzes/workspace/"),
+            preview.url + "/login/?returnTo=" + encodeURIComponent(quizPath),
           );
           await page.locator("#auth-email").fill(email);
           await page.locator("#auth-password").fill(password);
