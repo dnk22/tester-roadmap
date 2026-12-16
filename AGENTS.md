@@ -179,3 +179,8 @@ Follow [CP v2.1](sources/specifications/content-architecture/content-production-
 ### PO decision — DB-authoritative Quiz runtime (2026-12-16 ICT)
 
 Follow [QR-01–04 / QB-RUNTIME-01](sources/specifications/quiz-db-runtime-simplification.md). Quiz availability depends on actual published DB questions, not Git/FE manifest equality. Remove global Quiz compatibility gates from FE and Quiz RPCs; keep per-question/assignment correctness and publication safety. Existing non-Quiz contracts remain; no hosted mutation or blanket task admission. SYNC-01/02 remain separate publication work.
+
+
+### PO decision — canonical question import commands (2026-12-16 ICT)
+
+Follow [SYNC v1.1 / QI-01 / SYNC-02.1–02.2](sources/specifications/dev-content-publication-automation.md). All official question content is in root question-bank/; content edits use import, not migrations. One package CLI (`pnpm questions:validate`, `pnpm questions:import --target local|dev`, optional `--dry-run`) scans canonical files and owns delta/dry-run/transaction/verification; the trusted DEV workflow calls that same implementation. Order QB-RUNTIME-01 then SYNC-02.1 then SYNC-02.2; SYNC-01 full registry blocker is not a source dependency. Actual hosted publication still requires reviewed integrated/deployed QR runtime and target/dependency/credential gates. No auto migration, FE rebuild or global digest match for compatible question-only updates; non-Quiz rules unchanged. Do not duplicate/interrupt current claims.
