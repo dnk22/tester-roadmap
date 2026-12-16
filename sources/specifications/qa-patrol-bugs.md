@@ -59,3 +59,14 @@
 - Actual result: Cả ba luồng báo “Nội dung chưa đồng bộ. Chưa thể bắt đầu.”; không vào được câu đầu. Ôn tập hiển thị số câu “—” và vô hiệu hóa “Bắt đầu ôn tập”. Khác QA-0003, trạng thái này không tự hết trong các lượt thử.
 - Reproduction: 2/2 trên mỗi luồng, kể cả sau tải lại hoặc chọn “Đọc lại”.
 - Evidence: Thông báo và trạng thái nút quan sát trực tiếp trong Chrome; không kiểm thử tài khoản đăng nhập hoặc thiết bị di động.
+
+### QA-0005 — Bài thực hành báo đang xác minh số câu hỏi khi tải
+- Found: 16/12/2026, 08:12–08:14 ICT; Hosted DEV `baed5084deff697858939bb7483d845d900caaf0`, deployment `dpl_G7UwGSFKgAey75gn67745yPCNce3`.
+- Area / URL: [Quan sát hệ thống trước khi kết luận](https://tester-lab-dev.vercel.app/practice/n01-system-observation/).
+- Environment: Chrome desktop 1363 × 936, VI, sáng, Guest.
+- Severity: Low.
+- Steps to reproduce: Mở bài thực hành và tải lại, quan sát trạng thái trong “Không gian thực hành” trước khi phiếu hiện ra. Nếu đã lưu một lượt, có thể thử thêm “Lịch sử thực hành” → “Xem kết quả”.
+- Expected result: Nếu cần hiển thị trạng thái chờ, thông báo mô tả việc tải bài hoặc kết quả thực hành, không đề cập đến đếm câu hỏi.
+- Actual result: Cây trợ năng thoáng hiển thị “Đang xác minh số câu hỏi…”. Thông báo tự mất, sau đó hiện phiếu quan sát hoặc kết quả 9/9 mục hợp lệ. Bài thực hành không có câu hỏi trắc nghiệm và việc hoàn thành vẫn dùng được.
+- Reproduction: 4/4 lần tải lại, 1/2 lần quan sát khi mở kết quả từ lịch sử.
+- Evidence: Chuỗi trên được quan sát với vai trò `status` trong cây trợ năng Chrome. Không đo thời lượng hiển thị.
