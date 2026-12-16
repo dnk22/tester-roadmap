@@ -33,22 +33,23 @@ export default function ToastHost({ locale }: { locale: Locale }) {
     const container = region.current;
     if (!container) return;
     function position() {
-      const top = Math.max(
-        0,
-        ...Array.from(document.querySelectorAll("[data-toast-avoid-top]"), (el) =>
-          el.getBoundingClientRect().bottom + 8,
-        ),
-      );
-      const end = Math.max(
-        0,
-        ...Array.from(document.querySelectorAll("[data-toast-avoid-end]"), (el) => {
-          const rect = el.getBoundingClientRect();
-          // Ignore hidden or stacked regions where a side lane cannot fit.
-          return rect.width && rect.height && rect.left >= 380
-            ? document.documentElement.clientWidth - rect.left + 12
-            : 0;
-        }),
-      );
+      let top = 0;
+      let end = 0;
+      const stack = container?.querySelector("[data-sonner-toaster]");
+      const width = stack?.getBoundingClientRect().width ?? 0;
+      for (const el of document.querySelectorAll("[data-toast-avoid-top]")) {
+        const rect = el.getBoundingClientRect();
+        if (rect.width && rect.height) top = Math.max(top, rect.bottom + 8);
+      }
+      for (const el of document.querySelectorAll("[data-toast-avoid-end]")) {
+        const rect = el.getBoundingClientRect();
+        // Leave room for the actual toast width and viewport edge spacing.
+        if (width && rect.width && rect.height && rect.left >= width + 36)
+          end = Math.max(
+            end,
+            document.documentElement.clientWidth - rect.left + 12,
+          );
+      }
       container?.style.setProperty("--tl-toast-avoid-top", top + "px");
       container?.style.setProperty("--tl-toast-avoid-end", end + "px");
     }

@@ -66,7 +66,7 @@ import FeedbackProbe from "../../fixtures/quiz-integration/FeedbackProbe.tsx";
     const cards = page.locator("[data-sonner-toast]");
     const stack = page.locator("[data-sonner-toaster]");
     const gate = Promise.withResolvers();
-    await page.route(/\/mountToastHost\..+\.js$/u, async (route) => {
+    await page.route(/\/toastRuntime\..+\.js$/u, async (route) => {
       await gate.promise;
       await route.continue();
     });
@@ -140,6 +140,29 @@ import FeedbackProbe from "../../fixtures/quiz-integration/FeedbackProbe.tsx";
     // not disappear merely because the user is reading the error.
     await page.waitForTimeout(10500);
     await expect(dismiss).toBeFocused();
+
+    // The shared host must use layout geometry, not a Quiz-specific offset.
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.evaluate(() => {
+      const marker = document.createElement("div");
+      marker.dataset.toastAvoidEnd = "";
+      marker.style.cssText =
+        "position:fixed;top:0;right:0;width:280px;height:120px";
+      document.body.append(marker);
+      window.dispatchEvent(new Event("resize"));
+    });
+    const marker = page.locator("[data-toast-avoid-end]");
+    await expect
+      .poll(async () => {
+        const toast = await cards.first().boundingBox();
+        const protectedArea = await marker.boundingBox();
+        return (
+          !!toast &&
+          !!protectedArea &&
+          toast.x + toast.width <= protectedArea.x
+        );
+      })
+      .toBe(true);
     await page.goto(url + "/");
     await expect(page.locator("[data-toast-host]")).toHaveCount(1);
     await expect(host).toHaveCount(0);
@@ -148,7 +171,7 @@ import FeedbackProbe from "../../fixtures/quiz-integration/FeedbackProbe.tsx";
       await page.evaluate(() =>
         performance
           .getEntriesByType("resource")
-          .every((entry) => !/mountToastHost|ToastHost|sonner/i.test(entry.name)),
+          .every((entry) => !/toastRuntime|mountToastHost|ToastHost|sonner/i.test(entry.name)),
       ),
     );
     assert.deepEqual(errors, []);
