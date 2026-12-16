@@ -117,3 +117,27 @@
   color: var(--tl-error);
   font-weight: 600;
 }
+.quiz-placeholder {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+.quiz-placeholder > [aria-hidden] {
+  block-size: var(--tl-control-height);
+  background: var(--tl-border);
+  border-radius: var(--tl-radius-md);
+}
+.quiz-placeholder > [aria-hidden]:nth-child(2) {
+  inline-size: min(100%, 10rem);
+}
+.lesson-quiz-start .quiz-placeholder {
+  justify-items: center;
+}
+
+.quiz-placeholder .sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

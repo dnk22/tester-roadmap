@@ -49,6 +49,7 @@ type Props = {
   attempts?: AttemptControls;
   workspaceEntry?: boolean;
   opening?: boolean;
+  initializing?: boolean;
   failure?: MessageKey;
   dismissFailure?: () => void;
 } & (
@@ -68,6 +69,7 @@ export default function QuizCatalog({
   ownerEpoch,
   attempts,
   opening,
+  initializing,
   failure,
   dismissFailure,
   workspaceEntry,
@@ -96,16 +98,22 @@ export default function QuizCatalog({
     };
   }, [reader, opening]);
 
+  // Displayed facts are reusable only across refreshes of this exact view.
+  const context = useMemo(
+    () => ({ reader, attempts, selection, mode, ownerEpoch, locale }),
+    [reader, attempts, selection, mode, ownerEpoch, locale],
+  );
   const intent = useMemo(
     () =>
       selection?.ok && reader
-        ? { reader, scope: selection.scope, mode, ownerEpoch, epoch }
+        ? { reader, scope: selection.scope, mode, context }
         : null,
-    [selection, reader, mode, ownerEpoch, epoch, failure],
+    [context, epoch, failure],
   );
   const [accepted, setAccepted] = useState<{
     intent: NonNullable<typeof intent>;
     result: TargetDataResult<CatalogReading>;
+    eligible?: number;
   } | null>(null);
 
   useEffect(() => {
@@ -132,7 +140,17 @@ export default function QuizCatalog({
           result.value.scope.scopeId !== intent.scope.scopeId)
       )
         result = { ok: false, reason: "CONTENT_VERSION_MISMATCH" };
-      setAccepted({ intent, result });
+      setAccepted((previous) => ({
+        intent,
+        result,
+        eligible: result.ok
+          ? result.value.eligible
+          : (result.reason === "NETWORK_ERROR" ||
+                result.reason === "RATE_LIMITED") &&
+              previous?.intent.context === context
+            ? previous.eligible
+            : undefined,
+      }));
     })();
     return () => controller.abort();
   }, [intent]);
@@ -147,9 +165,10 @@ export default function QuizCatalog({
             mode,
           } as const)
         : undefined,
-    [selection, attempts, mode, ownerEpoch, epoch, failure],
+    [context, epoch, failure],
   );
   const [saved, setSaved] = useState<{
+    context: typeof context;
     intent: QuizCatalogResume;
     result: TargetDataResult<SavedDraft | null>;
   }>();
@@ -159,11 +178,12 @@ export default function QuizCatalog({
     void attempts
       .saved(resumeIntent)
       .then((result) => {
-        if (current) setSaved({ intent: resumeIntent, result });
+        if (current) setSaved({ context, intent: resumeIntent, result });
       })
       .catch(() => {
         if (current)
           setSaved({
+            context,
             intent: resumeIntent,
             result: { ok: false, reason: "INTERNAL_ERROR" },
           });
@@ -178,11 +198,16 @@ export default function QuizCatalog({
 
   const data = accepted?.intent === intent ? accepted?.result : undefined;
   const availability = data?.ok ? data.value : undefined;
-  const counts = catalogCountChoices(
-    availability?.eligible,
-    mode,
-    preferredCount,
-  );
+  // A refresh can keep the last paint for the same owner/scope. Only the
+  // exact intent above is ever used for Start/Resume or preference changes.
+  const displayedEligible =
+    accepted?.intent.context === context ? accepted.eligible : undefined;
+  const displayedDraft =
+    currentDraft ??
+    (!draftStatus && saved?.context === context && saved.result.ok
+      ? saved.result.value
+      : undefined);
+  const counts = catalogCountChoices(displayedEligible, mode, preferredCount);
   // Loading is not a new reading. Commit a fallback only when confirmed,
   // so increasing the scope later cannot resurrect a discarded choice.
   useEffect(() => {
@@ -192,19 +217,21 @@ export default function QuizCatalog({
   const invalid = selection?.ok === false;
   const stateMessage: MessageKey | undefined = invalid
     ? "catalogInvalid"
-    : !reader
-      ? "canonicalQuizUnavailable"
-      : !selection || (intent && !data)
-        ? "catalogLoading"
-        : data?.ok === false
-          ? data.reason === "CONTENT_VERSION_MISMATCH"
-            ? "catalogStale"
-            : data.reason === "CONTENT_NOT_READY"
-              ? "catalogContentNotReady"
-              : "catalogUnavailable"
-          : availability?.eligible === 0
-            ? "catalogEmpty"
-            : undefined;
+    : initializing
+      ? "catalogLoading"
+      : !reader
+        ? "canonicalQuizUnavailable"
+        : !selection || (intent && !data)
+          ? "catalogLoading"
+          : data?.ok === false
+            ? data.reason === "CONTENT_VERSION_MISMATCH"
+              ? "catalogStale"
+              : data.reason === "CONTENT_NOT_READY"
+                ? "catalogContentNotReady"
+                : "catalogUnavailable"
+            : availability?.eligible === 0
+              ? "catalogEmpty"
+              : undefined;
 
   const blocked = opening
     ? "setupOpening"
@@ -269,7 +296,7 @@ export default function QuizCatalog({
           primary();
         }}
       >
-        <div className="qs-config" inert={opening || undefined}>
+        <div className="qs-config" inert={opening || initializing || undefined}>
           <section className="tl-card">
             <div className="qs-heading">
               <h2>
@@ -306,7 +333,8 @@ export default function QuizCatalog({
               dismissFailure?.();
               setMode(next);
             }}
-            disabled={!selection?.ok}
+            disabled={!selection?.ok || !!initializing}
+            countsDisabled={!availability}
             counts={counts}
             onCount={(next) => {
               dismissFailure?.();
@@ -315,14 +343,22 @@ export default function QuizCatalog({
           />
         </div>
         <SetupSummary
-          {...{ locale, selection, taxonomy, mode, opening, failure, blocked }}
+          {...{ locale, selection, taxonomy, mode, opening, blocked }}
+          refreshing={!!displayedDraft && !currentDraft}
+          failure={
+            failure === "quizNeedsConnection" || failure === "quizRateLimited"
+              ? undefined
+              : failure
+          }
           total={counts.total}
-          eligible={availability?.eligible}
-          draft={currentDraft ?? undefined}
+          eligible={displayedEligible}
+          draft={displayedDraft ?? undefined}
           retry={
-            data?.ok === false || draftStatus?.ok === false
-              ? () => setEpoch((value) => value + 1)
-              : undefined
+            !reader && !initializing
+              ? () => location.reload()
+              : data?.ok === false || draftStatus?.ok === false
+                ? () => setEpoch((value) => value + 1)
+                : undefined
           }
           onReplace={start}
         />

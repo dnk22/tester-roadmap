@@ -166,6 +166,7 @@ try {
       await workspace(page).getByText("Chính xác.", { exact: true }).count(),
       0,
     );
+    const submitBox = await action(page, "Nộp bài").boundingBox();
     await action(page, "Nộp bài").evaluate((element) => {
       element.click();
       element.click();
@@ -175,13 +176,18 @@ try {
       .getByText("Đang nộp bài…")
       .waitFor();
     assert.equal(await action(page, "Nộp bài").isDisabled(), true);
-    await workspace(page).getByRole("alert").waitFor();
+    const failedSubmit = page
+      .locator('[data-sonner-toast][data-type="error"]')
+      .filter({ hasText: "Chưa nộp được bài." });
+    await expect(failedSubmit).toHaveCount(1);
+    assert.deepEqual(await action(page, "Nộp bài").boundingBox(), submitBox);
+    assert.equal(await workspace(page).getByRole("alert").count(), 0);
     assert.equal(
       await page.locator("[data-fixture-submissions]").textContent(),
       "Fixture submissions: 1",
     );
     assert.equal(await option(page, "two").isChecked(), true);
-    await action(page, "Thử nộp lại").click();
+    await action(page, "Nộp bài").click();
     await heading(page, "Kết quả bài kiểm tra").waitFor();
     await workspace(page).getByText("Chính xác.", { exact: true }).waitFor();
     assert.equal(
@@ -189,8 +195,8 @@ try {
       "Fixture submissions: 2",
     );
     await action(page, "Làm lượt mới").click();
-    await workspace(page)
-      .getByRole("alert")
+    await page
+      .locator('[data-sonner-toast][data-type="error"]')
       .getByText("Chưa mở được lượt mới. Kết quả vẫn còn.")
       .waitFor();
     await action(page, "Làm lượt mới").click();
