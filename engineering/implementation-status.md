@@ -367,3 +367,9 @@ Existing publication pipeline remains authoritative; these are a bounded correct
 ## PO governance amendment — MA-02 capacity (2026-12-16 ICT)
 
 [MA v1.2](multi-agent-execution-protocol.md) approved blob `e4b2b6e2f1bbb4edef806e19d5b94dc5881a8bc7` supersedes former one-child global limits in all active and future parent records (including UI-FEEDBACK-01 and N01-LESSON-STANDARDIZATION). Up to three live internal children across TesterLab, actual authorized capability and safe isolation permitting; narrower QA-PATROL single-test-child limit retained. Existing immutable approved task revisions, statuses, priority, scope, parent concurrency, branch/PR and quality gates are unchanged. Adopt at next safe checkpoint. Do not duplicate tasks or workers; no new external/paid services or unapproved models.
+
+## PO-approved Quiz DB runtime simplification (2026-12-16 ICT)
+
+| ID | Status | Spec / revision | Depends on | Evidence / next action |
+| --- | --- | --- | --- | --- |
+| QB-RUNTIME-01 | APPROVED | [Quiz DB Runtime Simplification v1.0](../sources/specifications/quiz-db-runtime-simplification.md) QR-01–04 | Existing Quiz Engine and QS/QW integrated; no dependency on SYNC-01/02 | Mít sole owner, claim after safe current-task handoff; one branch `fix/quiz-db-runtime` and one PR to dev. DB-only runtime Question Bank; remove global FE/DB digest/schema gate in Quiz FE and relevant RPC contracts incl Guest grade and Account create. Preserve question version/snapshot/security and scoped assessment correctness. Actual disposable DB/browser and exact CI; coordinated forward migration plan; no hosted mutation, publication, self-merge or PROD. Return IN_REVIEW. |

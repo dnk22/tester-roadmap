@@ -175,3 +175,7 @@ Read [current Multi-Agent Execution Protocol](engineering/multi-agent-execution-
 ### PO-approved content quality refinement — CP v2.1 (2026-12-16 ICT)
 
 Follow [CP v2.1](sources/specifications/content-architecture/content-production-workflow.md) REF-01–04, PED-01–04, VIS-01–02, SUM-01, EDU-01–10 and [LS v1.2](sources/specifications/n01-lesson-standardization.md) for existing #42. Latest rules supersede conflicting v2.0 depth and research-artifact wording: Summary is a concise research-derived recall aid, detailed teaching belongs in MDX; curated learner end references (2–3 preferred, max 5), language preference, sparse optional inline links; internal research notes optional, factual verification required. Actual QA evidence may be delivered directly to PO, not necessarily attached to PR. Current MA capacity and existing scope/approval gates remain; no blanket retrofit or new component/parent authority.
+
+### PO decision — DB-authoritative Quiz runtime (2026-12-16 ICT)
+
+Follow [QR-01–04 / QB-RUNTIME-01](sources/specifications/quiz-db-runtime-simplification.md). Quiz availability depends on actual published DB questions, not Git/FE manifest equality. Remove global Quiz compatibility gates from FE and Quiz RPCs; keep per-question/assignment correctness and publication safety. Existing non-Quiz contracts remain; no hosted mutation or blanket task admission. SYNC-01/02 remain separate publication work.
