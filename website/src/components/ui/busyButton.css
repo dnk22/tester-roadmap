@@ -1,0 +1,30 @@
+[data-busy-button] {
+  position: relative;
+}
+[data-button-label] {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: inherit;
+}
+[data-busy-button][aria-busy="true"] > [data-button-label] {
+  opacity: 0;
+}
+[data-button-spinner] {
+  position: absolute;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-button-spinner] {
+    animation: tl-busy-spin 800ms linear infinite;
+  }
+}
+@keyframes tl-busy-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

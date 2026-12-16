@@ -24,3 +24,13 @@ export function quizAttemptMessage(reason: TargetDataError): MessageKey {
       return "quizSubmitError";
   }
 }
+
+export function endsQuizAssignment(reason?: TargetDataError) {
+  return (
+    reason === "ASSIGNMENT_EXPIRED" ||
+    reason === "ASSIGNMENT_REVOKED" ||
+    reason === "ASSIGNMENT_UNAVAILABLE" ||
+    reason === "CONTENT_NOT_FOUND" ||
+    reason === "CONTENT_VERSION_MISMATCH"
+  );
+}

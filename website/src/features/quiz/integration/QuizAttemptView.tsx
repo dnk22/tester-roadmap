@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { BusyButton } from "../../../components/ui/BusyButton.tsx";
+import { QuizLoading } from "./QuizLoading.tsx";
 import type { Locale } from "../../../i18n/locales.ts";
 import { guardLocaleTransition } from "../../../i18n/localeTransition.ts";
 import { stageQuizLocaleResume } from "./quizLocaleResume.ts";
@@ -14,7 +16,7 @@ import type {
   QuizWorkspaceResult,
 } from "../workspace/quizPresentation.ts";
 import type { TargetQuizHost } from "./quizHost.ts";
-import { quizAttemptMessage } from "./quizErrorMessage.ts";
+import { quizAttemptMessage, endsQuizAssignment } from "./quizErrorMessage.ts";
 import {
   QuizPresentationFailure,
   reportPresentationFailure,
@@ -213,21 +215,24 @@ export default function QuizAttemptView({
       onRetry={retryPresentation}
     />
   ) : (
-    <p role="status">{t("quizPreparingPresentation", locale)}</p>
+    <QuizLoading locale={locale} />
   );
   const bookmarks = useQuizBookmarks(
     session,
+    locale,
     history
       ? { ...history.assignment, ownerKey: session.fence.ownerKey }
       : draft,
   );
   const error = attempt.error;
-  const ended =
-    error === "ASSIGNMENT_EXPIRED" ||
-    error === "ASSIGNMENT_REVOKED" ||
-    error === "ASSIGNMENT_UNAVAILABLE" ||
-    error === "CONTENT_NOT_FOUND" ||
-    error === "CONTENT_VERSION_MISMATCH";
+  const opening = attempt.busy === "open";
+  const reading = !custom && attempt.available === undefined && !opening;
+  const terminal = !outcome && attempt.terminal;
+  const message = error && quizAttemptMessage(error);
+  const terminalMessage = terminal && quizAttemptMessage(terminal);
+  const openMessage =
+    message === "quizSubmitError" && !draft ? "quizOpenFailed" : message;
+  const ended = !!terminal || endsQuizAssignment(error);
   const locked =
     !!attempt.busy ||
     attempt.persistFailed ||
@@ -237,6 +242,13 @@ export default function QuizAttemptView({
   const replacesConsumed =
     error === "ALREADY_SUBMITTED" ? draft?.attemptId : undefined;
   const pending = attempt.pending?.ok ? attempt.pending.value : undefined;
+  const pendingReadFailed = attempt.pending?.ok === false;
+  const savedOffline =
+    !session.account &&
+    !attempt.persistFailed &&
+    !outcome &&
+    draft?.submissionState === "SUBMIT_PENDING" &&
+    error === "NETWORK_ERROR";
   const failed = pending?.status === "FAILED" ? pending.reason : undefined;
   const submitting =
     attempt.busy === "submit" ||
@@ -262,16 +274,19 @@ export default function QuizAttemptView({
   // immediate open has a draft/result. Failed opens return to a fresh reading.
   useEffect(() => {
     if (!onSetupResult || attempt.busy) return;
-    if (error) onSetupResult(quizAttemptMessage(error));
+    if (openMessage) onSetupResult(openMessage);
     else if (draft || outcome?.kind === "history")
       onSetupResult(
         undefined,
         draft?.attemptId ??
           (outcome?.kind === "history" ? outcome.data.id : undefined),
       );
-  }, [onSetupResult, attempt.busy, draft, outcome, error]);
+  }, [onSetupResult, attempt.busy, draft, outcome, openMessage]);
 
   if (onSetupResult) return null;
+  if (custom && !draft && !history && !error && !outcome)
+    return <QuizLoading locale={locale} workspace />;
+  if (reading) return <QuizLoading locale={locale} assessment={start} />;
   const failedOpen = custom && !draft && !history && !!(error || outcome);
   const complete =
     !!history || outcome?.kind === "account" || outcome?.kind === "guest";
@@ -306,38 +321,49 @@ export default function QuizAttemptView({
           {t(ended ? "quizAssignmentEnded" : "workspaceUnavailable", locale)}
         </p>
       )}
-      {error &&
+      {terminalMessage && (
+        <p role="alert" className="tl-alert tl-alert-warning">
+          {t(terminalMessage, locale)}
+        </p>
+      )}
+      {openMessage &&
+        !savedOffline &&
+        openMessage !== terminalMessage &&
+        error !== failed &&
         !failedOpen &&
         !(lesson && !draft) &&
         !(outcome && error === "ALREADY_SUBMITTED") && (
           <p role="alert" className="tl-alert tl-alert-warning">
-            {t(quizAttemptMessage(error), locale)}
+            {t(openMessage, locale)}
           </p>
         )}
       {bookmarks.error && (
         <p role="alert" className="tl-alert tl-alert-warning">
-          {t(quizAttemptMessage(bookmarks.error), locale)}
+          {t("quizBookmarkFailed", locale)}
         </p>
       )}
       {bookmarks.status && <p role="status">{t(bookmarks.status, locale)}</p>}
       {attempt.persistFailed && !outcome && (
-        <button
+        <BusyButton
           type="button"
           className="tl-button secondary"
+          busy={attempt.busy === "reload"}
+          disabled={!!attempt.busy}
           onClick={() => void attempt.reload()}
         >
           {t("quizReloadDraft", locale)}
-        </button>
+        </BusyButton>
       )}
       {!draft && lesson && (
         <LessonQuizCard
           locale={locale}
           count={start.count ?? LESSON_DEFAULT_COUNT}
         >
-          <button
+          <BusyButton
             type="button"
             className="tl-button"
             disabled={!!attempt.busy}
+            busy={opening}
             onClick={() => void attempt.open()}
           >
             {t(
@@ -345,34 +371,29 @@ export default function QuizAttemptView({
               locale,
             )}
             <span aria-hidden="true">▷</span>
-          </button>
+          </BusyButton>
           <div className="lesson-quiz-start-status">
-            <p role="status">
-              {attempt.busy === "open" ? t("quizRetrying", locale) : ""}
-            </p>
-            {error && (
+            {openMessage && (
               <p role="alert" className="lesson-quiz-start-error">
-                {t(quizAttemptMessage(error), locale)}
+                {t(openMessage, locale)}
               </p>
             )}
           </div>
         </LessonQuizCard>
       )}
       {!draft && !lesson && !custom && (
-        <button
+        <BusyButton
           type="button"
           className="tl-button"
           disabled={!!attempt.busy}
+          busy={opening}
           onClick={() => void attempt.open()}
         >
           {t(
             attempt.available ? "quizResumeAttempt" : "quizOpenAttempt",
             locale,
           )}
-        </button>
-      )}
-      {attempt.busy === "open" && (!lesson || !!draft) && (
-        <p role="status">{t("quizRetrying", locale)}</p>
+        </BusyButton>
       )}
       {outcome?.kind === "history" && !history && !custom && (
         <>
@@ -397,24 +418,26 @@ export default function QuizAttemptView({
         </p>
       )}
       {(outcome?.kind === "unverified" || outcome?.kind === "receipt") && (
-        <button
+        <BusyButton
           type="button"
           disabled={!!attempt.busy}
+          busy={opening}
           className="tl-button secondary"
           onClick={() => void attempt.verifyOutcome()}
         >
           {t("catalogRefresh", locale)}
-        </button>
+        </BusyButton>
       )}
       {outcome &&
         !history &&
         !failedOpen &&
         !["guest", "account", "unverified"].includes(outcome.kind) && (
           <div className="quiz-primary-actions">
-            <button
+            <BusyButton
               type="button"
               className="tl-button secondary"
               disabled={!!attempt.busy}
+              busy={opening}
               onClick={() =>
                 freshCatalogFor
                   ? freshCatalogFor(replacesConsumed)
@@ -422,7 +445,7 @@ export default function QuizAttemptView({
               }
             >
               {t(reviewHref ? "quizRetryShort" : "quizRetry", locale)}
-            </button>
+            </BusyButton>
             {outcome.kind === "history" && reviewHref && (
               <a className="tl-button" href={reviewHref}>
                 {t("quizMorePractice", locale)}
@@ -430,12 +453,22 @@ export default function QuizAttemptView({
             )}
           </div>
         )}
-      {draft &&
-        !outcome &&
-        !submitting &&
-        draft.submissionState === "SUBMIT_PENDING" && (
-          <div className="quiz-attempt-state">
-            <p role="status">
+      {draft && !outcome && draft.submissionState === "SUBMIT_PENDING" && (
+        <div className="quiz-attempt-state">
+          {pendingReadFailed ? (
+            <>
+              <p role="alert">{t("quizPendingReadFailed", locale)}</p>
+              <button
+                type="button"
+                className="tl-button secondary"
+                disabled={!!attempt.busy}
+                onClick={() => location.reload()}
+              >
+                {t("quizReloadPage", locale)}
+              </button>
+            </>
+          ) : (
+            <p role={submitting ? undefined : "status"}>
               {t(
                 session.account
                   ? "quizAttemptPending"
@@ -443,68 +476,74 @@ export default function QuizAttemptView({
                 locale,
               )}
             </p>
-            {!session.account && !ended && (
-              <button
-                type="button"
-                className="tl-button"
-                disabled={!!attempt.busy || attempt.persistFailed}
-                onClick={() => void attempt.submit()}
-              >
-                {t("quizRetrySubmission", locale)}
-              </button>
-            )}
-            {session.account && failed && (
-              <>
-                <p role="alert">{t(quizAttemptMessage(failed), locale)}</p>
-                {(failed === "NETWORK_ERROR" || failed === "RATE_LIMITED") && (
-                  <button
+          )}
+          {!session.account && !ended && (
+            <BusyButton
+              type="button"
+              className="tl-button"
+              disabled={!!attempt.busy || attempt.persistFailed}
+              busy={attempt.busy === "submit"}
+              onClick={() => void attempt.submit()}
+            >
+              {t("quizRetrySubmission", locale)}
+            </BusyButton>
+          )}
+          {session.account && failed && (
+            <>
+              <p role="alert">{t(quizAttemptMessage(failed), locale)}</p>
+              {(failed === "NETWORK_ERROR" || failed === "RATE_LIMITED") && (
+                <BusyButton
+                  busy={submitting}
+                  type="button"
+                  className="tl-button"
+                  onClick={() => void attempt.accountRetry("retry")}
+                >
+                  {t("quizRetrySubmission", locale)}
+                </BusyButton>
+              )}
+              {(failed === "ASSIGNMENT_EXPIRED" ||
+                failed === "ASSIGNMENT_REVOKED" ||
+                failed === "ASSIGNMENT_UNAVAILABLE") && (
+                <BusyButton
+                  busy={submitting}
+                  type="button"
+                  className="tl-button"
+                  onClick={() =>
+                    void attempt.accountRetry("restart", freshCatalogFor)
+                  }
+                >
+                  {t("quizRetry", locale)}
+                </BusyButton>
+              )}
+              {failed !== "NETWORK_ERROR" &&
+                failed !== "RATE_LIMITED" &&
+                failed !== "ASSIGNMENT_EXPIRED" &&
+                failed !== "ASSIGNMENT_REVOKED" &&
+                failed !== "ASSIGNMENT_UNAVAILABLE" && (
+                  <BusyButton
+                    busy={submitting}
                     type="button"
-                    className="tl-button"
-                    onClick={() => void attempt.accountRetry("retry")}
-                  >
-                    {t("quizRetrySubmission", locale)}
-                  </button>
-                )}
-                {(failed === "ASSIGNMENT_EXPIRED" ||
-                  failed === "ASSIGNMENT_REVOKED" ||
-                  failed === "ASSIGNMENT_UNAVAILABLE") && (
-                  <button
-                    type="button"
-                    className="tl-button"
+                    className="tl-button secondary"
                     onClick={() =>
-                      void attempt.accountRetry("restart", freshCatalogFor)
+                      void attempt.accountRetry("discard", freshCatalogFor)
                     }
                   >
-                    {t("quizRetry", locale)}
-                  </button>
+                    {t("quizDiscardFailed", locale)}
+                  </BusyButton>
                 )}
-                {failed !== "NETWORK_ERROR" &&
-                  failed !== "RATE_LIMITED" &&
-                  failed !== "ASSIGNMENT_EXPIRED" &&
-                  failed !== "ASSIGNMENT_REVOKED" &&
-                  failed !== "ASSIGNMENT_UNAVAILABLE" && (
-                    <button
-                      type="button"
-                      className="tl-button secondary"
-                      onClick={() =>
-                        void attempt.accountRetry("discard", freshCatalogFor)
-                      }
-                    >
-                      {t("quizDiscardFailed", locale)}
-                    </button>
-                  )}
-              </>
-            )}
-          </div>
-        )}
+            </>
+          )}
+        </div>
+      )}
       {draft &&
         !outcome &&
         ended &&
         (!session.account || draft.submissionState === "EDITING") && (
-          <button
+          <BusyButton
             type="button"
             className="tl-button secondary"
             disabled={!!attempt.busy}
+            busy={opening}
             onClick={() =>
               freshCatalogFor
                 ? freshCatalogFor(draft.attemptId)
@@ -512,7 +551,7 @@ export default function QuizAttemptView({
             }
           >
             {t("quizRetry", locale)}
-          </button>
+          </BusyButton>
         )}
       {assignment &&
         draftView &&
@@ -531,6 +570,7 @@ export default function QuizAttemptView({
             confirmed={display.value.outcome}
             locked={locked}
             submitting={submitting}
+            submissionPending={draft?.submissionState === "SUBMIT_PENDING"}
             preparingResult={preparingResult}
             reviewHref={reviewHref}
             focusOnOpen
