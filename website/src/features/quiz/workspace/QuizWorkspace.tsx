@@ -198,7 +198,6 @@ function Workspace({
     <section
       className={`quiz-workspace not-content ${compact ? "quiz-workspace-compact" : "qw-standard"}`}
       aria-labelledby={titleId}
-      data-toast-clearance={compact ? undefined : ""}
       data-action-region={compact ? undefined : ""}
       aria-busy={showOverlay}
       lang={locale}
@@ -283,6 +282,7 @@ function Workspace({
                 type="button"
                 className="tl-button secondary"
                 aria-pressed={isBookmarked}
+                data-toast-avoid-end={compact ? undefined : ""}
                 busy={bookmarks.busy}
                 onClick={() =>
                   bookmarks.onChange(question.questionId, !isBookmarked)

@@ -96,7 +96,7 @@ export function SetupSummary({
     ["questionTotal", total],
   ];
   return (
-    <section data-toast-clearance="" className="qs-summary tl-card">
+    <section data-toast-avoid-end="" className="qs-summary tl-card">
       <h2>
         {t("setupSummary", locale)}
         <SetupIcon name="summary" />

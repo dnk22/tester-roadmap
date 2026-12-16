@@ -6,7 +6,6 @@ import {
 } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
 import UiText from "../ui/UiText.astro";
-import ToastHost from "../ui/ToastHost.tsx";
 import { CircleCheck, Info, TriangleAlert, CircleX, X } from "@lucide/astro";
 import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
 import ContentToolbar from "./ContentToolbar.astro";
@@ -44,7 +43,7 @@ const runtimeContent = buildBrowserRuntimeCatalog(
       <X id="tl-toast-close" />
     </defs>
   </svg>
-  <ToastHost {locale} client:only="react" />
+  <div data-toast-host={locale}></div>
   {!bare && (
     <header class="shell-header">
       <slot name="header" />

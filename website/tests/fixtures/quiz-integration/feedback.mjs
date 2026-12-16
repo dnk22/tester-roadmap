@@ -28,7 +28,7 @@ import FeedbackProbe from "../../fixtures/quiz-integration/FeedbackProbe.tsx";
 `,
       )
       .replace(
-        "<ToastHost",
+        "<div data-toast-host",
         `
   {bare && <>
     <FeedbackProbe kind="success" client:only="react" />
@@ -46,7 +46,7 @@ import FeedbackProbe from "../../fixtures/quiz-integration/FeedbackProbe.tsx";
       document.documentElement.dataset.early = "sent";
     }
   </script>
-  <ToastHost`,
+  <div data-toast-host`,
       ),
   );
   fixture.build(root);
@@ -66,7 +66,7 @@ import FeedbackProbe from "../../fixtures/quiz-integration/FeedbackProbe.tsx";
     const cards = page.locator("[data-sonner-toast]");
     const stack = page.locator("[data-sonner-toaster]");
     const gate = Promise.withResolvers();
-    await page.route(/\/ToastHost\..+\.js$/u, async (route) => {
+    await page.route(/\/mountToastHost\..+\.js$/u, async (route) => {
       await gate.promise;
       await route.continue();
     });
@@ -127,9 +127,10 @@ import FeedbackProbe from "../../fixtures/quiz-integration/FeedbackProbe.tsx";
     await page.keyboard.press("Alt+t");
     await expect(stack).toBeFocused();
     await page.goto(url + "/register/");
-    await expect(host).toHaveAccessibleName("Thông báo (Alt + T)");
+    await expect(host).toHaveCount(0);
     await expect(cards).toHaveCount(0);
     await page.locator('[data-probe="error"]').click();
+    await expect(host).toHaveAccessibleName("Thông báo (Alt + T)");
     await expect(
       cards.getByRole("button", { name: "Đóng thông báo" }),
     ).toHaveCount(1);
@@ -140,8 +141,16 @@ import FeedbackProbe from "../../fixtures/quiz-integration/FeedbackProbe.tsx";
     await page.waitForTimeout(10500);
     await expect(dismiss).toBeFocused();
     await page.goto(url + "/");
-    await expect(host).toHaveCount(1);
+    await expect(page.locator("[data-toast-host]")).toHaveCount(1);
+    await expect(host).toHaveCount(0);
     await expect(cards).toHaveCount(0);
+    assert.ok(
+      await page.evaluate(() =>
+        performance
+          .getEntriesByType("resource")
+          .every((entry) => !/mountToastHost|ToastHost|sonner/i.test(entry.name)),
+      ),
+    );
     assert.deepEqual(errors, []);
     console.log(
       "PASS feedback: pre-hydration Astro event, two React islands, single Sonner host, VI/EN bare and home, app theme, dedup, dismissal, focus and narrow width.",

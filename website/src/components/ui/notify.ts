@@ -4,10 +4,29 @@ import { toast } from "sonner";
 // index of logical operations, never a second queue. Each new failure needs a
 // fresh physical ID because a previous card can still be animating out.
 const operations = new Map<string, string | number>();
+let mounting: Promise<void> | undefined;
+let listening = false;
+
+// Only an actual publication loads the renderer. Sonner retains active
+// notifications while this single shell root is being mounted.
+function ensureHost() {
+  if (!listening) {
+    listening = true;
+    window.addEventListener("pagehide", () => notify.dismiss());
+  }
+  mounting ??= import("./mountToastHost.tsx")
+    .then(({ mountToastHost }) => mountToastHost())
+    .catch(() => {
+      // A failed chunk load must not reject a business action. Retry on the
+      // next publication, including a duplicate of an active notification.
+      mounting = undefined;
+    });
+}
 
 function publish(kind: "success" | "error" | "warning" | "info") {
   return (message: string, key?: string) => {
     if (typeof document === "undefined") return;
+    ensureHost();
     const active = toast.getToasts();
     const previous = key === undefined ? undefined : operations.get(key);
     const duplicate = active.find((item) => item.id === previous);

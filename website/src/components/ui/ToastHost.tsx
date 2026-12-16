@@ -27,20 +27,30 @@ const icons = {
 
 export default function ToastHost({ locale }: { locale: Locale }) {
   const region = useRef<HTMLElement>(null);
-  // Only measure marked navigation while Sonner has mounted a stack. The
-  // control may scroll out of view; then the normal shell offset takes over.
+  // Layouts mark actual controls or regions that a toast must not cover.
+  // Measure only while a stack exists; no feature-specific dimensions here.
   useEffect(() => {
     const container = region.current;
     if (!container) return;
     function position() {
-      const top =
-        document
-          .querySelector("[data-toast-avoid-top]")
-          ?.getBoundingClientRect().bottom ?? 0;
-      container?.style.setProperty(
-        "--tl-toast-avoid-top",
-        Math.max(0, top + 8) + "px",
+      const top = Math.max(
+        0,
+        ...Array.from(document.querySelectorAll("[data-toast-avoid-top]"), (el) =>
+          el.getBoundingClientRect().bottom + 8,
+        ),
       );
+      const end = Math.max(
+        0,
+        ...Array.from(document.querySelectorAll("[data-toast-avoid-end]"), (el) => {
+          const rect = el.getBoundingClientRect();
+          // Ignore hidden or stacked regions where a side lane cannot fit.
+          return rect.width && rect.height && rect.left >= 380
+            ? document.documentElement.clientWidth - rect.left + 12
+            : 0;
+        }),
+      );
+      container?.style.setProperty("--tl-toast-avoid-top", top + "px");
+      container?.style.setProperty("--tl-toast-avoid-end", end + "px");
     }
     function sync() {
       if (container?.childElementCount) {
@@ -69,12 +79,9 @@ export default function ToastHost({ locale }: { locale: Locale }) {
       attributeFilter: ["data-theme"],
     });
     setTheme(appTheme());
-    const clear = () => notify.dismiss();
-    window.addEventListener("pagehide", clear);
     return () => {
       observer.disconnect();
-      window.removeEventListener("pagehide", clear);
-      clear();
+      notify.dismiss();
     };
   }, []);
   return (

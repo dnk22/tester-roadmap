@@ -29,8 +29,12 @@
   }
 }
 @media (width >= 1024px) {
-  [data-shell]:has([data-toast-clearance]) .tl-toast-stack {
-    --tl-toast-edge: calc(max(0px, (100vw - 1440px) / 2) + 376px);
+  .tl-toast-stack[data-sonner-toaster] {
+    --tl-toast-edge: max(
+      24px,
+      env(safe-area-inset-right),
+      var(--tl-toast-avoid-end, 0px)
+    );
   }
 }
 .tl-toast-stack[data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
