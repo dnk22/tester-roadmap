@@ -1,4 +1,4 @@
-# Multi-Agent Execution Protocol v1.0 — MA-01 to MA-05
+# Multi-Agent Execution Protocol v1.1 — MA-01 to MA-05
 
 PO-approved 2026-12-15 ICT. Standing execution policy for Mít (TesterLab). Complements [Agent Roles & Responsibilities](agent-roles.md), AGENTS.md, Development Workflow, Scheduled Execution Protocol, current approved task specifications and acceptance gates. Applies across all phases and domains, including authorized follow-up work. This is a governance rule, not an implementation task, product change, new scheduler, model entitlement, purchase, connector installation, or expansion of existing task/merge/hosted authority. Do not disrupt current in-flight work merely to adopt the protocol.
 
@@ -53,3 +53,7 @@ Mít owns authoritative feature branch and PR. For parallel writers use isolated
 ## Adoption and precedence
 
 Apply immediately to newly delegated work and next safe checkpoint of ongoing tasks, without restarting or interrupting validated work. Preserve one orchestrator/one writer per resource, existing approved parent-task parallel policy, task-specific merge/publication restrictions, independent acceptance and existing 30-minute cadence. This narrow amendment permits bounded internal subtask delegation inside a Mít-owned approved task; it does not supersede prohibitions against duplicate task owners, competing branch writers, or unrelated worker/agent claims. Future revisions to model permissions, concurrency, cost, external services or operational authority require explicit PO decision. No child is required if unavailable or inefficient. Actual Dots model selection, agent spawning, isolation, limits and account quota are not established by this Git document; verify in runtime and report honestly.
+
+## MA competency refinement — AR/KG v1.0 (2026-12-16 ICT)
+
+Six MA logical groups remain permission categories. [AR-01–08](agents/role-framework.md) specializes them (Instructional Designer, Educational QA and Technical QA); no new workers, authority or model entitlement. At new assignment/next safe checkpoint use [Assignment Contract](agents/task-assignment-contract.md) with subject/stack competency, actual source/tools, exact inputs/outputs/gate. Require [KG-01–06](agents/knowledge-gap-protocol.md) for all roles and Mít: investigate unknowns with authorized source search, official version-matched docs, actual source and safe tests, report unresolved gap/NOT_RUN, never invent. Mít verifies evidence and actual capabilities; distinguish author review from independent review. CP v2.0 requires educational and technical gates, not one child per stage. All MA isolation, cap, permission, budget, scheduler and acceptance rules unchanged. No duplicate/restart of ongoing work.

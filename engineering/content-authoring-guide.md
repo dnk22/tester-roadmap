@@ -1,4 +1,4 @@
-# Engineering — Content Authoring Guide v1.15
+# Engineering — Content Authoring Guide v1.16
 
 ## 1. Purpose and publication
 
@@ -163,3 +163,7 @@ Follow [Practice UI Design System v1.0](../sources/specifications/content-archit
 ## Content Production Workflow v1.0 — scoped N01 delegation (PO 2026-12-16 ICT)
 
 Follow [LS-01–LS-07](../sources/specifications/n01-lesson-standardization.md) for this admitted N01 Lesson 02–06 batch. Supersedes Architect-commits-Summary-first wording only for this task: Mít may prepare candidate Knowledge Summaries from verified research, current approved objectives and the Golden Reference, internally verify and freeze knowledge, then elaborate MDX on the same feature branch. Formal PO/Architect knowledge and visual acceptance remains at joint review of all five in one PR. Lesson 01 Summary v2 and existing source unchanged; no changed knowledge scope/semantic version/assessment without separate PO decision. Internal Playbook and research/agent/QA reports live outside learner content and deployed artifacts. Follow PDF Pipeline v2.1 integrated validator, identity/version/locale and lazy download; no binary PDF or new global completeness gate. The method is reusable in separately authorized modules, not independent authoring authority.
+
+## PO-approved Content Production Workflow v2.0 (2026-12-16 ICT)
+
+Follow [CP-01–09 / CP-R01–12](../sources/specifications/content-architecture/content-production-workflow.md) in all separately admitted lessons. Required envelope and existing design system retained; body follows topic, not a fixed order or L01 outline. No forced length, heading/page/component quota or repeated example. Research mechanisms/prerequisites/relationships, instructional design, standalone Summary, semantic presentation/gap analysis and distinct Educational and Technical QA. Use AR roles and KG verification; maintain approved scope. N01 candidate Summary then MDX exception retained in same #42, five together under [LS v1.1](../sources/specifications/n01-lesson-standardization.md). No change to formal knowledge approval, runtime or publication. New reusable components only after justified proposal and explicit approval. Historical introduction/example wording does not require separate headings; approved outer order remains.

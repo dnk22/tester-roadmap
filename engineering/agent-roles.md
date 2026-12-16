@@ -1,4 +1,4 @@
-# Agent Roles & Responsibilities — MA-01 v1.0
+# Agent Roles & Responsibilities — MA-01 v1.1
 
 PO-approved 2026-12-15 ICT. Standing governance for TesterLab, all domains and phases. Read together with [Multi-Agent Execution Protocol](multi-agent-execution-protocol.md), current approved task revision, AGENTS.md and Development Workflow. Roles are logical responsibilities and behavioral limits, not a claim that Dots provides technical role-based sandboxing or model choice.
 
@@ -46,3 +46,7 @@ Local commit is only in an explicitly assigned isolated worktree/workspace with 
 ## 4. Required handoff
 
 Every agent returns parent ID/revision, subtask ID, role, exact base/candidate SHA or workspace snapshot, actual model/tool capability if known, scope read/written, outcome COMPLETED/BLOCKED/FAILED (work status, not acceptance), deliverables (diff/paths or findings), commands/tests actually run and actual results, evidence references, limitations and open issues. Findings identify severity, location, observed vs expected behavior, reproduction or static reasoning, impact and recommended action where allowed. QA-PATROL keeps its existing bug-only reporting restrictions. Never invent test output or independent review, and never equate an agent's DONE with parent PASS.
+
+## PO-approved competency profiles (2026-12-16 ICT)
+
+Read [AR-01–08](agents/role-framework.md), [KG Protocol](agents/knowledge-gap-protocol.md) and [Assignment Contract](agents/task-assignment-contract.md) as standing MA-01 refinements. Eight role profiles map to six existing permission categories, specify required competence, methods, outputs and gates. Instructional Designer read-only Content/Research; Educational/Technical QA map to QA, no default product write. Original matrix and task-specific scope control authority. Mít checks actual expertise/tools, requires research of gaps and verifies evidence; no additional runtime capacity/permissions/automatic skill installation or implementation admission.
