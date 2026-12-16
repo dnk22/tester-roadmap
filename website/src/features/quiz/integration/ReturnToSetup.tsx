@@ -46,6 +46,7 @@ export function ReturnToSetup({
       <button
         type="button"
         className="tl-button secondary"
+        data-toast-avoid-top=""
         aria-haspopup={status === "unavailable" ? undefined : "dialog"}
         disabled={busy || saving}
         onClick={() => {

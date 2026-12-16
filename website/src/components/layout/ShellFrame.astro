@@ -6,7 +6,7 @@ import {
 } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
 import UiText from "../ui/UiText.astro";
-import { X } from "@lucide/astro";
+import { CircleCheck, Info, TriangleAlert, CircleX, X } from "@lucide/astro";
 import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
 import ContentToolbar from "./ContentToolbar.astro";
 import SectionLinks from "./SectionLinks.astro";
@@ -34,6 +34,16 @@ const runtimeContent = buildBrowserRuntimeCatalog(
   data-routed-locale={locale}
   data-section={canonical}
 >
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <CircleCheck id="tl-toast-success" />
+      <Info id="tl-toast-info" />
+      <TriangleAlert id="tl-toast-warning" />
+      <CircleX id="tl-toast-error" />
+      <X id="tl-toast-close" />
+    </defs>
+  </svg>
+  <div data-toast-host={locale}></div>
   {!bare && (
     <header class="shell-header">
       <slot name="header" />

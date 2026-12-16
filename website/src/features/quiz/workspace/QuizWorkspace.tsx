@@ -1,4 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { BusyButton } from "../../../components/ui/BusyButton.tsx";
+import { notify } from "../../../components/ui/notify.ts";
 import { t } from "../../../i18n/messages.ts";
 import {
   LessonQuizNavigator,
@@ -33,6 +35,7 @@ function Workspace({
   onRetry,
   locked,
   submitting,
+  submissionPending,
   preparingResult,
   reviewHref,
   focusOnOpen,
@@ -45,7 +48,14 @@ function Workspace({
   const [localOutcome, setOutcome] = useState<QuizWorkspaceResult>();
   const outcome = confirmed ?? localOutcome;
   const [pending, setPending] = useState<"submit" | "retry">();
-  const [error, setError] = useState<"submit" | "retry">();
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      notify.dismiss("quiz-callback");
+    };
+  }, []);
   const inFlight = useRef(false);
 
   const workspaceHeading = useRef<HTMLHeadingElement>(null);
@@ -68,6 +78,10 @@ function Workspace({
   const question = questions[activeIndex];
   const result = outcome?.result;
   const showOverlay = pending === "submit" || !!submitting;
+  // Keep the editing footer underneath the first submit overlay, but do
+  // not reinsert it on retries of a frozen, already-pending submission.
+  const showSubmission =
+    !result && !submissionPending && (!locked || showOverlay);
   const resultLabel = result
     ? [
         `${result.correctAnswers}/${result.totalQuestions} ${t("quizCorrectCount", locale)}`,
@@ -147,7 +161,7 @@ function Workspace({
   async function submit() {
     if (!request || inFlight.current || outcome || locked) return;
     inFlight.current = true;
-    setError(undefined);
+    notify.dismiss("quiz-callback");
     setPending("submit");
     try {
       const submitted = await onSubmit(request);
@@ -156,7 +170,8 @@ function Workspace({
         throw new Error("Result does not match this assignment.");
       setOutcome(submitted);
     } catch {
-      setError("submit");
+      if (mounted.current)
+        notify.error(t("quizSubmitError", locale), "quiz-callback");
     } finally {
       inFlight.current = false;
       setPending(undefined);
@@ -166,12 +181,13 @@ function Workspace({
   async function retry() {
     if (!onRetry || inFlight.current || !outcome) return;
     inFlight.current = true;
-    setError(undefined);
+    notify.dismiss("quiz-callback");
     setPending("retry");
     try {
       await onRetry();
     } catch {
-      setError("retry");
+      if (mounted.current)
+        notify.error(t("quizRetryError", locale), "quiz-callback");
     } finally {
       inFlight.current = false;
       setPending(undefined);
@@ -262,11 +278,12 @@ function Workspace({
               {t("quizQuestion", locale)} {activeIndex + 1} / {questions.length}
             </h3>
             {bookmarks && (
-              <button
+              <BusyButton
                 type="button"
                 className="tl-button secondary"
                 aria-pressed={isBookmarked}
-                disabled={bookmarks.busy}
+                data-toast-avoid-end={compact ? undefined : ""}
+                busy={bookmarks.busy}
                 onClick={() =>
                   bookmarks.onChange(question.questionId, !isBookmarked)
                 }
@@ -279,7 +296,7 @@ function Workspace({
                 <span className="quiz-bookmark-label">
                   {t("quizBookmark", locale)}
                 </span>
-              </button>
+              </BusyButton>
             )}
           </div>
           <QuizQuestion
@@ -308,18 +325,7 @@ function Workspace({
           />
 
           <footer className="quiz-footer">
-            {error && (
-              <p className="tl-alert tl-alert-error" role="alert">
-                {t(
-                  error === "submit" ? "quizSubmitError" : "quizRetryError",
-                  locale,
-                )}
-              </p>
-            )}
-            {pending === "retry" && (
-              <p role="status">{t("quizRetrying", locale)}</p>
-            )}
-            {compact && !result && (!locked || showOverlay) && (
+            {compact && showSubmission && (
               <p className="quiz-footer-validation">
                 {!request && t("quizSubmitIncomplete", locale)}
               </p>
@@ -327,31 +333,30 @@ function Workspace({
             <Footer className="quiz-footer-actions">
               <QuizCarousel {...nav} compact={compact} />
               <div className="quiz-primary-actions">
-                {!result && (!locked || showOverlay) && (
-                  <button
+                {showSubmission && (
+                  <BusyButton
                     type="button"
                     className="tl-button"
                     aria-describedby={
                       !compact && !request ? questionId + "-reason" : undefined
                     }
+                    busy={showOverlay}
                     disabled={!request || !!pending || !!locked}
                     onClick={() => void submit()}
                   >
-                    {t(
-                      error === "submit" ? "quizRetrySubmission" : "quizSubmit",
-                      locale,
-                    )}
-                  </button>
+                    {t("quizSubmit", locale)}
+                  </BusyButton>
                 )}
                 {result && onRetry && (
-                  <button
+                  <BusyButton
                     type="button"
                     className={`tl-button${reviewHref ? " secondary" : ""}`}
                     disabled={!!pending}
+                    busy={pending === "retry"}
                     onClick={() => void retry()}
                   >
                     {t(reviewHref ? "quizRetryShort" : "quizRetry", locale)}
-                  </button>
+                  </BusyButton>
                 )}
                 {result && reviewHref && (
                   <a className="tl-button" href={reviewHref}>
@@ -359,7 +364,7 @@ function Workspace({
                   </a>
                 )}
               </div>
-              {!compact && !request && !result && (!locked || showOverlay) && (
+              {!compact && !request && showSubmission && (
                 <span hidden id={questionId + "-reason"}>
                   {t("quizSubmitIncomplete", locale)}
                 </span>

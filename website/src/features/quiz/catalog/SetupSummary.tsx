@@ -1,3 +1,4 @@
+import { BusyButton } from "../../../components/ui/BusyButton.tsx";
 import { FixedBottomActionBar } from "../../../components/ui/FixedBottomActionBar.tsx";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog.tsx";
 import { useId, useState } from "react";
@@ -22,6 +23,7 @@ type Props = {
   draft?: SavedDraft;
   blocked?: MessageKey;
   opening?: boolean;
+  refreshing?: boolean;
   failure?: MessageKey;
   retry?: () => void;
   onReplace: (id: string) => void;
@@ -70,6 +72,7 @@ export function SetupSummary({
   eligible,
   draft,
   opening,
+  refreshing,
   failure,
   blocked,
   retry,
@@ -83,7 +86,7 @@ export function SetupSummary({
         ? items.find((item) => item.id === id)?.label
         : t("catalogAll", locale);
   const filters = selection?.ok ? selection.filters : undefined;
-  const disabled = !!opening || (!draft && !!blocked);
+  const disabled = !!opening || !!refreshing || (!draft && !!blocked);
   const action = draft ? "quizResumeAttempt" : "catalogStart";
   const rows: [MessageKey, string | number | undefined][] = [
     ["catalogDomain", label(taxonomy.domains, filters?.domainId)],
@@ -93,7 +96,7 @@ export function SetupSummary({
     ["questionTotal", total],
   ];
   return (
-    <section className="qs-summary tl-card">
+    <section data-toast-avoid-end="" className="qs-summary tl-card">
       <h2>
         {t("setupSummary", locale)}
         <SetupIcon name="summary" />
@@ -122,7 +125,7 @@ export function SetupSummary({
             {t("answered", locale)}: {draft.answered}/{draft.count}
           </p>
         )}
-        {failure && <p role="alert">{t(failure, locale)}</p>}
+
         {retry && (
           <button
             type="button"
@@ -133,8 +136,11 @@ export function SetupSummary({
             {t("catalogRefresh", locale)}
           </button>
         )}
-        {draft && !opening && blocked && <p>{t(blocked, locale)}</p>}
+        {draft && !disabled && blocked && blocked !== "catalogLoading" && (
+          <p>{t(blocked, locale)}</p>
+        )}
       </div>
+      {failure && <p role="alert">{t(failure, locale)}</p>}
       <FixedBottomActionBar className="qs-action">
         <div className="qs-mobile-count">
           <strong>
@@ -151,7 +157,8 @@ export function SetupSummary({
           aria-label={disabled ? t(action, locale) : undefined}
           aria-describedby={disabled ? reason : undefined}
         >
-          <button
+          <BusyButton
+            busy={opening || refreshing}
             className="tl-button tl-full"
             type="submit"
             disabled={disabled}
@@ -159,10 +166,20 @@ export function SetupSummary({
           >
             {t(action, locale)}
             <SetupIcon name="arrow" />
-          </button>
+          </BusyButton>
         </div>
         {disabled && blocked && (
-          <p id={reason} role="status">
+          <p
+            id={reason}
+            role="status"
+            className={
+              opening ||
+              blocked === "catalogLoading" ||
+              blocked === "setupDraftLoading"
+                ? "qs-busy-reason"
+                : undefined
+            }
+          >
             {t(blocked, locale)}
           </p>
         )}

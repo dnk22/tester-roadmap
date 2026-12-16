@@ -16,10 +16,11 @@ const taxonomy = catalogTaxonomy(site.registry, locale);
 const published = catalog
   .cards(locale)
   .filter(
-    ({ id }) => catalog.workspace(id, locale)?.definition.status === "published",
+    ({ id }) =>
+      catalog.workspace(id, locale)?.definition.status === "published",
   );
-const cards = groupPracticeCards(taxonomy, published).flatMap(
-  ({ modules }) => modules.flatMap(({ cards }) => cards),
+const cards = groupPracticeCards(taxonomy, published).flatMap(({ modules }) =>
+  modules.flatMap(({ cards }) => cards),
 );
 const first = cards[0];
 ---
@@ -39,23 +40,21 @@ const first = cards[0];
     data-invalid={t("catalogInvalid", locale)}
     data-empty={t("practiceCatalogEmpty", locale)}
   >
-    {
-      first ? (
-        <>
-          <p role="status" data-entry-status hidden />
-          <a data-entry-fallback href={areaPath("practice", locale)} hidden>
-            {t("catalogClear", locale)}
-          </a>
-          <noscript>
-            <p>
-              <a href={first.href}>{first.title}</a>
-            </p>
-          </noscript>
-        </>
-      ) : (
-        <p role="status">{t("practiceCatalogUnpublished", locale)}</p>
-      )
-    }
+    {first ? (
+      <>
+        <p role="status" data-entry-status hidden />
+        <a data-entry-fallback href={areaPath("practice", locale)} hidden>
+          {t("catalogClear", locale)}
+        </a>
+        <noscript>
+          <p>
+            <a href={first.href}>{first.title}</a>
+          </p>
+        </noscript>
+      </>
+    ) : (
+      <p role="status">{t("practiceCatalogUnpublished", locale)}</p>
+    )}
   </div>
 </LocalizedPage>
 
@@ -69,7 +68,9 @@ const first = cards[0];
   const entry = document.querySelector<HTMLElement>("[data-practice-entry]");
   if (entry) {
     const taxonomy = JSON.parse(entry.dataset.taxonomy ?? "{}");
-    const cards: PracticeCatalogCard[] = JSON.parse(entry.dataset.cards ?? "[]");
+    const cards: PracticeCatalogCard[] = JSON.parse(
+      entry.dataset.cards ?? "[]",
+    );
     if (cards.length) {
       const selection = createCatalogFilterResolver(taxonomy).parse(
         new URLSearchParams(window.location.search),
@@ -79,8 +80,9 @@ const first = cards[0];
         window.location.replace(first.href);
       } else {
         const status = entry.querySelector<HTMLElement>("[data-entry-status]");
-        const fallback =
-          entry.querySelector<HTMLElement>("[data-entry-fallback]");
+        const fallback = entry.querySelector<HTMLElement>(
+          "[data-entry-fallback]",
+        );
         if (status) {
           status.textContent =
             (selection.ok ? entry.dataset.empty : entry.dataset.invalid) ?? "";

@@ -12,6 +12,8 @@ import QuizCatalog, {
 } from "../catalog/QuizCatalog.tsx";
 import type { DesignatedAssessment } from "../core/quizSchemas.ts";
 import QuizAttemptView from "./QuizAttemptView.tsx";
+import { QuizLoading } from "./QuizLoading.tsx";
+import { notify } from "../../../components/ui/notify.ts";
 import { LessonQuizCard } from "./LessonQuizCard.tsx";
 import { takeQuizLocaleResume } from "./quizLocaleResume.ts";
 import { useTargetQuizHost, type TargetQuizHost } from "./quizHost.ts";
@@ -64,8 +66,10 @@ function DesignatedConnected({
 }
 export function DesignatedLessonQuizUnavailable({
   locale,
+  reload,
 }: {
   locale: Locale;
+  reload?: boolean;
 }) {
   return (
     <div
@@ -74,6 +78,15 @@ export function DesignatedLessonQuizUnavailable({
     >
       <LessonQuizCard locale={locale}>
         <p role="status">{t("canonicalQuizUnavailable", locale)}</p>
+        {reload && (
+          <button
+            type="button"
+            className="tl-button secondary"
+            onClick={() => location.reload()}
+          >
+            {t("quizReloadPage", locale)}
+          </button>
+        )}
       </LessonQuizCard>
     </div>
   );
@@ -91,6 +104,8 @@ export function DesignatedQuizRoute({
   chapterTitle?: string;
 }) {
   const host = useTargetQuizHost();
+  if (host === undefined)
+    return <QuizLoading locale={locale} assessment={assessment} />;
   return host ? (
     <DesignatedConnected
       key={host.session.fence.generation}
@@ -101,9 +116,18 @@ export function DesignatedQuizRoute({
       chapterTitle={chapterTitle}
     />
   ) : assessment.purpose === "LESSON_QUIZ" ? (
-    <DesignatedLessonQuizUnavailable locale={locale} />
+    <DesignatedLessonQuizUnavailable locale={locale} reload />
   ) : (
-    <p className="tl-muted">{t("canonicalQuizUnavailable", locale)}</p>
+    <div className="tl-muted">
+      <p role="status">{t("canonicalQuizUnavailable", locale)}</p>
+      <button
+        className="tl-button secondary"
+        type="button"
+        onClick={() => location.reload()}
+      >
+        {t("quizReloadPage", locale)}
+      </button>
+    </div>
   );
 }
 
@@ -122,6 +146,7 @@ function ConnectedQuizCatalog({
   const applied = useRef("");
   function launch(value: QuizCatalogStart | QuizCatalogResume) {
     if (!host.session.fence.isCurrent() || applied.current) return;
+    notify.dismiss("quiz-open");
     applied.current = location.href;
     setFailure(undefined);
     setStart(value);
@@ -155,11 +180,16 @@ function ConnectedQuizCatalog({
   // completion navigate over a newer browser history selection.
   useEffect(() => {
     const cancel = () => {
+      notify.dismiss("quiz-open");
+      setFailure(undefined);
       applied.current = "";
       setStart(undefined);
     };
     window.addEventListener("popstate", cancel);
-    return () => window.removeEventListener("popstate", cancel);
+    return () => {
+      notify.dismiss("quiz-open");
+      window.removeEventListener("popstate", cancel);
+    };
   }, []);
   return (
     <>
@@ -202,6 +232,11 @@ function ConnectedQuizCatalog({
               );
               return;
             }
+            if (
+              failure === "quizNeedsConnection" ||
+              failure === "quizRateLimited"
+            )
+              notify.error(t(failure, locale), "quiz-open");
             setFailure(failure ?? "workspaceUnavailable");
             setStart(undefined);
             applied.current = "";
@@ -235,12 +270,8 @@ export default function CustomQuizRoute({
     [query, taxonomy],
   );
   if (workspace) {
-    if (query === undefined)
-      return (
-        <p id="_top" role="status">
-          {t("catalogLoading", locale)}
-        </p>
-      );
+    if (query === undefined || (route && host === undefined))
+      return <QuizLoading locale={locale} workspace />;
     const back = route
       ? catalogFilterHref("quizzes", route.selection, locale)
       : areaPath("quizzes", locale);
@@ -284,6 +315,10 @@ export default function CustomQuizRoute({
       initialMode={route?.intent.mode}
     />
   ) : (
-    <QuizCatalog taxonomy={taxonomy} locale={locale} />
+    <QuizCatalog
+      taxonomy={taxonomy}
+      locale={locale}
+      initializing={host === undefined}
+    />
   );
 }

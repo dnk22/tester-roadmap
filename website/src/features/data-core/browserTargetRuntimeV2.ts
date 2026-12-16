@@ -242,7 +242,7 @@ export async function openBrowserTargetRuntime(options: Options) {
         resolveLessonHref: (id) => index.lessons.get(id)?.href,
         resolveLessonTitle: (id) => index.lessons.get(id)?.title,
       });
-    }
+    } else publishTargetQuizHost(null);
     publishTargetPracticeHost({
       db,
       client,
@@ -268,11 +268,14 @@ export async function openBrowserTargetRuntime(options: Options) {
       if (result.reason === "STORAGE_ERROR")
         options.onOwnerStorageIssue?.(true);
       dropOwner();
+      if (!closed && auth.state().status !== "initializing")
+        publishTargetQuizHost(null);
     }
     return result;
   }
   let reconcileInFlight: Promise<ActionResult> | undefined;
   function reconcile() {
+    if (!live && !closed) publishTargetQuizHost(undefined);
     return (reconcileInFlight ??= actions
       .reconcile()
       .then(react)
@@ -302,6 +305,7 @@ export async function openBrowserTargetRuntime(options: Options) {
   db.on("versionchange", () => {
     closed = true;
     dropOwner();
+    publishTargetQuizHost(null);
     unsubscribeAuth();
     unsubscribeGate();
     gate.close();

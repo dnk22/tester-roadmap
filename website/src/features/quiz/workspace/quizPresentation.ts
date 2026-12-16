@@ -90,6 +90,7 @@ export type QuizWorkspaceProps = {
   }) => Promise<QuizWorkspaceResult | undefined>;
   locked?: boolean;
   submitting?: boolean;
+  submissionPending?: boolean;
   preparingResult?: boolean;
   reviewHref?: string;
   focusOnOpen?: boolean;
