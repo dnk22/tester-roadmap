@@ -4,10 +4,11 @@ import type { TargetDataError } from "../../data-core/sync/errorsV2.ts";
 export function quizAttemptMessage(reason: TargetDataError): MessageKey {
   switch (reason) {
     case "CONTENT_NOT_FOUND":
+      return "catalogScopeUnavailable";
     case "CONTENT_VERSION_MISMATCH":
-      return "catalogStale";
+      return "quizAssessmentChanged";
     case "CONTENT_NOT_READY":
-      return "catalogContentNotReady";
+      return "catalogUnavailable";
     case "ASSIGNMENT_EXPIRED":
     case "ASSIGNMENT_REVOKED":
     case "ASSIGNMENT_UNAVAILABLE":

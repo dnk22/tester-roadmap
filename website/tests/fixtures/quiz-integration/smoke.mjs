@@ -84,16 +84,14 @@ try {
     await page.route(preview.url + "/rest/v1/rpc/**", async (route) => {
       const call = new URL(route.request().url()).pathname.split("/").at(-1);
       const body = route.request().postDataJSON();
-      if (catalogOffline && call === "get_content_registry_state")
+      assert.notEqual(call, "get_content_registry_state");
+      assert.ok(
+        !Object.keys(body).some((key) => key.startsWith("p_expected_")),
+      );
+      if (catalogOffline && call === "get_question_bank_summary")
         return route.abort("failed");
       let payload;
-      if (call === "get_content_registry_state")
-        payload = {
-          schemaVersion: 1,
-          contentDigest: "1".repeat(64),
-          questionBankRevision: version,
-        };
-      else if (call === "get_published_questions") {
+      if (call === "get_published_questions") {
         bankCalls++;
         payload = {
           questionBankRevision: version,
@@ -106,6 +104,16 @@ try {
         payload = {
           questionBankRevision: version,
           total: items.length,
+          assessment:
+            scopeType === "LESSON"
+              ? {
+                  version: 1,
+                  questionCount: 1,
+                  lessonIds: [body.p_scope.scopeId],
+                }
+              : scopeType === "MODULE"
+                ? { version: 1, questionCount: 2, lessonIds }
+                : null,
           groups:
             scopeType === "GLOBAL"
               ? [{ scopeId: "stable-topic-id", count: items.length }]
@@ -1088,6 +1096,8 @@ try {
     account.on("pageerror", (error) => errors.push(String(error)));
     let fixed;
     let creation = 0;
+    let rejectedCustomId;
+    let customFixed;
     let restore = 0;
     let submitted = 0;
     const accountGate = Promise.withResolvers();
@@ -1099,18 +1109,69 @@ try {
           ? route.request().postDataJSON()
           : null;
       let reply;
-      if (call === "get_content_registry_state") {
+      assert.notEqual(call, "get_content_registry_state");
+      assert.ok(
+        !Object.keys(body ?? {}).some((key) => key.startsWith("p_expected_")),
+      );
+      if (
+        call === "get_question_bank_summary" &&
+        body.p_scope.scopeType === "GLOBAL"
+      ) {
+        const total = rejectedCustomId ? 6 : 12;
         reply = {
-          schemaVersion: 1,
-          contentDigest: "1".repeat(64),
-          questionBankRevision: "1",
+          total,
+          questionBankRevision: rejectedCustomId ? "2" : "1",
+          assessment: null,
+          groups: [{ scopeId: "stable-topic-id", count: total }],
         };
+      } else if (call === "get_question_bank_summary") {
+        assert.deepEqual(body, {
+          p_scope: { scopeType: "LESSON", scopeId: "stable-first" },
+        });
+        reply = {
+          questionBankRevision: "1",
+          total: byScope(body.p_scope).length,
+          groups: [],
+          assessment: {
+            version: 1,
+            questionCount: 1,
+            lessonIds: ["stable-first"],
+          },
+        };
+      } else if (
+        call === "create_quiz_assignment" &&
+        body.p_request.purpose === "CUSTOM_QUIZ"
+      ) {
+        assert.equal(body.p_request.mode, "RANDOM");
+        if (body.p_request.count === 10) {
+          rejectedCustomId = body.p_attempt_id;
+          return route.fulfill({
+            status: 400,
+            json: { code: "P0001", message: "INSUFFICIENT_QUESTIONS" },
+          });
+        }
+        assert.equal(body.p_request.count, 5);
+        assert.ok(rejectedCustomId && body.p_attempt_id !== rejectedCustomId);
+        customFixed = {
+          ...fixed,
+          attemptId: body.p_attempt_id,
+          purpose: "CUSTOM_QUIZ",
+          scope: { scopeType: "GLOBAL", scopeId: "global" },
+          assessmentVersion: null,
+          questions: questions.slice(0, 5).map((q) => ({
+            ...fixed.questions[0],
+            questionId: q.id,
+            content: q.content,
+          })),
+        };
+        reply = customFixed;
       } else if (call === "create_quiz_assignment") {
         creation++;
         assert.equal(creation, 1);
         assert.deepEqual(body.p_request, {
           purpose: "LESSON_QUIZ",
           lessonId: "stable-first",
+          assessmentVersion: 1,
         });
         const now = Date.now();
         const q = questions[0];
@@ -1136,6 +1197,13 @@ try {
         };
         return route.abort("failed");
       } else if (call === "get_quiz_assignment") {
+        if (body.p_attempt_id === rejectedCustomId)
+          return route.fulfill({
+            status: 400,
+            json: { code: "P0001", message: "NOT_FOUND" },
+          });
+        if (body.p_attempt_id === customFixed?.attemptId)
+          return route.fulfill({ json: customFixed });
         restore++;
         if (body.p_attempt_id === replayDraft.attemptId)
           return route.fulfill({
@@ -1284,13 +1352,41 @@ try {
     assert.equal(creation, 1);
     assert.equal(restore, 2);
     assert.equal(submitted, 1);
+    const startCustom = account.getByRole("button", {
+      name: "Bắt đầu ôn tập",
+      exact: true,
+    });
+    const openGlobal = async () => {
+      await account.goto(preview.url + "/quizzes/workspace/?mode=RANDOM");
+      await account.locator('body[data-fixture-ready="1"]').waitFor();
+    };
+    await openGlobal();
+    await account.locator('input[name="count"][value="10"]').check();
+    await startCustom.click();
+    await account
+      .getByText("Không đủ câu hỏi cho số câu đã chọn.", { exact: true })
+      .first()
+      .waitFor();
+    assert.ok(rejectedCustomId);
+    assert.equal(
+      (await table(account, "quizDrafts")).some(
+        ({ request }) => request?.attemptId === rejectedCustomId,
+      ),
+      false,
+    );
+    await openGlobal();
+    await account.locator('input[name="count"][value="5"]').check();
+    await startCustom.click();
+    await account.locator('.quiz-option input[value="a"]').first().waitFor();
+    assert.ok(customFixed && customFixed.questions.length === 5);
+    assert.notEqual(customFixed.attemptId, rejectedCustomId);
     assert.deepEqual(errors, []);
     await accountContext.close();
 
     console.log(
       "PASS " +
         (development ? "dev" : "preview") +
-        ": three canonical Quiz purposes, existing Markdown, real IndexedDB Guest draft/offline/commit, bookmark and bounded history; Account lost create ACK uses same ID after reload, immutable offline queue/reload and confirmed replay (simulated loopback wire).",
+        ": three canonical Quiz purposes, existing Markdown, real IndexedDB Guest draft/offline/commit, bookmark and bounded history; Account lost create ACK uses same ID after reload, immutable offline queue/reload confirmed replay, and lower-count retry after a definitive Account rejection (simulated loopback wire).",
     );
   } finally {
     await browser.close();

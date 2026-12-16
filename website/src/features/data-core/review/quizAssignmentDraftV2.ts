@@ -1,9 +1,6 @@
 import type { Transaction } from "dexie";
 import type { Dexie } from "dexie";
-import type {
-  QuestionFacts,
-  QuizCurriculum,
-} from "../../quiz/core/quizContracts.ts";
+import type { QuestionFacts } from "../../quiz/core/quizContracts.ts";
 import { QuizCoreError } from "../../quiz/core/quizErrors.ts";
 import {
   createQuizRequestSchema,
@@ -46,23 +43,6 @@ export function loadCompleteEligibleQuestionBank(
     loadPage,
     (question) => question,
     signal,
-  );
-}
-
-function belongsToScope(
-  registry: QuizCurriculum,
-  scope: QuizScope,
-  lessonId: string,
-) {
-  const lesson = registry.resolveLesson(lessonId);
-  if (!lesson) return false;
-  if (scope.scopeType === "GLOBAL") return true;
-  if (scope.scopeType === "LESSON") return scope.scopeId === lessonId;
-  if (scope.scopeType === "MODULE")
-    return scope.scopeId === lesson.entry.moduleId;
-  return (
-    registry.resolveModule(lesson.entry.moduleId)?.entry.domainId ===
-    scope.scopeId
   );
 }
 
@@ -237,24 +217,20 @@ export async function prepareTargetGuestQuizDraft(input: {
   db: Dexie;
   fence: TargetOwnerFence;
   request: unknown;
-  registry: QuizCurriculum;
   assessment?: unknown;
+  assessmentLessonIds?: readonly string[];
   facts?: ReadonlyMap<string, QuestionFacts>;
   readFacts?: (
     ids: readonly string[],
     signal?: AbortSignal,
   ) => Promise<TargetDataResult<ReadonlyMap<string, QuestionFacts>>>;
-  verifyCurrentBank?: (
-    signal?: AbortSignal,
-  ) => Promise<TargetDataResult<unknown>>;
   loadPage: LoadPage;
   random: () => number;
   now?: () => number;
   signal?: AbortSignal;
   replaceAttemptId?: string;
 }): Promise<TargetDataResult<TargetQuizDraft>> {
-  const { db, registry, facts, loadPage, signal, random, replaceAttemptId } =
-    input;
+  const { db, facts, loadPage, signal, random, replaceAttemptId } = input;
   const fence = {
     ...input.fence,
     isCurrent: () => input.fence.isCurrent() && !signal?.aborted,
@@ -269,12 +245,6 @@ export async function prepareTargetGuestQuizDraft(input: {
       : body.purpose === "LESSON_QUIZ"
         ? { scopeType: "LESSON", scopeId: body.lessonId }
         : { scopeType: "MODULE", scopeId: body.moduleId };
-  if (
-    (scope.scopeType === "LESSON" && !registry.resolveLesson(scope.scopeId)) ||
-    (scope.scopeType === "MODULE" && !registry.resolveModule(scope.scopeId)) ||
-    (scope.scopeType === "DOMAIN" && !registry.resolveDomain(scope.scopeId))
-  )
-    return { ok: false, reason: "CONTENT_NOT_FOUND" };
   const definition = designatedAssessmentSchema.safeParse(input.assessment);
   if (
     body.purpose !== "CUSTOM_QUIZ" &&
@@ -327,12 +297,6 @@ export async function prepareTargetGuestQuizDraft(input: {
     );
     if (!fence.isCurrent()) return cancelled;
     if (!bank.ok) return bank;
-    if (
-      bank.value.some(
-        (question) => !belongsToScope(registry, scope, question.lessonId),
-      )
-    )
-      return { ok: false, reason: "CONTENT_VERSION_MISMATCH" };
     const ownerFacts =
       input.readFacts &&
       body.purpose === "CUSTOM_QUIZ" &&
@@ -345,9 +309,6 @@ export async function prepareTargetGuestQuizDraft(input: {
         : { ok: true as const, value: facts };
     if (!fence.isCurrent()) return cancelled;
     if (!ownerFacts.ok) return ownerFacts;
-    const current = await input.verifyCurrentBank?.(signal);
-    if (!fence.isCurrent()) return cancelled;
-    if (current && !current.ok) return current;
 
     const selected =
       body.purpose === "CUSTOM_QUIZ"
@@ -362,11 +323,7 @@ export async function prepareTargetGuestQuizDraft(input: {
               bank.value,
               definition.data,
               random,
-              body.purpose === "MODULE_QUIZ"
-                ? registry
-                    .listLessons(body.moduleId)
-                    .map(({ entry }) => entry.id)
-                : [],
+              input.assessmentLessonIds ?? [],
             )
           : [];
     const now = (input.now ?? Date.now)();

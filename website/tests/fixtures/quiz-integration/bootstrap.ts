@@ -119,8 +119,6 @@ async function start() {
     client,
     sessionOwner: () => (isAccount ? id : null),
     taxonomy: catalogTaxonomy(registry, "vi"),
-    registry,
-    expectation: { schemaVersion: 1, contentDigest: "1".repeat(64) },
     online,
     random: () => 0,
     confirmed,

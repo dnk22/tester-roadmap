@@ -220,8 +220,6 @@ export async function openBrowserTargetRuntime(options: Options) {
         fence,
         sessionOwner,
         taxonomy: content.taxonomy,
-        registry: index.curriculum,
-        expectation: content.expectation,
         online: () => navigator.onLine,
         accountQueued: queue?.kick,
         shareAuth: gate.shared,

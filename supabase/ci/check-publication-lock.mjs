@@ -124,7 +124,7 @@ try {
     const stalePage = `do $fixture$
     begin
       perform api.get_published_questions(
-        '{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('d',64),
+        '{"scopeType":"GLOBAL","scopeId":"global"}',
         '{"scope":{"scopeType":"GLOBAL","scopeId":"global"},"afterId":"sample","questionBankRevision":"1"}'
       );
       raise exception 'stale cursor should not page after a committed publication';
@@ -134,7 +134,7 @@ try {
     $fixture$;`;
     await lockWaitsThenAcquires("commit;", stalePage, bPid);
     const revision = await b.query(
-      "select api.get_published_questions('{\"scopeType\":\"GLOBAL\",\"scopeId\":\"global\"}',1,repeat('d',64))->>'questionBankRevision';",
+      "select api.get_published_questions('{\"scopeType\":\"GLOBAL\",\"scopeId\":\"global\"}')->>'questionBankRevision';",
     );
     assert.equal(revision, "2", "a fresh request should use the committed revision");
     await b.query("rollback;");
@@ -142,15 +142,15 @@ try {
     await a.query("begin; " + exclusive +
       "update private.content_registry_state set content_digest=repeat('f',64),question_bank_revision=3 " +
       "where registry_key='singleton';");
-    const obsoleteBuild = 'do $fixture$ begin ' +
-      "perform api.get_question_bank_summary('{\"scopeType\":\"GLOBAL\",\"scopeId\":\"global\"}',1,repeat('d',64)); " +
-      "raise exception 'old build accepted after new registry committed'; " +
-      "exception when raise_exception then if sqlerrm <> 'CONTENT_NOT_READY' then raise; end if; end $fixture$;";
-    await lockWaitsThenAcquires("commit;", obsoleteBuild, bPid);
+    const currentSummary = `do $fixture$ begin
+      if api.get_question_bank_summary('{"scopeType":"GLOBAL","scopeId":"global"}')->>'questionBankRevision'
+        is distinct from '3' then raise exception 'stale summary after publication'; end if;
+      end $fixture$;`;
+    await lockWaitsThenAcquires("commit;", currentSummary, bPid);
     const active = await b.query("select (api.get_content_registry_state()->>'questionBankRevision');");
     assert.equal(active,"3","first state read sees new contract after lock release");
     await b.query("rollback;");
-    console.log("PASS old build expectation cannot return new question summary after publication lock wait");
+    console.log("PASS summary sees the new revision despite unrelated manifest changes after publication lock wait");
 
   } finally {
     assert.equal(await a.query(
@@ -209,23 +209,23 @@ try {
     );
     const argsFor = (digest) => "1,'" + digest + "'";
     const reads = [
-      ["anon", "Guest grade", (d) => `api.grade_quiz('[{"questionId":"lock-question","questionVersion":1,"selectedAnswerIds":["a"]}]',${argsFor(d)})`],
-      ["authenticated", "Account create", (d) => `api.create_quiz_assignment('00000000-0000-4000-8000-000000064201','{"purpose":"LESSON_QUIZ","lessonId":"lock-lesson"}',${argsFor(d)})`],
+      ["anon", "Guest grade", () => `api.grade_quiz('[{"questionId":"lock-question","questionVersion":1,"selectedAnswerIds":["a"]}]')`, "CONTENT_NOT_FOUND"],
+      ["authenticated", "Account create", () => `api.create_quiz_assignment('00000000-0000-4000-8000-000000064201','{"purpose":"LESSON_QUIZ","lessonId":"lock-lesson","assessmentVersion":1}')`, "CONTENT_NOT_FOUND"],
       ["authenticated", "Practice submit", (d) => `api.submit_practice('00000000-0000-4000-8000-000000064202','lock-practice',1,1,now(),'{"observed":["cpu"],"confirmed":true}',${argsFor(d)})`],
       ["authenticated", "Guest Import", (d) => `api.import_guest_data('00000000-0000-4000-8000-000000064203','${proof}',2,'{}',${argsFor(d)})`],
       ["authenticated", "Account bootstrap", (d) => `api.get_bootstrap(${argsFor(d)})`],
       ["authenticated", "Account summary", (d) => `api.get_progress_summary('GLOBAL','global',${argsFor(d)})`],
     ];
     let previous = historical;
-    for (const [role, label, call] of reads) {
+    for (const [role, label, call, expected = "CONTENT_NOT_READY"] of reads) {
       await b.query("reset role; set role " + role + "; set request.jwt.claims = '" +
         JSON.stringify(role === "anon" ? { role } : { role, sub: lockActor }) + "';");
       const next = createHash("sha256").update(label,"utf8").digest("hex");
       await a.query("begin; " + exclusive + "update private.content_registry_state " +
         "set content_digest='" + next + "' where registry_key='singleton';");
       const denied = "do $fixture$ begin perform " + call(previous) + "; " +
-        "raise exception 'read or write accepted a stale expectation'; " +
-        "exception when raise_exception then if sqlerrm <> 'CONTENT_NOT_READY' then raise; end if; " +
+        "raise exception 'operation accepted invalid input after publication'; " +
+        `exception when raise_exception then if sqlerrm <> '${expected}' then raise; end if; ` +
         "end $fixture$;";
       await lockWaitsThenAcquires("commit;", denied, bPid);
       await b.query("rollback;");
@@ -237,7 +237,7 @@ try {
       ), "0", label + " left a side effect");
       assert.equal(await a.query("select status from private.user_import_state where user_id='" + lockActor + "';"),
         "ELIGIBLE", label + " spent the one-shot grant");
-      console.log("PASS " + label + " waits, then rejects the stale build without a write");
+      console.log("PASS " + label + " waits, then rejects with " + expected + " without a write");
       previous = next;
     }
     const fresh = JSON.parse(await b.query("select api.get_bootstrap(" + argsFor(previous) + ");"));

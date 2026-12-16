@@ -139,7 +139,6 @@ try {
       scope: { scopeType: "DOMAIN", scopeId: "d-two" },
       mode: "INCORRECT",
       count: "ALL",
-      revision: "9007199254740994",
     });
 
     await mode("UNANSWERED").check();
@@ -148,8 +147,8 @@ try {
     await reading.getByText(/Ngân hàng câu hỏi đã thay đổi/).waitFor();
     assert.ok(await start.isDisabled());
     assert.equal(await reading.getByText("17", { exact: true }).count(), 0);
-    await control("fail", "CONTENT_NOT_READY");
-    await reading.getByText(/Nội dung chưa đồng bộ/).waitFor();
+    await control("fail", "CONTENT_NOT_FOUND");
+    await reading.getByText(/Phạm vi này chưa có/).waitFor();
     assert.ok(await start.isDisabled());
     await control("fail", undefined);
     await choose("Chương", "Chương Hai");

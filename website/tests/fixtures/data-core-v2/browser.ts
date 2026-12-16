@@ -39,7 +39,6 @@ import {
 } from "../../../src/features/data-core/review/accountQuizPersistenceV2.ts";
 import { targetCacheKey } from "../../../src/features/data-core/sync/cacheV2.ts";
 
-import { createContentRegistry } from "../../../src/features/content/contentRegistry.ts";
 import {
   prepareTargetGuestQuizDraft,
   saveTargetAccountQuizAssignment,
@@ -1950,38 +1949,6 @@ async function guestAssignmentFromWholeBank(replaceSequence?: number) {
   await db.open();
   try {
     await metadata(db, guestOwner, 2);
-    const metadataInput = (
-      kind: string,
-      id: string,
-      order: number,
-      extra: Record<string, unknown>,
-    ) => ({
-      source: id + ".mdx",
-      data: {
-        kind,
-        id,
-        order,
-        slug: id,
-        title: id,
-        description: id,
-        status: "published",
-        ...extra,
-      },
-    });
-    const registry = createContentRegistry([
-      metadataInput("domain", "domain-1", 1, {
-        group: "foundational-knowledge",
-      }),
-      metadataInput("module", "module-1", 1, { domainId: "domain-1" }),
-      metadataInput("lesson", "lesson-1", 1, {
-        moduleId: "module-1",
-        version: 2,
-      }),
-      metadataInput("lesson", "lesson-2", 2, {
-        moduleId: "module-1",
-        version: 2,
-      }),
-    ]);
     const scope = { scopeType: "MODULE" as const, scopeId: "module-1" };
     const item = (id: string, lessonId: string) => ({
       id,
@@ -2009,7 +1976,7 @@ async function guestAssignmentFromWholeBank(replaceSequence?: number) {
     let pages = 0;
     const config = {
       db,
-      registry,
+      assessmentLessonIds: ["lesson-1", "lesson-2"],
       fence: stableGuestFence,
       replaceAttemptId:
         replaceSequence === undefined ? undefined : id(replaceSequence),

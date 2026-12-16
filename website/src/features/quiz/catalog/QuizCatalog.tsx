@@ -18,7 +18,6 @@ export type QuizCatalogStart = {
   scope: QuizScope;
   mode: QuizMode;
   count: CatalogCount;
-  revision: string;
   replaceAttemptId?: string;
 };
 
@@ -139,7 +138,7 @@ export default function QuizCatalog({
           result.value.scope.scopeType !== intent.scope.scopeType ||
           result.value.scope.scopeId !== intent.scope.scopeId)
       )
-        result = { ok: false, reason: "CONTENT_VERSION_MISMATCH" };
+        result = { ok: false, reason: "INTERNAL_ERROR" };
       setAccepted((previous) => ({
         intent,
         result,
@@ -226,8 +225,8 @@ export default function QuizCatalog({
           : data?.ok === false
             ? data.reason === "CONTENT_VERSION_MISMATCH"
               ? "catalogStale"
-              : data.reason === "CONTENT_NOT_READY"
-                ? "catalogContentNotReady"
+              : data.reason === "CONTENT_NOT_FOUND"
+                ? "catalogScopeUnavailable"
                 : "catalogUnavailable"
             : availability?.eligible === 0
               ? "catalogEmpty"
@@ -263,7 +262,6 @@ export default function QuizCatalog({
       scope: selection.scope,
       mode,
       count: counts.selected,
-      revision: availability.revision,
       ...(replaceAttemptId ? { replaceAttemptId } : {}),
     });
   }
