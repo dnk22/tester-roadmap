@@ -9,10 +9,6 @@ import {
   jsonBytes,
   ASSIGNMENT_BYTES,
 } from "../history/historyV2.ts";
-import {
-  contentExpectationArgs,
-  type ContentExpectation,
-} from "../contentExpectationV2.ts";
 import { mapRemoteError } from "../remoteErrors.ts";
 import { targetErrorCode, type TargetDataResult } from "../sync/errorsV2.ts";
 import {
@@ -71,16 +67,19 @@ export function createTargetQuizRpc(client: Pick<SupabaseClient, "schema">) {
   return {
     async gradeGuest(
       items: GuestGradeRequest,
-      expectation: ContentExpectation,
+      assessment: {
+        purpose: "LESSON_QUIZ" | "MODULE_QUIZ";
+        scopeId: string;
+        version: number;
+      } | null,
       signal?: AbortSignal,
     ) {
-      const args = contentExpectationArgs(expectation);
       const parsed = guestGradeRequestSchema.safeParse(items);
-      if (!args || !parsed.success || jsonBytes(parsed.data) > ASSIGNMENT_BYTES)
+      if (!parsed.success || jsonBytes(parsed.data) > ASSIGNMENT_BYTES)
         return invalid;
       const response = await request(
         "grade_quiz",
-        { p_questions: parsed.data, ...args },
+        { p_questions: parsed.data, p_assessment: assessment },
         signal,
       );
       if (!response.ok) return response;
@@ -103,16 +102,29 @@ export function createTargetQuizRpc(client: Pick<SupabaseClient, "schema">) {
 
     async createAccount(
       input: unknown,
-      expectation: ContentExpectation,
+      assessmentVersion: number | null,
       signal?: AbortSignal,
     ) {
-      const args = contentExpectationArgs(expectation);
       const parsed = createQuizRequestSchema.safeParse(input);
-      if (!args || !parsed.success) return invalid;
+      if (!parsed.success) return invalid;
       const { attemptId, ...body } = parsed.data;
+      if (
+        body.purpose !== "CUSTOM_QUIZ" &&
+        (assessmentVersion === null ||
+          !Number.isInteger(assessmentVersion) ||
+          assessmentVersion < 1 ||
+          assessmentVersion > 2_147_483_647)
+      )
+        return invalid;
       const response = await request(
         "create_quiz_assignment",
-        { p_attempt_id: attemptId, p_request: body, ...args },
+        {
+          p_attempt_id: attemptId,
+          p_request:
+            body.purpose === "CUSTOM_QUIZ" || assessmentVersion === null
+              ? body
+              : { ...body, assessmentVersion },
+        },
         signal,
       );
       if (!response.ok) return response;

@@ -84,16 +84,14 @@ try {
     await page.route(preview.url + "/rest/v1/rpc/**", async (route) => {
       const call = new URL(route.request().url()).pathname.split("/").at(-1);
       const body = route.request().postDataJSON();
-      if (catalogOffline && call === "get_content_registry_state")
+      assert.notEqual(call, "get_content_registry_state");
+      assert.ok(
+        !Object.keys(body).some((key) => key.startsWith("p_expected_")),
+      );
+      if (catalogOffline && call === "get_question_bank_summary")
         return route.abort("failed");
       let payload;
-      if (call === "get_content_registry_state")
-        payload = {
-          schemaVersion: 1,
-          contentDigest: "1".repeat(64),
-          questionBankRevision: version,
-        };
-      else if (call === "get_published_questions") {
+      if (call === "get_published_questions") {
         bankCalls++;
         payload = {
           questionBankRevision: version,
@@ -106,6 +104,16 @@ try {
         payload = {
           questionBankRevision: version,
           total: items.length,
+          assessment:
+            scopeType === "LESSON"
+              ? {
+                  version: 1,
+                  questionCount: 1,
+                  lessonIds: [body.p_scope.scopeId],
+                }
+              : scopeType === "MODULE"
+                ? { version: 1, questionCount: 2, lessonIds }
+                : null,
           groups:
             scopeType === "GLOBAL"
               ? [{ scopeId: "stable-topic-id", count: items.length }]
@@ -1099,11 +1107,23 @@ try {
           ? route.request().postDataJSON()
           : null;
       let reply;
-      if (call === "get_content_registry_state") {
+      assert.notEqual(call, "get_content_registry_state");
+      assert.ok(
+        !Object.keys(body ?? {}).some((key) => key.startsWith("p_expected_")),
+      );
+      if (call === "get_question_bank_summary") {
+        assert.deepEqual(body, {
+          p_scope: { scopeType: "LESSON", scopeId: "stable-first" },
+        });
         reply = {
-          schemaVersion: 1,
-          contentDigest: "1".repeat(64),
           questionBankRevision: "1",
+          total: byScope(body.p_scope).length,
+          groups: [],
+          assessment: {
+            version: 1,
+            questionCount: 1,
+            lessonIds: ["stable-first"],
+          },
         };
       } else if (call === "create_quiz_assignment") {
         creation++;
@@ -1111,6 +1131,7 @@ try {
         assert.deepEqual(body.p_request, {
           purpose: "LESSON_QUIZ",
           lessonId: "stable-first",
+          assessmentVersion: 1,
         });
         const now = Date.now();
         const q = questions[0];

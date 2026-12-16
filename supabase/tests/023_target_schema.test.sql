@@ -62,15 +62,17 @@ select ok(not exists (
       where x.grantee = 0 or (x.grantee <> p.proowner and x.is_grantable)))
 ), 'API RPCs are invokers with fixed search path and no PUBLIC or grant option');
 select ok(
-  to_regprocedure('api.get_question_bank_summary(jsonb,integer,text)') is not null and
-  to_regprocedure('api.get_published_questions(jsonb,integer,text,jsonb,integer)') is not null and
+  to_regprocedure('api.get_question_bank_summary(jsonb)') is not null and
+  to_regprocedure('api.get_published_questions(jsonb,jsonb,integer)') is not null and
   to_regprocedure('api.get_bootstrap(integer,text)') is not null and
   to_regprocedure('api.get_progress_summary(text,text,integer,text)') is not null and
   to_regprocedure('api.import_guest_data(uuid,text,integer,jsonb,integer,text)') is not null and
   to_regprocedure('api.open_lesson(text,uuid,integer,text)') is not null and
+  to_regprocedure('api.grade_quiz(jsonb,jsonb)') is not null and
+  to_regprocedure('api.create_quiz_assignment(uuid,jsonb)') is not null and
   to_regprocedure('api.submit_quiz(uuid,jsonb)') is not null and
   to_regprocedure('api.submit_practice(uuid,text,integer,integer,timestamptz,jsonb,integer,text)') is not null,
-  'current source signatures use expected registry state while confirmed replay keeps reviewed signatures'
+  'Quiz signatures are independent; non-Quiz expected registry state and fixed replay retained'
 );
 select ok(not exists (
   select from pg_proc p join pg_namespace n on n.oid = p.pronamespace

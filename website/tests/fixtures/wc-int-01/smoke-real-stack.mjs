@@ -10,6 +10,7 @@ import { createStaticFixture } from "../staticBuildFixture.mjs";
 import { paths, seedFullCatalog, sentinel } from "./full-catalog.mjs";
 import { runGuestChapterJourney } from "./guest-chapter-journey.mjs";
 import { runGuestImportBoundaries } from "./guest-import-journey.mjs";
+import { runQuizDbRuntimeJourney } from "./quiz-db-runtime-journey.mjs";
 
 assert.equal(process.env.TESTERLAB_DISPOSABLE_REAL_STACK, "1");
 function isolatedUrl(name) {
@@ -233,7 +234,6 @@ try {
   };
   assert.equal(state.data.questionBankRevision, "1");
   const page1 = await anonymous.rpc("get_published_questions", {
-    ...expectation,
     p_scope: { scopeType: "GLOBAL", scopeId: "global" },
     p_limit: 3,
   });
@@ -241,7 +241,6 @@ try {
   assert.equal(page1.data.questions.length, 3);
   assert.ok(page1.data.nextCursor);
   const page2 = await anonymous.rpc("get_published_questions", {
-    ...expectation,
     p_scope: { scopeType: "GLOBAL", scopeId: "global" },
     p_limit: 3,
     p_cursor: page1.data.nextCursor,
@@ -285,14 +284,14 @@ try {
     args: ["--no-sandbox"],
   });
   const errors = [];
-  async function newContext(width) {
+  async function newContext(width, siteOrigin = preview.url) {
     const context = await browser.newContext({
       viewport: { width, height: 850 },
     });
     context.setDefaultTimeout(20_000);
     await context.route("**/*", (route) => {
       const origin = new URL(route.request().url()).origin;
-      return origin === preview.url || origin === apiUrl.origin
+      return origin === siteOrigin || origin === apiUrl.origin
         ? route.continue()
         : route.abort();
     });
@@ -983,6 +982,14 @@ try {
     browserRows,
     sql,
     emailSuffix: suffix,
+    password,
+  });
+  await runQuizDbRuntimeJourney({
+    fixture,
+    newContext,
+    currentDbDigest: published.state.contentDigest,
+    currentDbCount: published.questionCount,
+    email: accountA,
     password,
   });
   console.log(

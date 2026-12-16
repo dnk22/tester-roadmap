@@ -36,12 +36,6 @@ const question = {
 const cursor = { scope, afterId: question.id, questionBankRevision };
 const page = { questionBankRevision, questions: [question], nextCursor: null };
 
-const buildExpectation = { schemaVersion: 1, contentDigest: "d".repeat(64) };
-const wireExpectation = {
-  p_expected_schema_version: 1,
-  p_expected_content_digest: buildExpectation.contentDigest,
-};
-
 function providerFor(response: unknown, status = 200) {
   const requests: { url: URL; schema: string | null; body: unknown }[] = [];
   const client = createClient("https://fixture.invalid", "inert-fixture", {
@@ -62,7 +56,7 @@ function providerFor(response: unknown, status = 200) {
     },
   });
   return {
-    provider: createQuestionBankProvider(client, buildExpectation),
+    provider: createQuestionBankProvider(client),
     requests,
   };
 }
@@ -80,7 +74,6 @@ test("uses the two approved RPCs with exact schema, scope, cursor and bounds", a
   assert.equal(first.requests[0]?.schema, "api");
   assert.deepEqual(first.requests[0]?.body, {
     p_scope: scope,
-    ...wireExpectation,
     p_cursor: null,
     p_limit: 1,
   });
@@ -96,7 +89,6 @@ test("uses the two approved RPCs with exact schema, scope, cursor and bounds", a
   });
   assert.deepEqual(next.requests[0]?.body, {
     p_scope: scope,
-    ...wireExpectation,
     p_cursor: cursor,
     p_limit: 20,
   });
@@ -104,6 +96,7 @@ test("uses the two approved RPCs with exact schema, scope, cursor and bounds", a
   const summary = {
     questionBankRevision,
     total: 2,
+    assessment: null,
     groups: [{ scopeId: "fixture-domain", count: 2 }],
   };
   const grouped = providerFor(summary);
@@ -117,7 +110,6 @@ test("uses the two approved RPCs with exact schema, scope, cursor and bounds", a
   );
   assert.deepEqual(grouped.requests[0]?.body, {
     p_scope: scope,
-    ...wireExpectation,
   });
 });
 
@@ -275,6 +267,7 @@ test("summary rejects mismatched, duplicate or unordered groups and child data f
     {
       questionBankRevision,
       total: 2,
+      assessment: null,
       groups: [group, { scopeId: "a", count: 1 }],
     },
   ]) {

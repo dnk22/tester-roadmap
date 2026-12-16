@@ -76,7 +76,7 @@ export function createOwnerProgress(input: {
         signal,
       ),
     );
-  const bank = client && createQuestionBankProvider(client, expectation);
+  const bank = client && createQuestionBankProvider(client);
   const rpc =
     client && createTargetProgressRpc(client, expectation, fence.isCurrent);
   const uid = fence.ownerKey.startsWith("account:")

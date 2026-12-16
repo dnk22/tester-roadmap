@@ -58,7 +58,7 @@ select throws_ok($w$select pg_temp.as_owner($q$select api.open_lesson('other-les
 do $$
 begin
   perform pg_temp.as_owner($q$select api.create_quiz_assignment('00000000-0000-4000-8000-000000064120',
-    '{"purpose":"LESSON_QUIZ","lessonId":"retention-lesson"}',1,repeat('e',64))$q$);
+    '{"purpose":"LESSON_QUIZ","lessonId":"retention-lesson","assessmentVersion":1}')$q$);
 end
 $$;
 select is(pg_temp.as_owner($q$select api.submit_quiz('00000000-0000-4000-8000-000000064120',
@@ -68,7 +68,7 @@ select is(pg_temp.as_owner($q$select api.submit_quiz('00000000-0000-4000-8000-00
 do $$
 begin
   perform pg_temp.as_owner($q$select api.create_quiz_assignment('00000000-0000-4000-8000-000000064121',
-    '{"purpose":"LESSON_QUIZ","lessonId":"retention-lesson"}',1,repeat('e',64))$q$);
+    '{"purpose":"LESSON_QUIZ","lessonId":"retention-lesson","assessmentVersion":1}')$q$);
 end
 $$;
 select is(pg_temp.as_owner($q$select api.submit_quiz('00000000-0000-4000-8000-000000064121',

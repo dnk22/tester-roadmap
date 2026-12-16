@@ -108,9 +108,13 @@ export const messages = {
     "Chưa đọc được số câu hỏi. Vui lòng thử lại.",
     "Question counts are not available. Try again.",
   ],
-  catalogContentNotReady: [
-    "Nội dung chưa đồng bộ. Chưa thể bắt đầu.",
-    "Content is not ready. The quiz cannot start yet.",
+  catalogScopeUnavailable: [
+    "Phạm vi này chưa có trên ngân hàng câu hỏi.",
+    "This scope is not available in the Question Bank.",
+  ],
+  quizAssessmentChanged: [
+    "Câu hỏi hoặc bài kiểm tra đã thay đổi. Hãy tải lại hoặc bắt đầu lượt mới.",
+    "The questions or assessment changed. Refresh or start a new attempt.",
   ],
   catalogStale: [
     "Ngân hàng câu hỏi đã thay đổi. Hãy đọc lại dữ liệu.",

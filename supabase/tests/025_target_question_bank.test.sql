@@ -24,8 +24,8 @@ select ok(not exists (
       (member <> 'postgres'::regrole or not admin_option or set_option or inherit_option))
 ), 'no residual reader membership outside implicit ADMIN');
 select is((select count(*)::integer from pg_proc where oid in (
-  'private.get_question_bank_summary_impl(jsonb,integer,text)'::regprocedure,
-  'private.get_published_questions_impl(jsonb,integer,text,jsonb,integer)'::regprocedure
+  'private.get_question_bank_summary_impl(jsonb)'::regprocedure,
+  'private.get_published_questions_impl(jsonb,jsonb,integer)'::regprocedure
 ) and prosecdef and proowner = 'testerlab_question_reader'::regrole
   and proconfig @> array['search_path=""']
   and not exists (
@@ -33,8 +33,8 @@ select is((select count(*)::integer from pg_proc where oid in (
       (proowner, 'anon'::regrole, 'authenticated'::regrole)
   )), 2, 'private implementations use only the restricted role and a fixed search_path');
 select is((select count(*)::integer from pg_proc where oid in (
-  'api.get_question_bank_summary(jsonb,integer,text)'::regprocedure,
-  'api.get_published_questions(jsonb,integer,text,jsonb,integer)'::regprocedure
+  'api.get_question_bank_summary(jsonb)'::regprocedure,
+  'api.get_published_questions(jsonb,jsonb,integer)'::regprocedure
 ) and not prosecdef and proconfig @> array['search_path=""']
   and has_function_privilege('anon', oid, 'EXECUTE')
   and has_function_privilege('authenticated', oid, 'EXECUTE')
@@ -67,12 +67,12 @@ exception when others then
 end
 $$;
 
-select throws_ok($t$select pg_temp.bank_as('anon',
-  $$select api.get_question_bank_summary('{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('a',64))$$)$t$,
-  'P0001', 'CONTENT_NOT_READY', 'unseeded bank has no fabricated counts');
-select throws_ok($t$select pg_temp.bank_as('authenticated',
-  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('a',64))$$)$t$,
-  'P0001', 'CONTENT_NOT_READY', 'no active state means no pages');
+select is(pg_temp.bank_as('anon',
+  $$select api.get_question_bank_summary('{"scopeType":"GLOBAL","scopeId":"global"}')$$),
+  '{"assessment":null,"total":0,"groups":[],"questionBankRevision":"0"}'::jsonb,'unseeded bank has zero eligible questions');
+select is(pg_temp.bank_as('anon',
+  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}')$$),
+  '{"questionBankRevision":"0","questions":[],"nextCursor":null}'::jsonb,'unseeded bank has no questions or cursor');
 select throws_ok($t$select pg_temp.bank_as('anon',
   $$select to_jsonb(id) from platform.question_bank limit 1$$)$t$,
   '42501', null, 'anon cannot read the underlying bank');
@@ -177,25 +177,26 @@ select throws_ok($q$select pg_temp.seed_bank('q-unsafe-reference',p_references=>
   "language":"vi","access":"free","importance":"optional"}]')$q$,
   '23514',null,'references allow only supported URL schemes');
 
-select is(pg_temp.bank_as('anon', $$select api.get_question_bank_summary('{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('a',64))$$),
-  '{"questionBankRevision":"9007199254740993","total":3,"groups":[{"scopeId":"scope-a","count":2},{"scopeId":"scope-b","count":1}]}'::jsonb,
+select is(pg_temp.bank_as('anon', $$select api.get_question_bank_summary('{"scopeType":"GLOBAL","scopeId":"global"}')$$),
+  '{"questionBankRevision":"9007199254740993","assessment":null,"total":3,"groups":[{"scopeId":"scope-a","count":2},{"scopeId":"scope-b","count":1}]}'::jsonb,
   'global summary groups only fully eligible items; bigint revision is lossless');
-select is(pg_temp.bank_as('anon', $$select api.get_question_bank_summary('{"scopeType":"DOMAIN","scopeId":"scope-a"}',1,repeat('a',64))->'groups'$$),
+select is(pg_temp.bank_as('anon', $$select api.get_question_bank_summary('{"scopeType":"DOMAIN","scopeId":"scope-a"}')->'groups'$$),
   '[{"scopeId":"module-a","count":2}]'::jsonb,'domain summary groups modules in one request');
-select is(pg_temp.bank_as('anon', $$select api.get_question_bank_summary('{"scopeType":"MODULE","scopeId":"module-a"}',1,repeat('a',64))->'groups'$$),
+select is(pg_temp.bank_as('anon', $$select api.get_question_bank_summary('{"scopeType":"MODULE","scopeId":"module-a"}')->'groups'$$),
   '[{"scopeId":"lesson-a","count":2}]'::jsonb,'module summary groups lessons');
-select is(pg_temp.bank_as('anon', $$select api.get_question_bank_summary('{"scopeType":"LESSON","scopeId":"lesson-a"}',1,repeat('a',64))-'questionBankRevision'$$),
-  '{"total":2,"groups":[]}'::jsonb,'lesson summary gives a total without child groups');
-select is(pg_temp.bank_as('anon', $$select api.get_question_bank_summary('{"scopeType":"DOMAIN","scopeId":"scope-hidden"}',1,repeat('a',64))->'total'$$),
-  '0'::jsonb,'archived domain does not reveal published-looking child questions');
+select is(pg_temp.bank_as('anon', $$select api.get_question_bank_summary('{"scopeType":"LESSON","scopeId":"lesson-a"}')-'questionBankRevision'$$),
+  '{"assessment":null,"total":2,"groups":[]}'::jsonb,'lesson summary gives a total without child groups');
+select throws_ok($t$select pg_temp.bank_as('anon',
+  $$select api.get_question_bank_summary('{"scopeType":"DOMAIN","scopeId":"scope-hidden"}')$$)$t$,
+  'P0001','CONTENT_NOT_FOUND','archived domain does not reveal published-looking child questions');
 select is(pg_temp.bank_as('testerlab_question_reader', $$select to_jsonb(count(id)) from platform.question_bank$$),
   '3'::jsonb,'RLS itself restricts visible question rows, independent of the view');
 
 create temp table bank_page_evidence as
 select p, pg_temp.bank_as('authenticated',
-  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('a',64))$$) as a
+  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}')$$) as a
 from (select pg_temp.bank_as('anon',
-  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('a',64))$$) as p) queries;
+  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}')$$) as p) queries;
 select ok((select p = a from bank_page_evidence), 'anon and authenticated get identical presentation');
 select is((select p #>> '{questions,0,id}' from bank_page_evidence),'q-a','stable ID ordering, not insertion order');
 select is((select p #>> '{questions,0,content}' from bank_page_evidence),E' **Câu hỏi** \n','Markdown whitespace is preserved');
@@ -209,48 +210,48 @@ select ok((select p::text !~ 'correctAnswerIds|correct_answer_ids|explanation|an
   'no grading fields, stale content, or unneeded reference metadata in public response');
 
 select throws_ok($t$select pg_temp.bank_as('anon',
-  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"wrong"}',1,repeat('a',64))$$)$t$,
+  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"wrong"}')$$)$t$,
   '22023','VALIDATION_ERROR','GLOBAL cannot be paired with another ID');
 select throws_ok($t$select pg_temp.bank_as('anon',
-  $$select api.get_published_questions('{"scopeType":"LEVEL","scopeId":"global"}',1,repeat('a',64))$$)$t$,
+  $$select api.get_published_questions('{"scopeType":"LEVEL","scopeId":"global"}')$$)$t$,
   '22023','VALIDATION_ERROR','legacy scope rejected');
 select throws_ok($t$select pg_temp.bank_as('anon',
-  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global","narrow":true}',1,repeat('a',64))$$)$t$,
+  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global","narrow":true}')$$)$t$,
   '22023','VALIDATION_ERROR','extra scope fields cannot broaden a query');
 select throws_ok($t$select pg_temp.bank_as('anon',
-  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('a',64),null,0)$$)$t$,
+  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',null,0)$$)$t$,
   '22023','VALIDATION_ERROR','zero page size rejected');
 select throws_ok($t$select pg_temp.bank_as('anon',
-  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('a',64),null,101)$$)$t$,
+  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',null,101)$$)$t$,
   '22023','VALIDATION_ERROR','size above 100 rejected');
 select throws_ok($t$select pg_temp.bank_as('anon',
-  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('a',64),'[1]')$$)$t$,
+  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}','[1]')$$)$t$,
   '22023','VALIDATION_ERROR','malformed cursor rejected');
 select throws_ok($t$select pg_temp.bank_as('anon',
-  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('a',64),
+  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',
   '{"scope":{"scopeType":"GLOBAL","scopeId":"global"},"afterId":"q-a","questionBankRevision":"9223372036854775808"}')$$)$t$,
   '22023','VALIDATION_ERROR','out-of-range bigint cursor rejected');
 select throws_ok($t$select pg_temp.bank_as('anon',
-  $$select api.get_published_questions('{"scopeType":"DOMAIN","scopeId":"scope-a"}',1,repeat('a',64),
+  $$select api.get_published_questions('{"scopeType":"DOMAIN","scopeId":"scope-a"}',
   '{"scope":{"scopeType":"GLOBAL","scopeId":"global"},"afterId":"q-a","questionBankRevision":"9007199254740993"}')$$)$t$,
   '22023','VALIDATION_ERROR','cursor cannot be used with a different validated scope');
 
 create temp table bank_first as
 select pg_temp.bank_as('anon',
-  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('a',64),null,2)$$) as page;
+  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',null,2)$$) as page;
 select is((select page #>> '{nextCursor,afterId}' from bank_first),'q-b','next cursor anchors last displayed ID');
 select is((select pg_temp.bank_as('anon', format(
-  'select api.get_published_questions(%L,1,repeat(''a'',64),%L,2)', '{"scopeType":"GLOBAL","scopeId":"global"}', page->'nextCursor'
+  'select api.get_published_questions(%L,%L,2)', '{"scopeType":"GLOBAL","scopeId":"global"}', page->'nextCursor'
 )) #>> '{questions,0,id}' from bank_first),'q-c','after cursor visits trailing eligible question without a duplicate');
 select is((select pg_temp.bank_as('anon', format(
-  'select api.get_published_questions(%L,1,repeat(''a'',64),%L,2)', '{"scopeType":"GLOBAL","scopeId":"global"}', page->'nextCursor'
+  'select api.get_published_questions(%L,%L,2)', '{"scopeType":"GLOBAL","scopeId":"global"}', page->'nextCursor'
 )) -> 'nextCursor' from bank_first),'null'::jsonb,'last page has no next cursor');
 update private.content_registry_state set question_bank_revision = question_bank_revision + 1;
 select throws_ok($q$select pg_temp.bank_as('anon',format(
-  'select api.get_published_questions(%L,1,repeat(''a'',64),%L,2)', '{"scopeType":"GLOBAL","scopeId":"global"}', page->'nextCursor'
+  'select api.get_published_questions(%L,%L,2)', '{"scopeType":"GLOBAL","scopeId":"global"}', page->'nextCursor'
 )) from bank_first$q$,'P0001','CONTENT_VERSION_MISMATCH','old cursor cannot mix revisions after publication');
 select is(pg_temp.bank_as('anon',
-  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}',1,repeat('a',64))->'questionBankRevision'$$),
+  $$select api.get_published_questions('{"scopeType":"GLOBAL","scopeId":"global"}')->'questionBankRevision'$$),
   '"9007199254740994"'::jsonb,'restart returns a fresh revision');
 
 do $$
@@ -261,10 +262,10 @@ begin
 end
 $$;
 select is(pg_temp.bank_as('anon',
-  $$select to_jsonb(jsonb_array_length(api.get_published_questions('{"scopeType":"LESSON","scopeId":"lesson-b"}',1,repeat('a',64))->'questions'))$$),
+  $$select to_jsonb(jsonb_array_length(api.get_published_questions('{"scopeType":"LESSON","scopeId":"lesson-b"}')->'questions'))$$),
   '20'::jsonb,'default page returns at most 20');
 select is(pg_temp.bank_as('anon',
-  $$select to_jsonb(jsonb_array_length(api.get_published_questions('{"scopeType":"LESSON","scopeId":"lesson-b"}',1,repeat('a',64),null,100)->'questions'))$$),
+  $$select to_jsonb(jsonb_array_length(api.get_published_questions('{"scopeType":"LESSON","scopeId":"lesson-b"}',null,100)->'questions'))$$),
   '100'::jsonb,'maximum page returns at most 100');
 
 -- SQL JSONB text is deliberately conservative relative to compact JSON transport.

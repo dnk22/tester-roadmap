@@ -10,7 +10,6 @@ import { readAccountQuizCatalogFacts } from "../src/features/data-core/review/qu
 import type { QuizScope } from "../src/features/quiz/core/quizSchemas.ts";
 import type { PublishedQuestion } from "../src/features/quiz/provider/questionBankContract.ts";
 
-const expectation = { schemaVersion: 1, contentDigest: "e".repeat(64) };
 const taxonomy = {
   domains: [
     { id: "d-main", label: "First" },
@@ -24,11 +23,6 @@ const taxonomy = {
 };
 const global = { scopeType: "GLOBAL", scopeId: "global" } as const;
 const lesson = { scopeType: "LESSON", scopeId: "l-a" } as const;
-const content = (revision = "9") =>
-  ({
-    ok: true,
-    value: { ...expectation, questionBankRevision: revision },
-  }) as const;
 const question = (id: string, lessonId = "l-a"): PublishedQuestion => ({
   id,
   lessonId,
@@ -56,9 +50,7 @@ function ports(
   let pageHits = 0;
   const reader = createQuizCatalogReader({
     taxonomy,
-    expectation,
     ownerIsCurrent: () => true,
-    readState: async () => content(),
     bank: {
       async getSummary(scope) {
         queries.push(scope);
@@ -67,6 +59,7 @@ function ports(
           value: {
             questionBankRevision: "9",
             total: 3,
+            assessment: null,
             groups:
               scope.scopeType === "GLOBAL"
                 ? [{ scopeId: "d-main", count: 3 }]
@@ -142,15 +135,39 @@ test("owner-dependent counts match eligibility from complete selected IDs and la
   assert.equal(catalogAttemptCount(0, "ALL", "ALL"), undefined);
 });
 
-test("after-read revision, malformed scope, wrong group/page, and owner read failures fail closed", async () => {
-  let requests = 0;
-  const revised = ports({
-    readState: async () => content(String(++requests === 1 ? 9 : 10)),
+test("DB scope, not FE taxonomy, controls the pool; missing scope and empty pool stay distinct", async () => {
+  const foreign = { scopeType: "LESSON", scopeId: "new-db-lesson" } as const;
+  const p = ports({
+    bank: {
+      getSummary: async (scope) =>
+        scope.scopeId === lesson.scopeId
+          ? { ok: false, reason: "CONTENT_NOT_FOUND" }
+          : {
+              ok: true,
+              value: {
+                total: scope.scopeType === "GLOBAL" ? 1 : 0,
+                questionBankRevision: "9",
+                assessment: null,
+                groups:
+                  scope.scopeType === "GLOBAL"
+                    ? [{ scopeId: "db-only-domain", count: 1 }]
+                    : [],
+              },
+            },
+      getPage: async () => {
+        throw new Error("Do not page for public counts");
+      },
+    },
   });
-  assert.deepEqual(await revised.reader(lesson, "RANDOM"), {
+  assert.deepEqual(await p.reader(lesson, "RANDOM"), {
     ok: false,
-    reason: "CONTENT_VERSION_MISMATCH",
+    reason: "CONTENT_NOT_FOUND",
   });
+  const empty = await p.reader(foreign, "RANDOM");
+  assert.ok(empty.ok && empty.value.eligible === 0);
+  const published = await p.reader(global, "ALL");
+  assert.ok(published.ok && published.value.eligible === 1);
+  assert.equal(published.value.topicCounts.get("db-only-domain"), 1);
   const privateFacts = ports({
     readFacts: async () => ({ ok: false, reason: "FORBIDDEN" }),
   });
@@ -158,60 +175,37 @@ test("after-read revision, malformed scope, wrong group/page, and owner read fai
     ok: false,
     reason: "FORBIDDEN",
   });
-  const badParents = ports({
+});
+
+test("a publication during paging retries from a new scoped summary once", async () => {
+  let reads = 0;
+  const p = ports({
     bank: {
       getSummary: async () => ({
         ok: true,
         value: {
           total: 1,
-          groups: [{ scopeId: "foreign-domain", count: 1 }],
-          questionBankRevision: "9",
+          questionBankRevision: String(++reads + 8),
+          assessment: null,
+          groups: [],
         },
-      }),
-      getPage: async () => {
-        throw new Error("Should never fetch mismatched scope");
-      },
-    },
-  });
-  assert.deepEqual(await badParents.reader(global, "RANDOM"), {
-    ok: false,
-    reason: "CONTENT_NOT_READY",
-  });
-  const crossed = ports({
-    bank: {
-      getSummary: async () => ({
-        ok: true,
-        value: { total: 1, groups: [], questionBankRevision: "9" },
       }),
       getPage: async () => ({
         ok: true,
         value: {
-          questions: [question("q-a", "l-b")],
-          questionBankRevision: "9",
+          questions: [question("q-new")],
           nextCursor: null,
+          questionBankRevision: "10",
         },
       }),
     },
   });
-  assert.deepEqual(await crossed.reader(lesson, "BOOKMARKED"), {
-    ok: false,
-    reason: "CONTENT_NOT_READY",
-  });
-  let probed = false;
-  const noFallback = ports({
-    readState: async () => {
-      probed = true;
-      return content();
-    },
-  });
-  assert.deepEqual(
-    await noFallback.reader(
-      { scopeType: "LESSON", scopeId: "archived" },
-      "RANDOM",
-    ),
-    { ok: false, reason: "VALIDATION_ERROR" },
+  const result = await p.reader(lesson, "UNANSWERED");
+  assert.ok(
+    result.ok && result.value.revision === "10" && result.value.eligible === 1,
   );
-  assert.equal(probed, false);
+  assert.equal(reads, 2);
+  assert.deepEqual(p.factCalls, [["q-new"]]);
 });
 
 test("a revision break or incomplete terminal page never falls through to owner-fact counting", async () => {
@@ -226,7 +220,12 @@ test("a revision break or incomplete terminal page never falls through to owner-
       bank: {
         getSummary: async () => ({
           ok: true,
-          value: { total: 3, questionBankRevision: "9", groups: [] },
+          value: {
+            total: 3,
+            questionBankRevision: "9",
+            groups: [],
+            assessment: null,
+          },
         }),
         getPage: async (scope, cursor) =>
           cursor
@@ -252,14 +251,20 @@ test("a revision break or incomplete terminal page never falls through to owner-
     });
     assert.deepEqual(await p.reader(lesson, "UNANSWERED"), {
       ok: false,
-      reason: incomplete ? "CONTENT_NOT_READY" : "CONTENT_VERSION_MISMATCH",
+      reason: incomplete ? "INTERNAL_ERROR" : "CONTENT_VERSION_MISMATCH",
     });
   }
   assert.equal(factsReads, 0);
 });
 
 test("timeout and owner change cancel late data without manufacturing facts", async () => {
-  const hung = ports({ timeout: 5, readState: () => new Promise(() => {}) });
+  const hung = ports({
+    timeout: 5,
+    bank: {
+      getSummary: () => new Promise(() => {}),
+      getPage: () => new Promise(() => {}),
+    },
+  });
   assert.deepEqual(await hung.reader(global, "ALL"), {
     ok: false,
     reason: "NETWORK_ERROR",
