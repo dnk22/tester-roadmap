@@ -1,47 +1,55 @@
 # Sổ tay biên soạn bài học · N01, Bài 2–6
 
-**Phạm vi.** Tài liệu nội bộ cho `N01-LESSON-STANDARDIZATION`, quy trình LS-01–LS-07 v1.0. Bản đối chiếu: dev `baed5084deff697858939bb7483d845d900caaf0`, đặc tả `17024583d29ad9fc3ccaff664aee259c723c88c9`. Ghi dấu vân tay của bản sổ tay đã kiểm tra trong báo cáo thực thi trước khi soạn. Đây là hướng dẫn diễn giải, không thay thế đặc tả hoặc cấp quyền cho các bài khác. Mọi đường dẫn dưới đây tính từ gốc kho trừ khi đã ghi thư mục cha.
+**Đợt chỉnh sâu #42 · LS v1.1 / CP v2.0.** Hướng dẫn nội bộ cho người viết và người kiểm, không thay đặc tả, không cấp quyền cho bài khác. Người đọc là người Việt mới học kiểm thử, chưa cần nền tảng IT. Chuẩn hóa khung trang và cách thể hiện một loại thông tin. **Mỗi bài được kể theo logic riêng của kiến thức.**
 
-## 1. Điểm xuất phát và thứ tự quyết định
+## 1. Nguồn đối chiếu và cách xử lý khác biệt
 
-| Đối chiếu                                                                                                                                                                                                                                                                                                        | Quy tắc dùng trong đợt này                                                                                                                                                                                                                                 |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AGENTS.md`, mục Content Production Workflow; `engineering/implementation-status.md`, dòng N01-LESSON-STANDARDIZATION; `sources/specifications/n01-lesson-standardization.md` v1.0, LS-01–07                                                                                                                     | Một nhánh `content/n01-lesson-standardization`, một PR vào dev cho cả năm bài, không tự merge. Mít kiểm tra từng sản phẩm, giữ quyền Git và báo cáo.                                                                                                       |
-| Trong `engineering/`: `development-workflow.md` v1.10 §§3–5,8; `coding-conventions.md` v1.8; `prompts/mit-scheduled-execution.md` v1.4; `review-findings.md`; `agent-roles.md` và `multi-agent-execution-protocol.md` v1.0 MA-01–05                                                                              | Kiểm tra đúng revision, quyền và phụ thuộc. Một trợ lý hoạt động tại một thời điểm. Rà soát quy chuẩn và nghiên cứu kiến thức là hai lượt riêng, không lồng tác vụ. Ghi vai trò, sản phẩm, model thực sự biết, giới hạn và bước tự kiểm.                   |
-| Trong `sources/specifications/`: `n01-content-production.md` v1.0 §§1–2; `n01-content-delivery-v1.1.md` §2; `content-module-delivery-workflow-v1.1.md`; `n01-content-review-overview-lesson-01.md` và `n01-lesson-01-refinement.md` v1.0 kèm bổ sung                                                             | Giữ mục tiêu, kiểm tra độ phủ từ bản thảo và ngân hàng hiện hành, không dùng số lượng câu hay tên tệp minh họa cũ. Bài 1 đã tích hợp là mẫu chất lượng, không phải khuôn đếm số khối. Quyền triển khai/import trước đây không áp dụng cho đợt này.         |
-| Trong `sources/specifications/content-architecture/`: `product-terminology.md` v0.3; `lesson-architecture.md` CA-02.4 v0.3 §§1–4; `interactive-content-architecture.md` CA-02.5 v0.1 §§1–3; `media-references-pdf.md` CA-05 v0.1 §§1–2,7; `versioning-i18n.md` CA-06 v0.3; `validation-acceptance.md` CA-08 v0.2 | Từ ngữ, ví dụ đặt ngay bên kiến thức, tương tác có mục đích, nguồn đáng tin, phiên bản theo ngữ nghĩa, kiểm tra nội dung/đánh giá/tương tác/kỹ thuật/trải nghiệm. Đối chiếu thêm `question-bank-assessment.md` CA-03 v0.4 và `navigation-routing.md` v0.6. |
-| `engineering/content-authoring-guide.md` v1.15, §§2–3 và hai bổ sung cuối; `sources/specifications/content-architecture/lesson-content-design-system.md` v1.3 §§1–9; `sources/specifications/ui-color-foundation.md` v1.0 §§1–2                                                                                  | Áp dụng quy tắc bài học v1.2 được v1.3 giữ lại. Thứ tự cuối trang và bố cục sau kiểm tra Safari ưu tiên hơn ví dụ cũ. Không sửa Tổng quan, giao diện dùng chung hay màu riêng cho bài.                                                                     |
-| `sources/specifications/lesson-pdf-pipeline.md` v2.1 PDF-01–05, 06.1 và bổ sung 16/12; LS-03                                                                                                                                                                                                                     | Riêng năm bài này, Mít được soạn Summary ứng viên, kiểm tra rồi triển khai MDX cùng nhánh trước khi PO/Kiến trúc sư duyệt chung. Không áp đặt điều kiện PDF toàn cục, không thêm trình kết xuất, không lưu PDF vào Git.                                    |
+Đường dẫn tính từ gốc kho. Mốc rà soát: dev `1a8ac2a520718b64036e276084dcc10b0a748e8b`, bản đầu của PR `8c5ee0658afb771554aeb8707a115316884f8f9c` (sổ tay `8c863876`). Giữ bằng chứng vòng trước theo đúng SHA cũ. Các mã ngắn dưới đây là tiền tố blob trên mốc tương ứng.
 
-Đối chiếu thêm các `SKILL.md` trong `.agents/skills/testerlab-{content-authoring,frontend-design,astro-react,ui-accessibility,browser-qa,pr-review}/`. Ưu tiên hợp đồng mã đang tích hợp khi đường dẫn hoặc giao diện ví dụ khác thực tế. Nếu mâu thuẫn làm thay đổi kiến thức, phiên bản hay hợp đồng, dừng phần đó và trình PO; không tự sửa quy tắc.
+- **Phạm vi:** `AGENTS.md` (bổ sung CP v2.0), `engineering/implementation-status.md` (N01-LESSON-STANDARDIZATION và sửa đổi ưu tiên, năng lực), `sources/specifications/n01-lesson-standardization.md` v1.1, LS-01–07 và PDF-N01-F01–07, blob `47ca5294d25a8dfa28f1a54cef73466180a7927d`. Tiếp tục duy nhất `content/n01-lesson-standardization`, PR #42 vào dev, giữ nguyên phê duyệt ban đầu và xét cả năm bài cùng nhau. Kiểm tra điểm bàn giao UI-FEEDBACK-01 trước khi tiếp tục theo hàng đợi. Không tạo nhánh, PR, lịch hay tác vụ mới.
+- **Phương pháp:** trong `sources/specifications/content-architecture/`, `content-production-workflow.md` v2.0 CP-01–09, CP-R01–12, blob `614dfd75e77d623b3182946788119a3c3506d3a2`; `lesson-architecture.md` CA-02.4 v0.4 §§1–4,6; `lesson-content-design-system.md` v1.4 §§1–10 (giữ phép đo v1.2 và thứ tự v1.3, §10 bỏ cách hiểu theo khuôn); `engineering/content-authoring-guide.md` v1.16 §§2–7 và các bổ sung Lesson, CP. Các mục cũ mô tả nội dung cần dạy, không ép tiêu đề hay tình huống mở đầu. Thứ tự sau thân bài xem §2 dưới đây.
+- **Nội dung và giao diện:** cùng thư mục kiến trúc, `product-terminology.md` v0.3, `navigation-routing.md` v0.6, `interactive-content-architecture.md` CA-02.5 v0.1 §§1–3, `question-bank-assessment.md` CA-03 v0.4, `media-references-pdf.md` CA-05 v0.1 §§1–2,7, `versioning-i18n.md` CA-06 v0.3, `validation-acceptance.md` CA-08 v0.2; `sources/specifications/ui-color-foundation.md` v1.0 §§1–2. Giữ ngôn ngữ, phiên bản, liên kết, quyền sử dụng và kiểm tra cả nội dung, đánh giá, tương tác, kỹ thuật, trải nghiệm.
+- **Mục tiêu và tiền lệ:** trong `sources/specifications/`, `n01-content-production.md` v1.0 §§1–2, `n01-content-delivery-v1.1.md` §§1–2, `content-module-delivery-workflow-v1.1.md`, `n01-content-review-overview-lesson-01.md`, `n01-lesson-01-refinement.md` v1.0 kèm bổ sung. Dùng định danh và quan hệ hiện hành, không chép đường dẫn minh họa, không chuyển về draft hay kế thừa quyền import cũ. `lesson-pdf-pipeline.md` v2.1 PDF-01–05, 06.1 và hai bổ sung 16/12 thay hướng dẫn lưu/xuất PDF cũ; ngoại lệ LS-03 chỉ áp dụng cho năm ứng viên ở đây.
+- **Thực thi:** trong `engineering/`, `development-workflow.md` v1.10 §§3–5,7–8, `coding-conventions.md` v1.8 §§2–9, `prompts/mit-scheduled-execution.md` v1.6, `review-findings.md`, `agent-roles.md` v1.1, `multi-agent-execution-protocol.md` v1.2 MA-01–05, `agents/{role-framework,research-agent,task-assignment-contract,knowledge-gap-protocol}.md` và hồ sơ vai trò tương ứng. Theo sửa đổi MA-02 `e4b2b6e2` và hàng đợi, giới hạn cũ một trợ lý trong LS/CP và AR `871c19e8` đã được thay (AR hiện tại `f53d7726`): tối đa ba trợ lý hoạt động **toàn dự án**, thấp hơn nếu quyền thực, cách ly hoặc giới hạn riêng yêu cầu. Không tự tăng số tác vụ cha. Chỉ song song phần độc lập sau khi xác minh đầu vào, không ghi đè tệp hay dùng chung tài nguyên kiểm thử có thể thay đổi.
+- **Cách làm:** đối chiếu `.agents/skills/testerlab-{content-authoring,frontend-design,astro-react,ui-accessibility,browser-qa,pr-review}/SKILL.md`. Mít điều phối, nắm Git, xác minh mọi bàn giao trên tệp thật. Không ủy quyền lồng, Work/Codex, chi phí mới, tự duyệt, tự merge hay thao tác hosted. Báo xung đột thực chất cho PO/Kiến trúc sư thay vì suy quyền từ tài liệu cũ.
 
-## 2. Khóa phạm vi và đầu vào
+## 2. Phần cố định và phần người viết quyết định
+
+**CP-R03, CP-R07, CP-R09.** Shell giữ header, breadcrumb, sidebar, mục lục, đầu bài, bookmark và PDF. Trong MDX đặt mục tiêu đo được ở đầu bài, sau lời dẫn ngắn nếu cần. Sau phần kiến thức là Ghi nhớ. Layout tiếp quản **Tài liệu tham khảo → Kiểm tra kiến thức → Thực hành liên quan nếu có → trước/sau**. Giữ quan hệ thật và trạng thái không có nội dung khi áp dụng. Không viết thêm bản sao nhãn, câu hỏi, nút hoặc điều hướng.
+
+**CP-R01, CP-R02, CP-R05, CP-R06, CP-R12.** Giữa mục tiêu và ghi nhớ, để câu hỏi mà người học cần trả lời dẫn dắt cách giải thích. Có thể vào thẳng khái niệm, dẫn bằng văn xuôi hay đặt tình huống khi thật sự có ích. Không bắt buộc chuỗi định nghĩa → ví dụ → góc nhìn Tester, số phần, tiêu đề, hình, thẻ, số trang hay độ dài giống nhau. Ví dụ đặt ngay chỗ nó gỡ nhầm lẫn. Lặp một bối cảnh khi nó làm rõ mối liên hệ, rồi thử chuyển cách suy luận sang bối cảnh khác; đổi tên tệp trong cùng kịch bản chưa phải chuyển ngữ cảnh.
 
 Trong `website/src/content/`, đối chiếu **cả** `docs/learn/newbie/computer-os/_computers-hardware-software.mdx` (blob `83254d07`) và `summaries/newbie/n01/computers-hardware-software.vi.md` (blob `020911d4`). Bản v2 dùng một tình huống chụp ảnh xuyên suốt, đối chiếu các vai trò và kết thúc bằng cách kiểm tra lại thay vì kết luận từ ảnh xem trước. Summary đủ để đọc độc lập; web mở rộng bằng câu hỏi, đối chiếu, hình và lập luận. Không chép lại tình huống đó một cách máy móc. Giữ nguyên cả hai tệp và `_index.mdx`.
 
 Bản ghi hiện hành: `domainId: newbie`, `moduleId: newbie-n01`, `locale: vi`, `status: published`, `version: 1` cho từng bài dưới đây. ID bài là `newbie-n01-` nối với slug, **không** phải tên thư mục route. Đối chiếu lại ID, tiêu đề, thứ tự, quan hệ, phiên bản trước khi ghi.
 
-| Bài | Slug đã có                     | Trọng tâm cần đối chiếu với bài cũ, câu hỏi và thực hành                                                                                           |
-| --- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2   | `cpu-ram-storage`              | CPU, RAM và lưu trữ; đọc/ghi, dung lượng với mức sử dụng; đặt số liệu vào thời điểm và bối cảnh, không suy nguyên nhân từ một chỉ số.              |
-| 3   | `operating-systems`            | Vai trò hệ điều hành, tài nguyên và phần cứng; phân biệt ứng dụng, phiên bản, thiết lập và khả năng tương thích trên máy tính, điện thoại.         |
-| 4   | `files-folders-paths`          | Tệp, thư mục, phần mở rộng, thông tin mô tả; mốc đường dẫn, quy tắc tên tùy môi trường, đọc/ghi và dung lượng. Chỉ dùng dữ liệu mẫu.               |
-| 5   | `programs-processes-resources` | Chương trình và các tiến trình; trạng thái, tài nguyên, phân biệt chậm/treo/thoát. Chỉ quan sát, không ép dừng tiến trình hệ thống.                |
-| 6   | `permissions-system-context`   | Quyền tối thiểu, tài khoản thường/quản trị, quyền đối với tệp và ứng dụng, bối cảnh để tái hiện. Không hướng dẫn vượt quyền hoặc thay đổi bảo mật. |
+**Các đích cần đạt, không phải dàn ý** (LS v1.1, mục Lesson-specific targets). Gợi ý dưới đây chỉ định hướng nghiên cứu, chưa thay thế nguồn chuyên môn:
 
-**Thứ tự bắt buộc.** Kiểm tra sổ tay → lập năm hồ sơ nghiên cứu → kiểm tra từng Summary và lưu dấu vân tay → viết MDX tương ứng → kiểm tra độc lập nội dung, giao diện và PDF → bàn giao chung. Ghi mã commit/blob hoặc SHA-256 cho từng bản đóng băng. Khi sửa Summary, kiểm tra lại bản web và PDF liên quan.
+- **L02 · `cpu-ram-storage`.** Khi mở, dùng rồi lưu tài liệu, vì sao cần cả CPU thực thi chỉ dẫn, RAM làm việc và lưu trữ SSD/HDD? Nối hoạt động đọc/ghi I/O với cách hiểu MB/GB/TB, %, MB/s; luôn chỉ rõ đo gì, ở đâu, lúc nào. Mô hình giản lược không phải lịch thực thi hay chẩn đoán từ một chỉ số.
+- **L03 · `operating-systems`.** Theo một yêu cầu của ứng dụng di động qua lớp dịch vụ hệ điều hành để hiểu vai trò quản lý tiến trình, bộ nhớ, tệp, thiết bị và quyền. So với máy tính để bàn; đối chiếu phiên bản ứng dụng, hệ điều hành và cài đặt khi xét tương thích. Không đi sâu kernel, driver hay lời gọi hệ thống.
+- **L04 · `files-folders-paths`.** Tìm đúng bản mẫu giữa những tệp trùng tên. Phân biệt tên, đuôi và định dạng thường gặp (.txt, .jpg/.png, .mp4, .csv, .pdf, .zip), kích thước và thông tin mô tả. So gốc với mốc tra cứu, tuyệt đối với tương đối, quy tắc hoa/thường tùy môi trường. Giải thích thao tác cơ bản, chỗ trống và đọc/ghi; đuôi không chứng minh nội dung.
+- **L05 · `programs-processes-resources`.** Khi đóng cửa sổ trình duyệt, điều gì có thể vẫn chạy? Dùng vòng đời từ khởi chạy, hoạt động, chạy nền tới kết thúc để tách chương trình, tiến trình, cửa sổ. Đặt quan sát tài nguyên theo thời gian cạnh biểu hiện chậm, treo, thoát bất thường. Cửa sổ biến mất chưa chứng minh crash. Không ép dừng tiến trình.
+- **L06 · `permissions-system-context`.** Tại sao hai người thử cùng thao tác gửi tệp trong ứng dụng nhắn tin lại thấy khác nhau? Phân biệt quyền tệp, quyền hệ điều hành cấp cho ứng dụng và quyền trong ứng dụng; xác thực với kiểm tra quyền, tài khoản thường với quản trị và quyền tối thiểu. **Môi trường là kiến thức cần dạy**: giải thích tác động của thiết bị, phiên bản hệ điều hành/ứng dụng, thiết lập vùng và cấu hình, vai trò, trạng thái quyền, dữ liệu thử. Dùng bản ghi mẫu cho thấy yếu tố nào cần giữ, yếu tố nào cần đối chiếu để tái hiện, bước thực hiện, mong đợi theo yêu cầu, thực tế và bằng chứng đã ẩn thông tin riêng tư. Không chỉ liệt kê trường, tóm tắt lại cả chương hoặc hướng dẫn vượt quyền.
 
-Mỗi hồ sơ trong `engineering/` cần một bảng nối **mục tiêu → ý được kiểm tra → nguồn và phạm vi nền tảng → mục trong Summary → phần giải thích/quan sát trên web**. Đọc `question-bank/newbie/n01/`, `website/src/content/assessments/` và `website/src/content/practices/` để nhận ra khoảng trống; không sửa hoặc sao chép đáp án/lời giải. Không đặt báo cáo nội bộ trong nội dung công khai. Giải thích tương đương không cần tăng phiên bản; mục tiêu mới, thay đổi kiến thức thực chất hoặc ảnh hưởng đánh giá phải xin quyết định, không lách bằng cách giữ nguyên số phiên bản.
+## 3. Từ nguồn đến bản thảo
 
-## 3. Viết cho người lần đầu học
+**Quy trình nội bộ, không phải trình tự các mục trong bài.** Mỗi bàn giao ghi vai trò, chuyên môn, đối tượng, revision, đầu vào đã kiểm, phạm vi đọc/ghi, công cụ thực có, giới hạn, đầu ra và tiêu chí theo hợp đồng phân công. Mít kiểm và khóa bản bằng commit/blob hoặc SHA-256 trước khi dùng ở bước sau. Nếu sửa nguồn, mở lại các phần phụ thuộc và kiểm lại.
 
-- Mở bằng câu hỏi hoặc thao tác gần gũi có kết quả quan sát được. Chọn mục tiêu đo được: phân biệt, nhận ra, đọc, mô tả, đối chiếu. Không yêu cầu lập trình, cài thêm phần mềm hay có quyền quản trị.
-- Mỗi phần trả lời: đó là gì, vì sao cần biết, ví dụ giúp tách hai khả năng nào, Tester kiểm chứng được gì? Giới hạn kết luận ở bằng chứng. Phân biệt điều quan sát, kết quả mong đợi theo yêu cầu, giả thuyết và thông tin còn thiếu. Dùng dữ liệu minh họa đã loại thông tin cá nhân và ghi rõ giả định.
-- Dùng tiếng Việt tự nhiên. Giải nghĩa thuật ngữ tiếng Anh ngay lần đầu, không lặp chú giải liên tục. UI dùng Chủ đề, Chương, Bài học, Kiểm tra kiến thức, Thực hành; không biến ID nội bộ, phiên bản hay tên engine thành nhãn cho người học. Giữ nguyên bài tiếng Việt và thông báo dự phòng khi giao diện là tiếng Anh; không tạo bản dịch nửa chừng.
-- Đặt bảng, ví dụ hoặc hình **ngay cạnh** ý cần hiểu. Không thêm thẻ chỉ để trang nhiều màu. Đừng biến các vai trò song song thành quy trình nối tiếp. Chỉ dùng mũi tên khi giải thích được chiều và ý nghĩa; ghi rõ phần mô hình đã giản lược.
-- Kiểm tra từng liên kết gốc: đúng tuyên bố, phiên bản/nền tảng, ngày kiểm tra, ngôn ngữ, truy cập và quyền sử dụng. Ưu tiên tài liệu chính thức miễn phí. Diễn giải bằng lời của mình, không chép khóa học, hotlink ảnh hay lấy trang giới thiệu thay cho bằng chứng chuyên biệt.
+1. **CP-01 · AR-01 nghiên cứu quy tắc.** Kiểm sổ tay này một lần cho cả đợt với mã, gallery và L01; ghi dấu vân tay bản đã soát. Không lặp lại toàn bộ khảo sát cho mỗi bài.
+2. **CP-02 · AR-01 nghiên cứu kiến thức, nhiệm vụ riêng.** Bổ sung hồ sơ từng bài trong `engineering/n01-lesson-research.md`. Đọc mục tiêu, bản thảo, `question-bank/newbie/n01/`, `website/src/content/{assessments,practices}/` đúng phạm vi. Nối mục tiêu → ý được đánh giá → cơ chế, điều kiện, giới hạn → nguồn → vị trí dạy trong Summary và MDX. Theo **CP-R11**, ngân hàng là độ phủ tối thiểu, không phải nguồn chứng minh hay trần kiến thức. Không chép đáp án hoặc sửa đánh giá.
+3. **CP-03 · AR-02.** Lập kế hoạch dạy riêng từng bài: người đọc đã biết gì, vướng ở đâu, cần hiểu quan hệ nào trước, vì sao cách kể phù hợp, ví dụ nào kiểm tra khả năng áp dụng. Đặt năm kế hoạch cạnh nhau. Nếu thay danh từ mà toàn bộ diễn biến vẫn dùng được, xem lại lý do sắp xếp, không chỉ đổi tiêu đề.
+4. **CP-04 · AR-03.** Từ hồ sơ và kế hoạch đã kiểm, viết và chốt dấu vân tay từng Summary ứng viên trước khi triển khai MDX. LS-03 cho phép hai bản ứng viên trên cùng PR trước khi duyệt chung; không thay quyền duyệt kiến thức của PO/Kiến trúc sư. Giải thích sâu hơn trong mục tiêu đã duyệt giữ phiên bản. Phát hiện thay đổi thực chất về kiến thức, mục tiêu, phiên bản hoặc đánh giá: nêu ảnh hưởng, xin quyết định, tiếp tục phần độc lập.
+5. **CP-05–07 · AR-04, AR-05 và AR-03.** Ghi lựa chọn trình bày theo khái niệm, lợi ích và phương án đọc tương đương. Kiểm khoảng trống thành phần trước khi viết MDX (§5). **CP-R08:** nếu nhu cầu ngữ nghĩa có thể dùng lại mà Markdown, biến thể sẵn có và hình riêng không đáp ứng, nêu trường hợp, giới hạn hiện tại, nơi sẽ dùng, API/slot/biến thể, token, khả năng tiếp cận, kích thước, theme, locale, tương thích, gallery, kiểm thử và phạm vi xin duyệt. Chọn cách hiện có an toàn hoặc chặn riêng phần thiếu. Không triển khai đề xuất trong #42.
 
-## 4. Summary trước, MDX sau
+**KG-01–06 · mọi vai trò.** Ghi câu hỏi chưa chắc, tác động, phiên bản và bằng chứng cần có. Với sản phẩm, đọc đúng mã/đặc tả và ghi đường dẫn, revision, dòng hoặc phép thử. Với kiến thức bên ngoài, mở tài liệu gốc, ưu tiên chuẩn và tài liệu nhà cung cấp đúng nền tảng, đối chiếu thêm khi mâu thuẫn; không dựa vào đoạn trích tìm kiếm. Ghi tên, URL, mục, ngày truy cập, điều kiện, khẳng định được hỗ trợ và giới hạn. Phân biệt sự kiện đã xác minh, quan sát, suy luận, giả định minh họa. Dùng dữ liệu mẫu an toàn; không sao chép nội dung, ảnh hay thông tin cá nhân. Khi bằng chứng thiếu, thu hẹp, bỏ hoặc trình Mít kèm nguồn đã thử, lựa chọn và khuyến nghị. Chuyển nhật ký RESOLVED/OPEN/BLOCKED, phạm vi cần kiểm lại, hạn chế và NOT_RUN nếu thiếu công cụ; Mít và người kiểm mở lại nguồn, không chấp nhận chỉ vì tên vai trò.
+
+**Thuật ngữ và ví dụ.** Viết câu tiếng Việt tự nhiên; giới thiệu thuật ngữ chuyên môn tiếng Anh đúng ngữ cảnh, giải nghĩa tiếng Việt ngay sau lần đầu. Giải thích chữ viết tắt và đơn vị trước khi dùng để suy luận. Dùng nhất quán trong cả hai bản, không lặp chú giải máy móc hay dùng thuật ngữ thay cho định nghĩa. Tách điều nhìn thấy, mong đợi có căn cứ, giả thuyết và thông tin còn thiếu. Không yêu cầu lập trình, cài thêm công cụ hay quyền quản trị. Giao diện dùng Chủ đề, Chương, Bài học, Ôn tập, Thực hành; không lộ ID nội bộ. Giữ tiếng Việt và nhãn dự phòng khi giao diện là tiếng Anh, không tạo bản dịch dở dang.
+
+**Nguồn cho người học.** Chọn tài liệu chính thức dễ tiếp cận, ghi rõ giúp kiểm tra hay đọc thêm điều gì. Đối chiếu từng khẳng định giữa Summary và MDX với nguồn phù hợp, chỉ ra lý do nếu hai danh sách khác nhau. Không ép trùng URL hoặc gắn trang giới thiệu chung để thay bằng chứng cụ thể.
+
+## 4. Summary đọc độc lập (CP-R04, CP-R05)
+
+Thử đóng website và bỏ qua mọi liên kết. Người mới chỉ đọc PDF có thể tự giải thích vì sao hiện tượng xảy ra trong mô hình, dùng ví dụ để suy luận và biết chưa thể kết luận gì không? Nếu phải mở mô phỏng, xem ảnh trên web hay làm quiz mới hiểu, viết lại phần đó. Không ép còn hai trang, không kéo dài theo Bài 1. Khi thấy một trang ngắt vụng, xem lại đoạn, bảng và cách diễn đạt, không cắt mất cơ chế hoặc điều kiện quan trọng.
 
 Một bản duy nhất tại `website/src/content/summaries/newbie/n01/<slug>.vi.md`. Mẫu **định danh**, không phải nội dung mẫu để xuất bản:
 
@@ -57,13 +65,15 @@ version: 1
 ---
 ```
 
-Chỉ bảy trường này. Đối chiếu cả tiêu đề và version với bài đang phục vụ: kiểm tra định danh cho phép nguồn đi trước MDX, nên `pdf:validate` một mình không chứng minh PDF đang dùng đúng phiên bản. Nội dung: tổng quan và mục tiêu, khái niệm và mối liên hệ, ví dụ, cách quan sát và giới hạn, nhầm lẫn nếu có, ghi nhớ và nguồn có giải thích. Không phải dàn ý, đặc tả, lời giải hay bản sao toàn trang. Dùng Markdown thường; tiêu đề tài liệu do mẫu PDF tạo, thân bài bắt đầu ở H2. Tránh bảng dài khó đọc, mỗi ô nên ngắn; trình phân tích cho phép 1–8 cột. Đường dẫn tham khảo HTTP(S) tuyệt đối không chứa thông tin đăng nhập; ưu tiên HTTPS. Không HTML, JSX, import, script, ảnh mạng hoặc đường dẫn ra ngoài thư mục. Nếu thật cần ảnh PDF, dùng PNG/JPEG/SVG hợp lệ ở cạnh Summary hoặc thư mục con, có mô tả ngắn; tổng ảnh tối đa 3 MiB, tệp Markdown tối đa 256.000 byte.
+Chỉ bảy trường này. Đối chiếu cả tiêu đề và version với bài đang phục vụ: kiểm tra định danh cho phép nguồn đi trước MDX, nên `pdf:validate` một mình không chứng minh PDF đang dùng đúng phiên bản. Nội dung: tổng quan và mục tiêu, khái niệm và mối liên hệ, ví dụ, cách quan sát và giới hạn, nhầm lẫn nếu có, ghi nhớ và nguồn có giải thích. Không phải dàn ý, đặc tả, lời giải hay bản sao toàn trang. Dùng Markdown thường; tiêu đề tài liệu do mẫu PDF tạo, nếu có đề mục thì dùng từ H2. Dùng chữ thật cho thuật ngữ, chẳng hạn **File extension (phần mở rộng tên tệp)**, không nhúng component. Tránh bảng dài khó đọc, mỗi ô nên ngắn; trình phân tích cho phép 1–8 cột. Đường dẫn tham khảo HTTP(S) tuyệt đối không chứa thông tin đăng nhập; ưu tiên HTTPS. Dùng đoạn, nhấn mạnh, danh sách, bảng GFM, mã và trích dẫn được hỗ trợ. Không HTML, JSX, import, script, Mermaid trực tiếp, ảnh mạng hoặc đường dẫn tài sản ra ngoài thư mục. Nếu thật cần ảnh PDF, dùng PNG/JPEG/SVG hợp lệ ở cạnh Summary hoặc thư mục con, có mô tả ngắn; tổng ảnh tối đa 3 MiB, tệp Markdown tối đa 256.000 byte.
 
 Hợp đồng tại `website/src/features/pdf/`: `adapters/node/{parseSummary,readSummaries}.ts`, `core/{summary,reconcile,markdown,safeResources}.ts`, `templates/lessonSummary.ts`, `DownloadLessonPdf.astro`. Nút trong `website/src/features/learning/LessonHeader.astro` chọn theo ID, ngôn ngữ nội dung và phiên bản; chỉ tải khi người học yêu cầu. Không tạo URL PDF tĩnh hay sửa renderer.
 
 ## 5. Soạn MDX bằng đúng thành phần có sẵn
 
-Tệp `website/src/content/docs/learn/newbie/computer-os/_<slug>.mdx`. Giữ metadata và quan hệ đã duyệt. Đọc `website/src/features/content/{contentSchemas,referenceSchema}.ts`: nguồn nằm trong `references` với `title, url, type, provider, language, access, importance`; chỉ thêm `verifiedAt` dạng ngày ISO khi đã kiểm tra. Không tự dựng khối nguồn cuối bài. `CanonicalLearningPage.astro` cùng `LessonLayout.astro` sở hữu đầu trang, **thân bài → tài liệu tham khảo → kiểm tra kiến thức → thực hành liên quan nếu có → trước/sau**. `ResourceLinks.astro` là lớp trình bày liên kết dùng chung, không phải nơi tự khai báo lại quan hệ. Bài cuối nối tiếp Kiểm tra cuối chương. Không thêm H1, nút PDF, quiz hay đường dẫn tĩnh thay cho registry.
+Hợp đồng đối chiếu theo `website/package.json`: pnpm 11.29.1, Astro 7.5.0, Starlight 0.43.2, `@lucide/astro` 1.89.0, pdfmake 0.3.16. Ưu tiên Markdown và Astro, giữ tô màu và sao chép mã gốc của Starlight. Không dùng HTML thay thế thành phần, kiểu nội tuyến, CSS riêng, React island tự tạo hay phụ thuộc mới.
+
+Tệp `website/src/content/docs/learn/newbie/computer-os/_<slug>.mdx`. Giữ metadata và quan hệ đã duyệt. Đọc `website/src/features/content/{contentSchemas,referenceSchema}.ts`: nguồn nằm trong `references` với `title, url, type, provider, language, access, importance`; chỉ thêm `verifiedAt` dạng ngày ISO khi đã kiểm tra. Không tự dựng khối nguồn cuối bài. Trong `website/src/features/learning/`, `CanonicalLearningPage.astro` cùng `LessonLayout.astro` sở hữu đầu trang, **thân bài → tài liệu tham khảo → kiểm tra kiến thức → thực hành liên quan nếu có → trước/sau**. `ResourceLinks.astro` là lớp trình bày liên kết dùng chung, không phải nơi tự khai báo lại quan hệ. Bài cuối nối tiếp Kiểm tra cuối chương. Không thêm H1, nút PDF, quiz hay đường dẫn tĩnh thay cho registry.
 
 Dùng import đúng vị trí từ các MDX trên; chỉ lấy những thành phần thực sự cần:
 
@@ -78,16 +88,10 @@ import Figure from "../../../../../features/learning/content/Figure.astro";
 import { File, Search } from "@lucide/astro";
 ```
 
-Các ví dụ rời dưới đây minh họa hợp đồng bằng dữ liệu mẫu, không phải đoạn bắt buộc cho mỗi bài. Giữ dòng trắng giữa thẻ và Markdown trong slot; tránh bọc đoạn Markdown bằng `<p>`. Dùng H2/H3 tự nhiên, giữ neo đang được tham chiếu; đừng giả định mọi H2 do Astro tạo đều được `getHeadings()` thu thập. Kiểm tra TOC thực tế.
+Các đoạn rời dưới đây minh họa API trong `features/learning/Term.astro` và `features/learning/content/*.astro`, không tạo thành một bộ khung để chép sang mỗi bài. Giữ dòng trắng giữa thẻ và Markdown trong slot; tránh bọc đoạn Markdown bằng `<p>`. Dùng H2/H3 tự nhiên, giữ neo đang được tham chiếu; đừng giả định mọi H2 do Astro tạo đều được `getHeadings()` thu thập. Kiểm tra TOC thực tế.
 
 ```mdx
-<LearningCallout variant="scenario" locale="vi" icon={File}>
-
-Bạn đổi tên một bản nháp. Sau khi mở lại, bạn vẫn thấy tên cũ.
-
-</LearningCallout>
-
-<LearningBlock kind="objectives" locale="vi" id="muc-tieu">
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
 - Phân biệt điều quan sát được với giả thuyết cần kiểm tra.
 
@@ -101,21 +105,27 @@ Bản đang chỉnh sửa, chưa phải bản cuối cùng.
 
 Đối chiếu <Term term="Revision" gloss="lần sửa đổi" locale="vi" /> ở hai nơi.
 
+<LearningCallout variant="example" locale="vi">
+
+Bạn đổi tên một bản nháp. Sau khi mở lại, bạn vẫn thấy tên cũ.
+
+</LearningCallout>
+
 <LearningCallout variant="mistake" locale="vi" misconception="Tên cũ chứng tỏ mọi thay đổi đã mất.">
 
 Mở lại đúng bản mẫu, đối chiếu cả tên và nội dung trước khi kết luận.
 
 </LearningCallout>
 
-<LearningBlock kind="takeaways" locale="vi" id="ghi-nho">
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
 - Ghi nhận điều đã kiểm tra và điều còn chưa biết.
 
 </LearningBlock>
 ```
 
-- `LearningBlock` cần `kind`, `locale`, `id` duy nhất. Dùng danh sách Markdown một cột, không tự thêm nhãn hoặc dấu kiểm. `Definition` dùng slot giải thích với ngữ nghĩa `dl/dt/dd`; thuật ngữ ngắn trong câu dùng `Term`. Tên tiếng Anh đậm 600, chú giải tiếng Việt bằng chữ thật cỡ 0,875em.
-- `LearningCallout`: `scenario` có thể thêm `label` và `icon`; `example` làm rõ một ví dụ; `tester` chỉ ra cách kiểm; `mistake` nhận `misconception` là một chuỗi, phần đối chiếu đúng đặt trong slot. Nếu không có cặp rõ ràng thì dùng dạng đơn. Không tô đỏ giả thuyết chưa kiểm chứng.
+- `LearningBlock` cần `kind`, `locale`, `id` duy nhất; `label` tùy chọn. Giữ neo đã có, kể cả dấu tiếng Việt. Dùng danh sách Markdown một cột, không tự thêm nhãn hoặc dấu kiểm. `Definition` dùng slot giải thích với ngữ nghĩa `dl/dt/dd`; thuật ngữ ngắn trong câu dùng `Term`. Cả hai nhận `term` tiếng Anh, `locale` theo nội dung, `gloss` tùy chọn, chỉ hiện khi `locale="vi"`. Tên tiếng Anh đậm 600, chú giải tiếng Việt bằng chữ thật cỡ 0,875em.
+- `LearningCallout`: chỉ `scenario` có thể thêm `label` và `icon` (ví dụ `<LearningCallout variant="scenario" locale="vi" icon={File}>…</LearningCallout>`); `example` làm rõ một ví dụ; `tester` chỉ ra cách kiểm; `mistake` nhận `misconception` là một chuỗi, phần đối chiếu đúng đặt trong slot. Nếu không có cặp rõ ràng thì dùng dạng đơn. Không tô đỏ giả thuyết chưa kiểm chứng.
 - **ConceptComparison là cách ghép**, không có tệp `ConceptComparison.astro`. Hai `ConceptCard` trực tiếp trong một `ConceptGrid`; dùng nhãn rõ, không phụ thuộc màu. `default` cho văn bản ngắn, `illustrated` cho vật thể có hình biểu trưng phía trên, `compact` cho phân nhóm hoặc đối chiếu. Chỉ `title` bắt buộc trên thẻ; nếu thêm chú giải, đặt `glossLang` đúng ngôn ngữ. `example` là chuỗi tùy chọn ở cuối thẻ.
 
 ```mdx
@@ -136,7 +146,7 @@ Có mở lại đúng bản vừa sửa không?
 </LearningCallout>
 ```
 
-Nhiều thuộc tính cùng trục so sánh → bảng Markdown có tiêu đề cột. Nếu cần cuộn ngang, dùng đúng vùng có tên và focus bàn phím như Bài 1; tuyệt đối không để cả trang cuộn ngang.
+Nhiều thuộc tính cùng trục so sánh → bảng Markdown có tiêu đề cột. Nếu cần cuộn ngang, dùng đúng vùng có tên và focus bàn phím như Bài 1 (wrapper theo hợp đồng CSS, không thay bảng bằng div); tuyệt đối không để cả trang cuộn ngang.
 
 ```mdx
 <div class="lc-table-scroll" role="region" aria-label="Hai lần quan sát bản mẫu" tabIndex="0">
@@ -165,9 +175,27 @@ import pathTree from "../../../../../assets/learning/newbie/n01/path-tree.svg";
 />
 ```
 
-Nếu dùng `lc-flow` trong slot, cung cấp `role="img"` và `aria-label` mô tả quan hệ; biểu tượng trang trí `aria-hidden="true"`. Kiểm tra khi khối hẹp hơn 38rem: các nút xếp dọc, mũi tên trực tiếp xoay. Không dùng hàng mũi tên cho nhóm không có quan hệ hướng. Không chế tác CSS/JS cho từng bài hoặc tạo hệ thống sơ đồ. Tương tác chỉ khi làm rõ mục tiêu: `features/learning/interactive/InteractiveBlock.astro` nhận `definition` và `locale`, registry chỉ có `step-flow` và `range-simulator` v1; ID duy nhất, cấu hình hợp lệ, nêu dữ liệu giả lập, có hướng dẫn tĩnh, bàn phím và đặt lại. Không mô phỏng quan hệ tài nguyên giả, không ghi tiến độ. Nội dung tĩnh đủ tốt thì không thêm tương tác.
+Nếu dùng `lc-flow` trong slot, cung cấp `role="img"` và `aria-label` mô tả quan hệ; biểu tượng trang trí `aria-hidden="true"`. Kiểm tra khi khối hẹp hơn 38rem: các nút xếp dọc, mũi tên trực tiếp xoay. Không dùng hàng mũi tên cho nhóm không có quan hệ hướng. Không chế tác CSS/JS cho từng bài hoặc tạo hệ thống sơ đồ. Tương tác chỉ khi làm rõ mục tiêu: `website/src/features/learning/interactive/InteractiveBlock.astro` nhận `definition` (`id`, `engineKey`, `engineVersion`, `config`) và `locale`; `interactiveRegistry.ts` chỉ có `step-flow` và `range-simulator` v1; ID duy nhất, cấu hình hợp lệ, nêu dữ liệu giả lập, có hướng dẫn tĩnh, bàn phím và đặt lại. Không mô phỏng quan hệ tài nguyên giả, không ghi tiến độ. Nội dung tĩnh đủ tốt thì không thêm tương tác.
 
-## 6. Kiểm tra trực quan và bàn giao
+## 6. Cổng kiểm tra độc lập và bàn giao
+
+### CP-08 · AR-06: kiểm tra khả năng học (CP-R10)
+
+Đọc từng Summary không dựa vào MDX, rồi đối chiếu cả hai với hồ sơ và nguồn gốc. Người không tham gia viết kiểm khi có thể; nếu chỉ tự kiểm, ghi rõ giới hạn và chuyển PO quyết định. Với từng phát hiện ghi vị trí, thực tế, điều cần đạt, bằng chứng, mức độ, ảnh hưởng, cách sửa và kết quả kiểm lại. Xem chéo cả năm bài, gồm các điểm sau:
+
+| Điểm rà | Bằng chứng cần tìm |
+| --- | --- |
+| F01 P2 | Người mới biết đủ tiền đề, giải thích được điều gì xảy ra, vì sao và bằng cách nào; PDF tự đủ, không ép độ dài. |
+| F02 P2 | Đối chiếu các lần đầu dùng thuật ngữ, nghĩa tiếng Việt, ký hiệu và cách dùng lại giữa hai bản. |
+| F03 P2 | Giải thích được mối liên hệ giữa các khái niệm, tách mô hình giản lược khỏi bảo đảm thực tế. Không cần đoán ý mũi tên. |
+| F04 P3 | Dẫn được ví dụ khác bối cảnh vẫn áp dụng được cách suy luận; không lặp thao tác mở/lưu ảnh làm ví dụ chính khắp chương. |
+| F05 P3 | Tìm được mục nguồn hỗ trợ từng ý quan trọng, đúng nền tảng và giới hạn. Khác URL giữa hai bản có lý do. |
+| F06 P2 | Từ L06, người khác có thể chuẩn bị bối cảnh thử lại, chỉ ra khác biệt có thể ảnh hưởng và ghi nhận kết quả an toàn. |
+| F07 P2 | Trình tự từng bài có lý do sư phạm, không phải cùng dàn ý đổi tên. Bố cục chung vẫn đúng. |
+
+Thang CP chỉ gợi ý trọng tâm, không thay bằng chứng hay bù cho lỗi kiến thức. Không tính điểm theo số tiêu đề, thẻ, trang hay độ khác biệt bề ngoài.
+
+### CP-09 · AR-07: kiểm tra kỹ thuật và hiển thị
 
 Chuẩn từ `website/src/features/learning/content/lessonContent.css`, `website/src/styles/tokens.css`, bộ mẫu `website/tests/fixtures/learning/{README.md,gallery.mdx,smoke.mjs}`. Đo ở cỡ gốc 16px và thử phóng to; đây là tiêu chí kiểm tra, không phải đề nghị gắn kiểu nội tuyến.
 
@@ -175,10 +203,14 @@ Chuẩn từ `website/src/features/learning/content/lessonContent.css`, `website
 - Nền đọc trung tính, chữ `--tl-text` và `--tl-muted`, liên kết `--tl-link`. Ví dụ và ô biểu tượng dùng `--tl-accent-surface-subtle`; không dùng màu đang chọn để trang trí. Kiểm cả hai giao diện, độ tương phản, dấu hiệu ngoài màu và focus rõ.
 - Mục tiêu: dấu chấm gốc không đè dòng. Định nghĩa: nhãn, thuật ngữ và thân thẳng mép. Tình huống: biểu tượng cùng hàng nhãn, nội dung bên dưới rộng toàn hàng. Thẻ cùng hàng có mép trên/dưới ngang nhau dù độ dài khác nhau; không cố định chiều cao. Nhầm lẫn có cấu trúc: **tối thiểu 16px** từ tiêu đề tới nhóm đầu, **8px** từ nhãn tới thân, **16px** giữa hai nhóm; dấu X và dấu kiểm đi kèm chữ. Không chèn khoảng trắng thủ công để chữa lỗi chung.
 
-**Bằng chứng bắt buộc, không phải kết quả đã đạt:**
+**Trên đúng bản tích hợp cuối, thu bằng chứng mới. Dưới đây là yêu cầu, không phải kết quả đã đạt:**
 
 1. Từ `website/` dùng Node 24 và pnpm đã ghim: `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm format:check`, `pnpm validate:content`, `pnpm pdf:validate`, `pnpm test`, `pnpm build`, `pnpm verify:artifact`. Trong checkout đúng commit, chạy `pnpm content:manifest --source-revision "$(git rev-parse HEAD)"`; so sánh `contentDigest` với nền và giải thích riêng `sourceRevision`. Không sửa manifest bằng tay hoặc đồng bộ dữ liệu hosted. Kiểm tra diff không chạm Bài 1, Tổng quan, bank, đánh giá, thực hành, engine, CSS, schema, lockfile hay tệp sinh.
 2. Chạy preview cục bộ, `pnpm smoke` và kiểm thử liên quan; thử gallery tách biệt theo README cùng `node tests/fixtures/learning/smoke.mjs`. Không đưa fixture vào bản phục vụ. Kiểm cả trang học thật, không dùng gallery thay thế. Không mô phỏng ngân hàng hoặc báo đạt khi luồng thật không chạy.
 3. Cho từng bài, kiểm đường dẫn `/learn/newbie/computer-os/<slug>/` và bản có tiền tố `/en`, 320/390/768/1024/1440px, sáng/tối, trạng thái sidebar/TOC và chiều rộng thực. Đối chiếu một H1, liên kết neo có đích, danh sách, bảng, mã, sơ đồ, tiêu điểm, bàn phím, nội dung khi thiếu JS, ngôn ngữ dự phòng, Quiz và Thực hành theo quan hệ thật, điều hướng trước/sau. Kiểm hồi quy Bài 1 và Tổng quan. Lưu ảnh trọn trang và khối chính có SHA, route, viewport, theme, locale và trạng thái; không gọi giả lập là thiết bị thật.
-4. Kiểm **tải thực** từng PDF: không yêu cầu tài nguyên Summary, renderer và phông PDF trước khi bấm; sau bấm đúng `/lesson-summary-data/<id>/vi-v1.json`, tên `<slug>.vi.v1.pdf`, nhãn dự phòng VI trên giao diện EN. Mở PDF kiểm tiêu đề, dấu tiếng Việt, đoạn chữ chọn được, ví dụ, liên kết, bảng, ngắt trang và chân trang; không để chữ bị cắt. Ghi số trang/kích thước và giới hạn kiểm thử. Tệp kiểm tra ngoài Git, không phát hành qua `dist/`.
-5. Ma trận từng bài: ID/URL, Summary/version/dấu vân tay, hồ sơ và nguồn thực, độ phủ, lý do chọn thành phần, ảnh/PDF, lỗi và lần kiểm lại. Báo cáo LS-06 ghi phân công và xác minh thực tế, giới hạn, kể cả việc chưa chạy. Đối chiếu Website CI và Database CI trên SHA cuối; không bỏ qua lỗi do nhánh nền hoặc sửa ngoài phạm vi. Tách bằng chứng cục bộ, CI và hosted. Dừng ở bước duyệt chung theo điều kiện LS-07, không tự chấp nhận, merge, import hoặc triển khai.
+4. Kiểm **tải thực** từng PDF: không yêu cầu tài nguyên Summary, renderer và phông PDF trước khi bấm; sau bấm đúng `/lesson-summary-data/<id>/vi-v1.json`, tên `<slug>.vi.v1.pdf`, nhãn dự phòng VI trên giao diện EN. Mở PDF kiểm tiêu đề, dấu tiếng Việt, đoạn chữ chọn được, ví dụ, liên kết, bảng, ngắt trang và chân trang; không để chữ bị cắt. Kiểm từng trang, chữ nhúng, glyph, liên kết bấm được, hàng bảng và đề mục ở ranh giới trang, số trang, khả năng đọc. Ghi số trang/kích thước để đối chiếu và nêu giới hạn kiểm thử. Tệp kiểm tra ngoài Git, không phát hành qua `dist/`.
+5. Ma trận từng bài: ID/URL, Summary/version/dấu vân tay, hồ sơ và nguồn thực, độ phủ, lý do chọn thành phần, ảnh/PDF, lỗi và lần kiểm lại. Báo cáo LS-06 ghi phân công và xác minh thực tế, giới hạn, kể cả việc chưa chạy. Đối chiếu Website CI và Database CI trên SHA cuối; không bỏ qua lỗi do nhánh nền hoặc sửa ngoài phạm vi. Tách bằng chứng cục bộ, CI và hosted.
+
+### AR-08 và Mít · chốt đúng revision
+
+Người rà soát không tham gia viết kiểm chéo toàn bộ bản tích hợp và các phát hiện còn mở. Mít xác minh lại trên đúng SHA, cung cấp cho PO đường dẫn truy cập được tới ảnh và năm PDF thực đã kiểm, hồ sơ, kế hoạch dạy, lựa chọn trình bày, nhật ký khoảng trống và báo cáo LS-06 (gồm mức song song thực, model nếu quan sát được, việc tự làm và NOT_RUN). Đối chiếu lại dev trước bàn giao; thay đổi nào ảnh hưởng bằng chứng phải kiểm lại phần đó. Nếu lỗi định dạng Practice phía dev còn chặn, ghi **BLOCKED** và tách tình trạng nội dung khỏi tình trạng CI. Không sửa ngoài phạm vi, miễn kiểm tra hay chạy lại vô ích. Đủ cổng mới dừng **IN_REVIEW**, chờ PO/Kiến trúc sư duyệt chung #42. Không tự chấp nhận, merge, import hoặc triển khai.
