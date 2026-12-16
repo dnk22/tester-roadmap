@@ -75,6 +75,14 @@ references:
     access: "free"
     importance: "recommended"
     verifiedAt: "2026-12-16"
+  - title: "Android: vì sao bộ nhớ còn bị giữ khi không cần"
+    url: "https://developer.android.com/studio/profile/capture-heap-dump"
+    provider: "Android Developers"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "optional"
+    verifiedAt: "2026-12-16"
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
@@ -176,7 +184,7 @@ Lượt B lâu hơn 5 giây. Nếu muốn nói B không đạt, bạn còn cần
 
 <LearningCallout variant="mistake" locale="vi" misconception="Dùng 6,8 trên 8 GB ở giây thứ 4 chứng minh ứng dụng đang rò rỉ bộ nhớ.">
 
-Đây là số RAM **toàn máy** tại một mốc. Nếu ứng dụng chậm khi mở nhiều tài liệu, đối chiếu triệu chứng với nhiều mốc trong cùng lượt và trong nhiều lượt. Trên macOS, <Term term="Memory Pressure" gloss="áp lực bộ nhớ" locale="vi" /> cho biết hệ thống đáp ứng nhu cầu bộ nhớ ra sao, dựa trên nhiều yếu tố. Không thay chỉ báo này bằng phần trăm RAM đang dùng hoặc dùng nó một mình để kết luận ứng dụng rò rỉ.
+Đây là số RAM **toàn máy** tại một mốc. <Term term="Memory leak" gloss="rò rỉ bộ nhớ" locale="vi" /> có thể xảy ra khi ứng dụng tiếp tục giữ vùng nhớ không còn cần, khiến vùng nhớ đó chưa được thu hồi. Nếu ứng dụng chậm khi mở nhiều tài liệu, đối chiếu triệu chứng với nhiều mốc trong cùng lượt và trong nhiều lượt. Trên macOS, <Term term="Memory Pressure" gloss="áp lực bộ nhớ" locale="vi" /> cho biết hệ thống đáp ứng nhu cầu bộ nhớ ra sao, dựa trên nhiều yếu tố. Không thay chỉ báo này bằng phần trăm RAM đang dùng hoặc dùng nó một mình để kết luận ứng dụng rò rỉ.
 
 </LearningCallout>
 

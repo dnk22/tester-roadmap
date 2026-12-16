@@ -74,7 +74,6 @@ references:
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
-import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
 
@@ -97,7 +96,7 @@ thư mục. Trong ví dụ kiểu Linux, dấu `/` phân cách các tên. Đọc
 trái sang phải: vào `bang`, rồi tìm `ca.csv` ở đó. Muốn làm được bước đầu, ta
 cần biết đang tìm từ đâu.
 
-<Figure caption="Bắt đầu ở mỗi thư mục kỳ trực và làm cùng hai bước: vào bang, rồi tìm ca.csv.">
+Cây thư mục dưới đây có hai kỳ trực. Ở mỗi kỳ, vào `bang`, rồi tìm `ca.csv`.
 
 ```text
 /lich
@@ -109,8 +108,6 @@ cần biết đang tìm từ đâu.
         └── ca.csv
 ```
 
-</Figure>
-
 Ở ứng dụng mẫu, kỳ đang chọn quyết định <Term term="Base directory" gloss="thư mục mốc" locale="vi" />, tức nơi bắt đầu tìm:
 
 - Từ `/lich/ky1`, vào thư mục `bang` của kỳ 1. Tệp đầy đủ là `/lich/ky1/bang/ca.csv`, ghi 8 giờ.
@@ -118,7 +115,7 @@ cần biết đang tìm từ đâu.
 
 Cùng một <Term term="Relative path" gloss="đường dẫn tương đối" locale="vi" /> có thể dẫn tới tệp khác khi mốc thay đổi. Trong ứng dụng thật, mốc có thể là thư mục làm việc hoặc do ứng dụng chọn, không nhất thiết là cửa sổ đang mở trong trình quản lý tệp. Khi thử lại, ghi đoạn đường dẫn cùng với mốc mà ứng dụng thực sự dùng.
 
-Muốn chỉ rõ tệp kỳ 2 mà không cần biết kỳ đang chọn, hãy dùng <Term term="Absolute path" gloss="đường dẫn tuyệt đối" locale="vi" />. Dấu `/` đầu tiên trong `/lich/ky2/bang/ca.csv` chỉ <Term term="Root directory" gloss="thư mục gốc" locale="vi" />. Từ đó, lần lượt vào `lich`, `ky2`, `bang` rồi tìm `ca.csv`. Ví dụ trên Windows là `C:\lich\ky1\bang\ca.csv`: `C:\` là gốc ổ C, còn dấu `\` giữa hai tên là dấu phân cách.
+Muốn chỉ rõ tệp kỳ 2 mà không cần biết kỳ đang chọn, hãy dùng <Term term="Absolute path" gloss="đường dẫn tuyệt đối" locale="vi" />. Dấu `/` đầu tiên trong `/lich/ky2/bang/ca.csv` chỉ <Term term="Root directory" gloss="thư mục gốc" locale="vi" />. Từ đó, lần lượt vào `lich`, `ky2`, `bang` rồi tìm `ca.csv`. Ví dụ trên Windows cho kỳ 1 là `C:\lich\ky1\bang\ca.csv`: `C:\` là gốc ổ C, còn dấu `\` giữa hai tên là dấu phân cách.
 
 Địa chỉ đầy đủ chưa đảm bảo tệp tồn tại hoặc đọc được. Nếu thiếu `bang`, việc tìm dừng trước khi đến tệp; nếu tệp đã ở đúng nơi nhưng ứng dụng không được đọc, dữ liệu vẫn chưa mở được. Giữ nguyên cả chữ hoa và chữ thường khi ghi tên: tùy môi trường và thiết lập thư mục, `Ca.csv` và `ca.csv` có thể được coi là một tên hoặc hai tên.
 

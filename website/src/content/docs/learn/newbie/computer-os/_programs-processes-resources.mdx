@@ -122,11 +122,11 @@ Một cửa sổ có thể liên quan tới nhiều tiến trình. Chẳng hạn
 
 Ví dụ giả định: ứng dụng Trợ giúp mẫu phiên bản 2.4 đã mở sẵn. Ba lượt đều dùng cùng máy, phiên bản hệ điều hành và bộ tài liệu. Bắt đầu từ màn hình tìm kiếm, nhập “đổi lịch” rồi bấm Tìm. Yêu cầu mẫu là có danh sách kết quả và vẫn mở được Mục lục trong khi chờ. Gọi lúc bấm Tìm là **T**; **T+2** là hai giây sau đó.
 
-| Lượt | Diễn biến                                                                                    |
-| ---- | -------------------------------------------------------------------------------------------- |
-| A    | T+2: bấm Mục lục, bảng mở ngay. T+11: xuất hiện danh sách kết quả.                           |
-| B    | T+2: bấm Mục lục, bảng không mở. T+8: bảng chưa mở. T+14: bảng mở và có thể thao tác tiếp.   |
-| C    | T+4: cửa sổ biến mất trước khi có kết quả. Hệ điều hành báo “Trợ giúp mẫu đã thoát bất ngờ”. |
+| Ca  | Diễn biến                                                                                    |
+| --- | -------------------------------------------------------------------------------------------- |
+| A   | T+2: bấm Mục lục, bảng mở ngay. T+11: xuất hiện danh sách kết quả.                           |
+| B   | T+2: bấm Mục lục, bảng không mở. T+8: bảng chưa mở. T+14: bảng mở và có thể thao tác tiếp.   |
+| C   | T+4: cửa sổ biến mất trước khi có kết quả. Hệ điều hành báo “Trợ giúp mẫu đã thoát bất ngờ”. |
 
 **Lượt A: ghi thời gian chờ.** Danh sách xuất hiện sau 11 giây, còn thao tác mở Mục lục có phản hồi trong lúc chờ. Có thể ghi chắc hai việc này. Muốn nói tìm kiếm chậm hơn mức yêu cầu, cần có tiêu chí thời gian áp dụng cho dữ liệu và môi trường đang thử. Yêu cầu mẫu chưa đặt giới hạn đó.
 
