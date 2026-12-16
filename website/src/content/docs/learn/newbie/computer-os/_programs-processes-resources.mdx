@@ -43,15 +43,58 @@ references:
     access: "free"
     importance: "optional"
     verifiedAt: "2026-12-16"
+  - title: "Tài nguyên dùng để thực thi một chương trình"
+    url: "https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads"
+    provider: "Microsoft Learn"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Giải thích tiến trình và tài nguyên trong môi trường Windows."
+    verifiedAt: "2026-12-16"
+  - title: "Khi một tiến trình kết thúc"
+    url: "https://learn.microsoft.com/en-us/windows/win32/procthread/terminating-a-process"
+    provider: "Microsoft Learn"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Giải thích thu hồi tài nguyên của tiến trình trên Windows."
+    verifiedAt: "2026-12-16"
+  - title: "Vì sao trình duyệt Chromium dùng nhiều tiến trình"
+    url: "https://www.chromium.org/developers/design-documents/multi-process-architecture/"
+    provider: "Chromium"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Minh họa cách phân công giữa tiến trình trình duyệt và tiến trình xử lý nội dung."
+    verifiedAt: "2026-12-16"
+  - title: "Nhận biết sự chậm trễ khi giao diện phản hồi"
+    url: "https://developer.apple.com/documentation/xcode/understanding-hangs-in-your-app.md"
+    provider: "Apple Developer"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Hiểu mối liên hệ giữa thao tác và phản hồi, không lấy tiêu chí của một nền tảng làm ngưỡng chung."
+    verifiedAt: "2026-12-16"
+  - title: "Bằng chứng khi ứng dụng thoát bất thường"
+    url: "https://developer.apple.com/documentation/xcode/diagnosing-issues-using-crash-reports-and-device-logs.md"
+    provider: "Apple Developer"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Xem báo cáo sự cố giúp phân biệt tình trạng dừng và việc chẩn đoán nguyên nhân."
+    verifiedAt: "2026-12-16"
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
-import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
-import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
 
-Bạn đóng cửa sổ của trình xem ảnh, nhưng tiện ích giám sát vẫn hiện một mục liên quan. Hai màn hình có thể cùng mô tả đúng: cửa sổ đã đóng, còn tiến trình vẫn có mặt tại thời điểm kiểm tra. Đó chưa phải lỗi, cũng chưa giải thích được máy chậm.
+Bạn đóng cửa sổ cuối cùng của trình duyệt. Danh sách tiến trình vẫn hiện tên trình duyệt. Với hai dấu hiệu đó, điều gì chắc chắn đã kết thúc và điều gì cần kiểm tra thêm?
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
@@ -63,78 +106,75 @@ Bạn đóng cửa sổ của trình xem ảnh, nhưng tiện ích giám sát v�
 
 ## Từ chương trình đến tiến trình
 
-<Term term="Program" gloss="chương trình" locale="vi" /> là tập các chỉ dẫn phần
-mềm, có thể đã cài mà chưa được chạy.
-<Term term="Process" gloss="tiến trình" locale="vi" /> là một lần thực thi do hệ
-điều hành quản lý và cấp tài nguyên. Một ứng dụng có thể dùng nhiều tiến trình
-để làm những việc khác nhau, kể cả khi chỉ thấy một cửa sổ.
+**Chưa mở trình duyệt.** Máy đã lưu <Term term="Program" gloss="chương trình" locale="vi" />: tập hợp chỉ dẫn để máy tính thực hiện công việc. Có tên trong danh sách ứng dụng đã cài không cho biết hiện tại máy có đang thực hiện các chỉ dẫn đó hay không.
 
-Cửa sổ là phần giao diện. Đóng một cửa sổ không tự chứng minh mọi tiến trình đã kết thúc. Nếu tiện ích vẫn hiện mục liên quan mà không có cửa sổ, hãy ghi hai dữ kiện riêng. Tiến trình có thể chạy nền; còn mục trong lịch sử không chứng minh nó vẫn đang chạy.
+**Mở và dùng trình duyệt.** Hệ điều hành quản lý mỗi lần thực thi và cấp tài nguyên cho nó. Một lần thực thi như vậy là <Term term="Process" gloss="tiến trình" locale="vi" />. Nó có thể dùng <Term term="CPU" gloss="bộ xử lý trung tâm" locale="vi" /> để thực hiện chỉ dẫn và <Term term="RAM" gloss="bộ nhớ làm việc" locale="vi" /> để giữ dữ liệu đang cần. <Term term="Window" gloss="cửa sổ" locale="vi" /> là phần giao diện người dùng thấy, chẳng hạn cửa sổ có thanh địa chỉ và các thẻ đang mở.
 
-<LearningCallout variant="mistake" locale="vi" misconception="Đếm hai cửa sổ là biết ứng dụng đang có hai tiến trình.">
+Một cửa sổ có thể liên quan tới nhiều tiến trình. Chẳng hạn, Chromium chia việc quản lý giao diện và xử lý nội dung trang cho các tiến trình khác nhau. Một số trang có thể dùng chung tiến trình xử lý nội dung. Vì vậy, từ việc mở thêm một cửa sổ, chưa thể suy số tiến trình tăng thêm đúng một.
 
-Cửa sổ và tiến trình là hai cách quan sát. Nếu cần đối chiếu, xem danh sách tiến trình trong công cụ hệ thống, ghi đúng thời điểm và những mục bạn nhận diện được. Không suy số tiến trình chỉ từ cửa sổ.
+**Đóng cửa sổ.** Trên macOS, đóng cửa sổ có thể vẫn để ứng dụng mở. <Term term="Background process" gloss="tiến trình nền" locale="vi" /> có thể làm việc mà không cần cửa sổ, hoặc đang chờ dữ liệu hay tác vụ mới. Khi chờ, nó có thể giữ dữ liệu trong RAM dù hầu như không dùng CPU. Thấy một tiến trình còn đó chưa đủ để báo nó làm máy chậm.
 
-</LearningCallout>
-
-## Chỉ quan sát, không can thiệp
-
-Dùng **Task Manager** trên Windows, **Activity Monitor** trên macOS hoặc tiện ích **System Monitor** nếu có sẵn trên môi trường Linux đang dùng. Chỉ quan sát ứng dụng mẫu của mình; không chọn chức năng kết thúc tiến trình, đổi quyền hoặc tắt dịch vụ để thử.
-
-1. **Trước thao tác:** ghi ứng dụng đã mở sẵn hay vừa khởi chạy, tệp mẫu nào sẽ dùng và bạn xem số liệu theo tiến trình hay toàn máy.
-2. **Trong thao tác:** lấy mốc bấm Mở làm giây 0; ghi thời điểm đọc CPU hoặc RAM.
-3. **Sau thao tác:** ghi lúc kết quả xuất hiện và thao tác tiếp có được không. Nếu lặp lại, giữ điều kiện tương đương hoặc ghi rõ khác biệt.
-
-<LearningCallout variant="example" locale="vi">
-
-Ghi “Mở ảnh ở giây 0; CPU toàn máy 55% ở giây 3; ảnh hiện ở giây 9; giây 10 có thể phóng to.” Bản ghi nối được số liệu với hành vi. Nó không nói CPU 55% làm ảnh mở chậm, cũng không nói 55% là số riêng của trình xem.
-
-</LearningCallout>
+**Tiến trình kết thúc.** Hệ điều hành thu hồi những tài nguyên dành riêng cho tiến trình đó, chẳng hạn vùng nhớ nó dùng riêng. Tiến trình khác của ứng dụng vẫn có thể tồn tại. Việc kết thúc một lần chạy không gỡ chương trình đã cài. Với ứng dụng đang kiểm, hãy xem yêu cầu: đóng cửa sổ cuối phải kết thúc ứng dụng hay được phép tiếp tục công việc nền?
 
 ## Chậm, treo và thoát không giống nhau
 
-Ba diễn biến dưới đây bắt đầu từ cùng thao tác **Mở ảnh mẫu**. Thứ tự mốc giúp phân biệt kết quả; số giây chỉ là minh họa, không phải ngưỡng chẩn đoán.
+Để tách ba hiện tượng, ta theo dõi **khi nào có kết quả**, **giao diện đáp lại thao tác nào**, và **có bằng chứng gì về việc ứng dụng kết thúc**.
 
-<ConceptGrid>
-  <ConceptCard title="Chờ rồi dùng tiếp được">
+Ví dụ giả định: ứng dụng Trợ giúp mẫu phiên bản 2.4 đã mở sẵn. Ba lượt đều dùng cùng máy, phiên bản hệ điều hành và bộ tài liệu. Bắt đầu từ màn hình tìm kiếm, nhập “đổi lịch” rồi bấm Tìm. Yêu cầu mẫu là có danh sách kết quả và vẫn mở được Mục lục trong khi chờ. Gọi lúc bấm Tìm là **T**; **T+2** là hai giây sau đó.
 
-1. **Giây 0:** bấm Mở.
-2. **Giây 9:** ảnh xuất hiện.
-3. **Giây 10:** nút phóng to nhận thao tác.
+| Lượt | Diễn biến                                                                                    |
+| ---- | -------------------------------------------------------------------------------------------- |
+| A    | T+2: bấm Mục lục, bảng mở ngay. T+11: xuất hiện danh sách kết quả.                           |
+| B    | T+2: bấm Mục lục, bảng không mở. T+8: bảng chưa mở. T+14: bảng mở và có thể thao tác tiếp.   |
+| C    | T+4: cửa sổ biến mất trước khi có kết quả. Hệ điều hành báo “Trợ giúp mẫu đã thoát bất ngờ”. |
 
-Ghi thời gian chờ và lần giao diện phản hồi được.
+**Lượt A: ghi thời gian chờ.** Danh sách xuất hiện sau 11 giây, còn thao tác mở Mục lục có phản hồi trong lúc chờ. Có thể ghi chắc hai việc này. Muốn nói tìm kiếm chậm hơn mức yêu cầu, cần có tiêu chí thời gian áp dụng cho dữ liệu và môi trường đang thử. Yêu cầu mẫu chưa đặt giới hạn đó.
 
-  </ConceptCard>
-  <ConceptCard title="Không nhận thao tác trong thời gian quan sát">
+**Lượt B: ghi khoảng không phản hồi.** Mất khoảng 12 giây từ thao tác ở T+2 đến khi thấy Mục lục mở ở T+14. Đó là dấu hiệu <Term term="Hang" gloss="treo, không phản hồi" locale="vi" /> trong khoảng quan sát, sau đó giao diện hồi phục. Chưa biết thời gian tìm kiếm vì chưa có mốc xuất hiện kết quả. Cũng không dùng khoảng đo này làm ngưỡng treo chung. Nếu nút Tìm vốn tạm khóa khi một yêu cầu đang chạy, việc bấm không tác dụng không chứng minh giao diện treo. Ta thử Mục lục vì yêu cầu nói thao tác đó phải dùng được.
 
-1. **Giây 0:** bấm Mở.
-2. **Giây 4:** cửa sổ còn hiện, nút Hủy không phản hồi.
-3. **Giây 22:** hết khoảng quan sát, nút vẫn không phản hồi.
+**Lượt C: ghi bằng chứng kết thúc bất thường.** Giữ nguyên thông báo, thời điểm và thao tác ngay trước đó. Thông báo nêu đích danh ứng dụng là bằng chứng về tình trạng thoát, nên có cơ sở xem xét <Term term="Crash" gloss="sự cố làm ứng dụng dừng đột ngột" locale="vi" />. Nếu chỉ thấy mất cửa sổ, hãy ghi đúng điều đó; chưa thể biết tiến trình có còn chạy hay đã thoát. Ngay cả khi có thông báo, vẫn cần thêm bằng chứng để tìm nguyên nhân.
 
-Ghi đúng khoảng đã đo; chưa biết sau đó có hồi phục không.
+## Chỉ quan sát, không can thiệp
 
-  </ConceptCard>
-  <ConceptCard title="Thoát ngoài dự kiến">
+Dùng công cụ có sẵn như **Task Manager** trên Windows, **Activity Monitor** trên macOS hoặc **System Monitor** trên môi trường GNOME. Không cài thêm công cụ, đổi quyền hay buộc tiến trình dừng để làm bài này.
 
-1. **Giây 0:** bấm Mở.
-2. **Giây 2:** cửa sổ biến mất ngoài dự kiến.
-3. **Tiếp đó:** hệ điều hành báo ứng dụng đã thoát.
+### Đặt số đo bên cạnh từng mốc
 
-Ghi thông báo và bước liền trước; không suy nguyên nhân từ riêng hiện tượng thoát.
+Lấy lượt A làm ví dụ. Đây là số giả định từ công cụ hiển thị mức sử dụng CPU của **toàn máy** theo phần trăm và lượng RAM của **một tiến trình** Trợ giúp mẫu theo MB (megabyte, đơn vị đo lượng dữ liệu).
 
-  </ConceptCard>
-</ConceptGrid>
+<div
+  class="lc-table-scroll"
+  role="region"
+  aria-label="Các mốc quan sát CPU và RAM của lượt A"
+  tabIndex="0"
+>
+
+| Mốc                 | CPU toàn máy | RAM của một tiến trình |
+| ------------------- | ------------ | ---------------------- |
+| Trước khi bấm Tìm   | 12%          | 180 MB                 |
+| T+2, Mục lục mở     | 56%          | 210 MB                 |
+| T+12, đã có kết quả | 16%          | 195 MB                 |
+
+</div>
+
+CPU 56% còn tính cả công việc khác trên máy. RAM 210 MB chỉ mô tả một tiến trình, chưa phải tổng RAM của ứng dụng nếu ứng dụng có nhiều tiến trình. Công cụ cập nhật theo từng đợt nên một mức cao có thể xảy ra giữa hai lần đọc. Những số này đi cùng lần chờ 11 giây, nhưng chưa giải thích nguyên nhân.
+
+Để người khác thử lại, ghi máy và hệ điều hành, bản ứng dụng, dữ liệu mẫu, trạng thái lúc bắt đầu, từng thao tác, yêu cầu và phản hồi đã thấy. Với số đo, ghi thêm thời điểm, đơn vị và đối tượng đo. Một lần phải khởi chạy ứng dụng có thêm công việc so với lần ứng dụng đã mở sẵn; không so trực tiếp nếu không nói rõ sự khác biệt. Nếu không đo được tài nguyên, vẫn ghi được hành vi và thời điểm. Che tên tài khoản hoặc thông tin riêng trước khi chia sẻ bằng chứng.
+
+### Trở lại cửa sổ trình duyệt vừa đóng
+
+Trước khi đóng, ghi ứng dụng, thời điểm và danh sách đang xem. Sau khi đóng, quan sát lại sau lần làm mới tiếp theo của công cụ. Một mục trong lịch sử chưa chứng minh tiến trình còn chạy. Nếu đang lọc chỉ xem tiến trình có cửa sổ, danh sách cũng có thể bỏ qua hoạt động nền. Nếu thấy một dòng cùng tên trong danh sách hiện tại, hãy ghi đúng điều đó; chỉ dựa vào tên chưa biết đó có phải dòng của chính tiến trình vừa quan sát hay không.
 
 <LearningCallout variant="tester" locale="vi">
 
-Nếu chỉ thấy cửa sổ biến mất, viết **“cửa sổ biến mất”**. Để phân biệt với việc ứng dụng đã thoát, kiểm thêm thông báo hoặc trạng thái tiến trình nếu công cụ cho phép. Người dùng tự đóng cửa sổ cũng không phải sự cố thoát bất ngờ. Dùng dữ liệu mẫu và không đính kèm tên tài khoản trong ảnh chụp.
+**Thử áp dụng:** cửa sổ của trình nghe nhạc biến mất nhưng bạn vẫn nghe tiếng. Ta biết âm thanh vẫn phát, chưa biết tiến trình nào đang phát hay vì sao cửa sổ biến mất. Kiểm tra ứng dụng có hỗ trợ phát nền không, danh sách hiện tại cho thấy gì sau khi cập nhật, và hệ điều hành có báo thoát bất thường không.
 
 </LearningCallout>
 
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
-- Chương trình đã cài, tiến trình và cửa sổ là ba dữ kiện khác nhau.
-- Gắn số liệu tài nguyên với mốc thao tác và phạm vi đo, không dùng một số đo để quy nguyên nhân.
-- Mô tả điều đã thấy trước khi chọn nhãn “chậm”, “không phản hồi” hoặc “thoát bất ngờ”.
+- Phân biệt phần mềm đã cài, công việc hệ điều hành đang quản lý và cửa sổ nhìn thấy.
+- Đo riêng thời gian có kết quả và khả năng phản hồi. Chỉ báo thoát bất thường khi có căn cứ.
+- Gắn mỗi số đo với thời điểm, đơn vị và đối tượng được đo. Tách điều quan sát được khỏi giả thuyết nguyên nhân.
 
 </LearningBlock>

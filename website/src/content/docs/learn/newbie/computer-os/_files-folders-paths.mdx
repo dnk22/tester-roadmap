@@ -44,6 +44,33 @@ references:
     access: "free"
     importance: "recommended"
     verifiedAt: "2026-12-16"
+  - title: "Đọc thông tin mô tả tệp và thư mục"
+    url: "https://help.gnome.org/gnome-help/nautilus-file-properties-basic.html"
+    provider: "GNOME"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Đối chiếu kích thước, thời điểm sửa và chỗ trống."
+    verifiedAt: "2026-12-16"
+  - title: "Sao chép hay di chuyển một tệp"
+    url: "https://help.gnome.org/gnome-help/files-copy.html"
+    provider: "GNOME"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Xem cách phân biệt hai thao tác qua vị trí còn lại của tệp nguồn."
+    verifiedAt: "2026-12-16"
+  - title: "Thông báo lỗi hệ thống liên quan đến nơi lưu"
+    url: "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
+    provider: "Microsoft Learn"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Xem ví dụ lỗi thư mục không tìm thấy, thiếu quyền hoặc ổ đầy trên Windows."
+    verifiedAt: "2026-12-16"
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
@@ -51,7 +78,7 @@ import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
 
-Hai đồng nghiệp mở cùng chuỗi `mau/anh.jpg` trong hai dự án mẫu. Một người thấy ảnh bìa, người kia thấy biểu đồ. Trước khi báo “ứng dụng trả sai ảnh”, hãy kiểm họ đang đọc từ thư mục nào và có thật sự chỉ đến cùng một tệp không.
+Hai người cùng chọn `bang/ca.csv` trong ứng dụng xếp lịch mẫu. Một người thấy ca thứ Hai bắt đầu lúc 8 giờ, người kia thấy 9 giờ. Liệu họ có đang xem cùng một kỳ trực?
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
@@ -61,69 +88,91 @@ Hai đồng nghiệp mở cùng chuỗi `mau/anh.jpg` trong hai dự án mẫu. 
 
 </LearningBlock>
 
-## Tên gần đúng chưa đủ
-
-<Term term="File" gloss="tệp" locale="vi" /> chứa dữ liệu.
-<Term term="Folder" gloss="thư mục" locale="vi" /> tổ chức các tệp và có thể
-chứa thư mục khác. Hai thư mục có thể cùng chứa một tệp tên `anh.jpg`, nhưng tên
-đó không cho biết ảnh nằm ở đâu hoặc có nội dung gì.
-
-Trong tên `ke-hoach.csv.bak`, phần sau dấu chấm cuối là `.bak`. <Term term="File extension" gloss="phần mở rộng tên tệp" locale="vi" /> thường giúp nhận diện cách mở, nhưng giao diện có thể ẩn nó. Khi cần đối chiếu, hãy xem tên đầy đủ của tệp mẫu.
-
-<LearningCallout variant="mistake" locale="vi" misconception="Đổi phần mở rộng sang .png thì dữ liệu trong tệp tự biến thành ảnh.">
-
-Nếu bạn chỉ đổi tên `mau-toa-do.csv` thành `mau-toa-do.png`, dữ liệu bên trong không được chuyển đổi. Kiểm định dạng bằng nội dung hoặc công cụ phù hợp, không chỉ nhìn tên. “Tên có vẻ đúng” và “tệp mở được” là hai quan sát khác nhau.
-
-</LearningCallout>
-
-<Term term="Metadata" gloss="thông tin mô tả tệp" locale="vi" /> gồm những thuộc
-tính như kích thước và thời điểm sửa đổi. Chúng giúp nhận ra hai người có thể
-dùng bản khác nhau. Ngược lại, cùng tên và cùng kích thước không chứng minh hai
-bản có nội dung giống nhau.
-
 ## Đường dẫn trả lời “tệp nào, ở đâu?”
 
-<Term term="Absolute path" gloss="đường dẫn tuyệt đối" locale="vi" /> chỉ vị trí
-từ gốc, không phụ thuộc thư mục đang đứng. Chẳng hạn `/du-an/a/mau/anh.jpg` bắt
-đầu ở gốc `/` trên hệ thống dạng Unix; `C:\du-an\a\mau\anh.jpg` bắt đầu ở gốc ổ
-C trên Windows. Đây là đường dẫn mẫu, không phải vị trí phải tạo trên thiết bị.
+Mỗi kỳ trực có một <Term term="Folder" gloss="thư mục" locale="vi" /> riêng để sắp xếp dữ liệu. Cả hai đều có thư mục con tên `bang`, chứa <Term term="File" gloss="tệp" locale="vi" /> tên `ca.csv` lưu các dòng lịch trực.
 
-<Term term="Relative path" gloss="đường dẫn tương đối" locale="vi" /> bắt đầu từ
-một **mốc**. Trong hai dự án dưới đây, `mau/anh.jpg` giống nhau, nhưng từ
-`/du-an/a` và `/du-an/b` nó trỏ đến hai vị trí khác nhau.
+<Term term="Path" gloss="đường dẫn" locale="vi" /> chỉ cách đi tới một tệp hoặc
+thư mục. Trong ví dụ kiểu Linux, dấu `/` phân cách các tên. Đọc `bang/ca.csv` từ
+trái sang phải: vào `bang`, rồi tìm `ca.csv` ở đó. Muốn làm được bước đầu, ta
+cần biết đang tìm từ đâu.
 
-<Figure caption="Đọc cùng đoạn mau/anh.jpg từ hai thư mục mốc a và b. Một đoạn giống nhau không đồng nghĩa cùng tệp.">
+<Figure caption="Bắt đầu ở mỗi thư mục kỳ trực và làm cùng hai bước: vào bang, rồi tìm ca.csv.">
 
 ```text
-/du-an/
-├── a/       ← mốc A
-│   └── mau/
-│       └── anh.jpg
-└── b/       ← mốc B
-    └── mau/
-        └── anh.jpg
+/lich
+├── ky1
+│   └── bang
+│       └── ca.csv
+└── ky2
+    └── bang
+        └── ca.csv
 ```
 
 </Figure>
 
-Khi báo lỗi, ghi **mốc + đoạn tương đối** hoặc ghi đường dẫn đầy đủ đã ẩn danh. Đừng đoán `Anh.jpg` và `anh.jpg` luôn là một hay luôn là hai tệp khác nhau: kết quả phụ thuộc hệ thống tệp, thiết lập và cách ứng dụng tra tên ở nơi đang thử.
+Ở ứng dụng mẫu, kỳ đang chọn quyết định <Term term="Base directory" gloss="thư mục mốc" locale="vi" />, tức nơi bắt đầu tìm:
 
-## Đọc được không đồng nghĩa ghi được
+- Từ `/lich/ky1`, vào thư mục `bang` của kỳ 1. Tệp đầy đủ là `/lich/ky1/bang/ca.csv`, ghi 8 giờ.
+- Từ `/lich/ky2`, vào thư mục `bang` của kỳ 2. Tệp đầy đủ là `/lich/ky2/bang/ca.csv`, ghi 9 giờ.
 
-Đọc hỏi “ứng dụng lấy được dữ liệu từ **nguồn** không?”; ghi hỏi “ứng dụng tạo hoặc cập nhật được dữ liệu ở **đích** không?”. Thư mục đích có thể không tồn tại, không cho ghi hoặc thiếu chỗ, dù nguồn mở bình thường.
+Cùng một <Term term="Relative path" gloss="đường dẫn tương đối" locale="vi" /> có thể dẫn tới tệp khác khi mốc thay đổi. Trong ứng dụng thật, mốc có thể là thư mục làm việc hoặc do ứng dụng chọn, không nhất thiết là cửa sổ đang mở trong trình quản lý tệp. Khi thử lại, ghi đoạn đường dẫn cùng với mốc mà ứng dụng thực sự dùng.
 
-<LearningCallout variant="tester" locale="vi">
+Muốn chỉ rõ tệp kỳ 2 mà không cần biết kỳ đang chọn, hãy dùng <Term term="Absolute path" gloss="đường dẫn tuyệt đối" locale="vi" />. Dấu `/` đầu tiên trong `/lich/ky2/bang/ca.csv` chỉ <Term term="Root directory" gloss="thư mục gốc" locale="vi" />. Từ đó, lần lượt vào `lich`, `ky2`, `bang` rồi tìm `ca.csv`. Ví dụ trên Windows là `C:\lich\ky1\bang\ca.csv`: `C:\` là gốc ổ C, còn dấu `\` giữa hai tên là dấu phân cách.
 
-**Quan sát:** từ dự án mẫu A, mở `mau/anh.jpg` thành công; xuất bản sao ở `xuat/anh-thu.jpg` báo “Không tìm thấy vị trí”. **Điều cần kiểm:** mốc của đường dẫn xuất và việc thư mục đích có tồn tại. Ghi nguyên văn thông báo, rồi thử lưu một bản sao ở nơi mẫu đã biết tồn tại và được phép ghi. Không sửa hay ghi đè ảnh gốc.
+Địa chỉ đầy đủ chưa đảm bảo tệp tồn tại hoặc đọc được. Nếu thiếu `bang`, việc tìm dừng trước khi đến tệp; nếu tệp đã ở đúng nơi nhưng ứng dụng không được đọc, dữ liệu vẫn chưa mở được. Giữ nguyên cả chữ hoa và chữ thường khi ghi tên: tùy môi trường và thiết lập thư mục, `Ca.csv` và `ca.csv` có thể được coi là một tên hoặc hai tên.
+
+## Tên gần đúng chưa đủ
+
+Giả sử ở đúng thư mục kỳ 2 nhưng có nhiều tệp lịch. Tìm `ca.thu-hai.csv` trước hết cần thấy tên đầy đủ. Phần từ dấu chấm cuối, `.csv`, là <Term term="File extension" gloss="phần mở rộng tên tệp" locale="vi" />, thường gọi là **đuôi tệp**. Nếu chỉ thấy `ca.thu-hai`, có thể trình quản lý tệp đang ẩn đuôi. Xem thông tin tệp trước khi đối chiếu tên.
+
+<Term term="File format" gloss="định dạng tệp" locale="vi" /> là cách dữ liệu
+được sắp xếp để phần mềm đọc được. Những đuôi dưới đây thường gợi ý cách đọc,
+nhưng chưa xác nhận dữ liệu thật:
+
+| Đuôi           | Dữ liệu thường gặp                                                      |
+| -------------- | ----------------------------------------------------------------------- |
+| `.txt`         | Văn bản thuần                                                           |
+| `.jpg`, `.png` | Hình ảnh                                                                |
+| `.mp4`         | Video, có thể kèm âm thanh                                              |
+| `.csv`         | Dữ liệu dạng bảng, thường tách các giá trị trong một dòng bằng dấu phẩy |
+| `.pdf`         | Tài liệu dàn theo trang                                                 |
+| `.zip`         | Gói chứa tệp hoặc thư mục, thường được nén                              |
+
+<LearningCallout variant="mistake" locale="vi" misconception="Đổi tên ca.csv thành ca.pdf là đã có bản PDF.">
+
+Dòng `Thu Hai,09:00` vẫn chứa hai giá trị là ngày và giờ vào ca nếu bạn chỉ đổi tên. Biểu tượng có thể đổi nhưng dữ liệu bên trong chưa chuyển. Để xuất PDF, ứng dụng phải đọc các giá trị, dàn chúng lên trang rồi ghi theo định dạng PDF.
 
 </LearningCallout>
 
-Trong ghi nhận, giữ phần vị trí cần để lặp lại ca thử, thay tên tài khoản, máy và thư mục cá nhân bằng giá trị mẫu. Nếu báo lỗi ghi, không biến câu “có thể do đích không ghi được” thành câu “tệp ảnh bị hỏng”.
+Xem tiếp <Term term="Metadata" gloss="thông tin mô tả tệp" locale="vi" /> như kích thước và thời điểm sửa. Kích thước đo lượng dữ liệu theo byte. Hai dòng `Thu Hai,08:00` và `Thu Hai,09:00` chiếm cùng số byte dù giờ bắt đầu khác nhau. Mốc sửa mới hơn cũng không cho biết lịch thuộc kỳ nào. Hãy mở tệp đúng địa chỉ và so chi tiết cần kiểm, chẳng hạn giờ vào ca, với bản lịch mẫu đã duyệt.
+
+## Đọc được không đồng nghĩa ghi được
+
+Đọc là lấy dữ liệu từ nguồn. Ghi là tạo dữ liệu mới hoặc thay đổi dữ liệu ở đích. Trước khi thử, xác định thao tác nào có thể ảnh hưởng tới bản gốc:
+
+- **Tạo** thêm một tệp hoặc thư mục mới. **Sao chép** tạo thêm một bản, vẫn giữ bản nguồn tại chỗ.
+- **Di chuyển** đưa tệp sang nơi khác; vị trí cũ không giữ bản vừa chuyển. **Đổi tên** có thể giữ nguyên thư mục và nội dung, nhưng đường dẫn cũ không còn chỉ tới tệp đó.
+- **Xóa** bỏ mục khỏi vị trí đó. **Ghi đè** có thể giữ tên nhưng thay nội dung của bản ở đích. Chỉ dùng dữ liệu mẫu và tránh ghi đè các bản dùng để đối chiếu.
+
+### Tìm bản vừa xuất trong thư mục đã có bản cũ
+
+Yêu cầu giả định: xuất lịch kỳ 2 thành PDF, giữ nguyên tệp nguồn và bản `ky1.pdf`. Thư mục mẫu `/lich/xuat` đang có `ky1.pdf` ghi ca thứ Hai lúc 8 giờ. Việc nhìn thấy **một** tệp PDF ở đây chưa chứng minh lần xuất mới thành công.
+
+1. **Đọc nguồn.** Mở `/lich/ky2/bang/ca.csv`. Xác nhận và ghi lại nội dung nguồn mẫu, gồm giờ vào ca là 9 giờ.
+2. **Chuẩn bị nơi ghi.** Kiểm riêng thư mục đích có tồn tại, ứng dụng được phép tạo tệp ở đó và ổ lưu trữ còn đủ chỗ. Chỗ trống là lượng dữ liệu còn có thể ghi thêm, khác kích thước nguồn. Chọn tên mới `ky2-thu.pdf`; nếu được hỏi có thay thế tệp cũ không, hãy hủy và dùng tên chưa có.
+3. **Mở lại đúng bản.** Sau khi xuất, vào `/lich/xuat` và mở `ky2-thu.pdf`. Bản mới cần ghi 9 giờ. Kiểm lại `ky1.pdf` vẫn ghi 8 giờ và nội dung nguồn vẫn như trước khi xuất.
+
+Nếu mở được bản mới nhưng thấy 8 giờ, hãy báo sai khác về nội dung trước. Việc ứng dụng đọc nhầm kỳ 1 mới là một giả thuyết. Nếu không có bản mới và ứng dụng báo “Không lưu được”, ghi riêng kết quả mở nguồn, tên đích, nguyên văn thông báo và kết quả tìm bản mới. Quyền đọc ở nguồn không đảm bảo có quyền tạo hay ghi đè ở đích. Thông báo chung chưa phân biệt được đường dẫn sai, thiếu quyền hay thiếu chỗ. Khi chia sẻ bằng chứng, thay tên tài khoản và thư mục cá nhân bằng giá trị mẫu mà vẫn giữ cấu trúc vị trí.
+
+### Tìm âm thanh sau khi chuyển bài trình chiếu
+
+Giả sử bài trình chiếu dùng thư mục chứa nó làm mốc. Từ `/lop`, đường dẫn `am/chao.mp3` tìm đúng `/lop/am/chao.mp3`. Nếu chỉ chuyển bài sang `/hoi-thao`, ứng dụng sẽ tìm ở đâu? Hãy lần lại cùng các bước: từ mốc mới, vào `am`, rồi tìm `chao.mp3`. Nếu tệp vẫn ở mốc cũ, ứng dụng có thể không đọc được âm thanh trước cả khi loa cần phát tiếng.
 
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
-- Phần mở rộng là dấu hiệu từ tên, không xác nhận định dạng thực.
-- Đường dẫn tương đối chỉ rõ vị trí khi biết thư mục mốc.
-- Mở nguồn và lưu ở đích là hai kết quả; hãy thử bằng bản sao và ghi điều đã quan sát.
+- Khi hai người mở cùng một đường dẫn tương đối, hãy hỏi cả hai bắt đầu từ đâu.
+- Dùng tên và thông tin mô tả để tìm bản cần kiểm, rồi đối chiếu dữ liệu bên trong.
+- Tách kết quả đọc nguồn, ghi đích và mở lại bản mới. Giữ bản cũ để so sánh.
 
 </LearningBlock>

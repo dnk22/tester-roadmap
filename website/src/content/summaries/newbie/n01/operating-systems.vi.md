@@ -81,9 +81,7 @@ Trong ví dụ giả định này, cả hai lượt thử đều dùng điện t
 - Cỡ chữ mặc định: nút hiện đủ “Xem giải thích”.
 - Cỡ chữ lớn: nút chỉ hiện “Xem giải”, phần cuối bị cắt.
 
-Cỡ chữ và cỡ hiển thị là hai thiết lập khác nhau. Nếu thay cả hai cùng lúc, bạn khó biết cần dùng thiết lập nào để thấy lại hiện tượng. Khi báo kết quả, ghi mức chữ thực tế đã thử và kèm ảnh đã che thông tin riêng tư nếu cần.
-
-Nếu sản phẩm yêu cầu nhãn đọc được đầy đủ ở cả hai mức chữ, lượt thứ hai không đạt yêu cầu đó. Nếu chưa rõ phạm vi hỗ trợ, hãy mô tả phần chữ bị cắt và hỏi lại tiêu chí. Hai lượt thử chưa cho biết lỗi nằm ở hệ điều hành hay ở cách ứng dụng bố trí nút.
+Cỡ chữ khác cỡ hiển thị. Nếu đổi cả hai, sẽ khó tái hiện. Ghi đúng mức đã thử, che thông tin riêng tư nếu gửi ảnh. Khi yêu cầu buộc nhãn đọc được ở cả hai mức, lượt thứ hai không đạt. Nếu chưa rõ phạm vi hỗ trợ, hãy mô tả chữ bị cắt và hỏi lại tiêu chí. Hai lượt chưa phân biệt được lỗi hệ điều hành với cách ứng dụng bố trí nút.
 
 ## Ghi nhớ
 
@@ -93,7 +91,7 @@ Nếu sản phẩm yêu cầu nhãn đọc được đầy đủ ở cả hai m�
 
 ## Tài liệu tham khảo
 
-- IBM: [các chức năng của hệ điều hành](https://www.ibm.com/think/topics/operating-systems). Microsoft Learn: [tiến trình và ứng dụng](https://learn.microsoft.com/en-us/windows/win32/procthread/processes-and-threads).
+- [Chức năng OS (IBM)](https://www.ibm.com/think/topics/operating-systems); [tiến trình (Microsoft)](https://learn.microsoft.com/en-us/windows/win32/procthread/processes-and-threads).
 - Android Developers: [cách ứng dụng truy cập tài liệu được chọn](https://developer.android.com/training/data-storage/shared/documents-files), [quyền thông báo trên Android 13 trở lên](https://developer.android.com/develop/ui/compose/notifications/notification-permission) và [cách kênh thông báo hoạt động](https://developer.android.com/develop/ui/compose/notifications).
-- Microsoft: [biểu ngữ và trung tâm thông báo trên Windows](https://support.microsoft.com/en-us/windows/experience/notifications-and-do-not-disturb-in-windows).
-- Android Developers: [điều kiện tương thích với thiết bị](https://developer.android.com/guide/practices/compatibility). Google: [xem phiên bản Android](https://support.google.com/android/answer/7680439?hl=en) và [phân biệt cỡ chữ với cỡ hiển thị](https://support.google.com/accessibility/android/answer/11183305?hl=en-uk).
+- [Biểu ngữ và trung tâm thông báo (Microsoft)](https://support.microsoft.com/en-us/windows/experience/notifications-and-do-not-disturb-in-windows).
+- Android: [tương thích](https://developer.android.com/guide/practices/compatibility), [phiên bản](https://support.google.com/android/answer/7680439?hl=en), [cỡ chữ và cỡ hiển thị](https://support.google.com/accessibility/android/answer/11183305?hl=en-uk).

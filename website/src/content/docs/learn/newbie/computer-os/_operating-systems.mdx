@@ -44,93 +44,154 @@ references:
     access: "free"
     importance: "recommended"
     verifiedAt: "2026-12-16"
+  - title: "Phân biệt ứng dụng với tiến trình đang chạy"
+    url: "https://learn.microsoft.com/en-us/windows/win32/procthread/processes-and-threads"
+    provider: "Microsoft Learn"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
+  - title: "Cách ứng dụng truy cập tài liệu người dùng chọn"
+    url: "https://developer.android.com/training/data-storage/shared/documents-files"
+    provider: "Android Developers"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
+  - title: "Quyền thông báo trên Android 13 trở lên"
+    url: "https://developer.android.com/develop/ui/compose/notifications/notification-permission"
+    provider: "Android Developers"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
+  - title: "Biểu ngữ và trung tâm thông báo trên Windows 11"
+    url: "https://support.microsoft.com/en-us/windows/experience/notifications-and-do-not-disturb-in-windows"
+    provider: "Microsoft Support"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
+  - title: "Các điều kiện tương thích với thiết bị Android"
+    url: "https://developer.android.com/guide/practices/compatibility"
+    provider: "Android Developers"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
+  - title: "Cách kênh thông báo hoạt động trên Android"
+    url: "https://developer.android.com/develop/ui/compose/notifications"
+    provider: "Android Developers"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
-import Definition from "../../../../../features/learning/content/Definition.astro";
-import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
-import { AppWindow, ArrowLeftRight, HardDrive, Settings } from "@lucide/astro";
 
-Trong một ứng dụng xem ảnh, bạn chạm **Mở** để đọc tệp, rồi **Phóng to** để nhìn chi tiết. Ứng dụng quyết định ảnh nào được mở và phóng to thế nào. Nhưng để lấy được dữ liệu và hiển thị nó, ứng dụng dùng tài nguyên mà hệ điều hành điều phối.
+Bạn chọn tệp **Đồ ăn** để nhập vào ứng dụng học ngoại ngữ. Ứng dụng hiện “Đã thêm 20 thẻ”, nhưng khu vực thông báo của điện thoại không có mục nào về lần nhập. Hai nơi này cho bạn biết những điều khác nhau. Trước khi thử nhập lại, hãy tìm hiểu thao tác vừa đi qua những đâu.
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
-- Giải thích hệ điều hành vừa quản lý tài nguyên vừa cung cấp dịch vụ cho ứng dụng.
-- Nhận ra tên hệ điều hành trên máy tính, điện thoại và tách khỏi tên ứng dụng.
-- Ghi phiên bản, thiết lập và hành vi cụ thể để người khác thử lại.
+- Giải thích cách hệ điều hành điều phối tài nguyên và cung cấp dịch vụ cho ứng dụng.
+- Phân biệt kết quả trong ứng dụng với thông báo từ hệ thống; nhận diện hệ điều hành và bản ứng dụng đang dùng.
+- Chọn một điều kiện để so sánh và ghi đủ bối cảnh kiểm thử khả năng tương thích.
 
 </LearningBlock>
 
 ## Điều gì xảy ra khi mở một tệp?
 
-<Definition term="Operating system (OS)" gloss="hệ điều hành" locale="vi">
+Trong ứng dụng mẫu, bộ thẻ **Đồ ăn** là một tệp có 20 từ khác nhau và nghĩa tương ứng. Bạn chạm **Nhập thẻ**, điện thoại mở cửa sổ để chọn tài liệu. Cửa sổ đó giúp trả lời câu hỏi **ứng dụng được truy cập tệp nào**, còn việc đọc các từ và biến chúng thành thẻ thuộc về ứng dụng.
 
-Phần mềm quản lý tài nguyên của thiết bị và cung cấp dịch vụ để ứng dụng sử dụng các tài nguyên đó.
+<Term term="Operating system (OS)" gloss="hệ điều hành" locale="vi" /> là phần
+mềm quản lý tài nguyên như CPU, RAM, thiết bị lưu trữ và cung cấp chức năng dùng
+chung. Những chức năng này gọi là
+<Term term="system services" gloss="dịch vụ hệ thống" locale="vi" />. “Dịch vụ”
+trong bài có thể hoạt động ngay trên máy, không nhất thiết qua mạng. Ứng dụng
+dùng dịch vụ của Android để chọn tài liệu, truy cập tệp hoặc yêu cầu hiện thông
+báo, thay vì phải điều khiển trực tiếp từng thiết bị.
 
-</Definition>
+Trong ví dụ này, **Android** nhận thao tác chạm, mở bộ chọn tài liệu theo yêu cầu và cấp cho ứng dụng quyền truy cập tài liệu đã chọn. **Ứng dụng** đọc nội dung, quyết định phần nào là từ mới, phần nào là nghĩa rồi dùng chức năng hiển thị của hệ thống để vẽ danh sách. Quyền truy cập vào tệp đã chọn không đồng nghĩa với quyền đọc mọi tệp.
 
-<Figure caption="Mô hình rút gọn khi mở ảnh cục bộ: yêu cầu đi về phía nơi lưu, dữ liệu hoặc thông tin lỗi được trả về. Việc hiển thị ảnh là bước khác.">
-  <div
-    class="lc-flow"
-    role="img"
-    aria-label="Trình xem ảnh gửi yêu cầu đọc tệp tới dịch vụ hệ điều hành. Dịch vụ điều phối việc lấy dữ liệu từ bộ lưu trữ và trả dữ liệu hoặc thông tin lỗi về trình xem."
-  >
-    <div>
-      <AppWindow aria-hidden="true" />
-      Trình xem cần nội dung tệp
-    </div>
-    <ArrowLeftRight aria-hidden="true" />
-    <div>
-      <Settings aria-hidden="true" />
-      Hệ điều hành xử lý yêu cầu đọc
-    </div>
-    <ArrowLeftRight aria-hidden="true" />
-    <div>
-      <HardDrive aria-hidden="true" />
-      Nơi lưu giữ tệp
-    </div>
-  </div>
-</Figure>
+Nếu ứng dụng hiện “Không thể mở tệp”, hãy ghi tệp mẫu và vị trí, thao tác, nguyên văn thông báo và môi trường trước khi đổi thiết lập. Có thể lỗi ở bước truy cập, cũng có thể ứng dụng truy cập được nhưng không hiểu định dạng. Một dòng báo lỗi chưa tách được hai khả năng.
 
-Thử nhìn từ hai phía. Ứng dụng chọn tệp theo thao tác của người dùng và quyết định cách vẽ bản phóng to. Hệ điều hành cung cấp cách đọc tệp, phối hợp quyền truy cập và phân chia CPU, RAM, thiết bị giữa ứng dụng xem ảnh và các công việc khác, chẳng hạn sao chép tệp đang chạy. Hai ứng dụng cùng dùng một hệ điều hành vẫn có thể hỗ trợ định dạng ảnh khác nhau.
+### Khi vẫn có nhạc phát trong lúc nhập
 
-<LearningCallout variant="mistake" locale="vi" misconception="Hai trình xem dùng cùng hệ điều hành nên chắc chắn mở được mọi tệp như nhau.">
+Ứng dụng nghe nhạc và ứng dụng thẻ từ cùng cần một phần thời gian CPU (bộ xử lý trung tâm) và một phần RAM (bộ nhớ làm việc). <Term term="Process" gloss="tiến trình" locale="vi" /> có thể hiểu đơn giản là chương trình đang thực thi trong môi trường hệ điều hành quản lý. Một ứng dụng có thể dùng nhiều tiến trình.
 
-Thử cùng **tệp mẫu** ở hai trình xem, ghi riêng khả năng đọc tệp và khả năng hiển thị đúng định dạng. Nếu chỉ một trình xem báo lỗi, bạn đã thu hẹp phạm vi tái hiện, chưa xác định được nguyên nhân.
+Hệ điều hành sắp xếp thời gian CPU cho các công việc đang chạy và quản lý những vùng nhớ chúng dùng. Vì vậy, điện thoại có thể tiếp tục phát nhạc trong lúc xử lý bộ thẻ. Điều đó không đòi hỏi hai công việc được chia đều CPU hay dùng lượng RAM bằng nhau.
 
-</LearningCallout>
+## Hai kết quả sau một lần nhập
+
+Dòng “Đã thêm 20 thẻ” cho biết ứng dụng **hiện dòng xác nhận**. Nó chưa chứng minh các thẻ đã vào đúng bộ, cũng chưa cho biết điện thoại có thông báo ngoài ứng dụng.
+
+Giả sử yêu cầu của tính năng mẫu là nhập đúng bộ thẻ vào danh sách trống. Khi quyền thông báo được cấp và kênh “Nhập dữ liệu” đang bật, điện thoại còn phải hiện mục báo nhập xong trong khu vực thông báo. Có thể kiểm riêng từng kết quả:
+
+| Kết quả          | Nơi kiểm                 | Bằng chứng cần tìm      |
+| ---------------- | ------------------------ | ----------------------- |
+| Đã nhập nội dung | Danh sách trong ứng dụng | Có đủ 20 từ, đúng nghĩa |
+| Đã báo hoàn tất  | Khu vực thông báo        | Có mục của lần nhập này |
+
+Ứng dụng quyết định khi nào nhập xong và nội dung cần báo. Nó phải gửi yêu cầu đến dịch vụ thông báo để hiển thị kết quả thứ hai. Hệ thống áp dụng quyền của ứng dụng và thiết lập cho loại thông báo tương ứng.
+
+Xét một **bản cài mới** trên thiết bị chạy **Android 13 trở lên**, trong đó nhà phát triển chọn Android 13 hoặc mới hơn làm phiên bản mục tiêu. Thông báo đang xét là loại thông thường, không thuộc diện ngoại lệ.
+
+- <Term
+    term="Notification permission"
+    gloss="quyền gửi thông báo"
+    locale="vi"
+  />
+  áp dụng cho ứng dụng. Trong bản cài mới vừa nêu, thông báo mặc định chưa được
+  phép. Ứng dụng đủ điều kiện có thể đã được cấp sẵn quyền sau khi nâng cấp hệ
+  điều hành hoặc khôi phục từ bản sao lưu.
+- <Term term="Notification channel" gloss="kênh thông báo" locale="vi" /> là
+  cách phân loại để có thể bật hoặc tắt riêng một loại thông báo. Bạn có thể cho
+  phép ứng dụng gửi thông báo nhưng vẫn tắt kênh “Nhập dữ liệu”.
+
+Ở lượt thử giả định, danh sách khớp cả 20 thẻ, ứng dụng đã được cấp quyền thông báo nhưng kênh “Nhập dữ liệu” đang tắt. Vậy bạn có bằng chứng lần nhập thành công và nhận ra một điều kiện hiển thị chưa thỏa. Nhập lại có thể sinh thẻ trùng nếu ứng dụng không lọc trùng. Nếu **cả quyền và kênh đều bật** mà vẫn thiếu mục thông báo, ghi rõ hai trạng thái và loại bản cài. Quyền bật không tự chứng minh ứng dụng đã gửi yêu cầu hay người dùng đã thấy thông báo.
+
+**Đổi sang máy tính:** Windows 11 có thể thiết lập riêng biểu ngữ bật lên và mục trong trung tâm thông báo theo ứng dụng. Nếu đã có mục trong trung tâm nhưng không có biểu ngữ, quan sát đó khác với việc không có mục nào. Hãy đọc yêu cầu xem cần loại hiển thị nào; đừng lấy quy tắc cấp quyền Android để giải thích Windows.
 
 ## Nhận biết đúng môi trường
 
-Windows, macOS và các bản phân phối Linux như Ubuntu là những ví dụ quen thuộc trên máy tính. Android và iOS là ví dụ trên điện thoại. Tên hệ điều hành không thay thế phiên bản; tên thiết bị cũng không nói ứng dụng nào đã được cài.
+Windows, macOS và bản phân phối Linux như Ubuntu là ví dụ về hệ điều hành trên máy tính. Android và iOS là ví dụ trên điện thoại. Tên thiết bị không thay cho tên và phiên bản hệ điều hành. Bản hệ điều hành cũng không cho biết bạn đang dùng bản nào của ứng dụng.
 
-| Dữ kiện                                  | Nơi xem hợp lý                                                                             | Vì sao ghi riêng?                                                    |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| Thiết bị và phiên bản OS                 | Mục thông tin thiết bị/hệ thống; ví dụ trên Android xem Android version trong About phone. | Cùng họ hệ điều hành không có nghĩa cùng phiên bản hoặc thiết bị.    |
-| Tên và bản ứng dụng                      | Mục Giới thiệu trong ứng dụng hoặc thông tin ứng dụng đã cài, nếu có.                      | App và OS có thể cập nhật riêng.                                     |
-| Cỡ chữ, ngôn ngữ hoặc cấu hình liên quan | Mục hiển thị, ngôn ngữ, hoặc thiết lập đúng với ca thử.                                    | Cùng phiên bản vẫn có thể hiện nhãn, kích thước và bố cục khác nhau. |
+- **Thiết bị và hệ điều hành:** ví dụ điện thoại thử A chạy Android 14. Tìm bản Android trong thông tin điện thoại. Trên Windows, xem phiên bản hệ thống trong mục Giới thiệu của thiết bị.
+- **Ứng dụng đang cài:** ví dụ ứng dụng thẻ từ 2.4. Xem mục Giới thiệu của ứng dụng hoặc thông tin ứng dụng đã cài, nếu có. Không lấy bản mới nhất trên cửa hàng để thay cho bản chưa xác định được trên máy.
+- **Thiết lập liên quan:** với ca thông báo, ghi trạng thái quyền và kênh. Với ca bố cục, ghi cả ngôn ngữ thực tế của ứng dụng, cỡ chữ và cỡ hiển thị.
 
 <Term term="Compatibility" gloss="khả năng tương thích" locale="vi" /> cần xét
-**môi trường và tính năng cụ thể**. Yêu cầu của nhà phát hành cho biết phạm vi
-hỗ trợ; việc cài được ứng dụng không chứng minh mọi chức năng chạy đúng. Để kiểm
-một luồng, ghi yêu cầu hỗ trợ và kết quả thực tế trên môi trường đó.
+**tính năng cụ thể trong môi trường phải hỗ trợ**. Một bản ứng dụng có thể yêu
+cầu hệ điều hành từ một phiên bản tối thiểu hoặc cần một khả năng riêng của
+thiết bị. Cài được mới cho biết đã qua bước cài đặt; còn để biết nút, dữ liệu
+hay thông báo hoạt động đúng, phải thử chính luồng có yêu cầu.
 
 ## Ví dụ khi kiểm thử
 
+Trên điện thoại A chạy Android 14, dùng ứng dụng thẻ từ mẫu 2.4 bằng tiếng Việt và mở cùng một thẻ ở màn hình luyện tập. Hai lượt dùng cùng dữ liệu và cỡ hiển thị mặc định, chỉ đổi **cỡ chữ trong hệ thống**:
+
+- Cỡ chữ mặc định: nhãn nút hiện đủ “Xem giải thích”.
+- Cỡ chữ lớn: nhãn chỉ hiện “Xem giải”.
+
 <LearningCallout variant="tester" locale="vi">
 
-Dùng cùng máy, bản ứng dụng và ảnh thử. Ở cỡ chữ mặc định, nút **Lưu bản sao** hiện đủ. Với cỡ chữ lớn, phần cuối nhãn bị cắt. Ghi cỡ chữ, nơi thay đổi, bước đến màn hình và yêu cầu về khả năng đọc nếu có. Cỡ chữ là điều kiện tái hiện; câu “hệ điều hành vẽ sai” vẫn chưa được kiểm chứng.
+Một bản ghi hữu ích nêu đúng màn hình và bước để mở thẻ, thông tin máy, phiên bản, mức chữ của từng lượt và phần nhãn bị cắt. Đính kèm ảnh đã che thông tin riêng tư nếu cần. Nếu yêu cầu hỗ trợ cả hai mức chữ, ghi rõ lượt lớn không đạt yêu cầu về khả năng đọc. Nếu chưa có tiêu chí, báo quan sát và hỏi phạm vi hỗ trợ thay vì quy lỗi cho hệ điều hành. Nếu đồng thời đổi cả ngôn ngữ hay cỡ hiển thị, đồng đội sẽ khó biết phải đặt máy thế nào để tái hiện.
 
 </LearningCallout>
 
-Một ca khác có thể báo không đọc được ảnh ở thư mục mẫu. Hãy giữ nguyên điều kiện, ghi vị trí và thông báo thật. Tệp, quyền truy cập và cách ứng dụng xử lý là các khả năng khác nhau. Ảnh chụp dùng nội dung mẫu, không kèm tài khoản, số sê-ri hay thông tin khác không cần để tái hiện.
-
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
-- Hệ điều hành điều phối tài nguyên và cung cấp dịch vụ; ứng dụng quyết định hành vi tính năng.
-- Phiên bản OS, phiên bản ứng dụng và thiết lập là ba dữ kiện riêng.
-- Ghi đúng môi trường và phép thử trước khi kết luận lớp nào gây lỗi.
+- Hệ điều hành điều phối tài nguyên, quản lý phạm vi truy cập và cung cấp dịch vụ. Ứng dụng quyết định cách xử lý nội dung và khi nào yêu cầu dịch vụ.
+- Kiểm tra danh sách và thông báo như hai kết quả riêng. Không dùng thông báo để thay cho việc đối chiếu dữ liệu.
+- Ghi phiên bản hệ điều hành, bản ứng dụng đang cài và thiết lập liên quan. Khi đối chiếu, chỉ đổi một điều kiện mỗi lần.
 
 </LearningBlock>
