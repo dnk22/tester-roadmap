@@ -12,83 +12,142 @@ version: 1
 estimatedMinutes: 14
 difficulty: "beginner"
 references:
-  - title: "Bộ phận máy tính và cách chúng phối hợp"
-    url: "https://www.ibm.com/think/topics/hardware"
-    provider: "IBM"
+  - title: "Sự khác nhau giữa bộ nhớ và thiết bị lưu trữ"
+    url: "https://www.kingston.com/vn/blog/pc-performance/difference-between-memory-storage"
+    provider: "Kingston"
     type: "article"
-    language: "en"
+    language: "vi"
     access: "free"
     importance: "recommended"
-    verifiedAt: "2026-12-13"
-  - title: "Đọc mức sử dụng bộ nhớ trong Activity Monitor"
-    url: "https://support.apple.com/en-ca/guide/activity-monitor/actmntr1004/mac"
-    provider: "Apple Support"
+    verifiedAt: "2026-12-16"
+  - title: "CPU là gì?"
+    url: "https://aws.amazon.com/vi/what-is/cpu/"
+    provider: "AWS"
+    type: "article"
+    language: "vi"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-16"
+  - title: "Xem mức sử dụng bộ nhớ trên máy Mac"
+    url: "https://support.apple.com/vi-vn/guide/activity-monitor/actmntr1004/mac"
+    provider: "Apple"
     type: "documentation"
-    language: "en"
+    language: "vi"
     access: "free"
     importance: "recommended"
+    verifiedAt: "2026-12-16"
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
 
-Khi mở một ảnh lớn, máy đọc tệp, xử lý ảnh và đưa hình lên màn hình. Ba hoạt động đó cần tài nguyên khác nhau. Biết tài nguyên nào đang bận giúp bạn chọn phép quan sát tiếp theo, không giúp kết luận ngay nguyên nhân lỗi.
+Bạn sửa một khoản trong bảng chi phí. Ô tổng lập tức đổi từ **50** thành **55**, dù bạn chưa bấm Lưu. Máy lấy đâu ra số mới? Và lần sau mở tệp, bạn sẽ thấy số nào?
 
-## Mục tiêu
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
-- Giải thích vì sao CPU, RAM và lưu trữ không thay thế được nhau.
-- Phân biệt dung lượng, mức sử dụng và hoạt động đọc/ghi.
-- Ghi nhận một hiện tượng chậm theo thao tác và số liệu quan sát được.
+- Giải thích vai trò của CPU, RAM và ổ lưu trữ khi mở, sửa và lưu tài liệu.
+- Kiểm tra bản nào thay đổi sau khi lưu một bản sao.
+- Đọc số liệu tài nguyên khi máy chậm và xác định điều cần kiểm tra thêm.
 
-## Ba vai trò khi mở ảnh
+</LearningBlock>
 
-<Term
-  term="CPU"
-  gloss="bộ xử lý trung tâm, thực hiện các chỉ dẫn"
-  locale="vi"
-/>
-thi hành lệnh của chương trình. Ví dụ, khi ứng dụng giải mã ảnh, CPU có thể bận
-hơn trong một khoảng ngắn. Một số công việc có thể được phần cứng chuyên dụng hỗ
-trợ; bài này chỉ cần nhận ra vai trò xử lý.
+## Một bảng chi phí, hai kết quả
 
-<Term term="RAM" gloss="bộ nhớ làm việc tạm thời của máy" locale="vi" /> giữ dữ
-liệu và trạng thái cần dùng trong lúc chương trình chạy. Dữ liệu trong RAM thông
-thường không giữ được sau khi mất điện. Vì vậy một nội dung đang chỉnh sửa chưa
-chắc mở lại được nếu chưa lưu; nếu ứng dụng tự lưu thì đó là một hành vi phần
-mềm riêng cần kiểm tra.
+Tệp mẫu **Chi phí** có hai khoản 30 và 20. Ô tổng chứa công thức cộng hai khoản, nên khi bạn mở bảng, ô này hiện 50. Ứng dụng tự tính lại khi bạn sửa ô. Trong ví dụ này, tính năng tự lưu và đồng bộ đều tắt.
 
-<Term term="Storage" gloss="bộ nhớ lưu trữ giữ tệp khi tắt máy" locale="vi" />
-như SSD hoặc ổ đĩa: ứng dụng **đọc** ảnh cũ từ lưu trữ, rồi **ghi** tệp mới nếu
-bạn chọn lưu. Tệp ghi thành công còn đó sau khi tắt máy; dữ liệu chỉ nằm trong
-RAM thì không.
+### Lúc bảng còn đang mở
+
+Hãy hình dung bạn cất sổ chi tiêu trên giá, chép hai khoản ra giấy nháp rồi tính trên đó. Bạn có thể sửa số trên giấy bao nhiêu lần tùy thích. Cuốn sổ trên giá vẫn ghi số cũ. Máy tính cũng có nơi giữ tài liệu để dùng lâu dài và nơi làm việc với dữ liệu hiện tại.
+
+**Tệp nằm ở đâu trước khi mở?** <Term term="Storage" gloss="bộ nhớ lưu trữ" locale="vi" /> giữ dữ liệu đã ghi qua những lần tắt máy bình thường. Hai loại ổ lưu trữ thường gặp là <Term term="Hard Disk Drive (HDD)" gloss="ổ đĩa cứng" locale="vi" /> dùng đĩa từ quay và <Term term="Solid-State Drive (SSD)" gloss="ổ thể rắn" locale="vi" /> thường dùng bộ nhớ flash. Bộ nhớ flash giữ được dữ liệu ngay cả khi không có điện và không cần đĩa quay.
+
+**Máy làm việc với dữ liệu ở đâu?** <Term term="Random Access Memory (RAM)" gloss="bộ nhớ truy cập ngẫu nhiên" locale="vi" /> đóng vai trò như tờ nháp. Đây là vùng nhớ nhanh, cần điện để giữ nội dung. Khi bạn khởi chạy ứng dụng bảng tính, hệ điều hành đưa phần chương trình cần dùng vào bộ nhớ. Khi ứng dụng đã chạy, bạn có thể mở thêm tài liệu trong chính ứng dụng đó.
+
+Ứng dụng đọc bảng **Chi phí** và giữ các giá trị cần dùng trong RAM. Bạn đổi 20 thành 25. Số 30 của ô đầu vẫn sẵn để dùng lại, nên ứng dụng có thể tính tổng mới mà không phải đọc lại tệp từ đầu. Khác với tờ nháp, RAM có thể chứa cả dữ liệu lẫn các chỉ dẫn của chương trình.
+
+**Bộ phận nào thực hiện phép cộng?** <Term term="Central Processing Unit (CPU)" gloss="bộ xử lý trung tâm" locale="vi" /> thực thi các chỉ dẫn. Hai số 30 và 25 là dữ liệu. Chỉ dẫn cho biết phải làm gì với dữ liệu ấy. Ở mức đơn giản, với một chỉ dẫn cộng, CPU sẽ:
+
+1. **Lấy** chỉ dẫn từ hệ thống bộ nhớ.
+2. **Giải mã** để biết cần cộng và tìm hai giá trị ở đâu.
+3. **Thực thi** phép cộng để có kết quả 55.
+
+Đó mới là một phần nhỏ của công việc. Chương trình còn cần nhiều chỉ dẫn khác để nhận số bạn gõ, xác định ô nào cần tính lại và cập nhật màn hình. Đến đây bạn đã thấy 55, còn tệp gốc vẫn chứa hai khoản 30 và 20.
+
+### Ba vai trò khi mở ảnh
+
+Thử thay bảng tính bằng một bức ảnh. Ổ lưu trữ giữ tệp ảnh. RAM giữ dữ liệu hình ảnh đang dùng. CPU thực thi các chỉ dẫn của trình xem ảnh, chẳng hạn tính kích thước mới khi bạn phóng to. Cùng một bức ảnh có thể trông to gấp đôi trên màn hình mà tệp ảnh vẫn giữ nguyên.
+
+### Từ số đang hiện đến tệp đã ghi
+
+Khi làm việc với tệp, bạn thường gặp hai thao tác <Term term="Input/Output (I/O)" gloss="vào/ra" locale="vi" />. **Đọc** lấy dữ liệu từ tệp để dùng. **Ghi** tạo hoặc cập nhật dữ liệu ở nơi lưu. Chính lựa chọn lúc ghi quyết định bạn cần tìm kết quả ở đâu.
+
+Quay lại bảng đang hiện 55. Bạn muốn giữ cả hai phương án chi tiêu, nên chọn **Lưu thành bản sao** và đặt tên **Chi phí mới**. Theo yêu cầu, thao tác này phải giữ nguyên bản gốc. Ghi lại thư mục của từng tệp. Đóng các cửa sổ bảng tính mẫu, không lưu thêm vào bản gốc. Sau đó mở từng tệp từ đúng vị trí để tránh nhầm với bảng đang mở:
+
+| Tệp mở lại  | Hai khoản cần thấy | Tổng |
+| ----------- | ------------------ | ---- |
+| Chi phí mới | 30 và 25           | 55   |
+| Chi phí     | 30 và 20           | 50   |
+
+Hai số đều đúng vì chúng thuộc hai tệp khác nhau. Nếu chỉ mở bản sao, bạn có thể bỏ sót việc ứng dụng ghi đè cả bản gốc. Nếu ứng dụng có tự lưu, hãy xác định thay đổi được gửi đến bản nào và vào lúc nào trước khi dự đoán kết quả.
+
+Mở lại tệp giúp kiểm tra tính năng lưu theo cách người dùng trải nghiệm. Bên trong máy, hệ điều hành có thể giữ tạm dữ liệu trong **bộ nhớ đệm** để dùng lại nhanh. Ví dụ, [cơ chế ghi tệp qua bộ nhớ đệm của Windows](https://learn.microsoft.com/en-us/windows/win32/fileio/file-caching) cho phép ghi xuống ổ sau. Vì vậy, mở lại thành công chưa cho biết chính xác lúc nào ổ nhận dữ liệu.
 
 ## Đọc một quan sát mẫu
 
-Các số dưới đây là ví dụ minh họa, không phải số đo của máy bạn.
+Giả sử mở một bảng báo cáo lớn mất nhiều thời gian hơn hôm qua. Công cụ theo dõi trên máy hiện cùng lúc **8 GB**, **73%** và **30 MB/s**. Mỗi số trả lời một câu hỏi khác nhau.
 
-| Nhìn thấy                                                    | Đọc đúng                                              | Chưa thể nói                                         |
-| ------------------------------------------------------------ | ----------------------------------------------------- | ---------------------------------------------------- |
-| CPU lên 90% trong lúc mở ảnh, rồi về gần mức trước đó        | Bộ xử lý bận hơn trong khoảng đo                      | “CPU bị hỏng” hoặc “CPU chắc chắn là điểm nghẽn”     |
-| RAM dùng 7/8 GB; chỉ báo áp lực bộ nhớ tăng khi mở nhiều ảnh | Máy đang chịu áp lực bộ nhớ ở lần quan sát này        | “Mọi app sẽ chậm” hoặc “ứng dụng rò rỉ bộ nhớ”       |
-| Ổ 256 GB còn trống 400 MB lúc lưu một tệp lớn                | Dung lượng trống là giới hạn đáng kiểm tra            | “Ổ bị hỏng”, hay “số MB đó chắc chắn là nguyên nhân” |
-| Máy đọc/ghi mạnh trong lúc sao chép, dù ổ còn nhiều chỗ      | Hoạt động I/O đang diễn ra; khác với dung lượng trống | “Ổ đầy” chỉ vì nó đang bận                           |
+- **Có bao nhiêu?** <Term term="Byte (B)" gloss="đơn vị đo lượng dữ liệu" locale="vi" /> và các bội số dùng để đo dung lượng. Theo cách đếm thập phân, 1 megabyte (MB) bằng 1 triệu byte, 1 gigabyte (GB) bằng 1.000 MB, 1 terabyte (TB) bằng 1.000 GB. Giữ đúng nhãn công cụ: 1 MiB bằng 1.048.576 byte, khác 1 MB; tương tự, GiB khác GB.
+- **Bận đến mức nào?** Tỷ lệ phần trăm sử dụng CPU toàn máy cho biết phần khả năng xử lý đã dùng trong khoảng đo. Con số này có thể thay đổi liên tục dù máy vẫn dùng cùng một bộ xử lý.
+- **Mỗi giây đọc hoặc ghi bao nhiêu?** MB/s là số megabyte mỗi giây. Một lượt đọc lớn có thể chuyển lượng dữ liệu bằng nhiều lượt nhỏ. Vì thế MB/s đo lượng dữ liệu theo thời gian, khác với số lượt đọc mỗi giây.
 
-<Term
-  term="Memory pressure"
-  gloss="áp lực khi hệ thống phải xoay xở bộ nhớ"
-  locale="vi"
-/>
-hữu ích hơn việc nhìn một con số RAM đã dùng riêng lẻ. Máy có thể chủ động dùng
-RAM để giữ dữ liệu hay truy cập; dùng nhiều không tự động đồng nghĩa lỗi. Công
-cụ từng hệ điều hành có cách đo khác nhau.
+Dưới đây là **số liệu minh họa** cho hai lần mở cùng tệp trên cùng máy, cùng bản ứng dụng đã chạy sẵn. Bấm giờ từ lúc chọn **Mở** đến lúc thao tác được với bảng. Ghi chỗ trống trước khi mở, lấy số RAM ở giây thứ 4 và tính các mức trung bình trong 4 giây đầu của mỗi lượt.
+
+<div class="lc-table-scroll" role="region" aria-label="Đối chiếu hai lượt mở tệp báo cáo mẫu" tabIndex="0">
+
+| Quan sát                 | Lượt A     | Lượt B     |
+| ------------------------ | ---------- | ---------- |
+| Thời gian mở             | 6 giây     | 11 giây    |
+| CPU toàn máy, trung bình | 48%        | 73%        |
+| RAM đang dùng / tổng     | 5,6 / 8 GB | 6,8 / 8 GB |
+| Chỗ trống trên ổ         | 24 GB      | 24 GB      |
+| Đọc từ ổ, trung bình     | 12 MB/s    | 30 MB/s    |
+| Ghi vào ổ, trung bình    | 1 MB/s     | 9 MB/s     |
+
+</div>
+
+Lượt B lâu hơn **5 giây**. Để biết 11 giây có đạt yêu cầu hay không, bạn cần thêm ngưỡng thời gian cho phép. Hãy đối chiếu ba nhóm số liệu trước khi giải thích vì sao B lâu hơn:
+
+- **CPU:** 73% là trung bình toàn máy trong 4 giây đầu. Khoảng đo này chưa bao gồm 7 giây còn lại, và các ứng dụng khác cũng dùng CPU.
+- **Ổ lưu trữ:** 30 MB/s trong 4 giây tương ứng khoảng 120 MB đọc trên ổ đang theo dõi. Nhiều chương trình có thể cùng đọc ổ đó. Muốn biết kích thước tệp báo cáo, hãy xem thông tin của chính tệp.
+- **RAM:** tại giây thứ 4, toàn máy dùng 6,8 GB trong tổng số 8 GB. Muốn biết riêng ứng dụng bảng tính dùng bao nhiêu, cần xem số liệu của ứng dụng.
+
+<LearningCallout variant="mistake" locale="vi" misconception="RAM dùng nhiều hơn ở lượt B chứng tỏ ứng dụng đang rò rỉ bộ nhớ.">
+
+Ứng dụng có thể cần thêm bộ nhớ khi xử lý tài liệu. <Term term="Memory leak" gloss="rò rỉ bộ nhớ" locale="vi" /> xảy ra khi bộ nhớ không còn cần thiết vẫn bị giữ lại. Muốn tìm dấu hiệu này, hãy theo dõi ứng dụng qua nhiều lượt mở và đóng tài liệu, kể cả sau khi công việc đã kết thúc.
+
+Trên macOS, <Term term="Memory Pressure" gloss="áp lực bộ nhớ" locale="vi" /> cho biết hệ thống đáp ứng nhu cầu bộ nhớ ra sao. Chỉ báo dựa trên nhiều yếu tố, khác với phần trăm RAM đang dùng. Chỉ nhìn vào áp lực bộ nhớ cũng chưa đủ để kết luận có rò rỉ.
+
+</LearningCallout>
 
 ## Ghi bằng chứng theo thời điểm
 
-Ví dụ: “Với ảnh mẫu A, cửa sổ phản hồi sau khoảng 6 giây; CPU toàn máy tăng trong khoảng mở rồi giảm. Với ảnh mẫu nhỏ B, cửa sổ phản hồi trong khoảng 1 giây, cùng máy và ứng dụng.” Hãy ghi phần nào là số ước lượng, và không đổi đồng thời ảnh, máy lẫn ứng dụng khi so sánh.
+Bạn nhận ra máy đang sao chép tệp trong lượt B. Hãy ghi điều đó cùng kết quả: “Từ lúc chọn Mở đến lúc sửa được ô đầu tiên mất 11 giây. Trong lúc chờ, máy đang sao chép tệp trên cùng ổ.”
 
-Nếu lưu thất bại, ghi nơi lưu, kích thước tệp và thông báo. Không lấp đầy ổ đĩa thật để thử. Một so sánh an toàn hữu ích hơn một kết luận vội rằng phải nâng cấp máy.
+Ghi thêm công cụ đo, thời điểm và phạm vi từng chỉ số. Chờ sao chép xong rồi lặp lại vài lần với cùng máy, bản ứng dụng, tệp và cách bấm giờ. Ghi cả việc tệp vừa được mở, vì dữ liệu còn trong bộ nhớ đệm có thể giúp lần sau nhanh hơn. Như vậy, bạn có thêm cơ sở so sánh thay vì quy lần mở chậm cho một việc tình cờ diễn ra cùng lúc.
 
-## Ghi nhớ
+### Đổi tình huống: xem trước được, xuất video không xong
 
-- CPU thực hiện lệnh; RAM phục vụ công việc đang chạy; lưu trữ giữ tệp.
-- Dung lượng cho biết chứa được bao nhiêu; mức dùng và đọc/ghi trả lời những câu hỏi khác.
-- Gắn số liệu với cùng thao tác, cùng thời điểm và điều kiện đo.
+Một đoạn phim mẫu phát được, nhưng khi chọn **Xuất video**, bạn thấy “Không đủ chỗ trống”. Xem trước cần đọc và phát nội dung. Xuất còn cần ghi một tệp mới.
+
+Ổ đích có tổng dung lượng 256 GB, còn trống 4 GB. Nếu ứng dụng ước tính tệp xuất cần 6 GB, hãy so **6 GB với 4 GB**. Tệp mới vượt chỗ trống khoảng 2 GB dù nhỏ hơn nhiều so với sức chứa của ổ.
+
+Khi báo lại, nêu thao tác, ổ đích, chỗ trống lúc xuất và nguyên văn thông báo. Nếu chưa có ước tính, ghi rõ điều đó thay vì lấy kích thước tệp nguồn làm kích thước đầu ra. Bạn có thể thu thập bằng chứng này mà không cần làm đầy ổ hay xóa dữ liệu thật. Thiếu chỗ cũng khác với hỏng ổ.
+
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
+
+- CPU thực thi chỉ dẫn, RAM giữ dữ liệu đang dùng, ổ lưu trữ giữ dữ liệu đã ghi.
+- Khi lưu bản sao, mở lại cả hai tệp để biết bản nào thay đổi.
+- Đọc số đo cùng đơn vị, phạm vi và thời điểm. Đối chiếu nhiều lượt trước khi giải thích nguyên nhân.
+
+</LearningBlock>

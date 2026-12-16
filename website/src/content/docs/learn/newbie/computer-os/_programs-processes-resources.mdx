@@ -12,74 +12,145 @@ version: 1
 estimatedMinutes: 13
 difficulty: "beginner"
 references:
-  - title: "Xem thông tin tiến trình trên Mac"
-    url: "https://support.apple.com/en-au/guide/activity-monitor/-actmntr1001/mac"
+  - title: "Xem thông tin về các quá trình trên máy Mac bằng Giám sát hoạt động"
+    url: "https://support.apple.com/vi-vn/guide/activity-monitor/actmntr1001/mac"
     provider: "Apple Support"
     type: "documentation"
-    language: "en"
+    language: "vi"
     access: "free"
     importance: "recommended"
-  - title: "Công cụ cấu hình Windows: Task Manager"
-    url: "https://support.microsoft.com/en-us/windows/experience/system-configuration-tools-in-windows?facet1=startup"
+    description: "Tìm tiến trình đang chạy, kể cả tiến trình nền. Apple gọi tiến trình là “quá trình” trong hướng dẫn này."
+    verifiedAt: "2026-12-16"
+  - title: "Công cụ cấu hình hệ thống trong Windows"
+    url: "https://support.microsoft.com/vi-vn/windows/experience/system-configuration-tools-in-windows"
     provider: "Microsoft Support"
     type: "documentation"
-    language: "en"
+    language: "vi"
     access: "free"
     importance: "recommended"
-    verifiedAt: "2026-12-13"
+    description: "Xem mục Trình quản lý Tác vụ để tìm hiểu cách theo dõi ứng dụng, CPU và bộ nhớ."
+    verifiedAt: "2026-12-16"
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
 
-Bạn đóng cửa sổ trình xem ảnh nhưng vẫn thấy một mục liên quan trong công cụ hệ thống. Điều này không nhất thiết là lỗi. Cửa sổ, chương trình trên ổ và phần đang chạy là ba thứ khác nhau.
+Bạn vừa đóng cửa sổ cuối cùng của trình duyệt. Công cụ theo dõi trên máy vẫn hiện tên trình duyệt. Liệu trình duyệt có còn chạy không?
 
-## Mục tiêu
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
-- Phân biệt chương trình đã cài, tiến trình đang chạy và một phiên mở ứng dụng.
-- Quan sát CPU/RAM của ứng dụng qua công cụ có sẵn mà không dừng tiến trình hệ thống.
-- Dùng đúng từ khi mô tả chậm, treo hoặc thoát bất ngờ.
+- Phân biệt chương trình đã cài, tiến trình đang chạy và cửa sổ nhìn thấy.
+- Mô tả riêng thời gian chờ kết quả, tình trạng không phản hồi và dấu hiệu thoát bất ngờ.
+- Đọc số liệu CPU, RAM theo từng thời điểm và xác định chúng đo hoạt động của đối tượng nào.
+
+</LearningBlock>
 
 ## Từ chương trình đến tiến trình
 
-<Term
-  term="Program"
-  gloss="chương trình, các chỉ dẫn có sẵn trước khi chạy"
-  locale="vi"
-/>
-có thể nằm trên ổ khi không được mở.
-<Term
-  term="Process"
-  gloss="tiến trình, một đơn vị thực thi được hệ điều hành quản lý"
-  locale="vi"
-/>
-có bộ nhớ và tài nguyên khi đang hoạt động. Một chương trình có thể có nhiều lần
-chạy độc lập nếu hỗ trợ, và một ứng dụng có thể dùng nhiều tiến trình phối hợp
-dù bạn chỉ mở một cửa sổ.
+### Khi mở trình duyệt
 
-Mở hai cửa sổ không bảo đảm tạo hai tiến trình mới. Đóng cửa sổ cũng không bảo đảm tiến trình kết thúc: ứng dụng có thể còn cửa sổ khác, đang làm việc nền hoặc chờ. Khi tiến trình đã kết thúc, nó không tiếp tục thực thi; mục lịch sử hay thông báo cũ không chứng minh nó vẫn chạy.
+Một <Term term="Program" gloss="chương trình" locale="vi" /> là tập hợp chỉ dẫn để máy tính thực hiện công việc. Khi bạn cài trình duyệt, máy lưu các chỉ dẫn đó để có thể dùng lại. Trình duyệt có thể đã cài từ hôm qua mà hôm nay bạn chưa hề mở nó.
 
-## Chỉ quan sát, không can thiệp
+Khi máy thực hiện các chỉ dẫn, hệ điều hành cần biết đang chạy công việc nào và đã cấp bộ nhớ cho nó ở đâu. Mỗi lần thực thi chương trình được quản lý như vậy gọi là một <Term term="Process" gloss="tiến trình" locale="vi" />.
 
-Dùng **Task Manager** trên Windows, **Activity Monitor** trên Mac, hoặc **System Monitor** nếu bản phân phối Linux đã có sẵn công cụ đó. Không cần quyền quản trị để quan sát ứng dụng mẫu của mình trên thiết lập thông thường.
+Chẳng hạn, khi bạn đọc một trang tin, trình duyệt dùng <Term term="CPU" gloss="bộ xử lý trung tâm" locale="vi" /> để xử lý nội dung và tính vị trí đặt chữ, ảnh. Nó dùng <Term term="RAM" gloss="bộ nhớ làm việc" locale="vi" /> để giữ dữ liệu của trang đang xem. CPU và RAM là hai tài nguyên mà các tiến trình trên máy cùng sử dụng.
 
-1. Mở công cụ quan sát và nhận diện ứng dụng thử nghiệm của bạn. Không thao tác trên tiến trình lạ.
-2. Ghi số liệu tương đối trước khi mở một ảnh mẫu, trong lúc mở và khi thao tác đã xong.
-3. So sánh vài lần với cùng tệp mẫu. Ghi rõ bạn xem theo tiến trình hay toàn hệ thống, và có ứng dụng khác đang bận hay không.
+### Khi mở thêm một cửa sổ
 
-Một mục CPU cao tức thời, hoặc một tiến trình nền vẫn còn, không tự động có nghĩa lỗi. Chỉ xem số liệu; không dùng lệnh dừng cưỡng bức hay tắt dịch vụ.
+Phần giao diện có thanh địa chỉ và các thẻ trang web là một <Term term="Window" gloss="cửa sổ" locale="vi" />. Nếu bạn chỉ thấy một cửa sổ trình duyệt thì có bao nhiêu tiến trình đang phục vụ cửa sổ đó?
+
+Chỉ đếm cửa sổ thì chưa biết được. Chẳng hạn, [Chromium chia việc cho nhiều tiến trình](https://www.chromium.org/developers/design-documents/multi-process-architecture/): một tiến trình quản lý giao diện trình duyệt, tiến trình khác xử lý nội dung trang. Một số trang còn có thể dùng chung tiến trình xử lý nội dung.
+
+Tương tự, bấm biểu tượng ứng dụng thêm một lần không nhất thiết tạo thêm một tiến trình. Muốn biết số tiến trình có thay đổi hay không, hãy xem danh sách tiến trình trước và sau thao tác.
+
+### Khi cửa sổ cuối cùng đóng lại
+
+Trên Mac, [đóng cửa sổ và thoát ứng dụng](https://support.apple.com/vi-vn/guide/mac-help/mchl834d18c2/mac) là hai thao tác khác nhau. Dù không còn cửa sổ nào, ứng dụng vẫn có thể đang chạy.
+
+Một <Term term="Background process" gloss="tiến trình nền" locale="vi" /> có thể làm việc mà không cần hiện cửa sổ. Ví dụ, trong lúc chờ dữ liệu mới, nó có thể giữ dữ liệu cũ trong RAM mà dùng rất ít CPU.
+
+Khi một tiến trình kết thúc, hệ điều hành thu hồi tài nguyên dành riêng cho nó, chẳng hạn phần bộ nhớ nó dùng riêng. Các tiến trình khác của ứng dụng có thể vẫn chạy. Chương trình đã cài vẫn còn trên máy để bạn mở lần sau.
 
 ## Chậm, treo và thoát không giống nhau
 
-| Bạn quan sát                                                              | Cách ghi                                                 |
-| ------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Click lúc 10:05:01, ảnh xuất hiện sau khoảng 8 giây, cửa sổ lại dùng được | Phản hồi chậm trong lần thử này                          |
-| Cửa sổ vẫn hiện nhưng không nhận thao tác trong 30 giây đã quan sát       | Không phản hồi trong khoảng đo; ghi thời gian và hành vi |
-| Cửa sổ tự biến mất khi bấm Mở, hệ điều hành báo ứng dụng đã thoát         | Thoát bất ngờ; ghi thông báo và bước trước đó            |
+Bạn bấm Tìm và chờ mãi chưa thấy kết quả. Trong lúc chờ, **bạn còn làm được việc khác trong ứng dụng không?** Câu trả lời giúp phân biệt việc tìm kiếm mất thời gian với việc giao diện ngừng đáp lại.
 
-Đóng cửa sổ theo thao tác người dùng không phải thoát bất ngờ. Nếu cửa sổ biến mất mà bạn chưa kiểm tra tiến trình hoặc thông báo, ghi “cửa sổ biến mất” thay vì khẳng định ứng dụng bị crash hay đã kết thúc.
+Hãy xem ba lượt thử giả định trên ứng dụng **Trợ giúp mẫu 2.4**. Cả ba dùng cùng máy, phiên bản hệ điều hành và bộ tài liệu. Ứng dụng đã mở sẵn ở màn hình tìm kiếm. Bạn nhập “đổi lịch” rồi bấm Tìm. Theo yêu cầu, bạn vẫn phải mở được Mục lục trong khi chờ danh sách kết quả.
 
-## Ghi nhớ
+Gọi lúc bấm Tìm là **T**. Mốc **T+2** nghĩa là hai giây sau khi bấm Tìm.
 
-- Chương trình là thứ có thể chạy; tiến trình là phần hệ điều hành đang thực thi hoặc quản lý.
-- Cửa sổ không ánh xạ một-một với tiến trình.
-- Mô tả thao tác, thời gian và dấu hiệu trước; nguyên nhân đến sau.
+- **Lượt A** · T+2: bấm Mục lục, bảng mở ngay. T+11: danh sách kết quả hiện ra.
+- **Lượt B** · T+2: bấm Mục lục nhưng giao diện không phản hồi. T+8: bảng vẫn chưa mở. T+14: bảng mở và bạn có thể thao tác tiếp.
+- **Lượt C** · T+4: cửa sổ biến mất. Hệ điều hành báo “Trợ giúp mẫu đã thoát bất ngờ”.
+
+### Lượt A: chờ kết quả
+
+Từ lúc bấm Tìm đến lúc có danh sách là **11 giây**. Trong thời gian đó, Mục lục vẫn mở ngay. Để biết 11 giây có chậm hơn mức cho phép hay không, bạn cần biết yêu cầu về thời gian tìm kiếm với bộ tài liệu này. Ví dụ chưa đặt ra giới hạn đó.
+
+### Lượt B: chờ giao diện phản hồi
+
+Đồng hồ lần này bắt đầu ở **T+2**, khi bạn bấm Mục lục. Bảng mở ở T+14. Bạn đã chờ **12 giây để mở Mục lục**. Khoảng không có phản hồi đó là dấu hiệu <Term term="Hang" gloss="treo, không phản hồi" locale="vi" /> rồi hồi phục. Ta chưa biết khi nào có kết quả tìm kiếm.
+
+Vì sao lại thử Mục lục thay vì bấm Tìm lần nữa? Ứng dụng có thể chủ động khóa nút Tìm để tránh gửi hai yêu cầu giống nhau. Mục lục mới là thao tác được yêu cầu phải dùng được. Khoảng 12 giây là thời gian quan sát trong lượt này, không phải ngưỡng chung để kết luận mọi ứng dụng bị treo.
+
+### Lượt C: ứng dụng thoát bất ngờ
+
+Bằng chứng quan trọng ở đây là **thông báo của hệ điều hành nêu tên ứng dụng**. Đây là dấu hiệu <Term term="Crash" gloss="sự cố khiến ứng dụng dừng đột ngột" locale="vi" />. Hãy giữ nguyên thông báo, thời điểm và thao tác ngay trước đó để người khác có thể tìm nguyên nhân.
+
+Nếu chỉ thấy cửa sổ biến mất, hãy ghi đúng hiện tượng ấy. Như ở ví dụ trình duyệt, tiến trình có thể vẫn còn chạy.
+
+## Chỉ quan sát, không can thiệp
+
+Bạn có thể dùng **Trình quản lý Tác vụ** (Task Manager) trên Windows, **Giám sát hoạt động** (Activity Monitor) trên Mac hoặc **System Monitor** trên GNOME. Chỉ dùng công cụ sẵn có, không đổi quyền hay buộc tiến trình dừng.
+
+### Đặt số đo bên cạnh từng mốc
+
+Quay lại lượt A. Bảng dưới dùng số liệu giả định. Công cụ hiển thị mức sử dụng CPU của **toàn máy** theo phần trăm và lượng RAM của **một tiến trình** Trợ giúp mẫu theo MB (megabyte, đơn vị đo lượng dữ liệu).
+
+<div
+  class="lc-table-scroll"
+  role="region"
+  aria-label="Các mốc quan sát CPU và RAM của lượt A"
+  tabIndex="0"
+>
+
+| Mốc                 | CPU toàn máy | RAM của một tiến trình |
+| ------------------- | ------------ | ---------------------- |
+| Trước khi bấm Tìm   | 12%          | 180 MB                 |
+| T+2, Mục lục mở     | 56%          | 210 MB                 |
+| T+12, đã có kết quả | 16%          | 195 MB                 |
+
+</div>
+
+Ở T+2, có thể nói Trợ giúp mẫu dùng 56% CPU không? Con số này tính cả công việc khác trên máy. Ngược lại, 210 MB chỉ là số đo của tiến trình đang xem, có thể chưa bao gồm hết bộ nhớ ứng dụng dùng.
+
+Công cụ cập nhật theo từng đợt. CPU có thể tăng rồi giảm giữa hai lần đọc. Ba mốc trên cho biết tình hình lúc bạn đo, chưa giải thích vì sao phải chờ 11 giây.
+
+Khi nhờ người khác thử lại, ghi máy, hệ điều hành, phiên bản ứng dụng, dữ liệu và trạng thái ban đầu. Tìm ngay khi vừa khởi động ứng dụng có thể phải chờ thêm dữ liệu so với lúc ứng dụng đã mở sẵn.
+
+Ghi tiếp thao tác, phản hồi mong đợi, điều xảy ra và thời gian. Nếu có số đo, ghi kèm đối tượng, đơn vị và thời điểm như trong bảng. Che tên tài khoản và dữ liệu riêng tư trước khi chia sẻ.
+
+### Trở lại cửa sổ trình duyệt vừa đóng
+
+Bạn đã đóng cửa sổ, còn trình duyệt thì sao? Để biết công việc nào còn tiếp tục, hãy đối chiếu danh sách trước và sau khi đóng:
+
+1. Xem danh sách **hiện tại**, không dùng lịch sử hoạt động. Chờ công cụ cập nhật lại.
+2. Kiểm tra bộ lọc. Nếu chỉ hiện ứng dụng có cửa sổ, bạn có thể bỏ sót tiến trình nền.
+3. Nếu danh sách vẫn hiện tên trình duyệt, ghi lại điều đó. Hai tiến trình có thể trùng tên, nên chỉ dựa vào tên thì chưa biết có phải chính tiến trình ban đầu hay không.
+
+Cuối cùng, hãy đối chiếu với yêu cầu của ứng dụng: đóng cửa sổ cuối phải kết thúc ứng dụng hay vẫn cho phép làm việc nền?
+
+<LearningCallout variant="tester" locale="vi">
+
+**Thử với trình nghe nhạc:** cửa sổ biến mất nhưng bạn vẫn nghe tiếng nhạc. Hãy kiểm tra ứng dụng có hỗ trợ phát nền không, danh sách hiện tại có gì sau khi cập nhật và hệ điều hành có báo thoát bất thường không. Chỉ nghe tiếng nhạc thì chưa biết tiến trình nào đang phát.
+
+</LearningCallout>
+
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
+
+- Chương trình chứa chỉ dẫn. Tiến trình là một lần thực thi. Cửa sổ là phần giao diện bạn thấy.
+- Đo riêng thời gian có kết quả và thời gian giao diện đáp lại. Tìm bằng chứng trước khi báo ứng dụng thoát bất ngờ.
+- Mỗi số đo cần đi cùng thời điểm, đơn vị và đối tượng được đo. Tách điều quan sát được khỏi giả thuyết nguyên nhân.
+
+</LearningBlock>

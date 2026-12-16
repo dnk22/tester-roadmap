@@ -12,81 +12,197 @@ version: 1
 estimatedMinutes: 14
 difficulty: "beginner"
 references:
-  - title: "Quyền đọc và ghi đối với tệp và thư mục trên Mac"
-    url: "https://support.apple.com/en-gb/guide/mac-help/-mchlp1203/mac"
+  - title: "Quyền đối với tệp và thư mục trên máy Mac"
+    url: "https://support.apple.com/vi-vn/guide/mac-help/mchlp1203/mac"
     provider: "Apple Support"
     type: "documentation"
-    language: "en"
+    language: "vi"
     access: "free"
     importance: "recommended"
-  - title: "Tài khoản người dùng cục bộ trên Windows"
-    url: "https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/local-accounts"
-    provider: "Microsoft Learn"
+    verifiedAt: "2026-12-16"
+  - title: "Quyền của ứng dụng trên điện thoại Android"
+    url: "https://support.google.com/android/answer/9431959?hl=vi"
+    provider: "Google"
     type: "documentation"
-    language: "en"
+    language: "vi"
     access: "free"
     importance: "recommended"
-    verifiedAt: "2026-12-13"
-  - title: "Tìm thông tin về thiết bị Windows"
-    url: "https://support.microsoft.com/en-us/windows/experience/find-information-about-your-windows-device"
-    provider: "Microsoft Support"
+    verifiedAt: "2026-12-16"
+  - title: "Vai trò người xem, người nhận xét và người chỉnh sửa khi chia sẻ tệp"
+    url: "https://support.google.com/drive/answer/2494822?hl=vi"
+    provider: "Google Drive"
     type: "documentation"
-    language: "en"
+    language: "vi"
     access: "free"
     importance: "recommended"
-    verifiedAt: "2026-12-13"
+    verifiedAt: "2026-12-16"
 ---
 
 import Term from "../../../../../features/learning/Term.astro";
+import Definition from "../../../../../features/learning/content/Definition.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+import { AppWindow, Folder, User } from "@lucide/astro";
 
-Bạn mở được ảnh mẫu nhưng không lưu được bản chỉnh sửa vào cùng vị trí. Việc đọc được tệp cho thấy một thao tác được phép hoặc đã thành công; nó không nói gì chắc chắn về quyền ghi.
+Bạn chọn ảnh lịch học để gửi vào phòng trò chuyện của lớp. Ảnh đã hiện trong ô soạn, nhưng khi bạn bấm **Gửi**, ứng dụng báo “Không thể gửi”. Một bạn khác lại gửi được chính ảnh ấy. Liệu ứng dụng có cần thêm quyền đọc ảnh?
 
-## Mục tiêu
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
-- Giải thích sự khác nhau giữa quyền đọc, ghi và quyền quản trị.
-- Phân biệt quyền đối với tệp trên máy với đăng nhập và phân quyền trong ứng dụng.
-- Ghi một thông báo thiếu quyền kèm môi trường và bước tái hiện an toàn.
+- Xác định ai được làm gì với tệp, tài nguyên của thiết bị và nội dung trong ứng dụng.
+- Phân biệt xác thực với phân quyền, vai trò trên máy với vai trò trong ứng dụng; dùng đúng mức quyền khi thử.
+- Mô tả hai lần thử để người khác có thể làm lại và đối chiếu kết quả mà không lộ dữ liệu riêng.
+
+</LearningBlock>
 
 ## Ba lớp cần tách khi quan sát
 
-<Term
-  term="Permission"
-  gloss="quyền làm một thao tác trên một đối tượng"
-  locale="vi"
-/>
-có phạm vi. Với tệp, **đọc** cho phép xem nội dung; **ghi** cho phép đổi hoặc
-lưu dữ liệu theo quyền áp dụng. Quyền tạo tệp mới có thể phụ thuộc thư mục đích.
-Ứng dụng cũng có thể cần được hệ điều hành cho phép tiếp cận một thư mục hoặc
-thiết bị.
+Giả sử Mai chia sẻ tệp lịch học với bạn. Bạn mở được lịch và xem giờ học. Khi phát hiện một dòng sai, bạn muốn sửa, nhưng Mai chỉ cho bạn quyền xem. Bạn vẫn đang dùng đúng tài khoản, đúng tệp. Điều thay đổi là **thao tác**: từ đọc sang sửa.
 
-Tài khoản **người dùng tiêu chuẩn** dùng máy trong quyền được cấp; tài khoản **quản trị** có thể thay đổi nhiều thiết lập hệ thống hơn và vẫn có thể phải xác nhận riêng. Nó không đồng nghĩa với quyền không giới hạn. <Term term="Least privilege" gloss="chỉ cấp mức quyền cần cho công việc" locale="vi" /> giúp kết quả kiểm thử phản ánh cách người dùng bình thường làm việc. Không nâng quyền chỉ để làm thông báo biến mất.
+<Definition term="Permission" gloss="quyền truy cập" locale="vi">
 
-| Ví dụ                                                                       | Lớp cần phân biệt                                                                 |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Trình xem đọc ảnh được nhưng thao tác lưu vào thư mục chỉ đọc bị từ chối    | Quyền tệp/thư mục trên máy                                                        |
-| Ứng dụng không thấy ảnh trong thư viện khi quyền truy cập ảnh chưa được cấp | Quyền do hệ điều hành áp dụng cho ứng dụng                                        |
-| Bạn đã đăng nhập vào ứng dụng, nhưng không được sửa tài liệu người khác     | Xác thực cho biết bạn là ai; phân quyền trong ứng dụng quyết định bạn được làm gì |
+Một quyền cho biết **ai** được **làm gì** với **tài nguyên nào**. Tài nguyên là thứ cần dùng, chẳng hạn một tệp ảnh, máy ảnh của điện thoại hoặc phòng trò chuyện. Bên cần quyền có thể là một người hoặc một ứng dụng.
 
-Bài này không yêu cầu đổi quyền, thử vượt hạn chế hay truy cập dữ liệu của người khác. Chỉ quan sát tệp mẫu và màn hình thông tin mà bạn được phép xem.
+</Definition>
+
+Quay lại ảnh lịch học. Từ lúc chọn ảnh đến lúc đăng tin, ta có thể đặt ba câu hỏi:
+
+<ConceptGrid>
+  <ConceptCard variant="compact" icon={Folder} title="Tệp và thư mục">
+
+Bạn được **đọc** ảnh gốc hay còn được **ghi** thay đổi vào tệp đó?
+
+  </ConceptCard>
+  <ConceptCard variant="compact" icon={AppWindow} title="Quyền trên thiết bị">
+
+Hệ điều hành cho ứng dụng **đọc riêng ảnh đã chọn** hay cả thư viện?
+
+  </ConceptCard>
+  <ConceptCard variant="compact" icon={User} title="Quyền trong phòng">
+
+Tài khoản của bạn được **đọc tin** hay còn được **gửi tin kèm ảnh** vào phòng này?
+
+  </ConceptCard>
+</ConceptGrid>
+
+Ba câu hỏi giúp ta hiểu từng loại quyền. Mỗi ứng dụng có thể xử lý chúng theo cách khác nhau.
+
+**Với tệp**, đọc là lấy nội dung để xem, còn ghi là lưu dữ liệu. Bạn có thể mở ảnh lịch gốc nhưng không được lưu đè lên ảnh ấy. Nếu chọn **Lưu bản sao**, bạn đang tạo tệp mới. Lúc này cần xét cả quyền tạo tệp trong thư mục đích.
+
+**Trên thiết bị**, chụp ảnh mới và chọn ảnh có sẵn là hai việc khác nhau. Để chụp trực tiếp, ứng dụng có thể cần quyền dùng máy ảnh. Để lấy một ảnh đã có, ứng dụng có thể nhờ hệ điều hành cho bạn chọn.
+
+Trên Android, ứng dụng có thể dùng <Term term="Photo Picker" gloss="bộ chọn ảnh hệ thống" locale="vi" /> để [chỉ nhận ảnh bạn chọn](https://developer.android.com/training/data-storage/shared/photo-picker?hl=vi) thay vì được đọc cả thư viện. Không phải ứng dụng nào cũng dùng cách này.
+
+<Term term="Preview" gloss="bản xem trước" locale="vi" /> trong ô soạn giúp bạn
+kiểm tra xem mình đã chọn đúng ảnh chưa. Nó không cho biết ứng dụng có đọc được
+những ảnh khác hay tài khoản của bạn có được gửi ảnh vào phòng hay không.
+
+**Trong ứng dụng**, hãy hình dung bạn dùng cùng một tài khoản để vào hai phòng của lớp. Ở phòng thảo luận, bạn được đăng tin. Ở phòng thông báo, chỉ giáo viên được đăng. Vì sao đăng nhập một lần mà lại có hai kết quả?
+
+- <Term term="Authentication" gloss="xác thực danh tính" locale="vi" /> là bước
+  kiểm tra danh tính bạn khai báo khi đăng nhập.
+- <Term term="Authorization" gloss="phân quyền" locale="vi" /> xác định tài
+  khoản đó được làm gì trong từng phòng. Ứng dụng có thể dựa vào **vai trò**,
+  chẳng hạn giáo viên hay học viên.
+
+### Tài khoản tiêu chuẩn và quyền tối thiểu
+
+Trên máy Mac, người dùng tiêu chuẩn có thể đổi thiết lập cá nhân. Người quản trị còn có thể quản lý những tài khoản khác trên máy. Phạm vi quản lý này thuộc về **máy tính**. Nếu bạn quản trị chiếc máy ở nhà, bạn vẫn là học viên khi vào phòng thông báo của lớp.
+
+<Term term="Least privilege" gloss="nguyên tắc quyền tối thiểu" locale="vi" />
+nghĩa là chỉ dùng những quyền cần cho công việc. Với ảnh lịch có sẵn, ứng dụng
+chỉ cần đọc riêng ảnh ấy thay vì cả thư viện. Tài khoản vẫn cần quyền gửi tin
+kèm ảnh vào đúng phòng.
+
+Nguyên tắc này cũng giúp giữ đúng điều kiện kiểm thử. Nếu một người dùng tiêu chuẩn không lưu được tệp, thử lại bằng tài khoản quản trị có thể làm hiện tượng biến mất. Lúc ấy, bạn vẫn chưa biết chuyện gì xảy ra với người dùng ban đầu. Hãy giữ nguyên quyền đã chuẩn bị cho từng lần thử. Nếu bị từ chối, ghi nhận kết quả, không tự tăng quyền hay tìm cách vượt qua. Nếu thiếu tài khoản mẫu phù hợp, ghi rõ điều kiện còn thiếu.
 
 ## Từ “không có quyền” đến một báo cáo dùng được
 
-<Term
-  term="Environment"
-  gloss="môi trường xảy ra hiện tượng: máy, hệ điều hành và thiết lập liên quan"
-  locale="vi"
-/>
-giúp người khác lặp lại đúng điều kiện. Ghi loại thiết bị, hệ điều hành và phiên
-bản, phiên bản ứng dụng, ngôn ngữ/vùng nếu liên quan, loại tài khoản thử và vị
-trí lưu mẫu. Không ghi mật khẩu, email cá nhân, số sê-ri, tên người dùng trong
-đường dẫn hoặc nội dung riêng tư trên ảnh chụp.
+Giờ hãy thử trả lời câu hỏi ban đầu bằng **một ví dụ giả định**. Ứng dụng nhắn tin mẫu cho mọi thành viên chọn và xem trước ảnh. Riêng khi bấm **Gửi**, quy định của phòng phân biệt hai vai trò:
 
-> **Ví dụ giả lập:** Máy Windows 11 24H2, ứng dụng mẫu 2.4, người dùng tiêu chuẩn, giao diện VI. Mở ảnh thử từ thư mục mẫu chỉ đọc rồi chọn Lưu đè. Mong đợi: ứng dụng giải thích không thể ghi và giữ nguyên tệp. Thực tế: xuất hiện “Access denied”; mở lại cho thấy tệp mẫu vẫn giữ nội dung cũ.
+- <Term term="Reader" gloss="người chỉ đọc" locale="vi" /> phải nhận được lời
+  giải thích rằng vai trò của mình không được gửi tin. Danh sách tin phải giữ
+  nguyên.
+- <Term term="Contributor" gloss="người đóng góp" locale="vi" /> được gửi một
+  tin kèm ảnh. Tin phải còn hiển thị khi mở lại phòng.
 
-Nếu đáng kiểm tra thêm, chọn **Lưu bản sao** sang thư mục mẫu được phép ghi và ghi kết quả riêng. Nếu bản sao lưu được, bạn có thêm bằng chứng khoanh vùng theo nơi lưu; đó chưa phải kết luận là hệ điều hành hay ứng dụng xử lý sai. Không đổi quyền của thư mục chỉ đọc để ép thao tác thành công.
+### Chuẩn bị sao cho hai ca so được với nhau
 
-## Ghi nhớ
+**Môi trường kiểm thử** là những điều kiện có mặt khi bạn thử một chức năng. Chẳng hạn, nếu bạn thấy lời giải thích còn người khác chỉ thấy nửa câu, hai bạn có đang dùng cùng kích thước màn hình, cùng <Term term="Build" gloss="bản dựng ứng dụng" locale="vi" /> và cùng <Term term="Locale" gloss="thiết lập ngôn ngữ và vùng" locale="vi" /> không?
 
-- Quyền đọc, ghi, dùng thiết bị và quyền trong ứng dụng không phải một quyền chung.
-- Giữ nguyên quyền của người dùng thực tế; dùng dữ liệu mẫu, không nâng quyền.
-- Nêu rõ môi trường, bước thử, mong đợi, thực tế và phần còn là giả thuyết.
+Trong ví dụ này, nhóm chuẩn bị hai bản mô phỏng độc lập. Mỗi bản bắt đầu với cùng tài khoản mẫu đã đăng nhập trong cùng một phòng mẫu trống. **Chỉ vai trò trong phòng khác nhau**: ca A là Reader, ca B là Contributor. Không gửi ảnh vào phòng thật.
+
+| Điều kiện giữ nguyên                                                  | Vì sao cần ghi?                                                                                     |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Điện thoại mẫu M, màn hình dọc, Android 14                            | Hướng màn hình ảnh hưởng chỗ hiện thông báo. Phiên bản hệ điều hành có thể ảnh hưởng cách chọn ảnh. |
+| Ứng dụng nhắn tin 2.4, bản dựng số 24                                 | Hai bản cài đặt cùng mang tên 2.4 có thể khác nhau. Số bản dựng giúp tìm đúng bản đã thử.           |
+| Ngôn ngữ và vùng: `vi-VN`                                             | Cần đối chiếu đúng lời giải thích bằng tiếng Việt cho vùng Việt Nam.                                |
+| Người dùng thường trên máy, phòng bật đính kèm, chưa có tin           | Cả hai đều có thể chọn ảnh. Nếu phòng đã có ảnh lịch, ta dễ nhầm tin cũ với tin mới.                |
+| Bộ chọn ảnh hệ thống, chỉ cho đọc ảnh đã chọn: `mau/lich.png`, 120 kB | Cùng ảnh, cùng dung lượng và cùng phạm vi truy cập giúp so sánh hai vai trò.                        |
+
+Nếu thực tế bạn cần hai tài khoản khác nhau, hãy ghi mã mẫu và vai trò của từng tài khoản. Khi đó cả danh tính lẫn vai trò đều khác, nên ta chưa tách riêng được ảnh hưởng của vai trò.
+
+### Cùng ba bước, hai kết quả
+
+Làm lại ba bước sau trên từng bản mô phỏng. Các mốc giờ minh họa thứ tự quan sát, không phải thời gian chờ bắt buộc.
+
+1. **09:00:** Mở phòng trống, bấm **Đính kèm**, chọn `mau/lich.png` bằng bộ chọn hệ thống. Đối chiếu ảnh trong ô soạn với ảnh lịch mẫu.
+2. **09:01:** Bấm **Gửi** một lần. Ghi nguyên văn thông báo nếu có và đếm số tin mới.
+3. **09:02:** Rời phòng rồi mở lại đúng phòng. Đếm lại số tin và kiểm tra ảnh đính kèm nếu có.
+
+Kết quả quan sát trong hai lần thử:
+
+| Thời điểm        | Ca A: Reader                         | Ca B: Contributor                 |
+| ---------------- | ------------------------------------ | --------------------------------- |
+| Sau khi chọn ảnh | Hiện đúng ảnh lịch                   | Hiện đúng ảnh lịch                |
+| Sau khi bấm Gửi  | “Không thể gửi”. Không thấy tin mới. | Một tin mới kèm ảnh lịch.         |
+| Khi mở lại phòng | Vẫn trống                            | Vẫn có một tin kèm đúng ảnh lịch. |
+
+**Ca A đạt phần nào?** Không thấy tin mới, đúng với điều người chỉ đọc cần thấy. Nhưng nếu bạn là người nhận câu “Không thể gửi”, bạn có biết mình nên đợi mạng ổn định hay hỏi lại về vai trò trong phòng không? Ứng dụng còn thiếu **lời giải thích** theo yêu cầu.
+
+**Ca B** cho thấy tin kèm đúng ảnh xuất hiện và vẫn còn khi mở lại phòng. Cả hai điều đều khớp yêu cầu dành cho người được gửi.
+
+<LearningCallout variant="mistake" locale="vi" misconception="Cứ thấy “Không thể gửi” là ứng dụng thiếu quyền đọc ảnh.">
+
+Ở cả hai vai trò, bạn đều xem trước được cùng một ảnh. Khác biệt xuất hiện khi gửi tin. Trong ví dụ này, điều cần báo là câu thông báo của Reader chưa nêu lý do, không phải đề nghị cấp thêm quyền đọc ảnh.
+
+</LearningCallout>
+
+### Điều gì đưa vào báo cáo?
+
+<LearningCallout variant="tester" locale="vi">
+
+**Phòng mẫu: thông báo thiếu lý do khi người chỉ đọc gửi ảnh**
+
+Kèm điều kiện và ba bước của ca A ở trên, rồi ghi:
+
+- **Mong đợi:** thông báo cho biết người chỉ đọc không được gửi tin. Phòng vẫn trống.
+- **Thực tế:** màn hình chỉ hiện “Không thể gửi”. Mở lại phòng lúc 09:02, không thấy tin mới.
+
+</LearningCallout>
+
+Có thể ứng dụng dùng chung một câu cho nhiều trường hợp từ chối. Đó là **giả thuyết**. Người khác có thể làm lại các bước để thấy câu thông báo, nhưng riêng dòng chữ ấy chưa đủ để biết vì sao ứng dụng chọn câu đó.
+
+Nếu cần minh họa vị trí thông báo, hãy dùng ảnh chụp từ dữ liệu mẫu. Cắt phần thừa và che tên, ảnh đại diện, tên phòng, hình thu nhỏ. Khi đường dẫn chứa tên riêng, thay bằng tên mẫu nhưng giữ cấu trúc thư mục cần thiết. Không gửi mật khẩu, mã nhận dạng thiết bị hay nhật ký thô.
+
+### Chuyển cách so sánh sang tình huống khác
+
+**Lưu bản sao.** Bạn không lưu đè được lên tệp mẫu chỉ đọc, nhưng lại lưu được bản sao ở nơi khác. Bạn vừa đổi cả **lệnh** lẫn **nơi lưu**. Muốn so sánh hai thư mục, hãy giữ nguyên tài khoản, bản ứng dụng, tài liệu và lệnh **Lưu bản sao**. Dùng cùng tên mới chưa có ở cả hai thư mục thử.
+
+- Ở thư mục chỉ đọc, giả sử yêu cầu là báo rõ lý do từ chối, không tạo bản sao và giữ nguyên tệp gốc. Hãy kiểm tra cả ba điều, kể cả khi ứng dụng đã hiện thông báo.
+- Ở thư mục cho phép tạo và đọc tệp, mở lại bản sao đúng đường dẫn để đối chiếu nội dung. Kiểm tra cả bản gốc.
+
+Nếu một nơi chỉ báo “Không lưu được”, hãy ghi đúng nơi lưu, quyền của người dùng và lời thông báo. Trước khi kết luận do quyền, còn có điều khác cần kiểm tra, chẳng hạn thư mục đích nằm trên ổ đĩa còn đủ chỗ hay không.
+
+**Đọc ngày trong lịch hẹn.** Bạn đặt lịch ngày 5 tháng 4. Đổi thiết lập vùng, ngày hiển thị từ `05/04` thành `04/05`. Ngày hẹn có bị đổi không?
+
+Giữ nguyên lịch hẹn, tài khoản, vai trò, múi giờ và bản dựng. Đối chiếu quy định hiển thị của từng vùng rồi mở chế độ có tên tháng đầy đủ. Nếu cả hai đều ghi ngày 5 tháng 4 thì chỉ cách viết thay đổi. Nếu một bên ghi ngày 4 tháng 5, hãy báo rõ sự khác biệt đó. Trong tình huống này, thứ cần so sánh trước là **ngày hẹn**, không phải quyền đặt lịch.
+
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
+
+- Hỏi **ai được làm gì, với tài nguyên nào**. Tách quyền trên tệp, quyền của ứng dụng trên thiết bị và quyền của tài khoản trong ứng dụng.
+- Thử đúng vai trò và giữ các điều kiện khác giống nhau khi so sánh. Ghi rõ những gì bạn không thể giữ nguyên.
+- Kiểm tra cả thao tác lẫn lời giải thích. Báo điều đã thấy, tách riêng phỏng đoán và chỉ chia sẻ bằng chứng cần thiết.
+
+</LearningBlock>
