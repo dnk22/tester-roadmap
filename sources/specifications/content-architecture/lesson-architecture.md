@@ -1,4 +1,4 @@
-# CA-02.4 — Lesson Architecture v0.3
+# CA-02.4 — Lesson Architecture v0.4
 
 Date: 2026-12-12. PO approved LES01–LES15 with amendments to interleaved explanation/illustration and bilingual terminology. Design only; CONTENT-ARCH remains DRAFT for execution. Applies to Newbie and Foundation first, reusable for later domains. Follow [Content Hierarchy](content-hierarchy.md), [Content Metadata](content-metadata.md), [Navigation & Routing](navigation-routing.md), [Product Terminology](product-terminology.md), and [Learning Content Framework](learning-content-framework.md).
 
@@ -53,3 +53,7 @@ Inline simulation helps explore a concept freely, is embedded beside that concep
 | LES15 | AGREED | Tester-oriented learning goals |
 
 CA-02.5 agreed. Next in this thread: CA-04 Practice Architecture; CA-03 discussed separately. Exact implementation, first lesson tree, schema, component contracts, styling and publication remain pending. No official authoring/code/DB/release authorization.
+
+## 6. PO-approved content-first amendment (2026-12-16 ICT)
+
+[CP v2.0](content-production-workflow.md) clarifies LES01–15: outer Lesson shell and required objectives/knowledge/takeaways/references/Knowledge Check/related Practice/navigation standardized; intellectual body freely organized by topic, not a template. Introduction may be contextual prose, not compulsory separate heading or scenario. Current Lesson Design System order (references -> Knowledge Check -> related Practice -> navigation) prevails over earlier generic resources ordering. Interleave meaningful teaching aids, no fixed headings/components/length. Research and topic-specific Instructional Design precede Summary and presentation; Educational QA complements technical QA. Shared visual components added only on real reusable need and explicitly admitted scope. Existing content/assessment/publication contracts unchanged.

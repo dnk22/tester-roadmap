@@ -18,8 +18,8 @@ const published = catalog
   .filter(
     ({ id }) => catalog.workspace(id, locale)?.definition.status === "published",
   );
-const cards = groupPracticeCards(taxonomy, published).flatMap(({ modules }) =>
-  modules.flatMap(({ cards }) => cards),
+const cards = groupPracticeCards(taxonomy, published).flatMap(
+  ({ modules }) => modules.flatMap(({ cards }) => cards),
 );
 const first = cards[0];
 ---
@@ -79,9 +79,8 @@ const first = cards[0];
         window.location.replace(first.href);
       } else {
         const status = entry.querySelector<HTMLElement>("[data-entry-status]");
-        const fallback = entry.querySelector<HTMLElement>(
-          "[data-entry-fallback]",
-        );
+        const fallback =
+          entry.querySelector<HTMLElement>("[data-entry-fallback]");
         if (status) {
           status.textContent =
             (selection.ok ? entry.dataset.empty : entry.dataset.invalid) ?? "";

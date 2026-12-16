@@ -56,8 +56,8 @@ function buildSite() {
   return buildCanonicalSite({
     sources,
     sourceRevision: "a".repeat(40),
-    resolvePractice: createPracticeEngineRegistry(representativePracticeEngines)
-      .resolve,
+    resolvePractice:
+      createPracticeEngineRegistry(representativePracticeEngines).resolve,
   });
 }
 function practice(
