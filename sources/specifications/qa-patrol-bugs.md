@@ -70,3 +70,14 @@
 - Actual result: Cây trợ năng thoáng hiển thị “Đang xác minh số câu hỏi…”. Thông báo tự mất, sau đó hiện phiếu quan sát hoặc kết quả 9/9 mục hợp lệ. Bài thực hành không có câu hỏi trắc nghiệm và việc hoàn thành vẫn dùng được.
 - Reproduction: 4/4 lần tải lại, 1/2 lần quan sát khi mở kết quả từ lịch sử.
 - Evidence: Chuỗi trên được quan sát với vai trò `status` trong cây trợ năng Chrome. Không đo thời lượng hiển thị.
+
+### QA-0006 — Escape làm mất tiêu điểm bàn phím khi đóng menu con tài khoản
+- Found: 16/12/2026, 10:14–10:16 ICT; Hosted DEV `baed5084deff697858939bb7483d845d900caaf0`, deployment `dpl_G7UwGSFKgAey75gn67745yPCNce3`.
+- Area / URL: [Quan sát hệ thống VI](https://tester-lab-dev.vercel.app/practice/n01-system-observation/) và [EN](https://tester-lab-dev.vercel.app/en/practice/n01-system-observation/).
+- Environment: Chrome desktop 1363 × 936, Guest, giao diện tối, EN và VI.
+- Severity: Low.
+- Steps to reproduce: Dùng Enter mở menu Tài khoản. Tab hai lần tới Ngôn ngữ và nhấn Enter. Tab vào lựa chọn đầu tiên và nhấn Escape. Trên tuyến EN có thể thử lại với Theme (Tab ba lần từ nút Tài khoản).
+- Expected result: Menu con đóng; tiêu điểm trở lại nút vừa mở menu con.
+- Actual result: Menu con đóng, Tài khoản vẫn mở, nhưng tiêu điểm rơi về `BODY` (`AXWebArea`). Không còn viền focus và Enter không mở lại menu; Tab vẫn tiếp tục được.
+- Reproduction: Ngôn ngữ EN 2/2 và VI 1/1; Theme EN 1/1.
+- Evidence: Tiêu điểm được quan sát trong Chrome; không thử trình đọc màn hình thật hoặc mobile.
