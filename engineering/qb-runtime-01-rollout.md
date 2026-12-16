@@ -25,3 +25,7 @@ Fixed Account assignments still restore and submit against their original snapsh
 ## Recovery
 
 Before DB cutover, keep or reselect the previous website artifact. After DB cutover, avoid website-only rollback: the legacy website cannot call the new signatures. Keep the DEV traffic barrier in place and prefer fixing forward with a matching tested artifact. If restoration of the previous contract is unavoidable, use a separately approved, rehearsed forward repair to restore compatible RPC signatures and permissions, then reselect the previous matching website. Preserve assignment, history and progress data throughout. Do not reset the database or rewrite the ledger.
+
+## PO authorization update (2026-12-16 ICT)
+
+[DB-DEV-01](../sources/specifications/dev-database-migration-pipeline.md) approved blob `6464f5b863139c3b5c559cf095cd5d61c23b04c3` now authorizes Mít's scoped DEV-only recovery of the two identified integrated migrations. Existing alias already serves the new frontend on `7068c7b474c2cf15463d34de691b54b683814a6f`; live ledger at audit contains only 21 prior migrations. Follow the newer task for exact scope, pinned CLI IPv4 Session Pooler, safety gates and reporting; original recovery/traffic barrier requirements remain. No claim that this document itself applies migration. Do not import bank or change PROD. DB-DEV-02 separate source-only pipeline.
