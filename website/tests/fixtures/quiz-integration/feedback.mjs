@@ -157,9 +157,7 @@ import FeedbackProbe from "../../fixtures/quiz-integration/FeedbackProbe.tsx";
         const toast = await cards.first().boundingBox();
         const protectedArea = await marker.boundingBox();
         return (
-          !!toast &&
-          !!protectedArea &&
-          toast.x + toast.width <= protectedArea.x
+          !!toast && !!protectedArea && toast.x + toast.width <= protectedArea.x
         );
       })
       .toBe(true);
