@@ -1039,6 +1039,8 @@ try {
       name: "Đọc lại bản nháp",
     });
     await readAgain.evaluate((button) => {
+      if (!(button instanceof HTMLButtonElement))
+        throw new Error("Draft recovery must remain a native button.");
       button.click();
       button.click();
     });
