@@ -171,7 +171,10 @@ import FeedbackProbe from "../../fixtures/quiz-integration/FeedbackProbe.tsx";
       await page.evaluate(() =>
         performance
           .getEntriesByType("resource")
-          .every((entry) => !/toastRuntime|mountToastHost|ToastHost|sonner/i.test(entry.name)),
+          .every(
+            (entry) =>
+              !/toastRuntime|mountToastHost|ToastHost|sonner/i.test(entry.name),
+          ),
       ),
     );
     assert.deepEqual(errors, []);

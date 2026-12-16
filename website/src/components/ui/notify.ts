@@ -40,8 +40,6 @@ export const notify = {
   info: publish("info"),
   dismiss(key?: string) {
     if (typeof document === "undefined" || !loading) return;
-    void loading
-      .then((runtime) => runtime.dismiss(key))
-      .catch(() => {});
+    void loading.then((runtime) => runtime.dismiss(key)).catch(() => {});
   },
 };
