@@ -70,6 +70,11 @@ const stale = { ok: false, reason: "CONTENT_VERSION_MISMATCH" } as const;
 const offline = { ok: false, reason: "NETWORK_ERROR" } as const;
 const expired = { ok: false, reason: "ASSIGNMENT_EXPIRED" } as const;
 const notReady = { ok: false, reason: "CONTENT_NOT_READY" } as const;
+const rejectedCreate = new Set([
+  "INSUFFICIENT_QUESTIONS",
+  "CONTENT_NOT_FOUND",
+  "CONTENT_VERSION_MISMATCH",
+]);
 const closed = new Set([
   "ASSIGNMENT_EXPIRED",
   "ASSIGNMENT_UNAVAILABLE",
@@ -343,7 +348,9 @@ export function createTargetQuizSession(input: {
         ? await call((abort) => rpc.restoreAccount(attemptId, abort))
         : undefined;
       if (!active.isCurrent()) return cancelled;
-      if (!response || (!response.ok && response.reason === "NOT_FOUND")) {
+      const shouldCreate =
+        !response || (!response.ok && response.reason === "NOT_FOUND");
+      if (shouldCreate) {
         if (start.purpose !== "CUSTOM_QUIZ") {
           const current = await readAssessment(start, signal);
           if (!current.ok) {
@@ -379,10 +386,15 @@ export function createTargetQuizSession(input: {
         );
       }
       if (!active.isCurrent()) return cancelled;
+      if (!response) return { ok: false, reason: "INTERNAL_ERROR" };
       if (!response.ok) {
+        // The create RPC checks for an existing receipt before rejecting a
+        // selection. Retrying with a new count must not replay a rejected
+        // request. Transport/unknown outcomes still retain the original UUID.
         if (
           closed.has(response.reason) ||
-          response.reason === "VALIDATION_ERROR"
+          response.reason === "VALIDATION_ERROR" ||
+          (shouldCreate && rejectedCreate.has(response.reason))
         )
           await transitionAccountQuizCreate(
             db,

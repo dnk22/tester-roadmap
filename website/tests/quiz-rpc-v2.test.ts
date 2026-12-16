@@ -134,6 +134,13 @@ test("Account create validates scope identity and omits duplicate attempt ID fro
     },
   });
   assert.deepEqual(
+    await fixture({ ...attempt, assessmentVersion: 2 }).rpc.createAccount(
+      { attemptId, ...body },
+      1,
+    ),
+    { ok: false, reason: "INTERNAL_ERROR" },
+  );
+  assert.deepEqual(
     await fixture({
       ...attempt,
       scope: { scopeType: "LESSON", scopeId: "other" },

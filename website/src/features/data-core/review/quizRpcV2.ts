@@ -133,6 +133,8 @@ export function createTargetQuizRpc(client: Pick<SupabaseClient, "schema">) {
         !assignment.success ||
         assignment.data.attemptId !== attemptId ||
         assignment.data.purpose !== body.purpose ||
+        assignment.data.assessmentVersion !==
+          (body.purpose === "CUSTOM_QUIZ" ? null : assessmentVersion) ||
         jsonBytes(assignment.data) > ASSIGNMENT_BYTES
       )
         return inconsistent;
