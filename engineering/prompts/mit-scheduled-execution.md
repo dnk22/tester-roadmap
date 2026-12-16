@@ -1,8 +1,9 @@
-# Mít — Scheduled execution protocol v1.4
+# Mít — Scheduled execution protocol v1.5
 
 Repository: https://github.com/dnk22/tester-roadmap
 Integration: dev. Production: main.
 Cadence: use the existing 30-minute scheduled check; do not create a second schedule.
+Owner: Mít — Lead Orchestrator (not AR-05 Developer).
 
 ## Each check
 
@@ -96,3 +97,7 @@ Read CP v2.0 and AR/KG framework/assignment contract via current AGENTS and appr
 For the current priority decision only, supersede normal resume-active-task ordering: reconcile origin/dev and existing worker; complete a safe checkpoint/collect active child and preserve N01 #42 claim/branch/evidence, defer its execution, then claim approved UI-FEEDBACK-01 (blob `a633305b4248f487316a782ac922e17bbbe88903`) via normal expected-head protocol and execute one branch/PR. No concurrent writer or extra child, no restart of existing active work. QW #41 source merged, queue reconciled; do not redo it. Inherited Practice format blocker remains final CI gate, not reason to stop safe UI implementation; report actual blocker, no unrelated edits or waiver. After UI IN_REVIEW handoff or concrete BLOCKED condition preventing further progress, resume existing deferred #42 subject to ordinary isolation and gates; no wait for merge. Preserve no-self-merge, no hosted changes and current polling cadence. This exception does not establish general preemption authority.
 
 UF-02 v1.1 PO clarification: current UI-FEEDBACK-01 revision `a633305b4248f487316a782ac922e17bbbe88903` requires shared library-backed global Sonner Toast and typed notify facade, not Quiz-local or bespoke renderer; sole authorized dependency exception, verify actual compatibility. Adopt at safe checkpoint; same priority, branch/PR, no duplicate worker or scheduler change.
+
+## PO clarification — Mít Lead Orchestrator owns scheduled intake (2026-12-16 ICT)
+
+The existing 30-minute origin/dev task check is owned by Mít in the Lead Orchestrator role, not an AR-05 Developer or any other child profile. Mít reads the current approved queue, reconciles claims/branches/PRs/dependencies and task-specific priorities (including explicit safe-checkpoint exceptions), identifies task category and stages, claims eligible parent work, plans dependencies, and selects the appropriate AR-01–08 profiles based on actual domain competence, scope and deliverables. Use the current Role Framework, MA protocol, Assignment Contract and KG protocol before dispatch. Research, instructional design, content, UI/UX, development, educational QA, technical QA and independent review are distinct logical roles; select only needed roles, not a fixed developer-first or mandatory all-agent pipeline. Mít may execute a bounded role directly when appropriate and permitted; disclose actual delegation, solo fallback and limits. Children receive bounded subtasks only, cannot poll/claim the parent queue, self-dispatch, create nested workers, push/merge or change task status. Mít alone owns Git, verifies handoffs and integrated candidate, manages checkpoints, CI, authorized merge/review and reports. Keep current effective global one-child cap, model policy, exact approvals, existing priorities, no overlap/duplicate worker, all scope and acceptance gates. If no eligible/actionable work, exit silently without spawning an agent. QA-PATROL remains separate with existing test-only authority and 06:00 ICT daily schedule. No new scheduler, runtime profile installation, task admission or permissions; existing cadence and ongoing claims preserved. This role clarification supersedes older Primary Developer wording for scheduled intake, not Mít's authorized engineering responsibilities.
