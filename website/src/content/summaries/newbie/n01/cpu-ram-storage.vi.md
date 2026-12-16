@@ -18,7 +18,7 @@ version: 1
 
 ## Tổng mới là 55, sao tệp gốc vẫn là 50?
 
-Tệp **Chi phí** có hai khoản 30 và 20. Ứng dụng tự tính tổng, không tự lưu hay đồng bộ. Sửa 20 thành 25, màn hình hiện 55. Chọn **Lưu thành bản sao**, rồi mở lại từng tệp từ đúng thư mục:
+Tệp **Chi phí** có hai khoản 30 và 20. Ứng dụng tự tính tổng, không tự lưu hay đồng bộ. Sửa 20 thành 25, màn hình hiện 55. Chọn **Lưu thành bản sao**, đóng bảng mẫu mà không lưu thêm vào bản gốc, rồi mở lại từng tệp từ đúng thư mục:
 
 - **Chi phí mới** phải có 30 và 25, tổng 55.
 - **Chi phí** phải còn 30 và 20, tổng 50.

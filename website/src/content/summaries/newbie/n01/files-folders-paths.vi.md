@@ -13,7 +13,7 @@ version: 1
 **Tệp (file)** lưu dữ liệu dưới một tên. **Thư mục (folder)** chứa tệp và thư mục con. **Đường dẫn (path)** cho biết phải đi qua những thư mục nào để tìm một mục.
 
 - **Tương đối (relative path):** cần biết thư mục mốc mà ứng dụng dùng. Với cùng đoạn `bang/ca.csv`, đổi mốc là có thể mở một lịch khác.
-- **Tuyệt đối (absolute path):** đi từ gốc, chẳng hạn `/` trên Linux hoặc `C:\` trên ổ C của Windows. Ví dụ: `C:\lich\ky1\bang\ca.csv`.
+- **Tuyệt đối (absolute path):** đi từ gốc, chẳng hạn `/` trên hệ thống kiểu Unix như Linux hoặc `C:\` trên ổ C của Windows. Ví dụ: `C:\lich\ky1\bang\ca.csv`.
 
 | Mốc trong ứng dụng mẫu | Địa chỉ đầy đủ trên Linux | Giờ trực |
 | ---------------------- | ------------------------- | -------- |
@@ -32,7 +32,7 @@ Giữ đúng chữ hoa và chữ thường. Tùy hệ thống và thư mục, `C
 
 ## Đọc nguồn và ghi đích là hai việc
 
-Tạo mới hoặc sao chép sẽ thêm một mục. Khi di chuyển hoặc đổi tên, đường dẫn tới tệp thay đổi. Khi xóa, bạn bỏ mục đó khỏi vị trí cũ. Ghi đè có thể thay nội dung mà giữ tên.
+Sao chép sang tên chưa có ở đích tạo thêm một bản và giữ nguyên tệp nguồn. Khi di chuyển hoặc đổi tên, đường dẫn tới tệp thay đổi. Khi xóa, bạn bỏ mục đó khỏi vị trí cũ. Ghi đè có thể thay nội dung mà giữ tên.
 
 1. Mở lịch mẫu kỳ 2, kiểm tra giờ trực là 9 giờ. Chỉ dùng dữ liệu thử.
 2. Khi xuất, chọn tên mới để giữ bản cũ. Kiểm tra thư mục đích có tồn tại, cho phép ghi và còn đủ chỗ.

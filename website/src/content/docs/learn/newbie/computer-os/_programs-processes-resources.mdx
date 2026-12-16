@@ -81,7 +81,7 @@ Hãy xem ba lượt thử giả định trên ứng dụng **Trợ giúp mẫu 2
 Gọi lúc bấm Tìm là **T**. Mốc **T+2** nghĩa là hai giây sau khi bấm Tìm.
 
 - **Lượt A** · T+2: bấm Mục lục, bảng mở ngay. T+11: danh sách kết quả hiện ra.
-- **Lượt B** · T+2: bấm Mục lục. T+8: bảng vẫn chưa mở. T+14: bảng mở và bạn có thể thao tác tiếp.
+- **Lượt B** · T+2: bấm Mục lục nhưng giao diện không phản hồi. T+8: bảng vẫn chưa mở. T+14: bảng mở và bạn có thể thao tác tiếp.
 - **Lượt C** · T+4: cửa sổ biến mất. Hệ điều hành báo “Trợ giúp mẫu đã thoát bất ngờ”.
 
 ### Lượt A: chờ kết quả
@@ -90,7 +90,7 @@ Từ lúc bấm Tìm đến lúc có danh sách là **11 giây**. Trong thời g
 
 ### Lượt B: chờ giao diện phản hồi
 
-Đồng hồ lần này bắt đầu ở **T+2**, khi bạn bấm Mục lục. Bảng mở ở T+14. Bạn đã chờ **12 giây để mở Mục lục**. Đây là dấu hiệu <Term term="Hang" gloss="treo, không phản hồi" locale="vi" /> rồi hồi phục. Ta chưa biết khi nào có kết quả tìm kiếm.
+Đồng hồ lần này bắt đầu ở **T+2**, khi bạn bấm Mục lục. Bảng mở ở T+14. Bạn đã chờ **12 giây để mở Mục lục**. Khoảng không có phản hồi đó là dấu hiệu <Term term="Hang" gloss="treo, không phản hồi" locale="vi" /> rồi hồi phục. Ta chưa biết khi nào có kết quả tìm kiếm.
 
 Vì sao lại thử Mục lục thay vì bấm Tìm lần nữa? Ứng dụng có thể chủ động khóa nút Tìm để tránh gửi hai yêu cầu giống nhau. Mục lục mới là thao tác được yêu cầu phải dùng được. Khoảng 12 giây là thời gian quan sát trong lượt này, không phải ngưỡng chung để kết luận mọi ứng dụng bị treo.
 
