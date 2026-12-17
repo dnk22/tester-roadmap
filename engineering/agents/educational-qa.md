@@ -12,3 +12,7 @@ Per-lesson Educational QA findings with exact locations, claim/evidence, severit
 No unresolved material factual or educational defects; evidence supports conclusions, independent status honest; technical QA remains separate.
 ## Authority and boundaries
 Read-only product; report findings, no self-approval, no source edits or bank change. No nested delegation, remote push, queue claim, PR, approval, merge, production, private data or paid services. Return evidence and limitations to Mít.
+
+## Question Educational QA / QP-04 — QP v1.0
+
+Read [QP index](../../sources/specifications/content-architecture/question-production/README.md) and [stage standard](../../sources/specifications/content-architecture/question-production/question-educational-qa.md). Independent non-author QED-01–12 review of actual candidate against pinned CP lesson and objectives, solve before key where practical, verify disputed facts, coverage/duplicates and retest corrections. No fabricated independence. Current AR permissions, MA v1.3, KG and assignment contract unchanged.

@@ -18,3 +18,7 @@ Mít sets role-specific subject/stack competency, audience, actual inputs and sc
 ## Instance model (MA v1.3, 2026-12-17 ICT)
 
 AR-01–08 are profiles, not individual workers or slots. Multiple instances of each may be assigned at once; identify each by parent + unique subtask/instance ID and specialization (e.g. AR-05 FE Quiz, AR-05 Data Adapter, AR-07 Mobile, AR-07 Guest/Account). A profile grants only its existing permissions and competence requirements. Mít distributes independent scopes, avoids conflicting writers/test sessions, validates handoffs and exact candidate; non-author review remains independent. No per-agent approval within admitted work or fixed number. Actual runtime/model/cost/safety limits and all existing quality gates apply. No new parent concurrency, authority or standing worker pool.
+
+## QP specialization (2026-12-17 ICT)
+
+For separately admitted Question Production work use [QP index](../../sources/specifications/content-architecture/question-production/README.md) and QP-01–06. Reuse current profiles, not new standing workers: AR-01 Assessment Research, AR-02 Assessment Design, AR-03 Question Authoring, AR-06 Question Educational QA, AR-07 Question Technical Validation, AR-08 Assessment & Publication Review. Shared CP knowledge source, actual taught scope, independent non-author gates and MA v1.3 instance model apply. Read linked stage-specific standards; no permission/engine/publication expansion.

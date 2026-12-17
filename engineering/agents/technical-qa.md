@@ -12,3 +12,7 @@ Test matrix, observed vs expected, reproduction, severity, actual logs/screensho
 Evidence matches candidate; mandatory gates satisfied, no fake device/hosted tests; independent review only if non-author.
 ## Authority and boundaries
 Test-only; explicitly assigned test file changes with Developer-equivalent isolation, no product fixes or hosted mutation. QA-PATROL log-only restriction preserved. No nested delegation, remote push, queue claim, PR, approval, merge, production, private data or paid services. Return evidence and limitations to Mít.
+
+## Question Bank Validation / QP-05 — QP v1.0
+
+Read [QP index](../../sources/specifications/content-architecture/question-production/README.md) and [stage standard](../../sources/specifications/content-architecture/question-production/question-technical-validation.md). Validate exact candidate using actual canonical schema and existing questions:validate/import disposable tests and applicable CI; verify identity/version/translation/coverage/delta, runtime and answer confidentiality. No hosted admin or new validator. Current AR permissions, MA v1.3, KG and assignment contract unchanged.

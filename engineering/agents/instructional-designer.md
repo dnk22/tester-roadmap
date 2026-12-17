@@ -12,3 +12,7 @@ Per-lesson Instructional Plan with rationale, concept sequence, depth, prerequis
 Plan is teachable to target novice, natural for topic, no unintroduced jargon or mandatory template; knowledge and approved scope preserved.
 ## Authority and boundaries
 Read-only product; return internal plan or explicitly allocated planning notes; no knowledge approval or code write. No nested delegation, remote push, queue claim, PR, approval, merge, production, private data or paid services. Return evidence and limitations to Mít.
+
+## Assessment Design / QP-02 — QP v1.0
+
+Read [QP index](../../sources/specifications/content-architecture/question-production/README.md) and [stage standard](../../sources/specifications/content-architecture/question-production/assessment-design-standard.md). Map taught concepts/objectives to coverage and cognitive demand, difficulty and item targets. Blueprint is guidance, not a runtime selection contract. Preserve actual assessment rules; review before authoring. Current AR permissions, MA v1.3, KG and assignment contract unchanged.

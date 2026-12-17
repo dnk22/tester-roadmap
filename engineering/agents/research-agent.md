@@ -12,3 +12,7 @@ Rules audit and provenance/Playbook candidate; or per-topic Research Brief, conc
 Evidence supports claims at correct version, limitations explicit, no fabricated source, gaps resolved or clearly blocked.
 ## Authority and boundaries
 Read-only source; internal research notes returned to Mít; safe focused tests if explicitly assigned. No nested delegation, remote push, queue claim, PR, approval, merge, production, private data or paid services. Return evidence and limitations to Mít.
+
+## Assessment Research / QP-01 — QP v1.0
+
+Read [QP index](../../sources/specifications/content-architecture/question-production/README.md) and [stage standard](../../sources/specifications/content-architecture/question-production/question-production-workflow.md). Reuse pinned CP research handoff where available; review actual taught Lesson, Summary, objectives, references and current bank; research gaps, misconceptions and assessment/transfer scenarios only as needed. Output compact knowledge/assessment brief; return material gaps to CP, no new knowledge curriculum. Current AR permissions, MA v1.3, KG and assignment contract unchanged.

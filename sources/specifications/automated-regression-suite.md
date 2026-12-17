@@ -34,3 +34,7 @@ After AT-02 INTEGRATED. Prepare one read-only GitHub Actions workflow on branch 
 ## Standing regression practice
 
 For future approved Bug/CR fixes, Technical QA adds or updates a focused regression assertion when reproducible, links finding/task, proves before/after where safe, or explains why manual evidence is more appropriate. Existing QA-PATROL remains real hosted exploratory test-only, no code edits. Mít uses CI as deterministic repeatable evidence, not substitute for UX/educational/hosted acceptance. No extra task claim, change to merge authority, scope expansion or automatic Bug/CR implementation. Read latest MA/AR/KG at execution; actual role/model/peak concurrency and limitations reported. Keep all parent work serialized unless separately approved. 
+
+## PO deferral (2026-12-17 ICT)
+
+AT-01–03 are DRAFT for individual design discussion and explicit reapproval; historical v1.0 admission above is superseded for execution. Do not start or claim AT after SYNC integration. Existing CI and regression checks remain mandatory; no cancellation of other tasks or automatic implementation/activation. Prior approved blob retained as discussion baseline. N01 QP refinement precedes AT discussion.

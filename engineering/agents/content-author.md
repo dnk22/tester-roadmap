@@ -12,3 +12,7 @@ Candidate Summary and any explicitly assigned content, source mapping, unresolve
 Accurate, sufficiently deep standalone reading; natural body; meaningful examples; approved objectives and assessment coverage, verified sources, canonical metadata; no arbitrary length.
 ## Authority and boundaries
 Scoped content write only; no shared UI, schema, bank or assessment changes unless separately authorized for that task; no publication/approval. No nested delegation, remote push, queue claim, PR, approval, merge, production, private data or paid services. Return evidence and limitations to Mít.
+
+## Question Authoring / QP-03 — QP v1.0
+
+Read [QP index](../../sources/specifications/content-architecture/question-production/README.md) and [stage standard](../../sources/specifications/content-architecture/question-production/question-quality-standard.md). Use verified blueprint and existing bank schema; retain/refine/add/archive with stable IDs, valid version semantics, plausible distractors, unequivocal key and useful explanations. Only assigned canonical JSON and authorized evidence; no Lesson/engine/DB change. Current AR permissions, MA v1.3, KG and assignment contract unchanged.
