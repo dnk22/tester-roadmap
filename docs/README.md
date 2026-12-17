@@ -25,6 +25,10 @@ The following are not a second documentation tree. They are the live queue, regi
 - [Mít scheduled execution](../engineering/prompts/mit-scheduled-execution.md) and [QA-PATROL prompt](../engineering/prompts/qa-patrol.md).
 - On qa/patrol only, the existing engineering/patrol-coverage.md, engineering/patrol-findings.md and legacy sources/specifications/qa-patrol-bugs.md pointer remain at their established paths. No operational register is mirrored into dev or main.
 
+### Temporary scheduler compatibility
+
+The existing 30-minute scheduler still requires `engineering/development-workflow.md` and `engineering/coding-conventions.md`. Its prompt-only update was rejected by the scheduling service because the existing interval is below one hour. Retain the two thin entrypoints until the actual scheduler can be updated without changing the approved cadence. They contain no duplicate policy; resolve the canonical documents from the same verified dev SHA before work. Do not edit policy in these entrypoints.
+
 ## Maintenance and revision identity
 
 - Put new internal Markdown into the relevant functional folder, not sources/ or engineering/. Keep root AGENTS/README/CHANGELOG, native .agents/skills and public lesson/summary/fixture paths unchanged.
