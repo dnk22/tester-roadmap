@@ -16,3 +16,5 @@ Current actionable step, pending gate/approval or blocker with evidence, parking
 | Example | exact SHA | exact SHA | NOT_RUN | — | verify applicable gate |
 
 Keep actual independent review, CI, integration/deployment and limitation references separate; no duplicated status, invented PASS, speculative tests or transcript dumps. Follow [ES rules](../README.md).
+
+For a meaningful verification attempt record actual candidate, expected/observed result, failure signature if any, corrective hypothesis/change, evidence validity and next action under [LE-01](../../verification-loop.md). Reuse existing evidence; no extra record per attempt. For modules use [GE-02](../../execution-graph.md) for affected checkpoint impact; do not store another lifecycle status or mandatory graph copy.

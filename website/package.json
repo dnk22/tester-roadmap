@@ -33,7 +33,10 @@
     "docs:resolve": "node ../scripts/docs/cli.mjs resolve",
     "docs:graph": "node ../scripts/docs/cli.mjs graph",
     "docs:validate": "node ../scripts/docs/cli.mjs validate",
-    "docs:test": "node --test ../scripts/docs/*.test.mjs"
+    "docs:test": "node --test ../scripts/docs/*.test.mjs",
+    "docs:execution": "node ../scripts/docs/cli.mjs execution",
+    "docs:guard": "node ../scripts/docs/cli.mjs guard",
+    "docs:evaluate": "node ../scripts/docs/cli.mjs evaluate"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",
