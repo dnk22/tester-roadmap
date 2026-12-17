@@ -175,3 +175,7 @@ Follow [QP index](../sources/specifications/content-architecture/question-produc
 ## CP documentation organization v2.2 — 2026-12-17 ICT
 
 Use [Lesson Production index](../sources/specifications/content-architecture/lesson-production/README.md) and its role-specific standards for current CP assignments. This reorganizes the approved CP v2.1 rules and shared-knowledge amendment without changing CP-01–09, authoring requirements, existing approval exceptions, validation, or publication. The previous CP path remains a navigation entry and pinned historical revisions remain intact.
+
+## Practice Production — PO-approved PP v1.0 (2026-12-17 ICT)
+
+Use [PP index](../sources/specifications/content-architecture/practice-production/README.md) and role-specific standards for separately admitted Practice. Shared CP knowledge, skill/observable outcome first, realistic synthetic tasks, feedback before score, client-first sandbox and demand-driven feature reuse. Existing assessment methods and completion/persistence contracts unchanged: FE learning feedback does not confer server-verified AUTOMATIC results. IndexedDB may persist sandbox state; no learner SQL/code/HTTP against Supabase or server. Existing CA-04/ENG-03/PL and module delivery gates remain authoritative. No blanket retrofit, dependency, runtime change, new task or hosted authority.

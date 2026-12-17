@@ -25,3 +25,7 @@ Read only applicable documents by assignment and revision. Existing component, e
 ## Knowledge handoff
 
 Canonical learner sources remain the actual approved Summary under `website/src/content/summaries/` and Lesson MD/MDX under `website/src/content/docs/learn/`. Research and instructional plans are reused by revision; optional research notes remain optional. [QP](../question-production/README.md) consumes verified CP knowledge; Practice uses the same pinned knowledge source and impact review rule, not an independent curriculum. See [Knowledge Research Standard](knowledge-research-standard.md).
+
+## Practice Production handoff — 2026-12-17 ICT
+
+[PP v1.0](../practice-production/README.md) consumes the same pinned CP knowledge and objectives as QP. Practice may research applied skills/scenarios and evaluation, not a competing curriculum. See [Knowledge Research Standard](knowledge-research-standard.md); no new mandatory research artifact or approval dependency between QP and PP.

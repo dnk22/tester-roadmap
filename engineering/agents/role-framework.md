@@ -22,3 +22,7 @@ AR-01–08 are profiles, not individual workers or slots. Multiple instances of 
 ## QP specialization (2026-12-17 ICT)
 
 For separately admitted Question Production work use [QP index](../../sources/specifications/content-architecture/question-production/README.md) and QP-01–06. Reuse current profiles, not new standing workers: AR-01 Assessment Research, AR-02 Assessment Design, AR-03 Question Authoring, AR-06 Question Educational QA, AR-07 Question Technical Validation, AR-08 Assessment & Publication Review. Shared CP knowledge source, actual taught scope, independent non-author gates and MA v1.3 instance model apply. Read linked stage-specific standards; no permission/engine/publication expansion.
+
+## PP specialization (2026-12-17 ICT)
+
+For separately admitted Practice work read [PP index](../../sources/specifications/content-architecture/practice-production/README.md). Reuse AR-01 skills/application research; AR-02 instructional/practice design; AR-02/03 scenario and evaluation design within assignment permissions; AR-04 UI/UX; AR-05 feasibility/implementation; AR-06 educational QA; AR-07 technical/visual QA; AR-08 independent final review. Mít remains sole accountable owner and Git writer; no new role permissions or standing workers, no mandatory one worker per stage, current MA/KG and non-author gates unchanged.

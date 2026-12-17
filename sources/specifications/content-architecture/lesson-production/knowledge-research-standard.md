@@ -13,3 +13,7 @@ CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules car
 ## Applicable existing authority
 
 Use [KG](../../../../engineering/agents/knowledge-gap-protocol.md), [Role Framework](../../../../engineering/agents/role-framework.md), the approved curriculum/objectives, and [authoring guide](../../../../engineering/content-authoring-guide.md). See the CP workflow for the required CP-01/02 inputs, evidence, outputs and Mít verification; do not duplicate the Playbook or invent an additional required research artifact.
+
+## PP handoff clarification — 2026-12-17 ICT
+
+[Practice Production PP-01](../practice-production/knowledge-skills-analysis-standard.md) consumes the same pinned CP sources and objectives. Applied skill, tool, scenario/data and evaluation research is permitted as needed; return knowledge conflicts or hidden prerequisites upstream through Mít. Existing semantic change impact review covers both QP and PP; no mandatory duplicate brief, competing syllabus, automatic version bump or new admission.
