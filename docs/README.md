@@ -17,17 +17,14 @@ PO-requested functional organization, 2026-12-17 ICT. This is the single navigat
 | QA-PATROL | [QA index](qa/README.md) |
 | Corrective Development | [CD index](cd/README.md) |
 
-## Stable operational entrypoints
+## Operational entrypoints
 
-The following are not a second documentation tree. They are the live queue, register and scheduler prompt locations, retained because existing external scheduled workers may consume exact paths. Do not create another copy or relocate them until actual scheduler configuration and active worker compatibility are verified.
+The root [AGENTS.md](../AGENTS.md) is the stable scheduler bootstrap; follow its mandatory same-SHA document set. All live documents are canonical in their functional folders.
 
-- [Implementation Status](../engineering/implementation-status.md) and [Review Findings](../engineering/review-findings.md) on dev.
-- [Mít scheduled execution](../engineering/prompts/mit-scheduled-execution.md). QA-PATROL now lives at [QA entry prompt](qa/qa-patrol.md).
-- On qa/patrol only: `docs/qa/patrol-coverage.md` and `docs/qa/patrol-findings.md`. No operational register is mirrored into dev or main. The legacy bug-register pointer is retired; original evidence remains in Git history.
-
-### Temporary scheduler compatibility
-
-The existing 30-minute scheduler still requires `engineering/development-workflow.md` and `engineering/coding-conventions.md`. Its prompt-only update was rejected by the scheduling service because the existing interval is below one hour. Retain the two thin entrypoints until the actual scheduler can be updated without changing the approved cadence. They contain no duplicate policy; resolve the canonical documents from the same verified dev SHA before work. Do not edit policy in these entrypoints.
+- [Implementation Status](workflows/development/implementation-status.md) and [Mít scheduled execution](workflows/development/mit-scheduled-execution.md) on dev.
+- [Review Findings](qa/review-findings.md) on dev; [QA-PATROL prompt](qa/qa-patrol.md).
+- On qa/patrol only: `docs/qa/patrol-coverage.md` and `docs/qa/patrol-findings.md`. No patrol register is mirrored into dev or main.
+- The retired compatibility entrypoints are removed. The existing dev-intake scheduler must be updated in its actual runtime configuration before the next execution; if it cannot verify the new bootstrap, it must fail closed. No cadence or authority change is approved by this migration.
 
 ## Maintenance and revision identity
 
