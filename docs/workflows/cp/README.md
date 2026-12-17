@@ -1,6 +1,6 @@
 # Lesson Production — CP v2.2
 
-Documentation organization revision, 2026-12-17 ICT. Carries forward PO-approved CP v2.1 and its 2026-12-17 shared-knowledge amendment without changing CP-01–09, CP-R01–12, REF/PED/VIS/SUM/EDU, role assignments, gates or task-specific exceptions. Content-first, Component-standardized. Standing method for separately admitted Lesson work, not execution authorization. The [v2.1 source at its immutable commit](https://github.com/dnk22/tester-roadmap/blob/a9935405a91fe34c6e8e4f8f51362697b699338e/sources/specifications/content-architecture/content-production-workflow.md) remains historical evidence.
+Documentation organization revision, 2026-12-17 ICT. Carries forward PO-approved CP v2.1 and its 2026-12-17 shared-knowledge amendment without changing CP-01–09, CP-R01–12, REF/PED/VIS/SUM/EDU, role assignments, gates or task-specific exceptions. Content-first, Component-standardized. Standing method for Lesson work within admitted scope, not execution authorization. The [v2.1 source at its immutable commit](https://github.com/dnk22/tester-roadmap/blob/a9935405a91fe34c6e8e4f8f51362697b699338e/sources/specifications/content-architecture/content-production-workflow.md) remains historical evidence.
 
 ## Read by assignment
 
@@ -30,6 +30,6 @@ Canonical learner sources remain the actual approved Summary under `website/src/
 
 [PP v1.0](../pp/README.md) consumes the same pinned CP knowledge and objectives as QP. Practice may research applied skills/scenarios and evaluation, not a competing curriculum. See [Knowledge Research Standard](knowledge-research-standard.md); no new mandatory research artifact or approval dependency between QP and PP.
 
-## PO-approved Module Delivery v2.0 — 2026-12-17 ICT
+## Module delivery authority
 
-[One module, one PR](../module-delivery/content-module-delivery-workflow-v2.0.md), approved immutable blob `1082239a8c950e6969c184d23ebbd7b70126af2c`, governs N02 and future explicitly admitted modules. It supersedes previous separate Lesson/Quiz/Practice parent/branch/PR and mandatory prior Practice specification wording for new module delivery only. One module parent, one branch, one content PR by default; CP/QP/PP internal workstreams, verified shared knowledge, independent non-author QA/review, exact candidate CI and explicit PO merge. PP-01 independently decides Practice need/count/form (none, one, several, inline, external); Mít reviews rationale internally, no routine per-exercise PO approval; explicit PO requirements and material scope/architecture/dependency/component approval gates remain. No mandatory Practice, separate workstream merge or child PR. Broad-impact shared change only via separately approved exception. DEV publication retains separate operational gates and minimal reviewed source activation PR only if actually required. No automatic hosted authority, pipeline activation, PROD, new scheduler or N01 retrofit. Historical approvals and existing active claims preserved.
+For new module work, [Module Delivery v2.0](../module-delivery/content-module-delivery-workflow-v2.0.md) defines parent admission, delivery unit, shared handoffs, PO acceptance and separate publication. This workstream does not independently grant a claim, PR, merge or hosted authority. Previously approved corrections retain their exact scope.

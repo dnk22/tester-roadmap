@@ -1,6 +1,6 @@
 # Practice Production Workflow — PP-01–08 / PP-R01–12
 
-PO-approved 2026-12-17 ICT — PP v1.0 standing standard for separately admitted Practice work. Read [PP index](README.md) and the actual approved scope. No new task, dependency, schema, engine, hosted mutation or release authority.
+PO-approved 2026-12-17 ICT — PP v1.0 standing standard for Practice work within admitted scope. Read [PP index](README.md) and the actual approved scope. No new task, dependency, schema, engine, hosted mutation or release authority.
 
 ## Standing rules
 
@@ -51,8 +51,7 @@ One compact blueprint/design/evidence set can cover the module, no mandatory sep
 
 QP and PP share CP inputs and do not inherently depend on each other. Use stable reviewed or authorized pinned Lesson candidate and module delivery rules for real dependencies; independent work may proceed after safe handoff without waiting for unrelated review. Do not bypass integration/acceptance. From N02, Practice is an internal workstream in the single module parent/branch/PR per Delivery v2.0, no separate child claim/PR, no self-merge or new parent concurrency. Design approval is not implementation admission. No blanket retrofit; extend PP incrementally when concrete exercises reveal gaps.
 
-## PO-approved Module Delivery v2.0 — 2026-12-17 ICT
+## Module delivery authority
 
-[One module, one PR](../module-delivery/content-module-delivery-workflow-v2.0.md), approved immutable blob `1082239a8c950e6969c184d23ebbd7b70126af2c`, governs N02 and future explicitly admitted modules. It supersedes previous separate Lesson/Quiz/Practice parent/branch/PR and mandatory prior Practice specification wording for new module delivery only. One module parent, one branch, one content PR by default; CP/QP/PP internal workstreams, verified shared knowledge, independent non-author QA/review, exact candidate CI and explicit PO merge. PP-01 independently decides Practice need/count/form (none, one, several, inline, external); Mít reviews rationale internally, no routine per-exercise PO approval; explicit PO requirements and material scope/architecture/dependency/component approval gates remain. No mandatory Practice, separate workstream merge or child PR. Broad-impact shared change only via separately approved exception. DEV publication retains separate operational gates and minimal reviewed source activation PR only if actually required. No automatic hosted authority, pipeline activation, PROD, new scheduler or N01 retrofit. Historical approvals and existing active claims preserved.
-
-Autonomous Practice Discovery: every admitted module evaluates knowledge → skill → observable outcome; choose suitable activity and justify none if not valuable. PO ideas are illustrative unless explicitly binding. PP-01/02 internal Mít review suffices for ordinary scope; PP-03–08 apply to selected activities as relevant. No hidden scope expansion or artificial exercises. Review with final module candidate; existing assessment, sandbox, security and optional-practice contracts unchanged.
+For new module work, [Module Delivery v2.0](../module-delivery/content-module-delivery-workflow-v2.0.md) defines parent admission, delivery unit, shared handoffs, PO acceptance and separate publication. This workstream does not independently grant a claim, PR, merge or hosted authority. Previously approved corrections retain their exact scope.
+Apply its autonomous Practice discovery rule: PP-01/02 within every admitted module with internal Mít review, PP-03–08 as relevant to selected activities; justify none where appropriate. No artificial exercise or hidden scope expansion.
