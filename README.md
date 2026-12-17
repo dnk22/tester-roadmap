@@ -4,7 +4,7 @@ Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 
 ## Tài liệu
 
-- [01 — Roadmap Architecture (Markdown)](sources/01-roadmap-architecture.md)
+- [Current curriculum and module tree](sources/specifications/content-architecture/module-tree/foundational-knowledge.md)
 
 - [Website Architecture v1.1 (Markdown)](sources/website-architecture.md)
 
@@ -73,7 +73,7 @@ Database CI kiểm tra ba đường migration (database trống và nâng cấp 
 
 - [Thiết lập Supabase Local, DEV và Vercel Preview](engineering/be-01-auth-setup.md)
 - [Data runtime và kiểm thử BE-02.10](engineering/be-02.10-data-runtime.md)
-- [Bằng chứng và giới hạn BE-01](engineering/be-01-implementation-report.md)
+- [Lịch sử BE-01 — bằng chứng và giới hạn](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/be-01-implementation-report.md)
 
 ## Engineering & handoff
 
@@ -83,9 +83,9 @@ Database CI kiểm tra ba đường migration (database trống và nâng cấp 
 - [Implementation Status — execution queue](engineering/implementation-status.md)
 - [Mít — scheduled execution protocol](engineering/prompts/mit-scheduled-execution.md)
 - [Content Authoring Guide](engineering/content-authoring-guide.md)
-- [Mít — WEB-01 Implementation Prompt](engineering/prompts/web-01-implementation.md)
-- [WEB-01 Implementation Report](engineering/web-01-implementation-report.md)
-- [Mít — WEB-02 Implementation Prompt](engineering/prompts/web-02-implementation.md)
+- [Lịch sử WEB-01 — Implementation Prompt](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/prompts/web-01-implementation.md)
+- [Lịch sử WEB-01 — Implementation Report](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/web-01-implementation-report.md)
+- [Lịch sử WEB-02 — Implementation Prompt](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/prompts/web-02-implementation.md)
 
 Mít là primary developer; Codex hỗ trợ khi cần. Website là nội dung giảng dạy chi tiết; PDF kiến thức là summary. Tài liệu kiến trúc, đặc tả và hướng dẫn nội bộ chỉ lưu Markdown tại sources/ và engineering/. PDF dành riêng cho tài liệu kiến thức bài học.
 

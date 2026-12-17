@@ -155,4 +155,4 @@ Nếu gặp blocker kiến trúc, giới hạn môi trường hoặc dependency 
 
 ## 9. Handoff
 
-Tài liệu đọc trước khi code: AGENTS.md, sources/01-roadmap-architecture.md, sources/website-architecture.md, sources/web-01-implementation-spec.md, engineering/coding-conventions.md, engineering/content-authoring-guide.md, engineering/prompts/web-01-implementation.md. Các file này đủ để bắt đầu WEB-01; exact versions và kết quả prototype phải do implementation xác minh. Bản này là baseline bàn giao, không phải báo cáo đã hoàn thành code.
+Tài liệu đọc trước khi code: AGENTS.md, https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/sources/01-roadmap-architecture.md, sources/website-architecture.md, sources/web-01-implementation-spec.md, engineering/coding-conventions.md, engineering/content-authoring-guide.md, engineering/prompts/web-01-implementation.md. Các file này đủ để bắt đầu WEB-01; exact versions và kết quả prototype phải do implementation xác minh. Bản này là baseline bàn giao, không phải báo cáo đã hoàn thành code.

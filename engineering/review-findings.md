@@ -1,6 +1,6 @@
 # TesterLab — Review Findings Register
 
-Rolling engineering record. Latest audit: AUD-07, 2026-12-13 ICT, reviewed source dev `83852744b91863dd00a3009e84c73375d1df9c8e`; [audit report](audits/aud-07-integrated-acceptance.md). AUD-06 approved at 0f95517 (IG14 amended local full journeys + normal Hosted DEV smoke); AUD-05 approved at 3a01edd (TC01–TC17 and F19–F22 dispositions); AUD-04 approved at d3da1c2; AUD-03 approved at 41defe7; AUD-02 approved at 79ac050; AUD-01 reviewed dev `7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0`; SF01–SF12 subsequently approved at 17be5f7. Original Stage A audit at `c6b24d614942c7c813ff02825197b954942ad016` (PRs #15–18 merged, eight exact candidate/post-merge Website CI runs green). This register is the durable source of findings, not an execution queue. Actual execution authority is in [Implementation Status](implementation-status.md). No finding closes merely because a task is approved or its PR opened.
+Rolling engineering record. Latest audit: AUD-07, 2026-12-13 ICT, reviewed source dev `83852744b91863dd00a3009e84c73375d1df9c8e`; [audit report](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/audits/aud-07-integrated-acceptance.md). AUD-06 approved at 0f95517 (IG14 amended local full journeys + normal Hosted DEV smoke); AUD-05 approved at 3a01edd (TC01–TC17 and F19–F22 dispositions); AUD-04 approved at d3da1c2; AUD-03 approved at 41defe7; AUD-02 approved at 79ac050; AUD-01 reviewed dev `7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0`; SF01–SF12 subsequently approved at 17be5f7. Original Stage A audit at `c6b24d614942c7c813ff02825197b954942ad016` (PRs #15–18 merged, eight exact candidate/post-merge Website CI runs green). This register is the durable source of findings, not an execution queue. Actual execution authority is in [Implementation Status](implementation-status.md). No finding closes merely because a task is approved or its PR opened.
 
 ## 1. Stage A re-audit and dispositions (PO decision 2026-12-13 ICT)
 
@@ -62,7 +62,7 @@ Both findings are closed after [PR #19](https://github.com/dnk22/tester-roadmap/
 
 ## 3. AUD-01 findings (2026-12-13 ICT)
 
-Read-only source and Hosted DEV catalog/ledger audit. Reviewed SHA 7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0. No new execution admission; these are proposed dispositions for bounded Stage B–D work. See [AUD-01](audits/aud-01-shared-content-database-foundation.md) (commit c974d9c).
+Read-only source and Hosted DEV catalog/ledger audit. Reviewed SHA 7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0. No new execution admission; these are proposed dispositions for bounded Stage B–D work. See [AUD-01](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/audits/aud-01-shared-content-database-foundation.md) (commit c974d9c).
 
 | ID | Severity / classification | Status | Proposed owner / target | Gate |
 |---|---|---|---|---|
@@ -84,7 +84,7 @@ Evidence: [open_lesson migration](https://github.com/dnk22/tester-roadmap/blob/7
 
 ## 4. AUD-02 findings (2026-12-13 ICT)
 
-Static source/contract audit at a0b383ea5f116fdaf8c7b26511683818bcfb48c4. See [AUD-02](audits/aud-02-data-core-v2-indexeddb.md), commit 8183c1a. No new local or hosted testing. Proposed dispositions, not WEB-06.2 execution admission. Existing v1 is intentionally still active.
+Static source/contract audit at a0b383ea5f116fdaf8c7b26511683818bcfb48c4. See [AUD-02](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/audits/aud-02-data-core-v2-indexeddb.md), commit 8183c1a. No new local or hosted testing. Proposed dispositions, not WEB-06.2 execution admission. Existing v1 is intentionally still active.
 
 | ID | Severity / classification | Status | Proposed owner / target | Gate |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ Evidence: [pendingContract.ts](https://github.com/dnk22/tester-roadmap/blob/a0b3
 
 ## 5. AUD-03 findings (2026-12-13 ICT)
 
-Static source/contract audit at 94134021cbed3d8e31210a710f326ac630236f88. [AUD-03](audits/aud-03-quiz-practice-data-integration.md), commit 707b3c9. No new runtime defect reproduced; no SQL/browser execution or hosted changes. Proposed dispositions, Stage C remains DRAFT.
+Static source/contract audit at 94134021cbed3d8e31210a710f326ac630236f88. [AUD-03](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/audits/aud-03-quiz-practice-data-integration.md), commit 707b3c9. No new runtime defect reproduced; no SQL/browser execution or hosted changes. Proposed dispositions, Stage C remains DRAFT.
 
 | ID | Severity / classification | Status | Proposed owner / target | Gate |
 |---|---|---|---|---|
@@ -135,7 +135,7 @@ Evidence: [boundary model](https://github.com/dnk22/tester-roadmap/blob/94134021
 
 ## 6. AUD-04 findings (2026-12-13 ICT)
 
-Static source/contract audit at 31df9a6c8b73b0f0d1f98b2bd91dae37cdcf5494. [AUD-04](audits/aud-04-progress-publication-integration.md), commit 6fed031. No new active runtime defect reproduced; no SQL/browser execution or hosted changes. Proposed dispositions pending PP decisions and AUD-06 group admission.
+Static source/contract audit at 31df9a6c8b73b0f0d1f98b2bd91dae37cdcf5494. [AUD-04](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/audits/aud-04-progress-publication-integration.md), commit 6fed031. No new active runtime defect reproduced; no SQL/browser execution or hosted changes. Proposed dispositions pending PP decisions and AUD-06 group admission.
 
 | ID | Severity / classification | Status | Proposed owner / target | Gate |
 |---|---|---|---|---|
@@ -150,7 +150,7 @@ Evidence: [ENG-04 INT-06](https://github.com/dnk22/tester-roadmap/blob/31df9a6c8
 
 ### F16 — Publication lock alone does not guarantee a fresh read snapshot
 
-Evidence: [legacy get_progress_summary_impl STABLE](https://github.com/dnk22/tester-roadmap/blob/31df9a6c8b73b0f0d1f98b2bd91dae37cdcf5494/supabase/migrations/20261211182828_be02_history_analytics.sql#L34-L71), INT-07 CP22/23, [AUD-01](audits/aud-01-shared-content-database-foundation.md). Target current-state checks can race publication between client fetch and mutation, or multi-statement function may retain snapshot from before lock wait. Not an observed current defect. Resolve in .06.3: actual server-side expected schema/digest (revision as needed for paged reads), acquire shared lock before authoritative content reads with verified snapshot semantics (single consistent statement or suitable VOLATILE multi-read), exclusive apply and consistent publication-before-UID lock order, receipt-first current-state validation exceptions and valid old Account snapshot. Real two-session tests publication vs assignment/grade/practice/import/progress, expected check after wait, coherent old/new facts, no deadlock, no unauthorized writes, bank-only revision and cache invalidation. Close after integrated path inventory and evidence at .4; .5 verify. F08 primitive/integration remains linked, F16 adds snapshot/TOCTOU contract checks.
+Evidence: [legacy get_progress_summary_impl STABLE](https://github.com/dnk22/tester-roadmap/blob/31df9a6c8b73b0f0d1f98b2bd91dae37cdcf5494/supabase/migrations/20261211182828_be02_history_analytics.sql#L34-L71), INT-07 CP22/23, [AUD-01](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/audits/aud-01-shared-content-database-foundation.md). Target current-state checks can race publication between client fetch and mutation, or multi-statement function may retain snapshot from before lock wait. Not an observed current defect. Resolve in .06.3: actual server-side expected schema/digest (revision as needed for paged reads), acquire shared lock before authoritative content reads with verified snapshot semantics (single consistent statement or suitable VOLATILE multi-read), exclusive apply and consistent publication-before-UID lock order, receipt-first current-state validation exceptions and valid old Account snapshot. Real two-session tests publication vs assignment/grade/practice/import/progress, expected check after wait, coherent old/new facts, no deadlock, no unauthorized writes, bank-only revision and cache invalidation. Close after integrated path inventory and evidence at .4; .5 verify. F08 primitive/integration remains linked, F16 adds snapshot/TOCTOU contract checks.
 
 ### F17 — Historical Guest Import must not depend on current grading keys or retained full snapshots
 
@@ -158,11 +158,11 @@ Evidence: [BE-02 import migration](https://github.com/dnk22/tester-roadmap/blob/
 
 ### F18 — Publication must enforce version and byte constructibility, not just question counts
 
-Evidence: INT-07 CP13–15, INT-05 retention/byte caps, [Quiz schemas](https://github.com/dnk22/tester-roadmap/blob/31df9a6c8b73b0f0d1f98b2bd91dae37cdcf5494/website/src/features/quiz/core/quizSchemas.ts), [AUD-03](audits/aud-03-quiz-practice-data-integration.md). 200 x 16 KiB can exceed 2 MiB assignment cap before overhead. Publication count-only validation cannot ensure every required designated assignment constructible, and changed published lesson membership/count/rules requires module assessment version bump. Mechanical same-version key/type/ID/parent changes reject; review semantic vs cosmetic text/translation classification, cannot automate semantic understanding. Proposed PP11/12: deterministic worst-case bound for designated selections (largest required per lesson plus largest remaining distinct candidates), actual UTF8/JSON representation, validate complete final affected coverage, never silently reduce count/drop translations, reject unsafe state with actionable error. Test insufficient/archived pool, module coverage and version bump, stale dry run, same-version conflict vs reviewed presentation change, 200-question oversized case, valid bound, rollback bank revision unchanged and no-op replay. No live publication defect currently. Close after integrated dry-run/apply, assignment generator parity and .5 evidence; no cap change without PO review.
+Evidence: INT-07 CP13–15, INT-05 retention/byte caps, [Quiz schemas](https://github.com/dnk22/tester-roadmap/blob/31df9a6c8b73b0f0d1f98b2bd91dae37cdcf5494/website/src/features/quiz/core/quizSchemas.ts), [AUD-03](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/audits/aud-03-quiz-practice-data-integration.md). 200 x 16 KiB can exceed 2 MiB assignment cap before overhead. Publication count-only validation cannot ensure every required designated assignment constructible, and changed published lesson membership/count/rules requires module assessment version bump. Mechanical same-version key/type/ID/parent changes reject; review semantic vs cosmetic text/translation classification, cannot automate semantic understanding. Proposed PP11/12: deterministic worst-case bound for designated selections (largest required per lesson plus largest remaining distinct candidates), actual UTF8/JSON representation, validate complete final affected coverage, never silently reduce count/drop translations, reject unsafe state with actionable error. Test insufficient/archived pool, module coverage and version bump, stale dry run, same-version conflict vs reviewed presentation change, 200-question oversized case, valid bound, rollback bank revision unchanged and no-op replay. No live publication defect currently. Close after integrated dry-run/apply, assignment generator parity and .5 evidence; no cap change without PO review.
 
 ## 7. AUD-05 findings (2026-12-13 ICT)
 
-Static Git tree and selected source audit at 5107eb7c2cac580e93140b2b8cfc53f93321613a. [AUD-05](audits/aud-05-taxonomy-cutover-consumer-dependencies.md), commit 675339c. No full reference scan, build/browser test, external link audit or hosted change. Proposed dispositions, Stage D execution DRAFT.
+Static Git tree and selected source audit at 5107eb7c2cac580e93140b2b8cfc53f93321613a. [AUD-05](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/audits/aud-05-taxonomy-cutover-consumer-dependencies.md), commit 675339c. No full reference scan, build/browser test, external link audit or hosted change. Proposed dispositions, Stage D execution DRAFT.
 
 | ID | Severity / classification | Status | Proposed owner / target | Gate |
 |---|---|---|---|---|
@@ -185,7 +185,7 @@ Evidence: [demoCatalog.ts](https://github.com/dnk22/tester-roadmap/blob/5107eb7c
 
 ## 8. AUD-06 findings (2026-12-13 ICT)
 
-Git/CI source and read-only provider inspection; [AUD-06](audits/aud-06-integration-branch-execution-strategy.md), commit f66b1c4. No actual target replay, deployed browser validation, mutation or provisioning. F19–F22 dispositions approved by PO at 3a01edd; execution remains DRAFT. Proposed F23/F24 dispositions pending group approval.
+Git/CI source and read-only provider inspection; [AUD-06](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/audits/aud-06-integration-branch-execution-strategy.md), commit f66b1c4. No actual target replay, deployed browser validation, mutation or provisioning. F19–F22 dispositions approved by PO at 3a01edd; execution remains DRAFT. Proposed F23/F24 dispositions pending group approval.
 
 | ID | Severity / classification | Status | Proposed owner / target | Gate |
 |---|---|---|---|---|
@@ -212,7 +212,7 @@ IG01–IG17 agreed at 0f9551783cd574d7a6cd1de7e46746ca7e3e0b81; IG14 expressly a
 
 ## 9. AUD-07 finding (2026-12-13 ICT)
 
-Static acceptance planning audit. [AUD-07](audits/aud-07-integrated-acceptance.md) commit 99ade7a. Stage E scopes, F05 gate and F25 disposition approved by PO at 97c7a1c; no test run or hosted changes.
+Static acceptance planning audit. [AUD-07](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/audits/aud-07-integrated-acceptance.md) commit 99ade7a. Stage E scopes, F05 gate and F25 disposition approved by PO at 97c7a1c; no test run or hosted changes.
 
 | ID | Severity / classification | Status | Proposed owner / target | Gate |
 |---|---|---|---|---|
