@@ -1,0 +1,23 @@
+# Knowledge Summary & References Standard — CP-04
+
+CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules carried forward from PO-approved CP v2.1 and its shared-knowledge amendment; no new content, component, publication or execution authority. Read [CP index](README.md) and the admitted task scope.
+
+## Standing rules
+
+- CP-R04 Canonical Markdown Summary is a concise, standalone revision aid distilled from verified research: key concepts, relationships, essential conditions and memorable examples only as needed. It is not a second textbook or a copy of MDX. It must be intelligible without website or external links, and agree with detailed MDX.
+- CP-R05 No word/page/heading/card count quota or uniform length; keep Summary genuinely concise for quick recall, not artificially constrained to two pages; place extended explanations and examples in detailed MDX, not PDF. Respect renderer safety/layout and actual audience.
+
+## References (also applies to MDX)
+
+- REF-01: learner-facing end-of-lesson references in each MDX and Summary/PDF: prefer 2–3 useful sources, maximum 5 distinct URLs each; no quota padding or bundling URLs to evade the limit.
+- REF-02: prefer credible, accurate, relevant sources in the lesson language; use English when suitable local-language sources are unavailable. Reliability and relevance take precedence.
+- REF-03: prefer broad resources covering the lesson's core topic rather than one reference per subtopic. Research-source notes are optional internal working material when agents need them, not a mandatory separate artifact or learner-facing bibliography. Verify facts regardless.
+- REF-04: prefer sparse, contextual inline Markdown links for difficult concepts, material technical assertions (especially version/platform-specific behavior or non-obvious claims), or genuinely useful related reading. No mandatory citation density/count, citation after every paragraph, academic numbering or links merely to add evidence. Use descriptive anchor text; avoid repeated links and preserve readability. Inline links are distinct from the end-reference limit, not a loophole for link dumping. Do not remove essential factual verification.
+
+## Summary
+
+- SUM-01: Summary is a concise research-derived memory/quick-reference aid, not a complete teaching transcript. Retain approved core ideas and essential relationships/conditions; prefer short bullets/tables/diagrams where useful, representative examples only, no duplicate extended scenarios or repeated caveats. Keep intelligible on its own, no arbitrary page quota; detailed teaching belongs to web MDX.
+
+## Existing authority
+
+[Lesson PDF Pipeline](../../lesson-pdf-pipeline.md), [Media, References & PDF Resources](../media-references-pdf.md), [Versioning & Internationalization](../versioning-i18n.md). The CP workflow preserves formal knowledge approval and task-specific candidate-first exceptions.

@@ -171,3 +171,7 @@ Follow [CP-01–09 / CP-R01–12](../sources/specifications/content-architecture
 ## Question Production — PO-approved QP v1.0 (2026-12-17 ICT)
 
 Follow [QP index](../sources/specifications/content-architecture/question-production/README.md) and linked QP-01–06 standards for all explicitly admitted question authoring/refinement. Shared verified CP knowledge, taught lesson/objective alignment and no independent competing research. Canonical root question-bank/<domain>/<module>/<lesson>.json; existing schema, stable IDs/version, CA-03/06/08, SYNC-02 CLI and actual runtime contracts. Independent non-author educational QA and exact integrated technical/CI gates; no new engine/schema/validator. Existing separate PR/PO approval and guarded publication. Scope-specific evidence compact, no duplicate research notes or bank. This supersedes outdated CMS/physical-path examples only where conflicting with implemented and approved QI/QP rules; no hosted authority.
+
+## CP documentation organization v2.2 — 2026-12-17 ICT
+
+Use [Lesson Production index](../sources/specifications/content-architecture/lesson-production/README.md) and its role-specific standards for current CP assignments. This reorganizes the approved CP v2.1 rules and shared-knowledge amendment without changing CP-01–09, authoring requirements, existing approval exceptions, validation, or publication. The previous CP path remains a navigation entry and pinned historical revisions remain intact.
