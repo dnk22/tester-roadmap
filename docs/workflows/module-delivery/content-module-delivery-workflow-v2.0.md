@@ -13,6 +13,9 @@
     "CP-INDEX",
     "QP-INDEX",
     "PP-INDEX"
+  ],
+  "requires": [
+    "EXECUTION-GRAPH"
   ]
 }
 ```
@@ -28,7 +31,7 @@ PP-01 is required as an analysis within an admitted module even if no Practice i
 
 ## 2. One delivery unit
 
-One module development task, one deterministic branch (e.g. content/n02), one PR to dev by default. Mít sole parent owner/remote writer. Draft PR may be opened early; maintain compact CP/QP/PP checkpoints and coherent commits, pinned verified shared knowledge, stable identities and one writer per resource. MA v1.3 permits independent internal assignments/worktrees; no separate child PRs or parent claims, no overlapping writes. CP provides verified knowledge and actual stable lesson candidate; QP and PP may prepare independently from that handoff without waiting for Lesson merge, and neither depends on the other unless actual contract requires it. Return knowledge gaps to CP and assess downstream impact on semantic changes. No fabricated fixtures to conceal missing contracts. Review each stream independently on actual candidate, then integrated QA and final non-author review on exact combined candidate. No need to wait for per-stream PO acceptance before other in-scope work. Record actual limits, tests and model/delegation; no mandatory per-agent files.
+One module development task, one deterministic branch (e.g. content/n02), one PR to dev by default. Mít sole parent owner/remote writer. Draft PR may be opened early; maintain compact CP/QP/PP checkpoints and coherent commits, pinned verified shared knowledge, stable identities and one writer per resource. MA v1.3 permits independent internal assignments/worktrees; no separate child PRs or parent claims, no overlapping writes. CP provides verified knowledge and actual stable lesson candidate; QP and PP may prepare independently from that handoff without waiting for Lesson merge, and neither depends on the other unless actual contract requires it. Return knowledge gaps to CP and assess downstream impact on semantic changes using [GE-02](../development/execution-graph.md) and [LE-01](../development/verification-loop.md). Preserve valid checkpoints; no new workflow admission, required artifact or forced serial start order. No fabricated fixtures to conceal missing contracts. Review each stream independently on actual candidate, then integrated QA and final non-author review on exact combined candidate. No need to wait for per-stream PO acceptance before other in-scope work. Record actual limits, tests and model/delegation; no mandatory per-agent files.
 
 Only split out separately approved shared engine/architecture/database/component change with broad impact or a genuine independently reviewable blocking dependency; explain why, preserve existing parent, no routine split by workflow. Ordinary new module-specific Practice implementation remains in module PR when within current contracts. Separate PR exception is not permission to add new scope. If already claimed under prior delivery, reconcile actual branches/PRs/checkpoints at safe handoff, preserve validated work, avoid duplicate claims and do not close/delete/force-push existing work merely to adopt policy. For unclaimed N02 the new parent supersedes old three admissions.
 

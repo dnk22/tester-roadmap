@@ -72,6 +72,14 @@ When changing a rule, update its canonical source directly, keep its stable rule
 
 [Graph standard and resolver](workflows/development/documentation-graph.md) — stable document IDs, structured assignment routing and read-only revision-aware plans. Native AGENTS/skills and Execution State remain authoritative; no graph cache, no execution authority, no change to bootstrap or mandatory gates.
 
+## Verification and execution (LE-01 / GE-02)
+
+[Verification Loop](workflows/development/verification-loop.md) defines evidence, retries, stall, wait and exit. [Execution Graph](workflows/development/execution-graph.md) provides a coarse module checkpoint dependency template and selective impact review. Neither creates a second task lifecycle or authorizes execution.
+
+## Guardrails and evaluation (HE-05 / HE-06)
+
+[Executable Guardrails](workflows/development/executable-guardrails.md) defines structural CLI/Website CI checks, unchanged link-debt disclosure and manual review limits. [Harness Evaluation](workflows/development/harness-evaluation.md) defines static and observed metrics without telemetry or another schedule. Runtime acceptance requires actual evidence.
+
 ## Maintenance and revision identity
 
 - HE-01 (PO-approved 2026-12-17 ICT): root AGENTS.md is a pointer-first context router (AG-01–08, AG-R01–10), not a milestone log. Keep it concise (target 5–8 KB); do not append milestone decisions or duplicate specialized rules. Preserve current mandatory bootstrap, authorization and acceptance. The [pre-HE-01 entrypoint](https://github.com/dnk22/tester-roadmap/blob/a7d17a8acdadfca19ca5c84cb4110c679fe325bf/AGENTS.md) retains original approval/decision evidence; consult only for a relevant historical revision or unresolved authority, never as an active queue or a default mandatory read.

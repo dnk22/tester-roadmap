@@ -4,14 +4,15 @@ import {existsSync,lstatSync,readFileSync,realpathSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {resolve as pathResolve,sep} from "node:path";
 import {buildGraph,resolve,resolveTask,exportGraph,mermaid} from "./graph.mjs";
+import {readExecution,impact,guard,evaluate} from "./harness.mjs";
 const root=realpathSync(fileURLToPath(new URL("../../",import.meta.url)));
 const git=(...args)=>execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:32*1024*1024,stdio:["ignore","pipe","pipe"]});
 const fail=msg=>{throw new Error(msg);};
 function options(args){
   const [cmd,...rest]=args;
-  if(!["list","resolve","graph","validate"].includes(cmd))fail("Use list|resolve|graph|validate with --ref FULL_SHA or --worktree");
-  const o={cmd,nodes:[],skills:[],include:[],exclude:[]};
-  const fields={ref:"ref",format:"format",task:"task",workflow:"workflow",stage:"stage",role:"role",node:"nodes",skill:"skills",include:"include",exclude:"exclude"};
+  if(!["list","resolve","graph","validate","execution","guard","evaluate"].includes(cmd))fail("Use list|resolve|graph|validate|execution|guard|evaluate with --ref FULL_SHA or --worktree");
+  const o={cmd,nodes:[],skills:[],include:[],exclude:[],changed:[]};
+  const fields={ref:"ref",format:"format",task:"task",workflow:"workflow",stage:"stage",role:"role",node:"nodes",skill:"skills",include:"include",exclude:"exclude",changed:"changed",base:"base"};
   for(let i=0;i<rest.length;i++){
     const a=rest[i];if(a==="--worktree"){if(o.worktree)fail("Duplicate --worktree");o.worktree=true;continue;}
     const k=fields[a.slice(2)],v=rest[++i];if(!a.startsWith("--")||!k||!v||v.startsWith("--"))fail("Invalid option: "+a);
@@ -19,7 +20,9 @@ function options(args){
   }
   if(Boolean(o.ref)===Boolean(o.worktree))fail("Choose exactly one --ref FULL_SHA or --worktree");
   if(o.ref&&!/^[0-9a-f]{40}$/i.test(o.ref))fail("Execution ref must be full commit SHA");
-  if(o.worktree&&cmd==="resolve")fail("Execution plans require pinned --ref");
+  if(o.worktree&&["resolve","execution","evaluate"].includes(cmd))fail("Execution plans/evaluation require pinned --ref");
+  if(o.base&&(cmd!=="guard"||!o.ref||! /^[0-9a-f]{40}$/i.test(o.base)))fail("--base requires guard and full pinned SHAs");
+  if(o.changed.length&&cmd!=="execution")fail("--changed requires execution");
   if(cmd!=="resolve"&&(o.task||o.workflow||o.stage||o.role||o.nodes.length||o.skills.length||o.include.length||o.exclude.length))fail("Resolution arguments require resolve");
   const formats=cmd==="resolve"?["json","text"]:cmd==="graph"?["json","mermaid"]:["json"];
   if(o.format&&!formats.includes(o.format))fail("Unsupported format for "+cmd);
@@ -44,6 +47,20 @@ function snapshot(o){
 }
 function main(){
   const o=options(process.argv.slice(2)),s=snapshot(o),g=buildGraph(s.files,s.paths),rev=s.ref||"UNPINNED_WORKTREE";
+  if(o.cmd==="guard"||o.cmd==="evaluate"){
+    const baseline=o.base?snapshot({ref:o.base}):null;
+    const baseGraph=baseline?buildGraph(baseline.files,baseline.paths):null;
+    const result=guard(s,g,baseline,baseGraph);
+    const report=o.cmd==="evaluate"?evaluate(s,g,result):result;
+    console.log(JSON.stringify({revision:rev,base:baseline?.ref||null,...report},null,2));
+    return result.errors.length?1:0;
+  }
+  if(o.cmd==="execution"){
+    if(g.structuralErrors.length)fail(g.structuralErrors.join("\\n"));
+    const f=s.files.find(f=>f.path==="docs/workflows/development/execution-graph.md");
+    const plan=readExecution(f?.content,g);
+    console.log(JSON.stringify({revision:rev,...plan,...(o.changed.length?impact(plan,o.changed):{}),warning:"Advisory checkpoint dependencies; no status, authority or PASS inferred."},null,2));return 0;
+  }
   if(o.cmd==="validate"){console.log(JSON.stringify({revision:rev,nodes:g.nodes.size,errors:g.errors,warnings:g.warnings},null,2));return g.errors.length?1:0;}
   if(g.structuralErrors.length)fail(g.structuralErrors.join("\n"));
   if(o.cmd==="list"){console.log(JSON.stringify({revision:rev,nodes:exportGraph(g).nodes,warnings:[...g.warnings,...g.linkErrors.map(e=>e.path+": "+e.message)]},null,2));return 0;}
