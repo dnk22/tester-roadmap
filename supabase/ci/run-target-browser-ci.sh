@@ -151,26 +151,24 @@ cat > "$dir/bin/psql" <<'PSQL'
 set -euo pipefail
 [[ ${TESTERLAB_BROWSER_DB_CONTAINER:-} =~ ^supabase_db_testerlab-browser-[a-z0-9]{8}$ ]]
 [[ ${PGHOST:-} == 127.0.0.1 && ${PGPORT:-} == "$TESTERLAB_BROWSER_INTERNAL_PORT" ]]
-[[ ${PGUSER:-} == postgres ]]
-[[ ${PGDATABASE:-} == postgres || ${PGDATABASE:-} == testerlab_bank_ci ]]
+[[ ${PGUSER:-} == postgres && ${PGDATABASE:-} == postgres ]]
 [[ $# -eq 3 && $1 == -XAtqw && $2 == -v && $3 == ON_ERROR_STOP=1 ]]
 exec docker exec --user postgres -i -e "PGPASSWORD=${PGPASSWORD:-}" -e "PGOPTIONS=${PGOPTIONS:-}" \
-  "$TESTERLAB_BROWSER_DB_CONTAINER" psql -h 127.0.0.1 -p "$PGPORT" -U postgres -d "$PGDATABASE" "$@"
+  "$TESTERLAB_BROWSER_DB_CONTAINER" psql -h 127.0.0.1 -p "$PGPORT" -U postgres -d postgres "$@"
 PSQL
 chmod 700 "$dir/bin/psql"
 export PATH="$dir/bin:$PATH"
 
-# Clone only the freshly migrated disposable database, before Auth or REST
-# opens. The original empty stack remains unchanged for the browser journeys.
-pg_as_owner -c 'create database testerlab_bank_ci template postgres;'
+# Exercise the importer while REST/Auth are still closed. Supabase local
+# background sessions can prevent TEMPLATE clones; discard only this job's
+# private stack afterward so the real Auth/browser lane starts empty again.
 (
   cd website
   TESTERLAB_DISPOSABLE_BANK_CI=1 \
-    TESTERLAB_PUBLISH_DB_URL="postgresql://postgres@127.0.0.1:$internal_port/testerlab_bank_ci" \
+    TESTERLAB_PUBLISH_DB_URL="postgresql://postgres@127.0.0.1:$internal_port/postgres" \
     node tests/fixtures/wc-int-01/smoke-question-bank-import.mjs
 )
-pg_as_owner -c 'drop database testerlab_bank_ci;'
-cli stop
+cli stop --no-backup
 # Exercise the pinned default Auth/PostgREST stack, including the gateway
 # and Auth email transport. Its own health checks must all pass.
 if ! cli start > "$dir/start.log" 2>&1; then

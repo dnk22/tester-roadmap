@@ -10,8 +10,16 @@ assert.equal(process.env.TESTERLAB_DISPOSABLE_BANK_CI, "1");
 const url = new URL(process.env.TESTERLAB_PUBLISH_DB_URL);
 assert.match(
   url.href,
-  /^postgresql:\/\/postgres@127\.0\.0\.1:\d+\/testerlab_bank_ci$/u,
+  /^postgresql:\/\/postgres@127\.0\.0\.1:\d+\/(?:testerlab_bank_ci|postgres)$/u,
 );
+const database = url.pathname.slice(1);
+if (database === "postgres") {
+  assert.match(
+    process.env.TESTERLAB_BROWSER_DB_CONTAINER,
+    /^supabase_db_testerlab-browser-[a-z0-9]{8}$/u,
+  );
+  assert.equal(url.port, process.env.TESTERLAB_BROWSER_INTERNAL_PORT);
+}
 const revision = execFileSync("git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
 }).trim();
@@ -70,7 +78,7 @@ function sql(input) {
       PGHOST: "127.0.0.1",
       PGPORT: url.port,
       PGUSER: "postgres",
-      PGDATABASE: "testerlab_bank_ci",
+      PGDATABASE: database,
     },
   }).trim();
 }
@@ -100,7 +108,7 @@ try {
     "--questions",
     bankPath,
     "--target",
-    "local:" + url.port + "/testerlab_bank_ci",
+    "local:" + url.port + "/" + database,
     "--source-revision",
     revision,
     "--plan",
