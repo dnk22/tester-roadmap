@@ -53,6 +53,7 @@ const variants = [
     search: "Bài học",
     theme: "Giao diện",
     language: "Ngôn ngữ",
+    showPassword: "Hiện mật khẩu",
   },
   {
     locale: "en",
@@ -62,6 +63,7 @@ const variants = [
     search: "Lessons",
     theme: "Theme",
     language: "Language",
+    showPassword: "Show password",
   },
 ];
 const widths = [1440, 1280, 768, 390, 320];
@@ -69,6 +71,19 @@ const browser = await chromium.launch({
   executablePath: process.env.SMOKE_CHROMIUM || undefined,
   args: ["--no-sandbox"],
 });
+
+async function assertPasswordLabels(page, variant, path) {
+  const buttons = page.getByRole("button", {
+    name: variant.showPassword,
+    exact: true,
+    pressed: false,
+  });
+  assert.equal(
+    await buttons.count(),
+    path === "/register/" ? 2 : 1,
+    variant.prefix + path,
+  );
+}
 
 async function assertTitlePanel(page, customTitle, path) {
   const marker = page.locator("[data-tl-custom-page-title]");
@@ -272,6 +287,7 @@ try {
           authPage ? 0 : 1,
         );
         if (authPage) {
+          await assertPasswordLabels(page, v, path);
           assert.equal(await page.locator(".project-header").count(), 0);
           assert.equal(
             await page.locator(".continue-guest").getAttribute("href"),
@@ -530,12 +546,15 @@ try {
         prefix + path,
       );
     }
-  for (const prefix of ["", "/en"]) {
-    await page.goto(origin + prefix + "/learn/");
+  for (const v of variants) {
+    await page.goto(origin + v.prefix + "/learn/");
     assert.ok(await page.locator("main h1").innerText());
     assert.equal(await page.locator("noscript .section-links").count(), 1);
-    await page.goto(origin + prefix + "/login/");
-    assert.ok(await page.locator("[data-auth-submit]").isDisabled());
+    for (const path of ["/login/", "/register/"]) {
+      await page.goto(origin + v.prefix + path);
+      assert.ok(await page.locator("[data-auth-submit]").isDisabled());
+      await assertPasswordLabels(page, v, path);
+    }
   }
   for (const route of [...release.routes, ...release.englishRoutes]) {
     assert.equal(
