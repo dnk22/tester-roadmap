@@ -4,7 +4,10 @@
 ```json
 {
   "id": "DEV-WORKFLOW",
-  "kind": "workflow"
+  "kind": "workflow",
+  "requires": [
+    "VERIFICATION-LOOP"
+  ]
 }
 ```
 <!-- /docs-graph -->
@@ -101,3 +104,7 @@ Maintain [Review Findings Register](../../qa/review-findings.md) as durable audi
 - [CD authorization](../../cd/change-authorization-standard.md) and [CD operation](../../cd/corrective-operation-standard.md) govern Feature First, CD-R26, conditional L1/L2 admission, merge and retest handoff. Apply these gates before selecting, continuing or merging CD.
 - [QA-PATROL](../../qa/README.md) is separate product-quality observation, not development authority.
 - [Implementation Status](implementation-status.md) and pinned task approvals govern specific exceptions, including WC-HOSTED-01 (Codex only), N01 operator/corrective authority and historic Web Core group/cutover conditions. For an applicable exception not fully reproduced in the task record, consult its exact section in the [pre-HE-02 workflow](https://github.com/dnk22/tester-roadmap/blob/f4c7343ea0cddcb9de7b6eea38d7d55c1f44828e/docs/workflows/development/development-workflow.md) and the approved revision; do not re-admit completed work, apply an old exception globally or override a later explicit scoped amendment. Unresolved authority is a blocker.
+
+## Verification and structural checks
+
+Apply [LE-01 Verification Loop](verification-loop.md) at meaningful implementation/review checkpoints. [HE-05 Executable Guardrails](executable-guardrails.md) adds structural tests within the existing Website CI validate job; run applicable checks and verify exact candidate. It does not replace any product, Database CI, independent review or PO acceptance gate.

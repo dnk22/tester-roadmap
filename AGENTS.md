@@ -48,7 +48,7 @@ For each assignment resolve its exact approved revision, then load only applicab
 | QA-PATROL / corrective | [QA](docs/qa/README.md) / [CD](docs/cd/README.md); respect distinct authority, current gates and registers |
 | Publication / migration | [Publication](docs/publication/), [DEV sync](docs/publication/dev-content-publication-automation.md), [Migration](docs/data/dev-database-migration-pipeline.md), authorized runbook and target |
 
-For other work use the documentation index; load only applicable routes, not entire folders. Use [Documentation Graph](docs/workflows/development/documentation-graph.md) for L2/L3 context routing when available; manually resolve the same mandatory reads otherwise. Graph output is not authorization.
+For other work use the documentation index; load only applicable routes, not entire folders. Use [Documentation Graph](docs/workflows/development/documentation-graph.md) for L2/L3 context routing when available; manually resolve the same mandatory reads otherwise. Graph output is not authorization. For module checkpoint dependencies use [Execution Graph](docs/workflows/development/execution-graph.md); for other tasks use actual approved dependencies.
 
 ## AG-06 — Role & Skill Discovery
 
@@ -56,7 +56,7 @@ Before task admission/execution follow the protocol's action gate. Before delega
 
 ## AG-07 — Verification & Evidence
 
-Use task-specific acceptance, [Development Workflow](docs/workflows/development/development-workflow.md), applicable independent QA/review and existing test/CI gates. For affected UI follow the applicable design standards and actual browser/theme/viewport checks, including mandatory screenshots where specified. Report exact SHA, PR, checks, observed results, limits and next action in Vietnamese; source integration is not hosted acceptance.
+Use [Verification Loop](docs/workflows/development/verification-loop.md), task-specific acceptance, [Development Workflow](docs/workflows/development/development-workflow.md), applicable independent QA/review and existing test/CI gates. For affected UI follow the applicable design standards and actual browser/theme/viewport checks, including mandatory screenshots where specified. Report exact SHA, PR, checks, observed results, limits and next action in Vietnamese; source integration is not hosted acceptance.
 
 ## AG-08 — Stop & Escalation
 
