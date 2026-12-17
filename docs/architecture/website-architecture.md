@@ -116,7 +116,6 @@ tester-roadmap/
     agents/
     qa/
     cd/
-  engineering/           # stable operational entrypoints only
   .agents/skills/
   question-bank/
   scripts/
