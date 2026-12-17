@@ -1,0 +1,546 @@
+[
+  {
+    "question": {
+      "id": "n02-04-q01",
+      "lessonId": "newbie-n02-connection-quality",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiếu đo ghi “Độ trễ: 80 mili giây”. Bạn đã biết hai điểm đo. Cần hỏi thêm gì để biết con số này tính cho phần đường nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dung lượng cần truyền là bao nhiêu?"
+        },
+        {
+          "id": "b",
+          "content": "Máy mất bao lâu để mở tệp sau khi nhận đủ?"
+        },
+        {
+          "id": "c",
+          "content": "Mỗi giây máy nhận được bao nhiêu MB?"
+        },
+        {
+          "id": "d",
+          "content": "Đo một chiều hay tính cả lượt đi và về?"
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Độ trễ có thể được mô tả cho một chiều hoặc cả lượt đi và về. Số đo cần đi cùng các điểm đo và chiều đo để so sánh đúng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chất lượng kết nối và lỗi mạng",
+          "url": "/learn/newbie/internet-networking/connection-quality/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-04-q02",
+      "lessonId": "newbie-n02-connection-quality",
+      "type": "SINGLE_CHOICE",
+      "content": "Một tệp 12 MB được truyền đều với tốc độ 3 MB/s. Nếu chỉ tính lúc truyền nội dung tệp, thời gian xấp xỉ là bao lâu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "9 giây"
+        },
+        {
+          "id": "b",
+          "content": "4 giây"
+        },
+        {
+          "id": "c",
+          "content": "15 giây"
+        },
+        {
+          "id": "d",
+          "content": "36 giây"
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Mỗi giây truyền được 3 MB nên 12 MB cần khoảng 12 chia 3, tức 4 giây. Thời gian chuẩn bị và mở tệp chưa được tính vào đây.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chất lượng kết nối và lỗi mạng",
+          "url": "/learn/newbie/internet-networking/connection-quality/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-04-q03",
+      "lessonId": "newbie-n02-connection-quality",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả nhận định đúng khi một đường truyền chuyển được nhiều MB mỗi giây sau khi bắt đầu gửi tệp.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Độ trễ của đường truyền vẫn có thể lớn."
+        },
+        {
+          "id": "b",
+          "content": "Thời gian chờ nhận phản hồi đầu tiên phải ngắn."
+        },
+        {
+          "id": "c",
+          "content": "Tệp lớn hơn cần lâu hơn nếu tốc độ truyền giữ nguyên."
+        },
+        {
+          "id": "d",
+          "content": "Tốc độ truyền cho biết cả thời gian ứng dụng mở tệp."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "c"
+      ],
+      "explanation": "Tốc độ cho biết lượng dữ liệu chuyển được trong một đơn vị thời gian. Nó không đo độ trễ hay thời gian ứng dụng xử lý tệp sau khi nhận đủ dữ liệu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chất lượng kết nối và lỗi mạng",
+          "url": "/learn/newbie/internet-networking/connection-quality/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-04-q04",
+      "lessonId": "newbie-n02-connection-quality",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn bấm Tải lúc 8:00:00, thấy thanh tiến trình thay đổi lúc 8:00:03 và mở được tệp lúc 8:00:09. Cách ghi nào đúng với bằng chứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Từ lúc bấm đến lúc mở được tệp là 9 giây."
+        },
+        {
+          "id": "b",
+          "content": "Độ trễ mạng của lần tải này là 3 giây."
+        },
+        {
+          "id": "c",
+          "content": "Nội dung tệp được truyền trong đúng 6 giây."
+        },
+        {
+          "id": "d",
+          "content": "Máy chủ đã xử lý tệp trong đúng 3 giây."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Đồng hồ cho biết thời gian giữa các dấu hiệu trên màn hình. Chúng chưa tách được thời gian truyền qua mạng với thời gian xử lý ở hai phía.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chất lượng kết nối và lỗi mạng",
+          "url": "/learn/newbie/internet-networking/connection-quality/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-04-q05",
+      "lessonId": "newbie-n02-connection-quality",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả cách giúp so sánh việc tải tệp trên hai đường truyền.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng hai tệp có cùng tên nhưng khác dung lượng."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ ghi lượt tải thành công nhanh nhất của mỗi bên."
+        },
+        {
+          "id": "c",
+          "content": "Dùng cùng tệp, máy và phiên bản ứng dụng."
+        },
+        {
+          "id": "d",
+          "content": "Đo nhiều lượt với cùng mốc bắt đầu và kết thúc."
+        }
+      ],
+      "correctAnswers": [
+        "c",
+        "d"
+      ],
+      "explanation": "Cùng tệp và cùng điều kiện giúp hạn chế chênh lệch ngoài yếu tố đang so sánh. Giữ kết quả từng lượt còn giúp phát hiện những lần chậm hoặc gián đoạn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chất lượng kết nối và lỗi mạng",
+          "url": "/learn/newbie/internet-networking/connection-quality/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-04-q06",
+      "lessonId": "newbie-n02-connection-quality",
+      "type": "SINGLE_CHOICE",
+      "content": "Bình thường làm mới lịch mất 1 đến 2 giây. Ba lượt cùng điều kiện hôm nay mất 6, 7 và 6 giây, đều có lịch mới. Nhận xét nào sát nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kết nối đã bị ngắt ba lần liên tiếp."
+        },
+        {
+          "id": "b",
+          "content": "Các lượt đều chậm hơn bình thường nhưng vẫn thành công."
+        },
+        {
+          "id": "c",
+          "content": "Lịch đã hiện nên thời gian vẫn ở mức bình thường."
+        },
+        {
+          "id": "d",
+          "content": "Dịch vụ lịch mất 6 đến 7 giây để xử lý mỗi yêu cầu."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "So với mốc 1 đến 2 giây, cả ba lượt đều chậm và khá gần nhau. Khoảng thời gian từ khi bấm đến lúc có lịch mới chưa cho biết riêng dịch vụ mất bao lâu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chất lượng kết nối và lỗi mạng",
+          "url": "/learn/newbie/internet-networking/connection-quality/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-04-q07",
+      "lessonId": "newbie-n02-connection-quality",
+      "type": "SINGLE_CHOICE",
+      "content": "Ba lượt làm mới lần lượt cho kết quả: có lịch mới sau 1 giây, báo lỗi sau 8 giây, có lịch mới sau 2 giây. Báo cáo “trung bình tải thành công trong 1,5 giây” bỏ sót điều gì quan trọng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nguyên nhân khiến máy chủ ngừng hoạt động."
+        },
+        {
+          "id": "b",
+          "content": "Thời điểm toàn bộ mạng bị ngắt."
+        },
+        {
+          "id": "c",
+          "content": "Tốc độ truyền tệp của cả ba lượt."
+        },
+        {
+          "id": "d",
+          "content": "Một lượt không nhận được lịch mới và thời gian chờ báo lỗi."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Trung bình hai lượt thành công không thể hiện lượt thất bại xen giữa. Cần ghi cả kết quả lẫn thời gian của từng lượt, không suy đoán nguyên nhân.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chất lượng kết nối và lỗi mạng",
+          "url": "/learn/newbie/internet-networking/connection-quality/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-04-q08",
+      "lessonId": "newbie-n02-connection-quality",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng chỉ cập nhật lịch khi bấm Làm mới. Trong lúc máy mất mạng, lớp chuyển từ phòng B sang C. Khi mạng trở lại, máy vẫn hiện B. Bước nào kiểm tra đúng yêu cầu phục hồi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi lỗi ngay vì màn hình chưa chuyển sang C."
+        },
+        {
+          "id": "b",
+          "content": "Đợi lịch tự đổi dù chưa bấm Làm mới."
+        },
+        {
+          "id": "c",
+          "content": "Bấm Làm mới rồi đối chiếu với phòng C."
+        },
+        {
+          "id": "d",
+          "content": "Mở bản lịch đã lưu và kiểm tra vẫn thấy B."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Ứng dụng yêu cầu thao tác thủ công. Chỉ thấy bản B trước khi bấm chưa phải bằng chứng có lỗi; phải kiểm tra kết quả sau thao tác quy định.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chất lượng kết nối và lỗi mạng",
+          "url": "/learn/newbie/internet-networking/connection-quality/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-04-q09",
+      "lessonId": "newbie-n02-connection-quality",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả bằng chứng cần ghi để kiểm tra yêu cầu “tự cập nhật trong 10 giây sau khi có mạng, không cần bấm”. Lịch trên dịch vụ đã đổi từ B sang C trong lúc máy mất mạng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mốc có mạng trở lại và mốc máy hiện C, hoặc kết quả khi hết 10 giây."
+        },
+        {
+          "id": "b",
+          "content": "Thời gian hiện C sau khi người thử bấm Làm mới."
+        },
+        {
+          "id": "c",
+          "content": "Ảnh lịch B chụp trước khi mất mạng thay cho kết quả sau khi có mạng."
+        },
+        {
+          "id": "d",
+          "content": "Việc người thử không thao tác trong khoảng chờ cập nhật."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "d"
+      ],
+      "explanation": "Cần đối chiếu dữ liệu mới, thời hạn và điều kiện tự động. Nếu bấm Làm mới, bạn không còn biết ứng dụng có tự phục hồi đúng hạn hay không.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chất lượng kết nối và lỗi mạng",
+          "url": "/learn/newbie/internet-networking/connection-quality/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-04-q10",
+      "lessonId": "newbie-n02-connection-quality",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau khi bấm Đặt chỗ, bạn thấy “Hết thời gian chờ”. Riêng thông báo này cho biết điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ứng dụng đã chờ đến giới hạn mà chưa có kết quả cần thiết."
+        },
+        {
+          "id": "b",
+          "content": "Dịch vụ đã từ chối yêu cầu đặt chỗ của bạn."
+        },
+        {
+          "id": "c",
+          "content": "Máy đã mất kết nối từ trước lúc bạn bấm."
+        },
+        {
+          "id": "d",
+          "content": "Dịch vụ đã hủy việc xử lý ngay khi thông báo hiện ra."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Hết thời gian chờ mô tả giới hạn chờ của ứng dụng. Nó không xác định nguyên nhân hay cho biết yêu cầu đã được xử lý đến đâu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chất lượng kết nối và lỗi mạng",
+          "url": "/learn/newbie/internet-networking/connection-quality/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-04-q11",
+      "lessonId": "newbie-n02-connection-quality",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả nhận định đúng khi ứng dụng hết thời gian chờ xác nhận đặt chỗ và bạn chưa kiểm tra lại danh sách.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dịch vụ phải xóa lượt đặt khi máy khách ngừng chờ."
+        },
+        {
+          "id": "b",
+          "content": "Yêu cầu có thể chưa đến được dịch vụ."
+        },
+        {
+          "id": "c",
+          "content": "Dịch vụ có thể đã lưu nhưng xác nhận về quá muộn."
+        },
+        {
+          "id": "d",
+          "content": "Nếu đã lưu, xác nhận phải về trước khi hết thời gian chờ."
+        }
+      ],
+      "correctAnswers": [
+        "b",
+        "c"
+      ],
+      "explanation": "Không nhận được xác nhận đúng hạn có thể xảy ra cả trước lẫn sau khi dịch vụ lưu. Muốn biết có chỗ hay chưa, cần đối chiếu với trạng thái mới của đúng lượt đặt.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chất lượng kết nối và lỗi mạng",
+          "url": "/learn/newbie/internet-networking/connection-quality/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-04-q12",
+      "lessonId": "newbie-n02-connection-quality",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau khi đặt chỗ báo hết thời gian chờ, bạn chỉ xem được danh sách đã lưu trước lúc đặt. Cách nào giảm nguy cơ tạo hai lượt đặt cho cùng buổi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đặt lại vì danh sách cũ chưa có tên buổi này."
+        },
+        {
+          "id": "b",
+          "content": "Đổi sang máy khác rồi đặt ngay cho cùng tài khoản."
+        },
+        {
+          "id": "c",
+          "content": "Làm mới danh sách đúng tài khoản, đối chiếu buổi đặt trước khi quyết định."
+        },
+        {
+          "id": "d",
+          "content": "Đợi thông báo biến mất rồi gửi lại cùng yêu cầu."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Bản cũ không thể xác nhận kết quả vừa rồi. Nếu danh sách mới chưa cho biết rõ trạng thái, hãy giữ lại bằng chứng và làm theo hướng dẫn của nhóm trước khi thử lại.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chất lượng kết nối và lỗi mạng",
+          "url": "/learn/newbie/internet-networking/connection-quality/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

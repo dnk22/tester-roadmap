@@ -1,0 +1,500 @@
+[
+  {
+    "question": {
+      "id": "n02-02-q01",
+      "lessonId": "newbie-n02-addresses-connection",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong địa chỉ minh họa lich.example:8443, phần nào là tên miền?",
+      "options": [
+        {
+          "id": "a",
+          "content": "8443"
+        },
+        {
+          "id": "b",
+          "content": "lich"
+        },
+        {
+          "id": "c",
+          "content": "lich.example"
+        },
+        {
+          "id": "d",
+          "content": "lich.example:8443"
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Tên miền ở đây gồm cả hai phần nối bằng dấu chấm. Số 8443 phía sau dấu hai chấm là cổng, không thuộc tên miền.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Địa chỉ và điểm kết nối",
+          "url": "/learn/newbie/internet-networking/addresses-connection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-02-q02",
+      "lessonId": "newbie-n02-addresses-connection",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm thử nghiệm ghi “Tra cứu lich.example, nhận được địa chỉ IP 192.0.2.24”. Trong bước này, DNS giúp làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tìm địa chỉ IP ứng với tên đã cho."
+        },
+        {
+          "id": "b",
+          "content": "Xác nhận phiên bản lịch trên máy đích."
+        },
+        {
+          "id": "c",
+          "content": "Chọn cổng của bản lịch dùng để thử."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm tra quyền xem lịch của người dùng."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Trong ví dụ này, máy dùng DNS để tìm địa chỉ từ tên miền. Việc tra cứu không thay cho bước liên lạc với ứng dụng lịch.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Địa chỉ và điểm kết nối",
+          "url": "/learn/newbie/internet-networking/addresses-connection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-02-q03",
+      "lessonId": "newbie-n02-addresses-connection",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả nhận định có căn cứ. Một tên miền cho kết quả tra cứu là 192.0.2.24 ở lượt đầu và 192.0.2.25 ở lượt sau.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Một trong hai lần tra cứu bị lỗi."
+        },
+        {
+          "id": "b",
+          "content": "Cả hai địa chỉ có thể cùng phục vụ một tên miền."
+        },
+        {
+          "id": "c",
+          "content": "Lượt sau chuyển sang bản lịch chính thức."
+        },
+        {
+          "id": "d",
+          "content": "Cần thêm thông tin để biết đã vào đúng môi trường chưa."
+        }
+      ],
+      "correctAnswers": [
+        "b",
+        "d"
+      ],
+      "explanation": "Một tên miền có thể ứng với nhiều địa chỉ IP. Chỉ hai kết quả tra cứu khác nhau chưa đủ để kết luận sai môi trường hoặc có lỗi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Địa chỉ và điểm kết nối",
+          "url": "/learn/newbie/internet-networking/addresses-connection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-02-q04",
+      "lessonId": "newbie-n02-addresses-connection",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau khi ứng dụng tìm được địa chỉ IP của dịch vụ lịch qua DNS, màn hình vẫn chưa có dữ liệu. Điều nào còn cần bằng chứng riêng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ứng dụng có tên miền để tra cứu."
+        },
+        {
+          "id": "b",
+          "content": "Lần tra cứu này có kết quả."
+        },
+        {
+          "id": "c",
+          "content": "Ứng dụng có địa chỉ IP để liên lạc."
+        },
+        {
+          "id": "d",
+          "content": "Dịch vụ đã trả về lịch theo yêu cầu."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Tìm được địa chỉ chỉ giúp xác định nơi có thể liên lạc. Muốn nói đã nhận lịch cần có bằng chứng từ chính lần lấy lịch.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Địa chỉ và điểm kết nối",
+          "url": "/learn/newbie/internet-networking/addresses-connection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-02-q05",
+      "lessonId": "newbie-n02-addresses-connection",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai dịch vụ trên cùng một địa chỉ IP, dùng cùng cách truyền dữ liệu, nhận liên lạc ở 8443 và 9443. Hai số này giúp phân biệt điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai máy tính trong mạng"
+        },
+        {
+          "id": "b",
+          "content": "Hai điểm nhận trên máy"
+        },
+        {
+          "id": "c",
+          "content": "Hai tài khoản đăng nhập"
+        },
+        {
+          "id": "d",
+          "content": "Hai kết quả tra cứu tên miền"
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Cổng là điểm liên lạc được đánh số. Hai dịch vụ có thể dùng hai cổng khác nhau ngay cả khi địa chỉ IP giống nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Địa chỉ và điểm kết nối",
+          "url": "/learn/newbie/internet-networking/addresses-connection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-02-q06",
+      "lessonId": "newbie-n02-addresses-connection",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả chi tiết có thể xác nhận là khác với cấu hình được cấp. Phiếu thử ghi lich.example:8443, còn ảnh chụp cấu hình ghi lichcu.example:9443.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tên miền được dùng"
+        },
+        {
+          "id": "b",
+          "content": "Địa chỉ IP mà DNS trả về"
+        },
+        {
+          "id": "c",
+          "content": "Thiết bị chạy ứng dụng"
+        },
+        {
+          "id": "d",
+          "content": "Số cổng được dùng"
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "d"
+      ],
+      "explanation": "So sánh hai chuỗi cho thấy khác cả tên miền lẫn cổng. Chúng không ghi thiết bị hay kết quả tra cứu nên chưa biết địa chỉ IP có khác nhau không.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Địa chỉ và điểm kết nối",
+          "url": "/learn/newbie/internet-networking/addresses-connection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-02-q07",
+      "lessonId": "newbie-n02-addresses-connection",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm quy định lich.example:8443 dùng cho tuần này, còn lich.example:9443 dùng cho tuần trước. Ảnh chụp ghi lich.example:9443, giao diện giống hệt nhưng thiếu ca trực vừa thêm. Bạn nên ghi nhận gì trước?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bản tuần này đã làm mất ca trực vừa thêm."
+        },
+        {
+          "id": "b",
+          "content": "Hai bản dùng chung dữ liệu vì có cùng tên miền."
+        },
+        {
+          "id": "c",
+          "content": "Cổng trong ảnh ứng với bản tuần trước."
+        },
+        {
+          "id": "d",
+          "content": "Dữ liệu tuần này đã được lưu ở cả hai bản."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Bảng đối chiếu của nhóm cho biết ý nghĩa từng cổng trong lần thử này. Giao diện giống nhau không chứng minh hai bản có cùng dữ liệu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Địa chỉ và điểm kết nối",
+          "url": "/learn/newbie/internet-networking/addresses-connection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-02-q08",
+      "lessonId": "newbie-n02-addresses-connection",
+      "type": "SINGLE_CHOICE",
+      "content": "Một dự án mới cũng dùng cổng 8443. Cần dựa vào đâu để nhận biết địa chỉ dành cho kiểm thử của dự án này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tên máy và cổng trong hướng dẫn của dự án mới"
+        },
+        {
+          "id": "b",
+          "content": "Số cổng dùng cho bản thử ở dự án cũ"
+        },
+        {
+          "id": "c",
+          "content": "Tên miền trên ảnh giao diện của dự án cũ"
+        },
+        {
+          "id": "d",
+          "content": "Tên miền ghi trên bản lịch đang dùng chính thức"
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Nhóm có thể chọn các cổng khác nhau cho từng môi trường. Riêng số 8443 không mang nghĩa “dành cho kiểm thử”.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Địa chỉ và điểm kết nối",
+          "url": "/learn/newbie/internet-networking/addresses-connection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-02-q09",
+      "lessonId": "newbie-n02-addresses-connection",
+      "type": "SINGLE_CHOICE",
+      "content": "Trình duyệt chạy trực tiếp trên điện thoại dùng địa chỉ localhost:8443. Máy tính bên cạnh cũng đang dùng chung Wi-Fi. localhost trong lần này chỉ đâu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Máy tính bên cạnh"
+        },
+        {
+          "id": "b",
+          "content": "Điểm phát Wi-Fi"
+        },
+        {
+          "id": "c",
+          "content": "Máy chủ lịch của trường"
+        },
+        {
+          "id": "d",
+          "content": "Chính điện thoại"
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "localhost chỉ thiết bị đang chạy trình duyệt trong ví dụ này. Dùng chung Wi-Fi không biến hai thiết bị thành một.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Địa chỉ và điểm kết nối",
+          "url": "/learn/newbie/internet-networking/addresses-connection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-02-q10",
+      "lessonId": "newbie-n02-addresses-connection",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả nhận xét đúng. Bản lịch mẫu chỉ chạy trên máy tính của Mai. Trình duyệt trên máy đó mở được localhost:8443, còn trình duyệt trên máy tính của Hà thì không.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hà đã thử đúng bản lịch của Mai vì gõ cùng địa chỉ."
+        },
+        {
+          "id": "b",
+          "content": "Mỗi trình duyệt đang tìm dịch vụ trên chính máy mình."
+        },
+        {
+          "id": "c",
+          "content": "Kết quả của Hà chưa cho biết bản lịch trên máy Mai đã dừng."
+        },
+        {
+          "id": "d",
+          "content": "Hai máy cùng cổng nên phải nhận được cùng kết quả."
+        }
+      ],
+      "correctAnswers": [
+        "b",
+        "c"
+      ],
+      "explanation": "Cùng một chuỗi localhost nhưng máy gọi khác nhau thì đích cũng khác. Kết quả trên máy Hà không phải phép kiểm tra bản đang chạy trên máy Mai.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Địa chỉ và điểm kết nối",
+          "url": "/learn/newbie/internet-networking/addresses-connection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-02-q11",
+      "lessonId": "newbie-n02-addresses-connection",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn cần kiểm tra bản lịch được nhóm cho phép trên điện thoại. Phiếu thử chỉ ghi localhost:8443 dùng trên máy của người viết. Thông tin nào cần xin thêm?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ảnh màn hình máy tính khi tải lịch thành công"
+        },
+        {
+          "id": "b",
+          "content": "Địa chỉ được cấp cho điện thoại, gồm tên máy và cổng"
+        },
+        {
+          "id": "c",
+          "content": "Giờ bắt đầu chạy bản lịch trên máy tính"
+        },
+        {
+          "id": "d",
+          "content": "Tên mạng Wi-Fi mà người viết đã dùng"
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Cần địa chỉ được nhóm xác nhận cho đúng thiết bị và môi trường. Ảnh, giờ chạy hoặc tên Wi-Fi không cho biết điện thoại phải liên lạc với điểm nào.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Địa chỉ và điểm kết nối",
+          "url": "/learn/newbie/internet-networking/addresses-connection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
