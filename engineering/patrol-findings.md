@@ -1,6 +1,6 @@
 # QA-PATROL — Unified Findings Register v2.0
 
-Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read current [finding management](../sources/specifications/quality-patrol/finding-management-standard.md) and [evidence](../sources/specifications/quality-patrol/finding-evidence-standard.md). BUG (QA-0001–) and CR (CR-0001–), one Mít writer. This is evidence and proposals, not task admission. Architecture register on dev remains separate. Historical Bug IDs and original text are preserved below; new metadata is initial triage only, not a fresh retest. Latest deployed behavior for legacy entries is unverified at migration. No CRs have been fabricated or seeded.
+Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read current [finding management](../docs/qa/finding-management-standard.md) and [evidence](../docs/qa/finding-evidence-standard.md). BUG (QA-0001–) and CR (CR-0001–), one Mít writer. This is evidence and proposals, not task admission. Architecture register on dev remains separate. Historical Bug IDs and original text are preserved below; new metadata is initial triage only, not a fresh retest. Latest deployed behavior for legacy entries is unverified at migration. No CRs have been fabricated or seeded.
 
 ## Existing findings — migrated from legacy Bug Register
 
