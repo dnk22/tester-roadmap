@@ -51,6 +51,10 @@ Global guardrails apply unless a PO-approved scoped exception explicitly permits
 
 When changing a rule, update its canonical source directly, keep its stable rule ID, replace superseded wording, verify consumers and active-task impact, and retain immutable approval/evidence. Do not append full decisions across documents. The [pre-HE-02 tree](https://github.com/dnk22/tester-roadmap/tree/f4c7343ea0cddcb9de7b6eea38d7d55c1f44828e/docs) remains retrievable for exact historical decisions; no default historical read or new task admission. HE-02 does not change mandatory bootstrap, execution state, authority, model policy, acceptance or schedule.
 
+## Execution state (HE-03)
+
+[Implementation Status](workflows/development/implementation-status.md) is the sole compact task index; [task records and ES rules](workflows/development/tasks/README.md) govern checkpoint/evidence, atomic metadata writes and compaction. Historical terminal evidence is pinned in Git, not a second queue. HE-03 preserves all Task IDs/statuses, approvals, ownership, dependencies and scheduler cadence. Runtime eligibility and actual evidence remain mandatory.
+
 ## Maintenance and revision identity
 
 - HE-01 (PO-approved 2026-12-17 ICT): root AGENTS.md is a pointer-first context router (AG-01–08, AG-R01–10), not a milestone log. Keep it concise (target 5–8 KB); do not append milestone decisions or duplicate specialized rules. Preserve current mandatory bootstrap, authorization and acceptance. The [pre-HE-01 entrypoint](https://github.com/dnk22/tester-roadmap/blob/a7d17a8acdadfca19ca5c84cb4110c679fe325bf/AGENTS.md) retains original approval/decision evidence; consult only for a relevant historical revision or unresolved authority, never as an active queue or a default mandatory read.
