@@ -1,0 +1,138 @@
+---
+kind: "lesson"
+id: "newbie-n02-addresses-connection"
+slug: "addresses-connection"
+title: "Địa chỉ và điểm kết nối"
+description: "Đọc tên miền, địa chỉ IP và cổng trong thông tin môi trường thử; hiểu vì sao cùng tên localhost có thể chỉ hai máy khác nhau."
+order: 2
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n02"
+version: 1
+estimatedMinutes: 9
+difficulty: "beginner"
+references:
+  - title: "How the web works"
+    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-17"
+  - title: "Port"
+    url: "https://developer.mozilla.org/en-US/docs/Glossary/Port"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-17"
+  - title: "Localhost names (RFC 6761, mục 6.3)"
+    url: "https://www.rfc-editor.org/rfc/rfc6761.html#section-6.3"
+    provider: "IETF"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "optional"
+    verifiedAt: "2026-12-17"
+---
+
+import Term from "../../../../../features/learning/Term.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+
+Nhóm gửi cho bạn hai thông tin: **môi trường thử lịch học** và `lich.example:8443`. Bạn thấy ứng dụng đang dùng `lich.example:8444`. Chỉ lệch một chữ số ở cuối có đáng hỏi lại không?
+
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
+
+- Đọc tên miền và số cổng trong địa chỉ được cấp.
+- Phân biệt địa chỉ IP với tên miền và giải thích vai trò của DNS.
+- Xác định đích của localhost khi đổi thiết bị thử.
+
+</LearningBlock>
+
+## Đọc địa chỉ từ trái sang phải
+
+Các địa chỉ trong bài là **ví dụ giả định để đọc**, không phải nơi bạn cần truy cập. Ta chỉ xét phần tên hoặc địa chỉ máy kèm số cổng trong thông tin cấu hình được cấp.
+
+Hãy bắt đầu bằng một tòa nhà có nhiều phòng tiếp nhận. Biết tòa nhà giúp bạn đi đúng nơi. Để giao hồ sơ đúng bộ phận, bạn còn cần biết phòng nhận. Trên mạng, hai câu hỏi tương tự là **đi đến địa chỉ nào** và **giao dữ liệu cho nơi nhận nào tại đó**.
+
+Với `lich.example:8443`, phần trước dấu hai chấm là `lich.example`. Đây là <Term term="domain name" gloss="tên miền" locale="vi" />, một tên mà người dùng có thể đọc và ghi nhớ. Phần sau là số cổng `8443`. Ta sẽ quay lại con số này sau khi tìm hiểu cách dùng tên để tìm đích.
+
+### Máy dùng tên hay dùng số?
+
+Giả sử bạn tìm một người trong danh bạ. Bạn chọn tên, điện thoại dùng số để gọi. Tương tự, khi bạn cung cấp một tên miền, ứng dụng cần tìm địa chỉ số để liên lạc qua mạng.
+
+<Term term="IP address" gloss="địa chỉ IP" locale="vi" /> là địa chỉ dùng để
+chuyển dữ liệu qua mạng. Chẳng hạn, `192.0.2.24` là một ví dụ về cách viết địa
+chỉ IP bằng bốn nhóm số phân cách bằng dấu chấm. Địa chỉ IP còn có dạng khác,
+nên bạn không cần học thuộc mẫu bốn nhóm số để hiểu vai trò của nó.
+
+<Term term="Domain Name System (DNS)" gloss="hệ thống tên miền" locale="vi" />
+giúp tra cứu thông tin theo tên. Trong ví dụ này, ứng dụng cần tìm địa chỉ IP
+tương ứng với `lich.example`.
+
+1. Ứng dụng cần liên lạc với nơi có tên `lich.example`.
+2. Hệ thống tra cứu trả về một địa chỉ IP, giả sử là `192.0.2.24`.
+3. Ứng dụng có thể dùng địa chỉ đó cùng cổng được cấp để thử liên lạc với dịch vụ lịch.
+
+Giống như việc tìm thấy số điện thoại chưa có nghĩa là người kia đã nhấc máy, **tra được địa chỉ chưa có nghĩa là dịch vụ đã trả lời**. Nếu tên không tra được, quá trình dùng tên có thể dừng ngay ở bước tìm địa chỉ. Nếu đã có địa chỉ mà lịch không tải, bạn cần thêm bằng chứng để biết điều gì xảy ra tiếp theo.
+
+### Một tên có luôn ứng với một địa chỉ?
+
+Một dịch vụ lớn có thể chạy ở nhiều nơi. Cùng một tên miền có thể cho nhiều địa chỉ IP, hoặc trả về địa chỉ khác nhau tùy nơi tra cứu. Vì thế, thấy hai địa chỉ khác nhau chưa đủ để kết luận một máy vào nhầm môi trường.
+
+Ngược lại, địa chỉ IP khớp cũng chưa đủ để nhận diện đúng ứng dụng. Hãy xem phần còn lại của thông tin kết nối.
+
+## Con số sau dấu hai chấm
+
+Một máy có thể chạy nhiều dịch vụ. <Term term="Port" gloss="cổng" locale="vi" /> là điểm liên lạc được đánh số, giúp hệ thống đưa dữ liệu đến nơi nhận phù hợp. Đây là cổng logic trong phần mềm, không phải ổ cắm dây mạng trên thân máy.
+
+Giả sử trên cùng một máy, nhóm thử nghiệm bố trí hai dịch vụ dùng cùng cách truyền dữ liệu:
+
+| Thông tin kết nối   | Dịch vụ được nhóm bố trí       |
+| ------------------- | ------------------------------ |
+| `lich.example:8443` | Lịch dùng cho buổi thử hôm nay |
+| `lich.example:8444` | Lịch mẫu dùng khi hướng dẫn    |
+
+Nếu dùng cổng thứ hai, bạn vẫn có thể thấy một trang lịch trông rất quen. Nhưng thay đổi vừa tạo cho buổi thử hôm nay có thể không xuất hiện ở đó. Nếu không có dịch vụ nào nhận ở cổng thứ hai, bạn thậm chí có thể không mở được lịch.
+
+Số cổng trong bảng là lựa chọn của nhóm ở ví dụ này. Không có quy tắc chung nào nói rằng cứ thấy `8443` là môi trường thử. Hãy so **cả tên lẫn cổng** với tài liệu nhóm đã cấp.
+
+## Địa chỉ thay đổi theo người gọi
+
+Một đồng nghiệp chạy bản lịch mẫu ngay trên máy tính của mình và mở `localhost:8443` thành công. Bạn thử đọc lại thông tin đó từ góc nhìn của điện thoại.
+
+<Term term="localhost" gloss="máy hiện tại" locale="vi" /> là tên đặc biệt trỏ
+về chính môi trường đang thực hiện kết nối. Có thể hiểu nó giống từ “ở đây”: ai
+nói thì phải nhìn từ vị trí của người ấy.
+
+<ConceptGrid>
+  <ConceptCard title="Trình duyệt trên máy tính">
+
+Khi trình duyệt chạy trực tiếp trên máy tính của đồng nghiệp, localhost chỉ máy tính đó. Bản lịch mẫu đang chạy ở đó và nhận kết nối tại cổng 8443.
+
+  </ConceptCard>
+  <ConceptCard title="Trình duyệt trên điện thoại">
+
+Khi trình duyệt chạy trực tiếp trên điện thoại, localhost chỉ điện thoại. Cùng số cổng không đưa bạn sang máy tính của đồng nghiệp.
+
+  </ConceptCard>
+</ConceptGrid>
+
+<LearningCallout variant="tester" locale="vi">
+
+Hai thiết bị cùng Wi-Fi vẫn là hai thiết bị khác nhau. Thay vì báo “dịch vụ lịch bị hỏng”, hãy ghi: “Địa chỉ được cung cấp dùng localhost trên máy tính. Tôi cần kiểm tra bằng điện thoại. Nhóm có thể xác nhận địa chỉ và cổng dành cho thiết bị này không?”
+
+</LearningCallout>
+
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
+
+- Tên miền giúp gọi tên đích. DNS giúp tìm địa chỉ IP theo tên; kết quả có thể gồm nhiều địa chỉ.
+- Cổng giúp phân biệt điểm nhận dữ liệu. Không tự đổi cổng chỉ vì hai tên máy giống nhau.
+- Với localhost, luôn xác định ứng dụng đang thực sự chạy ở đâu.
+
+</LearningBlock>

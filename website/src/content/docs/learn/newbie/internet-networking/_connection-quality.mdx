@@ -1,0 +1,145 @@
+---
+kind: "lesson"
+id: "newbie-n02-connection-quality"
+slug: "connection-quality"
+title: "Chất lượng kết nối và lỗi mạng"
+description: "Phân biệt độ trễ với tốc độ truyền, ghi nhận mất kết nối và kiểm tra kết quả sau khi ứng dụng báo hết thời gian chờ."
+order: 4
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n02"
+version: 1
+estimatedMinutes: 10
+difficulty: "beginner"
+references:
+  - title: "Độ trễ là gì?"
+    url: "https://aws.amazon.com/vi/what-is/latency/"
+    provider: "AWS"
+    type: "article"
+    language: "vi"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-17"
+  - title: "Understanding latency"
+    url: "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Understanding_latency"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-17"
+  - title: "Timeouts, retries, and backoff with jitter"
+    url: "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+    provider: "AWS"
+    type: "article"
+    language: "en"
+    access: "free"
+    importance: "optional"
+    verifiedAt: "2026-12-17"
+---
+
+import Term from "../../../../../features/learning/Term.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+
+Một người tải cả tập tài liệu về rất nhanh nhưng mỗi lần chuyển ngày trên lịch lại phải chờ. Người khác thấy lịch hiện ngay, còn tệp đính kèm tải mãi mới xong. Cả hai đều nói “mạng chậm”. Họ đang chờ cùng một thứ hay hai thứ khác nhau?
+
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
+
+- Phân biệt tốc độ truyền dữ liệu, độ trễ mạng và thời gian chờ trên màn hình.
+- Nhận diện dấu hiệu chậm, chập chờn, mất kết nối và phục hồi qua các lượt thử.
+- Giải thích điều còn chưa rõ sau thông báo hết thời gian chờ và chọn bước kiểm tra an toàn.
+
+</LearningBlock>
+
+## Một lần tải tệp có hai khoảng chờ dễ thấy
+
+Bạn bấm **Tải tài liệu**. Ban đầu chỉ có dòng “Đang chuẩn bị”. Sau đó, con số cạnh thanh tiến trình tăng dần từ 0 đến 10 MB. Cuối cùng, ứng dụng báo có thể mở tệp.
+
+### Chờ dữ liệu đi và về
+
+<Term term="Latency" gloss="độ trễ" locale="vi" /> mô tả khoảng thời gian dữ
+liệu cần để đi qua mạng. Có thể đo một chiều từ nơi gửi đến nơi nhận, hoặc đo cả
+lượt đi và về. Muốn so sánh hai con số, trước tiên cần biết chúng được đo theo
+cách nào và giữa những điểm nào.
+
+Giả sử một phép đo cho biết độ trễ khứ hồi là **200 mili giây**, tức 0,2 giây. Với việc cần nhiều lần hỏi đáp nối tiếp, lần sau phải chờ lần trước, từng khoảng trễ nhỏ có thể cộng dồn. Đây là lý do ứng dụng đôi khi phản hồi chậm ngay cả khi mỗi câu trả lời chỉ có vài dòng chữ.
+
+Tuy nhiên, khi thấy “Đang chuẩn bị”, bạn chưa biết bao nhiêu thời gian dành cho truyền qua mạng. Máy chủ có thể còn phải ghép các trang thành tệp; ứng dụng cũng cần xử lý trước khi cập nhật thanh tiến trình.
+
+### Chờ truyền đủ dữ liệu
+
+**Tốc độ truyền** cho biết lượng dữ liệu chuyển được trong một khoảng thời gian. Trong ví dụ này, ta dùng MB/s, tức số megabyte mỗi giây. Nếu dữ liệu được truyền đều và ta chỉ tính phần truyền nội dung tệp, thời gian xấp xỉ bằng dung lượng chia cho tốc độ.
+
+| Dung lượng | Tốc độ truyền | Thời gian truyền nội dung |
+| ---------- | ------------- | ------------------------- |
+| 10 MB      | 2 MB/s        | 5 giây                    |
+| 10 MB      | 1 MB/s        | 10 giây                   |
+| 20 MB      | 2 MB/s        | 10 giây                   |
+
+Cùng mất 10 giây nhưng hàng thứ hai và thứ ba khác nhau ở cả dung lượng lẫn tốc độ. Muốn so sánh hai đường truyền bằng một tệp, hãy dùng **cùng tệp** và cùng đơn vị.
+
+Một đường truyền có thể chuyển nhiều dữ liệu mỗi giây sau khi bắt đầu, nhưng vẫn khiến bạn đợi lâu ở những lần hỏi đáp ngắn. Tốc độ truyền cao và độ trễ lớn có thể cùng tồn tại.
+
+<LearningCallout variant="mistake" locale="vi" misconception="Bấm Tải đến lúc mở được tệp mất 8 giây, vậy độ trễ mạng là 8 giây.">
+
+Hãy mô tả các mốc bạn thấy: bấm Tải, thanh tiến trình bắt đầu thay đổi, ứng dụng báo hoàn tất. Khoảng 8 giây tính từ đầu đến cuối còn có thể gồm thời gian xử lý ở cả máy khách lẫn máy chủ.
+
+</LearningCallout>
+
+## Một lần thử hay cả chuỗi lần thử?
+
+Một lần làm mới lịch mất 6 giây cho biết thời gian của **lượt đó**. Để biết kết quả có ổn định không, hãy xem các lần thử tiếp theo. Bảng dưới là dữ liệu mô phỏng trên cùng điện thoại, phiên bản ứng dụng, tài khoản và ngày học. Mỗi lượt tính từ lúc bấm Làm mới đến lúc lịch nhận bản mới hoặc ứng dụng báo lỗi.
+
+| Điều kiện mô phỏng | Ba lượt liên tiếp                  | Dấu hiệu                       |
+| ------------------ | ---------------------------------- | ------------------------------ |
+| Mốc đối chiếu      | 1 giây, 1 giây, 1 giây             | Cả ba lượt nhận bản mới.       |
+| Kết nối chậm       | 6 giây, 7 giây, 6 giây             | Đều nhận được nhưng lâu hơn.   |
+| Kết nối chập chờn  | 1 giây, báo lỗi sau 8 giây, 2 giây | Xen kẽ thành công và thất bại. |
+
+Nếu chỉ tính trung bình hai lượt thành công ở hàng cuối, bạn sẽ ghi 1,5 giây và làm mất dấu lần thất bại. Hãy giữ từng kết quả, cả thông báo lỗi lẫn thời điểm xuất hiện.
+
+Ở đây ta biết trước điều kiện vì đây là tình huống mô phỏng. Khi thử một ứng dụng thật, ba kết quả khác nhau mới cho thấy **trải nghiệm không ổn định**. Muốn quy nguyên nhân cho kết nối, cần thêm bằng chứng. Và muốn kết luận 6 giây có vi phạm yêu cầu hay không, hãy xem sản phẩm quy định mốc nào.
+
+## Mạng trở lại, ứng dụng đã phục hồi chưa?
+
+Giả sử ứng dụng giữ bản lịch cũ khi mất mạng. Yêu cầu của bản thử là: **khi kết nối trở lại, người học bấm Làm mới để lấy lịch mới nhất**. Ứng dụng này không tự tải lại.
+
+1. **Trước khi ngắt:** trên máy thử, lịch đang hiện phòng A.
+2. **Trong lúc mất kết nối:** người quản lý đổi lịch mẫu sang phòng B ở dịch vụ. Bạn bấm Làm mới trên máy thử. Ứng dụng báo chưa cập nhật được và giữ bản A.
+3. **Sau khi có mạng:** bạn vẫn thấy A. Vì yêu cầu là cập nhật thủ công, riêng dấu hiệu này chưa cho thấy lỗi. Bạn bấm Làm mới và đối chiếu tên phòng với bản B.
+
+Nếu sau lần làm mới cuối cùng màn hình báo thành công nhưng vẫn hiện A, đó là điểm cần ghi nhận. Với một ứng dụng khác được yêu cầu **tự cập nhật**, việc phải bấm tay mới thấy B lại là chi tiết quan trọng. Hãy đọc yêu cầu trước khi chọn mốc kết thúc lần thử.
+
+## Hết thời gian chờ khi đặt chỗ
+
+<Term term="Timeout" gloss="hết thời gian chờ" locale="vi" /> xảy ra khi một
+thao tác vượt giới hạn chờ đã đặt. Giới hạn là quy định của thao tác cụ thể,
+không phải một con số chung cho mọi ứng dụng.
+
+<LearningCallout variant="scenario" locale="vi">
+
+Bạn bấm **Đặt chỗ** cho một buổi học mẫu. Sau 8 giây, ứng dụng ngừng chờ xác nhận và báo “Hết thời gian chờ”. Bạn có nên bấm thêm lần nữa không?
+
+</LearningCallout>
+
+Có ít nhất hai diễn biến phù hợp với cùng thông báo:
+
+- **Yêu cầu chưa đến nơi.** Dịch vụ chưa nhận được yêu cầu nên chưa tạo chỗ đặt.
+- **Chỗ đã được ghi nhận.** Dịch vụ đã lưu, nhưng lời xác nhận không về đến điện thoại trong 8 giây.
+
+Khác với việc xem lịch, đặt chỗ làm thay đổi dữ liệu. Trong trường hợp thứ hai, gửi lại có thể tạo thêm một lượt đặt nếu hệ thống không ngăn bản trùng.
+
+<LearningCallout variant="tester" locale="vi">
+
+Khi kết nối ổn định, hãy kiểm tra danh sách đặt chỗ đã được làm mới, đúng tài khoản và buổi học. Nếu thấy chỗ đã đặt, ghi nhận cả lần báo hết thời gian lẫn kết quả đã lưu. Nếu danh sách chưa cập nhật hoặc kết quả còn chưa rõ, giữ bằng chứng và hỏi lại. Chỉ thử gửi lại khi xác nhận được trạng thái và quy trình thử cho phép.
+
+</LearningCallout>
+
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
+
+- Đo cùng thao tác, cùng dữ liệu và cùng mốc trước khi so sánh. Tách thời gian chờ của người dùng khỏi độ trễ mạng.
+- Khi kết nối chập chờn, ghi cả lượt thất bại. Khi mạng trở lại, kiểm tra kết quả thực tế theo yêu cầu phục hồi.
+- Hết thời gian chờ chưa cho biết nguyên nhân hay kết quả lưu. Kiểm tra trạng thái trước khi lặp lại thao tác có thể tạo dữ liệu.
+
+</LearningBlock>

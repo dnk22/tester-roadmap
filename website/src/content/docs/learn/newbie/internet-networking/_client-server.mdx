@@ -1,0 +1,132 @@
+---
+kind: "lesson"
+id: "newbie-n02-client-server"
+slug: "client-server"
+title: "Giao tiếp Client–Server"
+description: "Theo dõi một yêu cầu từ phía máy khách đến máy chủ và phân biệt dữ liệu trả về với nội dung hiển thị."
+order: 3
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n02"
+version: 1
+estimatedMinutes: 8
+difficulty: "beginner"
+references:
+  - title: "Kết nối mạng máy tính là gì?"
+    url: "https://aws.amazon.com/vi/what-is/computer-networking/"
+    provider: "AWS"
+    type: "article"
+    language: "vi"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-17"
+  - title: "How the web works"
+    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-17"
+  - title: "Protocol"
+    url: "https://developer.mozilla.org/en-US/docs/Glossary/Protocol"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-17"
+---
+
+import Term from "../../../../../features/learning/Term.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+
+Bạn chọn thứ Ba trong ứng dụng Lịch lớp. Một dòng hiện ra: **14:00 · Phòng B**. Ai đã chọn đúng buổi học, ai gửi dữ liệu và ai quyết định cách trình bày dòng chữ này?
+
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
+
+- Phân biệt vai trò máy khách và máy chủ trong một lần trao đổi.
+- Mô tả yêu cầu, phản hồi và lý do hai bên cần quy tắc chung.
+- Tách dữ liệu nhận được khỏi cách ứng dụng hiển thị kết quả.
+
+</LearningBlock>
+
+## Hai phía của cùng một câu hỏi
+
+Giả sử khi bạn chọn một ngày, ứng dụng sẽ hỏi dịch vụ của trường về lịch ngày đó. Dịch vụ có thông tin của nhiều lớp và nhiều ngày. Ứng dụng trên điện thoại chỉ cần phần liên quan đến lựa chọn của bạn.
+
+Trong kiểu giao tiếp này, một bên **đề nghị** và bên kia **phục vụ**. Đó là mô hình máy khách và máy chủ.
+
+<ConceptGrid>
+  <ConceptCard title="Máy khách" gloss="Client" glossLang="en">
+
+Phía yêu cầu dịch vụ. Ứng dụng trên điện thoại nhận lựa chọn của bạn, gửi câu hỏi, sau đó dùng dữ liệu nhận về để vẽ lịch.
+
+  </ConceptCard>
+  <ConceptCard title="Máy chủ" gloss="Server" glossLang="en">
+
+Phía cung cấp dịch vụ. Phần mềm quản lý lịch tiếp nhận câu hỏi, tìm các buổi học phù hợp rồi trả kết quả về cho ứng dụng.
+
+  </ConceptCard>
+</ConceptGrid>
+
+Người ta thường gọi cả thiết bị chạy phần mềm bằng tên vai trò ấy. Điều quan trọng là **ai đang làm gì trong lần trao đổi đang xét**, không phải bên nào có máy lớn hơn. Chẳng hạn, khi một dịch vụ lịch hỏi thêm một dịch vụ khác về phòng trống, dịch vụ lịch lại là máy khách trong lần hỏi phòng.
+
+## Làm sao hai bên hiểu nhau?
+
+Bạn nhắn “03/04” cho hai người. Một người hiểu là ngày 3 tháng 4, người kia hiểu là ngày 4 tháng 3. Tin nhắn có thể đến nguyên vẹn mà hai người vẫn chuẩn bị cho hai ngày khác nhau.
+
+Máy tính cũng cần quy tắc chung. <Term term="Protocol" gloss="giao thức" locale="vi" /> quy định cách các bên trao đổi dữ liệu, chẳng hạn cách tổ chức một thông điệp để bên nhận đọc được. Ngoài quy tắc liên lạc, ứng dụng và dịch vụ cần thống nhất ý nghĩa của dữ liệu mà chúng gửi cho nhau.
+
+<LearningCallout variant="example" locale="vi">
+
+Với lịch mẫu, nhóm quy ước gửi ngày theo thứ tự **năm, tháng, ngày**. Dù màn hình hiện “3 tháng 4”, ứng dụng gửi giá trị `2026-04-03` để chỉ ngày 3 tháng 4 năm 2026. Hai bên còn cần biết ngày đó áp dụng cho lớp nào.
+
+</LearningCallout>
+
+Quy ước về ngày chỉ là một phần của cách ứng dụng hiểu dữ liệu. Giao thức truyền thông không tự quyết định buổi học diễn ra vào hôm nào.
+
+## Theo dấu lịch thứ Ba
+
+Quay lại lần bạn chọn thứ Ba. Trong tình huống giả định dưới đây, điện thoại và trường dùng cùng múi giờ. Ta có sẵn cả thông tin trao đổi lẫn kết quả trên màn hình để đối chiếu.
+
+| Chặng                 | Điều xảy ra                                                                | Dữ liệu minh họa             |
+| --------------------- | -------------------------------------------------------------------------- | ---------------------------- |
+| 1. Máy khách gửi      | <Term term="Request" gloss="yêu cầu" locale="vi" /> nêu điều cần lấy.      | Lịch lớp M, ngày 07/04/2026  |
+| 2. Máy chủ xử lý      | Dịch vụ tìm buổi học khớp với lớp và ngày.                                 | Một buổi lúc 14 giờ, phòng B |
+| 3. Máy chủ trả lời    | <Term term="Response" gloss="phản hồi" locale="vi" /> mang kết quả trở về. | Giờ bắt đầu 14:00; phòng B   |
+| 4. Máy khách hiển thị | Ứng dụng đặt thông tin vào đúng ngày trên lịch.                            | **14:00 · Phòng B**          |
+
+Để nhận ra một phản hồi, đừng chỉ tìm dữ liệu bạn mong đợi. Nếu thứ Ba không có buổi nào và dịch vụ trả về danh sách rỗng, **vẫn có phản hồi**. Nếu dịch vụ trả lời rằng tài khoản không được xem lịch lớp M, đó cũng là phản hồi, dù bạn không xem được lịch.
+
+Một vòng tròn cứ xoay trên màn hình lại cho bạn ít thông tin hơn. Bạn chưa biết yêu cầu đã được gửi chưa, dịch vụ đã trả lời chưa hay ứng dụng đang gặp vấn đề khi hiển thị.
+
+### Khi hai bằng chứng không khớp
+
+Giả sử phiếu thử ghi rằng phản hồi cho **đúng lớp M, đúng ngày, đúng lượt yêu cầu** chứa 14:00. Ứng dụng dùng định dạng 24 giờ nhưng hiện 04:00. Bạn đã có hai mốc đối chiếu: dữ liệu nhận được và kết quả hiển thị.
+
+<LearningCallout variant="tester" locale="vi">
+
+Hãy ghi cả hai mốc và múi giờ đã dùng. Nếu bạn chỉ có ảnh màn hình 04:00, hãy mô tả giờ đang hiện và đối chiếu với lịch chuẩn do trường cung cấp. Đừng viết “máy chủ gửi 04:00” khi bạn chưa thấy dữ liệu trả về.
+
+</LearningCallout>
+
+## Một lần bấm có thể tạo bao nhiêu yêu cầu?
+
+Điều đó phụ thuộc vào cách ứng dụng tổ chức công việc. Hãy thử đổi bối cảnh sang thư viện ảnh:
+
+- **Lọc ảnh đã tải** theo màu có thể thực hiện ngay trên thiết bị. Nếu mọi thông tin cần thiết đã có sẵn, bộ lọc không cần hỏi máy chủ.
+- **Mở một album mới** có thể khiến ứng dụng hỏi danh sách ảnh rồi lấy từng ảnh thu nhỏ. Bạn có thể thấy tên album trước khi thấy ảnh cuối cùng.
+
+Đó là lý do hai báo cáo “album không mở” và “tên album đã hiện, ba ảnh cuối vẫn trống sau 10 giây” có giá trị khác nhau. Báo cáo thứ hai chỉ ra **phần kết quả nào đã có và phần nào đang thiếu** mà không đoán số yêu cầu đã gửi.
+
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
+
+- Máy khách yêu cầu, máy chủ xử lý và trả lời theo quy tắc chung.
+- Phản hồi rỗng hoặc báo lỗi khác với việc chưa nhận được phản hồi.
+- Không suy ra dữ liệu máy chủ gửi chỉ từ màn hình, cũng không suy ra số lần trao đổi chỉ từ số lần bấm.
+
+</LearningBlock>

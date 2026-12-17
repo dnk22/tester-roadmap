@@ -1,0 +1,132 @@
+---
+kind: "lesson"
+id: "newbie-n02-networks-internet"
+slug: "networks-internet"
+title: "Mạng máy tính và Internet"
+description: "Phân biệt mạng cục bộ, Internet và cách thiết bị truy cập khi một ứng dụng không tải được dữ liệu mới."
+order: 1
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n02"
+version: 1
+estimatedMinutes: 8
+difficulty: "beginner"
+references:
+  - title: "Kết nối mạng máy tính là gì?"
+    url: "https://aws.amazon.com/vi/what-is/computer-networking/"
+    provider: "AWS"
+    type: "article"
+    language: "vi"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-17"
+  - title: "Đã kết nối Wi-Fi nhưng không có Internet"
+    url: "https://support.microsoft.com/vi-vn/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows"
+    provider: "Microsoft"
+    type: "documentation"
+    language: "vi"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-17"
+  - title: "How does the Internet work?"
+    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-17"
+---
+
+import Term from "../../../../../features/learning/Term.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+
+Máy tính ở quầy lễ tân vẫn gửi được phiếu đến máy in cuối phòng. Cùng lúc đó, ứng dụng lịch lại không lấy được giờ học mới từ trường. Nếu cả hai việc đều dùng mạng, vì sao một việc vẫn chạy?
+
+<LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
+
+- Phân biệt trao đổi trong mạng cục bộ với trao đổi qua Internet.
+- Giải thích điều mà biểu tượng Wi-Fi và dữ liệu di động cho bạn biết.
+- Đối chiếu hai lần làm mới để nhận ra dữ liệu cũ và mô tả đúng phạm vi sự cố.
+
+</LearningBlock>
+
+## Một chiếc máy in cần đến những ai?
+
+Giả sử máy in không cắm trực tiếp vào máy tính của bạn. Nó dùng chung cho ba máy ở quầy. Khi bạn chọn In, máy tính gửi nội dung phiếu qua mạng đến máy in. Nhân viên ngồi bên cạnh cũng có thể gửi phiếu từ máy của họ đến cùng chiếc máy in.
+
+Các thiết bị được nối với nhau để trao đổi dữ liệu và dùng chung tài nguyên tạo thành một **mạng máy tính**. Ở đây, dữ liệu là nội dung phiếu; tài nguyên dùng chung là máy in. Đường nối có thể là dây cáp hoặc sóng vô tuyến. Máy tính dùng Wi-Fi và máy in dùng dây vẫn có thể liên lạc nếu mạng cho phép.
+
+<Term term="Local Area Network (LAN)" gloss="mạng cục bộ" locale="vi" /> nối các
+thiết bị trong một phạm vi giới hạn như nhà ở, lớp học hoặc văn phòng. Từ “cục
+bộ” mô tả phạm vi mạng, chứ không quy định mỗi người được dùng tất cả thiết bị
+trong đó.
+
+<LearningCallout variant="example" locale="vi">
+
+Ở quầy lễ tân, máy tính đã có tệp phiếu. Máy in nhận việc trực tiếp trong mạng cục bộ, không cần dịch vụ bên ngoài. Nếu đường ra Internet bị ngắt nhưng mạng trong phòng vẫn hoạt động, phiếu vẫn có thể in ra.
+
+Nếu tệp cần in chỉ nằm trên một dịch vụ trực tuyến bên ngoài, bạn lại có thể mắc ở bước **lấy tệp**, trước cả khi gửi việc đến máy in.
+
+</LearningCallout>
+
+Khi gặp một thao tác mới, hãy hỏi: **dữ liệu hiện ở đâu, và thiết bị cần trao đổi với ai để hoàn thành việc này?** Câu hỏi ấy hữu ích hơn việc phân loại cả ứng dụng là “có mạng” hay “không có mạng”.
+
+## Đi xa hơn mạng trong phòng
+
+Internet là hệ thống liên kết nhiều mạng trên khắp thế giới. Trường có thể đặt dịch vụ lịch ở một mạng khác, bên ngoài văn phòng. Để lấy bản lịch mới qua Internet, máy ở quầy phải có đường ra ngoài mạng cục bộ. Dịch vụ lịch ở đầu kia cũng phải nhận và trả lời được yêu cầu.
+
+Điện thoại thường có hai cách bắt đầu hành trình ấy:
+
+<ConceptGrid>
+  <ConceptCard title="Wi-Fi">
+
+Điện thoại dùng sóng vô tuyến để kết nối với điểm phát gần đó. Vạch sóng mạnh cho biết tín hiệu đến điểm phát tốt, nhưng đường từ điểm phát đi tiếp có thể bị gián đoạn.
+
+  </ConceptCard>
+  <ConceptCard title="Dữ liệu di động" gloss="Mobile data" glossLang="en">
+
+Điện thoại truyền dữ liệu qua mạng của nhà mạng, chẳng hạn 4G hoặc 5G. Bạn có thể lấy lịch qua Internet mà không cần nối vào Wi-Fi của văn phòng.
+
+  </ConceptCard>
+</ConceptGrid>
+
+Vì vậy, **có Wi-Fi** và **có Internet** là hai nhận xét khác nhau. Ngay cả khi bạn vừa nhận được tin nhắn mới từ một dịch vụ khác, bạn cũng mới biết đường đến dịch vụ nhắn tin hoạt động ở thời điểm đó. Dịch vụ lịch có thể vẫn không phản hồi.
+
+## Màn hình có dữ liệu từ lúc nào?
+
+Giả sử ứng dụng Lịch lớp lưu bản vừa nhận trên điện thoại để người học xem khi không có mạng. Bản được giữ lại để dùng nhanh là một dạng <Term term="cache" gloss="bộ nhớ đệm" locale="vi" />. Ứng dụng trong ví dụ ghi rõ giờ cập nhật và chỉ đổi giờ này khi nhận bản mới.
+
+- **8 giờ:** điện thoại nhận lịch học ở phòng A và lưu bản này.
+- **9 giờ:** trường đổi sang phòng B. Bạn có xác nhận từ người quản lý lịch mẫu.
+- **9 giờ 05:** bạn mở ứng dụng, thấy phòng A và dòng “Cập nhật lúc 8:00”.
+
+Mở ứng dụng thành công cho thấy điện thoại đọc được bản cũ. Để kiểm tra khả năng **nhận thay đổi**, cần thêm một thao tác làm mới và một chi tiết có thể phân biệt hai bản. Ở đây, chi tiết đó là tên phòng.
+
+## So sánh hai lượt thử
+
+Bạn có một điện thoại thử, một tài khoản mẫu và cùng buổi học trên lịch. Trong tình huống giả định này, mỗi lượt chỉ có một đường truyền được dùng. Cả hai lần bạn đều bấm **Làm mới**, không đổi ngày hay tài khoản.
+
+| Thời điểm | Đường truyền    | Kết quả quan sát                               |
+| --------- | --------------- | ---------------------------------------------- |
+| 9:05      | Wi-Fi văn phòng | Báo không cập nhật được. Vẫn hiện A, mốc 8:00. |
+| 9:06      | Dữ liệu di động | Hiện B, mốc 9:06.                              |
+
+<LearningCallout variant="tester" locale="vi">
+
+Lượt thứ hai cho thấy điện thoại có thể nhận dữ liệu mới qua mạng di động. Đó là lý do đáng để so sánh thêm, chưa phải bằng chứng quy lỗi cho Wi-Fi. Giữa hai mốc, dịch vụ lịch cũng có thể đã hoạt động trở lại.
+
+Nếu thử lại với Wi-Fi, **phòng B đã nằm sẵn trên máy**. Hãy xem mốc cập nhật có tiến lên sau thao tác hay dùng một thay đổi mới được xác nhận. Chỉ nhìn chữ B lần nữa sẽ không phân biệt được bản vừa nhận với bản đã lưu.
+
+</LearningCallout>
+
+<LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
+
+- Hoạt động trong mạng cục bộ có thể tiếp tục khi đường ra Internet bị ngắt.
+- Biết cách thiết bị kết nối chưa đủ để biết một dịch vụ có dùng được hay không.
+- Khi kiểm tra dữ liệu mới, chọn dấu hiệu phân biệt các bản và ghi lại điều kiện của từng lượt thử.
+
+</LearningBlock>
