@@ -1,5 +1,7 @@
 # N01 — Computer & Operating Systems — Content Production v1.0
 
+> Current use: N01-specific approved curriculum, original objectives and scope/reference only. Historic authoring sequence and publication/transport instructions are not standing instructions for future modules. Follow the current [Module Delivery v2.0](content-module-delivery-workflow-v2.0.md), actual approved N01 refinements, and the exact N01 task/publication approval recorded in Implementation Status. Do not reopen integrated work from this file.
+
 PO APPROVED 2026-12-13 ICT: delegated curriculum and authoring design to Architect, Mít primary author/developer, Codex support if needed, Architect and PO independently accept each part. This bounded plan replaces individual design-checkpoint approvals for N01 only. Web Core local technical review PASS (F27 included), PR #23 merged into dev at 9fb8e5348869e43056dcd5e27b042899d6ee60a3; postmerge Website CI 49115413964 and Database CI 49115413971 success. Hosted DEV cutover/release remains deferred, not proof of deployment. No official scope beyond N01.
 
 ## 1. Curriculum and learning objectives

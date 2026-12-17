@@ -535,3 +535,15 @@ DESIGN COMPLETE. WEB-05.1–.4 only newly APPROVED under immutable WEB-05 v1.1; 
 
 ## PO operational amendment — standing dev merge delegation (2026-12-13 ICT)
 Development Workflow v1.8 and scheduled execution protocol v1.1 govern merge authority: Mít may self-merge scoped dev PRs for explicitly APPROVED WEB-03/04/05/06 checkpoints after applicable mandatory exact-candidate CI and checks green, developer self-review and repository protections satisfied, no unresolved blocking defects or scope drift. Verify integration and proceed to next eligible task; detailed independent review consolidated after Web Core implementation, before final WEB-06.5 acceptance. Supersedes separate PO merge/per-PR architect review language for delegated scope only. No change to architecture, immutable approved task revisions, task admission, migration/cutover authorization, final acceptance, or main/PROD authority. B–E DRAFT; ABUSE-01 after Web Core.
+
+## Approved audit decision references (on demand)
+
+Current integrated runtime, approved INT contracts, applicable later amendments, and current task scope govern new work. The original approved audit constraints remain traceable at their exact approval commits below. Consult only the relevant rule IDs when assessing a dependent contract, regression or historical acceptance; do not load all audit reports by default or treat their historical DRAFT/APPROVED checkpoint states as current admission. The [execution queue](../../engineering/implementation-status.md) and [review findings](../../engineering/review-findings.md) retain actual status, dispositions and evidence.
+
+- [AUD-01](https://github.com/dnk22/tester-roadmap/blob/17be5f721a8d60951d8f0d1c51c3c9d2ca487bfe/engineering/audits/aud-01-shared-content-database-foundation.md) — SF01–SF12: registry/schema foundation and lock.
+- [AUD-02](https://github.com/dnk22/tester-roadmap/blob/79ac05019945b8cb3c413e55d29cb3a6a73d598c/engineering/audits/aud-02-data-core-v2-indexeddb.md) — DC01–DC17: Data Core / IndexedDB.
+- [AUD-03](https://github.com/dnk22/tester-roadmap/blob/41defe73acf71e23d073d7d5584fdcd4b89cd212/engineering/audits/aud-03-quiz-practice-data-integration.md) — QP01–QP15: Quiz/Practice integration.
+- [AUD-04](https://github.com/dnk22/tester-roadmap/blob/d3da1c234461ba15f5307a9c7b0431dface73426/engineering/audits/aud-04-progress-publication-integration.md) — PP01–PP18: progress/publication.
+- [AUD-05](https://github.com/dnk22/tester-roadmap/blob/3a01eddb465d15b5c8c68bde22d02eef76350653/engineering/audits/aud-05-taxonomy-cutover-consumer-dependencies.md) — TC01–TC17: taxonomy and consumers.
+- [AUD-06](https://github.com/dnk22/tester-roadmap/blob/0f9551783cd574d7a6cd1de7e46746ca7e3e0b81/engineering/audits/aud-06-integration-branch-execution-strategy.md) — IG01–IG17: historical integration/operational plan.
+- [AUD-07](https://github.com/dnk22/tester-roadmap/blob/97c7a1cca91bf5dbf62fb83d6ec4c92b18c45539/engineering/audits/aud-07-integrated-acceptance.md) — AC01–AC17: historical acceptance and evidence.

@@ -104,7 +104,7 @@ Dùng repo hiện tại, không tạo workspace monorepo phức tạp. Root sour
 tester-roadmap/
   .github/workflows/
   sources/
-    01-roadmap-architecture.md
+    specifications/content-architecture/module-tree/foundational-knowledge.md
     website-architecture.md
   docs/
     01-roadmap-architecture.pdf
