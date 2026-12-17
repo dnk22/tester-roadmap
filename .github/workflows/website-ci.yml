@@ -41,6 +41,7 @@ jobs:
             exit 1
           fi
       - run: pnpm validate:content
+      - run: pnpm questions:validate
       - run: pnpm pdf:validate
       - run: pnpm test
       - run: pnpm build
