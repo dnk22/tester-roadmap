@@ -72,8 +72,35 @@ test("exact N01 source links six well-formed published question sets and seven a
       .sort(),
     lessonIds,
   );
-  const revisedIds = new Set(
-    [5, 6, 7, 8, 9, 10, 11].map((n) => `n01-01-q${String(n).padStart(2, "0")}`),
+  // Expected published revisions after the N01 QP review. Unlisted IDs stay v1.
+  const versionGroups = [
+    { lesson: "01", version: 2, numbers: [5, 6, 9, 10, 11, 14, 16, 18] },
+    { lesson: "01", version: 3, numbers: [7, 8] },
+    { lesson: "02", version: 2, numbers: [2, 3, 4, 5, 6, 7, 8, 9, 10] },
+    { lesson: "03", version: 2, numbers: [2, 3, 4, 5, 6, 7, 8, 10, 11, 12] },
+    { lesson: "04", version: 2, numbers: [2, 3, 4, 7, 8, 9, 10, 11, 12] },
+    {
+      lesson: "05",
+      version: 2,
+      numbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    },
+    {
+      lesson: "06",
+      version: 2,
+      numbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    },
+  ];
+  const expectedVersions = new Map<string, number>(
+    versionGroups.flatMap(({ lesson, version, numbers }) =>
+      numbers.map(
+        (n) =>
+          [`n01-${lesson}-q${String(n).padStart(2, "0")}`, version] as const,
+      ),
+    ),
+  );
+  assert.equal(
+    bank.filter(({ version }) => version > 1).length,
+    expectedVersions.size,
   );
   const firstLesson = bank.filter(
     ({ lessonId }) => lessonId === "newbie-n01-computers-hardware-software",
@@ -96,7 +123,11 @@ test("exact N01 source links six well-formed published question sets and seven a
   for (const question of bank) {
     assert.equal(question.status, "published");
     assert.equal(question.translations, null);
-    assert.equal(question.version, revisedIds.has(question.id) ? 2 : 1);
+    assert.equal(
+      question.version,
+      expectedVersions.get(question.id) ?? 1,
+      question.id,
+    );
     assert.equal(question.options.length, 4);
     assert.equal(
       new Set(question.options.map(({ content }) => content)).size,

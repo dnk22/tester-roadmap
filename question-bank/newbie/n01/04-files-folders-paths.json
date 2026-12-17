@@ -47,27 +47,27 @@
       "id": "n01-04-q02",
       "lessonId": "newbie-n01-files-folders-paths",
       "type": "SINGLE_CHOICE",
-      "content": "Sau khi đổi tên ghi-chu.txt thành ghi-chu.jpg, điều gì chắc chắn xảy ra nếu chỉ đổi tên?",
+      "content": "Bạn đổi tên ghi-chu.txt thành ghi-chu.jpg mà không dùng chức năng chuyển đổi. Điều gì có thể khẳng định sau khi đổi tên thành công?",
       "options": [
         {
           "id": "a",
-          "content": "Nội dung trở thành dữ liệu ảnh"
+          "content": "Nội dung tệp đã được chuyển thành ảnh."
         },
         {
           "id": "b",
-          "content": "Kích thước ảnh được thiết lập theo đuôi mới"
+          "content": "Tệp mở được trong trình xem ảnh nhờ đuôi mới."
         },
         {
           "id": "c",
-          "content": "Tệp trở thành một thư mục kiểu ảnh"
+          "content": "Tệp văn bản cũ và một tệp ảnh mới cùng tồn tại."
         },
         {
           "id": "d",
-          "content": "Tên đã đổi; nội dung không tự chuyển định dạng"
+          "content": "Tên tệp đã đổi, dữ liệu bên trong vẫn như cũ."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Đổi tên không chuyển đổi dữ liệu. Để biết định dạng thực cần kiểm tra nội dung bằng công cụ phù hợp.",
+      "explanation": "Đổi đuôi là đổi một phần tên, không chuyển đổi dữ liệu hay tạo thêm bản sao. Muốn có tệp ảnh cần tạo hoặc xuất đúng định dạng ảnh.",
       "difficulty": "beginner",
       "references": [
         {
@@ -81,7 +81,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -90,27 +90,27 @@
       "id": "n01-04-q03",
       "lessonId": "newbie-n01-files-folders-paths",
       "type": "SINGLE_CHOICE",
-      "content": "Khi mốc là thư mục testerlab, mau/anh.jpg được đọc thế nào?",
+      "content": "Ứng dụng dùng thư mục mốc /lophoc/nhom1 và mở đường dẫn tương đối mau/anh.jpg. Trên Linux, địa chỉ đầy đủ cần kiểm tra là gì?",
       "options": [
         {
           "id": "a",
-          "content": "Tìm thư mục mau bên trong testerlab rồi tìm anh.jpg trong mau"
+          "content": "/lophoc/nhom1/mau/anh.jpg"
         },
         {
           "id": "b",
-          "content": "Tìm ảnh có tên testerlab ở gốc ổ đĩa"
+          "content": "/lophoc/mau/anh.jpg"
         },
         {
           "id": "c",
-          "content": "Tìm bất kỳ ảnh nào tên anh.jpg trên máy"
+          "content": "/mau/nhom1/anh.jpg"
         },
         {
           "id": "d",
-          "content": "Mở tệp anh.jpg trong mọi thư mục mau"
+          "content": "/lophoc/nhom1/anh.jpg"
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Đường dẫn tương đối được giải theo mốc cụ thể, không phải yêu cầu tìm toàn máy.",
+      "explanation": "Bắt đầu ở /lophoc/nhom1, đi vào thư mục mau rồi tìm anh.jpg. Không bỏ phần nhom1 của mốc hay thư mục con mau.",
       "difficulty": "beginner",
       "references": [
         {
@@ -124,7 +124,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -133,27 +133,27 @@
       "id": "n01-04-q04",
       "lessonId": "newbie-n01-files-folders-paths",
       "type": "SINGLE_CHOICE",
-      "content": "Điều gì cần biết thêm nếu hai máy đều dùng chuỗi đường dẫn tương đối mau/anh.jpg nhưng mở ra hai tệp khác nhau?",
+      "content": "Sau khi di chuyển bài trình chiếu, liên kết tương đối am/chao.mp3 không phát được nhạc. Tệp âm thanh vẫn ở vị trí cũ. Cần biết thêm gì để xác định đường dẫn mà ứng dụng đang tìm?",
       "options": [
         {
           "id": "a",
-          "content": "Dung lượng RAM của từng máy"
+          "content": "Kích thước của tệp âm thanh trước khi chuyển."
         },
         {
           "id": "b",
-          "content": "Phần trăm pin lúc mở"
+          "content": "Thời điểm sửa gần nhất của bài trình chiếu."
         },
         {
           "id": "c",
-          "content": "Thư mục mốc lúc giải đường dẫn trên từng máy"
+          "content": "Thư mục mốc ứng dụng dùng cho liên kết sau khi chuyển."
         },
         {
           "id": "d",
-          "content": "Tên người tạo chương trình xem ảnh"
+          "content": "Thư mục đang mở trong trình quản lý tệp của người thử."
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Cùng chuỗi tương đối từ hai mốc khác nhau có thể trỏ đến hai vị trí khác nhau.",
+      "explanation": "Đường dẫn tương đối chỉ xác định được vị trí khi biết mốc của ứng dụng. Mốc có thể thay đổi khi chuyển bài và không nhất thiết là thư mục người thử đang xem.",
       "difficulty": "beginner",
       "references": [
         {
@@ -167,7 +167,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -262,27 +262,27 @@
       "id": "n01-04-q07",
       "lessonId": "newbie-n01-files-folders-paths",
       "type": "SINGLE_CHOICE",
-      "content": "Trong thư mục mẫu, Anh.jpg và anh.jpg có luôn chỉ cùng một tệp không?",
+      "content": "Trong cùng thư mục, một người ghi Anh.jpg, người kia ghi anh.jpg. Khi chưa biết quy tắc phân biệt chữ hoa và chữ thường, cách đối chiếu nào phù hợp?",
       "options": [
         {
           "id": "a",
-          "content": "Luôn như nhau nếu có chung đuôi jpg"
+          "content": "Đổi cả hai tên về chữ thường rồi coi là cùng tệp."
         },
         {
           "id": "b",
-          "content": "Còn tùy cách hệ thống tệp, thiết lập và ứng dụng xử lý hoa/thường"
+          "content": "Giữ nguyên cách viết và kiểm tra quy tắc của thư mục đó."
         },
         {
           "id": "c",
-          "content": "Luôn khác trên mọi máy"
+          "content": "Coi là hai tệp khác nhau vì ký tự đầu khác nhau."
         },
         {
           "id": "d",
-          "content": "Chỉ cần biết tên ứng dụng là kết luận được"
+          "content": "Đối chiếu đuôi .jpg rồi gộp thành một tệp nếu đuôi trùng."
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Cách xử lý chữ hoa/thường có thể khác theo môi trường. Phải ghi môi trường cụ thể thay vì suy từ tên.",
+      "explanation": "Có nơi phân biệt hai cách viết, có nơi không. Ghi đúng tên và quy tắc của thư mục đang thử để không đánh mất khác biệt có thể ảnh hưởng việc mở tệp.",
       "difficulty": "beginner",
       "references": [
         {
@@ -296,7 +296,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -305,27 +305,27 @@
       "id": "n01-04-q08",
       "lessonId": "newbie-n01-files-folders-paths",
       "type": "SINGLE_CHOICE",
-      "content": "Mở ảnh được nhưng lưu bản sao báo không tìm thấy vị trí. Quan sát nào nên ghi?",
+      "content": "Mở lịch nguồn thấy ca trực lúc 9 giờ. Khi xuất sang thư mục mẫu, ứng dụng báo “Không lưu được”. Kiểm tra đích chỉ thấy bản cũ ghi 8 giờ. Dòng nào nên ghi vào kết quả thực tế?",
       "options": [
         {
           "id": "a",
-          "content": "Chỉ ghi rằng phần mở rộng đã sai"
+          "content": "Ứng dụng đọc nhầm nguồn 8 giờ nên không có bản 9 giờ."
         },
         {
           "id": "b",
-          "content": "Đổi tên tệp gốc rồi thử lại"
+          "content": "Thư mục đích chặn quyền ghi nên chỉ còn bản 8 giờ."
         },
         {
           "id": "c",
-          "content": "Mở ảnh thành công; lưu bản sao vào vị trí mẫu đã chọn báo không tìm thấy vị trí"
+          "content": "Nguồn hiện 9 giờ; xuất báo lỗi, ở đích chỉ thấy bản cũ 8 giờ."
         },
         {
           "id": "d",
-          "content": "Tệp nguồn bị hỏng vì lưu thất bại"
+          "content": "Ổ đích hết chỗ trước khi ghi được bản lịch 9 giờ."
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Đọc thành công và ghi thất bại là hai kết quả riêng; thông báo chỉ ra điều kiện tại vị trí lưu cần kiểm tra.",
+      "explanation": "Mở nguồn, xuất và kiểm tra đích là ba quan sát khác nhau. Thông báo chung không xác nhận ứng dụng đọc nhầm lịch, thiếu quyền hay hết chỗ.",
       "difficulty": "beginner",
       "references": [
         {
@@ -339,7 +339,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -348,27 +348,27 @@
       "id": "n01-04-q09",
       "lessonId": "newbie-n01-files-folders-paths",
       "type": "MULTIPLE_CHOICE",
-      "content": "Chọn tất cả thông tin hữu ích khi mô tả lỗi ghi tệp mà không lộ dữ liệu riêng.",
+      "content": "Chọn tất cả chi tiết nên giữ khi báo lỗi xuất tệp để người khác biết đúng nơi ghi và thông báo đã thấy, không lộ thông tin cá nhân.",
       "options": [
         {
           "id": "a",
-          "content": "Vị trí lưu dùng tên thư mục mẫu"
+          "content": "Đường dẫn đích đã thay tên riêng bằng tên mẫu, giữ các cấp thư mục."
         },
         {
           "id": "b",
-          "content": "Mật khẩu máy người thử"
+          "content": "Tên tài khoản thật trong đường dẫn để phân biệt hai thư mục thử."
         },
         {
           "id": "c",
-          "content": "Thông báo lỗi thực tế"
+          "content": "Nguyên văn thông báo “Không lưu được” không chứa dữ liệu cá nhân."
         },
         {
           "id": "d",
-          "content": "Đường dẫn thật có tên cá nhân dù không cần thiết"
+          "content": "Nội dung phỏng đoán “Thiếu quyền” thay cho thông báo đã thấy."
         }
       ],
       "correctAnswers": ["a", "c"],
-      "explanation": "Vị trí mẫu và thông báo hỗ trợ tái hiện. Mật khẩu và tên cá nhân không cần thiết cho ca này.",
+      "explanation": "Giữ cấu trúc vị trí và nội dung lỗi thực tế giúp thử lại mà không cần tên riêng. Thay thông báo bằng giả thuyết có thể khiến người đọc bỏ qua nguyên nhân khác.",
       "difficulty": "beginner",
       "references": [
         {
@@ -382,7 +382,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -391,27 +391,27 @@
       "id": "n01-04-q10",
       "lessonId": "newbie-n01-files-folders-paths",
       "type": "SINGLE_CHOICE",
-      "content": "Khi hai tệp cùng có tên anh.jpg nhưng nằm trong hai thư mục mẫu khác nhau, dữ kiện nào phân biệt rõ nhất?",
+      "content": "Tệp anh.jpg trong hai thư mục có cùng kích thước và cùng thời điểm sửa. Bạn cần chỉ cho đồng đội mở đúng một trong hai tệp trên cùng máy. Nên gửi thông tin nào?",
       "options": [
         {
           "id": "a",
-          "content": "Phần mở rộng của chúng"
+          "content": "Tên tệp kèm kích thước tính bằng byte."
         },
         {
           "id": "b",
-          "content": "Vị trí đầy đủ hoặc đường dẫn có mốc rõ ràng"
+          "content": "Đường dẫn đầy đủ tới tệp cần mở."
         },
         {
           "id": "c",
-          "content": "Tên của nút Mở"
+          "content": "Tên tệp kèm thời điểm sửa gần nhất."
         },
         {
           "id": "d",
-          "content": "Kích thước hiển thị của cửa sổ"
+          "content": "Tên tệp kèm tên ứng dụng dùng để xem."
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Tên tệp có thể lặp ở những nơi khác nhau, nên phải gắn với vị trí.",
+      "explanation": "Hai tệp trùng tên và trùng các thông tin mô tả đã cho. Đường dẫn đầy đủ phân biệt được hai vị trí; muốn xác nhận nội dung vẫn cần mở đúng tệp.",
       "difficulty": "beginner",
       "references": [
         {
@@ -425,7 +425,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -434,27 +434,27 @@
       "id": "n01-04-q11",
       "lessonId": "newbie-n01-files-folders-paths",
       "type": "SINGLE_CHOICE",
-      "content": "Bạn muốn kiểm tra khả năng xuất tệp mà vẫn giữ nguyên ảnh mẫu gốc. Cách nào đúng?",
+      "content": "Bạn cần xuất một ảnh mới, giữ nguyên ảnh nguồn và bản xuất cũ đang có ở thư mục đích. Thư mục này cho phép ghi và còn đủ chỗ. Phương án nào kiểm tra đủ yêu cầu?",
       "options": [
         {
           "id": "a",
-          "content": "Ghi đè lên bản gốc để chắc chắn định dạng"
+          "content": "Xuất trùng tên bản cũ, mở lại bản xuất và ảnh nguồn."
         },
         {
           "id": "b",
-          "content": "Xóa bản gốc trước khi lưu bản mới"
+          "content": "Xuất với tên mới, chỉ kiểm tra tên mới xuất hiện ở đích."
         },
         {
           "id": "c",
-          "content": "Đổi quyền của thư mục hệ thống để thử"
+          "content": "Xuất với tên mới, mở bản mới và đối chiếu riêng ảnh nguồn."
         },
         {
           "id": "d",
-          "content": "Lưu bản sao vào thư mục mẫu có quyền ghi, không thay đổi bản gốc"
+          "content": "Xuất với tên mới, mở và đối chiếu cả ba tệp."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Tách bản sao và nguồn giúp kiểm tra thao tác ghi mà không phá hủy dữ liệu thử.",
+      "explanation": "Dùng tên chưa có để tránh ghi đè. Kiểm tra nội dung bản mới, bản xuất cũ và ảnh nguồn vì thấy tên mới chưa chứng minh hai bản còn lại giữ nguyên.",
       "difficulty": "beginner",
       "references": [
         {
@@ -468,7 +468,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -477,27 +477,27 @@
       "id": "n01-04-q12",
       "lessonId": "newbie-n01-files-folders-paths",
       "type": "MULTIPLE_CHOICE",
-      "content": "Chọn tất cả khả năng cần xem xét riêng nếu mở được tệp nhưng không ghi được bản xuất.",
+      "content": "Chọn tất cả điều kiện còn cần kiểm tra ở đích khi mở nguồn thành công, ổ đích còn đủ chỗ nhưng ứng dụng không tạo được tệp mới.",
       "options": [
         {
           "id": "a",
-          "content": "Thư mục đích không tồn tại"
+          "content": "Thư mục đích được chọn có còn tồn tại không?"
         },
         {
           "id": "b",
-          "content": "Đích không cho phép ghi"
+          "content": "Tài khoản thử có được tạo tệp ở thư mục đích không?"
         },
         {
           "id": "c",
-          "content": "Việc đọc thành công chứng minh ghi cũng phải thành công"
+          "content": "Người thử có thể ghi đè lên tệp nguồn không?"
         },
         {
           "id": "d",
-          "content": "Mọi ca lỗi ghi đều do cùng một nguyên nhân"
+          "content": "Tên thư mục đích có giống tên thư mục nguồn không?"
         }
       ],
       "correctAnswers": ["a", "b"],
-      "explanation": "Vị trí và quyền ở đích có thể gây lỗi ghi, kể cả khi đọc nguồn thành công. Cần giữ chúng là các giả thuyết riêng cho đến khi có bằng chứng.",
+      "explanation": "Nguồn đã đọc được, còn nơi ghi phải tồn tại và cho phép tạo tệp. Không cần sửa nguồn để đọc nó; hai thư mục cũng không cần trùng tên.",
       "difficulty": "beginner",
       "references": [
         {
@@ -511,7 +511,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   }
