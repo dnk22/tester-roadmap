@@ -1,5 +1,14 @@
 # Question Technical Validation v1.0 — QP-05/06
 
+<!-- docs-graph -->
+```json
+{
+  "id": "QP-TECHNICAL-VALIDATION",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Read actual bank schema, implemented contracts and [CA-03](../../quiz/question-bank-assessment.md), [CA-06](../../architecture/content/versioning-i18n.md), [CA-08](../../architecture/content/validation-acceptance.md), [SYNC-02](../../publication/dev-content-publication-automation.md), current approved runtime/migration/publication rules. Educational QA is separate. Do not create a second validator or change DB/API/engine for ordinary question authoring.
 
 ## Source and identity gates

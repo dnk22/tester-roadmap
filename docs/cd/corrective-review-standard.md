@@ -1,5 +1,14 @@
 # CD — Independent review and integration
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CD-REVIEW",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 AR-08 non-author reviews pinned candidate scope/diff, linked findings and acceptance, cause, risk/authority, contracts, QA/CI/evidence, regression and limitations. Mít verifies real independence and actual outcomes. Resolve in-scope issues and revalidate affected evidence. No independent QA/review → no L1 auto-merge; actual independent review/PO handoff, no waiver.
 
 PR to dev includes batch/finding IDs, pinned register/source/policy revisions, level/rationale, scope, acceptance, before/after as appropriate, test results/limitations, actual review, exclusions and retest targets. Exact applicable CI/protections and merge eligibility; no stale green or bypass. L1 conditional self-merge while idle or at the narrow CD-R26 safe transition before feature execution starts; L2 explicit exact-candidate PR approval; L3 specific authority/default hold. No direct application code to dev, force push, main/PROD, deploy/settings or hosted data mutation. Normal existing automatic Vercel dev build may occur; no extra deploy.

@@ -1,5 +1,19 @@
 # AR-02 — Technical Education Specialist
 
+<!-- docs-graph -->
+```json
+{
+  "id": "AR-02",
+  "kind": "role",
+  "authority": [
+    "AGENT-ROLES",
+    "AR-FRAMEWORK",
+    "MA-PROTOCOL"
+  ]
+}
+```
+<!-- /docs-graph -->
+
 Approved 2026-12-16 ICT. MA mapping: Content/Research specialization. Logical role, not a credential/model entitlement. Follow [framework](role-framework.md), [knowledge gap protocol](knowledge-gap-protocol.md), [assignment contract](task-assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
 
 ## Required competency

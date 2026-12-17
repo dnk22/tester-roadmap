@@ -6,18 +6,216 @@ Skill-first, Feedback-first, Client-first, Component-standardized and Demand-dri
 
 ## Read by assignment
 
-| Role / stage | Required documents beyond this index and assigned scope |
-| --- | --- |
-| Mít / all | [Workflow PP-01–08 and PP-R01–12](practice-production-workflow.md), parent approval, current MA/AR/KG |
-| AR-01 / PP-01 | [Knowledge & Skills Analysis](knowledge-skills-analysis-standard.md), approved CP knowledge and actual curriculum |
-| AR-02 / PP-02 | [Practice Design](practice-design-standard.md), verified blueprint and objectives |
-| AR-02/03 / PP-03 | [Scenario & Test Data](scenario-test-data-standard.md), reviewed design and knowledge |
-| AR-02/03 / PP-04 | [Evaluation](practice-evaluation-standard.md), scenario, outcome; AR-05 verifies feasibility |
-| AR-04/05 / PP-05 | [Presentation](practice-presentation-standard.md), [Sandbox](practice-sandbox-standard.md), design/evaluation and actual component contracts |
-| AR-05 / PP-06 | Reviewed handoffs, [Presentation](practice-presentation-standard.md), [Sandbox](practice-sandbox-standard.md), [Evaluation](practice-evaluation-standard.md), [Technical Validation](practice-technical-validation.md), actual source and applicable skills |
-| AR-06 / PP-07 | [Educational QA](practice-educational-qa.md), actual candidate, all relevant educational standards |
-| AR-07 / PP-08 | [Technical Validation](practice-technical-validation.md), actual exact candidate, applicable sandbox/assessment/UI/data contracts |
-| AR-08 / final review | Workflow, applicable standards, actual integrated candidate and QA evidence |
+The canonical assignment routes are in the structured metadata below (read manually when the resolver is unavailable). `guidance` includes the existing non-document inputs and applicability requirements. Shared authority and actual task-specific constraints still apply.
+
+<!-- docs-graph -->
+```json
+{
+  "id": "PP-INDEX",
+  "kind": "router",
+  "workflow": "PP",
+  "requires": [
+    "PP-PRODUCTION-WORKFLOW",
+    "MA-PROTOCOL",
+    "AR-FRAMEWORK",
+    "KG",
+    "AGENT-ROLES",
+    "CP-KNOWLEDGE"
+  ],
+  "conditional": [
+    {
+      "id": "PRACTICE-ARCHITECTURE",
+      "when": "applicable:PRACTICE-ARCHITECTURE"
+    },
+    {
+      "id": "WEB-05-PRACTICE-ENGINE",
+      "when": "applicable:WEB-05-PRACTICE-ENGINE"
+    },
+    {
+      "id": "PRACTICE-UI-DESIGN-SYSTEM",
+      "when": "applicable:PRACTICE-UI-DESIGN-SYSTEM"
+    },
+    {
+      "id": "INTERACTIVE-CONTENT-ARCHITECTURE",
+      "when": "applicable:INTERACTIVE-CONTENT-ARCHITECTURE"
+    },
+    {
+      "id": "CA-06",
+      "when": "applicable:CA-06"
+    },
+    {
+      "id": "CONTENT-PUBLICATION",
+      "when": "applicable:CONTENT-PUBLICATION"
+    },
+    {
+      "id": "CA-08",
+      "when": "applicable:CA-08"
+    },
+    {
+      "id": "QP-INDEX",
+      "when": "applicable:QP-INDEX"
+    },
+    {
+      "id": "MODULE-DELIVERY",
+      "when": "applicable:MODULE-DELIVERY"
+    },
+    {
+      "id": "CONTENT-AUTHORING-GUIDE",
+      "when": "applicable:CONTENT-AUTHORING-GUIDE"
+    }
+  ],
+  "routes": [
+    {
+      "stages": [
+        "PP-01"
+      ],
+      "roles": [
+        "AR-01"
+      ],
+      "requires": [
+        "PP-KNOWLEDGE-SKILLS-ANALYSIS"
+      ],
+      "guidance": "Knowledge & Skills Analysis, approved CP knowledge and actual curriculum",
+      "assignment": "AR-01 / PP-01"
+    },
+    {
+      "stages": [
+        "PP-02"
+      ],
+      "roles": [
+        "AR-02"
+      ],
+      "requires": [
+        "PP-DESIGN"
+      ],
+      "guidance": "Practice Design, verified blueprint and objectives",
+      "assignment": "AR-02 / PP-02"
+    },
+    {
+      "stages": [
+        "PP-03"
+      ],
+      "roles": [
+        "AR-02",
+        "AR-03"
+      ],
+      "requires": [
+        "PP-SCENARIO-TEST-DATA"
+      ],
+      "guidance": "Scenario & Test Data, reviewed design and knowledge",
+      "assignment": "AR-02/03 / PP-03"
+    },
+    {
+      "stages": [
+        "PP-04"
+      ],
+      "roles": [
+        "AR-02",
+        "AR-03"
+      ],
+      "requires": [
+        "PP-EVALUATION"
+      ],
+      "guidance": "Evaluation, scenario, outcome; AR-05 verifies feasibility",
+      "assignment": "AR-02/03 / PP-04"
+    },
+    {
+      "stages": [
+        "PP-05"
+      ],
+      "roles": [
+        "AR-04",
+        "AR-05"
+      ],
+      "requires": [
+        "PP-PRESENTATION",
+        "PP-SANDBOX"
+      ],
+      "guidance": "Presentation, Sandbox, design/evaluation and actual component contracts",
+      "assignment": "AR-04/05 / PP-05"
+    },
+    {
+      "stages": [
+        "PP-06"
+      ],
+      "roles": [
+        "AR-05"
+      ],
+      "requires": [
+        "PP-PRESENTATION",
+        "PP-SANDBOX",
+        "PP-EVALUATION",
+        "PP-TECHNICAL-VALIDATION"
+      ],
+      "guidance": "Reviewed handoffs, Presentation, Sandbox, Evaluation, Technical Validation, actual source and applicable skills",
+      "assignment": "AR-05 / PP-06"
+    },
+    {
+      "stages": [
+        "PP-07"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "PP-EDUCATIONAL-QA"
+      ],
+      "guidance": "Educational QA, actual candidate, all relevant educational standards",
+      "assignment": "AR-06 / PP-07"
+    },
+    {
+      "stages": [
+        "PP-08"
+      ],
+      "roles": [
+        "AR-07"
+      ],
+      "requires": [
+        "PP-TECHNICAL-VALIDATION"
+      ],
+      "guidance": "Technical Validation, actual exact candidate, applicable sandbox/assessment/UI/data contracts",
+      "assignment": "AR-07 / PP-08"
+    },
+    {
+      "stages": [
+        "FINAL"
+      ],
+      "roles": [
+        "AR-08"
+      ],
+      "requires": [],
+      "guidance": "Workflow, applicable standards, actual integrated candidate and QA evidence",
+      "assignment": "AR-08 / final review"
+    },
+    {
+      "stages": [
+        "PP-04"
+      ],
+      "roles": [
+        "AR-05"
+      ],
+      "requires": [
+        "PP-EVALUATION"
+      ],
+      "guidance": "Verify feasibility against scenario, outcomes and actual approved contracts.",
+      "assignment": "AR-05 / PP-04"
+    },
+    {
+      "stages": [
+        "PARENT"
+      ],
+      "roles": [
+        "MIT"
+      ],
+      "requires": [],
+      "guidance": "Resolve actual parent approval, scope, inputs, dependencies, applicable stages and independent review; this is not execution permission.",
+      "assignment": "MIT / PARENT"
+    }
+  ],
+  "inputs": "Workflow PP-01–08 and PP-R01–12, parent approval, current MA/AR/KG"
+}
+```
+<!-- /docs-graph -->
 
 ## Shared authority
 

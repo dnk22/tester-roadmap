@@ -1,5 +1,14 @@
 # Practice UI Design System v1.1
 
+<!-- docs-graph -->
+```json
+{
+  "id": "PRACTICE-UI-DESIGN-SYSTEM",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 PO-approved 2026-12-15 ICT. Standing UI/authoring/visual acceptance standard for new and materially changed Practice features; initial reference implementation is N01 System Observation. Complements [CA-04](../practice/practice-architecture.md), [ENG-03](../practice/web-05-practice-engine.md), [Lesson Content Design System](lesson-content-design-system.md), CA-06/07/08 and current implementation contracts. Standing design approval, not blanket refactor or hosted release authority. The PO separately admits the PL-01–PL-10 layout-only amendment to existing N01-SYSTEM-OBSERVATION-REFINEMENT / PR #34 on 2026-12-15 ICT. See Implementation Status for exact execution admission.
 
 ## 1. Design and reuse principles

@@ -1,5 +1,14 @@
 # Question Production Workflow v1.0 — QP-01–06
 
+<!-- docs-graph -->
+```json
+{
+  "id": "QP-PRODUCTION-WORKFLOW",
+  "kind": "workflow"
+}
+```
+<!-- /docs-graph -->
+
 PO-approved 2026-12-17 ICT. Applies to all explicitly admitted Newbie, Foundation and later modules. QP is the assessment counterpart of CP; follow CA-03, CA-05, CA-06, CA-08, actual implemented contracts, current MA/AR/KG and approved parent scope. This is standing governance, not permission to author unapproved modules, change engines or publish to hosted systems. First scoped adoption: N01-QUESTION-REFINEMENT. Start with [index](README.md).
 
 ## QP-R01–08 — shared knowledge source

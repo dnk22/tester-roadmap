@@ -48,7 +48,7 @@ For each assignment resolve its exact approved revision, then load only applicab
 | QA-PATROL / corrective | [QA](docs/qa/README.md) / [CD](docs/cd/README.md); respect distinct authority, current gates and registers |
 | Publication / migration | [Publication](docs/publication/), [DEV sync](docs/publication/dev-content-publication-automation.md), [Migration](docs/data/dev-database-migration-pipeline.md), authorized runbook and target |
 
-For other work use the documentation index; load only applicable routes, not entire folders.
+For other work use the documentation index; load only applicable routes, not entire folders. Use [Documentation Graph](docs/workflows/development/documentation-graph.md) for L2/L3 context routing when available; manually resolve the same mandatory reads otherwise. Graph output is not authorization.
 
 ## AG-06 — Role & Skill Discovery
 

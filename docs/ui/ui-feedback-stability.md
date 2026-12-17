@@ -1,5 +1,14 @@
 # UI Feedback & State Stability v1.1 — UI-FEEDBACK-01 (PO APPROVED)
 
+<!-- docs-graph -->
+```json
+{
+  "id": "UI-FEEDBACK-STABILITY",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 PO approved 2026-12-16 ICT, priority implementation before the remaining N01 content refinement. Separate from QA-PATROL v1.2. User observed inline error/loading labels in Lesson Quiz and Quiz Workspace shifting layout. Mít is authorized to claim after safe checkpoint and dependency/ownership reconciliation. Start with Quiz consumers, define reusable feedback contracts for subsequent approved features. No system-wide rewrite. Sonner is the sole specifically authorized new runtime dependency under UF-02 v1.1; other dependencies require separate approval.
 
 ## Evidence and boundaries

@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+import {execFileSync} from "node:child_process";
+import {existsSync,lstatSync,readFileSync,realpathSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+import {resolve as pathResolve,sep} from "node:path";
+import {buildGraph,resolve,resolveTask,exportGraph,mermaid} from "./graph.mjs";
+const root=realpathSync(fileURLToPath(new URL("../../",import.meta.url)));
+const git=(...args)=>execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:32*1024*1024,stdio:["ignore","pipe","pipe"]});
+const fail=msg=>{throw new Error(msg);};
+function options(args){
+  const [cmd,...rest]=args;
+  if(!["list","resolve","graph","validate"].includes(cmd))fail("Use list|resolve|graph|validate with --ref FULL_SHA or --worktree");
+  const o={cmd,nodes:[],skills:[],include:[],exclude:[]};
+  const fields={ref:"ref",format:"format",task:"task",workflow:"workflow",stage:"stage",role:"role",node:"nodes",skill:"skills",include:"include",exclude:"exclude"};
+  for(let i=0;i<rest.length;i++){
+    const a=rest[i];if(a==="--worktree"){if(o.worktree)fail("Duplicate --worktree");o.worktree=true;continue;}
+    const k=fields[a.slice(2)],v=rest[++i];if(!a.startsWith("--")||!k||!v||v.startsWith("--"))fail("Invalid option: "+a);
+    if(Array.isArray(o[k]))o[k].push(v);else{if(o[k])fail("Duplicate "+a);o[k]=v;}
+  }
+  if(Boolean(o.ref)===Boolean(o.worktree))fail("Choose exactly one --ref FULL_SHA or --worktree");
+  if(o.ref&&!/^[0-9a-f]{40}$/i.test(o.ref))fail("Execution ref must be full commit SHA");
+  if(o.worktree&&cmd==="resolve")fail("Execution plans require pinned --ref");
+  if(cmd!=="resolve"&&(o.task||o.workflow||o.stage||o.role||o.nodes.length||o.skills.length||o.include.length||o.exclude.length))fail("Resolution arguments require resolve");
+  const formats=cmd==="resolve"?["json","text"]:cmd==="graph"?["json","mermaid"]:["json"];
+  if(o.format&&!formats.includes(o.format))fail("Unsupported format for "+cmd);
+  return o;
+}
+function snapshot(o){
+  let ref=null,paths,read;
+  if(o.ref){
+    ref=git("rev-parse","--verify",o.ref+"^{commit}").trim();
+    if(ref.toLowerCase()!==o.ref.toLowerCase())fail("Not an exact commit SHA");
+    const entries=git("ls-tree","-r","-z","--full-tree",ref).split("\0").filter(Boolean).map(s=>{const i=s.indexOf("\t");return {path:s.slice(i+1),mode:s.slice(0,i).split(" ")[0]};});
+    paths=entries.map(x=>x.path);
+    const modes=new Map(entries.map(x=>[x.path,x.mode]));
+    read=p=>{if(modes.get(p)!=="100644"&&modes.get(p)!=="100755")fail("Not a regular file: "+p);return git("show",ref+":"+p);};
+  }else{
+    paths=[...new Set(git("ls-files","-z","--cached","--others","--exclude-standard").split("\0").filter(Boolean))].filter(p=>existsSync(pathResolve(root,p)));
+    read=p=>{const abs=pathResolve(root,p);if(!abs.startsWith(root+sep)||!lstatSync(abs).isFile()||!realpathSync(abs).startsWith(root+sep))fail("Not a regular repository file: "+p);return readFileSync(abs,"utf8");};
+  }
+  const docs=paths.filter(p=>p==="AGENTS.md"||p==="README.md"||p==="CHANGELOG.md"||/^docs\/.*\.md$/.test(p)||/^\.agents\/skills\/.*\.md$/.test(p));
+  const files=docs.map(path=>({path,content:read(path)}));
+  return {ref,paths,files};
+}
+function main(){
+  const o=options(process.argv.slice(2)),s=snapshot(o),g=buildGraph(s.files,s.paths),rev=s.ref||"UNPINNED_WORKTREE";
+  if(o.cmd==="validate"){console.log(JSON.stringify({revision:rev,nodes:g.nodes.size,errors:g.errors,warnings:g.warnings},null,2));return g.errors.length?1:0;}
+  if(g.structuralErrors.length)fail(g.structuralErrors.join("\n"));
+  if(o.cmd==="list"){console.log(JSON.stringify({revision:rev,nodes:exportGraph(g).nodes,warnings:[...g.warnings,...g.linkErrors.map(e=>e.path+": "+e.message)]},null,2));return 0;}
+  if(o.cmd==="graph"){console.log(o.format==="mermaid"?"%% revision: "+rev+"\n"+mermaid(g):JSON.stringify({revision:rev,...exportGraph(g),linkErrors:g.linkErrors},null,2));return 0;}
+  if(o.task){const f=s.files.find(f=>f.path==="docs/workflows/development/implementation-status.md");o.task=resolveTask(f.content,o.task);if(!/^https?:/.test(o.task.record)&&!s.paths.includes(o.task.record))fail("Missing linked task record: "+o.task.record);}
+  const p={revision:rev,...resolve(g,o)};
+  if(o.format==="text"){console.log("Revision: "+rev+"\n"+p.required.map(x=>x.id+"  "+x.path+"  ("+x.reasons.join("; ")+")").join("\n"));for(const x of p.guidance)console.log("INPUT: "+x);for(const x of p.conditional)console.log("CONDITIONAL: "+x.id+" "+x.path);for(const x of p.unresolved)console.log("UNRESOLVED: "+x);for(const x of p.warnings)console.log("WARNING: "+x);}
+  else console.log(JSON.stringify(p,null,2));
+  return p.unresolved.length?2:0;
+}
+try{process.exitCode=main();}catch(e){console.error("docs: "+e.message);process.exitCode=1;}

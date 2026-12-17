@@ -3,13 +3,119 @@
 PO approved 2026-12-17 ICT. One patrol team, one existing QA schedule revised to every six hours, one Mít orchestrator. Find actual Bugs and propose useful product CRs. No separate UX-PATROL, AT suite, corrective-development authority, product edits, code-quality optimization or duplicate-code audit. The scope is open-ended user-facing quality, not a mandatory checklist.
 
 ## Read by assignment
-| Role/stage | Required reading |
-| --- | --- |
-| Mít / all | [Workflow](quality-patrol-workflow.md), [Rules](quality-patrol-rules.md), [Daily operation](daily-operation-standard.md), [Findings](finding-management-standard.md), [Coverage](coverage-tracking-standard.md) |
-| AR-07 / exploration | [Exploratory testing](exploratory-testing-standard.md), [Evidence](finding-evidence-standard.md), relevant approved product contract |
-| AR-04 / UX, any role proposing CR | [Quality assessment](quality-assessment-standard.md), [Product improvement](product-improvement-standard.md), [Evidence](finding-evidence-standard.md) |
-| Any assigned child | [Competency profiles](agent-competency-profiles.md), applicable standards and bounded assignment |
-| AR-08 / verification | [Evidence](finding-evidence-standard.md), [Findings](finding-management-standard.md), actual observation/contract |
+The canonical assignment routes are in the structured metadata below (read manually when the resolver is unavailable). `guidance` includes the existing non-document inputs and applicability requirements. Shared authority and actual task-specific constraints still apply.
+
+<!-- docs-graph -->
+```json
+{
+  "id": "QA-INDEX",
+  "kind": "router",
+  "workflow": "QA",
+  "requires": [
+    "QA-WORKFLOW",
+    "QA-RULES",
+    "QA-DAILY-OPERATION",
+    "QA-FINDING-MANAGEMENT",
+    "QA-COVERAGE-TRACKING",
+    "MA-PROTOCOL",
+    "AR-FRAMEWORK",
+    "KG",
+    "AGENT-ROLES"
+  ],
+  "conditional": [
+    {
+      "id": "UI-FEEDBACK-STABILITY",
+      "when": "applicable:UI-FEEDBACK-STABILITY"
+    }
+  ],
+  "routes": [
+    {
+      "stages": [
+        "EXPLORATION"
+      ],
+      "roles": [
+        "AR-07"
+      ],
+      "requires": [
+        "QA-EXPLORATORY-TESTING",
+        "QA-FINDING-EVIDENCE"
+      ],
+      "guidance": "Exploratory testing, Evidence, relevant approved product contract",
+      "assignment": "AR-07 / exploration"
+    },
+    {
+      "stages": [
+        "CR"
+      ],
+      "roles": [
+        "ANY"
+      ],
+      "requires": [
+        "QA-QUALITY-ASSESSMENT",
+        "QA-PRODUCT-IMPROVEMENT",
+        "QA-FINDING-EVIDENCE"
+      ],
+      "guidance": "Quality assessment, Product improvement, Evidence",
+      "assignment": "AR-04 / UX, any role proposing CR"
+    },
+    {
+      "stages": [
+        "VERIFICATION"
+      ],
+      "roles": [
+        "AR-08"
+      ],
+      "requires": [
+        "QA-FINDING-EVIDENCE",
+        "QA-FINDING-MANAGEMENT"
+      ],
+      "guidance": "Evidence, Findings, actual observation/contract",
+      "assignment": "AR-08 / verification"
+    },
+    {
+      "stages": [
+        "UX"
+      ],
+      "roles": [
+        "AR-04"
+      ],
+      "requires": [
+        "QA-QUALITY-ASSESSMENT",
+        "QA-PRODUCT-IMPROVEMENT",
+        "QA-FINDING-EVIDENCE"
+      ],
+      "guidance": "Quality assessment, Product improvement, Evidence",
+      "assignment": "AR-04 / UX"
+    },
+    {
+      "stages": [
+        "ANY"
+      ],
+      "roles": [
+        "CHILD"
+      ],
+      "requires": [
+        "QA-AGENT-COMPETENCY-PROFILES"
+      ],
+      "guidance": "Competency profiles, applicable standards and bounded assignment",
+      "assignment": "Any assigned child"
+    },
+    {
+      "stages": [
+        "PARENT"
+      ],
+      "roles": [
+        "MIT"
+      ],
+      "requires": [],
+      "guidance": "Resolve actual parent approval, scope, inputs, dependencies, applicable stages and independent review; this is not execution permission.",
+      "assignment": "MIT / PARENT"
+    }
+  ],
+  "inputs": "Workflow, Rules, Daily operation, Findings, Coverage"
+}
+```
+<!-- /docs-graph -->
 
 Shared authority: [MA](../agents/multi-agent-execution-protocol.md), [AR](../agents/role-framework.md), [assignment](../agents/task-assignment-contract.md), [KG](../agents/knowledge-gap-protocol.md), [UI feedback](../ui/ui-feedback-stability.md), existing shared and feature-specific specs. Read only applicable documents. Current approved v2.0 supersedes v1.3 bug-only limits, old daily/two-hour cadence and conflicting patrol-specific role restrictions; safety/model/cost/one-writer rules remain. Immutable historical prompt/evidence retain their original versions.
 

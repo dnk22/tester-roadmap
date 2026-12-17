@@ -1,5 +1,14 @@
 # CD — Corrective QA and regression
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CD-QA",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Non-author QA (AR-07, AR-04/06 when appropriate) validates exact candidate against actual acceptance. Author self-test useful but not independent. Compare before/after behavior when feasible/safe; record actual commands, outcomes, environment, NOT_RUN, failures and N/A reasons.
 
 | Change | Focused checks |

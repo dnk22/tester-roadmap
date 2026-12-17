@@ -1,5 +1,14 @@
 # Question Quality Standard v1.0 — QP-03
 
+<!-- docs-graph -->
+```json
+{
+  "id": "QP-QUALITY",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Follow approved blueprint and QP-R01–08, actual canonical JSON schema and CA-03/06. VI canonical, natural technical language; reviewed optional EN with coherent fallback and same IDs/answer semantics. No new question types, metadata, weights, or rendering contract.
 
 ## Question writing

@@ -1,5 +1,14 @@
 # Knowledge & Skills Analysis — PP-01
 
+<!-- docs-graph -->
+```json
+{
+  "id": "PP-KNOWLEDGE-SKILLS-ANALYSIS",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 PO-approved 2026-12-17 ICT — PP v1.0 standing standard for separately admitted Practice work. Read [PP index](README.md) and the actual approved scope. No new task, dependency, schema, engine, hosted mutation or release authority.
 
 ## Shared knowledge and analysis

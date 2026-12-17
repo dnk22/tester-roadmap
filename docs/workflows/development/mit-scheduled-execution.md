@@ -1,5 +1,14 @@
 # Mít — Scheduled execution protocol v1.8
 
+<!-- docs-graph -->
+```json
+{
+  "id": "DEV-INTAKE",
+  "kind": "workflow"
+}
+```
+<!-- /docs-graph -->
+
 Repository: https://github.com/dnk22/tester-roadmap
 Integration: dev. Production: main.
 Cadence: use the existing 30-minute scheduled check; do not create a second schedule.

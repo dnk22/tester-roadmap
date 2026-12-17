@@ -1,5 +1,14 @@
 # QA-PATROL — Daily operation, six-hour cadence
 
+<!-- docs-graph -->
+```json
+{
+  "id": "QA-DAILY-OPERATION",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 PO approves rescheduling the existing QA-PATROL runtime schedule to 00:00, 06:00, 12:00, 18:00 Asia/Ho_Chi_Minh (ICT), every six hours, four slots/day. Equivalent cron 0 0,6,12,18 * * * in that timezone (UTC 0 5,11,17,23 * * * if scheduler only supports UTC). Keep manual QA-PATROL command. Do not create duplicate scheduler, second team or Dot. Existing 30-minute development intake unchanged. Git is policy, not proof the runtime schedule has changed; verify actual existing schedule modification and report unavailable runtime/configuration, do not invent activation. CD v1.0 uses existing 30-minute development intake only; no separate corrective schedule.
 
 Session target 15–20 minutes; maximum 30 minutes wall-clock if actual runtime exposes/enforces elapsed-time controls (daily target 60–80 minutes, maximum nominal 120 minutes if all four run). Parallel children share same parent wall-clock budget, not unlimited compute; no fixed agent count, use actual capacity and isolation. Reserve final ~5 minutes for evidence verification, safe register update and report; stop launching new work at reserve boundary. If actual timer/deadline unavailable, use conservative bounded scope (one feature/one or few screens, limited observations/attempts, one delegation wave or safe solo); report timer limitation, never claim enforced wall-clock cap. No unbounded retries, exhaustive checklist, catch-up backlog, queued missed runs or overlapping patrol/implementation. Skip when active parent/worker or isolation unavailable and no safe checkpoint; preserve active task, no idle notification for skipped slot. No automatic interruption. If child cannot stop safely, no next patrol until resolved; record actual limits.
