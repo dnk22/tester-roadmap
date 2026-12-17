@@ -1,5 +1,14 @@
 # Engineering — Coding Conventions v1.8
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CODING",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 ## 1. Design principles
 
 Content-first, convention over configuration, progressive enhancement and single source of truth. Keep the site usable for reading before client JS loads. Reuse Starlight's public extension points and native HTML first. Only add an abstraction if it solves a real in-scope need. A new dependency requires PO approval; note tradeoffs in the PR.

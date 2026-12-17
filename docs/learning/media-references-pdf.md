@@ -1,5 +1,14 @@
 # CA-05 — Media, References & PDF Resources v0.1
 
+<!-- docs-graph -->
+```json
+{
+  "id": "MEDIA-REFERENCES-PDF",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Date: 2026-12-12. PO approved the logical resource architecture. Applies to Newbie/Foundation module slices and subsequent approved domains. Design only; CONTENT-ARCH remains DRAFT for execution. Existing Content Authoring Guide quality/licensing/accessibility rules remain binding.
 
 ## 1. Media

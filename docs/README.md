@@ -1,5 +1,14 @@
 # TesterLab — Documentation index
 
+<!-- docs-graph -->
+```json
+{
+  "id": "DOCS-INDEX",
+  "kind": "router"
+}
+```
+<!-- /docs-graph -->
+
 PO-requested functional organization, 2026-12-17 ICT. This is the single navigation index for internal documentation, not a new specification or permission to execute. Start with [AGENTS](../AGENTS.md), the relevant approved task, and only the applicable documents below.
 
 | Function | Entry point |
@@ -59,6 +68,10 @@ When changing a rule, update its canonical source directly, keep its stable rule
 
 [AG-04](../AGENTS.md#ag-04--scheduled-execution-bootstrap) defines unconditional intake reads. [Scheduled Execution — HE-04](workflows/development/mit-scheduled-execution.md#he-04--progressive-context-loading) defines L0–L4, escalation to mandatory action/role/evidence context, findings gates and safe idle exit. HE-04 supersedes only the former always-read delivery/coding/MA/Agent Roles bootstrap requirement; all task authority, findings/CI/review gates, actual runtime safeguards and separate QA-PATROL requirements remain. No graph infrastructure or new state store.
 
+## Documentation Graph (GE-01)
+
+[Graph standard and resolver](workflows/development/documentation-graph.md) — stable document IDs, structured assignment routing and read-only revision-aware plans. Native AGENTS/skills and Execution State remain authoritative; no graph cache, no execution authority, no change to bootstrap or mandatory gates.
+
 ## Maintenance and revision identity
 
 - HE-01 (PO-approved 2026-12-17 ICT): root AGENTS.md is a pointer-first context router (AG-01–08, AG-R01–10), not a milestone log. Keep it concise (target 5–8 KB); do not append milestone decisions or duplicate specialized rules. Preserve current mandatory bootstrap, authorization and acceptance. The [pre-HE-01 entrypoint](https://github.com/dnk22/tester-roadmap/blob/a7d17a8acdadfca19ca5c84cb4110c679fe325bf/AGENTS.md) retains original approval/decision evidence; consult only for a relevant historical revision or unresolved authority, never as an active queue or a default mandatory read.
@@ -68,4 +81,4 @@ When changing a rule, update its canonical source directly, keep its stable rule
 - This relocation changes navigation only, not any approved scope, version, task status, owner, merge authority, database contract or publication gate. An approved blob SHA or immutable commit remains the execution identity. To verify a pre-relocation approval, resolve the original path at its approved commit/blob; use the new path for current navigation. Historical links already pinned to immutable revisions remain unchanged.
 - Historical source tree before relocation: [bac772f](https://github.com/dnk22/tester-roadmap/tree/bac772fbfc0f423d759012e2231185785e63c7ea). Removed historical documents remain accessible via their pinned commits, not a new archive tree.
 - Database CI path filters follow the relocated BE-02 contracts; no execution, security or acceptance gates are changed.
-- This directory structure is the foundation for a later document graph/resolver. No graph service or extra metadata framework is introduced in this change.
+- The lightweight GE-01 graph is derived from document metadata; no graph service or parallel registry.

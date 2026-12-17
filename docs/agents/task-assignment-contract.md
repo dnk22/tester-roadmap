@@ -1,5 +1,14 @@
 # Agent Assignment Contract v1.1
 
+<!-- docs-graph -->
+```json
+{
+  "id": "ASSIGNMENT",
+  "kind": "contract"
+}
+```
+<!-- /docs-graph -->
+
 PO approved 2026-12-16 ICT. Lightweight required information for each actual delegated subtask; message or structured note, no YAML infrastructure or extra queue entries. Extend MA-04. Mít confirms actual runtime capability before delegation; role/profile reference is not enough without context.
 
 ```yaml

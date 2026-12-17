@@ -1,5 +1,14 @@
 # Agent Role & Competency Framework v1.1 — AR-01–AR-08
 
+<!-- docs-graph -->
+```json
+{
+  "id": "AR-FRAMEWORK",
+  "kind": "router"
+}
+```
+<!-- /docs-graph -->
+
 PO-approved 2026-12-16 ICT. Applies across admitted TesterLab work, including Lesson production, engineering and QA, at new assignment or next safe checkpoint. Complements MA-01–05 and [Agent Roles & Responsibilities](agent-roles.md); specializes existing logical roles; each profile may be instantiated multiple times, without changing its authority. Mít remains Lead Orchestrator, sole accountable task owner and Git writer. Role names describe required competence, not proven credentials, runtime identity or capability. Verify actual ability and tools; resolve gaps or report blocker. PO/Architect approve scope and acceptance.
 
 | Profile | Existing MA role | Default scope |

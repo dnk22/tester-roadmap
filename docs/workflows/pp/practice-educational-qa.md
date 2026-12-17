@@ -1,5 +1,14 @@
 # Practice Educational QA — PP-07
 
+<!-- docs-graph -->
+```json
+{
+  "id": "PP-EDUCATIONAL-QA",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 PO-approved 2026-12-17 ICT — PP v1.0 standing standard for separately admitted Practice work. Read [PP index](README.md) and the actual approved scope. No new task, dependency, schema, engine, hosted mutation or release authority.
 
 Independent non-author review where actual capability supports it; do the exercise as intended learner, inspect actual candidate and pinned CP sources, not only design reports. Required gate; self-review is not independent. Record limits and PO decision requirement if unavailable.

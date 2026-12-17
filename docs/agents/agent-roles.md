@@ -1,5 +1,14 @@
 # Agent Roles & Responsibilities — MA-01 v1.2
 
+<!-- docs-graph -->
+```json
+{
+  "id": "AGENT-ROLES",
+  "kind": "policy"
+}
+```
+<!-- /docs-graph -->
+
 PO-approved 2026-12-15 ICT. Standing governance for TesterLab, all domains and phases. Read together with [Multi-Agent Execution Protocol](multi-agent-execution-protocol.md), current approved task revision, AGENTS.md and Development Workflow. Roles are logical responsibilities and behavioral limits, not a claim that Dots provides technical role-based sandboxing or model choice.
 
 ## 1. Authority

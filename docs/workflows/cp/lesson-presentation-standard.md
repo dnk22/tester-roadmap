@@ -1,5 +1,14 @@
 # Lesson Presentation Standard — CP-05 / CP-06 / CP-07
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CP-PRESENTATION",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules carried forward from PO-approved CP v2.1 and its shared-knowledge amendment; no new content, component, publication or execution authority. Read [CP index](README.md) and the admitted task scope.
 
 ## Standing rules

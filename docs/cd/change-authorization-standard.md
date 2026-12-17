@@ -1,5 +1,14 @@
 # CD — Change authorization CD-L1/L2/L3
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CD-CHANGE-AUTHORIZATION",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 PO standing approval 2026-12-17 ICT; only bounded idle CD with CD-R26 completion exception, not other feature tasks or QA-PATROL. Priority measures urgency; risk measures actual change impact. Classify solution/diff and combined blast radius, not issue title or LOC; recheck before code, review and merge. Uncertain risk escalates; no silent downgrade/splitting. Stop affected work and obtain correct authority if higher risk discovered.
 
 | Level | Admission | Integration |

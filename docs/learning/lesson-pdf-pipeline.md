@@ -1,5 +1,14 @@
 # Lesson PDF Pipeline v2.1 — approved architecture and implementation scope
 
+<!-- docs-graph -->
+```json
+{
+  "id": "LESSON-PDF-PIPELINE",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 PO decision: 2026-12-14 ICT. Supersedes v1.0 Python generator, staged/public PDF storage, binary manifest and PDF-file CI validation. Work on chore/lesson-pdf-only / PR #31. PDF-01–05 revised design approved, renderer PoC and implementation/acceptance pending. PDF-06 and PDF-07 deferred to the later refactor phase. No new scheduler, task claim, merge or release authority.
 
 ## PDF-01 — Content workflow

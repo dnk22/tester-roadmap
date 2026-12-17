@@ -1,5 +1,14 @@
 # CA-03 — Question Bank & Assessment v0.4
 
+<!-- docs-graph -->
+```json
+{
+  "id": "QUESTION-BANK-ASSESSMENT",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Date: 2026-12-12. PO approved QB01–QB21 and the logical architecture below. Design only; CONTENT-ARCH remains DRAFT for implementation. Applies to Newbie and Foundation first, then subsequent approved module slices. This supersedes earlier OPEN logical sampling/count/grading proposals in Learning Content Framework, Content Hierarchy, Content Metadata and Navigation & Routing; physical contracts, implementation and version/publication details remain OPEN.
 
 ## 1. Source and relationships

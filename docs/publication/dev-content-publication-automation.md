@@ -1,5 +1,14 @@
 # DEV Content Publication Synchronization v1.1 — SYNC-01 / SYNC-02
 
+<!-- docs-graph -->
+```json
+{
+  "id": "DEV-CONTENT-PUBLICATION-AUTOMATION",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 **Current decision:** see the v1.1 PO amendment at the end; v1.0 text is retained for historical evidence and non-conflicting safeguards.
 
 PO approval 2026-12-15 ICT: correct existing DEV content drift and automate future approved DEV publication after integration. This is an extension of existing CA-07 PUB01–20, ENG-04 INT-07 CP01–30, Module Delivery v1.1, SQL publication contracts and N01-DEV-IMPORT—not a replacement pipeline. Git is authoring source; Supabase is runtime Question Bank and derived Content Registry. Only DEV project chqshdbntttxzrahlcma is in scope. No PROD/main, schema migrations, new dependency/service/cost, direct table writes, reset, fixture import, answer-key exposure, or user data mutation. Preserve historical attempts and stable IDs/versions.

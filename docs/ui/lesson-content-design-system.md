@@ -1,5 +1,14 @@
 # Lesson Content Design System v1.4
 
+<!-- docs-graph -->
+```json
+{
+  "id": "LESSON-CONTENT-DESIGN-SYSTEM",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 PO-approved 2026-12-15 ICT, extends v1.2 with approved Overview Layout OL-01–OL-12; retains v1.2 lesson rules. Standing standard for all authorized Domain Overview, Module Overview and Lesson work across Newbie, Foundation and later domains/phases. N01 Overview and Lesson 01 are the first reference implementation, not the limit of applicability. Approved after comparing first-pass Lesson screenshot with Stitch HTML; Stitch is visual inspiration, not a runtime, content or architecture source. Complements CA-02.4, CA-02.5, CA-05, CA-06 and [N01 content review](../curriculum/newbie/n01/n01-content-review-overview-lesson-01.md). Implementation only within separately approved tasks; this document alone does not admit blanket refactors or publication.
 
 ## 1. Principles and scope

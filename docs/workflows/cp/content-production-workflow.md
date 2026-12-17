@@ -1,5 +1,14 @@
 # Content Production Workflow v2.2 — CP-01–CP-09 / CP-R01–CP-R12
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CP-CONTENT-PRODUCTION-WORKFLOW",
+  "kind": "workflow"
+}
+```
+<!-- /docs-graph -->
+
 PO approved 2026-12-16 ICT; v2.1 quality refinement supersedes conflicting v2.0 content-depth and research-documentation wording. Standing method for Lesson work within admitted scope, all domains and phases. Content-first, Component-standardized: standardize how an information type is rendered, NOT the intellectual structure of the Lesson. This is a method, not authorization to author new modules, change approved knowledge, retrofit accepted lessons or implement shared components. See CA-02.4, Lesson Content Design System, Content Authoring Guide, PDF Pipeline, MA-01–05 and [Agent Role & Competency Framework](../../agents/role-framework.md). Existing product, runtime, publication, version and approval contracts remain binding.
 
 Documentation structure v2.2 (2026-12-17 ICT): the approved v2.1 workflow semantics are unchanged; use [CP index](README.md) to resolve rules and applicable standards. The CP-R rules and REF/PED/VIS/SUM/EDU standards live in their respective documents, not a parallel policy set.

@@ -1,5 +1,14 @@
 # Multi-Agent Execution Protocol v1.3 — MA-01 to MA-05
 
+<!-- docs-graph -->
+```json
+{
+  "id": "MA-PROTOCOL",
+  "kind": "policy"
+}
+```
+<!-- /docs-graph -->
+
 PO-approved 2026-12-15 ICT. Standing execution policy for Mít (TesterLab). Complements [Agent Roles & Responsibilities](agent-roles.md), AGENTS.md, Development Workflow, Scheduled Execution Protocol, current approved task specifications and acceptance gates. Applies across all phases and domains, including authorized follow-up work. This is a governance rule, not an implementation task, product change, new scheduler, model entitlement, purchase, connector installation, or expansion of existing task/merge/hosted authority. Do not disrupt current in-flight work merely to adopt the protocol.
 
 ## MA-01 — Roles and authority

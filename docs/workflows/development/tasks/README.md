@@ -1,5 +1,14 @@
 # Execution records — HE-03
 
+<!-- docs-graph -->
+```json
+{
+  "id": "ES-RULES",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 [Implementation Status](../implementation-status.md) is the sole authoritative task-state index. [Scheduled Execution](../mit-scheduled-execution.md) controls admission, eligibility, reconciliation and reporting. The [template](templates/task-record.md) describes the task record, not a second queue. Keep task IDs stable. Store only active/review/blocked/approved or otherwise necessary records; completed records compact to immutable references.
 
 ## ES-R01–10 — State integrity
