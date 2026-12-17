@@ -54,6 +54,48 @@ export function parseMigrationEntry(entry) {
   return { blob, file, version, name };
 }
 
+// Hosted DEV recovery verified all 23 existing migrations from this
+// exact merge. Migrations added later must never be edited/removed on dev.
+export const hostedRecoveryRevision =
+  "7068c7b474c2cf15463d34de691b54b683814a6f";
+
+export async function assertAppendOnlyHistory(git, revision) {
+  const ancestry = (await git(["rev-list", "--first-parent", revision]))
+    .toString()
+    .split("\n");
+  if (!ancestry.includes(hostedRecoveryRevision))
+    throw new Error("MISSING_VERIFIED_MIGRATION_ANCESTRY");
+  const changes = (
+    await git([
+      "log",
+      "--first-parent",
+      "--diff-merges=first-parent",
+      "--format=",
+      "--name-status",
+      "--no-renames",
+      "-z",
+      hostedRecoveryRevision + ".." + revision,
+      "--",
+      "supabase/migrations",
+    ])
+  )
+    .toString()
+    .split("\0")
+    .slice(0, -1);
+  if (
+    changes.length % 2 !== 0 ||
+    changes.some(
+      (entry, i) =>
+        i % 2 === 0 &&
+        (entry !== "A" ||
+          !/^supabase\/migrations\/\d{14}_[a-z0-9][a-z0-9_]*\.sql$/u.test(
+            changes[i + 1],
+          )),
+    )
+  )
+    throw new Error("NON_APPEND_ONLY_MIGRATION_HISTORY");
+}
+
 export function pendingSuffix(manifest, ledger) {
   if (!manifest.length || ledger.length > manifest.length)
     throw new Error("MIGRATION_LEDGER_DRIFT");

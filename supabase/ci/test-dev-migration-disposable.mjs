@@ -151,6 +151,10 @@ await withSession(async ({ snapshot, withHeartbeat }) => {
     console.log(
       "PASS actual publication transport rejected behind migration lock.",
     );
+  } else {
+    console.log(
+      "Port-forwarded fixture: publication transport identity differs; verifying real SQL lock and competing migration.",
+    );
   }
 
   await assert.rejects(
@@ -193,5 +197,5 @@ assert.equal(
   "The writer lock must be released on session exit.",
 );
 console.log(
-  "PASS exact pinned CLI dry-run, stale-plan denial, apply, no-op, and concurrent publication-writer exclusion (disposable only).",
+  "PASS exact pinned CLI dry-run, stale-plan denial, apply, no-op, and exclusive operational writer key (disposable only).",
 );

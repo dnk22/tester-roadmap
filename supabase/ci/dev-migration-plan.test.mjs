@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  assertAppendOnlyHistory,
   assertDryRun,
   coordinateMigration,
   digest,
+  hostedRecoveryRevision,
   parseMigrationEntry,
   pendingSuffix,
   readOptions,
@@ -203,4 +205,25 @@ test("interrupted apply and incompatible RPC evidence never report success", asy
   });
   const plan = await f.run("plan");
   await assert.rejects(f.run("apply", plan.plan), /OUTCOME_UNVERIFIED/u);
+});
+
+test("approved dev migration history permits additions, not same-name rewrites or deletions", async () => {
+  const path = "supabase/migrations/20261202000000_new.sql";
+  const history =
+    (changes, ancestor = hostedRecoveryRevision) =>
+    async ([operation]) =>
+      Buffer.from(
+        operation === "rev-list" ? revision + "\n" + ancestor + "\n" : changes,
+      );
+  await assertAppendOnlyHistory(history("A\0" + path + "\0"), revision);
+  for (const kind of ["M", "D", "T"]) {
+    await assert.rejects(
+      assertAppendOnlyHistory(history(kind + "\0" + path + "\0"), revision),
+      /NON_APPEND_ONLY/u,
+    );
+  }
+  await assert.rejects(
+    assertAppendOnlyHistory(history("", "0".repeat(40)), revision),
+    /MISSING_VERIFIED/u,
+  );
 });

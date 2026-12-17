@@ -11,6 +11,7 @@ import {
 } from "../../website/scripts/content/publication-transport.mjs";
 import { withMigrationSession } from "./dev-migration-db.mjs";
 import {
+  assertAppendOnlyHistory,
   assertDryRun,
   coordinateMigration,
   digest,
@@ -98,6 +99,7 @@ async function run() {
         throw new Error("STALE_OR_WRONG_DEV_SOURCE");
     };
     await verifySource();
+    await assertAppendOnlyHistory(git, options.revision);
     const version = await command(
       "supabase",
       ["--version"],
