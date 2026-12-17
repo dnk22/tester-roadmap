@@ -1,4 +1,4 @@
-# QA-PATROL v2.0 — QA-R01–33
+# QA-PATROL v2.0 — QA-R01–34
 
 | ID | Standing rule |
 | --- | --- |
@@ -22,7 +22,7 @@
 | QA-R18 | Transparent Evidence & Limitations: record actual model, scope, revision, results, NOT_RUN and blockers. |
 | QA-R19 | Timeboxing: target 15–20 minutes, max 30 minutes/session when observable/enforceable; reserve wrap-up. |
 | QA-R20 | Rotating Coverage: select next meaningful slice, no fixed weekday checklist. |
-| QA-R21 | Change-driven Priority: prioritize actually deployed changes and affected behavior. |
+| QA-R21 | Change-driven Priority: after eligible retests under QA-R34, prioritize actually deployed changes and affected behavior. |
 | QA-R22 | Coverage Awareness: consult cumulative register; avoid neglected screens/dimensions. |
 | QA-R23 | Diminishing Returns: stop low-value repetition; preserve partial progress. |
 | QA-R24 | Product-first: no code optimization, refactor hunt, duplicate logic/component audit, clean-code/coupling or internal architecture review. Technical investigation only for observed user-facing quality. |
@@ -35,5 +35,10 @@
 | QA-R31 | Preserve Coverage History: keep cumulative counts and prior evidence, no daily reset. |
 | QA-R32 | No Redundant Testing: repeat only with reason (change, retest, variation, staleness, intermittent verification). |
 | QA-R33 | Session Budget Enforcement: no new work after reserve boundary, bounded fallback if timer unavailable, no catch-up/overlap. |
+| QA-R34 | Retest First: verify eligible AWAITING_RETEST findings on actual compatible deployed DEV before changed-area checks or new exploration; prioritize within existing timebox, defer unavailable/overflow, no blind closure. |
 
 Read [daily operation](daily-operation-standard.md), [coverage](coverage-tracking-standard.md), [findings](finding-management-standard.md) and [evidence](finding-evidence-standard.md). Rules apply to all roles; source reading is read-only and scoped to observed behavior.
+
+## PO-approved QA-R34 — Retest First (2026-12-17 ICT)
+
+QA-R34 — Retest First: at the start of every eligible actual QA-PATROL session, inspect AWAITING_RETEST findings and their linked acceptance criteria; verify the actual compatible READY DEV deployment contains each fix. Retest eligible repaired findings before assigning new changed-feature checks or exploratory BUG/CR discovery, within the existing session timebox and wrap-up reserve. Order eligible retests by existing P0–P3 priority, then oldest pending first for ties. PASS with actual required evidence permits VERIFIED/CLOSED under existing acceptance authority; observed failure REOPENED with evidence; unavailable deployment/context or insufficient evidence stays pending with reason. Do not wait for deployment, trigger deployment or invent retest evidence. Skip unavailable items for the current session; defer eligible overflow to the next eligible session, without exceeding budget. Only after eligible retests are completed or safely dispositioned for this session may remaining time be used for changed areas, coverage gaps and new exploration; do not start lower-priority work while an eligible retest remains actionable within budget. Incidental new observations may be recorded; no mandatory new finding quota. Essential smoke needed to establish retest feasibility is permitted. Existing six-hour cadence, no-overlap, read-only scope, one-writer and actual evidence gates unchanged. See [coverage priority](../../../sources/specifications/quality-patrol/coverage-tracking-standard.md). This amendment supersedes conflicting changed-area-first wording only; no new scheduler or authority.
