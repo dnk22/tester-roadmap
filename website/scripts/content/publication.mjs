@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { open, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -13,46 +13,13 @@ import {
   verifyPublicationManifest,
 } from "./publication-plan.ts";
 
-const checkout = fileURLToPath(new URL("../../", import.meta.url));
-const entrypoints = Object.freeze({
-  snapshot: "private.publication_snapshot_v2",
-  dryRun: "private.publication_dry_run_v2",
-  apply: "private.publication_apply_v2",
-});
-const limit = 32 * 1024 * 1024;
+import {
+  parseLocalDatabase,
+  queryPublication,
+} from "./publication-transport.mjs";
 
-function parseLocalDatabase(value, target) {
-  let url;
-  try {
-    url = new URL(value);
-  } catch {
-    throw new Error(
-      "TESTERLAB_PUBLISH_DB_URL must identify a disposable loopback PostgreSQL database.",
-    );
-  }
-  if (
-    !["postgresql:", "postgres:"].includes(url.protocol) ||
-    url.hostname !== "127.0.0.1" ||
-    !/^[1-9]\d{0,4}$/u.test(url.port) ||
-    !/^[a-z][a-z0-9_]{0,62}$/u.test(url.pathname.slice(1)) ||
-    !/^[a-z][a-z0-9_]{0,62}$/u.test(url.username) ||
-    url.search ||
-    url.hash
-  ) {
-    throw new Error(
-      "Only an explicit IPv4 loopback port/user/database is supported; no query options.",
-    );
-  }
-  const database = url.pathname.slice(1);
-  if (target !== "local:" + url.port + "/" + database)
-    throw new Error("Target must match local:<port>/<database> exactly.");
-  return {
-    database,
-    port: url.port,
-    user: url.username,
-    password: decodeURIComponent(url.password),
-  };
-}
+const checkout = fileURLToPath(new URL("../../", import.meta.url));
+const limit = 32 * 1024 * 1024;
 
 async function readJson(path, parse, label) {
   const file = await open(path, "r");
@@ -74,87 +41,6 @@ async function readJson(path, parse, label) {
     }
   } finally {
     await file.close();
-  }
-}
-
-function sqlArg(value, kind) {
-  const data = kind === "text" ? value : JSON.stringify(value);
-  return (
-    "pg_catalog.convert_from(pg_catalog.decode('" +
-    Buffer.from(data, "utf8").toString("hex") +
-    "','hex'),'UTF8')::" +
-    kind
-  );
-}
-
-function query(db, operation, { review, effective, changeSet } = {}) {
-  const inherited = Object.fromEntries(
-    Object.entries(process.env).filter(
-      ([key]) => !/^PG/u.test(key) && key !== "TESTERLAB_PUBLISH_DB_URL",
-    ),
-  );
-  const env = {
-    ...inherited,
-    PGHOST: "127.0.0.1",
-    PGPORT: db.port,
-    PGDATABASE: db.database,
-    PGUSER: db.user,
-    PGPASSWORD: db.password,
-    PGPASSFILE: "/dev/null",
-    PGSSLMODE: "disable",
-    PGGSSENCMODE: "disable",
-    PGCONNECT_TIMEOUT: "3",
-    PGOPTIONS: "-c statement_timeout=20000 -c client_encoding=UTF8",
-    LC_ALL: "C",
-  };
-  const args = review
-    ? [
-        sqlArg(review.beforeFingerprint, "text"),
-        ...[review.expected, review.after, effective, changeSet].map((value) =>
-          sqlArg(value, "jsonb"),
-        ),
-      ]
-    : [];
-  const preflight =
-    "do $$ begin if pg_catalog.inet_server_addr() is distinct from '127.0.0.1'::inet" +
-    " or pg_catalog.inet_server_port() is distinct from " +
-    db.port +
-    " or pg_catalog.current_database() is distinct from '" +
-    db.database +
-    "' then raise exception 'PUBLICATION_TARGET_MISMATCH'; end if; end $$;\n";
-  const transaction =
-    operation === "apply"
-      ? "begin isolation level read committed;\n"
-      : "begin isolation level read committed read only;\n";
-  const child = spawnSync("psql", ["-XAtqw", "-v", "ON_ERROR_STOP=1"], {
-    env,
-    encoding: "utf8",
-    timeout: 25000,
-    maxBuffer: limit + 1024,
-    input:
-      transaction +
-      preflight +
-      "select " +
-      entrypoints[operation] +
-      "(" +
-      args.join(",") +
-      ");\ncommit;\n",
-  });
-  if (child.status !== 0) {
-    const safe = child.stderr?.match(
-      /^ERROR: +((?:PUBLICATION_[A-Z_]+)|canceling statement due to (?:lock|statement) timeout)$/mu,
-    )?.[1];
-    throw new Error(
-      safe ??
-        "Local publication database command failed; no provider details were printed.",
-    );
-  }
-  try {
-    return JSON.parse(child.stdout.trim());
-  } catch {
-    throw new Error(
-      "Invalid local publication response; verify state before repeating an apply.",
-    );
   }
 }
 
@@ -188,7 +74,7 @@ async function run() {
       : values.input || !values.questions || initialize)
   ) {
     throw new Error(
-      "Use exactly one of --dry-run/--apply with --target local:<port>/<database>, --source-revision and --plan. content:sync requires --input <canonical-manifest.json> (optional --questions); questions:import requires --questions.",
+      "Use exactly one of --dry-run/--apply with --target local:<port>/<database>, --source-revision and --plan. content:sync requires --input <canonical-manifest.json> (optional --questions); the low-level bank fixture command requires --questions.",
     );
   }
   const head = execFileSync("git", ["rev-parse", "HEAD"], {
@@ -234,7 +120,9 @@ async function run() {
       "Target, source revision or inputs no longer match the review plan.",
     );
   }
-  const observed = publicationSnapshotSchema.safeParse(query(db, "snapshot"));
+  const observed = publicationSnapshotSchema.safeParse(
+    await queryPublication(db, "snapshot"),
+  );
   if (!observed.success)
     throw new Error("Invalid canonical local publication snapshot.");
   const current = observed.data;
@@ -250,10 +138,10 @@ async function run() {
   if (review) {
     if (fingerprint(review) !== fingerprint(plan.review))
       throw new Error("The reviewed plan changed; run a fresh dry run.");
-    const result = query(db, "apply", plan);
+    const result = await queryPublication(db, "apply", plan);
     console.log(JSON.stringify({ ...result, state: plan.review.after }));
   } else {
-    const validation = query(db, "dryRun", plan);
+    const validation = await queryPublication(db, "dryRun", plan);
     await writeFile(values.plan, JSON.stringify(plan.review, null, 2) + "\n", {
       mode: 0o600,
       flag: "wx",

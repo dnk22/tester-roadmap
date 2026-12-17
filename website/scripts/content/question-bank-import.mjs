@@ -1,0 +1,91 @@
+import {
+  createPublicationPlan,
+  matchesPublishedPlan,
+  publicationSnapshotSchema,
+} from "./publication-plan.ts";
+
+function summarize(plan, authoredCount) {
+  const counts = { inserted: 0, updated: 0, archived: 0, unchanged: 0 };
+  for (const { action } of plan.review.rows) {
+    if (action === "ARCHIVE") counts.archived += 1;
+    else if (action === "INSERT") counts.inserted += 1;
+    else counts.updated += 1;
+  }
+  counts.unchanged = authoredCount - plan.review.rows.length;
+  return counts;
+}
+
+export async function importQuestionBank({
+  questions,
+  sourceRevision,
+  target,
+  dryRun,
+  query,
+  verifySource,
+}) {
+  const snapshot = async () => {
+    const parsed = publicationSnapshotSchema.safeParse(await query("snapshot"));
+    if (!parsed.success) throw new Error("Invalid publication snapshot.");
+    return parsed.data;
+  };
+  const current = await snapshot();
+  const lessons = new Set(current.manifest.lessons.map(({ id }) => id));
+  for (const { lessonId } of questions) {
+    if (!lessons.has(lessonId)) {
+      throw new Error(
+        "Question Bank lesson is absent from the target registry: " + lessonId,
+      );
+    }
+  }
+
+  const plan = createPublicationPlan({
+    current,
+    sourceRevision,
+    target,
+    initialize: false,
+    questions: questions.map((question) => ({
+      question,
+      reviewedPresentation: false,
+    })),
+  });
+  if (!["BANK_ONLY", "CODE_ONLY"].includes(plan.review.kind))
+    throw new Error("Question import cannot change the content registry.");
+
+  await query("dryRun", plan);
+  const changed = plan.review.rows.length > 0;
+  const expectedRevision = plan.review.after.questionBankRevision;
+  const details = {
+    sourceRevision,
+    target,
+    ...summarize(plan, questions.length),
+    beforeRevision: current.state.questionBankRevision,
+  };
+
+  if (!changed || dryRun) {
+    const afterDryRun = await snapshot();
+    if (afterDryRun.fingerprint !== current.fingerprint)
+      throw new Error("PUBLICATION_STALE_PLAN");
+    return {
+      status: changed ? "DRY_RUN" : "NO_CHANGE",
+      ...details,
+      revision: current.state.questionBankRevision,
+      ...(changed ? { plannedRevision: expectedRevision } : {}),
+    };
+  }
+
+  await verifySource();
+  const receipt = await query("apply", plan);
+  if (
+    !["PUBLISHED", "UNCHANGED"].includes(receipt?.status) ||
+    !matchesPublishedPlan(await snapshot(), plan.review)
+  )
+    throw new Error(
+      "Publication state not verified; inspect the target before retrying.",
+    );
+
+  return {
+    status: receipt.status === "PUBLISHED" ? "APPLIED" : "NO_CHANGE",
+    ...details,
+    revision: expectedRevision,
+  };
+}
