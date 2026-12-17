@@ -144,7 +144,7 @@
       "options": [
         {
           "id": "a",
-          "content": "Tín hiệu đến điểm phát gần đó tốt."
+          "content": "Điện thoại đang thu tín hiệu Wi-Fi mạnh."
         },
         {
           "id": "b",
@@ -162,7 +162,7 @@
       "correctAnswers": [
         "a"
       ],
-      "explanation": "Vạch sóng mô tả chặng kết nối tới điểm phát. Nó không cho biết các chặng tiếp theo hay kết quả của một lần tải lịch.",
+      "explanation": "Vạch sóng phản ánh tín hiệu Wi-Fi mà điện thoại thu được. Nó không cho biết các chặng tiếp theo hay kết quả của một lần tải lịch.",
       "difficulty": "beginner",
       "references": [
         {
