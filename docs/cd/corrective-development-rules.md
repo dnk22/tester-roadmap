@@ -31,6 +31,4 @@
 
 [Authorization](change-authorization-standard.md) and [operation](corrective-operation-standard.md) are binding. Feature First does not waive existing explicit dependency, security or quality gates.
 
-## PO-approved CD-R26 amendment — 2026-12-17 ICT
-
-CD-R26 — Ready-to-Merge Completion: only an already admitted CD-L1 whose exact current candidate has completed independent QA/review and all mandatory CI/protections, with no blocker/conflict or active feature execution, may complete the merge and metadata handoff at the current safe transition before starting an approved feature. No new CD intake, resume of parked work after feature execution starts, code edits, new testing/review wave, waiting for CI, priority override or parallel workers. If any gate is pending, stale, uncertain or requires rework, park immediately; feature proceeds. Reconcile an already merged PR and record actual status without restarting CD, including while a feature is active if metadata-only and no writer conflict. L2/L3 unchanged. Read [binding operation standard](corrective-operation-standard.md). Supersedes conflicting idle-only merge language only for this completion exception; Feature First for admission, implementation and unfinished CD remains. Historical approvals unchanged.
+Apply [CD-R26 — Ready-to-Merge Completion](corrective-operation-standard.md#cd-r26--ready-to-merge-completion) and the canonical Feature First operation standard; the exception does not expand admission or risk/merge authority.

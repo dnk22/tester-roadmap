@@ -24,7 +24,32 @@ The root [AGENTS.md](../AGENTS.md) is the stable scheduler bootstrap; follow its
 - [Implementation Status](workflows/development/implementation-status.md) and [Mít scheduled execution](workflows/development/mit-scheduled-execution.md) on dev.
 - [Review Findings](qa/review-findings.md) on dev; [QA-PATROL prompt](qa/qa-patrol.md).
 - On qa/patrol only: `docs/qa/patrol-coverage.md` and `docs/qa/patrol-findings.md`. No patrol register is mirrored into dev or main.
-- The retired compatibility entrypoints are removed. The existing dev-intake scheduler must be updated in its actual runtime configuration before the next execution; if it cannot verify the new bootstrap, it must fail closed. No cadence or authority change is approved by this migration.
+- The retired compatibility entrypoints are removed. Runtime schedule configuration must resolve AGENTS.md and the mandatory same-SHA bootstrap; fail closed if verification fails. Git does not establish runtime schedule configuration.
+
+## Canonical authority (HE-02)
+
+PO-approved 2026-12-17 ICT. Each topic has one normative owner. Summaries/links in consumer documents are routing, not independent definitions or approvals.
+
+| Topic | Canonical source |
+| --- | --- |
+| Global guardrails / routing | [AGENTS](../AGENTS.md) |
+| Git, PR, merge, CI, release | [Development Workflow](workflows/development/development-workflow.md) |
+| Coding / environment parity | [Coding Conventions](workflows/development/coding-conventions.md) |
+| Intake, claim, resume | [Scheduled Execution](workflows/development/mit-scheduled-execution.md) |
+| Role authority | [Agent Roles](agents/agent-roles.md) |
+| Delegation, concurrency, model, isolation | [MA](agents/multi-agent-execution-protocol.md) |
+| Competence, assignment, knowledge gaps | [AR](agents/role-framework.md), [Assignment](agents/task-assignment-contract.md), [KG](agents/knowledge-gap-protocol.md) respectively |
+| Module admission/delivery | [Module Delivery](workflows/module-delivery/content-module-delivery-workflow-v2.0.md) |
+| Lesson, question, practice methods | [CP](workflows/cp/README.md), [QP](workflows/qp/README.md), [PP](workflows/pp/README.md) respectively |
+| QA rules and retest | [QA rules](qa/quality-patrol-rules.md), [QA-R34 coverage](qa/coverage-tracking-standard.md) |
+| CD risk/authority; Feature First/CD-R26 | [CD authorization](cd/change-authorization-standard.md); [CD operation](cd/corrective-operation-standard.md) |
+| Publication / migration | [Publication](publication/content-publication.md), [DEV sync](publication/dev-content-publication-automation.md), [DEV migration](data/dev-database-migration-pipeline.md) within their respective scopes |
+| Task state and approval identity | [Implementation Status](workflows/development/implementation-status.md) and exact approved specs |
+| Review evidence | [Review Findings](qa/review-findings.md) |
+
+Global guardrails apply unless a PO-approved scoped exception explicitly permits otherwise. A pinned task revision remains the execution identity; current governance supersedes only the expressly amended dimension. State, evidence, routing and file recency cannot grant authority. If applicable canonical rules conflict without explicit supersession, stop the affected work and escalate. Preserve specific active-task exceptions at their pinned approval, never as global rules.
+
+When changing a rule, update its canonical source directly, keep its stable rule ID, replace superseded wording, verify consumers and active-task impact, and retain immutable approval/evidence. Do not append full decisions across documents. The [pre-HE-02 tree](https://github.com/dnk22/tester-roadmap/tree/f4c7343ea0cddcb9de7b6eea38d7d55c1f44828e/docs) remains retrievable for exact historical decisions; no default historical read or new task admission. HE-02 does not change mandatory bootstrap, execution state, authority, model policy, acceptance or schedule.
 
 ## Maintenance and revision identity
 
