@@ -168,3 +168,72 @@ test("a stale target lesson parent blocks before SQL dry-run", async () => {
   );
   assert.deepEqual(f.calls, ["snapshot"]);
 });
+
+test("valid drafts do not enter the plan even when their lesson is already deployed", async () => {
+  const f = fixture();
+  const published = bankQuestion({ id: "published-question" });
+  const questions = [
+    bankQuestion({ id: "draft-existing-lesson", status: "draft" }),
+    bankQuestion({
+      id: "draft-new-lesson",
+      lessonId: "future-lesson",
+      status: "draft",
+    }),
+    published,
+  ];
+  const dry = await f.run({ questions, dryRun: true });
+  const positive = await fixture().run({
+    questions: [published],
+    dryRun: true,
+  });
+  assert.deepEqual(dry, positive);
+  const result = await f.run({ questions, expectedPlan: dry.planFingerprint });
+  assert.equal(result.inserted, 1);
+  assert.deepEqual(
+    f
+      .state()
+      .questions.map(({ id }) => id)
+      .sort(),
+    [...initial.questions, published].map(({ id }) => id).sort(),
+  );
+  const replay = await f.run({ questions });
+  assert.equal(replay.status, "NO_CHANGE");
+  assert.equal(replay.unchanged, 1);
+});
+
+test("draft-only imports are a no-op but cannot hide a released identity rollback", async () => {
+  const f = fixture();
+  const draft = bankQuestion({
+    id: "new-draft",
+    status: "draft",
+    lessonId: "future-lesson",
+  });
+  assert.equal((await f.run({ questions: [draft] })).status, "NO_CHANGE");
+  assert.deepEqual(f.state(), initial);
+  assert.ok(!f.calls.includes("apply"));
+  for (const status of ["published", "archived"]) {
+    const target = fixture();
+    target.state().questions[0].status = status;
+    await assert.rejects(
+      target.run({ questions: [bankQuestion({ status: "draft" })] }),
+      /cannot return to draft/u,
+    );
+    assert.deepEqual(target.calls, ["snapshot"]);
+  }
+});
+
+test("missing or inactive target ancestry cannot silently demote a published source", async () => {
+  for (const scope of ["lessons", "modules", "domains"]) {
+    for (const remove of [true, false]) {
+      const f = fixture();
+      const rows = f.state().manifest[scope];
+      if (remove) rows.length = 0;
+      else rows[0].status = "archived";
+      await assert.rejects(
+        f.run(),
+        /absent from the target registry|different parent|invalid target publication ancestry/u,
+      );
+      assert.deepEqual(f.calls, ["snapshot"]);
+    }
+  }
+});

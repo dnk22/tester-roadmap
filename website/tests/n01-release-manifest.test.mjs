@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
-import { readCanonicalSources } from "../scripts/content/canonical-input.mjs";
+import { readN01Sources } from "./fixtures/n01-sources.mjs";
 import { buildCanonicalSite } from "../src/features/content/canonicalSite.ts";
 import { serializeSemanticManifest } from "../src/features/content/manifest/canonicalManifest.ts";
 import { buildContentManifest } from "../src/features/content/manifest/contentManifest.ts";
@@ -13,9 +12,7 @@ const resolvePractice = createPracticeEngineRegistry(
 ).resolve;
 
 const sourceRevision = "a".repeat(40);
-const checkedInSources = await readCanonicalSources(
-  fileURLToPath(new URL("../src/", import.meta.url)),
-);
+const checkedInSources = await readN01Sources();
 
 test("the exact N01 release contains six lessons, seven assessments and one practice", () => {
   const site = buildCanonicalSite({

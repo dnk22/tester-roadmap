@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
-import { readCanonicalSources } from "../scripts/content/canonical-input.mjs";
+import { readN01Sources } from "./fixtures/n01-sources.mjs";
 import {
   bankChangeSetSchema,
   createPublicationPlan,
@@ -25,9 +24,7 @@ const bankDirectory = new URL(
   import.meta.url,
 );
 
-const sources = await readCanonicalSources(
-  fileURLToPath(new URL("../src/", import.meta.url)),
-);
+const sources = await readN01Sources();
 const bankFiles = (await readdir(bankDirectory)).filter((file) =>
   file.endsWith(".json"),
 );
