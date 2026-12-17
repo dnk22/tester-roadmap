@@ -145,7 +145,14 @@ try {
   assert.equal(dry.inserted, inserts);
   assert.equal(dry.updated, updates);
   assert.equal(snapshot(), before);
-  const result = invoke();
+  assert.match(dry.planFingerprint, /^[a-f0-9]{64}$/u);
+  assert.throws(
+    () => invoke("--expected-plan", "0".repeat(64)),
+    (error) => String(error.stderr).includes("PUBLICATION_STALE_PLAN"),
+  );
+  assert.equal(snapshot(), before);
+  const result = invoke("--expected-plan", dry.planFingerprint);
+  assert.equal(result.planFingerprint, dry.planFingerprint);
   assert.equal(result.status, "APPLIED");
   assert.equal(result.revision, dry.plannedRevision);
   assert.equal(
@@ -157,6 +164,10 @@ try {
   assert.notEqual(after, before);
   assert.equal(invoke().revision, result.revision);
   assert.equal(invoke("--dry-run").status, "NO_CHANGE");
+  assert.throws(
+    () => invoke("--expected-plan", dry.planFingerprint),
+    (error) => String(error.stderr).includes("PUBLICATION_STALE_PLAN"),
+  );
   assert.equal(snapshot(), after);
   const projection = JSON.parse(
     sql(
@@ -177,6 +188,7 @@ try {
             "archived",
             "beforeRevision",
             "inserted",
+            "planFingerprint",
             "plannedRevision",
             "revision",
             "sourceRevision",
@@ -189,6 +201,7 @@ try {
             "archived",
             "beforeRevision",
             "inserted",
+            "planFingerprint",
             "revision",
             "sourceRevision",
             "status",

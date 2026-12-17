@@ -217,6 +217,8 @@ export async function queryPublication(
     ),
   ];
   const incompatible = [
+    "not exists (select 1 from supabase_migrations.schema_migrations " +
+      "where version = '20261216144819' and name = 'quiz_db_runtime')",
     ...requiredQuiz.map(
       (signature) => "pg_catalog.to_regprocedure('" + signature + "') is null",
     ),

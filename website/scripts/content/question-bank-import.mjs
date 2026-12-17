@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   createPublicationPlan,
   matchesPublishedPlan,
@@ -21,6 +22,7 @@ export async function importQuestionBank({
   sourceRevision,
   target,
   dryRun,
+  expectedPlan,
   query,
   verifySource,
 }) {
@@ -68,6 +70,11 @@ export async function importQuestionBank({
   if (!["BANK_ONLY", "CODE_ONLY"].includes(plan.review.kind))
     throw new Error("Question import cannot change the content registry.");
 
+  const planFingerprint = createHash("sha256")
+    .update(JSON.stringify(plan.review))
+    .digest("hex");
+  if (expectedPlan !== undefined && planFingerprint !== expectedPlan)
+    throw new Error("PUBLICATION_STALE_PLAN");
   await query("dryRun", plan);
   const changed = plan.review.rows.length > 0;
   const expectedRevision = plan.review.after.questionBankRevision;
@@ -76,6 +83,7 @@ export async function importQuestionBank({
     target,
     ...summarize(plan, questions.length),
     beforeRevision: current.state.questionBankRevision,
+    planFingerprint,
   };
 
   if (!changed || dryRun) {
