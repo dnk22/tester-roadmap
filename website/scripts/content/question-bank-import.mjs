@@ -17,7 +17,7 @@ function summarize(plan, authoredCount) {
 }
 
 export async function importQuestionBank({
-  questions,
+  questions: authored,
   parents,
   sourceRevision,
   target,
@@ -31,30 +31,58 @@ export async function importQuestionBank({
     if (!parsed.success) throw new Error("Invalid publication snapshot.");
     return parsed.data;
   };
+  // Eligibility comes from validated source status, never from which target
+  // rows happen to exist. Omitting a draft must not mask an identity rollback.
+  const questions = authored.filter(({ status }) => status !== "draft");
+  const draftIds = new Set(
+    authored.filter(({ status }) => status === "draft").map(({ id }) => id),
+  );
   const current = await snapshot();
+  for (const { id, status } of current.questions) {
+    if (status !== "draft" && draftIds.has(id))
+      throw new Error("Known question rows cannot return to draft: " + id);
+  }
+  const domains = new Map(
+    current.manifest.domains.map((domain) => [domain.id, domain]),
+  );
   const lessons = new Map(
     current.manifest.lessons.map((lesson) => [lesson.id, lesson]),
   );
   const modules = new Map(
     current.manifest.modules.map((module) => [module.id, module]),
   );
-  for (const { lessonId } of questions) {
+  for (const { lessonId, status } of questions) {
     const lesson = lessons.get(lessonId);
     if (!lesson) {
       throw new Error(
         "Question Bank lesson is absent from the target registry: " + lessonId,
       );
     }
+    const module = modules.get(lesson.moduleId);
+    const domain = module && domains.get(module.domainId);
     const parent = parents.get(lessonId);
     if (
       !parent ||
       parent.moduleId !== lesson.moduleId ||
-      parent.domainId !== modules.get(lesson.moduleId)?.domainId
+      parent.domainId !== module?.domainId ||
+      !domain
     )
       throw new Error(
         "Question Bank lesson has a different parent in the target registry: " +
           lessonId,
       );
+    if (
+      [lesson, module, domain].some(
+        (row) =>
+          row.status === "draft" ||
+          (status === "published" && row.status !== "published"),
+      )
+    ) {
+      throw new Error(
+        "Question Bank lesson has invalid target publication ancestry: " +
+          lessonId,
+      );
+    }
   }
 
   const plan = createPublicationPlan({

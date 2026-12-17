@@ -145,9 +145,9 @@ async function run() {
       ? await withCommittedQuestionBank(
           revision,
           (args) => git(args, "canonical inputs", false, true),
-          readQuestionBankSource,
+          (root) => readQuestionBankSource(root, revision),
         )
-      : await readQuestionBankSource(website);
+      : await readQuestionBankSource(website, revision);
   const db = configuredBankDatabase(target);
   return importQuestionBank({
     ...source,
