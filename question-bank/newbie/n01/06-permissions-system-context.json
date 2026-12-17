@@ -4,27 +4,27 @@
       "id": "n01-06-q01",
       "lessonId": "newbie-n01-permissions-system-context",
       "type": "SINGLE_CHOICE",
-      "content": "Tài khoản thử mở xem ảnh được nhưng lưu đè vào thư mục chỉ đọc bị từ chối. Phân biệt nào đúng?",
+      "content": "Bạn đọc được lịch, nhưng khi bấm Lưu, ứng dụng báo “Bạn chỉ được xem tệp này”. Cách giải thích nào phù hợp nhất?",
       "options": [
         {
           "id": "a",
-          "content": "Đọc thành công không đồng nghĩa với quyền ghi"
+          "content": "Quyền đọc lịch và quyền sửa lịch là hai quyền khác nhau."
         },
         {
           "id": "b",
-          "content": "Mở ảnh thành công chứng minh tài khoản có toàn quyền quản trị"
+          "content": "Mở được lịch chứng tỏ đã được sửa, chỉ còn thiếu quyền đăng nhập."
         },
         {
           "id": "c",
-          "content": "Nếu ghi thất bại thì mở ảnh cũng đã thất bại"
+          "content": "Không sửa được lịch nghĩa là cũng không thể tạo bản sao ở nơi khác."
         },
         {
           "id": "d",
-          "content": "Đăng nhập thành công tự cấp quyền ghi mọi thư mục"
+          "content": "Có thể sửa lịch nếu mở lại chính tệp này bằng cùng tài khoản."
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Đọc và ghi là hai thao tác khác nhau. Quyền còn phụ thuộc đối tượng hoặc thư mục đích.",
+      "explanation": "Quyền trên một tệp có thể khác nhau theo thao tác. Mở lại vẫn là đọc, không phải sửa. Tạo bản sao còn phụ thuộc quyền tạo tệp tại nơi lưu.",
       "difficulty": "beginner",
       "references": [
         {
@@ -38,7 +38,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -47,27 +47,27 @@
       "id": "n01-06-q02",
       "lessonId": "newbie-n01-permissions-system-context",
       "type": "SINGLE_CHOICE",
-      "content": "Bạn đã đăng nhập vào ứng dụng nhưng không được sửa tài liệu người khác. Đây trực tiếp minh họa điều gì?",
+      "content": "Bạn đăng nhập một lần, gửi được tin vào phòng học nhóm nhưng chỉ xem được tin trong phòng thông báo. Quy định của hai phòng đúng như vậy. Điều gì giải thích sự khác biệt?",
       "options": [
         {
           "id": "a",
-          "content": "Ổ lưu trữ không đủ dung lượng"
+          "content": "Mỗi phòng đã xác thực bạn thành một người khác nhau."
         },
         {
           "id": "b",
-          "content": "Hệ điều hành không chạy"
+          "content": "Quyền đăng nhập trên máy quyết định được gửi tin ở phòng nào."
         },
         {
           "id": "c",
-          "content": "Xác thực thành công không đồng nghĩa được phân quyền thực hiện mọi thao tác"
+          "content": "Cùng tài khoản, mỗi phòng có thể cấp quyền khác nhau."
         },
         {
           "id": "d",
-          "content": "Thiết bị chưa nhận được cử chỉ chạm"
+          "content": "Được gửi tin ở một phòng đồng nghĩa được gửi ở phòng còn lại."
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Xác thực xác định người dùng, còn phân quyền quyết định có được sửa tài liệu cụ thể hay không.",
+      "explanation": "Xác thực kiểm tra bạn là ai. Phân quyền mới quyết định tài khoản ấy được làm gì trong từng phòng; cùng ứng dụng không có nghĩa mọi phòng có cùng quy định.",
       "difficulty": "beginner",
       "references": [
         {
@@ -81,7 +81,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -90,27 +90,27 @@
       "id": "n01-06-q03",
       "lessonId": "newbie-n01-permissions-system-context",
       "type": "SINGLE_CHOICE",
-      "content": "Ứng dụng không thấy ảnh thư viện vì chưa được cấp quyền truy cập ảnh. Lớp quyền nào cần ghi nhận?",
+      "content": "Bộ chọn ảnh của Android cho ứng dụng đọc một ảnh bạn chọn. Điều nào mô tả đúng phạm vi quyền vừa cấp?",
       "options": [
         {
           "id": "a",
-          "content": "Quyền sửa tài liệu của tài khoản ở ứng dụng khác"
+          "content": "Ứng dụng có thể đọc mọi ảnh cùng thư mục với ảnh đó."
         },
         {
           "id": "b",
-          "content": "Quyền mà hệ điều hành áp dụng cho ứng dụng khi truy cập thư viện"
+          "content": "Ứng dụng được đọc riêng ảnh đã chọn."
         },
         {
           "id": "c",
-          "content": "Quyền tạo tài khoản quản trị ở website"
+          "content": "Tài khoản được đăng ảnh vào mọi phòng đang tham gia."
         },
         {
           "id": "d",
-          "content": "Chỉ quyền sửa tên hoặc phần mở rộng tệp"
+          "content": "Ứng dụng được sửa tệp gốc của ảnh đã chọn."
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Truy cập một tài nguyên của thiết bị có thể cần quyền của hệ điều hành cấp cho ứng dụng. Nó khác trạng thái đăng nhập.",
+      "explanation": "Quyền do hệ điều hành cấp trong ví dụ chỉ bao gồm đọc ảnh đã chọn. Nó không mở rộng sang ảnh khác, sửa tệp gốc hay quyền gửi trong phòng.",
       "difficulty": "beginner",
       "references": [
         {
@@ -124,7 +124,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -133,27 +133,27 @@
       "id": "n01-06-q04",
       "lessonId": "newbie-n01-permissions-system-context",
       "type": "SINGLE_CHOICE",
-      "content": "Một thao tác bình thường thất bại ở tài khoản tiêu chuẩn. Vì sao không nên ngay lập tức nâng lên quản trị?",
+      "content": "Lỗi lưu tệp chỉ được báo ở tài khoản tiêu chuẩn. Đồng đội đã lưu được bằng tài khoản quản trị trên cùng máy. Vì sao vẫn cần thử lại ở mức quyền ban đầu?",
       "options": [
         {
           "id": "a",
-          "content": "Vì tài khoản quản trị không thể dùng ứng dụng"
+          "content": "Vì tài khoản quản trị đã xác nhận cả hai tài khoản có cùng quyền."
         },
         {
           "id": "b",
-          "content": "Vì chắc chắn lỗi chỉ do mật khẩu"
+          "content": "Vì lưu được ở tài khoản quản trị loại trừ vấn đề về quyền ghi."
         },
         {
           "id": "c",
-          "content": "Vì quyền ghi tệp giống nhau ở mọi tài khoản"
+          "content": "Vì một lần lưu thành công khiến tài khoản tiêu chuẩn được phép ghi."
         },
         {
           "id": "d",
-          "content": "Vì đổi quyền làm thay đổi điều kiện cần tái hiện của người dùng thật"
+          "content": "Vì kết quả với quyền khác chưa tái hiện điều kiện của người gặp lỗi."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Giữ mức quyền có liên quan để người khác lặp lại đúng ca thử. Nâng quyền có thể che hiện tượng chứ không giải thích nó.",
+      "explanation": "Quyền quản trị có thể làm hiện tượng biến mất. Muốn kiểm tra điều người dùng báo, hãy giữ tài khoản tiêu chuẩn và nơi lưu đã nêu; chưa cần kết luận nguyên nhân.",
       "difficulty": "beginner",
       "references": [
         {
@@ -167,7 +167,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -176,27 +176,27 @@
       "id": "n01-06-q05",
       "lessonId": "newbie-n01-permissions-system-context",
       "type": "SINGLE_CHOICE",
-      "content": "Khi ca thử là “lưu bản sao vào nơi được phép ghi”, lựa chọn nào phù hợp nguyên tắc quyền tối thiểu?",
+      "content": "Ứng dụng cần đọc một tệp mẫu rồi tạo bản sao tên mới trong thư mục đích. Theo nguyên tắc quyền tối thiểu, chọn phạm vi quyền nào?",
       "options": [
         {
           "id": "a",
-          "content": "Dùng tệp mẫu và thư mục mẫu được phép ghi với tài khoản tiêu chuẩn"
+          "content": "Đọc tệp mẫu và tạo tệp mới ở đích."
         },
         {
           "id": "b",
-          "content": "Đổi quyền thư mục hệ thống và dùng bản gốc của người khác"
+          "content": "Đọc và sửa tệp mẫu, tạo tệp mới ở đích."
         },
         {
           "id": "c",
-          "content": "Bật quyền quản trị cho mọi thao tác dù không cần"
+          "content": "Đọc tệp mẫu và chỉ xem thư mục đích."
         },
         {
           "id": "d",
-          "content": "Chia sẻ mật khẩu quản trị cho người khác thử"
+          "content": "Đọc mọi tệp nguồn và quản lý mọi thư mục đích."
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Chỉ cần quyền ghi ở nơi thử. Không cần thay đổi quyền rộng hơn hoặc dùng dữ liệu thật.",
+      "explanation": "Không phải sửa nguồn để tạo bản sao. Chỉ xem thư mục đích chưa cho phép tạo tệp, còn quyền quản lý các thư mục khác vượt nhu cầu.",
       "difficulty": "beginner",
       "references": [
         {
@@ -210,7 +210,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -219,27 +219,27 @@
       "id": "n01-06-q06",
       "lessonId": "newbie-n01-permissions-system-context",
       "type": "MULTIPLE_CHOICE",
-      "content": "Chọn tất cả dữ kiện phù hợp để ghi trong báo cáo thiếu quyền.",
+      "content": "Chọn tất cả dữ kiện còn thiếu để đồng đội biết ai gặp lỗi và ứng dụng đã báo gì. Báo cáo đã có máy, phiên bản, bước lưu và đường dẫn mẫu.",
       "options": [
         {
           "id": "a",
-          "content": "Mật khẩu tài khoản thử"
+          "content": "Mã nhận dạng thiết bị của người thử."
         },
         {
           "id": "b",
-          "content": "Loại tài khoản thử, ví dụ người dùng tiêu chuẩn"
+          "content": "Loại tài khoản và quyền được cấp ở nơi lưu."
         },
         {
           "id": "c",
-          "content": "Thông báo chính xác, ví dụ “Access denied”"
+          "content": "Nguyên văn thông báo hiện khi bấm Lưu."
         },
         {
           "id": "d",
-          "content": "Số sê-ri của máy người dùng"
+          "content": "Tên thật của người tạo tệp thay cho tên mẫu."
         }
       ],
       "correctAnswers": ["b", "c"],
-      "explanation": "Loại tài khoản và thông báo là dữ kiện tái hiện có ích. Không đính kèm mật khẩu và mã nhận dạng thiết bị không cần thiết.",
+      "explanation": "Vai trò và quyền cho biết điều kiện của ca thử, còn lời báo lỗi cho biết phản hồi thực tế. Tên thật và mã thiết bị không cần thiết cho hai mục này.",
       "difficulty": "beginner",
       "references": [
         {
@@ -253,7 +253,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -262,27 +262,27 @@
       "id": "n01-06-q07",
       "lessonId": "newbie-n01-permissions-system-context",
       "type": "SINGLE_CHOICE",
-      "content": "Lưu đè vào thư mục mẫu chỉ đọc bị từ chối nhưng lưu bản sao ở thư mục mẫu khác thành công. Kết luận nào đúng mức?",
+      "content": "Lưu đè tệp chỉ đọc ở thư mục A bị từ chối. Lưu bản sao vào B lại thành công. Cùng tài khoản và tài liệu, bạn cần làm gì để tách riêng ảnh hưởng của nơi lưu?",
       "options": [
         {
           "id": "a",
-          "content": "Tệp đã hỏng vì lần đầu báo từ chối"
+          "content": "Thử lưu đè ở A và lưu bản sao ở B thêm một lần."
         },
         {
           "id": "b",
-          "content": "Hệ điều hành chắc chắn sai"
+          "content": "Ở A đổi sang tài khoản khác, ở B giữ nguyên tài khoản cũ."
         },
         {
           "id": "c",
-          "content": "Kết quả khác nhau theo nơi lưu; cần ghi riêng hai lần và chưa quy lỗi"
+          "content": "Dùng Lưu bản sao ở cả hai nơi với cùng tên chưa có."
         },
         {
           "id": "d",
-          "content": "Ứng dụng không thể ghi bất kỳ tệp nào"
+          "content": "Ở A mở tệp để đọc, ở B mở lại bản sao vừa lưu."
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Thử bản sao giúp khoanh vùng điều kiện theo nơi lưu, không đủ bằng chứng xác định bộ phận có lỗi.",
+      "explanation": "Hai lượt đầu khác cả lệnh lẫn nơi lưu. Giữ cùng lệnh, tên mới, tài khoản và tài liệu giúp so sánh hai đích mà không ghi đè tệp có sẵn.",
       "difficulty": "beginner",
       "references": [
         {
@@ -296,7 +296,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -305,27 +305,27 @@
       "id": "n01-06-q08",
       "lessonId": "newbie-n01-permissions-system-context",
       "type": "SINGLE_CHOICE",
-      "content": "Mục nào là kết quả mong đợi tốt khi người dùng chuẩn lưu đè lên tệp mẫu chỉ đọc?",
+      "content": "Yêu cầu khi người dùng tiêu chuẩn lưu đè tệp chỉ đọc: ứng dụng phải báo rõ lý do và giữ nguyên tệp. Tệp vẫn nguyên nhưng màn hình chỉ báo “Không lưu được”. Đánh giá nào phù hợp?",
       "options": [
         {
           "id": "a",
-          "content": "Thực tế đã hiện “Access denied”, nên không cần mô tả mong đợi"
+          "content": "Đạt cả hai vì người dùng đã thấy báo lỗi."
         },
         {
           "id": "b",
-          "content": "Ứng dụng tự nâng quyền để ghi đè"
+          "content": "Chưa đạt cả hai vì lệnh lưu đè không thành công."
         },
         {
           "id": "c",
-          "content": "Ứng dụng cứ ghi đè dù thư mục không cho phép"
+          "content": "Đạt phần giải thích, chưa biết tệp gốc có thay đổi không."
         },
         {
           "id": "d",
-          "content": "Ứng dụng giải thích không thể ghi và giữ nguyên tệp mẫu"
+          "content": "Đạt phần giữ tệp, thiếu lý do từ chối trong thông báo."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Mong đợi mô tả hành vi phải có: thông báo dễ hiểu và dữ liệu nguồn không thay đổi.",
+      "explanation": "“Không lưu được” chỉ nêu kết quả, chưa giải thích rằng tệp chỉ cho đọc. Tệp không đổi đáp ứng một phần yêu cầu, không thay thế phần giải thích.",
       "difficulty": "beginner",
       "references": [
         {
@@ -339,7 +339,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -348,27 +348,27 @@
       "id": "n01-06-q09",
       "lessonId": "newbie-n01-permissions-system-context",
       "type": "MULTIPLE_CHOICE",
-      "content": "Chọn tất cả mô tả đúng về tài khoản quản trị và người dùng tiêu chuẩn.",
+      "content": "Chọn tất cả nhận định đúng khi người quản trị máy Mac chỉ có vai trò người xem trong phòng lớp học. Quy định của phòng chỉ cho giáo viên đăng tin.",
       "options": [
         {
           "id": "a",
-          "content": "Tài khoản tiêu chuẩn chỉ thao tác trong quyền được cấp"
+          "content": "Quản trị máy không tự cấp quyền đăng tin trong phòng."
         },
         {
           "id": "b",
-          "content": "Quản trị không bao giờ cần xác nhận thêm"
+          "content": "Quản lý tài khoản trên máy cũng cho phép đổi vai trò trong phòng."
         },
         {
           "id": "c",
-          "content": "Quản trị có thể đổi nhiều thiết lập hơn, không có nghĩa được làm mọi việc"
+          "content": "Người xem được đăng tin nếu tệp nằm trên chính máy họ quản trị."
         },
         {
           "id": "d",
-          "content": "Tài khoản tiêu chuẩn luôn không xem được tệp ảnh"
+          "content": "Người quản trị có thể quản lý tài khoản trên máy dù chỉ được xem tin."
         }
       ],
-      "correctAnswers": ["a", "c"],
-      "explanation": "Hai loại tài khoản khác khả năng quản lý, nhưng quyền cụ thể vẫn theo đối tượng và điều kiện.",
+      "correctAnswers": ["a", "d"],
+      "explanation": "Quản trị máy và vai trò trong phòng thuộc hai phạm vi khác nhau. Vị trí tệp và quyền quản lý tài khoản trên máy không thay thế quyền đăng tin.",
       "difficulty": "beginner",
       "references": [
         {
@@ -382,7 +382,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -391,27 +391,27 @@
       "id": "n01-06-q10",
       "lessonId": "newbie-n01-permissions-system-context",
       "type": "SINGLE_CHOICE",
-      "content": "Tên đường dẫn của máy thử có tên người dùng cá nhân. Nên đưa vào báo cáo thế nào?",
+      "content": "Đường dẫn lỗi chứa tên riêng. Để tái hiện, cần phân biệt hai tệp cùng tên trong các thư mục con khác nhau. Cách chia sẻ nào giữ đủ thông tin mà không lộ tên?",
       "options": [
         {
           "id": "a",
-          "content": "Thay bằng đường dẫn thư mục mẫu và giữ thông tin nào cần cho việc tái hiện"
+          "content": "Dùng tên mẫu thay tên riêng, giữ các cấp thư mục cần phân biệt."
         },
         {
           "id": "b",
-          "content": "Chép nguyên đường dẫn và thêm email để chắc chắn"
+          "content": "Rút cả hai đường dẫn về cùng tên tệp và giữ phần đuôi."
         },
         {
           "id": "c",
-          "content": "Bỏ luôn thông báo lỗi để tránh lộ dữ liệu"
+          "content": "Giữ nguyên đường dẫn thật, chỉ che tên ứng dụng ở đầu ảnh."
         },
         {
           "id": "d",
-          "content": "Đổi quyền của thư mục trước rồi viết đường dẫn"
+          "content": "Dùng một đường dẫn mẫu giống hệt nhau cho cả hai tệp."
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Có thể mô tả vị trí bằng tên mẫu trong khi giữ thông báo, thao tác và điều kiện quan trọng.",
+      "explanation": "Cần giữ khác biệt giữa các vị trí, không cần danh tính người dùng. Chỉ ghi tên tệp hoặc gộp đường dẫn sẽ làm mất điều kiện để mở đúng bản.",
       "difficulty": "beginner",
       "references": [
         {
@@ -425,7 +425,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -434,27 +434,27 @@
       "id": "n01-06-q11",
       "lessonId": "newbie-n01-permissions-system-context",
       "type": "SINGLE_CHOICE",
-      "content": "Trong ghi nhận “không lưu được”, chi tiết nào giúp phân biệt quyền với các lỗi khác tốt nhất?",
+      "content": "Hai tài khoản thử cùng thao tác Lưu bản sao vào một thư mục mẫu, với tên tệp chưa tồn tại ở đích. Cả hai đều thấy “Không lưu được”. Chưa rõ do quyền hay do ổ đích. Nhóm dữ kiện nào giúp phân biệt hai khả năng này?",
       "options": [
         {
           "id": "a",
-          "content": "Chỉ tên nhà sản xuất máy"
+          "content": "Phiên bản ứng dụng, ngôn ngữ và cỡ chữ khi hiện thông báo."
         },
         {
           "id": "b",
-          "content": "Chỉ hình nền màn hình"
+          "content": "Kích thước tệp nguồn, giờ sửa và tên người tạo tệp mẫu."
         },
         {
           "id": "c",
-          "content": "Đoán ứng dụng gặp lỗi tương thích"
+          "content": "Mẫu máy, tổng dung lượng ổ và tên ứng dụng đang dùng."
         },
         {
           "id": "d",
-          "content": "Nơi lưu mẫu, tài khoản thử và thông báo thực tế đúng lúc lưu"
+          "content": "Quyền tạo tệp ở đích, chỗ trống và dung lượng cần ghi."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Nơi lưu, quyền của người thực hiện và thông báo tạo bối cảnh đủ kiểm tra. Một giả thuyết mơ hồ không làm được việc đó.",
+      "explanation": "Thông báo chưa cho biết nguyên nhân. Đối chiếu quyền cho thao tác tạo tệp và chỗ trống thực có ở đích; sức chứa của ổ không phải phần còn trống.",
       "difficulty": "beginner",
       "references": [
         {
@@ -468,7 +468,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -477,27 +477,27 @@
       "id": "n01-06-q12",
       "lessonId": "newbie-n01-permissions-system-context",
       "type": "MULTIPLE_CHOICE",
-      "content": "Chọn tất cả cách viết báo cáo được bài học đề xuất.",
+      "content": "Chọn tất cả cách ghi giúp người khác đối chiếu điều kiện và kết quả của hai ca gửi ảnh vào phòng mẫu.",
       "options": [
         {
           "id": "a",
-          "content": "Ghi kết quả mong đợi riêng với kết quả thực tế"
+          "content": "Ghi vai trò mỗi lượt và cả việc đã dùng hai tài khoản khác nhau, nếu có."
         },
         {
           "id": "b",
-          "content": "Khẳng định hệ điều hành gây lỗi ngay khi thấy “Access denied”"
+          "content": "Ghi “chỉ khác vai trò” dù một lượt dùng bản dựng ứng dụng khác."
         },
         {
           "id": "c",
-          "content": "Giữ mức quyền ban đầu của ca thử"
+          "content": "Ghi riêng yêu cầu, lời báo khi gửi và số tin sau khi mở lại phòng."
         },
         {
           "id": "d",
-          "content": "Ghi mật khẩu thử cạnh thông báo lỗi"
+          "content": "Ghi “thiếu quyền đọc ảnh” thay cho lời báo chung “Không thể gửi”."
         }
       ],
       "correctAnswers": ["a", "c"],
-      "explanation": "Tách mong đợi và thực tế giúp đánh giá hành vi. Giữ quyền ban đầu bảo toàn điều kiện tái hiện, còn quy lỗi cần thêm bằng chứng.",
+      "explanation": "Cần tách điều mong đợi khỏi điều quan sát được và nêu cả những điều kiện không giữ được giống nhau. Khác tài khoản hay bản dựng có thể ảnh hưởng phép so sánh; lời báo chung không chỉ ra lớp quyền gây lỗi.",
       "difficulty": "beginner",
       "references": [
         {
@@ -511,7 +511,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   }
