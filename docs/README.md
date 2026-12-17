@@ -22,8 +22,12 @@ PO-requested functional organization, 2026-12-17 ICT. This is the single navigat
 The following are not a second documentation tree. They are the live queue, register and scheduler prompt locations, retained because existing external scheduled workers may consume exact paths. Do not create another copy or relocate them until actual scheduler configuration and active worker compatibility are verified.
 
 - [Implementation Status](../engineering/implementation-status.md) and [Review Findings](../engineering/review-findings.md) on dev.
-- [Mít scheduled execution](../engineering/prompts/mit-scheduled-execution.md) and [QA-PATROL prompt](../engineering/prompts/qa-patrol.md).
-- On qa/patrol only, the existing engineering/patrol-coverage.md, engineering/patrol-findings.md and legacy sources/specifications/qa-patrol-bugs.md pointer remain at their established paths. No operational register is mirrored into dev or main.
+- [Mít scheduled execution](../engineering/prompts/mit-scheduled-execution.md). QA-PATROL now lives at [QA entry prompt](qa/qa-patrol.md).
+- On qa/patrol only: `docs/qa/patrol-coverage.md` and `docs/qa/patrol-findings.md`. No operational register is mirrored into dev or main. The legacy bug-register pointer is retired; original evidence remains in Git history.
+
+### Temporary scheduler compatibility
+
+The existing 30-minute scheduler still requires `engineering/development-workflow.md` and `engineering/coding-conventions.md`. Its prompt-only update was rejected by the scheduling service because the existing interval is below one hour. Retain the two thin entrypoints until the actual scheduler can be updated without changing the approved cadence. They contain no duplicate policy; resolve the canonical documents from the same verified dev SHA before work. Do not edit policy in these entrypoints.
 
 ## Maintenance and revision identity
 

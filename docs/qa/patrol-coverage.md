@@ -1,6 +1,6 @@
 # QA-PATROL — Feature & Screen Coverage Register v2.0
 
-Operational branch qa/patrol; Mít sole writer. Inventory derived from actual source routes/components at dev fc35b55150475d5695f267d1faf735b96d48e099, not a claim all listed surfaces are currently deployed/available. Verify actual READY deployment, and mark unavailable or blocked with reason. VI/EN variants share stable screen IDs. Historical QA evidence preserved in [findings](patrol-findings.md); cumulative v2 counters start at 0 and must reflect actual new sessions, not backfilled guesses. Read [coverage standard](../sources/specifications/quality-patrol/coverage-tracking-standard.md). Coverage status is not PASS/FAIL.
+Operational branch qa/patrol; Mít sole writer. Inventory derived from actual source routes/components at dev fc35b55150475d5695f267d1faf735b96d48e099, not a claim all listed surfaces are currently deployed/available. Verify actual READY deployment, and mark unavailable or blocked with reason. VI/EN variants share stable screen IDs. Historical QA evidence preserved in [findings](patrol-findings.md); cumulative v2 counters start at 0 and must reflect actual new sessions, not backfilled guesses. Read [coverage standard](coverage-tracking-standard.md). Coverage status is not PASS/FAIL.
 
 ## Inventory
 
