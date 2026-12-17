@@ -44,6 +44,9 @@ jobs:
       - name: Verify gated DEV migration orchestration without credentials
         if: matrix.prefix == 0
         run: node --test supabase/ci/dev-migration-*.test.mjs
+      - name: Verify Question Bank publication workflow without credentials
+        if: matrix.prefix == 0
+        run: node --test supabase/ci/content-publication*.test.mjs
       - name: Replay or upgrade, verify target pgTAP, locks and Advisors on an isolated database
         run: bash supabase/ci/run-database-ci.sh
 

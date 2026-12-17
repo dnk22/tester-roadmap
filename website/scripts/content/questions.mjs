@@ -104,12 +104,16 @@ function sourceRevision(target) {
 
 async function run() {
   const usage =
-    "Use questions:validate or questions:import --target local|dev [--dry-run].";
+    "Use questions:validate or questions:import --target local|dev [--dry-run | --expected-plan SHA256].";
   let args;
   try {
     args = parseArgs({
       allowPositionals: true,
-      options: { target: { type: "string" }, "dry-run": { type: "boolean" } },
+      options: {
+        target: { type: "string" },
+        "dry-run": { type: "boolean" },
+        "expected-plan": { type: "string" },
+      },
     });
   } catch {
     throw new Error(usage);
@@ -117,8 +121,13 @@ async function run() {
   const { positionals, values } = args;
   const [command] = positionals;
   const target = values.target;
+  const expectedPlan = values["expected-plan"];
   if (
     positionals.length !== 1 ||
+    (expectedPlan !== undefined &&
+      (command !== "import" ||
+        values["dry-run"] === true ||
+        !/^[a-f0-9]{64}$/u.test(expectedPlan))) ||
     (command === "validate"
       ? target !== undefined || values["dry-run"] !== undefined
       : command !== "import" || !["local", "dev"].includes(target))
@@ -145,6 +154,7 @@ async function run() {
     sourceRevision: revision,
     target: db.label,
     dryRun: values["dry-run"] ?? false,
+    expectedPlan,
     query: (operation, plan) => queryPublication(db, operation, plan),
     verifySource() {
       if (sourceRevision(target) !== revision)

@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { orchestratePublication } from "../../../../supabase/ci/content-publication.mjs";
 import { bankChangeSetSchema } from "../../../scripts/content/publication-plan.ts";
 import { readQuestionBank } from "../../../scripts/content/question-bank-source.mjs";
 
@@ -145,7 +146,31 @@ try {
   assert.equal(dry.inserted, inserts);
   assert.equal(dry.updated, updates);
   assert.equal(snapshot(), before);
-  const result = invoke();
+  assert.match(dry.planFingerprint, /^[a-f0-9]{64}$/u);
+  assert.throws(
+    () => invoke("--expected-plan", "0".repeat(64)),
+    (error) => String(error.stderr).includes("PUBLICATION_STALE_PLAN"),
+  );
+  assert.equal(snapshot(), before);
+  // Exercise the production coordinator and real CLI together while replacing
+  // only hosted boundaries with isolated fixtures. The child target stays local.
+  const operation = { mode: "apply", revision };
+  const coordinator = {
+    verifyDevSource: async () => {
+      assert.equal(
+        execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+        revision,
+      );
+    },
+    verifyDeployment: async () => {},
+    async importBank(args) {
+      const summary = invoke(...args);
+      assert.equal(summary.target, "local:" + url.port + "/" + database);
+      return JSON.stringify({ ...summary, target: "dev" });
+    },
+  };
+  const result = await orchestratePublication(operation, coordinator);
+  assert.equal(result.planFingerprint, dry.planFingerprint);
   assert.equal(result.status, "APPLIED");
   assert.equal(result.revision, dry.plannedRevision);
   assert.equal(
@@ -157,6 +182,14 @@ try {
   assert.notEqual(after, before);
   assert.equal(invoke().revision, result.revision);
   assert.equal(invoke("--dry-run").status, "NO_CHANGE");
+  assert.equal(
+    (await orchestratePublication(operation, coordinator)).status,
+    "NO_CHANGE",
+  );
+  assert.throws(
+    () => invoke("--expected-plan", dry.planFingerprint),
+    (error) => String(error.stderr).includes("PUBLICATION_STALE_PLAN"),
+  );
   assert.equal(snapshot(), after);
   const projection = JSON.parse(
     sql(
@@ -177,6 +210,7 @@ try {
             "archived",
             "beforeRevision",
             "inserted",
+            "planFingerprint",
             "plannedRevision",
             "revision",
             "sourceRevision",
@@ -189,6 +223,7 @@ try {
             "archived",
             "beforeRevision",
             "inserted",
+            "planFingerprint",
             "revision",
             "sourceRevision",
             "status",
@@ -199,7 +234,7 @@ try {
       ).sort(),
     );
   console.log(
-    `PASS disposable Question Bank ${baseline.length} → ${authored.length}, read-only dry-run, no-op replay, unchanged progress and no public grading keys.`,
+    `PASS disposable Question Bank ${baseline.length} → ${authored.length}, protected coordinator + real CLI, exact read-only dry-run, stale fingerprint rejection, no-op replay, unchanged progress and no public grading keys.`,
   );
 } finally {
   rmSync(dir, { recursive: true, force: true });
