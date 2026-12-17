@@ -52,6 +52,6 @@ Reviewer kiểm tra lại trên `cad9f31a41927cde8ed597eef8f6238a8c2221c5`: bố
 
 ## QP-05 · Kiểm chứng kỹ thuật
 
-- Châu duyệt riêng cập nhật test/fixture N01 ngày 17/12/2026, 12:18 ICT. Chỉ đổi kỳ vọng phiên bản cho các ID đã rà soát; không đổi runner/CI, dữ liệu Practice, 5/10 câu mỗi bài/chương, ngưỡng, so khớp tập đáp án hay phép thử Custom Quiz. Fixture kế hoạch vẫn giữ nguyên vì không đổi số lượng.
+- Châu duyệt cập nhật test/fixture N01 ngày 17/12/2026, 12:18 và 12:25 ICT. Bỏ kỳ vọng version theo ID và số lượng của bộ câu hiện tại. Test đối chiếu số câu khả dụng với cấu hình 5/10, giữ kiểm tra ID, điều kiện phát hành, tập đáp án và ngưỡng điểm. Ca giả lập đổi đáp án kiểm tra từ chối sửa ngữ nghĩa giữ nguyên version, tăng version đúng cách, từ chối hạ version, chạy lại không đổi và điểm của bài làm đã khóa theo bản gốc. Fixture lấy số hàng câu hỏi từ đầu vào canonical; số domain/module/lesson/assessment/practice vẫn được kiểm tra độc lập. Không đổi runner/CI, engine, DB schema hay dữ liệu Practice.
 - Trên bản sửa đã xác minh: Node 24.24.0, pnpm 11.29.1 frozen install, kiểm tra 481 tệp không có chẩn đoán, schema hợp lệ cho 78 câu, kế hoạch in-memory có 94 hàng thêm trên nền rỗng trước phát hành. Đây không phải kết quả ghi DB. Lần replay/dry-run trên DB dùng bộ kiểm tra dùng một lần của Database CI.
 - Không xuất bản lên Hosted DEV, không đổi môi trường production. PR source và bước đồng bộ dữ liệu là hai mốc riêng.
