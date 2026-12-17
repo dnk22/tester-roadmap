@@ -28,6 +28,8 @@ The root [AGENTS.md](../AGENTS.md) is the stable scheduler bootstrap; follow its
 
 ## Maintenance and revision identity
 
+- HE-01 (PO-approved 2026-12-17 ICT): root AGENTS.md is a pointer-first context router (AG-01–08, AG-R01–10), not a milestone log. Keep it concise (target 5–8 KB); do not append milestone decisions or duplicate specialized rules. Preserve current mandatory bootstrap, authorization and acceptance. The [pre-HE-01 entrypoint](https://github.com/dnk22/tester-roadmap/blob/a7d17a8acdadfca19ca5c84cb4110c679fe325bf/AGENTS.md) retains original approval/decision evidence; consult only for a relevant historical revision or unresolved authority, never as an active queue or a default mandatory read.
+
 - Put new internal Markdown into the relevant functional folder, not sources/ or engineering/. Keep root AGENTS/README/CHANGELOG, native .agents/skills and public lesson/summary/fixture paths unchanged.
 - Keep one canonical rule; use a link rather than duplicating its wording. Read only documents needed by the assigned workflow, role and scope.
 - This relocation changes navigation only, not any approved scope, version, task status, owner, merge authority, database contract or publication gate. An approved blob SHA or immutable commit remains the execution identity. To verify a pre-relocation approval, resolve the original path at its approved commit/blob; use the new path for current navigation. Historical links already pinned to immutable revisions remain unchanged.
