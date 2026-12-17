@@ -5,7 +5,7 @@ description: Author and review lessons, overviews, quiz bank, practice content, 
 
 # testerlab-content-authoring
 
-Read engineering/content-authoring-guide.md and applicable content architecture, lesson, question bank, practice, terminology, validation and module specs; read lesson-pdf-pipeline.md for summaries.
+Read docs/workflows/content-authoring-guide.md and applicable content architecture, lesson, question bank, practice, terminology, validation and module specs; read lesson-pdf-pipeline.md for summaries.
 - Confirm authorized module, objectives, prerequisites, stable IDs and publication status. No unapproved curriculum/activation.
 - Teach with clear Vietnamese, agreed English terms, concrete examples and credible references. Preserve VI/EN identity and fallback.
 - Use approved content blocks/components, no per-lesson CSS or decorative filler. Align examples, mistakes and interactions with objectives.

@@ -1,0 +1,20 @@
+# QA-PATROL v2.0 — Continuous Product Quality & Improvement
+
+PO approved 2026-12-17 ICT. One patrol team, one existing QA schedule revised to every six hours, one Mít orchestrator. Find actual Bugs and propose useful product CRs. No separate UX-PATROL, AT suite, corrective-development authority, product edits, code-quality optimization or duplicate-code audit. The scope is open-ended user-facing quality, not a mandatory checklist.
+
+## Read by assignment
+| Role/stage | Required reading |
+| --- | --- |
+| Mít / all | [Workflow](quality-patrol-workflow.md), [Rules](quality-patrol-rules.md), [Daily operation](daily-operation-standard.md), [Findings](finding-management-standard.md), [Coverage](coverage-tracking-standard.md) |
+| AR-07 / exploration | [Exploratory testing](exploratory-testing-standard.md), [Evidence](finding-evidence-standard.md), relevant approved product contract |
+| AR-04 / UX, any role proposing CR | [Quality assessment](quality-assessment-standard.md), [Product improvement](product-improvement-standard.md), [Evidence](finding-evidence-standard.md) |
+| Any assigned child | [Competency profiles](agent-competency-profiles.md), applicable standards and bounded assignment |
+| AR-08 / verification | [Evidence](finding-evidence-standard.md), [Findings](finding-management-standard.md), actual observation/contract |
+
+Shared authority: [MA](../agents/multi-agent-execution-protocol.md), [AR](../agents/role-framework.md), [assignment](../agents/task-assignment-contract.md), [KG](../agents/knowledge-gap-protocol.md), [UI feedback](../ui/ui-feedback-stability.md), existing shared and feature-specific specs. Read only applicable documents. Current approved v2.0 supersedes v1.3 bug-only limits, old daily/two-hour cadence and conflicting patrol-specific role restrictions; safety/model/cost/one-writer rules remain. Immutable historical prompt/evidence retain their original versions.
+
+Operational records on qa/patrol only: docs/qa/patrol-coverage.md and docs/qa/patrol-findings.md. Do not merge QA records into dev/main. Legacy bug-register path is retired; its original evidence remains in immutable Git history. Existing architecture review-findings.md on dev is separate and unchanged. Coverage and findings are not execution authority; separate [CD v1.0](../cd/README.md) governs idle-only corrective implementation. Runtime schedule configuration is separate from Git policy; revise the existing QA schedule only, verify actual cadence, never create a duplicate.
+
+## PO-approved QA-R34 — Retest First (2026-12-17 ICT)
+
+QA-R34 — Retest First: at the start of every eligible actual QA-PATROL session, inspect AWAITING_RETEST findings and their linked acceptance criteria; verify the actual compatible READY DEV deployment contains each fix. Retest eligible repaired findings before assigning new changed-feature checks or exploratory BUG/CR discovery, within the existing session timebox and wrap-up reserve. Order eligible retests by existing P0–P3 priority, then oldest pending first for ties. PASS with actual required evidence permits VERIFIED/CLOSED under existing acceptance authority; observed failure REOPENED with evidence; unavailable deployment/context or insufficient evidence stays pending with reason. Do not wait for deployment, trigger deployment or invent retest evidence. Skip unavailable items for the current session; defer eligible overflow to the next eligible session, without exceeding budget. Only after eligible retests are completed or safely dispositioned for this session may remaining time be used for changed areas, coverage gaps and new exploration; do not start lower-priority work while an eligible retest remains actionable within budget. Incidental new observations may be recorded; no mandatory new finding quota. Essential smoke needed to establish retest feasibility is permitted. Existing six-hour cadence, no-overlap, read-only scope, one-writer and actual evidence gates unchanged. See [coverage priority](coverage-tracking-standard.md). This amendment supersedes conflicting changed-area-first wording only; no new scheduler or authority.

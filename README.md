@@ -4,13 +4,15 @@ Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 
 ## Tài liệu
 
-- [01 — Roadmap Architecture (Markdown)](sources/01-roadmap-architecture.md)
+- [Documentation index — tài liệu theo chức năng](docs/README.md)
 
-- [Website Architecture v1.1 (Markdown)](sources/website-architecture.md)
+- [Current curriculum and module tree](docs/curriculum/foundational-knowledge.md)
 
-- [WEB-01 Implementation Specification v1.0 (Markdown)](sources/web-01-implementation-spec.md)
+- [Website Architecture v1.1 (Markdown)](docs/architecture/website-architecture.md)
 
-- [WEB-02 Implementation Specification v1.0 (Markdown)](sources/web-02-implementation-spec.md)
+- [WEB-01 Implementation Specification v1.0 (Markdown)](docs/architecture/web-01-implementation-spec.md)
+
+- [WEB-02 Implementation Specification v1.0 (Markdown)](docs/architecture/web-02-implementation-spec.md)
 
 **Website:** Web Core triển khai cấu trúc Học tập / Ôn tập / Luyện tập trên nền Astro tĩnh. Nội dung chính thức chỉ được xuất bản qua manifest đã duyệt; nếu chưa có, website hiển thị trạng thái trống. Các trang Demo và lộ trình thử nghiệm cũ đã được gỡ khỏi bản build Web Core. Việc tích hợp DEV và phát hành Production tuân theo quy trình riêng.
 
@@ -71,26 +73,26 @@ Database CI kiểm tra ba đường migration (database trống và nâng cấp 
 
 ### Supabase Auth và Data Core
 
-- [Thiết lập Supabase Local, DEV và Vercel Preview](engineering/be-01-auth-setup.md)
-- [Data runtime và kiểm thử BE-02.10](engineering/be-02.10-data-runtime.md)
-- [Bằng chứng và giới hạn BE-01](engineering/be-01-implementation-report.md)
+- [Thiết lập Supabase Local, DEV và Vercel Preview](docs/data/runbooks/be-01-auth-setup.md)
+- [Data runtime và kiểm thử BE-02.10](docs/data/runbooks/be-02.10-data-runtime.md)
+- [Lịch sử BE-01 — bằng chứng và giới hạn](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/be-01-implementation-report.md)
 
 ## Engineering & handoff
 
 - [AGENTS.md](AGENTS.md)
-- [Coding Conventions](engineering/coding-conventions.md)
-- [Development Workflow — Git, CI & Release](engineering/development-workflow.md)
-- [Implementation Status — execution queue](engineering/implementation-status.md)
-- [Mít — scheduled execution protocol](engineering/prompts/mit-scheduled-execution.md)
-- [Content Authoring Guide](engineering/content-authoring-guide.md)
-- [Mít — WEB-01 Implementation Prompt](engineering/prompts/web-01-implementation.md)
-- [WEB-01 Implementation Report](engineering/web-01-implementation-report.md)
-- [Mít — WEB-02 Implementation Prompt](engineering/prompts/web-02-implementation.md)
+- [Coding Conventions](docs/workflows/development/coding-conventions.md)
+- [Development Workflow — Git, CI & Release](docs/workflows/development/development-workflow.md)
+- [Implementation Status — execution queue](docs/workflows/development/implementation-status.md)
+- [Mít — scheduled execution protocol](docs/workflows/development/mit-scheduled-execution.md)
+- [Content Authoring Guide](docs/workflows/content-authoring-guide.md)
+- [Lịch sử WEB-01 — Implementation Prompt](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/prompts/web-01-implementation.md)
+- [Lịch sử WEB-01 — Implementation Report](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/web-01-implementation-report.md)
+- [Lịch sử WEB-02 — Implementation Prompt](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/prompts/web-02-implementation.md)
 
-Mít là primary developer; Codex hỗ trợ khi cần. Website là nội dung giảng dạy chi tiết; PDF kiến thức là summary. Tài liệu kiến trúc, đặc tả và hướng dẫn nội bộ chỉ lưu Markdown tại sources/ và engineering/. PDF dành riêng cho tài liệu kiến thức bài học.
+Mít là primary developer; Codex hỗ trợ khi cần. Website là nội dung giảng dạy chi tiết; PDF kiến thức là summary. Tài liệu kiến trúc, đặc tả và hướng dẫn nội bộ lưu Markdown theo chức năng tại docs/. Các entrypoint vận hành giữ đường dẫn ổn định như được ghi tại Documentation Index. PDF dành riêng cho tài liệu kiến thức bài học.
 
 ## Quy trình
 
-Thảo luận → PO duyệt → ChatGPT commit Markdown Summary tại `website/src/content/summaries/<domain>/<module>/<slug>.<locale>.md` và specs tại `sources/specifications/` lên dev → Mít triển khai MDX trên branch riêng → CI validate → PO review/merge. Không sao chép Summary hoặc commit PDF. Xem [Lesson PDF Pipeline v2.0](sources/specifications/lesson-pdf-pipeline.md): TypeScript Node/browser generator, PoC và implementation pending; PDF-06/07 deferred.
+Thảo luận → PO duyệt → ChatGPT commit Markdown Summary tại `website/src/content/summaries/<domain>/<module>/<slug>.<locale>.md` và specs tại `docs/` lên dev → Mít triển khai MDX trên branch riêng → CI validate → PO review/merge. Không sao chép Summary hoặc commit PDF. Xem [Lesson PDF Pipeline v2.0](docs/learning/lesson-pdf-pipeline.md): TypeScript Node/browser generator, PoC và implementation pending; PDF-06/07 deferred.
 
 WEB-02.13: Shared UI primitives, compact homepage header, VI/EN application UI preference and icon-only theme dropdown. Existing routes and Vietnamese learning content remain canonical; English curriculum is deferred. Locale/theme changes preserve guest progress.

@@ -5,8 +5,8 @@ on:
     branches: [main, dev]
     paths: &database_paths
       - "supabase/**"
-      - "sources/specifications/be-02-user-data-foundation.md"
-      - "sources/specifications/be-02/**"
+      - "docs/data/be-02-user-data-foundation.md"
+      - "docs/data/contracts/**"
       # The real-stack browser job consumes the complete website and Bank.
       - "website/**"
       - "question-bank/**"
