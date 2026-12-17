@@ -96,3 +96,9 @@ All nine Newbie modules and seven Foundation modules follow [Learning Content Fr
 | v0.4 | PO approved Module Summary + Module Review; random lesson quizzes from centralized DB-backed, CMS-administered Question Bank target. |
 | v0.5 | PO merged Module Summary into initial Overview; final module quiz, scope filters and respective completion purpose agreed. |
 | v0.6 | Revised hierarchy and lesson/module completion rules accepted; see Content Hierarchy v0.1. |
+
+## PO amendment — Tester-first Newbie and N02 blueprint (2026-12-17 ICT)
+
+Newbie is for aspiring software testers, not full-stack developers or infrastructure engineers. Select knowledge that helps learners understand the system under test, observe testing phenomena and prepare for later testing modules. Teach only the depth needed for those outcomes; omit specialist implementation/administration detail. Module discussion approves the skeleton (goal, ordered lessons, core knowledge, boundaries, and optional practice direction); CP/QP/PP develop the detailed objectives, instruction, questions and practice design within it. Do not require PO to predesign these routine deliverables. Keep actual verified CP knowledge shared across workflows. No automatic admission of other modules.
+
+[N02 — Internet & Networking Blueprint v1.0](newbie/n02-internet-networking.md) APPROVED, immutable blob `fea45e6fcb4123bde1f4200361903c57fc5e02a6`. Four lessons; one module-level connection-observation practice; depth and boundaries specified there. N02 is the next admitted feature; see Implementation Status for separate tasks. N03–N09 retain agreed module-level scope only.
