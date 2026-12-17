@@ -25,7 +25,7 @@ Skill-first, Feedback-first, Client-first, Component-standardized and Demand-dri
 
 Actual approved technical contracts remain binding. Read only relevant documents by assignment/revision; no duplicate policy set, runtime taxonomy or separate worker pool.
 
-Canonical Practice definitions remain Git JSON under `website/src/content/practices/`; feature code remains under `website/src/features/practice/` with explicit registry and actual supported variants. Optional compact evidence under `engineering/content/<domain>/<module>/practice/` or the existing task reports; no mandatory per-worker files, new schema or extra PRs. From N02 use one module content PR, independent review/PO acceptance and guarded release rules per Delivery v2.0. Current System Observation is a reference, not a mandatory template or retrofit target.
+Canonical Practice definitions remain Git JSON under `website/src/content/practices/`; feature code remains under `website/src/features/practice/` with explicit registry and actual supported variants. Optional compact evidence under `docs/curriculum/<domain>/<module>/practice/` or the existing task reports; no mandatory per-worker files, new schema or extra PRs. From N02 use one module content PR, independent review/PO acceptance and guarded release rules per Delivery v2.0. Current System Observation is a reference, not a mandatory template or retrofit target.
 
 ## PO-approved Module Delivery v2.0 — 2026-12-17 ICT
 
