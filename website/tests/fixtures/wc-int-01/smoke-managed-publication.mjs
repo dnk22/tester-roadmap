@@ -5,10 +5,14 @@ import { readFile, writeFile } from "node:fs/promises";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { parseFrontmatter } from "@astrojs/markdown-remark";
 import { chromium } from "playwright";
 import { readCanonicalSources } from "../../../scripts/content/canonical-input.mjs";
 import { MANAGED_DEV_TARGET } from "../../../scripts/content/managed-publication-plan.ts";
+import { buildCanonicalSite } from "../../../src/features/content/canonicalSite.ts";
 import { buildContentManifest } from "../../../src/features/content/manifest/contentManifest.ts";
+import { createPracticeEngineRegistry } from "../../../src/features/practice/registry/practiceEngineRegistry.ts";
+import { representativePracticeEngines } from "../../../src/features/practice/registry/representativePracticeEngines.ts";
 import { createStaticFixture } from "../staticBuildFixture.mjs";
 
 // This is the only runner with SQL execution. The actual managed handoff
@@ -247,31 +251,36 @@ try {
   fixture.env.PUBLIC_SUPABASE_URL = api.origin;
   fixture.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY = publicKey;
   const candidate = await fixture.checkout("candidate");
-  // Exercise the unreleased source on this disposable copy even after N01
-  // is published; keep the actual lesson bodies and the real API checks.
+  // Model the empty release using the real authoring tree, including already
+  // drafted modules. Demote only the disposable copies; keep the bodies and
+  // assessment links so a dropped publication guard would expose routes.
   const sourceRoot = join(candidate, "src");
   const source = await readCanonicalSources(sourceRoot);
-  assert.equal(source.content.length, 8);
-  assert.equal(source.practices.length, 1);
+  assert.ok(source.content.some(({ data }) => data.kind === "lesson"));
   for (const { source: path, data } of source.content) {
-    assert.ok(data.id === "newbie" || data.id.startsWith("newbie-n01"));
+    if (data.status === "draft") continue;
     const file = join(sourceRoot, path);
-    const body = await readFile(file, "utf8");
-    assert.match(body, /^status: "(draft|published)"$/mu);
+    const { content } = parseFrontmatter(await readFile(file, "utf8"));
+    const draft = JSON.stringify({ ...data, status: "draft" });
+    await writeFile(file, "---\n" + draft + "\n---\n" + content);
+  }
+  for (const { source: path, data } of source.practices) {
+    if (data.status === "draft") continue;
     await writeFile(
-      file,
-      body.replace(/^status: "(draft|published)"$/mu, 'status: "draft"'),
+      join(sourceRoot, path),
+      JSON.stringify({ ...data, status: "draft" }),
     );
   }
-  const practice = source.practices[0];
-  assert.equal(practice.data.id, "n01-system-observation");
-  await writeFile(
-    join(sourceRoot, practice.source),
-    JSON.stringify({
-      ...practice.data,
-      status: "draft",
-    }),
-  );
+  const drafts = buildCanonicalSite({
+    sources: await readCanonicalSources(sourceRoot),
+    sourceRevision: revision,
+    resolvePractice: createPracticeEngineRegistry(representativePracticeEngines)
+      .resolve,
+    includeDrafts: true,
+  });
+  assert.equal(drafts.manifest.contentDigest, baselineManifest.contentDigest);
+  const hiddenRoutes = [...drafts.routes, ...drafts.englishRoutes];
+  assert.ok(hiddenRoutes.some(({ kind }) => kind === "lesson"));
   assert.equal(fixture.build(candidate), baselineManifest.contentDigest);
   const preview = await fixture.openPreview(candidate);
   let browser;
@@ -304,10 +313,18 @@ try {
       p_cursor: null,
       p_limit: 100,
     });
-    assert.equal(
-      (await page.request.get(preview.url + "/en/learn/newbie/")).status(),
-      404,
-    );
+    assert.deepEqual(await bank.json(), {
+      questionBankRevision: after.state.questionBankRevision,
+      questions: [],
+      nextCursor: null,
+    });
+    for (const { path } of hiddenRoutes) {
+      assert.equal(
+        (await page.request.get(preview.url + path)).status(),
+        404,
+        path,
+      );
+    }
 
     const progress = "/en/progress/";
     await page.goto(
@@ -347,7 +364,7 @@ try {
     flag: "wx",
   });
   console.log(
-    "PASS exact N01 draft artifact matches empty release with real Guest and Account requests, without republishing",
+    "PASS all-draft authoring artifact matches empty release with real Guest and Account requests, without republishing",
   );
 } finally {
   await fixture.dispose();
