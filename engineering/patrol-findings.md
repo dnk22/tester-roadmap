@@ -5,7 +5,7 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 ## Existing findings — migrated from legacy Bug Register
 
 ### QA-0001 — Nhãn bật hiển thị mật khẩu vẫn là tiếng Việt trên trang tiếng Anh
-- Type: BUG. Status: IN_PROGRESS ([CD-0001](https://github.com/dnk22/tester-roadmap/blob/dev/engineering/implementation-status.md#queue), `fix/cd-0001-auth-password-label`). Confidence: initial rendered HTML confirmed on current Hosted DEV; browser retest after fix pending.
+- Type: BUG. Status: IN_REVIEW ([CD-0001](https://github.com/dnk22/tester-roadmap/blob/dev/engineering/implementation-status.md#queue), `fix/cd-0001-auth-password-label`, [PR #49](https://github.com/dnk22/tester-roadmap/pull/49), candidate `22ff3c437125acc431e1b5cf20747afa65820582`). Confidence: initial rendered HTML confirmed on current Hosted DEV; browser retest after fix pending.
 - Verification (17/12/2026, 17:20 ICT): both EN routes returned HTTP 200 with `lang=en`; all three initial visibility toggle `aria-label` values were “Hiện mật khẩu” (HTML evidence; no form data entered).
 - Category: LOCALIZATION / ACCESSIBILITY; Priority: P3 (limited labels; functionality works). Screen: FT-05-01, FT-05-02.
 - Found: 15/12/2026, khoảng 00:16–00:18 ICT; Hosted DEV `af9509426bb1c428dfa1802a824f418ce7bf0fbe`, deployment `dpl_FBK6XimBF4kbwtU8sf4WgMJ5rvtz`.
