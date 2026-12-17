@@ -3,6 +3,25 @@ import { chromium } from "playwright";
 import { createStaticFixture } from "../staticBuildFixture.mjs";
 import { seedBilingual } from "./catalog.mjs";
 
+async function checkPasswordToggles(page, count, show, hide) {
+  const toggles = page.locator("[data-password-toggle]");
+  assert.equal(await toggles.count(), count);
+  const hidden = page.getByRole("button", {
+    name: show,
+    exact: true,
+    pressed: false,
+  });
+  assert.equal(await hidden.count(), count);
+  for (const toggle of await toggles.all()) {
+    await toggle.click();
+    assert.equal(await toggle.getAttribute("aria-label"), hide);
+    assert.equal(await toggle.getAttribute("aria-pressed"), "true");
+    assert.equal(await hidden.count(), count - 1);
+    await toggle.click();
+    assert.equal(await hidden.count(), count);
+  }
+}
+
 const fixture = await createStaticFixture("routed-auth");
 const backend = "https://testerlabtesting.supabase.co";
 fixture.env.PUBLIC_SUPABASE_URL = backend;
@@ -80,6 +99,15 @@ try {
       return route.abort();
     });
     const go = (path) => page.goto(preview.url + path);
+    for (const [prefix, show, hide] of [
+      ["", "Hiện mật khẩu", "Ẩn mật khẩu"],
+      ["/en", "Show password", "Hide password"],
+    ]) {
+      await go(prefix + "/login/");
+      await checkPasswordToggles(page, 1, show, hide);
+      await go(prefix + "/register/");
+      await checkPasswordToggles(page, 2, show, hide);
+    }
     const loginPath = "/en/login/?returnTo=" + encodeURIComponent("/practice/");
     await go(loginPath);
     await page.locator("#auth-email").fill(user.email);

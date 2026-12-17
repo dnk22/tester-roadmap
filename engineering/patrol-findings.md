@@ -5,7 +5,7 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 ## Existing findings — migrated from legacy Bug Register
 
 ### QA-0001 — Nhãn bật hiển thị mật khẩu vẫn là tiếng Việt trên trang tiếng Anh
-- Type: BUG. Status: IN_REVIEW ([CD-0001](https://github.com/dnk22/tester-roadmap/blob/dev/engineering/implementation-status.md#queue), `fix/cd-0001-auth-password-label`, [PR #49](https://github.com/dnk22/tester-roadmap/pull/49), candidate `22ff3c437125acc431e1b5cf20747afa65820582`). Confidence: initial rendered HTML confirmed on current Hosted DEV; browser retest after fix pending.
+- Type: BUG. Status: AWAITING_RETEST ([CD-0001](https://github.com/dnk22/tester-roadmap/blob/dev/engineering/implementation-status.md#queue), `fix/cd-0001-auth-password-label`, [PR #49](https://github.com/dnk22/tester-roadmap/pull/49), candidate `22ff3c437125acc431e1b5cf20747afa65820582`). Confidence: historical rendered HTML confirmed before fix; actual deployed fix retest pending.
 - Verification (17/12/2026, 17:20 ICT): both EN routes returned HTTP 200 with `lang=en`; all three initial visibility toggle `aria-label` values were “Hiện mật khẩu” (HTML evidence; no form data entered).
 - Category: LOCALIZATION / ACCESSIBILITY; Priority: P3 (limited labels; functionality works). Screen: FT-05-01, FT-05-02.
 - Found: 15/12/2026, khoảng 00:16–00:18 ICT; Hosted DEV `af9509426bb1c428dfa1802a824f418ce7bf0fbe`, deployment `dpl_FBK6XimBF4kbwtU8sf4WgMJ5rvtz`.
@@ -21,6 +21,8 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 - Reproduction: 2/2 tuyến EN được thử.
 - Evidence: Cây trợ năng của Chromium: `checkbox Description: Hiện mật khẩu, Value: 0`; các tiêu đề xung quanh là “Sign in to continue learning” và “Create your TesterLab account”.
 - Retest (16/12/2026, 04:13–04:15 ICT): Hosted DEV `baed5084deff697858939bb7483d845d900caaf0`, deployment `dpl_G7UwGSFKgAey75gn67745yPCNce3`; Chrome desktop 1363 × 936, EN, sáng, Guest. Cả 3/3 công tắc trên hai tuyến bắt đầu với tên “Hiện mật khẩu” ngay cả sau khi form dùng được. Khi bật rồi tắt, đúng công tắc vừa thao tác lần lượt đổi thành “Hide password” và “Show password”; Confirm password vẫn tiếng Việt nếu chỉ thao tác ở Password. Tải lại 2/2 tuyến đưa tên về “Hiện mật khẩu” dù tài liệu vẫn `lang=en`. Chức năng hiện/ẩn mật khẩu hoạt động; không nhập thông tin.
+- Source integration reconciliation (2026-12-17 ICT): [PR #49](https://github.com/dnk22/tester-roadmap/pull/49) merged by dnk22 at 17:49:23 ICT into dev, merge SHA `ea007714dad44ccfc011e350b08c0c62838a7dd8`, exact candidate `22ff3c437125acc431e1b5cf20747afa65820582`; premerge Website and Database CI PASS as recorded in CD-0001. Postmerge CI not fully verified PASS at reconciliation. No actual deployed fix retest yet. Retest FT-05-01/02 on compatible READY DEV containing fix: VI/EN login/register, initial and toggled accessible labels, hydration/reload, sibling isolation; preserve prior observation. Not VERIFIED/CLOSED.
+
 
 ### QA-0002 — Hộp tìm kiếm tiếng Việt thông báo kết quả bằng tiếng Anh
 - Type: BUG. Status: OPEN (historical observation; latest deployment retest required). Confidence: confirmed on recorded historical deployment, current state unknown.

@@ -21,8 +21,8 @@ Operational branch qa/patrol; Mít sole writer. Inventory derived from actual so
 | FT-03-05 | Quiz / Quiz result & review | Quiz workspace result/review and lesson/chapter feedback | 0 | — | — | UNTESTED | v2 actual assessment pending |
 | FT-04-01 | Practice / Practice entry / detail / workspace | /practice/ and /practice/n01-system-observation/; catalog bypass as approved | 0 | — | — | UNTESTED | v2 actual assessment pending |
 | FT-04-02 | Practice / Practice result / records / artifacts | System Observation confirmed result, history and note surfaces | 0 | — | — | UNTESTED | v2 actual assessment pending |
-| FT-05-01 | Authentication / Login | /login/ | 0 | — | — | UNTESTED | v2 actual assessment pending |
-| FT-05-02 | Authentication / Register / guest import | /register/ | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-05-01 | Authentication / Login | /login/ | 0 | — | — | RETEST_REQUIRED | QA-0001 / PR #49 merged; retest VI/EN initial and toggled password visibility labels on actual READY deployment containing fix; no v2 session counted |
+| FT-05-02 | Authentication / Register / guest import | /register/ | 0 | — | — | RETEST_REQUIRED | QA-0001 / PR #49 merged; retest VI/EN initial and toggled password visibility labels on actual READY deployment containing fix; no v2 session counted |
 | FT-05-03 | Authentication / Session / logout / return flow | Auth and AccountButton actual user flows | 0 | — | — | UNTESTED | v2 actual assessment pending |
 | FT-06-01 | Dashboard & Progress / Progress / dashboard | /progress/ (ProgressPage) | 0 | — | — | UNTESTED | v2 actual assessment pending |
 | FT-06-02 | Dashboard & Progress / History / bookmarks / progress details | Actual available ProgressPage user surfaces; verify deployed availability | 0 | — | — | UNTESTED | v2 actual assessment pending |
