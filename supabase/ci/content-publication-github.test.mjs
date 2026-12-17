@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { verifyPublicationWorkflow } from "./content-publication-github.mjs";
+import {
+  automaticDispatchDecision,
+  verifyPublicationWorkflow,
+} from "./content-publication-github.mjs";
 
 const repo = "dnk22/tester-roadmap";
 const environment = "testerlab-dev-publication";
@@ -145,7 +148,7 @@ const triggered = (edits = {}) => ({
   repository: { full_name: repo },
   workflow_run: ci(1, "push", edits),
 });
-const verifyEvent = (edits = {}) =>
+const verifyEvent = (edits = {}, options = {}) =>
   verifyPublicationWorkflow(
     {
       ...env,
@@ -153,7 +156,7 @@ const verifyEvent = (edits = {}) =>
       GITHUB_REF: "refs/heads/main",
       GITHUB_SHA: "different",
     },
-    fixture(),
+    fixture(options),
     () => triggered(edits),
   );
 
@@ -212,4 +215,46 @@ test("branch and provider protection, exact head and current independent approva
   await assert.rejects(verify({ missingProtection: true }), /protection/u);
   await assert.rejects(verify({ badPolicy: "main" }), /permit only/u);
   await assert.rejects(verify({ unavailable: true }), /unavailable/u);
+});
+
+test("early or superseded automation completion quietly skips, while hard failures still block", async () => {
+  assert.equal(
+    await automaticDispatchDecision(() =>
+      verifyEvent(
+        {},
+        {
+          dbDispatch: { status: "in_progress", conclusion: null },
+        },
+      ),
+    ),
+    "SKIP",
+  );
+  assert.equal(
+    await automaticDispatchDecision(() =>
+      verifyEvent(
+        {},
+        {
+          secondHead: "2".repeat(40),
+        },
+      ),
+    ),
+    "SKIP",
+  );
+  assert.equal(
+    await automaticDispatchDecision(() =>
+      verifyEvent({ workflow_id: 2, id: 21 }),
+    ),
+    "DISPATCH",
+  );
+  await assert.rejects(
+    automaticDispatchDecision(() =>
+      verifyEvent(
+        {},
+        {
+          dbDispatch: { conclusion: "failure" },
+        },
+      ),
+    ),
+    /Latest required/u,
+  );
 });

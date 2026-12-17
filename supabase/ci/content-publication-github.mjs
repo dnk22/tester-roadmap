@@ -8,9 +8,14 @@ const workflows = {
   "database-ci.yml": ["browser", "verify (0)", "verify (11)", "verify (12)"],
 };
 
-class GateError extends Error {}
-function requireGate(pass, message) {
-  if (!pass) throw new GateError(message);
+class GateError extends Error {
+  constructor(message, skipAutomaticDispatch = false) {
+    super(message);
+    this.skipAutomaticDispatch = skipAutomaticDispatch;
+  }
+}
+function requireGate(pass, message, skipAutomaticDispatch = false) {
+  if (!pass) throw new GateError(message, skipAutomaticDispatch);
 }
 
 export async function verifyPublicationWorkflow(
@@ -76,16 +81,24 @@ export async function verifyPublicationWorkflow(
   const assertHead = async () => {
     const ref = await api("/git/ref/heads/dev");
     requireGate(
-      ref.ref === branch &&
-        ref.object?.type === "commit" &&
-        ref.object.sha === sha,
+      ref.ref === branch && ref.object?.type === "commit",
+      "Invalid trusted dev reference.",
+    );
+    requireGate(
+      ref.object.sha === sha,
       "The trusted dev revision is stale.",
+      true,
     );
   };
   const dev = await api("/branches/dev", false);
   requireGate(
-    dev.name === "dev" && dev.protected === true && dev.commit?.sha === sha,
+    dev.name === "dev" && dev.protected === true,
     "Exact dev branch protection could not be verified.",
+  );
+  requireGate(
+    dev.commit?.sha === sha,
+    "The trusted dev revision is stale.",
+    true,
   );
   await assertHead();
   let trustedTrigger = !trigger;
@@ -139,6 +152,7 @@ export async function verifyPublicationWorkflow(
     requireGate(
       run?.status === "completed" && run.conclusion === "success",
       "Latest required exact-revision CI has not succeeded.",
+      run?.status !== "completed",
     );
     if (trigger?.workflow_id === metadata.id) {
       requireGate(
@@ -265,16 +279,28 @@ export async function verifyPublicationWorkflow(
   };
 }
 
+export async function automaticDispatchDecision(
+  verify = verifyPublicationWorkflow,
+) {
+  try {
+    return (await verify()).isLatestRequiredCompletion ? "DISPATCH" : "SKIP";
+  } catch (error) {
+    // An early CI completion or a superseded revision is not a failed import.
+    if (error instanceof GateError && error.skipAutomaticDispatch)
+      return "SKIP";
+    throw error;
+  }
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
   try {
-    const result = await verifyPublicationWorkflow();
     if (process.env.REQUIRE_LATEST_COMPLETION === "true") {
-      // Non-winning completions safely do nothing; manual catch-up remains available.
-      console.log(result.isLatestRequiredCompletion ? "DISPATCH" : "SKIP");
+      console.log(await automaticDispatchDecision());
     } else {
+      await verifyPublicationWorkflow();
       console.log(
         "PASS exact dev revision, required CI jobs and publication environment protections.",
       );
