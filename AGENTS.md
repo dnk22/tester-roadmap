@@ -24,15 +24,13 @@ Vietnamese Software Testing & Quality Engineering learning platform. `dev` integ
 
 ## AG-04 — Scheduled Execution Bootstrap
 
-Every tick of the existing dev-intake schedule: safely fetch and verify current `origin/dev` HEAD, then read this file and the following mandatory documents at that same SHA:
+Every tick: verify latest `origin/dev` HEAD and read this file, then the unconditional intake set (L0–L1) at that same SHA:
 
-- [Development Workflow](docs/workflows/development/development-workflow.md)
-- [Coding Conventions](docs/workflows/development/coding-conventions.md)
-- [Implementation Status](docs/workflows/development/implementation-status.md)
 - [Mít Scheduled Execution Protocol](docs/workflows/development/mit-scheduled-execution.md)
-- [Review Findings Register](docs/qa/review-findings.md) as required by the protocol.
+- [Implementation Status](docs/workflows/development/implementation-status.md)
+- [CD Feature First / CD-R26](docs/cd/corrective-operation-standard.md)
 
-No cached or floating-revision bootstrap reads. Fail closed if verification fails. Reconcile queue, approval, dependencies, claims, branches, PRs and CI under the protocol (CD Feature First applies). Keep current cadence/configuration; QA-PATROL is separate, not implementation authority.
+Follow HE-04 context gates in the protocol: expand only for relevant reconciliation, task selection, execution, delegation or verification. Read all applicable mandatory rules/evidence before the affected action, including Findings when required. Missing context is not proof of ineligibility or PASS. No cached/floating bootstrap reads; fail closed on uncertainty. Keep current cadence, authority and QA-PATROL separate.
 
 ## AG-05 — Task Context Routing
 
@@ -50,11 +48,11 @@ For each assignment resolve its exact approved revision, then load only applicab
 | QA-PATROL / corrective | [QA](docs/qa/README.md) / [CD](docs/cd/README.md); respect distinct authority, current gates and registers |
 | Publication / migration | [Publication](docs/publication/), [DEV sync](docs/publication/dev-content-publication-automation.md), [Migration](docs/data/dev-database-migration-pipeline.md), authorized runbook and target |
 
-For other work use the documentation index.
+For other work use the documentation index; load only applicable routes, not entire folders.
 
 ## AG-06 — Role & Skill Discovery
 
-Before delegation read [MA](docs/agents/multi-agent-execution-protocol.md), [Role Framework](docs/agents/role-framework.md), [Assignment Contract](docs/agents/task-assignment-contract.md) and [Knowledge Gap Protocol](docs/agents/knowledge-gap-protocol.md). Choose only necessary profiles, actual capabilities and permitted resources; MA v1.3 governs capacity. Read relevant [project skills](.agents/skills/README.md) even without native discovery; report skills used and actual delegation/solo limitations. No extra authority is granted by a skill.
+Before task admission/execution follow the protocol's action gate. Before delegation read [MA](docs/agents/multi-agent-execution-protocol.md), [Role Framework](docs/agents/role-framework.md), [Assignment Contract](docs/agents/task-assignment-contract.md) and [Knowledge Gap Protocol](docs/agents/knowledge-gap-protocol.md). Choose only necessary profiles, actual capabilities and permitted resources; MA v1.3 governs capacity. Read relevant [project skills](.agents/skills/README.md) even without native discovery; report skills used and actual delegation/solo limitations. No extra authority is granted by a skill.
 
 ## AG-07 — Verification & Evidence
 

@@ -19,7 +19,7 @@ PO-requested functional organization, 2026-12-17 ICT. This is the single navigat
 
 ## Operational entrypoints
 
-The root [AGENTS.md](../AGENTS.md) is the stable scheduler bootstrap; follow its mandatory same-SHA document set. All live documents are canonical in their functional folders.
+The root [AGENTS.md](../AGENTS.md) is the stable scheduler bootstrap; follow its mandatory same-SHA intake set and the progressive context gates in Scheduled Execution. All live documents are canonical in their functional folders.
 
 - [Implementation Status](workflows/development/implementation-status.md) and [Mít scheduled execution](workflows/development/mit-scheduled-execution.md) on dev.
 - [Review Findings](qa/review-findings.md) on dev; [QA-PATROL prompt](qa/qa-patrol.md).
@@ -54,6 +54,10 @@ When changing a rule, update its canonical source directly, keep its stable rule
 ## Execution state (HE-03)
 
 [Implementation Status](workflows/development/implementation-status.md) is the sole compact task index; [task records and ES rules](workflows/development/tasks/README.md) govern checkpoint/evidence, atomic metadata writes and compaction. Historical terminal evidence is pinned in Git, not a second queue. HE-03 preserves all Task IDs/statuses, approvals, ownership, dependencies and scheduler cadence. Runtime eligibility and actual evidence remain mandatory.
+
+## Progressive context loading (HE-04)
+
+[AG-04](../AGENTS.md#ag-04--scheduled-execution-bootstrap) defines unconditional intake reads. [Scheduled Execution — HE-04](workflows/development/mit-scheduled-execution.md#he-04--progressive-context-loading) defines L0–L4, escalation to mandatory action/role/evidence context, findings gates and safe idle exit. HE-04 supersedes only the former always-read delivery/coding/MA/Agent Roles bootstrap requirement; all task authority, findings/CI/review gates, actual runtime safeguards and separate QA-PATROL requirements remain. No graph infrastructure or new state store.
 
 ## Maintenance and revision identity
 
