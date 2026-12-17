@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { notify } from "../../../components/ui/notify.ts";
+import type { Locale } from "../../../i18n/locales.ts";
+import { t } from "../../../i18n/messages.ts";
 import type { TargetQuizDraft } from "../../data-core/local/draftsV2.ts";
 import type { TargetDataError } from "../../data-core/sync/errorsV2.ts";
 import { registryFeedback } from "../../data-core/sync/registryAcknowledgementV2.ts";
@@ -6,6 +9,7 @@ import type { TargetQuizSession } from "./quizSession.ts";
 
 export function useQuizBookmarks(
   session: TargetQuizSession,
+  locale: Locale,
   draft:
     Pick<TargetQuizDraft, "ownerKey" | "questions" | "attemptId"> | undefined,
 ) {
@@ -48,7 +52,10 @@ export function useQuizBookmarks(
           });
       })
       .catch(() => {});
-    return () => actor.abort();
+    return () => {
+      actor.abort();
+      notify.dismiss("quiz-bookmark");
+    };
     // The assigned question set is immutable for this attempt.
   }, [session, attemptId]);
 
@@ -63,6 +70,9 @@ export function useQuizBookmarks(
     )
       return;
     inFlight.current = true;
+    notify.dismiss("quiz-bookmark");
+    const failed = () =>
+      notify.error(t("quizBookmarkFailed", locale), "quiz-bookmark");
     setBusy(true);
     setError(undefined);
     setStatus(undefined);
@@ -86,6 +96,12 @@ export function useQuizBookmarks(
         const message = registryFeedback(result.reason);
         if (message) setStatus(message);
         else if (
+          result.reason === "NETWORK_ERROR" ||
+          result.reason === "RATE_LIMITED" ||
+          result.reason === "INTERNAL_ERROR"
+        )
+          failed();
+        else if (
           result.reason !== "REGISTRY_PENDING" &&
           result.reason !== "REGISTRY_UNVERIFIED" &&
           result.reason !== "REGISTRY_DISCARDED" &&
@@ -95,7 +111,7 @@ export function useQuizBookmarks(
         sent.resume = result.reason !== "STORAGE_QUOTA";
       }
     } catch {
-      if (active()) setError("NETWORK_ERROR");
+      if (active()) failed();
     } finally {
       if (active()) {
         inFlight.current = false;

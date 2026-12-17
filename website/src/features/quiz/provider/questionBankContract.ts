@@ -3,6 +3,7 @@ import type { Locale } from "../../../i18n/locales.ts";
 import { bankRevisionSchema } from "../../data-core/contentExpectationV2.ts";
 import { semanticVersionSchema } from "../../content/contentSchemas.ts";
 import {
+  MAX_QUIZ_QUESTIONS,
   quizContentIdSchema,
   quizQuestionDifficultySchema,
   quizQuestionOptionSchema,
@@ -62,6 +63,13 @@ export const questionBankPageSchema = z.strictObject({
 export const questionBankSummarySchema = z.strictObject({
   questionBankRevision: bankRevisionSchema,
   total: z.number().int().nonnegative(),
+  assessment: z
+    .strictObject({
+      version: semanticVersionSchema,
+      questionCount: z.number().int().positive().max(MAX_QUIZ_QUESTIONS),
+      lessonIds: z.array(quizContentIdSchema),
+    })
+    .nullable(),
   groups: z.array(
     z.strictObject({
       scopeId: quizContentIdSchema,

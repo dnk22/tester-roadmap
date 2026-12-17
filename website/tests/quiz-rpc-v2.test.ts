@@ -4,7 +4,11 @@ import { createClient } from "@supabase/supabase-js";
 import { createTargetQuizRpc } from "../src/features/data-core/review/quizRpcV2.ts";
 
 const attemptId = "00000000-0000-4000-8000-000000040510";
-const expectation = { schemaVersion: 1, contentDigest: "b".repeat(64) };
+const assessment = {
+  purpose: "LESSON_QUIZ",
+  scopeId: "fixture-lesson",
+  version: 1,
+} as const;
 const options = [
   { id: "a", content: "Có" },
   { id: "b", content: "Không" },
@@ -81,9 +85,9 @@ function fixture(reply: unknown, status = 200) {
   return { rpc: createTargetQuizRpc(client), calls };
 }
 
-test("Guest grade uses source expectation and selected versions only; no Account authority", async () => {
+test("Guest grade uses selected versions and optional scoped assessment only", async () => {
   const { rpc, calls } = fixture(guestGrade);
-  assert.deepEqual(await rpc.gradeGuest([item], expectation), {
+  assert.deepEqual(await rpc.gradeGuest([item], assessment), {
     ok: true,
     value: guestGrade,
   });
@@ -93,8 +97,7 @@ test("Guest grade uses source expectation and selected versions only; no Account
       profile: "api",
       body: {
         p_questions: [item],
-        p_expected_schema_version: 1,
-        p_expected_content_digest: "b".repeat(64),
+        p_assessment: assessment,
       },
     },
   ]);
@@ -110,7 +113,7 @@ test("Guest grade uses source expectation and selected versions only; no Account
     },
   ])
     assert.deepEqual(
-      await fixture(malformed).rpc.gradeGuest([item], expectation),
+      await fixture(malformed).rpc.gradeGuest([item], assessment),
       { ok: false, reason: "INTERNAL_ERROR" },
     );
 });
@@ -118,25 +121,30 @@ test("Guest grade uses source expectation and selected versions only; no Account
 test("Account create validates scope identity and omits duplicate attempt ID from JSON", async () => {
   const { rpc, calls } = fixture(attempt);
   const body = { purpose: "LESSON_QUIZ", lessonId: "fixture-lesson" };
-  assert.deepEqual(
-    await rpc.createAccount({ attemptId, ...body }, expectation),
-    { ok: true, value: attempt },
-  );
+  assert.deepEqual(await rpc.createAccount({ attemptId, ...body }, 1), {
+    ok: true,
+    value: attempt,
+  });
   assert.deepEqual(calls[0], {
     path: "/rest/v1/rpc/create_quiz_assignment",
     profile: "api",
     body: {
       p_attempt_id: attemptId,
-      p_request: body,
-      p_expected_schema_version: 1,
-      p_expected_content_digest: "b".repeat(64),
+      p_request: { ...body, assessmentVersion: 1 },
     },
   });
+  assert.deepEqual(
+    await fixture({ ...attempt, assessmentVersion: 2 }).rpc.createAccount(
+      { attemptId, ...body },
+      1,
+    ),
+    { ok: false, reason: "INTERNAL_ERROR" },
+  );
   assert.deepEqual(
     await fixture({
       ...attempt,
       scope: { scopeType: "LESSON", scopeId: "other" },
-    }).rpc.createAccount({ attemptId, ...body }, expectation),
+    }).rpc.createAccount({ attemptId, ...body }, 1),
     { ok: false, reason: "INTERNAL_ERROR" },
   );
 });
@@ -180,20 +188,17 @@ test("invalid, aborted and terminal errors are handled without inventing grades"
   const controller = new AbortController();
   controller.abort();
   assert.deepEqual(
-    await rpc.gradeGuest([item], expectation, controller.signal),
+    await rpc.gradeGuest([item], assessment, controller.signal),
     { ok: false, reason: "CANCELLED" },
   );
-  assert.deepEqual(await rpc.gradeGuest([item, item], expectation), {
+  assert.deepEqual(await rpc.gradeGuest([item, item], null), {
     ok: false,
     reason: "VALIDATION_ERROR",
   });
   assert.deepEqual(
     await rpc.createAccount(
       { attemptId, purpose: "LESSON_QUIZ", lessonId: "fixture-lesson" },
-      {
-        schemaVersion: 0,
-        contentDigest: "wrong",
-      },
+      0,
     ),
     { ok: false, reason: "VALIDATION_ERROR" },
   );

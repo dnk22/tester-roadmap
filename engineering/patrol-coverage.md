@@ -1,0 +1,39 @@
+# QA-PATROL — Feature & Screen Coverage Register v2.0
+
+Operational branch qa/patrol; Mít sole writer. Inventory derived from actual source routes/components at dev fc35b55150475d5695f267d1faf735b96d48e099, not a claim all listed surfaces are currently deployed/available. Verify actual READY deployment, and mark unavailable or blocked with reason. VI/EN variants share stable screen IDs. Historical QA evidence preserved in [findings](patrol-findings.md); cumulative v2 counters start at 0 and must reflect actual new sessions, not backfilled guesses. Read [coverage standard](../sources/specifications/quality-patrol/coverage-tracking-standard.md). Coverage status is not PASS/FAIL.
+
+## Inventory
+
+| ID | Feature / screen / flow | Source route or consumer | Sessions | Last actual session | Tested deployed SHA | Status | Covered dimensions / context / gaps |
+| --- | --- | --- | ---: | --- | --- | --- | --- |
+| FT-01-01 | Application Shell / Homepage | / (HomePage) | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-01-02 | Application Shell / Header / sidebar / navigation / mobile drawer | SiteHeader, ShellFrame, ContentToolbar | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-01-03 | Application Shell / Search | HeaderSearch | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-01-04 | Application Shell / Account popup / locale / theme | AccountButton, LanguageSelector, ThemeSelector | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-01-05 | Application Shell / Not Found / recovery | /404/ (NotFoundPage) | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-02-01 | Learning / Learning overview / topic / chapter | /learn/... (CanonicalLearningPage, LearnLanding, LearningOverview) | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-02-02 | Learning / Lesson detail / TOC / breadcrumb / footer | /learn/... (LessonLayout, LessonHeader) | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-02-03 | Learning / PDF download / references / related resources | LessonReferences, RelatedPractice, ResourceLinks, summary download | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-03-01 | Quiz / Embedded Lesson Quiz | Lesson Detail embedded Quiz | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-03-02 | Quiz / Chapter Quiz | /learn/.../quiz/ | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-03-03 | Quiz / Quiz setup & filters | /quizzes/ | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-03-04 | Quiz / Quiz workspace / question navigator | /quizzes/workspace/ (QuizWorkspace, QuizNavigator, QuizQuestion) | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-03-05 | Quiz / Quiz result & review | Quiz workspace result/review and lesson/chapter feedback | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-04-01 | Practice / Practice entry / detail / workspace | /practice/ and /practice/n01-system-observation/; catalog bypass as approved | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-04-02 | Practice / Practice result / records / artifacts | System Observation confirmed result, history and note surfaces | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-05-01 | Authentication / Login | /login/ | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-05-02 | Authentication / Register / guest import | /register/ | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-05-03 | Authentication / Session / logout / return flow | Auth and AccountButton actual user flows | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-06-01 | Dashboard & Progress / Progress / dashboard | /progress/ (ProgressPage) | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-06-02 | Dashboard & Progress / History / bookmarks / progress details | Actual available ProgressPage user surfaces; verify deployed availability | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-07-01 | Shared Experience / Dropdown / select / popover | Dropdown, DropdownItem, Select; representative consumers | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-07-02 | Shared Experience / Modal / confirmation / focus | ConfirmDialog; representative consumers | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-07-03 | Shared Experience / Loading / feedback / error / empty | BusyButton, ToastHost, Alert, EmptyState; representative consumers | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-07-04 | Shared Experience / Typography / theme / responsive stability | Shared shell and representative route consumers | 0 | — | — | UNTESTED | v2 actual assessment pending |
+| FT-07-05 | Shared Experience / Forms / action bars / navigation controls | FormField, Input, PasswordInput, FixedBottomActionBar; representative consumers | 0 | — | — | UNTESTED | v2 actual assessment pending |
+
+## Coverage updates
+
+Use one compact entry per actual session (ICT slot/date or manual unique ID), recording touched screen IDs, assessed dimensions and variants, actual deployed SHA, retest reasons, evidence/limits, targeted next gaps. Update inventory counts once per touched screen/session; blocked/NOT_RUN alone does not increment count. Do not duplicate prior entries. No updates for skipped slots. Use actual coverage even if zero findings; preserve historical evidence and cumulative counts. For source/deployment changes mark only affected dimensions RETEST_REQUIRED; no daily reset.
+
+No v2 sessions executed at initialization.

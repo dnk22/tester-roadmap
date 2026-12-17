@@ -1,8 +1,4 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import {
-  contentExpectationArgs,
-  type ContentExpectation,
-} from "../../data-core/contentExpectationV2.ts";
 import type { DataError } from "../../data-core/dataErrors.ts";
 import { mapRemoteError } from "../../data-core/remoteErrors.ts";
 import { quizScopeSchema, type QuizScope } from "../core/quizSchemas.ts";
@@ -45,10 +41,8 @@ function isOrdered(ids: readonly string[], first = "") {
 
 export function createQuestionBankProvider(
   client: Pick<SupabaseClient, "schema">,
-  content: ContentExpectation,
 ) {
   const api = client.schema("api");
-  const expected = contentExpectationArgs(content);
   return {
     async getSummary(
       scope: QuizScope,
@@ -56,11 +50,10 @@ export function createQuestionBankProvider(
     ): Promise<BankResult<QuestionBankSummary>> {
       if (signal?.aborted) return { ok: false, reason: "CANCELLED" };
       const parsedScope = quizScopeSchema.safeParse(scope);
-      if (!expected || !parsedScope.success)
+      if (!parsedScope.success)
         return { ok: false, reason: "VALIDATION_ERROR" };
       const request = api.rpc("get_question_bank_summary", {
         p_scope: parsedScope.data,
-        ...expected,
       });
       if (signal) request.abortSignal(signal);
       const { data, error, status } = await request;
@@ -92,7 +85,6 @@ export function createQuestionBankProvider(
         .nullable()
         .safeParse(cursor);
       if (
-        !expected ||
         !parsedScope.success ||
         !parsedCursor.success ||
         (parsedCursor.data !== null &&
@@ -105,7 +97,6 @@ export function createQuestionBankProvider(
 
       const request = api.rpc("get_published_questions", {
         p_scope: parsedScope.data,
-        ...expected,
         p_cursor: parsedCursor.data,
         p_limit: limit,
       });

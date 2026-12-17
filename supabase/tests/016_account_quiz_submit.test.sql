@@ -41,7 +41,7 @@ select ok(not has_function_privilege('anon','api.submit_quiz(uuid,jsonb)','EXECU
   'Account-only submit and history, without old overloaded API');
 create temp table original_assignment as select pg_temp.submit_as('00000000-0000-4000-8000-000000040330',$q$
 select api.create_quiz_assignment('00000000-0000-4000-8000-000000040340',
-  '{"purpose":"MODULE_QUIZ","moduleId":"module"}',1,repeat('d',64))
+  '{"purpose":"MODULE_QUIZ","moduleId":"module","assessmentVersion":3}')
 $q$) as result;
 
 -- Isolate the submit closure independently of create having already closed it.
@@ -133,7 +133,7 @@ select is((select count(*)::integer from platform.module_quiz_passes where modul
 
 do $fixture$ begin
   perform pg_temp.submit_as('00000000-0000-4000-8000-000000040330',$q$select api.create_quiz_assignment(
-  '00000000-0000-4000-8000-000000040341','{"purpose":"LESSON_QUIZ","lessonId":"lesson-a"}',1,repeat('f',64))$q$);
+  '00000000-0000-4000-8000-000000040341','{"purpose":"LESSON_QUIZ","lessonId":"lesson-a","assessmentVersion":1}')$q$);
 end $fixture$;
 select is(pg_temp.submit_as('00000000-0000-4000-8000-000000040330',$q$select api.submit_quiz(
   '00000000-0000-4000-8000-000000040341','[{"questionId":"q-a","selectedAnswerIds":["b"]}]')$q$)->'passed',

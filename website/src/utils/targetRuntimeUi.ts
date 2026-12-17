@@ -1,3 +1,4 @@
+import { publishTargetQuizHost } from "../features/quiz/integration/quizHost.ts";
 import { currentLocale } from "../i18n/client.ts";
 import type { RegistryPendingNotice } from "../features/data-core/sync/registryQueueV2.ts";
 import { registryFeedback } from "../features/data-core/sync/registryAcknowledgementV2.ts";
@@ -49,7 +50,10 @@ export async function initializeTargetRuntimeUi() {
   showStorageIssue();
   window.addEventListener(TARGET_STORAGE_CHANGED, showStorageIssue);
   const initialized = await getTargetRuntime();
-  if (!initialized) return;
+  if (!initialized) {
+    publishTargetQuizHost(null);
+    return;
+  }
   const runtime = initialized;
   const locale = currentLocale();
   const progressNodes = [

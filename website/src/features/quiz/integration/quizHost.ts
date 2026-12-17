@@ -8,7 +8,9 @@ type QuizHost = Readonly<{
   resolveLessonTitle?: (lessonId: string) => string | undefined;
 }>;
 
-let host: QuizHost | undefined;
+// undefined is the deterministic server snapshot and owner reconciliation;
+// null is a *confirmed* initialization failure or missing provider.
+let host: QuizHost | null | undefined;
 const listeners = new Set<() => void>();
 const subscribe = (listen: () => void) => {
   listeners.add(listen);
@@ -17,9 +19,7 @@ const subscribe = (listen: () => void) => {
   };
 };
 
-// The application owner lifecycle supplies the single current session in .06.4.
-// Route mounts on this preparation branch read the empty, inactive port.
-export function publishTargetQuizHost(next: QuizHost | undefined) {
+export function publishTargetQuizHost(next: QuizHost | null | undefined) {
   if (host === next) return;
   host = next;
   for (const listen of listeners) listen();

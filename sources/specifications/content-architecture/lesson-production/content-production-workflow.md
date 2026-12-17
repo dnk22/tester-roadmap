@@ -1,0 +1,53 @@
+# Content Production Workflow v2.2 — CP-01–CP-09 / CP-R01–CP-R12
+
+PO approved 2026-12-16 ICT; v2.1 quality refinement supersedes conflicting v2.0 content-depth and research-documentation wording. Standing method for separately admitted Lesson work, all domains and phases. Content-first, Component-standardized: standardize how an information type is rendered, NOT the intellectual structure of the Lesson. This is a method, not authorization to author new modules, change approved knowledge, retrofit accepted lessons or implement shared components. See CA-02.4, Lesson Content Design System, Content Authoring Guide, PDF Pipeline, MA-01–05 and [Agent Role & Competency Framework](../../../../engineering/agents/role-framework.md). Existing product, runtime, publication, version and approval contracts remain binding.
+
+Documentation structure v2.2 (2026-12-17 ICT): the approved v2.1 workflow semantics are unchanged; use [CP index](README.md) to resolve rules and applicable standards. The CP-R rules and REF/PED/VIS/SUM/EDU standards live in their respective documents, not a parallel policy set.
+
+## CP-01 — Rules & Component Research (AR-01)
+Inputs: task scope/revision, current applicable rules and amendments, component source/actual contracts, gallery, accepted baseline, audience and objectives. Audit the relevant sources once per batch; capture provenance and conflicts. Output reviewed authoring Playbook (derived, not authority), mandatory envelope vs free body, component capabilities/limitations and anti-patterns. Mít verifies and freezes revision before downstream work. No repeated indiscriminate repo ingestion.
+
+Applicable standard: [knowledge-research-standard.md](knowledge-research-standard.md).
+
+## CP-02 — Knowledge Research (AR-01)
+Separate bounded assignment: research each lesson's actual domain, mechanism, relationships, prerequisites, useful examples, limitations, misconceptions, application to testing and credible sources. Verify actual primary docs/standards and platform/version. Map approved objectives and assessed concepts without making bank the ceiling. Hand off verified key knowledge, relevant sources, coverage and material gaps in a form useful to the next role. A separate persisted Research Brief or exhaustive source log is optional when useful; do not create documentation for its own sake. Keep enough evidence to verify material claims or resolve gaps. Knowledge Gap Protocol applies. Mít checks before instructional design.
+
+Applicable standard: [knowledge-research-standard.md](knowledge-research-standard.md).
+
+## CP-03 — Instructional Design (AR-02)
+Separate intellectual design from presentation. Choose an appropriate learning approach (mechanism, lifecycle, layered model, worked example, comparison, problem-driven exploration, etc.), identify prerequisite terms and logical ordering, explain why approach fits a novice, integrate examples at point of need and progressively build mental model. Output distinct per-lesson Instructional Plan with rationale, coverage/depth and anticipated misconceptions; not a common heading template. Cross-lesson review for repetitive mechanical narrative, not arbitrary novelty. Mít reviews and returns weak plans for correction.
+
+Applicable standard: [instructional-design-standard.md](instructional-design-standard.md).
+
+## CP-04 — Knowledge Summary (AR-03)
+Verified research handoff + reviewed Instructional Plan + approved scope -> canonical safe Markdown Summary, a distilled memory aid. Prioritize key ideas, concise definitions, essential mechanisms/relationships, selected examples, terminology and takeaways. Extended narratives, repeated examples and detailed teaching belong in MDX. Use REF-01–04; no fixed body sections/page target; PDF is independently intelligible for revision. Check metadata, locale/fallback, version, source fidelity and actual PDF capability. Preserve approval model: Architect/PO approve canonical knowledge before official publication; candidate-first same-PR delegation only when explicitly authorized (N01 LS exception). Mít verifies/fingerprints Summary before MDX; material scope/knowledge/version conflicts escalated.
+
+Applicable standard: [knowledge-summary-standard.md](knowledge-summary-standard.md).
+
+## CP-05 — Presentation Design (AR-04)
+Read the reviewed Summary, select existing semantic representations at the concept where they help, map prose/visuals/interaction and accessibility equivalents. Provide per-lesson presentation decisions with rationale, not a card/heading quota or new visual system. Visuals must not change meaning; reuse Starlight and tokens.
+
+Applicable standard: [lesson-presentation-standard.md](lesson-presentation-standard.md).
+
+## CP-06 — Component Gap Analysis (AR-04 with AR-05)
+Audit actual existing capabilities; prefer existing native Markdown, typed variants or local Figure assets. If repeated/credible future semantic need cannot be met, record a proposal including at least use case, why current solutions fail, expected consumers, reusable contract/variants, responsive/theme/locale/accessibility, gallery, regression and scope. Examples of possible future needs: terminal command/stdout/stderr, JSON viewer, HTTP request/response, database results, file tree, chart, diagram, step sequence. These are not automatically approved tasks. Mít presents gap; continue using safe existing representation where possible; block only affected part if no valid representation. No unapproved UI change.
+
+Applicable standard: [lesson-presentation-standard.md](lesson-presentation-standard.md).
+
+## CP-07 — Lesson Implementation (AR-05 with AR-03 as needed)
+Implement detailed MD/MDX using actual approved component contracts, source and verified framework versions. Preserve stable IDs, navigation/anchors or compatible links, locale/version/status, Quiz/Practice relationships, PDF and shared runtime. Elaborate without conflicting with Summary. New knowledge or component proposal is not automatic permission. Keep actual scoped file ownership and tests; no invented props.
+
+Applicable standard: [lesson-presentation-standard.md](lesson-presentation-standard.md).
+
+## CP-08 — Educational QA (AR-06)
+Independent subject-matter and educational review where available; read actual Summary and MDX, not merely reports. Verify technical facts against sources and EDU-01–10; evaluate from the intended learner's perspective. Verify mechanisms, prerequisites, coherence, misconceptions, meaningful examples, transfer, natural flow, bilingual terms, concise standalone Summary and knowledge/assessment consistency. Compare all lessons in batch for copied outline/overly uniform length/example/weak teaching. Per-lesson findings with location/evidence/severity and correction; resolve/retest, no score alone as acceptance. Required gate; if independent reviewer unavailable, explicitly record self-review limits and PO decision requirement; do not fabricate.
+
+Applicable standard: [lesson-educational-qa.md](lesson-educational-qa.md).
+
+## CP-09 — Technical & Visual QA (AR-07)
+Follow [Lesson Technical Validation](lesson-technical-validation.md) for the existing exact candidate, browser/PDF, regression, evidence, correction, AR-08 and Mít handoff gates.
+
+## Execution and handoffs
+Use role profile + task assignment contract for each delegated stage, actual tool/capability verification, knowledge gap protocol, current MA v1.3 dynamic multi-instance isolation. Logical phases need not each spawn a child. Mít can combine stages or work directly if competent; never mislabel self-review as independent or skip a real dependency. Reuse verified inputs by revision, return gaps to appropriate upstream phase and retest downstream artifacts. No extra PRs or agents from this spec alone. Existing parent-specific scope, single writer, no self-merge and exact gates govern.
+
+Shared knowledge handoff: [Knowledge Research Standard](knowledge-research-standard.md).

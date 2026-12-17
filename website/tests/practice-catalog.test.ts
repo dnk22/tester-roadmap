@@ -198,7 +198,10 @@ test("published routes use global slugs and detail reuses emitted Learning hrefs
     result.cards("vi"),
     "/practice/alpha/",
   );
-  assert.equal(sidebar.some((row) => row.type === "link"), false);
+  assert.equal(
+    sidebar.some((row) => row.type === "link"),
+    false,
+  );
   assert.ok(sidebar[0]?.type === "group" && sidebar[0].expanded);
   const chapter = sidebar[0].entries[0];
   assert.ok(chapter?.type === "group" && chapter.expanded);

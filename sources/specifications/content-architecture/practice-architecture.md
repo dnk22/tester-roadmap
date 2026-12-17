@@ -91,3 +91,7 @@ CA-06 [Versioning & Internationalization](versioning-i18n.md) agreed: stable ID,
 ## Practice UI and authoring amendment (PO approved 2026-12-15 ICT)
 
 [Practice UI Design System v1.0](practice-ui-design-system.md) governs layout, shared component reuse, form/action/feedback standards, internal component gallery and mandatory browser-based visual acceptance for authorized Practice work. Automated visual regression is optional; existing Playwright, logic, CI and data/security gates remain. Start with intended learner artifact/outcome before choosing workspace. [N01 System Observation refinement](../n01-system-observation-refinement.md) is the approved first reference design; technical contracts/version and execution admission remain separate. No universal builder, new dependency, hosted mutation or release authority.
+
+## PO-approved Practice Production v1.0 — 2026-12-17 ICT
+
+[PP index](practice-production/README.md) governs future separately admitted authoring: skill-first, feedback-first, client-first, component-standardized, demand-driven. See [Evaluation](practice-production/practice-evaluation-standard.md) for local learning feedback vs formal assessment and [Sandbox](practice-production/practice-sandbox-standard.md) SB-01–10 for execution/persistence boundaries. Existing PRA01–35, four families, versioning, optional practice and Account AUTOMATIC independent verification remain unchanged. No new engine, dependency, database or implementation admission; no retrofit.

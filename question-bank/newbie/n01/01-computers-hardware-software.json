@@ -275,29 +275,29 @@
       "id": "n01-01-q07",
       "lessonId": "newbie-n01-computers-hardware-software",
       "type": "SINGLE_CHOICE",
-      "content": "Ứng dụng Camera không phản hồi nhưng phần Cài đặt vẫn mở được. Cách ghi nào phản ánh đúng nhất bằng chứng của lần thử?",
+      "content": "Bạn bấm Chụp hai lần nhưng không thấy ứng dụng Camera phản hồi. Bạn vẫn mở được Cài đặt. Ghi nhận nào không đi xa hơn những gì đã kiểm tra?",
       "options": [
         {
           "id": "a",
-          "content": "Camera không phản hồi; Cài đặt vẫn mở được."
+          "content": "Hai lần bấm Chụp đều không thấy phản hồi; vẫn mở được Cài đặt."
         },
         {
           "id": "b",
-          "content": "Camera không phản hồi; hệ điều hành bị lỗi."
+          "content": "Dịch vụ camera của hệ điều hành ngừng hoạt động khi bấm Chụp."
         },
         {
           "id": "c",
-          "content": "Cài đặt mở được; camera vật lý đã hỏng."
+          "content": "Cảm biến không nhận ánh sáng nên hai lần bấm đều không có ảnh."
         },
         {
           "id": "d",
-          "content": "Cài đặt mở được; phần mềm hệ thống không có lỗi."
+          "content": "Vì Cài đặt vẫn mở được nên đã loại trừ lỗi phần mềm hệ thống."
         }
       ],
       "correctAnswers": [
         "a"
       ],
-      "explanation": "Phương án đúng ghi lại cả hai kết quả quan sát. Chúng không đủ để xác nhận nguyên nhân, cũng không chứng minh hệ điều hành hay toàn bộ phần mềm hệ thống không có lỗi.",
+      "explanation": "Bạn đã bấm Chụp hai lần rồi mở được Cài đặt. Việc mở được Cài đặt không kiểm tra riêng cảm biến hay dịch vụ camera, cũng không loại trừ mọi lỗi hệ thống.",
       "difficulty": "beginner",
       "references": [
         {
@@ -311,7 +311,7 @@
         }
       ],
       "status": "published",
-      "version": 2,
+      "version": 3,
       "translations": null
     }
   },
@@ -320,29 +320,29 @@
       "id": "n01-01-q08",
       "lessonId": "newbie-n01-computers-hardware-software",
       "type": "SINGLE_CHOICE",
-      "content": "Bạn chuyển một tệp văn bản sang máy khác mà không cài thêm ứng dụng. Phát biểu nào đúng về thứ đã được chuyển?",
+      "content": "Bạn chỉ gửi tệp văn bản mẫu sang một máy khác. Máy nhận có tệp nhưng chưa mở được. Cần phân biệt điều gì?",
       "options": [
         {
           "id": "a",
-          "content": "Phần mềm soạn thảo đã được cài đặt trên máy đích."
+          "content": "Có tệp nghĩa là máy nhận đã có ứng dụng tạo tệp."
         },
         {
           "id": "b",
-          "content": "Hệ điều hành của máy nguồn đã được sao chép."
+          "content": "Chưa mở được nghĩa là nội dung chưa được chuyển đến."
         },
         {
           "id": "c",
-          "content": "Cấu hình phần cứng của máy nguồn đã được chuyển."
+          "content": "Hai máy cần dùng cùng hệ điều hành mới đọc được tệp."
         },
         {
           "id": "d",
-          "content": "Nội dung tài liệu được chuyển; máy đích cần phần mềm phù hợp để đọc."
+          "content": "Có tệp chưa cho biết máy có phần mềm phù hợp để đọc."
         }
       ],
       "correctAnswers": [
         "d"
       ],
-      "explanation": "Tệp chứa dữ liệu văn bản. Việc chuyển tệp không đồng nghĩa với chuyển phần cứng, hệ điều hành hoặc ứng dụng; máy đích cần phần mềm phù hợp để đọc.",
+      "explanation": "Thứ được gửi là dữ liệu văn bản, không phải ứng dụng tạo ra nó. Cần kiểm tra phần mềm đọc trên máy nhận; riêng hiện tượng chưa mở được cũng chưa xác định nguyên nhân.",
       "difficulty": "beginner",
       "references": [
         {
@@ -356,7 +356,7 @@
         }
       ],
       "status": "published",
-      "version": 2,
+      "version": 3,
       "translations": null
     }
   },
@@ -592,30 +592,30 @@
       "id": "n01-01-q14",
       "lessonId": "newbie-n01-computers-hardware-software",
       "type": "MULTIPLE_CHOICE",
-      "content": "Chọn tất cả vai trò mà màn hình cảm ứng đảm nhiệm.",
+      "content": "Chọn tất cả thao tác mà chính màn hình cảm ứng đảm nhiệm khi bạn chạm nút Phát và xem video.",
       "options": [
         {
           "id": "a",
-          "content": "Tiếp nhận thao tác chạm."
+          "content": "Nhận vị trí ngón tay chạm vào nút Phát."
         },
         {
           "id": "b",
-          "content": "Lưu trữ lâu dài các tệp của người dùng."
+          "content": "Quyết định mở video nào theo danh sách của ứng dụng."
         },
         {
           "id": "c",
-          "content": "Hiển thị kết quả cho người dùng."
+          "content": "Hiện các khung hình của video."
         },
         {
           "id": "d",
-          "content": "Thực hiện toàn bộ phép tính của ứng dụng."
+          "content": "Giữ tệp video để mở lại sau khi tắt máy."
         }
       ],
       "correctAnswers": [
         "a",
         "c"
       ],
-      "explanation": "Màn hình cảm ứng có cả vai trò đầu vào và đầu ra.",
+      "explanation": "Cảm ứng nhận thao tác, còn phần hiển thị cung cấp hình ảnh. Chọn nội dung theo danh sách là logic của ứng dụng; giữ tệp lâu dài là vai trò của thiết bị lưu trữ.",
       "difficulty": "beginner",
       "references": [
         {
@@ -629,7 +629,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -683,29 +683,29 @@
       "id": "n01-01-q16",
       "lessonId": "newbie-n01-computers-hardware-software",
       "type": "SINGLE_CHOICE",
-      "content": "Trong một máy tính thông thường, phát biểu nào mô tả đúng vai trò của hệ điều hành?",
+      "content": "Ứng dụng ghi âm nhờ hệ điều hành sử dụng microphone. Việc nào thuộc vai trò của hệ điều hành trong ví dụ này?",
       "options": [
         {
           "id": "a",
-          "content": "Hệ điều hành thay thế hoàn toàn các thiết bị phần cứng."
+          "content": "Thu nhận âm thanh bằng bộ phận vật lý của microphone."
         },
         {
           "id": "b",
-          "content": "Hệ điều hành chính là dữ liệu mà ứng dụng xử lý."
+          "content": "Quyết định tên mặc định cho bản ghi theo quy tắc của ứng dụng."
         },
         {
           "id": "c",
-          "content": "Hệ điều hành chỉ cung cấp giao diện cho người dùng."
+          "content": "Giữ bản ghi lâu dài trên các phần tử nhớ của ổ lưu trữ."
         },
         {
           "id": "d",
-          "content": "Hệ điều hành quản lý tài nguyên và cung cấp dịch vụ cho ứng dụng."
+          "content": "Điều phối quyền truy cập microphone cho ứng dụng."
         }
       ],
       "correctAnswers": [
         "d"
       ],
-      "explanation": "Hệ điều hành điều phối tài nguyên và hỗ trợ các ứng dụng sử dụng tài nguyên của hệ thống.",
+      "explanation": "Ứng dụng đề nghị dùng microphone, hệ điều hành quản lý việc truy cập thiết bị. Cần phân biệt dịch vụ này với thu âm ở phần cứng, quy tắc đặt tên và nơi lưu dữ liệu.",
       "difficulty": "beginner",
       "references": [
         {
@@ -719,7 +719,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -773,30 +773,30 @@
       "id": "n01-01-q18",
       "lessonId": "newbie-n01-computers-hardware-software",
       "type": "MULTIPLE_CHOICE",
-      "content": "Chọn tất cả cặp thành phần và chức năng được mô tả đúng.",
+      "content": "Chọn tất cả mô tả đúng khi bạn mở bản ghi âm đã lưu để nghe lại.",
       "options": [
         {
           "id": "a",
-          "content": "RAM — lưu giữ tệp lâu dài sau khi tắt nguồn."
+          "content": "RAM là nơi giữ bản ghi qua những lần tắt máy thông thường."
         },
         {
           "id": "b",
-          "content": "CPU — thực thi chỉ dẫn."
+          "content": "CPU thực hiện các chỉ dẫn của chương trình phát âm thanh."
         },
         {
           "id": "c",
-          "content": "SSD — lưu giữ dữ liệu lâu dài."
+          "content": "Ổ SSD giữ tệp âm thanh để chương trình có thể đọc lại."
         },
         {
           "id": "d",
-          "content": "Loa — tiếp nhận thao tác nhập văn bản."
+          "content": "Loa tiếp nhận âm thanh làm đầu vào cho chương trình phát."
         }
       ],
       "correctAnswers": [
         "b",
         "c"
       ],
-      "explanation": "CPU thực thi chỉ dẫn; SSD lưu trữ dữ liệu lâu dài. RAM thông thường là bộ nhớ làm việc tạm thời và loa là thiết bị đầu ra.",
+      "explanation": "SSD giữ tệp, CPU thực thi chỉ dẫn. RAM giữ tạm dữ liệu đang dùng; lúc nghe lại, loa đưa âm thanh ra ngoài chứ không thu âm như microphone.",
       "difficulty": "beginner",
       "references": [
         {
@@ -810,7 +810,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   }

@@ -2,11 +2,6 @@ import type Dexie from "dexie";
 import type { Transaction } from "dexie";
 import { z } from "astro/zod";
 import { createQuizRequestSchema } from "../../quiz/core/quizSchemas.ts";
-import {
-  bankRevisionSchema,
-  contentExpectationSchema,
-  type ContentExpectation,
-} from "../contentExpectationV2.ts";
 import { targetStorageError } from "../local/targetStorageError.ts";
 import {
   assertTargetOwner,
@@ -19,15 +14,13 @@ import {
 import type { TargetDataResult } from "../sync/errorsV2.ts";
 import { epochSchema, operationIdSchema } from "./quizContractsV2.ts";
 
-const intentSchema = z.strictObject({
+const intentSchema = z.object({
   ownerKey: z.string(),
   draftKey: z.string(),
   updatedAt: epochSchema,
   generation: operationIdSchema,
   request: createQuizRequestSchema,
   stage: z.enum(["RESERVED", "SENT"]),
-  expectation: contentExpectationSchema,
-  bankRevision: bankRevisionSchema,
   replaces: operationIdSchema.optional(),
 });
 type Intent = z.infer<typeof intentSchema>;
@@ -80,8 +73,6 @@ export async function reserveAccountQuizCreate(input: {
   fence: TargetOwnerFence;
   key: string;
   request: unknown;
-  expectation: ContentExpectation;
-  bankRevision: string;
   replaces?: string;
   now: number;
 }): Promise<TargetDataResult<{ intent: Intent; replay: boolean }>> {
@@ -94,8 +85,6 @@ export async function reserveAccountQuizCreate(input: {
     updatedAt: input.now,
     request: input.request,
     stage: "RESERVED",
-    expectation: input.expectation,
-    bankRevision: input.bankRevision,
     replaces: input.replaces,
   });
   if (!fence.ownerKey.startsWith("account:") || !value.success) return invalid;

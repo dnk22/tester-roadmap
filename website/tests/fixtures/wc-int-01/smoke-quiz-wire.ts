@@ -46,15 +46,14 @@ function record(value: unknown): Record<string, unknown> {
 function attemptId(sequence: number) {
   return `00000000-0000-4000-8000-${sequence.toString(16).padStart(12, "0")}`;
 }
-const expected = {
-  p_expected_schema_version: 1,
-  p_expected_content_digest: "d".repeat(64),
-};
 const firstId = attemptId(40360);
 const create = {
   p_attempt_id: firstId,
-  p_request: { purpose: "MODULE_QUIZ", moduleId: "wire-module" },
-  ...expected,
+  p_request: {
+    purpose: "MODULE_QUIZ",
+    moduleId: "wire-module",
+    assessmentVersion: 1,
+  },
 };
 const read = { p_attempt_id: firstId };
 const createPath = "/rpc/create_quiz_assignment";
@@ -67,7 +66,6 @@ const scope = { scopeType: "GLOBAL", scopeId: "global" };
 const publicBank = questionBankPageSchema.parse(
   await success("/rpc/get_published_questions", {
     p_scope: scope,
-    ...expected,
   }),
 );
 assert.equal(publicBank.questions.length, 2);
@@ -79,7 +77,7 @@ const guestQuestions = [
   { questionId: "wire-q-a", questionVersion: 2, selectedAnswerIds: ["a"] },
   { questionId: "wire-q-b", questionVersion: 1, selectedAnswerIds: ["a"] },
 ];
-const guestGrade = { p_questions: guestQuestions, ...expected };
+const guestGrade = { p_questions: guestQuestions };
 const guestResult = record(await success(gradePath, guestGrade));
 assert.equal(guestResult.score, 50);
 assert.equal("attemptId" in guestResult, false);
@@ -90,11 +88,15 @@ assert.equal(
     (
       await api(gradePath, {
         ...guestGrade,
-        p_expected_content_digest: "f".repeat(64),
+        p_assessment: {
+          purpose: "MODULE_QUIZ",
+          scopeId: "wire-module",
+          version: 999,
+        },
       })
     ).json,
   ).message,
-  "CONTENT_NOT_READY",
+  "CONTENT_VERSION_MISMATCH",
 );
 
 const [createdFirst, createdRetry] = await Promise.all([
@@ -161,10 +163,7 @@ assert.deepEqual(activeState, {
 });
 const targetGrade = await createTargetQuizRpc(guestClient).gradeGuest(
   guestQuestions,
-  {
-    schemaVersion: 1,
-    contentDigest: "d".repeat(64),
-  },
+  { purpose: "MODULE_QUIZ", scopeId: "wire-module", version: 1 },
 );
 assert.ok(
   targetGrade.ok && targetGrade.value.score === 50,

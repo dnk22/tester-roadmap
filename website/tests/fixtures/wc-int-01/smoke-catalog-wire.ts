@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { createLocalSdkClient } from "./localSdkClient.ts";
 import { createQuestionBankProvider } from "../../../src/features/quiz/provider/questionBankProvider.ts";
 import { createQuizCatalogReader } from "../../../src/features/quiz/catalog/catalogReader.ts";
-import { createTargetContentStateRpc } from "../../../src/features/data-core/contentRegistryStateV2.ts";
 import { readAccountQuizCatalogFacts } from "../../../src/features/data-core/review/quizCatalogFactsV2.ts";
 
 const url = new URL(process.env.TESTERLAB_QUIZ_LOCAL_URL ?? "");
@@ -18,7 +17,6 @@ const fence = (uid: string) => ({
   generation: uid,
   isCurrent: () => true,
 });
-const expectation = { schemaVersion: 1, contentDigest: "d".repeat(64) };
 const taxonomy = {
   domains: [{ id: "wire-domain", label: "Fixture topic" }],
   modules: [
@@ -29,12 +27,10 @@ const taxonomy = {
     { id: "wire-lesson-b", moduleId: "wire-module", label: "Fixture B" },
   ],
 };
-const bank = createQuestionBankProvider(createLocalSdkClient(url), expectation);
+const bank = createQuestionBankProvider(createLocalSdkClient(url));
 const inputs = {
   bank,
-  expectation,
   taxonomy,
-  readState: createTargetContentStateRpc(createLocalSdkClient(url)),
   ownerIsCurrent: () => true,
 };
 const aFacts = readAccountQuizCatalogFacts(a, fence(actorA), () => actorA),

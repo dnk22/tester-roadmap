@@ -1,4 +1,6 @@
-# DEV Content Publication Synchronization v1.0 — SYNC-01 / SYNC-02
+# DEV Content Publication Synchronization v1.1 — SYNC-01 / SYNC-02
+
+**Current decision:** see the v1.1 PO amendment at the end; v1.0 text is retained for historical evidence and non-conflicting safeguards.
 
 PO approval 2026-12-15 ICT: correct existing DEV content drift and automate future approved DEV publication after integration. This is an extension of existing CA-07 PUB01–20, ENG-04 INT-07 CP01–30, Module Delivery v1.1, SQL publication contracts and N01-DEV-IMPORT—not a replacement pipeline. Git is authoring source; Supabase is runtime Question Bank and derived Content Registry. Only DEV project chqshdbntttxzrahlcma is in scope. No PROD/main, schema migrations, new dependency/service/cost, direct table writes, reset, fixture import, answer-key exposure, or user data mutation. Preserve historical attempts and stable IDs/versions.
 
@@ -23,3 +25,37 @@ Owner Mít. Start after SYNC-01 verified corrective outcome recorded IN_REVIEW o
 
 ## Standing rule
 This v1.0 narrowly authorizes dedicated DEV-only publication orchestration and the SYNC-01 correction, superseding older "no ordinary CI hosted mutation" language only for the new dedicated guarded workflow after its reviewed activation. Ordinary CI/builds remain read-only/isolated. Existing scheduler cadence and MA one-writer rules unchanged. No other task or PROD release authorization.
+
+
+## PO amendment — v1.1: one Question Bank import command (2026-12-16 ICT)
+
+This is the current approval for the Question Bank publication interface and execution order. It supersedes the conflicting v1.0 SYNC-02 implementation order and blanket FE/DB digest/deployment prerequisite for **question-only** publication after QB-RUNTIME-01 is actually deployed. Preserve historical SYNC-01 blocker/evidence, the existing non-Quiz registry/manifest publication contracts, and all target, data security, transaction, provenance, review and scope safeguards. No new publisher or database model.
+
+### QI-01 — Canonical source and content changes
+
+All official authored questions live under repository-root `question-bank/<domain>/<module>/<lesson>.json` (existing filenames and schema); one canonical bank per lesson, shared by Lesson, Module and Custom Quiz. Recursively discover canonical JSON files; fixture/test data outside this tree is never imported into hosted DEV. Git is the authoring/review source, DB is the runtime source. Add/edit/archive/translate questions by editing JSON and importing data, never by creating a per-content SQL migration. Migrations remain for actual schema, RPC, index, RLS and other structural/behavioral changes. Keep stable question IDs, version rules and historical assignments, bookmarks and results. No browser bundle or public artifact containing grading keys.
+
+### SYNC-02.1 — Developer-facing validation and import CLI
+
+Owner Mít, after QB-RUNTIME-01 source integration and safe active-task handoff; one PR to dev on `feat/question-bank-import`. No dependency on the historical blocked SYNC-01 for source implementation. Expose these commands in `website/package.json` (run from website):
+
+- `pnpm questions:validate`: recursively validate canonical files, schema, global unique IDs, options/correct answer references, translations, statuses, version metadata, and lesson/domain/module mapping; no DB connection required. Add to appropriate CI validation.
+- `pnpm questions:import --target dev`: derive exact clean approved merged dev checkout provenance and read all canonical files automatically; validate, inspect actual target snapshot, derive deterministic delta, server dry-run, apply atomically with stale-plan/concurrency checks, and verify persisted state. No manually assembled change set, SHA, manifest or plan arguments in the normal command.
+- `pnpm questions:import --target dev --dry-run`: same input/target validation and read-only server planning, no write.
+- `pnpm questions:import --target local`: same core implementation against explicit configured disposable loopback target; `--dry-run` also supported. Explicit target mandatory; no implicit DEV/PROD defaults or PROD target.
+
+Reuse existing publication-plan.ts and private snapshot/dry-run/apply v2 SQL; retain their safety invariants and loopback guard, introduce only the scoped hosted transport already approved (IPv4 Session Pooler port 5432, verified DEV project/endpoint/db/role, TLS verify-full and protected operator credential/CA; no client/service key exposure, no arbitrary remote target). Legacy internal low-level commands may remain only for actual fixtures/operator contracts that still require them; no competing user-facing importer. Do not run migration, deploy FE, or update manifest as an implicit side effect of question import.
+
+Derive inserts/updates/archives/skips by stable ID and canonical content; enforce existing version/translation/presentation classification rules (do not silently authorize a same-version presentation exception). Reject downgraded version, conflicting semantic content, invalid IDs/answers, and missing DB lesson dependency with actionable details. Explicit archived status required; disappearance from source never infers delete/archive. Preserve draft eligibility rules and actual DB-authoritative published counts. Invalid batch must not partially apply; current published questions remain available. Apply only real changes, return NO_CHANGE without revision increment when identical, and detect stale state before apply. Verify counts/IDs/versions and actual resulting revision; report sanitized source/target, inserted/updated/unchanged/archived counts, outcome and reason, without questions, answer keys, raw snapshots or credentials in logs/artifacts. Existing safeguards requiring explicit approval for unexpected destructive/scope/credential changes remain.
+
+Test canonical discovery, invalid schema/duplicates, no-op and repeatability, version/content conflict, explicit archive, missing lesson, stale plan/concurrency/rollback, wrong target/TLS, dry run, real disposable DB import with 72→78 baseline fixture (not hardcoded), preservation of user data and answer confidentiality. Verify exact Website and Database CI. Return IN_REVIEW, no self-merge. No actual hosted write or workflow activation in this source task. Document normal usage and recovery.
+
+### SYNC-02.2 — Automatic DEV Question Bank publication
+
+Owner Mít, after SYNC-02.1 integrated; one PR on `feat/dev-content-publication` unless an existing approved claim requires reconciliation. Dedicated protected DEV workflow from v1.0 invokes **the same** `pnpm questions:import --target dev` implementation; no separate SQL/import implementation. Trusted merged dev only, exact relevant green CI, current approved head, protected DEV environment/credentials, serialized concurrency, catch-up/no-op and manual dev-only recovery per v1.0. No PR/fork/main write path, no unattended activation before review. Test orchestration and safe failures on disposable stack, return IN_REVIEW, no self-merge.
+
+Question-only publication no longer needs FE build/redeploy or matching global manifest digest **once the QR runtime contract is deployed and verified on DEV**. Actual DB dependencies and compatible Question API/active assignment behavior still required. No implicit registry sync or missing structural migration; report missing lesson/contract as a localized publication blocker. Existing non-Quiz registry/manifest synchronization remains separate and retains its existing compatibility gates. The broader v1.0 automatic manifest publication lane is deferred from these two Question Bank checkpoints; do not silently activate it or remove its prior rules.
+
+### Order and hosted rollout
+
+QB-RUNTIME-01 → SYNC-02.1 → SYNC-02.2 for source execution, respecting one active parent/writer and MA rules. SYNC-01 retains its historical BLOCKED state for full registry reconciliation; revalidate when its actual operational prerequisites are resolved. It is not a dependency for writing/reviewing the two new source checkpoints. Actual hosted activation/import requires reviewed integrated code, verified deployed QR contract and required target migration/API/lesson dependencies, scoped authorization and protected credentials. Existing approved bank-only correction may then use the shared command under these gates; no separate routine per-import PO approval for approved ordinary DEV content. Do not claim SYNC-01 full registry correction from a successful question-only import. No PROD/main, unrelated migration, FE deployment or direct writes authorized by this amendment.

@@ -47,27 +47,27 @@
       "id": "n01-02-q02",
       "lessonId": "newbie-n01-cpu-ram-storage",
       "type": "SINGLE_CHOICE",
-      "content": "Mục nào cần giữ bản sao tệp ảnh để có thể mở lại sau khi tắt máy?",
+      "content": "Tệp mẫu ghi số 12. Bạn sửa thành 15, chọn Lưu thành bản sao, rồi đóng mà không lưu thêm. Ứng dụng không tự lưu hay đồng bộ. Sau khi khởi động lại máy, kết quả nào cho thấy đã lưu đúng bản sửa và giữ nguyên bản gốc?",
       "options": [
         {
           "id": "a",
-          "content": "Chỉ số CPU"
+          "content": "Bản gốc 15, bản sao 15."
         },
         {
           "id": "b",
-          "content": "Dữ liệu tạm đang nằm trong RAM"
+          "content": "Bản gốc 15, bản sao 12."
         },
         {
           "id": "c",
-          "content": "Màn hình xem trước"
+          "content": "Bản gốc 12, bản sao 12."
         },
         {
           "id": "d",
-          "content": "Bộ nhớ lưu trữ"
+          "content": "Bản gốc 12, bản sao 15."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Lưu trữ giữ tệp qua lần tắt máy; RAM phục vụ công việc đang chạy và không thay thế bản lưu.",
+      "explanation": "Giá trị sửa khi đang làm việc chưa thay thế nội dung ở ổ lưu trữ. Lệnh này ghi 15 vào bản sao. Mở lại cả hai tệp từ đúng vị trí mới phát hiện được trường hợp bản gốc cũng bị ghi đè.",
       "difficulty": "beginner",
       "references": [
         {
@@ -81,7 +81,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -90,27 +90,27 @@
       "id": "n01-02-q03",
       "lessonId": "newbie-n01-cpu-ram-storage",
       "type": "SINGLE_CHOICE",
-      "content": "RAM báo dùng 6 trên 8 GB. Số 8 GB trong quan sát này biểu thị gì?",
+      "content": "Lúc mở bảng, công cụ ghi “RAM toàn máy đang dùng / tổng: 6 / 8 GB”. Số 8 GB biểu thị gì?",
       "options": [
         {
           "id": "a",
-          "content": "Tổng dung lượng RAM được báo trong lần xem"
+          "content": "Tổng dung lượng RAM toàn máy."
         },
         {
           "id": "b",
-          "content": "Số GB trống trên ổ lưu trữ"
+          "content": "Phần RAM còn trống sau khi mở bảng."
         },
         {
           "id": "c",
-          "content": "Số GB dữ liệu đã ghi xuống ổ"
+          "content": "Lượng RAM đang dùng riêng cho bảng."
         },
         {
           "id": "d",
-          "content": "Mức sử dụng CPU"
+          "content": "Chỗ trống trên ổ lưu bảng."
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "6 GB là mức RAM đang dùng và 8 GB là tổng được báo. Không thể dùng hai số đó để suy ra dung lượng đĩa hay tải CPU.",
+      "explanation": "Đọc cả nhãn và phạm vi: máy dùng 6 GB trong tổng 8 GB RAM. Không có số đo riêng của ứng dụng hay của ổ lưu trữ ở đây.",
       "difficulty": "beginner",
       "references": [
         {
@@ -124,7 +124,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -133,27 +133,27 @@
       "id": "n01-02-q04",
       "lessonId": "newbie-n01-cpu-ram-storage",
       "type": "SINGLE_CHOICE",
-      "content": "Ổ còn nhiều chỗ nhưng hoạt động đọc/ghi cao khi sao chép tệp. Cách hiểu nào đúng?",
+      "content": "Công cụ báo ổ đĩa đọc trung bình 20 MB/s trong 3 giây đầu khi mở tài liệu. Từ số đo này có thể suy ra điều gì?",
       "options": [
         {
           "id": "a",
-          "content": "Dung lượng ổ tăng trong lúc sao chép"
+          "content": "Tài liệu vừa mở có kích thước khoảng 60 MB."
         },
         {
           "id": "b",
-          "content": "Hoạt động đọc/ghi cao có nghĩa là ổ đầy"
+          "content": "Chỗ trống trên ổ giảm khoảng 60 MB trong 3 giây."
         },
         {
           "id": "c",
-          "content": "Ổ đang hoạt động; số liệu này không thay thế số đo chỗ trống"
+          "content": "Ổ đã đọc khoảng 60 MB trong 3 giây."
         },
         {
           "id": "d",
-          "content": "Ổ không thể đọc nếu còn chỗ trống"
+          "content": "Ứng dụng đã đọc riêng tài liệu này với tốc độ 20 MB/s."
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Tốc độ hoặc mức hoạt động I/O và dung lượng trống là hai đại lượng khác nhau.",
+      "explanation": "20 MB mỗi giây nhân với 3 giây cho khoảng 60 MB đọc trên cả ổ. Nhiều chương trình có thể cùng đọc. Lượng đọc không phải kích thước tệp hay dung lượng đã ghi.",
       "difficulty": "beginner",
       "references": [
         {
@@ -167,7 +167,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -176,27 +176,27 @@
       "id": "n01-02-q05",
       "lessonId": "newbie-n01-cpu-ram-storage",
       "type": "MULTIPLE_CHOICE",
-      "content": "Chọn tất cả cách đọc đúng về một lần quan sát tài nguyên.",
+      "content": "Chọn tất cả cách đọc đúng khi CPU toàn máy dùng trung bình 90% trong 2 giây đầu của lần xuất video dài 9 giây và ổ đích còn 1 GB.",
       "options": [
         {
           "id": "a",
-          "content": "CPU 90% trong lần đo cho biết bộ xử lý bận ở thời điểm đó"
+          "content": "Mức 90% mô tả độ bận của CPU toàn máy trong 2 giây đầu."
         },
         {
           "id": "b",
-          "content": "CPU 90% chứng minh bộ xử lý bị hỏng"
+          "content": "Có thể ghi 90% là mức CPU riêng của ứng dụng xuất video."
         },
         {
           "id": "c",
-          "content": "Ổ còn ít chỗ là một điều kiện đáng kiểm tra khi lưu tệp lớn"
+          "content": "Mức 90% cũng đại diện cho cả 9 giây xuất video."
         },
         {
           "id": "d",
-          "content": "Ổ đọc/ghi nhiều luôn có nghĩa là đã hết chỗ"
+          "content": "Cần đối chiếu 1 GB còn trống với dung lượng tệp dự kiến xuất."
         }
       ],
-      "correctAnswers": ["a", "c"],
-      "explanation": "Tải tức thời và chỗ trống cung cấp bằng chứng, không tự xác định hỏng hóc hay nguyên nhân cuối cùng.",
+      "correctAnswers": ["a", "d"],
+      "explanation": "Số CPU có phạm vi toàn máy và chỉ bao trùm 2 giây đầu. Chỗ trống là một điều kiện khác, cần so với lượng dữ liệu mới phải ghi.",
       "difficulty": "beginner",
       "references": [
         {
@@ -210,7 +210,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -219,27 +219,27 @@
       "id": "n01-02-q06",
       "lessonId": "newbie-n01-cpu-ram-storage",
       "type": "SINGLE_CHOICE",
-      "content": "Bạn mở nhiều ảnh và chỉ báo áp lực bộ nhớ tăng. Cách ghi nào giữ đúng giới hạn của bằng chứng?",
+      "content": "Trên máy Mac, chỉ báo áp lực bộ nhớ tăng khi bạn mở thêm nhiều ảnh. Cách diễn giải nào phù hợp?",
       "options": [
         {
           "id": "a",
-          "content": "Mọi ứng dụng chắc chắn sẽ chậm"
+          "content": "Phần trăm RAM đang dùng đã tăng đúng bằng mức tăng của chỉ báo."
         },
         {
           "id": "b",
-          "content": "Áp lực bộ nhớ tăng trong lúc mở nhiều ảnh ở lần thử này"
+          "content": "Cần theo dõi thêm sau khi đóng ảnh để đánh giá khả năng rò rỉ."
         },
         {
           "id": "c",
-          "content": "Ảnh đã làm CPU quá nhiệt"
+          "content": "Chỉ báo này đo lượng RAM dành riêng cho ứng dụng xem ảnh."
         },
         {
           "id": "d",
-          "content": "Ứng dụng chắc chắn rò rỉ bộ nhớ"
+          "content": "Có thể dùng mức tăng để tính dung lượng ảnh đã ghi lên ổ."
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Chỉ báo tăng cho biết điều kiện trong lần thử. Không đủ để khẳng định rò rỉ hay hành vi của các ứng dụng khác.",
+      "explanation": "Áp lực bộ nhớ phản ánh khả năng đáp ứng nhu cầu bộ nhớ của hệ thống, không phải số GB của một ứng dụng. Hãy quan sát qua nhiều lượt mở và đóng để xem bộ nhớ còn bị giữ khi không cần hay không.",
       "difficulty": "beginner",
       "references": [
         {
@@ -253,7 +253,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -262,27 +262,27 @@
       "id": "n01-02-q07",
       "lessonId": "newbie-n01-cpu-ram-storage",
       "type": "SINGLE_CHOICE",
-      "content": "Bạn cần so sánh vì sao cùng thao tác mở ảnh lúc nhanh lúc chậm. Cặp quan sát nào có ích nhất?",
+      "content": "Bạn muốn đối chiếu hai lần mở cùng bảng trên cùng máy. Cách thu thập nào giúp so sánh thời gian mở với mức sử dụng tài nguyên?",
       "options": [
         {
           "id": "a",
-          "content": "Tổng RAM hôm nay và đời máy của bạn bè"
+          "content": "Đo lượt đầu đến khi hiện cửa sổ, lượt sau đến khi sửa được ô."
         },
         {
           "id": "b",
-          "content": "Dung lượng ổ tuần trước và tên ứng dụng hiện tại"
+          "content": "Lấy CPU của lượt nhanh rồi ghép với RAM của lượt chậm."
         },
         {
           "id": "c",
-          "content": "Mức dùng CPU của máy khác và kích thước màn hình"
+          "content": "Ghi tổng RAM và sức chứa của ổ cho mỗi lần mở bảng."
         },
         {
           "id": "d",
-          "content": "Thời gian mở ảnh và các số đo tài nguyên lấy ở những thao tác và thời điểm tương ứng"
+          "content": "Đo đến khi sửa được ô ở cả hai lượt, ghi CPU cùng khoảng đo."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Gắn hành vi với số đo cùng lần thử và điều kiện tương ứng giúp so sánh được; số liệu ngoài bối cảnh khó dùng.",
+      "explanation": "Hai lượt cần chung điểm bắt đầu và kết thúc, chẳng hạn từ lúc bấm Mở đến khi sửa được ô. So sánh cùng chỉ số và khoảng đo; sức chứa không cho biết máy bận thế nào.",
       "difficulty": "beginner",
       "references": [
         {
@@ -296,7 +296,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -305,27 +305,27 @@
       "id": "n01-02-q08",
       "lessonId": "newbie-n01-cpu-ram-storage",
       "type": "SINGLE_CHOICE",
-      "content": "Khi bấm lưu tệp lớn, ổ gần hết chỗ. Nhận xét nào phù hợp nhất?",
+      "content": "Tệp video nguồn có dung lượng 2 GB, ứng dụng ước tính tệp xuất cần 5 GB. Ổ đích có sức chứa 128 GB, còn trống 3 GB. Nếu ứng dụng báo thiếu chỗ, phép so sánh nào sát nhất?",
       "options": [
         {
           "id": "a",
-          "content": "Ổ gần hết chỗ là điều kiện có liên quan; ghi lại kích cỡ tệp, chỗ trống và kết quả lưu"
+          "content": "5 GB cần ghi so với 3 GB còn trống."
         },
         {
           "id": "b",
-          "content": "Lưu thất bại chứng minh ổ hỏng"
+          "content": "2 GB của nguồn so với 3 GB còn trống."
         },
         {
           "id": "c",
-          "content": "Xóa một tệp hệ thống để kiểm tra ngay"
+          "content": "5 GB cần ghi so với 128 GB tổng cộng."
         },
         {
           "id": "d",
-          "content": "Tổng RAM bằng kích cỡ tệp nên chắc chắn lưu được"
+          "content": "2 GB của nguồn so với 5 GB cần ghi."
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Chỗ trống là giới hạn đáng kiểm tra. Một thông báo lỗi không đủ kết luận hỏng ổ, và không cần sửa dữ liệu thật để ghi bằng chứng.",
+      "explanation": "Tệp xuất dự kiến vượt chỗ trống khoảng 2 GB. Tệp nguồn có thể khác kích thước tệp xuất; tổng sức chứa không phải phần còn dùng được.",
       "difficulty": "beginner",
       "references": [
         {
@@ -339,7 +339,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -348,27 +348,27 @@
       "id": "n01-02-q09",
       "lessonId": "newbie-n01-cpu-ram-storage",
       "type": "MULTIPLE_CHOICE",
-      "content": "Chọn tất cả thông tin giúp phân biệt dung lượng với hoạt động tức thời.",
+      "content": "Chọn tất cả số đo cần dùng để trả lời hai câu hỏi: ổ đích còn chứa được bao nhiêu dữ liệu và trong lúc lưu, ổ ghi trung bình bao nhiêu mỗi giây?",
       "options": [
         {
           "id": "a",
-          "content": "Số phần trăm CPU được đổi trực tiếp thành GB trống"
+          "content": "Tổng dung lượng thiết kế của ổ đích, tính bằng GB."
         },
         {
           "id": "b",
-          "content": "Ổ còn trống bao nhiêu GB lúc thử"
+          "content": "Chỗ trống trên ổ đích lúc thử, tính bằng GB."
         },
         {
           "id": "c",
-          "content": "Mức đọc/ghi tăng hay giảm lúc thao tác"
+          "content": "Tốc độ ghi trung bình trong lúc lưu, tính bằng MB/s."
         },
         {
           "id": "d",
-          "content": "Tệp đang hiện thì luôn không có đọc/ghi"
+          "content": "Dung lượng tệp vừa lưu, tính bằng MB."
         }
       ],
       "correctAnswers": ["b", "c"],
-      "explanation": "Chỗ trống đo dung lượng còn lại. Mức đọc/ghi cho thấy hoạt động đang diễn ra, không suy ra trực tiếp từ việc tệp đã hiện.",
+      "explanation": "Cần số GB còn trống và số MB ghi mỗi giây trên ổ. Dung lượng tệp không cho biết tốc độ ghi; sức chứa của ổ không cho biết phần đã dùng.",
       "difficulty": "beginner",
       "references": [
         {
@@ -382,7 +382,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -391,27 +391,27 @@
       "id": "n01-02-q10",
       "lessonId": "newbie-n01-cpu-ram-storage",
       "type": "SINGLE_CHOICE",
-      "content": "Quan sát 7/8 GB RAM được dùng, nhưng không đo được hiện tượng chậm. Kết luận nào đúng mức?",
+      "content": "Ảnh mở sau 7 giây. Ở giây thứ 2, toàn máy dùng 7/8 GB RAM. Chưa có yêu cầu về thời gian mở. Kết luận nào có cơ sở?",
       "options": [
         {
           "id": "a",
-          "content": "CPU chắc chắn hoạt động bình thường"
+          "content": "Ứng dụng xem ảnh dùng riêng 7 GB RAM."
         },
         {
           "id": "b",
-          "content": "Ổ lưu trữ đã hết chỗ"
+          "content": "Ảnh mở quá chậm so với thời gian cho phép."
         },
         {
           "id": "c",
-          "content": "Ứng dụng rò rỉ bộ nhớ"
+          "content": "Mức RAM này là nguyên nhân khiến ảnh mở sau 7 giây."
         },
         {
           "id": "d",
-          "content": "Chỉ biết mức RAM ở lần đo; chưa biết điều đó có liên quan đến chậm hay không"
+          "content": "Máy dùng 7 GB RAM tại một mốc trong lúc mở ảnh."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Mức dùng bộ nhớ tự nó không chứng minh hiện tượng hay quan hệ nhân quả.",
+      "explanation": "Số đo toàn máy không tách riêng ứng dụng và chỉ phản ánh một thời điểm. Cần giới hạn thời gian để đánh giá đạt hay không; muốn tìm nguyên nhân cần thêm các lượt đo đối chiếu.",
       "difficulty": "beginner",
       "references": [
         {
@@ -425,7 +425,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },

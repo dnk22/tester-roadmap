@@ -195,12 +195,13 @@ try {
     failure: /PUBLICATION_INSUFFICIENT_COVERAGE/u,
   });
   assert.deepEqual(state(), baseline);
+  const expandedAssessmentVersion = 2;
   const max = release(revision, {
     ...semantic,
     assessments: semantic.assessments.map((r) => ({
       ...r,
       questionCount: 200,
-      version: 2,
+      version: expandedAssessmentVersion,
     })),
   });
   const maxManifest = put("max", max);
@@ -244,11 +245,9 @@ try {
     "insert into auth.users(id,email) values ('00000000-0000-4000-8000-000000065001','pub@example.invalid')",
     "supabase_admin",
   );
-  const now = publicTuple();
   const actor =
     "set role authenticated; set request.jwt.claim.sub = '00000000-0000-4000-8000-000000065001'; ";
   const attempt = "'00000000-0000-4000-8000-000000068001'::uuid";
-  const expected = now.schemaVersion + ",'" + now.contentDigest + "'";
   const asJson = (value) =>
     "'" + JSON.stringify(value).replaceAll("'", "''") + "'::jsonb";
   const response = JSON.parse(
@@ -257,9 +256,11 @@ try {
         "select api.create_quiz_assignment(" +
         attempt +
         "," +
-        asJson({ purpose: "MODULE_QUIZ", moduleId: "test-module" }) +
-        "," +
-        expected +
+        asJson({
+          purpose: "MODULE_QUIZ",
+          moduleId: "test-module",
+          assessmentVersion: expandedAssessmentVersion,
+        }) +
         ")",
       "supabase_admin",
     ),
@@ -290,11 +291,7 @@ try {
   assert.equal(JSON.parse(history).answers.length, 200);
   const guest = JSON.parse(
     callSql(
-      "set role anon; select api.grade_quiz(" +
-        asJson(choices) +
-        "," +
-        expected +
-        ")",
+      "set role anon; select api.grade_quiz(" + asJson(choices) + ")",
       "supabase_admin",
     ),
   );

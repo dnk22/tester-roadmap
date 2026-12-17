@@ -3,11 +3,6 @@ import type { Dexie } from "dexie";
 import { liveQuery } from "dexie";
 import type { Locale } from "../../../i18n/locales.ts";
 import type { CatalogTaxonomy } from "../../content/catalogFilters.ts";
-import type { ContentExpectation } from "../../data-core/contentExpectationV2.ts";
-import {
-  contentStateCompatibility,
-  createTargetContentStateRpc,
-} from "../../data-core/contentRegistryStateV2.ts";
 import {
   createTargetAccountQuizHistory,
   createTargetGuestQuizHistory,
@@ -58,7 +53,6 @@ import type {
   QuizCatalogResume,
   QuizCatalogStart,
 } from "../catalog/QuizCatalog.tsx";
-import type { QuizCurriculum } from "../core/quizContracts.ts";
 import {
   createQuizRequestSchema,
   type CreateQuizRequest,
@@ -76,6 +70,11 @@ const stale = { ok: false, reason: "CONTENT_VERSION_MISMATCH" } as const;
 const offline = { ok: false, reason: "NETWORK_ERROR" } as const;
 const expired = { ok: false, reason: "ASSIGNMENT_EXPIRED" } as const;
 const notReady = { ok: false, reason: "CONTENT_NOT_READY" } as const;
+const rejectedCreate = new Set([
+  "INSUFFICIENT_QUESTIONS",
+  "CONTENT_NOT_FOUND",
+  "CONTENT_VERSION_MISMATCH",
+]);
 const closed = new Set([
   "ASSIGNMENT_EXPIRED",
   "ASSIGNMENT_UNAVAILABLE",
@@ -130,8 +129,6 @@ export function createTargetQuizSession(input: {
   client: Pick<SupabaseClient, "schema">;
   sessionOwner(): string | null;
   taxonomy: CatalogTaxonomy;
-  registry: QuizCurriculum;
-  expectation: ContentExpectation;
   online(): boolean;
   now?: () => number;
   newId?: () => string;
@@ -154,7 +151,7 @@ export function createTargetQuizSession(input: {
   ) => () => void;
   confirmed?: (draft: TargetQuizDraft) => void;
 }) {
-  const { db, online, registry, expectation } = input;
+  const { db, online } = input;
   const now = input.now ?? Date.now;
   const newId = input.newId ?? (() => crypto.randomUUID());
   const account = input.fence.ownerKey.startsWith("account:");
@@ -203,35 +200,39 @@ export function createTargetQuizSession(input: {
     return () => subscription.unsubscribe();
   }
 
-  const readState = createTargetContentStateRpc(input.client);
-  const bank = createQuestionBankProvider(input.client, expectation);
+  const bank = createQuestionBankProvider(input.client);
   const readFacts = account
     ? readAccountQuizCatalogFacts(input.client, fence, input.sessionOwner)
     : readGuestQuizCatalogFacts(db, fence);
   const catalog = createQuizCatalogReader({
-    expectation,
     bank,
-    readState,
     readFacts,
     ownerIsCurrent: fence.isCurrent,
     taxonomy: input.taxonomy,
   });
 
-  async function fresh(revision: string | undefined, signal?: AbortSignal) {
-    if (!fence.isCurrent() || signal?.aborted) return cancelled;
-    if (!online()) return offline;
-    const state = await withDataRequestDeadline(
-      (abort) => readState(abort),
+  async function readAssessment(
+    start: DesignatedAssessment,
+    signal?: AbortSignal,
+  ) {
+    const scope =
+      start.purpose === "LESSON_QUIZ"
+        ? { scopeType: "LESSON" as const, scopeId: start.lessonId }
+        : { scopeType: "MODULE" as const, scopeId: start.moduleId };
+    const summary = await withDataRequestDeadline(
+      (abort) => bank.getSummary(scope, abort),
       DEFAULT_DATA_REQUEST_TIMEOUT_MS,
       signal,
     );
     if (!fence.isCurrent() || signal?.aborted) return cancelled;
-    if (!state.ok) return state;
-    if (!contentStateCompatibility(expectation, state.value)) return notReady;
-    return revision !== undefined &&
-      state.value.questionBankRevision !== revision
-      ? stale
-      : state;
+    if (!summary.ok) return summary;
+    const assessment = summary.value.assessment;
+    if (!assessment) return { ok: false, reason: "CONTENT_NOT_FOUND" } as const;
+    if (assessment.version !== start.version) return stale;
+    return {
+      ok: true,
+      value: { ...assessment, revision: summary.value.questionBankRevision },
+    } as const;
   }
 
   function draftStart(start: QuizStart, attemptId = newId()) {
@@ -318,8 +319,6 @@ export function createTargetQuizSession(input: {
     }
     if ("resumeOnly" in start) return { ok: false, reason: "NOT_FOUND" };
     if (!online()) return offline;
-    const revision =
-      start.purpose === "CUSTOM_QUIZ" ? start.revision : undefined;
     if (account) {
       const pendingCreate = await readAccountQuizCreate(db, active, parsed.key);
       if (!pendingCreate.ok) return pendingCreate;
@@ -328,16 +327,12 @@ export function createTargetQuizSession(input: {
       if (intent && intent.replaces !== replaces)
         return { ok: false, reason: "OPERATION_CONFLICT" };
       if (!intent) {
-        const available = await fresh(revision, signal);
-        if (!available.ok) return available;
         const reserved = await reserveAccountQuizCreate({
           db,
           fence: active,
           key: parsed.key,
           now: now(),
           request: parsed.request,
-          expectation,
-          bankRevision: available.value.questionBankRevision,
           replaces,
         });
         if (!reserved.ok) return reserved;
@@ -353,26 +348,25 @@ export function createTargetQuizSession(input: {
         ? await call((abort) => rpc.restoreAccount(attemptId, abort))
         : undefined;
       if (!active.isCurrent()) return cancelled;
-      if (!response || (!response.ok && response.reason === "NOT_FOUND")) {
-        const compatible = await fresh(intent.bankRevision, signal);
-        if (
-          !compatible.ok ||
-          !contentStateCompatibility(intent.expectation, compatible.value)
-        ) {
-          // NOT_FOUND can race an earlier create still in flight, especially
-          // across tabs. A changed bank is not authority to forget its UUID.
-          const reason = compatible.ok ? stale : compatible;
-          if (
-            reason.reason === "CONTENT_VERSION_MISMATCH" ||
-            reason.reason === "CONTENT_NOT_READY"
-          )
-            await transitionAccountQuizCreate(
-              db,
-              active,
-              intent,
-              "CLEAR_UNSENT",
-            );
-          return reason;
+      const shouldCreate =
+        !response || (!response.ok && response.reason === "NOT_FOUND");
+      if (shouldCreate) {
+        if (start.purpose !== "CUSTOM_QUIZ") {
+          const current = await readAssessment(start, signal);
+          if (!current.ok) {
+            // Never discard a UUID that might already have reached the server.
+            if (
+              current.reason === "CONTENT_VERSION_MISMATCH" ||
+              current.reason === "CONTENT_NOT_FOUND"
+            )
+              await transitionAccountQuizCreate(
+                db,
+                active,
+                intent,
+                "CLEAR_UNSENT",
+              );
+            return current;
+          }
         }
         const willSend = await transitionAccountQuizCreate(
           db,
@@ -386,16 +380,21 @@ export function createTargetQuizSession(input: {
         response = await call((abort) =>
           rpc.createAccount(
             frozenIntent.request,
-            frozenIntent.expectation,
+            start.purpose === "CUSTOM_QUIZ" ? null : start.version,
             abort,
           ),
         );
       }
       if (!active.isCurrent()) return cancelled;
+      if (!response) return { ok: false, reason: "INTERNAL_ERROR" };
       if (!response.ok) {
+        // The create RPC checks for an existing receipt before rejecting a
+        // selection. Retrying with a new count must not replay a rejected
+        // request. Transport/unknown outcomes still retain the original UUID.
         if (
           closed.has(response.reason) ||
-          response.reason === "VALIDATION_ERROR"
+          response.reason === "VALIDATION_ERROR" ||
+          (shouldCreate && rejectedCreate.has(response.reason))
         )
           await transitionAccountQuizCreate(
             db,
@@ -415,32 +414,49 @@ export function createTargetQuizSession(input: {
       });
     }
 
-    const compatible = await fresh(revision, signal);
-    if (!compatible.ok) return compatible;
-    const pinned = compatible.value.questionBankRevision;
-    return prepareTargetGuestQuizDraft({
-      db,
-      fence: active,
-      request: parsed.request,
-      registry,
-      assessment: start.purpose === "CUSTOM_QUIZ" ? undefined : start,
-      replaceAttemptId: replaces,
-      random: input.random ?? Math.random,
-      now,
-      signal,
-      readFacts,
-      verifyCurrentBank: (abort) => fresh(pinned, abort),
-      async loadPage(scope, cursor, abort) {
-        const next = await withDataRequestDeadline(
-          (deadline) => bank.getPage(scope, cursor, undefined, deadline),
-          DEFAULT_DATA_REQUEST_TIMEOUT_MS,
-          abort,
-        );
-        return next.ok && next.value.questionBankRevision !== pinned
-          ? stale
-          : next;
-      },
-    });
+    const request = parsed.request;
+    async function prepare() {
+      const assessment =
+        start.purpose === "CUSTOM_QUIZ"
+          ? null
+          : await readAssessment(start, signal);
+      if (assessment && !assessment.ok) return assessment;
+      return prepareTargetGuestQuizDraft({
+        db,
+        fence: active,
+        request,
+        assessment:
+          assessment?.ok && start.purpose !== "CUSTOM_QUIZ"
+            ? { ...start, count: assessment.value.questionCount }
+            : undefined,
+        assessmentLessonIds: assessment?.ok
+          ? assessment.value.lessonIds
+          : undefined,
+        replaceAttemptId: replaces,
+        random: input.random ?? Math.random,
+        now,
+        signal,
+        readFacts,
+        async loadPage(scope, cursor, abort) {
+          const page = await withDataRequestDeadline(
+            (deadline) => bank.getPage(scope, cursor, undefined, deadline),
+            DEFAULT_DATA_REQUEST_TIMEOUT_MS,
+            abort,
+          );
+          return page.ok &&
+            assessment?.ok &&
+            page.value.questionBankRevision !== assessment.value.revision
+            ? stale
+            : page;
+        },
+      });
+    }
+    const first = await prepare();
+    return !first.ok &&
+      first.reason === "CONTENT_VERSION_MISMATCH" &&
+      active.isCurrent()
+      ? prepare()
+      : first;
   }
 
   async function setBookmark(
@@ -473,30 +489,20 @@ export function createTargetQuizSession(input: {
       if (!reply.ok) return reply;
     } else {
       if (bookmarked) {
-        const state = await fresh(undefined, signal);
-        if (!state.ok) return state;
-        const revision = state.value.questionBankRevision;
-        if (!registry.resolveLesson(question.lessonId))
-          return { ok: false, reason: "CONTENT_NOT_FOUND" };
+        if (!online()) return offline;
         const scoped = await loadCompleteEligibleQuestionBank(
           { scopeType: "LESSON", scopeId: question.lessonId },
-          async (scope, cursor, abort) => {
-            const page = await withDataRequestDeadline(
+          (scope, cursor, abort) =>
+            withDataRequestDeadline(
               (deadline) => bank.getPage(scope, cursor, undefined, deadline),
               DEFAULT_DATA_REQUEST_TIMEOUT_MS,
               abort,
-            );
-            return page.ok && page.value.questionBankRevision !== revision
-              ? stale
-              : page;
-          },
+            ),
           signal,
         );
         if (!scoped.ok) return scoped;
         if (!scoped.value.some(({ id: known }) => known === id))
           return { ok: false, reason: "CONTENT_NOT_FOUND" };
-        const checked = await fresh(revision, signal);
-        if (!checked.ok) return checked;
       }
       const result = await setGuestQuizBookmark({
         db,
@@ -562,7 +568,18 @@ export function createTargetQuizSession(input: {
       signal,
       grade: (request, abort) =>
         online()
-          ? rpc.gradeGuest(request, expectation, abort)
+          ? rpc.gradeGuest(
+              request,
+              draft.purpose === "CUSTOM_QUIZ" ||
+                draft.assessmentVersion === null
+                ? null
+                : {
+                    purpose: draft.purpose,
+                    scopeId: draft.scope.scopeId,
+                    version: draft.assessmentVersion,
+                  },
+              abort,
+            )
           : Promise.resolve(offline),
     });
     if (!fence.isCurrent()) return cancelled;

@@ -108,9 +108,13 @@ export const messages = {
     "Chưa đọc được số câu hỏi. Vui lòng thử lại.",
     "Question counts are not available. Try again.",
   ],
-  catalogContentNotReady: [
-    "Nội dung chưa đồng bộ. Chưa thể bắt đầu.",
-    "Content is not ready. The quiz cannot start yet.",
+  catalogScopeUnavailable: [
+    "Phạm vi này chưa có trên ngân hàng câu hỏi.",
+    "This scope is not available in the Question Bank.",
+  ],
+  quizAssessmentChanged: [
+    "Câu hỏi hoặc bài kiểm tra đã thay đổi. Hãy tải lại hoặc bắt đầu lượt mới.",
+    "The questions or assessment changed. Refresh or start a new attempt.",
   ],
   catalogStale: [
     "Ngân hàng câu hỏi đã thay đổi. Hãy đọc lại dữ liệu.",
@@ -186,6 +190,17 @@ export const messages = {
   system: ["Theo hệ thống", "System"],
   search: ["Tìm kiếm chủ đề...", "Search topics..."],
   menu: ["Mở menu", "Open menu"],
+  toastRegion: ["Thông báo (Alt + T)", "Notifications (Alt + T)"],
+  toastClose: ["Đóng thông báo", "Dismiss notification"],
+  quizBookmarkFailed: [
+    "Chưa cập nhật được dấu trang. Hãy thử lại.",
+    "Could not update this bookmark. Try again.",
+  ],
+  quizOpenFailed: [
+    "Chưa mở được bài. Hãy thử lại.",
+    "Could not open this quiz. Try again.",
+  ],
+  quizReloadPage: ["Tải lại trang", "Reload page"],
   closeMenu: ["Đóng menu", "Close menu"],
   navigation: ["Khu vực website", "Website sections"],
   areaNav: ["Điều hướng khu vực", "Section navigation"],
@@ -638,6 +653,10 @@ export const messages = {
   ],
   quizOpenAttempt: ["Bắt đầu kiểm tra", "Start assessment"],
   quizResumeAttempt: ["Tiếp tục lượt đã lưu", "Resume saved attempt"],
+  quizPendingReadFailed: [
+    "Chưa thể xác minh trạng thái nộp bài. Tải lại trang để kiểm tra.",
+    "Submission status could not be verified. Reload the page to check.",
+  ],
   quizAttemptPending: [
     "Đang chờ xác nhận. Tiến độ chưa được cập nhật.",
     "Waiting for confirmation. This is not completed progress.",

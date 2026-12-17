@@ -139,7 +139,36 @@ assert_local_traffic_closed
 pg_as_owner -f - < supabase/ci/assert-final-security.sql
 [[ $(pg_as_owner -c "select count(*) from pg_catalog.pg_tables where schemaname in ('platform','private')") == 22 ]]
 printf 'Disposable cutover: 11 -> %s exact migrations, 22 app tables, direct DB available while REST/GraphQL/Auth are unreachable.\n' "$migration_count"
-cli stop
+# The production publication CLI requires the SQL connection itself to
+# report loopback, not a Docker NAT bridge. Give it a psql shim confined to
+# the named disposable container and that container's actual TCP port.
+internal_port="$(pg_as_owner -c 'show port;')"
+[[ $internal_port =~ ^[0-9]+$ ]]
+export TESTERLAB_BROWSER_INTERNAL_PORT="$internal_port"
+mkdir "$dir/bin"
+cat > "$dir/bin/psql" <<'PSQL'
+#!/usr/bin/env bash
+set -euo pipefail
+[[ ${TESTERLAB_BROWSER_DB_CONTAINER:-} =~ ^supabase_db_testerlab-browser-[a-z0-9]{8}$ ]]
+[[ ${PGHOST:-} == 127.0.0.1 && ${PGPORT:-} == "$TESTERLAB_BROWSER_INTERNAL_PORT" ]]
+[[ ${PGUSER:-} == postgres && ${PGDATABASE:-} == postgres ]]
+[[ $# -eq 3 && $1 == -XAtqw && $2 == -v && $3 == ON_ERROR_STOP=1 ]]
+exec docker exec --user postgres -i -e "PGPASSWORD=${PGPASSWORD:-}" -e "PGOPTIONS=${PGOPTIONS:-}" \
+  "$TESTERLAB_BROWSER_DB_CONTAINER" psql -h 127.0.0.1 -p "$PGPORT" -U postgres -d postgres "$@"
+PSQL
+chmod 700 "$dir/bin/psql"
+export PATH="$dir/bin:$PATH"
+
+# Exercise the importer while REST/Auth are still closed. Supabase local
+# background sessions can prevent TEMPLATE clones; discard only this job's
+# private stack afterward so the real Auth/browser lane starts empty again.
+(
+  cd website
+  TESTERLAB_DISPOSABLE_BANK_CI=1 \
+    TESTERLAB_PUBLISH_DB_URL="postgresql://postgres@127.0.0.1:$internal_port/postgres" \
+    node tests/fixtures/wc-int-01/smoke-question-bank-import.mjs
+)
+cli stop --no-backup
 # Exercise the pinned default Auth/PostgREST stack, including the gateway
 # and Auth email transport. Its own health checks must all pass.
 if ! cli start > "$dir/start.log" 2>&1; then
@@ -162,26 +191,6 @@ PYLOG
 fi
 verify_ledger
 pg_as_owner -c "notify pgrst, 'reload schema';"
-# The production publication CLI requires the SQL connection itself to
-# report loopback, not a Docker NAT bridge. Give it a psql shim confined to
-# the named disposable container and that container's actual TCP port.
-internal_port="$(pg_as_owner -c 'show port;')"
-[[ $internal_port =~ ^[0-9]+$ ]]
-export TESTERLAB_BROWSER_INTERNAL_PORT="$internal_port"
-mkdir "$dir/bin"
-cat > "$dir/bin/psql" <<'PSQL'
-#!/usr/bin/env bash
-set -euo pipefail
-[[ ${TESTERLAB_BROWSER_DB_CONTAINER:-} =~ ^supabase_db_testerlab-browser-[a-z0-9]{8}$ ]]
-[[ ${PGHOST:-} == 127.0.0.1 && ${PGPORT:-} == "$TESTERLAB_BROWSER_INTERNAL_PORT" ]]
-[[ ${PGUSER:-} == postgres && ${PGDATABASE:-} == postgres ]]
-[[ $# -eq 3 && $1 == -XAtqw && $2 == -v && $3 == ON_ERROR_STOP=1 ]]
-exec docker exec --user postgres -i -e "PGPASSWORD=${PGPASSWORD:-}" -e "PGOPTIONS=${PGOPTIONS:-}" \
-  "$TESTERLAB_BROWSER_DB_CONTAINER" psql -h 127.0.0.1 -p "$PGPORT" -U postgres -d postgres "$@"
-PSQL
-chmod 700 "$dir/bin/psql"
-export PATH="$dir/bin:$PATH"
-
 # Machine-readable local status includes other variables never passed on.
 # Only pass the disposable web publishable key and ordinary migration login.
 cli status --output json --override-name 'api.url=CI_API,db.url=CI_DB,auth.publishable_key=CI_PUBLIC_KEY' >"$dir/status.json" 2>"$dir/status.log"

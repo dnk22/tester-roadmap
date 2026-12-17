@@ -1,4 +1,4 @@
-# Engineering — Content Authoring Guide v1.15
+# Engineering — Content Authoring Guide v1.16
 
 ## 1. Purpose and publication
 
@@ -163,3 +163,19 @@ Follow [Practice UI Design System v1.0](../sources/specifications/content-archit
 ## Content Production Workflow v1.0 — scoped N01 delegation (PO 2026-12-16 ICT)
 
 Follow [LS-01–LS-07](../sources/specifications/n01-lesson-standardization.md) for this admitted N01 Lesson 02–06 batch. Supersedes Architect-commits-Summary-first wording only for this task: Mít may prepare candidate Knowledge Summaries from verified research, current approved objectives and the Golden Reference, internally verify and freeze knowledge, then elaborate MDX on the same feature branch. Formal PO/Architect knowledge and visual acceptance remains at joint review of all five in one PR. Lesson 01 Summary v2 and existing source unchanged; no changed knowledge scope/semantic version/assessment without separate PO decision. Internal Playbook and research/agent/QA reports live outside learner content and deployed artifacts. Follow PDF Pipeline v2.1 integrated validator, identity/version/locale and lazy download; no binary PDF or new global completeness gate. The method is reusable in separately authorized modules, not independent authoring authority.
+
+## PO-approved Content Production Workflow v2.0 (2026-12-16 ICT)
+
+Follow [CP-01–09 / CP-R01–12](../sources/specifications/content-architecture/content-production-workflow.md) in all separately admitted lessons. Required envelope and existing design system retained; body follows topic, not a fixed order or L01 outline. No forced length, heading/page/component quota or repeated example. Research mechanisms/prerequisites/relationships, instructional design, standalone Summary, semantic presentation/gap analysis and distinct Educational and Technical QA. Use AR roles and KG verification; maintain approved scope. N01 candidate Summary then MDX exception retained in same #42, five together under [LS v1.1](../sources/specifications/n01-lesson-standardization.md). No change to formal knowledge approval, runtime or publication. New reusable components only after justified proposal and explicit approval. Historical introduction/example wording does not require separate headings; approved outer order remains.
+
+## Question Production — PO-approved QP v1.0 (2026-12-17 ICT)
+
+Follow [QP index](../sources/specifications/content-architecture/question-production/README.md) and linked QP-01–06 standards for all explicitly admitted question authoring/refinement. Shared verified CP knowledge, taught lesson/objective alignment and no independent competing research. Canonical root question-bank/<domain>/<module>/<lesson>.json; existing schema, stable IDs/version, CA-03/06/08, SYNC-02 CLI and actual runtime contracts. Independent non-author educational QA and exact integrated technical/CI gates; no new engine/schema/validator. Existing separate PR/PO approval and guarded publication. Scope-specific evidence compact, no duplicate research notes or bank. This supersedes outdated CMS/physical-path examples only where conflicting with implemented and approved QI/QP rules; no hosted authority.
+
+## CP documentation organization v2.2 — 2026-12-17 ICT
+
+Use [Lesson Production index](../sources/specifications/content-architecture/lesson-production/README.md) and its role-specific standards for current CP assignments. This reorganizes the approved CP v2.1 rules and shared-knowledge amendment without changing CP-01–09, authoring requirements, existing approval exceptions, validation, or publication. The previous CP path remains a navigation entry and pinned historical revisions remain intact.
+
+## Practice Production — PO-approved PP v1.0 (2026-12-17 ICT)
+
+Use [PP index](../sources/specifications/content-architecture/practice-production/README.md) and role-specific standards for separately admitted Practice. Shared CP knowledge, skill/observable outcome first, realistic synthetic tasks, feedback before score, client-first sandbox and demand-driven feature reuse. Existing assessment methods and completion/persistence contracts unchanged: FE learning feedback does not confer server-verified AUTOMATIC results. IndexedDB may persist sandbox state; no learner SQL/code/HTTP against Supabase or server. Existing CA-04/ENG-03/PL and module delivery gates remain authoritative. No blanket retrofit, dependency, runtime change, new task or hosted authority.

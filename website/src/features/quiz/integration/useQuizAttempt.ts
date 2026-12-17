@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { notify } from "../../../components/ui/notify.ts";
+import { t } from "../../../i18n/messages.ts";
+import { quizAttemptMessage, endsQuizAssignment } from "./quizErrorMessage.ts";
 import type { Locale } from "../../../i18n/locales.ts";
 import { matchesHistory } from "./workspaceRoute.ts";
 import { isExactSelection } from "../../../utils/exactSelection.ts";
@@ -33,17 +36,36 @@ export function useQuizAttempt(
   locale: Locale,
 ) {
   const [view, setView] = useState<Current>();
-  const [busy, setBusy] = useState<"open" | "submit">();
-  const [error, setError] = useState<TargetDataError>();
+  const [busy, setBusy] = useState<"open" | "submit" | "reload">();
+  const [error, setOperationError] = useState<TargetDataError>();
+  const [terminal, setTerminal] = useState<{
+    attemptId: string;
+    reason: TargetDataError;
+  }>();
   const [persistFailed, setPersistFailed] = useState(false);
   const [outcome, setOutcome] = useState<Outcome>();
   const [pending, setPending] = useState<AccountView>();
-  const [available, setAvailable] = useState(false);
+  const [available, setAvailable] = useState<boolean>();
+  const opened = useRef(false);
+  function actionFailure(reason: TargetDataError, action: "open" | "submit") {
+    if (reason === "NETWORK_ERROR" || reason === "RATE_LIMITED") {
+      notify.error(t(quizAttemptMessage(reason), locale), "quiz-" + action);
+    } else setError(reason);
+  }
   const current = useRef<TargetQuizDraft>(undefined);
   const life = useRef<AbortController>(undefined);
   const write = useRef(Promise.resolve());
   const writeFailed = useRef(false);
   const running = useRef(false);
+
+  // Retiring an assignment and failing an operation are independent. A
+  // re-read of the same row (or failed restart) cannot make it editable.
+  function setError(reason: TargetDataError | undefined) {
+    const draft = current.current;
+    if (draft && reason && endsQuizAssignment(reason))
+      setTerminal({ attemptId: draft.attemptId, reason });
+    setOperationError(reason);
+  }
 
   function recoverable(draft: TargetQuizDraft | null) {
     if (!draft) return;
@@ -55,13 +77,32 @@ export function useQuizAttempt(
     const controller = new AbortController();
     life.current = controller;
     if (!("resumeOnly" in start))
-      void session.read(start).then((result) => {
-        if (controller.signal.aborted || !session.fence.isCurrent()) return;
-        if (!result.ok) setError(result.reason);
-        else setAvailable(Boolean(result.value));
-      });
+      void session
+        .read(start)
+        .then((result) => {
+          if (
+            controller.signal.aborted ||
+            !session.fence.isCurrent() ||
+            opened.current
+          )
+            return;
+          if (!result.ok) setError(result.reason);
+          setAvailable(result.ok && Boolean(result.value));
+        })
+        .catch(() => {
+          if (
+            controller.signal.aborted ||
+            !session.fence.isCurrent() ||
+            opened.current
+          )
+            return;
+          setError("INTERNAL_ERROR");
+          setAvailable(false);
+        });
     return () => {
       controller.abort();
+      if (start.purpose !== "CUSTOM_QUIZ") notify.dismiss("quiz-open");
+      notify.dismiss("quiz-submit");
     };
   }, [session, start]);
 
@@ -125,6 +166,8 @@ export function useQuizAttempt(
   async function open(replaces?: string, resumeAttemptId?: string) {
     if (running.current || !active()) return;
     running.current = true;
+    opened.current = true;
+    notify.dismiss("quiz-open");
     setBusy("open");
     setError(undefined);
     try {
@@ -160,7 +203,9 @@ export function useQuizAttempt(
           setError(result.reason);
           return;
         }
-        setError(result.reason);
+        if (start.purpose === "CUSTOM_QUIZ" || resumeAttemptId)
+          setError(result.reason);
+        else actionFailure(result.reason, "open");
         if (result.reason === "ALREADY_SUBMITTED") {
           const found = current.current
             ? ({ ok: true, value: current.current } as const)
@@ -198,21 +243,31 @@ export function useQuizAttempt(
             active() &&
             old.ok &&
             (!expected || old.value?.attemptId === expected)
-          )
+          ) {
             recoverable(old.value);
+            setError(result.reason);
+          }
         }
         return;
       }
       writeFailed.current = false;
       setPersistFailed(false);
       setOutcome(undefined);
+      setTerminal(undefined);
       setPending(undefined);
       recoverable(result.value);
     } catch {
-      if (active()) setError("NETWORK_ERROR");
+      if (active()) {
+        if (start.purpose === "CUSTOM_QUIZ" || resumeAttemptId)
+          setError("NETWORK_ERROR");
+        else actionFailure("NETWORK_ERROR", "open");
+      }
     } finally {
       running.current = false;
-      if (active()) setBusy(undefined);
+      if (active()) {
+        setAvailable((previous) => previous ?? false);
+        setBusy(undefined);
+      }
     }
   }
 
@@ -257,40 +312,53 @@ export function useQuizAttempt(
 
   async function reload() {
     if (!active() || running.current || !current.current) return;
-    await write.current;
-    const last = current.current;
-    const restored = await session.readExact(last.draftKey);
-    if (!active()) return;
-    if (!restored.ok) {
-      setError(restored.reason);
-      return;
-    }
-    if (restored.value?.attemptId !== last.attemptId) {
-      const detail = await session.historyDetail(
-        last.attemptId,
-        life.current?.signal,
-      );
-      if (!active()) return;
+    const controller = life.current;
+    const stillHere = () => controller === life.current && active();
+    running.current = true;
+    setBusy("reload");
+    try {
+      await write.current;
+      if (!stillHere()) return;
+      const last = current.current;
+      const restored = await session.readExact(last.draftKey);
+      if (!stillHere()) return;
+      if (!restored.ok) {
+        setError(restored.reason);
+        return;
+      }
+      if (restored.value?.attemptId !== last.attemptId) {
+        const detail = await session.historyDetail(
+          last.attemptId,
+          life.current?.signal,
+        );
+        if (!stillHere()) return;
+        writeFailed.current = false;
+        setPersistFailed(false);
+        setError(undefined);
+        setOutcome(
+          detail.ok
+            ? { kind: "history", data: detail.value }
+            : { kind: "unverified" },
+        );
+        return;
+      }
+
       writeFailed.current = false;
       setPersistFailed(false);
       setError(undefined);
-      setOutcome(
-        detail.ok
-          ? { kind: "history", data: detail.value }
-          : { kind: "unverified" },
-      );
-      return;
+      recoverable(restored.value);
+    } catch {
+      if (stillHere()) setError("INTERNAL_ERROR");
+    } finally {
+      running.current = false;
+      if (stillHere()) setBusy(undefined);
     }
-
-    writeFailed.current = false;
-    setPersistFailed(false);
-    setError(undefined);
-    recoverable(restored.value);
   }
 
   async function submit(request?: Submit) {
     if (!active() || running.current) return undefined;
     running.current = true;
+    notify.dismiss("quiz-submit");
     setBusy("submit");
     setError(undefined);
     try {
@@ -355,7 +423,11 @@ export function useQuizAttempt(
           );
           return undefined;
         }
-        if (!result.ok) setError(result.reason);
+        if (!result.ok) {
+          if (persisted.value.submissionState === "EDITING")
+            actionFailure(result.reason, "submit");
+          else setError(result.reason);
+        }
       }
     } catch {
       if (active()) {
@@ -469,6 +541,10 @@ export function useQuizAttempt(
     view,
     busy,
     error,
+    terminal:
+      terminal && terminal.attemptId === view?.draft.attemptId
+        ? terminal.reason
+        : undefined,
     outcome,
     available,
     pending,

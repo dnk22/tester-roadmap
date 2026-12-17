@@ -1,0 +1,20 @@
+# Question Educational QA v1.0 — QP-04
+
+Independent AR-06 non-author gate. Read actual pinned CP Lesson/objectives, blueprint, bank and [Question Quality](question-quality-standard.md). Solve without relying on authored key first where practical; compare exact expected answers; verify disputed material claims with KG and approved sources. Review every new/revised item and retained items when full-bank audit required, then overall coverage/duplicates. A score alone cannot accept material issues.
+
+| ID | Review criterion |
+| --- | --- |
+| QED-01 | Factual accuracy and conditions, independently verified where needed |
+| QED-02 | Traceable alignment to approved learning objective |
+| QED-03 | Solvable using taught knowledge and supplied data; no hidden prerequisites |
+| QED-04 | Clear unambiguous stem, complete conditions and selection instructions |
+| QED-05 | One definitive single key or exact multiple correct set; no alternative valid answer |
+| QED-06 | Plausible distractors reflect misunderstandings, not giveaways/tricks |
+| QED-07 | Explanation teaches reasoning and corrects important misconceptions |
+| QED-08 | Cognitive demand as intended; authentic transfer rather than wording alone |
+| QED-09 | Difficulty appropriate for target audience and actual demand |
+| QED-10 | Essential objective coverage, no redundant paraphrases or repeated answer patterns |
+| QED-11 | Natural VI/technical terms; equivalent current-version EN if present |
+| QED-12 | Credible realistic context, verified relevant references, no unsupported evidence or plagiarism |
+
+Findings: question ID, lesson revision, QED criterion, severity/impact, observed vs expected, supporting section/source/reasoning, proposed correction, owner and retest status. Wrong/ambiguous key, material factual error, unlearned required knowledge, harmful unsupported inference or missing required coverage block affected acceptance; fix and independently retest. Other findings triage with evidence; report unresolved risk and limits. If non-author reviewer unavailable, report NOT_RUN and request PO resolution; no false independent PASS. Compact reviewed ID coverage and findings/resolution report enough; no mandatory exhaustive essay for every passing item. Mít reviews evidence, AR-08 integrated review and PO acceptance remain.

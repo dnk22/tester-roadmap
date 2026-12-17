@@ -1,0 +1,125 @@
+name: Guarded DEV database migration
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [plan, apply]
+        default: plan
+      revision:
+        description: Exact current merged dev commit
+        type: string
+        required: true
+      approved_plan:
+        description: Reviewed plan SHA-256 (apply only)
+        type: string
+      change_class:
+        description: Classification (apply only; breaking changes are not supported)
+        type: choice
+        options: ["", compatible-additive]
+        default: ""
+      recovery_id:
+        description: Verified recovery checkpoint reference (apply only)
+        type: string
+      writer_barrier_id:
+        description: Verified writer and traffic barrier reference (apply only)
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: testerlab-dev-writer
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: github.repository == 'dnk22/tester-roadmap' && github.ref == 'refs/heads/dev' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          package-manager-cache: false
+      - name: Verify revision, required CI, and environment protection
+        env: &preflight-inputs
+          REQUESTED_REVISION: ${{ inputs.revision }}
+          MODE: ${{ inputs.mode }}
+          PLAN: ${{ inputs.approved_plan }}
+          CHANGE_CLASS: ${{ inputs.change_class }}
+          RECOVERY: ${{ inputs.recovery_id }}
+          BARRIER: ${{ inputs.writer_barrier_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: node supabase/ci/dev-migration-github.mjs
+
+  migration:
+    needs: preflight
+    if: github.repository == 'dnk22/tester-roadmap' && github.ref == 'refs/heads/dev' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: testerlab-dev-migration
+    env:
+      CHECK_ENVIRONMENT_APPROVAL: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          package-manager-cache: false
+      - name: Set up pinned migration tools without DEV credentials
+        run: |
+          set -euo pipefail
+          prefix="$RUNNER_TEMP/testerlab-migration-tools"
+          npm install --prefix "$prefix" --no-save --no-audit --no-fund supabase@3.6.0
+          test "$("$prefix/node_modules/.bin/supabase" --version)" = 3.6.0
+          command -v psql >/dev/null
+          printf '%s\n' "$prefix/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Revalidate all prerequisites after the environment approval wait
+        env: *preflight-inputs
+        run: node supabase/ci/dev-migration-github.mjs
+      - name: Run guarded DEV migration command
+        env:
+          MODE: ${{ inputs.mode }}
+          REQUESTED_REVISION: ${{ inputs.revision }}
+          PLAN: ${{ inputs.approved_plan }}
+          CHANGE_CLASS: ${{ inputs.change_class }}
+          RECOVERY: ${{ inputs.recovery_id }}
+          BARRIER: ${{ inputs.writer_barrier_id }}
+          SUPABASE_DEV_DB_URL: ${{ secrets.SUPABASE_DEV_DB_URL }}
+          SUPABASE_DEV_POOLER_HOST: ${{ vars.SUPABASE_DEV_POOLER_HOST }}
+          SUPABASE_DEV_CA_PEM: ${{ vars.SUPABASE_DEV_CA_PEM }}
+          TESTERLAB_DEV_MIGRATIONS_ENABLED: ${{ vars.TESTERLAB_DEV_MIGRATIONS_ENABLED }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$SUPABASE_DEV_DB_URL" || -z "$SUPABASE_DEV_POOLER_HOST" || -z "$SUPABASE_DEV_CA_PEM" ]]; then
+            echo 'Protected DEV database configuration is missing.' >&2
+            exit 1
+          fi
+          if [[ "$MODE" == apply && "$TESTERLAB_DEV_MIGRATIONS_ENABLED" != true ]]; then
+            echo 'DEV migration apply is disabled.' >&2
+            exit 1
+          fi
+          test "$(git rev-parse HEAD)" = "$REQUESTED_REVISION"
+          test "$(git ls-remote --exit-code https://github.com/dnk22/tester-roadmap.git refs/heads/dev)" = "$(printf '%s\trefs/heads/dev' "$REQUESTED_REVISION")"
+          umask 077
+          SUPABASE_DEV_CA_FILE=$(mktemp "$RUNNER_TEMP/testerlab-dev-ca.XXXXXXXX")
+          export SUPABASE_DEV_CA_FILE
+          trap 'rm -f -- "$SUPABASE_DEV_CA_FILE"' EXIT
+          printf '%s\n' "$SUPABASE_DEV_CA_PEM" > "$SUPABASE_DEV_CA_FILE"
+          unset SUPABASE_DEV_CA_PEM
+          args=(--mode "$MODE" --revision "$REQUESTED_REVISION")
+          if [[ "$MODE" == apply ]]; then
+            args+=(--approved-plan "$PLAN" --change-class "$CHANGE_CLASS" --recovery-id "$RECOVERY" --writer-barrier-id "$BARRIER")
+          fi
+          node supabase/ci/dev-migrate.mjs "${args[@]}"

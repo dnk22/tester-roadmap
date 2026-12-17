@@ -299,10 +299,11 @@ try {
       baselineManifest.contentDigest,
     );
     assert.equal(bank.status(), 200);
-    assert.equal(
-      bank.request().postDataJSON().p_expected_content_digest,
-      baselineManifest.contentDigest,
-    );
+    assert.deepEqual(bank.request().postDataJSON(), {
+      p_scope: { scopeType: "GLOBAL", scopeId: "global" },
+      p_cursor: null,
+      p_limit: 100,
+    });
     assert.equal(
       (await page.request.get(preview.url + "/en/learn/newbie/")).status(),
       404,

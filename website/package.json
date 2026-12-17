@@ -19,7 +19,8 @@
     "verify:artifact": "node scripts/verify-target-artifact.mjs",
     "content:manifest": "node scripts/content/generate-manifest.mjs",
     "content:sync": "node scripts/content/publication.mjs manifest",
-    "questions:import": "node scripts/content/publication.mjs bank",
+    "questions:validate": "node scripts/content/questions.mjs validate",
+    "questions:import": "node scripts/content/questions.mjs import",
     "smoke:canonical": "node tests/fixtures/canonical-site/smoke.mjs",
     "smoke:quiz-catalog": "node tests/fixtures/quiz-catalog/smoke.mjs",
     "smoke:practice-catalog": "node tests/fixtures/practice-catalog/smoke.mjs",
@@ -45,6 +46,7 @@
     "react-dom": "19.3.1",
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",
+    "sonner": "2.0.8",
     "unified": "11.0.5",
     "zustand": "5.1.0"
   },

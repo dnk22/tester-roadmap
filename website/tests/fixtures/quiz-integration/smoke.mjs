@@ -84,16 +84,14 @@ try {
     await page.route(preview.url + "/rest/v1/rpc/**", async (route) => {
       const call = new URL(route.request().url()).pathname.split("/").at(-1);
       const body = route.request().postDataJSON();
-      if (catalogOffline && call === "get_content_registry_state")
+      assert.notEqual(call, "get_content_registry_state");
+      assert.ok(
+        !Object.keys(body).some((key) => key.startsWith("p_expected_")),
+      );
+      if (catalogOffline && call === "get_question_bank_summary")
         return route.abort("failed");
       let payload;
-      if (call === "get_content_registry_state")
-        payload = {
-          schemaVersion: 1,
-          contentDigest: "1".repeat(64),
-          questionBankRevision: version,
-        };
-      else if (call === "get_published_questions") {
+      if (call === "get_published_questions") {
         bankCalls++;
         payload = {
           questionBankRevision: version,
@@ -106,6 +104,16 @@ try {
         payload = {
           questionBankRevision: version,
           total: items.length,
+          assessment:
+            scopeType === "LESSON"
+              ? {
+                  version: 1,
+                  questionCount: 1,
+                  lessonIds: [body.p_scope.scopeId],
+                }
+              : scopeType === "MODULE"
+                ? { version: 1, questionCount: 2, lessonIds }
+                : null,
           groups:
             scopeType === "GLOBAL"
               ? [{ scopeId: "stable-topic-id", count: items.length }]
@@ -212,6 +220,24 @@ try {
     };
     const submit = () =>
       page.getByRole("button", { name: "Nộp bài", exact: true }).click();
+    const frozenGeometry = (target) =>
+      target.locator(".quiz-workspace").evaluate((workspace) => {
+        const frame = workspace.getBoundingClientRect();
+        return [".quiz-question-header", ".quiz-footer-actions"].map(
+          (selector) => {
+            const box = workspace
+              .querySelector(selector)
+              .getBoundingClientRect();
+            return [
+              box.left,
+              box.top - frame.top,
+              box.width,
+              box.height,
+              frame.height,
+            ];
+          },
+        );
+      });
     const quizzed = () =>
       page.getByRole("heading", { name: "Kết quả bài kiểm tra" }).waitFor();
     const pick = (id = "a") =>
@@ -315,6 +341,10 @@ try {
     await submit();
     await page.getByRole("button", { name: "Thử nộp lại" }).waitFor();
     assert.equal(gradeCalls, 0);
+    await lessonBox
+      .getByText("Câu trả lời đã lưu. Kết nối mạng để thử nộp lại.")
+      .waitFor();
+    assert.equal(await lessonBox.getByRole("alert").count(), 0);
     assert.deepEqual(await table(page, "guestLessonProgress"), []);
     const frozen = (await table(page, "quizDrafts")).find(
       ({ purpose }) => purpose === "LESSON_QUIZ",
@@ -353,9 +383,14 @@ try {
     gradeGate = new Promise((resolve) => {
       releaseGrade = resolve;
     });
+    const pendingGuest = await frozenGeometry(page);
     try {
       await page.getByRole("button", { name: "Thử nộp lại" }).click();
       await lessonBox.locator(".quiz-submit-overlay").waitFor();
+      assert.deepEqual(await frozenGeometry(page), pendingGuest);
+      await lessonBox
+        .locator(".quiz-attempt-state [aria-busy=true] [data-button-spinner]")
+        .waitFor();
       assert.equal(
         await lessonBox.locator(".quiz-layout").getAttribute("inert"),
         "",
@@ -996,6 +1031,61 @@ try {
     await page.getByText("Lượt này không còn hiệu lực.").waitFor();
     assert.equal(await page.locator(".quiz-option").count(), 0);
     assert.equal(bankCalls, bankBeforeExpiry);
+    // Expiry during an edit is a durable lock, even after a double Reload.
+    await page.clock.setFixedTime(new Date(afterRetire.expiresAt - 60000));
+    await page.goto(preview.url + reading);
+    await ready();
+    await lessonBox.scrollIntoViewIfNeeded();
+    await lessonBox
+      .getByRole("button", { name: "Tiếp tục lượt đã lưu" })
+      .click();
+    const firstAnswer = lessonBox.locator(".quiz-option input").first();
+    await firstAnswer.waitFor({ state: "attached" });
+    await page.clock.setFixedTime(new Date(afterRetire.expiresAt + 1));
+    await firstAnswer.check();
+    const readAgain = lessonBox.getByRole("button", {
+      name: "Đọc lại bản nháp",
+    });
+    await readAgain.evaluate((button) => {
+      if (!(button instanceof HTMLButtonElement))
+        throw new Error("Draft recovery must remain a native button.");
+      button.click();
+      button.click();
+    });
+    await readAgain.waitFor({ state: "detached" });
+    const ended = lessonBox.getByText("Lượt này không còn hiệu lực.");
+    assert.ok(await ended.isVisible());
+    assert.ok(await firstAnswer.isDisabled());
+    assert.ok(await restart.isEnabled());
+    // A network error on replacement must not unlock the expired EDITING
+    // assignment, lose the only recovery action, or allocate another draft.
+    await page.clock.setFixedTime(new Date(afterRetire.expiresAt + 1));
+    await page.goto(preview.url + reading);
+    await ready();
+    await lessonBox.scrollIntoViewIfNeeded();
+    await lessonBox
+      .getByRole("button", { name: "Tiếp tục lượt đã lưu" })
+      .click();
+    await ended.waitFor();
+    await page.evaluate(() => localStorage.setItem("fixture-offline", "1"));
+    await restart.click();
+    await page
+      .locator('[data-sonner-toast][data-type="error"]')
+      .filter({ hasText: "Cần kết nối mạng" })
+      .waitFor();
+    assert.ok(await ended.isVisible());
+    assert.ok(await restart.isEnabled());
+    assert.ok(
+      await lessonBox.locator(".quiz-option input").first().isDisabled(),
+    );
+    assert.equal(
+      (await table(page, "quizDrafts")).find(
+        (row) => row.draftKey === afterRetire.draftKey,
+      )?.attemptId,
+      afterRetire.attemptId,
+    );
+    assert.equal(bankCalls, bankBeforeExpiry);
+    await page.evaluate(() => localStorage.removeItem("fixture-offline"));
     const accountContext = await browser.newContext({
       viewport: { width: 320, height: 720 },
     });
@@ -1006,8 +1096,11 @@ try {
     account.on("pageerror", (error) => errors.push(String(error)));
     let fixed;
     let creation = 0;
+    let rejectedCustomId;
+    let customFixed;
     let restore = 0;
     let submitted = 0;
+    const accountGate = Promise.withResolvers();
     await account.route(preview.url + "/rest/v1/**", async (route) => {
       const path = new URL(route.request().url());
       const call = path.pathname.split("/").at(-1);
@@ -1016,18 +1109,69 @@ try {
           ? route.request().postDataJSON()
           : null;
       let reply;
-      if (call === "get_content_registry_state") {
+      assert.notEqual(call, "get_content_registry_state");
+      assert.ok(
+        !Object.keys(body ?? {}).some((key) => key.startsWith("p_expected_")),
+      );
+      if (
+        call === "get_question_bank_summary" &&
+        body.p_scope.scopeType === "GLOBAL"
+      ) {
+        const total = rejectedCustomId ? 6 : 12;
         reply = {
-          schemaVersion: 1,
-          contentDigest: "1".repeat(64),
-          questionBankRevision: "1",
+          total,
+          questionBankRevision: rejectedCustomId ? "2" : "1",
+          assessment: null,
+          groups: [{ scopeId: "stable-topic-id", count: total }],
         };
+      } else if (call === "get_question_bank_summary") {
+        assert.deepEqual(body, {
+          p_scope: { scopeType: "LESSON", scopeId: "stable-first" },
+        });
+        reply = {
+          questionBankRevision: "1",
+          total: byScope(body.p_scope).length,
+          groups: [],
+          assessment: {
+            version: 1,
+            questionCount: 1,
+            lessonIds: ["stable-first"],
+          },
+        };
+      } else if (
+        call === "create_quiz_assignment" &&
+        body.p_request.purpose === "CUSTOM_QUIZ"
+      ) {
+        assert.equal(body.p_request.mode, "RANDOM");
+        if (body.p_request.count === 10) {
+          rejectedCustomId = body.p_attempt_id;
+          return route.fulfill({
+            status: 400,
+            json: { code: "P0001", message: "INSUFFICIENT_QUESTIONS" },
+          });
+        }
+        assert.equal(body.p_request.count, 5);
+        assert.ok(rejectedCustomId && body.p_attempt_id !== rejectedCustomId);
+        customFixed = {
+          ...fixed,
+          attemptId: body.p_attempt_id,
+          purpose: "CUSTOM_QUIZ",
+          scope: { scopeType: "GLOBAL", scopeId: "global" },
+          assessmentVersion: null,
+          questions: questions.slice(0, 5).map((q) => ({
+            ...fixed.questions[0],
+            questionId: q.id,
+            content: q.content,
+          })),
+        };
+        reply = customFixed;
       } else if (call === "create_quiz_assignment") {
         creation++;
         assert.equal(creation, 1);
         assert.deepEqual(body.p_request, {
           purpose: "LESSON_QUIZ",
           lessonId: "stable-first",
+          assessmentVersion: 1,
         });
         const now = Date.now();
         const q = questions[0];
@@ -1053,6 +1197,13 @@ try {
         };
         return route.abort("failed");
       } else if (call === "get_quiz_assignment") {
+        if (body.p_attempt_id === rejectedCustomId)
+          return route.fulfill({
+            status: 400,
+            json: { code: "P0001", message: "NOT_FOUND" },
+          });
+        if (body.p_attempt_id === customFixed?.attemptId)
+          return route.fulfill({ json: customFixed });
         restore++;
         if (body.p_attempt_id === replayDraft.attemptId)
           return route.fulfill({
@@ -1069,6 +1220,7 @@ try {
         reply = [];
       } else if (call === "submit_quiz") {
         submitted++;
+        await accountGate.promise;
         assert.equal(body.p_attempt_id, fixed.attemptId);
         assert.deepEqual(body.p_answers, [
           { questionId: questions[0].id, selectedAnswerIds: ["a"] },
@@ -1117,7 +1269,7 @@ try {
     await accountReady();
     await startAccount();
     await account
-      .getByRole("alert")
+      .locator('[data-sonner-toast][data-type="error"]')
       .filter({ hasText: "Cần kết nối mạng" })
       .waitFor();
     await account.reload();
@@ -1149,10 +1301,17 @@ try {
       await account.locator('.quiz-option input[value="a"]').isDisabled(),
       true,
     );
-    await account.evaluate(() => {
-      localStorage.removeItem("fixture-offline");
-      document.dispatchEvent(new Event("fixture-online"));
-    });
+    const pendingAccount = await frozenGeometry(account);
+    try {
+      await account.evaluate(() => {
+        localStorage.removeItem("fixture-offline");
+        document.dispatchEvent(new Event("fixture-online"));
+      });
+      await account.locator(".quiz-submit-overlay").waitFor();
+      assert.deepEqual(await frozenGeometry(account), pendingAccount);
+    } finally {
+      accountGate.resolve();
+    }
     await account
       .getByRole("heading", { name: "Kết quả bài kiểm tra" })
       .waitFor();
@@ -1193,13 +1352,41 @@ try {
     assert.equal(creation, 1);
     assert.equal(restore, 2);
     assert.equal(submitted, 1);
+    const startCustom = account.getByRole("button", {
+      name: "Bắt đầu ôn tập",
+      exact: true,
+    });
+    const openGlobal = async () => {
+      await account.goto(preview.url + "/quizzes/workspace/?mode=RANDOM");
+      await account.locator('body[data-fixture-ready="1"]').waitFor();
+    };
+    await openGlobal();
+    await account.locator('input[name="count"][value="10"]').check();
+    await startCustom.click();
+    await account
+      .getByText("Không đủ câu hỏi cho số câu đã chọn.", { exact: true })
+      .first()
+      .waitFor();
+    assert.ok(rejectedCustomId);
+    assert.equal(
+      (await table(account, "quizDrafts")).some(
+        ({ request }) => request?.attemptId === rejectedCustomId,
+      ),
+      false,
+    );
+    await openGlobal();
+    await account.locator('input[name="count"][value="5"]').check();
+    await startCustom.click();
+    await account.locator('.quiz-option input[value="a"]').first().waitFor();
+    assert.ok(customFixed && customFixed.questions.length === 5);
+    assert.notEqual(customFixed.attemptId, rejectedCustomId);
     assert.deepEqual(errors, []);
     await accountContext.close();
 
     console.log(
       "PASS " +
         (development ? "dev" : "preview") +
-        ": three canonical Quiz purposes, existing Markdown, real IndexedDB Guest draft/offline/commit, bookmark and bounded history; Account lost create ACK uses same ID after reload, immutable offline queue/reload and confirmed replay (simulated loopback wire).",
+        ": three canonical Quiz purposes, existing Markdown, real IndexedDB Guest draft/offline/commit, bookmark and bounded history; Account lost create ACK uses same ID after reload, immutable offline queue/reload confirmed replay, and lower-count retry after a definitive Account rejection (simulated loopback wire).",
     );
   } finally {
     await browser.close();

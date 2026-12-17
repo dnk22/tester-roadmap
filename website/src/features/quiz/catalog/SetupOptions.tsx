@@ -28,6 +28,7 @@ type Props = {
   mode: QuizMode;
   onMode: (mode: QuizMode) => void;
   disabled: boolean;
+  countsDisabled: boolean;
   counts: ReturnType<typeof catalogCountChoices>;
   onCount: (count: CatalogCount) => void;
 };
@@ -37,6 +38,7 @@ export function SetupOptions({
   mode,
   onMode,
   disabled,
+  countsDisabled,
   counts,
   onCount,
 }: Props) {
@@ -68,7 +70,7 @@ export function SetupOptions({
         ))}
       </fieldset>
       {counts.marks.length > 0 && (
-        <fieldset className="qs-counts">
+        <fieldset className="qs-counts" disabled={countsDisabled}>
           <legend>{t("questionTotal", locale)}</legend>
           {counts.marks.map((mark) => (
             <label key={mark}>
