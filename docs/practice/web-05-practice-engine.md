@@ -1,5 +1,14 @@
 # WEB-05 — ENG-03 Practice Engine v1.1
 
+<!-- docs-graph -->
+```json
+{
+  "id": "WEB-05-PRACTICE-ENGINE",
+  "kind": "specification"
+}
+```
+<!-- /docs-graph -->
+
 Date: 2026-12-12. PO approves PE01–PE24, including three reusable real practice features aligned with agreed Newbie/Foundation module coverage rather than disposable demo components. ENG-03 DESIGN COMPLETE. PO additionally approves WC01–26 and sequential Stage A execution of WEB-05.1–.4 (2026-12-13 ICT); bounded sections below. WEB-05.5–.8 remain DRAFT. No official curriculum publication before WEB-06 acceptance, no hosted DB mutation or PROD release. Follow CA-04 PRA01–35, CA-05/06/07/08, Product Terminology, ENG-01/02 and BE-02.
 
 ## 1. Architecture and product boundaries

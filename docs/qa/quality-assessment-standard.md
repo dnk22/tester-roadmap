@@ -1,5 +1,14 @@
 # QA-PATROL — Quality assessment domains
 
+<!-- docs-graph -->
+```json
+{
+  "id": "QA-QUALITY-ASSESSMENT",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Non-exhaustive prompts for product quality, not mandatory checks per session or a closed taxonomy. Agent may discover any user-relevant issue.
 
 | ID | Domain | Illustrative questions |

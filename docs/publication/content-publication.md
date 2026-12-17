@@ -1,5 +1,14 @@
 # CA-07 — Content Publication Pipeline v0.2
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CONTENT-PUBLICATION",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Date: 2026-12-12. PO approved PUB01–PUB20. Logical publication policy only; CONTENT-ARCH remains DRAFT for execution. See CA-02/03/04/05/06 and [Development Workflow](../workflows/development/development-workflow.md). No implementation, hosted database mutation, official authoring or release authority.
 
 ## Sources and generated manifest

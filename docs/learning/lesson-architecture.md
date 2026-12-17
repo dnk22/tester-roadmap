@@ -1,5 +1,14 @@
 # CA-02.4 — Lesson Architecture v0.4
 
+<!-- docs-graph -->
+```json
+{
+  "id": "LESSON-ARCHITECTURE",
+  "kind": "specification"
+}
+```
+<!-- /docs-graph -->
+
 Date: 2026-12-12. PO approved LES01–LES15 with amendments to interleaved explanation/illustration and bilingual terminology. Design only; CONTENT-ARCH remains DRAFT for execution. Applies to Newbie and Foundation first, reusable for later domains. Follow [Content Hierarchy](../architecture/content/content-hierarchy.md), [Content Metadata](../architecture/content/content-metadata.md), [Navigation & Routing](../architecture/content/navigation-routing.md), [Product Terminology](../architecture/content/product-terminology.md), and [Learning Content Framework](../curriculum/learning-content-framework.md).
 
 ## 1. Page structure

@@ -1,5 +1,14 @@
 # QA-PATROL v2.0 — Workflow QA-01–07
 
+<!-- docs-graph -->
+```json
+{
+  "id": "QA-WORKFLOW",
+  "kind": "workflow"
+}
+```
+<!-- /docs-graph -->
+
 PO-approved standing patrol, not a product implementation task. Mít sole parent owner and register writer. One bounded session at each approved slot, or manual QA-PATROL without overlap. Use current origin/dev and actual Hosted DEV READY revision.
 
 | ID | Stage | Output |

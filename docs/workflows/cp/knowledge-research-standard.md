@@ -1,5 +1,18 @@
 # Knowledge Research Standard — CP-01 / CP-02
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CP-KNOWLEDGE",
+  "kind": "standard",
+  "related": [
+    "QP-INDEX",
+    "PP-INDEX"
+  ]
+}
+```
+<!-- /docs-graph -->
+
 CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules carried forward from PO-approved CP v2.1 and its shared-knowledge amendment; no new content, component, publication or execution authority. Read [CP index](README.md) and the admitted task scope.
 
 ## Standing rule

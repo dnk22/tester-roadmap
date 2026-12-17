@@ -1,5 +1,14 @@
 # QA-PATROL — Agent competency and autonomy
 
+<!-- docs-graph -->
+```json
+{
+  "id": "QA-AGENT-COMPETENCY-PROFILES",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Reuse AR-01–08 and MA v1.3; no separate teams, new role registry, fixed agent count, new Dot or nested delegation. Mít selects useful roles/instances and may run bounded solo fallback when actual authorized child/browser capacity is unavailable. Delegation preferred where supported, not invented.
 
 | Role | Patrol specialization |

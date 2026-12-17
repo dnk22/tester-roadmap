@@ -1,5 +1,14 @@
 # CA-08 — Content Validation & Acceptance v0.2
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CA-08",
+  "kind": "policy"
+}
+```
+<!-- /docs-graph -->
+
 Date: 2026-12-12. PO approved VAL01–VAL20. Logical quality policy only. PO additionally selected Newbie / N01 Computer & Operating Systems as first implementation and content slice. The slice plan and physical contracts must be reviewed and explicitly approved before execution. CONTENT-ARCH remains DRAFT for execution; no hosted mutation, application code, authoring or release authority.
 
 ## Five quality gates

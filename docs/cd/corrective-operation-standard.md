@@ -1,5 +1,14 @@
 # CD — Operation, Feature First and handoff
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CD-OPERATION",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Use existing 30-minute Development Intake only. No extra CD schedule, Dot or 06:00 corrective slot. QA-PATROL 00:00/06:00/12:00/18:00 ICT policy unchanged, no overlap with active implementation or patrol. Git is not actual scheduler configuration.
 
 ## Intake order

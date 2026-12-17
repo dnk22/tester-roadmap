@@ -1,5 +1,14 @@
 # TesterLab — Backend Architecture decision v1.3
 
+<!-- docs-graph -->
+```json
+{
+  "id": "BACKEND-ARCHITECTURE",
+  "kind": "specification"
+}
+```
+<!-- /docs-graph -->
+
 PO decision 2026-12-11. Architecture direction approved; BE-01 auth foundation is integrated; BE-02 User Data Foundation v1.2 is INTEGRATED. PO approved target-runtime finalization via BE-02.10 on 2026-12-12. Later milestones require detailed specs and explicit APPROVED task records.
 
 - Supabase PostgreSQL, Auth, Data API and Edge Functions; retain Astro/Starlight/React static FE. Separate free DEV/PROD projects; local CLI/Docker. No paid service without PO approval.

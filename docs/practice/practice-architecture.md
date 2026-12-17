@@ -1,5 +1,14 @@
 # CA-04 — Practice Architecture v0.2
 
+<!-- docs-graph -->
+```json
+{
+  "id": "PRACTICE-ARCHITECTURE",
+  "kind": "specification"
+}
+```
+<!-- /docs-graph -->
+
 Date: 2026-12-12. PO approved PRA01–PRA35, including component-driven, feature-first source organization. Design only; CONTENT-ARCH remains DRAFT for implementation. CA-03 and CA-05 unchanged.
 
 ## Product contract

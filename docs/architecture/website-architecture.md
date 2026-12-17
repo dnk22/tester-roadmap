@@ -1,5 +1,14 @@
 # Website Architecture v1.1
 
+<!-- docs-graph -->
+```json
+{
+  "id": "WEBSITE-ARCHITECTURE",
+  "kind": "specification"
+}
+```
+<!-- /docs-graph -->
+
 **TesterLab | Specification đã chốt | 11/12/2026**
 
 > **Applicability notice (2026-12-12):** Historical WEB-01/02 baseline. Later BE-01/BE-02/BE-02.10 approved specifications and Implementation Status govern current auth/data and milestone scope. [CONTENT-ARCH v0.1](content-architecture.md) records the provisional skill-oriented curriculum target; the existing Level/Phase route and metadata conventions below are not the target design for future content. Runtime changes require separate approved implementation scope.
@@ -116,7 +125,6 @@ tester-roadmap/
     agents/
     qa/
     cd/
-  engineering/           # stable operational entrypoints only
   .agents/skills/
   question-bank/
   scripts/

@@ -1,5 +1,14 @@
 # CA-02.5 — Interactive Content Architecture v0.1
 
+<!-- docs-graph -->
+```json
+{
+  "id": "INTERACTIVE-CONTENT-ARCHITECTURE",
+  "kind": "specification"
+}
+```
+<!-- /docs-graph -->
+
 Date: 2026-12-12. PO approved INT01–INT16. Design only; CONTENT-ARCH remains DRAFT for implementation. Applies first to Newbie and Foundation. See [Lesson Architecture](lesson-architecture.md) and [Product Terminology](../architecture/content/product-terminology.md).
 
 ## 1. Learning experience

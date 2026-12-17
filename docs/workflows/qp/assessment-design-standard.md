@@ -1,5 +1,14 @@
 # Assessment Design Standard v1.0 — QP-01–02
 
+<!-- docs-graph -->
+```json
+{
+  "id": "QP-ASSESSMENT-DESIGN",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Use verified CP knowledge as base (QP-R01–08), actual taught Lesson and approved objectives, not a separate knowledge syllabus. Read [workflow](question-production-workflow.md) and CA-03/06. For each lesson identify essential concepts, relationships, misconceptions, safe evidence and application scenarios. Reuse sources and prior assessment items; check any uncertain claim using KG. Report gaps to CP; do not assess untaught material.
 
 ## Cognitive demand (authoring guidance only)

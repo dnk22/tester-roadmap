@@ -1,5 +1,14 @@
 # Knowledge Summary & References Standard — CP-04
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CP-KNOWLEDGE-SUMMARY",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules carried forward from PO-approved CP v2.1 and its shared-knowledge amendment; no new content, component, publication or execution authority. Read [CP index](README.md) and the admitted task scope.
 
 ## Standing rules

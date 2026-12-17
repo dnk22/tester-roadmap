@@ -1,5 +1,14 @@
 # Engineering — Content Authoring Guide v1.16
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CONTENT-AUTHORING-GUIDE",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 ## 1. Purpose and publication
 
 Website is the primary, detailed learning experience, not a PDF viewer. Lessons teach Vietnamese readers from zero IT experience to independent testing practice. The currently implemented 5-level/12-phase taxonomy is historical baseline only. PO agreed a provisional skill-oriented 15-domain target in [CONTENT-ARCH v0.18](../architecture/content-architecture.md). Follow the evolving target for design discussions; do not change runtime taxonomy, author official curriculum or invent module/lesson scope until applicable implementation/content approval. Demo fixtures are labeled and excluded from formal learning progress and official counts. Curriculum/lesson review precedes publication. PO decision 2026-12-12: Newbie and Foundation first, official authoring starts after WEB-03/04/05/06 Web Core acceptance, then approved module slices beginning N01; no need to complete all domains before release. Other domains deferred. Follow CONTENT-ARCH section 4A.

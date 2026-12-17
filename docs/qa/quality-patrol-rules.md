@@ -1,5 +1,14 @@
 # QA-PATROL v2.0 — QA-R01–34
 
+<!-- docs-graph -->
+```json
+{
+  "id": "QA-RULES",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 | ID | Standing rule |
 | --- | --- |
 | QA-R01 | Continuous Product Improvement: assess and improve the actual learner experience over time. |

@@ -1,5 +1,14 @@
 # Engineering — Development Workflow v1.10
 
+<!-- docs-graph -->
+```json
+{
+  "id": "DEV-WORKFLOW",
+  "kind": "workflow"
+}
+```
+<!-- /docs-graph -->
+
 Current canonical Git, CI, review, merge and release policy. HE-02 consolidates existing PO decisions; no change to task scope, authority or mandatory gates. Resolve current state from Implementation Status, not this workflow.
 
 ## 1. Roles and authority

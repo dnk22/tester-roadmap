@@ -1,5 +1,14 @@
 # Lesson PDF Pipeline v2.1 — approved architecture and implementation scope
 
+<!-- docs-graph -->
+```json
+{
+  "id": "LESSON-PDF-PIPELINE",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 PO decision: 2026-12-14 ICT. Supersedes v1.0 Python generator, staged/public PDF storage, binary manifest and PDF-file CI validation. Work on chore/lesson-pdf-only / PR #31. PDF-01–05 revised design approved, renderer PoC and implementation/acceptance pending. PDF-06 and PDF-07 deferred to the later refactor phase. No new scheduler, task claim, merge or release authority.
 
 ## PDF-01 — Content workflow
@@ -11,7 +20,7 @@ PO decision: 2026-12-14 ICT. Supersedes v1.0 Python generator, staged/public PDF
 ## PDF-02 — Markdown standard and identity
 Single source: `website/src/content/summaries/<domain>/<module>/<slug>.<locale>.md`.
 Example: `website/src/content/summaries/newbie/n01/cpu-ram-storage.vi.md`.
-Keep specs in docs/ and docs/. No duplicate Summary in sources/learning/ or public/. Outside Starlight docs/ to avoid extra pages/sidebar/search results. Canonical domain/module/lesson IDs and shared slugs; newbie-n01 maps to newbie/n01. VI canonical, optional EN at approved matching version.
+Keep internal specs in root docs/ and each Summary only in the canonical path above, outside website/src/content/docs/ and public/ to avoid extra pages/sidebar/search results or duplicate sources. Canonical domain/module/lesson IDs and shared slugs; newbie-n01 maps to newbie/n01. VI canonical, optional EN at approved matching version.
 Required YAML frontmatter example (illustrative, not approved N01 knowledge):
 
 ~~~yaml

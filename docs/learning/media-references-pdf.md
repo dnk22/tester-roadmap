@@ -1,5 +1,14 @@
 # CA-05 — Media, References & PDF Resources v0.1
 
+<!-- docs-graph -->
+```json
+{
+  "id": "MEDIA-REFERENCES-PDF",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Date: 2026-12-12. PO approved the logical resource architecture. Applies to Newbie/Foundation module slices and subsequent approved domains. Design only; CONTENT-ARCH remains DRAFT for execution. Existing Content Authoring Guide quality/licensing/accessibility rules remain binding.
 
 ## 1. Media
@@ -28,7 +37,7 @@ Lesson, Question (explanation/feedback) and Practice use the same reference cont
 
 ## 3. PDF policy
 
-Website is the primary detailed learning resource including interactions; PDF is a concise offline knowledge summary, not a copy of the entire lesson. Lesson PDF not required. Module Summary PDF encouraged; link approved resource at combined Module Overview when available, not a separate trailing Summary page. Domain Summary PDF after domain completion; full curriculum PDF deferred. PDF sources/outputs follow existing root docs/ and docs/ convention and approved generation workflow; delivery path/version consistency pending CA-07/08. PDF not a new release prerequisite for every lesson/module. Keep terminology and facts consistent with approved website content; omit interactive behavior from PDFs or describe the relevant concept.
+Website is the primary detailed learning resource including interactions; PDF is a concise offline knowledge summary, not a copy of the entire lesson. Lesson PDF not required. Module Summary PDF encouraged; link approved resource at combined Module Overview when available, not a separate trailing Summary page. Domain Summary PDF after domain completion; full curriculum PDF deferred. Current PDF source, delivery and version conventions follow [Lesson PDF Pipeline](lesson-pdf-pipeline.md); the earlier storage and aggregate proposals in this section are superseded where they conflict. PDF not a new release prerequisite for every lesson/module. Keep terminology and facts consistent with approved website content; omit interactive behavior from PDFs or describe the relevant concept.
 
 ## 4. Boundaries
 
@@ -36,7 +45,7 @@ Agreed: static Git assets, shared Reference Model, external video links, website
 
 ## 5. PO amendment — lesson-only PDF repository policy (2026-12-14 ICT)
 
-Supersedes conflicting PDF storage/output scope in sections 3–4 and earlier repository conventions. Keep architecture, implementation specifications and engineering instructions as Markdown only; remove their generated PDF copies and retire the two legacy export workflows. Only approved lesson knowledge summaries are PDF deliverables in the current scope. Organize the approved Markdown Summary under `sources/learning/<domain>/<module>/<lesson>.md` and its static downloadable PDF under `website/public/resources/pdf/learning/<domain>/<module>/<lesson>.pdf`; mirror the canonical learning hierarchy and preserve locale/version correspondence. Do not maintain duplicate generated copies in root `docs/`. Preserve all source Markdown and Git history. Module/domain PDF aggregation is deferred. Lesson-specific generation, version validation, locale conventions and LL-09 download UI remain separate implementation work; this cleanup does not authorize a new publication gate, PDF generation or hosted release.
+Supersedes conflicting PDF storage/output scope in sections 3–4 and earlier repository conventions. Keep architecture, implementation specifications and engineering instructions as Markdown only; remove their generated PDF copies and retire the two legacy export workflows. Only approved lesson knowledge summaries are PDF deliverables in the current scope. The original static-file storage proposal is superseded by the on-demand pipeline in section 7; see the [immutable pre-cleanup wording](https://github.com/dnk22/tester-roadmap/blob/d163348646682133a2eb9a88101b47f5272d50a1/docs/learning/media-references-pdf.md#L35-L39) for historical approval evidence. Use the current canonical Summary path and locale/version rules; do not track or deploy generated PDF files. Preserve all source Markdown and Git history. Module/domain PDF aggregation is deferred. Lesson-specific generation, version validation, locale conventions and LL-09 download UI remain separate implementation work; this cleanup does not authorize a new publication gate, PDF generation or hosted release.
 
 ## 6. PO amendment — developer-side Lesson PDF pipeline (2026-12-14 ICT)
 

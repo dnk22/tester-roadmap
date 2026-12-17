@@ -1,5 +1,14 @@
 # QA-PATROL — Exploratory testing standard
 
+<!-- docs-graph -->
+```json
+{
+  "id": "QA-EXPLORATORY-TESTING",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Test actual Hosted DEV https://tester-lab-dev.vercel.app/ in browser, pin observed READY deployment ID/SHA; never PROD, undeployed PR as live, or source review as test execution. Recheck affected finding if deployment changed; old evidence remains historical if current target cannot be retested. Report protection/access/build limitations, no bypass or deploy. Use authorized disposable accounts, isolated browser contexts, ordinary registration/login/logout/guest import and learner actions only; no direct DB/admin mutation, bulk registration, load/stress, attacks, secrets or private learner data. Preserve existing model/tool policy and MA isolation.
 
 Essential smoke is short and risk-based: shell/navigation and representative lesson, quiz setup/open, practice entry where safe/available; reuse overlap with chosen deep dive, report NOT_RUN. Never claim exhaustive coverage or force daily all-site checks.

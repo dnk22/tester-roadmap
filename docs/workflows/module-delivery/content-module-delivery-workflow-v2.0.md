@@ -1,5 +1,23 @@
 # Content Module Delivery Workflow v2.0 — One module, one PR
 
+<!-- docs-graph -->
+```json
+{
+  "id": "MODULE-DELIVERY",
+  "kind": "workflow",
+  "authority": [
+    "DEV-WORKFLOW",
+    "MA-PROTOCOL"
+  ],
+  "related": [
+    "CP-INDEX",
+    "QP-INDEX",
+    "PP-INDEX"
+  ]
+}
+```
+<!-- /docs-graph -->
+
 PO approved 2026-12-17 ICT; effective from N02 and future explicitly admitted modules. Supersedes v1.0/v1.1 separate Lesson/Quiz/Practice tasks, branches and PRs for new module development only. Preserve N01 history, accepted content, existing technical/business/security/quality/publication rules and separately approved corrections. This is standing governance, not automatic admission of future modules.
 
 ## 1. Module admission and Practice autonomy

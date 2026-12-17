@@ -1,5 +1,14 @@
 # ENG-04 — Integration & Data Contracts v1.1
 
+<!-- docs-graph -->
+```json
+{
+  "id": "ENG-04",
+  "kind": "specification"
+}
+```
+<!-- /docs-graph -->
+
 Date: 2026-12-12. PO approves INT-01, INT-02 (INT01-A–J, INT02-A–H) and INT-03 (DB01–DB24, 2026-12-13 ICT). PO additionally approves INT-04 API01–API30 as amended for Guest online server grading. PO additionally approves INT-05 IDB01–IDB30, including compact import consent and nullable imported history snapshot. PO additionally approves INT-06 PG01–PG28. PO additionally approves INT-07 CP01–CP30. PO additionally approves INT-08 WC01–WC26. ENG-04 DESIGN COMPLETE. Stage A WEB-05.1–.4 approved under WEB-05 v1.1 only; no hosted DB change or release authority. Preserve WEB-03 v1.1, WEB-04 v1.2 immutable .1/.4 execution scopes (v1.3 target design), and WEB-05 v1.0 approved scope/revisions, existing execution claims and BE-02 integrated baseline. Physical target contracts below agreed; implementation details and later bounded execution require separate approval. CA-02.1/02.2/02.3, CA-03–08 and Web Core First bind this design.
 
 ## INT-01 — Shared Content Registry & Manifest (AGREED)
@@ -538,7 +547,7 @@ Development Workflow v1.8 and scheduled execution protocol v1.1 govern merge aut
 
 ## Approved audit decision references (on demand)
 
-Current integrated runtime, approved INT contracts, applicable later amendments, and current task scope govern new work. The original approved audit constraints remain traceable at their exact approval commits below. Consult only the relevant rule IDs when assessing a dependent contract, regression or historical acceptance; do not load all audit reports by default or treat their historical DRAFT/APPROVED checkpoint states as current admission. The [execution queue](../../engineering/implementation-status.md) and [review findings](../../engineering/review-findings.md) retain actual status, dispositions and evidence.
+Current integrated runtime, approved INT contracts, applicable later amendments, and current task scope govern new work. The original approved audit constraints remain traceable at their exact approval commits below. Consult only the relevant rule IDs when assessing a dependent contract, regression or historical acceptance; do not load all audit reports by default or treat their historical DRAFT/APPROVED checkpoint states as current admission. The [execution queue](../workflows/development/implementation-status.md) and [review findings](../qa/review-findings.md) retain actual status, dispositions and evidence.
 
 - [AUD-01](https://github.com/dnk22/tester-roadmap/blob/17be5f721a8d60951d8f0d1c51c3c9d2ca487bfe/engineering/audits/aud-01-shared-content-database-foundation.md) — SF01–SF12: registry/schema foundation and lock.
 - [AUD-02](https://github.com/dnk22/tester-roadmap/blob/79ac05019945b8cb3c413e55d29cb3a6a73d598c/engineering/audits/aud-02-data-core-v2-indexeddb.md) — DC01–DC17: Data Core / IndexedDB.

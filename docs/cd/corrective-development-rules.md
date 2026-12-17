@@ -1,5 +1,14 @@
 # CD v1.0 — CD-R01–26
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CD-DEVELOPMENT-RULES",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 | ID | Rule |
 | --- | --- |
 | CD-R01 | Finding-driven Development: actual eligible evidence and user benefit, no speculative work. |

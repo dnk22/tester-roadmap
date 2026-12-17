@@ -1,5 +1,14 @@
 # CA-06 — Content Versioning & Internationalization v0.3
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CA-06",
+  "kind": "policy"
+}
+```
+<!-- /docs-graph -->
+
 Date: 2026-12-12. PO approved revised VER01–VER13 and I18N01–I18N15. Logical design only; CONTENT-ARCH remains DRAFT for implementation. Applies first to Newbie/Foundation. No legacy runtime, speculative compatibility engine or migration of disposable pre-release user data. Existing applied SQL migrations remain immutable; real production data and external contracts require review before destructive changes.
 
 ## Versioning

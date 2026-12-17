@@ -1,5 +1,14 @@
 # TesterLab — Review Findings Register
 
+<!-- docs-graph -->
+```json
+{
+  "id": "REVIEW-FINDINGS",
+  "kind": "evidence"
+}
+```
+<!-- /docs-graph -->
+
 Rolling engineering record. Latest audit: AUD-07, 2026-12-13 ICT, reviewed source dev `83852744b91863dd00a3009e84c73375d1df9c8e`; [audit report](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/audits/aud-07-integrated-acceptance.md). AUD-06 approved at 0f95517 (IG14 amended local full journeys + normal Hosted DEV smoke); AUD-05 approved at 3a01edd (TC01–TC17 and F19–F22 dispositions); AUD-04 approved at d3da1c2; AUD-03 approved at 41defe7; AUD-02 approved at 79ac050; AUD-01 reviewed dev `7f6bb9ce61e19fc8ea3a3e4bfa0253e10c478ce0`; SF01–SF12 subsequently approved at 17be5f7. Original Stage A audit at `c6b24d614942c7c813ff02825197b954942ad016` (PRs #15–18 merged, eight exact candidate/post-merge Website CI runs green). This register is the durable source of findings, not an execution queue. Actual execution authority is in [Implementation Status](../workflows/development/implementation-status.md). No finding closes merely because a task is approved or its PR opened.
 
 ## 1. Stage A re-audit and dispositions (PO decision 2026-12-13 ICT)

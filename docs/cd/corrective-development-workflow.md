@@ -1,5 +1,14 @@
 # CD v1.0 — CD-01–09
 
+<!-- docs-graph -->
+```json
+{
+  "id": "CD-DEVELOPMENT-WORKFLOW",
+  "kind": "workflow"
+}
+```
+<!-- /docs-graph -->
+
 Execute only when the Feature First idle gate allows; narrow CD-R26 completion exception applies to CD-08/09, not admission or implementation. Mít sole parent owner. Stages are logical; not one agent per stage. One coherent batch/branch/PR.
 
 | ID | Stage / role | Output or gate |

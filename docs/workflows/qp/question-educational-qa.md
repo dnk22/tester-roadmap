@@ -1,5 +1,14 @@
 # Question Educational QA v1.0 — QP-04
 
+<!-- docs-graph -->
+```json
+{
+  "id": "QP-EDUCATIONAL-QA",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
 Independent AR-06 non-author gate. Read actual pinned CP Lesson/objectives, blueprint, bank and [Question Quality](question-quality-standard.md). Solve without relying on authored key first where practical; compare exact expected answers; verify disputed material claims with KG and approved sources. Review every new/revised item and retained items when full-bank audit required, then overall coverage/duplicates. A score alone cannot accept material issues.
 
 | ID | Review criterion |

@@ -4,17 +4,217 @@ Documentation organization revision, 2026-12-17 ICT. Carries forward PO-approved
 
 ## Read by assignment
 
-| Role / stage | Required document(s) beyond this index and assigned scope |
-| --- | --- |
-| Mít / all | [CP workflow](content-production-workflow.md), actual parent approval and current MA/AR/KG |
-| AR-01 / CP-01–02 | [Knowledge Research](knowledge-research-standard.md), actual objectives, existing component and source contracts; relevant [Instructional Design](instructional-design-standard.md) and [Presentation](lesson-presentation-standard.md) rules |
-| AR-02 / CP-03 | [Instructional Design](instructional-design-standard.md), verified CP-02 handoff and objectives |
-| AR-03 / CP-04 | [Knowledge Summary & References](knowledge-summary-standard.md), [Instructional Design](instructional-design-standard.md), research and reviewed plan |
-| AR-04 / CP-05–06 | [Presentation](lesson-presentation-standard.md), [Instructional Design](instructional-design-standard.md), reviewed Summary and actual component contracts; AR-05 assists CP-06 as needed |
-| AR-05 / CP-07 | [Presentation](lesson-presentation-standard.md), [Instructional Design](instructional-design-standard.md), [Summary & References](knowledge-summary-standard.md), [Technical Validation](lesson-technical-validation.md), actual source and reviewed handoffs; AR-03 assists as needed |
-| AR-06 / CP-08 | [Educational QA](lesson-educational-qa.md), actual Summary/MDX, plan, verified sources and relevant standards |
-| AR-07 / CP-09 | [Technical Validation](lesson-technical-validation.md), actual exact candidate, scoped tests and applicable design/PDF contracts |
-| AR-08 / final review | Workflow, applicable standards, actual integrated candidate and QA evidence |
+The canonical assignment routes are in the structured metadata below (read manually when the resolver is unavailable). `guidance` includes the existing non-document inputs and applicability requirements. Shared authority and actual task-specific constraints still apply.
+
+<!-- docs-graph -->
+```json
+{
+  "id": "CP-INDEX",
+  "kind": "router",
+  "workflow": "CP",
+  "requires": [
+    "CP-CONTENT-PRODUCTION-WORKFLOW",
+    "MA-PROTOCOL",
+    "AR-FRAMEWORK",
+    "KG",
+    "AGENT-ROLES"
+  ],
+  "conditional": [
+    {
+      "id": "LESSON-ARCHITECTURE",
+      "when": "applicable:LESSON-ARCHITECTURE"
+    },
+    {
+      "id": "LESSON-CONTENT-DESIGN-SYSTEM",
+      "when": "applicable:LESSON-CONTENT-DESIGN-SYSTEM"
+    },
+    {
+      "id": "INTERACTIVE-CONTENT-ARCHITECTURE",
+      "when": "applicable:INTERACTIVE-CONTENT-ARCHITECTURE"
+    },
+    {
+      "id": "MEDIA-REFERENCES-PDF",
+      "when": "applicable:MEDIA-REFERENCES-PDF"
+    },
+    {
+      "id": "CA-06",
+      "when": "applicable:CA-06"
+    },
+    {
+      "id": "CA-08",
+      "when": "applicable:CA-08"
+    },
+    {
+      "id": "LESSON-PDF-PIPELINE",
+      "when": "applicable:LESSON-PDF-PIPELINE"
+    },
+    {
+      "id": "CONTENT-AUTHORING-GUIDE",
+      "when": "applicable:CONTENT-AUTHORING-GUIDE"
+    },
+    {
+      "id": "MODULE-DELIVERY",
+      "when": "applicable:MODULE-DELIVERY"
+    }
+  ],
+  "routes": [
+    {
+      "stages": [
+        "CP-01",
+        "CP-02"
+      ],
+      "roles": [
+        "AR-01"
+      ],
+      "requires": [
+        "CP-KNOWLEDGE",
+        "CP-INSTRUCTIONAL-DESIGN",
+        "CP-PRESENTATION"
+      ],
+      "guidance": "Knowledge Research, actual objectives, existing component and source contracts; relevant Instructional Design and Presentation rules",
+      "assignment": "AR-01 / CP-01–02"
+    },
+    {
+      "stages": [
+        "CP-03"
+      ],
+      "roles": [
+        "AR-02"
+      ],
+      "requires": [
+        "CP-INSTRUCTIONAL-DESIGN"
+      ],
+      "guidance": "Instructional Design, verified CP-02 handoff and objectives",
+      "assignment": "AR-02 / CP-03"
+    },
+    {
+      "stages": [
+        "CP-04"
+      ],
+      "roles": [
+        "AR-03"
+      ],
+      "requires": [
+        "CP-KNOWLEDGE-SUMMARY",
+        "CP-INSTRUCTIONAL-DESIGN"
+      ],
+      "guidance": "Knowledge Summary & References, Instructional Design, research and reviewed plan",
+      "assignment": "AR-03 / CP-04"
+    },
+    {
+      "stages": [
+        "CP-05",
+        "CP-06"
+      ],
+      "roles": [
+        "AR-04"
+      ],
+      "requires": [
+        "CP-PRESENTATION",
+        "CP-INSTRUCTIONAL-DESIGN"
+      ],
+      "guidance": "Presentation, Instructional Design, reviewed Summary and actual component contracts; AR-05 assists CP-06 as needed",
+      "assignment": "AR-04 / CP-05–06"
+    },
+    {
+      "stages": [
+        "CP-07"
+      ],
+      "roles": [
+        "AR-05"
+      ],
+      "requires": [
+        "CP-PRESENTATION",
+        "CP-INSTRUCTIONAL-DESIGN",
+        "CP-KNOWLEDGE-SUMMARY",
+        "CP-TECHNICAL-VALIDATION"
+      ],
+      "guidance": "Presentation, Instructional Design, Summary & References, Technical Validation, actual source and reviewed handoffs; AR-03 assists as needed",
+      "assignment": "AR-05 / CP-07"
+    },
+    {
+      "stages": [
+        "CP-08"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "CP-EDUCATIONAL-QA"
+      ],
+      "guidance": "Educational QA, actual Summary/MDX, plan, verified sources and relevant standards",
+      "assignment": "AR-06 / CP-08"
+    },
+    {
+      "stages": [
+        "CP-09"
+      ],
+      "roles": [
+        "AR-07"
+      ],
+      "requires": [
+        "CP-TECHNICAL-VALIDATION"
+      ],
+      "guidance": "Technical Validation, actual exact candidate, scoped tests and applicable design/PDF contracts",
+      "assignment": "AR-07 / CP-09"
+    },
+    {
+      "stages": [
+        "FINAL"
+      ],
+      "roles": [
+        "AR-08"
+      ],
+      "requires": [],
+      "guidance": "Workflow, applicable standards, actual integrated candidate and QA evidence",
+      "assignment": "AR-08 / final review"
+    },
+    {
+      "stages": [
+        "CP-06"
+      ],
+      "roles": [
+        "AR-05"
+      ],
+      "requires": [
+        "CP-PRESENTATION",
+        "CP-INSTRUCTIONAL-DESIGN"
+      ],
+      "guidance": "Assist AR-04 with actual reviewed Summary and component contracts when assigned.",
+      "assignment": "AR-05 / CP-06"
+    },
+    {
+      "stages": [
+        "CP-07"
+      ],
+      "roles": [
+        "AR-03"
+      ],
+      "requires": [
+        "CP-PRESENTATION",
+        "CP-INSTRUCTIONAL-DESIGN",
+        "CP-KNOWLEDGE-SUMMARY",
+        "CP-TECHNICAL-VALIDATION"
+      ],
+      "guidance": "Assist AR-05 when assigned; respect content-only permissions and actual handoffs.",
+      "assignment": "AR-03 / CP-07"
+    },
+    {
+      "stages": [
+        "PARENT"
+      ],
+      "roles": [
+        "MIT"
+      ],
+      "requires": [],
+      "guidance": "Resolve actual parent approval, scope, inputs, dependencies, applicable stages and independent review; this is not execution permission.",
+      "assignment": "MIT / PARENT"
+    }
+  ],
+  "inputs": "CP workflow, actual parent approval and current MA/AR/KG"
+}
+```
+<!-- /docs-graph -->
 
 ## Shared authority
 
