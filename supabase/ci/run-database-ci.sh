@@ -201,3 +201,9 @@ node "$fixture_dir/check-publication-lock.mjs" docker exec --user postgres -i "$
   psql -XAtq -v ON_ERROR_STOP=1 -h /var/run/postgresql -U supabase_admin -d postgres
 
 cli db advisors --local --level info --fail-on error
+
+# Append a test-only migration after existing acceptance checks and only on the
+# disposable fresh lane. Nothing in this fixture accepts a hosted database URL.
+if [[ $prefix == 0 ]]; then
+  node "$fixture_dir/test-dev-migration-disposable.mjs" "$workdir" "$port"
+fi
