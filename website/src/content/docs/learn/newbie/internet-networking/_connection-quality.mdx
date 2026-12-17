@@ -41,6 +41,7 @@ references:
 import Term from "../../../../../features/learning/Term.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
 Một người tải cả tập tài liệu về rất nhanh nhưng mỗi lần chuyển ngày trên lịch lại phải chờ. Người khác thấy lịch hiện ngay, còn tệp đính kèm tải mãi mới xong. Cả hai đều nói “mạng chậm”. Họ đang chờ cùng một thứ hay hai thứ khác nhau?
 
@@ -135,6 +136,50 @@ Khác với việc xem lịch, đặt chỗ làm thay đổi dữ liệu. Trong 
 Khi kết nối ổn định, hãy kiểm tra danh sách đặt chỗ đã được làm mới, đúng tài khoản và buổi học. Nếu thấy chỗ đã đặt, ghi nhận cả lần báo hết thời gian lẫn kết quả đã lưu. Nếu danh sách chưa cập nhật hoặc kết quả còn chưa rõ, giữ bằng chứng và hỏi lại. Chỉ thử gửi lại khi xác nhận được trạng thái và quy trình thử cho phép.
 
 </LearningCallout>
+
+## Ghi lại kết quả để đồng đội kiểm tra tiếp
+
+Đồng đội sắp thử tiếp trên cùng điện thoại. Hãy nói hoặc viết nháp hai câu để người đó biết **chuyện gì đã xảy ra** và **cần kiểm tra gì tiếp**. Đây là dữ liệu mô phỏng, bạn không cần đặt chỗ thật hay gửi câu trả lời.
+
+- **9:00:** danh sách vừa cập nhật của tài khoản mẫu M chưa có chỗ cho buổi vẽ chiều nay.
+- **9:02:** bạn bấm Đặt chỗ một lần cho buổi đó. Sau 8 giây, màn hình báo “Hết thời gian chờ”.
+- **9:04:** kết nối đã trở lại. Danh sách vẫn trống, dòng “Cập nhật lúc 9:00” chưa đổi.
+
+Hãy thử bàn giao trước khi đọc tiếp. Khi có thêm bằng chứng, bạn có thể sửa lại lời nhắn.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n02-booking-handoff",
+    engineKey: "step-flow",
+    engineVersion: 1,
+    config: {
+      title: "Đối chiếu lời nhắn theo từng mốc",
+      steps: [
+        {
+          title: "9:04 · Kiểm tra căn cứ",
+          description:
+            "Bạn đã ghi số lần bấm, thời gian chờ và giờ cập nhật danh sách chưa? Nếu viết “đặt không thành công”, hãy nhìn lại mốc 9:00. Bản này có trước lần đặt. Thay kết luận đó bằng điều chưa rõ và nêu cách kiểm tra mà không đặt thêm.",
+        },
+        {
+          title: "9:05 · Có thêm bằng chứng",
+          description:
+            "Bạn làm mới danh sách của M. Mốc cập nhật chuyển sang 9:05. Có một dòng “Vẽ chiều nay · Đã xác nhận”. Hãy sửa lời nhắn để đồng đội biết kết quả mới và tránh đặt trùng. Điều gì về lần chờ 8 giây vẫn chưa giải thích được?",
+        },
+        {
+          title: "Một cách bàn giao",
+          description:
+            "“Lúc 9:02, tôi bấm Đặt chỗ một lần cho buổi vẽ chiều nay trên tài khoản M và thấy báo hết thời gian chờ sau 8 giây. Lúc 9:05, danh sách vừa làm mới hiện một chỗ đã xác nhận cho đúng buổi, nên đừng đặt thêm.”",
+        },
+        {
+          title: "Giữ lại cả hai kết quả",
+          description:
+            "Cách diễn đạt có thể khác. Nếu chỉ ghi “đã có chỗ”, hãy bổ sung thông báo trước đó để đồng đội còn kiểm tra. Nếu ghi “do mạng chậm”, hãy bỏ phần quy nguyên nhân: danh sách mới cho biết trạng thái chỗ đặt, không cho biết vì sao ứng dụng hết thời gian chờ.",
+        },
+      ],
+    },
+  }}
+/>
 
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
