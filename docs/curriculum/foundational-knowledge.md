@@ -1,0 +1,108 @@
+# CA-01A — Foundational Knowledge v0.7
+
+Date: 2026-12-12. CONTENT-ARCH remains DRAFT. Newbie and Foundation module trees AGREED by PO; first product scope. No lesson authoring or implementation authorization. Module codes are discussion labels, not immutable content IDs.
+
+## 1. Newbie — IT & Software Fundamentals (AGREED)
+
+Audience: learners with no IT background. No prerequisites. Goal: understand the software being tested, basic system components, roles and delivery process; explain an elementary request/data flow and recognize possible layers of failure. Not a programming course.
+
+| Module | Coverage |
+|---|---|
+| N01 Computer & Operating Systems | Hardware/software; CPU, RAM, storage; OS; files, folders, processes, permissions |
+| N02 Internet & Networking | Internet/network; IP, domain, DNS; port/protocol; client-server communication |
+| N03 Software & Application Fundamentals | Application/system software; desktop/web/mobile apps; frontend/backend/database; system components |
+| N04 Web & API Fundamentals | How websites work; HTTP/HTTPS; request/response; APIs and system communication |
+| N05 Data Fundamentals | Basic data types/structures; JSON/XML/CSV; database/storage; application data flow |
+| N06 Identity & Access Fundamentals | User/account; authentication/authorization; session/cookie/token; role/permission |
+| N07 Software Development Lifecycle | Requirements/design/development/testing/deployment/maintenance; Waterfall/V-model; Agile/Scrum/Kanban |
+| N08 Software Development Organization | BA/PO/PM/developer/tester/DevOps; epic/feature/story/task; requirement/acceptance criteria; collaboration |
+| N09 Software Environments & Delivery | Local/DEV/TEST/UAT/Staging/PROD; source/version control; build/deployment/release; version/configuration/log |
+
+Depth: understand, recognize and explain; no mandatory JS, SQL, Postman, Git CLI or developer environment setup. HTTP and APIs deepen in API & Backend Testing; browser in Web Testing; data in Database & Data Testing; identity in Functional/API/Security; Agile in Foundation/QE; Git and delivery in QE. Example outcome: explain frontend -> backend -> database -> response in a simple login flow (illustrative, not universal architecture). Newbie knowledge may be skipped by learners already familiar; no hard prerequisite gate.
+
+## 2. Foundation — Software Testing Fundamentals (AGREED)
+
+PO approved 2026-12-12: seven modules (six CTFL v4.0.1 chapter-aligned modules plus one practical workflow/tools extension). Knowledge equivalent to Newbie is recommended, not a hard access gate. Covers all testing directions, not only manual testing. Teach concepts AND basic application; no claim of ISTQB accreditation. Topic lists define agreed coverage, not one lesson per topic, fixed lesson count or final lesson titles. Use the [official CTFL syllabus](https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/) to check learning objectives during lesson design.
+
+### F01 — Fundamentals of Testing
+- Introduction, objectives and value of testing; software quality; QA, QC and testing; verification vs validation; testing vs debugging.
+- Error, defect, failure, root cause; seven testing principles.
+- Test process (planning, monitoring/control, analysis, design, implementation, execution, completion); testware; traceability; context-dependent activities.
+- Testing mindset, essential skills, independence, roles, whole-team collaboration.
+Outcome: explain why testing matters, distinguish failure from cause without unsupported diagnosis, recognize the activities and artifacts in a test workflow.
+
+### F02 — Testing in SDLC
+- Testing across Waterfall, V-model, Agile and DevOps; good testing practices; shift-left; TDD, ATDD, BDD at introductory depth; retrospectives.
+- Five CTFL test levels: component, component integration, system, system integration, acceptance. Distinguish level, type and technique; not a mandatory sequence.
+- Functional, nonfunctional, black-box and white-box testing; confirmation, regression and maintenance testing (including triggers/impact).
+- TesterLab applied vocabulary: smoke, sanity, E2E, happy path, negative testing. Explain context-dependent terminology rather than asserting universal definitions.
+Outcome: choose relevant testing activities and scope for a feature/change in its lifecycle.
+
+### F03 — Static Testing
+- Static vs dynamic testing; reviewable work products, value and limitations of static testing; static analysis awareness.
+- Requirement review; early stakeholder feedback; review process, roles/responsibilities, informal review, walkthrough, technical review, inspection; review success factors.
+Outcome: identify ambiguities, omissions and contradictions in requirements before execution; provide actionable review feedback.
+
+### F04 — Test Analysis & Design Fundamentals
+- Test basis/object/condition/scenario/case/data; expected/actual results; procedure/suite; coverage and oracle. Distinguish analysis from design and implementation.
+- Black-box: equivalence partitioning, boundary value analysis (including CTFL 2-value/3-value), decision tables, state transitions. Calculate basic coverage and design test cases, not only memorize names.
+- White-box: statement and branch coverage, value and limitations; pseudocode/flowchart sufficient at this level.
+- Experience-based: error guessing, exploratory and checklist-based testing.
+- Collaboration-based: collaborative user story writing, acceptance criteria, ATDD.
+Outcome: derive test conditions and cases, select an appropriate technique, justify expected results and coverage. Interactive demonstrations and basic exercises for EP/BVA/decision tables/state transitions; exact engines/lesson tree pending. No mandatory programming.
+
+### F05 — Managing Test Activities
+- Planning: scope, objectives, test plan, entry/exit criteria, estimation, prioritization, test pyramid, testing quadrants.
+- Risk: product vs project risk, likelihood/impact, analysis, prioritization, mitigation/control, residual risk.
+- Monitoring, control, completion; metrics, progress and completion reporting; configuration management.
+- Defect management: severity vs priority, lifecycle, reproducibility, report/evidence, triage, resolution and confirmation.
+Outcome: prioritize tests by risk, produce a basic plan/report, document a reproducible issue, explain residual risk and limits of coverage. Advanced strategy/organizational management deferred.
+
+### F06 — Test Tools & Automation Fundamentals
+- Categories of testing tools, purposes and selection criteria; benefits and risks of automation; awareness of static, design, execution, coverage, nonfunctional, DevOps and collaboration tools.
+- Distinguish reusable testing skill from a specific vendor/product; no requirement to master all tools, buy a license or write automated tests.
+Outcome: choose a suitable type of tool and explain when automation is helpful or inappropriate.
+
+### F07 — Practical Testing Workflow & Tools (TesterLab extension)
+- Project workspace, requirement documentation, issue tracking, test case/suite/run management, spreadsheets/templates, evidence collection, defect communication, summary reporting and technical tools overview.
+- Representative tools for hands-on workflow: Jira (issue/story/bug), TestRail or equivalent (case/run/results), Excel/Google Sheets (cases/checklists/data/traceability/reports), Confluence or equivalent (read requirements/AC), screenshots/screen recording and basic logs. Basic DevTools Console/Network inspection for evidence and basic Postman request familiarization; not full Web/API testing.
+- Awareness only: database clients (DBeaver/pgAdmin), mobile diagnostics (ADB/Logcat), Git/GitHub, Playwright/Selenium/Cypress, JMeter/k6, ZAP/Burp, CI/CD; AI-assisted testing introductory awareness with verification and data privacy. Product names are representative, not mandatory subscriptions or final tool integrations. Use simulations/free alternatives where appropriate.
+- Practical workflow: read story and AC -> clarify -> identify conditions/data/cases -> execute -> record Pass/Fail/Blocked/Not Run -> gather sanitized evidence -> report/link defect -> confirm fix -> report results and residual risks.
+Outcome: execute a coherent small testing workflow with basic work artifacts. No real credentials, sensitive evidence or unauthorized systems; no mandatory external paid account. Tools Catalog is a possible later discovery mechanism, exact schema not approved.
+
+## 3. Foundation boundaries and outcomes (AGREED)
+
+Foundation introduces canonical concepts and basic application; future domains reference them instead of repeating full introductory lessons. Test Analysis & Design deepens techniques and coverage; Test Execution & Defect Management deepens evidence/investigation/workflows; Functional Testing deepens business behavior; Web/API/DB/Mobile teach relevant technical testing; Automation deepens code/frameworks; Test Management and QE deepen strategy/process. Difficulty, learning objective, career stage and prerequisites are distinct; exact schema pending. No hard domain gates or professional-seniority claims.
+
+Proposed integrated practice context: registration requirements (email validity/uniqueness, age bounds, password, terms), requirement review, test conditions, EP/BVA, cases, execution, defect report, confirmation and residual risk. This illustrates agreed outcome, not final scenario/rubric or mandatory lab for every lesson. No prior API/SQL/automation skill required. Existing BE-02 full lesson quiz >=50% completion rule unchanged.
+
+Learning outcomes across Foundation: explain principles/terminology and test lifecycle; identify requirement issues; select and apply basic techniques; design and execute test cases; record evidence and defects; prioritize by risk; use basic workflow tools; report results honestly. Exact lesson granularity, actual bank content, practice specifications, asset delivery, versioning, physical schemas and acceptance remain open. Logical assessment/media policy is agreed in CA-03/05. Approximate topic counts discussed earlier are not fixed requirements.
+
+## 4. Delivery priority (PO decision 2026-12-12)
+
+Newbie (9 modules) and Foundation (7 modules) are the first product scope. Defer detailed design of the other 13 domains. Use an incremental vertical-slice approach: settle the minimal reusable content architecture, lesson authoring/rendering, review/assessment and practice contracts needed for the current slice; approve a bounded implementation and content scope; deliver a coherent module end-to-end; validate and review it for a production release. Do not wait for all 15 domain trees or all future engine capabilities to finish. Future domains repeat the same workflow. Module-level release is a target cadence, not automatic deploy approval; required shared dependencies and end-to-end checks must pass. No official content or code authorization granted by this design decision alone. See [CONTENT-ARCH index](../architecture/content-architecture.md) for delivery gates.
+
+## 5. Module learning framework (AGREED)
+
+All nine Newbie modules and seven Foundation modules follow [Learning Content Framework v0.4](learning-content-framework.md). No change to approved module names/order or scope. Each module begins with a combined Module Overview/knowledge summary and references/links to its lessons, followed by ordered lessons, and ends with a cumulative Module Quiz (Module Review); no separate trailing Module Summary. Every lesson ends with a small random completion quiz from the centralized Question Bank filtered by domain/module/lesson (default 5, configurable per CA-03). Module Quiz samples the same bank by domain/module across its lessons and evaluates module completion. Overview and module quiz are not ordinary lessons. Optional internal practice and references/external practice remain unchanged. Target bank storage is DB with CMS admin authoring; implementation timing and contracts pending. Internal practice optional; provide relevant external practice/reference links when internal practice is absent. Include further-reading references in lessons and quiz explanations where available. F07 retains its integrated Foundation workflow and does not replace the individual module consolidations. Lesson quiz >=50%; module completion requires all published lessons completed and designated module quiz >=50%, with no quiz access gate or practice gate. CA-03 agrees configurable lesson/module defaults 5/10, all published lessons covered by Module Quiz, fixed assigned sets and durable Module Quiz pass. CA-05 agrees shared references, Git media and optional PDF summaries. Exact lesson tree, physical persistence/version changes, practice and implementation remain open.
+
+## Revision log
+
+| Revision | Decision |
+|---|---|
+| v0.1 | PO approved Newbie nine-module tree and depth. Foundation candidate recorded. |
+| v0.2 | PO approved Foundation seven-module coverage, including practical workflow/tools; Newbie + Foundation first, incremental module delivery through production. Remaining domains deferred. |
+| v0.3 | PO agreed common module/lesson learning framework: required Learn and Quiz, optional internal Practice with external resources where absent, references and module consolidation/assessment. |
+| v0.4 | PO approved Module Summary + Module Review; random lesson quizzes from centralized DB-backed, CMS-administered Question Bank target. |
+| v0.5 | PO merged Module Summary into initial Overview; final module quiz, scope filters and respective completion purpose agreed. |
+| v0.6 | Revised hierarchy and lesson/module completion rules accepted; see Content Hierarchy v0.1. |
+
+## PO amendment — Tester-first Newbie and N02 blueprint (2026-12-17 ICT)
+
+Newbie is for aspiring software testers, not full-stack developers or infrastructure engineers. Select knowledge that helps learners understand the system under test, observe testing phenomena and prepare for later testing modules. Teach only the depth needed for those outcomes; omit specialist implementation/administration detail. Module discussion approves the skeleton (goal, ordered lessons, core knowledge, boundaries, and optional practice direction); CP/QP/PP develop the detailed objectives, instruction, questions and practice design within it. Do not require PO to predesign these routine deliverables. Keep actual verified CP knowledge shared across workflows. No automatic admission of other modules.
+
+[N02 — Internet & Networking Blueprint v1.1](newbie/n02-internet-networking.md) APPROVED, immutable blob `4cb4987651e74dcd42424f4ea21a2410d5a96cab`. Four lessons; connection observation is a suggested practice, PP decides actual need/count. N02 is the next admitted feature; see Implementation Status for one development parent and separate publication operation. N03–N09 retain agreed module-level scope only.
+
+## PO-approved Module Delivery v2.0 — 2026-12-17 ICT
+
+[One module, one PR](../workflows/module-delivery/content-module-delivery-workflow-v2.0.md), approved immutable blob `1082239a8c950e6969c184d23ebbd7b70126af2c`, governs N02 and future explicitly admitted modules. It supersedes previous separate Lesson/Quiz/Practice parent/branch/PR and mandatory prior Practice specification wording for new module delivery only. One module parent, one branch, one content PR by default; CP/QP/PP internal workstreams, verified shared knowledge, independent non-author QA/review, exact candidate CI and explicit PO merge. PP-01 independently decides Practice need/count/form (none, one, several, inline, external); Mít reviews rationale internally, no routine per-exercise PO approval; explicit PO requirements and material scope/architecture/dependency/component approval gates remain. No mandatory Practice, separate workstream merge or child PR. Broad-impact shared change only via separately approved exception. DEV publication retains separate operational gates and minimal reviewed source activation PR only if actually required. No automatic hosted authority, pipeline activation, PROD, new scheduler or N01 retrofit. Historical approvals and existing active claims preserved.

@@ -11,7 +11,7 @@
 - TesterLab có dashboard, hướng dẫn bắt đầu và lộ trình riêng; sidebar giữ nguyên 5 level và 12 phase từ registry.
 - Dùng chung header, Pagefind và theme Sáng/Tối/Hệ thống; nhấn cam, font tiếng Việt tự host. Menu mobile kết hợp điều hướng chính và cây nội dung.
 - Khung Learn, Review và Practice có panel phù hợp với nội dung. Giữ nguyên dữ liệu và tương tác Demo; không có tài khoản, backend, tiến độ, hoặc engine mới.
-- Xem [spec WEB-02](sources/web-02-implementation-spec.md) và [hướng dẫn Preview](README.md#vercel-project-tester-lab).
+- Xem [spec WEB-02](docs/architecture/web-02-implementation-spec.md) và [hướng dẫn Preview](README.md#vercel-project-tester-lab).
 
 ## WEB-01 — Project Foundation — 2026-12-11
 - Khởi tạo website tĩnh Astro/Starlight với React islands, header, theme và sidebar theo khu vực.
@@ -30,7 +30,7 @@
 ## v1.0 — 2026-12-11
 - Chốt baseline Roadmap Architecture: 5 level, 12 phase, nguyên tắc đào tạo, gate sơ bộ, công cụ, dự án và nguồn tham chiếu.
 - Khởi tạo cấu trúc tài liệu; các mục tiếp theo chưa triển khai.
-- Tách Markdown vào `sources/`, PDF vào `docs/`; cập nhật README và quy trình xuất PDF, giữ nguyên nội dung tài liệu.
+- Tách Markdown vào `docs/`, PDF vào `docs/`; cập nhật README và quy trình xuất PDF, giữ nguyên nội dung tài liệu.
 
 ## WEB-02.13 — Shared UI & Header Refinement
 
