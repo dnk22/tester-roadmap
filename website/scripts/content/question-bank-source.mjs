@@ -79,7 +79,7 @@ async function readLayout(root) {
   return files;
 }
 
-export async function readQuestionBank(websiteRoot) {
+export async function readQuestionBankSource(websiteRoot) {
   const root = resolve(websiteRoot, "../question-bank");
   const files = await readLayout(root);
   let canonical;
@@ -92,7 +92,7 @@ export async function readQuestionBank(websiteRoot) {
     );
   }
   const questions = new Map();
-  const seenLessons = new Set();
+  const parents = new Map();
   for (const parts of files) {
     const [domainFolder, moduleFolder, lessonFile] = parts;
     const label = "question-bank/" + parts.join("/");
@@ -124,9 +124,9 @@ export async function readQuestionBank(websiteRoot) {
           label +
           ".",
       );
-    if (seenLessons.has(lesson.id))
+    if (parents.has(lesson.id))
       throw new Error("Multiple Question Banks for one lesson: " + label + ".");
-    seenLessons.add(lesson.id);
+    parents.set(lesson.id, { moduleId: module.id, domainId: module.domainId });
     for (const [
       index,
       { question, reviewedPresentation },
@@ -152,5 +152,14 @@ export async function readQuestionBank(websiteRoot) {
         throw new Error("Question Bank exceeds the supported source limit.");
     }
   }
-  return [...questions.values()].sort((a, b) => compareCodeUnits(a.id, b.id));
+  return {
+    questions: [...questions.values()].sort((a, b) =>
+      compareCodeUnits(a.id, b.id),
+    ),
+    parents,
+  };
+}
+
+export async function readQuestionBank(websiteRoot) {
+  return (await readQuestionBankSource(websiteRoot)).questions;
 }

@@ -17,6 +17,7 @@ function summarize(plan, authoredCount) {
 
 export async function importQuestionBank({
   questions,
+  parents,
   sourceRevision,
   target,
   dryRun,
@@ -29,13 +30,29 @@ export async function importQuestionBank({
     return parsed.data;
   };
   const current = await snapshot();
-  const lessons = new Set(current.manifest.lessons.map(({ id }) => id));
+  const lessons = new Map(
+    current.manifest.lessons.map((lesson) => [lesson.id, lesson]),
+  );
+  const modules = new Map(
+    current.manifest.modules.map((module) => [module.id, module]),
+  );
   for (const { lessonId } of questions) {
-    if (!lessons.has(lessonId)) {
+    const lesson = lessons.get(lessonId);
+    if (!lesson) {
       throw new Error(
         "Question Bank lesson is absent from the target registry: " + lessonId,
       );
     }
+    const parent = parents.get(lessonId);
+    if (
+      !parent ||
+      parent.moduleId !== lesson.moduleId ||
+      parent.domainId !== modules.get(lesson.moduleId)?.domainId
+    )
+      throw new Error(
+        "Question Bank lesson has a different parent in the target registry: " +
+          lessonId,
+      );
   }
 
   const plan = createPublicationPlan({

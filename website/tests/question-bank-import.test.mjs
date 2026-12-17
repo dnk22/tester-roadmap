@@ -25,6 +25,15 @@ function fixture(overrides = {}) {
   const calls = [];
   const input = {
     dryRun: false,
+    parents: new Map(
+      semantic.lessons.map((l) => [
+        l.id,
+        {
+          moduleId: l.moduleId,
+          domainId: semantic.modules.find((m) => m.id === l.moduleId).domainId,
+        },
+      ]),
+    ),
     questions: [bankQuestion({ version: 2, content: "New version" })],
     target: "local:54322/testerlab",
     sourceRevision,
@@ -145,4 +154,17 @@ test("concurrent changes and rejected/uncertain apply cannot claim success or re
     fixture({ withhold: true }).run(),
     /state not verified/u,
   );
+});
+
+test("a stale target lesson parent blocks before SQL dry-run", async () => {
+  const f = fixture();
+  await assert.rejects(
+    f.run({
+      parents: new Map([
+        [bankQuestion().lessonId, { moduleId: "moved", domainId: "newbie" }],
+      ]),
+    }),
+    /different parent/u,
+  );
+  assert.deepEqual(f.calls, ["snapshot"]);
 });

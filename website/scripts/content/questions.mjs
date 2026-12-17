@@ -2,7 +2,11 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { importQuestionBank } from "./question-bank-import.mjs";
-import { readQuestionBank } from "./question-bank-source.mjs";
+import {
+  readQuestionBank,
+  readQuestionBankSource,
+} from "./question-bank-source.mjs";
+import { withCommittedQuestionBank } from "./question-bank-git-source.mjs";
 import {
   configuredBankDatabase,
   queryPublication,
@@ -12,22 +16,33 @@ const website = fileURLToPath(new URL("../../", import.meta.url));
 const repo = fileURLToPath(new URL("../../../", import.meta.url));
 const upstream = "https://github.com/dnk22/tester-roadmap.git";
 
-function git(args, operation, remote = false) {
+function git(args, operation, remote = false, bytes = false) {
   try {
-    return execFileSync("git", args, {
-      // Public ref verification must not use a checkout's local URL rewrites.
-      cwd: remote ? "/" : repo,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-      timeout: 20000,
-      env: {
-        PATH: process.env.PATH,
-        GIT_CONFIG_GLOBAL: "/dev/null",
-        GIT_CONFIG_NOSYSTEM: "1",
-        GIT_NO_REPLACE_OBJECTS: "1",
-        GIT_TERMINAL_PROMPT: "0",
+    const output = execFileSync(
+      "git",
+      [
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.untrackedCache=false",
+        ...args,
+      ],
+      {
+        // Public ref verification must not use a checkout's local URL rewrites.
+        cwd: remote ? "/" : repo,
+        maxBuffer: 8 * 1024 * 1024,
+        stdio: ["ignore", "pipe", "pipe"],
+        timeout: 20000,
+        env: {
+          PATH: process.env.PATH,
+          GIT_CONFIG_GLOBAL: "/dev/null",
+          GIT_CONFIG_NOSYSTEM: "1",
+          GIT_NO_REPLACE_OBJECTS: "1",
+          GIT_TERMINAL_PROMPT: "0",
+        },
       },
-    }).trim();
+    );
+    return bytes ? output : output.toString("utf8").trim();
   } catch {
     throw new Error("Could not verify Git " + operation + ".");
   }
@@ -116,10 +131,17 @@ async function run() {
   }
 
   const revision = sourceRevision(target);
-  const questions = await readQuestionBank(website);
+  const source =
+    target === "dev"
+      ? await withCommittedQuestionBank(
+          revision,
+          (args) => git(args, "canonical inputs", false, true),
+          readQuestionBankSource,
+        )
+      : await readQuestionBankSource(website);
   const db = configuredBankDatabase(target);
   return importQuestionBank({
-    questions,
+    ...source,
     sourceRevision: revision,
     target: db.label,
     dryRun: values["dry-run"] ?? false,
