@@ -48,7 +48,13 @@ export function taskErrors(rows,files,paths,baseRows){
       records.add(p);
       if(r.type==="Tracking"&&r.owner!=="—")errors.push(r.id+": tracking parent must not have executable owner");
     }else if(!immutable.test(r.record)&&!pathsSet.has("docs/workflows/development/"+r.record))errors.push(r.id+": missing draft reference");
-    if(baseRows?.has(r.id)&&terminal(baseRows.get(r.id).status)&&(!terminal(r.status)||(baseRows.get(r.id).status==="RELEASED"&&r.status!=="RELEASED")))errors.push(r.id+": terminal ID reopened or regressed");
+    const before=baseRows?.get(r.id);
+    if(before&&terminal(before.status)){
+      if(!terminal(r.status)||(before.status==="RELEASED"&&r.status!=="RELEASED"))errors.push(r.id+": terminal ID reopened or regressed");
+      // A pinned target is immutable, but its pointer can still be silently replaced.
+      // Preserve the full original URL (including its fragment) across revisions.
+      if(r.record!==before.record)errors.push(r.id+": terminal evidence reference changed");
+    }
   }
   if(baseRows)for(const id of baseRows.keys())if(!rows.has(id))errors.push(id+": removed Task ID");
   for(const p of pathsSet)if(/^docs\/workflows\/development\/tasks\/active\/[^/]+\.md$/.test(p)&&!records.has(p)){

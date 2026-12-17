@@ -29,7 +29,7 @@ Scripts tối thiểu: dev (astro dev), build (astro build), preview (astro prev
 
 ## 3. WEB-01.2 — Project Structure & Conventions
 
-Tuân thủ AGENTS.md và engineering/coding-conventions.md. Astro-first: Astro/HTML cho shell, static content, navigation; React chỉ cho state và interaction, hydrate theo nhu cầu (client:load hoặc client:visible phù hợp). Không global store mặc định. Không Next.js, Tailwind, CMS, server API hoặc framework UI lớn.
+Tuân thủ AGENTS.md và [Coding Conventions](../workflows/development/coding-conventions.md). Astro-first: Astro/HTML cho shell, static content, navigation; React chỉ cho state và interaction, hydrate theo nhu cầu (client:load hoặc client:visible phù hợp). Không global store mặc định. Không Next.js, Tailwind, CMS, server API hoặc framework UI lớn.
 
 ```text
 website/
@@ -124,7 +124,7 @@ Frontmatter lesson chứa references[]: title, url, type, provider, language, ac
 
 ### 5.6. Content Quality Gate
 
-Nội dung chính xác, phù hợp level, thuật ngữ được giải thích, ví dụ trực quan khi hữu ích, Tester Perspective khi phù hợp, nguồn đáng tin cậy, hình ảnh có quyền sử dụng/alt text, đáp án đúng và giải thích rõ, lab có requirement và task, không broken internal links, hiển thị tốt mobile/light/dark. Review nội dung trước publish; build check không thay thế review sư phạm. Chi tiết tại engineering/content-authoring-guide.md.
+Nội dung chính xác, phù hợp level, thuật ngữ được giải thích, ví dụ trực quan khi hữu ích, Tester Perspective khi phù hợp, nguồn đáng tin cậy, hình ảnh có quyền sử dụng/alt text, đáp án đúng và giải thích rõ, lab có requirement và task, không broken internal links, hiển thị tốt mobile/light/dark. Review nội dung trước publish; build check không thay thế review sư phạm. Chi tiết tại [Content Authoring Guide](../workflows/content-authoring-guide.md).
 
 ## 6. WEB-01.5 — Technical Prototype
 
@@ -155,4 +155,4 @@ Nếu gặp blocker kiến trúc, giới hạn môi trường hoặc dependency 
 
 ## 9. Handoff
 
-Tài liệu đọc trước khi code: AGENTS.md, https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/sources/01-roadmap-architecture.md, docs/architecture/website-architecture.md, docs/architecture/web-01-implementation-spec.md, docs/workflows/development/coding-conventions.md, docs/workflows/content-authoring-guide.md, engineering/prompts/web-01-implementation.md. Các file này đủ để bắt đầu WEB-01; exact versions và kết quả prototype phải do implementation xác minh. Bản này là baseline bàn giao, không phải báo cáo đã hoàn thành code.
+Tài liệu đọc trước khi code: AGENTS.md, https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/sources/01-roadmap-architecture.md, docs/architecture/website-architecture.md, docs/architecture/web-01-implementation-spec.md, docs/workflows/development/coding-conventions.md, docs/workflows/content-authoring-guide.md, [historical WEB-01 implementation prompt](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/prompts/web-01-implementation.md). Các file này đủ để bắt đầu WEB-01; exact versions và kết quả prototype phải do implementation xác minh. Bản này là baseline bàn giao, không phải báo cáo đã hoàn thành code.

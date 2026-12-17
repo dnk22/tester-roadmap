@@ -12,3 +12,21 @@ test("execution graph parallel waves, impact and cycle rejection",()=>{const p=r
 test("index uniqueness, lifecycle and exact active evidence",()=>{const s=head+row("X","IN_REVIEW","[record](tasks/active/X.md)");const r=parseIndex(s);assert.deepEqual(taskErrors(r,[{path:active,content:"# X — Execution record"}],[active]),[]);assert.ok(taskErrors(r,[],[]).length);assert.throws(()=>parseIndex(s+row("X")));assert.throws(()=>parseIndex(head+row("X","DONE")));assert.throws(()=>parseIndex(s+"\n"+row("Y")));});
 test("terminal identity preservation and no reopening",()=>{const old=parseIndex(head+row("X")+row("Y","RELEASED"));const next=parseIndex(head+row("Y","INTEGRATED"));const e=taskErrors(next,[],[],old);assert.ok(e.some(x=>x.includes("removed")));assert.ok(e.some(x=>x.includes("regressed")));assert.ok(taskErrors(parseIndex(head+row("X","INTEGRATED","[bad](gone.md)")),[],[]).length);});
 test("guard distinguishes unchanged debt and new errors; static evaluation",()=>{const index="docs/workflows/development/implementation-status.md",execution="docs/workflows/development/execution-graph.md";const files=[{path:index,content:head+row("X")},{path:execution,content:template([node("CP")])},{path:"AGENTS.md",content:"## AG-04 — Bootstrap\n- [Index]("+index+")\n- [Intake](docs/workflows/development/mit-scheduled-execution.md)\n- [CD](docs/cd/corrective-operation-standard.md)\n## AG-05 — Route\n"},{path:"docs/workflows/development/mit-scheduled-execution.md",content:"# Intake"},{path:"docs/cd/corrective-operation-standard.md",content:"# CD"}];const s={files,paths:files.map(f=>f.path)};const g={...graph,linkErrors:[{path:"docs/old.md",message:"broken link"}]};const base=guard(s,g,s,g);assert.deepEqual(base.errors,[]);assert.equal(base.existingLinkDebt.length,1);assert.equal(guard(s,g).errors.length,1);assert.equal(evaluate(s,g,base).taskCount,1);assert.ok(evaluate(s,g,base).bootstrapBytes>0);const broken={...s,files:files.filter(f=>!f.path.includes("corrective-operation-standard"))};assert.ok(guard(broken,g,s,g).errors.some(x=>x.includes("bootstrap")));});
+
+test("terminal evidence pointer is preserved against baseline",()=>{
+  const before=parseIndex(head+row("X")+row("Y","RELEASED"));
+  const changed=historic.replace("a".repeat(40),"b".repeat(40));
+  const anchor=historic.replace("/docs/old.md)","/docs/old.md#L9)");
+  for(const replacement of [changed,anchor,historic.replace("/docs/old.md)","/docs/moved.md)")]){
+    const candidate=parseIndex(head+row("X","INTEGRATED",replacement)+row("Y","RELEASED",replacement));
+    const errors=taskErrors(candidate,[],[],before);
+    assert.ok(errors.includes("X: terminal evidence reference changed"));
+    assert.ok(errors.includes("Y: terminal evidence reference changed"));
+  }
+  const unchanged=parseIndex(head+row("X","RELEASED")+row("Y","RELEASED",historic.replace("[old]","[evidence]")));
+  assert.deepEqual(taskErrors(unchanged,[],[],before),[]);
+  const activeBefore=parseIndex(head+row("X","IN_REVIEW","[record](tasks/active/X.md)"));
+  assert.deepEqual(taskErrors(parseIndex(head+row("X")),[],[],activeBefore),[]);
+  const regressed=parseIndex(head+row("Y","RELEASED",changed)+row("X","RELEASED"));
+  assert.ok(taskErrors(regressed,[],[],before).includes("Y: terminal evidence reference changed"));
+});
