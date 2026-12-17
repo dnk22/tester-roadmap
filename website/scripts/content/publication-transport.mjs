@@ -3,6 +3,7 @@ import { Resolver } from "node:dns/promises";
 import { readFileSync, statSync } from "node:fs";
 import { isIPv4 } from "node:net";
 import { isAbsolute } from "node:path";
+import { devWriterLock } from "./dev-writer-lock.mjs";
 
 const entrypoints = Object.freeze({
   snapshot: "private.publication_snapshot_v2",
@@ -124,7 +125,7 @@ export function configuredBankDatabase(target, env = process.env) {
   };
 }
 
-async function resolvePoolerAddress(host) {
+export async function resolvePoolerAddress(host) {
   const resolver = new Resolver({ timeout: 3000, tries: 1 });
   try {
     const addresses = await resolver.resolve4(host);
@@ -240,6 +241,15 @@ export async function queryPublication(
     operation === "apply"
       ? "begin isolation level read committed;\n"
       : "begin isolation level read committed read only;\n";
+  const writerGate =
+    operation === "apply"
+      ? `do $$ begin
+          if not pg_catalog.pg_try_advisory_xact_lock(
+            ${devWriterLock.namespace}, ${devWriterLock.operation}
+          ) then raise exception 'PUBLICATION_DEV_WRITER_BUSY'; end if;
+        end $$;
+`
+      : "";
   const child = spawnSync("psql", ["-XAtqw", "-v", "ON_ERROR_STOP=1"], {
     env,
     encoding: "utf8",
@@ -248,6 +258,7 @@ export async function queryPublication(
     input:
       transaction +
       preflight +
+      writerGate +
       "select " +
       entrypoints[operation] +
       "(" +
