@@ -46,7 +46,7 @@ PO-approved 2026-12-17 ICT. Each topic has one normative owner. Summaries/links 
 | Coding / environment parity | [Coding Conventions](workflows/development/coding-conventions.md) |
 | Intake, claim, resume | [Scheduled Execution](workflows/development/mit-scheduled-execution.md) |
 | Role authority | [Agent Roles](agents/agent-roles.md) |
-| Delegation, concurrency, model, isolation | [MA](agents/multi-agent-execution-protocol.md) |
+| Delegation, concurrency, model, isolation | [MA](agents/multi-agent-execution-protocol.md); [MA-03 Quality First model/reasoning policy](agents/multi-agent-execution-protocol.md#ma-03--model-selection-and-resource-budget) applies to all work/schedules/roles |
 | Competence, assignment, knowledge gaps | [AR](agents/role-framework.md), [Assignment](agents/task-assignment-contract.md), [KG](agents/knowledge-gap-protocol.md) respectively |
 | Module admission/delivery | [Module Delivery](workflows/module-delivery/content-module-delivery-workflow-v2.0.md) |
 | Lesson, question, practice methods | [CP](workflows/cp/README.md), [QP](workflows/qp/README.md), [PP](workflows/pp/README.md) respectively |
