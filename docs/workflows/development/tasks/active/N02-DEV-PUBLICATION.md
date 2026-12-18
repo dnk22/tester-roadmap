@@ -11,11 +11,8 @@ Blueprint v1.1 `4cb4987651e74dcd42424f4ea21a2410d5a96cab`; Module Delivery v2.0 
 
 ## Resume / next action
 
-Prepare only the minimal reviewed source activation candidate on `content/n02-dev-publication`, from the verified claim base. Do not merge, deploy manually, or write to Hosted DEV from this checkpoint. Verify the exact activation candidate and obtain coordinated publication/cutover review before enabling or applying it.
+Source activation is merged in [PR #54](https://github.com/dnk22/tester-roadmap/pull/54) and live on Hosted DEV. Do not repeat it. Wait for PO/Architect disposition on a guarded incremental Hosted DEV operator path that coordinates registry and Question Bank on an already initialized target. Reuse the existing publication planner/private transaction and safety gates; no standalone question import before taxonomy, no raw writes or bypass. If approved, rehearse on disposable PostgreSQL, then verify current exact dev CI/alias/target, dry run and review the fingerprint before any authorized hosted apply.
 
-N02-DEVELOPMENT source integration prerequisite is satisfied: [accepted merged source and evidence](https://github.com/dnk22/tester-roadmap/blob/489c7278de3fde61f5ef9ce7120f2058b774bfdb/docs/workflows/development/tasks/active/N02-DEVELOPMENT.md#2026-12-18-ict--po-acceptance-and-source-integration) (PR #50, merge `c6fe9d00c5d0d70a072a5b46388f0b382ad16fb4`). N02 remains Draft. Mít reconciles the actual current dev, worker/claim and all exact approved operator/target/CI/compatibility and guarded dry-run/apply/verify prerequisites under the existing approved scope. If activation requires a minimal publication PR, obtain its required review before merge; use existing coordinated registry publication and canonical Question Bank import; do not import drafts or bypass missing taxonomy/deployment/CI gates. No automatic task claim, self-merge, deployment retry, PROD or unrelated write.
-
-This migration records no new execution or acceptance. Verify actual remote branch, PR, candidate SHA, CI, worker, dependencies and relevant approved authority before any action. Do not infer eligibility from historical wording.
 
 ## Migrated execution evidence
 
@@ -34,5 +31,11 @@ PO confirmed merge of PR #50 and requested task closure. [N02-DEVELOPMENT verifi
 ### 2026-12-18 ICT — source-activation preparation claim
 
 Mít owns the existing N02-DEV-PUBLICATION task and the deterministic branch `content/n02-dev-publication`. Verified base `603472b9e99c392576557e3d78530b038b3c9826`, approved Blueprint v1.1 blob `4cb4987651e74dcd42424f4ea21a2410d5a96cab`, Module Delivery v2.0 blob `1082239a8c950e6969c184d23ebbd7b70126af2c`, and accepted N02-DEVELOPMENT PR #50. [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50297976981) and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50298168506) passed on that exact base; no existing activation branch/PR found. This claim authorizes preparation only at this checkpoint: current hosted deployment still serves Draft from a source-equivalent prior revision. Verify activation-candidate CI, actual registry/traffic compatibility and operator safeguards before any gated hosted action. This checkpoint does not assert dry-run, merge, deployment, registry activation or import.
+
+### 2026-12-18 ICT — source live; hosted incremental publication blocked
+
+PR #54 candidate `46b78958e4f55b4735607c75ae37798a671e1bda` merged to `caee27d7279945dfd06eaae4baaba57561437c95`; [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50312241680) and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50312241258) passed on the merge. Hosted DEV alias was observed READY on that merge. Supabase DEV read-only preflight found bank revision 2, 78 published questions overall and 0 N02 modules, lessons or questions. No hosted apply, migration, rollout retry or PROD change.
+
+The managed publication helper is initialization-only and rejects a nonempty manifest/active registry. The local content sync is IPv4-loopback-only; the existing hosted workflow and importer are question-only and refuse to create taxonomy. Recommend review/approval for narrowly scoped incremental operator support using the existing planner and atomic DB transaction, not a separate publisher. Require expected target/source/fingerprint, N02-only delta (1 module, 4 lessons, 5 assessments, 44 questions), no unrelated or user-data mutation, stale/no-op handling and actual DEV smoke. Keep source/CI evidence distinct from publication acceptance.
 
 <!-- publication-ci-catchup {"version":1,"base":"15e273f404f3d8a30d24171070ac35841d9bbc89"} -->
