@@ -229,3 +229,19 @@ test("unknown apply result must not report success or retry", async () => {
   );
   assert.equal(applies, 1);
 });
+
+test("a reviewed PROD plan cannot be applied to a different project", async () => {
+  const f = fixture();
+  const first = await f.run({ target: "prod:abcdefghijklmnopqrst" });
+  const second = await f.run({ target: "prod:bcdefghijklmnopqrstu" });
+  assert.notEqual(first.planFingerprint, second.planFingerprint);
+  await assert.rejects(
+    f.run({
+      target: "prod:bcdefghijklmnopqrstu",
+      dryRun: false,
+      expectedPlan: first.planFingerprint,
+    }),
+    /STALE_PLAN/u,
+  );
+  assert.ok(!f.calls.includes("apply"));
+});

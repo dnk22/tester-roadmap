@@ -10,3 +10,5 @@ public/documents/
 .vercel/
 
 !.env.example
+!.env.publication.dev.example
+!.env.publication.prod.example

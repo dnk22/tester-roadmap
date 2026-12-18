@@ -36,21 +36,23 @@ export function publicationGit(args, operation, remote = false, bytes = false) {
   }
 }
 
-export function publicationSourceRevision(target) {
-  const head = publicationGit(["rev-parse", "HEAD"], "checkout");
+export function publicationSourceRevision(target, git = publicationGit) {
+  const head = git(["rev-parse", "HEAD"], "checkout");
   if (!/^[a-f0-9]{40}$/u.test(head))
     throw new Error("Invalid checkout revision.");
-  if (target === "dev") {
-    const branch = publicationGit(["branch", "--show-current"], "branch");
+  if (target === "dev" || target === "prod") {
+    const expectedBranch = target === "dev" ? "dev" : "main";
+    const label = target.toUpperCase();
+    const branch = git(["branch", "--show-current"], "branch");
     if (
-      (branch && branch !== "dev") ||
-      publicationGit(
+      (branch && branch !== expectedBranch) ||
+      git(
         ["ls-files", "-v", "--", "question-bank", "website/src/content"],
         "tracked input flags",
       )
         .split("\n")
         .some((line) => /^[a-zS] /u.test(line)) ||
-      publicationGit(
+      git(
         [
           "status",
           "--porcelain",
@@ -59,7 +61,7 @@ export function publicationSourceRevision(target) {
         ],
         "working tree",
       ) ||
-      publicationGit(
+      git(
         [
           "ls-files",
           "--others",
@@ -73,18 +75,25 @@ export function publicationSourceRevision(target) {
       )
     )
       throw new Error(
-        "DEV publication requires a clean dev or detached checkout with tracked inputs only.",
+        label +
+          " publication requires a clean " +
+          expectedBranch +
+          " or detached checkout with tracked inputs only.",
       );
-    const expected = head + "\trefs/heads/dev";
+    const ref = "refs/heads/" + expectedBranch;
+    const expected = head + "\t" + ref;
     if (
-      publicationGit(
-        ["ls-remote", "--exit-code", upstream, "refs/heads/dev"],
-        "trusted dev HEAD",
+      git(
+        ["ls-remote", "--exit-code", upstream, ref],
+        "trusted " + expectedBranch + " HEAD",
         true,
       ) !== expected
     )
       throw new Error(
-        "DEV publication requires the latest merged tester-roadmap dev commit.",
+        label +
+          " publication requires the latest merged tester-roadmap " +
+          expectedBranch +
+          " commit.",
       );
   }
   return head;
