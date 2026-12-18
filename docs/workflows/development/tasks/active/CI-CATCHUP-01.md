@@ -7,9 +7,9 @@
 - Acceptance: tests for eligible explicit request, ordinary metadata no-op, stale head, missing vs in-progress/success/failure, exact run identity, API error and no duplicate dispatch; actual source PR CI and PO review/merge. No live dispatch of publication/DB writes. After merge verify actual catch-up run on authorized publication request; Mít remains responsible for all operational gates.
 
 <!-- automatic-task-closure
-{"version":1,"mode":"source-only-final-pr","pr":null,"requiredCi":["website-ci.yml"]}
+{"version":1,"mode":"source-only-final-pr","pr":53,"requiredCi":["website-ci.yml"]}
 -->
 
 ## Resume / next action
 
-Implement on separate branch, run local verification and hand off exact candidate PR for PO merge. N02-DEV-PUBLICATION remains assigned to Mít, unchanged approval/priority. Do not initiate or modify publication work on Mít's behalf.
+Source completed: [PR #53](https://github.com/dnk22/tester-roadmap/pull/53), exact candidate `806633fdb58d5567b374322cf774b889739792ba`. Local docs tests 24/24 PASS (6 new catch-up tests), structural guard zero errors/78 task IDs/zero link debt. Website CI pending; PO review and merge only. Verify first real request/dispatch after integration; workflow success does not certify CI pass or publication readiness. N02-DEV-PUBLICATION remains assigned to Mít, unchanged approval/priority. Do not initiate or modify publication work on Mít's behalf.
