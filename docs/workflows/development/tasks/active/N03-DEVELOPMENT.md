@@ -12,7 +12,7 @@
 
 ## Resume / next action
 
-Resume existing `content/n03` checkpoint `99f033950e0eb891f5676a9bd43551b2e3c762df`: authored CP, QP and inline PP are Draft. Finish representative isolated N03 quiz taking/result/review preview with synthetic data, complete independent non-author reviews and corrected candidate evidence, then use one final PR. Do not import or deploy N03. Preserve the Blueprint v1.0 / Delivery v2.0 approvals and no overlapping parent.
+Resume existing [Draft PR #58](https://github.com/dnk22/tester-roadmap/pull/58) on `content/n03`, exact candidate `99f033950e0eb891f5676a9bd43551b2e3c762df`. Preview packaged below. Obtain required independent CP/QP/PP educational/technical/final review and exact PR CI; reconcile any requested refinement on this same PR and recapture changed evidence. Keep Draft and do not mark final review/PO merge ready until required checks are met. No Hosted or DB publication.
 
 ## Checkpoints and verification
 
@@ -24,4 +24,8 @@ Content checkpoint `cf322c5bdccd4dea44eaaab303477b9d6d683d7a`: verified-source i
 
 Actual local evidence: frozen install; content and 150 authored questions validated; 292/292 unit tests; format and type check (0 errors, 0 warnings, 1 unrelated existing hint); release 50 pages/1,743 links, 158 public artifacts and no N03 route/ID. Local Draft preview 60 pages/2,381 links; Chromium confirmed expected H1, noindex, no overflow or page error across 11 desktop/mobile/dark views. Four real A4 single-page VI PDFs. Private preview checkpoint `N03-preview-checkpoint-99f0339.zip` is saved in the owner's [ChatGPT Library](https://chatgpt.com/library), carrying 12 screenshots, 4 PDFs and a coverage manifest; not committed to Git. No screenshot of answer keys or real accounts.
 
-Pending final MP gate: N03 Draft is not live and its practice is an inline authored exercise with model answer, not a standalone Practice definition. Synthetic isolated N03 quiz taking/result/review still missing; independent non-author educational/technical/final review and exact PR CI not claimed. Do not transition to IN_REVIEW-ready on this evidence alone.
+### Candidate Preview Pack and Draft PR
+
+Final local capture for candidate `99f033950e0eb891f5676a9bd43551b2e3c762df`: `N03-preview-99f0339.zip` in the owner's [ChatGPT Library](https://chatgpt.com/library), with 15 PNGs, four PDFs and capture manifest. Contents: full-page overview/all four lessons desktop 1440×900 and mobile 390×844; Bài 3 dark 1280×820 and inline exercise; synthetic chapter quiz taking/result/review desktop. Quiz verified in an isolated disposable copy of this candidate where only Draft visibility was enabled for N03 and the test bootstrap provided the synthetic Guest bank: 10 questions, result 9/10, review visible, exactly one grade request, no hosted calls. This is browser/contract evidence, not real Supabase or independent review. N03 has no separate Practice catalog entry; inline practice only.
+
+[Draft PR #58](https://github.com/dnk22/tester-roadmap/pull/58) is the existing single source PR and is not ready to merge. Independent educational, technical and integrated review and exact CI remain pending; do not claim final acceptance or integrated state.
