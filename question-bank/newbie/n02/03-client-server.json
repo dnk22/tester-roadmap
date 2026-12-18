@@ -1,0 +1,500 @@
+[
+  {
+    "question": {
+      "id": "n02-03-q01",
+      "lessonId": "newbie-n02-client-server",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng trên máy tính bảng gửi yêu cầu xem ca trực tới dịch vụ lịch. Trong lần trao đổi này, bên nào là máy khách (client)?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ứng dụng gửi yêu cầu"
+        },
+        {
+          "id": "b",
+          "content": "Dịch vụ tiếp nhận yêu cầu"
+        },
+        {
+          "id": "c",
+          "content": "Bản lịch được trả về"
+        },
+        {
+          "id": "d",
+          "content": "Tên miền của dịch vụ"
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Máy khách là bên đưa ra yêu cầu. Dịch vụ tiếp nhận và xử lý yêu cầu đóng vai trò máy chủ trong lần trao đổi này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Giao tiếp Client–Server",
+          "url": "/learn/newbie/internet-networking/client-server/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-03-q02",
+      "lessonId": "newbie-n02-client-server",
+      "type": "SINGLE_CHOICE",
+      "content": "Dịch vụ lịch vừa nhận yêu cầu lấy lịch lớp M cho thứ Ba. Công việc nào thuộc bước xử lý của máy chủ trước khi trả kết quả?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đặt giờ học vào ô thứ Ba trên điện thoại."
+        },
+        {
+          "id": "b",
+          "content": "Đổi màu nút vừa bấm trên màn hình."
+        },
+        {
+          "id": "c",
+          "content": "Tìm các buổi học khớp cả lớp M lẫn ngày đã chọn."
+        },
+        {
+          "id": "d",
+          "content": "Đọc thao tác chạm vào ô thứ Ba trên điện thoại."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Máy chủ dùng thông tin trong yêu cầu để tìm dữ liệu phù hợp. Nhận thao tác chạm và trình bày lịch trên điện thoại là việc của máy khách.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Giao tiếp Client–Server",
+          "url": "/learn/newbie/internet-networking/client-server/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-03-q03",
+      "lessonId": "newbie-n02-client-server",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả vai trò của dịch vụ lịch. Điện thoại hỏi dịch vụ lịch về buổi học. Dịch vụ lịch hỏi dịch vụ phòng học để tìm phòng trống rồi trả kết quả về điện thoại.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Máy khách khi nhận câu hỏi của điện thoại"
+        },
+        {
+          "id": "b",
+          "content": "Máy chủ khi trả lời yêu cầu của điện thoại"
+        },
+        {
+          "id": "c",
+          "content": "Máy chủ khi nhờ dịch vụ phòng học tìm phòng"
+        },
+        {
+          "id": "d",
+          "content": "Máy khách khi gửi yêu cầu tìm phòng"
+        }
+      ],
+      "correctAnswers": [
+        "b",
+        "d"
+      ],
+      "explanation": "Vai trò phụ thuộc vào từng lần trao đổi. Dịch vụ lịch phục vụ điện thoại nhưng lại là bên yêu cầu thông tin từ dịch vụ phòng học.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Giao tiếp Client–Server",
+          "url": "/learn/newbie/internet-networking/client-server/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-03-q04",
+      "lessonId": "newbie-n02-client-server",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai phần mềm cần thống nhất cách gửi yêu cầu và nhận phản hồi. Giao thức (protocol) giúp chúng thống nhất điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cách tính số chỗ trống trong lớp học"
+        },
+        {
+          "id": "b",
+          "content": "Thứ tự hiển thị các buổi học trên máy"
+        },
+        {
+          "id": "c",
+          "content": "Quyền đăng ký của từng học viên"
+        },
+        {
+          "id": "d",
+          "content": "Cách tổ chức và trao đổi thông điệp"
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Giao thức đặt ra các quy tắc để hai phía trao đổi thông điệp. Nó không tự quyết định cách trình bày lịch hay quy định đăng ký của trường.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Giao tiếp Client–Server",
+          "url": "/learn/newbie/internet-networking/client-server/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-03-q05",
+      "lessonId": "newbie-n02-client-server",
+      "type": "SINGLE_CHOICE",
+      "content": "Thông điệp đến đúng cấu trúc. Ứng dụng hiểu 04/05 là ngày 4 tháng 5, còn dịch vụ hiểu là ngày 5 tháng 4. Điều gì cần được thống nhất thêm?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Quy ước thứ tự ngày và tháng trong dữ liệu"
+        },
+        {
+          "id": "b",
+          "content": "Thứ tự sắp xếp các buổi học trong ngày"
+        },
+        {
+          "id": "c",
+          "content": "Ngày bắt đầu tuần trên màn hình lịch"
+        },
+        {
+          "id": "d",
+          "content": "Khoảng thời gian giữa hai lần làm mới lịch"
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Nhận được thông điệp đúng cấu trúc chưa đảm bảo hai bên hiểu dữ liệu như nhau. Cả hai cần dùng cùng một quy ước cho ngày tháng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Giao tiếp Client–Server",
+          "url": "/learn/newbie/internet-networking/client-server/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-03-q06",
+      "lessonId": "newbie-n02-client-server",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả trường hợp đã có phản hồi từ dịch vụ lịch cho yêu cầu xem lịch tuần.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dịch vụ gửi về danh sách trống."
+        },
+        {
+          "id": "b",
+          "content": "Ứng dụng mới gửi yêu cầu lấy lịch."
+        },
+        {
+          "id": "c",
+          "content": "Dịch vụ trả về thông báo không được phép xem."
+        },
+        {
+          "id": "d",
+          "content": "Ứng dụng đang hiện lịch lưu từ tuần trước."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "c"
+      ],
+      "explanation": "Danh sách trống và thông báo từ chối đều là phản hồi. Việc đã gửi yêu cầu hoặc nhìn thấy dữ liệu cũ không cho biết dịch vụ đã trả lời lần này chưa.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Giao tiếp Client–Server",
+          "url": "/learn/newbie/internet-networking/client-server/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-03-q07",
+      "lessonId": "newbie-n02-client-server",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn chọn ngày thứ Ba. Ứng dụng gửi đúng ngày, dịch vụ xử lý và trả danh sách buổi học. Bước nào còn cần kiểm tra để biết người dùng nhìn thấy đúng lịch?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kiểm tra ứng dụng đã gửi đúng yêu cầu lần nữa."
+        },
+        {
+          "id": "b",
+          "content": "So sánh dữ liệu trả về với lịch trên màn hình."
+        },
+        {
+          "id": "c",
+          "content": "Đối chiếu số lần gửi yêu cầu và nhận phản hồi."
+        },
+        {
+          "id": "d",
+          "content": "Đo từ lúc chọn ngày đến lúc nhận được dữ liệu."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Sau khi nhận dữ liệu, máy khách còn phải trình bày nó. Cần so sánh dữ liệu của đúng lượt yêu cầu với những gì hiện trên màn hình.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Giao tiếp Client–Server",
+          "url": "/learn/newbie/internet-networking/client-server/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-03-q08",
+      "lessonId": "newbie-n02-client-server",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn mở Network trước khi chọn thứ Ba trên bản web. Response của đúng lớp, ngày và cùng múi giờ ghi 14:00, nhưng màn hình 24 giờ ghi 04:00. Bằng chứng này cho phép ghi nhận gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Máy chủ đã lưu giờ học là 04:00."
+        },
+        {
+          "id": "b",
+          "content": "Yêu cầu của trình duyệt bị thất lạc."
+        },
+        {
+          "id": "c",
+          "content": "Dịch vụ đã trả nhầm giờ thành 04:00."
+        },
+        {
+          "id": "d",
+          "content": "Giờ hiển thị khác giờ trong phản hồi."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Network cung cấp bằng chứng về phản hồi mà trình duyệt nhận được. Ghi cả giá trị nhận và giá trị hiển thị; chưa kết luận nguyên nhân gốc hoặc giờ thật sự đã lưu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Giao tiếp Client–Server",
+          "url": "/learn/newbie/internet-networking/client-server/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 2,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-03-q09",
+      "lessonId": "newbie-n02-client-server",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn mở Network trước khi chọn lớp. Màn hình vẫn xoay chờ. Bằng chứng nào phân biệt được “chưa có phản hồi” với “đã nhận phản hồi nhưng chưa hiện danh sách”?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tên lớp vẫn nằm trên thanh tiêu đề."
+        },
+        {
+          "id": "b",
+          "content": "Tab Network có dòng tải ảnh trả kết quả."
+        },
+        {
+          "id": "c",
+          "content": "Có phản hồi của đúng yêu cầu lấy danh sách lớp vừa chọn."
+        },
+        {
+          "id": "d",
+          "content": "Ảnh vòng xoay ở hai thời điểm cách nhau năm giây."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Một phản hồi của ảnh không thay cho phản hồi danh sách. Chọn đúng yêu cầu liên quan đến thao tác và xem đã nhận phản hồi chưa; chỉ nhìn vòng xoay không phân biệt được hai trường hợp.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Giao tiếp Client–Server",
+          "url": "/learn/newbie/internet-networking/client-server/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 2,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-03-q10",
+      "lessonId": "newbie-n02-client-server",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng đã lưu đủ ảnh và ngày chụp trên máy. Bộ lọc theo ngày có thể xử lý ngay trên máy. Khi bấm Lọc, số yêu cầu ít nhất cần gửi tới máy chủ là bao nhiêu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Một yêu cầu lấy ngày chụp"
+        },
+        {
+          "id": "b",
+          "content": "Không có yêu cầu nào"
+        },
+        {
+          "id": "c",
+          "content": "Một yêu cầu cho mỗi ảnh"
+        },
+        {
+          "id": "d",
+          "content": "Hai yêu cầu, lấy ngày rồi lấy ảnh"
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Ứng dụng có thể xử lý ngay trên máy khi đã có đủ dữ liệu. Một thao tác trên giao diện không nhất thiết tạo ra yêu cầu qua mạng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Giao tiếp Client–Server",
+          "url": "/learn/newbie/internet-networking/client-server/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-03-q11",
+      "lessonId": "newbie-n02-client-server",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả kết luận được dữ kiện hỗ trợ. Một lần mở album tạo hai yêu cầu riêng. Dịch vụ trả tên album cho yêu cầu thứ nhất và thông báo lỗi cho yêu cầu lấy ảnh. Màn hình chỉ hiện tên.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Một lần bấm đã tạo nhiều yêu cầu."
+        },
+        {
+          "id": "b",
+          "content": "Hai yêu cầu nhận được hai kết quả khác nhau."
+        },
+        {
+          "id": "c",
+          "content": "Yêu cầu lấy ảnh không nhận được phản hồi."
+        },
+        {
+          "id": "d",
+          "content": "Tải được tên cho thấy ảnh cũng đã về máy."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "b"
+      ],
+      "explanation": "Tên album và ảnh được lấy riêng. Thông báo lỗi là một phản hồi cho yêu cầu lấy ảnh, nhưng không phải nội dung ảnh cần hiển thị.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Giao tiếp Client–Server",
+          "url": "/learn/newbie/internet-networking/client-server/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

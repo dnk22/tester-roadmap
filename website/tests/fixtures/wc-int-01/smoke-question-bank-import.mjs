@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import { orchestratePublication } from "../../../../supabase/ci/content-publication.mjs";
 import { bankChangeSetSchema } from "../../../scripts/content/publication-plan.ts";
 import { readQuestionBank } from "../../../scripts/content/question-bank-source.mjs";
@@ -41,7 +42,7 @@ const baselinePaths = execFileSync(
   .split("\n")
   .filter(Boolean);
 assert.ok(baselinePaths.length, "The historical bank must be present.");
-const baseline = bankChangeSetSchema.parse(
+const historical = bankChangeSetSchema.parse(
   baselinePaths.flatMap((path) =>
     JSON.parse(
       execFileSync("git", ["show", publishedBaseline + ":" + path], {
@@ -50,7 +51,19 @@ const baseline = bankChangeSetSchema.parse(
     ),
   ),
 );
-const authored = await readQuestionBank(process.cwd());
+const all = await readQuestionBank(process.cwd());
+const authored = all.filter((q) => q.status !== "draft");
+// Seed any newly released scopes too: the historical bank alone cannot
+// satisfy lesson/module coverage once another module becomes published.
+const historicalLessons = new Set(
+  historical.map(({ question }) => question.lessonId),
+);
+const baseline = [
+  ...historical,
+  ...authored
+    .filter((q) => !historicalLessons.has(q.lessonId))
+    .map((question) => ({ question })),
+];
 assert.ok(baseline.length && authored.length > baseline.length);
 const original = new Map(
   baseline.map(({ question }) => [question.id, question]),
@@ -58,11 +71,13 @@ const original = new Map(
 const inserts = authored.filter(
   (question) => !original.has(question.id),
 ).length;
-const updates = authored.filter(
-  (question) =>
-    question.version > (original.get(question.id)?.version ?? question.version),
-).length;
+const changed = authored.filter(
+  (q) => original.has(q.id) && !isDeepStrictEqual(original.get(q.id), q),
+);
+const archived = changed.filter((q) => q.status === "archived").length;
+const updates = changed.length - archived;
 assert.ok(inserts > 0 && updates > 0);
+assert.ok(changed.some((q) => q.version > original.get(q.id).version));
 const dir = mkdtempSync(join(tmpdir(), "testerlab-bank-import-"));
 function run(script, args) {
   return execFileSync(process.execPath, [script, ...args], {
@@ -139,12 +154,17 @@ try {
     );
   const userBefore = progress();
   assert.ok(userBefore);
-  assert.equal(publicCount(), baseline.length);
+  assert.equal(
+    publicCount(),
+    baseline.filter(({ question }) => question.status === "published").length,
+  );
   const before = snapshot();
   const dry = invoke("--dry-run");
   assert.equal(dry.status, "DRY_RUN");
   assert.equal(dry.inserted, inserts);
   assert.equal(dry.updated, updates);
+  assert.equal(dry.archived, archived);
+  assert.equal(dry.unchanged, authored.length - inserts - updates - archived);
   assert.equal(snapshot(), before);
   assert.match(dry.planFingerprint, /^[a-f0-9]{64}$/u);
   assert.throws(
@@ -173,9 +193,21 @@ try {
   assert.equal(result.planFingerprint, dry.planFingerprint);
   assert.equal(result.status, "APPLIED");
   assert.equal(result.revision, dry.plannedRevision);
+  const expected = new Map([...original, ...authored.map((q) => [q.id, q])]);
   assert.equal(
     publicCount(),
-    authored.filter((q) => q.status === "published").length,
+    [...expected.values()].filter((q) => q.status === "published").length,
+  );
+  const identities = JSON.parse(
+    sql(
+      `select jsonb_agg(jsonb_build_array(q->>'id', q->>'lessonId', q->>'status', q->'version') order by q->>'id' collate "C") from jsonb_array_elements(private.publication_snapshot_v2()->'questions') q;`,
+    ),
+  );
+  assert.deepEqual(
+    identities,
+    [...expected.values()]
+      .map((q) => [q.id, q.lessonId, q.status, q.version])
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
   );
   assert.equal(progress(), userBefore);
   const after = snapshot();
@@ -234,7 +266,7 @@ try {
       ).sort(),
     );
   console.log(
-    `PASS disposable Question Bank ${baseline.length} → ${authored.length}, protected coordinator + real CLI, exact read-only dry-run, stale fingerprint rejection, no-op replay, unchanged progress and no public grading keys.`,
+    `PASS disposable Question Bank (${all.length} authored, ${all.length - authored.length} drafts excluded), ${baseline.length} → ${expected.size} persisted, protected coordinator + real CLI, exact read-only dry-run, stale fingerprint rejection, no-op replay, unchanged progress and no public grading keys.`,
   );
 } finally {
   rmSync(dir, { recursive: true, force: true });

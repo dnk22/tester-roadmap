@@ -1,0 +1,40 @@
+---
+kind: "module"
+id: "newbie-n02"
+slug: "internet-networking"
+title: "Internet và mạng máy tính"
+description: "Hiểu đường đi của dữ liệu và mô tả chính xác điều xảy ra khi một ứng dụng chậm hoặc mất kết nối."
+order: 2
+status: "draft"
+locale: "vi"
+domainId: "newbie"
+difficulty: "beginner"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+
+<LearningCallout variant="scenario" locale="vi">
+
+Bạn đến phòng A theo lịch trên điện thoại. Cửa khóa. Cả lớp đã chuyển sang phòng B, và điện thoại của người ngồi cạnh cũng ghi phòng B. Cả hai máy đều có sóng Wi-Fi. Bạn sẽ bắt đầu kiểm tra từ đâu?
+
+</LearningCallout>
+
+## Đi theo một lần làm mới lịch
+
+Ứng dụng có thể mở ngay bản lịch đã lưu trên máy. Để lấy thay đổi từ trường, nó cần tìm đúng nơi cung cấp lịch, gửi yêu cầu và nhận dữ liệu. Cuối cùng, ứng dụng còn phải đưa thông tin mới lên màn hình. Mỗi bước để lại những dấu hiệu khác nhau.
+
+<LearningBlock kind="objectives" locale="vi" id="muc-tieu-chuong">
+
+- Xác định thao tác nào có thể làm trong mạng cục bộ và thao tác nào trong ví dụ cần đến Internet.
+- Đối chiếu địa chỉ với SIT/UAT được giao trước khi báo lỗi chức năng.
+- Theo dấu yêu cầu và phản hồi trong tab Network, rồi so với màn hình.
+- Ghi nhận biểu hiện chậm, gián đoạn và kết quả sau khi có mạng trở lại.
+
+</LearningBlock>
+
+## Từ lời kể đến bằng chứng
+
+“Lỗi mạng” là một phỏng đoán. “Lúc 9 giờ 05, tôi bấm Làm mới trên máy thử. Sau 8 giây, màn hình báo hết thời gian chờ và vẫn hiện phòng A, cập nhật lần cuối lúc 8 giờ” là một quan sát mà người khác có thể kiểm tra tiếp.
+
+Trong chương này, bạn sẽ dùng các tình huống giả định, từ máy in trong văn phòng đến ứng dụng đặt chỗ. Bạn sẽ so sánh Wi-Fi với 4G/5G, nhận biết khi cần hỏi về quyền vào môi trường thử và luyện ghi điều đã thấy. Các ví dụ đều dùng dữ liệu giả lập; không cần truy cập hệ thống thật, thiết lập mạng hay cài công cụ.

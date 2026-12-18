@@ -1,0 +1,456 @@
+[
+  {
+    "question": {
+      "id": "n02-01-q01",
+      "lessonId": "newbie-n02-networks-internet",
+      "type": "SINGLE_CHOICE",
+      "content": "Ba máy ở phòng vé cùng gửi phiếu đến một máy in qua mạng. Đâu là tài nguyên các máy đang dùng chung?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nội dung của phiếu vừa gửi"
+        },
+        {
+          "id": "b",
+          "content": "Máy in ở phòng vé"
+        },
+        {
+          "id": "c",
+          "content": "Bộ nhớ của máy gửi phiếu"
+        },
+        {
+          "id": "d",
+          "content": "Bản lịch lưu trên từng máy"
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Ba máy cùng sử dụng một thiết bị là máy in. Nội dung phiếu là dữ liệu chuyển tới thiết bị đó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mạng máy tính và Internet",
+          "url": "/learn/newbie/internet-networking/networks-internet/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-01-q02",
+      "lessonId": "newbie-n02-networks-internet",
+      "type": "SINGLE_CHOICE",
+      "content": "Mạng cục bộ của cửa hàng vẫn chạy nhưng mất đường ra Internet. Máy tính được phép gửi tệp thẳng tới máy in trong cửa hàng. Tệp cần in chỉ có trên kho trực tuyến bên ngoài. Bước nào cần đường ra Internet?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chọn số bản in trên máy tính"
+        },
+        {
+          "id": "b",
+          "content": "Gửi tệp đã tải cho máy in"
+        },
+        {
+          "id": "c",
+          "content": "In bản đã có trong máy in"
+        },
+        {
+          "id": "d",
+          "content": "Lấy tệp từ kho về máy tính"
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Máy tính phải lấy tệp từ ngoài mạng cục bộ trước khi gửi việc in. Máy in có thể vẫn nhận được các tệp khác đã có trong cửa hàng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mạng máy tính và Internet",
+          "url": "/learn/newbie/internet-networking/networks-internet/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-01-q03",
+      "lessonId": "newbie-n02-networks-internet",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả nhận định đúng về máy tính dùng Wi-Fi và máy in dùng dây trong cùng mạng cục bộ.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai thiết bị có thể trao đổi nếu mạng cho phép."
+        },
+        {
+          "id": "b",
+          "content": "Máy in phải chuyển sang Wi-Fi để nhận dữ liệu."
+        },
+        {
+          "id": "c",
+          "content": "Cùng mạng chưa cho biết ai được dùng máy in."
+        },
+        {
+          "id": "d",
+          "content": "Dùng dây có nghĩa máy in ở ngoài mạng cục bộ."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "c"
+      ],
+      "explanation": "Mạng cục bộ có thể nối thiết bị bằng cả dây và sóng vô tuyến. Cách nối không quyết định quyền dùng tài nguyên.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mạng máy tính và Internet",
+          "url": "/learn/newbie/internet-networking/networks-internet/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-01-q04",
+      "lessonId": "newbie-n02-networks-internet",
+      "type": "SINGLE_CHOICE",
+      "content": "Điện thoại đã kết nối Wi-Fi và hiển thị tín hiệu mạnh. Chỉ từ vạch sóng, bạn biết điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Điện thoại đang thu tín hiệu Wi-Fi mạnh."
+        },
+        {
+          "id": "b",
+          "content": "Dịch vụ lớp học đang trả lời."
+        },
+        {
+          "id": "c",
+          "content": "Đường ra Internet đang ổn định."
+        },
+        {
+          "id": "d",
+          "content": "Điện thoại vừa nhận bản lịch mới."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Vạch sóng phản ánh tín hiệu Wi-Fi mà điện thoại thu được. Nó không cho biết các chặng tiếp theo hay kết quả của một lần tải lịch.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mạng máy tính và Internet",
+          "url": "/learn/newbie/internet-networking/networks-internet/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-01-q05",
+      "lessonId": "newbie-n02-networks-internet",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn tắt Wi-Fi trên điện thoại. Máy chỉ còn dùng dữ liệu 4G và vẫn nhận được bản tin mới từ trường qua Internet. Điện thoại nhận tin qua đâu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Điểm phát Wi-Fi của trường"
+        },
+        {
+          "id": "b",
+          "content": "Mạng cục bộ ở nhà"
+        },
+        {
+          "id": "c",
+          "content": "Mạng di động của nhà cung cấp"
+        },
+        {
+          "id": "d",
+          "content": "Bản tin lưu từ ngày hôm trước"
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "4G là một cách dùng mạng di động để truy cập Internet. Máy không cần kết nối Wi-Fi để nhận tin trong lượt này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mạng máy tính và Internet",
+          "url": "/learn/newbie/internet-networking/networks-internet/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-01-q06",
+      "lessonId": "newbie-n02-networks-internet",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiếu thử ghi SIT chỉ truy cập qua mạng công ty hoặc VPN được cấp. Điện thoại dùng 4G nhận được tin mới từ ứng dụng chat nhưng không mở được SIT. Việc nào nên kiểm tra trước?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đổi sang UAT dù phiếu thử chỉ định SIT."
+        },
+        {
+          "id": "b",
+          "content": "Đối chiếu đường truy cập SIT được cấp trên điện thoại."
+        },
+        {
+          "id": "c",
+          "content": "Ghi sự cố SIT ảnh hưởng tất cả người dùng."
+        },
+        {
+          "id": "d",
+          "content": "Kết luận 4G không kết nối được Internet."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Tin nhắn mới cho thấy đường tới dịch vụ chat đã hoạt động, không chứng minh truy cập được SIT nội bộ. Kiểm tra điều kiện cấp quyền và đường truy cập trước khi quy lỗi cho ứng dụng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mạng máy tính và Internet",
+          "url": "/learn/newbie/internet-networking/networks-internet/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 2,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-01-q07",
+      "lessonId": "newbie-n02-networks-internet",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả điều có thể khẳng định. Lúc 10 giờ, bạn mở bảng giá và thấy “Cập nhật lúc 8 giờ”. Ứng dụng lưu bản đã tải và chỉ đổi mốc khi nhận bản mới. Cửa hàng đã đổi giá lúc 9 giờ.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thiết bị mất Internet từ 8 giờ."
+        },
+        {
+          "id": "b",
+          "content": "Màn hình đang hiển thị bản cũ."
+        },
+        {
+          "id": "c",
+          "content": "Cửa hàng chưa lưu được giá mới."
+        },
+        {
+          "id": "d",
+          "content": "Ứng dụng có thể hiển thị dữ liệu đã lưu."
+        }
+      ],
+      "correctAnswers": [
+        "b",
+        "d"
+      ],
+      "explanation": "Mốc 8 giờ sớm hơn lần đổi giá. Bạn đã xem được một bản đã lưu, nhưng thao tác mở bảng giá không cho biết tình trạng kết nối trong hai giờ qua.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mạng máy tính và Internet",
+          "url": "/learn/newbie/internet-networking/networks-internet/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-01-q08",
+      "lessonId": "newbie-n02-networks-internet",
+      "type": "SINGLE_CHOICE",
+      "content": "Điện thoại đã lưu thông báo “Nghỉ thứ Sáu”. Trường vừa đính chính thành thứ Hai. Khi chỉ dùng Wi-Fi, dấu hiệu nào cho thấy máy đã nhận được thay đổi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dòng “Nghỉ thứ Sáu” hiện ngay sau khi mở."
+        },
+        {
+          "id": "b",
+          "content": "Màn hình thông báo hiển thị đủ hình và chữ."
+        },
+        {
+          "id": "c",
+          "content": "Sau khi làm mới, ngày nghỉ đổi sang thứ Hai."
+        },
+        {
+          "id": "d",
+          "content": "Sau khi bật Wi-Fi, nút Làm mới vẫn bấm được."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Thông tin đổi ngày giúp phân biệt bản vừa nhận với bản đã lưu. Tốc độ mở, hình ảnh có sẵn và trạng thái của nút không cho thấy bản nào đã được tải.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mạng máy tính và Internet",
+          "url": "/learn/newbie/internet-networking/networks-internet/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-01-q09",
+      "lessonId": "newbie-n02-networks-internet",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chọn tất cả cách giúp so sánh hai lượt lấy lịch qua Wi-Fi và dữ liệu di động trên cùng điện thoại.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng cùng tài khoản và chọn cùng buổi học."
+        },
+        {
+          "id": "b",
+          "content": "Ghi giờ, đường truyền thực sự dùng và kết quả từng lượt."
+        },
+        {
+          "id": "c",
+          "content": "Thực hiện cùng thao tác làm mới ở cả hai lượt."
+        },
+        {
+          "id": "d",
+          "content": "Đổi sang lớp khác ở lượt sau để tránh xem lại lịch cũ."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "Giữ nguyên đối tượng và thao tác giúp giảm những khác biệt không cần thiết. Đổi lớp sẽ làm thay đổi cả dữ liệu cần lấy, khiến hai kết quả khó so sánh.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Mạng máy tính và Internet",
+          "url": "/learn/newbie/internet-networking/networks-internet/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n02-01-q10",
+      "lessonId": "newbie-n02-networks-internet",
+      "type": "SINGLE_CHOICE",
+      "content": "Lúc 15:01, làm mới qua Wi-Fi báo lỗi. Lúc 15:03, cùng máy và tài khoản lấy được bảng điểm mới qua dữ liệu di động. Vì sao chưa nên ghi “Wi-Fi gây lỗi”?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Vì số vạch sóng của hai mạng phải bằng nhau."
+        },
+        {
+          "id": "b",
+          "content": "Vì hai lần đều dùng chung một tài khoản."
+        },
+        {
+          "id": "c",
+          "content": "Vì lần sau đã lấy được dữ liệu ở cùng dịch vụ."
+        },
+        {
+          "id": "d",
+          "content": "Vì dịch vụ có thể đã hoạt động trở lại giữa hai lượt."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Ngoài đường truyền, thời điểm cũng thay đổi. Có thể ghi nhận hai kết quả khác nhau, rồi thử đối chiếu thêm bằng dấu hiệu phân biệt dữ liệu mới với bản đã lưu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Mạng máy tính và Internet",
+          "url": "/learn/newbie/internet-networking/networks-internet/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

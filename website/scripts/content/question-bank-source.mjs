@@ -2,6 +2,9 @@ import { constants } from "node:fs";
 import { lstat, open, readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { compareCodeUnits } from "../../src/features/content/manifest/canonicalManifest.ts";
+import { buildContentModel } from "../../src/features/content/manifest/contentManifest.ts";
+import { createPracticeEngineRegistry } from "../../src/features/practice/registry/practiceEngineRegistry.ts";
+import { representativePracticeEngines } from "../../src/features/practice/registry/representativePracticeEngines.ts";
 import { validateContent } from "../../src/features/content/validateContent.ts";
 import { readCanonicalSources } from "./canonical-input.mjs";
 import { bankChangeSetSchema } from "./publication-plan.ts";
@@ -79,16 +82,32 @@ async function readLayout(root) {
   return files;
 }
 
-export async function readQuestionBankSource(websiteRoot) {
+// Validate against the full authoring tree before excluding any draft. Import
+// additionally binds the canonical release projection to the same Git inputs.
+export async function readQuestionBankSource(websiteRoot, sourceRevision) {
   const root = resolve(websiteRoot, "../question-bank");
   const files = await readLayout(root);
   let canonical;
+  let releasedLessons;
   try {
     const sources = await readCanonicalSources(join(websiteRoot, "src"));
-    canonical = validateContent(sources.content).canonical;
+    if (sourceRevision !== undefined) {
+      const engines = createPracticeEngineRegistry(
+        representativePracticeEngines,
+      );
+      const { authoring, manifest } = buildContentModel(
+        sources,
+        sourceRevision,
+        engines.resolve,
+      );
+      canonical = authoring.canonical;
+      releasedLessons = new Set(manifest.lessons.map(({ id }) => id));
+    } else {
+      canonical = validateContent(sources.content).canonical;
+    }
   } catch {
     throw new Error(
-      "Invalid canonical lesson, module, or domain metadata in website/src/content.",
+      "Invalid canonical curriculum, assessment or practice metadata in website/src/content.",
     );
   }
   const questions = new Map();
@@ -146,6 +165,15 @@ export async function readQuestionBankSource(websiteRoot) {
             " at entry " +
             (index + 1) +
             ".",
+        );
+      if (
+        question.status !== "draft" &&
+        ((releasedLessons && !releasedLessons.has(lesson.id)) ||
+          lesson.status === "draft" ||
+          (question.status === "published" && lesson.status !== "published"))
+      )
+        throw new Error(
+          "Invalid Question Bank publication ancestry: " + question.id + ".",
         );
       questions.set(question.id, question);
       if (questions.size > maxRows)
