@@ -12,3 +12,7 @@ Implement approved bounded source scope, test and open PR to dev. PO merges afte
 ## Checkpoints and verification
 
 Claimed by ChatGPT on branch `feat/content-publish-cli` from `29264c25c3ec3dd5836f7c220a6ee3ff629e1f30`. PO intends manual import; N02 operator evidence preserved via PR #55 discussion. No code, test or hosted operation asserted at this checkpoint.
+
+## Verified integration
+
+- [PR #56](https://github.com/dnk22/tester-roadmap/pull/56) merged to dev at `cd1f0bb2c5bf3d4a48cda5b866084db2257022cf`, candidate `126c8e12a0139fcecf8bd16af324c234ff4cd138`: [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50335049910) and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50335049930) PASS; post-merge [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50335329622) and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50335329798) PASS. Source integration accepted by PO merge, not hosted acceptance. No hosted write by this task. Separate follow-up CONTENT-PUBLISH-ENV-01 handles env configuration and approved future PROD source scope.
