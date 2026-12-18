@@ -26,7 +26,7 @@ test("local publication retains the explicit IPv4 loopback guard", () => {
   assert.throws(() => parseLocalDatabase(local, "local:54322/postgres"));
   assert.throws(
     () => configuredBankDatabase("prod", {}),
-    /explicitly local or dev/u,
+    /SUPABASE_PROD_PROJECT_REF/u,
   );
 });
 
@@ -140,4 +140,88 @@ fi
       /command failed/u.test(error.message) &&
       !error.message.includes("example"),
   );
+});
+
+test("PROD is separately configured and cannot use the DEV project", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "prod-publish-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const ca = join(dir, "test.pem");
+  writeFileSync(ca, "-----BEGIN CERTIFICATE-----\nfixture\n");
+  const ref = "abcdefghijklmnopqrst";
+  const host = "aws-1-us-east-1.pooler.supabase.com";
+  const url = `postgresql://postgres.${ref}:synthetic%40pass@${host}:5432/postgres`;
+  const env = {
+    SUPABASE_PROD_PROJECT_REF: ref,
+    SUPABASE_PROD_DB_URL: url,
+    SUPABASE_PROD_POOLER_HOST: host,
+    SUPABASE_PROD_CA_FILE: ca,
+  };
+  const db = configuredBankDatabase("prod", env);
+  assert.equal(db.label, "prod:" + ref);
+  assert.throws(
+    () =>
+      configuredBankDatabase("prod", {
+        ...env,
+        SUPABASE_PROD_PROJECT_REF: "chqshdbntttxzrahlcma",
+      }),
+    /separate verified PROD project/u,
+  );
+  assert.throws(
+    () => configuredBankDatabase("dev", env),
+    /SUPABASE_DEV_DB_URL/u,
+  );
+  for (const wrong of [
+    url.replace(ref, "chqshdbntttxzrahlcma"),
+    url.replace("5432", "6543"),
+    url.replace("postgres.", "service_role."),
+    url.replace(host, "example.com"),
+    url + "?sslmode=disable",
+  ]) {
+    assert.throws(
+      () =>
+        configuredBankDatabase("prod", { ...env, SUPABASE_PROD_DB_URL: wrong }),
+      /PROD requires/u,
+    );
+  }
+  assert.throws(
+    () =>
+      configuredBankDatabase("prod", {
+        ...env,
+        SUPABASE_PROD_CA_FILE: "not-absolute.pem",
+      }),
+    /CA certificate/u,
+  );
+  const inputs = [];
+  const transport = {
+    resolveAddress: async (value) => {
+      assert.equal(value, host);
+      return "192.0.2.20";
+    },
+    spawn: (command, args, options) => {
+      assert.equal(command, "psql");
+      assert.equal(options.env.PGHOST, host);
+      assert.equal(options.env.PGHOSTADDR, "192.0.2.20");
+      assert.equal(options.env.PGSSLROOTCERT, ca);
+      assert.equal(options.env.PGSSLMODE, "verify-full");
+      assert.equal(options.env.PGUSER, "postgres." + ref);
+      inputs.push(options.input);
+      return { status: 0, stdout: "{}" };
+    },
+  };
+  const plan = {
+    review: { beforeFingerprint: "a".repeat(64), expected: {}, after: {} },
+    effective: {},
+    changeSet: [],
+  };
+  await queryPublication(db, "snapshot", undefined, transport);
+  await queryPublication(db, "dryRun", plan, transport);
+  await queryPublication(db, "apply", plan, transport);
+  for (const sql of inputs) {
+    assert.match(sql, /PUBLICATION_PROD_CONTRACT_MISMATCH/u);
+    assert.match(sql, /PUBLICATION_TARGET_MISMATCH/u);
+  }
+  assert.match(inputs[0], /^begin isolation level read committed read only;/u);
+  assert.match(inputs[1], /^begin isolation level read committed read only;/u);
+  assert.match(inputs[2], /^begin isolation level read committed;/u);
+  assert.match(inputs[2], /pg_try_advisory_xact_lock/u);
 });

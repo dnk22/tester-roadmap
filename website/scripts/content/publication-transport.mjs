@@ -49,7 +49,9 @@ export function parseLocalDatabase(value, target) {
 }
 
 const devRef = "chqshdbntttxzrahlcma";
-const providerHost = /^aws-[0-9]+-ap-southeast-2\.pooler\.supabase\.com$/u;
+const devProviderHost = /^aws-[0-9]+-ap-southeast-2\.pooler\.supabase\.com$/u;
+const prodProviderHost =
+  /^aws-[0-9]+-[a-z]{2}(?:-[a-z]+)+-[0-9]+\.pooler\.supabase\.com$/u;
 
 function decodePassword(value) {
   try {
@@ -76,16 +78,31 @@ export function configuredBankDatabase(target, env = process.env) {
       "local:" + url.port + "/" + url.pathname.slice(1),
     );
   }
-  if (target !== "dev")
-    throw new Error("Target must be explicitly local or dev.");
-  const host = env.SUPABASE_DEV_POOLER_HOST;
-  const caFile = env.SUPABASE_DEV_CA_FILE;
+  if (!["dev", "prod"].includes(target))
+    throw new Error("Target must be explicitly local, dev or prod.");
+  const label = target.toUpperCase();
+  const prefix = "SUPABASE_" + label + "_";
+  const ref = target === "dev" ? devRef : env.SUPABASE_PROD_PROJECT_REF;
+  if (
+    target === "prod" &&
+    (!/^[a-z0-9]{20}$/u.test(ref ?? "") || ref === devRef)
+  )
+    throw new Error(
+      "Configure SUPABASE_PROD_PROJECT_REF for a separate verified PROD project.",
+    );
+  const providerHost = target === "dev" ? devProviderHost : prodProviderHost;
+  const host = env[prefix + "POOLER_HOST"];
+  const caFile = env[prefix + "CA_FILE"];
   let url;
   try {
-    url = new URL(env.SUPABASE_DEV_DB_URL);
+    url = new URL(env[prefix + "DB_URL"]);
   } catch {
     throw new Error(
-      "Configure SUPABASE_DEV_DB_URL for the verified DEV Session Pooler.",
+      "Configure " +
+        prefix +
+        "DB_URL for the verified " +
+        label +
+        " Session Pooler.",
     );
   }
   if (
@@ -93,14 +110,17 @@ export function configuredBankDatabase(target, env = process.env) {
     url.hostname !== host ||
     !["postgres:", "postgresql:"].includes(url.protocol) ||
     url.port !== "5432" ||
-    url.username !== "postgres." + devRef ||
+    url.username !== "postgres." + ref ||
     url.pathname !== "/postgres" ||
     !url.password ||
     url.href.includes("?") ||
     url.href.includes("#")
   )
     throw new Error(
-      "DEV requires the verified IPv4 Session Pooler on port 5432 and the exact DEV database and role, without URL options.",
+      label +
+        " requires the verified IPv4 Session Pooler on port 5432 and the exact " +
+        label +
+        " database and role, without URL options.",
     );
   try {
     if (!isAbsolute(caFile ?? "")) throw new Error();
@@ -111,11 +131,13 @@ export function configuredBankDatabase(target, env = process.env) {
       throw new Error();
   } catch {
     throw new Error(
-      "Configure SUPABASE_DEV_CA_FILE as an absolute path to the approved Supabase CA certificate.",
+      "Configure " +
+        prefix +
+        "CA_FILE as an absolute path to the approved Supabase CA certificate.",
     );
   }
   return {
-    label: "dev",
+    label: target === "dev" ? "dev" : "prod:" + ref,
     host,
     caFile,
     port: "5432",
@@ -135,7 +157,7 @@ export async function resolvePoolerAddress(host) {
     // Never print DNS resolver details or the supplied connection string.
   }
   throw new Error(
-    "The verified DEV Session Pooler has no reachable IPv4 DNS answer.",
+    "The verified Session Pooler has no reachable IPv4 DNS answer.",
   );
 }
 
@@ -153,31 +175,32 @@ export async function queryPublication(
   db,
   operation,
   { review, effective, changeSet } = {},
+  { resolveAddress = resolvePoolerAddress, spawn = spawnSync } = {},
 ) {
   if (
     !Object.hasOwn(entrypoints, operation) ||
     (operation !== "snapshot" && !review)
   )
     throw new Error("Invalid publication operation.");
-  const dev = db.label === "dev";
-  const hostaddr = dev ? await resolvePoolerAddress(db.host) : "127.0.0.1";
+  const hosted = db.label === "dev" || /^prod:[a-z0-9]{20}$/u.test(db.label);
+  const hostaddr = hosted ? await resolveAddress(db.host) : "127.0.0.1";
   const env = {
     PATH: process.env.PATH,
-    PGHOST: dev ? db.host : hostaddr,
+    PGHOST: hosted ? db.host : hostaddr,
     PGHOSTADDR: hostaddr,
     PGPORT: db.port,
     PGDATABASE: db.database,
     PGUSER: db.user,
     PGPASSWORD: db.password,
     PGPASSFILE: "/dev/null",
-    PGSSLMODE: dev ? "verify-full" : "disable",
-    ...(dev ? { PGSSLROOTCERT: db.caFile } : {}),
+    PGSSLMODE: hosted ? "verify-full" : "disable",
+    ...(hosted ? { PGSSLROOTCERT: db.caFile } : {}),
     PGGSSENCMODE: "disable",
     PGCONNECT_TIMEOUT: "3",
     PGOPTIONS: "-c statement_timeout=20000 -c client_encoding=UTF8",
     LC_ALL: "C",
     // The isolated Docker CI psql shim validates these selectors itself.
-    ...(!dev && process.env.TESTERLAB_BROWSER_DB_CONTAINER
+    ...(!hosted && process.env.TESTERLAB_BROWSER_DB_CONTAINER
       ? {
           TESTERLAB_BROWSER_DB_CONTAINER:
             process.env.TESTERLAB_BROWSER_DB_CONTAINER,
@@ -196,7 +219,7 @@ export async function queryPublication(
     : [];
   // Supavisor terminates TLS; its backend pg_stat_ssl is not the client TLS status.
   // Trust the verified client endpoint and require the exact effective backend identity.
-  const identity = dev
+  const identity = hosted
     ? "pg_catalog.current_database() <> 'postgres' or session_user <> 'postgres' or current_user <> 'postgres'"
     : "pg_catalog.inet_server_addr() is distinct from '127.0.0.1'::inet" +
       " or pg_catalog.inet_server_port() is distinct from " +
@@ -233,10 +256,12 @@ export async function queryPublication(
     "do $$ begin if " +
     identity +
     " then raise exception 'PUBLICATION_TARGET_MISMATCH'; end if; " +
-    (dev
+    (hosted
       ? "if " +
         incompatible +
-        " then raise exception 'PUBLICATION_DEV_CONTRACT_MISMATCH'; end if; "
+        " then raise exception 'PUBLICATION_" +
+        (db.label === "dev" ? "DEV" : "PROD") +
+        "_CONTRACT_MISMATCH'; end if; "
       : "") +
     "end $$;\n";
   const transaction =
@@ -252,7 +277,7 @@ export async function queryPublication(
         end $$;
 `
       : "";
-  const child = spawnSync("psql", ["-XAtqw", "-v", "ON_ERROR_STOP=1"], {
+  const child = spawn("psql", ["-XAtqw", "-v", "ON_ERROR_STOP=1"], {
     env,
     encoding: "utf8",
     timeout: 25000,

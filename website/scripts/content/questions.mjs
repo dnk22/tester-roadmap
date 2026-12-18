@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { publicationEnvironment } from "./publication-env.mjs";
 import { importQuestionBank } from "./question-bank-import.mjs";
 import {
   readQuestionBank,
@@ -62,7 +63,7 @@ async function run() {
           (root) => readQuestionBankSource(root, revision),
         )
       : await readQuestionBankSource(website, revision);
-  const db = configuredBankDatabase(target);
+  const db = configuredBankDatabase(target, publicationEnvironment(target));
   return importQuestionBank({
     ...source,
     sourceRevision: revision,

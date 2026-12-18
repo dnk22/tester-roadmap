@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { publicationEnvironment } from "./publication-env.mjs";
 import { publishModule } from "./publish-module.mjs";
 import { readQuestionBankSource } from "./question-bank-source.mjs";
 import { withCommittedQuestionBank } from "./question-bank-git-source.mjs";
@@ -14,7 +15,7 @@ import {
 
 const website = fileURLToPath(new URL("../../", import.meta.url));
 const usage =
-  "Use content:publish --target local|dev (--dry-run | --expected-plan SHA256).";
+  "Use content:publish --target local|dev|prod (--dry-run | --expected-plan SHA256).";
 
 async function run() {
   let args;
@@ -35,7 +36,7 @@ async function run() {
   const dryRun = values["dry-run"] === true;
   const expectedPlan = values["expected-plan"];
   if (
-    !["local", "dev"].includes(target) ||
+    !["local", "dev", "prod"].includes(target) ||
     (dryRun
       ? expectedPlan !== undefined
       : !/^[a-f0-9]{64}$/u.test(expectedPlan ?? ""))
@@ -43,14 +44,14 @@ async function run() {
     throw new Error(usage);
   const revision = publicationSourceRevision(target);
   const source =
-    target === "dev"
+    target !== "local"
       ? await withCommittedQuestionBank(
           revision,
           (args) => publicationGit(args, "canonical inputs", false, true),
           (root) => readQuestionBankSource(root, revision),
         )
       : await readQuestionBankSource(website, revision);
-  const db = configuredBankDatabase(target);
+  const db = configuredBankDatabase(target, publicationEnvironment(target));
   return publishModule({
     ...source,
     sourceRevision: revision,
