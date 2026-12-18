@@ -4,3 +4,4 @@ _renders/
 *.tmp
 .supabase/
 supabase/supabase.lock
+website/prod-ca-2021.crt
