@@ -89,6 +89,7 @@ export async function readQuestionBankSource(websiteRoot, sourceRevision) {
   const files = await readLayout(root);
   let canonical;
   let releasedLessons;
+  let releaseManifest;
   try {
     const sources = await readCanonicalSources(join(websiteRoot, "src"));
     if (sourceRevision !== undefined) {
@@ -101,6 +102,7 @@ export async function readQuestionBankSource(websiteRoot, sourceRevision) {
         engines.resolve,
       );
       canonical = authoring.canonical;
+      releaseManifest = manifest;
       releasedLessons = new Set(manifest.lessons.map(({ id }) => id));
     } else {
       canonical = validateContent(sources.content).canonical;
@@ -185,6 +187,7 @@ export async function readQuestionBankSource(websiteRoot, sourceRevision) {
       compareCodeUnits(a.id, b.id),
     ),
     parents,
+    ...(releaseManifest ? { manifest: releaseManifest } : {}),
   };
 }
 

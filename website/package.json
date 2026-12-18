@@ -18,6 +18,7 @@
     "smoke": "node scripts/smoke.mjs",
     "verify:artifact": "node scripts/verify-target-artifact.mjs",
     "content:manifest": "node scripts/content/generate-manifest.mjs",
+    "content:publish": "node scripts/content/content-publish.mjs",
     "content:sync": "node scripts/content/publication.mjs manifest",
     "questions:validate": "node scripts/content/questions.mjs validate",
     "questions:import": "node scripts/content/questions.mjs import",

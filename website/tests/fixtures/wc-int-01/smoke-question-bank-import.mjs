@@ -7,6 +7,12 @@ import { isDeepStrictEqual } from "node:util";
 import { orchestratePublication } from "../../../../supabase/ci/content-publication.mjs";
 import { bankChangeSetSchema } from "../../../scripts/content/publication-plan.ts";
 import { readQuestionBank } from "../../../scripts/content/question-bank-source.mjs";
+import { publishModule } from "../../../scripts/content/publish-module.mjs";
+import {
+  configuredBankDatabase,
+  queryPublication,
+} from "../../../scripts/content/publication-transport.mjs";
+import { bankQuestion, release } from "./publication-fixture.mjs";
 
 assert.equal(process.env.TESTERLAB_DISPOSABLE_BANK_CI, "1");
 const url = new URL(process.env.TESTERLAB_PUBLISH_DB_URL);
@@ -268,6 +274,75 @@ try {
   console.log(
     `PASS disposable Question Bank (${all.length} authored, ${all.length - authored.length} drafts excluded), ${baseline.length} → ${expected.size} persisted, protected coordinator + real CLI, exact read-only dry-run, stale fingerprint rejection, no-op replay, unchanged progress and no public grading keys.`,
   );
+  // The stack is discarded immediately after this lane. Exercise the generic
+  // coordinator against the real private transaction without altering the
+  // fixture's earlier historical-import or learner-progress assertions.
+  const localDb = configuredBankDatabase("local");
+  const query = (operation, plan) => queryPublication(localDb, operation, plan);
+  const observed = await query("snapshot");
+  const domainId = "ci-publish-domain";
+  const moduleId = "ci-publish-module";
+  const lessonId = "ci-publish-lesson";
+  const next = release(revision, {
+    ...observed.manifest,
+    domains: [
+      ...observed.manifest.domains,
+      { id: domainId, status: "published" },
+    ],
+    modules: [
+      ...observed.manifest.modules,
+      { id: moduleId, domainId, status: "published" },
+    ],
+    lessons: [
+      ...observed.manifest.lessons,
+      { id: lessonId, moduleId, version: 1, status: "published" },
+    ],
+    assessments: [
+      ...observed.manifest.assessments,
+      { purpose: "LESSON_QUIZ", lessonId, questionCount: 1, version: 1 },
+      { purpose: "MODULE_QUIZ", moduleId, questionCount: 1, version: 1 },
+    ],
+  });
+  const nextQuestion = bankQuestion({
+    id: "ci-publish-question",
+    lessonId,
+  });
+  const publication = {
+    manifest: next,
+    questions: [...observed.questions, nextQuestion],
+    sourceRevision: revision,
+    target: localDb.label,
+    query,
+    verifySource() {
+      assert.equal(
+        execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+        revision,
+      );
+    },
+  };
+  const planned = await publishModule({ ...publication, dryRun: true });
+  assert.equal(planned.status, "DRY_RUN");
+  assert.deepEqual(planned.inserted, {
+    domain: 1,
+    module: 1,
+    lesson: 1,
+    assessment: 2,
+    practice: 0,
+    question: 1,
+  });
+  assert.equal(snapshot(), observed.fingerprint);
+  const published = await publishModule({
+    ...publication,
+    dryRun: false,
+    expectedPlan: planned.planFingerprint,
+  });
+  assert.equal(published.status, "APPLIED");
+  assert.equal(progress(), userBefore);
+  assert.equal(
+    (await publishModule({ ...publication, dryRun: true })).status,
+    "NO_CHANGE",
+  );
+  console.log("PASS disposable coordinated module publication and no-op replay");
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

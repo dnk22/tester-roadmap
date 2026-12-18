@@ -1,0 +1,231 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { publishModule } from "../scripts/content/publish-module.mjs";
+import {
+  bankQuestion,
+  release,
+  semantic,
+} from "./fixtures/wc-int-01/publication-fixture.mjs";
+
+const revision = "a".repeat(40);
+const initial = {
+  state: {
+    schemaVersion: 1,
+    contentDigest: release(revision).contentDigest,
+    sourceRevision: revision,
+    questionBankRevision: "2",
+  },
+  manifest: semantic,
+  questions: [bankQuestion()],
+  fingerprint: "2".repeat(64),
+};
+function validation(plan) {
+  return {
+    checkedQuestions: plan.effective.questions.length,
+    publishedLessons: plan.effective.manifest.lessons.filter(
+      ({ status }) => status === "published",
+    ).length,
+    publishedModules: plan.effective.manifest.modules.filter(
+      ({ status }) => status === "published",
+    ).length,
+    maxLessonBytes: 1024,
+    maxModuleBytes: 1024,
+  };
+}
+
+function fixture(moduleId = "newbie-n02", lessonCount = 4, perLesson = 11) {
+  const lessons = Array.from({ length: lessonCount }, (_, i) => ({
+    id: moduleId + "-lesson-" + (i + 1),
+    moduleId,
+    version: 1,
+    status: "published",
+  }));
+  const manifest = release(revision, {
+    ...semantic,
+    modules: [
+      ...semantic.modules,
+      { id: moduleId, domainId: "test-domain", status: "published" },
+    ],
+    lessons: [...semantic.lessons, ...lessons],
+    assessments: [
+      ...semantic.assessments,
+      ...lessons.map(({ id }) => ({
+        purpose: "LESSON_QUIZ",
+        lessonId: id,
+        questionCount: 1,
+        version: 1,
+      })),
+      {
+        purpose: "MODULE_QUIZ",
+        moduleId,
+        questionCount: lessonCount,
+        version: 1,
+      },
+    ],
+  });
+  const questions = [
+    ...initial.questions,
+    ...lessons.flatMap(({ id }) =>
+      Array.from({ length: perLesson }, (_, i) =>
+        bankQuestion({ id: id + "-q-" + (i + 1), lessonId: id }),
+      ),
+    ),
+    bankQuestion({
+      id: "future-draft",
+      lessonId: "draft-lesson",
+      status: "draft",
+    }),
+  ];
+  let current = structuredClone(initial);
+  const calls = [];
+  const options = {
+    manifest,
+    questions,
+    sourceRevision: revision,
+    target: "local:54322/testerlab",
+    dryRun: true,
+    verifySource() {
+      calls.push("source");
+    },
+    async query(operation, plan) {
+      calls.push(operation);
+      if (operation === "snapshot") return structuredClone(current);
+      if (operation === "apply") {
+        current = {
+          ...plan.effective,
+          state: plan.review.after,
+          fingerprint: "3".repeat(64),
+        };
+        return { status: "PUBLISHED" };
+      }
+      return validation(plan);
+    },
+  };
+  return {
+    run: (overrides = {}) => publishModule({ ...options, ...overrides }),
+    options,
+    calls,
+    state: () => current,
+  };
+}
+
+test("N02-shaped dry-run, verified apply and no-op", async () => {
+  const f = fixture();
+  const dry = await f.run();
+  assert.equal(dry.status, "DRY_RUN");
+  assert.deepEqual(dry.inserted, {
+    domain: 0,
+    module: 1,
+    lesson: 4,
+    assessment: 5,
+    practice: 0,
+    question: 44,
+  });
+  assert.deepEqual(f.state(), initial);
+  assert.doesNotMatch(JSON.stringify(dry), /correctAnswers|Tiếng Việt/u);
+  const result = await f.run({
+    dryRun: false,
+    expectedPlan: dry.planFingerprint,
+  });
+  assert.equal(result.status, "APPLIED");
+  assert.equal(f.state().questions.length, 45);
+  assert.deepEqual(
+    f.state().questions.find(({ id }) => id === "test-question"),
+    initial.questions[0],
+  );
+  assert.equal((await f.run()).status, "NO_CHANGE");
+  assert.equal(f.calls.filter((call) => call === "apply").length, 1);
+});
+
+test("future module derived without fixed IDs or counts", async () => {
+  const f = fixture("future-module", 2, 3);
+  const dry = await f.run();
+  assert.equal(dry.moduleId, "future-module");
+  assert.equal(dry.inserted.lesson, 2);
+  assert.equal(dry.inserted.question, 6);
+  assert.equal(dry.inserted.assessment, 3);
+});
+
+test("unrelated bank drift and missing coverage fail", async () => {
+  const f = fixture();
+  await assert.rejects(
+    f.run({
+      questions: [
+        bankQuestion({ version: 2 }),
+        ...f.options.questions.slice(1),
+      ],
+    }),
+    /UNRELATED_BANK_DRIFT/u,
+  );
+  await assert.rejects(
+    f.run({
+      questions: f.options.questions.filter(
+        ({ lessonId }) => lessonId !== "newbie-n02-lesson-1",
+      ),
+    }),
+    /INCOMPLETE_MODULE/u,
+  );
+  assert.ok(!f.calls.includes("apply"));
+});
+
+test("apply requires matching plan and current source", async () => {
+  const f = fixture();
+  await assert.rejects(f.run({ dryRun: false }), /expected-plan/u);
+  const dry = await f.run();
+  await assert.rejects(
+    f.run({ dryRun: false, expectedPlan: "0".repeat(64) }),
+    /STALE_PLAN/u,
+  );
+  await assert.rejects(
+    f.run({
+      dryRun: false,
+      expectedPlan: dry.planFingerprint,
+      verifySource() {
+        throw Error("stale source");
+      },
+    }),
+    /stale source/u,
+  );
+  assert.ok(!f.calls.includes("apply"));
+});
+
+test("partial registry cannot be silently repaired", async () => {
+  const f = fixture();
+  const partial = {
+    ...initial,
+    manifest: {
+      ...semantic,
+      modules: [
+        ...semantic.modules,
+        { id: "newbie-n02", domainId: "test-domain", status: "published" },
+      ],
+    },
+  };
+  await assert.rejects(
+    f.run({ query: async () => partial }),
+    /UNRELATED_BANK_DRIFT/u,
+  );
+  assert.ok(!f.calls.includes("apply"));
+});
+
+test("unknown apply result must not report success or retry", async () => {
+  const f = fixture();
+  const dry = await f.run();
+  let applies = 0;
+  await assert.rejects(
+    f.run({
+      dryRun: false,
+      expectedPlan: dry.planFingerprint,
+      async query(operation, plan) {
+        if (operation === "snapshot") return structuredClone(initial);
+        if (operation === "apply") {
+          applies++;
+          return { status: "PUBLISHED" };
+        }
+        return validation(plan);
+      },
+    }),
+    /state not verified/u,
+  );
+  assert.equal(applies, 1);
+});
