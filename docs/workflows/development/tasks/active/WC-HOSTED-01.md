@@ -11,7 +11,7 @@ Lifecycle status, owner, priority and dependency selection: [authoritative index
 
 ## Resume / next action
 
-Exclusive Codex operator; verify current task disposition and exact DEV preflight before any authorized action. Mít must not claim or mutate hosted resources.
+Historical cutover has been executed at least in part; do not repeat the migration/empty initialization or claim a new operation. In evidence review with Codex/Architect/PO; retrieve original operator handoff for missing historical mandatory controls, TLS/role and restoration/smoke facts before deciding final closure. Current later DEV health is corroboration, not retrospective proof.
 
 This migration records no new execution or acceptance. Verify actual remote branch, PR, candidate SHA, CI, worker, dependencies and relevant approved authority before any action. Do not infer eligibility from historical wording.
 
@@ -24,3 +24,8 @@ PO selects option B, Codex only, execute now on Mac independently of N01-LESSON.
 ## New checkpoints
 
 Append only meaningful verified evidence with input/output revision, actual result, remaining gates and next action; maintain the resume section above. Follow [record rules](../README.md).
+
+### 2026-12-18 ICT — Architect reconciliation
+
+- Architect read-only audit on `c711fef50dfcff7e9a44e53321ef4685ded6e385`: actual DEV project migration ledger contains 23/23 exact Git migrations, including original versions 12–21; initialized active registry exists, six published N01 lessons, 78 published questions and Practice v2/2. Existing N01-DEV-IMPORT and SYNC-01 historical records verify later operation; current Vercel alias READY at `57c1aedff31a4243fa409f3d2eb7582fd9c23f8a`. This confirms operation progressed, not that initial cutover's maintenance controls/direct TLS/role verification/denial and restoration proof and empty-state smoke were all observed.
+- Historical conversation report recorded partial PASS (11→21, 22 tables/RLS, initialized registry) pending exact direct-connection/TLS, maintenance restoration and Auth/runtime smoke evidence; no complete original Codex handoff found in canonical evidence. Reconcile stale APPROVED row to IN_REVIEW, not INTEGRATED. Codex/PO must recover the original bounded operation evidence or explicitly disposition unavailable historical evidence; do not recreate the cutover, empty initialization, migration, maintenance or test user writes. No current production change or new authorization.

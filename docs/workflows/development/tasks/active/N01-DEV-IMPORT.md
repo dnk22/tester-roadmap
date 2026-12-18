@@ -12,7 +12,7 @@ Lifecycle status, owner, priority and dependency selection: [authoritative index
 
 ## Resume / next action
 
-Recorded guarded import and PR #29 integration complete; wait for PO actual N01 DEV acceptance. Reconcile evidence only; no repeat import or new PR absent explicit approval.
+Original guarded import and source PR #29 are complete, independently corroborated by later SYNC-01 and current read-only DEV metadata. Keep IN_REVIEW only for PO actual N01 learner UI/content/runtime acceptance; no repeat import or new source PR absent explicit approval.
 
 This migration records no new execution or acceptance. Verify actual remote branch, PR, candidate SHA, CI, worker, dependencies and relevant approved authority before any action. Do not infer eligibility from historical wording.
 
@@ -25,3 +25,8 @@ Mít eligible now: coordinated N01-only published source/manifest/bank and scope
 ## New checkpoints
 
 Append only meaningful verified evidence with input/output revision, actual result, remaining gates and next action; maintain the resume section above. Follow [record rules](../README.md).
+
+### 2026-12-18 ICT — Architect reconciliation
+
+- Architect audit at `c711fef50dfcff7e9a44e53321ef4685ded6e385`: [PR #29](https://github.com/dnk22/tester-roadmap/pull/29) merged `5913b32630012e12bc1c953bb8355081dedfef27`, ancestor of dev; postmerge [Website](https://github.com/dnk22/tester-roadmap/actions/runs/49140098408), [Database](https://github.com/dnk22/tester-roadmap/actions/runs/49140098267) PASS. Actual current DEV metadata now shows revision 2, 78/78 Git IDs/lesson/version/status match, six published N01 lessons and Practice v2/2, as expected after later SYNC-01. This supports historical import completion and no repeat apply.
+- Earlier local-origin browser tests against actual Hosted backend and disposable Account cleanup remain valid historical evidence; protected Vercel UI was not independently signed in and reviewed at that point. The PO's explicit DEV-first final review requirement remains; no matching explicit final N01 acceptance found in the retrieved previous discussion. Await actual PO final N01 UI/UX/content and relevant end-to-end learner acceptance, or explicit disposition of outstanding user/device evidence. No new hosted or user-data mutations performed.

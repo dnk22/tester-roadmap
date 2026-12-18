@@ -11,7 +11,7 @@ Lifecycle status, owner, priority and dependency selection: [authoritative index
 
 ## Resume / next action
 
-Recorded guarded DEV apply PUBLISHED and verified; await PO/Architect acceptance. No repeat apply or new source PR. Any new material drift requires authorized disposition.
+Historical full-registry corrective publication independently reconciled with current read-only DEV metadata; no repeat apply. Keep N01-DEV-IMPORT final product acceptance separate; use a newly authorized scoped task for real future drift.
 
 This migration records no new execution or acceptance. Verify actual remote branch, PR, candidate SHA, CI, worker, dependencies and relevant approved authority before any action. Do not infer eligibility from historical wording.
 
@@ -24,3 +24,10 @@ Mít sole owner. Reuse existing planner and DEV operator dry-run/apply/verify, c
 ## New checkpoints
 
 Append only meaningful verified evidence with input/output revision, actual result, remaining gates and next action; maintain the resume section above. Follow [record rules](../README.md).
+
+### 2026-12-18 ICT — Architect reconciliation
+
+- Architect verification at dev `c711fef50dfcff7e9a44e53321ef4685ded6e385`: recorded prior guarded PUBLISHED result (source `4d19af198c2c4f576b395cbdb0fec97fe0d4cd0f`, reviewed fingerprint `91acc6ff97048a980e260d68ef5afab61f3b23c3567e9b446e7c48f8f1aadc71`) and full stored registry/bank comparison, Guest Lesson/Chapter/Custom real grading evidence above. Historical exact postmerge CI is preserved, including [Website](https://github.com/dnk22/tester-roadmap/actions/runs/49995702429) and [Database](https://github.com/dnk22/tester-roadmap/actions/runs/49995702300). The recorded publication source Website CI [50018396097](https://github.com/dnk22/tester-roadmap/actions/runs/50018396097) is historical evidence for that source (Database CI path-filtered); no repeat apply undertaken in this review.
+- Fresh read-only Supabase DEV project `chqshdbntttxzrahlcma`: migration ledger contains all 23 exact Git migration versions/names; registry source `4d19af198c2c4f576b395cbdb0fec97fe0d4cd0f`, schema 1, digest `0d81ca0648698ec4e7354d50f24f167c3e41c3196f241c94d2119c0b92771a01`, bank revision 2. Six published N01 lessons: Lesson 01 v2 and other five v1; published System Observation version/engine 2/2. Exactly 78 published questions (18 + five × 12), no other status returned. Read six canonical N01 JSON bank files from pinned dev and compared every DB question ID / lessonId / version / status; 78/78 exact metadata matches, zero mismatches. No response payload/answer keys or user data read or stored; earlier actual complete payload verification is preserved as historical evidence, not claimed as fresh full semantic compare.
+- Vercel stable DEV alias metadata READY at deployment `dpl_9Aou3xKUevLkYMe1pTrHDkziX2ZX` serving `57c1aedff31a4243fa409f3d2eb7582fd9c23f8a`; audited dev is its docs-only descendant. Git compare against publication source finds no canonical lesson/registry/bank or migration change (later docs/harness/CI and password-visibility UI correction). This is read-only provider metadata; no new live browser/account/Practice submission or physical-device acceptance. The previous explicit lack of Hosted Account and Practice submission testing remains disclosed; N01-DEV-IMPORT is still separate.
+- Architect accepts the completed bounded SYNC-01 operational correction under PO's request to close old tasks with evidence. No new hosted write, deployment or workflow activation. Do not reopen for unrelated later drift.

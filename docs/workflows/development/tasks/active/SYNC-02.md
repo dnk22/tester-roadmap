@@ -11,7 +11,7 @@ Lifecycle status, owner, priority and dependency selection: [authoritative index
 
 ## Resume / next action
 
-Non-executable parent; reconcile tracking only with SYNC-02.1/.2 records. Do not claim or create duplicate PR.
+Tracking parent has no independent execution. Both approved v1.1 source checkpoints are integrated; compact parent as source-only tracking. No broader manifest automation or hosted workflow activation is implied.
 
 This migration records no new execution or acceptance. Verify actual remote branch, PR, candidate SHA, CI, worker, dependencies and relevant approved authority before any action. Do not infer eligibility from historical wording.
 
@@ -24,3 +24,8 @@ PO-approved 2026-12-16: split into shared package command and automatic DEV ques
 ## New checkpoints
 
 Append only meaningful verified evidence with input/output revision, actual result, remaining gates and next action; maintain the resume section above. Follow [record rules](../README.md).
+
+### 2026-12-18 ICT — Architect reconciliation
+
+- At audited dev `c711fef50dfcff7e9a44e53321ef4685ded6e385`, SYNC-02.1 and SYNC-02.2 canonical statuses already INTEGRATED. [PR #45](https://github.com/dnk22/tester-roadmap/pull/45) merged `39f69c5b86a5f1ba360a22c3013905ec5110b2e5`; postmerge [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/49967184255) and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/49967184243) PASS. [PR #47](https://github.com/dnk22/tester-roadmap/pull/47) merged `13906b7dd6249c10a2d0c6c33593ef123f045cfd`; postmerge [Website](https://github.com/dnk22/tester-roadmap/actions/runs/49975905188) and [Database](https://github.com/dnk22/tester-roadmap/actions/runs/49975905350) PASS. Both merged commits are ancestors of current dev; pinned original rows [SYNC-02.1](https://github.com/dnk22/tester-roadmap/blob/7678ccb6c4b3b67a39e87aae4efbdd6426987e42/docs/workflows/development/implementation-status.md#L383), [SYNC-02.2](https://github.com/dnk22/tester-roadmap/blob/7678ccb6c4b3b67a39e87aae4efbdd6426987e42/docs/workflows/development/implementation-status.md#L384) preserve actual test evidence.
+- The approved v1.1 amendment makes the parent tracking-only; both executable source checkpoints satisfied. Architect reconciles parent as INTEGRATED for source/tracking only under PO request to close stale tasks; original children and evidence unchanged. Broader registry/manifest automation was deferred; default-branch registration, approved workflow activation, compatibility/credentials/protection and actual hosted automation remain explicitly outside this closure, no new task/activation/permission.
