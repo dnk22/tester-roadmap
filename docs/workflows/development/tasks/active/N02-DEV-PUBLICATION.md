@@ -11,6 +11,8 @@ Blueprint v1.1 `4cb4987651e74dcd42424f4ea21a2410d5a96cab`; Module Delivery v2.0 
 
 ## Resume / next action
 
+Prepare only the minimal reviewed source activation candidate on `content/n02-dev-publication`, from the verified claim base. Do not merge, deploy manually, or write to Hosted DEV from this checkpoint. Verify the exact activation candidate and obtain coordinated publication/cutover review before enabling or applying it.
+
 N02-DEVELOPMENT source integration prerequisite is satisfied: [accepted merged source and evidence](https://github.com/dnk22/tester-roadmap/blob/489c7278de3fde61f5ef9ce7120f2058b774bfdb/docs/workflows/development/tasks/active/N02-DEVELOPMENT.md#2026-12-18-ict--po-acceptance-and-source-integration) (PR #50, merge `c6fe9d00c5d0d70a072a5b46388f0b382ad16fb4`). N02 remains Draft. Mít reconciles the actual current dev, worker/claim and all exact approved operator/target/CI/compatibility and guarded dry-run/apply/verify prerequisites under the existing approved scope. If activation requires a minimal publication PR, obtain its required review before merge; use existing coordinated registry publication and canonical Question Bank import; do not import drafts or bypass missing taxonomy/deployment/CI gates. No automatic task claim, self-merge, deployment retry, PROD or unrelated write.
 
 This migration records no new execution or acceptance. Verify actual remote branch, PR, candidate SHA, CI, worker, dependencies and relevant approved authority before any action. Do not infer eligibility from historical wording.
@@ -28,5 +30,9 @@ Append only meaningful verified evidence with input/output revision, actual resu
 ### 2026-12-18 ICT — parent dependency satisfied
 
 PO confirmed merge of PR #50 and requested task closure. [N02-DEVELOPMENT verified integration evidence](https://github.com/dnk22/tester-roadmap/blob/489c7278de3fde61f5ef9ce7120f2058b774bfdb/docs/workflows/development/tasks/active/N02-DEVELOPMENT.md#2026-12-18-ict--po-acceptance-and-source-integration). Existing approval, owner (Mít), scope, and publication gates unchanged. No publication task claim, activation, DEV runtime verification or DB write has occurred through this handoff; verify actual trusted dev CI and applicable source activation/registry compatibility before work or writes as specified by the existing rules.
+
+### 2026-12-18 ICT — source-activation preparation claim
+
+Mít owns the existing N02-DEV-PUBLICATION task and the deterministic branch `content/n02-dev-publication`. Verified base `603472b9e99c392576557e3d78530b038b3c9826`, approved Blueprint v1.1 blob `4cb4987651e74dcd42424f4ea21a2410d5a96cab`, Module Delivery v2.0 blob `1082239a8c950e6969c184d23ebbd7b70126af2c`, and accepted N02-DEVELOPMENT PR #50. [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50297976981) and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50298168506) passed on that exact base; no existing activation branch/PR found. This claim authorizes preparation only at this checkpoint: current hosted deployment still serves Draft from a source-equivalent prior revision. Verify activation-candidate CI, actual registry/traffic compatibility and operator safeguards before any gated hosted action. This checkpoint does not assert dry-run, merge, deployment, registry activation or import.
 
 <!-- publication-ci-catchup {"version":1,"base":"15e273f404f3d8a30d24171070ac35841d9bbc89"} -->
