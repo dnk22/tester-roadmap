@@ -12,7 +12,7 @@
 
 ## Resume / next action
 
-Wait for verified N03-DEVELOPMENT integration and safe scheduler intake. Resolve pinned N04 scope and CP/QP/PP/MA/GE-02/LE-01/MP gates; claim this task prior to code. Use one Draft module branch/PR and verified shared knowledge handoff across internal workstreams. At IN_REVIEW attach actual review-accessible Preview Pack evidence here with candidate SHA/manifest and limitations; follow MP-01–03. Bind actual final PR number atomically in this record, include exactly one plain line `Task-ID: N04-DEVELOPMENT` in the PR description, and record exact candidate plus actual QA/CI evidence. PO review/merge and exact post-merge CI required for source closure. If ATC fails closed, reconcile manually. No DEV import/activation without separate authorized publication task.
+PO explicitly approved drafting N04 now at 00:51 ICT on 2026-12-19, keeping N03 independent review separate. This narrow exception permits Draft authoring on `content/n04` from `1e484d988827c57a746db6efc2bc94a1afbc9e75`, not closing N03, waiving reviews, merge/publication, or admitting later modules. Approved Blueprint v1.0 and MP gates unchanged. Verify actual scoped source, Draft isolation and preview, then obtain independent review. Dot default model; exact model/effort not exposed.
 
 ## Checkpoints and verification
 
