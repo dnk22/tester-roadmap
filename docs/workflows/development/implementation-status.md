@@ -98,7 +98,7 @@ One row per stable task ID. Order is preserved from the original inventory, not 
 | DB-DEV-02 | INTEGRATED | Historical | — | — | DB-DEV-01 verified handoff IN_REVIEW or INTEGRATED; SYNC-02.1 INTEGRATED | [L399](https://github.com/dnk22/tester-roadmap/blob/7678ccb6c4b3b67a39e87aae4efbdd6426987e42/docs/workflows/development/implementation-status.md#L399) |
 | N02-DEVELOPMENT | INTEGRATED | Historical | — | — | Integrated Learning/PDF/Quiz/Practice foundations; safe handoff of current work | [verified record](https://github.com/dnk22/tester-roadmap/blob/489c7278de3fde61f5ef9ce7120f2058b774bfdb/docs/workflows/development/tasks/active/N02-DEVELOPMENT.md) |
 | N02-DEV-PUBLICATION | APPROVED | Publication | Mít | — | N02-DEVELOPMENT accepted and INTEGRATED; exact candidate/CI, compatible DEV registry/deployment and publication gates | [record](tasks/active/N02-DEV-PUBLICATION.md) |
-| ATC-01 | IN_REVIEW | Engineering | ChatGPT | PO approved separate support | Existing HE-03/ES-R01–10; approved narrow source-only automation; no Hosted or publication authority | [record](tasks/active/ATC-01.md) |
+| ATC-01 | INTEGRATED | Engineering | ChatGPT | PO approved separate support | Existing HE-03/ES-R01–10; approved narrow source-only automation; no Hosted or publication authority | [verified record](https://github.com/dnk22/tester-roadmap/blob/850d02932d5d2380f19fbda61dc2ddc57db65514/docs/workflows/development/tasks/active/ATC-01.md) |
 
 ## Active execution records
 
