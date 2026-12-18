@@ -12,9 +12,9 @@ PO approved 2026-12-18 ICT in direct TesterLab conversation: implement automatic
 - Verify parser, authority/identity, CI, concurrency, no-op, compaction/reference preservation and negative paths via fixture tests and real isolated Git; document rules and operator recovery. Exact CI and PO review before merge. Do not test against real task state until PO merge of this new source-only task.
 
 <!-- automatic-task-closure
-{"version":1,"mode":"source-only-final-pr","pr":null,"requiredCi":["website-ci.yml"]}
+{"version":1,"mode":"source-only-final-pr","pr":52,"requiredCi":["website-ci.yml"]}
 -->
 
 ## Resume / next action
 
-Claimed for bounded implementation at base `b8e48585bee15a47ea6a252815d2bbc6838c2811`, branch `feat/automatic-task-closure`; no overlapping source writer (no open PR against dev observed). Implement and test exact approved scope; link PR and current CI in handoff. Solo Architect/ChatGPT execution; actual model/effort not exposed by runtime, no independent reviewer claim. PO merge only.
+Claimed for bounded implementation at base `b8e48585bee15a47ea6a252815d2bbc6838c2811`, branch `feat/automatic-task-closure`; no overlapping source writer (no open PR against dev observed). Source implementation complete; review [PR #52](https://github.com/dnk22/tester-roadmap/pull/52), exact candidate `fa5099c60e74e042c9f180d18c345c4b88652c07`. Local docs tests 18/18 PASS (isolated Git included), structural guard zero errors/76 task IDs/zero link debt. GitHub PR CI pending; require exact CI and PO review/merge. After merge verify exact push CI and the first actual automatic metadata closure; if automation refuses closure, reconcile manually. No Hosted/DB/PROD authority or acceptance. Solo Architect/ChatGPT execution; actual model/effort not exposed by runtime, no independent reviewer claim. PO merge only.
