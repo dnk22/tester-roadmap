@@ -14,7 +14,7 @@ PO-requested functional organization, 2026-12-17 ICT. This is the single navigat
 | Function | Entry point |
 | --- | --- |
 | Product architecture and shared contracts | [Architecture](architecture/website-architecture.md), [Content architecture](architecture/content-architecture.md), [Integration](architecture/integration/web-06-integrated-web-core.md) |
-| Curriculum and module scope | [Foundational knowledge](curriculum/foundational-knowledge.md), [Newbie](curriculum/newbie/), [N01](curriculum/newbie/n01/), [N02](curriculum/newbie/n02-internet-networking.md), [N03](curriculum/newbie/n03-software-application-fundamentals.md) |
+| Curriculum and module scope | [Foundational knowledge](curriculum/foundational-knowledge.md), [Newbie](curriculum/newbie/), [N01](curriculum/newbie/n01/), [N02](curriculum/newbie/n02-internet-networking.md), [N03](curriculum/newbie/n03-software-application-fundamentals.md), [N04](curriculum/newbie/n04-web-api-fundamentals.md) |
 | Learning and PDF | [Learning architecture](learning/lesson-architecture.md), [Learning Engine](learning/web-03-learning-engine.md), [PDF pipeline](learning/lesson-pdf-pipeline.md) |
 | Quiz and Question Bank | [Assessment](quiz/question-bank-assessment.md), [Quiz Engine](quiz/web-04-quiz-engine.md) |
 | Practice | [Practice architecture](practice/practice-architecture.md), [Practice Engine](practice/web-05-practice-engine.md) |
