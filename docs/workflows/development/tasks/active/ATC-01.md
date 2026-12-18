@@ -1,0 +1,20 @@
+# ATC-01 — Execution record
+
+Lifecycle status: [authoritative index](../../implementation-status.md#queue). One accountable owner: ChatGPT (PO-authorized separate support); implementation does not transfer Mít's other claims.
+
+## Approved revision and scope
+
+PO approved 2026-12-18 ICT in direct TesterLab conversation: implement automatic source task closure after the corresponding PR is merged to dev, verified against exact CI and evidence, with atomic ES compaction; exclude multi-PR, operational, publication and hosted acceptance gates. This record on the admission commit is the exact scope/approval identity (approved scope v1.0); preserve existing [ES rules](../README.md), [Development Workflow](../../development-workflow.md), [HE-04](../../mit-scheduled-execution.md).
+
+- One dedicated dev-only GitHub Actions workflow, existing pinned actions, Node standard library. No PAT/server write access, new dependency/service/schedule, product/DB/Hosted/PROD changes or self-merge. Use existing Github token bounded to task metadata. PO is the verified repository-owner merger (dnk22); other merger or delegated/group/multi-PR tasks remain manual unless separately authorized.
+- Explicit source-only single-final-PR opt-in in PO-approved task record on dev, canonical PR ID binding at handoff and PR Task-ID cross-check; exact trusted merge + applicable postmerge CI and successful required jobs. No inference solely from title or PR merge. No auto-approval, no task reopening, no publication or runtime acceptance.
+- Stage immutable evidence + atomic terminal index/active-record compaction via expected-head fast-forward; preserve all IDs, existing task metadata and immutable reference paths; reject live relative references except tightly bounded phase refinement link handling, missing/ambiguous evidence, stale head or any failed/pending check. Existing Mít reconciliation fallback remains.
+- Verify parser, authority/identity, CI, concurrency, no-op, compaction/reference preservation and negative paths via fixture tests and real isolated Git; document rules and operator recovery. Exact CI and PO review before merge. Do not test against real task state until PO merge of this new source-only task.
+
+<!-- automatic-task-closure
+{"version":1,"mode":"source-only-final-pr","pr":null,"requiredCi":["website-ci.yml"]}
+-->
+
+## Resume / next action
+
+Claimed for bounded implementation at base `b8e48585bee15a47ea6a252815d2bbc6838c2811`, branch `feat/automatic-task-closure`; no overlapping source writer (no open PR against dev observed). Implement and test exact approved scope; link PR and current CI in handoff. Solo Architect/ChatGPT execution; actual model/effort not exposed by runtime, no independent reviewer claim. PO merge only.
