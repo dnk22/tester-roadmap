@@ -1,0 +1,14 @@
+# CONTENT-PUBLISH-CLI-01 — Execution record
+
+- Index: [Implementation Status](../../implementation-status.md#queue).
+- Approved revision: [Coordinated module publication command](../../../../publication/content-publish-cli.md), immutable blob `34303afa27a4a56869f082cf1c7cf4b3b0c1514c`; PO accepted the package-command proposal and requested Git update, intends to pull and import personally (2026-12-18 ICT).
+- Scope/acceptance: source-only CLI, existing planner/transport, bounded module insert, mandatory reviewed dry-run fingerprint, regression and actual applicable Website/Database CI; separate PO review/merge. No hosted write. Existing N02 operational task remains authoritative.
+- Execution context: ChatGPT owns this narrowly scoped source support; branch feat/content-publish-cli. No duplicate N02 operator or task writer. N02 PR #55 merged, current N02 task IN_REVIEW; reconcile latest dev before code.
+
+## Resume / next action
+
+Implement approved bounded source scope, test and open PR to dev. PO merges after review, pulls latest exact dev after CI and deployment compatibility checks and runs the read-only dry-run; review fingerprint before explicit apply. Mít retains N02 reconciliation/acceptance but must not act as concurrent writer during PO operation.
+
+## Checkpoints and verification
+
+Admission only; no code, test or hosted operation asserted.
