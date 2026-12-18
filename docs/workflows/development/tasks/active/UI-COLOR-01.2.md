@@ -11,7 +11,7 @@ Lifecycle status, owner, priority and dependency selection: [authoritative index
 
 ## Resume / next action
 
-Await Architect/PO review and actual required screenshots; reconcile same corrective candidate. No Mít branch edits.
+Shared Lesson UI source already integrated via PR #36 and formatter correction #37. Keep IN_REVIEW only for outstanding actual Overview/Lesson/gallery both-theme screenshots and PO visual acceptance. Do not repeat implementation.
 
 This migration records no new execution or acceptance. Verify actual remote branch, PR, candidate SHA, CI, worker, dependencies and relevant approved authority before any action. Do not infer eligibility from historical wording.
 
@@ -24,3 +24,8 @@ Scenario header/body, native objective dots, structured mistake icons, Definitio
 ## New checkpoints
 
 Append only meaningful verified evidence with input/output revision, actual result, remaining gates and next action; maintain the resume section above. Follow [record rules](../README.md).
+
+### 2026-12-18 ICT — Architect reconciliation
+
+- Architect audit at `c711fef50dfcff7e9a44e53321ef4685ded6e385`: verified [PR #36](https://github.com/dnk22/tester-roadmap/pull/36) and [format-only PR #37](https://github.com/dnk22/tester-roadmap/pull/37) merged and are ancestors of audited dev. Original Website CI failure after #36 is preserved; #37 exact postmerge [Website](https://github.com/dnk22/tester-roadmap/actions/runs/49518126391) and [Database](https://github.com/dnk22/tester-roadmap/actions/runs/49518126365) PASS, including 242 tests, normal responsive Chromium smoke and PDF/visibility checks. Later [PR #42](https://github.com/dnk22/tester-roadmap/pull/42) has independent N01 Lesson 2–6 browser/PDF evidence, not complete exact UI-COLOR cross-surface visual audit.
+- Mandatory original visual gate includes actual full Lesson/Overview and gallery screenshots, both themes and representative desktop/mobile; no complete exact screenshot/PO approval evidence found. Keep IN_REVIEW, accept source integration as a fact but do not claim full visual acceptance. No new code, device test, hosted write or duplicate correction.
