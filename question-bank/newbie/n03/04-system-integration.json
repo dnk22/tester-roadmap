@@ -1,0 +1,317 @@
+[
+  {
+    "question": {
+      "id": "n03-04-q01",
+      "lessonId": "newbie-n03-system-integration",
+      "type": "SINGLE_CHOICE",
+      "content": "Đơn thử đang Chờ vì thanh toán còn Đang xử lý. Quy tắc nói phải xác nhận trong 2 phút sau khi thanh toán thành công. Khi nào bắt đầu tính 2 phút?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Khi người dùng mở trang chọn phương thức."
+        },
+        {
+          "id": "b",
+          "content": "Khi đơn bắt đầu hiện Chờ."
+        },
+        {
+          "id": "c",
+          "content": "Khi gửi được email xác nhận."
+        },
+        {
+          "id": "d",
+          "content": "Khi trạng thái thanh toán chuyển thành Thành công."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Quy tắc nêu sự kiện bắt đầu là thanh toán thành công, không phải lúc vào trang hoặc chờ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tích hợp và phụ thuộc giữa các hệ thống",
+          "url": "/learn/newbie/software-application-fundamentals/system-integration/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-04-q02",
+      "lessonId": "newbie-n03-system-integration",
+      "type": "SINGLE_CHOICE",
+      "content": "Thanh toán của DH-103 thành công 14:10; yêu cầu xác nhận trong 2 phút. Khi đó 14:13, đúng mã đơn vẫn Chờ. Kết luận nào có cơ sở?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hệ thống thanh toán chắc chắn làm mất tiền."
+        },
+        {
+          "id": "b",
+          "content": "Tất cả các chức năng của cửa hàng đều ngừng."
+        },
+        {
+          "id": "c",
+          "content": "Đơn chưa xác nhận quá mốc 14:12 theo yêu cầu; cần ghi bằng chứng."
+        },
+        {
+          "id": "d",
+          "content": "Đơn vẫn đúng thời hạn vì đã thanh toán thành công."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "14:13 qua hạn 14:12. Đây là sai lệch của trạng thái đơn, không chứng minh nguyên nhân ở thanh toán.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tích hợp và phụ thuộc giữa các hệ thống",
+          "url": "/learn/newbie/software-application-fundamentals/system-integration/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-04-q03",
+      "lessonId": "newbie-n03-system-integration",
+      "type": "SINGLE_CHOICE",
+      "content": "Đơn đã xác nhận, thanh toán báo thành công nhưng không có email. Lời báo nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi giao dịch chắc chắn bị từ chối vì không nhận thư."
+        },
+        {
+          "id": "b",
+          "content": "Đổi trạng thái đơn sang Chờ bằng cách thanh toán lại."
+        },
+        {
+          "id": "c",
+          "content": "Ghi thiếu email và hai trạng thái đã thấy, rồi đối chiếu quy tắc và thời gian gửi."
+        },
+        {
+          "id": "d",
+          "content": "Kết luận chưa có đơn vì email không đến."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Thông báo, thanh toán và đơn hàng là các kết quả khác nhau. Thiếu một kết quả không tự nói được hai kết quả kia.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tích hợp và phụ thuộc giữa các hệ thống",
+          "url": "/learn/newbie/software-application-fundamentals/system-integration/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-04-q04",
+      "lessonId": "newbie-n03-system-integration",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng chuyển qua dịch vụ thanh toán bên ngoài rồi quay lại trang đơn. Điều nào mô tả ranh giới tích hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Về được trang đơn có nghĩa mọi bên đã hoàn tất."
+        },
+        {
+          "id": "b",
+          "content": "Dịch vụ thanh toán và hệ thống đơn phối hợp, mỗi bên có thể có trạng thái riêng."
+        },
+        {
+          "id": "c",
+          "content": "Dịch vụ bên ngoài phải dùng chung một màn hình với đơn."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ cần theo dõi email, không cần mã đơn."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Hai hệ thống có thể phối hợp nhưng công việc và trạng thái không đồng nhất. Quay về màn hình không đủ để biết cả hai bên hoàn tất.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tích hợp và phụ thuộc giữa các hệ thống",
+          "url": "/learn/newbie/software-application-fundamentals/system-integration/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-04-q05",
+      "lessonId": "newbie-n03-system-integration",
+      "type": "SINGLE_CHOICE",
+      "content": "Kho chỉ chuyển yêu cầu sang giao hàng khi đơn đã được xác nhận. Trong ví dụ này, bước giao hàng phụ thuộc điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kết quả xác nhận của đơn."
+        },
+        {
+          "id": "b",
+          "content": "Việc người dùng đã mở email hay chưa."
+        },
+        {
+          "id": "c",
+          "content": "Mức sáng của màn hình ở kho."
+        },
+        {
+          "id": "d",
+          "content": "Tên nút bấm mà người dùng thấy."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Điều kiện được nêu là đơn xác nhận; các tín hiệu còn lại không được đặc tả là đầu vào cho bước giao.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tích hợp và phụ thuộc giữa các hệ thống",
+          "url": "/learn/newbie/software-application-fundamentals/system-integration/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-04-q06",
+      "lessonId": "newbie-n03-system-integration",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn thấy thanh toán đã thành công và đơn còn Chờ được ba phút, nhưng chưa tìm thấy yêu cầu thời gian xác nhận. Báo cáo nào đúng mức?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi hai trạng thái và thời gian; hỏi lại ngưỡng chờ kỳ vọng."
+        },
+        {
+          "id": "b",
+          "content": "Kết luận chắc chắn quá hạn vì ba phút luôn là lỗi."
+        },
+        {
+          "id": "c",
+          "content": "Kết luận mọi bước đúng vì các trạng thái khác nhau là bình thường."
+        },
+        {
+          "id": "d",
+          "content": "Thực hiện thêm một thanh toán thật để phân biệt."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Chưa có ngưỡng để gọi quá hạn; ghi bằng chứng và làm rõ điều kiện thay vì đoán.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tích hợp và phụ thuộc giữa các hệ thống",
+          "url": "/learn/newbie/software-application-fundamentals/system-integration/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-04-q07",
+      "lessonId": "newbie-n03-system-integration",
+      "type": "SINGLE_CHOICE",
+      "content": "Đơn DH-204 xác nhận lúc 11:01; thông báo của DH-205 đã gửi lúc 11:02. Cách dùng dữ kiện tốt nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng thông báo DH-205 để chứng minh DH-204 đã gửi thư."
+        },
+        {
+          "id": "b",
+          "content": "Bỏ mã đơn vì các thời gian chỉ cách nhau một phút."
+        },
+        {
+          "id": "c",
+          "content": "Coi mọi thông báo gần giờ đều thuộc đơn đã xác nhận gần nhất."
+        },
+        {
+          "id": "d",
+          "content": "Tìm trạng thái thông báo của DH-204 trước khi nhận xét về luồng của đơn này."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Cùng mã đối tượng là điều kiện để nối trạng thái của các phần trong cùng một luồng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tích hợp và phụ thuộc giữa các hệ thống",
+          "url": "/learn/newbie/software-application-fundamentals/system-integration/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

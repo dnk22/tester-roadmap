@@ -1,0 +1,317 @@
+[
+  {
+    "question": {
+      "id": "n03-01-q01",
+      "lessonId": "newbie-n03-software-applications",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng ghi chú thử không mở được tệp vì hệ điều hành chưa cấp quyền truy cập thư mục. Công việc nào thuộc phần mềm hệ thống trong tình huống này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Áp dụng quyền truy cập thư mục cho chương trình."
+        },
+        {
+          "id": "b",
+          "content": "Chọn tên ghi chú mặc định cho người dùng."
+        },
+        {
+          "id": "c",
+          "content": "Sắp xếp danh sách ghi chú theo lần sửa."
+        },
+        {
+          "id": "d",
+          "content": "Hiển thị nội dung ghi chú đang soạn."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Hệ điều hành quản lý quyền đối với tài nguyên máy. Ba công việc còn lại là chức năng của ứng dụng ghi chú.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phần mềm và ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/software-applications/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-01-q02",
+      "lessonId": "newbie-n03-software-applications",
+      "type": "SINGLE_CHOICE",
+      "content": "Cửa hàng có bản web để chọn hàng và bản mobile để quét tem. Cùng tài khoản thử nhìn thấy một danh sách hàng trên cả hai. Kết luận nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai bản phải có cùng thao tác vì thấy cùng dữ liệu."
+        },
+        {
+          "id": "b",
+          "content": "Hai bản luôn xử lý toàn bộ công việc ở cùng một thiết bị."
+        },
+        {
+          "id": "c",
+          "content": "Bản web phải được cài lại mỗi khi bản mobile cập nhật."
+        },
+        {
+          "id": "d",
+          "content": "Có thể là hai ứng dụng khách của cùng sản phẩm và dữ liệu dùng chung."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Một sản phẩm có thể có nhiều ứng dụng khách cùng dùng dữ liệu nhưng cho phép thao tác khác nhau theo nền tảng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phần mềm và ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/software-applications/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-01-q03",
+      "lessonId": "newbie-n03-software-applications",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong lúc không có kết nối, bản desktop vẫn mở phiếu đã lưu nhưng bấm Gửi thì báo chờ. Điều này minh họa điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bản desktop xử lý mọi việc tại máy, kể cả chuyển phiếu cho đồng đội."
+        },
+        {
+          "id": "b",
+          "content": "Đọc được phiếu cũ chứng minh gửi phiếu mới đã thành công."
+        },
+        {
+          "id": "c",
+          "content": "Cả hai thao tác đều bị lỗi vì mất kết nối."
+        },
+        {
+          "id": "d",
+          "content": "Mở phiếu cũ có thể xử lý tại máy, còn gửi cần nơi nhận từ xa."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Cần phân biệt dữ liệu đã có trên máy với hành động chuyển dữ liệu đến nơi nhận.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phần mềm và ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/software-applications/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-01-q04",
+      "lessonId": "newbie-n03-software-applications",
+      "type": "SINGLE_CHOICE",
+      "content": "Một ứng dụng web mở được bản phiếu đã lưu khi ngắt mạng. Quan sát nào hợp lý nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ứng dụng đã chuyển thành phần mềm hệ thống vì dùng dữ liệu lưu trên máy."
+        },
+        {
+          "id": "b",
+          "content": "Mọi thao tác của ứng dụng đều hoạt động ngoại tuyến."
+        },
+        {
+          "id": "c",
+          "content": "Tính năng xem bản đã lưu có thể hoạt động ngoại tuyến; chưa biết thao tác gửi có hoạt động không."
+        },
+        {
+          "id": "d",
+          "content": "Dữ liệu trên màn hình chắc chắn là dữ liệu mới nhất từ máy chủ."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Một phần của ứng dụng web có thể hoạt động ngoại tuyến. Kết quả này không chứng minh khả năng gửi hay mức độ cập nhật.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phần mềm và ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/software-applications/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-01-q05",
+      "lessonId": "newbie-n03-software-applications",
+      "type": "SINGLE_CHOICE",
+      "content": "Đặc tả công cụ quản lý hàng chỉ yêu cầu quét mã trên mobile và nhập tay trên web. Dùng cùng mã M07, mobile quét được và web nhập được. Tester nên ghi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Web bị lỗi vì không có nút quét giống mobile."
+        },
+        {
+          "id": "b",
+          "content": "Hai nền tảng cho nhập mã bằng cách khác nhau, phù hợp yêu cầu đã nêu."
+        },
+        {
+          "id": "c",
+          "content": "Thiết bị mobile bị lỗi vì dùng camera thay vì nhập tay."
+        },
+        {
+          "id": "d",
+          "content": "Không thể kiểm thử chéo vì hai bản không cùng kiểu nhập."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Tiêu chí là hành vi đã quy định cho từng bản, không phải hai giao diện phải giống hệt nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phần mềm và ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/software-applications/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-01-q06",
+      "lessonId": "newbie-n03-software-applications",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn cần so việc gửi phiếu giữa bản web và mobile. Cách thiết lập nào giúp nhận ra khác biệt liên quan đến nền tảng rõ nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng hai mức quyền tài khoản khác nhau và so thông báo."
+        },
+        {
+          "id": "b",
+          "content": "Dùng cùng tài khoản, mã phiếu và môi trường thử, ghi phiên bản từng bản."
+        },
+        {
+          "id": "c",
+          "content": "Dùng hai mã phiếu khác nhau, không cần ghi phiên bản."
+        },
+        {
+          "id": "d",
+          "content": "So trang xác nhận mobile với một phiếu cũ đã lưu trên web."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Giữ đầu vào và môi trường nhất quán giúp giảm các nguyên nhân khác làm thay đổi kết quả.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phần mềm và ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/software-applications/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-01-q07",
+      "lessonId": "newbie-n03-software-applications",
+      "type": "SINGLE_CHOICE",
+      "content": "Một PWA có biểu tượng riêng và mở được từ màn hình chính. Chỉ từ dấu hiệu này có thể nói gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cách mở giống ứng dụng cài đặt; phải thử riêng việc nó có làm được ngoại tuyến hay không."
+        },
+        {
+          "id": "b",
+          "content": "Mọi tác vụ của nó chạy tại máy và không cần kết nối."
+        },
+        {
+          "id": "c",
+          "content": "Nó không thể đồng bộ dữ liệu với bản web."
+        },
+        {
+          "id": "d",
+          "content": "Quyền camera của hệ điều hành không còn ảnh hưởng."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Cài hoặc mở từ biểu tượng không xác định nơi xử lý dữ liệu hay khả năng hoạt động ngoại tuyến.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phần mềm và ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/software-applications/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

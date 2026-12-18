@@ -1,0 +1,317 @@
+[
+  {
+    "question": {
+      "id": "n03-02-q01",
+      "lessonId": "newbie-n03-application-components",
+      "type": "SINGLE_CHOICE",
+      "content": "Form đặt phòng báo thiếu giờ bắt đầu ngay khi trường còn trống, trước khi người dùng bấm Đặt. Đây là ví dụ rõ nhất của việc gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cơ sở dữ liệu đã ghi một đơn đặt phòng hợp lệ."
+        },
+        {
+          "id": "b",
+          "content": "Giao diện có thể kiểm tra dữ liệu nhập tại thiết bị."
+        },
+        {
+          "id": "c",
+          "content": "Dịch vụ đã xác nhận cả phòng và tài khoản."
+        },
+        {
+          "id": "d",
+          "content": "Thiết bị đã kiểm tra lịch đặt chung của mọi người."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Frontend có thể xử lý tương tác tại máy, ví dụ phát hiện trường trống; kết quả này không xác nhận dữ liệu dùng chung.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các thành phần của ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-components/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-02-q02",
+      "lessonId": "newbie-n03-application-components",
+      "type": "SINGLE_CHOICE",
+      "content": "Yêu cầu nói mỗi phòng chỉ nhận một lượt trong cùng khung giờ. Câu này mô tả gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Một quy tắc nghiệp vụ."
+        },
+        {
+          "id": "b",
+          "content": "Tên của cơ sở dữ liệu."
+        },
+        {
+          "id": "c",
+          "content": "Tên của môi trường thử."
+        },
+        {
+          "id": "d",
+          "content": "Cách tô màu của nút Đặt."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Quy tắc nghiệp vụ mô tả lượt nào được chấp nhận, không quy định máy hay cách trình bày.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các thành phần của ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-components/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-02-q03",
+      "lessonId": "newbie-n03-application-components",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong công cụ đặt phòng dùng chung, phần xử lý cần biết phòng P02 lúc 9:00 đã được giữ hay chưa. Vai trò của nơi lưu dữ liệu trong luồng này là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cung cấp bản ghi lượt đã lưu để hệ thống tra cứu."
+        },
+        {
+          "id": "b",
+          "content": "Quyết định màu chữ của thông báo trên màn hình."
+        },
+        {
+          "id": "c",
+          "content": "Chọn phòng thay người dùng khi mở biểu mẫu."
+        },
+        {
+          "id": "d",
+          "content": "Hiện hộp nhập ngày và giờ cho người dùng."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Dữ liệu của những lượt hiện có là đầu vào cho quyết định; việc nhận dữ liệu nhập và trình bày thuộc phần tương tác.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các thành phần của ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-components/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-02-q04",
+      "lessonId": "newbie-n03-application-components",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng đổi phút sang giây chạy tại máy và không chia sẻ dữ liệu. Mô tả nào không áp đặt kiến trúc?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ứng dụng nào cũng cần mạng để tính."
+        },
+        {
+          "id": "b",
+          "content": "Mọi phép tính phải do cơ sở dữ liệu thực hiện."
+        },
+        {
+          "id": "c",
+          "content": "Hiển thị một số mới chứng minh đã ghi xuống máy chủ."
+        },
+        {
+          "id": "d",
+          "content": "Ứng dụng có thể xử lý ngay tại máy, không nhất thiết cần backend từ xa."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Frontend, backend và nơi lưu dữ liệu là các vai trò trong mô hình phổ biến, không phải yêu cầu cho mọi ứng dụng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các thành phần của ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-components/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-02-q05",
+      "lessonId": "newbie-n03-application-components",
+      "type": "SINGLE_CHOICE",
+      "content": "P02 lúc 9:00 đã có lượt. Khi thử lượt thứ hai, màn hình báo “Không thể đặt”, nhưng lịch vừa làm mới có hai lượt. Nội dung báo cáo nào hữu ích nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ báo cơ sở dữ liệu đã làm hỏng bản ghi."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ chụp thông báo rồi đánh dấu test đạt."
+        },
+        {
+          "id": "c",
+          "content": "Ghi mã phòng, giờ, thao tác, thông báo từ chối và hai lượt quan sát được."
+        },
+        {
+          "id": "d",
+          "content": "Đổi phòng để tránh hiện tượng và bỏ qua lượt đầu."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Hai bề mặt cho kết quả trái nhau; ghi cả hai giúp khoanh vùng mà không kết luận nguyên nhân.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các thành phần của ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-components/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-02-q06",
+      "lessonId": "newbie-n03-application-components",
+      "type": "SINGLE_CHOICE",
+      "content": "Nút Đặt bị vô hiệu khi form chưa chọn giờ. Dữ kiện này chứng minh được gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mọi đường tạo lượt khác đều tuân thủ quy tắc."
+        },
+        {
+          "id": "b",
+          "content": "Mọi dữ liệu phòng đã được lưu đúng."
+        },
+        {
+          "id": "c",
+          "content": "Giao diện đang chặn thử gửi từ form ở trạng thái đó."
+        },
+        {
+          "id": "d",
+          "content": "Danh sách phòng không thể có dữ liệu cũ."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Trạng thái nút chỉ là bằng chứng ở giao diện hiện tại, không kiểm chứng đầy đủ cơ chế sau đó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các thành phần của ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-components/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-02-q07",
+      "lessonId": "newbie-n03-application-components",
+      "type": "SINGLE_CHOICE",
+      "content": "Hệ thống đặt phòng có giao diện, cơ chế kiểm tra quy tắc và nơi lưu dữ liệu. Ta đếm được bao nhiêu máy chủ từ mô tả này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đúng ba, mỗi vai trò là một máy."
+        },
+        {
+          "id": "b",
+          "content": "Chưa thể đếm: mô tả nói về trách nhiệm, không phải bố trí máy."
+        },
+        {
+          "id": "c",
+          "content": "Đúng hai, cơ sở dữ liệu luôn dùng chung máy giao diện."
+        },
+        {
+          "id": "d",
+          "content": "Đúng một, vì người dùng nhìn thấy một trang."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Các ranh giới trách nhiệm có thể được bố trí theo nhiều cách; một trang không nói lên số máy.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các thành phần của ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-components/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
