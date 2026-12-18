@@ -1,0 +1,15 @@
+# CI-CATCHUP-01 — Execution record
+
+- Index: [Implementation Status](../../implementation-status.md#queue) (sole lifecycle status).
+- PO approval: 2026-12-18 ICT TesterLab conversation, approval to add CI Catch-up for publication after ATC metadata commits caused missing exact CI; admission commit of this record is the immutable approved scope. Explicit source-only single-final-PR acceptance under ATC-01; no self-merge.
+- Scope: Mít requests exact current dev Website/Database CI only when required for an already authorized publication task and actual CI is missing, using a bounded request in its existing record. Reconcile actual state, do not dispatch duplicate pending/successful checks or retry failed/ambiguous attempts. Dispatch only allowlisted read-only CI on dev; check exact head and workflow identity, stop stale/ambiguous. No routine metadata-triggered CI catch-up, new cadence, PAT, credential, import, migration, activation, environment permission or changes to exact publication safety gates. Use existing pinned Actions, standard-library Node, fixture tests and docs guard. Manual fallback if request push/permissions cannot trigger; verify actual workflow results separately.
+- Owner: ChatGPT separate PO-approved support, not a claim of Mít's N02/N03 work. Base `a4cfc5ad66146f97b566316b50b6fc005c63fc65`, branch `feat/publication-ci-catchup`. No overlapping source writer.
+- Acceptance: tests for eligible explicit request, ordinary metadata no-op, stale head, missing vs in-progress/success/failure, exact run identity, API error and no duplicate dispatch; actual source PR CI and PO review/merge. No live dispatch of publication/DB writes. After merge verify actual catch-up run on authorized publication request; Mít remains responsible for all operational gates.
+
+<!-- automatic-task-closure
+{"version":1,"mode":"source-only-final-pr","pr":null,"requiredCi":["website-ci.yml"]}
+-->
+
+## Resume / next action
+
+Implement on separate branch, run local verification and hand off exact candidate PR for PO merge. N02-DEV-PUBLICATION remains assigned to Mít, unchanged approval/priority. Do not initiate or modify publication work on Mít's behalf.
