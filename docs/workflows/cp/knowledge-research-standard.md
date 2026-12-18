@@ -19,6 +19,8 @@ CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules car
 
 - CP-R11 Question Bank is a minimum coverage/alignment check, not a syllabus ceiling or source of technical truth. Teach mechanisms and context necessary to meet approved objectives. Do not dump answers or silently change bank, semantic version, objectives or assessment contract.
 
+For CP-02, apply [CP-R13 Tester-first Knowledge](instructional-design-standard.md#standing-rules): research not just the mechanism, but its relevance to the intended tester, realistic situations, observable evidence and appropriate depth. Hand off the useful tester context alongside verified technical facts using existing artifacts. No new Research Brief or mandatory tool exercise.
+
 ## Shared knowledge handoff to Question Production — PO amendment (2026-12-17 ICT)
 
 [QP v1.0](../qp/README.md) inherits CP's verified knowledge, approved objectives and scope. CP-02 hands off reusable verified facts, references, mechanisms, limitations and misconceptions through existing Instructional Plan, Summary, MDX and references; reuse research notes when available, no new mandatory duplicate artifact. Pin actual verified Lesson revision for downstream assessment/Practice. QP may independently investigate gaps, assessment design and new scenarios solvable from taught knowledge, not teach a competing syllabus. Return conflicts/within-scope gaps to CP via Mít before affected question acceptance. Material semantic Lesson changes require impact review of affected questions and Practice; no automatic rewrite/version bump or new scope. Existing CP approval, gates and task-specific exceptions unchanged. Current MA v1.3 applies.

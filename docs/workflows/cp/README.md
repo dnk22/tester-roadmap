@@ -2,6 +2,8 @@
 
 Documentation organization revision, 2026-12-17 ICT. Carries forward PO-approved CP v2.1 and its 2026-12-17 shared-knowledge amendment without changing CP-01–09, CP-R01–12, REF/PED/VIS/SUM/EDU, role assignments, gates or task-specific exceptions. Content-first, Component-standardized. Standing method for Lesson work within admitted scope, not execution authorization. The [v2.1 source at its immutable commit](https://github.com/dnk22/tester-roadmap/blob/a9935405a91fe34c6e8e4f8f51362697b699338e/sources/specifications/content-architecture/content-production-workflow.md) remains historical evidence.
 
+**PO-approved Tester-first Knowledge amendment (2026-12-18 ICT):** Apply [CP-R13](instructional-design-standard.md#standing-rules) in knowledge research and instructional design, with [EDU-11](lesson-educational-qa.md#educational-qa) at independent educational review. The amendment applies to newly admitted lessons and expressly scoped refinements, starting with N02-DEVELOPMENT; it does not reopen accepted lessons, change the CP stages or displace PED-02.
+
 ## Read by assignment
 
 The canonical assignment routes are in the structured metadata below (read manually when the resolver is unavailable). `guidance` includes the existing non-document inputs and applicability requirements. Shared authority and actual task-specific constraints still apply.
