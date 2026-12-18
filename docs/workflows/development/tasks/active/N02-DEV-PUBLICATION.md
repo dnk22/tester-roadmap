@@ -11,7 +11,7 @@ Blueprint v1.1 `4cb4987651e74dcd42424f4ea21a2410d5a96cab`; Module Delivery v2.0 
 
 ## Resume / next action
 
-PO approved the narrow incremental operator tooling in Dot chat on 2026-12-18 at 22:05 ICT. Resume on `feat/n02-managed-publication` from `3931af4f7840839f426e69cfbf35f543bf168425`: reuse the existing planner and private transaction; exercise disposable DB, obtain independent review and exact CI, then provide the scoped DEV dry-run for approval. Do not write to Hosted DEV before explicit approval of the dry-run. Existing N02 source activation remains merged and must not be repeated.
+The PO-approved tooling is in [PR #55](https://github.com/dnk22/tester-roadmap/pull/55), exact candidate `8f136859d81d05b55b2b55836f696ed9760f63b2`. Wait for required independent review, exact PR CI and authorized merge; then recheck current exact dev CI, alias and operator access and obtain the read-only live dry-run. Do not write to Hosted DEV before explicit approval of that dry-run. Source activation PR #54 is already merged and must not be repeated.
 
 
 ## Migrated execution evidence
@@ -37,5 +37,9 @@ Mít owns the existing N02-DEV-PUBLICATION task and the deterministic branch `co
 PR #54 candidate `46b78958e4f55b4735607c75ae37798a671e1bda` merged to `caee27d7279945dfd06eaae4baaba57561437c95`; [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50312241680) and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50312241258) passed on the merge. Hosted DEV alias was observed READY on that merge. Supabase DEV read-only preflight found bank revision 2, 78 published questions overall and 0 N02 modules, lessons or questions. No hosted apply, migration, rollout retry or PROD change.
 
 The managed publication helper is initialization-only and rejects a nonempty manifest/active registry. The local content sync is IPv4-loopback-only; the existing hosted workflow and importer are question-only and refuse to create taxonomy. Recommend review/approval for narrowly scoped incremental operator support using the existing planner and atomic DB transaction, not a separate publisher. Require expected target/source/fingerprint, N02-only delta (1 module, 4 lessons, 5 assessments, 44 questions), no unrelated or user-data mutation, stale/no-op handling and actual DEV smoke. Keep source/CI evidence distinct from publication acceptance.
+
+### 2026-12-18 ICT — approved tooling prepared and rehearsed
+
+PO accepted the narrow tooling proposal at 22:05 ICT. [PR #55](https://github.com/dnk22/tester-roadmap/pull/55) on `feat/n02-managed-publication` reuses the existing planner and private locked transaction. Exact candidate `8f136859d81d05b55b2b55836f696ed9760f63b2`: 282/282 unit tests, format, typecheck (483 files, zero diagnostics), 122 authored questions validated. Disposable PostgreSQL 17.12, 23 migrations, synthetic Auth stubs: generated SQL run through pg with the connection and transaction checks; dry run left snapshot unchanged, apply inserted 54 rows with questions 78→122, prior questions preserved, new plan NO_CHANGE, replay of old SQL refused as stale. Real psql wrapper and hosted direct TLS not exercised. [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50323561053) and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50323560991) initiated; need final CI and independent review. No Hosted DEV dry-run, apply or PROD mutation.
 
 <!-- publication-ci-catchup {"version":1,"base":"15e273f404f3d8a30d24171070ac35841d9bbc89"} -->
