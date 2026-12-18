@@ -1,4 +1,4 @@
-# Content Production Workflow v2.2 — CP-01–CP-09 / CP-R01–CP-R12
+# Content Production Workflow v2.2 — CP-01–CP-09 / CP-R01–CP-R13
 
 <!-- docs-graph -->
 ```json
@@ -12,6 +12,8 @@
 PO approved 2026-12-16 ICT; v2.1 quality refinement supersedes conflicting v2.0 content-depth and research-documentation wording. Standing method for Lesson work within admitted scope, all domains and phases. Content-first, Component-standardized: standardize how an information type is rendered, NOT the intellectual structure of the Lesson. This is a method, not authorization to author new modules, change approved knowledge, retrofit accepted lessons or implement shared components. See CA-02.4, Lesson Content Design System, Content Authoring Guide, PDF Pipeline, MA-01–05 and [Agent Role & Competency Framework](../../agents/role-framework.md). Existing product, runtime, publication, version and approval contracts remain binding.
 
 Documentation structure v2.2 (2026-12-17 ICT): the approved v2.1 workflow semantics are unchanged; use [CP index](README.md) to resolve rules and applicable standards. The CP-R rules and REF/PED/VIS/SUM/EDU standards live in their respective documents, not a parallel policy set.
+
+PO-approved 2026-12-18 ICT amendment: [Tester-first Knowledge (CP-R13)](instructional-design-standard.md#standing-rules) and its [EDU-11 check](lesson-educational-qa.md#educational-qa) supplement the existing standards. Keep knowledge-first pedagogy, the approved audience/depth, and all gates; no new stage, artifact, component or retroactive admission.
 
 ## CP-01 — Rules & Component Research (AR-01)
 Inputs: task scope/revision, current applicable rules and amendments, component source/actual contracts, gallery, accepted baseline, audience and objectives. Audit the relevant sources once per batch; capture provenance and conflicts. Output reviewed authoring Playbook (derived, not authority), mandatory envelope vs free body, component capabilities/limitations and anti-patterns. Mít verifies and freezes revision before downstream work. No repeated indiscriminate repo ingestion.
@@ -49,7 +51,7 @@ Implement detailed MD/MDX using actual approved component contracts, source and 
 Applicable standard: [lesson-presentation-standard.md](lesson-presentation-standard.md).
 
 ## CP-08 — Educational QA (AR-06)
-Independent subject-matter and educational review where available; read actual Summary and MDX, not merely reports. Verify technical facts against sources and EDU-01–10; evaluate from the intended learner's perspective. Verify mechanisms, prerequisites, coherence, misconceptions, meaningful examples, transfer, natural flow, bilingual terms, concise standalone Summary and knowledge/assessment consistency. Compare all lessons in batch for copied outline/overly uniform length/example/weak teaching. Per-lesson findings with location/evidence/severity and correction; resolve/retest, no score alone as acceptance. Required gate; if independent reviewer unavailable, explicitly record self-review limits and PO decision requirement; do not fabricate.
+Independent subject-matter and educational review where available; read actual Summary and MDX, not merely reports. Verify technical facts against sources and EDU-01–11; evaluate from the intended learner's perspective. Verify mechanisms, prerequisites, coherence, misconceptions, meaningful examples, transfer, natural flow, bilingual terms, concise standalone Summary and knowledge/assessment consistency. Compare all lessons in batch for copied outline/overly uniform length/example/weak teaching. Per-lesson findings with location/evidence/severity and correction; resolve/retest, no score alone as acceptance. Required gate; if independent reviewer unavailable, explicitly record self-review limits and PO decision requirement; do not fabricate.
 
 Applicable standard: [lesson-educational-qa.md](lesson-educational-qa.md).
 

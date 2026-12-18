@@ -11,9 +11,14 @@ Blueprint v1.1 `4cb4987651e74dcd42424f4ea21a2410d5a96cab`; Module Delivery v2.0 
 
 ## Resume / next action
 
-Reconcile existing PR #50 content/n02 with latest dev and exact current candidate CI/review. Await explicit PO merge; only scoped review fixes. Retain verified CP/QP/PP checkpoints; rerun affected gates, no publication.
+Reconcile existing [PR #50](https://github.com/dnk22/tester-roadmap/pull/50) (`content/n02` → `dev`) and actual owner/worker with latest dev. The PO-approved [N02-CONTENT-REFINEMENT record at 8b42314](https://github.com/dnk22/tester-roadmap/blob/8b42314f552762680497df8b429cf5605dadcb28/docs/refinements/N02-CONTENT-REFINEMENT.md) is required scoped review feedback on this existing parent; resume the same branch and resolve it before returning to PO merge review. Use current general CP standards on dev and the immutable task-specific refinement on the PR branch. Preserve valid CP/QP/PP checkpoints and rerun affected gates plus applicable exact-candidate checks. No new task, claim, branch, PR, publication or merge authority. No deployment retry.
 
 This migration records no new execution or acceptance. Verify actual remote branch, PR, candidate SHA, CI, worker, dependencies and relevant approved authority before any action. Do not infer eligibility from historical wording.
+
+### 2026-12-18 ICT — PO-approved scoped content refinement
+
+- [Approved N02-specific refinement, pinned at 8b42314](https://github.com/dnk22/tester-roadmap/blob/8b42314f552762680497df8b429cf5605dadcb28/docs/refinements/N02-CONTENT-REFINEMENT.md); [original immutable approval](https://github.com/dnk22/tester-roadmap/blob/e65cec52475a6d20d4b9777b705a5f89e6e87ff9/docs/workflows/development/tasks/active/N02-DEVELOPMENT.md#2026-12-18-ict--po-approved-n02-content-refinement-scoped-review-follow-up). Candidate baseline `d5a22cb2eacf1a57d70a0773b2780eb4baa1d6d5`.
+- The PO explicitly approved general CP and refinement-folder governance on dev, with actual N02-specific changes maintained only on PR #50 until PO acceptance. Mít remains sole accountable execution owner; the existing IN_REVIEW queue row is unchanged. Complete the linked scope before merge review; old CI and review remain historical evidence. This dev metadata records approval/routing, not content implementation or completed QA. After integration, pin verified reachable refinement and closure evidence under ES-R10.
 
 ## Migrated execution evidence
 
