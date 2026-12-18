@@ -1,0 +1,317 @@
+[
+  {
+    "question": {
+      "id": "n03-03-q01",
+      "lessonId": "newbie-n03-application-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Đơn thử gồm ba món M10, mỗi món 20.000 đồng, không phí hay giảm giá. Trước khi bấm Đặt, kỳ vọng nào kiểm tra được?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đơn hiện thành công là đủ, không cần biết số lượng."
+        },
+        {
+          "id": "b",
+          "content": "Đơn lưu tổng 20.000 đồng vì chỉ có một mã hàng."
+        },
+        {
+          "id": "c",
+          "content": "Đơn lưu đúng ba món và tổng 60.000 đồng."
+        },
+        {
+          "id": "d",
+          "content": "Lịch sử phải hiện một dòng mỗi món, bất kể đặc tả."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Đầu vào và quy tắc cho một số lượng lẫn tổng tiền kỳ vọng; chúng cần được đối chiếu trong kết quả.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng xử lý trong ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-03-q02",
+      "lessonId": "newbie-n03-application-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Trang xác nhận DH-232 hiện 3 món, lịch sử vừa làm mới hiện DH-233 có 2 món. Bước nào cần làm trước khi ghi lỗi sai số lượng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "So hai dòng lại vì cùng nằm trên một tài khoản."
+        },
+        {
+          "id": "b",
+          "content": "Mở đúng DH-232 trong lịch sử rồi đối chiếu cùng mã."
+        },
+        {
+          "id": "c",
+          "content": "Tạo thêm một đơn ba món để kiểm tra thông báo."
+        },
+        {
+          "id": "d",
+          "content": "Lấy mã có số lớn hơn làm đơn vừa tạo."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Mã khác nhau có thể thuộc hai đối tượng khác nhau, nên chưa chứng minh sai lệch cho cùng một đơn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng xử lý trong ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-03-q03",
+      "lessonId": "newbie-n03-application-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Bấm Đặt một lần, lần xem lại đúng mã có số lượng khác trang xác nhận. Dấu hiệu nào là bằng chứng trực tiếp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bộ phận cơ sở dữ liệu chắc chắn đã ghi sai."
+        },
+        {
+          "id": "b",
+          "content": "Hai màn hình cho hai giá trị khác nhau của cùng mã đơn."
+        },
+        {
+          "id": "c",
+          "content": "Backend chắc chắn dùng quy tắc khác."
+        },
+        {
+          "id": "d",
+          "content": "Trang xác nhận chắc chắn đọc dữ liệu tạm."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Đó là khác biệt quan sát được. Những nguyên nhân cụ thể vẫn là giả thuyết cần bằng chứng khác.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng xử lý trong ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-03-q04",
+      "lessonId": "newbie-n03-application-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng báo “Đã tạo đơn” nhưng lịch sử chưa thấy. Chưa có bằng chứng đơn bị hủy. Bước tiếp theo nào ít tạo dữ liệu trùng nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi mã, thời điểm và kiểm tra lại lịch sử đúng tài khoản trước khi thử đặt lại."
+        },
+        {
+          "id": "b",
+          "content": "Bấm Đặt liên tiếp đến khi lịch sử hiện đơn."
+        },
+        {
+          "id": "c",
+          "content": "Tạo đơn có số lượng khác để xem lỗi biến mất không."
+        },
+        {
+          "id": "d",
+          "content": "Ghi lỗi đơn bị xóa mà không đối chiếu thêm."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Không rõ kết quả ghi nhận nên kiểm tra trạng thái hiện tại trước khi lặp thao tác có thể tạo thêm đơn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng xử lý trong ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-03-q05",
+      "lessonId": "newbie-n03-application-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong tình huống đặt hàng, đầu vào nào do người dùng chọn trước khi hệ thống tính tổng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mã đơn được cấp sau thao tác."
+        },
+        {
+          "id": "b",
+          "content": "Thông báo đã tạo đơn."
+        },
+        {
+          "id": "c",
+          "content": "Trạng thái hiển thị trong lịch sử sau làm mới."
+        },
+        {
+          "id": "d",
+          "content": "Mã sản phẩm và số lượng."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Mã sản phẩm và số lượng là dữ liệu đầu vào; các mục còn lại xuất hiện từ quá trình xử lý hoặc hiển thị kết quả.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng xử lý trong ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-03-q06",
+      "lessonId": "newbie-n03-application-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy trình thử nghiệm mô tả ứng dụng ghi nhận đơn Chờ trước, rồi mới kiểm tra một điều kiện sau. Tester nên dùng cách hiểu nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Báo lỗi chỉ vì ví dụ trong bài kiểm tra điều kiện trước khi ghi."
+        },
+        {
+          "id": "b",
+          "content": "Coi mọi đơn Chờ là đơn đã xác nhận."
+        },
+        {
+          "id": "c",
+          "content": "Bỏ qua bước xem lại vì trình tự khác ví dụ."
+        },
+        {
+          "id": "d",
+          "content": "Dựa vào trình tự và kỳ vọng đã mô tả của ứng dụng này để kiểm tra."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Trình tự trong bài là minh họa; tiêu chí của sản phẩm thật mới quyết định thứ tự và trạng thái kỳ vọng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng xử lý trong ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n03-03-q07",
+      "lessonId": "newbie-n03-application-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Xác nhận và lịch sử cùng hiện ba món nhưng tổng tiền ở hai nơi khác nhau. Ghi chú tốt nhất nên chứa gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ ghi số lượng đúng, vì đó là dữ liệu người dùng nhập."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ ghi tổng nhỏ hơn vì muốn tránh sai giá."
+        },
+        {
+          "id": "c",
+          "content": "Cùng mã đơn, ba món, tổng tiền ở từng màn hình và thời điểm quan sát."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ ghi “luồng đặt hàng lỗi” để đội xử lý tự tìm."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Cùng mã, các giá trị và thời điểm giúp tái hiện khác biệt cụ thể, kể cả khi số lượng không đổi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng xử lý trong ứng dụng",
+          "url": "/learn/newbie/software-application-fundamentals/application-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

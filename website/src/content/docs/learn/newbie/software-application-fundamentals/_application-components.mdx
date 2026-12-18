@@ -1,0 +1,68 @@
+---
+kind: "lesson"
+id: "newbie-n03-application-components"
+slug: "application-components"
+title: "Các thành phần của ứng dụng"
+description: "Giải thích vai trò của frontend, backend, cơ sở dữ liệu và quy tắc nghiệp vụ."
+order: 2
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n03"
+version: 1
+estimatedMinutes: 8
+difficulty: "beginner"
+references:
+  - title: "MDN: Introduction to the server side"
+    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+  - title: "Android Developers: Guide to app architecture"
+    url: "https://developer.android.com/topic/architecture"
+    provider: "Android Developers"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Phân biệt vai trò tương tác, xử lý quy tắc và lưu dữ liệu.
+- Đọc một tình huống từ yêu cầu người dùng đến trạng thái được quan sát lại.
+- Chọn bằng chứng trước khi nêu giả thuyết về thành phần gặp lỗi.
+
+</LearningBlock>
+
+## Từ ô đặt phòng đến quyết định có được đặt
+
+Đặt phòng P02 lúc 9:00 nghe như một việc đơn giản. Nhưng một người khác có thể đang chọn cùng phòng. Khi bạn xem lịch, thứ nhìn thấy chưa phải lượt đặt của mình; khi bấm **Đặt**, ứng dụng mới cần quyết định có thể tạo lượt đó không. Trong công cụ đặt phòng dùng chung, ba vai trò thường phối hợp:
+
+- **Frontend (giao diện):** nhận lựa chọn, hiện lịch và phản hồi. Có thể tự kiểm tra trường bỏ trống ngay tại thiết bị.
+- **Backend (phần xử lý phía sau):** có thể nhận yêu cầu, kiểm tra người dùng có quyền giữ phòng, và áp dụng quy tắc không cho hai lượt trùng giờ.
+- **Cơ sở dữ liệu:** lưu dữ liệu các phòng và các lượt đã đặt, để sau đó có thể truy xuất lại.
+
+**Quy tắc nghiệp vụ** mô tả điều phải xảy ra, chẳng hạn “chỉ tạo lượt nếu phòng còn trống”. Đó không phải tên của một máy. Giao diện có thể dùng quy tắc để nhắc sớm, nhưng trạng thái chung vẫn phải được quyết định ở nơi có đủ thông tin về các lượt khác. Một công cụ đổi đơn vị không chia sẻ dữ liệu có thể làm mọi việc ngay trên thiết bị. Các vai trò dùng để hiểu trách nhiệm, không để đếm máy chủ.
+
+## Hai bằng chứng quanh một quy tắc
+
+Trong phiên thử đã được cấp, phòng P02 có sẵn một lượt 9:00. Tài khoản thử thứ hai thực hiện thao tác giữ đúng giờ đó. Nếu yêu cầu là không nhận thêm lượt, hãy đối chiếu hai kết quả:
+
+1. Sau thao tác, màn hình giải thích rằng phòng không còn trống.
+2. Khi xem lại lịch cùng phòng và giờ, không có lượt mới của tài khoản thứ hai.
+
+Nếu giao diện báo từ chối mà lịch lại có hai lượt, ghi cả hai trạng thái, mã phòng, giờ và tài khoản thử. Không gọi đó là “lỗi database” chỉ vì danh sách có hai mục: sai lệch có thể nằm ở dữ liệu, cách xử lý hoặc cách danh sách trình bày. Nếu nút không bấm được, bạn mới biết giao diện đã chặn thao tác, chưa có bằng chứng rằng quy tắc được áp dụng tại mọi đường nhập hợp lệ.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Frontend, backend và cơ sở dữ liệu mô tả các nhóm trách nhiệm; không ấn định số máy.
+- Quy tắc nghiệp vụ nói khi nào dữ liệu được chấp nhận hoặc tính như thế nào.
+- So cả phản hồi trước mắt và trạng thái xem lại; ghi sai lệch trước khi suy nguyên nhân.
+
+</LearningBlock>
