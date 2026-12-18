@@ -14,6 +14,8 @@ Integration: dev. Production: main.
 Cadence: use the existing 30-minute scheduled check; do not create a second schedule.
 Owner: Mít — Lead Orchestrator (not AR-05 Developer).
 
+Every actual execution (including scheduler default and fallback) must follow [MA-03 Quality First](../../agents/multi-agent-execution-protocol.md#ma-03--model-selection-and-resource-budget) at the verified current dev SHA before model selection/launch. Reconcile existing runtime instructions and eligible model-only blockers at the next safe intake; preserve the current cadence, task identity, other blockers and verified checkpoints. Idle checks need no extra execution or report.
+
 ## HE-04 — Progressive context loading
 
 PO-approved 2026-12-17 ICT. This amendment changes **when** context is loaded, not any admission, owner, priority, approval, model/cost, writer, merge, publication, security, CI or acceptance rule. It supersedes the prior unconditional delivery/coding/MA/Agent Roles reads on every poll only. The canonical [AG-04 bootstrap](../../../AGENTS.md#ag-04--scheduled-execution-bootstrap) defines the unconditional set. Follow stricter actual runtime restrictions until reconciled; do not skip a required read because of a context budget.
@@ -53,10 +55,10 @@ Use task ID + explicit approved revision and immutable spec blob/commit referenc
 
 ## Notifications
 
-Send a concise report only for meaningful milestones, review handoff, integration or a new blocker/decision. No routine "nothing changed" reports. This protocol is read from GitHub by the existing scheduler; it does not create or configure the scheduler itself.
+Send a concise report for actual starts under MA-03, meaningful milestones, review handoff, integration or a new blocker/decision. Do not announce execution from a planned or failed launch. No routine "nothing changed" reports. This protocol is read from GitHub by the existing scheduler; it does not create or configure the scheduler itself. Verify actual settings separately under MA-03.
 
 ## Task-specific routing and exceptions
 
 - Use the current queue and exact approved task spec for task priority, owner, dependencies, allowed operation and acceptance. [Module Delivery](../module-delivery/content-module-delivery-workflow-v2.0.md) governs new module work; the CP/QP/PP streams are internal and not separate admissions. Follow [DEV publication](../../publication/dev-content-publication-automation.md) and [migration](../../data/dev-database-migration-pipeline.md) only within actual operator authority.
 - Reconcile actual claims at safe checkpoints and respect explicit priority and owner exceptions in the queue (including separately authorized Codex/ChatGPT work, N01 publication and corrections). A verified task-specific group PREPARED dependency, local-first exception, acceptance gate or operator delegation remains limited to its original admission and exact scope; consult the applicable section in the [pre-HE-02 protocol](https://github.com/dnk22/tester-roadmap/blob/f4c7343ea0cddcb9de7b6eea38d7d55c1f44828e/docs/workflows/development/mit-scheduled-execution.md) if the queue/pinned spec does not fully reproduce it. Never treat that history as current task admission or general authority. If not resolvable, block the affected action.
-- [QA-PATROL](../../qa/README.md) is separately scheduled, not a corrective worker. Its eligible session, evidence and register rules live in QA standards. No schedule or model changes from this documentation refactor.
+- [QA-PATROL](../../qa/README.md) is separately scheduled, not a corrective worker. Its eligible session, evidence and register rules live in QA standards. Preserve the existing cadence; current MA-03 applies to both schedules.

@@ -12,7 +12,7 @@ Vietnamese Software Testing & Quality Engineering learning platform. `dev` integ
 ## AG-03 — Mandatory Guardrails
 
 - **AG-R01** Work only on explicitly approved scope or under a verified standing authorization. Confirm task ID, approved revision, dependencies, owner and actual state before claim/code.
-- **AG-R02** Do not self-approve or expand scope, merge rights, model/cost/tool permissions or hosted authority. Use current approved policies; never infer authorization from historical instructions.
+- **AG-R02** Do not self-approve or expand scope, merge rights, model/cost/tool permissions or hosted authority. Apply the current [MA-03 Quality First model/reasoning policy](docs/agents/multi-agent-execution-protocol.md#ma-03--model-selection-and-resource-budget) to all tasks, schedules and agents, including default/fallback execution; do not trade required quality or evidence for speed. Never infer authorization from historical instructions.
 - **AG-R03** Reconcile existing branches/PRs/checkpoints first; one accountable owner and one writer per mutable resource. No duplicate workers, nested delegation, force-push, destructive reset or overwriting unrelated work. Preserve active claims.
 - **AG-R04** Obtain PO approval before material architecture, business, schema/API, dependency, security/privacy, major UX or cost changes outside existing authorization. Protect applied migrations, account data and secrets; use only authorized synthetic test data.
 - **AG-R05** No direct feature-code push to dev/main, unauthorized hosted mutation, main merge or PROD promotion. Narrow authorized metadata commits and delegated dev merges follow the canonical workflow and actual protections.
