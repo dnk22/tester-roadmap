@@ -321,7 +321,7 @@
       "id": "n02-03-q08",
       "lessonId": "newbie-n02-client-server",
       "type": "SINGLE_CHOICE",
-      "content": "Cùng buổi học, ngày và múi giờ, phản hồi của đúng lượt xem ghi 14:00 nhưng màn hình 24 giờ ghi 04:00. Bằng chứng này cho phép ghi nhận gì?",
+      "content": "Bạn mở Network trước khi chọn thứ Ba trên bản web. Response của đúng lớp, ngày và cùng múi giờ ghi 14:00, nhưng màn hình 24 giờ ghi 04:00. Bằng chứng này cho phép ghi nhận gì?",
       "options": [
         {
           "id": "a",
@@ -329,7 +329,7 @@
         },
         {
           "id": "b",
-          "content": "Yêu cầu từ điện thoại bị thất lạc."
+          "content": "Yêu cầu của trình duyệt bị thất lạc."
         },
         {
           "id": "c",
@@ -343,7 +343,7 @@
       "correctAnswers": [
         "d"
       ],
-      "explanation": "Hai giá trị lệch nhau giữa phản hồi và màn hình. Dữ kiện này giúp khoanh vùng để kiểm tra tiếp nhưng chưa chỉ ra nguyên nhân hay giá trị thực sự đã lưu.",
+      "explanation": "Network cung cấp bằng chứng về phản hồi mà trình duyệt nhận được. Ghi cả giá trị nhận và giá trị hiển thị; chưa kết luận nguyên nhân gốc hoặc giờ thật sự đã lưu.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -357,7 +357,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -366,7 +366,7 @@
       "id": "n02-03-q09",
       "lessonId": "newbie-n02-client-server",
       "type": "SINGLE_CHOICE",
-      "content": "Sau khi chọn lớp, bạn chỉ thấy vòng xoay chờ. Bằng chứng nào giúp phân biệt “chưa có phản hồi” với “đã nhận phản hồi nhưng chưa hiện danh sách”?",
+      "content": "Bạn mở Network trước khi chọn lớp. Màn hình vẫn xoay chờ. Bằng chứng nào phân biệt được “chưa có phản hồi” với “đã nhận phản hồi nhưng chưa hiện danh sách”?",
       "options": [
         {
           "id": "a",
@@ -374,11 +374,11 @@
         },
         {
           "id": "b",
-          "content": "Nút chọn lớp đang tạm bị khóa."
+          "content": "Tab Network có dòng tải ảnh trả kết quả."
         },
         {
           "id": "c",
-          "content": "Bản ghi nhận phản hồi của đúng lượt chọn lớp."
+          "content": "Có phản hồi của đúng yêu cầu lấy danh sách lớp vừa chọn."
         },
         {
           "id": "d",
@@ -388,7 +388,7 @@
       "correctAnswers": [
         "c"
       ],
-      "explanation": "Hai tình huống có thể trông giống nhau trên màn hình. Bằng chứng đã nhận phản hồi khớp với yêu cầu đang xét mới phân biệt được chúng.",
+      "explanation": "Một phản hồi của ảnh không thay cho phản hồi danh sách. Chọn đúng yêu cầu liên quan đến thao tác và xem đã nhận phản hồi chưa; chỉ nhìn vòng xoay không phân biệt được hai trường hợp.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -402,7 +402,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },

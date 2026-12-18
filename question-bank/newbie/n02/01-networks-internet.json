@@ -230,29 +230,29 @@
       "id": "n02-01-q06",
       "lessonId": "newbie-n02-networks-internet",
       "type": "SINGLE_CHOICE",
-      "content": "Trên cùng điện thoại, bạn vừa nhận một tin nhắn mới qua Internet nhưng không tải được danh sách lớp ở dịch vụ khác. Nhận xét nào có căn cứ?",
+      "content": "Phiếu thử ghi SIT chỉ truy cập qua mạng công ty hoặc VPN được cấp. Điện thoại dùng 4G nhận được tin mới từ ứng dụng chat nhưng không mở được SIT. Việc nào nên kiểm tra trước?",
       "options": [
         {
           "id": "a",
-          "content": "Điện thoại mất đường ra Internet suốt cả hai lượt."
+          "content": "Đổi sang UAT dù phiếu thử chỉ định SIT."
         },
         {
           "id": "b",
-          "content": "Máy nhận được tin nhưng chưa lấy được danh sách."
+          "content": "Đối chiếu đường truy cập SIT được cấp trên điện thoại."
         },
         {
           "id": "c",
-          "content": "Dịch vụ danh sách lớp đã ngừng phục vụ mọi người."
+          "content": "Ghi sự cố SIT ảnh hưởng tất cả người dùng."
         },
         {
           "id": "d",
-          "content": "Máy đã liên lạc được với cả hai dịch vụ."
+          "content": "Kết luận 4G không kết nối được Internet."
         }
       ],
       "correctAnswers": [
         "b"
       ],
-      "explanation": "Tin nhắn mới là bằng chứng cho lần trao đổi với dịch vụ nhắn tin. Nó không thay cho bằng chứng về đường đến dịch vụ danh sách lớp hoặc tình trạng của dịch vụ đó.",
+      "explanation": "Tin nhắn mới cho thấy đường tới dịch vụ chat đã hoạt động, không chứng minh truy cập được SIT nội bộ. Kiểm tra điều kiện cấp quyền và đường truy cập trước khi quy lỗi cho ứng dụng.",
       "difficulty": "beginner",
       "references": [
         {
@@ -266,7 +266,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },

@@ -276,29 +276,29 @@
       "id": "n02-02-q07",
       "lessonId": "newbie-n02-addresses-connection",
       "type": "SINGLE_CHOICE",
-      "content": "Nhóm quy định lich.example:8443 dùng cho tuần này, còn lich.example:9443 dùng cho tuần trước. Ảnh chụp ghi lich.example:9443, giao diện giống hệt nhưng thiếu ca trực vừa thêm. Bạn nên ghi nhận gì trước?",
+      "content": "Phiếu yêu cầu thử trên SIT tại sit.shop.example:8443, với đơn mẫu đã được tạo ở SIT. Ảnh chụp lại mở uat.shop.example:8443; giao diện giống nhau nhưng không thấy đơn mẫu. Nên ghi gì trước?",
       "options": [
         {
           "id": "a",
-          "content": "Bản tuần này đã làm mất ca trực vừa thêm."
+          "content": "Bản SIT đã làm mất đơn vừa tạo."
         },
         {
           "id": "b",
-          "content": "Hai bản dùng chung dữ liệu vì có cùng tên miền."
+          "content": "Hai môi trường dùng chung dữ liệu vì có cùng cổng."
         },
         {
           "id": "c",
-          "content": "Cổng trong ảnh ứng với bản tuần trước."
+          "content": "Địa chỉ đang mở thuộc UAT, khác SIT được cấp."
         },
         {
           "id": "d",
-          "content": "Dữ liệu tuần này đã được lưu ở cả hai bản."
+          "content": "Đơn mẫu không tồn tại trên cả SIT lẫn UAT."
         }
       ],
       "correctAnswers": [
         "c"
       ],
-      "explanation": "Bảng đối chiếu của nhóm cho biết ý nghĩa từng cổng trong lần thử này. Giao diện giống nhau không chứng minh hai bản có cùng dữ liệu.",
+      "explanation": "Tên miền trong ảnh khác tên trong phiếu thử. Cùng cổng và giao diện không chứng minh cùng môi trường hay dữ liệu. Xác nhận địa chỉ được giao và thử lại đúng SIT trước khi kết luận về đơn.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -312,7 +312,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
