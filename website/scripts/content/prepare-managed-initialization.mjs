@@ -8,10 +8,15 @@ import { parseArgs } from "node:util";
 import { fingerprint } from "./publication-plan.ts";
 import {
   managedInitialization,
-  managedInitializationSql,
+  managedN02Publication,
+  managedPublicationSql,
+  MANAGED_DEV_TARGET,
   managedSnapshotSql,
   verifyManagedDryRun,
+  verifyManagedN02DryRun,
 } from "./managed-publication-plan.ts";
+
+import { readQuestionBankSource } from "./question-bank-source.mjs";
 
 const website = fileURLToPath(new URL("../../", import.meta.url));
 const limit = 32 * 1024 * 1024;
@@ -44,6 +49,7 @@ async function main() {
     allowPositionals: true,
     options: {
       target: { type: "string" },
+      "publish-n02": { type: "boolean" },
       "source-revision": { type: "string" },
       snapshot: { type: "string" },
       "dry-run-result": { type: "string" },
@@ -75,11 +81,56 @@ async function main() {
     throw new Error(
       "A clean checkout of the exact reviewed source is required.",
     );
+  const publishN02 = values["publish-n02"] === true;
+  if (publishN02) {
+    const inputs = ["../question-bank", "src/content"];
+    if (
+      git("ls-files", "-v", "--", ...inputs)
+        .split("\n")
+        .some((line) => /^[a-zS] /u.test(line)) ||
+      git(
+        "ls-files",
+        "--others",
+        "--ignored",
+        "--exclude-standard",
+        "--",
+        ...inputs,
+      )
+    )
+      throw new Error("Publication requires tracked canonical inputs only.");
+    if (
+      target === MANAGED_DEV_TARGET &&
+      execFileSync(
+        "git",
+        [
+          "ls-remote",
+          "--exit-code",
+          "https://github.com/dnk22/tester-roadmap.git",
+          "refs/heads/dev",
+        ],
+        {
+          encoding: "utf8",
+          cwd: "/",
+          timeout: 20000,
+          stdio: ["ignore", "pipe", "pipe"],
+          env: {
+            PATH: process.env.PATH,
+            GIT_CONFIG_GLOBAL: "/dev/null",
+            GIT_CONFIG_NOSYSTEM: "1",
+            GIT_TERMINAL_PROMPT: "0",
+          },
+        },
+      ).trim() !==
+        revision + "\trefs/heads/dev"
+    )
+      throw new Error(
+        "Hosted N02 preparation requires the exact latest merged dev commit.",
+      );
+  }
   if (!values.out)
     throw new Error("Use --out with a private operator directory.");
 
-  // Always compile the checked-in normal input. Never accept --input, fixture
-  // or bank changes, nor a manifest assembled by the operator externally.
+  // Compile canonical inputs only; never accept an operator-supplied manifest or bank.
   execFileSync(
     process.execPath,
     [
@@ -89,12 +140,28 @@ async function main() {
     ],
     { cwd: website, stdio: "pipe" },
   );
-  const plan = managedInitialization(
-    target,
-    revision,
-    JSON.parse(await readFile(manifestPath, "utf8")),
-    await privateJson(values.snapshot, "snapshot"),
-  );
+  const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+  const snapshot = await privateJson(values.snapshot, "snapshot");
+  const plan = publishN02
+    ? managedN02Publication(
+        target,
+        revision,
+        manifest,
+        snapshot,
+        (await readQuestionBankSource(website, revision)).questions,
+      )
+    : managedInitialization(target, revision, manifest, snapshot);
+  if (publishN02 && plan.review.kind === "CODE_ONLY") {
+    console.log(
+      JSON.stringify({
+        target,
+        revision,
+        status: "NO_CHANGE",
+        databaseTouched: false,
+      }),
+    );
+    return;
+  }
   const out = resolve(values.out);
   const save = (name, data) =>
     writeFile(join(out, name), data, { mode: 0o600, flag: "wx" });
@@ -104,14 +171,14 @@ async function main() {
       "review.json",
       JSON.stringify({ reviewFingerprint, ...plan.review }, null, 2) + "\n",
     );
-    await save("dry-run.sql", managedInitializationSql("dry-run", plan));
+    await save("dry-run.sql", managedPublicationSql("dry-run", plan));
   } else {
-    verifyManagedDryRun(
+    (publishN02 ? verifyManagedN02DryRun : verifyManagedDryRun)(
       await privateJson(values["dry-run-result"], "server dry-run result"),
       plan,
       values["reviewed-fingerprint"] ?? "",
     );
-    await save("apply.sql", managedInitializationSql("apply", plan));
+    await save("apply.sql", managedPublicationSql("apply", plan));
   }
   console.log(
     JSON.stringify({
