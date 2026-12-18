@@ -1,0 +1,32 @@
+name: Automatic Task Closure
+
+on:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: testerlab-task-closure-dev
+  cancel-in-progress: false
+
+jobs:
+  close-source-task:
+    if: github.repository == 'dnk22/tester-roadmap' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+      - name: Verify PO merge, exact post-merge CI and compact task evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/docs/automatic-task-closure.mjs
