@@ -1,0 +1,74 @@
+---
+kind: "lesson"
+id: "newbie-n04-http-https"
+slug: "http-https"
+title: "HTTP và HTTPS"
+description: "Đọc một lượt yêu cầu, phản hồi và phân biệt mã HTTP với kết quả nghiệp vụ."
+order: 2
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n04"
+version: 1
+estimatedMinutes: 9
+difficulty: "beginner"
+references:
+  - title: "IETF: RFC 9110 — HTTP Semantics"
+    url: "https://www.rfc-editor.org/rfc/rfc9110.html"
+    provider: "IETF"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+  - title: "MDN: Transport Layer Security"
+    url: "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/TLS"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Nhận diện method, header và body nếu có trong một lượt trao đổi HTTP.
+- Giải thích HTTPS bảo vệ kết nối trong phạm vi nào.
+- Diễn giải nhóm mã HTTP và không nhầm thành công HTTP với thành công nghiệp vụ.
+
+</LearningBlock>
+
+## Một câu hỏi và một câu trả lời có cấu trúc
+
+Trong HTTP, **request** là yêu cầu từ bên gọi; **response** là phản hồi. Ví dụ khi mở một sản phẩm, trình duyệt có thể gửi `GET /products/M07`; máy chủ trả mã `200` cùng dữ liệu của sản phẩm.
+
+- **Method** nêu ý định của request, như `GET` để lấy thông tin. **Header** cung cấp thông tin kèm theo, chẳng hạn kiểu dữ liệu mà bên gọi chấp nhận.
+- **Body** chứa dữ liệu nếu lượt trao đổi có phần nội dung; không phải yêu cầu hay phản hồi nào cũng có body. Ví dụ thao tác gửi biểu mẫu có thể kèm các trường đã nhập.
+- **Status code** nằm ở response và cho biết kết quả ở mức HTTP. Header phản hồi có thể cho biết nội dung ở dạng nào; body nếu có mới chứa dữ liệu hoặc thông báo cụ thể.
+
+**HTTPS** là HTTP qua kết nối TLS. Khi kết nối và xác thực hợp lệ, TLS giúp bảo vệ dữ liệu khỏi việc đọc hoặc sửa trên đường truyền tới đầu kết nối đã xác thực. Nó không chứng minh nội dung của trang đáng tin, không đảm bảo phép tính đúng và không biến thao tác bị từ chối thành công.
+
+## Đọc mã theo nhóm, rồi đọc tình huống
+
+| Nhóm | Ý nghĩa thực dụng                                                             | Ví dụ                                                                                                                                       |
+| ---- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2xx  | Yêu cầu thành công ở mức HTTP theo ý nghĩa của mã.                            | `200` phản hồi thành công; `201` một hoặc nhiều tài nguyên đã được tạo.                                                                     |
+| 3xx  | Cần xử lý tiếp để dùng kết quả, có thể là chuyển hướng hoặc tái dùng bản lưu. | `301` chuyển địa chỉ lâu dài; `304` cho dùng lại bản đã lưu của yêu cầu có điều kiện, không chuyển sang trang khác.                         |
+| 4xx  | Phản hồi báo vấn đề với yêu cầu hoặc cách truy cập.                           | `400` yêu cầu không hợp lệ; `403` bên phục vụ hiểu nhưng từ chối; `404` không tìm thấy tài nguyên được hỏi hoặc không công khai sự tồn tại. |
+| 5xx  | Phía phục vụ không đáp ứng được yêu cầu như dự kiến.                          | `500` lỗi phía phục vụ không xác định cụ thể; `503` tạm không đáp ứng được.                                                                 |
+
+Không gán nguyên nhân chi tiết từ mã. `403` không tự chứng minh mật khẩu sai, và `503` không tự chứng minh database bị hỏng. Nếu trình duyệt không có phản hồi HTTP, đừng tự gán mã 500 cho lỗi kết nối.
+
+## Khi phản hồi 200 mà giỏ chưa được cập nhật
+
+Một yêu cầu đọc lại giỏ trả `200` kèm `quantity: 1`. Bạn vừa sửa số lượng thành 2 và yêu cầu thử nói rằng sau khi lưu thành công, lần đọc lại phải thấy 2. Phản hồi 200 chỉ cho biết yêu cầu **đọc** đã thành công theo HTTP; dữ liệu đọc ra vẫn khác kỳ vọng. Ghi cả thao tác sửa, mã yêu cầu đang xem và giá trị trả về, thay vì báo “API không lỗi vì xanh 200”.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Đọc method, header, body và status đúng bên gửi/nhận.
+- HTTPS bảo vệ trao đổi trên đường truyền, không xác nhận logic nghiệp vụ.
+- Đối chiếu mã HTTP với dữ liệu trả về và kết quả người dùng thực sự thấy.
+
+</LearningBlock>

@@ -1,0 +1,95 @@
+---
+kind: "lesson"
+id: "newbie-n04-api-communication"
+slug: "api-communication"
+title: "API và giao tiếp giữa các hệ thống"
+description: "Nhận diện hợp đồng gọi API, mục đích từng yêu cầu và dữ liệu JSON đơn giản."
+order: 3
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n04"
+version: 1
+estimatedMinutes: 8
+difficulty: "beginner"
+references:
+  - title: "MDN: API"
+    url: "https://developer.mozilla.org/en-US/docs/Glossary/API"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+  - title: "IETF: RFC 9110 — HTTP Semantics"
+    url: "https://www.rfc-editor.org/rfc/rfc9110.html"
+    provider: "IETF"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+  - title: "MDN: Working with JSON"
+    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Mô tả API và nhận diện endpoint trong ví dụ dùng HTTP.
+- Diễn giải ý định thường gặp của GET, POST, PUT, PATCH và DELETE.
+- Đọc vài trường JSON để so sánh với dữ liệu ứng dụng trình bày.
+
+</LearningBlock>
+
+## Một điểm giao tiếp có quy ước
+
+**API** là cách một phần mềm cho phần mềm khác sử dụng chức năng hoặc lấy dữ liệu theo quy ước. Ví dụ giao diện danh mục gọi hệ thống sản phẩm để lấy tên và giá. **Hợp đồng** cho biết dùng đầu vào nào, cách gọi và kiểu kết quả có thể nhận. Với một API dùng HTTP, **endpoint** là điểm tiếp nhận tại một địa chỉ xác định; method cùng địa chỉ giúp biết thao tác được gọi.
+
+Luồng có thể đi **nội bộ** giữa giao diện và dịch vụ sản phẩm, hoặc tới dịch vụ **bên ngoài** như đối tác giao hàng. Không phải API nào cũng là HTTP hay REST; API đọc vị trí của thiết bị là một ví dụ API mà không cần gửi yêu cầu HTTP cho một website để gọi chính chức năng đó.
+
+## Một địa chỉ có thể phục vụ những ý định khác nhau
+
+Các method dưới đây là ý nghĩa phổ biến trong API HTTP. Ví dụ chỉ để đọc, không gửi yêu cầu.
+
+| Method | Ý định trong một ví dụ minh họa                                  |
+| ------ | ---------------------------------------------------------------- |
+| GET    | Lấy dữ liệu của sản phẩm M07.                                    |
+| POST   | Gửi một yêu cầu thêm sản phẩm vào giỏ theo quy tắc của hệ thống. |
+| PUT    | Gửi biểu diễn thay thế cho đối tượng tại địa chỉ đích.           |
+| PATCH  | Gửi thay đổi một phần, chẳng hạn số lượng, nếu API hỗ trợ.       |
+| DELETE | Yêu cầu loại bỏ một liên kết/tài nguyên, chẳng hạn mục khỏi giỏ. |
+
+Hãy dùng hợp đồng cụ thể để biết đầu vào, mã phản hồi và kết quả. Đừng đoán POST lúc nào cũng tạo bản ghi mới, hay DELETE lúc nào cũng xóa vật lý khỏi cơ sở dữ liệu.
+
+## Đọc dữ liệu theo từng trường
+
+Giả sử chọn xem sản phẩm M07, giao diện gửi `GET /products/M07`. Phản hồi minh họa:
+
+```json
+{
+  "productId": "M07",
+  "name": "Bút xanh",
+  "price": 40000,
+  "currency": "VND",
+  "available": true
+}
+```
+
+Đây là **JSON**, một dạng văn bản có cấu trúc. Bạn đang đọc một vài trường: mã, tên, giá, đơn vị tiền và khả năng còn hàng. Nếu giao diện cho cùng mã M07 hiển thị 45.000 VND, hai giá trị khác nhau. Kiểm tra yêu cầu nghiệp vụ xem có giá riêng theo ưu đãi, thời điểm hay thuế không. Ghi trường nào trả gì và màn hình hiện gì; không mặc định giao diện sai chỉ vì cách hiển thị không chép nguyên JSON.
+
+Khi ghi bằng chứng thử, chép đúng những trường giả lập cần so sánh. Không sao chép nội dung nhạy cảm chỉ để thấy toàn bộ phản hồi.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- API là giao diện có quy ước, không đồng nghĩa với HTTP hay REST.
+- Method gợi ý ý định; hợp đồng cụ thể quyết định tác động và kiểu dữ liệu.
+- So đúng mã đối tượng và đúng trường JSON với kỳ vọng nghiệp vụ.
+
+</LearningBlock>

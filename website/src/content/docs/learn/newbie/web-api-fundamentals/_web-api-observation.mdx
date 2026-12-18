@@ -1,0 +1,83 @@
+---
+kind: "lesson"
+id: "newbie-n04-web-api-observation"
+slug: "web-api-observation"
+title: "Quan sát giao tiếp Web và API"
+description: "Dùng thông tin Network để đối chiếu một sai lệch giỏ hàng bằng dữ liệu giả lập."
+order: 4
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n04"
+version: 1
+estimatedMinutes: 9
+difficulty: "beginner"
+references:
+  - title: "Chrome for Developers: Inspect network activity"
+    url: "https://developer.chrome.com/docs/devtools/network"
+    provider: "Chrome for Developers"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+  - title: "IETF: RFC 9110 — HTTP Semantics"
+    url: "https://www.rfc-editor.org/rfc/rfc9110.html"
+    provider: "IETF"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Tìm dòng liên quan đến thao tác và phân biệt yêu cầu tài liệu, tài nguyên, API.
+- Đọc URL, method, status, nội dung nếu có và thời gian ghi nhận.
+- Viết ghi chú thử có đối chiếu mà không sao chép dữ liệu nhạy cảm.
+
+</LearningBlock>
+
+## Trước khi bấm, chọn điều cần nhìn
+
+Trong phiên thử được cấp quyền, mở công cụ dành cho nhà phát triển của trình duyệt (**DevTools**) và tab **Network**. Danh sách này ghi các lượt giao tiếp mà trình duyệt quan sát. Mở tab trước khi thực hiện **một** thao tác thử, chẳng hạn đổi số lượng của M07 từ 1 thành 2 trong giỏ giả lập. Không chạy lại yêu cầu, không chỉnh nội dung gửi và không mở hệ thống thật để làm bài.
+
+Chọn dòng theo thời điểm bấm và đối tượng đang thử. Tải tài liệu trang thường ở nhóm **Document**, ảnh và tệp trình bày là tài nguyên khác, còn nhiều lượt đọc/cập nhật dữ liệu xuất hiện dưới **Fetch/XHR**. Bộ lọc giúp thu hẹp danh sách, không phải bằng chứng mọi API đều nằm ở cùng một nhóm.
+
+| Nơi xem                   | Điều cần ghi                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------- |
+| Dòng yêu cầu hoặc Headers | Địa chỉ, method, status, và mốc thời gian phù hợp.                                    |
+| Payload nếu có            | Đầu vào cần so sánh, ví dụ số lượng đích là 2. Không có payload không tự nó là lỗi.   |
+| Response nếu có           | Giá trị trả về; chọn trường phù hợp và loại dữ liệu nhạy cảm.                         |
+| Timing                    | Thời gian đã quan sát. Đừng diễn giải tổng thời gian là thời gian riêng của database. |
+
+## Một lượt bấm có nhiều dòng: dòng nào giúp trả lời?
+
+Ví dụ giỏ hàng giả lập có quy tắc: sau cập nhật thành công, **cùng mục M07** phải hiện 2. Dữ liệu minh họa để luyện đọc, không phải yêu cầu gửi đến máy chủ.
+
+| Quan sát                            | Dữ liệu đã rút gọn                                              |
+| ----------------------------------- | --------------------------------------------------------------- |
+| Lúc bấm 10:15                       | Số lượng cũ 1; chọn 2 và bấm Cập nhật.                          |
+| Dòng cập nhật giỏ                   | `PATCH /cart/items/M07`, status 200, 240 ms, gửi `quantity: 2`. |
+| Phản hồi của dòng trên              | `productId: M07`, `quantity: 2`.                                |
+| Giao diện sau khi thao tác kết thúc | M07 vẫn hiện số lượng 1.                                        |
+
+Ở đây có phản hồi HTTP, và lượng trả về ở dòng cập nhật là 2. Màn hình vẫn hiện 1. Chưa biết thao tác hiển thị dùng phản hồi khác, dữ liệu cũ hay quy tắc nào nữa. Có thể đối chiếu lần đọc giỏ kế tiếp được ghi tự nhiên khi xem lại đúng M07. Không kết luận frontend là nguyên nhân chỉ vì đã thấy một response có giá trị đúng.
+
+### Thực hành: viết ghi chú để người khác kiểm tra tiếp
+
+Dùng bảng giả lập trên, viết hai câu. Câu đầu nêu thời điểm, đúng mục, dữ liệu gửi/trả và trạng thái màn hình; câu hai nêu lần quan sát an toàn tiếp theo. Chỉ sử dụng dữ liệu trong bảng, không cần mở DevTools thật hay gửi thao tác mới. Sau khi viết, đối chiếu với mẫu:
+
+> 10:15, yêu cầu cập nhật M07 gửi số lượng 2 và phản hồi HTTP 200 trả số lượng 2, nhưng màn hình vẫn hiện 1 sau khi thao tác kết thúc. Tôi sẽ xem lại cùng mục M07 và đối chiếu nếu có lượt đọc giỏ tiếp theo.
+
+Không dán ảnh/video còn header xác thực, token, định danh riêng hay dữ liệu khách hàng. Chỉ giữ giá trị giả lập hoặc đã che thông tin. Tách rõ “đã nhận phản hồi HTTP”, “dữ liệu trả về nói gì” và “người dùng thấy gì”.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Ghép dòng Network với thời điểm, thao tác và đối tượng; không đọc cả danh sách như một yêu cầu.
+- Ghi status, trường liên quan và kết quả hiển thị mà không quy nguyên nhân.
+- Dùng dữ liệu được cấp phép, lọc thông tin nhạy cảm và không phát lại thao tác sửa.
+
+</LearningBlock>
