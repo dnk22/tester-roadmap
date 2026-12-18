@@ -90,15 +90,15 @@ Hãy mô tả các mốc bạn thấy: bấm Tải, thanh tiến trình bắt đ
 
 ## Một lần thử hay cả chuỗi lần thử?
 
-Một lần làm mới lịch mất 6 giây cho biết thời gian của **lượt đó**. Để biết kết quả có ổn định không, hãy xem các lần thử tiếp theo. Bảng dưới là dữ liệu mô phỏng trên cùng điện thoại, phiên bản ứng dụng, tài khoản và ngày học. Mỗi lượt tính từ lúc bấm Làm mới đến lúc lịch nhận bản mới hoặc ứng dụng báo lỗi.
+Một lần làm mới lịch mất 6 giây cho biết thời gian của **lượt đó**. Để biết kết quả có ổn định không, hãy xem các lần thử tiếp theo. Bảng dưới là dữ liệu mô phỏng từ cùng môi trường SIT, bản ứng dụng, điện thoại, tài khoản thử và ngày học. Theo yêu cầu của bản thử, khi lịch được làm mới thành công, phòng học phải khớp dữ liệu mẫu đã xác nhận. Mỗi lượt tính từ lúc bấm Làm mới đến lúc lịch nhận bản mới hoặc ứng dụng báo lỗi.
 
-| Điều kiện mô phỏng | Ba lượt liên tiếp                  | Dấu hiệu                       |
-| ------------------ | ---------------------------------- | ------------------------------ |
-| Mốc đối chiếu      | 1 giây, 1 giây, 1 giây             | Cả ba lượt nhận bản mới.       |
-| Kết nối chậm       | 6 giây, 7 giây, 6 giây             | Đều nhận được nhưng lâu hơn.   |
-| Kết nối chập chờn  | 1 giây, báo lỗi sau 8 giây, 2 giây | Xen kẽ thành công và thất bại. |
+| Điều kiện mô phỏng                  | Ba lượt liên tiếp                  | Dấu hiệu                       |
+| ----------------------------------- | ---------------------------------- | ------------------------------ |
+| Kết nối bình thường (mốc đối chiếu) | 1 giây, 1 giây, 1 giây             | Cả ba lượt nhận bản mới.       |
+| Kết nối chậm                        | 6 giây, 7 giây, 6 giây             | Đều nhận được nhưng lâu hơn.   |
+| Kết nối chập chờn                   | 1 giây, báo lỗi sau 8 giây, 2 giây | Xen kẽ thành công và thất bại. |
 
-Nếu chỉ tính trung bình hai lượt thành công ở hàng cuối, bạn sẽ ghi 1,5 giây và làm mất dấu lần thất bại. Hãy giữ từng kết quả, cả thông báo lỗi lẫn thời điểm xuất hiện.
+Nếu chỉ tính trung bình hai lượt thành công ở hàng cuối, bạn sẽ ghi 1,5 giây và làm mất dấu lần thất bại. Hãy giữ từng kết quả: giờ bắt đầu, thời gian đã chờ, thông báo, dữ liệu hiện ra và điều kiện của lượt thử. Nếu có thể lặp lại, ghi rõ bao nhiêu lượt gặp cùng biểu hiện.
 
 Ở đây ta biết trước điều kiện vì đây là tình huống mô phỏng. Khi thử một ứng dụng thật, ba kết quả khác nhau mới cho thấy **trải nghiệm không ổn định**. Muốn quy nguyên nhân cho kết nối, cần thêm bằng chứng. Và muốn kết luận 6 giây có vi phạm yêu cầu hay không, hãy xem sản phẩm quy định mốc nào.
 
@@ -120,7 +120,7 @@ không phải một con số chung cho mọi ứng dụng.
 
 <LearningCallout variant="scenario" locale="vi">
 
-Bạn bấm **Đặt chỗ** cho một buổi học mẫu. Sau 8 giây, ứng dụng ngừng chờ xác nhận và báo “Hết thời gian chờ”. Bạn có nên bấm thêm lần nữa không?
+Trên bản SIT, bạn dùng tài khoản thử và bấm **Đặt chỗ** cho một buổi học mẫu. Sau 8 giây, ứng dụng ngừng chờ xác nhận và báo “Hết thời gian chờ”. Bạn có nên bấm thêm lần nữa không?
 
 </LearningCallout>
 
@@ -139,7 +139,7 @@ Khi kết nối ổn định, hãy kiểm tra danh sách đặt chỗ đã đư�
 
 ## Ghi lại kết quả để đồng đội kiểm tra tiếp
 
-Đồng đội sắp thử tiếp trên cùng điện thoại. Hãy nói hoặc viết nháp hai câu để người đó biết **chuyện gì đã xảy ra** và **cần kiểm tra gì tiếp**. Đây là dữ liệu mô phỏng, bạn không cần đặt chỗ thật hay gửi câu trả lời.
+Đồng đội sắp thử tiếp trên cùng điện thoại, bản ứng dụng và môi trường SIT; các thông tin này đã có ở đầu phiếu thử. Hãy nói hoặc viết nháp hai câu để người đó biết **chuyện gì đã xảy ra** và **cần kiểm tra gì tiếp**. Đây là dữ liệu mô phỏng, bạn không cần đặt chỗ thật hay gửi câu trả lời.
 
 - **9:00:** danh sách vừa cập nhật của tài khoản mẫu M chưa có chỗ cho buổi vẽ chiều nay.
 - **9:02:** bạn bấm Đặt chỗ một lần cho buổi đó. Sau 8 giây, màn hình báo “Hết thời gian chờ”.

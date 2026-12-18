@@ -20,7 +20,9 @@ version: 1
 
 Ứng dụng có thể mở bản lịch đã lưu lúc 8 giờ. Nếu lịch ở dịch vụ đổi phòng từ A sang B lúc 9 giờ, thấy phòng A chỉ cho biết bạn đang xem dữ liệu cũ. Hãy phân biệt việc mở bản đã lưu với việc yêu cầu lấy bản mới.
 
-**Cách đối chiếu:** giữ cùng điện thoại, tài khoản thử, buổi học và thao tác làm mới. Ghi giờ, đường truyền thực sự dùng và kết quả mỗi lượt. Nếu Wi-Fi vẫn hiện A nhưng lượt sau dùng dữ liệu di động hiện B, bạn đã có một khác biệt cần kiểm tra lại, chưa xác định được nguyên nhân.
+**Cách đối chiếu:** giữ cùng môi trường thử, điện thoại, tài khoản, buổi học và thao tác làm mới. Ghi giờ, đường truyền thực sự dùng và kết quả mỗi lượt. Nếu Wi-Fi vẫn hiện A nhưng lượt sau dùng dữ liệu di động hiện B, bạn đã có một khác biệt cần kiểm tra lại, chưa xác định được nguyên nhân.
+
+**Khi thử SIT (tích hợp) hoặc UAT (nghiệm thu người dùng):** theo hướng dẫn truy cập nhóm cấp. Một môi trường nội bộ có thể cần mạng công ty hoặc mạng riêng ảo (VPN) được cấp phép. Có Internet qua 4G/5G không bảo đảm vào được môi trường đó.
 
 ## Tài liệu tham khảo
 

@@ -10,16 +10,18 @@ version: 1
 
 ## Đọc một địa chỉ môi trường thử
 
-Nhóm cung cấp **lich.example:8443** (ví dụ giả định, không cần truy cập). Hãy tách tên trước dấu hai chấm khỏi số cổng phía sau.
+Nhóm giao kiểm tra tại **sit.shop.example:8443** (ví dụ giả định). Nếu đang mở **uat.shop.example:8443**, hãy đối chiếu lại môi trường, bản ứng dụng và dữ liệu thử trước khi báo lỗi. Tên và cổng đúng theo phiếu thử quan trọng hơn việc hai trang trông giống nhau.
 
-- **Tên miền (domain name)** là tên dễ đọc, ở đây là **lich.example**.
+**Local** chạy ngay tại môi trường làm việc hiện tại; **DEV** dùng khi phát triển; **SIT** thử các phần hệ thống phối hợp; **UAT** kiểm tra mức đáp ứng nhu cầu người dùng đại diện; **PROD** phục vụ người dùng thật. Tên và quyền truy cập tùy dự án.
+
+- **Tên miền (domain name)** là tên dễ đọc, ở đây là **sit.shop.example**.
 - **Địa chỉ IP (IP address)** là địa chỉ số dùng để chuyển dữ liệu đến đích trên mạng. Ví dụ minh họa: **192.0.2.24**.
 - **Hệ thống tên miền (DNS)** giúp tìm địa chỉ IP ứng với tên. Một tên có thể cho nhiều địa chỉ. Tra được địa chỉ chưa chứng tỏ dịch vụ đang hoạt động.
 - **Cổng (port)** là điểm liên lạc được đánh số. Với cùng địa chỉ và cùng cách truyền, số cổng giúp phân biệt nơi nhận dữ liệu. **8443** và **8444** là hai cổng khác nhau; không tự thay thế cho nhau.
 
 ## Cùng chữ localhost, khác máy
 
-**localhost** chỉ chính môi trường đang thực hiện kết nối. Khi trình duyệt chạy trực tiếp trên máy tính, **localhost:8443** trỏ về máy tính đó. Nhập cùng chuỗi trên trình duyệt của điện thoại thì đích lại ở điện thoại, dù cả hai cùng dùng một mạng Wi-Fi.
+**localhost** chỉ chính môi trường đang thực hiện kết nối. Khi trình duyệt chạy trực tiếp trên máy tính, **localhost:3000** trỏ về máy tính đó. Nhập cùng chuỗi trên trình duyệt của điện thoại thì đích lại ở điện thoại, dù cả hai cùng dùng một mạng Wi-Fi.
 
 **Ghi nhớ:** đối chiếu tên hoặc IP, cổng và thiết bị đang mở ứng dụng với thông tin nhóm cấp. Nếu chỉ có địa chỉ dùng trên máy đồng nghiệp, hãy xin địa chỉ thử được phép dùng trên thiết bị của bạn.
 

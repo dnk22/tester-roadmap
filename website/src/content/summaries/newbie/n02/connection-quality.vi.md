@@ -25,7 +25,7 @@ version: 1
 
 **Timeout** nghĩa là đã quá giới hạn chờ. Dịch vụ có thể đã lưu lượt đặt chỗ nhưng xác nhận chưa về kịp. Khi có mạng, kiểm tra danh sách đặt chỗ đã cập nhật trước khi cân nhắc gửi lại theo quy định, tránh tạo bản trùng.
 
-**Bằng chứng:** giữ cùng thiết bị, tài khoản thử và dữ liệu. Ghi điều kiện mạng, thao tác, mốc đầu và cuối, thông báo và kết quả sau khi có mạng. Tách quan sát khỏi suy đoán.
+**Bằng chứng:** giữ cùng môi trường, bản ứng dụng, thiết bị, tài khoản thử và dữ liệu. Ghi điều kiện mạng, thao tác, giờ bắt đầu, thời gian chờ, số lượt tái hiện, kết quả mong đợi và kết quả quan sát sau khi có mạng. Tách quan sát khỏi suy đoán.
 
 ## Tài liệu tham khảo
 

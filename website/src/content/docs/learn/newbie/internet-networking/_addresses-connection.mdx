@@ -44,23 +44,37 @@ import LearningCallout from "../../../../../features/learning/content/LearningCa
 import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
 import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
 
-Nhóm gửi cho bạn hai thông tin: **môi trường thử lịch học** và `lich.example:8443`. Bạn thấy ứng dụng đang dùng `lich.example:8444`. Chỉ lệch một chữ số ở cuối có đáng hỏi lại không?
+Phiếu thử yêu cầu kiểm tra đơn hàng trên **SIT** tại `sit.shop.example:8443`. Trang bạn đang mở là `uat.shop.example:8443`. Hai trang nhìn giống nhau, nhưng đơn mẫu trong phiếu không có ở đây. Trước khi báo lỗi mất đơn, hãy kiểm tra xem mình đang ở đúng nơi chưa.
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
-- Đọc tên miền và số cổng trong địa chỉ được cấp.
+- Đối chiếu địa chỉ với môi trường được giao và nhận ra khi tên hoặc cổng không khớp.
 - Phân biệt địa chỉ IP với tên miền và giải thích vai trò của DNS.
 - Xác định đích của localhost khi đổi thiết bị thử.
 
 </LearningBlock>
 
-## Đọc địa chỉ từ trái sang phải
+## Địa chỉ nào thuộc lượt thử của bạn?
+
+**Môi trường** là nơi một bản của ứng dụng chạy với cấu hình, dữ liệu và quyền truy cập cụ thể. Cùng một ứng dụng có thể có nhiều môi trường. Đây là cách đặt tên thường gặp, không phải một bộ quy định bắt buộc.
+
+| Môi trường                       | Mục đích thường gặp                                                                             | Địa chỉ minh họa   |
+| -------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------ |
+| Local                            | Chạy trên chính máy hoặc môi trường làm việc hiện tại.                                          | `localhost:3000`   |
+| DEV                              | Nơi nhóm phát triển thử các thay đổi đang làm.                                                  | `dev.shop.example` |
+| SIT (System Integration Testing) | Thử các phần của hệ thống phối hợp với nhau, chẳng hạn đơn đã tạo có sang bước giao hàng không. | `sit.shop.example` |
+| UAT (User Acceptance Testing)    | Người dùng đại diện kiểm tra quy trình có đáp ứng nhu cầu làm việc không.                       | `uat.shop.example` |
+| PROD (Production)                | Hệ thống phục vụ người dùng thật, không dùng để thay thế môi trường thử được giao.              | `shop.example`     |
+
+Tên, dữ liệu, quyền truy cập và cách tổ chức có thể khác giữa các dự án. Dùng địa chỉ trong phiếu thử và đối chiếu bản ứng dụng hoặc dữ liệu mẫu nếu nhóm cung cấp. Nếu địa chỉ không khớp, hãy ghi **địa chỉ được cấp**, **địa chỉ đang mở**, **bản hiển thị hoặc dữ liệu đã đối chiếu** và hỏi nhóm trước khi ghi lỗi chức năng.
+
+## Đọc tên và cổng trong địa chỉ
 
 Các địa chỉ trong bài là **ví dụ giả định để đọc**, không phải nơi bạn cần truy cập. Ta chỉ xét phần tên hoặc địa chỉ máy kèm số cổng trong thông tin cấu hình được cấp.
 
 Hãy bắt đầu bằng một tòa nhà có nhiều phòng tiếp nhận. Biết tòa nhà giúp bạn đi đúng nơi. Để giao hồ sơ đúng bộ phận, bạn còn cần biết phòng nhận. Trên mạng, hai câu hỏi tương tự là **đi đến địa chỉ nào** và **giao dữ liệu cho nơi nhận nào tại đó**.
 
-Với `lich.example:8443`, phần trước dấu hai chấm là `lich.example`. Đây là <Term term="domain name" gloss="tên miền" locale="vi" />, một tên mà người dùng có thể đọc và ghi nhớ. Phần sau là số cổng `8443`. Ta sẽ quay lại con số này sau khi tìm hiểu cách dùng tên để tìm đích.
+Với `sit.shop.example:8443`, phần trước dấu hai chấm là `sit.shop.example`. Đây là <Term term="domain name" gloss="tên miền" locale="vi" />, một tên mà người dùng có thể đọc và ghi nhớ. Phần sau là số cổng `8443`. Ta sẽ quay lại con số này sau khi tìm hiểu cách dùng tên để tìm đích.
 
 ### Máy dùng tên hay dùng số?
 
@@ -73,13 +87,20 @@ nên bạn không cần học thuộc mẫu bốn nhóm số để hiểu vai tr
 
 <Term term="Domain Name System (DNS)" gloss="hệ thống tên miền" locale="vi" />
 giúp tra cứu thông tin theo tên. Trong ví dụ này, ứng dụng cần tìm địa chỉ IP
-tương ứng với `lich.example`.
+tương ứng với `sit.shop.example`.
 
-1. Ứng dụng cần liên lạc với nơi có tên `lich.example`.
-2. Hệ thống tra cứu trả về một địa chỉ IP, giả sử là `192.0.2.24`.
-3. Ứng dụng có thể dùng địa chỉ đó cùng cổng được cấp để thử liên lạc với dịch vụ lịch.
+**Đường đi trong ví dụ:**
 
-Giống như việc tìm thấy số điện thoại chưa có nghĩa là người kia đã nhấc máy, **tra được địa chỉ chưa có nghĩa là dịch vụ đã trả lời**. Nếu tên không tra được, quá trình dùng tên có thể dừng ngay ở bước tìm địa chỉ. Nếu đã có địa chỉ mà lịch không tải, bạn cần thêm bằng chứng để biết điều gì xảy ra tiếp theo.
+```text
+sit.shop.example  →  DNS tìm địa chỉ  →  192.0.2.24
+                                       kết nối cổng 8443
+                                              ↓
+                                       dịch vụ thử đơn hàng
+```
+
+Đọc sơ đồ từ tên được cấp: DNS giúp tìm địa chỉ IP `192.0.2.24`; ứng dụng dùng địa chỉ đó và cổng `8443` (điểm nhận được đánh số) để thử kết nối đến dịch vụ. Các giá trị chỉ để minh họa, không dùng để truy cập.
+
+Giống như tìm thấy số điện thoại chưa có nghĩa người kia đã nhấc máy, **tra được địa chỉ chưa có nghĩa dịch vụ đã trả lời**. Nếu không tìm được địa chỉ theo tên, kết nối dùng tên có thể dừng ở bước đó. Nếu đã có địa chỉ mà trang không tải, vẫn cần thêm bằng chứng.
 
 ### Một tên có luôn ứng với một địa chỉ?
 
@@ -93,18 +114,18 @@ Một máy có thể chạy nhiều dịch vụ. <Term term="Port" gloss="cổng
 
 Giả sử trên cùng một máy, nhóm thử nghiệm bố trí hai dịch vụ dùng cùng cách truyền dữ liệu:
 
-| Thông tin kết nối   | Dịch vụ được nhóm bố trí       |
-| ------------------- | ------------------------------ |
-| `lich.example:8443` | Lịch dùng cho buổi thử hôm nay |
-| `lich.example:8444` | Lịch mẫu dùng khi hướng dẫn    |
+| Thông tin kết nối       | Dịch vụ được nhóm bố trí              |
+| ----------------------- | ------------------------------------- |
+| `sit.shop.example:8443` | Dịch vụ đơn hàng của lượt thử hôm nay |
+| `sit.shop.example:8444` | Dịch vụ đơn hàng dùng khi hướng dẫn   |
 
-Nếu dùng cổng thứ hai, bạn vẫn có thể thấy một trang lịch trông rất quen. Nhưng thay đổi vừa tạo cho buổi thử hôm nay có thể không xuất hiện ở đó. Nếu không có dịch vụ nào nhận ở cổng thứ hai, bạn thậm chí có thể không mở được lịch.
+Nếu dùng cổng thứ hai, bạn vẫn có thể thấy một trang đơn hàng trông rất quen nhưng không có đơn mẫu được giao. Nếu không có dịch vụ nào nhận ở cổng thứ hai, bạn có thể không mở được trang.
 
 Số cổng trong bảng là lựa chọn của nhóm ở ví dụ này. Không có quy tắc chung nào nói rằng cứ thấy `8443` là môi trường thử. Hãy so **cả tên lẫn cổng** với tài liệu nhóm đã cấp.
 
 ## Địa chỉ thay đổi theo người gọi
 
-Một đồng nghiệp chạy bản lịch mẫu ngay trên máy tính của mình và mở `localhost:8443` thành công. Bạn thử đọc lại thông tin đó từ góc nhìn của điện thoại.
+Một đồng nghiệp mở bản mẫu đang chạy trên máy tính của mình tại `localhost:3000`. Bạn thử đọc lại thông tin đó từ góc nhìn của điện thoại.
 
 <Term term="localhost" gloss="máy hiện tại" locale="vi" /> là tên đặc biệt trỏ
 về chính môi trường đang thực hiện kết nối. Có thể hiểu nó giống từ “ở đây”: ai
@@ -113,7 +134,7 @@ nói thì phải nhìn từ vị trí của người ấy.
 <ConceptGrid>
   <ConceptCard title="Trình duyệt trên máy tính">
 
-Khi trình duyệt chạy trực tiếp trên máy tính của đồng nghiệp, localhost chỉ máy tính đó. Bản lịch mẫu đang chạy ở đó và nhận kết nối tại cổng 8443.
+Khi trình duyệt chạy trực tiếp trên máy tính của đồng nghiệp, localhost chỉ máy tính đó. Bản mẫu đang chạy ở đó và nhận kết nối tại cổng 3000.
 
   </ConceptCard>
   <ConceptCard title="Trình duyệt trên điện thoại">
@@ -125,7 +146,7 @@ Khi trình duyệt chạy trực tiếp trên điện thoại, localhost chỉ �
 
 <LearningCallout variant="tester" locale="vi">
 
-Hai thiết bị cùng Wi-Fi vẫn là hai thiết bị khác nhau. Thay vì báo “dịch vụ lịch bị hỏng”, hãy ghi: “Địa chỉ được cung cấp dùng localhost trên máy tính. Tôi cần kiểm tra bằng điện thoại. Nhóm có thể xác nhận địa chỉ và cổng dành cho thiết bị này không?”
+Hai thiết bị cùng Wi-Fi vẫn là hai thiết bị khác nhau. Thay vì báo “trang thử đơn hàng bị hỏng”, hãy ghi: “Địa chỉ được cung cấp dùng localhost trên máy tính. Tôi cần kiểm tra bằng điện thoại. Nhóm có thể xác nhận địa chỉ và cổng dành cho thiết bị này không?”
 
 </LearningCallout>
 
@@ -133,6 +154,6 @@ Hai thiết bị cùng Wi-Fi vẫn là hai thiết bị khác nhau. Thay vì bá
 
 - Tên miền giúp gọi tên đích. DNS giúp tìm địa chỉ IP theo tên; kết quả có thể gồm nhiều địa chỉ.
 - Cổng giúp phân biệt điểm nhận dữ liệu. Không tự đổi cổng chỉ vì hai tên máy giống nhau.
-- Với localhost, luôn xác định ứng dụng đang thực sự chạy ở đâu.
+- Kiểm tra môi trường, địa chỉ, cổng và bản/dữ liệu được giao; với localhost, xác định ứng dụng đang thực sự kết nối từ đâu.
 
 </LearningBlock>

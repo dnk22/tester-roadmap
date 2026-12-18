@@ -96,6 +96,12 @@ Internet là hệ thống liên kết nhiều mạng trên khắp thế giới. 
 
 Vì vậy, **có Wi-Fi** và **có Internet** là hai nhận xét khác nhau. Ngay cả khi bạn vừa nhận được tin nhắn mới từ một dịch vụ khác, bạn cũng mới biết đường đến dịch vụ nhắn tin hoạt động ở thời điểm đó. Dịch vụ lịch có thể vẫn không phản hồi.
 
+### Khi bạn mở môi trường thử được cấp
+
+Nhóm giao bạn kiểm tra lịch trên **SIT**, môi trường để thử các phần của hệ thống khi chúng làm việc cùng nhau. Một lần khác bạn được giao **UAT**, nơi người dùng đại diện kiểm tra tính năng có đáp ứng công việc thực tế không. Dùng đúng địa chỉ và điều kiện truy cập nhóm ghi trong phiếu thử.
+
+Một SIT nội bộ có thể chỉ mở được từ mạng công ty hoặc qua <Term term="VPN" gloss="mạng riêng ảo" locale="vi" /> được cấp phép để kết nối vào mạng nội bộ. Khi chuyển sang 4G/5G, điện thoại vẫn có thể vào Internet nhưng không vào được SIT nếu thiếu đường truy cập được cấp. Đây không phải quy tắc cho mọi SIT/UAT; hãy hỏi nhóm nếu điều kiện chưa rõ.
+
 ## Màn hình có dữ liệu từ lúc nào?
 
 Giả sử ứng dụng Lịch lớp lưu bản vừa nhận trên điện thoại để người học xem khi không có mạng. Bản được giữ lại để dùng nhanh là một dạng <Term term="cache" gloss="bộ nhớ đệm" locale="vi" />. Ứng dụng trong ví dụ ghi rõ giờ cập nhật và chỉ đổi giờ này khi nhận bản mới.
@@ -108,7 +114,7 @@ Mở ứng dụng thành công cho thấy điện thoại đọc được bản 
 
 ## So sánh hai lượt thử
 
-Bạn có một điện thoại thử, một tài khoản mẫu và cùng buổi học trên lịch. Trong tình huống giả định này, mỗi lượt chỉ có một đường truyền được dùng. Cả hai lần bạn đều bấm **Làm mới**, không đổi ngày hay tài khoản.
+Bạn có một điện thoại thử, một tài khoản mẫu và cùng buổi học trên lịch. Phiếu thử cho phép truy cập SIT bằng cả Wi-Fi văn phòng và dữ liệu di động; giữ nguyên SIT trong hai lượt. Trong tình huống giả định này, mỗi lượt chỉ có một đường truyền được dùng. Cả hai lần bạn đều bấm **Làm mới**, không đổi ngày hay tài khoản.
 
 | Thời điểm | Đường truyền    | Kết quả quan sát                               |
 | --------- | --------------- | ---------------------------------------------- |
@@ -127,6 +133,6 @@ Nếu thử lại với Wi-Fi, **phòng B đã nằm sẵn trên máy**. Hãy xe
 
 - Hoạt động trong mạng cục bộ có thể tiếp tục khi đường ra Internet bị ngắt.
 - Biết cách thiết bị kết nối chưa đủ để biết một dịch vụ có dùng được hay không.
-- Khi kiểm tra dữ liệu mới, chọn dấu hiệu phân biệt các bản và ghi lại điều kiện của từng lượt thử.
+- Khi kiểm tra dữ liệu mới, chọn dấu hiệu phân biệt các bản; ghi môi trường, thiết bị, đường truy cập, thời điểm và điều đã thấy.
 
 </LearningBlock>

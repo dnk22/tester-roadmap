@@ -22,13 +22,17 @@ Trong ví dụ này, mỗi lần chọn ngày ứng dụng sẽ hỏi dịch v�
 2. Dịch vụ tìm các buổi học phù hợp rồi gửi **phản hồi (response)**. Phản hồi có thể chứa lịch, thông tin không có buổi học hoặc thông báo lỗi.
 3. Ứng dụng đọc dữ liệu, sắp xếp và hiển thị kết quả.
 
-Nếu dữ liệu trả về ghi 14 giờ mà màn hình hiện 4 giờ, hãy đối chiếu đúng lượt, lớp, ngày và múi giờ. Đây là sự khác biệt giữa dữ liệu nhận được và cách hiển thị. Chỉ nhìn màn hình chưa biết máy chủ đã gửi gì.
+## Dùng Network để đối chiếu
+
+Mở **DevTools → Network** trước khi chọn ngày, bằng F12 nếu hỗ trợ hoặc qua menu của trình duyệt. Chọn dòng yêu cầu lịch đúng lượt, lớp và ngày, rồi mở **Response**. Nếu cùng múi giờ mà phản hồi ghi 14:00 nhưng màn hình hiện 04:00, hãy ghi cả hai mốc. Network chỉ cho thấy điều trình duyệt quan sát được, không đủ để kết luận nguyên nhân gốc.
 
 ## Đừng đếm yêu cầu bằng số lần bấm
 
 Lọc một danh sách đã tải có thể không cần trao đổi thêm. Ngược lại, một lần mở trang có thể khiến ứng dụng lấy lịch và ảnh riêng. Khi báo lỗi, ghi rõ phần nào đã hiện, phần nào thiếu và căn cứ của kết quả mong đợi.
 
 ## Tài liệu tham khảo
+
+- [Chrome for Developers: Network panel](https://developer.chrome.com/docs/devtools/network/overview/)
 
 - [AWS: Kết nối mạng máy tính là gì?](https://aws.amazon.com/vi/what-is/computer-networking/)
 - [MDN: How the web works](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works)
