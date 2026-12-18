@@ -12,8 +12,16 @@
 
 ## Resume / next action
 
-PO explicitly approved drafting N04 now at 00:51 ICT on 2026-12-19, keeping N03 independent review separate. This narrow exception permits Draft authoring on `content/n04` from `1e484d988827c57a746db6efc2bc94a1afbc9e75`, not closing N03, waiving reviews, merge/publication, or admitting later modules. Approved Blueprint v1.0 and MP gates unchanged. Verify actual scoped source, Draft isolation and preview, then obtain independent review. Dot default model; exact model/effort not exposed.
+Resume the authorized Draft on [PR #60](https://github.com/dnk22/tester-roadmap/pull/60), exact head `10458323a3da643465df5f5e6dec77a7dd350fc1`. Obtain independent non-author CP/QP/PP and final review and exact CI; correct within scope on this same PR, recapture changed evidence. N03 review remains separate, not waived or closed. Do not merge, publish or mark final IN_REVIEW-ready from this Draft handoff.
 
 ## Checkpoints and verification
 
 Admission only (2026-12-18 ICT). No implementation, preview, test, CI, deployment, import or acceptance evidence asserted. Record actual candidate, proof links, independent QA, limitations and next action under existing verification loop.
+
+### N04 Draft candidate and Preview Pack
+
+PO Draft-only sequencing exception: 2026-12-19 00:51 ICT. Claim/base `794ad1f8d3b992cb00ab1a39704bbf4f19b19bc0`; CP/PP checkpoint `203637922273a47a4f82ea7e24def5f0544eac5c`; QP and exact [Draft PR #60](https://github.com/dnk22/tester-roadmap/pull/60) candidate `10458323a3da643465df5f5e6dec77a7dd350fc1`. Overview, four canonical Draft lessons/VI Summaries, 28 Draft questions, four lesson and one chapter assessment; selected inline observation/evidence exercise in Bài 4 only, no separate Practice. No code/engine/CI/schema/Hosted change.
+
+Local frozen install, format, typecheck (0 errors, 0 warnings, one existing unrelated hint), 292/292 unit tests, 178 authored questions validated, 18 summaries validated. Normal build 50 pages/1,743 links and images; verified 158 artifacts and absent N04 routes, IDs and bank payload. Local Draft build 70 pages/3,127 references; N04 browser checks expected heading, noindex, no overflow/page error in all 11 responsive/theme page captures. Four generated one-page A4 PDFs. Disposable local candidate overlay with N04 visibility and isolated synthetic Guest RPC: 10-item chapter quiz, score 9/10, review shown and one grading call. No real/hosted grading and no independent review implied.
+
+Candidate Preview Pack: `N04-preview-1045832.zip` in the owner's [ChatGPT Library](https://chatgpt.com/library), with 15 screenshots, four PDFs and exact source/capture manifest. Includes full-page overview and all lessons desktop/mobile, dark Bài 4, inline Practice, and synthetic quiz taking/result/review. No public attachments or screenshot binaries in Git. Exact Website/Database CI and independent review pending; do not merge or activate.
