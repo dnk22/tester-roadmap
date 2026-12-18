@@ -1,4 +1,4 @@
-# Mít — Scheduled execution protocol v1.10
+# Mít — Scheduled execution protocol v1.11
 
 <!-- docs-graph -->
 ```json
@@ -59,6 +59,6 @@ Send a concise report for actual starts under MA-03, meaningful milestones, revi
 
 ## Task-specific routing and exceptions
 
-- Use the current queue and exact approved task spec for task priority, owner, dependencies, allowed operation and acceptance. [Module Delivery](../module-delivery/content-module-delivery-workflow-v2.0.md) governs new module work; the CP/QP/PP streams are internal and not separate admissions. Follow [DEV publication](../../publication/dev-content-publication-automation.md) and [migration](../../data/dev-database-migration-pipeline.md) only within actual operator authority.
+- Use the current queue and exact approved task spec for task priority, owner, dependencies, allowed operation and acceptance. For an already authorized Publication task with missing exact-revision CI, follow the [CI Catch-up request procedure](../../publication/question-bank-import.md#ci-catch-up-for-an-authorized-publication-task); use the existing record only, not a new task or repeated metadata wait commits. Do not bypass exact CI or other publication gates. [Module Delivery](../module-delivery/content-module-delivery-workflow-v2.0.md) governs new module work; the CP/QP/PP streams are internal and not separate admissions. Follow [DEV publication](../../publication/dev-content-publication-automation.md) and [migration](../../data/dev-database-migration-pipeline.md) only within actual operator authority.
 - Reconcile actual claims at safe checkpoints and respect explicit priority and owner exceptions in the queue (including separately authorized Codex/ChatGPT work, N01 publication and corrections). A verified task-specific group PREPARED dependency, local-first exception, acceptance gate or operator delegation remains limited to its original admission and exact scope; consult the applicable section in the [pre-HE-02 protocol](https://github.com/dnk22/tester-roadmap/blob/f4c7343ea0cddcb9de7b6eea38d7d55c1f44828e/docs/workflows/development/mit-scheduled-execution.md) if the queue/pinned spec does not fully reproduce it. Never treat that history as current task admission or general authority. If not resolvable, block the affected action.
 - [QA-PATROL](../../qa/README.md) is separately scheduled, not a corrective worker. Its eligible session, evidence and register rules live in QA standards. Preserve the existing cadence; current MA-03 applies to both schedules.
