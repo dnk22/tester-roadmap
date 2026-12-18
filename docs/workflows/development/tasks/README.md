@@ -32,6 +32,10 @@ At the same verified dev SHA read the index, select eligible assigned work under
 
 Task records hold approval references, scoped decision evidence, execution context, latest resume action and verified checkpoints. Do not repeat the live lifecycle status as a field. Historical status in quoted migrated evidence is not authoritative. Report evidence as observed, not as future or implied PASS.
 
+## Phase refinement records
+
+Store PO-approved phase-specific review/refactor requests after candidate implementation under `docs/refinements/` (see [record conventions](../../../refinements/README.md)). A refinement record is scoped to the implementing parent and linked from its existing Task Record together with the pinned approval; not another queue, task ID, mandatory read for all roles or a new PR for pre-merge feedback. Use the existing review/verification gates; correct in-scope material findings before PO merge acceptance and reverify affected outputs and exact candidate. Keep general quality standards in their canonical workflow/stage documents and provide a scoped record to only the affected roles. Retain review records as evidence until project completion; cleanup requires actual terminal disposition, verified reachable immutable evidence and no live references. Remove this temporary folder link when the folder is retired.
+
 ## Metadata write boundary
 
 HE-03 PO approval permits the existing metadata-only dev update to include the canonical index and the linked task record under `tasks/active/`, only for the owned authorized task and real execution evidence; create/compact its record under the same authority and atomic write. No new product/spec/merge/hosted rights. If actual runtime schedule or connector permissions still constrain writes to the old single-file format, do not bypass that restriction, start new work or make a partial transition: report once and have the existing schedule owner reconcile its prompt without changing cadence. Read-only review/reconciliation remains permitted within existing authority.
