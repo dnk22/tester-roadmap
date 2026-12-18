@@ -5,7 +5,7 @@ moduleId: newbie-n02
 slug: client-server
 title: "Giao tiếp Client–Server"
 locale: vi
-version: 1
+version: 2
 ---
 
 ## Hai vai trò trong một lần trao đổi

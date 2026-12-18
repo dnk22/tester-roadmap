@@ -276,7 +276,7 @@
       "id": "n02-02-q07",
       "lessonId": "newbie-n02-addresses-connection",
       "type": "SINGLE_CHOICE",
-      "content": "Phiếu yêu cầu thử trên SIT tại sit.shop.example:8443, với đơn mẫu đã được tạo ở SIT. Ảnh chụp lại mở uat.shop.example:8443; giao diện giống nhau nhưng không thấy đơn mẫu. Nên ghi gì trước?",
+      "content": "Phiếu yêu cầu thử trên SIT tại sit.shop.example:8443, với đơn mẫu đã được tạo ở SIT. Ảnh chụp cho thấy đang mở uat.shop.example:8443; giao diện giống nhau nhưng không thấy đơn mẫu. Nên ghi gì trước?",
       "options": [
         {
           "id": "a",
@@ -288,7 +288,7 @@
         },
         {
           "id": "c",
-          "content": "Địa chỉ đang mở thuộc UAT, khác SIT được cấp."
+          "content": "Địa chỉ đang mở khác địa chỉ SIT được cấp; cần xác nhận môi trường."
         },
         {
           "id": "d",

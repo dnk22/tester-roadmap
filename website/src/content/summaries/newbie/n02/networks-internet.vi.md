@@ -5,7 +5,7 @@ moduleId: newbie-n02
 slug: networks-internet
 title: "Mạng máy tính và Internet"
 locale: vi
-version: 1
+version: 2
 ---
 
 ## Kết nối đến đâu?

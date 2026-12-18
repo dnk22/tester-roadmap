@@ -5,7 +5,7 @@ moduleId: newbie-n02
 slug: addresses-connection
 title: "Địa chỉ và điểm kết nối"
 locale: vi
-version: 1
+version: 2
 ---
 
 ## Đọc một địa chỉ môi trường thử
