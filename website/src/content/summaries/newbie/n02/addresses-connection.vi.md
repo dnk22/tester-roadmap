@@ -10,7 +10,7 @@ version: 2
 
 ## Đọc một địa chỉ môi trường thử
 
-Nhóm giao kiểm tra tại **sit.shop.example:8443** (ví dụ giả định). Nếu đang mở **uat.shop.example:8443**, hãy đối chiếu lại môi trường, bản ứng dụng và dữ liệu thử trước khi báo lỗi. Tên và cổng đúng theo phiếu thử quan trọng hơn việc hai trang trông giống nhau.
+Nhóm cấp **sit.shop.example:8443** (ví dụ giả định). Nếu thấy **uat.shop.example:8443**, đối chiếu môi trường, bản ứng dụng và dữ liệu mẫu trước khi báo lỗi.
 
 **Local** chạy ngay tại môi trường làm việc hiện tại; **DEV** dùng khi phát triển; **SIT** thử các phần hệ thống phối hợp; **UAT** kiểm tra mức đáp ứng nhu cầu người dùng đại diện; **PROD** phục vụ người dùng thật. Tên và quyền truy cập tùy dự án.
 
@@ -23,7 +23,7 @@ Nhóm giao kiểm tra tại **sit.shop.example:8443** (ví dụ giả định). 
 
 **localhost** chỉ chính môi trường đang thực hiện kết nối. Khi trình duyệt chạy trực tiếp trên máy tính, **localhost:3000** trỏ về máy tính đó. Nhập cùng chuỗi trên trình duyệt của điện thoại thì đích lại ở điện thoại, dù cả hai cùng dùng một mạng Wi-Fi.
 
-**Ghi nhớ:** đối chiếu tên hoặc IP, cổng và thiết bị đang mở ứng dụng với thông tin nhóm cấp. Nếu chỉ có địa chỉ dùng trên máy đồng nghiệp, hãy xin địa chỉ thử được phép dùng trên thiết bị của bạn.
+**Ghi nhớ:** so tên/IP và cổng với phiếu thử. Nếu địa chỉ chỉ dùng trên máy đồng nghiệp, xin địa chỉ được phép dùng trên thiết bị của bạn.
 
 ## Tài liệu tham khảo
 

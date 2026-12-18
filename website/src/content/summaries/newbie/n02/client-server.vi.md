@@ -10,7 +10,7 @@ version: 2
 
 ## Hai vai trò trong một lần trao đổi
 
-**Máy khách (client)** là phía yêu cầu dịch vụ. **Máy chủ (server)** là phía tiếp nhận, xử lý và trả lời. Đây là vai trò trong một lần giao tiếp, không phân loại thiết bị theo kích cỡ hay sức mạnh.
+**Máy khách (client)** yêu cầu dịch vụ; **máy chủ (server)** tiếp nhận, xử lý và trả lời. Đây là vai trò trong một lần trao đổi.
 
 **Giao thức (protocol)** là các quy tắc chung để hai bên biết cách trao đổi dữ liệu. Với chức năng xem lịch, hai bên còn phải thống nhất ý nghĩa dữ liệu, chẳng hạn cách biểu diễn ngày.
 
@@ -28,12 +28,10 @@ Mở **DevTools → Network** trước khi chọn ngày, bằng F12 nếu hỗ t
 
 ## Đừng đếm yêu cầu bằng số lần bấm
 
-Lọc một danh sách đã tải có thể không cần trao đổi thêm. Ngược lại, một lần mở trang có thể khiến ứng dụng lấy lịch và ảnh riêng. Khi báo lỗi, ghi rõ phần nào đã hiện, phần nào thiếu và căn cứ của kết quả mong đợi.
+Lọc danh sách đã tải có thể không gửi thêm yêu cầu; mở một trang có thể lấy lịch và ảnh riêng. Khi báo lỗi, ghi phần đã hiện, phần thiếu và căn cứ của kết quả mong đợi.
 
 ## Tài liệu tham khảo
 
 - [Chrome for Developers: Network panel](https://developer.chrome.com/docs/devtools/network/overview/)
 
-- [AWS: Kết nối mạng máy tính là gì?](https://aws.amazon.com/vi/what-is/computer-networking/)
 - [MDN: How the web works](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works)
-- [MDN: Protocol](https://developer.mozilla.org/en-US/docs/Glossary/Protocol)
