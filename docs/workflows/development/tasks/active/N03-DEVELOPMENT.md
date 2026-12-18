@@ -12,8 +12,16 @@
 
 ## Resume / next action
 
-Continue on `content/n03` from this claim; verified prior dev `93db421ab48474614ce2eb609e6494ca6eaf305c`, [N02-DEV-PUBLICATION acceptance](https://github.com/dnk22/tester-roadmap/blob/72b6ca34049022dd6a22bd357335036018405bdc/docs/workflows/development/tasks/active/N02-DEV-PUBLICATION.md), and N02 source already integrated. PO directed N03 next at 23:49 ICT. Preserve Blueprint v1.0 and Delivery v2.0 immutable identities above. Start CP-01/CP-K1 and PP-01 on the shared knowledge; no publication or overlapping parent. One final source-only PR after evidence, with independent review and exact CI. Model: Dot default (exact model/reasoning not exposed).
+Resume existing `content/n03` checkpoint `99f033950e0eb891f5676a9bd43551b2e3c762df`: authored CP, QP and inline PP are Draft. Finish representative isolated N03 quiz taking/result/review preview with synthetic data, complete independent non-author reviews and corrected candidate evidence, then use one final PR. Do not import or deploy N03. Preserve the Blueprint v1.0 / Delivery v2.0 approvals and no overlapping parent.
 
 ## Checkpoints and verification
 
 Admission only (2026-12-18 ICT). No implementation, test, CI, deployment, import or acceptance evidence asserted. Record actual input/output revisions, results, independent QA and remaining gates under the existing verification loop.
+
+### Draft source and visual checkpoint
+
+Content checkpoint `cf322c5bdccd4dea44eaaab303477b9d6d683d7a`: verified-source instructional plan, overview, four canonical VI lessons, four Summaries, inline Bài 3 practice. Candidate `99f033950e0eb891f5676a9bd43551b2e3c762df`: four Draft banks with 28 questions, four lesson quizzes and one chapter quiz. No engine, DB, CI, hosting or other module changes.
+
+Actual local evidence: frozen install; content and 150 authored questions validated; 292/292 unit tests; format and type check (0 errors, 0 warnings, 1 unrelated existing hint); release 50 pages/1,743 links, 158 public artifacts and no N03 route/ID. Local Draft preview 60 pages/2,381 links; Chromium confirmed expected H1, noindex, no overflow or page error across 11 desktop/mobile/dark views. Four real A4 single-page VI PDFs. Private preview checkpoint `N03-preview-checkpoint-99f0339.zip` is saved in the owner's [ChatGPT Library](https://chatgpt.com/library), carrying 12 screenshots, 4 PDFs and a coverage manifest; not committed to Git. No screenshot of answer keys or real accounts.
+
+Pending final MP gate: N03 Draft is not live and its practice is an inline authored exercise with model answer, not a standalone Practice definition. Synthetic isolated N03 quiz taking/result/review still missing; independent non-author educational/technical/final review and exact PR CI not claimed. Do not transition to IN_REVIEW-ready on this evidence alone.
