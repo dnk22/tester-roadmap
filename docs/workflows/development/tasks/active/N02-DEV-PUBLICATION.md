@@ -11,7 +11,7 @@ Blueprint v1.1 `4cb4987651e74dcd42424f4ea21a2410d5a96cab`; Module Delivery v2.0 
 
 ## Resume / next action
 
-Source activation is merged in [PR #54](https://github.com/dnk22/tester-roadmap/pull/54) and live on Hosted DEV. Do not repeat it. Wait for PO/Architect disposition on a guarded incremental Hosted DEV operator path that coordinates registry and Question Bank on an already initialized target. Reuse the existing publication planner/private transaction and safety gates; no standalone question import before taxonomy, no raw writes or bypass. If approved, rehearse on disposable PostgreSQL, then verify current exact dev CI/alias/target, dry run and review the fingerprint before any authorized hosted apply.
+PO approved the narrow incremental operator tooling in Dot chat on 2026-12-18 at 22:05 ICT. Resume on `feat/n02-managed-publication` from `3931af4f7840839f426e69cfbf35f543bf168425`: reuse the existing planner and private transaction; exercise disposable DB, obtain independent review and exact CI, then provide the scoped DEV dry-run for approval. Do not write to Hosted DEV before explicit approval of the dry-run. Existing N02 source activation remains merged and must not be repeated.
 
 
 ## Migrated execution evidence
