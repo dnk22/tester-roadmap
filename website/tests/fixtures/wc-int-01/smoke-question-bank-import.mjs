@@ -342,7 +342,9 @@ try {
     (await publishModule({ ...publication, dryRun: true })).status,
     "NO_CHANGE",
   );
-  console.log("PASS disposable coordinated module publication and no-op replay");
+  console.log(
+    "PASS disposable coordinated module publication and no-op replay",
+  );
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
