@@ -1,0 +1,303 @@
+[
+  {
+    "question": {
+      "id": "n04-04-q01",
+      "lessonId": "newbie-n04-web-api-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau khi bấm Cập nhật giỏ, Network có dòng ảnh và một dòng chứa mã đúng mặt hàng ở thời điểm bấm. Nên bắt đầu từ đâu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dòng mất nhiều thời gian nhất, không cần xem địa chỉ."
+        },
+        {
+          "id": "b",
+          "content": "Dòng ảnh vì mọi cập nhật giỏ đi qua ảnh."
+        },
+        {
+          "id": "c",
+          "content": "Dòng đầu tiên xuất hiện dù trước khi bấm."
+        },
+        {
+          "id": "d",
+          "content": "Dòng có liên hệ với đúng hành động và mã hàng, rồi kiểm tra method và dữ liệu."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Thời điểm, thao tác và đối tượng liên hệ giúp chọn yêu cầu có thể giải thích điều đang quan sát.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát giao tiếp Web và API",
+          "url": "/learn/newbie/web-api-fundamentals/web-api-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-04-q02",
+      "lessonId": "newbie-n04-web-api-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn cần xem giá trị số lượng đã gửi từ một yêu cầu cập nhật trong DevTools. Phần nào là ứng viên phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Timing của yêu cầu."
+        },
+        {
+          "id": "b",
+          "content": "Tiêu đề trang ở thanh địa chỉ."
+        },
+        {
+          "id": "c",
+          "content": "Payload của yêu cầu nếu có."
+        },
+        {
+          "id": "d",
+          "content": "Response của một lượt lấy ảnh khác."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Payload ghi dữ liệu request khi có; Timing là thời gian và Response là dữ liệu phía trả lời.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát giao tiếp Web và API",
+          "url": "/learn/newbie/web-api-fundamentals/web-api-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-04-q03",
+      "lessonId": "newbie-n04-web-api-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Network hiện 920 ms ở dòng lấy giỏ. Khi ghi report có thể nói gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Database chạy chính xác 920 ms."
+        },
+        {
+          "id": "b",
+          "content": "Mạng phía người dùng chính xác mất 920 ms."
+        },
+        {
+          "id": "c",
+          "content": "Lượt quan sát mất khoảng 920 ms; chưa thể gán toàn bộ cho database."
+        },
+        {
+          "id": "d",
+          "content": "Giao diện render chính xác 920 ms."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Thời gian tổng có thể gồm nhiều pha. Một số đo không tách được nguyên nhân hoặc thời gian từng thành phần.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát giao tiếp Web và API",
+          "url": "/learn/newbie/web-api-fundamentals/web-api-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-04-q04",
+      "lessonId": "newbie-n04-web-api-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Giao diện thử hiển thị 3 sản phẩm M15. Phản hồi của lượt đọc cùng mã trả quantity 2. Ghi chú nào phù hợp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi dữ liệu sai do UI chắc chắn tính sai."
+        },
+        {
+          "id": "b",
+          "content": "Ghi cùng mã, quan sát 2 trong phản hồi và 3 trên màn hình; đối chiếu quy tắc hiển thị."
+        },
+        {
+          "id": "c",
+          "content": "Ghi HTTP là 500 dù response vẫn có dữ liệu."
+        },
+        {
+          "id": "d",
+          "content": "Ghi bộ đếm sai nhưng bỏ mã vì chỉ có một con số."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Mục tiêu là so sánh bằng chứng và kỳ vọng. Không suy ra nguyên nhân chỉ từ hai giá trị.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát giao tiếp Web và API",
+          "url": "/learn/newbie/web-api-fundamentals/web-api-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-04-q05",
+      "lessonId": "newbie-n04-web-api-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội cần bằng chứng về số lượng trong payload. Network còn thấy header xác thực. Bạn nên gửi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ thông tin cần thiết như giá trị giả lập đã che, method, mã trạng thái và thời điểm."
+        },
+        {
+          "id": "b",
+          "content": "Chép toàn bộ header và payload cho đủ ngữ cảnh."
+        },
+        {
+          "id": "c",
+          "content": "Dán lại thông tin đăng nhập cùng ảnh."
+        },
+        {
+          "id": "d",
+          "content": "Gửi cả dữ liệu khách hàng nếu giúp tái hiện nhanh hơn."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Giữ dữ liệu tối thiểu và che thông tin nhạy cảm. Token, header xác thực và dữ liệu khách không cần cho chênh lệch số lượng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát giao tiếp Web và API",
+          "url": "/learn/newbie/web-api-fundamentals/web-api-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-04-q06",
+      "lessonId": "newbie-n04-web-api-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Một lần xem sản phẩm không có phần Payload riêng hiện ra. Không có yêu cầu nào nói lượt đọc phải có body. Điều nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chưa phải lỗi; xem URL, method, phản hồi và quy ước của lượt đọc."
+        },
+        {
+          "id": "b",
+          "content": "Chắc chắn sai vì mọi yêu cầu đều phải có body."
+        },
+        {
+          "id": "c",
+          "content": "Cần phát lại và tự thêm body để xem có thành công không."
+        },
+        {
+          "id": "d",
+          "content": "Lỗi database vì không thấy phần Payload."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Không phải request nào cũng có body; quan sát trường đang có và giữ phạm vi chỉ đọc.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát giao tiếp Web và API",
+          "url": "/learn/newbie/web-api-fundamentals/web-api-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-04-q07",
+      "lessonId": "newbie-n04-web-api-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau thao tác lưu, bạn không biết app đã đổi dữ liệu hay chưa. Cách tiếp tục trong bài quan sát này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phát lại liên tục để có nhiều dòng giống nhau."
+        },
+        {
+          "id": "b",
+          "content": "Thử trên một tài khoản thật để xác minh."
+        },
+        {
+          "id": "c",
+          "content": "Chỉ đọc thời gian của một ảnh để suy ra việc lưu."
+        },
+        {
+          "id": "d",
+          "content": "Đối chiếu dòng đã có và kết quả khi xem lại đúng mục, không phát lại lệnh sửa."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Thử nghiệm quan sát không cần phát lại thao tác ghi. Xem lại trạng thái và giữ bằng chứng theo đúng mục.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát giao tiếp Web và API",
+          "url": "/learn/newbie/web-api-fundamentals/web-api-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
