@@ -28,6 +28,7 @@ dependencies: <reviewed predecessor artifacts and readiness>
 resourceIsolation: <workspace/branch, owned paths, shared contract owner, test identities/ports/cache or read-only>
 independence: <author vs non-author verification scope>
 allowedTools: <actual available research/browser/test capabilities>
+modelPolicy: <current MA-03 pinned reference, actual selected model/effort if observable, fallback reason or UNKNOWN>
 knowledgeGap: <KG-01–06 required; verified sources and limitations>
 constraints: <permissions, prohibited actions, data/privacy, time/cost as authorized>
 deliverables: <specific artifacts/evidence>
@@ -37,7 +38,7 @@ handoff: <to Mít; no remote operations>
 
 Example for N01 CP-08: AR-06 Educational QA, computer systems fundamentals and software testing, beginner Vietnamese learner, review candidate L02 Summary/MDX/Research Brief/Instructional Plan on exact revision; read-only; independently verify unclear CPU/RAM/storage claims with primary docs and assess mechanism, depth, flow, examples, transferable understanding and assessment coverage; report prioritized evidence-backed findings, no bank changes/knowledge approval. For AR-05 include actual versions and allowed files; for AR-07 include test environment, exact candidate, safe fixtures and observed evidence. Mít may batch lessons if quality/context permits.
 
-Required return: parent/revision/subtask, role/specialization, actual model/tools if observable, exact input/candidate, scope read/written, actual COMPLETED/BLOCKED/FAILED (not acceptance), deliverable paths/diff/findings, gap log and verified references, actual checks/evidence, unresolved risks, independence disclosure and limits. Findings include location, observed vs expected, impact/severity, source/reproduction, correction and retest. Mít verifies actual artifacts and integration; never mark child DONE as parent PASS. No new permission, cost, runtime entitlement or scheduler.
+Required return: parent/revision/subtask, role/specialization, actual model/reasoning effort/tools if observable, fallback reason or UNKNOWN per [MA-03](multi-agent-execution-protocol.md#ma-03--model-selection-and-resource-budget), exact input/candidate, scope read/written, actual COMPLETED/BLOCKED/FAILED (not acceptance), deliverable paths/diff/findings, gap log and verified references, actual checks/evidence, unresolved risks, independence disclosure and limits. Findings include location, observed vs expected, impact/severity, source/reproduction, correction and retest. Mít verifies actual artifacts and integration; never mark child DONE as parent PASS. No new permission, cost, runtime entitlement or scheduler.
 
 ## Multi-instance assignment (MA v1.3)
 
