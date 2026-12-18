@@ -2,6 +2,18 @@
 
 Git is the authoring source. Hosted learners read the published Question Bank in the database. Do not put answer keys in site assets or use a migration to publish questions.
 
+## Authoring validation and import selection
+
+`questions:validate` checks every authored row, including Draft: schema, IDs and uniqueness, file-to-lesson links and canonical lesson/module/domain relationships, and source publication ancestry. Draft is not a way to bypass validation. This command is offline; it cannot establish whether an edit advances the version relative to the target.
+
+`questions:import` validates the complete authoring source before deriving its question-only change set. Release eligibility is determined from the canonical Git publication projection and source ancestry, not from missing target records. The Release Manifest excludes Draft curriculum content, and valid Draft question rows are not sent for import or included in the published Question Bank. A valid Draft for a lesson not yet present in the target registry does not block import of eligible Published rows. A malformed Draft still fails validation.
+
+For eligible Published rows, the corresponding lesson, module and domain must exist in the target registry, match the canonical parent IDs and be Published. An explicit Archived row can be processed only under the existing source and target ancestry and archive rules; a Draft ancestor is not accepted. Missing, mismatched or ineligible target taxonomy blocks the import; the question-only command never creates or updates registry entries to make the import succeed.
+
+Skipping a Draft, or removing a row from Git, is not an archive or deletion. Archive explicitly under the existing status/version contract. Do not change a known Published or Archived target question back to Draft: the importer rejects the rollback before planning. The import plan also enforces stable identity and the existing semantic-change/version rules against the target, including rejection of stale versions and changes that require a version increase. Inspect any unexpected change in dry-run before deciding how to proceed.
+
+## Run the importer
+
 1. Edit the canonical `question-bank/<domain>/<module>/<number>-<lesson>.json` using stable question IDs. A changed existing question must follow the approved version and translation rules; an archive must be explicit. Removing a row from Git never deletes or archives its database copy.
 2. From `website/`, run `pnpm questions:validate`. It validates all authored banks and their lesson/module/domain links without credentials. Website CI runs the same command.
 3. On a disposable, initialized loopback database, set `TESTERLAB_PUBLISH_DB_URL` with its explicit IPv4 address, port, role and database, then run `pnpm questions:import --target local --dry-run`. Omit `--dry-run` to apply and verify. The question-only command does not initialize or update the registry.

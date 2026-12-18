@@ -11,7 +11,7 @@ Blueprint v1.1 `4cb4987651e74dcd42424f4ea21a2410d5a96cab`; Module Delivery v2.0 
 
 ## Resume / next action
 
-Reconcile existing PR #50 content/n02 with latest dev and exact current candidate CI/review. Await explicit PO merge; only scoped review fixes. Retain verified CP/QP/PP checkpoints; rerun affected gates, no publication.
+Continue on [PR #50](https://github.com/dnk22/tester-roadmap/pull/50) (`content/n02` → `dev`). Use the PR description and [Checks tab](https://github.com/dnk22/tester-roadmap/pull/50/checks) to verify the exact current head and both CI workflows before PO merge. Keep CP/QP/PP checkpoints and Draft isolation; no publication or deployment retry.
 
 This migration records no new execution or acceptance. Verify actual remote branch, PR, candidate SHA, CI, worker, dependencies and relevant approved authority before any action. Do not infer eligibility from historical wording.
 
@@ -24,3 +24,10 @@ Mít sole owner; branch `content/n02`, one module PR to dev. Overview, four less
 ## New checkpoints
 
 Append only meaningful verified evidence with input/output revision, actual result, remaining gates and next action; maintain the resume section above. Follow [record rules](../README.md).
+
+### 2026-12-18 ICT — Architect review follow-up (N02-R01–R03)
+
+- Architect static review accepted CP, QP, PP, importer and regression tests without a P0/P1 finding or business rework. This was static review, not another browser or Hosted DEV run.
+- Pre-docs handoff candidate: `0928c84379c96bcc8704360f061d484b9e43cda1` against `f7d4525604a4954607ffcc6ccae7cf1e84fec304`; exact [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50107922010) and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50107922005) both passed. These runs are historical for the follow-up commit, not its CI gate.
+- The review follow-up changes only this execution record and the [canonical Question Bank import guide](../../../../publication/question-bank-import.md). The PR description records the final tested head and exact workflow links; the record cannot name the SHA of the commit that contains itself. Reuse original non-author CP/QP/PP browser, PDF and grading evidence only for the unchanged product tree; the full exact-candidate Website and Database CI gates still apply.
+- Vercel reported `api-deployments-free-per-day`. No redeploy, Vercel configuration change or Hosted DEV acceptance was performed. PO alone decides merge; N02-DEV-PUBLICATION remains separate and not started.
