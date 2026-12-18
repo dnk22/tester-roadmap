@@ -11,4 +11,4 @@ Implement approved bounded source scope, test and open PR to dev. PO merges afte
 
 ## Checkpoints and verification
 
-Admission only; no code, test or hosted operation asserted.
+Claimed by ChatGPT on branch `feat/content-publish-cli` from `29264c25c3ec3dd5836f7c220a6ee3ff629e1f30`. PO intends manual import; N02 operator evidence preserved via PR #55 discussion. No code, test or hosted operation asserted at this checkpoint.
