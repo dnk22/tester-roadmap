@@ -1,0 +1,69 @@
+---
+kind: "lesson"
+id: "newbie-n03-software-applications"
+slug: "software-applications"
+title: "Phần mềm và ứng dụng"
+description: "Nhận diện ứng dụng cần kiểm thử và phân biệt nền tảng chạy với nơi xử lý thao tác."
+order: 1
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n03"
+version: 1
+estimatedMinutes: 7
+difficulty: "beginner"
+references:
+  - title: "Federal Acquisition Regulation: Definitions"
+    url: "https://www.acquisition.gov/node/54148/printable/print"
+    provider: "FAR"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+  - title: "MDN: Progressive web apps"
+    url: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Phân biệt phần mềm hệ thống và phần mềm ứng dụng qua công việc chúng thực hiện.
+- So sánh ứng dụng desktop, web và mobile trong cùng một sản phẩm.
+- Xác định thao tác nào có thể diễn ra tại máy, thao tác nào cần nơi tiếp nhận từ xa.
+
+</LearningBlock>
+
+## Hệ điều hành và ứng dụng lo những việc gì?
+
+Khi người dùng quét mã hàng, hệ điều hành điều phối việc sử dụng camera và áp dụng quyền đã cấp. Ứng dụng kiểm kê dùng hình ảnh đó để đọc mã, tìm mục hàng và hiện biểu mẫu. Hệ điều hành thuộc **phần mềm hệ thống**, tạo môi trường để chương trình chạy. **Phần mềm ứng dụng** giúp người dùng hoàn thành công việc cụ thể, như kiểm kê hoặc soạn văn bản. Cấp quyền camera không tự tạo phiếu kiểm kê; đó là hai trách nhiệm khác nhau.
+
+## Một sản phẩm, nhiều cách sử dụng
+
+Nhà kho giả lập dùng cùng một sản phẩm trên máy bàn, trình duyệt và điện thoại. Chúng có thể cùng làm việc với một danh sách hàng nhưng không nhất thiết cho phép các thao tác giống hệt nhau.
+
+| Bản dùng thử | Người dùng thao tác ở đâu?                   | Một điều nên đối chiếu                                            |
+| ------------ | -------------------------------------------- | ----------------------------------------------------------------- |
+| Desktop      | Chương trình trên máy tính bàn hoặc laptop   | Chọn và mở đúng tệp mẫu.                                          |
+| Web          | Trang ứng dụng trong trình duyệt được hỗ trợ | Cùng bộ lọc trên hai trình duyệt có cùng kết quả không?           |
+| Mobile       | Ứng dụng trên điện thoại hoặc máy tính bảng  | Hoạt động quét mã khi quyền camera được cho phép hoặc bị từ chối. |
+
+Có ứng dụng dùng công nghệ web nhưng cài được trên thiết bị, chẳng hạn PWA. Một số ứng dụng web lưu đủ dữ liệu để làm được một số việc ngoại tuyến. Ngược lại, chương trình desktop đã cài vẫn có thể cần kết nối để gửi phiếu. **Hỏi “tính năng này cần trao đổi với đâu?” thay vì suy từ cách mở ứng dụng.**
+
+## Khi kết quả giữa hai bản khác nhau
+
+Mã M07 quét được trên điện thoại, còn web chỉ có ô nhập tay. Trước khi báo thiếu chức năng, đối chiếu yêu cầu dành cho từng nền tảng. Nếu cần so việc gửi phiếu, giữ cùng mã hàng, tài khoản và môi trường thử, đồng thời ghi rõ phiên bản và thiết bị mỗi lượt. Mở được phiếu cũ và gửi được phiếu mới là hai kết quả cần thử riêng.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Phần mềm hệ thống hỗ trợ môi trường chạy; ứng dụng phục vụ công việc người dùng.
+- Một sản phẩm có thể có nhiều ứng dụng cùng sử dụng dữ liệu.
+- Khả năng làm việc ngoại tuyến phụ thuộc thao tác và thiết kế, không chỉ loại thiết bị.
+
+</LearningBlock>

@@ -1,0 +1,71 @@
+---
+kind: "lesson"
+id: "newbie-n03-system-integration"
+slug: "system-integration"
+title: "Tích hợp và phụ thuộc giữa các hệ thống"
+description: "Theo dõi các trạng thái có thể hoàn tất ở những thời điểm khác nhau trong cùng một nghiệp vụ."
+order: 4
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n03"
+version: 1
+estimatedMinutes: 8
+difficulty: "beginner"
+references:
+  - title: "Stripe: Payment lifecycle"
+    url: "https://docs.stripe.com/payments/paymentintents/lifecycle"
+    provider: "Stripe"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+  - title: "Stripe: Checkout fulfillment"
+    url: "https://docs.stripe.com/checkout/fulfillment"
+    provider: "Stripe"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Nhận biết thành phần bên trong, hệ thống bên ngoài và bước phụ thuộc kết quả khác.
+- So sánh thời điểm xử lý của các trạng thái trong cùng một đơn.
+- Phân biệt chờ theo yêu cầu với sai lệch có đủ bằng chứng để báo.
+
+</LearningBlock>
+
+## Một đơn nhưng không chỉ có một trạng thái
+
+Trang đặt hàng có thể cùng làm việc với kho, thanh toán, vận chuyển và thông báo. **Tích hợp** là sự phối hợp giữa các phần hoặc hệ thống để tạo một kết quả. **Phụ thuộc** xuất hiện khi bước này cần hoàn thành hoặc cần dữ liệu từ bước kia. Ví dụ, cửa hàng có thể chờ thanh toán thành công trước khi cho phép giao hàng. Hệ thống khác có thể đặt giữ hàng trước; phải đọc yêu cầu của sản phẩm cụ thể.
+
+Một hệ thống nội bộ có thể phụ trách đơn và kho; hệ thống bên ngoài có thể thực hiện thanh toán hoặc gửi thông báo. “Đã nhận yêu cầu” chỉ cho biết một nơi đã tiếp nhận công việc. “Hoàn thành” có nghĩa riêng cho từng nơi:
+
+- Thanh toán thành công: giao dịch đã đạt trạng thái thanh toán kỳ vọng.
+- Đơn xác nhận: phía đặt hàng ghi nhận đơn đã qua bước xác nhận.
+- Đã gửi thông báo: hệ thống thông báo ghi nhận đã gửi; điều này chưa bảo đảm người dùng đã mở thư.
+
+## Đọc mốc thời gian của đơn DH-047
+
+Giả sử yêu cầu thử nói đơn phải được xác nhận **trong hai phút sau khi thanh toán thành công**. Bạn có quyền đọc trang chi tiết đơn và màn hình trạng thái thử, không cần truy cập hệ thống thanh toán thật.
+
+| Giờ   | Thanh toán | Đơn hàng     | Cách đọc                                                         |
+| ----- | ---------- | ------------ | ---------------------------------------------------------------- |
+| 10:00 | Đang xử lý | Chờ xác nhận | Chưa bắt đầu tính hai phút theo yêu cầu.                         |
+| 10:01 | Thành công | Chờ xác nhận | Mốc bắt đầu là 10:01; hạn xác nhận là 10:03.                     |
+| 10:04 | Thành công | Chờ xác nhận | Sai lệch so với giới hạn giả định, cần ghi lại và kiểm tra tiếp. |
+
+Nếu không có yêu cầu thời gian, 10:04 là một quan sát cần làm rõ, không đủ để kết luận quá hạn. Nếu chỉ thiếu email, đối chiếu tình trạng đơn và nhóm mốc thông báo trước khi kết luận. Đừng lấy việc thiếu email thay cho bằng chứng thanh toán lỗi. Một báo cáo hữu dụng ghi cùng mã đơn, lần quan sát, trạng thái từng phần, và quy tắc bạn dùng để gọi đó là khác kỳ vọng.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Các hệ thống trong cùng luồng có thể hoàn thành vào thời điểm khác nhau.
+- Đọc đúng mốc bắt đầu và điều kiện của từng trạng thái.
+- Ghi trạng thái thực thấy theo cùng mã đối tượng; thiếu thông báo không tự xác định phần gặp lỗi.
+
+</LearningBlock>

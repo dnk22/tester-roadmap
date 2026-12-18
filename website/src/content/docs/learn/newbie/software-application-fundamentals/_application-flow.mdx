@@ -1,0 +1,71 @@
+---
+kind: "lesson"
+id: "newbie-n03-application-flow"
+slug: "application-flow"
+title: "Luồng xử lý trong ứng dụng"
+description: "Theo dấu đầu vào, quy tắc và kết quả lưu qua ví dụ đặt hàng giả lập."
+order: 3
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n03"
+version: 1
+estimatedMinutes: 8
+difficulty: "beginner"
+references:
+  - title: "PostgreSQL 17: Transactions"
+    url: "https://www.postgresql.org/docs/17/tutorial-transactions.html"
+    provider: "PostgreSQL"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Mô tả đầu vào, bước xử lý, thay đổi trạng thái và phản hồi của một thao tác.
+- Đối chiếu cùng mã đơn giữa trang xác nhận và lịch sử.
+- Ghi lại sai lệch với một bước kiểm tra kế tiếp không tạo thêm dữ liệu.
+
+</LearningBlock>
+
+## Theo dấu một đơn hàng
+
+Trong cửa hàng thử, M07 có đơn giá 40.000 đồng. Bạn chọn hai sản phẩm rồi bấm **Đặt**. Quy tắc của ví dụ là tổng bằng đơn giá nhân số lượng, không cộng phí hoặc trừ giảm giá. Đó là kỳ vọng có thể đối chiếu; không chỉ dựa vào việc số tiền “trông hợp lý”.
+
+| Điểm quan sát               | Điều xảy ra trong ví dụ                                    |
+| --------------------------- | ---------------------------------------------------------- |
+| Đầu vào                     | Hai sản phẩm M07, giá 40.000 đồng mỗi sản phẩm.            |
+| Xử lý                       | Hệ thống kiểm tra hàng và tính tổng theo quy tắc.          |
+| Thay đổi trạng thái kỳ vọng | Có đúng một đơn DH-031 gồm hai sản phẩm, tổng 80.000 đồng. |
+| Kết quả trên màn hình       | Trang xác nhận hiển thị mã đơn và các giá trị của đơn.     |
+
+Đây là một trình tự minh họa. Một hệ thống có thể ghi nhận đơn ở trạng thái chờ trước khi làm bước tiếp theo. **Thông báo** là thứ người dùng nhìn thấy; **trạng thái** là điều hệ thống ghi nhận cho đối tượng. Một thông báo đúng nội dung không tự chứng minh rằng dữ liệu xem lại cũng đúng.
+
+## Quan sát hai màn hình cho cùng mã đơn
+
+| Màn hình                   | Đơn    | Số lượng |   Tổng tiền |
+| -------------------------- | ------ | -------: | ----------: |
+| Xác nhận, 10:15            | DH-031 |        2 | 80.000 đồng |
+| Lịch sử sau làm mới, 10:16 | DH-031 |        1 | 40.000 đồng |
+
+Cùng mã giúp nối hai quan sát với một đối tượng. Nếu so hai đơn khác nhau hoặc hai môi trường thử khác nhau, bạn không còn bằng chứng rằng đó là sai lệch của cùng thao tác.
+
+### Thử viết một ghi chú để đồng đội kiểm tra tiếp
+
+Dựa vào hai dòng trong bảng, viết hai câu: câu đầu ghi chênh lệch cùng mã đơn và giá trị; câu sau nêu một bước kiểm tra không tạo thêm đơn. Tự đối chiếu với mẫu bên dưới sau khi viết. Bài tập không gửi dữ liệu hoặc tính điểm.
+
+> “Xác nhận DH-031 hiển thị 2 sản phẩm, 80.000 đồng; sau làm mới, lịch sử cùng mã hiển thị 1 sản phẩm, 40.000 đồng. Tôi sẽ mở chi tiết DH-031 trong lịch sử để đối chiếu hai giá trị trước khi thử lại.”
+
+Nếu nơi xem lại báo một trạng thái khác, ghi điều bạn đã thấy và điều còn chưa rõ. Đừng bấm **Đặt** lần nữa chỉ để lấy lại trang xác nhận: với thao tác tạo dữ liệu, lần bấm thứ hai có thể tạo thêm một đối tượng.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Một thao tác có thể làm nhiều việc; luồng của ví dụ không phải quy tắc cho mọi hệ thống.
+- So kết quả cùng đối tượng qua các màn hình, dùng mã và thời gian để liên kết bằng chứng.
+- Khi chưa biết dữ liệu đã được ghi nhận hay chưa, kiểm tra trạng thái trước khi lặp thao tác tạo.
+
+</LearningBlock>
