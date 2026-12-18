@@ -99,6 +99,7 @@ One row per stable task ID. Order is preserved from the original inventory, not 
 | N02-DEVELOPMENT | INTEGRATED | Historical | — | — | Integrated Learning/PDF/Quiz/Practice foundations; safe handoff of current work | [verified record](https://github.com/dnk22/tester-roadmap/blob/489c7278de3fde61f5ef9ce7120f2058b774bfdb/docs/workflows/development/tasks/active/N02-DEVELOPMENT.md) |
 | N02-DEV-PUBLICATION | APPROVED | Publication | Mít | — | N02-DEVELOPMENT accepted and INTEGRATED; exact candidate/CI, compatible DEV registry/deployment and publication gates | [record](tasks/active/N02-DEV-PUBLICATION.md) |
 | ATC-01 | INTEGRATED | Engineering | ChatGPT | PO approved separate support | Existing HE-03/ES-R01–10; approved narrow source-only automation; no Hosted or publication authority | [verified record](https://github.com/dnk22/tester-roadmap/blob/850d02932d5d2380f19fbda61dc2ddc57db65514/docs/workflows/development/tasks/active/ATC-01.md) |
+| N03-DEVELOPMENT | APPROVED | Content | Mít | After N02-DEV-PUBLICATION reconciliation; next module | N02-DEVELOPMENT INTEGRATED; integrated Learning/PDF/Quiz/Practice foundations; no overlapping parent | [record](tasks/active/N03-DEVELOPMENT.md) |
 
 ## Active execution records
 
