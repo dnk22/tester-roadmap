@@ -31,7 +31,11 @@ test("target dotenv files are isolated; process overrides and local stay unchang
     "override",
   );
   assert.deepEqual(
-    publicationEnvironment("local", { TESTERLAB_PUBLISH_DB_URL: "local" }, root),
+    publicationEnvironment(
+      "local",
+      { TESTERLAB_PUBLISH_DB_URL: "local" },
+      root,
+    ),
     { TESTERLAB_PUBLISH_DB_URL: "local" },
   );
   assert.equal(process.env.SUPABASE_DEV_DB_URL, before);
@@ -56,6 +60,7 @@ function gitFixture({ branch = "main", remote = revision, dirty = "" } = {}) {
         return dirty;
       case "ls-remote":
         assert.equal(isRemote, true);
+        assert.equal(args[3], "refs/heads/" + (branch || "main"));
         return remote + "\t" + args[3];
       default:
         throw new Error("Unexpected Git operation " + operation);
