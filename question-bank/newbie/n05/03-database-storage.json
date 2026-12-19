@@ -4,7 +4,7 @@
       "id": "n05-03-q01",
       "lessonId": "newbie-n05-database-storage",
       "type": "SINGLE_CHOICE",
-      "content": "Trong bảng Đơn, mã đơn D10 phải nhận diện đúng một bản ghi và không được trống. Đó là vai trò gì?",
+      "content": "Trong bảng Đơn, mã đơn D10 phải nhận diện đúng một bản ghi và không được nhận null. Đó là vai trò gì?",
       "options": [
         {
           "id": "a",
@@ -24,7 +24,7 @@
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Khóa chính nhận diện duy nhất bản ghi trong bảng và không được rỗng.",
+      "explanation": "Khóa chính nhận diện duy nhất bản ghi trong bảng và không nhận null.",
       "difficulty": "beginner",
       "references": [
         {

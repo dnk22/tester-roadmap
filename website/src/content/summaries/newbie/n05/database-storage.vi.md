@@ -10,7 +10,7 @@ version: 1
 
 ## Mô hình và khóa
 
-Database chứa dữ liệu có tổ chức; DBMS quản lý đọc, ghi và ràng buộc. Mô hình quan hệ có bảng, hàng và cột; mô hình tài liệu có thể gom cấu trúc lồng nhau. Khóa chính nhận diện duy nhất một hàng và không rỗng. Khóa ngoại liên kết khóa hợp lệ ở bảng đích; muốn bắt buộc có giá trị cần quy định tương ứng.
+Database chứa dữ liệu có tổ chức; DBMS quản lý đọc, ghi và ràng buộc. Mô hình quan hệ có bảng, hàng và cột; mô hình tài liệu có thể gom cấu trúc lồng nhau. Khóa chính nhận diện duy nhất một hàng và không nhận null. Khóa ngoại liên kết khóa hợp lệ ở bảng đích; muốn bắt buộc có giá trị cần quy định tương ứng.
 
 ## Quan hệ
 

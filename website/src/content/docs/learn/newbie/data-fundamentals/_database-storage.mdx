@@ -57,7 +57,7 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 | D11              | K01      |
 | D12              | K02      |
 
-`Khách (K01) → Đơn (D10, D11)` là quan hệ một-nhiều. **Khóa chính** nhận diện duy nhất một dòng, không được rỗng; ở đây mã đơn là khóa chính của bảng Đơn. **Khóa ngoại** liên kết với khóa hợp lệ của bảng đích; mã khách của Đơn tham chiếu mã khách của Khách. Nếu quy định mã khách là khóa ngoại bắt buộc, không chấp nhận một đơn mới trỏ tới K99 khi không có khách đó. “Bắt buộc” và “tham chiếu hợp lệ” là hai điều kiện khác nhau; một khóa ngoại có thể được phép null theo thiết kế.
+`Khách (K01) → Đơn (D10, D11)` là quan hệ một-nhiều. **Khóa chính** nhận diện duy nhất một dòng và không nhận giá trị null; ở đây mã đơn là khóa chính của bảng Đơn. **Khóa ngoại** liên kết với khóa hợp lệ của bảng đích; mã khách của Đơn tham chiếu mã khách của Khách. Nếu quy định mã khách là khóa ngoại bắt buộc, không chấp nhận một đơn mới trỏ tới K99 khi không có khách đó. “Bắt buộc” và “tham chiếu hợp lệ” là hai điều kiện khác nhau; một khóa ngoại có thể được phép null theo thiết kế.
 
 | Quan hệ     | Cách đọc trong ví dụ                                                                                                  |
 | ----------- | --------------------------------------------------------------------------------------------------------------------- |
