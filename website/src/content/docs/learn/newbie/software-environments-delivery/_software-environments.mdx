@@ -77,6 +77,10 @@ Nhóm giao case LOGIN-6 tại `shop-qa.example` bằng tài khoản thử **T-A1
 
 Lúc 09:05 bạn mở DEV và dùng T-A17, thấy thông báo chung “Không thể đăng nhập”. Điều quan sát chắc chắn là **đang ở DEV và không đăng nhập được với điều kiện đó**, chưa phải lỗi LOGIN-6 trên TEST, cũng không biết chính xác nguyên nhân từ thông báo chung. Mở đúng địa chỉ TEST được giao, đọc xác nhận Q7 đã nạp và thử lại bằng đúng vai trò. Nếu vẫn không khớp yêu cầu trên TEST, ghi URL, bản, lô dữ liệu, tài khoản giả, thiết bị/trình duyệt và mốc; không ghi mật khẩu hay token.
 
+### So sánh có kiểm soát khi hai nơi đều nói 1.4.0
+
+Sau ca đăng nhập, nhóm thử mở tính năng gợi ý giao hàng. About của DEV và TEST đều hiện **1.4.0**, nhưng bản ghi lần lượt là **144** và **142**. Thiết kế thử còn ghi DEV mở gợi ý cho hồ sơ thử của đội; TEST chưa mở cho T-A17 và chỉ kiểm tra form thông thường. Không thể báo lỗi “TEST mất nút” chỉ từ việc DEV có nút. Hỏi nơi, build và nhóm tài khoản mà tính năng phải hiện; nếu đang so trình duyệt, giữ cùng vai trò/bộ dữ liệu và dùng trình duyệt đã cấp ở cả hai lượt. Nếu chỉ Safari trên điện thoại còn Chrome desktop khác thiết bị đều thay đổi, hãy ghi hai điều kiện đó, không quy ngay lỗi cho build hay trình duyệt nào.
+
 **Chuyển sang đặt lịch:** nhóm dùng cùng TEST cho kiểm thử buổi sáng và UAT buổi chiều, với bộ lịch giả khác nhau. Ca sáng không thấy lịch UAT không chứng minh lỗi đồng bộ. Hỏi nơi và bộ dữ liệu áp dụng cho lịch đã được giao, không dùng hồ sơ bệnh nhân thật làm vật đối chứng.
 
 <LearningBlock kind="takeaways" locale="vi">

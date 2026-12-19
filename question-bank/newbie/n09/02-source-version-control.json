@@ -266,11 +266,11 @@
       "options": [
         {
           "id": "a",
-          "content": "Mọi môi trường đang chạy build 142 vì tag trỏ revision đó."
+          "content": "Tag mô tả phạm vi phát hành; dùng tag là đủ để biết TEST đã nhận đúng mốc."
         },
         {
           "id": "b",
-          "content": "Tag buộc GitHub đẩy bản ra PROD."
+          "content": "Tag đánh dấu mốc cũ; nếu nhánh dev đã tiến thì tag tự theo commit mới nhất."
         },
         {
           "id": "c",
@@ -278,7 +278,7 @@
         },
         {
           "id": "d",
-          "content": "Tag là mã tài khoản dùng để kiểm tra môi trường."
+          "content": "Tag đánh dấu một build cụ thể trên mọi môi trường dù bản ghi chỉ nối với revision."
         }
       ],
       "correctAnswers": ["c"],
@@ -395,15 +395,15 @@
       "options": [
         {
           "id": "a",
-          "content": "Tên người chụp ảnh mẫu và màu chữ của lời nhắc."
+          "content": "Ảnh mẫu và thông tin đã được duyệt; không cần bản ghi merge."
         },
         {
           "id": "b",
-          "content": "Chỉ địa chỉ Staging là đủ để biết phiên bản."
+          "content": "PR được duyệt và địa chỉ Staging; chưa đối chiếu artifact hay bản active."
         },
         {
           "id": "c",
-          "content": "Một dòng xác nhận PR đã được đọc."
+          "content": "Mốc build mới nhất của nhánh nguồn, không xác nhận nơi triển khai."
         },
         {
           "id": "d",

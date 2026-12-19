@@ -14,7 +14,7 @@ Môi trường gồm bản đang chạy, runtime/tài nguyên, cấu hình, API/
 
 ## Đọc tên theo mục đích
 
-Local: thử trong máy cá nhân; DEV: tích hợp; TEST/QA: kiểm tra có kiểm soát; UAT: hoạt động nghiệp vụ nghiệm thu, không nhất thiết một nơi riêng; Staging: xác minh gần điều kiện PROD; PROD: người dùng thật. Không có một chuỗi bắt buộc cho mọi dự án.
+Local: thử trong máy cá nhân; DEV: tích hợp; TEST/QA: kiểm tra có kiểm soát; UAT: hoạt động nghiệp vụ nghiệm thu, không nhất thiết một nơi riêng; Staging: xác minh gần điều kiện PROD; PROD: người dùng thật. Không có một chuỗi bắt buộc cho mọi dự án. Cùng nhãn 1.4.0 có thể là DEV build 144 và TEST build 142. So đúng build, vai trò, phạm vi mở tính năng, trình duyệt và thiết bị đã được giao.
 
 ## Ca đăng nhập
 

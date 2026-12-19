@@ -18,7 +18,9 @@ Cấu hình chọn endpoint/cờ, có thể được đưa vào bản lúc dựn
 
 ## Ca CART-27
 
-TEST, Chromium, T-A17 Người mua, 10:13 ICT: tăng A lên 2, B vẫn 1, tổng 65.000 thay vì 105.000 ₫. Web 1.4.0/build 142; dự kiến 143, build API chưa biết. Hỏi đầu mối xác nhận 143 đang phục vụ ở TEST rồi thử lại cùng dữ liệu. Không kết luận đã kiểm tra bản sửa hay tìm được nguyên nhân. Che token, cookie và dữ liệu thật.
+TEST, Chromium, T-A17 Người mua: trước thao tác A = 1 × 40.000 ₫ và B = 1 × 25.000 ₫. Sau khi thêm A, A = 2, B = 1, tổng hiện 65.000 thay vì 105.000 ₫. Lúc 10:11 giờ VN, deploy 143 chưa hoàn tất; 10:12 bảng active web 142 và 10:13 About báo 1.4.0/build 142. Dự kiến 143, build API chưa biết.
+
+Log giả lập: 10:13:22 ICT UI ghi đổi lượng CX-17; 03:13:23Z API ghi nhận CX-17; cùng giây có ERROR sandbox CX-99. Ghép hai dòng CX-17, không gán dòng CX-99 cho lỗi giỏ. Hỏi đầu mối xác nhận 143 đang phục vụ ở TEST và thông tin API đã lọc rồi thử lại cùng dữ liệu. Không kết luận bản sửa đã được chạy hay xác định nguyên nhân. Che token, cookie và dữ liệu thật.
 
 ## Tài liệu tham khảo
 

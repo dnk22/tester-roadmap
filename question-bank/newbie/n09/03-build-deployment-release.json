@@ -137,11 +137,11 @@
       "options": [
         {
           "id": "a",
-          "content": "Continuous deployment vì có gói để đưa ra PROD."
+          "content": "Continuous deployment, vì gói đạt kiểm tra và có thể đưa ra PROD dù vẫn chờ duyệt."
         },
         {
           "id": "b",
-          "content": "Chỉ gọi là release notes vì cần một quyết định của người phụ trách."
+          "content": "Chỉ CI vì quyết định thủ công làm cho mọi bước duy trì bản sẵn sàng không còn là delivery."
         },
         {
           "id": "c",
@@ -149,7 +149,7 @@
         },
         {
           "id": "d",
-          "content": "Không có CI nếu có bước do con người duyệt."
+          "content": "Chỉ có continuous deployment nếu trước đó đã promote gói qua Staging; không xét quyết định production."
         }
       ],
       "correctAnswers": ["c"],
@@ -223,7 +223,7 @@
       "options": [
         {
           "id": "a",
-          "content": "Không; mọi CI bắt buộc chỉ sau build và trước deploy."
+          "content": "Chỉ phù hợp nếu coi kiểm tra kiểu dữ liệu thuộc một quy trình khác với CI."
         },
         {
           "id": "b",
@@ -231,11 +231,11 @@
         },
         {
           "id": "c",
-          "content": "Có nhưng chỉ khi Git không được dùng để quản lý mã."
+          "content": "Không; một lần deploy phải luôn chờ mọi kiểm tra trình duyệt hoàn tất kể cả ca cần nơi chạy."
         },
         {
           "id": "d",
-          "content": "Không nếu cả hai đều thuộc quy trình kiểm tra của một đội."
+          "content": "Có, và thứ tự này bắt buộc giữ cho mọi nhánh/đợt phát hành của mọi ứng dụng."
         }
       ],
       "correctAnswers": ["b"],
@@ -266,15 +266,15 @@
       "options": [
         {
           "id": "a",
-          "content": "Kết luận nút không tồn tại trong artifact vì tài khoản này không thấy."
+          "content": "Báo tính năng chưa triển khai vì một vai trò không thấy nút dù đã xác nhận bản 207."
         },
         {
           "id": "b",
-          "content": "Coi toàn bộ Staging chưa có bản 207."
+          "content": "Xem build 207 đã vào Staging là đủ để kỳ vọng mọi vai trò thấy nút."
         },
         {
           "id": "c",
-          "content": "Đọc token và tự đổi quyền để ép hiện nút."
+          "content": "So thêm tài khoản cũng thuộc Người xem; nếu cả hai không thấy thì bỏ qua việc xác nhận phạm vi cờ."
         },
         {
           "id": "d",

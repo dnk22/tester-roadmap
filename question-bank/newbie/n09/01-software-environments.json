@@ -352,7 +352,7 @@
       "options": [
         {
           "id": "a",
-          "content": "Tạm coi cùng version là cùng đầu ra và chỉ báo lỗi mạng."
+          "content": "Đối chiếu version và URL; nếu cùng 1.4.0 thì coi build và cấu hình đã tương đương."
         },
         {
           "id": "b",
@@ -360,11 +360,11 @@
         },
         {
           "id": "c",
-          "content": "Chỉ kiểm tra màu giao diện để suy ra cơ sở dữ liệu."
+          "content": "Đối chiếu browser/device và coi hai vai trò thử là tương đương vì đều đăng nhập được."
         },
         {
           "id": "d",
-          "content": "Chuyển một biến cấu hình thật sang giống nơi còn lại rồi xem lại."
+          "content": "Chỉ đối chiếu tên môi trường và tài khoản hiển thị; không cần biết bản chạy hay lô dữ liệu."
         }
       ],
       "correctAnswers": ["b"],
@@ -399,15 +399,15 @@
         },
         {
           "id": "b",
-          "content": "Vì TEST là một nhánh Git chứ không phải bối cảnh chạy."
+          "content": "Nếu tên TEST và DEV khác nhau thì chắc chắn máy vật lý cũng tách."
         },
         {
           "id": "c",
-          "content": "Vì môi trường được định nghĩa chỉ bằng tên URL."
+          "content": "Vì website TEST là branch riêng, không cần xét dịch vụ hoặc dữ liệu."
         },
         {
           "id": "d",
-          "content": "Vì khi cùng máy thì mọi dữ liệu và quyền phải giống nhau."
+          "content": "Tách URL là đủ để coi máy, dịch vụ và quyền của hai nơi đã độc lập."
         }
       ],
       "correctAnswers": ["a"],

@@ -51,11 +51,11 @@
       "options": [
         {
           "id": "a",
-          "content": "Gán build của commit mới nhất trên dev cho phiên đang mở."
+          "content": "Tạm ghi build 143 dựa trên mốc build xanh dù chưa có bản ghi active."
         },
         {
           "id": "b",
-          "content": "Dùng chỉ số version để suy chắc build 143."
+          "content": "Dùng commit mới nhất trên dev làm bản đang chạy cho báo cáo."
         },
         {
           "id": "c",
@@ -63,7 +63,7 @@
         },
         {
           "id": "d",
-          "content": "Đọc hệ thống bí mật vì không còn cách nào khác."
+          "content": "Ghi version hiển thị đồng nghĩa xác định build và không mở câu hỏi thêm."
         }
       ],
       "correctAnswers": ["c"],
@@ -399,15 +399,15 @@
         },
         {
           "id": "b",
-          "content": "Tự mở nhật ký khách hàng khác để tìm request gần giờ."
+          "content": "Nhờ đầu mối gửi tất cả ERROR quanh giờ thử mà không nêu mã tương quan."
         },
         {
           "id": "c",
-          "content": "Coi lỗi đã xác định vì log chưa xem được."
+          "content": "Báo nguyên nhân cụ thể dựa trên một cảnh báo chung vì chưa có log cùng lượt."
         },
         {
           "id": "d",
-          "content": "Bỏ báo cáo vì không có quyền trực tiếp vào server."
+          "content": "Chỉ nói chưa có log rồi coi không có bằng chứng nào khác ở lần thử."
         }
       ],
       "correctAnswers": ["a"],

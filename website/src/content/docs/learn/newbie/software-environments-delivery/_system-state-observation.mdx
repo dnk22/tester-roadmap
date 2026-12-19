@@ -91,6 +91,8 @@ Viết ba dòng: **quan sát được gì**; **điều gì chưa đủ để k�
 
 > TEST, 10:13 ICT, Chromium, T-A17/Người mua, giỏ A = 1 và B = 1; sau khi tăng A, tổng còn 65.000 ₫ thay vì 105.000 ₫. About và bản ghi triển khai đều chỉ web 142, chưa có bằng chứng thử web 143 hay biết build API; ERROR CX-99 không thuộc lượt CX-17. Nhờ đầu mối xác nhận TEST thực sự phục vụ 143 và thông tin build API có thể chia sẻ, rồi thử lại cùng dữ liệu.
 
+**Tự kiểm trước khi gửi:** Dòng 1 cần có nơi thử, build web đang thấy và hai số tổng; nếu quên một mục, đọc lại About và bảng dữ liệu. Dòng 2 phải tách CX-17 khỏi CX-99 và nói rõ build API chưa biết; nếu đã viết “sandbox gây lỗi”, sửa thành một câu hỏi về bằng chứng còn thiếu. Dòng 3 cần nói chờ đầu mối xác nhận build 143 đang phục vụ ở TEST rồi thử cùng dữ liệu; không viết “thử thêm lần nữa” khi môi trường chưa đổi. Sau khi đối chiếu, thử viết lại ba dòng theo cách ngắn hơn để đồng đội đọc được ngay.
+
 Câu hỏi có thể hành động được không cần dự đoán tầng gây lỗi. Khi bàn giao ca thực tế, không ghi cookie, token, chi tiết tài khoản, bản ghi khách hàng hoặc biến cấu hình bí mật. Chỉ giữ dữ liệu giả hoặc đã che, mốc có múi giờ, nguồn bằng chứng và điểm chưa xác minh.
 
 <LearningBlock kind="takeaways" locale="vi">
