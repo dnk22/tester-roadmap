@@ -245,9 +245,27 @@ export async function waitForLiveDev(verify, pause = sleep, attempts = 15) {
   }
 }
 
+export function resolvePublicationMode(env) {
+  const requested = env.MODE;
+  const planOnly = env.TESTERLAB_DEV_PUBLICATION_PLAN_ONLY ?? "";
+  check(
+    ["", "false", "true"].includes(planOnly) &&
+      ["plan", "apply", "deployment-check"].includes(requested),
+    "INVALID_DEV_PUBLICATION_MODE",
+  );
+  const mode =
+    planOnly === "true" && requested !== "deployment-check"
+      ? "plan"
+      : requested;
+  check(
+    mode !== "apply" || env.TESTERLAB_DEV_PUBLICATION_ENABLED === "true",
+    "HOSTED_DEV_PUBLICATION_DISABLED",
+  );
+  return mode;
+}
+
 async function main(env) {
-  const revision = env.GITHUB_SHA,
-    mode = env.MODE;
+  const revision = env.GITHUB_SHA;
   check(
     env.GITHUB_ACTIONS === "true" &&
       env.GITHUB_REPOSITORY === "dnk22/tester-roadmap" &&
@@ -255,14 +273,10 @@ async function main(env) {
       env.GITHUB_RUN_ATTEMPT === "1" &&
       ["push", "workflow_dispatch"].includes(env.GITHUB_EVENT_NAME) &&
       sha.test(revision) &&
-      env.REQUESTED_REVISION === revision &&
-      ["plan", "apply", "deployment-check"].includes(mode),
+      env.REQUESTED_REVISION === revision,
     "INVALID_DEV_EXECUTION_CONTEXT",
   );
-  check(
-    mode !== "apply" || env.TESTERLAB_DEV_PUBLICATION_ENABLED === "true",
-    "HOSTED_DEV_PUBLICATION_DISABLED",
-  );
+  const mode = resolvePublicationMode(env);
   check(env.GH_TOKEN, "GITHUB_VERIFICATION_UNAVAILABLE");
   const toolsEnv = {
     PATH: env.PATH,
@@ -308,7 +322,7 @@ async function main(env) {
       env.SUPABASE_DEV_CA_FILE,
     "PROTECTED_DEV_DATABASE_CONFIGURATION_REQUIRED",
   );
-  return autoPublish(
+  const receipt = await autoPublish(
     { revision, mode },
     {
       async verifySource() {
@@ -331,6 +345,10 @@ async function main(env) {
       },
       verifyDeployment,
       async invoke(command, args) {
+        check(
+          mode !== "plan" || (args.length === 1 && args[0] === "--dry-run"),
+          "PLAN_ONLY_WRITE_FORBIDDEN",
+        );
         try {
           return (
             await run(
@@ -366,6 +384,7 @@ async function main(env) {
       },
     },
   );
+  return { ...receipt, mode };
 }
 
 if (

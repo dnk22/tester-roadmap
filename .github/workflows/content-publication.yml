@@ -36,7 +36,8 @@ jobs:
       github.run_attempt == '1' &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' &&
-        vars.TESTERLAB_DEV_PUBLICATION_AUTODISPATCH == 'true'))
+        (vars.TESTERLAB_DEV_PUBLICATION_PLAN_ONLY == 'true' ||
+         vars.TESTERLAB_DEV_PUBLICATION_AUTODISPATCH == 'true')))
     runs-on: ubuntu-latest
     timeout-minutes: 38
     outputs:
@@ -102,10 +103,11 @@ jobs:
         run: |
           command -v psql >/dev/null
           node supabase/ci/content-publication-auto-github.mjs
-      - name: Dry-run and apply the exact publication fingerprint
+      - name: Plan or apply the exact publication fingerprint
         env:
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ inputs.mode || 'apply' }}
+          TESTERLAB_DEV_PUBLICATION_PLAN_ONLY: ${{ vars.TESTERLAB_DEV_PUBLICATION_PLAN_ONLY }}
           REQUESTED_REVISION: ${{ inputs.revision || github.sha }}
           SUPABASE_DEV_DB_URL: ${{ secrets.SUPABASE_DEV_DB_URL }}
           SUPABASE_DEV_POOLER_HOST: ${{ vars.SUPABASE_DEV_POOLER_HOST }}

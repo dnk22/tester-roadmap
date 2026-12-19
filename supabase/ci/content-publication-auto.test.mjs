@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   autoPublish,
+  resolvePublicationMode,
   verifyLiveDev,
   waitForLiveDev,
 } from "./content-publication-auto.mjs";
@@ -77,6 +78,64 @@ test("new module and bank-only use exactly the same CLI and reviewed fingerprint
     ]);
   }
 });
+test("plan-only lock overrides apply, including when the write flag is true", async () => {
+  for (const bank of [false, true]) {
+    const f = fixture(bank);
+    const mode = resolvePublicationMode({
+      MODE: "apply",
+      TESTERLAB_DEV_PUBLICATION_PLAN_ONLY: "true",
+      TESTERLAB_DEV_PUBLICATION_ENABLED: "true",
+    });
+    assert.equal(mode, "plan");
+    assert.equal(
+      (await autoPublish({ revision, mode }, f.deps)).status,
+      "DRY_RUN",
+    );
+    assert.deepEqual(
+      f.calls.filter(Array.isArray),
+      bank
+        ? [
+            ["content:publish", "--dry-run"],
+            ["questions:import", "--dry-run"],
+          ]
+        : [["content:publish", "--dry-run"]],
+    );
+  }
+});
+
+test("plan-only leaves deployment checks intact and rejects ambiguous config", () => {
+  assert.equal(resolvePublicationMode({ MODE: "plan" }), "plan");
+  assert.equal(
+    resolvePublicationMode({
+      MODE: "deployment-check",
+      TESTERLAB_DEV_PUBLICATION_PLAN_ONLY: "true",
+    }),
+    "deployment-check",
+  );
+  assert.throws(
+    () => resolvePublicationMode({ MODE: "apply" }),
+    /HOSTED_DEV_PUBLICATION_DISABLED/u,
+  );
+  assert.equal(
+    resolvePublicationMode({
+      MODE: "apply",
+      TESTERLAB_DEV_PUBLICATION_PLAN_ONLY: "false",
+      TESTERLAB_DEV_PUBLICATION_ENABLED: "true",
+    }),
+    "apply",
+  );
+  for (const value of ["TRUE", "yes", " true "])
+    assert.throws(
+      () =>
+        resolvePublicationMode({
+          MODE: "apply",
+          TESTERLAB_DEV_PUBLICATION_PLAN_ONLY: value,
+          TESTERLAB_DEV_PUBLICATION_ENABLED: "true",
+        }),
+      /INVALID_DEV_PUBLICATION_MODE/u,
+    );
+});
+
 test("plan mode and identical module never write", async () => {
   const f = fixture();
   assert.equal(
