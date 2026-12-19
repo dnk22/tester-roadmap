@@ -21,3 +21,14 @@ PO review of [PR #66](https://github.com/dnk22/tester-roadmap/pull/66), exact ca
 - Exact-candidate local validation: frozen install; TypeScript 0 errors/0 warnings (1 hint), Prettier, 293/293 unit tests, questions:validate 378, pdf:validate 38, four candidate PDFs generated, diff check, docs:guard 0 errors/link debt (one additional advisory on non-enrolled instructional plan vs base); docs tests 24/24 on unchanged harness code. Normal build 50 pages and 1,743 local links/images; 158 artifacts including the search index exclude N09.
 - CI on exact candidate `7192c375ab8af9d8fe3f545282f48fbaecbbbba6`: [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50467592126) PASS and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50467592125) PASS (verify 0/11/12 and browser).
 - Private Preview Pack `N09-preview-7192c37.zip` is in PO's [ChatGPT Library](https://chatgpt.com/library) and attached in the TesterLab Dot conversation; ZIP SHA-256 `0a211266e0c34c8efbde5d49568eb0eef433ff086b9940c9b98f60e4979721bb`. Contains four PDFs, 14 full-page Chromium captures and route/state manifest: Overview+4 lessons at 1440 px and 390 px, Lesson 4 at 768 px light and 320 px dark, VI plus EN→VI fallback tested, representative local quiz taking/result/review. Tested navigation, PDF download, no overflow/page errors and Draft noindex. Inline practice is included in full-page Lesson 4 captures, with no separate engine state. Quiz validated using an isolated synthetic copy (4 lesson sources, 10 questions, 2 pages, one grade call, 9/10 and review); not Hosted DEV, native-device or live database acceptance. No public pack, learner data or binary in Git.
+
+
+## Automatic source-closure evidence
+
+- PR: https://github.com/dnk22/tester-roadmap/pull/66
+- PO merger: dnk22 (GitHub account ID 42001499).
+- Exact merged dev SHA: `af290095ee02156e3de311df03fa5dee56180528`.
+- Pre-merge approved and bound record: https://github.com/dnk22/tester-roadmap/blob/75bf3990ade910be959698091bab5ae8a331078e/docs/workflows/development/tasks/active/N09-DEVELOPMENT.md
+- website-ci.yml: https://github.com/dnk22/tester-roadmap/actions/runs/50479355434/attempts/1 — successful jobs: validate.
+- database-ci.yml: https://github.com/dnk22/tester-roadmap/actions/runs/50479355455/attempts/1 — successful jobs: browser, verify (0), verify (12), verify (11).
+- Source integration verified. Supersedes prior resume/merge action. No Hosted DEV, DB publication or production acceptance inferred.
