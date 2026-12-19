@@ -1,0 +1,88 @@
+---
+kind: "lesson"
+id: "newbie-n09-source-version-control"
+slug: "source-version-control"
+title: "Mã nguồn và quản lý phiên bản"
+description: "Lần một bản sửa từ phiếu đến commit, PR và nhánh đích mà không suy đã triển khai."
+order: 2
+moduleId: "newbie-n09"
+version: 1
+estimatedMinutes: 15
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "Pro Git: Nhánh và lịch sử commit"
+    provider: "Git"
+    url: "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "GitHub Docs: Pull request và tích hợp thay đổi"
+    provider: "GitHub"
+    url: "https://docs.github.com/en/pull-requests/reference/pull-requests"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "Pro Git: Gắn tag cho một mốc"
+    provider: "Git"
+    url: "https://git-scm.com/book/en/v2/Git-Basics-Tagging"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Giải thích Git, repository, nhánh, commit và tag theo vai trò.
+- Đọc một lịch sử thay đổi có PR mở và PR đã merge, xác định đích thực sự.
+- Chỉ ra bằng chứng còn thiếu để biết bản sửa có đang chạy tại môi trường thử hay không.
+
+</LearningBlock>
+
+## Từ tệp đang sửa tới lịch sử nhóm dùng chung
+
+**Mã nguồn (source code)** là phần đầu vào mà đội dùng để phát triển phần mềm, có thể cùng tệp cấu hình, kiểm tra tự động và tài liệu trong dự án. Nếu nhiều người sửa cùng lúc, một thư mục cuối cùng tên “bản mới nhất” không nói ai đổi gì, đổi trên nền nào hoặc tại sao. **Quản lý phiên bản** giúp giữ những mốc thay đổi và mối quan hệ lịch sử để đối chiếu, xem lại và kết hợp công việc.
+
+**Git** là hệ thống quản lý phiên bản. **Repository (kho mã)** gồm dữ liệu Git và lịch sử dự án; nhóm có thể có bản làm việc cục bộ trên máy và kho từ xa để trao đổi các revision. **GitHub/GitLab** là dịch vụ hỗ trợ lưu kho, phối hợp và review; không phải tên khác của Git. Có thể dùng Git mà không dùng nền tảng nào, và không phải mỗi lần lưu một tệp trong máy đều trở thành mốc mà nhóm có thể xem ở kho từ xa.
+
+### Commit, nhánh và tag trả lời các câu khác nhau
+
+- **Commit** ghi một snapshot (ảnh chụp trạng thái được quản lý) kèm quan hệ lịch sử và thông tin nhận diện. Mã rút gọn như `e7a019b` giúp chỉ mốc trong bối cảnh kho; lời nhắn cho biết mục đích được mô tả, chưa chứng minh đã sửa đúng. Một commit cũng có thể chỉ đổi tài liệu.
+- **Branch (nhánh)** là một tên tham chiếu thường tiến theo các commit của nhánh. Đội có thể làm hai thay đổi trên các nhánh khác nhau và hợp nhất theo quy ước. Nhánh “tính phí” không phải máy đang chạy tính phí. Không có quy tắc mọi nhóm phải dùng `main`, `dev` hay nhất định phải có nhánh cho từng việc.
+- **Tag** đánh dấu một revision trong lịch sử, thường dùng để nhận diện một mốc phát hành theo quy trình của đội. Nếu tag `v1.4.0` chỉ commit `7cf142a`, điều đọc được là mốc mã đã được đánh dấu; cần thêm bản đóng gói và bản ghi triển khai/phát hành để biết nơi và người dùng nào đang nhận mốc đó.
+
+## Đọc một lịch sử giả lập của lỗi CART-27
+
+Ở nhóm mẫu này, nhánh tích hợp tên `dev`. CART-27 mô tả giỏ không tính lại tổng khi thêm A lần thứ hai. Đây là các dòng trích để **đọc**, không phải bài tập sử dụng Git hay truy cập kho thật.
+
+| Mốc đọc được                                 | Bản ghi                                                                                                                                              |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mốc trước sửa                                | `7cf142a` là revision dùng cho bản 142; tag `v1.4.0` trỏ tới đó trong ví dụ.                                                                         |
+| Nhánh `fix/cart-total`                       | `126ab4a` ghi thay đổi tính lại tổng; `143c0de` thêm kiểm tra tự động liên quan CART-27.                                                             |
+| PR #41 từ `fix/cart-total` vào `dev`         | Tiêu đề “Tính lại tổng khi đổi lượng”; liên kết CART-27; đã được review và ghi **Merged**. Kết quả tích hợp trong ví dụ là commit `e7a019b` ở `dev`. |
+| PR #42 từ `feature/discount-label` vào `dev` | Trạng thái **Open** và có check đạt; chưa merge, không thuộc bản sửa CART-27.                                                                        |
+
+**Pull Request (PR)**, còn gọi **Merge Request** trên một số nền tảng, là đề xuất xem xét và hợp nhất thay đổi giữa nguồn và đích. Thông tin review xác nhận một người đã xem theo phạm vi họ kiểm tra; check tự động xác nhận những kiểm tra cấu hình đã chạy/đạt. PR **được duyệt** chưa chắc đã hợp nhất. PR **đã merge** cho thấy thay đổi được tích hợp vào **nhánh đích**, không nhất thiết các commit giữ nguyên mã theo mọi chiến lược tích hợp. Dùng thông tin kết quả merge được nền tảng báo và tỉnh táo với hai mã branch head và kết quả tích hợp khác nhau.
+
+## Đến đâu rồi thì nên thử lại?
+
+Nếu người thử hỏi “#41 đã sửa giỏ chưa?”, ta có thể trả lời hẹp: **thay đổi liên kết CART-27 đã tích hợp vào `dev` qua #41**. Muốn nói TEST đã có thay đổi đó, cần biết **build nào chứa revision tích hợp** và **build nào đang hoạt động ở TEST**. Nếu chỉ đọc tag, nhánh và bảng PR, chưa có bằng chứng khẳng định đang chạy bản sửa hay việc kiểm thử chức năng đã đạt.
+
+**Chuyển sang đặt lịch:** PR đổi lời nhắc từ nhánh `booking/reminder-copy` đã được một người duyệt, còn mở và chưa hợp nhất. Bản mẫu UI được đưa vào buổi họp không chứng minh staging đang có nội dung mới. Giữ riêng “đã xem đề xuất”, “đã tích hợp” và “đã chạy ở nơi được giao”.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Git quản lý lịch sử; GitHub/GitLab hỗ trợ lưu kho và phối hợp; commit, nhánh và tag khác nhau.
+- Đọc đủ nguồn, đích, trạng thái và phiếu liên kết của PR; duyệt không đồng nghĩa merge.
+- Merge vào nhánh chỉ khép một mốc của mã nguồn, cần build và triển khai để xác định bản đang chạy.
+
+</LearningBlock>

@@ -1,0 +1,88 @@
+---
+kind: "lesson"
+id: "newbie-n09-software-environments"
+slug: "software-environments"
+title: "Môi trường phần mềm"
+description: "Chọn đúng nơi thử và lý giải chênh lệch trước khi kết luận lỗi."
+order: 1
+moduleId: "newbie-n09"
+version: 1
+estimatedMinutes: 15
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "GitHub Docs: Môi trường triển khai và phạm vi bảo vệ"
+    provider: "GitHub"
+    url: "https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "The Twelve-Factor App: Sự tương đồng giữa môi trường"
+    provider: "Twelve-Factor App"
+    url: "https://12factor.net/dev-prod-parity"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Giải thích môi trường chạy bao gồm phần mềm, tài nguyên, cấu hình, dịch vụ, dữ liệu và quyền.
+- So mục đích Local, DEV, TEST/QA, UAT, Staging, PROD mà không suy một quy trình cố định.
+- Phân biệt chọn nhầm nơi thử, tài khoản thử không có và sai lệch đăng nhập có đủ bằng chứng.
+
+</LearningBlock>
+
+## Mở cùng một ứng dụng chưa chắc đang dùng cùng một hệ thống
+
+**Môi trường phần mềm (environment)** là bối cảnh mà hệ thống thực sự chạy. Một cửa hàng web không chỉ có giao diện tại một URL: trình duyệt có thể gọi API, dịch vụ phía sau đọc cơ sở dữ liệu và cơ chế tài khoản kiểm tra người dùng đúng phạm vi. Môi trường gồm các thành phần đã triển khai, cách chúng chạy và tài nguyên cấp cho chúng, bộ thiết lập, dịch vụ nối vào, dữ liệu và quyền sử dụng. Nếu một phần thay đổi, hành vi quan sát được có thể thay đổi dù màn hình và tên ứng dụng trông như cũ.
+
+- **URL** giúp tìm điểm truy cập; nó không cho biết đầy đủ phần mềm và dữ liệu phía sau. Hai địa chỉ có thể đi đến cùng một dịch vụ; hai lần ghé cùng URL cũng có thể gặp bản khác nếu nó vừa được triển khai lại.
+- **Nhánh Git** tổ chức thay đổi của mã nguồn, không phải nơi chạy phần mềm. Nhánh có tên `dev` và môi trường tên DEV có thể có quy tắc liên kết, nhưng phải có bằng chứng của quy tắc và lần triển khai.
+- **Môi trường riêng** không nhất thiết là một máy riêng. Hai hệ thống có thể chia sẻ hạ tầng nhưng tách cấu hình, dữ liệu và quyền, hoặc dùng chung một dịch vụ ngoài theo thiết kế. Không suy ra cách ly chỉ vì tên khác nhau.
+
+### Tại sao tách, và tại sao kết quả vẫn có thể khác?
+
+Nhóm phát triển cần thử thay đổi mà không làm gián đoạn người đang mua. Đội kiểm thử cần dữ liệu có thể lặp lại; người nghiệm thu nghiệp vụ cần luồng giống nghiệp vụ thật nhưng chỉ dùng dữ liệu được cấp. Khu vực thanh toán thử có thể nối **sandbox**, tức dịch vụ mô phỏng hoặc vùng tách riêng để thử, không trừ tiền thật. Đổi lại, sandbox có thể trả kết quả khác dịch vụ thật; dữ liệu thử có thể ít, vừa được làm mới, hoặc dùng quyền khác. Tách nơi để bảo vệ người dùng không tự đảm bảo hành vi ở mọi nơi giống nhau.
+
+## Đọc mục đích thay vì học thuộc sáu nấc
+
+| Tên thường gặp                | Dùng để làm gì?                                                  | Ai và dữ liệu nào trong một dự án mẫu?                                                                                |
+| ----------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Local                         | Chạy trên máy cá nhân để xây dựng hoặc kiểm tra nhanh.           | Người làm tính năng; cấu hình và dữ liệu giả lập riêng.                                                               |
+| DEV                           | Tích hợp một số thay đổi để các phần cùng chạy.                  | Đội dự án; bản thay đổi thường, dữ liệu dành cho phát triển.                                                          |
+| TEST/QA                       | Kiểm tra theo phạm vi đã giao với bối cảnh có thể đối chiếu.     | Tester được cấp quyền; dữ liệu thử xác định và dịch vụ ngoài giả lập.                                                 |
+| UAT (User Acceptance Testing) | Hoạt động nghiệm thu của người đại diện nghiệp vụ/người dùng.    | Dùng nơi được chỉ định, có thể dùng chính TEST theo lịch hoặc một nơi riêng. **UAT không tự mang nghĩa một máy chủ.** |
+| Staging                       | Kiểm tra trong điều kiện gần PROD theo những đặc điểm được chọn. | Đội được phép xác minh trước đưa ra người dùng; dữ liệu giả hoặc đã xử lý theo chính sách.                            |
+| PROD                          | Phục vụ người dùng thật.                                         | Dữ liệu và quyền vận hành thật; không tự thử nghiệm thao tác ngoài nhiệm vụ đã được cấp.                              |
+
+Không phải dự án nào cũng có sáu môi trường, gọi giống bảng, hay chuyển bản qua chúng theo một thứ tự. Dùng hướng dẫn và quyền thực tế của đội. “Gần PROD” là mô tả ý định; không chứng minh mọi dịch vụ, dữ liệu hay quyền đã giống PROD.
+
+## Ca thử đăng nhập: sai nơi hay sai hành vi?
+
+Nhóm giao case LOGIN-6 tại `shop-qa.example` bằng tài khoản thử **T-A17**, vai trò Người mua, dữ liệu lô Q7. Thông báo giả lập nói TEST được làm mới lúc 08:45; lô Q7 hoàn tất nạp 09:00.
+
+| Nơi đang mở        | Bản theo thông tin đội cung cấp | Dữ liệu và dịch vụ                                                          |
+| ------------------ | ------------------------------- | --------------------------------------------------------------------------- |
+| `shop-dev.example` | DEV, build 144                  | Chỉ có tài khoản phát triển D-B02; API và dữ liệu DEV; thanh toán mô phỏng. |
+| `shop-qa.example`  | TEST, build 142                 | T-A17 sau khi lô Q7 được nạp; API TEST và dữ liệu thử; sandbox thanh toán.  |
+| `shop.example`     | PROD, build 140 trong ví dụ     | Tài khoản người dùng thật; không thuộc nhiệm vụ thử.                        |
+
+Lúc 09:05 bạn mở DEV và dùng T-A17, thấy thông báo chung “Không thể đăng nhập”. Điều quan sát chắc chắn là **đang ở DEV và không đăng nhập được với điều kiện đó**, chưa phải lỗi LOGIN-6 trên TEST, cũng không biết chính xác nguyên nhân từ thông báo chung. Mở đúng địa chỉ TEST được giao, đọc xác nhận Q7 đã nạp và thử lại bằng đúng vai trò. Nếu vẫn không khớp yêu cầu trên TEST, ghi URL, bản, lô dữ liệu, tài khoản giả, thiết bị/trình duyệt và mốc; không ghi mật khẩu hay token.
+
+**Chuyển sang đặt lịch:** nhóm dùng cùng TEST cho kiểm thử buổi sáng và UAT buổi chiều, với bộ lịch giả khác nhau. Ca sáng không thấy lịch UAT không chứng minh lỗi đồng bộ. Hỏi nơi và bộ dữ liệu áp dụng cho lịch đã được giao, không dùng hồ sơ bệnh nhân thật làm vật đối chứng.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Môi trường là cả bối cảnh chạy; URL, nhánh và tên môi trường chỉ là một phần bằng chứng.
+- Tách môi trường giúp bảo vệ người dùng và dữ liệu, đồng thời có thể tạo khác biệt quan sát hợp lệ.
+- Chọn nơi và dữ liệu đã cấp trước khi so đăng nhập hoặc chức năng; không suy nguyên nhân từ một dòng báo.
+
+</LearningBlock>

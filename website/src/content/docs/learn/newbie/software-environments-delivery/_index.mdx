@@ -1,0 +1,27 @@
+---
+kind: "module"
+id: "newbie-n09"
+slug: "software-environments-delivery"
+title: "Môi trường và quy trình phát hành phần mềm"
+description: "Đọc đúng môi trường, lần dấu bản sửa và xác định phần mềm thực sự đang chạy."
+order: 9
+domainId: "newbie"
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+Nhóm báo đã sửa lỗi tiền giỏ và kiểm tra tự động đều xanh. Bạn mở TEST, chạy lại đúng thao tác và vẫn thấy tổng cũ. Hai câu có thể cùng đúng: bản sửa đã vào mã nguồn, nhưng môi trường bạn đang thử chưa nhận bản đó. Muốn phân biệt, cần nối **phiếu → mã nguồn → bản dựng → môi trường → quan sát**, thay vì suy từ một dấu xanh.
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Phân biệt chức năng của môi trường, địa chỉ, dữ liệu, quyền và dịch vụ được kết nối.
+- Đọc repository, nhánh, commit, PR và tag từ một lịch sử giả lập.
+- Tách dựng bản, kiểm tra, triển khai và phát hành; đọc bằng chứng của từng trạng thái.
+- Ghi phiên bản và build thực tế, đối chiếu log đã lọc, rồi hỏi bước xác minh kế tiếp.
+
+</LearningBlock>
+
+Không cần thực hành lệnh Git, đăng nhập nền tảng, sửa cấu hình hay chạy triển khai. Tất cả đường dẫn đuôi `.example`, mã phiếu, mã tài khoản và nhật ký trong chương là dữ liệu giả lập để đọc, không phải hệ thống để truy cập.
