@@ -1,0 +1,90 @@
+---
+kind: "lesson"
+id: "newbie-n08-team-collaboration"
+slug: "team-collaboration"
+title: "Phối hợp trong đội phát triển phần mềm"
+description: "Theo dõi một quy tắc giảm giá từ câu hỏi đến quyết định và kiểm tra lại; thực hành bàn giao ngắn."
+order: 4
+moduleId: "newbie-n08"
+version: 1
+estimatedMinutes: 17
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "IIBA: Phân tích nghiệp vụ, nhu cầu và bên liên quan"
+    provider: "IIBA"
+    url: "https://www.iiba.org/knowledgehub/the-business-analysis-standard/2-understanding-business-analysis/2-1-defining-business-analysis/"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "Tuyên ngôn Agile: Hợp tác và phản hồi trước thay đổi"
+    provider: "Agile Manifesto"
+    url: "https://agilemanifesto.org/"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "Scrum Guide 2020: Trách nhiệm và Definition of Done"
+    provider: "Scrum Guides"
+    url: "https://scrumguides.org/scrum-guide.html"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Giải thích cách vai trò phối hợp quanh mục tiêu chung khi công việc song song hoặc có thay đổi.
+- Phân biệt quan sát, giả định, quyết định và vướng mắc trong một ví dụ có dữ liệu và phiên bản rõ.
+- Viết câu hỏi và bước tiếp theo để người có trách nhiệm có thể trả lời hoặc gỡ chặn.
+
+</LearningBlock>
+
+## Một điều chưa nói có thể làm ba phần của tính năng lệch nhau
+
+PO đặt mục tiêu “khách biết có dùng được mã SALE20 trước khi Đặt đơn” và chọn story DIS-31. BA ghi R1: SALE20 giảm 20.000 ₫, dùng nếu giá trị đơn tối thiểu 200.000 ₫. R1 chưa nói ngưỡng 200.000 ₫ được tính **trước hay sau** ưu đãi tự động của cửa hàng; chưa nói tới phí giao hàng. Designer làm mẫu chỗ nhập mã và thông báo; Developer làm bản B23; Tester cùng đọc R1 trong lúc mẫu đang được sửa, không cần chờ một giai đoạn cuối.
+
+Tại B23, giỏ mẫu có tiền hàng 220.000 ₫, ưu đãi tự động 30.000 ₫, còn 190.000 ₫ trước phí. Tester áp SALE20 và thấy “Chưa đủ 200.000 ₫”. Nếu tính trước ưu đãi, 220.000 ₫ đạt; nếu tính sau, 190.000 ₫ không đạt. Hai kết quả dự kiến khác nhau cho cùng dữ liệu vì hồ sơ còn hở một điều kiện. **Quan sát** là con số và thông báo hiện ra; **giả định** là lựa chọn một mốc tính khi chưa ai chốt; **quyết định** là câu trả lời có thẩm quyền được ghi và gắn phiên bản.
+
+Tránh nói “Backend tính sai, sửa đi”. Thay bằng câu đủ để người khác đọc lại:
+
+> DIS-31/R1, B23: tiền hàng 220.000 ₫, ưu đãi tự động 30.000 ₫, còn 190.000 ₫ trước phí. SALE20 báo chưa đủ 200.000 ₫. R1 chưa nói lấy 220.000 hay 190.000 để so. BA giúp đối chiếu chính sách, và PO xác nhận cách áp dụng trong phạm vi DIS-31 với người sở hữu chương trình được không?
+
+BA tìm chính sách; bên sở hữu chương trình xác nhận ngưỡng tính sau ưu đãi tự động và không gồm phí giao hàng; PO xác nhận áp dụng trong phạm vi story. Nhóm ghi vào **R2** và cập nhật AC: nếu giá trị sau ưu đãi tự động, trước phí, từ 200.000 ₫ trở lên thì SALE20 áp dụng; nếu không thì từ chối và không trừ thêm 20.000 ₫. Designer cập nhật lời nhắc cho mốc tính; Developer kiểm tra bản hiện thực dựa đúng dữ liệu; Tester điều chỉnh kỳ vọng và thu bằng chứng mới. Một người vừa có thể góp ý, vừa làm việc; quyền chốt vẫn theo phân công của chương trình, không theo ai nói trước.
+
+## Khi đổi yêu cầu và khi điều kiện kiểm thử không còn
+
+| Mốc                     | Đầu ra bàn giao                                                                                                                       | Điều cần làm tiếp                                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| R1, B23                 | Quan sát 220.000 − 30.000 = 190.000 ₫ và thông báo từ chối.                                                                           | Ghi câu hỏi; không gọi là lỗi của ngưỡng khi chưa có quyết định.                                          |
+| R2 đã thống nhất        | Ngưỡng tính sau ưu đãi tự động, không gồm phí giao; từ đủ 200.000 ₫.                                                                  | Cập nhật mẫu, tham chiếu trong phiếu và kỳ vọng. Giữ bằng chứng R1 lịch sử.                               |
+| B24 có sẵn cùng dữ liệu | Ca 190.000 ₫ phải bị từ chối; ca tiền hàng 230.000 ₫ trừ 30.000 ₫ còn đúng 200.000 ₫ phải được áp, còn 180.000 ₫ tiền hàng trước phí. | So cả hai để biết yêu cầu được thực hiện ở hai phía của mốc; không kết luận sẵn sàng chung chỉ từ hai ca. |
+| B24 chưa đến nơi thử    | Chưa thể kiểm tra kết quả B24, dù mẫu và R2 đã rõ.                                                                                    | Gỡ vướng với đầu mối bản thử, ghi phần đang chặn; tiếp tục đọc mẫu/AC nếu không phụ thuộc B24.            |
+
+Giả sử sau khi có phản hồi, chương trình chuyển mốc lên 250.000 ₫. Ghi quyết định mới thành phiên bản yêu cầu mới, chỉ rõ bản áp dụng và xem lại những quan sát nào cần làm lại. Không sửa kết quả cũ để nó khớp mức mới. “Phiếu Done”, “mẫu đã duyệt” và “một ca đạt” hỗ trợ những kết luận khác nhau; toàn đội cần dựa trên tiêu chí thực tế của dự án để đánh giá sẵn sàng.
+
+## Thực hành: viết tin bàn giao cho một ca mới
+
+Tình huống giả lập **BOOK-14/R1**: lời nhắc SMS được gửi cho lịch khám đã xác nhận. R1 không nói nếu người dùng đổi lịch sau khi hệ thống đã xếp hàng lời nhắc cũ, hệ thống phải hủy lời cũ hay gửi lại. Bản B31 đang chạy ở nơi thử; lịch giả H05 chuyển từ 09:00 sang 11:00. Ảnh nhật ký giả định đã cấp cho thấy lúc 08:00 bản thử vẫn ghi “nhắc H05 09:00”. Không cần gửi SMS hoặc dùng số điện thoại thật. Ngoài ra, bản B32 chưa có ở nơi thử.
+
+Hãy viết ba câu: (1) kể quan sát có bản và mốc, (2) hỏi điều kiện chưa chốt và nêu người cần tham gia, (3) gọi đúng phần đang bị chặn. Sau khi tự viết, đối chiếu với mẫu:
+
+> BOOK-14/R1, B31: H05 đã đổi 09:00 thành 11:00 nhưng nhật ký giả lúc 08:00 vẫn ghi lời nhắc 09:00. BA giúp đối chiếu quy tắc đổi lịch sau khi đã xếp hàng nhắc; PO hoặc người sở hữu quy trình xác nhận cần hủy, thay hay giữ lời nhắc trước, rồi ghi vào phiếu. Chưa thể kiểm tra B32 vì chưa có ở nơi thử; nhờ đầu mối bản thử cập nhật khi dùng được, không kết luận lỗi gửi SMS ở B32.
+
+**Tự chấm:** câu đầu phải tách nhật ký quan sát từ việc hệ thống thực sự gửi SMS; câu hai hỏi quy tắc hủy/thay/giữ và xác định người có quyền chốt; câu ba ghi đúng blocker là thiếu B32, không biến nó thành defect. Nêu được kết quả mong đợi khi có quy tắc và sắp bước kiểm tra lại. Nếu cả hai bản đang hiển thị khác nhau, báo phiên bản đã quan sát thay vì gộp.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Nói rõ mốc, yêu cầu, dữ liệu và điều thấy được trước khi nêu giả thuyết.
+- Đưa khoảng trống về người hiểu chính sách và người có quyền quyết định; ghi quyết định vào phiếu yêu cầu.
+- Phản hồi hoặc phụ thuộc có thể đổi bước làm việc; kiểm tra lại đúng bản và không quy kết khi chưa đủ bằng chứng.
+
+</LearningBlock>

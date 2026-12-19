@@ -1,0 +1,86 @@
+---
+kind: "lesson"
+id: "newbie-n08-project-roles"
+slug: "project-roles"
+title: "Vai trò trong dự án phần mềm"
+description: "Chọn đúng người để làm rõ quy tắc, thiết kế, hành vi hay vướng mắc của bản thử."
+order: 1
+moduleId: "newbie-n08"
+version: 1
+estimatedMinutes: 15
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "Scrum Guide 2020: Trách nhiệm và Definition of Done"
+    provider: "Scrum Guides"
+    url: "https://scrumguides.org/scrum-guide.html"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "IIBA: Phân tích nghiệp vụ, nhu cầu và bên liên quan"
+    provider: "IIBA"
+    url: "https://www.iiba.org/knowledgehub/the-business-analysis-standard/2-understanding-business-analysis/2-1-defining-business-analysis/"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "ISTQB CTFL v4.0.1: Kiểm thử và bảo đảm chất lượng"
+    provider: "ISTQB"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Giải thích vì sao dự án chia trách nhiệm và tại sao chức danh không tự cấp quyền quyết định.
+- Phân biệt đóng góp của các vai trò thường gặp và của bên tham gia sử dụng/sở hữu sản phẩm.
+- Chọn người cần trao đổi dựa trên câu hỏi cụ thể và biết khi nào phải đối chiếu cách phân công của nhóm.
+
+</LearningBlock>
+
+## Vai trò là trách nhiệm, không phải một ô cố định trên sơ đồ
+
+Một nhóm nhỏ có thể có một người vừa phân tích yêu cầu, vừa làm đầu mối sản phẩm. Một nhóm lớn có thể chia việc đó cho nhiều người. Điều vẫn cần rõ là **ai chuẩn bị thông tin, ai thực hiện, ai có thẩm quyền chốt trong tình huống này**. Ví dụ tester báo phí giao hàng sai, người phát triển có thể điều tra cách số tiền được tính, nhưng không vì thế mà tự quyết mức phí mới. Chia trách nhiệm giúp câu hỏi đến nơi có bằng chứng và nơi có thẩm quyền, đồng thời tránh để việc chất lượng bị đẩy hết cho một cá nhân.
+
+### Ba phạm vi thường bị gọi chung là “PM”
+
+| Vai trò                                              | Trọng tâm thường gặp                                                                 | Ví dụ quyết định hoặc đóng góp                                                                                      |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Product Manager (quản lý sản phẩm)                   | Hướng đi của sản phẩm, tìm hiểu nhu cầu, kết quả cần đạt.                            | So dữ liệu bỏ giỏ với phỏng vấn khách để ưu tiên cải thiện thông tin giao hàng trong quý.                           |
+| Product Owner (PO; trách nhiệm sản phẩm trong Scrum) | Tối đa hóa giá trị và chịu trách nhiệm quản lý Product Backlog hiệu quả.             | Sắp mục hiển thị phí trước mục đổi giao diện khi đó là cách tốt hơn để tiến tới mục tiêu sản phẩm.                  |
+| Project Manager (quản lý dự án)                      | Điều phối phạm vi, lịch, nguồn lực, phụ thuộc của dự án, nếu tổ chức có vai trò này. | Làm rõ mốc bàn giao sau khi dịch vụ giao hàng thay đổi lịch, phối hợp người phụ trách để đội không đợi nhau vô ích. |
+
+Một người có thể kiêm Product Manager và PO; Scrum Guide không định nghĩa Product Manager hay Project Manager là các trách nhiệm của Scrum Team. Nếu một nhóm dùng chữ “PM” cho cả hai, hãy đọc tên đầy đủ và quy tắc quyết định đã thống nhất. Trao đổi về thứ tự giá trị khác với đề nghị điều phối một phụ thuộc; việc nhận thông tin từ một người không chứng minh người đó có quyền đổi phạm vi.
+
+### Cùng tính năng, khác loại câu hỏi
+
+- **BA (Business Analyst, phân tích nghiệp vụ)** làm rõ nhu cầu, luồng và chính sách. Khi khách chọn Giao nhanh ngoài khu A, BA có thể đối chiếu chính sách giao hàng, tìm người sở hữu quy tắc và ghi lại câu trả lời. BA không mặc nhiên là người duyệt biểu phí.
+- **UI/UX Designer** tìm hiểu nhu cầu sử dụng và thiết kế cách thao tác/trình bày. Nếu hai lựa chọn giao hàng nhìn giống nhau và dễ bấm nhầm, Designer giúp đọc mẫu đã chốt và lý do thiết kế; không lấy một màu trên bản nháp làm quy tắc tính phí.
+- **Developer** triển khai và duy trì phần mềm: frontend có thể hiển thị lựa chọn, backend có thể kiểm tra vùng và trả phí. Developer giúp lần dấu khác biệt giữa phần đã hiện thực và yêu cầu; không khẳng định lỗi của bên nào chỉ vì màn hình là nơi thấy lỗi.
+- **Tester** đánh giá hành vi, truyền đạt bằng chứng và bất định. Ví dụ “Bản G12, khu A, Giao nhanh: mong 35.000 ₫ theo chính sách đã chốt, thực tế 25.000 ₫”. **QA (bảo đảm chất lượng)** là phạm vi rộng hơn, gồm những cách giúp quy trình tạo chất lượng nhất quán, chẳng hạn làm rõ chính sách và định nghĩa bằng chứng sớm. Có công ty gọi chức danh của tester là QA; tên gọi không chuyển trách nhiệm chất lượng của cả nhóm sang tester.
+- **DevOps Engineer** thường phối hợp việc tạo bản, triển khai, vận hành và độ tin cậy; cách phân công khác nhau. Nếu bản G12 chưa có ở nơi thử, hỏi người phụ trách nơi thử hoặc đường đưa bản vào nơi đó. Thiếu bản không chứng minh tính năng bị lỗi. Công cụ và môi trường sẽ học ở N09.
+- **Scrum Master**, nếu dùng Scrum, hỗ trợ Scrum được hiểu và thực hiện, giúp nhóm tăng hiệu quả và gỡ vướng. Không mặc nhiên chia việc cho từng người hay thay quản lý dự án. Nếu các bên không thống nhất được ai cần tham gia để gỡ vướng, Scrum Master có thể giúp thiết lập cuộc trao đổi, không tự đổi chính sách giao hàng.
+
+## Ai bị ảnh hưởng, ai mua và ai thực sự dùng?
+
+**Stakeholder** là bên liên quan hoặc chịu tác động. Trong cổng đặt lịch của một phòng khám giả lập, phòng khám có thể là **khách hàng** mua dịch vụ; lễ tân và bệnh nhân là **người dùng cuối** thực sự thao tác; bộ phận phụ trách lịch cũng là bên liên quan. Một người có thể đồng thời ở nhiều nhóm. Phản hồi của lễ tân “cần thêm nút đổi ca” rất có ích, nhưng chưa phải quyết định thay phạm vi hợp đồng.
+
+**Thử chuyển bối cảnh:** tại màn đặt lịch, mẫu thiết kế có đủ ngày/giờ nhưng bản thử báo không cho đổi trong 24 giờ tới; tài liệu chưa nói giới hạn. Hỏi BA và người có thẩm quyền về chính sách đổi lịch, không hỏi designer chọn 12 hay 24 giờ theo cảm giác. Nếu chính sách đã rõ mà biểu tượng lại giống nút hủy, đối chiếu với Designer; nếu không có bản chạy, hỏi đầu mối bản thử. Sự phân công khác nhau theo nhóm, nhưng câu hỏi đi từ loại bằng chứng đến người phù hợp, không từ chữ viết tắt tới quy kết.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Chọn người theo loại câu hỏi: chính sách, thiết kế, hành vi phần mềm hoặc điều kiện bản thử.
+- Ba trách nhiệm sản phẩm, quản lý sản phẩm và điều phối dự án không mặc nhiên là một.
+- Tester sở hữu bằng chứng mình thu được; chất lượng là công việc chung, phản hồi không tự phê duyệt phạm vi.
+
+</LearningBlock>
