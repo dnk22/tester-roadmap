@@ -106,7 +106,6 @@ One row per stable task ID. Order is preserved from the original inventory, not 
 | CI-CATCHUP-01 | INTEGRATED | Engineering | ChatGPT | PO approved separate support; unblock publication | ATC-01 source INTEGRATED; narrow read-only CI dispatch only, no publication write authority | [verified record](https://github.com/dnk22/tester-roadmap/blob/e308da6626d2ef0946b663be5ee0251f8de32189/docs/workflows/development/tasks/active/CI-CATCHUP-01.md) |
 | CONTENT-PUBLISH-CLI-01 | INTEGRATED | Engineering | ChatGPT | PO-approved source support | PR #56 merged; exact candidate and post-merge CI PASS; no Hosted acceptance | [verified record](https://github.com/dnk22/tester-roadmap/blob/be8f1767045656b730c0bcbc29c7f0cb1690b3f1/docs/workflows/development/tasks/active/CONTENT-PUBLISH-CLI-01.md) |
 | CONTENT-PUBLISH-ENV-01 | IN_PROGRESS | Engineering | ChatGPT | PO-approved source-only DEV/PROD configuration | CONTENT-PUBLISH-CLI-01 source PR #56 merged; no hosted execution or release | [record](tasks/active/CONTENT-PUBLISH-ENV-01.md) |
-
 | CONTENT-PUBLISH-AUTO-01 | IN_PROGRESS | Engineering | ChatGPT | PO-approved parallel DEV automation source support | CONTENT-PUBLISH-CLI-01 and ENV source PR #57 merged; separate N03/N04 ownership; no hosted writes until gated activation | [record](tasks/active/CONTENT-PUBLISH-AUTO-01.md) |
 
 ## Active execution records
