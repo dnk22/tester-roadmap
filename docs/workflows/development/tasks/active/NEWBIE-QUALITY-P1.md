@@ -13,3 +13,8 @@ Start from latest dev when assigned by PO; predecessor integration is satisfied 
 ## Checkpoints and verification
 
 Admission only (2026-12-19 ICT). PO cleared predecessor intake gate after confirming N04–N09 were merged into dev; no implementation or publication verification inferred. No implementation, model launch, independent review, Preview Pack, CI, deployment or acceptance asserted. Record actual evidence and limitations on execution.
+
+### Intake checkpoint · 2026-12-19 ICT
+
+- Direct PO request in TesterLab: verify current dev and start GPT-6.2 Sol High sub-agent for this session. Base `e767118b33dab50df58091ce12adacae0f3b64da`, approved blob `f41eb1a2c14896b8174207bb9313fce8047a7b06`, branch `content/newbie-quality-p1`. No pre-existing branch or PR found; no other Mít-owned execution writer identified. Mít is the sole remote writer.
+- `P1-INTAKE-01`, GPT-6.2 Sol (High), read-only: confirmed exact task, predecessors, boundaries, and CI/preview requirements. Baseline includes published N03 and draft N04; material version changes in N03 are a release-manifest concern, to be reconciled without bypassing CA-06 or changing the live database. The next checkpoint is staged knowledge/design on the pinned base, before Summary/MDX and independent QA. No candidate, PR, test or PDF result is asserted.
