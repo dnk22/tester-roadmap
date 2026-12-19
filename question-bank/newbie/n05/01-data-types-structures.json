@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n05-01-q01",
+      "lessonId": "newbie-n05-data-types-structures",
+      "type": "SINGLE_CHOICE",
+      "content": "Bộ lọc tìm theo mã chính xác. Tệp xuất ghi 72 thay cho mã gốc 0072. Nên ghi kết quả nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đây chỉ là sai múi giờ khi trình bày mã."
+        },
+        {
+          "id": "b",
+          "content": "Mã mất hai ký tự 0 đầu, không còn khớp nguyên văn."
+        },
+        {
+          "id": "c",
+          "content": "Không có khác biệt nếu mã vẫn tìm được bằng tiền tố."
+        },
+        {
+          "id": "d",
+          "content": "Giá trị tương đương vì cả hai đều đọc là bảy mươi hai."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Mã là định danh. Hợp đồng so khớp chính xác nên phải giữ đủ ký tự.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểu dữ liệu và cấu trúc dữ liệu",
+          "url": "/learn/newbie/data-fundamentals/data-types-structures/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-01-q02",
+      "lessonId": "newbie-n05-data-types-structures",
+      "type": "SINGLE_CHOICE",
+      "content": "Dữ liệu phép đo gồm 2, 2.5 và 3 theo cùng đơn vị. Kiểu ở mức khái niệm nào phù hợp để giữ mọi giá trị này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Số cho phép phần thập phân."
+        },
+        {
+          "id": "b",
+          "content": "Số nguyên có làm tròn mỗi mẫu."
+        },
+        {
+          "id": "c",
+          "content": "Cờ đúng/sai để ghi đã đo."
+        },
+        {
+          "id": "d",
+          "content": "Chuỗi được so theo thứ tự chữ cái."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Có phần lẻ 0.5 cần được giữ. Không có yêu cầu chuyển mẫu đo thành cờ hay làm tròn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểu dữ liệu và cấu trúc dữ liệu",
+          "url": "/learn/newbie/data-fundamentals/data-types-structures/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-01-q03",
+      "lessonId": "newbie-n05-data-types-structures",
+      "type": "SINGLE_CHOICE",
+      "content": "Phản hồi rút gọn có trường note với giá trị null. Điều gì chắc chắn quan sát được?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Note không xuất hiện."
+        },
+        {
+          "id": "b",
+          "content": "Note có mặt và mang giá trị null."
+        },
+        {
+          "id": "c",
+          "content": "Note là chuỗi độ dài 0."
+        },
+        {
+          "id": "d",
+          "content": "Giá trị mặc định đã được điền."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Giá trị null hiện diện khác với trường bị thiếu và chuỗi rỗng; chưa biết quy tắc nghiệp vụ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểu dữ liệu và cấu trúc dữ liệu",
+          "url": "/learn/newbie/data-fundamentals/data-types-structures/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-01-q04",
+      "lessonId": "newbie-n05-data-types-structures",
+      "type": "SINGLE_CHOICE",
+      "content": "Hợp đồng chỉ đặt archived=false mặc định khi trường archived bị bỏ qua. Bản ghi gửi {\"archived\":null}. Nhận định nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Null phải được đổi thành false vì field này là boolean."
+        },
+        {
+          "id": "b",
+          "content": "Không thể áp dụng quy tắc mặc định đó chỉ vì giá trị là null."
+        },
+        {
+          "id": "c",
+          "content": "Trường archived có giá trị false vì null và false giống nhau."
+        },
+        {
+          "id": "d",
+          "content": "Trường archived bị bỏ qua trong lần gửi này."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Điều kiện của quy tắc là thiếu trường; lần này trường có mặt, nên cần kiểm tra quy tắc dành cho null.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểu dữ liệu và cấu trúc dữ liệu",
+          "url": "/learn/newbie/data-fundamentals/data-types-structures/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-01-q05",
+      "lessonId": "newbie-n05-data-types-structures",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng đang đối chiếu cờ active. Hai phản hồi trả false và \"false\". Khác biệt nào cần ghi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Một giá trị là boolean, một là chuỗi."
+        },
+        {
+          "id": "b",
+          "content": "Cả hai là boolean và chỉ khác kiểu hiển thị."
+        },
+        {
+          "id": "c",
+          "content": "Giá trị đầu tương đương trường bị thiếu."
+        },
+        {
+          "id": "d",
+          "content": "Cả hai là chuỗi có bốn ký tự."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Dấu nháy kép bao giá trị JSON làm nó thành chuỗi; false không có nháy kép là boolean.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểu dữ liệu và cấu trúc dữ liệu",
+          "url": "/learn/newbie/data-fundamentals/data-types-structures/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-01-q06",
+      "lessonId": "newbie-n05-data-types-structures",
+      "type": "SINGLE_CHOICE",
+      "content": "Lịch thử hiển thị 09:00 UTC+07; bản ghi cùng ngày là 02:00Z. Z chỉ UTC. Điều gì đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "09:00 UTC+07 phải được chuyển thành 16:00Z."
+        },
+        {
+          "id": "b",
+          "content": "Mỗi nơi chênh lệch thực tế đúng 7 giờ."
+        },
+        {
+          "id": "c",
+          "content": "Không được so giờ đặt lịch nếu ngày giống nhau."
+        },
+        {
+          "id": "d",
+          "content": "Hai giá trị có thể biểu diễn cùng một thời điểm."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Lấy 09:00 trừ 7 giờ được 02:00 UTC. Đây không phải sai lệch nếu màn hình dùng giờ địa phương.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểu dữ liệu và cấu trúc dữ liệu",
+          "url": "/learn/newbie/data-fundamentals/data-types-structures/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-01-q07",
+      "lessonId": "newbie-n05-data-types-structures",
+      "type": "SINGLE_CHOICE",
+      "content": "Yêu cầu: làm tròn giá hiển thị đến hai chữ số sau dấu thập phân, chữ số thứ ba từ 5 thì tăng lên. Dữ liệu gốc 19.995, màn hình 20.00. Nhận xét nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Màn hình đã bỏ phần lẻ vì phải hiển thị 19.00."
+        },
+        {
+          "id": "b",
+          "content": "Hiển thị phù hợp quy tắc đã nêu; chưa có bằng chứng giá gốc bị đổi."
+        },
+        {
+          "id": "c",
+          "content": "Hai giá trị phải giống từng chữ số vì giá là số."
+        },
+        {
+          "id": "d",
+          "content": "Giá gốc chắc chắn đã bị ghi đè thành 20."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Phần hiển thị đã làm tròn theo yêu cầu; không suy ra thay đổi lưu trữ chỉ từ giá đã trình bày.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểu dữ liệu và cấu trúc dữ liệu",
+          "url": "/learn/newbie/data-fundamentals/data-types-structures/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-01-q08",
+      "lessonId": "newbie-n05-data-types-structures",
+      "type": "SINGLE_CHOICE",
+      "content": "Giỏ trả items=[{\"code\":\"0007\",\"quantity\":0},{\"code\":\"0008\",\"quantity\":2}]. Để đối chiếu dòng 0008 sau khi danh sách sắp lại, dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Luôn lấy phần tử ở vị trí thứ hai."
+        },
+        {
+          "id": "b",
+          "content": "Dùng số lượng 2 như định danh dòng."
+        },
+        {
+          "id": "c",
+          "content": "Tìm object có code bằng 0008 rồi đọc quantity."
+        },
+        {
+          "id": "d",
+          "content": "Đọc khóa items rồi coi cả mảng là một mặt hàng."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Mảng có vị trí, nhưng thứ tự UI có thể đổi. Mã là điểm đối chiếu ổn định trong tình huống này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểu dữ liệu và cấu trúc dữ liệu",
+          "url": "/learn/newbie/data-fundamentals/data-types-structures/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-01-q09",
+      "lessonId": "newbie-n05-data-types-structures",
+      "type": "SINGLE_CHOICE",
+      "content": "Một hợp đồng phân biệt 0, chuỗi rỗng và null. Trường quantity trả số 0; cách mô tả nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Trường hiện diện và số lượng bằng 0."
+        },
+        {
+          "id": "b",
+          "content": "Không gửi số lượng vì 0 là trống."
+        },
+        {
+          "id": "c",
+          "content": "Số lượng có giá trị riêng do null quy định."
+        },
+        {
+          "id": "d",
+          "content": "Đã gửi chuỗi rỗng và UI tự hiển thị 0."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Số 0 là một giá trị số cụ thể, không phải thiếu giá trị hay không có trường.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểu dữ liệu và cấu trúc dữ liệu",
+          "url": "/learn/newbie/data-fundamentals/data-types-structures/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-01-q10",
+      "lessonId": "newbie-n05-data-types-structures",
+      "type": "SINGLE_CHOICE",
+      "content": "Đối tượng đơn hàng có orderCode và mảng items. Muốn đọc tất cả số lượng, hiểu cấu trúc thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mở items rồi đọc quantity của từng đối tượng trong mảng."
+        },
+        {
+          "id": "b",
+          "content": "Đọc orderCode và tách các chữ số làm số lượng."
+        },
+        {
+          "id": "c",
+          "content": "Coi items là một số đại diện tổng các mục."
+        },
+        {
+          "id": "d",
+          "content": "Lấy một trường quantity ở cấp ngoài rồi áp vào tất cả dòng."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Mảng items chứa một dãy đối tượng; quantity nằm trên mỗi dòng, không nằm trong mã phiếu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểu dữ liệu và cấu trúc dữ liệu",
+          "url": "/learn/newbie/data-fundamentals/data-types-structures/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n05-04-q01",
+      "lessonId": "newbie-n05-application-data-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Giỏ thử có số lượng 2, đơn giá 25.000 ₫, không phí hoặc giảm giá. Theo quy tắc nhân, dữ liệu nào là dẫn xuất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tổng 50.000 ₫."
+        },
+        {
+          "id": "b",
+          "content": "Mã nhận diện phiếu trong màn hình."
+        },
+        {
+          "id": "c",
+          "content": "Số lượng 2 người dùng nhập."
+        },
+        {
+          "id": "d",
+          "content": "Đơn giá 25.000 ₫ đã chốt."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Tổng được tính từ số lượng và đơn giá; giá trị nguồn được đưa vào phép tính.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng dữ liệu trong ứng dụng",
+          "url": "/learn/newbie/data-fundamentals/application-data-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-04-q02",
+      "lessonId": "newbie-n05-application-data-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Một mã phiếu phải có 4 ký tự; giá trị tổng tính bằng số lượng nhân đơn giá. Điều nào là kiểm tra đầu vào trong ví dụ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đọc lại danh sách bản ghi sau lưu."
+        },
+        {
+          "id": "b",
+          "content": "Từ chối mã phiếu nhập chỉ có ba ký tự."
+        },
+        {
+          "id": "c",
+          "content": "Hiển thị đơn vị tiền sau tổng."
+        },
+        {
+          "id": "d",
+          "content": "Tính tổng trước khi trình bày."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Ràng buộc độ dài kiểm tra đầu vào; công thức tổng là quy tắc xử lý nghiệp vụ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng dữ liệu trong ứng dụng",
+          "url": "/learn/newbie/data-fundamentals/application-data-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-04-q03",
+      "lessonId": "newbie-n05-application-data-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Mở lại một đơn đã tồn tại để xem chi tiết, không sửa gì. Theo CRUD, thao tác nào đang xét?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Update: cập nhật."
+        },
+        {
+          "id": "b",
+          "content": "Delete: xóa."
+        },
+        {
+          "id": "c",
+          "content": "Create: tạo."
+        },
+        {
+          "id": "d",
+          "content": "Read: đọc."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Chỉ đọc dữ liệu đã tồn tại, không tạo, sửa hay xóa bản ghi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng dữ liệu trong ứng dụng",
+          "url": "/learn/newbie/data-fundamentals/application-data-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-04-q04",
+      "lessonId": "newbie-n05-application-data-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Hợp đồng cho danh sách cập nhật trong 30 giây sau lưu. Sau 10 giây chi tiết đúng, danh sách vẫn cũ. Chọn nhận định nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kết luận lần lưu không có tác dụng."
+        },
+        {
+          "id": "b",
+          "content": "Thực hiện lại lần lưu để tăng cơ hội cập nhật."
+        },
+        {
+          "id": "c",
+          "content": "Ghi nhận khác biệt và đọc lại sau hạn đã định."
+        },
+        {
+          "id": "d",
+          "content": "Kết luận danh sách vi phạm giới hạn 30 giây ngay."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Chưa tới giới hạn của hợp đồng. Cần kiểm tra đúng bản ghi sau mốc cho phép mà không ghi lại.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng dữ liệu trong ứng dụng",
+          "url": "/learn/newbie/data-fundamentals/application-data-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-04-q05",
+      "lessonId": "newbie-n05-application-data-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiếu thử báo lưu lúc 10:30:15. Danh sách phải khớp chi tiết trong tối đa 30 giây. Lúc 10:31:00 chi tiết đúng, danh sách sai. Điều gì có thể báo?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Danh sách không khớp chi tiết sau hạn quy định cho cùng phiếu."
+        },
+        {
+          "id": "b",
+          "content": "Coi hai kết quả hợp lệ do hệ thống có thể chậm vô hạn."
+        },
+        {
+          "id": "c",
+          "content": "Chỉ ghi kiểm tra khi 10:30:20 vì gần thời điểm lưu hơn."
+        },
+        {
+          "id": "d",
+          "content": "Xác nhận lỗi cache và không cần mốc thời gian."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Đã qua 45 giây, quá giới hạn. Đây là sai lệch quan sát, chưa xác định nguyên nhân.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng dữ liệu trong ứng dụng",
+          "url": "/learn/newbie/data-fundamentals/application-data-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-04-q06",
+      "lessonId": "newbie-n05-application-data-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản ghi trả tổng 50000 và UI hiện 50.000 ₫ với cùng đơn vị VND. Thiết kế yêu cầu dấu phân cách hàng nghìn. Đánh giá gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cùng giá trị số, khác định dạng trình bày như mong đợi."
+        },
+        {
+          "id": "b",
+          "content": "Giá trị nguồn bị ghi dưới dạng phần trăm."
+        },
+        {
+          "id": "c",
+          "content": "UI tăng tổng thêm 450.000 ₫."
+        },
+        {
+          "id": "d",
+          "content": "Không thể đối chiếu vì UI có ký hiệu tiền."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Định dạng nhóm chữ số và đơn vị giúp đọc, không thay đổi giá trị trong tình huống này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng dữ liệu trong ứng dụng",
+          "url": "/learn/newbie/data-fundamentals/application-data-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-04-q07",
+      "lessonId": "newbie-n05-application-data-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Yêu cầu trang chi tiết hiển thị mã đơn, số lượng và tổng. Mã và số lượng đúng nhưng thiếu tổng. Nhận xét tập trung vào mặt nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Độ đầy đủ của thông tin hiển thị."
+        },
+        {
+          "id": "b",
+          "content": "Số lượng có giá trị không đúng."
+        },
+        {
+          "id": "c",
+          "content": "Thay đổi không tồn tại qua tải lại."
+        },
+        {
+          "id": "d",
+          "content": "Mã được ghi sai định dạng."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Một trường bắt buộc trên màn hình vắng mặt; chưa cần nói giá trị tổng sai khi chưa thấy nó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng dữ liệu trong ứng dụng",
+          "url": "/learn/newbie/data-fundamentals/application-data-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-04-q08",
+      "lessonId": "newbie-n05-application-data-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Báo đã lưu 2 món, nhưng mở lại đúng chi tiết theo điều kiện nghiệm thu thì còn 1 món. Nên ghi gì trước?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ ghi lỗi không nhất quán giữa hai tài khoản khác nhau."
+        },
+        {
+          "id": "b",
+          "content": "Khẳng định DB chắc chắn không ghi dữ liệu."
+        },
+        {
+          "id": "c",
+          "content": "Giá trị không còn sau mốc mở lại; ghi điều kiện và mã phiếu."
+        },
+        {
+          "id": "d",
+          "content": "Đổi số lượng sang 1 để xác nhận không còn khác biệt."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Bằng chứng liên quan đến việc duy trì sau mở lại; chưa biết lớp nào gây sai lệch.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng dữ liệu trong ứng dụng",
+          "url": "/learn/newbie/data-fundamentals/application-data-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-04-q09",
+      "lessonId": "newbie-n05-application-data-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Đồng đội hỏi vì sao danh sách cũ dù chi tiết đúng. Bạn chỉ có hai ảnh và không biết mốc đồng bộ. Bước phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đóng lỗi vì chi tiết đúng."
+        },
+        {
+          "id": "b",
+          "content": "Xóa dữ liệu thử để bắt đầu lại."
+        },
+        {
+          "id": "c",
+          "content": "Kết luận cache đã trả bản ghi cũ."
+        },
+        {
+          "id": "d",
+          "content": "Xác nhận cùng mã, ghi thời gian và hỏi quy tắc cập nhật danh sách."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Thiếu điều kiện kỳ vọng và bằng chứng về nguồn dữ liệu. So đúng đối tượng và thời điểm là bước ít rủi ro.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng dữ liệu trong ứng dụng",
+          "url": "/learn/newbie/data-fundamentals/application-data-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-04-q10",
+      "lessonId": "newbie-n05-application-data-flow",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn cần chia sẻ ca lệch tổng qua hai màn hình thử. Gói thông tin nào hữu ích và phù hợp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ảnh toàn bộ danh sách tài khoản thật để thêm ngữ cảnh."
+        },
+        {
+          "id": "b",
+          "content": "Mã giả lập, mốc, giá trị mong đợi/thực tế; che tên và số điện thoại."
+        },
+        {
+          "id": "c",
+          "content": "Chỉ gửi kết luận “backend sai” để ghi nhận nhanh."
+        },
+        {
+          "id": "d",
+          "content": "Mật khẩu của tài khoản thử để đồng đội xem được."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Bằng chứng nên đủ tái đối chiếu và bỏ dữ liệu cá nhân, bí mật hay suy đoán không cần thiết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Luồng dữ liệu trong ứng dụng",
+          "url": "/learn/newbie/data-fundamentals/application-data-flow/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

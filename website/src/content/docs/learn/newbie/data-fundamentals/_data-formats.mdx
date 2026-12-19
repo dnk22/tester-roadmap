@@ -1,0 +1,101 @@
+---
+kind: "lesson"
+id: "newbie-n05-data-formats"
+slug: "data-formats"
+title: "Các định dạng dữ liệu phổ biến"
+description: "So sánh JSON, XML và CSV bằng cùng một mẫu sản phẩm."
+order: 2
+moduleId: "newbie-n05"
+version: 1
+estimatedMinutes: 9
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "RFC 8259: Cấu trúc JSON"
+    url: "https://www.rfc-editor.org/rfc/rfc8259.html"
+    provider: "RFC Editor"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "XML 1.0: Phần tử và thuộc tính"
+    url: "https://www.w3.org/TR/xml/"
+    provider: "W3C"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "RFC 4180: Quy ước CSV phổ biến"
+    url: "https://www.rfc-editor.org/rfc/rfc4180.html"
+    provider: "RFC Editor"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Đọc một bản ghi ở JSON, XML và CSV.
+- Phân biệt cấu trúc văn bản với kiểu và giá trị do ứng dụng hiểu.
+- Nhận diện sai khác nội dung, cấu trúc và dấu tiếng Việt.
+
+</LearningBlock>
+
+## Một sản phẩm, ba cách ghi
+
+Khi trao đổi dữ liệu, ứng dụng thường **tuần tự hóa** (serialize): ghi cấu trúc thành một biểu diễn có thể truyền hoặc lưu. Bên đọc phải hiểu định dạng và quy ước của từng trường. Trong ba mẫu dưới đây, hợp đồng giả lập quy định mã phải giữ `0007`, tên là “Bánh mè, nhỏ”, tồn kho bằng 0 và đang mở bán là false.
+
+**JSON** dùng cặp tên/giá trị trong đối tượng, mảng cho danh sách. Chuỗi nằm trong dấu nháy kép; số, `false` và `null` là các giá trị riêng.
+
+```json
+{
+  "code": "0007",
+  "name": "Bánh mè, nhỏ",
+  "stock": 0,
+  "active": false
+}
+```
+
+**XML** dùng các phần tử có thẻ mở/đóng và có thể thêm thuộc tính trong thẻ mở. Ở đây `code` là thuộc tính; `name`, `stock` và `active` là các phần tử con. Chữ `false` trong phần tử là văn bản ở ví dụ này; cách chuyển thành boolean đến từ quy ước của hệ thống đọc.
+
+```xml
+<product code="0007">
+  <name>Bánh mè, nhỏ</name>
+  <stock>0</stock>
+  <active>false</active>
+</product>
+```
+
+**CSV** sắp trường theo cột, bản ghi theo dòng. Hàng đầu có thể là tên cột nếu bên gửi/bên đọc đã thống nhất. Với CSV phân cách bằng dấu phẩy, cặp dấu nháy kép quanh tên giữ dấu phẩy **trong cùng một ô**.
+
+```csv
+code,name,stock,active
+0007,"Bánh mè, nhỏ",0,false
+```
+
+Ba mẫu biểu diễn cùng dữ liệu nghiệp vụ vì người đọc biết `code` phải giữ như chuỗi, `stock` đọc thành số và `active` thành cờ. Việc đặt `0007` trong dấu nháy của CSV không tự đảm bảo mọi công cụ giữ kiểu chuỗi; một bảng tính vẫn có thể tự đổi thành 7. Kiểm tra nội dung tệp gốc và thiết lập nhập trước khi quy lỗi cho chức năng xuất.
+
+## Kiểm tra một lần trao đổi
+
+Mở tệp thử bằng trình xem văn bản, chọn đúng dòng theo mã sản phẩm và đối chiếu tên trường/cột, tên có dấu và giá trị. Ba triệu chứng cần ghi khác nhau:
+
+- JSON thiếu khóa `active`: thiếu trường so với hợp đồng, không phải cờ false.
+- CSV có năm ô dưới tiêu đề bốn cột vì tên chứa dấu phẩy không được bao đúng: đáng kiểm tra cấu trúc trường trước khi đọc tồn kho.
+- Tệp gốc ghi đúng “Bánh mè, nhỏ”, màn hình nhập hiện dấu sai: ghi cách mở tệp và so sánh hai nơi. Có thể kiểm tra cách giải mã ký tự, chẳng hạn UTF‑8 theo quy ước; chưa đủ để kết luận tệp gốc hỏng.
+
+Ứng dụng có thể cố ý dùng tên hoặc cấu trúc khác ở từng định dạng; kiểm tra ánh xạ đã thống nhất chứ không yêu cầu ba văn bản giống hệt nhau.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Chọn đúng vùng để đọc: tên/giá trị trong JSON, phần tử/thuộc tính trong XML, dòng/cột trong CSV.
+- Văn bản đúng không đảm bảo công cụ nhập hiểu đúng kiểu dữ liệu.
+- Đối chiếu nội dung gốc, quy tắc ánh xạ và kết quả đọc theo cùng bản ghi.
+
+</LearningBlock>

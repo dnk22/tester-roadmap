@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n05-02-q01",
+      "lessonId": "newbie-n05-data-formats",
+      "type": "SINGLE_CHOICE",
+      "content": "Một API trả {\"code\":\"0007\",\"stock\":0}. Cách đọc nào bám sát chính dữ liệu JSON?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả hai là số và code bằng 7."
+        },
+        {
+          "id": "b",
+          "content": "Code là chuỗi và stock là số 0."
+        },
+        {
+          "id": "c",
+          "content": "Stock không có giá trị vì số lượng bằng 0."
+        },
+        {
+          "id": "d",
+          "content": "Cả hai là chuỗi vì phản hồi là văn bản."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "JSON là biểu diễn văn bản nhưng dấu nháy làm code thành chuỗi, còn 0 là số trong dữ liệu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các định dạng dữ liệu phổ biến",
+          "url": "/learn/newbie/data-fundamentals/data-formats/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-02-q02",
+      "lessonId": "newbie-n05-data-formats",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong <product code=\"0007\"><stock>0</stock></product>, code nằm ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thuộc tính của phần tử product."
+        },
+        {
+          "id": "b",
+          "content": "Một hàng tiêu đề CSV nằm trong product."
+        },
+        {
+          "id": "c",
+          "content": "Giá trị văn bản của phần tử stock."
+        },
+        {
+          "id": "d",
+          "content": "Tên phần tử con thứ nhất."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Code được đặt trong thẻ mở product dưới dạng tên thuộc tính và giá trị.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các định dạng dữ liệu phổ biến",
+          "url": "/learn/newbie/data-fundamentals/data-formats/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-02-q03",
+      "lessonId": "newbie-n05-data-formats",
+      "type": "SINGLE_CHOICE",
+      "content": "CSV có tiêu đề code,name,stock và dòng 0007,Trà, chanh,0. Không dùng dấu nháy. Triệu chứng nào đáng kiểm tra trước?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cột stock đổi kiểu vì dấu tiếng Việt."
+        },
+        {
+          "id": "b",
+          "content": "Dòng bị tách thành bốn trường vì dấu phẩy trong tên."
+        },
+        {
+          "id": "c",
+          "content": "CSV báo trường code không có tiêu đề."
+        },
+        {
+          "id": "d",
+          "content": "Tên và mã bị gộp vì mã có số 0 đầu."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Theo quy ước phân cách dấu phẩy, tên có dấu phẩy cần được bao đúng để còn là một trường.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các định dạng dữ liệu phổ biến",
+          "url": "/learn/newbie/data-fundamentals/data-formats/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-02-q04",
+      "lessonId": "newbie-n05-data-formats",
+      "type": "SINGLE_CHOICE",
+      "content": "Dòng CSV là 0007,\"Trà, chanh\",0 theo quy ước phân cách dấu phẩy. Ô thứ hai là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "chanh"
+        },
+        {
+          "id": "b",
+          "content": "Trà, chanh"
+        },
+        {
+          "id": "c",
+          "content": "0"
+        },
+        {
+          "id": "d",
+          "content": "Trà"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Cặp dấu nháy giữ dấu phẩy bên trong giá trị của trường tên.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các định dạng dữ liệu phổ biến",
+          "url": "/learn/newbie/data-fundamentals/data-formats/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-02-q05",
+      "lessonId": "newbie-n05-data-formats",
+      "type": "SINGLE_CHOICE",
+      "content": "Tệp CSV gốc vẫn ghi 0007. Sau khi mở bằng bảng tính, ô lại hiện 7. Bằng chứng nào còn cần trước khi kết luận chức năng xuất làm mất số 0?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi lỗi đổi múi giờ vì hai màn hình khác nhau."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ chụp ảnh bảng tính, bỏ qua dữ liệu gốc."
+        },
+        {
+          "id": "c",
+          "content": "Xuất lại và đổi mã sang 7 để làm hai nơi trùng."
+        },
+        {
+          "id": "d",
+          "content": "Đối chiếu tệp gốc với cách công cụ nhận kiểu lúc nhập."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Tệp gốc giữ mã; công cụ mở có thể tự chuyển kiểu. Cần xác định nơi sai khác xuất hiện.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các định dạng dữ liệu phổ biến",
+          "url": "/learn/newbie/data-fundamentals/data-formats/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-02-q06",
+      "lessonId": "newbie-n05-data-formats",
+      "type": "SINGLE_CHOICE",
+      "content": "Hợp đồng yêu cầu khóa active có giá trị false. Phản hồi JSON chỉ có {\"code\":\"0007\",\"stock\":0}. Kết quả nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Active thuộc giá trị mặc định vì không có khóa."
+        },
+        {
+          "id": "b",
+          "content": "JSON sai cú pháp nên không đọc được mã."
+        },
+        {
+          "id": "c",
+          "content": "Thiếu trường active; chưa quan sát được giá trị false."
+        },
+        {
+          "id": "d",
+          "content": "Active bằng false vì stock là 0."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Sự hiện diện và giá trị của từng trường được đối chiếu riêng; vắng khóa không đồng nghĩa false.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các định dạng dữ liệu phổ biến",
+          "url": "/learn/newbie/data-fundamentals/data-formats/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-02-q07",
+      "lessonId": "newbie-n05-data-formats",
+      "type": "SINGLE_CHOICE",
+      "content": "XML có <stock>0</stock> và JSON có \"stock\":0. Điều kiện nào cho phép hiểu cả hai là tồn kho số 0?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tên phần tử XML viết chữ thường."
+        },
+        {
+          "id": "b",
+          "content": "Hợp đồng ánh xạ nội dung XML của stock thành số."
+        },
+        {
+          "id": "c",
+          "content": "Cả XML lẫn JSON đều tự suy kiểu theo tên stock."
+        },
+        {
+          "id": "d",
+          "content": "Có dấu nháy quanh số 0 trong CSV tương ứng."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "XML ở đây chứa văn bản; hợp đồng cho biết cách diễn giải thành một số trong mô hình dữ liệu ứng dụng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các định dạng dữ liệu phổ biến",
+          "url": "/learn/newbie/data-fundamentals/data-formats/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-02-q08",
+      "lessonId": "newbie-n05-data-formats",
+      "type": "SINGLE_CHOICE",
+      "content": "Tệp gốc có tên “Bánh mè”; trang xem sau nhập lại không hiển thị đúng dấu. Nên ghi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kết luận database mất dấu ngay sau khi nhìn trang."
+        },
+        {
+          "id": "b",
+          "content": "Cột tồn kho bị đổi vì tên chứa ký tự có dấu."
+        },
+        {
+          "id": "c",
+          "content": "Tệp gốc sai vì tiếng Việt không có trong CSV."
+        },
+        {
+          "id": "d",
+          "content": "Tên gốc, cách mở/nhập và chữ thực tế hiện; kiểm tra quy ước mã hóa."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "So hai điểm quan sát và kiểm tra giả thuyết giải mã; chưa đủ bằng chứng quy nguồn lỗi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các định dạng dữ liệu phổ biến",
+          "url": "/learn/newbie/data-fundamentals/data-formats/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-02-q09",
+      "lessonId": "newbie-n05-data-formats",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhà cung cấp gửi CSV không có tiêu đề nhưng hợp đồng xác định vị trí từng trường. Khi dòng đầu là 0007,Bánh mè,0, đọc thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Coi tên sản phẩm là tên cột thứ hai."
+        },
+        {
+          "id": "b",
+          "content": "Từ chối chỉ vì không có tên cột."
+        },
+        {
+          "id": "c",
+          "content": "Đọc đó là bản ghi theo thứ tự cột hợp đồng định nghĩa."
+        },
+        {
+          "id": "d",
+          "content": "Bỏ bản ghi đầu vì CSV luôn có hàng tiêu đề."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "CSV có thể không có tiêu đề; dùng quy ước đã thống nhất để xác định bản ghi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các định dạng dữ liệu phổ biến",
+          "url": "/learn/newbie/data-fundamentals/data-formats/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-02-q10",
+      "lessonId": "newbie-n05-data-formats",
+      "type": "SINGLE_CHOICE",
+      "content": "Ba tệp biểu diễn cùng sản phẩm, nhưng XML đặt mã trong thuộc tính, JSON dùng khóa code, CSV dùng cột đầu. Nên kiểm tra điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đổi mọi mã về số rồi mới so."
+        },
+        {
+          "id": "b",
+          "content": "Văn bản ba định dạng phải giống từng ký tự."
+        },
+        {
+          "id": "c",
+          "content": "Chỉ kiểm tra số dòng; các cấu trúc khác nhau không đối chiếu được."
+        },
+        {
+          "id": "d",
+          "content": "Mỗi vị trí có ánh xạ đúng mã và giữ đủ ký tự."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Cùng ý nghĩa không cần cùng cấu trúc. Dùng ánh xạ hợp đồng thay vì so toàn bộ biểu diễn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các định dạng dữ liệu phổ biến",
+          "url": "/learn/newbie/data-fundamentals/data-formats/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

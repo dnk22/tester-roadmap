@@ -1,0 +1,82 @@
+---
+kind: "lesson"
+id: "newbie-n05-database-storage"
+slug: "database-storage"
+title: "Cơ sở dữ liệu và lưu trữ"
+description: "Đọc bảng, khóa và quan hệ từ dữ liệu thử mà không cần truy cập DB."
+order: 3
+moduleId: "newbie-n05"
+version: 1
+estimatedMinutes: 9
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "PostgreSQL: Ràng buộc và khóa"
+    url: "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    provider: "PostgreSQL"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "MongoDB: Mô hình dữ liệu tài liệu"
+    url: "https://www.mongodb.com/docs/manual/data-modeling/"
+    provider: "MongoDB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Giải thích vai trò của cơ sở dữ liệu và hệ quản trị.
+- Đọc khóa chính, khóa ngoại và ba kiểu quan hệ thường gặp.
+- Phân biệt duy trì qua tải lại với bằng chứng về cơ chế lưu.
+
+</LearningBlock>
+
+## Tại sao thông tin khách không cần lặp ở từng đơn?
+
+**Cơ sở dữ liệu** là tập dữ liệu được tổ chức. **Hệ quản trị cơ sở dữ liệu** (DBMS) là phần mềm giúp ứng dụng ghi, truy vấn và áp dụng các ràng buộc đã khai báo. Mô hình **quan hệ** tổ chức dữ liệu thành bảng; mỗi dòng là một bản ghi, mỗi cột mô tả thuộc tính. Một số hệ phi quan hệ lưu **tài liệu** có cấu trúc lồng nhau. Việc chọn mô hình không làm mất đi yêu cầu nhận diện bản ghi hay giữ dữ liệu nhất quán.
+
+Ở ứng dụng đặt hàng giả lập, thông tin khách nằm ở bảng Khách. Bảng Đơn chỉ cần giữ mã khách để liên kết:
+
+| Bảng Khách: mã khách | Tên hiển thị |
+| -------------------- | ------------ |
+| K01                  | Khách thử A  |
+| K02                  | Khách thử B  |
+
+| Bảng Đơn: mã đơn | Mã khách |
+| ---------------- | -------- |
+| D10              | K01      |
+| D11              | K01      |
+| D12              | K02      |
+
+`Khách (K01) → Đơn (D10, D11)` là quan hệ một-nhiều. **Khóa chính** nhận diện duy nhất một dòng và không nhận giá trị null; ở đây mã đơn là khóa chính của bảng Đơn. **Khóa ngoại** liên kết với khóa hợp lệ của bảng đích; mã khách của Đơn tham chiếu mã khách của Khách. Nếu quy định mã khách là khóa ngoại bắt buộc, không chấp nhận một đơn mới trỏ tới K99 khi không có khách đó. “Bắt buộc” và “tham chiếu hợp lệ” là hai điều kiện khác nhau; một khóa ngoại có thể được phép null theo thiết kế.
+
+| Quan hệ     | Cách đọc trong ví dụ                                                                                                  |
+| ----------- | --------------------------------------------------------------------------------------------------------------------- |
+| Một-một     | Một khách có tối đa một hồ sơ cài đặt; một hồ sơ thuộc một khách.                                                     |
+| Một-nhiều   | Một khách có nhiều đơn; mỗi đơn thuộc một khách trong mô hình này.                                                    |
+| Nhiều-nhiều | Một đơn có nhiều sản phẩm, một sản phẩm xuất hiện ở nhiều đơn. Bảng Dòng đơn nối mã đơn và mã sản phẩm, kèm số lượng. |
+
+Ràng buộc duy nhất, bắt buộc và tham chiếu giúp bảo vệ các quy tắc khác nhau. Hai khách có thể trùng tên hiển thị mà vẫn là hai người nếu có hai mã khác nhau. Không suy ra tất cả cột phải có giá trị hoặc tên phải duy nhất.
+
+## Dữ liệu tồn tại qua mốc nào?
+
+Ô đang gõ có thể chỉ nằm trong trạng thái của trang; tải lại có thể mất. Bản nháp có thể được lưu bền ở trình duyệt hoặc bên máy chủ tùy thiết kế. Thấy bản nháp xuất hiện lại khi tải lại trong cùng trình duyệt chỉ chứng minh nó còn qua mốc đó, không chỉ ra nơi lưu. Đơn đã lưu có thể hiện ở thiết bị khác nếu hai nơi dùng cùng tài khoản thử, cùng môi trường và dữ liệu được đồng bộ theo hợp đồng. Đổi trình duyệt không phải phép thử luôn áp dụng được.
+
+Khi được phân công kiểm thử danh sách đơn, đối chiếu D10 với K01 qua chi tiết đơn và danh sách của khách trong môi trường thử. Nếu hai màn hình gắn hai mã khách khác nhau, lưu lại mã đơn và mã khách trên từng màn hình. Không cần chạy SQL, mở database thật hay sửa bản ghi để chứng minh sai lệch quan sát được.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- DBMS quản lý cách đọc/ghi; bảng và khóa giúp nối thông tin đúng bản ghi.
+- Khóa chính, trường bắt buộc, duy nhất và khóa ngoại bảo vệ các điều kiện khác nhau.
+- Qua được một lần tải lại không chứng minh dữ liệu nằm ở database máy chủ.
+
+</LearningBlock>

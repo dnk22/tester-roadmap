@@ -1,0 +1,91 @@
+---
+kind: "lesson"
+id: "newbie-n05-data-types-structures"
+slug: "data-types-structures"
+title: "Kiểu dữ liệu và cấu trúc dữ liệu"
+description: "Đọc kiểu, giá trị và cấu trúc thay vì chỉ nhìn định dạng hiển thị."
+order: 1
+moduleId: "newbie-n05"
+version: 1
+estimatedMinutes: 9
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "RFC 8259: Cấu trúc JSON"
+    url: "https://www.rfc-editor.org/rfc/rfc8259.html"
+    provider: "RFC Editor"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "RFC 3339: Ngày giờ và độ lệch UTC"
+    url: "https://www.rfc-editor.org/rfc/rfc3339.html"
+    provider: "RFC Editor"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Nhận biết kiểu dữ liệu thường gặp và phân biệt các trạng thái có vẻ giống nhau.
+- Đọc đối tượng, danh sách và dữ liệu lồng nhau.
+- Đối chiếu giá trị với cách hiển thị theo hợp đồng của trường.
+
+</LearningBlock>
+
+## Trước khi đọc giá trị, hỏi trường này dùng để làm gì
+
+**Kiểu dữ liệu** cho biết hệ thống hiểu giá trị theo cách nào và có thể làm gì với nó. Số lượng 7 có thể dùng để cộng, còn mã hàng `"0007"` dùng để tìm đúng mặt hàng. Mã và số điện thoại thường hợp lý hơn dưới dạng chuỗi nếu hợp đồng cần giữ số 0 đầu hoặc dấu cộng. Đây là quyết định theo ý nghĩa, không phải cứ thấy chữ số là ép thành số.
+
+| Dữ liệu                | Cách đọc và điều cần giữ                                                                                         |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Chuỗi văn bản (string) | `"0007"` có bốn ký tự; phải giữ nguyên nếu đó là mã.                                                             |
+| Số nguyên (integer)    | `7` biểu diễn số lượng nguyên. Không suy ra trường nào cũng cho nhập số âm.                                      |
+| Số có phần thập phân   | Giá `19.995` và số hiển thị `20.00` có thể khác nếu có quy tắc làm tròn; kiểm tra quy tắc và điểm áp dụng trước. |
+| Luận lý (boolean)      | `true` hoặc `false`; chuỗi `"false"` không phải giá trị luận lý `false`.                                         |
+| Ngày, giờ, ngày-giờ    | `2026-12-19` là ngày; `09:00` là giờ; `2026-12-19T09:00:00+07:00` kèm thông tin độ lệch múi giờ.                 |
+
+Chẳng hạn `2026-12-19T09:00:00+07:00` và `2026-12-19T02:00:00Z` chỉ cùng một thời điểm: `Z` chỉ UTC. Không tự đổi một ngày sinh thuần túy sang giờ địa phương như thể đó là mốc thời gian. Màn hình cũng có thể hiện `19/12/2026` thay cho `2026-12-19` mà ngày vẫn giữ nguyên.
+
+## Có tên trường không có nghĩa là đã có giá trị cần dùng
+
+| Mẫu quan sát         | Có thể khẳng định điều gì?                                                   |
+| -------------------- | ---------------------------------------------------------------------------- |
+| `"note": null`       | Trường hiện diện, giá trị là null. Ý nghĩa nghiệp vụ do hợp đồng định nghĩa. |
+| `"note": ""`         | Trường hiện diện và chứa chuỗi độ dài 0.                                     |
+| Không có khóa `note` | Trường không xuất hiện trong mẫu đang đọc.                                   |
+| `"quantity": 0`      | Có một giá trị số bằng 0.                                                    |
+| `"archived": false`  | Có một giá trị luận lý sai.                                                  |
+
+**Mặc định** là giá trị do quy tắc chọn khi có điều kiện cụ thể, chẳng hạn tạo phiếu mà không gửi `archived` thì hệ thống đặt `false`. Không thể suy ra gửi rõ `null` cũng được xử lý giống như bỏ trường. Khi test, ghi đúng mẫu đầu vào thay vì ghi chung là “để trống”.
+
+## Đọc từ ngoài vào trong
+
+Một **đối tượng** (object) gom thông tin theo tên trường. Một **mảng** (array) là dãy các phần tử có thứ tự. Chúng có thể lồng nhau:
+
+```json
+{
+  "orderCode": "0072",
+  "items": [
+    { "productCode": "0007", "quantity": 0 },
+    { "productCode": "0008", "quantity": 2 }
+  ]
+}
+```
+
+Ở đây `orderCode` là mã phiếu, `items` chứa hai dòng; đối tượng có mã `0007` có số lượng 0. Dùng mã để xác định dòng nếu UI có thể sắp lại. Trong môi trường thử, nếu xuất dữ liệu từ một phiếu có mã `0072` và tệp ghi `72`, hãy ghi hai giá trị, cùng phiếu và quy tắc giữ mã. Chưa biết bước nào làm mất hai số 0.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Ý nghĩa của trường quyết định cách đọc, không phải nhìn thấy chữ số hay dấu trích dẫn trên giao diện.
+- Null, thiếu trường, chuỗi rỗng, số 0, false và mặc định không thay thế nhau.
+- Đối chiếu đúng đối tượng, tên trường, giá trị và quy tắc định dạng.
+
+</LearningBlock>
