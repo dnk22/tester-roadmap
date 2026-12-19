@@ -1,0 +1,86 @@
+---
+kind: "lesson"
+id: "newbie-n07-agile-adaptive-development"
+slug: "agile-adaptive-development"
+title: "Agile và phát triển phần mềm thích ứng"
+description: "Đọc vòng phản hồi Agile và phân biệt lặp cải tiến với thêm phần sử dụng được."
+order: 3
+moduleId: "newbie-n07"
+version: 1
+estimatedMinutes: 13
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "Tuyên ngôn phát triển phần mềm linh hoạt"
+    provider: "Agile Manifesto"
+    url: "https://agilemanifesto.org/"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "Các nguyên tắc đứng sau Tuyên ngôn Agile"
+    provider: "Agile Manifesto"
+    url: "https://agilemanifesto.org/principles.html"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "ISTQB CTFL v4.0.1: Vòng đời phát triển và kiểm thử"
+    provider: "ISTQB"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=25"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Giải thích vì sao nhóm dùng vòng phản hồi ngắn khi nhu cầu chưa chắc chắn.
+- Phân biệt iterative với incremental qua thay đổi thật của tính năng.
+- So sánh các cách phát triển theo điều kiện, không đồng nhất Agile với thiếu kế hoạch hay Scrum.
+
+</LearningBlock>
+
+## Chưa thể biết hết trước khi người dùng thử
+
+Nhóm bán hàng dự định hiện tiền giao ở cuối trang thanh toán. Họ chỉ biết khá chắc rằng khách cần thấy tổng chi phí; chưa biết khách muốn thấy ở giỏ hay ở bước thanh toán. Thay vì quyết mọi chi tiết trước, nhóm có thể đưa một phương án nhỏ để dùng thử, quan sát việc khách còn bỏ giỏ hay không và chỉnh bước tiếp theo. Đây là một cách ứng dụng tư duy **Agile**: thu ngắn khoảng từ quyết định đến phản hồi, để còn kịp điều chỉnh.
+
+[Tuyên ngôn Agile](https://agilemanifesto.org/) ưu tiên giao tiếp, phần mềm hoạt động, hợp tác với khách hàng và thích ứng với thay đổi khi phải cân nhắc giữa hai phía. Không có nghĩa bỏ quy trình, tài liệu, thỏa thuận hay kế hoạch. Ví dụ nhóm vẫn duy trì quy tắc phí thành văn bản, chỉ không xem bản kế hoạch cũ quan trọng hơn bằng chứng mới. [Các nguyên tắc Agile](https://agilemanifesto.org/principles.html) coi phần mềm hoạt động là thước đo tiến độ chính: nhiều việc được cập nhật trạng thái chưa chứng minh khách dùng được.
+
+## Hai câu hỏi khác nhau về một lần thay đổi
+
+**Lặp để cải tiến (iterative):** có quay lại xem/sửa điều đã làm theo phản hồi không?
+
+**Tăng dần (incremental):** phiên bản có thêm phần sử dụng được nào so với khả năng đã có không?
+
+| Thay đổi của cửa hàng giả lập                                                                                   | Điều vừa xảy ra                                                                     | Cách gọi trong ví dụ                                   |
+| --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Bản đầu cho khách xem phí giao khu A ngay trong giỏ.                                                            | Có khả năng mới dùng được mà trước đó chưa có.                                      | Thêm một phần tăng dần.                                |
+| Sau phản hồi, đưa dòng phí từ dưới nút Đặt lên trước nút và đổi lời nhắc. Không thêm khu vực hay hành động mới. | Quay lại cải tiến khả năng đang có.                                                 | Lặp để cải tiến.                                       |
+| Tiếp theo sửa dòng phí khó đọc, đồng thời hỗ trợ khách khu B xem phí theo cùng luồng.                           | Vừa cải tiến phần đang có, vừa bổ sung một khả năng cho nhóm khách mới.             | Có cả hai.                                             |
+| Hoàn tất một phần công việc nội bộ nhưng khách vẫn không thể xem phí.                                           | Nhóm có đầu ra kỹ thuật, nhưng chưa có phần tăng dần dùng được theo mục tiêu ví dụ. | Không đo tiến độ sử dụng chỉ bằng số việc đã hoàn tất. |
+
+Hai khái niệm có thể đi cùng nhưng không thay thế nhau. “Làm hai lượt” không tự đảm bảo mỗi lượt có phần dùng được; “thêm hai khả năng” không tự nói nhóm đã sửa gì theo phản hồi. Ở một dự án có nhiều ràng buộc, phần dùng được có thể chưa được phát hành cho công chúng; **dùng được** và **đã mở cho khách** khác nhau.
+
+## Một vòng phản hồi cần có quyết định và kiểm tra lại
+
+Ở bản đầu, khách khu A báo “thấy 0 ₫, tưởng miễn phí”. Nhóm xác nhận phản hồi đến từ trạng thái chưa chọn khu vực và quyết định đổi thành lời nhắc “Chọn khu vực để xem phí”. Sau đổi, tester kiểm tra trạng thái chưa chọn **và** khi đã chọn A, vì sửa lời nhắc không được làm mất con số hợp lệ. Nếu yêu cầu mới khác kỳ vọng cũ, ghi rõ ở bản nào quy tắc có hiệu lực. Đây là một vòng **quan sát → học → điều chỉnh → quan sát lại**, không chỉ là dời việc trên bảng.
+
+Nhóm có thể điều chỉnh kế hoạch sớm khi phản hồi rẻ và có thật, nhưng thay đổi cũng có chi phí và ràng buộc: tích hợp với dịch vụ ngoài, cam kết thời điểm hoặc phần phải kiểm tra trước khi bàn giao. Cách tuần tự giúp chốt mốc rõ hơn trong bối cảnh khá ổn định; cách thích ứng giúp học trước khi đầu tư quá nhiều vào một giả định chưa chắc. Không có cách nào tự bảo đảm chất lượng. Cả hai vẫn cần mục tiêu rõ, bằng chứng và người quyết định thay đổi.
+
+**Agile không phải Scrum.** Scrum là một khung cụ thể để tổ chức vòng làm việc; tư duy thích ứng có thể được thực hiện bằng cách khác. Ngược lại, việc đặt tên các cuộc họp theo Scrum không chứng minh nhóm thu thập phản hồi hay thực sự điều chỉnh.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Agile ưu tiên phản hồi và thích ứng, không loại bỏ kế hoạch, tài liệu hay chất lượng.
+- Iterative hỏi phần nào được tinh chỉnh; incremental hỏi khả năng dùng được nào được thêm.
+- Ghi phản hồi, quyết định, phiên bản áp dụng và bằng chứng kiểm tra lại.
+
+</LearningBlock>

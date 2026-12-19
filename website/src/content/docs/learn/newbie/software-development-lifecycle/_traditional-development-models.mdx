@@ -1,0 +1,79 @@
+---
+kind: "lesson"
+id: "newbie-n07-traditional-development-models"
+slug: "traditional-development-models"
+title: "Các mô hình phát triển phần mềm truyền thống"
+description: "Phân biệt mô hình tuần tự và cách V-Model nối đầu ra phát triển với bằng chứng kiểm tra."
+order: 2
+moduleId: "newbie-n07"
+version: 1
+estimatedMinutes: 13
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "ISTQB CTFL v4.0.1: Vòng đời phát triển và kiểm thử"
+    provider: "ISTQB"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=25"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "Winston W. Royce: Managing the Development of Large Software Systems"
+    provider: "IEEE WESCON"
+    url: "https://holub.com/goodies/royce.waterfall.pdf"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Giải thích Waterfall và lý do dùng mốc bàn giao.
+- Đọc tương ứng hai nhánh của V-Model ở mức mục đích.
+- Nhận diện tác động của yêu cầu đổi mà không suy ra quy trình cứng nhắc.
+
+</LearningBlock>
+
+## Kế hoạch theo mốc có ích khi nào?
+
+**Waterfall** là cách mô tả tuần tự: các chặng lớn như yêu cầu, thiết kế, hiện thực và kiểm thử thường được lập kế hoạch để một đầu ra được dùng làm đầu vào cho chặng sau. Thí dụ đội làm báo cáo tháng cần thống nhất định dạng và thời điểm chốt trước khi xây màn xuất báo cáo. Một mốc ký nhận giúp mọi người biết đang dựa vào bộ quy tắc nào và theo dõi thay đổi.
+
+Mô hình này không có nghĩa mọi dự án cấm phản hồi, cấm quay lại hay không cho tester đọc tài liệu trước. Bài viết gốc của Royce mô tả rủi ro nếu học được các vấn đề quan trọng quá muộn, đồng thời nêu cách bổ sung phản hồi và giảm rủi ro. Bản vẽ tuần tự dùng để học không phải bằng chứng về quy trình thực tế của một công ty.
+
+| Điều kiện                                                | Lợi ích hoặc chi phí có thể gặp                                                                                                   |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Quy tắc tương đối ổn định, phía nhận đầu ra cần mốc rõ.  | Dễ chỉ ra phiên bản tài liệu, mốc bàn giao và kỳ vọng tại từng điểm.                                                              |
+| Khó biết trước người dùng cần gì, thay đổi thường xuyên. | Một quyết định đổi muộn có thể ảnh hưởng nhiều đầu ra đã dựa vào nó. Cần xem lại phạm vi và kế hoạch thay vì coi thay đổi bị cấm. |
+| Chỉ đánh giá sản phẩm chạy được rất muộn.                | Phát hiện chênh lệch giữa thiết kế và sử dụng thực tế muộn, tốn công sửa hơn. Đọc/chất vấn yêu cầu sớm giảm một phần rủi ro.      |
+
+## Đọc hai nhánh của V-Model
+
+**V-Model** nhấn mạnh sự tương ứng giữa những gì nhóm định nghĩa và bằng chứng dùng để kiểm tra. Hình dung nhánh trái đi từ ý định rộng tới quyết định chi tiết, đáy là hiện thực; nhánh phải tập hợp bằng chứng từ phần đã hiện thực cho tới hành vi người dùng cần. Đường ngang trong bản vẽ dùng để hỏi **kiểm tra này dựa trên đầu ra nào?**, không phải buộc diễn ra cùng ngày.
+
+| Đầu ra ở phía định nghĩa                                              | Câu hỏi để lên kế hoạch bằng chứng                                                  |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Nhu cầu và yêu cầu báo cáo: chi nhánh đã chọn phải xuất đúng dữ liệu. | Người dùng có nhận được báo cáo đáp ứng đúng phạm vi đã thống nhất không?           |
+| Thiết kế phối hợp giữa màn chọn chi nhánh và phần tạo báo cáo.        | Khi người dùng chọn Bắc, các phần phối hợp có giữ đúng giá trị Bắc qua luồng không? |
+| Quy tắc chi tiết chọn những dòng thuộc kỳ báo cáo.                    | Phần lọc có thực hiện đúng quy tắc chọn kỳ đã nêu không?                            |
+
+Các cặp trên là ví dụ về **mục đích bằng chứng**, không phải danh mục bắt buộc các cấp độ kiểm thử; các cấp độ và kỹ thuật thuộc phần Foundation. Chuẩn bị điểm kiểm tra yêu cầu từ sớm khác với thực thi thao tác trên chương trình chưa tồn tại. Có thể chuẩn bị trước câu hỏi, dữ liệu và tiêu chí; bản chạy đến sau mới cho số liệu quan sát thật.
+
+## Khi báo cáo đổi sau khi nhóm đã làm một phần
+
+Yêu cầu R1 ghi chỉ xuất chi nhánh hiện chọn. R2 thêm tùy chọn xuất mọi chi nhánh mà người dùng có quyền. Cách xử lý không phải bỏ hết R1 hay ghi “Waterfall không cho đổi”. Lập danh sách phần bị ảnh hưởng: thiết kế tùy chọn, dữ liệu thử, điều kiện quyền và kiểm tra xem lựa chọn chi nhánh hiện tại vẫn đúng. Giữ kỳ vọng R1 cho bằng chứng cũ; kiểm tra bản mới dựa theo R2 khi R2 có hiệu lực. Không tự đưa R2 vào một ca đang đối chiếu bản R1 nếu chưa xác nhận phạm vi.
+
+**Chọn cách đọc theo mục đích:** Khi hỏi “mốc nào xác nhận tài liệu được dùng tiếp?”, đọc khía cạnh tuần tự. Khi hỏi “bằng chứng này dựa vào yêu cầu/thiết kế nào?”, đọc khía cạnh tương ứng trong V-Model. Một dự án có thể dùng mốc bàn giao rõ đồng thời chuẩn bị bằng chứng sớm; hai cách nhìn không làm cho bản thử tự động đạt chất lượng.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Waterfall đặt trọng tâm vào tổ chức tuần tự và các mốc bàn giao; thay đổi vẫn có thể được xử lý.
+- V-Model nhấn mạnh liên hệ giữa mục tiêu/đầu ra phát triển và bằng chứng kiểm tra.
+- Chuẩn bị tiêu chí sớm không có nghĩa đã chạy kiểm thử; giữ đúng phiên bản khi yêu cầu đổi.
+
+</LearningBlock>

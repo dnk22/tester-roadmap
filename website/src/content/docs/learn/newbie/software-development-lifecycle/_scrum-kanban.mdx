@@ -1,0 +1,95 @@
+---
+kind: "lesson"
+id: "newbie-n07-scrum-kanban"
+slug: "scrum-kanban"
+title: "Scrum và Kanban trong dự án phần mềm"
+description: "Đọc mục tiêu Sprint và giới hạn công việc đang dở qua một tình huống bàn giao giả lập."
+order: 4
+moduleId: "newbie-n07"
+version: 1
+estimatedMinutes: 15
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "Scrum Guide 2020: Sự kiện, hiện vật và cam kết"
+    provider: "Scrum Guides"
+    url: "https://scrumguides.org/scrum-guide.html"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "The Kanban Guide, ấn bản tháng 5/2025"
+    provider: "Kanban Guides"
+    url: "https://kanbanguides.org/the-kanban-guide/2025.5/"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Nối mục tiêu Sprint với Product Backlog, Sprint Backlog, Increment và các sự kiện Scrum.
+- Giải thích WIP theo điểm bắt đầu/kết thúc và dùng giới hạn để đọc luồng Kanban.
+- Đọc bảng tình huống, chỉ ra bước nên làm tiếp và phân biệt bằng chứng với giả thuyết.
+
+</LearningBlock>
+
+## Scrum: một mục tiêu ngắn hạn để cả nhóm cùng nhìn
+
+Scrum là khung vận hành để nhóm làm việc trên vấn đề phức tạp và thường xuyên kiểm tra, thích ứng. **Sprint** là nhịp làm việc có độ dài cố định, tối đa một tháng theo [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html). Sprint là khung thời gian bao các sự kiện dưới đây, không chỉ là thời gian lập trình. Ví dụ mục tiêu của Sprint là để khách biết phí khu A trước khi đặt đơn; mục tiêu định hướng việc chọn và điều chỉnh công việc.
+
+| Hiện vật        | Cách đọc trong dự án giả lập                                                                                                                                                                                     |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product Backlog | Danh sách có thứ tự của những gì có thể cần để cải thiện sản phẩm: phí khu A, thông báo chưa chọn, hỗ trợ khu B. Không phải mọi mục đều thuộc Sprint này.                                                        |
+| Sprint Backlog  | Mục tiêu Sprint, các mục đã chọn và kế hoạch để thực hiện. Có thể cập nhật khi nhóm học thêm mà vẫn bảo vệ mục tiêu Sprint.                                                                                      |
+| Increment       | Phần tăng dần dùng được, tích hợp với những phần đã có và đáp ứng **Definition of Done** (định nghĩa chung về hoàn thành). Đánh dấu một phiếu việc “Done” không tự chứng minh các yêu cầu chất lượng đã đáp ứng. |
+
+Product Owner chịu trách nhiệm tối đa hóa giá trị và quản lý Product Backlog hiệu quả; Developers xây dựng Increment dùng được và lập kế hoạch việc Sprint; Scrum Master hỗ trợ Scrum được hiểu và thực hiện đúng, không phải người giao việc hằng ngày. “Developers” trong Scrum là trách nhiệm của những người góp phần tạo Increment, không chỉ người viết mã. Tester có thể cùng hỏi quy tắc, kiểm tra bản tích hợp và cập nhật bằng chứng. N08 sẽ giải thích vai trò thực tế trong tổ chức.
+
+| Sự kiện              | Điều được kiểm tra hoặc quyết định                                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Sprint Planning      | Vì sao Sprint có giá trị, làm gì, và dự kiến làm thế nào.                                                                                                                |
+| Daily Scrum          | Developers nhìn tiến độ hướng tới mục tiêu và điều chỉnh kế hoạch sắp tới; không chỉ báo cáo trạng thái cho quản lý.                                                     |
+| Sprint Review        | Scrum Team và bên liên quan xem kết quả, bối cảnh đã đổi và việc cần thích ứng tiếp. Không chỉ trình chiếu và không phải cổng bắt buộc mới được phát hành một Increment. |
+| Sprint Retrospective | Scrum Team xem cách phối hợp, công cụ và chất lượng để chọn cải tiến cho việc làm sau.                                                                                   |
+
+Một phần đáp ứng Definition of Done có thể được bàn giao trước Sprint Review nếu quy định sản phẩm cho phép. Một mục chưa đạt không thành Increment chỉ vì cuối Sprint nhóm có thể trình diễn một phần màn hình. Tách **mục tiêu**, **bằng chứng hoàn thành** và **thời điểm phát hành**.
+
+## Kanban: tối ưu dòng việc chứ không chỉ vẽ cột
+
+Kanban giúp làm rõ cách việc đi qua hệ thống: **trực quan hóa luồng**, **chủ động quản lý các việc trong luồng**, và **cải tiến luồng**. Theo [The Kanban Guide, tháng 5/2025](https://kanbanguides.org/the-kanban-guide/2025.5/), nhóm định nghĩa điều kiện bắt đầu/kết thúc, các trạng thái, chính sách xử lý và cách kiểm soát số việc đang dở. **WIP (work in progress)** là phần đã bắt đầu mà chưa hoàn tất theo định nghĩa của luồng, kể cả việc đang bị chặn. Việc chưa bắt đầu và việc đã kết thúc không tính vào WIP của luồng đó.
+
+Một bảng chia cột “Chờ / Đang làm / Đã xong” có thể giúp nhìn, nhưng chưa đủ nếu không kiểm soát việc đang dở hay quan sát để cải tiến. Khi luồng có sức chứa, nhóm kéo thêm việc theo chính sách. Khi chạm giới hạn, nhìn vào việc đang chậm, giúp gỡ chặn hoặc hoàn tất trước. Đừng “giải phóng chỗ” bằng cách đổi nhãn cho việc chưa đáp ứng điều kiện kết thúc. Cột cụ thể, điểm bắt đầu và giới hạn là quyết định theo dự án, không có chuẩn bắt buộc một cột chuyển giao sang tester.
+
+Scrum tạo nhịp Sprint với mục tiêu và các sự kiện; Kanban làm rõ và cải tiến dòng công việc. Một Scrum Team có thể giữ Sprint và dùng thêm giới hạn WIP; đó không phải lý do bỏ Sprint Review hoặc thay đổi định nghĩa hoàn thành.
+
+## Thực hành: đọc bảng việc trước khi nhận thêm
+
+Cửa hàng giả lập tổ chức Sprint có mục tiêu **khách khu A đọc được phí trước khi đặt đơn**. Ở luồng mẫu bên dưới, việc được tính từ khi bắt đầu đến lúc nhóm đáp ứng điều kiện hoàn tất. Giới hạn WIP của cả luồng là **2**. Việc “bị chặn” vẫn nằm trong luồng; bảng là dữ liệu có sẵn, không cần phần mềm theo dõi việc.
+
+| Phiếu                               | Trạng thái lúc 10:00 | Điều đã quan sát                                                        |
+| ----------------------------------- | -------------------- | ----------------------------------------------------------------------- |
+| P11: Tính đúng phí khu A            | Bị chặn              | Bản thử đang thiếu dữ liệu phí mẫu, chưa kiểm tra được kết quả.         |
+| P12: Lời nhắc khi chưa chọn khu vực | Đang làm             | Có màn hình mẫu; bản chạy còn cần đối chiếu với yêu cầu.                |
+| P13: Hỗ trợ khu B                   | Chưa bắt đầu         | Nằm trong Product Backlog và không trực tiếp phục vụ mục tiêu hiện tại. |
+| P10: Sửa chữ ở tiêu đề giỏ          | Hoàn tất             | Đã đáp ứng điều kiện hoàn tất của luồng.                                |
+
+Viết ba dòng: **WIP đang là bao nhiêu?** **Nhóm nên làm gì trước khi nhận P13?** **Đến lúc nào mới có đủ căn cứ nói mục tiêu Sprint đạt?**
+
+> WIP là 2: P11 và P12; việc bị chặn chưa kết thúc. Chưa kéo P13, ưu tiên làm rõ dữ liệu thử và phối hợp gỡ chặn P11 hoặc hoàn tất việc đang làm theo chính sách. Chỉ khi có bằng chứng trên Increment dùng được rằng khách khu A đọc được phí đúng trước lúc đặt, theo chất lượng đã thống nhất, mới có căn cứ đánh giá đạt mục tiêu.
+
+Còn hai phiếu trong luồng không chứng minh tester là nguyên nhân. Một lần chụp bảng chỉ cho biết trạng thái tại một mốc; muốn nhận diện một điểm nghẽn lặp lại cần nhiều quan sát và điều kiện rõ. Khi bàn giao, ghi phiếu, việc bị chặn, mốc và hành động kế tiếp, không ghi phỏng đoán về cá nhân.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Sprint có mục tiêu; Product Backlog, Sprint Backlog và Increment trả lời các câu hỏi khác nhau.
+- Sprint Review xem kết quả và bước thích ứng; Retrospective xem cách làm. Review không phải cửa phát hành.
+- Kanban hỏi công việc bắt đầu/kết thúc ở đâu, giới hạn dở dang thế nào và luồng cải tiến ra sao.
+
+</LearningBlock>
