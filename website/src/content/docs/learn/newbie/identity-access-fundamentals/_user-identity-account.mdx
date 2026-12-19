@@ -1,0 +1,83 @@
+---
+kind: "lesson"
+id: "newbie-n06-user-identity-account"
+slug: "user-identity-account"
+title: "Người dùng, định danh và tài khoản"
+description: "Nhận diện đúng đối tượng kiểm thử khi ứng dụng đổi email, khóa hoặc vô hiệu hóa tài khoản."
+order: 1
+moduleId: "newbie-n06"
+version: 1
+estimatedMinutes: 12
+locale: "vi"
+status: "draft"
+difficulty: "beginner"
+references:
+  - title: "NIST SP 800-63A-4: Ghi danh và tài khoản"
+    url: "https://pages.nist.gov/800-63-4/sp800-63a.html"
+    provider: "NIST"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "NIST SP 800-63B-4: Phương thức xác thực và yếu tố"
+    url: "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    provider: "NIST"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Phân biệt người dùng, khách chưa đăng nhập và tài khoản trong một ứng dụng.
+- Giải thích nhiệm vụ của mã người dùng, email, tên đăng nhập và mật khẩu trong một ví dụ.
+- Đọc vòng đời tài khoản từ trạng thái yêu cầu và ghi được sai lệch mà không suy diễn nguyên nhân.
+
+</LearningBlock>
+
+## Một người không đồng nghĩa với một tài khoản
+
+**Người dùng** là người tương tác với ứng dụng. **Tài khoản** là bản ghi mà ứng dụng quản lý để gắn thông tin và hoạt động với một định danh trong hệ thống. Một người có thể có tài khoản khác nhau ở hai dịch vụ, hoặc có tài khoản riêng để thử vai trò khác nhau theo quy định môi trường kiểm thử. Ngược lại, hai tài khoản có tên hiển thị giống nhau không phải cùng một tài khoản.
+
+**Khách (guest)** là trạng thái sử dụng một số chức năng mà không có phiên đăng nhập bằng tài khoản trong ví dụ này. Điều đó không có nghĩa sản phẩm không hề có dữ liệu cục bộ hay không cấp mã kỹ thuật để nhận diện giỏ khách. Chẳng hạn hai khách đều được xem danh mục; giỏ đang hiển thị trên máy A không tự xuất hiện trên máy B. Có chuyển giỏ khách vào tài khoản sau đăng nhập hay không là quy tắc sản phẩm, không phải hệ quả của việc tạo tài khoản.
+
+## “Mã nào?” khác “Làm sao biết đúng người?”
+
+| Trường trong hồ sơ thử    | Dùng để làm gì?                                                              | Không thể tự khẳng định                                                               |
+| ------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Mã người dùng U17         | Đối chiếu cùng một bản ghi nếu hợp đồng nói mã ổn định trong hệ thống này.   | Hai hệ thống dùng cùng chữ U17 không có nghĩa là cùng một người.                      |
+| Tên đăng nhập             | Chỉ ra bản ghi sẽ được dùng khi bắt đầu đăng nhập.                           | Biết tên đăng nhập không chứng minh có quyền vào.                                     |
+| Email hoặc số điện thoại  | Có thể dùng để liên hệ, đăng nhập hoặc nhận thông tin xác minh tùy ứng dụng. | Tự nhập một địa chỉ không chứng minh còn kiểm soát hộp thư đó.                        |
+| Tên hiển thị              | Giúp con người đọc màn hình.                                                 | Có thể trùng hoặc đổi; không dùng thay mã bản ghi khi yêu cầu cần định danh duy nhất. |
+| Mật khẩu hoặc mã xác thực | Dùng để chứng minh khả năng xác thực theo phương thức đã thiết kế.           | Không dùng làm thông tin đính kèm báo lỗi.                                            |
+
+Một email có thể đảm nhiệm hai vai trò trong cùng sản phẩm: khi nhập địa chỉ, đó là thông tin giúp tìm tài khoản; khi hoàn tất bước xác minh do sản phẩm quy định, người dùng cung cấp bằng chứng về quyền kiểm soát kênh tại thời điểm đó. Xác minh hộp thư không tự chứng minh danh tính ngoài đời.
+
+**Ví dụ nối sang N05:** quy tắc nói đổi email chỉ sửa phương thức liên hệ và tên đăng nhập, không tạo tài khoản mới. Trước đổi, hồ sơ hiển thị U17 và có phiếu D10. Sau đổi, hồ sơ vẫn phải là U17 và giữ lịch sử D10. Dùng đúng hai mốc trước/sau; không đối chiếu riêng tên hiển thị rồi kết luận dữ liệu thất lạc.
+
+## Vòng đời được định nghĩa bằng hành vi quan sát được
+
+Các trạng thái thường gặp không tạo một chuỗi bắt buộc cho mọi ứng dụng. Hệ thống thử này có các quy tắc minh họa sau:
+
+| Mốc hoặc trạng thái    | Hành vi theo yêu cầu giả lập                                                                    | Điểm quan sát                                                             |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Đăng ký, chờ kích hoạt | Có bản ghi, chưa cho đăng nhập tới khi xác minh địa chỉ liên hệ.                                | Thông báo sau đăng ký và màn hình khi thử đúng quy trình lần đầu.         |
+| Đã kích hoạt           | Có thể xác thực nếu dùng đúng phương thức và không có hạn chế khác.                             | Màn hình sau khi kích hoạt và sau xác thực.                               |
+| Tạm khóa               | Tạm dừng đăng nhập mới; chỉ mở lại theo quy tắc đã công bố.                                     | Mốc bắt đầu, mốc hết khóa; không thử lặp hàng loạt để suy đoán ngưỡng.    |
+| Vô hiệu hóa            | Không tiếp tục sử dụng theo quy định quản trị; cách bật lại do sản phẩm quy định.               | Thông báo và hành vi, không yêu cầu truy cập quản trị nếu không được cấp. |
+| Đã xóa                 | Không cho tiếp tục truy cập tài khoản theo yêu cầu; xử lý dữ liệu và phiên cũ là quy tắc riêng. | Kiểm tra kết quả từ kịch bản đã cấp, không tự xóa tài khoản thật.         |
+
+Nếu giao diện chỉ báo “Không thể đăng nhập” thì chưa biết trạng thái nào gây ra. Một thông báo chung có thể là yêu cầu an toàn. Đừng yêu cầu ứng dụng tiết lộ tài khoản tồn tại hay không chỉ để tester dễ phân loại. Hãy so với trạng thái đã được cung cấp trên bộ dữ liệu thử, ghi alias (mã gọi tên thử) và thời điểm, không đưa email cá nhân hay dữ liệu nhận diện thật vào phiếu lỗi.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Một người, một tài khoản và một phiên sử dụng là ba khái niệm khác nhau.
+- Định danh giúp tìm đúng bản ghi; thông tin xác thực giúp chứng minh người dùng được phép đăng nhập.
+- Xác minh hành vi của từng trạng thái bằng yêu cầu và dữ liệu thử, không suy ra từ thông báo chung.
+
+</LearningBlock>

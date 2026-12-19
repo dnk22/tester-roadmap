@@ -1,0 +1,34 @@
+---
+kind: "module"
+id: "newbie-n06"
+slug: "identity-access-fundamentals"
+title: "Nền tảng về định danh và quyền truy cập"
+description: "Đọc hành trình tài khoản từ đăng ký, đăng nhập đến kiểm tra quyền trên từng bản ghi."
+order: 6
+domainId: "newbie"
+locale: "vi"
+status: "draft"
+difficulty: "beginner"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+Hai người đều đăng nhập được vào hệ thống đơn hàng. Người thứ nhất chỉ xem được đơn của mình; người thứ hai còn được xử lý đơn trong khu vực phụ trách. Nếu màn hình báo “không truy cập được”, chỉ nhìn nút đăng nhập là chưa đủ: cần biết đang dùng tài khoản nào, phiên còn hợp lệ không và thao tác đó thuộc phạm vi của ai.
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Phân biệt người dùng, tài khoản, định danh và thông tin dùng để xác thực.
+- Đọc luồng đăng nhập, khôi phục và các cách xác thực mà không đếm nhầm số yếu tố.
+- Giải thích cách hệ thống duy trì phiên và dự đoán điều có thể thay đổi khi hết hạn hoặc đăng xuất.
+- Đối chiếu quyền của hai tài khoản giả lập trên cùng thao tác và dữ liệu; viết được một ghi chú có bằng chứng.
+
+</LearningBlock>
+
+## Học theo thứ tự nào?
+
+1. **Bài 1:** Khi đổi email hoặc khóa tài khoản, điều gì thay đổi và điều gì vẫn giữ nguyên?
+2. **Bài 2:** Hệ thống dựa vào đâu để tin rằng người đang đăng nhập kiểm soát thông tin xác thực?
+3. **Bài 3:** Vì sao mở trang mới không phải nhập lại mật khẩu? Khi nào kỳ vọng đó không còn đúng?
+4. **Bài 4:** Cùng một vai trò, vì sao mỗi người có thể chỉ nhìn thấy dữ liệu của mình?
+
+Chương dùng màn hình, bảng sự kiện và tài khoản giả lập. Không cần đăng ký dịch vụ ngoài, biết lập trình, đọc token thật hay gửi yêu cầu tới hệ thống đang vận hành.
