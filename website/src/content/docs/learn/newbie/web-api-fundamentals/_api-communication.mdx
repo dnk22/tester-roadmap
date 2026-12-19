@@ -84,6 +84,18 @@ Giả sử chọn xem sản phẩm M07, giao diện gửi `GET /products/M07`. P
 
 Đây là **JSON**, một dạng văn bản có cấu trúc. Bạn đang đọc một vài trường: mã, tên, giá, đơn vị tiền và khả năng còn hàng. Nếu giao diện cho cùng mã M07 hiển thị 45.000 VND, hai giá trị khác nhau. Kiểm tra yêu cầu nghiệp vụ xem có giá riêng theo ưu đãi, thời điểm hay thuế không. Ghi trường nào trả gì và màn hình hiện gì; không mặc định giao diện sai chỉ vì cách hiển thị không chép nguyên JSON.
 
+## Một hợp đồng, cùng một mục giỏ hàng
+
+Trong một ví dụ độc lập với giá sản phẩm, quy ước mục giỏ M07 dùng trường **quantity** theo số lượng đích, không phải số lượng cộng thêm. Đọc bản tin minh họa dưới đây như nhật ký của giao diện, không gửi các yêu cầu.
+
+| Quan sát        | Nội dung theo hợp đồng giả lập                                                    |
+| --------------- | --------------------------------------------------------------------------------- |
+| Đọc mục M07     | GET /cart/items/M07 → HTTP 200 và JSON `{"productId":"M07","quantity":1}`.        |
+| Chọn số lượng 2 | Giao diện ghi nhận PATCH /cart/items/M07, JSON gửi là `{"quantity":2}`.           |
+| Nhận kết quả    | HTTP 200 và JSON `{"productId":"M07","quantity":2}`. Giao diện hiện 2 ở đúng mục. |
+
+Địa chỉ với mã M07 cho biết mục đang nói tới; method phân biệt đọc và thay đổi. Cặp gửi/trả ở bước cập nhật cho phép so 2 dự kiến với 2 được phản hồi và 2 trên màn hình, không cho biết cách backend đã lưu. Nếu màn hình vẫn hiện 1, ghi phản hồi, mã mục và điều kiện so sánh thay vì báo “HTTP 200 nên không lỗi”.
+
 Khi ghi bằng chứng thử, chép đúng những trường giả lập cần so sánh. Không sao chép nội dung nhạy cảm chỉ để thấy toàn bộ phản hồi.
 
 <LearningBlock kind="takeaways" locale="vi">

@@ -23,6 +23,8 @@ Một luồng có thể gồm **đầu vào → xử lý theo quy tắc → thay
 
 **Mẫu ghi:** “10:15, xác nhận DH-031 hiển thị 2 × 40.000; sau làm mới lịch sử, DH-031 hiển thị 1 × 40.000. Tôi sẽ mở chi tiết cùng mã đơn để đối chiếu số lượng và tổng.” Ghi khác biệt, chưa quy nguyên nhân cho giao diện hay nơi lưu dữ liệu.
 
+Trước khi bấm Đặt, chưa có DH-031 và kho thử còn 3 M07. Số lượng 2 vừa đúng dạng vừa đủ hàng, nên đơn được ghi và trả mã. Nếu lượt thử riêng chỉ còn 1 M07, số 2 vẫn hợp lệ về dạng nhưng không qua điều kiện đủ hàng; theo yêu cầu của ví dụ, không có đơn mới. Một giao dịch nghiệp vụ có thể có bước chờ: thực hiện nhiều bước không có nghĩa tất cả đã xong ngay khi trang hiện phản hồi.
+
 ## Tài liệu tham khảo
 
 - [PostgreSQL 17: phân biệt thay đổi trong giao dịch và thay đổi đã ghi nhận](https://www.postgresql.org/docs/17/tutorial-transactions.html)

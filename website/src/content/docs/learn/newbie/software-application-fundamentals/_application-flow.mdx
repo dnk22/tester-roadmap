@@ -43,6 +43,10 @@ Trong cửa hàng thử, M07 có đơn giá 40.000 đồng. Bạn chọn hai s�
 | Thay đổi trạng thái kỳ vọng | Có đúng một đơn DH-031 gồm hai sản phẩm, tổng 80.000 đồng. |
 | Kết quả trên màn hình       | Trang xác nhận hiển thị mã đơn và các giá trị của đơn.     |
 
+Trước lượt thành công, chưa có DH-031 và kho thử còn 3 M07. Sau khi bấm **Đặt**, hệ thống nhận mã M07 và số lượng 2, kiểm tra số lượng là số nguyên dương rồi đối chiếu tồn kho; hai điều kiện không giống nhau. Sau đó nó tính 80.000 đồng, ghi đơn và trả mã. Khi mở lại đúng mã, kỳ vọng vẫn là 2 sản phẩm, 80.000 đồng. Nếu thiết lập lượt độc lập chỉ còn 1 M07, số lượng 2 vẫn đúng dạng nhưng không đủ hàng. Theo quy tắc ví dụ, thao tác này bị từ chối trước khi tạo đơn.
+
+Một nút có thể dẫn đến nhiều thao tác, như tạo đơn rồi yêu cầu giữ hàng. Có hệ thống ghi trạng thái chờ trước; có hệ thống yêu cầu các thay đổi liên quan cùng thành công. Dựa vào yêu cầu, kiểm tra trạng thái nào được phép xuất hiện sau mỗi bước.
+
 Đây là một trình tự minh họa. Một hệ thống có thể ghi nhận đơn ở trạng thái chờ trước khi làm bước tiếp theo. **Thông báo** là thứ người dùng nhìn thấy; **trạng thái** là điều hệ thống ghi nhận cho đối tượng. Một thông báo đúng nội dung không tự chứng minh rằng dữ liệu xem lại cũng đúng.
 
 ## Quan sát hai màn hình cho cùng mã đơn

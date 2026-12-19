@@ -50,6 +50,19 @@ Một hệ thống nội bộ có thể phụ trách đơn và kho; hệ thống
 - Đơn xác nhận: phía đặt hàng ghi nhận đơn đã qua bước xác nhận.
 - Đã gửi thông báo: hệ thống thông báo ghi nhận đã gửi; điều này chưa bảo đảm người dùng đã mở thư.
 
+## Đơn đi qua các bên như thế nào?
+
+Cửa hàng thử định nghĩa một luồng: phần đặt hàng gửi mã đơn và số lượng cho kho nội bộ; kho báo giữ được hàng hay không. Nếu giữ được, đơn chuyển sang bước thanh toán với đối tác. Khi thanh toán thành công, phía đặt hàng xác nhận đơn rồi mới chuyển yêu cầu giao cho đối tác vận chuyển. Hệ thống thông báo nhận việc sau khi đơn được xác nhận. Sản phẩm khác có thể đặt thứ tự khác.
+
+| Mốc                     | Kết quả để đối chiếu theo cùng mã đơn                                           |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| Kho kiểm tra            | Có thể trả ngay rằng giữ được hoặc không đủ hàng.                               |
+| Thanh toán nhận yêu cầu | Có thể đang xử lý ngay cả khi phía đặt hàng đã tạo phiếu chờ.                   |
+| Xác nhận và chuyển giao | Đơn đã xác nhận vẫn có thể chưa có mã giao nếu bên vận chuyển chưa trả kết quả. |
+| Gửi thông báo           | Chưa thấy email không cho biết đã gửi, đang chờ hay chưa nhận.                  |
+
+Nếu bên vận chuyển không phản hồi sau khi tiền đã thanh toán thành công, đọc quy định xử lý giao hàng trước khi đánh giá. Thiếu mã giao không tự chứng minh rằng tiền đã hoàn hoặc đơn đã bị hủy.
+
 ## Đọc mốc thời gian của đơn DH-047
 
 Giả sử yêu cầu thử nói đơn phải được xác nhận **trong hai phút sau khi thanh toán thành công**. Bạn có quyền đọc trang chi tiết đơn và màn hình trạng thái thử, không cần truy cập hệ thống thanh toán thật.

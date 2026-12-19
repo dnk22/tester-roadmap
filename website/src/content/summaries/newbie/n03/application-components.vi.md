@@ -18,6 +18,8 @@ Trong ứng dụng đặt phòng dùng chung, frontend hiển thị khung 9:00 v
 
 Cảnh báo “Thiếu giờ bắt đầu” hiện trước khi bấm nút **Đặt** chưa cho biết nơi kiểm tra: form có thể kiểm tra tại thiết bị hoặc nhận kết quả từ xa khi người dùng rời ô nhập. Ghi điều nhìn thấy trước; chỉ xác định nơi xử lý khi có tài liệu thử nghiệm hoặc bằng chứng trao đổi dữ liệu phù hợp.
 
+Với cửa hàng thử, frontend nhận lựa chọn 2 × M07, backend đọc giá 40.000 đồng và kho còn 3, kiểm tra đủ hàng rồi tính 80.000 đồng. Nếu đủ hàng, nơi xử lý ghi đơn và trả mã cho frontend; nếu chỉ còn 1, trả lý do và không tạo đơn mới. Đọc tồn kho và ghi đơn là hai việc khác nhau.
+
 ## Tài liệu tham khảo
 
 - [MDN: Introduction to the server side](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction)

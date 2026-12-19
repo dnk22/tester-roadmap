@@ -18,6 +18,8 @@ Trong môi trường thử được cấp quyền, mở DevTools → **Network**
 
 **Mẫu ghi:** “10:15, cập nhật M07 gửi/trả 2 (HTTP 200), giao diện vẫn 1; sẽ xem lại đúng mục và đối chiếu lượt đọc giỏ kế tiếp nếu có.” Không phát lại request, không dùng tài khoản thật, không lưu token/header xác thực/dữ liệu khách hàng.
 
+Bố cục minh họa (không phải ảnh chụp): Network → chọn nhóm Doc cho tài liệu hoặc Fetch/XHR cho nhiều lượt trao đổi dữ liệu → chọn dòng M07 đúng method và giờ (không chọn ảnh M07). Headers → General cho URL, method, status; Payload/Response cho trường gửi/trả nếu có; Timing cho mốc quan sát, không phải thời gian riêng của DB. Che thông tin nhạy cảm cả ở URL, header và phần dữ liệu khi chia sẻ.
+
 ## Tài liệu tham khảo
 
 - [Chrome for Developers: Inspect network activity](https://developer.chrome.com/docs/devtools/network)

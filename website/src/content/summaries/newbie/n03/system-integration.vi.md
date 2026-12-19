@@ -16,6 +16,8 @@ version: 1
 
 Không nhận email không đủ để kết luận đơn hoặc thanh toán thất bại. Kiểm tra các trạng thái qua màn hình được phép, xác nhận mốc bắt đầu và thời gian chờ theo yêu cầu trước khi báo sai lệch. Không tạo giao dịch thật hoặc thử thanh toán lại để thay thế bước đối chiếu.
 
+Theo quy tắc cửa hàng thử: đơn gửi số lượng cho kho → đủ hàng thì yêu cầu thanh toán → thanh toán thành công thì xác nhận → chuyển yêu cầu giao và gửi thông báo. Kho có thể trả ngay, thanh toán hoặc vận chuyển có thể hoàn tất sau. Thanh toán thành công mà chưa có mã giao chỉ cho biết hai mốc không đồng thời; không tự suy ra đơn đã hủy hoặc tiền đã hoàn.
+
 ## Tài liệu tham khảo
 
 - [Stripe: các trạng thái trong vòng đời thanh toán](https://docs.stripe.com/payments/paymentintents/lifecycle)

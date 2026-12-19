@@ -21,6 +21,25 @@ version: 1
 
 **Tự đối chiếu:** Bạn kỳ vọng giỏ có 2 món sau khi lưu, nhưng lần đọc trả 200 và dữ liệu vẫn là 1. HTTP báo đọc thành công, không xác nhận yêu cầu sửa đã có hiệu lực. Hãy ghi request đang xem, giá trị trả về và kỳ vọng; không gán nguyên nhân chỉ từ mã.
 
+Một cặp chỉ đọc (HTTP/1.1): dòng đầu yêu cầu có method và đích; Host là nơi nhận; Accept là loại nội dung mong muốn. Phản hồi có dòng trạng thái, Content-Type và một body JSON.
+
+```http
+GET /cart/items/M07 HTTP/1.1
+Host: shop.example:8443
+Accept: application/json
+
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 32
+
+{"productId":"M07","quantity":1}
+```
+
+1xx là thông tin tạm thời; 401 là thiếu thông tin xác thực hợp lệ. Với xác minh có điều kiện, 304 dùng lại nội dung đã lưu và không có body. Cache còn mới có thể dùng mà không cần hỏi máy chủ. Không nhận phản hồi HTTP thì không có mã HTTP để báo.
+
 ## Tài liệu tham khảo
 
 - [IETF: RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)

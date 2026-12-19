@@ -18,6 +18,8 @@ Trình duyệt yêu cầu tài nguyên và sử dụng phản hồi để dựng
 
 **Đối chiếu:** Mở danh mục rồi bấm Sắp xếp. Nếu chỉ danh sách đổi, đó có thể là cập nhật một phần, không phải điều hướng lại tài liệu. Ghi địa chỉ, thao tác, vùng trống/sai và điều mong đợi. Chưa quy lỗi cho CSS hay máy chủ chỉ vì ảnh không hiện.
 
+Khi mở URL danh mục, trình duyệt xác định nơi kết nối (DNS nếu cần), lấy tài liệu cho đường dẫn kèm query, đọc HTML để có khung và kết hợp CSS, JS, ảnh hoặc dữ liệu tải riêng. Fragment không theo yêu cầu. Chuyển sang chi tiết có thể mở tài liệu mới, nhưng sắp xếp có thể chỉ đổi danh sách từ dữ liệu đã có hoặc sau một lượt lấy dữ liệu; nhìn URL chưa đủ phân biệt.
+
 ## Tài liệu tham khảo
 
 - [MDN: What is a URL?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL)

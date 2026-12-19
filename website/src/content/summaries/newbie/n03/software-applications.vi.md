@@ -24,6 +24,8 @@ Một sản phẩm có thể có nhiều ứng dụng dùng chung dữ liệu. M
 
 **Tự kiểm tra:** So thao tác Gửi ở web và mobile với hai phiếu thử giống nhau về mã hàng, số lượng, cùng trạng thái **Chưa gửi**. Dùng cùng tài khoản và môi trường; ghi phiên bản từng bản. Không dùng lại phiếu đã gửi ở lượt đầu: nếu nút Gửi bị khóa ở lượt sau, trạng thái phiếu đã khác nên chưa thể quy cho nền tảng.
 
+Một bản desktop có thể đọc tệp ngay tại máy nhưng vẫn cần nơi nhận khi gửi phiếu. Web dùng trình duyệt, có thể lọc dữ liệu sẵn hoặc tải dữ liệu mới. Mobile có thể dùng camera và giữ nháp tại máy. Desktop/mobile thường cập nhật chương trình đã cài; bản web có thể đổi khi tải mới, nhưng tab mở trước chưa chắc đã nhận bản mới. Các bản có thể dùng cùng danh sách hàng M07 dù cách nhập mã khác nhau: tệp, ô nhập, hay camera.
+
 ## Tài liệu tham khảo
 
 - [Federal Acquisition Regulation: định nghĩa phần mềm hệ thống và ứng dụng](https://www.acquisition.gov/node/54148/printable/print)

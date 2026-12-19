@@ -16,6 +16,8 @@ API cho phần mềm khác gọi một chức năng hoặc đọc dữ liệu. T
 
 `GET /products/M07` trả mã `M07`, giá `40000`, đơn vị `VND` và còn hàng. JSON là văn bản có cấu trúc mang các trường đó. Nếu cùng mã M07 trên màn hình hiện 45.000 VND, ghi chênh lệch và kiểm tra quy định giá/điều kiện ưu đãi trước khi kết luận. Chỉ giữ những trường cần đối chiếu, không ghi dữ liệu thật hay thông tin bảo mật.
 
+Hợp đồng giỏ M07 dùng số lượng đích. GET mục trả `{"productId":"M07","quantity":1}`; lượt PATCH quan sát được gửi `{"quantity":2}`; theo mẫu thành công, phản hồi trả `{"productId":"M07","quantity":2}` và UI hiện 2. Nếu UI vẫn 1, ghi rõ cần so cùng mục và trường. Mã 200 không chứng minh cách backend lưu dữ liệu.
+
 ## Tài liệu tham khảo
 
 - [MDN: API](https://developer.mozilla.org/en-US/docs/Glossary/API)

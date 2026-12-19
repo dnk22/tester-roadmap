@@ -52,6 +52,12 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 Một form báo “Thiếu giờ bắt đầu” trước khi bạn bấm **Đặt** chỉ cho biết cảnh báo xuất hiện sớm. Form có thể tự kiểm tra tại máy, hoặc nhận kết quả từ xa khi bạn chuyển sang ô khác. Từ thời điểm thông báo, chưa đủ căn cứ để nói phần nào đã kiểm tra. Nếu cần phân biệt, dùng quy tắc đã xác nhận trong tài liệu thử nghiệm hoặc đối chiếu với bằng chứng về lần trao đổi dữ liệu trên đúng lượt thử.
 
+## Một luồng đọc dữ liệu rồi quyết định có tạo đơn
+
+Trong cửa hàng thử, giao diện gửi lựa chọn **2 × M07**. Nơi xử lý đọc từ dữ liệu chung: giá M07 là 40.000 đồng và kho còn 3. Quy tắc thử là chỉ tạo đơn khi đủ hàng. Nơi xử lý tính 80.000 đồng, ghi một đơn rồi trả mã để giao diện xác nhận. Trong lượt độc lập chỉ còn 1 M07, cùng đầu vào được hiểu đúng nhưng bị từ chối: hệ thống trả lý do, không có đơn mới để mở lại.
+
+**Giao diện gửi lựa chọn → nơi xử lý đọc dữ liệu chung và xét quy tắc → lưu nếu đủ điều kiện → trả kết quả cho giao diện.** Đọc tồn kho không phải tạo đơn. Nếu một công cụ đổi đơn vị chỉ nhận số rồi hiện kết quả ngay tại máy, luồng đó có thể không cần yêu cầu từ xa hay bản ghi dùng chung.
+
 ## Hai bằng chứng quanh một quy tắc
 
 Trong phiên thử đã được cấp, phòng P02 có sẵn một lượt 9:00. Tài khoản thử thứ hai thực hiện thao tác giữ đúng giờ đó. Nếu yêu cầu là không nhận thêm lượt, hãy đối chiếu hai kết quả:

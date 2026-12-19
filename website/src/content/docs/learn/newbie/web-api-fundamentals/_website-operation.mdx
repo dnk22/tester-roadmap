@@ -61,6 +61,17 @@ Nếu đổi `#results` thành một fragment khác, trình duyệt có thể ch
 
 Trong một lượt mở trang điển hình, **trình duyệt** gửi yêu cầu lấy tài nguyên tới **máy chủ web**, rồi đọc phản hồi và dựng trang. **HTML** mô tả cấu trúc và nội dung; **CSS** quy định trình bày như bố cục và màu; **JavaScript** có thể xử lý tương tác và lấy dữ liệu thêm. Ảnh, CSS hoặc JavaScript có thể cần các yêu cầu riêng, không nhất thiết từ cùng máy chủ.
 
+### Theo dấu một lượt mở danh mục
+
+| Bước                            | Ví dụ điều trình duyệt làm                                                                                                                                                                        |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tìm đầu kết nối                 | Nếu chưa có kết quả phân giải tên hoặc kết nối có thể dùng lại, tìm địa chỉ của shop.example (DNS) và thiết lập kết nối đến cổng 8443.                                                            |
+| Nhận tài liệu                   | Yêu cầu /catalog?sort=price. Phần #results ở lại trong trình duyệt; tài liệu có thể đến từ máy chủ hoặc bản đã lưu nếu còn dùng được.                                                             |
+| Dựng khung và tải phần kèm theo | Đọc HTML để có tiêu đề và vùng danh sách. CSS quyết định bố cục, ảnh có lượt tải riêng; JavaScript có thể lấy danh sách tiếp sau đó. Các lượt tải không bắt buộc hoàn tất theo thứ tự trong bảng. |
+| Cập nhật phần nhìn thấy         | Thêm ảnh và dữ liệu vào đúng vùng khi sẵn sàng. Ảnh lỗi vẫn có thể để lại khung và tiêu đề đã dựng được.                                                                                          |
+
+So hai thao tác: bấm sang chi tiết có thể thay tài liệu; đổi cách sắp xếp có thể chỉ thay thứ tự hàng ngay trên tài liệu cũ, với dữ liệu có sẵn hoặc sau một lượt lấy dữ liệu mới. Một khung danh mục nhìn thấy chưa chứng minh ảnh và dữ liệu riêng đã về hết.
+
 Bấm liên kết sang trang chi tiết thường là **điều hướng tài liệu**. Nhưng bấm “Sắp xếp” có thể chỉ đổi danh sách sản phẩm: phần còn lại không cần tải lại, và danh sách có thể được sắp xếp ngay từ dữ liệu đã có. Cách nào được dùng tùy thiết kế; URL thay đổi hay không cũng không đủ để khẳng định toàn bộ trang đã tải lại.
 
 ## Tách phần đã mở khỏi phần còn thiếu
