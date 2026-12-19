@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n07-03-q01",
+      "lessonId": "newbie-n07-agile-adaptive-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản hiện có đã xem được phí khu A. Lượt sau chỉ dời dòng phí lên vị trí dễ thấy sau phản hồi. Điều gì xảy ra?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tăng dần vì thêm một vùng phục vụ mới."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ vận hành, không hề tinh chỉnh phần mềm."
+        },
+        {
+          "id": "c",
+          "content": "Đã bỏ yêu cầu vì khách phản hồi."
+        },
+        {
+          "id": "d",
+          "content": "Lặp để cải tiến phần đang có, chưa thêm khả năng khác theo đề."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Điều chỉnh một khả năng đang có dựa vào phản hồi là lặp để cải tiến.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Agile và phát triển phần mềm thích ứng",
+          "url": "/learn/newbie/software-development-lifecycle/agile-adaptive-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-03-q02",
+      "lessonId": "newbie-n07-agile-adaptive-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản mới giữ khu A và cho khách khu B xem phí theo luồng trước đó không hỗ trợ. Mô tả nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ là đổi tên phiếu công việc."
+        },
+        {
+          "id": "b",
+          "content": "Có thêm khả năng dùng được cho khu B so với bản trước."
+        },
+        {
+          "id": "c",
+          "content": "Không tăng dần vì chưa thay vị trí dòng phí."
+        },
+        {
+          "id": "d",
+          "content": "Chắc chắn đã phát hành cho mọi khách."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Khả năng phục vụ khu B được thêm; không suy ra thời điểm hay phạm vi phát hành.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Agile và phát triển phần mềm thích ứng",
+          "url": "/learn/newbie/software-development-lifecycle/agile-adaptive-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-03-q03",
+      "lessonId": "newbie-n07-agile-adaptive-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm vừa làm lời nhắc ở khu A dễ hiểu hơn, vừa thêm xem phí khu B. Cách phân loại nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có cả tinh chỉnh phần hiện có và thêm khả năng dùng được."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ lặp vì luôn có phản hồi."
+        },
+        {
+          "id": "c",
+          "content": "Chỉ tăng dần vì hai loại loại trừ nhau."
+        },
+        {
+          "id": "d",
+          "content": "Không loại nào vì tính năng chưa phát hành công chúng."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Hai tiêu chí độc lập và có thể cùng xuất hiện; dùng được khác đã mở công khai.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Agile và phát triển phần mềm thích ứng",
+          "url": "/learn/newbie/software-development-lifecycle/agile-adaptive-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-03-q04",
+      "lessonId": "newbie-n07-agile-adaptive-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Có năm việc kỹ thuật xong, nhưng chưa bản nào cho khách thử xem phí. Đâu là giới hạn của bằng chứng tiến độ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Số phiếu đủ để khẳng định mục tiêu đã đạt."
+        },
+        {
+          "id": "b",
+          "content": "Nhóm chắc chắn không tạo ra đầu ra nào."
+        },
+        {
+          "id": "c",
+          "content": "Số phiếu hoàn tất không chứng minh có khả năng dùng được cho khách."
+        },
+        {
+          "id": "d",
+          "content": "Nếu còn bản thử nội bộ thì Agile bị vi phạm."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Không phủ nhận đầu ra kỹ thuật, nhưng thước đo khả năng sử dụng cần bằng chứng riêng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Agile và phát triển phần mềm thích ứng",
+          "url": "/learn/newbie/software-development-lifecycle/agile-adaptive-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-03-q05",
+      "lessonId": "newbie-n07-agile-adaptive-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội định không ghi quy tắc phí vì “Agile ưu tiên phần mềm hơn tài liệu”. Nhận xét hợp lý?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Vẫn cần ghi đủ điều đã thống nhất; ưu tiên không có nghĩa bỏ hẳn tài liệu."
+        },
+        {
+          "id": "b",
+          "content": "Đúng; chỉ cần mã nguồn và không lưu quyết định."
+        },
+        {
+          "id": "c",
+          "content": "Sai vì Agile buộc tài liệu nhiều hơn mọi cách khác."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ khi dùng Kanban mới được ghi quy tắc."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Tuyên ngôn nói về ưu tiên khi cân nhắc, không loại bỏ giá trị của tài liệu và kế hoạch.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Agile và phát triển phần mềm thích ứng",
+          "url": "/learn/newbie/software-development-lifecycle/agile-adaptive-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-03-q06",
+      "lessonId": "newbie-n07-agile-adaptive-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Khách hiểu 0 ₫ là miễn phí lúc chưa chọn. Quy tắc mới là hiển thị lời nhắc. Ca đối chiếu nào đủ hơn?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ xem danh mục, không vào giỏ."
+        },
+        {
+          "id": "b",
+          "content": "Thử chưa chọn có lời nhắc và chọn khu A vẫn hiện đúng phí."
+        },
+        {
+          "id": "c",
+          "content": "Chỉ so số việc trên bảng được chuyển cột."
+        },
+        {
+          "id": "d",
+          "content": "Áp quy tắc mới cho phiên bản cũ mà không ghi mốc."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Sửa trạng thái thiếu địa chỉ không được làm sai trạng thái có địa chỉ; giữ rõ phiên bản yêu cầu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Agile và phát triển phần mềm thích ứng",
+          "url": "/learn/newbie/software-development-lifecycle/agile-adaptive-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-03-q07",
+      "lessonId": "newbie-n07-agile-adaptive-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm chưa biết khách thích phí ở giỏ hay thanh toán, có điều kiện cho nhóm nhỏ phản hồi sớm. Vì sao làm một phần nhỏ có ích?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tránh phải kiểm thử vì nhóm khách nhỏ."
+        },
+        {
+          "id": "b",
+          "content": "Bảo đảm không cần quyết định gì trước."
+        },
+        {
+          "id": "c",
+          "content": "Chứng minh mọi phương án tuần tự đều không hiệu quả."
+        },
+        {
+          "id": "d",
+          "content": "Nhận bằng chứng sớm để điều chỉnh trước khi đầu tư nhiều vào giả định."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Giảm thời gian đến phản hồi, không xóa công việc ra quyết định hay kiểm tra chất lượng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Agile và phát triển phần mềm thích ứng",
+          "url": "/learn/newbie/software-development-lifecycle/agile-adaptive-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-03-q08",
+      "lessonId": "newbie-n07-agile-adaptive-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Một dự án có quy định bàn giao rõ và yêu cầu phí khá ổn định, một dự án khác còn nhiều giả định. Cách đánh giá phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chọn Agile tức mọi rủi ro biến mất."
+        },
+        {
+          "id": "b",
+          "content": "Chọn tuần tự thì phần mềm luôn đạt chất lượng cao hơn."
+        },
+        {
+          "id": "c",
+          "content": "Xem độ chắc, chi phí đổi và khả năng nhận phản hồi để chọn cách tổ chức."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ xem công cụ bảng việc đang dùng."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Lợi ích và bất lợi tùy bối cảnh, không có mô hình bảo đảm kết quả.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Agile và phát triển phần mềm thích ứng",
+          "url": "/learn/newbie/software-development-lifecycle/agile-adaptive-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-03-q09",
+      "lessonId": "newbie-n07-agile-adaptive-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Có họp tên Sprint Review nhưng nhóm không hề xem kết quả hoặc điều chỉnh theo phản hồi. Điều gì có thể kết luận?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tên cuộc họp không đủ chứng minh nhóm đang thực hành thích ứng."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ cần tên sự kiện là đủ đạt tinh thần Agile."
+        },
+        {
+          "id": "c",
+          "content": "Mọi nhóm Agile phải dùng tên cuộc họp đó."
+        },
+        {
+          "id": "d",
+          "content": "Chắc chắn cả sản phẩm đã phát hành."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Thích ứng cần quan sát và điều chỉnh, không chỉ đặt tên sự kiện.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Agile và phát triển phần mềm thích ứng",
+          "url": "/learn/newbie/software-development-lifecycle/agile-adaptive-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-03-q10",
+      "lessonId": "newbie-n07-agile-adaptive-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm làm theo các nguyên tắc Agile nhưng không có Sprint và không chọn Scrum. Cách hiểu đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nếu không có Sprint thì không thể thích ứng."
+        },
+        {
+          "id": "b",
+          "content": "Agile không đồng nghĩa Scrum; có thể tổ chức phản hồi theo cách khác."
+        },
+        {
+          "id": "c",
+          "content": "Nhóm phải không viết bất cứ tài liệu nào."
+        },
+        {
+          "id": "d",
+          "content": "Dùng Agile chắc chắn không cần rà chất lượng."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Scrum là một khung cụ thể, không phải định nghĩa duy nhất của phát triển thích ứng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Agile và phát triển phần mềm thích ứng",
+          "url": "/learn/newbie/software-development-lifecycle/agile-adaptive-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
