@@ -14,7 +14,7 @@ Ticket/issue là tên gọi chung. Epic gom sáng kiến, Feature là khả năn
 
 ## Đọc bảng mẫu từ dấu vết
 
-GI-12: giỏ nhiều mã, AC2 tính tổng; T11 Done chỉ là ô nhập lượng; BUG-27 do Mai báo và Huy theo dõi: B14 tăng A nhưng vẫn 65.000 ₫. PAY-20 chưa thử thẻ vì SB-3 (nơi thanh toán thử) chưa sẵn. Phụ thuộc có thể đã thỏa và không chặn; blocker là điều đang làm phần việc không tiếp tục được.
+SHOP-1 là sáng kiến. F10 (Giỏ) chứa story GI-12; T11 là việc dựng ô số lượng thuộc GI-12. F20 (Thanh toán) chứa story PAY-20. BUG-27 không phải việc con của T11: phiếu lỗi do Mai báo, Huy theo dõi, liên quan GI-12/AC2. B14 tăng A từ 1 lên 2, B giữ 1; tổng vẫn 65.000 ₫ thay vì 105.000 ₫. Phần thử thẻ của PAY-20 bị chặn bởi SB-3 vì nơi thử chưa sẵn. Phụ thuộc có thể đã thỏa và không chặn; blocker là điều đang làm phần việc không tiếp tục được.
 
 ## Ai và bằng chứng nào?
 

@@ -51,15 +51,15 @@
       "options": [
         {
           "id": "a",
-          "content": "Nhờ Designer chọn mức phí hợp màu giao diện."
+          "content": "Hỏi PO xem việc mở rộng Giao nhanh có ưu tiên hơn mẫu UI, nhưng chưa đối chiếu chính sách hiện hành."
         },
         {
           "id": "b",
-          "content": "Nhờ Developer mặc định giá của khu A cho mọi khu."
+          "content": "Hỏi Developer mức phí hiện được cấu hình rồi lấy giá quan sát đó làm quy tắc."
         },
         {
           "id": "c",
-          "content": "Hỏi tester khác để lấy mức phí từng gặp ở dự án khác."
+          "content": "Hỏi Designer lựa chọn đang hiển thị và dùng bản mẫu làm nguồn quyết định vùng phục vụ."
         },
         {
           "id": "d",
@@ -98,15 +98,15 @@
         },
         {
           "id": "b",
-          "content": "Scrum Master."
+          "content": "Scrum Master vì hỗ trợ nhóm hiểu và thực hiện Scrum."
         },
         {
           "id": "c",
-          "content": "Project Manager dù nhóm không có vai trò này."
+          "content": "Product Manager ở ngoài Scrum Team vì đang tìm hiểu nhu cầu của khách."
         },
         {
           "id": "d",
-          "content": "Người báo lỗi gần nhất."
+          "content": "Project Manager vì đang điều phối lịch bàn giao."
         }
       ],
       "correctAnswers": ["a"],
@@ -223,15 +223,15 @@
       "options": [
         {
           "id": "a",
-          "content": "Yêu cầu BA đổi giá để nút dễ phân biệt."
+          "content": "Hỏi Developer đổi hai mức phí để người dùng dễ phân biệt lựa chọn hơn, dù mức phí đang đúng."
         },
         {
           "id": "b",
-          "content": "Gọi lỗi dịch vụ tính phí vì có hai lựa chọn."
+          "content": "Hỏi BA xem vì sao chính sách giao hàng có hai loại rồi ghi nhận rằng quy tắc phí phải đổi."
         },
         {
           "id": "c",
-          "content": "Yêu cầu Project Manager tự đổi giao diện theo cảm nhận."
+          "content": "Đối chiếu hai con số đúng trong bảng giá và đóng quan sát về tương tác mà không hỏi lại nhóm thiết kế."
         },
         {
           "id": "d",

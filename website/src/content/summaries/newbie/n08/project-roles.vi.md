@@ -10,11 +10,11 @@ version: 1
 
 ## Trách nhiệm và ranh giới
 
-Vai trò là trách nhiệm; một người có thể kiêm. Product Manager thường định hướng/discovery; PO trong Scrum chịu trách nhiệm giá trị và quản lý Product Backlog hiệu quả; Project Manager thường điều phối phạm vi, lịch và nguồn lực. Scrum Master hỗ trợ Scrum và hiệu quả nhóm, không mặc nhiên phân việc.
+Vai trò là trách nhiệm; một người có thể kiêm. Product Manager thường định hướng và tìm hiểu nhu cầu; Product Owner (PO) trong Scrum chịu trách nhiệm về giá trị và quản lý danh sách ưu tiên của sản phẩm; Project Manager thường điều phối phạm vi, lịch và nguồn lực. Scrum Master hỗ trợ Scrum và hiệu quả nhóm, không mặc nhiên phân việc.
 
 ## Chọn người theo câu hỏi
 
-BA giúp làm rõ chính sách; Designer đọc mục tiêu/cách tương tác; Developer xác minh hiện thực; Tester đối chiếu yêu cầu và hành vi, ghi bằng chứng; DevOps hoặc đầu mối môi trường hỗ trợ bản thử. QA là bảo đảm chất lượng ở phạm vi rộng; chức danh QA/Tester tùy nhóm. Biểu phí chưa rõ → BA và người sở hữu chính sách. Nút khó phân biệt → Designer. Bản G12 chưa có → đầu mối bản thử, chưa phải lỗi chức năng.
+BA (Business Analyst, người phân tích nghiệp vụ) giúp làm rõ chính sách; Designer đọc mục tiêu/cách tương tác; Developer xác minh hiện thực; Tester đối chiếu yêu cầu và hành vi, ghi bằng chứng; DevOps hoặc đầu mối môi trường hỗ trợ bản thử. QA là bảo đảm chất lượng ở phạm vi rộng; chức danh QA/Tester tùy nhóm. Với biểu phí chưa rõ, hỏi BA và người sở hữu chính sách. Với nút khó phân biệt, hỏi Designer. Nếu G12 chưa có, hỏi đầu mối bản thử; đó chưa phải lỗi chức năng.
 
 ## Bên liên quan và người dùng
 

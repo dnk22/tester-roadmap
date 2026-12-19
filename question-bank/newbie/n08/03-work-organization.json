@@ -8,15 +8,15 @@
       "options": [
         {
           "id": "a",
-          "content": "Có; issue đương nhiên là lỗi phần mềm đã xác nhận."
+          "content": "Có thể coi là bug vì yêu cầu bổ sung được ghi trong công cụ theo dõi vấn đề."
         },
         {
           "id": "b",
-          "content": "Có nếu tiêu đề nhắc đến giao diện."
+          "content": "Coi là story đã duyệt vì tiêu đề dùng từ “bổ sung”."
         },
         {
           "id": "c",
-          "content": "Không vì phiếu tiếng Việt không thể là lỗi."
+          "content": "Coi chắc chắn là task kỹ thuật vì chưa nêu triệu chứng trong tiêu đề."
         },
         {
           "id": "d",
@@ -356,15 +356,15 @@
         },
         {
           "id": "b",
-          "content": "Có; bất kỳ liên kết nào đều là blocker."
+          "content": "Coi A bị chặn vì B đang mở, không cần kiểm tra nhãn quan hệ."
         },
         {
           "id": "c",
-          "content": "Có; phiếu B mở nên phiếu A cũng không được đọc."
+          "content": "Coi hai phiếu bắt buộc triển khai theo một thứ tự vì chúng liên quan cùng phạm vi."
         },
         {
           "id": "d",
-          "content": "Không vì blocker chỉ là thuật ngữ dành cho thanh toán."
+          "content": "Coi A phải đợi nếu cả hai có chung người theo dõi, dù chưa biết phụ thuộc kỹ thuật."
         }
       ],
       "correctAnswers": ["a"],

@@ -44,7 +44,17 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 **Work item** là một đơn vị được ghi lại để theo dõi: việc cần làm, nhu cầu cần giải quyết, quyết định cần chốt hoặc vấn đề cần điều tra. Nhiều công cụ gọi chung là **ticket** hoặc **issue**. Gặp một người nói “có issue mới” không đủ để biết họ đang báo lỗi hay giao một việc mới: mở bản ghi, đọc loại và mục đích trước.
 
-Dự án bán hàng giả lập dùng phân cấp minh họa dưới đây. Đường thụt vào nói lên phạm vi đóng góp, không phải thứ tự phải làm. Phiếu liên quan hoặc phụ thuộc được nối riêng.
+Dự án bán hàng giả lập dùng phân cấp minh họa dưới đây. Nhánh của cây nói lên phạm vi đóng góp, không phải thứ tự phải làm:
+
+- **SHOP-1** Mua hàng trực tuyến
+  - **F10** Giỏ hàng
+    - **GI-12** Người mua thêm nhiều mã
+      - **T11** Dựng ô nhập lượng; **T11a** chỉnh nhãn bên trong T11.
+      - **T12** Kết nối dữ liệu giá và tồn.
+  - **F20** Thanh toán
+    - **PAY-20** Người mua thanh toán bằng thẻ.
+
+BUG-27 chỉ **liên quan** GI-12; SB-3 là điều kiện **đang chặn phần kiểm tra** của PAY-20. Chúng không phải phiếu con chỉ vì có liên kết. Bảng sau giải thích mục đích của từng loại:
 
 | Tầng hoặc loại                                  | Ví dụ                                                                                                         | Tại sao cần tách?                                                                                                                                     |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -60,12 +70,12 @@ Trong ví dụ Jira, phân cấp mặc định có Epic, nhóm phiếu chuẩn n
 
 **Backlog** ghi các việc có thể cần làm theo thứ tự phù hợp, khác với **việc đã chọn** trong lượt hiện tại. Dưới đây, nhóm chọn GI-12 và PAY-20 cho lượt này; tính năng đổi ngôn ngữ vẫn ở backlog. Priority là ưu tiên trong bối cảnh: việc nhỏ cản mốc thử có thể được làm trước một báo cáo ảnh hưởng lớn nhưng chưa chịu tác động ngay. **Severity** nói mức ảnh hưởng của vấn đề, không tự quyết việc nào làm trước.
 
-| Phiếu và mô tả                                 | Trạng thái và ưu tiên | Người báo → Người phụ trách       | Quan hệ, điều có thể xác nhận                                                                                  |
+| Phiếu và mô tả                                 | Trạng thái và ưu tiên | Người báo → Đầu mối phụ trách     | Quan hệ, điều có thể xác nhận                                                                                  |
 | ---------------------------------------------- | --------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | GI-12: thêm nhiều mã; có AC2 tính lại tổng     | In Progress; cao      | Minh → nhóm Giỏ (Lan là đầu mối)  | Đọc AC2 trong mô tả và xem liên kết BUG-27 trước khi xác nhận giỏ đạt.                                         |
 | T11: hiện ô số lượng                           | Done; thường          | Lan → Huy                         | Là một phần của GI-12. Done của T11 không nói logic tính tổng hay cả story đạt.                                |
 | BUG-27: B14, thêm A lần hai, tổng vẫn 65.000 ₫ | To Do; cao            | Mai (tester) → Huy                | Liên quan GI-12/AC2. Mai cung cấp bằng chứng; Huy phụ trách theo dõi/điều tra, không vì thế mà là nguyên nhân. |
-| PAY-20: thử thanh toán thẻ                     | Blocked; cao          | Lan → Bình                        | Cần SB-3 để thử. Môi trường thanh toán thử hiện không sẵn sàng. Chưa thực hiện ca thanh toán này.              |
+| PAY-20: người mua thanh toán bằng thẻ          | Blocked; cao          | Lan → Bình                        | Cần SB-3 để thử. Môi trường thanh toán thử hiện không sẵn sàng. Chưa thực hiện ca thanh toán này.              |
 | SB-3: khôi phục nơi mô phỏng thanh toán        | In Progress; cao      | Bình → người phụ trách môi trường | Đang ngăn thực hiện phần thử của PAY-20; cần cập nhật thời điểm có thể dùng và cách báo đã phục hồi.           |
 
 **Dependency (phụ thuộc)** là quan hệ cần một điều kiện hoặc đầu ra khác. Một phụ thuộc không nhất thiết đang chặn: PAY-20 cần dữ liệu thẻ mẫu, nhưng nếu dữ liệu đã có và được cấp, đường đó không hãm công việc. **Blocker** là vướng mắc hiện tại khiến một phần đã định chưa thể tiếp tục; hệ thống theo dõi có thể ghi bằng trạng thái hoặc cờ. Trong ví dụ, SB-3 là phụ thuộc đang chặn lượt thử thẻ, không chặn việc xác minh GI-12 trên dữ liệu giỏ.

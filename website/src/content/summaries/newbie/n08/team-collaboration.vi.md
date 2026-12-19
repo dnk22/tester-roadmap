@@ -10,11 +10,11 @@ version: 1
 
 ## Ca SALE20 từ quan sát đến quyết định
 
-DIS-31/R1 ghi tối thiểu 200.000 ₫ nhưng chưa nói trước hay sau ưu đãi tự động. B23: tiền hàng 220.000 ₫, ưu đãi 30.000 ₫, còn 190.000 ₫ trước phí; SALE20 bị từ chối. Quan sát không tự là defect khi quy tắc chưa chốt. BA tra chính sách, chủ chương trình xác nhận, PO ghi phạm vi R2: tính sau ưu đãi tự động, trước phí, từ đủ 200.000 ₫. Designer và Developer sửa phần liên quan, tester kiểm tra bản phù hợp: 190.000 từ chối; 230.000 − 30.000 = 200.000 áp mã, còn 180.000 trước phí.
+DIS-31/R1 ghi tối thiểu 200.000 ₫ nhưng chưa nói trước hay sau ưu đãi tự động. B23: tiền hàng 220.000 ₫, ưu đãi 30.000 ₫, còn 190.000 ₫ trước phí; SALE20 bị từ chối. Quan sát không tự là defect khi quy tắc chưa chốt. BA tra chính sách, chủ chương trình xác nhận, PO ghi phạm vi R2: tính sau ưu đãi tự động, trước phí, từ đủ 200.000 ₫. Designer và Developer sửa phần liên quan. B24 đã kiểm tra lại: 190.000 ₫ bị từ chối, không trừ thêm; 230.000 − 30.000 = 200.000 ₫ được áp mã, còn 180.000 ₫ trước phí. Phản hồi về câu giải thích chưa rõ được tách riêng, hẹn kiểm tra lại trên bản sau.
 
 ## Khi chưa có bản
 
-B24 chưa có thì chưa kiểm tra được B24; hỏi đầu mối bản thử, vẫn có thể đọc AC và mẫu. Giữ bằng chứng đúng R1/R2; đừng lấy một phiếu Done thay cho bằng chứng sẵn sàng.
+Nếu một bản mới chưa có thì chưa kiểm tra được bản đó; hỏi đầu mối bản thử, vẫn có thể đọc AC và mẫu. Giữ bằng chứng đúng R1/R2; đừng lấy một phiếu Done thay cho bằng chứng sẵn sàng.
 
 ## Bàn giao ngắn
 

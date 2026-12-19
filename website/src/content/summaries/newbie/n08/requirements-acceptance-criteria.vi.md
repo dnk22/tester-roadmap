@@ -14,11 +14,11 @@ Mục tiêu nói vì sao; chức năng nói hệ thống làm gì; yêu cầu ch
 
 ## Tự đọc GI-12
 
-R1: A 40.000 ₫, tồn 3; B 25.000 ₫, tồn 5; tổng tiền hàng chưa gồm ưu đãi/phí/thuế. Thêm A và B mỗi mã 1: hai dòng, tổng 65.000 ₫. Thêm 1 A: A = 2 cùng dòng, B = 1, tổng 105.000 ₫. Nếu A đã 3 với tồn 3, thêm bị từ chối, lượng/tổng giữ nguyên. B14 hiện A = 2 nhưng tổng 65.000 ₫: sai lệch với AC2, chưa biết nguyên nhân.
+R1: giỏ ban đầu rỗng; A 40.000 ₫, tồn 3; B 25.000 ₫, tồn 5; tổng tiền hàng chưa gồm ưu đãi/phí/thuế. AC1: thêm A và B mỗi mã 1: hai dòng, tổng 65.000 ₫. AC2: thêm 1 A: A = 2 cùng dòng, B = 1, tổng 105.000 ₫. AC3: nếu A đã 3 với tồn 3, thêm bị từ chối, lượng/tổng giữ nguyên. B14 hiện A = 2 nhưng tổng 65.000 ₫: sai lệch với AC2, chưa biết nguyên nhân.
 
 ## Hỏi đúng điều thiếu
 
-R1 không nói cộng voucher: hỏi BA và người có quyền chốt chính sách. Hủy lịch “trước giờ hẹn” cần biết mốc và bao gồm chính mốc hay không. AC đã đạt không chứng minh các tình huống khác đều được bao phủ.
+R1 không nói cộng voucher: hỏi BA và người có quyền chốt chính sách. Nếu được hủy đến đúng 24 giờ trước hẹn 10:00 thứ Ba, 10:00 thứ Hai được phép, 10:01 không. Nếu tài liệu chỉ nói “trước giờ hẹn”, hỏi mốc và điều kiện tại đúng mốc. AC đã đạt không chứng minh các tình huống khác đều được bao phủ.
 
 ## Tài liệu tham khảo
 

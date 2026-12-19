@@ -137,7 +137,7 @@
       "options": [
         {
           "id": "a",
-          "content": "Coi cú pháp story đã đủ để bắt buộc tăng lượng."
+          "content": "Tự mặc định tăng lượng vì đó là lựa chọn thường thấy rồi ghi làm kỳ vọng chính thức."
         },
         {
           "id": "b",
@@ -145,11 +145,11 @@
         },
         {
           "id": "c",
-          "content": "Lấy hành vi của một cửa hàng khác làm quy tắc."
+          "content": "Đọc ảnh mẫu có hai dòng và kết luận thêm trùng phải tạo dòng mới."
         },
         {
           "id": "d",
-          "content": "Chỉ hỏi Developer dùng ngôn ngữ nào để viết giỏ."
+          "content": "Lấy hành vi của bản B14 để xác định yêu cầu, chưa hỏi nhóm."
         }
       ],
       "correctAnswers": ["b"],
@@ -309,7 +309,7 @@
       "options": [
         {
           "id": "a",
-          "content": "Đúng màu xanh chứng minh tổng tiền đã đúng."
+          "content": "Nếu đúng màu như mẫu thì có thể lấy đó làm bằng chứng AC2 đã đạt ngoài điều kiện đã ghi."
         },
         {
           "id": "b",
@@ -317,11 +317,11 @@
         },
         {
           "id": "c",
-          "content": "Màu xanh tự thành yêu cầu nghiệp vụ bắt buộc."
+          "content": "Nếu bản mẫu đã được duyệt thì thay phần tính tổng của AC2 bằng quan sát màu chữ."
         },
         {
           "id": "d",
-          "content": "Nếu AC2 đạt thì template màu không cần xem ở bất kỳ bối cảnh nào."
+          "content": "Nếu R1 không ghi màu thì coi tất cả sai khác UI không bao giờ cần làm rõ."
         }
       ],
       "correctAnswers": ["b"],

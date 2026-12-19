@@ -12,15 +12,15 @@
         },
         {
           "id": "b",
-          "content": "Dịch vụ đã dùng sai công thức 200.000."
+          "content": "B23 đã dùng 190.000 ₫ làm đầu vào cho dịch vụ tính mã."
         },
         {
           "id": "c",
-          "content": "R1 chắc chắn áp dụng giá trước giảm."
+          "content": "R1 đã chọn mốc trước ưu đãi vì mô tả viết “giá trị đơn”."
         },
         {
           "id": "d",
-          "content": "Developer phải chuyển ưu đãi xuống bước sau."
+          "content": "Thông báo chứng minh công thức ở backend sai."
         }
       ],
       "correctAnswers": ["a"],
@@ -137,7 +137,7 @@
       "options": [
         {
           "id": "a",
-          "content": "Ghi B24 xử lý đúng vì R2 đã được duyệt."
+          "content": "Ghi R2 đã được duyệt nên ca chức năng có thể coi tạm đạt."
         },
         {
           "id": "b",
@@ -145,11 +145,11 @@
         },
         {
           "id": "c",
-          "content": "Kết luận chức năng B24 lỗi vì chưa thấy ở nơi thử."
+          "content": "Ghi B23 là kết quả cuối cùng dù nó không triển khai R2."
         },
         {
           "id": "d",
-          "content": "Đổi quan sát B23 thành kết quả B24."
+          "content": "Chờ B24 và dừng cả việc đọc mẫu và AC dù hai việc đó làm được."
         }
       ],
       "correctAnswers": ["b"],
@@ -309,7 +309,7 @@
       "options": [
         {
           "id": "a",
-          "content": "Chắc chắn bệnh nhân nhận hai tin, yêu cầu xóa mẫu."
+          "content": "Kết luận lời nhắc 09:00 đã được gửi vì nhật ký có ghi giờ cũ."
         },
         {
           "id": "b",
@@ -317,11 +317,11 @@
         },
         {
           "id": "c",
-          "content": "Báo lỗi quá hạn dù không có mốc chính sách."
+          "content": "Suy ra yêu cầu luôn thay lời nhắc theo giờ mới và báo lỗi ngay."
         },
         {
           "id": "d",
-          "content": "Chuyển trách nhiệm sang thiết kế giao diện ngay."
+          "content": "Đợi B32 rồi coi việc đổi giờ sẽ tự xử lý nếu không còn thấy dòng nhật ký cũ."
         }
       ],
       "correctAnswers": ["b"],
