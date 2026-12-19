@@ -1,0 +1,99 @@
+---
+kind: "lesson"
+id: "newbie-n06-authorization-access-control"
+slug: "authorization-access-control"
+title: "Phân quyền và kiểm soát truy cập"
+description: "So quyền đọc, sửa và duyệt đúng bản ghi, rồi ghi bằng chứng từ tình huống hoàn toàn giả lập."
+order: 4
+moduleId: "newbie-n06"
+version: 1
+estimatedMinutes: 15
+locale: "vi"
+status: "draft"
+difficulty: "beginner"
+references:
+  - title: "NIST: Kiểm soát truy cập theo vai trò"
+    url: "https://csrc.nist.gov/projects/role-based-access-control"
+    provider: "NIST"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "OWASP: Kiểm tra quyền truy cập"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    provider: "OWASP"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "IETF RFC 9110: Trạng thái HTTP 401, 403 và 404"
+    url: "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.2"
+    provider: "RFC Editor"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Phân biệt xác thực với phân quyền và giải thích vai trò, quyền, phạm vi dữ liệu.
+- Nêu vì sao ẩn nút chỉ là hành vi giao diện; hiểu ý nghĩa 401, 403 và trường hợp 404 theo hợp đồng.
+- Viết ghi chú từ bảng quan sát hai tài khoản thử, chỉ rõ sai lệch và giới hạn kết luận.
+
+</LearningBlock>
+
+## “Ai đang vào?” và “Được làm gì?”
+
+Xác thực trả lời câu hỏi về người hoặc tài khoản đang sử dụng phiên. **Phân quyền (authorization)** trả lời câu hỏi khác: chủ thể đó có được thực hiện **hành động này** trên **đối tượng này** trong điều kiện hiện tại không? Để đọc một quy tắc, gọi đủ ba phần: tài khoản, thao tác và tài nguyên. Chẳng hạn “A được đọc D17”, “A được sửa D17” và “A được đọc D21” là ba quyết định có thể khác nhau.
+
+**Quyền (permission)** là khả năng thực hiện một hành động theo chính sách. **Vai trò (role)** là cách nhóm quyền theo nhiệm vụ để gán cho tài khoản. Trong **RBAC** (kiểm soát truy cập theo vai trò), vai trò được dùng để quyết định quyền; ứng dụng còn có thể giới hạn theo dữ liệu, ví dụ theo chủ sở hữu hoặc chi nhánh. Tên vai trò không phải tên quyền. Hai người cùng vai trò “Khách hàng” có cùng nhóm thao tác, nhưng không có nghĩa họ được xem cùng tập bản ghi.
+
+## Đọc quyền theo hai trục
+
+Cổng đơn giả lập có D17 của khách A ở Chi nhánh Bắc và D21 của khách B ở Chi nhánh Nam. Nhân viên C phụ trách Bắc. Quy tắc thực hành chỉ áp dụng dữ liệu giả dưới đây.
+
+| Tài khoản đang có phiên | Xem chi tiết                                | Duyệt đơn                                      |
+| ----------------------- | ------------------------------------------- | ---------------------------------------------- |
+| A, khách hàng           | Chỉ đơn của A: được xem D17, không xem D21. | Không duyệt, kể cả D17.                        |
+| B, khách hàng           | Chỉ đơn của B: được xem D21, không xem D17. | Không duyệt, kể cả D21.                        |
+| C, nhân viên Bắc        | Xem đơn thuộc Bắc, trong mẫu là D17.        | Có quyền duyệt đơn thuộc Bắc, không duyệt D21. |
+
+Đối chiếu **quyền theo chức năng** bằng cùng một đơn trong phạm vi để xem ai được duyệt. Đối chiếu **quyền theo dữ liệu** bằng cùng thao tác xem và so hai đơn hoặc hai tài khoản theo mẫu. Đổi tài khoản, hành động và đơn cùng lúc sẽ khó giải thích hơn. Nếu màn hình yêu cầu trạng thái đơn cụ thể trước khi duyệt, phải giữ trạng thái đó giống nhau trong ca so sánh.
+
+## Nút có thể biến mất; quyết định vẫn ở máy chủ
+
+Giao diện ẩn hoặc vô hiệu nút giúp người dùng hiểu điều họ được làm. Nó không thay thế việc máy chủ quyết định cho từng yêu cầu. Ví dụ nếu C không thấy nút duyệt D21, tester mới quan sát được cách trình bày quyền; chưa có bằng chứng về kết quả kiểm soát dữ liệu của dịch vụ. Ngược lại, thấy nút nhưng dịch vụ từ chối có thể là sai lệch giao diện nếu thiết kế yêu cầu ẩn. Với phần nhập môn này, chỉ dùng **phản hồi hoặc tình huống thử đã cấp** để đối chiếu, không tìm URL của người khác, sửa mã, gửi lại yêu cầu hay thử trên hệ thống thật.
+
+Theo HTTP, **401** cho biết yêu cầu thiếu thông tin xác thực hợp lệ cho tài nguyên, chẳng hạn phiên hết hạn. **403** cho biết máy chủ hiểu yêu cầu nhưng từ chối thực hiện; trong ví dụ này có thể vì không đủ quyền. Máy chủ có thể dùng **404** để không tiết lộ sự tồn tại của tài nguyên bị từ chối. **404 một mình không chứng minh đơn bị xóa hay không tồn tại.** Giao diện web còn có thể điều hướng về trang đăng nhập. Ghi hành vi và đối chiếu hợp đồng HTTP/UI của đúng ứng dụng, không biến các ví dụ thành quy tắc bắt buộc mọi endpoint.
+
+## Thực hành: khoanh đúng sai lệch trước khi bàn giao
+
+**Dữ liệu cấp sẵn**, không gửi yêu cầu. Hợp đồng của cổng giả lập: thiếu phiên trả 401; tài khoản đã đăng nhập mà xem đơn ngoài phạm vi nhận 403 và **không có chi tiết đơn**. Trang chỉ nên hiện nút duyệt cho nhân viên được phép. Bảng dưới là các dấu vết giả lập đã lọc thông tin.
+
+| Mốc   | Tài khoản và thao tác                                          | Kết quả quan sát                                                          |
+| ----- | -------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| 10:00 | A có phiên, xem D17 của mình.                                  | 200; thấy dòng tên mặt hàng giả lập. Không hiện nút duyệt.                |
+| 10:02 | B có phiên, xem D21 của mình.                                  | 200; thấy đúng mặt hàng. Không hiện nút duyệt.                            |
+| 10:03 | B có phiên, luồng mẫu được cấp để đối chiếu D17 ngoài phạm vi. | 200; thấy cả dòng mặt hàng của D17.                                       |
+| 10:06 | Không có phiên, mở vùng chi tiết của bài tập.                  | 401; không trả chi tiết.                                                  |
+| 10:09 | C có phiên, xem D17 thuộc Bắc.                                 | 200; hiện nút duyệt. Không thực hiện thao tác duyệt trong tình huống này. |
+
+Trước khi xem đáp án, viết ba dòng: (1) hàng không khớp và quy tắc bị vi phạm, (2) đối chiếu kỳ vọng với thực tế, (3) điều chưa thể kết luận. Tự đối chiếu bằng ví dụ:
+
+> Lúc 10:03, B vẫn có phiên và được xem D21, nhưng không có quyền đọc D17 của A. Kỳ vọng 403 và không có chi tiết; kết quả 200 và có chi tiết mặt hàng D17. Sai lệch nằm ở kết quả truy cập dữ liệu quan sát được; mẫu không cho biết lớp hay quy tắc nội bộ nào gây ra.
+
+Dòng 10:09 chỉ cho thấy nút duyệt hợp kỳ vọng ở UI, không chứng minh thao tác duyệt đã thành công hay đã kiểm tra quyền trên mọi đơn. Một báo cáo hữu ích tách các phép thử đã thực hiện khỏi những bước chưa thực hiện. Khi chuyển bằng chứng cho đồng đội, chỉ giữ vai trò, alias, bản ghi giả lập, yêu cầu, thời điểm, kết quả và trạng thái. Không đưa thông tin đăng nhập hay dữ liệu cá nhân vào bài.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Xác thực hợp lệ là điều kiện về phiên, không phải quyền chung cho mọi hành động hay bản ghi.
+- Đối chiếu tách quyền thao tác và phạm vi dữ liệu; ẩn nút không thay thế quyết định ở máy chủ.
+- Ghi kỳ vọng, thực tế và điều chưa kết luận; không suy nguyên nhân chỉ từ mã HTTP.
+
+</LearningBlock>

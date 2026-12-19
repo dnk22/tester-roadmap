@@ -1,0 +1,95 @@
+---
+kind: "lesson"
+id: "newbie-n06-session-cookie-token"
+slug: "session-cookie-token"
+title: "Session, Cookie và Token"
+description: "Đọc trạng thái đăng nhập qua lượt tải lại, hết hạn và đăng xuất trên hai thiết bị thử."
+order: 3
+moduleId: "newbie-n06"
+version: 1
+estimatedMinutes: 14
+locale: "vi"
+status: "draft"
+difficulty: "beginner"
+references:
+  - title: "MDN: Cách trình duyệt dùng cookie HTTP"
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "NIST SP 800-63B-4: Quản lý phiên xác thực"
+    url: "https://pages.nist.gov/800-63-4/sp800-63b.html#sessmgmt"
+    provider: "NIST"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "IETF RFC 6749: Access token và refresh token"
+    url: "https://www.rfc-editor.org/rfc/rfc6749.html#section-1.4"
+    provider: "RFC Editor"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Mô tả phiên đăng nhập và phân biệt phiên, mã phiên, cookie và token.
+- Giải thích access token, refresh token, hết hạn và “Ghi nhớ đăng nhập” trong ngữ cảnh cụ thể.
+- Đối chiếu hành vi sau tải lại, đổi thiết bị và đăng xuất mà không cần nhìn bí mật phiên.
+
+</LearningBlock>
+
+## Mỗi lần mở trang, vì sao không phải nhập lại mật khẩu?
+
+Giao tiếp HTTP không tự biết hai yêu cầu kế tiếp thuộc cùng lần đăng nhập. Ứng dụng cần nhận ra **phiên đăng nhập (session)**: trạng thái gắn một nhóm thao tác với lần xác thực đã xảy ra, trong một khoảng thời gian và phạm vi nhất định. **Mã phiên (session ID)** là giá trị dùng để tham chiếu phiên trong một thiết kế phổ biến; mã phiên không phải tên người dùng.
+
+Ví dụ ứng dụng quản lý lịch hẹn giả lập lưu trạng thái phiên ở máy chủ. Luồng có thể được đọc như sau:
+
+1. A xác thực thành công. Máy chủ tạo phiên và gửi một cookie mang mã phiên.
+2. Khi A mở lịch hẹn, trình duyệt gửi cookie với yêu cầu nằm trong phạm vi áp dụng. Máy chủ dùng mã để tra phiên và kiểm tra nó còn hiệu lực.
+3. Máy chủ tiếp tục kiểm tra A có quyền xem lịch đang mở không. Có phiên hợp lệ không có nghĩa mọi truy cập sẽ được chấp nhận.
+4. Khi phiên hết hạn hoặc bị kết thúc, cùng yêu cầu không còn được chấp nhận như khi phiên hợp lệ. Hành vi hiển thị có thể là yêu cầu đăng nhập lại theo thiết kế.
+
+Đây là **một** mô hình, không phải sơ đồ chung mọi ứng dụng. Có hệ dùng cookie chứa giá trị khác mã phiên; có hệ quản lý trạng thái bằng token không qua cookie.
+
+## Đừng gọi cả ba thứ là “cookie đăng nhập”
+
+| Khái niệm       | Vai trò                                                                                                       | Ví dụ hoặc phản ví dụ                                                                                          |
+| --------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Phiên đăng nhập | Trạng thái cho biết người dùng đã xác thực trong bối cảnh nào và còn hiệu lực không.                          | Một lượt đăng nhập trên máy A có thể khác lượt trên điện thoại B.                                              |
+| Cookie          | Cơ chế trình duyệt lưu và gửi dữ liệu theo các điều kiện như máy chủ, đường dẫn và thời hạn.                  | Cookie giao diện tối có thể tồn tại dù chưa đăng nhập. Cookie mang mã phiên không tự khiến phiên hợp lệ.       |
+| Access token    | Trong kiến trúc có token, thông tin dùng để truy cập tài nguyên được bảo vệ trong phạm vi và thời hạn đã cấp. | Token hết hạn không còn dùng được cho tài nguyên theo chính sách, kể cả giao diện vẫn hiện tên.                |
+| Refresh token   | Nếu được cấp, dùng để xin access token mới từ dịch vụ cấp token, không phải để trực tiếp mở tài nguyên.       | Làm mới thành công có thể giúp sử dụng tiếp mà không thấy màn đăng nhập; thất bại có thể dẫn tới xác thực lại. |
+
+**Token** là tên chung cho giá trị đại diện cho một quyền hoặc trạng thái trong hợp đồng thực tế. Không phải token nào cũng là JWT, không phải ứng dụng nào cũng có refresh token, và không thấy hộp thoại đăng nhập không chứng minh ứng dụng dùng một loại token cụ thể. Bài này chỉ cần biết chức năng và giới hạn; không mở DevTools để sao chép cookie hoặc token.
+
+## Ba câu hỏi về thời gian và thiết bị
+
+**Hết hạn do không hoạt động** tính từ hoạt động hợp lệ gần nhất theo định nghĩa của hợp đồng. **Hết hạn tổng thể** giới hạn phiên dựa trên mốc xác thực hoặc xác thực lại; thao tác đều đặn có thể không làm kéo dài mốc này. Access token hết hạn không đồng nghĩa toàn bộ phiên kết thúc nếu thiết kế cho làm mới hợp lệ. Thời gian của một ví dụ không phải mặc định chung cho sản phẩm khác.
+
+**Ghi nhớ đăng nhập (Remember Me)** có thể giúp ứng dụng duy trì hoặc khôi phục trạng thái qua lần mở lại theo chính sách. Nó không có nghĩa trình duyệt lưu mật khẩu hoặc phiên tồn tại mãi. Không kết luận chỉ từ một lần tải trang: tải lại cùng tab, đóng/mở trình duyệt, để yên một khoảng thời gian và mở trên thiết bị khác là các điều kiện khác nhau.
+
+**Đăng xuất** có phạm vi. Khi yêu cầu nói “đăng xuất trên thiết bị này”, máy A có thể mất phiên trong khi máy B tiếp tục hợp lệ. “Đăng xuất khỏi mọi thiết bị” là một cam kết khác. Với đăng nhập qua nhà cung cấp, đăng xuất ứng dụng không nhất thiết kết thúc cả phiên tại nhà cung cấp. Ảnh trang cũ sau khi nhấn Back không chứng minh yêu cầu mới còn được máy chủ cho phép; hãy đọc trạng thái sau khi mở lại theo đường đi thử đã cấp.
+
+## Đọc một phiếu quan sát phiên
+
+Yêu cầu giả lập: A và B có các phiên riêng; phiên chấm dứt nếu không thao tác đủ 15 phút; “Đăng xuất” chỉ áp dụng trên thiết bị hiện tại. Lúc 09:00, hai thiết bị đăng nhập bằng một tài khoản thử. Lúc 09:05, A đăng xuất. Lúc 09:06, A mở lại trang lịch và thấy màn đăng nhập, B mở lại lịch thành công. Đến 09:22, B không thao tác thêm từ 09:06 và được yêu cầu xác thực lại khi mở lịch.
+
+Kết quả phù hợp với yêu cầu mẫu. Muốn bàn giao ca lỗi, ghi **thiết bị hoặc hồ sơ trình duyệt, mốc hoạt động cuối, thao tác, màn hình sau lần đọc mới**. Không đính kèm mã phiên, token, header xác thực hoặc dữ liệu lịch cá nhân. Đừng gọi B còn truy cập được ở 09:06 là lỗi đăng xuất nếu hợp đồng chỉ nói “thiết bị hiện tại”.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Cookie có thể mang giá trị phục vụ phiên, nhưng cookie không phải phiên và phiên vẫn cần được kiểm tra.
+- Access token và refresh token có nhiệm vụ khác nhau; không suy ra định dạng hay kết cấu lưu.
+- Đối chiếu điều kiện hết hạn và phạm vi đăng xuất từ yêu cầu, không từ việc giao diện còn hiện tên.
+
+</LearningBlock>

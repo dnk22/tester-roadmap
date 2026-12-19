@@ -1,0 +1,81 @@
+---
+kind: "lesson"
+id: "newbie-n06-authentication"
+slug: "authentication"
+title: "Xác thực người dùng"
+description: "Phân tích những gì hệ thống kiểm tra khi đăng nhập và khi khôi phục tài khoản."
+order: 2
+moduleId: "newbie-n06"
+version: 1
+estimatedMinutes: 13
+locale: "vi"
+status: "draft"
+difficulty: "beginner"
+references:
+  - title: "NIST SP 800-63B-4: Phương thức xác thực và yếu tố"
+    url: "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    provider: "NIST"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "NIST SP 800-63C-4: Liên kết định danh và đăng nhập một lần"
+    url: "https://pages.nist.gov/800-63-4/sp800-63c.html"
+    provider: "NIST"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Giải thích xác thực khác với cung cấp định danh và khác với cấp quyền sau đăng nhập.
+- Phân biệt OTP, MFA, sinh trắc, đăng nhập qua nhà cung cấp và SSO ở mức nhận biết.
+- Đối chiếu ca đăng nhập, thất bại, khôi phục và đặt lại theo yêu cầu thử.
+
+</LearningBlock>
+
+## Tách bước nhận diện khỏi bước chứng minh
+
+Khi nhập tên đăng nhập, người dùng nói “tôi muốn vào tài khoản này”. **Xác thực (authentication)** là quá trình hệ thống kiểm tra bằng chứng để đánh giá người đang thao tác có kiểm soát phương thức gắn với tài khoản đó hay không. Kết quả thành công có thể tạo phiên đăng nhập; việc phiên đó được xem hay sửa gì là quyết định **phân quyền** ở Bài 4.
+
+Một luồng thông thường là: **chọn tài khoản → kiểm tra bằng chứng → xác thực thành công hoặc từ chối → tạo phiên nếu thành công**. Có thể có thêm bước kiểm tra trạng thái tài khoản, điều kiện thiết bị hoặc yêu cầu xác thực lại. Vì vậy “mật khẩu đúng” và “được vào bất kỳ màn hình nào” không phải một kết luận.
+
+## Đếm loại yếu tố, không đếm màn hình
+
+| Yếu tố           | Câu hỏi để nhận ra                                                               | Ví dụ ở mức nhập môn                                                                  |
+| ---------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Điều bạn biết    | Người dùng có biết thông tin đã đăng ký không?                                   | Mật khẩu hoặc mã PIN bí mật.                                                          |
+| Điều bạn có      | Người dùng có chứng minh đang kiểm soát thiết bị/phương tiện đã liên kết không?  | Ứng dụng xác thực trên thiết bị đã đăng ký.                                           |
+| Đặc điểm của bạn | Thiết bị hoặc hệ thống có đối chiếu được đặc điểm sinh trắc theo thiết kế không? | Dấu vân tay hoặc khuôn mặt có thể dùng để mở khóa phương thức xác thực trên thiết bị. |
+
+**MFA** là xác thực dùng ít nhất hai loại yếu tố khác nhau. Mật khẩu rồi trả lời một câu hỏi bí mật vẫn cùng loại “điều bạn biết”. Một phương thức có thể kết hợp nhiều yếu tố trong cùng thao tác; ngược lại, nhiều màn hình không làm tăng số loại yếu tố.
+
+**OTP** là mã dùng một lần. Một luồng chỉ yêu cầu mã từ ứng dụng đã liên kết mà không yêu cầu yếu tố khác có thể là xác thực một yếu tố. Mật khẩu kết hợp với mã chứng minh kiểm soát thiết bị độc lập có thể là hai yếu tố. Nếu chỉ thấy ô nhập OTP nhưng không biết mã lấy từ đâu, không đủ bằng chứng để gọi luồng đó là MFA. Với sinh trắc, thấy màn hình dùng vân tay không chứng minh máy chủ nhận dữ liệu vân tay: hệ thống có thể chỉ nhận kết quả xác thực từ thiết bị. Không so sánh mức bảo đảm của các phương thức chỉ bằng số bước.
+
+## Đăng nhập qua một nơi, sử dụng ở nơi khác
+
+Khi nhấn “Đăng nhập qua Hệ thống công ty”, ứng dụng có thể dựa vào kết quả xác thực từ nhà cung cấp định danh. Ứng dụng vẫn phải xác định tài khoản tương ứng, trạng thái tài khoản và quyền trong chính sản phẩm. **Đăng nhập một lần (SSO)** là trải nghiệm dùng một phiên xác thực chung cho nhiều ứng dụng có quan hệ tin cậy; chúng vẫn có thể quản lý phiên riêng và người dùng có thể phải xác thực lại theo chính sách. Nút đăng nhập bên thứ ba là một lựa chọn phương thức, chưa đủ chứng minh rằng các ứng dụng chia sẻ trạng thái đăng nhập hay đăng xuất.
+
+## Khi đăng nhập không thành công, đường đi nào còn lại?
+
+- **Đăng nhập:** dùng phương thức đang hợp lệ để tạo trạng thái sử dụng.
+- **Khôi phục tài khoản:** dùng đường đi đã quy định khi không còn dùng được phương thức quen thuộc. Quy trình có thể yêu cầu thêm bằng chứng hoặc liên hệ hỗ trợ.
+- **Đặt lại mật khẩu:** thay mật khẩu sau khi hoàn tất điều kiện khôi phục. Không mặc định đã đăng nhập, và không mặc định tất cả phiên cũ bị đóng.
+
+**Ca đọc luồng:** môi trường thử dùng tài khoản A cần mật khẩu và OTP từ thiết bị đã liên kết. Thiết kế quy định mã hết hạn không tạo phiên. A nhập mật khẩu đúng nhưng dùng một mã mẫu đã hết hạn do bộ thử cung cấp. Màn hình phải giữ ở bước xác thực và cho đường đi phù hợp theo thiết kế; không được coi việc pass bước mật khẩu là đã đăng nhập. Với ca đặt lại đã hoàn thành, kiểm tra mật khẩu mới ở luồng đăng nhập và đối chiếu riêng quy định dành cho mật khẩu cũ/phiên cũ; không ghi lại các giá trị bí mật.
+
+Khi báo lỗi, ghi phương thức, bước, trạng thái tài khoản đã biết, thông báo và điểm quan sát xác nhận phiên đã hình thành hay chưa. Không chụp QR thiết lập, OTP, mật khẩu hay liên kết khôi phục. Không kiểm tra luồng bằng cách gửi hàng loạt yêu cầu.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Xác thực là kiểm tra bằng chứng, không phải chỉ biết một định danh.
+- OTP là một phương pháp dùng mã một lần; MFA đếm các loại yếu tố thực sự được dùng.
+- Đăng nhập, khôi phục, đặt lại và cấp quyền không thay thế nhau.
+
+</LearningBlock>

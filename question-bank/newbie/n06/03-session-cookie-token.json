@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n06-03-q01",
+      "lessonId": "newbie-n06-session-cookie-token",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng mẫu gửi cookie lưu giao diện tối trước khi đăng nhập. Cookie đó chứng minh điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phiên tài khoản đã được tạo."
+        },
+        {
+          "id": "b",
+          "content": "Quyền truy cập dữ liệu riêng đã được cấp."
+        },
+        {
+          "id": "c",
+          "content": "Cookie luôn chứa mật khẩu."
+        },
+        {
+          "id": "d",
+          "content": "Trình duyệt có thể lưu tùy chọn; chưa chứng minh có phiên đăng nhập."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Cookie là cơ chế mang dữ liệu, không phải cookie nào cũng phục vụ đăng nhập.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Session, Cookie và Token",
+          "url": "/learn/newbie/identity-access-fundamentals/session-cookie-token/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-03-q02",
+      "lessonId": "newbie-n06-session-cookie-token",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong thiết kế mẫu dùng mã phiên, máy chủ nhận mã rồi kiểm tra phiên. Mã phiên có vai trò nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tên hiển thị của tài khoản."
+        },
+        {
+          "id": "b",
+          "content": "Tham chiếu đến trạng thái phiên để kiểm tra."
+        },
+        {
+          "id": "c",
+          "content": "Mật khẩu dùng để đăng ký."
+        },
+        {
+          "id": "d",
+          "content": "Danh sách tất cả vai trò trong ứng dụng."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Mã là giá trị dùng để tra phiên trong mô hình này; vẫn cần kiểm tra hiệu lực và quyền.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Session, Cookie và Token",
+          "url": "/learn/newbie/identity-access-fundamentals/session-cookie-token/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-03-q03",
+      "lessonId": "newbie-n06-session-cookie-token",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng thử có access token hết hạn và refresh token còn hợp lệ. Hợp đồng cho phép làm mới. Điều gì có thể xảy ra?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ứng dụng xin access token mới và phiên sử dụng tiếp tục theo hợp đồng."
+        },
+        {
+          "id": "b",
+          "content": "Refresh token được dùng trực tiếp thay access token để mở mọi tài nguyên."
+        },
+        {
+          "id": "c",
+          "content": "Người dùng bắt buộc bị đăng xuất trên mọi thiết bị."
+        },
+        {
+          "id": "d",
+          "content": "Máy chủ phải đổi mật khẩu để cho kết nối mới."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Refresh token có thể được dùng ở dịch vụ cấp mới; hết hạn access token không tự đồng nghĩa kết thúc mọi phiên.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Session, Cookie và Token",
+          "url": "/learn/newbie/identity-access-fundamentals/session-cookie-token/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-03-q04",
+      "lessonId": "newbie-n06-session-cookie-token",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn thấy ứng dụng duy trì đăng nhập sau tải lại tab. Kết luận nào không vượt bằng chứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Token chắc chắn dùng định dạng JWT."
+        },
+        {
+          "id": "b",
+          "content": "Mật khẩu chắc chắn nằm trong cookie."
+        },
+        {
+          "id": "c",
+          "content": "Trạng thái sử dụng sau lần tải lại vẫn hợp lệ; chưa biết cơ chế phía sau."
+        },
+        {
+          "id": "d",
+          "content": "Ứng dụng bắt buộc phải có refresh token."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Các kiến trúc khác nhau có thể cho cùng hành vi, nên không suy ra định dạng hay cách lưu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Session, Cookie và Token",
+          "url": "/learn/newbie/identity-access-fundamentals/session-cookie-token/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-03-q05",
+      "lessonId": "newbie-n06-session-cookie-token",
+      "type": "SINGLE_CHOICE",
+      "content": "Hợp đồng hết phiên sau 15 phút không có thao tác hợp lệ. Lần hoạt động cuối 11:00; lần đọc mới lúc 11:16. Kỳ vọng nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phiên hết hạn do không hoạt động; theo luồng yêu cầu xác thực lại."
+        },
+        {
+          "id": "b",
+          "content": "Phiên tiếp tục vì mất kết nối dưới một giờ."
+        },
+        {
+          "id": "c",
+          "content": "Phiên được khôi phục vì nút Remember Me được nhìn thấy."
+        },
+        {
+          "id": "d",
+          "content": "Thời điểm 11:16 khởi tạo lại phiên cũ trước khi hệ thống kiểm tra."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Đã qua 16 phút và không có hoạt động hợp lệ ở giữa; kiểm tra theo ngưỡng đã cung cấp.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Session, Cookie và Token",
+          "url": "/learn/newbie/identity-access-fundamentals/session-cookie-token/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-03-q06",
+      "lessonId": "newbie-n06-session-cookie-token",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiên có giới hạn tổng thể 60 phút tính từ xác thực gần nhất, không kéo dài theo thao tác thông thường. A xác thực 08:00, hoạt động 08:59, không xác thực lại. Ca đọc 09:01 nên ra sao?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phiên phải còn vì chưa bất động đủ 60 phút."
+        },
+        {
+          "id": "b",
+          "content": "Không tiếp tục dựa trên phiên cũ chỉ vì vừa hoạt động; đã vượt giới hạn tổng thể."
+        },
+        {
+          "id": "c",
+          "content": "Mọi trang phải hiển thị tên A vì tab chưa đóng."
+        },
+        {
+          "id": "d",
+          "content": "Quy tắc này chỉ áp dụng khi A không tích Remember Me."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Giới hạn tổng thể khác giới hạn không hoạt động; thao tác 08:59 không đổi mốc xác thực trong đề.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Session, Cookie và Token",
+          "url": "/learn/newbie/identity-access-fundamentals/session-cookie-token/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-03-q07",
+      "lessonId": "newbie-n06-session-cookie-token",
+      "type": "SINGLE_CHOICE",
+      "content": "Nút “Ghi nhớ đăng nhập” đã được chọn. Chưa biết thời hạn của sản phẩm. Cách kiểm tra nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Khẳng định trình duyệt lưu mật khẩu ở dạng có thể đọc."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ thử tải lại một lần rồi kết luận phiên không hết hạn."
+        },
+        {
+          "id": "c",
+          "content": "Thử ở một thiết bị lạ và đòi cùng trạng thái mặc định."
+        },
+        {
+          "id": "d",
+          "content": "Tìm quy tắc rồi đối chiếu khi mở lại trình duyệt đúng điều kiện, không suy phiên vô hạn."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Việc ghi nhớ tùy chính sách và bối cảnh; một lần tải lại không chứng minh các trường hợp khác.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Session, Cookie và Token",
+          "url": "/learn/newbie/identity-access-fundamentals/session-cookie-token/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-03-q08",
+      "lessonId": "newbie-n06-session-cookie-token",
+      "type": "SINGLE_CHOICE",
+      "content": "Yêu cầu logout chỉ kết thúc phiên hiện tại. A và B là hai thiết bị cùng tài khoản; A đăng xuất, B vẫn đọc được màn được phép. Báo lỗi không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có, mọi logout phải kết thúc mọi thiết bị."
+        },
+        {
+          "id": "b",
+          "content": "Có, nếu tài khoản trên A và B chung tên."
+        },
+        {
+          "id": "c",
+          "content": "Không chỉ vì B còn truy cập; điều đó phù hợp phạm vi logout đã nêu."
+        },
+        {
+          "id": "d",
+          "content": "Không, vì đăng xuất không bao giờ làm mất phiên nào."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Phạm vi của yêu cầu là phiên A. Kiểm tra thêm A ở lần truy cập mới, không gộp thiết kế logout cục bộ và toàn bộ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Session, Cookie và Token",
+          "url": "/learn/newbie/identity-access-fundamentals/session-cookie-token/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-03-q09",
+      "lessonId": "newbie-n06-session-cookie-token",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau logout, Back hiện nội dung trang vừa xem. Cần điều gì trước khi kết luận máy chủ vẫn cho đọc tài nguyên?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Quan sát kết quả lần truy cập mới trong đường đi thử đã cấp."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ ảnh trang sau Back là đủ chứng minh quyền máy chủ."
+        },
+        {
+          "id": "c",
+          "content": "Mở dữ liệu của người dùng thật để đối chứng."
+        },
+        {
+          "id": "d",
+          "content": "Đọc và gửi token của lần đăng nhập trước cho đồng đội."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Trang đã hiển thị trước đó và phản hồi mới là hai điểm quan sát khác nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Session, Cookie và Token",
+          "url": "/learn/newbie/identity-access-fundamentals/session-cookie-token/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-03-q10",
+      "lessonId": "newbie-n06-session-cookie-token",
+      "type": "SINGLE_CHOICE",
+      "content": "Bàn giao lỗi phiên tự hết sớm trên B. Thông tin nào giúp lặp lại mà không tiết lộ bí mật?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cookie phiên đầy đủ và ảnh header đăng nhập."
+        },
+        {
+          "id": "b",
+          "content": "Hồ sơ trình duyệt thử, mốc hoạt động cuối, quy tắc thời hạn và trạng thái sau lần đọc mới."
+        },
+        {
+          "id": "c",
+          "content": "Mật khẩu và OTP của người thử."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ thời gian xảy ra, không cần biết thiết bị hoặc mốc trước đó."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Bằng chứng đủ gồm bối cảnh, điều kiện, kỳ vọng và kết quả; không dùng giá trị bí mật để ghi log.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Session, Cookie và Token",
+          "url": "/learn/newbie/identity-access-fundamentals/session-cookie-token/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n06-04-q01",
+      "lessonId": "newbie-n06-authorization-access-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai tài khoản A và B cùng vai trò Khách hàng. A chỉ xem đơn của A, B chỉ xem đơn của B. So sánh này minh họa gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chung vai trò không đồng nghĩa cùng phạm vi bản ghi."
+        },
+        {
+          "id": "b",
+          "content": "Không thể cùng vai trò nếu danh sách đơn khác nhau."
+        },
+        {
+          "id": "c",
+          "content": "Vai trò chính là mã đơn đầu tiên."
+        },
+        {
+          "id": "d",
+          "content": "Nếu đều xác thực thì đều được xem dữ liệu của nhau."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Quyền thao tác có thể chung, nhưng quy định chủ sở hữu khiến dữ liệu được truy cập khác nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân quyền và kiểm soát truy cập",
+          "url": "/learn/newbie/identity-access-fundamentals/authorization-access-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-04-q02",
+      "lessonId": "newbie-n06-authorization-access-control",
+      "type": "SINGLE_CHOICE",
+      "content": "C được phép xem đơn D17 nhưng không được duyệt vì thiếu chức năng này. Điều gì đang khác?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phương thức xác thực khi mở D17."
+        },
+        {
+          "id": "b",
+          "content": "Mã của bản ghi D17."
+        },
+        {
+          "id": "c",
+          "content": "Quyền đối với hai hành động trên cùng tài nguyên."
+        },
+        {
+          "id": "d",
+          "content": "Thời hạn cookie của C."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Một tài nguyên có thể được cấp quyền đọc nhưng không cấp quyền duyệt.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân quyền và kiểm soát truy cập",
+          "url": "/learn/newbie/identity-access-fundamentals/authorization-access-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-04-q03",
+      "lessonId": "newbie-n06-authorization-access-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhân viên Bắc được duyệt đơn trong Bắc. So quyền duyệt D17 ở Bắc và D21 ở Nam nhưng thao tác và trạng thái đơn giống nhau. Yếu tố được cô lập là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Loại yếu tố xác thực."
+        },
+        {
+          "id": "b",
+          "content": "Tuổi của phiên."
+        },
+        {
+          "id": "c",
+          "content": "Số bước đăng nhập."
+        },
+        {
+          "id": "d",
+          "content": "Phạm vi dữ liệu theo chi nhánh."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Giữ thao tác và điều kiện tương đương để quan sát tác động của phạm vi dữ liệu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân quyền và kiểm soát truy cập",
+          "url": "/learn/newbie/identity-access-fundamentals/authorization-access-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-04-q04",
+      "lessonId": "newbie-n06-authorization-access-control",
+      "type": "SINGLE_CHOICE",
+      "content": "B không thấy nút duyệt đơn. Có thể kết luận điều gì chắc chắn từ quan sát này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Máy chủ từ chối mọi yêu cầu duyệt của B."
+        },
+        {
+          "id": "b",
+          "content": "Nút không hiển thị với B tại thời điểm thử; chưa có bằng chứng máy chủ đã kiểm tra một yêu cầu duyệt."
+        },
+        {
+          "id": "c",
+          "content": "Vai trò B không có quyền đọc bất kỳ đơn nào."
+        },
+        {
+          "id": "d",
+          "content": "B không đăng nhập vì nút bị ẩn."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Hiển thị hoặc ẩn nút là hành vi UI, không chứng minh máy chủ thực thi quyền.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân quyền và kiểm soát truy cập",
+          "url": "/learn/newbie/identity-access-fundamentals/authorization-access-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-04-q05",
+      "lessonId": "newbie-n06-authorization-access-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Yêu cầu thử trả 401 khi thiếu phiên hợp lệ. Với ca không đăng nhập, phản hồi là 401 và không có dữ liệu. Cách đọc nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chứng minh tài khoản đang dùng không có vai trò duyệt."
+        },
+        {
+          "id": "b",
+          "content": "Chứng minh bản ghi đã xóa."
+        },
+        {
+          "id": "c",
+          "content": "Chứng minh trình duyệt có cookie hợp lệ."
+        },
+        {
+          "id": "d",
+          "content": "Khớp kỳ vọng về xác thực trong kịch bản."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "401 trong kịch bản này nói thiếu xác thực hợp lệ, không phải kết luận về vai trò hay sự tồn tại của dữ liệu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân quyền và kiểm soát truy cập",
+          "url": "/learn/newbie/identity-access-fundamentals/authorization-access-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-04-q06",
+      "lessonId": "newbie-n06-authorization-access-control",
+      "type": "SINGLE_CHOICE",
+      "content": "B có phiên đúng, hợp đồng trả 403 khi xem đơn ngoài sở hữu. Phản hồi 403 và không có dữ liệu. Nhận xét nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "B chưa xác thực dù đề cho đã có phiên hợp lệ."
+        },
+        {
+          "id": "b",
+          "content": "B được phép xem vì phiên còn hiệu lực."
+        },
+        {
+          "id": "c",
+          "content": "Khớp yêu cầu từ chối truy cập theo phạm vi."
+        },
+        {
+          "id": "d",
+          "content": "Bản ghi không tồn tại nên phải xóa từ bộ dữ liệu."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Xác thực không vượt qua chính sách phạm vi. 403 kèm không có dữ liệu phù hợp yêu cầu ở đây.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân quyền và kiểm soát truy cập",
+          "url": "/learn/newbie/identity-access-fundamentals/authorization-access-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-04-q07",
+      "lessonId": "newbie-n06-authorization-access-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Sản phẩm có chủ trương dùng 404 để không lộ tài nguyên ngoài quyền. Một trong các tình huống thử có 404; chưa biết bản ghi thực sự tồn tại không. Kết luận đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ từ 404 không thể phân biệt chắc chắn không tồn tại và bị che vì thiếu quyền."
+        },
+        {
+          "id": "b",
+          "content": "404 chứng minh bản ghi đã bị xóa."
+        },
+        {
+          "id": "c",
+          "content": "404 chứng minh tài khoản chưa đăng nhập."
+        },
+        {
+          "id": "d",
+          "content": "404 chứng minh có dữ liệu bị hiển thị."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Theo hợp đồng và HTTP, 404 có thể che sự tồn tại của tài nguyên; cần điều kiện thử khác đã được cấp.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân quyền và kiểm soát truy cập",
+          "url": "/learn/newbie/identity-access-fundamentals/authorization-access-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-04-q08",
+      "lessonId": "newbie-n06-authorization-access-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Luồng mẫu quy định B không được xem dữ liệu D17 của A, phải nhận 403 không có chi tiết. B có phiên và nhận 200 kèm chi tiết D17. Nên ghi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi đây chắc chắn là lỗi của một tầng cụ thể."
+        },
+        {
+          "id": "b",
+          "content": "Ghi tài khoản, đối tượng, kỳ vọng 403 không chi tiết và thực tế 200 có chi tiết; chưa quy nguyên nhân."
+        },
+        {
+          "id": "c",
+          "content": "Không báo vì B có một phiên hợp lệ."
+        },
+        {
+          "id": "d",
+          "content": "Bỏ chi tiết quan sát và ghi “có gì đó sai ở đăng nhập”."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Quan sát đủ để nêu sai lệch kiểm soát dữ liệu so với hợp đồng, không đủ để xác định nguyên nhân triển khai.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân quyền và kiểm soát truy cập",
+          "url": "/learn/newbie/identity-access-fundamentals/authorization-access-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-04-q09",
+      "lessonId": "newbie-n06-authorization-access-control",
+      "type": "SINGLE_CHOICE",
+      "content": "C thấy nút duyệt D17 đúng với thiết kế. Không thao tác duyệt trong ca được cấp. Điều nào còn chưa được kiểm tra?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Việc nút xuất hiện trên giao diện C."
+        },
+        {
+          "id": "b",
+          "content": "Việc bản ghi tên D17 có di chuyển trên màn hình."
+        },
+        {
+          "id": "c",
+          "content": "Kết quả thực thi và kiểm soát quyền ở yêu cầu duyệt."
+        },
+        {
+          "id": "d",
+          "content": "Tên vai trò dùng trong ví dụ."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Thấy nút là bằng chứng UI, không chứng minh thao tác duyệt thực hiện hay được máy chủ cho phép.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân quyền và kiểm soát truy cập",
+          "url": "/learn/newbie/identity-access-fundamentals/authorization-access-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-04-q10",
+      "lessonId": "newbie-n06-authorization-access-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm cần một ghi chú có thể kiểm chứng cho sai lệch truy cập dữ liệu trong bảng giả lập. Chọn mô tả tốt nhất.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Alias tài khoản thử, vai trò, hành động, mã đơn, thời điểm, kỳ vọng/thực tế; không chèn dữ liệu cá nhân."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ ghi tên ứng dụng và phỏng đoán lỗi backend."
+        },
+        {
+          "id": "c",
+          "content": "Thêm token thật để chứng minh phân quyền."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ gửi ảnh nút Duyệt, không cần xác định tài nguyên."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Ghi đủ điều kiện lặp lại và phạm vi kết luận, không chia sẻ bí mật hoặc dữ liệu không cần thiết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân quyền và kiểm soát truy cập",
+          "url": "/learn/newbie/identity-access-fundamentals/authorization-access-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
