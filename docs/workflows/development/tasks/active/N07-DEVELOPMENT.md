@@ -12,6 +12,8 @@
 
 ## Resume / next action
 
+Superseded by the PO's 2026-12-19 ICT explicit source-integration disposition below; do not resume or reopen this original module development task. Historical resume instructions follow for evidence only.
+
 PO explicitly approved isolated Draft N07 at 14:16 ICT on 2026-12-19. N06 review remains separate; this exception permits Draft authoring and one Draft PR, not waiver of independent review, source integration, merge or publication gates. Continue only on [Draft PR #64](https://github.com/dnk22/tester-roadmap/pull/64). Retain Draft until N06 source integration, independent educational/technical and exact-candidate final review, required CI and PO approvals are verified. Do not modify N06 review in this handoff. Bind actual final PR number atomically in this record, include exactly one plain line `Task-ID: N07-DEVELOPMENT` in the PR description and record exact candidate plus actual QA/CI evidence. PO review/merge and exact post-merge CI required for source closure. If ATC fails closed, reconcile manually. No DEV import/activation without a separate authorized publication task.
 
 ## Checkpoints and verification
@@ -27,3 +29,7 @@ Local: Node 24.24.0 and frozen install with pnpm 11.25.0; exact CI uses pinned t
 Exact CI at this handoff: [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50459335623): in_progress; [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50459335662): in_progress.
 
 Private pack `N07-preview-0274976.zip` in the PO's [ChatGPT Library](https://chatgpt.com/library) and Draft handoff; SHA-256 `8cc039bf3dc76f3b7f89b86a4e4a1d1ac992843c066459549a9bfc964c8f6966`, 14 screenshots, four single-page A4 PDFs and manifest. No public screenshot or PDF artifacts committed.
+
+## PO source-integration disposition — 2026-12-19 ICT
+
+PO explicitly directed N04–N09 to be marked INTEGRATED after merging dev, without another predecessor acceptance check before P1 refinement. GitHub reports [PR #64](https://github.com/dnk22/tester-roadmap/pull/64) merged into dev, exact merge SHA `ce3744db133ceefb31eff1b98b0d0c604ace6154`, PR head `027497682b4f179abf7c296a4cb734ef59c2f287`. This is a scoped PO source lifecycle disposition, not an assertion of independent educational review, exact post-merge CI PASS, hosted DEV deployment/import, or PROD acceptance. Prior evidence and limitations remain as recorded. Original task is not runnable; future improvements require a separately approved refinement ID.

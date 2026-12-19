@@ -12,6 +12,8 @@
 
 ## Resume / next action
 
+Superseded by the PO's 2026-12-19 ICT explicit source-integration disposition below; do not resume or reopen this original module development task. Historical resume instructions follow for evidence only.
+
 Resume the authorized Draft on [PR #60](https://github.com/dnk22/tester-roadmap/pull/60), exact head `10458323a3da643465df5f5e6dec77a7dd350fc1`. Obtain independent non-author CP/QP/PP and final review and exact CI; correct within scope on this same PR, recapture changed evidence. N03 review remains separate, not waived or closed. Do not merge, publish or mark final IN_REVIEW-ready from this Draft handoff.
 
 ## Checkpoints and verification
@@ -25,3 +27,7 @@ PO Draft-only sequencing exception: 2026-12-19 00:51 ICT. Claim/base `794ad1f8d3
 Local frozen install, format, typecheck (0 errors, 0 warnings, one existing unrelated hint), 292/292 unit tests, 178 authored questions validated, 18 summaries validated. Normal build 50 pages/1,743 links and images; verified 158 artifacts and absent N04 routes, IDs and bank payload. Local Draft build 70 pages/3,127 references; N04 browser checks expected heading, noindex, no overflow/page error in all 11 responsive/theme page captures. Four generated one-page A4 PDFs. Disposable local candidate overlay with N04 visibility and isolated synthetic Guest RPC: 10-item chapter quiz, score 9/10, review shown and one grading call. No real/hosted grading and no independent review implied.
 
 Candidate Preview Pack: `N04-preview-1045832.zip` in the owner's [ChatGPT Library](https://chatgpt.com/library), with 15 screenshots, four PDFs and exact source/capture manifest. Includes full-page overview and all lessons desktop/mobile, dark Bài 4, inline Practice, and synthetic quiz taking/result/review. No public attachments or screenshot binaries in Git. Exact Website/Database CI and independent review pending; do not merge or activate.
+
+## PO source-integration disposition — 2026-12-19 ICT
+
+PO explicitly directed N04–N09 to be marked INTEGRATED after merging dev, without another predecessor acceptance check before P1 refinement. GitHub reports [PR #60](https://github.com/dnk22/tester-roadmap/pull/60) merged into dev, exact merge SHA `f3f496b13b7dca1504e1afcfe017d277e1a10537`, PR head `10458323a3da643465df5f5e6dec77a7dd350fc1`. This is a scoped PO source lifecycle disposition, not an assertion of independent educational review, exact post-merge CI PASS, hosted DEV deployment/import, or PROD acceptance. Prior evidence and limitations remain as recorded. Original task is not runnable; future improvements require a separately approved refinement ID.

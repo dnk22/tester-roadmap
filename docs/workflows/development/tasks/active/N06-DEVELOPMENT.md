@@ -12,6 +12,8 @@
 
 ## Resume / next action
 
+Superseded by the PO's 2026-12-19 ICT explicit source-integration disposition below; do not resume or reopen this original module development task. Historical resume instructions follow for evidence only.
+
 PO explicitly approved isolated Draft N06 at 13:59 ICT on 2026-12-19, keeping N05 review separate. This permits Draft authoring and one Draft PR, not waiver of N05 integration, independent N06 review, merge or publication. Do not reopen or reclassify N05. Continue only on [Draft PR #63](https://github.com/dnk22/tester-roadmap/pull/63). Retain Draft until N05 source integration, independent educational/technical and exact-candidate final review, required CI and PO approvals are verified. The N05 review is not part of this task; do not change it. Bind actual final PR number atomically in this record, include exactly one plain line `Task-ID: N06-DEVELOPMENT` in the PR description and record exact candidate plus actual QA/CI evidence. PO review/merge and exact post-merge CI required for source closure. If ATC fails closed, reconcile manually. No DEV import/activation without a separate authorized publication task.
 
 ## Checkpoints and verification
@@ -27,3 +29,7 @@ Local: frozen lockfile with pnpm 11.25.0 (Node 24.24.0); CI uses pinned pnpm 12.
 Exact CI observed at handoff: [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50458029427): in_progress; [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50458029476): in_progress.
 
 Private Preview Pack `N06-preview-1768b37.zip` in the PO's [ChatGPT Library](https://chatgpt.com/library) and Draft handoff, SHA-256 `5b3be903bf2ea6e2b183f23b317953ea7532f85f96193055a546da77e98ebb14`: 14 screenshots, four one-page A4 PDFs and coverage manifest. No images or quiz answer screenshots attached to the public repository.
+
+## PO source-integration disposition — 2026-12-19 ICT
+
+PO explicitly directed N04–N09 to be marked INTEGRATED after merging dev, without another predecessor acceptance check before P1 refinement. GitHub reports [PR #63](https://github.com/dnk22/tester-roadmap/pull/63) merged into dev, exact merge SHA `f2bdf2859c71f409b0182e37f4cd9d246b55fef5`, PR head `1768b3773fcdd4381587dc00ea7011d7053f8367`. This is a scoped PO source lifecycle disposition, not an assertion of independent educational review, exact post-merge CI PASS, hosted DEV deployment/import, or PROD acceptance. Prior evidence and limitations remain as recorded. Original task is not runnable; future improvements require a separately approved refinement ID.

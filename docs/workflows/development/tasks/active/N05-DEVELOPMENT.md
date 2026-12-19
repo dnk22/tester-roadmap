@@ -12,6 +12,8 @@
 
 ## Resume / next action
 
+Superseded by the PO's 2026-12-19 ICT explicit source-integration disposition below; do not resume or reopen this original module development task. Historical resume instructions follow for evidence only.
+
 PO approved Draft N05 on 2026-12-19 at 13:07 ICT (explicit option selection), with N04 review kept separate. This permits isolated Draft authoring and a Draft PR, not final review readiness, merge, publication, or a dependency exception for any other task. N04's independent review and source closure are unchanged. Use the Dot default model (exact model/effort not exposed). Keep [Draft PR #62](https://github.com/dnk22/tester-roadmap/pull/62) on the existing branch. No final PR binding or status promotion until N04 source closure, independent educational/technical and exact-candidate final review, required CI, and PO acceptance are verified. Reuse the checkpoint; if any in-scope revision is requested, recapture affected evidence on the same PR. No DEV import/activation without a separate authorized publication task.
 
 ## Checkpoints and verification
@@ -27,3 +29,7 @@ Verified local: content sync, 293/293 unit tests, 24/24 docs tests, docs:guard (
 Exact CI observed at handoff: [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50453404910): in_progress; [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50453404902): in_progress.
 
 Private Preview Pack `N05-preview-52cd453.zip` is in the PO's [ChatGPT Library](https://chatgpt.com/library) and Draft handoff. SHA-256 `630d9c0b77dde85b12967cc9781b6a27c40e5b0f7b206935159066989bb31657`; 14 PNG captures, four A4 PDFs and manifest. No public preview evidence or screenshot binaries in Git.
+
+## PO source-integration disposition — 2026-12-19 ICT
+
+PO explicitly directed N04–N09 to be marked INTEGRATED after merging dev, without another predecessor acceptance check before P1 refinement. GitHub reports [PR #62](https://github.com/dnk22/tester-roadmap/pull/62) merged into dev, exact merge SHA `1b8f1f0b0bc236862c95d0a7019007e6679406cf`, PR head `52cd45338026d94f3a98fcadaa0bf7797900ea23`. This is a scoped PO source lifecycle disposition, not an assertion of independent educational review, exact post-merge CI PASS, hosted DEV deployment/import, or PROD acceptance. Prior evidence and limitations remain as recorded. Original task is not runnable; future improvements require a separately approved refinement ID.
