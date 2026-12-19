@@ -8,17 +8,21 @@ locale: "vi"
 version: 1
 ---
 
-## Đọc vòng đời
+## Một tính năng đi qua vòng đời
 
-SDLC mô tả công việc từ nhu cầu đến xây dựng, kiểm thử, triển khai, vận hành/bảo trì. Mô hình là biểu diễn cách tổ chức ở mức cao. Hoạt động có thể lặp hoặc gối nhau; không phải dự án nào cũng có chặng riêng theo cùng thứ tự.
+SDLC nhìn từ nhu cầu đến sử dụng, vận hành và thay đổi. Các hoạt động có thể lặp, gối nhau hoặc quay lại; đây là ví dụ, không phải lịch cố định.
 
-## Dấu vết của một thay đổi
+| Công việc              | Đầu ra dùng tiếp ở đâu?                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------------------------------- |
+| Từ nhu cầu đến yêu cầu | Khách muốn biết phí trước Đặt. Khu A: 25.000 ₫; chưa chọn: lời nhắc, không hiện 0 ₫.                  |
+| Thiết kế và phát triển | Mẫu chỗ hiện phí và cách lấy phí; dùng để tạo bản chạy G07.                                           |
+| Kiểm thử               | Trước bản chạy: hỏi khi chưa chọn thì sao, chuẩn bị dữ liệu. Trên G07: ghi kết quả đối chiếu yêu cầu. |
+| Triển khai             | Đưa bản vào môi trường đích, chưa chứng minh đã mở cho khách.                                         |
+| Vận hành và xem lại    | Phản hồi vùng C có thể bổ sung yêu cầu, thiết kế hoặc kiểm tra ở lượt sau.                            |
 
-Cửa hàng muốn khách biết phí trước khi đặt. Yêu cầu mẫu: khu A hiện 25.000 ₫; nếu chưa chọn khu vực thì hiện lời nhắc, không hiện 0 ₫. Thiết kế nêu cách màn hình nhận phí, phát triển tạo bản G07, kiểm thử đối chiếu G07 với yêu cầu. Triển khai đưa bản vào môi trường đích; không tự chứng minh khách đã thấy. Phản hồi khu C có thể mở yêu cầu mới.
+## Đọc đúng phiên bản
 
-## Ghi bằng chứng
-
-G07 chưa chọn khu vực: mong lời nhắc, thực tế 0 ₫. Ghi bản thử, dữ liệu và sai lệch, không đoán lớp gây lỗi. Có thể phát hiện câu chữ mơ hồ trước khi có bản chạy. Giữ mốc yêu cầu cũ khi một quyết định mới được đưa ra.
+G07 chưa chọn khu vực: mong lời nhắc, thực tế 0 ₫. Ghi bản thử, điều kiện và sai lệch, không đoán lớp gây lỗi. Nếu lượt sau quyết định mặc định khu A, giữ bằng chứng G07 theo yêu cầu lúc đó. Không gọi thiếu vùng C là lỗi bản cũ nếu C chưa thuộc phạm vi.
 
 ## Tài liệu tham khảo
 

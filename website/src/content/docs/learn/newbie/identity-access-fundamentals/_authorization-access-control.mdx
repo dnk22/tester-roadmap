@@ -50,7 +50,7 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## “Ai đang vào?” và “Được làm gì?”
 
-Xác thực trả lời câu hỏi về người hoặc tài khoản đang sử dụng phiên. **Phân quyền (authorization)** trả lời câu hỏi khác: chủ thể đó có được thực hiện **hành động này** trên **đối tượng này** trong điều kiện hiện tại không? Để đọc một quy tắc, gọi đủ ba phần: tài khoản, thao tác và tài nguyên. Chẳng hạn “A được đọc D17”, “A được sửa D17” và “A được đọc D21” là ba quyết định có thể khác nhau.
+Xác thực trả lời câu hỏi về người hoặc tài khoản đang sử dụng phiên. **Phân quyền (authorization)** trả lời câu hỏi khác: chủ thể đó có được thực hiện **hành động này** trên **đối tượng này** trong điều kiện hiện tại không? Để đọc một quy tắc, gọi đủ **chủ thể + thao tác + tài nguyên + điều kiện**. Điều kiện có thể là cùng chi nhánh hoặc đơn ở trạng thái được xét duyệt. Đầu ra là cho phép hay từ chối theo chính sách, không phải tên màn hình. Chẳng hạn “A được đọc D17”, “A được sửa D17” và “A được đọc D21” là ba quyết định có thể khác nhau.
 
 **Quyền (permission)** là khả năng thực hiện một hành động theo chính sách. **Vai trò (role)** là cách nhóm quyền theo nhiệm vụ để gán cho tài khoản. Trong **RBAC** (kiểm soát truy cập theo vai trò), vai trò được dùng để quyết định quyền; ứng dụng còn có thể giới hạn theo dữ liệu, ví dụ theo chủ sở hữu hoặc chi nhánh. Tên vai trò không phải tên quyền. Hai người cùng vai trò “Khách hàng” có cùng nhóm thao tác, nhưng không có nghĩa họ được xem cùng tập bản ghi.
 
@@ -58,11 +58,13 @@ Xác thực trả lời câu hỏi về người hoặc tài khoản đang sử 
 
 Cổng đơn giả lập có D17 của khách A ở Chi nhánh Bắc và D21 của khách B ở Chi nhánh Nam. Nhân viên C phụ trách Bắc. Quy tắc thực hành chỉ áp dụng dữ liệu giả dưới đây.
 
-| Tài khoản đang có phiên | Xem chi tiết                                | Duyệt đơn                                      |
-| ----------------------- | ------------------------------------------- | ---------------------------------------------- |
-| A, khách hàng           | Chỉ đơn của A: được xem D17, không xem D21. | Không duyệt, kể cả D17.                        |
-| B, khách hàng           | Chỉ đơn của B: được xem D21, không xem D17. | Không duyệt, kể cả D21.                        |
-| C, nhân viên Bắc        | Xem đơn thuộc Bắc, trong mẫu là D17.        | Có quyền duyệt đơn thuộc Bắc, không duyệt D21. |
+| Tài khoản            | Xem D17 Bắc | Xem D21 Nam | Duyệt D17 Bắc | Duyệt D21 Nam |
+| -------------------- | ----------- | ----------- | ------------- | ------------- |
+| A · Khách sở hữu D17 | Có          | Không       | Không         | Không         |
+| B · Khách sở hữu D21 | Không       | Có          | Không         | Không         |
+| C · Nhân viên Bắc    | Có          | Không       | Có            | Không         |
+
+Đây là **ma trận quyền theo tài khoản**, giả sử đã có phiên hợp lệ và các điều kiện nghiệp vụ khác để duyệt đều đang thỏa. Khi đặc tả còn yêu cầu trạng thái của đơn, quyền theo vai trò và phạm vi mới chỉ là một phần quyết định; không suy ra duyệt được bất kỳ lúc nào.
 
 Đối chiếu **quyền theo chức năng** bằng cùng một đơn trong phạm vi để xem ai được duyệt. Đối chiếu **quyền theo dữ liệu** bằng cùng thao tác xem và so hai đơn hoặc hai tài khoản theo mẫu. Đổi tài khoản, hành động và đơn cùng lúc sẽ khó giải thích hơn. Nếu màn hình yêu cầu trạng thái đơn cụ thể trước khi duyệt, phải giữ trạng thái đó giống nhau trong ca so sánh.
 

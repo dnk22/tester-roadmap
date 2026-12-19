@@ -31,6 +31,9 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import waterfallUrl from "../../../../../assets/learning/newbie/n07/waterfall-milestones.svg?url";
+import vModelUrl from "../../../../../assets/learning/newbie/n07/v-model-evidence.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -44,6 +47,16 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 **Waterfall** là cách mô tả tuần tự: các chặng lớn như yêu cầu, thiết kế, hiện thực và kiểm thử thường được lập kế hoạch để một đầu ra được dùng làm đầu vào cho chặng sau. Thí dụ đội làm báo cáo tháng cần thống nhất định dạng và thời điểm chốt trước khi xây màn xuất báo cáo. Một mốc ký nhận giúp mọi người biết đang dựa vào bộ quy tắc nào và theo dõi thay đổi.
 
+<Figure
+  image={{
+    src: waterfallUrl,
+    width: 640,
+    height: 400,
+    alt: "Bốn mốc đi từ chốt yêu cầu đến thiết kế, bản chạy và bằng chứng. Một đường phản hồi quay về thiết kế là ví dụ về thay đổi có kiểm soát.",
+  }}
+  caption="Waterfall minh họa thứ tự của các chặng chính. Đường phản hồi cho thấy có thể quay lại khi đầu ra hoặc giả định cần sửa."
+/>
+
 Mô hình này không có nghĩa mọi dự án cấm phản hồi, cấm quay lại hay không cho tester đọc tài liệu trước. Bài viết gốc của Royce mô tả rủi ro nếu học được các vấn đề quan trọng quá muộn, đồng thời nêu cách bổ sung phản hồi và giảm rủi ro. Bản vẽ tuần tự dùng để học không phải bằng chứng về quy trình thực tế của một công ty.
 
 | Điều kiện                                                | Lợi ích hoặc chi phí có thể gặp                                                                                                   |
@@ -55,6 +68,16 @@ Mô hình này không có nghĩa mọi dự án cấm phản hồi, cấm quay l
 ## Đọc hai nhánh của V-Model
 
 **V-Model** nhấn mạnh sự tương ứng giữa những gì nhóm định nghĩa và bằng chứng dùng để kiểm tra. Hình dung nhánh trái đi từ ý định rộng tới quyết định chi tiết, đáy là hiện thực; nhánh phải tập hợp bằng chứng từ phần đã hiện thực cho tới hành vi người dùng cần. Đường ngang trong bản vẽ dùng để hỏi **kiểm tra này dựa trên đầu ra nào?**, không phải buộc diễn ra cùng ngày.
+
+<Figure
+  image={{
+    src: vModelUrl,
+    width: 640,
+    height: 466,
+    alt: "Nhánh trái từ yêu cầu chọn chi nhánh đến thiết kế gửi mã vùng và quy tắc lọc kỳ; nhánh phải đi từ kiểm tra lọc đến luồng và kết quả báo cáo; hiện thực nằm ở đáy.",
+  }}
+  caption="V-Model minh họa cặp đầu ra và câu hỏi kiểm tra. Đọc các cặp theo chiều ngang, không xem hình chữ V là lịch làm việc."
+/>
 
 | Đầu ra ở phía định nghĩa                                              | Câu hỏi để lên kế hoạch bằng chứng                                                  |
 | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |

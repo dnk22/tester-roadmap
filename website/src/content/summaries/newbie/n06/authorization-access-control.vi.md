@@ -8,17 +8,23 @@ locale: "vi"
 version: 1
 ---
 
-## Cách đọc quyền
+## Đọc một quyết định truy cập
 
-Xác thực kiểm tra tài khoản đang dùng phiên; phân quyền quyết định tài khoản đó được làm gì trên tài nguyên nào. Vai trò gom quyền theo nhiệm vụ; việc được xem dữ liệu nào còn có thể phụ thuộc chủ sở hữu hoặc chi nhánh. Ẩn nút chỉ là hành vi UI, máy chủ phải thực thi quyền trên yêu cầu.
+Xác thực kiểm tra tài khoản dùng phiên; phân quyền xét **chủ thể + thao tác + tài nguyên + điều kiện**. Vai trò gom quyền theo nhiệm vụ; quyền thực tế còn có thể bị giới hạn theo dữ liệu, như chủ sở hữu hoặc chi nhánh.
 
-## 401, 403 và 404
+| Có phiên hợp lệ  | Xem D17 Bắc | Xem D21 Nam | Duyệt D17 | Duyệt D21 |
+| ---------------- | ----------- | ----------- | --------- | --------- |
+| A, sở hữu D17    | Có          | Không       | Không     | Không     |
+| B, sở hữu D21    | Không       | Có          | Không     | Không     |
+| C, nhân viên Bắc | Có          | Không       | Có        | Không     |
 
-401: thiếu thông tin xác thực hợp lệ. 403: máy chủ hiểu nhưng từ chối; có thể do thiếu quyền theo hợp đồng. Có thể trả 404 để không tiết lộ tài nguyên; không suy ra tài nguyên đã xóa. Luôn dựa vào hợp đồng của ca thử.
+Mẫu giả định các điều kiện khác để duyệt đã đạt. So A và B khi cùng xem D17 để thấy giới hạn theo dữ liệu. So A và C trên D17 khi duyệt để thấy quyền theo chức năng. Ẩn nút chỉ cho biết UI làm gì; dịch vụ phải kiểm tra quyền và chưa thể kết luận từ một nút.
 
-## Mẫu bàn giao
+## Đối chiếu dấu vết đã cấp
 
-Tại cổng giả lập A sở hữu D17, B sở hữu D21; khách chỉ được đọc đơn của mình và không được duyệt. Quy tắc trả 403, không trả dữ liệu nếu đọc ngoài phạm vi. B có phiên: D21 trả 200 như mong đợi; D17 cũng trả 200 kèm chi tiết, trái kỳ vọng. Ghi alias, mốc, cùng thao tác, tài nguyên, kết quả và phạm vi kết luận. Chưa biết nguyên nhân; không cần thử trên hệ thống thật.
+401: thiếu xác thực hợp lệ. 403: dịch vụ hiểu nhưng từ chối. Có thể dùng 404 để không lộ tài nguyên ngoài quyền; riêng mã 404 không cho biết đơn đã xóa. Cổng giả lập quy định đọc ngoài phạm vi phải trả 403 và không có chi tiết.
+
+B đọc D21 của mình được 200; dấu vết đã cấp lúc 10:03 cho B đọc D17 lại là **200 có chi tiết**, khác kỳ vọng 403 không dữ liệu. Ghi tài khoản thử, thao tác, đơn, thời điểm và hai kết quả; chưa biết nguyên nhân nội bộ. Không gửi lại yêu cầu.
 
 ## Tài liệu tham khảo
 

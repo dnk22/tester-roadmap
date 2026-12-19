@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+<title>Waterfall: một cách đi qua các mốc</title>
+<desc>Bốn mốc tuần tự làm rõ yêu cầu, thiết kế, phát triển và kiểm tra. Khi có phản hồi, nhóm có thể quay lại có kiểm soát.</desc>
+<rect width="640" height="400" rx="12" fill="#fff6ea"/>
+<g font-family="sans-serif" fill="#202633">
+<text x="24" y="39" font-size="26" font-weight="700">Waterfall · Mốc bàn giao theo trình tự</text>
+<g fill="#fff" stroke="#8b695c" stroke-width="2">
+<rect x="24" y="62" width="390" height="51" rx="8"/>
+<rect x="65" y="136" width="390" height="51" rx="8"/>
+<rect x="106" y="210" width="390" height="51" rx="8"/>
+<rect x="147" y="284" width="390" height="51" rx="8"/>
+</g>
+<g font-size="22" font-weight="700">
+<text x="42" y="94">1 · Chốt yêu cầu báo cáo</text>
+<text x="83" y="168">2 · Bàn giao thiết kế báo cáo</text>
+<text x="124" y="242">3 · Tạo bản chạy</text>
+<text x="165" y="316">4 · Kiểm tra, bàn giao</text>
+</g>
+<g fill="none" stroke="#87513d" stroke-width="3">
+<path d="M125 114v20m-7-7 7 7 7-7 M166 188v20m-7-7 7 7 7-7 M209 262v20m-7-7 7 7 7-7"/>
+<path stroke-dasharray="6 5" d="M539 308h53V161h-135m7-7-7 7 7 7"/>
+</g>
+<text x="24" y="377" font-size="23">Phản hồi có thể đưa nhóm về mốc bị ảnh hưởng.</text>
+</g>
+</svg>

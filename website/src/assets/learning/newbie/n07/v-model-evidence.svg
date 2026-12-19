@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 466" width="640" height="466">
+<title>V-Model: đối chiếu định nghĩa với bằng chứng</title>
+<desc>Bên trái có yêu cầu, thiết kế phối hợp, quy tắc chi tiết. Đáy là bản chạy. Bên phải có bằng chứng người dùng chọn chi nhánh nào thì báo cáo đúng nơi đó, giá trị đi đúng qua hệ thống và cách lọc đúng kỳ. Đường nối ngang nói về sự tương ứng chứ không phải lịch chạy.</desc>
+<rect width="640" height="466" rx="12" fill="#fff6ea"/>
+<g font-family="sans-serif" fill="#202633">
+<text x="24" y="38" font-size="26" font-weight="700">V-Model · Mỗi kiểm tra dựa vào gì?</text>
+<text x="24" y="78" font-size="24" font-weight="700">Định nghĩa</text><text x="370" y="78" font-size="24" font-weight="700">Bằng chứng</text>
+<g fill="none" stroke="#87513d" stroke-width="3"><path d="M44 120v190l240 66m312-256v190l-240 66"/></g>
+<g fill="none" stroke="#87513d" stroke-width="3" stroke-dasharray="6 5"><path d="M258 116h108M279 195h87M297 274h69"/></g>
+<g fill="#fff" stroke="#8b695c" stroke-width="2">
+<rect x="24" y="92" width="230" height="51" rx="8"/><rect x="369" y="92" width="247" height="51" rx="8"/>
+<rect x="45" y="171" width="230" height="51" rx="8"/><rect x="369" y="171" width="247" height="51" rx="8"/>
+<rect x="63" y="250" width="230" height="51" rx="8"/><rect x="369" y="250" width="228" height="51" rx="8"/>
+<rect x="217" y="350" width="206" height="61" rx="8"/>
+</g>
+<g font-size="20" font-weight="700">
+<text x="37" y="124">Chọn chi nhánh</text><text x="382" y="124">Đúng chi nhánh</text>
+<text x="58" y="203">Gửi mã vùng</text><text x="382" y="203">Mã đến đúng nơi</text>
+<text x="76" y="282">Quy tắc lọc kỳ</text><text x="382" y="282">Lọc đúng kỳ</text>
+<text x="253" y="387" font-size="23">Bản chạy</text>
+</g>
+<text x="24" y="448" font-size="22">Nét đứt nối các cặp, không mô tả lịch chạy thử.</text>
+</g>
+</svg>

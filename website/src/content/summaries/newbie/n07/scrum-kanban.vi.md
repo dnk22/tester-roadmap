@@ -5,20 +5,24 @@ moduleId: "newbie-n07"
 slug: "scrum-kanban"
 title: "Scrum và Kanban trong dự án phần mềm"
 locale: "vi"
-version: 1
+version: 2
 ---
 
-## Scrum
+## Scrum: công việc, mục tiêu và kết quả
 
-Sprint tối đa một tháng. Product Backlog sắp thứ tự việc của sản phẩm. Sprint Backlog gồm mục tiêu, các mục đã chọn và kế hoạch. Increment dùng được và đạt Definition of Done. Planning chọn mục tiêu/việc/cách làm; Daily Scrum điều chỉnh kế hoạch hướng tới mục tiêu; Review xem kết quả và hướng thích ứng với bên liên quan; Retrospective cải tiến cách làm. Review không phải cổng phát hành.
+| Hiện vật                                           | Cam kết                                                                      |
+| -------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Product Backlog: danh sách có thứ tự               | Product Goal: đích dài hạn, ví dụ minh bạch phí trước Đặt.                   |
+| Sprint Backlog: mục tiêu, mục đã chọn, kế hoạch    | Sprint Goal: một mục tiêu, ví dụ khách khu A biết phí trước Đặt.             |
+| Increment: phần dùng được, tích hợp với phần đã có | Definition of Done: điều kiện chất lượng; chưa đạt không tính vào Increment. |
 
-## Kanban
+**Sprint** tối đa một tháng, bao Planning (vì sao, làm gì, cách làm), Daily Scrum (chỉnh kế hoạch theo mục tiêu), Review (xem kết quả và thích ứng với bên liên quan), Retrospective (cải tiến cách làm). Có thể bàn giao Increment đạt DoD trước Review nếu sản phẩm cho phép; đổi nhãn phiếu không chứng minh đích Sprint đạt.
 
-Trực quan hóa, quản lý và cải tiến luồng. WIP: đã bắt đầu, chưa kết thúc, kể cả bị chặn. Kiểm soát WIP để ưu tiên hoàn tất/gỡ chặn thay vì luôn nhận thêm. Một bảng cột không tự thành Kanban. Có thể dùng thực hành Kanban trong Sprint.
+## Kanban: thấy và cải tiến luồng
 
-## Đọc tình huống
+**Chờ:** P13 chưa bắt đầu. **Trong luồng:** P11 bị chặn do thiếu dữ liệu thử, P12 đang làm. **Đã xong:** P10. WIP đếm việc đã bắt đầu mà chưa hoàn tất, nên bằng 2. Giới hạn là 2: chưa kéo P13, ưu tiên gỡ chặn P11 hoặc hoàn tất trước.
 
-Mục tiêu Sprint: khách khu A biết phí trước khi đặt. Giới hạn WIP 2, P11 thiếu dữ liệu thử và P12 đang làm: WIP đã đầy. P13 khu B chưa bắt đầu, P10 hoàn tất: không tính. Ưu tiên gỡ chặn hoặc hoàn tất việc đang làm. Chỉ kết luận mục tiêu đạt khi có bằng chứng ở Increment theo điều kiện chất lượng; đừng quy lỗi cá nhân từ một ảnh bảng.
+Bảng chỉ là cách nhìn; Kanban còn cần quản lý và cải tiến luồng, có thể dùng trong Sprint. Kết quả dùng được: khu A thấy phí trước Đặt. DoD mẫu: phí đúng, chưa chọn thì có lời nhắc, luồng giỏ cũ vẫn chạy trên bản tích hợp.
 
 ## Tài liệu tham khảo
 

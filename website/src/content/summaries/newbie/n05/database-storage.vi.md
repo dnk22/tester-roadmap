@@ -8,17 +8,24 @@ locale: "vi"
 version: 1
 ---
 
-## Mô hình và khóa
+## Từ khách đến hai đơn
 
-Database chứa dữ liệu có tổ chức; DBMS quản lý đọc, ghi và ràng buộc. Mô hình quan hệ có bảng, hàng và cột; mô hình tài liệu có thể gom cấu trúc lồng nhau. Khóa chính nhận diện duy nhất một hàng và không nhận null. Khóa ngoại liên kết khóa hợp lệ ở bảng đích; muốn bắt buộc có giá trị cần quy định tương ứng.
+Cơ sở dữ liệu là tập dữ liệu có tổ chức; hệ quản trị (DBMS) đọc, ghi và áp dụng ràng buộc. Mô hình quan hệ dùng bảng/dòng/cột; tài liệu có thể lồng dòng trong đơn hoặc dùng tham chiếu.
 
-## Quan hệ
+PK (khóa chính) nhận diện dòng, duy nhất và không null; có thể gồm nhiều cột. FK (khóa ngoại) trỏ đến khóa hợp lệ của bảng đích. FK không ngầm bắt buộc hay duy nhất.
 
-Một khách K01 có hai đơn D10/D11: một-nhiều. Một khách có tối đa một hồ sơ cài đặt và mỗi hồ sơ chỉ thuộc một khách: một-một. Đơn có nhiều sản phẩm, sản phẩm xuất hiện ở nhiều đơn: nhiều-nhiều; Dòng đơn nối mã hai bảng, có thể kèm số lượng. Nếu mã khách bắt buộc và tham chiếu khách có thật, đơn trỏ K99 không tồn tại vi phạm tham chiếu.
+**Khách (PK):** K01, K02. **Đơn (PK mã đơn / FK mã khách):** D10/K01, D11/K01, D12/K02. **Sản phẩm (PK):** 0007 Bánh mè, 0008 Bánh gạo.
 
-## Đối chiếu
+| Mã dòng PK | Mã đơn FK | Mã SP FK | Số lượng |
+| ---------- | --------- | -------- | -------- |
+| L01        | D10       | 0007     | 2        |
+| L02        | D10       | 0008     | 1        |
+| L03        | D11       | 0007     | 5        |
+| L04        | D12       | 0008     | 1        |
 
-Ô chưa lưu có thể chỉ tồn tại ở trang. Bản nháp còn sau khi tải lại không chứng minh lưu ở máy chủ. Với D10, xem cùng mã ở hai màn hình trong môi trường thử, ghi mã khách thực tế và kỳ vọng; không truy cập DB khi không được cấp quyền.
+Từ K01 tìm được D10 và D11. D10 có dòng L01/L02 cho sản phẩm 0007/0008. Mã 0007 cũng ở D11: 2 và 5 thuộc hai dòng khác nhau, không thuộc bản ghi sản phẩm. Dòng đơn nối Đơn và Sản phẩm ở quan hệ nhiều-nhiều qua hai liên kết một-nhiều. Ví dụ một-một: khách có 0 hoặc 1 hồ sơ cài đặt; mỗi hồ sơ thuộc một khách.
+
+**Đọc sai lệch:** K99 không tồn tại là sai tham chiếu; thiếu mã bắt buộc là lỗi khác. Trùng tên không vi phạm PK khi khác mã. Ghi đúng mã đơn, mã khách và mốc giữa hai màn hình. Tải lại còn nháp không chứng minh máy chủ đã lưu.
 
 ## Tài liệu tham khảo
 
