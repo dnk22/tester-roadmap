@@ -5,7 +5,7 @@ moduleId: newbie-n03
 slug: application-components
 title: "Các thành phần của ứng dụng"
 locale: vi
-version: 1
+version: 2
 ---
 
 ## Phân biệt việc từng phần làm
@@ -15,6 +15,8 @@ version: 1
 Trong ứng dụng đặt phòng dùng chung, frontend hiển thị khung 9:00 và nhận thao tác Đặt. Bộ phận xử lý đối chiếu quy tắc với các lượt đã lưu. Nếu khung giờ trống, hệ thống có thể lưu lượt mới và đưa kết quả về để frontend hiển thị. Ba vai trò trên không nhất thiết là ba máy. Ví dụ, ứng dụng đổi đơn vị chạy tại máy có thể không cần backend từ xa hay cơ sở dữ liệu.
 
 **Tự kiểm tra:** Dùng phòng P02 đã được giữ lúc 9:00. Tài khoản thử thứ hai không được tạo lượt trùng. Kiểm tra cả thông báo từ chối và danh sách đặt phòng sau khi làm mới. Giao diện tô đỏ chỉ cho biết màn hình báo lỗi; nếu danh sách vẫn có lượt trùng, ghi cả hai bằng chứng thay vì kết luận phần nào gây lỗi.
+
+Cảnh báo “Thiếu giờ bắt đầu” hiện trước khi bấm nút **Đặt** chưa cho biết nơi kiểm tra: form có thể kiểm tra tại thiết bị hoặc nhận kết quả từ xa khi người dùng rời ô nhập. Ghi điều nhìn thấy trước; chỉ xác định nơi xử lý khi có tài liệu thử nghiệm hoặc bằng chứng trao đổi dữ liệu phù hợp.
 
 ## Tài liệu tham khảo
 

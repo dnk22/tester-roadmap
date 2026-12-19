@@ -4,29 +4,27 @@
       "id": "n03-02-q01",
       "lessonId": "newbie-n03-application-components",
       "type": "SINGLE_CHOICE",
-      "content": "Form đặt phòng báo thiếu giờ bắt đầu ngay khi trường còn trống, trước khi người dùng bấm Đặt. Đây là ví dụ rõ nhất của việc gì?",
+      "content": "Form đặt phòng báo thiếu giờ bắt đầu trước khi bạn bấm Đặt. Bạn chưa biết việc kiểm tra chạy tại thiết bị hay có trao đổi từ xa. Bằng chứng này đủ để ghi nhận điều gì?",
       "options": [
         {
           "id": "a",
-          "content": "Cơ sở dữ liệu đã ghi một đơn đặt phòng hợp lệ."
+          "content": "Ô trống được kiểm tại thiết bị."
         },
         {
           "id": "b",
-          "content": "Giao diện có thể kiểm tra dữ liệu nhập tại thiết bị."
+          "content": "Form đã báo thiếu giờ; chưa biết kiểm tra tại máy hay từ xa."
         },
         {
           "id": "c",
-          "content": "Dịch vụ đã xác nhận cả phòng và tài khoản."
+          "content": "Dịch vụ đã kiểm tra và xác nhận rằng phòng còn trống, vì thông báo chỉ nhắc đến giờ."
         },
         {
           "id": "d",
-          "content": "Thiết bị đã kiểm tra lịch đặt chung của mọi người."
+          "content": "Hệ thống đã nhận yêu cầu tạo lượt và từ chối lưu do trường giờ đang trống."
         }
       ],
-      "correctAnswers": [
-        "b"
-      ],
-      "explanation": "Frontend có thể xử lý tương tác tại máy, ví dụ phát hiện trường trống; kết quả này không xác nhận dữ liệu dùng chung.",
+      "correctAnswers": ["b"],
+      "explanation": "Thời điểm thông báo cho biết điều người dùng nhìn thấy, không chứng minh kiểm tra diễn ra ở đâu. Một ứng dụng có thể kiểm tra ngay trên thiết bị hoặc trao đổi từ xa khi thay đổi trường nhập, trước thao tác Đặt.",
       "difficulty": "beginner",
       "references": [
         {
@@ -40,7 +38,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -53,24 +51,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Một quy tắc nghiệp vụ."
+          "content": "Một quy tắc nghiệp vụ giới hạn phòng và khung giờ."
         },
         {
           "id": "b",
-          "content": "Tên của cơ sở dữ liệu."
+          "content": "Một cách hiển thị các khung giờ bị trùng trên lịch."
         },
         {
           "id": "c",
-          "content": "Tên của môi trường thử."
+          "content": "Một kịch bản chạy đồng thời."
         },
         {
           "id": "d",
-          "content": "Cách tô màu của nút Đặt."
+          "content": "Một yêu cầu mô tả cách lưu mỗi lượt thành một bản ghi."
         }
       ],
-      "correctAnswers": [
-        "a"
-      ],
+      "correctAnswers": ["a"],
       "explanation": "Quy tắc nghiệp vụ mô tả lượt nào được chấp nhận, không quy định máy hay cách trình bày.",
       "difficulty": "beginner",
       "references": [
@@ -85,7 +81,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -98,25 +94,23 @@
       "options": [
         {
           "id": "a",
-          "content": "Cung cấp bản ghi lượt đã lưu để hệ thống tra cứu."
+          "content": "Cung cấp các lượt đã lưu của P02 để đối chiếu khung 9:00."
         },
         {
           "id": "b",
-          "content": "Quyết định màu chữ của thông báo trên màn hình."
+          "content": "Xác định người nào được quyền giữ phòng."
         },
         {
           "id": "c",
-          "content": "Chọn phòng thay người dùng khi mở biểu mẫu."
+          "content": "Suy ra P02 còn trống dựa trên lựa chọn đang hiện ở phía người dùng."
         },
         {
           "id": "d",
-          "content": "Hiện hộp nhập ngày và giờ cho người dùng."
+          "content": "Quy định rằng cứ có lịch sử đặt P02 thì phải từ chối mọi lượt mới."
         }
       ],
-      "correctAnswers": [
-        "a"
-      ],
-      "explanation": "Dữ liệu của những lượt hiện có là đầu vào cho quyết định; việc nhận dữ liệu nhập và trình bày thuộc phần tương tác.",
+      "correctAnswers": ["a"],
+      "explanation": "Dữ liệu các lượt đã lưu là đầu vào để đối chiếu đúng phòng và khung giờ. Không được thay bằng lựa chọn đang hiển thị hoặc suy rộng mọi lượt cũ thành lượt trùng.",
       "difficulty": "beginner",
       "references": [
         {
@@ -130,7 +124,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -143,24 +137,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Ứng dụng nào cũng cần mạng để tính."
+          "content": "Ứng dụng có giao diện nên phần tính vẫn phải do một máy chủ xử lý."
         },
         {
           "id": "b",
-          "content": "Mọi phép tính phải do cơ sở dữ liệu thực hiện."
+          "content": "Ứng dụng không chia sẻ dữ liệu nhưng phải ghi mỗi kết quả vào cơ sở dữ liệu."
         },
         {
           "id": "c",
-          "content": "Hiển thị một số mới chứng minh đã ghi xuống máy chủ."
+          "content": "Việc màn hình hiện kết quả mới cho thấy có một lượt xử lý ở xa thiết bị."
         },
         {
           "id": "d",
-          "content": "Ứng dụng có thể xử lý ngay tại máy, không nhất thiết cần backend từ xa."
+          "content": "Có thể tính ngay trên thiết bị mà không cần backend từ xa."
         }
       ],
-      "correctAnswers": [
-        "d"
-      ],
+      "correctAnswers": ["d"],
       "explanation": "Frontend, backend và nơi lưu dữ liệu là các vai trò trong mô hình phổ biến, không phải yêu cầu cho mọi ứng dụng.",
       "difficulty": "beginner",
       "references": [
@@ -175,7 +167,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -188,24 +180,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Chỉ báo cơ sở dữ liệu đã làm hỏng bản ghi."
+          "content": "Chỉ báo lịch hiển thị dữ liệu cũ."
         },
         {
           "id": "b",
-          "content": "Chỉ chụp thông báo rồi đánh dấu test đạt."
+          "content": "Ghi hai lượt mới thấy và chỉ báo lỗi lưu, bỏ qua thông báo đã hiện."
         },
         {
           "id": "c",
-          "content": "Ghi mã phòng, giờ, thao tác, thông báo từ chối và hai lượt quan sát được."
+          "content": "Ghi phòng, giờ, thao tác, thông báo và hai lượt trên lịch."
         },
         {
           "id": "d",
-          "content": "Đổi phòng để tránh hiện tượng và bỏ qua lượt đầu."
+          "content": "Ghi lỗi ở màn lịch vì màn đặt đã hiện đúng thông báo, không cần so lại dữ liệu."
         }
       ],
-      "correctAnswers": [
-        "c"
-      ],
+      "correctAnswers": ["c"],
       "explanation": "Hai bề mặt cho kết quả trái nhau; ghi cả hai giúp khoanh vùng mà không kết luận nguyên nhân.",
       "difficulty": "beginner",
       "references": [
@@ -220,7 +210,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -233,24 +223,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Mọi đường tạo lượt khác đều tuân thủ quy tắc."
+          "content": "Không thể tạo lượt thiếu giờ qua bất kỳ màn nào trong cùng ứng dụng."
         },
         {
           "id": "b",
-          "content": "Mọi dữ liệu phòng đã được lưu đúng."
+          "content": "Phần xử lý phía sau đã kiểm giờ."
         },
         {
           "id": "c",
-          "content": "Giao diện đang chặn thử gửi từ form ở trạng thái đó."
+          "content": "Form đang chặn thử gửi khi chưa chọn giờ; chưa nói gì về đường nhập khác."
         },
         {
           "id": "d",
-          "content": "Danh sách phòng không thể có dữ liệu cũ."
+          "content": "Nếu nhập một giờ bất kỳ, form sẽ luôn gửi được vì chỉ thiếu một trường."
         }
       ],
-      "correctAnswers": [
-        "c"
-      ],
+      "correctAnswers": ["c"],
       "explanation": "Trạng thái nút chỉ là bằng chứng ở giao diện hiện tại, không kiểm chứng đầy đủ cơ chế sau đó.",
       "difficulty": "beginner",
       "references": [
@@ -265,7 +253,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -278,24 +266,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Đúng ba, mỗi vai trò là một máy."
+          "content": "Ba máy, mỗi vai trò một máy."
         },
         {
           "id": "b",
-          "content": "Chưa thể đếm: mô tả nói về trách nhiệm, không phải bố trí máy."
+          "content": "Chưa thể đếm: đang nói về trách nhiệm, không phải cách bố trí máy."
         },
         {
           "id": "c",
-          "content": "Đúng hai, cơ sở dữ liệu luôn dùng chung máy giao diện."
+          "content": "Hai máy nếu lấy trình duyệt của người dùng làm máy chạy giao diện."
         },
         {
           "id": "d",
-          "content": "Đúng một, vì người dùng nhìn thấy một trang."
+          "content": "Một máy vì chỉ có một màn hình đặt phòng cần tải."
         }
       ],
-      "correctAnswers": [
-        "b"
-      ],
+      "correctAnswers": ["b"],
       "explanation": "Các ranh giới trách nhiệm có thể được bố trí theo nhiều cách; một trang không nói lên số máy.",
       "difficulty": "beginner",
       "references": [
@@ -310,7 +296,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   }
