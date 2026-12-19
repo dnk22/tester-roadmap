@@ -1,4 +1,4 @@
-# Content Production Workflow v2.2 — CP-01–CP-09 / CP-R01–CP-R13
+# Content Production Workflow v2.3 — CP-01–CP-09 / CP-R01–CP-R13
 
 <!-- docs-graph -->
 ```json
@@ -14,6 +14,16 @@ PO approved 2026-12-16 ICT; v2.1 quality refinement supersedes conflicting v2.0 
 Documentation structure v2.2 (2026-12-17 ICT): the approved v2.1 workflow semantics are unchanged; use [CP index](README.md) to resolve rules and applicable standards. The CP-R rules and REF/PED/VIS/SUM/EDU standards live in their respective documents, not a parallel policy set.
 
 PO-approved 2026-12-18 ICT amendment: [Tester-first Knowledge (CP-R13)](instructional-design-standard.md#standing-rules) and its [EDU-11 check](lesson-educational-qa.md#educational-qa) supplement the existing standards. Keep knowledge-first pedagogy, the approved audience/depth, and all gates; no new stage, artifact, component or retroactive admission.
+
+## PO amendment — Knowledge depth and educational quality (2026-12-19 ICT)
+
+PO-approved CP v2.3 quality refinement (2026-12-19 ICT), following the N03–N09 knowledge/PDF review at `bc41bee927741a6d1282cc93289f8d3b0dc420c3`. Findings: some introductory lessons explain the testing observation before adequately developing the underlying mental model; meaningful relationships and tool navigation are often prose-only; condensed PDFs can omit the very examples or representations needed for independent recall. The review found a quality gap in actual outputs, not proven failure of a particular role or execution stage. Strengthen the existing standards and Mít's checks, not the workflow topology.
+
+- CP-02/03: Use the approved concepts and outcomes as the coverage boundary; hand off verified mechanisms, prerequisites, relationships, representative worked examples and the learner's expected explanation/application. The plan must show intellectual progression rather than a topic list or a test-observation script.
+- CP-04: Preserve the essential mental model in concise standalone Summary, including representative artifacts/relationships when necessary for recall; do not optimize for one page. CP-05–07: choose a representation for each difficult mechanism or tool action, elaborate knowledge before/alongside tester application and avoid repeated defensive caveats.
+- CP-08: Substantive outcome-based independent review of the actual detailed lesson and actual Summary/PDF content, with precise evidence and correction for gaps. CP-09: verify actual rendered browser/PDF on the exact candidate under existing scope and checks; opening a file or passing CI is not educational acceptance. AR-08 and Mít reconcile cross-lesson continuity and unresolved material findings before IN_REVIEW.
+
+The stage standards below contain the normative detail. No new score, word/page/media quota, fixed headings, mandatory evidence file, stage, worker, component, tool, approval or PR. Reuse existing plan, handoffs and verification evidence. Keep current MA, versioning, CP/QP/PP shared knowledge and separate delivery/publication gates. Applies to future admitted lessons and explicitly authorized refinements (including later N03–N09 groups only once admitted). Existing accepted lessons or in-flight work are not reopened/reset by this amendment; reconcile relevant approved revision and safe checkpoint before applying to a newly authorized change. Do not infer Quiz/Practice remediation, hosted/DB changes or Foundation admission from the review.
 
 ## CP-01 — Rules & Component Research (AR-01)
 Inputs: task scope/revision, current applicable rules and amendments, component source/actual contracts, gallery, accepted baseline, audience and objectives. Audit the relevant sources once per batch; capture provenance and conflicts. Output reviewed authoring Playbook (derived, not authority), mandatory envelope vs free body, component capabilities/limitations and anti-patterns. Mít verifies and freezes revision before downstream work. No repeated indiscriminate repo ingestion.
