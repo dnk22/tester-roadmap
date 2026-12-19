@@ -48,6 +48,8 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## “Mã nào?” khác “Làm sao biết đúng người?”
 
+Trong ứng dụng, **định danh** nói đến việc nhận diện chủ thể trong một phạm vi, còn **mã định danh** (identifier) là giá trị giúp chỉ ra đúng bản ghi. Tài khoản là bản ghi có nhiều thuộc tính, không phải chỉ một mã. Bằng chứng **xác thực** giúp ứng dụng kiểm tra người thao tác có kiểm soát phương thức đã gắn với tài khoản không. Từ **credential** (thông tin xác thực) được dùng khác nhau tùy ngữ cảnh: trong chuẩn NIST, nó liên kết định danh với phương thức xác thực; nó không đồng nghĩa với tên tài khoản, email hay riêng một mật khẩu. Tên đăng nhập hoặc email chỉ dùng để chọn tài khoản không thay cho bằng chứng xác thực.
+
 | Trường trong hồ sơ thử    | Dùng để làm gì?                                                              | Không thể tự khẳng định                                                               |
 | ------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | Mã người dùng U17         | Đối chiếu cùng một bản ghi nếu hợp đồng nói mã ổn định trong hệ thống này.   | Hai hệ thống dùng cùng chữ U17 không có nghĩa là cùng một người.                      |
@@ -62,7 +64,7 @@ Một email có thể đảm nhiệm hai vai trò trong cùng sản phẩm: khi 
 
 ## Vòng đời được định nghĩa bằng hành vi quan sát được
 
-Các trạng thái thường gặp không tạo một chuỗi bắt buộc cho mọi ứng dụng. Hệ thống thử này có các quy tắc minh họa sau:
+Các trạng thái không tạo một chuỗi bắt buộc cho mọi ứng dụng. Ví dụ, **đăng ký → chờ kích hoạt → đã kích hoạt** nếu hệ thống cần xác minh; không phải ứng dụng nào cũng có bước chờ. Từ trạng thái hoạt động, tài khoản có thể bị tạm khóa rồi mở khi đủ điều kiện, hoặc bị vô hiệu hóa và được bật lại theo chính sách. Xóa là một quyết định khác; kiểm tra riêng điều gì xảy ra với dữ liệu và phiên đang mở. Bảng này mô tả tài khoản thử, không phải mọi giai đoạn mà mỗi người đều phải trải qua.
 
 | Mốc hoặc trạng thái    | Hành vi theo yêu cầu giả lập                                                                    | Điểm quan sát                                                             |
 | ---------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |

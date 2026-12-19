@@ -80,7 +80,7 @@ Một **đối tượng** (object) gom thông tin theo tên trường. Một **m
 }
 ```
 
-Ở đây `orderCode` là mã phiếu, `items` chứa hai dòng; đối tượng có mã `0007` có số lượng 0. Dùng mã để xác định dòng nếu UI có thể sắp lại. Trong môi trường thử, nếu xuất dữ liệu từ một phiếu có mã `0072` và tệp ghi `72`, hãy ghi hai giá trị, cùng phiếu và quy tắc giữ mã. Chưa biết bước nào làm mất hai số 0.
+Đọc từ ngoài vào: đối tượng gốc có cặp tên–giá trị `orderCode` và `"0072"`; giá trị này là chuỗi. Trường `items` chứa một mảng. Mỗi phần tử là một đối tượng có mã hàng (chuỗi) và số lượng (số). Tìm phần tử có mã `0007`, rồi đọc `quantity` bằng 0. Nếu danh sách đổi thứ tự, mã vẫn giúp bạn tìm đúng dòng; “dòng đầu” thì không. Trong môi trường thử, nếu xuất dữ liệu từ một phiếu có mã `0072` và tệp ghi `72`, hãy ghi hai giá trị, cùng phiếu và quy tắc giữ mã. Chưa biết bước nào làm mất hai số 0.
 
 <LearningBlock kind="takeaways" locale="vi">
 

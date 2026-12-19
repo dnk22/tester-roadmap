@@ -8,17 +8,21 @@ locale: "vi"
 version: 1
 ---
 
-## Mô hình luồng dữ liệu
+## Thứ tự đọc một phiếu
 
-Người dùng nhập; ứng dụng kiểm tra, áp dụng quy tắc, xử lý/lưu, rồi đọc và hiển thị. Thứ tự/điểm tính có thể khác theo thiết kế. CRUD là tạo, đọc, cập nhật, xóa. Giá và số lượng là dữ liệu nguồn trong ví dụ; tổng = số lượng × đơn giá là dữ liệu tính. `50.000 ₫` chỉ là cách hiển thị 50000 nếu cùng đơn vị và giá trị.
+Nhập, kiểm tra số lượng không âm, tính 2 × 25.000 = 50.000 đồng, lưu nếu hợp lệ rồi đọc và hiển thị. Số lượng và đơn giá là dữ liệu nguồn; tổng là dữ liệu tính; `50.000 ₫` là cách hiển thị. Không suy ra tổng được lưu riêng: có nơi tính khi đọc. CRUD gọi tên tạo, đọc, cập nhật, xóa; không mô tả các bước ẩn sau một nút.
 
-## Đối chiếu một phiếu
+## Cùng phiếu D10, hai nơi đọc
 
-D10, đơn giá 25.000 ₫, không phí/giảm giá; lưu 2 món lúc 10:00:05. Yêu cầu: danh sách phải khớp chi tiết trong 30 giây. Lúc 10:00:15 danh sách còn 1 món chưa đủ chứng minh vi phạm. Mở lại lúc 10:00:45: chi tiết đúng 2 món/50.000 ₫, danh sách còn 1 món/25.000 ₫. Ghi mốc vượt hạn, cùng mã và hai màn hình; không kết luận lỗi cache hoặc DB. Đọc lại đúng bộ lọc mà không ghi thêm dữ liệu; che thông tin riêng khi chia sẻ.
+Không tính phí hay ưu đãi; danh sách phải khớp chi tiết tối đa 30 giây sau lưu.
 
-## Bốn mặt cần xem
+| Giờ      | Giá trị và cách đọc                                                     |
+| -------- | ----------------------------------------------------------------------- |
+| 10:00:05 | Báo đã lưu; chi tiết 2 món, 50.000 ₫. Hạn khớp 10:00:35.                |
+| 10:00:15 | Danh sách 1 món, 25.000 ₫; còn trong thời hạn.                          |
+| 10:00:45 | Mở lại vẫn lệch: chi tiết 2/50.000 ₫, danh sách 1/25.000 ₫; đã quá hạn. |
 
-Đúng quy tắc, đủ trường cần thấy, nhất quán tại thời điểm quy định, còn qua mốc tải/mở lại. Điểm quan sát khác nhau có thể hợp lệ nếu khác thời gian, cách định dạng hoặc quy tắc.
+Ghi đúng mã, mốc và hai giá trị. Bước an toàn: đọc đúng D10 với bộ lọc hiện tại, không lưu thêm. Cache và đồng bộ là khả năng, không phải kết luận. Kiểm tra giá trị **đúng** quy tắc, **đủ** trường, **nhất quán** theo mốc và thay đổi **còn** sau khi mở lại.
 
 ## Tài liệu tham khảo
 

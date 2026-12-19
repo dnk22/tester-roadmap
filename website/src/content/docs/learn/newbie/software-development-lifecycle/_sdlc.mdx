@@ -48,7 +48,7 @@ Giả sử khách bỏ giỏ vì chỉ biết phí giao hàng khi bấm đặt. 
 
 ## Đọc mục đích và thứ nhóm để lại
 
-Bảng dưới là một ví dụ theo cùng tính năng, không phải sáu bước ai cũng phải chờ lần lượt.
+**Một lượt đi của tính năng:** nhu cầu → yêu cầu → thiết kế → bản chạy → bằng chứng/dự kiến bàn giao → môi trường đích → vận hành. **Một lượt quay lại:** phản hồi khi dùng → hoạt động cần xem lại (ví dụ làm rõ yêu cầu hoặc sửa thiết kế). Đây không phải chuỗi bước bắt buộc; thiết kế và chuẩn bị kiểm thử có thể gối nhau, và kết quả kiểm thử có thể yêu cầu quay lại trước cả khi triển khai.
 
 | Hoạt động           | Đầu vào quan trọng                                              | Đầu ra minh họa                                                                              |
 | ------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -63,7 +63,7 @@ Bảng dưới là một ví dụ theo cùng tính năng, không phải sáu bư
 
 ## Vì sao kiểm thử có thể bắt đầu trước khi có bản chạy?
 
-Trong lần đọc yêu cầu đầu, tester hỏi: “Nếu dịch vụ chưa trả phí thì 0 ₫ có nghĩa miễn phí hay chưa có kết quả?” Câu hỏi làm lộ thiếu sót mà không cần chạy chương trình. Khi có mẫu màn hình, nhóm có thể đối chiếu vị trí dòng phí. Khi có G07, nhóm mới kiểm tra được điều thực sự hiển thị với dữ liệu G07.
+Trong lần đọc yêu cầu đầu, tester hỏi: “Nếu dịch vụ chưa trả phí thì 0 ₫ có nghĩa miễn phí hay chưa có kết quả?” Câu hỏi làm lộ thiếu sót mà không cần chạy chương trình. Khi có mẫu màn hình, tester có thể thảo luận vị trí dòng phí và chuẩn bị dữ liệu có/không có khu vực. Khi có G07, tester mới kiểm tra được điều thực sự hiển thị với dữ liệu G07. Lúc bàn giao, ghi bản nào được đưa vào đâu và bằng chứng thuộc bản nào; sau khi dùng, phản hồi từ khách giúp nhóm kiểm tra lại trên điều kiện tương ứng. Chuẩn bị điều kiện không phải là đã chạy thử.
 
 Các hoạt động có thể diễn ra song song hoặc quay lại. Ví dụ tin nhắn “chưa phục vụ khu C” từ vận hành khiến nhóm làm rõ một quy tắc tiếp theo, không biến bản cũ chưa hỗ trợ C thành lỗi nếu C chưa thuộc phạm vi. Chốt câu hỏi ở đúng mốc: **bản nào, yêu cầu nào, dữ liệu nào, quan sát gì?** Đây là cách phân biệt một sai lệch với một yêu cầu thay đổi.
 

@@ -10,15 +10,21 @@ version: 1
 
 ## Từ định danh đến phiên
 
-Định danh chỉ ra tài khoản. Xác thực kiểm tra người thao tác có kiểm soát phương thức đã gắn với tài khoản hay không. Thành công có thể tạo phiên, không tự cấp mọi quyền.
+A chọn tài khoản. Hệ thống kiểm tra bằng chứng và điều kiện: nếu đạt, xác thực thành công và tạo phiên khi thiết kế yêu cầu. Trong ca thử A cần mật khẩu và OTP từ thiết bị liên kết; mật khẩu đúng, OTP hết hạn làm ca thất bại, không có phiên mới. Xác thực xong vẫn chưa có quyền chung trên dữ liệu.
 
-## Yếu tố và phương thức
+| Yếu tố             | Ví dụ                                                 |
+| ------------------ | ----------------------------------------------------- |
+| Điều biết          | Mật khẩu hoặc PIN bí mật.                             |
+| Điều có            | Khả năng kiểm soát thiết bị đã liên kết.              |
+| Đặc điểm sinh trắc | Vân tay có thể chỉ mở khóa phương thức trên thiết bị. |
 
-Ba loại yếu tố: điều biết (mật khẩu), điều có (thiết bị đã liên kết) và đặc điểm sinh trắc. MFA kết hợp ít nhất hai loại. Hai bí mật thuộc cùng loại không thành MFA. OTP là mã một lần; chỉ nhìn màn hình OTP không đủ biết dùng bao nhiêu yếu tố. Sinh trắc trên thiết bị có thể chỉ mở khóa phương thức; không suy ra máy chủ nhận mẫu vân tay. SSO dùng một phiên xác thực chung để vào các ứng dụng tin cậy, nhưng phiên và quyền của mỗi ứng dụng có thể riêng.
+MFA dùng ít nhất hai loại yếu tố: mật khẩu + câu trả lời đã nhớ vẫn chỉ là điều biết. OTP là mã một lần; cần biết nó chứng minh điều gì và có yếu tố khác không.
 
-## Ca thử
+## Đăng nhập qua nhà cung cấp và khôi phục
 
-Tài khoản A yêu cầu mật khẩu và mã từ thiết bị liên kết; quy tắc không tạo phiên nếu mã hết hạn. Mật khẩu đúng nhưng mã hết hạn vẫn chưa đăng nhập. Khôi phục giúp lấy lại quyền dùng tài khoản theo chính sách; đặt lại mật khẩu thay mật khẩu, không tự chứng minh đăng nhập hoặc thu hồi phiên cũ. Ghi bước và trạng thái, không ghi mã hay mật khẩu.
+Lịch và Chi phí cùng tin cậy nhà cung cấp Công ty. Có thể dùng lại phiên tại Công ty khi chuyển ứng dụng (SSO), nhưng phiên, quyền và đăng xuất của Lịch/Chi phí vẫn theo chính sách từng nơi. Cùng có nút “Đăng nhập qua Công ty” chưa chứng minh SSO.
+
+Khôi phục là đường lấy lại quyền dùng tài khoản; đặt lại chỉ đổi mật khẩu khi đủ điều kiện. Không suy ra đã đăng nhập hoặc tất cả phiên cũ bị thu hồi. Ghi bước, trạng thái và kết quả, không ghi mã.
 
 ## Tài liệu tham khảo
 

@@ -50,7 +50,7 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## Một sản phẩm, ba cách ghi
 
-Khi trao đổi dữ liệu, ứng dụng thường **tuần tự hóa** (serialize): ghi cấu trúc thành một biểu diễn có thể truyền hoặc lưu. Bên đọc phải hiểu định dạng và quy ước của từng trường. Trong ba mẫu dưới đây, hợp đồng giả lập quy định mã phải giữ `0007`, tên là “Bánh mè, nhỏ”, tồn kho bằng 0 và đang mở bán là false.
+Khi trao đổi dữ liệu, ứng dụng thường **tuần tự hóa** (serialize): ghi cấu trúc thành một biểu diễn có thể truyền hoặc lưu. Bạn thường gặp JSON trong phản hồi API, XML trong tài liệu có cấu trúc, CSV khi nhập hoặc xuất bảng. Đây là các ngữ cảnh hay gặp chứ không phải ranh giới: một API cũng có thể gửi XML. Bên đọc phải hiểu định dạng và quy ước của từng trường. Trong ba mẫu dưới đây, hợp đồng giả lập quy định mã phải giữ `0007`, tên là “Bánh mè, nhỏ”, tồn kho bằng 0 và đang mở bán là false.
 
 **JSON** dùng cặp tên/giá trị trong đối tượng, mảng cho danh sách. Chuỗi nằm trong dấu nháy kép; số, `false` và `null` là các giá trị riêng.
 
@@ -86,7 +86,7 @@ Ba mẫu biểu diễn cùng dữ liệu nghiệp vụ vì người đọc biế
 
 Mở tệp thử bằng trình xem văn bản, chọn đúng dòng theo mã sản phẩm và đối chiếu tên trường/cột, tên có dấu và giá trị. Ba triệu chứng cần ghi khác nhau:
 
-- JSON thiếu khóa `active`: thiếu trường so với hợp đồng, không phải cờ false.
+- JSON thiếu khóa `active`: thiếu trường so với hợp đồng, không phải cờ false. Nếu khóa này có giá trị `true`, đây lại là giá trị đổi, dù JSON vẫn hợp lệ.
 - CSV có năm ô dưới tiêu đề bốn cột vì tên chứa dấu phẩy không được bao đúng: đáng kiểm tra cấu trúc trường trước khi đọc tồn kho.
 - Tệp gốc ghi đúng “Bánh mè, nhỏ”, màn hình nhập hiện dấu sai: ghi cách mở tệp và so sánh hai nơi. Có thể kiểm tra cách giải mã ký tự, chẳng hạn UTF‑8 theo quy ước; chưa đủ để kết luận tệp gốc hỏng.
 

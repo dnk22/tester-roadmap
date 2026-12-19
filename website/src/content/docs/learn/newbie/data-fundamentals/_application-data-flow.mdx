@@ -44,7 +44,12 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 Trong luồng mẫu, người dùng nhập số lượng, ứng dụng kiểm tra dữ liệu hợp lệ, áp dụng quy tắc, lưu kết quả rồi đọc lại để hiện ở chi tiết hay danh sách. Hệ thống thực tế có thể đổi thứ tự một số bước, tính lại khi đọc, hoặc trì hoãn đồng bộ danh sách. **CRUD** gọi tên bốn loại thao tác dữ liệu: tạo (Create), đọc (Read), cập nhật (Update) và xóa (Delete). Dùng tên thao tác để mô tả điều đang thử, không suy ra đường đi bên trong chỉ từ tên nút.
 
-Với phiếu thử, **kiểm tra đầu vào** có thể từ chối số lượng âm. **Quy tắc nghiệp vụ** tính tổng từ số lượng và đơn giá đã chốt. Hai giá trị đầu là dữ liệu nguồn trong ví dụ; tổng là dữ liệu dẫn xuất. `50.000 ₫` là cách trình bày giá trị 50000, không phải một số khác. Không giả định tổng được lưu riêng chỉ vì có cột Tổng; có thể được tính khi đọc.
+| Mốc              | Điều diễn ra trong phiếu thử                                                                                           |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Nhập và kiểm tra | Nhập số lượng 2. Quy tắc mẫu không chấp nhận số lượng âm.                                                              |
+| Xử lý            | Quy tắc dùng số lượng 2 và đơn giá 25.000 ₫ (dữ liệu nguồn); tổng 50.000 ₫ là giá trị dẫn xuất.                        |
+| Lưu nếu hợp lệ   | Lưu thay đổi theo thiết kế. Có thể lưu tổng, hoặc chỉ lưu đủ dữ liệu để tính lại lúc đọc.                              |
+| Đọc và hiển thị  | Xem lại ở chi tiết và danh sách. `50.000 ₫` là cách trình bày giá trị 50000 với đơn vị đồng, không phải một tổng khác. |
 
 ## Chọn mốc đọc để tìm sai lệch
 

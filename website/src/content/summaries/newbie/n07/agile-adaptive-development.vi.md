@@ -8,17 +8,20 @@ locale: "vi"
 version: 1
 ---
 
-## Hai câu hỏi
+## Bốn ưu tiên, không phải bốn điều cấm
 
-Iterative: có xem lại và tinh chỉnh điều đã làm không? Incremental: có thêm phần sử dụng được không? Đưa phí lên trước nút Đặt, không thêm khả năng mới, là tinh chỉnh. Thêm hỗ trợ khu B, đồng thời sửa dòng phí khó đọc, có cả tinh chỉnh và tăng dần. Không đồng nhất phần dùng được với công khai cho khách.
+- Con người và trao đổi hơn quy trình/công cụ.
+- Phần mềm hoạt động hơn tài liệu bao quát.
+- Hợp tác với khách hàng hơn thương lượng hợp đồng.
+- Thích ứng với thay đổi hơn bám kế hoạch.
 
-## Vòng phản hồi và ví dụ
+Quy trình, tài liệu, hợp đồng và kế hoạch vẫn có giá trị. Năm việc nội bộ đã xong không chứng minh khách xem được phí. Agile không đồng nghĩa Scrum hay bảo đảm chất lượng; cân nhắc độ chắc của yêu cầu, điều kiện nhận phản hồi và chi phí đổi.
 
-Khách khu A hiểu 0 ₫ là miễn phí khi chưa chọn khu vực. Nhóm đổi thành lời nhắc, rồi đối chiếu cả khi chưa chọn (đúng lời nhắc) và khi đã chọn A (đúng phí). Ghi rõ bản nào áp dụng quy tắc nào. Phản hồi phải dẫn tới quyết định và lần kiểm tra lại.
+## Tinh chỉnh hay thêm khả năng?
 
-## Ranh giới
+Bản đầu cho khu A xem phí. Đưa dòng phí lên trước nút Đặt, không thêm khả năng, là **iterative** (xem lại và cải tiến). Hỗ trợ cả khu B là **incremental** (thêm phần dùng được). Cùng sửa lời nhắc ở A và thêm khu B thì có cả hai. Dùng được khác đã phát hành cho khách.
 
-Agile ưu tiên trao đổi, phần mềm chạy được, hợp tác và thích ứng; không cấm kế hoạch hay tài liệu. Scrum là một khung cụ thể, không đồng nghĩa Agile. Chọn cách làm theo độ chắc của yêu cầu, nhu cầu phản hồi và chi phí thay đổi; không có mô hình tự bảo đảm chất lượng.
+**Quan sát, học từ phản hồi, đổi và kiểm tra lại.** Khách nghĩ 0 ₫ là miễn phí khi chưa chọn vùng; nhóm đổi sang lời nhắc. Kiểm tra cả chưa chọn (thấy lời nhắc) và đã chọn A (vẫn thấy đúng phí). Ghi quy tắc theo từng bản.
 
 ## Tài liệu tham khảo
 

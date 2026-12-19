@@ -31,6 +31,8 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import orderRelationsUrl from "../../../../../assets/learning/newbie/n05/order-relations.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -44,28 +46,50 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 **Cơ sở dữ liệu** là tập dữ liệu được tổ chức. **Hệ quản trị cơ sở dữ liệu** (DBMS) là phần mềm giúp ứng dụng ghi, truy vấn và áp dụng các ràng buộc đã khai báo. Mô hình **quan hệ** tổ chức dữ liệu thành bảng; mỗi dòng là một bản ghi, mỗi cột mô tả thuộc tính. Một số hệ phi quan hệ lưu **tài liệu** có cấu trúc lồng nhau. Việc chọn mô hình không làm mất đi yêu cầu nhận diện bản ghi hay giữ dữ liệu nhất quán.
 
-Ở ứng dụng đặt hàng giả lập, thông tin khách nằm ở bảng Khách. Bảng Đơn chỉ cần giữ mã khách để liên kết:
+Xét bốn bảng của một ứng dụng giả lập. **PK** (primary key, khóa chính) nhận diện dòng: duy nhất, không null, có thể gồm nhiều cột. Mẫu dùng riêng mã dòng ở bảng Dòng đơn. **FK** (foreign key, khóa ngoại) tham chiếu một khóa hợp lệ ở bảng đích, thường là khóa chính; nó không tự làm cột bắt buộc hay duy nhất. Một FK đơn cột có thể nhận null nếu thiết kế cho phép; còn nếu bắt buộc thì cột phải có thêm điều kiện không null.
 
-| Bảng Khách: mã khách | Tên hiển thị |
-| -------------------- | ------------ |
-| K01                  | Khách thử A  |
-| K02                  | Khách thử B  |
+Nếu dùng mô hình tài liệu, hệ thống có thể lưu danh sách dòng ngay bên trong tài liệu Đơn, hoặc dùng mã để liên kết tài liệu khác. Cả hai cách vẫn phải giữ đúng khách, đơn và mặt hàng. Phần bên dưới chỉ minh họa cách đọc một mô hình quan hệ, không phải bản thiết kế bắt buộc.
 
-| Bảng Đơn: mã đơn | Mã khách |
-| ---------------- | -------- |
-| D10              | K01      |
-| D11              | K01      |
-| D12              | K02      |
+<Figure
+  image={{
+    src: orderRelationsUrl,
+    width: 640,
+    height: 480,
+    alt: "Mã khách ở Đơn trỏ đến Khách. Dòng đơn có mã dòng riêng, mã đơn trỏ đến Đơn và mã sản phẩm trỏ đến Sản phẩm. Khách có thể có nhiều đơn; sản phẩm có thể xuất hiện ở nhiều dòng.",
+  }}
+  caption="Sơ đồ minh họa: lần theo cùng mã ở hai bảng. Quy tắc mỗi đơn đã ghi có ít nhất một dòng là điều kiện của ví dụ, không phải mọi hệ thống."
+/>
 
-`Khách (K01) → Đơn (D10, D11)` là quan hệ một-nhiều. **Khóa chính** nhận diện duy nhất một dòng và không nhận giá trị null; ở đây mã đơn là khóa chính của bảng Đơn. **Khóa ngoại** liên kết với khóa hợp lệ của bảng đích; mã khách của Đơn tham chiếu mã khách của Khách. Nếu quy định mã khách là khóa ngoại bắt buộc, không chấp nhận một đơn mới trỏ tới K99 khi không có khách đó. “Bắt buộc” và “tham chiếu hợp lệ” là hai điều kiện khác nhau; một khóa ngoại có thể được phép null theo thiết kế.
+| Khách · mã khách (PK) | Tên hiển thị |
+| --------------------- | ------------ |
+| K01                   | Khách thử A  |
+| K02                   | Khách thử B  |
 
-| Quan hệ     | Cách đọc trong ví dụ                                                                                                  |
-| ----------- | --------------------------------------------------------------------------------------------------------------------- |
-| Một-một     | Một khách có tối đa một hồ sơ cài đặt; một hồ sơ thuộc một khách.                                                     |
-| Một-nhiều   | Một khách có nhiều đơn; mỗi đơn thuộc một khách trong mô hình này.                                                    |
-| Nhiều-nhiều | Một đơn có nhiều sản phẩm, một sản phẩm xuất hiện ở nhiều đơn. Bảng Dòng đơn nối mã đơn và mã sản phẩm, kèm số lượng. |
+| Đơn · mã đơn (PK) | Mã khách (FK) |
+| ----------------- | ------------- |
+| D10               | K01           |
+| D11               | K01           |
+| D12               | K02           |
 
-Ràng buộc duy nhất, bắt buộc và tham chiếu giúp bảo vệ các quy tắc khác nhau. Hai khách có thể trùng tên hiển thị mà vẫn là hai người nếu có hai mã khác nhau. Không suy ra tất cả cột phải có giá trị hoặc tên phải duy nhất.
+| Sản phẩm · mã (PK) | Tên      |
+| ------------------ | -------- |
+| 0007               | Bánh mè  |
+| 0008               | Bánh gạo |
+
+| Dòng đơn · mã dòng (PK) | Mã đơn (FK) | Mã sản phẩm (FK) | Số lượng |
+| ----------------------- | ----------- | ---------------- | -------- |
+| L01                     | D10         | 0007             | 2        |
+| L02                     | D10         | 0008             | 1        |
+| L03                     | D11         | 0007             | 5        |
+| L04                     | D12         | 0008             | 1        |
+
+Đi từ **K01** đến **D10/D11**. Lần theo **D10**, đọc **L01/L02**, rồi dùng hai mã tìm tên ở bảng Sản phẩm. **0007** cũng có mặt ở D11: số lượng 2 thuộc dòng L01, còn 5 thuộc L03; số lượng này không thuộc toàn bộ sản phẩm. Đơn không cần lặp tên khách để xác định khách nào; Dòng đơn có thể dùng mã sản phẩm thay vì ghi lại tên. Nếu dự án cần giữ tên tại thời điểm bán, đó là quy tắc riêng của dữ liệu lịch sử, không suy ra từ sơ đồ.
+
+- **Một–một, có thể vắng:** khách có 0 hoặc 1 hồ sơ cài đặt; mỗi hồ sơ thuộc đúng 1 khách trong mẫu.
+- **Một–nhiều:** khách có thể chưa đặt đơn hoặc có nhiều đơn; mỗi đơn của mẫu thuộc đúng 1 khách.
+- **Nhiều–nhiều:** một đơn chứa nhiều sản phẩm; một sản phẩm có thể nằm ở nhiều đơn. Bảng trung gian Dòng đơn biến liên kết trực tiếp thành hai quan hệ một–nhiều: Đơn → Dòng đơn và Sản phẩm → Dòng đơn.
+
+Nếu mã khách là FK bắt buộc, đơn trỏ đến **K99** không tồn tại vi phạm tham chiếu; bỏ mã khách lại vi phạm yêu cầu có giá trị. Hai tên hiển thị giống nhau không vi phạm khóa chính nếu hai mã khách khác nhau. Dùng tên ràng buộc theo điều quan sát được, không gọi chung cả ba là lỗi trùng.
 
 ## Dữ liệu tồn tại qua mốc nào?
 
