@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n09-02-q01",
+      "lessonId": "newbie-n09-source-version-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn nghe “cần GitHub để Git lưu lịch sử”. Chỉnh câu này thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "GitHub giữ lịch sử, Git chỉ đặt tên nhánh trên website."
+        },
+        {
+          "id": "b",
+          "content": "Git là nơi chạy phần mềm; GitHub lưu bộ cấu hình môi trường."
+        },
+        {
+          "id": "c",
+          "content": "Git quản lý lịch sử; GitHub là một dịch vụ hỗ trợ lưu kho và phối hợp."
+        },
+        {
+          "id": "d",
+          "content": "Một kho Git không thể có bản trên máy cá nhân."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Git là hệ thống quản lý phiên bản; có thể dùng độc lập với một nhà cung cấp dịch vụ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mã nguồn và quản lý phiên bản",
+          "url": "/learn/newbie/software-environments-delivery/source-version-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-02-q02",
+      "lessonId": "newbie-n09-source-version-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Developer chỉnh một tệp ở máy và bấm lưu, chưa hề tạo commit. Điều đã thay đổi là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tệp làm việc cục bộ đổi, chưa tạo một mốc commit để nhóm đọc từ lịch sử."
+        },
+        {
+          "id": "b",
+          "content": "Kho từ xa có snapshot mới rồi."
+        },
+        {
+          "id": "c",
+          "content": "Tag gắn với bản ở production tự động đổi."
+        },
+        {
+          "id": "d",
+          "content": "Nhánh đích đã nhận thay đổi vì đã lưu tệp."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Sửa thư mục làm việc khác với ghi một commit và chia sẻ nó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mã nguồn và quản lý phiên bản",
+          "url": "/learn/newbie/software-environments-delivery/source-version-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-02-q03",
+      "lessonId": "newbie-n09-source-version-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Điều nào mô tả đúng một commit của Git?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mã dành riêng cho phiên bản đang chạy trên PROD."
+        },
+        {
+          "id": "b",
+          "content": "Một đánh giá bắt buộc từ người duyệt mã."
+        },
+        {
+          "id": "c",
+          "content": "Danh sách tính năng đã được phát hành từ một môi trường."
+        },
+        {
+          "id": "d",
+          "content": "Mốc snapshot có định danh và liên hệ lịch sử."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Commit lưu một mốc lịch sử nguồn; không tự thể hiện đã review, deploy hoặc release.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mã nguồn và quản lý phiên bản",
+          "url": "/learn/newbie/software-environments-delivery/source-version-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-02-q04",
+      "lessonId": "newbie-n09-source-version-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm thấy tên fix/cart-total trong kho. Có thể suy ra điều nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "TEST chắc chắn chạy nhánh đó vì tên chứa fix."
+        },
+        {
+          "id": "b",
+          "content": "Có tên nhánh trong lịch sử Git, chưa biết môi trường nào đang chạy mã đó."
+        },
+        {
+          "id": "c",
+          "content": "Mọi commit trên nhánh này đã được đưa tới khách."
+        },
+        {
+          "id": "d",
+          "content": "Nhánh chính đã có sửa giỏ ngay khi nhánh được tạo."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Nhánh là tham chiếu nguồn, môi trường chạy phải nối bằng bản ghi riêng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mã nguồn và quản lý phiên bản",
+          "url": "/learn/newbie/software-environments-delivery/source-version-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-02-q05",
+      "lessonId": "newbie-n09-source-version-control",
+      "type": "SINGLE_CHOICE",
+      "content": "PR #41 liên kết CART-27, nguồn fix/cart-total, đích dev, Merged e7a019b. Kết luận hẹp đúng nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mã đã tích hợp vào mọi nhánh vì PR lên GitHub."
+        },
+        {
+          "id": "b",
+          "content": "TEST đang chạy revision 143c0de vì đó là commit thứ hai của nhánh nguồn."
+        },
+        {
+          "id": "c",
+          "content": "Khách đã dùng bản sửa vì PR ghi Merged."
+        },
+        {
+          "id": "d",
+          "content": "Thay đổi của #41 đã được tích hợp vào dev; cần thêm build và bản ghi TEST."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Hợp nhất có đích xác định và không chứng minh nhận bản ở môi trường.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mã nguồn và quản lý phiên bản",
+          "url": "/learn/newbie/software-environments-delivery/source-version-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-02-q06",
+      "lessonId": "newbie-n09-source-version-control",
+      "type": "SINGLE_CHOICE",
+      "content": "PR #42 còn Open, check tự động đạt và một người đã duyệt. Đọc ra điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đề xuất và kiểm tra ở trạng thái đã nêu, chưa xác nhận hợp nhất thay đổi."
+        },
+        {
+          "id": "b",
+          "content": "Đã tích hợp vì tiến trình duyệt hoàn thành."
+        },
+        {
+          "id": "c",
+          "content": "Đã phát hành ở TEST vì check thành công."
+        },
+        {
+          "id": "d",
+          "content": "Có bằng chứng bản mẫu mới chạy trên máy khách."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Được duyệt hay check xanh không cùng nghĩa Merged.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mã nguồn và quản lý phiên bản",
+          "url": "/learn/newbie/software-environments-delivery/source-version-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-02-q07",
+      "lessonId": "newbie-n09-source-version-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Tag v1.4.0 trỏ revision 7cf142a. Bạn có thể phát biểu gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mọi môi trường đang chạy build 142 vì tag trỏ revision đó."
+        },
+        {
+          "id": "b",
+          "content": "Tag buộc GitHub đẩy bản ra PROD."
+        },
+        {
+          "id": "c",
+          "content": "Tag đánh dấu revision đó; chưa biết TEST hay DEV đang chạy artifact nào."
+        },
+        {
+          "id": "d",
+          "content": "Tag là mã tài khoản dùng để kiểm tra môi trường."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Tag là mốc trong lịch sử. Tìm liên hệ build và triển khai nếu cần trạng thái chạy.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mã nguồn và quản lý phiên bản",
+          "url": "/learn/newbie/software-environments-delivery/source-version-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-02-q08",
+      "lessonId": "newbie-n09-source-version-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhánh nguồn có commit 143c0de và nền tảng ghi revision kết quả hợp nhất e7a019b. Khi hỏi về build chứa kết quả tích hợp, dùng mốc nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ dùng 143c0de vì mã này luôn được giữ làm head đích."
+        },
+        {
+          "id": "b",
+          "content": "Dùng e7a019b mà hệ thống ghi là kết quả tích hợp."
+        },
+        {
+          "id": "c",
+          "content": "Chỉ dùng tag của bản trước sửa."
+        },
+        {
+          "id": "d",
+          "content": "Dùng số PR làm định danh artifact đang chạy."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Không giả định chiến lược merge giữ nguyên head nguồn; đọc kết quả đã ghi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mã nguồn và quản lý phiên bản",
+          "url": "/learn/newbie/software-environments-delivery/source-version-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-02-q09",
+      "lessonId": "newbie-n09-source-version-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn muốn kiểm tra CART-27 đã chạy ở TEST, có liên kết PR Merged nhưng không có dữ liệu deploy. Bằng chứng cần thêm?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thêm ảnh nhánh dev có dấu check review."
+        },
+        {
+          "id": "b",
+          "content": "Ảnh phần mô tả lỗi cũ ở kho."
+        },
+        {
+          "id": "c",
+          "content": "Artifact/build nối revision tích hợp và bản ghi active tại TEST."
+        },
+        {
+          "id": "d",
+          "content": "Danh sách tài khoản PROD có quyền truy cập."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Nối mốc nguồn với đầu ra rồi tới nơi chạy; thông tin merge không đủ một mình.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mã nguồn và quản lý phiên bản",
+          "url": "/learn/newbie/software-environments-delivery/source-version-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-02-q10",
+      "lessonId": "newbie-n09-source-version-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Ở đặt lịch, lời nhắc mới được review trên một PR còn mở, nhóm trình bày ảnh mẫu tại cuộc họp. Bằng chứng nào còn thiếu khi báo Staging đã nhận thay đổi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tên người chụp ảnh mẫu và màu chữ của lời nhắc."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ địa chỉ Staging là đủ để biết phiên bản."
+        },
+        {
+          "id": "c",
+          "content": "Một dòng xác nhận PR đã được đọc."
+        },
+        {
+          "id": "d",
+          "content": "Kết quả tích hợp và bản ghi build/deploy đang hoạt động ở Staging."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Ảnh mẫu và review không thay bằng chứng revision, artifact và nơi chạy.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Mã nguồn và quản lý phiên bản",
+          "url": "/learn/newbie/software-environments-delivery/source-version-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
