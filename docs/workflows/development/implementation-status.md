@@ -24,6 +24,7 @@ One row per stable task ID. Order is preserved from the original inventory, not 
 | ID | Status | Type | Owner | Priority | Depends on / gates | Record / evidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | CD-0001 | INTEGRATED | Historical | — | — | BE-01 INTEGRATED; Feature First gate clear | [L24](https://github.com/dnk22/tester-roadmap/blob/7678ccb6c4b3b67a39e87aae4efbdd6426987e42/docs/workflows/development/implementation-status.md#L24) |
+| CD-0002 | IN_PROGRESS | Corrective | Mít | QA-0002: localize Vietnamese search messages; CD-L1 standing approval | WEB-02 RELEASED; Feature First clear; QA backlink required before source write | [record](tasks/active/CD-0002.md) |
 | WEB-01 | RELEASED | Historical | — | — | — | [L25](https://github.com/dnk22/tester-roadmap/blob/7678ccb6c4b3b67a39e87aae4efbdd6426987e42/docs/workflows/development/implementation-status.md#L25) |
 | WEB-02 | RELEASED | Historical | — | — | WEB-01 | [L26](https://github.com/dnk22/tester-roadmap/blob/7678ccb6c4b3b67a39e87aae4efbdd6426987e42/docs/workflows/development/implementation-status.md#L26) |
 | WEB-02.11 | INTEGRATED | Historical | — | — | WEB-02 | [L27](https://github.com/dnk22/tester-roadmap/blob/7678ccb6c4b3b67a39e87aae4efbdd6426987e42/docs/workflows/development/implementation-status.md#L27) |
