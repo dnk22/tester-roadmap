@@ -10,7 +10,7 @@ version: 1
 
 ## Đọc một quyết định truy cập
 
-Xác thực kiểm tra tài khoản dùng phiên; phân quyền xét **chủ thể + thao tác + tài nguyên + điều kiện**. Vai trò gom quyền theo nhiệm vụ; quyền thực tế còn có thể bị giới hạn theo dữ liệu, như chủ sở hữu hoặc chi nhánh.
+**Xác thực** kiểm tra bằng chứng gắn với tài khoản. **Kiểm tra phiên** xét trạng thái xác thực còn hiệu lực không. **Phân quyền** xét chủ thể, thao tác, tài nguyên và điều kiện. Từng đăng nhập không chứng minh phiên còn hiệu lực hay có quyền trên một đơn. Vai trò gom quyền; phạm vi còn tùy chủ sở hữu hoặc chi nhánh.
 
 | Có phiên hợp lệ  | Xem D17 Bắc | Xem D21 Nam | Duyệt D17 | Duyệt D21 |
 | ---------------- | ----------- | ----------- | --------- | --------- |

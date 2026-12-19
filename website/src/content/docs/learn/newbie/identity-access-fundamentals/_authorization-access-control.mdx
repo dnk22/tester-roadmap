@@ -50,7 +50,7 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## “Ai đang vào?” và “Được làm gì?”
 
-Xác thực trả lời câu hỏi về người hoặc tài khoản đang sử dụng phiên. **Phân quyền (authorization)** trả lời câu hỏi khác: chủ thể đó có được thực hiện **hành động này** trên **đối tượng này** trong điều kiện hiện tại không? Để đọc một quy tắc, gọi đủ **chủ thể + thao tác + tài nguyên + điều kiện**. Điều kiện có thể là cùng chi nhánh hoặc đơn ở trạng thái được xét duyệt. Đầu ra là cho phép hay từ chối theo chính sách, không phải tên màn hình. Chẳng hạn “A được đọc D17”, “A được sửa D17” và “A được đọc D21” là ba quyết định có thể khác nhau.
+**Xác thực (authentication)** kiểm tra bằng chứng gắn với chủ thể, chẳng hạn bằng chứng cho thấy người dùng kiểm soát phương thức liên kết với tài khoản. **Kiểm tra phiên** xác định phiên hoặc trạng thái xác thực hiện tại còn hiệu lực hay không. **Phân quyền (authorization)** trả lời câu hỏi khác: chủ thể đó có được thực hiện **hành động này** trên **đối tượng này** trong điều kiện hiện tại không? Để đọc một quy tắc, gọi đủ **chủ thể + thao tác + tài nguyên + điều kiện**. Điều kiện có thể là cùng chi nhánh hoặc đơn ở trạng thái được xét duyệt. Đầu ra là cho phép hay từ chối theo chính sách, không phải tên màn hình. Chẳng hạn “A được đọc D17”, “A được sửa D17” và “A được đọc D21” là ba quyết định có thể khác nhau.
 
 **Quyền (permission)** là khả năng thực hiện một hành động theo chính sách. **Vai trò (role)** là cách nhóm quyền theo nhiệm vụ để gán cho tài khoản. Trong **RBAC** (kiểm soát truy cập theo vai trò), vai trò được dùng để quyết định quyền; ứng dụng còn có thể giới hạn theo dữ liệu, ví dụ theo chủ sở hữu hoặc chi nhánh. Tên vai trò không phải tên quyền. Hai người cùng vai trò “Khách hàng” có cùng nhóm thao tác, nhưng không có nghĩa họ được xem cùng tập bản ghi.
 
@@ -94,7 +94,7 @@ Dòng 10:09 chỉ cho thấy nút duyệt hợp kỳ vọng ở UI, không chứ
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Xác thực hợp lệ là điều kiện về phiên, không phải quyền chung cho mọi hành động hay bản ghi.
+- Từng đăng nhập thành công không chứng minh phiên vẫn hợp lệ hay tài khoản được phép xem một đơn cụ thể.
 - Đối chiếu tách quyền thao tác và phạm vi dữ liệu; ẩn nút không thay thế quyết định ở máy chủ.
 - Ghi kỳ vọng, thực tế và điều chưa kết luận; không suy nguyên nhân chỉ từ mã HTTP.
 
