@@ -13,3 +13,8 @@ Read latest dev, approved pinned refinement, blueprints, applicable CP v2.3/MP/M
 ## Checkpoints and verification
 
 Admission only (2026-12-19 ICT). Actual dev `74ea73948ab497c43218e6327618b95c69e903bd`, P1 PR #70 verified merged, source predecessor rows integrated, no existing `content/newbie-quality-p2` branch or open PR observed at admission. P1 browser/MP and post-merge CI not verified complete; separate task remains parked for reconciliation. No P2 code, model launch, independent QA, browser, PDF generation, CI, publication or acceptance asserted. Record actual evidence and limitations on execution.
+
+### Initial implementation claim
+
+- Mít claimed the approved revision `2fcf2bec1fd21fced7b0ef42c30e485866405348` from verified dev baseline [`43867d6`](https://github.com/dnk22/tester-roadmap/tree/43867d603f490a8c6e5135792fa51c728cd9de61), branch `content/newbie-quality-p2`. The N05–N07 source dependencies are INTEGRATED; P1 PR #70 is merged at `74ea739` and separate P1 evidence remains parked. No matching P2 branch/PR or overlapping writer was found at intake.
+- P2 implementation subtask dispatched to GPT-6.2 Sol Ultra (highest effort offered), per the latest PO direction. Mít is the sole remote writer. CP-08, CP-09/MP, exact CI and PO acceptance are still pending. No connected Mac was visible during browser capability intake; recheck actual authorized capacity before CP-09. No scope, revision or release authority changes.
