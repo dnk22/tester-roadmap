@@ -41,6 +41,8 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 - Reproduction: 2/2 trang VI được thử, cùng truy vấn.
 - Evidence: Cây trợ năng của Chromium trên hai trang đều có các chuỗi nêu trên; ngôn ngữ tài liệu được kiểm tra là `vi`.
 
+- Additional observation (2026-12-20 QA-PATROL 06:00 ICT): Hosted DEV READY `74ea73948ab497c43218e6327618b95c69e903bd` (`dpl_3TJ8ZKSbdszXvRp8qo36oGMsNFWx`), Chrome desktop 1363 × 936, Guest, page `lang=vi`. On VI Home, Ctrl+K and `máy tính` yielded “Search this site”, “Clear” and “20 results for máy tính” in the accessibility tree; `HTTP` yielded “No results for HTTP”. The scope here is language only, not whether Draft items should appear. The published lesson opened via Tab + Enter. Existing localization issue reproduced on this deployment; stays OPEN. No screen-reader speech or mobile test.
+
 ### QA-0003 — Quiz và Thực hành báo chưa sẵn sàng trong lúc đang tải
 - Type: BUG. Status: OPEN (historical observation; latest deployment retest required). Confidence: confirmed on recorded historical deployment, current state unknown.
 - Category: RELIABILITY / UX / UI; Priority: P2 (misleading initial state across learning, quiz and practice). Screen: FT-03-01, FT-03-02, FT-03-03, FT-04-01.
