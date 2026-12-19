@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n05-03-q01",
+      "lessonId": "newbie-n05-database-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong bảng Đơn, mã đơn D10 phải nhận diện đúng một bản ghi và không được trống. Đó là vai trò gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Vai trò khóa ngoại sang bảng Khách."
+        },
+        {
+          "id": "b",
+          "content": "Vai trò khóa chính."
+        },
+        {
+          "id": "c",
+          "content": "Vai trò một giá trị hiển thị có thể trùng."
+        },
+        {
+          "id": "d",
+          "content": "Vai trò một mốc thời gian của nhật ký."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Khóa chính nhận diện duy nhất bản ghi trong bảng và không được rỗng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Cơ sở dữ liệu và lưu trữ",
+          "url": "/learn/newbie/data-fundamentals/database-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-03-q02",
+      "lessonId": "newbie-n05-database-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Khóa ngoại bắt buộc Đơn.mãKhách trỏ tới bảng Khách. Không có khách K99 nhưng bản ghi mới trỏ K99. Quy tắc nào bị vi phạm?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Quy tắc tham chiếu tới khách hợp lệ."
+        },
+        {
+          "id": "b",
+          "content": "Quy tắc mã khách phải duy nhất trong bảng Đơn."
+        },
+        {
+          "id": "c",
+          "content": "Quy tắc mọi khách đều có đúng một đơn."
+        },
+        {
+          "id": "d",
+          "content": "Quy tắc không được trống, vì K99 là chuỗi rỗng."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "K99 có giá trị nhưng không trỏ tới khách tồn tại. Kiểm tra có giá trị và kiểm tra tham chiếu là hai việc khác nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Cơ sở dữ liệu và lưu trữ",
+          "url": "/learn/newbie/data-fundamentals/database-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-03-q03",
+      "lessonId": "newbie-n05-database-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "K01 có đơn D10 và D11, mỗi đơn thuộc một khách. Đây là quan hệ nào từ Khách đến Đơn?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai bảng không có liên hệ."
+        },
+        {
+          "id": "b",
+          "content": "Nhiều-nhiều."
+        },
+        {
+          "id": "c",
+          "content": "Một-nhiều."
+        },
+        {
+          "id": "d",
+          "content": "Một-một."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Một khách có nhiều đơn; mỗi đơn liên kết một khách trong mô hình này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Cơ sở dữ liệu và lưu trữ",
+          "url": "/learn/newbie/data-fundamentals/database-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-03-q04",
+      "lessonId": "newbie-n05-database-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Mỗi khách có tối đa một hồ sơ cài đặt, mỗi hồ sơ chỉ thuộc một khách. Quan hệ nào mô tả phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Một-một, có thể chưa có hồ sơ."
+        },
+        {
+          "id": "b",
+          "content": "Một-nhiều vì khách có các trường cài đặt."
+        },
+        {
+          "id": "c",
+          "content": "Không có quan hệ nếu một số khách chưa đặt cài đặt."
+        },
+        {
+          "id": "d",
+          "content": "Nhiều-nhiều vì có nhiều khách."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Giới hạn vẫn là một ở mỗi phía; việc chưa có hồ sơ là tính tùy chọn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Cơ sở dữ liệu và lưu trữ",
+          "url": "/learn/newbie/data-fundamentals/database-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-03-q05",
+      "lessonId": "newbie-n05-database-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Đơn D10 có nhiều sản phẩm và sản phẩm P07 có trong nhiều đơn. Nơi nào phù hợp để lưu số lượng P07 riêng của D10 trong mô hình đã học?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dòng đơn nối mã D10 và P07."
+        },
+        {
+          "id": "b",
+          "content": "Một giá trị duy nhất trên sản phẩm P07, dùng cho mọi đơn."
+        },
+        {
+          "id": "c",
+          "content": "Bảng Khách, theo mã khách của D10."
+        },
+        {
+          "id": "d",
+          "content": "Tên hiển thị của P07."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Số lượng của sản phẩm trong đơn thuộc từng cặp liên kết, không dùng chung cho mọi đơn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Cơ sở dữ liệu và lưu trữ",
+          "url": "/learn/newbie/data-fundamentals/database-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-03-q06",
+      "lessonId": "newbie-n05-database-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai bản ghi Khách có mã khác nhau nhưng cùng tên “Khách thử A”. Nếu hợp đồng chỉ yêu cầu mã khách duy nhất, kết luận nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai mã phải hợp nhất do tên không được trùng."
+        },
+        {
+          "id": "b",
+          "content": "Mọi trường phải khác nhau vì mã là khóa chính."
+        },
+        {
+          "id": "c",
+          "content": "Tên hiển thị đã trở thành khóa chính ngầm."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ trùng tên chưa chứng minh vi phạm ràng buộc duy nhất."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Duy nhất áp dụng cho trường được quy định. Tên có thể trùng nếu không có ràng buộc tương ứng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Cơ sở dữ liệu và lưu trữ",
+          "url": "/learn/newbie/data-fundamentals/database-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-03-q07",
+      "lessonId": "newbie-n05-database-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Mã khách của một đơn nháp được cho phép null theo mô hình. Khi đọc null, điều gì có thể đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Khóa ngoại nào cũng bắt buộc có giá trị."
+        },
+        {
+          "id": "b",
+          "content": "Đơn chưa có khách; cần xem quy tắc nháp trước khi báo lỗi."
+        },
+        {
+          "id": "c",
+          "content": "Đơn tham chiếu một khách có mã văn bản null."
+        },
+        {
+          "id": "d",
+          "content": "Đơn chắc chắn đã bị xóa khỏi bảng."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Trường khóa ngoại có thể tùy chọn. Null không phải mã của một bản ghi khách.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Cơ sở dữ liệu và lưu trữ",
+          "url": "/learn/newbie/data-fundamentals/database-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-03-q08",
+      "lessonId": "newbie-n05-database-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Ô ghi chú gõ dở vẫn hiện khi tải lại đúng trình duyệt. Kết luận hẹp nhất là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi chú còn xuất hiện sau lần tải lại này, chưa biết cơ chế lưu."
+        },
+        {
+          "id": "b",
+          "content": "Ghi chú chắc chắn chỉ ở bộ nhớ của tab cũ."
+        },
+        {
+          "id": "c",
+          "content": "Ghi chú chắc chắn ở database máy chủ."
+        },
+        {
+          "id": "d",
+          "content": "Ghi chú đã đồng bộ đến mọi thiết bị của tài khoản."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Các cơ chế khác nhau có thể tạo cùng kết quả quan sát. Cần thêm bằng chứng mới xác định nơi lưu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Cơ sở dữ liệu và lưu trữ",
+          "url": "/learn/newbie/data-fundamentals/database-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-03-q09",
+      "lessonId": "newbie-n05-database-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Một hệ dùng tài liệu lồng các dòng đơn trong một bản ghi thay vì bảng Dòng đơn riêng. Nhận định phù hợp ở mức nhập môn?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đây có thể là mô hình tài liệu; vẫn cần nhận diện và giữ nhất quán dữ liệu."
+        },
+        {
+          "id": "b",
+          "content": "Không thể có dữ liệu lồng nếu là lưu trữ bền."
+        },
+        {
+          "id": "c",
+          "content": "Không còn nhu cầu mã đơn vì không có bảng."
+        },
+        {
+          "id": "d",
+          "content": "Các tài liệu luôn tạo thành quan hệ một-một."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Hình thức mô hình hóa không loại bỏ quy tắc về nhận diện hoặc nhất quán.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Cơ sở dữ liệu và lưu trữ",
+          "url": "/learn/newbie/data-fundamentals/database-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n05-03-q10",
+      "lessonId": "newbie-n05-database-storage",
+      "type": "SINGLE_CHOICE",
+      "content": "Màn chi tiết và danh sách theo khách gắn D10 với hai mã khách khác nhau. Bạn chỉ có quyền dùng UI thử. Nên bàn giao bằng chứng gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ ghi “sai database”, không cần mã đơn."
+        },
+        {
+          "id": "b",
+          "content": "Mã D10, mã khách từng màn hình và điều mong đợi."
+        },
+        {
+          "id": "c",
+          "content": "Tên khách của toàn bộ bảng và thông tin đăng nhập."
+        },
+        {
+          "id": "d",
+          "content": "Kết luận khóa ngoại bị xóa, không cần ghi màn hình."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Dữ liệu tại hai điểm cho phép đồng đội đối chiếu đúng bản ghi; không cần quyền DB hay kết luận lỗi ràng buộc.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Cơ sở dữ liệu và lưu trữ",
+          "url": "/learn/newbie/data-fundamentals/database-storage/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
