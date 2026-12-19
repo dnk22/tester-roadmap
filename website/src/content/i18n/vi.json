@@ -1,5 +1,15 @@
 {
   "menuButton.accessibleLabel": "Mục lục khu vực",
   "sidebarNav.accessibleLabel": "Điều hướng khu vực",
-  "themeSelect.auto": "Hệ thống"
+  "themeSelect.auto": "Hệ thống",
+  "pagefind.clear_search": "Xóa tìm kiếm",
+  "pagefind.load_more": "Tải thêm kết quả",
+  "pagefind.search_label": "Tìm trên trang web",
+  "pagefind.filters_label": "Bộ lọc",
+  "pagefind.zero_results": "Không có kết quả cho [SEARCH_TERM]",
+  "pagefind.many_results": "[COUNT] kết quả cho [SEARCH_TERM]",
+  "pagefind.one_result": "[COUNT] kết quả cho [SEARCH_TERM]",
+  "pagefind.alt_search": "Không có kết quả cho [SEARCH_TERM]. Hiển thị kết quả cho [DIFFERENT_TERM].",
+  "pagefind.search_suggestion": "Không có kết quả cho [SEARCH_TERM]. Hãy thử một trong các từ khóa sau:",
+  "pagefind.searching": "Đang tìm [SEARCH_TERM]..."
 }
