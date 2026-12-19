@@ -18,3 +18,31 @@ Admission only (2026-12-19 ICT). Actual dev `74ea73948ab497c43218e6327618b95c69e
 
 - Mít claimed the approved revision `2fcf2bec1fd21fced7b0ef42c30e485866405348` from verified dev baseline [`43867d6`](https://github.com/dnk22/tester-roadmap/tree/43867d603f490a8c6e5135792fa51c728cd9de61), branch `content/newbie-quality-p2`. The N05–N07 source dependencies are INTEGRATED; P1 PR #70 is merged at `74ea739` and separate P1 evidence remains parked. No matching P2 branch/PR or overlapping writer was found at intake.
 - P2 implementation subtask dispatched to GPT-6.2 Sol Ultra (highest effort offered), per the latest PO direction. Mít is the sole remote writer. CP-08, CP-09/MP, exact CI and PO acceptance are still pending. No connected Mac was visible during browser capability intake; recheck actual authorized capacity before CP-09. No scope, revision or release authority changes.
+
+### Source checkpoint and CP-08
+
+- [Draft PR #71](https://github.com/dnk22/tester-roadmap/pull/71), candidate [`c268edba3d6cf059786515b232350b6913bdeff7`](https://github.com/dnk22/tester-roadmap/commit/c268edba3d6cf059786515b232350b6913bdeff7) / tree `f5d8a848fd2fd83994199e86788e57f362dca5e3`, identical to local verified `62fa7ad735b359da35a2c1daf94326d74ab4738e`. Author and separate non-author Educational QA both used GPT-6.2 Sol Ultra, from verified launch availability, no fallback. Six final CP-08 corrections applied and rechecked: N05 overview distinct fixture, N05.03 DB/DBMS and reciprocal optional relation, N06.03 session definition and issuer/resource distinction, N07.01 no misleading step count, N07.04 Increment result vs explicit illustrative DoD checks. No remaining material educational finding reported.
+- Scope: 3 overviews + 12 existing VI lessons + 12 canonical Summaries + 3 original lesson-local teaching SVGs, 30 scoped files. All 12 actual CLI PDFs (one A4 page each) inspected, reverified after corrections, and delivered to PO separately with checksums. Retest visually inspected the 3 changed PDFs; the other 9 matched already inspected bytes. Not a browser download or MP Preview Pack.
+- CA-06: N05.01–.04, N06.01–.04 and N07.01–.03 remain v1: labeled mechanisms, comparisons and worked representations refine baseline knowledge without changing required exercise outcomes. N07.04 alone is v2 across MDX/Summary/PDF because Product Goal and the explicit three artifact/commitment relationships add material normative lesson knowledge. No Question Bank/assessment version change: AR-06 verified all 120 unchanged keyed outcomes remain taught; the three inline Practice sections are byte-identical. Static DEV-shaped output includes the new N07.04 PDF input at v2 only; normal output excludes Draft modules, and canonical published content is unchanged.
+
+| ID | Checked mechanism / learner probe in MDX, Summary and PDF page 1 |
+| --- | --- |
+| N05.01 | Identify item by code after sorting; retain leading zeros, distinguish absent/null/empty/false/zero. |
+| N05.02 | Recover the same fields in complete JSON, XML and CSV; distinguish malformed structure, missing field and encoding/interpretation. |
+| N05.03 | Trace K01 → D10/D11 → line → product; distinguish reciprocal optional 1:1, FK failure vs required field, DB vs DBMS. |
+| N05.04 | Explain quantity 2 × 25,000; distinguish 10:00:15 early from 10:00:45 after the 10:00:35 deadline. |
+| N06.01 | Trace U17/D10 after email change; distinguish identifier, authentication evidence, guest and optional account transitions. |
+| N06.02 | Classify two steps of one factor; correct password and expired OTP do not establish a new session; separate provider/app sessions. |
+| N06.03 | Distinguish session-cookie model vs token issuer/resource model; apply the hypothetical 09:05/09:06/09:22 idle example. |
+| N06.04 | Read A/B/C access matrix, expected denial vs supplied synthetic observation; distinguish visible UI from enforced policy. |
+| N07.01 | Follow G07 from need to operation; identify testing contribution before code and new scope vs prior version defect. |
+| N07.02 | Compare Waterfall milestones and V evidence pairs; trace R1→R2 without treating old evidence as new. |
+| N07.03 | Explain four Agile priorities; compare refinement of an existing prompt vs adding a usable area and rechecking behavior. |
+| N07.04 | Identify all three Scrum commitments; Review vs Retro vs release; P11+P12 WIP=2 before considering P13. |
+
+### Verification and resume
+
+- Frozen install, formatting, content checks (378 authored questions, 38 Summaries), Astro check (0 errors, 0 warnings, existing hint), 293/293 unit tests, docs:test 24/24, docs:guard 90 IDs with 0 errors/link debt, git diff --check and normal/DEV-shaped build passed on identical tree. Normal: 62 pages, 2,515 links/images, 181 artifact exclusions. DEV-shaped local: 122 pages, 8,699 links/images; verified 30 N05–N07 static VI/EN routes, 12 fallbacks and 12 Summary resources. Published-manifest digest remains `01af6c3a5f8b311cbc2c11b04a64b68e4ca5eb309bf1f2f77cb720f0ad3b8374`.
+- Exact GitHub PR checks: [Website CI run 50513674864](https://github.com/dnk22/tester-roadmap/actions/runs/50513674864), [Database CI run 50513674829](https://github.com/dnk22/tester-roadmap/actions/runs/50513674829). Both runs observed in progress when this checkpoint was recorded; no green GitHub result asserted at that point.
+- CP-09/MP NOT_RUN: only Dot Cloud available; Chromium launcher points to a missing executable and earlier standalone browser startup/localhost bridge were blocked by the unchanged cloud environment. No connected Mac. No additional hosting, credential, publication or production operation was attempted. Existing CI cannot substitute for visual/download acceptance.
+- On authorized browser-capable runner: check out exact PR candidate, frozen install, run isolated DEV-shaped build (`VERCEL=1 VERCEL_ENV=preview VERCEL_GIT_COMMIT_REF=dev pnpm --dir website build`) without Hosted DEV credentials, serve artifact on loopback, then verify all 15 canonical pages in desktop/mobile light/dark and VI/EN fallback as applicable, diagrams/tables/links/no overflow, and actually download and inspect 12 PDFs. Attach exact-SHA MP packet with captures, PDFs and manifest; recheck current PR and exact CI before PO review/merge. Keep Draft and do not start P3 or publish anything.
