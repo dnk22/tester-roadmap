@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n08-02-q01",
+      "lessonId": "newbie-n08-requirements-acceptance-criteria",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm ghi “giúp khách mua nhiều sản phẩm trong một đơn”. Câu này có vai trò gần nhất nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cách cài đặt API tính tồn."
+        },
+        {
+          "id": "b",
+          "content": "Một quan sát đã thu được trên B14."
+        },
+        {
+          "id": "c",
+          "content": "Mục tiêu kinh doanh giải thích vì sao cần giỏ nhiều mã."
+        },
+        {
+          "id": "d",
+          "content": "Tiêu chí đầy đủ để đo thời gian tải."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Mục tiêu nói về kết quả mong muốn, chưa xác định đầy đủ hành vi và điều kiện.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Yêu cầu phần mềm và tiêu chí chấp nhận",
+          "url": "/learn/newbie/software-development-organization/requirements-acceptance-criteria/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-02-q02",
+      "lessonId": "newbie-n08-requirements-acceptance-criteria",
+      "type": "SINGLE_CHOICE",
+      "content": "Câu nào mô tả yêu cầu chất lượng có điều kiện quan sát được?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Với giỏ 20 dòng dưới cấu hình thử T1, tổng mới hiển thị trong 2 giây từ thao tác tăng lượng."
+        },
+        {
+          "id": "b",
+          "content": "Giỏ cần thật nhanh trong mọi trường hợp."
+        },
+        {
+          "id": "c",
+          "content": "Phải tô dòng tổng bằng màu xanh trong mẫu."
+        },
+        {
+          "id": "d",
+          "content": "Khi thêm A, dữ liệu giỏ có một dòng A."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Yêu cầu chất lượng phải có bối cảnh và mốc đo. Các câu còn lại mơ hồ hoặc mô tả thiết kế/chức năng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Yêu cầu phần mềm và tiêu chí chấp nhận",
+          "url": "/learn/newbie/software-development-organization/requirements-acceptance-criteria/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-02-q03",
+      "lessonId": "newbie-n08-requirements-acceptance-criteria",
+      "type": "SINGLE_CHOICE",
+      "content": "Câu “không chấp nhận số lượng vượt tồn áp dụng” nói điều gì và chưa nói gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nêu đúng thông báo bắt buộc phải dùng."
+        },
+        {
+          "id": "b",
+          "content": "Nêu đã kiểm tra mọi trường hợp tồn thay đổi."
+        },
+        {
+          "id": "c",
+          "content": "Nêu cơ chế triển khai dùng khóa database."
+        },
+        {
+          "id": "d",
+          "content": "Nêu quy tắc nghiệp vụ; chưa quy định câu chữ thông báo."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Chính sách giới hạn lượng không tự xác định thông báo, thuật toán hoặc các trường hợp đồng thời.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Yêu cầu phần mềm và tiêu chí chấp nhận",
+          "url": "/learn/newbie/software-development-organization/requirements-acceptance-criteria/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-02-q04",
+      "lessonId": "newbie-n08-requirements-acceptance-criteria",
+      "type": "SINGLE_CHOICE",
+      "content": "Story nói “là người mua, tôi muốn thêm nhiều sản phẩm vào một giỏ để mua chung”. Tài liệu chưa nói cộng trùng. Nên làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tự mặc định tăng lượng vì đó là lựa chọn thường thấy rồi ghi làm kỳ vọng chính thức."
+        },
+        {
+          "id": "b",
+          "content": "Hỏi khi trùng mã thì tăng lượng hay tạo dòng mới, rồi ghi điều kiện thống nhất."
+        },
+        {
+          "id": "c",
+          "content": "Đọc ảnh mẫu có hai dòng và kết luận thêm trùng phải tạo dòng mới."
+        },
+        {
+          "id": "d",
+          "content": "Lấy hành vi của bản B14 để xác định yêu cầu, chưa hỏi nhóm."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Story truyền mục đích và mở trao đổi chứ không mặc nhiên định nghĩa mọi trường hợp.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Yêu cầu phần mềm và tiêu chí chấp nhận",
+          "url": "/learn/newbie/software-development-organization/requirements-acceptance-criteria/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-02-q05",
+      "lessonId": "newbie-n08-requirements-acceptance-criteria",
+      "type": "SINGLE_CHOICE",
+      "content": "Giỏ có A 40.000 ₫ (lượng 1), B 25.000 ₫ (lượng 1). AC2 thêm 1 A vào dòng cũ, không phí hay ưu đãi. Giá trị mong đợi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A = 2, B = 1; tổng 65.000 ₫."
+        },
+        {
+          "id": "b",
+          "content": "Ba dòng với hai dòng A; tổng 105.000 ₫."
+        },
+        {
+          "id": "c",
+          "content": "Hai dòng và A = 1; tổng 105.000 ₫."
+        },
+        {
+          "id": "d",
+          "content": "A = 2, B = 1; tổng 105.000 ₫."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Hai A là 80.000 ₫ cộng 25.000 ₫; dòng A tăng số lượng và không tách đôi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Yêu cầu phần mềm và tiêu chí chấp nhận",
+          "url": "/learn/newbie/software-development-organization/requirements-acceptance-criteria/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-02-q06",
+      "lessonId": "newbie-n08-requirements-acceptance-criteria",
+      "type": "SINGLE_CHOICE",
+      "content": "Trước thao tác A = 3 và tồn áp dụng của A là 3. AC3 quy định từ chối thêm, giữ lượng và tổng. Hành vi nào khớp AC3?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Từ chối thao tác, A vẫn 3 và tổng trước đó giữ nguyên."
+        },
+        {
+          "id": "b",
+          "content": "A tăng 4 nhưng tổng không đổi."
+        },
+        {
+          "id": "c",
+          "content": "A vẫn 3 nhưng giỏ tăng tổng thêm một giá A."
+        },
+        {
+          "id": "d",
+          "content": "A giảm 2 và thông báo thiếu tồn."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Cần kiểm tra cả từ chối, lượng và tổng không bị đổi; câu chữ thông báo có thể chưa được định.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Yêu cầu phần mềm và tiêu chí chấp nhận",
+          "url": "/learn/newbie/software-development-organization/requirements-acceptance-criteria/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-02-q07",
+      "lessonId": "newbie-n08-requirements-acceptance-criteria",
+      "type": "SINGLE_CHOICE",
+      "content": "B14 hiện A = 2 nhưng 65.000 ₫ trong ca AC2 có kỳ vọng 105.000 ₫. Báo cáo nào đứng vững?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Khẳng định backend trả giá sai chỉ vì UI sai."
+        },
+        {
+          "id": "b",
+          "content": "Sửa AC2 thành 65.000 ₫ để khớp quan sát."
+        },
+        {
+          "id": "c",
+          "content": "Ghi sai lệch tổng theo AC2 ở đúng dữ liệu; chưa quy lớp gây lỗi."
+        },
+        {
+          "id": "d",
+          "content": "Không thể đối chiếu nếu không đọc được mã nguồn."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Tổng quan sát không khớp kết quả tính đã chốt; nguyên nhân chưa được chứng minh.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Yêu cầu phần mềm và tiêu chí chấp nhận",
+          "url": "/learn/newbie/software-development-organization/requirements-acceptance-criteria/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-02-q08",
+      "lessonId": "newbie-n08-requirements-acceptance-criteria",
+      "type": "SINGLE_CHOICE",
+      "content": "Designer có mẫu chữ màu xanh ở dòng tổng, R1 không yêu cầu màu. AC2 đã quy định số lượng và tổng. Câu nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nếu đúng màu như mẫu thì có thể lấy đó làm bằng chứng AC2 đã đạt ngoài điều kiện đã ghi."
+        },
+        {
+          "id": "b",
+          "content": "Mẫu là một căn cứ thiết kế, không tự sửa AC2 hoặc chứng minh đã kiểm tra."
+        },
+        {
+          "id": "c",
+          "content": "Nếu bản mẫu đã được duyệt thì thay phần tính tổng của AC2 bằng quan sát màu chữ."
+        },
+        {
+          "id": "d",
+          "content": "Nếu R1 không ghi màu thì coi tất cả sai khác UI không bao giờ cần làm rõ."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Phân biệt mẫu, điều kiện chấp nhận và bằng chứng; có thể có yêu cầu giao diện khác nhưng chưa có trong đề.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Yêu cầu phần mềm và tiêu chí chấp nhận",
+          "url": "/learn/newbie/software-development-organization/requirements-acceptance-criteria/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-02-q09",
+      "lessonId": "newbie-n08-requirements-acceptance-criteria",
+      "type": "SINGLE_CHOICE",
+      "content": "Một đội dùng Definition of Done và đã chạy một ca theo AC2. Nhận định nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "AC2 với Definition of Done luôn có nội dung giống nhau."
+        },
+        {
+          "id": "b",
+          "content": "Một ca đạt có nghĩa tất cả khả năng thực tế đã được kiểm tra."
+        },
+        {
+          "id": "c",
+          "content": "AC2 là điều kiện của story; một ca đạt không tự chứng minh chuẩn chất lượng chung hoặc bao phủ mọi ca."
+        },
+        {
+          "id": "d",
+          "content": "Definition of Done là kết quả số tiền hiển thị ở B14."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Điều kiện riêng, chuẩn chung và một lần quan sát là ba loại thông tin khác nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Yêu cầu phần mềm và tiêu chí chấp nhận",
+          "url": "/learn/newbie/software-development-organization/requirements-acceptance-criteria/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-02-q10",
+      "lessonId": "newbie-n08-requirements-acceptance-criteria",
+      "type": "SINGLE_CHOICE",
+      "content": "Hẹn 10:00 thứ Ba, cùng múi giờ. Chính sách thử cho hủy khi còn ít nhất 24 giờ trước. Trường hợp nào được phép theo điều kiện nêu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "10:01 thứ Hai."
+        },
+        {
+          "id": "b",
+          "content": "09:59 thứ Ba."
+        },
+        {
+          "id": "c",
+          "content": "10:05 thứ Hai."
+        },
+        {
+          "id": "d",
+          "content": "10:00 thứ Hai."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Đúng 24 giờ trước là 10:00 thứ Hai. Các mốc còn lại ít hơn 24 giờ trước cuộc hẹn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Yêu cầu phần mềm và tiêu chí chấp nhận",
+          "url": "/learn/newbie/software-development-organization/requirements-acceptance-criteria/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

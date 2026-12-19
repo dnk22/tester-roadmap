@@ -1,0 +1,99 @@
+---
+kind: "lesson"
+id: "newbie-n08-work-organization"
+slug: "work-organization"
+title: "Tổ chức và quản lý công việc"
+description: "Đọc phân cấp, dữ liệu phiếu, liên kết và vướng mắc từ một bảng dự án giả lập."
+order: 3
+moduleId: "newbie-n08"
+version: 1
+estimatedMinutes: 16
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "Atlassian: Loại và quan hệ của phiếu công việc"
+    provider: "Atlassian"
+    url: "https://www.atlassian.com/software/jira/guides/issues/overview"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "Atlassian: Cấu hình phân cấp loại phiếu"
+    provider: "Atlassian"
+    url: "https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Phân biệt mục đích của epic, feature, story, task, subtask và bug mà không coi tên loại/tầng là chuẩn chung.
+- Dùng các trường và liên kết trong phiếu để tìm phạm vi, người phụ trách và điểm phụ thuộc.
+- Giải thích vì sao trạng thái, ưu tiên, mức độ ảnh hưởng và bằng chứng không thay thế nhau.
+
+</LearningBlock>
+
+## Một phiếu công việc giúp nhóm giữ câu hỏi khi trao đổi kết thúc
+
+**Work item** là một đơn vị được ghi lại để theo dõi: việc cần làm, nhu cầu cần giải quyết, quyết định cần chốt hoặc vấn đề cần điều tra. Nhiều công cụ gọi chung là **ticket** hoặc **issue**. Gặp một người nói “có issue mới” không đủ để biết họ đang báo lỗi hay giao một việc mới: mở bản ghi, đọc loại và mục đích trước.
+
+Dự án bán hàng giả lập dùng phân cấp minh họa dưới đây. Nhánh của cây nói lên phạm vi đóng góp, không phải thứ tự phải làm:
+
+- **SHOP-1** Mua hàng trực tuyến
+  - **F10** Giỏ hàng
+    - **GI-12** Người mua thêm nhiều mã
+      - **T11** Dựng ô nhập lượng.
+        - **T11a** Chỉnh nhãn của T11.
+      - **T12** Kết nối dữ liệu giá và tồn.
+  - **F20** Thanh toán
+    - **PAY-20** Người mua thanh toán bằng thẻ.
+
+BUG-27 chỉ **liên quan** GI-12; SB-3 là điều kiện **đang chặn phần kiểm tra** của PAY-20. Chúng không phải phiếu con chỉ vì có liên kết. Bảng sau giải thích mục đích của từng loại:
+
+| Tầng hoặc loại                                  | Ví dụ                                                                                                         | Tại sao cần tách?                                                                                                                                     |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Epic: sáng kiến lớn                             | SHOP-1 “Mua hàng trực tuyến”                                                                                  | Nối nhiều khả năng vào một mục tiêu lớn. Không coi cả sáng kiến đã xong chỉ vì một story đã Done.                                                     |
+| Feature: khả năng                               | F10 Giỏ, F20 Thanh toán                                                                                       | Nhóm những hành vi thuộc một khả năng của sản phẩm. Không phải mọi công cụ có tầng Feature riêng.                                                     |
+| Story: giá trị người dùng                       | GI-12 thuộc F10 “Thêm nhiều mã”; PAY-20 thuộc F20 “Thanh toán bằng thẻ”                                       | Giữ đầu ra người dùng mong đợi và điều kiện chấp nhận, không chỉ liệt kê mã cần sửa.                                                                  |
+| Task và Subtask: việc cần làm và đơn vị nhỏ hơn | T11 dựng hộp nhập số lượng cho GI-12; T12 kết nối dữ liệu giá/tồn; T11a chỉnh nhãn có thể là subtask của T11. | Chia đơn vị thực thi có thể theo dõi. Một đội có thể ghi kiểm tra chung trong story hoặc giao phiếu cụ thể, không bắt buộc một tầng riêng cho tester. |
+| Bug: phiếu vấn đề được báo                      | BUG-27 “Tổng không đổi khi tăng A”, liên quan GI-12/AC2.                                                      | Giữ hiện tượng và chứng cứ để đánh giá, chưa xác nhận nguyên nhân hay độ ảnh hưởng chỉ từ nhãn Bug.                                                   |
+
+Trong ví dụ Jira, phân cấp mặc định có Epic, nhóm phiếu chuẩn như Story/Task/Bug, và Subtask; có thể cấu hình khác. Cây minh họa ở trên có Feature để giải thích phạm vi chứ không phải bản hướng dẫn cấu hình Jira. Luôn đọc quan hệ trong bản ghi thật thay vì áp một sơ đồ cứng.
+
+## Đọc bảng trước khi gọi “bị chặn”
+
+**Backlog** ghi các việc có thể cần làm theo thứ tự phù hợp, khác với **việc đã chọn** trong lượt hiện tại. Dưới đây, nhóm chọn GI-12 và PAY-20 cho lượt này; tính năng đổi ngôn ngữ vẫn ở backlog. Priority là ưu tiên trong bối cảnh: việc nhỏ cản mốc thử có thể được làm trước một báo cáo ảnh hưởng lớn nhưng chưa chịu tác động ngay. **Severity** nói mức ảnh hưởng của vấn đề, không tự quyết việc nào làm trước.
+
+| Phiếu và mô tả                                 | Trạng thái và ưu tiên | Người báo → Đầu mối phụ trách     | Quan hệ, điều có thể xác nhận                                                                                  |
+| ---------------------------------------------- | --------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| GI-12: thêm nhiều mã; có AC2 tính lại tổng     | In Progress; cao      | Minh → nhóm Giỏ (Lan là đầu mối)  | Đọc AC2 trong mô tả và xem liên kết BUG-27 trước khi xác nhận giỏ đạt.                                         |
+| T11: hiện ô số lượng                           | Done; thường          | Lan → Huy                         | Là một phần của GI-12. Done của T11 không nói logic tính tổng hay cả story đạt.                                |
+| BUG-27: B14, thêm A lần hai, tổng vẫn 65.000 ₫ | To Do; cao            | Mai (tester) → Huy                | Liên quan GI-12/AC2. Mai cung cấp bằng chứng; Huy phụ trách theo dõi/điều tra, không vì thế mà là nguyên nhân. |
+| PAY-20: người mua thanh toán bằng thẻ          | Blocked; cao          | Lan → Bình                        | Cần SB-3 để thử. Môi trường thanh toán thử hiện không sẵn sàng. Chưa thực hiện ca thanh toán này.              |
+| SB-3: khôi phục nơi mô phỏng thanh toán        | In Progress; cao      | Bình → người phụ trách môi trường | Đang ngăn thực hiện phần thử của PAY-20; cần cập nhật thời điểm có thể dùng và cách báo đã phục hồi.           |
+
+**Dependency (phụ thuộc)** là quan hệ cần một điều kiện hoặc đầu ra khác. Một phụ thuộc không nhất thiết đang chặn: PAY-20 cần dữ liệu thẻ mẫu, nhưng nếu dữ liệu đã có và được cấp, đường đó không hãm công việc. **Blocker** là vướng mắc hiện tại khiến một phần đã định chưa thể tiếp tục; hệ thống theo dõi có thể ghi bằng trạng thái hoặc cờ. Trong ví dụ, SB-3 là phụ thuộc đang chặn lượt thử thẻ, không chặn việc xác minh GI-12 trên dữ liệu giỏ.
+
+## Đọc một phiếu theo trình tự hữu ích
+
+1. Tìm mô tả kể cả liên kết tới AC hoặc bản thử, để xác định phạm vi hành vi.
+2. Đọc **Reporter** (người đưa vấn đề vào hệ thống) để hỏi lại bối cảnh quan sát; đọc **Assignee** (đầu mối chịu theo dõi/xử lý theo quy trình nhóm) để hỏi bước tiếp theo. Hai trường có thể là cùng một người nếu nhóm phân công như vậy; đừng gán trách nhiệm gây lỗi theo tên gắn trên thẻ.
+3. Đọc liên kết: phiếu con giúp hiểu một phần công việc; “relates to” chỉ nói liên quan; “blocked by” cùng ghi chú hiện hành mới cho thấy phụ thuộc nào cần kiểm tra.
+4. Xác nhận theo bằng chứng: **To Do** chưa bắt đầu theo bảng, **In Progress** đang xử lý, **Done** ghi nhận phiếu đã hoàn tất theo quy trình của nhóm. Cần xem bằng chứng nếu muốn xác minh điều kiện thực sự đã đạt. Không suy ra đã kiểm thử tất cả, đã được chấp nhận hay đã phát hành nếu chưa có bằng chứng.
+
+**Chuyển bối cảnh sang đặt lịch:** Phiếu “Gửi email nhắc lịch” cần mẫu email đã duyệt. Mẫu đã duyệt hôm qua có nghĩa quan hệ vẫn tồn tại nhưng không còn chặn. Nếu máy chủ gửi email giả lập đang dừng, ghi phần gửi chưa kiểm tra được và hỏi đầu mối môi trường; vẫn có thể đọc nội dung mẫu. Không đổi toàn bộ story thành “lỗi chức năng” khi chưa có lần gửi quan sát được.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Đọc loại phiếu để hiểu mục đích, đọc quan hệ để hiểu phạm vi và thứ đang chặn.
+- Reporter và Assignee là hai trách nhiệm có thể do cùng một người thực hiện; ưu tiên không tự nói mức ảnh hưởng.
+- Done là tín hiệu của quy trình trên phiếu, không tự chứng minh cả tính năng đã qua kiểm thử hay phát hành.
+
+</LearningBlock>

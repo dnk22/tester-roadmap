@@ -1,0 +1,95 @@
+---
+kind: "lesson"
+id: "newbie-n08-requirements-acceptance-criteria"
+slug: "requirements-acceptance-criteria"
+title: "Yêu cầu phần mềm và tiêu chí chấp nhận"
+description: "Đọc một yêu cầu giỏ hàng hoàn chỉnh và tách kỳ vọng đã chốt khỏi khoảng trống cần hỏi."
+order: 2
+moduleId: "newbie-n08"
+version: 1
+estimatedMinutes: 17
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "IREB CPRE: Thuật ngữ yêu cầu và tiêu chí chấp nhận"
+    provider: "IREB"
+    url: "https://cpre.ireb.org/en/downloads-and-resources/glossary"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "Scrum Guide 2020: Trách nhiệm và Definition of Done"
+    provider: "Scrum Guides"
+    url: "https://scrumguides.org/scrum-guide.html"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "IIBA: Phân tích nghiệp vụ, nhu cầu và bên liên quan"
+    provider: "IIBA"
+    url: "https://www.iiba.org/knowledgehub/the-business-analysis-standard/2-understanding-business-analysis/2-1-defining-business-analysis/"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Nhận ra mục tiêu, yêu cầu chức năng, yêu cầu chất lượng/ràng buộc và quy tắc nghiệp vụ.
+- Đọc user story và AC, phân biệt chúng với thiết kế, nhiệm vụ, test case, Definition of Done và quan sát.
+- Đối chiếu một giỏ với giá và tồn xác định; nêu câu hỏi về tình huống chưa có quy tắc.
+
+</LearningBlock>
+
+## Câu “giỏ hàng phải tiện” chưa nói đủ điều để kiểm tra
+
+**Yêu cầu (requirement)** mô tả một khả năng, kết quả cần đạt hoặc điều kiện mà giải pháp phải đáp ứng. Mục tiêu “giúp khách mua nhiều sản phẩm trong một đơn” giải thích **vì sao** cần thay đổi. Chức năng “thêm nhiều mã hàng vào cùng một giỏ” nói **hệ thống phải làm gì**. Một yêu cầu chất lượng nói chức năng cần đáp ứng tốt đến mức nào trong điều kiện nào; ràng buộc đặt giới hạn lựa chọn giải pháp, chẳng hạn chỉ tích hợp với dịch vụ tồn kho do cửa hàng đã chọn. **Quy tắc nghiệp vụ** nêu chính sách cần tuân theo, chẳng hạn không chấp nhận lượng lớn hơn tồn đang được dùng cho lần kiểm tra.
+
+| Mệnh đề giả lập                                                                                                                         | Cách đọc                                                                                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| “Giúp khách gom hàng khi mua”                                                                                                           | Mục tiêu kinh doanh, chưa xác định hành vi cụ thể.                                                                                  |
+| “Khách thêm từng mã vào cùng một giỏ”                                                                                                   | Yêu cầu chức năng có thao tác và kết quả.                                                                                           |
+| “Trong môi trường thử với giỏ 20 dòng, mạng và tải theo cấu hình T1, phản hồi hiển thị tổng mới trong 2 giây từ thao tác tăng số lượng” | Ví dụ yêu cầu chất lượng có đối tượng, mốc và bối cảnh. Ngưỡng 2 giây minh họa, không dùng nếu chưa được thống nhất cho dự án thật. |
+| “Số lượng của một mã không được vượt tồn áp dụng”                                                                                       | Quy tắc nghiệp vụ ràng buộc việc thêm hàng, không tự chỉ ra thông báo nào phải hiện.                                                |
+
+**User story** (câu chuyện người dùng) thường nói ai muốn gì và vì lợi ích nào. Cú pháp không bắt buộc: “Là người mua, tôi muốn thêm nhiều sản phẩm vào cùng một giỏ để mua chung một đơn” đủ để mở cuộc đối thoại, nhưng chưa nói lượng tồn, giá hay khi thêm trùng. Không phải yêu cầu nào cũng là user story; quy tắc, ràng buộc tích hợp hoặc chất lượng có thể cần chỗ ghi riêng và liên kết đến story.
+
+## Đọc một mảnh yêu cầu đủ điều kiện suy luận
+
+**Story GI-12, phiên bản R1.** Bối cảnh thử: giỏ ban đầu rỗng; dữ liệu cố định cho ca này; A giá 40.000 ₫, tồn 3; B giá 25.000 ₫, tồn 5. Tổng ở đây là tiền hàng, **chưa** gồm voucher, phí hay thuế. Khi thêm lại một mã đã có, số lượng tăng trên cùng một dòng. Không suy rộng sang tồn thay đổi đồng thời hoặc cơ chế giữ hàng.
+
+| AC (tiêu chí chấp nhận)     | Điều kiện và hành vi mong đợi của R1                                                                                                                        |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AC1: Thêm thành công        | Từ giỏ rỗng, thêm 1 A rồi 1 B; giỏ có đúng hai dòng, mỗi dòng 1, tổng 65.000 ₫.                                                                             |
+| AC2: Cập nhật lượng và tổng | Từ kết quả AC1, thêm 1 A; vẫn hai dòng: A = 2, B = 1, tổng 105.000 ₫.                                                                                       |
+| AC3: Không vượt tồn         | Nếu A đã là 3 và tồn áp dụng là 3, thử thêm 1 A; hệ thống từ chối, số lượng A và tổng trước thao tác giữ nguyên. Câu chữ thông báo chưa được quy định ở R1. |
+
+Câu “Thêm trùng xử lý hợp lý” mơ hồ vì người đọc có thể tạo dòng mới hoặc tăng số lượng dòng cũ. Câu “Nếu đã có A số lượng 1 và tồn còn cho phép thêm, thêm 1 A tạo kết quả A số lượng 2 trên cùng dòng” tạo điều kiện quan sát được. Luôn ghi dữ liệu và thao tác; chữ “nhanh” hoặc “đúng” đứng một mình chưa chỉ cách nhận ra kết quả.
+
+### Bản thử nói gì và chưa nói gì?
+
+Bản B14, từ hai dòng A = 1 và B = 1, thêm 1 A, màn hình cập nhật A = 2 nhưng tổng vẫn 65.000 ₫. Theo AC2, tổng mong đợi là 105.000 ₫; đây là sai lệch có căn cứ. Chưa đủ để nói lỗi nằm ở công thức máy chủ hay phần hiển thị. Nếu người dùng thử thêm voucher rồi hỏi “giảm giá có cộng chồng với ưu đãi khác không?”, R1 không định nghĩa trường hợp đó. Ghi câu hỏi cho BA để đối chiếu chính sách và cho người có quyền chốt phạm vi; chưa ghi lỗi chỉ vì mình đoán không được cộng.
+
+## Bốn thứ bên cạnh AC mà không phải AC
+
+- **Mẫu UI** cho thấy thiết kế, ví dụ dòng tổng nằm dưới danh sách. Nếu hợp đồng không ghi màu chữ bắt buộc, mẫu chưa tự thành quy tắc tính tổng.
+- **Nhiệm vụ triển khai** có thể ghi “dùng dịch vụ tồn kho hiện hữu”. Đó là cách đóng góp, không phải chứng minh người dùng thấy đúng.
+- **Test case** ghi điều kiện/dữ liệu, thao tác và kết quả cần đối chiếu cho một ca. AC nêu điều kiện chấp nhận; một AC có thể cần nhiều ca. Không cần viết bộ test case chính thức ở bài này.
+- **Definition of Done**, nếu dùng Scrum, là chuẩn chất lượng chung để phần việc trở thành Increment dùng được; AC của GI-12 mô tả điều kiện riêng của story. Cả hai khác **quan sát** “bản B14 hiện 65.000 ₫”. Vượt ba AC đã nêu không chứng minh tất cả hành vi có thể xảy ra đã được kiểm tra.
+
+**Chuyển sang đặt lịch:** yêu cầu “được hủy trước giờ hẹn” chưa chỉ rõ mốc. Nếu chính sách nói “được hủy khi còn ít nhất 24 giờ trước giờ hẹn”, với hẹn 10:00 thứ Ba, hủy đúng 10:00 thứ Hai được phép trong cùng múi giờ; 10:01 thì không. Nếu chưa chốt bao gồm hay không, ghi câu hỏi về mốc thay vì tự chọn quy tắc.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Đi từ mục tiêu tới hành vi, quy tắc và điều kiện đo/quan sát được.
+- Ghi đúng dữ liệu, bản thử, kỳ vọng theo AC và thực tế; không gán nguyên nhân từ kết quả.
+- Điều chưa có trong hợp đồng là câu hỏi cần làm rõ, không tự biến thành lỗi.
+
+</LearningBlock>

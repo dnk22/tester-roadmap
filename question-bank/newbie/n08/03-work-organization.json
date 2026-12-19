@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n08-03-q01",
+      "lessonId": "newbie-n08-work-organization",
+      "type": "SINGLE_CHOICE",
+      "content": "Một đồng đội nói có issue mới về bổ sung ngôn ngữ. Chưa mở bản ghi. Có thể xác định nó là lỗi không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có thể coi là bug vì yêu cầu bổ sung được ghi trong công cụ theo dõi vấn đề."
+        },
+        {
+          "id": "b",
+          "content": "Coi là story đã duyệt vì tiêu đề dùng từ “bổ sung”."
+        },
+        {
+          "id": "c",
+          "content": "Coi chắc chắn là task kỹ thuật vì chưa nêu triệu chứng trong tiêu đề."
+        },
+        {
+          "id": "d",
+          "content": "Không; issue/ticket có thể chỉ là phiếu nhu cầu, việc làm hay vấn đề. Đọc mô tả và loại."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Tên gọi chung không quyết định nội dung hoặc độ chắc của một báo cáo.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tổ chức và quản lý công việc",
+          "url": "/learn/newbie/software-development-organization/work-organization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-03-q02",
+      "lessonId": "newbie-n08-work-organization",
+      "type": "SINGLE_CHOICE",
+      "content": "Ở dự án mẫu SHOP-1 chứa F10 Giỏ và F20 Thanh toán. Nhóm khác không có tầng Feature. Nhận xét phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mọi nhóm thiếu Feature đều quản lý sai."
+        },
+        {
+          "id": "b",
+          "content": "Phân cấp là quy ước dự án/công cụ; cả hai vẫn có thể ghi và nối phạm vi công việc rõ ràng."
+        },
+        {
+          "id": "c",
+          "content": "Bỏ Feature đồng nghĩa bỏ Story."
+        },
+        {
+          "id": "d",
+          "content": "Tên tầng cho biết chính xác nhóm đã phát hành gì."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Tên và tầng có thể cấu hình; điều quan trọng là ý nghĩa và quan hệ thực tế.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tổ chức và quản lý công việc",
+          "url": "/learn/newbie/software-development-organization/work-organization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-03-q03",
+      "lessonId": "newbie-n08-work-organization",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiếu T11 ghi dựng ô số lượng, liên kết con với GI-12 nói giá trị mua chung. Khác biệt nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "T11 là việc triển khai một phần; GI-12 nêu khả năng người mua cần và điều kiện đi kèm."
+        },
+        {
+          "id": "b",
+          "content": "T11 và GI-12 luôn là hai phiếu độc lập không có liên quan."
+        },
+        {
+          "id": "c",
+          "content": "T11 Done sẽ tự chứng minh GI-12 đạt toàn bộ."
+        },
+        {
+          "id": "d",
+          "content": "GI-12 chỉ chứa tên người thực hiện."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Task là đơn vị công việc đóng góp vào mục tiêu; story bao hành vi đối với người dùng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tổ chức và quản lý công việc",
+          "url": "/learn/newbie/software-development-organization/work-organization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-03-q04",
+      "lessonId": "newbie-n08-work-organization",
+      "type": "SINGLE_CHOICE",
+      "content": "BUG-27 do Mai báo, Huy được gán theo dõi. Muốn hỏi điều kiện ảnh của B14 và mốc xử lý, hỏi thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hỏi Huy vì assignee chắc chắn gây lỗi."
+        },
+        {
+          "id": "b",
+          "content": "Hỏi Mai vì reporter mặc nhiên phải sửa mã."
+        },
+        {
+          "id": "c",
+          "content": "Hỏi Mai về quan sát, Huy về tiến độ/next step; không suy ai gây lỗi."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ hỏi người đổi trạng thái cuối cùng và bỏ qua bằng chứng."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Vai trò báo và theo dõi khác nhau; các trường chỉ dẫn người có thông tin, không gán lỗi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tổ chức và quản lý công việc",
+          "url": "/learn/newbie/software-development-organization/work-organization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-03-q05",
+      "lessonId": "newbie-n08-work-organization",
+      "type": "SINGLE_CHOICE",
+      "content": "T11 Done nhưng GI-12 còn liên kết BUG-27 và không có kết quả AC2. Có thể kết luận gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "T11 đã được đánh dấu Done; chưa có bằng chứng cả GI-12 đạt hoặc đã release."
+        },
+        {
+          "id": "b",
+          "content": "GI-12 đạt vì mọi phiếu cha kế thừa trạng thái phiếu con."
+        },
+        {
+          "id": "c",
+          "content": "BUG-27 tự đóng vì phiếu T11 xong."
+        },
+        {
+          "id": "d",
+          "content": "Đã phát hành toàn bộ shop vì UI hoàn tất."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Trạng thái áp dụng cho quy trình và phiếu cụ thể, không thay được bằng chứng cấp story.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tổ chức và quản lý công việc",
+          "url": "/learn/newbie/software-development-organization/work-organization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-03-q06",
+      "lessonId": "newbie-n08-work-organization",
+      "type": "SINGLE_CHOICE",
+      "content": "PAY-20 thử thẻ cần SB-3. Nơi thử đang ngừng; dữ liệu thẻ mẫu đã có. Điều đang chặn là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả dữ liệu đã có và SB-3 đều chặn như nhau."
+        },
+        {
+          "id": "b",
+          "content": "SB-3 chưa sẵn; dữ liệu là phụ thuộc đã thỏa, không phải blocker hiện tại."
+        },
+        {
+          "id": "c",
+          "content": "Thiếu thiết kế GI-12 vì hai tính năng cùng epic."
+        },
+        {
+          "id": "d",
+          "content": "Không có blocker vì đã có thẻ mẫu."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Quan hệ phụ thuộc tồn tại dù điều kiện đã thỏa; chỉ điều kiện chưa thỏa mới làm việc cụ thể không tiến được.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tổ chức và quản lý công việc",
+          "url": "/learn/newbie/software-development-organization/work-organization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-03-q07",
+      "lessonId": "newbie-n08-work-organization",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiếu lỗi được ưu tiên cao vì cản mốc kiểm tra mặc dù tác động người dùng nhỏ. Điều này cho thấy gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Priority cao chứng minh mức tác động người dùng nghiêm trọng."
+        },
+        {
+          "id": "b",
+          "content": "Severity chỉ là tên khác của người báo."
+        },
+        {
+          "id": "c",
+          "content": "Lỗi nhỏ bắt buộc phải làm sau mọi lỗi lớn."
+        },
+        {
+          "id": "d",
+          "content": "Priority phản ánh bối cảnh và thứ tự; không phải cùng thước đo với severity."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Ưu tiên có thể tính đến lịch, phụ thuộc và rủi ro; severity mô tả tác động.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tổ chức và quản lý công việc",
+          "url": "/learn/newbie/software-development-organization/work-organization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-03-q08",
+      "lessonId": "newbie-n08-work-organization",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm chọn GI-12 và PAY-20 cho lượt này; đổi ngôn ngữ còn trong backlog. Nhận định nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mọi việc có trong backlog đều phải hoàn tất trong lượt này."
+        },
+        {
+          "id": "b",
+          "content": "Không cần giữ đổi ngôn ngữ nếu chưa được chọn."
+        },
+        {
+          "id": "c",
+          "content": "Đổi ngôn ngữ là việc có thể làm, chưa phải cam kết của lượt đã chọn."
+        },
+        {
+          "id": "d",
+          "content": "Nếu ở backlog thì đã bắt đầu nhưng chưa hoàn tất."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Backlog chứa công việc tiềm năng/sắp thứ tự; phạm vi hiện tại cần một quyết định chọn riêng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tổ chức và quản lý công việc",
+          "url": "/learn/newbie/software-development-organization/work-organization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-03-q09",
+      "lessonId": "newbie-n08-work-organization",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiếu A chỉ có liên kết “relates to” với B. B còn mở. Có thể khẳng định A đang bị B chặn không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Không; đọc quan hệ phụ thuộc và ghi chú điều kiện cản thực tế trước."
+        },
+        {
+          "id": "b",
+          "content": "Coi A bị chặn vì B đang mở, không cần kiểm tra nhãn quan hệ."
+        },
+        {
+          "id": "c",
+          "content": "Coi hai phiếu bắt buộc triển khai theo một thứ tự vì chúng liên quan cùng phạm vi."
+        },
+        {
+          "id": "d",
+          "content": "Coi A phải đợi nếu cả hai có chung người theo dõi, dù chưa biết phụ thuộc kỹ thuật."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Liên quan không đồng nghĩa phải chờ. Cần bằng chứng về điều kiện chưa thỏa và tác động.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tổ chức và quản lý công việc",
+          "url": "/learn/newbie/software-development-organization/work-organization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-03-q10",
+      "lessonId": "newbie-n08-work-organization",
+      "type": "SINGLE_CHOICE",
+      "content": "Mẫu email đã duyệt, nhưng nơi gửi email giả lập đang dừng. Phần nào có thể làm tiếp mà không bịa kết quả?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi email gửi thành công vì mẫu đã duyệt."
+        },
+        {
+          "id": "b",
+          "content": "Đọc lại nội dung mẫu đã duyệt, ghi phần gửi vẫn chờ môi trường."
+        },
+        {
+          "id": "c",
+          "content": "Đổi phiếu thành lỗi gửi email dù chưa thử."
+        },
+        {
+          "id": "d",
+          "content": "Bỏ mọi việc vì bất cứ phụ thuộc nào cũng chặn cả dự án."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Phân theo phần phụ thuộc: có thể đọc mẫu, chưa thể quan sát kết quả gửi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tổ chức và quản lý công việc",
+          "url": "/learn/newbie/software-development-organization/work-organization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
