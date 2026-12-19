@@ -10,7 +10,7 @@ Lifecycle status and dependencies: [authoritative index](../../implementation-st
 
 ## Resume / next action
 
-The PO merged the bounded N03 status-only candidate in #69. The original apply workflow skipped before the rollout flags were set; PO confirmed configuration of both rollout variables at 21:59 ICT. Reconcile exact latest CI and the verified DEV alias using the existing protected catch-up/apply procedure. A fresh read-only plan must confirm only the approved N03 delta; use the same reviewed fingerprint and exclusive writer, then verify the receipt, persisted counts and Hosted DEV Learning and Guest Quiz. Stop on stale inputs, unexpected scope or an ambiguous write. Do not advance later modules on this operational checkpoint.
+Hosted DEV apply and representative Learn/Guest Quiz availability are verified below. Hand off for PO/Architect review. No further N03 apply; no Production action. Guest quiz was started in an isolated browser, not submitted, and no Account journey was run. N04 publication is separate and must wait for its source review and acceptance.
 
 ## Checkpoints and verification
 
@@ -21,3 +21,9 @@ The PO merged the bounded N03 status-only candidate in #69. The original apply w
 - Actual Hosted DEV alias READY on deployment `dpl_rNZ8MdJWdDHd7zCbFtFNVwYGUFK1`; live [deployment marker](https://tester-lab-dev.vercel.app/dev-publication.json) matched the same source, project ref and N03 digest `01af6c3a5f8b311cbc2c11b04a64b68e4ca5eb309bf1f2f77cb720f0ad3b8374`. A fresh read-only DEV registry check still matched bank revision 3 and the previous registry digest. Git status Published and a READY alias are not evidence of a DB import.
 
 <!-- publication-ci-catchup {"version":1,"base":"abd794b0df6a1a44e07f3f39e01966a3cb2137a9"} -->
+
+## Hosted DEV apply and browser verification
+
+- [Protected Content Publication DEV run](https://github.com/dnk22/tester-roadmap/actions/runs/50502631048) on exact source `f54667c73fdeb7d188a39a5d041d86b9c7be478a`; [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50502631079) and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50502731780) both succeeded at that SHA. Publish job returned `APPLIED`, target ref `chqshdbntttxzrahlcma`, lane `module`, module `newbie-n03`, sanitized plan fingerprint `ae7f5055c008ffa71c160021c4106db1ecdd309adb3bdd35447aefd365ef67df`.
+- Scoped insert: 0 domains, 1 module, 4 lessons, 5 assessments, 0 standalone practices and 28 questions. Independent read-only persisted registry check matched source SHA, digest `01af6c3a5f8b311cbc2c11b04a64b68e4ca5eb309bf1f2f77cb720f0ad3b8374` and Question Bank revision 4. Published question counts by module: N01 78, N02 44, N03 28; total 150. No other published modules observed.
+- On the actual Hosted DEV alias, the [N03 overview](https://tester-lab-dev.vercel.app/learn/newbie/software-application-fundamentals/) and representative lesson rendered, with PDF control visible. The [chapter quiz](https://tester-lab-dev.vercel.app/learn/newbie/software-application-fundamentals/quiz/) started in a fresh Guest session and showed question 1 of 10 with actual choices. No submission, grading or Account/Production verification claimed.
