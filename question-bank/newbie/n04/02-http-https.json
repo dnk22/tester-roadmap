@@ -1,0 +1,303 @@
+[
+  {
+    "question": {
+      "id": "n04-02-q01",
+      "lessonId": "newbie-n04-http-https",
+      "type": "SINGLE_CHOICE",
+      "content": "Lượt đọc giỏ sau khi lưu trả HTTP 200, quantity là 1 nhưng yêu cầu nghiệp vụ mong thấy 2. Nên ghi nhận gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Lưu thành công vì lần đọc trả 200."
+        },
+        {
+          "id": "b",
+          "content": "Yêu cầu đọc thành công ở mức HTTP nhưng giá trị đọc được chưa khớp kỳ vọng."
+        },
+        {
+          "id": "c",
+          "content": "Không có phản hồi HTTP vì số lượng không đúng."
+        },
+        {
+          "id": "d",
+          "content": "Máy chủ trả 500 nhưng trình duyệt làm tròn thành 200."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Status 200 thuộc yêu cầu đọc đang xem. Kết quả thay đổi giỏ cần đối chiếu theo quy tắc và dữ liệu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "HTTP và HTTPS",
+          "url": "/learn/newbie/web-api-fundamentals/http-https/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-02-q02",
+      "lessonId": "newbie-n04-http-https",
+      "type": "SINGLE_CHOICE",
+      "content": "Một ảnh đã có bản lưu. Lượt xác minh có điều kiện trả 304. Trình duyệt nên hiểu sao trong ví dụ này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có thể dùng lại bản đã lưu phù hợp; đây không phải chuyển sang trang mới."
+        },
+        {
+          "id": "b",
+          "content": "Ảnh chắc chắn không tồn tại."
+        },
+        {
+          "id": "c",
+          "content": "Đây là lệnh chuyển vĩnh viễn tới địa chỉ khác."
+        },
+        {
+          "id": "d",
+          "content": "Phản hồi xác nhận một ảnh mới vừa được tạo."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "304 cho biết không cần truyền lại biểu diễn đã lưu trong lượt xác minh có điều kiện; khác 301 hoặc 201.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "HTTP và HTTPS",
+          "url": "/learn/newbie/web-api-fundamentals/http-https/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-02-q03",
+      "lessonId": "newbie-n04-http-https",
+      "type": "SINGLE_CHOICE",
+      "content": "Trang HTTPS mở bình thường nhưng tổng tiền sai theo bảng giá thử. Điều nào chính xác?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kết nối được bảo vệ không chứng minh phép tính nghiệp vụ đúng."
+        },
+        {
+          "id": "b",
+          "content": "HTTPS chứng minh tổng tiền đúng nên sai khác chỉ là do thiết bị người dùng."
+        },
+        {
+          "id": "c",
+          "content": "Tổng sai nghĩa là đường truyền không được mã hóa."
+        },
+        {
+          "id": "d",
+          "content": "Đổi sang HTTP là bước cần thiết để xác minh giá."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "HTTPS bảo vệ trao đổi khi kết nối hợp lệ; tính đúng của giá thuộc hợp đồng nghiệp vụ riêng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "HTTP và HTTPS",
+          "url": "/learn/newbie/web-api-fundamentals/http-https/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-02-q04",
+      "lessonId": "newbie-n04-http-https",
+      "type": "SINGLE_CHOICE",
+      "content": "Một yêu cầu bị HTTP 403 trong môi trường thử. Chưa biết chính sách truy cập. Báo cáo nào có cơ sở?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mật khẩu chắc chắn sai."
+        },
+        {
+          "id": "b",
+          "content": "Sản phẩm chắc chắn bị xóa."
+        },
+        {
+          "id": "c",
+          "content": "Dịch vụ chắc chắn hết dung lượng."
+        },
+        {
+          "id": "d",
+          "content": "Yêu cầu bị từ chối; đối chiếu điều kiện truy cập và dữ kiện của lượt thử."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "403 nói phía phục vụ hiểu nhưng không cho thực hiện yêu cầu; mã không chỉ ra nguyên nhân chi tiết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "HTTP và HTTPS",
+          "url": "/learn/newbie/web-api-fundamentals/http-https/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-02-q05",
+      "lessonId": "newbie-n04-http-https",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn bấm tải lại dữ liệu và trình duyệt báo không kết nối được. Không có response HTTP. Ghi mã gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "500 vì mọi lỗi kết nối đều là 500."
+        },
+        {
+          "id": "b",
+          "content": "404 vì trang chưa hiển thị."
+        },
+        {
+          "id": "c",
+          "content": "Không có mã phản hồi HTTP quan sát được."
+        },
+        {
+          "id": "d",
+          "content": "503 vì máy chủ không được nhìn thấy."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Mã HTTP thuộc phản hồi đã nhận. Nếu không có phản hồi, không tự gán mã.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "HTTP và HTTPS",
+          "url": "/learn/newbie/web-api-fundamentals/http-https/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-02-q06",
+      "lessonId": "newbie-n04-http-https",
+      "type": "SINGLE_CHOICE",
+      "content": "Trên một dòng phản hồi tạo tài nguyên, bạn thấy 201 và header kiểu nội dung. Phần nào mang mã 201?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Method của request."
+        },
+        {
+          "id": "b",
+          "content": "Fragment của URL."
+        },
+        {
+          "id": "c",
+          "content": "Status của response."
+        },
+        {
+          "id": "d",
+          "content": "Body của request gửi từ trình duyệt."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Mã trạng thái được đọc từ response. Header và body là các thành phần riêng của giao tiếp.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "HTTP và HTTPS",
+          "url": "/learn/newbie/web-api-fundamentals/http-https/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-02-q07",
+      "lessonId": "newbie-n04-http-https",
+      "type": "SINGLE_CHOICE",
+      "content": "Phản hồi giỏ là 503 sau khi bấm Làm mới một lần. Suy luận nào an toàn?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chắc chắn dữ liệu giỏ đã bị xóa."
+        },
+        {
+          "id": "b",
+          "content": "Dịch vụ tạm không đáp ứng lượt đó; cần ghi thời điểm và dữ kiện, chưa biết nguyên nhân."
+        },
+        {
+          "id": "c",
+          "content": "Chắc chắn mật khẩu tài khoản hết hiệu lực."
+        },
+        {
+          "id": "d",
+          "content": "Chắc chắn trình duyệt đã nhận một kết quả lưu hợp lệ."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "503 biểu thị tạm không đáp ứng ở mức HTTP; không cho biết chi tiết thành phần nào gặp sự cố.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "HTTP và HTTPS",
+          "url": "/learn/newbie/web-api-fundamentals/http-https/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

@@ -1,0 +1,303 @@
+[
+  {
+    "question": {
+      "id": "n04-03-q01",
+      "lessonId": "newbie-n04-api-communication",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội giao diện nói họ cần gọi nơi cung cấp tên và giá sản phẩm. Điều gì giúp hai bên hiểu cùng một cách gọi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ thống nhất màu nút xem sản phẩm."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ dùng chung tên công ty ở chân trang."
+        },
+        {
+          "id": "c",
+          "content": "Hợp đồng nêu điểm gọi, đầu vào và dạng kết quả mong đợi."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ thống nhất số lượng trang web."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Hợp đồng API ràng buộc hai bên về quy ước giao tiếp và ý nghĩa dữ liệu, không phải giao diện hiển thị.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "API và giao tiếp giữa các hệ thống",
+          "url": "/learn/newbie/web-api-fundamentals/api-communication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-03-q02",
+      "lessonId": "newbie-n04-api-communication",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong tài liệu thử, GET /products/M07 dùng để lấy sản phẩm. Thao tác nào phù hợp với ý định đó?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Yêu cầu tăng tồn kho sản phẩm M07."
+        },
+        {
+          "id": "b",
+          "content": "Đọc thông tin của mã M07 để hiển thị."
+        },
+        {
+          "id": "c",
+          "content": "Yêu cầu xóa sản phẩm M07."
+        },
+        {
+          "id": "d",
+          "content": "Gửi một đơn hàng chứa sản phẩm M07."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Theo hợp đồng ví dụ, GET ở endpoint này lấy thông tin, không phải thay đổi dữ liệu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "API và giao tiếp giữa các hệ thống",
+          "url": "/learn/newbie/web-api-fundamentals/api-communication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-03-q03",
+      "lessonId": "newbie-n04-api-communication",
+      "type": "SINGLE_CHOICE",
+      "content": "Tài liệu mô tả cập nhật một phần số lượng của một mục trong giỏ. Method nào thể hiện ý định cập nhật một phần trong ví dụ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "GET."
+        },
+        {
+          "id": "b",
+          "content": "PATCH."
+        },
+        {
+          "id": "c",
+          "content": "DELETE."
+        },
+        {
+          "id": "d",
+          "content": "PUT dùng làm biểu diễn thay thế toàn bộ mục."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "PATCH thường chỉ thay đổi phần được chỉ định nếu hợp đồng hỗ trợ; PUT trong ví dụ mang biểu diễn thay thế.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "API và giao tiếp giữa các hệ thống",
+          "url": "/learn/newbie/web-api-fundamentals/api-communication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-03-q04",
+      "lessonId": "newbie-n04-api-communication",
+      "type": "SINGLE_CHOICE",
+      "content": "Mục M07 hiện giá 45.000 VND nhưng JSON trả price 40000 và currency VND. Bước nào xác minh được chênh lệch tốt nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đối chiếu cùng mã, đơn vị tiền và quy tắc giá/ưu đãi trước khi kết luận."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ so tên mặt hàng, không cần mã hoặc điều kiện."
+        },
+        {
+          "id": "c",
+          "content": "Đổi tiền tệ trên màn hình để hai con số trùng."
+        },
+        {
+          "id": "d",
+          "content": "Kết luận giá trên màn hình sai mà không xem hợp đồng."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Cùng mã và đơn vị là điểm bắt đầu. Có thể có quy tắc giá hoặc ưu đãi ảnh hưởng đến giá hiển thị.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "API và giao tiếp giữa các hệ thống",
+          "url": "/learn/newbie/web-api-fundamentals/api-communication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-03-q05",
+      "lessonId": "newbie-n04-api-communication",
+      "type": "SINGLE_CHOICE",
+      "content": "Một chương trình gọi chức năng thiết bị qua API cục bộ. Không thấy HTTP gửi đi. Có thể gọi đó là API không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Không; dữ liệu nhất thiết phải đi ra Internet."
+        },
+        {
+          "id": "b",
+          "content": "Không; phải có endpoint từ xa và JSON."
+        },
+        {
+          "id": "c",
+          "content": "Chỉ có nếu phía thiết bị trả mã HTTP 200."
+        },
+        {
+          "id": "d",
+          "content": "Có. API là giao diện lập trình và không bắt buộc dùng HTTP hay REST."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "API có thể kết nối các phần ngay trên thiết bị; HTTP là một cách truyền, không phải định nghĩa API.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "API và giao tiếp giữa các hệ thống",
+          "url": "/learn/newbie/web-api-fundamentals/api-communication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-03-q06",
+      "lessonId": "newbie-n04-api-communication",
+      "type": "SINGLE_CHOICE",
+      "content": "Thấy method DELETE ở yêu cầu xóa một mục khỏi giỏ. Kết luận nào không vượt quá dữ kiện?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mọi dữ liệu lịch sử chắc chắn đã bị xóa khỏi database."
+        },
+        {
+          "id": "b",
+          "content": "REST bắt buộc xóa cùng sản phẩm ở mọi giỏ."
+        },
+        {
+          "id": "c",
+          "content": "DELETE luôn trả lại bản ghi vừa xóa trong response body."
+        },
+        {
+          "id": "d",
+          "content": "Bên gọi yêu cầu loại bỏ mục hoặc tài nguyên theo hợp đồng, chưa chứng minh xóa vật lý."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Method thể hiện ý định. Cách lưu trữ, quyền, kết quả và body phụ thuộc hệ thống và hợp đồng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "API và giao tiếp giữa các hệ thống",
+          "url": "/learn/newbie/web-api-fundamentals/api-communication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-03-q07",
+      "lessonId": "newbie-n04-api-communication",
+      "type": "SINGLE_CHOICE",
+      "content": "Một API dùng POST /checkout để tính tổng phía máy chủ trước khi người dùng xác nhận. Có thể kết luận đã tạo đơn không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có; mọi POST đều tạo một đơn."
+        },
+        {
+          "id": "b",
+          "content": "Có; có /checkout là đã xác nhận."
+        },
+        {
+          "id": "c",
+          "content": "Không chỉ từ method; cần đọc hợp đồng và kết quả được trả."
+        },
+        {
+          "id": "d",
+          "content": "Không cần đọc kết quả, chỉ kiểm tra đường dẫn."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "POST yêu cầu phía đích xử lý dữ liệu. Việc tính hay tạo phải dựa trên quy ước và kết quả thực tế.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "API và giao tiếp giữa các hệ thống",
+          "url": "/learn/newbie/web-api-fundamentals/api-communication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

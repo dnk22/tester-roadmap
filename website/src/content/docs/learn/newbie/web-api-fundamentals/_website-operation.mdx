@@ -1,0 +1,76 @@
+---
+kind: "lesson"
+id: "newbie-n04-website-operation"
+slug: "website-operation"
+title: "Website hoạt động như thế nào?"
+description: "Đọc địa chỉ web và lần theo những phần trình duyệt cần để hiển thị trang."
+order: 1
+status: "draft"
+locale: "vi"
+moduleId: "newbie-n04"
+version: 1
+estimatedMinutes: 8
+difficulty: "beginner"
+references:
+  - title: "MDN: What is a URL?"
+    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+  - title: "MDN: How the web works"
+    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-18"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Tách các phần của URL và phân biệt query với fragment.
+- Giải thích trình duyệt dùng HTML, CSS và JavaScript vào việc gì.
+- Phân biệt điều hướng cả trang với cập nhật một vùng nội dung.
+
+</LearningBlock>
+
+Một trang danh mục đã hiện tiêu đề, nhưng ảnh không thấy và bộ lọc không đổi kết quả. Trang có thể đã mở được mà những phần còn lại chưa hoạt động. Ta cần tách **tài liệu của trang**, **các tài nguyên đi kèm** và **dữ liệu tải thêm**.
+
+## Đọc địa chỉ trước khi đọc lỗi
+
+Địa chỉ minh họa, không cần truy cập: `https://shop.example:8443/catalog?sort=price#results`.
+
+| Phần                    | Giá trị trong ví dụ | Cho biết điều gì?                                                         |
+| ----------------------- | ------------------- | ------------------------------------------------------------------------- |
+| Giao thức (scheme)      | `https`             | Cách truy cập tài nguyên; ở đây là HTTP qua kết nối được bảo vệ.          |
+| Tên máy chủ (host)      | `shop.example`      | Tên mà trình duyệt dùng để xác định nơi liên lạc.                         |
+| Cổng (port)             | `8443`              | Cổng dịch vụ cần kết nối. Nếu bỏ qua, HTTPS thường mặc định 443.          |
+| Đường dẫn (path)        | `/catalog`          | Tài nguyên đích trong ví dụ là trang danh mục.                            |
+| Chuỗi truy vấn (query)  | `sort=price`        | Thông tin kèm địa chỉ. Máy chủ hoặc ứng dụng hiểu giá trị theo thiết kế.  |
+| Phần định vị (fragment) | `results`           | Phần sau dấu `#` do trình duyệt xử lý; không được gửi trong yêu cầu HTTP. |
+
+Nếu đổi `#results` thành một fragment khác, trình duyệt có thể chỉ đổi vị trí đang đọc. Đổi `sort=price` có thể thay đổi dữ liệu sắp xếp nếu ứng dụng hỗ trợ. Đừng gộp hai phần sau đường dẫn thành cùng một tham số.
+
+## Từ tài liệu đến phần nhìn thấy
+
+Trong một lượt mở trang điển hình, **trình duyệt** gửi yêu cầu lấy tài nguyên tới **máy chủ web**, rồi đọc phản hồi và dựng trang. **HTML** mô tả cấu trúc và nội dung; **CSS** quy định trình bày như bố cục và màu; **JavaScript** có thể xử lý tương tác và lấy dữ liệu thêm. Ảnh, CSS hoặc JavaScript có thể cần các yêu cầu riêng, không nhất thiết từ cùng máy chủ.
+
+Bấm liên kết sang trang chi tiết thường là **điều hướng tài liệu**. Nhưng bấm “Sắp xếp” có thể chỉ đổi danh sách sản phẩm: phần còn lại không cần tải lại, và danh sách có thể được sắp xếp ngay từ dữ liệu đã có. Cách nào được dùng tùy thiết kế; URL thay đổi hay không cũng không đủ để khẳng định toàn bộ trang đã tải lại.
+
+## Tách phần đã mở khỏi phần còn thiếu
+
+Trong môi trường thử được cấp, ghi địa chỉ và thao tác đến lỗi. Ví dụ: “Ở `/catalog?sort=price`, danh mục hiển thị; ba vị trí ảnh vẫn trống sau khi dữ liệu đã hiện.” Nếu bấm đổi bộ lọc, ghi thêm vùng nào đổi, vùng nào giữ nguyên và kết quả mong đợi. Đây là quan sát cụ thể hơn “website không chạy”, nhưng chưa chứng minh lỗi CSS, JavaScript hay máy chủ.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Path, query và fragment có vai trò khác nhau; fragment không đi trong yêu cầu HTTP.
+- Browser có thể tải tài liệu, ảnh và dữ liệu theo các lượt khác nhau.
+- Một vùng đổi không có nghĩa trang tải lại; ghi cụ thể phần thiếu hoặc sai.
+
+</LearningBlock>

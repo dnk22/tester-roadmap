@@ -1,0 +1,303 @@
+[
+  {
+    "question": {
+      "id": "n04-01-q01",
+      "lessonId": "newbie-n04-website-operation",
+      "type": "SINGLE_CHOICE",
+      "content": "Địa chỉ thử là https://shop.example:8443/catalog?sort=price#results. Thành phần nào trình duyệt không gửi trong yêu cầu HTTP này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Fragment results."
+        },
+        {
+          "id": "b",
+          "content": "Đường dẫn /catalog."
+        },
+        {
+          "id": "c",
+          "content": "Query sort=price."
+        },
+        {
+          "id": "d",
+          "content": "Thông tin xác định host shop.example của yêu cầu."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Phần sau dấu # do phía trình duyệt xử lý. Nó không thuộc yêu cầu HTTP gửi tới máy chủ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Website hoạt động như thế nào?",
+          "url": "/learn/newbie/web-api-fundamentals/website-operation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-01-q02",
+      "lessonId": "newbie-n04-website-operation",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn muốn tái hiện việc mở danh mục sai cổng. Trong https://shop.example:8443/catalog, giá trị nào cần đối chiếu với cổng được cấp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "https."
+        },
+        {
+          "id": "b",
+          "content": "shop.example."
+        },
+        {
+          "id": "c",
+          "content": "/catalog."
+        },
+        {
+          "id": "d",
+          "content": "8443."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Số sau dấu hai chấm theo sau tên host là cổng khai báo trong URL.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Website hoạt động như thế nào?",
+          "url": "/learn/newbie/web-api-fundamentals/website-operation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-01-q03",
+      "lessonId": "newbie-n04-website-operation",
+      "type": "SINGLE_CHOICE",
+      "content": "Trang chi tiết hiện tên sản phẩm nhưng toàn bộ ảnh trong một khu vực còn trống. Kết luận nào đúng với bằng chứng hiện có?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả yêu cầu tài liệu đã thất bại vì ảnh trống."
+        },
+        {
+          "id": "b",
+          "content": "CSS chắc chắn không tải được vì tên sản phẩm vẫn đọc được."
+        },
+        {
+          "id": "c",
+          "content": "Ảnh chắc chắn đã tải xong vì cùng một trang chi tiết."
+        },
+        {
+          "id": "d",
+          "content": "Tài liệu đã hiển thị phần chữ; ảnh có thể dùng các tài nguyên tải riêng cần kiểm tra."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "HTML và ảnh có thể được tải riêng. Chỉ từ màn hình không thể quy nguyên nhân cho mạng, mã trình bày hay dữ liệu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Website hoạt động như thế nào?",
+          "url": "/learn/newbie/web-api-fundamentals/website-operation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-01-q04",
+      "lessonId": "newbie-n04-website-operation",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn bấm sắp xếp giá; danh sách đổi thứ tự nhưng đầu trang giữ nguyên. Điều gì có thể xảy ra?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nếu danh sách đổi thì trình duyệt bắt buộc đã mở tài liệu mới."
+        },
+        {
+          "id": "b",
+          "content": "Nếu đầu trang giữ nguyên thì thao tác chắc chắn chưa chạy."
+        },
+        {
+          "id": "c",
+          "content": "Ứng dụng cập nhật một vùng; có thể sắp xếp dữ liệu đã có mà không tải lại tài liệu."
+        },
+        {
+          "id": "d",
+          "content": "Nếu địa chỉ không đổi thì dữ liệu mới không thể được lấy."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Cập nhật một phần và điều hướng toàn trang là hai cơ chế khác nhau. Trạng thái đầu trang và URL riêng lẻ không đủ để kết luận cơ chế.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Website hoạt động như thế nào?",
+          "url": "/learn/newbie/web-api-fundamentals/website-operation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-01-q05",
+      "lessonId": "newbie-n04-website-operation",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn muốn báo rằng danh mục vẫn có dữ liệu nhưng thiếu ảnh khi mở bằng bộ lọc giá. Ghi chú nào hữu ích hơn?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ ghi tên cửa hàng và lỗi website."
+        },
+        {
+          "id": "b",
+          "content": "Ghi đường dẫn kèm query, thao tác, khu vực thiếu ảnh và phần vẫn hiển thị."
+        },
+        {
+          "id": "c",
+          "content": "Chỉ ghi rằng JavaScript làm hỏng ảnh."
+        },
+        {
+          "id": "d",
+          "content": "Bỏ địa chỉ vì ảnh không phải là tài liệu chính."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Địa chỉ, thao tác và vùng sai lệch là bằng chứng giúp tái hiện, không cần kết luận thành phần gây lỗi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Website hoạt động như thế nào?",
+          "url": "/learn/newbie/web-api-fundamentals/website-operation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-01-q06",
+      "lessonId": "newbie-n04-website-operation",
+      "type": "SINGLE_CHOICE",
+      "content": "HTML đã hiển thị tiêu đề, trang không có bố cục như thiết kế. Vai trò nào gần với điều đang khác nhất để khoanh vùng quan sát?",
+      "options": [
+        {
+          "id": "a",
+          "content": "HTML chỉ là ảnh, nên không liên quan việc dựng trang."
+        },
+        {
+          "id": "b",
+          "content": "CSS liên quan cách trình bày; ghi bố cục thực tế rồi kiểm tra thêm."
+        },
+        {
+          "id": "c",
+          "content": "Cổng phải sai, vì trình bày không đúng."
+        },
+        {
+          "id": "d",
+          "content": "Fragment phải chứa quy tắc bố cục của trang."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "CSS thường mô tả bố cục và trình bày. Dấu hiệu không đủ chứng minh CSS là nguyên nhân sau cùng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Website hoạt động như thế nào?",
+          "url": "/learn/newbie/web-api-fundamentals/website-operation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n04-01-q07",
+      "lessonId": "newbie-n04-website-operation",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau khi bấm một liên kết chỉ đổi phần sau dấu #, trình duyệt cuộn xuống mục Giá. Điều nào giải thích được hiện tượng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Trình duyệt đọc fragment để tìm mục trong tài liệu đang có."
+        },
+        {
+          "id": "b",
+          "content": "Máy chủ bắt buộc nhận fragment và gửi một tài liệu mới."
+        },
+        {
+          "id": "c",
+          "content": "Cổng của trang đổi theo tên mục Giá."
+        },
+        {
+          "id": "d",
+          "content": "Query đã tự đổi thành nội dung của tiêu đề."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Định vị bằng fragment có thể được xử lý tại trình duyệt, không cần gửi phần đó đến máy chủ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Website hoạt động như thế nào?",
+          "url": "/learn/newbie/web-api-fundamentals/website-operation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
