@@ -1,0 +1,81 @@
+---
+kind: "lesson"
+id: "newbie-n05-application-data-flow"
+slug: "application-data-flow"
+title: "Luồng dữ liệu trong ứng dụng"
+description: "Đối chiếu dữ liệu nhập, giá trị tính, lưu và hiển thị bằng một phiếu giả lập."
+order: 4
+moduleId: "newbie-n05"
+version: 1
+estimatedMinutes: 9
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "MDN: CRUD"
+    url: "https://developer.mozilla.org/en-US/docs/Glossary/CRUD"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "MDN: Bộ nhớ đệm HTTP"
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+    provider: "MDN"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Theo dõi đầu vào, kiểm tra, xử lý, lưu và đọc lại trong một luồng mẫu.
+- Phân biệt dữ liệu nguồn, dữ liệu tính và cách trình bày.
+- Ghi sai lệch qua các lượt đọc, giữ rõ phạm vi kết luận.
+
+</LearningBlock>
+
+## Từ nhập số lượng đến xem tổng tiền
+
+Trong luồng mẫu, người dùng nhập số lượng, ứng dụng kiểm tra dữ liệu hợp lệ, áp dụng quy tắc, lưu kết quả rồi đọc lại để hiện ở chi tiết hay danh sách. Hệ thống thực tế có thể đổi thứ tự một số bước, tính lại khi đọc, hoặc trì hoãn đồng bộ danh sách. **CRUD** gọi tên bốn loại thao tác dữ liệu: tạo (Create), đọc (Read), cập nhật (Update) và xóa (Delete). Dùng tên thao tác để mô tả điều đang thử, không suy ra đường đi bên trong chỉ từ tên nút.
+
+Với phiếu thử, **kiểm tra đầu vào** có thể từ chối số lượng âm. **Quy tắc nghiệp vụ** tính tổng từ số lượng và đơn giá đã chốt. Hai giá trị đầu là dữ liệu nguồn trong ví dụ; tổng là dữ liệu dẫn xuất. `50.000 ₫` là cách trình bày giá trị 50000, không phải một số khác. Không giả định tổng được lưu riêng chỉ vì có cột Tổng; có thể được tính khi đọc.
+
+## Chọn mốc đọc để tìm sai lệch
+
+- **Đúng:** giá trị có khớp quy tắc? Hai món giá 25.000 ₫, không thuế, phí hay giảm giá, tổng phải là 50.000 ₫.
+- **Đủ:** có tất cả mục cần thấy, ví dụ mã phiếu, số lượng và tổng theo thiết kế?
+- **Nhất quán:** cùng mã phiếu, cùng trạng thái và sau thời gian đồng bộ, các màn hình có thể hiện giá trị tương thích?
+- **Duy trì:** tải lại hoặc mở lại theo mốc đã quy định, thay đổi đã lưu có còn xuất hiện?
+
+Bộ nhớ đệm (cache) giữ kết quả từng đọc để dùng lại; danh sách cũng có thể được cập nhật chậm vì thiết kế xử lý khác. Nếu chi tiết mới, danh sách cũ, hãy ghi thời gian từng lượt đọc và kiểm tra lại sau mốc đồng bộ đã công bố. Không chốt “lỗi cache” hay “lỗi cơ sở dữ liệu” từ hai màn hình. Nếu hợp đồng không nói thời gian đồng bộ, ghi điều chưa biết hoặc hỏi lại thay vì tự đặt ngưỡng.
+
+### Thực hành: bàn giao bằng chứng về phiếu D10
+
+Bạn đang đọc bản ghi giả lập dưới đây, không bấm lưu hay gửi yêu cầu tới hệ thống nào. Quy tắc thử: sau khi lưu, số lượng và tổng ở danh sách phải khớp chi tiết trong tối đa 30 giây; đơn giá 25.000 ₫, không phí hoặc ưu đãi.
+
+| Mốc                     | Quan sát cùng phiếu D10                                            |
+| ----------------------- | ------------------------------------------------------------------ |
+| 10:00:00 trước sửa      | Chi tiết và danh sách đều hiện 1 món, 25.000 ₫.                    |
+| 10:00:05 sau khi lưu    | Màn hình báo đã lưu. Chi tiết hiện 2 món, 50.000 ₫.                |
+| 10:00:15                | Danh sách hiện 1 món, 25.000 ₫.                                    |
+| 10:00:45 sau khi mở lại | Chi tiết hiện 2 món, 50.000 ₫; danh sách vẫn hiện 1 món, 25.000 ₫. |
+
+Viết ba dòng: (1) phiếu và quy tắc mong đợi, (2) lần đọc nào chứng minh sai lệch, (3) kiểm tra kế tiếp mà không ghi thêm dữ liệu. Tự đối chiếu với mẫu:
+
+> D10 đã báo lưu lúc 10:00:05; chậm nhất 10:00:35, danh sách cần hiện 2 món và 50.000 ₫. Đến 10:00:45, mở lại chi tiết thấy 2 món và 50.000 ₫, nhưng danh sách vẫn hiện 1 món và 25.000 ₫. Tôi sẽ xem đúng bộ lọc và mã D10 nếu đọc lại danh sách; chưa có bằng chứng xác định bước gây sai.
+
+Lần đọc 10:00:15 chưa vượt 30 giây nên không đủ chứng minh vi phạm. Khi bàn giao ca thật, gửi đủ thời điểm và giá trị cần đọc; che tên, số điện thoại và định danh không cần thiết.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Tách dữ liệu nguồn, quy tắc tính và định dạng hiển thị.
+- Đối chiếu cùng bản ghi qua các mốc lưu, mở lại và màn hình liên quan.
+- Ghi chênh lệch sau điều kiện đã biết, không ghi phỏng đoán như kết luận.
+
+</LearningBlock>
