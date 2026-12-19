@@ -31,6 +31,8 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import networkPanelsUrl from "../../../../../assets/learning/newbie/n04/network-panels.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -42,16 +44,19 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## Trước khi bấm, chọn điều cần nhìn
 
-Trong phiên thử được cấp quyền, mở công cụ dành cho nhà phát triển của trình duyệt (**DevTools**) và tab **Network**. Danh sách này ghi các lượt giao tiếp mà trình duyệt quan sát. Mở tab trước khi thực hiện **một** thao tác thử, chẳng hạn đổi số lượng của M07 từ 1 thành 2 trong giỏ giả lập. Không chạy lại yêu cầu, không chỉnh nội dung gửi và không mở hệ thống thật để làm bài.
+Trong phiên thử được cấp quyền, mở **DevTools** từ menu công cụ của trình duyệt và chọn **Network** trước khi đổi số lượng M07 từ 1 thành 2. Dùng **All** nếu chưa biết loại dòng, **Doc** để lọc tài liệu hoặc **Fetch/XHR** để thu hẹp các lượt trao đổi dữ liệu thường gặp. Chọn theo thời điểm, đối tượng và method; đừng chọn dòng ảnh chỉ vì có M07. Không phát lại hay chỉnh sửa dữ liệu gửi.
 
-Chọn dòng theo thời điểm bấm và đối tượng đang thử. Tải tài liệu trang thường ở nhóm **Document**, ảnh và tệp trình bày là tài nguyên khác, còn nhiều lượt đọc/cập nhật dữ liệu xuất hiện dưới **Fetch/XHR**. Bộ lọc giúp thu hẹp danh sách, không phải bằng chứng mọi API đều nằm ở cùng một nhóm.
+<Figure
+  image={{
+    src: networkPanelsUrl,
+    width: 720,
+    height: 707,
+    alt: "Minh họa Network: dòng PATCH M07 được chọn, không phải dòng ảnh GET. Headers cho URL, method và mã 200; Payload là số lượng 2; Response trả M07 với số lượng 2; Timing minh họa chờ phản hồi 180 ms, tổng 240 ms.",
+  }}
+  caption="Sơ đồ thao tác dùng dữ liệu giả lập, không phải ảnh chụp DevTools. Bốn khung cho thấy bốn thẻ được mở lần lượt của đúng dòng đã chọn; không phải chúng hiện cùng lúc."
+/>
 
-| Nơi xem                   | Điều cần ghi                                                                          |
-| ------------------------- | ------------------------------------------------------------------------------------- |
-| Dòng yêu cầu hoặc Headers | Địa chỉ, method, status, và mốc thời gian phù hợp.                                    |
-| Payload nếu có            | Đầu vào cần so sánh, ví dụ số lượng đích là 2. Không có payload không tự nó là lỗi.   |
-| Response nếu có           | Giá trị trả về; chọn trường phù hợp và loại dữ liệu nhạy cảm.                         |
-| Timing                    | Thời gian đã quan sát. Đừng diễn giải tổng thời gian là thời gian riêng của database. |
+Đọc bốn thẻ theo thứ tự trong sơ đồ, rồi nhìn lại màn hình. Nếu lấy bằng chứng, chỉ giữ trường cần dùng và che thông tin nhạy cảm trong URL/query, header, payload, response. Thời lượng của lượt trao đổi không phải thời gian riêng của cơ sở dữ liệu.
 
 ## Một lượt bấm có nhiều dòng: dòng nào giúp trả lời?
 

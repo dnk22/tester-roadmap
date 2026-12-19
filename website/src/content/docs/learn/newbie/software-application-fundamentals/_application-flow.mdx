@@ -36,16 +36,16 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 Trong cửa hàng thử, M07 có đơn giá 40.000 đồng. Bạn chọn hai sản phẩm rồi bấm **Đặt**. Quy tắc của ví dụ là tổng bằng đơn giá nhân số lượng, không cộng phí hoặc trừ giảm giá. Đó là kỳ vọng có thể đối chiếu; không chỉ dựa vào việc số tiền “trông hợp lý”.
 
-| Điểm quan sát               | Điều xảy ra trong ví dụ                                    |
-| --------------------------- | ---------------------------------------------------------- |
-| Đầu vào                     | Hai sản phẩm M07, giá 40.000 đồng mỗi sản phẩm.            |
-| Xử lý                       | Hệ thống kiểm tra hàng và tính tổng theo quy tắc.          |
-| Thay đổi trạng thái kỳ vọng | Có đúng một đơn DH-031 gồm hai sản phẩm, tổng 80.000 đồng. |
-| Kết quả trên màn hình       | Trang xác nhận hiển thị mã đơn và các giá trị của đơn.     |
+Cả hai lượt đều gửi mã M07 và số lượng 2; 40.000 đồng là đơn giá tham chiếu. Quy tắc kiểm tra đầu vào chỉ hỏi số lượng có phải số nguyên dương hay không. Quy tắc nghiệp vụ mới hỏi kho có đủ hàng để nhận đặt không.
 
-Đây là một trình tự minh họa. Một hệ thống có thể ghi nhận đơn ở trạng thái chờ trước khi làm bước tiếp theo. **Thông báo** là thứ người dùng nhìn thấy; **trạng thái** là điều hệ thống ghi nhận cho đối tượng. Một thông báo đúng nội dung không tự chứng minh rằng dữ liệu xem lại cũng đúng.
+| Lượt độc lập | Trước thao tác                      | Điều kiện và kết quả kỳ vọng                                                                                     |
+| ------------ | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Chấp nhận    | Chưa có DH-031; kho có 3 M07.       | Số lượng hợp lệ và đủ hàng. Ghi một đơn DH-031: 2 M07, tổng 80.000 đồng. Mở lại cùng mã vẫn thấy hai giá trị đó. |
+| Từ chối      | Chưa có đơn mới; kho chỉ còn 1 M07. | Số 2 đúng dạng nhưng không đủ hàng. Từ chối trước khi tạo, không có đơn mới trong lịch sử.                       |
 
-## Quan sát hai màn hình cho cùng mã đơn
+Thao tác khác có thể tách tạo đơn và giữ hàng thành hai bước hoặc ghi trạng thái chờ. Dùng yêu cầu của sản phẩm để biết đâu là trạng thái được phép. **Thông báo** là điều đang hiển thị; **trạng thái** là điều hệ thống ghi nhận. Màn hình xác nhận đúng chưa chứng minh dữ liệu xem lại cũng đúng.
+
+## Ca đối chiếu: hai màn hình cho cùng mã đơn
 
 | Màn hình                   | Đơn    | Số lượng |   Tổng tiền |
 | -------------------------- | ------ | -------: | ----------: |

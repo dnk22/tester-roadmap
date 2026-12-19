@@ -31,6 +31,8 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import orderDependenciesUrl from "../../../../../assets/learning/newbie/n03/order-dependencies.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -49,6 +51,29 @@ Một hệ thống nội bộ có thể phụ trách đơn và kho; hệ thống
 - Thanh toán thành công: giao dịch đã đạt trạng thái thanh toán kỳ vọng.
 - Đơn xác nhận: phía đặt hàng ghi nhận đơn đã qua bước xác nhận.
 - Đã gửi thông báo: hệ thống thông báo ghi nhận đã gửi; điều này chưa bảo đảm người dùng đã mở thư.
+
+## Đơn đi qua các bên như thế nào?
+
+Cửa hàng thử định nghĩa một luồng: phần đặt hàng gửi mã đơn và số lượng cho kho nội bộ; kho báo giữ được hàng hay không. Nếu giữ được, đơn chuyển sang bước thanh toán với đối tác. Khi thanh toán thành công, phía đặt hàng xác nhận đơn rồi mới chuyển yêu cầu giao cho đối tác vận chuyển. Hệ thống thông báo nhận việc sau khi đơn được xác nhận. Sản phẩm khác có thể đặt thứ tự khác.
+
+<Figure
+  image={{
+    src: orderDependenciesUrl,
+    width: 640,
+    height: 588,
+    alt: "Đặt hàng nhận yêu cầu, kho kiểm tra giữ hàng, đối tác xử lý thanh toán. Theo quy tắc minh họa, chỉ xác nhận sau thanh toán thành công. Sau đó giao hàng và thông báo có kết quả riêng, có thể hoàn tất chậm.",
+  }}
+  caption="Trong luồng này, mốc “đã nhận yêu cầu” ở bước đầu khác với “đã xác nhận” ở bước bốn; bước năm gồm hai kết quả độc lập."
+/>
+
+| Mốc                     | Kết quả để đối chiếu theo cùng mã đơn                                           |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| Kho kiểm tra            | Có thể trả ngay rằng giữ được hoặc không đủ hàng.                               |
+| Thanh toán nhận yêu cầu | Có thể đang xử lý ngay cả khi phía đặt hàng đã tạo phiếu chờ.                   |
+| Xác nhận và chuyển giao | Đơn đã xác nhận vẫn có thể chưa có mã giao nếu bên vận chuyển chưa trả kết quả. |
+| Gửi thông báo           | Chưa thấy email không cho biết đã gửi, đang chờ hay chưa nhận.                  |
+
+Nếu bên vận chuyển không phản hồi sau khi tiền đã thanh toán thành công, đọc quy định xử lý giao hàng trước khi đánh giá. Thiếu mã giao không tự chứng minh rằng tiền đã hoàn hoặc đơn đã bị hủy.
 
 ## Đọc mốc thời gian của đơn DH-047
 

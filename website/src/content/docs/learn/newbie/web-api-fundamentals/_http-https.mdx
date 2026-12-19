@@ -28,6 +28,14 @@ references:
     access: "free"
     importance: "recommended"
     verifiedAt: "2026-12-18"
+  - title: "IETF: RFC 9112 — HTTP/1.1"
+    url: "https://www.rfc-editor.org/rfc/rfc9112.html"
+    provider: "IETF"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
@@ -50,7 +58,28 @@ Trong HTTP, **request** là yêu cầu từ bên gọi; **response** là phản 
 
 **HTTPS** là HTTP qua kết nối TLS. Khi kết nối và xác thực hợp lệ, TLS giúp bảo vệ dữ liệu khỏi việc đọc hoặc sửa trên đường truyền tới đầu kết nối đã xác thực. Nó không chứng minh nội dung của trang đáng tin, không đảm bảo phép tính đúng và không biến thao tác bị từ chối thành công.
 
+### Một cặp bản tin HTTP/1.1 để đọc
+
+Ví dụ minh họa, không cần kết nối. Dòng đầu của yêu cầu cho biết method, đích và phiên bản; **Host** ghi tên máy chủ và cổng của ví dụ (shop.example:8443); **Accept** nêu loại nội dung bên gọi muốn nhận. Dòng trống kết thúc phần header, và GET này không có body. Dòng đầu của phản hồi cho biết phiên bản và mã; **Content-Type** mô tả body trả về. Phản hồi dưới đây có 32 byte JSON, không tính dấu xuống dòng để trình bày.
+
+```http
+GET /cart/items/M07 HTTP/1.1
+Host: shop.example:8443
+Accept: application/json
+
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 32
+
+{"productId":"M07","quantity":1}
+```
+
 ## Đọc mã theo nhóm, rồi đọc tình huống
+
+**Chỉ cần nhận diện thêm:** **1xx** là thông tin tạm thời, không phải kết quả cuối. **401** nghĩa là yêu cầu thiếu thông tin xác thực hợp lệ; xem phân biệt xác thực và quyền truy cập ở chương N06. **304** trong ví dụ đọc ảnh chỉ có ý nghĩa với lần xác minh có điều kiện: dùng lại bản đã lưu, không có body và không phải chuyển trang. Bản cache còn mới cũng có thể được dùng mà không cần hỏi máy chủ.
 
 | Nhóm | Ý nghĩa thực dụng                                                             | Ví dụ                                                                                                                                       |
 | ---- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -61,7 +90,7 @@ Trong HTTP, **request** là yêu cầu từ bên gọi; **response** là phản 
 
 Không gán nguyên nhân chi tiết từ mã. `403` không tự chứng minh mật khẩu sai, và `503` không tự chứng minh database bị hỏng. Nếu trình duyệt không có phản hồi HTTP, đừng tự gán mã 500 cho lỗi kết nối.
 
-## Khi phản hồi 200 mà giỏ chưa được cập nhật
+## Ca đối chiếu riêng: phản hồi đọc 200 nhưng số lượng chưa đổi
 
 Một yêu cầu đọc lại giỏ trả `200` kèm `quantity: 1`. Bạn vừa sửa số lượng thành 2 và yêu cầu thử nói rằng sau khi lưu thành công, lần đọc lại phải thấy 2. Phản hồi 200 chỉ cho biết yêu cầu **đọc** đã thành công theo HTTP; dữ liệu đọc ra vẫn khác kỳ vọng. Ghi cả thao tác sửa, mã yêu cầu đang xem và giá trị trả về, thay vì báo “API không lỗi vì xanh 200”.
 

@@ -31,6 +31,8 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import orderResponsibilityUrl from "../../../../../assets/learning/newbie/n03/order-responsibility.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -51,6 +53,24 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 **Quy tắc nghiệp vụ** mô tả điều phải xảy ra, chẳng hạn “chỉ tạo lượt nếu phòng còn trống”. Đó không phải tên của một máy. Giao diện có thể dùng quy tắc để nhắc sớm, nhưng trạng thái chung vẫn phải được quyết định ở nơi có đủ thông tin về các lượt khác. Một công cụ đổi đơn vị không chia sẻ dữ liệu có thể làm mọi việc ngay trên thiết bị. Các vai trò dùng để hiểu trách nhiệm, không để đếm máy chủ.
 
 Một form báo “Thiếu giờ bắt đầu” trước khi bạn bấm **Đặt** chỉ cho biết cảnh báo xuất hiện sớm. Form có thể tự kiểm tra tại máy, hoặc nhận kết quả từ xa khi bạn chuyển sang ô khác. Từ thời điểm thông báo, chưa đủ căn cứ để nói phần nào đã kiểm tra. Nếu cần phân biệt, dùng quy tắc đã xác nhận trong tài liệu thử nghiệm hoặc đối chiếu với bằng chứng về lần trao đổi dữ liệu trên đúng lượt thử.
+
+**Client-side (phía máy người dùng)** là nơi mã chạy trên thiết bị đang dùng, chẳng hạn trình duyệt báo ô trống ngay khi nhập. **Server-side (phía máy chủ)** là nơi xử lý ở phía dịch vụ: trong ứng dụng này, đối chiếu các lượt đặt của nhiều người trước khi quyết định. Hai cách gọi mô tả nơi xử lý; frontend, backend và cơ sở dữ liệu mô tả trách nhiệm, không phải tên ba máy.
+
+## Một luồng đọc dữ liệu rồi quyết định có tạo đơn
+
+Trong cửa hàng thử, giao diện gửi lựa chọn **2 × M07**. Nơi xử lý đọc từ dữ liệu chung: giá M07 là 40.000 đồng và kho còn 3. Quy tắc thử là chỉ tạo đơn khi đủ hàng. Nơi xử lý tính 80.000 đồng, ghi một đơn rồi trả mã để giao diện xác nhận. Trong lượt độc lập chỉ còn 1 M07, cùng đầu vào được hiểu đúng nhưng bị từ chối: hệ thống trả lý do, không có đơn mới để mở lại.
+
+<Figure
+  image={{
+    src: orderResponsibilityUrl,
+    width: 640,
+    height: 588,
+    alt: "Giao diện gửi M07 và số lượng 2. Backend đọc tồn kho 3 và giá 40.000 đồng, xét đủ hàng, ghi một đơn 80.000 đồng vào cơ sở dữ liệu rồi trả kết quả. Nếu thiếu hàng, từ chối và không ghi đơn.",
+  }}
+  caption="Đọc các bước theo chiều từ trên xuống: thao tác của giao diện, quyết định dùng dữ liệu chung và kết quả xem lại là ba điểm khác nhau."
+/>
+
+**Giao diện gửi lựa chọn → nơi xử lý đọc dữ liệu chung và xét quy tắc → lưu nếu đủ điều kiện → trả kết quả cho giao diện.** Đọc tồn kho không phải tạo đơn. Nếu một công cụ đổi đơn vị chỉ nhận số rồi hiện kết quả ngay tại máy, luồng đó có thể không cần yêu cầu từ xa hay bản ghi dùng chung.
 
 ## Hai bằng chứng quanh một quy tắc
 

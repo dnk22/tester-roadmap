@@ -10,13 +10,18 @@ version: 1
 
 ## Đọc một dòng Network
 
-Trong môi trường thử được cấp quyền, mở DevTools → **Network** trước thao tác để phân biệt tài liệu trang, các tài nguyên và dòng Fetch/XHR liên quan. Đối chiếu địa chỉ, method, status; đọc payload/response nếu có và thời gian quan sát. Tổng thời gian không cho biết riêng thời gian máy chủ hoặc cơ sở dữ liệu.
+Trong môi trường được cấp phép, mở DevTools và chọn **Network** trước khi thao tác. Chọn đúng dòng theo thời điểm, đối tượng và method; đừng chọn tệp ảnh vì trùng tên M07. Bảng dưới dùng dữ liệu giả lập, không phải ảnh chụp.
 
-## Bằng chứng giả lập M07
+| Nơi nhìn              | Bằng chứng M07 lúc 10:15                       |
+| --------------------- | ---------------------------------------------- |
+| Dòng đã chọn          | PATCH mục M07; không phải ảnh GET.             |
+| Headers (General)     | /cart/items/M07, PATCH, mã 200.                |
+| Payload               | Gửi số lượng đích 2.                           |
+| Response              | Mục M07, số lượng 2.                           |
+| Timing                | 240 ms cho lượt quan sát, không phải riêng DB. |
+| Màn hình sau cập nhật | M07 vẫn hiện số lượng 1.                       |
 
-10:15, đổi giỏ từ 1 sang 2. Dòng `PATCH /cart/items/M07` gửi 2, trả HTTP 200 và số lượng 2 sau 240 ms. Sau khi thao tác kết thúc, màn hình vẫn hiện 1. Chênh lệch nằm giữa dữ liệu quan sát được và giao diện; chưa xác minh nguyên nhân.
-
-**Mẫu ghi:** “10:15, cập nhật M07 gửi/trả 2 (HTTP 200), giao diện vẫn 1; sẽ xem lại đúng mục và đối chiếu lượt đọc giỏ kế tiếp nếu có.” Không phát lại request, không dùng tài khoản thật, không lưu token/header xác thực/dữ liệu khách hàng.
+**Cách báo:** “10:15, PATCH M07 gửi 2, HTTP 200 trả 2, nhưng màn hình hiện 1. Tôi sẽ xem lại đúng mục và đối chiếu lượt đọc kế tiếp nếu có.” Đối chiếu, không phát lại yêu cầu và không quy lỗi ngay cho giao diện. Che thông tin nhạy cảm trong URL, header, dữ liệu gửi và dữ liệu trả khi chia sẻ.
 
 ## Tài liệu tham khảo
 
