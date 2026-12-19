@@ -8,20 +8,9 @@ locale: "vi"
 version: 1
 ---
 
-## Request và response
+## Đọc một lượt HTTP/1.1
 
-**Request** gửi từ bên gọi: method nêu ý định, header mang thông tin kèm, body nếu có chứa nội dung gửi. **Response** trả mã trạng thái, header và body nếu có. HTTPS bảo vệ dữ liệu trên đường truyền khi kết nối TLS hợp lệ; không đảm bảo giá, trạng thái hay kết quả nghiệp vụ đúng.
-
-| Nhóm | Cách đọc nhanh                                                                  |
-| ---- | ------------------------------------------------------------------------------- |
-| 2xx  | Thành công ở mức HTTP: 200; 201 khi tạo tài nguyên.                             |
-| 3xx  | 301 chuyển địa chỉ; 304 dùng lại bản lưu, không phải điều hướng trang khác.     |
-| 4xx  | 400 yêu cầu không hợp lệ; 403 từ chối; 404 không tìm thấy hoặc không công khai. |
-| 5xx  | 500 lỗi phía phục vụ; 503 tạm không đáp ứng.                                    |
-
-**Tự đối chiếu:** Bạn kỳ vọng giỏ có 2 món sau khi lưu, nhưng lần đọc trả 200 và dữ liệu vẫn là 1. HTTP báo đọc thành công, không xác nhận yêu cầu sửa đã có hiệu lực. Hãy ghi request đang xem, giá trị trả về và kỳ vọng; không gán nguyên nhân chỉ từ mã.
-
-Một cặp chỉ đọc (HTTP/1.1): dòng đầu yêu cầu có method và đích; Host nêu tên máy chủ và cổng trong ví dụ; Accept là loại nội dung mong muốn. Phản hồi có dòng trạng thái, Content-Type và một body JSON.
+Yêu cầu đọc M07 có method, đường dẫn, Host (tên máy chủ và cổng), Accept (kiểu muốn nhận), không có body. Phản hồi dưới đây có mã 200, Content-Type và body JSON 32 byte.
 
 ```http
 GET /cart/items/M07 HTTP/1.1
@@ -38,7 +27,19 @@ Content-Length: 32
 {"productId":"M07","quantity":1}
 ```
 
-1xx là thông tin tạm thời; 401 là thiếu thông tin xác thực hợp lệ. Với xác minh có điều kiện, 304 dùng lại nội dung đã lưu và không có body. Cache còn mới có thể dùng mà không cần hỏi máy chủ. Không nhận phản hồi HTTP thì không có mã HTTP để báo.
+## Đọc mã và đối chiếu nghiệp vụ
+
+| Nhóm | Ví dụ cần nhận ra                                                                                          |
+| ---- | ---------------------------------------------------------------------------------------------------------- |
+| 1xx  | Thông tin tạm thời, chưa phải kết quả cuối.                                                                |
+| 2xx  | 200 thành công ở mức HTTP; 201 tạo tài nguyên.                                                             |
+| 3xx  | 301 chuyển hướng; 304 dùng bản lưu sau kiểm tra có điều kiện, không gửi body.                              |
+| 4xx  | 400 yêu cầu không hợp lệ; 401 thiếu xác thực hợp lệ; 403 từ chối; 404 không tìm thấy hoặc không công khai. |
+| 5xx  | 500 lỗi phía phục vụ; 503 tạm không đáp ứng.                                                               |
+
+Bản lưu còn mới có thể dùng không cần hỏi máy chủ. Nếu không nhận phản hồi HTTP thì không có mã để ghi. HTTPS/TLS hợp lệ bảo vệ dữ liệu trên đường truyền, không kiểm tra nghiệp vụ.
+
+**Tự đối chiếu:** Bạn kỳ vọng giỏ có 2 sau khi lưu; lần đọc trả 200 với số lượng 1. Lượt đọc thành công không xác nhận đã lưu đúng. Ghi yêu cầu đang xem, giá trị trả về và điều mong đợi.
 
 ## Tài liệu tham khảo
 
