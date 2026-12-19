@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n06-02-q01",
+      "lessonId": "newbie-n06-authentication",
+      "type": "SINGLE_CHOICE",
+      "content": "Lần đăng nhập yêu cầu mật khẩu và một câu trả lời bí mật đã ghi nhớ. Biết rằng không có loại bằng chứng khác. Đó có phải MFA chỉ vì có hai màn hình?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có, vì mỗi màn hình là một yếu tố."
+        },
+        {
+          "id": "b",
+          "content": "Có, vì câu trả lời là bằng chứng sở hữu thiết bị."
+        },
+        {
+          "id": "c",
+          "content": "Không, cả hai thuộc loại điều người dùng biết."
+        },
+        {
+          "id": "d",
+          "content": "Không xác thực gì vì phải ghi nhớ cả hai."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "MFA đòi hỏi các loại yếu tố khác nhau; hai bước cùng dựa trên kiến thức không đáp ứng điều đó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xác thực người dùng",
+          "url": "/learn/newbie/identity-access-fundamentals/authentication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-02-q02",
+      "lessonId": "newbie-n06-authentication",
+      "type": "SINGLE_CHOICE",
+      "content": "Một luồng duy nhất yêu cầu mã một lần từ ứng dụng trên thiết bị đã đăng ký. Thiết bị không cần yếu tố thứ hai để tạo mã. Kết luận nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mẫu này chứng minh kiểm soát thiết bị; không tự trở thành MFA vì dùng OTP."
+        },
+        {
+          "id": "b",
+          "content": "OTP luôn đại diện cho hai yếu tố."
+        },
+        {
+          "id": "c",
+          "content": "Mã một lần là đặc điểm sinh trắc."
+        },
+        {
+          "id": "d",
+          "content": "Đăng nhập có mật khẩu dù luồng không yêu cầu."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "OTP là phương pháp; số loại yếu tố xét theo điều kiện thực sự được kiểm tra.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xác thực người dùng",
+          "url": "/learn/newbie/identity-access-fundamentals/authentication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-02-q03",
+      "lessonId": "newbie-n06-authentication",
+      "type": "SINGLE_CHOICE",
+      "content": "A nhập mật khẩu và mã tạo từ thiết bị liên kết độc lập. Thiết kế kiểm tra cả hai. Hai loại yếu tố nào xuất hiện?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai yếu tố thuộc điều biết."
+        },
+        {
+          "id": "b",
+          "content": "Điều biết và đặc điểm sinh trắc."
+        },
+        {
+          "id": "c",
+          "content": "Điều có và tên hiển thị."
+        },
+        {
+          "id": "d",
+          "content": "Điều biết và điều có."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Mật khẩu là kiến thức; mã theo điều kiện đã cho chứng minh kiểm soát thiết bị liên kết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xác thực người dùng",
+          "url": "/learn/newbie/identity-access-fundamentals/authentication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-02-q04",
+      "lessonId": "newbie-n06-authentication",
+      "type": "SINGLE_CHOICE",
+      "content": "Màn hình cho dùng vân tay để mở khóa phương thức trên thiết bị. Chỉ từ giao diện, điều nào không được khẳng định?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thiết bị có một bước liên quan đến sinh trắc."
+        },
+        {
+          "id": "b",
+          "content": "Máy chủ đã nhận và lưu mẫu vân tay."
+        },
+        {
+          "id": "c",
+          "content": "Có một điều kiện để tiếp tục luồng trên thiết bị."
+        },
+        {
+          "id": "d",
+          "content": "Người thử quan sát được giao diện yêu cầu vân tay."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Điều quan sát chỉ là bước sinh trắc. Không có bằng chứng mẫu được gửi cho máy chủ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xác thực người dùng",
+          "url": "/learn/newbie/identity-access-fundamentals/authentication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-02-q05",
+      "lessonId": "newbie-n06-authentication",
+      "type": "SINGLE_CHOICE",
+      "content": "A nhập mật khẩu đúng, nhưng bằng chứng OTP theo ca cho sẵn đã hết hạn và sản phẩm không tạo phiên trong tình huống này. Kết quả mong đợi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tạo phiên vì đã vượt qua bước mật khẩu."
+        },
+        {
+          "id": "b",
+          "content": "Được duyệt đơn nhưng không được xem hồ sơ."
+        },
+        {
+          "id": "c",
+          "content": "Ứng dụng phải tự đặt lại mật khẩu ngay."
+        },
+        {
+          "id": "d",
+          "content": "Không vào vùng đã đăng nhập và nhận xử lý thất bại theo hợp đồng."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Theo hợp đồng cả hai bằng chứng phải đạt trước khi tạo phiên. Mật khẩu đúng không đủ khi OTP không hợp lệ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xác thực người dùng",
+          "url": "/learn/newbie/identity-access-fundamentals/authentication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-02-q06",
+      "lessonId": "newbie-n06-authentication",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn thấy nút “Đăng nhập qua công ty” trong hai ứng dụng. Bằng chứng nào cần để kết luận có trải nghiệm SSO giữa chúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sau xác thực tại nơi tin cậy, ứng dụng thứ hai dùng được phiên xác thực chung theo kịch bản đã cấp."
+        },
+        {
+          "id": "b",
+          "content": "Hai nút có cùng chữ."
+        },
+        {
+          "id": "c",
+          "content": "Hai ứng dụng có cùng màu giao diện."
+        },
+        {
+          "id": "d",
+          "content": "Cùng tên tài khoản được nhập hai lần."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Nút cho thấy một lựa chọn; SSO liên quan tới tái sử dụng xác thực trong các ứng dụng tin cậy.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xác thực người dùng",
+          "url": "/learn/newbie/identity-access-fundamentals/authentication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-02-q07",
+      "lessonId": "newbie-n06-authentication",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhà cung cấp xác thực thành công nhưng ứng dụng từ chối tài khoản đang vô hiệu hóa theo yêu cầu. Nhận định nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nhà cung cấp thành công nên ứng dụng phải bỏ qua trạng thái tài khoản."
+        },
+        {
+          "id": "b",
+          "content": "Việc từ chối chứng minh nhà cung cấp đã nhận mật khẩu sai."
+        },
+        {
+          "id": "c",
+          "content": "Xác thực từ nhà cung cấp và trạng thái cho phép dùng ứng dụng là hai quyết định."
+        },
+        {
+          "id": "d",
+          "content": "Nếu có SSO thì ứng dụng phải cấp vai trò quản trị."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Ứng dụng còn quản lý tài khoản và quyền riêng. Không suy rằng xác thực ở một hệ thống bỏ qua ràng buộc ở hệ thống khác.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xác thực người dùng",
+          "url": "/learn/newbie/identity-access-fundamentals/authentication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-02-q08",
+      "lessonId": "newbie-n06-authentication",
+      "type": "SINGLE_CHOICE",
+      "content": "Ca khôi phục đã hoàn tất bước đặt lại mật khẩu. Không có yêu cầu tự đăng nhập. Màn hình yêu cầu đăng nhập lại. Đánh giá nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đặt lại thành công phải tự tạo phiên trên mọi thiết bị."
+        },
+        {
+          "id": "b",
+          "content": "Hành vi có thể phù hợp; đặt lại mật khẩu khác với tạo phiên sử dụng."
+        },
+        {
+          "id": "c",
+          "content": "Mật khẩu mới đã cấp quyền xem mọi tài nguyên."
+        },
+        {
+          "id": "d",
+          "content": "Màn hình đăng nhập chứng minh đặt lại thất bại."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Đặt lại thay phương thức xác thực; việc tạo phiên sau đó phải theo hợp đồng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xác thực người dùng",
+          "url": "/learn/newbie/identity-access-fundamentals/authentication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-02-q09",
+      "lessonId": "newbie-n06-authentication",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi định mô tả lỗi ở bước OTP cho đội phát triển, thông tin nào đủ ích mà không đem theo bí mật?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mã OTP đang còn hiệu lực và ảnh QR thiết lập."
+        },
+        {
+          "id": "b",
+          "content": "Liên kết đặt lại còn sử dụng được."
+        },
+        {
+          "id": "c",
+          "content": "Alias thử, mốc, bước, điều kiện mã giả lập đã hết hạn và thông báo."
+        },
+        {
+          "id": "d",
+          "content": "Mật khẩu đúng và toàn bộ ảnh hồ sơ thật."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Có thể trình bày điều kiện và quan sát mà không tiết lộ mã, QR, mật khẩu hay liên kết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xác thực người dùng",
+          "url": "/learn/newbie/identity-access-fundamentals/authentication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-02-q10",
+      "lessonId": "newbie-n06-authentication",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiếu yêu cầu đăng nhập của A ghi nhà cung cấp đã xác thực A, nhưng chưa đánh giá A có quyền xem hóa đơn. Kết luận nào vừa đủ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A đã có mọi quyền vì đã xác thực."
+        },
+        {
+          "id": "b",
+          "content": "A chắc chắn không có quyền do dùng nhà cung cấp."
+        },
+        {
+          "id": "c",
+          "content": "A không có định danh vì không nhập mật khẩu ở ứng dụng."
+        },
+        {
+          "id": "d",
+          "content": "Có bằng chứng ở bước xác thực; quyền xem hóa đơn cần kiểm tra riêng."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Xác thực và phân quyền là hai việc khác nhau. Không nên kết luận quyền từ bước xác thực.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xác thực người dùng",
+          "url": "/learn/newbie/identity-access-fundamentals/authentication/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

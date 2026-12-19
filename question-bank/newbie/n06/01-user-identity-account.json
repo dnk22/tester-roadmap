@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n06-01-q01",
+      "lessonId": "newbie-n06-user-identity-account",
+      "type": "SINGLE_CHOICE",
+      "content": "Cùng một người có tài khoản học tập và tài khoản mua hàng ở hai dịch vụ. Điều gì có thể kết luận?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai tài khoản phải chia sẻ chung mã người dùng."
+        },
+        {
+          "id": "b",
+          "content": "Người dùng là cùng một người, nhưng hai dịch vụ có thể quản lý hai bản ghi khác nhau."
+        },
+        {
+          "id": "c",
+          "content": "Hai dịch vụ phải chia sẻ trạng thái đăng nhập."
+        },
+        {
+          "id": "d",
+          "content": "Tên hiển thị giống nhau đủ để gộp hai bản ghi."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Người dùng và tài khoản không phải một khái niệm; định danh chỉ có ý nghĩa trong bối cảnh của hệ thống quản lý.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Người dùng, định danh và tài khoản",
+          "url": "/learn/newbie/identity-access-fundamentals/user-identity-account/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-01-q02",
+      "lessonId": "newbie-n06-user-identity-account",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai khách chưa đăng nhập đều xem được danh mục. Giỏ khách A chỉ có trên trình duyệt A. Kết quả có thể phù hợp với thiết kế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giỏ đã được đồng bộ theo một tài khoản chung."
+        },
+        {
+          "id": "b",
+          "content": "Hai khách chắc chắn dùng chung phiên tài khoản."
+        },
+        {
+          "id": "c",
+          "content": "Trình duyệt B đã tự động xóa tài khoản A."
+        },
+        {
+          "id": "d",
+          "content": "Giỏ khách được duy trì trong bối cảnh riêng, không yêu cầu tài khoản đăng nhập."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Một khách vẫn có thể dùng chức năng với trạng thái riêng; không suy ra giỏ hoặc phiên được dùng chung.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Người dùng, định danh và tài khoản",
+          "url": "/learn/newbie/identity-access-fundamentals/user-identity-account/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-01-q03",
+      "lessonId": "newbie-n06-user-identity-account",
+      "type": "SINGLE_CHOICE",
+      "content": "Hệ thống quy định mã hồ sơ U17 ổn định trong ứng dụng. Hai hồ sơ cùng tên hiển thị. Khi đối chiếu lịch sử của U17, chọn cột nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mã hồ sơ U17."
+        },
+        {
+          "id": "b",
+          "content": "Tên hiển thị."
+        },
+        {
+          "id": "c",
+          "content": "Thời điểm mở trang."
+        },
+        {
+          "id": "d",
+          "content": "Mã HTTP của trang."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Mã hồ sơ ổn định nhận diện bản ghi; tên hiển thị có thể trùng và không xác định quyền.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Người dùng, định danh và tài khoản",
+          "url": "/learn/newbie/identity-access-fundamentals/user-identity-account/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-01-q04",
+      "lessonId": "newbie-n06-user-identity-account",
+      "type": "SINGLE_CHOICE",
+      "content": "Người dùng nhập email vào ô đăng nhập nhưng chưa cung cấp thêm bằng chứng. Ứng dụng có thể biết gì từ bước này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chủ của hộp thư vừa được xác thực thành công."
+        },
+        {
+          "id": "b",
+          "content": "Danh tính ngoài đời đã được xác minh."
+        },
+        {
+          "id": "c",
+          "content": "Địa chỉ được khai báo để tìm tài khoản; chưa chứng minh quyền kiểm soát hộp thư."
+        },
+        {
+          "id": "d",
+          "content": "Một phiên sử dụng hợp lệ đã được thiết lập."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Cung cấp một định danh giúp chọn tài khoản, còn việc kiểm soát kênh phải được kiểm tra bằng phương thức xác thực.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Người dùng, định danh và tài khoản",
+          "url": "/learn/newbie/identity-access-fundamentals/user-identity-account/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-01-q05",
+      "lessonId": "newbie-n06-user-identity-account",
+      "type": "SINGLE_CHOICE",
+      "content": "Một hệ thống thử chỉ yêu cầu xác minh hộp thư khi đăng ký. Sau xác minh thành công có thể kết luận gì trong phạm vi này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đã kiểm tra giấy tờ xác định danh tính ngoài đời."
+        },
+        {
+          "id": "b",
+          "content": "Đã có bằng chứng kiểm soát hộp thư tại thời điểm xác minh."
+        },
+        {
+          "id": "c",
+          "content": "Đã xác minh quyền duyệt đơn của tài khoản."
+        },
+        {
+          "id": "d",
+          "content": "Mọi phiên cũ của người dùng đã được kết thúc."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Xác minh kênh liên hệ không tự chứng minh danh tính pháp lý, quyền hay trạng thái các phiên độc lập.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Người dùng, định danh và tài khoản",
+          "url": "/learn/newbie/identity-access-fundamentals/user-identity-account/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-01-q06",
+      "lessonId": "newbie-n06-user-identity-account",
+      "type": "SINGLE_CHOICE",
+      "content": "Hợp đồng nói đổi email không đổi mã tài khoản và phải giữ đơn cũ. Trước đổi thấy U17/D10, sau đổi thấy U42 không có D10. Ghi chú nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Email mới chắc chắn đã tạo thêm bản ghi ở database."
+        },
+        {
+          "id": "b",
+          "content": "Đơn D10 chắc chắn đã bị xóa."
+        },
+        {
+          "id": "c",
+          "content": "Không thể có sai lệch nếu tên hiển thị vẫn giống."
+        },
+        {
+          "id": "d",
+          "content": "Mã hồ sơ và lịch sử không khớp yêu cầu; chưa biết thao tác nội bộ nào gây ra."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Hai điểm quan sát trái với yêu cầu giữ mã và lịch sử. Chúng không cho biết dữ liệu được tạo, xóa hay lọc ở đâu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Người dùng, định danh và tài khoản",
+          "url": "/learn/newbie/identity-access-fundamentals/user-identity-account/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-01-q07",
+      "lessonId": "newbie-n06-user-identity-account",
+      "type": "SINGLE_CHOICE",
+      "content": "Tài khoản A vừa đăng ký. Hợp đồng yêu cầu kích hoạt trước khi đăng nhập. Đăng nhập bị từ chối trước khi kích hoạt. Đánh giá nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có lỗi vì mọi tài khoản tạo xong phải vào ngay."
+        },
+        {
+          "id": "b",
+          "content": "A đã bị xóa khỏi hệ thống."
+        },
+        {
+          "id": "c",
+          "content": "Phù hợp trạng thái chờ kích hoạt theo điều kiện đã biết."
+        },
+        {
+          "id": "d",
+          "content": "A thiếu quyền duyệt đơn, nên không được xác thực."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Đăng ký có thể tạo bản ghi nhưng chưa cho vào. Quy tắc kích hoạt giải thích quan sát mà không cần đoán trạng thái khác.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Người dùng, định danh và tài khoản",
+          "url": "/learn/newbie/identity-access-fundamentals/user-identity-account/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-01-q08",
+      "lessonId": "newbie-n06-user-identity-account",
+      "type": "SINGLE_CHOICE",
+      "content": "Yêu cầu của ứng dụng: khóa tạm từ 10:00 đến 10:15 không cho đăng nhập mới; chưa có quy tắc phiên cũ trong đề. Có thể khẳng định kỳ vọng nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Lần đăng nhập mới lúc 10:05 không thành công."
+        },
+        {
+          "id": "b",
+          "content": "Tất cả phiên cũ phải chấm dứt lúc 10:00."
+        },
+        {
+          "id": "c",
+          "content": "Tài khoản phải bị xóa sau 15 phút."
+        },
+        {
+          "id": "d",
+          "content": "Lần đăng nhập lúc 10:05 đổi sang chế độ quản trị."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Chỉ có quy tắc về đăng nhập mới trong khoảng khóa; không được tự thêm yêu cầu thu hồi phiên hay xóa.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Người dùng, định danh và tài khoản",
+          "url": "/learn/newbie/identity-access-fundamentals/user-identity-account/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-01-q09",
+      "lessonId": "newbie-n06-user-identity-account",
+      "type": "SINGLE_CHOICE",
+      "content": "Hợp đồng nói tài khoản vô hiệu hóa có thể bật lại, tài khoản xóa có chính sách dữ liệu riêng. Khi thử hai hồ sơ mẫu, nên làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng chung một kỳ vọng rằng cả hai chắc chắn không thể phục hồi."
+        },
+        {
+          "id": "b",
+          "content": "Đối chiếu từng trạng thái với quy tắc phục hồi tương ứng."
+        },
+        {
+          "id": "c",
+          "content": "Báo lỗi khi thông báo ở hai màn hình không giống hệt nhau."
+        },
+        {
+          "id": "d",
+          "content": "Xóa thêm một tài khoản thật để kiểm tra."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Tên trạng thái có tác động khác nhau theo yêu cầu. Dùng sẵn tài khoản thử và không thực hiện thao tác ngoài phạm vi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Người dùng, định danh và tài khoản",
+          "url": "/learn/newbie/identity-access-fundamentals/user-identity-account/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n06-01-q10",
+      "lessonId": "newbie-n06-user-identity-account",
+      "type": "SINGLE_CHOICE",
+      "content": "Màn hình chỉ báo “Không thể đăng nhập”; trạng thái tài khoản kiểm thử chưa được cung cấp. Nên gửi bằng chứng nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi alias, bước, thời điểm và thông báo; cần đối chiếu trạng thái đã cấp."
+        },
+        {
+          "id": "b",
+          "content": "Khẳng định tài khoản không tồn tại."
+        },
+        {
+          "id": "c",
+          "content": "Đính kèm mật khẩu để đồng đội phân biệt."
+        },
+        {
+          "id": "d",
+          "content": "Ghi rằng tài khoản bị khóa vĩnh viễn."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Thông báo chung có thể cố ý không lộ nguyên nhân. Dùng thông tin thử đã cấp và không chia sẻ bí mật.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Người dùng, định danh và tài khoản",
+          "url": "/learn/newbie/identity-access-fundamentals/user-identity-account/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
