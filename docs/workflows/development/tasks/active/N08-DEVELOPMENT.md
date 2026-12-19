@@ -31,3 +31,14 @@ Private Preview Pack `N08-preview-68e4d20.zip` is available in the PO's [ChatGPT
 No merge, publication, deployment settings, database or other modules changed. PO acceptance and verified exact post-merge CI required for source closure.
 
 Exact candidate CI: [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50463143541) PASS and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50463143662) PASS (pull_request runs for `68e4d20ecc9266db555c0932171f1d0b569044c6`).
+
+
+## Automatic source-closure evidence
+
+- PR: https://github.com/dnk22/tester-roadmap/pull/65
+- PO merger: dnk22 (GitHub account ID 42001499).
+- Exact merged dev SHA: `7616115de1d22a9314855b394b59186469661b11`.
+- Pre-merge approved and bound record: https://github.com/dnk22/tester-roadmap/blob/b61938239374a252408bb62abd769f70c15ebf6a/docs/workflows/development/tasks/active/N08-DEVELOPMENT.md
+- website-ci.yml: https://github.com/dnk22/tester-roadmap/actions/runs/50464393797/attempts/1 — successful jobs: validate.
+- database-ci.yml: https://github.com/dnk22/tester-roadmap/actions/runs/50464393757/attempts/1 — successful jobs: verify (11), verify (12), verify (0), browser.
+- Source integration verified. Supersedes prior resume/merge action. No Hosted DEV, DB publication or production acceptance inferred.
