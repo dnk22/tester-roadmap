@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n08-01-q01",
+      "lessonId": "newbie-n08-project-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm nhỏ có một người vừa phân tích quy tắc vừa sắp việc trong Product Backlog. Cách đọc nào hợp lý?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Không thể có BA nếu một người còn quản lý backlog."
+        },
+        {
+          "id": "b",
+          "content": "Một người có thể giữ nhiều vai trò; nên làm rõ họ đang góp ý hay chốt theo trách nhiệm nào."
+        },
+        {
+          "id": "c",
+          "content": "Người có nhiều vai trò mặc nhiên chốt được mọi chính sách."
+        },
+        {
+          "id": "d",
+          "content": "Tester phải đổi chức danh thì mới được hỏi họ về quy tắc."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Tách trách nhiệm với chức danh; phải xem thẩm quyền của từng quyết định theo phân công.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-organization/project-roles/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-01-q02",
+      "lessonId": "newbie-n08-project-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc phí Giao nhanh ngoài khu A chưa được ghi. Nên hỏi ai và hỏi điều gì trước?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nhờ Designer chọn mức phí hợp màu giao diện."
+        },
+        {
+          "id": "b",
+          "content": "Nhờ Developer mặc định giá của khu A cho mọi khu."
+        },
+        {
+          "id": "c",
+          "content": "Hỏi tester khác để lấy mức phí từng gặp ở dự án khác."
+        },
+        {
+          "id": "d",
+          "content": "Nhờ BA đối chiếu chính sách và xác định người có quyền chốt vùng/phí."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Đây là chính sách nghiệp vụ. BA giúp tìm căn cứ và người chốt, không tự chọn giá thay họ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-organization/project-roles/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-01-q03",
+      "lessonId": "newbie-n08-project-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Theo Scrum Guide, ai chịu trách nhiệm về tối đa hóa giá trị và quản lý Product Backlog hiệu quả?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Product Owner."
+        },
+        {
+          "id": "b",
+          "content": "Scrum Master."
+        },
+        {
+          "id": "c",
+          "content": "Project Manager dù nhóm không có vai trò này."
+        },
+        {
+          "id": "d",
+          "content": "Người báo lỗi gần nhất."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Đây là trách nhiệm PO theo Scrum. Cách phân công tổ chức thật có thể khác ở các vai trò ngoài Scrum.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-organization/project-roles/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-01-q04",
+      "lessonId": "newbie-n08-project-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Dịch vụ giao hàng lùi mốc bàn giao, kéo theo hai nhóm phải đổi thứ tự phối hợp. Nhóm có Project Manager phụ trách điều phối. Câu hỏi phù hợp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hỏi Project Manager tự đổi mức phí của khách."
+        },
+        {
+          "id": "b",
+          "content": "Hỏi Designer xác nhận môi trường thử đã có bản."
+        },
+        {
+          "id": "c",
+          "content": "Hỏi Project Manager về mốc mới, nhóm phụ thuộc và cách phối hợp."
+        },
+        {
+          "id": "d",
+          "content": "Yêu cầu Tester đổi chính sách để không ảnh hưởng lịch."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Vướng lịch và phụ thuộc thuộc trách nhiệm điều phối đã nêu; không suy ra quyền chốt chính sách.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-organization/project-roles/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-01-q05",
+      "lessonId": "newbie-n08-project-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội muốn xác định vì sao khách bỏ checkout và nên theo đuổi kết quả sản phẩm nào trong quý. Chức năng nào thường gần mục tiêu này nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "DevOps vì có nhiệm vụ đưa bản thử vào môi trường."
+        },
+        {
+          "id": "b",
+          "content": "Product Manager khi được giao hướng đi và nghiên cứu nhu cầu."
+        },
+        {
+          "id": "c",
+          "content": "Người xử lý mỗi lỗi nhỏ nhất trên bảng."
+        },
+        {
+          "id": "d",
+          "content": "Scrum Master vì mặc định quyết định chiến lược sản phẩm."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Đây là hướng đi và khám phá nhu cầu, khác điều phối lịch, xử lý bản thử hay hỗ trợ Scrum.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-organization/project-roles/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-01-q06",
+      "lessonId": "newbie-n08-project-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai lựa chọn giao hàng cùng màu, người thử thường bấm nhầm; giá tính trên bản thử vẫn đúng quy tắc. Nên trao đổi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Yêu cầu BA đổi giá để nút dễ phân biệt."
+        },
+        {
+          "id": "b",
+          "content": "Gọi lỗi dịch vụ tính phí vì có hai lựa chọn."
+        },
+        {
+          "id": "c",
+          "content": "Yêu cầu Project Manager tự đổi giao diện theo cảm nhận."
+        },
+        {
+          "id": "d",
+          "content": "Đối chiếu mẫu và mục tiêu tương tác với Designer; ghi bối cảnh dễ nhầm."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Bằng chứng trước hết nói về khả năng phân biệt lựa chọn, không chứng minh công thức phí sai.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-organization/project-roles/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-01-q07",
+      "lessonId": "newbie-n08-project-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc đã chốt là 35.000 ₫ nhưng bản G12 cùng điều kiện hiện 25.000 ₫. Đóng góp phù hợp của Tester/Developer là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tester tự chốt giá 25.000 ₫; Developer cập nhật tài liệu."
+        },
+        {
+          "id": "b",
+          "content": "Developer chắc chắn là người gây ra lỗi vì đang phụ trách."
+        },
+        {
+          "id": "c",
+          "content": "Tester ghi kỳ vọng/thực tế; Developer đối chiếu luồng hiện thực mà chưa tự đổi quy tắc."
+        },
+        {
+          "id": "d",
+          "content": "Tester phải tìm được phần mã lỗi rồi mới được báo."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Tester cung cấp bằng chứng có thể kiểm tra, Developer giúp điều tra nguyên nhân; không suy quyền chốt hay quy lỗi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-organization/project-roles/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-01-q08",
+      "lessonId": "newbie-n08-project-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm dùng chức danh “QA Engineer” cho người chủ yếu kiểm tra sản phẩm. Nhận định nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tên chức danh có thể là QA, nhưng bảo đảm chất lượng rộng hơn kiểm thử và cần cả nhóm tham gia."
+        },
+        {
+          "id": "b",
+          "content": "Cả nhóm được miễn quan tâm chất lượng vì đã có QA."
+        },
+        {
+          "id": "c",
+          "content": "Mọi công việc QA đều được thực hiện chỉ bằng cách chạy test."
+        },
+        {
+          "id": "d",
+          "content": "Chức danh QA mặc nhiên cho quyền phê duyệt chính sách nghiệp vụ."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Tên chức danh không xóa ranh giới giữa bằng chứng kiểm thử và hoạt động bảo đảm chất lượng chung.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-organization/project-roles/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-01-q09",
+      "lessonId": "newbie-n08-project-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản G12 chưa có ở nơi thử và nhóm đang dùng Scrum. Ai phù hợp để xử lý?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Yêu cầu Scrum Master tự phê duyệt bản G12 và phân việc từng người."
+        },
+        {
+          "id": "b",
+          "content": "Hỏi đầu mối môi trường/bản thử; Scrum Master có thể hỗ trợ gỡ vướng phối hợp."
+        },
+        {
+          "id": "c",
+          "content": "Ghi G12 lỗi checkout dù chưa chạy."
+        },
+        {
+          "id": "d",
+          "content": "Hỏi khách hàng chuyển vùng thử sang môi trường thật."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Thiếu bản là điều kiện thử, không phải kết quả chức năng. Nhờ đúng đầu mối, không suy quyền Scrum Master.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-organization/project-roles/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n08-01-q10",
+      "lessonId": "newbie-n08-project-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Phòng khám mua cổng đặt lịch, lễ tân và bệnh nhân trực tiếp dùng, bộ phận lịch góp ý chính sách. Nhận định nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phòng khám có thể là khách hàng; lễ tân, bệnh nhân là người dùng cuối; các vai này đều có thể là bên liên quan."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ người bỏ tiền mua mới là bên liên quan."
+        },
+        {
+          "id": "c",
+          "content": "Lễ tân mặc nhiên có quyền chốt phạm vi vì dùng cổng mỗi ngày."
+        },
+        {
+          "id": "d",
+          "content": "Bệnh nhân không là người dùng cuối nếu không trả tiền phần mềm."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Người mua, người dùng và bên chịu tác động có thể khác hoặc trùng; góp ý không tự cấp quyền đổi phạm vi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-organization/project-roles/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
