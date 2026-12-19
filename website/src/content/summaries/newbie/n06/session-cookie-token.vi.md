@@ -23,5 +23,5 @@ A đăng xuất 09:05, B hoạt động 09:06. Yêu cầu là đăng xuất cụ
 ## Tài liệu tham khảo
 
 - [MDN: Cách trình duyệt dùng cookie HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)
-- [NIST SP 800-63B-4: Quản lý phiên xác thực](https://pages.nist.gov/800-63-4/sp800-63b.html#session)
+- [NIST SP 800-63B-4: Quản lý phiên xác thực](https://pages.nist.gov/800-63-4/sp800-63b.html#sessmgmt)
 - [IETF RFC 6749: Access token và refresh token](https://www.rfc-editor.org/rfc/rfc6749.html#section-1.4)
