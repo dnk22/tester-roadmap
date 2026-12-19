@@ -12,3 +12,7 @@ Complete local tests and review, open a single source PR to dev. Verify exact ca
 ## Checkpoints and verification
 
 Initial isolated prototype local website tests 293/293 and orchestration tests 19/19 at a prior dev checkout; revalidate final rebased candidate and actual CI. No hosted acceptance or approval of a specific DB write is asserted.
+
+### Candidate PR and local evidence
+
+PR [#61](https://github.com/dnk22/tester-roadmap/pull/61), head `05295f177ab11b25cd324600a8b123b6f1ff4824`. Local equivalent source: Website 293/293, publication tests 20/20, format/type check 0 errors and warnings (one pre-existing hint), normal artifact validation PASS, DEV synthetic build release proof matches release manifest, docs guard 0 errors. [Website CI run](https://github.com/dnk22/tester-roadmap/actions/runs/50449795601) and Database CI requested; exact candidate CI and independent review pending. Do not merge on local evidence alone. Actual hosted DEV remains N01 78 / N02 44 published questions (read-only aggregate check); N03 and N04 have both merged source PRs #58/#60 but are absent from DEV registry. The existing one-new-module planner will deliberately reject a two-module backlog. Requires separately PO-approved bounded catch-up before normal auto rollout; no bypass, no automatic multi-module apply. Branch protection and environment credential/flag configuration remain pending; no hosted write attempted.
