@@ -1,0 +1,108 @@
+---
+kind: "lesson"
+id: "newbie-n09-system-state-observation"
+slug: "system-state-observation"
+title: "Quan sát và xác định trạng thái hệ thống"
+description: "Đọc phiên bản, cấu hình và log đã lọc để nêu việc biết chắc, điều còn thiếu và bước xác minh."
+order: 4
+moduleId: "newbie-n09"
+version: 1
+estimatedMinutes: 17
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "OpenTelemetry: Mô hình dữ liệu bản ghi sự kiện"
+    provider: "OpenTelemetry"
+    url: "https://opentelemetry.io/docs/specs/otel/logs/data-model/"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "OpenFeature: Cờ tính năng và ngữ cảnh đánh giá"
+    provider: "OpenFeature"
+    url: "https://openfeature.dev/docs/reference/intro/"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "The Twelve-Factor App: Tách lúc dựng và lúc chạy"
+    provider: "Twelve-Factor App"
+    url: "https://12factor.net/build-release-run"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Nối version, build, revision và dấu vết triển khai; ghi rõ khi thành phần chưa xác định được.
+- Giải thích khác biệt giữa cấu hình gắn lúc dựng và lúc chạy; sử dụng bằng chứng được cấp về endpoint hoặc cờ.
+- Đọc log có mốc, tầng và mã tương quan, không diễn giải mức ERROR thành nguyên nhân.
+- Bàn giao đủ bối cảnh và tìm bước xác minh an toàn từ tình huống giả lập.
+
+</LearningBlock>
+
+## Đọc đúng dấu nhận dạng trước khi so hành vi
+
+**Version** là nhãn phiên bản phần mềm, như 1.4.0. **Build ID** là mã của lần dựng hoặc artifact theo cách đánh số của dự án, như 142; một version có thể có nhiều build. **Commit SHA** chỉ mốc mã nguồn, không phải nhãn chứa đầy đủ cấu hình hay dữ liệu. Ghi chú phát hành nói về thay đổi được công bố, không chứng minh môi trường đang phục vụ revision nào.
+
+| Nơi lấy bằng chứng đã cấp                            | Có thể ghi                                                                             | Giới hạn                                                                                |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Màn About hoặc dòng thông tin bản chạy               | Tại 10:13, TEST hiển thị frontend 1.4.0 / build 142.                                   | Chỉ chỉ ra thành phần được màn hình báo; API có thể triển khai bản riêng.               |
+| Bảng triển khai có quyền xem hoặc trích xuất đội gửi | TEST active 142; 143 có artifact nối e7a019b, lượt deploy chưa hoàn tất.               | Phải đọc đúng môi trường, mốc và dịch vụ. Nếu không có quyền/xác nhận, ghi “chưa biết”. |
+| Chi tiết phiên thử được phép xem                     | Trang đang thử và endpoint minh họa `cart-api-test.example` mà nhóm cung cấp cho TEST. | Tên endpoint không chứng minh dữ liệu, quyền hay backend build giống nơi khác.          |
+
+Không phải sản phẩm nào cũng hiển thị build ID hoặc dùng cùng cách đánh version. Nếu không có dấu nhận dạng, không tự suy từ thời điểm xem hay tên giao diện. Nhờ nhóm cung cấp thông tin thành phần đang chạy, hoặc ghi rõ thành phần chưa xác minh.
+
+## Cùng gói, khác cấu hình
+
+**Cấu hình (configuration)** là thiết lập quyết định phần mềm chạy trong bối cảnh nào. Ví dụ địa chỉ API (base URL) để giao diện tìm dịch vụ; một cờ tính năng quyết định hiển thị mục đang thử cho vai trò nào. **Biến môi trường (environment variable)** là một cách truyền thiết lập cho quá trình chạy hoặc dựng; không phải mọi thiết lập đều nằm ở đó, và có thể chứa bí mật. Một số web chèn địa chỉ API vào gói lúc build; một số đọc cấu hình lúc mở trang. Nếu gắn ngay lúc dựng, đổi thiết lập lúc chạy chưa chắc đổi địa chỉ đã chèn. Tester không cần đọc kho bí mật, biến môi trường thật hay sửa config: dùng thông tin không nhạy cảm đã được đội cấp và hành vi nhìn thấy.
+
+Ví dụ nhóm đưa **cùng artifact 143** vào hai nơi được phép thử. Bảng cấu hình đã lọc ghi TEST-A kết nối sandbox phí `rates-a.example`, còn TEST-B kết nối sandbox `rates-b.example`. Cùng dữ liệu giả, A hiện mức phí, B báo dịch vụ không sẵn sàng. Kết luận hẹp: **artifact giống, endpoint được ghi khác, hành vi khác**. Có thể hỏi lần kiểm tra trạng thái sandbox B hoặc dữ liệu cùng lô; chưa đủ chứng minh endpoint khác là nguyên nhân, cũng không tự đổi endpoint. Trường hợp cờ tính năng khác: chỉ nói “cờ có thể liên quan” nếu chưa có bảng phạm vi bật cờ được cấp.
+
+## Log trả lời “có sự kiện nào”, không tự trả lời “ai gây lỗi”
+
+**Log** là bản ghi sự kiện dùng cho quan sát. Dòng log thường có thời điểm (kèm múi giờ khi so nguồn), mức và thông tin sự kiện. INFO thường ghi hoạt động thông thường; WARN ghi tình huống cần chú ý; ERROR báo sự cố ở hành động được ghi. Ý nghĩa chi tiết do hệ thống định nghĩa. Log ứng dụng phía trình duyệt có thể ghi lần bấm và lỗi hiển thị; log dịch vụ có thể ghi lần nhận yêu cầu hoặc lỗi gọi thành phần khác. Hai nguồn không luôn có mọi sự kiện, và không có quyền xem là một giới hạn hợp lệ.
+
+Dưới đây là log giả lập đã lọc, được nhóm dự án cung cấp. **CX-17** là mã ghép các sự kiện của lần thử, không phải định danh người dùng.
+
+```text
+10:11:03+07:00 WARN  deploy-test candidate=143 outcome=incomplete
+10:12:00+07:00 INFO  deploy-test active_web_build=142
+10:13:22+07:00 INFO  cart-ui action=update_quantity check=CX-17 web_build=142
+03:13:23Z      INFO  cart-api request_seen check=CX-17
+03:13:23Z      ERROR rates-sandbox upstream_unavailable check=CX-99
+```
+
+10:13:23 ở UTC+07 tương ứng 03:13:23Z (UTC). CX-17 giúp ghép lần quan sát ở UI và yêu cầu dịch vụ; CX-99 là sự kiện khác dù cùng giây, không có căn cứ dùng dòng ERROR đó để kết luận lỗi CART-27. INFO nhận request không nói tổng giỏ tính đúng; không có ERROR cùng mã cũng không chứng minh thao tác đã đạt.
+
+## Thực hành: viết lại một bản bàn giao gọn mà đủ bối cảnh
+
+**Đề giả lập:** CART-27/AC2, dự kiến thử build 143 (e7a019b). Lúc 10:13 ICT trên TEST `shop-qa.example`, Chromium máy thử, tài khoản thử T-A17 vai trò Người mua, giỏ có A = 1 (40.000 ₫), B = 1 (25.000 ₫). Sau khi thêm một A: A = 2, B = 1 nhưng tổng hiện 65.000 ₫; nếu ca đạt phải là 105.000 ₫. Màn About báo frontend 1.4.0 / 142. API mẫu là `cart-api-test.example`, API build **chưa biết**. Dùng bản ghi triển khai và đoạn log phía trên, không truy cập địa chỉ thật.
+
+Viết ba dòng: **quan sát được gì**; **điều gì chưa đủ để kết luận**; **ai cần xác nhận điều gì trước khi thử lại**. Sau đó tự đối chiếu:
+
+> **Quan sát:** TEST, 10:13 ICT, Chromium, T-A17/Người mua, giỏ A = 1 và B = 1; sau khi tăng A, tổng vẫn 65.000 ₫ thay vì 105.000 ₫.
+>
+> **Giới hạn:** About và bản ghi triển khai đều chỉ web 142, chưa có bằng chứng thử web 143 hay biết build API; ERROR CX-99 không thuộc lượt CX-17.
+>
+> **Tiếp theo:** Nhờ đầu mối xác nhận TEST thực sự phục vụ 143 và thông tin build API có thể chia sẻ, rồi thử lại cùng dữ liệu.
+
+**Tự kiểm trước khi gửi:** Dòng 1 cần có nơi thử, mốc và múi giờ, trình duyệt, vai trò/dữ liệu ban đầu, thao tác và hai số tổng; nếu thiếu, đọc lại đề và bảng dữ liệu. Dòng 2 phải tách CX-17 khỏi CX-99 và nói rõ build API chưa biết; nếu đã viết “sandbox gây lỗi”, sửa thành một câu hỏi về bằng chứng còn thiếu. Dòng 3 cần nói chờ đầu mối xác nhận build 143 đang phục vụ ở TEST rồi thử cùng dữ liệu; không viết “thử thêm lần nữa” khi môi trường chưa đổi. Sau khi đối chiếu, thử viết lại ba dòng theo cách ngắn hơn để đồng đội đọc được ngay.
+
+Câu hỏi có thể hành động được không cần dự đoán tầng gây lỗi. Khi bàn giao ca thực tế, không ghi cookie, token, chi tiết tài khoản, bản ghi khách hàng hoặc biến cấu hình bí mật. Chỉ giữ dữ liệu giả hoặc đã che, mốc có múi giờ, nguồn bằng chứng và điểm chưa xác minh.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- Nhận diện theo thành phần, môi trường và mốc: nhãn 1.4.0 không đủ thay cho build 142/143.
+- Cùng artifact vẫn có thể khác hành vi do config/dịch vụ/dữ liệu; chỉ dùng bằng chứng được phép.
+- Đọc timestamp, mức và mã sự kiện; tách quan sát, giả thuyết và lần kiểm tra kế tiếp.
+
+</LearningBlock>

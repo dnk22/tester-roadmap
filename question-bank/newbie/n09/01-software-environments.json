@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n09-01-q01",
+      "lessonId": "newbie-n09-software-environments",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai URL cửa hàng khác nhau nhưng tài liệu không nói chúng dùng API và dữ liệu nào. Đâu là kết luận có căn cứ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có hai máy chủ và hai cơ sở dữ liệu riêng."
+        },
+        {
+          "id": "b",
+          "content": "Hai điểm truy cập khác nhau, chưa biết dịch vụ và dữ liệu có tách không."
+        },
+        {
+          "id": "c",
+          "content": "Hai nơi chắc chắn là hai bản phần mềm khác nhau."
+        },
+        {
+          "id": "d",
+          "content": "Một URL dành cho triển khai, URL còn lại dành cho release."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "URL cho biết điểm truy cập, không đủ mô tả các dịch vụ và cách ly phía sau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Môi trường phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/software-environments/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-01-q02",
+      "lessonId": "newbie-n09-software-environments",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm báo đã merge vào nhánh dev nhưng bạn đang dùng website DEV. Tên giống nhau chứng minh điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Website DEV luôn tự chạy commit mới nhất của nhánh dev."
+        },
+        {
+          "id": "b",
+          "content": "Website DEV chắc chắn dùng chung dữ liệu với máy phát triển."
+        },
+        {
+          "id": "c",
+          "content": "Nhánh dev là môi trường DEV đang hoạt động."
+        },
+        {
+          "id": "d",
+          "content": "Có tên trùng nhau; cần bằng chứng triển khai để nối hai nơi với cùng revision."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Nhánh giữ lịch sử mã; quan hệ với môi trường chạy nằm trong cấu hình và bản ghi triển khai.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Môi trường phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/software-environments/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-01-q03",
+      "lessonId": "newbie-n09-software-environments",
+      "type": "SINGLE_CHOICE",
+      "content": "Ca LOGIN-6 chỉ được phép chạy tại TEST vào sau 09:00 với T-A17, lô Q7. Bạn đang mở DEV và T-A17 bị từ chối. Nên làm gì đầu tiên?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kiểm tra đúng địa chỉ TEST, tình trạng nạp Q7 và tài khoản đã cấp trước khi thử lại."
+        },
+        {
+          "id": "b",
+          "content": "Ghi lỗi cổng đăng nhập TEST vì tài khoản đã dùng ở DEV."
+        },
+        {
+          "id": "c",
+          "content": "Nhờ một người gửi mật khẩu của tài khoản DEV để dùng thay ở TEST."
+        },
+        {
+          "id": "d",
+          "content": "Chuyển sang PROD để loại trừ lỗi môi trường thử."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Thao tác hiện tại không đúng môi trường được giao. Khôi phục đúng điều kiện trước khi kết luận.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Môi trường phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/software-environments/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-01-q04",
+      "lessonId": "newbie-n09-software-environments",
+      "type": "SINGLE_CHOICE",
+      "content": "Tại TEST có thông báo lô tài khoản Q7 đang reset; tài khoản thử cũ không vào được. Điều nào nên xác minh trước khi quy lỗi login?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nhóm đã merge PR thanh toán chưa."
+        },
+        {
+          "id": "b",
+          "content": "Tài khoản có hoạt động ở PROD bằng email thật hay không."
+        },
+        {
+          "id": "c",
+          "content": "Lô dữ liệu đã được nạp lại và tài khoản đó còn có trong phạm vi thử không."
+        },
+        {
+          "id": "d",
+          "content": "Trình duyệt nào tự lưu nhiều cookie nhất."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Thông báo reset làm tình trạng dữ liệu trở thành điều kiện cần xác nhận; lỗi xác thực chưa được chứng minh.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Môi trường phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/software-environments/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-01-q05",
+      "lessonId": "newbie-n09-software-environments",
+      "type": "SINGLE_CHOICE",
+      "content": "Bên nghiệp vụ đến dùng cùng máy TEST buổi chiều để xác nhận luồng mua trước bàn giao. Nhận định nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Không thể gọi UAT vì server vẫn tên TEST."
+        },
+        {
+          "id": "b",
+          "content": "Có thể là UAT trên môi trường được chỉ định; UAT không nhất thiết là server riêng."
+        },
+        {
+          "id": "c",
+          "content": "Đội nghiệm thu phải dùng PROD thì kết quả mới có giá trị."
+        },
+        {
+          "id": "d",
+          "content": "Nếu là UAT thì không được dùng dữ liệu giả lập."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "UAT nói về hoạt động nghiệm thu; môi trường, thời điểm và dữ liệu tùy phân công.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Môi trường phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/software-environments/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-01-q06",
+      "lessonId": "newbie-n09-software-environments",
+      "type": "SINGLE_CHOICE",
+      "content": "Staging dùng cấu hình gần PROD, nhưng thanh toán kết nối sandbox thay vì dịch vụ thật. Phép so sánh đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nếu Staging giống giao diện thì toàn bộ dịch vụ phải giống PROD."
+        },
+        {
+          "id": "b",
+          "content": "Gọi sandbox chứng minh giao dịch đã trừ tiền thật."
+        },
+        {
+          "id": "c",
+          "content": "Bản dựng không có giá trị vì dịch vụ thay thế."
+        },
+        {
+          "id": "d",
+          "content": "Có thể kiểm tra luồng được cấp trên sandbox; không suy kết quả thanh toán thật chắc chắn giống."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Sandbox bảo vệ dữ liệu/giao dịch thật nhưng đặt giới hạn cho kết luận về môi trường production.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Môi trường phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/software-environments/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-01-q07",
+      "lessonId": "newbie-n09-software-environments",
+      "type": "SINGLE_CHOICE",
+      "content": "Một nơi Local chạy do người phát triển dựng trên máy, một nơi DEV tích hợp nhánh. Nơi nào phù hợp cho việc phối hợp đọc thay đổi giữa nhiều người theo mô tả?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Local luôn phù hợp hơn vì chạy bản mới nhất mà mọi người đều dùng."
+        },
+        {
+          "id": "b",
+          "content": "PROD, vì dữ liệu thật đại diện luồng tích hợp."
+        },
+        {
+          "id": "c",
+          "content": "DEV nếu đã có bản tích hợp và quyền truy cập được cấp."
+        },
+        {
+          "id": "d",
+          "content": "UAT là tên bắt buộc cho môi trường tích hợp."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Mục đích DEV trong ví dụ là tích hợp. Vẫn phải kiểm tra bản và quyền, tên không tự bảo đảm trạng thái.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Môi trường phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/software-environments/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-01-q08",
+      "lessonId": "newbie-n09-software-environments",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai nhóm dùng cùng URL TEST, ca sáng lô dữ liệu A, chiều UAT lô B. Bạn không tìm thấy lịch của lô B lúc sáng. Kết luận nào hợp lý?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cần xác minh lô dữ liệu của lượt thử; chưa có bằng chứng lỗi đồng bộ lịch."
+        },
+        {
+          "id": "b",
+          "content": "URL giống nhau đảm bảo lô B phải thấy vào mọi lúc."
+        },
+        {
+          "id": "c",
+          "content": "Lô B biến mất vì lịch đã xóa khỏi PROD."
+        },
+        {
+          "id": "d",
+          "content": "Không cần kiểm tra dữ liệu nếu URL là TEST."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Cùng điểm vào có thể khác dữ liệu theo lịch. Giữ kết luận trong điều kiện đã được cấp.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Môi trường phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/software-environments/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-01-q09",
+      "lessonId": "newbie-n09-software-environments",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai bản cùng nhãn cửa hàng 1.4.0 và cùng màn hình, một nơi làm đúng còn nơi kia không. So sánh nào có ích?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đối chiếu version và URL; nếu cùng 1.4.0 thì coi build và cấu hình đã tương đương."
+        },
+        {
+          "id": "b",
+          "content": "Đối chiếu build hoạt động, config, API, quyền, dữ liệu và thiết bị liên quan."
+        },
+        {
+          "id": "c",
+          "content": "Đối chiếu browser/device và coi hai vai trò thử là tương đương vì đều đăng nhập được."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ đối chiếu tên môi trường và tài khoản hiển thị; không cần biết bản chạy hay lô dữ liệu."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Nhãn không đủ xác định trạng thái. So bằng chứng được cho phép, không tự thay cấu hình.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Môi trường phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/software-environments/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-01-q10",
+      "lessonId": "newbie-n09-software-environments",
+      "type": "SINGLE_CHOICE",
+      "content": "Vì sao môi trường TEST không bắt buộc một máy vật lý riêng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mục đích và cách ly có thể thực hiện bằng cấu hình/dịch vụ/dữ liệu/quyền, không chỉ bằng máy."
+        },
+        {
+          "id": "b",
+          "content": "Nếu tên TEST và DEV khác nhau thì chắc chắn máy vật lý cũng tách."
+        },
+        {
+          "id": "c",
+          "content": "Vì website TEST là branch riêng, không cần xét dịch vụ hoặc dữ liệu."
+        },
+        {
+          "id": "d",
+          "content": "Tách URL là đủ để coi máy, dịch vụ và quyền của hai nơi đã độc lập."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Cách ly khái niệm không tương đương tách máy vật lý, cần xem cách bố trí thực tế.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Môi trường phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/software-environments/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

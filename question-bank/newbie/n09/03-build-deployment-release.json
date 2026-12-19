@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n09-03-q01",
+      "lessonId": "newbie-n09-build-deployment-release",
+      "type": "SINGLE_CHOICE",
+      "content": "Pipeline ghi tạo gói phần mềm 143 và tệp báo cáo kiểm thử. Gói dùng để đưa ứng dụng đi chạy được gọi gì trong ví dụ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Môi trường TEST vì cả hai đều là đầu ra."
+        },
+        {
+          "id": "b",
+          "content": "Phiên bản đang hoạt động bởi vì có gói."
+        },
+        {
+          "id": "c",
+          "content": "Hoạt động phát hành tới khách."
+        },
+        {
+          "id": "d",
+          "content": "Artifact triển khai gắn với build 143."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Artifact là đầu ra. Cả báo cáo có thể được lưu nhưng gói ứng dụng mới là đầu ra dùng triển khai ở đây.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xây dựng, triển khai và phát hành phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/build-deployment-release/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-03-q02",
+      "lessonId": "newbie-n09-build-deployment-release",
+      "type": "SINGLE_CHOICE",
+      "content": "PR #41 merge tại e7a019b, build 143 và CI đạt, triển khai 143 không hoàn tất; TEST báo active 142. Bước đúng khi được giao xác minh bản sửa?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Báo 143 chưa sửa vì vừa thử trên 142."
+        },
+        {
+          "id": "b",
+          "content": "Ghi TEST còn 142 và nhờ xác nhận 143 đang phục vụ trước khi retest."
+        },
+        {
+          "id": "c",
+          "content": "Coi CI xanh là bằng chứng đủ thay việc retest."
+        },
+        {
+          "id": "d",
+          "content": "Tự chạy một lượt triển khai mới để không phải chờ."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Không quan sát thấy bản sửa trong môi trường đang chạy 142; chọn bước xác nhận có thẩm quyền.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xây dựng, triển khai và phát hành phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/build-deployment-release/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-03-q03",
+      "lessonId": "newbie-n09-build-deployment-release",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai kiểm tra cấu hình chạy trên build 143 và đều đạt: kiểu dữ liệu, tính tổng cơ bản. Điều đó chứng minh gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Các kiểm tra thực sự đã chạy và đạt trên 143 theo phạm vi ghi."
+        },
+        {
+          "id": "b",
+          "content": "Mọi cách dùng voucher, đồng bộ và giao hàng chắc chắn đúng."
+        },
+        {
+          "id": "c",
+          "content": "Bản 143 đã phục vụ mọi khách hàng."
+        },
+        {
+          "id": "d",
+          "content": "Mọi môi trường đều dùng cùng config vì CI xanh."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Kết quả CI chỉ nói về kiểm tra đã chạy ở revision đó, không phải đủ mọi hành vi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xây dựng, triển khai và phát hành phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/build-deployment-release/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-03-q04",
+      "lessonId": "newbie-n09-build-deployment-release",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm tích hợp đều đặn, có kiểm tra tự động và giữ sẵn gói có thể phát hành. Người phụ trách vẫn quyết định khi nào đưa ra PROD. Khái niệm phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Continuous deployment, vì gói đạt kiểm tra và có thể đưa ra PROD dù vẫn chờ duyệt."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ CI vì quyết định thủ công làm cho mọi bước duy trì bản sẵn sàng không còn là delivery."
+        },
+        {
+          "id": "c",
+          "content": "Có CI và continuous delivery, không nhất thiết continuous deployment."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ có continuous deployment nếu trước đó đã promote gói qua Staging; không xét quyết định production."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Duy trì khả năng bàn giao khác với tự động đưa mọi thay đổi đạt điều kiện đến production.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xây dựng, triển khai và phát hành phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/build-deployment-release/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-03-q05",
+      "lessonId": "newbie-n09-build-deployment-release",
+      "type": "SINGLE_CHOICE",
+      "content": "Chính sách của đội là mọi thay đổi đạt kiểm tra và điều kiện tự động thì tự đến PROD. Khái niệm này nhấn mạnh gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Continuous deployment theo chính sách của dự án."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ CI vì người dùng chưa tự biết có thay đổi."
+        },
+        {
+          "id": "c",
+          "content": "Continuous delivery vì có bước duyệt thủ công trước khi đưa ra PROD."
+        },
+        {
+          "id": "d",
+          "content": "Tag chỉ đánh dấu revision nên không có triển khai."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Điểm phân biệt là đường đưa thay đổi đạt điều kiện vào production tự động.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xây dựng, triển khai và phát hành phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/build-deployment-release/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-03-q06",
+      "lessonId": "newbie-n09-build-deployment-release",
+      "type": "SINGLE_CHOICE",
+      "content": "Kiểm tra kiểu dữ liệu chạy trước đóng gói, kiểm tra trình duyệt chạy sau deploy ở nơi thử. Điều này có hợp lý không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ phù hợp nếu coi kiểm tra kiểu dữ liệu thuộc một quy trình khác với CI."
+        },
+        {
+          "id": "b",
+          "content": "Có thể; pipeline có nhiều thứ tự và cách kích hoạt tùy mục đích kiểm tra."
+        },
+        {
+          "id": "c",
+          "content": "Không; một lần deploy phải luôn chờ mọi kiểm tra trình duyệt hoàn tất kể cả ca cần nơi chạy."
+        },
+        {
+          "id": "d",
+          "content": "Có, và thứ tự này bắt buộc giữ cho mọi nhánh/đợt phát hành của mọi ứng dụng."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Thứ tự kỹ thuật phụ thuộc vào đầu vào cần cho kiểm tra, không phải một trình tự phổ quát.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xây dựng, triển khai và phát hành phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/build-deployment-release/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-03-q07",
+      "lessonId": "newbie-n09-build-deployment-release",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản 207 đã triển khai Staging chứa nút nhắc lịch; cờ chỉ bật cho Lễ tân. Tài khoản Người xem không thấy nút. Ghi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Báo tính năng chưa triển khai vì một vai trò không thấy nút dù đã xác nhận bản 207."
+        },
+        {
+          "id": "b",
+          "content": "Xem build 207 đã vào Staging là đủ để kỳ vọng mọi vai trò thấy nút."
+        },
+        {
+          "id": "c",
+          "content": "So thêm tài khoản cũng thuộc Người xem; nếu cả hai không thấy thì bỏ qua việc xác nhận phạm vi cờ."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm tra phạm vi cờ đã cấp; việc không thấy nút có thể khớp phạm vi mở."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Phân biệt có trong gói với được mở cho nhóm người dùng, không tự đổi quyền/cấu hình.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xây dựng, triển khai và phát hành phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/build-deployment-release/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-03-q08",
+      "lessonId": "newbie-n09-build-deployment-release",
+      "type": "SINGLE_CHOICE",
+      "content": "Ghi chú phát hành nói “đã thêm nhắc lịch”, nhưng môi trường và nhóm tài khoản thử chưa xác định. Có thể dùng ghi chú đó làm bằng chứng hành vi đang chạy không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có; tài liệu chứa tên tính năng nên mọi người phải thấy."
+        },
+        {
+          "id": "b",
+          "content": "Có nếu trước đó bất kỳ pipeline nào có một dấu xanh."
+        },
+        {
+          "id": "c",
+          "content": "Không; cần xác định phạm vi mở, bản hoạt động và quan sát thực tế."
+        },
+        {
+          "id": "d",
+          "content": "Không, vì ghi chú phát hành hoàn toàn không hữu ích."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Ghi chú cho biết điều đã được công bố, không thay dấu vết triển khai và hành vi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xây dựng, triển khai và phát hành phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/build-deployment-release/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-03-q09",
+      "lessonId": "newbie-n09-build-deployment-release",
+      "type": "SINGLE_CHOICE",
+      "content": "Deploy báo thành công cho web 143. API có lịch riêng, About hiện web 143. Nhận định nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có bằng chứng cho web 143; cần bằng chứng riêng nếu bản API ảnh hưởng ca thử."
+        },
+        {
+          "id": "b",
+          "content": "API chắc chắn cũng ở 143 vì UI đã nhận bản."
+        },
+        {
+          "id": "c",
+          "content": "Backend không liên quan nếu About có số 143."
+        },
+        {
+          "id": "d",
+          "content": "CART-27 chắc chắn đạt vì web đã deploy."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Các thành phần có thể triển khai độc lập. Có đúng web vẫn chưa phải bằng chứng đúng logic của cả luồng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xây dựng, triển khai và phát hành phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/build-deployment-release/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-03-q10",
+      "lessonId": "newbie-n09-build-deployment-release",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội cân nhắc quay về 142 sau khi 143 đã thay đổi dữ liệu. Nhận định an toàn?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ cần quay lại 142 là mọi dữ liệu tự về bản cũ."
+        },
+        {
+          "id": "b",
+          "content": "Nhờ đội xác nhận dữ liệu tương thích và phương án được duyệt; đổi gói không tự hoàn tác dữ liệu."
+        },
+        {
+          "id": "c",
+          "content": "Tester phải tự chạy rollback ngay để biết cách làm."
+        },
+        {
+          "id": "d",
+          "content": "Cứ thấy deploy lỗi là xác định đã rollback."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Rollback là việc được cấp quyền, cần bằng chứng và kế hoạch vì trạng thái dữ liệu có thể khác.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Xây dựng, triển khai và phát hành phần mềm",
+          "url": "/learn/newbie/software-environments-delivery/build-deployment-release/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

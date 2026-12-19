@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n09-04-q01",
+      "lessonId": "newbie-n09-system-state-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "About ở TEST hiện 1.4.0/build 142. Yêu cầu retest 1.4.0/build 143. Kết luận nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nhãn giống nhưng web build quan sát khác; cần xác nhận đúng 143 trước retest."
+        },
+        {
+          "id": "b",
+          "content": "Vì version giống nên hai build chắc chắn có cùng nội dung."
+        },
+        {
+          "id": "c",
+          "content": "API phải là build 142 vì About của web hiển thị số đó."
+        },
+        {
+          "id": "d",
+          "content": "Ghi lỗi version vì 1.4.0 không giống mã commit."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Version và build là hai dấu hiệu khác nhau; đọc đúng thành phần được báo.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát và xác định trạng thái hệ thống",
+          "url": "/learn/newbie/software-environments-delivery/system-state-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-04-q02",
+      "lessonId": "newbie-n09-system-state-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Trang ứng dụng không hiện build ID, đội chưa gửi bản ghi active. Ghi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tạm ghi build 143 dựa trên mốc build xanh dù chưa có bản ghi active."
+        },
+        {
+          "id": "b",
+          "content": "Dùng commit mới nhất trên dev làm bản đang chạy cho báo cáo."
+        },
+        {
+          "id": "c",
+          "content": "Chưa xác minh build đang chạy; hỏi bằng chứng đã lọc hoặc thông tin triển khai được cấp."
+        },
+        {
+          "id": "d",
+          "content": "Ghi version hiển thị đồng nghĩa xác định build và không mở câu hỏi thêm."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Không có dữ liệu định danh runtime thì nói chưa biết; dùng đầu mối được phép.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát và xác định trạng thái hệ thống",
+          "url": "/learn/newbie/software-environments-delivery/system-state-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-04-q03",
+      "lessonId": "newbie-n09-system-state-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Một phiên bản ghi giao diện 1.4.0/build 143 và chỉ cho biết endpoint API TEST. Phát biểu nào không suy diễn?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cùng tên TEST tức API và web cùng build 143."
+        },
+        {
+          "id": "b",
+          "content": "Giao diện 1.4.0 chứng minh database đã nạp lô mới."
+        },
+        {
+          "id": "c",
+          "content": "Endpoint TEST là bằng chứng cờ mở cho mọi vai trò."
+        },
+        {
+          "id": "d",
+          "content": "Biết build web, còn build API chưa biết vì endpoint không chỉ revision."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Mỗi thành phần có thể có lịch triển khai riêng. Địa chỉ chỉ xác định điểm kết nối đã quan sát.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát và xác định trạng thái hệ thống",
+          "url": "/learn/newbie/software-environments-delivery/system-state-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-04-q04",
+      "lessonId": "newbie-n09-system-state-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "TEST-A và TEST-B cùng artifact 143; bảng đã lọc ghi endpoint sandbox khác nhau. B báo dịch vụ chưa sẵn. Nên bàn giao thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Khẳng định endpoint sai là nguyên nhân chắc chắn."
+        },
+        {
+          "id": "b",
+          "content": "Ghi artifact giống, endpoint và kết quả khác; nhờ xác nhận trạng thái dịch vụ/dữ liệu vòng thử."
+        },
+        {
+          "id": "c",
+          "content": "Đổi thiết lập của B để kết quả giống A mà không xin phép."
+        },
+        {
+          "id": "d",
+          "content": "Bỏ endpoint khỏi báo cáo vì artifact giống nhau."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Khác biệt có thể liên quan nhưng quan hệ nhân quả cần bằng chứng; báo đúng quan sát và chọn bước được phép.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát và xác định trạng thái hệ thống",
+          "url": "/learn/newbie/software-environments-delivery/system-state-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-04-q05",
+      "lessonId": "newbie-n09-system-state-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng gắn base URL vào gói khi build. Một người đổi biến ở chỗ chạy và thấy UI vẫn gọi nơi cũ. Giải thích nào đúng phạm vi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mọi thay đổi runtime phải áp vào gói, nên chắc chắn máy chủ hỏng."
+        },
+        {
+          "id": "b",
+          "content": "Base URL chỉ là nhãn UI, không ảnh hưởng điểm gọi."
+        },
+        {
+          "id": "c",
+          "content": "Không thể có config lúc build nếu ứng dụng là web."
+        },
+        {
+          "id": "d",
+          "content": "Có thể URL đã gắn trong gói lúc dựng; cần xác nhận hợp đồng config trước khi quy lỗi."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Có nhiều cách cung cấp cấu hình. Mẫu được mô tả có thể cần thay đổi ở giai đoạn khác.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát và xác định trạng thái hệ thống",
+          "url": "/learn/newbie/software-environments-delivery/system-state-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-04-q06",
+      "lessonId": "newbie-n09-system-state-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Dòng web 10:13:22+07:00 có CX-17; dòng API 03:13:23Z cũng có CX-17. Ý nghĩa tốt nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "API diễn ra trước web khoảng bảy giờ nên không liên quan."
+        },
+        {
+          "id": "b",
+          "content": "Mã giống đủ chứng minh giá tổng đúng."
+        },
+        {
+          "id": "c",
+          "content": "Có mã tương quan chung và mốc chỉ cách khoảng một giây khi quy về cùng múi giờ."
+        },
+        {
+          "id": "d",
+          "content": "Web và API chạy cùng build vì log chung mã."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "03:13:23Z là 10:13:23 ICT; mã và mốc hỗ trợ nối quan sát, không chứng minh kết quả nghiệp vụ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát và xác định trạng thái hệ thống",
+          "url": "/learn/newbie/software-environments-delivery/system-state-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-04-q07",
+      "lessonId": "newbie-n09-system-state-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Cùng thời điểm có ERROR của CX-99, lượt đang phân tích là CX-17. Kết luận nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chưa đủ gắn ERROR CX-99 với CX-17 chỉ vì trùng thời gian."
+        },
+        {
+          "id": "b",
+          "content": "ERROR cùng giây là nguyên nhân chắc chắn của CX-17."
+        },
+        {
+          "id": "c",
+          "content": "Bỏ mã tương quan vì chỉ mức log mới quan trọng."
+        },
+        {
+          "id": "d",
+          "content": "CX-17 không lỗi nếu cùng giây không có ERROR riêng."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Cần căn cứ liên kết sự kiện và hành vi; mức và thời gian một mình không chứng minh nguyên nhân.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát và xác định trạng thái hệ thống",
+          "url": "/learn/newbie/software-environments-delivery/system-state-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-04-q08",
+      "lessonId": "newbie-n09-system-state-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Log CX-17 có INFO “đã nhận yêu cầu”. UI vẫn hiển thị tổng 65.000 thay vì 105.000. Đọc kết hợp thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "INFO chứng minh phép tính đúng."
+        },
+        {
+          "id": "b",
+          "content": "Đã có dấu vết nhận yêu cầu; vẫn có sai lệch hiển thị và chưa xác định tầng gây ra."
+        },
+        {
+          "id": "c",
+          "content": "Sai lệch UI chứng minh request chưa từng đến API."
+        },
+        {
+          "id": "d",
+          "content": "Nếu không có ERROR thì không được báo sai lệch."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "INFO về bước nhận không chứng minh các bước sau, và không phủ nhận quan sát UI.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát và xác định trạng thái hệ thống",
+          "url": "/learn/newbie/software-environments-delivery/system-state-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-04-q09",
+      "lessonId": "newbie-n09-system-state-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Quan sát cần bàn giao CART-27: TEST, A=2 B=1, web 142, chờ 143 và API build chưa biết. Nội dung nào đưa đúng giới hạn?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi chắc lỗi frontend vì web 142."
+        },
+        {
+          "id": "b",
+          "content": "Gửi token tài khoản để nhóm dò dữ liệu nhanh."
+        },
+        {
+          "id": "c",
+          "content": "Ghi giờ/múi giờ, môi trường, bản web, vai trò thử, dữ liệu, thực tế/kỳ vọng và API build chưa biết."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ đính kèm ảnh lỗi mà không ghi nơi hay bản."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Bằng chứng ngắn, có ngữ cảnh và điểm chưa xác minh giúp lặp lại; không đưa bí mật.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát và xác định trạng thái hệ thống",
+          "url": "/learn/newbie/software-environments-delivery/system-state-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n09-04-q10",
+      "lessonId": "newbie-n09-system-state-observation",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn cần thêm dấu vết dịch vụ nhưng không có quyền đọc log, chỉ biết giờ và mã thử CX-17. Sau khi ghi điều đã thấy nên làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nhờ đầu mối cung cấp trích xuất đã lọc cho CX-17 và mốc xác định."
+        },
+        {
+          "id": "b",
+          "content": "Nhờ đầu mối gửi tất cả ERROR quanh giờ thử mà không nêu mã tương quan."
+        },
+        {
+          "id": "c",
+          "content": "Báo nguyên nhân cụ thể dựa trên một cảnh báo chung vì chưa có log cùng lượt."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ nói chưa có log rồi coi không có bằng chứng nào khác ở lần thử."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Khai báo giới hạn và xin bằng chứng ít thông tin cần thiết; không vượt quyền hay dừng giúp đội chỉ vì thiếu log.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quan sát và xác định trạng thái hệ thống",
+          "url": "/learn/newbie/software-environments-delivery/system-state-observation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
