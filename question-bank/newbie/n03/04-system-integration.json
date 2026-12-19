@@ -23,9 +23,7 @@
           "content": "Khi trạng thái thanh toán chuyển thành Thành công."
         }
       ],
-      "correctAnswers": [
-        "d"
-      ],
+      "correctAnswers": ["d"],
       "explanation": "Quy tắc nêu sự kiện bắt đầu là thanh toán thành công, không phải lúc vào trang hoặc chờ.",
       "difficulty": "beginner",
       "references": [
@@ -53,24 +51,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Hệ thống thanh toán chắc chắn làm mất tiền."
+          "content": "Kết luận phần thanh toán bị lỗi vì đơn chưa đổi dù đã có kết quả thành công."
         },
         {
           "id": "b",
-          "content": "Tất cả các chức năng của cửa hàng đều ngừng."
+          "content": "Chờ 14:15 rồi bắt đầu tính hạn."
         },
         {
           "id": "c",
-          "content": "Đơn chưa xác nhận quá mốc 14:12 theo yêu cầu; cần ghi bằng chứng."
+          "content": "Ghi đơn vẫn Chờ lúc 14:13, đã qua hạn xác nhận 14:12."
         },
         {
           "id": "d",
-          "content": "Đơn vẫn đúng thời hạn vì đã thanh toán thành công."
+          "content": "Đánh dấu đạt vì đã xác nhận được bên thanh toán, dù trạng thái đơn chưa đổi."
         }
       ],
-      "correctAnswers": [
-        "c"
-      ],
+      "correctAnswers": ["c"],
       "explanation": "14:13 qua hạn 14:12. Đây là sai lệch của trạng thái đơn, không chứng minh nguyên nhân ở thanh toán.",
       "difficulty": "beginner",
       "references": [
@@ -85,7 +81,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -98,24 +94,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Ghi giao dịch chắc chắn bị từ chối vì không nhận thư."
+          "content": "Ghi đã thanh toán thành công và đóng kiểm tra vì đơn đã xác nhận."
         },
         {
           "id": "b",
-          "content": "Đổi trạng thái đơn sang Chờ bằng cách thanh toán lại."
+          "content": "Báo thanh toán lỗi vì thiếu email."
         },
         {
           "id": "c",
-          "content": "Ghi thiếu email và hai trạng thái đã thấy, rồi đối chiếu quy tắc và thời gian gửi."
+          "content": "Ghi thiếu thư, rồi so hai trạng thái với quy tắc gửi."
         },
         {
           "id": "d",
-          "content": "Kết luận chưa có đơn vì email không đến."
+          "content": "Ghi chưa tạo được đơn vì email là bằng chứng duy nhất người dùng nhận sau khi đặt."
         }
       ],
-      "correctAnswers": [
-        "c"
-      ],
+      "correctAnswers": ["c"],
       "explanation": "Thông báo, thanh toán và đơn hàng là các kết quả khác nhau. Thiếu một kết quả không tự nói được hai kết quả kia.",
       "difficulty": "beginner",
       "references": [
@@ -130,7 +124,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -143,24 +137,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Về được trang đơn có nghĩa mọi bên đã hoàn tất."
+          "content": "Khi quay về trang đơn thì trạng thái đơn đã đủ thay cho kết quả phía thanh toán."
         },
         {
           "id": "b",
-          "content": "Dịch vụ thanh toán và hệ thống đơn phối hợp, mỗi bên có thể có trạng thái riêng."
+          "content": "Thanh toán và đơn có thể giữ trạng thái riêng."
         },
         {
           "id": "c",
-          "content": "Dịch vụ bên ngoài phải dùng chung một màn hình với đơn."
+          "content": "Hai bên đang làm một việc nếu giao diện cho thấy cùng mã đơn."
         },
         {
           "id": "d",
-          "content": "Chỉ cần theo dõi email, không cần mã đơn."
+          "content": "Chỉ kiểm kết quả phía thanh toán."
         }
       ],
-      "correctAnswers": [
-        "b"
-      ],
+      "correctAnswers": ["b"],
       "explanation": "Hai hệ thống có thể phối hợp nhưng công việc và trạng thái không đồng nhất. Quay về màn hình không đủ để biết cả hai bên hoàn tất.",
       "difficulty": "beginner",
       "references": [
@@ -175,7 +167,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -188,24 +180,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Kết quả xác nhận của đơn."
+          "content": "Trạng thái đơn đã chuyển thành Đã xác nhận."
         },
         {
           "id": "b",
-          "content": "Việc người dùng đã mở email hay chưa."
+          "content": "Thanh toán báo thành công, dù đơn vẫn đang ở trạng thái Chờ."
         },
         {
           "id": "c",
-          "content": "Mức sáng của màn hình ở kho."
+          "content": "Thông báo xác nhận đã đến hộp thư của người nhận."
         },
         {
           "id": "d",
-          "content": "Tên nút bấm mà người dùng thấy."
+          "content": "Kho đã thấy đơn trong danh sách."
         }
       ],
-      "correctAnswers": [
-        "a"
-      ],
+      "correctAnswers": ["a"],
       "explanation": "Điều kiện được nêu là đơn xác nhận; các tín hiệu còn lại không được đặc tả là đầu vào cho bước giao.",
       "difficulty": "beginner",
       "references": [
@@ -220,7 +210,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -233,24 +223,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Ghi hai trạng thái và thời gian; hỏi lại ngưỡng chờ kỳ vọng."
+          "content": "Ghi trạng thái, thời gian và hỏi ngưỡng chờ."
         },
         {
           "id": "b",
-          "content": "Kết luận chắc chắn quá hạn vì ba phút luôn là lỗi."
+          "content": "Báo quá hạn vì đã qua ba phút."
         },
         {
           "id": "c",
-          "content": "Kết luận mọi bước đúng vì các trạng thái khác nhau là bình thường."
+          "content": "Đánh dấu đạt vì hai bên có thể ở trạng thái khác nhau trong thời gian xử lý."
         },
         {
           "id": "d",
-          "content": "Thực hiện thêm một thanh toán thật để phân biệt."
+          "content": "Chờ đến khi có email rồi dùng thời điểm gửi thư làm hạn xác nhận cho đơn."
         }
       ],
-      "correctAnswers": [
-        "a"
-      ],
+      "correctAnswers": ["a"],
       "explanation": "Chưa có ngưỡng để gọi quá hạn; ghi bằng chứng và làm rõ điều kiện thay vì đoán.",
       "difficulty": "beginner",
       "references": [
@@ -265,7 +253,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -278,24 +266,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Dùng thông báo DH-205 để chứng minh DH-204 đã gửi thư."
+          "content": "Ghép thư DH-205 theo giờ gần nhất."
         },
         {
           "id": "b",
-          "content": "Bỏ mã đơn vì các thời gian chỉ cách nhau một phút."
+          "content": "Ghép theo tài khoản và giờ phát sinh nếu cả hai đơn xuất hiện trong cùng danh sách."
         },
         {
           "id": "c",
-          "content": "Coi mọi thông báo gần giờ đều thuộc đơn đã xác nhận gần nhất."
+          "content": "Coi thư lúc 11:02 là kết quả của lượt xác nhận gần nhất, rồi lấy nó làm bằng chứng."
         },
         {
           "id": "d",
-          "content": "Tìm trạng thái thông báo của DH-204 trước khi nhận xét về luồng của đơn này."
+          "content": "Tìm thông báo mang mã DH-204, rồi đối chiếu với lần xác nhận đơn đó."
         }
       ],
-      "correctAnswers": [
-        "d"
-      ],
+      "correctAnswers": ["d"],
       "explanation": "Cùng mã đối tượng là điều kiện để nối trạng thái của các phần trong cùng một luồng.",
       "difficulty": "beginner",
       "references": [
@@ -310,7 +296,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   }

@@ -23,9 +23,7 @@
           "content": "Hiển thị nội dung ghi chú đang soạn."
         }
       ],
-      "correctAnswers": [
-        "a"
-      ],
+      "correctAnswers": ["a"],
       "explanation": "Hệ điều hành quản lý quyền đối với tài nguyên máy. Ba công việc còn lại là chức năng của ứng dụng ghi chú.",
       "difficulty": "beginner",
       "references": [
@@ -53,24 +51,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Hai bản phải có cùng thao tác vì thấy cùng dữ liệu."
+          "content": "Cùng danh sách cho thấy hai bản phải hỗ trợ đúng cùng bộ thao tác."
         },
         {
           "id": "b",
-          "content": "Hai bản luôn xử lý toàn bộ công việc ở cùng một thiết bị."
+          "content": "Cùng danh sách cho thấy hai bản đang dùng chung một bản cài đặt."
         },
         {
           "id": "c",
-          "content": "Bản web phải được cài lại mỗi khi bản mobile cập nhật."
+          "content": "Cùng danh sách cho thấy bản web chỉ đang hiển thị dữ liệu do mobile gửi sang."
         },
         {
           "id": "d",
-          "content": "Có thể là hai ứng dụng khách của cùng sản phẩm và dữ liệu dùng chung."
+          "content": "Có thể là hai ứng dụng khách dùng chung dữ liệu của một sản phẩm."
         }
       ],
-      "correctAnswers": [
-        "d"
-      ],
+      "correctAnswers": ["d"],
       "explanation": "Một sản phẩm có thể có nhiều ứng dụng khách cùng dùng dữ liệu nhưng cho phép thao tác khác nhau theo nền tảng.",
       "difficulty": "beginner",
       "references": [
@@ -85,7 +81,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -113,9 +109,7 @@
           "content": "Mở phiếu cũ có thể xử lý tại máy, còn gửi cần nơi nhận từ xa."
         }
       ],
-      "correctAnswers": [
-        "d"
-      ],
+      "correctAnswers": ["d"],
       "explanation": "Cần phân biệt dữ liệu đã có trên máy với hành động chuyển dữ liệu đến nơi nhận.",
       "difficulty": "beginner",
       "references": [
@@ -143,24 +137,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Ứng dụng đã chuyển thành phần mềm hệ thống vì dùng dữ liệu lưu trên máy."
+          "content": "Gửi được phiếu đang lưu dù bị ngắt mạng."
         },
         {
           "id": "b",
-          "content": "Mọi thao tác của ứng dụng đều hoạt động ngoại tuyến."
+          "content": "Đọc được phiếu chứng minh bản sao đang hiện vẫn khớp với dữ liệu trên máy chủ."
         },
         {
           "id": "c",
-          "content": "Tính năng xem bản đã lưu có thể hoạt động ngoại tuyến; chưa biết thao tác gửi có hoạt động không."
+          "content": "Xem phiếu đã lưu được khi ngắt mạng; chưa biết thao tác gửi có làm được không."
         },
         {
           "id": "d",
-          "content": "Dữ liệu trên màn hình chắc chắn là dữ liệu mới nhất từ máy chủ."
+          "content": "Ứng dụng đã lấy bản mới từ máy chủ vì giao diện không báo lỗi kết nối."
         }
       ],
-      "correctAnswers": [
-        "c"
-      ],
+      "correctAnswers": ["c"],
       "explanation": "Một phần của ứng dụng web có thể hoạt động ngoại tuyến. Kết quả này không chứng minh khả năng gửi hay mức độ cập nhật.",
       "difficulty": "beginner",
       "references": [
@@ -175,7 +167,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -188,24 +180,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Web bị lỗi vì không có nút quét giống mobile."
+          "content": "Báo thiếu chức năng vì người dùng trên web phải thực hiện thêm bước nhập mã."
         },
         {
           "id": "b",
-          "content": "Hai nền tảng cho nhập mã bằng cách khác nhau, phù hợp yêu cầu đã nêu."
+          "content": "Cả hai cách nhập đều phù hợp với yêu cầu của từng bản."
         },
         {
           "id": "c",
-          "content": "Thiết bị mobile bị lỗi vì dùng camera thay vì nhập tay."
+          "content": "Báo lỗi mobile vì không dùng ô nhập tay."
         },
         {
           "id": "d",
-          "content": "Không thể kiểm thử chéo vì hai bản không cùng kiểu nhập."
+          "content": "Chỉ ghi đạt trên mobile; không dùng cùng mã M07 để kiểm tra web được."
         }
       ],
-      "correctAnswers": [
-        "b"
-      ],
+      "correctAnswers": ["b"],
       "explanation": "Tiêu chí là hành vi đã quy định cho từng bản, không phải hai giao diện phải giống hệt nhau.",
       "difficulty": "beginner",
       "references": [
@@ -220,7 +210,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -229,29 +219,27 @@
       "id": "n03-01-q06",
       "lessonId": "newbie-n03-software-applications",
       "type": "SINGLE_CHOICE",
-      "content": "Bạn cần so việc gửi phiếu giữa bản web và mobile. Cách thiết lập nào giúp nhận ra khác biệt liên quan đến nền tảng rõ nhất?",
+      "content": "Gửi thành công sẽ đổi phiếu từ Chưa gửi sang Đã gửi. Khi so thao tác Gửi giữa web và mobile, cách chuẩn bị nào giữ được điều kiện ban đầu tương đương?",
       "options": [
         {
           "id": "a",
-          "content": "Dùng hai mức quyền tài khoản khác nhau và so thông báo."
+          "content": "Dùng lại một phiếu trên hai bản, gửi ở web trước rồi mở đúng phiếu đó ở mobile."
         },
         {
           "id": "b",
-          "content": "Dùng cùng tài khoản, mã phiếu và môi trường thử, ghi phiên bản từng bản."
+          "content": "Chuẩn bị hai phiếu thử cùng dữ liệu, đều Chưa gửi; giữ quyền và môi trường, ghi phiên bản từng bản."
         },
         {
           "id": "c",
-          "content": "Dùng hai mã phiếu khác nhau, không cần ghi phiên bản."
+          "content": "Chuẩn bị hai phiếu đều Chưa gửi, nhưng cho mỗi tài khoản một mức quyền để giống thực tế hơn."
         },
         {
           "id": "d",
-          "content": "So trang xác nhận mobile với một phiếu cũ đã lưu trên web."
+          "content": "Dùng cùng môi trường, so một lần gửi mới trên mobile với lượt xem lại phiếu đã gửi trên web."
         }
       ],
-      "correctAnswers": [
-        "b"
-      ],
-      "explanation": "Giữ đầu vào và môi trường nhất quán giúp giảm các nguyên nhân khác làm thay đổi kết quả.",
+      "correctAnswers": ["b"],
+      "explanation": "Lượt gửi đầu đã đổi trạng thái nên không dùng phiếu đó nguyên trạng cho lượt thứ hai. Hai phiếu thử tương đương từ cùng trạng thái Chưa gửi giúp tách ảnh hưởng của nền tảng khỏi dữ liệu, quyền và thứ tự thử.",
       "difficulty": "beginner",
       "references": [
         {
@@ -265,7 +253,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -278,24 +266,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Cách mở giống ứng dụng cài đặt; phải thử riêng việc nó có làm được ngoại tuyến hay không."
+          "content": "Chỉ biết cách mở; khả năng dùng ngoại tuyến cần thử riêng."
         },
         {
           "id": "b",
-          "content": "Mọi tác vụ của nó chạy tại máy và không cần kết nối."
+          "content": "Cho rằng mọi tác vụ đều dùng được khi mất mạng."
         },
         {
           "id": "c",
-          "content": "Nó không thể đồng bộ dữ liệu với bản web."
+          "content": "Có thể coi đây là bản khác sản phẩm, nên không cần kiểm tra khả năng đồng bộ."
         },
         {
           "id": "d",
-          "content": "Quyền camera của hệ điều hành không còn ảnh hưởng."
+          "content": "Vì chạy trong cửa sổ riêng, có thể thử camera mà không cần xét quyền hệ điều hành."
         }
       ],
-      "correctAnswers": [
-        "a"
-      ],
+      "correctAnswers": ["a"],
       "explanation": "Cài hoặc mở từ biểu tượng không xác định nơi xử lý dữ liệu hay khả năng hoạt động ngoại tuyến.",
       "difficulty": "beginner",
       "references": [
@@ -310,7 +296,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   }

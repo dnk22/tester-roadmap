@@ -8,7 +8,7 @@ order: 2
 status: "draft"
 locale: "vi"
 moduleId: "newbie-n03"
-version: 1
+version: 2
 estimatedMinutes: 8
 difficulty: "beginner"
 references:
@@ -49,6 +49,8 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 - **Cơ sở dữ liệu:** lưu dữ liệu các phòng và các lượt đã đặt, để sau đó có thể truy xuất lại.
 
 **Quy tắc nghiệp vụ** mô tả điều phải xảy ra, chẳng hạn “chỉ tạo lượt nếu phòng còn trống”. Đó không phải tên của một máy. Giao diện có thể dùng quy tắc để nhắc sớm, nhưng trạng thái chung vẫn phải được quyết định ở nơi có đủ thông tin về các lượt khác. Một công cụ đổi đơn vị không chia sẻ dữ liệu có thể làm mọi việc ngay trên thiết bị. Các vai trò dùng để hiểu trách nhiệm, không để đếm máy chủ.
+
+Một form báo “Thiếu giờ bắt đầu” trước khi bạn bấm **Đặt** chỉ cho biết cảnh báo xuất hiện sớm. Form có thể tự kiểm tra tại máy, hoặc nhận kết quả từ xa khi bạn chuyển sang ô khác. Từ thời điểm thông báo, chưa đủ căn cứ để nói phần nào đã kiểm tra. Nếu cần phân biệt, dùng quy tắc đã xác nhận trong tài liệu thử nghiệm hoặc đối chiếu với bằng chứng về lần trao đổi dữ liệu trên đúng lượt thử.
 
 ## Hai bằng chứng quanh một quy tắc
 

@@ -23,9 +23,7 @@
           "content": "Lịch sử phải hiện một dòng mỗi món, bất kể đặc tả."
         }
       ],
-      "correctAnswers": [
-        "c"
-      ],
+      "correctAnswers": ["c"],
       "explanation": "Đầu vào và quy tắc cho một số lượng lẫn tổng tiền kỳ vọng; chúng cần được đối chiếu trong kết quả.",
       "difficulty": "beginner",
       "references": [
@@ -53,24 +51,22 @@
       "options": [
         {
           "id": "a",
-          "content": "So hai dòng lại vì cùng nằm trên một tài khoản."
+          "content": "So DH-233 vì cùng tài khoản."
         },
         {
           "id": "b",
-          "content": "Mở đúng DH-232 trong lịch sử rồi đối chiếu cùng mã."
+          "content": "Mở đúng DH-232 trong lịch sử rồi so số lượng."
         },
         {
           "id": "c",
-          "content": "Tạo thêm một đơn ba món để kiểm tra thông báo."
+          "content": "Tải lại trang xác nhận, rồi dùng dòng mới nhất trong lịch sử thay cho mã cần kiểm."
         },
         {
           "id": "d",
-          "content": "Lấy mã có số lớn hơn làm đơn vừa tạo."
+          "content": "So lại thời điểm tạo trước và dùng dòng có thời gian gần nhất thay cho DH-232."
         }
       ],
-      "correctAnswers": [
-        "b"
-      ],
+      "correctAnswers": ["b"],
       "explanation": "Mã khác nhau có thể thuộc hai đối tượng khác nhau, nên chưa chứng minh sai lệch cho cùng một đơn.",
       "difficulty": "beginner",
       "references": [
@@ -85,7 +81,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -98,24 +94,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Bộ phận cơ sở dữ liệu chắc chắn đã ghi sai."
+          "content": "Bản ghi lưu sai số lượng."
         },
         {
           "id": "b",
-          "content": "Hai màn hình cho hai giá trị khác nhau của cùng mã đơn."
+          "content": "Hai màn hình hiển thị hai số lượng khác nhau cho cùng mã đơn."
         },
         {
           "id": "c",
-          "content": "Backend chắc chắn dùng quy tắc khác."
+          "content": "Quy tắc tính trong phần xử lý khác quy tắc trang xác nhận sử dụng."
         },
         {
           "id": "d",
-          "content": "Trang xác nhận chắc chắn đọc dữ liệu tạm."
+          "content": "Trang xác nhận đang đọc bản cũ, còn lịch sử là dữ liệu đúng."
         }
       ],
-      "correctAnswers": [
-        "b"
-      ],
+      "correctAnswers": ["b"],
       "explanation": "Đó là khác biệt quan sát được. Những nguyên nhân cụ thể vẫn là giả thuyết cần bằng chứng khác.",
       "difficulty": "beginner",
       "references": [
@@ -130,7 +124,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -143,24 +137,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Ghi mã, thời điểm và kiểm tra lại lịch sử đúng tài khoản trước khi thử đặt lại."
+          "content": "Ghi mã và giờ, rồi tra đúng tài khoản trước khi đặt lại."
         },
         {
           "id": "b",
-          "content": "Bấm Đặt liên tiếp đến khi lịch sử hiện đơn."
+          "content": "Làm mới rồi đặt lại ngay một lượt."
         },
         {
           "id": "c",
-          "content": "Tạo đơn có số lượng khác để xem lỗi biến mất không."
+          "content": "Chờ thêm rồi thử với số lượng khác để dễ nhận ra lượt thử trên lịch sử."
         },
         {
           "id": "d",
-          "content": "Ghi lỗi đơn bị xóa mà không đối chiếu thêm."
+          "content": "Coi thông báo đã tạo đơn là bằng chứng lịch sử chắc chắn sẽ đồng bộ sau."
         }
       ],
-      "correctAnswers": [
-        "a"
-      ],
+      "correctAnswers": ["a"],
       "explanation": "Không rõ kết quả ghi nhận nên kiểm tra trạng thái hiện tại trước khi lặp thao tác có thể tạo thêm đơn.",
       "difficulty": "beginner",
       "references": [
@@ -175,7 +167,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -203,9 +195,7 @@
           "content": "Mã sản phẩm và số lượng."
         }
       ],
-      "correctAnswers": [
-        "d"
-      ],
+      "correctAnswers": ["d"],
       "explanation": "Mã sản phẩm và số lượng là dữ liệu đầu vào; các mục còn lại xuất hiện từ quá trình xử lý hoặc hiển thị kết quả.",
       "difficulty": "beginner",
       "references": [
@@ -233,24 +223,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Báo lỗi chỉ vì ví dụ trong bài kiểm tra điều kiện trước khi ghi."
+          "content": "Báo sai thứ tự vì hệ thống giữ Chờ trước khi kiểm tra điều kiện."
         },
         {
           "id": "b",
-          "content": "Coi mọi đơn Chờ là đơn đã xác nhận."
+          "content": "Coi Chờ là đã xác nhận."
         },
         {
           "id": "c",
-          "content": "Bỏ qua bước xem lại vì trình tự khác ví dụ."
+          "content": "Chỉ thử đến trạng thái Chờ và không cần xác minh bước xử lý sau."
         },
         {
           "id": "d",
-          "content": "Dựa vào trình tự và kỳ vọng đã mô tả của ứng dụng này để kiểm tra."
+          "content": "Kiểm theo trình tự và kỳ vọng của ứng dụng này."
         }
       ],
-      "correctAnswers": [
-        "d"
-      ],
+      "correctAnswers": ["d"],
       "explanation": "Trình tự trong bài là minh họa; tiêu chí của sản phẩm thật mới quyết định thứ tự và trạng thái kỳ vọng.",
       "difficulty": "beginner",
       "references": [
@@ -265,7 +253,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -278,24 +266,22 @@
       "options": [
         {
           "id": "a",
-          "content": "Chỉ ghi số lượng đúng, vì đó là dữ liệu người dùng nhập."
+          "content": "Ghi mã và số lượng, rồi đánh dấu đạt vì hai màn khớp dữ liệu đã nhập."
         },
         {
           "id": "b",
-          "content": "Chỉ ghi tổng nhỏ hơn vì muốn tránh sai giá."
+          "content": "Chỉ lưu tổng thấp hơn."
         },
         {
           "id": "c",
-          "content": "Cùng mã đơn, ba món, tổng tiền ở từng màn hình và thời điểm quan sát."
+          "content": "Ghi cùng mã, số lượng, hai tổng tiền và thời điểm."
         },
         {
           "id": "d",
-          "content": "Chỉ ghi “luồng đặt hàng lỗi” để đội xử lý tự tìm."
+          "content": "Ghi mã và tổng trên màn xác nhận; sau đó báo màn lịch sử đang sai giá."
         }
       ],
-      "correctAnswers": [
-        "c"
-      ],
+      "correctAnswers": ["c"],
       "explanation": "Cùng mã, các giá trị và thời điểm giúp tái hiện khác biệt cụ thể, kể cả khi số lượng không đổi.",
       "difficulty": "beginner",
       "references": [
@@ -310,7 +296,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   }
