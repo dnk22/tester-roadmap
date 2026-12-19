@@ -11,6 +11,7 @@ on:
       - "website/**"
       - "question-bank/**"
       - ".github/workflows/database-ci.yml"
+      - ".github/workflows/content-publication.yml"
   push:
     branches: [main, dev]
     paths: *database_paths

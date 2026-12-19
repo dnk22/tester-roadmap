@@ -111,6 +111,7 @@ export async function importQuestionBank({
     target,
     ...summarize(plan, questions.length),
     beforeRevision: current.state.questionBankRevision,
+    contentDigest: current.state.contentDigest,
     planFingerprint,
   };
 

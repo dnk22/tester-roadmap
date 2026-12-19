@@ -23,6 +23,21 @@ function modulePlan({ current, manifest, questions, sourceRevision, target }) {
       .filter(({ moduleId }) => moduleId === module?.id)
       .map(({ id }) => id),
   );
+  // Select the bank-only lane only after proving an identical registry.
+  // Mixed changes and a drifted registry must never fall back to bank import.
+  const registryOnly = !module
+    ? createPublicationPlan({
+        current,
+        manifest,
+        sourceRevision,
+        target,
+        initialize: false,
+        questions: [],
+      })
+    : null;
+  const bankOnly =
+    registryOnly?.review.kind === "CODE_ONLY" &&
+    registryOnly.review.rows.length === 0;
   const oldQuestions = new Map(
     current.questions.map((item) => [item.id, item]),
   );
@@ -39,7 +54,11 @@ function modulePlan({ current, manifest, questions, sourceRevision, target }) {
         throw new Error("PUBLICATION_PARTIAL_OR_UNEXPECTED_MODULE");
       scoped.push(question);
     } else if (!previous || fingerprint(previous) !== fingerprint(question)) {
-      throw new Error("PUBLICATION_UNRELATED_BANK_DRIFT");
+      throw new Error(
+        bankOnly
+          ? "PUBLICATION_BANK_ONLY_REQUIRED"
+          : "PUBLICATION_UNRELATED_BANK_DRIFT",
+      );
     }
   }
   if (

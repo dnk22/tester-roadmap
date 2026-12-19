@@ -1,6 +1,6 @@
 import { parseFrontmatter } from "@astrojs/markdown-remark";
 import { execFileSync } from "node:child_process";
-import { glob, readFile } from "node:fs/promises";
+import { glob, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { allowDraftVisibility } from "../../src/features/content/contentVisibility.ts";
@@ -61,7 +61,8 @@ function getSourceRevision(root) {
   );
 }
 
-export function canonicalInput() {
+export function canonicalInput(authConfig = null) {
+  let devProof;
   return {
     name: "testerlab:canonical-input",
     hooks: {
@@ -101,6 +102,20 @@ export function canonicalInput() {
           includeDrafts,
         });
         logger.info("Canonical manifest digest " + site.manifest.contentDigest);
+        // site.manifest is the release projection even when DEV renders Draft previews.
+        devProof =
+          command === "build" &&
+          process.env.VERCEL === "1" &&
+          process.env.VERCEL_ENV === "preview" &&
+          process.env.VERCEL_GIT_COMMIT_REF === "dev" &&
+          process.env.VERCEL_GIT_COMMIT_SHA === revision &&
+          authConfig?.url === "https://chqshdbntttxzrahlcma.supabase.co"
+            ? {
+                sourceRevision: revision,
+                contentDigest: site.manifest.contentDigest,
+                projectRef: "chqshdbntttxzrahlcma",
+              }
+            : undefined;
 
         // All statuses are validated. Only bodies eligible in this environment
         // reach Vite. A broad lazy glob still emits hidden MDX islands.
@@ -153,6 +168,13 @@ export function canonicalInput() {
             ],
           },
         });
+      },
+      "astro:build:done": async ({ dir }) => {
+        if (devProof)
+          await writeFile(
+            new URL("dev-publication.json", dir),
+            JSON.stringify(devProof),
+          );
       },
     },
   };

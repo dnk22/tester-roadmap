@@ -203,7 +203,7 @@ test("partial registry cannot be silently repaired", async () => {
   };
   await assert.rejects(
     f.run({ query: async () => partial }),
-    /UNRELATED_BANK_DRIFT/u,
+    /active database registry differs/u,
   );
   assert.ok(!f.calls.includes("apply"));
 });
@@ -242,6 +242,18 @@ test("a reviewed PROD plan cannot be applied to a different project", async () =
       expectedPlan: first.planFingerprint,
     }),
     /STALE_PLAN/u,
+  );
+  assert.ok(!f.calls.includes("apply"));
+});
+
+test("bank-only lane is explicit only for an identical registry", async () => {
+  const f = fixture();
+  await assert.rejects(
+    f.run({
+      manifest: release(revision),
+      questions: [bankQuestion({ version: 2 })],
+    }),
+    /^Error: PUBLICATION_BANK_ONLY_REQUIRED$/u,
   );
   assert.ok(!f.calls.includes("apply"));
 });

@@ -164,6 +164,9 @@ export function decodeSummary(stdout, revision, type) {
     beforeRevision,
     revision: summary.revision,
     planFingerprint,
+    ...(hash.test(summary.contentDigest ?? "")
+      ? { contentDigest: summary.contentDigest }
+      : {}),
     ...(status === "DRY_RUN" ? { plannedRevision } : {}),
     ...Object.fromEntries(countKeys.map((key) => [key, summary[key]])),
   };
