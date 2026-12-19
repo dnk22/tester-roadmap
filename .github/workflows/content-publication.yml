@@ -42,6 +42,7 @@ jobs:
     timeout-minutes: 38
     outputs:
       eligible: ${{ steps.admission.outputs.eligible }}
+      plan_only: ${{ steps.pilot.outputs.plan_only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -52,6 +53,17 @@ jobs:
         with:
           node-version-file: website/.node-version
           package-manager-cache: false
+      - name: Pin the repository pilot mode before loading the DEV environment
+        id: pilot
+        env:
+          PLAN_ONLY: ${{ vars.TESTERLAB_DEV_PUBLICATION_PLAN_ONLY }}
+        run: |
+          set -euo pipefail
+          case "$PLAN_ONLY" in
+            true) printf 'plan_only=true\n' >> "$GITHUB_OUTPUT" ;;
+            ""|false) printf 'plan_only=false\n' >> "$GITHUB_OUTPUT" ;;
+            *) echo 'Invalid DEV publication pilot flag.' >&2; exit 1 ;;
+          esac
       - name: Wait for exact CI and verify protected PO-merged DEV source
         id: admission
         env:
@@ -71,6 +83,8 @@ jobs:
     needs: preflight
     if: >-
       needs.preflight.outputs.eligible == 'true' &&
+      (needs.preflight.outputs.plan_only == 'true' ||
+       needs.preflight.outputs.plan_only == 'false') &&
       github.repository == 'dnk22/tester-roadmap' &&
       github.ref == 'refs/heads/dev' &&
       github.run_attempt == '1'
@@ -107,7 +121,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ inputs.mode || 'apply' }}
-          TESTERLAB_DEV_PUBLICATION_PLAN_ONLY: ${{ vars.TESTERLAB_DEV_PUBLICATION_PLAN_ONLY }}
+          TESTERLAB_DEV_PUBLICATION_PLAN_ONLY: ${{ needs.preflight.outputs.plan_only }}
           REQUESTED_REVISION: ${{ inputs.revision || github.sha }}
           SUPABASE_DEV_DB_URL: ${{ secrets.SUPABASE_DEV_DB_URL }}
           SUPABASE_DEV_POOLER_HOST: ${{ vars.SUPABASE_DEV_POOLER_HOST }}
