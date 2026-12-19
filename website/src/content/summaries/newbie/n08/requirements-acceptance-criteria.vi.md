@@ -18,7 +18,7 @@ R1: giỏ ban đầu rỗng; A 40.000 ₫, tồn 3; B 25.000 ₫, tồn 5; tổn
 
 ## Hỏi đúng điều thiếu
 
-R1 không nói cộng voucher: hỏi BA và người có quyền chốt chính sách. Nếu được hủy đến đúng 24 giờ trước hẹn 10:00 thứ Ba, 10:00 thứ Hai được phép, 10:01 không. Nếu tài liệu chỉ nói “trước giờ hẹn”, hỏi mốc và điều kiện tại đúng mốc. AC đã đạt không chứng minh các tình huống khác đều được bao phủ.
+R1 không nói cộng voucher: hỏi BA và người có quyền chốt chính sách. Nếu được hủy khi còn ít nhất 24 giờ trước hẹn 10:00 thứ Ba, 10:00 thứ Hai được phép, 10:01 không. Nếu tài liệu chỉ nói “trước giờ hẹn”, hỏi mốc và điều kiện tại đúng mốc. AC đã đạt không chứng minh các tình huống khác đều được bao phủ.
 
 ## Tài liệu tham khảo
 

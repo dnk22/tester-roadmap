@@ -49,7 +49,8 @@ Dự án bán hàng giả lập dùng phân cấp minh họa dưới đây. Nhá
 - **SHOP-1** Mua hàng trực tuyến
   - **F10** Giỏ hàng
     - **GI-12** Người mua thêm nhiều mã
-      - **T11** Dựng ô nhập lượng; **T11a** chỉnh nhãn bên trong T11.
+      - **T11** Dựng ô nhập lượng.
+        - **T11a** Chỉnh nhãn của T11.
       - **T12** Kết nối dữ liệu giá và tồn.
   - **F20** Thanh toán
     - **PAY-20** Người mua thanh toán bằng thẻ.
@@ -83,9 +84,9 @@ Trong ví dụ Jira, phân cấp mặc định có Epic, nhóm phiếu chuẩn n
 ## Đọc một phiếu theo trình tự hữu ích
 
 1. Tìm mô tả kể cả liên kết tới AC hoặc bản thử, để xác định phạm vi hành vi.
-2. Đọc **Reporter** (người đưa vấn đề vào hệ thống) để hỏi lại bối cảnh quan sát; đọc **Assignee** (đầu mối chịu theo dõi/xử lý theo quy trình nhóm) để hỏi bước tiếp theo. Đừng gán trách nhiệm gây lỗi theo tên gắn trên thẻ.
+2. Đọc **Reporter** (người đưa vấn đề vào hệ thống) để hỏi lại bối cảnh quan sát; đọc **Assignee** (đầu mối chịu theo dõi/xử lý theo quy trình nhóm) để hỏi bước tiếp theo. Hai trường có thể là cùng một người nếu nhóm phân công như vậy; đừng gán trách nhiệm gây lỗi theo tên gắn trên thẻ.
 3. Đọc liên kết: phiếu con giúp hiểu một phần công việc; “relates to” chỉ nói liên quan; “blocked by” cùng ghi chú hiện hành mới cho thấy phụ thuộc nào cần kiểm tra.
-4. Xác nhận theo bằng chứng: **To Do** chưa bắt đầu theo bảng, **In Progress** đang xử lý, **Done** đáp ứng điều kiện của quy trình đối với chính phiếu đó. Không suy ra đã kiểm thử tất cả, đã được chấp nhận hay đã phát hành nếu chưa có bằng chứng.
+4. Xác nhận theo bằng chứng: **To Do** chưa bắt đầu theo bảng, **In Progress** đang xử lý, **Done** ghi nhận phiếu đã hoàn tất theo quy trình của nhóm. Cần xem bằng chứng nếu muốn xác minh điều kiện thực sự đã đạt. Không suy ra đã kiểm thử tất cả, đã được chấp nhận hay đã phát hành nếu chưa có bằng chứng.
 
 **Chuyển bối cảnh sang đặt lịch:** Phiếu “Gửi email nhắc lịch” cần mẫu email đã duyệt. Mẫu đã duyệt hôm qua có nghĩa quan hệ vẫn tồn tại nhưng không còn chặn. Nếu máy chủ gửi email giả lập đang dừng, ghi phần gửi chưa kiểm tra được và hỏi đầu mối môi trường; vẫn có thể đọc nội dung mẫu. Không đổi toàn bộ story thành “lỗi chức năng” khi chưa có lần gửi quan sát được.
 

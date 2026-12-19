@@ -391,7 +391,7 @@
       "id": "n08-02-q10",
       "lessonId": "newbie-n08-requirements-acceptance-criteria",
       "type": "SINGLE_CHOICE",
-      "content": "Hẹn 10:00 thứ Ba, cùng múi giờ. Chính sách thử cho hủy đến và bao gồm đúng 24 giờ trước. Trường hợp nào được phép theo điều kiện nêu?",
+      "content": "Hẹn 10:00 thứ Ba, cùng múi giờ. Chính sách thử cho hủy khi còn ít nhất 24 giờ trước. Trường hợp nào được phép theo điều kiện nêu?",
       "options": [
         {
           "id": "a",
