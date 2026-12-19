@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n07-02-q01",
+      "lessonId": "newbie-n07-traditional-development-models",
+      "type": "SINGLE_CHOICE",
+      "content": "Dự án làm báo cáo có bộ quy tắc ổn định và đội nhận cần biết bản tài liệu nào dùng để thiết kế. Giá trị của mốc bàn giao kiểu tuần tự là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bảo đảm sẽ không có lỗi sau khi giao."
+        },
+        {
+          "id": "b",
+          "content": "Thay cho việc xem báo cáo có đáp ứng yêu cầu."
+        },
+        {
+          "id": "c",
+          "content": "Làm rõ đầu ra và phiên bản làm căn cứ để chặng sau sử dụng."
+        },
+        {
+          "id": "d",
+          "content": "Loại bỏ hoàn toàn khả năng đổi nhu cầu."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Mốc rõ hỗ trợ theo dõi và phối hợp; không bảo đảm chất lượng hoặc ổn định tuyệt đối.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các mô hình phát triển phần mềm truyền thống",
+          "url": "/learn/newbie/software-development-lifecycle/traditional-development-models/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-02-q02",
+      "lessonId": "newbie-n07-traditional-development-models",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm vẽ mô hình Waterfall để nói về trình tự các chặng. Một đồng nghiệp bảo tester không được đọc yêu cầu trước khi lập trình xong. Nhận xét nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sơ đồ tuần tự không cấm tester làm rõ tài liệu sớm."
+        },
+        {
+          "id": "b",
+          "content": "Đúng, mọi hoạt động kiểm thử đều cần bản chạy."
+        },
+        {
+          "id": "c",
+          "content": "Đúng, đọc yêu cầu sớm biến mô hình thành Scrum."
+        },
+        {
+          "id": "d",
+          "content": "Sai vì mô hình tuần tự luôn buộc triển khai theo Sprint."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Có thể xem xét yêu cầu và lập kế hoạch bằng chứng trước khi thực thi trên phần mềm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các mô hình phát triển phần mềm truyền thống",
+          "url": "/learn/newbie/software-development-lifecycle/traditional-development-models/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-02-q03",
+      "lessonId": "newbie-n07-traditional-development-models",
+      "type": "SINGLE_CHOICE",
+      "content": "V-Model dùng đường liên hệ giữa yêu cầu và một kiểm tra ở nhánh còn lại. Đường đó giúp trả lời gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai việc phải thực hiện cùng một ngày?"
+        },
+        {
+          "id": "b",
+          "content": "Ai sẽ được giao mọi việc trên cả hai nhánh?"
+        },
+        {
+          "id": "c",
+          "content": "Khoảng thời gian mỗi yêu cầu tồn tại là bao lâu?"
+        },
+        {
+          "id": "d",
+          "content": "Bằng chứng kiểm tra này dựa trên mục tiêu hay đầu ra nào?"
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Điểm chính là sự tương ứng về mục đích. Không suy ra lịch hay cơ cấu đội từ sơ đồ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các mô hình phát triển phần mềm truyền thống",
+          "url": "/learn/newbie/software-development-lifecycle/traditional-development-models/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-02-q04",
+      "lessonId": "newbie-n07-traditional-development-models",
+      "type": "SINGLE_CHOICE",
+      "content": "Yêu cầu nói báo cáo xuất đúng chi nhánh người dùng chọn. Theo logic đối chiếu của V-Model, bằng chứng nào bám sát nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Số người tham dự buổi thảo luận thiết kế."
+        },
+        {
+          "id": "b",
+          "content": "Báo cáo xuất từ bản thử chứa đúng dữ liệu chi nhánh được chọn."
+        },
+        {
+          "id": "c",
+          "content": "Giao diện chọn chi nhánh có màu giống mẫu thương hiệu."
+        },
+        {
+          "id": "d",
+          "content": "Đã tạo một tệp với tên dễ đọc."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Bằng chứng cần trả lời yêu cầu cụ thể về phạm vi dữ liệu, không chỉ cho thấy đã tạo tệp.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các mô hình phát triển phần mềm truyền thống",
+          "url": "/learn/newbie/software-development-lifecycle/traditional-development-models/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-02-q05",
+      "lessonId": "newbie-n07-traditional-development-models",
+      "type": "SINGLE_CHOICE",
+      "content": "Thiết kế nói màn hình chuyển lựa chọn Bắc sang phần tạo báo cáo. Điều muốn kiểm tra theo thiết kế là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mọi khách hàng đều muốn chọn Bắc."
+        },
+        {
+          "id": "b",
+          "content": "Số lượng tài liệu của dự án đủ nhiều."
+        },
+        {
+          "id": "c",
+          "content": "Nhóm có hoàn tất phần họp đánh giá hay không."
+        },
+        {
+          "id": "d",
+          "content": "Các phần phối hợp giữ đúng lựa chọn Bắc qua luồng."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Đối chiếu hành vi phối hợp với đầu ra thiết kế đã nêu, không đánh giá ý thích người dùng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các mô hình phát triển phần mềm truyền thống",
+          "url": "/learn/newbie/software-development-lifecycle/traditional-development-models/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-02-q06",
+      "lessonId": "newbie-n07-traditional-development-models",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản chạy chưa tồn tại nhưng nhóm thống nhất tiêu chí: xuất từ Bắc không được lẫn Nam. Có thể báo nội dung nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đã chuẩn bị tiêu chí; chưa thực thi kiểm tra kết quả xuất."
+        },
+        {
+          "id": "b",
+          "content": "Xuất Bắc đã được chứng minh không lẫn Nam."
+        },
+        {
+          "id": "c",
+          "content": "Không thể chuẩn bị kiểm thử khi chưa có phần mềm."
+        },
+        {
+          "id": "d",
+          "content": "Tiêu chí này biến mọi kiểm tra thành kiểm tra đã hoàn tất."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Chuẩn bị và thực thi là hai trạng thái khác nhau. Phải có bản chạy để quan sát đầu ra thật.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các mô hình phát triển phần mềm truyền thống",
+          "url": "/learn/newbie/software-development-lifecycle/traditional-development-models/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-02-q07",
+      "lessonId": "newbie-n07-traditional-development-models",
+      "type": "SINGLE_CHOICE",
+      "content": "R1 chỉ xuất chi nhánh đang chọn; R2 thêm phạm vi được phép. Khi R2 có hiệu lực, làm gì với phạm vi kiểm tra?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ thay tên nút trong báo cáo, không xem dữ liệu."
+        },
+        {
+          "id": "b",
+          "content": "Gán R2 hồi tố vào mọi bằng chứng của R1."
+        },
+        {
+          "id": "c",
+          "content": "Xem lại quyền, tập dữ liệu, tùy chọn mới và thao tác R1 còn được giữ."
+        },
+        {
+          "id": "d",
+          "content": "Bỏ toàn bộ ca đang chạy vì mọi phần đều bị đổi."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Đánh giá phần bị ảnh hưởng và phần cũ phải giữ, không gán quy tắc mới cho bản trước.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các mô hình phát triển phần mềm truyền thống",
+          "url": "/learn/newbie/software-development-lifecycle/traditional-development-models/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-02-q08",
+      "lessonId": "newbie-n07-traditional-development-models",
+      "type": "SINGLE_CHOICE",
+      "content": "Nếu một giả định phát hiện sai chỉ sau khi đa số tài liệu và phần mềm đã dựa vào nó, rủi ro chính là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mọi dự án phải hủy ngay."
+        },
+        {
+          "id": "b",
+          "content": "Phải đánh giá và có thể sửa nhiều đầu ra liên quan."
+        },
+        {
+          "id": "c",
+          "content": "Bằng chứng trước khi đổi chắc chắn không còn giá trị lịch sử."
+        },
+        {
+          "id": "d",
+          "content": "Mốc bàn giao tự động ngăn sửa yêu cầu."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Giả định sai muộn có thể lan qua nhiều phần; xem phạm vi tác động trước khi quyết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các mô hình phát triển phần mềm truyền thống",
+          "url": "/learn/newbie/software-development-lifecycle/traditional-development-models/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-02-q09",
+      "lessonId": "newbie-n07-traditional-development-models",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai đội cùng nói dùng V-Model nhưng bố trí các lần đọc yêu cầu và chạy kiểm tra khác nhau. Có mâu thuẫn bắt buộc không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có; V-Model yêu cầu mọi nhóm dùng cùng thời khóa biểu."
+        },
+        {
+          "id": "b",
+          "content": "Có; khác lịch tức không thể có tương ứng bằng chứng."
+        },
+        {
+          "id": "c",
+          "content": "Không; mô hình ở mức cao không tự quy định lịch và cách tổ chức giống hệt."
+        },
+        {
+          "id": "d",
+          "content": "Không vì V-Model không cần liên kết đầu ra và kiểm tra."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Có thể cùng áp dụng nguyên tắc tương ứng nhưng triển khai khác bối cảnh.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các mô hình phát triển phần mềm truyền thống",
+          "url": "/learn/newbie/software-development-lifecycle/traditional-development-models/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-02-q10",
+      "lessonId": "newbie-n07-traditional-development-models",
+      "type": "SINGLE_CHOICE",
+      "content": "Một hồ sơ dự án có cả mốc chốt yêu cầu và danh sách kiểm tra gắn thiết kế. Cách đọc nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ có một trong hai thực hành được tồn tại ở dự án."
+        },
+        {
+          "id": "b",
+          "content": "Có danh sách nối thiết kế thì không cần đối chiếu kết quả thật."
+        },
+        {
+          "id": "c",
+          "content": "Mốc chốt yêu cầu tự làm mọi phép thử đạt."
+        },
+        {
+          "id": "d",
+          "content": "Mốc nói về trật tự/bàn giao; liên kết thiết kế nói về cơ sở của kiểm tra."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Hai cách nhìn bổ sung nhau và không thay thế bằng chứng chất lượng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các mô hình phát triển phần mềm truyền thống",
+          "url": "/learn/newbie/software-development-lifecycle/traditional-development-models/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

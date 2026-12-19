@@ -1,0 +1,80 @@
+---
+kind: "lesson"
+id: "newbie-n07-sdlc"
+slug: "sdlc"
+title: "Vòng đời phát triển phần mềm (SDLC)"
+description: "Đọc các hoạt động phát triển phần mềm qua một thay đổi phí giao hàng."
+order: 1
+moduleId: "newbie-n07"
+version: 1
+estimatedMinutes: 12
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "ISTQB CTFL v4.0.1: Vòng đời phát triển và kiểm thử"
+    provider: "ISTQB"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=25"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+  - title: "Winston W. Royce: Managing the Development of Large Software Systems"
+    provider: "IEEE WESCON"
+    url: "https://holub.com/goodies/royce.waterfall.pdf"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-19"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi">
+
+- Giải thích SDLC và phân biệt hoạt động với một chặng lịch cố định.
+- Nối nhu cầu, yêu cầu, thiết kế, phần mềm, bằng chứng và phản hồi.
+- Nhận diện lúc tester có thể đóng góp trước và sau khi có bản chạy.
+
+</LearningBlock>
+
+## Một nhu cầu chưa phải là một yêu cầu hoàn chỉnh
+
+**Vòng đời phát triển phần mềm (Software Development Life Cycle, SDLC)** là cách nhìn toàn bộ công việc từ khi có nhu cầu đến khi phần mềm được xây dựng, đưa vào dùng và duy trì. **Mô hình SDLC** là cách biểu diễn ở mức cao cách các hoạt động liên hệ, lặp lại hoặc được tổ chức. Bảng công việc của một nhóm là cách tổ chức thực tế, không phải định nghĩa của SDLC.
+
+Giả sử khách bỏ giỏ vì chỉ biết phí giao hàng khi bấm đặt. Đây là tín hiệu về nhu cầu. Nhóm thống nhất một yêu cầu thử: “Sau khi khách chọn khu vực, giỏ hiện phí 25.000 ₫ cho khu A trước nút Đặt đơn. Nếu chưa chọn, hiện ‘Chọn khu vực để xem phí’, không hiện 0 ₫”. Giải pháp có thể được thiết kế nhiều cách; yêu cầu nói **điều khách cần thấy**, không tự quyết định **hệ thống phải lập trình ra sao**.
+
+## Đọc mục đích và thứ nhóm để lại
+
+Bảng dưới là một ví dụ theo cùng tính năng, không phải sáu bước ai cũng phải chờ lần lượt.
+
+| Hoạt động           | Đầu vào quan trọng                                              | Đầu ra minh họa                                                                              |
+| ------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Làm rõ yêu cầu      | Vấn đề của khách, giới hạn giao hàng, quy tắc phí.              | Hành vi đã thống nhất: khi chưa chọn thì nhắc chọn, khi chọn A thì hiện 25.000 ₫.            |
+| Thiết kế            | Hành vi mong đợi và hệ thống đang có.                           | Mẫu màn hình và cách giỏ nhận phí từ dịch vụ tính phí.                                       |
+| Phát triển          | Thiết kế, quy tắc, những phần dùng lại.                         | Bản chạy minh họa G07 với phần thay đổi.                                                     |
+| Kiểm thử            | Yêu cầu phiên bản đã chốt, bản chạy hoặc tài liệu, dữ liệu thử. | Bằng chứng “chưa chọn khu vực vẫn hiện 0 ₫ trên G07”, có điều kiện và mốc kiểm tra.          |
+| Triển khai          | Bản được chọn và điều kiện đưa vào nơi sử dụng.                 | Phiên bản đã được đưa lên môi trường đích; chưa tự chứng minh tính năng đã mở cho mọi khách. |
+| Vận hành và bảo trì | Phản hồi, sự cố và nhu cầu mới sau khi sử dụng.                 | Ghi nhận khách ở vùng mới chưa thấy phí, xét thay đổi cho lần tiếp theo.                     |
+
+**Đầu ra** trong bảng là sản phẩm công việc dùng để nối các hoạt động, không phải lúc nào cũng là tài liệu dài. Một quyết định được ghi rõ, một mẫu màn hình hay một kết quả có thể tái đọc đã giúp người sau hiểu làm gì và dựa vào đâu. “Đã triển khai bản G07 vào nơi thử” khác “khách đã dùng được tính năng”, vì một lần triển khai có thể chỉ phục vụ kiểm tra hoặc cấu hình chưa mở tính năng. Chi tiết kỹ thuật build, môi trường và release thuộc N09.
+
+## Vì sao kiểm thử có thể bắt đầu trước khi có bản chạy?
+
+Trong lần đọc yêu cầu đầu, tester hỏi: “Nếu dịch vụ chưa trả phí thì 0 ₫ có nghĩa miễn phí hay chưa có kết quả?” Câu hỏi làm lộ thiếu sót mà không cần chạy chương trình. Khi có mẫu màn hình, nhóm có thể đối chiếu vị trí dòng phí. Khi có G07, nhóm mới kiểm tra được điều thực sự hiển thị với dữ liệu G07.
+
+Các hoạt động có thể diễn ra song song hoặc quay lại. Ví dụ tin nhắn “chưa phục vụ khu C” từ vận hành khiến nhóm làm rõ một quy tắc tiếp theo, không biến bản cũ chưa hỗ trợ C thành lỗi nếu C chưa thuộc phạm vi. Chốt câu hỏi ở đúng mốc: **bản nào, yêu cầu nào, dữ liệu nào, quan sát gì?** Đây là cách phân biệt một sai lệch với một yêu cầu thay đổi.
+
+### Đọc một lượt đi và một lượt quay lại
+
+G07 hiển thị 0 ₫ khi chưa chọn khu vực. Quy tắc phiên bản hiện hành yêu cầu lời nhắc thay vì con số. Ghi “G07, giỏ chưa chọn khu vực: mong đợi lời nhắc, thực tế 0 ₫”. Không kết luận lỗi thuộc thiết kế hay dữ liệu. Sau đó nếu chủ sản phẩm quyết định mặc định chọn khu A cho lần kế tiếp thì đó là yêu cầu mới. Đối chiếu quyết định mới với màn hình, dữ liệu và những quan sát cũ liên quan, không sửa bằng chứng về G07 để nó “khớp” quyết định tương lai.
+
+<LearningBlock kind="takeaways" locale="vi">
+
+- SDLC là vòng đời và quan hệ giữa các hoạt động, không phải lịch cố định cho mọi dự án.
+- Nhu cầu, yêu cầu, thiết kế, bản chạy và bằng chứng là những đầu ra khác nhau.
+- Kiểm thử có thể bắt đầu từ yêu cầu; vận hành có thể cung cấp đầu vào cho thay đổi tiếp theo.
+
+</LearningBlock>

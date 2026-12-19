@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n07-04-q01",
+      "lessonId": "newbie-n07-scrum-kanban",
+      "type": "SINGLE_CHOICE",
+      "content": "Product Backlog có phí khu A, lời nhắc và hỗ trợ khu B. Nhóm chọn phí khu A, lời nhắc và ghi mục tiêu cùng kế hoạch trong Sprint. Đầu ra đó là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sprint Backlog."
+        },
+        {
+          "id": "b",
+          "content": "Bản phát hành đã mở cho khách."
+        },
+        {
+          "id": "c",
+          "content": "Toàn bộ Product Backlog."
+        },
+        {
+          "id": "d",
+          "content": "Increment đã hoàn tất."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Sprint Backlog gồm mục tiêu, mục đã chọn và kế hoạch. Các mục khác có thể còn trong Product Backlog.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Scrum và Kanban trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-lifecycle/scrum-kanban/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-04-q02",
+      "lessonId": "newbie-n07-scrum-kanban",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội còn một lỗi ngăn khách đọc đúng phí, nên sản phẩm chưa đáp ứng Definition of Done. Có thể coi phiếu là phần Increment chỉ vì Sprint sắp hết không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có; hết Sprint tự động làm mọi phiếu đang làm thành Increment."
+        },
+        {
+          "id": "b",
+          "content": "Có; nếu quản lý đã nhìn thấy màn hình."
+        },
+        {
+          "id": "c",
+          "content": "Không; phần chưa thỏa điều kiện hoàn thành không là Increment."
+        },
+        {
+          "id": "d",
+          "content": "Không cần kiểm tra với Definition of Done nếu có thể trình diễn."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Khả năng dùng được và Definition of Done không thể thay bằng nhãn hoặc lịch.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Scrum và Kanban trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-lifecycle/scrum-kanban/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-04-q03",
+      "lessonId": "newbie-n07-scrum-kanban",
+      "type": "SINGLE_CHOICE",
+      "content": "Developers nhìn tiến độ mục tiêu và điều chỉnh việc sắp làm. Đây là mục đích gần nhất của sự kiện nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sprint Review."
+        },
+        {
+          "id": "b",
+          "content": "Sprint Retrospective."
+        },
+        {
+          "id": "c",
+          "content": "Hoạt động phát hành ra sản xuất."
+        },
+        {
+          "id": "d",
+          "content": "Daily Scrum."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Daily Scrum dùng để kiểm tra tiến độ hướng đến mục tiêu Sprint và thích ứng kế hoạch ngắn hạn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Scrum và Kanban trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-lifecycle/scrum-kanban/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-04-q04",
+      "lessonId": "newbie-n07-scrum-kanban",
+      "type": "SINGLE_CHOICE",
+      "content": "Bên liên quan xem kết quả Sprint, góp ý thử khu B và cùng bàn hướng tiếp theo. Sự kiện phù hợp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Daily Scrum."
+        },
+        {
+          "id": "b",
+          "content": "Sprint Review."
+        },
+        {
+          "id": "c",
+          "content": "Sprint Retrospective."
+        },
+        {
+          "id": "d",
+          "content": "Definition of Done."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Review để xem kết quả và thích ứng hướng tiếp theo với bên liên quan, không chỉ demo.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Scrum và Kanban trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-lifecycle/scrum-kanban/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-04-q05",
+      "lessonId": "newbie-n07-scrum-kanban",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm muốn xem vì sao dữ liệu thử thường bị chậm và thống nhất cách phối hợp tốt hơn ở Sprint tới. Sự kiện nào phù hợp trực tiếp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sprint Review để duyệt ngân sách."
+        },
+        {
+          "id": "b",
+          "content": "Daily Scrum để báo cáo quản lý."
+        },
+        {
+          "id": "c",
+          "content": "Increment của Sprint."
+        },
+        {
+          "id": "d",
+          "content": "Sprint Retrospective."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Retrospective xem lại cách làm và lên cải tiến, khác xem kết quả sản phẩm và bối cảnh với stakeholder.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Scrum và Kanban trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-lifecycle/scrum-kanban/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-04-q06",
+      "lessonId": "newbie-n07-scrum-kanban",
+      "type": "SINGLE_CHOICE",
+      "content": "Phần tăng dần đã đạt Definition of Done. Hợp đồng sản phẩm cho phép bàn giao ngay. Cần đợi Sprint Review theo Scrum không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có; mọi Increment phải qua cuộc họp rồi mới được giao."
+        },
+        {
+          "id": "b",
+          "content": "Không vì Definition of Done không liên quan chất lượng."
+        },
+        {
+          "id": "c",
+          "content": "Không; Review không là cổng bắt buộc mới được bàn giao giá trị."
+        },
+        {
+          "id": "d",
+          "content": "Có; phần dùng được chỉ tồn tại sau Review."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Scrum Guide cho phép bàn giao trước Review; vẫn theo điều kiện chất lượng và quy định sản phẩm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Scrum và Kanban trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-lifecycle/scrum-kanban/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-04-q07",
+      "lessonId": "newbie-n07-scrum-kanban",
+      "type": "SINGLE_CHOICE",
+      "content": "Luồng tính WIP khi đã bắt đầu đến khi hoàn tất. Có hai phiếu đang làm, một bị chặn, ba chưa bắt đầu, một hoàn tất. WIP bao nhiêu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "3."
+        },
+        {
+          "id": "b",
+          "content": "2."
+        },
+        {
+          "id": "c",
+          "content": "6."
+        },
+        {
+          "id": "d",
+          "content": "7."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Hai phiếu đang làm cộng một phiếu đã bắt đầu nhưng bị chặn. Chưa bắt đầu và hoàn tất không tính.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Scrum và Kanban trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-lifecycle/scrum-kanban/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-04-q08",
+      "lessonId": "newbie-n07-scrum-kanban",
+      "type": "SINGLE_CHOICE",
+      "content": "Giới hạn WIP của luồng là 2; đang có một phiếu bị chặn và một đang xử lý. Điều phù hợp trước khi kéo thêm một phiếu theo chính sách giới hạn?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chuyển phiếu bị chặn về chưa bắt đầu dù thực tế vẫn dở."
+        },
+        {
+          "id": "b",
+          "content": "Phối hợp gỡ chặn hoặc hoàn tất phiếu đang làm trước."
+        },
+        {
+          "id": "c",
+          "content": "Kéo thêm phiếu vì bị chặn không tính WIP."
+        },
+        {
+          "id": "d",
+          "content": "Tăng giới hạn mà không xem chính sách của nhóm."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Cả hai đang ở trong luồng. Gỡ chặn hay hoàn tất tạo sức chứa đúng thực tế hơn đổi nhãn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Scrum và Kanban trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-lifecycle/scrum-kanban/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-04-q09",
+      "lessonId": "newbie-n07-scrum-kanban",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm có bảng trực quan nhưng không thống nhất điểm hoàn tất, không hạn chế việc dở và không theo dõi luồng. Nhận xét phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đủ Kanban vì có cột trạng thái."
+        },
+        {
+          "id": "b",
+          "content": "Chắc chắn có WIP bằng 0 dù nhiều phiếu chưa xong."
+        },
+        {
+          "id": "c",
+          "content": "Có bảng nhìn việc, chưa đủ khẳng định đã thực hành Kanban đầy đủ."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ cần thêm cột mang tên Kiểm thử là đủ."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Kanban yêu cầu quản lý và cải tiến dòng công việc, không chỉ tên cột.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Scrum và Kanban trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-lifecycle/scrum-kanban/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-04-q10",
+      "lessonId": "newbie-n07-scrum-kanban",
+      "type": "SINGLE_CHOICE",
+      "content": "Scrum Team đang giữ Sprint Goal và các sự kiện, đồng thời thử giới hạn số việc dở trong luồng. Hai cách làm có thể cùng tồn tại không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có; kiểm soát WIP là thực hành hỗ trợ dòng việc, không cần bỏ mục tiêu Sprint."
+        },
+        {
+          "id": "b",
+          "content": "Không, đặt WIP đồng nghĩa phải hủy Sprint."
+        },
+        {
+          "id": "c",
+          "content": "Có, nhưng phải bỏ Definition of Done."
+        },
+        {
+          "id": "d",
+          "content": "Không, Scrum bắt buộc Jira có một cột cho riêng tester."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Một đội có thể dùng Kanban để làm rõ luồng và vẫn giữ trách nhiệm, mục tiêu và sự kiện Scrum.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Scrum và Kanban trong dự án phần mềm",
+          "url": "/learn/newbie/software-development-lifecycle/scrum-kanban/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

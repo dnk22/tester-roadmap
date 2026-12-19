@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "n07-01-q01",
+      "lessonId": "newbie-n07-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Khách bỏ giỏ vì chỉ thấy phí sau khi đặt. Tài liệu ghi “khu A: hiện 25.000 ₫ trước khi bấm Đặt”. Đâu là yêu cầu đã cụ thể hóa?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chọn cách kết nối dịch vụ tính phí ở mã nguồn."
+        },
+        {
+          "id": "b",
+          "content": "Hiện 25.000 ₫ trước nút Đặt khi đã chọn khu A."
+        },
+        {
+          "id": "c",
+          "content": "Nhận định nhiều khách bỏ giỏ."
+        },
+        {
+          "id": "d",
+          "content": "Ảnh ghi bản thử đã cài lên máy."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Yêu cầu mô tả hành vi mong đợi và điều kiện; tín hiệu bỏ giỏ là nhu cầu, thiết kế kết nối là giải pháp.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vòng đời phát triển phần mềm (SDLC)",
+          "url": "/learn/newbie/software-development-lifecycle/sdlc/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-01-q02",
+      "lessonId": "newbie-n07-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Tester thấy yêu cầu chưa nói khi khách không chọn khu vực thì hiển thị gì. Bản chạy chưa có. Hành động phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi đã tái hiện lỗi trên bản chạy."
+        },
+        {
+          "id": "b",
+          "content": "Đặt mặc định 0 ₫ rồi coi đó là yêu cầu."
+        },
+        {
+          "id": "c",
+          "content": "Đợi triển khai ra khách rồi quyết định."
+        },
+        {
+          "id": "d",
+          "content": "Làm rõ kết quả mong đợi với nhóm trước khi đối chiếu bản chạy."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Chất vấn yêu cầu là công việc có ích trước bản chạy; không tự đặt kỳ vọng hoặc tạo bằng chứng chưa quan sát.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vòng đời phát triển phần mềm (SDLC)",
+          "url": "/learn/newbie/software-development-lifecycle/sdlc/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-01-q03",
+      "lessonId": "newbie-n07-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Tài liệu quy định chưa chọn khu vực thì hiện lời nhắc. Bản G07 hiện 0 ₫ khi chưa chọn. Bằng chứng nào đủ rõ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "G07, chưa chọn khu vực: mong lời nhắc, thực tế 0 ₫."
+        },
+        {
+          "id": "b",
+          "content": "G07 chắc chắn gọi sai dịch vụ tính phí."
+        },
+        {
+          "id": "c",
+          "content": "Giỏ hàng có lỗi, không cần chỉ rõ trạng thái."
+        },
+        {
+          "id": "d",
+          "content": "Yêu cầu phải đổi sang mặc định khu A."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Ghi phiên bản, điều kiện, kỳ vọng và thực tế. Không suy ra nguyên nhân từ giá hiển thị.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vòng đời phát triển phần mềm (SDLC)",
+          "url": "/learn/newbie/software-development-lifecycle/sdlc/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-01-q04",
+      "lessonId": "newbie-n07-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm ghi rằng bản G07 đã được đưa vào nơi kiểm tra nhưng tính năng chưa mở cho khách. Nhận định nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tính năng đã phát hành vì có tên bản G07."
+        },
+        {
+          "id": "b",
+          "content": "Chưa có phần mềm chạy được vì khách chưa dùng."
+        },
+        {
+          "id": "c",
+          "content": "Đã triển khai vào nơi thử, chưa chứng minh khách được dùng tính năng."
+        },
+        {
+          "id": "d",
+          "content": "Hoàn tất kiểm thử vì đã có môi trường đích."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Đưa phần mềm vào nơi thử khác với mở tính năng cho khách hoặc xác nhận chất lượng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vòng đời phát triển phần mềm (SDLC)",
+          "url": "/learn/newbie/software-development-lifecycle/sdlc/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-01-q05",
+      "lessonId": "newbie-n07-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Hết lượt thử, khách ở vùng C phản hồi không thấy phí. Quy tắc đã duyệt chỉ hỗ trợ A. Nên phân loại thông tin thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Lỗi chắc chắn vì mọi vùng đều phải được hỗ trợ."
+        },
+        {
+          "id": "b",
+          "content": "Đầu vào để xem xét thay đổi, chưa đủ gọi lỗi của phạm vi hiện hành."
+        },
+        {
+          "id": "c",
+          "content": "Xác nhận thiết kế dịch vụ sai mà không cần yêu cầu."
+        },
+        {
+          "id": "d",
+          "content": "Việc đã hoàn tất nên phản hồi không còn giá trị."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Phản hồi vận hành có thể mở nhu cầu mới; phạm vi hiện hành không yêu cầu C.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vòng đời phát triển phần mềm (SDLC)",
+          "url": "/learn/newbie/software-development-lifecycle/sdlc/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-01-q06",
+      "lessonId": "newbie-n07-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Một mẫu màn hình nói dòng phí lấy từ dịch vụ tính phí và nằm trước nút Đặt. Đây là đầu ra nào trong ví dụ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kết quả vận hành đã có số liệu khách dùng."
+        },
+        {
+          "id": "b",
+          "content": "Bằng chứng bản chạy đã thực hiện đúng."
+        },
+        {
+          "id": "c",
+          "content": "Chỉ là hoạt động đưa bản lên môi trường đích."
+        },
+        {
+          "id": "d",
+          "content": "Đầu ra thiết kế cho biết giải pháp dự kiến."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Mẫu và mô tả phối hợp nêu cách dự định hiện thực; chưa chứng minh phần mềm đã chạy.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vòng đời phát triển phần mềm (SDLC)",
+          "url": "/learn/newbie/software-development-lifecycle/sdlc/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-01-q07",
+      "lessonId": "newbie-n07-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội phát triển bắt đầu dựng giỏ trong khi một quy tắc vùng C còn được làm rõ. Điều này nói gì về SDLC?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mọi yêu cầu đương nhiên đã chốt vì đã phát triển."
+        },
+        {
+          "id": "b",
+          "content": "Đội không có SDLC nếu làm hai việc song song."
+        },
+        {
+          "id": "c",
+          "content": "Các hoạt động có thể gối nhau; vẫn cần biết phần yêu cầu nào đã chốt."
+        },
+        {
+          "id": "d",
+          "content": "Tester phải bỏ các yêu cầu đã chốt vì có việc làm đồng thời."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "SDLC không quy định mọi việc phải chờ tuần tự. Quản lý ranh giới đã rõ và chưa rõ mới quan trọng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vòng đời phát triển phần mềm (SDLC)",
+          "url": "/learn/newbie/software-development-lifecycle/sdlc/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-01-q08",
+      "lessonId": "newbie-n07-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Một người muốn biết “G07 chạy thực tế thế nào khi có địa chỉ khu A?”. Tìm đầu ra nào trước?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kết quả kiểm tra ghi bản G07, khu A và phí quan sát được."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ bản mẫu thiết kế chưa chạy."
+        },
+        {
+          "id": "c",
+          "content": "Danh sách ý tưởng người dùng chưa được làm rõ."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ lịch họp nhóm phát triển."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Câu hỏi hỏi hành vi thực tế ở bản chạy và dữ liệu cụ thể, cần bằng chứng quan sát đúng ngữ cảnh.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vòng đời phát triển phần mềm (SDLC)",
+          "url": "/learn/newbie/software-development-lifecycle/sdlc/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-01-q09",
+      "lessonId": "newbie-n07-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau báo cáo lỗi trên G07, yêu cầu mới xác định khu A mặc định trên G08. Làm gì với bằng chứng G07?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sửa báo cáo cũ để ghi G07 đã tuân theo yêu cầu G08."
+        },
+        {
+          "id": "b",
+          "content": "Giữ bằng chứng và kỳ vọng đúng của G07, đối chiếu G08 với yêu cầu mới."
+        },
+        {
+          "id": "c",
+          "content": "Bỏ hết bằng chứng cũ vì đã có phiên bản mới."
+        },
+        {
+          "id": "d",
+          "content": "Áp yêu cầu G08 cho mọi bản trước đó."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Bằng chứng gắn với phiên bản có hiệu lực khi quan sát; quy tắc mới không thay đổi lịch sử.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vòng đời phát triển phần mềm (SDLC)",
+          "url": "/learn/newbie/software-development-lifecycle/sdlc/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "n07-01-q10",
+      "lessonId": "newbie-n07-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Điểm nào giải thích đúng vai trò vận hành và bảo trì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Quan sát phần mềm đang dùng và đưa phản hồi, sự cố hoặc nhu cầu mới vào lượt thay đổi kế tiếp."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ đặt tên cho lần thiết kế đầu tiên."
+        },
+        {
+          "id": "c",
+          "content": "Chỉ xác nhận đã viết mã, không liên quan tới người dùng."
+        },
+        {
+          "id": "d",
+          "content": "Buộc kết thúc mọi cải tiến khi đưa bản ra sử dụng."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Phần mềm sau khi vào dùng có thể cần sửa và thích ứng; phản hồi quay lại vòng đời.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vòng đời phát triển phần mềm (SDLC)",
+          "url": "/learn/newbie/software-development-lifecycle/sdlc/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
