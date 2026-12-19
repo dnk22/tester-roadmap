@@ -107,6 +107,8 @@ One row per stable task ID. Order is preserved from the original inventory, not 
 | CONTENT-PUBLISH-CLI-01 | INTEGRATED | Engineering | ChatGPT | PO-approved source support | PR #56 merged; exact candidate and post-merge CI PASS; no Hosted acceptance | [verified record](https://github.com/dnk22/tester-roadmap/blob/be8f1767045656b730c0bcbc29c7f0cb1690b3f1/docs/workflows/development/tasks/active/CONTENT-PUBLISH-CLI-01.md) |
 | CONTENT-PUBLISH-ENV-01 | IN_PROGRESS | Engineering | ChatGPT | PO-approved source-only DEV/PROD configuration | CONTENT-PUBLISH-CLI-01 source PR #56 merged; no hosted execution or release | [record](tasks/active/CONTENT-PUBLISH-ENV-01.md) |
 
+| CONTENT-PUBLISH-AUTO-01 | IN_PROGRESS | Engineering | ChatGPT | PO-approved parallel DEV automation source support | CONTENT-PUBLISH-CLI-01 and ENV source PR #57 merged; separate N03/N04 ownership; no hosted writes until gated activation | [record](tasks/active/CONTENT-PUBLISH-AUTO-01.md) |
+
 ## Active execution records
 
 The Queue links every non-terminal APPROVED/IN_PROGRESS/BLOCKED/PREPARED/IN_REVIEW record. Load only the relevant task record(s), approved revision and dependency evidence. A DRAFT with prior execution history still requires fresh explicit admission. N02-LESSON/N02-QUIZ/N02-PRACTICE were superseded by N02-DEVELOPMENT and are not runnable IDs; AT holds and all explicit PO task priorities remain binding. See [record rules](tasks/README.md).
