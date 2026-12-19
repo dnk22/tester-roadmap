@@ -31,7 +31,7 @@ export default defineConfig({
   trailingSlash: "always",
   prerenderConflictBehavior: "error",
   integrations: [
-    canonicalInput(),
+    canonicalInput(authConfig),
     pdfStaticInput(),
     starlight({
       title: "TesterLab",

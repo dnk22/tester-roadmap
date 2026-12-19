@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { orchestratePublication } from "../../../../supabase/ci/content-publication.mjs";
+import { autoPublish } from "../../../../supabase/ci/content-publication-auto.mjs";
 import { bankChangeSetSchema } from "../../../scripts/content/publication-plan.ts";
 import { readQuestionBank } from "../../../scripts/content/question-bank-source.mjs";
 import { publishModule } from "../../../scripts/content/publish-module.mjs";
@@ -182,20 +182,41 @@ try {
   // only hosted boundaries with isolated fixtures. The child target stays local.
   const operation = { mode: "apply", revision };
   const coordinator = {
-    verifyDevSource: async () => {
+    verifySource: async () => {
       assert.equal(
         execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
         revision,
       );
     },
-    verifyDeployment: async () => {},
-    async importBank(args) {
-      const summary = invoke(...args);
+    verifyDeployment: async () => ({
+      sourceRevision: revision,
+      contentDigest: dry.contentDigest,
+    }),
+    async invoke(command, args) {
+      let summary;
+      if (command === "content:publish") {
+        try {
+          summary = JSON.parse(
+            run("scripts/content/content-publish.mjs", [
+              "--target",
+              "local",
+              ...args,
+            ]),
+          );
+        } catch (error) {
+          if (String(error.stderr).trim() === "PUBLICATION_BANK_ONLY_REQUIRED")
+            throw Error("PUBLICATION_BANK_ONLY_REQUIRED");
+          throw error;
+        }
+      } else {
+        assert.equal(command, "questions:import");
+        summary = invoke(...args);
+      }
       assert.equal(summary.target, "local:" + url.port + "/" + database);
       return JSON.stringify({ ...summary, target: "dev" });
     },
   };
-  const result = await orchestratePublication(operation, coordinator);
+  const result = await autoPublish(operation, coordinator);
   assert.equal(result.planFingerprint, dry.planFingerprint);
   assert.equal(result.status, "APPLIED");
   assert.equal(result.revision, dry.plannedRevision);
@@ -220,10 +241,7 @@ try {
   assert.notEqual(after, before);
   assert.equal(invoke().revision, result.revision);
   assert.equal(invoke("--dry-run").status, "NO_CHANGE");
-  assert.equal(
-    (await orchestratePublication(operation, coordinator)).status,
-    "NO_CHANGE",
-  );
+  assert.equal((await autoPublish(operation, coordinator)).status, "NO_CHANGE");
   assert.throws(
     () => invoke("--expected-plan", dry.planFingerprint),
     (error) => String(error.stderr).includes("PUBLICATION_STALE_PLAN"),
@@ -247,6 +265,7 @@ try {
         ? [
             "archived",
             "beforeRevision",
+            "contentDigest",
             "inserted",
             "planFingerprint",
             "plannedRevision",
@@ -260,7 +279,9 @@ try {
         : [
             "archived",
             "beforeRevision",
+            "contentDigest",
             "inserted",
+            "lane",
             "planFingerprint",
             "revision",
             "sourceRevision",
@@ -331,10 +352,22 @@ try {
     question: 1,
   });
   assert.equal(snapshot(), observed.fingerprint);
-  const published = await publishModule({
-    ...publication,
-    dryRun: false,
-    expectedPlan: planned.planFingerprint,
+  const published = await autoPublish(operation, {
+    verifySource: coordinator.verifySource,
+    verifyDeployment: async () => ({
+      sourceRevision: revision,
+      contentDigest: next.contentDigest,
+    }),
+    async invoke(command, args) {
+      assert.equal(command, "content:publish");
+      const dryRun = args[0] === "--dry-run";
+      const receipt = await publishModule({
+        ...publication,
+        dryRun,
+        ...(dryRun ? {} : { expectedPlan: args[1] }),
+      });
+      return JSON.stringify({ ...receipt, target: "dev" });
+    },
   });
   assert.equal(published.status, "APPLIED");
   assert.equal(progress(), userBefore);
