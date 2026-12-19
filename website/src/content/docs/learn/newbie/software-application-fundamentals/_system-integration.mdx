@@ -31,6 +31,8 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import orderDependenciesUrl from "../../../../../assets/learning/newbie/n03/order-dependencies.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -53,6 +55,16 @@ Một hệ thống nội bộ có thể phụ trách đơn và kho; hệ thống
 ## Đơn đi qua các bên như thế nào?
 
 Cửa hàng thử định nghĩa một luồng: phần đặt hàng gửi mã đơn và số lượng cho kho nội bộ; kho báo giữ được hàng hay không. Nếu giữ được, đơn chuyển sang bước thanh toán với đối tác. Khi thanh toán thành công, phía đặt hàng xác nhận đơn rồi mới chuyển yêu cầu giao cho đối tác vận chuyển. Hệ thống thông báo nhận việc sau khi đơn được xác nhận. Sản phẩm khác có thể đặt thứ tự khác.
+
+<Figure
+  image={{
+    src: orderDependenciesUrl,
+    width: 640,
+    height: 588,
+    alt: "Đặt hàng nhận yêu cầu, kho kiểm tra giữ hàng, đối tác xử lý thanh toán. Theo quy tắc minh họa, chỉ xác nhận sau thanh toán thành công. Sau đó giao hàng và thông báo có kết quả riêng, có thể hoàn tất chậm.",
+  }}
+  caption="Trong luồng này, mốc “đã nhận yêu cầu” ở bước đầu khác với “đã xác nhận” ở bước bốn; bước năm gồm hai kết quả độc lập."
+/>
 
 | Mốc                     | Kết quả để đối chiếu theo cùng mã đơn                                           |
 | ----------------------- | ------------------------------------------------------------------------------- |

@@ -31,6 +31,8 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import catalogRenderFlowUrl from "../../../../../assets/learning/newbie/n04/catalog-render-flow.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -63,16 +65,19 @@ Trong một lượt mở trang điển hình, **trình duyệt** gửi yêu cầ
 
 ### Theo dấu một lượt mở danh mục
 
-| Bước                            | Ví dụ điều trình duyệt làm                                                                                                                                                                                       |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tìm đầu kết nối                 | Nếu cần mở kết nối mới, dùng địa chỉ đã biết hoặc phân giải shop.example (DNS), rồi nối tới cổng 8443. Có thể dùng lại kết nối đang có.                                                                          |
-| Nhận tài liệu                   | Yêu cầu /catalog?sort=price. Phần #results ở lại trong trình duyệt; tài liệu có thể đến từ máy chủ hoặc bản đã lưu nếu còn dùng được.                                                                            |
-| Dựng khung và tải phần kèm theo | Đọc HTML để có tiêu đề và vùng danh sách. CSS quyết định bố cục, ảnh tham chiếu có thể được tải riêng; JavaScript có thể lấy danh sách tiếp sau đó. Các lượt tải không bắt buộc hoàn tất theo thứ tự trong bảng. |
-| Cập nhật phần nhìn thấy         | Thêm ảnh và dữ liệu vào đúng vùng khi sẵn sàng. Ảnh lỗi vẫn có thể để lại khung và tiêu đề đã dựng được.                                                                                                         |
+<Figure
+  image={{
+    src: catalogRenderFlowUrl,
+    width: 640,
+    height: 588,
+    alt: "Trình duyệt đọc URL, dùng lại hoặc mở kết nối khi cần, nhận HTML để dựng khung rồi thêm tài nguyên hoặc dữ liệu khi có. Sắp xếp có thể cập nhật một vùng mà không mở tài liệu mới.",
+  }}
+  caption="Sơ đồ dùng cho danh mục giả lập; tách lúc có khung trang khỏi lúc có đủ dữ liệu hoặc ảnh."
+/>
 
-So hai thao tác: bấm sang chi tiết có thể thay tài liệu; đổi cách sắp xếp có thể chỉ thay thứ tự hàng ngay trên tài liệu cũ, với dữ liệu có sẵn hoặc sau một lượt lấy dữ liệu mới. Một khung danh mục nhìn thấy chưa chứng minh ảnh và dữ liệu riêng đã về hết.
+Trong ví dụ, nếu cần kết nối mới thì dùng địa chỉ đã biết hoặc phân giải shop.example bằng DNS rồi nối tới cổng 8443. Trình duyệt yêu cầu `/catalog?sort=price`; `#results` ở lại phía trình duyệt. HTML dựng khung, còn ảnh hoặc dữ liệu có thể tới sau hoặc không tải được.
 
-Bấm liên kết sang trang chi tiết thường là **điều hướng tài liệu**. Nhưng bấm “Sắp xếp” có thể chỉ đổi danh sách sản phẩm: phần còn lại không cần tải lại, và danh sách có thể được sắp xếp ngay từ dữ liệu đã có. Cách nào được dùng tùy thiết kế; URL thay đổi hay không cũng không đủ để khẳng định toàn bộ trang đã tải lại.
+Bấm liên kết sang chi tiết có thể mở tài liệu khác. Bấm **Sắp xếp** có thể chỉ đổi danh sách trên tài liệu đang mở, dùng dữ liệu có sẵn hoặc lấy thêm. URL đổi không tự chứng minh cả trang tải lại, và thứ tự các tài nguyên hoàn tất không nhất thiết giống sơ đồ.
 
 ## Tách phần đã mở khỏi phần còn thiếu
 

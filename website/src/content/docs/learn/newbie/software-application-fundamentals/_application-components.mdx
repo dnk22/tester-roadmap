@@ -31,6 +31,8 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import orderResponsibilityUrl from "../../../../../assets/learning/newbie/n03/order-responsibility.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -57,6 +59,16 @@ Một form báo “Thiếu giờ bắt đầu” trước khi bạn bấm **Đ�
 ## Một luồng đọc dữ liệu rồi quyết định có tạo đơn
 
 Trong cửa hàng thử, giao diện gửi lựa chọn **2 × M07**. Nơi xử lý đọc từ dữ liệu chung: giá M07 là 40.000 đồng và kho còn 3. Quy tắc thử là chỉ tạo đơn khi đủ hàng. Nơi xử lý tính 80.000 đồng, ghi một đơn rồi trả mã để giao diện xác nhận. Trong lượt độc lập chỉ còn 1 M07, cùng đầu vào được hiểu đúng nhưng bị từ chối: hệ thống trả lý do, không có đơn mới để mở lại.
+
+<Figure
+  image={{
+    src: orderResponsibilityUrl,
+    width: 640,
+    height: 588,
+    alt: "Giao diện gửi M07 và số lượng 2. Backend đọc tồn kho 3 và giá 40.000 đồng, xét đủ hàng, ghi một đơn 80.000 đồng vào cơ sở dữ liệu rồi trả kết quả. Nếu thiếu hàng, từ chối và không ghi đơn.",
+  }}
+  caption="Đọc các bước theo chiều từ trên xuống: thao tác của giao diện, quyết định dùng dữ liệu chung và kết quả xem lại là ba điểm khác nhau."
+/>
 
 **Giao diện gửi lựa chọn → nơi xử lý đọc dữ liệu chung và xét quy tắc → lưu nếu đủ điều kiện → trả kết quả cho giao diện.** Đọc tồn kho không phải tạo đơn. Nếu một công cụ đổi đơn vị chỉ nhận số rồi hiện kết quả ngay tại máy, luồng đó có thể không cần yêu cầu từ xa hay bản ghi dùng chung.
 
