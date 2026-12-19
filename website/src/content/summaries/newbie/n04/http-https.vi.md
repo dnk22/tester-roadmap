@@ -21,7 +21,7 @@ version: 1
 
 **Tự đối chiếu:** Bạn kỳ vọng giỏ có 2 món sau khi lưu, nhưng lần đọc trả 200 và dữ liệu vẫn là 1. HTTP báo đọc thành công, không xác nhận yêu cầu sửa đã có hiệu lực. Hãy ghi request đang xem, giá trị trả về và kỳ vọng; không gán nguyên nhân chỉ từ mã.
 
-Một cặp chỉ đọc (HTTP/1.1): dòng đầu yêu cầu có method và đích; Host là nơi nhận; Accept là loại nội dung mong muốn. Phản hồi có dòng trạng thái, Content-Type và một body JSON.
+Một cặp chỉ đọc (HTTP/1.1): dòng đầu yêu cầu có method và đích; Host nêu tên máy chủ và cổng trong ví dụ; Accept là loại nội dung mong muốn. Phản hồi có dòng trạng thái, Content-Type và một body JSON.
 
 ```http
 GET /cart/items/M07 HTTP/1.1
@@ -44,3 +44,4 @@ Content-Length: 32
 
 - [IETF: RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
 - [MDN: Transport Layer Security](https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/TLS)
+- [IETF: RFC 9112 — cú pháp bản tin HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112.html)

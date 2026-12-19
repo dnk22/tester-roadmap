@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480">
+  <rect x="1" y="1" width="718" height="478" rx="16" fill="#f7f8fa" stroke="#77818e" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#192434" font-size="23">
+    <text x="28" y="38" font-weight="bold">Network · Dữ liệu giả lập</text>
+    <text x="28" y="78">Bộ lọc: All · Doc · Fetch/XHR · Img</text>
+    <rect x="27" y="102" width="666" height="126" rx="7" fill="#fff" stroke="#77818e"/>
+    <text x="45" y="133" font-weight="bold">Name</text>
+    <text x="322" y="133" font-weight="bold">Method</text>
+    <text x="465" y="133" font-weight="bold">Status</text>
+    <text x="600" y="133" font-weight="bold">Time</text>
+    <text x="45" y="165">product-M07.svg</text>
+    <text x="322" y="165">GET</text>
+    <text x="465" y="165">200</text>
+    <text x="600" y="165">30 ms</text>
+    <rect x="32" y="177" width="656" height="41" rx="4" fill="#fce9ce" stroke="#9b2f00" stroke-width="2"/>
+    <text x="45" y="205" font-weight="bold">M07 · dòng đã chọn</text>
+    <text x="322" y="205">PATCH</text>
+    <text x="465" y="205">200</text>
+    <text x="600" y="205">240 ms</text>
+    <rect x="27" y="249" width="666" height="203" rx="7" fill="#fff" stroke="#77818e"/>
+    <text x="45" y="281" font-weight="bold">Chi tiết dòng M07</text>
+    <text x="45" y="318" fill="#812700" font-weight="bold">Headers</text>
+    <text x="203" y="318">Payload</text>
+    <text x="363" y="318">Response</text>
+    <text x="548" y="318">Timing</text>
+    <path d="M45 329 H142" stroke="#9b2f00" stroke-width="3"/>
+    <text x="45" y="364" font-weight="bold">General</text>
+    <text x="45" y="400">Request: PATCH /cart/items/M07</text>
+    <text x="45" y="433">Status Code: 200</text>
+  </g>
+</svg>
