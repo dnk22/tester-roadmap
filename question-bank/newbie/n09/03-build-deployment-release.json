@@ -188,7 +188,7 @@
         },
         {
           "id": "c",
-          "content": "Continuous delivery vì có người quyết định từng lần, dù đề không quy định."
+          "content": "Continuous delivery vì có bước duyệt thủ công trước khi đưa ra PROD."
         },
         {
           "id": "d",

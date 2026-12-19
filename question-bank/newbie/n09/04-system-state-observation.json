@@ -153,7 +153,7 @@
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Khác biệt có thể liên quan nhưng causal cần bằng chứng; báo đúng quan sát và chọn bước được phép.",
+      "explanation": "Khác biệt có thể liên quan nhưng quan hệ nhân quả cần bằng chứng; báo đúng quan sát và chọn bước được phép.",
       "difficulty": "beginner",
       "references": [
         {

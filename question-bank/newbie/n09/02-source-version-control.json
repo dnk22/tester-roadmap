@@ -407,11 +407,11 @@
         },
         {
           "id": "d",
-          "content": "Kết quả tích hợp và bản ghi build/deploy đang hoạt động ở Staging."
+          "content": "Bản dựng chứa thay đổi về lời nhắc và bản ghi cho thấy bản đó đang hoạt động ở Staging."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Ảnh mẫu và review không thay bằng chứng revision, artifact và nơi chạy.",
+      "explanation": "Ảnh mẫu và review không thay bằng chứng về artifact và nơi chạy. Có triển khai từ nhánh nào tùy chính sách; không tự yêu cầu mọi lần Staging phải qua merge.",
       "difficulty": "beginner",
       "references": [
         {
