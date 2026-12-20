@@ -224,7 +224,74 @@ async function assertLearningBlockLayout(page, go) {
   }
 }
 
+async function assertColdSearchFocus(variant) {
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+  });
+  try {
+    await page.addInitScript(() => {
+      const schedule = window.requestIdleCallback.bind(window);
+      const cancel = window.cancelIdleCallback.bind(window);
+      const pending = new Map();
+      let held = true;
+      let nextId = 0;
+      window.requestIdleCallback = (callback, options) => {
+        if (!held) return schedule(callback, options);
+        const id = --nextId;
+        pending.set(id, () => schedule(callback, options));
+        return id;
+      };
+      window.cancelIdleCallback = (id) => {
+        if (id < 0) pending.delete(id);
+        else cancel(id);
+      };
+      window.releaseSearchIdleForSmoke = () => {
+        held = false;
+        for (const enqueue of pending.values()) enqueue();
+        pending.clear();
+      };
+    });
+    await page.goto(origin + variant.prefix + "/learn/");
+    const dialog = page.locator("site-search dialog");
+    const input = dialog.locator("input");
+    await page
+      .locator("site-search button[data-open-modal]:enabled")
+      .waitFor({ state: "visible" });
+    await page.keyboard.press("Control+k");
+    await dialog.waitFor({ state: "visible" });
+    assert.equal(await input.count(), 0, "Pagefind is held before it mounts");
+
+    const closeEarly = variant.locale === "en";
+    if (closeEarly) {
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+    }
+    await page.evaluate(() => window.releaseSearchIdleForSmoke());
+    await input.waitFor({ state: "attached" });
+    if (closeEarly) {
+      assert.equal(await dialog.isVisible(), false);
+      assert.equal(
+        await input.evaluate((node) => node === document.activeElement),
+        false,
+        "Pagefind must not focus a closed dialog",
+      );
+      await page.keyboard.press("Control+k");
+      await dialog.waitFor({ state: "visible" });
+    }
+    await page.waitForFunction(() => {
+      const input = document.querySelector("site-search dialog input");
+      return input !== null && input === document.activeElement;
+    });
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+  } finally {
+    await page.close();
+  }
+}
+
 try {
+  for (const variant of variants) await assertColdSearchFocus(variant);
+  console.log("PASS focus with delayed Pagefind mount in VI and EN");
   for (const width of widths) {
     const context = await browser.newContext({
       viewport: { width, height: 850 },
