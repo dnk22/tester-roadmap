@@ -27,3 +27,7 @@ Independent AR-06 non-author gate. Read actual pinned CP Lesson/objectives, blue
 | QED-12 | Credible realistic context, verified relevant references, no unsupported evidence or plagiarism |
 
 Findings: question ID, lesson revision, QED criterion, severity/impact, observed vs expected, supporting section/source/reasoning, proposed correction, owner and retest status. Wrong/ambiguous key, material factual error, unlearned required knowledge, harmful unsupported inference or missing required coverage block affected acceptance; fix and independently retest. Other findings triage with evidence; report unresolved risk and limits. If non-author reviewer unavailable, report NOT_RUN and request PO resolution; no false independent PASS. Compact reviewed ID coverage and findings/resolution report enough; no mandatory exhaustive essay for every passing item. Mít reviews evidence, AR-08 integrated review and PO acceptance remain.
+
+## Stage Quality Loop (2026-12-20 ICT)
+
+For new admissions and expressly authorized future refinements under [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): Independent AR-06 reviews QP-01/02 outputs before dependent stages and solves every new/revised item without authored keys/explanations first, freezes expected answers and reasoning, then compares actual explanations, distractors and sources. Record item coverage and material findings. Supersedes 'where practical' for QL scope only.

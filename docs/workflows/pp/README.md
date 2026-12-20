@@ -1,8 +1,10 @@
-# Practice Production — PP v1.0
+# Practice Production — PP v1.1
 
 PO-approved 2026-12-17 ICT — PP v1.0 standing standard for Practice work within admitted scope. Read [PP index](README.md) and the actual approved scope. No new task, dependency, schema, engine, hosted mutation or release authority.
 
 Skill-first, Feedback-first, Client-first, Component-standardized and Demand-driven. Practice is learning by doing, not an examination or certification. Incrementally refine standards using actual exercises; do not implement speculative engines or blanket retrofits.
+
+**PO-approved Quality Loop (2026-12-20 ICT):** For new admissions and expressly authorized future refinements, enforce [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) at each substantive node, including independent baseline, evidence score, mandatory gates and up to three corrections. No dependent progression before PASS. Existing Newbie and publication work unchanged.
 
 ## Read by assignment
 
@@ -15,6 +17,7 @@ The canonical assignment routes are in the structured metadata below (read manua
   "kind": "router",
   "workflow": "PP",
   "requires": [
+    "VERIFICATION-LOOP",
     "PP-PRODUCTION-WORKFLOW",
     "MA-PROTOCOL",
     "AR-FRAMEWORK",

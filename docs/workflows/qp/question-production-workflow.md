@@ -1,4 +1,4 @@
-# Question Production Workflow v1.0 — QP-01–06
+# Question Production Workflow v1.1 — QP-01–06
 
 <!-- docs-graph -->
 ```json
@@ -10,6 +10,10 @@
 <!-- /docs-graph -->
 
 PO-approved 2026-12-17 ICT. Applies to all explicitly admitted Newbie, Foundation and later modules. QP is the assessment counterpart of CP; follow CA-03, CA-05, CA-06, CA-08, actual implemented contracts, current MA/AR/KG and approved parent scope. This is standing governance, not permission to author unapproved modules, change engines or publish to hosted systems. First scoped adoption: N01-QUESTION-REFINEMENT. Start with [index](README.md).
+
+## PO amendment — Stage Quality Loop (2026-12-20 ICT)
+
+Apply [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) for new admissions/expressly authorized future refinements. AR-06 reviews QP-01 knowledge/assessment coverage before QP-02, reviews QP-02 blueprint before QP-03 and reviews QP-03 bank through QP-04. Derive independent expected coverage from PO blueprint and validated taught CP before opening producer briefs. Solve every new/revised item from stem/options without authored key/explanation, freeze expected answer/reasoning, then compare keys, distractors, explanations and sources. Record actual answer-hidden coverage; required checks unavailable = NOT_RUN/BLOCKED. AR-07 QP-05 actual checks and AR-08 QP-06 final review remain. No competing curriculum or repeat CP research; investigate discrepancies and return to CP, retest affected items only with existing identity/version rules. Existing publication safeguards and Newbie unchanged.
 
 ## QP-R01–08 — shared knowledge source
 - QP-R01 Reuse the CP knowledge research handoff and verified references where available, not an independent competing knowledge base. Module Blueprint, approved objectives, reviewed CP Instructional Plan, canonical Summary, detailed Lesson MDX and references provide the common base. Research notes are optional per CP v2.1; if absent, use those verified artifacts, not a mandatory duplicated research brief.

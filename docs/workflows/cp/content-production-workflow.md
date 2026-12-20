@@ -1,4 +1,4 @@
-# Content Production Workflow v2.3 — CP-01–CP-09 / CP-R01–CP-R13
+# Content Production Workflow v3.0 — CP-01–CP-09 / CP-R01–CP-R13
 
 <!-- docs-graph -->
 ```json
@@ -24,6 +24,10 @@ PO-approved CP v2.3 quality refinement (2026-12-19 ICT), following the N03–N09
 - CP-08: Substantive outcome-based independent review of the actual detailed lesson and actual Summary/PDF content, with precise evidence and correction for gaps. CP-09: verify actual rendered browser/PDF on the exact candidate under existing scope and checks; opening a file or passing CI is not educational acceptance. AR-08 and Mít reconcile cross-lesson continuity and unresolved material findings before IN_REVIEW.
 
 The stage standards below contain the normative detail. No new score, word/page/media quota, fixed headings, mandatory evidence file, stage, worker, component, tool, approval or PR. Reuse existing plan, handoffs and verification evidence. Keep current MA, versioning, CP/QP/PP shared knowledge and separate delivery/publication gates. Applies to future admitted lessons and explicitly authorized refinements (including later N03–N09 groups only once admitted). Existing accepted lessons or in-flight work are not reopened/reset by this amendment; reconcile relevant approved revision and safe checkpoint before applying to a newly authorized change. Do not infer Quiz/Practice remediation, hosted/DB changes or Foundation admission from the review.
+
+## PO amendment — Stage Quality Loop (2026-12-20 ICT)
+
+For new admissions/expressly authorized future refinements, apply [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) immediately to CP-01 rules/component readiness, CP-02 research, CP-03 instructional plan, CP-04 author content/Summary, CP-05 presentation, CP-06 feasibility, CP-07 implementation, CP-08 integrated educational QA and CP-09 technical/visual validation. AR-06 independently reviews each substantive knowledge/design/content output; AR-07 checks actual technical/visual contracts. CP-04 AR-03 owns detailed teaching content in addition to canonical concise Summary: prepare reviewable narrative, mechanisms, worked examples, transitions and misconceptions in existing handoff or scoped draft before UI/implementation. Final MDX and Summary remain canonical learner sources; no duplicate lesson repository/PDF pipeline. CP-05/06 design presentation for that reviewed content; CP-07 AR-05 implements faithfully, not inventing or truncating approved knowledge. Route defects to AR-01/02/03, AR-04 or AR-05 as appropriate. CP-08 independently reviews actual integrated lesson per outcome, CP-09 actual render/PDF. The mandatory 90 score and independence supersede previous no-score/where-available wording only within QL scope. No retroactive Newbie rework or per-node PO approval.
 
 ## CP-01 — Rules & Component Research (AR-01)
 Inputs: task scope/revision, current applicable rules and amendments, component source/actual contracts, gallery, accepted baseline, audience and objectives. Audit the relevant sources once per batch; capture provenance and conflicts. Output reviewed authoring Playbook (derived, not authority), mandatory envelope vs free body, component capabilities/limitations and anti-patterns. Mít verifies and freezes revision before downstream work. No repeated indiscriminate repo ingestion.

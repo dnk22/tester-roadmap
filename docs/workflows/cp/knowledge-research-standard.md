@@ -38,3 +38,7 @@ Use [KG](../../agents/knowledge-gap-protocol.md), [Role Framework](../../agents/
 ## PP handoff clarification — 2026-12-17 ICT
 
 [Practice Production PP-01](../pp/knowledge-skills-analysis-standard.md) consumes the same pinned CP sources and objectives. Applied skill, tool, scenario/data and evaluation research is permitted as needed; return knowledge conflicts or hidden prerequisites upstream through Mít. Existing semantic change impact review covers both QP and PP; no mandatory duplicate brief, competing syllabus, automatic version bump or new admission.
+
+## Stage Quality Loop (2026-12-20 ICT)
+
+For new admissions and expressly authorized future refinements under [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): Classify knowledge as Core (required outcome), Supporting (necessary context/prerequisite), Advanced (deferred/optional within scope), or Gap (missing/uncertain/conflicting evidence). Map material concepts to purpose, mechanism, inputs/outputs/state, causal relationships, conditions, examples/contrast, misconceptions, tester relevance and credible sources where applicable. AR-06 independently establishes expectations and reference evidence from PO blueprint before reviewing research. Core gaps must be resolved before CP-03, not left as a topic list or hidden in bank.

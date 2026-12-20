@@ -48,3 +48,56 @@ PO approved 2026-12-17 ICT. Applies to admitted work at next safe checkpoint, no
 Use existing ES task record, branch checkpoint or compact review evidence. For a meaningful failed attempt record checkpoint, input/output revision, command/observation, failure signature (normalized error + failing gate + relevant input), hypothesis, actual change and next action. When unchanged, do not create extra commits/logs. A successful retry records new evidence, not deletion of old failure evidence. Timebox within existing authorization; stop early if no feasible progress or unsafe operation. Do not infer model/tool capability or claim exact tokens if runtime does not expose them.
 
 On candidate change, assess semantic/contract/test/runtime impact explicitly. A prior PASS can be retained only if its input/output and applicability still hold; record reason. New required exact-candidate CI/review remains required even for documentation-only changes. QA-PATROL uses its own observation and Retest First rules; LE-01 does not allow patrol to fix product code or repeatedly probe real users. Publication uses its existing guarded dry-run/apply/verify and ambiguous-write rules.
+
+## QL-01–06 — Content Quality Loop (PO amendment 2026-12-20 ICT)
+
+Applies to new module/lesson admissions following Newbie and explicitly approved future refinements. Does not reopen accepted or in-flight Newbie work or alter publication. In this scope supersedes earlier optional independent review, guidance-only score and unlimited content refinement language. General VL-R01–10, stall rules, technical hard gates and PO acceptance remain binding. No new lifecycle task, stage ID, worker pool, file requirement or hosted authority.
+
+| Rule | Required behavior |
+| --- | --- |
+| QL-01 — Baseline | Pin PO/Architect-approved blueprint, audience, objectives, depth/exclusions, prerequisites, exact predecessor revisions, deliverable, criteria and hard gates before execution. |
+| QL-02 — Independence | AR-06 reviews knowledge/pedagogy/assessment, AR-07 technical and visual feasibility/implementation. Reviewer must not have produced the artifact or authored its relevant upstream knowledge/design. Mít's own verification supplements, never substitutes for independence. |
+| QL-03 — Immediate gate | At each substantive production node, producer self-checks and hands off output; independent QA compares actual artifact with its pre-established baseline, scores evidence and reports findings; Mít verifies. Only PASS unlocks dependent work. Disjoint lessons or genuinely independent preparation may proceed. |
+| QL-04 — Local correction | Return observed vs expected, source, severity, correction and retest to responsible producer/node. Preserve passing artifacts; assess affected semantic/technical descendants, reverify only relevant dependencies plus required exact-candidate gates. No blanket restart/version bump. |
+| QL-05 — Bound loop | Initial submission R0 plus at most three corrective refinements R1–R3 per node/unit within admitted revision, each independently reassessed. Stop on first PASS; after R3 failure mark BLOCKED and escalate to PO/Architect with evidence/options. Stop earlier for stall, missing capability, material scope decision or unsafe action. No reset by renaming node, agent, PR or branch; WAIT on external dependency is not a correction attempt. |
+| QL-06 — Handoff | Freeze exact passing artifact/revision and review evidence. Keep integrated educational/technical QA, CP-09/MP, final non-author AR-08 review, actual applicable CI, PO acceptance and merge. Draft PR, score and child completion are not acceptance or publication. |
+
+### Independent baseline before producer output
+
+Assign a separate read-only QA context and unique assignment instance. Initially provide only pinned PO blueprint, audience, accepted prerequisites, standards and authoritative source access (QP/PP also use the verified taught CP content as the common curriculum). Withhold the current producer's research/plan/content, conclusions, scores, answer keys and solutions. QA independently derives expected core concepts, mechanisms, credible sources, outcome probes, scope boundaries and criterion anchors; freeze baseline with evidence before revealing producer output. This can run in parallel with production. Then compare actual candidate and both sets of references, reconcile disagreement with authoritative evidence, and escalate material curriculum ambiguity to PO/Architect. Independent verification is not a competing syllabus or duplicate downstream CP research.
+
+Use distinct context, not a role switch in the producer's context. Report actual isolation, authorship, model/tools and limitations. Qualified non-author QA may cover multiple nodes if independent context/baseline remains intact; AR-08 is a non-author final reviewer, preferably distinct from stage QA. If independent review or mandatory source verification is unavailable, mark NOT_RUN/BLOCKED and escalate; no invented agent, guessed score, self-review or automatic PO waiver. Explicit PO resolution cannot be described as independent PASS.
+
+### Evidence-based scoring
+
+Score weighted criterion fulfillment 0–100, not probability/confidence. Anchor 0 absent/incorrect, 25 major deficiency, 50 partial, 75 mostly fulfilled with gaps, 100 fully demonstrated; intermediate values require concrete evidence. Sum weight × fulfillment / 100. Pin criteria and weights totaling 100 before seeing candidate; justify genuinely inapplicable criteria and redistribute before grading. Record criterion weight, score, observed/expected evidence and gap. No aggregate if required evidence is NOT_RUN. Assess each lesson/substantive output, not a batch average masking a failure.
+
+| Score | Gate |
+| --- | --- |
+| 90–100 | PASS only with every required core outcome evidenced, zero unresolved material/critical findings and applicable mandatory checks PASS. |
+| 80–89 | Targeted refinement; dependent work remains blocked. |
+| 70–79 | Substantial refinement. |
+| 0–69 | Major deficiency; revisit assumptions and evidence before rewriting. |
+
+Material factual error, missing core outcome, hidden required prerequisite, misleading answer/feedback, security/accessibility violation, stale input or missing mandatory evidence blocks regardless of aggregate. Technical gates (actual tests, render/PDF/browser, schema/version/identity, security, CI as applicable) are actual PASS/FAIL/NOT_RUN, never replaced by educational score. The stricter decision prevails.
+
+Default profiles (weights %, total 100; tailor only before candidate review to applicable approved objectives/standards):
+
+| Node | Criteria |
+| --- | --- |
+| CP-02 Research | Accuracy 25; core coverage 25; mechanisms/depth 20; sources 15; examples/tester relevance 10; audience 5. |
+| CP-03 Instructional Design | Outcome coverage 25; progression 25; mental model 20; prerequisites 10; worked examples/representation 15; cross-lesson continuity 5. |
+| CP-04 Author | Accuracy 25; depth 20; coherence 20; coverage 15; examples/transfer 10; standalone Summary 10. |
+| CP-05/06 and PP-05 Design | Learning fit 30; usability/accessibility 25; contract feasibility 20; meaningful representation/state coverage 15; consistency 10. |
+| CP-07/08 actual lesson | Existing CP-08 rubric and EDU criteria; review actual MDX/Summary/PDF content and fidelity to reviewed handoff. |
+| QP-01/02 research/design | Taught scope and coverage 30; correctness 25; cognitive demand 20; transfer 15; gaps/duplicates 10. |
+| QP-03/04 bank | Correct unambiguous answer/reasoning 30; taught alignment 25; distractors 20; explanations/transfer 15; coverage/duplicates 10. |
+| PP-01/02 analysis/design | Skill/outcome/CP alignment 30; level/progression 20; realism 20; feasibility/safety 20; justified selection (including none) 10. |
+| PP-03/04 scenario/evaluation | Correctness/reproducibility 25; outcome validity/alternatives 25; taught alignment 20; feedback 20; isolation 10. |
+| PP-06/07 actual exercise | Observable outcome/correctness 30; alignment 25; tasks/feedback 20; scenarios/alternatives 15; usability/guidance 10. |
+
+CP-01 actual rules and component readiness, technical validation, integrated and final review retain hard gates. Score substantive design/knowledge where applicable, not tests or CI. QA nodes verify production outputs, never recursively spawn reviewers of reviews.
+
+### Compact traceability
+
+Use existing plan/blueprint, task checkpoint or review evidence: parent/blueprint revision; node/unit and R0–R3; producer/reviewer IDs and actual model/effort or UNKNOWN; isolation and independently frozen baseline; exact inputs/output revision/hash; criteria/scores and concrete evidence; blocking findings, correction and retest; PASS/RETRY/WAIT/BLOCKED and next eligible node. Keep earlier attempts; reuse valid baselines and unaffected outputs. No artificial page/word/heading/media/source quotas; no extra mandatory artifact, child claim, separate PR or scheduler. One accountable Mít parent/branch/PR and actual authority remain.

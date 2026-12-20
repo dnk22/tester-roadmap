@@ -52,3 +52,7 @@ CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules car
 ## Existing authority
 
 [Lesson Architecture](../../learning/lesson-architecture.md), [Content Authoring Guide](../content-authoring-guide.md), [Lesson Content Design System](../../ui/lesson-content-design-system.md).
+
+## Stage Quality Loop (2026-12-20 ICT)
+
+For new admissions and expressly authorized future refinements under [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): AR-06 independently derives expected outcomes, prerequisites, causal model and learner probes before opening the designer's plan. Verify teaching progression, concept depth, useful worked examples, cross-lesson continuity, cognitive load and transfer. Reject superficial outlines or unexplained relationships before CP-04. No fixed heading or length quota.

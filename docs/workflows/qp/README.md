@@ -1,6 +1,8 @@
-# Question Production — QP v1.0
+# Question Production — QP v1.1
 
 PO-approved 2026-12-17 ICT. Standing workflow for Question Production within admitted module or correction scope. QP means **Question Production** here; QA-PATROL/QP-01–07 are separate exploratory test profiles. This folder is the normative authoring entry point, not a second runtime bank or independent execution authorization.
+
+**PO-approved Quality Loop (2026-12-20 ICT):** For new admissions and expressly authorized future refinements, enforce [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) at each substantive node, including independent baseline, evidence score, mandatory gates and up to three corrections. No dependent progression before PASS. Existing Newbie and publication work unchanged.
 
 ## Read by assignment
 
@@ -13,6 +15,7 @@ The canonical assignment routes are in the structured metadata below (read manua
   "kind": "router",
   "workflow": "QP",
   "requires": [
+    "VERIFICATION-LOOP",
     "QP-PRODUCTION-WORKFLOW",
     "MA-PROTOCOL",
     "AR-FRAMEWORK",

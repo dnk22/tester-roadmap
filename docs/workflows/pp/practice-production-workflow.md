@@ -1,4 +1,4 @@
-# Practice Production Workflow — PP-01–08 / PP-R01–12
+# Practice Production Workflow v1.1 — PP-01–08 / PP-R01–12
 
 <!-- docs-graph -->
 ```json
@@ -10,6 +10,10 @@
 <!-- /docs-graph -->
 
 PO-approved 2026-12-17 ICT — PP v1.0 standing standard for Practice work within admitted scope. Read [PP index](README.md) and the actual approved scope. No new task, dependency, schema, engine, hosted mutation or release authority.
+
+## PO amendment — Stage Quality Loop (2026-12-20 ICT)
+
+Apply [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) for new admissions/expressly authorized future refinements. AR-06 reviews PP-01 skill/selection, PP-02 design, PP-03 scenario/data, PP-04 evaluation, PP-05 learning presentation and PP-06 actual activity through PP-07, before dependent handoffs. Derive expected learner skills/evidence and acceptable alternatives from approved blueprint and actual taught CP before producer outputs. Reason through scenario or perform actual task from learner-visible information before viewing solution/evaluation rubric, then compare data, feedback and outcomes. AR-07 verifies applicable PP-04/05 feasibility/safety and PP-08 actual technical/visual checks; AR-08 final review remains. For justified none, independently review PP-01/02 rationale; subsequent inapplicable nodes are not fictional deliverables. Preserve synthetic isolation, existing engine, QP independence and publication limits.
 
 ## Standing rules
 

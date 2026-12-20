@@ -1,10 +1,12 @@
-# Lesson Production — CP v2.3
+# Lesson Production — CP v3.0
 
 Documentation organization revision, 2026-12-17 ICT. Carries forward PO-approved CP v2.1 and its 2026-12-17 shared-knowledge amendment without changing CP-01–09, CP-R01–12, REF/PED/VIS/SUM/EDU, role assignments, gates or task-specific exceptions. Content-first, Component-standardized. Standing method for Lesson work within admitted scope, not execution authorization. The [v2.1 source at its immutable commit](https://github.com/dnk22/tester-roadmap/blob/a9935405a91fe34c6e8e4f8f51362697b699338e/sources/specifications/content-architecture/content-production-workflow.md) remains historical evidence.
 
 **PO-approved Tester-first Knowledge amendment (2026-12-18 ICT):** Apply [CP-R13](instructional-design-standard.md#standing-rules) in knowledge research and instructional design, with [EDU-11](lesson-educational-qa.md#educational-qa) at independent educational review. The amendment applies to newly admitted lessons and expressly scoped refinements; it does not reopen accepted lessons, change the CP stages or displace PED-02.
 
 **PO-approved CP v2.3 quality refinement (2026-12-19 ICT), following the N03–N09 knowledge/PDF review at `bc41bee927741a6d1282cc93289f8d3b0dc420c3`.** Strengthens actual knowledge depth, concept-first pedagogy, semantic visuals, standalone Summary and evidence-based Educational QA in the existing stages. See [workflow amendment](content-production-workflow.md#po-amendment--knowledge-depth-and-educational-quality-2026-12-19-ict). Read only applicable stage standards; no new workflow, agent, mandatory file, quota or approval stage. Applies to newly admitted lessons and expressly scoped refinements; preserve existing claims, approved revisions and publication authority. N03–N09 remedial groups remain separately admitted; N01/N02 excluded from that review, no changes to Quiz/Practice scope.
+
+**PO-approved Quality Loop (2026-12-20 ICT):** For new admissions and expressly authorized future refinements, enforce [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) at each substantive node, including independent baseline, evidence score, mandatory gates and up to three corrections. No dependent progression before PASS. Existing Newbie and publication work unchanged.
 
 ## Read by assignment
 
@@ -17,6 +19,7 @@ The canonical assignment routes are in the structured metadata below (read manua
   "kind": "router",
   "workflow": "CP",
   "requires": [
+    "VERIFICATION-LOOP",
     "CP-CONTENT-PRODUCTION-WORKFLOW",
     "MA-PROTOCOL",
     "AR-FRAMEWORK",

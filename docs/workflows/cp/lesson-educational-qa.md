@@ -34,3 +34,7 @@ Accuracy 20%, depth 20%, natural learning flow 20%, concise standalone recall/re
 ## Applicable standards
 
 Read the actual Summary and MDX against [instructional design](instructional-design-standard.md), [research](knowledge-research-standard.md), [summary and references](knowledge-summary-standard.md), [presentation](lesson-presentation-standard.md), and [CA-08](../../architecture/content/validation-acceptance.md). CP-08 handoff and independence requirements remain in the workflow.
+
+## Stage Quality Loop (2026-12-20 ICT)
+
+For new admissions and expressly authorized future refinements under [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): The existing CP-08 rubric is the default weighted actual-lesson profile; QL mandatory 90 threshold and zero material findings apply per lesson. Independently check upstream research/design/content and actual integrated MDX/Summary/generated PDF content against frozen independent expectations, not producer reports. This supersedes guidance-only/when-supported wording for QL scope; CP-09 actual PDF/browser checks remain.

@@ -1,4 +1,4 @@
-# Agent Role & Competency Framework v1.1 — AR-01–AR-08
+# Agent Role & Competency Framework v1.2 — AR-01–AR-08
 
 <!-- docs-graph -->
 ```json
@@ -23,6 +23,10 @@ PO-approved 2026-12-16 ICT. Applies across admitted TesterLab work, including Le
 | [AR-08 Independent Reviewer](independent-reviewer.md) | Reviewer | Read-only exact candidate review |
 
 Mít sets role-specific subject/stack competency, audience, actual inputs and scope; read role profile + [Knowledge Gap Protocol](knowledge-gap-protocol.md) + [Assignment Contract](task-assignment-contract.md). Use minimum relevant context. One role may be executed directly by Mít or combined when safe and useful; no compulsory agent per role, no idle workers, no nested agents, no child remote operations, no new model/cost/permission. Capacity and dispatch are governed by [MA-02](multi-agent-execution-protocol.md); [MA-03 Quality First](multi-agent-execution-protocol.md#ma-03--model-selection-and-resource-budget) applies to every profile and instance, including direct, default and fallback execution. No extra parent concurrency or new operational authority. Non-author verification required to call review independent. All conclusions have evidence; unknown or NOT_RUN disclosed. Internal role gates do not replace PO acceptance. Roles, Skills (how-to workflows) and Tasks (current scope) are distinct; role files are not automatically installed runtime skills. Future skill packaging only when separately admitted.
+
+## Stage Quality Loop specialization (2026-12-20 ICT)
+
+For newly admitted CP/QP/PP and expressly authorized future refinements under [QL-01–06](../workflows/development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): AR-01 researches verified material knowledge; AR-02 structures the learning/assessment experience; AR-03 authors the detailed teaching narrative, concise Summary and respective scoped assessment/scenario content; AR-04 selects meaningful presentation; AR-05 implements reviewed content/contracts faithfully. AR-06 independently verifies knowledge, design, author content and implemented educational experience immediately at each applicable node; AR-07 independently verifies applicable component/technical feasibility and actual runtime/visual checks. AR-08 independently verifies final exact candidate, preferably separate from stage QA. A producer of the artifact or relevant upstream knowledge/design cannot be its gate reviewer. Mít may batch independent scopes or combine compatible production assignments, but not bypass independent baseline or gate. Review capability unavailable blocks affected work, with explicit NOT_RUN. No new AR profile, required one-agent-per-stage, nested delegation, new authority or model entitlement. Use MA-03 scoped GPT-6.2 Sol highest supported effort.
 
 ## Instance model (MA v1.3, 2026-12-17 ICT)
 
