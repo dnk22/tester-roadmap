@@ -111,3 +111,21 @@ AR-06 `f01_independent_cp02` (selected Sol Ultra, no worker-side runtime display
 | L07 | Compare role responsibilities rather than titles, six skills with observable use, whole-team including collaboration with business/dev, four qualitative independence levels with benefits/costs relative to author/work product (coauthor exception), sharing context ≠ losing independence. Summary contains a workable B24 mismatch message with AC/setup/build/expected/actual and no 5%-blame, levels/trade-off and no implied authority. |
 
 Retain accepted fixture `200.000 → 180.000 / 190.000`, expired expected `200.000` unrun for L05/L06, v2 `170.000`, and L07 pre-investigation knowledge fence. No formatting for its own sake, repetitive template, extra curriculum, paid service, tool access, samples of proprietary exams, or false PDF/render claim. QA checks exact 14 LO/30 keywords with ownership, not text volume. Weights per lesson: accuracy 25, depth 20, coherence 20, coverage 15, transfer/example 10, standalone Summary 10; ≥90 plus all hard gates, no missing required source/artifact, material distortion, omitted Core, hidden access/prerequisite, inconsistency, scope or safety failure. CP-05–09/MP and assessment/Practice remain separate.
+
+## CP-04 R0 independent gate
+
+Seven detailed narratives and separate Summaries at exact `f7b33a6b9a70a12b7ac9d56ca0835094ab1b4c17` under `f01-drafts/`, author contexts `f01_author_cp04_a` L01–03, `f01_author_cp04_b` L04–07 (Sol Ultra selected). Independent non-author AR-06 `f01_independent_cp02` read Summaries separately before lessons, after blind baseline `b8ce93de555dd08d83339b94c9c5a2c51331f36a`. All 14 LO and 30 keywords represented; B24, v2 expected, combinations verified. CP-04 quality ≠ canonical render or product acceptance.
+
+| Unit | Accuracy /25 | Depth /20 | Coherence /20 | Core /15 | Transfer /10 | Summary /10 | Total | Gate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| L01 | 25 | 19.5 | 19.5 | 15 | 10 | 9.5 | 98.5 | PASS |
+| L02 | 25 | 19.5 | 19.5 | 15 | 10 | 10 | 99 | PASS |
+| L03 | 23.5 | 18 | 17.5 | 14 | 9.5 | 8.5 | 91 | REFINE |
+| L04 | 24.5 | 17.5 | 19.5 | 13.5 | 9.5 | 9 | 93.5 | REFINE |
+| L05 | 24.5 | 19.5 | 19 | 15 | 10 | 9.5 | 97.5 | PASS |
+| L06 | 24.5 | 19 | 18 | 15 | 10 | 9.5 | 96 | PASS |
+| L07 | 24.5 | 19.5 | 18.5 | 15 | 9.5 | 9.5 | 96.5 | PASS |
+
+- **CP04-R0-F01, material L03:** narrative only shows loss of network revealing a missing fallback; add contrast showing environment can contribute to a valid observed failure without confirming product defect location, and unknown/invalid setup cannot establish expected comparison. Summary keep same distinction. Clarify checklist points to draft plus *missing* identification step are verified root contributors. Finish narrative with recall of observation/hypothesis/verified and confirmation/regression. B24 evidence unchanged.
+- **CP04-R0-F02, material L04:** sample 6/40 vs 1/2 shows unequal effort, but narrative/Summary must explicitly teach what clustering is: a disproportionate share of discovered defects/operational failures in relatively few parts. Keep example as caution not proof, no absolute percentage or safety inference. 
+- Retain accepted evidence: CAN-v1/V&V with limits; 09:00/8s ≤3s distinctions and QA feedback; L05 scope/iteration/unrun distinction; L06 correct B24 and P07 artifact/trace reasoning, standalone v1/v2 and three reference sets; L07 six skills/four levels with authorship and B24 observed report. R1 limited to L03/L04; independently retest only those, other prose byte-identical.
