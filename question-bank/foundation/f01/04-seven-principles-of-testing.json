@@ -364,30 +364,30 @@
       "id": "f01-04-q09",
       "lessonId": "foundation-f01-seven-principles-of-testing",
       "type": "MULTIPLE_CHOICE",
-      "content": "Hệ thống hoàn tiền đã đạt trong các lượt đã chọn cho đơn lẻ, chưa kiểm đơn ghép. Chứng từ chung cho nhiều người không có trong đặc tả và hệ thống hiện không cấp; nhóm sử dụng đã xác nhận thiếu chứng từ này thì không thể quyết toán. Chọn tất cả nhận định có căn cứ.",
+      "content": "Cổng đăng ký lớp ở nhà văn hóa đã đạt các lượt đăng ký mới được chọn, nhưng chưa thử dời lịch. Nếu một lớp chuyển sang hội trường không có mạng, nhân viên sẽ cần mở danh sách điểm danh ngoại tuyến. Đặc tả không yêu cầu việc đó và bản hiện tại không mở được danh sách ngoại tuyến. Chọn tất cả nhận định có căn cứ.",
       "options": [
         {
           "id": "a",
-          "content": "Các lượt đạt với đơn lẻ không cho kết luận về khiếm khuyết ở trường hợp đơn ghép chưa thử."
+          "content": "Các lượt đăng ký mới đạt chưa cho kết luận về khiếm khuyết ở đường dời lịch chưa thử."
         },
         {
           "id": "b",
-          "content": "Đạt các yêu cầu đã viết vẫn chưa đủ cho quyết toán vì hệ thống không cấp chứng từ chung."
+          "content": "Nếu cần điểm danh ngoại tuyến, đúng các yêu cầu đã viết vẫn chưa đủ để phục vụ buổi học đó."
         },
         {
           "id": "c",
-          "content": "Thiếu chứng từ chung chứng minh bản phần mềm không thực hiện đúng một tiêu chí đã duyệt."
+          "content": "Không mở được danh sách ngoại tuyến chứng minh cổng đã vi phạm một tiêu chí được duyệt."
         },
         {
           "id": "d",
-          "content": "Chạy đủ đơn ghép theo đặc tả hiện có sẽ tạo bằng chứng nhu cầu quyết toán đã được đáp ứng."
+          "content": "Chạy đủ các ca dời lịch theo đặc tả hiện tại sẽ cho biết cổng có phục vụ điểm danh ngoại tuyến không."
         }
       ],
       "correctAnswers": [
         "a",
         "b"
       ],
-      "explanation": "Hai vấn đề độc lập: chưa thử đơn ghép là giới hạn của bằng chứng kiểm thử, còn việc thiếu yêu cầu chứng từ chung là sai khác giữa đặc tả và nhu cầu đã xác nhận. Không thể lấy việc chạy thêm ca theo đặc tả cũ để thay cho việc làm rõ nhu cầu.",
+      "explanation": "Việc dời lịch chưa thử là giới hạn của bằng chứng từ các lượt đăng ký mới, bất kể hội trường có mạng hay không. Nếu phải điểm danh ở nơi không có mạng, bản hiện tại lại thiếu một khả năng cần dùng mà đặc tả bỏ sót. Chạy thêm ca dời lịch có thể bổ sung bằng chứng về việc dời lịch, nhưng không giải quyết nhu cầu điểm danh ngoại tuyến.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -463,7 +463,7 @@
         },
         {
           "id": "b",
-          "content": "Chạy ca có người thay khi đã có bản, đo từ lúc bàn giao đến lúc ca nhận thấy thông báo."
+          "content": "Đo ca có người thay theo mốc bàn giao; kết quả ca thường chưa cho biết thời gian của ca này."
         },
         {
           "id": "c",

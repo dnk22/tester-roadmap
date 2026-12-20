@@ -200,7 +200,7 @@
         },
         {
           "id": "d",
-          "content": "Lượt này cho phép chốt mức phí bọc quà đã được sửa về 8.000 ₫."
+          "content": "Lượt này đã kiểm cả quy tắc phí bọc quà vì có đối chiếu tổng đơn."
         }
       ],
       "correctAnswers": [
@@ -229,29 +229,29 @@
       "id": "f01-03-q06",
       "lessonId": "foundation-f01-errors-defects-failures-debugging",
       "type": "SINGLE_CHOICE",
-      "content": "Tiêu chí yêu cầu mỗi lượt tìm lịch trả kết quả trong tối đa 4 giây, kể cả ở độ trễ mạng thử 250 mili giây. Cùng bản, dữ liệu và thao tác, lượt mạng thường mất 2 giây; lượt ở đúng cấu hình 250 mili giây mất 6 giây. Nên ghi gì?",
+      "content": "Tiêu chí xuất phiếu yêu cầu tải được tệp ngay cả khi trình duyệt chặn cửa sổ bật lên. Đội chạy hai lượt có cùng trạng thái ban đầu, build, trình duyệt, dữ liệu và thao tác; chỉ đổi cài đặt chặn cửa sổ. Khi tắt chặn, tệp tải được. Khi bật chặn, thao tác xuất kết thúc mà không có tệp tải về. Nên ghi gì?",
       "options": [
         {
           "id": "a",
-          "content": "Mạng là nguyên nhân gốc vì đó là điều kiện duy nhất đã thay đổi giữa hai lượt."
+          "content": "Cài đặt chặn cửa sổ là nguyên nhân gốc, nên không cần điều tra phần xuất phiếu."
         },
         {
           "id": "b",
-          "content": "Cấu hình thử 250 mili giây không hợp lệ vì làm lượt chạy vượt 4 giây."
+          "content": "Lượt bật chặn không dùng để đối chiếu được vì thao tác xuất phải có quyền mở cửa sổ."
         },
         {
           "id": "c",
-          "content": "Chỉ ghi có khác biệt thời gian; chưa thể nói tiêu chí bị vi phạm nếu chưa thấy khiếm khuyết."
+          "content": "Chỉ ghi hai lượt khác nhau; phải tìm được khiếm khuyết rồi mới nói tiêu chí bị vi phạm."
         },
         {
           "id": "d",
-          "content": "Lượt 6 giây vi phạm yêu cầu áp dụng; nguyên nhân chính xác vẫn chưa được xác định."
+          "content": "Lượt bật chặn vi phạm tiêu chí; chưa rõ khiếm khuyết ở đâu hoặc nguyên nhân chính xác."
         }
       ],
       "correctAnswers": [
         "d"
       ],
-      "explanation": "Yêu cầu bao gồm đúng điều kiện thử đó nên đã có bằng chứng vi phạm giới hạn. So hai lượt cho thấy hành vi khác theo điều kiện, không đủ để định vị chỗ sai hoặc giải thích chính xác vì sao.",
+      "explanation": "Chặn cửa sổ là một điều kiện được tiêu chí yêu cầu hỗ trợ, nên không tải được tệp trong lượt đó là sự cố lúc chạy. So hai lượt cho thấy sự cố xuất hiện trong điều kiện nào, nhưng không xác định chính xác phần nào xử lý sai hoặc vì sao.",
       "difficulty": "intermediate",
       "references": [
         {

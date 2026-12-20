@@ -184,7 +184,7 @@
       "id": "f01-02-q05",
       "lessonId": "foundation-f01-software-quality-qa-qc",
       "type": "SINGLE_CHOICE",
-      "content": "Đội thêm quy ước chung: yêu cầu cần giới hạn thời gian phản hồi phải nêu ngưỡng và cách đo. Bằng chứng nào cho thấy quy ước được dùng trong các lần review sau, thay vì chỉ được ghi lên tài liệu?",
+      "content": "Đội thêm quy ước chung: mỗi yêu cầu có giới hạn thời gian phản hồi phải ghi ngưỡng và cách đo. Trong các lần review tiếp theo, ghi nhận nào cho thấy người duyệt đã dùng quy ước để đánh giá nội dung một yêu cầu?",
       "options": [
         {
           "id": "a",
@@ -196,7 +196,7 @@
         },
         {
           "id": "c",
-          "content": "Hồ sơ review sau ghi ngưỡng và cách đo đã được đối chiếu trên yêu cầu."
+          "content": "Nhận xét trên yêu cầu nêu ngưỡng 3 giây đã có, nhưng còn thiếu mốc bắt đầu đo."
         },
         {
           "id": "d",
@@ -206,7 +206,7 @@
       "correctAnswers": [
         "c"
       ],
-      "explanation": "Điều cần chứng minh ở đây là hành động trong các lần review sau. Hồ sơ ghi mục đã đối chiếu cho thấy quy ước được áp dụng ở các lượt đó. Việc sửa mẫu, phổ biến quy ước hoặc một bản chạy nhanh không tự chứng minh người review đã dùng quy ước.",
+      "explanation": "Nhận xét chỉ rõ phần đã có, là ngưỡng 3 giây, và phần còn thiếu, là mốc bắt đầu đo. Đó là bằng chứng người duyệt đã áp dụng quy ước khi đánh giá yêu cầu này. Cập nhật mẫu, xác nhận đã nhận quy ước hay đo thấy bản chạy nhanh không cho biết điều đó.",
       "difficulty": "beginner",
       "references": [
         {

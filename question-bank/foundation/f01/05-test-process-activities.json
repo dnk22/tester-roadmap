@@ -419,7 +419,7 @@
       "id": "f01-05-q10",
       "lessonId": "foundation-f01-test-process-activities",
       "type": "SINGLE_CHOICE",
-      "content": "Quy tắc đồng bộ: màn gọi kho phải thấy trạng thái mới trong 2 phút tính từ lần lưu ở màn bán. Hai màn có thể được triển khai vào các thời điểm khác nhau. Khi thiết kế việc ghi bằng chứng, nên giữ thông tin nào?",
+      "content": "Trước khi lưu thay đổi ở màn bán, màn kho đang hiện trạng thái cũ. Theo quy tắc, màn kho phải thấy trạng thái mới trong vòng 2 phút kể từ lần lưu. Hai màn có thể được triển khai riêng. Nên ghi bằng chứng nào để đối chiếu quy tắc trên đúng phiên bản?",
       "options": [
         {
           "id": "a",
@@ -431,7 +431,7 @@
         },
         {
           "id": "c",
-          "content": "Mốc lưu ở màn bán, mốc quan sát ở màn kho, trạng thái và bản chạy của hai màn."
+          "content": "Mốc lưu, trạng thái màn kho đúng khi hết 2 phút và bản chạy của cả hai màn."
         },
         {
           "id": "d",
@@ -441,7 +441,7 @@
       "correctAnswers": [
         "c"
       ],
-      "explanation": "Hai màn và hai mốc là một phần của bối cảnh kiểm. Muốn đối chiếu cửa sổ 2 phút và tái kiểm trên đúng phiên bản, cần cả mốc lưu, mốc quan sát liên quan và mã bản chạy của từng màn; giờ mở phiên không thay mốc nghiệp vụ.",
+      "explanation": "Ghi mốc lưu rồi kiểm trạng thái ở màn kho tại mốc lưu cộng 2 phút, hoặc ghi thời điểm thấy trạng thái mới nếu quan sát được trước hạn. Lưu bản chạy của cả hai màn để biết đã kiểm thiết lập nào. Giờ mở phiên hay một ảnh không gắn với thời hạn không đủ.",
       "difficulty": "intermediate",
       "references": [
         {

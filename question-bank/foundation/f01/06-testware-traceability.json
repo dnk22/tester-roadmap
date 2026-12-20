@@ -7,8 +7,8 @@
       "content": "Nhóm đọc tiêu chí AC-3 để tìm hai câu mâu thuẫn trong chính tiêu chí. Sau khi thống nhất, họ dùng AC-3 để kiểm chức năng trả thiết bị trên bản chạy. Vai trò của AC-3 thay đổi thế nào?",
       "options": [
         {
-          "id": "a",
-          "content": "Là căn cứ ở lượt đọc, rồi là đối tượng ở lượt kiểm trên bản chạy."
+          "id": "d",
+          "content": "Là căn cứ trong cả hai lượt vì tài liệu có chứa tiêu chí chấp nhận."
         },
         {
           "id": "b",
@@ -19,8 +19,8 @@
           "content": "Là đối tượng ở lượt đọc, rồi là căn cứ ở lượt kiểm trên bản chạy."
         },
         {
-          "id": "d",
-          "content": "Là căn cứ trong cả hai lượt vì tài liệu có chứa tiêu chí chấp nhận."
+          "id": "a",
+          "content": "Là căn cứ ở lượt đọc, rồi là đối tượng ở lượt kiểm trên bản chạy."
         }
       ],
       "correctAnswers": [
@@ -53,20 +53,20 @@
       "content": "Một ghi chú viết “không gia hạn khi thiết bị đã có người chờ”. Ghi chú thứ hai nêu đơn đang mượn có người chờ, thao tác bấm Gia hạn và kỳ vọng hệ thống không đổi hạn trả. Hai ghi chú có công dụng nào?",
       "options": [
         {
-          "id": "a",
-          "content": "Ghi chú đầu nêu điều cần kiểm; ghi chú sau cụ thể hóa thiết lập và kỳ vọng của ca."
-        },
-        {
-          "id": "b",
-          "content": "Ghi chú đầu là ca hoàn chỉnh; ghi chú sau chỉ ghi yêu cầu để chuẩn bị dữ liệu trong phiên."
-        },
-        {
           "id": "c",
           "content": "Ghi chú đầu là thủ tục thực thi; ghi chú sau là kết quả đã quan sát trên bản thử."
         },
         {
+          "id": "a",
+          "content": "Ghi chú đầu nêu điều cần kiểm; ghi chú sau cụ thể hóa thiết lập và kỳ vọng của ca."
+        },
+        {
           "id": "d",
           "content": "Cả hai đều là điều kiện cần kiểm; chỉ khi thao tác mới hình thành một ca kiểm thử."
+        },
+        {
+          "id": "b",
+          "content": "Ghi chú đầu là ca hoàn chỉnh; ghi chú sau chỉ ghi yêu cầu để chuẩn bị dữ liệu trong phiên."
         }
       ],
       "correctAnswers": [
@@ -99,20 +99,20 @@
       "content": "Ca kiểm cần một lịch đã có khách và màn đổi giờ trên bản H9. Hồ sơ chỉ có hai dòng: “cần lịch đã có khách”; “đã tạo lịch thử P07 ở đúng trạng thái, chưa mở và đối chiếu bản chạy”. Tình trạng chuẩn bị nào có chứng cứ?",
       "options": [
         {
-          "id": "a",
-          "content": "Dữ liệu và môi trường đều mới là yêu cầu; chưa có hiện vật nào sẵn để dùng."
-        },
-        {
           "id": "b",
           "content": "Dữ liệu và môi trường đều đã sẵn; việc tạo P07 đủ xác nhận bản H9."
         },
         {
-          "id": "c",
-          "content": "Yêu cầu môi trường đã được đáp ứng, còn lịch P07 mới là mô tả dữ liệu cần có."
-        },
-        {
           "id": "d",
           "content": "Đã có dữ liệu P07 phù hợp; chưa có chứng cứ môi trường đang chạy đúng H9."
+        },
+        {
+          "id": "a",
+          "content": "Dữ liệu và môi trường đều mới là yêu cầu; chưa có hiện vật nào sẵn để dùng."
+        },
+        {
+          "id": "c",
+          "content": "Yêu cầu môi trường đã được đáp ứng, còn lịch P07 mới là mô tả dữ liệu cần có."
         }
       ],
       "correctAnswers": [
@@ -145,20 +145,20 @@
       "content": "Hồ sơ A ghi “mở lịch thử → đổi giờ → ghi kết quả → trả lịch về giờ cũ”. Hồ sơ B tên “Đổi và hủy lịch”, gồm một ca đổi và một ca hủy. A và B khác nhau thế nào?",
       "options": [
         {
-          "id": "a",
-          "content": "A là bộ ca có bốn mục; B là thủ tục vì tên đã nêu hai hành động."
-        },
-        {
-          "id": "b",
-          "content": "A là thủ tục có thứ tự thao tác; B là bộ ca gom theo phạm vi."
-        },
-        {
           "id": "c",
           "content": "A là một điều kiện kiểm; B là nhật ký những thao tác đã xảy ra."
         },
         {
           "id": "d",
           "content": "A và B đều mô tả thứ tự thực thi, chỉ khác độ chi tiết từng bước."
+        },
+        {
+          "id": "a",
+          "content": "A là bộ ca có bốn mục; B là thủ tục vì tên đã nêu hai hành động."
+        },
+        {
+          "id": "b",
+          "content": "A là thủ tục có thứ tự thao tác; B là bộ ca gom theo phạm vi."
         }
       ],
       "correctAnswers": [
@@ -191,10 +191,6 @@
       "content": "Một hồ sơ có ba dòng: (1) B31, 09:12, bấm In và thấy tổng 90.000 ₫; (2) kỳ vọng 80.000 ₫, kết luận không đạt; (3) đến mốc bàn giao, 1 không đạt, 1 chưa chạy và thiếu dữ liệu ca còn lại. Nhận định nào đúng? Chọn tất cả phương án đúng.",
       "options": [
         {
-          "id": "a",
-          "content": "Dòng (1) là kết quả đánh giá đầy đủ vì đã có số quan sát và bản chạy."
-        },
-        {
           "id": "b",
           "content": "Dòng (2) là kết quả kiểm thử vì đối chiếu kỳ vọng và ghi kết luận."
         },
@@ -205,6 +201,10 @@
         {
           "id": "d",
           "content": "Dòng (3) có vai trò báo cáo vì tổng hợp tình trạng và chứng cứ còn thiếu."
+        },
+        {
+          "id": "a",
+          "content": "Dòng (1) là kết quả đánh giá đầy đủ vì đã có số quan sát và bản chạy."
         }
       ],
       "correctAnswers": [
@@ -238,16 +238,16 @@
       "content": "Trước phiên khám phá đăng ký nhóm, nhóm cần một hiện vật nói rõ mục tiêu là tìm chỗ khó hiểu khi mời thêm người và phạm vi chỉ gồm màn mời, nhưng không ấn định từng thao tác. Hiện vật nào phù hợp nhất?",
       "options": [
         {
-          "id": "a",
-          "content": "Thủ tục kiểm thử, vì cần một thứ tự mở màn, mời người và dọn dữ liệu sau phiên."
+          "id": "c",
+          "content": "Test charter, vì cần định hướng mục tiêu và phạm vi mà không ấn định từng bước."
         },
         {
           "id": "b",
           "content": "Bộ ca kiểm thử, vì cần gom các ca đã biết theo chức năng mời thành viên."
         },
         {
-          "id": "c",
-          "content": "Test charter, vì cần định hướng mục tiêu và phạm vi mà không ấn định từng bước."
+          "id": "a",
+          "content": "Thủ tục kiểm thử, vì cần một thứ tự mở màn, mời người và dọn dữ liệu sau phiên."
         },
         {
           "id": "d",
@@ -284,20 +284,20 @@
       "content": "`OBS-7` trỏ tới lượt `R7` trên B31. `R7` chạy `TC-02` theo `AC-4 v1`: chờ tối đa 3 giây; quan sát 5 giây. Cũng có `AC-4 v2` ghi tối đa 6 giây, chưa áp dụng cho R7. Dấu vết này hỗ trợ kết luận nào?",
       "options": [
         {
-          "id": "a",
-          "content": "R7 lệch 2 giây theo v1; dấu vết chưa chỉ ra phần xử lý gây chậm."
-        },
-        {
-          "id": "b",
-          "content": "Lượt R7 đạt vì v2 cho phép 6 giây và vẫn dùng cùng mã AC-4."
+          "id": "d",
+          "content": "Lượt R7 không đạt theo v1 nên đã xác minh khiếm khuyết nằm trong AC-4."
         },
         {
           "id": "c",
           "content": "Lượt R7 chưa phân được đạt hay không đạt vì tồn tại hai phiên bản AC-4."
         },
         {
-          "id": "d",
-          "content": "Lượt R7 không đạt theo v1 nên đã xác minh khiếm khuyết nằm trong AC-4."
+          "id": "b",
+          "content": "Lượt R7 đạt vì v2 cho phép 6 giây và vẫn dùng cùng mã AC-4."
+        },
+        {
+          "id": "a",
+          "content": "R7 lệch 2 giây theo v1; dấu vết chưa chỉ ra phần xử lý gây chậm."
         }
       ],
       "correctAnswers": [
@@ -327,29 +327,29 @@
       "id": "f01-06-q08",
       "lessonId": "foundation-f01-testware-traceability",
       "type": "SINGLE_CHOICE",
-      "content": "`AC-10 v1` cho phép giữ phòng 20 phút và liên kết tới ca T10 đã chạy. `AC-10 v2` đổi thời hạn thành 10 phút. Ca T11 kiểm thao tác lọc phòng, chỉ liên kết với một AC khác không đổi. Việc nào dùng truy vết đúng?",
+      "content": "Báo cáo chỉ có hai lượt: `R10` chạy ca `T10` theo `AC-10 v1` (giữ phòng 20 phút); `R11` chạy ca `T11` theo `AC-11 v1` (lọc phòng). Sau đó `AC-10 v2` đổi thời hạn giữ phòng thành 10 phút, còn `AC-11` không đổi. Báo cáo nên thể hiện các liên kết bằng chứng thế nào?",
       "options": [
         {
-          "id": "a",
-          "content": "Sửa thời hạn mong đợi của lượt T10 cũ thành 10 phút để lịch sử thống nhất với v2."
+          "id": "d",
+          "content": "Giữ R10 dưới v1, đánh dấu v2 chưa có lượt trong báo cáo; giữ nguyên link R11."
         },
         {
-          "id": "b",
-          "content": "Giữ nguyên T10 cho v2 vì ca vẫn mang tên giữ phòng, chỉ sửa tiêu đề trong báo cáo."
+          "id": "a",
+          "content": "Chuyển R10 sang AC-10 v2 để dùng chuẩn mới; giữ R11 dưới tiêu chí lọc phòng."
         },
         {
           "id": "c",
-          "content": "Làm lại cả T10 và T11 vì cùng module, rồi dùng kết quả mới thay hồ sơ cũ."
+          "content": "Bỏ liên kết của cả hai lượt vì một tiêu chí của module vừa đổi phiên bản."
         },
         {
-          "id": "d",
-          "content": "Rà thiết lập và kỳ vọng T10 cho v2; giữ lượt v1, không mặc định T11 bị ảnh hưởng."
+          "id": "b",
+          "content": "Dùng R10 cho cả 20 và 10 phút vì hai phiên bản có cùng mã AC-10."
         }
       ],
       "correctAnswers": [
         "d"
       ],
-      "explanation": "Lần xuôi từ AC thay đổi tới ca và dữ liệu thực sự chịu ảnh hưởng. Kết quả cũ vẫn gắn với v1; ca chỉ liên kết tiêu chí không đổi không phải sửa chỉ vì chung module.",
+      "explanation": "Đọc theo liên kết của từng lượt: R10 là chứng cứ lịch sử cho v1, không phải kết quả theo kỳ vọng mới của v2. Rà đường liên kết từ AC thay đổi cho thấy phần còn thiếu; R11 thuộc căn cứ lọc phòng không đổi.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -380,16 +380,16 @@
           "content": "4/4; 2/4; 2/3."
         },
         {
+          "id": "d",
+          "content": "4/4; 3/4; 3/4."
+        },
+        {
           "id": "b",
           "content": "4/4; 3/4; 2/3."
         },
         {
           "id": "c",
           "content": "3/4; 3/4; 2/4."
-        },
-        {
-          "id": "d",
-          "content": "4/4; 3/4; 3/4."
         }
       ],
       "correctAnswers": [
@@ -422,6 +422,10 @@
       "content": "Tập mục bao phủ gồm A và B. Một ca có liên kết tới cả hai. Hồ sơ cho biết người kiểm đã thực hiện và đánh giá đúng thao tác cho A, thấy không đạt; bước cần để đánh giá B chưa làm. Kết luận bao phủ nào có căn cứ?",
       "options": [
         {
+          "id": "d",
+          "content": "1/2 mục đã được kiểm: B được tính theo liên kết, còn A không tính vì không đạt."
+        },
+        {
           "id": "a",
           "content": "2/2 mục đã được kiểm vì ca đã chạy và liên kết tới cả A lẫn B."
         },
@@ -432,10 +436,6 @@
         {
           "id": "c",
           "content": "1/2 mục được kiểm: A đã được đánh giá, còn B mới chỉ có liên kết."
-        },
-        {
-          "id": "d",
-          "content": "1/2 mục đã được kiểm: B được tính theo liên kết, còn A không tính vì không đạt."
         }
       ],
       "correctAnswers": [
@@ -468,20 +468,20 @@
       "content": "Một tiêu chí mới về sửa lịch chưa có liên kết trong hồ sơ hiện tại. Nhóm cũng chưa kiểm tra các lượt từng ghi ở chỗ khác. Cách ghi và xử lý nào phù hợp nhất?",
       "options": [
         {
-          "id": "a",
-          "content": "Ghi hồ sơ chưa có chứng cứ truy vết; tìm ca và lượt theo đúng phiên bản tiêu chí."
-        },
-        {
           "id": "b",
           "content": "Tính năng không đạt theo tiêu chí mới; dùng liên kết thiếu làm chứng cứ cho khiếm khuyết."
         },
         {
-          "id": "c",
-          "content": "Tiêu chí mới chắc chắn chưa từng được kiểm; tạo ca mới mà không cần rà lượt đã ghi."
+          "id": "a",
+          "content": "Ghi hồ sơ chưa có chứng cứ truy vết; tìm ca và lượt theo đúng phiên bản tiêu chí."
         },
         {
           "id": "d",
           "content": "Gắn tiêu chí vào lượt sửa lịch gần nhất vì có cùng màn, rồi coi hồ sơ đã đủ."
+        },
+        {
+          "id": "c",
+          "content": "Tiêu chí mới chắc chắn chưa từng được kiểm; tạo ca mới mà không cần rà lượt đã ghi."
         }
       ],
       "correctAnswers": [
@@ -511,7 +511,7 @@
       "id": "f01-06-q12",
       "lessonId": "foundation-f01-testware-traceability",
       "type": "SINGLE_CHOICE",
-      "content": "Tiêu chí R1 quy định phí; R2 quy định biên nhận. Ca T1 kiểm cả phí lẫn nội dung biên nhận. Ca T2 cùng màn chỉ kiểm gửi lại biên nhận, không kiểm số phí, nhưng đang nối với R1 và R2. R1 vừa đổi. Cách nào dùng liên kết có căn cứ?",
+      "content": "R1 quy định phí; R2 quy định nội dung biên nhận khi in hoặc gửi lại. Theo thiết kế, ca T1 kiểm phí và biên nhận khi in; T2 chỉ kiểm nội dung khi gửi lại nhưng đang nối với cả R1 và R2. R1 vừa đổi và chưa ca nào chạy trên phiên bản mới. Nên rà liên kết thiết kế thế nào?",
       "options": [
         {
           "id": "a",
@@ -522,18 +522,18 @@
           "content": "Chỉ rà T2 vì gửi lại cũng diễn ra trên màn có hiển thị số phí."
         },
         {
-          "id": "c",
-          "content": "Bỏ R2 khỏi T1 vì một ca chỉ nên liên kết với tiêu chí chính đã thay đổi."
+          "id": "d",
+          "content": "Rà phép kiểm phí của T1 và link R1–T2; giữ link R2 ở hai ca."
         },
         {
-          "id": "d",
-          "content": "Rà phép kiểm phí của T1 và link R1–T2, giữ link R2 nếu đã kiểm biên nhận."
+          "id": "c",
+          "content": "Bỏ R2 khỏi T1 vì một ca chỉ nên liên kết với tiêu chí chính đã thay đổi."
         }
       ],
       "correctAnswers": [
         "d"
       ],
-      "explanation": "Liên kết có thể nhiều–nhiều, nhưng từng link cần hành vi thực sự được kiểm. T1 chạm cả hai; T2 chỉ có bằng chứng về biên nhận. Không coi link sẵn có hay chung màn là bằng chứng về phí.",
+      "explanation": "Một ca có thể nối nhiều tiêu chí nếu thiết kế của ca thực sự đối chiếu từng tiêu chí. T1 kiểm cả phí lẫn biên nhận; T2 chỉ đối chiếu biên nhận, không có căn cứ cho link phí. Chưa có lượt chạy không làm mất liên kết thiết kế hợp lệ; nó chỉ giới hạn bằng chứng thực thi.",
       "difficulty": "intermediate",
       "references": [
         {
