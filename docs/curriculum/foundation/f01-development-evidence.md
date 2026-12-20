@@ -150,3 +150,7 @@ Non-author source-contract reviewer `f01_cp01_contract_review`, selected Sol Ult
 ## CP-05/06 R0 review
 
 Exact `58b152f8ea96725d5096e0ff187bf46d1ad3d6b9`, proposal blob `103a2754…`; technical feasibility PASS, integrated presentation gate RETRY only Overview (86: 16/25/20/15/10). L01–L07 PASS respectively 100/99/100/100/99/99/97; source layout/feasibility checks only. Overview missing mandatory blueprint §6 audience/purpose/observable outcomes; R1 add them without duplicated list or new modules. Clarify preserve native learner-facing rhetorical questions and both L07 reports pre-investigation; no major lesson representation changes. Browser, PDF, artifact and Preview Pack remain NOT_RUN.
+
+### CP-05/06 R1 PASS — implementation freeze
+
+Exact revised proposal `998edecde2201507763a9f8135d056ad460feac1`, blob `ba8413709e42540e1030f79a081ae2aa5d41674b`. Independent AR-07 (selected Sol Ultra) Overview **100/100**, confirms audience and recommended/no gate, F01 purpose, four observable outcomes, shared registry list and honest Draft state. Learner prompts remain accepted native prose, no new assessed controls; both L07 contrast reports are before investigation. L01–L07 representation scores 100/99/100/100/99/99/97 retained; technical feasibility PASS existing typed contracts. No new material finding. CP-07 eligible from this freeze; CP-08/09, browser, PDF/render, artifact isolation, Preview Pack and test/CI remain separate.
