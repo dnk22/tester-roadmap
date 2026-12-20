@@ -22,11 +22,13 @@ Giỏ rỗng; A 40.000 ₫, tồn 3; B 25.000 ₫, tồn 5. Tổng chưa gồm �
 | AC2: từ AC1, thêm 1 A             | Vẫn hai dòng, A = 2 và B = 1, tổng 105.000 ₫. |
 | AC3: A đang 3 với tồn 3, thêm 1 A | Từ chối, giữ lượng và tổng trước đó.          |
 
-**B14:** theo AC2, A đã lên 2 nhưng tổng vẫn 65.000 ₫, không phải 105.000 ₫. Chưa biết nguyên nhân. AC là điều kiện chấp nhận, khác mẫu UI, việc triển khai và ca thử. DoD trong Scrum là chuẩn chất lượng của Increment; đạt AC không tự chứng minh đã đạt DoD hay đã phát hành.
+**Thiết kế UI** mô tả màn hình và tương tác; **việc triển khai** nêu phần cần xây. **AC** nêu điều kiện chấp nhận. **Test case** ghi điều kiện, dữ liệu, thao tác và kết quả mong đợi; một AC có thể cần nhiều ca.
+
+**DoD** là chuẩn chất lượng chung của Increment (phần tăng thêm) trong Scrum; đạt AC chưa chứng minh đạt DoD hay đã phát hành. **Quan sát B14:** A lên 2 nhưng tổng là 65.000 ₫, thay vì 105.000 ₫ theo AC2. Đây là kết quả thực tế, không phải yêu cầu; nguyên nhân chưa biết.
 
 ## Nhìn ra chỗ còn thiếu
 
-Hỏi rõ “hợp lý” là gộp hay tạo dòng; “nhanh” là bao lâu, dưới điều kiện nào. Nếu đã chốt hủy khi còn ít nhất 24 giờ trước hẹn 10:00 thứ Ba, 10:00 thứ Hai được, 10:01 không (cùng múi giờ). Thiếu quy tắc voucher hoặc có câu mâu thuẫn: ghi nguồn, hỏi BA và người có quyền chốt.
+“Hợp lý” là gộp hay tạo dòng? “Nhanh” bao lâu, trong điều kiện nào? Nếu quy tắc cho hủy trước hẹn ít nhất 24 giờ, với hẹn 10:00 thứ Ba thì 10:00 thứ Hai được, 10:01 không (cùng múi giờ). Thiếu quy tắc voucher hoặc có mâu thuẫn: ghi nguồn và hỏi người có quyền chốt.
 
 ## Tài liệu tham khảo
 

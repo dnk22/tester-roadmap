@@ -12,6 +12,8 @@ version: 2
 
 Git giữ lịch sử; GitHub/GitLab hỗ trợ chia sẻ và review. Tệp sửa ở thư mục làm việc chưa vào lịch sử. Chọn phiên bản tệp ở vùng chuẩn bị, rồi commit ghi ảnh chụp trạng thái được quản lý vào lịch sử cục bộ. Push cập nhật kho từ xa khi được chấp nhận; pull lấy và tích hợp thay đổi từ xa theo quy trình. Nhánh là tên có thể tiến theo commit, tag thường không tự tiến. PR là đề xuất hợp nhất, không phải commit.
 
+**Staging area** của Git là vùng chuẩn bị phần thay đổi cho commit kế tiếp; **môi trường Staging** là nơi chạy bản để thử, thường được bố trí gần điều kiện Production.
+
 ## CART-27: đọc mũi tên từ cha đến con
 
 ```text
