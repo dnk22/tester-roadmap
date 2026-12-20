@@ -442,3 +442,9 @@ Verify after actual integration: ordered DOM/TOC/nav, readable labels, identifie
 ### PP-05 R0 independent gate; PP-06 actual source
 
 PP-05 `8a0696d400cf6be8d1debd512c85fb27a423aa35` independently PASS 100 (30/25/20/15/10). Approved structure neutral headings, source-order hint before feedback, native Markdown, labeled narrow layout, explicit timing and no tracking/runtime. PP-06 adds only this optional inline work in F01.06, with recorded fixture/feedback and no other lesson or Summary change. PP-07 actual kata/education and PP-08 browser/technical acceptance remain separate.
+
+### PP-07 actual educational review and QP-03 bank pin
+
+PP-07 independently PASS 100/100 for real F01.06 MDX `6edd11c761f528d73da67ca181f586359dff10ca`, blob `df0b491…`. Re-solved learner-only phase first from exact source; the three version/state judgments and action match prior blind solution. Hint occurs before help, handoff alternatives permitted; keeps surrounding lesson text. Browser/mobile/download and overall PP-08 remain NOT_RUN.
+
+QP-03: new Draft v1 VI-only bank in seven canonical files, 79 questions (75 single, 4 multiple), 10/10/12/12/11/12/12. Stable slot IDs and four options; 8 existing-schema designation configs (seven count 5 and one count 10). Authored in three disjoint contexts, GPT-6.2 Sol Ultra selected. Integrated by Mít from explicit producer rows and hashes. Redacted learner-only projection of exact input; independent QP-04 must freeze each item solution before keys; no educational acceptance implied by author shape check. No new Quiz/Practice runtime or Public/Hosted activation.

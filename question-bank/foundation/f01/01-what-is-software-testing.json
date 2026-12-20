@@ -1,0 +1,452 @@
+[
+  {
+    "question": {
+      "id": "f01-01-q01",
+      "lessonId": "foundation-f01-what-is-software-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong buổi review, nhóm đọc tài liệu yêu cầu mượn máy chiếu để tìm chỗ hai quy tắc có thể mâu thuẫn. Cặp nào nêu đúng đối tượng kiểm thử và mục tiêu kiểm thử, theo thứ tự?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bản chạy ứng dụng; kiểm tra thao tác gửi yêu cầu mượn."
+        },
+        {
+          "id": "b",
+          "content": "Mẫu phiếu mượn; kiểm tra phiếu có đủ trường thông tin."
+        },
+        {
+          "id": "c",
+          "content": "Tài liệu yêu cầu mượn; tìm chỗ các quy tắc mâu thuẫn."
+        },
+        {
+          "id": "d",
+          "content": "Danh sách thiết bị; kiểm tra thiết bị nào có thể cho mượn."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Đối tượng là thứ đang được đánh giá, ở đây là tài liệu yêu cầu. Mục tiêu là điều nhóm muốn biết khi đọc tài liệu: các quy tắc có xung đột không. Cùng thuộc nghiệp vụ mượn thiết bị không làm bản chạy, mẫu phiếu hay danh sách thiết bị thành đối tượng của lượt review này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1: Mục đích kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=15",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-01-q02",
+      "lessonId": "foundation-f01-what-is-software-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Thư viện đưa chức năng trả sách vào thử tại quầy. Nhóm cần bằng chứng để cân nhắc mở rộng đợt dùng thử. Mục tiêu kiểm thử nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tìm sai khác trong luồng trả sách và ghi điều kiện đã thử."
+        },
+        {
+          "id": "b",
+          "content": "Xác nhận không còn khiếm khuyết từ các lượt đã thực hiện."
+        },
+        {
+          "id": "c",
+          "content": "Xác nhận nhóm có thể mở rộng chỉ vì đã đủ số lượt chạy."
+        },
+        {
+          "id": "d",
+          "content": "Chọn ngày mở rộng theo lịch trực hiện có của nhân viên."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Kiểm thử có thể làm lộ sai khác và cho thấy bằng chứng được thu ở điều kiện nào. Điều đó giúp người phụ trách cân nhắc mở rộng, không chứng minh hết khiếm khuyết hay tự quyết định ngày mở rộng. Số lượt đã chạy cũng không thay cho nội dung bằng chứng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1: Mục đích kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=15",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-01-q03",
+      "lessonId": "foundation-f01-what-is-software-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc đã duyệt cho chỉnh hồ sơ còn hiệu lực trước hạn và chặn chỉnh sau hạn. Phạm vi kiểm đã có chức năng chỉnh hồ sơ, nhưng đến nay chỉ thử trước hạn. Việc nào bổ sung đúng bằng chứng còn thiếu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Lặp lại lượt chỉnh trước hạn với một hồ sơ còn hiệu lực khác."
+        },
+        {
+          "id": "b",
+          "content": "Đọc lại quy tắc sau hạn và ghi rằng điều khoản vẫn còn hiệu lực."
+        },
+        {
+          "id": "c",
+          "content": "Thêm tên tình huống sau hạn vào danh sách chức năng cần kiểm."
+        },
+        {
+          "id": "d",
+          "content": "Thử chỉnh hồ sơ tương đương sau hạn và ghi có bị chặn không."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Mục tiêu đòi bằng chứng hành vi ở cả hai phía của thời hạn. Chỉ lượt thử sau hạn mới cho thấy bản chạy xử lý tình huống còn thiếu thế nào. Đọc quy tắc hay thêm tên tình huống vào phạm vi chưa tạo bằng chứng về hành vi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1: Mục đích kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=15",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-01-q04",
+      "lessonId": "foundation-f01-what-is-software-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Một điều khoản hợp đồng thực sự áp dụng cho dự án quy định phiếu xác nhận phải hiển thị mã giao dịch. Nhóm được giao kiểm thử theo đúng điều khoản này. Mục tiêu nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng kết quả kiểm mã giao dịch để xác nhận hợp đồng đã được đáp ứng đầy đủ."
+        },
+        {
+          "id": "b",
+          "content": "Đối chiếu phiếu trong các lượt đã chọn với yêu cầu hiển thị mã giao dịch."
+        },
+        {
+          "id": "c",
+          "content": "Lấy mức hài lòng về cách trình bày phiếu làm căn cứ thay cho kiểm tra mã."
+        },
+        {
+          "id": "d",
+          "content": "Ghi nhận yêu cầu hiển thị mã có trong hợp đồng thay cho kiểm tra phiếu."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Điều khoản là căn cứ để đối chiếu nội dung phiếu. Kết quả chỉ hỗ trợ kết luận về yêu cầu hiển thị mã trong phạm vi đã kiểm, không chứng nhận tuân thủ toàn bộ hợp đồng. Việc biết có điều khoản hay người dùng hài lòng không cho thấy mã đã xuất hiện.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1: Mục đích kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=15",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-01-q05",
+      "lessonId": "foundation-f01-what-is-software-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Trước khi có bản chạy, nhóm phát hiện hai mô tả đặt chỗ cùng áp dụng cho một tình huống: một mô tả cho đổi ghế sau xác nhận, mô tả kia lại cấm. Kết quả review này có giá trị gì ngay lúc đó?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có thể giảm công làm lại nếu làm rõ sớm, và đã xác nhận phần mềm sẽ chặn đổi ghế."
+        },
+        {
+          "id": "b",
+          "content": "Có thể giảm công làm lại nếu làm rõ sớm, nhưng chưa thấy hành vi của phần mềm."
+        },
+        {
+          "id": "c",
+          "content": "Có thể dùng bản mô tả mới hơn để kết luận cách phần mềm sẽ xử lý, rồi sửa yêu cầu sau."
+        },
+        {
+          "id": "d",
+          "content": "Cần đợi có bản chạy mới làm rõ được mâu thuẫn, nên lúc này chưa giảm được công làm lại."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Review cho thấy hai quy tắc trái nhau trong cùng điều kiện. Thống nhất một quy tắc trước khi thiết kế và viết mã giúp tránh làm theo hai cách hiểu rồi phải sửa lại. Chưa có bản chạy, nên chưa thể kết luận phần mềm thực sự cho hay chặn đổi ghế.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.2.1: Đóng góp của kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-01-q06",
+      "lessonId": "foundation-f01-what-is-software-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong mô phỏng bàn giao hồ sơ, ứng dụng ghi đúng 14:00 như đặc tả. Quầy đã xác nhận cần thấy cờ ưu tiên trước khi gọi khách, nhưng cờ chỉ hiện sau khi gọi. Cách ghi nhận nào phân biệt hai căn cứ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Không đạt đặc tả ghi giờ trong lượt này; cần hỏi quầy trước khi nhận xét cờ ưu tiên."
+        },
+        {
+          "id": "b",
+          "content": "Đạt cả đặc tả lẫn nhu cầu của quầy vì ứng dụng có ghi giờ và hiện cờ trong cùng lượt."
+        },
+        {
+          "id": "c",
+          "content": "Đạt yêu cầu ghi giờ trong lượt này; chưa đáp ứng nhu cầu thấy cờ ưu tiên trước khi gọi."
+        },
+        {
+          "id": "d",
+          "content": "Không đạt cả hai căn cứ vì việc thấy cờ muộn làm cho bằng chứng ghi giờ không còn giá trị."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Ghi đúng 14:00 trả lời câu hỏi theo đặc tả (verification). Nhu cầu của quầy quy định thời điểm phải thấy cờ; hiện sau lúc gọi không đáp ứng nhu cầu đó trong mô phỏng (validation). Hai kết luận độc lập, không xóa bằng chứng của nhau.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1: Mục đích kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=15",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-01-q07",
+      "lessonId": "foundation-f01-what-is-software-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc đã duyệt yêu cầu biên nhận hiển thị đúng số tiền đã thu. Người kiểm mở biên nhận trên bản chạy và chỉ đối chiếu số tiền với quy tắc đó. Nên gọi lượt kiểm này là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Verification, vì đang so nội dung hiển thị với quy tắc đã duyệt."
+        },
+        {
+          "id": "b",
+          "content": "Validation, vì biên nhận là thứ khách sẽ đọc sau khi thanh toán."
+        },
+        {
+          "id": "c",
+          "content": "Cả verification lẫn validation, vì lượt kiểm dùng phần mềm đang chạy."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm thử tĩnh, vì bằng chứng được đọc lại dưới dạng biên nhận."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Đây là verification bằng kiểm thử động: căn cứ là yêu cầu đã quy định, còn cách lấy bằng chứng là chạy phần mềm. Một đầu ra được đọc dưới dạng biên nhận không biến lượt chạy thành kiểm thử tĩnh. Chưa có căn cứ riêng để đánh giá nhu cầu của khách.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1: Mục đích kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=15",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-01-q08",
+      "lessonId": "foundation-f01-what-is-software-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Tổ giao ca xác nhận người nhận việc phải thấy trạng thái bàn giao trước khi bấm Nhận việc. Chưa có bản chạy; cùng xem thiết kế, họ thấy không bước nào trước nút ấy có trạng thái. Kết luận nào vừa với bằng chứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ đối chiếu được bản vẽ với đặc tả; phải có bản chạy mới đem nhu cầu người nhận ra so được."
+        },
+        {
+          "id": "b",
+          "content": "Đã biết phần mềm khi triển khai sẽ không báo bàn giao; chỉ cần kiểm lại nếu thiết kế đổi."
+        },
+        {
+          "id": "c",
+          "content": "Nếu các màn khác đúng đặc tả, có thể chấp nhận thiết kế rồi mới hỏi người nhận khi chạy thử."
+        },
+        {
+          "id": "d",
+          "content": "Có căn cứ sớm rằng thiết kế bỏ sót nhu cầu; vẫn cần kiểm luồng thực tế khi có bản chạy."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Đội đã đem thiết kế so với nhu cầu đã xác nhận nên review có thể góp vào validation từ sớm. Điều thấy được là khoảng trống trong thiết kế, không phải hành vi của phần mềm chưa chạy. Khớp các yêu cầu khác cũng không xóa khoảng trống ấy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1.2: Giá trị của kiểm thử tĩnh",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-01-q09",
+      "lessonId": "foundation-f01-what-is-software-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng báo đổi ca đã đạt yêu cầu về định dạng thông báo. Chưa kiểm nhóm trực có nhận được thông báo trước giờ vào ca hay không, trong khi báo muộn có thể làm trống ca. Hạn phát hành là ngày mai. Nên dùng bằng chứng hiện có thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nêu phần đã đạt và rủi ro còn mở để cân nhắc báo thay thế hoặc lùi phát hành phần này."
+        },
+        {
+          "id": "b",
+          "content": "Dựa vào kết quả định dạng để giữ lịch phát hành vì nội dung thông báo đã đúng."
+        },
+        {
+          "id": "c",
+          "content": "Ghi tiêu chí thời điểm là không đạt vì chưa chạy, rồi dùng kết quả đó để dừng toàn bộ."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ ghi rủi ro thời điểm sau khi đã có một ca bị bỏ do thông báo đến muộn."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Kết quả định dạng không trả lời câu hỏi về thời điểm nhận. Chưa chạy cũng không đồng nghĩa đã quan sát không đạt. Nêu rõ hai điều đó giúp người có trách nhiệm cân nhắc biện pháp giảm thiểu hoặc lùi phạm vi liên quan, thay vì coi báo cáo kiểm thử là lệnh phát hành.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.2.1: Đóng góp của kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-01-q10",
+      "lessonId": "foundation-f01-what-is-software-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng hoàn vật tư phục vụ quầy tiếp nhận và kho. Đội đã thử cùng quầy và thấy họ sửa được nhãn như cần. Kho còn cần đối soát mã vật tư cuối ca nhưng chưa tham gia lượt nào. Bằng chứng nào còn thiếu để đánh giá nhu cầu của kho?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Một lượt quầy sửa nhãn với dữ liệu nhiều hơn, rồi dùng kết quả đó suy cho kho."
+        },
+        {
+          "id": "b",
+          "content": "Một lượt kiểm trường mã khớp đặc tả, rồi coi nhu cầu đối soát là đã được đáp ứng."
+        },
+        {
+          "id": "c",
+          "content": "Một lượt cùng kho mô phỏng đối soát cuối ca và đối chiếu với cách họ cần làm việc."
+        },
+        {
+          "id": "d",
+          "content": "Một lần kho đọc báo cáo lượt của quầy và xác nhận đã nhận thông tin về bản chạy."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Bằng chứng hiện có trả lời nhu cầu của quầy, không trả lời việc kho có thể đối soát cuối ca. Cần kiểm công việc đó với điều kiện sử dụng của kho. Trường mã đúng đặc tả có ích nhưng không tự chứng minh cả việc đối soát làm được.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1: Mục đích kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=15",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
