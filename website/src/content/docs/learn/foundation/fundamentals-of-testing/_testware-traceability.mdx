@@ -89,6 +89,56 @@ Một rule có thể cần nhiều ca ở nhiều trạng thái, một ca có th
 
 Liên kết giúp tìm điểm còn thiếu, đánh giá thay đổi và rủi ro, làm báo cáo/đối chiếu hồ sơ khi có yêu cầu. Nó không chứng nhận chất lượng hoặc tuân thủ; người quyết định vẫn phải đọc điều kiện và phiên bản của evidence. Sang bài sau, dùng đúng căn cứ và sự sai khác để trao đổi, không quy kết trước.
 
+## Thực hành ngắn: Truy vết thông báo nhận sách
+
+Phần tự luyện này không bắt buộc. Bạn có thể làm trên giấy hoặc trong ghi chú riêng, không cần nộp bài hay mở ứng dụng. Mọi hồ sơ dưới đây đều là giả lập.
+
+### Hồ sơ và việc cần làm
+
+Thư viện đổi quy tắc gửi thông báo nhận sách. Hồ sơ cũ thuộc bản `LIB-21` và dùng `YC-TB v1`. Bản cần bàn giao là `LIB-22`, dùng `YC-TB v2`.
+
+**Quy tắc.** Mốc `t0` là lúc phiếu chuyển từ **Chờ chuẩn bị** sang **Sẵn sàng nhận**. Chỉ xét thông báo “Có sách để nhận” của đúng phiếu, từ `t0` đến `t0 + 120 giây`, tính cả hai mốc.
+
+- **YC-TB v1:** Phải có đúng một thông báo trong cửa sổ, dù phiếu có quầy nhận hay chưa.
+- **YC-TB v2:** Xét ô **Quầy nhận ngay tại t0**. Có mã quầy thì phải có đúng một thông báo. Ô trống thì không được có thông báo loại này cho phiếu đó trong cửa sổ.
+
+Trong mỗi lượt đã chạy, phiếu hợp lệ, bắt đầu ở **Chờ chuẩn bị**, chuyển trạng thái đúng một lần và không đổi quầy suốt lượt. Hộp thông báo kiểm thử là kênh quan sát duy nhất của yêu cầu. Sổ của từng lượt đã chạy ghi đầy đủ mã phiếu, loại và thời điểm thông báo trong cả cửa sổ. Không có dữ kiện về kênh khác, thời điểm sau cửa sổ hoặc nguyên nhân bên trong ứng dụng.
+
+**Ca đã lập.** Cả ba ca dùng cùng thao tác chuyển sang **Sẵn sàng nhận** và quan sát hộp thông báo trong đủ cửa sổ.
+
+- **CA-11 · DK-11:** `LIB-21`, `YC-TB v1`; phiếu `PH-101`, quầy trống.
+- **CA-21 · DK-21:** `LIB-22`, `YC-TB v2`; phiếu `PH-201`, quầy `Q-02`.
+- **CA-22 · DK-22:** `LIB-22`, `YC-TB v2`; phiếu `PH-202`, quầy trống. Sổ phiên ghi ca này **chưa thực hiện**.
+
+**Lượt chạy và quan sát đã ghi.**
+
+- **LUOT-11 · CA-11 · QS-11:** Trên `LIB-21` với `YC-TB v1`, `PH-101` chuyển trạng thái lúc **09:00:00**, quầy trống. Từ 09:00:00 đến hết mốc **09:02:00**, sổ không ghi thông báo “Có sách để nhận” nào cho phiếu này.
+- **LUOT-21 · CA-21 · QS-21:** Trên `LIB-22` với `YC-TB v2`, `PH-201` chuyển trạng thái lúc **10:00:00**, quầy `Q-02`. Từ 10:00:00 đến hết mốc **10:02:00**, sổ ghi một thông báo “Có sách để nhận” cho phiếu này đúng lúc **10:02:00**, không có thông báo thứ hai.
+
+1. **Truy vết.** Từ `QS-11`, lần về lượt, ca, điều kiện và quy tắc có hiệu lực lúc đó. Sau đó, từ `YC-TB v2`, lần tới các ca `LIB-22` và bằng chứng đi với từng ca. Phân biệt ca có liên kết, ca đã chạy và điều mỗi lượt cho phép kết luận.
+2. **Bàn giao.** Viết một ghi chú ngắn cho đồng đội về `LIB-22`: quy tắc và điều kiện đang xét, kỳ vọng, điều đã quan sát hoặc còn thiếu, và một bước kiểm tiếp có lý do.
+
+**Gợi ý nếu cần:** Dùng quy tắc có hiệu lực ở lượt đang đọc, không dùng quy tắc mới nhất cho mọi lượt.
+
+### Tự đối chiếu sau khi làm
+
+Hãy tự lần theo hồ sơ và viết lời bàn giao rồi mới đọc phần này.
+
+**Giữ nguyên kết luận của lượt cũ.** `QS-11` thuộc `LUOT-11`, ca `CA-11` và điều kiện `DK-11` trên `LIB-21`. Theo `YC-TB v1`, quầy trống vẫn phải có đúng một thông báo. Sổ ghi đủ cửa sổ nhưng không thấy thông báo, nên lượt này **không đạt theo v1**. Việc v2 mong đợi không có thông báo ở nhánh quầy trống không thay kết luận cũ hay xác nhận hành vi của bản mới.
+
+**Tách hai ca của bản hiện tại.** Cả hai ca liên kết với `YC-TB v2`, nhưng có bằng chứng khác nhau.
+
+- **CA-21 · có quầy:** `LUOT-21` và `QS-21` ghi đúng một thông báo cho `PH-201` tại **10:02:00**, tức đúng mốc 120 giây. Quy tắc tính cả mốc cuối, nên **lượt này đạt**. Kết quả không nói thay cho nhánh quầy trống.
+- **CA-22 · quầy trống:** Kỳ vọng không có thông báo trong cửa sổ. Ca **chưa chạy** trên `LIB-22`, nên chưa có quan sát thực tế và chưa thể ghi đạt hay không đạt.
+
+Nếu viết “không có thông báo” ở cả hai chỗ, hãy sửa để người đọc phân biệt: đó là **quan sát đã ghi** ở lượt cũ, nhưng mới là **kỳ vọng** ở `CA-22`.
+
+**Đọc lại lời bàn giao.** Đồng đội có biết bạn đang nói về bản nào, việc gì đã được quan sát và nên kiểm gì tiếp không? Nếu chỉ viết “kiểm lại”, hãy thêm điều kiện cần tạo và bằng chứng cần giữ. Không suy nguyên nhân, quy trách nhiệm hoặc kết luận bản phát hành đã sẵn sàng.
+
+> Một cách bàn giao: Trên `LIB-22` theo `YC-TB v2`, ca có quầy `CA-21` đạt trong lượt đã ghi: hộp kiểm thử có đúng một thông báo lúc chạm mốc 120 giây. Ca quầy trống `CA-22` mong đợi không có thông báo nhưng chưa chạy; lượt cũ `LIB-21/v1` không xác nhận hành vi hiện tại. Bước tiếp là chạy `CA-22` trên `LIB-22`, xác nhận quầy trống lúc phiếu chuyển sang Sẵn sàng nhận, rồi ghi thông báo của đúng phiếu trong hộp kiểm thử suốt cửa sổ, kể cả mốc 120 giây.
+
+Bạn có thể viết khác ví dụ hoặc dùng gạch đầu dòng nếu vẫn truy được căn cứ và bước kiểm tiếp giải quyết đúng khoảng trống. Nếu còn lẫn quy tắc, lượt chạy và kết quả, hãy quay lại hồ sơ, sửa phần truy vết rồi viết lại lời bàn giao.
+
 <LearningBlock kind="takeaways" locale="vi" id="f01-06-takeaways">
 
 Căn cứ trả lời “so với gì”, đối tượng trả lời “đánh giá cái gì”, còn testware cho biết phép kiểm được chuẩn bị và thực hiện ra sao. Đọc ngược để hiểu kết quả; đọc xuôi để biết việc cần xem lại khi yêu cầu đổi. Nói rõ đang đếm liên kết, lượt đã chạy hay kết quả đạt.
