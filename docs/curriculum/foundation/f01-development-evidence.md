@@ -33,3 +33,23 @@ Verified official 30 keywords by owner: F01.01 testing, test object, test object
 ### Frozen scoring
 
 Per lesson: Accuracy 25 (verified conditions/terms/consistent arithmetic), Core coverage 25 (explicit map including keywords/evidence and gaps), Mechanisms/depth 20 (why/how, distinction, caveats, probe), Sources 15 (edition/primary section, traceable verified claims, limits), Examples/tester relevance 10 (realistic fixture/access and transferable observation), Audience 5 (natural VI, explained EN terms, no hidden prerequisites/deferred scope). Fulfillment anchors 0/25/50/75/100 for absent/major deficit/partial/mostly/full; intermediate evidence justified. No aggregate on a required NOT_RUN. Any material factual/core/safety/accessibility/version/gate gap blocks irrespective of score. 90+ **per lesson**, all hard gates PASS and no material unresolved finding; preserve disjoint pass. R0 + at most R1–R3; no CP-03 for failed units. Actual MDX/Summary/PDF/browser/CI and PO acceptance are separate, not inferred from baseline.
+
+## CP-02 — R0 independent gate
+
+Exact candidate `3ab7d3c5a46fed2fd9ade9fda45cceaab5b1a180` / blob `fceefd6bdf3f032cd207bdbf9e86a2f09d14e83a`, reviewed only after blind baseline `ace0a78b2e76e7b5bee05b186ec605254bf65b32` from non-author AR-06 `f01_independent_cp02` (selected GPT‑6.2 Sol Ultra; no worker telemetry). All 14 LO owners and levels, 30/30 official keywords, all 7 principles/activity groups and 4 independence degrees checked. No hidden required tool or access.
+
+| Lesson | Accuracy/25 | Core/25 | Depth/20 | Sources/15 | Examples/10 | Audience/5 | Total | Decision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| L01 | 23 | 21 | 18 | 14.5 | 9.5 | 4.5 | 90.5 | REFINE, F01 |
+| L02 | 22 | 24 | 18.5 | 15 | 7.5 | 4.5 | 91.5 | REFINE, F02 |
+| L03 | 24 | 24.5 | 19 | 14.5 | 9.5 | 4.5 | 96 | PASS |
+| L04 | 24.5 | 25 | 19 | 15 | 9.5 | 4.5 | 97.5 | PASS |
+| L05 | 24 | 24 | 18.5 | 15 | 9.5 | 4.5 | 95.5 | PASS |
+| L06 | 24.5 | 24.5 | 19 | 14 | 10 | 4.5 | 96.5 | PASS |
+| L07 | 24.5 | 25 | 19 | 15 | 9.5 | 4.5 | 97.5 | PASS |
+
+- **CP02-R0-F01 (material, L01):** replace scope-only coverage objective with evidence about exercise relative to a needed level, and distinguish uncertainty from actual risk arising from inadequate quality; test evidence informs fixes/mitigation/limited exposure, does not itself remove risk. Preserve V&V/CAN-v1. Reference CTFL §1.1.1 and §3.1.2 for static V&V. Retest confusion “in scope = exercised / run eliminates risk”.
+- **CP02-R0-F02 (material, L02):** separate assessing a specific story or build (work product), repairing/clarifying that one work product, and changing the repeatable review process (QA). Keep booking ≤3 s / 8 s and scoped conclusion, no universal SLA/causation. Retest classification by actual purpose rather than named role or activity.
+- Evidence retained for five PASS units: L03 matched 180k/190k and causal/evidence fence; L04 16/15/240 under explicit assumptions and independent #1/#7 reasoning; L05 dependency/iteration, missing fixture vs changed AC and context-specific decisions; L06 2/2 map, 1/2 run, 0/1 pass independently, stale evidence after 15% revision; L07 actual skill evidence and four relative independence levels. Minor CP-03/04 guardrails, not R1 scope: natural VI for F01.03 root cause, independent formation of expected when test examples are expanded; mention dynamic as early as feasible; risk-ranked conditions/testability and open risk at completion; use “ba tập tham chiếu”, not “ba mẫu số” if equal counts; add short role-collaboration transfer.
+
+R1 submitted by AR-01 limited to L01/L02, preserves L03–L07 byte-for-byte. R1 independent retest pending.
