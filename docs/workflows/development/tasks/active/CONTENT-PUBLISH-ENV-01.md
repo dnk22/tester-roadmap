@@ -12,3 +12,9 @@ Implement against the admitted dev revision, verify target isolation and source/
 ## Checkpoints and verification
 
 Claimed by ChatGPT; no code or hosted operation asserted at admission.
+
+## Final PO disposition — 2026-12-20 ICT
+
+Correct PR binding: PR #57 (`671e624433c7853bfad974cd08071b7252c2aa85`) merged at `a3df2bf1557ab895b32cdd8d087efd2ef2802245`; PR #56 was the separate CLI task, not this task. Candidate Website/Database CI 50338171188/50338171204 passed; exact post-merge runs 50339230095/50339229989 cancelled, not PASS. Later DEV publication verified operational. Source-only acceptance; no PROD project, credentials, migration, initialization or release claimed.
+
+PO explicitly directs closure of all remaining admitted non-QA-PATROL tasks, accepts existing integrated scope as final, and requests no further acceptance or retest for these tasks. Outstanding evidence gaps are accepted as-is for this historical task only; do not report unrun/cancelled checks as PASS. No further execution, repeat review, CP-09/MP, or reopening under this ID. Future QA-PATROL findings remain separate; any production release requires its own explicit approval and applicable release/security safeguards. Architect records the PO disposition as an administrative metadata closure; no new code, tests, hosted writes, or product changes.
