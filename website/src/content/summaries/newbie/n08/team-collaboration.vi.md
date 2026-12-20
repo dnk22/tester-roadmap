@@ -12,7 +12,7 @@ version: 1
 
 R1 ghi SALE20 giảm 20.000 ₫ nếu đạt tối thiểu 200.000 ₫, chưa nói tính trước hay sau ưu đãi tự động. **B23**: giỏ 220.000 ₫ trừ 30.000 ₫ còn 190.000 ₫ trước phí, mã bị từ chối. Quan sát là số tiền và thông báo; chọn một mốc tính khi chưa chốt là giả định, chưa đủ gọi sai lệch.
 
-BA đối chiếu chính sách; chủ chương trình chốt mốc sau ưu đãi tự động, trước phí; PO ghi phạm vi và tiêu chí vào **DIS-31/R2**. Designer cập nhật lời nhắc, Developer cập nhật cách xử lý, Tester đối chiếu theo R2; giữ bằng chứng cũ gắn R1.
+BA đối chiếu chính sách; chủ chương trình chốt ngưỡng từ đủ 200.000 ₫ sau ưu đãi tự động, trước phí; PO ghi phạm vi và tiêu chí vào **DIS-31/R2**. Designer cập nhật lời nhắc, Developer cập nhật cách xử lý, Tester đối chiếu theo R2; giữ bằng chứng cũ gắn R1.
 
 | B24, theo R2                               | Kết quả quan sát                    |
 | ------------------------------------------ | ----------------------------------- |

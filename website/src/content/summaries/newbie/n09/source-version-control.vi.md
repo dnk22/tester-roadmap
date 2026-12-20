@@ -24,7 +24,7 @@ Git giữ lịch sử; GitHub/GitLab hỗ trợ chia sẻ và review. Tệp sử
 
 ## Cần bằng chứng nào trước lần thử?
 
-Commit đã push chưa chắc vào nhánh đích; PR duyệt chưa chắc merge. Merge xác nhận thay đổi vào kho đích, không xác nhận bản chạy. Hỏi build nào từ `e7a019b` đã thực sự hoạt động ở TEST; chỉ ca thử trên đúng bản mới cho kết quả retest. Với PR đổi lời nhắc đặt lịch còn mở, chưa có bằng chứng nội dung mới được triển khai.
+Commit đã push chưa chắc vào nhánh đích; PR duyệt chưa chắc merge. Merge xác nhận thay đổi vào nhánh đích, không xác nhận bản chạy. Hỏi build nào từ `e7a019b` đã thực sự hoạt động ở TEST; chỉ ca thử trên đúng bản mới cho kết quả retest. Với PR đổi lời nhắc đặt lịch còn mở, chưa có bằng chứng nội dung mới được triển khai.
 
 ## Tài liệu tham khảo
 
