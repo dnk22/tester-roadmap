@@ -653,11 +653,14 @@ try {
     assert.equal(await page.locator("noscript .section-links").count(), 1);
     const practicePath = v.prefix + "/practice/n01-system-observation/";
     assert.equal((await page.goto(origin + practicePath)).status(), 200);
-    const practiceStatus = page
-      .locator(".practice-placeholder")
-      .getByRole("status");
+    // No-JS mode may hide unhydrated islands from the accessibility tree.
+    // Verify the actual server-rendered status markup, not its visibility.
+    const practiceStatus = page.locator(
+      ".practice-placeholder [role='status']",
+    );
+    assert.equal(await practiceStatus.count(), 1, practicePath);
     assert.equal(
-      await practiceStatus.innerText(),
+      await practiceStatus.textContent(),
       v.locale === "vi"
         ? "Đang tải dữ liệu thực hành…"
         : "Loading practice data…",
