@@ -1,4 +1,4 @@
-# F01 — CP-05/06 presentation and feasibility R0
+# F01 — CP-05/06 presentation and feasibility R1
 
 AR-04 `f01_design_cp05`, GPT-6.2 Sol Ultra selected; accepted content `aca22331e6ab8ce0ccc735f3dc5b6fada49f4e40` frozen PASS at `9e7c3538d5699f740ba317d51fbc877af55eb5c2`; existing component contract source `59f3726037f4de86f875a38284e22ebebbb39ade`. Review proposal only, no implementation/CI/browser or deployment. Technical recommendation: existing Astro components and semantic Markdown, no schema, component, per-lesson CSS, runtime, dependency or renderer change; no figures needed for R0 because adjacent text and native comparisons already express the mechanisms.
 
