@@ -5,6 +5,28 @@ import Search from "@astrojs/starlight/components/Search.astro";
 <div class="header-search">
   <Search />
 </div>
+<script>
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>(
+    ".header-search site-search dialog",
+  )) {
+    const search = dialog.querySelector("#starlight__search");
+    if (!search || search.querySelector("input")) continue;
+
+    // Starlight opens the dialog synchronously, but Pagefind mounts on idle.
+    const closeButton = dialog.querySelector("button[data-close-modal]");
+    const observer = new MutationObserver(() => {
+      const input = search.querySelector("input");
+      if (!input) return;
+      observer.disconnect();
+
+      const active = document.activeElement;
+      if (dialog.open && (active === dialog || active === closeButton)) {
+        input.focus();
+      }
+    });
+    observer.observe(search, { childList: true, subtree: true });
+  }
+</script>
 <style>
   .header-search :global(site-search button[data-open-modal]) {
     height: var(--tl-header-control-size);
