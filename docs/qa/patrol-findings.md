@@ -104,6 +104,7 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 
 - Retest (2026-12-20 QA-PATROL 21:54 ICT (manual)): Hosted DEV `d57906bf008d6f7743eb68820a2a8bef2fe3fd7c`, Chrome desktop 1363 × 936, Guest. Tái hiện 2 lần mở Practice VI (sáng và tối): role=status ‘Đang xác minh số câu hỏi…’ trước khi Phiếu quan sát 0/9 dùng được. Ba snapshot reload đã ở trạng thái dùng được. Lịch sử Guest trống; ca mở kết quả lịch sử NOT_RUN, không tạo dữ liệu Hosted DEV.
 
+- Corrective backlink: [CD-0004](https://github.com/dnk22/tester-roadmap/blob/dcd4b748ecf81dd352439125b8f18b911a9c9685/docs/workflows/development/tasks/active/CD-0004.md), scope Practice loading copy only. Keep OPEN until deployed retest.
 
 ### QA-0006 — Escape làm mất tiêu điểm bàn phím khi đóng menu con tài khoản
 - Type: BUG. Status: OPEN (historical observation; latest deployment retest required). Confidence: confirmed on recorded historical deployment, current state unknown.
