@@ -406,7 +406,9 @@ try {
           .waitFor();
         assert.equal(await search.locator('a[href*="/demo"]').count(), 0);
 
-        const missingTerm = "qxzvjkwptn";
+        // Keep this probe absent from both generated indexes. Pagefind can
+        // match asset metadata, not only the visible lesson text.
+        const missingTerm = "kqzxpmvjnwrtxqz";
         await searchInput.fill(missingTerm);
         await search
           .getByText(
