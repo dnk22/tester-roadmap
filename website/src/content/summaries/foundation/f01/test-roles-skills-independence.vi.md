@@ -8,9 +8,9 @@ locale: "vi"
 version: 1
 ---
 
-**Hai nhóm trách nhiệm:** quản lý kiểm thử thiên về plan/theo dõi/điều chỉnh/hoàn tất, như đổi lịch khi thiếu dữ liệu; thực hiện kiểm thử thiên về analysis/design/setup/run, như tính expected và thử G10. Một người có thể kiêm; không suy thẩm quyền release từ tên vai trò.
+**Hai nhóm trách nhiệm:** quản lý điều phối quy trình và đội: lập kế hoạch, theo dõi, điều chỉnh, hoàn tất; ví dụ đổi lịch khi thiếu dữ liệu. Thực hiện phụ trách phần kỹ thuật: phân tích, thiết kế, chuẩn bị, chạy ca; ví dụ tính tổng kỳ vọng và thử G10. Một người có thể kiêm; chức danh không nói ai có quyền phát hành.
 
-**Kỹ năng gắn với việc thật:** chọn evidence phù hợp (kiến thức testing), giữ build/dữ liệu (tỉ mỉ và phương pháp), xác nhận AC (giao tiếp/cộng tác), tìm chứng cứ bác giả thuyết (phản biện/sáng tạo), phân biệt mốc/build hai màn (kỹ thuật), hiểu hậu quả thu quá tiền hay thiếu bàn giao (nghiệp vụ).
+**Kỹ năng gắn với việc thật:** chọn bằng chứng phù hợp (kiến thức kiểm thử), giữ thông tin bản chạy và dữ liệu (tỉ mỉ và phương pháp), xác nhận tiêu chí chấp nhận (AC) (giao tiếp/cộng tác), tìm chứng cứ bác giả thuyết (phản biện/sáng tạo), phân biệt mốc/build hai màn (kỹ thuật), hiểu hậu quả thu quá tiền hay thiếu bàn giao (nghiệp vụ).
 
 **Báo trước điều tra:** B24, giỏ 200.000 ₫ không phí/thuế/ưu đãi khác, G10 hợp lệ. AC-01 v1 giảm 10%, expected 180.000, actual 190.000. Chưa rõ nguyên nhân, cần đối chiếu rule hiệu lực. Phép tính tương thích 5%, không xác nhận cấu hình hay trách nhiệm. Thiên kiến xác nhận có thể gặp ở mọi bên.
 

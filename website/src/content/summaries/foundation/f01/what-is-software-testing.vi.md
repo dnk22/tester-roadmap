@@ -8,7 +8,7 @@ locale: "vi"
 version: 1
 ---
 
-**Kiểm thử (testing)** đánh giá chất lượng và tìm khiếm khuyết. **Đối tượng (test object)** có thể là yêu cầu, thiết kế hoặc một build. **Mục tiêu (test objective)** là điều cần biết để chọn cách đánh giá. Review điều khoản mâu thuẫn là kiểm thử tĩnh, không chạy phần mềm; kiểm thử động thì chạy để quan sát trong điều kiện đã chọn.
+**Kiểm thử (testing)** đánh giá chất lượng và tìm khiếm khuyết. **Đối tượng (test object)** có thể là yêu cầu, thiết kế hoặc một build. **Mục tiêu (test objective)** là điều cần biết để chọn cách đánh giá. Review điều khoản và dùng công cụ phân tích tĩnh để đọc mã đều là kiểm thử tĩnh: không chạy chính đối tượng được kiểm. Kiểm thử động thì chạy đối tượng để quan sát hành vi.
 
 Tùy bối cảnh, đội đánh giá sản phẩm công việc, tìm khiếm khuyết hoặc làm lộ hành vi sai, đạt mức bao phủ cần thiết, đối chiếu yêu cầu/nghĩa vụ hoặc nhu cầu sử dụng, giảm rủi ro và hỗ trợ quyết định. Có tên chức năng trong phạm vi chưa thay cho bằng chứng đủ.
 

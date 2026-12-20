@@ -48,8 +48,8 @@ Từ AC-01 rút **điều kiện kiểm thử (test condition)** COND-01: tính 
 ### Những thứ giúp ca chạy và đọc lại
 
 - **Yêu cầu dữ liệu**: cần giỏ 200.000 không khoản khác, một mã còn và một mã hết hạn. **Dữ liệu kiểm thử (test data)**: giỏ giả lập đã nạp đúng và G10 còn hiệu lực, có thể dùng cho TC-01, không thay được mã hết hạn đang thiếu. Tương tự “cần môi trường có đúng build và quan sát tổng” là yêu cầu; phiên đã mở và đối chiếu B24 là thiết lập thực.
-- **Thủ tục (test procedure)** sắp cách chuẩn bị/chạy/dọn khi cần: mở giỏ → áp G10 → ghi tổng → xóa mã, đưa giỏ về trạng thái đầu. **Bộ ca (test suite)** “Mã giảm giá” gom hai ca cùng chủ đề, tên bộ không chỉ thứ tự thao tác. **Test charter** định hướng phiên khám phá bằng mục tiêu/phạm vi, không cố định mọi bước.
-- **Nhật ký (test log)** lưu lượt B24 và 190.000 hiện trên màn; **kết quả (test result)** RUN-01 là Fail vì không bằng expected 180.000; **báo cáo (test report)** cho người nhận biết một Fail, một chưa chạy do thiếu mã và phần chưa có bằng chứng. Có thể nằm chung một hồ sơ nhưng trả lời câu hỏi khác nhau.
+- **Thủ tục (test procedure)** nêu thứ tự thực hiện ca và việc chuẩn bị, hoàn nguyên hoặc dọn dẹp kèm theo. Chẳng hạn: dựng giỏ sạch, chạy TC-01, đưa giỏ về trạng thái đầu rồi chạy TC-02 khi có mã hết hạn, sau đó dọn dữ liệu. Mở giỏ, áp G10 và ghi tổng là các bước bên trong TC-01. **Bộ ca (test suite)** “Mã giảm giá” tập hợp các ca cần quản lý; chỉ biết hai ca nằm trong bộ chưa cho biết sẽ chạy ca nào trước. **Test charter** định hướng phiên khám phá bằng mục tiêu/phạm vi, không cố định mọi bước.
+- **Nhật ký (test log)** lưu lượt B24 và 190.000 hiện trên màn; **kết quả (test result)** của lượt RUN-01 là Fail vì tổng quan sát khác kỳ vọng 180.000; **báo cáo (test report)** cho người nhận biết một Fail, một chưa chạy do thiếu mã và phần chưa có bằng chứng. Có thể nằm chung một hồ sơ nhưng trả lời câu hỏi khác nhau.
 
 **Sản phẩm công việc kiểm thử (testware)** là đầu ra do các hoạt động kiểm thử tạo, không chỉ danh sách ca và không phải mọi input; việc dùng AC có sẵn không tự biến nó thành testware.
 
@@ -63,7 +63,7 @@ Từ AC-01 rút **điều kiện kiểm thử (test condition)** COND-01: tính 
 | Thực thi               | Log, kết quả và sai lệch, tách đã làm, đã thấy, kết luận.                                                                  |
 | Hoàn tất               | Báo cáo, hồ sơ bàn giao, phần mở và việc cải thiện.                                                                        |
 
-App đặt phòng: “cần lịch đã có khách” là yêu cầu dữ liệu; lịch giả lập P07 đã tạo đúng trạng thái là dữ liệu sẵn (_fixture_). “Mở P07, thử đổi giờ, hoàn nguyên lịch” là thủ tục; bộ ca đổi và hủy giờ là cách gom ca. Có thể ghi cả bốn trong một chỗ, tên tệp không đổi mục đích.
+App đặt phòng: “cần lịch đã có khách” là yêu cầu dữ liệu; lịch giả lập P07 đã tạo đúng trạng thái là dữ liệu sẵn (_fixture_). Thử đổi giờ trên P07 là thao tác trong ca đổi. Thủ tục có thể đặt ca đổi trước ca hủy, với bước hoàn nguyên lịch giữa hai ca. Bộ “Đổi và hủy lịch” chỉ cho biết các ca được gom cùng nhau. Có thể ghi cả bốn trong một chỗ, tên tệp không đổi mục đích.
 
 ## Đọc ngược kết quả, đọc xuôi thay đổi
 
@@ -87,7 +87,7 @@ Một rule có thể cần nhiều ca ở nhiều trạng thái, một ca có th
 - **0/1 ca đã chạy đạt**: Fail là kết quả của ca duy nhất đã chạy, không đếm unrun thành Fail.
 - **1/2 mục được kiểm nếu hai AC là tập mục và lượt thực sự đánh giá AC tương ứng.** Một lượt Fail vẫn exercise mục đó; được kiểm ≠ đạt.
 
-Liên kết giúp tìm điểm còn thiếu, đánh giá thay đổi và rủi ro, làm báo cáo/đối chiếu hồ sơ khi có yêu cầu. Nó không chứng nhận chất lượng hoặc tuân thủ; người quyết định vẫn phải đọc điều kiện và phiên bản của evidence. Sang bài sau, dùng đúng căn cứ và sự sai khác để trao đổi, không quy kết trước.
+Nối rủi ro với ca và kết quả để biết còn phải kiểm gì: nguy cơ thu quá tiền gắn với TC-01, và RUN-01 ghi tổng hiển thị cao hơn tổng kỳ vọng. Nguy cơ vẫn cho hưởng mã hết hạn gắn với TC-02; ca này chưa chạy nên hồ sơ chưa cho biết B24 xử lý ra sao. Liên kết cũng giúp đánh giá ảnh hưởng thay đổi và đọc báo cáo. Nó không chứng nhận chất lượng hoặc tuân thủ; người quyết định vẫn phải đọc điều kiện và phiên bản của evidence. Sang bài sau, dùng đúng căn cứ và sự sai khác để trao đổi, không quy kết trước.
 
 ## Thực hành ngắn: Truy vết thông báo nhận sách
 
@@ -118,7 +118,7 @@ Trong mỗi lượt đã chạy, phiếu hợp lệ, bắt đầu ở **Chờ ch
 1. **Truy vết.** Từ `QS-11`, lần về lượt, ca, điều kiện và quy tắc có hiệu lực lúc đó. Sau đó, từ `YC-TB v2`, lần tới các ca `LIB-22` và bằng chứng đi với từng ca. Phân biệt ca có liên kết, ca đã chạy và điều mỗi lượt cho phép kết luận.
 2. **Bàn giao.** Viết một ghi chú ngắn cho đồng đội về `LIB-22`: quy tắc và điều kiện đang xét, kỳ vọng, điều đã quan sát hoặc còn thiếu, và một bước kiểm tiếp có lý do.
 
-**Gợi ý nếu cần:** Dùng quy tắc có hiệu lực ở lượt đang đọc, không dùng quy tắc mới nhất cho mọi lượt.
+**Gợi ý nếu cần:** Dùng quy tắc có hiệu lực ở lượt đang đọc, không dùng quy tắc mới nhất cho mọi lượt. Dừng ở đây để tự viết lời bàn giao; chỉ đọc phần sau để đối chiếu với bài của bạn.
 
 ### Tự đối chiếu sau khi làm
 
@@ -141,6 +141,8 @@ Bạn có thể viết khác ví dụ hoặc dùng gạch đầu dòng nếu v�
 
 <LearningBlock kind="takeaways" locale="vi" id="f01-06-takeaways">
 
-Căn cứ trả lời “so với gì”, đối tượng trả lời “đánh giá cái gì”, còn testware cho biết phép kiểm được chuẩn bị và thực hiện ra sao. Đọc ngược để hiểu kết quả; đọc xuôi để biết việc cần xem lại khi yêu cầu đổi. Nói rõ đang đếm liên kết, lượt đã chạy hay kết quả đạt.
+- Căn cứ trả lời “so với gì”, đối tượng trả lời “đánh giá cái gì”, còn testware cho biết phép kiểm được chuẩn bị và thực hiện ra sao.
+- Đọc ngược để hiểu kết quả; đọc xuôi để biết việc cần xem lại khi yêu cầu đổi.
+- Nói rõ đang đếm liên kết, lượt đã chạy hay kết quả đạt.
 
 </LearningBlock>

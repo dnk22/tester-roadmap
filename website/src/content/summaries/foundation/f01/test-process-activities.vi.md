@@ -12,11 +12,11 @@ version: 1
 
 - **Lập kế hoạch:** chọn kiểm cả hai AC, lịch và bằng chứng cần giữ theo mục tiêu và ràng buộc.
 - **Theo dõi và điều chỉnh:** theo dõi phát hiện thiếu mã hết hạn; điều chỉnh bằng cách chạy G10 trước và giao chuẩn bị mã. Diễn ra xuyên suốt.
-- **Phân tích:** chọn hai điều kiện hợp lệ/hết hạn, làm rõ quy tắc và khả năng quan sát.
+- **Phân tích:** làm rõ quy tắc và khả năng quan sát; chọn mã hợp lệ/hết hạn làm hai mục cần được kiểm, không đếm đã kiểm thành đã đạt.
 - **Thiết kế:** chọn trạng thái mã, giỏ, kỳ vọng 180.000 hoặc 200.000 và yêu cầu môi trường; chưa dựng dữ liệu.
 - **Chuẩn bị triển khai:** nạp giỏ, chuẩn bị mã, thủ tục, nhóm ca và xác nhận B24. G10 sẵn, thiếu mã hết hạn.
-- **Thực thi:** G10 ra 190.000 thay vì 180.000, không đạt. Mã hết hạn chưa chạy, không có kết quả.
-- **Hoàn tất:** báo sai lệch và phần thiếu bằng chứng, giữ/bàn giao hồ sơ, khôi phục khi cần, kiểm dữ liệu sớm hơn lần sau. Không tự quyết phát hành.
+- **Thực thi:** G10 ra 190.000 thay vì 180.000. Đối chiếu build, trạng thái mã và kỳ vọng trước khi báo sai lệch; chưa rõ nguyên nhân. Mã hết hạn chưa chạy.
+- **Hoàn tất:** báo ca G10 không đạt, để mở ca hết hạn; bàn giao hồ sơ, khôi phục khi cần và kiểm dữ liệu sớm hơn lần sau. Không tự quyết phát hành.
 
 Thiếu mã thì tiếp tục chuẩn bị khi ca kia chạy; rule đổi thì xác nhận lại điều kiện và tính expected mới trước khi chuẩn bị, không đổi lịch sử. Môi trường dùng chung có thể buộc chia phiên và ưu tiên theo hậu quả. Đồng bộ hai màn cần mốc/build ở cả hai. Người quyết định cần biết **rule nào còn rủi ro**, không chỉ số kết quả.
 

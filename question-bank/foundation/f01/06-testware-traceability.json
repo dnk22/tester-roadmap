@@ -142,7 +142,7 @@
       "id": "f01-06-q04",
       "lessonId": "foundation-f01-testware-traceability",
       "type": "SINGLE_CHOICE",
-      "content": "Hồ sơ A ghi “mở lịch thử → đổi giờ → ghi kết quả → trả lịch về giờ cũ”. Hồ sơ B tên “Đổi và hủy lịch”, gồm một ca đổi và một ca hủy. A và B khác nhau thế nào?",
+      "content": "Hồ sơ A ghi: chuẩn bị lịch thử P07; chạy ca đổi giờ; hoàn nguyên lịch; chạy ca hủy, rồi dọn dữ liệu. Hồ sơ B tên “Đổi và hủy lịch”, chỉ gom ca đổi và ca hủy, không quy định thứ tự. A và B khác nhau thế nào?",
       "options": [
         {
           "id": "c",
@@ -158,13 +158,13 @@
         },
         {
           "id": "b",
-          "content": "A là thủ tục có thứ tự thao tác; B là bộ ca gom theo phạm vi."
+          "content": "A quy định cách chuẩn bị và thứ tự chạy ca; B gom ca theo phạm vi."
         }
       ],
       "correctAnswers": [
         "b"
       ],
-      "explanation": "Thủ tục hướng dẫn chuẩn bị, chạy và dọn khi cần. Bộ ca nhóm các ca để quản lý; chỉ liệt kê hai ca trong bộ không quy định từng thao tác trong chúng hay chứng minh đã chạy.",
+      "explanation": "A là thủ tục: sắp thứ tự thực hiện các ca, với bước chuẩn bị và dọn dẹp kèm theo. B là bộ ca. Liệt kê ca trong bộ không tự quy định thứ tự chạy hay chứng minh đã chạy.",
       "difficulty": "beginner",
       "references": [
         {

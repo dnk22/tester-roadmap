@@ -8,7 +8,7 @@ locale: "vi"
 version: 1
 ---
 
-1. **Không chứng minh hết khiếm khuyết.** 15 lượt đặt hàng đạt chỉ cho thấy hành vi phù hợp trong các mẫu đó. Nếu chỉ dùng một loại tiền, chưa có bằng chứng về loại tiền khác.
+1. **Kiểm thử có thể chỉ ra khiếm khuyết, nhưng không chứng minh rằng không còn khiếm khuyết.** 15 lượt đặt hàng đạt chỉ cho thấy hành vi phù hợp trong các mẫu đó. Nếu chỉ dùng một loại tiền, chưa có bằng chứng về loại tiền khác.
 2. **Vét cạn thường không khả thi.** 2 loại khách × 2 cách nhận × 2 cách đóng × 2 cách trả = 16 bộ bốn. Nếu chỉ bộ _vãng lai + tại quầy + gói quà + trả khi nhận_ không thể hoàn tất vì cần tài khoản để giữ quà gói sẵn chưa thanh toán tại quầy, còn 15 bộ hợp lệ; không loại khách vãng lai khỏi mọi bộ. Trạng thái và chuỗi thao tác làm quy mô tăng tiếp; chọn theo mục tiêu/rủi ro, miền nhỏ hữu hạn vẫn có thể kiểm hết.
 3. **Kiểm thử sớm giúp tránh làm lại.** Thống nhất hai điều khoản trả hàng mâu thuẫn trước thiết kế để chúng không lan sang giao diện, logic và ca kiểm. Vẫn kiểm hành vi khi có bản chạy.
 4. **Khiếm khuyết có thể tập trung.** Một số ít thành phần có thể chứa phần lớn khiếm khuyết được phát hiện hoặc là nơi phát sinh phần lớn sự cố khi vận hành. Đây là tín hiệu để ưu tiên, không phải quy luật 80/20. 6 phát hiện sau 40 lượt kiểm phí giao và 1 phát hiện sau 2 lượt kiểm đổi địa chỉ đến từ mức kiểm khác nhau: không suy ra mật độ, cũng không vì thế mà bỏ kiểm đổi địa chỉ.

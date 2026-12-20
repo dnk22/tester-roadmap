@@ -42,7 +42,7 @@ Khi **lập kế hoạch kiểm thử (test planning)**, đội lấy mục tiê
 
 ### Ba quyết định trước nút Chạy
 
-**Phân tích kiểm thử (test analysis)** trả lời **kiểm điều gì?** Từ hai AC chọn điều kiện mã hợp lệ và mã hết hạn. Xem tiêu chí đủ rõ để kết luận và tính năng có cho quan sát điều cần kiểm không. Nếu “còn hiệu lực” chưa xác định theo mốc nào, cần làm rõ quy tắc hoặc chọn dữ liệu có trạng thái đã biết, không lấy phỏng đoán làm kỳ vọng. Đầu ra là điều kiện ưu tiên và vấn đề cần làm rõ, chưa phải trình tự thao tác.
+**Phân tích kiểm thử (test analysis)** trả lời **kiểm điều gì?** Từ hai AC chọn hai điều kiện làm tập cần bao phủ: mã hợp lệ và mã hết hạn. Mỗi điều kiện cần ít nhất một lượt thật sự đánh giá hành vi tương ứng; đã kiểm không có nghĩa là đã đạt. Xem tiêu chí đủ rõ để kết luận và tính năng có cho quan sát điều cần kiểm không. Nếu “còn hiệu lực” chưa xác định theo mốc nào, cần làm rõ quy tắc hoặc chọn dữ liệu có trạng thái đã biết, không lấy phỏng đoán làm kỳ vọng. Đầu ra là điều kiện ưu tiên và vấn đề cần làm rõ, chưa phải trình tự thao tác.
 
 **Thiết kế kiểm thử (test design)** trả lời **kiểm bằng cách nào?** Chọn giỏ 200.000 ₫, giữ các khoản loại trừ và mã theo trạng thái. G10 hợp lệ giảm 20.000, còn **180.000 ₫**; mã hết hạn vẫn **200.000 ₫**. Thiết kế mô tả ca và thứ cần có, như môi trường cho kiểm đúng trạng thái và quan sát tổng. Viết “cần mã hết hạn” không tạo ra mã đã hết hạn.
 
@@ -52,11 +52,11 @@ Khi **lập kế hoạch kiểm thử (test planning)**, đội lấy mục tiê
 
 So kế hoạch chạy hai ca với thực tế và thấy thiếu mã hết hạn là **theo dõi kiểm thử (test monitoring)**. Quyết định chạy G10 trước, giao người khác chuẩn bị mã là **điều chỉnh kiểm thử (test control)**. Theo dõi xác định lệch gì; điều chỉnh thay việc nào để hướng về mục tiêu. Cùng một nhóm hoạt động có thể xảy ra bất cứ khi nào có thông tin mới, kể cả trước chạy. Chuẩn bị ca hết hạn diễn ra song song với chạy ca hợp lệ.
 
-Khi **thực thi kiểm thử (test execution)**, mở giỏ B24, áp G10 hợp lệ, quan sát **190.000 ₫** thay vì **180.000 ₫**; ghi lượt chạy, kết luận Fail vì lệch 10.000 ₫. Đây là bằng chứng sai lệch, chưa xác định nguyên nhân. Ca hết hạn **chưa chạy** do thiếu dữ liệu; không có actual để gán đạt/không đạt. Có thể tự chạy, chạy cùng người khác hoặc dùng phép kiểm đã tự động hóa, miễn biết đã làm gì và đang đọc đúng kết quả.
+Khi **thực thi kiểm thử (test execution)**, mở giỏ B24, áp G10 hợp lệ, quan sát **190.000 ₫** thay vì **180.000 ₫**; ghi lượt chạy, kết luận Fail vì lệch 10.000 ₫. Trước khi báo sai lệch, đối chiếu lại build, trạng thái mã và căn cứ tính 180.000 ₫. Đã có bằng chứng về hành vi sai trong lượt này, chưa xác định nguyên nhân. Ca hết hạn **chưa chạy** do thiếu dữ liệu; không có actual để gán đạt/không đạt. Có thể tự chạy, chạy cùng người khác hoặc dùng phép kiểm đã tự động hóa, miễn biết đã làm gì và đang đọc đúng kết quả.
 
 Nếu nghiệp vụ đổi tỷ lệ từ 10% sang 15%, chỉ nạp mã khác không đủ. Quay lại phân tích để xác nhận rule/version áp dụng và điều kiện bị ảnh hưởng, thiết kế lại expected rồi mới chuẩn bị chạy mới. Lượt B24 theo AC v1 vẫn là lịch sử v1. Có quan hệ phụ thuộc nhưng không phải bảy cổng cứng.
 
-Đến mốc **hoàn tất kiểm thử (test completion)**: ca G10 fail, ca hết hạn chưa có bằng chứng, nguyên nhân lệch chưa xác định. Lưu hoặc bàn giao ca/hồ sơ cần dùng lại, theo dõi phần mở, đưa môi trường về trạng thái đã thống nhất khi cần. Cải tiến: xác nhận sẵn cả hai trạng thái mã trước phiên sau. Hoàn tất để tổng hợp, bàn giao, rút kinh nghiệm; không tự là quyết định phát hành.
+Đến mốc **hoàn tất kiểm thử (test completion)**, gửi báo cáo cho người điều phối: ca G10 không đạt, chưa rõ nguyên nhân; ghi ca mã hết hạn là việc còn mở vì chưa có bằng chứng. Lưu hoặc bàn giao ca/hồ sơ cần dùng lại, theo dõi phần mở, đưa môi trường về trạng thái đã thống nhất khi cần. Cải tiến: xác nhận sẵn cả hai trạng thái mã trước phiên sau. Hoàn tất để tổng hợp, bàn giao, rút kinh nghiệm; không tự là quyết định phát hành.
 
 ## Vì sao đội khác có thể làm khác?
 
@@ -68,6 +68,9 @@ Nếu nghiệp vụ cần biết luồng nào còn nguy cơ thu sai, “1 fail, 
 
 <LearningBlock kind="takeaways" locale="vi" id="f01-05-takeaways">
 
-Lập kế hoạch chọn đích. Phân tích chọn kiểm gì; thiết kế chọn cách kiểm/kỳ vọng; chuẩn bị làm phép kiểm chạy được; thực thi tạo bằng chứng. Theo dõi và điều chỉnh xuyên suốt; hoàn tất báo rõ kết quả, việc còn mở và bài học. Bài sau dùng sản phẩm công việc để đọc ngược một kết quả về tiêu chí ban đầu.
+- Lập kế hoạch chọn đích.
+- Phân tích chọn kiểm gì; thiết kế chọn cách kiểm/kỳ vọng; chuẩn bị làm phép kiểm chạy được; thực thi tạo bằng chứng.
+- Theo dõi và điều chỉnh xuyên suốt; hoàn tất báo rõ kết quả, việc còn mở và bài học.
+- Bài sau dùng sản phẩm công việc để đọc ngược một kết quả về tiêu chí ban đầu.
 
 </LearningBlock>
