@@ -399,3 +399,26 @@ Pin learner fixture `49b57c5`; independent evaluation context held no producer r
 ## Independent QP-04 pre-producer baseline
 
 Pin taught CP `96ef48d`, accepted editorial design `133d58e`. Freeze exact bank SHA and coverage manifest. Independent reviewers receive only stem, options and Single/Multiple instruction with neutral stable index; no keys, feedback, revealing metadata or source files during blind solve. Each item solved and reasoned independently before freezing result; record valid alternate or missing premise, not guesses. Then compare keys/feedback to frozen answers; wrong/ambiguous keys, unsupplied condition/new knowledge, implausible distractor, dishonest explanation, Core/coverage gaps cannot pass by score alone. Check all 14 LO/K levels, L02 LT vs official K1, seven L04/L05 mechanism coverage, duplicates by learner decision and contextual reasoning, no forced 79 count. Stable identity, VI exact semantics, Draft and eligibility remain QP-05. If blindness broken, replace with non-exposed reviewer or report NOT_RUN; stems/options/needed knowledge changed require retest, retain old evidence only with exact applicability. Weights 30 exact/unique solution, 25 taught alignment, 20 plausible distractors, 15 useful explanations/transfer, 10 genuine coverage; threshold 90+ and all hard gates. No bank opened/created, QP-04 NOT_RUN.
+
+## PP-04 R0 — Nội dung tự đối chiếu sau khi làm
+
+Hãy tự lần theo hồ sơ và viết lời bàn giao trước khi đọc phần này. Nếu cần một gợi ý để bắt đầu: **hãy dùng quy tắc có hiệu lực ở lượt đang đọc, không dùng quy tắc mới nhất cho mọi lượt.**
+
+**1. Giữ nguyên kết luận của lượt cũ.** Từ `QS-11`, lần về `LUOT-11`, `CA-11` / `DK-11`, rồi tới `YC-TB v1` trên `LIB-21`. Khi đó, dù quầy trống, quy tắc vẫn yêu cầu đúng một thông báo. Sổ ghi đủ cửa sổ nhưng không có thông báo, nên lượt này **không đạt theo v1**. Đừng đổi kết luận cũ hoặc dùng lượt đó để xác nhận v2 chỉ vì v2 cũng mong đợi không có thông báo ở nhánh quầy trống.
+
+**2. Tách hai ca của bản hiện tại.** Cả hai ca đã có liên kết với `YC-TB v2`, nhưng bằng chứng không giống nhau:
+
+- `CA-21` (`DK-21`, có quầy `Q-02`): `LUOT-21` / `QS-21` ghi đúng một thông báo cho `PH-201` lúc 10:02:00, đúng mốc 120 giây kể từ 10:00:00. Quy tắc tính cả mốc cuối, nên **lượt này đạt**. Kết quả đó không nói thay cho nhánh quầy trống.
+- `CA-22` (`DK-22`, quầy trống): **mong đợi** không có thông báo trong cửa sổ. Ca chưa chạy trên `LIB-22`, nên **chưa có quan sát thực tế và chưa thể kết luận đạt hay không đạt**.
+
+Nếu ghi “không có thông báo” ở cả hai nơi, hãy sửa để người đọc thấy sự khác biệt: đó là **quan sát đã ghi** ở lượt cũ, nhưng mới là **kỳ vọng** ở `CA-22`.
+
+**3. Đọc lại lời bàn giao.** Đồng đội có biết bạn đang nói về bản nào, điều gì đã được quan sát và nên kiểm gì tiếp không? Nếu bước tiếp chỉ là “kiểm lại”, hãy nêu điều kiện cần tạo và bằng chứng cần giữ. Không suy nguyên nhân hoặc kết luận bản phát hành đã sẵn sàng.
+
+**Một cách bàn giao:**
+
+> Trên `LIB-22` theo `YC-TB v2`, ca có quầy `CA-21` đạt trong lượt đã ghi: hộp kiểm thử có đúng một thông báo lúc chạm mốc 120 giây. Ca quầy trống `CA-22` mong đợi không có thông báo nhưng chưa chạy; lượt cũ trên `LIB-21/v1` không xác nhận được hành vi hiện tại. Bước tiếp theo là chạy `CA-22` trên `LIB-22`, xác nhận quầy trống lúc phiếu chuyển sang Sẵn sàng nhận và ghi thông báo của đúng phiếu trong hộp kiểm thử suốt cửa sổ, kể cả mốc 120 giây.
+
+Bạn có thể viết khác ví dụ hoặc dùng gạch đầu dòng. Nếu còn lẫn quy tắc, lượt chạy và kết quả, hãy quay lại hồ sơ, sửa phần truy vết trước rồi viết lại lời bàn giao.
+
+**Evaluator contract.** Pin `49b57c5` learner-only fixture. Minimum: correct historical v1 failure retained, v2 assigned success includes exact boundary, linked v2 blank not run/no actual, trace + actionable handoff. If volunteered counts for LIB-22, two linked, one executed, one passed out of one executed; no counts required. Accept prose/bullet/table or equivalent traceable identifiers and CA-22 or equivalent synthetic v2 check with correct t0 condition, channel and full inclusive window. No fabricated cause, broader readiness or progress/assessment state; reading comparison proves nothing. Independent PP-04 R0 pending, not final MDX.
