@@ -422,3 +422,11 @@ Nếu ghi “không có thông báo” ở cả hai nơi, hãy sửa để ngư�
 Bạn có thể viết khác ví dụ hoặc dùng gạch đầu dòng. Nếu còn lẫn quy tắc, lượt chạy và kết quả, hãy quay lại hồ sơ, sửa phần truy vết trước rồi viết lại lời bàn giao.
 
 **Evaluator contract.** Pin `49b57c5` learner-only fixture. Minimum: correct historical v1 failure retained, v2 assigned success includes exact boundary, linked v2 blank not run/no actual, trace + actionable handoff. If volunteered counts for LIB-22, two linked, one executed, one passed out of one executed; no counts required. Accept prose/bullet/table or equivalent traceable identifiers and CA-22 or equivalent synthetic v2 check with correct t0 condition, channel and full inclusive window. No fabricated cause, broader readiness or progress/assessment state; reading comparison proves nothing. Independent PP-04 R0 pending, not final MDX.
+
+### PP-04 R0 independent gate
+
+PASS 99.5/100 (25/25/20/19.5/10) on `c393ba46424870d4254b01d8031530e6c1765498`, same outcome as blind fixture solve. Present short hint where reachable before answer-bearing self-check; after attempt, outcome distinctions and alternative handoffs accepted. No material issue. PP-05 presentation and actual implementation remain separate.
+
+## Independent PP-05 pre-producer baseline
+
+Exact learner fixture `49b57c5`, formative copy `c393ba4`, taught F01.06 `96ef48d`. Before opening producer design. Two phases: case and run records readable in semantic/narrow layout; trace then handoff; neutral optional hint before solution. On-page self-check remains separate and after work, with neutral heading, no answer leaking through title, TOC, fixture labels or highlight; normal DOM/keyboard order and no extra script. Distinguish expected, observed, and not-run in text, not color/hover; preserve provenance/ids/version and inclusive endpoints on mobile. Reuse Markdown/actual Astro components only; no new Practice route or catalog, state, input, stored artifact, scoring, CTA completion, analytics or duplicate source. Retain shared lesson shell, references and existing Knowledge Check. Score 30 learning fit, 25 usability/a11y, 20 feasibility, 15 representation, 10 consistency; early answer, inaccessible content, lost state/time detail or unauthorized scope blocks. PP-05 NOT_RUN; actual browser/visual test separate.
