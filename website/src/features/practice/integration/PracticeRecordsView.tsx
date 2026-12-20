@@ -175,7 +175,7 @@ export function PracticeRecordsView({
     >
       {mutationStatus && <p role="status">{t(mutationStatus, locale)}</p>}
       {feedback === "loading" && (
-        <p role="status">{t("catalogLoading", locale)}</p>
+        <p role="status">{t("practiceLoading", locale)}</p>
       )}
       {feedback === "error" && (
         <p role="alert">{t("practiceRecordError", locale)}</p>

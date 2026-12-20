@@ -157,6 +157,7 @@ export const messages = {
   practiceCatalogContext: ["Bối cảnh", "Context"],
   practiceCatalogRelated: ["Bài học liên quan", "Related lessons"],
   practiceCatalogWorkspace: ["Không gian thực hành", "Practice workspace"],
+  practiceLoading: ["Đang tải dữ liệu thực hành…", "Loading practice data…"],
   practiceCatalogWorkspaceUnavailable: [
     "Không gian thực hành chưa sẵn sàng.",
     "The practice workspace is not ready yet.",
