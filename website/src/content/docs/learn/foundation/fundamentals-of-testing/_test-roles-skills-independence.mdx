@@ -74,6 +74,15 @@ Giữ tự kiểm để phản hồi nhanh, peer thử xung đột, người v�
 
 **Cách tiếp cận cả đội (whole-team approach)** huy động người có kỹ năng phù hợp và cùng chịu trách nhiệm về chất lượng. Không gian chung vật lý hoặc trực tuyến cho thấy cùng AC/evidence để hỏi nhanh và truyền kỹ năng. Tester cùng nghiệp vụ làm rõ ca sau phải thấy người phụ trách nào, cùng dev chọn điều kiện/cách kiểm, và giữ lượt đánh giá độc lập nơi bối cảnh cần. Cộng tác không làm chuyên môn hay độc lập biến mất.
 
+### Chia lượt soát quy tắc và lượt kiểm bản chạy
+
+Đội làm app đặt lịch bảo trì. **Lan** bên vận hành và **Hà** bên phát triển cùng viết quy tắc khi hai yêu cầu đòi cùng một khung giờ. Hà cũng viết phần xử lý. **Minh**, đồng đội không tham gia viết quy tắc hay phần xử lý, phụ trách kiểm bản chạy.
+
+- **Với quy tắc:** Lan giải thích hậu quả khi một đội đến mà lịch đã bị cấp cho đội khác. Minh đọc quy tắc và đặt tình huống hai yêu cầu đến cùng mốc: quy tắc nói ai được giữ lịch, còn ai được báo thế nào? Đầu ra là hai điều kiện cần làm rõ và đoạn quy tắc tương ứng. Lan có kiến thức nghiệp vụ nhưng không độc lập khi soát đoạn mình đồng viết.
+- **Với bản chạy:** Hà tự kiểm để phản hồi nhanh; Minh chạy tình huống đã thống nhất bằng hai yêu cầu giả lập, ghi build, phản hồi đối với từng yêu cầu và lịch còn hiệu lực. Lan có thể xác nhận thông báo đủ để điều phối công việc. Nếu không đồng viết bản chạy, mức độc lập của Lan với bản chạy không mặc nhiên giống khi soát quy tắc.
+
+Cho người kiểm độc lập tiếp cận cùng quy tắc, đúng build, dữ liệu và ràng buộc; để họ tự chọn góc kiểm thêm và ghi kết luận trước khi đối chiếu. Nếu tính năng chuyển sang điều phối các lịch bảo trì mà trùng giờ có thể dừng cả dây chuyền, hoặc quy định yêu cầu bên tách biệt đánh giá, bổ sung người không thuộc nhóm tạo ra đối tượng cho phần rủi ro đó. Không suy từ chức danh hay số phát hiện rằng một người đã độc lập.
+
 <LearningBlock kind="takeaways" locale="vi" id="f01-07-takeaways">
 
 - Hỏi “đang làm việc gì?” và “độc lập với tác giả của đối tượng nào?”.

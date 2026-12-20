@@ -58,6 +58,12 @@ Nếu nghiệp vụ đổi tỷ lệ từ 10% sang 15%, chỉ nạp mã khác kh
 
 Đến mốc **hoàn tất kiểm thử (test completion)**, gửi báo cáo cho người điều phối: ca G10 không đạt, chưa rõ nguyên nhân; ghi ca mã hết hạn là việc còn mở vì chưa có bằng chứng. Lưu hoặc bàn giao ca/hồ sơ cần dùng lại, theo dõi phần mở, đưa môi trường về trạng thái đã thống nhất khi cần. Cải tiến: xác nhận sẵn cả hai trạng thái mã trước phiên sau. Hoàn tất để tổng hợp, bàn giao, rút kinh nghiệm; không tự là quyết định phát hành.
 
+### Lời bàn giao để người sau biết làm gì
+
+> **Phiên B24 · mục tiêu:** kiểm giỏ 200.000 ₫ với hai trạng thái mã. Ca G10 hợp lệ đã chạy: AC-01 v1 mong đợi 180.000 ₫, ghi 190.000 ₫. Ca hết hạn theo AC-02 v1 mong đợi 200.000 ₫, chưa chạy vì thiếu dữ liệu. Người chuẩn bị dữ liệu tạo mã có trạng thái hết hạn đã xác nhận; người chạy dựng lại giỏ sạch 200.000 ₫, không phí, thuế hoặc ưu đãi khác, rồi bổ sung kết quả thực tế của lượt mới. Gửi hồ sơ sai lệch G10 cho người điều tra, không chờ ca kia.
+
+Đọc mỗi dòng theo quyết định nó hỗ trợ. Có mã hết hạn rồi thì hoàn tất chuẩn bị và chạy ca đã thiết kế; có tỷ lệ mới có hiệu lực thì xác nhận phiên bản yêu cầu và tính lại kỳ vọng: với 15% trên 200.000 ₫, còn **170.000 ₫**. Không ghi con số này vào lượt theo v1. Hai việc đều có thể xảy ra trước phiên sau, nhưng chỉ một việc đòi quay lại phân tích và thiết kế.
+
 ## Vì sao đội khác có thể làm khác?
 
 Một môi trường dùng chung và khung giờ tạo dữ liệu ngắn buộc chia phiên, ưu tiên hành vi thu tiền và báo rõ phần hoãn. Hai màn đồng bộ theo thời gian đòi thiết kế bằng chứng có build/mốc ở cả hai; một ảnh tổng chưa đủ. Công cụ có hậu quả lớn khi sai có thể cần kiểm sâu và giữ liên kết tiêu chí–lượt chạy; tính năng nội bộ ít rủi ro có thể chỉ cần ghi nhận gọn.

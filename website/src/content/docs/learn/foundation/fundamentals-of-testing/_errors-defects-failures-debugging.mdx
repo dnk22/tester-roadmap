@@ -76,7 +76,17 @@ Lượt đối chiếu một biến dùng để điều tra không thay chạy x
 
 ### Khi ảnh chụp đến trước hạn
 
-App kho yêu cầu đồng bộ trong **2 phút** kể từ khi cập nhật. Ảnh **giây 20** chưa thấy phiếu và chưa rõ build màn tổng hợp. Chỉ biết chưa thấy ở giây 20, chưa biết quá hạn. Xác nhận thao tác bắt đầu, build và điều kiện; thử lại bằng dữ liệu giả, quan sát đến hết cửa sổ. Ghi thời điểm xuất hiện hoặc chưa thấy sau hạn rồi đối chiếu yêu cầu. Không lấy ảnh giây 20 chẩn đoán lỗi mạng. B24 sẽ trở lại lúc tổ chức test process và trace evidence.
+Nếu yêu cầu cho hệ thống tối đa 2 phút để đồng bộ, ảnh ở giây 20 chỉ cho biết bản ghi chưa hiện tại thời điểm chụp. Lấy thêm bằng chứng đến hết hạn trong điều kiện hợp lệ thay vì dùng ảnh đó làm kết luận.
+
+### Tập bàn giao khi hai lượt chưa so được
+
+Một app điểm danh có tiêu chí: sau cập nhật thành công, bản ghi **đủ điều kiện** phải có trên bảng tổng hợp trong 2 phút. Nhật ký ở bảng tổng hợp ghi đủ cửa sổ: **build B31** hiện bản ghi P01 sau 40 giây; **B32** không hiện bản ghi P02 trong 120 giây. P01 đủ điều kiện, nhưng hồ sơ chưa ghi P02 có đủ điều kiện hay không. Một đồng đội kết luận “B32 làm hỏng đồng bộ”.
+
+1. Viết lời bàn giao ghi rõ quan sát của từng lượt, không lấy kết quả P01 làm kỳ vọng đã được xác nhận cho P02.
+2. Chọn bước kiểm có khả năng phân biệt: xác nhận điều kiện của P02 lúc cập nhật, rồi dùng hai bản ghi tương đương và đủ điều kiện trên hai build. Ở cả hai lượt, xác nhận cập nhật thành công và ghi mốc đó làm điểm bắt đầu tính 120 giây. Giữ cùng thao tác và nơi quan sát; ghi thời điểm xuất hiện hoặc chưa thấy khi hết hạn.
+3. Nêu bằng chứng có thể đổi kết luận: nếu B32 cập nhật thành công bản ghi đủ điều kiện nhưng không hiện trong đủ 120 giây tiếp theo, có căn cứ báo lệch tiêu chí trong lượt đó. Nếu cập nhật thất bại hoặc chưa rõ đã thành công chưa, ghi quan sát riêng, không kết luận theo tiêu chí đồng bộ này. Nếu B31 hiện với mẫu đối chiếu tương đương, có thêm lý do khoanh vùng theo khác biệt giữa hai build, nhưng chưa biết cơ chế gây sai. Lượt đối chiếu để điều tra không phải lượt xác nhận trên bản đã sửa.
+
+Quay lại B24: người nhận hồ sơ cần phân biệt **lượt phát hiện 190.000 ₫**, **lượt đổi một biến để điều tra** và **lượt kiểm trên bản chứa sửa**. Ba lượt trả lời ba câu hỏi khác nhau; đừng ghi kết quả của lượt trước như thể đã chạy lượt kế tiếp.
 
 <LearningBlock kind="takeaways" locale="vi" id="f01-03-takeaways">
 

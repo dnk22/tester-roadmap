@@ -75,7 +75,11 @@ Kết luận thứ nhất không bao gồm đúng mốc 30 phút, ca đã bàn g
 
 Tên hai khái niệm nói về **chuẩn đem ra so**, không phải cách thực hiện. Chạy một build để đối chiếu AC là verification bằng kiểm thử động. Trước khi có build, quầy có thể cùng đọc yêu cầu và đối chiếu với cách in phiếu đang dùng. Nếu nhu cầu báo hủy trước khi in bị bỏ sót, việc xem xét có thể góp vào validation của yêu cầu từ sớm; nó chưa cho thấy phần mềm khi chạy đáp ứng nhu cầu đó. Một lượt quan sát có thể phục vụ cả hai mục đích nếu có căn cứ thích hợp cho từng kết luận. Chữ ký duyệt, chức danh người kiểm hay thời điểm thực hiện không tự quyết định đó là verification hay validation.
 
-Điểm này cũng gặp ở ứng dụng đặt bàn làm việc. Đặc tả yêu cầu lưu đúng từng khung giờ người dùng chọn. Hai khung liền nhau được lưu đúng, nhưng ứng dụng gán hai bàn khác nhau; người dùng cần ở cùng một bàn qua cả hai khung. Kết quả lưu giờ phù hợp đặc tả trong lượt đã kiểm, còn nhu cầu giữ nguyên bàn không đạt. Bước tiếp theo có ích là cùng người vận hành đối chiếu ca đặt hai khung liền, làm rõ khi nào cần giữ cùng bàn và điều gì được phép xảy ra nếu không còn một bàn trống cho cả hai khung. Người kiểm thử có thể đưa nhu cầu đó vào các cuộc trao đổi, nhưng không thể tự đại diện cho mọi người dùng hoặc đoán ra các ngoại lệ họ chưa xác nhận.
+### Ghi hai kết luận thay vì một dòng “hủy đơn đạt”
+
+Trong biên bản CAN-v1, ghi **bản được kiểm, yêu cầu, điều kiện, quan sát và phạm vi kết luận**. Chẳng hạn: “Build BAN-12: hai đơn tạo lúc 10:00, chưa bàn giao. Hủy được lúc 10:10 và không hủy được lúc 10:35; hai mẫu phù hợp quy tắc thời hạn. Chưa kiểm đúng mốc 30 phút và chưa kiểm đơn đã bàn giao.” Ghi kết quả ở quầy vào dòng riêng, kèm bước **chuẩn bị in** và điều nhân viên thực sự thấy. Nhờ vậy người đọc không dùng chữ “đạt” ở dòng đầu để bỏ qua rủi ro ở dòng sau.
+
+**Tự viết lời bàn giao.** Một app đặt bàn lưu đúng 09:00–10:00 và 10:00–11:00 như đặc tả, nhưng xếp khách lần lượt vào bàn A và B. Người dùng cần ngồi cùng một bàn để giữ thiết bị tại chỗ. Đồng đội ghi “Đặt được, tính năng ổn”. Hãy sửa thành hai dòng: điều đạt khi so với đặc tả và điều chưa đáp ứng khi dùng thật. Nếu chỉ còn một lần trao đổi trước khi đội sửa, bạn sẽ hỏi người vận hành điều gì? Tự đối chiếu: câu hỏi có giúp đội biết cần xử lý ra sao khi không còn một bàn trống xuyên cả hai khung không? Hai lượt lưu giờ không trả lời được tình huống đó.
 
 <LearningBlock kind="takeaways" locale="vi" id="f01-01-takeaways">
 

@@ -65,7 +65,12 @@ Quy ước có ích vì lần sau cả người viết yêu cầu và người k
 
 ### Nhìn vòng phản hồi ở một rule giảm giá
 
-Trong một yêu cầu giảm giá, hai câu đang có hiệu lực đưa ra kết quả khác nhau khi hai ưu đãi cùng áp dụng. Đọc yêu cầu, chỉ ra trường hợp hai câu xung đột, là đánh giá đối tượng cụ thể: kiểm thử tĩnh/QC. Sau khi nghiệp vụ thống nhất quy tắc, viết lại hai câu để chúng nhất quán là sửa yêu cầu. Nếu dạng mâu thuẫn này xuất hiện ở nhiều yêu cầu, đội có thể thêm mục “xem có mô tả rõ khi hai ưu đãi gặp nhau” vào danh sách kiểm tra dùng chung. Đó là cải tiến quy trình theo hướng QA. Để biết quy ước có được áp dụng, lần review sau có thể đối chiếu một story có hai ưu đãi và xem nhận xét review có thực sự kiểm điều kiện đó không; chỉ thấy danh sách vừa được cập nhật chưa đủ. Một người có thể tham gia cả ba việc. Điều phân biệt là **đang đánh giá thứ gì và muốn thay đổi điều gì**, không phải cuộc họp có tên “review”.
+Cùng một bản yêu cầu có hai điều khoản: **U1** nói thành viên luôn được giảm 10% tiền hàng; **U2** nói khi áp mã giao miễn phí thì không áp bất kỳ giảm giá nào khác. Với thành viên có giỏ 200.000 ₫ và mã giao miễn phí hợp lệ, U1 cho tiền hàng **180.000 ₫**, U2 cho **200.000 ₫** (chưa tính phí giao; phí giao bằng 0 trong cả hai cách hiểu). Review có thể chỉ ra xung đột ngay, chưa cần chạy phần mềm hay tự chọn điều khoản thắng.
+
+- **Bàn giao cho story:** ghi U1/U2, điều kiện cùng áp dụng và hai mức tiền; nhờ nghiệp vụ chốt có cộng ưu đãi không. Sau khi chốt, cập nhật tiêu chí cho story đó. Chỉ một lượt kiểm trên bản chạy với kỳ vọng đã chốt mới cho biết bản chạy xử lý ra sao trong ca này.
+- **Bàn giao cho đội:** bổ sung bước review “thử một trường hợp hai ưu đãi gặp nhau, ghi rõ thứ tự hoặc khả năng cộng dồn”. Ở hai story kế tiếp có nhiều ưu đãi, xem hồ sơ review có ghi trường hợp giao nhau và kết luận xử lý hay không. Đây là bằng chứng bước mới được áp dụng ở hai story, chưa chứng minh mọi xung đột đã được ngăn.
+
+Hãy thử viết một nhận xét gửi nghiệp vụ và một tín hiệu để đội kiểm lại quy trình. Đừng đề xuất “đã sửa checklist, vậy ca đặt lịch chắc không còn mất 8 giây”: đó không phải bằng chứng bản chạy đáp ứng ngưỡng 3 giây.
 
 Chất lượng là trách nhiệm chung. Người hiểu nghiệp vụ làm rõ nhu cầu và tiêu chí; người phát triển xây và sửa sản phẩm; người kiểm thử thu bằng chứng và chỉ ra giới hạn. Những đóng góp ấy không biến thành một quy tắc cứng về chức danh: người mang chức danh QA có thể vừa kiểm phần mềm vừa cải tiến quy trình. Cũng không tự trao quyền phát hành cho người chạy kiểm thử; ai quyết định còn tùy cách đội phân công trách nhiệm.
 

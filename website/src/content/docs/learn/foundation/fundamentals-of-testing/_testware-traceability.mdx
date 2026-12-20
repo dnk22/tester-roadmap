@@ -74,7 +74,7 @@ App đặt phòng: “cần lịch đã có khách” là yêu cầu dữ liệu
 | AC-01 v1: G10 hợp lệ giảm 10%; COND-01 mã hợp lệ | TC-01: 180.000 ₫. RUN-01, B24: 190.000 ₫, Fail; sai lệch OBS-01 |
 | AC-02 v1: hết hạn không giảm; COND-02 mã hết hạn | TC-02: 200.000 ₫. Chưa chạy vì thiếu mã, không có kết quả       |
 
-Đọc ngược từ OBS-01 tới RUN-01 để biết build và actual, tới TC-01 để biết setup/expected, về AC-01 v1 để biết vì sao so 180.000. Chỉ khi xác minh cấu hình B24 5% thay vì 10% mới gắn BUG-01; link không xác minh thay sự điều tra. Đọc xuôi khi **AC-01 v2** đổi mức giảm thành 15%: cùng giỏ giảm 30.000, expected **170.000 ₫**. Rà condition, case, dữ liệu và evidence cho v2, giữ RUN-01 làm lịch sử B24/v1, không sửa expected cũ. AC-02 không mặc nhiên thay đổi theo.
+Đọc ngược từ OBS-01 tới RUN-01 để biết build và actual, tới TC-01 để biết setup/expected, về AC-01 v1 để biết vì sao so 180.000. Có thể ghi và báo OBS-01 ngay khi có sai lệch đủ căn cứ dù chưa biết nguyên nhân. Trong ví dụ này, BUG-01 là mã của khiếm khuyết cấu hình 5% được xác minh sau, nên chỉ bổ sung liên kết tới mã đó khi đã có bằng chứng. Liên kết không thay cho điều tra. Đọc xuôi khi **AC-01 v2** đổi mức giảm thành 15%: cùng giỏ giảm 30.000, expected **170.000 ₫**. Rà condition, case, dữ liệu và evidence cho v2, giữ RUN-01 làm lịch sử B24/v1, không sửa expected cũ. AC-02 không mặc nhiên thay đổi theo.
 
 Một rule có thể cần nhiều ca ở nhiều trạng thái, một ca có thể đánh giá nhiều rule nếu thật sự chạm mỗi tiêu chí được nối. Đừng nối chỉ vì cùng màn hình. Nếu rule mới về quyền sửa lịch chưa có link, chỉ biết hồ sơ thiếu liên kết/evidence cho phiên bản này, chưa biết app sai hay chưa ai thử. Tìm căn cứ thật, đối chiếu ghi nhận đúng version, ghi khoảng trống.
 
@@ -88,6 +88,12 @@ Một rule có thể cần nhiều ca ở nhiều trạng thái, một ca có th
 - **1/2 mục được kiểm nếu hai AC là tập mục và lượt thực sự đánh giá AC tương ứng.** Một lượt Fail vẫn exercise mục đó; được kiểm ≠ đạt.
 
 Nối rủi ro với ca và kết quả để biết còn phải kiểm gì: nguy cơ thu quá tiền gắn với TC-01, và RUN-01 ghi tổng hiển thị cao hơn tổng kỳ vọng. Nguy cơ vẫn cho hưởng mã hết hạn gắn với TC-02; ca này chưa chạy nên hồ sơ chưa cho biết B24 xử lý ra sao. Liên kết cũng giúp đánh giá ảnh hưởng thay đổi và đọc báo cáo. Nó không chứng nhận chất lượng hoặc tuân thủ; người quyết định vẫn phải đọc điều kiện và phiên bản của evidence. Sang bài sau, dùng đúng căn cứ và sự sai khác để trao đổi, không quy kết trước.
+
+### Một ca có thể tạo bằng chứng cho nhiều tiêu chí
+
+Màn tra đơn có **AC-A**: lọc tên “Linh” chỉ còn đơn của Linh, và **AC-B**: bấm **Xóa bộ lọc** phải khôi phục danh sách ban đầu. Ca T1 dùng danh sách giả có đúng đơn của Linh và đơn của Nam. Người chạy kiểm cả hai điểm: sau lọc còn đúng đơn Linh (**A đạt**); sau xóa bộ lọc vẫn chỉ còn đơn Linh (**B không đạt**). T1 có cả hai điểm kiểm, nên cả ca **không đạt**. Ca T2 cũng kiểm B, nhưng dùng một từ khóa không có kết quả rồi xóa bộ lọc; ca này chưa chạy.
+
+Với **hai AC và hai ca đã lập**, báo riêng: **2/2 AC có liên kết**, **1/2 ca đã chạy**, **2/2 AC đã được đánh giá trong ít nhất một lượt**, và **0/1 ca đã chạy đạt**. Có dữ liệu cho cả hai AC không có nghĩa cả hai đều đạt, hay mọi đường đi của B đều đã kiểm. Nếu T1 chỉ lọc mà không bấm Xóa, cùng màn hình cũng không đủ để nối lượt đó với B.
 
 ## Thực hành ngắn: Truy vết thông báo nhận sách
 

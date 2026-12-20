@@ -77,6 +77,18 @@ Ngộ nhận “không có khiếm khuyết thì hệ thống sẽ thành công�
 
 Nguyên lý 1 hỏi **bằng chứng cho phép kết luận gì về khiếm khuyết chưa thấy?** Nguyên lý 7 hỏi **điều được đem ra kiểm có phải điều người dùng cần không?** Cả hai có thể đúng cùng lúc. Nếu hoàn vé lẻ đạt nhưng khách đi nhóm cần chứng từ chung chưa có trong đặc tả, giữ lượt vé lẻ theo dõi hành vi cũ và bổ sung luồng vé nhóm. Đồng thời làm rõ với nghiệp vụ chứng từ chung phải dùng được ra sao. Thêm ca mở rộng bằng chứng; làm rõ nhu cầu giúp chọn đúng đích.
 
+### Chọn ba lượt khi thêm tính năng đổi giờ
+
+Nhóm thử một app đặt chỗ chỉ còn thời gian chạy ba lượt trên build vừa thêm chức năng đổi giờ. Quy tắc đã chốt: đặt giờ trống thành công; đổi sang giờ trống thì nhả chỗ cũ; đổi sang giờ đã có người thì từ chối và giữ chỗ cũ. Mỗi lượt bắt đầu với bộ dữ liệu riêng để kết quả lượt trước không đổi điều kiện của lượt sau.
+
+| Lượt chọn                | Điều cần quan sát và lý do giữ lượt                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Đặt một giờ trống        | Giữ đường đặt cũ để phát hiện hồi quy: khách nhận đúng giờ đã chọn.                                                       |
+| Đổi sang giờ còn trống   | Đi qua nhánh mới: lịch khách hiện giờ mới và giờ cũ lại khả dụng. Chỉ nhìn lịch khách chưa đủ để biết chỗ cũ đã được nhả. |
+| Đổi sang giờ đã có người | Chạm hậu quả mất chỗ: phải thấy yêu cầu bị từ chối, lịch cũ của khách còn nguyên và không ghi đè chỗ người khác.          |
+
+Nếu ba lượt đều đạt, báo “ba lượt một người thao tác đạt trên build này; chưa thử hai khách đồng thời chọn cùng giờ”. Nếu người dùng cần đổi cả **Hẹn và Nhắc lịch** cùng lúc mà đặc tả chỉ nói về Hẹn, chạy thêm ba lượt như trên không làm rõ nhu cầu. Hỏi người vận hành điều gì phải xảy ra với lời nhắc trước khi chọn thêm phép kiểm.
+
 <LearningBlock kind="takeaways" locale="vi" id="f01-04-takeaways">
 
 - Đọc kết quả theo mẫu chạy; chọn ưu tiên vì không thể vét cạn mọi thứ.
