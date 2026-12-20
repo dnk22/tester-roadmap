@@ -8,17 +8,43 @@ locale: "vi"
 version: 1
 ---
 
-## Mô hình và khóa
+## Từ khách đến hai đơn
 
-Database chứa dữ liệu có tổ chức; DBMS quản lý đọc, ghi và ràng buộc. Mô hình quan hệ có bảng, hàng và cột; mô hình tài liệu có thể gom cấu trúc lồng nhau. Khóa chính nhận diện duy nhất một hàng và không nhận null. Khóa ngoại liên kết khóa hợp lệ ở bảng đích; muốn bắt buộc có giá trị cần quy định tương ứng.
+Cơ sở dữ liệu là tập dữ liệu có tổ chức; hệ quản trị (DBMS) đọc, ghi và áp dụng ràng buộc. **Cơ sở dữ liệu quan hệ (relational database)** tổ chức dữ liệu theo bảng, dòng và cột. **Cơ sở dữ liệu hướng tài liệu (document database)** lưu bản ghi dạng tài liệu có cấu trúc; ví dụ có thể lồng các dòng hàng vào tài liệu đơn hoặc dùng mã tham chiếu.
 
-## Quan hệ
+**PK (khóa chính)** nhận diện dòng, duy nhất và không null; có thể gồm nhiều cột. **FK (khóa ngoại)** trỏ đến khóa hợp lệ ở bảng đích; bản thân FK không làm cột bắt buộc hay duy nhất.
 
-Một khách K01 có hai đơn D10/D11: một-nhiều. Một khách có tối đa một hồ sơ cài đặt và mỗi hồ sơ chỉ thuộc một khách: một-một. Đơn có nhiều sản phẩm, sản phẩm xuất hiện ở nhiều đơn: nhiều-nhiều; Dòng đơn nối mã hai bảng, có thể kèm số lượng. Nếu mã khách bắt buộc và tham chiếu khách có thật, đơn trỏ K99 không tồn tại vi phạm tham chiếu.
+| Khách · mã khách (PK) | Tên hiển thị |
+| --------------------- | ------------ |
+| K01                   | Khách thử A  |
+| K02                   | Khách thử B  |
 
-## Đối chiếu
+| Đơn · mã đơn (PK) | Mã khách (FK) |
+| ----------------- | ------------- |
+| D10               | K01           |
+| D11               | K01           |
+| D12               | K02           |
 
-Ô chưa lưu có thể chỉ tồn tại ở trang. Bản nháp còn sau khi tải lại không chứng minh lưu ở máy chủ. Với D10, xem cùng mã ở hai màn hình trong môi trường thử, ghi mã khách thực tế và kỳ vọng; không truy cập DB khi không được cấp quyền.
+| Sản phẩm · mã sản phẩm (PK) | Tên      |
+| --------------------------- | -------- |
+| 0007                        | Bánh mè  |
+| 0008                        | Bánh gạo |
+
+| Dòng đơn · mã dòng (PK) | Mã đơn (FK) | Mã sản phẩm (FK) | Số lượng |
+| ----------------------- | ----------- | ---------------- | -------- |
+| L01                     | D10         | 0007             | 2        |
+| L02                     | D10         | 0008             | 1        |
+| L03                     | D11         | 0007             | 5        |
+| L04                     | D12         | 0008             | 1        |
+
+## Đọc hai đầu của mỗi quan hệ
+
+- Trong mẫu này, một khách có thể có 0, 1 hoặc nhiều đơn; mỗi đơn thuộc đúng một khách.
+- Mỗi đơn đã ghi có ít nhất một dòng; mỗi dòng thuộc đúng một đơn. Mỗi dòng trỏ đến đúng một sản phẩm; một sản phẩm có thể xuất hiện ở 0, 1 hoặc nhiều dòng.
+- Dòng đơn là bảng nối: từ K01 tìm D10 và D11. D10 có L01/L02 cho 0007/0008; D11 có L03 cho 0007. Hai quan hệ một–nhiều qua bảng nối cho phép Đơn và Sản phẩm có quan hệ nhiều–nhiều. Số lượng 2 và 5 thuộc hai dòng cùng trỏ đến sản phẩm 0007, không thuộc bản ghi sản phẩm.
+- Ví dụ một–một tùy chọn: khách có 0 hoặc 1 hồ sơ cài đặt; mỗi hồ sơ thuộc đúng một khách.
+
+**Đọc sai lệch:** K99 không tồn tại là sai tham chiếu; thiếu mã khách khi được yêu cầu là lỗi khác. Trùng tên không vi phạm PK khi hai mã khách khác nhau. Ghi đúng mã đơn, mã khách và mốc đối chiếu. Tải lại còn nháp không chứng minh máy chủ đã lưu.
 
 ## Tài liệu tham khảo
 

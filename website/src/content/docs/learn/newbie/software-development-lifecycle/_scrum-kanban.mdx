@@ -6,7 +6,7 @@ title: "Scrum và Kanban trong dự án phần mềm"
 description: "Đọc mục tiêu Sprint và giới hạn công việc đang dở qua một tình huống bàn giao giả lập."
 order: 4
 moduleId: "newbie-n07"
-version: 1
+version: 2
 estimatedMinutes: 15
 status: "draft"
 locale: "vi"
@@ -44,11 +44,20 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 Scrum là khung vận hành để nhóm làm việc trên vấn đề phức tạp và thường xuyên kiểm tra, thích ứng. **Sprint** là nhịp làm việc có độ dài cố định, tối đa một tháng theo [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html). Sprint là khung thời gian bao các sự kiện dưới đây, không chỉ là thời gian lập trình. Ví dụ mục tiêu của Sprint là để khách biết phí khu A trước khi đặt đơn; mục tiêu định hướng việc chọn và điều chỉnh công việc.
 
-| Hiện vật        | Cách đọc trong dự án giả lập                                                                                                                                                                                     |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Product Backlog | Danh sách có thứ tự của những gì có thể cần để cải thiện sản phẩm: phí khu A, thông báo chưa chọn, hỗ trợ khu B. Không phải mọi mục đều thuộc Sprint này.                                                        |
-| Sprint Backlog  | Mục tiêu Sprint, các mục đã chọn và kế hoạch để thực hiện. Có thể cập nhật khi nhóm học thêm mà vẫn bảo vệ mục tiêu Sprint.                                                                                      |
-| Increment       | Phần tăng dần dùng được, tích hợp với những phần đã có và đáp ứng **Definition of Done** (định nghĩa chung về hoàn thành). Đánh dấu một phiếu việc “Done” không tự chứng minh các yêu cầu chất lượng đã đáp ứng. |
+**Hiện vật** (artifact) làm rõ công việc hoặc kết quả. Mỗi hiện vật có một **cam kết** (commitment) để người đọc biết dựa vào đâu khi xét tiến độ hoặc chất lượng:
+
+| Hiện vật                                                         | Cam kết                                                                          | Đọc trong cửa hàng giả lập                                                                                                                                        |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product Backlog · danh sách công việc có thứ tự                  | **Product Goal** · đích dài hạn của sản phẩm                                     | Đích là để khách hiểu rõ phí giao trước khi đặt; danh sách còn có khu A, khu B và lời nhắc. Đích không phải bản liệt kê mục.                                      |
+| Sprint Backlog · mục tiêu, các mục đã chọn và kế hoạch hành động | **Sprint Goal** · một mục tiêu của Sprint                                        | Để khách khu A biết phí trước khi đặt. Nhóm chọn việc hiện phí và lời nhắc; có thể chỉnh kế hoạch để giữ đích, không đồng nhất làm hết từng mục với đạt mục tiêu. |
+| Increment · phần tăng dần dùng được, làm việc cùng phần đã có    | **Definition of Done (DoD)** · điều kiện chất lượng để phần việc thuộc Increment | Kết quả dùng được: khách khu A thấy phí trước khi đặt.                                                                                                            |
+
+Mục tiêu nói **vì sao**; các mục và kế hoạch nói **làm gì, thế nào**; Increment là **kết quả dùng được**; DoD mô tả **trạng thái chất lượng của Increment đã tích hợp**.
+
+- **Tiêu chí chấp nhận của tính năng** mô tả hành vi riêng của mục việc này: khu A hiện phí 25.000 ₫ trước khi đặt, còn chưa chọn khu vực thì có lời nhắc.
+- **DoD dùng chung cho sản phẩm** trong ví dụ này yêu cầu các yêu cầu liên quan đã được kiểm chứng, kiểm tra hồi quy liên quan đã đạt và bản tích hợp đáp ứng chuẩn chất lượng của sản phẩm. Kiểm tra luồng giỏ cũ vẫn hoạt động là một ví dụ về bằng chứng hồi quy.
+
+Một lần thấy đúng mức phí có thể góp bằng chứng cho DoD, nhưng không đủ chứng minh bản tích hợp đã đạt tất cả điều kiện. Đổi nhãn phiếu thành “Hoàn tất” cũng không thay được bằng chứng.
 
 Product Owner chịu trách nhiệm tối đa hóa giá trị và quản lý Product Backlog hiệu quả; Developers xây dựng Increment dùng được và lập kế hoạch việc Sprint; Scrum Master hỗ trợ Scrum được hiểu và thực hiện đúng, không phải người giao việc hằng ngày. “Developers” trong Scrum là trách nhiệm của những người góp phần tạo Increment, không chỉ người viết mã. Tester có thể cùng hỏi quy tắc, kiểm tra bản tích hợp và cập nhật bằng chứng. N08 sẽ giải thích vai trò thực tế trong tổ chức.
 
@@ -66,6 +75,8 @@ Một phần đáp ứng Definition of Done có thể được bàn giao trướ
 Kanban giúp làm rõ cách việc đi qua hệ thống: **trực quan hóa luồng**, **chủ động quản lý các việc trong luồng**, và **cải tiến luồng**. Theo [The Kanban Guide, tháng 5/2025](https://kanbanguides.org/the-kanban-guide/2025.5/), nhóm định nghĩa điều kiện bắt đầu/kết thúc, các trạng thái, chính sách xử lý và cách kiểm soát số việc đang dở. **WIP (work in progress)** là phần đã bắt đầu mà chưa hoàn tất theo định nghĩa của luồng, kể cả việc đang bị chặn. Việc chưa bắt đầu và việc đã kết thúc không tính vào WIP của luồng đó.
 
 Một bảng chia cột “Chờ / Đang làm / Đã xong” có thể giúp nhìn, nhưng chưa đủ nếu không kiểm soát việc đang dở hay quan sát để cải tiến. Khi luồng có sức chứa, nhóm kéo thêm việc theo chính sách. Khi chạm giới hạn, nhìn vào việc đang chậm, giúp gỡ chặn hoặc hoàn tất trước. Đừng “giải phóng chỗ” bằng cách đổi nhãn cho việc chưa đáp ứng điều kiện kết thúc. Cột cụ thể, điểm bắt đầu và giới hạn là quyết định theo dự án, không có chuẩn bắt buộc một cột chuyển giao sang tester.
+
+Trong một cách nhìn luồng P10–P13 bên dưới: **chưa bắt đầu** là P13; **trong phạm vi WIP** là P12 đang làm và P11 bị chặn; **đã qua điểm kết thúc** là P10. Nếu thiếu dữ liệu thử ở P11, việc bị chặn không tự rời khỏi luồng. Nhóm có thể cùng tìm cách bổ sung điều kiện để kiểm tra tiếp, thay vì kéo một việc khác chỉ vì có người đang rảnh.
 
 Scrum tạo nhịp Sprint với mục tiêu và các sự kiện; Kanban làm rõ và cải tiến dòng công việc. Một Scrum Team có thể giữ Sprint và dùng thêm giới hạn WIP; đó không phải lý do bỏ Sprint Review hoặc thay đổi định nghĩa hoàn thành.
 

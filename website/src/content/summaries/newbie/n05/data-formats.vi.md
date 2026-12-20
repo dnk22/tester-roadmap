@@ -8,17 +8,34 @@ locale: "vi"
 version: 1
 ---
 
-## Ba cách đọc
+## Một bản ghi ở ba định dạng
 
-JSON: đối tượng chứa cặp tên/giá trị, mảng chứa danh sách; `"0007"` là chuỗi, `0` là số, `false` là boolean. XML: thẻ tạo phần tử, `code="0007"` trong thẻ mở là thuộc tính; chữ trong phần tử có cách diễn giải do hợp đồng quy định. CSV: bản ghi theo dòng và trường theo cột; dòng tiêu đề có thể có hoặc không.
+**JSON** thường gặp ở API. Đối tượng chứa các cặp tên–giá trị; chuỗi, số và boolean có kiểu riêng.
 
-## Một mẫu để tự đối chiếu
+```json
+{ "code": "0007", "name": "Bánh mè, nhỏ", "stock": 0, "active": false }
+```
 
-Tiêu đề CSV là `code,name,stock,active`, dòng dữ liệu là `0007,"Bánh mè, nhỏ",0,false`. Dấu nháy giữ tên có dấu phẩy trong một ô. Cùng mẫu ở JSON hoặc XML phải đọc được mã 0007, tên có dấu, tồn kho 0 và cờ false theo ánh xạ đã định.
+**XML** thường gặp ở tài liệu có cấu trúc. `code` là thuộc tính; `name`, `stock`, `active` là phần tử con; ứng dụng đọc phần chữ theo hợp đồng.
 
-## Khi thấy sai
+```xml
+<product code="0007">
+  <name>Bánh mè, nhỏ</name>
+  <stock>0</stock>
+  <active>false</active>
+</product>
+```
 
-Kiểm tra tệp gốc rồi đối chiếu màn nhập; bảng tính có thể tự đổi 0007 thành 7. Phân biệt thiếu trường với giá trị false, lệch cột với sai giá trị, và lỗi hiển thị chữ có dấu với lỗi nội dung gốc. Ghi mã bản ghi và cách đọc, không chỉ chụp màn hình.
+**CSV** thường dùng để nhập/xuất bảng. Đây là một dòng tiêu đề và một dòng dữ liệu. Dấu nháy kép giữ dấu phẩy của tên trong cùng một ô.
+
+```csv
+code,name,stock,active
+0007,"Bánh mè, nhỏ",0,false
+```
+
+## Đối chiếu cách đọc
+
+Hợp đồng của mẫu: mã chuỗi 0007, tên giữ nguyên dấu, tồn kho số 0, cờ boolean false. CSV/XML không tự có kiểu như JSON; đặt mã CSV trong dấu nháy không đảm bảo bảng tính giữ số 0 đầu. So văn bản gốc với giá trị đã đọc: tên bung thành hai ô là lỗi cấu trúc; thiếu `active` không phải `false`; chữ lệch dấu cần kiểm tra cách giải mã ký tự.
 
 ## Tài liệu tham khảo
 

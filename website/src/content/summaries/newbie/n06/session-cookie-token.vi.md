@@ -8,17 +8,20 @@ locale: "vi"
 version: 1
 ---
 
-## Phiên và vật mang thông tin
+## Hai cách nhận ra phiên hoặc quyền
 
-Phiên là trạng thái gắn các thao tác với lần xác thực. Một mô hình: máy chủ tạo phiên và gửi mã phiên bằng cookie; trình duyệt gửi lại cookie khi đúng điều kiện, máy chủ kiểm tra phiên và quyền. Cookie có thể chỉ phục vụ giao diện, không phải bằng chứng đang đăng nhập. Trong cơ chế dùng token, access token cho truy cập tài nguyên trong phạm vi đã cấp; refresh token (nếu có) dùng để xin access token mới. Không giả định token là JWT.
+Phiên là trạng thái gắn các thao tác với lần xác thực.
 
-## Hết hạn và đăng xuất
+**A. Cookie mang mã phiên:** sau xác thực, máy chủ tạo phiên và gửi cookie có mã phiên (không phải mã tài khoản). Trình duyệt gửi lại cookie khi phù hợp. Máy chủ tra phiên, rồi xét quyền. Cookie cũng có thể chỉ giữ giao diện tối, không liên quan đăng nhập.
 
-Mốc không hoạt động đếm từ lần hoạt động hợp lệ cuối; mốc tổng thể tính theo chính sách xác thực hoặc xác thực lại. Remember Me không có nghĩa phiên vô hạn hay lưu mật khẩu. Nếu đăng xuất chỉ áp dụng A thì B có thể còn phiên. Trang cũ sau Back không chứng minh yêu cầu mới được phép.
+**B. Bên cấp token và dịch vụ tài nguyên:** sau luồng được chấp thuận, bên cấp gửi **access token**; ứng dụng dùng nó với dịch vụ tài nguyên, nơi kiểm tra hiệu lực/phạm vi và quyền. Nếu có **refresh token**, ứng dụng dùng nó với bên cấp để lấy access token mới, không dùng nó để mở tài nguyên. Access token hết hạn chưa nhất thiết làm phiên đăng nhập kết thúc: nếu hệ thống hỗ trợ làm mới và refresh token còn hợp lệ, ứng dụng có thể lấy access token mới. Nếu refresh token hết hạn hoặc không còn hợp lệ, có thể phải xác thực lại. Token không nhất thiết là JWT; hai cách có thể kết hợp.
 
-## Ca thử có thể lặp lại bằng dữ liệu giả lập
+## Khi nào mất quyền dùng tiếp?
 
-A đăng xuất 09:05, B hoạt động 09:06. Yêu cầu là đăng xuất cục bộ và hết hạn sau 15 phút không thao tác. A phải đăng nhập lại khi mở lịch mới, B còn dùng được lúc 09:06 nhưng cần xác thực lại lúc 09:22 nếu không thao tác thêm. Ghi thiết bị, mốc và kết quả; không ghi mã phiên, cookie hay token.
+- **Không hoạt động:** đếm từ hoạt động hợp lệ cuối. **Hạn tổng thể:** tính từ xác thực hoặc xác thực lại; thao tác thường có thể không kéo dài.
+- **Remember Me** không hứa vô hạn hay lưu mật khẩu. **Logout** có thể chỉ đóng phiên thiết bị này, không phải mọi máy hay cả nhà cung cấp.
+
+Hai máy A/B dùng cùng tài khoản, phiên riêng, hết hạn sau 15 phút không hoạt động. A logout 09:05; 09:06 A phải đăng nhập lại còn B mở lịch được. B không hoạt động thêm; 09:22 đã qua 16 phút, B phải xác thực lại. Trang cũ sau Back không chứng minh lần đọc mới được phép. Ghi thiết bị, mốc và kết quả, không ghi token.
 
 ## Tài liệu tham khảo
 

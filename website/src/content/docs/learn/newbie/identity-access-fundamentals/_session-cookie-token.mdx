@@ -52,16 +52,29 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 Giao tiếp HTTP không tự biết hai yêu cầu kế tiếp thuộc cùng lần đăng nhập. Ứng dụng cần nhận ra **phiên đăng nhập (session)**: trạng thái gắn một nhóm thao tác với lần xác thực đã xảy ra, trong một khoảng thời gian và phạm vi nhất định. **Mã phiên (session ID)** là giá trị dùng để tham chiếu phiên trong một thiết kế phổ biến; mã phiên không phải tên người dùng.
 
-Ví dụ ứng dụng quản lý lịch hẹn giả lập lưu trạng thái phiên ở máy chủ. Luồng có thể được đọc như sau:
+### Mô hình A: mã phiên đi cùng cookie
 
-1. A xác thực thành công. Máy chủ tạo phiên và gửi một cookie mang mã phiên.
-2. Khi A mở lịch hẹn, trình duyệt gửi cookie với yêu cầu nằm trong phạm vi áp dụng. Máy chủ dùng mã để tra phiên và kiểm tra nó còn hiệu lực.
-3. Máy chủ tiếp tục kiểm tra A có quyền xem lịch đang mở không. Có phiên hợp lệ không có nghĩa mọi truy cập sẽ được chấp nhận.
-4. Khi phiên hết hạn hoặc bị kết thúc, cùng yêu cầu không còn được chấp nhận như khi phiên hợp lệ. Hành vi hiển thị có thể là yêu cầu đăng nhập lại theo thiết kế.
+Ứng dụng lịch hẹn giả lập giữ trạng thái phiên ở máy chủ. Trình duyệt không cần hỏi mật khẩu ở mỗi yêu cầu:
 
-Đây là **một** mô hình, không phải sơ đồ chung mọi ứng dụng. Có hệ dùng cookie chứa giá trị khác mã phiên; có hệ quản lý trạng thái bằng token không qua cookie.
+| Chặng                    | Bên gửi / bên kiểm tra | Giá trị và kết quả                                                                                     |
+| ------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| Sau xác thực             | Máy chủ → trình duyệt  | Tạo phiên và đặt cookie mang **mã phiên**; không phải mã tài khoản.                                    |
+| Mở lịch                  | Trình duyệt → máy chủ  | Gửi cookie khi đúng điều kiện áp dụng; máy chủ tra phiên, xét hiệu lực, sau đó mới xét quyền xem lịch. |
+| Phiên không còn hiệu lực | Máy chủ → trình duyệt  | Không xử lý như phiên hợp lệ; giao diện có thể yêu cầu đăng nhập lại theo thiết kế.                    |
 
-## Đừng gọi cả ba thứ là “cookie đăng nhập”
+### Mô hình B: dịch vụ tài nguyên nhận access token
+
+Trong một sản phẩm khác, sau luồng xác thực/cấp quyền được chấp thuận, ứng dụng có thể nhận token từ **dịch vụ cấp token**. Dịch vụ cấp token và lịch hẹn là hai vai trò khác nhau, không nhất thiết là hai máy chủ.
+
+| Chặng       | Bên gửi / bên kiểm tra  | Giá trị và kết quả                                                                                                              |
+| ----------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Cấp quyền   | Bên cấp → ứng dụng      | Cấp **access token** có thời hạn và phạm vi; có thể cấp thêm refresh token.                                                     |
+| Mở lịch     | Ứng dụng → dịch vụ lịch | Gửi access token; dịch vụ kiểm tra token và quyền trên tài nguyên rồi mới phục vụ.                                              |
+| Cần làm mới | Ứng dụng → bên cấp      | Chỉ nếu hợp đồng hỗ trợ: refresh token hợp lệ có thể đổi lấy access token mới. Nếu không thể làm mới, có thể phải xác thực lại. |
+
+Refresh token không đi thẳng tới dịch vụ lịch để đọc lịch. Hai mô hình chỉ nhằm phân biệt vai trò; ứng dụng thực tế có thể kết hợp cookie và token. Không có cách lưu hoặc định dạng token bắt buộc chung.
+
+## Mỗi giá trị trả lời một câu hỏi khác
 
 | Khái niệm       | Vai trò                                                                                                       | Ví dụ hoặc phản ví dụ                                                                                          |
 | --------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -82,7 +95,13 @@ Ví dụ ứng dụng quản lý lịch hẹn giả lập lưu trạng thái phi
 
 ## Đọc một phiếu quan sát phiên
 
-Yêu cầu giả lập: A và B có các phiên riêng; phiên chấm dứt nếu không thao tác đủ 15 phút; “Đăng xuất” chỉ áp dụng trên thiết bị hiện tại. Lúc 09:00, hai thiết bị đăng nhập bằng một tài khoản thử. Lúc 09:05, A đăng xuất. Lúc 09:06, A mở lại trang lịch và thấy màn đăng nhập, B mở lại lịch thành công. Đến 09:22, B không thao tác thêm từ 09:06 và được yêu cầu xác thực lại khi mở lịch.
+Yêu cầu giả lập: A và B đăng nhập bằng một tài khoản thử nhưng có phiên riêng; hết phiên sau 15 phút không thao tác hợp lệ; đăng xuất chỉ áp dụng thiết bị hiện tại.
+
+| Mốc           | Đọc theo điều kiện nào?                                                                                  |
+| ------------- | -------------------------------------------------------------------------------------------------------- |
+| 09:00         | Cả A và B đăng nhập. Không coi hai thiết bị là một phiên.                                                |
+| 09:05 / 09:06 | A đăng xuất lúc 09:05. Lúc 09:06, A mở lại lịch và thấy màn đăng nhập; B mở lịch thành công.             |
+| 09:22         | B không hoạt động thêm từ 09:06; đã qua 16 phút, quá giới hạn 15 phút. Khi mở lịch, B phải xác thực lại. |
 
 Kết quả phù hợp với yêu cầu mẫu. Muốn bàn giao ca lỗi, ghi **thiết bị hoặc hồ sơ trình duyệt, mốc hoạt động cuối, thao tác, màn hình sau lần đọc mới**. Không đính kèm mã phiên, token, header xác thực hoặc dữ liệu lịch cá nhân. Đừng gọi B còn truy cập được ở 09:06 là lỗi đăng xuất nếu hợp đồng chỉ nói “thiết bị hiện tại”.
 

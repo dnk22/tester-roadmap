@@ -8,17 +8,25 @@ locale: "vi"
 version: 1
 ---
 
-## Kiểu và hiển thị
+## Giá trị, kiểu và định dạng
 
-Chuỗi giữ ký tự; số nguyên biểu diễn số đếm, số thập phân dùng cho giá trị có phần lẻ; boolean nhận true/false. Mã hàng `"0007"` không tương đương số 7 nếu phải giữ đủ ký tự. Giá `19.995` có thể hiện `20.00` theo quy tắc làm tròn; kiểm tra quy tắc thay vì suy kiểu lưu trữ. Ngày `2026-12-19` khác một thời điểm: `09:00+07:00` cùng ngày là `02:00Z`.
+Chuỗi `"0007"` giữ bốn ký tự của mã; số 7 dùng để tính. Giá `19.995` có thể được làm tròn thành `20.00` khi hiển thị: so quy tắc và mốc làm tròn, đừng suy kiểu lưu trữ. Ngày `2026-12-19` không phải một thời điểm; cùng ngày, 09:00 ở UTC+07:00 và 02:00 ở UTC là cùng một thời điểm.
 
-## Đọc cấu trúc
+## Đọc phiếu 0072
 
-Đối tượng gom trường theo tên, mảng xếp phần tử có thứ tự và có thể chứa các đối tượng. Trong phiếu `0072`, dòng mã `0007` có số lượng 0 và dòng `0008` có 2: hãy tìm theo mã nếu danh sách đổi thứ tự.
+```json
+{
+  "orderCode": "0072",
+  "items": [
+    { "productCode": "0007", "quantity": 0 },
+    { "productCode": "0008", "quantity": 2 }
+  ]
+}
+```
 
-## Không gộp các trạng thái
+Đối tượng gốc chứa trường `orderCode` và mảng `items`. Hai phần tử trong mảng là đối tượng. Tìm theo mã `0007` (chuỗi), rồi đọc số lượng bằng 0 (số); đừng lấy vị trí dòng làm định danh. Khi mã nguồn `0072` thành `72` trong tệp xuất, đối chiếu chính sách giữ mã trước khi kết luận.
 
-`note: null` là trường có giá trị null; `note: ""` chứa chuỗi rỗng; thiếu note là không có trường. 0 và false là giá trị có mặt. Giá trị mặc định chỉ áp dụng theo điều kiện đã định. Khi xuất phiếu `0072` mà tệp ghi `72`, ghi đúng phiếu, hai giá trị và quy tắc cần giữ mã; không suy đoán nguyên nhân.
+`"note": null` là trường có giá trị null; `"note": ""` là chuỗi rỗng; thiếu `note` là không có khóa. Số 0 và boolean `false` đều là giá trị có mặt. Giá trị mặc định chỉ áp dụng theo điều kiện của hợp đồng.
 
 ## Tài liệu tham khảo
 

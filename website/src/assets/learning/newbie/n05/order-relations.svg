@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+<title>Mô hình dữ liệu đơn hàng giả lập</title>
+<desc>Khách K01 có D10 và D11. D10 gồm hai dòng cho hai sản phẩm; một sản phẩm cũng xuất hiện tại D11. Mỗi dòng trỏ về một đơn và một sản phẩm.</desc>
+<rect width="640" height="480" rx="12" fill="#fff6ea"/>
+<g font-family="sans-serif" fill="#202633">
+<text x="24" y="39" font-size="26" font-weight="700">Từ khách đến sản phẩm qua dòng đơn</text>
+<g fill="#fff" stroke="#8b695c" stroke-width="2">
+<rect x="24" y="63" width="592" height="64" rx="10"/>
+<rect x="24" y="165" width="592" height="64" rx="10"/>
+<rect x="24" y="267" width="592" height="64" rx="10"/>
+<rect x="24" y="369" width="592" height="64" rx="10"/>
+</g>
+<g font-size="23" font-weight="700"><text x="44" y="90">Khách</text><text x="44" y="192">Đơn</text><text x="44" y="294">Dòng đơn</text><text x="44" y="396">Sản phẩm</text></g>
+<g font-size="21"><text x="44" y="115">PK: mã khách</text><text x="44" y="217">PK: mã đơn · FK: mã khách</text><text x="44" y="319">PK: mã dòng · FK: mã đơn, mã sản phẩm</text><text x="44" y="421">PK: mã sản phẩm</text></g>
+<g fill="none" stroke="#87513d" stroke-width="3"><path d="M53 128v35m-8-9 8 9 8-9"/><path d="M53 230v35m-8-9 8 9 8-9"/><path d="M53 332v35m-8-9 8 9 8-9"/></g>
+<g font-size="23" fill="#703e29"><text x="76" y="153">1 khách có 0 hoặc nhiều đơn</text><text x="76" y="255">1 đơn có 1 hoặc nhiều dòng trong mẫu</text><text x="76" y="357">Mỗi dòng trỏ đến 1 sản phẩm</text></g>
+<text x="24" y="460" font-size="20">Một sản phẩm có thể chưa có dòng hoặc có nhiều dòng.</text>
+</g>
+</svg>
