@@ -73,3 +73,21 @@ AR-06 `f01_independent_cp02` (selected Sol Ultra, no self-verifiable runtime rea
 | L07 FL-1.4.5/1.5.1/1.5.3 K2; 1.5.2 K1 | Shift from job titles to management and testing roles, six skill groups in observable behaviors, then shared quality and independence as compatible. Different non-author perspectives whose value depends on object/relationship; co-author changes independence classification. B24 report communicates facts and gap, no blame; provide business/tester and dev/tester interaction, benefits/trade-offs in context. No fixed authority/test-level assignment. |
 
 Frozen per-lesson weights: outcome coverage 25, progression 25, mental model 20, prerequisites 10, worked example/representation 15, cross-lesson continuity 5. Same QL fulfillment anchors and ≥90 with all applicable hard gates; no scope expansion, material misconceptions, missing LO or hidden prerequisite. Unverified gates cannot be scored away. R0 grading starts only when exact candidate is pinned and researcher not shown this baseline.
+
+## CP-03 R0 review and local R1
+
+AR-02 design `f01_design_cp03`, independent non-author reviewer `f01_independent_cp02`; both selected GPT‑6.2 Sol Ultra, without worker-side runtime display. Exact R0 `a147c99fc66a3727de1f443006c8c7bab974845b` blob `5e116bb9935a660970a95182e00a460b05d3ede6`, blind baseline `f2bdd3361ac9b2f48babf588909e376706c896f2`. 14 correct LO/K owners, 30 keyword scope from Research unchanged. No forced template or hidden tooling.
+
+| Unit | Coverage /25 | Progression /25 | Mental model /20 | Prereq /10 | Example /15 | Continuity /5 | Total | Gate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| L01 | 25 | 24 | 19.5 | 9.5 | 14 | 5 | 97 | PASS |
+| L02 | 25 | 24.5 | 20 | 10 | 14.5 | 5 | 99 | PASS |
+| L03 | 25 | 24.5 | 19.5 | 9.5 | 15 | 5 | 98.5 | PASS |
+| L04 | 24 | 24 | 17 | 9.5 | 11.5 | 4.5 | 90.5 | REFINE |
+| L05 | 24.5 | 24.5 | 19.5 | 9.5 | 14 | 5 | 97 | PASS |
+| L06 | 23 | 23.5 | 18 | 9.5 | 11.5 | 5 | 90.5 | REFINE |
+| L07 | 24.5 | 24.5 | 19.5 | 10 | 14 | 5 | 97.5 | PASS |
+
+- **CP03-R0-F01 (material, L04):** “evidence confirms scope” conflates scope with observations; name dimensions and one exact impossible tuple, distinguish model candidates from cases/evidence. R1 only clarification, keeps all seven principles and #1 vs #7.
+- **CP03-R0-F02 (material, L06):** trace probe satisfied FL-1.4.4, but descriptions alone did not let novices classify testware for FL-1.4.3. R1 adds actual B24 test data requirement vs available fixture, procedure vs suite, log/result/report and separate transfer classification, preserves trace and all exact data.
+- Prior PASS evidence: L01 decision→V&V and adjusted scope/coverage retained; L02 timing and differentiated QA/QC; L03 temporal evidence reveal/fence; L05 iterative process and status/action distinction; L07 role vs level, skills with a concrete observation. Preserve byte-identical units and reviewer notes. R1 exact `2a9dc39d3864c75395fb1390ab054520bcdbf812` independent targeted review pending.
