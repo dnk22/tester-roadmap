@@ -234,7 +234,7 @@ PASS 99/100 (30/19.5/19.5/20/10) on `753c40635320ca562c6402f5f4f4d768a4f2fd85`. 
 
 Read only approved PP-02, taught CP and PP Standard. Exact source of truth for both rules, versions, effective build and assigned/unassigned desk state. State trigger, window, inclusive/exclusive timing if relevant, observation channel, and evidence showing scope/completeness of actual absence; no assumed delivery or background mechanism. Historical case/run/outcome applies as evidence for its own version; current run on unchanged branch supports that setup; changed branch has defined case but not-run, no actual or judgment. Learner trace from observation through run/case/rule; discovery not prefilled with answer/diagnosis. No hidden conditions, timestamps or ids contradict chronology. Setup enables comparison, not root-cause attribution or release. Different useful handoff forms/follow-ups accepted. Static synthetic no account, endpoint, real notes, role state, side effects, scoring, reset requirements or product persistence. Weights 25 correctness, 25 solvable outcome/alternatives, 20 taught scope, 20 evidence sufficient for future feedback without revealing it, 10 safety. Ambiguous trigger/observation/version, unsupported failure, untraceable/missing evidence, answer leakage or unauthorized scope blocks at any score. NOT_RUN; no fixture opened.
 
-## QP-02 R0 — Assessment Blueprint
+## QP-02 R1 — Assessment Blueprint
 
 Exact taught MDX `96ef48d1dca9ac1291de4422fab984a2633cec5d`; approved blueprint `05b836f5` blob `593c08ec`; QP-01 `5e0f994` PASS 97.5. Use exact per-lesson source spans below (canonical F01 VI MDX). 79 proposed new Draft targets (10/10/12/12/11/12/12); no prior bank/config exists. 10 where fewer mechanism branches; 11 where seven groups plus contextual reasoning; 12 where materially distinct branches need separate evidence. This is reasoned candidate inventory, not quota; trim/return synonyms. D0 recognition, D1 distinguish, D2 apply, D3 evidence analysis, D4 evaluate; S/M single/multiple, B/I beginner/intermediate. M only for independently justified parts and exact set, not artificial difficulty. CTFL K1/K2 unchanged, built-in IDs/normal version rules at authoring. No actual stems/options/keys. Below each slot: LO code or mechanism; source lines; demand/type/difficulty; stimulus → distinct intended decision.
 
@@ -255,18 +255,18 @@ A = FL-1.1.1 K1, B = FL-1.2.1 K2.
 
 ### L02 · foundation-f01-software-quality-qa-qc
 
-All FL-1.2.2 K1, D1/S/B unless stated.
+Unmarked slots map to FL-1.2.2 K1; LT marks a taught local lesson target outside the official LO tally. D1/S/B unless stated.
 
 1. 50–54 D0/S/B recognize testing within QC, not all QC or all QA.
-2. 34,44–48 correct invoice but slow → keep separate quality outcomes.
+2. LT 34,44–48 invoice meets the stated content criterion but exceeds the applicable response limit in the same trial → record separate quality conclusions.
 3. 50–58 review a concrete requirement before code → evaluation, not QA by label.
 4. 58–62 fix that artifact after agreement → neither inspecting it nor recurring process change.
 5. 62–68 changed shared convention with/without later use evidence → document versus practice.
-6. 46–48,56 one bounded valid slow trial → do not infer mechanism or universality.
+6. LT 46–48,56 one bounded valid slow trial → distinguish measured behavior from mechanism or frequency across other trials.
 7. 64–68 repeated missing criteria and changed checklist → QC evidence informing QA prevention.
 8. 52–64 process applied, no run evidence → cannot conclude product behavior.
 9. 68–70 same employee measures run and improves process → distinguish by act not title.
-10. 46–48,58 report says “slow,” threshold belongs to another requirement → clarify before judging.
+10. LT 46–48,58 report says “slow,” but the supplied threshold applies only to another requirement → clarify the applicable threshold before judging.
 
 ### L03 · foundation-f01-errors-defects-failures-debugging
 
@@ -297,9 +297,9 @@ FL-1.3.1 K2 all; P1–P7 are labels for coverage only.
 6. P5 64–66 D2/S/B old single-ticket check cannot exercise a new composite flow → retain relevant regression + add.
 7. P6 68–70 D2/S/B comparable workflows with stated different consequences → adjust evidence/depth.
 8. P7 72–76 D2/S/B conforming notification unusable in context → missed target, not necessarily violation of code spec.
-9. P1/P7 74–78 D3/M/I both untested domain and specified-but-missing-from-spec need → independent limitations.
+9. P1/P7 74–78 D3/M/I untested input domain and a confirmed need omitted from the spec → assess the limits of sample evidence and spec suitability independently.
 10. P2 43–52 D2/S/B ineligible purchase combination can still be submitted → scope successful paths vs inspect rejection.
-11. P3/P6 56–58,68–70 D3/S/I unclear handoff before build vs visible timing after → early clarification + legitimate runtime evidence.
+11. P3 56–58 D3/S/I unclear handoff before build vs visible timing after → distinguish rework prevented by clarifying early from the runtime evidence still needed.
 12. P4/P5 60–66 D4/S/I old heavily tested area with findings and new untouched route → jointly prioritize signals and gaps, not redundancy.
 
 ### L05 · foundation-f01-test-process-activities
@@ -382,3 +382,7 @@ Mỗi lượt đã chạy dùng phiếu hợp lệ, bắt đầu ở Chờ chu�
 2. Viết ghi chú bàn giao ngắn về LIB-22: rule/điều kiện, expected, điều đã quan sát hoặc còn thiếu, một bước kiểm tiếp có lý do. Viết trên giấy/ghi chú riêng; không nộp hoặc lưu trong TesterLab.
 
 Chỉ fixture và lời giao việc. Chưa có lời giải, mô hình đối chiếu, thang điểm hoặc MDX. Chờ độc lập giải từ dữ kiện trước khi PP-04.
+
+### QP-02 R0 independent review and R1 proposal
+
+Exact `45568790d6f2667d56599941483480b6aa66df99` scored 93.5 (28/24/18.5/14.5/8.5) but **REFINE**: material L02 official coverage mislabel on targets 2, 6, 10. R1 above marks those three as taught local targets outside the official CTFL tally; seven remaining slots cover FL-1.2.2 K1. L04 slot 9 clarifies omission, slot 11 now only P3 (P6 remains covered by slot 7). All other slots/79 design count unchanged. No bank yet; exact R1 retest required.
