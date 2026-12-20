@@ -1,4 +1,4 @@
-# CA-01A — Foundational Knowledge v0.7
+# CA-01A — Foundational Knowledge v0.8
 
 Date: 2026-12-12. CONTENT-ARCH remains DRAFT. Newbie and Foundation module trees AGREED by PO; first product scope. No lesson authoring or implementation authorization. Module codes are discussion labels, not immutable content IDs.
 
@@ -25,6 +25,9 @@ Depth: understand, recognize and explain; no mandatory JS, SQL, Postman, Git CLI
 PO approved 2026-12-12: seven modules (six CTFL v4.0.1 chapter-aligned modules plus one practical workflow/tools extension). Knowledge equivalent to Newbie is recommended, not a hard access gate. Covers all testing directions, not only manual testing. Teach concepts AND basic application; no claim of ISTQB accreditation. Topic lists define agreed coverage, not one lesson per topic, fixed lesson count or final lesson titles. Use the [official CTFL syllabus](https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/) to check learning objectives during lesson design.
 
 ### F01 — Fundamentals of Testing
+
+[Detailed F01 Module Blueprint v1.0](foundation/f01-fundamentals-of-testing.md) **APPROVED DESIGN / NOT ADMITTED — 2026-12-20 ICT**. Seven ordered lessons; all 14 CTFL v4.0.1 Chapter 1 objectives mapped (3 K1, 11 K2), with explicit TesterLab depth extensions, boundaries, per-lesson evidence targets and QL-01–06 acceptance. This settles the F01 lesson tree only, not F02–F07 lesson details or further execution. The PO expressly withheld task assignment/admission; the blueprint is not a claim or execution authorization. Await separate explicit PO direction.
+
 - Introduction, objectives and value of testing; software quality; QA, QC and testing; verification vs validation; testing vs debugging.
 - Error, defect, failure, root cause; seven testing principles.
 - Test process (planning, monitoring/control, analysis, design, implementation, execution, completion); testware; traceability; context-dependent activities.
@@ -96,6 +99,7 @@ All nine Newbie modules and seven Foundation modules follow [Learning Content Fr
 | v0.4 | PO approved Module Summary + Module Review; random lesson quizzes from centralized DB-backed, CMS-administered Question Bank target. |
 | v0.5 | PO merged Module Summary into initial Overview; final module quiz, scope filters and respective completion purpose agreed. |
 | v0.6 | Revised hierarchy and lesson/module completion rules accepted; see Content Hierarchy v0.1. |
+| v0.8 | PO approved F01 detailed seven-lesson blueprint and CTFL Chapter 1 LO mapping, design only. No F01 task/admission or further module scope changed. |
 
 ## PO amendment — Tester-first Newbie and N02 blueprint (2026-12-17 ICT)
 
@@ -120,3 +124,7 @@ Newbie is for aspiring software testers, not full-stack developers or infrastruc
 [N08 — Software Development Organization Blueprint v1.0](newbie/n08-software-development-organization.md) APPROVED 2026-12-19 ICT, immutable blob `55544775fbf777522de642a32381a2377079c8ed`. Four lessons: project roles, requirements/acceptance criteria, work organization, and team collaboration. PO requested detailed learner-facing content; N08-specific knowledge depth, concrete application outcomes and independent educational QA evidence are binding within existing CP/QP/PP gates (no length/media quotas). Practice idea nonbinding; PP-01 decides actual need/count. N08-DEVELOPMENT queued after N07 source integration, subject to existing publication-priority/safe-handoff gates and MP Preview Pack. Earlier Newbie module content will be reviewed separately; this does not authorize reopening or changing N01–N07, N08 publication or N09 detailed authoring.
 
 [N09 — Software Environments & Delivery Blueprint v1.0](newbie/n09-software-environments-delivery.md) APPROVED 2026-12-19 ICT, immutable blob `cf5e0b4cf98da51cd35d71f3e15225eba495d5a2`. Four lessons: software environments, source/version control, build/deployment/release, and system-state observation (version/build/configuration/log). Tester-first depth, concrete application outcomes and independent educational QA evidence are binding within existing CP/QP/PP gates (no length/media quotas). Practice idea nonbinding; PP-01 decides actual need/count. N09-DEVELOPMENT queued after N08 source integration, subject to existing publication-priority/safe-handoff gates and MP Preview Pack. All nine Newbie module blueprints are now agreed; this is curriculum design completion only, not source integration, hosted publication, domain acceptance, authorization to reopen earlier modules, or detailed Foundation admission. Domain-wide quality review remains a separate decision.
+
+## PO decision — F01 Foundation detailed design (2026-12-20 ICT)
+
+[F01 — Fundamentals of Testing Blueprint v1.0](foundation/f01-fundamentals-of-testing.md) **APPROVED DESIGN / NOT ADMITTED**, immutable blob `593c08ec5571af91cb33772c51f0bfab8d96960b`. The existing seven-module Foundation roadmap and six CTFL chapter alignments plus practical F07 extension remain intact; CTFL v4.0.1 remains primary, not a claim of accreditation. F01 seven-lesson sequence, complete Chapter 1 objective map, contextual examples, knowledge depth and acceptance scope are approved; all applicable QL, CP/QP/PP, Module Delivery and scoped MA-03 rules govern if later admitted. No F01-DEVELOPMENT task is created, assigned or authorized: the PO explicitly requests no work by Mít yet. No F02–F07 detailed designs, implementations, publication or Newbie changes authorized. The module-level coverage summary above remains navigation; the pinned F01 blueprint governs detailed approved F01 design. A future separately approved admission must pin its exact revision and verify actual dependencies/authority.
