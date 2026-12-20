@@ -8,20 +8,26 @@ locale: "vi"
 version: 1
 ---
 
-## Từ nhu cầu đến bằng chứng
+## Từ nhu cầu đến điều có thể đối chiếu
 
-Mục tiêu nói vì sao; chức năng nói hệ thống làm gì; yêu cầu chất lượng/ràng buộc nêu mức cần đạt hoặc giới hạn; quy tắc nghiệp vụ nêu chính sách. Story thường nêu ai, muốn gì, vì sao. AC là điều kiện chấp nhận riêng của việc, không phải mẫu UI, công việc triển khai, test case, Definition of Done hay kết quả quan sát.
+Mục tiêu: mua nhiều mã trong một đơn. Chức năng: thêm từng mã. Quy tắc: không vượt tồn. Chất lượng: ví dụ hiện tổng mới trong 2 giây từ lúc tăng lượng, giỏ 20 dòng, mạng/tải T1. Ràng buộc: dùng dịch vụ tồn kho đã chọn. Story nêu ai cần gì, vì sao; không thay các yêu cầu khác.
 
-## Tự đọc GI-12
+## GI-12/R1 và ba tiêu chí chấp nhận (AC)
 
-R1: giỏ ban đầu rỗng; A 40.000 ₫, tồn 3; B 25.000 ₫, tồn 5; tổng tiền hàng chưa gồm ưu đãi/phí/thuế. AC1: thêm A và B mỗi mã 1: hai dòng, tổng 65.000 ₫. AC2: thêm 1 A: A = 2 cùng dòng, B = 1, tổng 105.000 ₫. AC3: nếu A đã 3 với tồn 3, thêm bị từ chối, lượng/tổng giữ nguyên. B14 hiện A = 2 nhưng tổng 65.000 ₫: sai lệch với AC2, chưa biết nguyên nhân.
+Giỏ rỗng; A 40.000 ₫, tồn 3; B 25.000 ₫, tồn 5. Tổng chưa gồm ưu đãi, phí và thuế.
 
-## Hỏi đúng điều thiếu
+| Điều kiện và thao tác             | Kết quả theo R1                               |
+| --------------------------------- | --------------------------------------------- |
+| AC1: thêm 1 A rồi 1 B             | Hai dòng, mỗi dòng 1, tổng 65.000 ₫.          |
+| AC2: từ AC1, thêm 1 A             | Vẫn hai dòng, A = 2 và B = 1, tổng 105.000 ₫. |
+| AC3: A đang 3 với tồn 3, thêm 1 A | Từ chối, giữ lượng và tổng trước đó.          |
 
-R1 không nói cộng voucher: hỏi BA và người có quyền chốt chính sách. Nếu được hủy khi còn ít nhất 24 giờ trước hẹn 10:00 thứ Ba, 10:00 thứ Hai được phép, 10:01 không. Nếu tài liệu chỉ nói “trước giờ hẹn”, hỏi mốc và điều kiện tại đúng mốc. AC đã đạt không chứng minh các tình huống khác đều được bao phủ.
+**B14:** theo AC2, A đã lên 2 nhưng tổng vẫn 65.000 ₫, không phải 105.000 ₫. Chưa biết nguyên nhân. AC là điều kiện chấp nhận, khác mẫu UI, việc triển khai và ca thử. DoD trong Scrum là chuẩn chất lượng của Increment; đạt AC không tự chứng minh đã đạt DoD hay đã phát hành.
+
+## Nhìn ra chỗ còn thiếu
+
+Hỏi rõ “hợp lý” là gộp hay tạo dòng; “nhanh” là bao lâu, dưới điều kiện nào. Nếu đã chốt hủy khi còn ít nhất 24 giờ trước hẹn 10:00 thứ Ba, 10:00 thứ Hai được, 10:01 không (cùng múi giờ). Thiếu quy tắc voucher hoặc có câu mâu thuẫn: ghi nguồn, hỏi BA và người có quyền chốt.
 
 ## Tài liệu tham khảo
 
-- [IREB CPRE: Thuật ngữ yêu cầu và tiêu chí chấp nhận](https://cpre.ireb.org/en/downloads-and-resources/glossary)
-- [Scrum Guide 2020: Trách nhiệm và Definition of Done](https://scrumguides.org/scrum-guide.html)
-- [IIBA: Phân tích nghiệp vụ, nhu cầu và bên liên quan](https://www.iiba.org/knowledgehub/the-business-analysis-standard/2-understanding-business-analysis/2-1-defining-business-analysis/)
+[IREB: Thuật ngữ yêu cầu và AC](https://cpre.ireb.org/en/downloads-and-resources/glossary) · [Scrum Guide 2020: DoD](https://scrumguides.org/scrum-guide.html) · [IIBA: Nhu cầu và giá trị](https://www.iiba.org/knowledgehub/the-business-analysis-standard/2-understanding-business-analysis/2-1-defining-business-analysis/)

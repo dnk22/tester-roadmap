@@ -50,15 +50,15 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## Một điều chưa nói có thể làm ba phần của tính năng lệch nhau
 
-PO đặt mục tiêu “khách biết có dùng được mã SALE20 trước khi Đặt đơn” và chọn story DIS-31. BA ghi R1: SALE20 giảm 20.000 ₫, dùng nếu giá trị đơn tối thiểu 200.000 ₫. R1 chưa nói ngưỡng 200.000 ₫ được tính **trước hay sau** ưu đãi tự động của cửa hàng; chưa nói tới phí giao hàng. Designer làm mẫu chỗ nhập mã và thông báo; Developer làm bản B23; Tester cùng đọc R1 trong lúc mẫu đang được sửa, không cần chờ một giai đoạn cuối.
+PO đặt mục tiêu “khách biết có dùng được mã SALE20 trước khi Đặt đơn” và chọn story DIS-31. BA ghi R1: SALE20 giảm 20.000 ₫, dùng nếu giá trị đơn tối thiểu 200.000 ₫. R1 chưa nói ngưỡng 200.000 ₫ được tính **trước hay sau** ưu đãi tự động của cửa hàng; chưa nói tới phí giao hàng. Designer làm mẫu chỗ nhập mã và thông báo; Developer làm bản B23; Tester cùng đọc R1 trong lúc mẫu đang được sửa, không cần chờ một giai đoạn cuối. Họ cùng giữ một mục tiêu, nhưng dùng những đầu ra khác nhau: chính sách và phiên bản yêu cầu để xác định kỳ vọng, mẫu để đối chiếu tương tác, bản thử và dữ liệu để ghi kết quả thực tế.
 
 Tại B23, giỏ mẫu có tiền hàng 220.000 ₫, ưu đãi tự động 30.000 ₫, còn 190.000 ₫ trước phí. Tester áp SALE20 và thấy “Chưa đủ 200.000 ₫”. Nếu tính trước ưu đãi, 220.000 ₫ đạt; nếu tính sau, 190.000 ₫ không đạt. Hai kết quả dự kiến khác nhau cho cùng dữ liệu vì hồ sơ còn hở một điều kiện. **Quan sát** là con số và thông báo hiện ra; **giả định** là lựa chọn một mốc tính khi chưa ai chốt; **quyết định** là câu trả lời có thẩm quyền được ghi và gắn phiên bản.
 
-Tránh nói “Backend tính sai, sửa đi”. Thay bằng câu đủ để người khác đọc lại:
+Phần chưa biết ở đây là một **câu hỏi** về quy tắc. Nó khác **blocker** (điều đang ngăn một phần công việc, như thiếu bản để thử) và khác **sai lệch có căn cứ** (quan sát khác kỳ vọng đã chốt trong đúng điều kiện). Một câu hỏi có thể cần được giải quyết trước khi kết luận đạt hay không, nhưng không ngăn ghi lại hiện tượng. Tránh nói “Backend tính sai, sửa đi”. Thay bằng câu đủ để người khác đọc lại:
 
 > DIS-31/R1, B23: tiền hàng 220.000 ₫, ưu đãi tự động 30.000 ₫, còn 190.000 ₫ trước phí. SALE20 báo chưa đủ 200.000 ₫. R1 chưa nói lấy 220.000 hay 190.000 để so. BA giúp đối chiếu chính sách, và PO xác nhận cách áp dụng trong phạm vi DIS-31 với người sở hữu chương trình được không?
 
-BA tìm chính sách; bên sở hữu chương trình xác nhận ngưỡng tính sau ưu đãi tự động và không gồm phí giao hàng; PO xác nhận áp dụng trong phạm vi story. Nhóm ghi vào **R2** và cập nhật AC: nếu giá trị sau ưu đãi tự động, trước phí, từ 200.000 ₫ trở lên thì SALE20 áp dụng; nếu không thì từ chối và không trừ thêm 20.000 ₫. Designer cập nhật lời nhắc cho mốc tính; Developer kiểm tra bản hiện thực dựa đúng dữ liệu; Tester điều chỉnh kỳ vọng và thu bằng chứng mới. Một người vừa có thể góp ý, vừa làm việc; quyền chốt vẫn theo phân công của chương trình, không theo ai nói trước.
+BA tìm chính sách; bên sở hữu chương trình xác nhận ngưỡng tính sau ưu đãi tự động và không gồm phí giao hàng; PO xác nhận áp dụng trong phạm vi story. Nhóm ghi vào phiếu **DIS-31/R2** ai đã chốt và cách tính, giữ dấu vết của R1. Tiêu chí chấp nhận (AC) được cập nhật: nếu giá trị sau ưu đãi tự động, trước phí, từ 200.000 ₫ trở lên thì SALE20 áp dụng; nếu không thì từ chối và không trừ thêm 20.000 ₫. Designer cập nhật lời nhắc cho mốc tính; Developer kiểm tra bản hiện thực dựa đúng dữ liệu; Tester điều chỉnh kỳ vọng và thu bằng chứng mới. Một người vừa có thể góp ý, vừa làm việc; quyền chốt vẫn theo phân công của chương trình, không theo ai nói trước.
 
 ## Khi đổi yêu cầu và khi điều kiện kiểm thử không còn
 
@@ -69,9 +69,13 @@ BA tìm chính sách; bên sở hữu chương trình xác nhận ngưỡng tín
 | B24 có sẵn cùng dữ liệu               | Ca 190.000 ₫ phải bị từ chối; ca tiền hàng 230.000 ₫ trừ 30.000 ₫ còn đúng 200.000 ₫ phải được áp, còn 180.000 ₫ tiền hàng trước phí. | So ca dưới ngưỡng và ca đúng ngưỡng bao gồm; không kết luận sẵn sàng chung chỉ từ hai ca.      |
 | Tình huống khác: B24 chưa đến nơi thử | Chưa thể kiểm tra kết quả B24, dù mẫu và R2 đã rõ.                                                                                    | Gỡ vướng với đầu mối bản thử, ghi phần đang chặn; tiếp tục đọc mẫu/AC nếu không phụ thuộc B24. |
 
-**Lần kiểm tra lại đã ghi nhận (dữ liệu giả lập):** khi B24 có ở nơi thử, Tester chạy lại hai giỏ. Giỏ còn 190.000 ₫ sau ưu đãi bị từ chối và không trừ tiền thêm; giỏ còn đúng 200.000 ₫ áp mã và hiện tiền hàng 180.000 ₫ trước phí. Tester ghi hai kết quả vào DIS-31/R2. Designer nhận phản hồi từ nhân viên hỗ trợ: thông báo vẫn không giải thích ngưỡng tính sau ưu đãi, dù hai số tiền đã đúng. PO chọn làm rõ câu chữ ở lượt sau; BA cập nhật yêu cầu chữ chỉ khi câu chữ được chốt. Đội sẽ đọc lại thông báo và lặp hai phép đối chiếu số tiền trên bản kế tiếp. “Hai ca này đạt” và “cách giải thích đã đủ rõ” là hai kết luận khác nhau.
+**Lần kiểm tra lại đã ghi nhận (dữ liệu giả lập):** khi B24 có ở nơi thử, Tester chạy lại hai giỏ. Giỏ còn 190.000 ₫ sau ưu đãi bị từ chối và không trừ tiền thêm; giỏ còn đúng 200.000 ₫ áp mã và hiện tiền hàng 180.000 ₫ trước phí. Tester ghi hai kết quả vào DIS-31/R2. Designer nhận phản hồi từ nhân viên hỗ trợ: thông báo vẫn không giải thích ngưỡng tính sau ưu đãi, dù hai kết quả kiểm tra số tiền khớp R2. Phản hồi này mở một câu hỏi về cách trình bày, không đổi hồi tố kết quả B24 hay quy tắc tiền. PO chọn làm rõ câu chữ ở lượt sau; BA cập nhật yêu cầu chữ chỉ khi câu chữ được chốt. Đội sẽ đọc lại thông báo và lặp hai phép đối chiếu số tiền trên bản kế tiếp. “Hai ca này đạt” và “cách giải thích đã đủ rõ” là hai kết luận khác nhau.
+
+Nếu ở một lượt khác đã có bản nhưng thiếu cấu hình giả lập, ghi rõ ca nào bị chặn và điều kiện cần bổ sung; hỏi đầu mối môi trường, không kết luận tính năng lỗi.
 
 Nếu chương trình chuyển mốc lên 250.000 ₫, ghi quyết định thành phiên bản mới, chỉ rõ bản áp dụng và xem lại quan sát nào cần làm lại. Không sửa kết quả cũ để nó khớp mức mới. “Phiếu Done”, “mẫu đã duyệt” và “một ca đạt” hỗ trợ những kết luận khác nhau; nhóm dựa trên tiêu chí thực tế của dự án để đánh giá sẵn sàng.
+
+Một tin bàn giao ngắn nên ghi **phiếu và phiên bản yêu cầu, bản thử và mốc, dữ liệu, mong đợi nếu đã rõ, điều thấy được, phần còn thiếu và bước tiếp theo**. Người nhận dùng những mốc đó để tái hiện hoặc ra quyết định, thay vì phải đoán người gửi đã thử ở đâu. Giữ cách ghi này khi chuyển sang ca đặt lịch dưới đây.
 
 ## Thực hành: viết tin bàn giao cho một ca mới
 

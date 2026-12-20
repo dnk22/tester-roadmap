@@ -8,17 +8,25 @@ locale: "vi"
 version: 1
 ---
 
-## Chuỗi bằng chứng
+## Đọc trạng thái theo đúng bằng chứng
 
-Build chuẩn bị phần mềm; artifact có định danh và có thể nối với revision. Deployment đưa gói/cấu hình tới nơi chạy; release mở phiên bản/tính năng cho nhóm người dùng. CI tích hợp thường xuyên và kiểm tra tự động. Continuous delivery giữ bản có thể bàn giao, có thể chờ quyết định phát hành; continuous deployment tự đưa thay đổi đạt điều kiện đến PROD theo chính sách. Không có thứ tự kiểm tra chung.
+**Build** tạo gói từ revision; nếu chọn gói đó để đưa tới đích, nó cũng là artifact triển khai. Báo cáo là artifact lưu lại, không phải gói ứng dụng. **Deploy** đưa bản tới đích; **active** là bản đang phục vụ; **release** nêu phạm vi được mở. Check có thể chạy ở nhiều mốc; CI xanh không phải retest.
 
-## Ca CART-27
+CI tích hợp thường xuyên, có check tự động. Continuous delivery giữ bản sẵn lên PROD, có thể chờ duyệt. Continuous deployment tự đưa bản đủ điều kiện lên PROD.
 
-09:50 TEST chạy 142 từ 7cf142a. 10:00 PR #41 merge e7a019b. 10:06 build 143 và check đạt. 10:11 triển khai 143 không hoàn tất; 10:13 TEST vẫn 142. Chưa retest bản sửa; hỏi đầu mối xác nhận 143 thực sự đang hoạt động rồi thử lại trên TEST.
+## Lần theo CART-27 tại TEST
 
-## Phạm vi mở
+```text
+09:50  TEST active 142 từ 7cf142a.
+10:00  PR #41 merge vào dev tại e7a019b.
+10:06  Build 143 từ e7a019b, check tính tổng và kiểu đạt.
+10:11  Deploy 143 không hoàn tất; TEST active 142.
+10:13  Tester mở đúng TEST; vẫn là 142.
+```
 
-Một cờ tính năng có thể chỉ mở nhắc hẹn cho vai trò Lễ tân dù bản đã có tính năng. Ghi chú phát hành không thay bằng chứng sử dụng. Rollback đưa về trạng thái/bản trước nếu được hỗ trợ, không tự đảo dữ liệu và không do tester tự thực hiện.
+Chưa thử bản sửa: nhờ đầu mối xác nhận 143 đang phục vụ đúng nơi, rồi mới thử lại. Nhãn 1.4.0 không thay cho mã build.
+
+**Đã có trong gói không phải đã mở.** Nhắc hẹn có trong gói 207 ở Staging, cờ chỉ bật cho Lễ tân. Hotfix sửa gấp theo quy trình; rollback được phép mới quay về bản/trạng thái đã biết, không tự đảo dữ liệu. Deploy lỗi không chứng minh đã rollback.
 
 ## Tài liệu tham khảo
 

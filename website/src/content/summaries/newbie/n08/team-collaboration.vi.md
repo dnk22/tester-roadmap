@@ -8,17 +8,22 @@ locale: "vi"
 version: 1
 ---
 
-## Ca SALE20 từ quan sát đến quyết định
+## DIS-31: từ hiện tượng đến quyết định
 
-DIS-31/R1 ghi tối thiểu 200.000 ₫ nhưng chưa nói trước hay sau ưu đãi tự động. B23: tiền hàng 220.000 ₫, ưu đãi 30.000 ₫, còn 190.000 ₫ trước phí; SALE20 bị từ chối. Quan sát không tự là defect khi quy tắc chưa chốt. BA tra chính sách, chủ chương trình xác nhận, PO ghi phạm vi R2: tính sau ưu đãi tự động, trước phí, từ đủ 200.000 ₫. Designer và Developer sửa phần liên quan. B24 đã kiểm tra lại: 190.000 ₫ bị từ chối, không trừ thêm; 230.000 − 30.000 = 200.000 ₫ được áp mã, còn 180.000 ₫ trước phí. Phản hồi về câu giải thích chưa rõ được tách riêng, hẹn kiểm tra lại trên bản sau.
+R1 ghi SALE20 giảm 20.000 ₫ nếu đạt tối thiểu 200.000 ₫, chưa nói tính trước hay sau ưu đãi tự động. **B23**: giỏ 220.000 ₫ trừ 30.000 ₫ còn 190.000 ₫ trước phí, mã bị từ chối. Quan sát là số tiền và thông báo; chọn một mốc tính khi chưa chốt là giả định, chưa đủ gọi sai lệch.
 
-## Khi chưa có bản
+BA đối chiếu chính sách; chủ chương trình chốt mốc sau ưu đãi tự động, trước phí; PO ghi phạm vi và tiêu chí vào **DIS-31/R2**. Designer cập nhật lời nhắc, Developer cập nhật cách xử lý, Tester đối chiếu theo R2; giữ bằng chứng cũ gắn R1.
 
-Nếu một bản mới chưa có thì chưa kiểm tra được bản đó; hỏi đầu mối bản thử, vẫn có thể đọc AC và mẫu. Giữ bằng chứng đúng R1/R2; đừng lấy một phiếu Done thay cho bằng chứng sẵn sàng.
+| B24, theo R2                               | Kết quả quan sát                    |
+| ------------------------------------------ | ----------------------------------- |
+| Còn 190.000 ₫ trước phí                    | Từ chối, không trừ thêm.            |
+| 230.000 ₫ trừ 30.000 ₫, còn đúng 200.000 ₫ | Áp SALE20, còn 180.000 ₫ trước phí. |
 
-## Bàn giao ngắn
+Hai kết quả khớp R2; phản hồi “lời nhắc chưa nói rõ mốc tính” là câu hỏi riêng về cách trình bày, cần chốt và kiểm tra ở bản sau. Nếu B24 chưa sẵn ở nơi thử thì việc kiểm tra bản đó bị chặn; vẫn có thể đọc quy tắc/mẫu. Không gọi thiếu bản là lỗi chức năng.
 
-Nêu phiếu, bản, mốc, dữ liệu giả lập và hiện tượng; tách phần chưa rõ thành câu hỏi cho người có căn cứ. Nếu đổi lịch H05 từ 09:00 sang 11:00 mà nhật ký vẫn ghi nhắc 09:00, hỏi quy tắc xử lý nhắc cũ; chưa khẳng định SMS thật đã gửi. Ghi rõ bản mới chưa có là blocker, không phải lỗi chức năng.
+## Bàn giao có điều kiện
+
+Ghi phiếu, bản, mốc và dữ liệu; tách kỳ vọng đã chốt, quan sát, câu hỏi và bước tiếp. Ví dụ **BOOK-14/R1, B31**: H05 đổi 09:00 sang 11:00, nhật ký giả 08:00 vẫn ghi nhắc 09:00; không chứng minh SMS đã gửi. Hỏi BA và người sở hữu quy trình về lời nhắc cũ. **B32 chưa sẵn**: nhờ đầu mối báo khi có, đối chiếu nhật ký theo quy tắc đã chốt.
 
 ## Tài liệu tham khảo
 

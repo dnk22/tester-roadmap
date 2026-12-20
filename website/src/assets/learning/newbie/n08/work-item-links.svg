@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 488" width="380" height="488" role="img" aria-labelledby="title desc">
+  <title id="title">Cây phiếu SHOP-1 và liên kết ngoài cây</title>
+  <desc id="desc">SHOP-1 có hai nhánh F10 Giỏ hàng và F20 Thanh toán. F10 có GI-12; GI-12 có T11 và T12, T11 có T11a. F20 có PAY-20. Ngoài cây, BUG-27 liên quan GI-12 và SB-3 chặn phần thử PAY-20.</desc>
+  <rect x="1" y="1" width="378" height="486" rx="16" fill="#fff" stroke="#d1d5db"/>
+  <g fill="none" stroke="#475569" stroke-width="2.5">
+    <path d="M190 83v12H94v13m96-13h92v13"/>
+    <path d="M94 148v14m188-14v14"/>
+    <path d="M94 202v12H53v13m41-13h42v13m-83 36v14"/>
+  </g>
+  <g fill="#f1f5f9" stroke="#64748b" stroke-width="1.5">
+    <rect x="100" y="43" width="180" height="40" rx="8"/>
+    <rect x="16" y="108" width="156" height="40" rx="8"/>
+    <rect x="204" y="108" width="156" height="40" rx="8"/>
+    <rect x="16" y="162" width="156" height="40" rx="8"/>
+    <rect x="204" y="162" width="156" height="40" rx="8"/>
+    <rect x="16" y="227" width="74" height="36" rx="8"/>
+    <rect x="100" y="227" width="72" height="36" rx="8"/>
+    <rect x="16" y="277" width="74" height="36" rx="8"/>
+  </g>
+  <g fill="#172554" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">
+    <text x="190" y="28" font-weight="700">Cây cha → con (nét liền)</text>
+    <text x="190" y="69" font-weight="700">SHOP-1 · Mua hàng</text>
+    <text x="94" y="134">F10 · Giỏ hàng</text>
+    <text x="282" y="134">F20 · Thanh toán</text>
+    <text x="94" y="188">GI-12 · Thêm mã</text>
+    <text x="282" y="188">PAY-20 · Dùng thẻ</text>
+    <text x="53" y="251">T11</text>
+    <text x="136" y="251">T12</text>
+    <text x="53" y="301">T11a</text>
+  </g>
+  <path d="M16 329h348" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g fill="#fff7ed" stroke="#9a3412" stroke-width="1.5">
+    <rect x="16" y="367" width="104" height="38" rx="8"/>
+    <rect x="260" y="367" width="100" height="38" rx="8"/>
+    <rect x="16" y="430" width="104" height="38" rx="8"/>
+    <rect x="260" y="430" width="100" height="38" rx="8"/>
+  </g>
+  <g fill="none" stroke="#9a3412" stroke-width="2.5">
+    <path d="M120 391h140" stroke-dasharray="7 5"/>
+    <path d="M120 455h135m-7-5 7 5-7 5" stroke-dasharray="7 5"/>
+    <path d="m248 450 7 5-7 5"/>
+  </g>
+  <g fill="#7c2d12" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">
+    <text x="190" y="353" font-weight="700">Liên kết ngoài cây (nét đứt)</text>
+    <text x="68" y="391">BUG-27</text>
+    <text x="310" y="391">GI-12</text>
+    <text x="190" y="380">liên quan</text>
+    <text x="68" y="455">SB-3</text>
+    <text x="310" y="455">PAY-20</text>
+    <text x="190" y="444">chặn phần thử</text>
+  </g>
+</svg>

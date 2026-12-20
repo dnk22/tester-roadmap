@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 354" width="480" height="354">
+  <rect width="480" height="354" rx="12" fill="#fff6ea"/>
+  <g fill="#fff" stroke="#785d4f" stroke-width="2">
+    <rect x="16" y="16" width="222" height="70" rx="8"/>
+    <rect x="240" y="108" width="224" height="62" rx="8"/>
+    <rect x="240" y="192" width="224" height="62" rx="8"/>
+    <rect x="16" y="276" width="222" height="62" rx="8"/>
+  </g>
+  <g fill="none" stroke="#785d4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126 86v186m-7-7 7 7 7-7"/>
+    <path d="M238 51h114v53m-7-7 7 7 7-7"/>
+    <path d="M352 170v18m-7-7 7 7 7-7"/>
+    <path d="M352 254v53H242m7-7-7 7 7 7"/>
+  </g>
+  <g font-family="sans-serif" fill="#202633">
+    <g font-weight="bold" font-size="24">
+      <text x="30" y="44">7cf142a</text>
+      <text x="254" y="135">126ab4a</text>
+      <text x="254" y="219">143c0de</text>
+      <text x="30" y="303">e7a019b</text>
+    </g>
+    <g font-size="21">
+      <text x="30" y="72" font-size="20">Tag v1.4.0 · build 142</text>
+      <text x="254" y="158">Sửa cách tính tổng</text>
+      <text x="254" y="242">Thêm kiểm tra</text>
+      <text x="30" y="326">PR #41 vào dev</text>
+    </g>
+  </g>
+</svg>

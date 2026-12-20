@@ -31,6 +31,8 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import workItemLinksUrl from "../../../../../assets/learning/newbie/n08/work-item-links.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -44,18 +46,17 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 **Work item** là một đơn vị được ghi lại để theo dõi: việc cần làm, nhu cầu cần giải quyết, quyết định cần chốt hoặc vấn đề cần điều tra. Nhiều công cụ gọi chung là **ticket** hoặc **issue**. Gặp một người nói “có issue mới” không đủ để biết họ đang báo lỗi hay giao một việc mới: mở bản ghi, đọc loại và mục đích trước.
 
-Dự án bán hàng giả lập dùng phân cấp minh họa dưới đây. Nhánh của cây nói lên phạm vi đóng góp, không phải thứ tự phải làm:
+Dự án bán hàng giả lập dùng cây dưới đây để tìm phiếu theo phạm vi, không phải để suy thứ tự làm. **Nét liền** nối cha với con, đọc từ trên xuống. **Nét đứt** nối các phiếu ngoài cây: BUG-27 liên quan GI-12/AC2, còn mũi tên từ SB-3 cho biết nó đang chặn phần thử của PAY-20.
 
-- **SHOP-1** Mua hàng trực tuyến
-  - **F10** Giỏ hàng
-    - **GI-12** Người mua thêm nhiều mã
-      - **T11** Dựng ô nhập lượng.
-        - **T11a** Chỉnh nhãn của T11.
-      - **T12** Kết nối dữ liệu giá và tồn.
-  - **F20** Thanh toán
-    - **PAY-20** Người mua thanh toán bằng thẻ.
-
-BUG-27 chỉ **liên quan** GI-12; SB-3 là điều kiện **đang chặn phần kiểm tra** của PAY-20. Chúng không phải phiếu con chỉ vì có liên kết. Bảng sau giải thích mục đích của từng loại:
+<Figure
+  image={{
+    src: workItemLinksUrl,
+    width: 380,
+    height: 488,
+    alt: "SHOP-1 gồm F10 Giỏ hàng và F20 Thanh toán. F10 chứa GI-12; GI-12 chứa T11, T12; T11 chứa T11a. F20 chứa PAY-20. Ngoài cây, BUG-27 liên quan GI-12 và SB-3 chặn phần thử của PAY-20.",
+  }}
+  caption="Giỏ hàng và Thanh toán là hai nhánh cùng sáng kiến. BUG-27 không phải phiếu con của T11; vướng mắc SB-3 không chặn cả sáng kiến."
+/>
 
 | Tầng hoặc loại                                  | Ví dụ                                                                                                         | Tại sao cần tách?                                                                                                                                     |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -69,7 +70,7 @@ Trong ví dụ Jira, phân cấp mặc định có Epic, nhóm phiếu chuẩn n
 
 ## Đọc bảng trước khi gọi “bị chặn”
 
-**Backlog** ghi các việc có thể cần làm theo thứ tự phù hợp, khác với **việc đã chọn** trong lượt hiện tại. Dưới đây, nhóm chọn GI-12 và PAY-20 cho lượt này; tính năng đổi ngôn ngữ vẫn ở backlog. Priority là ưu tiên trong bối cảnh: việc nhỏ cản mốc thử có thể được làm trước một báo cáo ảnh hưởng lớn nhưng chưa chịu tác động ngay. **Severity** nói mức ảnh hưởng của vấn đề, không tự quyết việc nào làm trước.
+**Backlog** ghi các việc có thể cần làm theo thứ tự phù hợp, khác với **việc đã chọn** trong lượt hiện tại. Dưới đây, nhóm chọn GI-12 và PAY-20 cho lượt này; tính năng đổi ngôn ngữ vẫn ở backlog. **Priority** là ưu tiên: nhóm quyết định xử lý sớm hay muộn trong bối cảnh hiện tại. **Severity** là mức ảnh hưởng nếu vấn đề xảy ra. Ví dụ, nhãn dễ hiểu sai trên màn sắp được đội hỗ trợ dùng có thể được sửa sớm dù tác động nhỏ và có cách thao tác khác. Ngược lại, không thể hoàn tất đơn trên bản ứng viên có thể vừa ảnh hưởng lớn vừa cần xử lý sớm. Hỏi luồng nào, ai bị ảnh hưởng và có mốc hay cách tạm thời nào; ví dụ không đặt ra bảng xếp hạng cố định.
 
 | Phiếu và mô tả                                 | Trạng thái và ưu tiên | Người báo → Đầu mối phụ trách     | Quan hệ, điều có thể xác nhận                                                                                  |
 | ---------------------------------------------- | --------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -81,12 +82,24 @@ Trong ví dụ Jira, phân cấp mặc định có Epic, nhóm phiếu chuẩn n
 
 **Dependency (phụ thuộc)** là quan hệ cần một điều kiện hoặc đầu ra khác. Một phụ thuộc không nhất thiết đang chặn: PAY-20 cần dữ liệu thẻ mẫu, nhưng nếu dữ liệu đã có và được cấp, đường đó không hãm công việc. **Blocker** là vướng mắc hiện tại khiến một phần đã định chưa thể tiếp tục; hệ thống theo dõi có thể ghi bằng trạng thái hoặc cờ. Trong ví dụ, SB-3 là phụ thuộc đang chặn lượt thử thẻ, không chặn việc xác minh GI-12 trên dữ liệu giỏ.
 
+## Một phiếu lỗi đủ thông tin để người khác tiếp tục
+
+| Trường                  | BUG-27 — bản ghi giả lập                                                                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Tiêu đề và quan hệ      | Tổng tiền hàng không đổi khi tăng A; **liên quan** GI-12/R1, AC2.                                                                                |
+| Bản và thao tác         | B14, giỏ có A = 1 và B = 1; thêm 1 A trên dòng hiện có.                                                                                          |
+| Mong đợi và quan sát    | A = 2, B = 1 và tổng 105.000 ₫ theo AC2; trên B14 lượng đã đổi đúng nhưng tổng vẫn 65.000 ₫.                                                     |
+| Trạng thái và người     | To Do, ưu tiên cao trong lượt này. Mai (Tester) báo; Huy là đầu mối xử lý, không dựa vào tên để quy nguyên nhân.                                 |
+| Bằng chứng và bước tiếp | Lưu giá trị trước/sau và tham chiếu AC2 với bản B14. Huy xác nhận còn dữ kiện nào thiếu và báo khi có bản sửa để Mai đối chiếu lại cùng dữ liệu. |
+
+**Trạng thái nói phiếu đang ở đâu.** Ví dụ một nhóm ghi: **To Do** (chưa bắt đầu), **In Progress** (đang làm), **In Review** (đang xem xét), **Testing** (đang đối chiếu trên bản thử), **Done** (đã hoàn tất theo quy trình nhóm). Đó là các bước minh họa, không phải luồng buộc mọi phiếu đi qua. Kết quả không đạt có thể đưa phiếu về xử lý hoặc mở lại; việc thiếu SB-3 có thể hiện bằng nhãn/cờ **Blocked** thay vì là một bước riêng. Done không thay cho bằng chứng một ca đã chạy, quyết định chấp nhận hay bản đang phát hành.
+
 ## Đọc một phiếu theo trình tự hữu ích
 
 1. Tìm mô tả kể cả liên kết tới AC hoặc bản thử, để xác định phạm vi hành vi.
 2. Đọc **Reporter** (người đưa vấn đề vào hệ thống) để hỏi lại bối cảnh quan sát; đọc **Assignee** (đầu mối chịu theo dõi/xử lý theo quy trình nhóm) để hỏi bước tiếp theo. Hai trường có thể là cùng một người nếu nhóm phân công như vậy; đừng gán trách nhiệm gây lỗi theo tên gắn trên thẻ.
 3. Đọc liên kết: phiếu con giúp hiểu một phần công việc; “relates to” chỉ nói liên quan; “blocked by” cùng ghi chú hiện hành mới cho thấy phụ thuộc nào cần kiểm tra.
-4. Xác nhận theo bằng chứng: **To Do** chưa bắt đầu theo bảng, **In Progress** đang xử lý, **Done** ghi nhận phiếu đã hoàn tất theo quy trình của nhóm. Cần xem bằng chứng nếu muốn xác minh điều kiện thực sự đã đạt. Không suy ra đã kiểm thử tất cả, đã được chấp nhận hay đã phát hành nếu chưa có bằng chứng.
+4. Đọc trạng thái cùng bằng chứng. T11 đã Done nhưng chỉ là ô nhập số lượng; để biết GI-12 đạt AC2, phải có kết quả đối chiếu trên bản thử phù hợp.
 
 **Chuyển bối cảnh sang đặt lịch:** Phiếu “Gửi email nhắc lịch” cần mẫu email đã duyệt. Mẫu đã duyệt hôm qua có nghĩa quan hệ vẫn tồn tại nhưng không còn chặn. Nếu máy chủ gửi email giả lập đang dừng, ghi phần gửi chưa kiểm tra được và hỏi đầu mối môi trường; vẫn có thể đọc nội dung mẫu. Không đổi toàn bộ story thành “lỗi chức năng” khi chưa có lần gửi quan sát được.
 

@@ -50,7 +50,7 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ### Tại sao tách, và tại sao kết quả vẫn có thể khác?
 
-Nhóm phát triển cần thử thay đổi mà không làm gián đoạn người đang mua. Đội kiểm thử cần dữ liệu có thể lặp lại; người nghiệm thu nghiệp vụ cần luồng giống nghiệp vụ thật nhưng chỉ dùng dữ liệu được cấp. Khu vực thanh toán thử có thể nối **sandbox**, tức dịch vụ mô phỏng hoặc vùng tách riêng để thử, không trừ tiền thật. Đổi lại, sandbox có thể trả kết quả khác dịch vụ thật; dữ liệu thử có thể ít, vừa được làm mới, hoặc dùng quyền khác. Tách nơi để bảo vệ người dùng không tự đảm bảo hành vi ở mọi nơi giống nhau.
+Nhóm phát triển cần thử thay đổi mà không làm gián đoạn người đang mua. Đội kiểm thử cần dữ liệu có thể lặp lại; người nghiệm thu nghiệp vụ cần luồng giống nghiệp vụ thật nhưng chỉ dùng dữ liệu được cấp. Một **sandbox** là dịch vụ hoặc vùng chạy có điều kiện được kiểm soát để thử. Chẳng hạn sandbox thanh toán trong bài chỉ mô phỏng chấp nhận hoặc từ chối; không chuyển tiền thật. Đó là đặc tính của ví dụ đã xác nhận, không phải bảo đảm của mọi thứ mang nhãn sandbox. Dịch vụ thử có thể trả kết quả khác dịch vụ thật; bộ dữ liệu cũng có thể ít hơn, vừa được nạp lại hoặc có quyền khác. Tách nơi giúp thử an toàn; mức độ giống PROD cần được kiểm chứng riêng.
 
 ## Đọc mục đích thay vì học thuộc sáu nấc
 
@@ -65,21 +65,30 @@ Nhóm phát triển cần thử thay đổi mà không làm gián đoạn ngư�
 
 Không phải dự án nào cũng có sáu môi trường, gọi giống bảng, hay chuyển bản qua chúng theo một thứ tự. Dùng hướng dẫn và quyền thực tế của đội. “Gần PROD” là mô tả ý định; không chứng minh mọi dịch vụ, dữ liệu hay quyền đã giống PROD.
 
-## Ca thử đăng nhập: sai nơi hay sai hành vi?
+## Đọc các lớp môi trường qua ca đăng nhập
 
-Nhóm giao case LOGIN-6 tại `shop-qa.example` bằng tài khoản thử **T-A17**, vai trò Người mua, dữ liệu lô Q7. Thông báo giả lập nói TEST được làm mới lúc 08:45; lô Q7 hoàn tất nạp 09:00.
+Khi bạn mở trang, trình duyệt nhận phần giao diện web (**frontend**). Bản frontend đang chạy dùng thiết lập của nó để gọi **API** của dịch vụ phù hợp. Dịch vụ xử lý thao tác trong phạm vi tài khoản và dữ liệu được cấp. Bảng so theo từng lớp, không phải sơ đồ máy chủ; mỗi ô mô tả bối cảnh giả lập đã được nhóm xác nhận.
 
-| Nơi đang mở        | Bản theo thông tin đội cung cấp | Dữ liệu và dịch vụ                                                          |
-| ------------------ | ------------------------------- | --------------------------------------------------------------------------- |
-| `shop-dev.example` | DEV, build 144                  | Chỉ có tài khoản phát triển D-B02; API và dữ liệu DEV; thanh toán mô phỏng. |
-| `shop-qa.example`  | TEST, build 142                 | T-A17 sau khi lô Q7 được nạp; API TEST và dữ liệu thử; sandbox thanh toán.  |
-| `shop.example`     | PROD, build 140 trong ví dụ     | Tài khoản người dùng thật; không thuộc nhiệm vụ thử.                        |
+| So ở lớp nào?            | DEV                        | TEST                                | PROD (chỉ để đối chiếu mô hình)          |
+| ------------------------ | -------------------------- | ----------------------------------- | ---------------------------------------- |
+| Điểm vào / bản web       | `shop-dev.example` · 144   | `shop-qa.example` · 142             | `shop.example` · 140                     |
+| API và dữ liệu           | API và dữ liệu DEV         | API TEST, lô thử Q7                 | Dịch vụ phục vụ người dùng thật          |
+| Tài khoản                | Chỉ có D-B02 để phát triển | T-A17/Người mua sau khi Q7 được nạp | Người dùng thật; không thuộc phạm vi thử |
+| Điều kiện nối thanh toán | Mô phỏng                   | Sandbox thử                         | Không kiểm tra ở ca này                  |
 
-Lúc 09:05 bạn mở DEV và dùng T-A17, thấy thông báo chung “Không thể đăng nhập”. Điều quan sát chắc chắn là **đang ở DEV và không đăng nhập được với điều kiện đó**, chưa phải lỗi LOGIN-6 trên TEST, cũng không biết chính xác nguyên nhân từ thông báo chung. Mở đúng địa chỉ TEST được giao, đọc xác nhận Q7 đã nạp và thử lại bằng đúng vai trò. Nếu vẫn không khớp yêu cầu trên TEST, ghi URL, bản, lô dữ liệu, tài khoản giả, thiết bị/trình duyệt và mốc; không ghi mật khẩu hay token.
+Bạn có thể đọc cả một cột để thấy ngữ cảnh của một lần thử, rồi đọc ngang từng hàng để biết điều gì thực sự khác. Dịch vụ hoặc hạ tầng vẫn có thể dùng chung; không suy ra mỗi cột tương ứng với một cơ sở dữ liệu hay máy vật lý riêng.
+
+**LOGIN-6** giao `shop-qa.example` với T-A17 và lô Q7. Thông báo giả lập nói TEST được làm mới lúc 08:45; Q7 nạp xong lúc 09:00. Lúc 09:05 bạn mở DEV với T-A17 và thấy “Không thể đăng nhập”. Bạn chỉ biết thao tác bị từ chối ở DEV trong điều kiện đó, chưa biết nguyên nhân từ thông báo chung và chưa thử LOGIN-6 trên TEST. Kiểm tra đúng URL TEST, xác nhận Q7 đã nạp và dùng vai trò được giao; chỉ khi kết quả tại đúng bối cảnh lệch yêu cầu mới có cơ sở ghi sai lệch cho ca này.
 
 ### So sánh có kiểm soát khi hai nơi đều nói 1.4.0
 
 Sau ca đăng nhập, nhóm thử mở tính năng gợi ý giao hàng. About của DEV và TEST đều hiện **1.4.0**, nhưng bản ghi lần lượt là **144** và **142**. Thiết kế thử còn ghi DEV mở gợi ý cho hồ sơ thử của đội; TEST chưa mở cho T-A17 và chỉ kiểm tra form thông thường. Không thể báo lỗi “TEST mất nút” chỉ từ việc DEV có nút. Hỏi nơi, build và nhóm tài khoản mà tính năng phải hiện; nếu đang so trình duyệt, giữ cùng vai trò/bộ dữ liệu và dùng trình duyệt đã cấp ở cả hai lượt. Nếu lượt đầu dùng Safari trên điện thoại, lượt sau dùng Chrome trên máy tính, cả trình duyệt lẫn thiết bị đều đã đổi. Ghi rõ hai bối cảnh; chưa thể quy khác biệt cho riêng một yếu tố.
+
+### Thẻ bối cảnh cho một lượt thử
+
+- **Nơi và lúc thử:** môi trường được phép, URL, mốc có múi giờ; chưa rõ thì ghi “chưa xác minh”, không suy từ tên nhánh hay đường dẫn.
+- **Bản và kết nối:** build/phiên bản web đang hoạt động; API hoặc build API nếu được cung cấp; cờ/phạm vi mở tính năng và điều kiện cấu hình liên quan đã được phép biết.
+- **Dữ liệu và người thử:** lô, mốc nạp, vai trò/tài khoản giả, thiết bị và trình duyệt. Ghi dữ kiện đủ đối chiếu, không ghi bí mật.
 
 **Chuyển sang đặt lịch:** nhóm dùng cùng TEST cho kiểm thử buổi sáng và UAT buổi chiều, với bộ lịch giả khác nhau. Ca sáng không thấy lịch UAT không chứng minh lỗi đồng bộ. Hỏi nơi và bộ dữ liệu áp dụng cho lịch đã được giao, không dùng hồ sơ bệnh nhân thật làm vật đối chứng.
 

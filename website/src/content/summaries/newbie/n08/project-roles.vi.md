@@ -8,17 +8,21 @@ locale: "vi"
 version: 1
 ---
 
-## Trách nhiệm và ranh giới
+## Trách nhiệm và quyền quyết định
 
-Vai trò là trách nhiệm; một người có thể kiêm. Product Manager thường định hướng và tìm hiểu nhu cầu; Product Owner (PO) trong Scrum chịu trách nhiệm về giá trị và quản lý danh sách ưu tiên của sản phẩm; Project Manager thường điều phối phạm vi, lịch và nguồn lực. Scrum Master hỗ trợ Scrum và hiệu quả nhóm, không mặc nhiên phân việc.
+Một người có thể kiêm nhiều vai; quyền theo phân công. **Product Manager** thường định hướng, tìm hiểu nhu cầu; **Project Manager** điều phối lịch, nguồn lực, phụ thuộc. Scrum có **Product Owner (PO)** chịu trách nhiệm về giá trị và Product Backlog (danh sách việc được sắp thứ tự), **Scrum Master** hỗ trợ áp dụng Scrum và gỡ vướng. Hai chức danh Manager không do Scrum quy định.
 
-## Chọn người theo câu hỏi
+## Ca Giao nhanh bản G12: hỏi ai, mang gì?
 
-BA (Business Analyst, người phân tích nghiệp vụ) giúp làm rõ chính sách; Designer đọc mục tiêu/cách tương tác; Developer xác minh hiện thực; Tester đối chiếu yêu cầu và hành vi, ghi bằng chứng; DevOps hoặc đầu mối môi trường hỗ trợ bản thử. QA là bảo đảm chất lượng ở phạm vi rộng; chức danh QA/Tester tùy nhóm. Với biểu phí chưa rõ, hỏi BA và người sở hữu chính sách. Với nút khó phân biệt, hỏi Designer. Nếu G12 chưa có, hỏi đầu mối bản thử; đó chưa phải lỗi chức năng.
+| Điều cần làm rõ                     | Đầu mối và bằng chứng                                                       |
+| ----------------------------------- | --------------------------------------------------------------------------- |
+| Chưa biết ngoài khu A có giao không | BA (phân tích nghiệp vụ) tra tài liệu; chủ chính sách chốt ngoại lệ.        |
+| Hai lựa chọn giao nhìn giống nhau   | Đưa ảnh cho Designer, đối chiếu mẫu.                                        |
+| G12 chưa có ở nơi thử               | Hỏi DevOps/đầu mối nơi thử bản nào đã sẵn.                                  |
+| Hai mục muốn làm trước              | PO xem giá trị, đầu mối dự án xem lịch.                                     |
+| Khu A, mong 35.000 ₫, thấy 25.000 ₫ | Tester ghi G12, thao tác, quy tắc và số tiền; Developer xác minh hiện thực. |
 
-## Bên liên quan và người dùng
-
-Trong cổng đặt lịch, phòng khám có thể mua dịch vụ, lễ tân và bệnh nhân sử dụng; cả bộ phận vận hành lịch có thể là bên liên quan. Ý kiến “cần đổi ca” là phản hồi để người có thẩm quyền cân nhắc, không phải phê duyệt phạm vi. Một người có thể giữ nhiều vai trò.
+**QA** (bảo đảm chất lượng) còn giúp cải thiện quy trình để phòng lỗi; chất lượng là việc chung. Phòng khám có thể mua cổng đặt lịch, lễ tân và bệnh nhân sử dụng; đều là bên liên quan. Góp ý “cần đổi ca” chưa phải duyệt đổi phạm vi.
 
 ## Tài liệu tham khảo
 

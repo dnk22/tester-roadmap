@@ -6,7 +6,7 @@ title: "Mã nguồn và quản lý phiên bản"
 description: "Lần một bản sửa từ phiếu đến commit, PR và nhánh đích mà không suy đã triển khai."
 order: 2
 moduleId: "newbie-n09"
-version: 1
+version: 2
 estimatedMinutes: 15
 status: "draft"
 locale: "vi"
@@ -39,6 +39,8 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import cartHistoryUrl from "../../../../../assets/learning/newbie/n09/cart-27-history.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -54,26 +56,48 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 **Git** là hệ thống quản lý phiên bản. **Repository (kho mã)** gồm dữ liệu Git và lịch sử dự án; nhóm có thể có bản làm việc cục bộ trên máy và kho từ xa để trao đổi các revision. **GitHub/GitLab** là dịch vụ hỗ trợ lưu kho, phối hợp và review; không phải tên khác của Git. Có thể dùng Git mà không dùng nền tảng nào, và không phải mỗi lần lưu một tệp trong máy đều trở thành mốc mà nhóm có thể xem ở kho từ xa.
 
+### Tệp đã lưu chưa phải bản nhóm nhìn thấy
+
+Ở kho cục bộ, một lần sửa thay đổi các tệp trong **thư mục làm việc**. Người phát triển chọn trạng thái tệp nào sẽ đi vào lần ghi tiếp theo; vùng giữ phần đã chọn gọi là **staging area** (vùng chuẩn bị của Git, không phải môi trường Staging ở bài trước). Commit ghi ảnh chụp của trạng thái được quản lý vào lịch sử cục bộ: với phần vừa sửa, chỉ phiên bản đã được chọn đi vào ảnh chụp. **Push** gửi commit cần thiết và cập nhật tham chiếu tương ứng ở kho từ xa khi được chấp nhận. **Pull** lấy thay đổi từ xa rồi tích hợp vào nhánh đang làm theo cách đã cấu hình; không phải mọi thay đổi từ xa đều tự xuất hiện trên máy.
+
+Như vậy, sửa và lưu tệp, chọn nội dung, ghi commit cục bộ, chia sẻ lên kho từ xa là những mốc khác nhau. Nhóm có thể đã thấy commit từ xa mà TEST vẫn chưa có bản mới. Không cần thao tác Git để đọc và phân biệt những mốc đó. Xem [ba trạng thái trong Pro Git](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F) khi cần đối chiếu thuật ngữ.
+
 ### Commit, nhánh và tag trả lời các câu khác nhau
 
 - **Commit** ghi một snapshot (ảnh chụp trạng thái được quản lý) kèm quan hệ lịch sử và thông tin nhận diện. Mã rút gọn như `e7a019b` giúp chỉ mốc trong bối cảnh kho; lời nhắn cho biết mục đích được mô tả, chưa chứng minh đã sửa đúng. Một commit cũng có thể chỉ đổi tài liệu.
 - **Branch (nhánh)** là một tên tham chiếu thường tiến theo các commit của nhánh. Đội có thể làm hai thay đổi trên các nhánh khác nhau và hợp nhất theo quy ước. Nhánh “tính phí” không phải máy đang chạy tính phí. Không có quy tắc mọi nhóm phải dùng `main`, `dev` hay nhất định phải có nhánh cho từng việc.
-- **Tag** đánh dấu một revision trong lịch sử, thường dùng để nhận diện một mốc phát hành theo quy trình của đội. Nếu tag `v1.4.0` chỉ commit `7cf142a`, điều đọc được là mốc mã đã được đánh dấu; cần thêm bản đóng gói và bản ghi triển khai/phát hành để biết nơi và người dùng nào đang nhận mốc đó.
+- **Tag** là tên đánh dấu một revision trong lịch sử, thường giữ nguyên để nhận diện mốc đã chọn theo quy trình của đội, không tự tiến cùng nhánh. Nếu tag `v1.4.0` chỉ commit `7cf142a`, điều đọc được là mốc mã đã được đánh dấu; cần thêm bản đóng gói và bản ghi triển khai/phát hành để biết nơi và người dùng nào đang nhận mốc đó.
 
 ## Đọc một lịch sử giả lập của lỗi CART-27
 
 Ở nhóm mẫu này, nhánh tích hợp tên `dev`. CART-27 mô tả giỏ không tính lại tổng khi thêm A lần thứ hai. Đây là các dòng trích để **đọc**, không phải bài tập sử dụng Git hay truy cập kho thật.
 
-| Mốc đọc được                                 | Bản ghi                                                                                                                                              |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mốc trước sửa                                | `7cf142a` là revision dùng cho bản 142; tag `v1.4.0` trỏ tới đó trong ví dụ.                                                                         |
-| Nhánh `fix/cart-total`                       | `126ab4a` ghi thay đổi tính lại tổng; `143c0de` thêm kiểm tra tự động liên quan CART-27.                                                             |
-| PR #41 từ `fix/cart-total` vào `dev`         | Tiêu đề “Tính lại tổng khi đổi lượng”; liên kết CART-27; đã được review và ghi **Merged**. Kết quả tích hợp trong ví dụ là commit `e7a019b` ở `dev`. |
-| PR #42 từ `feature/discount-label` vào `dev` | Trạng thái **Open** và có check đạt; chưa merge, không thuộc bản sửa CART-27.                                                                        |
+**Pull Request (PR)**, còn gọi **Merge Request** trên một số nền tảng, là đề xuất xem xét và đưa thay đổi từ nhánh nguồn vào nhánh đích trên nền tảng phối hợp; không phải một loại đối tượng lịch sử của Git như commit. PR #41 đề xuất đưa `fix/cart-total` vào `dev` để tính lại tổng khi đổi lượng và liên kết CART-27.
 
-**Pull Request (PR)**, còn gọi **Merge Request** trên một số nền tảng, là đề xuất xem xét và hợp nhất thay đổi giữa nguồn và đích. Thông tin review xác nhận một người đã xem theo phạm vi họ kiểm tra; check tự động xác nhận những kiểm tra cấu hình đã chạy/đạt. PR **được duyệt** chưa chắc đã hợp nhất. PR **đã merge** cho thấy thay đổi được tích hợp vào **nhánh đích**, không nhất thiết các commit giữ nguyên mã theo mọi chiến lược tích hợp. Dùng thông tin kết quả merge được nền tảng báo và tỉnh táo với hai mã branch head và kết quả tích hợp khác nhau.
+<Figure
+  image={{
+    src: cartHistoryUrl,
+    width: 480,
+    height: 354,
+    alt: "Mốc 7cf142a của dev được tag v1.4.0. Nhánh fix/cart-total đi từ 7cf142a tới commit sửa 126ab4a rồi commit kiểm tra 143c0de. Merge commit e7a019b trên dev có hai cha: 7cf142a và 143c0de.",
+  }}
+  caption="Lịch sử tối giản của PR #41. Mũi tên đi từ commit cha tới commit con; e7a019b nối hai đường phát triển. Ở đây dev còn ở 7cf142a ngay trước lần hợp nhất."
+/>
+
+Đọc mã thay vì chỉ đọc tên nhánh: tag `v1.4.0` đánh dấu `7cf142a` (revision của build 142), commit `126ab4a` sửa tổng và `143c0de` bổ sung kiểm tra. PR #41 ghi **Merged** và nhánh đích `dev` tiến tới `e7a019b`; đây là merge commit với hai cha trong ví dụ. Các nhóm có thể **squash** (gộp các thay đổi vào một commit) hoặc **rebase** (đặt lại chuỗi commit trên nền mới), nên mã kết quả có thể khác nhánh nguồn và không nhất thiết có nút hợp nhất hai cha. Đọc lịch sử thực tế và trạng thái từ nền tảng thay vì áp sơ đồ này cho mọi PR.
+
+PR #42 từ `feature/discount-label` sang `dev` có check đạt nhưng vẫn **Open**, là thay đổi nhãn ưu đãi, không thuộc CART-27. Review có thể **Approve** trong phạm vi đã xem; phê duyệt hoặc check xanh không thay được trạng thái **Merged**.
 
 ## Đến đâu rồi thì nên thử lại?
+
+| Bằng chứng được đọc                 | Cho biết và chưa cho biết                                                               |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| Tệp đã sửa hoặc đã chọn             | Có việc ở máy cá nhân, chưa chứng minh đã vào lịch sử nhóm.                             |
+| Commit cục bộ / đã push             | Một ảnh chụp đã ghi / đã có ở nhánh từ xa xác định, chưa chứng minh nhập nhánh đích.    |
+| PR duyệt / merged                   | Đã xem đề xuất / đã nhập nhánh đích; cả hai chưa xác nhận đã có bản chạy.               |
+| Bản dựng liên kết revision          | Có đầu ra cho mã đó; môi trường có thể còn phục vụ đầu ra khác.                         |
+| Nhật ký triển khai và bản đang chạy | Xác định được bản tại nơi thử khi hai dấu vết khớp; chưa phải kết quả retest.           |
+| Lần retest có bối cảnh              | Cho biết hành vi ở lần thử trên đúng bản và dữ liệu đã ghi, không chứng minh mọi luồng. |
 
 Nếu người thử hỏi “#41 đã sửa giỏ chưa?”, ta có thể trả lời hẹp: **thay đổi liên kết CART-27 đã tích hợp vào `dev` qua #41**. Muốn nói TEST đã có thay đổi đó, cần biết **build nào chứa revision tích hợp** và **build nào đang hoạt động ở TEST**. Nếu chỉ đọc tag, nhánh và bảng PR, chưa có bằng chứng khẳng định đang chạy bản sửa hay việc kiểm thử chức năng đã đạt.
 

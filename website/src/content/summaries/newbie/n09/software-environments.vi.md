@@ -8,17 +8,27 @@ locale: "vi"
 version: 1
 ---
 
-## Bối cảnh chạy
+## Môi trường gồm những gì?
 
-Môi trường gồm bản đang chạy, runtime/tài nguyên, cấu hình, API/dữ liệu và quyền. URL là điểm vào, nhánh Git là lịch sử mã; không cái nào tự xác định cả hệ thống. Hai URL có thể nối chung dịch vụ. Tách môi trường giúp kiểm tra an toàn nhưng sandbox, quyền và dữ liệu thử có thể khác nơi thật.
+Môi trường gồm bản chạy, thiết lập, tài nguyên, API/dữ liệu và quyền. URL là điểm vào; nhánh Git không phải nơi chạy. Tách môi trường không nhất thiết tách máy.
 
-## Đọc tên theo mục đích
+| Tên            | Mục đích thường gặp                                             |
+| -------------- | --------------------------------------------------------------- |
+| Local / DEV    | Thử trên máy cá nhân / tích hợp thay đổi.                       |
+| TEST/QA / UAT  | Kiểm tra có kiểm soát / nghiệp vụ nghiệm thu, có thể dùng TEST. |
+| Staging / PROD | Thử gần điều kiện thật / phục vụ người dùng thật.               |
 
-Local: thử trong máy cá nhân; DEV: tích hợp; TEST/QA: kiểm tra có kiểm soát; UAT: hoạt động nghiệp vụ nghiệm thu, không nhất thiết một nơi riêng; Staging: xác minh gần điều kiện PROD; PROD: người dùng thật. Không có một chuỗi bắt buộc cho mọi dự án. Cùng nhãn 1.4.0 có thể là DEV build 144 và TEST build 142. So đúng build, vai trò, phạm vi mở tính năng, trình duyệt và thiết bị đã được giao.
+Không có thứ tự bắt buộc. Sandbox là vùng hoặc dịch vụ thử có kiểm soát; ca mẫu không chuyển tiền thật, nên không chứng minh luồng thu tiền thật.
 
-## Ca đăng nhập
+## LOGIN-6: đọc các lớp, không đoán theo URL
 
-LOGIN-6 giao TEST `shop-qa.example`, tài khoản T-A17 có sau khi lô Q7 nạp 09:00, build 142. DEV `shop-dev.example`, build 144, chỉ có D-B02. T-A17 bị từ chối ở DEV chưa chứng minh TEST lỗi. Kiểm tra đúng URL, vai trò, lô đã nạp, bản và mốc. Ghi thông báo quan sát, không sao chép bí mật. Một ca đặt lịch UAT có thể dùng cùng máy TEST nhưng bộ dữ liệu khác.
+| Bản web ở đâu?                 | Dịch vụ, lô và tài khoản                     |
+| ------------------------------ | -------------------------------------------- |
+| DEV · 144 · `shop-dev.example` | API/dữ liệu DEV; chỉ có D-B02.               |
+| TEST · 142 · `shop-qa.example` | API TEST; Q7 nạp lúc 09:00, T-A17 Người mua. |
+| PROD · 140 · `shop.example`    | Dịch vụ thật; không thuộc lượt thử.          |
+
+09:05 T-A17 bị từ chối ở DEV; xác minh đúng TEST và Q7 trước khi thử lại. Hai nơi có thể cùng nhãn 1.4.0 nhưng khác build hoặc phạm vi mở tính năng. Ghi nơi/URL, mốc, web/API build nếu biết, lô, vai trò, phạm vi bật, thiết bị và trình duyệt; không ghi bí mật.
 
 ## Tài liệu tham khảo
 
