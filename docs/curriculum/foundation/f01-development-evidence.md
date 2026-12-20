@@ -233,3 +233,123 @@ PASS 99/100 (30/19.5/19.5/20/10) on `753c40635320ca562c6402f5f4f4d768a4f2fd85`. 
 ## PP-03 independent baseline — frozen before fixture
 
 Read only approved PP-02, taught CP and PP Standard. Exact source of truth for both rules, versions, effective build and assigned/unassigned desk state. State trigger, window, inclusive/exclusive timing if relevant, observation channel, and evidence showing scope/completeness of actual absence; no assumed delivery or background mechanism. Historical case/run/outcome applies as evidence for its own version; current run on unchanged branch supports that setup; changed branch has defined case but not-run, no actual or judgment. Learner trace from observation through run/case/rule; discovery not prefilled with answer/diagnosis. No hidden conditions, timestamps or ids contradict chronology. Setup enables comparison, not root-cause attribution or release. Different useful handoff forms/follow-ups accepted. Static synthetic no account, endpoint, real notes, role state, side effects, scoring, reset requirements or product persistence. Weights 25 correctness, 25 solvable outcome/alternatives, 20 taught scope, 20 evidence sufficient for future feedback without revealing it, 10 safety. Ambiguous trigger/observation/version, unsupported failure, untraceable/missing evidence, answer leakage or unauthorized scope blocks at any score. NOT_RUN; no fixture opened.
+
+## QP-02 R0 — Assessment Blueprint
+
+Exact taught MDX `96ef48d1dca9ac1291de4422fab984a2633cec5d`; approved blueprint `05b836f5` blob `593c08ec`; QP-01 `5e0f994` PASS 97.5. Use exact per-lesson source spans below (canonical F01 VI MDX). 79 proposed new Draft targets (10/10/12/12/11/12/12); no prior bank/config exists. 10 where fewer mechanism branches; 11 where seven groups plus contextual reasoning; 12 where materially distinct branches need separate evidence. This is reasoned candidate inventory, not quota; trim/return synonyms. D0 recognition, D1 distinguish, D2 apply, D3 evidence analysis, D4 evaluate; S/M single/multiple, B/I beginner/intermediate. M only for independently justified parts and exact set, not artificial difficulty. CTFL K1/K2 unchanged, built-in IDs/normal version rules at authoring. No actual stems/options/keys. Below each slot: LO code or mechanism; source lines; demand/type/difficulty; stimulus → distinct intended decision.
+
+### L01 · foundation-f01-what-is-software-testing
+
+A = FL-1.1.1 K1, B = FL-1.2.1 K2.
+
+1. A 44–46 D1/S/B equipment-request object vs goal of the review.
+2. A 46–52 D0/S/B operated loan return, recognize useful goal vs prove no defects.
+3. A 50–52,60–64 D1/S/B named function in scope vs evidence before/after due time.
+4. A 50–52 D1/S/B supplied applicable clause as goal vs compliance certification.
+5. B 44–50 D2/S/B contradictory seat-reservation descriptions before build → potential rework avoided and runtime still unknown.
+6. B 54–74 D3/S/I correct time but unserved handoff need → two distinct conclusions by standards.
+7. B 54–56,76 D2/S/B running receipt against approved rule → verification by basis, despite dynamic method.
+8. B 66–76 D3/S/I operators review design against agreed need before build → limited validation value.
+9. B 68–78 D4/S/I high-consequence gap at delivery → support scoped mitigation/deferral, not authorize release.
+10. B 74–78 D2/S/B only one of two groups consulted → identify missing usage evidence without inventing exemption.
+
+### L02 · foundation-f01-software-quality-qa-qc
+
+All FL-1.2.2 K1, D1/S/B unless stated.
+
+1. 50–54 D0/S/B recognize testing within QC, not all QC or all QA.
+2. 34,44–48 correct invoice but slow → keep separate quality outcomes.
+3. 50–58 review a concrete requirement before code → evaluation, not QA by label.
+4. 58–62 fix that artifact after agreement → neither inspecting it nor recurring process change.
+5. 62–68 changed shared convention with/without later use evidence → document versus practice.
+6. 46–48,56 one bounded valid slow trial → do not infer mechanism or universality.
+7. 64–68 repeated missing criteria and changed checklist → QC evidence informing QA prevention.
+8. 52–64 process applied, no run evidence → cannot conclude product behavior.
+9. 68–70 same employee measures run and improves process → distinguish by act not title.
+10. 46–48,58 report says “slow,” threshold belongs to another requirement → clarify before judging.
+
+### L03 · foundation-f01-errors-defects-failures-debugging
+
+A = FL-1.1.2 K2, B = FL-1.2.3 K2.
+
+1. B 42–49 D2/S/B receipt total diverges under known build/setup/AC and exclusions → failure even without crash.
+2. B 44–53 D3/S/I two mechanisms fit same amount and settings uninspected → compatible vs verified.
+3. B 53–60 D2/S/B verified misread and wrong parameter → human error vs defect.
+4. B 53–62 D3/S/I parameter isolation plus outdated checklist evidence → separate defect, evidenced enabling cause, unknowns.
+5. B 59–64 D2/S/B one path never uses wrong setting → activation given a defect, not rejection of defect.
+6. B 64–66 D3/S/I valid difficult network or device condition with controlled setup → criterion violation, not precise cause.
+7. B 64–66,77–79 D4/S/I before deadline or unknown target build → next evidence, not premature failure/blame.
+8. A 64,68–70 D2/S/B conflicting reviewed artifacts → static detection vs repair.
+9. A 49,68–70 D2/S/B one person reproduces, diagnoses and repairs → separate activities by purpose.
+10. A 70–75 D3/S/I changed one variable in diagnostic run vs repaired build → confirmation still missing.
+11. A 72–75 D2/S/B fix scoped surcharge versus related path → confirmation vs side-effect search.
+12. A 72–75 D3/M/I confirmed pass, nearby unrun path and other run → independent post-fix evidence judgments.
+
+### L04 · foundation-f01-seven-principles-of-testing
+
+FL-1.3.1 K2 all; P1–P7 are labels for coverage only.
+
+1. P1 35–39 D3/S/I all sampled pass one account type → bounded positive evidence, no overall absence proof.
+2. P2 41–52 D2/S/B four two-value dimensions with one explicit infeasible tuple → valid tuple domain, not removing value entirely.
+3. P2 43–52 D3/S/I configuration table omits history → model count differs from complete state space.
+4. P3 54–58 D2/S/B refund ambiguity predesign → avoid downstream work, still test runtime.
+5. P4 60–62 D3/S/I unequal observed defects and effort → priority signal, no density/80-20 proof.
+6. P5 64–66 D2/S/B old single-ticket check cannot exercise a new composite flow → retain relevant regression + add.
+7. P6 68–70 D2/S/B comparable workflows with stated different consequences → adjust evidence/depth.
+8. P7 72–76 D2/S/B conforming notification unusable in context → missed target, not necessarily violation of code spec.
+9. P1/P7 74–78 D3/M/I both untested domain and specified-but-missing-from-spec need → independent limitations.
+10. P2 43–52 D2/S/B ineligible purchase combination can still be submitted → scope successful paths vs inspect rejection.
+11. P3/P6 56–58,68–70 D3/S/I unclear handoff before build vs visible timing after → early clarification + legitimate runtime evidence.
+12. P4/P5 60–66 D4/S/I old heavily tested area with findings and new untouched route → jointly prioritize signals and gaps, not redundancy.
+
+### L05 · foundation-f01-test-process-activities
+
+A = FL-1.4.1 K2, B = FL-1.4.2 K2; planning 01; monitor/control 05/08; analysis 02/08; design 03/08; implementation 04/08; execution 06; completion 07.
+
+1. A 33–41 D2/S/B risks/date → select goals, extent, schedule/evidence vs outcomes.
+2. A 43–45,67 D2/S/B unclear immediately/recipient → clarify condition before inventing criterion.
+3. A 43–47 D2/S/B choose operation/data/expected at design, not readiness.
+4. A 47–49 D2/S/B cases exist, construct fixture and ensure build → test implementation, not executing product change.
+5. A 51–55 D3/M/I log difference, rescheduling and actual run → distinguish monitor/control functions.
+6. A 49–55 D3/S/I actual mismatch on one run, another fixture missing → execution evidence vs not run.
+7. A 55–59 D2/S/B end milestone with open issues → report/archive/handoff/restore not release.
+8. A 51–59 D3/S/I changed rule and missing data after design → return to affected reasoning, progress parallel work, preserve old results.
+9. B 61–65 D2/S/B shared time-limited environment → allocate session and record omitted scope.
+10. B 61–63 D3/S/I two synchronized screens have potentially distinct build/moment → adjust observations/evidence accordingly.
+11. B 61–67 D3/S/I decision-maker knows runs count but not remaining risky rule → change report view to need.
+
+### L06 · foundation-f01-testware-traceability
+
+A = FL-1.4.3 K2, B = FL-1.4.4 K2.
+
+1. A 42–46,54 D2/S/B AC under review vs used to check build → object/basis, not all input is testware.
+2. A 44–46 D1/S/B candidate condition vs runnable setup/actions/expected.
+3. A 48–50,66 D2/S/B fixture requirements and actual prepared state/build.
+4. A 48–51,66 D2/S/B prep/execute/cleanup sequence vs named grouped cases → procedure/suite.
+5. A 48–52,56–64 D3/M/I shared record with events, comparison, summary → distinguish log/result/report.
+6. A 51,54–64 D2/S/B exploration goal/risk/open issue → artifact purpose, charter recognition only.
+7. B 68–77 D3/S/I differing result pinned to run/case/basis version → trace expected and limits not prove defect.
+8. B 77–79 D3/S/I one v2 branch changed while old results retained → follow affected links, don't rewrite history.
+9. B 74–75,81–88 D3/S/I all linked, subset executed → mapping/execution/pass denominator decisions.
+10. B 81–88 D3/S/I defined coverage universe, real failed exercise versus linked ca not actually exercising item → coverage evidence independent of verdict/link.
+11. B 79 D4/S/I absent link and incomplete history → scope uncertainty and next check, not “nobody tested”.
+12. B 77–90 D3/S/I many-to-many relation plus actually covered part specified → prioritize link/risk verification, not infer from shared screen.
+
+### L07 · foundation-f01-test-roles-skills-independence
+
+A = FL-1.4.5 K2, B = FL-1.5.1 K2, C = FL-1.5.2 K1, D = FL-1.5.3 K2.
+
+1. A 38–45 D1/S/B one person reschedules then prepares/runs a case → distinct functions not distinct headcount.
+2. A 38–45 D2/S/B coordinate unfinished scope and redesign case → typical responsibility not release rights.
+3. B 47–51 D2/S/B keep precise build/data and select evidence → method and testing knowledge benefits.
+4. B 34–36,49–54 D2/S/B observed unexpected fee → make useful neutral report and validate need/impact, no blame.
+5. B 47–56 D3/S/I screens not known same build/time → verify comparability, not infer bias.
+6. B 51–56 D3/S/I explicit confirmation-selective behavior → find disconfirming evidence; distinct from comparability.
+7. C 73–75 D1/S/B roles use same basis and different strengths → collaboration, not everyone does everything.
+8. C 69–75 D1/S/B cooperative team also has independent review → shared ownership retains expertise/independence.
+9. D 58–69 D2/S/B peer not coauthor vs creator → level by relation not seniority.
+10. D 58–69 D3/S/I other-team person coauthored rule, not build → independence by exact object.
+11. D 62–71 D2/S/B other team same company vs outside → levels don't imply authority or defect count.
+12. D 60–75 D4/S/I critical change with time/access limits supplied → balance internal insight and independent view, not maximization.
+
+Overlap checks: objective/criterion (L01) vs missed target/limits (L04); evidence and causal claims (L03) vs versioned links/denominators (L06) vs reporting judgment (L07); P6 explanation (L04) vs actual change to activities (L05); work group (L05) vs artifact (L06) vs responsibilities (L07). Scope/context/build/rule/time/authorship/denominator supplied where needed. No ISTQB item copying, B24 memory, ungrounded best action or false single answer. Recommend extant seven LESSON_QUIZ + one MODULE_QUIZ default 5/10, one eligible per published lesson under current rule after publication only; no per-attempt LO guarantee and no eligibility now. No new status fields, version from existing contract, no runtime/sampler/general quiz change; Draft bank validated and not published/imported. Await R0 independent QA before authoring.
