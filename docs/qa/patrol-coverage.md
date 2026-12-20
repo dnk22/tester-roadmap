@@ -8,7 +8,7 @@ Operational branch qa/patrol; Mít sole writer. Inventory derived from actual so
 | --- | --- | --- | ---: | --- | --- | --- | --- |
 | FT-01-01 | Application Shell / Homepage | / (HomePage) | 0 | — | — | UNTESTED | v2 actual assessment pending |
 | FT-01-02 | Application Shell / Header / sidebar / navigation / mobile drawer | SiteHeader, ShellFrame, ContentToolbar | 0 | — | — | UNTESTED | v2 actual assessment pending |
-| FT-01-03 | Application Shell / Search | HeaderSearch | 1 | 2026-12-20 QA-PATROL 06:00 ICT | `74ea73948ab497c43218e6327618b95c69e903bd` | PARTIAL | Guest VI: Ctrl+K, Tab and Enter opened the intended lesson; Escape from button-opened search restored focus; English search messages persisted (QA-0002). |
+| FT-01-03 | Application Shell / Search | HeaderSearch | 1 | 2026-12-20 QA-PATROL 06:00 ICT | `74ea73948ab497c43218e6327618b95c69e903bd` | RETEST_REQUIRED | Guest VI: Ctrl+K, Tab and Enter opened the intended lesson; Escape from button-opened search restored focus; English search messages persisted (QA-0002); [PR #72](https://github.com/dnk22/tester-roadmap/pull/72) integrated, independent VI/EN retest pending. |
 | FT-01-04 | Application Shell / Account popup / locale / theme | AccountButton, LanguageSelector, ThemeSelector | 0 | — | — | UNTESTED | v2 actual assessment pending |
 | FT-01-05 | Application Shell / Not Found / recovery | /404/ (NotFoundPage) | 0 | — | — | UNTESTED | v2 actual assessment pending |
 | FT-02-01 | Learning / Learning overview / topic / chapter | /learn/... (CanonicalLearningPage, LearnLanding, LearningOverview) | 3 | 2026-12-19 QA-PATROL 18:00 ICT | `7616115de1d22a9314855b394b59186469661b11` | PARTIAL | Guest VI: Learn → Nền tảng CNTT và phần mềm → N08 Draft. |
