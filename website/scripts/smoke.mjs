@@ -238,7 +238,7 @@ async function assertColdSearchFocus(variant) {
       window.requestIdleCallback = (callback, options) => {
         if (!held) return schedule(callback, options);
         const id = --nextId;
-        pending.set(id, () => schedule(callback, options));
+        pending.set(id, callback);
         return id;
       };
       window.cancelIdleCallback = (id) => {
@@ -247,8 +247,12 @@ async function assertColdSearchFocus(variant) {
       };
       window.releaseSearchIdleForSmoke = () => {
         held = false;
-        for (const enqueue of pending.values()) enqueue();
+        const callbacks = Array.from(pending.values());
         pending.clear();
+        // Release the held work even when Chromium doesn't schedule idle time.
+        const deadline = { didTimeout: false, timeRemaining: () => 50 };
+        for (const callback of callbacks) callback(deadline);
+        return callbacks.length;
       };
     });
     await page.goto(origin + variant.prefix + "/learn/");
@@ -266,7 +270,10 @@ async function assertColdSearchFocus(variant) {
       await page.keyboard.press("Escape");
       await dialog.waitFor({ state: "hidden" });
     }
-    await page.evaluate(() => window.releaseSearchIdleForSmoke());
+    const released = await page.evaluate(() =>
+      window.releaseSearchIdleForSmoke(),
+    );
+    assert.ok(released > 0, "Release queued idle callbacks");
     await input.waitFor({ state: "attached" });
     if (closeEarly) {
       assert.equal(await dialog.isVisible(), false);
