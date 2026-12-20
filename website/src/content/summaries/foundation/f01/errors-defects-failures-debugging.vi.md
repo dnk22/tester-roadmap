@@ -8,18 +8,32 @@ locale: "vi"
 version: 1
 ---
 
-**Lúc kiểm B24:** AC-01 v1, giỏ 200.000 ₫, G10 hợp lệ giảm 10%, không phí/thuế/ưu đãi khác. Expected 180.000, actual 190.000 (+10.000). Đây là failure trong điều kiện đã biết; 190.000 phù hợp với 5% nhưng chưa chứng minh cấu hình.
+## Điều đã thấy trên B24
 
-**Sau điều tra:** đúng cấu hình B24 là 5%; chỉ đổi mức đó về 10% trong lượt đối chiếu cho tổng 180.000. Người nhập đọc nhầm bảng nháp, checklist dẫn tới nháp và thiếu bước xác định rule có hiệu lực.
+Bạn kiểm một giỏ giả lập trên **build B24**, tức bản phần mềm B24. Tiêu chí `AC-01 v1` quy định giỏ **200.000 ₫**, mã **G10** hợp lệ giảm **10%**, không có phí, thuế hay ưu đãi khác. Giảm **20.000 ₫** nên **kết quả mong đợi (expected result)** là **180.000 ₫**. Sau khi nhập mã, màn hình hiện **190.000 ₫**. Đây là **kết quả thực tế (actual result)**, cao hơn kỳ vọng **10.000 ₫**. Kỳ vọng đến từ phiên bản tiêu chí đã thống nhất, không đến từ tên mã hay số ứng dụng đang hiện.
 
-- **Error (sai sót con người):** đọc nhầm bảng nháp. **Defect (khiếm khuyết sản phẩm công việc):** cấu hình 5% thay vì 10%.
-- **Failure (sự cố lúc chạy):** G10 hợp lệ hiện 190.000 thay vì 180.000. **Root cause (nguyên nhân gốc) đã xác minh trong ví dụ:** danh sách kiểm tra trỏ tới bảng nháp và thiếu bước nhận diện bản có hiệu lực, tạo điều kiện dùng nhầm.
+Trong điều kiện đã biết, đây là **sự cố lúc chạy (failure)**: hành vi khác yêu cầu, dù ứng dụng không sập. Tính ngược từ số tiền chỉ cho biết khoản giảm tương đương 5%. Cấu hình sai tỷ lệ, áp nhầm khoản giảm cố định 10.000 ₫ hoặc hiện tổng từ lượt trước đều có thể cho số đó. Ghi bản chạy, tiêu chí, dữ liệu, thao tác, kỳ vọng và quan sát để người khác biết cần điều tra gì. Chưa có căn cứ nói cấu hình sai 5% hay quy trách nhiệm cho người nhập liệu.
 
-Mối liên hệ **có điều kiện**: giỏ không mã có thể đúng mà cấu hình G10 vẫn sai. Hai điều khoản chính thức mâu thuẫn là defect tìm được không cần phần mềm chạy.
+## Điều tra bổ sung được gì?
 
-Môi trường cũng có thể góp phần gây failure. Ví dụ giả lập: tra cứu vé phải có kết quả trong tối đa **5 giây**, kể cả với độ trễ mạng thử **200 mili giây**. Cùng build, dữ liệu và thao tác, lượt mạng thông thường mất **2 giây**, còn lượt ở đúng độ trễ 200 mili giây mất **7 giây**. Lượt 7 giây vi phạm yêu cầu trong điều kiện hợp lệ; chưa xác định khiếm khuyết ở đâu hay nguyên nhân chính xác. Nếu chưa rõ build hoặc kết quả mong đợi, hay điều kiện nằm ngoài phạm vi tiêu chí, ghi điểm bất thường và làm rõ trước khi kết luận.
+Kiểm cấu hình thực sự dùng trên B24, đội thấy G10 đặt **5%** thay vì **10%**. Đây là **khiếm khuyết (defect, còn gọi là bug hoặc fault)**: chỗ sai trong sản phẩm công việc, ở đây là cấu hình. Để đối chiếu với số tiền sai, đội giữ nguyên B24, giỏ, mã và các điều kiện khác; chỉ thay tỷ lệ G10 từ 5% về 10%. Tổng trở lại 180.000 ₫. Kết quả thay đổi theo dự kiến khi chỉ đổi một yếu tố củng cố liên hệ giữa cấu hình và hành vi trong trường hợp này, không chứng minh mọi luồng giảm giá đều đúng.
 
-Testing đánh giá và làm lộ vấn đề; debugging tìm và sửa khiếm khuyết. Sau thay đổi, confirmation kiểm G10 với kết quả mong đợi 180.000 trên bản đã sửa; regression kiểm mã hết hạn (AC-02 v1) và giỏ không mã, đều mong đợi 200.000 trong điều kiện còn lại tương đương. Ca xác nhận đạt không thay cho hồi quy.
+Hồ sơ sau đó xác nhận người thao tác đọc nhầm bảng nháp. Đó là **sai sót của con người (error)**, không phải chữ hiện trên thông báo của ứng dụng. Danh sách kiểm tra trỏ tới bảng nháp và thiếu bước nhận diện quy tắc có hiệu lực. Hai điểm tạo điều kiện dùng nhầm là **nguyên nhân gốc (root cause)** đã xác minh trong ví dụ, không thể suy ra từ 190.000 ₫. Sửa tỷ lệ xử lý khiếm khuyết trước mắt; sửa cách chỉ tới và kiểm bảng hiệu lực giảm nguy cơ lặp lại. Điều tra tìm điều kiện góp phần gây lỗi, không tìm người để quy trách nhiệm.
+
+Giỏ không nhập mã vẫn có thể hiện đúng 200.000 ₫ vì không dùng cấu hình G10. Ca đó đạt không bác bỏ khiếm khuyết ở G10. Khiếm khuyết cũng có thể nằm trong yêu cầu, thiết kế, mã hoặc tài liệu dùng để kiểm. Hai điều khoản chính thức mâu thuẫn là khiếm khuyết có thể tìm bằng review, không cần làm một bản chạy biểu hiện sai.
+
+## Điều kiện thử quyết định kết luận nào có căn cứ
+
+Yêu cầu tra cứu vé là tối đa **5 giây**, kể cả tại độ trễ mạng thử **200 mili giây**. Cùng bản, dữ liệu và thao tác: mạng thường trả sau 2 giây, tại 200 mili giây trả sau 7 giây. Lượt 7 giây không đạt vì điều kiện đó nằm trong yêu cầu. Môi trường có thể góp phần làm xuất hiện failure, nhưng phép so chưa chỉ ra nơi có khiếm khuyết hay nguyên nhân chính xác. Nếu đo ngoài phạm vi tiêu chí, chưa rõ build hoặc thiếu kỳ vọng tin cậy, ghi **điểm bất thường (anomaly)** và làm rõ trước khi kết luận.
+
+Ví dụ chuyển giao: biên nhận thuê xe đạp ghi 0 ₫. Nếu chưa biết chuyến miễn phí để thử hay có tính tiền, biên nhận chỉ cho biết số đang hiện. Đối chiếu đúng bản, loại chuyến và quy tắc giá có hiệu lực. Nếu đó là chuyến phải thu tiền và điều kiện đều phù hợp, 0 ₫ là hành vi không đáp ứng yêu cầu; nguyên nhân vẫn cần điều tra. Không phải đợi rõ nguyên nhân mới báo sai lệch có căn cứ.
+
+## Gỡ lỗi xong, kiểm lại trên bản nào?
+
+Kiểm thử đánh giá, làm lộ failure hoặc tìm khiếm khuyết trực tiếp. **Gỡ lỗi (debugging)** tìm và xử lý khiếm khuyết; với failure lúc chạy, thường cần tái hiện, chẩn đoán và sửa. Một người có thể làm cả hai: phân biệt theo mục đích, không theo chức danh.
+
+- **Kiểm thử xác nhận (confirmation testing):** Trên bản thực sự chứa thay đổi, ghi đúng mã bản rồi chạy tình huống gốc `AC-01 v1`: giỏ 200.000 ₫, G10 hợp lệ, không khoản khác, kỳ vọng 180.000 ₫. Lượt đổi tạm cấu hình để điều tra B24 không thay cho lượt xác nhận ở bản có sửa chính thức.
+- **Kiểm thử hồi quy (regression testing):** Trên bản đã sửa, kiểm hành vi liên quan có bị ảnh hưởng không. Với cùng tiền hàng và các điều kiện còn lại, mã hết hạn theo `AC-02 v1` hoặc không dùng mã đều không được giảm; kỳ vọng 200.000 ₫. Lượt G10 đúng 180.000 ₫ không nói được hai hành vi này còn đúng không. Đây là kế hoạch kiểm, không phải các lượt đã đạt.
 
 ## Tài liệu tham khảo
 
