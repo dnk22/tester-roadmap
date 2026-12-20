@@ -1,8 +1,35 @@
-# F01.07 — CP-04 draft
+---
+kind: "lesson"
+id: "foundation-f01-test-roles-skills-independence"
+slug: "test-roles-skills-independence"
+title: "Vai trò, kỹ năng và tính độc lập trong kiểm thử"
+description: "So sánh trách nhiệm, kỹ năng và bốn mức độc lập để phối hợp phù hợp với bối cảnh."
+order: 7
+moduleId: "foundation-f01"
+version: 1
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "ISTQB CTFL v4.0.1, Chương 1 (từ trang 21)"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=21"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-20"
+---
 
-## Lesson draft
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
-Sau bài này, bạn có thể phân biệt hai nhóm trách nhiệm, giải thích kỹ năng nào giúp tạo và truyền đạt bằng chứng, rồi so sánh bốn mức độc lập để chọn cách phối hợp thích hợp.
+<LearningBlock kind="objectives" locale="vi" id="f01-07-objectives">
+
+- Phân biệt hai nhóm trách nhiệm kiểm thử.
+- Giải thích kỹ năng nào giúp tạo và truyền đạt bằng chứng.
+- So sánh bốn mức độc lập và chọn cách phối hợp phù hợp.
+
+</LearningBlock>
 
 ## Báo con số, chưa báo nguyên nhân
 
@@ -10,10 +37,10 @@ Bạn vừa kiểm giỏ trên B24. “Dev đặt nhầm mã xuống 5% rồi”
 
 ## Đang làm việc gì?
 
-| Nhóm | Việc điển hình |
-| --- | --- |
+| Nhóm                                        | Việc điển hình                                                                                                                                                   |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Quản lý kiểm thử (test management role)** | Lập kế hoạch, theo dõi, điều chỉnh, hoàn tất: đội cần chứng cứ nào, ưu tiên gì, tiến độ lệch không, còn rủi ro nào? Đổi thứ tự vì thiếu mã hết hạn là điều phối. |
-| **Thực hiện kiểm thử (testing role)** | Phân tích, thiết kế, chuẩn bị, thực thi: kiểm hành vi nào, bằng dữ liệu và cách nào, quan sát gì? Tính expected từ AC, dựng giỏ và chạy G10 là thực hiện. |
+| **Thực hiện kiểm thử (testing role)**       | Phân tích, thiết kế, chuẩn bị, thực thi: kiểm hành vi nào, bằng dữ liệu và cách nào, quan sát gì? Tính expected từ AC, dựng giỏ và chạy G10 là thực hiện.        |
 
 Cùng một người có thể ghi sai lệch rồi cùng đội điều chỉnh thứ tự lượt sau. Hai nhóm trách nhiệm không quyết định chức danh, năng lực hay quyền phát hành.
 
@@ -32,12 +59,12 @@ Cùng một người có thể ghi sai lệch rồi cùng đội điều chỉnh
 
 **Tính độc lập (test independence)** xét quan hệ với **tác giả của chính đối tượng đang kiểm**. Với phần mềm đổi ca do một nhóm phát triển:
 
-| Người kiểm | Mức và góc nhìn |
-| --- | --- |
-| Người viết tự kiểm | Không độc lập, hiểu chỗ vừa sửa và phản hồi nhanh, dễ lặp giả định. |
-| Đồng đội không đồng tác giả | Một phần; biết bối cảnh, có thể thử thêm hai ca chồng giờ. |
+| Người kiểm                                 | Mức và góc nhìn                                                                       |
+| ------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Người viết tự kiểm                         | Không độc lập, hiểu chỗ vừa sửa và phản hồi nhanh, dễ lặp giả định.                   |
+| Đồng đội không đồng tác giả                | Một phần; biết bối cảnh, có thể thử thêm hai ca chồng giờ.                            |
 | Nhóm khác cùng tổ chức, không đồng tác giả | Cao; người vận hành có thể kiểm luồng bàn giao nhưng cần đúng rule, dữ liệu và build. |
-| Người ngoài tổ chức không đồng tác giả | Rất cao; thêm góc tách biệt nếu có lý do/obligation và đủ quyền, thời gian, context. |
+| Người ngoài tổ chức không đồng tác giả     | Rất cao; thêm góc tách biệt nếu có lý do/obligation và đủ quyền, thời gian, context.  |
 
 Nếu nhóm vận hành **đồng soạn quy tắc bàn giao** và đang đọc soát chính rule đó, họ là đồng tác giả của đối tượng đang review. Đổi đối tượng, xét lại mức độc lập. Không dùng phần trăm, số lỗi, test level hay quyền ký để gán mức.
 
@@ -47,22 +74,8 @@ Giữ tự kiểm để phản hồi nhanh, peer thử xung đột, người v�
 
 **Cách tiếp cận cả đội (whole-team approach)** huy động người có kỹ năng phù hợp và cùng chịu trách nhiệm về chất lượng. Không gian chung vật lý hoặc trực tuyến cho thấy cùng AC/evidence để hỏi nhanh và truyền kỹ năng. Tester cùng nghiệp vụ làm rõ ca sau phải thấy người phụ trách nào, cùng dev chọn điều kiện/cách kiểm, và giữ lượt đánh giá độc lập nơi bối cảnh cần. Cộng tác không làm chuyên môn hay độc lập biến mất.
 
-## Ghi nhớ
+<LearningBlock kind="takeaways" locale="vi" id="f01-07-takeaways">
 
 Hỏi “đang làm việc gì?” và “độc lập với tác giả của đối tượng nào?”. Dùng kỹ năng để tạo và truyền đạt evidence; chọn mức độc lập theo bối cảnh và chi phí, giữ tự kiểm có ích. Từ mục tiêu đến quyết định, nói rõ điều đã kiểm, điều đã thấy, điều còn thiếu.
 
-- [ISTQB CTFL v4.0.1, §1.4.5–1.5.3 (tr. 21–23)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=21)
-
-## Standalone Summary draft
-
-**Hai nhóm trách nhiệm:** quản lý kiểm thử thiên về plan/theo dõi/điều chỉnh/hoàn tất, như đổi lịch khi thiếu dữ liệu; thực hiện kiểm thử thiên về analysis/design/setup/run, như tính expected và thử G10. Một người có thể kiêm; không suy thẩm quyền release từ tên vai trò.
-
-**Kỹ năng gắn với việc thật:** chọn evidence phù hợp (kiến thức testing), giữ build/dữ liệu (tỉ mỉ và phương pháp), xác nhận AC (giao tiếp/cộng tác), tìm chứng cứ bác giả thuyết (phản biện/sáng tạo), phân biệt mốc/build hai màn (kỹ thuật), hiểu hậu quả thu quá tiền hay thiếu bàn giao (nghiệp vụ).
-
-**Báo trước điều tra:** B24, giỏ 200.000 ₫ không phí/thuế/ưu đãi khác, G10 hợp lệ. AC-01 v1 giảm 10%, expected 180.000, actual 190.000. Chưa rõ nguyên nhân, cần đối chiếu rule hiệu lực. Phép tính tương thích 5%, không xác nhận cấu hình hay trách nhiệm. Thiên kiến xác nhận có thể gặp ở mọi bên.
-
-**Độc lập tương đối với tác giả của đối tượng:** tự kiểm (không), đồng đội không đồng tác giả (một phần), nhóm khác cùng tổ chức (cao), ngoài tổ chức (rất cao), với giả định họ chưa tạo đối tượng. Nếu vận hành đồng soạn rule và review chính rule, không coi cao chỉ do khác nhóm. Tác giả nhanh/hiểu sâu; người khác có góc nhìn để đặt câu hỏi nhưng có thể thiếu context, gây trì hoãn hoặc đẩy trách nhiệm. Không có % hay hứa tìm được nhiều lỗi hơn.
-
-**Whole-team** huy động người đủ năng lực, chia sẻ kỹ năng và chất lượng, giữ căn cứ chung; tester có thể làm rõ tiêu chí với nghiệp vụ, thống nhất cách kiểm với dev và vẫn giữ độc lập khi cần. Không bỏ chuyên gia hoặc cách ly người kiểm.
-
-- [ISTQB CTFL v4.0.1, §1.4.5–1.5.3 (tr. 21–23)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=21)
+</LearningBlock>

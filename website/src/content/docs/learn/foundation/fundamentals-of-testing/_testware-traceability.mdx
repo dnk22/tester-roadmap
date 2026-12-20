@@ -1,8 +1,43 @@
-# F01.06 — CP-04 draft
+---
+kind: "lesson"
+id: "foundation-f01-testware-traceability"
+slug: "testware-traceability"
+title: "Sản phẩm công việc kiểm thử và khả năng truy vết"
+description: "Đọc ngược kết quả về căn cứ và đọc xuôi yêu cầu thay đổi đến phần cần kiểm lại."
+order: 6
+moduleId: "foundation-f01"
+version: 1
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "ISTQB CTFL v4.0.1, Chương 1 (từ trang 20)"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=20"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-20"
+  - title: "IREB CPRE Glossary: Traceability"
+    url: "https://cpre.ireb.org/en/downloads-and-resources/glossary"
+    provider: "IREB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-20"
+---
 
-## Lesson draft
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
-Sau bài này, bạn có thể phân biệt các sản phẩm công việc theo mục đích, đọc ngược một kết quả về căn cứ và đọc xuôi từ yêu cầu thay đổi đến bằng chứng cần xem lại, giải thích vì sao có ca, đã chạy và đạt là ba phép đếm khác nhau.
+<LearningBlock kind="objectives" locale="vi" id="f01-06-objectives">
+
+- Phân biệt sản phẩm công việc theo mục đích.
+- Đọc ngược kết quả về căn cứ và đọc xuôi từ yêu cầu thay đổi đến chứng cứ cần xem lại.
+- Giải thích vì sao có ca, đã chạy và đạt là các phép đếm khác nhau.
+
+</LearningBlock>
 
 ## 190.000 ₫ là đúng hay sai?
 
@@ -18,26 +53,26 @@ Từ AC-01 rút **điều kiện kiểm thử (test condition)** COND-01: tính 
 
 **Sản phẩm công việc kiểm thử (testware)** là đầu ra do các hoạt động kiểm thử tạo, không chỉ danh sách ca và không phải mọi input; việc dùng AC có sẵn không tự biến nó thành testware.
 
-| Hoạt động | Sản phẩm và công dụng |
-| --- | --- |
-| Lập kế hoạch | Kế hoạch, lịch, rủi ro, tiêu chí sẵn sàng/kết thúc, thống nhất việc cần đạt. |
-| Theo dõi và điều chỉnh | Tình trạng thật và quyết định đổi việc vì thiếu mã hết hạn. |
-| Phân tích | Điều kiện ưu tiên và thiếu sót trong căn cứ, để biết kiểm hoặc làm rõ gì. |
-| Thiết kế | Ca, charter, mục đo bao phủ, yêu cầu dữ liệu/môi trường để biết cách kiểm. |
-| Chuẩn bị triển khai | Thủ tục, bộ ca, dữ liệu đã dựng, lịch và thiết lập chạy được; có thể dành cho người chạy hoặc thể hiện trong phép tự động. |
-| Thực thi | Log, kết quả và sai lệch, tách đã làm, đã thấy, kết luận. |
-| Hoàn tất | Báo cáo, hồ sơ bàn giao, phần mở và việc cải thiện. |
+| Hoạt động              | Sản phẩm và công dụng                                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Lập kế hoạch           | Kế hoạch, lịch, rủi ro, tiêu chí sẵn sàng/kết thúc, thống nhất việc cần đạt.                                               |
+| Theo dõi và điều chỉnh | Tình trạng thật và quyết định đổi việc vì thiếu mã hết hạn.                                                                |
+| Phân tích              | Điều kiện ưu tiên và thiếu sót trong căn cứ, để biết kiểm hoặc làm rõ gì.                                                  |
+| Thiết kế               | Ca, charter, mục đo bao phủ, yêu cầu dữ liệu/môi trường để biết cách kiểm.                                                 |
+| Chuẩn bị triển khai    | Thủ tục, bộ ca, dữ liệu đã dựng, lịch và thiết lập chạy được; có thể dành cho người chạy hoặc thể hiện trong phép tự động. |
+| Thực thi               | Log, kết quả và sai lệch, tách đã làm, đã thấy, kết luận.                                                                  |
+| Hoàn tất               | Báo cáo, hồ sơ bàn giao, phần mở và việc cải thiện.                                                                        |
 
-App đặt phòng: “cần lịch đã có khách” là yêu cầu dữ liệu; lịch giả lập P07 đã tạo đúng trạng thái là dữ liệu sẵn (*fixture*). “Mở P07, thử đổi giờ, hoàn nguyên lịch” là thủ tục; bộ ca đổi và hủy giờ là cách gom ca. Có thể ghi cả bốn trong một chỗ, tên tệp không đổi mục đích.
+App đặt phòng: “cần lịch đã có khách” là yêu cầu dữ liệu; lịch giả lập P07 đã tạo đúng trạng thái là dữ liệu sẵn (_fixture_). “Mở P07, thử đổi giờ, hoàn nguyên lịch” là thủ tục; bộ ca đổi và hủy giờ là cách gom ca. Có thể ghi cả bốn trong một chỗ, tên tệp không đổi mục đích.
 
 ## Đọc ngược kết quả, đọc xuôi thay đổi
 
 **Truy vết (traceability)** là liên kết có chủ đích các mục căn cứ, điều kiện, ca, lượt và phát hiện. Mã giúp tìm đường, không phải mẫu bắt buộc.
 
-| Căn cứ và điều kiện | Ca và kỳ vọng | Lượt và phát hiện |
-| --- | --- | --- |
-| AC-01 v1: G10 hợp lệ giảm 10%; COND-01 mã hợp lệ | TC-01: 180.000 ₫ | RUN-01, B24: 190.000 ₫, Fail; sai lệch OBS-01 |
-| AC-02 v1: hết hạn không giảm; COND-02 mã hết hạn | TC-02: 200.000 ₫ | Chưa chạy vì thiếu mã, không có kết quả |
+| Căn cứ và điều kiện                              | Ca, kỳ vọng, lượt và phát hiện                                  |
+| ------------------------------------------------ | --------------------------------------------------------------- |
+| AC-01 v1: G10 hợp lệ giảm 10%; COND-01 mã hợp lệ | TC-01: 180.000 ₫. RUN-01, B24: 190.000 ₫, Fail; sai lệch OBS-01 |
+| AC-02 v1: hết hạn không giảm; COND-02 mã hết hạn | TC-02: 200.000 ₫. Chưa chạy vì thiếu mã, không có kết quả       |
 
 Đọc ngược từ OBS-01 tới RUN-01 để biết build và actual, tới TC-01 để biết setup/expected, về AC-01 v1 để biết vì sao so 180.000. Chỉ khi xác minh cấu hình B24 5% thay vì 10% mới gắn BUG-01; link không xác minh thay sự điều tra. Đọc xuôi khi **AC-01 v2** đổi mức giảm thành 15%: cùng giỏ giảm 30.000, expected **170.000 ₫**. Rà condition, case, dữ liệu và evidence cho v2, giữ RUN-01 làm lịch sử B24/v1, không sửa expected cũ. AC-02 không mặc nhiên thay đổi theo.
 
@@ -54,28 +89,8 @@ Một rule có thể cần nhiều ca ở nhiều trạng thái, một ca có th
 
 Liên kết giúp tìm điểm còn thiếu, đánh giá thay đổi và rủi ro, làm báo cáo/đối chiếu hồ sơ khi có yêu cầu. Nó không chứng nhận chất lượng hoặc tuân thủ; người quyết định vẫn phải đọc điều kiện và phiên bản của evidence. Sang bài sau, dùng đúng căn cứ và sự sai khác để trao đổi, không quy kết trước.
 
-- [ISTQB CTFL v4.0.1 §1.4.3–1.4.4 (tr.20–21)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=20)
-- [IREB CPRE Glossary: Traceability](https://cpre.ireb.org/en/downloads-and-resources/glossary)
+<LearningBlock kind="takeaways" locale="vi" id="f01-06-takeaways">
 
-## Standalone Summary draft
+Căn cứ trả lời “so với gì”, đối tượng trả lời “đánh giá cái gì”, còn testware cho biết phép kiểm được chuẩn bị và thực hiện ra sao. Đọc ngược để hiểu kết quả; đọc xuôi để biết việc cần xem lại khi yêu cầu đổi. Nói rõ đang đếm liên kết, lượt đã chạy hay kết quả đạt.
 
-**Object** là thứ đánh giá; **basis** là căn cứ để chọn điều cần kiểm và đối chiếu kỳ vọng. AC là basis khi kiểm B24, nhưng là object khi review chính AC. **Testware** là sản phẩm công việc do kiểm thử tạo ra, không phải mọi đầu vào.
-
-- Lập kế hoạch: kế hoạch/lịch/rủi ro/tiêu chí. Theo dõi và điều chỉnh: tình trạng/quyết định. Phân tích: condition là điều cần kiểm, ví dụ mã hợp lệ; ghi chỗ thiếu căn cứ.
-- Thiết kế: case thành setup, thao tác và expected; có charter, item, yêu cầu dữ liệu/môi trường. “Cần giỏ 200.000 và mã hết hạn” chưa phải dữ liệu dùng được.
-- Chuẩn bị: fixture đã dựng, thủ tục, bộ ca, môi trường. Giỏ đã nạp với G10 còn hiệu lực không thay mã hết hạn. Mở/áp/ghi/xóa để hoàn nguyên là thủ tục; “Mã giảm giá” gom hai ca là suite.
-- Thực thi: log giữ lượt và số thấy, result ghi so sánh/kết luận. Hoàn tất: report, evidence thiếu, hồ sơ bàn giao/cải tiến. Có thể cùng một hồ sơ.
-
-## Hai dòng B24
-
-Cùng giỏ 200.000 ₫, không phí, thuế hay ưu đãi khác.
-
-| Basis/điều kiện | Ca và kết quả |
-| --- | --- |
-| AC-01 v1 G10 hợp lệ giảm 10%, COND-01 mã hợp lệ | TC-01 expected 180.000, RUN-01 actual 190.000 Fail, OBS-01; BUG-01 chỉ khi xác minh cấu hình 5% thay vì 10%. |
-| AC-02 v1 mã hết hạn không giảm, COND-02 mã hết hạn | TC-02 expected 200.000; chưa chạy vì thiếu mã, không có result. |
-
-**Traceability** giúp đọc ngược từ OBS đến lượt/ca/AC đúng version. Đọc xuôi AC-01 v2 đổi mức giảm thành 15%: expected 170.000, rà condition/case/data/lượt, giữ lịch sử v1. Thiếu link không tự chứng minh app sai. Ba tập: 2/2 AC được liên kết; 1/2 ca chạy; 0/1 ca chạy đạt. Nếu hai AC là tập mục và một ca exercise đúng mục của nó, 1/2 item được kiểm dù ca đó fail. Bao phủ không là tỷ lệ đạt.
-
-- [ISTQB CTFL v4.0.1 §1.4.3–1.4.4](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=20)
-- [IREB CPRE Glossary: Traceability](https://cpre.ireb.org/en/downloads-and-resources/glossary)
+</LearningBlock>

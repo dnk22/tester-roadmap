@@ -1,14 +1,40 @@
-# F01.05 — CP-04 draft
+---
+kind: "lesson"
+id: "foundation-f01-test-process-activities"
+slug: "test-process-activities"
+title: "Quy trình và hoạt động kiểm thử"
+description: "Phân biệt bảy nhóm việc và cách điều chỉnh khi dữ liệu hay yêu cầu thay đổi."
+order: 5
+moduleId: "foundation-f01"
+version: 1
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "ISTQB CTFL v4.0.1, Chương 1 (từ trang 18)"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=18"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-20"
+---
 
-## Lesson draft
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
-Sau bài này, bạn có thể phân biệt mục đích, việc làm và đầu ra của bảy nhóm hoạt động kiểm thử; giải thích vì sao chúng có thể song song hoặc quay lại, và nêu một lựa chọn thay đổi theo bối cảnh.
+<LearningBlock kind="objectives" locale="vi" id="f01-05-objectives">
+
+- Phân biệt mục đích, việc làm và đầu ra của bảy nhóm hoạt động kiểm thử.
+- Giải thích vì sao các hoạt động có thể song song hoặc quay lại, và cách bối cảnh làm thay đổi công việc.
+
+</LearningBlock>
 
 ## Từ quy tắc giảm giá đến việc có thể chạy
 
 Đội cửa hàng muốn biết bản phần mềm **B24** tính tổng đúng không. “Kiểm tính tiền” chưa đủ để giao người chạy: cần biết xem hành vi nào, dựa vào quy tắc nào, lấy dữ liệu ở đâu và giữ bằng chứng gì. Các nhóm việc nối những câu hỏi đó thành **quy trình kiểm thử (test process)**. Nó nằm trong vòng đời phát triển phần mềm (SDLC): nhóm có thể đọc yêu cầu khi tính năng đang được thiết kế, chuẩn bị ca trước có bản chạy, rồi dùng kết quả để điều chỉnh việc tiếp theo.
 
-Trong ví dụ giả lập, *build* là bản phần mềm cụ thể. Hai tiêu chí chấp nhận (*acceptance criteria*, **AC**) cho cùng giỏ 200.000 ₫ không phí, thuế hay ưu đãi khác: **AC-01 v1** yêu cầu G10 còn hiệu lực giảm 10%; **AC-02 v1** yêu cầu mã hết hạn không làm giảm tổng tiền.
+Trong ví dụ giả lập, _build_ là bản phần mềm cụ thể. Hai tiêu chí chấp nhận (_acceptance criteria_, **AC**) cho cùng giỏ 200.000 ₫ không phí, thuế hay ưu đãi khác: **AC-01 v1** yêu cầu G10 còn hiệu lực giảm 10%; **AC-02 v1** yêu cầu mã hết hạn không làm giảm tổng tiền.
 
 ### Lập kế hoạch: bằng chứng nào cần có ở mốc này?
 
@@ -40,26 +66,8 @@ Nếu nghiệp vụ cần biết luồng nào còn nguy cơ thu sai, “1 fail, 
 
 Ở app đổi ca, “báo ngay” chưa nêu ai nhận và bao lâu. Phân tích làm rõ người nhận và khoảng thời gian với nghiệp vụ; thiết kế chọn thao tác, điểm bắt đầu và nơi quan sát. Chuẩn bị dữ liệu/lịch rồi chạy theo tiêu chí đã thống nhất. Nếu trùng lịch sử dụng môi trường, ghi nhận xung đột là theo dõi; dời phiên là điều chỉnh. Không kết luận “trễ” nếu chưa có mốc đo.
 
-## Ghi nhớ
+<LearningBlock kind="takeaways" locale="vi" id="f01-05-takeaways">
 
 Lập kế hoạch chọn đích. Phân tích chọn kiểm gì; thiết kế chọn cách kiểm/kỳ vọng; chuẩn bị làm phép kiểm chạy được; thực thi tạo bằng chứng. Theo dõi và điều chỉnh xuyên suốt; hoàn tất báo rõ kết quả, việc còn mở và bài học. Bài sau dùng sản phẩm công việc để đọc ngược một kết quả về tiêu chí ban đầu.
 
-- [ISTQB CTFL v4.0.1, §1.4–1.4.2 (tr. 18–20)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=18)
-
-## Standalone Summary draft
-
-**Quy trình kiểm thử (test process)** là các nhóm việc tạo/dùng bằng chứng trong vòng đời phát triển. Có phụ thuộc nhưng có thể lặp/song song, không phải bảy cổng bắt buộc. Ví dụ B24 là bản cửa hàng, giỏ 200.000 ₫ không phí/thuế/ưu đãi khác. AC-01 v1 yêu cầu G10 hợp lệ giảm 10%; AC-02 v1 yêu cầu mã hết hạn không giảm.
-
-| Nhóm | Việc và đầu ra trong ví dụ |
-| --- | --- |
-| Lập kế hoạch | Chọn kiểm cả hai AC, lịch và evidence cần giữ theo mục tiêu/ràng buộc. |
-| Theo dõi và điều chỉnh | Phát hiện lệch vì thiếu mã hết hạn là theo dõi; chạy G10 trước và giao chuẩn bị mã là điều chỉnh. Xuyên suốt. |
-| Phân tích | Chọn hai điều kiện mã hợp lệ/hết hạn, làm rõ rule và khả năng quan sát. |
-| Thiết kế | Chọn giỏ, trạng thái mã, kỳ vọng 180.000 hoặc 200.000 và yêu cầu môi trường; chưa tạo dữ liệu. |
-| Chuẩn bị triển khai | Nạp giỏ, chuẩn bị mã/thủ tục/nhóm ca, xác nhận B24. G10 sẵn; thiếu mã hết hạn. |
-| Thực thi | G10 ra 190.000 vs 180.000, không đạt. Mã hết hạn chưa chạy, không gán kết quả. |
-| Hoàn tất | Báo sai lệch và bằng chứng thiếu, giữ/bàn giao hồ sơ, khôi phục khi cần, kiểm dữ liệu sớm hơn lần sau. Không tự quyết phát hành. |
-
-Thiếu mã thì tiếp tục chuẩn bị khi ca kia chạy; rule đổi thì xác nhận lại điều kiện và tính expected mới trước khi chuẩn bị, không đổi lịch sử. Môi trường dùng chung có thể buộc chia phiên và ưu tiên theo hậu quả. Đồng bộ hai màn cần mốc/build ở cả hai. Người quyết định cần biết **rule nào còn rủi ro**, không chỉ số kết quả.
-
-- [ISTQB CTFL v4.0.1, §1.4–1.4.2 (tr. 18–20)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=18)
+</LearningBlock>

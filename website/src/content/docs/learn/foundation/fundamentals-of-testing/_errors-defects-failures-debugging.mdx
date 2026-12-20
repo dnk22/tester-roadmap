@@ -1,10 +1,43 @@
-# F01.03 — CP-04 draft
+---
+kind: "lesson"
+id: "foundation-f01-errors-defects-failures-debugging"
+slug: "errors-defects-failures-debugging"
+title: "Sai sót, khiếm khuyết, sự cố và gỡ lỗi"
+description: "Tách hành vi quan sát được khỏi chỗ sai, sai sót của con người và nguyên nhân đã xác minh."
+order: 3
+moduleId: "foundation-f01"
+version: 1
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "ISTQB CTFL v4.0.1, Chương 1 (từ trang 16)"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-20"
+  - title: "ISTQB Glossary: Defect"
+    url: "https://glossary.istqb.org/en_US/term/defect?exact_matches_first=true"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-20"
+---
 
-## Lesson draft
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
-# Sai sót, khiếm khuyết, sự cố và gỡ lỗi
+<LearningBlock kind="objectives" locale="vi" id="f01-03-objectives">
 
-Sau bài này, bạn có thể phân biệt sai sót của con người, khiếm khuyết trong sản phẩm công việc, sự cố lúc chạy và yếu tố gốc; dùng căn cứ để tách quan sát, giả thuyết và điều tra đã xác minh; phân biệt kiểm thử với gỡ lỗi và hai câu hỏi sau sửa.
+- Phân biệt sai sót của con người, khiếm khuyết, sự cố lúc chạy và nguyên nhân gốc.
+- Tách quan sát, giả thuyết và dữ kiện điều tra đã xác minh.
+- Phân biệt kiểm thử với gỡ lỗi, kiểm thử xác nhận với kiểm thử hồi quy.
+
+</LearningBlock>
 
 ## Hồ sơ lúc kiểm thử: có khoản chênh, chưa biết nguyên nhân
 
@@ -19,12 +52,12 @@ Kỳ vọng đến từ rule đã thống nhất, không từ màn hình hay tê
 
 Đội kiểm đúng cấu hình B24 và xác nhận G10 là 5%. Lượt đối chiếu kiểm soát chỉ đổi mức đó về 10%, giữ nguyên điều kiện còn lại, cho tổng 180.000. Hồ sơ chuẩn bị xác nhận người nhập đọc nhầm bảng nháp. Checklist trỏ bản nháp và không có bước nhận diện bản hiệu lực. Đây là **dữ kiện được cung cấp sau**, không phải điều suy từ màn hình.
 
-| Khái niệm | Dữ kiện B24 |
-| --- | --- |
-| **Sai sót con người (error)** | Đọc nhầm bảng nháp. “Error” ở đây không phải chữ trên thông báo ứng dụng. |
-| **Khiếm khuyết (defect; bug/fault)** | Cấu hình G10 5% trái AC-01 v1 10%. Lượt chỉ đổi một biến củng cố liên hệ với hành vi. |
-| **Sự cố khi chạy (failure)** | 190.000 thay vì 180.000 trong điều kiện G10 hợp lệ; quan sát được trước khi tìm thấy defect. |
-| **Nguyên nhân gốc (root cause)** | Checklist dẫn nháp, thiếu bước nhận diện rule hiệu lực, tạo điều kiện dùng nhầm. Đây là yếu tố đã có căn cứ, không nói là toàn bộ nguyên nhân có thể có. |
+| Khái niệm                            | Dữ kiện B24                                                                                                                                              |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sai sót con người (error)**        | Đọc nhầm bảng nháp. “Error” ở đây không phải chữ trên thông báo ứng dụng.                                                                                |
+| **Khiếm khuyết (defect; bug/fault)** | Cấu hình G10 5% trái AC-01 v1 10%. Lượt chỉ đổi một biến củng cố liên hệ với hành vi.                                                                    |
+| **Sự cố khi chạy (failure)**         | 190.000 thay vì 180.000 trong điều kiện G10 hợp lệ; quan sát được trước khi tìm thấy defect.                                                             |
+| **Nguyên nhân gốc (root cause)**     | Checklist dẫn nháp, thiếu bước nhận diện rule hiệu lực, tạo điều kiện dùng nhầm. Đây là yếu tố đã có căn cứ, không nói là toàn bộ nguyên nhân có thể có. |
 
 Cách làm **có thể** tạo cơ hội cho sai sót, đưa defect vào yêu cầu/thiết kế/code/cấu hình/testware; khi đủ điều kiện, defect **có thể** biểu hiện thành failure. Giỏ không mã hiện đúng 200.000 không chạm cấu hình G10 và không chứng minh nó đúng. Sửa 5% thành 10% có thể xử lý kết quả sai; nếu không sửa quy trình nhận diện rule, lần sau có thể lặp. Đọc ngược từ một failure không tự xác định defect ở đâu hay vì sao nó được đưa vào.
 
@@ -45,32 +78,9 @@ Lượt đối chiếu một biến dùng để điều tra không thay chạy x
 
 App kho yêu cầu đồng bộ trong **2 phút** kể từ khi cập nhật. Ảnh **giây 20** chưa thấy phiếu và chưa rõ build màn tổng hợp. Chỉ biết chưa thấy ở giây 20, chưa biết quá hạn. Xác nhận thao tác bắt đầu, build và điều kiện; thử lại bằng dữ liệu giả, quan sát đến hết cửa sổ. Ghi thời điểm xuất hiện hoặc chưa thấy sau hạn rồi đối chiếu yêu cầu. Không lấy ảnh giây 20 chẩn đoán lỗi mạng. B24 sẽ trở lại lúc tổ chức test process và trace evidence.
 
-## Ghi nhớ
+<LearningBlock kind="takeaways" locale="vi" id="f01-03-takeaways">
 
 - Tách điều đã quan sát, giả thuyết phù hợp với quan sát và nguyên nhân đã được xác minh bằng dữ kiện bổ sung. Có thể ghi nhận failure trong điều kiện hợp lệ mà chưa biết nguyên nhân.
 - Sau bản sửa, kiểm thử xác nhận xem vấn đề ban đầu đã hết chưa; kiểm thử hồi quy tìm tác động phụ trong phạm vi liên quan.
 
-- [ISTQB CTFL v4.0.1, §1.1.2, §1.2.3, §2.2.3](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16)
-- [ISTQB Glossary: Defect](https://glossary.istqb.org/en_US/term/defect?exact_matches_first=true)
-
-## Standalone Summary draft
-
-**Lúc kiểm B24:** AC-01 v1, giỏ 200.000 ₫, G10 hợp lệ giảm 10%, không phí/thuế/ưu đãi khác. Expected 180.000, actual 190.000 (+10.000). Đây là failure trong điều kiện đã biết; 190.000 phù hợp với 5% nhưng chưa chứng minh cấu hình.
-
-**Sau điều tra:** đúng cấu hình B24 là 5%; chỉ đổi mức đó về 10% trong lượt đối chiếu cho tổng 180.000. Người nhập đọc nhầm bảng nháp, checklist dẫn tới nháp và thiếu bước xác định rule có hiệu lực.
-
-| Thuật ngữ | Trong ví dụ |
-| --- | --- |
-| Error: sai sót con người | Đọc nhầm bảng nháp. |
-| Defect: khiếm khuyết sản phẩm công việc | Cấu hình 5% thay vì 10%. |
-| Failure: sự cố lúc chạy | G10 hợp lệ hiện 190.000 thay vì 180.000. |
-| Root cause: nguyên nhân gốc | Danh sách kiểm tra trỏ tới bảng nháp và thiếu bước nhận diện bản có hiệu lực; hai yếu tố này tạo điều kiện dùng nhầm. |
-
-Mối liên hệ **có điều kiện**: giỏ không mã có thể đúng mà cấu hình G10 vẫn sai. Hai điều khoản chính thức mâu thuẫn là defect tìm được không cần phần mềm chạy.
-
-Môi trường cũng có thể góp phần gây failure. Ví dụ giả lập: tra cứu vé phải có kết quả trong tối đa **5 giây**, kể cả với độ trễ mạng thử **200 mili giây**. Cùng build, dữ liệu và thao tác, lượt mạng thông thường mất **2 giây**, còn lượt ở đúng độ trễ 200 mili giây mất **7 giây**. Lượt 7 giây vi phạm yêu cầu trong điều kiện hợp lệ; chưa xác định khiếm khuyết ở đâu hay nguyên nhân chính xác. Nếu chưa rõ build hoặc kết quả mong đợi, hay điều kiện nằm ngoài phạm vi tiêu chí, ghi điểm bất thường và làm rõ trước khi kết luận.
-
-Testing đánh giá và làm lộ vấn đề; debugging tìm và sửa khiếm khuyết. Sau thay đổi, confirmation kiểm G10 với kết quả mong đợi 180.000 trên bản đã sửa; regression kiểm mã hết hạn (AC-02 v1) và giỏ không mã, đều mong đợi 200.000 trong điều kiện còn lại tương đương. Ca xác nhận đạt không thay cho hồi quy.
-
-- [ISTQB CTFL v4.0.1, §1.1.2, §1.2.3, §2.2.3](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16)
-- [ISTQB Glossary: Defect](https://glossary.istqb.org/en_US/term/defect?exact_matches_first=true)
+</LearningBlock>
