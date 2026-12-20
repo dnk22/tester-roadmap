@@ -651,6 +651,18 @@ try {
     await page.goto(origin + v.prefix + "/learn/");
     assert.ok(await page.locator("main h1").innerText());
     assert.equal(await page.locator("noscript .section-links").count(), 1);
+    const practicePath = v.prefix + "/practice/n01-system-observation/";
+    assert.equal((await page.goto(origin + practicePath)).status(), 200);
+    const practiceStatus = page
+      .locator(".practice-placeholder")
+      .getByRole("status");
+    assert.equal(
+      await practiceStatus.innerText(),
+      v.locale === "vi"
+        ? "Đang tải dữ liệu thực hành…"
+        : "Loading practice data…",
+      practicePath,
+    );
     for (const path of ["/login/", "/register/"]) {
       await page.goto(origin + v.prefix + path);
       assert.ok(await page.locator("[data-auth-submit]").isDisabled());

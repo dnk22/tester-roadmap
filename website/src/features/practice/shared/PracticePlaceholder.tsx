@@ -25,7 +25,7 @@ export function PracticePlaceholder({
         <p className="tl-muted" role={state === "loading" ? "status" : "alert"}>
           {t(
             state === "loading"
-              ? "catalogLoading"
+              ? "practiceLoading"
               : "practiceCatalogWorkspaceUnavailable",
             locale,
           )}
