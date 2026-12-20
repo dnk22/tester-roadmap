@@ -90,7 +90,7 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 
 
 ### QA-0005 — Bài thực hành báo đang xác minh số câu hỏi khi tải
-- Type: BUG. Status: OPEN (historical observation; latest deployment retest required). Confidence: confirmed on recorded historical deployment, current state unknown.
+- Type: BUG. Status: AWAITING_RETEST. Confidence: exact source merge verified; fixed Hosted DEV behavior NOT_RUN.
 - Category: UX / LOCALIZATION; Priority: P3 (misleading transient wording; exercise remains usable). Screen: FT-04-01, FT-04-02.
 - Found: 16/12/2026, 08:12–08:14 ICT; Hosted DEV `baed5084deff697858939bb7483d845d900caaf0`, deployment `dpl_G7UwGSFKgAey75gn67745yPCNce3`.
 - Area / URL: [Quan sát hệ thống trước khi kết luận](https://tester-lab-dev.vercel.app/practice/n01-system-observation/).
@@ -106,8 +106,11 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 
 - Corrective backlink: [CD-0004](https://github.com/dnk22/tester-roadmap/blob/dcd4b748ecf81dd352439125b8f18b911a9c9685/docs/workflows/development/tasks/active/CD-0004.md), scope Practice loading copy only. Keep OPEN until deployed retest.
 
+- [PR #82](https://github.com/dnk22/tester-roadmap/pull/82) merged into dev at `05a1796ff3e273ad12dad73f051332067e241600` by Mít with PO's explicit approval on 2026-12-20 ICT. The Practice workspace/records use localized Practice-specific copy. Hosted DEV alias remained on #81 `4ea28752ceac32ba182ab1b822bf3d9e04c0cbdd`; final `05a1796ff3e273ad12dad73f051332067e241600` GitHub Vercel check is failure with build-rate-limit target, and Vercel has no corresponding deployment. On #81, the old VI count message was still observed before the form reached 0/9; #81 does not contain the QA-0005 fix, so this is not a regression or a retest of #82. Do not retry deployment automatically. Retest cold VI/EN loading and synthetic Guest History detail when the exact fix is READY.
+
+
 ### QA-0006 — Escape làm mất tiêu điểm bàn phím khi đóng menu con tài khoản
-- Type: BUG. Status: OPEN (historical observation; latest deployment retest required). Confidence: confirmed on recorded historical deployment, current state unknown.
+- Type: BUG. Status: CLOSED (independent deployed regression retest passed). Confidence: original dark desktop Guest keyboard repro verified on Hosted DEV.
 - Category: ACCESSIBILITY / UI; Priority: P2 (keyboard focus loss after submenu closes). Screen: FT-01-04.
 - Found: 16/12/2026, 10:14–10:16 ICT; Hosted DEV `baed5084deff697858939bb7483d845d900caaf0`, deployment `dpl_G7UwGSFKgAey75gn67745yPCNce3`.
 - Area / URL: [Quan sát hệ thống VI](https://tester-lab-dev.vercel.app/practice/n01-system-observation/) và [EN](https://tester-lab-dev.vercel.app/en/practice/n01-system-observation/).
@@ -120,6 +123,8 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 - Evidence: Tiêu điểm được quan sát trong Chrome; không thử trình đọc màn hình thật hoặc mobile.
 
 - Retest (2026-12-20 QA-PATROL 21:54 ICT (manual)): Hosted DEV `d57906bf008d6f7743eb68820a2a8bef2fe3fd7c`, Chrome desktop 1363 × 936, Guest. Tái hiện 3/3 trên desktop Guest giao diện tối (Ngôn ngữ VI, EN và Theme EN): Escape đóng menu con, Account còn mở, `activeElement` là BODY. [CD-0003](https://github.com/dnk22/tester-roadmap/blob/a134414b057d0f573f00baacf4a36371a0f9d5e8/docs/workflows/development/tasks/active/CD-0003.md) xử lý riêng việc khôi phục focus.
+
+- Independent deployed retest (2026-12-20 QA-PATROL 22:29 ICT (manual)): [PR #81](https://github.com/dnk22/tester-roadmap/pull/81) PO-authorized merge `4ea28752ceac32ba182ab1b822bf3d9e04c0cbdd`; stable DEV was READY on exact `dpl_1NjjjhEmJUozx5M88BfEE9ChGyHN` before and after. Independent non-author tester GPT-6.2 Sol Ultra, Chrome 1363 × 936 desktop, Guest, dark. On VI Ngôn ngữ and EN Language/Theme, opened Account with Enter, reached submenu triggers by keyboard, entered the submenu and confirmed focus on its first option; Escape #1 closed only the submenu and restored its exact trigger; Escape #2 closed Account and restored its exact trigger (3/3, original repro 0/3). EN Theme pointer dismissal by clicking the heading also closed both layers. Mobile, actual screen-reader speech and Account-auth NOT_RUN; no hosted writes. [Exact-candidate Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50640985832) and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50640985927) PASS. The follow-up #82 changes Practice copy plus its SSR test, not Account.
 
 
 ## New findings
