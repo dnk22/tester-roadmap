@@ -353,3 +353,32 @@ A = FL-1.4.5 K2, B = FL-1.5.1 K2, C = FL-1.5.2 K1, D = FL-1.5.3 K2.
 12. D 60–75 D4/S/I critical change with time/access limits supplied → balance internal insight and independent view, not maximization.
 
 Overlap checks: objective/criterion (L01) vs missed target/limits (L04); evidence and causal claims (L03) vs versioned links/denominators (L06) vs reporting judgment (L07); P6 explanation (L04) vs actual change to activities (L05); work group (L05) vs artifact (L06) vs responsibilities (L07). Scope/context/build/rule/time/authorship/denominator supplied where needed. No ISTQB item copying, B24 memory, ungrounded best action or false single answer. Recommend extant seven LESSON_QUIZ + one MODULE_QUIZ default 5/10, one eligible per published lesson under current rule after publication only; no per-attempt LO guarantee and no eligibility now. No new status fields, version from existing contract, no runtime/sampler/general quiz change; Draft bank validated and not published/imported. Await R0 independent QA before authoring.
+
+## PP-03 R0 — Hồ sơ giả lập: Thông báo nhận sách
+
+Nhóm kiểm thử đang rà thông báo nhận sách sau khi thư viện đổi quy tắc phân quầy. Hồ sơ cũ thuộc bản `LIB-21`, áp dụng `YC-TB v1`. Bản cần bàn giao là `LIB-22`, áp dụng `YC-TB v2`. Mọi mã phiếu, dữ liệu và kết quả dưới đây đều là giả lập. Không cần mở ứng dụng hay chạy lại phép kiểm.
+
+**Quy tắc.** Mốc bắt đầu `t0` là lúc phiếu chuyển từ **Chờ chuẩn bị** sang **Sẵn sàng nhận**. Chỉ xét thông báo “Có sách để nhận” của đúng phiếu trong khoảng từ `t0` đến `t0 + 120 giây`, tính cả hai mốc.
+
+- `YC-TB v1`: đúng một thông báo trong khoảng trên, dù phiếu đã có quầy nhận hay chưa.
+- `YC-TB v2`: xét ô **Quầy nhận ngay tại t0**. Đã có mã quầy: đúng một thông báo trong khoảng trên. Ô trống: không có thông báo loại này cho phiếu đó trong khoảng trên.
+
+Mỗi lượt đã chạy dùng phiếu hợp lệ, bắt đầu ở Chờ chuẩn bị, chuyển trạng thái đúng một lần, không đổi quầy suốt lượt. Hộp thông báo kiểm thử là kênh quan sát duy nhất của yêu cầu; sổ ghi đầy đủ mã phiếu, loại và thời điểm của thông báo qua cả hai mốc của cửa sổ. Không có dữ kiện sau cửa sổ, kênh khác hay nguyên nhân bên trong ứng dụng.
+
+| Ca / điều kiện | Căn cứ và thiết lập |
+| --- | --- |
+| CA-11 / DK-11 | LIB-21, YC-TB v1, PH-101, Quầy nhận trống. Chuyển sang Sẵn sàng nhận, quan sát hộp thông báo đủ cửa sổ. |
+| CA-21 / DK-21 | LIB-22, YC-TB v2, PH-201, Quầy nhận Q-02. Cùng thao tác và cửa sổ. |
+| CA-22 / DK-22 | LIB-22, YC-TB v2, PH-202, Quầy nhận trống. Đã lập với cùng thao tác và cửa sổ; sổ phiên LIB-22 ghi chưa thực hiện. |
+
+| Lượt → ca → quan sát | Dữ kiện ghi nhận |
+| --- | --- |
+| LUOT-11 → CA-11 → QS-11 | LIB-21, YC-TB v1. PH-101 chuyển trạng thái 09:00:00, quầy trống. Sổ từ 09:00:00 đến hết 09:02:00 không có thông báo loại đã nêu cho PH-101. |
+| LUOT-21 → CA-21 → QS-21 | LIB-22, YC-TB v2. PH-201 chuyển trạng thái 10:00:00, quầy Q-02. Sổ từ 10:00:00 đến hết 10:02:00 có một thông báo loại đã nêu cho PH-201, lúc 10:02:00. Không có thông báo thứ hai trong cửa sổ. |
+
+**Việc cần làm**
+
+1. Truy vết từ QS-11 đến lượt, ca, điều kiện và rule lúc đó. Đọc xuôi YC-TB v2 tới các ca LIB-22; chỉ ra bằng chứng đi với từng ca, phân biệt đã liên kết, đã chạy và điều có thể kết luận.
+2. Viết ghi chú bàn giao ngắn về LIB-22: rule/điều kiện, expected, điều đã quan sát hoặc còn thiếu, một bước kiểm tiếp có lý do. Viết trên giấy/ghi chú riêng; không nộp hoặc lưu trong TesterLab.
+
+Chỉ fixture và lời giao việc. Chưa có lời giải, mô hình đối chiếu, thang điểm hoặc MDX. Chờ độc lập giải từ dữ kiện trước khi PP-04.
