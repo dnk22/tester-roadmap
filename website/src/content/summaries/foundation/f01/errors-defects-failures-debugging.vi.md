@@ -12,12 +12,8 @@ version: 1
 
 **Sau điều tra:** đúng cấu hình B24 là 5%; chỉ đổi mức đó về 10% trong lượt đối chiếu cho tổng 180.000. Người nhập đọc nhầm bảng nháp, checklist dẫn tới nháp và thiếu bước xác định rule có hiệu lực.
 
-| Thuật ngữ                               | Trong ví dụ                                                                                                           |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Error: sai sót con người                | Đọc nhầm bảng nháp.                                                                                                   |
-| Defect: khiếm khuyết sản phẩm công việc | Cấu hình 5% thay vì 10%.                                                                                              |
-| Failure: sự cố lúc chạy                 | G10 hợp lệ hiện 190.000 thay vì 180.000.                                                                              |
-| Root cause: nguyên nhân gốc             | Danh sách kiểm tra trỏ tới bảng nháp và thiếu bước nhận diện bản có hiệu lực; hai yếu tố này tạo điều kiện dùng nhầm. |
+- **Error (sai sót con người):** đọc nhầm bảng nháp. **Defect (khiếm khuyết sản phẩm công việc):** cấu hình 5% thay vì 10%.
+- **Failure (sự cố lúc chạy):** G10 hợp lệ hiện 190.000 thay vì 180.000. **Root cause (nguyên nhân gốc) đã xác minh trong ví dụ:** danh sách kiểm tra trỏ tới bảng nháp và thiếu bước nhận diện bản có hiệu lực, tạo điều kiện dùng nhầm.
 
 Mối liên hệ **có điều kiện**: giỏ không mã có thể đúng mà cấu hình G10 vẫn sai. Hai điều khoản chính thức mâu thuẫn là defect tìm được không cần phần mềm chạy.
 

@@ -8,23 +8,18 @@ locale: "vi"
 version: 1
 ---
 
-**Object** là thứ đánh giá; **basis** là căn cứ để chọn điều cần kiểm và đối chiếu kỳ vọng. AC là basis khi kiểm B24, nhưng là object khi review chính AC. **Testware** là sản phẩm công việc do kiểm thử tạo ra, không phải mọi đầu vào.
+**Object** là thứ được kiểm; **basis** giúp chọn điều kiểm và đối chiếu kỳ vọng. AC là basis khi kiểm B24, là object khi review AC. **Testware** là đầu ra do kiểm thử tạo, không phải mọi đầu vào.
 
-- Lập kế hoạch: kế hoạch/lịch/rủi ro/tiêu chí. Theo dõi và điều chỉnh: tình trạng/quyết định. Phân tích: condition là điều cần kiểm, ví dụ mã hợp lệ; ghi chỗ thiếu căn cứ.
-- Thiết kế: case thành setup, thao tác và expected; có charter, item, yêu cầu dữ liệu/môi trường. “Cần giỏ 200.000 và mã hết hạn” chưa phải dữ liệu dùng được.
-- Chuẩn bị: fixture đã dựng, thủ tục, bộ ca, môi trường. Giỏ đã nạp với G10 còn hiệu lực không thay mã hết hạn. Mở/áp/ghi/xóa để hoàn nguyên là thủ tục; “Mã giảm giá” gom hai ca là suite.
-- Thực thi: log giữ lượt và số thấy, result ghi so sánh/kết luận. Hoàn tất: report, evidence thiếu, hồ sơ bàn giao/cải tiến. Có thể cùng một hồ sơ.
+**Từ kế hoạch đến thiết kế.** Kế hoạch ghi lịch, rủi ro, tiêu chí. Theo dõi/điều chỉnh ghi tình trạng và quyết định. Phân tích tìm điều cần kiểm (condition), như mã hợp lệ, và ghi chỗ thiếu căn cứ. Thiết kế cho ra ca có setup, thao tác, kỳ vọng, hoặc charter, item và yêu cầu dữ liệu/môi trường. “Cần giỏ 200.000 và mã hết hạn” chưa phải dữ liệu có thể dùng.
 
-## Hai dòng B24
+**Từ chuẩn bị đến hoàn tất.** Chuẩn bị dựng fixture, thủ tục, bộ ca và môi trường. Giỏ đã nạp G10 còn hiệu lực không thay mã hết hạn. Mở giỏ, áp mã, ghi số, xóa mã để hoàn nguyên là thủ tục. “Mã giảm giá” gom hai ca là suite. Khi chạy, log giữ lượt và số thấy; result ghi so sánh và kết luận. Khi hoàn tất, report tổng hợp, nêu bằng chứng thiếu, giữ hồ sơ bàn giao và cải tiến. Có thể cùng một hồ sơ.
 
-Cùng giỏ 200.000 ₫, không phí, thuế hay ưu đãi khác.
+Cả hai ca dùng giỏ 200.000 ₫, không phí, thuế hay ưu đãi khác.
 
-| Basis/điều kiện                                    | Ca và kết quả                                                                                                |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| AC-01 v1 G10 hợp lệ giảm 10%, COND-01 mã hợp lệ    | TC-01 expected 180.000, RUN-01 actual 190.000 Fail, OBS-01; BUG-01 chỉ khi xác minh cấu hình 5% thay vì 10%. |
-| AC-02 v1 mã hết hạn không giảm, COND-02 mã hết hạn | TC-02 expected 200.000; chưa chạy vì thiếu mã, không có result.                                              |
+- **AC-01 v1:** G10 hợp lệ giảm 10%. COND-01: mã hợp lệ; TC-01: kỳ vọng 180.000. RUN-01: thấy 190.000, Fail, ghi OBS-01. Chỉ gắn BUG-01 sau khi xác minh cấu hình 5% thay vì 10%.
+- **AC-02 v1:** mã hết hạn không giảm. COND-02: mã hết hạn; TC-02: kỳ vọng 200.000. Thiếu mã: chưa chạy, không có kết quả.
 
-**Traceability** giúp đọc ngược từ OBS đến lượt/ca/AC đúng version. Đọc xuôi AC-01 v2 đổi mức giảm thành 15%: expected 170.000, rà condition/case/data/lượt, giữ lịch sử v1. Thiếu link không tự chứng minh app sai. Ba tập: 2/2 AC được liên kết; 1/2 ca chạy; 0/1 ca chạy đạt. Nếu hai AC là tập mục và một ca exercise đúng mục của nó, 1/2 item được kiểm dù ca đó fail. Bao phủ không là tỷ lệ đạt.
+**Truy vết (traceability):** từ OBS lần ngược qua lượt, ca đến AC đúng phiên bản. Đọc xuôi AC-01 v2 giảm 15%: kỳ vọng 170.000; rà điều kiện, ca, dữ liệu, lượt; giữ lịch sử v1. Thiếu link không tự chứng minh app sai. Liên kết 2/2 AC; chạy 1/2 ca; đạt 0/1 ca đã chạy. Nếu hai AC là tập mục và ca đã chạy kiểm đúng mục của nó, đã kiểm 1/2 mục dù ca fail. Bao phủ không phải tỷ lệ đạt.
 
 ## Tài liệu tham khảo
 

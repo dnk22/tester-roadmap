@@ -8,22 +8,18 @@ locale: "vi"
 version: 1
 ---
 
-## Kiểm thử trả lời câu hỏi nào?
+**Kiểm thử (testing)** đánh giá chất lượng và tìm khiếm khuyết. **Đối tượng (test object)** có thể là yêu cầu, thiết kế hoặc một build. **Mục tiêu (test objective)** là điều cần biết để chọn cách đánh giá. Review điều khoản mâu thuẫn là kiểm thử tĩnh, không chạy phần mềm; kiểm thử động thì chạy để quan sát trong điều kiện đã chọn.
 
-**Kiểm thử (testing)** đánh giá chất lượng và tìm khiếm khuyết trong những thứ đội dự án tạo ra. Thứ được đánh giá là **đối tượng kiểm thử (test object)**, chẳng hạn một yêu cầu, thiết kế hoặc build (bản phần mềm cụ thể). Điều cần biết để chọn cách đánh giá là **mục tiêu kiểm thử (test objective)**. Review hai điều khoản mâu thuẫn là kiểm thử tĩnh, không chạy phần mềm. Kiểm thử động chạy phần mềm để quan sát hành vi trong điều kiện đã chọn.
-
-Mục tiêu tùy bối cảnh: đánh giá sản phẩm công việc, tìm khiếm khuyết hoặc làm lộ hành vi sai, đạt mức bao phủ cần thiết, đối chiếu yêu cầu hay nghĩa vụ áp dụng, đánh giá nhu cầu sử dụng, giảm rủi ro và tạo căn cứ ra quyết định. Ghi tên chức năng vào phạm vi không thay cho việc thu đủ bằng chứng mà mục tiêu đòi hỏi.
+Tùy bối cảnh, đội đánh giá sản phẩm công việc, tìm khiếm khuyết hoặc làm lộ hành vi sai, đạt mức bao phủ cần thiết, đối chiếu yêu cầu/nghĩa vụ hoặc nhu cầu sử dụng, giảm rủi ro và hỗ trợ quyết định. Có tên chức năng trong phạm vi chưa thay cho bằng chứng đủ.
 
 ## Hai căn cứ trên cùng luồng hủy đơn
 
-| Căn cứ                                                                                            | Bằng chứng trong ví dụ                                                                        | Kết luận có giới hạn                                                                   |
-| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| **Verification:** yêu cầu đã quy định. `CAN-v1` cho hủy đơn chưa bàn giao trong 30 phút.          | Hai đơn cùng tạo lúc 10:00, đều chưa bàn giao khi kiểm: 10:10 hủy được; 10:35 không hủy được. | Phù hợp quy tắc ở hai mẫu. Chưa nói gì về đúng mốc 30 phút hay trạng thái đã bàn giao. |
-| **Validation:** nhu cầu đã xác nhận khi sử dụng. Quầy phải thấy thông tin hủy trước khi in phiếu. | Sau lượt hủy lúc 10:10, trong mô phỏng quầy vẫn in phiếu cũ mà chưa thấy trạng thái hủy.      | Nhu cầu vận hành chưa đạt trong mô phỏng; không suy ra cửa sổ 30 phút sai.             |
+- **Verification, đối chiếu yêu cầu:** `CAN-v1` cho hủy đơn chưa bàn giao trong 30 phút. Hai đơn tạo lúc 10:00 đều chưa bàn giao khi kiểm. Lúc 10:10 hủy được, lúc 10:35 không hủy được. Hai mẫu phù hợp quy tắc; chưa biết ở đúng phút 30 hoặc khi đơn đã bàn giao.
+- **Validation, đối chiếu nhu cầu đã xác nhận:** Quầy phải thấy trạng thái hủy trước khi in. Sau lượt hủy lúc 10:10, quầy mô phỏng vẫn in phiếu cũ mà chưa thấy trạng thái hủy. Nhu cầu vận hành chưa đạt trong mô phỏng; không suy ra quy tắc 30 phút sai.
 
-Chạy phần mềm để so với yêu cầu là verification động. Đọc yêu cầu với người vận hành để so với nhu cầu có thể góp vào validation trước khi có bản chạy. Cách kiểm không quyết định tên gọi; **căn cứ đối chiếu** mới quyết định.
+Chạy để đối chiếu yêu cầu là verification động. Cùng người vận hành đọc yêu cầu để đối chiếu nhu cầu có thể góp vào validation trước khi có bản chạy. **Căn cứ**, không phải cách kiểm, quyết định tên gọi.
 
-Phát hiện và sửa một yêu cầu mâu thuẫn sớm có thể tránh làm lại thiết kế và phần mềm. Bằng chứng chỉ ra điều gì đã biết và rủi ro nào còn mở để đội cân nhắc sửa, giảm thiểu hoặc hoãn phần liên quan; nó không tự sửa lỗi hay bảo đảm phát hành.
+Sửa yêu cầu mâu thuẫn sớm có thể tránh làm lại thiết kế và phần mềm. Bằng chứng cho đội biết rủi ro nào còn mở để cân nhắc sửa, giảm thiểu hoặc hoãn; nó không tự sửa lỗi hay bảo đảm phát hành.
 
 ## Tài liệu tham khảo
 
