@@ -15,3 +15,8 @@ At next existing intake, verify fresh dev, AG-04/HE-04 gates, safe handoff and n
 ## Checkpoints and verification
 
 Admission only — 2026-12-20 ICT. Verified source baseline `05b836f5d65bfc3ac33969d6c784a7e75d554d30` contains the approved blueprint and no F01 task; prior Newbie publication rows integrated, no active development task or matching F01 branch/open PR observed in the queue and connector search. This is not a claim that runtime workers are idle; Mít must reconcile before execution. No research, lesson authoring, test, model launch, publication, migration, deploy or new schedule performed by Architect.
+
+### Claimed intake — 2026-12-20 22:42 ICT
+
+- Verified exact dev `59f3726037f4de86f875a38284e22ebebbb39ade`; pinned blueprint `593c08ec5571af91cb33772c51f0bfab8d96960b` at `05b836f5d65bfc3ac33969d6c784a7e75d554d30` and explicit F01 execution approval in the linked admission. N01-DEV-IMPORT and N02–N09-DEV-PUBLICATION INTEGRATED. Integrated existing learning, assessment, PDF and Practice foundations; pending non-blocking QA-PATROL evidence is not a new feature dependency. No active competing parent/child, matching branch or open PR as observed at claim.
+- Mít sole accountable writer; branch `content/f01`, starting from verified dev/this claim; no hosted, publication, main/PROD or F02 work. Next CP-01 contract/source intake and independently frozen QA baseline; CP-02 producer/AR-06 distinct contexts under scoped MA-03 GPT-6.2 Sol highest supported, actual model/effort to be recorded on launch. Never promote dependent work without the actual first gate.
