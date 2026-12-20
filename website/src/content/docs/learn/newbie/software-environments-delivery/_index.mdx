@@ -24,4 +24,13 @@ Nhóm báo đã sửa lỗi tiền giỏ và kiểm tra tự động đều xanh
 
 </LearningBlock>
 
+## Đọc theo dòng bằng chứng
+
+1. **Môi trường phần mềm:** Dựa vào phần ứng dụng/API ở các chương trước, xác định nơi chạy, bản web, dữ liệu và quyền của lượt thử. Cùng URL hay cùng nhãn 1.4.0 chưa đủ để so hai lần quan sát.
+2. **Mã nguồn và quản lý phiên bản:** Sau khi đã biết nơi thử, quay về câu hỏi của N08: phiếu nào mô tả thay đổi? Dùng lịch sử commit và PR để biết đề xuất đã vào nhánh đích chưa, thay vì đoán từ tên nhánh.
+3. **Xây dựng, triển khai và phát hành:** Nối revision tới artifact rồi tới bản thực sự hoạt động. Bản đã triển khai có thể chưa mở tính năng cho vai trò bạn dùng.
+4. **Quan sát và xác định trạng thái hệ thống:** Ghép bối cảnh với About, bản ghi triển khai và log đã lọc. Mang theo vai trò và dữ liệu học ở các chương trước để nói mình thấy gì, còn thiếu gì trước khi bàn giao.
+
+CART-27 nối ba bài cuối bằng cùng chuỗi revision, build và lần quan sát. Ví dụ đặt lịch dùng bối cảnh riêng để bạn áp dụng cách đọc bằng chứng sang một sản phẩm khác. Sang phần Nền tảng kiểm thử, đây là thói quen giúp so hành vi ở đúng điều kiện, trước khi học các kỹ thuật thiết kế kiểm thử.
+
 Không cần thực hành lệnh Git, đăng nhập nền tảng, sửa cấu hình hay chạy triển khai. Tất cả đường dẫn đuôi `.example`, mã phiếu, mã tài khoản và nhật ký trong chương là dữ liệu giả lập để đọc, không phải hệ thống để truy cập.

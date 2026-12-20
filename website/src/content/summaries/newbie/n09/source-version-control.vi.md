@@ -5,20 +5,28 @@ moduleId: "newbie-n09"
 slug: "source-version-control"
 title: "Mã nguồn và quản lý phiên bản"
 locale: "vi"
-version: 1
+version: 2
 ---
 
-## Các mốc đọc từ kho
+## Từ tệp đang sửa tới kho nhóm
 
-Git quản lý revision; GitHub/GitLab là dịch vụ phối hợp. Repository có lịch sử, có thể có bản cục bộ và bản từ xa. Commit ghi snapshot và quan hệ lịch sử, có mã nhận diện; nhánh là tham chiếu có thể tiến; tag đánh dấu mốc. Không dùng nhánh làm tên môi trường hay tag làm bằng chứng triển khai.
+Git giữ lịch sử; GitHub/GitLab hỗ trợ chia sẻ và review. Tệp sửa ở thư mục làm việc chưa vào lịch sử. Chọn phiên bản tệp ở vùng chuẩn bị, rồi commit ghi ảnh chụp trạng thái được quản lý vào lịch sử cục bộ. Push cập nhật kho từ xa khi được chấp nhận; pull lấy và tích hợp thay đổi từ xa theo quy trình. Nhánh là tên có thể tiến theo commit, tag thường không tự tiến. PR là đề xuất hợp nhất, không phải commit.
 
-## Lần lỗi CART-27
+**Staging area** của Git là vùng chuẩn bị phần thay đổi cho commit kế tiếp; **môi trường Staging** là nơi chạy bản để thử, thường được bố trí gần điều kiện Production.
 
-Nhánh `fix/cart-total`: 126ab4a chỉnh tổng, 143c0de thêm kiểm tra. PR #41 liên kết CART-27, từ nhánh đó vào dev, đã merge tại e7a019b. PR #42 đổi nhãn ưu đãi còn mở dù check đạt. Tag v1.4.0 đánh dấu 7cf142a (mốc trước sửa). Vì chiến lược merge có thể khác, đọc kết quả đã ghi thay vì suy từ mã head của nhánh.
+## CART-27: đọc mũi tên từ cha đến con
 
-## Bước đối chiếu
+```text
+7cf142a -> 126ab4a -> 143c0de
+   |                    |
+   +-------> e7a019b <--+
+```
 
-PR được duyệt khác với đã merge; merge vào dev không cho biết TEST đang chạy bản nào. Hỏi bản nào được dựng từ e7a019b rồi kiểm tra bản đang hoạt động ở TEST. Cùng nguyên tắc với PR đổi lời nhắc đặt lịch còn mở: chưa có bằng chứng được triển khai.
+`7cf142a` ở dev trước sửa, có tag v1.4.0 và build 142. Nhánh fix/cart-total thêm `126ab4a` sửa tổng rồi `143c0de` thêm kiểm tra. PR #41 vào dev có merge commit `e7a019b` với cha là `7cf142a` và `143c0de`. PR #42 đổi nhãn ưu đãi còn mở dù check đạt. Không áp sơ đồ này cho mọi cách merge: gộp hoặc đặt lại commit có thể tạo mã khác.
+
+## Cần bằng chứng nào trước lần thử?
+
+Commit đã push chưa chắc vào nhánh đích; PR duyệt chưa chắc merge. Merge xác nhận thay đổi vào nhánh đích, không xác nhận bản chạy. Hỏi build nào từ `e7a019b` đã thực sự hoạt động ở TEST; chỉ ca thử trên đúng bản mới cho kết quả retest. Với PR đổi lời nhắc đặt lịch còn mở, chưa có bằng chứng nội dung mới được triển khai.
 
 ## Tài liệu tham khảo
 

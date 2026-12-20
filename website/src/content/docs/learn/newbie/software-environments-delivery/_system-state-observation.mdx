@@ -59,6 +59,14 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 | Bảng triển khai có quyền xem hoặc trích xuất đội gửi | TEST active 142; 143 có artifact nối e7a019b, lượt deploy chưa hoàn tất.               | Phải đọc đúng môi trường, mốc và dịch vụ. Nếu không có quyền/xác nhận, ghi “chưa biết”. |
 | Chi tiết phiên thử được phép xem                     | Trang đang thử và endpoint minh họa `cart-api-test.example` mà nhóm cung cấp cho TEST. | Tên endpoint không chứng minh dữ liệu, quyền hay backend build giống nơi khác.          |
 
+### Thẻ bối cảnh của lượt CART-27 tại TEST
+
+| Cần biết để đối chiếu | Đã thấy hoặc được cấp                                                               | Chưa được chứng minh                                          |
+| --------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Nơi, người, lúc thử   | TEST `shop-qa.example` · 10:13 ICT · Chromium · T-A17/Người mua                     | Hành vi ở nơi, vai trò hoặc thiết bị khác                     |
+| Web thực tế           | About hiển thị 1.4.0/build 142; bảng triển khai nối bản 142 đang chạy với `7cf142a` | Việc web 143/`e7a019b` đã phục vụ lượt thử này                |
+| Dịch vụ               | `cart-api-test.example`, endpoint mẫu do nhóm cấp                                   | Build API, chi tiết cấu hình hoặc trạng thái dữ liệu phía sau |
+
 Không phải sản phẩm nào cũng hiển thị build ID hoặc dùng cùng cách đánh version. Nếu không có dấu nhận dạng, không tự suy từ thời điểm xem hay tên giao diện. Nhờ nhóm cung cấp thông tin thành phần đang chạy, hoặc ghi rõ thành phần chưa xác minh.
 
 ## Cùng gói, khác cấu hình
@@ -69,7 +77,7 @@ Ví dụ nhóm đưa **cùng artifact 143** vào hai nơi được phép thử. 
 
 ## Log trả lời “có sự kiện nào”, không tự trả lời “ai gây lỗi”
 
-**Log** là bản ghi sự kiện dùng cho quan sát. Dòng log thường có thời điểm (kèm múi giờ khi so nguồn), mức và thông tin sự kiện. INFO thường ghi hoạt động thông thường; WARN ghi tình huống cần chú ý; ERROR báo sự cố ở hành động được ghi. Ý nghĩa chi tiết do hệ thống định nghĩa. Log ứng dụng phía trình duyệt có thể ghi lần bấm và lỗi hiển thị; log dịch vụ có thể ghi lần nhận yêu cầu hoặc lỗi gọi thành phần khác. Hai nguồn không luôn có mọi sự kiện, và không có quyền xem là một giới hạn hợp lệ.
+**Log** là bản ghi sự kiện dùng cho quan sát. Dòng log thường có thời điểm (kèm múi giờ khi so nguồn), mức và thông tin sự kiện. INFO thường ghi hoạt động thông thường; WARN ghi tình huống cần chú ý; ERROR báo sự cố ở hành động được ghi. Ý nghĩa chi tiết do hệ thống định nghĩa. Log ứng dụng phía trình duyệt có thể ghi lần bấm và lỗi hiển thị; log dịch vụ có thể ghi lần nhận yêu cầu hoặc lỗi gọi thành phần khác. **Mã yêu cầu** giúp nhận diện một lần gọi; **mã tương quan** có thể nối nhiều dòng thuộc cùng lượt khi hệ thống đã truyền và ghi mã nhất quán. Không thấy một dòng trong phần trích lọc không chứng minh sự kiện không xảy ra: có thể không được ghi, không nằm trong phạm vi đọc hoặc đang ở nguồn khác.
 
 Dưới đây là log giả lập đã lọc, được nhóm dự án cung cấp. **CX-17** là mã ghép các sự kiện của lần thử, không phải định danh người dùng.
 
@@ -81,7 +89,7 @@ Dưới đây là log giả lập đã lọc, được nhóm dự án cung cấp
 03:13:23Z      ERROR rates-sandbox upstream_unavailable check=CX-99
 ```
 
-10:13:23 ở UTC+07 tương ứng 03:13:23Z (UTC). CX-17 giúp ghép lần quan sát ở UI và yêu cầu dịch vụ; CX-99 là sự kiện khác dù cùng giây, không có căn cứ dùng dòng ERROR đó để kết luận lỗi CART-27. INFO nhận request không nói tổng giỏ tính đúng; không có ERROR cùng mã cũng không chứng minh thao tác đã đạt.
+10:13:23 ở UTC+07 tương ứng 03:13:23Z (UTC), tức hai mốc UI và API trong ví dụ chỉ cách khoảng một giây. CX-17 giúp ghép lần quan sát ở UI và yêu cầu dịch vụ; CX-99 là sự kiện khác dù cùng giây, không có căn cứ dùng dòng ERROR đó để kết luận lỗi CART-27. INFO nhận request không nói tổng giỏ tính đúng; không có ERROR cùng mã cũng không chứng minh thao tác đã đạt. Trong chuỗi ôn tập, GI-12/AC2 và BUG-27 ở N08 là ví dụ để đọc yêu cầu và phiếu sai lệch; CART-27/PR #41 ở N09 là ví dụ để lần dấu bản. Các hồ sơ giúp luyện cùng cách đọc bằng chứng, không phải một lần chạy: B14 của N08 không được gán cho build 142 ở N09.
 
 ## Thực hành: viết lại một bản bàn giao gọn mà đủ bối cảnh
 

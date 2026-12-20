@@ -8,19 +8,38 @@ locale: "vi"
 version: 1
 ---
 
-## Ý nghĩa của phiếu
+## Bản đồ phiếu và quan hệ
 
-Ticket/issue là tên gọi chung. Epic gom sáng kiến, Feature là khả năng, Story nói giá trị người dùng, Task/Subtask chia việc, Bug ghi vấn đề để đánh giá. Công cụ và đội có thể phân cấp khác nhau; quan hệ cha/con khác liên kết liên quan hoặc phụ thuộc.
+Ticket/issue là phiếu. **Epic** gom việc của sáng kiến lớn; **Feature** là khả năng sản phẩm; **Story** nêu giá trị người dùng cần. **Task** là việc cụ thể, **Subtask** chia nhỏ Task. **Bug** ghi vấn đề cần xác minh, chưa chỉ ra nguyên nhân. Phân cấp tùy đội và công cụ.
 
-## Đọc bảng mẫu từ dấu vết
+| Loại quan hệ                    | Ca bán hàng giả lập                                                                       |
+| ------------------------------- | ----------------------------------------------------------------------------------------- |
+| Cha chứa con                    | Epic SHOP-1 có hai Feature: F10 Giỏ, F20 Thanh toán.                                      |
+| Cha chứa con                    | F10 có Story GI-12 gồm Task T11/T12; T11 có Subtask T11a. F20 có Story PAY-20 (dùng thẻ). |
+| Liên quan, không phải phiếu con | BUG-27 liên quan GI-12/AC2.                                                               |
+| Phụ thuộc đang chặn             | SB-3 chặn phần thử thẻ của PAY-20, không chặn giỏ.                                        |
 
-SHOP-1 là sáng kiến. F10 (Giỏ) chứa story GI-12; T11 là việc dựng ô số lượng thuộc GI-12. F20 (Thanh toán) chứa story PAY-20. BUG-27 không phải việc con của T11: phiếu lỗi do Mai báo, Huy theo dõi, liên quan GI-12/AC2. B14 tăng A từ 1 lên 2, B giữ 1; tổng vẫn 65.000 ₫ thay vì 105.000 ₫. Phần thử thẻ của PAY-20 bị chặn bởi SB-3 vì nơi thử chưa sẵn. Phụ thuộc có thể đã thỏa và không chặn; blocker là điều đang làm phần việc không tiếp tục được.
+Có môi trường thử thẻ: còn phụ thuộc, không còn bị chặn.
 
-## Ai và bằng chứng nào?
+## Phiếu BUG-27: tăng A, tổng không đổi
 
-Reporter giúp xác nhận bối cảnh, Assignee theo dõi bước xử lý. Priority nói thứ tự/độ ưu tiên theo bối cảnh, severity nói ảnh hưởng. Backlog chứa việc có thể làm; không phải tất cả được chọn. Done trên một phiếu không thay bằng chứng kiểm thử, chấp nhận hoặc phát hành. Giữ công việc giỏ độc lập nếu chỉ phần thanh toán đang bị chặn.
+GI-12/R1, AC2, B14: từ A = 1, B = 1, thêm 1 A. Mong A = 2, B = 1, tổng 105.000 ₫; lượng đúng nhưng hiện 65.000 ₫. **To Do**, ưu tiên cao. **Reporter** Mai báo bối cảnh; **Assignee** Huy theo dõi theo phân công, không hàm ý có lỗi. Giữ bản, dữ liệu và kết quả để thử lại khi có bản sửa. Chưa biết nguyên nhân.
+
+## Đọc bảng, không đoán kết quả
+
+Backlog chứa cả việc chưa chọn. Nhóm có thể dùng To Do, In Progress, In Review, Testing, Done; có thể mở lại hoặc đánh dấu Blocked. T11 Done chưa chứng minh đã thử AC2, chấp nhận GI-12 hay phát hành. Muốn kết luận AC2, tìm bản thử và kết quả đúng dữ liệu của lượt kiểm tra.
+
+## Mức ảnh hưởng và ưu tiên
+
+**Severity** trả lời “ảnh hưởng lớn đến đâu”; **Priority** trả lời “xử lý việc nào trước lúc này”. Chúng không nhất thiết đi cùng nhau:
+
+| Điều quan sát                                      | Cách cân nhắc                                                                                                          |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Nhãn khó hiểu trên màn sắp dùng                    | Ảnh hưởng có thể nhỏ, nhưng sửa sớm để tránh nhầm khi mở.                                                              |
+| Chức năng đặt định kỳ còn tắt có thể tạo trùng đơn | Ảnh hưởng lớn nếu mở. Có thể xử lý lỗi đang chặn đặt hàng trước, nhưng phải sửa và thử lại trước khi mở chức năng này. |
+
+Đổi ngày phát hành hoặc phạm vi người dùng có thể đổi thứ tự xử lý, không tự làm lỗi bớt nghiêm trọng. Đây là cách đọc bối cảnh, không phải bảng xếp hạng cố định.
 
 ## Tài liệu tham khảo
 
-- [Atlassian: Loại và quan hệ của phiếu công việc](https://www.atlassian.com/software/jira/guides/issues/overview)
-- [Atlassian: Cấu hình phân cấp loại phiếu](https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/)
+[Atlassian: Loại và quan hệ của phiếu công việc](https://www.atlassian.com/software/jira/guides/issues/overview) · [Atlassian: Cấu hình phân cấp loại phiếu](https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/)

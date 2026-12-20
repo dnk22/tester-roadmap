@@ -60,16 +60,34 @@ Một nhóm nhỏ có thể có một người vừa phân tích yêu cầu, v�
 | Product Owner (PO; trách nhiệm sản phẩm trong Scrum) | Tối đa hóa giá trị và chịu trách nhiệm quản lý Product Backlog hiệu quả.             | Sắp mục hiển thị phí trước mục đổi giao diện khi đó là cách tốt hơn để tiến tới mục tiêu sản phẩm.                  |
 | Project Manager (quản lý dự án)                      | Điều phối phạm vi, lịch, nguồn lực, phụ thuộc của dự án, nếu tổ chức có vai trò này. | Làm rõ mốc bàn giao sau khi dịch vụ giao hàng thay đổi lịch, phối hợp người phụ trách để đội không đợi nhau vô ích. |
 
-Một người có thể kiêm Product Manager và PO; Scrum Guide không định nghĩa Product Manager hay Project Manager là các trách nhiệm của Scrum Team. Nếu một nhóm dùng chữ “PM” cho cả hai, hãy đọc tên đầy đủ và quy tắc quyết định đã thống nhất. Trao đổi về thứ tự giá trị khác với đề nghị điều phối một phụ thuộc; việc nhận thông tin từ một người không chứng minh người đó có quyền đổi phạm vi.
+Một người có thể kiêm Product Manager và PO. Scrum Guide nêu ba trách nhiệm trong Scrum Team: Product Owner, Scrum Master và Developers (những người trực tiếp tạo Increment dùng được, không chỉ người viết mã). Product Manager và Project Manager là chức danh có thể gặp trong tổ chức, không phải trách nhiệm riêng do Scrum quy định. Nếu một nhóm dùng chữ “PM” cho cả hai, hãy đọc tên đầy đủ và quy tắc quyết định đã thống nhất. Trao đổi về thứ tự giá trị khác với đề nghị điều phối một phụ thuộc; việc nhận thông tin từ một người không chứng minh người đó có quyền đổi phạm vi.
 
 ### Cùng tính năng, khác loại câu hỏi
 
-- **BA (Business Analyst, phân tích nghiệp vụ)** làm rõ nhu cầu, luồng và chính sách. Khi khách chọn Giao nhanh ngoài khu A, BA có thể đối chiếu chính sách giao hàng, tìm người sở hữu quy tắc và ghi lại câu trả lời. BA không mặc nhiên là người duyệt biểu phí.
-- **UI/UX Designer** tìm hiểu nhu cầu sử dụng và thiết kế cách thao tác/trình bày. Nếu hai lựa chọn giao hàng nhìn giống nhau và dễ bấm nhầm, Designer giúp đọc mẫu đã chốt và lý do thiết kế; không lấy một màu trên bản nháp làm quy tắc tính phí.
-- **Developer** triển khai và duy trì phần mềm: frontend có thể hiển thị lựa chọn, backend có thể kiểm tra vùng và trả phí. Developer giúp lần dấu khác biệt giữa phần đã hiện thực và yêu cầu; không khẳng định lỗi của bên nào chỉ vì màn hình là nơi thấy lỗi.
-- **Tester** đánh giá hành vi, truyền đạt bằng chứng và bất định. Ví dụ “Bản G12, khu A, Giao nhanh: mong 35.000 ₫ theo chính sách đã chốt, thực tế 25.000 ₫”. **QA (bảo đảm chất lượng)** là phạm vi rộng hơn, gồm những cách giúp quy trình tạo chất lượng nhất quán, chẳng hạn làm rõ chính sách và định nghĩa bằng chứng sớm. Có công ty gọi chức danh của tester là QA; tên gọi không chuyển trách nhiệm chất lượng của cả nhóm sang tester.
-- **DevOps Engineer** thường phối hợp việc tạo bản, triển khai, vận hành và độ tin cậy; cách phân công khác nhau. Nếu bản G12 chưa có ở nơi thử, hỏi người phụ trách nơi thử hoặc đường đưa bản vào nơi đó. Thiếu bản không chứng minh tính năng bị lỗi. Công cụ và môi trường sẽ học ở N09.
-- **Scrum Master**, nếu dùng Scrum, hỗ trợ Scrum được hiểu và thực hiện, giúp nhóm tăng hiệu quả và gỡ vướng. Không mặc nhiên chia việc cho từng người hay thay quản lý dự án. Nếu các bên không thống nhất được ai cần tham gia để gỡ vướng, Scrum Master có thể giúp thiết lập cuộc trao đổi, không tự đổi chính sách giao hàng.
+Giả sử cửa hàng thêm lựa chọn **Giao nhanh**. Cả nhóm cùng muốn khách thấy đúng phí, nhưng mỗi người giúp giải quyết một phần khác nhau. Bản đồ này chỉ mô tả cách phân công minh họa; không dùng nó thay cho phân công của nhóm thật.
+
+| Nhóm trách nhiệm | Đóng góp trong ca Giao nhanh                                                                                                                                                                  |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sản phẩm         | Product Manager tìm hiểu vì sao khách bỏ giỏ; PO ưu tiên việc làm rõ phí trên Product Backlog (danh sách công việc được sắp thứ tự của sản phẩm). Ưu tiên không tự quyết mức phí.             |
+| Nghiệp vụ        | BA (Business Analyst, người phân tích nghiệp vụ) đối chiếu điều kiện vùng với tài liệu. Người được giao quyền về chính sách giao hàng mới chốt mức phí hoặc ngoại lệ.                         |
+| Điều phối        | Project Manager, nếu có, phối hợp mốc và phụ thuộc giữa các bên. Điều phối lịch làm việc khác với phê duyệt chính sách hay thay đổi thiết kế.                                                 |
+| Thiết kế         | UI/UX Designer tìm hiểu khó khăn khi sử dụng, làm rõ cách phân biệt các lựa chọn giao và hiển thị phí trong mẫu thiết kế.                                                                     |
+| Kỹ thuật         | Developer hiện thực và duy trì phần mềm: chẳng hạn frontend hiển thị lựa chọn, backend kiểm tra vùng và trả phí. Cả hai nơi đều cần bằng chứng trước khi quy nguyên nhân.                     |
+| Chất lượng       | Tester đối chiếu quy tắc đã chốt với hành vi ở bản thử và ghi kỳ vọng, thực tế, điều chưa chắc. QA (bảo đảm chất lượng) rộng hơn hoạt động kiểm thử, gồm cải thiện cách làm để phòng sai sót. |
+| Vận hành         | DevOps Engineer hoặc đầu mối môi trường phối hợp tạo bản, đưa bản vào nơi thử và hỗ trợ độ tin cậy theo phân công. Họ giúp xác nhận bản G12 đã sẵn sàng, không mặc nhiên sở hữu mọi vấn đề.   |
+| Scrum            | Scrum Master giúp nhóm hiểu và áp dụng Scrum, cải thiện cách làm và thúc đẩy gỡ vướng. Không mặc nhiên phân việc cho từng người hay chốt biểu phí.                                            |
+
+Một chức danh QA có thể thực hiện công việc Tester. Điều quan trọng là phân biệt **bằng chứng kiểm thử** với **cách cả nhóm tạo và bảo đảm chất lượng**: BA làm rõ quy tắc, Designer so lại mẫu, Developer kiểm tra hiện thực và Tester ghi điều quan sát. Không ai trở thành người duyệt chất lượng duy nhất chỉ vì tên vai trò.
+
+### Chọn người theo điều cần biết
+
+| Điều cần làm rõ                           | Hỏi trước và mang theo gì?                                                                                             | Chưa được suy ra                                              |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Ngoài khu A có Giao nhanh không, phí nào? | BA: mang điều kiện vùng và tài liệu đang có; nhờ tìm người có quyền chốt ngoại lệ nếu tài liệu chưa nói.               | BA tự phê duyệt biểu phí.                                     |
+| Hai nút giao nhìn quá giống nhau          | Designer: đưa ảnh và mẫu thiết kế đã thống nhất để so; nếu bản thử lệch mẫu, đưa chênh lệch cho Developer.             | Màu trên mẫu nháp là quy tắc nghiệp vụ.                       |
+| Không có G12 để thử                       | Đầu mối môi trường: nêu G12, nơi định thử và bản hiện đang có. Scrum Master có thể hỗ trợ nếu cần gỡ vướng phối hợp.   | Tính năng đã lỗi khi chưa chạy được bản cần thử.              |
+| Hai đề xuất cùng muốn làm trước           | PO: nêu giá trị từng mục và hạn chế đã biết; nếu vướng lịch hoặc người, trao đổi thêm với đầu mối điều phối.           | Người điều phối có quyền đổi ưu tiên sản phẩm.                |
+| Phí đã chốt nhưng kết quả khác            | Developer phụ trách, kèm chứng cứ Tester ghi: G12, khu A, Giao nhanh, mong 35.000 ₫ theo chính sách, thực tế 25.000 ₫. | Sai ở frontend hay backend chỉ vì thấy số tiền trên màn hình. |
 
 ## Ai bị ảnh hưởng, ai mua và ai thực sự dùng?
 

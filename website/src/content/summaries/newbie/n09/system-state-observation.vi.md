@@ -8,22 +8,30 @@ locale: "vi"
 version: 1
 ---
 
-## Version không phải build
+## Thẻ bối cảnh CART-27
 
-Version 1.4.0 là nhãn; build 142 hoặc 143 là đầu ra xác định; commit chỉ mốc mã nguồn. About có thể chỉ báo web, không báo API. Dùng About, bảng triển khai được cấp, hoặc thông tin đội cung cấp; ghi “chưa rõ” nếu thiếu.
+**Version** là nhãn. **Build ID** nhận diện bản dựng hoặc artifact theo quy ước dự án. **Commit SHA** chỉ mốc mã nguồn. About có thể chỉ cho biết bản web, không nói build API hay cấu hình.
 
-## Thiết lập và log
+| Bối cảnh             | Lượt giả lập                                                              |
+| -------------------- | ------------------------------------------------------------------------- |
+| TEST, 10:13 ICT      | `shop-qa.example` · Chromium · T-A17 Người mua.                           |
+| About và bảng deploy | 1.4.0/build 142 active từ `7cf142a`.                                      |
+| Còn thiếu            | 143/`e7a019b` deploy dở lúc 10:11; `cart-api-test.example` chưa rõ build. |
 
-Cấu hình chọn endpoint/cờ, có thể được đưa vào bản lúc dựng hoặc đọc lúc chạy. Hai nơi cùng artifact 143 nhưng nối hai sandbox khác có thể cho hành vi khác; đó là giả thuyết cần kiểm tra an toàn, không tự sửa config. Log có thời điểm, mức và nội dung; 03:13:23Z là 10:13:23 ICT. Ghép bằng mã CX-17 trong ví dụ; ERROR CX-99 không thuộc lượt đó chỉ vì cùng giờ.
+Cấu hình có thể gắn lúc build hoặc đọc lúc chạy; cùng gói vẫn có thể khác sandbox hay cờ. Đó chưa phải nguyên nhân.
 
-## Ca CART-27
+**Đọc log:** Timestamp ghi thời điểm và múi giờ. Level thường có INFO (thông tin), WARN (cảnh báo), ERROR (lỗi); do hệ thống quy ước, không chỉ ra nguyên nhân. Xem thành phần và sự kiện. Request ID nhận diện một yêu cầu; Correlation ID nối sự kiện khi cùng mã được truyền và ghi nhất quán.
 
-TEST, Chromium, T-A17 Người mua: trước thao tác A = 1 × 40.000 ₫ và B = 1 × 25.000 ₫. Sau khi thêm A, A = 2, B = 1, tổng hiện 65.000 thay vì 105.000 ₫. Lúc 10:11 giờ VN, deploy 143 chưa hoàn tất; 10:12 bảng active web 142 và 10:13 About báo 1.4.0/build 142. Dự kiến 143, build API chưa biết.
+```text
+10:13:22 ICT  UI/INFO        CX-17  Đổi lượng; web 142
+03:13:23Z     API/INFO       CX-17  Nhận yêu cầu
+03:13:23Z     Sandbox/ERROR  CX-99  Không sẵn sàng
+```
 
-Log giả lập: 10:13:22 ICT UI ghi đổi lượng CX-17; 03:13:23Z API ghi nhận CX-17; cùng giây có ERROR sandbox CX-99. Ghép hai dòng CX-17, không gán dòng CX-99 cho lỗi giỏ. Hỏi đầu mối xác nhận 143 đang phục vụ ở TEST và thông tin API đã lọc rồi thử lại cùng dữ liệu. Không kết luận bản sửa đã được chạy hay xác định nguyên nhân. Che token, cookie và dữ liệu thật.
+03:13:23Z = 10:13:23 ICT. CX-17 nối UI với API; ERROR CX-99 không thuộc lượt đó. Nhận yêu cầu chưa chứng minh tổng đúng; thiếu dòng trích không chứng minh sự kiện không xảy ra.
+
+**Bàn giao:** Giỏ có A = 1 (40.000 ₫), B = 1 (25.000 ₫). Thêm A: A = 2, B = 1; tổng 65.000 ₫ thay vì 105.000 ₫ trên web 142. Chưa thử 143. Chờ xác nhận 143 đang chạy và build API được phép biết rồi thử cùng dữ liệu; che bí mật và dữ liệu thật.
 
 ## Tài liệu tham khảo
 
-- [OpenTelemetry: Mô hình dữ liệu bản ghi sự kiện](https://opentelemetry.io/docs/specs/otel/logs/data-model/)
-- [OpenFeature: Cờ tính năng và ngữ cảnh đánh giá](https://openfeature.dev/docs/reference/intro/)
-- [The Twelve-Factor App: Tách lúc dựng và lúc chạy](https://12factor.net/build-release-run)
+[OpenTelemetry: Bản ghi log](https://opentelemetry.io/docs/specs/otel/logs/data-model/) · [OpenFeature: Cờ tính năng](https://openfeature.dev/docs/reference/intro/) · [Twelve-Factor: Dựng và chạy](https://12factor.net/build-release-run)
