@@ -24,7 +24,7 @@ One row per stable task ID. Order is preserved from the original inventory, not 
 | ID | Status | Type | Owner | Priority | Depends on / gates | Record / evidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | CD-0001 | INTEGRATED | Historical | — | — | BE-01 INTEGRATED; Feature First gate clear | [L24](https://github.com/dnk22/tester-roadmap/blob/7678ccb6c4b3b67a39e87aae4efbdd6426987e42/docs/workflows/development/implementation-status.md#L24) |
-| CD-0002 | IN_REVIEW | Corrective | Mít | Draft PR #72: exact CI and independent source review PASS; independent browser QA pending | WEB-02 RELEASED; Feature First clear; QA-0002 backlink verified | [record](tasks/active/CD-0002.md) |
+| CD-0002 | INTEGRATED | Corrective | Mít | Owner merged PR #72; exact post-merge CI PASS; QA-0002 awaiting independent Hosted DEV retest | WEB-02 RELEASED; QA backlink verified | [verified record](https://github.com/dnk22/tester-roadmap/blob/8e970a812ab43de26ae82f9c1328a260cb0ee6a7/docs/workflows/development/tasks/active/CD-0002.md) |
 | WEB-01 | RELEASED | Historical | — | — | — | [L25](https://github.com/dnk22/tester-roadmap/blob/7678ccb6c4b3b67a39e87aae4efbdd6426987e42/docs/workflows/development/implementation-status.md#L25) |
 | WEB-02 | RELEASED | Historical | — | — | WEB-01 | [L26](https://github.com/dnk22/tester-roadmap/blob/7678ccb6c4b3b67a39e87aae4efbdd6426987e42/docs/workflows/development/implementation-status.md#L26) |
 | WEB-02.11 | INTEGRATED | Historical | — | — | WEB-02 | [L27](https://github.com/dnk22/tester-roadmap/blob/7678ccb6c4b3b67a39e87aae4efbdd6426987e42/docs/workflows/development/implementation-status.md#L27) |
