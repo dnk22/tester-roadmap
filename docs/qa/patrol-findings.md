@@ -67,6 +67,9 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 - Retest (15/12/2026, phiên QA 20:08 ICT): Hosted DEV `5866be22b4d3359eecc00aba8d83999a0642dffa`, deployment `dpl_Fp8icnaZvGXacAvGdhDPWwVkcFjm`. Cùng hiện tượng nay được xác nhận trong Quiz nhúng cuối [Bài 1: Máy tính, phần cứng và phần mềm](https://tester-lab-dev.vercel.app/learn/newbie/computer-os/computers-hardware-software/), Chrome desktop 1363 × 936, VI, Guest.
 - Tái hiện 2/2: dùng mục lục đến mục “4. Data (Dữ liệu)” rồi tải lại. Dưới “Kiểm tra kiến thức” thoáng hiện “Câu hỏi cho phần này chưa có sẵn.” trong DOM; sau đó thông báo tự mất và nút “Bắt đầu kiểm tra” xuất hiện, khả dụng mà không cần tải lại lần nữa. Quan sát DOM trước/sau, không đo thời lượng hiển thị chính xác và không nộp Quiz.
 
+- Retest (2026-12-20 QA-PATROL 21:54 ICT (manual)): Hosted DEV `d57906bf008d6f7743eb68820a2a8bef2fe3fd7c`, Chrome desktop 1363 × 936, Guest. Không thấy các thông báo ‘chưa sẵn sàng’ cũ qua 4 tuyến gốc (ít nhất hai lượt lấy trạng thái mỗi tuyến): Quiz nhúng Bài 1, Quiz chương N01, Ôn tập lọc N01 (78 câu), Practice. Bắt được trạng thái tải đúng ở Bài 1/Quiz chương, gồm reload tại neo Data. Snapshot có thể bỏ sót flash rất ngắn; chưa đủ để đóng cả bốn luồng. QA-0005 là wording khác, vẫn tái hiện.
+
+
 ### QA-0004 — Guest không thể bắt đầu Quiz khi nội dung báo chưa đồng bộ
 - Type: BUG. Status: OPEN (historical observation; latest deployment retest required). Confidence: confirmed on recorded historical deployment, current state unknown.
 - Category: FUNCTIONAL / RELIABILITY; Priority: P1 (historically blocked all tested quiz start flows). Screen: FT-03-01, FT-03-02, FT-03-03.
@@ -83,6 +86,9 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 - Reproduction: 2/2 trên mỗi luồng, kể cả sau tải lại hoặc chọn “Đọc lại”.
 - Evidence: Thông báo và trạng thái nút quan sát trực tiếp trong Chrome; không kiểm thử tài khoản đăng nhập hoặc thiết bị di động.
 
+- Retest (2026-12-20 QA-PATROL 21:54 ICT (manual)): Hosted DEV `d57906bf008d6f7743eb68820a2a8bef2fe3fd7c`, Chrome desktop 1363 × 936, Guest. Không tái hiện 3/3: Guest bắt đầu thành công Quiz nhúng Bài 1 (1/5), Quiz chương N01 (1/10) và Ôn tập mọi phạm vi + Ngẫu nhiên (1/10; 378 câu khả dụng). Không cần Đọc lại, không trả lời/nộp bài, không có kiểm thử Account/mobile. Có thể đề xuất đóng theo phạm vi gốc; giữ trạng thái hiện tại trong lượt retest này.
+
+
 ### QA-0005 — Bài thực hành báo đang xác minh số câu hỏi khi tải
 - Type: BUG. Status: OPEN (historical observation; latest deployment retest required). Confidence: confirmed on recorded historical deployment, current state unknown.
 - Category: UX / LOCALIZATION; Priority: P3 (misleading transient wording; exercise remains usable). Screen: FT-04-01, FT-04-02.
@@ -96,6 +102,9 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 - Reproduction: 4/4 lần tải lại, 1/2 lần quan sát khi mở kết quả từ lịch sử.
 - Evidence: Chuỗi trên được quan sát với vai trò `status` trong cây trợ năng Chrome. Không đo thời lượng hiển thị.
 
+- Retest (2026-12-20 QA-PATROL 21:54 ICT (manual)): Hosted DEV `d57906bf008d6f7743eb68820a2a8bef2fe3fd7c`, Chrome desktop 1363 × 936, Guest. Tái hiện 2 lần mở Practice VI (sáng và tối): role=status ‘Đang xác minh số câu hỏi…’ trước khi Phiếu quan sát 0/9 dùng được. Ba snapshot reload đã ở trạng thái dùng được. Lịch sử Guest trống; ca mở kết quả lịch sử NOT_RUN, không tạo dữ liệu Hosted DEV.
+
+
 ### QA-0006 — Escape làm mất tiêu điểm bàn phím khi đóng menu con tài khoản
 - Type: BUG. Status: OPEN (historical observation; latest deployment retest required). Confidence: confirmed on recorded historical deployment, current state unknown.
 - Category: ACCESSIBILITY / UI; Priority: P2 (keyboard focus loss after submenu closes). Screen: FT-01-04.
@@ -108,6 +117,8 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 - Actual result: Menu con đóng, Tài khoản vẫn mở, nhưng tiêu điểm rơi về `BODY` (`AXWebArea`). Không còn viền focus và Enter không mở lại menu; Tab vẫn tiếp tục được.
 - Reproduction: Ngôn ngữ EN 2/2 và VI 1/1; Theme EN 1/1.
 - Evidence: Tiêu điểm được quan sát trong Chrome; không thử trình đọc màn hình thật hoặc mobile.
+
+- Retest (2026-12-20 QA-PATROL 21:54 ICT (manual)): Hosted DEV `d57906bf008d6f7743eb68820a2a8bef2fe3fd7c`, Chrome desktop 1363 × 936, Guest. Tái hiện 3/3 trên desktop Guest giao diện tối (Ngôn ngữ VI, EN và Theme EN): Escape đóng menu con, Account còn mở, `activeElement` là BODY. [CD-0003](https://github.com/dnk22/tester-roadmap/blob/a134414b057d0f573f00baacf4a36371a0f9d5e8/docs/workflows/development/tasks/active/CD-0003.md) xử lý riêng việc khôi phục focus.
 
 
 ## New findings
