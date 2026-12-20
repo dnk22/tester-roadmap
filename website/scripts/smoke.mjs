@@ -388,9 +388,34 @@ try {
         await page.keyboard.press("Control+k");
         const search = page.locator("site-search dialog");
         await search.waitFor({ state: "visible" });
-        await search.locator("input").fill(v.search);
+        const searchInput = search.locator("input");
+        assert.ok(
+          await searchInput.evaluate((node) => node === document.activeElement),
+        );
+        await searchInput.fill(v.search);
         await search.locator(`a[href="${v.prefix}/learn/"]`).first().waitFor();
+        const isVietnamese = v.locale === "vi";
+        await search
+          .getByRole("button", {
+            name: isVietnamese ? "Xóa tìm kiếm" : "Clear",
+            exact: true,
+          })
+          .waitFor();
+        await search
+          .getByText(isVietnamese ? /^\d+ kết quả cho / : /^\d+ results? for /)
+          .waitFor();
         assert.equal(await search.locator('a[href*="/demo"]').count(), 0);
+
+        const missingTerm = "qxzvjkwptn";
+        await searchInput.fill(missingTerm);
+        await search
+          .getByText(
+            isVietnamese
+              ? `Không có kết quả cho ${missingTerm}`
+              : `No results for ${missingTerm}`,
+            { exact: true },
+          )
+          .waitFor();
         await page.keyboard.press("Escape");
         await search.waitFor({ state: "hidden" });
       }
