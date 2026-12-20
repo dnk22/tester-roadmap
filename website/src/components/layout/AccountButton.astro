@@ -103,16 +103,25 @@ import UiText from "../ui/UiText.astro";
     let logoutError: MessageKey | null = null;
     let busy = false;
 
-    function refocusOnEscape(event: KeyboardEvent) {
-      if (
-        event.key === "Escape" &&
-        event.target instanceof Element &&
-        event.target.closest("[data-dropdown-panel]") === panel &&
-        panel?.matches(":popover-open")
-      )
-        trigger?.focus();
-    }
-    panel.addEventListener("keydown", refocusOnEscape);
+    panel.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      // Preserve native pointer dismissal; Escape closes only the active layer.
+      const activePanel =
+        panel.querySelector<HTMLElement>(
+          "[data-dropdown-panel]:popover-open",
+        ) ?? panel;
+      if (!activePanel.matches(":popover-open")) return;
+      const activeTrigger =
+        activePanel === panel
+          ? trigger
+          : activePanel.parentElement?.querySelector<HTMLButtonElement>(
+              ":scope > [data-dropdown-trigger]",
+            );
+      if (!activeTrigger) return;
+      event.preventDefault();
+      activePanel.hidePopover();
+      activeTrigger.focus({ preventScroll: true });
+    });
     let hadUser = false;
     const render = () => {
       const state = auth.store.getState();

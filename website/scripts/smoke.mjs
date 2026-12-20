@@ -597,8 +597,40 @@ try {
         }),
         true,
       );
+      if (width === 1440) {
+        for (const id of ["language-options", "theme-options"]) {
+          const submenuTrigger = account.locator(`[aria-controls="${id}"]`);
+          const submenu = account.locator(`#${id}`);
+          await submenuTrigger.press("Enter");
+          await submenu.waitFor({ state: "visible" });
+          await page.keyboard.press("Tab");
+          assert.ok(
+            await submenu.evaluate((panel) =>
+              panel.contains(document.activeElement),
+            ),
+            `Expected keyboard focus inside ${id}`,
+          );
+          await page.keyboard.press("Escape");
+          await submenu.waitFor({ state: "hidden" });
+          assert.equal(await account.isVisible(), true);
+          assert.equal(
+            await submenuTrigger.evaluate(
+              (button) => button === document.activeElement,
+            ),
+            true,
+            `Escape must restore the ${id} trigger`,
+          );
+        }
+      }
       await page.keyboard.press("Escape");
       await account.waitFor({ state: "hidden" });
+      if (width === 1440)
+        assert.equal(
+          await accountTrigger.evaluate(
+            (button) => button === document.activeElement,
+          ),
+          true,
+        );
       if (width < 1024)
         assert.ok(
           await page.locator(".content-toolbar [data-open-menu]").isVisible(),
