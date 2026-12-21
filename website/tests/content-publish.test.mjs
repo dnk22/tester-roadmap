@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { publishModule } from "../scripts/content/publish-module.mjs";
+import { publishAutomatically } from "../scripts/content/publish-automatic.mjs";
 import {
   bankQuestion,
   release,
@@ -349,4 +350,174 @@ test("existing-module mode rejects other registry changes and unknown module", a
     /EXISTING_MODULE_REQUIRED/u,
   );
   assert.deepEqual(f.calls, ["snapshot", "snapshot"]);
+});
+
+const canonicalBefore = {
+  manifest: release(revision),
+  questions: initial.questions,
+};
+const testParents = new Map([
+  ["test-lesson", { moduleId: "test-module", domainId: "test-domain" }],
+]);
+function automatic(f, overrides = {}) {
+  return publishAutomatically({
+    ...f.options,
+    previous: canonicalBefore,
+    parents: testParents,
+    ...overrides,
+  });
+}
+
+test("automatic classifier uses one exact predecessor and existing planner for all three paths", async () => {
+  const bank = {
+    manifest: canonicalBefore.manifest,
+    questions: [
+      bankQuestion({ version: 2 }),
+      bankQuestion({ id: "additional-question" }),
+    ],
+  };
+  for (const [name, overrides, expectedRevision] of [
+    ["module", () => ({}), "3"],
+    ["bank", () => bank, "3"],
+    ["existing-module", (f) => existingUpdate(f.options), "3"],
+    [
+      "existing-module",
+      (f) => ({
+        manifest: existingUpdate(f.options).manifest,
+        questions: initial.questions,
+      }),
+      "2",
+    ],
+  ]) {
+    const f = fixture();
+    const opts = overrides(f);
+    const plan = await automatic(f, opts);
+    assert.equal(plan.lane, name);
+    assert.equal(plan.status, "DRY_RUN");
+    assert.equal(plan.plannedRevision, expectedRevision);
+    assert.deepEqual(f.state(), initial);
+    assert.doesNotMatch(JSON.stringify(plan), /correctAnswers|Tiếng Việt/u);
+    const applied = await automatic(f, {
+      ...opts,
+      dryRun: false,
+      expectedPlan: plan.planFingerprint,
+    });
+    assert.equal(applied.status, "APPLIED");
+    assert.equal(f.state().state.questionBankRevision, expectedRevision);
+    const replay = await automatic(f, opts);
+    assert.equal(replay.lane, "no-change");
+    assert.equal(replay.status, "NO_CHANGE");
+    assert.equal(replay.beforeRevision, expectedRevision);
+    assert.equal(f.calls.filter((call) => call === "apply").length, 1);
+  }
+});
+
+test("automatic classifier fails closed on missing rows, stale fingerprints and same-module accumulated drift", async () => {
+  const f = fixture();
+  const next = existingUpdate(f.options);
+  await assert.rejects(
+    automatic(f, { ...next, questions: [] }),
+    /MISSING_BANK_ROW/u,
+  );
+  await assert.rejects(
+    automatic(f, {
+      ...next,
+      previous: {
+        ...canonicalBefore,
+        questions: [bankQuestion({ version: 2 })],
+      },
+      questions: [bankQuestion({ version: 3 })],
+    }),
+    /ACCUMULATED_TARGET_DRIFT/u,
+  );
+  const plan = await automatic(f, next);
+  await assert.rejects(
+    automatic(f, { ...next, dryRun: false, expectedPlan: "0".repeat(64) }),
+    /STALE_PLAN/u,
+  );
+  assert.doesNotMatch(JSON.stringify(plan), /correctAnswers/u);
+  assert.equal(f.calls.includes("apply"), false);
+});
+
+test("automatic classifier rejects multiple registry modules and mixed unrelated bank changes", async () => {
+  const f = fixture();
+  await assert.rejects(
+    automatic(f, {
+      questions: [
+        bankQuestion({ version: 2 }),
+        ...f.options.questions.slice(1),
+      ],
+    }),
+    /UNRELATED_BANK_DRIFT/u,
+  );
+  const secondFixture = fixture("newbie-n03");
+  const combined = release(revision, {
+    ...semantic,
+    modules: [
+      ...f.options.manifest.modules,
+      ...secondFixture.options.manifest.modules.filter(
+        ({ id }) => id === "newbie-n03",
+      ),
+    ],
+    lessons: [
+      ...f.options.manifest.lessons,
+      ...secondFixture.options.manifest.lessons.filter(
+        ({ moduleId }) => moduleId === "newbie-n03",
+      ),
+    ],
+    assessments: [
+      ...f.options.manifest.assessments,
+      ...secondFixture.options.manifest.assessments.filter(
+        ({ lessonId, moduleId }) =>
+          moduleId === "newbie-n03" || lessonId?.startsWith("newbie-n03-"),
+      ),
+    ],
+  });
+  await assert.rejects(
+    automatic(f, {
+      manifest: combined,
+      questions: [
+        ...f.options.questions,
+        ...secondFixture.options.questions.slice(1, -1),
+      ],
+    }),
+    /UNSUPPORTED_AUTOMATIC_DELTA/u,
+  );
+  const firstPlan = await f.run();
+  await f.run({ dryRun: false, expectedPlan: firstPlan.planFingerprint });
+  const prior = f.state();
+  const pair = release(revision, {
+    ...prior.manifest,
+    lessons: prior.manifest.lessons.map((lesson) => ({
+      ...lesson,
+      version: ["test-lesson", "newbie-n02-lesson-1"].includes(lesson.id)
+        ? lesson.version + 1
+        : lesson.version,
+    })),
+  });
+  await assert.rejects(
+    automatic(f, {
+      manifest: pair,
+      questions: prior.questions,
+      previous: {
+        manifest: release(revision, prior.manifest),
+        questions: prior.questions,
+      },
+    }),
+    /UNSUPPORTED_AUTOMATIC_DELTA/u,
+  );
+  assert.equal(f.calls.filter((call) => call === "apply").length, 1);
+});
+
+test("automatic apply requires a reviewed fingerprint and remains DEV-only", async () => {
+  const f = fixture();
+  await assert.rejects(
+    automatic(f, { target: "prod" }),
+    /PUBLICATION_AUTOMATIC_DEV_ONLY/u,
+  );
+  await assert.rejects(
+    automatic(f, { dryRun: false }),
+    /PUBLICATION_AUTOMATIC_PLAN_REQUIRED/u,
+  );
+  assert.deepEqual(f.calls, []);
 });

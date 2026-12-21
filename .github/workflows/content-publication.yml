@@ -125,7 +125,7 @@ jobs:
         run: |
           command -v psql >/dev/null
           node supabase/ci/content-publication-auto-github.mjs
-      - name: Plan or apply the exact publication fingerprint
+      - name: Verify plan and apply one authorized publication lane
         env:
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ inputs.mode || 'apply' }}

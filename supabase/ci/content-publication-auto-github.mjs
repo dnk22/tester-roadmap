@@ -19,6 +19,45 @@ const check = (ok, code) => {
 };
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 
+const servingPaths = [
+  "question-bank",
+  "website",
+  ":(exclude)website/scripts/content/**",
+  ":(exclude)website/tests/**",
+];
+
+export async function resolveContentScope(revision, read = git) {
+  check(sha.test(revision ?? ""), "INVALID_DEV_EXECUTION_CONTEXT");
+  const contentRevision = await read(
+    "log",
+    "--first-parent",
+    "-1",
+    "--format=%H",
+    revision,
+    "--",
+    ...servingPaths,
+  );
+  check(sha.test(contentRevision ?? ""), "UNVERIFIED_CONTENT_SOURCE");
+  const base = await read("rev-parse", contentRevision + "^1");
+  check(
+    sha.test(base ?? "") && base !== contentRevision,
+    "UNVERIFIED_CONTENT_SOURCE",
+  );
+  check(
+    !(await read(
+      "diff",
+      "--name-only",
+      contentRevision,
+      revision,
+      "--",
+      "question-bank",
+      "website/src/content",
+    )),
+    "UNVERIFIED_CONTENT_SOURCE",
+  );
+  return { contentRevision, base };
+}
+
 // Metadata-only scheduler ticks are not publication attempts. Only the
 // already-authorized CI catch-up request may trigger recovery of a stale run.
 export function eligiblePush(event, env, read = git) {
@@ -200,18 +239,10 @@ if (
         process.exit(0);
       }
     }
-    const contentRevision = git(
-      "log",
-      "--first-parent",
-      "-1",
-      "--format=%H",
-      "--",
-      "website",
-      "question-bank",
-    );
+    const scope = await resolveContentScope(process.env.GITHUB_SHA);
     const result = await verifyAutoAdmission({
       api: githubApi(process.env.GH_TOKEN),
-      contentRevision,
+      contentRevision: scope.contentRevision,
       wait: process.env.WAIT_FOR_CI === "true",
     });
     console.log(JSON.stringify(result));

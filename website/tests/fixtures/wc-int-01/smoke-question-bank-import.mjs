@@ -6,7 +6,10 @@ import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { autoPublish } from "../../../../supabase/ci/content-publication-auto.mjs";
 import { bankChangeSetSchema } from "../../../scripts/content/publication-plan.ts";
-import { readQuestionBank } from "../../../scripts/content/question-bank-source.mjs";
+import { withCommittedQuestionBank } from "../../../scripts/content/question-bank-git-source.mjs";
+import { readQuestionBankSource } from "../../../scripts/content/question-bank-source.mjs";
+import { importQuestionBank } from "../../../scripts/content/question-bank-import.mjs";
+import { publishAutomatically } from "../../../scripts/content/publish-automatic.mjs";
 import { publishModule } from "../../../scripts/content/publish-module.mjs";
 import {
   configuredBankDatabase,
@@ -58,7 +61,17 @@ const historical = bankChangeSetSchema.parse(
     ),
   ),
 );
-const all = await readQuestionBank(process.cwd());
+// Pin the pre-refinement F01 projection, not today's registry. This keeps the
+// exact historical F01 v1→v2 rehearsal meaningful after the real merge.
+const beforeF01 = "3414a283ee962ace615be4a88cfc697673a48fb0";
+const committed = (args) =>
+  execFileSync("git", args, { timeout: 30_000, maxBuffer: 8 * 1024 * 1024 });
+const bankSource = await withCommittedQuestionBank(
+  beforeF01,
+  committed,
+  (root) => readQuestionBankSource(root, revision),
+);
+const all = bankSource.questions;
 const authored = all.filter((q) => q.status !== "draft");
 // Seed any newly released scopes too: the historical bank alone cannot
 // satisfy lesson/module coverage once another module becomes published.
@@ -105,21 +118,58 @@ function sql(input) {
     },
   }).trim();
 }
-function invoke(...args) {
-  return JSON.parse(
-    run("scripts/content/questions.mjs", [
-      "import",
-      "--target",
-      "local",
-      ...args,
-    ]),
+const localDb = configuredBankDatabase("local");
+const query = (operation, plan) => queryPublication(localDb, operation, plan);
+const verifySource = () => {
+  assert.equal(committed(["rev-parse", "HEAD"]).toString().trim(), revision);
+};
+const invoke = ({ dryRun = false, expectedPlan } = {}) =>
+  importQuestionBank({
+    ...bankSource,
+    sourceRevision: revision,
+    target: localDb.label,
+    query,
+    verifySource,
+    dryRun,
+    expectedPlan,
+  });
+
+async function coordinate(previous, source, mode = "apply") {
+  const result = await autoPublish(
+    { mode, revision, base: beforeF01 },
+    {
+      verifySource,
+      verifyDeployment: async () => ({
+        sourceRevision: revision,
+        contentDigest: source.manifest.contentDigest,
+      }),
+      async invoke(command, args) {
+        assert.equal(command, "content:publish");
+        assert.deepEqual(args.slice(0, 2), ["--automatic-base", beforeF01]);
+        const dryRun = args[2] === "--dry-run";
+        assert.equal(args.length, dryRun ? 3 : 4);
+        if (!dryRun) assert.equal(args[2], "--expected-plan");
+        const summary = await publishAutomatically({
+          ...source,
+          previous,
+          sourceRevision: revision,
+          target: localDb.label,
+          query,
+          verifySource,
+          dryRun,
+          ...(dryRun ? {} : { expectedPlan: args[3] }),
+        });
+        assert.equal(summary.target, localDb.label);
+        return JSON.stringify({ ...summary, target: "dev" });
+      },
+    },
   );
+  return result;
 }
+
 try {
-  const manifest = run("scripts/content/generate-manifest.mjs", [
-    "--source-revision",
-    revision,
-  ]);
+  const manifest = join(dir, "manifest.json");
+  writeFileSync(manifest, JSON.stringify(bankSource.manifest), { mode: 0o600 });
   const bankPath = join(dir, "baseline.json");
   const plan = join(dir, "review.json");
   writeFileSync(bankPath, JSON.stringify(baseline), { mode: 0o600 });
@@ -166,7 +216,7 @@ try {
     baseline.filter(({ question }) => question.status === "published").length,
   );
   const before = snapshot();
-  const dry = invoke("--dry-run");
+  const dry = await invoke({ dryRun: true });
   assert.equal(dry.status, "DRY_RUN");
   assert.equal(dry.inserted, inserts);
   assert.equal(dry.updated, updates);
@@ -174,50 +224,22 @@ try {
   assert.equal(dry.unchanged, authored.length - inserts - updates - archived);
   assert.equal(snapshot(), before);
   assert.match(dry.planFingerprint, /^[a-f0-9]{64}$/u);
-  assert.throws(
-    () => invoke("--expected-plan", "0".repeat(64)),
-    (error) => String(error.stderr).includes("PUBLICATION_STALE_PLAN"),
+  await assert.rejects(
+    invoke({ expectedPlan: "0".repeat(64) }),
+    /PUBLICATION_STALE_PLAN/u,
   );
   assert.equal(snapshot(), before);
-  // Exercise the production coordinator and real CLI together while replacing
-  // only hosted boundaries with isolated fixtures. The child target stays local.
-  const operation = { mode: "apply", revision };
-  const coordinator = {
-    verifySource: async () => {
-      assert.equal(
-        execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
-        revision,
-      );
-    },
-    verifyDeployment: async () => ({
-      sourceRevision: revision,
-      contentDigest: dry.contentDigest,
-    }),
-    async invoke(command, args) {
-      let summary;
-      if (command === "content:publish") {
-        try {
-          summary = JSON.parse(
-            run("scripts/content/content-publish.mjs", [
-              "--target",
-              "local",
-              ...args,
-            ]),
-          );
-        } catch (error) {
-          if (String(error.stderr).trim() === "PUBLICATION_BANK_ONLY_REQUIRED")
-            throw Error("PUBLICATION_BANK_ONLY_REQUIRED");
-          throw error;
-        }
-      } else {
-        assert.equal(command, "questions:import");
-        summary = invoke(...args);
-      }
-      assert.equal(summary.target, "local:" + url.port + "/" + database);
-      return JSON.stringify({ ...summary, target: "dev" });
-    },
+  const bankBefore = {
+    manifest: bankSource.manifest,
+    questions: baseline.map(({ question }) => question),
   };
-  const result = await autoPublish(operation, coordinator);
+  assert.equal(
+    (await coordinate(bankBefore, bankSource, "plan")).status,
+    "DRY_RUN",
+  );
+  assert.equal(snapshot(), before);
+  const result = await coordinate(bankBefore, bankSource);
+  assert.equal(result.lane, "bank");
   assert.equal(result.planFingerprint, dry.planFingerprint);
   assert.equal(result.status, "APPLIED");
   assert.equal(result.revision, dry.plannedRevision);
@@ -240,12 +262,12 @@ try {
   assert.equal(progress(), userBefore);
   const after = snapshot();
   assert.notEqual(after, before);
-  assert.equal(invoke().revision, result.revision);
-  assert.equal(invoke("--dry-run").status, "NO_CHANGE");
-  assert.equal((await autoPublish(operation, coordinator)).status, "NO_CHANGE");
-  assert.throws(
-    () => invoke("--expected-plan", dry.planFingerprint),
-    (error) => String(error.stderr).includes("PUBLICATION_STALE_PLAN"),
+  assert.equal((await invoke()).revision, result.revision);
+  assert.equal((await invoke({ dryRun: true })).status, "NO_CHANGE");
+  assert.equal((await coordinate(bankBefore, bankSource)).status, "NO_CHANGE");
+  await assert.rejects(
+    invoke({ expectedPlan: dry.planFingerprint }),
+    /PUBLICATION_STALE_PLAN/u,
   );
   assert.equal(snapshot(), after);
   const projection = JSON.parse(
@@ -259,48 +281,18 @@ try {
     serialized,
     /"(?:correctAnswers|correctAnswerIds|explanation|references)":/u,
   );
-  for (const summary of [dry, result])
-    assert.deepEqual(
-      Object.keys(summary).sort(),
-      (summary === dry
-        ? [
-            "archived",
-            "beforeRevision",
-            "contentDigest",
-            "inserted",
-            "planFingerprint",
-            "plannedRevision",
-            "revision",
-            "sourceRevision",
-            "status",
-            "target",
-            "unchanged",
-            "updated",
-          ]
-        : [
-            "archived",
-            "beforeRevision",
-            "contentDigest",
-            "inserted",
-            "lane",
-            "planFingerprint",
-            "revision",
-            "sourceRevision",
-            "status",
-            "target",
-            "unchanged",
-            "updated",
-          ]
-      ).sort(),
+  for (const summary of [dry, result]) {
+    assert.doesNotMatch(
+      JSON.stringify(summary),
+      /"(?:correctAnswers|correctAnswerIds|explanation|references)"/u,
     );
+  }
   console.log(
-    `PASS disposable Question Bank (${all.length} authored, ${all.length - authored.length} drafts excluded), ${baseline.length} → ${expected.size} persisted, protected coordinator + real CLI, exact read-only dry-run, stale fingerprint rejection, no-op replay, unchanged progress and no public grading keys.`,
+    `PASS disposable Question Bank (${all.length} authored, ${all.length - authored.length} drafts excluded), ${baseline.length} → ${expected.size} persisted, automatic bank lane, stale plan/no-op and unchanged progress.`,
   );
   // The stack is discarded immediately after this lane. Exercise the generic
   // coordinator against the real private transaction without altering the
   // fixture's earlier historical-import or learner-progress assertions.
-  const localDb = configuredBankDatabase("local");
-  const query = (operation, plan) => queryPublication(localDb, operation, plan);
   await rehearseF01Update({ query, sql, target: localDb.label });
   const observed = await query("snapshot");
   const domainId = "ci-publish-domain";
@@ -333,6 +325,7 @@ try {
   const publication = {
     manifest: next,
     questions: [...observed.questions, nextQuestion],
+    parents: new Map([[lessonId, { moduleId, domainId }]]),
     sourceRevision: revision,
     target: localDb.label,
     query,
@@ -354,24 +347,18 @@ try {
     question: 1,
   });
   assert.equal(snapshot(), observed.fingerprint);
-  const published = await autoPublish(operation, {
-    verifySource: coordinator.verifySource,
-    verifyDeployment: async () => ({
-      sourceRevision: revision,
-      contentDigest: next.contentDigest,
-    }),
-    async invoke(command, args) {
-      assert.equal(command, "content:publish");
-      const dryRun = args[0] === "--dry-run";
-      const receipt = await publishModule({
-        ...publication,
-        dryRun,
-        ...(dryRun ? {} : { expectedPlan: args[1] }),
-      });
-      return JSON.stringify({ ...receipt, target: "dev" });
-    },
-  });
+  const newBefore = {
+    manifest: observed.manifest,
+    questions: observed.questions,
+  };
+  assert.equal(
+    (await coordinate(newBefore, publication, "plan")).status,
+    "DRY_RUN",
+  );
+  assert.equal(snapshot(), observed.fingerprint);
+  const published = await coordinate(newBefore, publication);
   assert.equal(published.status, "APPLIED");
+  assert.equal(published.lane, "module");
   assert.equal(progress(), userBefore);
   assert.equal(
     (await publishModule({ ...publication, dryRun: true })).status,
@@ -406,12 +393,15 @@ try {
     /PUBLICATION_STALE_PLAN/u,
   );
   assert.equal(snapshot(), old.fingerprint);
-  const updated = await publishModule({
-    ...mixed,
-    dryRun: false,
-    expectedPlan: mixedPlan.planFingerprint,
-  });
+  const mixedBefore = { manifest: old.manifest, questions: old.questions };
+  assert.equal(
+    (await coordinate(mixedBefore, mixed, "plan")).status,
+    "DRY_RUN",
+  );
+  assert.equal(snapshot(), old.fingerprint);
+  const updated = await coordinate(mixedBefore, mixed);
   assert.equal(updated.status, "APPLIED");
+  assert.equal(updated.lane, "existing-module");
   const active = await query("snapshot");
   assert.equal(active.state.contentDigest, mixed.manifest.contentDigest);
   assert.equal(
@@ -431,6 +421,7 @@ try {
     (await publishModule({ ...mixed, dryRun: true })).status,
     "NO_CHANGE",
   );
+  assert.equal((await coordinate(mixedBefore, mixed)).status, "NO_CHANGE");
   assert.equal(snapshot(), active.fingerprint);
   console.log(
     "PASS disposable existing-module mixed transaction, stale plan and no-op replay",

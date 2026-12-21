@@ -43,70 +43,103 @@ const bankPlan = {
   archived: 0,
   unchanged: 26,
 };
-const { plannedRevision, ...bankReceipt } = bankPlan;
-const fixture = (bank = false) => {
+const base = "5".repeat(40);
+const beforeContentDigest = "4".repeat(64);
+const request = { revision, base, mode: "apply" };
+const planArgs = ["content:publish", "--automatic-base", base, "--dry-run"];
+function automaticPlan(lane) {
+  if (lane === "module") return { lane, ...modulePlan, beforeContentDigest };
+  if (lane === "bank")
+    return { lane, ...bankPlan, beforeContentDigest: contentDigest };
+  if (lane === "existing-module") return { lane, ...coordinatedPlan };
+  return {
+    ...modulePlan,
+    lane: "no-change",
+    status: "NO_CHANGE",
+    moduleId: null,
+    plannedRevision: "2",
+    beforeContentDigest: contentDigest,
+    inserted: Object.fromEntries(
+      Object.keys(modulePlan.inserted).map((key) => [key, 0]),
+    ),
+  };
+}
+function sanitized(s) {
+  if (s.lane !== "existing-module") return s;
+  const { inserted, ...result } = s;
+  return result;
+}
+function fixture(lane = "module") {
   const calls = [];
+  const plan = automaticPlan(lane);
+  const receipt = { ...plan, status: "APPLIED" };
+  if (lane === "bank") {
+    receipt.revision = receipt.plannedRevision;
+    delete receipt.plannedRevision;
+  }
   return {
     calls,
+    plan,
+    receipt,
     deps: {
       verifySource: async () => calls.push("source"),
-      verifyDeployment: async () => proof,
+      verifyDeployment: async () => {
+        calls.push("deployment");
+        return proof;
+      },
       invoke: async (command, args) => {
         calls.push([command, ...args]);
-        if (bank && command === "content:publish")
-          throw Error("PUBLICATION_BANK_ONLY_REQUIRED");
-        if (args[0] === "--dry-run")
-          return JSON.stringify(bank ? bankPlan : modulePlan);
-        return JSON.stringify(
-          bank
-            ? { ...bankReceipt, revision: plannedRevision, status: "APPLIED" }
-            : { ...modulePlan, status: "APPLIED" },
-        );
+        return JSON.stringify({
+          ...(args[2] === "--dry-run" ? plan : receipt),
+          neverExpose: "private payload",
+        });
       },
     },
   };
-};
+}
+const lanes = ["module", "bank", "existing-module"];
 
-test("new module and bank-only use exactly the same CLI and reviewed fingerprint", async () => {
-  for (const bank of [false, true]) {
-    const f = fixture(bank);
-    const receipt = await autoPublish({ revision, mode: "apply" }, f.deps);
-    assert.equal(receipt.status, "APPLIED");
-    assert.equal(receipt.lane, bank ? "bank" : "module");
-    assert.deepEqual(f.calls.at(-1), [
-      bank ? "questions:import" : "content:publish",
-      "--expected-plan",
-      fingerprint,
+test("all three automatic lanes forward the exact fingerprint once and sanitize output", async () => {
+  for (const lane of lanes) {
+    const f = fixture(lane);
+    assert.deepEqual(await autoPublish(request, f.deps), sanitized(f.receipt));
+    assert.deepEqual(f.calls, [
+      "source",
+      "deployment",
+      planArgs,
+      "source",
+      "deployment",
+      [
+        "content:publish",
+        "--automatic-base",
+        base,
+        "--expected-plan",
+        fingerprint,
+      ],
+      "deployment",
     ]);
   }
 });
-test("plan-only lock overrides apply, including when the write flag is true", async () => {
-  for (const bank of [false, true]) {
-    const f = fixture(bank);
-    const mode = resolvePublicationMode({
-      MODE: "apply",
-      TESTERLAB_DEV_PUBLICATION_PLAN_ONLY: "true",
-      TESTERLAB_DEV_PUBLICATION_ENABLED: "true",
-    });
-    assert.equal(mode, "plan");
-    assert.equal(
-      (await autoPublish({ revision, mode }, f.deps)).status,
-      "DRY_RUN",
-    );
+test("plan-only overrides the enabled writer in all lanes; no change never applies", async () => {
+  const mode = resolvePublicationMode({
+    MODE: "apply",
+    TESTERLAB_DEV_PUBLICATION_PLAN_ONLY: "true",
+    TESTERLAB_DEV_PUBLICATION_ENABLED: "true",
+  });
+  assert.equal(mode, "plan");
+  for (const lane of [...lanes, "no-change"]) {
+    const f = fixture(lane);
     assert.deepEqual(
-      f.calls.filter(Array.isArray),
-      bank
-        ? [
-            ["content:publish", "--dry-run"],
-            ["questions:import", "--dry-run"],
-          ]
-        : [["content:publish", "--dry-run"]],
+      await autoPublish(
+        lane === "no-change" ? request : { ...request, mode },
+        f.deps,
+      ),
+      sanitized(f.plan),
     );
+    assert.deepEqual(f.calls.filter(Array.isArray), [planArgs]);
   }
 });
-
-test("plan-only leaves deployment checks intact and rejects ambiguous config", () => {
-  assert.equal(resolvePublicationMode({ MODE: "plan" }), "plan");
+test("deployment-check survives plan-only and invalid or disabled mode fails closed", () => {
   assert.equal(
     resolvePublicationMode({
       MODE: "deployment-check",
@@ -114,17 +147,16 @@ test("plan-only leaves deployment checks intact and rejects ambiguous config", (
     }),
     "deployment-check",
   );
-  assert.throws(
-    () => resolvePublicationMode({ MODE: "apply" }),
-    /HOSTED_DEV_PUBLICATION_DISABLED/u,
-  );
   assert.equal(
     resolvePublicationMode({
       MODE: "apply",
-      TESTERLAB_DEV_PUBLICATION_PLAN_ONLY: "false",
       TESTERLAB_DEV_PUBLICATION_ENABLED: "true",
     }),
     "apply",
+  );
+  assert.throws(
+    () => resolvePublicationMode({ MODE: "apply" }),
+    /HOSTED_DEV_PUBLICATION_DISABLED/u,
   );
   for (const value of ["TRUE", "yes", " true "])
     assert.throws(
@@ -137,70 +169,89 @@ test("plan-only leaves deployment checks intact and rejects ambiguous config", (
       /INVALID_DEV_PUBLICATION_MODE/u,
     );
 });
-
-test("plan mode and identical module never write", async () => {
-  const f = fixture();
-  assert.equal(
-    (await autoPublish({ revision, mode: "plan" }, f.deps)).status,
-    "DRY_RUN",
-  );
-  assert.equal(f.calls.filter(Array.isArray).length, 1);
-  const noOp = {
-    ...modulePlan,
-    status: "NO_CHANGE",
-    moduleId: null,
-    plannedRevision: "2",
-    inserted: Object.fromEntries(
-      Object.keys(modulePlan.inserted).map((k) => [k, 0]),
-    ),
-  };
-  f.deps.invoke = async (_, args) => {
-    assert.deepEqual(args, ["--dry-run"]);
-    return JSON.stringify(noOp);
-  };
-  assert.equal(
-    (await autoPublish({ revision, mode: "apply" }, f.deps)).status,
-    "NO_CHANGE",
-  );
-});
-test("wrong deployment digest and generic module failure block before any apply/fallback", async () => {
-  for (const bank of [true, false]) {
-    const f = fixture(bank);
-    f.deps.verifyDeployment = async () => ({
-      ...proof,
-      contentDigest: "a".repeat(64),
-    });
-    await assert.rejects(
-      autoPublish({ revision, mode: "apply" }, f.deps),
+test("invalid target, stale HEAD/deployment, and unsupported or failed dry-run never apply or fall back", async () => {
+  let verifies = 0;
+  let deployments = 0;
+  for (const [override, error] of [
+    [
+      {
+        verifySource: async () => {
+          if (++verifies === 2) throw Error("stale HEAD");
+        },
+      },
+      /stale HEAD/u,
+    ],
+    [
+      {
+        verifyDeployment: async () => ({
+          ...proof,
+          ...(++deployments === 2 ? { sourceRevision: base } : {}),
+        }),
+      },
+      /DEV_DEPLOYMENT_CHANGED/u,
+    ],
+    [
+      {
+        verifyDeployment: async () => ({
+          ...proof,
+          contentDigest: beforeContentDigest,
+        }),
+      },
       /DEV_MANIFEST_NOT_DEPLOYED/u,
+    ],
+  ]) {
+    const f = fixture("existing-module");
+    await assert.rejects(
+      autoPublish(request, { ...f.deps, ...override }),
+      error,
     );
-    assert.ok(f.calls.filter(Array.isArray).every((c) => c[1] === "--dry-run"));
+    assert.deepEqual(f.calls.filter(Array.isArray), [planArgs]);
+  }
+  for (const code of [
+    "PUBLICATION_UNRELATED_BANK_DRIFT",
+    "PUBLICATION_BANK_ONLY_REQUIRED",
+    "PUBLICATION_DRY_RUN_MISMATCH",
+  ]) {
+    const f = fixture("bank");
+    await assert.rejects(
+      autoPublish(request, {
+        ...f.deps,
+        invoke: async (cmd, args) => {
+          f.calls.push([cmd, ...args]);
+          throw Error(code);
+        },
+      }),
+      new RegExp(code, "u"),
+    );
+    assert.deepEqual(f.calls.filter(Array.isArray), [planArgs]);
   }
   const f = fixture();
-  f.deps.invoke = async (command) => {
-    assert.equal(command, "content:publish");
-    throw Error("PUBLICATION_UNRELATED_BANK_DRIFT");
-  };
-  await assert.rejects(
-    autoPublish({ revision, mode: "apply" }, f.deps),
-    /UNRELATED_BANK_DRIFT/u,
-  );
+  f.plan.target = "prod";
+  await assert.rejects(autoPublish(request, f.deps), /INVALID_MODULE_RECEIPT/u);
+  assert.deepEqual(f.calls.filter(Array.isArray), [planArgs]);
 });
-test("ambiguous apply remains failed and never retries", async () => {
-  const f = fixture();
-  let writes = 0;
-  const invoke = f.deps.invoke;
-  f.deps.invoke = async (command, args) => {
-    if (args[0] === "--dry-run") return invoke(command, args);
-    writes++;
-    throw Error("connection lost");
-  };
-  await assert.rejects(
-    autoPublish({ revision, mode: "apply" }, f.deps),
-    /NO_AUTOMATIC_RETRY/u,
-  );
-  assert.equal(writes, 1);
+test("ambiguous apply or any scope/receipt drift leaves an unknown outcome and never retries", async () => {
+  for (const mutate of [
+    () => {
+      throw Error("connection lost");
+    },
+    (r) => ({ ...r, planFingerprint: "0".repeat(64) }),
+    (r) => ({ ...r, beforeContentDigest: "0".repeat(64) }),
+    (r) => ({ ...r, updated: { ...r.updated, lessons: ["other-lesson"] } }),
+  ]) {
+    const f = fixture("existing-module");
+    let writes = 0;
+    const invoke = f.deps.invoke;
+    f.deps.invoke = async (cmd, args) => {
+      if (args[2] === "--dry-run") return invoke(cmd, args);
+      writes++;
+      return JSON.stringify(mutate(f.receipt));
+    };
+    await assert.rejects(autoPublish(request, f.deps), /NO_AUTOMATIC_RETRY/u);
+    assert.equal(writes, 1);
+  }
 });
+
 test("Vercel green ignored build, wrong tree, target and stale alias cannot authorize writes", async () => {
   const status = {
     context: "Vercel",
