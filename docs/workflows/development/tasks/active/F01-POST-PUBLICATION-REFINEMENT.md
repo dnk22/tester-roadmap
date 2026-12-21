@@ -12,4 +12,6 @@ At next normal intake under AG-04/HE-04, reconcile workers and records, verify l
 
 ## Checkpoints and verification
 
+Claimed on 2026-12-21 ICT by Mít. Verified base `cd69f749c0733490451e2fb31f2c0c3b26744cde`, approved scope blob `2ce4a293fa3094d2ca8c2b4adbe33ed6876af135`, both dependencies INTEGRATED; exact Queue guard passed; no existing branch, PR or overlapping worker observed. Next: bounded correction and independent verification on `content/f01-post-publication-refinement`.
+
 Admission only — 2026-12-21 ICT. At `e3b96dd6cf23316c82b33cc7cbde53450a4572b7`, F01-DEVELOPMENT and F01-DEV-PUBLICATION are INTEGRATED in canonical queue; no matching follow-up row or record, no matching follow-up branch or open F01 PR was observed in connector search. This is not verification of live worker inactivity. Retrieved post-publication review identifies F01.01, .02, .06, existing f01-05-q10 and weak distractors, plus default-visible F01.06 solution; scoped findings in approved revision. Architect inspected source at exact baseline and records PO approval only, not an implementation, test, agent launch, DB write, hosted acceptance or new schedule.
