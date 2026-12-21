@@ -293,7 +293,12 @@ try {
   // The stack is discarded immediately after this lane. Exercise the generic
   // coordinator against the real private transaction without altering the
   // fixture's earlier historical-import or learner-progress assertions.
-  await rehearseF01Update({ query, sql, target: localDb.label });
+  await rehearseF01Update({
+    query,
+    sql,
+    target: localDb.label,
+    previous: bankSource,
+  });
   const observed = await query("snapshot");
   const domainId = "ci-publish-domain";
   const moduleId = "ci-publish-module";
@@ -348,7 +353,7 @@ try {
   });
   assert.equal(snapshot(), observed.fingerprint);
   const newBefore = {
-    manifest: observed.manifest,
+    manifest: release(revision, observed.manifest),
     questions: observed.questions,
   };
   assert.equal(
@@ -393,7 +398,10 @@ try {
     /PUBLICATION_STALE_PLAN/u,
   );
   assert.equal(snapshot(), old.fingerprint);
-  const mixedBefore = { manifest: old.manifest, questions: old.questions };
+  const mixedBefore = {
+    manifest: publication.manifest,
+    questions: publication.questions,
+  };
   assert.equal(
     (await coordinate(mixedBefore, mixed, "plan")).status,
     "DRY_RUN",

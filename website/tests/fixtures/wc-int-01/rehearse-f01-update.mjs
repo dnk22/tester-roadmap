@@ -24,7 +24,7 @@ const changed = [
 
 // Called only from the isolated bank smoke after its real baseline import.
 // Keep the general mixed-transaction smoke after F01 leaves this baseline.
-export async function rehearseF01Update({ query, sql, target }) {
+export async function rehearseF01Update({ query, sql, target, previous }) {
   assert.equal(process.env.TESTERLAB_DISPOSABLE_BANK_CI, "1");
   assert.match(target, /^local:\d+\/(?:testerlab_bank_ci|postgres)$/u);
   const current = await query("snapshot");
@@ -165,7 +165,7 @@ export async function rehearseF01Update({ query, sql, target }) {
     ...source,
     target,
     sourceRevision: candidate,
-    previous: { manifest: current.manifest, questions: current.questions },
+    previous,
     query,
     verifySource() {},
   };
