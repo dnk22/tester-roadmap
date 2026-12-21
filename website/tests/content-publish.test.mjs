@@ -257,3 +257,96 @@ test("bank-only lane is explicit only for an identical registry", async () => {
   );
   assert.ok(!f.calls.includes("apply"));
 });
+
+function existingUpdate(options) {
+  return {
+    ...options,
+    existingModuleId: "test-module",
+    manifest: release(revision, {
+      ...semantic,
+      lessons: semantic.lessons.map((lesson) => ({ ...lesson, version: 2 })),
+    }),
+    questions: [
+      bankQuestion({ version: 2 }),
+      bankQuestion({
+        id: "future-draft",
+        lessonId: "draft-lesson",
+        status: "draft",
+      }),
+    ],
+  };
+}
+
+test("explicit existing-module mixed update only changes scoped versions", async () => {
+  const f = fixture();
+  const next = existingUpdate(f.options);
+  const dry = await f.run(next);
+  assert.equal(dry.status, "DRY_RUN");
+  assert.deepEqual(dry.updated, {
+    lessons: ["test-lesson"],
+    questions: ["test-question"],
+  });
+  assert.equal(
+    Object.values(dry.inserted).reduce((a, b) => a + b),
+    0,
+  );
+  assert.equal(dry.beforeContentDigest, initial.state.contentDigest);
+  assert.equal(dry.beforeRevision, "2");
+  assert.equal(dry.plannedRevision, "3");
+  assert.doesNotMatch(JSON.stringify(dry), /correctAnswers|Tiếng Việt/u);
+  await assert.rejects(
+    f.run({ ...next, dryRun: false, expectedPlan: "0".repeat(64) }),
+    /STALE_PLAN/u,
+  );
+  assert.equal(
+    (await f.run({ ...next, dryRun: false, expectedPlan: dry.planFingerprint }))
+      .status,
+    "APPLIED",
+  );
+  assert.equal(f.state().questions.length, 1);
+  assert.equal((await f.run(next)).status, "NO_CHANGE");
+  assert.equal(f.calls.filter((call) => call === "apply").length, 1);
+});
+
+test("existing-module mode rejects new, missing, moved or non-increasing question rows", async () => {
+  for (const [questions, reason] of [
+    [
+      [bankQuestion({ version: 2 }), bankQuestion({ id: "inserted" })],
+      /UNSUPPORTED_BANK_UPDATE/u,
+    ],
+    [[], /MISSING_BANK_ROW/u],
+    [
+      [bankQuestion({ version: 2, lessonId: "other-lesson" })],
+      /UNSUPPORTED_BANK_UPDATE/u,
+    ],
+    [
+      [bankQuestion({ content: "changed without version" })],
+      /UNSUPPORTED_BANK_UPDATE/u,
+    ],
+    [
+      [bankQuestion({ version: 2, status: "archived" })],
+      /UNSUPPORTED_BANK_UPDATE/u,
+    ],
+  ]) {
+    const f = fixture();
+    await assert.rejects(
+      f.run({ ...existingUpdate(f.options), questions }),
+      reason,
+    );
+    assert.deepEqual(f.calls, ["snapshot"]);
+  }
+});
+
+test("existing-module mode rejects other registry changes and unknown module", async () => {
+  const f = fixture();
+  const next = existingUpdate(f.options);
+  await assert.rejects(
+    f.run({ ...next, manifest: f.options.manifest }),
+    /UNSUPPORTED_REGISTRY_UPDATE/u,
+  );
+  await assert.rejects(
+    f.run({ ...next, existingModuleId: "not-published" }),
+    /EXISTING_MODULE_REQUIRED/u,
+  );
+  assert.deepEqual(f.calls, ["snapshot", "snapshot"]);
+});

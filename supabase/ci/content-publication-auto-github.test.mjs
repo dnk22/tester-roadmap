@@ -150,3 +150,27 @@ test("exact protected dev, owner merge, DEV-only environment and both CI require
   ])
     await assert.rejects(verify({}, overrides));
 });
+
+test("publication support tooling alone never admits an automatic DEV writer", () => {
+  const support = [
+    "website/scripts/content/publish-module.mjs",
+    "website/tests/fixtures/wc-int-01/smoke-question-bank-import.mjs",
+    "supabase/ci/content-publication-auto-github.mjs",
+    ".github/workflows/content-publication.yml",
+    "docs/publication/f01-coordinated-dev-cutover.md",
+  ];
+  assert.equal(
+    eligiblePush(event, env, () => support.join("\n")),
+    false,
+  );
+  assert.equal(
+    eligiblePush(event, env, () =>
+      [...support, "website/src/content/f01.mdx"].join("\n"),
+    ),
+    true,
+  );
+  assert.equal(
+    eligiblePush(event, env, () => "website/src/components/Search.astro"),
+    true,
+  );
+});

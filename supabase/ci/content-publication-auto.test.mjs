@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   autoPublish,
+  coordinatedPublish,
+  coordinatedRequest,
   resolvePublicationMode,
   verifyLiveDev,
   waitForLiveDev,
@@ -284,4 +286,125 @@ test("read-only deployment readiness polling is bounded and rejects wrong target
     /VERCEL_READY/u,
   );
   assert.equal(calls, 3);
+});
+
+const coordinatedPlan = {
+  ...common,
+  moduleId: "foundation-f01",
+  status: "DRY_RUN",
+  beforeContentDigest: "4".repeat(64),
+  inserted: {
+    domain: 0,
+    module: 0,
+    lesson: 0,
+    assessment: 0,
+    practice: 0,
+    question: 0,
+  },
+  updated: { lessons: ["test-lesson"], questions: ["test-question"] },
+};
+const manual = {
+  GITHUB_EVENT_NAME: "workflow_dispatch",
+  GITHUB_ACTOR: "dnk22",
+  REQUESTED_MODULE: "foundation-f01",
+};
+test("coordinated mode requires explicit PO dispatch and reviewed apply fingerprint", () => {
+  assert.equal(coordinatedRequest({}, "apply"), null);
+  assert.equal(coordinatedRequest(manual, "plan").moduleId, "foundation-f01");
+  assert.equal(
+    coordinatedRequest({ ...manual, REVIEWED_PLAN: fingerprint }, "apply")
+      .expectedPlan,
+    fingerprint,
+  );
+  for (const invalid of [
+    [{ ...manual, GITHUB_EVENT_NAME: "push" }, "plan"],
+    [{ ...manual, GITHUB_ACTOR: "other" }, "plan"],
+    [manual, "apply"],
+    [{ ...manual, REVIEWED_PLAN: fingerprint }, "plan"],
+  ]) {
+    assert.throws(
+      () => coordinatedRequest(...invalid),
+      /INVALID_COORDINATED_PUBLICATION_REQUEST/u,
+    );
+  }
+});
+
+test("coordinated workflow checks deployed digest and fails without exact reviewed plan", async () => {
+  const calls = [];
+  const deps = {
+    verifySource: async () => {},
+    verifyDeployment: async () => proof,
+    invoke: async (command, args) => {
+      calls.push([command, ...args]);
+      return JSON.stringify({
+        ...coordinatedPlan,
+        status: args[0] === "--dry-run" ? "DRY_RUN" : "APPLIED",
+        privateField: "not passed to summary",
+      });
+    },
+  };
+  const args = { revision, moduleId: "foundation-f01" };
+  assert.equal(
+    (await coordinatedPublish({ ...args, mode: "plan" }, deps)).status,
+    "DRY_RUN",
+  );
+  await assert.rejects(
+    coordinatedPublish(
+      { ...args, mode: "apply", expectedPlan: "0".repeat(64) },
+      deps,
+    ),
+    /REVIEWED_PLAN_MISMATCH/u,
+  );
+  await assert.rejects(
+    coordinatedPublish(
+      { ...args, mode: "plan" },
+      {
+        ...deps,
+        verifyDeployment: async () => ({
+          ...proof,
+          contentDigest: "0".repeat(64),
+        }),
+      },
+    ),
+    /DEV_MANIFEST_NOT_DEPLOYED/u,
+  );
+  assert.ok(calls.every(([, flag]) => flag === "--dry-run"));
+  const r = await coordinatedPublish(
+    { ...args, mode: "apply", expectedPlan: fingerprint },
+    deps,
+  );
+  assert.equal(r.status, "APPLIED");
+  assert.equal(r.privateField, undefined);
+  assert.deepEqual(calls.at(-1), [
+    "content:publish",
+    "--expected-plan",
+    fingerprint,
+    "--module",
+    "foundation-f01",
+  ]);
+});
+
+test("coordinated uncertain apply is never retried", async () => {
+  let writes = 0;
+  await assert.rejects(
+    coordinatedPublish(
+      {
+        revision,
+        mode: "apply",
+        expectedPlan: fingerprint,
+        moduleId: "foundation-f01",
+      },
+      {
+        verifySource: async () => {},
+        verifyDeployment: async () => proof,
+        invoke: async (_, [flag]) => {
+          if (flag === "--dry-run") return JSON.stringify(coordinatedPlan);
+          writes++;
+          throw Error("ambiguous");
+        },
+      },
+    ),
+    /PUBLICATION_OUTCOME_UNVERIFIED_NO_AUTOMATIC_RETRY/u,
+  );
+  assert.equal(writes, 1);
 });

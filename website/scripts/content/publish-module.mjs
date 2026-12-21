@@ -8,6 +8,85 @@ import {
 
 const hash = /^[a-f0-9]{64}$/u;
 
+function existingModulePlan({
+  current,
+  manifest,
+  questions,
+  sourceRevision,
+  target,
+  moduleId,
+}) {
+  const module = current.manifest.modules.find(({ id }) => id === moduleId);
+  if (module?.status !== "published")
+    throw new Error("PUBLICATION_EXISTING_MODULE_REQUIRED");
+
+  const priorLessons = new Map(
+    current.manifest.lessons.map((lesson) => [lesson.id, lesson]),
+  );
+  const nextLessons = new Map(
+    manifest.lessons.map((lesson) => [lesson.id, lesson]),
+  );
+  const publishedHere = (lessonId) => {
+    const lesson = priorLessons.get(lessonId);
+    return lesson?.moduleId === moduleId && lesson.status === "published";
+  };
+  const oldQuestions = new Map(
+    current.questions.map((question) => [question.id, question]),
+  );
+  const authored = new Map(
+    questions.map((question) => [question.id, question]),
+  );
+  if (authored.size !== questions.length)
+    throw new Error("PUBLICATION_DUPLICATE_QUESTION");
+  if (
+    current.questions.some(
+      ({ id, status }) => status !== "draft" && !authored.has(id),
+    )
+  )
+    throw new Error("PUBLICATION_MISSING_BANK_ROW");
+
+  const scoped = [];
+  for (const question of questions) {
+    const previous = oldQuestions.get(question.id);
+    if (
+      question.status === "draft" &&
+      (!previous || previous.status === "draft")
+    )
+      continue;
+    if (previous && fingerprint(previous) === fingerprint(question)) continue;
+    if (
+      previous?.status !== "published" ||
+      question.status !== "published" ||
+      previous.lessonId !== question.lessonId ||
+      !publishedHere(question.lessonId) ||
+      question.version <= previous.version
+    )
+      throw new Error("PUBLICATION_UNSUPPORTED_BANK_UPDATE");
+    scoped.push({ question, reviewedPresentation: false });
+  }
+  const plan = createPublicationPlan({
+    current,
+    manifest,
+    sourceRevision,
+    target,
+    initialize: false,
+    questions: scoped,
+  });
+  for (const { family, action, id } of plan.review.rows) {
+    if (family === "question" && action === "UPDATE") continue;
+    if (family !== "lesson" || action !== "UPDATE" || !publishedHere(id))
+      throw new Error("PUBLICATION_UNSUPPORTED_REGISTRY_UPDATE");
+    const prior = priorLessons.get(id);
+    const next = nextLessons.get(id);
+    if (
+      next.version <= prior.version ||
+      fingerprint({ ...next, version: prior.version }) !== fingerprint(prior)
+    )
+      throw new Error("PUBLICATION_UNSUPPORTED_LESSON_UPDATE");
+  }
+  return { plan, moduleId };
+}
+
 function modulePlan({ current, manifest, questions, sourceRevision, target }) {
   if (!current.state) throw new Error("PUBLICATION_ACTIVE_REGISTRY_REQUIRED");
   const priorModules = new Set(current.manifest.modules.map(({ id }) => id));
@@ -136,6 +215,7 @@ export async function publishModule({
   target,
   dryRun,
   expectedPlan,
+  existingModuleId,
   query,
   verifySource,
 }) {
@@ -151,13 +231,17 @@ export async function publishModule({
     return parsed.data;
   };
   const current = await snapshot();
-  const { plan, moduleId } = modulePlan({
+  const inputPlan = {
     current,
     manifest,
     questions,
     sourceRevision,
     target,
-  });
+  };
+  const { plan, moduleId } =
+    existingModuleId === undefined
+      ? modulePlan(inputPlan)
+      : existingModulePlan({ ...inputPlan, moduleId: existingModuleId });
   const planFingerprint = fingerprint(plan.review);
   if (expectedPlan !== undefined && expectedPlan !== planFingerprint)
     throw new Error("PUBLICATION_STALE_PLAN");
@@ -189,12 +273,28 @@ export async function publishModule({
     practice: 0,
     question: 0,
   };
-  for (const { family } of plan.review.rows) counts[family]++;
+  for (const { family, action } of plan.review.rows)
+    if (action === "INSERT") counts[family]++;
+  const updated =
+    existingModuleId === undefined
+      ? {}
+      : {
+          updated: {
+            lessons: plan.review.rows
+              .filter(({ family }) => family === "lesson")
+              .map(({ id }) => id),
+            questions: plan.review.rows
+              .filter(({ family }) => family === "question")
+              .map(({ id }) => id),
+          },
+          beforeContentDigest: current.state.contentDigest,
+        };
   const details = {
     target,
     sourceRevision,
     moduleId,
     inserted: counts,
+    ...updated,
     beforeRevision: current.state.questionBankRevision,
     plannedRevision: plan.review.after.questionBankRevision,
     contentDigest: plan.review.after.contentDigest,
