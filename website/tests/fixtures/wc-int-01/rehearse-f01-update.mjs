@@ -71,17 +71,18 @@ export async function rehearseF01Update({ query, sql, target }) {
   );
 
   const uid = "00000000-0000-4000-8000-000000049910";
+  const otherUid = "00000000-0000-4000-8000-000000049916";
   const historical = "00000000-0000-4000-8000-000000049911";
   const pending = "00000000-0000-4000-8000-000000049912";
   const fresh = "00000000-0000-4000-8000-000000049913";
   const reopen = "00000000-0000-4000-8000-000000049914";
   const literal = (value) => "'" + String(value).replaceAll("'", "''") + "'";
   const json = (value) => literal(JSON.stringify(value)) + "::jsonb";
-  const account = (statement) =>
+  const account = (statement, owner = uid) =>
     JSON.parse(
       sql(
         "set request.jwt.claims = " +
-          literal(JSON.stringify({ sub: uid, role: "authenticated" })) +
+          literal(JSON.stringify({ sub: owner, role: "authenticated" })) +
           "; set role authenticated; select " +
           statement +
           ";",
@@ -123,7 +124,16 @@ export async function rehearseF01Update({ query, sql, target }) {
     ]) +
     ")";
   const oldDigest = current.state.contentDigest;
-  sql(`insert into auth.users(id) values ('${uid}');
+  const otherLesson = current.manifest.lessons.find(
+    (lesson) => lesson.moduleId !== moduleId && lesson.status === "published",
+  ).id;
+  const otherStatus = (digest) =>
+    account(
+      `api.get_lesson_status_map(array['${lessonId}',${literal(otherLesson)}],1,'${digest}')`,
+      otherUid,
+    );
+  sql(`insert into auth.users(id) values ('${uid}'),('${otherUid}');
+    insert into platform.lesson_progress(user_id,lesson_id) values ('${otherUid}','${lessonId}');
     insert into platform.lesson_progress(user_id,lesson_id,status,completed_at)
       select '${uid}',id,'COMPLETED',now() from platform.content_lessons where module_id='${moduleId}';
     insert into platform.module_quiz_passes(user_id,module_id,assessment_version,passed_at,attempt_id)
@@ -138,6 +148,13 @@ export async function rehearseF01Update({ query, sql, target }) {
   assert.equal(assignment(historical).questions[0].questionId, questionId);
   const firstResult = submit(historical);
   assert.equal(firstResult.score, 100);
+  const historicalSnapshot = () =>
+    sql(
+      `select to_jsonb(answer) from platform.quiz_attempt_answers answer where attempt_id='${historical}';`,
+    );
+  const oldHistory = historicalSnapshot();
+  assert.ok(oldHistory, "Historical answer snapshot exists");
+  assert.equal(otherStatus(oldDigest)[lessonId], "IN_PROGRESS");
   const pendingBefore = assignment(pending);
   assert.equal(pendingBefore.questions[0].questionVersion, 1);
   const oldSummary = summary(oldDigest);
@@ -189,7 +206,20 @@ export async function rehearseF01Update({ query, sql, target }) {
     ).status,
     "COMPLETED",
   );
+  assert.equal(otherStatus(nextDigest)[lessonId], "IN_PROGRESS");
+  assert.equal(
+    account(
+      `api.open_lesson(${literal(otherLesson)},'00000000-0000-4000-8000-000000049917',1,'${nextDigest}')`,
+      otherUid,
+    ).status,
+    "IN_PROGRESS",
+  );
+  assert.equal(otherStatus(nextDigest)[otherLesson], "IN_PROGRESS");
   assert.equal(submit(historical).status, "ALREADY_PROCESSED");
+  assert.ok(
+    historicalSnapshot() === oldHistory,
+    "Historical answer snapshot remains unchanged",
+  );
   assert.equal(
     summary(nextDigest).quiz.totalAnswers,
     oldSummary.quiz.totalAnswers,
@@ -199,7 +229,9 @@ export async function rehearseF01Update({ query, sql, target }) {
       JSON.stringify(pendingBefore),
     "Owned pending assignment remains pinned",
   );
-  assert.equal(submit(pending).score, 100);
+  const pendingResult = submit(pending);
+  assert.equal(pendingResult.score, 100);
+  assert.equal(pendingResult.questionResults[0].questionVersion, 1);
   assert.equal(assignment(fresh).questions[0].questionVersion, 2);
   assert.throws(
     () => guest(grading(active)),
