@@ -3,7 +3,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { setTimeout as sleep } from "node:timers/promises";
 import { decodeSummary } from "./content-publication.mjs";
-import { githubApi } from "./content-publication-auto-github.mjs";
+import {
+  githubApi,
+  resolveContentScope,
+  verifyAutoAdmission,
+} from "./content-publication-auto-github.mjs";
 
 const run = promisify(execFile);
 const website = fileURLToPath(new URL("../../website/", import.meta.url));
@@ -21,6 +25,27 @@ const families = [
   "practice",
   "question",
 ];
+const planCodes = new Set([
+  "PUBLICATION_AUTOMATIC_DEV_ONLY",
+  "PUBLICATION_AUTOMATIC_PLAN_REQUIRED",
+  "PUBLICATION_UNVERIFIED_CONTENT_PROVENANCE",
+  "PUBLICATION_ACCUMULATED_TARGET_DRIFT",
+  "PUBLICATION_UNSUPPORTED_AUTOMATIC_DELTA",
+  "PUBLICATION_MISSING_BANK_ROW",
+  "PUBLICATION_DUPLICATE_QUESTION",
+  "PUBLICATION_INVALID_ACTIVE_REGISTRY",
+  "PUBLICATION_INVALID_SNAPSHOT",
+  "PUBLICATION_AUTOMATIC_SCOPE_MISMATCH",
+  "PUBLICATION_UNSUPPORTED_BANK_UPDATE",
+  "PUBLICATION_UNSUPPORTED_REGISTRY_UPDATE",
+  "PUBLICATION_UNSUPPORTED_LESSON_UPDATE",
+  "PUBLICATION_UNRELATED_OR_INCOMPLETE_DELTA",
+  "PUBLICATION_INCOMPLETE_MODULE",
+  "PUBLICATION_UNRELATED_BANK_DRIFT",
+  "PUBLICATION_PARTIAL_OR_UNEXPECTED_MODULE",
+  "PUBLICATION_DRY_RUN_MISMATCH",
+  "PUBLICATION_STALE_PLAN",
+]);
 const check = (ok, code) => {
   if (!ok) throw Error(code);
 };
@@ -34,7 +59,9 @@ export function decodeModule(stdout, revision, phase) {
   check(
     s?.target === "dev" &&
       s.sourceRevision === revision &&
+      typeof s.planFingerprint === "string" &&
       hash.test(s.planFingerprint) &&
+      typeof s.contentDigest === "string" &&
       hash.test(s.contentDigest) &&
       typeof s.beforeRevision === "string" &&
       number.test(s.beforeRevision) &&
@@ -153,81 +180,104 @@ export async function verifyLiveDev({ revision, git, api, fetcher = fetch }) {
   };
 }
 
+function decodeAutomatic(stdout, revision, phase) {
+  const rows = stdout
+    .split(/\r?\n/u)
+    .filter((line) => line.trim().startsWith("{"));
+  check(rows.length === 1, "INVALID_AUTOMATIC_RECEIPT");
+  const raw = JSON.parse(rows[0]);
+  const { lane, beforeContentDigest } = raw ?? {};
+  check(
+    typeof beforeContentDigest === "string" &&
+      hash.test(beforeContentDigest) &&
+      typeof raw.contentDigest === "string",
+    "INVALID_AUTOMATIC_RECEIPT",
+  );
+  let receipt;
+  if (lane === "bank") receipt = decodeSummary(stdout, revision, phase);
+  else if (lane === "module" || lane === "no-change")
+    receipt = decodeModule(stdout, revision, phase);
+  else if (lane === "existing-module") {
+    check(
+      typeof raw.moduleId === "string" &&
+        /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(raw.moduleId) &&
+        raw.moduleId.length <= 144,
+      "INVALID_AUTOMATIC_RECEIPT",
+    );
+    receipt = decodeCoordinated(stdout, revision, raw.moduleId, phase);
+    check(receipt.updated.lessons.length > 0, "INVALID_AUTOMATIC_RECEIPT");
+  } else throw Error("INVALID_AUTOMATIC_RECEIPT");
+  check(
+    typeof receipt.contentDigest === "string" &&
+      (receipt.status === "NO_CHANGE") === (lane === "no-change") &&
+      (lane !== "no-change" || phase === "plan") &&
+      (receipt.contentDigest === beforeContentDigest) ===
+        ["bank", "no-change"].includes(lane),
+    "INVALID_AUTOMATIC_RECEIPT",
+  );
+  return { lane, ...receipt, beforeContentDigest };
+}
+
 export async function autoPublish(
-  { revision, mode },
+  { revision, mode, base },
   { verifySource, verifyDeployment, invoke },
 ) {
+  check(
+    typeof base === "string" &&
+      sha.test(base) &&
+      ["plan", "apply"].includes(mode),
+    "INVALID_AUTOMATIC_PUBLICATION_REQUEST",
+  );
   await verifySource();
   const deployed = await verifyDeployment();
-  let lane = "module";
-  let raw;
-  try {
-    raw = await invoke("content:publish", ["--dry-run"]);
-  } catch (error) {
-    // Only the explicit no-registry-delta classification permits the other lane.
-    // Database validation failure, mixed scope, and stale state never fall back.
-    if (error.message !== "PUBLICATION_BANK_ONLY_REQUIRED") throw error;
-    lane = "bank";
-    raw = await invoke("questions:import", ["--dry-run"]);
-  }
-  const decode = lane === "module" ? decodeModule : decodeSummary;
-  const plan = decode(raw, revision, "plan");
+  const assertDeployment = async () => {
+    const current = await verifyDeployment();
+    check(
+      current.sourceRevision === deployed.sourceRevision &&
+        current.contentDigest === deployed.contentDigest,
+      "DEV_DEPLOYMENT_CHANGED",
+    );
+  };
+  const args = ["--automatic-base", base];
+  const plan = decodeAutomatic(
+    await invoke("content:publish", [...args, "--dry-run"]),
+    revision,
+    "plan",
+  );
   check(
     plan.contentDigest === deployed.contentDigest,
     "DEV_MANIFEST_NOT_DEPLOYED",
   );
   await verifySource();
-  const current = await verifyDeployment();
-  check(
-    current.sourceRevision === deployed.sourceRevision &&
-      current.contentDigest === deployed.contentDigest,
-    "DEV_DEPLOYMENT_CHANGED",
-  );
-  if (mode === "plan" || plan.status === "NO_CHANGE") return { lane, ...plan };
-  const command = lane === "module" ? "content:publish" : "questions:import";
+  await assertDeployment();
+  if (mode === "plan" || plan.status === "NO_CHANGE") return plan;
   try {
-    const receipt = decode(
-      await invoke(command, ["--expected-plan", plan.planFingerprint]),
+    const receipt = decodeAutomatic(
+      await invoke("content:publish", [
+        ...args,
+        "--expected-plan",
+        plan.planFingerprint,
+      ]),
       revision,
       "apply",
     );
+    const expected = { ...plan, status: "APPLIED" };
+    if (plan.lane === "bank") {
+      expected.revision = plan.plannedRevision;
+      delete expected.plannedRevision;
+    }
     check(
-      receipt.status === "APPLIED" &&
-        receipt.planFingerprint === plan.planFingerprint &&
-        receipt.beforeRevision === plan.beforeRevision,
+      JSON.stringify(receipt) === JSON.stringify(expected),
       "UNVERIFIED_IMPORT_RECEIPT",
     );
-    if (lane === "module")
-      check(
-        receipt.moduleId === plan.moduleId &&
-          receipt.contentDigest === plan.contentDigest &&
-          receipt.plannedRevision === plan.plannedRevision &&
-          families.every((k) => receipt.inserted[k] === plan.inserted[k]),
-        "UNVERIFIED_IMPORT_RECEIPT",
-      );
-    else
-      check(
-        receipt.contentDigest === plan.contentDigest &&
-          receipt.revision === plan.plannedRevision &&
-          ["inserted", "updated", "archived", "unchanged"].every(
-            (k) => receipt[k] === plan[k],
-          ),
-        "UNVERIFIED_IMPORT_RECEIPT",
-      );
-    const after = await verifyDeployment();
-    check(
-      after.sourceRevision === deployed.sourceRevision &&
-        after.contentDigest === deployed.contentDigest,
-      "DEV_DEPLOYMENT_CHANGED",
-    );
-    return { lane, ...receipt };
+    await assertDeployment();
+    return receipt;
   } catch {
     throw Error("PUBLICATION_OUTCOME_UNVERIFIED_NO_AUTOMATIC_RETRY");
   }
 }
 
-// This lane is deliberately not discovered on push or via a fallback from the
-// ordinary publisher. The PO supplies the exact reviewed plan for manual apply.
+// Explicit PO-reviewed manual recovery retains its existing contract.
 export function coordinatedRequest(env, mode) {
   const moduleId = env.REQUESTED_MODULE ?? "";
   const expectedPlan = env.REVIEWED_PLAN ?? "";
@@ -431,8 +481,8 @@ async function main(env) {
         maxBuffer: 65536,
       })
     ).stdout.trim();
-  const verifyDeployment = () =>
-    verifyLiveDev({ revision, git, api: githubApi(env.GH_TOKEN) });
+  const api = githubApi(env.GH_TOKEN);
+  const verifyDeployment = () => verifyLiveDev({ revision, git, api });
   if (mode === "deployment-check")
     return waitForLiveDev(async () => {
       const remote = await git(
@@ -457,6 +507,9 @@ async function main(env) {
     "PROTECTED_DEV_DATABASE_CONFIGURATION_REQUIRED",
   );
   const coordinated = coordinatedRequest(env, mode);
+  const scope = coordinated
+    ? null
+    : await resolveContentScope(revision, (...args) => git(args));
   const dependencies = {
     async verifySource() {
       const [local, remote] = await Promise.all([
@@ -475,19 +528,33 @@ async function main(env) {
         local === revision && remote === revision + "\trefs/heads/dev",
         "STALE_TRUSTED_DEV_SOURCE",
       );
+      if (scope)
+        await verifyAutoAdmission({
+          env,
+          api,
+          contentRevision: scope.contentRevision,
+        });
     },
     verifyDeployment,
     async invoke(command, args) {
       check(
-        mode !== "plan" ||
-          (args[0] === "--dry-run" &&
-            (coordinated
-              ? command === "content:publish" &&
-                args.length === 3 &&
-                args[1] === "--module" &&
-                args[2] === coordinated.moduleId
-              : args.length === 1)),
-        "PLAN_ONLY_WRITE_FORBIDDEN",
+        command === "content:publish" &&
+          (coordinated
+            ? args.at(-2) === "--module" &&
+              args.at(-1) === coordinated.moduleId &&
+              ((args.length === 3 && args[0] === "--dry-run") ||
+                (mode === "apply" &&
+                  args.length === 4 &&
+                  args[0] === "--expected-plan" &&
+                  hash.test(args[1] ?? "")))
+            : args[0] === "--automatic-base" &&
+              args[1] === scope.base &&
+              ((args.length === 3 && args[2] === "--dry-run") ||
+                (mode === "apply" &&
+                  args.length === 4 &&
+                  args[2] === "--expected-plan" &&
+                  hash.test(args[3] ?? "")))),
+        "INVALID_PUBLICATION_CLI_INVOCATION",
       );
       try {
         return (
@@ -495,6 +562,12 @@ async function main(env) {
             cwd: website,
             env: {
               ...toolsEnv,
+              ...(scope
+                ? {
+                    TESTERLAB_DEV_PUBLICATION_CONTENT_SOURCE:
+                      scope.contentRevision,
+                  }
+                : {}),
               SUPABASE_DEV_DB_URL: env.SUPABASE_DEV_DB_URL,
               SUPABASE_DEV_POOLER_HOST: env.SUPABASE_DEV_POOLER_HOST,
               SUPABASE_DEV_CA_FILE: env.SUPABASE_DEV_CA_FILE,
@@ -509,19 +582,14 @@ async function main(env) {
         const lines = String(error.stderr ?? "")
           .trim()
           .split(/\r?\n/u);
-        if (
-          command === "content:publish" &&
-          args[0] === "--dry-run" &&
-          lines.includes("PUBLICATION_BANK_ONLY_REQUIRED")
-        )
-          throw Error("PUBLICATION_BANK_ONLY_REQUIRED");
-        throw Error("PUBLICATION_CLI_BLOCKED");
+        const safe = lines.filter((line) => planCodes.has(line));
+        throw Error(safe.length === 1 ? safe[0] : "PUBLICATION_CLI_BLOCKED");
       }
     },
   };
   const receipt = coordinated
     ? await coordinatedPublish({ revision, mode, ...coordinated }, dependencies)
-    : await autoPublish({ revision, mode }, dependencies);
+    : await autoPublish({ revision, mode, base: scope.base }, dependencies);
   return { ...receipt, mode };
 }
 
@@ -543,6 +611,10 @@ if (
             ? "FAILED"
             : "BLOCKED",
         code,
+        recovery:
+          code === "PUBLICATION_OUTCOME_UNVERIFIED_NO_AUTOMATIC_RETRY"
+            ? "Verify the DEV registry and question bank before any retry."
+            : "Review the exact merged DEV source, target state and protected publication prerequisites before replay.",
       }),
     );
     process.exitCode = 1;

@@ -1,4 +1,4 @@
-# DEV Content Publication Synchronization v1.1 — SYNC-01 / SYNC-02
+# DEV Content Publication Synchronization v1.3 — SYNC-01 / SYNC-02
 
 <!-- docs-graph -->
 ```json
@@ -9,7 +9,7 @@
 ```
 <!-- /docs-graph -->
 
-**Current decision:** see the v1.1 PO amendment at the end; v1.0 text is retained for historical evidence and non-conflicting safeguards.
+**Current decision:** [v1.3 unified automatic DEV publication](#po-amendment--v13-unified-automatic-dev-publication-2026-12-21-ict) governs routine DEV publication. Earlier approvals below are historical where superseded; all non-conflicting safeguards remain in force.
 
 PO approval 2026-12-15 ICT: correct existing DEV content drift and automate future approved DEV publication after integration. This is an extension of existing CA-07 PUB01–20, ENG-04 INT-07 CP01–30, Module Delivery v1.1, SQL publication contracts and N01-DEV-IMPORT—not a replacement pipeline. Git is authoring source; Supabase is runtime Question Bank and derived Content Registry. Only DEV project chqshdbntttxzrahlcma is in scope. No PROD/main, schema migrations, new dependency/service/cost, direct table writes, reset, fixture import, answer-key exposure, or user data mutation. Preserve historical attempts and stable IDs/versions.
 
@@ -84,3 +84,21 @@ PO approved eliminating routine manual DB import after an approved published mod
 - Leave `TESTERLAB_DEV_PUBLICATION_AUTODISPATCH` and the environment's `TESTERLAB_DEV_PUBLICATION_ENABLED` unset or `false`. After source review, a repository admin can opt in with **repository Actions variable** `TESTERLAB_DEV_PUBLICATION_PLAN_ONLY=true`. Only a fresh relevant push to trusted `dev` starts this pilot (for the first run, set the variable before the approved workflow PR is merged). Changing the variable alone does not run a workflow; reruns of earlier attempts remain ineligible.
 - The repository flag is pinned before the protected environment is loaded; an environment variable with the same name cannot change the selected mode. Plan-only takes precedence over a requested apply, even if the write flag is also true. The protected job uses only `--dry-run` with the existing module or bank-only CLI. It still requires the exact CI, PO merge, protected environment, DEV deployment proof, target and TLS checks. It cannot submit an apply fingerprint. The summary identifies `mode: "plan"` and reports the actual `NO_CHANGE`, `DRY_RUN` or blocking result.
 - While N03 is Draft, a successful plan on the current published baseline can verify the runner's credentials, TLS and snapshot path; it is not an N03 publication plan. A later separately reviewed N03 publication candidate must produce a sole-N03 dry-run (one module, four lessons, five assessments and 28 questions, no unrelated delta). Do not mark content published or enable writes as part of this pilot. Disable the repository pilot flag after collecting evidence. Switching to normal apply is a separate rollout decision.
+
+
+## PO amendment — v1.3: unified automatic DEV publication (2026-12-21 ICT)
+
+[Approved scope](content-publish-auto-update.md). One existing **Content Publication DEV** workflow handles the following cases after an authorized content-changing merge into protected `dev`. Source review and PO merge are still required. The workflow verifies exact Website/Database CI, trusted current head and a compatible READY deployment of the canonical web tree before any apply.
+
+| Detected delta against verified DEV | Existing publisher selected |
+| --- | --- |
+| Exactly one complete new Published module and only its valid questions | `content:publish`, new-module lane |
+| Registry unchanged; only eligible Question Bank changes | `questions:import`, bank-only lane |
+| Exactly one existing Published module, only permitted lesson-version bumps and optional changes to versions of its existing Published questions | `content:publish --module <id>`, coordinated update lane |
+| No registry or Question Bank delta | `NO_CHANGE`: no apply and no revision increment |
+
+The workflow reconciles the committed canonical manifest and bank with the actual target snapshot and authorized source history. A tooling-only push cannot pick up pending content. Unsupported structural changes, multi-module registry drift, unrelated accumulated changes, downgrade or stale/ambiguous provenance stop the run; a failed planner is not a signal to try another lane. Existing explicit archive rules apply only where that lane already supports them. Draft never becomes a published row by inference.
+
+The selected publisher dry-runs once, and the workflow verifies the sanitized plan against the selected scope, current trusted revision and matching deployed state. Normal apply forwards the exact verified fingerprint to the same publisher within the existing serialized DEV writer group and checks the completion receipt. The protected `TESTERLAB_DEV_PUBLICATION_PLAN_ONLY` pilot takes precedence in **all three lanes** and never submits an apply fingerprint. The protected enable flag, project binding, TLS verification, expected-state transaction and compatibility guards still apply. A brief DEV mismatch while web and data converge is possible; this is not an atomic deployment across Vercel and Supabase.
+
+The Actions summary identifies the source SHA, lane, applicable module or counts, digest/revision and outcome without secrets, answers or learner data. For a failed or uncertain write, inspect the actual DEV target and prior receipt first; do not dispatch a retry blindly. Once reconciled, the existing reviewed manual dispatch (where registered) or guarded CLI plan/apply with an exact approved fingerprint remains a recovery option, not a step in the routine workflow. No Production release or database configuration change is implied.

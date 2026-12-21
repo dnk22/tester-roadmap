@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { withCommittedQuestionBank } from "../../../scripts/content/question-bank-git-source.mjs";
 import { readQuestionBankSource } from "../../../scripts/content/question-bank-source.mjs";
-import { publishModule } from "../../../scripts/content/publish-module.mjs";
+import { publishAutomatically } from "../../../scripts/content/publish-automatic.mjs";
 
 const baseline =
   "aa9aaf56bd5fbd16e1a6b154d8a09c9dadeb4b03c97317da4598ddc92236e7a5";
@@ -24,16 +24,15 @@ const changed = [
 
 // Called only from the isolated bank smoke after its real baseline import.
 // Keep the general mixed-transaction smoke after F01 leaves this baseline.
-export async function rehearseF01Update({ query, sql, target }) {
+export async function rehearseF01Update({ query, sql, target, previous }) {
   assert.equal(process.env.TESTERLAB_DISPOSABLE_BANK_CI, "1");
   assert.match(target, /^local:\d+\/(?:testerlab_bank_ci|postgres)$/u);
   const current = await query("snapshot");
-  if (current.state.contentDigest !== baseline) {
-    console.log(
-      "F01 historical rehearsal not applicable to a different registry baseline",
-    );
-    return;
-  }
+  assert.equal(
+    current.state.contentDigest,
+    baseline,
+    "Exact F01 v1 baseline required",
+  );
   const git = (args) =>
     execFileSync("git", args, {
       timeout: 30_000,
@@ -166,28 +165,29 @@ export async function rehearseF01Update({ query, sql, target }) {
     ...source,
     target,
     sourceRevision: candidate,
-    existingModuleId: moduleId,
+    previous,
     query,
     verifySource() {},
   };
-  const plan = await publishModule({ ...input, dryRun: true });
+  const plan = await publishAutomatically({ ...input, dryRun: true });
   assert.deepEqual(plan.updated, { lessons: [lessonId], questions: changed });
   assert.ok(Object.values(plan.inserted).every((count) => count === 0));
   assert.equal(plan.beforeContentDigest, oldDigest);
   assert.equal(plan.contentDigest, nextDigest);
   assert.equal((await query("snapshot")).fingerprint, current.fingerprint);
-  const after = await publishModule({
+  const after = await publishAutomatically({
     ...input,
     dryRun: false,
     expectedPlan: plan.planFingerprint,
   });
   assert.equal(after.status, "APPLIED");
+  assert.equal(after.lane, "existing-module");
   assert.equal(
     after.plannedRevision,
     (BigInt(current.state.questionBankRevision) + 1n).toString(),
   );
   assert.equal(
-    (await publishModule({ ...input, dryRun: true })).status,
+    (await publishAutomatically({ ...input, dryRun: true })).status,
     "NO_CHANGE",
   );
 

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   eligiblePush,
+  resolveContentScope,
   verifyAutoAdmission,
 } from "./content-publication-auto-github.mjs";
 
@@ -172,5 +173,55 @@ test("publication support tooling alone never admits an automatic DEV writer", (
   assert.equal(
     eligiblePush(event, env, () => "website/src/components/Search.astro"),
     true,
+  );
+});
+
+test("first-parent source scope ignores tooling and rejects later canonical changes", async () => {
+  const contentRevision = "3".repeat(40);
+  const base = "4".repeat(40);
+  const calls = [];
+  const read = (...args) => {
+    calls.push(args);
+    if (args[0] === "log") return contentRevision;
+    if (args[0] === "rev-parse") return base;
+    return "";
+  };
+  assert.deepEqual(await resolveContentScope(revision, read), {
+    contentRevision,
+    base,
+  });
+  assert.deepEqual(calls, [
+    [
+      "log",
+      "--first-parent",
+      "-1",
+      "--format=%H",
+      revision,
+      "--",
+      "question-bank",
+      "website",
+      ":(exclude)website/scripts/content/**",
+      ":(exclude)website/tests/**",
+    ],
+    ["rev-parse", contentRevision + "^1"],
+    [
+      "diff",
+      "--name-only",
+      contentRevision,
+      revision,
+      "--",
+      "question-bank",
+      "website/src/content",
+    ],
+  ]);
+  await assert.rejects(
+    resolveContentScope(revision, (...args) =>
+      args[0] === "diff" ? "question-bank/untrusted.json" : read(...args),
+    ),
+    /UNVERIFIED_CONTENT_SOURCE/u,
+  );
+  await assert.rejects(
+    resolveContentScope(revision, () => ""),
+    /UNVERIFIED_CONTENT_SOURCE/u,
   );
 });
