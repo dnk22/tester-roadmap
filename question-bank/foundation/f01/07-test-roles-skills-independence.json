@@ -40,7 +40,7 @@
           "description": "Đang làm việc gì?"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -86,7 +86,7 @@
           "description": "Đang làm việc gì?"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -132,7 +132,7 @@
           "description": "Sáu nhóm kỹ năng gắn với quyết định"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -178,7 +178,7 @@
           "description": "Báo con số, chưa báo nguyên nhân; Sáu nhóm kỹ năng gắn với quyết định"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -224,7 +224,7 @@
           "description": "Sáu nhóm kỹ năng gắn với quyết định"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -270,7 +270,7 @@
           "description": "Sáu nhóm kỹ năng gắn với quyết định"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -316,7 +316,7 @@
           "description": "Cả đội cùng chịu trách nhiệm, không phải ai cũng làm giống nhau"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -362,7 +362,7 @@
           "description": "Ai đang kiểm công việc của ai?; Cả đội cùng chịu trách nhiệm, không phải ai cũng làm giống nhau"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -408,7 +408,7 @@
           "description": "Ai đang kiểm công việc của ai?"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -454,7 +454,7 @@
           "description": "Ai đang kiểm công việc của ai?"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -500,7 +500,7 @@
           "description": "Ai đang kiểm công việc của ai?"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -546,7 +546,7 @@
           "description": "Ai đang kiểm công việc của ai?; Cả đội cùng chịu trách nhiệm, không phải ai cũng làm giống nhau"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
