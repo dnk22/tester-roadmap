@@ -20,6 +20,14 @@ on:
         type: choice
         options: [plan, apply]
         default: plan
+      module:
+        description: Existing published module ID (manual coordinated lane only)
+        type: string
+        required: false
+      reviewed_plan:
+        description: Exact fingerprint from an approved coordinated plan (apply only)
+        type: string
+        required: false
 
 permissions:
   actions: read
@@ -121,6 +129,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ inputs.mode || 'apply' }}
+          REQUESTED_MODULE: ${{ inputs.module }}
+          REVIEWED_PLAN: ${{ inputs.reviewed_plan }}
           TESTERLAB_DEV_PUBLICATION_PLAN_ONLY: ${{ needs.preflight.outputs.plan_only }}
           REQUESTED_REVISION: ${{ inputs.revision || github.sha }}
           SUPABASE_DEV_DB_URL: ${{ secrets.SUPABASE_DEV_DB_URL }}

@@ -15,7 +15,7 @@ import {
 
 const website = fileURLToPath(new URL("../../", import.meta.url));
 const usage =
-  "Use content:publish --target local|dev|prod (--dry-run | --expected-plan SHA256).";
+  "Use content:publish --target local|dev|prod [--module ID] (--dry-run | --expected-plan SHA256).";
 
 async function run() {
   let args;
@@ -24,6 +24,7 @@ async function run() {
       allowPositionals: false,
       options: {
         target: { type: "string" },
+        module: { type: "string" },
         "dry-run": { type: "boolean" },
         "expected-plan": { type: "string" },
       },
@@ -33,10 +34,14 @@ async function run() {
   }
   const { values } = args;
   const target = values.target;
+  const existingModuleId = values.module;
   const dryRun = values["dry-run"] === true;
   const expectedPlan = values["expected-plan"];
   if (
     !["local", "dev", "prod"].includes(target) ||
+    (existingModuleId !== undefined &&
+      (target === "prod" ||
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(existingModuleId))) ||
     (dryRun
       ? expectedPlan !== undefined
       : !/^[a-f0-9]{64}$/u.test(expectedPlan ?? ""))
@@ -44,7 +49,7 @@ async function run() {
     throw new Error(usage);
   const revision = publicationSourceRevision(target);
   const source =
-    target !== "local"
+    target !== "local" || existingModuleId !== undefined
       ? await withCommittedQuestionBank(
           revision,
           (args) => publicationGit(args, "canonical inputs", false, true),
@@ -58,6 +63,7 @@ async function run() {
     target: db.label,
     dryRun,
     expectedPlan,
+    existingModuleId,
     query: (operation, plan) => queryPublication(db, operation, plan),
     verifySource() {
       if (publicationSourceRevision(target) !== revision)

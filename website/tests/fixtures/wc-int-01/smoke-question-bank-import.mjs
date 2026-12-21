@@ -378,6 +378,61 @@ try {
   console.log(
     "PASS disposable coordinated module publication and no-op replay",
   );
+
+  const old = await query("snapshot");
+  const mixed = {
+    ...publication,
+    existingModuleId: moduleId,
+    manifest: release(revision, {
+      ...old.manifest,
+      lessons: old.manifest.lessons.map((row) =>
+        row.id === lessonId ? { ...row, version: 2 } : row,
+      ),
+    }),
+    questions: old.questions.map((row) =>
+      row.id === nextQuestion.id ? { ...row, version: 2 } : row,
+    ),
+  };
+  const mixedPlan = await publishModule({ ...mixed, dryRun: true });
+  assert.deepEqual(mixedPlan.updated, {
+    lessons: [lessonId],
+    questions: [nextQuestion.id],
+  });
+  assert.equal(snapshot(), old.fingerprint);
+  await assert.rejects(
+    publishModule({ ...mixed, dryRun: false, expectedPlan: "0".repeat(64) }),
+    /PUBLICATION_STALE_PLAN/u,
+  );
+  assert.equal(snapshot(), old.fingerprint);
+  const updated = await publishModule({
+    ...mixed,
+    dryRun: false,
+    expectedPlan: mixedPlan.planFingerprint,
+  });
+  assert.equal(updated.status, "APPLIED");
+  const active = await query("snapshot");
+  assert.equal(active.state.contentDigest, mixed.manifest.contentDigest);
+  assert.equal(
+    active.state.questionBankRevision,
+    (BigInt(old.state.questionBankRevision) + 1n).toString(),
+  );
+  assert.equal(
+    active.manifest.lessons.find(({ id }) => id === lessonId).version,
+    2,
+  );
+  assert.equal(
+    active.questions.find(({ id }) => id === nextQuestion.id).version,
+    2,
+  );
+  assert.equal(progress(), userBefore);
+  assert.equal(
+    (await publishModule({ ...mixed, dryRun: true })).status,
+    "NO_CHANGE",
+  );
+  assert.equal(snapshot(), active.fingerprint);
+  console.log(
+    "PASS disposable existing-module mixed transaction, stale plan and no-op replay",
+  );
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
