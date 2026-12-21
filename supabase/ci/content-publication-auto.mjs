@@ -59,7 +59,9 @@ export function decodeModule(stdout, revision, phase) {
   check(
     s?.target === "dev" &&
       s.sourceRevision === revision &&
+      typeof s.planFingerprint === "string" &&
       hash.test(s.planFingerprint) &&
+      typeof s.contentDigest === "string" &&
       hash.test(s.contentDigest) &&
       typeof s.beforeRevision === "string" &&
       number.test(s.beforeRevision) &&

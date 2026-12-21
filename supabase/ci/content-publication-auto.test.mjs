@@ -230,6 +230,21 @@ test("invalid target, stale HEAD/deployment, and unsupported or failed dry-run n
   await assert.rejects(autoPublish(request, f.deps), /INVALID_MODULE_RECEIPT/u);
   assert.deepEqual(f.calls.filter(Array.isArray), [planArgs]);
 });
+test("malformed module fingerprint and digest stop before the apply invocation", async () => {
+  for (const [field, value] of [
+    ["planFingerprint", [fingerprint]],
+    ["contentDigest", [contentDigest]],
+  ]) {
+    const f = fixture("module");
+    f.plan[field] = value;
+    await assert.rejects(
+      autoPublish(request, f.deps),
+      /INVALID_(?:MODULE|AUTOMATIC)_RECEIPT/u,
+    );
+    assert.deepEqual(f.calls.filter(Array.isArray), [planArgs]);
+  }
+});
+
 test("ambiguous apply or any scope/receipt drift leaves an unknown outcome and never retries", async () => {
   for (const mutate of [
     () => {
