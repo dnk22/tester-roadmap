@@ -35,11 +35,20 @@ Các đầu ra của hoạt động kiểm thử là **sản phẩm công việc
 
 **Đọc ngược.** Từ OBS-01, tìm RUN-01 để biết số thực tế và bản B24; mở TC-01 để biết thiết lập và kỳ vọng; lần qua COND-01 về AC-01 v1 để giải thích vì sao mốc so là 180.000 ₫. Có thể ghi và báo OBS-01 ngay, dù chưa rõ nguyên nhân. 190.000 ₫ tương thích với phép giảm 5% nhưng không chứng minh cấu hình. Riêng trong ví dụ này, khi xác minh cấu hình là 5% thay vì 10%, nhóm mới nối OBS-01 với lỗi cấu hình đã xác minh BUG-01. Liên kết lưu lại kết quả, không thay việc điều tra.
 
-**Đọc xuôi.** Nếu AC-01 v2 đổi mức giảm thành 15%, cùng giỏ giảm 30.000 ₫, kỳ vọng mới **170.000 ₫**. Lần từ quy tắc mới đến điều kiện, ca, dữ liệu cần rà và lượt phải tạo bằng chứng mới. Giữ RUN-01 là lịch sử B24/v1, không sửa kết luận cũ bằng số mới. AC-02 không tự đổi theo. Một ca có thể nối nhiều quy tắc nếu thật sự đánh giá từng quy tắc. Thiếu liên kết cho thấy hồ sơ chưa chỉ ra bằng chứng, không chứng minh phần mềm sai.
+### Đọc xuôi khi tiêu chí thay đổi
+
+Nếu AC-01 v2 đổi mức giảm thành 15%, cùng giỏ giảm 30.000 ₫, kỳ vọng mới **170.000 ₫**. Lần từ quy tắc mới đến điều kiện, ca, dữ liệu cần rà và lượt phải tạo bằng chứng mới. Giữ RUN-01 là lịch sử B24/v1, không sửa kết luận cũ bằng số mới. AC-02 không tự đổi theo.
 
 ## Mẫu số nói lên điều gì?
 
-**2/2 AC** có ca liên kết: đã có thiết kế cho cả hai trong phạm vi bảng. **1/2 ca** đã chạy: chỉ TC-01 có lượt. **0/1 ca đã chạy** đạt: TC-01 Fail; TC-02 chưa thực hiện, không phải Fail. Nếu mỗi AC là một mục đo bao phủ và chỉ đếm mục thực sự được đánh giá, đã kiểm **1/2 mục**. AC-01 được đánh giá dù không đạt. Không dùng tỷ lệ đạt hoặc số ca có liên kết thay cho độ bao phủ thực thi.
+Một ca có thể nối nhiều quy tắc nếu thật sự đánh giá từng quy tắc. Thiếu liên kết cho thấy hồ sơ chưa chỉ ra bằng chứng, không chứng minh phần mềm sai.
+
+- **2/2 AC có ca liên kết:** đã có thiết kế cho cả hai trong phạm vi bảng.
+- **1/2 ca đã chạy:** chỉ TC-01 có lượt thực thi.
+- **0/1 ca đã chạy đạt:** TC-01 Fail; TC-02 chưa thực hiện, không phải Fail.
+- **1/2 mục được kiểm:** nếu mỗi AC là một mục đo và chỉ đếm mục thực sự được đánh giá, thì chỉ AC-01 được tính, dù không đạt.
+
+Không dùng tỷ lệ đạt hoặc số ca có liên kết thay cho độ bao phủ thực thi.
 
 Với nguy cơ tính tổng cao hơn cam kết, RUN-01 ghi màn hình cao hơn kỳ vọng 10.000 ₫, chưa cho biết khách có thực sự bị thu thêm. Với nguy cơ cho hưởng mã hết hạn, TC-02 chưa chạy nên chưa có bằng chứng hành vi đó trên B24. Báo cáo cần nói đúng khoảng trống và việc kiểm tiếp, thay vì xếp toàn bộ tính năng tốt hay xấu từ một chỉ số.
 

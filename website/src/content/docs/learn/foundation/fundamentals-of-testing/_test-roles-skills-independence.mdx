@@ -33,46 +33,46 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## Báo con số, chưa báo nguyên nhân
 
-Bạn vừa kiểm giỏ trên B24. “Dev đặt nhầm mã xuống 5% rồi” nhảy từ hiện tượng sang nguyên nhân/người chịu lỗi. Thử nói: “Trên B24, giỏ 200.000 ₫ không phí, thuế hay ưu đãi khác, G10 hợp lệ; AC-01 v1 quy định giảm 10%, kỳ vọng 180.000 ₫, màn hình hiện 190.000 ₫. Chưa biết vì sao; cùng đối chiếu quy tắc đang hiệu lực.” 190.000 phù hợp phép giảm 5% nhưng không xác định cấu hình hay nguyên nhân. Câu sau giữ context đủ cho người khác quyết định kiểm tiếp ở đâu mà không quy kết.
+Bạn vừa kiểm giỏ trên B24. “Dev đặt nhầm mã xuống 5% rồi” nhảy từ hiện tượng sang nguyên nhân/người chịu lỗi. Thử nói: “Trên B24, giỏ 200.000 ₫ không phí, thuế hay ưu đãi khác, G10 hợp lệ; AC-01 v1 quy định giảm 10%, kỳ vọng 180.000 ₫, màn hình hiện 190.000 ₫. Chưa biết vì sao; cùng đối chiếu quy tắc đang hiệu lực.” 190.000 phù hợp phép giảm 5% nhưng không xác định cấu hình hay nguyên nhân. Lời báo thứ hai cho người nhận đủ bối cảnh để chọn bước kiểm tiếp theo mà không quy kết.
 
 ## Đang làm việc gì?
 
-| Nhóm                                        | Việc điển hình                                                                                                                                                   |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Quản lý kiểm thử (test management role)** | Lập kế hoạch, theo dõi, điều chỉnh, hoàn tất: đội cần chứng cứ nào, ưu tiên gì, tiến độ lệch không, còn rủi ro nào? Đổi thứ tự vì thiếu mã hết hạn là điều phối. |
-| **Thực hiện kiểm thử (testing role)**       | Phân tích, thiết kế, chuẩn bị, thực thi: kiểm hành vi nào, bằng dữ liệu và cách nào, quan sát gì? Tính expected từ AC, dựng giỏ và chạy G10 là thực hiện.        |
+| Nhóm                                        | Việc điển hình                                                                                                                                                    |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Quản lý kiểm thử (test management role)** | Lập kế hoạch, theo dõi, điều chỉnh, hoàn tất: đội cần chứng cứ nào, ưu tiên gì, tiến độ lệch không, còn rủi ro nào? Đổi thứ tự vì thiếu mã hết hạn là điều phối.  |
+| **Thực hiện kiểm thử (testing role)**       | Phân tích, thiết kế, chuẩn bị, thực thi: kiểm hành vi nào, bằng dữ liệu và cách nào, quan sát gì? Tính kết quả mong đợi từ AC, dựng giỏ và chạy G10 là thực hiện. |
 
 Vai trò quản lý điều phối chung quy trình và đội; vai trò thực hiện phụ trách phần kỹ thuật để phép kiểm tạo được bằng chứng. Một người có thể vừa ghi sai lệch vừa cùng đội điều chỉnh thứ tự lượt sau. Hai nhóm trách nhiệm không quyết định chức danh, năng lực hay quyền phát hành.
 
 ### Sáu nhóm kỹ năng gắn với quyết định
 
 - **Kiến thức kiểm thử** giúp chọn chứng cứ đúng mục tiêu: giữ ổn định giỏ và khoản loại trừ để nhìn mức giảm; để kiểm hết hạn phải chuẩn bị đúng trạng thái đó.
-- **Tỉ mỉ, tò mò, làm có phương pháp** giúp giữ build, phiên bản rule, hiệu lực mã và giỏ ban đầu, tránh người khác thử trên dữ liệu khác rồi so như cùng lượt.
+- **Tỉ mỉ, tò mò, làm có phương pháp** giúp giữ build, phiên bản quy tắc, hiệu lực mã và giỏ ban đầu, tránh người khác thử trên dữ liệu khác rồi so như cùng lượt.
 - **Giao tiếp, lắng nghe, cộng tác** giúp xác nhận AC-01 v1 còn hiệu lực, ghi quyết định và đưa người sửa tới đúng hiện tượng, không chuyển một lời quy lỗi.
-- **Phân tích, phản biện, sáng tạo** giúp hỏi “dữ kiện nào khiến mình đổi ý?” Nếu nghi 5%, thử đối chiếu khoản cộng hoặc phiên bản rule khác trước khi chốt.
+- **Phân tích, phản biện, sáng tạo** giúp hỏi “dữ kiện nào khiến mình đổi ý?” Nếu nghi 5%, thử đối chiếu khoản cộng hoặc phiên bản quy tắc khác trước khi chốt.
 - **Hiểu kỹ thuật vừa đủ** giúp chọn điểm quan sát. Hai màn khác số có thể khác build hoặc mốc, chưa đủ để kết luận lỗi đồng bộ.
 - **Hiểu nghiệp vụ** giải thích hậu quả: chênh 10.000 là nguy cơ thu hơn giá cam kết, ca trực thiếu tên người sau có thể bỏ bàn giao, không chỉ là ô đỏ.
 
-**Thiên kiến xác nhận (confirmation bias)** là xu hướng bám evidence phù hợp điều đã tin. Tác giả có thể chỉ thử luồng đã thiết kế; tester có thể chỉ tìm dấu hiệu ủng hộ 5%; nghiệp vụ có thể mặc định bản tài liệu đang đọc còn hiệu lực. Góc nhìn khác giúp chất vấn giả định nhưng cũng cần dùng evidence và không miễn nhiễm thiên kiến.
+**Thiên kiến xác nhận (confirmation bias)** là xu hướng chỉ chú ý đến bằng chứng củng cố điều mình đã tin. Tác giả có thể chỉ thử luồng đã thiết kế; tester có thể chỉ tìm dấu hiệu ủng hộ 5%; nghiệp vụ có thể mặc định bản tài liệu đang đọc còn hiệu lực. Góc nhìn khác giúp chất vấn giả định nhưng vẫn cần đối chiếu bằng chứng và cũng có thể mắc thiên kiến.
 
 ## Ai đang kiểm công việc của ai?
 
 **Tính độc lập (test independence)** xét quan hệ với **tác giả của chính đối tượng đang kiểm**. Với phần mềm đổi ca do một nhóm phát triển:
 
-| Người kiểm                                 | Mức và góc nhìn                                                                       |
-| ------------------------------------------ | ------------------------------------------------------------------------------------- |
-| Người viết tự kiểm                         | Không độc lập, hiểu chỗ vừa sửa và phản hồi nhanh, dễ lặp giả định.                   |
-| Đồng đội không đồng tác giả                | Một phần; biết bối cảnh, có thể thử thêm hai ca chồng giờ.                            |
-| Nhóm khác cùng tổ chức, không đồng tác giả | Cao; người vận hành có thể kiểm luồng bàn giao nhưng cần đúng rule, dữ liệu và build. |
-| Người ngoài tổ chức không đồng tác giả     | Rất cao; thêm góc tách biệt nếu có lý do/obligation và đủ quyền, thời gian, context.  |
+| Người kiểm                                 | Mức và góc nhìn                                                                                                               |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Người viết tự kiểm                         | Không độc lập, hiểu chỗ vừa sửa và phản hồi nhanh, dễ lặp giả định.                                                           |
+| Đồng đội không đồng tác giả                | Một phần; biết bối cảnh, có thể thử thêm hai ca chồng giờ.                                                                    |
+| Nhóm khác cùng tổ chức, không đồng tác giả | Cao; người vận hành có thể kiểm luồng bàn giao nhưng cần đúng quy tắc, dữ liệu và bản chạy.                                   |
+| Người ngoài tổ chức không đồng tác giả     | Rất cao; thêm góc nhìn tách biệt khi có lý do hoặc yêu cầu đánh giá độc lập, nếu có đủ quyền tiếp cận, thời gian và bối cảnh. |
 
-Nếu nhóm vận hành **đồng soạn quy tắc bàn giao** và đang đọc soát chính rule đó, họ là đồng tác giả của đối tượng đang review. Đổi đối tượng, xét lại mức độc lập. Không dùng phần trăm, số lỗi, test level hay quyền ký để gán mức.
+Nếu nhóm vận hành **đồng soạn quy tắc bàn giao** và đang đọc soát chính quy tắc đó, họ là đồng tác giả của đối tượng đang soát xét. Đổi đối tượng, xét lại mức độc lập. Không dùng phần trăm, số lỗi, cấp độ kiểm thử hay quyền ký duyệt để gán mức.
 
 Giữ tự kiểm để phản hồi nhanh, peer thử xung đột, người vận hành xác nhận việc bàn giao nếu họ phù hợp. Nếu hậu quả cao hoặc có yêu cầu đánh giá tách biệt, tăng độc lập cho phần cần thiết. Đẩy mọi lượt ra ngoài có thể khiến thiếu dữ liệu/ngữ cảnh, chờ lâu hoặc làm tác giả nghĩ chất lượng đã là trách nhiệm người khác. Chia sẻ căn cứ, quyền tiếp cận và quyền chất vấn, không cô lập người kiểm.
 
 ### Cả đội cùng chịu trách nhiệm, không phải ai cũng làm giống nhau
 
-**Cách tiếp cận cả đội (whole-team approach)** huy động người có kỹ năng phù hợp và cùng chịu trách nhiệm về chất lượng. Không gian chung vật lý hoặc trực tuyến cho thấy cùng AC/evidence để hỏi nhanh và truyền kỹ năng. Tester cùng nghiệp vụ làm rõ ca sau phải thấy người phụ trách nào, cùng dev chọn điều kiện/cách kiểm, và giữ lượt đánh giá độc lập nơi bối cảnh cần. Cộng tác không làm chuyên môn hay độc lập biến mất.
+**Cách tiếp cận cả đội (whole-team approach)** huy động người có kỹ năng phù hợp và cùng chịu trách nhiệm về chất lượng. Không gian chung vật lý hoặc trực tuyến cho thấy cùng tiêu chí chấp nhận và bằng chứng để hỏi nhanh và truyền kỹ năng. Tester cùng nghiệp vụ làm rõ ca sau phải thấy người phụ trách nào, cùng dev chọn điều kiện/cách kiểm, và giữ lượt đánh giá độc lập nơi bối cảnh cần. Cộng tác không làm chuyên môn hay độc lập biến mất.
 
 ### Chia lượt soát quy tắc và lượt kiểm bản chạy
 
@@ -86,7 +86,7 @@ Cho người kiểm độc lập tiếp cận cùng quy tắc, đúng build, d�
 <LearningBlock kind="takeaways" locale="vi" id="f01-07-takeaways">
 
 - Hỏi “đang làm việc gì?” và “độc lập với tác giả của đối tượng nào?”.
-- Dùng kỹ năng để tạo và truyền đạt evidence; chọn mức độc lập theo bối cảnh và chi phí, giữ tự kiểm có ích.
+- Dùng kỹ năng để tạo và truyền đạt bằng chứng; chọn mức độc lập theo bối cảnh và chi phí, giữ tự kiểm có ích.
 - Từ mục tiêu đến quyết định, nói rõ điều đã kiểm, điều đã thấy, điều còn thiếu.
 
 </LearningBlock>

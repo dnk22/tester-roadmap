@@ -43,7 +43,7 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 Chỉ nhìn số tiền chưa thể trả lời. Ta kiểm phần tính tổng của **B24**, bản phần mềm đang thử. Phần đó là **đối tượng kiểm thử (test object)**. Hai tiêu chí chấp nhận (**AC**) là **căn cứ kiểm thử (test basis)**: giỏ 200.000 ₫ không phí, thuế hay ưu đãi khác; **AC-01 v1** G10 hợp lệ giảm 10%, **AC-02 v1** mã hết hạn không giảm. Nếu đọc để tìm mâu thuẫn trong chính AC, AC lại là đối tượng. Vai trò tùy mục tiêu; căn cứ có thể là mô hình, thiết kế hoặc nguồn thích hợp khác.
 
-Từ AC-01 rút **điều kiện kiểm thử (test condition)** COND-01: tính tổng khi mã hợp lệ. Đây là điều cần kiểm, chưa chỉ giỏ hay thao tác. **Ca kiểm thử (test case)** TC-01 cụ thể hóa: giỏ theo setup chưa áp mã; nhập G10 còn hiệu lực; expected 180.000. TC-02 chọn giỏ tương đương, mã hết hạn, expected 200.000. Một giỏ đã có ưu đãi khác không còn cùng thiết lập để so hai số trên.
+Từ AC-01 rút **điều kiện kiểm thử (test condition)** COND-01: tính tổng khi mã hợp lệ. Đây là điều cần kiểm, chưa chỉ giỏ hay thao tác. **Ca kiểm thử (test case)** TC-01 cụ thể hóa: dùng giỏ chưa áp mã theo thiết lập đã nêu, nhập G10 còn hiệu lực, kỳ vọng 180.000 ₫. TC-02 dùng giỏ tương đương với mã hết hạn, kỳ vọng 200.000 ₫. Một giỏ đã có ưu đãi khác không còn cùng thiết lập để so hai số trên.
 
 ### Những thứ giúp ca chạy và đọc lại
 
@@ -74,20 +74,20 @@ App đặt phòng: “cần lịch đã có khách” là yêu cầu dữ liệu
 | AC-01 v1: G10 hợp lệ giảm 10%; COND-01 mã hợp lệ | TC-01: 180.000 ₫. RUN-01, B24: 190.000 ₫, Fail; sai lệch OBS-01 |
 | AC-02 v1: hết hạn không giảm; COND-02 mã hết hạn | TC-02: 200.000 ₫. Chưa chạy vì thiếu mã, không có kết quả       |
 
-Đọc ngược từ OBS-01 tới RUN-01 để biết build và actual, tới TC-01 để biết setup/expected, về AC-01 v1 để biết vì sao so 180.000. Có thể ghi và báo OBS-01 ngay khi có sai lệch đủ căn cứ dù chưa biết nguyên nhân. Trong ví dụ này, BUG-01 là mã của khiếm khuyết cấu hình 5% được xác minh sau, nên chỉ bổ sung liên kết tới mã đó khi đã có bằng chứng. Liên kết không thay cho điều tra. Đọc xuôi khi **AC-01 v2** đổi mức giảm thành 15%: cùng giỏ giảm 30.000, expected **170.000 ₫**. Rà condition, case, dữ liệu và evidence cho v2, giữ RUN-01 làm lịch sử B24/v1, không sửa expected cũ. AC-02 không mặc nhiên thay đổi theo.
+Đọc ngược từ OBS-01 tới RUN-01 để biết bản chạy và kết quả thực tế, tới TC-01 để biết thiết lập và kết quả mong đợi, về AC-01 v1 để biết vì sao so 180.000. Có thể ghi và báo OBS-01 ngay khi có sai lệch đủ căn cứ dù chưa biết nguyên nhân. Trong ví dụ này, BUG-01 là mã của khiếm khuyết cấu hình 5% được xác minh sau, nên chỉ bổ sung liên kết tới mã đó khi đã có bằng chứng. Liên kết không thay cho điều tra. Đọc xuôi khi **AC-01 v2** đổi mức giảm thành 15%: cùng giỏ giảm 30.000, kỳ vọng **170.000 ₫**. Rà lại điều kiện, ca kiểm thử, dữ liệu và bằng chứng cần có cho v2; giữ RUN-01 làm lịch sử B24/v1, không sửa kỳ vọng cũ. AC-02 không mặc nhiên thay đổi theo.
 
-Một rule có thể cần nhiều ca ở nhiều trạng thái, một ca có thể đánh giá nhiều rule nếu thật sự chạm mỗi tiêu chí được nối. Đừng nối chỉ vì cùng màn hình. Nếu rule mới về quyền sửa lịch chưa có link, chỉ biết hồ sơ thiếu liên kết/evidence cho phiên bản này, chưa biết app sai hay chưa ai thử. Tìm căn cứ thật, đối chiếu ghi nhận đúng version, ghi khoảng trống.
+Một quy tắc có thể cần nhiều ca ở nhiều trạng thái. Một ca cũng có thể đánh giá nhiều quy tắc nếu thực sự kiểm từng tiêu chí được liên kết. Đừng nối chỉ vì cùng màn hình. Nếu quy tắc mới về quyền sửa lịch chưa có liên kết, chỉ biết hồ sơ thiếu liên kết hoặc bằng chứng cho phiên bản này, chưa biết ứng dụng sai hay chưa ai thử. Tìm căn cứ thật, đối chiếu ghi nhận đúng phiên bản, ghi khoảng trống.
 
 ### Có liên kết, đã chạy và đạt không phải một số
 
 **Độ bao phủ (coverage)** phải nêu tiêu chí và tập đếm. **Mục đo (coverage item)** là đơn vị đã chọn để theo dõi, chẳng hạn mỗi AC.
 
-- **2/2 AC có ca liên kết**: mapping thiết kế ở tập hai AC.
+- **2/2 AC có ca liên kết**: cả hai tiêu chí trong phạm vi này đều có ca được thiết kế.
 - **1/2 ca đã chạy**: TC-01 có lượt, TC-02 chưa.
-- **0/1 ca đã chạy đạt**: Fail là kết quả của ca duy nhất đã chạy, không đếm unrun thành Fail.
-- **1/2 mục được kiểm nếu hai AC là tập mục và lượt thực sự đánh giá AC tương ứng.** Một lượt Fail vẫn exercise mục đó; được kiểm ≠ đạt.
+- **0/1 ca đã chạy đạt**: Fail là kết quả của ca duy nhất đã chạy, không tính ca chưa chạy là Fail.
+- **1/2 mục được kiểm nếu hai AC là tập mục và lượt thực sự đánh giá AC tương ứng.** Một lượt Fail vẫn đánh giá mục đó; được kiểm ≠ đạt.
 
-Nối rủi ro với ca và kết quả để biết còn phải kiểm gì: nguy cơ thu quá tiền gắn với TC-01, và RUN-01 ghi tổng hiển thị cao hơn tổng kỳ vọng. Nguy cơ vẫn cho hưởng mã hết hạn gắn với TC-02; ca này chưa chạy nên hồ sơ chưa cho biết B24 xử lý ra sao. Liên kết cũng giúp đánh giá ảnh hưởng thay đổi và đọc báo cáo. Nó không chứng nhận chất lượng hoặc tuân thủ; người quyết định vẫn phải đọc điều kiện và phiên bản của evidence. Sang bài sau, dùng đúng căn cứ và sự sai khác để trao đổi, không quy kết trước.
+Nối rủi ro với ca và kết quả để biết còn phải kiểm gì: nguy cơ thu quá tiền gắn với TC-01, và RUN-01 ghi tổng hiển thị cao hơn tổng kỳ vọng. Nguy cơ vẫn cho hưởng mã hết hạn gắn với TC-02; ca này chưa chạy nên hồ sơ chưa cho biết B24 xử lý ra sao. Liên kết cũng giúp đánh giá ảnh hưởng thay đổi và đọc báo cáo. Nó không chứng nhận chất lượng hoặc tuân thủ; người quyết định vẫn phải đọc điều kiện và phiên bản gắn với bằng chứng. Sang bài sau, dùng đúng căn cứ và sự sai khác để trao đổi, không quy kết trước.
 
 ### Một ca có thể tạo bằng chứng cho nhiều tiêu chí
 

@@ -42,9 +42,17 @@ Sáu nhóm kỹ năng phối hợp để tạo lời báo có ích:
 | Người nhóm khác cùng tổ chức, không đồng tác giả | Độc lập cao. Người vận hành có thể thấy người nhận ca không biết bàn giao với ai; vẫn cần đúng quy tắc, bản chạy và dữ liệu. |
 | Người ngoài tổ chức, không đồng tác giả          | Độc lập rất cao. Hữu ích khi cần đánh giá tách biệt, nếu đủ quyền, thời gian và bối cảnh.                                    |
 
-Đổi đối tượng thì xét lại mức độc lập. Nếu người vận hành đồng soạn **quy tắc bàn giao** và đang review chính quy tắc đó, họ là đồng tác giả dù ở nhóm khác. Nếu đi kiểm bản cài đặt do nhóm khác làm và mình không tạo ra, quan hệ với đối tượng đã khác. Mức độc lập không phải điểm số, không bảo đảm tìm nhiều lỗi hơn và không nói ai có quyền ký duyệt.
+### Đổi đối tượng, xét lại mức độc lập
 
-Giữ tự kiểm để phản hồi sớm; nhờ đồng đội chưa tham gia thử các trường hợp chồng giờ và mời người vận hành kiểm bàn giao khi họ có góc nhìn phù hợp. Khi hậu quả bỏ sót lớn hoặc phải đánh giá tách biệt, chọn người độc lập hơn cho phần đó. Giao toàn bộ việc kiểm ra ngoài có thể làm chậm phản hồi, làm mất bối cảnh và khiến tác giả tưởng chất lượng là việc của người khác.
+Nếu người vận hành đồng soạn **quy tắc bàn giao** và đang soát xét chính quy tắc đó, họ là đồng tác giả dù ở nhóm khác. Nếu đi kiểm bản phần mềm do nhóm khác xây dựng và mình không tạo ra, quan hệ với đối tượng đã khác.
+
+Mức độc lập không phải điểm số, không bảo đảm tìm nhiều lỗi hơn và không nói ai có quyền ký duyệt.
+
+## Phối hợp tự kiểm và đánh giá độc lập
+
+- **Phản hồi sớm:** giữ lượt tự kiểm; nhờ đồng đội chưa tham gia thử trường hợp chồng giờ và mời người vận hành kiểm bàn giao khi họ có góc nhìn phù hợp.
+- **Rủi ro cao hoặc có yêu cầu đánh giá tách biệt:** chọn người độc lập hơn cho chính phần việc đó.
+- **Không giao mọi lượt ra ngoài:** phản hồi có thể chậm, người kiểm có thể thiếu bối cảnh và tác giả có thể nhầm rằng chất lượng là việc của người khác.
 
 **Cách tiếp cận cả đội** (whole-team approach) giữ trách nhiệm chất lượng chung và dùng đúng chuyên môn: nghiệp vụ làm rõ người nhận ca phải thấy gì, dev và tester thống nhất dữ liệu và cách quan sát, người đánh giá độc lập dùng cùng căn cứ nhưng tự đọc bằng chứng. Không gian chia sẻ chung giúp cả đội cùng thấy tiêu chí đang dùng và biết việc tiếp theo. Chia sẻ bối cảnh không có nghĩa phải cùng kết luận, cũng không loại bỏ chuyên môn hay nhu cầu đánh giá độc lập.
 
