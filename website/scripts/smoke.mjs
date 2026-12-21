@@ -121,6 +121,58 @@ async function assertTitlePanel(page, customTitle, path) {
   }
 }
 
+async function assertF01PracticeDisclosure(page, go, width) {
+  const lesson = release.routes.find(
+    (route) =>
+      route.kind === "lesson" &&
+      route.id === "foundation-f01-testware-traceability",
+  );
+  if (!lesson) return;
+  assert.equal((await go(lesson.path)).status(), 200);
+  const summary = page
+    .locator("main details > summary")
+    .filter({ hasText: /^Xem lời giải tự đối chiếu$/ });
+  const details = summary.locator("..");
+  const solution = details.getByText("Giữ nguyên kết luận của lượt cũ.", {
+    exact: true,
+  });
+  assert.equal(await summary.count(), 1);
+  assert.equal(await details.evaluate((node) => node.open), false);
+  assert.equal(await solution.isVisible(), false);
+
+  await summary.focus();
+  await page.keyboard.press("Shift+Tab");
+  assert.equal(
+    await summary.evaluate((node) => node === document.activeElement),
+    false,
+  );
+  await page.keyboard.press("Tab");
+  assert.equal(
+    await summary.evaluate((node) => node === document.activeElement),
+    true,
+  );
+  await summary.press("Enter");
+  assert.equal(await details.evaluate((node) => node.open), true);
+  assert.equal(await solution.isVisible(), true);
+  assert.equal(
+    await summary.evaluate((node) => node === document.activeElement),
+    true,
+  );
+  assert.ok(
+    await details.evaluate((node) => node.scrollWidth <= node.clientWidth + 1),
+    `F01 solution fits at ${width}px`,
+  );
+  await summary.press("Space");
+  assert.equal(await solution.isVisible(), false);
+  if (width === 390) {
+    await summary.tap();
+    assert.equal(await solution.isVisible(), true);
+  }
+  await page.reload();
+  assert.equal(await solution.isVisible(), false);
+  console.log(`PASS F01 Practice disclosure at ${width}px`);
+}
+
 async function assertLearningBlockLayout(page, go) {
   const lesson = release.routes.find(
     (route) =>
@@ -536,6 +588,9 @@ try {
       await page.locator('html[data-theme="light"]').waitFor();
     }
     await assertLearningBlockLayout(page, go);
+    if (width === 1440 || width === 390) {
+      await assertF01PracticeDisclosure(page, go, width);
+    }
     assert.deepEqual(errors, [], `runtime errors at width ${width}`);
     await context.close();
     console.log(

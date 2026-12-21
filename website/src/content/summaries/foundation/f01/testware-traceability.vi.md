@@ -5,7 +5,7 @@ moduleId: "foundation-f01"
 slug: "testware-traceability"
 title: "Sản phẩm công việc kiểm thử và khả năng truy vết"
 locale: "vi"
-version: 1
+version: 2
 ---
 
 ## Từ quy tắc đến một ca có thể chạy
@@ -18,7 +18,7 @@ Từ AC-01 v1, chọn **điều kiện kiểm thử** (test condition) COND-01: 
 
 ## Chuẩn bị, chạy và bàn giao
 
-**Thủ tục kiểm thử** (test procedure) nói cách tổ chức thực thi: dựng giỏ sạch, chạy TC-01, hoàn nguyên giỏ, chạy TC-02 khi có mã hết hạn rồi dọn dữ liệu. Hoàn nguyên giúp lượt sau không thừa hưởng ưu đãi của lượt trước. _Mở giỏ, áp mã, đọc tổng_ là các bước bên trong TC-01. **Bộ kiểm thử** (test suite) “Mã giảm giá” gom hai ca để quản lý; chỉ biết chúng cùng bộ thì chưa biết thứ tự chạy.
+**Thủ tục kiểm thử** (test procedure) nói cách tổ chức thực thi: dựng giỏ sạch, chạy TC-01, hoàn nguyên giỏ, chạy TC-02 khi có mã hết hạn rồi dọn dữ liệu. Hoàn nguyên giúp lượt sau không thừa hưởng ưu đãi của lượt trước. _Mở giỏ, áp mã, đọc tổng_ là các bước bên trong TC-01. **Bộ kiểm thử** (test suite) “Mã giảm giá” gom các thủ tục đã chọn cho đợt kiểm, gồm thủ tục chạy TC-01 và TC-02. Danh mục theo chủ đề giúp tìm ca nhưng không nói ca nào đã được chọn. Đọc thủ tục để biết thứ tự và cách chuẩn bị; đọc nhật ký để biết ca nào đã chạy.
 
 Khi chạy TC-01, **nhật ký kiểm thử** (test log) ghi RUN-01 trên B24 và tổng 190.000 ₫. **Kết quả kiểm thử** (test result) đối chiếu số đó với 180.000 ₫: lượt không đạt (Fail), sai lệch ghi ở OBS-01. **Báo cáo kiểm thử** (test report) dùng các ghi nhận để bàn giao: một ca sai lệch, một ca chưa chạy vì thiếu dữ liệu. Nhật ký trả lời _đã làm và thấy gì_, kết quả trả lời _lượt đó có đạt không_, báo cáo trả lời _người nhận cần biết gì và kiểm tiếp gì_. Chúng có thể nằm chung trong một hồ sơ.
 
@@ -33,7 +33,7 @@ Các đầu ra của hoạt động kiểm thử là **sản phẩm công việc
 | AC-01 v1: G10 hợp lệ giảm 10%. COND-01: mã hợp lệ.    | TC-01: kỳ vọng 180.000 ₫. RUN-01: thấy 190.000 ₫, Fail, ghi OBS-01. |
 | AC-02 v1: mã hết hạn không giảm. COND-02: mã hết hạn. | TC-02: kỳ vọng 200.000 ₫. Chưa chạy vì thiếu mã; chưa có kết quả.   |
 
-**Đọc ngược.** Từ OBS-01, tìm RUN-01 để biết số thực tế và bản B24; mở TC-01 để biết thiết lập và kỳ vọng; lần qua COND-01 về AC-01 v1 để giải thích vì sao mốc so là 180.000 ₫. Có thể ghi và báo OBS-01 ngay, dù chưa rõ nguyên nhân. 190.000 ₫ tương thích với phép giảm 5% nhưng không chứng minh cấu hình. Riêng trong ví dụ này, khi xác minh cấu hình là 5% thay vì 10%, nhóm mới nối OBS-01 với lỗi cấu hình đã xác minh BUG-01. Liên kết lưu lại kết quả, không thay việc điều tra.
+**Đọc ngược.** Từ OBS-01, tìm RUN-01 để biết số thực tế và bản B24; mở TC-01 để biết thiết lập và kỳ vọng; lần qua COND-01 về AC-01 v1 để giải thích vì sao mốc so là 180.000 ₫. Có thể ghi và báo OBS-01 ngay, dù chưa rõ nguyên nhân. 190.000 ₫ khớp với giảm 5%, nhưng thấy một dòng cấu hình 5% chưa đủ để biết B24 có dùng dòng đó không. Trong ví dụ này, bản ghi tính tiền gắn với đúng RUN-01 trên B24 xác nhận G10 đã dùng tỷ lệ 5% từ dòng đó, giảm 10.000 ₫ trên giỏ 200.000 ₫. So với AC-01 v1, đó là căn cứ nối OBS-01 với lỗi cấu hình BUG-01; chưa giải thích vì sao tỷ lệ 5% được nhập.
 
 ### Đọc xuôi khi tiêu chí thay đổi
 
@@ -56,5 +56,5 @@ Với nguy cơ tính tổng cao hơn cam kết, RUN-01 ghi màn hình cao hơn k
 
 ## Tài liệu tham khảo
 
-- [ISTQB CTFL v4.0.1 §1.4.3–1.4.4](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=20)
+- [ISTQB CTFL v4.0.1 §1.4.1 và §1.4.3–1.4.4](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=19)
 - [IREB CPRE Glossary: Traceability](https://cpre.ireb.org/en/downloads-and-resources/glossary)

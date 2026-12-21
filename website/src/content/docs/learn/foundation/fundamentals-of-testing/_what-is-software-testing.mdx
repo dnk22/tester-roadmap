@@ -59,7 +59,7 @@ Không phải lượt kiểm thử nào cũng cần mọi mục tiêu. Khi rà y
 
 **Câu hỏi:** Khách có hủy được đúng quy tắc về thời hạn không?
 
-**Căn cứ và cách kiểm:** Tiêu chí chấp nhận đã thống nhất (acceptance criterion, AC) `CAN-v1`: đơn chưa bàn giao được hủy trong 30 phút. Tạo hai đơn tương đương lúc 10:00, cả hai còn chưa bàn giao khi kiểm. Thử hủy đơn thứ nhất lúc 10:10, đơn thứ hai lúc 10:35.
+**Căn cứ và cách kiểm:** Tiêu chí chấp nhận đã thống nhất (acceptance criterion, AC) `CAN-v1`: khách được hủy đơn chưa bàn giao trong vòng 30 phút kể từ lúc tạo đơn. Tạo hai đơn tương đương lúc 10:00, cả hai còn chưa bàn giao khi kiểm. Thử hủy đơn thứ nhất lúc 10:10 (sau 10 phút), đơn thứ hai lúc 10:35 (sau 35 phút).
 
 **Quan sát và kết luận:** 10:10 hủy được; 10:35 không hủy được. Hành vi phù hợp với `CAN-v1` ở hai mẫu đã kiểm: một mẫu còn hạn, một mẫu quá hạn.
 
@@ -71,7 +71,7 @@ Không phải lượt kiểm thử nào cũng cần mọi mục tiêu. Khi rà y
 
 **Quan sát và kết luận:** Nhân viên không thấy trạng thái hủy trước khi in và vẫn in được phiếu cũ. Nhu cầu vận hành chưa được đáp ứng trong lượt mô phỏng này.
 
-Kết luận thứ nhất không bao gồm đúng mốc 30 phút, ca đã bàn giao hay mọi điều kiện khác. Kết luận thứ hai cho thấy có khoảng trống trong luồng ở quầy, không chỉ ra quy tắc 30 phút sai hay vì sao phiếu cũ vẫn in được. Đội có thể trao đổi với quầy để làm rõ cách báo hủy cần có và kiểm lại luồng từ thao tác hủy của khách đến lúc in. Nếu chưa có đủ bằng chứng cho luồng đó, người có trách nhiệm cân nhắc biện pháp giảm thiểu, thu hẹp phạm vi hoặc lùi phần phát hành liên quan. Bằng chứng làm rõ rủi ro; hành động sau đó mới có thể giảm rủi ro. Việc ghi nhận lỗi không tự sửa sản phẩm, còn các lượt đạt không bảo đảm phần mềm không có khiếm khuyết, tuân thủ đầy đủ hay sẵn sàng phát hành.
+Kết luận thứ nhất chỉ áp dụng cho hai mẫu chưa bàn giao. Hai lượt không cho biết bản chạy xử lý ra sao khi đã bàn giao hoặc đúng 30 phút sau khi tạo đơn. Trước khi kiểm đúng 30:00, cần làm rõ mốc này còn được tính là trong hạn hay không. Kết luận thứ hai cho thấy có khoảng trống trong luồng ở quầy, không chỉ ra quy tắc 30 phút sai hay vì sao phiếu cũ vẫn in được. Đội có thể trao đổi với quầy để làm rõ cách báo hủy cần có và kiểm lại luồng từ thao tác hủy của khách đến lúc in. Nếu chưa có đủ bằng chứng cho luồng đó, người có trách nhiệm cân nhắc biện pháp giảm thiểu, thu hẹp phạm vi hoặc lùi phần phát hành liên quan. Kiểm thử giúp giảm rủi ro khi phát hiện vấn đề trước lúc sử dụng thật và cho đội căn cứ quyết định việc cần làm. Ghi nhận phiếu cũ vẫn in được không tự sửa hành vi đó; đội phải thực hiện biện pháp đã chọn rồi thu bằng chứng mới để xem biện pháp có hiệu quả không. Các lượt đạt cũng không bảo đảm phần mềm hết khiếm khuyết, tuân thủ đầy đủ hay sẵn sàng phát hành.
 
 Tên hai khái niệm nói về **chuẩn đem ra so**, không phải cách thực hiện. Chạy một build để đối chiếu AC là verification bằng kiểm thử động. Trước khi có build, quầy có thể cùng đọc yêu cầu và đối chiếu với cách in phiếu đang dùng. Nếu nhu cầu báo hủy trước khi in bị bỏ sót, việc xem xét có thể góp vào validation của yêu cầu từ sớm; nó chưa cho thấy phần mềm khi chạy đáp ứng nhu cầu đó. Một lượt quan sát có thể phục vụ cả hai mục đích nếu có căn cứ thích hợp cho từng kết luận. Chữ ký duyệt, chức danh người kiểm hay thời điểm thực hiện không tự quyết định đó là verification hay validation.
 
