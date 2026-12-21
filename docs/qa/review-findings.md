@@ -322,3 +322,8 @@ PO approved focused correction on [Draft PR #73](https://github.com/dnk22/tester
 ## PO historical closeout — 2026-12-20 ICT
 
 PO directs no further acceptance/retest for the existing non-QA-PATROL tasks and closes their historical execution scope. Earlier architecture review observations, PDF findings and P1–P3 review observations remain immutable historical evidence (including prior OPEN/DEFERRED labels and NOT_RUN gaps); they are no longer independently runnable work or a Foundation intake hold. P1–P3 scope accepted by PO on the merged revisions; no unrun browser/MP or cancelled CI is reclassified as PASS. No release authorization or waiver of mandatory production security/data/cutover gates. QA-PATROL findings on `qa/patrol` are explicitly excluded from this disposition; Mít will independently retest them under the existing patrol process.
+
+
+## F01-DEVELOPMENT — Architect corrective review (2026-12-21 ICT)
+
+PO-approved scoped review of [Draft PR #83](https://github.com/dnk22/tester-roadmap/pull/83), exact [6b2c086](https://github.com/dnk22/tester-roadmap/commit/6b2c086e1f2c7296ce4f480184310c309e94e392). [Canonical decision, evidence, owner and closure criteria](../workflows/development/tasks/active/F01-DEVELOPMENT.md#po-approved-corrective-round--2026-12-21-ict). F01-R01 (P2, runtime evidence gap) remains NOT_RUN, expressly assigned to PO direct review; waived for Mít's pre-handoff only. F01-R02 (P3, Vietnamese terminology) and F01-R03 (P3, PDF readability/pagination) are OPEN corrections assigned to Mít in the same existing task/PR. No new CD candidate, task, publication, merge authority or global acceptance waiver. Earlier exact Website/Database CI PASS is historical after edits; recheck final candidate.
