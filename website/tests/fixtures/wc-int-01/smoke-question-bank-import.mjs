@@ -12,6 +12,7 @@ import {
   configuredBankDatabase,
   queryPublication,
 } from "../../../scripts/content/publication-transport.mjs";
+import { rehearseF01Update } from "./rehearse-f01-update.mjs";
 import { bankQuestion, release } from "./publication-fixture.mjs";
 
 assert.equal(process.env.TESTERLAB_DISPOSABLE_BANK_CI, "1");
@@ -300,6 +301,7 @@ try {
   // fixture's earlier historical-import or learner-progress assertions.
   const localDb = configuredBankDatabase("local");
   const query = (operation, plan) => queryPublication(localDb, operation, plan);
+  await rehearseF01Update({ query, sql, target: localDb.label });
   const observed = await query("snapshot");
   const domainId = "ci-publish-domain";
   const moduleId = "ci-publish-module";
