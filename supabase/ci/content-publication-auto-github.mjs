@@ -27,11 +27,15 @@ export function eligiblePush(event, env, read = git) {
   const paths = read("diff", "--name-only", ctx.before, ctx.revision)
     .split("\n")
     .filter(Boolean);
+  // Tooling-only pushes must never enroll a protected writer because an
+  // unrelated pending change happens to exist on DEV. Keep serving-code fixes
+  // and the separately validated metadata catch-up mechanism intact.
   if (
-    paths.some((p) =>
-      /^(website\/|question-bank\/|supabase\/ci\/content-publication|\.github\/workflows\/content-publication\.yml$)/u.test(
-        p,
-      ),
+    paths.some(
+      (path) =>
+        path.startsWith("question-bank/") ||
+        (path.startsWith("website/") &&
+          !/^website\/(?:scripts\/content\/|tests\/)/u.test(path)),
     )
   )
     return true;

@@ -226,6 +226,140 @@ export async function autoPublish(
   }
 }
 
+// This lane is deliberately not discovered on push or via a fallback from the
+// ordinary publisher. The PO supplies the exact reviewed plan for manual apply.
+export function coordinatedRequest(env, mode) {
+  const moduleId = env.REQUESTED_MODULE ?? "";
+  const expectedPlan = env.REVIEWED_PLAN ?? "";
+  if (!moduleId && !expectedPlan) return null;
+  check(
+    env.GITHUB_EVENT_NAME === "workflow_dispatch" &&
+      env.GITHUB_ACTOR === "dnk22" &&
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(moduleId) &&
+      moduleId.length <= 144 &&
+      (mode === "apply" ? hash.test(expectedPlan) : expectedPlan === ""),
+    "INVALID_COORDINATED_PUBLICATION_REQUEST",
+  );
+  return { moduleId, expectedPlan };
+}
+
+function decodeCoordinated(stdout, revision, moduleId, phase) {
+  const rows = stdout
+    .split(/\r?\n/u)
+    .filter((line) => line.trim().startsWith("{"));
+  check(rows.length === 1, "INVALID_COORDINATED_RECEIPT");
+  const s = JSON.parse(rows[0]);
+  const ids = (list) =>
+    Array.isArray(list) &&
+    list.every(
+      (id) =>
+        typeof id === "string" &&
+        /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(id) &&
+        id.length <= 144,
+    ) &&
+    new Set(list).size === list.length;
+  check(
+    s?.target === "dev" &&
+      s.sourceRevision === revision &&
+      s.moduleId === moduleId &&
+      typeof s.planFingerprint === "string" &&
+      hash.test(s.planFingerprint) &&
+      typeof s.contentDigest === "string" &&
+      hash.test(s.contentDigest) &&
+      typeof s.beforeContentDigest === "string" &&
+      hash.test(s.beforeContentDigest) &&
+      typeof s.beforeRevision === "string" &&
+      number.test(s.beforeRevision) &&
+      typeof s.plannedRevision === "string" &&
+      number.test(s.plannedRevision) &&
+      families.every((k) => s.inserted?.[k] === 0) &&
+      ids(s.updated?.lessons) &&
+      ids(s.updated?.questions),
+    "INVALID_COORDINATED_RECEIPT",
+  );
+  const { lessons, questions } = s.updated;
+  check(
+    s.plannedRevision ===
+      (BigInt(s.beforeRevision) + BigInt(questions.length > 0)).toString() &&
+      (s.contentDigest !== s.beforeContentDigest) === lessons.length > 0 &&
+      s.status ===
+        (lessons.length + questions.length === 0
+          ? "NO_CHANGE"
+          : phase === "plan"
+            ? "DRY_RUN"
+            : "APPLIED"),
+    "INVALID_COORDINATED_RECEIPT",
+  );
+  return {
+    status: s.status,
+    target: "dev",
+    sourceRevision: revision,
+    moduleId,
+    updated: { lessons, questions },
+    beforeContentDigest: s.beforeContentDigest,
+    contentDigest: s.contentDigest,
+    beforeRevision: s.beforeRevision,
+    plannedRevision: s.plannedRevision,
+    planFingerprint: s.planFingerprint,
+  };
+}
+
+export async function coordinatedPublish(
+  { revision, mode, moduleId, expectedPlan },
+  { verifySource, verifyDeployment, invoke },
+) {
+  await verifySource();
+  const deployed = await verifyDeployment();
+  const assertDeployment = async () => {
+    const proof = await verifyDeployment();
+    check(
+      proof.sourceRevision === deployed.sourceRevision &&
+        proof.contentDigest === deployed.contentDigest,
+      "DEV_DEPLOYMENT_CHANGED",
+    );
+  };
+  const args = ["--module", moduleId];
+  const plan = decodeCoordinated(
+    await invoke("content:publish", ["--dry-run", ...args]),
+    revision,
+    moduleId,
+    "plan",
+  );
+  check(
+    plan.contentDigest === deployed.contentDigest,
+    "DEV_MANIFEST_NOT_DEPLOYED",
+  );
+  await verifySource();
+  await assertDeployment();
+  if (mode === "plan") return { lane: "existing-module", ...plan };
+  check(
+    mode === "apply" && plan.planFingerprint === expectedPlan,
+    "REVIEWED_PLAN_MISMATCH",
+  );
+  if (plan.status === "NO_CHANGE") return { lane: "existing-module", ...plan };
+  try {
+    const receipt = decodeCoordinated(
+      await invoke("content:publish", [
+        "--expected-plan",
+        expectedPlan,
+        ...args,
+      ]),
+      revision,
+      moduleId,
+      "apply",
+    );
+    check(
+      JSON.stringify(receipt) ===
+        JSON.stringify({ ...plan, status: "APPLIED" }),
+      "UNVERIFIED_IMPORT_RECEIPT",
+    );
+    await assertDeployment();
+    return { lane: "existing-module", ...receipt };
+  } catch {
+    throw Error("PUBLICATION_OUTCOME_UNVERIFIED_NO_AUTOMATIC_RETRY");
+  }
+}
+
 export async function waitForLiveDev(verify, pause = sleep, attempts = 15) {
   for (let i = 0; i < attempts; i++) {
     try {
@@ -322,68 +456,72 @@ async function main(env) {
       env.SUPABASE_DEV_CA_FILE,
     "PROTECTED_DEV_DATABASE_CONFIGURATION_REQUIRED",
   );
-  const receipt = await autoPublish(
-    { revision, mode },
-    {
-      async verifySource() {
-        const [local, remote] = await Promise.all([
-          git(["rev-parse", "HEAD"]),
-          git(
-            [
-              "ls-remote",
-              "--exit-code",
-              "https://github.com/dnk22/tester-roadmap.git",
-              "refs/heads/dev",
-            ],
-            "/",
-          ),
-        ]);
-        check(
-          local === revision && remote === revision + "\trefs/heads/dev",
-          "STALE_TRUSTED_DEV_SOURCE",
-        );
-      },
-      verifyDeployment,
-      async invoke(command, args) {
-        check(
-          mode !== "plan" || (args.length === 1 && args[0] === "--dry-run"),
-          "PLAN_ONLY_WRITE_FORBIDDEN",
-        );
-        try {
-          return (
-            await run(
-              "pnpm",
-              ["--silent", command, "--target", "dev", ...args],
-              {
-                cwd: website,
-                env: {
-                  ...toolsEnv,
-                  SUPABASE_DEV_DB_URL: env.SUPABASE_DEV_DB_URL,
-                  SUPABASE_DEV_POOLER_HOST: env.SUPABASE_DEV_POOLER_HOST,
-                  SUPABASE_DEV_CA_FILE: env.SUPABASE_DEV_CA_FILE,
-                },
-                timeout: 150000,
-                maxBuffer: 128 * 1024,
-                encoding: "utf8",
-                killSignal: "SIGKILL",
-              },
-            )
-          ).stdout;
-        } catch (error) {
-          const lines = String(error.stderr ?? "")
-            .trim()
-            .split(/\r?\n/u);
-          if (
-            command === "content:publish" &&
-            args[0] === "--dry-run" &&
-            lines.includes("PUBLICATION_BANK_ONLY_REQUIRED")
-          )
-            throw Error("PUBLICATION_BANK_ONLY_REQUIRED");
-          throw Error("PUBLICATION_CLI_BLOCKED");
-        }
-      },
+  const coordinated = coordinatedRequest(env, mode);
+  const dependencies = {
+    async verifySource() {
+      const [local, remote] = await Promise.all([
+        git(["rev-parse", "HEAD"]),
+        git(
+          [
+            "ls-remote",
+            "--exit-code",
+            "https://github.com/dnk22/tester-roadmap.git",
+            "refs/heads/dev",
+          ],
+          "/",
+        ),
+      ]);
+      check(
+        local === revision && remote === revision + "\trefs/heads/dev",
+        "STALE_TRUSTED_DEV_SOURCE",
+      );
     },
-  );
+    verifyDeployment,
+    async invoke(command, args) {
+      check(
+        mode !== "plan" ||
+          (args[0] === "--dry-run" &&
+            (coordinated
+              ? command === "content:publish" &&
+                args.length === 3 &&
+                args[1] === "--module" &&
+                args[2] === coordinated.moduleId
+              : args.length === 1)),
+        "PLAN_ONLY_WRITE_FORBIDDEN",
+      );
+      try {
+        return (
+          await run("pnpm", ["--silent", command, "--target", "dev", ...args], {
+            cwd: website,
+            env: {
+              ...toolsEnv,
+              SUPABASE_DEV_DB_URL: env.SUPABASE_DEV_DB_URL,
+              SUPABASE_DEV_POOLER_HOST: env.SUPABASE_DEV_POOLER_HOST,
+              SUPABASE_DEV_CA_FILE: env.SUPABASE_DEV_CA_FILE,
+            },
+            timeout: 150000,
+            maxBuffer: 128 * 1024,
+            encoding: "utf8",
+            killSignal: "SIGKILL",
+          })
+        ).stdout;
+      } catch (error) {
+        const lines = String(error.stderr ?? "")
+          .trim()
+          .split(/\r?\n/u);
+        if (
+          command === "content:publish" &&
+          args[0] === "--dry-run" &&
+          lines.includes("PUBLICATION_BANK_ONLY_REQUIRED")
+        )
+          throw Error("PUBLICATION_BANK_ONLY_REQUIRED");
+        throw Error("PUBLICATION_CLI_BLOCKED");
+      }
+    },
+  };
+  const receipt = coordinated
+    ? await coordinatedPublish({ revision, mode, ...coordinated }, dependencies)
+    : await autoPublish({ revision, mode }, dependencies);
   return { ...receipt, mode };
 }
 
