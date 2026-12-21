@@ -8,10 +8,26 @@
 
 ## Resume / next action
 
-At next normal intake under AG-04/HE-04, reconcile workers and records, verify latest dev and scope blob. Claim this task only if eligible, create/reuse the deterministic branch, locate Mít's already reported findings, preserve their evidence, and apply tightly scoped corrections. Use separate non-author QA contexts and revalidate affected inputs, no broad review of unrelated modules or start of F02. Record actual exact commands/results and question IDs/versions before handing off a single PR.
+Review [Draft PR #85](https://github.com/dnk22/tester-roadmap/pull/85), exact `ba683ca275ab333a0833b620feaef912dc716381`, tree `0da082891fdcd34b06f5f4f60b838c0c24dda74b`. Verify exact Website/Database CI and recorded browser smoke before source acceptance. **Do not merge** pending distinct PO decision on compatible Hosted DEV activation under no-DB-sync scope. Do not dispatch/modify publication, change DEV alias or downgrade a required semantic version; do not start F02 or reopen integrated F01 work.
 
 ## Checkpoints and verification
 
 Claimed on 2026-12-21 ICT by Mít. Verified base `cd69f749c0733490451e2fb31f2c0c3b26744cde`, approved scope blob `2ce4a293fa3094d2ca8c2b4adbe33ed6876af135`, both dependencies INTEGRATED; exact Queue guard passed; no existing branch, PR or overlapping worker observed. Next: bounded correction and independent verification on `content/f01-post-publication-refinement`.
 
 Admission only — 2026-12-21 ICT. At `e3b96dd6cf23316c82b33cc7cbde53450a4572b7`, F01-DEVELOPMENT and F01-DEV-PUBLICATION are INTEGRATED in canonical queue; no matching follow-up row or record, no matching follow-up branch or open F01 PR was observed in connector search. This is not verification of live worker inactivity. Retrieved post-publication review identifies F01.01, .02, .06, existing f01-05-q10 and weak distractors, plus default-visible F01.06 solution; scoped findings in approved revision. Architect inspected source at exact baseline and records PO approval only, not an implementation, test, agent launch, DB write, hosted acceptance or new schedule.
+
+
+### Draft PR handoff — 2026-12-21 ICT
+
+| Checkpoint | Exact candidate / result |
+| --- | --- |
+| R01–R03, R05 source/PDF | Independent non-author GPT-6.2 Sol Ultra review PASS on identical tree. Bài 1/2 retain v1; Bài 6 MDX + Summary v1→v2 for substantive test-suite/evidence distinction, no Practice semantic change. After one bounded pagination correction: 2/2/3 A4 pages inspected, no reference-only tail. VI and EN fallback compiled HTML have native closed disclosure and unchanged solution. |
+| R04 authoring/semantics | Independent answer-hidden solution 7/7 matched, resolved choices frozen before comparison. Seven stable IDs v1→v2: f01-02-q04, f01-03-q08, f01-03-q12, f01-04-q11, f01-05-q04, f01-05-q10, f01-06-q04. 72 unchanged; 79 F01 Published; no changed key, option ID/order, assessment, or eligibility. Offline planner fixture: 7 updates, 450 unchanged, no inserts/archives; no hosted apply. |
+| Exact tree/local regression | Pinned Node 24.24.0 and pnpm 12.30.1 frozen; check/format/content, Bank (457), Summary (45), unit (293/293), docs:test (24/24), docs guard (103 IDs; 0 errors/debt), build (154 pages, 13,435 local links/assets) and verify:artifact PASS. Existing check hint and unset site sitemap warning remain. |
+| Exact remote CI | [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50757857046) PASS on verified PR merge checkout `0b26bf345d1710021b3a17297a04075a281fa125`; job [156629697218](https://github.com/dnk22/tester-roadmap/actions/runs/50757857046/job/156629697218) printed disclosure PASS at 1440 and 390 px (keyboard, touch, reload, layout). [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50757856841): pgTAP prefixes 0/11/12 PASS, real-stack browser still in progress at this checkpoint. Local Chromium unavailable; direct screen reader NOT_RUN. |
+| Release hold | v2 lesson changes manifest digest from `aa9aaf56bd5fbd16e1a6b154d8a09c9dadeb4b03c97317da4598ddc92236e7a5` to `2eec31fdc6c18194725042018693689046e3f44d3a21c10809ec798fa3a80814`. Current auto publication is not a reviewed coordinated update for this mixed delta and normal DEV deploy alone can disagree with DB digest. Keep Draft, no merge, workflow dispatch, import, deployment config change, alias change or PROD action. |
+
+
+Pre-edit R04 evidence map (recorded by the scoped author against the committed baseline before changes): f01-02-q04 repeated the answer in the stem; f01-03-q08 repeated the contradiction example with implausible alternatives; f01-03-q12 lacked evidence of the prior pass; f01-04-q11 overstated the frequency of a single observation; f01-05-q04 was ambiguous about case count and warranty subject; f01-05-q10 inferred first appearance from a deadline snapshot; f01-06-q04 invited item-count elimination and did not distinguish a catalogue from a scheduled suite. Corrected question snapshots were frozen answer-hidden before comparison.
+
+AR-08 independently verified exact source scope and versioning; in-memory baseline/target repro stopped the existing automatic import path at `PUBLICATION_UNRELATED_BANK_DRIFT` with no fallback/apply. This is not permission to merge or rely on failure: the separately versioned DEV frontend can mismatch DB digest even if publication refuses to write. Account progress is an affected path; not an assertion that Guest Quiz start fails.
