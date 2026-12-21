@@ -1,0 +1,452 @@
+[
+  {
+    "question": {
+      "id": "f01-02-q01",
+      "lessonId": "foundation-f01-software-quality-qa-qc",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhận định nào mô tả đúng vai trò của kiểm thử trong quản lý chất lượng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kiểm thử bao trùm QC khi nhóm đánh giá cả yêu cầu lẫn bản chạy."
+        },
+        {
+          "id": "b",
+          "content": "Kiểm thử thuộc QA nếu kết quả có thể giúp ngăn lỗi tái diễn."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm thử là một phần quan trọng của QC, không bao trùm QC."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm thử thuộc QC sau khi có bản chạy; việc xem xét yêu cầu thuộc QA."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Kiểm thử đánh giá sản phẩm công việc, như yêu cầu hoặc phần mềm đang chạy, nên là một phần quan trọng của QC nhưng không bao trùm QC. Kết quả có thể được dùng để cải tiến quy trình trong QA mà không đổi bản chất của lượt kiểm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.2.2: Kiểm thử và đảm bảo chất lượng",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-02-q02",
+      "lessonId": "foundation-f01-software-quality-qa-qc",
+      "type": "SINGLE_CHOICE",
+      "content": "Theo tiêu chí đã thống nhất, hóa đơn phải hiện đúng mã hàng M04 và số lượng 2; trong điều kiện thử này, hóa đơn phải hiện trong tối đa 4 giây. Hóa đơn hiện đúng hai dữ liệu sau 7 giây. Nên ghi kết quả thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Không đạt nội dung lẫn thời gian vì hóa đơn hiện sau ngưỡng đã định."
+        },
+        {
+          "id": "b",
+          "content": "Đạt nội dung; chưa đánh giá được thời gian vì hóa đơn vẫn hiện đủ dữ liệu."
+        },
+        {
+          "id": "c",
+          "content": "Đạt nội dung lẫn thời gian vì cuối lượt đã tải được hóa đơn đúng."
+        },
+        {
+          "id": "d",
+          "content": "Đạt tiêu chí nội dung đã nêu; không đạt tiêu chí thời gian trong lượt này."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Mã hàng và số lượng khớp tiêu chí nội dung. Bảy giây vượt ngưỡng bốn giây trong đúng điều kiện so sánh, nên tiêu chí thời gian không đạt ở lượt này. Một mặt đạt hay không đạt không quyết định mặt kia.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.2: Chức năng và đặc tính chất lượng",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=29",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-02-q03",
+      "lessonId": "foundation-f01-software-quality-qa-qc",
+      "type": "SINGLE_CHOICE",
+      "content": "Chưa viết mã, một thành viên đọc yêu cầu đổi địa chỉ nhận hàng để tìm chỗ mô tả còn mâu thuẫn. Xét riêng việc đọc và chỉ ra mâu thuẫn, đây là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "QA, vì phát hiện sớm có thể ngăn mâu thuẫn đi vào phần mềm."
+        },
+        {
+          "id": "b",
+          "content": "Kiểm thử tĩnh thuộc QC, vì đang đánh giá một yêu cầu cụ thể."
+        },
+        {
+          "id": "c",
+          "content": "Sửa đặc tả, vì phát hiện thiếu sót đã làm rõ yêu cầu đó."
+        },
+        {
+          "id": "d",
+          "content": "QA, vì đánh giá yêu cầu là một bước trong cách làm của đội."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Mục đích của lượt xem xét là đánh giá một sản phẩm công việc cụ thể, nên đây là kiểm thử tĩnh thuộc QC, kể cả khi chưa có mã. Việc kiểm sớm có thể phòng ngừa công làm lại, nhưng không đồng nghĩa đội đang cải tiến cách review. Chỉ ra mâu thuẫn cũng chưa phải chỉnh văn bản.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.2.2: Kiểm thử và đảm bảo chất lượng",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-02-q04",
+      "lessonId": "foundation-f01-software-quality-qa-qc",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau khi nghiệp vụ thống nhất mốc tính phí, Lan sửa riêng câu mô tả đang sai trong một yêu cầu đã được review. Lan không kiểm kết quả và không đổi quy trình. Hành động của Lan thuộc loại nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉnh một đặc tả theo quy tắc đã thống nhất."
+        },
+        {
+          "id": "b",
+          "content": "Đánh giá đặc tả để xem còn mâu thuẫn không."
+        },
+        {
+          "id": "c",
+          "content": "Cải tiến cách cả nhóm rà soát tiêu chí tính phí."
+        },
+        {
+          "id": "d",
+          "content": "Sửa logic tính phí đang chạy trong phần mềm."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Lan thay đổi nội dung của một yêu cầu cụ thể. Đây là chỉnh đối tượng, khác với đọc để đánh giá, đổi cách xem xét lặp lại hay sửa logic trên bản chạy. Một lần sửa có ích không tự biến thành cải tiến quy trình.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.2.2: Kiểm thử và đảm bảo chất lượng",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-02-q05",
+      "lessonId": "foundation-f01-software-quality-qa-qc",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội thêm quy ước chung: mỗi yêu cầu có giới hạn thời gian phản hồi phải ghi ngưỡng và cách đo. Trong các lần review tiếp theo, ghi nhận nào cho thấy người duyệt đã dùng quy ước để đánh giá nội dung một yêu cầu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mẫu ghi nhận dùng ở các buổi review sau đã có chỗ điền ngưỡng và cách đo."
+        },
+        {
+          "id": "b",
+          "content": "Người review xác nhận đã nhận quy ước trước khi xem các yêu cầu tiếp theo."
+        },
+        {
+          "id": "c",
+          "content": "Nhận xét trên yêu cầu nêu ngưỡng 3 giây đã có, nhưng còn thiếu mốc bắt đầu đo."
+        },
+        {
+          "id": "d",
+          "content": "Báo cáo đo trên bản chạy có các lượt không vượt ngưỡng thời gian đã định."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Nhận xét chỉ rõ phần đã có, là ngưỡng 3 giây, và phần còn thiếu, là mốc bắt đầu đo. Đó là bằng chứng người duyệt đã áp dụng quy ước khi đánh giá yêu cầu này. Cập nhật mẫu, xác nhận đã nhận quy ước hay đo thấy bản chạy nhanh không cho biết điều đó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.2.2: Kiểm thử và đảm bảo chất lượng",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-02-q06",
+      "lessonId": "foundation-f01-software-quality-qa-qc",
+      "type": "SINGLE_CHOICE",
+      "content": "Mỗi lần tra biên nhận phải trả kết quả trong tối đa 5 giây ở điều kiện thử đã định. Có đúng một lượt hợp lệ, mất 9 giây. Báo cáo nào không vượt quá bằng chứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Lượt này vượt ngưỡng; chưa đủ căn cứ về nguyên nhân hay mức độ thường xuyên."
+        },
+        {
+          "id": "b",
+          "content": "Lượt này vượt ngưỡng; các lượt cùng điều kiện có thể được ghi không đạt theo."
+        },
+        {
+          "id": "c",
+          "content": "Lượt này vượt ngưỡng; số đo đã xác định phần xử lý cần được sửa."
+        },
+        {
+          "id": "d",
+          "content": "Lượt này chưa thể ghi không đạt vì mới đo một lần trong điều kiện đã định."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Yêu cầu áp dụng cho từng lượt và số đo 9 giây vượt ngưỡng 5 giây, nên đủ để nhận xét lượt đó. Một số đo không chỉ ra khâu gây chậm hoặc cho biết vấn đề lặp lại đến mức nào.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.2: Chức năng và đặc tính chất lượng",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=29",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-02-q07",
+      "lessonId": "foundation-f01-software-quality-qa-qc",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi rà ba yêu cầu chọn điểm lấy hàng, nhóm đều phát hiện không nói phải làm gì nếu điểm lấy hàng đóng cửa. Họ thêm mục này vào danh sách review dùng chung và theo dõi những lần review tiếp theo. Hai việc liên hệ thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phát hiện thiếu sót là QA; theo dõi danh sách mới là QC trên từng yêu cầu."
+        },
+        {
+          "id": "b",
+          "content": "Cả hai đều là QC vì cuối cùng danh sách vẫn được dùng để review yêu cầu."
+        },
+        {
+          "id": "c",
+          "content": "Cả hai đều là QA vì mục đích chung là tránh sai sót khi triển khai tính năng."
+        },
+        {
+          "id": "d",
+          "content": "Kết quả QC chỉ ra mẫu thiếu sót; QA dùng tín hiệu ấy để cải tiến cách review."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Các lần rà đầu đánh giá những yêu cầu cụ thể, nên tạo bằng chứng QC. Khi thấy vấn đề lặp lại, nhóm dùng bằng chứng ấy để thay đổi và theo dõi quy trình review dùng chung: đó là QA. Một hành động giúp phòng ngừa không làm hai hoạt động trước và sau trở thành cùng loại.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.2.2: Kiểm thử và đảm bảo chất lượng",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-02-q08",
+      "lessonId": "foundation-f01-software-quality-qa-qc",
+      "type": "SINGLE_CHOICE",
+      "content": "Hồ sơ cho thấy đội đã thực hiện đúng quy trình: thống nhất và review ngưỡng phản hồi 3 giây cùng điều kiện đo. Bản phần mềm mới chưa được đo. Có thể kết luận gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bản mới đạt ngưỡng vì đặc tả và quy trình review đều đã được thực hiện đúng."
+        },
+        {
+          "id": "b",
+          "content": "Có bằng chứng đã làm đúng quy trình; chưa có số đo của bản mới."
+        },
+        {
+          "id": "c",
+          "content": "Bản mới không đạt ngưỡng vì hồ sơ review chưa có kết quả đo trên phần mềm."
+        },
+        {
+          "id": "d",
+          "content": "Đã kiểm được hành vi phản hồi vì người review đã xác nhận cách đo phù hợp."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Hồ sơ cho biết cách làm đã được áp dụng, không cho biết phần mềm phản hồi trong bao lâu. Khi chưa đo, không ghi đạt hay không đạt cho bản mới. Một quy trình tốt chuẩn bị điều kiện cho việc đánh giá sản phẩm, không thay kết quả đánh giá.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.2.2: Kiểm thử và đảm bảo chất lượng",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-02-q09",
+      "lessonId": "foundation-f01-software-quality-qa-qc",
+      "type": "SINGLE_CHOICE",
+      "content": "Minh có chức danh QA. Buổi sáng Minh đo thời gian phản hồi trên bản chạy theo một ngưỡng đã có. Buổi chiều Minh cùng đội đổi cách thống nhất ngưỡng cho các yêu cầu mới và theo dõi cách áp dụng. Phân loại theo thứ tự nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "QA rồi QA: cả hai việc hướng đến đảm bảo chất lượng và đều do Minh làm."
+        },
+        {
+          "id": "b",
+          "content": "QC rồi QC: cả hai việc đều liên quan đến một tiêu chí phản hồi của phần mềm."
+        },
+        {
+          "id": "c",
+          "content": "QA rồi QC: việc đầu hỗ trợ ngăn lỗi, việc sau tạo ra yêu cầu dùng để kiểm."
+        },
+        {
+          "id": "d",
+          "content": "QC rồi QA: việc đầu đánh giá bản chạy, việc sau cải tiến cách làm lặp lại."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Đo hành vi của một bản chạy là kiểm thử/QC. Thay đổi và theo dõi cách đội thống nhất các ngưỡng về sau là QA. Cùng một người và cùng chủ đề thời gian phản hồi không làm hai hoạt động có chung mục đích.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.2.2: Kiểm thử và đảm bảo chất lượng",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-02-q10",
+      "lessonId": "foundation-f01-software-quality-qa-qc",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiếu kiểm ghi “xuất tệp chậm” vì mất 6 giây. Tài liệu chỉ nêu ngưỡng tối đa 4 giây cho việc tải danh sách trên cùng màn hình, chưa nêu ngưỡng cho xuất tệp. Nên xử lý nhận xét thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ số đo và điều kiện; làm rõ ngưỡng cho xuất tệp trước khi kết luận."
+        },
+        {
+          "id": "b",
+          "content": "Dùng ngưỡng tải danh sách cho xuất tệp vì người dùng vào từ cùng màn hình."
+        },
+        {
+          "id": "c",
+          "content": "Đo thêm các lượt xuất tệp tương đương rồi dùng ngưỡng 4 giây nếu kết quả tương tự."
+        },
+        {
+          "id": "d",
+          "content": "Lấy thời gian xuất tệp nhanh nhất đã thấy làm ngưỡng cho lượt đang xét."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Sáu giây là một quan sát. Ngưỡng 4 giây chỉ áp dụng cho tải danh sách, nên không quyết định đạt hay không đạt cho xuất tệp. Đo thêm hay dùng lượt nhanh nhất cũng không tạo ra tiêu chí đã thống nhất cho tác vụ cần đánh giá.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.2: Chức năng và đặc tính chất lượng",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=29",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

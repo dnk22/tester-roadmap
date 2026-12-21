@@ -1,0 +1,99 @@
+---
+kind: "lesson"
+id: "foundation-f01-seven-principles-of-testing"
+slug: "seven-principles-of-testing"
+title: "Bảy nguyên lý kiểm thử"
+description: "Dùng bảy nguyên lý để đọc kết quả có giới hạn và chọn điều cần kiểm tiếp."
+order: 4
+moduleId: "foundation-f01"
+version: 1
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "ISTQB CTFL v4.0.1, Chương 1 (từ trang 17)"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-20"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi" id="f01-04-objectives">
+
+- Giải thích vì sao từng nguyên lý ảnh hưởng đến việc chọn ca và đọc kết quả.
+- Phân biệt phần chưa đủ bằng chứng với việc đặc tả chưa đáp ứng nhu cầu thật.
+
+</LearningBlock>
+
+Một đợt kiểm thử đặt hàng kết thúc với 15 lượt đạt. Nhóm hỏi: “Vậy có thể chốt là không còn lỗi không?” Trước khi nhìn số lượt, hãy xem chúng được chọn để trả lời câu hỏi nào. Bảy nguyên lý dưới đây giúp đọc đúng phạm vi bằng chứng, dùng thời gian có ích và nhận ra lúc nhóm kiểm đúng một yêu cầu chưa đủ.
+
+## Báo cáo đạt cho phép kết luận tới đâu?
+
+### 1. Kiểm thử có thể chỉ ra khiếm khuyết, không chứng minh rằng không còn khiếm khuyết
+
+Một lượt chạy lệch hành vi đã thống nhất cho nhóm bằng chứng để kiểm tra và tìm khiếm khuyết (_defect_). Ngược lại, một lượt đạt chỉ cho biết hành vi được kiểm đã phù hợp trong các điều kiện của lượt đó. Hai kết quả không đối xứng: một trường hợp lệch đủ để bác nhận định “hành vi luôn đúng”, còn nhiều lượt đạt không cho biết điều gì chắc chắn về trường hợp chưa chạm tới. Nếu cả 15 lượt đặt hàng dùng cùng loại tiền, câu “15/15 lượt được chọn đạt” có căn cứ, còn “xử lý đúng mọi loại tiền” thì chưa. Xem ca nào đã chạy, dữ liệu nào và so với kỳ vọng gì. Chọn ca tốt giảm nguy cơ bỏ sót vấn đề quan trọng, không làm phần chưa thử thành đã đạt.
+
+### 2. Kiểm hết mọi khả năng thường không khả thi
+
+Kiểm thử vét cạn (_exhaustive testing_) là kiểm mọi trường hợp trong một miền đã xác định. Xét mô hình đặt hàng có bốn lựa chọn:
+
+- Khách: vãng lai hoặc thành viên.
+- Nhận hàng: giao tận nơi hoặc nhận tại quầy.
+- Đóng hàng: đóng thường hoặc gói quà.
+- Thanh toán: trả trước hoặc trả khi nhận.
+
+Chọn một giá trị mỗi dòng tạo 2 × 2 × 2 × 2 = 16 bộ bốn ứng viên. Cửa hàng cần gắn lượt **giữ quà đã gói, chưa thanh toán, tại quầy** với tài khoản. Do đó **khách vãng lai + tại quầy + gói quà + trả khi nhận** không hợp lệ để hoàn tất mua hàng; giả sử 15 bộ còn lại đều khả thi. Chỉ loại bộ bốn đó khỏi tập đường mua hợp lệ. Khách vãng lai vẫn có thể nhận quà gói tại quầy nếu đã trả trước. Cách ứng dụng xử lý bộ không hợp lệ còn là một câu hỏi kiểm riêng.
+
+Mô hình khác có 4 trình duyệt × 5 nhóm thiết bị × 3 ngôn ngữ × 4 loại tài khoản = 240 bộ ứng viên **nếu** các trục độc lập và mọi bộ đều khả thi, chưa tính số tiền, trạng thái giỏ, ngày hay trình tự thao tác. Có thể vét cạn một miền nhỏ, nhưng không mặc định phải chạy 240 ca hoặc coi đó là toàn hệ thống. Ưu tiên hành vi có hậu quả nếu sai, nơi vừa đổi và kết hợp có lý do lo ngại; nói rõ phần nào chưa có bằng chứng.
+
+## Thời gian hữu hạn, đổi việc gì?
+
+### 3. Tìm và sửa vấn đề sớm để tránh làm lại
+
+Giả sử hai điều khoản trả hàng mâu thuẫn về hoàn phí giao. Nếu thấy khi đọc yêu cầu, nhóm thống nhất chính sách trước khi thiết kế luồng, viết logic và soạn ca. Nếu đợi đến sau, mâu thuẫn có thể đã được diễn giải khác nhau trong nhiều sản phẩm công việc; sửa câu gốc kéo theo sửa phần đã dựa vào nó. Đó là lý do kiểm thử sớm (_early testing_) có thể tiết kiệm công. Đọc yêu cầu trước khi có build không thay cho kiểm hành vi hoàn tiền lúc có thể chạy, khi đó bắt đầu kiểm động sớm ngay khi khả thi.
+
+### 4. Khiếm khuyết có xu hướng tập trung
+
+Một số ít thành phần có thể chứa phần lớn khiếm khuyết được phát hiện hoặc là nơi phát sinh phần lớn sự cố khi vận hành. Đó là tín hiệu để ưu tiên kiểm kỹ hơn, không phải quy luật 80/20 hay bằng chứng rằng những phần khác ít rủi ro. Sáu phát hiện sau 40 lượt kiểm phí giao hàng là lý do để xem kỹ quy tắc phí; một phát hiện sau 2 lượt kiểm đổi địa chỉ không đủ để kết luận nơi đó ít rủi ro. Số lượt ở hai khu vực chênh lệch, nên số phát hiện có thể phản ánh cách phân bổ lượt kiểm chứ không cho biết mật độ khiếm khuyết. Giữ những lượt kiểm có ý nghĩa ở cả những nơi ít phát hiện.
+
+### 5. Ca kiểm thử lặp mãi có thể bớt phát hiện vấn đề mới
+
+Bộ kiểm đặt một vé từng hữu ích vì bắt được sai chỗ và tính tiền. Khi thêm đổi suất, bộ cũ vẫn theo đúng một đường: chưa đổi suất lần nào thì không thể phát hiện sự cố giải phóng chỗ cũ khi chuyển suất. Đây là ý của _tests wear out_: dữ liệu và đường đi không đổi để lại khoảng trống khi hành vi hoặc rủi ro đổi. Giữ lượt đặt vé cũ để kiểm hồi quy (_regression testing_), tức xem thay đổi có làm hỏng chức năng từng hoạt động; thêm biến thể thực sự chạm đổi suất. Không bỏ lượt kiểm hữu ích chỉ vì đã chạy nhiều.
+
+### 6. Cách kiểm thử phụ thuộc bối cảnh
+
+Cùng có nút “Đặt”, nhưng đặt bàn văn phòng và phân ca cho vị trí cần bàn giao có hậu quả khác nhau. Công cụ đặt bàn có thể ưu tiên xung đột chỗ và ghi nhận gọn. Công cụ phân ca nơi bỏ vị trí có thể gián đoạn vận hành cần làm rõ tiêu chí bàn giao, kiểm đổi người và giữ bằng chứng ai chịu trách nhiệm tại mỗi mốc. Mục tiêu, độ chặt và mức truy vết đi theo hậu quả, người dùng, điều kiện thực tế và nghĩa vụ áp dụng; không bê một quy trình cho hai sản phẩm.
+
+## Thứ đã kiểm có đúng đích không?
+
+### 7. Đúng đặc tả vẫn có thể không đáp ứng nhu cầu
+
+Ngộ nhận “không có khiếm khuyết thì hệ thống sẽ thành công” (_absence-of-defects fallacy_): app phân ca gửi đúng mẫu và thời điểm đã quy định, nhưng ca sau cần tên người đang phụ trách mà cảnh báo thiếu. So đúng đặc tả (_verification_) khác hỏi người dùng có làm được việc cần làm trong thực tế không (_validation_). Đưa nhu cầu bàn giao ra thảo luận, không chỉ chạy thêm cùng mẫu.
+
+Nguyên lý 1 hỏi **bằng chứng cho phép kết luận gì về khiếm khuyết chưa thấy?** Nguyên lý 7 hỏi **điều được đem ra kiểm có phải điều người dùng cần không?** Cả hai có thể đúng cùng lúc. Nếu hoàn vé lẻ đạt nhưng khách đi nhóm cần chứng từ chung chưa có trong đặc tả, giữ lượt vé lẻ theo dõi hành vi cũ và bổ sung luồng vé nhóm. Đồng thời làm rõ với nghiệp vụ chứng từ chung phải dùng được ra sao. Thêm ca mở rộng bằng chứng; làm rõ nhu cầu giúp chọn đúng đích.
+
+### Chọn ba lượt khi thêm tính năng đổi giờ
+
+Nhóm thử một app đặt chỗ chỉ còn thời gian chạy ba lượt trên build vừa thêm chức năng đổi giờ. Quy tắc đã chốt: đặt giờ trống thành công; đổi sang giờ trống thì nhả chỗ cũ; đổi sang giờ đã có người thì từ chối và giữ chỗ cũ. Mỗi lượt bắt đầu với bộ dữ liệu riêng để kết quả lượt trước không đổi điều kiện của lượt sau.
+
+| Lượt chọn                | Điều cần quan sát và lý do giữ lượt                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Đặt một giờ trống        | Giữ đường đặt cũ để phát hiện hồi quy: khách nhận đúng giờ đã chọn.                                                       |
+| Đổi sang giờ còn trống   | Đi qua nhánh mới: lịch khách hiện giờ mới và giờ cũ lại khả dụng. Chỉ nhìn lịch khách chưa đủ để biết chỗ cũ đã được nhả. |
+| Đổi sang giờ đã có người | Chạm hậu quả mất chỗ: phải thấy yêu cầu bị từ chối, lịch cũ của khách còn nguyên và không ghi đè chỗ người khác.          |
+
+Nếu ba lượt đều đạt, báo “ba lượt một người thao tác đạt trên build này; chưa thử hai khách đồng thời chọn cùng giờ”. Nếu người dùng cần đổi cả **Hẹn và Nhắc lịch** cùng lúc mà đặc tả chỉ nói về Hẹn, chạy thêm ba lượt như trên không làm rõ nhu cầu. Hỏi người vận hành điều gì phải xảy ra với lời nhắc trước khi chọn thêm phép kiểm.
+
+<LearningBlock kind="takeaways" locale="vi" id="f01-04-takeaways">
+
+- Đọc kết quả theo mẫu chạy; chọn ưu tiên vì không thể vét cạn mọi thứ.
+- Tìm mâu thuẫn sớm, dùng cụm phát hiện để định hướng, giữ hồi quy có ích và bổ sung ca theo thay đổi.
+- Cách làm phải hợp bối cảnh; đạt yêu cầu viết ra không thay cho đánh giá phù hợp khi dùng.
+- Bài tiếp theo nối các lựa chọn này với hoạt động cụ thể của một lượt kiểm thử.
+
+</LearningBlock>

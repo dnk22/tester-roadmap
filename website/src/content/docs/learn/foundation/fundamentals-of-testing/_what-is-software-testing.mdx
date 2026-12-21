@@ -1,0 +1,90 @@
+---
+kind: "lesson"
+id: "foundation-f01-what-is-software-testing"
+slug: "what-is-software-testing"
+title: "Kiểm thử phần mềm là gì?"
+description: "Xác định mục tiêu và chọn bằng chứng để phân biệt đúng yêu cầu với phù hợp nhu cầu."
+order: 1
+moduleId: "foundation-f01"
+version: 1
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "ISTQB CTFL v4.0.1, Chương 1 (từ trang 15)"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=15"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-20"
+  - title: "IREB CPRE Glossary: Verification và Validation"
+    url: "https://cpre.ireb.org/en/downloads-and-resources/glossary"
+    provider: "IREB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-20"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+Khách hủy đơn lúc 10:10. Ứng dụng chấp nhận; ở quầy đóng gói, nhân viên vẫn in phiếu cũ. Nếu chỉ nhìn màn hình của khách, bạn có thể nói chức năng hủy đã hoạt động. Nhưng người đóng gói cần biết đơn đã hủy để không tiếp tục làm. Trước khi kiểm thử, cần nói rõ mình muốn biết điều nào; mỗi câu hỏi đòi hỏi một bằng chứng khác nhau.
+
+<LearningBlock kind="objectives" locale="vi" id="f01-01-objectives">
+
+- Xác định đối tượng và mục tiêu kiểm thử, rồi chọn bằng chứng phù hợp, kể cả khi chưa có phần mềm để chạy.
+- Phân biệt verification và validation bằng căn cứ đối chiếu; giải thích vì sao hai kết luận có thể khác nhau trong cùng tình huống.
+- Nêu một cách kiểm thử giúp giảm rủi ro hoặc hỗ trợ quyết định, đồng thời chỉ ra giới hạn của bằng chứng.
+
+</LearningBlock>
+
+## Biết mình cần quyết định gì trước khi chạy
+
+**Kiểm thử (testing)** là tập hợp các hoạt động để tìm khiếm khuyết và đánh giá chất lượng của các sản phẩm công việc. Sản phẩm công việc là thứ đội dự án tạo ra, như yêu cầu, bản thiết kế, mã nguồn hoặc bản phần mềm. Khi đem một thứ ra đánh giá, thứ đó là **đối tượng kiểm thử (test object)**. **Mục tiêu kiểm thử (test objective)** nói rõ ta cần biết gì về đối tượng ấy và vì sao cần biết. “Tính năng hủy đơn” là đối tượng; “xem bản phần mềm đó có từ chối hủy khi quá thời hạn hay không” là một mục tiêu.
+
+Mục tiêu dẫn đến hoạt động, hoạt động tạo bằng chứng, và bằng chứng giúp đội đưa ra quyết định. Ví dụ, trong một dự án đặt lịch chưa có **build** (bản phần mềm cụ thể), hai điều khoản đang có hiệu lực lại cho hai chỉ dẫn trái nhau về việc có được đổi lịch sau khi xác nhận hay không. Đọc chúng đặt cạnh nhau trong một **review** (buổi hoặc lượt xem xét) đã chỉ ra được mâu thuẫn. Đó là **kiểm thử tĩnh (static testing)**: đánh giá mà không chạy chính đối tượng kiểm thử. Ngoài review, **phân tích tĩnh (static analysis)** có thể dùng công cụ đọc mã để tìm vấn đề mà không thực thi chương trình đang được kiểm. Bằng chứng của lượt review trên là hai điều khoản và điều kiện áp dụng trùng nhau; chưa có bằng chứng về hành vi của một build. Đội có thể thống nhất một quy tắc trước khi chuyển cho người thiết kế. Nếu đợi đến khi đã xây màn hình, thông báo và ca kiểm thử dựa trên các cách hiểu khác nhau, đội có thể phải làm lại cả ba.
+
+Khi đã có build, **kiểm thử động (dynamic testing)** cho thấy phần mềm thực sự làm gì trong điều kiện được tạo ra. Một lượt chạy có thể làm lộ **failure**, tức hành vi không đáp ứng điều đã được quy định trong điều kiện đó. Lượt chạy ghi lại sự sai khác để đội điều tra; nó không nhất thiết cho biết chỗ khiếm khuyết nằm ở đâu. Vì vậy, review một yêu cầu và chạy một luồng trên build có thể bổ sung cho nhau, chứ không phải hai cách thu cùng một loại bằng chứng.
+
+Không phải lượt kiểm thử nào cũng cần mọi mục tiêu. Khi rà yêu cầu, bạn có thể cần phát hiện chỗ mâu thuẫn; với bản chạy, bạn có thể cần làm lộ hành vi sai, kiểm tra yêu cầu đã định, hoặc có bằng chứng cho phần cần **bao phủ (coverage)**. Nếu mục tiêu đòi hỏi bằng chứng trước và sau thời hạn hủy, chỉ khoanh tên tính năng trong phạm vi rồi thử một đơn còn hạn là chưa đủ. Với mục tiêu khác, đội có thể kiểm tra một nghĩa vụ hợp đồng hoặc quy định thực sự áp dụng, hay xem người dùng có hoàn thành được công việc thực tế. Các mục tiêu này giúp thu thông tin cho người ra quyết định và tăng mức tin cậy có căn cứ, không phải tạo một chữ “đạt” chung cho mọi khía cạnh.
+
+## Cùng một tính năng, hai căn cứ đối chiếu
+
+**Verification** là kiểm tra đối tượng có phù hợp với **yêu cầu đã quy định** hay không. **Validation** là đánh giá đối tượng có đáp ứng **nhu cầu của người dùng và các bên liên quan trong bối cảnh sử dụng dự kiến** hay không. Hãy xem bằng chứng của hai câu hỏi trên luồng hủy đơn giả lập:
+
+### Quy tắc về thời hạn hủy
+
+**Câu hỏi:** Khách có hủy được đúng quy tắc về thời hạn không?
+
+**Căn cứ và cách kiểm:** Tiêu chí chấp nhận đã thống nhất (acceptance criterion, AC) `CAN-v1`: đơn chưa bàn giao được hủy trong 30 phút. Tạo hai đơn tương đương lúc 10:00, cả hai còn chưa bàn giao khi kiểm. Thử hủy đơn thứ nhất lúc 10:10, đơn thứ hai lúc 10:35.
+
+**Quan sát và kết luận:** 10:10 hủy được; 10:35 không hủy được. Hành vi phù hợp với `CAN-v1` ở hai mẫu đã kiểm: một mẫu còn hạn, một mẫu quá hạn.
+
+### Nhu cầu của quầy đóng gói
+
+**Câu hỏi:** Quầy đóng gói có biết đơn đã hủy trước khi in không?
+
+**Căn cứ và cách kiểm:** Nhu cầu đã xác nhận với quầy: nhân viên phải thấy đơn đã hủy trước khi in phiếu đóng gói. Trong mô phỏng công việc, sau lượt hủy thành công lúc 10:10, quan sát màn hình quầy khi nhân viên chuẩn bị in.
+
+**Quan sát và kết luận:** Nhân viên không thấy trạng thái hủy trước khi in và vẫn in được phiếu cũ. Nhu cầu vận hành chưa được đáp ứng trong lượt mô phỏng này.
+
+Kết luận thứ nhất không bao gồm đúng mốc 30 phút, ca đã bàn giao hay mọi điều kiện khác. Kết luận thứ hai cho thấy có khoảng trống trong luồng ở quầy, không chỉ ra quy tắc 30 phút sai hay vì sao phiếu cũ vẫn in được. Đội có thể trao đổi với quầy để làm rõ cách báo hủy cần có và kiểm lại luồng từ thao tác hủy của khách đến lúc in. Nếu chưa có đủ bằng chứng cho luồng đó, người có trách nhiệm cân nhắc biện pháp giảm thiểu, thu hẹp phạm vi hoặc lùi phần phát hành liên quan. Bằng chứng làm rõ rủi ro; hành động sau đó mới có thể giảm rủi ro. Việc ghi nhận lỗi không tự sửa sản phẩm, còn các lượt đạt không bảo đảm phần mềm không có khiếm khuyết, tuân thủ đầy đủ hay sẵn sàng phát hành.
+
+Tên hai khái niệm nói về **chuẩn đem ra so**, không phải cách thực hiện. Chạy một build để đối chiếu AC là verification bằng kiểm thử động. Trước khi có build, quầy có thể cùng đọc yêu cầu và đối chiếu với cách in phiếu đang dùng. Nếu nhu cầu báo hủy trước khi in bị bỏ sót, việc xem xét có thể góp vào validation của yêu cầu từ sớm; nó chưa cho thấy phần mềm khi chạy đáp ứng nhu cầu đó. Một lượt quan sát có thể phục vụ cả hai mục đích nếu có căn cứ thích hợp cho từng kết luận. Chữ ký duyệt, chức danh người kiểm hay thời điểm thực hiện không tự quyết định đó là verification hay validation.
+
+### Ghi hai kết luận thay vì một dòng “hủy đơn đạt”
+
+Trong biên bản CAN-v1, ghi **bản được kiểm, yêu cầu, điều kiện, quan sát và phạm vi kết luận**. Chẳng hạn: “Build BAN-12: hai đơn tạo lúc 10:00, chưa bàn giao. Hủy được lúc 10:10 và không hủy được lúc 10:35; hai mẫu phù hợp quy tắc thời hạn. Chưa kiểm đúng mốc 30 phút và chưa kiểm đơn đã bàn giao.” Ghi kết quả ở quầy vào dòng riêng, kèm bước **chuẩn bị in** và điều nhân viên thực sự thấy. Nhờ vậy người đọc không dùng chữ “đạt” ở dòng đầu để bỏ qua rủi ro ở dòng sau.
+
+**Tự viết lời bàn giao.** Một app đặt bàn lưu đúng 09:00–10:00 và 10:00–11:00 như đặc tả, nhưng xếp khách lần lượt vào bàn A và B. Người dùng cần ngồi cùng một bàn để giữ thiết bị tại chỗ. Đồng đội ghi “Đặt được, tính năng ổn”. Hãy sửa thành hai dòng: điều đạt khi so với đặc tả và điều chưa đáp ứng khi dùng thật. Nếu chỉ còn một lần trao đổi trước khi đội sửa, bạn sẽ hỏi người vận hành điều gì? Tự đối chiếu: câu hỏi có giúp đội biết cần xử lý ra sao khi không còn một bàn trống xuyên cả hai khung không? Hai lượt lưu giờ không trả lời được tình huống đó.
+
+<LearningBlock kind="takeaways" locale="vi" id="f01-01-takeaways">
+
+- Đối tượng là thứ đang được đánh giá; mục tiêu là điều cần biết để chọn cách kiểm và thu bằng chứng. Không cần đợi có build mới bắt đầu đánh giá yêu cầu.
+- Verification so với yêu cầu đã quy định; validation so với nhu cầu trong bối cảnh sử dụng. Đúng quy tắc trên mẫu vẫn có thể không đáp ứng công việc thực tế.
+- Nêu kết quả kèm điều kiện đã kiểm và phần còn chưa rõ. Ở bài tiếp theo, một lượt kiểm sẽ cho thấy chất lượng còn có thể đạt ở mặt này nhưng không đạt ở mặt khác.
+
+</LearningBlock>

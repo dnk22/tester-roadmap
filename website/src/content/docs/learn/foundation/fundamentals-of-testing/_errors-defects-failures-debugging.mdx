@@ -1,0 +1,96 @@
+---
+kind: "lesson"
+id: "foundation-f01-errors-defects-failures-debugging"
+slug: "errors-defects-failures-debugging"
+title: "Sai sót, khiếm khuyết, sự cố và gỡ lỗi"
+description: "Tách hành vi quan sát được khỏi chỗ sai, sai sót của con người và nguyên nhân đã xác minh."
+order: 3
+moduleId: "foundation-f01"
+version: 1
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "ISTQB CTFL v4.0.1, Chương 1 (từ trang 16)"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-20"
+  - title: "ISTQB Glossary: Defect"
+    url: "https://glossary.istqb.org/en_US/term/defect?exact_matches_first=true"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-20"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi" id="f01-03-objectives">
+
+- Phân biệt sai sót của con người, khiếm khuyết, sự cố lúc chạy và nguyên nhân gốc.
+- Tách quan sát, giả thuyết và dữ kiện điều tra đã xác minh.
+- Phân biệt kiểm thử với gỡ lỗi, kiểm thử xác nhận với kiểm thử hồi quy.
+
+</LearningBlock>
+
+## Hồ sơ lúc kiểm thử: có khoản chênh, chưa biết nguyên nhân
+
+Bạn kiểm giỏ giả lập trên **build B24**. Tiêu chí `AC-01 v1`: tiền hàng **200.000 ₫**, mã **G10** hợp lệ giảm **10%**, không phí, thuế hay ưu đãi khác. Mở giỏ, nhập G10, quan sát tổng.
+
+- **Kết quả mong đợi (expected result):** giảm 20.000, tổng **180.000 ₫**.
+- **Kết quả thực tế (actual result):** B24 hiện **190.000 ₫**, cao hơn **10.000 ₫**.
+
+Kỳ vọng đến từ quy tắc đã thống nhất, không từ màn hình hay tên G10. Trong điều kiện đã nêu, đây là **sự cố khi chạy (failure)**: phần mềm không đáp ứng hành vi quy định. Failure không đòi ứng dụng sập; con số sai là đủ. Từ 190.000 tính ngược thấy mức giảm quan sát phù hợp 5%. Kết quả khớp không có nghĩa đã biết hệ thống áp dụng gì. Có thể báo “B24, AC-01 v1, G10 hợp lệ, giỏ 200.000: thấy 190.000, mong đợi 180.000, chưa rõ nguyên nhân”. Không quy người nhập sai trước điều tra.
+
+## Hồ sơ điều tra: khi nào gọi tên từng mắt xích?
+
+Đội kiểm đúng cấu hình B24 và xác nhận G10 là 5%. Lượt đối chiếu kiểm soát chỉ đổi mức đó về 10%, giữ nguyên điều kiện còn lại, cho tổng 180.000. Hồ sơ chuẩn bị xác nhận người nhập đọc nhầm bảng nháp. Checklist trỏ bản nháp và không có bước nhận diện bản hiệu lực. Đây là **dữ kiện được cung cấp sau**, không phải điều suy từ màn hình.
+
+| Khái niệm                            | Dữ kiện B24                                                                                                                                                         |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sai sót con người (error)**        | Đọc nhầm bảng nháp. “Error” ở đây không phải chữ trên thông báo ứng dụng.                                                                                           |
+| **Khiếm khuyết (defect; bug/fault)** | Cấu hình G10 5% trái AC-01 v1 10%. Lượt chỉ đổi một biến củng cố liên hệ với hành vi.                                                                               |
+| **Sự cố khi chạy (failure)**         | 190.000 thay vì 180.000 trong điều kiện G10 hợp lệ; quan sát được trước khi tìm thấy defect.                                                                        |
+| **Nguyên nhân gốc (root cause)**     | Checklist dẫn nháp, thiếu bước nhận diện quy tắc đang có hiệu lực, tạo điều kiện dùng nhầm. Đây là yếu tố đã có căn cứ, không nói là toàn bộ nguyên nhân có thể có. |
+
+Cách làm **có thể** tạo cơ hội cho sai sót, đưa defect vào yêu cầu/thiết kế/code/cấu hình/testware; khi đủ điều kiện, defect **có thể** biểu hiện thành failure. Giỏ không mã hiện đúng 200.000 không chạm cấu hình G10 và không chứng minh nó đúng. Sửa 5% thành 10% có thể xử lý kết quả sai; nếu không sửa quy trình nhận diện quy tắc, lần sau có thể lặp. Đọc ngược từ một failure không tự xác định defect ở đâu hay vì sao nó được đưa vào.
+
+Mâu thuẫn giữa hai điều khoản chính thức là defect trong tài liệu, có thể tìm khi chưa chạy. Môi trường cũng có thể góp phần gây failure. Ví dụ giả lập: tra cứu vé phải có kết quả trong tối đa **5 giây**, kể cả với độ trễ mạng thử **200 mili giây**. Cùng build, dữ liệu và thao tác, lượt mạng thông thường mất **2 giây**, còn lượt ở đúng độ trễ 200 mili giây mất **7 giây**. Lượt 7 giây vi phạm yêu cầu trong điều kiện hợp lệ; chưa xác định khiếm khuyết ở đâu hay nguyên nhân chính xác. Nếu chưa rõ build hoặc kết quả mong đợi, hay điều kiện nằm ngoài phạm vi tiêu chí, ghi điểm bất thường và làm rõ trước khi kết luận.
+
+Tương tự, nếu yêu cầu phải báo khi mất kết nối mà phần mềm im lặng trong lượt thử đúng điều kiện, việc mất mạng không xóa sai khác đã quan sát. Nếu kiểm nhầm build hoặc đo ngoài phạm vi tiêu chí, số liệu chưa đủ để kết luận đối tượng cần kiểm có sai tiêu chí hay không.
+
+## Gỡ lỗi và hai câu hỏi sau sửa
+
+Kiểm thử đánh giá, làm lộ failure hoặc tìm defect trực tiếp. **Gỡ lỗi (debugging)** tìm và xử lý defect; với failure động thường gồm tái hiện, chẩn đoán và sửa. Nếu review đã thấy mâu thuẫn thì không cần chạy sai để tìm lại chính mâu thuẫn ấy. Người kiểm có thể giúp thu hoặc tái hiện và có thể sửa nếu phù hợp; phân biệt theo mục đích, không theo người.
+
+- **Kiểm thử xác nhận (confirmation):** Vấn đề gốc hết chưa? Trên bản chứa sửa, lặp điều kiện G10 hợp lệ AC-01 v1, kỳ vọng 180.000 ₫.
+- **Kiểm thử hồi quy (regression):** Thay đổi gây ảnh hưởng phụ không? Kiểm AC-02 v1 mã hết hạn không giảm, và giỏ không mã/không giảm khác, đều kỳ vọng 200.000 ₫.
+
+Lượt đối chiếu một biến dùng để điều tra không thay chạy xác nhận trên bản thực sự chứa sửa; G10 đạt không chứng minh ca hết hạn hay ca không mã đạt.
+
+### Khi ảnh chụp đến trước hạn
+
+Nếu yêu cầu cho hệ thống tối đa 2 phút để đồng bộ, ảnh ở giây 20 chỉ cho biết bản ghi chưa hiện tại thời điểm chụp. Lấy thêm bằng chứng đến hết hạn trong điều kiện hợp lệ thay vì dùng ảnh đó làm kết luận.
+
+### Tập bàn giao khi hai lượt chưa so được
+
+Một app điểm danh có tiêu chí: sau cập nhật thành công, bản ghi **đủ điều kiện** phải có trên bảng tổng hợp trong 2 phút. Nhật ký ở bảng tổng hợp ghi đủ cửa sổ: **build B31** hiện bản ghi P01 sau 40 giây; **B32** không hiện bản ghi P02 trong 120 giây. P01 đủ điều kiện, nhưng hồ sơ chưa ghi P02 có đủ điều kiện hay không. Một đồng đội kết luận “B32 làm hỏng đồng bộ”.
+
+1. Viết lời bàn giao ghi rõ quan sát của từng lượt, không lấy kết quả P01 làm kỳ vọng đã được xác nhận cho P02.
+2. Chọn bước kiểm có khả năng phân biệt: xác nhận điều kiện của P02 lúc cập nhật, rồi dùng hai bản ghi tương đương và đủ điều kiện trên hai build. Ở cả hai lượt, xác nhận cập nhật thành công và ghi mốc đó làm điểm bắt đầu tính 120 giây. Giữ cùng thao tác và nơi quan sát; ghi thời điểm xuất hiện hoặc chưa thấy khi hết hạn.
+3. Nêu bằng chứng có thể đổi kết luận: nếu B32 cập nhật thành công bản ghi đủ điều kiện nhưng không hiện trong đủ 120 giây tiếp theo, có căn cứ báo lệch tiêu chí trong lượt đó. Nếu cập nhật thất bại hoặc chưa rõ đã thành công chưa, ghi quan sát riêng, không kết luận theo tiêu chí đồng bộ này. Nếu B31 hiện với mẫu đối chiếu tương đương, có thêm lý do khoanh vùng theo khác biệt giữa hai build, nhưng chưa biết cơ chế gây sai. Lượt đối chiếu để điều tra không phải lượt xác nhận trên bản đã sửa.
+
+Quay lại B24: người nhận hồ sơ cần phân biệt **lượt phát hiện 190.000 ₫**, **lượt đổi một biến để điều tra** và **lượt kiểm trên bản chứa sửa**. Ba lượt trả lời ba câu hỏi khác nhau; đừng ghi kết quả của lượt trước như thể đã chạy lượt kế tiếp.
+
+<LearningBlock kind="takeaways" locale="vi" id="f01-03-takeaways">
+
+- Tách điều đã quan sát, giả thuyết phù hợp với quan sát và nguyên nhân đã được xác minh bằng dữ kiện bổ sung. Có thể ghi nhận failure trong điều kiện hợp lệ mà chưa biết nguyên nhân.
+- Sau bản sửa, kiểm thử xác nhận xem vấn đề ban đầu đã hết chưa; kiểm thử hồi quy tìm tác động phụ trong phạm vi liên quan.
+
+</LearningBlock>

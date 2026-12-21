@@ -1,0 +1,543 @@
+[
+  {
+    "question": {
+      "id": "f01-04-q01",
+      "lessonId": "foundation-f01-seven-principles-of-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội xuất 18 phiếu trên bản L8, đều bằng tài khoản nhân viên và đều đạt quy tắc định dạng. Bản này chưa được thử bằng tài khoản cộng tác viên. Nhận định nào đọc đúng bằng chứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có thể báo định dạng đạt cho cả hai vai trò vì quy tắc in phiếu giống nhau."
+        },
+        {
+          "id": "b",
+          "content": "Có thể báo 18 lượt nhân viên đạt; dữ liệu hiện có chưa kết luận được cho cộng tác viên."
+        },
+        {
+          "id": "c",
+          "content": "Có thể báo không phát hiện khiếm khuyết ở mọi đường xuất phiếu vì 18 phiếu đều đúng mẫu."
+        },
+        {
+          "id": "d",
+          "content": "Có thể báo chưa có bằng chứng nào về định dạng cho đến khi thử đủ hai vai trò."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Lượt đạt có giá trị trong mẫu đã chạy, không cần chờ đủ mọi vai trò mới ghi nhận. Cùng một quy tắc không thay cho bằng chứng ở đường dùng tài khoản chưa thử.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.3: Bảy nguyên lý kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-04-q02",
+      "lessonId": "foundation-f01-seven-principles-of-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Cổng thuê xe có bốn lựa chọn: khách vãng lai/thành viên, lấy tại quầy/giao tận nơi, có ghế trẻ em/không, trả trước/trả khi nhận. Chỉ bộ vãng lai + giao tận nơi + có ghế + trả khi nhận bị cấm; mọi bộ còn lại hợp lệ. Tập đường thuê hợp lệ gồm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "16 bộ vì vẫn có thể gửi cả bộ bị cấm để kiểm ứng dụng phản hồi."
+        },
+        {
+          "id": "b",
+          "content": "12 bộ vì bỏ mọi bộ kết hợp giao tận nơi với trả khi nhận."
+        },
+        {
+          "id": "c",
+          "content": "8 bộ vì loại toàn bộ khách vãng lai khỏi tập đường thuê hợp lệ."
+        },
+        {
+          "id": "d",
+          "content": "15 bộ vì lấy 16 ứng viên và loại đúng bộ bốn không được phép."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Bốn lựa chọn hai giá trị tạo 16 bộ ứng viên. Điều kiện cấm gắn với đúng một tổ hợp, không loại bỏ cả một giá trị hay nhóm bộ. Lượt kiểm gửi dữ liệu bị cấm không được tính vào đường thuê hợp lệ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.3: Bảy nguyên lý kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-04-q03",
+      "lessonId": "foundation-f01-seven-principles-of-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Một bảng kiểm đặt lớp liệt kê mọi tổ hợp của 3 loại tài khoản, 2 thiết bị và 2 ngôn ngữ; cả 12 bộ đều khả thi. Bảng không xét bước đã hủy rồi đăng ký lại. Khi báo về phạm vi kiểm có thể nói gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đã liệt kê đủ 12 đường sử dụng, vì hủy rồi đăng ký lại giữ nguyên ba giá trị."
+        },
+        {
+          "id": "b",
+          "content": "Phải cộng đúng một hàng cho lịch sử hủy, rồi có thể gọi bảng là toàn bộ hệ thống."
+        },
+        {
+          "id": "c",
+          "content": "Đủ 12 bộ theo ba trục đã chọn; chưa đếm các trạng thái và trình tự thao tác."
+        },
+        {
+          "id": "d",
+          "content": "Chưa thể xác định được số bộ theo ba trục cho tới khi chạy thử mọi trình tự."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "12 là số bộ trong mô hình đã xác định, không phải số hành vi hay bằng chứng đã chạy. Cùng bộ giá trị có thể đi qua những trạng thái, lịch sử khác nhau; chưa biết đủ điều kiện để đếm phần đó.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.3: Bảy nguyên lý kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-04-q04",
+      "lessonId": "foundation-f01-seven-principles-of-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Trước khi vẽ luồng trả hàng, nhóm thấy hai điều khoản cùng áp dụng cho một bộ quần áo trả nguyên tem: một điều khoản hoàn phí giao, điều kia không hoàn. Biết chỗ lợi cụ thể nào nếu nhóm thống nhất ngay lúc này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tránh để giao diện, logic và ca kiểm dựa vào hai cách hiểu rồi phải sửa lại."
+        },
+        {
+          "id": "b",
+          "content": "Chứng minh hành vi hoàn phí sẽ đúng nếu đội chuyển cùng một điều khoản cho mọi người."
+        },
+        {
+          "id": "c",
+          "content": "Giảm số ca lúc có bản chạy vì đã có kết luận trên cả hai cách xử lý phí."
+        },
+        {
+          "id": "d",
+          "content": "Có thể giữ hai cách hiểu cho hai màn khác nhau rồi so số tiền ở bản chạy."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Yêu cầu thống nhất sớm ngăn các phần phụ thuộc được xây với hai giả định trái nhau. Nhóm vẫn cần kiểm khi phần mềm chạy để biết cách đã chọn có thực sự được thực hiện đúng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.3: Bảy nguyên lý kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-04-q05",
+      "lessonId": "foundation-f01-seven-principles-of-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Ở đợt thử, phần xếp lịch ghi nhận 8 khiếm khuyết qua 60 lượt; phần bàn giao ghi nhận 2 khiếm khuyết qua 4 lượt. Lúc chia lượt tiếp theo, nhận định nào có căn cứ nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phần bàn giao có mật độ khiếm khuyết cao hơn vì 2/4 lớn hơn 8/60."
+        },
+        {
+          "id": "b",
+          "content": "Phần xếp lịch tập trung đúng 80% khiếm khuyết của cả sản phẩm nên ưu tiên toàn bộ giờ còn lại."
+        },
+        {
+          "id": "c",
+          "content": "Chưa dùng được các phát hiện để ưu tiên cho đến khi hai phần có cùng số lượt."
+        },
+        {
+          "id": "d",
+          "content": "Soát thêm nhóm sai lệch xếp lịch và vẫn kiểm bàn giao; số lượt khác nhau chưa nói lên mật độ."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Nhiều phát hiện trong một vùng là dấu hiệu để tìm các điều kiện có vấn đề liên quan. Hai khu vực có số lượt thử khác nhau, nên kết quả không nói lên mật độ; 8 trên 10 khiếm khuyết đã tìm thấy không chứng minh đó là 80% khiếm khuyết của sản phẩm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.3: Bảy nguyên lý kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-04-q06",
+      "lessonId": "foundation-f01-seven-principles-of-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Bộ hồi quy đặt lớp đã kiểm lớp lẻ và vẫn bảo vệ được các hành vi đang dùng. Bản mới cho đăng ký hai lớp liền nhau trong cùng lượt, có thể va lịch khi lớp đầu dời giờ. Chọn cách cập nhật bộ kiểm hợp lý.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chuyển hết thời gian sang đăng ký hai lớp vì bộ lớp lẻ đã đạt ở các bản trước."
+        },
+        {
+          "id": "b",
+          "content": "Giữ ca lớp lẻ có ích và thêm ca hai lớp có bước dời giờ làm phát sinh va lịch."
+        },
+        {
+          "id": "c",
+          "content": "Chạy bộ lớp lẻ thêm nhiều lần với lịch khác rồi suy ra kết quả của lượt đăng ký hai lớp."
+        },
+        {
+          "id": "d",
+          "content": "Thêm lượt đăng ký hai lớp trống lịch, không đưa bước dời giờ vào phạm vi của lần này."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Hồi quy cũ bảo vệ đường đang có. Ca chưa bao giờ đặt hai lớp rồi dời giờ không thể đánh giá va lịch của đường mới; chỉ kiểm đường mới không va lịch cũng chưa chạm rủi ro đã nêu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.3: Bảy nguyên lý kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-04-q07",
+      "lessonId": "foundation-f01-seven-principles-of-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai công cụ cùng có thao tác đổi người phụ trách. Một công cụ đổi người trông cây văn phòng, dễ xử lý lại; công cụ kia đổi người trực máy, bỏ sót có thể làm gián đoạn vận hành. Vì sao mức kiểm nên khác?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Luồng trực máy có hậu quả lớn hơn, nên cần kiểm kỹ bàn giao và giữ bằng chứng ở các mốc."
+        },
+        {
+          "id": "b",
+          "content": "Cùng thao tác đổi người nên dùng cùng phạm vi và bằng chứng; chỉ cần đổi tên dữ liệu."
+        },
+        {
+          "id": "c",
+          "content": "Công cụ trông cây dễ sửa lại hơn, nên cần giữ nhiều bằng chứng hơn về từng mốc bàn giao."
+        },
+        {
+          "id": "d",
+          "content": "Chọn mức kiểm theo số bước trên hai giao diện; hậu quả chỉ ảnh hưởng quyết định khi đã chạy xong."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Sự giống nhau của thao tác không làm rủi ro giống nhau. Hậu quả của việc thiếu người trực là căn cứ để kiểm sâu hơn tình huống bàn giao và lưu bằng chứng chi tiết hơn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.3: Bảy nguyên lý kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-04-q08",
+      "lessonId": "foundation-f01-seven-principles-of-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiếu bàn giao được gửi đúng mẫu và đúng lúc ở mọi trường hợp đặc tả yêu cầu. Nhân viên ca sau lại phải tra một mã kệ trong phiếu để tìm hàng; mã này không hề có trong đặc tả, và họ không tìm được hàng theo phiếu hiện tại. Nên kết luận gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đã tìm ra khiếm khuyết triển khai vì phần mềm bỏ qua một trường đã ghi trong mẫu được duyệt."
+        },
+        {
+          "id": "b",
+          "content": "Cần kiểm thêm nhiều mốc gửi theo cùng đặc tả; nếu đều đạt thì có thể chốt phiếu dùng được."
+        },
+        {
+          "id": "c",
+          "content": "Phiếu đúng đặc tả nhưng chưa giúp tìm hàng; cần làm rõ nhu cầu với người sử dụng."
+        },
+        {
+          "id": "d",
+          "content": "Chưa thể nói gì về mức đáp ứng thực tế cho tới khi công bố một đặc tả mới có mã kệ."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Nhu cầu thực tế và việc không hoàn thành công việc đều đã có bằng chứng, dù phiếu khớp mẫu. Chạy thêm cùng đặc tả không trả lời được chuyện tìm hàng; dữ kiện cũng không nói mã kệ là trường đã được duyệt.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.3: Bảy nguyên lý kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-04-q09",
+      "lessonId": "foundation-f01-seven-principles-of-testing",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Cổng đăng ký lớp ở nhà văn hóa đã đạt các lượt đăng ký mới được chọn, nhưng chưa thử dời lịch. Nếu một lớp chuyển sang hội trường không có mạng, nhân viên sẽ cần mở danh sách điểm danh ngoại tuyến. Đặc tả không yêu cầu việc đó và bản hiện tại không mở được danh sách ngoại tuyến. Chọn tất cả nhận định có căn cứ.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Các lượt đăng ký mới đạt chưa cho kết luận về khiếm khuyết ở đường dời lịch chưa thử."
+        },
+        {
+          "id": "b",
+          "content": "Nếu cần điểm danh ngoại tuyến, đúng các yêu cầu đã viết vẫn chưa đủ để phục vụ buổi học đó."
+        },
+        {
+          "id": "c",
+          "content": "Không mở được danh sách ngoại tuyến chứng minh cổng đã vi phạm một tiêu chí được duyệt."
+        },
+        {
+          "id": "d",
+          "content": "Chạy đủ các ca dời lịch theo đặc tả hiện tại sẽ cho biết cổng có phục vụ điểm danh ngoại tuyến không."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "b"
+      ],
+      "explanation": "Việc dời lịch chưa thử là giới hạn của bằng chứng từ các lượt đăng ký mới, bất kể hội trường có mạng hay không. Nếu phải điểm danh ở nơi không có mạng, bản hiện tại lại thiếu một khả năng cần dùng mà đặc tả bỏ sót. Chạy thêm ca dời lịch có thể bổ sung bằng chứng về việc dời lịch, nhưng không giải quyết nhu cầu điểm danh ngoại tuyến.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.3: Bảy nguyên lý kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-04-q10",
+      "lessonId": "foundation-f01-seven-principles-of-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Cổng đặt lớp cho nhập yêu cầu mang bộ 'lớp trực tuyến + yêu cầu tủ đồ tại phòng', nhưng quy tắc cấm cấp chỗ với bộ này. Người lập danh sách đã loại nó khỏi tập đường đặt thành công. Khi kiểm xử lý yêu cầu, nên làm gì với bộ đó?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đưa vào tập đường đặt thành công để kiểm có cấp chỗ khi người dùng gửi đủ dữ liệu."
+        },
+        {
+          "id": "b",
+          "content": "Bỏ khỏi mọi phép kiểm vì nó đã nằm ngoài tập đường đặt thành công hợp lệ."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm một bộ trực tuyến hợp lệ rồi dùng kết quả đó cho bộ có yêu cầu tủ đồ."
+        },
+        {
+          "id": "d",
+          "content": "Thử gửi bộ bị cấm để kiểm ứng dụng từ chối, vẫn không đếm nó là đường thành công."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Miền thực hiện thành công và miền đầu vào cần kiểm không trùng nhau. Có thể gửi một bộ bị cấm để kiểm phản ứng từ chối đúng, mà không biến nó thành trường hợp phải cấp chỗ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.3: Bảy nguyên lý kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-04-q11",
+      "lessonId": "foundation-f01-seven-principles-of-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Trước khi làm phần bàn giao trực, đội đã giải quyết mâu thuẫn về mốc bắt đầu tính giờ. Quy tắc đã duyệt: người nhận ca phải thấy thông báo trong 60 giây kể từ lúc bấm 'Bàn giao', kể cả ca có người thay. Trên bản chạy đầu tiên, người nhận ca thường thấy thông báo ở giây 35; chưa chạy ca có người thay. Việc nào cần làm tiếp và vì sao?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Soát lại hai câu từng mâu thuẫn; nếu đã thống nhất thì chốt thời gian hiển thị của cả hai loại ca."
+        },
+        {
+          "id": "b",
+          "content": "Đo ca có người thay theo mốc bàn giao; kết quả ca thường chưa cho biết thời gian của ca này."
+        },
+        {
+          "id": "c",
+          "content": "Lặp ca thường cho đến khi có thêm lượt dưới 60 giây rồi dùng cho ca có người thay."
+        },
+        {
+          "id": "d",
+          "content": "Đợi chức năng phát hành rồi đo ca có người thay vì mốc 60 giây đã được xác lập trước."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Làm rõ sớm bảo vệ các thiết kế và ca kiểm khỏi dùng hai mốc khác nhau. Kết quả 35 giây chỉ thuộc ca thường; khi bản đã chạy được, cần kiểm động ở đường thay người và đo đúng mốc đã duyệt.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.3: Bảy nguyên lý kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-04-q12",
+      "lessonId": "foundation-f01-seven-principles-of-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Phần đổi địa chỉ đã có nhiều lượt kiểm cũ và nhiều sai lệch cùng liên quan cách tính phí. Bản này còn mới thêm giao nhiều chặng, chưa có lượt nào; nếu tính sai ở chặng sau, khách chịu phí sai. Hai lượt tiếp theo cần kiểm một hành vi tính phí từng sai và rủi ro mới ở chặng sau. Chọn cách dùng phù hợp.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chạy một ca đổi địa chỉ không đụng quy tắc phí; dùng lượt kia kiểm phí chặng sau ở luồng mới."
+        },
+        {
+          "id": "b",
+          "content": "Lặp ca đổi địa chỉ từng sai phí; chạy giao nhiều chặng nhưng chỉ đối chiếu phí ở chặng đầu."
+        },
+        {
+          "id": "c",
+          "content": "Lặp ca đổi địa chỉ từng sai phí; thêm ca giao nhiều chặng có đối chiếu phí ở chặng sau."
+        },
+        {
+          "id": "d",
+          "content": "Dùng hai lượt ở đường giao một chặng để so phí rồi dùng bảng quy tắc để suy ra chặng sau."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Nhóm sai lệch đã thấy gợi ý giữ một lượt tái kiểm hành vi tính phí từng sai. Luồng mới cần trực tiếp đánh giá phí ở chặng sau; kiểm mỗi chặng đầu hoặc suy từ dữ liệu một chặng không cho bằng chứng ấy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.3: Bảy nguyên lý kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

@@ -1,0 +1,82 @@
+---
+kind: "lesson"
+id: "foundation-f01-test-process-activities"
+slug: "test-process-activities"
+title: "Quy trình và hoạt động kiểm thử"
+description: "Phân biệt bảy nhóm việc và cách điều chỉnh khi dữ liệu hay yêu cầu thay đổi."
+order: 5
+moduleId: "foundation-f01"
+version: 1
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "ISTQB CTFL v4.0.1, Chương 1 (từ trang 18)"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=18"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-20"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+<LearningBlock kind="objectives" locale="vi" id="f01-05-objectives">
+
+- Phân biệt mục đích, việc làm và đầu ra của bảy nhóm hoạt động kiểm thử.
+- Giải thích vì sao các hoạt động có thể song song hoặc quay lại, và cách bối cảnh làm thay đổi công việc.
+
+</LearningBlock>
+
+## Từ quy tắc giảm giá đến việc có thể chạy
+
+Đội cửa hàng muốn biết bản phần mềm **B24** tính tổng đúng không. “Kiểm tính tiền” chưa đủ để giao người chạy: cần biết xem hành vi nào, dựa vào quy tắc nào, lấy dữ liệu ở đâu và giữ bằng chứng gì. Các nhóm việc nối những câu hỏi đó thành **quy trình kiểm thử (test process)**. Nó nằm trong vòng đời phát triển phần mềm (SDLC): nhóm có thể đọc yêu cầu khi tính năng đang được thiết kế, chuẩn bị ca trước có bản chạy, rồi dùng kết quả để điều chỉnh việc tiếp theo.
+
+Trong ví dụ giả lập, _build_ là bản phần mềm cụ thể. Hai tiêu chí chấp nhận (_acceptance criteria_, **AC**) cho cùng giỏ 200.000 ₫ không phí, thuế hay ưu đãi khác: **AC-01 v1** yêu cầu G10 còn hiệu lực giảm 10%; **AC-02 v1** yêu cầu mã hết hạn không làm giảm tổng tiền.
+
+### Lập kế hoạch: bằng chứng nào cần có ở mốc này?
+
+Khi **lập kế hoạch kiểm thử (test planning)**, đội lấy mục tiêu, rủi ro và điều kiện dự án để chọn phạm vi, cách tiếp cận, lịch và tiêu chí ghi nhận. Với B24, rủi ro là thu quá tiền cam kết và cho hưởng ưu đãi hết hạn. Đội dành phiên trên môi trường đã thống nhất để kiểm cả hai. Bằng chứng cần giữ gồm build, mã/trạng thái mã, tổng kỳ vọng, tổng quan sát và ca chưa chạy. Kế hoạch có thể theo dõi, chưa phải chứng cứ hành vi đúng.
+
+### Ba quyết định trước nút Chạy
+
+**Phân tích kiểm thử (test analysis)** trả lời **kiểm điều gì?** Từ hai AC chọn hai điều kiện làm tập cần bao phủ: mã hợp lệ và mã hết hạn. Mỗi điều kiện cần ít nhất một lượt thật sự đánh giá hành vi tương ứng; đã kiểm không có nghĩa là đã đạt. Xem tiêu chí đủ rõ để kết luận và tính năng có cho quan sát điều cần kiểm không. Nếu “còn hiệu lực” chưa xác định theo mốc nào, cần làm rõ quy tắc hoặc chọn dữ liệu có trạng thái đã biết, không lấy phỏng đoán làm kỳ vọng. Đầu ra là điều kiện ưu tiên và vấn đề cần làm rõ, chưa phải trình tự thao tác.
+
+**Thiết kế kiểm thử (test design)** trả lời **kiểm bằng cách nào?** Chọn giỏ 200.000 ₫, giữ các khoản loại trừ và mã theo trạng thái. G10 hợp lệ giảm 20.000, còn **180.000 ₫**; mã hết hạn vẫn **200.000 ₫**. Thiết kế mô tả ca và thứ cần có, như môi trường cho kiểm đúng trạng thái và quan sát tổng. Viết “cần mã hết hạn” không tạo ra mã đã hết hạn.
+
+**Chuẩn bị triển khai kiểm thử (test implementation)** làm phép kiểm **sẵn sàng chạy**. Nạp giỏ và mã giả lập, chuẩn bị trình tự mở giỏ, áp mã, ghi tổng, xóa mã; gom ca và xác nhận build B24. Giỏ và G10 hợp lệ đã sẵn, mã hết hạn chưa có. Đây là trạng thái chuẩn bị, không phải kết quả sản phẩm. Implementation không phải viết tính năng giảm giá.
+
+## Kế hoạch gặp dữ liệu chưa sẵn
+
+So kế hoạch chạy hai ca với thực tế và thấy thiếu mã hết hạn là **theo dõi kiểm thử (test monitoring)**. Quyết định chạy G10 trước, giao người khác chuẩn bị mã là **điều chỉnh kiểm thử (test control)**. Theo dõi xác định lệch gì; điều chỉnh thay việc nào để hướng về mục tiêu. Cùng một nhóm hoạt động có thể xảy ra bất cứ khi nào có thông tin mới, kể cả trước chạy. Chuẩn bị ca hết hạn diễn ra song song với chạy ca hợp lệ.
+
+Khi **thực thi kiểm thử (test execution)**, mở giỏ B24, áp G10 hợp lệ, quan sát **190.000 ₫** thay vì **180.000 ₫**; ghi lượt chạy, kết luận Fail vì lệch 10.000 ₫. Trước khi báo sai lệch, đối chiếu lại build, trạng thái mã và căn cứ tính 180.000 ₫. Đã có bằng chứng về hành vi sai trong lượt này, chưa xác định nguyên nhân. Ca hết hạn **chưa chạy** do thiếu dữ liệu; không có kết quả thực tế để kết luận đạt hay không đạt. Có thể tự chạy, chạy cùng người khác hoặc dùng phép kiểm đã tự động hóa, miễn biết đã làm gì và đang đọc đúng kết quả.
+
+Nếu nghiệp vụ đổi tỷ lệ từ 10% sang 15%, chỉ nạp mã khác không đủ. Quay lại phân tích để xác nhận quy tắc và phiên bản đang áp dụng và điều kiện bị ảnh hưởng, cập nhật kết quả mong đợi trong thiết kế ca rồi mới chuẩn bị chạy mới. Lượt B24 theo AC v1 vẫn là lịch sử v1. Có quan hệ phụ thuộc nhưng không phải bảy cổng cứng.
+
+Đến mốc **hoàn tất kiểm thử (test completion)**, gửi báo cáo cho người điều phối: ca G10 không đạt, chưa rõ nguyên nhân; ghi ca mã hết hạn là việc còn mở vì chưa có bằng chứng. Lưu hoặc bàn giao ca/hồ sơ cần dùng lại, theo dõi phần mở, đưa môi trường về trạng thái đã thống nhất khi cần. Cải tiến: xác nhận sẵn cả hai trạng thái mã trước phiên sau. Hoàn tất để tổng hợp, bàn giao, rút kinh nghiệm; không tự là quyết định phát hành.
+
+### Lời bàn giao để người sau biết làm gì
+
+> **Phiên B24 · mục tiêu:** kiểm giỏ 200.000 ₫ với hai trạng thái mã. Ca G10 hợp lệ đã chạy: AC-01 v1 mong đợi 180.000 ₫, ghi 190.000 ₫. Ca hết hạn theo AC-02 v1 mong đợi 200.000 ₫, chưa chạy vì thiếu dữ liệu. Người chuẩn bị dữ liệu tạo mã có trạng thái hết hạn đã xác nhận; người chạy dựng lại giỏ sạch 200.000 ₫, không phí, thuế hoặc ưu đãi khác, rồi bổ sung kết quả thực tế của lượt mới. Gửi hồ sơ sai lệch G10 cho người điều tra, không chờ ca kia.
+
+Đọc mỗi dòng theo quyết định nó hỗ trợ. Có mã hết hạn rồi thì hoàn tất chuẩn bị và chạy ca đã thiết kế; có tỷ lệ mới có hiệu lực thì xác nhận phiên bản yêu cầu và tính lại kỳ vọng: với 15% trên 200.000 ₫, còn **170.000 ₫**. Không ghi con số này vào lượt theo v1. Hai việc đều có thể xảy ra trước phiên sau, nhưng chỉ một việc đòi quay lại phân tích và thiết kế.
+
+## Vì sao đội khác có thể làm khác?
+
+Một môi trường dùng chung và khung giờ tạo dữ liệu ngắn buộc chia phiên, ưu tiên hành vi thu tiền và báo rõ phần hoãn. Hai màn đồng bộ theo thời gian đòi thiết kế bằng chứng có build/mốc ở cả hai; một ảnh tổng chưa đủ. Công cụ có hậu quả lớn khi sai có thể cần kiểm sâu và giữ liên kết tiêu chí–lượt chạy; tính năng nội bộ ít rủi ro có thể chỉ cần ghi nhận gọn.
+
+Nếu nghiệp vụ cần biết luồng nào còn nguy cơ thu sai, “1 fail, 1 chưa chạy” phải kèm quy tắc áp dụng và phần bằng chứng còn thiếu. Kỹ năng và thời gian ảnh hưởng cách chia việc; quy định, SDLC và công cụ ảnh hưởng cách lưu phiên bản, độ chi tiết và nhịp báo cáo. Không đòi mỗi nhóm hoạt động tạo một tài liệu.
+
+Ở app đổi ca, “báo ngay” chưa nêu ai nhận và bao lâu. Phân tích làm rõ người nhận và khoảng thời gian với nghiệp vụ; thiết kế chọn thao tác, điểm bắt đầu và nơi quan sát. Chuẩn bị dữ liệu/lịch rồi chạy theo tiêu chí đã thống nhất. Nếu trùng lịch sử dụng môi trường, ghi nhận xung đột là theo dõi; dời phiên là điều chỉnh. Không kết luận “trễ” nếu chưa có mốc đo.
+
+<LearningBlock kind="takeaways" locale="vi" id="f01-05-takeaways">
+
+- Lập kế hoạch chọn đích.
+- Phân tích chọn kiểm gì; thiết kế chọn cách kiểm/kỳ vọng; chuẩn bị làm phép kiểm chạy được; thực thi tạo bằng chứng.
+- Theo dõi và điều chỉnh xuyên suốt; hoàn tất báo rõ kết quả, việc còn mở và bài học.
+- Bài sau dùng sản phẩm công việc để đọc ngược một kết quả về tiêu chí ban đầu.
+
+</LearningBlock>

@@ -1,0 +1,554 @@
+[
+  {
+    "question": {
+      "id": "f01-07-q01",
+      "lessonId": "foundation-f01-test-roles-skills-independence",
+      "type": "SINGLE_CHOICE",
+      "content": "Do mã thử chưa sẵn, An dời phiên sang chiều và báo lại phạm vi còn mở. Sau đó An dựng dữ liệu và chạy một ca đã thiết kế. Nhìn theo hai nhóm trách nhiệm kiểm thử, An đã làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả hai thuộc thực hiện kiểm thử, vì cùng phục vụ một ca đang chờ dữ liệu."
+        },
+        {
+          "id": "b",
+          "content": "Cả hai thuộc quản lý kiểm thử, vì An cũng là người thay đổi lịch của phiên đó."
+        },
+        {
+          "id": "c",
+          "content": "Dời phiên thuộc quản lý kiểm thử; dựng dữ liệu và chạy ca thuộc thực hiện kiểm thử."
+        },
+        {
+          "id": "d",
+          "content": "Dời phiên là thực hiện kiểm thử; dựng và chạy ca là quản lý mức sẵn sàng."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Đổi lịch và điều phối phần còn mở thuộc nhóm quản lý kiểm thử; chuẩn bị và thực thi thuộc nhóm thực hiện. Một người có thể làm việc ở cả hai nhóm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò, kỹ năng và tính độc lập trong kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Đang làm việc gì?"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-07-q02",
+      "lessonId": "foundation-f01-test-roles-skills-independence",
+      "type": "SINGLE_CHOICE",
+      "content": "Đến mốc bàn giao, Lan tổng hợp phần rủi ro còn mở. Bình sửa thiết kế ca để phù hợp với tiêu chí nghiệp vụ mới. Kế hoạch chưa nói ai phê duyệt phát hành. Kết luận nào có căn cứ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Lan làm việc thuộc quản lý kiểm thử, Bình làm việc thuộc thực hiện kiểm thử; chưa biết ai có quyền phát hành."
+        },
+        {
+          "id": "b",
+          "content": "Lan làm quản lý kiểm thử và có quyền phát hành; Bình làm thực hiện kiểm thử vì thiết kế lại ca."
+        },
+        {
+          "id": "c",
+          "content": "Lan làm thực hiện kiểm thử vì dùng hồ sơ kết quả; Bình làm quản lý kiểm thử vì ca thay đổi sau kế hoạch."
+        },
+        {
+          "id": "d",
+          "content": "Lan và Bình cùng làm quản lý kiểm thử; công việc gần mốc bàn giao không còn thuộc thực hiện kiểm thử."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Tổng hợp phần mở ở mốc là quản lý/hoàn tất; thiết kế ca là thực hiện kiểm thử. Hai nhóm trách nhiệm không tự gán quyền phát hành, càng không đổi vì thời điểm bàn giao.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò, kỹ năng và tính độc lập trong kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Đang làm việc gì?"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-07-q03",
+      "lessonId": "foundation-f01-test-roles-skills-independence",
+      "type": "SINGLE_CHOICE",
+      "content": "Để chuẩn bị phép kiểm phí giao, tester giữ nguyên giỏ và địa chỉ, chỉ thay loại giao hàng theo tiêu chí. Tester còn lưu bản chạy, giá giỏ và loại giao hàng mỗi lần. Hai việc này hỗ trợ nhau thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ nguyên giỏ giúp chuẩn bị nhiều loại dữ liệu hơn; lưu bản chạy thay cho việc xác nhận tiêu chí."
+        },
+        {
+          "id": "b",
+          "content": "Giữ setup giúp xác định chính xác phần code xử lý sai; lưu dữ liệu xác định người đã gây ra sai lệch."
+        },
+        {
+          "id": "c",
+          "content": "Giữ setup giúp đạt độ bao phủ của mọi cách giao; lưu dữ liệu đủ thay cho các lần quan sát còn lại."
+        },
+        {
+          "id": "d",
+          "content": "Chọn phép so sát mục tiêu; lưu điều kiện giúp người khác có thể thực hiện lại phép so tương đương."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Kiến thức kiểm thử giúp chọn cách thu chứng cứ sát mục tiêu; sự tỉ mỉ và phương pháp giữ đúng điều kiện cho người khác đọc hoặc lặp lại. Chúng không tự xác định vị trí defect hay bao phủ mọi trường hợp.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò, kỹ năng và tính độc lập trong kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Sáu nhóm kỹ năng gắn với quyết định"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-07-q04",
+      "lessonId": "foundation-f01-test-roles-skills-independence",
+      "type": "SINGLE_CHOICE",
+      "content": "Trên B31, AC-4 đã xác nhận tổng cần trả là 80.000 ₫, không có khoản cộng thêm; màn hình lại hiện 90.000 ₫. Chưa điều tra nguyên nhân. Cách báo nào giúp đội xử lý mà không quy kết?",
+      "options": [
+        {
+          "id": "a",
+          "content": "“B31 hiện 90.000 ₫ thay vì 80.000 ₫. Có lẽ công thức cộng phí sai; chuyển đội phát triển sửa phần phí.”"
+        },
+        {
+          "id": "b",
+          "content": "“B31, AC-4, không khoản cộng thêm: mong đợi 80.000 ₫, thấy 90.000 ₫. Cùng đối chiếu quy tắc vì có thể thu dư 10.000 ₫.”"
+        },
+        {
+          "id": "c",
+          "content": "“B31 hiện 90.000 ₫, khác mức 80.000 ₫. Chênh 10.000 ₫ chắc do AC-4 chưa cập nhật; nhờ nghiệp vụ sửa tiêu chí.”"
+        },
+        {
+          "id": "d",
+          "content": "“B31 có sai lệch 10.000 ₫. Để tránh quy kết, tạm không ghi tiêu chí hoặc liên hệ với việc thu tiền cho đến khi biết nguyên nhân.”"
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Báo rõ build, căn cứ, điều kiện và chênh lệch để cả nhóm cùng kiểm; chênh tiền cho biết nguy cơ thu dư, không cho biết công thức hay tài liệu gây sai. Trung lập không có nghĩa bỏ các dữ kiện quan trọng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò, kỹ năng và tính độc lập trong kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Báo con số, chưa báo nguyên nhân; Sáu nhóm kỹ năng gắn với quyết định"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-07-q05",
+      "lessonId": "foundation-f01-test-roles-skills-independence",
+      "type": "SINGLE_CHOICE",
+      "content": "Ảnh màn đặt lịch hiển thị 09:00, ảnh màn điều phối hiển thị 09:15. Chưa biết hai ảnh lấy cùng lịch, cùng mốc hay cùng bản đang thử. Chưa có dấu hiệu ai bỏ qua chứng cứ. Bước nào hữu ích nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Xác nhận cùng mã lịch, bản chạy và mốc thao tác rồi so lại hai màn theo tiêu chí đồng bộ."
+        },
+        {
+          "id": "b",
+          "content": "Tạm dùng ảnh màn điều phối vì đó là màn nhận; điều tra màn đặt lịch từ chênh lệch 15 phút."
+        },
+        {
+          "id": "c",
+          "content": "Chọn giờ trong ảnh chụp sau cùng làm kỳ vọng và kiểm màn còn lại theo giờ đó."
+        },
+        {
+          "id": "d",
+          "content": "Đổi người đọc hai ảnh để giảm thiên kiến, giữ nguyên bộ ảnh làm dữ kiện so sánh."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Trước hết cần biết hai quan sát có so được không: cùng đối tượng, mốc, phiên bản phù hợp và chuẩn đối chiếu. Đổi người đọc không tự tạo bối cảnh còn thiếu; dữ liệu chưa tương đương không tự là thiên kiến xác nhận.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Vai trò, kỹ năng và tính độc lập trong kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Sáu nhóm kỹ năng gắn với quyết định"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-07-q06",
+      "lessonId": "foundation-f01-test-roles-skills-independence",
+      "type": "SINGLE_CHOICE",
+      "content": "Một tester nghi lỗi do bản mới. Hồ sơ đã xác nhận các lượt dùng cùng dữ liệu và cách kiểm, nhưng tester chỉ giữ lượt bản mới thất bại và gạt lượt bản cũ cũng thất bại khỏi báo cáo vì “không khớp giả thuyết”. Phản hồi nào xử lý đúng điểm yếu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ riêng các lượt bản cũ để báo cáo chính không bị lẫn hai phiên bản."
+        },
+        {
+          "id": "b",
+          "content": "Nhờ người khác đọc những lượt đã chọn, chỉ thêm các lượt xác nhận lỗi trên bản mới."
+        },
+        {
+          "id": "c",
+          "content": "Đo thêm trên bản mới để có nhiều dữ kiện cho nhận định hiện tại rồi chốt."
+        },
+        {
+          "id": "d",
+          "content": "Đưa lượt bản cũ vào hồ sơ; xem nó có bác giả thuyết “chỉ bản mới lỗi” không."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Đây là chọn lọc theo điều đã tin dù dữ kiện tương đương, khác với việc kiểm xem hai ảnh có so được không. Xem lại lượt bản cũ có thể làm thay đổi giả thuyết và tránh báo cáo thiên lệch.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Vai trò, kỹ năng và tính độc lập trong kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Sáu nhóm kỹ năng gắn với quyết định"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-07-q07",
+      "lessonId": "foundation-f01-test-roles-skills-independence",
+      "type": "SINGLE_CHOICE",
+      "content": "Một đội dùng chung tiêu chí và hồ sơ: nghiệp vụ làm rõ yêu cầu, dev góp cách chuẩn bị dữ liệu, tester chia sẻ các quan sát với cả đội. Điểm nào thể hiện cách tiếp cận cả đội?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mỗi nhóm đóng việc của mình rồi bàn giao chứng cứ theo chuỗi để tránh trùng trách nhiệm."
+        },
+        {
+          "id": "b",
+          "content": "Mọi thành viên cần chạy cùng một bộ ca thì trách nhiệm chất lượng mới thực sự được chia sẻ."
+        },
+        {
+          "id": "c",
+          "content": "Đội dùng năng lực khác nhau để cùng làm rõ và đánh giá chất lượng trên căn cứ chung."
+        },
+        {
+          "id": "d",
+          "content": "Người lưu hồ sơ cuối chịu trách nhiệm về chất lượng vì họ là người tổng hợp chứng cứ."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Whole-team dùng kỹ năng phù hợp và không gian chứng cứ chung để phối hợp. Cùng chịu trách nhiệm không yêu cầu ai cũng làm y hệt nhau hay chuyển trách nhiệm về người cuối chuỗi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò, kỹ năng và tính độc lập trong kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Cả đội cùng chịu trách nhiệm, không phải ai cũng làm giống nhau"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-07-q08",
+      "lessonId": "foundation-f01-test-roles-skills-independence",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội cùng soạn tiêu chí và chia sẻ bằng chứng. Một thay đổi về bàn giao cần thêm người đánh giá không tham gia viết chức năng. Cách nào vẫn phù hợp với cách tiếp cận cả đội?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ cách phối hợp chung và chia sẻ căn cứ với người kiểm phần cần đánh giá tách biệt."
+        },
+        {
+          "id": "b",
+          "content": "Để giữ trách nhiệm chung, chỉ dùng người đã tham gia xây chức năng và bỏ lượt đánh giá tách biệt."
+        },
+        {
+          "id": "c",
+          "content": "Giao cả tiêu chí và trách nhiệm chất lượng cho người đánh giá mới để tránh chồng việc giữa các nhóm."
+        },
+        {
+          "id": "d",
+          "content": "Tách người đánh giá khỏi mọi trao đổi về tiêu chí để họ không biết mục tiêu của nhóm."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Cộng tác và đánh giá độc lập có thể đi cùng nhau. Cả đội giữ trách nhiệm, đồng thời người không viết chức năng có góc nhìn khác và vẫn được cung cấp căn cứ cần thiết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò, kỹ năng và tính độc lập trong kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Ai đang kiểm công việc của ai?; Cả đội cùng chịu trách nhiệm, không phải ai cũng làm giống nhau"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-07-q09",
+      "lessonId": "foundation-f01-test-roles-skills-independence",
+      "type": "SINGLE_CHOICE",
+      "content": "Mai viết chức năng kiểm trùng lịch rồi tự chạy một ca. Huy cùng đội nhưng không tham gia tạo chức năng đó, chạy một ca khác. So mức độc lập với tác giả của chức năng này, nhận định nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả Mai và Huy không độc lập vì họ cùng đội và dùng cùng tiêu chí."
+        },
+        {
+          "id": "b",
+          "content": "Mai độc lập một phần do tự chọn ca; Huy độc lập cao vì dùng ca khác."
+        },
+        {
+          "id": "c",
+          "content": "Mai và Huy đều độc lập một phần nếu mỗi người ghi hồ sơ riêng."
+        },
+        {
+          "id": "d",
+          "content": "Mai không độc lập khi tự kiểm; Huy độc lập một phần với chức năng này."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Độ độc lập xét quan hệ với tác giả của đối tượng. Tự kiểm vẫn hữu ích nhưng không độc lập; peer không đồng tác giả trong cùng nhóm có một phần độc lập. Ca khác hay hồ sơ riêng không tự đổi mức.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò, kỹ năng và tính độc lập trong kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Ai đang kiểm công việc của ai?"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-07-q10",
+      "lessonId": "foundation-f01-test-roles-skills-independence",
+      "type": "SINGLE_CHOICE",
+      "content": "Linh ở nhóm vận hành cùng công ty, không tham gia viết bản phần mềm của nhóm phát triển. Tuy nhiên Linh đồng soạn quy tắc bàn giao. Linh lần lượt kiểm bản phần mềm và review chính quy tắc đã soạn. So với tác giả của mỗi đối tượng, nhận định nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả hai lượt đều độc lập cao, vì Linh luôn thuộc nhóm vận hành khác nhóm phát triển."
+        },
+        {
+          "id": "b",
+          "content": "Lượt kiểm phần mềm có mức cao; lượt review quy tắc là tự xem xét sản phẩm có mình đồng tác giả."
+        },
+        {
+          "id": "c",
+          "content": "Cả hai lượt đều không độc lập, vì tham gia viết quy tắc làm Linh thành đồng tác giả bản phần mềm."
+        },
+        {
+          "id": "d",
+          "content": "Lượt kiểm phần mềm độc lập một phần vì cùng công ty; lượt review quy tắc độc lập cao vì khác nhóm."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Phải xác định đúng đối tượng đang kiểm. Khác nhóm và không đồng tác giả của bản phần mềm cho mức cao; khi Linh đọc chính quy tắc mình đồng soạn thì đó không phải lượt độc lập với tác giả.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Vai trò, kỹ năng và tính độc lập trong kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Ai đang kiểm công việc của ai?"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-07-q11",
+      "lessonId": "foundation-f01-test-roles-skills-independence",
+      "type": "SINGLE_CHOICE",
+      "content": "Một nhà phát triển tạo chức năng. Hai người kiểm không đồng tác giả: Hạnh thuộc nhóm khác trong cùng công ty, Nam thuộc tổ chức bên ngoài. Điều nào phân biệt được hai lượt kiểm?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả hai có cùng mức vì đều không viết chức năng; khác nhau chỉ ở lịch tham gia."
+        },
+        {
+          "id": "b",
+          "content": "Hạnh cao hơn vì nắm nội bộ hơn; Nam thấp hơn vì cần thêm giải thích nghiệp vụ."
+        },
+        {
+          "id": "c",
+          "content": "Hạnh có mức cao, Nam rất cao; không thể suy quyền ký hay số lỗi từ mức này."
+        },
+        {
+          "id": "d",
+          "content": "Nam có mức rất cao và vì vậy mặc nhiên quyết định việc phát hành thay cho công ty."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Nhóm khác cùng tổ chức và người ngoài tổ chức là hai mức độc lập định tính khác nhau. Hiểu biết, quyền phát hành và số lỗi tìm được không được quyết định bởi nhãn mức độc lập.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Vai trò, kỹ năng và tính độc lập trong kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Ai đang kiểm công việc của ai?"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-07-q12",
+      "lessonId": "foundation-f01-test-roles-skills-independence",
+      "type": "SINGLE_CHOICE",
+      "content": "Sai bàn giao có thể khiến ca sau bỏ vị trí. Quy định nội bộ yêu cầu người ngoài nhóm tác giả đánh giá phần bàn giao, không bắt buộc thuê ngoài. Người nhóm vận hành không đồng tác giả, ngoài nhóm phát triển, đủ năng lực và có dữ liệu giả lập trong phiên; đơn vị ngoài chưa có quyền truy cập. Phương án nào đáp ứng yêu cầu trong phiên?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ tự kiểm để phản hồi nhanh, giao người vận hành không đồng tác giả kiểm bàn giao với cùng căn cứ."
+        },
+        {
+          "id": "b",
+          "content": "Giao đồng đội không đồng tác giả kiểm bàn giao vì họ hiểu bối cảnh và có quyền truy cập sẵn."
+        },
+        {
+          "id": "c",
+          "content": "Đợi đơn vị ngoài thực hiện toàn bộ lượt, vì mức độc lập cao hơn là điều kiện để đáp ứng quy định."
+        },
+        {
+          "id": "d",
+          "content": "Giao tác giả làm cả hai lượt, nhờ người vận hành đọc tóm tắt thay vì thực hiện đánh giá."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Người vận hành ngoài nhóm tác giả đáp ứng mức được yêu cầu và có điều kiện đánh giá phần cần tách biệt. Tự kiểm vẫn cho phản hồi nhanh; cùng nhóm chưa đủ điều kiện, còn thuê ngoài không bắt buộc và bị giới hạn quyền trong phiên.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Vai trò, kỹ năng và tính độc lập trong kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Ai đang kiểm công việc của ai?; Cả đội cùng chịu trách nhiệm, không phải ai cũng làm giống nhau"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

@@ -1,0 +1,509 @@
+[
+  {
+    "question": {
+      "id": "f01-05-q01",
+      "lessonId": "foundation-f01-test-process-activities",
+      "type": "SINGLE_CHOICE",
+      "content": "Tính năng gia hạn mượn thiết bị vừa thay cách xử lý món đã được người khác đặt trước. Đội chỉ có một phiên thử trước mốc bàn giao. Nội dung nào phù hợp nhất với việc lập kế hoạch kiểm thử cho phiên này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Soạn từng thao tác gia hạn, tình trạng đặt trước và kết quả mong đợi cho từng ca."
+        },
+        {
+          "id": "b",
+          "content": "Ưu tiên ca có và không có người đặt trước; chốt lịch và bằng chứng cần giữ."
+        },
+        {
+          "id": "c",
+          "content": "Tạo hai lượt mượn giả lập, gắn một người đặt trước rồi xác nhận dữ liệu đã sẵn."
+        },
+        {
+          "id": "d",
+          "content": "So kết quả từng lượt với kỳ vọng rồi tổng hợp những trường hợp còn chưa kiểm."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Lập kế hoạch xác định phạm vi, lịch và bằng chứng cần có theo rủi ro. Soạn thao tác là thiết kế, dựng lượt mượn là chuẩn bị, còn đối chiếu và tổng hợp cần dữ kiện thực tế.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quy trình và hoạt động kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-process-activities/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Lập kế hoạch: bằng chứng nào cần có ở mốc này?"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-05-q02",
+      "lessonId": "foundation-f01-test-process-activities",
+      "type": "SINGLE_CHOICE",
+      "content": "Yêu cầu của công cụ đổi ca ghi “báo ngay sau khi đổi”, nhưng chưa nói ai phải nhận hay sau bao lâu. Nhóm đang phân tích điều kiện cần kiểm. Bước nào giúp xác lập điều kiện đó?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đo trên bản hiện tại rồi dùng thời gian trung bình làm ngưỡng chấp nhận."
+        },
+        {
+          "id": "b",
+          "content": "Chọn người vừa đổi ca làm người nhận mặc định, rồi soạn ca theo giả định đó."
+        },
+        {
+          "id": "c",
+          "content": "Xếp hai thiết bị vào cùng môi trường rồi dùng cách báo hiện tại làm căn cứ."
+        },
+        {
+          "id": "d",
+          "content": "Thống nhất với nghiệp vụ ai nhận thông báo, đo từ mốc nào và trong bao lâu."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Phân tích phải làm rõ hành vi có thể kiểm và căn cứ đánh giá. Cách app đang làm hay một ngưỡng tự đặt không thay được quy tắc nghiệp vụ chưa xác nhận.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quy trình và hoạt động kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-process-activities/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Ba quyết định trước nút Chạy; Vì sao đội khác có thể làm khác?"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-05-q03",
+      "lessonId": "foundation-f01-test-process-activities",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc đã thống nhất: sau khi chuyển lịch, người phụ trách mới phải thấy lịch mới trong vòng 2 phút. Nhóm đã xác định điều kiện này cần kiểm. Công việc nào thuộc bước thiết kế ca kế tiếp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chọn lịch và người nhận, xác định thao tác chuyển lịch, điểm bắt đầu đo và kết quả mong đợi."
+        },
+        {
+          "id": "b",
+          "content": "Thống nhất với nghiệp vụ thế nào là người phụ trách mới và khi nào quy tắc được áp dụng."
+        },
+        {
+          "id": "c",
+          "content": "Tạo lịch và tài khoản giả lập theo mô tả ca, xác nhận chúng dùng được trên bản đã chọn."
+        },
+        {
+          "id": "d",
+          "content": "Chuyển lịch thật trong phiên thử, bấm giờ và ghi khi thông tin xuất hiện ở màn đích."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Thiết kế biến điều cần kiểm thành cách thực hiện và kỳ vọng cụ thể. Làm rõ quy tắc thuộc phân tích; tạo dữ liệu thuộc chuẩn bị; thao tác và đo thuộc thực thi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quy trình và hoạt động kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-process-activities/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Ba quyết định trước nút Chạy"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-05-q04",
+      "lessonId": "foundation-f01-test-process-activities",
+      "type": "SINGLE_CHOICE",
+      "content": "Ca kiểm bắt buộc có một đơn chỉ chứa hàng còn bảo hành và một đơn tương đương đã hết bảo hành. Ca đã ghi rõ thao tác và kết quả mong đợi. Việc nào đưa hai ca từ đã thiết kế sang sẵn sàng để chạy?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Xác nhận với nghiệp vụ rằng trạng thái bảo hành là điều kiện cần kiểm trong đợt này."
+        },
+        {
+          "id": "b",
+          "content": "Viết rõ kết quả mong đợi cho hai trạng thái ngay trong mô tả của từng ca."
+        },
+        {
+          "id": "c",
+          "content": "Tạo hai đơn theo mô tả, đối chiếu ngày bảo hành và xác nhận đúng bản đang mở."
+        },
+        {
+          "id": "d",
+          "content": "Chạy từng ca với hai đơn và ghi phản hồi của hệ thống so với kết quả mong đợi."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Chuẩn bị triển khai kiểm thử tạo dữ liệu dùng được và xác nhận thiết lập. Viết kết quả mong đợi chưa làm hai đơn xuất hiện; thực thi là bước sử dụng hai đơn để quan sát phần mềm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quy trình và hoạt động kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-process-activities/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Ba quyết định trước nút Chạy"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-05-q05",
+      "lessonId": "foundation-f01-test-process-activities",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Phiên sáng dự kiến chạy hai ca trước 11:00. Lúc 10:00 nhóm xác nhận dữ liệu ca thứ hai chưa sẵn; người điều phối dời ca đó sang chiều. Tester chạy ca thứ nhất và ghi kết quả. Nhận định nào đúng? Chọn tất cả phương án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đối chiếu tình trạng thiếu dữ liệu với lịch là theo dõi kiểm thử."
+        },
+        {
+          "id": "b",
+          "content": "Dời ca sang buổi chiều vẫn chỉ là theo dõi vì chưa có kết quả của ca đó."
+        },
+        {
+          "id": "c",
+          "content": "Chạy ca thứ nhất và ghi kết quả là thực thi kiểm thử."
+        },
+        {
+          "id": "d",
+          "content": "Việc phát hiện thiếu dữ liệu tự nó là điều chỉnh, dù lịch chưa đổi."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "c"
+      ],
+      "explanation": "Theo dõi nhận ra sai lệch giữa kế hoạch và thực tế; dời phiên là hành động điều chỉnh. Chạy và ghi kết quả là thực thi, không tự biến thành điều chỉnh vì diễn ra sau khi đổi lịch.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quy trình và hoạt động kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-process-activities/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Kế hoạch gặp dữ liệu chưa sẵn"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-05-q06",
+      "lessonId": "foundation-f01-test-process-activities",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai ca kiểm hoàn phí đều đã có kỳ vọng. Trên đúng bản và thiết lập, ca hoàn một phần mong đợi 40.000 ₫ nhưng thấy 50.000 ₫. Ca hoàn toàn bộ chưa có giao dịch để chạy. Ghi thế nào vào kết quả thực thi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả hai ca không đạt: một ca trả sai số tiền, một ca không hoàn thành phiên kiểm."
+        },
+        {
+          "id": "b",
+          "content": "Ca hoàn một phần không đạt; ca hoàn toàn bộ chưa chạy nên chưa có kết quả thực thi."
+        },
+        {
+          "id": "c",
+          "content": "Ca hoàn một phần chờ kết luận đến khi biết nguyên nhân; ca hoàn toàn bộ không đạt."
+        },
+        {
+          "id": "d",
+          "content": "Ca hoàn một phần ghi nhận sai lệch nhưng chưa đánh giá; ca hoàn toàn bộ tạm ghi đạt."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Ca đã chạy ở đúng điều kiện có thể kết luận không đạt vì actual khác expected, dù chưa biết nguyên nhân. Thiếu dữ liệu cho ca còn lại là trạng thái chưa chạy, không phải kết quả của sản phẩm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quy trình và hoạt động kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-process-activities/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Kế hoạch gặp dữ liệu chưa sẵn"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-05-q07",
+      "lessonId": "foundation-f01-test-process-activities",
+      "type": "SINGLE_CHOICE",
+      "content": "Đã đến mốc kết thúc đợt kiểm màn trả đồ. Một sai lệch vẫn đang điều tra; một ca chưa chạy vì thiếu dữ liệu. Việc nào phù hợp với hoàn tất kiểm thử ở mốc này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ hai ca mở trong bảng việc và để kỳ sau tự xác định chứng cứ nào cần giữ."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ bàn giao lượt đã chạy; chuyển ca chưa chạy ra khỏi phần kết luận của đợt."
+        },
+        {
+          "id": "c",
+          "content": "Hoãn toàn bộ bàn giao đến khi có thể xác định nguyên nhân và chạy đủ hai ca."
+        },
+        {
+          "id": "d",
+          "content": "Tổng hợp sai lệch và phần chưa chạy, bàn giao chứng cứ rồi khôi phục thiết lập khi cần."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Hoàn tất ở mốc là tổng hợp, bàn giao, lưu phần còn mở và dọn môi trường khi cần. Không đợi mọi việc biến mất mới ghi giới hạn, cũng không phải quyết định phát hành.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quy trình và hoạt động kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-process-activities/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Kế hoạch gặp dữ liệu chưa sẵn"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-05-q08",
+      "lessonId": "foundation-f01-test-process-activities",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đã soạn ca đổi lịch. Nay nghiệp vụ đổi thời hạn 30 phút thành 15 phút; dữ liệu cho ca đổi muộn vẫn thiếu. Một ca ghi chú lịch không phụ thuộc thời hạn và đã sẵn sàng. Kế hoạch trước đó có kết quả ca đổi lịch theo bản quy tắc cũ. Cách xử lý nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ nguyên ca đổi lịch và đổi dữ liệu cho khớp mốc mới; hoãn ca ghi chú đến khi đủ dữ liệu."
+        },
+        {
+          "id": "b",
+          "content": "Xác nhận quy tắc mới, sửa ca bị ảnh hưởng; chạy phần độc lập, giữ kết quả cũ."
+        },
+        {
+          "id": "c",
+          "content": "Cập nhật kết quả mong đợi trong hồ sơ lượt cũ trước rồi dùng chính lượt đó đánh giá quy tắc mới."
+        },
+        {
+          "id": "d",
+          "content": "Quay về khâu lập kế hoạch cho cả đợt và chờ hoàn tất lại mọi ca trước khi tiếp tục."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Quy tắc thay đổi cần xem lại điều kiện và kỳ vọng rồi chuẩn bị lại phần bị ảnh hưởng. Phần độc lập có thể tiếp tục; kết quả theo phiên bản cũ vẫn là lịch sử, không được đổi căn cứ sau khi chạy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quy trình và hoạt động kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-process-activities/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Kế hoạch gặp dữ liệu chưa sẵn"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-05-q09",
+      "lessonId": "foundation-f01-test-process-activities",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai nhóm dùng chung môi trường và chỉ còn 30 phút trước khi gián đoạn. Kiểm số tiền hoàn dự kiến mất 25 phút; kiểm nhãn hiển thị dự kiến mất 15 phút. Đội đã thống nhất sai số tiền có hậu quả cao hơn. Nên bố trí thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Xếp lượt hoàn tiền vào phiên còn lại; ghi rõ nhãn chưa kiểm ở mốc này và hẹn phiên tiếp theo."
+        },
+        {
+          "id": "b",
+          "content": "Bắt đầu cả hai lượt rồi đổi qua lại để mỗi tính năng đều được tính đã kiểm một phần."
+        },
+        {
+          "id": "c",
+          "content": "Chạy lượt nhãn vì vừa một phiên ngắn; dời lại việc xét mức ưu tiên của lượt hoàn tiền."
+        },
+        {
+          "id": "d",
+          "content": "Giữ hai lượt theo lịch ban đầu; báo chung là môi trường giới hạn để người đọc tự suy phần đã kiểm."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Một môi trường và phiên ngắn làm thay đổi phạm vi trong mốc. Ưu tiên lượt có hậu quả cao theo căn cứ đã thống nhất, đồng thời giữ rõ phần chưa kiểm; bắt đầu không bằng có đủ chứng cứ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quy trình và hoạt động kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-process-activities/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Vì sao đội khác có thể làm khác?"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-05-q10",
+      "lessonId": "foundation-f01-test-process-activities",
+      "type": "SINGLE_CHOICE",
+      "content": "Trước khi lưu thay đổi ở màn bán, màn kho đang hiện trạng thái cũ. Theo quy tắc, màn kho phải thấy trạng thái mới trong vòng 2 phút kể từ lần lưu. Hai màn có thể được triển khai riêng. Nên ghi bằng chứng nào để đối chiếu quy tắc trên đúng phiên bản?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mã bản chạy ở màn bán, trạng thái ở hai màn và thời gian chụp ảnh màn kho."
+        },
+        {
+          "id": "b",
+          "content": "Giờ lưu màn bán, trạng thái thấy ở hai màn và mã bản chạy của màn kho."
+        },
+        {
+          "id": "c",
+          "content": "Mốc lưu, trạng thái màn kho đúng khi hết 2 phút và bản chạy của cả hai màn."
+        },
+        {
+          "id": "d",
+          "content": "Mã bản chạy của hai màn, trạng thái mới và thời gian mở phiên kiểm của cả đội."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Ghi mốc lưu rồi kiểm trạng thái ở màn kho tại mốc lưu cộng 2 phút, hoặc ghi thời điểm thấy trạng thái mới nếu quan sát được trước hạn. Lưu bản chạy của cả hai màn để biết đã kiểm thiết lập nào. Giờ mở phiên hay một ảnh không gắn với thời hạn không đủ.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quy trình và hoạt động kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-process-activities/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Vì sao đội khác có thể làm khác?"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-05-q11",
+      "lessonId": "foundation-f01-test-process-activities",
+      "type": "SINGLE_CHOICE",
+      "content": "Báo cáo phiên kiểm chỉ ghi “1 không đạt, 1 chưa chạy”. Người quyết định cần biết việc hoàn phí theo chính sách nào còn rủi ro trước khi bàn giao. Cách bổ sung nào phục vụ quyết định đó?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thêm tổng số lượt dự kiến để người đọc tự suy hai lượt thuộc quy tắc nào."
+        },
+        {
+          "id": "b",
+          "content": "Đổi nhãn “chưa chạy” thành “không đạt” để cả hai việc tồn có chung một chỉ số."
+        },
+        {
+          "id": "c",
+          "content": "Đưa danh sách thao tác đã thử vào phụ lục, giữ nguyên bản tóm tắt theo số lượt."
+        },
+        {
+          "id": "d",
+          "content": "Gắn từng lượt với chính sách tương ứng, nêu sai lệch đã thấy và chứng cứ còn thiếu."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Mục đích báo cáo là hỗ trợ quyết định theo quy tắc và rủi ro. Cho biết quy tắc nào bị sai và quy tắc nào chưa có chứng cứ có ích hơn tổng số lượt; hai trạng thái không thay thế nhau.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quy trình và hoạt động kiểm thử",
+          "url": "/learn/foundation/fundamentals-of-testing/test-process-activities/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Vì sao đội khác có thể làm khác?"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

@@ -1,0 +1,543 @@
+[
+  {
+    "question": {
+      "id": "f01-03-q01",
+      "lessonId": "foundation-f01-errors-defects-failures-debugging",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiếu đặt phòng quy định tổng hiển thị bằng đúng tiền phòng nếu không có phụ phí. Trên bản K12 đúng phạm vi thử, đơn chỉ có 320.000 ₫ tiền phòng nhưng màn hình hiện 350.000 ₫. Bạn vẫn mở được phiếu. Nên phân loại trực tiếp điều vừa quan sát như thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sai sót khi đọc yêu cầu, vì người làm đã hiểu lệch tổng tiền."
+        },
+        {
+          "id": "b",
+          "content": "Khiếm khuyết của bảng phí, vì số chênh giống một phụ phí."
+        },
+        {
+          "id": "c",
+          "content": "Sự cố lúc chạy, vì tổng quan sát lệch tiêu chí áp dụng."
+        },
+        {
+          "id": "d",
+          "content": "Dấu hiệu cần biết vì sao lệch rồi mới gọi được là sự cố."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Điều kiện áp dụng đã được xác nhận và tổng hiển thị lệch yêu cầu. Đây là sự cố lúc chạy dù ứng dụng không sập; chưa xác định được chỗ sai hoặc ai đã làm gì.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1.2 và §1.2.3: Gỡ lỗi, sai sót, khiếm khuyết, sự cố",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-03-q02",
+      "lessonId": "foundation-f01-errors-defects-failures-debugging",
+      "type": "SINGLE_CHOICE",
+      "content": "Đơn thử phải thu 160.000 ₫. Hóa đơn trên bản cần kiểm hiện 168.000 ₫, không tách các dòng tiền. Sai tỷ lệ 5% và cộng nhầm một khoản cố định 8.000 ₫ đều tạo ra số đó. Chưa kiểm cấu hình hoặc chi tiết tính tiền. Báo cáo nào có căn cứ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có chênh 8.000 ₫; cả hai cách tính nêu trên đều phù hợp, chưa biết cơ chế thực tế."
+        },
+        {
+          "id": "b",
+          "content": "Có chênh 8.000 ₫ do sai tỷ lệ, vì 168.000 ₫ bằng 160.000 ₫ cộng 5%."
+        },
+        {
+          "id": "c",
+          "content": "Có chênh 8.000 ₫ do cộng khoản cố định, vì lấy tổng hiển thị trừ tiền phải thu được 8.000 ₫."
+        },
+        {
+          "id": "d",
+          "content": "Chưa ghi được sự cố vì chưa phân biệt được tỷ lệ sai và khoản cộng nhầm."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Phép tính chỉ cho hai giả thuyết cùng khớp một quan sát; chưa xác minh giả thuyết nào. Vẫn có thể ghi sự cố vì tổng quan sát đã khác kỳ vọng đã biết.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1.2 và §1.2.3: Gỡ lỗi, sai sót, khiếm khuyết, sự cố",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-03-q03",
+      "lessonId": "foundation-f01-errors-defects-failures-debugging",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc đã duyệt giữ chỗ trong 45 phút. Hồ sơ xác nhận người cấu hình nhìn nhầm dòng trong bảng hướng dẫn; cài đặt đã lưu là 30 phút. Cặp nào phân biệt đúng sai sót và khiếm khuyết?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sai sót: giữ chỗ 30 phút; khiếm khuyết: giữ chỗ 45 phút."
+        },
+        {
+          "id": "b",
+          "content": "Sai sót: giá trị 30 phút đã lưu; khiếm khuyết: hành động nhìn nhầm dòng."
+        },
+        {
+          "id": "c",
+          "content": "Sai sót: bảng có nhiều dòng; khiếm khuyết: thao tác nhập cấu hình."
+        },
+        {
+          "id": "d",
+          "content": "Sai sót: nhìn nhầm dòng; khiếm khuyết: cấu hình 30 phút trái quy tắc."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Sai sót là hành vi của con người; khiếm khuyết là phần sai còn lại trong sản phẩm công việc. Chưa cần chạy để đối chiếu giá trị cấu hình đã lưu với quy tắc.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1.2 và §1.2.3: Gỡ lỗi, sai sót, khiếm khuyết, sự cố",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-03-q04",
+      "lessonId": "foundation-f01-errors-defects-failures-debugging",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc hủy bàn là 40 phút. Điều tra xác nhận bản thử lưu mức 25 phút; chỉ đổi mức đó thành 40 thì kết quả đối chiếu đúng. Phiếu chuẩn bị đã dẫn người thao tác đến bảng nháp, và họ xác nhận dùng bảng ấy vì phiếu không chỉ cách nhận diện bảng đã duyệt. Kết luận nào giữ đúng các mức bằng chứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mức 25 là nguyên nhân gốc; không cần xét cách chọn bảng vì đổi mức đã làm kết quả đúng."
+        },
+        {
+          "id": "b",
+          "content": "Mức 25 là khiếm khuyết; việc phiếu dẫn đến bảng nháp là yếu tố dẫn tới sai sót đã có căn cứ."
+        },
+        {
+          "id": "c",
+          "content": "Cách phiếu dẫn đến bảng nháp là sự cố lúc chạy; mức 25 mới chỉ là giả thuyết về khiếm khuyết."
+        },
+        {
+          "id": "d",
+          "content": "Mức 25 là sai sót con người; lượt đổi riêng mức đó xác định toàn bộ nguyên nhân của vụ việc."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Khiếm khuyết trực tiếp là mức lưu sai. Lượt đổi một biến củng cố liên hệ giữa mức sai và hành vi; hồ sơ về phiếu và lời xác nhận mới cho căn cứ về yếu tố dẫn tới chọn nhầm. Chưa nói đó là toàn bộ nguyên nhân.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1.2 và §1.2.3: Gỡ lỗi, sai sót, khiếm khuyết, sự cố",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-03-q05",
+      "lessonId": "foundation-f01-errors-defects-failures-debugging",
+      "type": "SINGLE_CHOICE",
+      "content": "Đã xác minh cấu hình tính phí bọc quà là 12.000 ₫ thay vì 8.000 ₫ theo yêu cầu. Đơn không chọn bọc quà hiện đúng tổng vì không đọc cấu hình phí bọc quà. Kết quả đơn này cho biết gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cấu hình phí bọc quà không còn là khiếm khuyết trên bản vừa thử."
+        },
+        {
+          "id": "b",
+          "content": "Cấu hình sai đã được cân lại khi phần mềm tính tổng đơn thường."
+        },
+        {
+          "id": "c",
+          "content": "Lượt này không đi qua cấu hình sai; tổng đúng phù hợp điều đó."
+        },
+        {
+          "id": "d",
+          "content": "Lượt này đã kiểm cả quy tắc phí bọc quà vì có đối chiếu tổng đơn."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Một khiếm khuyết chỉ có thể biểu hiện thành sự cố khi điều kiện chạy đụng tới nó và ảnh hưởng hành vi. Đơn không bọc quà không cung cấp bằng chứng sửa mức phí bọc quà.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1.2 và §1.2.3: Gỡ lỗi, sai sót, khiếm khuyết, sự cố",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-03-q06",
+      "lessonId": "foundation-f01-errors-defects-failures-debugging",
+      "type": "SINGLE_CHOICE",
+      "content": "Tiêu chí xuất phiếu yêu cầu tải được tệp ngay cả khi trình duyệt chặn cửa sổ bật lên. Đội chạy hai lượt có cùng trạng thái ban đầu, build, trình duyệt, dữ liệu và thao tác; chỉ đổi cài đặt chặn cửa sổ. Khi tắt chặn, tệp tải được. Khi bật chặn, thao tác xuất kết thúc mà không có tệp tải về. Nên ghi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cài đặt chặn cửa sổ là nguyên nhân gốc, nên không cần điều tra phần xuất phiếu."
+        },
+        {
+          "id": "b",
+          "content": "Lượt bật chặn không dùng để đối chiếu được vì thao tác xuất phải có quyền mở cửa sổ."
+        },
+        {
+          "id": "c",
+          "content": "Chỉ ghi hai lượt khác nhau; phải tìm được khiếm khuyết rồi mới nói tiêu chí bị vi phạm."
+        },
+        {
+          "id": "d",
+          "content": "Lượt bật chặn vi phạm tiêu chí; chưa rõ khiếm khuyết ở đâu hoặc nguyên nhân chính xác."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Chặn cửa sổ là một điều kiện được tiêu chí yêu cầu hỗ trợ, nên không tải được tệp trong lượt đó là sự cố lúc chạy. So hai lượt cho thấy sự cố xuất hiện trong điều kiện nào, nhưng không xác định chính xác phần nào xử lý sai hoặc vì sao.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1.2 và §1.2.3: Gỡ lỗi, sai sót, khiếm khuyết, sự cố",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-03-q07",
+      "lessonId": "foundation-f01-errors-defects-failures-debugging",
+      "type": "SINGLE_CHOICE",
+      "content": "Tủ đồ phải hiển thị mã nhận trong vòng 90 giây sau khi tạo phiếu. Ảnh chụp ở giây 25 chưa thấy mã; ảnh không ghi màn hình đang dùng bản nào. Người khác hỏi đã quá hạn chưa. Nên làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Xác minh bản đang kiểm và mốc tạo phiếu; quan sát đủ 90 giây trong điều kiện yêu cầu."
+        },
+        {
+          "id": "b",
+          "content": "Đợi đủ 90 giây trên màn hình hiện tại; không cần đối chiếu bản vì ảnh đã có mốc."
+        },
+        {
+          "id": "c",
+          "content": "Xác minh đúng bản; nếu lại thiếu mã ở giây 25 thì ghi là quá hạn."
+        },
+        {
+          "id": "d",
+          "content": "Đo kết nối thêm một lần; dùng kết quả đó để xác định mã có được hiển thị đúng hạn không."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Giây 25 vẫn nằm trong cửa sổ được phép và chưa xác nhận bản trên ảnh là bản cần thử. Cần cả đúng bản lẫn quan sát tới hạn, thay vì biến ảnh sớm hoặc đo mạng thành bằng chứng quá hạn.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1.2 và §1.2.3: Gỡ lỗi, sai sót, khiếm khuyết, sự cố",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-03-q08",
+      "lessonId": "foundation-f01-errors-defects-failures-debugging",
+      "type": "SINGLE_CHOICE",
+      "content": "Chưa có bản chạy. Khi soát hai điều khoản đã duyệt, bạn thấy cùng một tình huống vừa bị cấm đổi tên người nhận vừa được phép đổi tên. Bạn ghi lại mâu thuẫn nhưng chưa sửa điều khoản. Bạn vừa làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Gỡ lỗi: đã xác định nguyên nhân khiến ứng dụng từ chối đổi tên."
+        },
+        {
+          "id": "b",
+          "content": "Thực thi kiểm thử: đã quan sát phần mềm cho hai kết quả trái nhau."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm thử tĩnh: phát hiện khiếm khuyết ngay trong tài liệu."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm thử xác nhận: đã kiểm lại việc sửa quy tắc đổi tên."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Hai điều khoản mâu thuẫn là khiếm khuyết quan sát trực tiếp trong tài liệu. Phát hiện và ghi nhận không phải sửa tài liệu, cũng không phải quan sát sự cố lúc chạy.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1.2 và §1.2.3: Gỡ lỗi, sai sót, khiếm khuyết, sự cố",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-03-q09",
+      "lessonId": "foundation-f01-errors-defects-failures-debugging",
+      "type": "SINGLE_CHOICE",
+      "content": "Lần đầu, Phúc áp tiêu chí đã duyệt và ghi màn thanh toán tính sai phí. Sau đó chính Phúc tái hiện để khoanh vùng, tìm thấy cài đặt sai và sửa nó. Cách phân loại nào đúng theo mục đích?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả hai là gỡ lỗi vì cùng dùng một tình huống sai phí."
+        },
+        {
+          "id": "b",
+          "content": "Lần đầu là kiểm thử; lượt tái hiện để tìm và sửa là gỡ lỗi."
+        },
+        {
+          "id": "c",
+          "content": "Lần đầu là gỡ lỗi; phần tìm và sửa là kiểm thử xác nhận."
+        },
+        {
+          "id": "d",
+          "content": "Cả hai là kiểm thử vì cùng một người thực hiện trên cùng tính năng."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Đánh giá hành vi theo tiêu chí làm lộ sự cố. Tái hiện để chẩn đoán và sửa thuộc gỡ lỗi. Cùng người hay cùng thao tác không làm hai mục đích trở thành một.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.1.2 và §1.2.3: Gỡ lỗi, sai sót, khiếm khuyết, sự cố",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=16",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-03-q10",
+      "lessonId": "foundation-f01-errors-defects-failures-debugging",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội đổi riêng mức phí trong môi trường điều tra và tổng trở về đúng. Sau đó có build K18 chứa bản sửa chính thức, nhưng các lượt K18 mới chỉ mở được trang thanh toán. Bằng chứng nào còn thiếu để xác nhận vấn đề gốc đã hết?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chạy lại ca tính phí từng sai trên K18, giữ điều kiện gốc và so tổng với kỳ vọng."
+        },
+        {
+          "id": "b",
+          "content": "Chạy lại ca tính phí từng sai ở môi trường điều tra, rồi đính kèm lượt đó vào báo cáo K18."
+        },
+        {
+          "id": "c",
+          "content": "Chạy trên K18 một giao dịch không phát sinh khoản phí đã được sửa."
+        },
+        {
+          "id": "d",
+          "content": "So mức phí ghi trong tài liệu với số dùng ở lượt điều tra trước K18."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Lượt đổi riêng một biến giúp chẩn đoán, nhưng không chứng minh build chứa sửa xử lý đúng trường hợp gốc. Trên K18, chỉ mở trang hoặc dùng một ca không đụng khoản phí đó chưa đủ để xác nhận.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.3: Kiểm thử xác nhận và hồi quy",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=30",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-03-q11",
+      "lessonId": "foundation-f01-errors-defects-failures-debugging",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội sửa bản phần mềm vì đơn giao buổi tối từng tính 22.000 ₫ phí thay vì 15.000 ₫. Luồng giao ban ngày có quy tắc phí riêng ở cùng khu vực logic. Cặp lượt chạy nào vừa kiểm lỗi gốc, vừa tìm ảnh hưởng phụ ở luồng ban ngày?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đơn buổi tối trên bản cũ; đơn ban ngày trên bản sửa."
+        },
+        {
+          "id": "b",
+          "content": "Đơn ban ngày trên bản sửa; đơn ban ngày với địa chỉ khác."
+        },
+        {
+          "id": "c",
+          "content": "Đơn buổi tối trên bản sửa; đơn buổi tối với địa chỉ khác."
+        },
+        {
+          "id": "d",
+          "content": "Đơn buổi tối trên bản sửa; đơn ban ngày trên bản sửa."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Đơn buổi tối trong điều kiện từng sai là kiểm thử xác nhận. Đơn ban ngày hỏi thay đổi có làm sai hành vi liên quan từng hoạt động không, nên phục vụ kiểm thử hồi quy.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.3: Kiểm thử xác nhận và hồi quy",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=30",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f01-03-q12",
+      "lessonId": "foundation-f01-errors-defects-failures-debugging",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Bản K19 đã sửa tính phí đổi lịch. Trên K19, ca đổi lịch từng tính sai phí cho kết quả đúng khi lặp lại đúng dữ liệu. Ca hủy lịch dùng chung phần tính phí và trước đó không báo sai; ca này cũng đạt trên K19. Chưa chạy ca đổi người nhận. Chọn tất cả kết luận có căn cứ.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ca đổi người nhận có thể ghi đạt vì cùng thuộc luồng cập nhật lịch."
+        },
+        {
+          "id": "b",
+          "content": "Ca đổi lịch vừa chạy cho bằng chứng vấn đề gốc đã hết trong điều kiện đó."
+        },
+        {
+          "id": "c",
+          "content": "Ca hủy lịch phải ghi là kiểm thử xác nhận vì được chạy trên build đã sửa."
+        },
+        {
+          "id": "d",
+          "content": "Ca hủy lịch đã có bằng chứng hồi quy trong điều kiện vừa chạy."
+        }
+      ],
+      "correctAnswers": [
+        "b",
+        "d"
+      ],
+      "explanation": "Lượt lặp vấn đề gốc trả lời câu hỏi xác nhận; lượt hủy hỏi về tác động phụ ở đường khác. Chưa chạy đổi người nhận thì chưa có kết quả cho đường đó, dù gần nhau.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.3: Kiểm thử xác nhận và hồi quy",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=30",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
