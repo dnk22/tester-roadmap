@@ -8,7 +8,7 @@
 
 ## Resume / next action
 
-Implement the three automatic DEV lanes on `engineering/content-publish-auto-update-01`; preserve existing provenance, writer locks and plan/apply gates. Verify offline and against the real disposable DB fixture, then obtain independent review and exact CI before handing off the separate PR. No live publish or self-merge.
+Await PO merge of the separate tool-only [PR #87](https://github.com/dnk22/tester-roadmap/pull/87). After merge verify the actual protected workflow skips the tooling-only push before any DEV write. No manual dispatch, hosted write or self-merge.
 
 ## Checkpoints and verification
 
@@ -17,3 +17,5 @@ Admission prepared 2026-12-21 ICT. PR #86 and #85 merged, exact baseline `c7757b
 Admission released 2026-12-21 ICT: PO confirms completed F01 DEV apply. Architect read-only query of DEV project `chqshdbntttxzrahlcma` independently observed exact source `c7757b6c8b8c07062a1d5512c44bd01b3f82dc2b`, digest `2eec31fdc6c18194725042018693689046e3f44d3a21c10809ec798fa3a80814`, question bank revision 12, lesson `foundation-f01-testware-traceability` v2 and all seven expected questions v2. No further import required for admission. This establishes DB state, not browser acceptance; Mít completes requested F01 lesson/quiz/practice retest and reconciles the two prior task statuses/evidence before claiming this task. No scope reapproval.
 
 Claimed by Mít on 2026-12-21 ICT on verified dev `2468c9177582dbd3f328f0021083b62c48ee0e70`, approved spec v1.0 blob `9182574315d66479e772ad4488dc0efc8555f846`. Both prerequisite records are INTEGRATED in the same canonical index. Pinned F01 evidence verifies actual DEV revision 12 and hosted Guest/Account lesson/quiz/practice; PO completed the CLI apply, no pending transaction reported. No existing branch, matching PR or competing Dot task worker was observed. No source implementation or new hosted action in this checkpoint.
+
+Handoff 2026-12-21 ICT. Exact candidate `9192df065b4cfc03c5e26c9eb2c4f35d0dd7d278` on [PR #87](https://github.com/dnk22/tester-roadmap/pull/87): [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/50836815252) and [Database CI](https://github.com/dnk22/tester-roadmap/actions/runs/50836815345) passed. The [disposable browser/database job](https://github.com/dnk22/tester-roadmap/actions/runs/50836815345/job/156898388123) passed all three lanes, stale-plan rejection and no-op replay. Exact historical F01 rehearsal changed one lesson and seven questions; retained Account completion and quiz replay, rejected stale Guest version and accepted current Guest grading. Independent AR-08 (GPT-6.2 Sol Ultra) confirmed P2 closed (reject non-string plan receipt fields before apply), 11/11 orchestration tests. Targeted local tests 42/42. Vercel skipped this tool-only feature branch by design; no Hosted DEV write or deployment was requested.
