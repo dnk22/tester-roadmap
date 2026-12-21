@@ -319,29 +319,29 @@
       "id": "f01-03-q08",
       "lessonId": "foundation-f01-errors-defects-failures-debugging",
       "type": "SINGLE_CHOICE",
-      "content": "Chưa có bản chạy. Khi soát hai điều khoản đã duyệt, bạn thấy cùng một tình huống vừa bị cấm đổi tên người nhận vừa được phép đổi tên. Bạn ghi lại mâu thuẫn nhưng chưa sửa điều khoản. Bạn vừa làm gì?",
+      "content": "Khi soát đặc tả của form đổi ca, Huy thấy bảng quy tắc ghi bắt buộc nhập mã ca, nhưng bản thiết kế form ghi rõ được bỏ trống mã ca. Hai mô tả cùng hiệu lực cho cùng thao tác và vai trò. Huy ghi lại hai vị trí; chưa sửa tài liệu và chưa có bản chạy. Kết luận nào có căn cứ?",
       "options": [
         {
           "id": "a",
-          "content": "Gỡ lỗi: đã xác định nguyên nhân khiến ứng dụng từ chối đổi tên."
+          "content": "Đã xác định nguyên nhân gốc là bản thiết kế form chưa được cập nhật theo bảng quy tắc."
         },
         {
           "id": "b",
-          "content": "Thực thi kiểm thử: đã quan sát phần mềm cho hai kết quả trái nhau."
+          "content": "Đã xác định bản thiết kế form là phần sai vì bảng quy tắc ghi trường này bắt buộc."
         },
         {
           "id": "c",
-          "content": "Kiểm thử tĩnh: phát hiện khiếm khuyết ngay trong tài liệu."
+          "content": "Đã phát hiện một khiếm khuyết trong đặc tả bằng kiểm thử tĩnh."
         },
         {
           "id": "d",
-          "content": "Kiểm thử xác nhận: đã kiểm lại việc sửa quy tắc đổi tên."
+          "content": "Mới có câu hỏi làm rõ; phải đợi bản chạy mới có thể ghi nhận khiếm khuyết."
         }
       ],
       "correctAnswers": [
         "c"
       ],
-      "explanation": "Hai điều khoản mâu thuẫn là khiếm khuyết quan sát trực tiếp trong tài liệu. Phát hiện và ghi nhận không phải sửa tài liệu, cũng không phải quan sát sự cố lúc chạy.",
+      "explanation": "Hai mô tả đang có hiệu lực mâu thuẫn ngay trong tài liệu. Review có thể phát hiện và ghi nhận khiếm khuyết đó mà không cần tái hiện sự cố lúc chạy. Bằng chứng không chỉ ra quy tắc nào nên giữ, vì sao chúng mâu thuẫn hay phần mềm sẽ làm gì; ghi nhận cũng chưa phải sửa.",
       "difficulty": "beginner",
       "references": [
         {
@@ -355,7 +355,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -499,7 +499,7 @@
       "id": "f01-03-q12",
       "lessonId": "foundation-f01-errors-defects-failures-debugging",
       "type": "MULTIPLE_CHOICE",
-      "content": "Bản K19 đã sửa tính phí đổi lịch. Trên K19, ca đổi lịch từng tính sai phí cho kết quả đúng khi lặp lại đúng dữ liệu. Ca hủy lịch dùng chung phần tính phí và trước đó không báo sai; ca này cũng đạt trên K19. Chưa chạy ca đổi người nhận. Chọn tất cả kết luận có căn cứ.",
+      "content": "Bản K19 đã sửa lỗi tính phí khi đổi lịch. Ca đổi lịch từng sai trên K18 nay cho kết quả đúng khi chạy lại trên K19 với cùng dữ liệu và kỳ vọng. Ca hủy lịch dùng chung phần tính phí; ca này đã đạt trên K18 và vẫn đạt trên K19 với cùng dữ liệu và kỳ vọng. Chưa chạy ca đổi người nhận trên K19. Chọn tất cả kết luận có căn cứ.",
       "options": [
         {
           "id": "a",
@@ -536,7 +536,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   }

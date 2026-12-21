@@ -139,29 +139,29 @@
       "id": "f01-02-q04",
       "lessonId": "foundation-f01-software-quality-qa-qc",
       "type": "SINGLE_CHOICE",
-      "content": "Sau khi nghiệp vụ thống nhất mốc tính phí, Lan sửa riêng câu mô tả đang sai trong một yêu cầu đã được review. Lan không kiểm kết quả và không đổi quy trình. Hành động của Lan thuộc loại nào?",
+      "content": "Biểu phí đã chốt ghi 20.000 ₫. Trong buổi review, Minh phát hiện đặc tả vẫn ghi 25.000 ₫. Lan cập nhật con số trong đặc tả; checklist và phần mềm giữ nguyên. Xét riêng việc Lan làm, phân loại nào đúng?",
       "options": [
         {
           "id": "a",
-          "content": "Chỉnh một đặc tả theo quy tắc đã thống nhất."
+          "content": "Sửa một sản phẩm công việc cho khớp căn cứ đã chốt."
         },
         {
           "id": "b",
-          "content": "Đánh giá đặc tả để xem còn mâu thuẫn không."
+          "content": "Kiểm soát chất lượng bằng cách phát hiện điểm không khớp."
         },
         {
           "id": "c",
-          "content": "Cải tiến cách cả nhóm rà soát tiêu chí tính phí."
+          "content": "Đảm bảo chất lượng bằng cách đổi cách soạn đặc tả."
         },
         {
           "id": "d",
-          "content": "Sửa logic tính phí đang chạy trong phần mềm."
+          "content": "Kiểm soát chất lượng bằng cách kiểm lại bản đặc tả đã sửa."
         }
       ],
       "correctAnswers": [
         "a"
       ],
-      "explanation": "Lan thay đổi nội dung của một yêu cầu cụ thể. Đây là chỉnh đối tượng, khác với đọc để đánh giá, đổi cách xem xét lặp lại hay sửa logic trên bản chạy. Một lần sửa có ích không tự biến thành cải tiến quy trình.",
+      "explanation": "Việc Lan làm là sửa đặc tả. Việc phát hiện sai lệch khi review thuộc về Minh; kiểm lại đặc tả sau khi sửa sẽ là một lượt đánh giá khác. Thay một con số không đồng nghĩa với cải tiến quy trình soạn đặc tả.",
       "difficulty": "beginner",
       "references": [
         {
@@ -175,7 +175,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },

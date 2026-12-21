@@ -142,7 +142,7 @@
       "id": "f01-05-q04",
       "lessonId": "foundation-f01-test-process-activities",
       "type": "SINGLE_CHOICE",
-      "content": "Ca kiểm bắt buộc có một đơn chỉ chứa hàng còn bảo hành và một đơn tương đương đã hết bảo hành. Ca đã ghi rõ thao tác và kết quả mong đợi. Việc nào đưa hai ca từ đã thiết kế sang sẵn sàng để chạy?",
+      "content": "Hai ca kiểm đã có thao tác và kết quả mong đợi. Mỗi ca dùng một đơn chỉ chứa một món hàng; cùng loại hàng, nhưng món ở đơn thứ nhất còn bảo hành, món ở đơn thứ hai đã hết bảo hành. Việc nào đưa cả hai ca từ đã thiết kế sang sẵn sàng để chạy?",
       "options": [
         {
           "id": "a",
@@ -154,17 +154,17 @@
         },
         {
           "id": "c",
-          "content": "Tạo hai đơn theo mô tả, đối chiếu ngày bảo hành và xác nhận đúng bản đang mở."
+          "content": "Dựng hai đơn theo mô tả, kiểm tra trạng thái bảo hành từng món và đúng bản chạy."
         },
         {
           "id": "d",
-          "content": "Chạy từng ca với hai đơn và ghi phản hồi của hệ thống so với kết quả mong đợi."
+          "content": "Chạy từng ca trên đơn tương ứng và đối chiếu phản hồi với kết quả mong đợi."
         }
       ],
       "correctAnswers": [
         "c"
       ],
-      "explanation": "Chuẩn bị triển khai kiểm thử tạo dữ liệu dùng được và xác nhận thiết lập. Viết kết quả mong đợi chưa làm hai đơn xuất hiện; thực thi là bước sử dụng hai đơn để quan sát phần mềm.",
+      "explanation": "Ở khâu chuẩn bị triển khai, cần dựng đúng đơn cho từng ca và kiểm tra dữ liệu, thiết lập dùng được trên bản định kiểm. Viết lại kỳ vọng chưa tạo ra dữ liệu; dùng đơn để chạy ca và ghi phản hồi là thực thi kiểm thử.",
       "difficulty": "beginner",
       "references": [
         {
@@ -179,7 +179,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -419,29 +419,29 @@
       "id": "f01-05-q10",
       "lessonId": "foundation-f01-test-process-activities",
       "type": "SINGLE_CHOICE",
-      "content": "Trước khi lưu thay đổi ở màn bán, màn kho đang hiện trạng thái cũ. Theo quy tắc, màn kho phải thấy trạng thái mới trong vòng 2 phút kể từ lần lưu. Hai màn có thể được triển khai riêng. Nên ghi bằng chứng nào để đối chiếu quy tắc trên đúng phiên bản?",
+      "content": "Quy tắc: trạng thái mới của một đơn phải xuất hiện lần đầu trên màn kho trong 120 giây kể từ khi lưu đơn thành công ở màn bán, tính cả mốc cuối. Màn kho đang hiện trạng thái cũ trước khi lưu. Trạng thái mới có thể hiện rồi biến mất; hai màn có thể chạy hai bản khác nhau. Cần ghi bằng chứng thế nào để kết luận đạt hay không đạt trên đúng cặp bản chạy đã thử?",
       "options": [
         {
           "id": "a",
-          "content": "Mã bản chạy ở màn bán, trạng thái ở hai màn và thời gian chụp ảnh màn kho."
+          "content": "Ghi giờ lưu, mã đơn và bản chạy hai màn; chụp trạng thái màn kho trước khi lưu và đúng giây 120."
         },
         {
           "id": "b",
-          "content": "Giờ lưu màn bán, trạng thái thấy ở hai màn và mã bản chạy của màn kho."
+          "content": "Ghi giờ lưu, mã đơn và bản chạy hai màn; chụp trạng thái màn kho mỗi 30 giây đến hết hạn."
         },
         {
           "id": "c",
-          "content": "Mốc lưu, trạng thái màn kho đúng khi hết 2 phút và bản chạy của cả hai màn."
+          "content": "Ghi giờ lưu, mã đơn và bản chạy hai màn; theo dõi liên tục từ lúc lưu đến hết hạn để ghi khi thấy lần đầu hoặc xác nhận không thấy."
         },
         {
           "id": "d",
-          "content": "Mã bản chạy của hai màn, trạng thái mới và thời gian mở phiên kiểm của cả đội."
+          "content": "Ghi giờ lưu, mã đơn và bản chạy màn kho; theo dõi liên tục từ lúc lưu đến hết hạn để ghi khi thấy lần đầu hoặc xác nhận không thấy."
         }
       ],
       "correctAnswers": [
         "c"
       ],
-      "explanation": "Ghi mốc lưu rồi kiểm trạng thái ở màn kho tại mốc lưu cộng 2 phút, hoặc ghi thời điểm thấy trạng thái mới nếu quan sát được trước hạn. Lưu bản chạy của cả hai màn để biết đã kiểm thiết lập nào. Giờ mở phiên hay một ảnh không gắn với thời hạn không đủ.",
+      "explanation": "Ghi mốc lưu thành công và bản chạy của cả hai màn. Theo dõi đúng đơn, không bỏ khoảng nào đến hết giây 120, để ghi lúc đầu tiên thấy trạng thái mới hoặc xác nhận không thấy nó trong toàn cửa sổ. Một ảnh ở giây 120 chỉ cho biết trạng thái lúc chụp; cả chuỗi ảnh rời cũng có thể bỏ sót lần xuất hiện thoáng qua.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -456,7 +456,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },

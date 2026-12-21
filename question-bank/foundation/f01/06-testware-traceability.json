@@ -142,29 +142,29 @@
       "id": "f01-06-q04",
       "lessonId": "foundation-f01-testware-traceability",
       "type": "SINGLE_CHOICE",
-      "content": "Hồ sơ A ghi: chuẩn bị lịch thử P07; chạy ca đổi giờ; hoàn nguyên lịch; chạy ca hủy, rồi dọn dữ liệu. Hồ sơ B tên “Đổi và hủy lịch”, chỉ gom ca đổi và ca hủy, không quy định thứ tự. A và B khác nhau thế nào?",
+      "content": "Hồ sơ A hướng dẫn dựng lịch thử P07, chạy ca đổi giờ, hoàn nguyên rồi dọn dữ liệu. Hồ sơ B chọn A cùng hướng dẫn hủy lịch để chạy trong một phiên kiểm lịch hẹn. Thứ tự giữa hai hướng dẫn được ghi ở lịch chạy riêng. A và B khác nhau thế nào?",
       "options": [
         {
           "id": "c",
-          "content": "A là một điều kiện kiểm; B là nhật ký những thao tác đã xảy ra."
+          "content": "A là yêu cầu dữ liệu; B là danh mục vì không ghi thứ tự chạy."
         },
         {
           "id": "d",
-          "content": "A và B đều mô tả thứ tự thực thi, chỉ khác độ chi tiết từng bước."
+          "content": "A và B đều là thủ tục vì cùng được lập để chuẩn bị thực thi."
         },
         {
           "id": "a",
-          "content": "A là bộ ca có bốn mục; B là thủ tục vì tên đã nêu hai hành động."
+          "content": "A là bộ ca vì gồm nhiều bước; B là lịch chạy vì chọn hai hướng dẫn."
         },
         {
           "id": "b",
-          "content": "A quy định cách chuẩn bị và thứ tự chạy ca; B gom ca theo phạm vi."
+          "content": "A là thủ tục chạy ca; B là bộ ca tập hợp thủ tục cho phiên kiểm."
         }
       ],
       "correctAnswers": [
         "b"
       ],
-      "explanation": "A là thủ tục: sắp thứ tự thực hiện các ca, với bước chuẩn bị và dọn dẹp kèm theo. B là bộ ca. Liệt kê ca trong bộ không tự quy định thứ tự chạy hay chứng minh đã chạy.",
+      "explanation": "A hướng dẫn chuẩn bị, chạy và dọn dẹp theo thứ tự. B tập hợp những thủ tục được chọn để chạy trong phiên cụ thể, chứ không chỉ liệt kê các ca đang quản lý. Trong ví dụ này, lịch chạy ghi thứ tự giữa các thủ tục; cả A và B chưa phải bằng chứng đã thực thi.",
       "difficulty": "beginner",
       "references": [
         {
@@ -179,7 +179,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },

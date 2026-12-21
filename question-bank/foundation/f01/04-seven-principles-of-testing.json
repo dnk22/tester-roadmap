@@ -455,7 +455,7 @@
       "id": "f01-04-q11",
       "lessonId": "foundation-f01-seven-principles-of-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Trước khi làm phần bàn giao trực, đội đã giải quyết mâu thuẫn về mốc bắt đầu tính giờ. Quy tắc đã duyệt: người nhận ca phải thấy thông báo trong 60 giây kể từ lúc bấm 'Bàn giao', kể cả ca có người thay. Trên bản chạy đầu tiên, người nhận ca thường thấy thông báo ở giây 35; chưa chạy ca có người thay. Việc nào cần làm tiếp và vì sao?",
+      "content": "Trước khi làm phần bàn giao trực, đội đã giải quyết mâu thuẫn về mốc bắt đầu tính giờ. Quy tắc đã duyệt: người nhận ca phải thấy thông báo trong 60 giây kể từ lúc bấm 'Bàn giao', kể cả ca có người thay. Đội chạy một lượt ca thường (không có người thay) trên bản chạy đầu tiên: người nhận thấy thông báo sau 35 giây. Chưa chạy ca có người thay. Việc nào cần làm tiếp và vì sao?",
       "options": [
         {
           "id": "a",
@@ -477,7 +477,7 @@
       "correctAnswers": [
         "b"
       ],
-      "explanation": "Làm rõ sớm bảo vệ các thiết kế và ca kiểm khỏi dùng hai mốc khác nhau. Kết quả 35 giây chỉ thuộc ca thường; khi bản đã chạy được, cần kiểm động ở đường thay người và đo đúng mốc đã duyệt.",
+      "explanation": "Làm rõ sớm bảo vệ các thiết kế và ca kiểm khỏi dùng hai mốc khác nhau. Kết quả 35 giây chỉ là bằng chứng của lượt không có người thay đã chạy, không cho biết các lượt khác thường mất bao lâu. Cần chạy ca có người thay và đo từ mốc bàn giao đã duyệt.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -491,7 +491,7 @@
         }
       ],
       "status": "published",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },

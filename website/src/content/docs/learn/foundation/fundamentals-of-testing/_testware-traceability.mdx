@@ -6,13 +6,13 @@ title: "Sản phẩm công việc kiểm thử và khả năng truy vết"
 description: "Đọc ngược kết quả về căn cứ và đọc xuôi yêu cầu thay đổi đến phần cần kiểm lại."
 order: 6
 moduleId: "foundation-f01"
-version: 1
+version: 2
 status: "published"
 locale: "vi"
 difficulty: "beginner"
 references:
-  - title: "ISTQB CTFL v4.0.1, Chương 1 (từ trang 20)"
-    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=20"
+  - title: "ISTQB CTFL v4.0.1, Chương 1 (từ trang 19)"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=19"
     provider: "ISTQB"
     type: "documentation"
     language: "en"
@@ -48,22 +48,22 @@ Từ AC-01 rút **điều kiện kiểm thử (test condition)** COND-01: tính 
 ### Những thứ giúp ca chạy và đọc lại
 
 - **Yêu cầu dữ liệu**: cần giỏ 200.000 không khoản khác, một mã còn và một mã hết hạn. **Dữ liệu kiểm thử (test data)**: giỏ giả lập đã nạp đúng và G10 còn hiệu lực, có thể dùng cho TC-01, không thay được mã hết hạn đang thiếu. Tương tự “cần môi trường có đúng build và quan sát tổng” là yêu cầu; phiên đã mở và đối chiếu B24 là thiết lập thực.
-- **Thủ tục (test procedure)** nêu thứ tự thực hiện ca và việc chuẩn bị, hoàn nguyên hoặc dọn dẹp kèm theo. Chẳng hạn: dựng giỏ sạch, chạy TC-01, đưa giỏ về trạng thái đầu rồi chạy TC-02 khi có mã hết hạn, sau đó dọn dữ liệu. Mở giỏ, áp G10 và ghi tổng là các bước bên trong TC-01. **Bộ ca (test suite)** “Mã giảm giá” tập hợp các ca cần quản lý; chỉ biết hai ca nằm trong bộ chưa cho biết sẽ chạy ca nào trước. **Test charter** định hướng phiên khám phá bằng mục tiêu/phạm vi, không cố định mọi bước.
+- **Thủ tục (test procedure)** nêu thứ tự thực hiện ca và việc chuẩn bị, hoàn nguyên hoặc dọn dẹp kèm theo. Chẳng hạn: dựng giỏ sạch, chạy TC-01, đưa giỏ về trạng thái đầu rồi chạy TC-02 khi có mã hết hạn, sau đó dọn dữ liệu. Mở giỏ, áp G10 và ghi tổng là các bước bên trong TC-01. **Bộ kiểm thử (test suite)** “Mã giảm giá” tập hợp các thủ tục đã chọn cho đợt kiểm, trong đó có thủ tục chạy TC-01 và TC-02. Danh mục có thể gom các ca theo chủ đề để dễ tìm mà chưa chọn chúng cho đợt chạy nào. Tên bộ không cho biết thứ tự, cách chuẩn bị hay ca nào đã chạy; xem thủ tục, lịch chạy và nhật ký tương ứng. **Test charter** định hướng phiên khám phá bằng mục tiêu/phạm vi, không cố định mọi bước.
 - **Nhật ký (test log)** lưu lượt B24 và 190.000 hiện trên màn; **kết quả (test result)** của lượt RUN-01 là Fail vì tổng quan sát khác kỳ vọng 180.000; **báo cáo (test report)** cho người nhận biết một Fail, một chưa chạy do thiếu mã và phần chưa có bằng chứng. Có thể nằm chung một hồ sơ nhưng trả lời câu hỏi khác nhau.
 
 **Sản phẩm công việc kiểm thử (testware)** là đầu ra do các hoạt động kiểm thử tạo, không chỉ danh sách ca và không phải mọi input; việc dùng AC có sẵn không tự biến nó thành testware.
 
-| Hoạt động              | Sản phẩm và công dụng                                                                                                      |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Lập kế hoạch           | Kế hoạch, lịch, rủi ro, tiêu chí sẵn sàng/kết thúc, thống nhất việc cần đạt.                                               |
-| Theo dõi và điều chỉnh | Tình trạng thật và quyết định đổi việc vì thiếu mã hết hạn.                                                                |
-| Phân tích              | Điều kiện ưu tiên và thiếu sót trong căn cứ, để biết kiểm hoặc làm rõ gì.                                                  |
-| Thiết kế               | Ca, charter, mục đo bao phủ, yêu cầu dữ liệu/môi trường để biết cách kiểm.                                                 |
-| Chuẩn bị triển khai    | Thủ tục, bộ ca, dữ liệu đã dựng, lịch và thiết lập chạy được; có thể dành cho người chạy hoặc thể hiện trong phép tự động. |
-| Thực thi               | Log, kết quả và sai lệch, tách đã làm, đã thấy, kết luận.                                                                  |
-| Hoàn tất               | Báo cáo, hồ sơ bàn giao, phần mở và việc cải thiện.                                                                        |
+| Hoạt động              | Sản phẩm và công dụng                                                                                                            |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Lập kế hoạch           | Kế hoạch, lịch, rủi ro, tiêu chí sẵn sàng/kết thúc, thống nhất việc cần đạt.                                                     |
+| Theo dõi và điều chỉnh | Tình trạng thật và quyết định đổi việc vì thiếu mã hết hạn.                                                                      |
+| Phân tích              | Điều kiện ưu tiên và thiếu sót trong căn cứ, để biết kiểm hoặc làm rõ gì.                                                        |
+| Thiết kế               | Ca, charter, mục đo bao phủ, yêu cầu dữ liệu/môi trường để biết cách kiểm.                                                       |
+| Chuẩn bị triển khai    | Thủ tục, bộ kiểm thử, dữ liệu đã dựng, lịch và thiết lập chạy được; có thể dành cho người chạy hoặc thể hiện trong phép tự động. |
+| Thực thi               | Log, kết quả và sai lệch, tách đã làm, đã thấy, kết luận.                                                                        |
+| Hoàn tất               | Báo cáo, hồ sơ bàn giao, phần mở và việc cải thiện.                                                                              |
 
-App đặt phòng: “cần lịch đã có khách” là yêu cầu dữ liệu; lịch giả lập P07 đã tạo đúng trạng thái là dữ liệu sẵn (_fixture_). Thử đổi giờ trên P07 là thao tác trong ca đổi. Thủ tục có thể đặt ca đổi trước ca hủy, với bước hoàn nguyên lịch giữa hai ca. Bộ “Đổi và hủy lịch” chỉ cho biết các ca được gom cùng nhau. Có thể ghi cả bốn trong một chỗ, tên tệp không đổi mục đích.
+App đặt phòng: “cần lịch đã có khách” là yêu cầu dữ liệu; lịch giả lập P07 đã tạo đúng trạng thái là dữ liệu sẵn (_fixture_). Thử đổi giờ trên P07 là thao tác trong ca đổi. Thủ tục có thể đặt ca đổi trước ca hủy, với bước hoàn nguyên lịch giữa hai ca. Danh mục có thể liệt kê cả hai ca để dễ tìm. Bộ kiểm thử “Đổi và hủy lịch” của đợt này chọn thủ tục chạy chúng; muốn biết ca nào chạy trước và hoàn nguyên ở đâu, hãy mở thủ tục. Có thể ghi cả bốn trong một chỗ, tên tệp không đổi mục đích.
 
 ## Đọc ngược kết quả, đọc xuôi thay đổi
 
@@ -74,7 +74,9 @@ App đặt phòng: “cần lịch đã có khách” là yêu cầu dữ liệu
 | AC-01 v1: G10 hợp lệ giảm 10%; COND-01 mã hợp lệ | TC-01: 180.000 ₫. RUN-01, B24: 190.000 ₫, Fail; sai lệch OBS-01 |
 | AC-02 v1: hết hạn không giảm; COND-02 mã hết hạn | TC-02: 200.000 ₫. Chưa chạy vì thiếu mã, không có kết quả       |
 
-Đọc ngược từ OBS-01 tới RUN-01 để biết bản chạy và kết quả thực tế, tới TC-01 để biết thiết lập và kết quả mong đợi, về AC-01 v1 để biết vì sao so 180.000. Có thể ghi và báo OBS-01 ngay khi có sai lệch đủ căn cứ dù chưa biết nguyên nhân. Trong ví dụ này, BUG-01 là mã của khiếm khuyết cấu hình 5% được xác minh sau, nên chỉ bổ sung liên kết tới mã đó khi đã có bằng chứng. Liên kết không thay cho điều tra. Đọc xuôi khi **AC-01 v2** đổi mức giảm thành 15%: cùng giỏ giảm 30.000, kỳ vọng **170.000 ₫**. Rà lại điều kiện, ca kiểm thử, dữ liệu và bằng chứng cần có cho v2; giữ RUN-01 làm lịch sử B24/v1, không sửa kỳ vọng cũ. AC-02 không mặc nhiên thay đổi theo.
+Đọc ngược từ OBS-01 tới RUN-01 để biết bản chạy và kết quả thực tế, tới TC-01 để biết thiết lập và kết quả mong đợi, về AC-01 v1 để biết vì sao so 180.000. Có thể ghi và báo OBS-01 ngay khi có sai lệch đủ căn cứ dù chưa biết nguyên nhân. Tổng 190.000 ₫ khớp với giảm 5%, nhưng phép tính và một dòng cấu hình 5% đứng riêng chưa chứng minh B24 đã dùng dòng đó. Trong hồ sơ giả lập này, nhóm xác minh thêm: bản ghi tính tiền gắn đúng RUN-01 trên B24 xác nhận G10 đã lấy tỷ lệ 5% từ bản ghi cấu hình đó, giảm 10.000 ₫ trên giỏ 200.000 ₫. Đối chiếu với AC-01 v1, nhóm liên kết OBS-01 với khiếm khuyết cấu hình BUG-01. Liên kết không thay cho điều tra và không giải thích vì sao giá trị 5% đã được cấu hình.
+
+Đọc xuôi khi **AC-01 v2** đổi mức giảm thành 15%: cùng giỏ giảm 30.000, kỳ vọng **170.000 ₫**. Rà lại điều kiện, ca kiểm thử, dữ liệu và bằng chứng cần có cho v2; giữ RUN-01 làm lịch sử B24/v1, không sửa kỳ vọng cũ. AC-02 không mặc nhiên thay đổi theo.
 
 Một quy tắc có thể cần nhiều ca ở nhiều trạng thái. Một ca cũng có thể đánh giá nhiều quy tắc nếu thực sự kiểm từng tiêu chí được liên kết. Đừng nối chỉ vì cùng màn hình. Nếu quy tắc mới về quyền sửa lịch chưa có liên kết, chỉ biết hồ sơ thiếu liên kết hoặc bằng chứng cho phiên bản này, chưa biết ứng dụng sai hay chưa ai thử. Tìm căn cứ thật, đối chiếu ghi nhận đúng phiên bản, ghi khoảng trống.
 
@@ -128,7 +130,10 @@ Trong mỗi lượt đã chạy, phiếu hợp lệ, bắt đầu ở **Chờ ch
 
 ### Tự đối chiếu sau khi làm
 
-Hãy tự lần theo hồ sơ và viết lời bàn giao rồi mới đọc phần này.
+Hãy tự lần theo hồ sơ và viết lời bàn giao rồi mới mở phần này.
+
+<details>
+<summary>Xem lời giải tự đối chiếu</summary>
 
 **Giữ nguyên kết luận của lượt cũ.** `QS-11` thuộc `LUOT-11`, ca `CA-11` và điều kiện `DK-11` trên `LIB-21`. Theo `YC-TB v1`, quầy trống vẫn phải có đúng một thông báo. Sổ ghi đủ cửa sổ nhưng không thấy thông báo, nên lượt này **không đạt theo v1**. Việc v2 mong đợi không có thông báo ở nhánh quầy trống không thay kết luận cũ hay xác nhận hành vi của bản mới.
 
@@ -144,6 +149,8 @@ Nếu viết “không có thông báo” ở cả hai chỗ, hãy sửa để n
 > Một cách bàn giao: Trên `LIB-22` theo `YC-TB v2`, ca có quầy `CA-21` đạt trong lượt đã ghi: hộp kiểm thử có đúng một thông báo lúc chạm mốc 120 giây. Ca quầy trống `CA-22` mong đợi không có thông báo nhưng chưa chạy; lượt cũ `LIB-21/v1` không xác nhận hành vi hiện tại. Bước tiếp là chạy `CA-22` trên `LIB-22`, xác nhận quầy trống lúc phiếu chuyển sang Sẵn sàng nhận, rồi ghi thông báo của đúng phiếu trong hộp kiểm thử suốt cửa sổ, kể cả mốc 120 giây.
 
 Bạn có thể viết khác ví dụ hoặc dùng gạch đầu dòng nếu vẫn truy được căn cứ và bước kiểm tiếp giải quyết đúng khoảng trống. Nếu còn lẫn quy tắc, lượt chạy và kết quả, hãy quay lại hồ sơ, sửa phần truy vết rồi viết lại lời bàn giao.
+
+</details>
 
 <LearningBlock kind="takeaways" locale="vi" id="f01-06-takeaways">
 

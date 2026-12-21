@@ -31,7 +31,7 @@ references:
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
-Trong một lượt kiểm trên ứng dụng đặt lịch, người dùng chọn 09:00, và lịch lưu đúng 09:00. Nhưng màn hình mất 8 giây mới báo đã đặt xong. Đội đã thống nhất rằng trong môi trường và điều kiện mạng quy định, thời gian từ lúc bấm xác nhận đến khi thấy thông báo không được quá 3 giây. Cùng một lần lưu cho hai kết luận: chức năng lưu giờ đạt, thời gian phản hồi không đạt. Nếu chỉ ghi “Đặt lịch: đạt”, báo cáo sẽ che mất điều thứ hai.
+Trong một lượt kiểm trên ứng dụng đặt lịch, người dùng chọn 09:00. Từ lúc bấm xác nhận đến khi thấy thông báo “Đã đặt lịch” mất 8 giây. Khi mở lại chi tiết đúng mã lịch, bản ghi vẫn hiển thị 09:00. Đội đã thống nhất: trong môi trường kiểm thử và điều kiện mạng quy định, khoảng thời gian từ khi bấm xác nhận đến khi thấy thông báo phải **không quá 3 giây**. Đúng 3,0 giây vẫn đạt tiêu chí thời gian. Lượt này lưu đúng giờ nhưng phản hồi chậm; nếu chỉ ghi “Đặt lịch: đạt”, báo cáo sẽ che mất điều thứ hai.
 
 <LearningBlock kind="objectives" locale="vi" id="f01-02-objectives">
 
@@ -45,7 +45,7 @@ Trong một lượt kiểm trên ứng dụng đặt lịch, người dùng ch�
 
 **Chất lượng (quality)** nói đến mức độ đáp ứng các yêu cầu và nhu cầu có liên quan. Với phần mềm đặt lịch, lưu giờ người dùng đã chọn là một mặt; phản hồi đủ nhanh trong điều kiện đã nêu là mặt khác. Giao diện cũng có thể khó dùng nếu người dùng không phân biệt được “đang lưu” với “đã đặt xong”. Và nếu cùng thao tác trong cùng điều kiện khi được khi không, có lý do để xem xét độ tin cậy. Một mặt đạt không nói thay cho mặt khác. Ngược lại, quan sát 8 giây ở lượt trên chỉ cho thấy ngưỡng tối đa 3 giây không đạt **trong lượt đó**. Nó không cho biết lượt nào cũng chậm, phần nào gây chậm hay giao diện có dễ dùng hay không.
 
-Khi ghi kết quả, hãy giữ nguyên câu hỏi mà bằng chứng trả lời. “Đã lưu 09:00” trả lời phần chức năng. “Hiện xác nhận sau 8 giây, so với ngưỡng tối đa 3 giây trong điều kiện đã thống nhất” trả lời phần thời gian. Nhờ tách hai tiêu chí, người đọc biết chính xác phần nào cần chú ý thay vì phải diễn giải một nhãn đạt hoặc không đạt cho cả tính năng.
+Khi ghi kết quả, hãy giữ nguyên câu hỏi mà bằng chứng trả lời. “Mở lại chi tiết đúng mã lịch, vẫn thấy 09:00” là bằng chứng cho phần chức năng, không chỉ là tin vào thông báo thành công. “Hiện xác nhận sau 8 giây, so với ngưỡng không quá 3 giây trong điều kiện đã thống nhất” trả lời phần thời gian. Nhờ tách hai tiêu chí, người đọc biết chính xác phần nào cần chú ý thay vì phải diễn giải một nhãn đạt hoặc không đạt cho cả tính năng.
 
 ## Đánh giá một sản phẩm công việc, hay cải tiến cách làm?
 
@@ -61,7 +61,7 @@ Khi ghi kết quả, hãy giữ nguyên câu hỏi mà bằng chứng trả lờ
 
 **Cải tiến cách làm:** Thống nhất rằng các story mà thời gian phản hồi có ý nghĩa phải nêu ngưỡng đo được và điều kiện đo; kiểm xem các buổi review sau có áp dụng quy ước không. Cải tiến và theo dõi cách đội soạn, xem xét yêu cầu trong tương lai. **Phân loại:** QA: phòng ngừa thiếu sót lặp lại.
 
-Quy ước có ích vì lần sau cả người viết yêu cầu và người kiểm đều biết cần thống nhất mốc đo, điều kiện và ngưỡng trước khi kết luận. Nó giảm nguy cơ một tính năng được gửi đi với tiêu chí mơ hồ. Nhưng quy ước đã được làm đúng cũng không chứng minh bản chạy dưới 3 giây; vẫn cần đo hành vi thực tế. Chiều ngược lại cũng quan trọng: kết quả kiểm có thể vừa dẫn đến việc sửa một yêu cầu hoặc một phần mềm, vừa cung cấp dấu hiệu để đội xem lại cách làm.
+Quy ước có ích vì lần sau cả người viết yêu cầu và người kiểm đều biết cần thống nhất mốc đo, điều kiện và ngưỡng trước khi kết luận. Nó giảm nguy cơ một tính năng được gửi đi với tiêu chí mơ hồ. Nhưng quy ước đã được làm đúng cũng không chứng minh bản chạy phản hồi không quá 3 giây; vẫn cần đo hành vi thực tế. Chiều ngược lại cũng quan trọng: kết quả kiểm có thể vừa dẫn đến việc sửa một yêu cầu hoặc một phần mềm, vừa cung cấp dấu hiệu để đội xem lại cách làm.
 
 ### Nhìn vòng phản hồi ở một rule giảm giá
 
