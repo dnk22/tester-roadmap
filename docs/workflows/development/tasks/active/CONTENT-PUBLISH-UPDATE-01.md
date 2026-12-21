@@ -8,8 +8,10 @@
 
 ## Resume / next action
 
-Verify safe handoff from parked F01 source PR, claim this task, inspect actual publisher/SQL/workflow contracts and implement pinned scope. Verify in disposable stack with exact F01 mixed delta and negative tests. Provide the support PR and reviewed runbook; hand off IN_REVIEW, wait for PO merge. Then reconcile integrated support and refresh #85; no live mixed update or #85 merge until specific exact cutover authorization.
+Claimed by Mít at verified dev `ddd00b7f9dc932ed326b63027215c5744a341d4f`; branch `engineering/content-publish-update-01`. Inspect actual publisher/SQL/workflow contracts and implement pinned scope. Verify in disposable stack with exact F01 mixed delta and negative tests. Provide the support PR and reviewed runbook; hand off IN_REVIEW, wait for PO merge. Then reconcile integrated support and refresh #85; no live mixed update or #85 merge until specific exact cutover authorization.
 
 ## Checkpoints and verification
 
 Admission only — 2026-12-21 ICT. Observed dev `32a5f81999cdd2acf205fb180fe65e5c2a40b61c`; listed dependencies INTEGRATED; #85 Draft, source review and prior exact CI recorded PASS; existing automatic import rejects mixed drift (`PUBLICATION_UNRELATED_BANK_DRIFT`) in recorded offline reproduction. Read-only DEV observation and exact digest/version evidence are in pinned scope. No matching new task branch or PR observed at admission; this is not verification of live worker inactivity. Implementation, new CI, disposable-stack verification and live cutover are NOT_RUN. No agent launch or deployment/DB write by Architect.
+
+Claim: 2026-12-21 16:12 ICT. Pinned v1.0 blob and all four integrated dependencies verified at the claim base; PR #85 remains Draft. No corresponding branch, PR or active competing writer was found. Source only; no deployment, hosted write, or cutover approved.
