@@ -40,7 +40,7 @@
           "description": "190.000 ₫ là đúng hay sai?"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -86,7 +86,7 @@
           "description": "190.000 ₫ là đúng hay sai?"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -132,7 +132,7 @@
           "description": "Những thứ giúp ca chạy và đọc lại"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -178,7 +178,7 @@
           "description": "Những thứ giúp ca chạy và đọc lại"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -225,7 +225,7 @@
           "description": "Những thứ giúp ca chạy và đọc lại"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -271,7 +271,7 @@
           "description": "Những thứ giúp ca chạy và đọc lại"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -317,7 +317,7 @@
           "description": "Đọc ngược kết quả, đọc xuôi thay đổi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -363,7 +363,7 @@
           "description": "Đọc ngược kết quả, đọc xuôi thay đổi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -409,7 +409,7 @@
           "description": "Có liên kết, đã chạy và đạt không phải một số"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -455,7 +455,7 @@
           "description": "Có liên kết, đã chạy và đạt không phải một số"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -501,7 +501,7 @@
           "description": "Đọc ngược kết quả, đọc xuôi thay đổi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -547,7 +547,7 @@
           "description": "Đọc ngược kết quả, đọc xuôi thay đổi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }

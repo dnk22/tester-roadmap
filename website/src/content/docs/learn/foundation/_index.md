@@ -5,7 +5,7 @@ slug: "foundation"
 title: "Kiến thức nền tảng kiểm thử"
 description: "Học cách đánh giá chất lượng phần mềm và dùng bằng chứng để đưa ra kết luận có giới hạn."
 order: 2
-status: "draft"
+status: "published"
 locale: "vi"
 group: "foundational-knowledge"
 ---
