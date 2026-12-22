@@ -9,7 +9,7 @@
 ```
 <!-- /docs-graph -->
 
-PO-approved 2026-12-17 ICT — PP v1.0 standing standard for separately admitted Practice work. Read [PP index](README.md) and the actual approved scope. No new task, dependency, schema, engine, hosted mutation or release authority.
+Standing standard for admitted Practice work. Read [PP index](README.md) and the actual approved scope. No new task, dependency, schema, engine, hosted mutation or release authority.
 
 ## Shared knowledge and analysis
 
@@ -29,8 +29,5 @@ Reuse the four approved [CA-04](../../engineering/modules/practice/practice-arch
 
 Record pinned knowledge/related lesson scope, target skill(s), objective, concrete task, observable outcome/artifact, audience/prerequisites, guidance level, candidate family or alternative, proposed assessment and material gaps/limitations. Initial PP-01 blueprint refined by PP-02–04; no new data fields or mandatory per-exercise file. System Observation illustrates a cross-lesson documentation task, not a required form, classification change or retrofit.
 
-## PO-approved Module Delivery v2.0 — 2026-12-17 ICT
-
-[One module, one PR](../module-delivery/content-module-delivery-workflow-v2.0.md), approved immutable blob `1082239a8c950e6969c184d23ebbd7b70126af2c`, governs N02 and future explicitly admitted modules. It supersedes previous separate Lesson/Quiz/Practice parent/branch/PR and mandatory prior Practice specification wording for new module delivery only. One module parent, one branch, one content PR by default; CP/QP/PP internal workstreams, verified shared knowledge, independent non-author QA/review, exact candidate CI and explicit PO merge. PP-01 independently decides Practice need/count/form (none, one, several, inline, external); Mít reviews rationale internally, no routine per-exercise PO approval; explicit PO requirements and material scope/architecture/dependency/component approval gates remain. No mandatory Practice, separate workstream merge or child PR. Broad-impact shared change only via separately approved exception. DEV publication retains separate operational gates and minimal reviewed source activation PR only if actually required. No automatic hosted authority, pipeline activation, PROD, new scheduler or N01 retrofit. Historical approvals and existing active claims preserved.
-
-Autonomous Practice Discovery: every admitted module evaluates knowledge → skill → observable outcome; choose suitable activity and justify none if not valuable. PO ideas are illustrative unless explicitly binding. PP-01/02 independent AR-06 review suffices for ordinary scope; PP-03–08 apply to selected activities as relevant. No hidden scope expansion or artificial exercises. Review with final module candidate; existing assessment, sandbox, security and optional-practice contracts unchanged.
+## Practice selection and admission
+Apply [Practice workflow](workflow.md) PP-01/02 and [Module Delivery](../../workflows/module-delivery/content-module-delivery-workflow-v2.0.md). Every admitted module analyzes skill outcomes, selects appropriate none/one/several, inline/external/standalone activity and records rationale. Independent AR-06 verifies selection and design; AR-07 verifies technical feasibility as applicable. PO ideas are illustrative unless expressly binding; no routine per-exercise approval or artificial exercise. Material scope/architecture/dependency/component changes still require actual approval.

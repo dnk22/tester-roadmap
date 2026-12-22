@@ -13,7 +13,7 @@ Date: 2026-12-12. PO approved INT01–INT16. Design only; CONTENT-ARCH remains D
 
 ## 1. Learning experience
 
-Read – Observe – Interact: interleave explanations, examples, visuals and meaningful interactive content immediately beside the concept. Interactions serve a specific objective. For newly admitted or expressly refined substantive lessons, [CP-QG04](../../../workflows/cp/lesson-presentation-standard.md) requires an embedded learner decision/action with feedback beside the concept, not a separate progress gate or simulator quota. A native predict-and-reveal may provide concealed feedback; use a functioning model when exploration materially aids understanding. Lesson prose and static explanation remain sufficient if JavaScript is unavailable. Clearly distinguish synthetic simulations from real system observations. Learner copy uses approved product language, never technical demo/engine labels.
+Read – Observe – Interact: interleave explanations, examples, visuals and meaningful interactive content immediately beside the concept. Interactions serve a specific objective. For newly admitted or expressly refined substantive lessons, [CP-QG04](../../../content-production/lesson/presentation.md) requires an embedded learner decision/action with feedback beside the concept, not a separate progress gate or simulator quota. A native predict-and-reveal may provide concealed feedback; use a functioning model when exploration materially aids understanding. Lesson prose and static explanation remain sufficient if JavaScript is unavailable. Clearly distinguish synthetic simulations from real system observations. Learner copy uses approved product language, never technical demo/engine labels.
 
 Six candidate interaction families are architectural categories, not public menus or a mandatory implementation backlog:
 
@@ -70,4 +70,4 @@ Check pedagogical accuracy and stated assumptions, useful feedback not just anim
 
 CA-03 is being discussed separately by PO; no change to its decisions in this revision. Next discussion in this thread: CA-04 Practice Definition & Engine Registry. No app code, database, official authoring or release authorization.
 
-For scoped CP-QG lessons, [CP-07/09 and AR-08](../../../workflows/cp/lesson-technical-validation.md) verify exact-candidate feedback, wrong response, reset/reload and static fallback as applicable, not only fixtures or screenshots.
+For scoped CP-QG lessons, [CP-07/09 and AR-08](../../../content-production/lesson/technical-validation.md) verify exact-candidate feedback, wrong response, reset/reload and static fallback as applicable, not only fixtures or screenshots.

@@ -9,7 +9,6 @@
 ```
 <!-- /docs-graph -->
 
-CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules carried forward from PO-approved CP v2.1 and its shared-knowledge amendment; no new content, component, publication or execution authority. Read [CP index](README.md) and the admitted task scope.
 
 ## Standing rules
 
@@ -27,7 +26,7 @@ CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules car
 
 - SUM-01: Summary is a concise research-derived standalone learning reference, not a complete teaching transcript. Retain approved core ideas and essential relationships/conditions; prefer short bullets/tables/diagrams where useful, representative examples only, no duplicate extended scenarios or repeated caveats. Keep intelligible on its own, no arbitrary page quota; detailed teaching belongs to web MDX.
 
-## Standalone recall quality — CP-04 refinement (2026-12-19 ICT)
+## Standalone recall quality
 
 Distill verified knowledge, not arbitrary length. Preserve all essential approved concepts, their relationships, conditions and a representative worked artifact/example wherever omission prevents independent recall or interpretation. A learner with only the PDF should be able to explain the key mechanism and read its representative example without needing MDX, external links or guessing. Prefer a concise table/diagram, small code or data sample, or labeled sequence when it conveys the necessary relationship more clearly than dense prose; retain equivalent accessible text when useful. For comparisons of actual representations (e.g. JSON/XML/CSV), preserve representative samples for each if comparison is an objective; for a flow, keep its essential steps and relationship rather than only the resulting observation. Avoid extended duplicate narratives and irrelevant details; PDF remains a standalone learning reference, not a second textbook.
 
@@ -41,6 +40,6 @@ Do not compress to a page target, remove essential examples to fit, or pad to a 
 
 Write the actual explanations and worked example in the existing CP-04 teaching handoff, not a list of planned examples. Include context/inputs, observable steps or comparison, result and reasoning, and link teaching and a novice probe to every material outcome. Place evidence and examples near their concept; use one main idea per paragraph, resolve density with meaningful structure rather than shortening instruction, and prepare accurate feedback for the planned learner action. Retain enough mechanism and a representative worked example in the Summary to stand alone. CP-08/09 inspect the actual generated PDF, not only Markdown or text extraction. Web interactivity need not be duplicated in PDF.
 
-## F01 calibration — Reading structure and PDF pagination (2026-12-22 ICT)
+## Reading structure and PDF pagination
 
 In CP-04 arrange the actual lesson source in intelligible units: introduce necessary terms/identifiers before use, group worked evidence with its explanation, and avoid repeated narrative or caveats. Preserve necessary depth. For standalone Summary use concise meaningful structure and only supported representations; do not copy the full web lesson. Review rendered PDF pages at CP-08/09 for avoidable sparse tails (e.g. references alone, or one orphaned content line plus references), awkward table/section splits and useful reading flow. Improve via supported Summary editing when it preserves all knowledge, references and legibility. Do not force a page target, shrink text, remove evidence/references or change the PDF engine. A readable sparse tail with no material learning defect may be accepted with located rationale; material readability/fidelity defects must be corrected. Escalate a genuine shared renderer gap separately under existing scope rules.

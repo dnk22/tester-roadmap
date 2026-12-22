@@ -29,4 +29,4 @@ Read-only product; return internal plan or explicitly allocated planning notes; 
 
 ## Assessment Design / QP-02 — QP v1.0
 
-Read [QP index](../../workflows/qp/README.md) and [stage standard](../../workflows/qp/assessment-design-standard.md). Map taught concepts/objectives to coverage and cognitive demand, difficulty and item targets. Blueprint is guidance, not a runtime selection contract. Preserve actual assessment rules; review before authoring. Current AR permissions, MA, KG and assignment contract unchanged.
+Read [QP index](../../content-production/question/README.md) and [stage standard](../../content-production/question/assessment-design.md). Map taught concepts/objectives to coverage and cognitive demand, difficulty and item targets. Blueprint is guidance, not a runtime selection contract. Preserve actual assessment rules; review before authoring. Current AR permissions, MA, KG and assignment contract unchanged.

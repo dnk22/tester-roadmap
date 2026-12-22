@@ -41,4 +41,4 @@ Git-authored domain/module metadata, Overview and lesson Markdown/MDX, practice 
 | M12 | AGREED | No unnecessary metadata |
 | M13 | AGREED | No duplicated independent Git/DB curriculum |
 
-CA-02.3 [Navigation & Routing](navigation-routing.md) and [Product Terminology](product-terminology.md) agreed. Public localized titles are descriptive; internal IDs and parent relationships unchanged. Next: CA-02.4 Lesson Architecture. See [Content Hierarchy](content-hierarchy.md) and [Learning Content Framework](../../../curriculum/learning-content-framework.md).
+CA-02.3 [Navigation & Routing](navigation-routing.md) and [Product Terminology](product-terminology.md) agreed. Public localized titles are descriptive; internal IDs and parent relationships unchanged. Next: CA-02.4 Lesson Architecture. See [Content Hierarchy](content-hierarchy.md) and [Learning Content Framework](../../../content-production/learning-design-standards.md).

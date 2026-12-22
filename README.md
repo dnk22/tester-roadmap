@@ -84,7 +84,7 @@ Database CI kiểm tra ba đường migration (database trống và nâng cấp 
 - [Development Workflow — Git, CI & Release](docs/workflows/development/development-workflow.md)
 - [Implementation Status — execution queue](docs/workflows/development/implementation-status.md)
 - [Mít — scheduled execution protocol](docs/governance/harness/context-loading.md)
-- [Content Authoring Guide](docs/workflows/content-authoring-guide.md)
+- [Content Authoring Guide](docs/content-production/shared-authoring-standards.md)
 - [Lịch sử WEB-01 — Implementation Prompt](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/prompts/web-01-implementation.md)
 - [Lịch sử WEB-01 — Implementation Report](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/web-01-implementation-report.md)
 - [Lịch sử WEB-02 — Implementation Prompt](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/prompts/web-02-implementation.md)

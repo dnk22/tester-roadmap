@@ -1,4 +1,4 @@
-# Question Quality Standard v1.0 — QP-03
+# Question Quality Standard — QP-03
 
 <!-- docs-graph -->
 ```json
@@ -21,4 +21,4 @@ Follow approved blueprint and QP-R01–08, actual canonical JSON schema and CA-0
 Illustration: replace trivial 'RAM does what?' with observed 7.8/8 GB RAM, CPU 15% and slow window switching; ask which conclusion is justified now (RAM near full and further evidence needed, not proof of leak or exclusion of CPU). Other distractors should represent credible but unsupported inferences, not absurd guesses. No obligation to make every item a scenario.
 
 ## Refinement and identity
-Retain high-quality items; revise weak items or add genuinely needed coverage, explicitly archive redundant/incorrect items only with rationale and coverage checks. Follow actual [technical validation](question-technical-validation.md) and version semantics. No count inflation or blanket rewriting, no new objective under old ID, no history deletion, no semantic change disguised as typo. Produce canonical JSON and compact rationale/coverage mapping outside runtime bank.
+Retain high-quality items; revise weak items or add genuinely needed coverage, explicitly archive redundant/incorrect items only with rationale and coverage checks. Follow actual [technical validation](technical-validation.md) and version semantics. No count inflation or blanket rewriting, no new objective under old ID, no history deletion, no semantic change disguised as typo. Produce canonical JSON and compact rationale/coverage mapping outside runtime bank.

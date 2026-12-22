@@ -9,7 +9,7 @@
 ```
 <!-- /docs-graph -->
 
-PO-approved 2026-12-17 ICT — PP v1.0 standing standard for separately admitted Practice work. Read [PP index](README.md) and the actual approved scope. No new task, dependency, schema, engine, hosted mutation or release authority.
+Standing standard for admitted Practice work. Read [PP index](README.md) and the actual approved scope. No new task, dependency, schema, engine, hosted mutation or release authority.
 
 ## Scenario
 
@@ -19,7 +19,7 @@ Use a credible task context, explicit requirements/business rules, relevant star
 
 Use synthetic non-sensitive data, bounded seed/config, repeatable initialization and reset, relevant normal/edge/invalid cases where applicable, clear units and relationships. For stateful tasks define initial state, what can change and restoration/replay conditions. Separate learner-visible requirements and hints from internal expected results/test fixtures where useful; browser delivery is not a secure exam boundary. Never use real credentials, personal records, production DB, real customer endpoints or raw sensitive logs. For user-entered observations use safe samples/non-sensitive information under existing data contracts.
 
-SQL tasks specify schema, dialect, seed, task constraints and expected query result or resulting state. API mocks specify routes, methods, request/response, business rules and error behavior needed for learning; label simulation limitations. See [Sandbox](practice-sandbox-standard.md). No arbitrary server-side execution.
+SQL tasks specify schema, dialect, seed, task constraints and expected query result or resulting state. API mocks specify routes, methods, request/response, business rules and error behavior needed for learning; label simulation limitations. See [Sandbox](sandbox.md). No arbitrary server-side execution.
 
 ## Handoff
 

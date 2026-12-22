@@ -9,7 +9,7 @@
 ```
 <!-- /docs-graph -->
 
-PO-approved 2026-12-17 ICT — PP v1.0 standing standard for separately admitted Practice work. Read [PP index](README.md) and the actual approved scope. No new task, dependency, schema, engine, hosted mutation or release authority.
+Standing standard for admitted Practice work. Read [PP index](README.md) and the actual approved scope. No new task, dependency, schema, engine, hosted mutation or release authority.
 
 ## Standing rules
 
@@ -24,11 +24,11 @@ PO-approved 2026-12-17 ICT — PP v1.0 standing standard for separately admitted
 | SB-07 | Lazy load heavy engine for the needed exercise; avoid global bundle/runtime overhead. |
 | SB-08 | Bound resource use and provide cancel/timeout/recovery as appropriate; evaluate Worker isolation for expensive workloads. |
 | SB-09 | No library/engine/component before an actual approved use case; evaluate alternatives and get dependency approval. |
-| SB-10 | Any real backend sandbox needs separately approved architecture/security/scope; none authorized by PP v1.0. |
+| SB-10 | Any real backend sandbox needs separately approved architecture/security/scope; none authorized by PP. |
 
 ## Execution vs persistence
 
-FE owns exercise runtime, local data initialization, interactions and learning feedback. Guest progress and drafts use existing IndexedDB/user-data contracts; Account drafts remain local, confirmed progress/history/artifacts use existing Supabase services as applicable. No API per exercise interaction or cross-device sandbox sync by default. Account formal AUTOMATIC verification remains server-side under [Evaluation](practice-evaluation-standard.md); never run learner arbitrary SQL/code/HTTP on server to verify. No new BE service, RPC, schema, store or permissions now.
+FE owns exercise runtime, local data initialization, interactions and learning feedback. Guest progress and drafts use existing IndexedDB/user-data contracts; Account drafts remain local, confirmed progress/history/artifacts use existing Supabase services as applicable. No API per exercise interaction or cross-device sandbox sync by default. Account formal AUTOMATIC verification remains server-side under [Evaluation](evaluation.md); never run learner arbitrary SQL/code/HTTP on server to verify. No new BE service, RPC, schema, store or permissions now.
 
 Separate sandbox namespace/lifecycle from user-data IndexedDB; scope by actual identity, practice/compatible version and workspace needs. Respect logout/cleanup, quota, incompatible draft and identity fencing rules; no cross-owner exposure, stale writes or destructive global reset. Handle unavailable storage honestly; do not promise durability on failed writes. Browser sandbox is not a security boundary against the learner; isolate untrusted execution from app-origin credentials/data, deny arbitrary network/host access and unsafe dynamic code. Use explicit synthetic environments; no arbitrary production endpoints.
 

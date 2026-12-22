@@ -29,4 +29,4 @@ Test-only; explicitly assigned test file changes with Developer-equivalent isola
 
 ## Question Bank Validation / QP-05 — QP v1.0
 
-Read [QP index](../../workflows/qp/README.md) and [stage standard](../../workflows/qp/question-technical-validation.md). Validate exact candidate using actual canonical schema and existing questions:validate/import disposable tests and applicable CI; verify identity/version/translation/coverage/delta, runtime and answer confidentiality. No hosted admin or new validator. Current AR permissions, MA, KG and assignment contract unchanged.
+Read [QP index](../../content-production/question/README.md) and [stage standard](../../content-production/question/technical-validation.md). Validate exact candidate using actual canonical schema and existing questions:validate/import disposable tests and applicable CI; verify identity/version/translation/coverage/delta, runtime and answer confidentiality. No hosted admin or new validator. Current AR permissions, MA, KG and assignment contract unchanged.

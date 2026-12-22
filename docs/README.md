@@ -24,7 +24,7 @@ Functional organization. This is the single navigation index for internal docume
 | UI, UX and design assets | [UI standards and references](engineering/ui) |
 | Data, Auth, DB and security | [User data foundation](engineering/data/data-architecture.md), [integration/data contracts](engineering/data/data-architecture.md), [technical contracts](engineering/data), [runbooks](data/runbooks) |
 | Publication and synchronization | [Content publication](publication/content-publication.md), [DEV synchronization](publication/dev-content-publication-automation.md), [Question Bank import](publication/question-bank-import.md) |
-| Development and content workflows | [Development](workflows/development/development-workflow.md), [Module Delivery](workflows/module-delivery/content-module-delivery-workflow-v2.0.md), [CP](workflows/cp/README.md), [QP](workflows/qp/README.md), [PP](workflows/pp/README.md) |
+| Development and content workflows | [Development](workflows/development/development-workflow.md), [Module Delivery](workflows/module-delivery/content-module-delivery-workflow-v2.0.md), [CP](content-production/lesson/README.md), [QP](content-production/question/README.md), [PP](content-production/practice/README.md) |
 | Governance and agent harness | [Governance index](governance/README.md) |
 | Agent roles and delegation | [Role framework](governance/roles/README.md), [MA protocol](governance/agent-orchestration.md), [skills](../.agents/skills/README.md) |
 | QA-PATROL | [QA index](qa/README.md) |

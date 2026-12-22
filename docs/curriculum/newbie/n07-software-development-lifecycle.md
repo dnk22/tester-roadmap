@@ -1,6 +1,6 @@
 # N07 — Software Development Lifecycle — Module Blueprint v1.0
 
-PO approved 2026-12-19 ICT (TesterLab conversation: acceptance of the four-lesson proposal and request to update Git). Domain Newbie; aspiring software testers without IT background. This is the approved curriculum skeleton, not authored lessons, assessment or simulator specification. Follow [CP](../../workflows/cp/README.md), [QP](../../workflows/qp/README.md) and [PP](../../workflows/pp/README.md).
+PO approved 2026-12-19 ICT (TesterLab conversation: acceptance of the four-lesson proposal and request to update Git). Domain Newbie; aspiring software testers without IT background. This is the approved curriculum skeleton, not authored lessons, assessment or simulator specification. Follow [CP](../../content-production/lesson/README.md), [QP](../../content-production/question/README.md) and [PP](../../content-production/practice/README.md).
 
 ## Purpose and depth
 

@@ -1,6 +1,6 @@
 # N04 — Web & API Fundamentals — Module Blueprint v1.0
 
-PO approved 2026-12-18 ICT (TesterLab conversation: acceptance of the four-lesson N04 proposal and request to update Git). Domain Newbie; audience aspiring software testers, especially Manual Testers without IT background. This is the approved curriculum skeleton, not authored lessons, assessment blueprint, UI design or simulator specification. Develop the detailed deliverables using [CP](../../workflows/cp/README.md), [QP](../../workflows/qp/README.md) and [PP](../../workflows/pp/README.md).
+PO approved 2026-12-18 ICT (TesterLab conversation: acceptance of the four-lesson N04 proposal and request to update Git). Domain Newbie; audience aspiring software testers, especially Manual Testers without IT background. This is the approved curriculum skeleton, not authored lessons, assessment blueprint, UI design or simulator specification. Develop the detailed deliverables using [CP](../../content-production/lesson/README.md), [QP](../../content-production/question/README.md) and [PP](../../content-production/practice/README.md).
 
 ## Purpose and depth
 
