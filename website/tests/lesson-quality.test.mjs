@@ -400,6 +400,53 @@ test("published evidence requires actual intact PDF and screenshot entries, corr
       receipt,
     );
   assert.equal(check(artifactUnit), true);
+  const verified = verifyEvidenceFiles(
+    { sourceHead: candidate, product: "product", units: [artifactUnit] },
+    read,
+  );
+  const fromVerified = (unit, review = receipt) =>
+    matchesArtifact(
+      { ...verified, units: [unit] },
+      lessonUnit,
+      "product",
+      [route],
+      review,
+    );
+  // Both files really exist in the authenticated entry map. Their media
+  // kind must also match the field, not just the known basename and hash.
+  const substitute = (change) => ({
+    ...artifactUnit,
+    rendered: [
+      {
+        ...route,
+        browser: route.browser.map(change),
+      },
+    ],
+  });
+  assert.equal(
+    fromVerified(
+      substitute((observation) => ({ ...observation, fullPage: pdf })),
+    ),
+    false,
+  );
+  assert.equal(
+    fromVerified(
+      substitute((observation) => ({
+        ...observation,
+        interactions: [{ ...interaction, capture: pdf, result: "PASS" }],
+      })),
+    ),
+    false,
+  );
+  const wrongPdf = { ...pdf, ...screen };
+  assert.equal(
+    fromVerified(
+      { ...artifactUnit, pdf: wrongPdf },
+      { ...receipt, pdf: wrongPdf },
+    ),
+    false,
+  );
+
   assert.equal(check(artifactUnit, "old"), false);
   assert.equal(
     check(artifactUnit, "product", () => undefined),
@@ -683,4 +730,68 @@ test("new authored EN translation takes over fallback without re-admitting untou
     selected.map(({ key }) => key),
     ["stable:en"],
   );
+});
+
+test("only referenced Markdown images admit their actual bare local definitions after an asset edit", () => {
+  const target = "website/src/content/docs/learn/diagrams/handoff.svg";
+  const asset = { [target]: "old" };
+  const changed = (body) => {
+    const old = { ...asset, [lessonPath]: source(body) };
+    return selectUnits(
+      readFrom(old, { ...old, [target]: "changed" }),
+      "old",
+      "new",
+    );
+  };
+  for (const body of [
+    "![Transfer flow][HANDOFF]\n\n[handoff]: diagrams/handoff.svg",
+    "![handoff][]\n\n[handoff]: diagrams/handoff.svg",
+    "![handoff]\n\n[handoff]: <diagrams/handoff.svg>",
+  ])
+    assert.deepEqual(
+      changed(body).map(({ key }) => key),
+      ["stable:vi"],
+    );
+
+  for (const body of [
+    "[See a related link][handoff]\n\n[handoff]: diagrams/handoff.svg",
+    "![Other figure][other]\n\n[other]: other.svg\n[handoff]: ./diagrams/handoff.svg",
+    "```markdown\n![Example syntax][handoff]\n[handoff]: diagrams/handoff.svg\n```",
+  ])
+    assert.deepEqual(changed(body), []);
+});
+
+test("product proof hashes the actual tracked Node version and pnpm workspace configuration", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { mkdtemp, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { gitReader } =
+    await import("../scripts/content/lesson-quality/scope.mjs");
+  const cwd = await mkdtemp(join(tmpdir(), "cp-quality-product-"));
+  const git = (args, input) =>
+    execFileSync("git", args, { cwd, input, encoding: "utf8" }).trim();
+  try {
+    git(["init", "--quiet"]);
+    const input = (value) => git(["hash-object", "-w", "--stdin"], value);
+    const tree = (node, pnpm) => {
+      const contents = git(
+        ["mktree"],
+        `100644 blob ${input(node)}\t.node-version\n100644 blob ${input(pnpm)}\tpnpm-workspace.yaml\n`,
+      );
+      return git(["mktree"], `040000 tree ${contents}\twebsite\n`);
+    };
+    const reader = gitReader(cwd);
+    const base = reader.product(tree("24.24.0", "minimumReleaseAge: 10"));
+    assert.notEqual(
+      reader.product(tree("24.25.0", "minimumReleaseAge: 10")),
+      base,
+    );
+    assert.notEqual(
+      reader.product(tree("24.24.0", "minimumReleaseAge: 20")),
+      base,
+    );
+  } finally {
+    await rm(cwd, { recursive: true, force: true });
+  }
 });

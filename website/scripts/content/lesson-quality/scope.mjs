@@ -2,13 +2,18 @@ import { parseFrontmatter } from "@astrojs/markdown-remark";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { posix } from "node:path";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
 
+const markdown = unified().use(remarkParse);
 const lessonRoot = "website/src/content/docs/learn/";
 const summaryRoot = "website/src/content/summaries/";
 export const productPaths = [
   "website/src",
   "website/public",
   "website/astro.config.mjs",
+  "website/.node-version",
+  "website/pnpm-workspace.yaml",
   "website/tsconfig.json",
   "website/package.json",
   "website/pnpm-lock.yaml",
@@ -111,7 +116,7 @@ export function readLesson(path, source) {
 function readSummary(path, source) {
   if (!path.startsWith(summaryRoot) || !/\.(vi|en)\.md$/u.test(path))
     return null;
-  const { frontmatter } = parseFrontmatter(source);
+  const { frontmatter, content } = parseFrontmatter(source);
   const { lessonId: id, locale, version } = frontmatter;
   if (typeof id !== "string" || !["vi", "en"].includes(locale))
     throw new Error(`Invalid Summary identity: ${path}`);
@@ -121,7 +126,7 @@ function readSummary(path, source) {
     version,
     path,
     source,
-    body: source,
+    body: content,
     digest: sha256(source),
   };
 }
@@ -146,21 +151,43 @@ function inventory(reader, ref) {
   return { lessons, summaries };
 }
 
+function authoredImages(body) {
+  const urls = [];
+  const definitions = new Map();
+  const imageLabels = new Set();
+  function visit(node) {
+    if (node.type === "image") urls.push(node.url);
+    if (node.type === "imageReference") imageLabels.add(node.identifier);
+    if (node.type === "definition" && !definitions.has(node.identifier))
+      definitions.set(node.identifier, node.url);
+    node.children?.forEach(visit);
+  }
+  if (body.includes("![")) visit(markdown.parse(body));
+  for (const label of imageLabels)
+    if (definitions.has(label)) urls.push(definitions.get(label));
+  return urls;
+}
+
 function changedReferences(lesson, changedPaths) {
   if (!lesson) return false;
-  // Relative MDX imports and Markdown assets, or local Public URLs. An asset
-  // edit alone must not bypass the corresponding lesson check. Shared app
-  // changes without a directly affected authored unit retain existing CI.
+  // Resolve actual Markdown image nodes/definitions, plus authored MDX
+  // asset imports and literal image sources. An unused/link-only reference
+  // definition is not a teaching asset.
   const references = [
-    ...lesson.body.matchAll(
-      /(?:["'(<\s])((?:\.{1,2}\/|\/(?!\/))[^\s<>"')#?]+)/gu,
+    ...authoredImages(lesson.body),
+    ...Array.from(
+      lesson.body.matchAll(
+        /^\s*import[^\r\n]+?\sfrom\s*["']([^"'\r\n]+)["']/gmu,
+      ),
+      ([, path]) => path,
     ),
-    ...lesson.body.matchAll(
-      /!\[[^\]\r\n]*\]\(\s*(?:<([^>\r\n]+)>|([^\s)]+))/gu,
+    ...Array.from(
+      lesson.body.matchAll(/<img\b[^<>]*?\ssrc\s*=\s*["']([^"'<>]+)["']/giu),
+      ([, path]) => path,
     ),
   ];
-  return references.some(([, angle, bare]) => {
-    const raw = (angle ?? bare)?.split(/[?#]/u, 1)[0];
+  return references.some((reference) => {
+    const raw = reference.split(/[?#]/u, 1)[0];
     if (!raw || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/iu.test(raw)) return false;
     let target;
     try {

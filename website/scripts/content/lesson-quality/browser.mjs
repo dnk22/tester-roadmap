@@ -86,11 +86,43 @@ async function proof(path) {
 }
 
 async function revealedFeedback(card) {
-  const parts = [];
-  for (const answer of await card.locator(":scope > :not(summary)").all()) {
-    if (await perceivable(answer)) parts.push(await answer.innerText());
-  }
-  return parts.join(" ").trim();
+  return card.evaluate((details) => {
+    if (!details.open) return "";
+    const { ownerDocument } = details;
+    const walker = ownerDocument.createTreeWalker(
+      details,
+      NodeFilter.SHOW_TEXT,
+    );
+    const range = ownerDocument.createRange();
+    const parts = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.textContent.trim();
+      const parent = node.parentElement;
+      if (
+        !text ||
+        !parent ||
+        parent.closest(
+          "summary,script,style,template,noscript,details:not([open]),[hidden],[inert],[aria-hidden='true']",
+        ) ||
+        getComputedStyle(parent).visibility !== "visible"
+      )
+        continue;
+      // The enclosing answer may be visible while all of its actual text
+      // is inside an opacity-zero child. Measure each text range instead.
+      let opacity = 1;
+      for (let element = parent; element; element = element.parentElement)
+        opacity *= Number(getComputedStyle(element).opacity);
+      if (opacity <= 0.01) continue;
+      range.selectNodeContents(node);
+      if (
+        Array.from(range.getClientRects()).some(
+          ({ width, height }) => width > 0 && height > 0,
+        )
+      )
+        parts.push(text);
+    }
+    return parts.join(" ");
+  });
 }
 
 async function verifyDetails(item, context) {
@@ -113,22 +145,7 @@ async function verifyDetails(item, context) {
     await page.keyboard.press("Enter");
   }
   assert.notEqual(await card.getAttribute("open"), null);
-  assert.match(
-    await revealedFeedback(card),
-    /\p{L}|\p{N}/u,
-    "Revealed feedback is visually hidden or absent.",
-  );
-  await verifyRepresentations(
-    body,
-    rendered.representations.filter(
-      ({ revealBy }) => revealBy?.at(-1) === item.ordinal,
-    ),
-  );
-  const screenshot = stem + "-revealed.png";
-  await card.screenshot({ path: screenshot });
-  if (mobile) await summary.tap();
-  else await page.keyboard.press("Space");
-  assert.equal(await card.getAttribute("open"), null);
+  const withScripts = /\p{L}|\p{N}/u.test(await revealedFeedback(card));
   const noScriptBody = await visit(
     noJs,
     url,
@@ -140,11 +157,25 @@ async function verifyDetails(item, context) {
   const noScriptCard = noScriptBody.locator("details").nth(item.ordinal);
   await noScriptCard.locator(":scope > summary").click();
   assert.notEqual(await noScriptCard.getAttribute("open"), null);
-  assert.match(
+  const withoutScripts = /\p{L}|\p{N}/u.test(
     await revealedFeedback(noScriptCard),
-    /\p{L}|\p{N}/u,
-    "Revealed feedback is unavailable without JavaScript.",
   );
+  assert.ok(
+    withScripts && withoutScripts,
+    `Revealed feedback is visually hidden or absent (with scripts=${withScripts}, without scripts=${withoutScripts}).`,
+  );
+
+  await verifyRepresentations(
+    body,
+    rendered.representations.filter(
+      ({ revealBy }) => revealBy?.at(-1) === item.ordinal,
+    ),
+  );
+  const screenshot = stem + "-revealed.png";
+  await card.screenshot({ path: screenshot });
+  if (mobile) await summary.tap();
+  else await page.keyboard.press("Space");
+  assert.equal(await card.getAttribute("open"), null);
   return proof(screenshot);
 }
 

@@ -54,7 +54,7 @@ try {
 
 Một đơn đã bàn giao vừa đổi địa chỉ nhận. Hãy dự đoán nút Hủy vẫn bị ẩn hay xuất hiện trở lại.
 
-<details><summary>Đối chiếu dự đoán về nút Hủy</summary><p>Nút Hủy vẫn bị ẩn. Việc đổi địa chỉ không làm thay đổi trạng thái bàn giao của đơn hàng.</p><table><thead><tr><th>Trạng thái</th><th>Nút Hủy</th></tr></thead><tbody><tr><td>Đã bàn giao</td><td>Không khả dụng</td></tr></tbody></table></details>
+<details><summary>Đối chiếu dự đoán về nút Hủy</summary><div><p><strong>Nút Hủy vẫn bị ẩn.</strong> Việc đổi địa chỉ không làm thay đổi trạng thái bàn giao của đơn hàng.</p></div><table><thead><tr><th>Trạng thái</th><th>Nút Hủy</th></tr></thead><tbody><tr><td>Đã bàn giao</td><td>Không khả dụng</td></tr></tbody></table></details>
 
 <details open><summary>Ghi chú tra cứu</summary><p>Mã trạng thái đến từ hệ thống giao vận.</p></details>`,
   );
@@ -112,7 +112,7 @@ So sánh bằng chứng ở từng lần thay đổi trạng thái trước khi 
 
 <table><thead><tr><th>Bằng chứng</th><th>Dự đoán</th></tr></thead><tbody><tr><td>Biên bản bàn giao</td><td>Hủy không khả dụng</td></tr></tbody></table>
 
-<details><summary>Đối chiếu hành động</summary><p className="cpqg-hidden-answer">Không thể hủy sau khi bàn giao cho đơn vị vận chuyển.</p></details>`,
+<details><summary>Đối chiếu hành động</summary><div><p><strong className="cpqg-hidden-answer">Không thể hủy sau khi bàn giao cho đơn vị vận chuyển.</strong></p></div></details>`,
     (header) =>
       header
         .replace('id: "stable-draft"', 'id: "stable-hidden-answer"')
@@ -231,7 +231,10 @@ version: 1
           browser.length === 2 &&
           browser.every(
             ({ outcome, error }) =>
-              outcome === "FAIL" && /feedback is visually hidden/u.test(error),
+              outcome === "FAIL" &&
+              /feedback is visually hidden.*with scripts=false, without scripts=false/u.test(
+                error,
+              ),
           ),
       ),
     );

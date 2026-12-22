@@ -210,10 +210,11 @@ export function matchesArtifact(
   const item = manifest.units?.find((entry) =>
     restricted ? entry.keyHash === sha256(unit.key) : entry.key === unit.key,
   );
-  const present = (proof) =>
+  const present = (proof, expected) =>
     proof &&
     typeof proof.file === "string" &&
     /^[a-z0-9._-]+\.(?:png|pdf)$/u.test(proof.file) &&
+    proof.file.endsWith("." + expected) &&
     typeof proof.sha256 === "string" &&
     /^[a-f0-9]{64}$/u.test(proof.sha256) &&
     Object.hasOwn(manifest.verifiedFiles ?? {}, proof.file) &&
@@ -234,7 +235,7 @@ export function matchesArtifact(
           return false;
         if (restricted) return true;
         return (
-          present(state.fullPage) &&
+          present(state.fullPage, "png") &&
           state.interactions?.length === interactions.length &&
           interactions.every((expected, index) => {
             const observed = state.interactions[index];
@@ -242,7 +243,7 @@ export function matchesArtifact(
               observed.kind === expected.kind &&
               observed.section === expected.section &&
               observed.result === "PASS" &&
-              present(observed.capture)
+              present(observed.capture, "png")
             );
           })
         );
@@ -264,7 +265,10 @@ export function matchesArtifact(
         item.pdf.resourceSha256 !== receipt.pdf.resourceSha256
       )
         return false;
-    } else if (!present(item.pdf) || item.pdf.sha256 !== receipt.pdf?.sha256)
+    } else if (
+      !present(item.pdf, "pdf") ||
+      item.pdf.sha256 !== receipt.pdf?.sha256
+    )
       return false;
   }
   return render.every(({ route, sha256: digest, interactions }) =>
