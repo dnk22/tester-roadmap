@@ -6,6 +6,7 @@ import {
   f01ViewportCases,
   headingReflowGroups,
   measureReflow,
+  replacementPngBudget,
   resolveF01Candidate,
   retainOptionalPng,
   stampTopCapture,
@@ -657,4 +658,51 @@ test("permalink hit evidence checks both extended points beyond the link box", (
     false,
     "overlay does not belong to the original hit zone",
   );
+});
+
+const completedRequiredPngPhase = {
+  requiredChecks: Array.from({ length: 87 }, () => ({ outcome: "PASS" })),
+  expectedRequiredChecks: 87,
+  requiredFinished: true,
+  expired: false,
+};
+
+test("all 87 required PASS checks release the reserve for the observed full-size replacement", () => {
+  const retainedBytes = 5_006_303;
+  const missingPngBytes = 751_746;
+  const total = retainedBytes + missingPngBytes;
+  assert.equal(total, 5_758_049);
+  assert.equal(replacementPngBudget(completedRequiredPngPhase), 6_291_456);
+  assert.ok(total <= replacementPngBudget(completedRequiredPngPhase));
+  assert.ok(
+    total >
+      replacementPngBudget({
+        ...completedRequiredPngPhase,
+        requiredFinished: false,
+      }),
+  );
+});
+
+test("incomplete, failed, unrun, and expired required phases still reserve all journey bytes", () => {
+  const { requiredChecks } = completedRequiredPngPhase;
+  for (const overrides of [
+    { requiredFinished: false },
+    { expired: true },
+    { requiredChecks: requiredChecks.slice(1) },
+    { requiredChecks: [...requiredChecks.slice(1), { outcome: "FAIL" }] },
+    { requiredChecks: [...requiredChecks.slice(1), { outcome: "NOT_RUN" }] },
+    { requiredChecks: [], expectedRequiredChecks: 0 },
+  ]) {
+    assert.equal(
+      replacementPngBudget({ ...completedRequiredPngPhase, ...overrides }),
+      5_505_024,
+    );
+  }
+});
+
+test("the final replacement can reach but never exceed the original aggregate cap", () => {
+  const limit = replacementPngBudget(completedRequiredPngPhase);
+  const used = 5_006_303;
+  assert.ok(used + 1_285_153 <= limit);
+  assert.ok(used + 1_285_154 > limit);
 });

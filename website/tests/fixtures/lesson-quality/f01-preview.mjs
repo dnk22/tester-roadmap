@@ -99,6 +99,21 @@ export function headingReflowGroups(shellLocale, traced = false) {
   );
 }
 
+export function replacementPngBudget({
+  requiredChecks,
+  expectedRequiredChecks,
+  requiredFinished,
+  expired,
+}) {
+  const requiredPassed =
+    requiredFinished &&
+    !expired &&
+    expectedRequiredChecks > 0 &&
+    requiredChecks.length === expectedRequiredChecks &&
+    requiredChecks.every(({ outcome }) => outcome === "PASS");
+  return maxPngBytes - (requiredPassed ? 0 : reservedJourneyBytes);
+}
+
 class EvidenceError extends Error {}
 
 function check(ok, message) {
@@ -1249,6 +1264,7 @@ export async function runF01Preview(output, env = process.env) {
     page.setDefaultTimeout(4_000);
     page.setDefaultNavigationTimeout(6_000);
     let pngBytes = 0;
+    let replacementLimit = maxPngBytes - reservedJourneyBytes;
     let replacementDeadline;
 
     const exercise = async (
@@ -1327,10 +1343,7 @@ export async function runF01Preview(output, env = process.env) {
             bytes.subarray(0, 8).toString("hex") === "89504e470d0a1a0a",
             "Browser capture did not produce PNG bytes.",
           );
-          if (
-            replacement &&
-            pngBytes + bytes.length > maxPngBytes - reservedJourneyBytes
-          ) {
+          if (replacement && pngBytes + bytes.length > replacementLimit) {
             target.captureNotRun = {
               state: stateName,
               reason:
@@ -1562,6 +1575,30 @@ export async function runF01Preview(output, env = process.env) {
       } finally {
         await touchContext.close();
       }
+      // Only this successful end of the required phase can release the
+      // future-journey reserve. Shots retained after failure keep the subcap.
+      const expectedRequiredChecks =
+        f01ViewportCases.overview.length +
+        viRoutes.length * f01ViewportCases.lesson.length +
+        f01ViewportCases.fallback.length +
+        journeys.length * f01ViewportCases.journey.length +
+        lessonRoutes.reduce(
+          (count, route) =>
+            count +
+            headingReflowGroups(
+              route.shellLocale,
+              route === englishTrace,
+            ).flat().length,
+          0,
+        ) +
+        manifest.historicalRoutes.length +
+        2; // The two required F01 permalink checks: keyboard/pointer and touch.
+      replacementLimit = replacementPngBudget({
+        requiredChecks: manifest.checks,
+        expectedRequiredChecks,
+        requiredFinished: true,
+        expired: expired || performance.now() >= deadline,
+      });
     } catch (error) {
       requiredFailure = { error, stage, expired };
     }
