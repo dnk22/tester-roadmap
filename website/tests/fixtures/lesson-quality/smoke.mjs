@@ -348,3 +348,8 @@ version: 1
     JSON.stringify(report, null, 2) + "\n",
   );
 }
+
+if (!process.argv.includes("--static-only")) {
+  const { runF01Preview } = await import("./f01-preview.mjs");
+  await runF01Preview(output);
+}
