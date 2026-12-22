@@ -1183,6 +1183,16 @@ export async function retainQuizWitness(
   }
 }
 
+export function readQuizReviewLock(fieldset) {
+  const inputs = [...fieldset.querySelectorAll("input")];
+  return {
+    fieldsetDisabled:
+      fieldset.localName === "fieldset" && fieldset.disabled === true,
+    inputs: inputs.length,
+    disabledInputs: inputs.filter((input) => input.matches(":disabled")).length,
+  };
+}
+
 // One-off MP-01 witness for this exact F01 task/PR. Run only after the
 // original lesson manifest is finalized; do not share its time/PNG budget.
 async function runF01QuizWitness(output, { binding, lesson, route }) {
@@ -1569,6 +1579,7 @@ async function runF01QuizWitness(output, { binding, lesson, route }) {
       .getByRole("button", { name: "Bắt đầu kiểm tra", exact: true })
       .click();
     const seen = new Set();
+    let expectedReviewInputs = 0;
     for (let index = 1; index <= count; index++) {
       await heading(index).waitFor();
       const prompt = await work
@@ -1580,6 +1591,7 @@ async function runF01QuizWitness(output, { binding, lesson, route }) {
         "Unexpected published question rendered.",
       );
       seen.add(item.id);
+      if (index === 2) expectedReviewInputs = item.options.length;
       const picked =
         index === 2
           ? item.options.find(({ id }) => id !== item.correctAnswers[0]).id
@@ -1618,16 +1630,65 @@ async function runF01QuizWitness(output, { binding, lesson, route }) {
     await heading(2).waitFor();
     const feedback = work.locator(".quiz-feedback");
     await feedback.getByText("Chưa đúng.", { exact: true }).waitFor();
+    const fields = work.locator(".quiz-options");
+    const fieldsetCount = await fields.count();
+    // Playwright's isDisabled() excludes FIELDSET; inspect the native flag
+    // and the inherited effective disabled state of every answer control.
+    const lock =
+      fieldsetCount === 1
+        ? await fields.evaluate(readQuizReviewLock)
+        : { fieldsetDisabled: false, inputs: 0, disabledInputs: 0 };
+    const lessonLink = feedback.locator(".quiz-review-lesson a");
+    const lessonLinkCount = await lessonLink.count();
+    const review = {
+      correctOptionVisible: await work
+        .getByText("Đáp án đúng", { exact: true })
+        .isVisible(),
+      selectedOptionVisible: await work
+        .getByText("Đã chọn", { exact: true })
+        .isVisible(),
+      fieldsetCount,
+      ...lock,
+      expectedInputs: expectedReviewInputs,
+      lessonLinkCount,
+      canonicalLessonLink:
+        lessonLinkCount === 1 &&
+        (await lessonLink.getAttribute("href")) === route.path,
+      gradeCalls: calls.grade,
+      requestOrBrowserErrors: errors.length,
+    };
+    report.review = review;
     check(
-      (await work.getByText("Đáp án đúng", { exact: true }).isVisible()) &&
-        (await work.getByText("Đã chọn", { exact: true }).isVisible()) &&
-        (await work.locator(".quiz-options").isDisabled()) &&
-        (await feedback
-          .locator(".quiz-review-lesson a")
-          .getAttribute("href")) === route.path &&
-        calls.grade === 1 &&
-        errors.length === 0,
-      "Review feedback, canonical lesson link, read-only answers or request isolation failed.",
+      review.correctOptionVisible,
+      "Review is missing the visible correct-answer label.",
+    );
+    check(
+      review.selectedOptionVisible,
+      "Review is missing the visible selected-answer label.",
+    );
+    check(
+      review.fieldsetCount === 1 && review.fieldsetDisabled,
+      "Review must render one natively disabled answer fieldset.",
+    );
+    check(
+      review.expectedInputs > 0 && review.inputs === review.expectedInputs,
+      "Review did not render every expected answer input.",
+    );
+    check(
+      review.disabledInputs === review.inputs,
+      "Review contains an editable answer input.",
+    );
+    check(
+      review.canonicalLessonLink,
+      "Review did not link to the canonical F01 L01 lesson.",
+    );
+    check(
+      review.gradeCalls === 1,
+      "Review issued an unexpected number of Guest grade RPCs.",
+    );
+    check(
+      review.requestOrBrowserErrors === 0,
+      "Review observed a browser/request error.",
     );
     await capture("review-question-2");
     check(

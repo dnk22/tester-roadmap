@@ -6,6 +6,7 @@ import {
   f01ViewportCases,
   headingReflowGroups,
   measureReflow,
+  readQuizReviewLock,
   replacementPngBudget,
   resolveF01Candidate,
   retainOptionalPng,
@@ -862,4 +863,43 @@ test("Quiz stops waiting for hung cleanup without giving it the upload destinati
   release.resolve();
   await Promise.resolve();
   assert.equal(renamed, false);
+});
+
+test("Quiz review measures the native fieldset flag and inherited input disabled state", () => {
+  const lock = (localName, disabled, effectiveFlags) =>
+    readQuizReviewLock({
+      localName,
+      disabled,
+      querySelectorAll(selector) {
+        assert.equal(selector, "input");
+        return effectiveFlags.map((effective) => ({
+          // Disabled by the fieldset, not an individual disabled attribute.
+          disabled: false,
+          matches(state) {
+            assert.equal(state, ":disabled");
+            return effective;
+          },
+        }));
+      },
+    });
+  assert.deepEqual(lock("fieldset", true, [true, true, true, true]), {
+    fieldsetDisabled: true,
+    inputs: 4,
+    disabledInputs: 4,
+  });
+  assert.deepEqual(lock("fieldset", true, [true, false]), {
+    fieldsetDisabled: true,
+    inputs: 2,
+    disabledInputs: 1,
+  });
+  assert.deepEqual(lock("fieldset", false, [true, true]), {
+    fieldsetDisabled: false,
+    inputs: 2,
+    disabledInputs: 2,
+  });
+  assert.deepEqual(lock("div", true, []), {
+    fieldsetDisabled: false,
+    inputs: 0,
+    disabledInputs: 0,
+  });
 });
