@@ -30,72 +30,152 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import historicalTraceUrl from "../../../../../assets/learning/foundation/f01/b24-historical-trace.svg?url&no-inline";
+import newCriteriaImpactUrl from "../../../../../assets/learning/foundation/f01/ac01-v2-impact.svg?url&no-inline";
 
 <LearningBlock kind="objectives" locale="vi" id="f01-06-objectives">
 
-- Phân biệt sản phẩm công việc theo mục đích.
-- Đọc ngược kết quả về căn cứ và đọc xuôi từ yêu cầu thay đổi đến chứng cứ cần xem lại.
-- Giải thích vì sao có ca, đã chạy và đạt là các phép đếm khác nhau.
+- Phân biệt sản phẩm công việc kiểm thử theo việc chúng giúp cả nhóm làm.
+- Lần từ một quan sát về căn cứ có hiệu lực, rồi lần từ yêu cầu thay đổi tới phần cần kiểm lại.
+- Phân biệt có ca liên kết, đã đánh giá và đạt trong một hồ sơ kiểm thử.
 
 </LearningBlock>
 
 ## 190.000 ₫ là đúng hay sai?
 
-Chỉ nhìn số tiền chưa thể trả lời. Ta kiểm phần tính tổng của **B24**, bản phần mềm đang thử. Phần đó là **đối tượng kiểm thử (test object)**. Hai tiêu chí chấp nhận (**AC**) là **căn cứ kiểm thử (test basis)**: giỏ 200.000 ₫ không phí, thuế hay ưu đãi khác; **AC-01 v1** G10 hợp lệ giảm 10%, **AC-02 v1** mã hết hạn không giảm. Nếu đọc để tìm mâu thuẫn trong chính AC, AC lại là đối tượng. Vai trò tùy mục tiêu; căn cứ có thể là mô hình, thiết kế hoặc nguồn thích hợp khác.
+“Màn hình hiện 190.000 ₫ sau khi áp mã.” Ghi chú này cho ta biết một con số đã thấy. Nó chưa cho biết số đó được tính trên giỏ nào, theo quy tắc nào, hay nhóm đã kiểm đúng bản phần mềm chưa. Cùng bổ sung từng phần vào hồ sơ giả lập B24 để thấy mỗi sản phẩm công việc trả lời câu hỏi gì.
 
-Từ AC-01 rút **điều kiện kiểm thử (test condition)** COND-01: tính tổng khi mã hợp lệ. Đây là điều cần kiểm, chưa chỉ giỏ hay thao tác. **Ca kiểm thử (test case)** TC-01 cụ thể hóa: dùng giỏ chưa áp mã theo thiết lập đã nêu, nhập G10 còn hiệu lực, kỳ vọng 180.000 ₫. TC-02 dùng giỏ tương đương với mã hết hạn, kỳ vọng 200.000 ₫. Một giỏ đã có ưu đãi khác không còn cùng thiết lập để so hai số trên.
+### Từ căn cứ đến một ca có thể chạy
+
+| Mảnh hồ sơ                                                                                       | Nó trả lời điều gì?                                                                                                                  |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Phần tính tổng giỏ trên bản B24                                                                  | **Đối tượng kiểm thử (test object):** Ta đang đánh giá phần nào?                                                                     |
+| AC-01 v1: G10 hợp lệ giảm 10%. AC-02 v1: mã hết hạn không giảm.                                  | **Căn cứ kiểm thử (test basis):** Ta dựa vào đâu để xác định việc cần kiểm và kết quả mong đợi? AC là tiêu chí chấp nhận.            |
+| COND-01: tính tổng khi mã hợp lệ. COND-02: tính tổng khi mã hết hạn.                             | **Điều kiện kiểm thử (test condition):** Cụ thể cần kiểm hành vi nào? Chưa chỉ ra phải dùng giỏ nào hay thao tác ra sao.             |
+| TC-01: mở giỏ sạch 200.000 ₫, không phí, thuế hay ưu đãi khác; áp G10 còn hiệu lực rồi đọc tổng. | **Ca kiểm thử (test case):** Dùng thiết lập gì, làm gì và mong thấy gì? Giảm 10% là bớt 20.000 ₫, nên tổng kỳ vọng là **180.000 ₫**. |
+| TC-02: dùng giỏ tương đương, áp một mã hết hạn rồi đọc tổng.                                     | Mã hết hạn không giảm. Tổng kỳ vọng vẫn là **200.000 ₫**.                                                                            |
+
+Vai trò của một tài liệu phụ thuộc vào việc ta làm với nó. Khi lấy hai AC để kiểm phần tính tổng, chúng là căn cứ. Khi đọc chính hai AC để tìm câu mâu thuẫn, văn bản AC là đối tượng đang được soát. Căn cứ cũng có thể là một mô hình hoặc thiết kế, miễn là phù hợp với điều đang kiểm.
 
 ### Những thứ giúp ca chạy và đọc lại
 
-- **Yêu cầu dữ liệu**: cần giỏ 200.000 không khoản khác, một mã còn và một mã hết hạn. **Dữ liệu kiểm thử (test data)**: giỏ giả lập đã nạp đúng và G10 còn hiệu lực, có thể dùng cho TC-01, không thay được mã hết hạn đang thiếu. Tương tự “cần môi trường có đúng build và quan sát tổng” là yêu cầu; phiên đã mở và đối chiếu B24 là thiết lập thực.
-- **Thủ tục (test procedure)** nêu thứ tự thực hiện ca và việc chuẩn bị, hoàn nguyên hoặc dọn dẹp kèm theo. Chẳng hạn: dựng giỏ sạch, chạy TC-01, đưa giỏ về trạng thái đầu rồi chạy TC-02 khi có mã hết hạn, sau đó dọn dữ liệu. Mở giỏ, áp G10 và ghi tổng là các bước bên trong TC-01. **Bộ kiểm thử (test suite)** “Mã giảm giá” tập hợp các thủ tục đã chọn cho đợt kiểm, trong đó có thủ tục chạy TC-01 và TC-02. Danh mục có thể gom các ca theo chủ đề để dễ tìm mà chưa chọn chúng cho đợt chạy nào. Tên bộ không cho biết thứ tự, cách chuẩn bị hay ca nào đã chạy; xem thủ tục, lịch chạy và nhật ký tương ứng. **Test charter** định hướng phiên khám phá bằng mục tiêu/phạm vi, không cố định mọi bước.
-- **Nhật ký (test log)** lưu lượt B24 và 190.000 hiện trên màn; **kết quả (test result)** của lượt RUN-01 là Fail vì tổng quan sát khác kỳ vọng 180.000; **báo cáo (test report)** cho người nhận biết một Fail, một chưa chạy do thiếu mã và phần chưa có bằng chứng. Có thể nằm chung một hồ sơ nhưng trả lời câu hỏi khác nhau.
+#### Có thiết kế chưa chắc đã sẵn sàng chạy
 
-**Sản phẩm công việc kiểm thử (testware)** là đầu ra do các hoạt động kiểm thử tạo, không chỉ danh sách ca và không phải mọi input; việc dùng AC có sẵn không tự biến nó thành testware.
+**Yêu cầu dữ liệu** cho ta biết cần chuẩn bị gì: một giỏ sạch, một mã còn hiệu lực và một mã hết hạn. **Dữ liệu kiểm thử (test data)** là thứ có thể dùng thật trong lần kiểm. Nhóm đã nạp đúng giỏ giả lập và xác nhận G10 còn hiệu lực. Mã hết hạn vẫn thiếu. Tương tự, “cần bản B24 và màn hình đọc được tổng” là yêu cầu môi trường; phiên đã mở, đối chiếu đúng B24 và đọc được tổng mới là thiết lập đã kiểm tra.
 
-| Hoạt động              | Sản phẩm và công dụng                                                                                                            |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Lập kế hoạch           | Kế hoạch, lịch, rủi ro, tiêu chí sẵn sàng/kết thúc, thống nhất việc cần đạt.                                                     |
-| Theo dõi và điều chỉnh | Tình trạng thật và quyết định đổi việc vì thiếu mã hết hạn.                                                                      |
-| Phân tích              | Điều kiện ưu tiên và thiếu sót trong căn cứ, để biết kiểm hoặc làm rõ gì.                                                        |
-| Thiết kế               | Ca, charter, mục đo bao phủ, yêu cầu dữ liệu/môi trường để biết cách kiểm.                                                       |
-| Chuẩn bị triển khai    | Thủ tục, bộ kiểm thử, dữ liệu đã dựng, lịch và thiết lập chạy được; có thể dành cho người chạy hoặc thể hiện trong phép tự động. |
-| Thực thi               | Log, kết quả và sai lệch, tách đã làm, đã thấy, kết luận.                                                                        |
-| Hoàn tất               | Báo cáo, hồ sơ bàn giao, phần mở và việc cải thiện.                                                                              |
+**Thủ tục kiểm thử (test procedure)** tổ chức việc chạy, gồm thứ tự ca và việc chuẩn bị, hoàn nguyên hoặc dọn dẹp khi cần. Với B24: dựng giỏ sạch, chạy TC-01, đưa giỏ về trạng thái đầu, chạy TC-02 khi có mã hết hạn rồi dọn dữ liệu thử. Các việc như nhập G10 và đọc tổng là thao tác trong TC-01; hoàn nguyên giữa hai ca giúp ca sau không thừa hưởng ưu đãi của ca trước.
 
-App đặt phòng: “cần lịch đã có khách” là yêu cầu dữ liệu; lịch giả lập P07 đã tạo đúng trạng thái là dữ liệu sẵn (_fixture_). Thử đổi giờ trên P07 là thao tác trong ca đổi. Thủ tục có thể đặt ca đổi trước ca hủy, với bước hoàn nguyên lịch giữa hai ca. Danh mục có thể liệt kê cả hai ca để dễ tìm. Bộ kiểm thử “Đổi và hủy lịch” của đợt này chọn thủ tục chạy chúng; muốn biết ca nào chạy trước và hoàn nguyên ở đâu, hãy mở thủ tục. Có thể ghi cả bốn trong một chỗ, tên tệp không đổi mục đích.
+#### Bộ kiểm thử, danh mục và đề cương
+
+**Bộ kiểm thử (test suite)** “Mã giảm giá” tập hợp thủ tục đã chọn cho đợt kiểm này, gồm các thủ tục để thực hiện TC-01 và TC-02. Trong khi đó, danh mục có thể liệt kê hàng chục ca mã giảm giá chỉ để dễ tìm. Việc TC-02 thuộc bộ đã chọn không có nghĩa nó chạy được ngay. Muốn biết thứ tự và điều kiện chuẩn bị, xem thủ tục hoặc lịch chạy; muốn biết đã chạy chưa, xem nhật ký. Một **đề cương kiểm thử khám phá (test charter)** có mục đích khác: định hướng điều cần khám phá và phạm vi, không ấn định mọi bước.
+
+Với app đặt phòng, “cần lịch đã có khách” là yêu cầu; lịch giả lập P07 đã tạo đúng trạng thái là dữ liệu có sẵn (fixture). Nếu thủ tục chạy ca đổi giờ rồi mới kiểm hủy, bước đưa P07 về trạng thái đầu nằm giữa hai ca. Chỉ thấy tên P07 trong danh mục không cho biết trạng thái hiện tại hay thủ tục đã được thực hiện chưa.
+
+#### Chạy xong, mỗi loại ghi nhận giúp việc gì?
+
+| Ghi nhận                                                                | Ví dụ từ B24                                                                                                   |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Nhật ký kiểm thử (test log):** đã làm và thấy gì?                     | RUN-01 thực hiện TC-01 trên B24; sau khi áp G10, màn hình hiện 190.000 ₫.                                      |
+| **Kết quả kiểm thử (test result):** lượt đó có đạt không?               | Mong 180.000 ₫, thấy 190.000 ₫, nên lượt không đạt (Fail). Ghi sai lệch thành OBS-01.                          |
+| **Báo cáo kiểm thử (test report):** người nhận cần biết và làm gì tiếp? | Một ca không đạt; một ca chưa chạy vì thiếu mã hết hạn. Rà chênh lệch của G10 và chuẩn bị mã cho ca chưa chạy. |
+
+Nhật ký, kết quả và báo cáo có thể cùng nằm trong một hồ sơ. Tên tệp không quyết định công dụng. **Sản phẩm công việc kiểm thử (testware)** là những đầu ra do hoạt động kiểm thử tạo ra. Hồ sơ không chỉ có ca kiểm thử; ngược lại, một AC có sẵn không tự thành testware vì được dùng làm đầu vào.
+
+| Nhìn lại hoạt động ở bài trước | Đầu ra giúp cả nhóm làm gì?                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Lập kế hoạch                   | Kế hoạch, lịch, rủi ro và tiêu chí bắt đầu/kết thúc làm rõ việc cần đạt.                                 |
+| Theo dõi và điều chỉnh         | Ghi tình trạng thực tế và quyết định đổi thứ tự khi thiếu mã hết hạn.                                    |
+| Phân tích                      | Ghi các điều kiện ưu tiên và chỗ chưa rõ hoặc sai trong căn cứ.                                          |
+| Thiết kế                       | Tạo ca, đề cương khám phá, mục đo bao phủ và yêu cầu dữ liệu/môi trường.                                 |
+| Chuẩn bị triển khai            | Dựng dữ liệu, xác minh môi trường, soạn thủ tục hoặc kịch bản chạy tay/tự động, gom bộ và xếp lịch chạy. |
+| Thực thi                       | Ghi lại lượt, quan sát, kết quả và sai lệch cần xử lý.                                                   |
+| Hoàn tất                       | Bàn giao báo cáo, bằng chứng cần giữ, phần còn mở và việc cần cải thiện.                                 |
+
+Một mục có thể được tạo rồi cập nhật qua nhiều hoạt động. Chọn cách ghi để người sau tìm và dùng được; không cần tạo bảy tệp cho đủ tên.
 
 ## Đọc ngược kết quả, đọc xuôi thay đổi
 
-**Truy vết (traceability)** là liên kết có chủ đích các mục căn cứ, điều kiện, ca, lượt và phát hiện. Mã giúp tìm đường, không phải mẫu bắt buộc.
+**Truy vết (traceability)** là ghi rõ mối liên hệ giữa các mục, để từ một quan sát ta tìm được ca, lượt và căn cứ đã dùng; hoặc từ một quy tắc đổi ta tìm được những chỗ cần xem lại. Liên kết cần đủ rõ để tìm đúng phiên bản, không chỉ trỏ đến tên tính năng. Các mã trong hồ sơ B24 giúp ta lần theo hồ sơ này, không phải mẫu bắt buộc.
 
-| Căn cứ và điều kiện                              | Ca, kỳ vọng, lượt và phát hiện                                  |
-| ------------------------------------------------ | --------------------------------------------------------------- |
-| AC-01 v1: G10 hợp lệ giảm 10%; COND-01 mã hợp lệ | TC-01: 180.000 ₫. RUN-01, B24: 190.000 ₫, Fail; sai lệch OBS-01 |
-| AC-02 v1: hết hạn không giảm; COND-02 mã hết hạn | TC-02: 200.000 ₫. Chưa chạy vì thiếu mã, không có kết quả       |
+Hồ sơ cũ gồm lượt RUN-01 trên B24 và ghi nhận OBS-01 sau khi áp G10. Sau đó, bản mới của tiêu chí AC-01 nâng mức giảm từ 10% lên **15%**. AC-02 vẫn là quy tắc về mã hết hạn.
 
-Đọc ngược từ OBS-01 tới RUN-01 để biết bản chạy và kết quả thực tế, tới TC-01 để biết thiết lập và kết quả mong đợi, về AC-01 v1 để biết vì sao so 180.000. Có thể ghi và báo OBS-01 ngay khi có sai lệch đủ căn cứ dù chưa biết nguyên nhân. Tổng 190.000 ₫ khớp với giảm 5%, nhưng phép tính và một dòng cấu hình 5% đứng riêng chưa chứng minh B24 đã dùng dòng đó. Trong hồ sơ giả lập này, nhóm xác minh thêm: bản ghi tính tiền gắn đúng RUN-01 trên B24 xác nhận G10 đã lấy tỷ lệ 5% từ bản ghi cấu hình đó, giảm 10.000 ₫ trên giỏ 200.000 ₫. Đối chiếu với AC-01 v1, nhóm liên kết OBS-01 với khiếm khuyết cấu hình BUG-01. Liên kết không thay cho điều tra và không giải thích vì sao giá trị 5% đã được cấu hình.
+- **Bắt đầu từ OBS-01.** Bạn sẽ mở mục nào trước để biết đã chạy trên bản nào? Cần lần tiếp qua đâu để chọn được số tiền đem so? Ghi ra căn cứ và lý do không chọn tiêu chí chỉ vì nó vừa được cập nhật.
+- **Bắt đầu từ AC-01 v2.** Với cùng giỏ 200.000 ₫, hãy tính tổng kỳ vọng mới và chọn một ca cần rà. Bạn sẽ dùng kết quả RUN-01 làm bằng chứng cho v2 hay giữ riêng? Còn thiếu gì trước khi kết luận?
 
-Đọc xuôi khi **AC-01 v2** đổi mức giảm thành 15%: cùng giỏ giảm 30.000, kỳ vọng **170.000 ₫**. Rà lại điều kiện, ca kiểm thử, dữ liệu và bằng chứng cần có cho v2; giữ RUN-01 làm lịch sử B24/v1, không sửa kỳ vọng cũ. AC-02 không mặc nhiên thay đổi theo.
+<details>
+<summary>Đọc ngược hồ sơ B24</summary>
 
-Một quy tắc có thể cần nhiều ca ở nhiều trạng thái. Một ca cũng có thể đánh giá nhiều quy tắc nếu thực sự kiểm từng tiêu chí được liên kết. Đừng nối chỉ vì cùng màn hình. Nếu quy tắc mới về quyền sửa lịch chưa có liên kết, chỉ biết hồ sơ thiếu liên kết hoặc bằng chứng cho phiên bản này, chưa biết ứng dụng sai hay chưa ai thử. Tìm căn cứ thật, đối chiếu ghi nhận đúng phiên bản, ghi khoảng trống.
+<Figure
+  image={{
+    src: historicalTraceUrl,
+    width: 416,
+    height: 515,
+    alt: "OBS‑01 trỏ về RUN‑01 trên B24, ca TC‑01, điều kiện COND‑01 và tiêu chí AC‑01 v1; nhánh AC‑02 v1 đến TC‑02 nhưng dừng trước thực thi do thiếu mã.",
+  }}
+  caption="Đọc ngược đường có quan sát; đường mã hết hạn chưa có lượt để lần ngược."
+/>
+
+| Đường liên kết | Căn cứ → điều kiện → ca → lượt → phát hiện                                                                                                                        |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mã hợp lệ      | **AC-01 v1**, giảm 10% → **COND-01**, mã hợp lệ → **TC-01**, kỳ vọng 180.000 ₫ → **RUN-01**, B24 hiện 190.000 ₫, Fail → **OBS-01**, lệch 10.000 ₫.                |
+| Mã hết hạn     | **AC-02 v1**, không giảm → **COND-02**, mã hết hạn → **TC-02**, kỳ vọng 200.000 ₫ → **chưa chạy**, thiếu mã hết hạn; không có kết quả hoặc phát hiện từ lượt này. |
+
+Từ OBS-01, mở RUN-01 trước để xác nhận bản B24 và tổng quan sát được. Sau đó, mở TC-01 để kiểm lại thiết lập và số mong đợi. COND-01 dẫn về AC-01 v1, tiêu chí có hiệu lực khi chạy. Nhờ vậy, ta biết vì sao mốc so là 180.000 ₫ chứ không phải một con số lấy từ tài liệu mới nhất. Nhánh TC-02 mới có thiết kế; chưa có nhật ký để đi ngược từ kết quả.
+
+<details>
+<summary>Đối chiếu bản ghi tính tiền RUN‑01</summary>
+
+Có thể báo OBS-01 ngay khi đủ căn cứ về sai lệch. Số 190.000 ₫ khớp với việc giảm 5%, nhưng cả phép tính này lẫn một dòng cấu hình ghi 5% đều chưa cho biết lượt nào đã dùng dòng đó. Trong hồ sơ giả lập, nhóm tìm được bản ghi tính tiền gắn với **đúng RUN-01 trên B24**: G10 lấy 5% từ dòng cấu hình ấy và giảm 10.000 ₫. Đối chiếu với AC-01 v1, lúc này nhóm mới có căn cứ nối OBS-01 với lỗi cấu hình **BUG-01**. Bằng chứng đó không cho biết vì sao 5% được cấu hình, và tổng trên màn hình không chứng minh khách đã bị thu tiền.
+
+</details>
+
+</details>
+
+<details>
+<summary>Đọc xuôi yêu cầu mới</summary>
+
+<Figure
+  image={{
+    src: newCriteriaImpactUrl,
+    width: 416,
+    height: 347,
+    alt: "AC‑01 v2 dẫn tới xem lại COND‑01, TC‑01 và dữ liệu; kỳ vọng 170.000 ₫, chưa có lượt theo v2. RUN‑01 vẫn thuộc B24/v1.",
+  }}
+  caption="Yêu cầu đổi dẫn đến việc cần làm, không sinh bằng chứng mới."
+/>
+
+**AC-01 v2, giảm 15% → COND-01, mã hợp lệ → rà TC-01 và dữ liệu → tạo lượt và quan sát mới.** Với giỏ sạch 200.000 ₫, 15% là 30.000 ₫, nên kỳ vọng mới là **170.000 ₫**. Điều kiện “mã hợp lệ” vẫn liên quan; cần rà ca, bảo đảm G10 còn hiệu lực, giỏ sạch và bản chạy đúng quy tắc mới. Sau đó mới so tổng quan sát với 170.000 ₫. Hồ sơ đang đọc chưa có lượt đó.
+
+RUN-01 vẫn là bằng chứng lịch sử của B24 theo v1, với kỳ vọng 180.000 ₫. Mở tài liệu v2 không làm lượt v1 chạy lại, cũng không đổi kết quả đã ghi. AC-02 không tự đổi khi AC-01 đổi. Kiểm ảnh hưởng theo liên kết và phần xử lý liên quan trước khi quyết định chạy thêm; đừng coi mọi ca là cần sửa hoặc đã an toàn.
+
+</details>
 
 ### Có liên kết, đã chạy và đạt không phải một số
 
-**Độ bao phủ (coverage)** phải nêu tiêu chí và tập đếm. **Mục đo (coverage item)** là đơn vị đã chọn để theo dõi, chẳng hạn mỗi AC.
+**Độ bao phủ (coverage)** cho biết phần nào của một tập đã được kiểm theo tiêu chí đã chọn. Nếu chọn mỗi AC trong phạm vi là một **mục đo bao phủ (coverage item)**, hãy xem lượt chạy có thực sự đánh giá AC ấy không. Với B24, trước khi đối chiếu các số dưới đây, hãy thử trả lời: một lượt không đạt có được tính là đã đánh giá AC không?
 
-- **2/2 AC có ca liên kết**: cả hai tiêu chí trong phạm vi này đều có ca được thiết kế.
-- **1/2 ca đã chạy**: TC-01 có lượt, TC-02 chưa.
-- **0/1 ca đã chạy đạt**: Fail là kết quả của ca duy nhất đã chạy, không tính ca chưa chạy là Fail.
-- **1/2 mục được kiểm nếu hai AC là tập mục và lượt thực sự đánh giá AC tương ứng.** Một lượt Fail vẫn đánh giá mục đó; được kiểm ≠ đạt.
+| Phép đếm ở thời điểm bàn giao B24 | Số đếm và căn cứ                                                                                            |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| AC có ca liên kết                 | **2/2 AC.** Hai tiêu chí trong hồ sơ đều có ca đã thiết kế.                                                 |
+| Ca đã chạy                        | **1/2 ca.** Chỉ TC-01 có lượt thực thi.                                                                     |
+| AC thực sự được đánh giá          | **1/2 AC.** RUN-01 đã so tổng với kỳ vọng từ AC-01 v1. Sai lệch vẫn là bằng chứng mục này đã được đánh giá. |
+| Ca đạt trong số ca đã chạy        | **0/1 ca.** Lượt duy nhất không đạt. TC-02 chưa chạy nên không nằm trong mẫu số này và không phải Fail.     |
 
-Nối rủi ro với ca và kết quả để biết còn phải kiểm gì: nguy cơ thu quá tiền gắn với TC-01, và RUN-01 ghi tổng hiển thị cao hơn tổng kỳ vọng. Nguy cơ vẫn cho hưởng mã hết hạn gắn với TC-02; ca này chưa chạy nên hồ sơ chưa cho biết B24 xử lý ra sao. Liên kết cũng giúp đánh giá ảnh hưởng thay đổi và đọc báo cáo. Nó không chứng nhận chất lượng hoặc tuân thủ; người quyết định vẫn phải đọc điều kiện và phiên bản gắn với bằng chứng. Sang bài sau, dùng đúng căn cứ và sự sai khác để trao đổi, không quy kết trước.
+Dùng dấu vết để bàn giao theo rủi ro: RUN-01 ghi tổng hiển thị cao hơn cam kết 10.000 ₫. Với rủi ro mã hết hạn vẫn được giảm, chưa có lượt cho TC-02; cần chuẩn bị mã rồi kiểm. Nếu một yêu cầu về quyền sửa lịch thiếu liên kết, đừng ghi “ứng dụng sai” hay “chưa ai thử”. Hãy tìm bản căn cứ và nhật ký đúng phiên bản trước khi kết luận hồ sơ còn thiếu phần nào. Liên kết tốt hỗ trợ báo cáo, đánh giá ảnh hưởng và đối chiếu khi cần kiểm tra hồ sơ; không tự chứng nhận chất lượng hay tuân thủ.
 
 ### Một ca có thể tạo bằng chứng cho nhiều tiêu chí
 
-Màn tra đơn có **AC-A**: lọc tên “Linh” chỉ còn đơn của Linh, và **AC-B**: bấm **Xóa bộ lọc** phải khôi phục danh sách ban đầu. Ca T1 dùng danh sách giả có đúng đơn của Linh và đơn của Nam. Người chạy kiểm cả hai điểm: sau lọc còn đúng đơn Linh (**A đạt**); sau xóa bộ lọc vẫn chỉ còn đơn Linh (**B không đạt**). T1 có cả hai điểm kiểm, nên cả ca **không đạt**. Ca T2 cũng kiểm B, nhưng dùng một từ khóa không có kết quả rồi xóa bộ lọc; ca này chưa chạy.
+Màn tra đơn có hai đơn giả lập, một của **Linh** và một của **Nam**. AC-A yêu cầu lọc “Linh” chỉ còn đơn của Linh. AC-B yêu cầu **Xóa bộ lọc** khôi phục danh sách ban đầu. Đây là các điểm đã được ghi trong ca T1:
 
-Với **hai AC và hai ca đã lập**, báo riêng: **2/2 AC có liên kết**, **1/2 ca đã chạy**, **2/2 AC đã được đánh giá trong ít nhất một lượt**, và **0/1 ca đã chạy đạt**. Có dữ liệu cho cả hai AC không có nghĩa cả hai đều đạt, hay mọi đường đi của B đều đã kiểm. Nếu T1 chỉ lọc mà không bấm Xóa, cùng màn hình cũng không đủ để nối lượt đó với B.
+| Điểm kiểm T1                  | Kỳ vọng → quan sát → kết quả                               |
+| ----------------------------- | ---------------------------------------------------------- |
+| Sau khi lọc “Linh” (AC-A)     | Chỉ còn đơn Linh → chỉ còn đơn Linh → **đạt**.             |
+| Sau khi bấm Xóa bộ lọc (AC-B) | Đủ đơn Linh và Nam → vẫn chỉ còn đơn Linh → **không đạt**. |
+
+T1 không đạt vì điểm kiểm thứ hai không đạt. T2 cũng liên kết AC-B, nhưng lọc bằng từ khóa không có kết quả rồi mới xóa; T2 chưa chạy. Báo cáo đúng là **2/2 AC có ca liên kết**, **2/2 AC thực sự được đánh giá**, **1/2 ca đã chạy**, **0/1 ca đã chạy đạt**. Đã đánh giá AC-B ở một đường đi không có nghĩa đã kiểm hết các đường đi của nó.
+
+Nếu nhật ký T1 chỉ ghi thao tác lọc mà không có thao tác xóa và kết quả sau xóa, ta vẫn có hai liên kết thiết kế nhưng chỉ có bằng chứng thực thi cho **1/2 AC**. Giữ AC-B là phần cần bổ sung bằng chứng; không điền kết quả cho nó chỉ vì ca mở cùng một màn hình.
 
 ## Thực hành ngắn: Truy vết thông báo nhận sách
 
@@ -154,8 +234,8 @@ Bạn có thể viết khác ví dụ hoặc dùng gạch đầu dòng nếu v�
 
 <LearningBlock kind="takeaways" locale="vi" id="f01-06-takeaways">
 
-- Căn cứ trả lời “so với gì”, đối tượng trả lời “đánh giá cái gì”, còn testware cho biết phép kiểm được chuẩn bị và thực hiện ra sao.
-- Đọc ngược để hiểu kết quả; đọc xuôi để biết việc cần xem lại khi yêu cầu đổi.
-- Nói rõ đang đếm liên kết, lượt đã chạy hay kết quả đạt.
+- Đối tượng là thứ đang kiểm, căn cứ là nguồn dùng để so, testware giúp chuẩn bị, chạy và đọc lại phép kiểm.
+- Đọc ngược để hiểu kết quả theo đúng phiên bản; đọc xuôi để tìm phần phải rà và bằng chứng còn thiếu khi quy tắc đổi.
+- Nói rõ đang đếm tiêu chí có ca, tiêu chí thực sự được đánh giá, ca đã chạy hay ca đã đạt.
 
 </LearningBlock>

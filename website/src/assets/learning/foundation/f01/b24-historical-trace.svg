@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 515" width="416" height="515">
+  <title>Hai đường truy vết trong hồ sơ B24</title>
+  <desc>Đọc ngược từ OBS‑01 qua RUN‑01 trên B24, TC‑01 và COND‑01 về AC‑01 v1. Đường mã hết hạn đi từ AC‑02 v1 đến TC‑02, nhưng chưa chạy vì thiếu mã.</desc>
+  <defs>
+    <marker id="lookup-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#9A3412"/>
+    </marker>
+    <marker id="design-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#596A80"/>
+    </marker>
+  </defs>
+  <rect width="416" height="515" rx="12" fill="#F8FAFC"/>
+  <g font-family="sans-serif" fill="#1E293B" font-size="22">
+    <text x="20" y="33" font-size="24" font-weight="700">Đọc ngược</text>
+    <g fill="#FFF" stroke="#596A80" stroke-width="1.5">
+      <rect x="20" y="45" width="376" height="36" rx="6"/>
+      <rect x="20" y="96" width="376" height="36" rx="6"/>
+      <rect x="20" y="147" width="376" height="36" rx="6"/>
+      <rect x="20" y="198" width="376" height="36" rx="6"/>
+      <rect x="20" y="249" width="376" height="36" rx="6"/>
+    </g>
+    <g stroke="#9A3412" stroke-width="2" marker-end="url(#lookup-arrow)">
+      <path d="M208 82V94"/>
+      <path d="M208 133V145"/>
+      <path d="M208 184V196"/>
+      <path d="M208 235V247"/>
+    </g>
+    <g font-weight="700">
+      <text x="32" y="70">OBS‑01</text>
+      <text x="32" y="121">RUN‑01</text>
+      <text x="32" y="172">TC‑01</text>
+      <text x="32" y="223">COND‑01</text>
+      <text x="32" y="274">AC‑01 v1</text>
+    </g>
+    <g text-anchor="end">
+      <text x="384" y="70">Lệch 10.000 ₫</text>
+      <text x="384" y="121">B24 · 190.000 ₫ · Fail</text>
+      <text x="384" y="172">Kỳ vọng 180.000 ₫</text>
+      <text x="384" y="223">Mã hợp lệ</text>
+      <text x="384" y="274">10%</text>
+    </g>
+    <path d="M20 302H396" stroke="#596A80" stroke-width="1"/>
+    <text x="20" y="329" font-size="24" font-weight="700">Đã thiết kế, chưa chạy</text>
+    <g fill="#FFF" stroke="#596A80" stroke-width="1.5">
+      <rect x="20" y="340" width="376" height="34" rx="6"/>
+      <rect x="20" y="382" width="376" height="34" rx="6"/>
+      <rect x="20" y="424" width="376" height="34" rx="6"/>
+      <rect x="20" y="466" width="376" height="34" rx="6" stroke-dasharray="6 4"/>
+    </g>
+    <g stroke="#596A80" stroke-width="2" marker-end="url(#design-arrow)">
+      <path d="M208 374V381"/>
+      <path d="M208 416V423"/>
+      <path d="M208 458V465"/>
+    </g>
+    <g font-weight="700">
+      <text x="32" y="364">AC‑02 v1</text>
+      <text x="32" y="406">COND‑02</text>
+      <text x="32" y="448">TC‑02</text>
+    </g>
+    <g text-anchor="end">
+      <text x="384" y="364">Không giảm</text>
+      <text x="384" y="406">Mã hết hạn</text>
+      <text x="384" y="448">Kỳ vọng 200.000 ₫</text>
+    </g>
+    <text x="208" y="490" text-anchor="middle" font-weight="700">Chưa chạy · thiếu mã</text>
+  </g>
+</svg>
