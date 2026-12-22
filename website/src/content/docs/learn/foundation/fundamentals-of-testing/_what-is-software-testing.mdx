@@ -31,60 +31,96 @@ references:
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
-Khách hủy đơn lúc 10:10. Ứng dụng chấp nhận; ở quầy đóng gói, nhân viên vẫn in phiếu cũ. Nếu chỉ nhìn màn hình của khách, bạn có thể nói chức năng hủy đã hoạt động. Nhưng người đóng gói cần biết đơn đã hủy để không tiếp tục làm. Trước khi kiểm thử, cần nói rõ mình muốn biết điều nào; mỗi câu hỏi đòi hỏi một bằng chứng khác nhau.
+Khách bấm hủy đơn; ở quầy, nhân viên chuẩn bị in phiếu đóng gói. Điều gì phải đúng để cả hai bên làm được việc của mình? Một lượt kiểm có ích bắt đầu từ câu hỏi cần trả lời, không bắt đầu từ nút cần bấm.
 
 <LearningBlock kind="objectives" locale="vi" id="f01-01-objectives">
 
-- Xác định đối tượng và mục tiêu kiểm thử, rồi chọn bằng chứng phù hợp, kể cả khi chưa có phần mềm để chạy.
-- Phân biệt verification và validation bằng căn cứ đối chiếu; giải thích vì sao hai kết luận có thể khác nhau trong cùng tình huống.
+- Xác định đối tượng và mục tiêu kiểm thử, rồi chọn bằng chứng phù hợp, kể cả khi chưa có bản phần mềm để chạy.
+- Phân biệt verification và validation bằng căn cứ đối chiếu; giải thích vì sao có thể có hai kết luận khác nhau trong cùng tình huống.
 - Nêu một cách kiểm thử giúp giảm rủi ro hoặc hỗ trợ quyết định, đồng thời chỉ ra giới hạn của bằng chứng.
 
 </LearningBlock>
 
 ## Biết mình cần quyết định gì trước khi chạy
 
-**Kiểm thử (testing)** là tập hợp các hoạt động để tìm khiếm khuyết và đánh giá chất lượng của các sản phẩm công việc. Sản phẩm công việc là thứ đội dự án tạo ra, như yêu cầu, bản thiết kế, mã nguồn hoặc bản phần mềm. Khi đem một thứ ra đánh giá, thứ đó là **đối tượng kiểm thử (test object)**. **Mục tiêu kiểm thử (test objective)** nói rõ ta cần biết gì về đối tượng ấy và vì sao cần biết. “Tính năng hủy đơn” là đối tượng; “xem bản phần mềm đó có từ chối hủy khi quá thời hạn hay không” là một mục tiêu.
+**Kiểm thử (testing)** là tập hợp các hoạt động để tìm khiếm khuyết và đánh giá chất lượng sản phẩm công việc. Sản phẩm công việc là thứ đội dự án tạo ra, như yêu cầu, bản thiết kế, mã nguồn hoặc bản phần mềm. Thứ được đem ra đánh giá là **đối tượng kiểm thử (test object)**. **Mục tiêu kiểm thử (test objective)** nói rõ cần biết gì về đối tượng và vì sao. “Luồng hủy đơn” là đối tượng; “xem bản phần mềm có chặn hủy khi quá hạn để tránh đổi đơn ngoài thời gian cho phép không” mới là mục tiêu.
 
-Mục tiêu dẫn đến hoạt động, hoạt động tạo bằng chứng, và bằng chứng giúp đội đưa ra quyết định. Ví dụ, trong một dự án đặt lịch chưa có **build** (bản phần mềm cụ thể), hai điều khoản đang có hiệu lực lại cho hai chỉ dẫn trái nhau về việc có được đổi lịch sau khi xác nhận hay không. Đọc chúng đặt cạnh nhau trong một **review** (buổi hoặc lượt xem xét) đã chỉ ra được mâu thuẫn. Đó là **kiểm thử tĩnh (static testing)**: đánh giá mà không chạy chính đối tượng kiểm thử. Ngoài review, **phân tích tĩnh (static analysis)** có thể dùng công cụ đọc mã để tìm vấn đề mà không thực thi chương trình đang được kiểm. Bằng chứng của lượt review trên là hai điều khoản và điều kiện áp dụng trùng nhau; chưa có bằng chứng về hành vi của một build. Đội có thể thống nhất một quy tắc trước khi chuyển cho người thiết kế. Nếu đợi đến khi đã xây màn hình, thông báo và ca kiểm thử dựa trên các cách hiểu khác nhau, đội có thể phải làm lại cả ba.
+Từ mục tiêu, tìm **căn cứ đối chiếu** như quy tắc được duyệt hoặc nhu cầu đã xác nhận. Căn cứ cho biết phải tìm bằng chứng gì. Sau khi kiểm, kết luận chỉ nên nói đến điều mà bằng chứng thực sự trả lời.
 
-Khi đã có build, **kiểm thử động (dynamic testing)** cho thấy phần mềm thực sự làm gì trong điều kiện được tạo ra. Một lượt chạy có thể làm lộ **failure**, tức hành vi không đáp ứng điều đã được quy định trong điều kiện đó. Lượt chạy ghi lại sự sai khác để đội điều tra; nó không nhất thiết cho biết chỗ khiếm khuyết nằm ở đâu. Vì vậy, review một yêu cầu và chạy một luồng trên build có thể bổ sung cho nhau, chứ không phải hai cách thu cùng một loại bằng chứng.
+| Đối tượng và điều cần biết                                                               | Cách kiểm và dữ kiện                                                                                       | Kết luận có căn cứ                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Yêu cầu đặt lịch: quy tắc đổi giờ có nhất quán không?                                    | Đặt cạnh nhau hai điều khoản đang có hiệu lực cho cùng một lịch đã xác nhận: một cho đổi giờ, một cấm đổi. | Hai điều khoản mâu thuẫn. Chưa biết phần mềm sẽ làm gì.                                         |
+| Một build, tức bản phần mềm cụ thể: có chặn đổi lịch trong tình huống đã quy định không? | Tạo đúng tình huống rồi thử đổi trên build; ghi hệ thống chấp nhận hay từ chối.                            | Đối chiếu hành vi quan sát được với quy tắc áp dụng cho lượt đó. Sai lệch chưa nói nguyên nhân. |
 
-Không phải lượt kiểm thử nào cũng cần mọi mục tiêu. Khi rà yêu cầu, bạn có thể cần phát hiện chỗ mâu thuẫn; với bản chạy, bạn có thể cần làm lộ hành vi sai, kiểm tra yêu cầu đã định, hoặc có bằng chứng cho phần cần **bao phủ (coverage)**. Nếu mục tiêu đòi hỏi bằng chứng trước và sau thời hạn hủy, chỉ khoanh tên tính năng trong phạm vi rồi thử một đơn còn hạn là chưa đủ. Với mục tiêu khác, đội có thể kiểm tra một nghĩa vụ hợp đồng hoặc quy định thực sự áp dụng, hay xem người dùng có hoàn thành được công việc thực tế. Các mục tiêu này giúp thu thông tin cho người ra quyết định và tăng mức tin cậy có căn cứ, không phải tạo một chữ “đạt” chung cho mọi khía cạnh.
+Hàng đầu là **kiểm thử tĩnh (static testing)**: không chạy đối tượng được kiểm. Ở đây, một lượt **xem xét (review)** giúp giữ lại cả hai điều khoản và điều kiện trùng nhau để nghiệp vụ chốt quy tắc. Không cần chọn đại một điều để đội viết màn hình, thông báo và ca kiểm rồi có thể phải sửa cả ba.
+
+### Bằng chứng từ mã và từ bản chạy
+
+Công cụ cũng có thể hỗ trợ **phân tích tĩnh (static analysis)**. Hãy đọc một cảnh báo minh họa:
+
+> “Bước 2 có lệnh kết thúc hàm trong mọi trường hợp; lệnh ghi nhận ở bước 3 không thể được thực hiện.”
+
+Dữ kiện cần xem là đường đi trong mã và vị trí hai lệnh; không cần chạy đoạn mã để xem vì sao cảnh báo xuất hiện. Đó là chỗ để đối chiếu với điều mã phải làm, không phải nhật ký chứng minh khách từng gặp lỗi.
+
+Hàng thứ hai là **kiểm thử động (dynamic testing)**: chạy phần mềm để biết nó làm gì trong một điều kiện cụ thể. Nếu hành vi không đáp ứng điều đã quy định, lượt chạy có thể làm lộ **sự cố lúc chạy (failure)**. Review yêu cầu và chạy phần mềm bổ sung cho nhau: một việc cho thấy quy tắc có vấn đề gì, việc kia cho thấy hành vi nào xảy ra trong điều kiện đã tạo.
+
+**Tự thử trước khi chuyển sang ví dụ:** Đội chưa có build; hai quy tắc đổi lịch ở hàng đầu đều đang có hiệu lực. Hãy viết một mục tiêu khả thi, một bằng chứng giao cho nghiệp vụ và một điều bằng chứng đó không chứng minh.
+
+<details>
+<summary>Đối chiếu mục tiêu khi chưa có build</summary>
+
+Kiểm tra tính nhất quán của yêu cầu là khả thi. Dẫn lại hai điều khoản và chỉ ra chúng nói ngược nhau về chính một lịch đã xác nhận. Việc đó cho đội cơ hội làm rõ yêu cầu trước khi xây; không cho biết bản chạy sẽ chấp nhận hay từ chối đổi lịch. Nếu mục tiêu của bạn là quan sát hành vi bản chạy, phải đợi có đúng đối tượng để kiểm.
+
+</details>
+
+Mục tiêu thay đổi theo việc đội cần quyết định. Có lúc cần tìm khiếm khuyết trong tài liệu, làm lộ hành vi sai trên bản chạy, hoặc kiểm một điều khoản hợp đồng hay quy định **thực sự áp dụng**. Có lúc cần biết các tình huống quan trọng đã được kiểm đến đâu, hoặc người dùng có làm xong việc trong bối cảnh thực tế không. Chọn mục tiêu phù hợp giúp đội có căn cứ tin tưởng kết quả nào và biết phần nào còn rủi ro. Không phải lượt kiểm nào cũng phục vụ tất cả các mục tiêu đó.
 
 ## Cùng một tính năng, hai căn cứ đối chiếu
 
-**Verification** là kiểm tra đối tượng có phù hợp với **yêu cầu đã quy định** hay không. **Validation** là đánh giá đối tượng có đáp ứng **nhu cầu của người dùng và các bên liên quan trong bối cảnh sử dụng dự kiến** hay không. Hãy xem bằng chứng của hai câu hỏi trên luồng hủy đơn giả lập:
+**Verification (xác minh theo yêu cầu đã quy định)** hỏi đối tượng có phù hợp với điều đã được đặc tả không. **Validation (đánh giá sự phù hợp với nhu cầu sử dụng)** hỏi đối tượng có đáp ứng nhu cầu của người dùng hoặc các bên liên quan trong bối cảnh dự kiến không. Để biết đang trả lời câu nào, hãy nhìn vào căn cứ bạn đem ra so.
 
-### Quy tắc về thời hạn hủy
+Đây là hồ sơ giả lập trên **build BAN-12**. `CAN-v1` là tiêu chí chấp nhận (acceptance criterion, AC) đã thống nhất cho thao tác hủy. Tạo hai đơn tương đương lúc **10:00**; cả hai vẫn chưa bàn giao khi thử. Đọc hai hàng theo chiều: câu hỏi và căn cứ, rồi đến cách thu bằng chứng và quan sát.
 
-**Câu hỏi:** Khách có hủy được đúng quy tắc về thời hạn không?
+| Câu hỏi và căn cứ                                                                                        | Cách thu bằng chứng                                                                                               | Quan sát                                                                  |
+| -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Khách có hủy đúng thời hạn?** CAN-v1 cho hủy đơn chưa bàn giao trong vòng 30 phút kể từ lúc tạo đơn.   | Thử hủy đơn thứ nhất lúc **10:10** (+10 phút) và đơn thứ hai lúc **10:35** (+35 phút).                            | Ứng dụng chấp nhận lượt 10:10, từ chối lượt 10:35.                        |
+| **Quầy có biết đơn đã hủy trước lúc in?** Nhân viên cần thấy trạng thái hủy trước khi in phiếu đóng gói. | Dùng lượt hủy thành công 10:10; quan sát màn hình quầy khi nhân viên chuẩn bị in như trong công việc thường ngày. | Nhân viên không thấy trạng thái hủy trước lúc in và vẫn in được phiếu cũ. |
 
-**Căn cứ và cách kiểm:** Tiêu chí chấp nhận đã thống nhất (acceptance criterion, AC) `CAN-v1`: khách được hủy đơn chưa bàn giao trong vòng 30 phút kể từ lúc tạo đơn. Tạo hai đơn tương đương lúc 10:00, cả hai còn chưa bàn giao khi kiểm. Thử hủy đơn thứ nhất lúc 10:10 (sau 10 phút), đơn thứ hai lúc 10:35 (sau 35 phút).
+**Viết lời bàn giao trước khi đối chiếu.** Hãy viết hai dòng để người phụ trách đọc: dòng nào so với CAN-v1, dòng nào so với nhu cầu của quầy? Mỗi dòng ghi kết quả và dẫn đúng quan sát. Nếu còn thời gian cho một lượt ở đúng **30:00** kể từ lúc tạo đơn, bạn cần làm rõ điều gì trước khi chạy?
 
-**Quan sát và kết luận:** 10:10 hủy được; 10:35 không hủy được. Hành vi phù hợp với `CAN-v1` ở hai mẫu đã kiểm: một mẫu còn hạn, một mẫu quá hạn.
+<details>
+<summary>Đối chiếu hai kết luận</summary>
 
-### Nhu cầu của quầy đóng gói
+| Điều đánh giá                        | Lời bàn giao mẫu                                                                                                                                            |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Theo quy tắc, **verification**       | “BAN-12, hai đơn tạo lúc 10:00 chưa bàn giao: hủy được sau 10 phút, không hủy được sau 35 phút. Hai mẫu này phù hợp CAN-v1.”                                |
+| Theo nhu cầu sử dụng, **validation** | “Với đơn đã hủy ở lượt 10:10, quầy không thấy trạng thái hủy trước lúc in và vẫn in được phiếu cũ. Nhu cầu của quầy chưa được đáp ứng trong lượt mô phỏng.” |
 
-**Câu hỏi:** Quầy đóng gói có biết đơn đã hủy trước khi in không?
+Chưa có bằng chứng cho đơn đã bàn giao. Với đúng 30:00, hỏi người phụ trách quy tắc xem mốc đó còn được tính là trong hạn không; hai mẫu +10 và +35 không quyết định được. Nếu viết “hủy đơn đạt”, dòng đó che mất rủi ro ở quầy. Nếu viết “quy tắc 30 phút sai vì quầy in phiếu cũ”, bạn đã dùng quan sát ở quầy để kết luận về một điều mà nó không kiểm. Hai hàng cũng không cho biết vì sao phiếu cũ vẫn in được.
 
-**Căn cứ và cách kiểm:** Nhu cầu đã xác nhận với quầy: nhân viên phải thấy đơn đã hủy trước khi in phiếu đóng gói. Trong mô phỏng công việc, sau lượt hủy thành công lúc 10:10, quan sát màn hình quầy khi nhân viên chuẩn bị in.
+</details>
 
-**Quan sát và kết luận:** Nhân viên không thấy trạng thái hủy trước khi in và vẫn in được phiếu cũ. Nhu cầu vận hành chưa được đáp ứng trong lượt mô phỏng này.
+**Phạm vi** cho biết điều gì nằm trong đợt kiểm. **Độ bao phủ (coverage)** cho biết đã đánh giá đến đâu so với những tình huống hoặc hạng mục cần xét. Khoanh “hủy đơn” trong phạm vi không tạo ra bằng chứng. Nếu đội cần kiểm cả trường hợp còn hạn và quá hạn, lượt 10:10 một mình không đáp ứng mục tiêu; lượt 10:35 bổ sung đúng phía còn thiếu, nhưng không lấp khoảng trống đúng mốc.
 
-Kết luận thứ nhất chỉ áp dụng cho hai mẫu chưa bàn giao. Hai lượt không cho biết bản chạy xử lý ra sao khi đã bàn giao hoặc đúng 30 phút sau khi tạo đơn. Trước khi kiểm đúng 30:00, cần làm rõ mốc này còn được tính là trong hạn hay không. Kết luận thứ hai cho thấy có khoảng trống trong luồng ở quầy, không chỉ ra quy tắc 30 phút sai hay vì sao phiếu cũ vẫn in được. Đội có thể trao đổi với quầy để làm rõ cách báo hủy cần có và kiểm lại luồng từ thao tác hủy của khách đến lúc in. Nếu chưa có đủ bằng chứng cho luồng đó, người có trách nhiệm cân nhắc biện pháp giảm thiểu, thu hẹp phạm vi hoặc lùi phần phát hành liên quan. Kiểm thử giúp giảm rủi ro khi phát hiện vấn đề trước lúc sử dụng thật và cho đội căn cứ quyết định việc cần làm. Ghi nhận phiếu cũ vẫn in được không tự sửa hành vi đó; đội phải thực hiện biện pháp đã chọn rồi thu bằng chứng mới để xem biện pháp có hiệu quả không. Các lượt đạt cũng không bảo đảm phần mềm hết khiếm khuyết, tuân thủ đầy đủ hay sẵn sàng phát hành.
+Cách kiểm không quyết định tên hai mục đích. Chạy BAN-12 để so với CAN-v1 là verification bằng kiểm thử động. Khi chưa có bản chạy, quầy có thể cùng xem thiết kế để tìm nơi báo trạng thái trước khi in. Nếu không có, review góp bằng chứng về mức độ phù hợp của **thiết kế** với cách sử dụng; chưa nói phần mềm khi chạy sẽ làm gì. Một lượt quan sát có thể phục vụ cả hai mục đích nếu mỗi kết luận có căn cứ riêng. Chức danh, thời điểm và chữ ký duyệt không thay cho căn cứ đó.
 
-Tên hai khái niệm nói về **chuẩn đem ra so**, không phải cách thực hiện. Chạy một build để đối chiếu AC là verification bằng kiểm thử động. Trước khi có build, quầy có thể cùng đọc yêu cầu và đối chiếu với cách in phiếu đang dùng. Nếu nhu cầu báo hủy trước khi in bị bỏ sót, việc xem xét có thể góp vào validation của yêu cầu từ sớm; nó chưa cho thấy phần mềm khi chạy đáp ứng nhu cầu đó. Một lượt quan sát có thể phục vụ cả hai mục đích nếu có căn cứ thích hợp cho từng kết luận. Chữ ký duyệt, chức danh người kiểm hay thời điểm thực hiện không tự quyết định đó là verification hay validation.
+## Từ phát hiện đến quyết định
 
-### Ghi hai kết luận thay vì một dòng “hủy đơn đạt”
+Trong ca hủy đơn, bằng chứng làm lộ rủi ro **quầy tiếp tục xử lý một đơn đã hủy**. Đội có thể xác nhận với quầy cách báo hủy cần có, rồi thực hiện biện pháp và kiểm lại cả luồng từ lúc khách hủy đến trước lúc in. Khi chưa đủ bằng chứng, người phụ trách cân nhắc biện pháp giảm thiểu, thu hẹp hoặc lùi phần phát hành liên quan. Kiểm thử giúp phát hiện sớm và hỗ trợ quyết định; ghi lại rủi ro không tự sửa luồng. Vài lượt đạt cũng không chứng minh phần mềm hết khiếm khuyết, tuân thủ đầy đủ hay sẵn sàng phát hành.
 
-Trong biên bản CAN-v1, ghi **bản được kiểm, yêu cầu, điều kiện, quan sát và phạm vi kết luận**. Chẳng hạn: “Build BAN-12: hai đơn tạo lúc 10:00, chưa bàn giao. Hủy được lúc 10:10 và không hủy được lúc 10:35; hai mẫu phù hợp quy tắc thời hạn. Chưa kiểm đúng mốc 30 phút và chưa kiểm đơn đã bàn giao.” Ghi kết quả ở quầy vào dòng riêng, kèm bước **chuẩn bị in** và điều nhân viên thực sự thấy. Nhờ vậy người đọc không dùng chữ “đạt” ở dòng đầu để bỏ qua rủi ro ở dòng sau.
+**Chuyển sang bài toán đặt bàn.** Đặc tả yêu cầu lưu đúng hai khung 09:00–10:00 và 10:00–11:00. Hệ thống đã lưu đúng hai khung nhưng xếp khách lần lượt ở bàn A rồi bàn B. Khách cần giữ thiết bị tại chỗ nên muốn ngồi cùng bàn xuyên hai khung. Thay dòng “Đặt được, tính năng ổn” bằng hai dòng có căn cứ. Thêm một câu hỏi cho người vận hành khi không còn bàn trống xuyên cả hai khung.
 
-**Tự viết lời bàn giao.** Một app đặt bàn lưu đúng 09:00–10:00 và 10:00–11:00 như đặc tả, nhưng xếp khách lần lượt vào bàn A và B. Người dùng cần ngồi cùng một bàn để giữ thiết bị tại chỗ. Đồng đội ghi “Đặt được, tính năng ổn”. Hãy sửa thành hai dòng: điều đạt khi so với đặc tả và điều chưa đáp ứng khi dùng thật. Nếu chỉ còn một lần trao đổi trước khi đội sửa, bạn sẽ hỏi người vận hành điều gì? Tự đối chiếu: câu hỏi có giúp đội biết cần xử lý ra sao khi không còn một bàn trống xuyên cả hai khung không? Hai lượt lưu giờ không trả lời được tình huống đó.
+<details>
+<summary>Đối chiếu lời bàn giao đặt bàn</summary>
+
+Hai khung đã lưu đúng như đặc tả trong lượt đó. Việc đổi từ bàn A sang B không đáp ứng nhu cầu giữ thiết bị tại chỗ. Hỏi người vận hành: “Nếu không còn một bàn trống cho cả hai khung, khách cần được báo và có những lựa chọn nào trước khi xác nhận?” Bằng chứng lưu đúng giờ không trả lời tình huống này, và việc phải đổi bàn không cho thấy nguyên nhân nằm ở đâu.
+
+</details>
 
 <LearningBlock kind="takeaways" locale="vi" id="f01-01-takeaways">
 
-- Đối tượng là thứ đang được đánh giá; mục tiêu là điều cần biết để chọn cách kiểm và thu bằng chứng. Không cần đợi có build mới bắt đầu đánh giá yêu cầu.
-- Verification so với yêu cầu đã quy định; validation so với nhu cầu trong bối cảnh sử dụng. Đúng quy tắc trên mẫu vẫn có thể không đáp ứng công việc thực tế.
-- Nêu kết quả kèm điều kiện đã kiểm và phần còn chưa rõ. Ở bài tiếp theo, một lượt kiểm sẽ cho thấy chất lượng còn có thể đạt ở mặt này nhưng không đạt ở mặt khác.
+- Chọn cách kiểm từ đối tượng, mục tiêu và căn cứ. Kiểm thử không chỉ là chạy phần mềm.
+- Verification so với yêu cầu đã quy định; validation so với nhu cầu trong bối cảnh sử dụng. Hai kết luận có thể khác nhau dù cùng một luồng.
+- Báo điều đã quan sát, giới hạn và bước tiếp theo. Ở bài sau, ta sẽ thấy một lượt chạy cũng có thể đạt ở một mặt chất lượng nhưng không đạt ở mặt khác.
 
 </LearningBlock>
