@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: website-ci-${{ github.event_name }}-${{ github.ref }}
@@ -75,3 +76,42 @@ jobs:
             sleep .2
           done
           pnpm smoke
+
+      - name: Lesson quality regression fixture
+        id: lesson-quality-fixture
+        run: node tests/fixtures/lesson-quality/smoke.mjs
+      - name: Exact candidate lesson quality gates
+        if: ${{ !cancelled() && steps.lesson-quality-fixture.outcome != 'skipped' }}
+        id: lesson-quality-candidate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TESTERLAB_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          options=()
+          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            git cat-file -e "$BASE_SHA^{commit}"
+            options+=(--base "$BASE_SHA")
+          fi
+          # The original seven lessons are an intentional negative control only
+          # while their pre-refinement source is still present.
+          f01_baseline=7d0f8ce611399fa16fd8f6b2304021e4f01e8227
+          if git cat-file -e "$f01_baseline^{commit}" &&
+            git diff --quiet "$f01_baseline" HEAD -- src/content/docs/learn/foundation/fundamentals-of-testing; then
+            options+=(--calibrate-f01)
+          fi
+          pnpm lesson:quality "${options[@]}"
+      - name: Keep authorized lesson quality evidence
+        id: lesson-quality-artifact
+        if: ${{ !cancelled() && (steps.lesson-quality-fixture.outcome != 'skipped' || steps.lesson-quality-candidate.outcome != 'skipped') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lesson-quality-${{ github.run_attempt }}
+          path: website/test-results/lesson-quality/
+          if-no-files-found: error
+      - name: Link lesson quality evidence
+        if: ${{ !cancelled() && steps.lesson-quality-artifact.outputs.artifact-url != '' }}
+        env:
+          LESSON_EVIDENCE: ${{ steps.lesson-quality-artifact.outputs.artifact-url }}
+        run: printf '\n[Lesson quality evidence](%s)\n' "$LESSON_EVIDENCE" >> "$GITHUB_STEP_SUMMARY"

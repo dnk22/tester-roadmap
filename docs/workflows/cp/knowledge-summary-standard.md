@@ -13,8 +13,8 @@ CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules car
 
 ## Standing rules
 
-- CP-R04 Canonical Markdown Summary is a concise, standalone revision aid distilled from verified research: key concepts, relationships, essential conditions and memorable examples only as needed. It is not a second textbook or a copy of MDX. It must be intelligible without website or external links, and agree with detailed MDX.
-- CP-R05 No word/page/heading/card count quota or uniform length; keep Summary genuinely concise for quick recall, not artificially constrained to two pages; place extended explanations and examples in detailed MDX, not PDF. Respect renderer safety/layout and actual audience.
+- CP-R04 Canonical Markdown Summary is a concise standalone learning and review resource distilled from verified research: key concepts, relationships, essential conditions and worked examples sufficient to understand the knowledge. It is not a second textbook or a copy of MDX. It must be intelligible without website or external links, and agree with detailed MDX.
+- CP-R05 No word/page/heading/card count quota or uniform length; keep Summary concise without a page target; preserve the needed explanation and example, and use MDX for further depth and interaction. Respect renderer safety/layout and actual audience.
 
 ## References (also applies to MDX)
 
@@ -25,14 +25,18 @@ CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules car
 
 ## Summary
 
-- SUM-01: Summary is a concise research-derived memory/quick-reference aid, not a complete teaching transcript. Retain approved core ideas and essential relationships/conditions; prefer short bullets/tables/diagrams where useful, representative examples only, no duplicate extended scenarios or repeated caveats. Keep intelligible on its own, no arbitrary page quota; detailed teaching belongs to web MDX.
+- SUM-01: Summary is a concise research-derived standalone learning reference, not a complete teaching transcript. Retain approved core ideas and essential relationships/conditions; prefer short bullets/tables/diagrams where useful, representative examples only, no duplicate extended scenarios or repeated caveats. Keep intelligible on its own, no arbitrary page quota; detailed teaching belongs to web MDX.
 
 ## Standalone recall quality — CP-04 refinement (2026-12-19 ICT)
 
-Distill verified knowledge, not arbitrary length. Preserve all essential approved concepts, their relationships, conditions and a representative worked artifact/example wherever omission prevents independent recall or interpretation. A learner with only the PDF should be able to explain the key mechanism and read its representative example without needing MDX, external links or guessing. Prefer a concise table/diagram, small code or data sample, or labeled sequence when it conveys the necessary relationship more clearly than dense prose; retain equivalent accessible text when useful. For comparisons of actual representations (e.g. JSON/XML/CSV), preserve representative samples for each if comparison is an objective; for a flow, keep its essential steps and relationship rather than only the resulting observation. Avoid extended duplicate narratives and irrelevant details; PDF remains a revision aid, not a second textbook.
+Distill verified knowledge, not arbitrary length. Preserve all essential approved concepts, their relationships, conditions and a representative worked artifact/example wherever omission prevents independent recall or interpretation. A learner with only the PDF should be able to explain the key mechanism and read its representative example without needing MDX, external links or guessing. Prefer a concise table/diagram, small code or data sample, or labeled sequence when it conveys the necessary relationship more clearly than dense prose; retain equivalent accessible text when useful. For comparisons of actual representations (e.g. JSON/XML/CSV), preserve representative samples for each if comparison is an objective; for a flow, keep its essential steps and relationship rather than only the resulting observation. Avoid extended duplicate narratives and irrelevant details; PDF remains a standalone learning reference, not a second textbook.
 
 Do not compress to a page target, remove essential examples to fit, or pad to a minimum. Use the current [PDF pipeline](../../learning/lesson-pdf-pipeline.md) and only supported safe Markdown/local assets/representations; no duplicated source or renderer modification. Where a visual cannot be faithfully rendered using current contracts, use an equivalent compact explanation/table if it preserves meaning, or escalate the gap. Inspect the actual rendered PDF under CP-08/09: content fidelity is distinct from readability and completeness. Preserve canonical Summary path, semantic version/locale, references and current approval exceptions.
 
 ## Existing authority
 
 [Lesson PDF Pipeline](../../learning/lesson-pdf-pipeline.md), [Media, References & PDF Resources](../../learning/media-references-pdf.md), [Versioning & Internationalization](../../architecture/content/versioning-i18n.md). The CP workflow preserves formal knowledge approval and task-specific candidate-first exceptions.
+
+## Concrete authoring — CP-QG02 / CP-QG05
+
+Write the actual explanations and worked example in the existing CP-04 teaching handoff, not a list of planned examples. Include context/inputs, observable steps or comparison, result and reasoning, and link teaching and a novice probe to every material outcome. Place evidence and examples near their concept; use one main idea per paragraph, resolve density with meaningful structure rather than shortening instruction, and prepare accurate feedback for the planned learner action. Retain enough mechanism and a representative worked example in the Summary to stand alone. CP-08/09 inspect the actual generated PDF, not only Markdown or text extraction. Web interactivity need not be duplicated in PDF.

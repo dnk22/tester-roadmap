@@ -1,0 +1,442 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { basename, join } from "node:path";
+import { chromium } from "playwright";
+import { sha256 } from "./scope.mjs";
+import { representationSelectors } from "./inspect.mjs";
+import { t } from "../../../src/i18n/messages.ts";
+
+const bodySelector = ".lesson-body.learning-content";
+
+async function visit(page, url, route, contentLocale, shellLocale) {
+  const response = await page.goto(url + route, { waitUntil: "load" });
+  assert.equal(response?.status(), 200, route);
+  const html = page.locator("html");
+  assert.equal(await html.getAttribute("lang"), shellLocale);
+  const body = page.locator(bodySelector);
+  assert.equal(await body.count(), 1);
+  assert.equal(await body.getAttribute("lang"), contentLocale);
+  return body;
+}
+
+async function perceivable(locator) {
+  return (
+    (await locator.isVisible()) &&
+    locator.evaluate((element) => {
+      const { width, height } = element.getBoundingClientRect();
+      if (width <= 1 || height <= 1) return false;
+      let opacity = 1;
+      for (let node = element; node; node = node.parentElement) {
+        if (
+          node.hidden ||
+          node.inert ||
+          node.getAttribute("aria-hidden") === "true"
+        )
+          return false;
+        opacity *= Number(getComputedStyle(node).opacity);
+      }
+      return opacity > 0.01;
+    })
+  );
+}
+
+export async function verifyRepresentations(body, representations) {
+  for (const item of representations) {
+    const selector = representationSelectors[item.kind];
+    if (!selector) continue; // Registered islands are exercised separately.
+    const locator = body.locator(selector).nth(item.ordinal);
+    assert.ok(
+      await perceivable(locator),
+      `${item.kind} is not perceivable in ${item.section}.`,
+    );
+    if (item.kind !== "image") continue;
+    await locator.scrollIntoViewIfNeeded();
+    await locator.evaluate(async (element) => {
+      await element.decode();
+    });
+    assert.ok(
+      await locator.evaluate((image) => {
+        if (image.naturalWidth < 48 || image.naturalHeight < 32) return false;
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 16;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return false;
+        ctx.drawImage(image, 0, 0, 16, 16);
+        const pixels = ctx.getImageData(0, 0, 16, 16).data;
+        return pixels.some((channel, index) => channel !== pixels[index % 4]);
+      }),
+      "Representation is an empty, flat, or undersized image.",
+    );
+  }
+}
+
+async function revealAncestors(body, ids, mobile = false) {
+  for (const ordinal of ids ?? []) {
+    const disclosure = body.locator("details").nth(ordinal);
+    if ((await disclosure.getAttribute("open")) !== null) continue;
+    const summary = disclosure.locator(":scope > summary");
+    if (mobile) await summary.tap();
+    else await summary.click();
+  }
+}
+
+async function proof(path) {
+  const bytes = await readFile(path);
+  return { file: basename(path), sha256: sha256(bytes) };
+}
+
+async function revealedFeedback(card) {
+  return card.evaluate((details) => {
+    if (!details.open) return "";
+    const { ownerDocument } = details;
+    const walker = ownerDocument.createTreeWalker(
+      details,
+      NodeFilter.SHOW_TEXT,
+    );
+    const range = ownerDocument.createRange();
+    const parts = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.textContent.trim();
+      const parent = node.parentElement;
+      if (
+        !text ||
+        !parent ||
+        parent.closest(
+          "summary,script,style,template,noscript,details:not([open]),[hidden],[inert],[aria-hidden='true']",
+        ) ||
+        getComputedStyle(parent).visibility !== "visible"
+      )
+        continue;
+      // The enclosing answer may be visible while all of its actual text
+      // is inside an opacity-zero child. Measure each text range instead.
+      let opacity = 1;
+      for (let element = parent; element; element = element.parentElement)
+        opacity *= Number(getComputedStyle(element).opacity);
+      if (opacity <= 0.01) continue;
+      range.selectNodeContents(node);
+      if (
+        Array.from(range.getClientRects()).some(
+          ({ width, height }) => width > 0 && height > 0,
+        )
+      )
+        parts.push(text);
+    }
+    return parts.join(" ");
+  });
+}
+
+async function verifyDetails(item, context) {
+  const { body, page, stem, mobile, noJs, url, route, rendered } = context;
+  const card = body.locator("details").nth(item.ordinal);
+  const summary = card.locator(":scope > summary");
+  await revealAncestors(body, item.revealBy, mobile);
+  assert.equal(await perceivable(summary), true);
+  assert.equal(await card.getAttribute("open"), null);
+  assert.equal(await card.isEnabled(), true);
+  assert.equal(await revealedFeedback(card), "");
+  if (mobile) {
+    await summary.tap();
+  } else {
+    await summary.focus();
+    assert.equal(
+      await summary.evaluate((el) => el === document.activeElement),
+      true,
+    );
+    await page.keyboard.press("Enter");
+  }
+  assert.notEqual(await card.getAttribute("open"), null);
+  const withScripts = /\p{L}|\p{N}/u.test(await revealedFeedback(card));
+  const noScriptBody = await visit(
+    noJs,
+    url,
+    route,
+    rendered.locale,
+    rendered.shellLocale,
+  );
+  await revealAncestors(noScriptBody, item.revealBy);
+  const noScriptCard = noScriptBody.locator("details").nth(item.ordinal);
+  await noScriptCard.locator(":scope > summary").click();
+  assert.notEqual(await noScriptCard.getAttribute("open"), null);
+  const withoutScripts = /\p{L}|\p{N}/u.test(
+    await revealedFeedback(noScriptCard),
+  );
+  assert.ok(
+    withScripts && withoutScripts,
+    `Revealed feedback is visually hidden or absent (with scripts=${withScripts}, without scripts=${withoutScripts}).`,
+  );
+
+  await verifyRepresentations(
+    body,
+    rendered.representations.filter(
+      ({ revealBy }) => revealBy?.at(-1) === item.ordinal,
+    ),
+  );
+  const screenshot = stem + "-revealed.png";
+  await card.screenshot({ path: screenshot });
+  if (mobile) await summary.tap();
+  else await page.keyboard.press("Space");
+  assert.equal(await card.getAttribute("open"), null);
+  return proof(screenshot);
+}
+
+async function verifyIsland(item, context) {
+  const { body, page, stem, noJs, url, route, rendered, mobile } = context;
+  const card = body.locator(".learning-interactive").nth(item.ordinal);
+  await revealAncestors(body, item.revealBy, mobile);
+  const noScriptBody = await visit(
+    noJs,
+    url,
+    route,
+    rendered.locale,
+    rendered.shellLocale,
+  );
+  await revealAncestors(noScriptBody, item.revealBy);
+  const fallback = noScriptBody
+    .locator(".learning-interactive")
+    .nth(item.ordinal);
+  assert.ok(await perceivable(fallback));
+  assert.ok(await perceivable(card));
+  await card.scrollIntoViewIfNeeded();
+  if (item.kind === "StepFlow") {
+    assert.ok((await fallback.locator("ol li").count()) >= 2);
+    const feedback = card.locator('[aria-live="polite"]');
+    const controls = card.getByRole("button");
+    await feedback.waitFor();
+    assert.equal(await controls.count(), 2);
+    const [previous, next] = await controls.all();
+    assert.equal(await previous.getAttribute("aria-disabled"), "true");
+    const initial = await feedback.innerText();
+    if (mobile) await next.tap();
+    else {
+      await next.focus();
+      await page.keyboard.press("Enter");
+    }
+    assert.notEqual(await feedback.innerText(), initial);
+    const screenshot = stem + "-next.png";
+    await card.screenshot({ path: screenshot });
+    let count = 0;
+    while (await next.isEnabled()) {
+      assert.ok(++count <= 12, "StepFlow failed to reach declared boundary");
+      const before = await feedback.innerText();
+      await next.click();
+      assert.notEqual(await feedback.innerText(), before);
+    }
+    await previous.click();
+    assert.equal(await next.isEnabled(), true);
+    await next.click();
+    assert.notEqual(await feedback.innerText(), initial);
+    return { initial, capture: await proof(screenshot) };
+  } else {
+    assert.match(await fallback.innerText(), /\bGiB\b/u);
+    assert.equal(await fallback.getByRole("slider").count(), 0);
+    const slider = card.getByRole("slider");
+    await slider.waitFor();
+    const feedback = card.getByRole("status");
+    const initial = await slider.inputValue();
+    await slider.focus();
+    await page.keyboard.press("Home");
+    const low = await feedback.innerText();
+    await page.keyboard.press("End");
+    assert.notEqual(await feedback.innerText(), low);
+    const screenshot = stem + "-above-capacity.png";
+    await card.screenshot({ path: screenshot });
+    await card.getByRole("button").click();
+    assert.equal(await slider.inputValue(), initial);
+    await slider.focus();
+    await page.keyboard.press(
+      initial === (await slider.getAttribute("max")) ? "Home" : "End",
+    );
+    assert.notEqual(await slider.inputValue(), initial);
+    return { initial, capture: await proof(screenshot) };
+  }
+}
+
+export async function capture(url, report, output) {
+  const browser = await chromium.launch();
+  const downloads = new Map();
+  try {
+    for (const unit of report.units) {
+      for (const [routeIndex, rendered] of unit.rendered.entries()) {
+        const { route, locale, shellLocale, interactions, representations } =
+          rendered;
+        const prefix = join(
+          output,
+          unit.key.replace(":", "-") + "-" + routeIndex,
+        );
+        rendered.browser = [];
+        for (const [width, height, dark] of [
+          [1440, 900, false],
+          [390, 844, true],
+        ]) {
+          const mobile = width < 500;
+          const options = {
+            viewport: { width, height },
+            colorScheme: dark ? "dark" : "light",
+            hasTouch: mobile,
+            acceptDownloads: true,
+          };
+          const context = await browser.newContext(options);
+          const noJsContext = await browser.newContext({
+            ...options,
+            javaScriptEnabled: false,
+          });
+          const state = {
+            width,
+            height,
+            theme: options.colorScheme,
+            shellLocale,
+            outcome: "FAIL",
+            interactions: [],
+          };
+          rendered.browser.push(state);
+          try {
+            for (const browserContext of [context, noJsContext])
+              await browserContext.route("**/*", (request) =>
+                request
+                  .request()
+                  .url()
+                  .startsWith(url + "/")
+                  ? request.continue()
+                  : request.abort(),
+              );
+            const page = await context.newPage();
+            const noJs = await noJsContext.newPage();
+            const body = await visit(page, url, route, locale, shellLocale);
+            const theme = await page.locator("html").getAttribute("data-theme");
+            assert.equal(theme, options.colorScheme);
+            assert.ok(
+              await page.evaluate(
+                () =>
+                  document.documentElement.scrollWidth <= window.innerWidth + 1,
+              ),
+              "Page-wide horizontal overflow at " + route,
+            );
+            await verifyRepresentations(
+              body,
+              representations.filter(({ revealBy }) => !revealBy?.length),
+            );
+            const stem = prefix + "-" + width + "-" + options.colorScheme;
+            await page.screenshot({ path: stem + ".png", fullPage: true });
+            state.fullPage = await proof(stem + ".png");
+            const resets = [];
+            for (const [index, item] of interactions.entries()) {
+              const test = {
+                body,
+                page,
+                stem: stem + "-interaction-" + index,
+                noJs,
+                mobile,
+                url,
+                route,
+                rendered,
+              };
+              let capture;
+              if (item.kind === "details")
+                capture = await verifyDetails(item, test);
+              else {
+                const observed = await verifyIsland(item, test);
+                capture = observed.capture;
+                resets.push({ ...item, initial: observed.initial });
+              }
+              state.interactions.push({
+                kind: item.kind,
+                section: item.section,
+                result: "PASS",
+                capture,
+              });
+            }
+            if (interactions.length) {
+              await page.reload();
+              for (const item of interactions.filter(
+                ({ kind, revealBy }) => kind === "details" && !revealBy?.length,
+              ))
+                assert.equal(
+                  await body
+                    .locator("details")
+                    .nth(item.ordinal)
+                    .getAttribute("open"),
+                  null,
+                );
+              for (const { ordinal, kind, initial, revealBy } of resets) {
+                await revealAncestors(body, revealBy, mobile);
+                const widget = body
+                  .locator(".learning-interactive")
+                  .nth(ordinal);
+                await widget.scrollIntoViewIfNeeded();
+                if (kind === "StepFlow") {
+                  const live = widget.locator('[aria-live="polite"]');
+                  await live.waitFor();
+                  assert.equal(await live.innerText(), initial);
+                } else {
+                  const slider = widget.getByRole("slider");
+                  await slider.waitFor();
+                  assert.equal(await slider.inputValue(), initial);
+                }
+              }
+            }
+            if (!mobile && unit.summary) {
+              const pdf = page.locator("lesson-pdf-download");
+              assert.equal(
+                await pdf.getAttribute("data-resource"),
+                unit.summaryResource,
+                "Lesson PDF resource must match exact selected Summary locale and version.",
+              );
+              const label = t(
+                shellLocale === "en" && unit.summaryResource.includes("/vi-v")
+                  ? "lessonPdfDownloadVI"
+                  : "lessonPdfDownload",
+                shellLocale,
+              );
+              const button = pdf.getByRole("button", {
+                name: label,
+                exact: true,
+              });
+              assert.equal(
+                await button.count(),
+                1,
+                "Incorrect PDF label or fallback explanation.",
+              );
+              assert.equal(await button.isEnabled(), true);
+              if (!downloads.has(unit.summaryResource)) {
+                const [download] = await Promise.all([
+                  page.waitForEvent("download", { timeout: 20000 }),
+                  button.click(),
+                ]);
+                const save = prefix + ".pdf";
+                await download.saveAs(save);
+                const bytes = await readFile(save);
+                assert.equal(bytes.subarray(0, 5).toString(), "%PDF-");
+                const payload = await page.request.get(
+                  url + unit.summaryResource,
+                );
+                assert.equal(payload.status(), 200);
+                downloads.set(unit.summaryResource, {
+                  result: "DOWNLOADED",
+                  file: basename(save),
+                  sha256: sha256(bytes),
+                  resourceSha256: sha256(await payload.body()),
+                });
+              }
+              unit.pdf = downloads.get(unit.summaryResource);
+              rendered.pdf = {
+                resource: unit.summaryResource,
+                resourceSha256: unit.pdf.resourceSha256,
+              };
+            }
+            state.outcome = "PASS";
+          } catch (error) {
+            state.error = error.message;
+            unit.issues.push(
+              `CP-QG08: ${route} at ${width}px ${options.colorScheme}: ${error.message}`,
+            );
+          } finally {
+            await context.close();
+            await noJsContext.close();
+          }
+        }
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+}

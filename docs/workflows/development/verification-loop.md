@@ -74,7 +74,7 @@ Score weighted criterion fulfillment 0–100, not probability/confidence. Anchor
 
 | Score | Gate |
 | --- | --- |
-| 90–100 | PASS only with every required core outcome evidenced, zero unresolved material/critical findings and applicable mandatory checks PASS. |
+| 90–100 | Scoring threshold met; checkpoint PASS still requires every core outcome evidenced, zero unresolved material/critical findings and independent PASS on all applicable hard gates. |
 | 80–89 | Targeted refinement; dependent work remains blocked. |
 | 70–79 | Substantial refinement. |
 | 0–69 | Major deficiency; revisit assumptions and evidence before rewriting. |
@@ -101,3 +101,9 @@ CP-01 actual rules and component readiness, technical validation, integrated and
 ### Compact traceability
 
 Use existing plan/blueprint, task checkpoint or review evidence: parent/blueprint revision; node/unit and R0–R3; producer/reviewer IDs and actual model/effort or UNKNOWN; isolation and independently frozen baseline; exact inputs/output revision/hash; criteria/scores and concrete evidence; blocking findings, correction and retest; PASS/RETRY/WAIT/BLOCKED and next eligible node. Keep earlier attempts; reuse valid baselines and unaffected outputs. No artificial page/word/heading/media/source quotas; no extra mandatory artifact, child claim, separate PR or scheduler. One accountable Mít parent/branch/PR and actual authority remain.
+
+### CP hard learning-experience gates (PO amendment 2026-12-22 ICT)
+
+Apply [CP-QG01–10](../cp/content-production-workflow.md#po-amendment--hard-learning-experience-gates-2026-12-22-ict) at existing milestones on newly admitted and expressly refined substantive lessons only. The 90 threshold is supplemental; machine-verifiable source/render checks and independent educational/technical decisions are both required. Record a per-affected-lesson gate result in existing verification evidence, binding exact candidate and artifacts to reviewer observations and any diagnostic closures. No batch average or automated pedagogical score can compensate for a missing hard gate.
+
+FAIL, NOT_RUN, BLOCKED or unverified/missing/stale required evidence stops the affected dependency. Apply R0–R3 and escalate after exhaustion or earlier for a material blocker. No status promotion, PR Ready, merge or publication with unresolved material findings or missing mandatory evidence. An explicit exceptional PO decision must record rationale, precise scope/limits and affected gate; never label a waived gate PASS or treat the exception as a new baseline. Preserve MP, exact CI, actual final AR-08 review and Execution Report audit. Mít coordinates and checks evidence completeness, not substantive QA. PO decides material educational/product choices, not routine layout QA.
