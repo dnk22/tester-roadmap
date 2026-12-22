@@ -9,7 +9,7 @@ const ids = xs => strings(xs) && xs.every(x => ID.test(x));
 const sorted = xs => [...xs].sort((a,b) => a < b ? -1 : a > b ? 1 : 0);
 function invariant(ok, message) { if (!ok) throw new Error(message); }
 function isManagementPath(path) {
-  return path === "docs/workflows/development/implementation-status.md" || path.startsWith("docs/workflows/development/tasks/active/") || path === "docs/qa/review-findings.md" || /^docs\/qa\/patrol-(coverage|findings)\.md$/.test(path);
+  return path === "docs/workflows/development/implementation-status.md" || path.startsWith("docs/workflows/development/tasks/active/") || path.startsWith("docs/management/") || /^docs\/qa\/patrol-(coverage|findings)\.md$/.test(path);
 }
 function metadata(path, content) {
   if (path === "AGENTS.md") return {id:"AGENT-ENTRY",kind:"router"};

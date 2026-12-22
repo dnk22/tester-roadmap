@@ -137,7 +137,7 @@ The Queue links every non-terminal APPROVED/IN_PROGRESS/BLOCKED/PREPARED/IN_REVI
 
 ## Approval template (architect/PO only)
 
-Use [task record template](tasks/templates/task-record.md); record unique ID, status, type/owner, approved revision and authority, exact dependencies, scope/acceptance, required review and merge authorization. Standing CD admission is limited by its [authorization](../../cd/change-authorization-standard.md) and [operation](../../cd/corrective-operation-standard.md). Never infer admission from a spec or history.
+Use [task record template](tasks/templates/task-record.md); record unique ID, status, type/owner, approved revision and authority, exact dependencies, scope/acceptance, required review and merge authorization. Standing CD admission is limited by its [authorization](../../quality/corrective/authorization.md) and [operation](../../quality/corrective/operation.md). Never infer admission from a spec or history.
 
 ## Baseline evidence
 

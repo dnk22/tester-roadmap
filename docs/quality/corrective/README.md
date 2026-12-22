@@ -1,4 +1,4 @@
-# CD v1.0 — Corrective Development
+# Corrective Development
 
 PO approved 2026-12-17 ICT. Feature First — Corrective Development When Idle. One logical corrective delivery team under Mít, not an extra Dot, scheduler or standing worker pool. Resolve evidenced BUG/CR and eligible review findings; no speculative code optimization, duplicate-code audit or unrelated refactor.
 
@@ -12,10 +12,8 @@ The canonical assignment routes are in the structured metadata below (read manua
   "workflow": "CD",
   "requires": [
     "CD-DEVELOPMENT-WORKFLOW",
-    "CD-DEVELOPMENT-RULES",
-    "CD-FINDING-INTAKE",
-    "CD-CHANGE-AUTHORIZATION",
     "CD-OPERATION",
+    "CD-CHANGE-AUTHORIZATION",
     "MA-PROTOCOL",
     "AR-FRAMEWORK",
     "KG",
@@ -60,7 +58,7 @@ The canonical assignment routes are in the structured metadata below (read manua
         "AR-03"
       ],
       "requires": [
-        "CD-IMPLEMENTATION"
+        "CD-SOLUTION"
       ],
       "guidance": "Implementation, admitted batch scope",
       "assignment": "AR-05/03 implementation"
@@ -88,7 +86,7 @@ The canonical assignment routes are in the structured metadata below (read manua
         "AR-08"
       ],
       "requires": [
-        "CD-REVIEW",
+        "CD-QA",
         "CD-CHANGE-AUTHORIZATION",
         "CD-OPERATION"
       ],
@@ -107,11 +105,12 @@ The canonical assignment routes are in the structured metadata below (read manua
       "assignment": "MIT / PARENT"
     }
   ],
-  "inputs": "Workflow, Rules, Intake, Authorization, Operation"
+  "inputs": "Workflow, operation/intake, authorization and current finding evidence",
+  "related": [
+    "QUALITY-IMPROVEMENT"
+  ]
 }
 ```
 <!-- /docs-graph -->
 
-Shared authorities: [Development Workflow](../workflows/development/development-workflow.md), [Implementation Status](../workflows/development/implementation-status.md), [MA](../governance/agent-orchestration.md), [AR](../governance/roles/README.md), [KG](../governance/knowledge-gap-resolution.md), [Assignment](../governance/assignment-contract.md), [QA-PATROL](../qa/README.md), [Findings management](../qa/finding-management-standard.md). Existing 30-minute intake is the only CD intake; QA-PATROL keeps its separate six-hour cadence and read-only discovery/retest role. Standing L1/L2 admission and L1 conditional dev merge are narrow PO delegations; no other approval or release authority expanded. No batch preclaimed by this approval. No PROD, hosted writes, new tooling/cost or AT suite.
-
-Apply [CD-R26 — Ready-to-Merge Completion](corrective-operation-standard.md#cd-r26--ready-to-merge-completion) and the canonical Feature First operation standard; the exception does not expand admission or risk/merge authority.
+Shared authorities: [Development Workflow](../../workflows/development/development-workflow.md), [Implementation Status](../../workflows/development/implementation-status.md), [MA](../../governance/agent-orchestration.md), [AR](../../governance/roles/README.md), [KG](../../governance/knowledge-gap-resolution.md), [Assignment](../../governance/assignment-contract.md), [QA-PATROL](../patrol/README.md), [Findings management](../findings-standard.md). Existing 30-minute intake is the only CD intake; QA-PATROL keeps its separate six-hour cadence and read-only discovery/retest role. Standing L1/L2 admission and L1 conditional dev merge are narrow PO delegations; no other approval or release authority expanded. No batch preclaimed by this approval. No PROD, hosted writes, new tooling/cost or AT suite.
