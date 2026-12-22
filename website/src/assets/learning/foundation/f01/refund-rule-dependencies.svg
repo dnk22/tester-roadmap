@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="320" viewBox="0 0 416 320">
+  <title>Hai điều khoản trả hàng và những phần đang dựa vào chúng</title>
+  <desc>Điều khoản A dẫn đến màn hình và một cách soạn ca. Điều khoản B dẫn đến logic tính tổng và cách soạn ca còn lại. Sơ đồ không chọn điều khoản nào.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9A3412"/>
+    </marker>
+  </defs>
+  <rect width="416" height="320" rx="12" fill="#F8FAFC"/>
+  <g fill="#FFF" stroke="#596A80" stroke-width="1.5">
+    <rect x="14" y="16" width="182" height="99" rx="8"/>
+    <rect x="220" y="16" width="182" height="99" rx="8"/>
+    <rect x="14" y="206" width="120" height="62" rx="8"/>
+    <rect x="148" y="206" width="120" height="62" rx="8"/>
+    <rect x="282" y="206" width="120" height="62" rx="8"/>
+  </g>
+  <g fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M105 115V143H74V204"/>
+    <path d="M105 115V143H185V204"/>
+    <path d="M311 115V143H231V204"/>
+    <path d="M311 115V143H342V204"/>
+  </g>
+  <g fill="#1E293B" font-family="sans-serif" font-size="22" text-anchor="middle">
+    <g font-weight="700">
+      <text x="105" y="45">Điều khoản A</text>
+      <text x="311" y="45">Điều khoản B</text>
+      <text x="74" y="245">Màn hình</text>
+      <text x="208" y="245">Hai ca</text>
+      <text x="342" y="231">Logic tính<tspan x="342" dy="25">tổng</tspan></text>
+    </g>
+    <text x="105" y="74">Hoàn cả<tspan x="105" dy="25">phí giao</tspan></text>
+    <text x="311" y="74">Chỉ hoàn<tspan x="311" dy="25">tiền hàng</tspan></text>
+    <text x="208" y="302" fill="#596A80">Mũi tên chỉ nơi dựa vào điều khoản</text>
+  </g>
+</svg>

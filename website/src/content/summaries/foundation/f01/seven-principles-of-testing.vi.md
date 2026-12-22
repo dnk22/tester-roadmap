@@ -8,56 +8,69 @@ locale: "vi"
 version: 1
 ---
 
-Mười lăm lượt đặt hàng đều đạt. Báo cáo này có giá trị nếu người đọc biết **đã kiểm hành vi nào, trong điều kiện nào và so với kỳ vọng gì**. Bảy nguyên lý dưới đây giúp đọc giới hạn của bằng chứng, chọn việc đáng làm tiếp và nhận ra khi nhóm đang kiểm đúng đặc tả nhưng sai đích.
+Bảy nguyên lý kiểm thử giúp trả lời ba câu khi đọc một báo cáo: bằng chứng đã có nói được đến đâu, lượt tiếp theo nên dùng vào việc gì, và điều đã kiểm có đúng là thứ người dùng cần không? Các ví dụ dưới đây đều là giả lập.
 
-## Kết quả đã chạy cho biết đến đâu?
+## Đọc giới hạn của bằng chứng
 
-### 1. Kiểm thử có thể chỉ ra khiếm khuyết, không chứng minh rằng chúng không còn
+### 1. Kiểm thử có thể chỉ ra khiếm khuyết, không chứng minh rằng không còn
 
-Một lần hệ thống cho kết quả lệch quy tắc đã xác nhận đủ để bác câu “hành vi này luôn đúng”. Bằng chứng đó giúp tìm **khiếm khuyết** (_defect_), tức vấn đề trong sản phẩm hoặc tài liệu, nhưng chưa tự chỉ ra nguyên nhân. Các lượt đạt không có sức chứng minh ngược lại: nếu cả 15 lượt dùng cùng một loại tiền, chúng cho thấy hành vi đã kiểm phù hợp ở 15 lượt đó, không cho biết kết quả với loại tiền khác. Khi báo cáo, ghi cả điều đã thấy lẫn điều chưa có bằng chứng; không vì còn phần chưa thử mà phủ nhận giá trị của lượt đã chạy.
+Mười lăm lượt đặt hàng được chọn đều dùng cùng một loại tiền và đều đạt. Báo cáo “15/15 lượt được chọn đạt” có căn cứ. “Xử lý đúng với mọi loại tiền” thì chưa: chưa chạy bằng loại tiền khác. Một lượt lệch kỳ vọng trong điều kiện hợp lệ có thể bác câu “hành vi luôn đúng”, nhưng chưa tự chỉ ra khiếm khuyết nằm ở đâu. Chọn ca phù hợp giúp bớt bỏ sót; lượt đã chạy không cho kết quả thay lượt chưa chạy.
 
 ### 2. Kiểm hết mọi khả năng thường không khả thi
 
-**Kiểm thử vét cạn** (_exhaustive testing_) là kiểm tất cả trường hợp trong một miền đã xác định. Xét bốn lựa chọn khi đặt hàng:
+**Exhaustive testing** (kiểm thử vét cạn) là kiểm hết các trường hợp trong một miền đã xác định. Mô hình đặt hàng có bốn lựa chọn, mỗi lựa chọn lấy một giá trị:
 
-**Khách:** vãng lai hoặc thành viên; **nhận hàng:** giao tận nơi hoặc tại quầy. **Đóng hàng:** đóng thường hoặc gói quà; **thanh toán:** trả trước hoặc trả khi nhận.
+| Lựa chọn   | Các giá trị                 |
+| ---------- | --------------------------- |
+| Khách      | Vãng lai hoặc thành viên    |
+| Nhận hàng  | Giao tận nơi hoặc tại quầy  |
+| Đóng hàng  | Đóng thường hoặc gói quà    |
+| Thanh toán | Trả trước hoặc trả khi nhận |
 
-Chọn một giá trị cho mỗi nhóm cho **2 × 2 × 2 × 2 = 16 bộ bốn ứng viên**. Cửa hàng cần tài khoản để giữ tại quầy món quà đã gói nhưng chưa thanh toán. Chỉ bộ **vãng lai + tại quầy + gói quà + trả khi nhận** không được hoàn tất mua hàng. Nếu mọi bộ còn lại đều khả thi thì còn **15 bộ hợp lệ**, không phải 15 lượt đã chạy. Khách vãng lai vẫn có thể nhận quà gói tại quầy nếu trả trước. Kiểm hệ thống có ngăn hoàn tất bộ không hợp lệ hay không là một mục tiêu riêng.
+Ghép mọi giá trị trước khi xét quy tắc cho **2 × 2 × 2 × 2 = 16 tổ hợp ứng viên**. Cửa hàng cần tài khoản để giữ tại quầy một món quà đã gói mà chưa thanh toán. Do đó chỉ bộ **vãng lai + tại quầy + gói quà + trả khi nhận** không được hoàn tất. Giả sử các bộ khác đều khả thi thì có **15 bộ được phép hoàn tất**, không phải 15 lượt đã chạy hay 15 lượt đạt trong báo cáo ở trên.
 
-Miền nhỏ có thể kiểm hết. Nhưng 4 trình duyệt × 5 nhóm thiết bị × 3 ngôn ngữ × 4 loại tài khoản đã cho 240 bộ nếu các trục độc lập và mọi bộ đều khả thi, chưa tính dữ liệu, trạng thái và thứ tự thao tác. Nếu chỉ đủ hai lượt và quy tắc giữ quà vừa đổi, thử một lượt vãng lai trả khi nhận để xem hệ thống có ngăn giữ quà trái quy tắc, rồi thử một lượt vãng lai trả trước để xem hệ thống có vô tình chặn cả đường hợp lệ. Cặp này cô lập việc đổi cách trả tiền trong cùng ngữ cảnh. Các đường giao tận nơi và thành viên vẫn chưa được hai lượt này đánh giá. **Ưu tiên là chọn câu hỏi đáng trả lời trước, không phải tuyên bố đã kiểm đủ.**
+Nếu quy tắc giữ quà vừa đổi và chỉ đủ hai lượt, thử hai bộ giống nhau trừ cách trả tiền. Với khách vãng lai nhận quà tại quầy, **trả khi nhận** phải bị ngăn hoàn tất; **trả trước** phải được phép theo mô hình. Cặp này kiểm cả chặn thiếu lẫn chặn nhầm. Một lựa chọn bị từ chối theo nghiệp vụ vẫn có hành vi để kiểm nếu thử chọn được. Khác với nó, một trình duyệt không có bản chạy trên thiết bị được xét thì không tạo được cấu hình đó để chạy.
 
-## Khi nguồn lực có hạn, đổi cách kiểm ra sao?
+Miền đủ nhỏ có thể kiểm hết. Nhưng 4 trình duyệt × 5 nhóm thiết bị × 3 ngôn ngữ × 4 loại tài khoản đã là 240 ứng viên nếu mọi bộ đều ghép được, chưa tính dữ liệu, trạng thái và thứ tự thao tác. Chọn theo hậu quả, thay đổi và phần ít bằng chứng; đừng biến số đếm thành số ca bắt buộc hoặc kết luận đã kiểm đủ.
 
-### 3. Tìm vấn đề sớm để tránh làm lại
+## Chọn việc kiểm có ích khi thời gian có hạn
 
-Hai điều khoản cùng áp dụng cho một lần trả hàng nhưng bất đồng về việc hoàn phí giao. Nếu đi tiếp, người vẽ màn hình có thể hứa hoàn phí, người viết logic không hoàn và người soạn ca dùng một kỳ vọng thứ ba. Đọc yêu cầu cùng nghiệp vụ và thống nhất quy tắc trước khi thiết kế giúp tránh phải sửa các phần đã dựa vào cách hiểu sai. Đó là ích lợi của **kiểm thử sớm** (_early testing_). Vẫn phải kiểm hành vi hoàn tiền thực tế khi có bản chạy; đọc được quy tắc đúng không chứng minh phần mềm làm đúng.
+### 3. Kiểm sớm có thể giảm công làm lại
+
+Hai điều khoản áp dụng cho cùng một lần trả hàng nhưng một điều nói hoàn phí giao, điều kia nói không. Nếu nhận ra trong lúc đọc yêu cầu, nhóm có thể làm rõ quy tắc trước khi màn hình, logic và kỳ vọng của ca dựa vào hai cách hiểu khác nhau. Nếu nhận ra muộn, có thể phải sửa cả những phần đã dựa vào chúng. **Early testing** (kiểm thử sớm) tránh được một phần công đó; không có mức tiết kiệm cố định. Kiểm hành vi hoàn tiền trên phần mềm vẫn cần thiết và có thể bắt đầu ngay khi có bản chạy phù hợp.
 
 ### 4. Khiếm khuyết có xu hướng tập trung
 
-Một vài thành phần có thể chiếm phần lớn khiếm khuyết được phát hiện hoặc sự cố khi vận hành. Dùng cụm phát hiện để chọn chỗ nhìn kỹ hơn: sáu phát hiện sau 40 lượt ở phần phí giao là lý do xem lại những quy tắc phí liên quan. Nhưng một phát hiện sau hai lượt ở phần đổi địa chỉ không cho thấy nơi này an toàn hơn. Hai vùng được kiểm với mức nỗ lực khác nhau, nên số phát hiện không đo được nơi nào có mật độ khiếm khuyết cao hơn. Đây không phải quy luật 80/20; giữ những lượt kiểm có ý nghĩa ở các vùng còn ít bằng chứng, nhất là nơi sai sẽ gây hậu quả đáng kể.
+Một số ít thành phần có thể chiếm phần lớn khiếm khuyết được phát hiện hoặc sự cố khi vận hành. Phí giao có 6 phát hiện sau 40 lượt; đổi địa chỉ có 1 sau 2. Kiểm sâu hơn quy tắc phí có căn cứ, nhưng số lượt rất khác nhau. Không thể dùng số đếm hoặc tỉ lệ quan sát nhỏ đó để biết mật độ khiếm khuyết thực, suy vùng kia an toàn, hay khẳng định quy luật 80/20. Giữ một lượt có ý nghĩa ở nơi ít bằng chứng nếu sai sẽ gây hậu quả.
 
-### 5. Ca lặp lại có thể bớt phát hiện vấn đề mới
+### 5. Ca cũ có thể bỏ sót hành vi mới mà vẫn có ích
 
-Các lượt đặt vé cũ kiểm việc cấp chỗ và tính tiền. Chạy lại chúng giúp phát hiện thay đổi làm hỏng hành vi vốn đúng, gọi là **kiểm hồi quy** (_regression testing_). Nhưng chúng không đi qua chỗ vừa thêm: đổi sang suất khác rồi trả chỗ cũ về kho vé. Nếu đường đi và dữ liệu giữ nguyên, lặp thêm vẫn không chạm hành vi đó. Giữ những lượt cũ còn bảo vệ chức năng quan trọng và thêm một lượt thực sự đổi suất, quan sát cả chỗ mới lẫn khả năng đặt lại chỗ cũ. Đó là ý của _tests wear out_: bổ sung theo rủi ro mới, không bỏ ca chỉ vì đã chạy nhiều.
+Lặp đường đặt vé cũ giúp phát hiện chức năng đặt chỗ và tính tiền bị hỏng sau thay đổi: đó là **regression testing** (kiểm hồi quy). Nhưng nếu ca luôn dừng khi đặt xong, nó không thể thấy chỗ cũ có được nhả sau đổi suất. Giữ ca đặt hữu ích, thêm ca đổi suất và quan sát cả vé mới lẫn khả năng đặt lại chỗ cũ. **Tests wear out** nói về giới hạn phát hiện vấn đề mới khi cứ dùng cùng đường đi và dữ liệu, không phải cứ chạy nhiều là nên bỏ ca.
 
-### 6. Cách kiểm phụ thuộc bối cảnh
+### 6. Cách kiểm thử phụ thuộc bối cảnh
 
-Đặt bàn văn phòng có thể ưu tiên tránh trùng chỗ và ghi bằng chứng gọn vì xung đột dễ xử lý. Với phân ca mà bỏ trống vị trí làm gián đoạn vận hành, kiểm kỹ lúc thay người và giữ bằng chứng ai chịu trách nhiệm tại mốc bàn giao. Cùng thao tác “Đặt” không đòi cùng độ sâu: hậu quả, nhu cầu, thời gian và nghĩa vụ định hướng việc cần kiểm.
+Đặt bàn trong văn phòng có thể ưu tiên xung đột chỗ và giữ lịch đặt làm căn cứ. Với phân ca mà bỏ trống vị trí sẽ gián đoạn vận hành, cần kiểm lúc thay người và giữ bằng chứng ai chịu trách nhiệm ở mốc bàn giao. Hậu quả, người dùng, công cụ, thời gian và nghĩa vụ quyết định mục tiêu, độ sâu và bằng chứng phù hợp; hai ứng dụng cùng có nút “Đặt” không cần cùng cách kiểm.
 
-## Đúng quy tắc có đủ không?
+## Kiểm đúng đặc tả chưa chắc đã đúng đích
 
-### 7. Hệ thống có thể đúng đặc tả mà vẫn không đáp ứng nhu cầu
+### 7. Không thấy khiếm khuyết không bảo đảm sản phẩm đáp ứng nhu cầu
 
-Ví dụ phần mềm gửi cảnh báo phân ca đúng mẫu và đúng lúc, nhưng ca sau cần tên người đang phụ trách để bàn giao mà mẫu không có. **Xác minh theo đặc tả** (_verification_) trả lời cảnh báo có đúng điều đã viết; **xác nhận sự phù hợp khi dùng** (_validation_) hỏi người nhận có thực hiện được việc cần làm. Nếu thiếu tên người phụ trách, lặp lại ca kiểm đúng mẫu không giải quyết được khoảng trống. Cần làm rõ nhu cầu với nghiệp vụ rồi xác định bằng chứng dùng để kiểm đích đó. Đây là ngộ nhận _absence-of-defects fallacy_: đúng đặc tả không đủ để bảo đảm sản phẩm có ích trong thực tế.
+Cảnh báo phân ca gửi đúng mẫu và đúng lúc thì phù hợp đặc tả. Nhưng nếu ca sau cần tên người đang phụ trách để liên hệ mà mẫu không có, họ vẫn không bàn giao được theo cách cần thiết. **Verification** (xác minh theo đặc tả) và **validation** (xác nhận phù hợp khi dùng) trả lời hai câu khác nhau. **Absence-of-defects fallacy** là ngộ nhận rằng chỉ cần đạt điều đã viết thì sản phẩm sẽ đáp ứng nhu cầu. Hỏi lại nhu cầu bàn giao, không chỉ lặp ca kiểm đúng mẫu.
 
-**Nguyên lý 1 hỏi ta biết gì về khiếm khuyết ngoài các lượt đã kiểm. Nguyên lý 7 hỏi điều đã đem kiểm có đáp ứng việc người dùng cần không.** Đó là hai câu hỏi khác nhau và có thể cùng xuất hiện.
+Nguyên lý 1 hỏi: còn gì chưa có bằng chứng ngoài các mẫu đã kiểm? Nguyên lý 7 hỏi: điều đã kiểm có phục vụ đúng nhu cầu hay không? Có thể phải làm cả hai việc: mở rộng phần quan sát và làm rõ yêu cầu thực tế.
 
-## Áp dụng: chỉ còn hai lượt trước khi bàn giao
+### Áp dụng: suất ăn đổi món
 
-Cổng đặt suất ăn ở trường vừa đổi cách in phiếu khi học sinh sửa món. Đặc tả yêu cầu đặt thông thường in đúng một phiếu; nếu đổi món, phiếu cho bếp phải ghi tên món mới. Bếp dùng phiếu giấy và đã xác nhận cần thấy ghi chú dị ứng học sinh nhập; yêu cầu này chưa có trong đặc tả. Chỉ còn hai lượt: giữ một lượt đặt thông thường để bắt trường hợp một suất bị in hai phiếu, và dành lượt kia cho đơn có ghi chú dị ứng rồi đổi món. Lượt đầu in đúng một phiếu; lượt đổi in đúng tên món mới nhưng không có ghi chú.
+Cổng đặt suất ăn quy định đặt thường phải in đúng một phiếu; khi đổi món, phiếu cho bếp phải ghi đúng tên món mới. Bếp dùng phiếu giấy và đã xác nhận cần thấy ghi chú dị ứng học sinh nhập, dù đặc tả chưa nhắc tới. Chỉ còn hai lượt nên giữ một lượt đặt thường và dành lượt kia cho đơn có ghi chú rồi đổi món.
 
-Hai tiêu chí đã đạt **ở hai mẫu này**; chưa thể nói mọi cách đổi món đều đúng (nguyên lý 1). Phiếu thiếu ghi chú dù đúng tên món vẫn không đáp ứng việc bếp cần (nguyên lý 7). Gửi phiếu cho nghiệp vụ để làm rõ tiêu chí dị ứng; kiểm thêm tiêu chí đó, không chỉ lặp lại ca tên món.
+| Lượt                               | Kỳ vọng theo đặc tả    | Quan sát                                 |
+| ---------------------------------- | ---------------------- | ---------------------------------------- |
+| Đặt thường                         | Đúng một phiếu.        | Có đúng một phiếu.                       |
+| Đổi món trên đơn có ghi chú dị ứng | Phiếu ghi tên món mới. | Tên món đúng, ghi chú dị ứng không hiện. |
+
+Các yêu cầu đã viết đạt ở hai mẫu này; không đủ để kết luận mọi lượt đổi món đều đúng (nguyên lý 1). Phiếu đổi món vẫn thiếu thông tin bếp cần (nguyên lý 7). Đưa phiếu cho nghiệp vụ để bổ sung tiêu chí về ghi chú rồi kiểm đúng tiêu chí đó. Lặp lại kiểm tên món không giải quyết được vấn đề.
 
 ## Tài liệu tham khảo
 
 - [ISTQB CTFL v4.0.1, §1.3 (tr. 17–18)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=17)
+- [NIST SP 800-142, §3.3.1: Tổ hợp và ràng buộc](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-142.pdf#page=22)
