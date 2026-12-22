@@ -264,14 +264,23 @@ export function inspectLesson(html, lesson, route) {
       const ordinal = allDetails.indexOf(node);
       const closed = meaningfulDetails(node);
       if (closed)
-        interactions.push({ kind: "details", ordinal, revealBy, section: section.anchor || section.title });
+        interactions.push({
+          kind: "details",
+          ordinal,
+          revealBy,
+          section: section.anchor || section.title,
+        });
       else if (!("open" in attrs(node)))
-        issues.push(`Nonfunctional or placeholder disclosure in ${section.anchor || section.title}.`);
+        issues.push(
+          `Nonfunctional or placeholder disclosure in ${section.anchor || section.title}.`,
+        );
       // An open reference disclosure may contain ordinary teaching content,
       // but never counts as the required learner decision/action.
       if (closed || "open" in attrs(node)) {
         const surrounding = section;
-        for (const child of children(node).filter(({ tagName }) => tagName !== "summary"))
+        for (const child of children(node).filter(
+          ({ tagName }) => tagName !== "summary",
+        ))
           visit(child, closed ? [...revealBy, ordinal] : revealBy);
         closeRun();
         section = surrounding;
@@ -281,7 +290,11 @@ export function inspectLesson(html, lesson, route) {
       const kind = registeredIsland(node);
       if (kind) {
         const item = { kind, section: section.anchor || section.title };
-        interactions.push({ ...item, revealBy, ordinal: allIslands.indexOf(node) });
+        interactions.push({
+          ...item,
+          revealBy,
+          ordinal: allIslands.indexOf(node),
+        });
         representations.push(item);
       } else
         issues.push(

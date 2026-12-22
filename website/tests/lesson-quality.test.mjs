@@ -64,6 +64,7 @@ test("dead button, dummy/doubled feedback, pre-open or untabbable disclosure are
     "<button disabled>Check order</button>",
     "<details><summary>Check order</summary><p>Correct!</p></details>",
     "<details><summary>Check order</summary><p>Check order</p></details>",
+    "<details><summary>So sánh kết quả</summary><p>Đáp án đúng là đáp án đúng.</p></details>",
     details.replace("<details>", "<details open>"),
     details.replace("<summary>", '<summary tabindex="-1">'),
   ])
@@ -237,6 +238,21 @@ test("missing, stale, wrong-locale, skipped or self-review evidence and unclosed
   ])
     assert.ok(check(changed).length);
   assert.ok(check(receipt, { restricted: true }).length);
+  assert.deepEqual(
+    check(
+      {
+        ...receipt,
+        visibility: "restricted",
+        privateReview: {
+          reference: "restricted-evidence-ref",
+          reviewer: "reviewer",
+          result: "PASS",
+        },
+      },
+      { restricted: true },
+    ),
+    [],
+  );
   const encoded = "```lesson-quality\n" + JSON.stringify(receipt) + "\n```";
   assert.equal(
     readReceipts([{ path: "task.md", text: encoded }]).get("stable:vi").path,
@@ -261,7 +277,6 @@ test("Website CI evidence reads a verified bounded archive without forwarding th
   const good =
     "https://github.com/dnk22/tester-roadmap/actions/runs/1/artifacts/2";
   const identity = artifactIdentity(good, false);
-  assert.equal(artifactIdentity(good, true), null);
   assert.equal(
     artifactIdentity(good.replace("github.com", "example.test"), false),
     null,
@@ -319,27 +334,46 @@ test("Website CI evidence reads a verified bounded archive without forwarding th
   );
 });
 
-test("published artifacts need actual route browser observations, PDF identity and exact matching source", async () => {
-  const { matchesArtifact } =
+test("published evidence requires actual intact PDF and screenshot entries, correct observations and exact source", async () => {
+  const { matchesArtifact, verifyEvidenceFiles } =
     await import("../scripts/content/lesson-quality/artifact.mjs");
+  const { sha256 } =
+    await import("../scripts/content/lesson-quality/scope.mjs");
   const candidate = "a".repeat(40);
-  const pdf = { result: "DOWNLOADED", sha256: "c".repeat(64) };
+  const bytes = Buffer.from("%PDF-1.7\nfixture\n%%EOF\n");
+  const png = Buffer.from("89504e470d0a1a0a0000", "hex");
+  const pdf = {
+    result: "DOWNLOADED",
+    file: "unit.pdf",
+    sha256: sha256(bytes),
+    resourceSha256: sha256("pdf_resource"),
+  };
+  const screen = { file: "unit.png", sha256: sha256(png) };
   const lessonUnit = {
     key: "stable:vi",
     mode: "lesson",
     lesson,
     summary: { digest: "summary" },
   };
+  const interaction = { kind: "details", section: "Examples" };
+  const state = {
+    outcome: "PASS",
+    fullPage: screen,
+    interactions: [{ ...interaction, capture: screen, result: "PASS" }],
+  };
   const route = {
     route: "/learn/example/",
     sha256: "render",
+    pdf,
+    interactions: [interaction],
     browser: [
-      { width: 1440, theme: "light", outcome: "PASS" },
-      { width: 390, theme: "dark", outcome: "PASS" },
+      { ...state, width: 1440, height: 900, theme: "light" },
+      { ...state, width: 390, height: 844, theme: "dark" },
     ],
   };
   const artifactUnit = {
     key: lessonUnit.key,
+    status: "published",
     source: lesson.digest,
     summary: lessonUnit.summary.digest,
     mode: lessonUnit.mode,
@@ -347,9 +381,13 @@ test("published artifacts need actual route browser observations, PDF identity a
     rendered: [route],
   };
   const receipt = { candidate, pdf };
-  const check = (unit, product = "product") =>
+  const read = (file) => (file.endsWith(".pdf") ? bytes : png);
+  const check = (unit, product = "product", readFile = read) =>
     matchesArtifact(
-      { sourceHead: candidate, product, units: [unit] },
+      verifyEvidenceFiles(
+        { sourceHead: candidate, product, units: [unit] },
+        readFile,
+      ),
       lessonUnit,
       "product",
       [route],
@@ -358,7 +396,13 @@ test("published artifacts need actual route browser observations, PDF identity a
   assert.equal(check(artifactUnit), true);
   assert.equal(check(artifactUnit, "old"), false);
   assert.equal(
-    check({ ...artifactUnit, pdf: { ...pdf, sha256: "other PDF" } }),
+    check(artifactUnit, "product", () => undefined),
+    false,
+  );
+  assert.equal(
+    check(artifactUnit, "product", (file) =>
+      file.endsWith(".pdf") ? Buffer.from("wrong PDF") : png,
+    ),
     false,
   );
   assert.equal(
@@ -380,6 +424,79 @@ test("published artifacts need actual route browser observations, PDF identity a
     }),
     false,
   );
+});
+
+test("closed native reveal can contain the only useful representation; unrelated open reference does not block", () => {
+  const combined =
+    "<details open><summary>Reference notes</summary><p>Identities depend on the order system.</p></details>" +
+    details.replace("</p>", "</p>" + table);
+  const result = inspect(combined);
+  assert.deepEqual(result.issues, []);
+  assert.equal(result.interactions.length, 1);
+  assert.deepEqual(result.representations[0].revealBy, [1]);
+});
+
+test("VI Summary change selects EN with active VI fallback but not EN with own compatible resource", () => {
+  const viSummary = "website/src/content/summaries/test/stable.vi.md";
+  const enSummary = viSummary.replace(".vi.", ".en.");
+  const translation = lessonPath.replace("_stable", "_stable-en");
+  const vi = "---\nlessonId: stable\nlocale: vi\nversion: 1\n---\n";
+  const en = vi.replace("locale: vi", "locale: en");
+  const inventory = {
+    [lessonPath]: source(),
+    [translation]: source("English lesson", "locale: en\n"),
+    [viSummary]: vi,
+  };
+  for (const own of [undefined, en.replace("version: 1", "version: 2"), en]) {
+    const previous = own ? { ...inventory, [enSummary]: own } : inventory;
+    const units = selectUnits(
+      readFrom(previous, { ...previous, [viSummary]: vi + " Updated." }),
+      "old",
+      "new",
+    );
+    assert.deepEqual(
+      units.map(({ key }) => key),
+      own === en ? ["stable:vi"] : ["stable:en", "stable:vi"],
+    );
+    assert.ok(units.every(({ summary }) => summary.locale === "vi"));
+  }
+});
+
+test("failed Draft browser capture cannot serialize authored paths, text, filenames, state, private refs or raw errors", async () => {
+  const { publicReport } =
+    await import("../scripts/content/lesson-quality/report.mjs");
+  const hidden = "PRIVATE-TEXT";
+  const draft = {
+    status: "draft",
+    key: hidden,
+    mode: "lesson",
+    source: "source",
+    summary: null,
+    rawError: hidden,
+    issues: [hidden],
+    pdf: { file: hidden, result: "DOWNLOADED", resourceSha256: "bytes" },
+    rendered: [
+      {
+        route: hidden,
+        sha256: "html",
+        diagnostics: [{ id: "only-id", path: hidden, excerpt: hidden }],
+        browser: [
+          {
+            width: 390,
+            height: 844,
+            theme: "dark",
+            outcome: "FAIL",
+            error: hidden,
+            fullPage: { file: hidden },
+          },
+        ],
+      },
+    ],
+  };
+  const safe = publicReport({ result: "FAIL", units: [draft] });
+  assert.equal(safe.units[0].rendered[0].browser[0].outcome, "FAIL");
+  assert.equal(safe.units[0].key, undefined);
+  assert.doesNotMatch(JSON.stringify(safe), /PRIVATE-TEXT/u);
 });
 
 test("restoring an archived lesson admits it; approved source-first Summary is not an already rendered lesson", () => {

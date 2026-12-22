@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { verifyEvidenceFiles } from "../../../scripts/content/lesson-quality/artifact.mjs";
+import { evaluateUnit } from "../../../scripts/content/lesson-quality/evaluate.mjs";
 import { capture } from "../../../scripts/content/lesson-quality/browser.mjs";
 import { inspectUnit } from "../../../scripts/content/lesson-quality/candidate.mjs";
 import {
@@ -43,21 +46,17 @@ try {
     const lesson = readLesson("website/" + path, source);
     return { key: `${lesson.id}:${lesson.locale}`, mode: "lesson", lesson };
   }
-  const rows = `| Trạng thái đơn | Nút hủy dự kiến |
-| --- | --- |
-| Chưa bàn giao vận chuyển | Có thể hủy |
-| Đã bàn giao vận chuyển | Không thể hủy |`;
   const good = await body(
     native,
     `## Kiểm tra trạng thái của đơn hàng
 
 Đơn A chưa bàn giao vận chuyển và nút Hủy còn hiện. Đơn B đã bàn giao và nút Hủy biến mất. So sánh điều kiện xử lý trước khi báo lỗi.
 
-${rows}
-
 Một đơn đã bàn giao vừa đổi địa chỉ nhận. Hãy dự đoán nút Hủy vẫn bị ẩn hay xuất hiện trở lại.
 
-<details><summary>Đối chiếu dự đoán về nút Hủy</summary><p>Nút Hủy vẫn bị ẩn. Việc đổi địa chỉ không làm thay đổi trạng thái bàn giao của đơn hàng.</p></details>`,
+<details><summary>Đối chiếu dự đoán về nút Hủy</summary><p>Nút Hủy vẫn bị ẩn. Việc đổi địa chỉ không làm thay đổi trạng thái bàn giao của đơn hàng.</p><table><thead><tr><th>Trạng thái</th><th>Nút Hủy</th></tr></thead><tbody><tr><td>Đã bàn giao</td><td>Không khả dụng</td></tr></tbody></table></details>
+
+<details open><summary>Ghi chú tra cứu</summary><p>Mã trạng thái đến từ hệ thống giao vận.</p></details>`,
   );
   const live = await body(
     islands,
@@ -125,6 +124,15 @@ version: 1
     await writeFile(join(summaryDir, `${slug}.vi.md`), summary);
     unit.summary = { locale: "vi", version: 1, digest: sha256(summary) };
   }
+  fixture.build(site);
+  const release = await readFile(
+    join(site, "dist", reading, "index.html"),
+    "utf8",
+  );
+  assert.doesNotMatch(
+    release,
+    /\/learn\/sample-topic\/sample-chapter\/(?:unreleased|concealed)\//u,
+  );
   Object.assign(fixture.env, {
     VERCEL: "1",
     VERCEL_ENV: "preview",
@@ -200,7 +208,82 @@ version: 1
         ),
       ),
     );
-    report.result = "BROWSER_PASS";
+    const product = sha256("isolated fixture product");
+    const candidate = fixture.sourceRevision;
+    const manifest = verifyEvidenceFiles(
+      { sourceHead: candidate, product, units: [valid] },
+      (filename) => readFileSync(join(output, filename)),
+    );
+    const prior = {
+      unit: good.key,
+      mode: good.mode,
+      source: good.lesson.digest,
+      summary: good.summary.digest,
+      candidate,
+      product,
+      rendered: Object.fromEntries(
+        valid.rendered.map(({ route, sha256 }) => [route, sha256]),
+      ),
+      artifact:
+        "https://github.com/dnk22/tester-roadmap/actions/runs/1/artifacts/2",
+      producers: ["fixture-author"],
+      pdf: {
+        result: "PASS",
+        pages: 1,
+        sha256: valid.pdf.sha256,
+        observation:
+          "Fixture-only PDF receipt; no claim of educational review.",
+      },
+      reviews: Object.fromEntries(
+        ["CP-03", "CP-04", "CP-05", "CP-06", "CP-08", "CP-09"].map((stage) => [
+          stage,
+          {
+            result: "PASS",
+            reviewer: "fixture-reviewer",
+            observation: "Synthetic input tests receipt binding only.",
+          },
+        ]),
+      ),
+    };
+    const decision = (
+      receipt,
+      artifact = manifest,
+      reader = { commit: () => candidate, product: () => product },
+    ) =>
+      evaluateUnit({
+        unit: good,
+        inspected: structuredClone(valid),
+        fingerprint: product,
+        receipt,
+        reader,
+        candidate,
+        getArtifact: async () => artifact,
+      });
+    assert.equal(await decision(prior), "MACHINE_PASS");
+    assert.equal(await decision(undefined), "FAIL");
+    assert.equal(await decision({ ...prior, source: "stale" }), "FAIL");
+    assert.equal(
+      await decision(prior, { ...manifest, verifiedFiles: {} }),
+      "FAIL",
+    );
+    assert.equal(
+      await decision(prior, manifest, {
+        commit: () => {
+          throw new Error(
+            "Equivalent squash commits do not retain PR ancestry.",
+          );
+        },
+      }),
+      "MACHINE_PASS",
+    );
+    report.result = "BROWSER_AND_MACHINE_PIPELINE_PASS";
+    report.enforcement = {
+      valid: "MACHINE_PASS",
+      missing: "FAIL",
+      stale: "FAIL",
+      missingEvidenceBytes: "FAIL",
+      squashEquivalent: "MACHINE_PASS",
+    };
   } else {
     report.result = "STATIC_PASS_BROWSER_NOT_RUN";
   }

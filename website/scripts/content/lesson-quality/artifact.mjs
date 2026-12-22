@@ -7,10 +7,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
+import { sha256 } from "./scope.mjs";
 
 const API = "https://api.github.com";
 const MAX_ARCHIVE_BYTES = 64 * 1024 ** 2;
-const PATH = /^\/dnk22\/tester-roadmap\/actions\/runs\/(\d+)\/artifacts\/(\d+)\/?$/u;
+const PATH =
+  /^\/dnk22\/tester-roadmap\/actions\/runs\/(\d+)\/artifacts\/(\d+)\/?$/u;
 
 export function artifactIdentity(value) {
   if (typeof value !== "string" || !value) return null;
@@ -49,6 +51,43 @@ function byteLimit(max, hash) {
       );
     },
   });
+}
+
+export function verifyEvidenceFiles(manifest, read) {
+  const confirmed = {};
+  function verify(item, expected) {
+    if (
+      !item ||
+      !/^[a-z0-9._-]+\.(?:png|pdf)$/u.test(item.file) ||
+      !item.file.endsWith("." + expected) ||
+      !/^[a-f0-9]{64}$/u.test(item.sha256 ?? "")
+    )
+      return;
+    if (confirmed[item.file] === item.sha256) return;
+    try {
+      const bytes = read(item.file);
+      const signature = expected === "png" ? "89504e470d0a1a0a" : "255044462d";
+      if (
+        bytes.subarray(0, signature.length / 2).toString("hex") === signature &&
+        sha256(bytes) === item.sha256
+      )
+        confirmed[item.file] = item.sha256;
+    } catch {
+      /* A missing, oversized, or malformed entry cannot prove capture. */
+    }
+  }
+  for (const unit of manifest.units) {
+    if (unit.status === "draft") continue;
+    verify(unit.pdf, "pdf");
+    for (const { browser } of unit.rendered)
+      for (const state of browser ?? []) {
+        verify(state.fullPage, "png");
+        for (const interaction of state.interactions ?? [])
+          verify(interaction.capture, "png");
+      }
+  }
+  // Overwrite any untrusted claim in the ZIP manifest itself.
+  return { ...manifest, verifiedFiles: confirmed };
 }
 
 export function artifactReader(token, fetcher = fetch) {
@@ -133,7 +172,20 @@ export function artifactReader(token, fetcher = fetch) {
         run.head_sha,
         "Evidence manifest does not bind to the Website CI run's source head.",
       );
-      return manifest;
+      const files = execFileSync("unzip", ["-Z1", file], {
+        encoding: "utf8",
+        timeout: 5000,
+        maxBuffer: 1024 ** 2,
+      })
+        .trim()
+        .split("\n");
+      return verifyEvidenceFiles(manifest, (name) => {
+        assert.equal(files.filter((entry) => entry === name).length, 1);
+        return execFileSync("unzip", ["-p", file, name], {
+          timeout: 5000,
+          maxBuffer: 8 * 1024 ** 2,
+        });
+      });
     } finally {
       await rm(temp, { recursive: true, force: true });
     }
@@ -145,28 +197,80 @@ export function artifactReader(token, fetcher = fetch) {
   };
 }
 
-export function matchesArtifact(manifest, unit, product, render, receipt, { restricted = false } = {}) {
+export function matchesArtifact(
+  manifest,
+  unit,
+  product,
+  render,
+  receipt,
+  { restricted = false } = {},
+) {
   if (manifest.sourceHead !== receipt.candidate || manifest.product !== product)
     return false;
-  const item = manifest.units?.find(({ key }) => key === unit.key);
-  return (
-    item?.mode === unit.mode &&
-    item.source === unit.lesson.digest &&
-    item.summary === (unit.summary?.digest ?? null) &&
-    (!unit.summary ||
-      (item.pdf?.result === "DOWNLOADED" &&
+  const item = manifest.units?.find((entry) =>
+    restricted ? entry.keyHash === sha256(unit.key) : entry.key === unit.key,
+  );
+  const present = (proof) =>
+    proof && manifest.verifiedFiles?.[proof.file] === proof.sha256;
+  function tested(evidence, interactions) {
+    if (evidence.browser?.length !== 2) return false;
+    return [
+      [1440, 900, "light"],
+      [390, 844, "dark"],
+    ].every(([width, height, theme]) =>
+      evidence.browser.some((state) => {
+        if (
+          state.width !== width ||
+          state.height !== height ||
+          state.theme !== theme ||
+          state.outcome !== "PASS"
+        )
+          return false;
+        if (restricted) return true;
+        return (
+          present(state.fullPage) &&
+          state.interactions?.length === interactions.length &&
+          interactions.every((expected, index) => {
+            const observed = state.interactions[index];
+            return (
+              observed.kind === expected.kind &&
+              observed.section === expected.section &&
+              observed.result === "PASS" &&
+              present(observed.capture)
+            );
+          })
+        );
+      }),
+    );
+  }
+  if (
+    item?.mode !== unit.mode ||
+    item.source !== unit.lesson.digest ||
+    item.summary !== (unit.summary?.digest ?? null) ||
+    item.rendered.length !== render.length
+  )
+    return false;
+  if (unit.summary) {
+    if (item.pdf?.result !== "DOWNLOADED") return false;
+    if (restricted) {
+      if (
+        !/^[a-f0-9]{64}$/u.test(receipt.pdf?.resourceSha256 ?? "") ||
+        item.pdf.resourceSha256 !== receipt.pdf.resourceSha256
+      )
+        return false;
+    } else if (!present(item.pdf) || item.pdf.sha256 !== receipt.pdf?.sha256)
+      return false;
+  }
+  return render.every(({ route, sha256: digest, interactions }) =>
+    item.rendered.some(
+      (evidence) =>
         (restricted
-          ? /^[a-f0-9]{64}$/u.test(receipt.pdf?.resourceSha256 ?? "") && item.pdf.resourceSha256 === receipt.pdf.resourceSha256
-          : /^[a-f0-9]{64}$/u.test(receipt.pdf?.sha256 ?? "") && item.pdf.sha256 === receipt.pdf.sha256))) &&
-    item.rendered.length === render.length &&
-    render.every(({ route, sha256 }) =>
-      item.rendered.some(
-        (evidence) =>
-          evidence.route === route &&
-          evidence.sha256 === sha256 &&
-          evidence.browser?.length === 2 &&
-          evidence.browser.every(({ outcome }) => outcome === "PASS"),
-      ),
-    )
+          ? evidence.routeHash === sha256(route)
+          : evidence.route === route) &&
+        evidence.sha256 === digest &&
+        (!unit.summary ||
+          evidence.pdf?.resourceSha256 === item.pdf.resourceSha256) &&
+        tested(evidence, interactions ?? []),
+    ),
   );
 }

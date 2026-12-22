@@ -181,7 +181,8 @@ function chooseBoundSummary(summaries, key, lesson) {
   const own = summaries.get(key);
   const fallback = summaries.get(unitKey(lesson.id, "vi"));
   if (own?.version === lesson.version) return own;
-  if (lesson.locale === "en" && fallback?.version === lesson.version) return fallback;
+  if (lesson.locale === "en" && fallback?.version === lesson.version)
+    return fallback;
   return undefined;
 }
 
@@ -263,16 +264,30 @@ export function selectUnits(
   }
   if (!moduleId) {
     for (const [key, lesson] of current.lessons) {
-      if (lesson.locale !== "en" || lesson.status === "archived" || selected.has(key)) continue;
+      if (
+        lesson.locale !== "en" ||
+        lesson.status === "archived" ||
+        selected.has(key)
+      )
+        continue;
       const prior = previous.lessons.get(key);
-      const before = prior && chooseBoundSummary(previous.summaries, key, prior);
+      const before =
+        prior && chooseBoundSummary(previous.summaries, key, prior);
       const after = chooseBoundSummary(current.summaries, key, lesson);
-      if (before?.path !== after?.path || before?.digest !== after?.digest ||
-        changedReferences(before, changed) || changedReferences(after, changed))
+      if (
+        before?.path !== after?.path ||
+        before?.digest !== after?.digest ||
+        changedReferences(before, changed) ||
+        changedReferences(after, changed)
+      )
         selected.set(key, { lesson, mode: "summary" });
     }
   }
-  return [...selected].sort(([a], [b]) => a.localeCompare(b)).map(([key, unit]) => ({
-    key, ...unit, summary: chooseBoundSummary(current.summaries, key, unit.lesson),
-  }));
+  return [...selected]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, unit]) => ({
+      key,
+      ...unit,
+      summary: chooseBoundSummary(current.summaries, key, unit.lesson),
+    }));
 }
