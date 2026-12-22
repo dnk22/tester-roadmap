@@ -89,14 +89,15 @@ Report in Vietnamese with task/revision, exact SHA/PR, checks, limitations and n
 
 [Scheduled Execution](../../governance/harness/context-loading.md) governs intake, claim, resume and state transitions in [Implementation Status](implementation-status.md). Architect records PO-approved task identity, dependencies and acceptance; Mít updates only owned execution state/evidence, except separately authorized CD admission. Metadata-only dev commits follow [ES-R01–10](tasks/README.md), including atomic related index/owned task record updates, expected-head fast-forward and no mixed product/spec changes. Task approval is not release, hosted mutation or final acceptance authority.
 
-## Review findings and corrective checkpoints (PO 2026-12-13 ICT)
-Maintain [Review Findings Register](../../qa/review-findings.md) as durable audit evidence. Record exact reviewed revision and source location/test, severity/classification, reproduction or static reasoning and verification limits, disposition, owner/target checkpoint, dependency gate, and closure tests. Fix material defects or next-stage contract risks before dependent work with a separately approved bounded task; defer other issues only to a named checkpoint, never to an unspecified later review. Keep integrated original checkpoints unchanged. Review register during each bounded admission, PR verification and final acceptance. Mít may update actual evidence/status for assigned approved work only (same narrow metadata rules as execution status); no self-admission except expressly authorized CD intake, no unauthorized disposition changes, invented tests or mandatory-gate waivers. Task-specific historical findings and closure gates remain in their approved task records and register. A merged PR alone does not close findings; verify exact integrated code and acceptance evidence.
+## Review findings and corrective checkpoints
+
+Apply the [finding and evidence rules](../../quality/findings-standard.md#engineering-review-findings) and read applicable management evidence separately.
 
 ## Scoped workflow authorities
 
 - [Module Delivery](../module-delivery/content-module-delivery-workflow-v2.0.md) defines module admission, one delivery unit, independent review and PO merge; CP/QP/PP govern their specialist work. No additional merge authority is implied.
-- [CD authorization](../../cd/change-authorization-standard.md) and [CD operation](../../cd/corrective-operation-standard.md) govern Feature First, CD-R26, conditional L1/L2 admission, merge and retest handoff. Apply these gates before selecting, continuing or merging CD.
-- [QA-PATROL](../../qa/README.md) is separate product-quality observation, not development authority.
+- [CD authorization](../../quality/corrective/authorization.md) and [CD operation](../../quality/corrective/operation.md) govern Feature First, CD-R26, conditional L1/L2 admission, merge and retest handoff. Apply these gates before selecting, continuing or merging CD.
+- [QA-PATROL](../../quality/patrol/README.md) is separate product-quality observation, not development authority.
 - [Implementation Status](implementation-status.md) and exact current approved task scope govern explicitly authorized exceptions; block ambiguous authority.
 
 ## Verification and structural checks

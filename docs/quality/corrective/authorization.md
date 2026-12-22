@@ -1,4 +1,4 @@
-# CD — Change authorization CD-L1/L2/L3
+# Corrective change authorization
 
 <!-- docs-graph -->
 ```json
@@ -21,4 +21,4 @@ L1 examples: local label/translation, approved spacing/icon/color, local overflo
 
 Record pinned policy and rationale. L1/L2 is PO delegation, not self-approval. No auto-admission with insufficient evidence, conflicting PO disposition, active affected owner or unmet dependencies. No genuine independent QA/review → no L1 self-merge; hand off for actual independent review, not waived gate. No retroactive validation waiver.
 
-Apply [CD-R26 — Ready-to-Merge Completion](corrective-operation-standard.md#cd-r26--ready-to-merge-completion) and the canonical Feature First operation standard; the exception does not expand admission or risk/merge authority.
+Apply [CD-R26 — Ready-to-Merge Completion](operation.md#cd-r26--ready-to-merge-completion) and the canonical Feature First operation standard; the exception does not expand admission or risk/merge authority.

@@ -11,7 +11,7 @@ Vietnamese Software Testing & Quality Engineering learning platform. `dev` integ
 Every intake verify fresh origin/dev HEAD; read this file and:
 
 - [Context loading and scheduled intake](docs/governance/harness/context-loading.md)
-- [CD Feature First / CD-R26](docs/cd/corrective-operation-standard.md)
+- [CD Feature First / CD-R26](docs/quality/corrective/operation.md)
 
 Use `pnpm --dir website docs:tasks --ref FULL_SHA` for the canonical queue projection and exact task/dependency lookup; management state is not graph context. Resolve current actual active/idle state before action. Do not infer eligibility or PASS from missing data.
 
@@ -21,7 +21,7 @@ Use [Governance & Agent Harness](docs/governance/README.md) and [Documentation G
 
 - Module development: [Module Delivery](docs/workflows/module-delivery/content-module-delivery-workflow-v2.0.md), [CP](docs/content-production/lesson/README.md), [QP](docs/content-production/question/README.md), [PP](docs/content-production/practice/README.md).
 - Engineering: [Product Engineering](docs/engineering/README.md); applicable [Development Workflow](docs/workflows/development/development-workflow.md).
-- QA/CD: [QA](docs/qa/README.md), [CD](docs/cd/README.md); distinct authority and state.
+- Quality: [QA](docs/quality/patrol/README.md), [CD](docs/quality/corrective/README.md); distinct authority and state; [quality index](docs/quality/README.md).
 - Publication/migration: [Publication](docs/publication/content-publication.md), [DEV synchronization](docs/publication/dev-content-publication-automation.md), [DEV migration](docs/data/dev-database-migration-pipeline.md).
 
 Before delegation read applicable [orchestration](docs/governance/agent-orchestration.md), [roles](docs/governance/roles/README.md), [assignment](docs/governance/assignment-contract.md), [skills](.agents/skills/README.md) and [knowledge-gap rules](docs/governance/knowledge-gap-resolution.md). Apply the [model policy](docs/governance/agent-orchestration.md#ma-03--model-selection-and-resource-budget). Verify true runtime capability.

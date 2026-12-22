@@ -1,4 +1,4 @@
-# QA-PATROL — Quality assessment domains
+# Product quality standards
 
 <!-- docs-graph -->
 ```json
@@ -8,6 +8,8 @@
 }
 ```
 <!-- /docs-graph -->
+
+Quality gates belong to their canonical Product Engineering, Content Production and Delivery standards; patrol does not replace those gates. Prefer deterministic static validation and automated tests for checkable contracts, schemas, permissions, logic and regressions; reuse existing CI. Use browser evidence for actual interaction and qualified independent agents for exploratory, semantic, educational and UX judgments that automation cannot establish. No duplicate manual check solely to repeat an equivalent verified automated result. Missing required evidence still blocks.
 
 Non-exhaustive prompts for product quality, not mandatory checks per session or a closed taxonomy. Agent may discover any user-relevant issue.
 

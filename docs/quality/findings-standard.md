@@ -1,0 +1,40 @@
+# Findings and evidence standard
+
+<!-- docs-graph -->
+```json
+{
+  "id": "QA-FINDING-MANAGEMENT",
+  "kind": "standard"
+}
+```
+<!-- /docs-graph -->
+
+Canonical operational register on qa/patrol: docs/qa/patrol-findings.md. Existing QA-0001– IDs and original evidence preserved; CR-0001– allocated monotonically from existing register. No duplicate ID, no renumbering, no reuse, no separate bug/CR file. Architecture audit register on dev remains separate. Only Mít writes records; reconcile current branch/head and concurrent edits, never force/reset or merge QA into dev/main.
+
+Entry fields: ID, type BUG/CR, category (open, multi-label), area/screen ID/URL, current behavior, expected behavior or improvement rationale, priority P0–P3 with reason, severity for BUG (Critical/High/Medium/Low), confidence, status, date/time ICT and actual deployed SHA/ID or unknown, environment/browser/viewport/locale/theme/identity class, preconditions/reproduction frequency or observation, sanitized evidence/links, affected scope, acceptance criteria; CR additionally user benefit, recommendation and trade-offs. Evidence may be runtime or scoped research/proposal with clearly labeled confidence; no fake reproduction. Source-only inference is not confirmed runtime behavior.
+
+Priority: P0 critical loss/security/major outage; P1 high impact core flow or widespread severe experience; P2 meaningful quality/usability improvement or moderate impact; P3 limited polish/minor impact. Explain impact, frequency, reach, journey importance and risk of delay; severity is impact, priority is urgency. Most routine CRs P2/P3; no artificial quota, priority self-assessed initially and PO/Architect reviewable.
+
+Lifecycle: confirmed BUG OPEN; substantiated CR PROPOSED; uncertain NEEDS_VERIFICATION; Qualified children verify the substantive finding; Mít checks provenance/completeness, reconciles duplicates and records TRIAGED as appropriate. APPROVED only by PO or separate PO-approved CD standing policy for bounded L1/L2, never by patrol discovery. IN_PROGRESS/IN_REVIEW only linked authorized corrective task; AWAITING_RETEST after verified source integration with PR/merge and affected coverage; VERIFIED/CLOSED only after required actual retest/acceptance; DEFERRED/REJECTED/DUPLICATE/BLOCKED/REOPENED with reason and linkage. Patrol may append retest evidence and propose triage/reopen on actual failure; after independent deployed retest and all applicable acceptance gates pass, Mít may mark ordinary patrol findings VERIFIED/CLOSED under CD v1.0. Never self-approve scope or close from merge alone. Historical entries preserve original evidence, distinguish latest verification from historical observation. Dedup by actual issue, scope and expected behavior; append meaningful new evidence and link related issues/shared manifestation, no duplicate IDs due to different roles.
+
+No task admission from register alone. [CD v1.0](corrective/README.md) supplies standing L1/L2 authority; L3 requires explicit PO scope. Implementation Status remains authoritative. [CD operation](corrective/operation.md) governs Feature First, source integration, cross-branch linkage, AWAITING_RETEST and closure. No new schedule or QA-PATROL code writes.
+
+## Evidence
+
+Record actual tested URL (redact sensitive query), deployed SHA/deployment ID or explicit unknown, date/time, browser/viewport, theme/locale, Guest/Account class, preconditions, actions, expected/actual and reproducibility. Use screenshots, DOM/accessibility tree, sanitized console/network/timing, trace or exact observable text where available. Never store credentials, tokens, personal data, answer keys or full sensitive responses. No claim of physical device/screen reader usage if simulated; no invented evidence. Source reference pinned SHA/path/lines may clarify observed behavior, not replace runtime or certify a hypothesis.
+
+Visual stability: before/during/after same-content screenshots or control bounding boxes; distinguish genuine content size changes and expected navigation from unexpected shift/flicker. Browser layout-shift metrics when supported, not CLS alone (interaction shifts can be excluded). Font loading: actual font/availability/timing, wrapping, contrast, fallback and visible impact; no prescribe preload/hidden text by default. Performance: cold/warm cache, network simulation, device/browser constraints, actual repetitions where feasible; label synthetic metrics, not field Core Web Vitals. Safe browser failure simulations record artificial condition. No stress/load attacks.
+
+CR recommendations cite applicable design/business standards or credible research when needed; label subjective preference/hypothesis and trade-offs. Qualified children assess substantive evidence and confidence; Mít records their actual verdict, checks evidence provenance/completeness, marks limitations and NOT_RUN, preserves original observations and exact retest context. No need to force every CR into automated test or build new automation. Product quality only, not source audit.
+
+## Product improvement proposals
+
+CR = credible improvement opportunity even when current behavior satisfies its contract; BUG = observed violation of established contract or defensible expected user behavior. If contract/observation uncertain mark NEEDS_VERIFICATION and explain gap. No compulsory finding quota or duplicate BUG/CR for same issue. Product proposals can include useful new features, but never authorize implementation or roadmap change.
+
+For CR capture current experience, affected user/screen/context, concrete evidence, user benefit, proportionate recommendation/alternatives, trade-offs/risks and observable acceptance criteria. Prefer reuse of approved patterns (e.g. state-specific loading/error/retry, localized wording, stable interaction); do not impose aesthetic preferences. Consider downstream implications, legitimate content growth, accessibility, device/locale, user data and costs. No required mockup or deep research for minor polish. Use relevant source read-only to explain observed product issue, distinguish hypotheses from verified cause. Do not hunt duplicated code, refactor opportunities, clean-code or architecture defects, nor propose code optimization unrelated to learner experience. Observed slow rendering/FOUT/requests and recovery are in scope as product quality; any implementation decision is a later approved task.
+
+Categories (open): UX, UI, PERFORMANCE, ACCESSIBILITY, CONTENT, PRODUCT, CONSISTENCY, RELIABILITY, LOCALIZATION, TECHNICAL (user-facing only), OTHER. Scope small/component/feature/cross-feature/product; material scope/architecture implications flag for PO, never admit. Findings are recommendations; evidence/acceptance criteria are not approval.
+
+## Engineering review findings
+
+At each review/audit, record stable ID, exact reviewed SHA, source path/line or test/PR evidence, severity/classification (defect, dependency/integration requirement, risk or improvement), reproduction or reasoning and verification limits. Fix material correctness/security/data-loss, contract or next-stage dependency risk through an authorized bounded task before dependent work; otherwise defer to a named checkpoint with owner, deadline/gate and closure test. Do not reopen integrated checkpoints. OPEN → IN_PROGRESS → IN_REVIEW → VERIFIED/CLOSED requires exact integration and applicable acceptance evidence; DEFERRED remains outstanding. Document blocked or PO-accepted noncritical residual with reason; no waiver of mandatory security/data/grade/completion gates. Mít checks the review register at scheduled intake and every implementation admission for applicable due IDs and acceptance, not as required knowledge context. Report linked resolution in PR/status; update only assigned evidence/status with narrow authorized metadata writes, reconcile concurrent changes, never change disposition/priority/approval without authority. Preserve history, and verify outstanding applicable gates before acceptance.

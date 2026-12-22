@@ -102,7 +102,7 @@ export function impact(plan,changed=[]){
   let previous=-1;while(previous!==affected.size){previous=affected.size;for(const n of plan.nodes)if(n.requires.some(p=>affected.has(p)))affected.add(n.id);}
   return {changed:[...changed].sort(compare),reviewCandidates:plan.waves.flat().filter(id=>affected.has(id)),outsideStaticImpact:plan.waves.flat().filter(id=>!affected.has(id)),warning:"Advisory impact only. Verify actual contracts, evidence, dependencies and exact-candidate gates; not rework, status or authorization."};
 }
-const bootstrapRequired=["AGENTS.md","docs/governance/harness/context-loading.md","docs/cd/corrective-operation-standard.md"];
+const bootstrapRequired=["AGENTS.md","docs/governance/harness/context-loading.md","docs/quality/corrective/operation.md"];
 function bootstrapFiles(docs){
   const anchor=docs.get("AGENTS.md")?.match(/^## AG-04[^\n]*\n[\s\S]*?(?=^## AG-05)/m)?.[0];
   ensure(anchor,"Missing AG-04 bootstrap");

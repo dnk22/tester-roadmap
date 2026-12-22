@@ -6,7 +6,8 @@
   "id": "DOCS-INDEX",
   "kind": "router",
   "related": [
-    "PRODUCT-ENGINEERING"
+    "PRODUCT-ENGINEERING",
+    "QUALITY"
   ]
 }
 ```
@@ -27,13 +28,12 @@ Functional organization. This is the single navigation index for internal docume
 | Development and content workflows | [Development](workflows/development/development-workflow.md), [Module Delivery](workflows/module-delivery/content-module-delivery-workflow-v2.0.md), [CP](content-production/lesson/README.md), [QP](content-production/question/README.md), [PP](content-production/practice/README.md) |
 | Governance and agent harness | [Governance index](governance/README.md) |
 | Agent roles and delegation | [Role framework](governance/roles/README.md), [MA protocol](governance/agent-orchestration.md), [skills](../.agents/skills/README.md) |
-| QA-PATROL | [QA index](qa/README.md) |
-| Corrective Development | [CD index](cd/README.md) |
+| Quality & Corrective Development | [Quality index](quality/README.md) |
 
 ## Management data (not Knowledge Graph)
 
 - [Implementation Status](workflows/development/implementation-status.md) and [task record rules](workflows/development/tasks/README.md). Read-only docs:tasks at verified SHA lists nonterminal, non-draft rows; verify actual eligibility separately.
-- [Review Findings](qa/review-findings.md) on dev; QA patrol coverage/findings live only on qa/patrol.
+- [Review Findings](management/review-findings.md) on dev; QA patrol coverage/findings live only on qa/patrol.
 - Execution reports, task records, PR/CI status, artifacts and checkpoints are accessed for the selected assignment or applicable dependency/acceptance. Never load all history as agent rules.
 - Approval revisions remain immutable execution identity; preserve task/evidence pointers and actual verification. Historical Git evidence is not current normative context.
 
