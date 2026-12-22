@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { posix } from "node:path";
 import remarkParse from "remark-parse";
+import ts from "typescript";
 import { unified } from "unified";
 
 const markdown = unified().use(remarkParse);
@@ -151,18 +152,66 @@ function inventory(reader, ref) {
   return { lessons, summaries };
 }
 
+function figureImageSources(markup) {
+  if (!markup.includes("<Figure") || markup.trimStart().startsWith("<!--"))
+    return [];
+  // Parse supported JSX without evaluating author code. Quoted captions and
+  // other components' src fields do not become Figure image references.
+  const ast = ts.createSourceFile(
+    "lesson-figure.tsx",
+    `<>${markup}</>`,
+    ts.ScriptTarget.Latest,
+    false,
+    ts.ScriptKind.TSX,
+  );
+  const sources = [];
+  function visit(node) {
+    if (
+      (ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) &&
+      ts.isIdentifier(node.tagName) &&
+      node.tagName.text === "Figure"
+    ) {
+      const image = node.attributes.properties.findLast(
+        (prop) =>
+          ts.isJsxAttribute(prop) &&
+          ts.isIdentifier(prop.name) &&
+          prop.name.text === "image",
+      );
+      const expression =
+        image?.initializer &&
+        ts.isJsxExpression(image.initializer) &&
+        image.initializer.expression;
+      if (expression && ts.isObjectLiteralExpression(expression)) {
+        const src = expression.properties.findLast(
+          (prop) =>
+            ts.isPropertyAssignment(prop) &&
+            (ts.isIdentifier(prop.name) || ts.isStringLiteral(prop.name)) &&
+            prop.name.text === "src",
+        );
+        if (src && ts.isStringLiteral(src.initializer))
+          sources.push(src.initializer.text);
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(ast);
+  return sources;
+}
+
 function authoredImages(body) {
   const urls = [];
   const definitions = new Map();
   const imageLabels = new Set();
   function visit(node) {
     if (node.type === "image") urls.push(node.url);
+    if (node.type === "html") urls.push(...figureImageSources(node.value));
     if (node.type === "imageReference") imageLabels.add(node.identifier);
     if (node.type === "definition" && !definitions.has(node.identifier))
       definitions.set(node.identifier, node.url);
     node.children?.forEach(visit);
   }
-  if (body.includes("![")) visit(markdown.parse(body));
+  if (body.includes("![") || body.includes("<Figure"))
+    visit(markdown.parse(body));
   for (const label of imageLabels)
     if (definitions.has(label)) urls.push(definitions.get(label));
   return urls;
@@ -171,7 +220,7 @@ function authoredImages(body) {
 function changedReferences(lesson, changedPaths) {
   if (!lesson) return false;
   // Resolve actual Markdown image nodes/definitions, plus authored MDX
-  // asset imports and literal image sources. An unused/link-only reference
+  // asset imports and literal img/Figure sources. An unused/link-only reference
   // definition is not a teaching asset.
   const references = [
     ...authoredImages(lesson.body),

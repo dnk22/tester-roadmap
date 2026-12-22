@@ -795,3 +795,37 @@ test("product proof hashes the actual tracked Node version and pnpm workspace co
     await rm(cwd, { recursive: true, force: true });
   }
 });
+
+test("changing a tracked public image used by the supported literal Figure prop admits its unchanged MDX lesson", () => {
+  const asset = "website/public/diagrams/handoff.svg";
+  const select = (body) => {
+    const base = { [lessonPath]: source(body), [asset]: "old" };
+    const candidate = { ...base, [asset]: "updated" };
+    return selectUnits(readFrom(base, candidate), "old", "new");
+  };
+  const literal =
+    '<Figure image={{src: "/diagrams/handoff.svg", width:640,height:320,alt:"Handoff"}} />';
+  const multiline = `<Figure
+    caption="Check handoff > before release"
+    image={{ width: 640, 'src': '/diagrams/handoff.svg', height: 320, alt: "Handoff" }}
+  />`;
+  for (const body of [
+    literal,
+    multiline,
+    "<section>\n" + literal + "\n</section>",
+  ]) {
+    assert.deepEqual(
+      select(body).map(({ key, mode }) => [key, mode]),
+      [["stable:vi", "lesson"]],
+    );
+  }
+  for (const body of [
+    literal.replace("Figure", "OtherFigure"),
+    `<Figure caption='image={{src:"/diagrams/handoff.svg"}}' />`,
+    "`" + literal + "`",
+    "```mdx\n" + literal + "\n```",
+    "<!-- " + literal + " -->",
+    "[Non-image reference][handoff]\n\n[handoff]: /diagrams/handoff.svg",
+  ])
+    assert.deepEqual(select(body), []);
+});
