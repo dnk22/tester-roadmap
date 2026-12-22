@@ -13,6 +13,8 @@ export const productPaths = [
   "website/package.json",
   "website/pnpm-lock.yaml",
   "website/scripts",
+  "website/tests",
+  ".github/workflows/website-ci.yml",
   "question-bank",
 ];
 const taskRoot = "docs/workflows/development/tasks/active";
@@ -24,6 +26,9 @@ export function gitReader(cwd) {
     execFileSync("git", args, { cwd, encoding: "utf8", maxBuffer: 8 * 1024 ** 2 });
   return {
     git,
+    isAncestor: (base, ref) => {
+      try { git("merge-base", "--is-ancestor", base, ref); return true; } catch { return false; }
+    },
     commit: (ref) => git("rev-parse", "--verify", "--end-of-options", `${ref}^{commit}`).trim(),
     read: (ref, path) => git("show", `${ref}:${path}`),
     paths: (ref, ...paths) =>
@@ -60,7 +65,7 @@ function readSummary(path, source) {
   const { lessonId: id, locale, version } = frontmatter;
   if (typeof id !== "string" || !["vi", "en"].includes(locale))
     throw new Error(`Invalid Summary identity: ${path}`);
-  return { id, locale, version, path, digest: sha256(source) };
+  return { id, locale, version, path, source, body: source, digest: sha256(source) };
 }
 
 function inventory(reader, ref) {
@@ -80,6 +85,7 @@ function inventory(reader, ref) {
 }
 
 function changedReferences(lesson, changedPaths) {
+  if (!lesson) return false;
   // Relative MDX imports and Markdown assets, or local Public URLs. An asset
   // edit alone must not bypass the corresponding lesson check. Shared app
   // changes without a directly affected authored unit retain existing CI.
@@ -90,18 +96,19 @@ function changedReferences(lesson, changedPaths) {
   });
 }
 
-export function selectUnits(reader, base, ref, { moduleId } = {}) {
+export function selectUnits(reader, base, ref, { moduleId, routeChanges = new Set() } = {}) {
   const changed = new Set(reader.changed(base, ref));
-  if (!moduleId && ![...changed].some((path) => path.startsWith("website/src/") || path.startsWith("website/public/"))) return [];
+  if (!moduleId && !routeChanges.size && ![...changed].some((path) => path.startsWith("website/src/") || path.startsWith("website/public/"))) return [];
   const previous = inventory(reader, base);
   const current = inventory(reader, ref);
   const selected = new Map();
   for (const [key, lesson] of current.lessons) {
+    if (lesson.status === "archived") continue;
     const prior = previous.lessons.get(key);
     if (moduleId) {
-      if (parseFrontmatter(lesson.source).frontmatter.moduleId === moduleId && lesson.status !== "archived")
+      if (parseFrontmatter(lesson.source).frontmatter.moduleId === moduleId)
         selected.set(key, { lesson, mode: "lesson" });
-    } else if (!prior || prior.path !== lesson.path || prior.teaching !== lesson.teaching ||
+    } else if (!prior || prior.path !== lesson.path || prior.teaching !== lesson.teaching || routeChanges.has(key) ||
         changedReferences(lesson, changed) || (prior && changedReferences(prior, changed))) {
       selected.set(key, { lesson, mode: "lesson" });
     }
@@ -117,9 +124,11 @@ export function selectUnits(reader, base, ref, { moduleId } = {}) {
       if (selected.has(key)) continue;
       const summary = current.summaries.get(key);
       const prior = previous.summaries.get(key);
-      if (prior?.path === summary?.path && prior?.digest === summary?.digest) continue;
+      if (prior?.path === summary?.path && prior?.digest === summary?.digest &&
+        !changedReferences(summary, changed) && !changedReferences(prior, changed)) continue;
       const lesson = current.lessons.get(key);
       if (!lesson) throw new Error(`Summary ${key} has no matching reviewable lesson.`);
+      if (lesson.status === "archived") continue;
       selected.set(key, { lesson, mode: "summary" });
     }
   }
