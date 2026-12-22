@@ -5,6 +5,11 @@
   line-height: 1.75;
 }
 /* Starlight renders anchored headings inline inside a block wrapper. */
+/* Keep Starlight's 0.5rem permalink hit-area extension inside this line box. */
+.lesson-body.learning-content .sl-heading-wrapper:has(> a.sl-anchor-link) {
+  padding-inline-end: 0.5rem;
+}
+
 .learning-content h2,
 .learning-content .sl-heading-wrapper.level-h2 {
   margin-block: 2.5rem 1rem;

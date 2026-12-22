@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  anchorPointerEvidence,
   captureWithBudget,
   f01ViewportCases,
+  headingReflowGroups,
   measureReflow,
   resolveF01Candidate,
   retainOptionalPng,
@@ -570,4 +572,89 @@ test("optional PNG within the deadline retains the same bytes and registers once
   );
   assert.deepEqual(pending.captures, [pending.prior, pending.evidence]);
   assert.equal(pending.pngBytes, pending.prior.bytes + pending.evidence.bytes);
+});
+
+test("the extra heading matrix completes all five widths without replacing original cold cases", () => {
+  const expected = [
+    [320, "light"],
+    [390, "dark"],
+    [768, "dark"],
+    [1024, "light"],
+    [1440, "light"],
+  ];
+  for (const [locale, traced, original] of [
+    ["vi", false, f01ViewportCases.lesson],
+    ["en", false, []],
+    ["en", true, f01ViewportCases.fallback],
+  ]) {
+    const groups = headingReflowGroups(locale, traced);
+    const extra = groups.flat();
+    assert.ok(
+      groups.every(
+        (group) => new Set(group.map(([, theme]) => theme)).size <= 1,
+      ),
+    );
+    assert.ok(
+      extra.every(
+        ([width, theme]) =>
+          !original.some(
+            ([priorWidth, priorTheme]) =>
+              width === priorWidth && theme === priorTheme,
+          ),
+      ),
+    );
+    const union = [...original, ...extra];
+    for (const item of expected)
+      assert.ok(
+        union.some(([width, theme]) => width === item[0] && theme === item[1]),
+      );
+    assert.equal(union.length, traced ? 7 : 5);
+  }
+});
+
+test("permalink hit evidence checks both extended points beyond the link box", () => {
+  const hitPoints = [];
+  const overlay = {};
+  const link = {
+    ownerDocument: {
+      defaultView: {
+        getComputedStyle: (_node, pseudo) => {
+          assert.equal(pseudo, "::after");
+          return {
+            left: "-8px",
+            right: "-8px",
+            top: "-4px",
+            bottom: "-4px",
+            position: "absolute",
+            content: '""',
+          };
+        },
+      },
+      elementFromPoint(x, y) {
+        hitPoints.push([x, y]);
+        return x < 100 ? link : overlay;
+      },
+    },
+    getBoundingClientRect: () => ({
+      left: 100,
+      right: 116,
+      top: 200,
+      width: 16,
+      height: 20,
+    }),
+    contains: (node) => node === link,
+  };
+  const evidence = anchorPointerEvidence(link);
+  assert.deepEqual(hitPoints, [
+    [96, 210],
+    [120, 210],
+  ]);
+  assert.deepEqual(evidence.insets, [-8, -8, -4, -4]);
+  assert.equal(evidence.visibleLinkBox && evidence.activePseudo, true);
+  assert.equal(evidence.start.ownsPoint, true);
+  assert.equal(
+    evidence.end.ownsPoint,
+    false,
+    "overlay does not belong to the original hit zone",
+  );
 });

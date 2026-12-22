@@ -18,6 +18,7 @@ import {
 import {
   gitReader,
   productPaths,
+  readLesson,
   selectUnits,
   sha256,
 } from "../../../scripts/content/lesson-quality/scope.mjs";
@@ -41,6 +42,15 @@ const lessonSlugs = [
   "test-roles-skills-independence",
 ];
 const unitKeys = lessonSlugs.map((slug) => `${moduleId}-${slug}:vi`);
+const historicalKeys = [
+  "newbie-n04-http-https:vi",
+  "newbie-n09-system-state-observation:vi",
+  "newbie-n08-work-organization:vi",
+];
+const permalink = ".sl-heading-wrapper > a.sl-anchor-link";
+const keyboardFragment = "quy-tắc-về-thời-hạn-hủy";
+const pointerFragment = "cùng-một-tính-năng-hai-căn-cứ-đối-chiếu";
+
 const lessonBody = ".lesson-body.learning-content";
 const overviewBody = ".learning-content.overview-body";
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
@@ -68,6 +78,26 @@ export const f01ViewportCases = {
   ],
   journey: [[768, "dark"]],
 };
+
+export function headingReflowGroups(shellLocale, traced = false) {
+  const original =
+    shellLocale === "vi"
+      ? f01ViewportCases.lesson
+      : traced
+        ? f01ViewportCases.fallback
+        : [];
+  const cases = [...f01ViewportCases.lesson, ...f01ViewportCases.overview];
+  return ["light", "dark"].map((theme) =>
+    cases.filter(
+      ([width, color]) =>
+        color === theme &&
+        !original.some(
+          ([observedWidth, observedColor]) =>
+            width === observedWidth && color === observedColor,
+        ),
+    ),
+  );
+}
 
 class EvidenceError extends Error {}
 
@@ -219,6 +249,31 @@ export function selectPublishedF01(reader, { base, candidate }) {
       );
       return { key, lesson, routes };
     }),
+    historical: historicalKeys.map((key) => {
+      const routes = released.get(key) ?? [];
+      check(
+        equalSet(
+          routes.map(({ shellLocale }) => shellLocale),
+          ["vi", "en"],
+        ) &&
+          routes.every(
+            ({ source, path, shellLocale }) =>
+              source === routes[0].source &&
+              path.startsWith(
+                shellLocale === "en" ? "/en/learn/newbie/" : "/learn/newbie/",
+              ),
+          ),
+        "Historical heading control is missing a canonical release route.",
+      );
+      const path = routes[0].source;
+      const lesson = readLesson(path, reader.read(candidate, path));
+      check(
+        lesson?.status === "published" &&
+          `${lesson.id}:${lesson.locale}` === key,
+        "Historical heading control is not the expected published lesson.",
+      );
+      return { key, lesson, routes };
+    }),
     excluded: [...all.values()].flatMap((entries) =>
       entries
         .filter(({ path }) => !releasePaths.has(path))
@@ -259,7 +314,13 @@ async function prepareRoutes(dist, selection, manifest) {
     );
     check(absent, "Normal dist contains a non-release lesson route.");
   }
-  const load = async (path, shellLocale, key, lesson) => {
+  const load = async (
+    path,
+    shellLocale,
+    key,
+    lesson,
+    target = manifest.routes,
+  ) => {
     const html = await readHtml(dist, path);
     check(!html.includes("data-content-draft"), "Draft markup in normal dist.");
     const output = {
@@ -272,12 +333,15 @@ async function prepareRoutes(dist, selection, manifest) {
         ? inspectLesson(html, lesson, path).sha256
         : overviewHash(html),
     };
-    manifest.routes.push(output);
+    target.push(output);
     return output;
   };
   for (const { key, lesson, routes } of selection.units)
     for (const { path, shellLocale } of routes)
       await load(path, shellLocale, key, lesson);
+  for (const { key, lesson, routes } of selection.historical)
+    for (const { path, shellLocale } of routes)
+      await load(path, shellLocale, key, lesson, manifest.historicalRoutes);
   return load(overviewPath, "vi", moduleId);
 }
 
@@ -292,6 +356,10 @@ async function visit(page, origin, route, viewport, theme) {
       sha256(await response.body()) === route.htmlSha256,
     "Browser response does not match the exact physical HTML.",
   );
+  return exactRender(page, route, theme);
+}
+
+async function exactRender(page, route, theme) {
   const body = page.locator(route.key === moduleId ? overviewBody : lessonBody);
   check(
     (await body.count()) === 1 &&
@@ -301,6 +369,149 @@ async function visit(page, origin, route, viewport, theme) {
     "Rendered body, shell locale, or requested theme did not match.",
   );
   return body;
+}
+
+async function reuseRender(page, origin, route, viewport, theme) {
+  // The first viewport of each same-theme group already bound these exact
+  // served bytes. Resizing that document avoids a separate build/load per case.
+  const url = origin + route.path;
+  check(page.url() === url, "Cannot resize a different or navigated document.");
+  await page.setViewportSize(viewport);
+  await page.waitForFunction(async (width) => {
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
+    return window.innerWidth === width;
+  }, viewport.width);
+  check(page.url() === url, "Document navigated while resizing.");
+  return exactRender(page, route, theme);
+}
+
+export function anchorPointerEvidence(link) {
+  const doc = link.ownerDocument;
+  const box = link.getBoundingClientRect();
+  const style = doc.defaultView.getComputedStyle(link, "::after");
+  const insets = ["left", "right", "top", "bottom"].map((side) =>
+    Number.parseFloat(style[side]),
+  );
+  const [left, right] = insets;
+  const hit = (x) => {
+    const y = box.top + box.height / 2;
+    const target = doc.elementFromPoint(x, y);
+    return { x, y, ownsPoint: !!target && link.contains(target) };
+  };
+  return {
+    visibleLinkBox: box.width > 0 && box.height > 0,
+    insets,
+    activePseudo:
+      style.content !== "none" &&
+      style.content !== "normal" &&
+      style.position === "absolute",
+    start: hit(box.left + left / 2),
+    end: hit(box.right - right / 2),
+  };
+}
+
+async function enteredFragment(page, id) {
+  const actual = await page.waitForFunction((expected) => {
+    const target = document.getElementById(expected);
+    const header = document.querySelector("header.shell-header");
+    const toolbar = document.querySelector(".content-toolbar");
+    if (
+      !target ||
+      !header ||
+      !toolbar ||
+      decodeURIComponent(location.hash.slice(1)) !== expected
+    )
+      return null;
+    const headerBox = header.getBoundingClientRect();
+    const toolbarBox = toolbar.getBoundingClientRect();
+    const shellBottom = Math.max(headerBox.bottom, toolbarBox.bottom);
+    const targetTop = target.getBoundingClientRect().top;
+    return headerBox.height > 0 &&
+      toolbarBox.height > 0 &&
+      headerBox.bottom > 0 &&
+      toolbarBox.bottom > 0 &&
+      targetTop >= shellBottom - 1 &&
+      targetTop < window.innerHeight
+      ? {
+          id: expected,
+          headerBottom: headerBox.bottom,
+          toolbarBottom: toolbarBox.bottom,
+          targetTop,
+        }
+      : null;
+  }, id);
+  try {
+    return await actual.jsonValue();
+  } finally {
+    await actual.dispose();
+  }
+}
+
+async function verifyPermalink(page, body, entry, mode, fragment) {
+  const links = body.locator(permalink);
+  const link = fragment
+    ? links.and(body.locator(`a[href="#${fragment}"]`))
+    : links.first();
+  check(
+    (await link.count()) === 1,
+    "Expected one canonical heading permalink.",
+  );
+  const id = await link.evaluate((node) => {
+    const heading = node.previousElementSibling;
+    const href = node.getAttribute("href");
+    return heading &&
+      /^H[1-6]$/u.test(heading.tagName) &&
+      heading.id &&
+      href === "#" + heading.id &&
+      heading === node.ownerDocument.getElementById(heading.id) &&
+      heading.textContent.trim() &&
+      node.querySelector(".sr-only")?.textContent.trim()
+      ? heading.id
+      : null;
+  });
+  check(
+    id,
+    "Permalink must keep its labeled native heading and fragment target.",
+  );
+  if (mode === "keyboard") {
+    const previous = links.and(body.locator(`a[href="#${pointerFragment}"]`));
+    await previous.focus();
+    await page.keyboard.press("Tab");
+    const focus = await link.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return (
+        node === document.activeElement &&
+        node.matches(":focus-visible") &&
+        style.outlineStyle !== "none" &&
+        parseFloat(style.outlineWidth) >= 1 &&
+        Number(style.opacity) > 0.01
+      );
+    });
+    check(
+      focus,
+      "Tab must expose the original visible focus on the heading link.",
+    );
+    await page.keyboard.press("Enter");
+    entry.anchor = { mode, focus, fragment: await enteredFragment(page, id) };
+    return;
+  }
+  await link.evaluate((node) =>
+    node.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  const hit = await link.evaluate(anchorPointerEvidence);
+  check(
+    hit.visibleLinkBox &&
+      hit.activePseudo &&
+      hit.insets.join(",") === "-8,-8,-4,-4" &&
+      hit.start.ownsPoint &&
+      hit.end.ownsPoint,
+    "Both original extended permalink hit zones must remain actionable.",
+  );
+  if (mode === "touch") await page.touchscreen.tap(hit.end.x, hit.end.y);
+  else await page.mouse.click(hit.end.x, hit.end.y);
+  entry.anchor = { mode, hit, fragment: await enteredFragment(page, id) };
 }
 
 export function measureReflow(element) {
@@ -931,11 +1142,13 @@ export async function runF01Preview(output, env = process.env) {
     approvedBlob,
     result: "NOT_RUN",
     routes: [],
+    historicalRoutes: [],
     checks: [],
     limits: [
       "Supplement only: match lesson route/body hashes to lesson-quality.json from this artifact.",
       "Existing guard covers per-lesson full pages, generic no-JS/interaction and PDF download.",
       "Not native-device, screen-reader speech, PDF visual, comparative before/after, real Quiz/Practice or PO access evidence.",
+      "Original cold reflow and interactions run first; expanded matrix reuses only exact same-theme rendered documents after viewport settling. Touch is Chromium-emulated.",
       "Replacement default-top L04/L05 captures: VI desktop/mobile and EN mobile only; EN desktop replacement not attempted under the PNG budget.",
       "Replacement L03 causal evidence crop, when retained, uses top-scroll document coordinates (VI/EN 390px dark).",
       "A reflow failure retains original geometry; a reversible heading-hitbox probe is diagnostic only.",
@@ -1010,23 +1223,28 @@ export async function runF01Preview(output, env = process.env) {
     stage = "isolated Chromium launch";
     browser = await chromium.launch({ timeout: 10_000 });
     alive();
-    const context = await browser.newContext({
-      acceptDownloads: false,
-      serviceWorkers: "block",
-    });
-    await context.route("**/*", (route) => {
-      const request = route.request();
-      const target = new URL(request.url());
-      return target.origin === preview.url &&
-        request.method() === "GET" &&
-        ["document", "stylesheet", "script", "font", "image"].includes(
-          request.resourceType(),
-        ) &&
-        !target.pathname.startsWith("/api/")
-        ? route.continue()
-        : route.abort();
-    });
-    await context.routeWebSocket("**/*", (socket) => socket.close());
+    const previewContext = async (hasTouch = false) => {
+      const isolated = await browser.newContext({
+        acceptDownloads: false,
+        serviceWorkers: "block",
+        hasTouch,
+      });
+      await isolated.route("**/*", (route) => {
+        const request = route.request();
+        const target = new URL(request.url());
+        return target.origin === preview.url &&
+          request.method() === "GET" &&
+          ["document", "stylesheet", "script", "font", "image"].includes(
+            request.resourceType(),
+          ) &&
+          !target.pathname.startsWith("/api/")
+          ? route.continue()
+          : route.abort();
+      });
+      await isolated.routeWebSocket("**/*", (socket) => socket.close());
+      return isolated;
+    };
+    const context = await previewContext();
     const page = await context.newPage();
     page.setDefaultTimeout(4_000);
     page.setDefaultNavigationTimeout(6_000);
@@ -1039,7 +1257,7 @@ export async function runF01Preview(output, env = process.env) {
       width,
       theme,
       inspect,
-      { replacement = false } = {},
+      { replacement = false, resize = false, requiredPage = page } = {},
     ) => {
       alive();
       const viewport = { width, height: width < 500 ? 844 : 900 };
@@ -1087,7 +1305,13 @@ export async function runF01Preview(output, env = process.env) {
         }
       };
       const run = async (casePage, target, signal, pending) => {
-        const body = await visit(casePage, preview.url, route, viewport, theme);
+        const body = await (resize ? reuseRender : visit)(
+          casePage,
+          preview.url,
+          route,
+          viewport,
+          theme,
+        );
         const shot = async (stateName, element, clip) => {
           signal?.throwIfAborted();
           alive();
@@ -1124,7 +1348,7 @@ export async function runF01Preview(output, env = process.env) {
       };
       try {
         if (!replacement) {
-          await run(page, entry);
+          await run(requiredPage, entry);
         } else {
           const budget = Math.min(
             replacementAttemptMs,
@@ -1227,6 +1451,10 @@ export async function runF01Preview(output, env = process.env) {
                   (await link.getAttribute("href")) === viRoutes[index].path,
                 "Overview lesson links are hidden, reordered or not canonical.",
               );
+            check(
+              (await article.locator(lessonBody).count()) === 0,
+              "Overview must stay outside lesson-heading gutter scope.",
+            );
             entry.geometry = await reflow(article);
             await shot("full");
           },
@@ -1262,6 +1490,78 @@ export async function runF01Preview(output, env = process.env) {
           await exercise(viRoutes[index], name, width, theme, (body, shot) =>
             journey(page, body, shot),
           );
+      // The original cold navigations and interaction contexts above are
+      // unchanged. Only additional pure CSS cases reuse exact same-theme HTML.
+      const lessonRoutes = manifest.routes.filter(
+        ({ key }) => key !== moduleId,
+      );
+      for (const route of lessonRoutes)
+        for (const group of headingReflowGroups(
+          route.shellLocale,
+          route === englishTrace,
+        ))
+          for (const [index, [width, theme]] of group.entries())
+            await exercise(
+              route,
+              "heading-matrix-reflow",
+              width,
+              theme,
+              async (body, _shot, entry) => {
+                entry.geometry = await reflow(body);
+              },
+              { resize: index > 0 },
+            );
+      for (const route of manifest.historicalRoutes)
+        await exercise(
+          route,
+          "historical-heading-reflow",
+          320,
+          "light",
+          async (body, _shot, entry) => {
+            entry.geometry = await reflow(body);
+            if (route === manifest.historicalRoutes[0])
+              await verifyPermalink(page, body, entry, "pointer");
+          },
+        );
+
+      await exercise(
+        viRoutes[0],
+        "f01-permalink-keyboard-pointer",
+        320,
+        "light",
+        async (body, _shot, entry) => {
+          await verifyPermalink(
+            page,
+            body,
+            entry,
+            "keyboard",
+            keyboardFragment,
+          );
+          const keyboard = entry.anchor;
+          await verifyPermalink(page, body, entry, "pointer", pointerFragment);
+          entry.anchor = { keyboard, pointer: entry.anchor };
+        },
+      );
+      const englishFirst = lessonRoutes.find(
+        ({ key, shellLocale }) => key === unitKeys[0] && shellLocale === "en",
+      );
+      const touchContext = await previewContext(true);
+      try {
+        const touch = await touchContext.newPage();
+        touch.setDefaultTimeout(4_000);
+        touch.setDefaultNavigationTimeout(6_000);
+        await exercise(
+          englishFirst,
+          "f01-permalink-emulated-touch",
+          390,
+          "dark",
+          (body, _shot, entry) =>
+            verifyPermalink(touch, body, entry, "touch", pointerFragment),
+          { requiredPage: touch },
+        );
+      } finally {
+        await touchContext.close();
+      }
     } catch (error) {
       requiredFailure = { error, stage, expired };
     }
