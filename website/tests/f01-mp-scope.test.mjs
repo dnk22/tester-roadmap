@@ -9,6 +9,7 @@ import {
   replacementPngBudget,
   resolveF01Candidate,
   retainOptionalPng,
+  retainQuizWitness,
   stampTopCapture,
 } from "./fixtures/lesson-quality/f01-preview.mjs";
 
@@ -705,4 +706,160 @@ test("the final replacement can reach but never exceed the original aggregate ca
   const used = 5_006_303;
   assert.ok(used + 1_285_153 <= limit);
   assert.ok(used + 1_285_154 > limit);
+});
+
+function fakeQuizRetention({ pauseAt, rejectCleanup = false } = {}) {
+  const staging = "test-results/f01-quiz-staging-id";
+  const dir = "test-results/lesson-quality/f01-quiz-witness";
+  const prior = "test-results/lesson-quality/f01-mp";
+  const proof = {
+    manifest: { outcome: "PASS" },
+    pngs: ["taking.png", "result.png", "review-question-2.png"],
+  };
+  const files = new Map([
+    [staging, proof],
+    [prior, "unchanged lesson evidence"],
+  ]);
+  const trace = [];
+  const pause = Promise.withResolvers();
+  const resume = Promise.withResolvers();
+  let now = 100;
+  const retain = () =>
+    retainQuizWitness(
+      {
+        staging,
+        dir,
+        deadline: 200,
+        async cleanup() {
+          trace.push("cleanup pending");
+          assert.equal(files.has(dir), false);
+          if (pauseAt === "cleanup") {
+            pause.resolve();
+            await resume.promise;
+          }
+          if (rejectCleanup) throw new Error("fixture disposal failed");
+          trace.push("cleanup settled");
+        },
+      },
+      {
+        now: () => now,
+        async withBudget(milliseconds, cleanup) {
+          assert.equal(milliseconds, 100);
+          await cleanup();
+          return { completed: true };
+        },
+        async rename(from, to) {
+          assert.deepEqual(trace, ["cleanup pending", "cleanup settled"]);
+          trace.push("rename");
+          if (pauseAt === "rename") {
+            pause.resolve();
+            await resume.promise;
+          }
+          files.set(to, files.get(from));
+          files.delete(from);
+        },
+        async rm(path) {
+          trace.push("rollback");
+          assert.equal(path, dir);
+          files.delete(path);
+        },
+      },
+    );
+  return {
+    staging,
+    dir,
+    prior,
+    proof,
+    files,
+    trace,
+    retain,
+    pause,
+    resume,
+    expire: () => {
+      now = 200;
+    },
+  };
+}
+
+test("Quiz publishes complete witness only after isolated cleanup settles", async () => {
+  const run = fakeQuizRetention({ pauseAt: "cleanup" });
+  const pending = run.retain();
+  await run.pause.promise;
+  assert.equal(run.files.has(run.dir), false);
+  run.resume.resolve();
+  await pending;
+  assert.deepEqual(run.trace, ["cleanup pending", "cleanup settled", "rename"]);
+  assert.equal(run.files.get(run.dir), run.proof);
+  assert.equal(run.files.has(run.staging), false);
+  assert.equal(run.files.get(run.prior), "unchanged lesson evidence");
+});
+
+test("Quiz never publishes after cleanup settles beyond monotonic deadline", async () => {
+  const run = fakeQuizRetention({ pauseAt: "cleanup" });
+  const pending = run.retain();
+  await run.pause.promise;
+  run.expire();
+  run.resume.resolve();
+  await assert.rejects(pending, { name: "TimeoutError" });
+  assert.deepEqual(run.trace, ["cleanup pending", "cleanup settled"]);
+  assert.equal(run.files.has(run.dir), false);
+  assert.equal(run.files.has(run.staging), true);
+  assert.equal(run.files.get(run.prior), "unchanged lesson evidence");
+});
+
+test("Quiz never publishes after rejected cleanup", async () => {
+  const run = fakeQuizRetention({ rejectCleanup: true });
+  await assert.rejects(run.retain(), /fixture disposal failed/u);
+  assert.deepEqual(run.trace, ["cleanup pending"]);
+  assert.equal(run.files.has(run.dir), false);
+  assert.equal(run.files.get(run.prior), "unchanged lesson evidence");
+});
+
+test("Quiz joins and rolls back a rename finishing at its deadline", async () => {
+  const run = fakeQuizRetention({ pauseAt: "rename" });
+  const pending = run.retain();
+  await run.pause.promise;
+  run.expire();
+  run.resume.resolve();
+  await assert.rejects(pending, { name: "TimeoutError" });
+  assert.deepEqual(run.trace, [
+    "cleanup pending",
+    "cleanup settled",
+    "rename",
+    "rollback",
+  ]);
+  assert.equal(run.files.has(run.dir), false);
+  assert.equal(run.files.get(run.prior), "unchanged lesson evidence");
+});
+
+test("Quiz stops waiting for hung cleanup without giving it the upload destination", async () => {
+  const active = Promise.withResolvers();
+  const release = Promise.withResolvers();
+  let renamed = false;
+  const pending = retainQuizWitness(
+    {
+      staging: "private",
+      dir: "upload",
+      deadline: 200,
+      async cleanup(signal) {
+        active.resolve(signal);
+        await release.promise;
+      },
+    },
+    {
+      now: () => 100,
+      withBudget: (_remaining, cleanup) => captureWithBudget(30, cleanup),
+      async rename() {
+        renamed = true;
+      },
+      async rm() {},
+    },
+  );
+  const signal = await active.promise;
+  await assert.rejects(pending, { name: "TimeoutError" });
+  assert.equal(signal.aborted, true);
+  assert.equal(renamed, false);
+  release.resolve();
+  await Promise.resolve();
+  assert.equal(renamed, false);
 });

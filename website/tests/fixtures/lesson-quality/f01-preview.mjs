@@ -1,12 +1,14 @@
+import { once } from "node:events";
 import {
   access,
   mkdir,
+  mkdtemp,
   readFile,
   rename,
   rm,
   writeFile,
 } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { serializeOuter, parse } from "parse5";
 import { chromium } from "playwright";
@@ -1144,6 +1146,557 @@ const journeys = [
   ],
 ];
 
+class QuizWitnessTimeout extends DOMException {
+  constructor() {
+    super(
+      "Quiz witness cleanup or retention reached its deadline.",
+      "TimeoutError",
+    );
+  }
+}
+
+export async function retainQuizWitness(
+  { staging, dir, deadline, cleanup },
+  io = {
+    rename,
+    rm,
+    now: () => performance.now(),
+    withBudget: captureWithBudget,
+  },
+) {
+  const remaining = () => Math.floor(deadline - io.now());
+  let renamed = false;
+  try {
+    const wait = remaining();
+    if (wait <= 0) throw new QuizWitnessTimeout();
+    const result = await io.withBudget(wait, cleanup);
+    if (!result.completed || remaining() <= 0) throw new QuizWitnessTimeout();
+
+    // Local rename cannot be cancelled safely: join it, then remove any
+    // late positive directory before returning control to the uploader.
+    await io.rename(staging, dir);
+    renamed = true;
+    if (remaining() <= 0) throw new QuizWitnessTimeout();
+  } catch (error) {
+    if (renamed) await io.rm(dir, { recursive: true, force: true });
+    throw error;
+  }
+}
+
+// One-off MP-01 witness for this exact F01 task/PR. Run only after the
+// original lesson manifest is finalized; do not share its time/PNG budget.
+async function runF01QuizWitness(output, { binding, lesson, route }) {
+  const dir = join(output, "f01-quiz-witness");
+  const viewport = { width: 1024, height: 900 };
+  const theme = "light";
+  const budget = 60_000;
+  const deadline = performance.now() + budget;
+  const backend = "http://127.0.0.1:54321";
+  const report = {
+    task,
+    approvedBlob,
+    ...binding,
+    path: route.path,
+    bodySha256: route.bodySha256,
+    viewport,
+    theme,
+    shellLocale: "vi",
+    contentLocale: "vi",
+    scope:
+      "Native Guest lesson Quiz, published L01 data with intercepted read/grade RPCs and ephemeral browser storage; no hosted or database evidence.",
+    outcome: "FAIL",
+    captures: [],
+  };
+  let fixture;
+  let browser;
+  let server;
+  let staging;
+  let browserClosing;
+  let serverStopping;
+  let cleanupAttempt;
+  let timedOut = false;
+  let timeoutReason;
+  let stage = "exact published input";
+  const alive = (reserve = 0) => {
+    const remaining = Math.floor(deadline - performance.now());
+    if (remaining <= reserve) {
+      timedOut = true;
+      timeoutReason ??=
+        reserve > 0
+          ? "Quiz witness could not reserve time for the next operation within 60 seconds."
+          : "Quiz witness reached its 60 second limit.";
+    }
+    check(
+      !timedOut,
+      timeoutReason ?? "Quiz witness reached its 60 second limit.",
+    );
+    return remaining;
+  };
+  const closeBrowser = () =>
+    browser &&
+    (browserClosing ??= Promise.resolve().then(() => browser.close()));
+  const stopPreview = () =>
+    server &&
+    (serverStopping ??= (async () => {
+      if (server.exitCode !== null || server.signalCode !== null) return;
+      const stopped = once(server, "exit");
+      server.kill();
+      await stopped;
+    })());
+  const cleanup = () =>
+    (cleanupAttempt ??= (async () => {
+      // Both transports must have settled before disposing their authored tree.
+      const stopped = await Promise.allSettled([closeBrowser(), stopPreview()]);
+      try {
+        await fixture?.dispose();
+      } catch {
+        throw new EvidenceError("Quiz witness fixture disposal failed.");
+      }
+      check(
+        stopped.every(({ status }) => status === "fulfilled"),
+        "Quiz witness browser or preview shutdown failed.",
+      );
+    })());
+  const timer = setTimeout(() => {
+    timedOut = true;
+    // Do not dispose from the timer: startup may still be returning a handle.
+    // The attempt's single cleanup path owns the subsequently acquired handles.
+    void closeBrowser()?.catch(() => {});
+    void stopPreview()?.catch(() => {});
+  }, budget);
+  try {
+    await rm(dir, { recursive: true, force: true });
+    const reader = gitReader(root);
+    const lessonId = unitKeys[0].split(":")[0];
+    check(lesson.id === lessonId && route.key === unitKeys[0], "Not F01 L01.");
+    const assessmentPath = `website/src/content/assessments/${lessonId}.json`;
+    const bankPath =
+      "question-bank/foundation/f01/01-what-is-software-testing.json";
+    const readUnchanged = (path) => {
+      const input = reader.read(binding.candidate, path);
+      check(reader.read(binding.base, path) === input, "Quiz input changed.");
+      return input;
+    };
+    const assessmentText = readUnchanged(assessmentPath);
+    const bankText = readUnchanged(bankPath);
+    const {
+      purpose,
+      count,
+      version,
+      lessonId: target,
+    } = JSON.parse(assessmentText);
+    const assessment = { purpose, scopeId: lessonId, version };
+    const bank = JSON.parse(bankText).map(({ question }) => question);
+    check(
+      purpose === "LESSON_QUIZ" &&
+        target === lessonId &&
+        count === 5 &&
+        bank.length === 10 &&
+        new Set(bank.map(({ content }) => content)).size === bank.length &&
+        bank.every(
+          (question, index) =>
+            question.lessonId === lessonId &&
+            question.status === "published" &&
+            question.type === "SINGLE_CHOICE" &&
+            question.correctAnswers.length === 1 &&
+            (index === 0 || bank[index - 1].id < question.id),
+        ),
+      "Unexpected published L01 slice or assessment.",
+    );
+    // Project only the published RPC fields, withholding answer/feedback data.
+    check(
+      bank.every(({ translations }) => translations === null),
+      "Expected untranslated L01 records.",
+    );
+    const questions = bank.map(
+      ({
+        id,
+        lessonId,
+        type,
+        difficulty,
+        version,
+        content,
+        options,
+        translations,
+      }) => ({
+        id,
+        lessonId,
+        type,
+        difficulty,
+        version,
+        content,
+        options,
+        translations,
+      }),
+    );
+    Object.assign(report, {
+      bankSha256: sha256(bankText),
+      assessmentSha256: sha256(assessmentText),
+      lessonId,
+      questionCount: count,
+    });
+
+    stage = "disposable authored build";
+    fixture = await createStaticFixture("f01-quiz-witness");
+    check(
+      fixture.sourceRevision === binding.candidate,
+      "Fixture revision changed.",
+    );
+    fixture.env.PUBLIC_SUPABASE_URL = backend;
+    fixture.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_f01_witness_only";
+    const site = await fixture.checkout("site");
+    alive(50_000); // Existing synchronous Astro build ceiling.
+    const contentDigest = fixture.build(site);
+    alive();
+    const html = await readHtml(join(site, "dist"), route.path);
+    check(
+      /^[a-f0-9]{64}$/u.test(contentDigest) &&
+        !html.includes("data-content-draft") &&
+        inspectLesson(html, lesson, route.path).sha256 === route.bodySha256,
+      "Witness build is not bound to the same released lesson body.",
+    );
+    const fixtureRoute = { ...route, htmlSha256: sha256(html) };
+    Object.assign(report, {
+      contentDigest,
+      fixtureHtmlSha256: fixtureRoute.htmlSha256,
+    });
+
+    stage = "isolated native Quiz";
+    alive(8_500); // Existing preview readiness loop ceiling.
+    const preview = await fixture.openPreview(site);
+    server = preview.server;
+    browser = await chromium.launch({ timeout: Math.min(8_000, alive()) });
+    alive();
+    const context = await browser.newContext({
+      acceptDownloads: false,
+      serviceWorkers: "block",
+      colorScheme: theme,
+      viewport,
+    });
+    const calls = { summary: 0, bank: 0, grade: 0 };
+    const errors = [];
+    const scope = { scopeType: "LESSON", scopeId: lessonId };
+    const questionBankRevision = "1"; // Synthetic response revision, not Hosted DEV.
+    const sameFields = (actual, expected) =>
+      actual &&
+      equalSet(Object.keys(actual), Object.keys(expected)) &&
+      Object.entries(expected).every(([key, value]) => actual[key] === value);
+    const headers = {
+      "access-control-allow-origin": preview.url,
+      "access-control-allow-headers":
+        "authorization, apikey, x-client-info, content-type, content-profile, accept-profile",
+      "access-control-allow-methods": "OPTIONS, POST",
+    };
+    await context.routeWebSocket("**/*", (socket) => {
+      errors.push("unexpected WebSocket");
+      socket.close();
+    });
+    await context.route("**/*", async (intercept) => {
+      const request = intercept.request();
+      const url = new URL(request.url());
+      const method = request.method();
+      if (
+        url.origin === preview.url &&
+        method === "GET" &&
+        ["document", "stylesheet", "script", "font", "image"].includes(
+          request.resourceType(),
+        ) &&
+        !url.pathname.startsWith("/api/")
+      )
+        return intercept.continue();
+      try {
+        const rpc = url.pathname.slice("/rest/v1/rpc/".length);
+        check(
+          url.origin === backend &&
+            url.pathname.startsWith("/rest/v1/rpc/") &&
+            !url.search &&
+            [
+              "get_question_bank_summary",
+              "get_published_questions",
+              "grade_quiz",
+            ].includes(rpc),
+          "Unexpected network request.",
+        );
+        if (method === "OPTIONS")
+          return intercept.fulfill({ status: 204, headers });
+        check(method === "POST", "Unexpected RPC method.");
+        const body = request.postDataJSON();
+        let json;
+        if (rpc === "get_question_bank_summary") {
+          check(
+            sameFields(body.p_scope, scope) &&
+              equalSet(Object.keys(body), ["p_scope"]),
+            "Unexpected summary scope.",
+          );
+          calls.summary++;
+          json = {
+            questionBankRevision,
+            total: questions.length,
+            assessment: {
+              version,
+              questionCount: count,
+              lessonIds: [lessonId],
+            },
+            groups: [],
+          };
+        } else if (rpc === "get_published_questions") {
+          check(
+            sameFields(body.p_scope, scope) &&
+              body.p_cursor === null &&
+              Number.isInteger(body.p_limit) &&
+              body.p_limit >= questions.length &&
+              equalSet(Object.keys(body), ["p_scope", "p_cursor", "p_limit"]),
+            "Unexpected question page scope.",
+          );
+          calls.bank++;
+          json = { questionBankRevision, questions, nextCursor: null };
+        } else {
+          check(
+            sameFields(body.p_assessment, assessment) &&
+              equalSet(Object.keys(body), ["p_assessment", "p_questions"]) &&
+              body.p_questions?.length === count &&
+              calls.grade === 0,
+            "Unexpected Guest grade request.",
+          );
+          calls.grade++;
+          const questionResults = body.p_questions.map((item) => {
+            const original = bank.find(({ id }) => id === item.questionId);
+            check(
+              original &&
+                item.questionVersion === original.version &&
+                item.selectedAnswerIds.length === 1 &&
+                original.options.some(
+                  ({ id }) => id === item.selectedAnswerIds[0],
+                ) &&
+                equalSet(Object.keys(item), [
+                  "questionId",
+                  "questionVersion",
+                  "selectedAnswerIds",
+                ]),
+              "Unexpected submitted question.",
+            );
+            return {
+              ...item,
+              lessonId,
+              content: original.content,
+              options: original.options,
+              correctAnswerIds: original.correctAnswers,
+              isCorrect:
+                item.selectedAnswerIds[0] === original.correctAnswers[0],
+              explanation: original.explanation,
+              references: original.references,
+              translations: original.translations,
+            };
+          });
+          const correctAnswers = questionResults.filter(
+            ({ isCorrect }) => isCorrect,
+          ).length;
+          json = {
+            totalQuestions: count,
+            correctAnswers,
+            incorrectAnswers: count - correctAnswers,
+            score: (100 * correctAnswers) / count,
+            questionResults,
+          };
+        }
+        return intercept.fulfill({ headers, json });
+      } catch (error) {
+        errors.push(
+          error instanceof EvidenceError
+            ? error.message
+            : "Unexpected RPC error.",
+        );
+        await intercept.abort().catch(() => {});
+      }
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(4_000);
+    page.setDefaultNavigationTimeout(6_000);
+    page.on("pageerror", () => errors.push("Browser exception."));
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push("Browser console error.");
+    });
+    const work = page.locator("[data-canonical-lesson-quiz] .quiz-workspace");
+    const button = (name) => work.getByRole("button", { name, exact: true });
+    const heading = (index) =>
+      work.getByRole("heading", {
+        name: `Câu ${index} / ${count}`,
+        exact: true,
+      });
+    const jump = (index) =>
+      work.getByRole("button", {
+        name: new RegExp(`^Chuyển tới câu ${index}:`, "u"),
+      });
+    const result = work.getByRole("heading", {
+      name: "Kết quả bài kiểm tra",
+      exact: true,
+    });
+    const buffer = [];
+    let total = 0;
+    const capture = async (state) => {
+      alive();
+      check(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        "Quiz witness has horizontal overflow.",
+      );
+      check(
+        page.url() === preview.url + route.path,
+        "Quiz left the authored lesson.",
+      );
+      const bytes = await work.screenshot({ animations: "disabled" });
+      alive();
+      total += bytes.length;
+      check(
+        bytes.length > 24 &&
+          bytes.subarray(0, 8).toString("hex") === "89504e470d0a1a0a" &&
+          bytes.readUInt32BE(16) > 0 &&
+          bytes.readUInt32BE(20) > 0 &&
+          total <= 2 * 1024 ** 2,
+        "Invalid PNG or Quiz witness exceeded the separate 2 MiB cap.",
+      );
+      buffer.push({ state, bytes, file: state + ".png" });
+    };
+
+    await visit(page, preview.url, fixtureRoute, viewport, theme);
+    await page.evaluate(() => document.fonts.ready);
+    const lessonQuiz = page.locator("[data-canonical-lesson-quiz]");
+    // The real lesson island hydrates when it enters the viewport.
+    await lessonQuiz.scrollIntoViewIfNeeded();
+    await lessonQuiz
+      .getByRole("button", { name: "Bắt đầu kiểm tra", exact: true })
+      .click();
+    const seen = new Set();
+    for (let index = 1; index <= count; index++) {
+      await heading(index).waitFor();
+      const prompt = await work
+        .locator(".quiz-main > .quiz-markdown")
+        .innerText();
+      const item = bank.find(({ content }) => content === prompt.trim());
+      check(
+        item && !seen.has(item.id),
+        "Unexpected published question rendered.",
+      );
+      seen.add(item.id);
+      const picked =
+        index === 2
+          ? item.options.find(({ id }) => id !== item.correctAnswers[0]).id
+          : item.correctAnswers[0];
+      const answer = work.locator(`input[value="${picked}"]`);
+      await answer.check();
+      check(await answer.isChecked(), "Expected selection not visible.");
+      if (index === 1) {
+        check(
+          (await button("Nộp bài").isDisabled()) &&
+            (await result.count()) === 0 &&
+            (await work.locator(".quiz-feedback").count()) === 0 &&
+            calls.grade === 0,
+          "Taking state unexpectedly exposed feedback or accepted incomplete submission.",
+        );
+        await capture("taking");
+      }
+      if (index < count) await button("Câu tiếp").click();
+    }
+    await jump(1).click();
+    await heading(1).waitFor();
+    await button("Nộp bài").click();
+    await result.waitFor();
+    check(
+      (await result.innerText()).includes("4/5") &&
+        (await result.innerText()).includes(
+          new Intl.NumberFormat("vi", { style: "percent" }).format(0.8),
+        ) &&
+        calls.summary > 0 &&
+        calls.bank > 0 &&
+        calls.grade === 1,
+      "Native result did not show the isolated 4/5 (80%) grade.",
+    );
+    await capture("result");
+    await jump(2).click();
+    await heading(2).waitFor();
+    const feedback = work.locator(".quiz-feedback");
+    await feedback.getByText("Chưa đúng.", { exact: true }).waitFor();
+    check(
+      (await work.getByText("Đáp án đúng", { exact: true }).isVisible()) &&
+        (await work.getByText("Đã chọn", { exact: true }).isVisible()) &&
+        (await work.locator(".quiz-options").isDisabled()) &&
+        (await feedback
+          .locator(".quiz-review-lesson a")
+          .getAttribute("href")) === route.path &&
+        calls.grade === 1 &&
+        errors.length === 0,
+      "Review feedback, canonical lesson link, read-only answers or request isolation failed.",
+    );
+    await capture("review-question-2");
+    check(
+      errors.length === 0,
+      "Quiz witness observed a browser/request error.",
+    );
+
+    stage = "private evidence staging";
+    // Keep staging outside both the disposable authored tree and upload glob.
+    staging = await mkdtemp(join(dirname(output), "f01-quiz-staging-"));
+    const captures = [];
+    for (const { state, file, bytes } of buffer) {
+      await writeFile(join(staging, file), bytes);
+      captures.push({
+        state,
+        file,
+        bytes: bytes.length,
+        sha256: sha256(bytes),
+        width: bytes.readUInt32BE(16),
+        height: bytes.readUInt32BE(20),
+      });
+    }
+    const manifest = { ...report, outcome: "PASS", calls, captures };
+    await writeFile(
+      join(staging, "manifest.json"),
+      JSON.stringify(manifest, null, 2) + "\n",
+    );
+    stage = "bounded shutdown and evidence retention";
+    await retainQuizWitness({ staging, dir, deadline, cleanup });
+  } catch (error) {
+    timedOut ||=
+      error instanceof QuizWitnessTimeout || performance.now() >= deadline;
+    // A timed-out action may settle later, but it has no access to the positive
+    // destination. Reuse the outstanding cleanup effort; never start a second.
+    const stopping = cleanup();
+    const remaining = Math.floor(deadline - performance.now());
+    if (remaining > 0)
+      await captureWithBudget(remaining, () => stopping).catch(() => {});
+    else void stopping.catch(() => {});
+    timedOut ||= performance.now() >= deadline;
+    if (staging)
+      await rm(staging, { recursive: true, force: true }).catch(() => {});
+    await rm(dir, { recursive: true, force: true });
+    await mkdir(dir, { recursive: true });
+    const outcome = timedOut ? "NOT_RUN_TIMEOUT" : "FAIL";
+    const reason = timedOut
+      ? (timeoutReason ?? "Quiz witness reached its 60 second limit.")
+      : error instanceof EvidenceError
+        ? error.message
+        : "Witness operation did not complete.";
+    await writeFile(
+      join(dir, "manifest.json"),
+      JSON.stringify(
+        { ...report, outcome, failure: { stage, reason } },
+        null,
+        2,
+      ) + "\n",
+    );
+    throw new Error(
+      "F01 Quiz witness " + outcome + ": " + stage + ": " + reason,
+    );
+  } finally {
+    clearTimeout(timer);
+  }
+  console.log(
+    "F01 native Guest Quiz witness captured; independent MP review remains required.",
+  );
+}
+
 export async function runF01Preview(output, env = process.env) {
   if (!isCiPullRequest(env)) {
     console.log(
@@ -1178,6 +1731,7 @@ export async function runF01Preview(output, env = process.env) {
   let stage = "provenance";
   let requiredFailure;
   let replacementFailure;
+  let quizWitness;
   try {
     let event;
     try {
@@ -1664,6 +2218,12 @@ export async function runF01Preview(output, env = process.env) {
       manifest.checks.every(({ outcome }) => outcome === "PASS"),
       "One or more replacement captures failed or were not retained; see individual checks.",
     );
+    if (event.pull_request.number === 89)
+      quizWitness = {
+        binding,
+        lesson: selection.units[0].lesson,
+        route: viRoutes[0],
+      };
     manifest.result = "PASS";
   } catch (error) {
     const timedOut =
@@ -1698,4 +2258,5 @@ export async function runF01Preview(output, env = process.env) {
   console.log(
     "F01 MP supplemental evidence PASS; independent CP-09/MP review remains required.",
   );
+  if (quizWitness) await runF01QuizWitness(output, quizWitness);
 }
