@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="586" viewBox="0 0 416 586">
+  <title>Bản đồ công việc cho phiên B24</title>
+  <desc>Kế hoạch, phân tích và thiết kế bàn giao đầu ra cho hai nhánh độc lập. Giỏ, G10 và B24 đã sẵn; nhánh mã hết hạn thiếu dữ liệu và chỉ chạy khi đủ. Theo dõi và điều chỉnh áp dụng ở cả hai nhánh. Hoàn tất giữ kết quả và phần còn mở cho phiên sau.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9A3412"/>
+    </marker>
+  </defs>
+  <rect width="416" height="586" rx="12" fill="#F8FAFC"/>
+  <g fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M186 65V82"/>
+    <path d="M186 139V156"/>
+    <path d="M186 197V210H94V222"/>
+    <path d="M186 197V210H278V222"/>
+    <path d="M94 259V275"/>
+    <path d="M278 259V275"/>
+    <path d="M94 339V362"/>
+    <path d="M278 339V362" stroke-dasharray="5 4"/>
+    <path d="M94 422V441"/>
+    <path d="M358 308H369V456H357"/>
+    <path d="M94 473V484H186V489"/>
+    <path d="M278 473V484H186V489"/>
+    <path d="M186 533V547"/>
+  </g>
+  <path d="M375 223H385V473H375" fill="none" stroke="#596A80" stroke-width="2"/>
+  <g fill="#FFF" stroke="#596A80" stroke-width="1.5">
+    <rect x="53" y="9" width="266" height="56" rx="8"/>
+    <rect x="53" y="82" width="266" height="57" rx="8"/>
+    <rect x="53" y="156" width="266" height="41" rx="8"/>
+    <rect x="14" y="222" width="160" height="37" rx="7"/>
+    <rect x="198" y="222" width="160" height="37" rx="7"/>
+    <rect x="14" y="275" width="160" height="64" rx="8"/>
+    <rect x="198" y="275" width="160" height="64" rx="8"/>
+    <rect x="14" y="362" width="160" height="60" rx="8"/>
+    <rect x="198" y="362" width="160" height="60" rx="8" stroke-dasharray="5 4"/>
+    <rect x="14" y="440" width="160" height="33" rx="7"/>
+    <rect x="198" y="440" width="160" height="33" rx="7"/>
+    <rect x="53" y="489" width="266" height="44" rx="8"/>
+  </g>
+  <g fill="#1E293B" font-family="sans-serif" font-size="22" text-anchor="middle">
+    <g font-weight="700">
+      <text x="186" y="34">Lập kế hoạch</text>
+      <text x="186" y="106">Phân tích</text>
+      <text x="186" y="184">Thiết kế</text>
+      <text x="94" y="248">G10 hợp lệ</text>
+      <text x="278" y="248">Mã hết hạn</text>
+      <text x="186" y="519">Hoàn tất</text>
+    </g>
+    <text x="186" y="58" fill="#596A80">Mục tiêu / phạm vi</text>
+    <text x="186" y="132" fill="#596A80">Hai điều kiện</text>
+    <text x="94" y="302">Giỏ + mã<tspan x="94" dy="25">+ B24 sẵn</tspan></text>
+    <text x="278" y="302">Thiếu mã<tspan x="278" dy="25">hết hạn</tspan></text>
+    <text x="94" y="399">Có thể chạy</text>
+    <text x="278" y="387">Chỉ chạy khi<tspan x="278" dy="25">có mã</tspan></text>
+    <text x="94" y="464">Kết quả</text>
+    <text x="278" y="464">Phần còn mở</text>
+    <text x="404" y="348" fill="#596A80" transform="rotate(-90 404 348)">Theo dõi / Điều chỉnh</text>
+    <text x="186" y="572">Điều cần làm + bài học → phiên sau</text>
+  </g>
+</svg>

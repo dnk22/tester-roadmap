@@ -258,3 +258,495 @@ AR05 R1 interrupted by cloud disconnect and /tmp loss. Mít previously mechanica
 
 ### First actual isolated Quiz witness R1: exact runtime assertion FAIL — 2026-12-22 18:06 ICT
 Remote exact feature H013bc65513820aa8a5f0b7872eea3bd45c8d7585/test merge T1b6c2f7baeb45e0dc79387eac09928a8e1eba82f/base3e21c5e1a581befc73ba25e041fa481305fb46b9, actual PR mergeable Draft. Fresh independent AR08 F01-ER-FINAL-RESUME requested Sol Ultra, telemetry UNKNOWN, nonauthor separate context/read-only, actual source B→H 24 files; all 23 changed website files H=T,21/21 unchanged vs prior H, only two exact approved R1 test blobs; verified all 7 bank+8 assessments+overview same, 79 Published 72v1/7v2, 8 v1 assessments, unchanged 7 frontmatters and exact 6113B LIB, 779-path computed product8439343f…. Preliminary exact source no new material product defect (not runtime/final ER audit). Actual [Website 51040519280](https://github.com/dnk22/tester-roadmap/actions/runs/51040519280) FAILURE step21 witness "isolated native Quiz: Review feedback, canonical lesson link, read-only answers or request isolation failed." at f01-preview.mjs:1689, compound predicates1621–1631. Actual flow reached take→submit4/5 (80%)→wrong review heading and Chưa đúng wait; compound condition unresolved, no positive three-picture proof. Step22 separate missing independent per-unit receipts. [Database 51040519262](https://github.com/dnk22/tester-roadmap/actions/runs/51040519262) SUCCESS. Artifact [17538872752](https://github.com/dnk22/tester-roadmap/actions/runs/51040519280/artifacts/17538872752) 31,357,969B SHA256 ac20306518cde5a5988c51b977e365a5beabc512c8da29f5d671ff5efc62fcf0 unexpired; independent physical authentication in progress. AR08 independently identified sufficient false-negative in exact line1624: locked Playwright1.66 injected isNativelyDisabled recognizes BUTTON/INPUT/SELECT/TEXTAREA/OPTION/OPTGROUP not FIELDSET; native QuizQuestion.tsx:63 has disabled HTML attr and no aria-disabled. Thus locator.isDisabled on FIELDSET is false despite locked group; && can short-circuit later checks. This is exact source/runtime-library diagnosis, not observed browser predicate decomposition or product failure. No unchanged rerun or weakened condition. AR05 bounded R2 assigned exact verification and smallest corrected test asserting native fieldset.disabled and all actual expected INPUT disabled via Playwright/native CSS, individual feedback/href/grade/network checks, preserve exact former behavior requirement and caps, independent AR07 prepush. Stop for actual material product issue outside scope. Existing CP08/09 lesson proofs substantively retained pending exact new artifact binding, final ER and AR08 not PASS. No merge/publication/PROD/DB mutation.
+
+### Exact R2 source gate closure — 2026-12-22 18:12 ICT
+Prior exact failure pack17538872752 independently physically authenticated by AR08: 187 safe entries, 3 actual manifests H013bc/T1b6/B3e21/product8439343, original 95/95 +28/28, all 28 full+14 supplemental PNGs exact vs prior, only nine generic interactions differ 29–48 pixels inside 10–11×6–8px chevron; 22/22 actual A4 PDF pages raster bytes equivalent (pdftoppm46dpi) despite new PDF binary hashes. Witness FAIL no captures; no old evidence waiver. All four Database jobs success. AR05 R2 actual frozen local70a643b58c720cdd851e33a1e577bd7c3d7d8c8c tree7e9b678f540be35016109acbb93635ed746d2508 parentH013bc655, helper blob40a4b96c563abcd6dcc274552d706e95d20e160e SHA256 97647468ba12a248572d6b1b2c09383e57b147c431ed0fb9cf91986316a58dd7 and existing test375833cf2e93f73b2037dad2aef1a85a591bca35 SHA256 36bae12865bc785296e7c8a20fcb0a3772af806d2db619653f729b09fce07531. Producer independently confirmed locked Playwright1.66 form-control allowlist, exact native disabled attr. Test-only R2 asserts actual single native fieldset.disabled and exact witnessed bank answer count of effective :disabled inputs, keeps original wrong feedback/label/canonical link/single grading/no network or browser error and named diagnostic for each. Local47/47 focused,347/347 all Node, format/syntax/diff/static PASS_BROWSER_NOT_RUN. Independent AR07 exact R2 source PASS; exact committed+working hashes and original R1 atomic retention, 95/8, 75s/6MiB/20s/4s, 60s/2MiB and other isolation preserved, 7 independent helper cases inherited vs editable/no/wrong count/only individually disabled/fake group/larger valid size; exact 10 L01 records each4 options, no extra internal resource link;47/47 eligible tests (two previous EROFS exclusions, Quiz units), syntax/Prettier/diff. Actual Chromium runtime still pending, no reattempt locally. Product fingerprint 1cfb63aec154535e4461e786d030da263c72f61f554f860d025196dc5d598bbd. Mít reconstructed exact tree from actual producer blobs, connector commit `5f045d36dd93faac4f45558e79fe89faba77dbb8`; merge latest verified docs-only dev `8ac5953253dff580f9b6d5af4981058f6bacf670` into same feature branch, expected-head FF. No product/engine/content/DB/CI/workflow change, model configured Sol Ultra actual UNKNOWN; final exact artifact, receipts, ER/AR08 and CI pending, no merge/publication/PROD.
+
+### Exact R2 real Quiz witness and refreshed lesson CP evidence — 2026-12-22 ICT
+Actual H70537f79cb3af2417b04205824007d2a6f4b2c1a/T c2f3bbf38853787bfdeb3555b50b1c6d07f65339/B8ac5953253dff580f9b6d5af4981058f6bacf670/product 1cfb63aec154535e4461e786d030da263c72f61f554f860d025196dc5d598bbd. [Website 51042431754](https://github.com/dnk22/tester-roadmap/actions/runs/51042431754) step21 SUCCESS, step22 fails only missing seven bound lesson-quality receipts, upload/link23/24 PASS; overall not yet green. [Database 51042431866](https://github.com/dnk22/tester-roadmap/actions/runs/51042431866) all four jobs SUCCESS. AR07 fresh actual independent runtime CP09 PASS 7/7, MP technical PASS, exact [Preview Pack 17541445025](https://github.com/dnk22/tester-roadmap/actions/runs/51042431754/artifacts/17541445025) authenticated GitHub metadata/unexpired and downloaded as 31,572,404B SHA256 23828af231d1eb40ede36571c9dedb0ae48ec88eab98b6e82c4d7543c5d7eb84,190 safe unique entries. Three actual isolated native Guest Quiz L01 screenshots directly viewed: taking1/5 selected no feedback and incomplete submit notice (686×549 SHA94982c8880cdc0ef53eca79883ebfe9ea95e671dbec69122a1b9941c83a4e62f); result4/5 80% Đạt (686×789 SHA63e922b8f74abc20ba2f5dac3eb70288bc06cc801f4b0b8a0c0c45ed36fd4fc8); wrong Q2 review selected incorrect and correct markers/Chưa đúng/explanation/canonical lesson link (686×753 SHA76797710a27a7d84daa7c3b6e9d7b5f3f7c936fbabf26226c659d0e758e1348d). Total221945B. Actual native disabled fieldset and all4/4 effective locked inputs, one canonical link, summary/bank/grade intercepted 1/1/1, no unexpected network/browser errors, actual 1024×900 VI light, exact normal lesson body e837…0730, exact authentic bank1365ea3e11de2f3ae5acc970686dc7413c2bd305e50ad42679c3ab042c4e4638/assessment9c3e5f998adab83860a400d8cda9ebc4f71267a1fcbe5c3ead5ed2269afdc9de. No real DB/hosted/account writes or claim. Fresh 95/95 supplemental+28/28 default actual, exact 14 body digests, all28 full+104 feedback+14 supplemental PNG bytes identical to previously independently accepted pack. All seven fresh downloaded actual PDFs 22 A4 pages 3/2/3/4/3/4/3, raster at115dpi and extracted text identical to previously reviewed pages, fonts/annotations match; binary hashes new, bound below; actual pdfinfo creation date only visible difference. Same taught content/no visual drift, prior AR06 CP03/04/05/08 and exact diagnostic pedagogical closure applicable, prior independent AR07 CP06 actual design/feasibility applicable; fresh AR07 CP09 direct exact attachment below. User confirmed prior exact repo artifact downloadable/viewed; new unexpired authorized link independently fetched and shared in private conversation, new separate PO download not observed. No new module publication or physical iPhone/AT claim; no waiver; actual postmerge Hosted DEV acceptance required.
+
+### Bound independent lesson-quality evidence (seven units)
+```lesson-quality
+{
+  "unit": "foundation-f01-what-is-software-testing:vi",
+  "mode": "lesson",
+  "source": "e2227e4f2598a641ceffb7a30d84cb3e243cb93e37e4e97dc72c72f844baee72",
+  "summary": "a665841e4835ab2a595835dfae6ad5784b6ce465acc5fb89cef72f7423e5b815",
+  "candidate": "70537f79cb3af2417b04205824007d2a6f4b2c1a",
+  "product": "1cfb63aec154535e4461e786d030da263c72f61f554f860d025196dc5d598bbd",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51042431754/artifacts/17541445025",
+  "rendered": {
+    "/learn/foundation/fundamentals-of-testing/what-is-software-testing/": "e8372834691000e245c3901e4a90ca8115476b1bf8919d5496c7e02deb1c0730",
+    "/en/learn/foundation/fundamentals-of-testing/what-is-software-testing/": "e8372834691000e245c3901e4a90ca8115476b1bf8919d5496c7e02deb1c0730"
+  },
+  "producers": [
+    "KNOW-FRESH-01",
+    "DESIGN-FRESH-01",
+    "AUTHOR-A1",
+    "UI-FRESH-01",
+    "DEV-A1",
+    "MP-DEV-FRESH-01",
+    "F01-MP-QUIZ-AR05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "Paired CAN scoped verification and validation; design connects rule, counter need, risk and transfer; 100."
+    },
+    "CP-04": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "99: paired CAN-v1 evidence +10 and +35 distinguished; two bounded conclusions, transfer and standalone Summary retained."
+    },
+    "CP-05": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "29/30 learning fit; paired evidence and meaningful learner decision before bounded reveal; guided rehearsal not sole activity."
+    },
+    "CP-06": {
+      "reviewer": "TECH-FRESH-01",
+      "result": "PASS",
+      "observation": "70/70 technical plan: native closed disclosures, table and keyboard/static fallback, no new runtime."
+    },
+    "CP-08": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "99: BAN-12 +10 accepted/+35 declined prior handoff, exact30 boundary unresolved; separate counter need and A/B transfer."
+    },
+    "CP-09": {
+      "reviewer": "F01-FINAL-AR07-RESUME",
+      "result": "PASS",
+      "observation": "3 native feedback interactions, unsuppressed 320 VI/EN 288/288, Tab/Enter/pointer and emulated Chromium touch anchor below sticky shell; actual scoped Guest Quiz journey attached."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 3,
+    "sha256": "3df014bded9983cc7211540c0e4b35e4566fd26d6d3be8682846a0897662703c",
+    "observation": "EDU-FRESH-01 independently reviewed all actual prior pages; F01-FINAL-AR07-RESUME authenticated fresh downloaded PDF, actual text and raster pixel-identical to reviewed pages at 115dpi; fonts and URI annotations match. A4 VI-v1; readable sparse tail independently judged nonmaterial."
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f01-software-quality-qa-qc:vi",
+  "mode": "lesson",
+  "source": "c08c1b3424f6fb63224b291934896200b7ff7f39a4c3fe2784f4f097afdef6e1",
+  "summary": "c400de211c28dcfdbac30ab3ccfeb8b2fdd1cb0ee8cefe96662aabd35888aacb",
+  "candidate": "70537f79cb3af2417b04205824007d2a6f4b2c1a",
+  "product": "1cfb63aec154535e4461e786d030da263c72f61f554f860d025196dc5d598bbd",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51042431754/artifacts/17541445025",
+  "rendered": {
+    "/learn/foundation/fundamentals-of-testing/software-quality-qa-qc/": "4ec2b186c551d28e150524ef795c085b44db3870fb363b705a7aa54a7a1587e7",
+    "/en/learn/foundation/fundamentals-of-testing/software-quality-qa-qc/": "4ec2b186c551d28e150524ef795c085b44db3870fb363b705a7aa54a7a1587e7"
+  },
+  "producers": [
+    "KNOW-FRESH-01",
+    "DESIGN-FRESH-01",
+    "AUTHOR-A1",
+    "UI-FRESH-01",
+    "DEV-A1",
+    "MP-DEV-FRESH-01",
+    "F01-MP-QUIZ-AR05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100: distinguish four QC/correction/QA action classifications with separate actual observations and process improvement evidence."
+    },
+    "CP-04": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100: same booking 09:00, 8s versus <=3s, separate correction and process adoption; no unrun repair claim."
+    },
+    "CP-05": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "29/30 learning fit, paired strips and meaningful classification/reveal; guided rehearsal not sole action."
+    },
+    "CP-06": {
+      "reviewer": "TECH-FRESH-01",
+      "result": "PASS",
+      "observation": "70/70 technical feasibility of existing native compare/classify states, static fallback."
+    },
+    "CP-08": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "99: evidence of 8s greater than 3, correction vs QC/QA and remeasurement, U1/U2 transfer; minor A-D label wrap."
+    },
+    "CP-09": {
+      "reviewer": "F01-FINAL-AR07-RESUME",
+      "result": "PASS",
+      "observation": "3 native compare/classify feedback states, no-JS, light desktop/dark mobile, five-width reflow."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "548d0d6c8dde7495a3b6b547782a9b2d174af093a36e21b419c34e166d3a41a5",
+    "observation": "EDU-FRESH-01 independently reviewed all actual prior pages; F01-FINAL-AR07-RESUME authenticated fresh downloaded PDF, actual text and raster pixel-identical to reviewed pages at 115dpi; fonts and URI annotations match. A4 VI-v1."
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f01-errors-defects-failures-debugging:vi",
+  "mode": "lesson",
+  "source": "1c61d29cf360c6affed85cb1a259c7c97272199ca9866417056dd6bcad6ae0bf",
+  "summary": "fad124d2ea5bfd2a0900a8b9c176db4384ce6f8731624ebd3503449850646778",
+  "candidate": "70537f79cb3af2417b04205824007d2a6f4b2c1a",
+  "product": "1cfb63aec154535e4461e786d030da263c72f61f554f860d025196dc5d598bbd",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51042431754/artifacts/17541445025",
+  "rendered": {
+    "/learn/foundation/fundamentals-of-testing/errors-defects-failures-debugging/": "4cbc23263157f2f92c24959f553bae609cebab29c2454d081522647d43151b8b",
+    "/en/learn/foundation/fundamentals-of-testing/errors-defects-failures-debugging/": "4cbc23263157f2f92c24959f553bae609cebab29c2454d081522647d43151b8b"
+  },
+  "producers": [
+    "KNOW-FRESH-01",
+    "DESIGN-FRESH-01",
+    "AUTHOR-A1",
+    "UI-FRESH-01",
+    "DEV-A1",
+    "MP-DEV-FRESH-01",
+    "F01-MP-QUIZ-AR05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100: B24 staged applied evidence, confirmation vs regression, report discrepancy without cause inference."
+    },
+    "CP-04": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "99: 180k expected/190k observed, later same RUN-01 evidence separates stored/applied 5%, controlled change vs fixed confirmation."
+    },
+    "CP-05": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "R1 80/80: raw discrepancy and neutral heading outside, later evidence/causal Figure including alt/caption and table entirely inside first reveal; no causal leak."
+    },
+    "CP-06": {
+      "reviewer": "TECH-FRESH-01",
+      "result": "PASS",
+      "observation": "70/70 R1: exact Astro/Figure feasibility and local ?url&no-inline, neutral heading visible and causal content scoped to closed native details."
+    },
+    "CP-08": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "99: default raw190k does not establish applied5%; report before cause; controlled change/confirmation distinguished, no-code regression unrun in example; minor fixture wording."
+    },
+    "CP-09": {
+      "reviewer": "F01-FINAL-AR07-RESUME",
+      "result": "PASS",
+      "observation": "3 native disclosures; causal Figure/evidence absent before and after reclose; exact clean unobscured 390 dark VI/EN crops."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 3,
+    "sha256": "b3e21ee0a55c764787a89547089a50f3440d882998cd25da98e591f2e40bfcbd",
+    "observation": "EDU-FRESH-01 independently reviewed all actual prior pages; F01-FINAL-AR07-RESUME authenticated fresh downloaded PDF, actual text and raster pixel-identical to reviewed pages at 115dpi; fonts and URI annotations match. A4 VI-v1."
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f01-seven-principles-of-testing:vi",
+  "mode": "lesson",
+  "source": "db1861c28b5e6db60a3b87644b9069a24fc3821ac75e5d54214a291472c9fd11",
+  "summary": "06534e2a027f33cc5370d4d3e484a19719e165aa7d86db264314efc5e570e6a4",
+  "candidate": "70537f79cb3af2417b04205824007d2a6f4b2c1a",
+  "product": "1cfb63aec154535e4461e786d030da263c72f61f554f860d025196dc5d598bbd",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51042431754/artifacts/17541445025",
+  "rendered": {
+    "/learn/foundation/fundamentals-of-testing/seven-principles-of-testing/": "048c0aeb4654624fa351afd872c2dd3566d18a8fafffbd1018a38d22e91448c7",
+    "/en/learn/foundation/fundamentals-of-testing/seven-principles-of-testing/": "048c0aeb4654624fa351afd872c2dd3566d18a8fafffbd1018a38d22e91448c7"
+  },
+  "producers": [
+    "KNOW-FRESH-01",
+    "DESIGN-FRESH-01",
+    "AUTHOR-A2",
+    "UI-FRESH-01",
+    "DEV-A2",
+    "MP-DEV-FRESH-01",
+    "F01-MP-QUIZ-AR05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100: all seven mechanisms and 16 combinations/15 permitted vs 15 sampled passes; limited proof and wrong-need distinction."
+    },
+    "CP-04": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100 R1: genuine choices before explanations principles 3–6, bounded comparisons/independent cases and school-meal transfer."
+    },
+    "CP-05": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "80/80: distinct lesson decisions, coverage/risk/dependency illustration and independent alternatives, no fixed interaction quota."
+    },
+    "CP-06": {
+      "reviewer": "TECH-FRESH-01",
+      "result": "PASS",
+      "observation": "70/70: existing feasible native independent choices, local SVG dependency figure external ?url&no-inline, no new engine."
+    },
+    "CP-08": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "99: 16 candidates/15 valid vs sampled pass; rejected/prepaid comparison, A/C/D independent order and #1/#7 distinct."
+    },
+    "CP-09": {
+      "reviewer": "F01-FINAL-AR07-RESUME",
+      "result": "PASS",
+      "observation": "4 native disclosures; 768 dark second-first/co-open/focus/reload; clean VI desktop/mobile and EN mobile top. PDF refs-only tail nonmaterial."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 4,
+    "sha256": "4c4697173cad38972cc30a2d910170f01c26c03db0b468e91c703593709a9749",
+    "observation": "EDU-FRESH-01 independently reviewed all actual prior pages; F01-FINAL-AR07-RESUME authenticated fresh downloaded PDF, actual text and raster pixel-identical to reviewed pages at 115dpi; fonts and URI annotations match. A4 VI-v1; readable sparse tail independently judged nonmaterial."
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f01-test-process-activities:vi",
+  "mode": "lesson",
+  "source": "5c77eca86ea19ecd1c698a0ec4c4b0dd510dbedcb0306e6f9aadfd5a5f57c5bd",
+  "summary": "ea2e7b4b09156b7168fbd1043cfcee6a0b2bb16fc4d97c1165a1fb9d56f0ef34",
+  "candidate": "70537f79cb3af2417b04205824007d2a6f4b2c1a",
+  "product": "1cfb63aec154535e4461e786d030da263c72f61f554f860d025196dc5d598bbd",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51042431754/artifacts/17541445025",
+  "rendered": {
+    "/learn/foundation/fundamentals-of-testing/test-process-activities/": "669ba7855d224581348239c9541a1cded6bf329abc168eaba5157d5e9390581d",
+    "/en/learn/foundation/fundamentals-of-testing/test-process-activities/": "669ba7855d224581348239c9541a1cded6bf329abc168eaba5157d5e9390581d"
+  },
+  "producers": [
+    "KNOW-FRESH-01",
+    "DESIGN-FRESH-01",
+    "AUTHOR-A2",
+    "UI-FRESH-01",
+    "DEV-A2",
+    "MP-DEV-FRESH-01",
+    "F01-MP-QUIZ-AR05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100: seven nonlinear work groups and monitoring/control, parallel output dependency and complete/timed evidence."
+    },
+    "CP-04": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100 R2: +120 endpoint presence is not first appearance, endpoint absence not full inclusive interval; prior meaningful choices and v2 170k retained."
+    },
+    "CP-05": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "80/80: nonlinear map, meaningful independent A/B decisions, static equivalent and nonsequential feedback."
+    },
+    "CP-06": {
+      "reviewer": "TECH-FRESH-01",
+      "result": "PASS",
+      "observation": "70/70: existing disclosures and external local SVG ?url&no-inline for nonlinear map; alternative order feasible."
+    },
+    "CP-08": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100: monitoring/control and parallel workflow, v1 expected/observed vs expired unrun, v2 170k, +120 endpoint vs arrival, mirrored choices."
+    },
+    "CP-09": {
+      "reviewer": "F01-FINAL-AR07-RESUME",
+      "result": "PASS",
+      "observation": "5 native disclosures, second-first pair, independent co-open/close and reload; clean EN390 dark both sticky bars, five initially closed, VI desktop/mobile."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 3,
+    "sha256": "f46edd85f6a6e52c3661950b80fd5c033c473eee0332cbf20b4d3649d990c965",
+    "observation": "EDU-FRESH-01 independently reviewed all actual prior pages; F01-FINAL-AR07-RESUME authenticated fresh downloaded PDF, actual text and raster pixel-identical to reviewed pages at 115dpi; fonts and URI annotations match. A4 VI-v1."
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f01-testware-traceability:vi",
+  "mode": "lesson",
+  "source": "acceb369b4035764831cc087a2aa6c20c00ec665acd9805223c70232417d009c",
+  "summary": "bca1cae9e6fe937608134c2f972e5299986578e3d54a0595a65c45d19d1fef07",
+  "candidate": "70537f79cb3af2417b04205824007d2a6f4b2c1a",
+  "product": "1cfb63aec154535e4461e786d030da263c72f61f554f860d025196dc5d598bbd",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51042431754/artifacts/17541445025",
+  "rendered": {
+    "/learn/foundation/fundamentals-of-testing/testware-traceability/": "8a4f97968ceeeaa4367383a6ff108626f9129251433b65efb868d5701912109d",
+    "/en/learn/foundation/fundamentals-of-testing/testware-traceability/": "8a4f97968ceeeaa4367383a6ff108626f9129251433b65efb868d5701912109d"
+  },
+  "producers": [
+    "KNOW-FRESH-01",
+    "DESIGN-FRESH-01",
+    "AUTHOR-A3",
+    "UI-FRESH-01",
+    "DEV-A3",
+    "MP-DEV-FRESH-01",
+    "F01-MP-QUIZ-AR05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100: forward/backward versioned trace and explicit denominators, existing closed Practice and old/new evidence preserved."
+    },
+    "CP-04": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100 R1: reduced 143-unit Summary section without loss; preserved incomplete run vs not run and actual historical denominator, exact LIB Practice."
+    },
+    "CP-05": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "80/80: two-lane trace/impact evidence, backward and forward choices distinct from self-check; no false pass from linkage."
+    },
+    "CP-06": {
+      "reviewer": "TECH-FRESH-01",
+      "result": "PASS",
+      "observation": "70/70: two direct external local SVG bindings, nested native details feasibility and static fallback; separate original LIB."
+    },
+    "CP-08": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "99: backward v1 and forward v2 exact evidence/denominator, nested applied-record vs unrun, byte-identical LIB; no state tracking."
+    },
+    "CP-09": {
+      "reviewer": "F01-FINAL-AR07-RESUME",
+      "result": "PASS",
+      "observation": "4 native states including nested RUN-01/forward/backward and separate LIB; exact two opened390dark VI/EN and scoped density retention; VI-v2."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 4,
+    "sha256": "b80bb24bf46cddd91cb7684ade8bf3884c55e93df5dd5ee04b0be4a9ec688c10",
+    "observation": "EDU-FRESH-01 independently reviewed all actual prior pages; F01-FINAL-AR07-RESUME authenticated fresh downloaded PDF, actual text and raster pixel-identical to reviewed pages at 115dpi; fonts and URI annotations match. A4 VI-v2; readable sparse tail independently judged nonmaterial."
+  },
+  "density": {
+    "84776b1954a8ea7268c53e3c41a126ab7a350cb225ff4e7e402942c04889ff73": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "336-unit inherited closed native LIB at line218; actual scoped open VI/EN390dark shows labelled paragraphs, two bullet rows, bold expected/observed and separate handoff quote. F01-FINAL-AR07-RESUME independently authenticated exact same rendered state bytes in current artifact.",
+      "rationale": "Keep coherent v1 absence vs v2 inclusive +120 versus unrun and handoff in one self-check; splitting would alter preserved original 6,113-byte Practice or disconnect the evidence comparison. Exact per-diagnostic closure, no blanket waiver."
+    },
+    "018d90068e47b845d3222a28ed2c24bc80d2657120f8b7341b2b1f750dc08ab9": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "336-unit inherited closed native LIB at line218; actual scoped open VI/EN390dark shows labelled paragraphs, two bullet rows, bold expected/observed and separate handoff quote. F01-FINAL-AR07-RESUME independently authenticated exact same rendered state bytes in current artifact.",
+      "rationale": "Keep coherent v1 absence vs v2 inclusive +120 versus unrun and handoff in one self-check; splitting would alter preserved original 6,113-byte Practice or disconnect the evidence comparison. Exact per-diagnostic closure, no blanket waiver."
+    }
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f01-test-roles-skills-independence:vi",
+  "mode": "lesson",
+  "source": "b81cb33f23858496aa31560cfd7252e2e855b8e7f0261cb520363f946d0af68e",
+  "summary": "3280e72c35656fdeea737db417795edf46b61e025e39559425e5d01c99eff6d5",
+  "candidate": "70537f79cb3af2417b04205824007d2a6f4b2c1a",
+  "product": "1cfb63aec154535e4461e786d030da263c72f61f554f860d025196dc5d598bbd",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51042431754/artifacts/17541445025",
+  "rendered": {
+    "/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/": "24e9d136b584266b1d40bd1f354f9a65deb1ccb11bbcfef29619ad0f99a55a32",
+    "/en/learn/foundation/fundamentals-of-testing/test-roles-skills-independence/": "24e9d136b584266b1d40bd1f354f9a65deb1ccb11bbcfef29619ad0f99a55a32"
+  },
+  "producers": [
+    "KNOW-FRESH-01",
+    "DESIGN-FRESH-01",
+    "AUTHOR-A3",
+    "UI-FRESH-01",
+    "DEV-A3",
+    "MP-DEV-FRESH-01",
+    "F01-MP-QUIZ-AR05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100: role vs title, six skills and object-specific reviewer independence choices with actual stated relationships."
+    },
+    "CP-04": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100 R1: transfer and skills section clarified without losing scope; no invented Lan reporting or team relationship."
+    },
+    "CP-05": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "80/80: meaningful independent alternatives and evidence-led coordination, no artificially selected role winner."
+    },
+    "CP-06": {
+      "reviewer": "TECH-FRESH-01",
+      "result": "PASS",
+      "observation": "70/70: existing native independent disclosures, keyboard/static fallback without engine change."
+    },
+    "CP-08": {
+      "reviewer": "EDU-FRESH-01",
+      "result": "PASS",
+      "observation": "100: object/authorship-relative independence, roles vs titles, six skills, B24 and separated coordination/technical evidence."
+    },
+    "CP-09": {
+      "reviewer": "F01-FINAL-AR07-RESUME",
+      "result": "PASS",
+      "observation": "4 native disclosures; two independence alternatives open separately/co-open, default/reload closure across four contexts."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 3,
+    "sha256": "4825ff85bee430dbc8e6f0f07e9e3b7f4a73cce570ff290017c51bdb3e931c08",
+    "observation": "EDU-FRESH-01 independently reviewed all actual prior pages; F01-FINAL-AR07-RESUME authenticated fresh downloaded PDF, actual text and raster pixel-identical to reviewed pages at 115dpi; fonts and URI annotations match. A4 VI-v1."
+  }
+}
+```
+
+
+## Execution Report (ER-01–06) — frozen actual handoff evidence
+Parent F01-LEARNING-EXPERIENCE-REFINEMENT; approved v1.0 blob 0d792544f8f83e772b7fca5bce5cd1fafadd1493, original claim baseline d1f400f245fc5e7c33f8248622771be92a0a380b. Historical actual detailed assignment and return log preserved at [resume evidence](https://github.com/dnk22/tester-roadmap/blob/1ba4d1112929838cad48a0061f087484ff2f85de/docs/workflows/development/tasks/active/F01-LEARNING-EXPERIENCE-REFINEMENT.md). Exact reviewed proof head 70537f79cb3af2417b04205824007d2a6f4b2c1a / test merge c2f3bbf38853787bfdeb3555b50b1c6d07f65339, product 1cfb63aec154535e4461e786d030da263c72f61f554f860d025196dc5d598bbd. Frozen report snapshot and actual independent AR08 audit receipt are separate; no parent substantive PASS.
+
+### Agent Registry
+- AR01 KNOW-FRESH-01 (F01-KNOWLEDGE-01, knowledge), AR02 DESIGN-FRESH-01 (F01-INSTRUCTIONAL-DESIGN-01), AR03 AUTHOR-A1/A2/A3 (F01-AUTHOR-01/02/03), AR04 UI-FRESH-01 (F01-PRESENTATION-01), AR05 DEV-A1/A2/A3 (F01-IMPLEMENT-01/02/03); separate disjoint producer instances, local-only writes on assigned scopes, no remote/hosted rights.
+- Independent AR06 EDU-FRESH-01, AR07 TECH-FRESH-01, F01-MP-BEFORE-01 historical read-only capture, AR08 preliminary f01_ar08_final; separate review contexts, no authorship. AR05 MP-DEV-FRESH-01 existing evidence helper producer and scoped revisions. Final resumed AR07 F01-FINAL-AR07-RESUME and AR05 F01-MP-QUIZ-AR05 assigned 17:38 ICT, actual R0/R1/R2 and exact runtime handoffs documented above. Fresh independent AR08 F01-ER-FINAL-RESUME launched actual preliminary audit on H013bc, returns in checkpoint; now assigned audit of frozen report and exact R2 proof.
+- Each actual instance requested GPT-6.2 Sol Ultra; runtime model/effort not exposed, UNKNOWN, no reported fallback. Actual launch/return observations in immutable log; missing exact per-worker timestamps and peak concurrency marked UNKNOWN (six concurrent observed at one earlier dispatch; not an invented overall maximum). No Work/Codex, no nested delegation.
+
+### Assignment Log
+- CP01–02 KNOW-FRESH-01 exact five text packets; independent EDU-FRESH-01 frozen baseline d53c239d5ae3dbffc5cbe3c7adb35d20282a7c222412f5c400456c83b81a6664, PASS 100/100/100/99/99/100/100. CP03 DESIGN-FRESH-01 nine texts, pre-output baseline 9230dff04101a80cedc025fc22e5f72d1c336f035ea92412041a0e940b7429b0, independent 100 all. CP04 authors A1 L01–03, A2 L04–05, A3 L06–07; EDU-FRESH-01 baseline ac2f34a23fc8c8cdf5a344de1b89154090120999cd5b60c1e17e83cc42d931d7; R0/R1/R2 independent acceptance 99/100/99/100/100/100/100, L04/L05 action/density, L06/L07 summary and L05 +120 endpoint fixed; see exact log for failed/returned attempts. CP05/06 UI-FRESH-01 eight presentation texts and R1; EDU-FRESH-01 and TECH-FRESH-01 independent design baselines, R1 closed causal answer leak/external SVG inlining, technical 70/70 x7, prior stage educational 79/80,79/80,80/80 x5.
+- CP07 DEV-A1/A2/A3 disjoint actual local e2011b36/ebc5384/c8b0abb; all 19 producer blobs integrated mechanically 6204cca. Independent review found 20 old fragment targets missing; producer anchor-only ed66d225 and 57122ed, integrated 326029a; independent 116/116 recovery and 46/46 disclosure subtrees unchanged. MP-DEV-FRESH-01 scoped evidence helper and R1–R4, independent TECH-FRESH-01, PO R4/CSS decisions and real test failure/diagnosis/repair recorded immutably. Subsequent scoped reserve correction validated independently. Historical before capture F01-MP-BEFORE-01 8/8 real desktop VI, SHA9a7cc396…, private delivered; no matched mobile before. No reviewer authored product changes or fixture.
+- Previously authenticated exact candidate H712c5f7/T062c97f/product7f6d77a8… [Website](https://github.com/dnk22/tester-roadmap/actions/runs/51020588722), [Database](https://github.com/dnk22/tester-roadmap/actions/runs/51020588390), [actual pack](https://github.com/dnk22/tester-roadmap/actions/runs/51020588722/artifacts/17532150588). AR06 independent CP08 all 7 99/99/99/99/100/99/100; learner-facing actual CP09 visual/PDF PASS scoped. AR08 preliminary exact independent review found no material product blocker, but ER/MP/formal technical/receipt/CI incomplete; no fabricated final verdict. PO confirmed exact prior pack accessible and viewed 17:38. New AR05 test-only R0 f8cfbca independent RETRY for cleanup; R0 exact tree recovered by Mít after cloud loss, R1 65445c0 independent source PASS, H013bc actual Quiz compound assertion FAIL (Playwright 1.66 fieldset issue; no positive image, actual old lesson evidence preserved). AR08 independent preliminary audited exact artifacts and diagnosed locked-library mismatch. R2 70a643b independent source PASS, mechanical integration H70537f; actual AR07 authenticated current 3-PNG isolated native witness, CP09/MP technical PASS, exact new [artifact](https://github.com/dnk22/tester-roadmap/actions/runs/51042431754/artifacts/17541445025) and all seven fresh machine receipt facts. Current evidence and concrete tests above.
+
+### Role Compliance
+Mít orchestrated, recorded actual scope/phase dependencies, relayed exact approved producer packets, mechanically verified Git blob identities and integrated code/test evidence, managed expected-head Git/CI and delivered actual evidence. Producers alone authored and self-tested; nonauthor AR06/07 interpreted educational/technical evidence, AR08 independently reviewed and audited. No Mít substantive research, design, implementation, manual QA or independent PASS, no child remote pushes or hosted mutations. Corrections are attributed to actual producers with independent retest. No scope/approval change, no F02, no Question Bank/assessment/Practice/DB/main/PROD changes. Exact 79 bank/8 configs and 6,113-byte LIB preserved, five SVG assets external; shared CSS narrow PO-approved correction plus scoped evidence test only.
+
+### Workflow Compliance
+Approved prerequisite CP-QUALITY-ENFORCEMENT-01 integrated 8271169; all CP01–06 completed independently before CP07; separate pre-output baselines/probes retained, per-unit evidence and QL >=90 no batch waiver. CP07 anchor closure and CP08 exact learning acceptance as above; exact candidate product renders 14 route bodies, 28/28 generic contexts, 95/95 supplemental (87 required, 8 corrected), seven actual PDF downloads 22 A4 pages, tested original 320px widths 288/288, keyboard/pointer/emulated touch native anchors, L06 diagnostic-specific independent retain disposition. Current isolated native MP Quiz 3 images and technical MP PASS verified, exact per-unit CP receipts above, PO access previously established and fresh link shared. Exact final CI on receipt+audit metadata candidate still mandatory; no source integration/publication claim. Existing postmerge Hosted DEV acceptance remains required; production untouched.
+
+### Independence Audit
+Independent EDU-FRESH-01 baselines frozen before seeing relevant producer outputs; TECH-FRESH-01 technical baseline and integrated verification plan frozen before implementation. Distinct AR01–05 producer and AR06–07 reviewer identities; actual context separation and predecessor packet receipts preserved. A mechanical relay from EDU-FRESH-01 forwarded original producer A1 packet only, no own rubric/score/answers or authoring; actual prior prompt-filter failure and recovery documented. Final AR08 independent of all producer/upstream authors, will inspect frozen report snapshot and exact product; receipt appended mechanically only after actual audit. No role-switch reviewer substitution.
+
+### Deviations
+- Initial local packet writes/cloud offline and prompt-filter transfer, recovered exact original handoffs; no invented execution/hashes. Cloud Chromium executable missing and absent physical iPhone/screen-reader speech; browser proof via actual CI Chromium desktop/mobile viewport/touch emulation only. Historical before mobile NOT_RUN; historical desktop qualitative not pixel matched. Prior Vercel candidate cancellation, no current hosted preview inferred.
+- Original stale CI provenance/base mismatch failed closed; normal feature synchronization repaired. R2/3 late optional retention risk, PO R4, measured 320px causal diagnosis, PO approved shared CSS narrow repair, reserve issue fixed without increasing hard caps, verified 95/95. Findings and independent closure in actual logs. Current lesson/Quiz actual runtime success, Website gate step22 only missing receipt sets, now actual scoped receipts included; initial and R1 failures preserved. Must not present as overall green before final exact run. DB four jobs all SUCCESS. Minor sparse readable PDF tails L01/L04/L06, L02 label wrap, L03 fixture wording recorded as nonmaterial by AR06, no global quality exception. Earlier separate CP publication UNVERIFIED_CONTENT_SOURCE, no write inferred. R0 cleanup violation independently corrected in R1; cloud temporary workspace lost/recovered byte-exact R0, not invented original commit. R1 actual Quiz witness predicate false-negative independently traced to Playwright FIELDSET allowlist; R2 verified source+browser proof without weakening behavior, no product defect or change. Actual MP technical PASS now recorded; pending independent final ER/AR08 and exact final all-green CI. No gate waiver or self-merge.
+
+### Actual independent AR08 final product/evidence and frozen Execution Report audit receipt — 2026-12-22 ICT
+F01-ER-FINAL-RESUME actual separate nonauthor/read-only AR08; requested GPT-6.2 Sol Ultra, runtime model/effort UNKNOWN, no nested delegation or remote/hosted write. **PASS product/exact evidence and ER-01–06 frozen report; no unresolved material finding.** Independently reviewed exact proof H70537f79cb3af2417b04205824007d2a6f4b2c1a/Tc2f3bbf38853787bfdeb3555b50b1c6d07f65339/B8ac5953253dff580f9b6d5af4981058f6bacf670/product1cfb63aec154535e4461e786d030da263c72f61f554f860d025196dc5d598bbd; frozen report snapshot cbb30466a1d18f0d28789b0b7e7fe88f3671429d, record blob62bd156ac0734473ea65ada7c7a488634584dac8. Connector independently verified H→T zero tree diff, H→snapshot only Task Record, R1→R2 only the two exact fixture/test blobs apart from Task Record. Independent downloaded/CRC/authenticated all 190 safe ZIP entries (31,572,404B SHA256 23828af231d1eb40ede36571c9dedb0ae48ec88eab98b6e82c4d7543c5d7eb84), 28/28 default+95/95 supplement,146 lesson PNG byte-equal to prior accepted pack,14 exact body hashes and 7 current A4 PDF binaries/22 actual pages; visually opened all three actual Quiz witness PNGs (incomplete1/5 no feedback,4/5=80% Đạt, wrong Q2 marked/feedback/canonical lesson link), authentic manifest native disabled fieldset and4/4 radio inputs,1/1/1 RPC, zero errors. Parsed all seven JSON and confirmed42 actual role/stage rows, source/Summary/rendered/physical PDF bindings and exactly two L06 diagnostics; role/dependency/baseline/failed attempt/PO exceptions/isolation and orchestration-only chronology reconcile. New authorized same-repo artifact independently accessible; separate fresh PO download NOT OBSERVED (prior PO confirmed). Exact prior-proof Website step21/upload PASS, step22 FAIL only seven then-missing receipt sets; Database4/4 SUCCESS. PASS is for frozen ER/evidence, not final exact CI, production, physical device/AT or PO acceptance. Mít mechanically appends this actual receipt to same frozen snapshot, no substantive change, no Ready/merge before actual final exact applicable CI and PO merge. No new content/prod/hosted mutation.

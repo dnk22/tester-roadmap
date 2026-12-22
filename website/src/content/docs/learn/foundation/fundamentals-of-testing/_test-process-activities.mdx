@@ -22,61 +22,170 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import b24WorkMap from "../../../../../assets/learning/foundation/f01/b24-work-map.svg?url&no-inline";
+
+Hai ca tính tiền đã được thiết kế cho cùng một bản phần mềm. Một ca chạy được ngay; ca kia thiếu mã hết hạn. Nhóm có phải dừng cả phiên không? Câu trả lời phụ thuộc vào việc đang thiếu **dữ liệu để chạy** hay thiếu **quy tắc để biết thế nào là đúng**. Hai chỗ thiếu đó đưa nhóm quay về hai việc khác nhau.
 
 <LearningBlock kind="objectives" locale="vi" id="f01-05-objectives">
 
-- Phân biệt mục đích, việc làm và đầu ra của bảy nhóm hoạt động kiểm thử.
-- Giải thích vì sao các hoạt động có thể song song hoặc quay lại, và cách bối cảnh làm thay đổi công việc.
+- Phân biệt đầu vào, việc làm và đầu ra của bảy nhóm hoạt động kiểm thử.
+- Chọn việc cần quay lại khi dữ liệu chưa sẵn hoặc yêu cầu đã đổi; giải thích một thay đổi do bối cảnh.
 
 </LearningBlock>
 
 ## Từ quy tắc giảm giá đến việc có thể chạy
 
-Đội cửa hàng muốn biết bản phần mềm **B24** tính tổng đúng không. “Kiểm tính tiền” chưa đủ để giao người chạy: cần biết xem hành vi nào, dựa vào quy tắc nào, lấy dữ liệu ở đâu và giữ bằng chứng gì. Các nhóm việc nối những câu hỏi đó thành **quy trình kiểm thử (test process)**. Nó nằm trong vòng đời phát triển phần mềm (SDLC): nhóm có thể đọc yêu cầu khi tính năng đang được thiết kế, chuẩn bị ca trước có bản chạy, rồi dùng kết quả để điều chỉnh việc tiếp theo.
+**Test process** (quy trình kiểm thử) là những nhóm việc phối hợp để đạt mục tiêu kiểm thử. Chúng nằm trong **software development lifecycle** (vòng đời phát triển phần mềm, SDLC). Có thể đọc yêu cầu khi thiết kế tính năng, soạn ca và chuẩn bị dữ liệu trước khi có bản chạy, rồi dùng kết quả để đổi hướng. Mỗi nhóm việc trả lời một câu hỏi; chúng không phải bảy cổng mà mọi ca cùng đi qua một lần.
 
-Trong ví dụ giả lập, _build_ là bản phần mềm cụ thể. Hai tiêu chí chấp nhận (_acceptance criteria_, **AC**) cho cùng giỏ 200.000 ₫ không phí, thuế hay ưu đãi khác: **AC-01 v1** yêu cầu G10 còn hiệu lực giảm 10%; **AC-02 v1** yêu cầu mã hết hạn không làm giảm tổng tiền.
+Trong ví dụ giả lập, B24 là **build** (bản phần mềm cụ thể) của cửa hàng. Giỏ có 200.000 ₫, không phí, thuế hoặc ưu đãi khác. Hai **acceptance criteria** (tiêu chí chấp nhận, AC) làm chuẩn để so: **AC-01 v1** yêu cầu mã G10 còn hiệu lực giảm 10%; **AC-02 v1** yêu cầu mã hết hạn không làm giảm tổng tiền. **Fixture** (dữ liệu kiểm thử chuẩn bị sẵn) ở đây là giỏ và mã có trạng thái đã xác nhận để tạo đúng tình huống khi chạy.
+
+### Bản đồ công việc cho phiên B24
+
+Trong bảng, mũi tên chỉ **đầu ra mà việc sau dùng**, không ấn định thứ tự cho cả đội. Mỗi nhánh dùng dữ liệu và kỳ vọng của chính nó. Một người có thể chạy G10 trong khi người khác tiếp tục chuẩn bị mã hết hạn.
+
+<Figure
+  image={{
+    src: b24WorkMap,
+    width: 416,
+    height: 586,
+    alt: "Lập kế hoạch, phân tích và thiết kế cấp đầu ra cho hai nhánh độc lập. G10 đã đủ thiết lập; mã hết hạn chờ dữ liệu. Theo dõi và điều chỉnh xuyên suốt cả hai; hoàn tất giữ kết quả và phần còn mở cho phiên sau.",
+  }}
+  caption="Mũi tên là đầu ra mà việc sau sử dụng. Hai nhánh có thể tiến độ khác nhau."
+/>
+
+| Từ việc nào đến việc nào?                     | Thứ được bàn giao                                                       |
+| --------------------------------------------- | ----------------------------------------------------------------------- |
+| Lập kế hoạch → Phân tích                      | Mục tiêu, rủi ro và phạm vi của phiên.                                  |
+| Phân tích → Thiết kế                          | Hai điều kiện cần đánh giá: mã hợp lệ, mã hết hạn.                      |
+| Thiết kế → Chuẩn bị → Thực thi, nhánh G10     | Kỳ vọng 180.000 ₫ → giỏ, mã và bản chạy đúng đã sẵn → có thể chạy ngay. |
+| Thiết kế → Chuẩn bị → Thực thi, nhánh hết hạn | Kỳ vọng 200.000 ₫ → cần mã đã hết hạn → chỉ chạy khi đủ dữ liệu.        |
+| Thực thi và các phần còn mở → Hoàn tất        | Kết quả đã quan sát, ca chưa chạy và phần rủi ro chưa được đánh giá.    |
+| Hoàn tất → phiên tiếp theo                    | Điều cần làm tiếp và bài học cho cách chuẩn bị.                         |
+
+**Theo dõi và điều chỉnh phủ lên các nhánh.** So tình hình thực tế với kế hoạch ở lúc có thông tin mới; nếu lệch, chọn việc cần đổi. Dữ liệu chưa sẵn có thể làm đổi thứ tự chạy mà không phải viết lại mọi ca. Nếu phát hiện kỳ vọng chưa có căn cứ, có thể quay lại làm rõ yêu cầu thay vì cố cho ca đi tiếp.
 
 ### Lập kế hoạch: bằng chứng nào cần có ở mốc này?
 
-Khi **lập kế hoạch kiểm thử (test planning)**, đội lấy mục tiêu, rủi ro và điều kiện dự án để chọn phạm vi, cách tiếp cận, lịch và tiêu chí ghi nhận. Với B24, rủi ro là thu quá tiền cam kết và cho hưởng ưu đãi hết hạn. Đội dành phiên trên môi trường đã thống nhất để kiểm cả hai. Bằng chứng cần giữ gồm build, mã/trạng thái mã, tổng kỳ vọng, tổng quan sát và ca chưa chạy. Kế hoạch có thể theo dõi, chưa phải chứng cứ hành vi đúng.
+**Test planning** (lập kế hoạch kiểm thử) chọn mục tiêu, phạm vi và cách tiếp cận trong điều kiện có thật.
 
 ### Ba quyết định trước nút Chạy
 
-**Phân tích kiểm thử (test analysis)** trả lời **kiểm điều gì?** Từ hai AC chọn hai điều kiện làm tập cần bao phủ: mã hợp lệ và mã hết hạn. Mỗi điều kiện cần ít nhất một lượt thật sự đánh giá hành vi tương ứng; đã kiểm không có nghĩa là đã đạt. Xem tiêu chí đủ rõ để kết luận và tính năng có cho quan sát điều cần kiểm không. Nếu “còn hiệu lực” chưa xác định theo mốc nào, cần làm rõ quy tắc hoặc chọn dữ liệu có trạng thái đã biết, không lấy phỏng đoán làm kỳ vọng. Đầu ra là điều kiện ưu tiên và vấn đề cần làm rõ, chưa phải trình tự thao tác.
+**Test analysis** (phân tích kiểm thử) hỏi “Kiểm điều gì?”.
 
-**Thiết kế kiểm thử (test design)** trả lời **kiểm bằng cách nào?** Chọn giỏ 200.000 ₫, giữ các khoản loại trừ và mã theo trạng thái. G10 hợp lệ giảm 20.000, còn **180.000 ₫**; mã hết hạn vẫn **200.000 ₫**. Thiết kế mô tả ca và thứ cần có, như môi trường cho kiểm đúng trạng thái và quan sát tổng. Viết “cần mã hết hạn” không tạo ra mã đã hết hạn.
+<details>
+<summary>Xem mục tiêu và hai điều kiện của phiên B24</summary>
 
-**Chuẩn bị triển khai kiểm thử (test implementation)** làm phép kiểm **sẵn sàng chạy**. Nạp giỏ và mã giả lập, chuẩn bị trình tự mở giỏ, áp mã, ghi tổng, xóa mã; gom ca và xác nhận build B24. Giỏ và G10 hợp lệ đã sẵn, mã hết hạn chưa có. Đây là trạng thái chuẩn bị, không phải kết quả sản phẩm. Implementation không phải viết tính năng giảm giá.
+Với một phiên trên môi trường đã thống nhất, đội tập trung hai rủi ro: thu quá mức đã cam kết và cho hưởng ưu đãi hết hạn. Kế hoạch dành lượt cho cả hai trạng thái mã và thống nhất bằng chứng sẽ lưu: build, trạng thái mã, tổng kỳ vọng, tổng quan sát, ca chưa chạy. Đó là đích và cách ghi, chưa phải bằng chứng sản phẩm đúng.
+
+Đội đọc hai AC và chọn hai điều kiện cần đánh giá: áp G10 còn hiệu lực và áp mã đã hết hạn. Để nói đã đánh giá cả hai ở phiên này, cần lượt thật sự quan sát được mỗi hành vi. Đã kiểm một điều kiện không đồng nghĩa kết quả đạt. Nếu chưa rõ “còn hiệu lực” tính theo mốc nào, hãy làm rõ quy tắc hoặc chọn dữ liệu có trạng thái chắc chắn; không tự lấy phỏng đoán làm kỳ vọng. Đầu ra là điều kiện được ưu tiên và các điểm cần giải đáp.
+
+</details>
+
+#### Biến điều cần kiểm thành việc có thể chạy
+
+**Test design** (thiết kế kiểm thử) hỏi “Kiểm bằng cách nào?”.
+
+**Test implementation** (chuẩn bị triển khai kiểm thử) làm ca sẵn sàng chạy, không phải lập trình tính năng.
+
+<details>
+<summary>Xem kỳ vọng và hồ sơ chuẩn bị của hai nhánh</summary>
+
+Đội chọn cùng giỏ sạch 200.000 ₫ cho hai ca, chỉ thay trạng thái mã, xác định điểm quan sát là tổng tiền sau khi áp mã. G10 giảm 10% tức 20.000 ₫, còn **180.000 ₫**; mã hết hạn không giảm, còn **200.000 ₫**. Thiết kế ghi kỳ vọng cùng nhu cầu dữ liệu và môi trường để có thể quan sát đúng. Ghi “cần một mã hết hạn” chưa tạo ra mã đó.
+
+Đội nạp giỏ và G10, xác nhận môi trường chạy B24, sắp thứ tự ca và chuẩn bị trình tự mở giỏ, áp mã, ghi tổng, đặt lại giỏ cho lượt sau. Giỏ và G10 đã sẵn; chưa có mã hết hạn. Đây là tình trạng chuẩn bị, không phải kết quả của hai ca.
+
+</details>
 
 ## Kế hoạch gặp dữ liệu chưa sẵn
 
-So kế hoạch chạy hai ca với thực tế và thấy thiếu mã hết hạn là **theo dõi kiểm thử (test monitoring)**. Quyết định chạy G10 trước, giao người khác chuẩn bị mã là **điều chỉnh kiểm thử (test control)**. Theo dõi xác định lệch gì; điều chỉnh thay việc nào để hướng về mục tiêu. Cùng một nhóm hoạt động có thể xảy ra bất cứ khi nào có thông tin mới, kể cả trước chạy. Chuẩn bị ca hết hạn diễn ra song song với chạy ca hợp lệ.
+### Dừng một nhịp: chỗ nào cần quay lại?
 
-Khi **thực thi kiểm thử (test execution)**, mở giỏ B24, áp G10 hợp lệ, quan sát **190.000 ₫** thay vì **180.000 ₫**; ghi lượt chạy, kết luận Fail vì lệch 10.000 ₫. Trước khi báo sai lệch, đối chiếu lại build, trạng thái mã và căn cứ tính 180.000 ₫. Đã có bằng chứng về hành vi sai trong lượt này, chưa xác định nguyên nhân. Ca hết hạn **chưa chạy** do thiếu dữ liệu; không có kết quả thực tế để kết luận đạt hay không đạt. Có thể tự chạy, chạy cùng người khác hoặc dùng phép kiểm đã tự động hóa, miễn biết đã làm gì và đang đọc đúng kết quả.
+Hai tình huống dưới đây độc lập. Dùng bản đồ trên để chọn việc cần quay lại đầu tiên, việc nào giữ nguyên, và việc nào vẫn làm song song được. Hãy quyết định trước khi mở từng lời đối chiếu.
 
-Nếu nghiệp vụ đổi tỷ lệ từ 10% sang 15%, chỉ nạp mã khác không đủ. Quay lại phân tích để xác nhận quy tắc và phiên bản đang áp dụng và điều kiện bị ảnh hưởng, cập nhật kết quả mong đợi trong thiết kế ca rồi mới chuẩn bị chạy mới. Lượt B24 theo AC v1 vẫn là lịch sử v1. Có quan hệ phụ thuộc nhưng không phải bảy cổng cứng.
+| Tình huống                  | Thông tin em nhận được                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| A · Chưa có mã hết hạn      | AC-02 v1 không đổi, ca đã có kỳ vọng 200.000 ₫. Môi trường chưa có dữ liệu đáp ứng điều kiện. G10 vẫn sẵn.                      |
+| B · Quy tắc mới có hiệu lực | Nghiệp vụ xác nhận AC-01 v2 dùng 15% cho G10 còn hiệu lực. Giỏ vẫn 200.000 ₫, không có khoản khác. Phiên bản mới chỉ đổi AC-01. |
 
-Đến mốc **hoàn tất kiểm thử (test completion)**, gửi báo cáo cho người điều phối: ca G10 không đạt, chưa rõ nguyên nhân; ghi ca mã hết hạn là việc còn mở vì chưa có bằng chứng. Lưu hoặc bàn giao ca/hồ sơ cần dùng lại, theo dõi phần mở, đưa môi trường về trạng thái đã thống nhất khi cần. Cải tiến: xác nhận sẵn cả hai trạng thái mã trước phiên sau. Hoàn tất để tổng hợp, bàn giao, rút kinh nghiệm; không tự là quyết định phát hành.
+<details>
+<summary>Đối chiếu khi chưa có mã</summary>
+
+Quay lại **chuẩn bị** để có mã giả lập thực sự hết hạn và xác nhận đúng trạng thái trước khi chạy. Điều kiện, cách kiểm và 200.000 ₫ vẫn có căn cứ theo AC-02 v1. Chạy G10 được trong lúc người khác chuẩn bị mã. Chưa chạy ca hết hạn thì không ghi Fail; nhưng cũng không dùng số tiền của lượt G10 làm bằng chứng thay nó.
+
+</details>
+
+<details>
+<summary>Đối chiếu khi quy tắc đổi</summary>
+
+Quay lại **phân tích** căn cứ đã đổi và xem điều kiện nào bị ảnh hưởng. Trong **thiết kế**, tính 15% của 200.000 ₫ là 30.000 ₫; kỳ vọng mới **170.000 ₫**. Sau đó chuẩn bị dữ liệu, xác nhận bản chạy áp dụng v2 và lấy bằng chứng ở lượt mới. Chỉ nạp mã khác mà giữ kỳ vọng 180.000 ₫ sẽ so với sai quy tắc. Nếu chỉ AC-01 đổi, ca hết hạn vẫn dùng AC-02 v1. Giữ hồ sơ v1 theo đúng kỳ vọng và kết quả quan sát của lượt cũ; không đổi nó thành kết quả v2.
+
+</details>
+
+**Test monitoring** (theo dõi kiểm thử) so điều đang diễn ra với kế hoạch: định chạy hai ca nhưng mới đủ dữ liệu cho G10. **Test control** (điều chỉnh kiểm thử) đổi công việc để bám mục tiêu: chạy G10 trước, giao một người chuẩn bị mã hết hạn song song. Hai việc thuộc một nhóm hoạt động, nhưng câu “thiếu mã” là nhận định về tình hình, còn câu “chạy G10 trước” là quyết định thay đổi.
+
+### Từ lượt chạy đến lời bàn giao
+
+**Test execution** (thực thi kiểm thử) là chạy ca, so thực tế với kỳ vọng và lưu kết quả. Ở phiên B24 theo v1, đội kiểm lại cấu hình ca, mở giỏ sạch, áp G10 còn hiệu lực rồi đọc tổng. Quan sát **190.000 ₫**, cao hơn **10.000 ₫** so với 180.000 ₫. Đó là một lượt không đạt. Có thể báo sai lệch và giữ bằng chứng trước khi biết nguyên nhân; không gán nguyên nhân chỉ từ con số.
+
+| Phiên B24 theo v1       |   Kỳ vọng |  Quan sát | Kết quả                  |
+| ----------------------- | --------: | --------: | ------------------------ |
+| AC-01, G10 còn hiệu lực | 180.000 ₫ | 190.000 ₫ | Không đạt (Fail)         |
+| AC-02, mã hết hạn       | 200.000 ₫ |  Không có | Chưa chạy: thiếu dữ liệu |
+
+Thực thi có thể thủ công, theo cặp hoặc tự động. Cách chạy nào cũng cần để người đọc biết phép kiểm nào đã được thực hiện thật, trên bản nào và đang so với quy tắc nào.
 
 ### Lời bàn giao để người sau biết làm gì
 
-> **Phiên B24 · mục tiêu:** kiểm giỏ 200.000 ₫ với hai trạng thái mã. Ca G10 hợp lệ đã chạy: AC-01 v1 mong đợi 180.000 ₫, ghi 190.000 ₫. Ca hết hạn theo AC-02 v1 mong đợi 200.000 ₫, chưa chạy vì thiếu dữ liệu. Người chuẩn bị dữ liệu tạo mã có trạng thái hết hạn đã xác nhận; người chạy dựng lại giỏ sạch 200.000 ₫, không phí, thuế hoặc ưu đãi khác, rồi bổ sung kết quả thực tế của lượt mới. Gửi hồ sơ sai lệch G10 cho người điều tra, không chờ ca kia.
-
-Đọc mỗi dòng theo quyết định nó hỗ trợ. Có mã hết hạn rồi thì hoàn tất chuẩn bị và chạy ca đã thiết kế; có tỷ lệ mới có hiệu lực thì xác nhận phiên bản yêu cầu và tính lại kỳ vọng: với 15% trên 200.000 ₫, còn **170.000 ₫**. Không ghi con số này vào lượt theo v1. Hai việc đều có thể xảy ra trước phiên sau, nhưng chỉ một việc đòi quay lại phân tích và thiết kế.
+**Test completion** (hoàn tất kiểm thử) tổng hợp ở một mốc. Đội báo sai lệch G10 để điều tra, nêu rõ chưa có bằng chứng về mã hết hạn và giao việc chuẩn bị dữ liệu để chạy bù. Lưu ca có thể dùng lại và hồ sơ v1; trả môi trường về trạng thái đã thống nhất nếu cần. Bài học cho phiên sau là xác nhận trước cả hai trạng thái mã. Hoàn tất phiên không đồng nghĩa giải hết rủi ro hay phê duyệt phát hành.
 
 ## Vì sao đội khác có thể làm khác?
 
-Một môi trường dùng chung và khung giờ tạo dữ liệu ngắn buộc chia phiên, ưu tiên hành vi thu tiền và báo rõ phần hoãn. Hai màn đồng bộ theo thời gian đòi thiết kế bằng chứng có build/mốc ở cả hai; một ảnh tổng chưa đủ. Công cụ có hậu quả lớn khi sai có thể cần kiểm sâu và giữ liên kết tiêu chí–lượt chạy; tính năng nội bộ ít rủi ro có thể chỉ cần ghi nhận gọn.
+### Trước khi đo, chọn điều cần làm rõ
 
-Nếu nghiệp vụ cần biết luồng nào còn nguy cơ thu sai, “1 fail, 1 chưa chạy” phải kèm quy tắc áp dụng và phần bằng chứng còn thiếu. Kỹ năng và thời gian ảnh hưởng cách chia việc; quy định, SDLC và công cụ ảnh hưởng cách lưu phiên bản, độ chi tiết và nhịp báo cáo. Không đòi mỗi nhóm hoạt động tạo một tài liệu.
+Đội trực hỗ trợ thử một công cụ đổi ca. Người điều phối lưu đề nghị đổi ca trên màn quản lý; đội trực có màn riêng để nhận thông báo. Yêu cầu hiện chỉ ghi: “Báo ngay khi đổi ca”. Nhóm đã định dùng môi trường chung lúc 14:00, nhưng lịch cho thấy đội khác đã đặt khung 14:00–14:30. Nhóm quyết định chuyển lượt chạy sang 15:00.
 
-Ở app đổi ca, “báo ngay” chưa nêu ai nhận và bao lâu. Phân tích làm rõ người nhận và khoảng thời gian với nghiệp vụ; thiết kế chọn thao tác, điểm bắt đầu và nơi quan sát. Chuẩn bị dữ liệu/lịch rồi chạy theo tiêu chí đã thống nhất. Nếu trùng lịch sử dụng môi trường, ghi nhận xung đột là theo dõi; dời phiên là điều chỉnh. Không kết luận “trễ” nếu chưa có mốc đo.
+Trước khi mở phần đối chiếu, hãy viết ba câu cần hỏi nghiệp vụ để “báo ngay” trở thành điều có thể kiểm. Sau khi có câu trả lời, em sẽ theo dõi sự kiện nào trên màn quản lý và quan sát gì trên màn của người nhận? Trong hai thông tin về lịch môi trường, thông tin nào là **ghi nhận khác kế hoạch**, thông tin nào là **quyết định thay việc**?
+
+<details>
+<summary>Đối chiếu cách kiểm thông báo đổi ca</summary>
+
+Hỏi **ai** phải được báo, **tính từ sự kiện nào**, và **muộn nhất bao lâu**. “Ngay” chưa tự chọn người nhận hay thời hạn; nút Lưu được bấm cũng chưa đồng nghĩa việc đổi ca đã được lưu thành công. Nếu nghiệp vụ xác nhận thông báo cho người trực nhận ca mới, trong vòng 60 giây sau khi lưu thành công, đó mới là kỳ vọng của ví dụ này.
+
+Trên đúng bản chạy, chuẩn bị một lượt đổi ca giả lập mà em nhận diện được trên cả hai màn. Ghi mốc lưu thành công ở màn quản lý, xem màn của đúng người nhận và ghi khi thông báo cho **chính lượt đổi đó** thực sự hiện. So hai mốc với hạn đã thống nhất. Thấy nút báo lưu thành công không chứng minh bên nhận đã được báo; thông báo của lượt đổi khác cũng không dùng thay bằng chứng này.
+
+Thấy khung 14:00–14:30 đã bị đặt là **theo dõi**; chuyển lượt của đội sang 15:00 là **điều chỉnh**. Đổi lịch không làm phép kiểm đổi ca đạt hay không đạt. Trong lúc chờ, vẫn có thể làm rõ yêu cầu và chuẩn bị ca nếu hai việc đó không cần môi trường chung.
+
+</details>
+
+Bối cảnh không chỉ đổi giờ chạy. Nó còn đổi phần cần quan sát và lượng bằng chứng phải giữ:
+
+| Bối cảnh                                                                          | Điều chỉnh có lý do                                                                                                                        |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Môi trường dùng chung, cửa sổ tạo dữ liệu ngắn                                    | Chia phiên, ưu tiên ca hậu quả lớn và báo phần nào phải hoãn. Thấy trùng lịch là theo dõi; chuyển phiên là điều chỉnh.                     |
+| Hai màn hình của hai phần hệ thống cùng góp vào một kết quả                       | Thiết kế cách mở đúng bản ở mỗi đầu, tìm cùng bản ghi và quan sát từ mốc thao tác. Một ảnh ở đầu cuối không mô tả cả quá trình.            |
+| Nghiệp vụ cần điều tra người phụ trách tại một mốc; sai có thể gián đoạn vận hành | Dành lượt kiểm tình huống đổi người, giữ bản chạy, dữ liệu, tiêu chí và mốc. Thay đổi nội bộ có hậu quả thấp hơn có thể dùng ghi nhận gọn. |
+
+Kỹ năng và người có mặt quyết định cách chia việc và mức tự động hóa phù hợp. Công cụ, thời gian, nguồn lực và kiến trúc giới hạn cách quan sát. Nhu cầu người nhận báo cáo, nghĩa vụ và quy định nội bộ ảnh hưởng độ chi tiết, thời điểm lưu và nhịp báo cáo. Đội phát triển theo nhịp nào thì chọn mốc tổng hợp phù hợp nhịp đó; không phải mỗi nhóm việc cần một tài liệu riêng.
+
+### Chọn bằng chứng cho mốc thời gian đã rõ
+
+Xét một ví dụ khác: luồng bán hàng sang kho quy định thông báo cho một bản ghi xuất hiện trong vòng 120 giây, tính cả đúng giây thứ 120. Lần này quy tắc đã rõ. Trước lượt, màn kho trên đúng bản chạy chưa có thông báo cho bản ghi `DH-18`. Lấy **t₀** là lúc lưu `DH-18` thành công trên đúng bản chạy phía bán hàng, không phải lúc bấm Lưu. Ở phía kho cần nhìn thông báo của chính `DH-18`; thông báo của đơn khác không trả lời câu hỏi.
+
+| Bằng chứng về đúng bản ghi                                                        | Cho phép kết luận                                                                                                                                         |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Theo dõi đầy đủ từ t₀ đến +64 giây; trước đó chưa hiện, +64 giây là lần đầu hiện. | Lần đầu tại +64 giây, đạt điều kiện thời gian. Không cần theo dõi đến +120 giây chỉ để xác định lần đầu này.                                              |
+| Theo dõi đầy đủ từ t₀ qua đúng +120 giây, không thấy thông báo.                   | Không xuất hiện trong khoảng yêu cầu, kể cả đúng hạn. Nếu lần đầu hiện ngay +120 giây thì vẫn đạt tiêu chí đã chốt.                                       |
+| Chỉ có một ảnh của màn kho tại +120 giây.                                         | Chỉ biết ảnh cho thấy gì tại mốc đó. Dù có hay không có thông báo trong ảnh, không biết lần đầu là lúc nào hoặc có từng hiện rồi biến mất trước đó không. |
+
+Nếu ảnh tại +120 giây cho thấy đúng thông báo của lượt lưu này và đã xác thực được bản ghi, mốc chụp và sự kiện kích hoạt, có thể nói **đã quan sát thấy thông báo vào hạn**. Từ ảnh đó chỉ biết thông báo đang hiện tại mốc +120 giây; không xác định được nó xuất hiện lần đầu lúc nào, hoặc có phải lần đầu là đúng mốc +120 giây hay không. Nếu ảnh không có thông báo, cũng không biết thông báo có từng hiện sớm hơn hay không.
+
+Bản ghi sự kiện đầy đủ, đáng tin về **lúc thông báo hiện ở kho** có thể thay theo dõi liên tục. Nhật ký chỉ nói “đã gửi”, hoặc quan sát đứt quãng không loại được thông báo thoáng hiện, không đủ để nói lần xuất hiện đầu tiên hay sự vắng mặt trong cả khoảng.
 
 <LearningBlock kind="takeaways" locale="vi" id="f01-05-takeaways">
 
-- Lập kế hoạch chọn đích.
-- Phân tích chọn kiểm gì; thiết kế chọn cách kiểm/kỳ vọng; chuẩn bị làm phép kiểm chạy được; thực thi tạo bằng chứng.
-- Theo dõi và điều chỉnh xuyên suốt; hoàn tất báo rõ kết quả, việc còn mở và bài học.
-- Bài sau dùng sản phẩm công việc để đọc ngược một kết quả về tiêu chí ban đầu.
+- Lập kế hoạch chọn đích; phân tích chọn điều cần kiểm; thiết kế xác định cách kiểm và kỳ vọng; chuẩn bị làm cho ca chạy được; thực thi mới tạo bằng chứng.
+- Theo dõi nhận ra lệch, điều chỉnh thay công việc. Dữ liệu thiếu không giống căn cứ đổi; chạy mới với căn cứ mới, giữ nguyên lịch sử cũ.
+- Hoàn tất diễn giải kết quả, phần còn mở và bài học. Bài sau sẽ đọc ngược hồ sơ từ quan sát về ca và tiêu chí đứng sau nó.
 
 </LearningBlock>

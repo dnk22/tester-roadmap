@@ -29,7 +29,11 @@ references:
     verifiedAt: "2026-12-20"
 ---
 
+import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import b24CausalChain from "../../../../../assets/learning/foundation/f01/b24-causal-chain.svg?url&no-inline";
+
+Một giỏ hàng hiện nhiều hơn kỳ vọng 10.000 ₫. Bạn có thể báo sai lệch ngay khi đủ căn cứ để so; muốn nói sai ở đâu hoặc vì sao thì cần bằng chứng khác. Hãy đọc hồ sơ theo thứ tự thông tin đến tay người kiểm.
 
 <LearningBlock kind="objectives" locale="vi" id="f01-03-objectives">
 
@@ -41,56 +45,115 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## Hồ sơ lúc kiểm thử: có khoản chênh, chưa biết nguyên nhân
 
-Bạn kiểm giỏ giả lập trên **build B24**. Tiêu chí `AC-01 v1`: tiền hàng **200.000 ₫**, mã **G10** hợp lệ giảm **10%**, không phí, thuế hay ưu đãi khác. Mở giỏ, nhập G10, quan sát tổng.
+Bạn được giao kiểm giỏ hàng trên **build B24**, tức bản phần mềm cụ thể mang mã B24. `AC-01 v1` là tiêu chí chấp nhận đã thống nhất cho mã G10 còn hiệu lực. Hồ sơ hiện có là lượt **RUN-01**.
 
-- **Kết quả mong đợi (expected result):** giảm 20.000, tổng **180.000 ₫**.
-- **Kết quả thực tế (actual result):** B24 hiện **190.000 ₫**, cao hơn **10.000 ₫**.
+| Trường trong hồ sơ                     | Dữ kiện có lúc kiểm                                                                  |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| Căn cứ và thiết lập                    | AC-01 v1: G10 hợp lệ giảm 10%; tiền hàng 200.000 ₫; không phí, thuế hay ưu đãi khác. |
+| Thao tác                               | Mở đúng giỏ, nhập G10, quan sát tổng hiển thị.                                       |
+| **Kết quả mong đợi (expected result)** | Giảm 10% của 200.000 ₫ = 20.000 ₫; tổng **180.000 ₫**.                               |
+| **Kết quả thực tế (actual result)**    | Màn hình hiện **190.000 ₫**, cao hơn kỳ vọng **10.000 ₫**.                           |
 
-Kỳ vọng đến từ quy tắc đã thống nhất, không từ màn hình hay tên G10. Trong điều kiện đã nêu, đây là **sự cố khi chạy (failure)**: phần mềm không đáp ứng hành vi quy định. Failure không đòi ứng dụng sập; con số sai là đủ. Từ 190.000 tính ngược thấy mức giảm quan sát phù hợp 5%. Kết quả khớp không có nghĩa đã biết hệ thống áp dụng gì. Có thể báo “B24, AC-01 v1, G10 hợp lệ, giỏ 200.000: thấy 190.000, mong đợi 180.000, chưa rõ nguyên nhân”. Không quy người nhập sai trước điều tra.
+Kỳ vọng lấy từ phiên bản tiêu chí đang áp dụng, không lấy từ tên mã hoặc con số màn hình. **Sự cố lúc chạy (failure)** là hành vi của phần mềm không đáp ứng yêu cầu trong điều kiện phù hợp. Với một phép so hợp lệ, số sai đã đủ để ghi nhận failure; không cần ứng dụng sập. Điều đó cũng không có nghĩa khách đã trả khoản tiền đang hiển thị.
 
-## Hồ sơ điều tra: khi nào gọi tên từng mắt xích?
+### Hồ sơ điều tra: khi nào gọi tên từng mắt xích?
 
-Đội kiểm đúng cấu hình B24 và xác nhận G10 là 5%. Lượt đối chiếu kiểm soát chỉ đổi mức đó về 10%, giữ nguyên điều kiện còn lại, cho tổng 180.000. Hồ sơ chuẩn bị xác nhận người nhập đọc nhầm bảng nháp. Checklist trỏ bản nháp và không có bước nhận diện bản hiệu lực. Đây là **dữ kiện được cung cấp sau**, không phải điều suy từ màn hình.
+**Viết trước khi đọc hồ sơ điều tra.** Từ bảng trên, bạn báo gì cho đồng đội? Số 190.000 ₫ có đủ để khẳng định B24 lấy tỷ lệ 5% không? Hãy đề nghị một bằng chứng có thể phân biệt giữa “có lưu 5% ở đâu đó” và “lượt RUN-01 thật sự dùng 5%”.
 
-| Khái niệm                            | Dữ kiện B24                                                                                                                                                         |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Sai sót con người (error)**        | Đọc nhầm bảng nháp. “Error” ở đây không phải chữ trên thông báo ứng dụng.                                                                                           |
-| **Khiếm khuyết (defect; bug/fault)** | Cấu hình G10 5% trái AC-01 v1 10%. Lượt chỉ đổi một biến củng cố liên hệ với hành vi.                                                                               |
-| **Sự cố khi chạy (failure)**         | 190.000 thay vì 180.000 trong điều kiện G10 hợp lệ; quan sát được trước khi tìm thấy defect.                                                                        |
-| **Nguyên nhân gốc (root cause)**     | Checklist dẫn nháp, thiếu bước nhận diện quy tắc đang có hiệu lực, tạo điều kiện dùng nhầm. Đây là yếu tố đã có căn cứ, không nói là toàn bộ nguyên nhân có thể có. |
+<details>
+<summary>Xem dữ kiện điều tra</summary>
 
-Cách làm **có thể** tạo cơ hội cho sai sót, đưa defect vào yêu cầu/thiết kế/code/cấu hình/testware; khi đủ điều kiện, defect **có thể** biểu hiện thành failure. Giỏ không mã hiện đúng 200.000 không chạm cấu hình G10 và không chứng minh nó đúng. Sửa 5% thành 10% có thể xử lý kết quả sai; nếu không sửa quy trình nhận diện quy tắc, lần sau có thể lặp. Đọc ngược từ một failure không tự xác định defect ở đâu hay vì sao nó được đưa vào.
+Có thể báo: “B24/RUN-01, AC-01 v1, giỏ 200.000 ₫, G10 hợp lệ, không khoản khác. Kỳ vọng 180.000 ₫, thấy 190.000 ₫ sau khi áp mã. Chưa rõ nguyên nhân.” Tính ngược từ 190.000 ₫ chỉ ra mức giảm **tương đương** 5%. Một khoản giảm cố định 10.000 ₫ hoặc việc hiện tổng từ lượt trước cũng có thể cho cùng số. Hãy tìm bản ghi tính tiền khớp đúng build, giỏ và lượt, nếu đội có hồ sơ được phép xem.
 
-Mâu thuẫn giữa hai điều khoản chính thức là defect trong tài liệu, có thể tìm khi chưa chạy. Môi trường cũng có thể góp phần gây failure. Ví dụ giả lập: tra cứu vé phải có kết quả trong tối đa **5 giây**, kể cả với độ trễ mạng thử **200 mili giây**. Cùng build, dữ liệu và thao tác, lượt mạng thông thường mất **2 giây**, còn lượt ở đúng độ trễ 200 mili giây mất **7 giây**. Lượt 7 giây vi phạm yêu cầu trong điều kiện hợp lệ; chưa xác định khiếm khuyết ở đâu hay nguyên nhân chính xác. Nếu chưa rõ build hoặc kết quả mong đợi, hay điều kiện nằm ngoài phạm vi tiêu chí, ghi điểm bất thường và làm rõ trước khi kết luận.
+| Dữ kiện có thêm                                                                                                                     | Nó cho phép nói gì?                                                                                                                                               |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tìm thấy một dòng cấu hình G10 = **5%**.                                                                                            | Dòng này chứa 5%. Đứng riêng, nó chưa chỉ ra RUN-01 đã đọc hay dùng dòng đó.                                                                                      |
+| Bản ghi tính tiền **gắn đúng B24/RUN-01** ghi G10 lấy **5% từ chính dòng cấu hình đó**, giảm 10.000 ₫ trên giỏ 200.000 ₫.           | Có căn cứ nói tỷ lệ 5% sai với AC-01 v1 đã được dùng trong lượt gặp sai lệch. Đây không phải suy ngược chỉ từ tổng tiền.                                          |
+| Trên B24, giữ nguyên giỏ, mã và điều kiện còn lại; chỉ đổi tỷ lệ từ 5% sang 10%. Tổng trong lượt đối chiếu là **180.000 ₫**.        | Tổng thay đổi theo dự kiến khi đổi đúng một yếu tố, củng cố liên hệ trong ca B24. Đây là lượt **điều tra**, chưa phải lượt xác nhận trên bản chứa sửa chính thức. |
+| Hồ sơ chuẩn bị xác nhận người nhập đã đọc nhầm bảng nháp. Checklist dẫn tới bảng nháp và không chỉ cách nhận diện bảng có hiệu lực. | Đây là bằng chứng riêng về sai sót khi chuẩn bị và điều kiện góp phần làm nó xảy ra. Bản ghi tính tiền không cho biết người nhập đã đọc bảng nào.                 |
 
-Tương tự, nếu yêu cầu phải báo khi mất kết nối mà phần mềm im lặng trong lượt thử đúng điều kiện, việc mất mạng không xóa sai khác đã quan sát. Nếu kiểm nhầm build hoặc đo ngoài phạm vi tiêu chí, số liệu chưa đủ để kết luận đối tượng cần kiểm có sai tiêu chí hay không.
+<Figure
+  caption="Hồ sơ giả lập B24: các mối liên hệ được làm rõ bằng những bằng chứng khác nhau."
+  image={{
+    src: b24CausalChain,
+    width: 416,
+    height: 506,
+    alt: "Checklist dẫn tới bảng nháp và thiếu cách nhận diện bản hiệu lực, tạo điều kiện đọc nhầm. Sai sót có thể để lại cấu hình G10 sai; khi lượt dùng cấu hình đó, RUN‑01 hiện 190.000 ₫ thay vì 180.000 ₫.",
+  }}
+/>
+
+| Mắt xích                                                        | Dữ kiện trong hồ sơ giả lập và quan hệ                                                                                                                          |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Nguyên nhân gốc (root cause)**, lý do nền góp phần tạo vấn đề | Checklist trỏ tới bảng nháp và thiếu bước nhận diện bản đang có hiệu lực. Cách làm này **tạo điều kiện** dùng nhầm; không chứng minh không còn yếu tố nào khác. |
+| **Sai sót của con người (error)**                               | Người nhập đọc nhầm bảng nháp. Sai sót đó **có thể đưa** một giá trị sai vào sản phẩm công việc; error ở đây không phải chữ trên thông báo ứng dụng.            |
+| **Khiếm khuyết (defect; cũng gọi bug hoặc fault)**              | Cấu hình G10 đặt 5% thay vì 10%. Khi lượt chạy **dùng** cấu hình lệch đó, khiếm khuyết có thể biểu hiện ra ngoài.                                               |
+| **Sự cố lúc chạy (failure)**                                    | Với G10 hợp lệ, RUN-01 hiện 190.000 ₫ thay vì 180.000 ₫. Bạn thấy sự cố này trước khi biết các mắt xích trước đó.                                               |
+
+Nếu giỏ không có mã và cũng không có khoản khác, kỳ vọng vẫn là **200.000 ₫**. Luồng đó không đọc cấu hình G10. Ngay cả nếu nó cho đúng tổng, kết quả ấy không bác bỏ khiếm khuyết của G10. Khi dùng G10 trên các giỏ khác, cùng một khiếm khuyết có thể tạo thêm sai lệch; không phải lượt chạy nào cũng chạm vào nó. Thay tỷ lệ sai có thể xử lý vấn đề trước mắt; đổi cách chỉ tới và kiểm bản hiệu lực xử lý yếu tố góp phần và giảm nguy cơ lặp lại.
+
+</details>
+
+## Bốn mắt xích, không suy ngược từ số tiền
+
+Khiếm khuyết có thể nằm trong yêu cầu, thiết kế, mã, cấu hình hoặc tài liệu dùng để kiểm. Hai điều khoản cùng có hiệu lực nhưng cho chỉ dẫn trái nhau đã là vấn đề có thể tìm qua review. Không cần chờ phần mềm chạy sai mới ghi nhận khiếm khuyết trong tài liệu.
+
+### Điều kiện mạng có thể là một phần của phép thử hợp lệ
+
+Giả sử tiêu chí tra cứu vé là có kết quả trong **tối đa 5 giây**, kể cả khi mô phỏng độ trễ mạng **200 mili giây**. Dùng cùng build, dữ liệu và thao tác trong hai lượt:
+
+| Điều kiện thử                           | Thời gian quan sát | Đối chiếu                               |
+| --------------------------------------- | ------------------ | --------------------------------------- |
+| Mạng thông thường                       | **2 giây**         | Không vượt 5 giây trong lượt này.       |
+| Đúng độ trễ 200 mili giây được quy định | **7 giây**         | Vượt 5 giây trong một điều kiện hợp lệ. |
+
+Môi trường có thể góp phần làm biểu hiện sự cố; lượt 7 giây không chỉ ra khiếm khuyết nằm đâu hay nguyên nhân chính xác. Tương tự, nếu yêu cầu phải báo mất kết nối và phần mềm im lặng trong đúng điều kiện thử, mất mạng không khiến sai lệch đó biến mất. Ngược lại, nếu build chưa xác định, dữ liệu không đủ điều kiện hoặc phép đo nằm ngoài tiêu chí, hãy ghi **điểm bất thường (anomaly)** và làm rõ trước. Không dùng một kỳ vọng không áp dụng cho lượt chạy để kết luận sản phẩm sai.
 
 ## Gỡ lỗi và hai câu hỏi sau sửa
 
-Kiểm thử đánh giá, làm lộ failure hoặc tìm defect trực tiếp. **Gỡ lỗi (debugging)** tìm và xử lý defect; với failure động thường gồm tái hiện, chẩn đoán và sửa. Nếu review đã thấy mâu thuẫn thì không cần chạy sai để tìm lại chính mâu thuẫn ấy. Người kiểm có thể giúp thu hoặc tái hiện và có thể sửa nếu phù hợp; phân biệt theo mục đích, không theo người.
+Kiểm thử đánh giá sản phẩm công việc: có thể chỉ ra khiếm khuyết trong review hoặc làm lộ sự cố khi chạy. **Gỡ lỗi (debugging)** tìm và xử lý khiếm khuyết; với sự cố khi chạy, thường cần tái hiện, chẩn đoán và sửa. Nếu review đã thấy hai điều khoản mâu thuẫn, đội không cần tái hiện trên bản chạy mới có thể sửa chỗ đó. Một người có thể tham gia cả hai việc; phân biệt theo mục đích, không theo người.
 
-- **Kiểm thử xác nhận (confirmation):** Vấn đề gốc hết chưa? Trên bản chứa sửa, lặp điều kiện G10 hợp lệ AC-01 v1, kỳ vọng 180.000 ₫.
-- **Kiểm thử hồi quy (regression):** Thay đổi gây ảnh hưởng phụ không? Kiểm AC-02 v1 mã hết hạn không giảm, và giỏ không mã/không giảm khác, đều kỳ vọng 200.000 ₫.
+Giả sử nhóm đã tạo một bản **thực sự chứa sửa** cho B24. Bạn có hồ sơ RUN-01 và một lượt đối chiếu đổi tỷ lệ trên B24 cũ. Hãy chọn ca nào để trả lời “vấn đề gốc hết chưa?”, ca nào để trả lời “thay đổi có làm hỏng hành vi liên quan không?”. Ghi rõ bản dùng và tổng mong đợi. Chỉ mở đối chiếu sau khi đã chọn.
 
-Lượt đối chiếu một biến dùng để điều tra không thay chạy xác nhận trên bản thực sự chứa sửa; G10 đạt không chứng minh ca hết hạn hay ca không mã đạt.
+<details>
+<summary>Đối chiếu kế hoạch kiểm sau sửa</summary>
+
+| Câu hỏi                                                | Việc kiểm và kết quả cần phân biệt                                                                                                                                   |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tỷ lệ G10 có liên quan thế nào đến tổng sai?           | Đã có lượt điều tra trên B24: chỉ đổi 5% thành 10%, thấy 180.000 ₫. Không tính thành đã chạy trên bản chứa sửa.                                                      |
+| Sự cố gốc đã hết trên bản chứa sửa chưa?               | **Kiểm thử xác nhận (confirmation testing):** ghi đúng phiên bản có sửa, lặp ca gốc AC-01 v1 với G10 hợp lệ, giỏ 200.000 ₫, không khoản khác; kỳ vọng **180.000 ₫**. |
+| Thay đổi có ảnh hưởng phụ tới hành vi liên quan không? | **Kiểm thử hồi quy (regression testing):** trên bản có sửa, kiểm mã hết hạn theo AC-02 v1 và giỏ không mã, không khoản khác. Mỗi ca kỳ vọng **200.000 ₫**.           |
+
+Hai dòng sau là **kế hoạch**, chưa có kết quả thực tế. Nếu lượt G10 trên bản chứa sửa cho 180.000 ₫, nó trả lời về vấn đề gốc trong ca đã chạy, không chứng minh mã hết hạn hay giỏ không mã đã đạt. Kỳ vọng 180.000 ₫ thuộc AC-01 **v1**; khi tiêu chí thực sự đổi sang v2 giảm 15%, kỳ vọng mới là 170.000 ₫ trên cùng giỏ, không viết lại lịch sử B24/v1.
+
+</details>
 
 ### Khi ảnh chụp đến trước hạn
 
-Nếu yêu cầu cho hệ thống tối đa 2 phút để đồng bộ, ảnh ở giây 20 chỉ cho biết bản ghi chưa hiện tại thời điểm chụp. Lấy thêm bằng chứng đến hết hạn trong điều kiện hợp lệ thay vì dùng ảnh đó làm kết luận.
+Một app điểm danh quy định: sau khi cập nhật thành công, bản ghi **đủ điều kiện** phải xuất hiện trên bảng tổng hợp trong 2 phút. Một ảnh ở giây 20 chỉ nói chưa thấy bản ghi khi chụp; chưa hết hạn.
 
 ### Tập bàn giao khi hai lượt chưa so được
 
-Một app điểm danh có tiêu chí: sau cập nhật thành công, bản ghi **đủ điều kiện** phải có trên bảng tổng hợp trong 2 phút. Nhật ký ở bảng tổng hợp ghi đủ cửa sổ: **build B31** hiện bản ghi P01 sau 40 giây; **B32** không hiện bản ghi P02 trong 120 giây. P01 đủ điều kiện, nhưng hồ sơ chưa ghi P02 có đủ điều kiện hay không. Một đồng đội kết luận “B32 làm hỏng đồng bộ”.
+Hồ sơ tổng hợp dưới đây có nhật ký cho cả cửa sổ quan sát:
 
-1. Viết lời bàn giao ghi rõ quan sát của từng lượt, không lấy kết quả P01 làm kỳ vọng đã được xác nhận cho P02.
-2. Chọn bước kiểm có khả năng phân biệt: xác nhận điều kiện của P02 lúc cập nhật, rồi dùng hai bản ghi tương đương và đủ điều kiện trên hai build. Ở cả hai lượt, xác nhận cập nhật thành công và ghi mốc đó làm điểm bắt đầu tính 120 giây. Giữ cùng thao tác và nơi quan sát; ghi thời điểm xuất hiện hoặc chưa thấy khi hết hạn.
-3. Nêu bằng chứng có thể đổi kết luận: nếu B32 cập nhật thành công bản ghi đủ điều kiện nhưng không hiện trong đủ 120 giây tiếp theo, có căn cứ báo lệch tiêu chí trong lượt đó. Nếu cập nhật thất bại hoặc chưa rõ đã thành công chưa, ghi quan sát riêng, không kết luận theo tiêu chí đồng bộ này. Nếu B31 hiện với mẫu đối chiếu tương đương, có thêm lý do khoanh vùng theo khác biệt giữa hai build, nhưng chưa biết cơ chế gây sai. Lượt đối chiếu để điều tra không phải lượt xác nhận trên bản đã sửa.
+| Lượt          | Quan sát và điều kiện đã biết                                                    |
+| ------------- | -------------------------------------------------------------------------------- |
+| **B31 / P01** | P01 đủ điều kiện; nhật ký ghi xuất hiện sau 40 giây tính từ cập nhật thành công. |
+| **B32 / P02** | Không thấy P02 trong 120 giây; hồ sơ chưa ghi P02 có đủ điều kiện hay không.     |
 
-Quay lại B24: người nhận hồ sơ cần phân biệt **lượt phát hiện 190.000 ₫**, **lượt đổi một biến để điều tra** và **lượt kiểm trên bản chứa sửa**. Ba lượt trả lời ba câu hỏi khác nhau; đừng ghi kết quả của lượt trước như thể đã chạy lượt kế tiếp.
+Đồng đội nói “B32 làm hỏng đồng bộ”. Viết lại điều có thể bàn giao từ hai lượt. Chọn bằng chứng tiếp theo có thể phân biệt lỗi hành vi với việc hai lượt không cùng điều kiện.
+
+<details>
+<summary>Đối chiếu hồ sơ P01 và P02</summary>
+
+P01 xuất hiện sau 40 giây trong lượt B31; P02 không xuất hiện trong cửa sổ được ghi ở B32, nhưng chưa rõ có đủ điều kiện. Kiểm điều kiện của P02 và mốc cập nhật thực sự thành công trước. Khi đối chiếu hai build, dùng hai bản ghi tương đương đều đủ điều kiện, cùng thao tác và nơi quan sát; lấy mốc cập nhật thành công của mỗi lượt để tính thời gian. Ghi thời điểm xuất hiện nếu thấy, hoặc bằng chứng không thấy từ mốc đó đến **hết 120 giây** nếu không thấy.
+
+Nếu B32 không đưa bản ghi đủ điều kiện lên trong toàn bộ cửa sổ hợp lệ, có căn cứ báo không đạt yêu cầu ở lượt đó. Nếu cập nhật thất bại hoặc chưa xác minh thành công, ghi điều quan sát riêng chứ không dùng tiêu chí này để kết luận. Một lượt B31 cùng điều kiện có thể giúp khoanh vùng khác biệt theo build, không xác minh nguyên nhân, và không phải lượt xác nhận bản chứa sửa.
+
+</details>
 
 <LearningBlock kind="takeaways" locale="vi" id="f01-03-takeaways">
 
-- Tách điều đã quan sát, giả thuyết phù hợp với quan sát và nguyên nhân đã được xác minh bằng dữ kiện bổ sung. Có thể ghi nhận failure trong điều kiện hợp lệ mà chưa biết nguyên nhân.
-- Sau bản sửa, kiểm thử xác nhận xem vấn đề ban đầu đã hết chưa; kiểm thử hồi quy tìm tác động phụ trong phạm vi liên quan.
+- Ghi đúng điều đã thấy, điều đang giả thuyết và điều đã được xác minh. Có thể báo failure khi đúng điều kiện dù chưa biết nơi sai hoặc nguyên nhân.
+- Đừng nhập chung lượt phát hiện, lượt đối chiếu điều tra và lượt kiểm bản chứa sửa. Sau sửa, xác nhận kiểm vấn đề gốc; hồi quy kiểm hành vi liên quan. Các bài về hoạt động kiểm thử và truy vết sẽ dùng hồ sơ B24 để cho thấy cách giữ những bằng chứng đó riêng nhau.
 
 </LearningBlock>

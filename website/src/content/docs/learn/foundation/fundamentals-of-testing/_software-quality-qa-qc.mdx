@@ -31,53 +31,105 @@ references:
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
-Trong một lượt kiểm trên ứng dụng đặt lịch, người dùng chọn 09:00. Từ lúc bấm xác nhận đến khi thấy thông báo “Đã đặt lịch” mất 8 giây. Khi mở lại chi tiết đúng mã lịch, bản ghi vẫn hiển thị 09:00. Đội đã thống nhất: trong môi trường kiểm thử và điều kiện mạng quy định, khoảng thời gian từ khi bấm xác nhận đến khi thấy thông báo phải **không quá 3 giây**. Đúng 3,0 giây vẫn đạt tiêu chí thời gian. Lượt này lưu đúng giờ nhưng phản hồi chậm; nếu chỉ ghi “Đặt lịch: đạt”, báo cáo sẽ che mất điều thứ hai.
+Một lượt đặt lịch có thể lưu đúng giờ mà vẫn khiến người đặt chờ quá lâu. Hai điều đó không phủ định nhau: chúng là hai câu hỏi khác nhau về chất lượng. Khi thấy vấn đề ở bản chạy, đội cũng cần phân biệt đo lại kết quả với sửa sản phẩm hoặc cải tiến quy trình.
 
 <LearningBlock kind="objectives" locale="vi" id="f01-02-objectives">
 
-- Giải thích vì sao làm đúng chức năng chưa đủ để kết luận về chất lượng phần mềm.
-- Nhận diện testing là một hoạt động quan trọng của QC và phân biệt QA với việc đánh giá một sản phẩm công việc cụ thể.
-- Phân biệt đánh giá, sửa đối tượng và cải tiến cách làm bằng mục đích, không dựa vào chức danh.
+- Giải thích vì sao đạt yêu cầu chức năng chưa đủ để kết luận về chất lượng phần mềm.
+- Nhận ra testing là một hoạt động quan trọng của QC và phân biệt QA với đánh giá một sản phẩm công việc cụ thể.
+- Phân loại việc đánh giá, sửa đối tượng và cải tiến cách làm theo mục đích, không theo chức danh.
 
 </LearningBlock>
 
 ## Chất lượng không chỉ là làm đúng chức năng
 
-**Chất lượng (quality)** nói đến mức độ đáp ứng các yêu cầu và nhu cầu có liên quan. Với phần mềm đặt lịch, lưu giờ người dùng đã chọn là một mặt; phản hồi đủ nhanh trong điều kiện đã nêu là mặt khác. Giao diện cũng có thể khó dùng nếu người dùng không phân biệt được “đang lưu” với “đã đặt xong”. Và nếu cùng thao tác trong cùng điều kiện khi được khi không, có lý do để xem xét độ tin cậy. Một mặt đạt không nói thay cho mặt khác. Ngược lại, quan sát 8 giây ở lượt trên chỉ cho thấy ngưỡng tối đa 3 giây không đạt **trong lượt đó**. Nó không cho biết lượt nào cũng chậm, phần nào gây chậm hay giao diện có dễ dùng hay không.
+**Chất lượng (quality)** là mức độ sản phẩm đáp ứng các yêu cầu và nhu cầu liên quan. Hãy xét một lượt kiểm giả lập trên bản ứng dụng đặt lịch mà đội được giao đánh giá. Đội đã thống nhất hai tiêu chí trước khi chạy. Tiêu chí thời gian áp dụng trong môi trường kiểm thử và điều kiện mạng quy định; dấu “không quá” tính cả giá trị đúng bằng ngưỡng.
 
-Khi ghi kết quả, hãy giữ nguyên câu hỏi mà bằng chứng trả lời. “Mở lại chi tiết đúng mã lịch, vẫn thấy 09:00” là bằng chứng cho phần chức năng, không chỉ là tin vào thông báo thành công. “Hiện xác nhận sau 8 giây, so với ngưỡng không quá 3 giây trong điều kiện đã thống nhất” trả lời phần thời gian. Nhờ tách hai tiêu chí, người đọc biết chính xác phần nào cần chú ý thay vì phải diễn giải một nhãn đạt hoặc không đạt cho cả tính năng.
+| Tiêu chí                                                     | Cách kiểm                                                                                     | Kết quả và đối chiếu                                                                                    |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Lưu đúng giờ đã chọn: **09:00**.                             | Đặt 09:00 rồi mở lại chi tiết **đúng mã lịch** của lượt vừa đặt.                              | Chi tiết vẫn là **09:00**. Đạt tiêu chí chức năng trong lượt này.                                       |
+| Hiện “Đã đặt lịch” **không quá 3 giây** từ khi bấm xác nhận. | Trong điều kiện mạng và môi trường đã quy định, đo từ cú bấm xác nhận đến lúc thấy thông báo. | **8 giây**, lớn hơn 3 giây. Không đạt tiêu chí thời gian trong lượt này. Đúng **3,0 giây** thì vẫn đạt. |
+
+Mở lại đúng mã cho bằng chứng giờ đã lưu; chỉ nhìn thông báo “Đã đặt lịch” không cho biết chi tiết còn đúng không. Ngược lại, giờ lưu đúng không nói người dùng đã chờ bao lâu. Viết mỗi kết quả cùng tiêu chí và điều kiện của nó để người nhận không dùng một chữ “đạt” cho cả hai.
+
+Có những câu hỏi chất lượng khác: người dùng có phân biệt được “đang lưu” với “đã đặt xong” không? Thao tác có hoạt động ổn định qua các lượt trong điều kiện cần xét không? Một lượt 8 giây không cho biết giao diện dễ dùng thế nào, mọi lượt có chậm không hay phần nào gây chậm. Muốn trả lời câu hỏi khác, cần bằng chứng phù hợp với câu hỏi đó.
+
+**Tự ghi kết quả:** Nếu biên bản hiện có chỉ ghi “Đặt lịch: đạt”, hãy viết lại thành hai dòng và thêm một câu hỏi chưa trả lời được.
+
+<details>
+<summary>Đối chiếu hai dòng kết quả</summary>
+
+“Đúng mã lịch của lượt thử hiển thị 09:00 khi mở lại. Xác nhận hiện sau 8 giây kể từ thao tác bấm, vượt ngưỡng tối đa 3 giây trong điều kiện đã định.” Ví dụ về điều chưa biết: hiện chưa rõ sự chậm trễ có lặp lại hay do phần xử lý nào. Một số đo cho thấy một lần vi phạm, không cho biết tần suất hoặc nguyên nhân.
+
+</details>
 
 ## Đánh giá một sản phẩm công việc, hay cải tiến cách làm?
 
-**Kiểm soát chất lượng (Quality Control, QC)** hướng vào sản phẩm công việc cụ thể: xem nó đáp ứng được gì và có vấn đề gì cần xử lý. Đo thời gian xác nhận trên bản chạy là kiểm thử và thuộc QC. Xem xét một yêu cầu để tìm chỗ thiếu hoặc mâu thuẫn cũng có thể là kiểm thử tĩnh và thuộc QC, dù chưa có dòng mã nào. Testing là một hoạt động quan trọng của QC; QC không chỉ có testing.
+**Kiểm soát chất lượng (Quality Control, QC)** hướng vào một sản phẩm công việc cụ thể: xem nó đáp ứng tiêu chí nào và có vấn đề gì. Kiểm thử là một hoạt động quan trọng của QC, nhưng QC không chỉ gồm kiểm thử. Đối tượng có thể là bản đang chạy hoặc tài liệu yêu cầu trước khi có mã.
 
-**Đảm bảo chất lượng (Quality Assurance, QA)** chủ yếu hướng vào cách đội làm việc, cả khi phát triển lẫn khi kiểm thử. Mục đích là tạo và cải tiến cách làm có thể lặp lại để giảm khả năng các vấn đề tương tự xuất hiện. Với cùng chuyện thời gian phản hồi, hãy theo dõi bốn việc có thể phát sinh:
+**Đảm bảo chất lượng (Quality Assurance, QA)** chủ yếu hướng vào cách đội phát triển và kiểm thử. Đội thiết lập, theo dõi hoặc cải tiến cách làm có thể lặp lại để giảm khả năng vấn đề xuất hiện. Một hành động sửa một yêu cầu hoặc sửa bản chạy cụ thể cũng không giống đánh giá hay đổi quy trình: trước hết nó thay đổi một đối tượng.
 
-**Đo bản chạy:** Đo thời gian hiển thị xác nhận trên bản đặt lịch. Đánh giá hành vi của bản đang chạy với ngưỡng đã có. **Phân loại:** Kiểm thử động, thuộc QC.
+### Đánh giá đối tượng, sửa đối tượng, hay đổi cách làm?
 
-**Review một story:** Đọc một story khác (mô tả ngắn nhu cầu người dùng) và nêu rằng story chưa cho biết phải phản hồi nhanh đến mức nào. Đánh giá một yêu cầu cụ thể. Chưa có ngưỡng thì không lấy 3 giây từ story đặt lịch áp sang. **Phân loại:** Kiểm thử tĩnh, thuộc QC.
+| Việc đội cần làm                                          | Đầu vào và kết quả của việc đó                                                                             |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Đánh giá sản phẩm công việc (**QC**; có thể bằng testing) | Đối tượng cụ thể và căn cứ → đánh giá → bằng chứng đạt hoặc vấn đề cần xem xét.                            |
+| Chỉnh một sản phẩm công việc                              | Vấn đề cụ thể → thay đổi đúng tài liệu hoặc bản phần mềm. Cần bằng chứng mới để biết kết quả sau thay đổi. |
+| Cải tiến cách làm (**QA**)                                | Dấu hiệu có thể lặp lại → đổi cách làm chung → xem các lượt sau có áp dụng và có vấn đề gì cần chỉnh tiếp. |
 
-**Chỉnh một đối tượng cụ thể:** Thống nhất và bổ sung ngưỡng, điều kiện đo cho riêng story đó; hoặc sau khi đã xác định vấn đề trên bản chạy thì sửa logic xử lý. Thay đổi tài liệu yêu cầu hoặc phần mềm cụ thể. **Phân loại:** Chỉnh đặc tả hoặc sửa sản phẩm; không phải chính việc kiểm, cũng chưa phải thay đổi quy trình lặp lại.
+Bằng chứng QC có thể dẫn đến **hai việc khác nhau**: xử lý vấn đề riêng và cung cấp dữ kiện để cải tiến cách làm. Không suy theo chiều ngược rằng áp dụng quy trình tức là sản phẩm đã đạt ở một lượt chạy cụ thể.
 
-**Cải tiến cách làm:** Thống nhất rằng các story mà thời gian phản hồi có ý nghĩa phải nêu ngưỡng đo được và điều kiện đo; kiểm xem các buổi review sau có áp dụng quy ước không. Cải tiến và theo dõi cách đội soạn, xem xét yêu cầu trong tương lai. **Phân loại:** QA: phòng ngừa thiếu sót lặp lại.
+**Phân loại bốn việc sau.** Ghi mỗi việc là đánh giá (tĩnh hay động), sửa một đối tượng, hay cải tiến quy trình. Giả sử đã làm xong việc D: bạn còn cần bằng chứng nào để ghi rằng bản đặt lịch đáp ứng ngưỡng 3 giây?
 
-Quy ước có ích vì lần sau cả người viết yêu cầu và người kiểm đều biết cần thống nhất mốc đo, điều kiện và ngưỡng trước khi kết luận. Nó giảm nguy cơ một tính năng được gửi đi với tiêu chí mơ hồ. Nhưng quy ước đã được làm đúng cũng không chứng minh bản chạy phản hồi không quá 3 giây; vẫn cần đo hành vi thực tế. Chiều ngược lại cũng quan trọng: kết quả kiểm có thể vừa dẫn đến việc sửa một yêu cầu hoặc một phần mềm, vừa cung cấp dấu hiệu để đội xem lại cách làm.
+| Việc | Hồ sơ                                                                                                                                                                                   |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A    | Đo từ cú bấm xác nhận đến thông báo “Đã đặt lịch” trên bản chạy theo ngưỡng đã có, ghi 8 giây.                                                                                          |
+| B    | Xem xét một **story** khác (mô tả ngắn nhu cầu người dùng), chỉ ra chức năng này cần thời gian phản hồi đo được nhưng story chưa cho biết đủ nhanh là bao lâu.                          |
+| C    | Sau khi người phụ trách thống nhất, bổ sung ngưỡng và điều kiện đo cho riêng story B.                                                                                                   |
+| D    | Đội thống nhất mọi story mà thời gian phản hồi có ý nghĩa phải nêu mốc đo, điều kiện và ngưỡng đo được. Ở các lượt review sau, xem nhận xét có thực sự đối chiếu các nội dung đó không. |
 
-### Nhìn vòng phản hồi ở một rule giảm giá
+<details>
+<summary>Đối chiếu theo mục đích</summary>
 
-Cùng một bản yêu cầu có hai điều khoản: **U1** nói thành viên luôn được giảm 10% tiền hàng; **U2** nói khi áp mã giao miễn phí thì không áp bất kỳ giảm giá nào khác. Với thành viên có giỏ 200.000 ₫ và mã giao miễn phí hợp lệ, U1 cho tiền hàng **180.000 ₫**, U2 cho **200.000 ₫** (chưa tính phí giao; phí giao bằng 0 trong cả hai cách hiểu). Review có thể chỉ ra xung đột ngay, chưa cần chạy phần mềm hay tự chọn điều khoản thắng.
+| Việc | Vì sao                                                                                                                                                                                    |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A    | **Kiểm thử động, thuộc QC.** Đang đánh giá hành vi của bản chạy, không thay đổi nó.                                                                                                       |
+| B    | **Kiểm thử tĩnh, thuộc QC.** Đang tìm chỗ thiếu ở một yêu cầu cụ thể, chưa đổi cách review chung. Không lấy ngưỡng 3 giây của đặt lịch áp sang story này.                                 |
+| C    | **Chỉnh một yêu cầu.** Đang sửa đúng đối tượng được phát hiện có vấn đề. Nếu đã xác định vấn đề trên bản chạy rồi sửa phần xử lý, đó cũng là sửa một sản phẩm cụ thể, không phải phép đo. |
+| D    | **QA.** Đang tạo và theo dõi một cách làm chung cho yêu cầu phù hợp trong tương lai, không chữa một lượt 8 giây.                                                                          |
 
-- **Bàn giao cho story:** ghi U1/U2, điều kiện cùng áp dụng và hai mức tiền; nhờ nghiệp vụ chốt có cộng ưu đãi không. Sau khi chốt, cập nhật tiêu chí cho story đó. Chỉ một lượt kiểm trên bản chạy với kỳ vọng đã chốt mới cho biết bản chạy xử lý ra sao trong ca này.
-- **Bàn giao cho đội:** bổ sung bước review “thử một trường hợp hai ưu đãi gặp nhau, ghi rõ thứ tự hoặc khả năng cộng dồn”. Ở hai story kế tiếp có nhiều ưu đãi, xem hồ sơ review có ghi trường hợp giao nhau và kết luận xử lý hay không. Đây là bằng chứng bước mới được áp dụng ở hai story, chưa chứng minh mọi xung đột đã được ngăn.
+Đặt lịch đã có tiêu chí 3 giây ngay từ đầu. Hồ sơ cho thấy đội dùng quy ước mới chỉ là bằng chứng về **quy trình**. Muốn biết bản đặt lịch chứa bản sửa có đạt không, hãy lấy đúng bản đó và đo lại từ bấm xác nhận đến “Đã đặt lịch” trong điều kiện đã nêu. Chẳng hạn, **nếu** lượt mới mất 2 giây và mở lại đúng mã vẫn thấy 09:00, mới có bằng chứng hai tiêu chí đạt trong lượt mới. Đây là giả định để đọc kết quả, không phải số đo đã có.
 
-Hãy thử viết một nhận xét gửi nghiệp vụ và một tín hiệu để đội kiểm lại quy trình. Đừng đề xuất “đã sửa checklist, vậy ca đặt lịch chắc không còn mất 8 giây”: đó không phải bằng chứng bản chạy đáp ứng ngưỡng 3 giây.
+</details>
 
-Chất lượng là trách nhiệm chung. Người hiểu nghiệp vụ làm rõ nhu cầu và tiêu chí; người phát triển xây và sửa sản phẩm; người kiểm thử thu bằng chứng và chỉ ra giới hạn. Những đóng góp ấy không biến thành một quy tắc cứng về chức danh: người mang chức danh QA có thể vừa kiểm phần mềm vừa cải tiến quy trình. Cũng không tự trao quyền phát hành cho người chạy kiểm thử; ai quyết định còn tùy cách đội phân công trách nhiệm.
+## Nhìn vòng phản hồi ở một rule giảm giá
+
+Trong một bản yêu cầu giỏ hàng giả lập, hai điều khoản cùng áp dụng cho thành viên có giỏ **200.000 ₫** và mã giao miễn phí hợp lệ. So trên cùng dữ liệu để biết chỗ phải làm rõ.
+
+| Điều khoản                                              | Hệ quả nếu áp dụng điều khoản này             |
+| ------------------------------------------------------- | --------------------------------------------- |
+| **U1:** Thành viên luôn được giảm 10% tiền hàng.        | Tiền hàng còn **180.000 ₫**. Phí giao bằng 0. |
+| **U2:** Dùng mã giao miễn phí thì không áp ưu đãi khác. | Tiền hàng vẫn **200.000 ₫**. Phí giao bằng 0. |
+
+Lượt review chỉ ra hai kết quả tiền hàng khác nhau dù phí giao bằng 0 trong cả hai cách hiểu. Nó chưa phân xử quy tắc nào ưu tiên và chưa quan sát khoản được tính trên phần mềm. Khi bàn giao cho nghiệp vụ, nêu cùng điều kiện áp dụng, hai căn cứ và hai mức tiền; hỏi có được cộng ưu đãi không. Sau khi chốt, cập nhật yêu cầu cho giỏ rồi kiểm trên bản chạy theo quy tắc đó.
+
+Nếu đội muốn tránh bỏ sót những tình huống tương tự, có thể sửa cách review chung: luôn xét một ví dụ hai ưu đãi cùng áp dụng khi story có nhiều ưu đãi, rồi ghi cách xử lý đã thống nhất. Ở hai story phù hợp tiếp theo, tìm ghi nhận **ví dụ giao nhau và quyết định áp dụng**, không chỉ dấu “đã review”. Hai hồ sơ đủ để nói bước này được dùng trong hai story đó; chưa chứng minh mọi xung đột về sau sẽ được ngăn.
+
+**Thử chuyển sang phiếu kho.** Một trường khối lượng trên cùng mẫu phiếu được chỉ dẫn theo kg ở một đoạn và theo g ở đoạn khác. Nêu riêng điều cần ghi khi review phiếu, điều chỉ nên sửa sau khi thống nhất và một dấu hiệu cho thấy việc kiểm đơn vị đã trở thành cách làm lặp lại.
+
+<details>
+<summary>Đối chiếu ví dụ phiếu kho</summary>
+
+Ghi lại hai chỉ dẫn cùng áp dụng cho một trường; nếu người viết và người nhập hiểu khác nhau, giá trị có thể bị diễn giải sai, nhưng chưa có bằng chứng người nào đã nhập sai. Sau khi người phụ trách chốt đơn vị, sửa đúng mẫu phiếu. Muốn biết quy trình mới được dùng, xem hồ sơ review của các mẫu có trường đo lường: nhận xét phải chỉ ra đơn vị được đối chiếu giữa các chỗ, không chỉ có dấu hoàn thành.
+
+</details>
+
+Chất lượng là trách nhiệm chung. Người hiểu nghiệp vụ làm rõ tiêu chí, người phát triển xây và sửa sản phẩm, người kiểm thử thu và trình bày bằng chứng. Một người mang chức danh QA có thể vừa test một build, vừa giúp sửa cách đội review; chức danh không quyết định hai việc là một. Chia sẻ trách nhiệm không xóa vai trò chuyên môn hay tự trao quyền phát hành: quyền đó theo cách đội phân công.
 
 <LearningBlock kind="takeaways" locale="vi" id="f01-02-takeaways">
 
-- Chất lượng có nhiều mặt. Đọc một kết quả cùng tiêu chí và điều kiện của nó trước khi khái quát.
-- QC nhìn vào sản phẩm công việc cụ thể; testing là một phần quan trọng của QC. QA nhìn vào cách làm lặp lại để phòng ngừa thiếu sót.
-- Kết quả kiểm giúp đội biết chỗ cần xem xét, nhưng không tự chỉ ra nguyên nhân. Bài tiếp theo sẽ tách hai việc đó bằng một giỏ hàng có số tiền sai.
+- Một lượt có thể đạt chức năng và chưa đạt thời gian. Ghi từng kết quả cùng tiêu chí và điều kiện.
+- Testing là một phần quan trọng của QC; QA giúp cải tiến cách làm lặp lại. Sửa một đối tượng là việc khác với đánh giá nó và khác với đổi quy trình.
+- Kết quả kiểm có thể gợi hướng điều tra hoặc cải tiến, nhưng không tự nêu nguyên nhân. Bài sau dùng một giỏ hàng có số tiền sai để làm rõ ranh giới đó.
 
 </LearningBlock>
