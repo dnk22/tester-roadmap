@@ -10,7 +10,7 @@
 
 ## Resume / next action
 
-PO Châu explicitly lifted HOLD 2026-12-22 11:30 ICT; fresh execution at verified dev `153e508d2d4f277ebcf6e887f0bd7b4fb2e95f4a` with scope v1.0 unchanged. Previous worker confirmed interrupted; old workspace absent and branch `e1cc971e5f420e4980f05f213d159403e82eda5c` contains claim metadata only, no feature changes or PR. Follow updated MA-01 orchestration-only and ER-01–06. Reconcile same branch fast-forward from current dev; launch scoped producer children and independent AR-07/AR-08 when applicable. F01 remains gated until this task is integrated.
+PO Châu lifted HOLD 2026-12-22 11:30 ICT; v1.0 unchanged. **BLOCKED on unstable execution environment**: three isolated worker checkouts disappeared after the executor transport disconnected and reattached read-only for children. One bounded recovery per affected worker did not restore the workspace. Partial producer text was recovered and mechanically preserved on the existing branch; no implementation or review is accepted. Resume from `abc9759d2b5855a7211cc6de06e666f1e0f8a326` only once stable authorized writable isolated execution and required independent QA/browser/AR-08 capability are verified, with actual branch/worker reconciliation and revalidation. Complete the CLI/evidence/browser/CI wiring and fixtures, verify F01 and unchanged-history selection, independently verify all scope and standards, run exact CI and audit ER before PR Ready. Do not re-admit F01 or F02, change scope, perform solo work or repeat unchanged failure.
 
 ## Checkpoints and verification
 
@@ -21,9 +21,36 @@ Admission 2026-12-22 ICT. Architect's 2026-12-21 desktop Hosted DEV review and s
 
 ## Execution Report — restarted session 2026-12-22 ICT
 
-- **Agent Registry:** prior session's worker interrupted pursuant to PO HOLD; partial unverified implementation discarded, no acceptance claimed. New assignments will be registered upon dispatch.
-- **Assignment Log:** 11:30 ICT PO lifted HOLD; fresh verified dev and applicable governance at `153e508d2d4f277ebcf6e887f0bd7b4fb2e95f4a`; pinned spec blob unchanged. No matching PR, old remote branch at `e1cc971e5f420e4980f05f213d159403e82eda5c` with no product commit. Old worker interrupted; no new assignment yet.
-- **Role Compliance:** Mít orchestration and mechanical Git metadata only; substantive production/verification assigned to children, no solo fallback.
-- **Workflow Compliance:** admission/reconciliation only. CP-QG implementation, QA, CI and final exact-candidate review NOT_RUN for restarted session.
-- **Independence Audit:** new producer, independent QA and AR-08 instances required; pending actual evidence.
-- **Deviations:** prior unverified work discarded; no reuse of prior code/results. Runtime model identity telemetry to be documented per instance. Final audit receipt pending.
+Parent CP-QUALITY-ENFORCEMENT-01, v1.0 immutable blob `ab4f1ee1ac92c4094e73decdd53a5e5194f9ea63`; exact restart base `21ea3e6648d83a468810b2d528e2426bb41d5e96` tree `d123fc4d868dad6e4beb1a6428255e027a976690`. Governance at `153e508d2d4f277ebcf6e887f0bd7b4fb2e95f4a`. Unreviewed partial branch checkpoint [abc9759](https://github.com/dnk22/tester-roadmap/commit/abc9759d2b5855a7211cc6de06e666f1e0f8a326), no PR. Final candidate NOT_FROZEN; final audit NOT_RUN.
+
+### Agent Registry
+| Instance / assignment | Role / actual state | Model requested / verified |
+| --- | --- | --- |
+| STD-R2 / CPQG-STD-01 | AR-05 standards producer, actual launch and handoff, subsequently stopped; 16 recovered docs/skill, substantive checks incomplete | GPT-6.2 Sol Ultra requested; no independent runtime identity/effort telemetry, UNKNOWN |
+| GUARD-R2 / CPQG-GUARD-01 | AR-05 validator/CI developer, actual launch and return; blocked, two modules recovered in packets | GPT-6.2 Sol Ultra requested; observed actual worker; telemetry UNKNOWN |
+| QA-R2 / CPQG-QA-01 | AR-07 independent baseline Technical QA, actual launch and return; baseline completed within limits, candidate QA NOT_RUN | GPT-6.2 Sol Ultra requested; observed actual worker; telemetry UNKNOWN |
+| AR-08 | NOT_LAUNCHED; exact candidate and full evidence not ready | NOT_RUN |
+
+Three actual new child instances, peak 3 observed. Prior pre-HOLD worker interrupted and partial work discarded; no verified artifacts from prior session reused. No fallback verified. Exact model telemetry and launch/return times not separately exposed, timestamps below are observed checkpoint times.
+
+### Assignment Log
+- 11:30–11:33 ICT: PO resumed; Mít reconciled latest base/spec, last branch ancestor, old worker inactive/no PR, fast-forwarded existing branch and claimed. STD-R2 and GUARD-R2 launched in disjoint isolated checkouts, both confirmed clean restart base; actual GO after notification. QA-R2 launched independently, before producer artifacts released. No child remote/hosted authority.
+- STD-R2: assigned applicable CP/QL/MP/authoring, relevant learning/UI/CA standards and project authoring skill only. Nine source docs written before disconnect; producer `git diff --check` exit 0. Executor path vanished; recovery payload SHA-256 `f29bdeb210755c34656e9ddf64ca234d78c0b3695d341c1aa91d8bcc72a8ce01` (37,838 bytes). Parent verified hash, mechanically replayed exact base/spec with per-file baseline checks; 16 scoped files written and `git diff --check` exit 0. [Recovered draft standards checkpoint](https://github.com/dnk22/tester-roadmap/commit/abc9759d2b5855a7211cc6de06e666f1e0f8a326). Actual docs tests/guard, semantic review NOT_RUN on recovered draft.
+- GUARD-R2: assigned website validator/CI/test source, no canonical docs. Actual `scope.mjs` and `inspect.mjs` drafted, syntax-only self-check before loss; content delivered in four packets (no new implementation during recovery), mechanically published on branch [ae8cc53](https://github.com/dnk22/tester-roadmap/commit/ae8cc535f5e786b8f77653ca519c283e05d1879f); fetched blob contents matched the recovered text. Module code unformatted/unverified; not wired into CLI/CI. Frozen offline install reused 483/484 before missing @astrojs/astro2tsx metadata; no browser launched. Receipt, interaction checks, tests, fixture calibration, existing CI integration and exact candidate validation NOT_RUN.
+- QA-R2: separate read-only (product) workspace, no producer artifacts observed. Independent oracle frozen 04:35:29Z hash `383da7a79154af92b2beccd9586b332c719f556661cb68892ce12b9e6d2db858` (file lost after reset; compact criteria received before handoff below). Node 24.24.0/pnpm 12.30.1, frozen install PASS 484 packages; `corepack pnpm build && corepack pnpm verify:artifact` exit 0 at 04:35:48Z, 154 HTML pages, 13,435 links/images, 354 normal artifacts, baseline content digest `2eec31fdc6c18194725042018693689046e3f44d3a21c10809ec798fa3a80814`. Seven F01 source lessons: six tables, one native L06 disclosure, zero actual figures/diagrams or other in-body controls. Built L06 body independently observed two tables, one disclosure and 155-unit paragraph. Whole F01 render sweep, interactions, actual PDF and candidate QA NOT_RUN after workspace loss. Chromium version detected 158.0.8127.0, not launched.
+- Recovery: parent alone mechanically applied and wrote branch commits; no substantive parent QA/review, no direct feature writes to dev or main, no CI/PR/DB/deploy mutation. Child statuses reconciled ended/stopped; no parallel writer left.
+
+### Role Compliance
+STD-R2 standards producer and GUARD-R2 technical producer had disjoint assigned write scope; returned scoped artifacts only and own self-checks, no remote Git or acceptance. QA-R2 read independently and ran exact baseline only, no product/test source or hosted writes. Parent performed claim, dispatch, evidence collection, exact-base mechanical patch replay and expected-head branch integration; no substantive review/PASS. Full role and workflow compliance remains NOT_VERIFIED pending AR-08 audit.
+
+### Workflow Compliance
+CP-QG01–10 standards and guard partial draft only; all hard gates on integrated candidate NOT_RUN. Independent pre-candidate acceptance oracle: select real changed/admitted canonical lessons (including Draft, locale/fallback, moves/identity/route), don't require unchanged historical scope or treat Summary as lesson body; fail missing/deceptive visuals/actions, ignore shell/quiz/import/comment/code lookalikes and broken/placeholder/empty/inert/dummy feedback; meaningful table + closed disclosure can qualify without arbitrary media quota; check actual rendered body, exact scope/artifact receipt, reject missing/stale/skipped/author-only/mis-scoped evidence; density diagnostic and reviewed precise closure, not a numeric grade; unresolved gates stop any dependent progression; actual desktop/mobile/reflow/theme/locale/fallback, keyboard/touch/focus, wrong/reveal/reset/reload, static alternate and PDF, screenshots and actual outcomes; F01 seven expected overall fail on deficient presentation, do not deny credit to meaningful tables/one disclosure. The exact-candidate whole pipeline, Website/Database CI and QA/AR-08 not executed. This task has no F01 lesson implementation or hosted changes.
+
+### Independence Audit
+QA-R2 established baseline before any producer candidate; independent non-author by separate launch and read-only assignment. Independent exact-candidate QA and AR-08 review including ER audit pending, no PASS; no reviewer-of-reviewer or self-review substitution.
+
+### Deviations
+Executor service disconnected and rolled back temporary and scratch workspaces, and reattach was read-only in children; workspace free space sampled 0 then 301 MB, /tmp 4.9 GiB. Bounded recovery confirmed absent files. Actual producer draft packets/replay recovered safely to branch without publishing or accepting. Full baseline evidence files lost, actual observed command receipts above retained, no invented screenshot/link/QA. No unresolved scope change or PO waiver. Stop rather than repeat unchanged destructive runtime failure; stable writable isolated child runner and required QA/browser must be available before completion.
+
+### Final audit receipt
+NOT_RUN — no integrated frozen candidate, independent review or completed Quality Gates. ER-06 fail closed; no PR Ready, merge, publication or F01 follow-up.
