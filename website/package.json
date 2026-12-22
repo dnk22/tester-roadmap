@@ -16,6 +16,7 @@
     "pdf:generate": "node scripts/pdf/cli.mjs generate",
     "test": "node --test tests/*.test.ts tests/*.test.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "lesson:quality": "node scripts/content/lesson-quality/cli.mjs",
     "verify:artifact": "node scripts/verify-target-artifact.mjs",
     "content:manifest": "node scripts/content/generate-manifest.mjs",
     "content:publish": "node scripts/content/content-publish.mjs",

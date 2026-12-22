@@ -6,22 +6,44 @@ import { unitKey } from "./scope.mjs";
 
 export function routesAt(reader, ref) {
   const read = (directory, pattern, parse) =>
-    reader.paths(ref, `website/src/${directory}/`).filter((path) => pattern.test(path))
-      .map((path) => ({ source: path.slice("website/src/".length), data: parse(reader.read(ref, path)) }));
+    reader
+      .paths(ref, `website/src/${directory}/`)
+      .filter((path) => pattern.test(path))
+      .map((path) => ({
+        source: path.slice("website/src/".length),
+        data: parse(reader.read(ref, path)),
+      }));
   const sources = {
-    content: read("content/docs/learn", /(?:^|\/)_.*\.mdx?$/u, (value) => parseFrontmatter(value).frontmatter),
+    content: read(
+      "content/docs/learn",
+      /(?:^|\/)_.*\.mdx?$/u,
+      (value) => parseFrontmatter(value).frontmatter,
+    ),
     assessments: read("content/assessments", /\.json$/u, JSON.parse),
     practices: read("content/practices", /\.json$/u, JSON.parse),
   };
-  const { resolve } = createPracticeEngineRegistry(representativePracticeEngines);
-  const { routes, englishRoutes } = buildCanonicalSite({ sources, sourceRevision: ref, resolvePractice: resolve, includeDrafts: true });
-  const localeBySource = new Map(sources.content.map(({ source, data }) => [source, data.locale ?? "vi"]));
+  const { resolve } = createPracticeEngineRegistry(
+    representativePracticeEngines,
+  );
+  const { routes, englishRoutes } = buildCanonicalSite({
+    sources,
+    sourceRevision: ref,
+    resolvePractice: resolve,
+    includeDrafts: true,
+  });
+  const localeBySource = new Map(
+    sources.content.map(({ source, data }) => [source, data.locale ?? "vi"]),
+  );
   const byUnit = new Map();
   for (const { id, kind, source, path } of [...routes, ...englishRoutes]) {
     if (kind !== "lesson") continue;
     const key = unitKey(id, localeBySource.get(source));
     const entry = byUnit.get(key) ?? [];
-    entry.push({ path, source: `website/src/${source}`, shellLocale: path.startsWith("/en/") ? "en" : "vi" });
+    entry.push({
+      path,
+      source: `website/src/${source}`,
+      shellLocale: path.startsWith("/en/") ? "en" : "vi",
+    });
     byUnit.set(key, entry);
   }
   return byUnit;
@@ -29,9 +51,14 @@ export function routesAt(reader, ref) {
 
 export function changedRouteUnits(previous, candidate) {
   const touched = new Set();
-  const normalize = (routes) => (routes ?? []).map(({ path }) => path).sort().join("|");
+  const normalize = (routes) =>
+    (routes ?? [])
+      .map(({ path }) => path)
+      .sort()
+      .join("|");
   for (const [key, routes] of candidate) {
-    if (previous.has(key) && normalize(previous.get(key)) !== normalize(routes)) touched.add(key);
+    if (previous.has(key) && normalize(previous.get(key)) !== normalize(routes))
+      touched.add(key);
   }
   return touched;
 }

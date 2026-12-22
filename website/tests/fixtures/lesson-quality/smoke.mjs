@@ -1,0 +1,158 @@
+import assert from "node:assert/strict";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { capture } from "../../../scripts/content/lesson-quality/browser.mjs";
+import { inspectUnit } from "../../../scripts/content/lesson-quality/candidate.mjs";
+import { readLesson } from "../../../scripts/content/lesson-quality/scope.mjs";
+import {
+  chapter,
+  interactive,
+  reading,
+  seedCanonicalFixture,
+} from "../canonical-site/catalog.mjs";
+import { createStaticFixture } from "../staticBuildFixture.mjs";
+
+const fixture = await createStaticFixture("cp-quality-journey");
+const dir = new URL("../../../test-results/lesson-quality/", import.meta.url);
+await mkdir(dir, { recursive: true });
+const output = decodeURIComponent(dir.pathname);
+const report = {
+  sourceRevision: fixture.sourceRevision,
+  scope: "isolated synthetic content only",
+  result: "FAIL",
+  units: [],
+};
+let server;
+try {
+  const site = await fixture.checkout("site", { authoredContent: false });
+  seedCanonicalFixture(site);
+  const native = "src/content/docs/learn/_renamed.md";
+  const islands = "src/content/docs/learn/_expected.mdx";
+  const blocked = "src/content/docs/learn/_unreleased.mdx";
+  async function body(path, text) {
+    const filename = join(site, path);
+    const header = (await readFile(filename, "utf8"))
+      .split("---\n")
+      .slice(0, 2)
+      .join("---\n");
+    const source = header + "---\n\n" + text.trim() + "\n";
+    await writeFile(filename, source);
+    const lesson = readLesson("website/" + path, source);
+    return { key: `${lesson.id}:${lesson.locale}`, mode: "lesson", lesson };
+  }
+  const rows = `| Trạng thái đơn | Nút hủy dự kiến |
+| --- | --- |
+| Chưa bàn giao vận chuyển | Có thể hủy |
+| Đã bàn giao vận chuyển | Không thể hủy |`;
+  const good = await body(
+    native,
+    `## Kiểm tra trạng thái của đơn hàng
+
+Đơn A chưa bàn giao vận chuyển và nút Hủy còn hiện. Đơn B đã bàn giao và nút Hủy biến mất. So sánh điều kiện xử lý trước khi báo lỗi.
+
+${rows}
+
+Một đơn đã bàn giao vừa đổi địa chỉ nhận. Hãy dự đoán nút Hủy vẫn bị ẩn hay xuất hiện trở lại.
+
+<details><summary>Đối chiếu dự đoán về nút Hủy</summary><p>Nút Hủy vẫn bị ẩn. Việc đổi địa chỉ không làm thay đổi trạng thái bàn giao của đơn hàng.</p></details>`,
+  );
+  const live = await body(
+    islands,
+    `import InteractiveBlock from "../../../features/learning/interactive/InteractiveBlock.astro";
+
+## Đi theo các bước kiểm tra
+
+### Fixture anchor
+
+So sánh bằng chứng ở từng lần thay đổi trạng thái trước khi kết luận.
+
+<InteractiveBlock locale="vi" definition={{id:"proof",engineKey:"step-flow",engineVersion:1,config:{title:"Theo dõi bản ghi",steps:[{title:"Ghi mã đơn",description:"Đối chiếu mã đơn A17 trong log."},{title:"Ghi trạng thái",description:"Log xác nhận đơn A17 đã được bàn giao."}]}}} />
+
+<InteractiveBlock locale="vi" definition={{id:"memory",engineKey:"range-simulator",engineVersion:1,config:{title:"Đối chiếu dung lượng",capacityGiB:8,maxDemandGiB:16,initialDemandGiB:4}}} />`,
+  );
+  const bad = await body(
+    blocked,
+    `## Nội dung kỹ thuật không đạt
+
+<img alt="" src="/favicon.svg" />
+
+<button disabled>Phát hiện kết quả</button>
+
+<details><summary>Đáp án</summary><p>Chính xác!</p></details>`,
+  );
+  Object.assign(fixture.env, {
+    VERCEL: "1",
+    VERCEL_ENV: "preview",
+    VERCEL_GIT_COMMIT_REF: "dev",
+  });
+  fixture.build(site);
+  const dist = join(site, "dist");
+  for (const [unit, route] of [
+    [good, reading],
+    [live, interactive],
+    [bad, chapter + "unreleased/"],
+  ]) {
+    report.units.push(
+      await inspectUnit(
+        dist,
+        unit,
+        ["vi", "en"].map((shellLocale) => ({
+          source: unit.lesson.path,
+          path: (shellLocale === "en" ? "/en" : "") + route,
+          shellLocale,
+        })),
+      ),
+    );
+  }
+  const [valid, allowedIslands, invalid] = report.units;
+  assert.deepEqual(valid.issues, []);
+  assert.deepEqual(allowedIslands.issues, []);
+  assert.ok(
+    invalid.rendered.every(
+      ({ issues }) =>
+        issues.some((issue) => issue.startsWith("CP-QG03")) &&
+        issues.some((issue) => issue.startsWith("CP-QG04")),
+    ),
+  );
+  assert.ok(
+    valid.rendered.every(
+      ({ representations, interactions }) =>
+        representations.length === 1 && interactions.length === 1,
+    ),
+  );
+  assert.ok(
+    allowedIslands.rendered.every(
+      ({ interactions }) => interactions.length === 2,
+    ),
+  );
+  if (!process.argv.includes("--static-only")) {
+    const preview = await fixture.openPreview(site);
+    server = preview.server;
+    await capture(preview.url, { units: [valid, allowedIslands] }, output);
+    assert.deepEqual(valid.issues, []);
+    assert.deepEqual(allowedIslands.issues, []);
+    assert.ok(
+      [valid, allowedIslands].every(({ rendered }) =>
+        rendered.every(
+          ({ browser }) =>
+            browser.length === 2 &&
+            browser.every(({ outcome }) => outcome === "PASS"),
+        ),
+      ),
+    );
+    report.result = "BROWSER_PASS";
+  } else {
+    report.result = "STATIC_PASS_BROWSER_NOT_RUN";
+  }
+  console.log("CP-QG fixture " + report.result);
+} catch (error) {
+  report.error = error.message;
+  throw error;
+} finally {
+  if (server) server.kill();
+  await fixture.dispose();
+  await writeFile(
+    join(output, "synthetic-fixture.json"),
+    JSON.stringify(report, null, 2) + "\n",
+  );
+}
