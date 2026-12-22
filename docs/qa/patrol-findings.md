@@ -69,6 +69,7 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 
 - Retest (2026-12-20 QA-PATROL 21:54 ICT (manual)): Hosted DEV `d57906bf008d6f7743eb68820a2a8bef2fe3fd7c`, Chrome desktop 1363 × 936, Guest. Không thấy các thông báo ‘chưa sẵn sàng’ cũ qua 4 tuyến gốc (ít nhất hai lượt lấy trạng thái mỗi tuyến): Quiz nhúng Bài 1, Quiz chương N01, Ôn tập lọc N01 (78 câu), Practice. Bắt được trạng thái tải đúng ở Bài 1/Quiz chương, gồm reload tại neo Data. Snapshot có thể bỏ sót flash rất ngắn; chưa đủ để đóng cả bốn luồng. QA-0005 là wording khác, vẫn tái hiện.
 
+- Retest (2026-12-23 QA-PATROL 00:00 ICT): Hosted DEV READY `dpl_7y9JWTTehF7GhRDeMsew1dsVbCP8`, exact `7fdc389416757d833d327199005339f987c22cae`; independent AR-07 Cloud Chrome desktop 1363×936, light VI Guest. Four original routes sampled pending→ready: N01 embedded (reload at Data TOC anchor), N01 chapter, N01 scoped Quiz setup (78 available, Start enabled), N01 Practice. No historic unavailable copy observed. Snapshot sampling cannot exclude a shorter flash; forced slow network NOT_RUN. Retain OPEN, no new ID. [Execution evidence](patrol-coverage.md#execution-report--qap-20261223-0000-r0).
 
 ### QA-0004 — Guest không thể bắt đầu Quiz khi nội dung báo chưa đồng bộ
 - Type: BUG. Status: OPEN (historical observation; latest deployment retest required). Confidence: confirmed on recorded historical deployment, current state unknown.
@@ -88,6 +89,7 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 
 - Retest (2026-12-20 QA-PATROL 21:54 ICT (manual)): Hosted DEV `d57906bf008d6f7743eb68820a2a8bef2fe3fd7c`, Chrome desktop 1363 × 936, Guest. Không tái hiện 3/3: Guest bắt đầu thành công Quiz nhúng Bài 1 (1/5), Quiz chương N01 (1/10) và Ôn tập mọi phạm vi + Ngẫu nhiên (1/10; 378 câu khả dụng). Không cần Đọc lại, không trả lời/nộp bài, không có kiểm thử Account/mobile. Có thể đề xuất đóng theo phạm vi gốc; giữ trạng thái hiện tại trong lượt retest này.
 
+- Retest (2026-12-23 QA-PATROL 00:00 ICT): Hosted DEV READY `dpl_7y9JWTTehF7GhRDeMsew1dsVbCP8`, exact `7fdc389416757d833d327199005339f987c22cae`, independent AR-07 Cloud Chrome 1363×936 light VI Guest. Original failure not reproduced 3/3: N01 embedded 1/5 (00:08:28), chapter 1/10 (00:08:36), all scope Random 457 available then workspace 1/10 (00:08:57, 00:09:10). No historic sync error, retry unnecessary, no answer or quiz submission. Retain historical OPEN; no linked integrated corrective acceptance or explicit closure. Account/mobile NOT_RUN. [Execution evidence](patrol-coverage.md#execution-report--qap-20261223-0000-r0).
 
 ### QA-0005 — Bài thực hành báo đang xác minh số câu hỏi khi tải
 - Type: BUG. Status: AWAITING_RETEST. Confidence: exact source merge verified; fixed Hosted DEV behavior NOT_RUN.
@@ -110,6 +112,8 @@ Canonical operational register on qa/patrol. PO-approved 2026-12-17 ICT. Read cu
 
 
 - Retest (2026-12-21, 06:00 ICT): Hosted DEV READY `dpl_8GbEankAPbwottx9mWd3KEdb2D9A` at `ad16b5e522a71422f1c262a7143b794c83178c1d`; all four changed files match the #82 merge. Actual desktop Guest Chrome sampled VI pending “Đang tải dữ liệu thực hành…” on two opens and EN pending “Loading practice data…” on reload, with the workspace then usable. No question-count copy observed. EN Practice History had no confirmed records, so detail pending behavior NOT_RUN; no record created and independent non-author closure not established. Workspace-only sample passed, not full finding acceptance. Keep AWAITING_RETEST.
+
+- Independent deployed retest (2026-12-23 QA-PATROL 00:00 ICT): Hosted DEV READY `dpl_7y9JWTTehF7GhRDeMsew1dsVbCP8`, exact `7fdc389416757d833d327199005339f987c22cae`, checked before/after; #82 merge ancestor, 3 runtime blobs identical. Cloud Chrome 1363×936 light Guest. EN “Loading practice data…” and VI “Đang tải dữ liệu thực hành…” sampled role=status then usable workspace. Exclusive synthetic QA Guest verified empty progress and both histories; exactly one nonpersonal practice via Complete without saving. Same History result opened EN/VI, localized unassessed 9/9. Old quiz count not seen in samples. Detail ready behavior observed, transient History loading status NOT_VERIFIED (bounded waits reached ready; read-only observer unsupported). Remains AWAITING_RETEST, not complete; next gap capture localized pending result status in supported isolated browser. No Account, mobile, direct DB or PROD. [Execution evidence](patrol-coverage.md#execution-report--qap-20261223-0000-r0).
 
 ### QA-0006 — Escape làm mất tiêu điểm bàn phím khi đóng menu con tài khoản
 - Type: BUG. Status: CLOSED (independent deployed regression retest passed). Confidence: original dark desktop Guest keyboard repro verified on Hosted DEV.
