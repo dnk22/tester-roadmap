@@ -1,6 +1,6 @@
 # QA-PATROL v2.0 — Continuous Product Quality & Improvement
 
-PO approved 2026-12-17 ICT. One patrol team, one existing QA schedule revised to every six hours, one Mít orchestrator. Find actual Bugs and propose useful product CRs. No separate UX-PATROL, AT suite, corrective-development authority, product edits, code-quality optimization or duplicate-code audit. The scope is open-ended user-facing quality, not a mandatory checklist.
+PO approved 2026-12-17 ICT. One patrol team, one existing QA schedule revised to every six hours, one Mít orchestrator. Under MA-01 actual qualified child testers perform all journeys, testing and substantive findings/retest; Mít only coordinates, checks evidence provenance/completeness and records authorized findings in Git. No solo fallback when a child cannot launch. Find actual Bugs and propose useful product CRs. No separate UX-PATROL, AT suite, corrective-development authority, product edits, code-quality optimization or duplicate-code audit. The scope is open-ended user-facing quality, not a mandatory checklist.
 
 ## Read by assignment
 The canonical assignment routes are in the structured metadata below (read manually when the resolver is unavailable). `guidance` includes the existing non-document inputs and applicability requirements. Shared authority and actual task-specific constraints still apply.

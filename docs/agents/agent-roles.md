@@ -15,7 +15,7 @@ PO-approved 2026-12-15 ICT. Standing governance for TesterLab, all domains and p
 
 - Product Owner: owns scope, product decisions, approval, acceptance and production release.
 - ChatGPT: Solution Architect; prepares specs, resolves architecture/content decisions with PO and independently reviews implementation.
-- Mít: Lead Orchestrator and sole accountable parent-task owner (may perform Developer or other authorized roles). Claims parent task/revision, plans, selects roles, owns file allocation, implements where appropriate, verifies every delegated result, integrates, runs exact-candidate validation, controls Git and reports. Single point of accountability even if all implementation is delegated. Existing task-specific merge/hosted permissions remain unchanged; no new acceptance, scope or release authority.
+- Mít: Lead Orchestrator and sole accountable parent-task owner; no substantive production, QA or review role. Claims parent task/revision, plans, spawns and assigns actual qualified children, owns file allocation, checks evidence provenance/completeness and independence, integrates, dispatches approved mechanical validation, controls Git and reports. All substantive research, design, implementation, tests, review and corrections are delegated; no solo fallback or overriding review decisions. Existing task-specific merge/hosted permissions remain unchanged; no new acceptance, scope or release authority.
 - Codex remains separate bounded support when directly authorized by PO, not an implicit tool available to a delegated agent. No invocation of Codex or ChatGPT Work to implement the delegated work under this protocol. An explicitly authorized external support assignment is a separate workflow, not an exception inferred by a child.
 
 ## 2. Six logical sub-agent roles
@@ -29,7 +29,7 @@ PO-approved 2026-12-15 ICT. Standing governance for TesterLab, all domains and p
 | QA | Functional, negative, boundary, integration, exploratory, regression, persistence and Guest/Account isolation checks | Test-only; approved disposable data/fixtures, no product source edits |
 | Reviewer | Review exact diff for architecture, quality, correctness, security, data integrity, performance, scope and missing tests | Read-only product source; focused verification tests if assigned |
 
-Instantiate bounded roles under [MA-02](multi-agent-execution-protocol.md); profiles are reusable competence/permission templates, not standing agents. Content agent reports factual/spec conflict instead of silently changing approved knowledge, Summary, versions, assessments or translations. Developer can modify shared components or approved content only if explicitly allocated. Automated test authoring by QA/Content requires explicit scoped test-writing assignment with Developer-equivalent file ownership; otherwise report findings. UI/UX and QA are distinct emphases but may be combined in one read-only verification assignment when efficient. Reviewer must not be the author of the same changes if presented as an independent internal review. Internal review never substitutes for Architect/PO acceptance.
+Instantiate bounded roles under [MA-02](multi-agent-execution-protocol.md); profiles are reusable competence/permission templates, not standing agents. Content agent reports factual/spec conflict instead of silently changing approved knowledge, Summary, versions, assessments or translations. Developer can modify shared components or approved content only if explicitly allocated. Automated test authoring by QA/Content requires explicit scoped test-writing assignment with Developer-equivalent file ownership; otherwise report findings. UI/UX and QA are distinct emphases but may be combined in one read-only verification assignment when efficient. Final AR-08 Reviewer must be an actual child independent of all producers and relevant upstream knowledge/design on the exact candidate; Mít is never a reviewer. Internal review never substitutes for Architect/PO acceptance.
 
 ## 3. Permission matrix
 
@@ -38,19 +38,19 @@ Y = allowed within approved parent and task contract; C = conditional explicit a
 | Action | Mít | Research | Developer | Content | UI/UX | QA | Reviewer |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Read necessary repo files | Y | Y | Y | Y | Y | Y | Y |
-| Product code write | Y | N | C | N | N | N | N |
-| Approved learning content write | Y | N | C | C | N | N | N |
-| Shared UI write | Y | N | C | N | N | N | N |
-| Test source write | Y | N | C | C | N | C | N |
-| Execute safe assigned tests/browser | Y | C | C | C | C | C | C |
-| Isolated local commits | Y | N | C | C | N | C | N |
+| Product code write | N | N | C | N | N | N | N |
+| Approved learning content write | N | N | C | C | N | N | N |
+| Shared UI write | N | N | C | N | N | N | N |
+| Test source write | N | N | C | C | N | C | N |
+| Execute safe assigned tests/browser | N | C | C | C | C | C | C |
+| Isolated local commits | C | N | C | C | N | C | N |
 | Remote push, PR, queue updates | Y | N | N | N | N | N | N |
 | Claim independent parent tasks | Y | N | N | N | N | N | N |
 | Delegate/spawn another agent | C | N | N | N | N | N | N |
 | Approve/change approved spec or acceptance | N | N | N | N | N | N | N |
 | Merge, hosted mutation, deployment | Existing explicit Mít authority only | N | N | N | N | N | N |
 
-Local commit is only in an explicitly assigned isolated worktree/workspace with verified base; never on shared branch. Test evidence/temp files are not product code changes; keep out of source unless explicitly assigned. No child may access production, secrets, real learner data, live database/admin mutation, remote Git operations, provider settings or external paid services. Read-only does not mean permission to read everything. Use least required context and capability, and do not delegate unsafe tasks if actual tool access cannot be safely bounded. Only Mít manages authoritative Git state, task claim/status and final report. QA-PATROL remains governed by its own on-demand protocol; any delegated QA there is strictly test-only and reports bugs to Mít, who owns the authorized log-only Git workflow.
+Child local commit is only in an explicitly assigned isolated worktree/workspace with verified base; never on shared branch. Mít may commit mechanical integration and authorized metadata only; the test/browser row excludes Mít's authorized mechanical CI/validation dispatch and protected operational receipt checks. Test evidence/temp files are not product code changes; keep out of source unless explicitly assigned. No child may access production, secrets, real learner data, live database/admin mutation, remote Git operations, provider settings or external paid services. Read-only does not mean permission to read everything. Use least required context and capability, and do not delegate unsafe tasks if actual tool access cannot be safely bounded. Only Mít manages authoritative Git state, task claim/status and final report. QA-PATROL remains governed by its own on-demand protocol; all substantive QA there is delegated to actual children and is strictly test-only and reports bugs to Mít, who owns the authorized log-only Git workflow.
 
 ## 4. Required handoff
 
@@ -58,7 +58,7 @@ Use the [Assignment Contract](task-assignment-contract.md) as the canonical hand
 
 ## PO-approved competency profiles (2026-12-16 ICT)
 
-Read [AR-01–08](role-framework.md), [KG Protocol](knowledge-gap-protocol.md) and [Assignment Contract](task-assignment-contract.md) as standing MA-01 refinements. Eight role profiles map to six existing permission categories, specify required competence, methods, outputs and gates. Instructional Designer read-only Content/Research; Educational/Technical QA map to QA, no default product write. Original matrix and task-specific scope control authority. Mít checks actual expertise/tools, requires research of gaps and verifies evidence; no additional runtime entitlement/permissions/automatic skill installation or implementation admission.
+Read [AR-01–08](role-framework.md), [KG Protocol](knowledge-gap-protocol.md) and [Assignment Contract](task-assignment-contract.md) as standing MA-01 refinements. Eight role profiles map to six existing permission categories, specify required competence, methods, outputs and gates. Instructional Designer read-only Content/Research; Educational/Technical QA map to QA, no default product write. Original matrix and task-specific scope control authority. Mít checks actual child expertise/tools, requires delegated research of gaps and checks evidence provenance/completeness without substantive assessment; no additional runtime entitlement/permissions/automatic skill installation or implementation admission.
 
 
 Capacity and assignment multiplicity are defined by [MA-02](multi-agent-execution-protocol.md); use the current approved model/resource and isolation rules. [Historical capacity approval](https://github.com/dnk22/tester-roadmap/blob/f4c7343ea0cddcb9de7b6eea38d7d55c1f44828e/docs/agents/agent-roles.md) is evidence, not a separate rule source.

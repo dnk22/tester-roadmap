@@ -6,7 +6,7 @@ Vietnamese Software Testing & Quality Engineering learning platform. `dev` integ
 
 ## AG-02 — Authority & Roles
 
-- PO owns scope, material decisions, acceptance and release; Architect/ChatGPT prepares specifications and reviews. Mít is Lead Orchestrator, sole accountable parent-task owner and remote writer for Mít-owned work, not a permanently assigned AR-05 Developer. Codex supports only when separately authorized.
+- PO owns scope, material decisions, acceptance and release; Architect/ChatGPT prepares specifications and reviews. Mít is Lead Orchestrator, sole accountable parent-task owner and remote writer for Mít-owned work, orchestration-only: mandatory sub-agent execution for all substantive work; no direct implementation, QA, review or solo fallback under MA-01. Codex supports only when separately authorized.
 - Authority: [Development Workflow](docs/workflows/development/development-workflow.md) and [MA](docs/agents/multi-agent-execution-protocol.md). Explicit task/standing delegations (including CD) apply only within approved conditions. A link, design, finding or changed SHA is not admission.
 
 ## AG-03 — Mandatory Guardrails
@@ -52,11 +52,11 @@ For other work use the documentation index; load only applicable routes, not ent
 
 ## AG-06 — Role & Skill Discovery
 
-Before task admission/execution follow the protocol's action gate. Before delegation read [MA](docs/agents/multi-agent-execution-protocol.md), [Role Framework](docs/agents/role-framework.md), [Assignment Contract](docs/agents/task-assignment-contract.md) and [Knowledge Gap Protocol](docs/agents/knowledge-gap-protocol.md). Choose only necessary profiles, actual capabilities and permitted resources; MA v1.3 governs capacity. Read relevant [project skills](.agents/skills/README.md) even without native discovery; report skills used and actual delegation/solo limitations. No extra authority is granted by a skill.
+Before task admission/execution follow the protocol's action gate. Before delegation read [MA](docs/agents/multi-agent-execution-protocol.md), [Role Framework](docs/agents/role-framework.md), [Assignment Contract](docs/agents/task-assignment-contract.md) and [Knowledge Gap Protocol](docs/agents/knowledge-gap-protocol.md). Choose only necessary profiles, actual capabilities and permitted resources; MA v1.3 governs capacity. Read relevant [project skills](.agents/skills/README.md) even without native discovery; report skills used and actual delegation, independence and capability limitations. No extra authority is granted by a skill.
 
 ## AG-07 — Verification & Evidence
 
-Use [Verification Loop](docs/workflows/development/verification-loop.md), task-specific acceptance, [Development Workflow](docs/workflows/development/development-workflow.md), applicable independent QA/review and existing test/CI gates. For affected UI follow the applicable design standards and actual browser/theme/viewport checks, including mandatory screenshots where specified. Report exact SHA, PR, checks, observed results, limits and next action in Vietnamese; source integration is not hosted acceptance.
+Use [Verification Loop](docs/workflows/development/verification-loop.md), task-specific acceptance, [Development Workflow](docs/workflows/development/development-workflow.md), applicable independent QA/review and existing test/CI gates; Mít delegates substantive checks and final exact-candidate review to independent children, checks evidence and does not issue or override substantive PASS. For affected UI follow the applicable design standards and actual browser/theme/viewport checks, including mandatory screenshots where specified. Report exact SHA, PR, checks, observed results, limits and next action in Vietnamese; source integration is not hosted acceptance.
 
 ## AG-08 — Stop & Escalation
 
