@@ -3,7 +3,10 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { capture } from "../../../scripts/content/lesson-quality/browser.mjs";
 import { inspectUnit } from "../../../scripts/content/lesson-quality/candidate.mjs";
-import { readLesson } from "../../../scripts/content/lesson-quality/scope.mjs";
+import {
+  readLesson,
+  sha256,
+} from "../../../scripts/content/lesson-quality/scope.mjs";
 import {
   chapter,
   interactive,
@@ -80,6 +83,33 @@ So sánh bằng chứng ở từng lần thay đổi trạng thái trước khi 
 
 <details><summary>Đáp án</summary><p>Chính xác!</p></details>`,
   );
+  // A real canonical Summary exercises the existing lazy PDF download.
+  for (const [unit, slug] of [
+    [good, "reading"],
+    [live, "interactive"],
+  ]) {
+    const summaryDir = join(
+      site,
+      "src/content/summaries/stable-topic-id/stable-chapter-id",
+    );
+    await mkdir(summaryDir, { recursive: true });
+    const summary = `---
+lessonId: ${unit.lesson.id}
+domainId: stable-topic-id
+moduleId: stable-chapter-id
+slug: ${slug}
+title: Tài liệu lưu nội dung fixture
+locale: vi
+version: 1
+---
+
+## Ví dụ thử nghiệm
+
+Đối chiếu mã đơn và trạng thái bàn giao trước khi kết luận về nút Hủy.
+`;
+    await writeFile(join(summaryDir, `${slug}.vi.md`), summary);
+    unit.summary = { locale: "vi", version: 1, digest: sha256(summary) };
+  }
   Object.assign(fixture.env, {
     VERCEL: "1",
     VERCEL_ENV: "preview",

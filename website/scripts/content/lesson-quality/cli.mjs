@@ -4,6 +4,11 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { createStaticFixture } from "../../../tests/fixtures/staticBuildFixture.mjs";
+import {
+  artifactIdentity,
+  artifactReader,
+  matchesArtifact,
+} from "./artifact.mjs";
 import { capture } from "./browser.mjs";
 import { inspectUnit } from "./candidate.mjs";
 import { checkReceipt, readReceipts } from "./evidence.mjs";
@@ -41,6 +46,7 @@ assert.equal(
 
 const report = {
   candidate,
+  sourceHead: reader.commit(process.env.TESTERLAB_PR_HEAD_SHA || candidate),
   base,
   product: reader.product(candidate),
   result: "NOT_RUN",
@@ -143,19 +149,45 @@ try {
       }
     }
     const receipts = readReceipts(reader.records(base, candidate));
+    const getArtifact = artifactReader(process.env.GITHUB_TOKEN);
     for (const [i, unit] of units.entries()) {
       const inspected = report.units[i];
-      inspected.issues.push(
-        ...checkReceipt(
-          unit,
-          report.product,
-          inspected.rendered,
-          receipts.get(unit.key),
-          reader,
-          candidate,
-          { restricted: unit.lesson.status === "draft" && !safe },
-        ),
+      const receipt = receipts.get(unit.key);
+      const restricted = unit.lesson.status === "draft" && !safe;
+      const problems = checkReceipt(
+        unit,
+        report.product,
+        inspected.rendered,
+        receipt,
+        reader,
+        candidate,
+        { restricted },
       );
+      inspected.issues.push(...problems);
+      if (!problems.length) {
+        try {
+          const manifest = await getArtifact(
+            artifactIdentity(receipt.artifact, restricted),
+          );
+          if (
+            !matchesArtifact(
+              manifest,
+              unit,
+              report.product,
+              inspected.rendered,
+              receipt,
+            )
+          )
+            inspected.issues.push(
+              "CP-QG08: linked artifact does not contain the exact complete successful browser/PDF observations.",
+            );
+          else inspected.reviewArtifact = receipt.artifact;
+        } catch (error) {
+          inspected.issues.push(
+            "CP-QG08: linked artifact could not be verified. " + error.message,
+          );
+        }
+      }
       inspected.result = inspected.issues.length ? "FAIL" : "MACHINE_PASS";
     }
     report.result = report.units.some(({ result }) => result !== "MACHINE_PASS")

@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: website-ci-${{ github.event_name }}-${{ github.ref }}
@@ -84,6 +85,8 @@ jobs:
         id: lesson-quality-candidate
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TESTERLAB_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           TESTERLAB_REPO_PRIVATE: ${{ github.event.repository.private }}
         run: |
           set -euo pipefail
@@ -101,9 +104,15 @@ jobs:
           fi
           pnpm lesson:quality "${options[@]}"
       - name: Keep authorized lesson quality evidence
+        id: lesson-quality-artifact
         if: ${{ !cancelled() && (steps.lesson-quality-fixture.outcome != 'skipped' || steps.lesson-quality-candidate.outcome != 'skipped') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lesson-quality-${{ github.run_attempt }}
           path: website/test-results/lesson-quality/
           if-no-files-found: error
+      - name: Link lesson quality evidence
+        if: ${{ !cancelled() && steps.lesson-quality-artifact.outputs.artifact-url != '' }}
+        env:
+          LESSON_EVIDENCE: ${{ steps.lesson-quality-artifact.outputs.artifact-url }}
+        run: printf '\n[Lesson quality evidence](%s)\n' "$LESSON_EVIDENCE" >> "$GITHUB_STEP_SUMMARY"

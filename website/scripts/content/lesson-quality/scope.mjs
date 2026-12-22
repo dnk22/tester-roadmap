@@ -191,6 +191,7 @@ export function selectUnits(
         selected.set(key, { lesson, mode: "lesson" });
     } else if (
       !prior ||
+      prior.status === "archived" ||
       prior.path !== lesson.path ||
       prior.teaching !== lesson.teaching ||
       routeChanges.has(key) ||
@@ -229,6 +230,10 @@ export function selectUnits(
       )
         continue;
       const lesson = current.lessons.get(key);
+      // The approved PDF pipeline supports source-first authoring. A source
+      // with no web lesson is covered by PDF validation and CP-04; it is not
+      // treated as an already rendered web lesson or exempted upon admission.
+      if (!lesson && !previous.lessons.has(key)) continue;
       if (!lesson)
         throw new Error(`Summary ${key} has no matching reviewable lesson.`);
       if (lesson.status === "archived") continue;
@@ -240,6 +245,10 @@ export function selectUnits(
     .map(([key, unit]) => ({
       key,
       ...unit,
-      summary: current.summaries.get(key),
+      summary:
+        current.summaries.get(key) ??
+        (unit.mode === "lesson" && unit.lesson.locale === "en"
+          ? current.summaries.get(unitKey(unit.lesson.id, "vi"))
+          : undefined),
     }));
 }

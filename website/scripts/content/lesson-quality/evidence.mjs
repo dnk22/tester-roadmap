@@ -1,30 +1,8 @@
+import { artifactIdentity } from "./artifact.mjs";
+
 const REVIEW_STAGES = ["CP-03", "CP-04", "CP-05", "CP-06", "CP-08", "CP-09"];
 const SHA = /^[a-f0-9]{40}$/u;
 const NONEMPTY = (value) => typeof value === "string" && value.trim() !== "";
-
-function evidenceLink(value, restricted) {
-  if (!NONEMPTY(value)) return false;
-  // Only addresses, never network requests. Reviewers verify actual access
-  // and substance; a syntactically valid link is not a review or receipt.
-  try {
-    const url = new URL(value);
-    const path = url.pathname.match(
-      /^\/dnk22\/([a-z0-9._-]+)\/actions\/runs\/\d+\/artifacts\/\d+\/?$/u,
-    );
-    return (
-      url.protocol === "https:" &&
-      !url.username &&
-      !url.password &&
-      !url.search &&
-      !url.hash &&
-      url.hostname === "github.com" &&
-      path &&
-      (restricted ? path[1] !== "tester-roadmap" : path[1] === "tester-roadmap")
-    );
-  } catch {
-    return false;
-  }
-}
 
 export function readReceipts(records) {
   const result = new Map();
@@ -89,7 +67,7 @@ export function checkReceipt(
     "CP-QG07/08: recorded candidate is not a verified ancestor with the same product tree.",
   );
   reject(
-    evidenceLink(receipt.artifact, restricted) &&
+    artifactIdentity(receipt.artifact, restricted) &&
       (!restricted || receipt.visibility === "restricted"),
     restricted
       ? "CP-QG08: Draft requires a separately authorized private evidence channel; public CI artifacts are not allowed."

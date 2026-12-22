@@ -1,0 +1,182 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { createWriteStream } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { Readable, Transform } from "node:stream";
+import { pipeline } from "node:stream/promises";
+
+const API = "https://api.github.com";
+const MAX_ARCHIVE_BYTES = 64 * 1024 ** 2;
+const PATH =
+  /^\/dnk22\/([a-z0-9._-]+)\/actions\/runs\/(\d+)\/artifacts\/(\d+)\/?$/u;
+
+export function artifactIdentity(value, restricted) {
+  if (typeof value !== "string" || !value) return null;
+  try {
+    const url = new URL(value);
+    const path = url.pathname.match(PATH);
+    if (
+      url.origin !== "https://github.com" ||
+      url.username ||
+      url.password ||
+      url.search ||
+      url.hash ||
+      !path ||
+      (restricted ? path[1] === "tester-roadmap" : path[1] !== "tester-roadmap")
+    )
+      return null;
+    return {
+      repository: `dnk22/${path[1]}`,
+      runId: Number(path[2]),
+      artifactId: Number(path[3]),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function byteLimit(max, hash) {
+  let bytes = 0;
+  return new Transform({
+    transform(chunk, _encoding, done) {
+      bytes += chunk.length;
+      hash.update(chunk);
+      done(
+        bytes > max
+          ? new Error("Evidence archive exceeds the allowed size.")
+          : null,
+        chunk,
+      );
+    },
+  });
+}
+
+export function artifactReader(token, fetcher = fetch) {
+  const cache = new Map();
+  async function api(path, redirect = "error") {
+    assert.ok(token, "Authorized Website CI artifact access is missing.");
+    const response = await fetcher(API + path, {
+      redirect,
+      headers: {
+        accept: "application/vnd.github+json",
+        authorization: "Bearer " + token,
+      },
+      signal: AbortSignal.timeout(20000),
+    });
+    assert.ok(
+      response.ok || (redirect === "manual" && response.status === 302),
+      "GitHub evidence API returned " + response.status,
+    );
+    return response;
+  }
+  async function retrieve({ repository, runId, artifactId }) {
+    const actions = `/repos/${repository}/actions`;
+    const artifact = await (
+      await api(`${actions}/artifacts/${artifactId}`)
+    ).json();
+    assert.equal(artifact.id, artifactId);
+    assert.equal(artifact.expired, false);
+    assert.equal(artifact.workflow_run?.id, runId);
+    assert.match(artifact.name, /^lesson-quality-\d+$/u);
+    assert.ok(
+      Number.isInteger(artifact.size_in_bytes) &&
+        artifact.size_in_bytes > 0 &&
+        artifact.size_in_bytes <= MAX_ARCHIVE_BYTES,
+      "Invalid evidence archive size.",
+    );
+
+    const run = await (await api(`${actions}/runs/${runId}`)).json();
+    assert.equal(run.id, runId);
+    assert.equal(run.path, ".github/workflows/website-ci.yml");
+    assert.equal(run.status, "completed");
+    assert.equal(run.head_sha, artifact.workflow_run.head_sha);
+    if (repository !== "dnk22/tester-roadmap") {
+      const repo = await (await api(`/repos/${repository}`)).json();
+      assert.equal(
+        repo.private,
+        true,
+        "Draft evidence repository is not private.",
+      );
+    }
+
+    const redirect = await api(
+      `${actions}/artifacts/${artifactId}/zip`,
+      "manual",
+    );
+    assert.equal(redirect.status, 302, "Missing private download redirect.");
+    const location = new URL(redirect.headers.get("location"));
+    assert.equal(location.protocol, "https:");
+    assert.ok(!location.username && !location.password);
+    // The GitHub bearer is never forwarded to the signed archive URL.
+    const archive = await fetcher(location, {
+      redirect: "error",
+      signal: AbortSignal.timeout(35000),
+    });
+    assert.ok(
+      archive.ok && archive.body,
+      "Evidence archive could not be read.",
+    );
+    const temp = await mkdtemp(join(tmpdir(), "cp-quality-artifact-"));
+    try {
+      const file = join(temp, "evidence.zip");
+      const digest = createHash("sha256");
+      await pipeline(
+        Readable.fromWeb(archive.body),
+        byteLimit(MAX_ARCHIVE_BYTES, digest),
+        createWriteStream(file, { flags: "wx" }),
+      );
+      assert.equal(
+        artifact.digest,
+        "sha256:" + digest.digest("hex"),
+        "Evidence archive digest mismatch.",
+      );
+      const raw = execFileSync("unzip", ["-p", file, "lesson-quality.json"], {
+        encoding: "utf8",
+        timeout: 5000,
+        maxBuffer: 4 * 1024 ** 2,
+      });
+      const manifest = JSON.parse(raw);
+      assert.equal(
+        manifest.sourceHead,
+        run.head_sha,
+        "Evidence manifest does not bind to the Website CI run's source head.",
+      );
+      return manifest;
+    } finally {
+      await rm(temp, { recursive: true, force: true });
+    }
+  }
+  return (identity) => {
+    const key = JSON.stringify(identity);
+    if (!cache.has(key)) cache.set(key, retrieve(identity));
+    return cache.get(key);
+  };
+}
+
+export function matchesArtifact(manifest, unit, product, render, receipt) {
+  if (manifest.sourceHead !== receipt.candidate || manifest.product !== product)
+    return false;
+  const item = manifest.units?.find(({ key }) => key === unit.key);
+  return (
+    item?.mode === unit.mode &&
+    item.source === unit.lesson.digest &&
+    item.summary === (unit.summary?.digest ?? null) &&
+    (!unit.summary ||
+      (item.pdf?.result === "DOWNLOADED" &&
+        /^[a-f0-9]{64}$/u.test(receipt.pdf?.sha256 ?? "") &&
+        item.pdf.sha256 === receipt.pdf.sha256)) &&
+    item.rendered.length === render.length &&
+    render.every(({ route, sha256 }) =>
+      item.rendered.some(
+        (evidence) =>
+          evidence.route === route &&
+          evidence.sha256 === sha256 &&
+          evidence.browser?.length === 2 &&
+          evidence.browser.every(({ outcome }) => outcome === "PASS"),
+      ),
+    )
+  );
+}

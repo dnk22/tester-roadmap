@@ -7,6 +7,10 @@ export async function inspectUnit(dist, unit, routes) {
   const { lesson, mode } = unit;
   const rendered = [];
   const issues = [];
+  if (!unit.summary || unit.summary.version !== lesson.version)
+    issues.push(
+      "CP-QG08: no matching current-version Summary/PDF input for selected lesson.",
+    );
   if (!routes?.length)
     issues.push(
       "CP-QG10: no emitted canonical route for selected lesson source.",
@@ -43,6 +47,9 @@ export async function inspectUnit(dist, unit, routes) {
     mode,
     source: lesson.digest,
     summary: unit.summary?.digest ?? null,
+    summaryResource: unit.summary
+      ? `/lesson-summary-data/${lesson.id}/${unit.summary.locale}-v${unit.summary.version}.json`
+      : null,
     status: lesson.status,
     rendered,
     issues,

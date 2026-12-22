@@ -248,3 +248,162 @@ test("missing, stale, wrong-locale, skipped or self-review evidence and unclosed
     /duplicate/u,
   );
 });
+
+test("Website CI evidence reads a verified bounded archive without forwarding the bearer", async () => {
+  const { artifactIdentity, artifactReader } =
+    await import("../scripts/content/lesson-quality/artifact.mjs");
+  const { createHash } = await import("node:crypto");
+  const fixture = Buffer.from(
+    "UEsDBBQAAAAIAFxfll1txPLLIQAAAEQAAAATAAAAbGVzc29uLXF1YWxpdHkuanNvbqtWKs4vLUpO9UhNTFGyUkokEijpKJXmZZYUK1lFx9YCAFBLAQIUAxQAAAAIAFxfll1txPLLIQAAAEQAAAATAAAAAAAAAAAAAACAAQAAAABsZXNzb24tcXVhbGl0eS5qc29uUEsFBgAAAAABAAEAQQAAAFIAAAAAAA==",
+    "base64",
+  );
+  const candidate = "a".repeat(40);
+  const good =
+    "https://github.com/dnk22/tester-roadmap/actions/runs/1/artifacts/2";
+  const identity = artifactIdentity(good, false);
+  assert.equal(artifactIdentity(good, true), null);
+  assert.equal(
+    artifactIdentity(good.replace("github.com", "example.test"), false),
+    null,
+  );
+  assert.equal(artifactIdentity(good + "?token=insecure", false), null);
+  assert.equal(
+    artifactIdentity(good.replace("tester-roadmap", "another-repo"), false),
+    null,
+  );
+  let requestCount = 0;
+  const makeReader = (patch) =>
+    artifactReader("example-bearer", async (reference, options) => {
+      const url = new URL(reference);
+      requestCount++;
+      if (url.hostname === "artifacts.example.test") {
+        assert.equal(options.headers, undefined);
+        return new Response(fixture);
+      }
+      assert.equal(url.hostname, "api.github.com");
+      assert.equal(options.headers.authorization, "Bearer example-bearer");
+      if (url.pathname.endsWith("/zip"))
+        return new Response(null, {
+          status: 302,
+          headers: { location: "https://artifacts.example.test/receipt" },
+        });
+      if (url.pathname.includes("/runs/"))
+        return Response.json({
+          id: 1,
+          path: ".github/workflows/website-ci.yml",
+          status: "completed",
+          head_sha: candidate,
+        });
+      return Response.json({
+        id: 2,
+        name: "lesson-quality-1",
+        expired: false,
+        workflow_run: { id: 1, head_sha: candidate },
+        size_in_bytes: fixture.length,
+        digest: "sha256:" + createHash("sha256").update(fixture).digest("hex"),
+        ...patch,
+      });
+    });
+  const read = makeReader({});
+  assert.equal((await read(identity)).sourceHead, candidate);
+  assert.deepEqual((await read(identity)).units, []);
+  assert.equal(
+    requestCount,
+    4,
+    "One download serves all units using the same artifact.",
+  );
+  await assert.rejects(makeReader({ expired: true })(identity));
+  await assert.rejects(
+    makeReader({ digest: "sha256:" + "c".repeat(64) })(identity),
+    /digest mismatch/u,
+  );
+});
+
+test("published artifacts need actual route browser observations, PDF identity and exact matching source", async () => {
+  const { matchesArtifact } =
+    await import("../scripts/content/lesson-quality/artifact.mjs");
+  const candidate = "a".repeat(40);
+  const pdf = { result: "DOWNLOADED", sha256: "c".repeat(64) };
+  const lessonUnit = {
+    key: "stable:vi",
+    mode: "lesson",
+    lesson,
+    summary: { digest: "summary" },
+  };
+  const route = {
+    route: "/learn/example/",
+    sha256: "render",
+    browser: [
+      { width: 1440, theme: "light", outcome: "PASS" },
+      { width: 390, theme: "dark", outcome: "PASS" },
+    ],
+  };
+  const artifactUnit = {
+    key: lessonUnit.key,
+    source: lesson.digest,
+    summary: lessonUnit.summary.digest,
+    mode: lessonUnit.mode,
+    pdf,
+    rendered: [route],
+  };
+  const receipt = { candidate, pdf };
+  const check = (unit, product = "product") =>
+    matchesArtifact(
+      { sourceHead: candidate, product, units: [unit] },
+      lessonUnit,
+      "product",
+      [route],
+      receipt,
+    );
+  assert.equal(check(artifactUnit), true);
+  assert.equal(check(artifactUnit, "old"), false);
+  assert.equal(
+    check({ ...artifactUnit, pdf: { ...pdf, sha256: "other PDF" } }),
+    false,
+  );
+  assert.equal(
+    check({ ...artifactUnit, rendered: [{ ...route, browser: [] }] }),
+    false,
+  );
+  assert.equal(
+    check({
+      ...artifactUnit,
+      rendered: [
+        {
+          ...route,
+          browser: route.browser.map((observation) => ({
+            ...observation,
+            outcome: "FAIL",
+          })),
+        },
+      ],
+    }),
+    false,
+  );
+});
+
+test("restoring an archived lesson admits it; approved source-first Summary is not an already rendered lesson", () => {
+  const dropped = { [lessonPath]: source().replace("published", "archived") };
+  const published = { [lessonPath]: source() };
+  const summaryPath = "website/src/content/summaries/test/stable.vi.md";
+  const summary = "---\nlessonId: stable\nlocale: vi\nversion: 1\n---\n";
+  assert.equal(
+    selectUnits(readFrom(dropped, published), "old", "new")[0].mode,
+    "lesson",
+  );
+  assert.deepEqual(
+    selectUnits(readFrom({}, { [summaryPath]: summary }), "old", "new"),
+    [],
+  );
+  assert.equal(
+    selectUnits(
+      readFrom(
+        { [summaryPath]: summary },
+        { [summaryPath]: summary, ...published },
+      ),
+      "old",
+      "new",
+    )[0].mode,
+    "lesson",
+  );
+});

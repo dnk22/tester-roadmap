@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
+import { sha256 } from "./scope.mjs";
 
 const bodySelector = ".lesson-body.learning-content";
 
@@ -54,7 +55,7 @@ async function verifyDetails(item, context) {
 }
 
 async function verifyIsland(item, context) {
-  const { body, page, stem, noJs, url, route, rendered } = context;
+  const { body, page, stem, noJs, url, route, rendered, mobile } = context;
   const card = body.locator(".learning-interactive").nth(item.ordinal);
   const fallback = (
     await visit(noJs, url, route, rendered.locale, rendered.shellLocale)
@@ -72,8 +73,11 @@ async function verifyIsland(item, context) {
     const [previous, next] = await controls.all();
     assert.equal(await previous.getAttribute("aria-disabled"), "true");
     const initial = await feedback.innerText();
-    await next.focus();
-    await page.keyboard.press("Enter");
+    if (mobile) await next.tap();
+    else {
+      await next.focus();
+      await page.keyboard.press("Enter");
+    }
     assert.notEqual(await feedback.innerText(), initial);
     await card.screenshot({ path: stem + "-next.png" });
     let count = 0;
@@ -85,6 +89,9 @@ async function verifyIsland(item, context) {
     }
     await previous.click();
     assert.equal(await next.isEnabled(), true);
+    await next.click();
+    assert.notEqual(await feedback.innerText(), initial);
+    return initial;
   } else {
     assert.match(await fallback.innerText(), /\bGiB\b/u);
     assert.equal(await fallback.getByRole("slider").count(), 0);
@@ -100,6 +107,12 @@ async function verifyIsland(item, context) {
     await card.screenshot({ path: stem + "-above-capacity.png" });
     await card.getByRole("button").click();
     assert.equal(await slider.inputValue(), initial);
+    await slider.focus();
+    await page.keyboard.press(
+      initial === (await slider.getAttribute("max")) ? "Home" : "End",
+    );
+    assert.notEqual(await slider.inputValue(), initial);
+    return initial;
   }
 }
 
@@ -180,6 +193,7 @@ export async function capture(url, report, output) {
             }
             const stem = prefix + "-" + width + "-" + options.colorScheme;
             await page.screenshot({ path: stem + ".png", fullPage: true });
+            const resets = [];
             for (const [index, item] of interactions.entries()) {
               const test = {
                 body,
@@ -191,10 +205,12 @@ export async function capture(url, report, output) {
                 route,
                 rendered,
               };
-              await (item.kind === "details" ? verifyDetails : verifyIsland)(
-                item,
-                test,
-              );
+              if (item.kind === "details") await verifyDetails(item, test);
+              else
+                resets.push({
+                  ...item,
+                  initial: await verifyIsland(item, test),
+                });
               state.interactions.push({
                 kind: item.kind,
                 section: item.section,
@@ -203,6 +219,21 @@ export async function capture(url, report, output) {
             }
             if (interactions.length) {
               await page.reload();
+              for (const { ordinal, kind, initial } of resets) {
+                const widget = body
+                  .locator(".learning-interactive")
+                  .nth(ordinal);
+                await widget.scrollIntoViewIfNeeded();
+                if (kind === "StepFlow") {
+                  const live = widget.locator('[aria-live="polite"]');
+                  await live.waitFor();
+                  assert.equal(await live.innerText(), initial);
+                } else {
+                  const slider = widget.getByRole("slider");
+                  await slider.waitFor();
+                  assert.equal(await slider.inputValue(), initial);
+                }
+              }
               for (const item of interactions.filter(
                 ({ kind }) => kind === "details",
               ))
@@ -215,15 +246,22 @@ export async function capture(url, report, output) {
                 );
             }
             if (!mobile && unit.summary && !unit.pdf) {
-              const button = page.locator("lesson-pdf-download button");
+              const pdf = page.locator("lesson-pdf-download");
+              assert.equal(
+                await pdf.getAttribute("data-resource"),
+                unit.summaryResource,
+                "Lesson PDF resource must match exact selected Summary locale and version.",
+              );
+              const button = pdf.locator("button");
               assert.equal(
                 await button.count(),
                 1,
                 "Selected Summary has no PDF control at " + route,
               );
-              const pending = page.waitForEvent("download", { timeout: 20000 });
-              await button.click();
-              const download = await pending;
+              const [download] = await Promise.all([
+                page.waitForEvent("download", { timeout: 20000 }),
+                button.click(),
+              ]);
               const save = prefix + ".pdf";
               await download.saveAs(save);
               const bytes = await readFile(save);
@@ -231,6 +269,7 @@ export async function capture(url, report, output) {
               unit.pdf = {
                 result: "DOWNLOADED",
                 file: save.slice(output.length + 1),
+                sha256: sha256(bytes),
               };
             }
             state.outcome = "PASS";
