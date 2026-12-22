@@ -7,7 +7,7 @@ description: Author and review lessons, overviews, quiz bank, practice content, 
 
 Read docs/workflows/content-authoring-guide.md and applicable content architecture, lesson, question bank, practice, terminology, validation and module specs; read lesson-pdf-pipeline.md for summaries.
 - Confirm authorized module, objectives, prerequisites, stable IDs and publication status. No unapproved curriculum/activation.
-- For Lesson assignments read the current [CP stage router](../../../docs/workflows/cp/README.md) and applicable standards. Teach the underlying concepts/mechanisms before or alongside tester application, use consistent English/Vietnamese terms, concrete examples and meaningful representations. Preserve VI/EN identity and fallback. Verify actual learner outcomes and standalone Summary/PDF content; no length/media quotas.
+- For Lesson assignments read the current [CP stage router](../../../docs/workflows/cp/README.md) and applicable standards. Teach concept first and apply the scoped CP-QG gates: real worked examples, meaningful representations, embedded learner feedback, independent learner probes and exact-candidate render/PDF evidence. Preserve Vietnamese/English identity and fallback. No extra media/length quotas or mandatory simulator.
 - Use approved content blocks/components, no per-lesson CSS or decorative filler. Align examples, mistakes and interactions with objectives.
 - Quiz stems must be unambiguous, distractors plausible, rationale correct; preserve bank mapping and grading. Practice tasks verifiable, use approved fixtures.
 - Summaries contain standalone core lesson knowledge, not implementation/architecture docs. Validate content/PDF/manifest and applicable browser acceptance; follow module delivery/publication gates.

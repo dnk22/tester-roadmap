@@ -8,6 +8,8 @@ Documentation organization revision, 2026-12-17 ICT. Carries forward PO-approved
 
 **PO-approved Quality Loop (2026-12-20 ICT):** For new admissions and expressly authorized future refinements, enforce [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) at each substantive node, including independent baseline, evidence score, mandatory gates and up to three corrections. No dependent progression before PASS. Existing Newbie and publication work unchanged.
 
+**PO-approved hard learning-experience gates (2026-12-22 ICT):** [CP-QG01–10](content-production-workflow.md#po-amendment--hard-learning-experience-gates-2026-12-22-ict) govern newly admitted and expressly refined substantive lessons at existing CP/QL/MP checkpoints. Apply the linked stage standards for worked examples, semantic representation, embedded learner decision/feedback, resolved density diagnostics and exact-candidate browser/PDF evidence. This supersedes conflicting optionality without changing role independence, publication or unchanged historical acceptance.
+
 ## Read by assignment
 
 The canonical assignment routes are in the structured metadata below (read manually when the resolver is unavailable). `guidance` includes the existing non-document inputs and applicability requirements. Shared authority and actual task-specific constraints still apply. Each assigned CP role/agent must read its own applicable stage standards at the approved revision before execution, not use a parent summary as a substitute. Mít resolves and verifies the role's read scope; unrelated agents and idle intake do not read CP by default. Module-specific review feedback is supplied only to the roles whose assignment it affects; it is not a standing CP rule or a new required read for other modules. Apply the existing Educational QA and review gates; when actual output falls short, correct the scoped findings on the existing PR before PO acceptance.
@@ -91,7 +93,7 @@ The canonical assignment routes are in the structured metadata below (read manua
       "requires": [
         "CP-INSTRUCTIONAL-DESIGN"
       ],
-      "guidance": "Instructional Design, verified CP-02 handoff and objectives",
+      "guidance": "Instructional Design, verified CP-02 handoff, material outcome probes, worked example, representation and embedded action plans",
       "assignment": "AR-02 / CP-03"
     },
     {
@@ -149,7 +151,7 @@ The canonical assignment routes are in the structured metadata below (read manua
       "requires": [
         "CP-EDUCATIONAL-QA"
       ],
-      "guidance": "Educational QA, actual Summary/MDX, plan, verified sources and relevant standards",
+      "guidance": "Frozen independent probes, actual Summary/MDX/PDF, rendered representation, feedback and transfer, applicable QP/PP alignment",
       "assignment": "AR-06 / CP-08"
     },
     {
@@ -162,7 +164,7 @@ The canonical assignment routes are in the structured metadata below (read manua
       "requires": [
         "CP-TECHNICAL-VALIDATION"
       ],
-      "guidance": "Technical Validation, actual exact candidate, scoped tests and applicable design/PDF contracts",
+      "guidance": "Technical Validation, actual exact-candidate full render, interaction and fallback, scoped tests, PDF and MP evidence",
       "assignment": "AR-07 / CP-09"
     },
     {
@@ -172,8 +174,11 @@ The canonical assignment routes are in the structured metadata below (read manua
       "roles": [
         "AR-08"
       ],
-      "requires": [],
-      "guidance": "Workflow, applicable standards, actual integrated candidate and QA evidence",
+      "requires": [
+        "CP-EDUCATIONAL-QA",
+        "CP-TECHNICAL-VALIDATION"
+      ],
+      "guidance": "Applicable standards, actual integrated source/render/PDF and interaction evidence, QA and Execution Report audit",
       "assignment": "AR-08 / final review"
     },
     {
@@ -205,6 +210,79 @@ The canonical assignment routes are in the structured metadata below (read manua
       ],
       "guidance": "Assist AR-05 when assigned; respect content-only permissions and actual handoffs.",
       "assignment": "AR-03 / CP-07"
+    },
+    {
+      "stages": [
+        "CP-02"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "CP-KNOWLEDGE",
+        "CP-EDUCATIONAL-QA"
+      ],
+      "guidance": "Freeze expected outcomes/source criteria before the actual research handoff.",
+      "assignment": "AR-06 / CP-02 independent gate"
+    },
+    {
+      "stages": [
+        "CP-03"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "CP-INSTRUCTIONAL-DESIGN",
+        "CP-EDUCATIONAL-QA"
+      ],
+      "guidance": "Freeze learner probes before reading the plan; check progression, example, representation and embedded action.",
+      "assignment": "AR-06 / CP-03 independent gate"
+    },
+    {
+      "stages": [
+        "CP-04"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "CP-INSTRUCTIONAL-DESIGN",
+        "CP-KNOWLEDGE-SUMMARY",
+        "CP-EDUCATIONAL-QA"
+      ],
+      "guidance": "Review the actual teaching draft, worked example, density and standalone Summary.",
+      "assignment": "AR-06 / CP-04 independent gate"
+    },
+    {
+      "stages": [
+        "CP-05",
+        "CP-06"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "CP-PRESENTATION",
+        "CP-EDUCATIONAL-QA"
+      ],
+      "guidance": "Independently review learning fit, separate from technical feasibility.",
+      "assignment": "AR-06 / CP-05–06 independent learning-fit gate"
+    },
+    {
+      "stages": [
+        "CP-06",
+        "CP-07"
+      ],
+      "roles": [
+        "AR-07"
+      ],
+      "requires": [
+        "CP-PRESENTATION",
+        "CP-TECHNICAL-VALIDATION"
+      ],
+      "guidance": "Verify actual component, accessibility/fallback and technical fit; compare implementation/render to pinned design.",
+      "assignment": "AR-07 / CP-06–07 independent technical gate"
     },
     {
       "stages": [
