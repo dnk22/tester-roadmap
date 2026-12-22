@@ -1,4 +1,4 @@
-# HE-06 — Harness Evaluation and Maintenance
+# Harness Evaluation and Maintenance
 
 <!-- docs-graph -->
 ```json
@@ -15,7 +15,7 @@
 ```
 <!-- /docs-graph -->
 
-PO approved 2026-12-17 ICT. Harness quality is measured by correct task outcomes and evidence, not maximum automation or minimum tokens. Use existing milestone/review handoffs, no extra scheduler, tracking task, standing telemetry worker, external analytics or mandatory report per poll.
+Harness quality is measured by correct task outcomes and evidence, not maximum automation or minimum tokens. Use existing milestone/review handoffs, no extra scheduler, tracking task, standing telemetry worker, external analytics or mandatory report per poll.
 
 ## Evaluation dimensions
 
@@ -32,7 +32,7 @@ PO approved 2026-12-17 ICT. Harness quality is measured by correct task outcomes
 
 ## Sampling and comparison
 
-At next real intake/review use existing handoff to record revision, task/role, actual mandatory/conditional reads, observed outcome and limitations. Compare a real idle poll and a real active task if available; do not fabricate activity or restart N02. Replay synthetic cases on disposable checkout only for unsafe/rare cases (conflict, missing dependency, retry stall, semantic change). Baseline before HE-01–04: old four files AGENTS/Development/Scheduled/Implementation Status about 373.71 KB; HE-04 unconditional set measured 52.64 KB at d163348, different file sets and not actual tokens. Use fresh measured current bytes for current comparison; do not present those historical totals as equivalent runtime metrics. Establish actual baseline over subsequent legitimate handoffs; small samples are illustrative, not statistical proof. No invented duration/token/cost or estimated defect rates as measured data.
+At next real intake/review use existing handoff to record revision, task/role, actual mandatory/conditional reads, observed outcome and limitations. Compare a real idle poll and a real active task if available; do not fabricate activity or restart accepted work. Replay synthetic cases on disposable checkout only for unsafe/rare cases (conflict, missing dependency, retry stall, semantic change). Establish actual baseline over subsequent legitimate handoffs; small samples are illustrative, not statistical proof. No invented duration/token/cost or estimated defect rates as measured data.
 
 ## Decision rule
 

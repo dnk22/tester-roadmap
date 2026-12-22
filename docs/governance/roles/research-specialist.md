@@ -14,7 +14,7 @@
 ```
 <!-- /docs-graph -->
 
-Approved 2026-12-16 ICT. MA mapping: Research. Logical role, not a credential/model entitlement. Follow [framework](role-framework.md), [knowledge gap protocol](knowledge-gap-protocol.md), [assignment contract](task-assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
+Role profile; competency and permission must be verified. Follow [framework](README.md), [knowledge gap protocol](../knowledge-gap-resolution.md), [assignment contract](../assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
 
 ## Required competency
 Computer Science/Software Engineering, software testing, IT fundamentals, domain-specific technical concepts, research methodology, source evaluation, fact vs inference. Rules research additionally knows project architecture, design system, versioning and actual component contracts.
@@ -29,4 +29,4 @@ Read-only source; internal research notes returned to Mít; safe focused tests i
 
 ## Assessment Research / QP-01 — QP v1.0
 
-Read [QP index](../workflows/qp/README.md) and [stage standard](../workflows/qp/question-production-workflow.md). Reuse pinned CP research handoff where available; review actual taught Lesson, Summary, objectives, references and current bank; research gaps, misconceptions and assessment/transfer scenarios only as needed. Output compact knowledge/assessment brief; return material gaps to CP, no new knowledge curriculum. Current AR permissions, MA v1.3, KG and assignment contract unchanged.
+Read [QP index](../../workflows/qp/README.md) and [stage standard](../../workflows/qp/question-production-workflow.md). Reuse pinned CP research handoff where available; review actual taught Lesson, Summary, objectives, references and current bank; research gaps, misconceptions and assessment/transfer scenarios only as needed. Output compact knowledge/assessment brief; return material gaps to CP, no new knowledge curriculum. Current AR permissions, MA, KG and assignment contract unchanged.

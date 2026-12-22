@@ -1,4 +1,4 @@
-# GE-01 — Documentation Graph
+# Documentation Graph
 
 <!-- docs-graph -->
 ```json
@@ -6,7 +6,7 @@
 ```
 <!-- /docs-graph -->
 
-PO approved 2026-12-17 ICT. Read-only context routing, not execution orchestration. [HE-04](mit-scheduled-execution.md) and root [AGENTS.md](../../../AGENTS.md) remain the bootstrap and context-gate authority. GE-01 does not change admission, approved revisions, quality gates, task state, model/merge/hosted authority or schedules.
+Read-only context routing, not execution orchestration. [HE-04](context-loading.md) and root [AGENTS.md](../../../AGENTS.md) remain the bootstrap and context-gate authority. GE-01 does not change admission, approved revisions, quality gates, task state, model/merge/hosted authority or schedules.
 
 ## DG-R01–10
 
@@ -27,15 +27,17 @@ PO approved 2026-12-17 ICT. Read-only context routing, not execution orchestrati
 
 One marked JSON block per enrolled Markdown document, near the top (assignment section for workflow routers). The body remains authoritative for rules and acceptance. Required keys: `id`, `kind` (router, policy, workflow, specification, standard, contract, role, evidence). Optional keys: `requires`, `authority`, `related` (arrays of IDs); `conditional` (array of {id, when}, where when is applicable:ID); `historical` (immutable commit URLs, not traversed); `workflow`, `routes` (stage/role selector arrays, required IDs, guidance, assignment), `inputs`. IDs remain unchanged on relocation. Required and authority edges are followed; related/historical edges are not automatic reads. Conditional edges require explicit applicability decisions, never inferred false. References to unenrolled documents still apply under actual workflow/spec. Ordinary Markdown links are navigational; do not traverse every link as a requirement.
 
-AGENTS.md and Implementation Status use native fixed entrypoints; role/skill discovery retains native SKILL.md frontmatter (ID SKILL- plus upper-case native name). No metadata inserted into public MDX, task records, question bank or native skills. Branch-only patrol registers must be verified on their own branch as required by QA/CD; they are not duplicated into dev. Current governance and graph are pinned at verified dev SHA; task approvals/candidate and runtime evidence may be at other exact revisions. A plan does not replace those reads.
+AGENTS.md is a native entrypoint; management state is excluded from graph enrollment. role/skill discovery retains native SKILL.md frontmatter (ID SKILL- plus upper-case native name). No metadata inserted into public MDX, queue, task records, findings registers, execution reports, question bank or native skills. Branch-only patrol registers must be verified on their own branch as required by QA/CD; they are not duplicated into dev. Current governance and graph are pinned at verified dev SHA; task approvals/candidate and runtime evidence may be at other exact revisions. A plan does not replace those reads. Explicit --task lookups attach only the selected management row separately; never add the queue/record to required knowledge nodes.
 
 ## CLI
 
 From repository root (existing website package; no extra install for these commands):
 
 ```bash
+pnpm --dir website docs:tasks --ref VERIFIED_FULL_SHA
+pnpm --dir website docs:tasks --ref VERIFIED_FULL_SHA --task TASK-ID
 pnpm --dir website docs:list --ref VERIFIED_FULL_SHA
-pnpm --dir website docs:resolve --ref VERIFIED_FULL_SHA --task N02-DEVELOPMENT --workflow QP --stage QP-04 --role AR-06
+pnpm --dir website docs:resolve --ref VERIFIED_FULL_SHA --task TASK-ID --workflow QP --stage QP-04 --role AR-06
 pnpm --dir website docs:resolve --ref VERIFIED_FULL_SHA --workflow PP --stage PARENT --role MIT
 pnpm --dir website docs:resolve --ref VERIFIED_FULL_SHA --node WEBSITE-ARCHITECTURE --node CODING
 pnpm --dir website docs:graph --ref VERIFIED_FULL_SHA --format mermaid
@@ -46,7 +48,7 @@ pnpm --dir website docs:test
 
 Substitute full 40-hex verified commit SHA. CLI never fetches, checks out or modifies Git. Worktree mode is explicitly unpinned, for local authoring only, not execution. Use repeated `--include ID` / `--exclude ID` after assessing the corresponding conditional applicability; unresolved conditions remain visible and return exit 2. `--skill testerlab-content-authoring` (repeatable) selects actual applicable native skills; no automatic skill installation. Default output JSON; resolve supports `--format text`. Graph supports JSON or Mermaid. Exit 1 = validation/input error; 2 = unresolved context. Missing task/stage/role or unknown route cannot establish readiness. Structural graph errors fail closed. Relative-link errors in required documents remain unresolved; unrelated link errors fail the full validate audit but do not prevent resolving an otherwise valid assignment. Even an empty unresolved list does not authorize action: verify actual approval/record, dependencies, source/evidence, skills and any mandatory rules outside graph.
 
-L0/L1 use AG-04 unchanged. Use resolver for L2/L3, pass only relevant context to children, and load L4 evidence on demand. For direct engineering/review/publication select relevant nodes and existing AG-05 routes; not all task-specific standards are enrolled. For manual fallback, read workflow index JSON route and its referenced document IDs (search marker/ID), recursively resolve required/authority and applicable conditional edges, consult ordinary links and exact task/role/skill rules. Never skip a required read because CLI is absent.
+L0/L1 use AG-04 and the read-only task projection. Use resolver for L2/L3, pass only relevant context to children, and load L4 evidence on demand. For direct engineering/review/publication select relevant nodes and existing AG-05 routes; not all task-specific standards are enrolled. For manual fallback, read workflow index JSON route and its referenced document IDs (search marker/ID), recursively resolve required/authority and applicable conditional edges, consult ordinary links and exact task/role/skill rules. Never skip a required read because CLI is absent.
 
 ## Validation boundary
 

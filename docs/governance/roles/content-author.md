@@ -14,7 +14,7 @@
 ```
 <!-- /docs-graph -->
 
-Approved 2026-12-16 ICT. MA mapping: Content. Logical role, not a credential/model entitlement. Follow [framework](role-framework.md), [knowledge gap protocol](knowledge-gap-protocol.md), [assignment contract](task-assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
+Role profile; competency and permission must be verified. Follow [framework](README.md), [knowledge gap protocol](../knowledge-gap-resolution.md), [assignment contract](../assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
 
 ## Required competency
 Domain knowledge, technical writing, Vietnamese and English terminology, documentation style, Markdown/MDX, instructional plan interpretation, reference attribution and Summary/PDF contract.
@@ -29,4 +29,4 @@ Scoped content write only; no shared UI, schema, bank or assessment changes unle
 
 ## Question Authoring / QP-03 — QP v1.0
 
-Read [QP index](../workflows/qp/README.md) and [stage standard](../workflows/qp/question-quality-standard.md). Use verified blueprint and existing bank schema; retain/refine/add/archive with stable IDs, valid version semantics, plausible distractors, unequivocal key and useful explanations. Only assigned canonical JSON and authorized evidence; no Lesson/engine/DB change. Current AR permissions, MA v1.3, KG and assignment contract unchanged.
+Read [QP index](../../workflows/qp/README.md) and [stage standard](../../workflows/qp/question-quality-standard.md). Use verified blueprint and existing bank schema; retain/refine/add/archive with stable IDs, valid version semantics, plausible distractors, unequivocal key and useful explanations. Only assigned canonical JSON and authorized evidence; no Lesson/engine/DB change. Current AR permissions, MA, KG and assignment contract unchanged.

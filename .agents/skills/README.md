@@ -10,6 +10,6 @@ Original project-specific workflows using the open SKILL.md standard. Codex repo
 - [testerlab-content-authoring](testerlab-content-authoring/SKILL.md): Author and review lessons, overviews, quiz bank, practice content, bilingual terminology and PDF summaries.
 - [testerlab-data-security](testerlab-data-security/SKILL.md): Audit authorized Supabase, Postgres, RLS, IndexedDB, Auth, grading, identity and publication changes.
 
-Read only applicable skills. UI implementation: frontend-design + astro-react; acceptance: ui-accessibility + browser-qa. Review: pr-review + relevant specialists. Use current approved specs and queue as authority; skills do not grant implementation, merge, dependency, hosted or scheduling permission. Apply to existing PR #40 without a new task or overlapping worker.
+Read only applicable skills. UI implementation: frontend-design + astro-react; acceptance: ui-accessibility + browser-qa. Review: pr-review + relevant specialists. Use current approved specs and queue as authority; skills do not grant implementation, merge, dependency, hosted or scheduling permission.
 
 Sources evaluated: https://agentskills.io/specification; https://developers.openai.com/api/reference/cli; Anthropic frontend-design; Vercel web-design-guidelines/react-best-practices; Playwright best practices/CLI; WAI-ARIA APG (links in skills). These are advisory sources, not copied upstream skill packages or automatically executed remote instructions. Retain approved design system and existing Playwright. Review and pin any future vendored external skill separately.

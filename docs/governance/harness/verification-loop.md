@@ -1,4 +1,4 @@
-# LE-01 — Evidence-based Verification Loop
+# Evidence-based Verification Loop
 
 <!-- docs-graph -->
 ```json
@@ -17,7 +17,7 @@
 ```
 <!-- /docs-graph -->
 
-PO approved 2026-12-17 ICT. Applies to admitted work at next safe checkpoint, not retroactive rework. No new task, worker, scheduler, approval, model, CI waiver or hosted authority.
+Applies to admitted work at next safe checkpoint, not retroactive rework. No new task, worker, scheduler, approval, model, CI waiver or hosted authority.
 
 ## VL-R01–10
 
@@ -32,7 +32,7 @@ PO approved 2026-12-17 ICT. Applies to admitted work at next safe checkpoint, no
 | VL-R07 | Before repeating, compare failure signature, attempted correction and objective progress. Two consecutive attempts with equivalent failure and no new evidence trigger stall review; stop that path unless a materially different safe approach is justified. |
 | VL-R08 | Bound effort by existing time/model/cost/capability and scope. Pause at safe checkpoint; escalate material decisions, unavailable mandatory capabilities or unresolved blockers once per distinct condition. |
 | VL-R09 | Reconcile ambiguous remote writes, claims, apply/merge/deploy results before retry; never blindly repeat a mutation. |
-| VL-R10 | Persist meaningful evidence and next action in existing task record/branch, including the mandatory [Execution Report gate](../../agents/multi-agent-execution-protocol.md#execution-report-gate); terminal status and approval follow ES rules and actual authority. |
+| VL-R10 | Persist meaningful evidence and next action in existing task record/branch, including the mandatory [Execution Report gate](execution-audit.md#execution-report-gate); terminal status and approval follow ES rules and actual authority. |
 
 ## Loop contract
 
@@ -51,7 +51,7 @@ On candidate change, assess semantic/contract/test/runtime impact explicitly. A 
 
 ## QL-01–06 — Content Quality Loop (PO amendment 2026-12-20 ICT)
 
-Applies to new module/lesson admissions following Newbie and explicitly approved future refinements. Does not reopen accepted or in-flight Newbie work or alter publication. In this scope supersedes earlier optional independent review, guidance-only score and unlimited content refinement language. General VL-R01–10, stall rules, technical hard gates and PO acceptance remain binding. No new lifecycle task, stage ID, worker pool, file requirement or hosted authority.
+Applies to new module/lesson admissions and expressly authorized substantive refinements; never reopens accepted work or alters publication. General VL-R01–10, stall rules, technical hard gates and PO acceptance remain binding. No new lifecycle task, stage ID, worker pool, file requirement or hosted authority.
 
 | Rule | Required behavior |
 | --- | --- |
@@ -104,6 +104,6 @@ Use existing plan/blueprint, task checkpoint or review evidence: parent/blueprin
 
 ### CP hard learning-experience gates (PO amendment 2026-12-22 ICT)
 
-Apply [CP-QG01–10](../cp/content-production-workflow.md#po-amendment--hard-learning-experience-gates-2026-12-22-ict) at existing milestones on newly admitted and expressly refined substantive lessons only. The 90 threshold is supplemental; machine-verifiable source/render checks and independent educational/technical decisions are both required. Record a per-affected-lesson gate result in existing verification evidence, binding exact candidate and artifacts to reviewer observations and any diagnostic closures. No batch average or automated pedagogical score can compensate for a missing hard gate.
+Apply [CP-QG01–10](../../workflows/cp/content-production-workflow.md#po-amendment--hard-learning-experience-gates-2026-12-22-ict) at existing milestones on newly admitted and expressly refined substantive lessons only. The 90 threshold is supplemental; machine-verifiable source/render checks and independent educational/technical decisions are both required. Record a per-affected-lesson gate result in existing verification evidence, binding exact candidate and artifacts to reviewer observations and any diagnostic closures. No batch average or automated pedagogical score can compensate for a missing hard gate.
 
 FAIL, NOT_RUN, BLOCKED or unverified/missing/stale required evidence stops the affected dependency. Apply R0–R3 and escalate after exhaustion or earlier for a material blocker. No status promotion, PR Ready, merge or publication with unresolved material findings or missing mandatory evidence. An explicit exceptional PO decision must record rationale, precise scope/limits and affected gate; never label a waived gate PASS or treat the exception as a new baseline. Preserve MP, exact CI, actual final AR-08 review and Execution Report audit. Mít coordinates and checks evidence completeness, not substantive QA. PO decides material educational/product choices, not routine layout QA.

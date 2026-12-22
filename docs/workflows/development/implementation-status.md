@@ -1,6 +1,6 @@
 # TesterLab — Implementation Status
 
-Execution State Index (HE-03, PO-approved 2026-12-17 ICT). Sole authoritative lifecycle state/owner/priority/dependency index on origin/dev. Read [AGENTS](../../../AGENTS.md) and [Scheduled Execution](mit-scheduled-execution.md) first. This is not a specification, runtime proof or approval.
+Execution State Index (HE-03, PO-approved 2026-12-17 ICT). Sole authoritative lifecycle state/owner/priority/dependency index on origin/dev. Read [AGENTS](../../../AGENTS.md) and [Scheduled Execution](../../governance/harness/context-loading.md) first. This is not a specification, runtime proof or approval.
 
 ## Status vocabulary
 

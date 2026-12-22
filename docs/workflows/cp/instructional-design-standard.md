@@ -55,7 +55,7 @@ CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules car
 
 ## Stage Quality Loop (2026-12-20 ICT)
 
-For new admissions and expressly authorized future refinements under [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): AR-06 independently derives expected outcomes, prerequisites, causal model and learner probes before opening the designer's plan. Verify teaching progression, concept depth, useful worked examples, cross-lesson continuity, cognitive load and transfer. Reject superficial outlines or unexplained relationships before CP-04. No fixed heading or length quota.
+For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): AR-06 independently derives expected outcomes, prerequisites, causal model and learner probes before opening the designer's plan. Verify teaching progression, concept depth, useful worked examples, cross-lesson continuity, cognitive load and transfer. Reject superficial outlines or unexplained relationships before CP-04. No fixed heading or length quota.
 
 ## Plan the learner experience — CP-QG01–04 / CP-QG07
 

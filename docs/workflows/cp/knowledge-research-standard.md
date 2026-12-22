@@ -33,7 +33,7 @@ Reuse the verified handoff and actual Instructional Plan to map material concept
 
 ## Applicable existing authority
 
-Use [KG](../../agents/knowledge-gap-protocol.md), [Role Framework](../../agents/role-framework.md), the approved curriculum/objectives, and [authoring guide](../content-authoring-guide.md). See the CP workflow for the required CP-01/02 inputs, evidence, outputs and Mít verification; do not duplicate the Playbook or invent an additional required research artifact.
+Use [KG](../../governance/knowledge-gap-resolution.md), [Role Framework](../../governance/roles/README.md), the approved curriculum/objectives, and [authoring guide](../content-authoring-guide.md). See the CP workflow for the required CP-01/02 inputs, evidence, outputs and Mít verification; do not duplicate the Playbook or invent an additional required research artifact.
 
 ## PP handoff clarification — 2026-12-17 ICT
 
@@ -41,7 +41,7 @@ Use [KG](../../agents/knowledge-gap-protocol.md), [Role Framework](../../agents/
 
 ## Stage Quality Loop (2026-12-20 ICT)
 
-For new admissions and expressly authorized future refinements under [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): Classify knowledge as Core (required outcome), Supporting (necessary context/prerequisite), Advanced (deferred/optional within scope), or Gap (missing/uncertain/conflicting evidence). Map material concepts to purpose, mechanism, inputs/outputs/state, causal relationships, conditions, examples/contrast, misconceptions, tester relevance and credible sources where applicable. AR-06 independently establishes expectations and reference evidence from PO blueprint before reviewing research. Core gaps must be resolved before CP-03, not left as a topic list or hidden in bank.
+For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): Classify knowledge as Core (required outcome), Supporting (necessary context/prerequisite), Advanced (deferred/optional within scope), or Gap (missing/uncertain/conflicting evidence). Map material concepts to purpose, mechanism, inputs/outputs/state, causal relationships, conditions, examples/contrast, misconceptions, tester relevance and credible sources where applicable. AR-06 independently establishes expectations and reference evidence from PO blueprint before reviewing research. Core gaps must be resolved before CP-03, not left as a topic list or hidden in bank.
 
 ## Objective-first handoff — CP-QG01
 

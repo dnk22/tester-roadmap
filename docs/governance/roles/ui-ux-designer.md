@@ -14,7 +14,7 @@
 ```
 <!-- /docs-graph -->
 
-Approved 2026-12-16 ICT. MA mapping: UI/UX. Logical role, not a credential/model entitlement. Follow [framework](role-framework.md), [knowledge gap protocol](knowledge-gap-protocol.md), [assignment contract](task-assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
+Role profile; competency and permission must be verified. Follow [framework](README.md), [knowledge gap protocol](../knowledge-gap-resolution.md), [assignment contract](../assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
 
 ## Required competency
 Information design, visual hierarchy, typography for long-form docs, data visualization, diagrams, documentation UX, design systems, accessibility, responsive/theme/locale design.

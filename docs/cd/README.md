@@ -27,10 +27,6 @@ The canonical assignment routes are in the structured metadata below (read manua
       "when": "applicable:DEV-WORKFLOW"
     },
     {
-      "id": "EXEC-STATE",
-      "when": "applicable:EXEC-STATE"
-    },
-    {
       "id": "QA-INDEX",
       "when": "applicable:QA-INDEX"
     },
@@ -89,8 +85,7 @@ The canonical assignment routes are in the structured metadata below (read manua
         "REVIEW"
       ],
       "roles": [
-        "AR-08",
-        "MIT"
+        "AR-08"
       ],
       "requires": [
         "CD-REVIEW",
@@ -98,7 +93,7 @@ The canonical assignment routes are in the structured metadata below (read manua
         "CD-OPERATION"
       ],
       "guidance": "Review, Authorization, Operation",
-      "assignment": "AR-08/Mít review"
+      "assignment": "AR-08 independent review"
     },
     {
       "stages": [
@@ -117,6 +112,6 @@ The canonical assignment routes are in the structured metadata below (read manua
 ```
 <!-- /docs-graph -->
 
-Shared authorities: [Development Workflow](../workflows/development/development-workflow.md), [Implementation Status](../workflows/development/implementation-status.md), [MA](../agents/multi-agent-execution-protocol.md), [AR](../agents/role-framework.md), [KG](../agents/knowledge-gap-protocol.md), [Assignment](../agents/task-assignment-contract.md), [QA-PATROL](../qa/README.md), [Findings management](../qa/finding-management-standard.md). Existing 30-minute intake is the only CD intake; QA-PATROL keeps its separate six-hour cadence and read-only discovery/retest role. Standing L1/L2 admission and L1 conditional dev merge are narrow PO delegations; no other approval or release authority expanded. No batch preclaimed by this approval. No PROD, hosted writes, new tooling/cost or AT suite.
+Shared authorities: [Development Workflow](../workflows/development/development-workflow.md), [Implementation Status](../workflows/development/implementation-status.md), [MA](../governance/agent-orchestration.md), [AR](../governance/roles/README.md), [KG](../governance/knowledge-gap-resolution.md), [Assignment](../governance/assignment-contract.md), [QA-PATROL](../qa/README.md), [Findings management](../qa/finding-management-standard.md). Existing 30-minute intake is the only CD intake; QA-PATROL keeps its separate six-hour cadence and read-only discovery/retest role. Standing L1/L2 admission and L1 conditional dev merge are narrow PO delegations; no other approval or release authority expanded. No batch preclaimed by this approval. No PROD, hosted writes, new tooling/cost or AT suite.
 
 Apply [CD-R26 — Ready-to-Merge Completion](corrective-operation-standard.md#cd-r26--ready-to-merge-completion) and the canonical Feature First operation standard; the exception does not expand admission or risk/merge authority.
