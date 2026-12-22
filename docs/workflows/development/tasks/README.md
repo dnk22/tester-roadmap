@@ -9,7 +9,7 @@
 ```
 <!-- /docs-graph -->
 
-[Implementation Status](../implementation-status.md) is the sole authoritative task-state index. [Scheduled Execution](../mit-scheduled-execution.md) controls admission, eligibility, reconciliation and reporting. The [template](templates/task-record.md) describes the task record, not a second queue. Keep task IDs stable. Store only active/review/blocked/approved or otherwise necessary records; completed records compact to immutable references.
+[Implementation Status](../implementation-status.md) is the sole authoritative task-state index. [Scheduled Execution](../../../governance/harness/context-loading.md) controls admission, eligibility, reconciliation and reporting. The [template](templates/task-record.md) describes the task record, not a second queue. Keep task IDs stable. Store only active/review/blocked/approved or otherwise necessary records; completed records compact to immutable references.
 
 ## ES-R01–10 — State integrity
 
@@ -30,7 +30,7 @@
 
 At the same verified dev SHA read the index, select eligible assigned work under existing authority, resolve its record and pinned approved spec. Tracking/DRAFT/terminal/other-owner records are not new claims. Reconcile actual branch/PR, CI, runtime/worker and dependency evidence. Unknown is not PASS. Record owner, approved identity, base, branch (or authorized evidence-only execution), checkpoint and next action before code; do not duplicate claims. Preserve exact candidate and evidence; revalidate only affected checkpoints plus all mandatory exact-candidate gates. Wait for approval/CI without restarting validated work. Parking is a note, not a new status.
 
-Task records hold approval references, scoped decision evidence, execution context, latest resume action, verified checkpoints and the mandatory [Execution Report gate](../../../agents/multi-agent-execution-protocol.md#execution-report-gate) report or pinned link plus independent audit receipt. Do not admit IN_REVIEW-ready or claim completion/automatic closure without the required audit PASS. Do not repeat the live lifecycle status as a field. Historical status in quoted migrated evidence is not authoritative. Report evidence as observed, not as future or implied PASS.
+Task records hold approval references, scoped decision evidence, execution context, latest resume action, verified checkpoints and the mandatory [Execution Report gate](../../../governance/harness/execution-audit.md#execution-report-gate) report or pinned link plus independent audit receipt. Do not admit IN_REVIEW-ready or claim completion/automatic closure without the required audit PASS. Do not repeat the live lifecycle status as a field. Historical status in quoted migrated evidence is not authoritative. Report evidence as observed, not as future or implied PASS.
 
 ## Phase refinement records
 

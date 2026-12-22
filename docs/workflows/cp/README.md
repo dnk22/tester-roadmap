@@ -6,7 +6,7 @@ Documentation organization revision, 2026-12-17 ICT. Carries forward PO-approved
 
 **PO-approved CP v2.3 quality refinement (2026-12-19 ICT), following the N03–N09 knowledge/PDF review at `bc41bee927741a6d1282cc93289f8d3b0dc420c3`.** Strengthens actual knowledge depth, concept-first pedagogy, semantic visuals, standalone Summary and evidence-based Educational QA in the existing stages. See [workflow amendment](content-production-workflow.md#po-amendment--knowledge-depth-and-educational-quality-2026-12-19-ict). Read only applicable stage standards; no new workflow, agent, mandatory file, quota or approval stage. Applies to newly admitted lessons and expressly scoped refinements; preserve existing claims, approved revisions and publication authority. N03–N09 remedial groups remain separately admitted; N01/N02 excluded from that review, no changes to Quiz/Practice scope.
 
-**PO-approved Quality Loop (2026-12-20 ICT):** For new admissions and expressly authorized future refinements, enforce [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) at each substantive node, including independent baseline, evidence score, mandatory gates and up to three corrections. No dependent progression before PASS. Existing Newbie and publication work unchanged.
+**PO-approved Quality Loop (2026-12-20 ICT):** For new admissions and expressly authorized future refinements, enforce [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) at each substantive node, including independent baseline, evidence score, mandatory gates and up to three corrections. No dependent progression before PASS. Existing Newbie and publication work unchanged.
 
 **PO-approved hard learning-experience gates (2026-12-22 ICT):** [CP-QG01–10](content-production-workflow.md#po-amendment--hard-learning-experience-gates-2026-12-22-ict) govern newly admitted and expressly refined substantive lessons at existing CP/QL/MP checkpoints. Apply the linked stage standards for worked examples, semantic representation, embedded learner decision/feedback, resolved density diagnostics and exact-candidate browser/PDF evidence. This supersedes conflicting optionality without changing role independence, publication or unchanged historical acceptance.
 
@@ -81,7 +81,7 @@ The canonical assignment routes are in the structured metadata below (read manua
         "CP-PRESENTATION"
       ],
       "guidance": "Knowledge Research, actual objectives, existing component and source contracts; relevant Instructional Design and Presentation rules",
-      "assignment": "AR-01 / CP-01\u201302"
+      "assignment": "AR-01 / CP-01–02"
     },
     {
       "stages": [
@@ -125,7 +125,7 @@ The canonical assignment routes are in the structured metadata below (read manua
         "PRACTICE-UI-DESIGN-SYSTEM"
       ],
       "guidance": "Presentation, Instructional Design, reviewed Summary and actual component contracts; AR-05 assists CP-06 as needed",
-      "assignment": "AR-04 / CP-05\u201306"
+      "assignment": "AR-04 / CP-05–06"
     },
     {
       "stages": [
@@ -185,7 +185,8 @@ The canonical assignment routes are in the structured metadata below (read manua
       ],
       "requires": [
         "CP-EDUCATIONAL-QA",
-        "CP-TECHNICAL-VALIDATION"
+        "CP-TECHNICAL-VALIDATION",
+        "EXECUTION-AUDIT"
       ],
       "guidance": "Applicable standards, actual integrated source/render/PDF and interaction evidence, QA and Execution Report audit",
       "assignment": "AR-08 / final review"
@@ -285,7 +286,7 @@ The canonical assignment routes are in the structured metadata below (read manua
         "PRACTICE-UI-DESIGN-SYSTEM"
       ],
       "guidance": "Independently review learning fit, separate from technical feasibility.",
-      "assignment": "AR-06 / CP-05\u201306 independent learning-fit gate"
+      "assignment": "AR-06 / CP-05–06 independent learning-fit gate"
     },
     {
       "stages": [
@@ -302,7 +303,7 @@ The canonical assignment routes are in the structured metadata below (read manua
         "PRACTICE-UI-DESIGN-SYSTEM"
       ],
       "guidance": "Verify actual component, accessibility/fallback and technical fit; compare implementation/render to pinned design.",
-      "assignment": "AR-07 / CP-06\u201307 independent technical gate"
+      "assignment": "AR-07 / CP-06–07 independent technical gate"
     },
     {
       "stages": [
@@ -323,7 +324,7 @@ The canonical assignment routes are in the structured metadata below (read manua
 
 ## Shared authority
 
-[Lesson Architecture](../../engineering/modules/learning/lesson-architecture.md), [Lesson Content Design System](../../engineering/standards/component-standards.md), [Interactive Content Architecture](../../engineering/modules/learning/interactive-content-architecture.md), [CA-05 resources](../../engineering/modules/learning/media-references-pdf.md), [CA-06 version/i18n](../../engineering/modules/content/versioning-i18n.md), [CA-08 acceptance](../../engineering/modules/content/validation-acceptance.md), [PDF pipeline](../../engineering/modules/learning/lesson-pdf-pipeline.md), [authoring guide](../content-authoring-guide.md), [module delivery v2.0](../module-delivery/content-module-delivery-workflow-v2.0.md), [MA](../../agents/multi-agent-execution-protocol.md), [AR](../../agents/role-framework.md), [KG](../../agents/knowledge-gap-protocol.md), [assignment contract](../../agents/task-assignment-contract.md).
+[Lesson Architecture](../../engineering/modules/learning/lesson-architecture.md), [Lesson Content Design System](../../engineering/standards/component-standards.md), [Interactive Content Architecture](../../engineering/modules/learning/interactive-content-architecture.md), [CA-05 resources](../../engineering/modules/learning/media-references-pdf.md), [CA-06 version/i18n](../../engineering/modules/content/versioning-i18n.md), [CA-08 acceptance](../../engineering/modules/content/validation-acceptance.md), [PDF pipeline](../../engineering/modules/learning/lesson-pdf-pipeline.md), [authoring guide](../content-authoring-guide.md), [module delivery v2.0](../module-delivery/content-module-delivery-workflow-v2.0.md), [MA](../../governance/agent-orchestration.md), [AR](../../governance/roles/README.md), [KG](../../governance/knowledge-gap-resolution.md), [assignment contract](../../governance/assignment-contract.md).
 
 Read only applicable documents by assignment and revision. Existing component, engine, publication, versioning and delivery contracts remain authoritative; use current approved amendments rather than stale path examples. This index introduces no additional mandatory artifact, worker, PR, validation or runtime schema. Preserve task-specific candidate-first exceptions and accepted lesson baselines.
 

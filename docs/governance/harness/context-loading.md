@@ -1,0 +1,36 @@
+# Context loading and scheduled intake
+
+<!-- docs-graph -->
+```json
+{
+  "id": "DEV-INTAKE",
+  "kind": "workflow"
+}
+```
+<!-- /docs-graph -->
+
+## HE-04 — Progressive context loading
+
+Mít's existing 30-minute intake; QA-PATROL is separate. Start with freshly verified origin/dev HEAD. All current rules and operational state for an intake are pinned to the same SHA; approved scope and candidate evidence retain their own immutable revisions.
+
+| Level | Required context |
+| --- | --- |
+| L0 | Root AGENTS.md, this standard and verified current revision |
+| L1 | Read-only task projection, applicable CD operation/Feature First rules, actual worker/PR/CI state and PO priorities |
+| L2 | Exact selected task and dependencies/approval/record, governance, orchestration, Development Workflow and applicable execution-state rules |
+| L3 | Assigned profile, assignment contract, knowledge-gap rules, role/stage graph route and actual relevant skills |
+| L4 | Actual source, research, tests, runtime, finding or historical evidence required for the decision |
+
+Management records are not Knowledge Graph nodes. Use `pnpm --dir website docs:tasks --ref FULL_SHA` to parse the canonical queue into nonterminal, non-draft rows; use `--task ID` for an exact dependency or selected record/status, including terminal dependencies. It is read-only, not selection authority. If unavailable, parse the same pinned queue safely and read the minimum applicable records. Never infer no dependencies or findings from missing context. Do not supply the full queue/history to children.
+
+## Intake and safe resume
+
+- Fetch safely, do not reset dirty work or abandon a branch. Check actual active/uncertain workers, claim, branch, existing merged/closed/open PR, automation and CI. Reconcile integrated source rather than reimplement; squash merge requires actual merge result/diff. Use actual [task lifecycle rules](../../workflows/development/tasks/README.md). Do not duplicate a claim or writer.
+- Apply [CD operation](../../cd/corrective-operation-standard.md) including Feature First and CD-R26 before selecting, continuing or merging CD; read actual applicable review/patrol findings and gate evidence. Resume eligible owned in-progress work/PR first; blocked waits for changed prerequisites. Select at most one new APPROVED owned executable parent with integrated/released dependencies unless explicit scoped approval says otherwise. DRAFT/terminal/tracking-only/exclusive other-owner tasks cannot be claimed. No overlapping parent without PO authorization.
+- Before mutation load L2, exact approval and linked record, reconcile dependency and findings gates. Use atomic expected-head metadata claim and record branch/base SHA. On conflict re-fetch and reconcile, never force or partial claim. If claim interrupted before branch creation, verify ownership and resume same claim.
+- Before delegation load L3/L4; use [orchestration](../agent-orchestration.md), [assignment](../assignment-contract.md), [verification loop](verification-loop.md) and [execution graph](execution-graph.md). Mít dispatches actual qualified children, records checkpoints and integrates authorized changes. No substantive Mít execution. Require independent [execution audit](execution-audit.md) before review-ready/non-PR completion.
+- Before integration/merge/hosted mutation load applicable exact candidate, actual CI, independent evidence and current scoped authority. Verify merge/integration separately from publication; use authorized DEV publication/migration workflows only. ATC-01 handles explicitly opted-in closures via existing task rules; reconcile actual outcome. Do not claim production acceptance from source integration.
+- If no eligible action and no unresolved applicable CD/worker/finding state, exit silently; no code, tests, commits, idle notices or repeated checks. For WAIT/BLOCKED record changed condition, evidence, next action and notify once per distinct blocker. For meaningful milestones report exact SHA, PR, actual model, evidence, limits and next step. Continue eligible work from freshly verified HEAD. No repeated unchanged retries.
+- Resolve actual applicable skills/inputs using graph; mandatory scope/authority/evidence is never truncated. Reuse verified reads within pinned intake; refresh on affected change/claim/merge/next intake. Missing capability or conflicting authority blocks affected action. Runtime settings, model capability or actual schedule are not established by Git.
+
+[Governance](../project-governance.md) owns permission, [Development Workflow](../../workflows/development/development-workflow.md) owns Git/CI/merge, [task rules](../../workflows/development/tasks/README.md) own lifecycle, [CD](../../cd/README.md) and [QA](../../qa/README.md) own their distinct scope. Do not repeat their policy here.

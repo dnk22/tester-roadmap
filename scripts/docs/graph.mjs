@@ -8,9 +8,12 @@ const strings = xs => Array.isArray(xs) && xs.every(x => typeof x === "string" &
 const ids = xs => strings(xs) && xs.every(x => ID.test(x));
 const sorted = xs => [...xs].sort((a,b) => a < b ? -1 : a > b ? 1 : 0);
 function invariant(ok, message) { if (!ok) throw new Error(message); }
+function isManagementPath(path) {
+  return path === "docs/workflows/development/implementation-status.md" || path.startsWith("docs/workflows/development/tasks/active/") || path === "docs/qa/review-findings.md" || /^docs\/qa\/patrol-(coverage|findings)\.md$/.test(path);
+}
 function metadata(path, content) {
   if (path === "AGENTS.md") return {id:"AGENT-ENTRY",kind:"router"};
-  if (path === "docs/workflows/development/implementation-status.md") return {id:"EXEC-STATE",kind:"evidence"};
+  if (isManagementPath(path)) return null;
   if (/^\.agents\/skills\/[^/]+\/SKILL\.md$/.test(path)) {
     const header = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
     const name = header?.[1].match(/^name:\s*([a-z0-9-]+)\s*$/m)?.[1];
@@ -59,7 +62,7 @@ export function buildGraph(files, allPaths = files.map(f=>f.path)) {
       const m=metadata(f.path,f.content);
       const hs=uniq(links(f.content).filter(x=>HIST.test(x)));
       if(hs.length)historical.push({path:f.path,urls:hs});
-      if(!m){warnings.push("Unenrolled document: "+f.path);continue;}
+      if(!m){if(!isManagementPath(f.path))warnings.push("Unenrolled document: "+f.path);continue;}
       invariant(!nodes.has(m.id),"Duplicate document ID "+m.id+" in "+f.path+" and "+nodes.get(m.id)?.path);
       const n={...m,path:f.path,historical:uniq([...(m.historical||[]),...hs])};nodes.set(m.id,n);
       if(m.workflow){invariant(!workflows.has(m.workflow),"Duplicate workflow: "+m.workflow);workflows.set(m.workflow,n);}
@@ -120,10 +123,7 @@ export function resolve(graph, opts={}) {
   for(const id of opts.nodes||[])walk(id,"explicit document");
   for(const name of opts.skills||[])walk("SKILL-"+name.toUpperCase(),"explicit applicable skill");
   if(opts.task){
-    walk("EXEC-STATE","canonical task index");
-    if(/^https?:/.test(opts.task.record))historical.add(opts.task.record);
-    else required.set("TASK-RECORD",{id:"TASK-RECORD",path:opts.task.record,reasons:["linked task execution record"]});
-    guidance.push("Reconcile exact approved revision, dependency gates, actual branch/PR/CI, ownership and task record. No claim or execution inferred.");
+    guidance.push("Management lookup is separate from required knowledge. Reconcile exact approval, dependencies, record and actual branch/PR/CI before action.");
   }
   const conditional=[...pending.values()].filter(x=>!required.has(x.id)).sort((a,b)=>a.id.localeCompare(b.id,"en"));
   for(const x of conditional)unresolved.push(x.when+" — assess applicable source before action");

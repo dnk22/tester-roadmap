@@ -4,7 +4,7 @@ PO-approved 2026-12-17 ICT — PP v1.0 standing standard for Practice work withi
 
 Skill-first, Feedback-first, Client-first, Component-standardized and Demand-driven. Practice is learning by doing, not an examination or certification. Incrementally refine standards using actual exercises; do not implement speculative engines or blanket retrofits.
 
-**PO-approved Quality Loop (2026-12-20 ICT):** For new admissions and expressly authorized future refinements, enforce [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) at each substantive node, including independent baseline, evidence score, mandatory gates and up to three corrections. No dependent progression before PASS. Existing Newbie and publication work unchanged.
+**PO-approved Quality Loop (2026-12-20 ICT):** For new admissions and expressly authorized future refinements, enforce [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) at each substantive node, including independent baseline, evidence score, mandatory gates and up to three corrections. No dependent progression before PASS. Existing Newbie and publication work unchanged.
 
 ## Read by assignment
 
@@ -198,7 +198,9 @@ The canonical assignment routes are in the structured metadata below (read manua
       "roles": [
         "AR-08"
       ],
-      "requires": [],
+      "requires": [
+        "EXECUTION-AUDIT"
+      ],
       "guidance": "Workflow, applicable standards, actual integrated candidate and QA evidence",
       "assignment": "AR-08 / final review"
     },
@@ -227,14 +229,14 @@ The canonical assignment routes are in the structured metadata below (read manua
       "assignment": "MIT / PARENT"
     }
   ],
-  "inputs": "Workflow PP-01\u201308 and PP-R01\u201312, parent approval, current MA/AR/KG"
+  "inputs": "Workflow PP-01–08 and PP-R01–12, parent approval, current MA/AR/KG"
 }
 ```
 <!-- /docs-graph -->
 
 ## Shared authority
 
-[CA-04 Practice Architecture](../../engineering/modules/practice/practice-architecture.md), [ENG-03 Practice Engine](../../engineering/modules/practice/practice-engine.md), [Practice UI Design System / PL-01–10](../../engineering/ui/design-system.md), [Interactive Content Architecture](../../engineering/modules/learning/interactive-content-architecture.md), [CA-06 version/i18n](../../engineering/modules/content/versioning-i18n.md), [CA-07 publication](../../publication/content-publication.md), [CA-08 acceptance](../../engineering/modules/content/validation-acceptance.md), [CP knowledge](../cp/knowledge-research-standard.md), [QP](../qp/README.md), [module delivery v2.0](../module-delivery/content-module-delivery-workflow-v2.0.md), [authoring guide](../content-authoring-guide.md), [MA](../../agents/multi-agent-execution-protocol.md), [AR](../../agents/role-framework.md), [KG](../../agents/knowledge-gap-protocol.md), [assignment contract](../../agents/task-assignment-contract.md).
+[CA-04 Practice Architecture](../../engineering/modules/practice/practice-architecture.md), [ENG-03 Practice Engine](../../engineering/modules/practice/practice-engine.md), [Practice UI Design System / PL-01–10](../../engineering/ui/design-system.md), [Interactive Content Architecture](../../engineering/modules/learning/interactive-content-architecture.md), [CA-06 version/i18n](../../engineering/modules/content/versioning-i18n.md), [CA-07 publication](../../publication/content-publication.md), [CA-08 acceptance](../../engineering/modules/content/validation-acceptance.md), [CP knowledge](../cp/knowledge-research-standard.md), [QP](../qp/README.md), [module delivery v2.0](../module-delivery/content-module-delivery-workflow-v2.0.md), [authoring guide](../content-authoring-guide.md), [MA](../../governance/agent-orchestration.md), [AR](../../governance/roles/README.md), [KG](../../governance/knowledge-gap-resolution.md), [assignment contract](../../governance/assignment-contract.md).
 
 Actual approved technical contracts remain binding. Read only relevant documents by assignment/revision; no duplicate policy set, runtime taxonomy or separate worker pool.
 
@@ -243,4 +245,4 @@ Canonical Practice definitions remain Git JSON under `website/src/content/practi
 ## Module delivery authority
 
 For new module work, [Module Delivery v2.0](../module-delivery/content-module-delivery-workflow-v2.0.md) defines parent admission, delivery unit, shared handoffs, PO acceptance and separate publication. This workstream does not independently grant a claim, PR, merge or hosted authority. Previously approved corrections retain their exact scope.
-Apply its autonomous Practice discovery rule: PP-01/02 within every admitted module with internal Mít review, PP-03–08 as relevant to selected activities; justify none where appropriate. No artificial exercise or hidden scope expansion.
+Apply its autonomous Practice discovery rule: PP-01/02 within every admitted module with independent AR-06 review, PP-03–08 as relevant to selected activities; justify none where appropriate. No artificial exercise or hidden scope expansion.

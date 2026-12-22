@@ -1,4 +1,4 @@
-# GE-02 — Execution Graph
+# Execution Graph
 
 <!-- docs-graph -->
 ```json
@@ -17,7 +17,7 @@
 ```
 <!-- /docs-graph -->
 
-PO approved 2026-12-17 ICT. Internal checkpoint dependency graph, not the documentation graph and not a second queue. Task lifecycle stays in Implementation Status. Use a graph only where useful; no mandatory graph file per task, no new workers, service, state store or scheduler. Actual approved task exceptions and workflow stages remain binding.
+Internal checkpoint dependency graph, not the documentation graph and not a second queue. Task lifecycle stays in Implementation Status. Use a graph only where useful; no mandatory graph file per task, no new workers, service, state store or scheduler. Actual approved task exceptions and workflow stages remain binding.
 
 ## EG-R01–08
 
@@ -30,11 +30,11 @@ PO approved 2026-12-17 ICT. Internal checkpoint dependency graph, not the docume
 | EG-R05 | Ready is advisory: verify predecessor evidence, actual task authority, isolation, applicability and gates before execution. |
 | EG-R06 | Reconcile previous checkpoints; preserve valid evidence, mark affected outputs for re-verification after semantic/contract changes. |
 | EG-R07 | Descendant impact is conservative review scope, not automatic rework. Preserve independent branches unless actual changed contracts require re-verification. Exact candidate gates remain mandatory. |
-| EG-R08 | Parent completion requires actual PO acceptance/merge authority and integration evidence; publication is separately admitted and never automatically triggered. |
+| EG-R08 | Parent completion requires actual PO acceptance/merge authority and integration evidence; publication follows current authorized publication workflow; routine DEV automation may trigger on an authorized source merge. |
 
 ## Module delivery template
 
-The following marked JSON is the canonical coarse module graph; [Module Delivery](../module-delivery/content-module-delivery-workflow-v2.0.md) defines normative gates and exceptions. A stable CP lesson handoff permits QP and PP independently, without waiting for CP merge or QP↔PP dependencies. Early independent preparation within approved scope may precede the handoff; this graph describes verified output completion, not a forced start order. No practice selection still requires analysis/rationale; PP-DELIVERY then records the applicable none outcome. Do not repeat already-valid N02 work to populate this graph.
+The following marked JSON is the canonical coarse module graph; [Module Delivery](../../workflows/module-delivery/content-module-delivery-workflow-v2.0.md) defines normative gates and exceptions. A stable CP lesson handoff permits QP and PP independently, without waiting for CP merge or QP↔PP dependencies. Early independent preparation within approved scope may precede the handoff; this graph describes verified output completion, not a forced start order. No practice selection still requires analysis/rationale; PP-DELIVERY then records the applicable none outcome. Do not repeat already-valid work to populate this graph.
 
 <!-- execution-graph -->
 ```json
@@ -82,7 +82,7 @@ The following marked JSON is the canonical coarse module graph; [Module Delivery
         "PP-INDEX"
       ],
       "output": "Verified skills analysis and reviewed selection/rationale, including none.",
-      "gate": "PP-01/02 and Mít internal review"
+      "gate": "PP-01/02 and independent AR-06 review; AR-07 feasibility where applicable"
     },
     {
       "id": "PP-DELIVERY",
@@ -141,7 +141,7 @@ The following marked JSON is the canonical coarse module graph; [Module Delivery
         "DEV-WORKFLOW"
       ],
       "output": "Verified merged source and applicable post-merge checks.",
-      "gate": "Actual merge authority and verified integration; no hosted publication"
+      "gate": "Actual merge authority and verified source integration; authorized DEV publication is verified separately"
     }
   ]
 }

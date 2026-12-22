@@ -32,6 +32,7 @@
     "smoke:routed-locale": "node tests/fixtures/routed-locale/smoke.mjs",
     "smoke:routed-auth": "node tests/fixtures/routed-locale/auth.mjs",
     "docs:list": "node ../scripts/docs/cli.mjs list",
+    "docs:tasks": "node ../scripts/docs/cli.mjs tasks",
     "docs:resolve": "node ../scripts/docs/cli.mjs resolve",
     "docs:graph": "node ../scripts/docs/cli.mjs graph",
     "docs:validate": "node ../scripts/docs/cli.mjs validate",

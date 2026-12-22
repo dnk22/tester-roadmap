@@ -1,4 +1,4 @@
-# HE-05 — Executable Guardrails
+# Executable Guardrails
 
 <!-- docs-graph -->
 ```json
@@ -18,7 +18,7 @@
 ```
 <!-- /docs-graph -->
 
-PO approved 2026-12-17 ICT. Add deterministic checks to the existing Website CI job, not a new schedule, new required check name or runtime service. Existing tests and acceptance remain mandatory.
+Add deterministic checks to the existing Website CI job, not a new schedule, new required check name or runtime service. Existing tests and acceptance remain mandatory.
 
 ## Guardrails
 

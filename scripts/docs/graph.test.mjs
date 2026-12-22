@@ -11,3 +11,14 @@ test("duplicate IDs, malformed JSON, missing targets, bad native skill",()=>{con
 test("relative link integrity, immutable historical references, examples ignored",()=>{const a=doc("X");a.content+="\n[missing](gone.md)\n[old](https://github.com/a/b/blob/0123456789012345678901234567890123456789/engineering/old.md)\n```md\n[example](missing.md)\n```\n";const g=buildGraph([a]);assert.equal(g.errors.length,1);assert.ok(g.errors[0].includes("gone.md"));assert.equal(g.nodes.get("X").historical.length,1);});
 test("task index remains read-only; exact ID and link",()=>{const s="| N02-DEVELOPMENT | IN_REVIEW | Feature | Mít | — | Gate | [record](tasks/active/N02-DEVELOPMENT.md) |";assert.equal(resolveTask(s,"N02-DEVELOPMENT").record,"docs/workflows/development/tasks/active/N02-DEVELOPMENT.md");assert.throws(()=>resolveTask(s,"N03"));assert.throws(()=>resolveTask(s+"\n"+s,"N02-DEVELOPMENT"));});
 test("unrelated broken links fail audit without blocking an otherwise valid route; required broken links unresolved",()=>{const f=doc("OTHER");f.content+="\n[bad](missing.md)";const g=buildGraph([...fixture,f]);assert.equal(g.errors.length,1);assert.deepEqual(resolve(g,{workflow:"QP",stage:"QP-04",role:"AR-06",include:["C"]}).unresolved,[]);assert.ok(resolve(g,{nodes:["OTHER"]}).unresolved.some(x=>x.includes("missing.md")));});
+
+test("management records are not knowledge nodes or mandatory reads",()=>{
+  const files=[...fixture,{...doc("FINDINGS"),path:"docs/qa/review-findings.md"},{...doc("TASK-X"),path:"docs/workflows/development/tasks/active/X.md"}];
+  const g=buildGraph(files);
+  assert.ok(!g.nodes.has("EXEC-STATE"));
+  assert.ok(!g.nodes.has("FINDINGS"));
+  assert.ok(!g.nodes.has("TASK-X"));
+  const p=resolve(g,{workflow:"QP",stage:"QP-04",role:"AR-06",include:["C"],task:{id:"X",record:"docs/workflows/development/tasks/active/X.md"}});
+  assert.ok(!p.required.some(x=>x.path.includes("implementation-status")||x.path.includes("tasks/active")));
+  assert.equal(p.task.id,"X");
+});

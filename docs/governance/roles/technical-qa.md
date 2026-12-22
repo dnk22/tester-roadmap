@@ -14,7 +14,7 @@
 ```
 <!-- /docs-graph -->
 
-Approved 2026-12-16 ICT. MA mapping: QA. Logical role, not a credential/model entitlement. Follow [framework](role-framework.md), [knowledge gap protocol](knowledge-gap-protocol.md), [assignment contract](task-assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
+Role profile; competency and permission must be verified. Follow [framework](README.md), [knowledge gap protocol](../knowledge-gap-resolution.md), [assignment contract](../assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
 
 ## Required competency
 Manual/functional/UI/usability testing, boundary/equivalence/state transitions, DOM/network/storage/browser behavior, responsive/accessibility/keyboard/contrast, regression, Playwright/current tooling, CI/CD, defect reporting and domain-specific business contracts.
@@ -29,4 +29,4 @@ Test-only; explicitly assigned test file changes with Developer-equivalent isola
 
 ## Question Bank Validation / QP-05 — QP v1.0
 
-Read [QP index](../workflows/qp/README.md) and [stage standard](../workflows/qp/question-technical-validation.md). Validate exact candidate using actual canonical schema and existing questions:validate/import disposable tests and applicable CI; verify identity/version/translation/coverage/delta, runtime and answer confidentiality. No hosted admin or new validator. Current AR permissions, MA v1.3, KG and assignment contract unchanged.
+Read [QP index](../../workflows/qp/README.md) and [stage standard](../../workflows/qp/question-technical-validation.md). Validate exact candidate using actual canonical schema and existing questions:validate/import disposable tests and applicable CI; verify identity/version/translation/coverage/delta, runtime and answer confidentiality. No hosted admin or new validator. Current AR permissions, MA, KG and assignment contract unchanged.

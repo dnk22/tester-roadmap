@@ -14,7 +14,7 @@
 ```
 <!-- /docs-graph -->
 
-Approved 2026-12-16 ICT. MA mapping: QA specialization. Logical role, not a credential/model entitlement. Follow [framework](role-framework.md), [knowledge gap protocol](knowledge-gap-protocol.md), [assignment contract](task-assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
+Role profile; competency and permission must be verified. Follow [framework](README.md), [knowledge gap protocol](../knowledge-gap-resolution.md), [assignment contract](../assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
 
 ## Required competency
 Actual subject-matter competence for the lesson (e.g. OS, networking, database, testing technique), instructional design, novice mental models, terminology, evidence-based fact checking, assessment alignment and technical communication.
@@ -29,4 +29,4 @@ Read-only product; report findings, no self-approval, no source edits or bank ch
 
 ## Question Educational QA / QP-04 — QP v1.0
 
-Read [QP index](../workflows/qp/README.md) and [stage standard](../workflows/qp/question-educational-qa.md). Independent non-author QED-01–12 review of actual candidate against pinned CP lesson and objectives, solve before key where practical, verify disputed facts, coverage/duplicates and retest corrections. No fabricated independence. Current AR permissions, MA v1.3, KG and assignment contract unchanged.
+Read [QP index](../../workflows/qp/README.md) and [stage standard](../../workflows/qp/question-educational-qa.md). Independent non-author QED-01–12 review of actual candidate against pinned CP lesson and objectives, solve before key where practical, verify disputed facts, coverage/duplicates and retest corrections. No fabricated independence. Current AR permissions, MA, KG and assignment contract unchanged.

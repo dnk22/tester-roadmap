@@ -1,6 +1,6 @@
 // HE-05/GE-02: pure structural checks and advisory execution graph.
 const INDEX="docs/workflows/development/implementation-status.md";
-const TEMPLATE="docs/workflows/development/execution-graph.md";
+const TEMPLATE="docs/governance/harness/execution-graph.md";
 const HEADER="| ID | Status | Type | Owner | Priority | Depends on / gates | Record / evidence |";
 const statuses=new Set(["DRAFT","APPROVED","IN_PROGRESS","BLOCKED","PREPARED","IN_REVIEW","INTEGRATED","RELEASED"]);
 const terminal=s=>s==="INTEGRATED"||s==="RELEASED";
@@ -35,6 +35,15 @@ export function parseIndex(content){
     if(lines[i].startsWith("|")&&stable.test(c[0]||"")&&statuses.has(c[1]))throw Error("Lifecycle row outside Queue at line "+(i+1));
   }
   return rows;
+}
+export function projectTasks(content, id) {
+  const rows=parseIndex(content);
+  if(id){
+    const row=rows.get(id);
+    ensure(row,"Unknown Task ID: "+id);
+    return {tasks:[row]};
+  }
+  return {tasks:[...rows.values()].filter(row=>!terminal(row.status)&&row.status!=="DRAFT")};
 }
 export function taskErrors(rows,files,paths,baseRows){
   const errors=[], records=new Set(), pathsSet=new Set(paths), docs=new Map(files.map(f=>[f.path,f.content]));
@@ -93,7 +102,7 @@ export function impact(plan,changed=[]){
   let previous=-1;while(previous!==affected.size){previous=affected.size;for(const n of plan.nodes)if(n.requires.some(p=>affected.has(p)))affected.add(n.id);}
   return {changed:[...changed].sort(compare),reviewCandidates:plan.waves.flat().filter(id=>affected.has(id)),outsideStaticImpact:plan.waves.flat().filter(id=>!affected.has(id)),warning:"Advisory impact only. Verify actual contracts, evidence, dependencies and exact-candidate gates; not rework, status or authorization."};
 }
-const bootstrapRequired=["AGENTS.md","docs/workflows/development/mit-scheduled-execution.md",INDEX,"docs/cd/corrective-operation-standard.md"];
+const bootstrapRequired=["AGENTS.md","docs/governance/harness/context-loading.md","docs/cd/corrective-operation-standard.md"];
 function bootstrapFiles(docs){
   const anchor=docs.get("AGENTS.md")?.match(/^## AG-04[^\n]*\n[\s\S]*?(?=^## AG-05)/m)?.[0];
   ensure(anchor,"Missing AG-04 bootstrap");
@@ -123,5 +132,5 @@ export function evaluate(snapshot,graph,checked){
   const docs=new Map(snapshot.files.map(f=>[f.path,f.content]));
   const mandatory=bootstrapFiles(docs);
   const bytes=mandatory.map(path=>({path,bytes:new TextEncoder().encode(docs.get(path)).length}));
-  return {bootstrap:bytes,bootstrapBytes:bytes.reduce((n,x)=>n+x.bytes,0),graphNodes:graph.nodes.size,taskCount:checked.taskCount,statusCounts:checked.statusCounts,executionNodes:checked.executionNodes,errors:checked.errors,warnings:checked.warnings,warning:"Static snapshot proxy, not actual agent reads, tokens, runtime or acceptance."};
+  return {bootstrap:bytes,managementIndexBytes:new TextEncoder().encode(docs.get(INDEX)||"").length,bootstrapBytes:bytes.reduce((n,x)=>n+x.bytes,0),graphNodes:graph.nodes.size,taskCount:checked.taskCount,statusCounts:checked.statusCounts,executionNodes:checked.executionNodes,errors:checked.errors,warnings:checked.warnings,warning:"Static snapshot proxy, not actual agent reads, tokens, runtime or acceptance."};
 }

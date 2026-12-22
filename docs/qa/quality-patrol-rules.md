@@ -28,7 +28,7 @@
 | QA-R15 | No Unauthorized Implementation: no product/test-source writes, fixes, PRs, self-approval, admin/production changes. |
 | QA-R16 | Single Register Writer: Mít alone verifies, deduplicates and writes records on qa/patrol. |
 | QA-R17 | Continuous Retest: actual affected deployed behavior before closure, no closure from merge alone. |
-| QA-R18 | Transparent Evidence & Limitations: record actual model/reasoning effort and fallback reason or UNKNOWN per [MA-03](../agents/multi-agent-execution-protocol.md#ma-03--model-selection-and-resource-budget), actual scope, revision, results, NOT_RUN and blockers; no start claim before verified launch. |
+| QA-R18 | Transparent Evidence & Limitations: record actual model/reasoning effort and fallback reason or UNKNOWN per [MA-03](../governance/agent-orchestration.md#ma-03--model-selection-and-resource-budget), actual scope, revision, results, NOT_RUN and blockers; no start claim before verified launch. |
 | QA-R19 | Timeboxing: target 15–20 minutes, max 30 minutes/session when observable/enforceable; reserve wrap-up. |
 | QA-R20 | Rotating Coverage: select next meaningful slice, no fixed weekday checklist. |
 | QA-R21 | Change-driven Priority: after eligible retests under QA-R34, prioritize actually deployed changes and affected behavior. |

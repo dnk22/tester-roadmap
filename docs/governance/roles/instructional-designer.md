@@ -14,7 +14,7 @@
 ```
 <!-- /docs-graph -->
 
-Approved 2026-12-16 ICT. MA mapping: Content/Research specialization. Logical role, not a credential/model entitlement. Follow [framework](role-framework.md), [knowledge gap protocol](knowledge-gap-protocol.md), [assignment contract](task-assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
+Role profile; competency and permission must be verified. Follow [framework](README.md), [knowledge gap protocol](../knowledge-gap-resolution.md), [assignment contract](../assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
 
 ## Required competency
 Instructional design, cognitive load, scaffolding, prerequisite sequencing, mental models, learning objectives, technical communication, assessment alignment and subject knowledge appropriate to the lesson.
@@ -29,4 +29,4 @@ Read-only product; return internal plan or explicitly allocated planning notes; 
 
 ## Assessment Design / QP-02 — QP v1.0
 
-Read [QP index](../workflows/qp/README.md) and [stage standard](../workflows/qp/assessment-design-standard.md). Map taught concepts/objectives to coverage and cognitive demand, difficulty and item targets. Blueprint is guidance, not a runtime selection contract. Preserve actual assessment rules; review before authoring. Current AR permissions, MA v1.3, KG and assignment contract unchanged.
+Read [QP index](../../workflows/qp/README.md) and [stage standard](../../workflows/qp/assessment-design-standard.md). Map taught concepts/objectives to coverage and cognitive demand, difficulty and item targets. Blueprint is guidance, not a runtime selection contract. Preserve actual assessment rules; review before authoring. Current AR permissions, MA, KG and assignment contract unchanged.

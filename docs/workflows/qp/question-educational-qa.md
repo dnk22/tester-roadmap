@@ -30,4 +30,4 @@ Findings: question ID, lesson revision, QED criterion, severity/impact, observed
 
 ## Stage Quality Loop (2026-12-20 ICT)
 
-For new admissions and expressly authorized future refinements under [QL-01–06](../development/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): Independent AR-06 reviews QP-01/02 outputs before dependent stages and solves every new/revised item without authored keys/explanations first, freezes expected answers and reasoning, then compares actual explanations, distractors and sources. Record item coverage and material findings. Supersedes 'where practical' for QL scope only.
+For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): Independent AR-06 reviews QP-01/02 outputs before dependent stages and solves every new/revised item without authored keys/explanations first, freezes expected answers and reasoning, then compares actual explanations, distractors and sources. Record item coverage and material findings. Supersedes 'where practical' for QL scope only.
