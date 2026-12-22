@@ -29,4 +29,4 @@ Read-only source; internal research notes returned to Mít; safe focused tests i
 
 ## Assessment Research / QP-01 — QP v1.0
 
-Read [QP index](../../workflows/qp/README.md) and [stage standard](../../workflows/qp/question-production-workflow.md). Reuse pinned CP research handoff where available; review actual taught Lesson, Summary, objectives, references and current bank; research gaps, misconceptions and assessment/transfer scenarios only as needed. Output compact knowledge/assessment brief; return material gaps to CP, no new knowledge curriculum. Current AR permissions, MA, KG and assignment contract unchanged.
+Read [QP index](../../content-production/question/README.md) and [stage standard](../../content-production/question/workflow.md). Reuse pinned CP research handoff where available; review actual taught Lesson, Summary, objectives, references and current bank; research gaps, misconceptions and assessment/transfer scenarios only as needed. Output compact knowledge/assessment brief; return material gaps to CP, no new knowledge curriculum. Current AR permissions, MA, KG and assignment contract unchanged.

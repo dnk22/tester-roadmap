@@ -29,4 +29,4 @@ Scoped content write only; no shared UI, schema, bank or assessment changes unle
 
 ## Question Authoring / QP-03 — QP v1.0
 
-Read [QP index](../../workflows/qp/README.md) and [stage standard](../../workflows/qp/question-quality-standard.md). Use verified blueprint and existing bank schema; retain/refine/add/archive with stable IDs, valid version semantics, plausible distractors, unequivocal key and useful explanations. Only assigned canonical JSON and authorized evidence; no Lesson/engine/DB change. Current AR permissions, MA, KG and assignment contract unchanged.
+Read [QP index](../../content-production/question/README.md) and [stage standard](../../content-production/question/question-authoring.md). Use verified blueprint and existing bank schema; retain/refine/add/archive with stable IDs, valid version semantics, plausible distractors, unequivocal key and useful explanations. Only assigned canonical JSON and authorized evidence; no Lesson/engine/DB change. Current AR permissions, MA, KG and assignment contract unchanged.

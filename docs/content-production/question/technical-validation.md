@@ -1,4 +1,4 @@
-# Question Technical Validation v1.0 — QP-05/06
+# Question Technical Validation — QP-05/06
 
 <!-- docs-graph -->
 ```json
@@ -19,5 +19,5 @@ Read actual bank schema, implemented contracts and [CA-03](../../engineering/mod
 ## Technical verification
 From website/ use actual current package commands: pnpm questions:validate; pnpm questions:import --target local --dry-run when testing publication; isolated apply/no-op/replay if applicable. Verify supported syntax and actual disposable target, never an implicit remote. Reuse existing CI fixtures and validated planner; test changed versions, actual delta (adds/updates/archive/unchanged), target taxonomy, coverage, invalid input/atomicity, idempotence, stale version/retry, presentation-only pre-submit, correct scoring/explanation after submit, owner/persistence as relevant. Real disposable Auth/PostgREST/browser tests for material runtime risks per current task and existing CI; distinguish static/reference-model/mocked/real evidence. Applicable exact Website and Database CI mandatory, inspect actual results. No hardcoded counts or brittle sampled order; no test/engine/CI waiver. Actual changed candidate evidence and affected retest, NOT_RUN/limitations explicit. AR-05 only under separately scoped technical approval if existing tools cannot validate.
 
-## Publication gate (after source acceptance)
-Mít only under existing authorized SYNC/module operator scope. Reuse same import CLI and dedicated protected workflow; no per-content SQL migration, direct DB write, duplicate importer or FE global digest gate for question-only after QR runtime verified. Verify target project/role/credentials/TLS, exact approved merged source and CI, actual dependencies/registry/taxonomy and compatible API, plan freshness and serialized writer lock. Dry run, inspect scoped reviewed delta, atomic apply or NO_CHANGE, verify counts/IDs/versions/revision and actual API/representative flows. No silent archive, unrelated drift repair, implicit registry/Practice publication, migration, deployment or PROD. Actual activation/registration/protections and hosted authorization remain separate; source workflow merge is not operational success. If unavailable, record precise blocker; never bypass or claim import. Use redacted evidence only, no credentials, personal records or raw grading payloads in logs/artifacts. Report source and hosted states separately.
+## Source handoff
+AR-07 records exact candidate technical checks and affected source/isolated evidence. AR-08 independently reviews QP-06. Actual hosted operation and receipts follow [Question Bank validation and import](../../publication/question-bank-import.md) and [DEV synchronization](../../publication/dev-content-publication-automation.md), not QP authority.

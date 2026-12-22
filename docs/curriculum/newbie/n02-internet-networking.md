@@ -1,6 +1,6 @@
 # N02 — Internet & Networking — Module Blueprint v1.1
 
-PO approved 2026-12-17 ICT. v1.1 changes delivery and Practice autonomy only; four lessons, identities, knowledge and boundaries unchanged. Domain Newbie; audience aspiring software testers with no IT background. This is the approved curriculum skeleton, not authored lessons, an assessment blueprint, a UI design or a simulator specification. Develop details via [CP v2.2](../../workflows/cp/README.md), [QP v1.0](../../workflows/qp/README.md) and [PP v1.0](../../workflows/pp/README.md).
+PO approved 2026-12-17 ICT. v1.1 changes delivery and Practice autonomy only; four lessons, identities, knowledge and boundaries unchanged. Domain Newbie; audience aspiring software testers with no IT background. This is the approved curriculum skeleton, not authored lessons, an assessment blueprint, a UI design or a simulator specification. Develop details via [CP v2.2](../../content-production/lesson/README.md), [QP v1.0](../../content-production/question/README.md) and [PP v1.0](../../content-production/practice/README.md).
 
 ## Purpose and depth
 

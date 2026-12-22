@@ -1,6 +1,6 @@
 # N09 — Software Environments & Delivery — Module Blueprint v1.0
 
-PO approved 2026-12-19 ICT (TesterLab conversation: acceptance of the four-lesson proposal and request to update Git). Domain Newbie; aspiring software testers without IT background. This is the approved curriculum blueprint and N09-specific knowledge depth/acceptance boundary, not authored lessons, assessment or exercise specifications. Follow [CP](../../workflows/cp/README.md), [QP](../../workflows/qp/README.md) and [PP](../../workflows/pp/README.md).
+PO approved 2026-12-19 ICT (TesterLab conversation: acceptance of the four-lesson proposal and request to update Git). Domain Newbie; aspiring software testers without IT background. This is the approved curriculum blueprint and N09-specific knowledge depth/acceptance boundary, not authored lessons, assessment or exercise specifications. Follow [CP](../../content-production/lesson/README.md), [QP](../../content-production/question/README.md) and [PP](../../content-production/practice/README.md).
 
 ## Purpose and outcomes
 

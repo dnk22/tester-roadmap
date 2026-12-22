@@ -4,7 +4,7 @@ N01-QUESTION-REFINEMENT v1.0, QP-01–03 · 17/12/2026. Mít điều phối; m�
 
 ## Nguồn và giới hạn
 
-- [Mục tiêu N01 §1](../n01-content-production.md) và [QP v1.0](../../../../workflows/qp/README.md) tại `9e9e9d910738d8cc293e7ee574849da2b5a6944d`. Bản làm việc `705a8d733f85a92f88dc83ae6f0663837f3415e0` chỉ khác trạng thái nhận việc.
+- [Mục tiêu N01 §1](../n01-content-production.md) và [QP v1.0](../../../../content-production/question/README.md) tại `9e9e9d910738d8cc293e7ee574849da2b5a6944d`. Bản làm việc `705a8d733f85a92f88dc83ae6f0663837f3415e0` chỉ khác trạng thái nhận việc.
 - Với mỗi tên bên dưới, ID bài là `newbie-n01-<tên>`, nguồn lần lượt là `website/src/content/docs/learn/newbie/computer-os/_<tên>.mdx`, `website/src/content/summaries/newbie/n01/<tên>.vi.md` và `question-bank/newbie/n01/<số>-<tên>.json`. Mã trong bảng là tiền tố blob **đầu vào**, không phải phiên bản câu hỏi.
 - Kế thừa tài liệu và ví dụ đã kiểm chứng trong CP, đối chiếu mục tiêu, nội dung chi tiết và Summary. Không thấy mâu thuẫn kiến thức cần chuyển lại CP. Các số đo mới là dữ kiện giả định ngay trong đề, không phải kết quả đo người học hay tuyên bố về mọi thiết bị. Không đòi hỏi kiến thức hệ điều hành chuyên sâu, thao tác quản trị, kỹ thuật vượt quyền hoặc chẩn đoán nguyên nhân từ một lần đo. Không nghiên cứu lại hay tuyên bố đã tái kiểm tra mọi URL bên ngoài.
 - Câu hỏi giữ liên kết nội bộ tới đúng bài tiếng Việt. N01 dùng kiến thức nhập môn, không có dữ liệu để suy độ khó thực nghiệm. Mức L0–4 dưới đây mô tả thao tác tư duy, không thêm thuộc tính hay thay quy tắc lấy mẫu.

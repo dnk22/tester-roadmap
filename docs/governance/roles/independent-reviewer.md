@@ -28,6 +28,6 @@ Reviews actual artifacts and report snapshot, material issues identified/reteste
 ## Authority and boundaries
 Read-only source and focused safe verification if assigned. No nested delegation, remote push, queue claim, PR, approval, merge, production, private data or paid services. Return evidence and limitations to Mít.
 
-## Assessment & Publication Review / QP-06 — QP v1.0
+## Assessment & Source Handoff Review / QP-06
 
-Read [QP index](../../workflows/qp/README.md) and [stage standard](../../workflows/qp/question-production-workflow.md). Independent exact combined candidate review: scope, knowledge inheritance, blueprint, QED findings/resolution, delta/version and technical gates, no engine or history change; publication readiness only, Mít owns authorized operation and PO acceptance. Current AR permissions, MA, KG and assignment contract unchanged.
+Read [QP index](../../content-production/question/README.md) and [stage standard](../../content-production/question/workflow.md). Independent exact combined candidate review: scope, knowledge inheritance, blueprint, QED findings/resolution, delta/version and technical gates, no engine or history change; source readiness only; Mít coordinates authorized operations, PO owns acceptance. Current AR permissions, MA, KG and assignment contract unchanged.

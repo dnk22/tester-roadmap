@@ -19,7 +19,7 @@ Use `pnpm --dir website docs:tasks --ref FULL_SHA` for the canonical queue proje
 
 Use [Governance & Agent Harness](docs/governance/README.md) and [Documentation Graph](docs/governance/harness/documentation-graph.md) for role/stage-specific knowledge. Read exact approved task/record and actual relevant dependencies/evidence separately.
 
-- Module development: [Module Delivery](docs/workflows/module-delivery/content-module-delivery-workflow-v2.0.md), [CP](docs/workflows/cp/README.md), [QP](docs/workflows/qp/README.md), [PP](docs/workflows/pp/README.md).
+- Module development: [Module Delivery](docs/workflows/module-delivery/content-module-delivery-workflow-v2.0.md), [CP](docs/content-production/lesson/README.md), [QP](docs/content-production/question/README.md), [PP](docs/content-production/practice/README.md).
 - Engineering: [Product Engineering](docs/engineering/README.md); applicable [Development Workflow](docs/workflows/development/development-workflow.md).
 - QA/CD: [QA](docs/qa/README.md), [CD](docs/cd/README.md); distinct authority and state.
 - Publication/migration: [Publication](docs/publication/content-publication.md), [DEV synchronization](docs/publication/dev-content-publication-automation.md), [DEV migration](docs/data/dev-database-migration-pipeline.md).
