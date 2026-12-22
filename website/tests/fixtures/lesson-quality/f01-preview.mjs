@@ -1,4 +1,11 @@
-import { access, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import {
+  access,
+  mkdir,
+  readFile,
+  rename,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { serializeOuter, parse } from "parse5";
@@ -39,6 +46,10 @@ const overviewBody = ".learning-content.overview-body";
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
 const limitMs = 75_000;
 const maxPngBytes = 6 * 1024 ** 2;
+const reservedJourneyBytes = 768 * 1024;
+const replacementWindowMs = 20_000;
+const replacementAttemptMs = 4_000;
+const finalizationReserveMs = 5_000;
 
 export const f01ViewportCases = {
   overview: [
@@ -292,45 +303,381 @@ async function visit(page, origin, route, viewport, theme) {
   return body;
 }
 
-async function reflow(body) {
-  const result = await body.evaluate((element) => {
-    const bounds = element.getBoundingClientRect();
-    const clipped = [
-      ...element.querySelectorAll(
-        "p, table, figure, summary, .related-practice-card",
-      ),
-    ]
-      .filter((child) => {
-        const ancestor =
-          child.tagName === "SUMMARY"
-            ? child.parentElement?.parentElement
-            : child.parentElement;
-        if (ancestor?.closest("details:not([open])")) return false;
-        if (child.closest(".lc-table-scroll") && child.closest("table"))
-          return false; // Intentionally bounded scrollable teaching table.
-        const box = child.getBoundingClientRect();
-        return (
-          box.width > 0 &&
-          box.height > 0 &&
-          (box.left < bounds.left - 1 || box.right > bounds.right + 1)
-        );
-      })
-      .map(({ tagName }) => tagName);
-    return {
-      viewport: window.innerWidth,
-      documentWidth: document.documentElement.scrollWidth,
-      bodyClientWidth: element.clientWidth,
-      bodyScrollWidth: element.scrollWidth,
-      clipped,
-    };
+export function measureReflow(element) {
+  const doc = element.ownerDocument;
+  const win = doc.defaultView;
+  const bounds = element.getBoundingClientRect();
+  const layout = () => ({
+    viewport: win.innerWidth,
+    documentWidth: doc.documentElement.scrollWidth,
+    bodyClientWidth: element.clientWidth,
+    bodyScrollWidth: element.scrollWidth,
   });
-  check(
-    result.documentWidth <= result.viewport + 1 &&
-      result.bodyScrollWidth <= result.bodyClientWidth + 1 &&
-      !result.clipped.length,
-    `Horizontal reflow failed: ${JSON.stringify(result)}.`,
-  );
+  const isClosed = (child) => {
+    const ancestor =
+      child.tagName === "SUMMARY"
+        ? child.parentElement?.parentElement
+        : child.parentElement;
+    return ancestor?.closest("details:not([open])");
+  };
+  const outside = (box) =>
+    box.left < bounds.left - 1 || box.right > bounds.right + 1;
+  const clipped = [
+    ...element.querySelectorAll(
+      "p, table, figure, summary, .related-practice-card",
+    ),
+  ]
+    .filter((child) => {
+      if (isClosed(child)) return false;
+      if (child.closest(".lc-table-scroll") && child.closest("table"))
+        return false; // Intentionally bounded scrollable teaching table.
+      const box = child.getBoundingClientRect();
+      return box.width > 0 && box.height > 0 && outside(box);
+    })
+    .map(({ tagName }) => tagName);
+  const original = layout();
+  const pass =
+    original.documentWidth <= original.viewport + 1 &&
+    original.bodyScrollWidth <= original.bodyClientWidth + 1 &&
+    !clipped.length;
+  if (pass) return { ...original, clipped, pass };
+
+  try {
+    const round = (value) => Math.round(value * 100) / 100;
+    const size = ({ left, right, width }) => ({
+      left: round(left),
+      right: round(right),
+      width: round(width),
+    });
+    const describePseudo = (node, selector) => {
+      const css = win.getComputedStyle(node, selector);
+      if (css.content === "none" || css.content === "normal") return null;
+      return {
+        position: css.position,
+        top: css.top,
+        right: css.right,
+        bottom: css.bottom,
+        left: css.left,
+      };
+    };
+    const contributors = [];
+    for (const [ordinal, child] of [
+      ...element.querySelectorAll("*"),
+    ].entries()) {
+      if (isClosed(child)) continue;
+      const box = child.getBoundingClientRect();
+      if (!box.width || !box.height) continue;
+      const nearEdge =
+        box.left < bounds.left + 16 || box.right > bounds.right - 16;
+      const internal =
+        child.clientWidth > 0 && child.scrollWidth > child.clientWidth + 1;
+      if (!nearEdge && !internal) continue;
+      const css = win.getComputedStyle(child);
+      if (css.visibility === "hidden" || css.display === "none") continue;
+      const before = describePseudo(child, "::before");
+      const after = describePseudo(child, "::after");
+      const extension = (side) =>
+        Math.max(
+          0,
+          ...[before, after].map((pseudo) =>
+            pseudo?.position === "absolute"
+              ? -(parseFloat(pseudo[side]) || 0)
+              : 0,
+          ),
+        );
+      const estimated = Math.max(
+        bounds.left - box.left + extension("left"),
+        box.right - bounds.right + extension("right"),
+        internal ? child.scrollWidth - child.clientWidth : 0,
+      );
+      if (!outside(box) && estimated <= 1) continue;
+      contributors.push({
+        ordinal,
+        tag: child.tagName,
+        classes: [...child.classList]
+          .filter((name) => /^[a-z0-9_-]+$/iu.test(name))
+          .slice(0, 4),
+        inTableScroller: Boolean(child.closest(".lc-table-scroll")),
+        rect: size(box),
+        clientWidth: child.clientWidth,
+        scrollWidth: child.scrollWidth,
+        overflowX: css.overflowX,
+        position: css.position,
+        before,
+        after,
+        estimated: round(estimated),
+      });
+    }
+
+    const anchorSelector = "a.sl-anchor-link";
+    const anchors = element.matches(".lesson-body.learning-content")
+      ? [...element.querySelectorAll(anchorSelector)]
+      : [];
+    const activeAnchorAfterCount = () =>
+      anchors.filter((anchor) => describePseudo(anchor, "::after")).length;
+    let anchorHitboxProbe = null;
+    if (anchors.length) {
+      const before = {
+        ...layout(),
+        anchorAfterCount: activeAnchorAfterCount(),
+      };
+      const style = doc.createElement("style");
+      style.textContent =
+        ".lesson-body.learning-content a.sl-anchor-link::after { content: none !important; }";
+      let suppressed;
+      try {
+        doc.head.append(style);
+        suppressed = {
+          ...layout(),
+          anchorAfterCount: activeAnchorAfterCount(),
+        };
+      } finally {
+        style.remove();
+      }
+      anchorHitboxProbe = {
+        before,
+        suppressed,
+        restored: { ...layout(), anchorAfterCount: activeAnchorAfterCount() },
+      };
+    }
+    return {
+      ...original,
+      clipped,
+      pass,
+      diagnostics: {
+        body: size(bounds),
+        scroll: { x: win.scrollX, y: win.scrollY },
+        contributorCount: contributors.length,
+        contributors: contributors
+          .sort((a, b) => b.estimated - a.estimated)
+          .slice(0, 12),
+        anchorHitboxProbe,
+      },
+    };
+  } catch {
+    // The original measurement still controls the gate if diagnostics fail.
+    return { ...original, clipped, pass, diagnostics: { result: "NOT_RUN" } };
+  }
+}
+
+async function reflow(body) {
+  const { pass, ...result } = await body.evaluate(measureReflow);
+  if (!pass) {
+    const { diagnostics, ...original } = result;
+    const error = new EvidenceError(
+      `Horizontal reflow failed: ${JSON.stringify(original)}.`,
+    );
+    error.geometry = { ...original, diagnostics };
+    throw error;
+  }
   return result;
+}
+
+export async function retainOptionalPng(
+  { filename, partial, bytes, signal, deadline, register },
+  io = { writeFile, rename, rm, now: () => performance.now() },
+) {
+  const inTime = () => {
+    signal.throwIfAborted();
+    if (io.now() >= deadline)
+      throw new DOMException(
+        "Optional PNG retention deadline expired.",
+        "TimeoutError",
+      );
+  };
+  let renamed = false;
+  try {
+    try {
+      inTime();
+      await io.writeFile(partial, bytes, { signal });
+      inTime();
+      await io.rename(partial, filename);
+      renamed = true;
+    } finally {
+      await io.rm(partial, { force: true });
+    }
+    // No awaited work may separate the final check from accounting/registration.
+    inTime();
+    register();
+  } catch (error) {
+    if (renamed) await io.rm(filename, { force: true });
+    throw error;
+  }
+}
+
+export async function captureWithBudget(milliseconds, work) {
+  const controller = new AbortController();
+  const { signal } = controller;
+  const deadline = performance.now() + milliseconds;
+  const live = () => {
+    if (performance.now() >= deadline) controller.abort();
+    return !signal.aborted;
+  };
+  let timer;
+  try {
+    const timeout = new Promise((resolve) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        resolve({ completed: false });
+      }, milliseconds);
+    });
+    const action = Promise.resolve().then(async () => {
+      try {
+        const value = await work(signal);
+        return live() ? { completed: true, value } : { completed: false };
+      } catch (error) {
+        if (live()) throw error;
+        return { completed: false };
+      }
+    });
+    return await Promise.race([timeout, action]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function stampTopCapture(element, region = false) {
+  const doc = element.ownerDocument;
+  const win = doc.defaultView;
+  await doc.fonts.ready;
+  win.scrollTo({ left: 0, top: 0, behavior: "instant" });
+  await new Promise((resolve) =>
+    win.requestAnimationFrame(() => win.requestAnimationFrame(resolve)),
+  );
+  const bar = (selector) => {
+    const matches = doc.querySelectorAll(selector);
+    if (matches.length !== 1) return { count: matches.length, visible: false };
+    const node = matches[0];
+    const rect = node.getBoundingClientRect();
+    const css = win.getComputedStyle(node);
+    const inside =
+      rect.top >= -1 &&
+      rect.bottom <= win.innerHeight + 1 &&
+      rect.left >= -1 &&
+      rect.right <= win.innerWidth + 1 &&
+      rect.width > 0 &&
+      rect.height > 0;
+    let opacity = 1;
+    for (let ancestor = node; ancestor; ancestor = ancestor.parentElement)
+      opacity *= Number(win.getComputedStyle(ancestor).opacity);
+    const hits =
+      inside &&
+      [0.25, 0.5, 0.75].some((fraction) => {
+        const hit = doc.elementFromPoint(
+          rect.left + rect.width * fraction,
+          rect.top + rect.height / 2,
+        );
+        return !!hit && node.contains(hit);
+      });
+    return {
+      count: matches.length,
+      top: rect.top,
+      bottom: rect.bottom,
+      position: css.position,
+      visible:
+        !!hits &&
+        opacity > 0.01 &&
+        css.visibility === "visible" &&
+        css.display !== "none",
+    };
+  };
+  const header = bar("header.shell-header");
+  const toolbar = bar(".content-toolbar");
+  const shellAtTop =
+    header.visible &&
+    toolbar.visible &&
+    [header.position, toolbar.position].every(
+      (position) => position === "sticky" || position === "fixed",
+    ) &&
+    Math.abs(header.top) <= 1 &&
+    Math.abs(toolbar.top - header.bottom) <= 1;
+  const result = {
+    scrollX: win.scrollX,
+    scrollY: win.scrollY,
+    disclosures: element.querySelectorAll("details").length,
+    openDisclosures: element.querySelectorAll("details[open]").length,
+    shell: { header, toolbar, atTop: shellAtTop },
+  };
+  if (!region) return result;
+  const rect = element.getBoundingClientRect();
+  const x = Math.floor(rect.left + win.scrollX);
+  const y = Math.floor(rect.top + win.scrollY);
+  const width = Math.ceil(rect.right + win.scrollX) - x;
+  const height = Math.ceil(rect.bottom + win.scrollY) - y;
+  return {
+    ...result,
+    revealed: element.open,
+    belowShell:
+      shellAtTop && y >= Math.ceil(Math.max(header.bottom, toolbar.bottom)),
+    clip: { x, y, width, height },
+    withinDocument:
+      x >= 0 &&
+      y >= 0 &&
+      width > 0 &&
+      height > 0 &&
+      x + width <= doc.documentElement.scrollWidth &&
+      y + height <= doc.documentElement.scrollHeight,
+  };
+}
+
+async function decodeVisibleFigure(scope) {
+  const images = [];
+  for (const image of await scope.locator("figure img").all()) {
+    if (!(await image.isVisible())) continue;
+    await image.scrollIntoViewIfNeeded();
+    images.push(
+      await image.evaluate(async (img) => {
+        await img.decode();
+        return { width: img.naturalWidth, height: img.naturalHeight };
+      }),
+    );
+  }
+  check(
+    images.length === 1 &&
+      images.every(({ width, height }) => width > 0 && height > 0),
+    "Expected one decoded figure in this exact capture state.",
+  );
+  return images;
+}
+
+async function captureTopDefault(body, shot, entry) {
+  const images = await decodeVisibleFigure(body);
+  const state = await body.evaluate(stampTopCapture);
+  entry.captureState = { ...state, images };
+  check(
+    state.scrollX === 0 &&
+      state.scrollY === 0 &&
+      state.shell.atTop &&
+      state.disclosures > 0 &&
+      state.openDisclosures === 0,
+    "Default lesson capture must start at document top with disclosures closed.",
+  );
+  await shot("top-default");
+}
+
+async function captureCausalRegion(page, body, shot, entry) {
+  const item = await disclosure(
+    body,
+    "Xem dữ kiện điều tra",
+    "Hồ sơ chuẩn bị xác nhận người nhập đã đọc nhầm bảng nháp.",
+  );
+  await state(body, item, false);
+  await enter(page, item);
+  await state(body, item, true);
+  const images = await decodeVisibleFigure(item.card);
+  const frame = await item.card.evaluate(stampTopCapture, true);
+  entry.captureState = { ...frame, images };
+  check(
+    frame.scrollX === 0 &&
+      frame.scrollY === 0 &&
+      frame.revealed &&
+      frame.withinDocument &&
+      frame.belowShell,
+    "Revealed evidence crop must be in-document below the unobscured top shell.",
+  );
+  // Playwright 1.66 interprets the clip in document coordinates for a
+  // full-page screenshot. An element screenshot would scroll it into view.
+  await shot("revealed-unobscured", undefined, frame.clip);
 }
 
 async function disclosure(body, name, marker) {
@@ -589,6 +936,10 @@ export async function runF01Preview(output, env = process.env) {
       "Supplement only: match lesson route/body hashes to lesson-quality.json from this artifact.",
       "Existing guard covers per-lesson full pages, generic no-JS/interaction and PDF download.",
       "Not native-device, screen-reader speech, PDF visual, comparative before/after, real Quiz/Practice or PO access evidence.",
+      "Replacement default-top L04/L05 captures: VI desktop/mobile and EN mobile only; EN desktop replacement not attempted under the PNG budget.",
+      "Replacement L03 causal evidence crop, when retained, uses top-scroll document coordinates (VI/EN 390px dark).",
+      "A reflow failure retains original geometry; a reversible heading-hitbox probe is diagnostic only.",
+      "Replacement captures run only after the required checks finish or fail; each has a separate page and deadline.",
     ],
   };
   let fixture;
@@ -597,6 +948,8 @@ export async function runF01Preview(output, env = process.env) {
   let timer;
   let expired = false;
   let stage = "provenance";
+  let requiredFailure;
+  let replacementFailure;
   try {
     let event;
     try {
@@ -678,8 +1031,16 @@ export async function runF01Preview(output, env = process.env) {
     page.setDefaultTimeout(4_000);
     page.setDefaultNavigationTimeout(6_000);
     let pngBytes = 0;
+    let replacementDeadline;
 
-    const exercise = async (route, name, width, theme, inspect) => {
+    const exercise = async (
+      route,
+      name,
+      width,
+      theme,
+      inspect,
+      { replacement = false } = {},
+    ) => {
       alive();
       const viewport = { width, height: width < 500 ? 844 : 900 };
       const entry = {
@@ -695,105 +1056,285 @@ export async function runF01Preview(output, env = process.env) {
       };
       manifest.checks.push(entry);
       stage = `${name} ${route.path} ${width}px ${theme}`;
-      try {
-        const body = await visit(page, preview.url, route, viewport, theme);
-        const shot = async (stateName, element) => {
+      const keep = async ({ stateName, file, bytes }, target, expiry) => {
+        alive();
+        check(
+          pngBytes + bytes.length <= maxPngBytes,
+          "Supplement exceeded its 6 MiB PNG budget.",
+        );
+        const filename = join(dir, file);
+        const evidence = {
+          state: stateName,
+          file,
+          bytes: bytes.length,
+          sha256: sha256(bytes),
+        };
+        const register = () => {
+          pngBytes += bytes.length;
+          target.captures.push(evidence);
+        };
+        if (expiry) {
+          await retainOptionalPng({
+            filename,
+            partial: join(dir, `.${file}.partial`),
+            bytes,
+            ...expiry,
+            register,
+          });
+        } else {
+          await writeFile(filename, bytes);
+          register();
+        }
+      };
+      const run = async (casePage, target, signal, pending) => {
+        const body = await visit(casePage, preview.url, route, viewport, theme);
+        const shot = async (stateName, element, clip) => {
+          signal?.throwIfAborted();
           alive();
           const bytes = element
             ? await element.screenshot({ animations: "disabled" })
-            : await page.screenshot({ fullPage: true, animations: "disabled" });
+            : await casePage.screenshot({
+                fullPage: true,
+                animations: "disabled",
+                ...(clip ? { clip } : {}),
+              });
+          signal?.throwIfAborted();
           check(
             bytes.subarray(0, 8).toString("hex") === "89504e470d0a1a0a",
             "Browser capture did not produce PNG bytes.",
           );
-          check(
-            (pngBytes += bytes.length) <= maxPngBytes,
-            "Supplement exceeded its 6 MiB PNG budget.",
-          );
+          if (
+            replacement &&
+            pngBytes + bytes.length > maxPngBytes - reservedJourneyBytes
+          ) {
+            target.captureNotRun = {
+              state: stateName,
+              reason:
+                "Replacement PNG budget reached; existing journey evidence retained.",
+              attemptedBytes: bytes.length,
+            };
+            return;
+          }
           const file = `${name}-${width}-${theme}-${stateName}.png`;
-          await writeFile(join(dir, file), bytes);
-          entry.captures.push({
-            state: stateName,
-            file,
-            bytes: bytes.length,
-            sha256: sha256(bytes),
-          });
+          const capture = { stateName, file, bytes };
+          if (pending) pending.push(capture);
+          else await keep(capture, target);
         };
-        await inspect(body, shot, entry);
+        await inspect(body, shot, target, casePage);
+      };
+      try {
+        if (!replacement) {
+          await run(page, entry);
+        } else {
+          const budget = Math.min(
+            replacementAttemptMs,
+            Math.floor(replacementDeadline - performance.now()),
+          );
+          if (budget <= 0) {
+            entry.captureNotRun = {
+              reason:
+                "Replacement runtime budget exhausted after required checks.",
+            };
+            return;
+          }
+          const attemptDeadline = performance.now() + budget;
+          const result = await captureWithBudget(budget, async (signal) => {
+            const optionalPage = await context.newPage();
+            let closing;
+            const close = () => {
+              closing ??= optionalPage.close().catch(() => {});
+            };
+            signal.addEventListener("abort", close, { once: true });
+            const target = {};
+            const pending = [];
+            try {
+              signal.throwIfAborted();
+              optionalPage.setDefaultTimeout(budget);
+              optionalPage.setDefaultNavigationTimeout(budget);
+              // Optional work owns only this page and scratch evidence. A
+              // timed-out screenshot or evaluation cannot publish late proof.
+              await run(optionalPage, target, signal, pending);
+              return { target, pending };
+            } finally {
+              signal.removeEventListener("abort", close);
+              close();
+            }
+          });
+          if (!result.completed) {
+            entry.captureNotRun = {
+              reason: `Replacement exceeded its ${budget}ms attempt budget.`,
+            };
+            return;
+          }
+          Object.assign(entry, result.value.target);
+          const remaining = Math.floor(attemptDeadline - performance.now());
+          if (result.value.pending.length && remaining <= 0) {
+            entry.captureNotRun = {
+              reason: "Replacement attempt ended before PNG persistence.",
+            };
+            return;
+          }
+          for (const capture of result.value.pending)
+            await keep(capture, entry, {
+              signal: AbortSignal.timeout(remaining),
+              deadline: attemptDeadline,
+            });
+        }
         alive();
-        entry.outcome = "PASS";
+        entry.outcome = entry.captureNotRun ? "NOT_RUN" : "PASS";
       } catch (error) {
         entry.outcome = expired ? "NOT_RUN" : "FAIL";
-        throw error;
+        if (error instanceof EvidenceError && error.geometry)
+          entry.geometry = error.geometry;
+        if (!replacement || expired) throw error;
+        if (error.name === "AbortError" || error.name === "TimeoutError") {
+          entry.outcome = "NOT_RUN";
+          entry.captureNotRun = {
+            reason: "Replacement attempt timed out before proof was retained.",
+          };
+          return;
+        }
+        entry.failure =
+          error instanceof EvidenceError
+            ? error.message
+            : "Replacement capture operation did not complete.";
       }
     };
 
     const viRoutes = manifest.routes.filter(
       ({ shellLocale, key }) => shellLocale === "vi" && key !== moduleId,
     );
-    for (const [width, theme] of f01ViewportCases.overview) {
-      await exercise(
-        overview,
-        "overview",
-        width,
-        theme,
-        async (_body, shot, entry) => {
-          const article = page.locator(".learning-overview");
-          const list = article.locator("section").filter({
-            has: page.locator("#module-lesson-list"),
-          });
-          const links = list.getByRole("link");
-          check(
-            (await links.count()) === viRoutes.length,
-            "Overview must expose exactly seven canonical lessons.",
-          );
-          for (const [index, link] of (await links.all()).entries())
-            check(
-              (await link.isVisible()) &&
-                (await link.getAttribute("href")) === viRoutes[index].path,
-              "Overview lesson links are hidden, reordered or not canonical.",
-            );
-          entry.geometry = await reflow(article);
-          await shot("full");
-        },
-      );
-    }
-    for (const route of viRoutes) {
-      for (const [width, theme] of f01ViewportCases.lesson)
+    try {
+      for (const [width, theme] of f01ViewportCases.overview) {
         await exercise(
-          route,
-          "lesson-reflow",
+          overview,
+          "overview",
+          width,
+          theme,
+          async (_body, shot, entry) => {
+            const article = page.locator(".learning-overview");
+            const list = article.locator("section").filter({
+              has: page.locator("#module-lesson-list"),
+            });
+            const links = list.getByRole("link");
+            check(
+              (await links.count()) === viRoutes.length,
+              "Overview must expose exactly seven canonical lessons.",
+            );
+            for (const [index, link] of (await links.all()).entries())
+              check(
+                (await link.isVisible()) &&
+                  (await link.getAttribute("href")) === viRoutes[index].path,
+                "Overview lesson links are hidden, reordered or not canonical.",
+              );
+            entry.geometry = await reflow(article);
+            await shot("full");
+          },
+        );
+      }
+      for (const route of viRoutes) {
+        for (const [width, theme] of f01ViewportCases.lesson)
+          await exercise(
+            route,
+            "lesson-reflow",
+            width,
+            theme,
+            async (body, _shot, entry) => {
+              entry.geometry = await reflow(body);
+            },
+          );
+      }
+      const englishTrace = manifest.routes.find(
+        ({ key, shellLocale }) => key === unitKeys[5] && shellLocale === "en",
+      );
+      for (const [width, theme] of f01ViewportCases.fallback)
+        await exercise(
+          englishTrace,
+          "en-fallback-reflow",
           width,
           theme,
           async (body, _shot, entry) => {
             entry.geometry = await reflow(body);
           },
         );
+      for (const [index, name, journey] of journeys)
+        for (const [width, theme] of f01ViewportCases.journey)
+          await exercise(viRoutes[index], name, width, theme, (body, shot) =>
+            journey(page, body, shot),
+          );
+    } catch (error) {
+      requiredFailure = { error, stage, expired };
     }
-    const englishTrace = manifest.routes.find(
-      ({ key, shellLocale }) => key === unitKeys[5] && shellLocale === "en",
-    );
-    for (const [width, theme] of f01ViewportCases.fallback)
-      await exercise(
-        englishTrace,
-        "en-fallback-reflow",
-        width,
-        theme,
-        async (body, _shot, entry) => {
-          entry.geometry = await reflow(body);
-        },
-      );
-    for (const [index, name, journey] of journeys)
-      for (const [width, theme] of f01ViewportCases.journey)
-        await exercise(viRoutes[index], name, width, theme, (body, shot) =>
-          journey(page, body, shot),
+    try {
+      if (!expired) {
+        replacementDeadline = Math.min(
+          performance.now() + replacementWindowMs,
+          deadline - finalizationReserveMs,
         );
+        // Optional recaptures cannot delay or replace any required check.
+        for (const index of [3, 4])
+          for (const [width, theme] of f01ViewportCases.overview)
+            await exercise(
+              viRoutes[index],
+              `l0${index + 1}-vi-top`,
+              width,
+              theme,
+              captureTopDefault,
+              { replacement: true },
+            );
+        for (const shellLocale of ["vi", "en"]) {
+          if (shellLocale === "en")
+            for (const index of [3, 4]) {
+              const fallback = manifest.routes.find(
+                (route) =>
+                  route.key === unitKeys[index] &&
+                  route.shellLocale === shellLocale,
+              );
+              await exercise(
+                fallback,
+                `l0${index + 1}-en-top`,
+                390,
+                "dark",
+                captureTopDefault,
+                { replacement: true },
+              );
+            }
+          const route = manifest.routes.find(
+            (route) =>
+              route.key === unitKeys[2] && route.shellLocale === shellLocale,
+          );
+          await exercise(
+            route,
+            `l03-${shellLocale}-reveal`,
+            390,
+            "dark",
+            (body, shot, entry, casePage) =>
+              captureCausalRegion(casePage, body, shot, entry),
+            { replacement: true },
+          );
+        }
+      }
+    } catch (error) {
+      replacementFailure = error;
+    }
+    if (requiredFailure) {
+      stage = requiredFailure.stage;
+      throw requiredFailure.error;
+    }
+    if (replacementFailure) throw replacementFailure;
+    stage = "replacement captures";
+    check(
+      manifest.checks.every(({ outcome }) => outcome === "PASS"),
+      "One or more replacement captures failed or were not retained; see individual checks.",
+    );
     manifest.result = "PASS";
   } catch (error) {
-    manifest.result = expired ? "NOT_RUN_TIMEOUT" : "FAIL";
+    const timedOut =
+      requiredFailure?.error === error ? requiredFailure.expired : expired;
+    manifest.result = timedOut ? "NOT_RUN_TIMEOUT" : "FAIL";
     manifest.failure = {
       stage,
-      reason: expired
+      reason: timedOut
         ? "Supplemental execution exceeded 75 seconds."
         : error instanceof EvidenceError
           ? error.message

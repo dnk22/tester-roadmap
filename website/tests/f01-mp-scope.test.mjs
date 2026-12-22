@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  captureWithBudget,
   f01ViewportCases,
+  measureReflow,
   resolveF01Candidate,
+  retainOptionalPng,
+  stampTopCapture,
 } from "./fixtures/lesson-quality/f01-preview.mjs";
 
 const repo = "dnk22/tester-roadmap";
@@ -201,4 +205,369 @@ test("enumerates exact viewport/theme tuples used by all browser loops", () => {
     ],
     journey: [[768, "dark"]],
   });
+});
+
+function fakeReflow({ width = 295, brokenStyle = false } = {}) {
+  const history = [];
+  let suppressed = false;
+  const anchor = {
+    tagName: "A",
+    classList: ["sl-anchor-link"],
+    parentElement: { closest: () => null },
+    closest: () => null,
+    clientWidth: 18,
+    scrollWidth: 18,
+    getBoundingClientRect: () => ({
+      left: 285,
+      right: 303,
+      width: 18,
+      height: 19,
+    }),
+  };
+  const doc = {
+    documentElement: { scrollWidth: 320 },
+    defaultView: {
+      innerWidth: 320,
+      scrollX: 0,
+      scrollY: 0,
+      getComputedStyle: (_element, pseudo) => {
+        if (
+          brokenStyle === true ||
+          (brokenStyle === "during-probe" && suppressed)
+        )
+          throw new Error("Synthetic diagnostic unavailable");
+        if (pseudo === "::after" && !suppressed)
+          return {
+            content: '""',
+            position: "absolute",
+            top: "-4px",
+            right: "-8px",
+            bottom: "-4px",
+            left: "-8px",
+          };
+        return { content: "none", position: "relative", overflowX: "visible" };
+      },
+    },
+    head: {
+      append: (style) => {
+        history.push(style.textContent);
+        suppressed = true;
+      },
+    },
+    createElement: () => ({
+      remove: () => {
+        suppressed = false;
+        history.push("restored");
+      },
+    }),
+  };
+  return {
+    history,
+    element: {
+      ownerDocument: doc,
+      clientWidth: 288,
+      get scrollWidth() {
+        return suppressed ? 288 : width;
+      },
+      getBoundingClientRect: () => ({ left: 16, right: 304, width: 288 }),
+      querySelectorAll: (selector) =>
+        selector === "*" || selector === "a.sl-anchor-link" ? [anchor] : [],
+      matches: () => true,
+    },
+  };
+}
+
+test("reflow probe restores its style and cannot clear the original seven-pixel failure", () => {
+  const { element, history } = fakeReflow();
+  const result = measureReflow(element);
+  assert.equal(result.pass, false);
+  assert.equal(result.bodyScrollWidth, 295);
+  assert.deepEqual(result.clipped, []);
+  const { anchorHitboxProbe, contributors } = result.diagnostics;
+  assert.deepEqual(
+    [
+      anchorHitboxProbe.before,
+      anchorHitboxProbe.suppressed,
+      anchorHitboxProbe.restored,
+    ].map(({ bodyScrollWidth, anchorAfterCount }) => [
+      bodyScrollWidth,
+      anchorAfterCount,
+    ]),
+    [
+      [295, 1],
+      [288, 0],
+      [295, 1],
+    ],
+  );
+  assert.equal(contributors[0].after.right, "-8px");
+  assert.equal(contributors[0].estimated, 7);
+  assert.match(history[0], /a\.sl-anchor-link::after/u);
+  assert.equal(history[1], "restored");
+  assert.equal(element.scrollWidth, 295);
+});
+
+test("passing geometry never applies the probe; unavailable diagnostics still fail original geometry", () => {
+  const passing = fakeReflow({ width: 289 });
+  assert.equal(measureReflow(passing.element).pass, true);
+  assert.deepEqual(passing.history, []);
+  const unavailable = measureReflow(fakeReflow({ brokenStyle: true }).element);
+  assert.equal(unavailable.pass, false);
+  assert.equal(unavailable.bodyScrollWidth, 295);
+  assert.deepEqual(unavailable.diagnostics, { result: "NOT_RUN" });
+  const interrupted = fakeReflow({ brokenStyle: "during-probe" });
+  const interruptedResult = measureReflow(interrupted.element);
+  assert.equal(interruptedResult.pass, false);
+  assert.equal(interruptedResult.bodyScrollWidth, 295);
+  assert.equal(interrupted.history.at(-1), "restored");
+  assert.equal(interrupted.element.scrollWidth, 295);
+});
+
+function fakeCapture({
+  clipTop = 803,
+  toolbarPresent = true,
+  headerOccluded = false,
+} = {}) {
+  const calls = [];
+  function bar(left, top, right, bottom) {
+    return {
+      getBoundingClientRect: () => ({
+        left,
+        top,
+        right,
+        bottom,
+        width: right - left,
+        height: bottom - top,
+      }),
+      contains(node) {
+        return this === node;
+      },
+    };
+  }
+  const header = bar(0, 0, 390, 64);
+  const toolbar = bar(0, 64, 390, 112);
+  const win = {
+    scrollX: 9,
+    scrollY: 707,
+    innerWidth: 390,
+    innerHeight: 844,
+    scrollTo(options) {
+      calls.push(options);
+      this.scrollX = options.left;
+      this.scrollY = options.top;
+    },
+    requestAnimationFrame(callback) {
+      calls.push("frame");
+      queueMicrotask(callback);
+    },
+    getComputedStyle: () => ({
+      position: "sticky",
+      display: "flex",
+      visibility: "visible",
+      opacity: "1",
+    }),
+  };
+  const doc = {
+    defaultView: win,
+    fonts: {
+      get ready() {
+        calls.push("fonts");
+        return Promise.resolve();
+      },
+    },
+    documentElement: { scrollWidth: 390, scrollHeight: 2400 },
+    querySelectorAll(selector) {
+      if (selector === "header.shell-header") return [header];
+      assert.equal(selector, ".content-toolbar");
+      return toolbarPresent ? [toolbar] : [];
+    },
+    elementFromPoint: (_x, y) =>
+      y < 64 ? (headerOccluded ? null : header) : toolbar,
+  };
+  return {
+    calls,
+    win,
+    element: {
+      ownerDocument: doc,
+      open: true,
+      getBoundingClientRect: () => ({
+        left: 16,
+        top: clipTop,
+        right: 374,
+        bottom: 1590,
+      }),
+      querySelectorAll: (selector) => (selector === "details" ? [{}, {}] : []),
+    },
+  };
+}
+
+test("top capture settles scroll and verifies both sticky bars; reveal clip is below both", async () => {
+  const { calls, win, element } = fakeCapture();
+  const after = await stampTopCapture(element);
+  assert.equal(after.scrollX, 0);
+  assert.equal(after.scrollY, 0);
+  assert.equal(after.disclosures, 2);
+  assert.equal(after.openDisclosures, 0);
+  assert.equal(after.shell.atTop, true);
+  assert.equal(after.shell.header.bottom, 64);
+  assert.equal(after.shell.toolbar.bottom, 112);
+  assert.deepEqual(calls, [
+    "fonts",
+    { left: 0, top: 0, behavior: "instant" },
+    "frame",
+    "frame",
+  ]);
+  win.scrollY = 1000;
+  const cropped = await stampTopCapture(element, true);
+  assert.equal(cropped.revealed, true);
+  assert.equal(cropped.withinDocument, true);
+  assert.equal(cropped.belowShell, true);
+  assert.deepEqual(cropped.clip, { x: 16, y: 803, width: 358, height: 787 });
+});
+
+test("below-header geometry alone does not qualify a clip; missing or occluded shell fails", async () => {
+  const overlapped = await stampTopCapture(
+    fakeCapture({ clipTop: 80 }).element,
+    true,
+  );
+  assert.equal(overlapped.shell.atTop, true);
+  assert.equal(overlapped.belowShell, false);
+  for (const options of [{ toolbarPresent: false }, { headerOccluded: true }]) {
+    const unavailable = await stampTopCapture(
+      fakeCapture(options).element,
+      true,
+    );
+    assert.equal(unavailable.shell.atTop, false);
+    assert.equal(unavailable.belowShell, false);
+  }
+});
+
+test("replacement deadline aborts a hung capture and does not return its late value", async () => {
+  let finish;
+  let signal;
+  const waiting = captureWithBudget(20, async (received) => {
+    signal = received;
+    return new Promise((resolve) => {
+      finish = resolve;
+    });
+  });
+  assert.deepEqual(await waiting, { completed: false });
+  assert.equal(signal.aborted, true);
+  finish("not-retained");
+  assert.deepEqual(
+    await captureWithBudget(1000, async (active) => {
+      assert.equal(active.aborted, false);
+      return "scratch proof";
+    }),
+    { completed: true, value: "scratch proof" },
+  );
+});
+
+function fakeOptionalPng(hook) {
+  const filename = "captures/proof.png";
+  const partial = "captures/.proof.png.partial";
+  const bytes = Buffer.from([137, 80, 78, 71]);
+  const files = new Map();
+  const prior = { file: "required.png", bytes: 10 };
+  const evidence = { file: filename, bytes: bytes.length };
+  const captures = [prior];
+  const controller = new AbortController();
+  let pngBytes = prior.bytes;
+  let now = 100;
+  const pause = Promise.withResolvers();
+  const resume = Promise.withResolvers();
+  const retain = () =>
+    retainOptionalPng(
+      {
+        filename,
+        partial,
+        bytes,
+        signal: controller.signal,
+        deadline: 200,
+        register() {
+          pngBytes += bytes.length;
+          captures.push(evidence);
+        },
+      },
+      {
+        now: () => now,
+        async writeFile(path, value) {
+          files.set(path, value);
+        },
+        async rename(from, to) {
+          if (hook === "rename") {
+            pause.resolve();
+            await resume.promise;
+          }
+          assert.ok(files.has(from));
+          files.set(to, files.get(from));
+          files.delete(from);
+        },
+        async rm(path) {
+          if (path === partial && hook === "cleanup") {
+            pause.resolve();
+            await resume.promise;
+          }
+          files.delete(path);
+        },
+      },
+    );
+  return {
+    filename,
+    partial,
+    files,
+    prior,
+    evidence,
+    captures,
+    controller,
+    retain,
+    pause,
+    resume,
+    expire() {
+      now = 200;
+    },
+    get pngBytes() {
+      return pngBytes;
+    },
+  };
+}
+
+for (const phase of ["rename", "cleanup"]) {
+  test(`optional PNG abort during awaited ${phase} rolls back without registration`, async () => {
+    const pending = fakeOptionalPng(phase);
+    const result = pending.retain();
+    await pending.pause.promise;
+    assert.equal(pending.files.has(pending.filename), phase === "cleanup");
+    const reason = new DOMException("Test deadline expired.", "TimeoutError");
+    pending.controller.abort(reason);
+    pending.resume.resolve();
+    await assert.rejects(result, (error) => error === reason);
+    assert.deepEqual([...pending.files], []);
+    assert.deepEqual(pending.captures, [pending.prior]);
+    assert.equal(pending.pngBytes, pending.prior.bytes);
+  });
+}
+
+test("optional PNG uses the monotonic deadline even if abort delivery is still pending", async () => {
+  const pending = fakeOptionalPng("cleanup");
+  const result = pending.retain();
+  await pending.pause.promise;
+  pending.expire();
+  assert.equal(pending.controller.signal.aborted, false);
+  pending.resume.resolve();
+  await assert.rejects(result, { name: "TimeoutError" });
+  assert.deepEqual([...pending.files], []);
+  assert.deepEqual(pending.captures, [pending.prior]);
+  assert.equal(pending.pngBytes, pending.prior.bytes);
+});
+
+test("optional PNG within the deadline retains the same bytes and registers once", async () => {
+  const pending = fakeOptionalPng();
+  await pending.retain();
+  assert.equal(pending.files.has(pending.partial), false);
+  assert.deepEqual(
+    pending.files.get(pending.filename),
+    Buffer.from([137, 80, 78, 71]),
+  );
+  assert.deepEqual(pending.captures, [pending.prior, pending.evidence]);
+  assert.equal(pending.pngBytes, pending.prior.bytes + pending.evidence.bytes);
 });
