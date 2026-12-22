@@ -1,17 +1,15 @@
 import assert from "node:assert/strict";
-import { appendFile, mkdir, writeFile } from "node:fs/promises";
+import { appendFile, cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { createStaticFixture } from "../../../tests/fixtures/staticBuildFixture.mjs";
-import {
-  artifactIdentity,
-  artifactReader,
-  matchesArtifact,
-} from "./artifact.mjs";
+import { artifactReader } from "./artifact.mjs";
 import { capture } from "./browser.mjs";
 import { inspectUnit } from "./candidate.mjs";
-import { checkReceipt, readReceipts } from "./evidence.mjs";
+import { readReceipts } from "./evidence.mjs";
+import { evaluateUnit } from "./evaluate.mjs";
+import { publicReport } from "./report.mjs";
 import { changedRouteUnits, routesAt } from "./routes.mjs";
 import { gitReader, productPaths, selectUnits } from "./scope.mjs";
 
@@ -21,6 +19,7 @@ const { values } = parseArgs({
   options: {
     base: { type: "string" },
     "calibrate-f01": { type: "boolean" },
+    "retain-private-evidence": { type: "boolean" },
   },
   strict: true,
 });
@@ -52,17 +51,20 @@ const report = {
   result: "NOT_RUN",
   units: [],
 };
-const safe = process.env.TESTERLAB_REPO_PRIVATE === "true";
+const retainRestricted = values["retain-private-evidence"] === true;
+assert.ok(!retainRestricted || process.env.GITHUB_ACTIONS !== "true",
+  "Private browser files cannot be retained by the public artifact workflow.");
 let fixture;
-let server;
-let hasRestricted = false;
+const servers = [];
 
 try {
   const routes = routesAt(reader, candidate);
-  const changed = changedRouteUnits(routesAt(reader, base), routes);
+  const releaseRoutes = routesAt(reader, candidate, { includeDrafts: false });
+  const changed = new Set([
+    ...changedRouteUnits(routesAt(reader, base), routes),
+    ...changedRouteUnits(routesAt(reader, base, { includeDrafts: false }), releaseRoutes),
+  ]);
   const units = selectUnits(reader, base, candidate, { routeChanges: changed });
-  hasRestricted =
-    units.some(({ lesson }) => lesson.status === "draft") && !safe;
   const dist = join(root, "website/dist");
   if (values["calibrate-f01"]) {
     const calibration = selectUnits(reader, candidate, candidate, {
@@ -106,107 +108,77 @@ try {
   } else {
     await mkdir(output, { recursive: true });
     fixture = await createStaticFixture("cp-quality-candidate");
-    const site = await fixture.checkout("site");
-    Object.assign(fixture.env, {
-      VERCEL: "1",
-      VERCEL_ENV: "preview",
-      VERCEL_GIT_COMMIT_REF: "dev",
-    });
-    fixture.build(site);
-    for (const unit of units)
-      report.units.push(
-        await inspectUnit(join(site, "dist"), unit, routes.get(unit.key)),
-      );
-    const users = await fixture.openPreview(site);
-    server = users.server;
-    const publishable = report.units.filter(
-      ({ status }) => status !== "draft" || safe,
-    );
-    const restricted = report.units.filter(
-      ({ status }) => status === "draft" && !safe,
-    );
-    if (publishable.length)
-      await capture(users.url, { units: publishable }, output);
-    if (restricted.length) {
-      const restrictedOutput = join(site, "restricted-evidence");
-      await mkdir(restrictedOutput);
-      await capture(users.url, { units: restricted }, restrictedOutput);
-      for (const unit of restricted) {
-        // Never disclose captured draft page/interaction/PDF content in the upload.
-        unit.rendered = unit.rendered.map(
-          ({ route, locale, shellLocale, sha256, diagnostics }) => ({
-            route,
-            locale,
-            shellLocale,
-            sha256,
-            diagnostics: diagnostics.map(({ excerpt, ...item }) => item),
-          }),
-        );
-        unit.issues = unit.issues.map(
-          () => "CP-QG10: Draft diagnostic (details not published).",
-        );
-        delete unit.pdf;
+    const published = units.filter(({ lesson }) => lesson.status === "published");
+    const draft = units.filter(({ lesson }) => lesson.status === "draft");
+    if (published.length) {
+      const release = await fixture.checkout("published");
+      await cp(dist, join(release, "dist"), { recursive: true });
+      for (const [key, entries] of routes) {
+        if (releaseRoutes.has(key)) continue;
+        for (const { path } of entries) {
+          const html = await readFile(join(dist, path, "index.html"), "utf8").catch((error) => {
+            if (error.code !== "ENOENT") throw error;
+            return "";
+          });
+          assert.ok(!/data-content-draft/u.test(html), "Normal capture build unexpectedly includes Draft output.");
+        }
+      }
+      const preview = await fixture.openPreview(release);
+      servers.push(preview.server);
+      const inspections = await Promise.all(published.map((unit) =>
+        inspectUnit(dist, unit, releaseRoutes.get(unit.key))));
+      report.units.push(...inspections);
+      await capture(preview.url, { units: inspections }, output);
+    }
+    if (draft.length) {
+      // Only the restricted capture sees the DEV-shaped graph, so its
+      // sidebar cannot bleed into a published lesson screenshot.
+      const site = await fixture.checkout("site");
+      Object.assign(fixture.env, {
+        VERCEL: "1", VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "dev",
+      });
+      fixture.build(site);
+      const preview = await fixture.openPreview(site);
+      servers.push(preview.server);
+      const inspections = await Promise.all(draft.map((unit) =>
+        inspectUnit(join(site, "dist"), unit, routes.get(unit.key))));
+      report.units.push(...inspections);
+      const restrictedOutput = retainRestricted
+        ? join(root, "website/test-results/lesson-quality-private", candidate)
+        : join(site, "restricted-evidence");
+      await mkdir(restrictedOutput, { recursive: true, mode: 0o700 });
+      try {
+        await capture(preview.url, { units: inspections }, restrictedOutput);
+      } finally {
+        if (retainRestricted)
+          await writeFile(join(restrictedOutput, "private-observations.json"),
+            JSON.stringify({ ...report, units: inspections }, null, 2) + "\n", { mode: 0o600 });
       }
     }
     const receipts = readReceipts(reader.records(base, candidate));
     const getArtifact = artifactReader(process.env.GITHUB_TOKEN);
-    for (const [i, unit] of units.entries()) {
-      const inspected = report.units[i];
-      const receipt = receipts.get(unit.key);
-      const restricted = unit.lesson.status === "draft" && !safe;
-      const problems = checkReceipt(
-        unit,
-        report.product,
-        inspected.rendered,
-        receipt,
-        reader,
-        candidate,
-        { restricted },
-      );
-      inspected.issues.push(...problems);
-      if (!problems.length) {
-        try {
-          const manifest = await getArtifact(
-            artifactIdentity(receipt.artifact, restricted),
-          );
-          if (
-            !matchesArtifact(
-              manifest,
-              unit,
-              report.product,
-              inspected.rendered,
-              receipt,
-            )
-          )
-            inspected.issues.push(
-              "CP-QG08: linked artifact does not contain the exact complete successful browser/PDF observations.",
-            );
-          else inspected.reviewArtifact = receipt.artifact;
-        } catch (error) {
-          inspected.issues.push(
-            "CP-QG08: linked artifact could not be verified. " + error.message,
-          );
-        }
-      }
-      inspected.result = inspected.issues.length ? "FAIL" : "MACHINE_PASS";
+    for (const unit of units) {
+      const inspected = report.units.find(({ key }) => key === unit.key);
+      await evaluateUnit({
+        unit, inspected, fingerprint: report.product, receipt: receipts.get(unit.key),
+        reader, candidate, getArtifact,
+      });
     }
     report.result = report.units.some(({ result }) => result !== "MACHINE_PASS")
       ? "FAIL"
       : "MACHINE_PASS";
   }
-} catch (error) {
+} catch {
   report.result = "FAIL";
-  report.error = hasRestricted
-    ? "Exact Draft validation failed; details held back from public evidence."
-    : error.message;
+  report.error = "Exact candidate validation could not finish; diagnostic details are not emitted in the public report.";
 } finally {
-  if (server) server.kill();
+  for (const server of servers) server.kill();
   if (fixture) await fixture.dispose();
   if (report.result !== "NOT_APPLICABLE" || report.calibration) {
     await mkdir(output, { recursive: true });
     await writeFile(
       join(output, "lesson-quality.json"),
-      JSON.stringify(report, null, 2) + "\n",
+      JSON.stringify(publicReport(report), null, 2) + "\n",
     );
   }
   const heading = `CP-QG10 ${report.result} · candidate ${candidate} · ${report.units.length} affected unit(s)`;

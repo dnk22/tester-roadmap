@@ -87,7 +87,6 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
           GITHUB_TOKEN: ${{ github.token }}
           TESTERLAB_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-          TESTERLAB_REPO_PRIVATE: ${{ github.event.repository.private }}
         run: |
           set -euo pipefail
           options=()

@@ -151,10 +151,23 @@ function changedReferences(lesson, changedPaths) {
   // Relative MDX imports and Markdown assets, or local Public URLs. An asset
   // edit alone must not bypass the corresponding lesson check. Shared app
   // changes without a directly affected authored unit retain existing CI.
-  const references = lesson.body.matchAll(
-    /(?:["'(<\s])((?:\.{1,2}\/|\/(?!\/))[^\s<>"')#?]+)/gu,
-  );
-  return [...references].some(([, target]) => {
+  const references = [
+    ...lesson.body.matchAll(
+      /(?:["'(<\s])((?:\.{1,2}\/|\/(?!\/))[^\s<>"')#?]+)/gu,
+    ),
+    ...lesson.body.matchAll(
+      /!\[[^\]\r\n]*\]\(\s*(?:<([^>\r\n]+)>|([^\s)]+))/gu,
+    ),
+  ];
+  return references.some(([, angle, bare]) => {
+    const raw = (angle ?? bare)?.split(/[?#]/u, 1)[0];
+    if (!raw || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/iu.test(raw)) return false;
+    let target;
+    try {
+      target = decodeURIComponent(raw);
+    } catch {
+      target = raw;
+    }
     const path = target.startsWith("/")
       ? `website/public${target}`
       : posix.normalize(posix.join(posix.dirname(lesson.path), target));
@@ -162,6 +175,14 @@ function changedReferences(lesson, changedPaths) {
       changedPaths.has(path) && !/\.(?:[mc]?[jt]sx?|astro|css)$/u.test(path)
     );
   });
+}
+
+function chooseBoundSummary(summaries, key, lesson) {
+  const own = summaries.get(key);
+  const fallback = summaries.get(unitKey(lesson.id, "vi"));
+  if (own?.version === lesson.version) return own;
+  if (lesson.locale === "en" && fallback?.version === lesson.version) return fallback;
+  return undefined;
 }
 
 export function selectUnits(
@@ -240,15 +261,18 @@ export function selectUnits(
       selected.set(key, { lesson, mode: "summary" });
     }
   }
-  return [...selected]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([key, unit]) => ({
-      key,
-      ...unit,
-      summary:
-        current.summaries.get(key) ??
-        (unit.mode === "lesson" && unit.lesson.locale === "en"
-          ? current.summaries.get(unitKey(unit.lesson.id, "vi"))
-          : undefined),
-    }));
+  if (!moduleId) {
+    for (const [key, lesson] of current.lessons) {
+      if (lesson.locale !== "en" || lesson.status === "archived" || selected.has(key)) continue;
+      const prior = previous.lessons.get(key);
+      const before = prior && chooseBoundSummary(previous.summaries, key, prior);
+      const after = chooseBoundSummary(current.summaries, key, lesson);
+      if (before?.path !== after?.path || before?.digest !== after?.digest ||
+        changedReferences(before, changed) || changedReferences(after, changed))
+        selected.set(key, { lesson, mode: "summary" });
+    }
+  }
+  return [...selected].sort(([a], [b]) => a.localeCompare(b)).map(([key, unit]) => ({
+    key, ...unit, summary: chooseBoundSummary(current.summaries, key, unit.lesson),
+  }));
 }

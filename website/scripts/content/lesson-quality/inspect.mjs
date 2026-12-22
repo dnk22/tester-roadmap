@@ -14,6 +14,20 @@ const IGNORE = [
 ];
 export const attrs = (node) =>
   Object.fromEntries(node.attrs?.map(({ name, value }) => [name, value]) ?? []);
+export const representationSelectors = {
+  table: "table",
+  image: "img",
+  diagram: 'svg[role="img"]',
+  flow: ".lc-flow",
+  "comparison-cards": ".lc-concept-grid",
+};
+const representationMatches = {
+  table: (node) => node.tagName === "table",
+  image: (node) => node.tagName === "img",
+  diagram: (node) => node.tagName === "svg" && attrs(node).role === "img",
+  flow: (node) => hasClass(node, "lc-flow"),
+  "comparison-cards": (node) => hasClass(node, "lc-concept-grid"),
+};
 const classes = (node) => (attrs(node).class ?? "").split(/\s+/u);
 const hasClass = (node, name) => classes(node).includes(name);
 const children = (node) => node.childNodes ?? [];
@@ -118,7 +132,7 @@ function meaningfulDetails(node) {
   return (
     useful(feedback) &&
     feedback !== prompt &&
-    !/^(?:good job|well done|try again|chúc mừng|chính xác rồi|bạn đã trả lời đúng)[.!\s]*$/iu.test(
+    !/^(?:good job|well done|try again|chúc mừng|chính xác rồi|bạn đã trả lời đúng|đáp án đúng là đáp án đúng|the correct answer is the correct answer)[.!\s]*$/iu.test(
       feedback,
     )
   );
@@ -174,7 +188,12 @@ export function inspectLesson(html, lesson, route) {
   const allIslands = all(body, (child) =>
     hasClass(child, "learning-interactive"),
   );
-  const allImages = all(body, (child) => child.tagName === "img");
+  const allRepresentations = Object.fromEntries(
+    Object.entries(representationMatches).map(([kind, predicate]) => [
+      kind,
+      all(body, predicate),
+    ]),
+  );
   const issues = [];
   const diagnostics = [];
   const seen = new Map();
@@ -206,7 +225,7 @@ export function inspectLesson(html, lesson, route) {
       );
     run = [];
   }
-  function visit(node) {
+  function visit(node, revealBy = []) {
     if (skip(node)) return;
     const tag = node.tagName;
     const recognized =
@@ -236,28 +255,33 @@ export function inspectLesson(html, lesson, route) {
       representations.push({
         kind: recognized,
         section: section.anchor || section.title,
-        ...(tag === "img"
-          ? { src: attrs(node).src, ordinal: allImages.indexOf(node) }
-          : {}),
+        ordinal: allRepresentations[recognized].indexOf(node),
+        revealBy,
+        ...(tag === "img" ? { src: attrs(node).src } : {}),
       });
     } else if (tag === "details") {
       closeRun();
-      if (meaningfulDetails(node))
-        interactions.push({
-          kind: "details",
-          ordinal: allDetails.indexOf(node),
-          section: section.anchor || section.title,
-        });
-      else
-        issues.push(
-          `Nonfunctional, visible-by-default, or placeholder disclosure in ${section.anchor || section.title}.`,
-        );
+      const ordinal = allDetails.indexOf(node);
+      const closed = meaningfulDetails(node);
+      if (closed)
+        interactions.push({ kind: "details", ordinal, revealBy, section: section.anchor || section.title });
+      else if (!("open" in attrs(node)))
+        issues.push(`Nonfunctional or placeholder disclosure in ${section.anchor || section.title}.`);
+      // An open reference disclosure may contain ordinary teaching content,
+      // but never counts as the required learner decision/action.
+      if (closed || "open" in attrs(node)) {
+        const surrounding = section;
+        for (const child of children(node).filter(({ tagName }) => tagName !== "summary"))
+          visit(child, closed ? [...revealBy, ordinal] : revealBy);
+        closeRun();
+        section = surrounding;
+      }
     } else if (hasClass(node, "learning-interactive")) {
       closeRun();
       const kind = registeredIsland(node);
       if (kind) {
         const item = { kind, section: section.anchor || section.title };
-        interactions.push({ ...item, ordinal: allIslands.indexOf(node) });
+        interactions.push({ ...item, revealBy, ordinal: allIslands.indexOf(node) });
         representations.push(item);
       } else
         issues.push(
@@ -291,16 +315,16 @@ export function inspectLesson(html, lesson, route) {
       // A Markdown image can live inside its own paragraph.
       children(node)
         .filter((item) => item.tagName !== "#text")
-        .forEach(visit);
+        .forEach((child) => visit(child, revealBy));
     } else {
       if (tag === "button" || ["input", "select", "textarea"].includes(tag))
         issues.push(
           `Unsupported standalone control in ${section.anchor || section.title}; use native disclosure or a verified shared interaction.`,
         );
-      children(node).forEach(visit);
+      children(node).forEach((child) => visit(child, revealBy));
     }
   }
-  children(body).forEach(visit);
+  children(body).forEach((child) => visit(child));
   closeRun();
   if (!representations.length)
     issues.push(

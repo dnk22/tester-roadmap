@@ -10,10 +10,9 @@ import { pipeline } from "node:stream/promises";
 
 const API = "https://api.github.com";
 const MAX_ARCHIVE_BYTES = 64 * 1024 ** 2;
-const PATH =
-  /^\/dnk22\/([a-z0-9._-]+)\/actions\/runs\/(\d+)\/artifacts\/(\d+)\/?$/u;
+const PATH = /^\/dnk22\/tester-roadmap\/actions\/runs\/(\d+)\/artifacts\/(\d+)\/?$/u;
 
-export function artifactIdentity(value, restricted) {
+export function artifactIdentity(value) {
   if (typeof value !== "string" || !value) return null;
   try {
     const url = new URL(value);
@@ -24,14 +23,12 @@ export function artifactIdentity(value, restricted) {
       url.password ||
       url.search ||
       url.hash ||
-      !path ||
-      (restricted ? path[1] === "tester-roadmap" : path[1] !== "tester-roadmap")
+      !path
     )
       return null;
     return {
-      repository: `dnk22/${path[1]}`,
-      runId: Number(path[2]),
-      artifactId: Number(path[3]),
+      runId: Number(path[1]),
+      artifactId: Number(path[2]),
     };
   } catch {
     return null;
@@ -72,8 +69,8 @@ export function artifactReader(token, fetcher = fetch) {
     );
     return response;
   }
-  async function retrieve({ repository, runId, artifactId }) {
-    const actions = `/repos/${repository}/actions`;
+  async function retrieve({ runId, artifactId }) {
+    const actions = "/repos/dnk22/tester-roadmap/actions";
     const artifact = await (
       await api(`${actions}/artifacts/${artifactId}`)
     ).json();
@@ -93,14 +90,6 @@ export function artifactReader(token, fetcher = fetch) {
     assert.equal(run.path, ".github/workflows/website-ci.yml");
     assert.equal(run.status, "completed");
     assert.equal(run.head_sha, artifact.workflow_run.head_sha);
-    if (repository !== "dnk22/tester-roadmap") {
-      const repo = await (await api(`/repos/${repository}`)).json();
-      assert.equal(
-        repo.private,
-        true,
-        "Draft evidence repository is not private.",
-      );
-    }
 
     const redirect = await api(
       `${actions}/artifacts/${artifactId}/zip`,
@@ -156,7 +145,7 @@ export function artifactReader(token, fetcher = fetch) {
   };
 }
 
-export function matchesArtifact(manifest, unit, product, render, receipt) {
+export function matchesArtifact(manifest, unit, product, render, receipt, { restricted = false } = {}) {
   if (manifest.sourceHead !== receipt.candidate || manifest.product !== product)
     return false;
   const item = manifest.units?.find(({ key }) => key === unit.key);
@@ -166,8 +155,9 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
     item.summary === (unit.summary?.digest ?? null) &&
     (!unit.summary ||
       (item.pdf?.result === "DOWNLOADED" &&
-        /^[a-f0-9]{64}$/u.test(receipt.pdf?.sha256 ?? "") &&
-        item.pdf.sha256 === receipt.pdf.sha256)) &&
+        (restricted
+          ? /^[a-f0-9]{64}$/u.test(receipt.pdf?.resourceSha256 ?? "") && item.pdf.resourceSha256 === receipt.pdf.resourceSha256
+          : /^[a-f0-9]{64}$/u.test(receipt.pdf?.sha256 ?? "") && item.pdf.sha256 === receipt.pdf.sha256))) &&
     item.rendered.length === render.length &&
     render.every(({ route, sha256 }) =>
       item.rendered.some(

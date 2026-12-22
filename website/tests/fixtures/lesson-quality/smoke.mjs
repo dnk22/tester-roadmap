@@ -32,13 +32,13 @@ try {
   const native = "src/content/docs/learn/_renamed.md";
   const islands = "src/content/docs/learn/_expected.mdx";
   const blocked = "src/content/docs/learn/_unreleased.mdx";
-  async function body(path, text) {
+  async function body(path, text, metadata = (value) => value) {
     const filename = join(site, path);
     const header = (await readFile(filename, "utf8"))
       .split("---\n")
       .slice(0, 2)
       .join("---\n");
-    const source = header + "---\n\n" + text.trim() + "\n";
+    const source = metadata(header) + "---\n\n" + text.trim() + "\n";
     await writeFile(filename, source);
     const lesson = readLesson("website/" + path, source);
     return { key: `${lesson.id}:${lesson.locale}`, mode: "lesson", lesson };
@@ -83,6 +83,21 @@ So sánh bằng chứng ở từng lần thay đổi trạng thái trước khi 
 
 <details><summary>Đáp án</summary><p>Chính xác!</p></details>`,
   );
+  const concealed = await body(
+    "src/content/docs/learn/_historical.md",
+    `
+<style>.cpqg-occluded-fixture { opacity: 0; }</style>
+
+## Ẩn bảng bằng CSS
+
+<table class="cpqg-occluded-fixture"><thead><tr><th>Trạng thái</th><th>Nút Hủy</th></tr></thead><tbody><tr><td>Đã bàn giao</td><td>Không khả dụng</td></tr></tbody></table>
+
+<details><summary>Vì sao không thể hủy đơn?</summary><p>Đơn đã bàn giao cho đơn vị vận chuyển.</p></details>`,
+    (header) =>
+      header
+        .replace('status: "archived"', 'status: "draft"')
+        .replace('slug: "historical"', 'slug: "concealed"'),
+  );
   // A real canonical Summary exercises the existing lazy PDF download.
   for (const [unit, slug] of [
     [good, "reading"],
@@ -121,6 +136,7 @@ version: 1
     [good, reading],
     [live, interactive],
     [bad, chapter + "unreleased/"],
+    [concealed, chapter + "concealed/"],
   ]) {
     report.units.push(
       await inspectUnit(
@@ -134,7 +150,7 @@ version: 1
       ),
     );
   }
-  const [valid, allowedIslands, invalid] = report.units;
+  const [valid, allowedIslands, invalid, hidden] = report.units;
   assert.deepEqual(valid.issues, []);
   assert.deepEqual(allowedIslands.issues, []);
   assert.ok(
@@ -158,7 +174,21 @@ version: 1
   if (!process.argv.includes("--static-only")) {
     const preview = await fixture.openPreview(site);
     server = preview.server;
-    await capture(preview.url, { units: [valid, allowedIslands] }, output);
+    await capture(
+      preview.url,
+      { units: [valid, allowedIslands, hidden] },
+      output,
+    );
+    assert.ok(
+      hidden.rendered.every(
+        ({ browser }) =>
+          browser.length === 2 &&
+          browser.every(
+            ({ outcome, error }) =>
+              outcome === "FAIL" && /not perceivable/u.test(error),
+          ),
+      ),
+    );
     assert.deepEqual(valid.issues, []);
     assert.deepEqual(allowedIslands.issues, []);
     assert.ok(

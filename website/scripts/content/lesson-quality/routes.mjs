@@ -4,7 +4,7 @@ import { createPracticeEngineRegistry } from "../../../src/features/practice/reg
 import { representativePracticeEngines } from "../../../src/features/practice/registry/representativePracticeEngines.ts";
 import { unitKey } from "./scope.mjs";
 
-export function routesAt(reader, ref) {
+export function routesAt(reader, ref, { includeDrafts = true } = {}) {
   const read = (directory, pattern, parse) =>
     reader
       .paths(ref, `website/src/${directory}/`)
@@ -29,7 +29,7 @@ export function routesAt(reader, ref) {
     sources,
     sourceRevision: ref,
     resolvePractice: resolve,
-    includeDrafts: true,
+    includeDrafts,
   });
   const localeBySource = new Map(
     sources.content.map(({ source, data }) => [source, data.locale ?? "vi"]),

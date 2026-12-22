@@ -407,3 +407,52 @@ test("restoring an archived lesson admits it; approved source-first Summary is n
     "lesson",
   );
 });
+
+test("an asset-only edit cannot bypass Summary or lesson selection for bare, percent-escaped, relative or Public URLs", () => {
+  const summaryPath = "website/src/content/summaries/test/stable.vi.md";
+  const attached = (href) =>
+    "---\nlessonId: stable\nlocale: vi\nversion: 1\n---\n\n![Dependency map](" +
+    href +
+    ")\n";
+  for (const [href, asset] of [
+    ["diagram.svg", "website/src/content/summaries/test/diagram.svg"],
+    [
+      "<diagram with label.svg>",
+      "website/src/content/summaries/test/diagram with label.svg",
+    ],
+    [
+      "diagram%20with%20label.svg",
+      "website/src/content/summaries/test/diagram with label.svg",
+    ],
+    ["./diagram.svg", "website/src/content/summaries/test/diagram.svg"],
+  ]) {
+    const prev = {
+      [lessonPath]: source(),
+      [summaryPath]: attached(href),
+      [asset]: "old",
+    };
+    assert.equal(
+      selectUnits(readFrom(prev, { ...prev, [asset]: "new" }), "old", "new")[0]
+        .mode,
+      "summary",
+    );
+  }
+  const asset = "website/public/diagrams/actual.svg";
+  const prev = {
+    [lessonPath]: source("![Actual map](/diagrams/actual.svg)"),
+    [asset]: "old",
+  };
+  assert.equal(
+    selectUnits(readFrom(prev, { ...prev, [asset]: "new" }), "old", "new")[0]
+      .mode,
+    "lesson",
+  );
+});
+
+test("browser evidence ordinals preserve exact underlying DOM nodes across ignored shell-like lesson children", () => {
+  const result = inspect(
+    `<div class="lc-block-objectives">${table}${details}</div>${table}${details}`,
+  );
+  assert.equal(result.representations[0].ordinal, 1);
+  assert.equal(result.interactions[0].ordinal, 1);
+});

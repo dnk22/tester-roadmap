@@ -34,7 +34,7 @@ export function checkReceipt(
   render,
   receipt,
   reader,
-  ref,
+  _ref,
   { restricted = false } = {},
 ) {
   if (!receipt)
@@ -51,28 +51,24 @@ export function checkReceipt(
       receipt.summary === (unit.summary?.digest ?? null),
     "CP-QG07/08: review source or Summary binding is stale or mis-scoped.",
   );
-  let candidateBound = false;
-  if (SHA.test(receipt.candidate ?? "") && receipt.product === fingerprint) {
-    try {
-      candidateBound =
-        reader.commit(receipt.candidate) === receipt.candidate &&
-        reader.product(receipt.candidate) === fingerprint &&
-        reader.isAncestor(receipt.candidate, ref);
-    } catch {
-      // A missing/unreachable revision cannot establish provenance.
-    }
+  // Exact independently verified CI source-head/product/render binding is
+  // mandatory in evaluateUnit even after an equivalent squash merge makes a
+  // PR head unreachable. If the object is available, cross-check it as well.
+  let candidateBound = SHA.test(receipt.candidate ?? "") && receipt.product === fingerprint;
+  if (candidateBound) {
+    let known;
+    try { known = reader.commit(receipt.candidate); } catch { /* CI artifact supplies the immutable association. */ }
+    if (known) candidateBound = known === receipt.candidate && reader.product(known) === fingerprint;
   }
-  reject(
-    candidateBound,
-    "CP-QG07/08: recorded candidate is not a verified ancestor with the same product tree.",
-  );
-  reject(
-    artifactIdentity(receipt.artifact, restricted) &&
-      (!restricted || receipt.visibility === "restricted"),
-    restricted
-      ? "CP-QG08: Draft requires a separately authorized private evidence channel; public CI artifacts are not allowed."
-      : "CP-QG08: missing Website CI evidence artifact URL.",
-  );
+  reject(candidateBound, "CP-QG07/08: recorded review source or exact product tree binding differs.");
+  reject(artifactIdentity(receipt.artifact), "CP-QG08: missing Website CI machine evidence artifact URL.");
+  if (restricted) {
+    const access = receipt.privateReview;
+    reject(receipt.visibility === "restricted" && access?.result === "PASS" &&
+      access.reviewer === receipt.reviews?.["CP-09"]?.reviewer &&
+      /^[A-Za-z0-9._-]+$/u.test(access.reference ?? ""),
+      "CP-QG08: missing independently verified restricted MP evidence reference and access; do not publish Draft files.");
+  }
   const shown = Object.fromEntries(
     render.map(({ route, sha256 }) => [route, sha256]),
   );
