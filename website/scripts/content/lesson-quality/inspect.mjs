@@ -1,8 +1,8 @@
-import { parse } from "parse5";
+import { parse, serializeOuter } from "parse5";
 import { sha256 } from "./scope.mjs";
 
 const PLACEHOLDER = /^(?:todo|tbd|lorem ipsum|placeholder|sample image|example image|test image|decorative|icon|figure|image|diagram|screenshot|hình minh họa|ảnh minh họa|biểu tượng|sơ đồ|xem(?: đáp án| lời giải)?|đáp án|phản hồi|mở|bấm vào đây|thử|test|correct|incorrect|đúng|sai|đúng rồi|chính xác|chưa đúng|thử lại|không đúng|ok|feedback|answer|click here|learn more|open|reveal|click|show answer)$/iu;
-const IGNORE = ["lc-block-objectives", "lc-block-takeaways", "lc-kicker", "lc-tile", "sl-anchor-link"];
+const IGNORE = ["lc-block-objectives", "lc-block-takeaways", "lc-kicker", "lc-tile", "sl-anchor-link", "sr-only", "visually-hidden"];
 export const attrs = (node) => Object.fromEntries(node.attrs?.map(({ name, value }) => [name, value]) ?? []);
 const classes = (node) => (attrs(node).class ?? "").split(/\s+/u);
 const hasClass = (node, name) => classes(node).includes(name);
@@ -50,11 +50,13 @@ function meaningfulImage(node) {
 function meaningfulDetails(node) {
   const summary = children(node).find((child) => child.tagName === "summary" && !skip(child));
   const prompt = summary && prose(summary);
-  if (!prompt || "open" in attrs(node)) return false;
+  if (!prompt || "open" in attrs(node) || attrs(summary)["aria-disabled"] === "true" ||
+    Number(attrs(summary).tabindex) < 0 || elements(summary, "button").length || elements(summary, "a").length) return false;
   // A generic control label may be valid when its teaching prompt is adjacent.
   // Its placement, instructional decision, and explanation are independently reviewed.
   const feedback = normalize(children(node).filter((item) => item !== summary).map(prose).join(" "));
-  return useful(feedback) && feedback !== prompt;
+  return useful(feedback) && feedback !== prompt &&
+    !/^(?:good job|well done|try again|chúc mừng|chính xác rồi|bạn đã trả lời đúng)[.!\s]*$/iu.test(feedback);
 }
 
 function registeredIsland(node) {
@@ -81,6 +83,10 @@ export function inspectLesson(html, lesson, route) {
   if (attrs(body).lang !== lesson.locale) throw new Error(`${route}: unexpected rendered lesson language.`);
   const representations = [];
   const interactions = [];
+  const all = (node, predicate) => children(node).flatMap((child) => [...(predicate(child) ? [child] : []), ...all(child, predicate)]);
+  const allDetails = all(body, (child) => child.tagName === "details");
+  const allIslands = all(body, (child) => hasClass(child, "learning-interactive"));
+  const allImages = all(body, (child) => child.tagName === "img");
   const issues = [];
   const diagnostics = [];
   const seen = new Map();
@@ -113,19 +119,23 @@ export function inspectLesson(html, lesson, route) {
       section = { title: prose(node), anchor: attrs(node).id ?? "" };
     } else if (recognized) {
       closeRun();
-      representations.push({ kind: recognized, section: section.anchor || section.title, ...(tag === "img" ? { src: attrs(node).src } : {}) });
+      representations.push({ kind: recognized, section: section.anchor || section.title, ...(tag === "img" ? { src: attrs(node).src, ordinal: allImages.indexOf(node) } : {}) });
     } else if (tag === "details") {
       closeRun();
-      if (meaningfulDetails(node)) interactions.push({ kind: "details", ordinal: elements(body, "details").indexOf(node), section: section.anchor || section.title });
+      if (meaningfulDetails(node)) interactions.push({ kind: "details", ordinal: allDetails.indexOf(node), section: section.anchor || section.title });
       else issues.push(`Nonfunctional, visible-by-default, or placeholder disclosure in ${section.anchor || section.title}.`);
     } else if (hasClass(node, "learning-interactive")) {
       closeRun();
       const kind = registeredIsland(node);
       if (kind) {
         const item = { kind, section: section.anchor || section.title };
-        interactions.push({ ...item, ordinal: find(body, (child) => hasClass(child, "learning-interactive")).indexOf(node) });
+        interactions.push({ ...item, ordinal: allIslands.indexOf(node) });
         representations.push(item);
       } else issues.push(`Missing registered interaction and readable fallback in ${section.anchor || section.title}.`);
+    } else if (tag === "figcaption" || tag === "img" || (tag === "svg" && attrs(node).role === "img")) {
+      if (tag === "img" && attrs(node).alt) issues.push(`Broken or placeholder image candidate in ${section.anchor || section.title}.`);
+      if (tag === "svg") issues.push(`Diagram without accessible title and real labels in ${section.anchor || section.title}.`);
+      closeRun();
     } else if (tag === "p") {
       const text = prose(node);
       if (text) {
@@ -148,5 +158,5 @@ export function inspectLesson(html, lesson, route) {
   closeRun();
   if (!representations.length) issues.push("CP-QG03: no supported learner-facing representation in actual lesson body.");
   if (!interactions.length) issues.push("CP-QG04: no supported embedded action with feedback in actual lesson body.");
-  return { route, locale: lesson.locale, representations, interactions, diagnostics, issues };
+  return { route, locale: lesson.locale, sha256: sha256(serializeOuter(body)), representations, interactions, diagnostics, issues };
 }
