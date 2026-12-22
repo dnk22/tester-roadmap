@@ -29,4 +29,4 @@ Non-exhaustive prompts for product quality, not mandatory checks per session or 
 | QA-D14 | Learning experience | Comprehension, useful examples, learner flow and practice usability |
 | QA-D15 | Product opportunities | Evidence-backed improvement/new-feature ideas; no automatic roadmap admission |
 
-Refer to applicable approved specifications, especially [UI Feedback & State Stability](../ui/ui-feedback-stability.md). Examples are not confirmed bugs. No clean-code review, refactor hunt, duplicate component/logic detection, internal architecture or speculative optimization. Read relevant source only to understand observed user-visible behavior or constrain a recommendation. No requirement to prescribe implementation.
+Refer to applicable approved specifications, especially [UI Feedback & State Stability](../engineering/ui/design-system.md). Examples are not confirmed bugs. No clean-code review, refactor hunt, duplicate component/logic detection, internal architecture or speculative optimization. Read relevant source only to understand observed user-visible behavior or constrain a recommendation. No requirement to prescribe implementation.

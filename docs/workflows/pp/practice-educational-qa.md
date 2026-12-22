@@ -15,7 +15,7 @@ Independent non-author review where actual capability supports it; do the exerci
 
 Review: objective-to-skill-to-outcome alignment; accuracy of requirements, model and scenarios; appropriate audience/prerequisites/guidance; genuine hands-on work rather than disguised quiz or mechanical clicks; meaningful transfer to tester work; realistic synthetic data; appropriate scope/family; natural terminology and clear instructions; task achievable from taught knowledge; feedback actionable, correct and allows retries/alternatives; completion distinct from grade; no misleading quality claim or unnecessary numeric scoring. Verify open-ended rubric/solution and alternative valid results, not just seeded answers. Check references, simulation limitations, cross-lesson coherence and no unsafe real data. No forced artifact, difficulty progression, time/section count or numeric pass rubric.
 
-Report actual findings with location/steps, expected/actual, evidence, severity and correction/retest; upstream knowledge gaps return to CP, design gaps to PP-02–05. No score-only acceptance, invented evidence or blanket waiver. See [CA-08](../../architecture/content/validation-acceptance.md) and [Evaluation](practice-evaluation-standard.md).
+Report actual findings with location/steps, expected/actual, evidence, severity and correction/retest; upstream knowledge gaps return to CP, design gaps to PP-02–05. No score-only acceptance, invented evidence or blanket waiver. See [CA-08](../../engineering/modules/content/validation-acceptance.md) and [Evaluation](practice-evaluation-standard.md).
 
 ## Stage Quality Loop (2026-12-20 ICT)
 

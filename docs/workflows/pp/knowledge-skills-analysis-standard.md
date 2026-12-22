@@ -23,7 +23,7 @@ Six nonexclusive skill groups: Observation (inspect system/state), Analysis (req
 
 Guidance levels: Guided (steps), Assisted (requirements plus optional hints), Independent (learner chooses method), Integrated (combined skills in a workflow). These are design aids, not a numerical scale or rigid progression; integrated scope can still need guidance. Newbie often guided/assisted; Foundation may increasingly use independent/integrated. Actual learner readiness decides; existing difficulty metadata unchanged.
 
-Reuse the four approved [CA-04](../../practice/practice-architecture.md) families: simulator, testing-sandbox, documentation-editor, project-lab. Combine supported features if justified without creating a new family or generic interpreter. Distinguish standalone Practice from inline learning interaction (different lifecycle, pure model reuse permitted), external practice/reference, or no practice. Never claim completion from visiting external links. No artificial lab when no useful application exists.
+Reuse the four approved [CA-04](../../engineering/modules/practice/practice-architecture.md) families: simulator, testing-sandbox, documentation-editor, project-lab. Combine supported features if justified without creating a new family or generic interpreter. Distinguish standalone Practice from inline learning interaction (different lifecycle, pure model reuse permitted), external practice/reference, or no practice. Never claim completion from visiting external links. No artificial lab when no useful application exists.
 
 ## Practice Blueprint handoff
 

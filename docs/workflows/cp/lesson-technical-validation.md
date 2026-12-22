@@ -31,7 +31,7 @@ For lessons and summaries changed by the admitted work, inspect the actual exact
 
 ## Existing authority
 
-[Lesson Content Design System](../../ui/lesson-content-design-system.md), [CA-08](../../architecture/content/validation-acceptance.md), [Versioning & Internationalization](../../architecture/content/versioning-i18n.md), [Lesson PDF Pipeline](../../learning/lesson-pdf-pipeline.md), [development workflow](../development/development-workflow.md). The admitted task and actual product contracts govern required checks and publication. No new validation framework, test scope or hosted authority is introduced.
+[Lesson Content Design System](../../engineering/standards/component-standards.md), [CA-08](../../engineering/modules/content/validation-acceptance.md), [Versioning & Internationalization](../../engineering/modules/content/versioning-i18n.md), [Lesson PDF Pipeline](../../engineering/modules/learning/lesson-pdf-pipeline.md), [development workflow](../development/development-workflow.md). The admitted task and actual product contracts govern required checks and publication. No new validation framework, test scope or hosted authority is introduced.
 
 ## F01 calibration — Full-page and PDF review (2026-12-22 ICT)
 

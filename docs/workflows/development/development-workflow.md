@@ -35,7 +35,7 @@ Mít may coordinate and assign in-scope component structure, utilities, reuse, m
 | content/<domain>-<module> | dev | dev | Explicitly approved incremental curriculum slice |
 | hotfix/<scope> | main | main, then sync to dev | Explicitly authorized production fix |
 
-Environment parity and pre-release compatibility are defined in [Coding Conventions](coding-conventions.md) and approved data contracts. These rules grant no release or hosted mutation authority.
+Environment parity and pre-release compatibility are defined in [Coding Conventions](../../engineering/standards/coding-standards.md) and approved data contracts. These rules grant no release or hosted mutation authority.
 
 Milestone names above are examples, not new scope approvals. Keep main and dev long-lived. No force-push or unrelated changes on shared branches. Preserve other agents' work.
 
@@ -52,7 +52,7 @@ For ordinary feature PRs, squash or merge according to repository settings and r
 
 ## 4. CI and validation
 
-Follow [CA-08 Content Validation & Acceptance](../../architecture/content/validation-acceptance.md): risk-based regression in addition to mandatory CI, five quality gates, record actual evidence and N/A reasons, no waiver for blocking defects. PASS WITH CONDITIONS only for explicitly accepted noncritical residual issues. Use the exact current task and applicable integrated contracts.
+Follow [CA-08 Content Validation & Acceptance](../../engineering/modules/content/validation-acceptance.md): risk-based regression in addition to mandatory CI, five quality gates, record actual evidence and N/A reasons, no waiver for blocking defects. PASS WITH CONDITIONS only for explicitly accepted noncritical residual issues. Use the exact current task and applicable integrated contracts.
 
 Website CI runs on pull requests targeting dev/main, pushes to both branches, and manual dispatch. No path filters so the validate check is produced even for documentation-only PRs. Cancel obsolete runs for the same event/ref; unrelated branches and PRs do not cancel each other. Existing pinned action revisions, Node and pnpm remain unchanged. Read-only workflow permissions; no backend credentials needed for the current static build.
 
@@ -79,13 +79,13 @@ Keep Preview and Production environment variables separate when backend is appro
 
 Follow [CA-07 Content Publication Pipeline](../../publication/content-publication.md) for approved content releases: generated manifest, derived registry, validated Question Bank import/coverage, explicit coordinated release and compatibility verification. Ordinary build/CI must not mutate hosted DEV or PROD. Only the separately approved protected DEV publication/migration workflows may perform their bounded writes under [DEV sync](../../publication/dev-content-publication-automation.md) and [DEV migration](../../data/dev-database-migration-pipeline.md). ENG-04 INT-07 v0.6 (CP01–30) defines bank revision, authorized dry-run/transactional apply, coverage, locking, controlled activation and promotion; actual cutover/recovery plan reviewed per release. Vercel/Supabase cutover is not atomic; exact candidate ordering/activation and recovery plan must be reviewed before release. No user data transfer or routine destructive DB rollback.
 
-Module-sized release cadence is the target, not automatic deployment. A slice must include all required shared capabilities, validated content/assessments/practices where relevant, persistence, publication/manifest coordination and environment readiness; only accepted scope may reach main. Do not publish unfinished modules or require completion of unrelated future engines. See [CONTENT-ARCH](../../architecture/content-architecture.md).
+Module-sized release cadence is the target, not automatic deployment. A slice must include all required shared capabilities, validated content/assessments/practices where relevant, persistence, publication/manifest coordination and environment readiness; only accepted scope may reach main. Do not publish unfinished modules or require completion of unrelated future engines. See [CONTENT-ARCH](../../engineering/modules/content/content-architecture.md).
 
 - PO reviews dev preview, approves release scope, then opens/authorizes a PR from dev to main. Inspect the full diff and dependencies, not only the latest commit. All included work must be release-ready; do not merge the entire dev branch if it contains unfinished functionality.
 - Future lessons use validated draft/published status. Draft data must not become a published route, navigation item or searchable content. Releasing a subset of dev requires an explicitly reviewed release branch from main with all dependencies; do not blindly cherry-pick incomplete changes.
 - Merge main only with explicit PO approval after CI/review and release checks. For INT-07 target, stage exact production-target build, coordinate DB activation and explicitly promote under approved release plan; main SHA alone is not evidence of public deployment. Verify Production deployment and representative routes. Keep rollback compatible with any future database changes; migration ordering and rollback policy are defined in the BE specification.
 - Sync main back into dev after production releases or approved hotfixes. Merge main into dev using a scoped sync PR if there is a diff; do not overwrite integration work. Resolve conflicts with PO when a scope decision is necessary.
-- Internal architecture and implementation PDF exports are retired. Lesson Summary/PDF production follows [Lesson PDF Pipeline](../../learning/lesson-pdf-pipeline.md) and the approved [Module Delivery](../module-delivery/content-module-delivery-workflow-v2.0.md)/CP handoff; no routine separate pre-approval commit when the approved delivery method permits one module PR. No internal PDF archive.
+- Internal architecture and implementation PDF exports are retired. Lesson Summary/PDF production follows [Lesson PDF Pipeline](../../engineering/modules/learning/lesson-pdf-pipeline.md) and the approved [Module Delivery](../module-delivery/content-module-delivery-workflow-v2.0.md)/CP handoff; no routine separate pre-approval commit when the approved delivery method permits one module PR. No internal PDF archive.
 
 ## 7. Handoff and next work
 

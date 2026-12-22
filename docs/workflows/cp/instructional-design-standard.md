@@ -51,7 +51,7 @@ CP v2.2 — documentation organization only, 2026-12-17 ICT. Normative rules car
 
 ## Existing authority
 
-[Lesson Architecture](../../learning/lesson-architecture.md), [Content Authoring Guide](../content-authoring-guide.md), [Lesson Content Design System](../../ui/lesson-content-design-system.md).
+[Lesson Architecture](../../engineering/modules/learning/lesson-architecture.md), [Content Authoring Guide](../content-authoring-guide.md), [Lesson Content Design System](../../engineering/standards/component-standards.md).
 
 ## Stage Quality Loop (2026-12-20 ICT)
 

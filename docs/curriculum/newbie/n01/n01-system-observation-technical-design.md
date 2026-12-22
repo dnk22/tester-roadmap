@@ -1,6 +1,6 @@
 # N01-SYSTEM-OBSERVATION-REFINEMENT — Technical Design v1.0
 
-PO approved 2026-12-15 ICT, following approval of [System Observation refinement](n01-system-observation-refinement.md) and [Practice UI Design System](../../../ui/practice-ui-design-system.md). Owner Mít. One scoped PR into dev, branch content/n01-system-observation-refinement. Read AGENTS and current execution queue. This admits source implementation, tests and candidate review only; no self-merge, hosted migration/application/import or PROD operation. The accepted Practice UI standard is binding; existing unrelated Lesson/Quiz PRs remain independently owned.
+PO approved 2026-12-15 ICT, following approval of [System Observation refinement](n01-system-observation-refinement.md) and [Practice UI Design System](../../../engineering/ui/design-system.md). Owner Mít. One scoped PR into dev, branch content/n01-system-observation-refinement. Read AGENTS and current execution queue. This admits source implementation, tests and candidate review only; no self-merge, hosted migration/application/import or PROD operation. The accepted Practice UI standard is binding; existing unrelated Lesson/Quiz PRs remain independently owned.
 
 ## 1. Version and scope
 

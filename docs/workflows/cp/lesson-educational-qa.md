@@ -33,7 +33,7 @@ Accuracy 20%, depth 20%, natural learning flow 20%, concise standalone recall/re
 
 ## Applicable standards
 
-Read the actual Summary and MDX against [instructional design](instructional-design-standard.md), [research](knowledge-research-standard.md), [summary and references](knowledge-summary-standard.md), [presentation](lesson-presentation-standard.md), and [CA-08](../../architecture/content/validation-acceptance.md). CP-08 handoff and independence requirements remain in the workflow.
+Read the actual Summary and MDX against [instructional design](instructional-design-standard.md), [research](knowledge-research-standard.md), [summary and references](knowledge-summary-standard.md), [presentation](lesson-presentation-standard.md), and [CA-08](../../engineering/modules/content/validation-acceptance.md). CP-08 handoff and independence requirements remain in the workflow.
 
 ## Stage Quality Loop (2026-12-20 ICT)
 

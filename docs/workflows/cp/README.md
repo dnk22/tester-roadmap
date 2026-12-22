@@ -81,7 +81,7 @@ The canonical assignment routes are in the structured metadata below (read manua
         "CP-PRESENTATION"
       ],
       "guidance": "Knowledge Research, actual objectives, existing component and source contracts; relevant Instructional Design and Presentation rules",
-      "assignment": "AR-01 / CP-01–02"
+      "assignment": "AR-01 / CP-01\u201302"
     },
     {
       "stages": [
@@ -120,10 +120,12 @@ The canonical assignment routes are in the structured metadata below (read manua
       ],
       "requires": [
         "CP-PRESENTATION",
-        "CP-INSTRUCTIONAL-DESIGN"
+        "CP-INSTRUCTIONAL-DESIGN",
+        "LESSON-CONTENT-DESIGN-SYSTEM",
+        "PRACTICE-UI-DESIGN-SYSTEM"
       ],
       "guidance": "Presentation, Instructional Design, reviewed Summary and actual component contracts; AR-05 assists CP-06 as needed",
-      "assignment": "AR-04 / CP-05–06"
+      "assignment": "AR-04 / CP-05\u201306"
     },
     {
       "stages": [
@@ -136,7 +138,12 @@ The canonical assignment routes are in the structured metadata below (read manua
         "CP-PRESENTATION",
         "CP-INSTRUCTIONAL-DESIGN",
         "CP-KNOWLEDGE-SUMMARY",
-        "CP-TECHNICAL-VALIDATION"
+        "CP-TECHNICAL-VALIDATION",
+        "LESSON-CONTENT-DESIGN-SYSTEM",
+        "PRACTICE-UI-DESIGN-SYSTEM",
+        "CODING",
+        "WEBSITE-ARCHITECTURE",
+        "TECHNOLOGY-STACK"
       ],
       "guidance": "Presentation, Instructional Design, Summary & References, Technical Validation, actual source and reviewed handoffs; AR-03 assists as needed",
       "assignment": "AR-05 / CP-07"
@@ -162,7 +169,9 @@ The canonical assignment routes are in the structured metadata below (read manua
         "AR-07"
       ],
       "requires": [
-        "CP-TECHNICAL-VALIDATION"
+        "CP-TECHNICAL-VALIDATION",
+        "LESSON-CONTENT-DESIGN-SYSTEM",
+        "PRACTICE-UI-DESIGN-SYSTEM"
       ],
       "guidance": "Technical Validation, actual exact-candidate full render, interaction and fallback, scoped tests, PDF and MP evidence",
       "assignment": "AR-07 / CP-09"
@@ -190,7 +199,12 @@ The canonical assignment routes are in the structured metadata below (read manua
       ],
       "requires": [
         "CP-PRESENTATION",
-        "CP-INSTRUCTIONAL-DESIGN"
+        "CP-INSTRUCTIONAL-DESIGN",
+        "LESSON-CONTENT-DESIGN-SYSTEM",
+        "PRACTICE-UI-DESIGN-SYSTEM",
+        "CODING",
+        "WEBSITE-ARCHITECTURE",
+        "TECHNOLOGY-STACK"
       ],
       "guidance": "Assist AR-04 with actual reviewed Summary and component contracts when assigned.",
       "assignment": "AR-05 / CP-06"
@@ -206,7 +220,9 @@ The canonical assignment routes are in the structured metadata below (read manua
         "CP-PRESENTATION",
         "CP-INSTRUCTIONAL-DESIGN",
         "CP-KNOWLEDGE-SUMMARY",
-        "CP-TECHNICAL-VALIDATION"
+        "CP-TECHNICAL-VALIDATION",
+        "LESSON-CONTENT-DESIGN-SYSTEM",
+        "PRACTICE-UI-DESIGN-SYSTEM"
       ],
       "guidance": "Assist AR-05 when assigned; respect content-only permissions and actual handoffs.",
       "assignment": "AR-03 / CP-07"
@@ -264,10 +280,12 @@ The canonical assignment routes are in the structured metadata below (read manua
       ],
       "requires": [
         "CP-PRESENTATION",
-        "CP-EDUCATIONAL-QA"
+        "CP-EDUCATIONAL-QA",
+        "LESSON-CONTENT-DESIGN-SYSTEM",
+        "PRACTICE-UI-DESIGN-SYSTEM"
       ],
       "guidance": "Independently review learning fit, separate from technical feasibility.",
-      "assignment": "AR-06 / CP-05–06 independent learning-fit gate"
+      "assignment": "AR-06 / CP-05\u201306 independent learning-fit gate"
     },
     {
       "stages": [
@@ -279,10 +297,12 @@ The canonical assignment routes are in the structured metadata below (read manua
       ],
       "requires": [
         "CP-PRESENTATION",
-        "CP-TECHNICAL-VALIDATION"
+        "CP-TECHNICAL-VALIDATION",
+        "LESSON-CONTENT-DESIGN-SYSTEM",
+        "PRACTICE-UI-DESIGN-SYSTEM"
       ],
       "guidance": "Verify actual component, accessibility/fallback and technical fit; compare implementation/render to pinned design.",
-      "assignment": "AR-07 / CP-06–07 independent technical gate"
+      "assignment": "AR-07 / CP-06\u201307 independent technical gate"
     },
     {
       "stages": [
@@ -303,7 +323,7 @@ The canonical assignment routes are in the structured metadata below (read manua
 
 ## Shared authority
 
-[Lesson Architecture](../../learning/lesson-architecture.md), [Lesson Content Design System](../../ui/lesson-content-design-system.md), [Interactive Content Architecture](../../learning/interactive-content-architecture.md), [CA-05 resources](../../learning/media-references-pdf.md), [CA-06 version/i18n](../../architecture/content/versioning-i18n.md), [CA-08 acceptance](../../architecture/content/validation-acceptance.md), [PDF pipeline](../../learning/lesson-pdf-pipeline.md), [authoring guide](../content-authoring-guide.md), [module delivery v2.0](../module-delivery/content-module-delivery-workflow-v2.0.md), [MA](../../agents/multi-agent-execution-protocol.md), [AR](../../agents/role-framework.md), [KG](../../agents/knowledge-gap-protocol.md), [assignment contract](../../agents/task-assignment-contract.md).
+[Lesson Architecture](../../engineering/modules/learning/lesson-architecture.md), [Lesson Content Design System](../../engineering/standards/component-standards.md), [Interactive Content Architecture](../../engineering/modules/learning/interactive-content-architecture.md), [CA-05 resources](../../engineering/modules/learning/media-references-pdf.md), [CA-06 version/i18n](../../engineering/modules/content/versioning-i18n.md), [CA-08 acceptance](../../engineering/modules/content/validation-acceptance.md), [PDF pipeline](../../engineering/modules/learning/lesson-pdf-pipeline.md), [authoring guide](../content-authoring-guide.md), [module delivery v2.0](../module-delivery/content-module-delivery-workflow-v2.0.md), [MA](../../agents/multi-agent-execution-protocol.md), [AR](../../agents/role-framework.md), [KG](../../agents/knowledge-gap-protocol.md), [assignment contract](../../agents/task-assignment-contract.md).
 
 Read only applicable documents by assignment and revision. Existing component, engine, publication, versioning and delivery contracts remain authoritative; use current approved amendments rather than stale path examples. This index introduces no additional mandatory artifact, worker, PR, validation or runtime schema. Preserve task-specific candidate-first exceptions and accepted lesson baselines.
 

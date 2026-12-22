@@ -37,7 +37,7 @@ Use actual existing component/gallery contracts, safe local original assets and 
 
 ## Existing authority
 
-[Lesson Content Design System](../../ui/lesson-content-design-system.md), [Lesson Architecture](../../learning/lesson-architecture.md), [Interactive Content Architecture](../../learning/interactive-content-architecture.md). Use actual gallery, existing source contracts and applicable project skills; this document does not replace LL component specifications or authorize shared changes.
+[Lesson Content Design System](../../engineering/standards/component-standards.md), [Lesson Architecture](../../engineering/modules/learning/lesson-architecture.md), [Interactive Content Architecture](../../engineering/modules/learning/interactive-content-architecture.md). Use actual gallery, existing source contracts and applicable project skills; this document does not replace LL component specifications or authorize shared changes.
 
 ## F01 calibration — Presentation fitness and default state (2026-12-22 ICT)
 
