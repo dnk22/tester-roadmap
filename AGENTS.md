@@ -56,7 +56,7 @@ Before task admission/execution follow the protocol's action gate. Before delega
 
 ## AG-07 — Verification & Evidence
 
-Use [Verification Loop](docs/workflows/development/verification-loop.md), task-specific acceptance, [Development Workflow](docs/workflows/development/development-workflow.md), applicable independent QA/review and existing test/CI gates; Mít delegates substantive checks and final exact-candidate review to independent children, checks evidence and does not issue or override substantive PASS. For affected UI follow the applicable design standards and actual browser/theme/viewport checks, including mandatory screenshots where specified. Report exact SHA, PR, checks, observed results, limits and next action in Vietnamese; source integration is not hosted acceptance.
+Use [Verification Loop](docs/workflows/development/verification-loop.md), task-specific acceptance, [Development Workflow](docs/workflows/development/development-workflow.md), applicable independent QA/review and existing test/CI gates; Mít delegates substantive checks and final exact-candidate review to independent children, checks evidence and does not issue or override substantive PASS. For affected UI follow the applicable design standards and actual browser/theme/viewport checks, including mandatory screenshots where specified. Before completion/handoff require the [Execution Report gate](docs/agents/multi-agent-execution-protocol.md#execution-report-gate) and independent audit; report exact SHA, PR, checks, observed results, limits and next action in Vietnamese; source integration is not hosted acceptance.
 
 ## AG-08 — Stop & Escalation
 

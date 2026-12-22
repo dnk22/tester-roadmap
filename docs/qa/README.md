@@ -2,6 +2,8 @@
 
 PO approved 2026-12-17 ICT. One patrol team, one existing QA schedule revised to every six hours, one Mít orchestrator. Under MA-01 actual qualified child testers perform all journeys, testing and substantive findings/retest; Mít only coordinates, checks evidence provenance/completeness and records authorized findings in Git. No solo fallback when a child cannot launch. Find actual Bugs and propose useful product CRs. No separate UX-PATROL, AT suite, corrective-development authority, product edits, code-quality optimization or duplicate-code audit. The scope is open-ended user-facing quality, not a mandatory checklist.
 
+Actual patrol sessions retain the applicable [Execution Report gate](../agents/multi-agent-execution-protocol.md#execution-report-gate) report and independent AR-08 process audit receipt within existing qa/patrol evidence. Record actual child tester roles, journeys, evidence and limitations; no process-audit expansion into corrective development, real learner data or source writes. Urgent findings remain reportable immediately, even if the independent audit is pending or blocked; preserve the existing session timebox and cadence.
+
 ## Read by assignment
 The canonical assignment routes are in the structured metadata below (read manually when the resolver is unavailable). `guidance` includes the existing non-document inputs and applicability requirements. Shared authority and actual task-specific constraints still apply.
 

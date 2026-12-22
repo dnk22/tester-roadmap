@@ -30,7 +30,7 @@
 
 At the same verified dev SHA read the index, select eligible assigned work under existing authority, resolve its record and pinned approved spec. Tracking/DRAFT/terminal/other-owner records are not new claims. Reconcile actual branch/PR, CI, runtime/worker and dependency evidence. Unknown is not PASS. Record owner, approved identity, base, branch (or authorized evidence-only execution), checkpoint and next action before code; do not duplicate claims. Preserve exact candidate and evidence; revalidate only affected checkpoints plus all mandatory exact-candidate gates. Wait for approval/CI without restarting validated work. Parking is a note, not a new status.
 
-Task records hold approval references, scoped decision evidence, execution context, latest resume action and verified checkpoints. Do not repeat the live lifecycle status as a field. Historical status in quoted migrated evidence is not authoritative. Report evidence as observed, not as future or implied PASS.
+Task records hold approval references, scoped decision evidence, execution context, latest resume action, verified checkpoints and the mandatory [Execution Report gate](../../../agents/multi-agent-execution-protocol.md#execution-report-gate) report or pinned link plus independent audit receipt. Do not admit IN_REVIEW-ready or claim completion/automatic closure without the required audit PASS. Do not repeat the live lifecycle status as a field. Historical status in quoted migrated evidence is not authoritative. Report evidence as observed, not as future or implied PASS.
 
 ## Phase refinement records
 
@@ -42,7 +42,7 @@ HE-03 PO approval permits the existing metadata-only dev update to include the c
 
 ## Compaction
 
-On verified INTEGRATED/RELEASED, retain ID/status and the approved revision, dependency and integration/release evidence through a pinned complete record at a reachable commit. Update the index link before removing the working record in the same atomic metadata commit. Preserve any independent open publication/review task. Never delete evidence before it is reachable and verified; no archive directory or parallel state store required. For historical migrated rows the original complete immutable queue row is the reference. Do not reopen a terminal ID; create a separately approved follow-up.
+On verified INTEGRATED/RELEASED, retain ID/status and the approved revision, dependency, integration/release evidence and applicable Execution Report with audit receipt through a pinned complete record at a reachable commit. Update the index link before removing the working record in the same atomic metadata commit. Preserve any independent open publication/review task. Never delete evidence before it is reachable and verified; no archive directory or parallel state store required. For historical migrated rows the original complete immutable queue row is the reference. Do not reopen a terminal ID; create a separately approved follow-up.
 
 ## ATC-01 — Automatic source task closure
 

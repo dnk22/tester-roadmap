@@ -19,6 +19,18 @@ Keep actual independent review, CI, integration/deployment and limitation refere
 
 For a meaningful verification attempt record actual candidate, expected/observed result, failure signature if any, corrective hypothesis/change, evidence validity and next action under [LE-01](../../verification-loop.md). Reuse existing evidence; no extra record per attempt. For modules use [GE-02](../../execution-graph.md) for affected checkpoint impact; do not store another lifecycle status or mandatory graph copy.
 
+## Execution Report (required for newly executed work under ER-01–06)
+
+Record inline or reference one accessible pinned existing evidence record using the [Execution Report gate](../../../../agents/multi-agent-execution-protocol.md#execution-report-gate). Module tasks label it Module Execution Report. Populate from actual execution, not this template's example or inferred activity.
+
+- **Agent Registry:** actual instance/subtask ID, AR profile/specialization, actual launch/status, requested/observed model/effort and limitations.
+- **Assignment Log:** chronological dispatch/return/checkpoints, responsibility, authorized scope and exact input, output/candidate, actual tools/evidence, findings/fixes/retest, actual observed times or UNKNOWN.
+- **Role Compliance:** per-assignment profile and actual actions/artifacts versus responsibility/permissions; Mít orchestration/authorized mechanical operations only.
+- **Workflow Compliance:** applicable process nodes, dependencies, actual gate results and evidence; justified N/A.
+- **Independence Audit:** producer/QA/reviewer IDs, actual isolation and upstream authorship, frozen baseline/candidate, decisions and evidence.
+- **Deviations:** missing/failed/unknown/stale evidence, violations, impact, correction, authorized exception and remaining gates.
+- **Final audit receipt:** independent AR-08 assignment, reviewed candidate and report snapshot, observed verdict/evidence and unresolved limits. Append receipt after independent audit; no recursive audit.
+
 For an explicitly PO-approved source-only final PR under [ATC-01](../README.md#atc-01--automatic-source-task-closure), add this optional machine marker (replace null with the actual positive PR number when handing off IN_REVIEW). List both canonical CI filenames, in website/database order, when the merged paths trigger Database CI. Do not use for publication, multi-PR, operational or external acceptance tasks.
 
 ```text

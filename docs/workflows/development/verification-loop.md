@@ -32,7 +32,7 @@ PO approved 2026-12-17 ICT. Applies to admitted work at next safe checkpoint, no
 | VL-R07 | Before repeating, compare failure signature, attempted correction and objective progress. Two consecutive attempts with equivalent failure and no new evidence trigger stall review; stop that path unless a materially different safe approach is justified. |
 | VL-R08 | Bound effort by existing time/model/cost/capability and scope. Pause at safe checkpoint; escalate material decisions, unavailable mandatory capabilities or unresolved blockers once per distinct condition. |
 | VL-R09 | Reconcile ambiguous remote writes, claims, apply/merge/deploy results before retry; never blindly repeat a mutation. |
-| VL-R10 | Persist only meaningful evidence and next action in existing task record/branch; terminal status and approval follow ES rules and actual authority. |
+| VL-R10 | Persist meaningful evidence and next action in existing task record/branch, including the mandatory [Execution Report gate](../../agents/multi-agent-execution-protocol.md#execution-report-gate); terminal status and approval follow ES rules and actual authority. |
 
 ## Loop contract
 
@@ -41,7 +41,7 @@ PO approved 2026-12-17 ICT. Applies to admitted work at next safe checkpoint, no
 3. **Verify:** run applicable checks, inspect actual results, compare expected/observed, include commands, exit/result, environment and candidate. Check evidence provenance and independent review.
 4. **Classify:** PASS = all applicable local checkpoint gates proved; RETRY = bounded failure with justified next experiment; WAIT = external CI/PO/worker or scheduled dependency with no actionable change; BLOCKED = missing required authority/capability or exhausted safe path. These are checkpoint decisions, not new lifecycle statuses.
 5. **Feedback/fix:** distinguish implementation defect, test defect, requirement gap, environmental failure, external wait. Do not change tests to conceal defects or expand scope. Check affected downstream outputs; preserve unaffected evidence.
-6. **Exit/resume:** if checkpoint PASS, move only to eligible next work. At parent handoff keep IN_REVIEW until actual acceptance/integration gates. For WAIT, record trigger/next action once and reconcile on existing intake, not busy-loop. BLOCKED follows current lifecycle and PO rules. No arbitrary retry quota for distinct useful progress; no infinite retry or repeated notification.
+6. **Exit/resume:** if checkpoint PASS, move only to eligible next work. Before parent handoff require Execution Report independent audit PASS; then keep IN_REVIEW until actual acceptance/integration gates. For WAIT, record trigger/next action once and reconcile on existing intake, not busy-loop. BLOCKED follows current lifecycle and PO rules. No arbitrary retry quota for distinct useful progress; no infinite retry or repeated notification.
 
 ## Evidence and stall handling
 
