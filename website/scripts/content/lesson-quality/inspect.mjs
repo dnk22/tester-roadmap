@@ -1,0 +1,152 @@
+import { parse } from "parse5";
+import { sha256 } from "./scope.mjs";
+
+const PLACEHOLDER = /^(?:todo|tbd|lorem ipsum|placeholder|sample image|example image|test image|decorative|icon|figure|image|diagram|screenshot|hình minh họa|ảnh minh họa|biểu tượng|sơ đồ|xem(?: đáp án| lời giải)?|đáp án|phản hồi|mở|bấm vào đây|thử|test|correct|incorrect|đúng|sai|đúng rồi|chính xác|chưa đúng|thử lại|không đúng|ok|feedback|answer|click here|learn more|open|reveal|click|show answer)$/iu;
+const IGNORE = ["lc-block-objectives", "lc-block-takeaways", "lc-kicker", "lc-tile", "sl-anchor-link"];
+export const attrs = (node) => Object.fromEntries(node.attrs?.map(({ name, value }) => [name, value]) ?? []);
+const classes = (node) => (attrs(node).class ?? "").split(/\s+/u);
+const hasClass = (node, name) => classes(node).includes(name);
+const children = (node) => node.childNodes ?? [];
+const normalize = (text) => text.normalize("NFC").replace(/\s+/gu, " ").trim();
+const words = (text) => (text ? text.split(/\s+/u).length : 0);
+const prose = (node) => normalize(node.nodeName === "#text" ? node.value :
+  skip(node) ? "" : children(node).map(prose).join(" "));
+const useful = (value) => {
+  const text = normalize(value ?? "");
+  return /\p{L}|\p{N}/u.test(text) && !PLACEHOLDER.test(text.replace(/[\s.!?:,…]+$/u, "")) &&
+    !/^(?:todo\b|tbd\b|lorem ipsum\b|placeholder\b|coming soon\b)/iu.test(text);
+};
+const skip = (node) => {
+  const a = attrs(node);
+  return classes(node).some((name) => IGNORE.includes(name)) ||
+    "hidden" in a || "inert" in a || a["aria-hidden"] === "true" ||
+    /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test(a.style ?? "") ||
+    ["script", "style", "template", "noscript"].includes(node.tagName);
+};
+function find(node, predicate) {
+  return children(node).flatMap((child) => skip(child) ? [] : [
+    ...(predicate(child) ? [child] : []), ...find(child, predicate),
+  ]);
+}
+const elements = (node, tag) => find(node, (child) => child.tagName === tag);
+
+function meaningfulTable(node) {
+  const rows = elements(node, "tr").map((row) => children(row)
+    .filter((cell) => ["th", "td"].includes(cell.tagName) && !skip(cell))
+    .map(prose));
+  const [head, ...body] = rows;
+  return head?.length >= 2 && head.every(useful) && elements(node, "th").length >= 2 &&
+    body.some((row) => row.length >= 2 && row.filter(useful).length >= 2 && row.join() !== head.join() && new Set(row).size > 1);
+}
+
+function meaningfulImage(node) {
+  const { src, alt, width, height, role } = attrs(node);
+  return Boolean(src && !/^(?:data|javascript):/iu.test(src) &&
+    !/(?:^|[/_.-])(?:placeholder|spacer|logo|icon|blank|empty)(?:[/_.-]|$)/iu.test(src) &&
+    !["presentation", "none"].includes(role) &&
+    useful(alt) && (!width || Number(width) >= 48) && (!height || Number(height) >= 32));
+}
+
+function meaningfulDetails(node) {
+  const summary = children(node).find((child) => child.tagName === "summary" && !skip(child));
+  const prompt = summary && prose(summary);
+  if (!prompt || "open" in attrs(node)) return false;
+  // A generic control label may be valid when its teaching prompt is adjacent.
+  // Its placement, instructional decision, and explanation are independently reviewed.
+  const feedback = normalize(children(node).filter((item) => item !== summary).map(prose).join(" "));
+  return useful(feedback) && feedback !== prompt;
+}
+
+function registeredIsland(node) {
+  const [island] = elements(node, "astro-island");
+  const component = island && attrs(island)["component-url"];
+  // The explicit currently registered, supported components own real SSR fallback.
+  const engine = component?.match(/\/(RangeSimulator|StepFlow)\.[^/]+\.js(?:$|\?)/u)?.[1];
+  return engine && useful(prose(island)) ? engine : null;
+}
+
+function locateSource(lesson, text, section) {
+  const lines = lesson.source.split(/\r?\n/u);
+  const simplify = (value) => normalize(value.replace(/<[^>]*>|[*`_]|\[|\]/gu, "")).toLocaleLowerCase("vi");
+  const needle = simplify(text).split(" ").slice(0, 5).join(" ");
+  const line = lines.findIndex((value) => needle && simplify(value).includes(needle));
+  const heading = lines.findIndex((value) => /^#{2,6} /u.test(value) && simplify(value.slice(value.indexOf(" ") + 1)) === simplify(section.title));
+  return (line < 0 ? heading : line) + 1 || null;
+}
+
+export function inspectLesson(html, lesson, route) {
+  const doc = parse(html);
+  const [body, ...duplicates] = find(doc, (node) => hasClass(node, "lesson-body") && hasClass(node, "learning-content"));
+  if (!body || duplicates.length) throw new Error(`${route}: expected one real LessonLayout body.`);
+  if (attrs(body).lang !== lesson.locale) throw new Error(`${route}: unexpected rendered lesson language.`);
+  const representations = [];
+  const interactions = [];
+  const issues = [];
+  const diagnostics = [];
+  const seen = new Map();
+  let section = { title: "Introduction", anchor: "" };
+  let run = [];
+  let paragraph = 0;
+  function diagnostic(type, text, count, position) {
+    // Text + route + section + occurrence binds closure to this specific output.
+    diagnostics.push({ id: sha256(JSON.stringify([route, section.anchor, type, position, text])),
+      type, count, route, section: section.anchor || section.title, paragraph: position,
+      path: lesson.path, line: locateSource(lesson, text, section), excerpt: text.slice(0, 120) });
+  }
+  function closeRun() {
+    const count = run.reduce((total, entry) => total + words(entry.text), 0);
+    if (count > 250) diagnostic("prose-run", run.map(({ text }) => text).join(" "), count, run[0].position);
+    run = [];
+  }
+  function visit(node) {
+    if (skip(node)) return;
+    const tag = node.tagName;
+    const recognized =
+      (tag === "table" && meaningfulTable(node) && "table") ||
+      (tag === "img" && meaningfulImage(node) && "image") ||
+      (tag === "svg" && attrs(node).role === "img" && elements(node, "title").some((item) => useful(prose(item))) &&
+        elements(node, "text").some((item) => useful(prose(item))) && "diagram") ||
+      (hasClass(node, "lc-flow") && children(node).filter((child) => child.tagName === "div" && useful(prose(child))).length >= 2 && "flow") ||
+      (hasClass(node, "lc-concept-grid") && find(node, (child) => hasClass(child, "lc-card-example") && useful(prose(child))).length >= 2 && "comparison-cards");
+    if (/^h[2-6]$/u.test(tag ?? "")) {
+      closeRun();
+      section = { title: prose(node), anchor: attrs(node).id ?? "" };
+    } else if (recognized) {
+      closeRun();
+      representations.push({ kind: recognized, section: section.anchor || section.title, ...(tag === "img" ? { src: attrs(node).src } : {}) });
+    } else if (tag === "details") {
+      closeRun();
+      if (meaningfulDetails(node)) interactions.push({ kind: "details", ordinal: elements(body, "details").indexOf(node), section: section.anchor || section.title });
+      else issues.push(`Nonfunctional, visible-by-default, or placeholder disclosure in ${section.anchor || section.title}.`);
+    } else if (hasClass(node, "learning-interactive")) {
+      closeRun();
+      const kind = registeredIsland(node);
+      if (kind) {
+        const item = { kind, section: section.anchor || section.title };
+        interactions.push({ ...item, ordinal: find(body, (child) => hasClass(child, "learning-interactive")).indexOf(node) });
+        representations.push(item);
+      } else issues.push(`Missing registered interaction and readable fallback in ${section.anchor || section.title}.`);
+    } else if (tag === "p") {
+      const text = prose(node);
+      if (text) {
+        paragraph++;
+        const count = words(text);
+        if (count > 120) diagnostic("paragraph", text, count, paragraph);
+        if (count >= 20 && seen.has(text)) diagnostic("repeated-paragraph", text, count, paragraph);
+        seen.set(text, paragraph);
+        run.push({ text, position: paragraph });
+      }
+      // A Markdown image can live inside its own paragraph.
+      children(node).filter((item) => item.tagName !== "#text").forEach(visit);
+    } else {
+      if (tag === "button" || ["input", "select", "textarea"].includes(tag))
+        issues.push(`Unsupported standalone control in ${section.anchor || section.title}; use native disclosure or a verified shared interaction.`);
+      children(node).forEach(visit);
+    }
+  }
+  children(body).forEach(visit);
+  closeRun();
+  if (!representations.length) issues.push("CP-QG03: no supported learner-facing representation in actual lesson body.");
+  if (!interactions.length) issues.push("CP-QG04: no supported embedded action with feedback in actual lesson body.");
+  return { route, locale: lesson.locale, representations, interactions, diagnostics, issues };
+}

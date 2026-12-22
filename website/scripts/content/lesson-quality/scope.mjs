@@ -1,0 +1,129 @@
+import { parseFrontmatter } from "@astrojs/markdown-remark";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { posix } from "node:path";
+
+const lessonRoot = "website/src/content/docs/learn/";
+const summaryRoot = "website/src/content/summaries/";
+export const productPaths = [
+  "website/src",
+  "website/public",
+  "website/astro.config.mjs",
+  "website/tsconfig.json",
+  "website/package.json",
+  "website/pnpm-lock.yaml",
+  "website/scripts",
+  "question-bank",
+];
+const taskRoot = "docs/workflows/development/tasks/active";
+export const sha256 = (text) => createHash("sha256").update(text).digest("hex");
+export const unitKey = (id, locale) => `${id}:${locale}`;
+
+export function gitReader(cwd) {
+  const git = (...args) =>
+    execFileSync("git", args, { cwd, encoding: "utf8", maxBuffer: 8 * 1024 ** 2 });
+  return {
+    git,
+    commit: (ref) => git("rev-parse", "--verify", "--end-of-options", `${ref}^{commit}`).trim(),
+    read: (ref, path) => git("show", `${ref}:${path}`),
+    paths: (ref, ...paths) =>
+      git("ls-tree", "-r", "--name-only", "-z", ref, "--", ...paths).split("\0").filter(Boolean),
+    changed: (base, ref) =>
+      git("diff", "--no-renames", "--name-only", "-z", base, ref, "--", ...productPaths).split("\0").filter(Boolean),
+    product: (ref) => sha256(git("ls-tree", "-r", "-z", ref, "--", ...productPaths)),
+    records: (base, ref) => {
+      const changed = new Set(git("diff", "--no-renames", "--name-only", "-z", base, ref, "--", taskRoot).split("\0"));
+      return git("ls-tree", "-r", "--name-only", "-z", ref, "--", taskRoot).split("\0")
+        .filter((path) => path.endsWith(".md") && changed.has(path))
+        .map((path) => ({ path, text: git("show", `${ref}:${path}`) }));
+    },
+  };
+}
+
+export function readLesson(path, source) {
+  if (!path.startsWith(lessonRoot) || !/(?:^|\/)_.*\.mdx?$/u.test(path)) return null;
+  const { frontmatter, content } = parseFrontmatter(source);
+  if (frontmatter.kind !== "lesson") return null;
+  const { id, locale = "vi", version, status, ...rest } = frontmatter;
+  if (typeof id !== "string" || !["vi", "en"].includes(locale))
+    throw new Error(`Invalid lesson identity: ${path}`);
+  return {
+    id, locale, version, status, path, source, body: content, digest: sha256(source),
+    // A publication/status or version-only update does not change the lesson experience.
+    teaching: JSON.stringify([id, locale, rest, content]),
+  };
+}
+
+function readSummary(path, source) {
+  if (!path.startsWith(summaryRoot) || !/\.(vi|en)\.md$/u.test(path)) return null;
+  const { frontmatter } = parseFrontmatter(source);
+  const { lessonId: id, locale, version } = frontmatter;
+  if (typeof id !== "string" || !["vi", "en"].includes(locale))
+    throw new Error(`Invalid Summary identity: ${path}`);
+  return { id, locale, version, path, digest: sha256(source) };
+}
+
+function inventory(reader, ref) {
+  const lessons = new Map();
+  const summaries = new Map();
+  for (const path of reader.paths(ref, lessonRoot, summaryRoot)) {
+    if (!/\.mdx?$/u.test(path)) continue;
+    const source = reader.read(ref, path);
+    for (const [entry, target] of [[readLesson(path, source), lessons], [readSummary(path, source), summaries]]) {
+      if (!entry) continue;
+      const key = unitKey(entry.id, entry.locale);
+      if (target.has(key)) throw new Error(`Ambiguous lesson-quality unit: ${key} (${path})`);
+      target.set(key, entry);
+    }
+  }
+  return { lessons, summaries };
+}
+
+function changedReferences(lesson, changedPaths) {
+  // Relative MDX imports and Markdown assets, or local Public URLs. An asset
+  // edit alone must not bypass the corresponding lesson check. Shared app
+  // changes without a directly affected authored unit retain existing CI.
+  const references = lesson.body.matchAll(/(?:["'(<\s])((?:\.{1,2}\/|\/(?!\/))[^\s<>"')#?]+)/gu);
+  return [...references].some(([, target]) => {
+    const path = target.startsWith("/") ? `website/public${target}` : posix.normalize(posix.join(posix.dirname(lesson.path), target));
+    return changedPaths.has(path) && !/\.(?:[mc]?[jt]sx?|astro|css)$/u.test(path);
+  });
+}
+
+export function selectUnits(reader, base, ref, { moduleId } = {}) {
+  const changed = new Set(reader.changed(base, ref));
+  if (!moduleId && ![...changed].some((path) => path.startsWith("website/src/") || path.startsWith("website/public/"))) return [];
+  const previous = inventory(reader, base);
+  const current = inventory(reader, ref);
+  const selected = new Map();
+  for (const [key, lesson] of current.lessons) {
+    const prior = previous.lessons.get(key);
+    if (moduleId) {
+      if (parseFrontmatter(lesson.source).frontmatter.moduleId === moduleId && lesson.status !== "archived")
+        selected.set(key, { lesson, mode: "lesson" });
+    } else if (!prior || prior.path !== lesson.path || prior.teaching !== lesson.teaching ||
+        changedReferences(lesson, changed) || (prior && changedReferences(prior, changed))) {
+      selected.set(key, { lesson, mode: "lesson" });
+    }
+  }
+  if (!moduleId) {
+    for (const [key, prior] of previous.lessons) {
+      if (current.lessons.has(key)) continue;
+      const canonical = current.lessons.get(unitKey(prior.id, "vi"));
+      if (prior.locale === "en" && canonical) selected.set(unitKey(prior.id, "vi"), { lesson: canonical, mode: "lesson" });
+      else throw new Error(`Lesson ${key} disappeared or changed identity (${prior.path}); reconcile the move/retirement before quality validation.`);
+    }
+    for (const key of new Set([...current.summaries.keys(), ...previous.summaries.keys()])) {
+      if (selected.has(key)) continue;
+      const summary = current.summaries.get(key);
+      const prior = previous.summaries.get(key);
+      if (prior?.path === summary?.path && prior?.digest === summary?.digest) continue;
+      const lesson = current.lessons.get(key);
+      if (!lesson) throw new Error(`Summary ${key} has no matching reviewable lesson.`);
+      selected.set(key, { lesson, mode: "summary" });
+    }
+  }
+  return [...selected].sort(([a], [b]) => a.localeCompare(b)).map(([key, unit]) => ({
+    key, ...unit, summary: current.summaries.get(key),
+  }));
+}
