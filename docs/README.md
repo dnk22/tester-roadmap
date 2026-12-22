@@ -4,7 +4,10 @@
 ```json
 {
   "id": "DOCS-INDEX",
-  "kind": "router"
+  "kind": "router",
+  "related": [
+    "PRODUCT-ENGINEERING"
+  ]
 }
 ```
 <!-- /docs-graph -->
@@ -13,13 +16,13 @@ PO-requested functional organization, 2026-12-17 ICT. This is the single navigat
 
 | Function | Entry point |
 | --- | --- |
-| Product architecture and shared contracts | [Architecture](architecture/website-architecture.md), [Content architecture](architecture/content-architecture.md), [Integration](architecture/integration/web-06-integrated-web-core.md) |
-| Curriculum and module scope | [Foundational knowledge](curriculum/foundational-knowledge.md), [Newbie](curriculum/newbie/), [N01](curriculum/newbie/n01/), [N02](curriculum/newbie/n02-internet-networking.md), [N03](curriculum/newbie/n03-software-application-fundamentals.md), [N04](curriculum/newbie/n04-web-api-fundamentals.md), [N05](curriculum/newbie/n05-data-fundamentals.md), [N06](curriculum/newbie/n06-identity-access-fundamentals.md), [F01 blueprint (design only)](curriculum/foundation/f01-fundamentals-of-testing.md) |
-| Learning and PDF | [Learning architecture](learning/lesson-architecture.md), [Learning Engine](learning/web-03-learning-engine.md), [PDF pipeline](learning/lesson-pdf-pipeline.md) |
-| Quiz and Question Bank | [Assessment](quiz/question-bank-assessment.md), [Quiz Engine](quiz/web-04-quiz-engine.md) |
-| Practice | [Practice architecture](practice/practice-architecture.md), [Practice Engine](practice/web-05-practice-engine.md) |
-| UI, UX and design assets | [UI standards and references](ui/) |
-| Data, Auth, DB and security | [User data foundation](data/be-02-user-data-foundation.md), [integration/data contracts](data/eng-04-integration-data-contracts.md), [technical contracts](data/contracts/), [runbooks](data/runbooks/) |
+| Product Engineering | [Engineering index](engineering/README.md) — technology, architecture, coding, components, UI/UX, data and product modules |
+| Curriculum and module scope | [Foundational knowledge](curriculum/foundational-knowledge.md), [Newbie](curriculum/newbie), [N01](curriculum/newbie/n01), [N02](curriculum/newbie/n02-internet-networking.md), [N03](curriculum/newbie/n03-software-application-fundamentals.md), [N04](curriculum/newbie/n04-web-api-fundamentals.md), [N05](curriculum/newbie/n05-data-fundamentals.md), [N06](curriculum/newbie/n06-identity-access-fundamentals.md), [F01 blueprint (design only)](curriculum/foundation/f01-fundamentals-of-testing.md) |
+| Learning and PDF | [Learning architecture](engineering/modules/learning/lesson-architecture.md), [Learning Engine](engineering/modules/learning/learning-engine.md), [PDF pipeline](engineering/modules/learning/lesson-pdf-pipeline.md) |
+| Quiz and Question Bank | [Assessment](engineering/modules/quiz/question-bank-assessment.md), [Quiz Engine](engineering/modules/quiz/quiz-engine.md) |
+| Practice | [Practice architecture](engineering/modules/practice/practice-architecture.md), [Practice Engine](engineering/modules/practice/practice-engine.md) |
+| UI, UX and design assets | [UI standards and references](engineering/ui) |
+| Data, Auth, DB and security | [User data foundation](engineering/data/data-architecture.md), [integration/data contracts](engineering/data/data-architecture.md), [technical contracts](engineering/data), [runbooks](data/runbooks) |
 | Publication and synchronization | [Content publication](publication/content-publication.md), [DEV synchronization](publication/dev-content-publication-automation.md), [Question Bank import](publication/question-bank-import.md) |
 | Development and content workflows | [Development](workflows/development/development-workflow.md), [Module Delivery](workflows/module-delivery/content-module-delivery-workflow-v2.0.md), [CP](workflows/cp/README.md), [QP](workflows/qp/README.md), [PP](workflows/pp/README.md) |
 | Agent roles and delegation | [Role framework](agents/role-framework.md), [MA protocol](agents/multi-agent-execution-protocol.md), [skills](../.agents/skills/README.md) |
@@ -43,7 +46,7 @@ PO-approved 2026-12-17 ICT. Each topic has one normative owner. Summaries/links 
 | --- | --- |
 | Global guardrails / routing | [AGENTS](../AGENTS.md) |
 | Git, PR, merge, CI, release | [Development Workflow](workflows/development/development-workflow.md) |
-| Coding / environment parity | [Coding Conventions](workflows/development/coding-conventions.md) |
+| Coding / environment parity | [Coding Conventions](engineering/standards/coding-standards.md) |
 | Intake, claim, resume | [Scheduled Execution](workflows/development/mit-scheduled-execution.md) |
 | Role authority | [Agent Roles](agents/agent-roles.md) |
 | Delegation, concurrency, model, isolation | [MA](agents/multi-agent-execution-protocol.md); [MA-03 Quality First model/reasoning policy](agents/multi-agent-execution-protocol.md#ma-03--model-selection-and-resource-budget) applies to all work/schedules/roles |
@@ -84,7 +87,7 @@ When changing a rule, update its canonical source directly, keep its stable rule
 
 - HE-01 (PO-approved 2026-12-17 ICT): root AGENTS.md is a pointer-first context router (AG-01–08, AG-R01–10), not a milestone log. Keep it concise (target 5–8 KB); do not append milestone decisions or duplicate specialized rules. Preserve current mandatory bootstrap, authorization and acceptance. The [pre-HE-01 entrypoint](https://github.com/dnk22/tester-roadmap/blob/a7d17a8acdadfca19ca5c84cb4110c679fe325bf/AGENTS.md) retains original approval/decision evidence; consult only for a relevant historical revision or unresolved authority, never as an active queue or a default mandatory read.
 
-- Put new internal Markdown into the relevant functional folder, not sources/ or engineering/. Keep root AGENTS/README/CHANGELOG, native .agents/skills and public lesson/summary/fixture paths unchanged.
+- Put new internal Markdown into the relevant functional folder, under engineering/ for product engineering; do not use sources/ or retired milestone folders. Keep root AGENTS/README/CHANGELOG, native .agents/skills and public lesson/summary/fixture paths unchanged.
 - Keep one canonical rule; use a link rather than duplicating its wording. Read only documents needed by the assigned workflow, role and scope.
 - This relocation changes navigation only, not any approved scope, version, task status, owner, merge authority, database contract or publication gate. An approved blob SHA or immutable commit remains the execution identity. To verify a pre-relocation approval, resolve the original path at its approved commit/blob; use the new path for current navigation. Historical links already pinned to immutable revisions remain unchanged.
 - Historical source tree before relocation: [bac772f](https://github.com/dnk22/tester-roadmap/tree/bac772fbfc0f423d759012e2231185785e63c7ea). Removed historical documents remain accessible via their pinned commits, not a new archive tree.

@@ -11,7 +11,7 @@
 - TesterLab có dashboard, hướng dẫn bắt đầu và lộ trình riêng; sidebar giữ nguyên 5 level và 12 phase từ registry.
 - Dùng chung header, Pagefind và theme Sáng/Tối/Hệ thống; nhấn cam, font tiếng Việt tự host. Menu mobile kết hợp điều hướng chính và cây nội dung.
 - Khung Learn, Review và Practice có panel phù hợp với nội dung. Giữ nguyên dữ liệu và tương tác Demo; không có tài khoản, backend, tiến độ, hoặc engine mới.
-- Xem [spec WEB-02](docs/architecture/web-02-implementation-spec.md) và [hướng dẫn Preview](README.md#vercel-project-tester-lab).
+- Xem [spec WEB-02](https://github.com/dnk22/tester-roadmap/blob/0c96df1e2c5962c2c6beb5984ba5bfc682bc7359/docs/architecture/web-02-implementation-spec.md) và [hướng dẫn Preview](README.md#vercel-project-tester-lab).
 
 ## WEB-01 — Project Foundation — 2026-12-11
 - Khởi tạo website tĩnh Astro/Starlight với React islands, header, theme và sidebar theo khu vực.

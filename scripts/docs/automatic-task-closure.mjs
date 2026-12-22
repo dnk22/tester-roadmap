@@ -64,7 +64,7 @@ export function optIn(record, number) {
 
 export function requiredCI(paths) {
   const db = paths.some(p => /^(supabase\/|website\/|question-bank\/|docs\/data\/contracts\/)/.test(p) ||
-    p === "docs/data/be-02-user-data-foundation.md" || p === ".github/workflows/database-ci.yml");
+    p.startsWith("docs/engineering/data/") || p === ".github/workflows/database-ci.yml");
   return db ? ["website-ci.yml", "database-ci.yml"] : ["website-ci.yml"];
 }
 

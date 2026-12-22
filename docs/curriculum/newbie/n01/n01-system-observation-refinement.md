@@ -1,6 +1,6 @@
 # N01 — System Observation refinement v1.0
 
-PO-approved content, workspace and UI direction 2026-12-15 ICT. Apply [Practice UI Design System v1.0](../../../ui/practice-ui-design-system.md) as the reference implementation when separately admitted. Baseline inspected dev 86255ec6f8eabdd7029d82776b08a40cec721178. This is a design decision, not an implementation assignment or hosted publication approval.
+PO-approved content, workspace and UI direction 2026-12-15 ICT. Apply [Practice UI Design System v1.0](../../../engineering/ui/design-system.md) as the reference implementation when separately admitted. Baseline inspected dev 86255ec6f8eabdd7029d82776b08a40cec721178. This is a design decision, not an implementation assignment or hosted publication approval.
 
 ## 1. Learning contract
 

@@ -77,6 +77,6 @@ Developer roadmaps/official technical docs supplementary only: e.g. [MDN Learn](
 
 ## 6. Open decisions
 
-PO priority: design and deliver Newbie/Foundation end-to-end first. Defer detailed module trees of domains 03–15 until their turn. See [incremental delivery policy](../architecture/content-architecture.md#4a-incremental-product-delivery--po-decision-2026-12-12).
+PO priority: design and deliver Newbie/Foundation end-to-end first. Defer detailed module trees of domains 03–15 until their turn. See [incremental delivery policy](https://github.com/dnk22/tester-roadmap/blob/0c96df1e2c5962c2c6beb5984ba5bfc682bc7359/docs/architecture/content-architecture.md#4a-incremental-product-delivery--po-decision-2026-12-12).
 
 Review overlap and depth for each domain; finalize canonical module tree and prerequisites; decide group/navigation labels, stable IDs, difficulty/tag vocabulary and sorting; choose initial publication order and scope. No official lesson authoring or software implementation authorized. Update this document and CONTENT-ARCH index after each PO decision.

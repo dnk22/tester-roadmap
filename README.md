@@ -8,11 +8,11 @@ Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 
 - [Current curriculum and module tree](docs/curriculum/foundational-knowledge.md)
 
-- [Website Architecture v1.1 (Markdown)](docs/architecture/website-architecture.md)
+- [Website Architecture v1.1 (Markdown)](docs/engineering/standards/project-architecture.md)
 
-- [WEB-01 Implementation Specification v1.0 (Markdown)](docs/architecture/web-01-implementation-spec.md)
+- [WEB-01 Implementation Specification v1.0 (Markdown)](https://github.com/dnk22/tester-roadmap/blob/0c96df1e2c5962c2c6beb5984ba5bfc682bc7359/docs/architecture/web-01-implementation-spec.md)
 
-- [WEB-02 Implementation Specification v1.0 (Markdown)](docs/architecture/web-02-implementation-spec.md)
+- [WEB-02 Implementation Specification v1.0 (Markdown)](https://github.com/dnk22/tester-roadmap/blob/0c96df1e2c5962c2c6beb5984ba5bfc682bc7359/docs/architecture/web-02-implementation-spec.md)
 
 **Website:** Web Core triển khai cấu trúc Học tập / Ôn tập / Luyện tập trên nền Astro tĩnh. Nội dung chính thức chỉ được xuất bản qua manifest đã duyệt; nếu chưa có, website hiển thị trạng thái trống. Các trang Demo và lộ trình thử nghiệm cũ đã được gỡ khỏi bản build Web Core. Việc tích hợp DEV và phát hành Production tuân theo quy trình riêng.
 
@@ -80,7 +80,7 @@ Database CI kiểm tra ba đường migration (database trống và nâng cấp 
 ## Engineering & handoff
 
 - [AGENTS.md](AGENTS.md)
-- [Coding Conventions](docs/workflows/development/coding-conventions.md)
+- [Coding Conventions](docs/engineering/standards/coding-standards.md)
 - [Development Workflow — Git, CI & Release](docs/workflows/development/development-workflow.md)
 - [Implementation Status — execution queue](docs/workflows/development/implementation-status.md)
 - [Mít — scheduled execution protocol](docs/workflows/development/mit-scheduled-execution.md)
@@ -93,6 +93,6 @@ Mít là primary developer; Codex hỗ trợ khi cần. Website là nội dung g
 
 ## Quy trình
 
-Thảo luận → PO duyệt → ChatGPT commit Markdown Summary tại `website/src/content/summaries/<domain>/<module>/<slug>.<locale>.md` và specs tại `docs/` lên dev → Mít triển khai MDX trên branch riêng → CI validate → PO review/merge. Không sao chép Summary hoặc commit PDF. Xem [Lesson PDF Pipeline v2.0](docs/learning/lesson-pdf-pipeline.md): TypeScript Node/browser generator, PoC và implementation pending; PDF-06/07 deferred.
+Thảo luận → PO duyệt → ChatGPT commit Markdown Summary tại `website/src/content/summaries/<domain>/<module>/<slug>.<locale>.md` và specs tại `docs/` lên dev → Mít triển khai MDX trên branch riêng → CI validate → PO review/merge. Không sao chép Summary hoặc commit PDF. Xem [Lesson PDF Pipeline v2.0](docs/engineering/modules/learning/lesson-pdf-pipeline.md): TypeScript Node/browser generator, PoC và implementation pending; PDF-06/07 deferred.
 
 WEB-02.13: Shared UI primitives, compact homepage header, VI/EN application UI preference and icon-only theme dropdown. Existing routes and Vietnamese learning content remain canonical; English curriculum is deferred. Locale/theme changes preserve guest progress.

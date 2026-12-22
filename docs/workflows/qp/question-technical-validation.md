@@ -9,7 +9,7 @@
 ```
 <!-- /docs-graph -->
 
-Read actual bank schema, implemented contracts and [CA-03](../../quiz/question-bank-assessment.md), [CA-06](../../architecture/content/versioning-i18n.md), [CA-08](../../architecture/content/validation-acceptance.md), [SYNC-02](../../publication/dev-content-publication-automation.md), current approved runtime/migration/publication rules. Educational QA is separate. Do not create a second validator or change DB/API/engine for ordinary question authoring.
+Read actual bank schema, implemented contracts and [CA-03](../../engineering/modules/quiz/question-bank-assessment.md), [CA-06](../../engineering/modules/content/versioning-i18n.md), [CA-08](../../engineering/modules/content/validation-acceptance.md), [SYNC-02](../../publication/dev-content-publication-automation.md), current approved runtime/migration/publication rules. Educational QA is separate. Do not create a second validator or change DB/API/engine for ordinary question authoring.
 
 ## Source and identity gates
 - Canonical root question-bank/<domain>/<module>/<lesson>.json, existing physical schema (inspect actual wrappers/fields), unique global stable question IDs, option IDs, required metadata, valid references/status/lesson parents and answer IDs, correct single/multiple cardinality, supported content/Markdown; actual eligible counts and configured lesson/module coverage. No drafts/fixtures mistakenly eligible, answer-bearing translation/client artifact, new schema field or independently edited DB bank.

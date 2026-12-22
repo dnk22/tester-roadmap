@@ -132,7 +132,12 @@ The canonical assignment routes are in the structured metadata below (read manua
       ],
       "requires": [
         "PP-PRESENTATION",
-        "PP-SANDBOX"
+        "PP-SANDBOX",
+        "LESSON-CONTENT-DESIGN-SYSTEM",
+        "PRACTICE-UI-DESIGN-SYSTEM",
+        "CODING",
+        "WEBSITE-ARCHITECTURE",
+        "TECHNOLOGY-STACK"
       ],
       "guidance": "Presentation, Sandbox, design/evaluation and actual component contracts",
       "assignment": "AR-04/05 / PP-05"
@@ -148,7 +153,12 @@ The canonical assignment routes are in the structured metadata below (read manua
         "PP-PRESENTATION",
         "PP-SANDBOX",
         "PP-EVALUATION",
-        "PP-TECHNICAL-VALIDATION"
+        "PP-TECHNICAL-VALIDATION",
+        "LESSON-CONTENT-DESIGN-SYSTEM",
+        "PRACTICE-UI-DESIGN-SYSTEM",
+        "CODING",
+        "WEBSITE-ARCHITECTURE",
+        "TECHNOLOGY-STACK"
       ],
       "guidance": "Reviewed handoffs, Presentation, Sandbox, Evaluation, Technical Validation, actual source and applicable skills",
       "assignment": "AR-05 / PP-06"
@@ -174,7 +184,9 @@ The canonical assignment routes are in the structured metadata below (read manua
         "AR-07"
       ],
       "requires": [
-        "PP-TECHNICAL-VALIDATION"
+        "PP-TECHNICAL-VALIDATION",
+        "LESSON-CONTENT-DESIGN-SYSTEM",
+        "PRACTICE-UI-DESIGN-SYSTEM"
       ],
       "guidance": "Technical Validation, actual exact candidate, applicable sandbox/assessment/UI/data contracts",
       "assignment": "AR-07 / PP-08"
@@ -215,14 +227,14 @@ The canonical assignment routes are in the structured metadata below (read manua
       "assignment": "MIT / PARENT"
     }
   ],
-  "inputs": "Workflow PP-01–08 and PP-R01–12, parent approval, current MA/AR/KG"
+  "inputs": "Workflow PP-01\u201308 and PP-R01\u201312, parent approval, current MA/AR/KG"
 }
 ```
 <!-- /docs-graph -->
 
 ## Shared authority
 
-[CA-04 Practice Architecture](../../practice/practice-architecture.md), [ENG-03 Practice Engine](../../practice/web-05-practice-engine.md), [Practice UI Design System / PL-01–10](../../ui/practice-ui-design-system.md), [Interactive Content Architecture](../../learning/interactive-content-architecture.md), [CA-06 version/i18n](../../architecture/content/versioning-i18n.md), [CA-07 publication](../../publication/content-publication.md), [CA-08 acceptance](../../architecture/content/validation-acceptance.md), [CP knowledge](../cp/knowledge-research-standard.md), [QP](../qp/README.md), [module delivery v2.0](../module-delivery/content-module-delivery-workflow-v2.0.md), [authoring guide](../content-authoring-guide.md), [MA](../../agents/multi-agent-execution-protocol.md), [AR](../../agents/role-framework.md), [KG](../../agents/knowledge-gap-protocol.md), [assignment contract](../../agents/task-assignment-contract.md).
+[CA-04 Practice Architecture](../../engineering/modules/practice/practice-architecture.md), [ENG-03 Practice Engine](../../engineering/modules/practice/practice-engine.md), [Practice UI Design System / PL-01–10](../../engineering/ui/design-system.md), [Interactive Content Architecture](../../engineering/modules/learning/interactive-content-architecture.md), [CA-06 version/i18n](../../engineering/modules/content/versioning-i18n.md), [CA-07 publication](../../publication/content-publication.md), [CA-08 acceptance](../../engineering/modules/content/validation-acceptance.md), [CP knowledge](../cp/knowledge-research-standard.md), [QP](../qp/README.md), [module delivery v2.0](../module-delivery/content-module-delivery-workflow-v2.0.md), [authoring guide](../content-authoring-guide.md), [MA](../../agents/multi-agent-execution-protocol.md), [AR](../../agents/role-framework.md), [KG](../../agents/knowledge-gap-protocol.md), [assignment contract](../../agents/task-assignment-contract.md).
 
 Actual approved technical contracts remain binding. Read only relevant documents by assignment/revision; no duplicate policy set, runtime taxonomy or separate worker pool.
 
