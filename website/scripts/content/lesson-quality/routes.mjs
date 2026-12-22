@@ -51,14 +51,13 @@ export function routesAt(reader, ref, { includeDrafts = true } = {}) {
 
 export function changedRouteUnits(previous, candidate) {
   const touched = new Set();
-  const normalize = (routes) =>
-    (routes ?? [])
-      .map(({ path }) => path)
-      .sort()
-      .join("|");
   for (const [key, routes] of candidate) {
-    if (previous.has(key) && normalize(previous.get(key)) !== normalize(routes))
-      touched.add(key);
+    if (!previous.has(key)) continue; // Newly authored units are admitted from source.
+    const prior = new Set(previous.get(key).map(({ path }) => path));
+    // Gaining a route or publishing to a new URL needs the actual lesson
+    // gate. Losing only an EN fallback to a new translation does not
+    // re-admit an unchanged historical VI source.
+    if (routes.some(({ path }) => !prior.has(path))) touched.add(key);
   }
   return touched;
 }

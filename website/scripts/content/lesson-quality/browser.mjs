@@ -85,6 +85,14 @@ async function proof(path) {
   return { file: basename(path), sha256: sha256(bytes) };
 }
 
+async function revealedFeedback(card) {
+  const parts = [];
+  for (const answer of await card.locator(":scope > :not(summary)").all()) {
+    if (await perceivable(answer)) parts.push(await answer.innerText());
+  }
+  return parts.join(" ").trim();
+}
+
 async function verifyDetails(item, context) {
   const { body, page, stem, mobile, noJs, url, route, rendered } = context;
   const card = body.locator("details").nth(item.ordinal);
@@ -93,10 +101,7 @@ async function verifyDetails(item, context) {
   assert.equal(await perceivable(summary), true);
   assert.equal(await card.getAttribute("open"), null);
   assert.equal(await card.isEnabled(), true);
-  const answer = card
-    .locator(":scope > :not(summary)")
-    .filter({ visible: true });
-  assert.equal(await answer.count(), 0);
+  assert.equal(await revealedFeedback(card), "");
   if (mobile) {
     await summary.tap();
   } else {
@@ -108,8 +113,11 @@ async function verifyDetails(item, context) {
     await page.keyboard.press("Enter");
   }
   assert.notEqual(await card.getAttribute("open"), null);
-  assert.ok(await answer.count());
-  assert.match((await answer.allTextContents()).join(" "), /\p{L}|\p{N}/u);
+  assert.match(
+    await revealedFeedback(card),
+    /\p{L}|\p{N}/u,
+    "Revealed feedback is visually hidden or absent.",
+  );
   await verifyRepresentations(
     body,
     rendered.representations.filter(
@@ -132,6 +140,11 @@ async function verifyDetails(item, context) {
   const noScriptCard = noScriptBody.locator("details").nth(item.ordinal);
   await noScriptCard.locator(":scope > summary").click();
   assert.notEqual(await noScriptCard.getAttribute("open"), null);
+  assert.match(
+    await revealedFeedback(noScriptCard),
+    /\p{L}|\p{N}/u,
+    "Revealed feedback is unavailable without JavaScript.",
+  );
   return proof(screenshot);
 }
 
@@ -303,6 +316,16 @@ export async function capture(url, report, output) {
             }
             if (interactions.length) {
               await page.reload();
+              for (const item of interactions.filter(
+                ({ kind, revealBy }) => kind === "details" && !revealBy?.length,
+              ))
+                assert.equal(
+                  await body
+                    .locator("details")
+                    .nth(item.ordinal)
+                    .getAttribute("open"),
+                  null,
+                );
               for (const { ordinal, kind, initial, revealBy } of resets) {
                 await revealAncestors(body, revealBy, mobile);
                 const widget = body
@@ -319,16 +342,6 @@ export async function capture(url, report, output) {
                   assert.equal(await slider.inputValue(), initial);
                 }
               }
-              for (const item of interactions.filter(
-                ({ kind, revealBy }) => kind === "details" && !revealBy?.length,
-              ))
-                assert.equal(
-                  await body
-                    .locator("details")
-                    .nth(item.ordinal)
-                    .getAttribute("open"),
-                  null,
-                );
             }
             if (!mobile && unit.summary) {
               const pdf = page.locator("lesson-pdf-download");
@@ -368,7 +381,7 @@ export async function capture(url, report, output) {
                 assert.equal(payload.status(), 200);
                 downloads.set(unit.summaryResource, {
                   result: "DOWNLOADED",
-                  file: save.slice(output.length + 1),
+                  file: basename(save),
                   sha256: sha256(bytes),
                   resourceSha256: sha256(await payload.body()),
                 });

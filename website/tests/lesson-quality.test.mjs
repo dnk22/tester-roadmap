@@ -5,7 +5,10 @@ import {
   readReceipts,
 } from "../scripts/content/lesson-quality/evidence.mjs";
 import { inspectLesson } from "../scripts/content/lesson-quality/inspect.mjs";
-import { changedRouteUnits } from "../scripts/content/lesson-quality/routes.mjs";
+import {
+  changedRouteUnits,
+  routesAt,
+} from "../scripts/content/lesson-quality/routes.mjs";
 import {
   readLesson,
   selectUnits,
@@ -27,8 +30,11 @@ const readFrom = (a, b) => ({
     [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(
       (p) => a[p] !== b[p],
     ),
-  paths: (ref) => Object.keys(ref === "old" ? a : b),
-  read: (ref, key) => (ref === "old" ? a : b)[key],
+  paths: (ref, ...paths) =>
+    Object.keys(ref === "old" || ref === "a".repeat(40) ? a : b).filter(
+      (path) => !paths.length || paths.some((dir) => path.startsWith(dir)),
+    ),
+  read: (ref, key) => (ref === "old" || ref === "a".repeat(40) ? a : b)[key],
 });
 
 test("real lesson body accepts a minimal useful native table and closed disclosure; no React quota", () => {
@@ -417,6 +423,22 @@ test("published evidence requires actual intact PDF and screenshot entries, corr
           ...route,
           browser: route.browser.map((observation) => ({
             ...observation,
+            fullPage: { file: "nonexistent.png" },
+            interactions: [{ ...interaction, capture: {}, result: "PASS" }],
+          })),
+        },
+      ],
+    }),
+    false,
+  );
+  assert.equal(
+    check({
+      ...artifactUnit,
+      rendered: [
+        {
+          ...route,
+          browser: route.browser.map((observation) => ({
+            ...observation,
             outcome: "FAIL",
           })),
         },
@@ -572,4 +594,93 @@ test("browser evidence ordinals preserve exact underlying DOM nodes across ignor
   );
   assert.equal(result.representations[0].ordinal, 1);
   assert.equal(result.interactions[0].ordinal, 1);
+});
+
+test("new authored EN translation takes over fallback without re-admitting untouched historical VI source", () => {
+  const doc = (fields) =>
+    "---\n" +
+    Object.entries(fields)
+      .map(([key, value]) => key + ": " + JSON.stringify(value))
+      .join("\n") +
+    "\n---\n\n";
+  const base = "a".repeat(40);
+  const candidate = "b".repeat(40);
+  const common = {
+    title: "Technical fixture",
+    description: "Technical test data only.",
+    status: "published",
+    order: 1,
+  };
+  const dir = "website/src/content/docs/learn/";
+  const original = {
+    "website/src/content/assessments/fixture-lesson.json": JSON.stringify({
+      purpose: "LESSON_QUIZ",
+      lessonId: "stable",
+      version: 1,
+      count: 1,
+    }),
+    "website/src/content/assessments/fixture-module.json": JSON.stringify({
+      purpose: "MODULE_QUIZ",
+      moduleId: "fixture-module",
+      version: 1,
+      count: 1,
+    }),
+    [dir + "_domain.md"]: doc({
+      ...common,
+      kind: "domain",
+      id: "fixture-domain",
+      slug: "fixtures",
+      group: "foundational-knowledge",
+    }),
+    [dir + "_module.md"]: doc({
+      ...common,
+      kind: "module",
+      id: "fixture-module",
+      slug: "example",
+      domainId: "fixture-domain",
+    }),
+    [lessonPath]:
+      doc({
+        ...common,
+        kind: "lesson",
+        id: "stable",
+        slug: "historical",
+        moduleId: "fixture-module",
+        version: 1,
+      }) + "Legacy VI prose; not re-admitted.",
+  };
+  const translation = lessonPath.replace(".mdx", "-english.mdx");
+  const updated = {
+    ...original,
+    [translation]:
+      doc({
+        ...common,
+        kind: "lesson",
+        locale: "en",
+        translatedFromVersion: 1,
+        id: "stable",
+        slug: "historical",
+        moduleId: "fixture-module",
+        version: 1,
+      }) + "New English source.",
+  };
+  const reader = readFrom(original, updated);
+  const prior = routesAt(reader, base);
+  const next = routesAt(reader, candidate);
+  assert.equal(prior.get("stable:vi").length, 2);
+  assert.deepEqual(
+    next.get("stable:vi").map(({ path }) => path),
+    ["/learn/fixtures/example/historical/"],
+  );
+  assert.deepEqual(
+    next.get("stable:en").map(({ path }) => path),
+    ["/en/learn/fixtures/example/historical/"],
+  );
+  const selected = selectUnits(reader, base, candidate, {
+    routeChanges: changedRouteUnits(prior, next),
+  });
+  assert.deepEqual(
+    selected.map(({ key }) => key),
+    ["stable:en"],
+  );
 });

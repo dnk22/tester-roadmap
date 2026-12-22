@@ -68,7 +68,11 @@ Một đơn đã bàn giao vừa đổi địa chỉ nhận. Hãy dự đoán n�
 
 So sánh bằng chứng ở từng lần thay đổi trạng thái trước khi kết luận.
 
-<InteractiveBlock locale="vi" definition={{id:"proof",engineKey:"step-flow",engineVersion:1,config:{title:"Theo dõi bản ghi",steps:[{title:"Ghi mã đơn",description:"Đối chiếu mã đơn A17 trong log."},{title:"Ghi trạng thái",description:"Log xác nhận đơn A17 đã được bàn giao."}]}}} />
+<details>
+  <summary>Dự đoán bằng chứng lần kiểm tra tiếp theo</summary>
+  <p>Dùng mã đơn để đối chiếu với log giao vận.</p>
+  <InteractiveBlock locale="vi" definition={{id:"proof",engineKey:"step-flow",engineVersion:1,config:{title:"Theo dõi bản ghi",steps:[{title:"Ghi mã đơn",description:"Đối chiếu mã đơn A17 trong log."},{title:"Ghi trạng thái",description:"Log xác nhận đơn A17 đã được bàn giao."}]}}} />
+</details>
 
 <InteractiveBlock locale="vi" definition={{id:"memory",engineKey:"range-simulator",engineVersion:1,config:{title:"Đối chiếu dung lượng",capacityGiB:8,maxDemandGiB:16,initialDemandGiB:4}}} />`,
   );
@@ -96,6 +100,24 @@ So sánh bằng chứng ở từng lần thay đổi trạng thái trước khi 
       header
         .replace('status: "archived"', 'status: "draft"')
         .replace('slug: "historical"', 'slug: "concealed"'),
+  );
+  const reply = "src/content/docs/learn/_reply-hidden.mdx";
+  await writeFile(join(site, reply), bad.lesson.source);
+  const hiddenAnswer = await body(
+    reply,
+    `
+<style>{".cpqg-hidden-answer { opacity: 0; }"}</style>
+
+## Không thể đọc phản hồi
+
+<table><thead><tr><th>Bằng chứng</th><th>Dự đoán</th></tr></thead><tbody><tr><td>Biên bản bàn giao</td><td>Hủy không khả dụng</td></tr></tbody></table>
+
+<details><summary>Đối chiếu hành động</summary><p className="cpqg-hidden-answer">Không thể hủy sau khi bàn giao cho đơn vị vận chuyển.</p></details>`,
+    (header) =>
+      header
+        .replace('id: "stable-draft"', 'id: "stable-hidden-answer"')
+        .replace('slug: "unreleased"', 'slug: "occluded-answer"')
+        .replace("order: 3", "order: 5"),
   );
   // A real canonical Summary exercises the existing lazy PDF download.
   for (const [unit, slug] of [
@@ -145,6 +167,7 @@ version: 1
     [live, interactive],
     [bad, chapter + "unreleased/"],
     [concealed, chapter + "concealed/"],
+    [hiddenAnswer, chapter + "occluded-answer/"],
   ]) {
     report.units.push(
       await inspectUnit(
@@ -158,7 +181,8 @@ version: 1
       ),
     );
   }
-  const [valid, allowedIslands, invalid, hidden] = report.units;
+  const [valid, allowedIslands, invalid, hidden, invisibleFeedback] =
+    report.units;
   assert.deepEqual(valid.issues, []);
   assert.deepEqual(allowedIslands.issues, []);
   assert.ok(
@@ -176,7 +200,11 @@ version: 1
   );
   assert.ok(
     allowedIslands.rendered.every(
-      ({ interactions }) => interactions.length === 2,
+      ({ interactions }) =>
+        interactions.length === 3 &&
+        interactions.some(
+          ({ kind, revealBy }) => kind === "StepFlow" && revealBy.length === 1,
+        ),
     ),
   );
   if (!process.argv.includes("--static-only")) {
@@ -184,7 +212,7 @@ version: 1
     server = preview.server;
     await capture(
       preview.url,
-      { units: [valid, allowedIslands, hidden] },
+      { units: [valid, allowedIslands, hidden, invisibleFeedback] },
       output,
     );
     assert.ok(
@@ -194,6 +222,16 @@ version: 1
           browser.every(
             ({ outcome, error }) =>
               outcome === "FAIL" && /not perceivable/u.test(error),
+          ),
+      ),
+    );
+    assert.ok(
+      invisibleFeedback.rendered.every(
+        ({ browser }) =>
+          browser.length === 2 &&
+          browser.every(
+            ({ outcome, error }) =>
+              outcome === "FAIL" && /feedback is visually hidden/u.test(error),
           ),
       ),
     );
@@ -214,6 +252,10 @@ version: 1
       { sourceHead: candidate, product, units: [valid] },
       (filename) => readFileSync(join(output, filename)),
     );
+    // The fixture intentionally supplies a trailing slash in output; receipt
+    // names must still be exact archive basenames, not path-string offsets.
+    assert.equal(valid.pdf.file, "stable-first-vi-0.pdf");
+    assert.ok((await readFile(join(output, valid.pdf.file))).length > 0);
     const prior = {
       unit: good.key,
       mode: good.mode,
@@ -245,37 +287,41 @@ version: 1
         ]),
       ),
     };
-    const decision = (
+    const decision = async (
       receipt,
       artifact = manifest,
       reader = { commit: () => candidate, product: () => product },
-    ) =>
-      evaluateUnit({
+    ) => {
+      const inspected = structuredClone(valid);
+      const result = await evaluateUnit({
         unit: good,
-        inspected: structuredClone(valid),
+        inspected,
         fingerprint: product,
         receipt,
         reader,
         candidate,
         getArtifact: async () => artifact,
       });
-    assert.equal(await decision(prior), "MACHINE_PASS");
-    assert.equal(await decision(undefined), "FAIL");
-    assert.equal(await decision({ ...prior, source: "stale" }), "FAIL");
+      return { result, issues: inspected.issues };
+    };
+    const accepted = await decision(prior);
+    report.syntheticEvaluationIssues = accepted.issues;
+    assert.equal(accepted.result, "MACHINE_PASS", accepted.issues.join("\n"));
+    assert.equal((await decision(undefined)).result, "FAIL");
     assert.equal(
-      await decision(prior, { ...manifest, verifiedFiles: {} }),
+      (await decision({ ...prior, source: "stale" })).result,
       "FAIL",
     );
     assert.equal(
-      await decision(prior, manifest, {
-        commit: () => {
-          throw new Error(
-            "Equivalent squash commits do not retain PR ancestry.",
-          );
-        },
-      }),
-      "MACHINE_PASS",
+      (await decision(prior, { ...manifest, verifiedFiles: {} })).result,
+      "FAIL",
     );
+    const squashed = await decision(prior, manifest, {
+      commit: () => {
+        throw new Error("Equivalent squash commits do not retain PR ancestry.");
+      },
+    });
+    assert.equal(squashed.result, "MACHINE_PASS", squashed.issues.join("\n"));
     report.result = "BROWSER_AND_MACHINE_PIPELINE_PASS";
     report.enforcement = {
       valid: "MACHINE_PASS",

@@ -211,7 +211,13 @@ export function matchesArtifact(
     restricted ? entry.keyHash === sha256(unit.key) : entry.key === unit.key,
   );
   const present = (proof) =>
-    proof && manifest.verifiedFiles?.[proof.file] === proof.sha256;
+    proof &&
+    typeof proof.file === "string" &&
+    /^[a-z0-9._-]+\.(?:png|pdf)$/u.test(proof.file) &&
+    typeof proof.sha256 === "string" &&
+    /^[a-f0-9]{64}$/u.test(proof.sha256) &&
+    Object.hasOwn(manifest.verifiedFiles ?? {}, proof.file) &&
+    manifest.verifiedFiles[proof.file] === proof.sha256;
   function tested(evidence, interactions) {
     if (evidence.browser?.length !== 2) return false;
     return [
