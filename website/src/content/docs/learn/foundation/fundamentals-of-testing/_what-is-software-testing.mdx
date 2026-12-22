@@ -79,12 +79,16 @@ Mục tiêu thay đổi theo việc đội cần quyết định. Có lúc cần
 
 **Verification (xác minh theo yêu cầu đã quy định)** hỏi đối tượng có phù hợp với điều đã được đặc tả không. **Validation (đánh giá sự phù hợp với nhu cầu sử dụng)** hỏi đối tượng có đáp ứng nhu cầu của người dùng hoặc các bên liên quan trong bối cảnh dự kiến không. Để biết đang trả lời câu nào, hãy nhìn vào căn cứ bạn đem ra so.
 
+### Quy tắc về thời hạn hủy
+
 Đây là hồ sơ giả lập trên **build BAN-12**. `CAN-v1` là tiêu chí chấp nhận (acceptance criterion, AC) đã thống nhất cho thao tác hủy. Tạo hai đơn tương đương lúc **10:00**; cả hai vẫn chưa bàn giao khi thử. Đọc hai hàng theo chiều: câu hỏi và căn cứ, rồi đến cách thu bằng chứng và quan sát.
 
 | Câu hỏi và căn cứ                                                                                        | Cách thu bằng chứng                                                                                               | Quan sát                                                                  |
 | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | **Khách có hủy đúng thời hạn?** CAN-v1 cho hủy đơn chưa bàn giao trong vòng 30 phút kể từ lúc tạo đơn.   | Thử hủy đơn thứ nhất lúc **10:10** (+10 phút) và đơn thứ hai lúc **10:35** (+35 phút).                            | Ứng dụng chấp nhận lượt 10:10, từ chối lượt 10:35.                        |
 | **Quầy có biết đơn đã hủy trước lúc in?** Nhân viên cần thấy trạng thái hủy trước khi in phiếu đóng gói. | Dùng lượt hủy thành công 10:10; quan sát màn hình quầy khi nhân viên chuẩn bị in như trong công việc thường ngày. | Nhân viên không thấy trạng thái hủy trước lúc in và vẫn in được phiếu cũ. |
+
+### Ghi hai kết luận thay vì một dòng “hủy đơn đạt”
 
 **Viết lời bàn giao trước khi đối chiếu.** Hãy viết hai dòng để người phụ trách đọc: dòng nào so với CAN-v1, dòng nào so với nhu cầu của quầy? Mỗi dòng ghi kết quả và dẫn đúng quan sát. Nếu còn thời gian cho một lượt ở đúng **30:00** kể từ lúc tạo đơn, bạn cần làm rõ điều gì trước khi chạy?
 
@@ -102,7 +106,11 @@ Chưa có bằng chứng cho đơn đã bàn giao. Với đúng 30:00, hỏi ng�
 
 **Phạm vi** cho biết điều gì nằm trong đợt kiểm. **Độ bao phủ (coverage)** cho biết đã đánh giá đến đâu so với những tình huống hoặc hạng mục cần xét. Khoanh “hủy đơn” trong phạm vi không tạo ra bằng chứng. Nếu đội cần kiểm cả trường hợp còn hạn và quá hạn, lượt 10:10 một mình không đáp ứng mục tiêu; lượt 10:35 bổ sung đúng phía còn thiếu, nhưng không lấp khoảng trống đúng mốc.
 
-Cách kiểm không quyết định tên hai mục đích. Chạy BAN-12 để so với CAN-v1 là verification bằng kiểm thử động. Khi chưa có bản chạy, quầy có thể cùng xem thiết kế để tìm nơi báo trạng thái trước khi in. Nếu không có, review góp bằng chứng về mức độ phù hợp của **thiết kế** với cách sử dụng; chưa nói phần mềm khi chạy sẽ làm gì. Một lượt quan sát có thể phục vụ cả hai mục đích nếu mỗi kết luận có căn cứ riêng. Chức danh, thời điểm và chữ ký duyệt không thay cho căn cứ đó.
+Cách kiểm không quyết định tên hai mục đích. Chạy BAN-12 để so với CAN-v1 là verification bằng kiểm thử động.
+
+### Nhu cầu của quầy đóng gói
+
+Khi chưa có bản chạy, quầy có thể cùng xem thiết kế để tìm nơi báo trạng thái trước khi in. Nếu không có, review góp bằng chứng về mức độ phù hợp của **thiết kế** với cách sử dụng; chưa nói phần mềm khi chạy sẽ làm gì. Một lượt quan sát có thể phục vụ cả hai mục đích nếu mỗi kết luận có căn cứ riêng. Chức danh, thời điểm và chữ ký duyệt không thay cho căn cứ đó.
 
 ## Từ phát hiện đến quyết định
 

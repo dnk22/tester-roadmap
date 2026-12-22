@@ -65,9 +65,11 @@ Trong bảng, mũi tên chỉ **đầu ra mà việc sau dùng**, không ấn đ
 
 **Theo dõi và điều chỉnh phủ lên các nhánh.** So tình hình thực tế với kế hoạch ở lúc có thông tin mới; nếu lệch, chọn việc cần đổi. Dữ liệu chưa sẵn có thể làm đổi thứ tự chạy mà không phải viết lại mọi ca. Nếu phát hiện kỳ vọng chưa có căn cứ, có thể quay lại làm rõ yêu cầu thay vì cố cho ca đi tiếp.
 
-### Chọn đích rồi làm rõ điều cần kiểm
+### Lập kế hoạch: bằng chứng nào cần có ở mốc này?
 
 **Test planning** (lập kế hoạch kiểm thử) chọn mục tiêu, phạm vi và cách tiếp cận trong điều kiện có thật.
+
+### Ba quyết định trước nút Chạy
 
 **Test analysis** (phân tích kiểm thử) hỏi “Kiểm điều gì?”.
 
@@ -80,7 +82,7 @@ Với một phiên trên môi trường đã thống nhất, đội tập trung 
 
 </details>
 
-### Biến điều cần kiểm thành việc có thể chạy
+#### Biến điều cần kiểm thành việc có thể chạy
 
 **Test design** (thiết kế kiểm thử) hỏi “Kiểm bằng cách nào?”.
 
@@ -94,6 +96,8 @@ Với một phiên trên môi trường đã thống nhất, đội tập trung 
 Đội nạp giỏ và G10, xác nhận môi trường chạy B24, sắp thứ tự ca và chuẩn bị trình tự mở giỏ, áp mã, ghi tổng, đặt lại giỏ cho lượt sau. Giỏ và G10 đã sẵn; chưa có mã hết hạn. Đây là tình trạng chuẩn bị, không phải kết quả của hai ca.
 
 </details>
+
+## Kế hoạch gặp dữ liệu chưa sẵn
 
 ### Dừng một nhịp: chỗ nào cần quay lại?
 
@@ -130,6 +134,8 @@ Quay lại **phân tích** căn cứ đã đổi và xem điều kiện nào b�
 | AC-02, mã hết hạn       | 200.000 ₫ |  Không có | Chưa chạy: thiếu dữ liệu |
 
 Thực thi có thể thủ công, theo cặp hoặc tự động. Cách chạy nào cũng cần để người đọc biết phép kiểm nào đã được thực hiện thật, trên bản nào và đang so với quy tắc nào.
+
+### Lời bàn giao để người sau biết làm gì
 
 **Test completion** (hoàn tất kiểm thử) tổng hợp ở một mốc. Đội báo sai lệch G10 để điều tra, nêu rõ chưa có bằng chứng về mã hết hạn và giao việc chuẩn bị dữ liệu để chạy bù. Lưu ca có thể dùng lại và hồ sơ v1; trả môi trường về trạng thái đã thống nhất nếu cần. Bài học cho phiên sau là xác nhận trước cả hai trạng thái mã. Hoàn tất phiên không đồng nghĩa giải hết rủi ro hay phê duyệt phát hành.
 
