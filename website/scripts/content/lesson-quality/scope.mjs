@@ -1,12 +1,24 @@
 import { parseFrontmatter } from "@astrojs/markdown-remark";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { createRequire } from "node:module";
 import { posix } from "node:path";
+import { pathToFileURL } from "node:url";
+import { parseFragment } from "parse5";
+import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
-import ts from "typescript";
 import { unified } from "unified";
 
-const markdown = unified().use(remarkParse);
+const markdown = unified().use(remarkParse).use(remarkGfm);
+// Resolve the locked compiler through the Astro remark renderer that owns
+// it, not through a hoisted package name. Only parse; never run author MDX.
+const astroRemark = createRequire(
+  import.meta.resolve("@astrojs/markdown-remark"),
+);
+const { createProcessor } = await import(
+  pathToFileURL(astroRemark.resolve("@mdx-js/mdx")).href
+);
+const mdx = createProcessor({ format: "mdx", remarkPlugins: [remarkGfm] });
 const lessonRoot = "website/src/content/docs/learn/";
 const summaryRoot = "website/src/content/summaries/";
 export const productPaths = [
@@ -152,92 +164,113 @@ function inventory(reader, ref) {
   return { lessons, summaries };
 }
 
-function figureImageSources(markup) {
-  if (!markup.includes("<Figure") || markup.trimStart().startsWith("<!--"))
-    return [];
-  // Parse supported JSX without evaluating author code. Quoted captions and
-  // other components' src fields do not become Figure image references.
-  const ast = ts.createSourceFile(
-    "lesson-figure.tsx",
-    `<>${markup}</>`,
-    ts.ScriptTarget.Latest,
-    false,
-    ts.ScriptKind.TSX,
-  );
-  const sources = [];
+function htmlImageSources(value, urls) {
   function visit(node) {
-    if (
-      (ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) &&
-      ts.isIdentifier(node.tagName) &&
-      node.tagName.text === "Figure"
-    ) {
-      const image = node.attributes.properties.findLast(
-        (prop) =>
-          ts.isJsxAttribute(prop) &&
-          ts.isIdentifier(prop.name) &&
-          prop.name.text === "image",
-      );
-      const expression =
-        image?.initializer &&
-        ts.isJsxExpression(image.initializer) &&
-        image.initializer.expression;
-      if (expression && ts.isObjectLiteralExpression(expression)) {
-        const src = expression.properties.findLast(
-          (prop) =>
-            ts.isPropertyAssignment(prop) &&
-            (ts.isIdentifier(prop.name) || ts.isStringLiteral(prop.name)) &&
-            prop.name.text === "src",
-        );
-        if (src && ts.isStringLiteral(src.initializer))
-          sources.push(src.initializer.text);
-      }
+    if (node.tagName === "img") {
+      const src = node.attrs?.find(({ name }) => name === "src")?.value;
+      if (src) urls.add(src);
     }
-    ts.forEachChild(node, visit);
+    node.childNodes?.forEach(visit);
   }
-  visit(ast);
-  return sources;
+  visit(parseFragment(value));
 }
 
-function authoredImages(body) {
-  const urls = [];
+function literal(node) {
+  if (node?.type === "Literal" && typeof node.value === "string")
+    return node.value;
+  if (node?.type === "TemplateLiteral" && !node.expressions.length)
+    return node.quasis[0]?.value.cooked;
+}
+
+function jsxAttribute(element, name) {
+  for (const attribute of [...element.attributes].reverse()) {
+    if (attribute.type === "mdxJsxExpressionAttribute") return;
+    if (attribute.name !== name) continue;
+    if (typeof attribute.value === "string")
+      return { type: "Literal", value: attribute.value };
+    return attribute.value?.data?.estree?.body?.[0]?.expression;
+  }
+}
+
+function objectProperty(object, name) {
+  if (object?.type !== "ObjectExpression") return;
+  for (const property of [...object.properties].reverse()) {
+    if (property.type !== "Property") return;
+    const key = property.computed
+      ? literal(property.key)
+      : (property.key.name ?? literal(property.key));
+    if (key === name) return property.value;
+    if (key === undefined) return;
+  }
+}
+
+function assetSource(expression, imports) {
+  const value = literal(expression);
+  if (value !== undefined && value !== null) return value;
+  if (expression?.type === "Identifier") return imports.get(expression.name);
+  if (
+    expression?.type === "MemberExpression" &&
+    expression.object.type === "Identifier" &&
+    (expression.computed
+      ? literal(expression.property)
+      : expression.property.name) === "src"
+  )
+    return imports.get(expression.object.name);
+}
+
+function authoredAssetSources(lesson) {
+  const urls = new Set();
   const definitions = new Map();
+  const imports = new Map();
   const imageLabels = new Set();
+  const elements = [];
   function visit(node) {
-    if (node.type === "image") urls.push(node.url);
-    if (node.type === "html") urls.push(...figureImageSources(node.value));
+    if (node.type === "image") urls.add(node.url);
     if (node.type === "imageReference") imageLabels.add(node.identifier);
     if (node.type === "definition" && !definitions.has(node.identifier))
       definitions.set(node.identifier, node.url);
+    if (node.type === "html") htmlImageSources(node.value, urls);
+    if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement")
+      elements.push(node);
+    if (node.type === "mdxjsEsm") {
+      for (const declaration of node.data.estree.body) {
+        if (declaration.type !== "ImportDeclaration") continue;
+        for (const specifier of declaration.specifiers)
+          imports.set(specifier.local.name, declaration.source.value);
+      }
+    }
+    // Comments and fenced/inline examples are not rendered children.
     node.children?.forEach(visit);
   }
-  if (body.includes("![") || body.includes("<Figure"))
-    visit(markdown.parse(body));
+  const parser = lesson.path.endsWith(".mdx") ? mdx : markdown;
+  try {
+    visit(parser.parse(lesson.body));
+  } catch (cause) {
+    throw new Error(
+      `Cannot parse authored asset dependencies in ${lesson.path}.`,
+      { cause },
+    );
+  }
   for (const label of imageLabels)
-    if (definitions.has(label)) urls.push(definitions.get(label));
+    if (definitions.has(label)) urls.add(definitions.get(label));
+  for (const element of elements) {
+    let expression;
+    if (element.name === "Figure")
+      expression = objectProperty(jsxAttribute(element, "image"), "src");
+    else if (element.name === "img") expression = jsxAttribute(element, "src");
+    else continue;
+    const src = assetSource(expression, imports);
+    if (src) urls.add(src);
+  }
   return urls;
 }
 
-function changedReferences(lesson, changedPaths) {
-  if (!lesson) return false;
-  // Resolve actual Markdown image nodes/definitions, plus authored MDX
-  // asset imports and literal img/Figure sources. An unused/link-only reference
-  // definition is not a teaching asset.
-  const references = [
-    ...authoredImages(lesson.body),
-    ...Array.from(
-      lesson.body.matchAll(
-        /^\s*import[^\r\n]+?\sfrom\s*["']([^"'\r\n]+)["']/gmu,
-      ),
-      ([, path]) => path,
-    ),
-    ...Array.from(
-      lesson.body.matchAll(/<img\b[^<>]*?\ssrc\s*=\s*["']([^"'<>]+)["']/giu),
-      ([, path]) => path,
-    ),
-  ];
-  return references.some((reference) => {
+function changedReferences(lesson, assets) {
+  if (!lesson || !assets.size) return false;
+  // Unused imports, definitions and links are not emitted teaching images.
+  for (const reference of authoredAssetSources(lesson)) {
     const raw = reference.split(/[?#]/u, 1)[0];
-    if (!raw || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/iu.test(raw)) return false;
+    if (!raw || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/iu.test(raw)) continue;
     let target;
     try {
       target = decodeURIComponent(raw);
@@ -247,10 +280,9 @@ function changedReferences(lesson, changedPaths) {
     const path = target.startsWith("/")
       ? `website/public${target}`
       : posix.normalize(posix.join(posix.dirname(lesson.path), target));
-    return (
-      changedPaths.has(path) && !/\.(?:[mc]?[jt]sx?|astro|css)$/u.test(path)
-    );
-  });
+    if (assets.has(path)) return true;
+  }
+  return false;
 }
 
 function chooseBoundSummary(summaries, key, lesson) {
@@ -278,6 +310,14 @@ export function selectUnits(
     )
   )
     return [];
+  const assets = new Set(
+    [...changed].filter(
+      (path) =>
+        (path.startsWith("website/src/") ||
+          path.startsWith("website/public/")) &&
+        !/\.(?:[mc]?[jt]sx?|astro|css|mdx?)$/u.test(path),
+    ),
+  );
   const previous = inventory(reader, base);
   const current = inventory(reader, ref);
   const selected = new Map();
@@ -293,8 +333,8 @@ export function selectUnits(
       prior.path !== lesson.path ||
       prior.teaching !== lesson.teaching ||
       routeChanges.has(key) ||
-      changedReferences(lesson, changed) ||
-      (prior && changedReferences(prior, changed))
+      changedReferences(lesson, assets) ||
+      (prior && changedReferences(prior, assets))
     ) {
       selected.set(key, { lesson, mode: "lesson" });
     }
@@ -323,8 +363,8 @@ export function selectUnits(
       if (
         prior?.path === summary?.path &&
         prior?.digest === summary?.digest &&
-        !changedReferences(summary, changed) &&
-        !changedReferences(prior, changed)
+        !changedReferences(summary, assets) &&
+        !changedReferences(prior, assets)
       )
         continue;
       const lesson = current.lessons.get(key);
@@ -353,8 +393,8 @@ export function selectUnits(
       if (
         before?.path !== after?.path ||
         before?.digest !== after?.digest ||
-        changedReferences(before, changed) ||
-        changedReferences(after, changed)
+        changedReferences(before, assets) ||
+        changedReferences(after, assets)
       )
         selected.set(key, { lesson, mode: "summary" });
     }

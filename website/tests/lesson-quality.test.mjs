@@ -824,8 +824,72 @@ test("changing a tracked public image used by the supported literal Figure prop 
     `<Figure caption='image={{src:"/diagrams/handoff.svg"}}' />`,
     "`" + literal + "`",
     "```mdx\n" + literal + "\n```",
-    "<!-- " + literal + " -->",
+    "{/* " + literal + " */}",
+    "{/*\n" + literal + "\n*/}",
+    "Before {/* " + literal + " */} after.",
     "[Non-image reference][handoff]\n\n[handoff]: /diagrams/handoff.svg",
   ])
     assert.deepEqual(select(body), []);
+});
+
+test("only actually used MDX image imports read tracked asset dependencies", () => {
+  const asset = "website/src/content/docs/learn/diagrams/imported.svg";
+  const esm = 'import actual from "./diagrams/imported.svg?url";';
+  const figure =
+    '<Figure image={{src: actual, width:640, height:320, alt:"Imported flow"}} />';
+  const changed = (body) => {
+    const base = { [lessonPath]: source(body), [asset]: "unchanged source" };
+    return selectUnits(
+      readFrom(base, { ...base, [asset]: "asset only" }),
+      "old",
+      "new",
+    );
+  };
+  for (const use of [
+    figure,
+    figure.replace("src: actual", "src: actual.src"),
+    '<img src={actual} alt="Imported flow" />',
+    '<img src={actual["src"]} alt="Imported flow" />',
+  ])
+    assert.deepEqual(
+      changed(esm + "\n\n" + use).map(({ key }) => key),
+      ["stable:vi"],
+    );
+
+  for (const body of [
+    esm + "\n\nAn unused import does not affect the learner.",
+    esm + "\n\n{/* " + figure + " */}",
+    esm + "\n\n{/*\n" + figure + "\n*/}",
+    esm + "\n\n`" + figure + "`",
+    esm + "\n\n```mdx\n" + figure + "\n```",
+    "```mdx\n" + esm + "\n" + figure + "\n```",
+  ])
+    assert.deepEqual(changed(body), []);
+});
+
+test("native Markdown and MDX collect emitted image sources rather than comments, code or unlinked assets", () => {
+  const asset = "website/public/diagrams/handoff.svg";
+  const select = (path, body) => {
+    const old = { [path]: source(body), [asset]: "old" };
+    return selectUnits(
+      readFrom(old, { ...old, [asset]: "new" }),
+      "old",
+      "new",
+    ).map(({ key }) => key);
+  };
+  const html = '<img src="/diagrams/handoff.svg" alt="Handoff" />';
+  const lessonMd = lessonPath.replace(".mdx", ".md");
+  assert.deepEqual(select(lessonPath, html), ["stable:vi"]);
+  assert.deepEqual(select(lessonMd, html), ["stable:vi"]);
+  assert.deepEqual(
+    select(lessonMd, "![Diagram][handoff]\n\n[handoff]: /diagrams/handoff.svg"),
+    ["stable:vi"],
+  );
+  assert.deepEqual(select(lessonMd, "<!-- " + html + " -->"), []);
+  assert.deepEqual(select(lessonMd, "`" + html + "`"), []);
+  assert.deepEqual(select(lessonPath, "{/*\n" + html + "\n*/}"), []);
+  assert.deepEqual(
+    select(lessonPath, "![Another image](/diagrams/unrelated.svg)"),
+    [],
+  );
 });
