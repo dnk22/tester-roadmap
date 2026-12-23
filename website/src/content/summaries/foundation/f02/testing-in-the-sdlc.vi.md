@@ -19,10 +19,10 @@ _Software Development Life Cycle_ (SDLC, vòng đời phát triển phần mềm
 
 Ví dụ giả lập: khách gửi yêu cầu lúc **14:06**, được xác nhận lúc **14:08**. Câu nháp “giữ 30 phút” chưa nói mốc đủ 30 phút là 14:36 hay 14:38. Quy tắc **EC-01 v2** chốt tính từ xác nhận, **hết hạn ngay lúc 14:38**, chỗ chưa dùng trả về kho. Mỗi lượt bắt đầu độc lập với một chỗ giữ và **0** chỗ khả dụng.
 
-| Mốc thử | Mong đợi                                         | Quan sát đã biết                                                                   |
-| ------- | ------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| 14:37   | Chỗ giữ còn hiệu lực, vẫn cho nhận.              | Không có kết quả được cung cấp.                                                    |
-| 14:38   | Báo hết hạn, không cho nhận; chỗ khả dụng 0 → 1. | Bản T31 vẫn cho nhận, chỗ khả dụng vẫn 0. Không phù hợp v2; chưa biết nguyên nhân. |
+| Mốc thử | Mong đợi                                                      | Quan sát đã biết                                                                   |
+| ------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 14:37   | Chỗ giữ còn hiệu lực, vẫn cho nhận.                           | Không có kết quả được cung cấp.                                                    |
+| 14:38   | Báo hết hạn, không cho nhận; số chỗ khả dụng tăng từ 0 lên 1. | Bản T31 vẫn cho nhận, chỗ khả dụng vẫn 0. Không phù hợp v2; chưa biết nguyên nhân. |
 
 Đội theo mốc soát nháp, ghi kỳ vọng rồi chờ bản tích hợp để kiểm cả phản hồi và kho. Đội tăng dần có thể kiểm tạo và hết hạn ở đợt 1 trong phạm vi bản có; đợt 2 thêm hủy thì kiểm lại phần hết hạn bị liên đới và xem một chỗ có bị trả hai lần không.
 
