@@ -12,7 +12,7 @@
 
 ## Standing rules
 
-- CP-R06 Choose representation per concept: prose, definition, example, code, table, diagram, comparison, scenario, simulation etc. Interleave explanation and examples naturally. Scoped CP-QG03/04 minima do not mandate a component type, inventory or React.
+- CP-R06 Follow [Representation by Learning Intent](instructional-design.md#concept-level-instructional-design--representation-by-learning-intent) for each Knowledge Unit; choose one or more complementary representations, including concise prose alone when sufficient. Interleave explanation and examples naturally. Scoped CP-QG03/04 minima do not mandate a component type, inventory or React.
 - CP-R07 Prefer native semantic Markdown and existing typed shared components, Starlight highlighting/copy, approved tokens and gallery. No duplicate presentation, per-lesson CSS, raw HTML workaround, decorative visual quota or custom unregistered runtime.
 - CP-R08 Component Library evolves on demonstrated reusable semantic needs, not arbitrary styling. Check existing contract/variants first; propose reusable abstraction with expected consumers, API/slots, design tokens, accessibility, responsive/theme/locale, gallery, compatibility and tests. A one-off conceptual diagram may be a local Figure asset. New reusable component or material shared change requires PO/Architect approval and separately admitted scope unless already explicitly authorized. Do not implement proposal in content-only PR.
 
@@ -26,6 +26,29 @@
 In the existing presentation decisions, explicitly consider each material relationship, multi-step process, comparison, state transition or learner-facing tool action. Choose the clearest representation for the objective: e.g. architecture/sequence diagram for interactions, ERD/table with representative records for data relationships, timeline/state diagram for lifecycle, branch/commit graph for history, annotated sanitized screenshot or faithful illustrative UI for tool navigation, paired request/response or code blocks for data exchange. These are examples, not quotas or compulsory component types. Individual concepts may remain prose when no other format materially improves understanding, provided the lesson meets CP-QG03. A material process, model, comparison, example or tool action left exclusively in prose when a better representation would help a novice reconstruct it is a hard failure. Do not add decorative images or force novelty.
 
 Use actual existing component/gallery contracts, safe local original assets and approved semantic Markdown. Place visuals where the knowledge is taught, label arrows/actors/states and conditions accurately, explain what to read or compare, identify simplified diagrams/synthetic screenshots, provide accessible alternatives and verify readability. A screenshot without explanation or a diagram without meaningful relationships is not evidence of comprehension. Preserve mobile/light/dark readability and copyright/data safeguards. No per-lesson CSS, unsupported raw HTML, new renderer/engine or live external tool requirement. Existing accepted native semantic patterns remain available. Escalate a genuine component gap under CP-06; use a valid existing representation when feasible. CP-07 must implement the planned teaching, not merely satisfy the outer lesson shell. Reconcile Summary/MDX when representational choices change meaning or essential evidence.
+
+## Visual production and representation choices — CP-05
+
+AR-04 transforms the reviewed semantic payload into the actual learner-facing representation at the point of instruction. For each KU, refine the planned choice and placement, paying attention to the whole reading flow. If a clearer teaching method changes the reviewed learning intent, content, scenario or expected outcome, return to CP-03/04 and reverify the affected decision rather than silently changing it. Pure presentation refinements still receive applicable local review.
+
+Use this open-ended representation taxonomy as a decision aid, not a required asset list:
+
+| Representation | Appropriate use / preferred method |
+| --- | --- |
+| Prose, worked example, concrete artifact | Short explanation; realistic code, logs, JSON, SQL results, test cases or data via semantic Markdown/shared components. |
+| Conceptual, architecture, process, sequence or state diagram | Relationships and mechanisms; editable SVG or existing supported diagram/figure pattern; no new renderer by default. |
+| Data visualization, comparison, timeline | Chart/table/number line or paired visual with real representative values and clearly labeled conditions. |
+| Annotated screenshot | Actual authorized tool/fixture state, sanitized synthetic data, meaningful annotations with version/context where relevant. |
+| Scenario illustration or illustrative UI | Safe original artwork, mockup or vector asset when it clarifies a situation; distinguish illustration from actual tool output. |
+| Dynamic or interactive visualization | Explore changing states, parameters, prediction and feedback; specify state/data/behavior and accessible static alternative, then AR-05 implements within approved contracts. |
+
+Use original, deterministic editable diagrams for technical precision where feasible; permitted image generation or licensed resources may help with scenario illustration only when accurate and useful. Never require paid services, external accounts or unsupported tools; verify actual capability and source/rights, sanitize data and inspect the actual asset. Follow existing [media and PDF contracts](../../engineering/modules/learning/media-references-pdf.md); no decorative images or generated misleading technical labels.
+
+CP-05 delivers actual reviewable static teaching assets where selected, plus the presentation decisions and interaction specifications where needed. Produce assets in explicitly allocated design handoff/staging space (AR-04 remains read-only for production source), with editable source where feasible, caption/alt text, provenance and intended placement; AR-05 integrates reviewed assets in existing lesson-owned asset paths. Native/component-based representations can be handed off as concrete data, layout/state and behavior specifications rather than duplicate image files. AR-06 checks the actual asset/semantic teaching fit under the existing local gate; AR-07 checks technical feasibility and later the exact integrated render. No visual plan alone passes a selected static asset that has not been produced/reviewed. If a selected representation cannot be produced using verified authorized capabilities, use an independently reviewed equally effective equivalent or block/escalate.
+
+## Component gap decisions — CP-06
+
+For each selected representation/action needing a component, inspect its actual source/gallery contract and record the KU, learning need and decision in existing presentation/feasibility evidence: reuse native/current contract, use a supported local asset, extend a reusable contract, or propose a new component. Document why existing options do or do not satisfy learning needs and preserve outcome/state/feedback. A gap must be identified when an available option materially weakens learning; do not silently substitute prose or a generic reveal. Equally, no requirement to propose a component when existing options are effective. Extend/propose decisions with demonstrated reuse follow CP-R08 (including approval/scope/tests); no new component is authorized by the design decision alone. If no viable equivalent exists, block affected dependencies and escalate. AR-06 judges learning fit; AR-07 judges actual feasibility. No new inventory/file requirement.
 
 ## Presentation plan and implementation — CP-QG03–06
 

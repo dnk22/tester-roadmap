@@ -83,7 +83,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS"
       ],
-      "guidance": "Instructional Design, verified CP-02 handoff, material outcome probes, worked example, representation and embedded action plans",
+      "guidance": "Instructional Design, verified CP-02 handoff, Knowledge Unit teaching choices, material outcome probes, worked example, representation and embedded action plans",
       "assignment": "AR-02 / CP-03"
     },
     {
@@ -118,7 +118,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS"
       ],
-      "guidance": "Presentation, Instructional Design, reviewed Summary and actual component contracts; AR-05 assists CP-06 as needed",
+      "guidance": "Presentation, Instructional Design, reviewed Summary and KU plan, actual static design assets, interaction specification and component gap decisions; AR-05 assists CP-06 as needed",
       "assignment": "AR-04 / CP-05–06"
     },
     {
@@ -299,7 +299,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS"
       ],
-      "guidance": "Independently review learning fit, separate from technical feasibility.",
+      "guidance": "Independently review KU learning fit and actual selected visual assets, separate from technical feasibility.",
       "assignment": "AR-06 / CP-05–06 independent learning-fit gate"
     },
     {

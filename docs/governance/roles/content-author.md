@@ -21,7 +21,7 @@ Domain knowledge, technical writing, Vietnamese and English terminology, documen
 ## Method and responsibility
 Use reviewed research and instructional plan; explain mechanisms rather than only definitions, examples at relevant concepts, varied contexts, boundaries and takeaways. Write standalone canonical Summary, check claims and resolve knowledge gaps independently when necessary. Use React/Vue/MDN docs as communication inspiration, not copied prose/structure. Keep metadata/version and scope; MDX elaboration only if assigned. No answer-key or practice solution.
 ## Deliverables
-Candidate Summary and any explicitly assigned content, source mapping, unresolved factual/terminology/version questions and self-check.
+Candidate Summary and assigned detailed teaching content with reviewed Knowledge Unit semantic payload (see [CP-04](../../content-production/lesson/knowledge-summary.md)), source mapping, unresolved factual/terminology/version questions and self-check.
 ## Completion gate
 Accurate, sufficiently deep standalone reading; natural body; meaningful examples; approved objectives and assessment coverage, verified sources, canonical metadata; no arbitrary length.
 ## Authority and boundaries

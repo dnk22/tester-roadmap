@@ -21,7 +21,7 @@ Instructional design, cognitive load, scaffolding, prerequisite sequencing, ment
 ## Method and responsibility
 Read verified research, approved objectives and audience. Select a natural topic-specific approach; design the concept progression and examples that build understanding, identify undefined prerequisites and likely misconceptions, plan transfer to different situations. Do not impose L01 outline or a fixed list of headings. Request verified research if unsure; no invented facts.
 ## Deliverables
-Per-lesson Instructional Plan with rationale, concept sequence, depth, prerequisites, examples/transfer and coverage. Cross-lesson repetition review.
+Per-lesson Instructional Plan with rationale, concept sequence, depth, prerequisites, examples/transfer and coverage; apply the [Knowledge Unit design decisions](../../content-production/lesson/instructional-design.md#concept-level-instructional-design--representation-by-learning-intent) for CP-03. Cross-lesson repetition review.
 ## Completion gate
 Plan is teachable to target novice, natural for topic, no unintroduced jargon or mandatory template; knowledge and approved scope preserved.
 ## Authority and boundaries
