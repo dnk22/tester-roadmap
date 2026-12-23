@@ -1,3 +1,4 @@
+import { websiteEvidence } from "../../scripts/docs/ci-scope.mjs";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
@@ -189,6 +190,7 @@ export async function verifyPublicationWorkflow(
         ),
       "Required CI jobs are missing, skipped or unsuccessful.",
     );
+    requireGate(file !== "website-ci.yml" || websiteEvidence(jobs.jobs) === "full", "Full Website CI evidence is missing.");
     const latest = await api("/actions/runs/" + run.id);
     requireGate(
       latest.id === run.id &&

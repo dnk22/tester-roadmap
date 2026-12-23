@@ -1,3 +1,4 @@
+import { websiteEvidence } from "../../scripts/docs/ci-scope.mjs";
 import { pathToFileURL } from "node:url";
 
 const repo = "dnk22/tester-roadmap";
@@ -124,6 +125,7 @@ export async function verifyDevWorkflow(env = process.env, fetcher = fetch) {
     ) {
       fail("Required CI jobs are missing, skipped or unsuccessful.");
     }
+    if (file === "website-ci.yml" && websiteEvidence(listJobs.jobs) !== "full") fail("Full Website CI evidence is missing.");
     const latest = await api("/actions/runs/" + run.id);
     if (
       latest.run_attempt !== run.run_attempt ||

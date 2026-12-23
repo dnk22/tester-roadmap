@@ -5,12 +5,20 @@ on:
     branches: [main, dev]
     paths: &database_paths
       - "supabase/**"
-      - "docs/engineering/data/**"
       # The real-stack browser job consumes the complete website and Bank.
       - "website/**"
       - "question-bank/**"
+      - "scripts/pdf.css"
+      - "scripts/docs/ci-scope.mjs"
+      - "scripts/docs/ci-scope.test.mjs"
+      - "scripts/docs/publication-ci-catchup.mjs"
+      - "scripts/docs/publication-ci-catchup.test.mjs"
+      - "scripts/docs/automatic-task-closure.mjs"
+      - "scripts/docs/automatic-task-closure.test.mjs"
+      - ".github/workflows/website-ci.yml"
       - ".github/workflows/database-ci.yml"
       - ".github/workflows/content-publication.yml"
+      - ".github/workflows/dev-database-migration.yml"
   push:
     branches: [main, dev]
     paths: *database_paths
