@@ -1,3 +1,4 @@
+import {capabilityGraph} from "./capabilities.mjs";
 // Read-only, deterministic documentation graph; no I/O in this module.
 export const MARKER = /<!-- docs-graph -->\r?\n```json\r?\n([\s\S]*?)\r?\n```\r?\n<!-- \/docs-graph -->/;
 const ID = /^[A-Z][A-Z0-9-]*$/;
@@ -27,7 +28,7 @@ function metadata(path, content) {
   invariant(match, "Invalid metadata block: "+path);
   const m = JSON.parse(match[1]);
   invariant(m && typeof m === "object" && !Array.isArray(m), "Metadata must be an object");
-  const allowed = ["id","kind","requires","authority","related","conditional","historical","workflow","routes","inputs"];
+  const allowed = ["id","kind","requires","authority","related","conditional","historical","workflow","routes","inputs","capabilities"];
   invariant(Object.keys(m).every(k=>allowed.includes(k)), "Unknown metadata field: "+path);
   invariant(typeof m.id === "string" && ID.test(m.id) && KINDS.has(m.kind), "Invalid id/kind: "+path);
   for (const key of ["requires","authority","related"]) if (key in m) invariant(ids(m[key]) && uniq(m[key]).length===m[key].length, "Invalid "+key+": "+path);
@@ -74,6 +75,7 @@ export function buildGraph(files, allPaths = files.map(f=>f.path)) {
     for(const r of n.routes||[])for(const role of r.roles) if(!["MIT","ANY","CHILD"].includes(role)&&nodes.get(role)?.kind!=="role")errors.push(n.id+": unknown role "+role);
   }
   linkErrors.push(...validateLinks(files,allPaths));
+  try { capabilityGraph({nodes,workflows}); } catch(e) { errors.push(e.message); }
   const structuralErrors=sorted(uniq(errors));
   return {nodes,workflows,structuralErrors,linkErrors,errors:sorted(uniq([...structuralErrors,...linkErrors.map(e=>e.path+": "+e.message)])),warnings:sorted(uniq(warnings)),historical};
 }

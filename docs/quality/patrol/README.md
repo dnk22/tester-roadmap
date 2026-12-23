@@ -108,7 +108,12 @@ The canonical assignment routes are in the structured metadata below (read manua
       "assignment": "MIT / PARENT"
     }
   ],
-  "inputs": "Workflow, operation, findings/evidence, coverage and current deployment"
+  "inputs": "Workflow, operation, findings/evidence, coverage and current deployment",
+  "capabilities": [
+    {"id": "CAP-QA-EXPLORE", "name": "Read-only deployed exploratory testing", "requires": [], "input": "Actual authorized DEV deployment, user journey and coverage", "output": "Observed findings and evidence", "gate": "QA scope, isolation and actual observation", "route": {"workflow": "QA", "stage": "EXPLORATION"}, "supportedBy": ["SKILL-TESTERLAB-BROWSER-QA"], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-QA-UX", "name": "Read-only UX evaluation", "requires": [], "input": "Actual authorized DEV journey and learner context", "output": "Observed UX findings or evidence-backed CR proposal", "gate": "Actual user-facing observation, no product edits", "route": {"workflow": "QA", "stage": "UX"}, "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-QA-FINDING-VERIFY", "name": "Verify observation or deployed retest", "requires": [], "input": "Actual finding and compatible deployment evidence", "output": "Independent classification/retest decision", "gate": "QA Retest First and non-author evidence", "route": {"workflow": "QA", "stage": "VERIFICATION"}, "feedbackTo": ["CAP-CD-REPRODUCE"], "conditional": [{"id": "CAP-QA-EXPLORE", "when": "New exploratory observation requires verification"}, {"id": "CAP-QA-UX", "when": "New UX observation requires verification"}, {"id": "CAP-CD-HANDOFF", "when": "Existing awaiting-retest finding; actual compatible deployment required"}], "coordinatedBy": "CAP-ORCHESTRATE"}
+  ]
 }
 ```
 <!-- /docs-graph -->

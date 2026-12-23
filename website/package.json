@@ -37,6 +37,7 @@
     "docs:graph": "node ../scripts/docs/cli.mjs graph",
     "docs:validate": "node ../scripts/docs/cli.mjs validate",
     "docs:test": "node --test ../scripts/docs/*.test.mjs",
+    "docs:capabilities": "node ../scripts/docs/cli.mjs capabilities",
     "docs:execution": "node ../scripts/docs/cli.mjs execution",
     "docs:guard": "node ../scripts/docs/cli.mjs guard",
     "docs:evaluate": "node ../scripts/docs/cli.mjs evaluate"

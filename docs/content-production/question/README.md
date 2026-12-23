@@ -147,7 +147,15 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
       "assignment": "MIT / PARENT"
     }
   ],
-  "inputs": "Workflow QP-01–06 and QP-R01–08; actual parent approval and current MA/AR/KG"
+  "inputs": "Workflow QP-01–06 and QP-R01–08; actual parent approval and current MA/AR/KG",
+  "capabilities": [
+    {"id": "CAP-QP-01", "name": "Assessment knowledge inheritance", "requires": ["CAP-CP-HANDOFF"], "input": "Pinned verified CP and approved objectives", "output": "Assessment coverage and knowledge handoff", "gate": "Independent scope/knowledge gate", "route": {"workflow": "QP", "stage": "QP-01"}, "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "feedbackTo": ["CAP-CP-02", "CAP-CP-04"], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-QP-02", "name": "Assessment design", "requires": ["CAP-QP-01"], "input": "Verified taught scope and coverage", "output": "Reviewed assessment blueprint", "gate": "Independent design gate", "route": {"workflow": "QP", "stage": "QP-02"}, "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-QP-03", "name": "Question authoring", "requires": ["CAP-QP-02"], "input": "Reviewed blueprint and canonical schema", "output": "Candidate bank with correct answers and feedback", "gate": "Independent bank gate", "route": {"workflow": "QP", "stage": "QP-03"}, "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-QP-04", "name": "Educational question QA", "requires": ["CAP-QP-03"], "input": "Actual bank and frozen probes", "output": "Independent educational findings and evidence", "gate": "QP-04", "route": {"workflow": "QP", "stage": "QP-04"}, "feedbackTo": ["CAP-QP-01", "CAP-QP-02", "CAP-QP-03"], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-QP-05", "name": "Question technical validation", "requires": ["CAP-QP-03"], "input": "Exact bank and actual schema/version contracts", "output": "Independent technical validation evidence", "gate": "QP-05", "route": {"workflow": "QP", "stage": "QP-05"}, "feedbackTo": ["CAP-QP-03"], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-QP-06", "name": "Question final review", "requires": ["CAP-QP-04", "CAP-QP-05"], "input": "Reviewed bank and QA evidence", "output": "Reviewed question bank handoff", "gate": "QP-06 independent review", "route": {"workflow": "QP", "stage": "QP-06"}, "coordinatedBy": "CAP-ORCHESTRATE"}
+  ]
 }
 ```
 <!-- /docs-graph -->

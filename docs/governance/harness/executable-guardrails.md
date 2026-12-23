@@ -26,6 +26,7 @@ Add deterministic checks to the existing Website CI job, not a new schedule, new
 | --- | --- |
 | Non-knowledge path under docs/ | Error; place product blueprints in curriculum/ and execution data in execution/ |
 | Metadata syntax, IDs, required/conditional/authority/related references, role routing | Error |
+| Capability contracts, stable unique IDs, exact routes, typed targets and acyclic hard prerequisites | Error; verification/feedback/conditional edges not forced into DAG |
 | Execution DAG shape, unique nodes, missing dependencies, cycles, context IDs | Error |
 | AG-04 required HE-04 bootstrap entries and file existence | Error |
 | Canonical index shape, unique task IDs, valid status, open task record link/identity, immutable terminal history | Error |

@@ -18,6 +18,13 @@
     "EXECUTION-GRAPH",
     "VERIFICATION-LOOP",
     "MODULE-PREVIEW"
+  ],
+  "capabilities": [
+    {"id": "CAP-MODULE-QA", "name": "Integrated module QA", "requires": ["CAP-CP-HANDOFF", "CAP-QP-06", "CAP-PP-HANDOFF"], "input": "Exact combined candidate with applicable activity selection", "output": "Integrated learner journey, regression, security and CI evidence", "gate": "Existing module integrated QA gates", "actors": ["AR-06", "AR-07"], "standards": ["CA-08", "DELIVERY-CI"], "verifiedBy": ["CAP-EDUCATIONAL-VERIFY", "CAP-TECHNICAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-MODULE-AUDIT", "name": "Module execution evidence audit", "requires": ["CAP-MODULE-QA"], "input": "Actual module QA and completed execution report with exact candidate evidence", "output": "Independent module Execution Report audit receipt", "gate": "Existing Execution Report gate; no acceptance without actual audit", "actors": ["AR-08"], "standards": ["EXECUTION-AUDIT"], "verifiedBy": ["CAP-EXECUTION-AUDIT"], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-MODULE-REVIEW", "name": "Independent final module review", "requires": ["CAP-MODULE-QA", "CAP-MODULE-AUDIT"], "input": "Exact combined candidate and all verification evidence", "output": "Independent final review and handoff", "gate": "AR-08 and existing audit/QA gates", "actors": ["AR-08"], "supportedBy": ["SKILL-TESTERLAB-PR-REVIEW"], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-MODULE-ACCEPT", "name": "Module PO acceptance", "requires": ["CAP-MODULE-REVIEW"], "input": "Exact reviewed candidate and PR evidence", "output": "Actual acceptance and explicit merge authority", "gate": "Actual PO decision; graph never supplies acceptance", "actors": ["PO"]},
+    {"id": "CAP-MODULE-INTEGRATE", "name": "Module source integration", "requires": ["CAP-MODULE-ACCEPT"], "input": "Approved candidate with applicable CI/protections", "output": "Verified merged source and applicable post-merge checks", "gate": "Actual merge authority and protections", "actors": ["MIT"], "standards": ["DEV-WORKFLOW", "DELIVERY-CI"], "coordinatedBy": "CAP-ORCHESTRATE"}
   ]
 }
 ```

@@ -12,13 +12,14 @@ test("pinned routing reads only knowledge and selected queue, full audit checks 
     const git=(...args)=>execFileSync("git",args,{cwd,encoding:"utf8",stdio:["ignore","pipe","pipe"]}).trim();
     const put=(p,text)=>{const path=join(cwd,p);mkdirSync(dirname(path),{recursive:true});writeFileSync(path,text);};
     git("init");
-    for(const name of ["cli.mjs","graph.mjs","harness.mjs"]){
+    for(const name of ["cli.mjs","graph.mjs","harness.mjs","capabilities.mjs"]){
       const path=join(cwd,"scripts/docs",name);mkdirSync(dirname(path),{recursive:true});
       copyFileSync(fileURLToPath(new URL(name,import.meta.url)),path);
     }
     put("AGENTS.md","# Entry");
     for(const id of ["DEV-WORKFLOW","AGENT-ROLES","MA-PROTOCOL","ES-RULES"])
       put("docs/governance/"+id+".md","<!-- docs-graph -->\n```json\n"+JSON.stringify({id,kind:"standard"})+"\n```\n<!-- /docs-graph -->");
+    put("docs/governance/cap.md","<!-- docs-graph -->\n```json\n"+JSON.stringify({id:"CAP-OWNER",kind:"standard",capabilities:[{id:"CAP-TEST",name:"Test capability",input:"Approved input",output:"Verified output",gate:"Independent gate",requires:[],actors:["MIT"]}]})+"\n```\n<!-- /docs-graph -->");
     put("execution/task-index.md","| ID | Status | Type | Owner | Priority | Depends on / gates | Record / evidence |\n| --- | --- | --- | --- | --- | --- | --- |\n| X | APPROVED | Feature | Mít | — | — | [record](tasks/active/X.md) |\n");
     put("curriculum/foundation/f02.md","[broken](not-here.md)");
     mkdirSync(join(cwd,"execution/tasks/active"),{recursive:true});
@@ -29,6 +30,11 @@ test("pinned routing reads only knowledge and selected queue, full audit checks 
     const tasks=run("tasks","--task","X");assert.equal(tasks.status,0,tasks.stderr);
     const resolved=run("resolve","--task","X","--node","ES-RULES");assert.equal(resolved.status,0,resolved.stderr);
     const plan=JSON.parse(resolved.stdout);assert.equal(plan.task.record,"execution/tasks/active/X.md");assert.ok(plan.required.every(n=>!n.path.startsWith("execution/")&&!n.path.startsWith("curriculum/")));
+    const caps=run("capabilities","--node","CAP-TEST");assert.equal(caps.status,0,caps.stderr);
+    assert.deepEqual(JSON.parse(caps.stdout).waves,[["CAP-TEST"]]);
+    const capContext=run("resolve","--capability","CAP-TEST","--role","MIT");assert.equal(capContext.status,0,capContext.stderr);
+    assert.ok(JSON.parse(capContext.stdout).required.some(n=>n.id==="CAP-OWNER"));
+    assert.notEqual(run("resolve","--capability","CAP-TEST","--role","PO").status,0);
     const audit=run("validate");assert.notEqual(audit.status,0);assert.match(audit.stderr,/Not a regular file/);
     rmSync(join(cwd,"execution/tasks/active/X.md"));put("execution/tasks/active/X.md","# X — Execution record");
     git("add",".");git("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-m","regular");

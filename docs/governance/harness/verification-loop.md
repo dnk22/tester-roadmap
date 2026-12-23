@@ -12,6 +12,11 @@
   ],
   "related": [
     "DOC-GRAPH"
+  ],
+  "capabilities": [
+    {"id": "CAP-EDUCATIONAL-VERIFY", "name": "Independent knowledge and learning verification", "requires": [], "input": "Frozen independent baseline and actual candidate", "output": "Independent evidence, findings and gate decision", "gate": "QL and applicable workflow gates; no author or upstream producer as reviewer", "actors": ["AR-06"], "feedbackTo": ["CAP-CORRECTION-LOOP"], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-TECHNICAL-VERIFY", "name": "Independent technical and visual verification", "requires": [], "input": "Exact candidate, contract and actual tests/render", "output": "Independent evidence, findings and gate decision", "gate": "VL, QL and actual applicable technical checks", "actors": ["AR-07"], "supportedBy": ["SKILL-TESTERLAB-BROWSER-QA"], "feedbackTo": ["CAP-CORRECTION-LOOP"], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-CORRECTION-LOOP", "name": "Scoped correction and re-verification", "requires": [], "input": "Observed finding, approved scope and prior evidence", "output": "Corrected candidate or explicit blocker", "gate": "VL/QL applicable retry, independence and stall rules", "actors": ["MIT", "AR-01", "AR-02", "AR-03", "AR-04", "AR-05"], "standards": ["MA-PROTOCOL"], "conditional": [{"id": "CAP-EDUCATIONAL-VERIFY", "when": "Educational/knowledge finding or gate applicable"}, {"id": "CAP-TECHNICAL-VERIFY", "when": "Technical/visual finding or gate applicable"}], "coordinatedBy": "CAP-ORCHESTRATE"}
   ]
 }
 ```

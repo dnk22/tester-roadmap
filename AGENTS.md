@@ -17,7 +17,7 @@ Use `pnpm --dir website docs:tasks --ref FULL_SHA` for the canonical queue proje
 
 ## AG-05 — Routing
 
-Use [Governance & Agent Harness](docs/governance/README.md) and [Documentation Graph](docs/governance/harness/documentation-graph.md) for role/stage-specific knowledge. Read the exact approved task/record, scoped [curriculum](curriculum/README.md) and actual relevant dependencies/evidence separately. Current knowledge is limited to the five functional directories under `docs/`, the index and native agent skills. Do not bulk-read `execution/` or `curriculum/`.
+Use [Governance & Agent Harness](docs/governance/README.md) and [Documentation Graph](docs/governance/harness/documentation-graph.md) for capability relationships and role/stage-specific knowledge. For mapped work use `docs:capabilities --ref FULL_SHA --node CAP-ID` and resolve the selected capability/role with `docs:resolve --ref FULL_SHA --capability CAP-ID --role ROLE`; verify actual scope, conditional gates and evidence before delegation. Read the exact approved task/record, scoped [curriculum](curriculum/README.md) and actual relevant dependencies/evidence separately. Current knowledge is limited to the five functional directories under `docs/`, the index and native agent skills. Do not bulk-read `execution/` or `curriculum/`.
 
 - Module development: [Module Delivery](docs/delivery/module-delivery.md), [CP](docs/content-production/lesson/README.md), [QP](docs/content-production/question/README.md), [PP](docs/content-production/practice/README.md).
 - Engineering: [Product Engineering](docs/engineering/README.md); applicable [Development Workflow](docs/delivery/development-workflow.md).
