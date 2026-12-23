@@ -36,11 +36,11 @@ Canonical entrypoints: [assignment](../../../docs/governance/assignment-contract
 
 ## Execution context
 
-Owner Mít as indexed. Admission baseline above is not an execution claim. Base SHA, branch, PR, candidate, actual claim and resource/worker evidence: NOT_RUN / not assigned at admission. At claim record current verified base and isolated scoped feature/fix branch under existing workflow.
+Owner Mít as indexed. Admission baseline above is not an execution claim. Claim: current verified dev bfa9e27fe5aa3750375efda336136610af33d117; admission 12266f5a2123184e268a84f32081318789f7a1e3 v1.0. Branch `fix/architecture-semantic-reconciliation` reserved at claim; no existing branch/PR. #98–#100 integrated. M01 exact independent review/ER/CI passed and safely handed off IN_REVIEW on PR #101, no active worker or shared writer, no hard dependency. Mít sole parent owner. AR05 disjoint domains canonical documents M02–04/M06–10 and M05 PP/graph CLI/tests; independent AR07 and AR08 after deterministic integration. No F02 or schedule changes.
 
 ## Resume / next action
 
-Reconcile actual state, read exact canonical owners and claim under ES before source write. Dispatch qualified isolated children; preserve one writer per resource and actual independent verification.
+After claim, verify the remote branch and exact canonical contexts. Dispatch disjoint AR05 writers, integrate their local commits by scope; then independent AR07 scenario/architecture verification and AR08 exact-candidate review/ER audit and applicable CI. No source work beyond v1.0.
 
 ## Checkpoints and verification
 
