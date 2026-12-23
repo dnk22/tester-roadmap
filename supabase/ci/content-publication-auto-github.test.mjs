@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
 import {
   eligiblePush,
@@ -222,20 +226,21 @@ test("first-parent source scope ignores tooling and rejects later canonical chan
       "--format=%H",
       revision,
       "--",
-      "question-bank",
-      "website",
-      ":(exclude)website/scripts/content/**",
-      ":(exclude)website/tests/**",
+      ":(top)question-bank",
+      ":(top)website",
+      ":(top,exclude)website/scripts/content/**",
+      ":(top,exclude)website/tests/**",
     ],
     ["rev-parse", contentRevision + "^1"],
     [
       "diff",
       "--name-only",
+      "--no-relative",
       contentRevision,
       revision,
       "--",
-      "question-bank",
-      "website/src/content",
+      ":(top)question-bank",
+      ":(top)website/src/content",
     ],
   ]);
   await assert.rejects(
@@ -248,6 +253,143 @@ test("first-parent source scope ignores tooling and rejects later canonical chan
     resolveContentScope(revision, () => ""),
     /UNVERIFIED_CONTENT_SOURCE/u,
   );
+});
+
+function localGitHistory(t) {
+  const root = mkdtempSync(join(tmpdir(), "publication-source-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const readFrom = (dir) => (...args) =>
+    execFileSync(
+      "git",
+      [
+        "-c",
+        "user.name=Publication Test",
+        "-c",
+        "user.email=publication@example.invalid",
+        ...args,
+      ],
+      {
+        cwd: join(root, dir),
+        encoding: "utf8",
+        env: {
+          PATH: process.env.PATH,
+          LC_ALL: "C",
+          GIT_CONFIG_GLOBAL: "/dev/null",
+          GIT_CONFIG_NOSYSTEM: "1",
+        },
+      },
+    ).trim();
+  const git = readFrom(".");
+  git("init", "--quiet", "--initial-branch=dev", "--template=");
+  function commit(message, files, parent = git("rev-parse", "HEAD")) {
+    for (const [path, body] of Object.entries(files)) {
+      const file = join(root, path);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, body);
+      git("add", "--", path);
+    }
+    git("commit", "--quiet", "-m", message);
+    return { before: parent, revision: git("rev-parse", "HEAD") };
+  }
+  return { git, readFrom, commit };
+}
+
+function eligibleLocalPush({ before, revision }, read) {
+  return eligiblePush(
+    { ...event, before, after: revision },
+    { ...env, GITHUB_SHA: revision },
+    read,
+  );
+}
+
+test("real Git publication scope is the same at the checkout root and below it", async (t) => {
+  const { git, readFrom, commit } = localGitHistory(t);
+  const id = "TEST-DEV-PUBLICATION";
+  const recordPath = "execution/tasks/active/" + id + ".md";
+  const record = "# " + id + " — Execution record\n";
+  const initialRevision = commit(
+    "initial",
+    {
+      "execution/task-index.md":
+        "| ID | Status | Type | Owner | Priority | Depends on / gates | Record / evidence |\n" +
+        "| --- | --- | --- | --- | --- | --- | --- |\n" +
+        "| " + id + " | APPROVED | Publication | Mít | — | source accepted | " +
+        "[record](tasks/active/" + id + ".md) |\n",
+      [recordPath]: record,
+      "website/scripts/content/tool.mjs": "export {};\n",
+    },
+    null,
+  ).revision;
+
+  git("switch", "--quiet", "-c", "lesson-source");
+  const sourceBranch = commit("publish a lesson", {
+    "website/src/content/docs/lesson.mdx": "---\nstatus: published\n---\nLesson\n",
+  });
+  git("switch", "--quiet", "dev");
+  const docsBeforeMerge = commit("docs before merge", { "docs/notes.md": "notes\n" });
+  git("merge", "--quiet", "--no-ff", "-m", "merge published lesson", "lesson-source");
+  const lessonMerge = git("rev-parse", "HEAD");
+  const bank = commit("update published question bank", {
+    "question-bank/test/01.json": '{"status":"published"}\n',
+  });
+  const docsAfterBank = commit("docs after bank", { "docs/notes.md": "updated notes\n" });
+  const tooling = commit("only excluded publication tooling", {
+    "website/scripts/content/tool.mjs": "export const fixture = 1;\n",
+    "website/tests/tool.test.mjs": "export {};\n",
+    "supabase/ci/content-publication-auto-github.mjs": "export {};\n",
+  });
+  const request = (base) =>
+    record + "<!-- publication-ci-catchup " +
+    JSON.stringify({ base, version: 1 }) + " -->\n";
+  const catchup = commit("explicit bound metadata-only catch-up", {
+    [recordPath]: request(tooling.revision),
+  });
+  const invalidCatchup = commit("marker mixed with unrelated docs", {
+    [recordPath]: request(catchup.revision),
+    "docs/notes.md": "unrelated\n",
+  });
+
+  assert.notEqual(sourceBranch.revision, lessonMerge);
+  // Relative diff settings must not conceal an out-of-directory change.
+  git("config", "diff.relative", "true");
+  for (const dir of [".", "website", "website/scripts/content"]) {
+    const read = readFrom(dir);
+    await assert.rejects(
+      resolveContentScope(initialRevision, read),
+      /UNVERIFIED_CONTENT_SOURCE/u,
+      dir,
+    );
+    assert.equal(eligibleLocalPush(docsBeforeMerge, read), false, dir);
+    assert.equal(
+      eligibleLocalPush({ before: docsBeforeMerge.revision, revision: lessonMerge }, read),
+      true,
+      dir,
+    );
+    assert.deepEqual(
+      await resolveContentScope(lessonMerge, read),
+      { contentRevision: lessonMerge, base: docsBeforeMerge.revision },
+      dir,
+    );
+    assert.equal(eligibleLocalPush(bank, read), true, dir);
+    for (const push of [docsAfterBank, tooling, catchup]) {
+      assert.deepEqual(
+        await resolveContentScope(push.revision, read),
+        { contentRevision: bank.revision, base: lessonMerge },
+        dir,
+      );
+    }
+    for (const push of [docsAfterBank, tooling, invalidCatchup]) {
+      assert.equal(eligibleLocalPush(push, read), false, dir);
+    }
+    assert.equal(eligibleLocalPush(catchup, read), true, dir);
+    await assert.rejects(
+      resolveContentScope(bank.revision, (...args) =>
+        args[0] === "log" ? lessonMerge : read(...args),
+      ),
+      /UNVERIFIED_CONTENT_SOURCE/u,
+      dir + ": an older otherwise valid source cannot hide a later canonical Bank delta",
+    );
+  }
 });
 
 function ciSteps(scope = "full") {

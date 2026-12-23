@@ -19,11 +19,13 @@ const check = (ok, code) => {
 };
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 
+// The preflight runs at repo root; the protected runner reads from website/.
+const bankPath = ":(top)question-bank";
 const servingPaths = [
-  "question-bank",
-  "website",
-  ":(exclude)website/scripts/content/**",
-  ":(exclude)website/tests/**",
+  bankPath,
+  ":(top)website",
+  ":(top,exclude)website/scripts/content/**",
+  ":(top,exclude)website/tests/**",
 ];
 
 export async function resolveContentScope(revision, read = git) {
@@ -47,11 +49,12 @@ export async function resolveContentScope(revision, read = git) {
     !(await read(
       "diff",
       "--name-only",
+      "--no-relative",
       contentRevision,
       revision,
       "--",
-      "question-bank",
-      "website/src/content",
+      bankPath,
+      ":(top)website/src/content",
     )),
     "UNVERIFIED_CONTENT_SOURCE",
   );
@@ -63,7 +66,13 @@ export async function resolveContentScope(revision, read = git) {
 export function eligiblePush(event, env, read = git) {
   const ctx = pushContext(event, env);
   if (!ctx) return false;
-  const paths = read("diff", "--name-only", ctx.before, ctx.revision)
+  const paths = read(
+    "diff",
+    "--name-only",
+    "--no-relative",
+    ctx.before,
+    ctx.revision,
+  )
     .split("\n")
     .filter(Boolean);
   // Tooling-only pushes must never enroll a protected writer because an
@@ -88,8 +97,15 @@ export function eligiblePush(event, env, read = git) {
   const path = paths[0];
   if (
     read("rev-parse", ctx.revision + "^1") !== ctx.before ||
-    read("diff", "--name-status", ctx.before, ctx.revision, "--", path) !==
-      "M\t" + path
+    read(
+      "diff",
+      "--name-status",
+      "--no-relative",
+      ctx.before,
+      ctx.revision,
+      "--",
+      ":(top)" + path,
+    ) !== "M\t" + path
   )
     return false;
   let beforeRecord, afterRecord;
@@ -105,7 +121,13 @@ export function eligiblePush(event, env, read = git) {
   let priorOtherChanges = [];
   if (previous) {
     read("merge-base", "--is-ancestor", previous.base, ctx.before);
-    priorOtherChanges = read("diff", "--name-only", previous.base, ctx.before)
+    priorOtherChanges = read(
+      "diff",
+      "--name-only",
+      "--no-relative",
+      previous.base,
+      ctx.before,
+    )
       .split("\n")
       .filter(Boolean);
   }
