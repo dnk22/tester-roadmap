@@ -31,7 +31,7 @@ Hai lượt thử dựng lại cùng giỏ **400.000 ₫**, mã hợp lệ, vùn
 
 ## Chọn phần cần kiểm tiếp
 
-Lần theo quan hệ **tiền hàng trước giảm → phí giao**, rồi **tiền hàng sau giảm + phí → tổng cần trả**. Tổng và mã đơn có thể được chuyển sang môi trường thanh toán giả lập (_sandbox_). Quan hệ này chỉ nơi cần xem, không chỉ ra sẵn nguyên nhân sai.
+Dùng tiền hàng trước giảm để xác định phí giao, rồi cộng phí giao vào tiền hàng sau giảm để tính tổng cần trả. Tổng và mã đơn có thể được chuyển sang môi trường thanh toán giả lập (_sandbox_). Quan hệ này chỉ nơi cần xem, không chỉ ra sẵn nguyên nhân sai.
 
 Ưu tiên theo khả năng và hậu quả nếu sai, phần dùng chung dữ liệu, thời gian, quyền và môi trường có sẵn. Chẳng hạn, so thêm giỏ không dùng mã ở đúng ngưỡng: phí vẫn **0 ₫**. Khi chỉ còn một lượt, ưu tiên phí hoặc tổng được truyền sang khâu thanh toán giả lập nếu được phép; ghi rõ phần chưa kiểm. Không cần chạy mọi ca mặc định, nhưng cả bộ kiểm thử cũng không đủ nếu thiếu điều kiện có ảnh hưởng. Có thể tự động hóa phép kiểm lặp lại với dữ liệu ổn định, không bắt buộc.
 

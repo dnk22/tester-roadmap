@@ -58,15 +58,23 @@ hành cho biết bản nào đang chạy và môi trường khác thế nào. Gi
 người có thể xử lý nhận được bằng chứng đúng lúc, không nằm ở việc nhóm đã cài
 bao nhiêu công cụ.
 
+### Tích hợp thường xuyên để nhận phản hồi sớm
+
 Với <Term term="Continuous integration (CI)" gloss="tích hợp liên tục" locale="vi" />, nhóm tích hợp thường xuyên các thay đổi nhỏ vào nền mã dùng chung. Mỗi
-lần tích hợp có thể kích hoạt tạo <Term term="build" gloss="bản phần mềm xác định có thể đem ra chạy" locale="vi" /> và chạy các kiểm tra nhanh. Chẳng hạn, kiểm tra mã mà không chạy chương trình có
+lần tích hợp có thể kích hoạt tạo <Term term="build" gloss="bản phần mềm xác định có thể đem ra chạy" locale="vi" /> và chạy các kiểm tra nhanh.
+
+Chẳng hạn, kiểm tra mã mà không chạy chương trình có
 thể phát hiện một quy tắc kỹ thuật bị vi phạm; kiểm riêng phần tính tình trạng
 còn chỗ có thể phát hiện hành vi đổi ngoài ý muốn. Nếu kiểm nhanh báo sai lệch
 ngay sau một thay đổi nhỏ, nhóm có ít thứ phải đối chiếu hơn so với đợi gom
 nhiều thay đổi mới kiểm. Tác dụng này phụ thuộc vào việc những kiểm tra đó có
 đáng tin và có đo đúng điều nhóm quan tâm không.
 
-Một <Term term="pipeline" gloss="chuỗi bước đưa thay đổi từ tạo bản đến các lượt kiểm và triển khai" locale="vi" /> có thể chạy các phép kiểm khác nhau ở nhiều điểm. <Term term="Continuous testing" gloss="kiểm thử liên tục" locale="vi" /> là thu phản hồi ở những thời điểm có bằng chứng phù hợp: kiểm nhanh lúc tích hợp, kiểm tương tác khi các phần cần thiết đã sẵn sàng, rồi có thể kiểm khám phá bằng tay. Không phải mọi đội đều có một bước duy nhất tên “Test”, cũng không cần chạy toàn bộ bộ kiểm thử ở mỗi lần tích hợp. Một <Term term="gate" gloss="điều kiện để được đi tiếp" locale="vi" /> dựa vào kết quả cụ thể; qua một gate không có nghĩa đã qua mọi gate.
+### Chọn điểm kiểm phù hợp
+
+Một <Term term="pipeline" gloss="chuỗi bước đưa thay đổi từ tạo bản đến các lượt kiểm và triển khai" locale="vi" /> có thể chạy các phép kiểm khác nhau ở nhiều điểm. <Term term="Continuous testing" gloss="kiểm thử liên tục" locale="vi" /> là thu phản hồi ở những thời điểm có bằng chứng phù hợp: kiểm nhanh lúc tích hợp, kiểm tương tác khi các phần cần thiết đã sẵn sàng, rồi có thể kiểm khám phá bằng tay. Không phải mọi đội đều có một bước duy nhất tên “Test”, cũng không cần chạy toàn bộ bộ kiểm thử ở mỗi lần tích hợp.
+
+Một <Term term="gate" gloss="điều kiện để được đi tiếp" locale="vi" /> dựa vào kết quả cụ thể; qua một gate không có nghĩa đã qua mọi gate.
 
 ### Sẵn sàng đưa bản lên, tự đưa bản lên, và mở tính năng
 
@@ -135,7 +143,11 @@ Bước chuẩn bị thực sự không thành công, nhưng đó không phải 
 
 ## Nên tự động hóa phản hồi nào?
 
-Kiểm tra có kỳ vọng rõ, dữ liệu tạo lại được và cần lặp thường xuyên là ứng viên tốt. Nhóm đặt chỗ có thể tự động xác nhận bộ dữ liệu thử thật sự có khung còn chỗ trước khi chạy; phân loại riêng “bộ dữ liệu chưa sẵn sàng” và “đã chạy nhưng không giữ được chỗ trong hạn”. Cách này giúp nhóm đọc đúng tín hiệu và chạy lại đều hơn. Bộ kiểm cũ chạy lặp cũng có thể phát hiện hành vi từng hoạt động nay bị hỏng; đó là một lợi ích cho kiểm thử hồi quy. Tạo lại môi trường nhất quán hơn hoặc ghi thời gian phản hồi theo cùng điều kiện cũng giúp kết quả dễ so sánh hơn.
+Kiểm tra có kỳ vọng rõ, dữ liệu tạo lại được và cần lặp thường xuyên là ứng viên tốt. Nhóm đặt chỗ có thể tự động xác nhận bộ dữ liệu thử thật sự có khung còn chỗ trước khi chạy; phân loại riêng “bộ dữ liệu chưa sẵn sàng” và “đã chạy nhưng không giữ được chỗ trong hạn”. Cách này giúp nhóm đọc đúng tín hiệu và chạy lại đều hơn.
+
+Bộ kiểm cũ chạy lặp cũng có thể phát hiện hành vi từng hoạt động nay bị hỏng; đó là một lợi ích cho kiểm thử hồi quy. Tạo lại môi trường nhất quán hơn hoặc ghi thời gian phản hồi theo cùng điều kiện cũng giúp kết quả dễ so sánh hơn.
+
+### Chi phí tự động hóa và phần việc cần con người
 
 Đổi lại, nhóm phải viết và duy trì kiểm tra, bộ dữ liệu và các bước chuẩn bị khi giao diện hoặc dữ liệu thay đổi. Chạy nhiều phép kiểm tốn thời gian và tài nguyên. Phép kiểm **chập chờn** có thể đổi giữa đạt và không đạt dù không có thay đổi liên quan, làm nhóm ít tin tín hiệu. Mô phỏng kiểm nhanh nhưng không thay được mọi kết nối thật. Một bảng toàn “đạt” từ bộ kiểm không đo điều quan trọng vẫn cho cảm giác an toàn sai.
 
