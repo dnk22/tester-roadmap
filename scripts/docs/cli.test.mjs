@@ -19,7 +19,13 @@ test("pinned routing reads only knowledge and selected queue, full audit checks 
     put("AGENTS.md","# Entry");
     for(const id of ["DEV-WORKFLOW","AGENT-ROLES","MA-PROTOCOL","ES-RULES"])
       put("docs/governance/"+id+".md","<!-- docs-graph -->\n```json\n"+JSON.stringify({id,kind:"standard"})+"\n```\n<!-- /docs-graph -->");
-    put("docs/governance/cap.md","<!-- docs-graph -->\n```json\n"+JSON.stringify({id:"CAP-OWNER",kind:"standard",capabilities:[{id:"CAP-TEST",name:"Test capability",input:"Approved input",output:"Verified output",gate:"Independent gate",requires:[],actors:["MIT"]}]})+"\n```\n<!-- /docs-graph -->");
+    const capability=(id,options={})=>({id,name:id,input:"Approved input",output:"Verified output",gate:"Independent gate",requires:[],actors:["MIT"],...options});
+    const capabilityDocument=capabilities=>"<!-- docs-graph -->"+ "\n\x60\x60\x60json\n" +JSON.stringify({id:"CAP-OWNER",kind:"standard",capabilities})+"\n\x60\x60\x60\n<!-- /docs-graph -->";
+    put("docs/governance/cap.md",capabilityDocument([
+      capability("CAP-TEST"),
+      capability("CAP-OPTION",{conditional:[{id:"CAP-CONDITIONAL",when:"use verified alternative"}]}),
+      capability("CAP-CONDITIONAL",{requires:["CAP-TEST"]})
+    ]));
     put("execution/task-index.md","| ID | Status | Type | Owner | Priority | Depends on / gates | Record / evidence |\n| --- | --- | --- | --- | --- | --- | --- |\n| X | APPROVED | Feature | Mít | — | — | [record](tasks/active/X.md) |\n");
     put("curriculum/foundation/f02.md","[broken](not-here.md)");
     mkdirSync(join(cwd,"execution/tasks/active"),{recursive:true});
@@ -32,6 +38,19 @@ test("pinned routing reads only knowledge and selected queue, full audit checks 
     const plan=JSON.parse(resolved.stdout);assert.equal(plan.task.record,"execution/tasks/active/X.md");assert.ok(plan.required.every(n=>!n.path.startsWith("execution/")&&!n.path.startsWith("curriculum/")));
     const caps=run("capabilities","--node","CAP-TEST");assert.equal(caps.status,0,caps.stderr);
     assert.deepEqual(JSON.parse(caps.stdout).waves,[["CAP-TEST"]]);
+    const key="CAP-OPTION:CAP-CONDITIONAL";
+    // A divergent worktree must not silently resolve a decision in the exact SHA query.
+    put("docs/governance/cap.md",capabilityDocument([capability("CAP-OPTION")]));
+    const unresolved=run("capabilities","--node","CAP-OPTION");assert.equal(unresolved.status,2,unresolved.stderr);
+    assert.deepEqual(JSON.parse(unresolved.stdout).unresolved.map(e=>e.key),[key]);
+    assert.deepEqual(JSON.parse(unresolved.stdout).waves,[]);
+    const applicable=run("capabilities","--node","CAP-OPTION","--include",key);assert.equal(applicable.status,0,applicable.stderr);
+    assert.deepEqual(JSON.parse(applicable.stdout).waves,[["CAP-TEST"],["CAP-CONDITIONAL"],["CAP-OPTION"]]);
+    const excluded=run("capabilities","--node","CAP-OPTION","--exclude",key);assert.equal(excluded.status,0,excluded.stderr);
+    assert.deepEqual(JSON.parse(excluded.stdout).waves,[["CAP-OPTION"]]);
+    assert.equal(run("capabilities","--node","CAP-OPTION","--include",key,"--exclude",key).status,1);
+    assert.equal(run("capabilities","--node","CAP-OPTION","--include","CAP-TEST").status,1);
+    assert.equal(run("list","--include",key).status,1);
     const capContext=run("resolve","--capability","CAP-TEST","--role","MIT");assert.equal(capContext.status,0,capContext.stderr);
     assert.ok(JSON.parse(capContext.stdout).required.some(n=>n.id==="CAP-OWNER"));
     assert.notEqual(run("resolve","--capability","CAP-TEST","--role","PO").status,0);

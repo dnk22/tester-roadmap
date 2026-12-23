@@ -26,7 +26,8 @@ function options(args){
   if(o.changed.length&&!["execution","capabilities"].includes(cmd))fail("--changed requires execution or capabilities");
   if(cmd!=="resolve"&&o.capability)fail("--capability requires resolve");
   if(o.capability&&(o.workflow||o.stage||!o.role))fail("--capability requires --role, without --workflow/--stage");
-  if(cmd!=="resolve"&&((o.task&&cmd!=="tasks")||o.workflow||o.stage||o.role||(o.nodes.length&&cmd!=="capabilities")||o.skills.length||o.include.length||o.exclude.length))fail("Resolution arguments require resolve");
+  if(cmd!=="resolve"&&((o.task&&cmd!=="tasks")||o.workflow||o.stage||o.role||(o.nodes.length&&cmd!=="capabilities")||o.skills.length))fail("Resolution arguments require resolve");
+  if(!["resolve","capabilities"].includes(cmd)&&(o.include.length||o.exclude.length))fail("--include/--exclude require resolve or capabilities");
   const formats=cmd==="resolve"?["json","text"]:cmd==="graph"?["json","mermaid"]:["json"];
   if(o.format&&!formats.includes(o.format))fail("Unsupported format for "+cmd);
   return o;
@@ -71,7 +72,9 @@ function main(){
   }
   if(o.cmd==="capabilities"){
     if(g.structuralErrors.length)fail(g.structuralErrors.join("; "));
-    console.log(JSON.stringify({revision:rev,...capabilityPlan(g,{targets:o.nodes,changed:o.changed})},null,2));return 0;
+    const plan=capabilityPlan(g,{targets:o.nodes,changed:o.changed,include:o.include,exclude:o.exclude});
+    console.log(JSON.stringify({revision:rev,...plan},null,2));
+    return plan.unresolved.length?2:0;
   }
   if(o.cmd==="execution"){
     if(g.structuralErrors.length)fail(g.structuralErrors.join("\\n"));
