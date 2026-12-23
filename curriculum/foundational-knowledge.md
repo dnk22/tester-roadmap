@@ -26,7 +26,7 @@ PO approved 2026-12-12: seven modules (six CTFL v4.0.1 chapter-aligned modules p
 
 ### F01 — Fundamentals of Testing
 
-[Detailed F01 Module Blueprint v1.0](foundation/f01-fundamentals-of-testing.md) **APPROVED DESIGN / NOT ADMITTED — 2026-12-20 ICT**. Seven ordered lessons; all 14 CTFL v4.0.1 Chapter 1 objectives mapped (3 K1, 11 K2), with explicit TesterLab depth extensions, boundaries, per-lesson evidence targets and QL-01–06 acceptance. This settles the F01 lesson tree only, not F02–F07 lesson details or further execution. The PO expressly withheld task assignment/admission; the blueprint is not a claim or execution authorization. Await separate explicit PO direction.
+[Detailed F01 Module Blueprint v1.0](foundation/f01-fundamentals-of-testing.md) **APPROVED DESIGN / NOT ADMITTED — 2026-12-20 ICT**. Seven ordered lessons; all 14 CTFL v4.0.1 Chapter 1 objectives mapped (3 K1, 11 K2), with explicit TesterLab depth extensions, boundaries, per-lesson evidence targets and QL-01–06 acceptance. This settles the F01 lesson tree only, not subsequent module lesson details or further execution. The PO expressly withheld task assignment/admission; the blueprint is not a claim or execution authorization. Await separate explicit PO direction.
 
 - Introduction, objectives and value of testing; software quality; QA, QC and testing; verification vs validation; testing vs debugging.
 - Error, defect, failure, root cause; seven testing principles.
@@ -35,6 +35,8 @@ PO approved 2026-12-12: seven modules (six CTFL v4.0.1 chapter-aligned modules p
 Outcome: explain why testing matters, distinguish failure from cause without unsupported diagnosis, recognize the activities and artifacts in a test workflow.
 
 ### F02 — Testing in SDLC
+
+[Detailed F02 Module Blueprint v1.0](foundation/f02-testing-in-sdlc.md) — **APPROVED DESIGN — 2026-12-23 ICT**. Seven ordered lessons, all 10 CTFL v4.0.1 Chapter 2 objectives (2 K1, 8 K2), explicit TesterLab extensions and module boundaries. Execution authority and state are separate in the task index.
 - Testing across Waterfall, V-model, Agile and DevOps; good testing practices; shift-left; TDD, ATDD, BDD at introductory depth; retrospectives.
 - Five CTFL test levels: component, component integration, system, system integration, acceptance. Distinguish level, type and technique; not a mandatory sequence.
 - Functional, nonfunctional, black-box and white-box testing; confirmation, regression and maintenance testing (including triggers/impact).
@@ -99,5 +101,6 @@ The current [learning design standards](../docs/content-production/learning-desi
 - [N08 — Software Development Organization — Module Blueprint v1.0](newbie/n08-software-development-organization.md)
 - [N09 — Software Environments & Delivery — Module Blueprint v1.0](newbie/n09-software-environments-delivery.md)
 - [F01 — Fundamentals of Testing](foundation/f01-fundamentals-of-testing.md)
+- [F02 — Testing in SDLC](foundation/f02-testing-in-sdlc.md)
 
-The [original roadmap and PO decision history](https://github.com/dnk22/tester-roadmap/blob/3be6a96cc3d2a3b91ce109d0474addf151e4233a/docs/curriculum/foundational-knowledge.md) preserve the exact historical approval, revision identities and delivery decisions. F02–F07 remain module-level scope pending separate detailed design approval.
+The [original roadmap and PO decision history](https://github.com/dnk22/tester-roadmap/blob/3be6a96cc3d2a3b91ce109d0474addf151e4233a/docs/curriculum/foundational-knowledge.md) preserve the exact historical approval, revision identities and delivery decisions. F03–F07 remain module-level scope pending separate detailed design approval.
