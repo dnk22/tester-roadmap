@@ -30,7 +30,7 @@ For lessons and summaries changed by the admitted work, inspect the actual exact
 
 ## Existing authority
 
-[Lesson Content Design System](../../engineering/standards/component-standards.md), [CA-08](../../engineering/modules/content/validation-acceptance.md), [Versioning & Internationalization](../../engineering/modules/content/versioning-i18n.md), [Lesson PDF Pipeline](../../engineering/modules/learning/lesson-pdf-pipeline.md), [development workflow](../../workflows/development/development-workflow.md). The admitted task and actual product contracts govern required checks and publication. No new validation framework, test scope or hosted authority is introduced.
+[Lesson Content Design System](../../engineering/standards/component-standards.md), [CA-08](../../engineering/modules/content/validation-acceptance.md), [Versioning & Internationalization](../../engineering/modules/content/versioning-i18n.md), [Lesson PDF Pipeline](../../engineering/modules/learning/lesson-pdf-pipeline.md), [development workflow](../../delivery/development-workflow.md). The admitted task and actual product contracts govern required checks and publication. No new validation framework, test scope or hosted authority is introduced.
 
 ## Full-page and PDF review
 

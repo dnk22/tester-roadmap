@@ -36,4 +36,4 @@ Standing rules; only PO-authorized governance revisions change them. Load only a
 | Verification | [Verification loop](harness/verification-loop.md) |
 | Enforcement and audit | [Executable guardrails](harness/executable-guardrails.md), [Execution audit](harness/execution-audit.md), [Harness evaluation](harness/harness-evaluation.md) |
 
-Management data (queue, task records, findings, execution reports, PR/CI evidence) are queried separately. They are not knowledge nodes. [Development Workflow](../workflows/development/development-workflow.md) owns Git/CI/release; [Product Engineering](../engineering/README.md) owns implementation contracts. Graph routes context, never admission or PASS.
+Management data (queue, task records, findings, execution reports, PR/CI evidence) are queried separately. They are not knowledge nodes. [Development Workflow](../delivery/development-workflow.md) owns Git/CI/release; [Product Engineering](../engineering/README.md) owns implementation contracts. Graph routes context, never admission or PASS.

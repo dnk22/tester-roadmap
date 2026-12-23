@@ -34,7 +34,7 @@ Internal checkpoint dependency graph, not the documentation graph and not a seco
 
 ## Module delivery template
 
-The following marked JSON is the canonical coarse module graph; [Module Delivery](../../workflows/module-delivery/content-module-delivery-workflow-v2.0.md) defines normative gates and exceptions. A stable CP lesson handoff permits QP and PP independently, without waiting for CP merge or QP↔PP dependencies. Early independent preparation within approved scope may precede the handoff; this graph describes verified output completion, not a forced start order. No practice selection still requires analysis/rationale; PP-DELIVERY then records the applicable none outcome. Do not repeat already-valid work to populate this graph.
+The following marked JSON is the canonical coarse module graph; [Module Delivery](../../delivery/module-delivery.md) defines normative gates and exceptions. A stable CP lesson handoff permits QP and PP independently, without waiting for CP merge or QP↔PP dependencies. Early independent preparation within approved scope may precede the handoff; this graph describes verified output completion, not a forced start order. No practice selection still requires analysis/rationale; PP-DELIVERY then records the applicable none outcome. Do not repeat already-valid work to populate this graph.
 
 <!-- execution-graph -->
 ```json

@@ -67,7 +67,7 @@ CA-06 agrees fixed Account authoritative assignment snapshots, Guest current-ver
 
 Supabase is the canonical bank. First slice may use validated seed/import artifacts via authorized admin tooling, or a minimal Question Management CMS if useful; neither a permanent second editable bank nor a full CMS prerequisite. CMS target: create/edit, find/filter, review, publish/archive, select lessons from registry, explicit admin authorization. Saving does not automatically publish. Exact timing, workflow/roles, import conflict semantics, media handling and physical schema remain OPEN; no CMS implementation approved by this document.
 
-CA-07 [Content Publication Pipeline](../../../publication/content-publication.md) agrees canonical DB bank and validated JSON import/dry run/conflict detection, no deletion by omission, validation of affected published assessment coverage on mutations, and compatible question-only publishing without FE deploy. Exact import transaction/API and safe FE/DB cutover pending implementation.
+CA-07 [Content Publication Pipeline](../../../delivery/publication/publication-standard.md) agrees canonical DB bank and validated JSON import/dry run/conflict detection, no deletion by omission, validation of affected published assessment coverage on mutations, and compatible question-only publishing without FE deploy. Exact import transaction/API and safe FE/DB cutover pending implementation.
 
 ## 8. BE-02 impact and open contracts
 
