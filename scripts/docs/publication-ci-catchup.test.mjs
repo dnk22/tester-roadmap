@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { REPO, INDEX, WORKFLOWS, pushContext, readMarker, selectRequest, inspect, catchUp } from "./publication-ci-catchup.mjs";
 const before = "a".repeat(40), revision = "b".repeat(40), later = "c".repeat(40);
 const id = "N02-DEV-PUBLICATION";
-const path = "docs/workflows/development/tasks/active/"+id+".md";
+const path = "execution/tasks/active/"+id+".md";
 const index = "| ID | Status | Type | Owner | Priority | Depends on / gates | Record / evidence |\n| --- | --- | --- | --- | --- | --- | --- |\n"+
   "| "+id+" | APPROVED | Publication | Mít | — | parent source accepted | [record](tasks/active/"+id+".md) |\n";
 const record = "# "+id+" — Execution record\n\nApproval and expected gates.\n";

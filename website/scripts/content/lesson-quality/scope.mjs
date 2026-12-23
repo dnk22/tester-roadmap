@@ -35,7 +35,7 @@ export const productPaths = [
   ".github/workflows/website-ci.yml",
   "question-bank",
 ];
-const taskRoot = "docs/workflows/development/tasks/active";
+const taskRoot = "execution/tasks/active";
 export const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 export const unitKey = (id, locale) => `${id}:${locale}`;
 

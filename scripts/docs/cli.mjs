@@ -3,7 +3,7 @@ import {execFileSync} from "node:child_process";
 import {existsSync,lstatSync,readFileSync,realpathSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {resolve as pathResolve,sep} from "node:path";
-import {buildGraph,resolve,resolveTask,exportGraph,mermaid} from "./graph.mjs";
+import {buildGraph,resolve,resolveTask,exportGraph,mermaid,isKnowledgePath,validateLinks} from "./graph.mjs";
 import {readExecution,impact,guard,evaluate,projectTasks} from "./harness.mjs";
 const root=realpathSync(fileURLToPath(new URL("../../",import.meta.url)));
 const git=(...args)=>execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:32*1024*1024,stdio:["ignore","pipe","pipe"]});
@@ -41,21 +41,26 @@ function snapshot(o){
     paths=[...new Set(git("ls-files","-z","--cached","--others","--exclude-standard").split("\0").filter(Boolean))].filter(p=>existsSync(pathResolve(root,p)));
     read=p=>{const abs=pathResolve(root,p);if(!abs.startsWith(root+sep)||!lstatSync(abs).isFile()||!realpathSync(abs).startsWith(root+sep))fail("Not a regular repository file: "+p);return readFileSync(abs,"utf8");};
   }
-  const docs=paths.filter(p=>p==="AGENTS.md"||p==="README.md"||p==="CHANGELOG.md"||/^docs\/.*\.md$/.test(p)||/^\.agents\/skills\/.*\.md$/.test(p));
-  const files=(o.cmd==="tasks"?docs.filter(p=>p==="docs/workflows/development/implementation-status.md"):docs).map(path=>({path,content:read(path)}));
+  const index="execution/task-index.md";
+  const fullAudit=["guard","validate","evaluate","baseline"].includes(o.cmd);
+  const fullPath=p=>isKnowledgePath(p)||p==="README.md"||p==="CHANGELOG.md"||/^(?:docs|curriculum|execution)\/.+\.md$/.test(p);
+  const selected=paths.filter(p=>o.cmd==="tasks"?p===index:
+    fullAudit?fullPath(p):isKnowledgePath(p)||(o.cmd==="resolve"&&o.task&&p===index));
+  const files=selected.map(path=>({path,content:read(path)}));
   return {ref,paths,files};
 }
 function main(){
   const o=options(process.argv.slice(2)),s=snapshot(o),rev=s.ref||"UNPINNED_WORKTREE";
   if(o.cmd==="tasks"){
-    const index=s.files.find(f=>f.path==="docs/workflows/development/implementation-status.md");
+    const index=s.files.find(f=>f.path==="execution/task-index.md");
     console.log(JSON.stringify({revision:rev,...projectTasks(index?.content,o.task),warning:"Read-only queue projection; verify approval, dependencies, findings and actual worker/PR/CI state before action."},null,2));
     return 0;
   }
   const g=buildGraph(s.files,s.paths);
   if(o.cmd==="guard"||o.cmd==="evaluate"){
-    const baseline=o.base?snapshot({ref:o.base}):null;
-    const baseGraph=baseline?buildGraph(baseline.files,baseline.paths):null;
+    const baseline=o.base?snapshot({ref:o.base,cmd:"baseline"}):null;
+    const baseGraph=baseline?{linkErrors:validateLinks(baseline.files,baseline.paths)}:null;
+    g.linkErrors=validateLinks(s.files,s.paths);
     const result=guard(s,g,baseline,baseGraph);
     const report=o.cmd==="evaluate"?evaluate(s,g,result):result;
     console.log(JSON.stringify({revision:rev,base:baseline?.ref||null,...report},null,2));
@@ -67,11 +72,11 @@ function main(){
     const plan=readExecution(f?.content,g);
     console.log(JSON.stringify({revision:rev,...plan,...(o.changed.length?impact(plan,o.changed):{}),warning:"Advisory checkpoint dependencies; no status, authority or PASS inferred."},null,2));return 0;
   }
-  if(o.cmd==="validate"){console.log(JSON.stringify({revision:rev,nodes:g.nodes.size,errors:g.errors,warnings:g.warnings},null,2));return g.errors.length?1:0;}
+  if(o.cmd==="validate"){const errors=[...new Set([...g.structuralErrors,...validateLinks(s.files,s.paths).map(e=>e.path+": "+e.message)])].sort();console.log(JSON.stringify({revision:rev,nodes:g.nodes.size,errors,warnings:g.warnings},null,2));return errors.length?1:0;}
   if(g.structuralErrors.length)fail(g.structuralErrors.join("\n"));
   if(o.cmd==="list"){console.log(JSON.stringify({revision:rev,nodes:exportGraph(g).nodes,warnings:[...g.warnings,...g.linkErrors.map(e=>e.path+": "+e.message)]},null,2));return 0;}
   if(o.cmd==="graph"){console.log(o.format==="mermaid"?"%% revision: "+rev+"\n"+mermaid(g):JSON.stringify({revision:rev,...exportGraph(g),linkErrors:g.linkErrors},null,2));return 0;}
-  if(o.task){const f=s.files.find(f=>f.path==="docs/workflows/development/implementation-status.md");o.task=resolveTask(f.content,o.task);if(!/^https?:/.test(o.task.record)&&!s.paths.includes(o.task.record))fail("Missing linked task record: "+o.task.record);}
+  if(o.task){const f=s.files.find(f=>f.path==="execution/task-index.md");projectTasks(f?.content,o.task);o.task=resolveTask(f.content,o.task);if(!/^https?:/.test(o.task.record)&&!s.paths.includes(o.task.record))fail("Missing linked task record: "+o.task.record);}
   const p={revision:rev,...resolve(g,o)};
   if(o.format==="text"){console.log("Revision: "+rev+"\n"+p.required.map(x=>x.id+"  "+x.path+"  ("+x.reasons.join("; ")+")").join("\n"));for(const x of p.guidance)console.log("INPUT: "+x);for(const x of p.conditional)console.log("CONDITIONAL: "+x.id+" "+x.path);for(const x of p.unresolved)console.log("UNRESOLVED: "+x);for(const x of p.warnings)console.log("WARNING: "+x);}
   else console.log(JSON.stringify(p,null,2));

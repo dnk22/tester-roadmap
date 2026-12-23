@@ -76,8 +76,8 @@ test("compaction preserves IDs, unrelated rows and pinned refinement links", () 
   assert.ok(result.includes(index.split("\n")[3]));
   assert.ok(result.includes("/blob/"+merge+"/"+target));
   assert.throws(()=>compactIndex(result,id,merge),/in-review/);
-  const relative="../"+target.replace(/^docs\//,"")+"#evidence";
-  const rewritten=preserveReferences("docs/refinements/fixture.md","[parent]("+relative+")",target,merge);
+  const relative="../"+target.replace(/^execution\//,"")+"#evidence";
+  const rewritten=preserveReferences("execution/refinements/fixture.md","[parent]("+relative+")",target,merge);
   assert.equal(rewritten,"[parent](https://github.com/"+REPO+"/blob/"+merge+"/"+target+"#evidence)");
   assert.equal(preserveReferences("docs/any.md",rewritten,target,merge),rewritten);
   assert.throws(()=>preserveReferences("docs/any.md","[parent]("+relative+")",target,merge),/Unresolved/);
@@ -91,7 +91,7 @@ function fixture(t) {
   makeGit(bare)("init","--bare","--initial-branch=dev");
   const git=makeGit(cwd);
   git("init","--initial-branch=dev");git("config","user.name","Fixture");git("config","user.email","fixture@example.test");
-  for(const [p,content] of [[INDEX,index],[target,record],["docs/refinements/fixture.md","[parent](../"+target.replace(/^docs\//,"")+")\n"]]){
+  for(const [p,content] of [[INDEX,index],[target,record],["execution/refinements/fixture.md","[parent](../"+target.replace(/^execution\//,"")+")\n"]]){
     mkdirSync(dirname(join(cwd,p)),{recursive:true});writeFileSync(join(cwd,p),content);
   }
   git("add",".");git("commit","-m","Fixture");git("remote","add","origin",bare);git("push","origin","dev");
@@ -109,7 +109,7 @@ test("isolated Git: publish both evidence and compaction together; no duplicate 
   assert.equal(remote("rev-parse","dev").trim(),result.final);
   assert.match(remote("show",result.evidenceSha+":"+target),/Automatic source-closure evidence/);
   assert.throws(()=>remote("show",result.final+":"+target));
-  assert.match(readFileSync(join(f.cwd,"docs/refinements/fixture.md"),"utf8"),new RegExp(result.evidenceSha));
+  assert.match(readFileSync(join(f.cwd,"execution/refinements/fixture.md"),"utf8"),new RegExp(result.evidenceSha));
   assert.throws(()=>publishClosure(f),/advanced/);
 });
 test("isolated Git: failed guard and concurrent remote advance leave remote unmodified by closure", t=>{

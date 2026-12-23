@@ -4,7 +4,7 @@ on:
   push:
     branches: [dev]
     paths:
-      - "docs/workflows/development/tasks/active/**"
+      - "execution/tasks/active/**"
 
 permissions:
   contents: read

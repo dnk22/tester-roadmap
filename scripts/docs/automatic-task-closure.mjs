@@ -7,7 +7,7 @@ import { parseIndex } from "./harness.mjs";
 import { databaseImpact, fullWebsite, websiteEvidence } from "./ci-scope.mjs";
 
 export const REPO = "dnk22/tester-roadmap";
-export const INDEX = "docs/workflows/development/implementation-status.md";
+export const INDEX = "execution/task-index.md";
 const root = posix.dirname(INDEX);
 const SHA = /^[0-9a-f]{40}$/;
 const ID = /^[A-Z][A-Z0-9.-]*$/;
@@ -151,7 +151,7 @@ export function preserveReferences(path, content, target, evidenceSha) {
   const basename = posix.basename(target);
   const url = pinned(evidenceSha, target);
   let rewritten = content;
-  if (path.startsWith("docs/refinements/") && path.endsWith(".md")) {
+  if (path.startsWith("execution/refinements/") && path.endsWith(".md")) {
     rewritten = content.replace(/\]\(([^\s)]+)\)/g, (match, link) => {
       if (/^[a-z]+:|^#|^\//i.test(link)) return match;
       const [pathname, fragment] = link.split("#");

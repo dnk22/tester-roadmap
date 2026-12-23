@@ -8,12 +8,13 @@ const strings = xs => Array.isArray(xs) && xs.every(x => typeof x === "string" &
 const ids = xs => strings(xs) && xs.every(x => ID.test(x));
 const sorted = xs => [...xs].sort((a,b) => a < b ? -1 : a > b ? 1 : 0);
 function invariant(ok, message) { if (!ok) throw new Error(message); }
-function isManagementPath(path) {
-  return path === "docs/workflows/development/implementation-status.md" || path.startsWith("docs/workflows/development/tasks/active/") || path.startsWith("docs/management/") || /^docs\/qa\/patrol-(coverage|findings)\.md$/.test(path);
+export function isKnowledgePath(path) {
+  return path === "AGENTS.md" || path === "docs/README.md" ||
+    /^docs\/(?:engineering|governance|content-production|quality|delivery)\/.+\.md$/.test(path) ||
+    /^\.agents\/skills\/.+\.md$/.test(path);
 }
 function metadata(path, content) {
   if (path === "AGENTS.md") return {id:"AGENT-ENTRY",kind:"router"};
-  if (isManagementPath(path)) return null;
   if (/^\.agents\/skills\/[^/]+\/SKILL\.md$/.test(path)) {
     const header = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
     const name = header?.[1].match(/^name:\s*([a-z0-9-]+)\s*$/m)?.[1];
@@ -55,14 +56,13 @@ export function relativePath(from, target) {
 }
 export function buildGraph(files, allPaths = files.map(f=>f.path)) {
   const nodes=new Map(), workflows=new Map(), errors=[], warnings=[], historical=[], linkErrors=[];
-  const paths=new Set(allPaths);
-  const dirs=new Set([""]); for(const p of paths){const a=p.split("/");while(a.length>1){a.pop();dirs.add(a.join("/"));}}
+  files=files.filter(f=>isKnowledgePath(f.path));
   for (const f of [...files].sort((a,b)=>a.path.localeCompare(b.path,"en"))) {
     try {
       const m=metadata(f.path,f.content);
       const hs=uniq(links(f.content).filter(x=>HIST.test(x)));
       if(hs.length)historical.push({path:f.path,urls:hs});
-      if(!m){if(!isManagementPath(f.path))warnings.push("Unenrolled document: "+f.path);continue;}
+      if(!m){warnings.push("Unenrolled document: "+f.path);continue;}
       invariant(!nodes.has(m.id),"Duplicate document ID "+m.id+" in "+f.path+" and "+nodes.get(m.id)?.path);
       const n={...m,path:f.path,historical:uniq([...(m.historical||[]),...hs])};nodes.set(m.id,n);
       if(m.workflow){invariant(!workflows.has(m.workflow),"Duplicate workflow: "+m.workflow);workflows.set(m.workflow,n);}
@@ -73,12 +73,18 @@ export function buildGraph(files, allPaths = files.map(f=>f.path)) {
     for(const id of uniq(refs)) if(!nodes.has(id))errors.push(n.id+": missing document "+id);
     for(const r of n.routes||[])for(const role of r.roles) if(!["MIT","ANY","CHILD"].includes(role)&&nodes.get(role)?.kind!=="role")errors.push(n.id+": unknown role "+role);
   }
+  linkErrors.push(...validateLinks(files,allPaths));
+  const structuralErrors=sorted(uniq(errors));
+  return {nodes,workflows,structuralErrors,linkErrors,errors:sorted(uniq([...structuralErrors,...linkErrors.map(e=>e.path+": "+e.message)])),warnings:sorted(uniq(warnings)),historical};
+}
+export function validateLinks(files, allPaths) {
+  const paths=new Set(allPaths), dirs=new Set([""]), linkErrors=[];
+  for(const p of paths){const a=p.split("/");while(a.length>1){a.pop();dirs.add(a.join("/"));}}
   for(const f of files)for(const target of links(f.content))try{
     const p=relativePath(f.path,target);
     if(p!==null&&!paths.has(p)&&!dirs.has(p))linkErrors.push({path:f.path,message:"broken relative link "+target+" -> "+p});
   }catch(e){linkErrors.push({path:f.path,message:e.message});}
-  const structuralErrors=sorted(uniq(errors));
-  return {nodes,workflows,structuralErrors,linkErrors,errors:sorted(uniq([...structuralErrors,...linkErrors.map(e=>e.path+": "+e.message)])),warnings:sorted(uniq(warnings)),historical};
+  return linkErrors;
 }
 export function resolveTask(content, id) {
   const rows=content.split(/\r?\n/).filter(l=>l.startsWith("|")).map(l=>l.split(/(?<!\\)\|/).slice(1,-1).map(x=>x.trim())).filter(c=>c.length===7&&c[0]===id);
@@ -86,7 +92,7 @@ export function resolveTask(content, id) {
   const [task,status,type,owner,priority,dependencies,record]=rows[0];
   invariant(["DRAFT","APPROVED","IN_PROGRESS","BLOCKED","PREPARED","IN_REVIEW","INTEGRATED","RELEASED"].includes(status),"Invalid task status: "+task);
   const link=record.match(/\[[^\]]+\]\(([^)]+)\)/)?.[1];invariant(link,"Missing task record link: "+id);
-  return {task,status,type,owner,priority,dependencies,record:relativePath("docs/workflows/development/implementation-status.md",link)||link};
+  return {task,status,type,owner,priority,dependencies,record:relativePath("execution/task-index.md",link)||link};
 }
 export function resolve(graph, opts={}) {
   invariant(!graph.structuralErrors.length,"Graph metadata errors must be resolved: "+graph.structuralErrors.join("; "));

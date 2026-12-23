@@ -24,6 +24,7 @@ Add deterministic checks to the existing Website CI job, not a new schedule, new
 
 | Check | Handling |
 | --- | --- |
+| Non-knowledge path under docs/ | Error; place product blueprints in curriculum/ and execution data in execution/ |
 | Metadata syntax, IDs, required/conditional/authority/related references, role routing | Error |
 | Execution DAG shape, unique nodes, missing dependencies, cycles, context IDs | Error |
 | AG-04 required HE-04 bootstrap entries and file existence | Error |
@@ -39,4 +40,4 @@ Use `pnpm --dir website docs:guard --ref VERIFIED_FULL_SHA` for strict guardrail
 
 For an existing INTEGRATED or RELEASED row, the baseline comparison preserves the full evidence URL, including its fragment, even across INTEGRATED to RELEASED. A current-tree document move does not invalidate a historical pinned URL; no relocation exception is needed for such moves. Link display labels may change without changing the target. Initial authorized compaction from an active row may establish a new immutable reference. Preserve later release evidence in the separately authorized release record without replacing the original integration pointer. A genuinely necessary correction of a historical pointer requires separate explicit PO approval, preservation of the original evidence and a reviewed narrowly scoped migration; no general override flag, self-approval or automatic relocation exception. Strict mode without a base checks shape and pinning, not cross-revision preservation; use the actual base for regression verification.
 
-Run docs:test and docs:guard in Website CI before build, with read-only Git history and no persistent credentials. No changes to Database CI, deployment or publication workflows. If guard detects real error, correct the source or escalate; never change validator merely to make an invalid candidate pass. No generated cache. Full audit also uses existing docs:validate and manual reference audit for old unlinked path mentions and pinned historic approvals.
+Run docs:test and docs:guard in Website CI before build, with read-only Git history and no persistent credentials. No changes to Database CI, deployment or publication workflows. If guard detects real error, correct the source or escalate; never change validator merely to make an invalid candidate pass. No generated cache. Full audit across docs/, curriculum/ and execution/ uses existing docs:validate and manual reference audit for old unlinked path mentions and pinned historic approvals.
