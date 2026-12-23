@@ -4,7 +4,12 @@
 ```json
 {
   "id": "CONTENT-PUBLICATION",
-  "kind": "standard"
+  "kind": "standard",
+  "capabilities": [
+    {"id": "CAP-PUBLICATION-PLAN", "name": "Plan authorized publication", "requires": [], "input": "Actual approved source revision and target state", "output": "Verified manifest, scoped fingerprint and dry-run evidence", "gate": "Existing authorization and dry-run validation", "actors": ["MIT", "AUTOMATION"], "standards": ["DEV-CONTENT-PUBLICATION-AUTOMATION", "PUBLICATION-RUNBOOK"], "conditional": [{"id": "CAP-MODULE-INTEGRATE", "when": "Ordinary newly integrated module DEV publication; other authorized publication follows its own scope"}], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-PUBLICATION-APPLY", "name": "Apply authorized publication", "requires": ["CAP-PUBLICATION-PLAN"], "input": "Exact approved scope and verified fingerprint", "output": "Actual guarded transactional publication result", "gate": "Existing authorization; reconcile uncertain writes", "actors": ["MIT", "AUTOMATION"], "standards": ["PUBLICATION-RUNBOOK"], "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-PUBLICATION-VERIFY", "name": "Verify published outcome", "requires": ["CAP-PUBLICATION-APPLY"], "input": "Actual target state, candidate and supported learner journey evidence", "output": "Verified publication outcome or blocker", "gate": "Authoritative target verification and applicable independent checks", "actors": ["MIT", "AR-07"], "standards": ["PUBLICATION-RUNBOOK"], "coordinatedBy": "CAP-ORCHESTRATE"}
+  ]
 }
 ```
 <!-- /docs-graph -->

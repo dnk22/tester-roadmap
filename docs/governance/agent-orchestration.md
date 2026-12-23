@@ -4,7 +4,10 @@
 ```json
 {
   "id": "MA-PROTOCOL",
-  "kind": "policy"
+  "kind": "policy",
+  "capabilities": [
+    {"id": "CAP-ORCHESTRATE", "name": "Coordinate authorized assignments", "requires": [], "input": "Actual approved scope, verified knowledge and runtime/ownership", "output": "Bounded assignments, checkpoint and evidence reconciliation", "gate": "MA, KG, HE-04 and actual authority; no substantive Mít work", "actors": ["MIT"], "standards": ["AGENT-ROLES", "ASSIGNMENT", "KG", "DEV-INTAKE"]}
+  ]
 }
 ```
 <!-- /docs-graph -->

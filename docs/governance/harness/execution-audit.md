@@ -4,7 +4,10 @@
 ```json
 {
   "id": "EXECUTION-AUDIT",
-  "kind": "standard"
+  "kind": "standard",
+  "capabilities": [
+    {"id": "CAP-EXECUTION-AUDIT", "name": "Independent execution audit", "requires": [], "input": "Actual exact candidate execution report and supporting evidence", "output": "Independent audit receipt and findings", "gate": "Existing mandatory Execution Report gate", "actors": ["AR-08"], "supportedBy": ["SKILL-TESTERLAB-PR-REVIEW"], "coordinatedBy": "CAP-ORCHESTRATE"}
+  ]
 }
 ```
 <!-- /docs-graph -->
