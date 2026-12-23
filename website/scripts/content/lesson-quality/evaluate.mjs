@@ -10,7 +10,6 @@ export async function evaluateUnit({
   candidate,
   getArtifact,
 }) {
-  const restricted = unit.lesson.status === "draft";
   const problems = checkReceipt(
     unit,
     fingerprint,
@@ -18,7 +17,6 @@ export async function evaluateUnit({
     receipt,
     reader,
     candidate,
-    { restricted },
   );
   inspected.issues.push(...problems);
   if (!problems.length) {
@@ -31,7 +29,6 @@ export async function evaluateUnit({
           fingerprint,
           inspected.rendered,
           receipt,
-          { restricted },
         )
       )
         inspected.issues.push(

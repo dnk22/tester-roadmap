@@ -27,7 +27,7 @@ For newly admitted or expressly refined substantive lessons, [CP-QG01–10](../.
 
 ## Review result and evidence
 
-PASS: all applicable required criteria satisfied. PASS WITH CONDITIONS: only noncritical residual issue with explicit PO acceptance and recorded condition/owner; cannot waive blocking criteria. FAIL: unresolved mandatory or serious defect. Blocking defects include factual or answer errors, unavailable required quiz, wrong grades/progress, data loss/unauthorized access, secrets/unpublished content exposure, unusable core journey, incompatible FE/DB. Do not publish until resolved. Record revision, scope, checks actually executed and outcomes, evidence, limitations, N/A reasons, residual risks and approval. Checklist belongs in PR/review records, not product Admin UI.
+PASS: all applicable required criteria satisfied. PASS WITH CONDITIONS: only noncritical residual issue with explicit PO acceptance and recorded condition/owner; cannot waive blocking criteria. FAIL: unresolved mandatory or serious defect. Blocking defects include factual or answer errors, unavailable required quiz, wrong grades/progress, data loss/unauthorized access, secrets or unauthorized unpublished content exposure (PO-authorized isolated public review artifacts under MP-02 are not learner-site publication), unusable core journey, incompatible FE/DB. Do not publish until resolved. Record revision, scope, checks actually executed and outcomes, evidence, limitations, N/A reasons, residual risks and approval. Checklist belongs in PR/review records, not product Admin UI.
 
 ## Decision register
 
