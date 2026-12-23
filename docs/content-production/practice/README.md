@@ -228,6 +228,115 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
     },
     {
       "stages": [
+        "PP-01"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "PP-KNOWLEDGE-SKILLS-ANALYSIS",
+        "PP-EDUCATIONAL-QA",
+        "CONTENT-AUTHORING-GUIDE",
+        "LEARNING-DESIGN-STANDARDS"
+      ],
+      "guidance": "Independent PP-01 review: derive expected skills and outcomes from approved objectives and taught CP before checking the selection and its rationale, including none.",
+      "assignment": "AR-06 / PP-01 independent skill and selection review"
+    },
+    {
+      "stages": [
+        "PP-02"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "PP-DESIGN",
+        "PP-EDUCATIONAL-QA",
+        "CONTENT-AUTHORING-GUIDE",
+        "LEARNING-DESIGN-STANDARDS"
+      ],
+      "guidance": "Independent PP-02 review: verify the proposed learner work, observable outcomes, guidance and suitability of the activity or justified none.",
+      "assignment": "AR-06 / PP-02 independent design review"
+    },
+    {
+      "stages": [
+        "PP-03"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "PP-SCENARIO-TEST-DATA",
+        "PP-EDUCATIONAL-QA",
+        "CONTENT-AUTHORING-GUIDE",
+        "LEARNING-DESIGN-STANDARDS"
+      ],
+      "guidance": "Independent PP-03 review: reason through the learner-visible scenario and synthetic data before comparing expected evidence and proposed outcomes.",
+      "assignment": "AR-06 / PP-03 independent scenario and data review"
+    },
+    {
+      "stages": [
+        "PP-04"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "PP-EVALUATION",
+        "PP-EDUCATIONAL-QA",
+        "CONTENT-AUTHORING-GUIDE",
+        "LEARNING-DESIGN-STANDARDS"
+      ],
+      "guidance": "Independent PP-04 review: determine acceptable outcomes and alternatives before checking the proposed rubric, feedback and completion criteria.",
+      "assignment": "AR-06 / PP-04 independent evaluation review"
+    },
+    {
+      "stages": [
+        "PP-04"
+      ],
+      "roles": [
+        "AR-07"
+      ],
+      "requires": [
+        "PP-EVALUATION",
+        "PP-SANDBOX"
+      ],
+      "guidance": "Independent PP-04 feasibility and safety review where applicable: check evaluation method, safe validation boundaries and actual approved assessment contracts; AR-05 feasibility input remains separate.",
+      "assignment": "AR-07 / PP-04 independent feasibility review"
+    },
+    {
+      "stages": [
+        "PP-05"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "PP-PRESENTATION",
+        "PP-EDUCATIONAL-QA",
+        "CONTENT-AUTHORING-GUIDE",
+        "LEARNING-DESIGN-STANDARDS"
+      ],
+      "guidance": "Independent PP-05 review: verify that presentation, learner-visible guidance and interaction choices support the reviewed work and outcomes.",
+      "assignment": "AR-06 / PP-05 independent learning presentation review"
+    },
+    {
+      "stages": [
+        "PP-05"
+      ],
+      "roles": [
+        "AR-07"
+      ],
+      "requires": [
+        "PP-PRESENTATION",
+        "PP-SANDBOX",
+        "PRACTICE-UI-DESIGN-SYSTEM"
+      ],
+      "guidance": "Independent PP-05 feasibility and safety review where applicable: check selected component capabilities, sandbox isolation, data/reset boundaries and actual contracts; not PP-08 candidate testing.",
+      "assignment": "AR-07 / PP-05 independent feasibility review"
+    },
+    {
+      "stages": [
         "PARENT"
       ],
       "roles": [

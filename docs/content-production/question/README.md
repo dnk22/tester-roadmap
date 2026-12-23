@@ -73,6 +73,38 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
     },
     {
       "stages": [
+        "QP-01"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "QP-ASSESSMENT-DESIGN",
+        "QP-EDUCATIONAL-QA",
+        "CONTENT-AUTHORING-GUIDE",
+        "LEARNING-DESIGN-STANDARDS"
+      ],
+      "guidance": "Independent QP-01 review: derive expected knowledge and scope coverage from pinned approved objectives and taught CP before examining the Knowledge & Assessment Brief.",
+      "assignment": "AR-06 / QP-01 independent knowledge and coverage review"
+    },
+    {
+      "stages": [
+        "QP-02"
+      ],
+      "roles": [
+        "AR-06"
+      ],
+      "requires": [
+        "QP-ASSESSMENT-DESIGN",
+        "QP-EDUCATIONAL-QA",
+        "CONTENT-AUTHORING-GUIDE",
+        "LEARNING-DESIGN-STANDARDS"
+      ],
+      "guidance": "Independent QP-02 review: baseline from approved objectives and taught CP; verify the Assessment Blueprint coverage, cognitive demand and overlap before authoring.",
+      "assignment": "AR-06 / QP-02 independent blueprint review"
+    },
+    {
+      "stages": [
         "QP-03"
       ],
       "roles": [

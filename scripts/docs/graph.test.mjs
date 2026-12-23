@@ -1,6 +1,9 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {buildGraph,resolve,resolveTask,exportGraph,mermaid} from "./graph.mjs";
+import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
+import {buildGraph,resolve,resolveTask,exportGraph,mermaid,isKnowledgePath} from "./graph.mjs";
+import {capabilityContext} from "./capabilities.mjs";
 const doc=(id,extra={})=>({path:"docs/governance/"+id+".md",content:"# "+id+"\n\n<!-- docs-graph -->\n```json\n"+JSON.stringify({id,kind:"standard",...extra})+"\n```\n<!-- /docs-graph -->\n"});
 const base=["DEV-WORKFLOW","AGENT-ROLES","MA-PROTOCOL","ES-RULES","ASSIGNMENT","KG","AR-FRAMEWORK"].map(x=>doc(x));
 const fixture=[...base,doc("AR-06",{kind:"role"}),doc("A",{requires:["B"],related:["Z"]}),doc("B",{authority:["A"]}),doc("C"),doc("Z"),doc("QP-INDEX",{kind:"router",workflow:"QP",requires:["A"],conditional:[{id:"C",when:"applicable:C"}],routes:[{stages:["QP-04"],roles:["AR-06"],requires:["B"],assignment:"QA",guidance:"actual candidate"}]}),{path:"AGENTS.md",content:"# Agent"},{path:"execution/task-index.md",content:"# Queue"}];
@@ -29,4 +32,78 @@ test("management records are not knowledge nodes or mandatory reads",()=>{
 test("exact task lookup recognizes cancelled work without making it runnable",()=>{
   const row="| X | CANCELLED | Tracking | — | — | — | [draft](https://github.com/a/b/blob/"+"a".repeat(40)+"/docs/old.md) |";
   assert.equal(resolveTask(row,"X").status,"CANCELLED");
+});
+
+// Query the real routing metadata, not copies of the edited routes in a fixture.
+let assignmentGraph;
+function currentAssignmentGraph() {
+  if (!assignmentGraph) {
+    const root = new URL("../../", import.meta.url);
+    const paths = execFileSync("git", ["ls-files", "-z"], {cwd: root, encoding: "utf8"}).split("\0").filter(Boolean);
+    const files = paths.filter(isKnowledgePath).map(path => ({path, content: readFileSync(new URL(path, root), "utf8")}));
+    assignmentGraph = buildGraph(files, paths);
+    assert.deepEqual(assignmentGraph.structuralErrors, []);
+  }
+  return assignmentGraph;
+}
+function assertExactAssignment(capability, role, workflow, stage, assignment, standards) {
+  const g = currentAssignmentGraph();
+  const opts = capabilityContext(g, capability, role);
+  const p = resolve(g, opts);
+  assert.equal(p.workflow, workflow);
+  assert.equal(p.stage, stage);
+  assert.equal(p.role, role);
+  assert.deepEqual(p.matched.filter(label => label !== "Any assigned child"), [assignment]);
+  assert.ok(p.required.some(node => node.id === role));
+  for (const id of standards) {
+    assert.ok(p.required.some(node => node.id === id && node.reasons.includes("route: " + assignment)), capability + "/" + role + " requires " + id);
+  }
+  assert.deepEqual(p.unresolved, p.conditional.map(node => node.when + " — assess applicable source before action"));
+  return p;
+}
+
+test("QP capability routing selects the independent early review without replacing QP-04 bank QA", () => {
+  for (const [stage, label] of [
+    ["QP-01", "independent knowledge and coverage review"],
+    ["QP-02", "independent blueprint review"],
+  ]) {
+    assertExactAssignment("CAP-" + stage, "AR-06", "QP", stage, "AR-06 / " + stage + " " + label,
+      ["QP-ASSESSMENT-DESIGN", "QP-EDUCATIONAL-QA"]);
+  }
+  assert.throws(() => capabilityContext(currentAssignmentGraph(), "CAP-QP-03", "AR-06"), /Role not mapped/);
+  assertExactAssignment("CAP-QP-04", "AR-06", "QP", "QP-04", "AR-06 / QP-04", ["QP-EDUCATIONAL-QA", "QP-QUALITY"]);
+});
+
+test("PP capability routing distinguishes early educational and feasibility reviewers from producers and candidate QA", () => {
+  for (const [stage, label, standard] of [
+    ["PP-01", "skill and selection", "PP-KNOWLEDGE-SKILLS-ANALYSIS"],
+    ["PP-02", "design", "PP-DESIGN"],
+    ["PP-03", "scenario and data", "PP-SCENARIO-TEST-DATA"],
+    ["PP-04", "evaluation", "PP-EVALUATION"],
+    ["PP-05", "learning presentation", "PP-PRESENTATION"],
+  ]) {
+    assertExactAssignment("CAP-" + stage, "AR-06", "PP", stage, "AR-06 / " + stage + " independent " + label + " review",
+      [standard, "PP-EDUCATIONAL-QA"]);
+  }
+  for (const [stage, standards, producer] of [
+    ["PP-04", ["PP-EVALUATION", "PP-SANDBOX"], "AR-05 / PP-04"],
+    ["PP-05", ["PP-PRESENTATION", "PP-SANDBOX", "PRACTICE-UI-DESIGN-SYSTEM"], "AR-04/05 / PP-05"],
+  ]) {
+    const feasibility = assertExactAssignment("CAP-" + stage, "AR-07", "PP", stage, "AR-07 / " + stage + " independent feasibility review", standards);
+    assert.ok(!feasibility.required.some(node => node.id === "PP-EDUCATIONAL-QA"));
+    assertExactAssignment("CAP-" + stage, "AR-05", "PP", stage, producer, standards.slice(0, 1));
+  }
+  for (const role of ["AR-06", "AR-07"]) {
+    assert.throws(() => capabilityContext(currentAssignmentGraph(), "CAP-PP-06", role), /Role not mapped/);
+  }
+  assertExactAssignment("CAP-PP-07", "AR-06", "PP", "PP-07", "AR-06 / PP-07", ["PP-EDUCATIONAL-QA"]);
+  assertExactAssignment("CAP-PP-08", "AR-07", "PP", "PP-08", "AR-07 / PP-08", ["PP-TECHNICAL-VALIDATION"]);
+});
+
+test("QA finding verification routes deployed retest separately from classification and audit", () => {
+  assertExactAssignment("CAP-QA-FINDING-VERIFY", "AR-07", "QA", "VERIFICATION", "AR-07 / deployed retest",
+    ["QA-COVERAGE-TRACKING", "QA-FINDING-MANAGEMENT"]);
+  const review = assertExactAssignment("CAP-QA-FINDING-VERIFY", "AR-08", "QA", "VERIFICATION", "AR-08 / verification",
+    ["QA-FINDING-MANAGEMENT"]);
+  assert.ok(review.required.some(node => node.id === "EXECUTION-AUDIT" && node.reasons.includes("requires: AR-08")));
 });

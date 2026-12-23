@@ -14,7 +14,7 @@ Follow [CA-08 Content Validation & Acceptance](../engineering/modules/content/va
 
 Website CI runs on pull requests targeting dev/main, pushes to both branches, and manual dispatch. No path filters so the validate check is produced even for documentation-only PRs. Cancel obsolete runs for the same event/ref; unrelated branches and PRs do not cancel each other. Existing pinned action revisions, Node and pnpm remain unchanged. Read-only workflow permissions; no backend credentials needed for the current static build.
 
-Required automated steps in website/:
+Baseline full Website CI commands in `website/` (see the [workflow](../../.github/workflows/website-ci.yml) for the complete sequence):
 
 - pnpm install --frozen-lockfile
 - pnpm check
@@ -34,7 +34,12 @@ Website CI: exact candidate validate; Database CI: disposable migration/contract
 
 ## Change-scoped CI
 
-Determine changed-path impact from actual trusted Git base/head; unknown, ambiguous or missing history runs full applicable checks. Markdown-only changes in docs/, curriculum/, execution/, AGENTS, Agent Skills and docs harness changes run lightweight docs tests/structural guard; do not install website dependencies or build/browser on that scope. Website, Question Bank, Supabase, shared scripts, assets and workflow changes route to affected Website/Database checks by actual dependencies, not folder name alone. Keep stable required check context; never use blanket workflow path skips that leave required checks pending. Preserve full manual dispatch and exact publication/migration/catch-up/task closure semantics: lightweight success or skipped product work is not full CI evidence. An authorized publication catch-up can require full CI even after metadata-only change. Verify Vercel ignored builds only for unchanged actual web inputs and matching deployment proof; no unsolicited config changes. Workflow or validation-tool changes themselves retain full applicable CI; ordinary execution Markdown changes do not trigger DB CI or publication except for the explicitly validated publication catch-up marker.
+Determine changed-path impact from actual trusted Git base/head; unknown, ambiguous, empty or missing history runs full applicable checks. With a verified nonempty push or PR diff, lightweight Website CI runs docs tests and the structural guard only when all changed paths match the existing [scope allowlist](../../scripts/docs/ci-scope.mjs) and no new or changed nonempty publication catch-up marker requires a full run:
+
+- `.md` files under `docs/`, `curriculum/`, `execution/` or `.agents/skills/`, and root `AGENTS.md`, `README.md` or `CHANGELOG.md`.
+- Exactly `cli.mjs`, `graph.mjs`, `harness.mjs` and their matching `.test.mjs` files under `scripts/docs/`. Other scripts in that folder are not on the lightweight allowlist.
+
+The lightweight path does not install website dependencies or run product builds/browser tests. Website, Question Bank, Supabase, shared scripts, assets and workflow changes route to affected Website/Database checks by actual dependencies, not folder name alone. Keep stable required check context; never use blanket workflow path skips that leave required checks pending. Preserve full manual dispatch and exact publication/migration/catch-up/task closure semantics: lightweight success or skipped product work is not full CI evidence. An authorized publication catch-up can require full CI even after metadata-only change. Verify Vercel ignored builds only for unchanged actual web inputs and matching deployment proof; no unsolicited config changes. Workflow and validation-tool changes outside the allowlist retain full applicable CI; ordinary execution Markdown changes do not trigger DB CI or publication except for the explicitly validated publication catch-up marker.
 
 ## Disposable Database CI runner
 

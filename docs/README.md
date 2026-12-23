@@ -7,6 +7,8 @@
   "kind": "router",
   "related": [
     "PRODUCT-ENGINEERING",
+    "GOVERNANCE",
+    "CONTENT-PRODUCTION",
     "QUALITY",
     "DELIVERY"
   ]
