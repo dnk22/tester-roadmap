@@ -1,0 +1,201 @@
+---
+kind: "lesson"
+id: "foundation-f02-testing-in-devops-continuous-delivery"
+slug: "testing-in-devops-continuous-delivery"
+title: "Kiểm thử trong DevOps và phát hành liên tục"
+description: "Đọc kết quả kiểm thử trong pipeline, phân biệt tự triển khai với mở tính năng và đề xuất cải tiến có cách đo lại."
+order: 3
+moduleId: "foundation-f02"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §2.1.4 và §2.1.6 (tr. 26–28)"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Tác động của DevOps lên kiểm thử và cách dùng retrospective để cải tiến."
+    verifiedAt: "2026-12-23"
+  - title: "DORA: Continuous delivery"
+    url: "https://dora.dev/capabilities/continuous-delivery/"
+    provider: "DORA"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Duy trì khả năng triển khai khi cần và những năng lực hỗ trợ."
+  - title: "Scrum Guide 2020: Sprint Retrospective"
+    url: "https://scrumguides.org/scrum-guide#sprint-retrospective"
+    provider: "Scrum Guides"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Cách một nhóm Scrum dùng buổi nhìn lại để cải tiến hiệu quả và chất lượng."
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Term from "../../../../../features/learning/Term.astro";
+
+Nếu nhóm đặt chỗ báo “bản mới xanh”, bạn có thể nói khách hàng đã giữ được chỗ không? Chưa thể. Có thể chỉ bước tạo bản chạy đã xong; cũng có thể bước kiểm giữ chỗ đã chạy, nhưng chạy với một bộ giả luôn báo thành công. Muốn dùng kết quả để quyết định bước tiếp theo, trước hết phải biết nó đến từ đâu và chứng minh được điều gì.
+
+<LearningBlock kind="objectives" locale="vi" id="f02-03-objectives">
+
+- Giải thích vì sao CI và kiểm thử liên tục giúp nhóm nhận phản hồi sớm; đọc đúng kết quả kiểm thử theo bản, môi trường và bước đã chạy.
+- Phân biệt duy trì khả năng phát hành với tự động triển khai lên môi trường thật; phân biệt triển khai bản mới với mở một tính năng.
+- Dùng bằng chứng về cách nhóm làm việc để đề xuất một cải tiến nhỏ và biết cách kiểm lại.
+
+</LearningBlock>
+
+## Từ thay đổi nhỏ đến người cần phản hồi
+
+<Term
+  term="DevOps"
+  gloss="cách nhóm phát triển và vận hành cùng làm việc để cung cấp và duy trì phần mềm"
+  locale="vi"
+/>
+giúp rút ngắn đường đi của phản hồi. Tester có thể nói ngưỡng giữ chỗ nào là
+quan trọng với khách; người phát triển đối chiếu đoạn vừa thay đổi; người vận
+hành cho biết bản nào đang chạy và môi trường khác thế nào. Giá trị nằm ở việc
+người có thể xử lý nhận được bằng chứng đúng lúc, không nằm ở việc nhóm đã cài
+bao nhiêu công cụ.
+
+<Term
+  term="Continuous integration (CI)"
+  gloss="tích hợp liên tục"
+  locale="vi"
+/>
+nghĩa là nhóm tích hợp thường xuyên các thay đổi nhỏ vào nền mã dùng chung. Mỗi
+lần tích hợp có thể kích hoạt tạo
+<Term
+  term="build"
+  gloss="bản phần mềm xác định có thể đem ra chạy"
+  locale="vi"
+/>
+và chạy các kiểm tra nhanh. Chẳng hạn, kiểm tra mã mà không chạy chương trình có
+thể phát hiện một quy tắc kỹ thuật bị vi phạm; kiểm riêng phần tính tình trạng
+còn chỗ có thể phát hiện hành vi đổi ngoài ý muốn. Nếu kiểm nhanh báo sai lệch
+ngay sau một thay đổi nhỏ, nhóm có ít thứ phải đối chiếu hơn so với đợi gom
+nhiều thay đổi mới kiểm. Tác dụng này phụ thuộc vào việc những kiểm tra đó có
+đáng tin và có đo đúng điều nhóm quan tâm không.
+
+Một <Term term="pipeline" gloss="chuỗi bước đưa thay đổi từ tạo bản đến các lượt kiểm và triển khai" locale="vi" /> có thể chạy các phép kiểm khác nhau ở nhiều điểm. <Term term="Continuous testing" gloss="kiểm thử liên tục" locale="vi" /> là thu phản hồi ở những thời điểm có bằng chứng phù hợp: kiểm nhanh lúc tích hợp, kiểm tương tác khi các phần cần thiết đã sẵn sàng, rồi có thể kiểm khám phá bằng tay. Không phải mọi đội đều có một bước duy nhất tên “Test”, cũng không cần chạy toàn bộ bộ kiểm thử ở mỗi lần tích hợp. Một <Term term="gate" gloss="điều kiện để được đi tiếp" locale="vi" /> dựa vào kết quả cụ thể; qua một gate không có nghĩa đã qua mọi gate.
+
+### Sẵn sàng đưa bản lên, tự đưa bản lên, và mở tính năng
+
+Ở cả hai cách làm dưới đây, nhóm đặt chỗ đều tích hợp thay đổi nhỏ thường xuyên, tạo build và chạy kiểm nhanh. Cả hai tự triển khai bản lên TEST (môi trường kiểm thử) và duy trì bản đã qua các điều kiện cần để sẵn sàng triển khai lên PROD (môi trường phục vụ người dùng thật) khi cần. Khi bản đã lên PROD, nhóm vẫn quyết định riêng khi nào mở tính năng giữ chỗ mới cho người dùng.
+
+| Quyết định đối với bản đã đủ điều kiện                                                                | Cách gọi và lý do                                                                                                                                                                              |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mỗi lần đưa một bản lên PROD, một người quyết định cho phép triển khai bản đó.                        | <Term term="Continuous delivery" gloss="duy trì khả năng phát hành khi cần" locale="vi" />: bản sẵn sàng, dù quyết định triển khai từng lần vẫn thủ công. Đây chưa phải continuous deployment. |
+| Bản qua đủ gate tự được đưa lên PROD theo chính sách; không cần người quyết định từng lần triển khai. | <Term term="Continuous deployment" gloss="tự động triển khai liên tục lên môi trường thật" locale="vi" />: quyết định từng lượt đưa bản lên đã được tự động hóa trong phạm vi chính sách.      |
+
+Ở hàng thứ hai, việc mở tính năng vẫn thủ công như ở hàng thứ nhất. Không có mâu thuẫn: **triển khai** đưa bản phần mềm lên môi trường; **mở tính năng** cho phép người dùng sử dụng một hành vi trong bản đó. Vì cả hai cách làm đều tự đưa bản lên TEST, chỉ thấy bước đó không đủ để phân biệt. Khi đồng nghiệp nói “CD”, hãy hỏi họ đang nói đến delivery hay deployment và bước nào là tự động.
+
+### Nếu chỉ đổi ai đưa bản lên PROD
+
+Nhóm thư viện thường xuyên tích hợp thay đổi nhỏ vào nền mã chung, tạo bản và chạy kiểm nhanh. Nhóm tự đưa bản lên TEST và luôn duy trì bản qua đủ điều kiện để có thể đưa lên PROD khi cần. Trong cả hai cách dưới đây, việc mở tính năng đặt sách cho người dùng vẫn do người phụ trách quyết định riêng, sau khi bản đã lên PROD.
+
+- **Cách A:** Mỗi lần đưa một bản lên PROD, người phụ trách phải cho phép triển khai bản đó.
+- **Cách B:** Chỉ đổi bước đưa bản lên PROD: bản qua đủ điều kiện tự được triển khai theo chính sách, không cần người cho phép từng lần.
+
+Hãy chỉ ra bằng chứng về CI và khả năng phát hành khi cần. Vì sao chỉ một cách là continuous deployment, dù việc mở tính năng không đổi?
+
+<details>
+<summary>Mở cách phân biệt</summary>
+
+Cả hai có dấu hiệu của CI: tích hợp thay đổi nhỏ thường xuyên, có tạo bản và kiểm nhanh. Cả hai duy trì bản đủ điều kiện, sẵn để đưa lên PROD khi cần: đó là năng lực continuous delivery.
+
+Cách A chưa phải continuous deployment vì còn người cho phép mỗi lượt lên PROD. Cách B tự triển khai bản đủ điều kiện lên PROD nên là continuous deployment trong quy trình này. Tự triển khai TEST không phân biệt được hai cách. Mở tính năng vẫn thủ công ở cả hai vì đó là quyết định khác với việc đưa bản lên PROD.
+
+</details>
+
+## Đọc từng tín hiệu rồi mới quyết định
+
+Nhóm đặt chỗ dùng môi trường thử TEST-Tu-2. Với một yêu cầu hợp lệ, điều kiện để qua lượt kiểm tích hợp là mục giữ chỗ phải hiện “đã giữ” trong tối đa **5 giây** kể từ khi gửi yêu cầu. Dưới đây là các dấu vết giả lập:
+
+| Bản · Bước                        | Quan sát → giới hạn kết luận                                                                                                                                                                                   |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P-203 · Tạo bản                   | Build tạo thành công. **Đạt bước tạo bản**; đã có bản để đem đi kiểm.                                                                                                                                          |
+| P-203 · Kiểm thành phần           | 14/14 phép kiểm đạt với phụ thuộc giả trả “đã giữ”. **Đạt nhóm kiểm này**; chưa cho biết các phần nối với nhau ở TEST sẽ phản hồi trong bao lâu.                                                               |
+| P-203 · Kiểm tích hợp ở TEST-Tu-2 | Yêu cầu hợp lệ; tại giây thứ 5 vẫn hiện “đang xử lý”. **Không đạt gate tích hợp**; điều quan sát được chưa đáp ứng hạn 5 giây, nên lượt tiếp theo bị chặn theo quy trình của ví dụ.                            |
+| P-203 · Kiểm khám phá             | Nhóm chưa bắt đầu vì gate tích hợp không đạt. **Chưa chạy**; không có kết luận đạt hay không đạt về lượt kiểm này.                                                                                             |
+| P-204 · Kiểm tích hợp ở TEST-Tu-2 | Môi trường và điều kiện thử tương đương đã được xác nhận; cùng phép kiểm thấy “đã giữ” tại giây thứ 3. **Đạt phép kiểm này** trên P-204. Chưa có đủ bằng chứng về toàn bộ luồng hay quyền chuyển bản lên PROD. |
+
+Với P-203, suite nhỏ kiểm hành vi của phần được cô lập; phụ thuộc giả cho nó một phản hồi đã biết. Lượt kiểm ở TEST lại đo kết quả qua những phần phối hợp trong môi trường đại diện. Vì vậy 14/14 đạt và một gate không đạt có thể cùng đúng.
+
+Từ dấu “đang xử lý” ở giây thứ 5, tester có thể báo bản, môi trường, điều kiện, kết quả mong đợi và thực tế. Người phát triển và vận hành có thể đối chiếu thay đổi và điều kiện chạy; dấu vết này chưa xác định phần nào làm chậm.
+
+### Bạn sẽ bàn giao Q-52 thế nào?
+
+Các trạng thái trên bản giả lập Q-52:
+
+- **Tạo bản:** đạt.
+- **Kiểm nhỏ:** 12/12 đạt với phụ thuộc giả.
+- **Chuẩn bị dữ liệu tích hợp:** không tạo được bộ dữ liệu đặt chỗ cần cho lượt kiểm.
+- **Kiểm luồng tích hợp:** chưa được thực thi.
+
+Hãy viết một câu bàn giao cho nhóm: bước nào đã đạt, điều gì chưa có kết quả và nhóm cần xác minh gì để có bằng chứng tiếp theo? Cân nhắc vì sao “Q-52 hỏng” và “luồng tích hợp đã đạt” đều nói quá điều quan sát được.
+
+<details>
+<summary>Mở lời bàn giao mẫu</summary>
+
+“Q-52 tạo bản thành công, 12/12 kiểm nhỏ đạt với phụ thuộc giả. Chưa chạy kiểm luồng tích hợp vì chưa chuẩn bị được bộ dữ liệu thử. Cần xác nhận bộ dữ liệu và môi trường đủ điều kiện, rồi chạy lượt kiểm tích hợp trên đúng bản Q-52.”
+
+Bước chuẩn bị thực sự không thành công, nhưng đó không phải kết quả của lượt kiểm nghiệp vụ chưa chạy. Tester ghi cả hai trạng thái để người chuẩn bị dữ liệu và người phụ trách môi trường biết phải đối chiếu ở đâu, thay vì mặc định lỗi thuộc sản phẩm.
+
+</details>
+
+## Nên tự động hóa phản hồi nào?
+
+Kiểm tra có kỳ vọng rõ, dữ liệu tạo lại được và cần lặp thường xuyên là ứng viên tốt. Nhóm đặt chỗ có thể tự động xác nhận bộ dữ liệu thử thật sự có khung còn chỗ trước khi chạy; phân loại riêng “bộ dữ liệu chưa sẵn sàng” và “đã chạy nhưng không giữ được chỗ trong hạn”. Cách này giúp nhóm đọc đúng tín hiệu và chạy lại đều hơn. Bộ kiểm cũ chạy lặp cũng có thể phát hiện hành vi từng hoạt động nay bị hỏng; đó là một lợi ích cho kiểm thử hồi quy. Tạo lại môi trường nhất quán hơn hoặc ghi thời gian phản hồi theo cùng điều kiện cũng giúp kết quả dễ so sánh hơn.
+
+Đổi lại, nhóm phải viết và duy trì kiểm tra, bộ dữ liệu và các bước chuẩn bị khi giao diện hoặc dữ liệu thay đổi. Chạy nhiều phép kiểm tốn thời gian và tài nguyên. Phép kiểm **chập chờn** có thể đổi giữa đạt và không đạt dù không có thay đổi liên quan, làm nhóm ít tin tín hiệu. Mô phỏng kiểm nhanh nhưng không thay được mọi kết nối thật. Một bảng toàn “đạt” từ bộ kiểm không đo điều quan trọng vẫn cho cảm giác an toàn sai.
+
+Vì vậy vẫn cần người đánh giá những điều chưa có kỳ vọng đủ rõ để chạy lặp. Chẳng hạn, một tester thử xem người dùng hiểu “đang xử lý” như thế nào, có biết nên đợi hay thử lại không, và sẽ làm gì khi khung vừa chọn không còn. Người dùng đại diện có thể chỉ ra thông báo nào gây hiểu lầm trong công việc thật. Đạt ngưỡng thời gian là một tiêu chí; không tự trả lời được những câu hỏi đó.
+
+## Cải tiến cách làm, không chỉ chạy lại một ca
+
+<Term
+  term="Retrospective"
+  gloss="buổi nhìn lại cách nhóm làm việc"
+  locale="vi"
+/>
+dùng những gì đã quan sát để quyết định nên giữ điều nào, thử đổi điều nào và
+khi nào xem lại tác dụng. Chẳng hạn, khách chờ quá 5 giây ở một lượt đã chạy là
+vấn đề về kết quả sản phẩm trong lượt đó; thiếu bộ dữ liệu nên không thể bắt đầu
+kiểm là một trở ngại của quy trình. Cách sửa hai vấn đề này không giống nhau.
+
+| Phiếu nhìn lại của nhóm giữ chỗ                        | Bằng chứng hoặc quyết định                                                                                                                                                                                                                  |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Đã thấy gì?                                            | 3/5 lượt tích hợp gần nhất thiếu bộ khung còn chỗ cần cho phép thử. Ba lượt đó không được ghi thành ba lần nghiệp vụ thất bại.                                                                                                              |
+| Giữ điều đang tốt nào?                                 | Giữ bộ kiểm nhanh đang trả tín hiệu đầu tiên sau khoảng 2 phút trong ví dụ.                                                                                                                                                                 |
+| Thử đổi gì, ai theo?                                   | Một người phụ trách trong nhóm dev/test theo dõi việc thêm bước xác nhận bộ dữ liệu trước lượt tích hợp và tách nhãn “thiếu dữ liệu” khỏi “kiểm không đạt”.                                                                                 |
+| Kiểm lại khi nào, nhìn dấu hiệu nào?                   | Sau 5 lượt tiếp theo có nhu cầu dữ liệu và điều kiện tương đương, nhóm xem mục tiêu minh họa: thiếu dữ liệu không quá 1/5 lượt và phản hồi đầu tiên không chậm đáng kể so với trước. Cần ghi cả hai dấu hiệu.                               |
+| Với kết quả sau là 2/5 thiếu bộ dữ liệu, nhóm biết gì? | Số lượt thiếu thấp hơn mẫu trước nhưng chưa đạt mục tiêu 1/5. Nếu không đo thời gian sau thay đổi thì chưa biết ảnh hưởng đến phản hồi đầu tiên. Năm lượt không đủ để kết luận thay đổi là nguyên nhân hay kết quả sẽ lặp lại ở dự án khác. |
+
+Đây là một thử nghiệm về cách làm việc, không phải chỉ tiêu chuẩn cho đội khác. Nhóm có thể nhìn lại sau một đợt triển khai hoặc một mốc bàn giao dù không làm Agile. Trong Scrum, **Sprint Retrospective** xem cách làm và cơ hội cải thiện; **Sprint Review** xem kết quả Sprint với các bên liên quan và xem cần điều chỉnh gì tiếp theo cho sản phẩm. Một buổi nhìn lại không phải nơi quy lỗi cho người đã gặp trở ngại.
+
+### Thử chuyển sang nhóm giao tài liệu
+
+Ở nhóm khác, 4/6 lượt kiểm giao tài liệu bị trễ vì thiếu tệp thử; kiểm nhanh ban đầu vẫn hoạt động tốt. Hãy viết điều nên giữ, một thay đổi nhỏ, người theo dõi, mốc và cách so sánh. Nếu đợt sau ít lượt thiếu tệp hơn chỉ vì có ít lượt cần tệp, số giảm đó chứng minh được gì?
+
+<details>
+<summary>Xem một cách theo dõi</summary>
+
+Giữ kiểm nhanh. Chọn một người trong nhóm kiểm thử phối hợp với người chuẩn bị dữ liệu để xác nhận tệp mẫu trước khi nhóm bắt đầu. Sau 6 lượt **có cùng nhu cầu tệp** và điều kiện tương đương, đối chiếu tỷ lệ lượt bị trễ do thiếu tệp và kiểm xem kiểm nhanh có chậm đi không.
+
+Nếu tổng số lượt thực sự cần tệp giảm, số lần thiếu giảm chưa cho biết việc chuẩn bị tốt hơn. Có thể chọn biện pháp khác, miễn giải quyết đúng trở ngại và đo được trong các lượt so sánh được.
+
+</details>
+
+<LearningBlock kind="takeaways" locale="vi" id="f02-03-takeaways">
+
+- Kết quả có ý nghĩa khi biết phép kiểm đã chạy trên bản nào, ở đâu, với điều kiện gì. “Không đạt” khác “chưa chạy”.
+- CI và tự động hóa có thể rút ngắn phản hồi và hỗ trợ kiểm lặp. Sẵn sàng đưa bản lên PROD, tự đưa lên PROD và mở tính năng là ba câu hỏi riêng.
+- Nhìn lại có ích khi nhóm giữ điều đang hiệu quả, thử một thay đổi có người theo, rồi xem bằng chứng đủ so sánh để quyết định tiếp.
+
+</LearningBlock>
