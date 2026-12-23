@@ -80,7 +80,7 @@ export function eligiblePush(event, env, read = git) {
     return true;
   if (
     paths.length !== 1 ||
-    !/^docs\/workflows\/development\/tasks\/active\/[A-Z][A-Z0-9.-]*\.md$/u.test(
+    !/^execution\/tasks\/active\/[A-Z][A-Z0-9.-]*\.md$/u.test(
       paths[0],
     )
   )

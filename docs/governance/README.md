@@ -17,7 +17,8 @@
     "VERIFICATION-LOOP",
     "EXECUTABLE-GUARDRAILS",
     "EXECUTION-AUDIT",
-    "HARNESS-EVALUATION"
+    "HARNESS-EVALUATION",
+    "ES-RULES"
   ]
 }
 ```
@@ -31,6 +32,7 @@ Standing rules; only PO-authorized governance revisions change them. Load only a
 | Orchestration and model | [Agent orchestration](agent-orchestration.md) |
 | Assignment and knowledge gaps | [Assignment contract](assignment-contract.md), [Knowledge gap resolution](knowledge-gap-resolution.md) |
 | Role-specific competency | [Role profiles](roles/README.md) |
+| Execution state | [Task lifecycle and records](execution-state.md) |
 | Context and intake | [Context loading](harness/context-loading.md) |
 | Knowledge/Execution Graph | [Documentation graph](harness/documentation-graph.md), [Execution graph](harness/execution-graph.md) |
 | Verification | [Verification loop](harness/verification-loop.md) |

@@ -54,7 +54,7 @@ Report in Vietnamese with task/revision, exact SHA/PR, checks, limitations and n
 
 ## 8. Scheduled execution and status management
 
-[Scheduled Execution](../governance/harness/context-loading.md) governs intake, claim, resume and state transitions in [Implementation Status](../workflows/development/implementation-status.md). Architect records PO-approved task identity, dependencies and acceptance; Mít updates only owned execution state/evidence, except separately authorized CD admission. Metadata-only dev commits follow [ES-R01–10](../workflows/development/tasks/README.md), including atomic related index/owned task record updates, expected-head fast-forward and no mixed product/spec changes. Task approval is not release, hosted mutation or final acceptance authority.
+[Scheduled Execution](../governance/harness/context-loading.md) governs intake, claim, resume and state transitions in [Implementation Status](../../execution/task-index.md). Architect records PO-approved task identity, dependencies and acceptance; Mít updates only owned execution state/evidence, except separately authorized CD admission. Metadata-only dev commits follow [ES-R01–10](../governance/execution-state.md), including atomic related index/owned task record updates, expected-head fast-forward and no mixed product/spec changes. Task approval is not release, hosted mutation or final acceptance authority.
 
 ## Review findings and corrective checkpoints
 
@@ -65,7 +65,7 @@ Apply the [finding and evidence rules](../quality/findings-standard.md#engineeri
 - [Module Delivery](module-delivery.md) defines module admission, one delivery unit, independent review and PO merge; CP/QP/PP govern their specialist work. No additional merge authority is implied.
 - [CD authorization](../quality/corrective/authorization.md) and [CD operation](../quality/corrective/operation.md) govern Feature First, CD-R26, conditional L1/L2 admission, merge and retest handoff. Apply these gates before selecting, continuing or merging CD.
 - [QA-PATROL](../quality/patrol/README.md) is separate product-quality observation, not development authority.
-- [Implementation Status](../workflows/development/implementation-status.md) and exact current approved task scope govern explicitly authorized exceptions; block ambiguous authority.
+- [Implementation Status](../../execution/task-index.md) and exact current approved task scope govern explicitly authorized exceptions; block ambiguous authority.
 
 ## Verification and structural checks
 

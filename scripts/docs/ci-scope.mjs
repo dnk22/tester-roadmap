@@ -4,7 +4,7 @@ import { appendFileSync } from "node:fs";
 
 const sha = /^[a-f0-9]{40}$/u;
 const docsHarness = /^scripts\/docs\/(?:cli|graph|harness)(?:\.test)?\.mjs$/u;
-const docsOnly = p => /^(?:docs\/[^\n]+\.md|\.agents\/skills\/[^\n]+\.md|AGENTS\.md|README\.md|CHANGELOG\.md)$/u.test(p) || docsHarness.test(p);
+const docsOnly = p => /^(?:(?:docs|curriculum|execution)\/[^\n]+\.md|\.agents\/skills\/[^\n]+\.md|AGENTS\.md|README\.md|CHANGELOG\.md)$/u.test(p) || docsHarness.test(p);
 export function fullWebsite(paths) {
   return !Array.isArray(paths) || !paths.length || paths.some(p => typeof p !== "string" || !docsOnly(p));
 }
@@ -21,7 +21,7 @@ export function determineScope({ event, base, head }, git) {
     git("merge-base", "--is-ancestor", base, head);
     const paths = git("diff", "--no-renames", "--name-only", "-z", base, head).split("\0").filter(Boolean);
     if (fullWebsite(paths)) return "full";
-    for (const p of paths.filter(p => /^docs\/workflows\/development\/tasks\/active\/[^/]+\.md$/u.test(p))) {
+    for (const p of paths.filter(p => /^execution\/tasks\/active\/[^/]+\.md$/u.test(p))) {
       const request = text => text.split("\n").filter(line => line.startsWith("<!-- publication-ci-catchup "));
       const read = ref => git("ls-tree", "--name-only", ref, "--", p).trim() === p ? git("show", ref + ":" + p) : "";
       const previous = request(read(base));

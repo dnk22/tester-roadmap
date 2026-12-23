@@ -13,11 +13,11 @@ Every intake verify fresh origin/dev HEAD; read this file and:
 - [Context loading and scheduled intake](docs/governance/harness/context-loading.md)
 - [CD Feature First / CD-R26](docs/quality/corrective/operation.md)
 
-Use `pnpm --dir website docs:tasks --ref FULL_SHA` for the canonical queue projection and exact task/dependency lookup; management state is not graph context. Resolve current actual active/idle state before action. Do not infer eligibility or PASS from missing data.
+Use `pnpm --dir website docs:tasks --ref FULL_SHA` for the canonical queue projection and exact task/dependency lookup; the authoritative index is `execution/task-index.md`, and active records live under `execution/tasks/active/`. Neither execution records nor module blueprints enter knowledge context. Resolve current actual active/idle state before action. Do not infer eligibility or PASS from missing data.
 
 ## AG-05 — Routing
 
-Use [Governance & Agent Harness](docs/governance/README.md) and [Documentation Graph](docs/governance/harness/documentation-graph.md) for role/stage-specific knowledge. Read exact approved task/record and actual relevant dependencies/evidence separately.
+Use [Governance & Agent Harness](docs/governance/README.md) and [Documentation Graph](docs/governance/harness/documentation-graph.md) for role/stage-specific knowledge. Read the exact approved task/record, scoped [curriculum](curriculum/README.md) and actual relevant dependencies/evidence separately. Current knowledge is limited to the five functional directories under `docs/`, the index and native agent skills. Do not bulk-read `execution/` or `curriculum/`.
 
 - Module development: [Module Delivery](docs/delivery/module-delivery.md), [CP](docs/content-production/lesson/README.md), [QP](docs/content-production/question/README.md), [PP](docs/content-production/practice/README.md).
 - Engineering: [Product Engineering](docs/engineering/README.md); applicable [Development Workflow](docs/delivery/development-workflow.md).

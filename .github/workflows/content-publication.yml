@@ -8,7 +8,7 @@ on:
       - "question-bank/**"
       - "supabase/ci/content-publication*"
       - ".github/workflows/content-publication.yml"
-      - "docs/workflows/development/tasks/active/**"
+      - "execution/tasks/active/**"
   workflow_dispatch:
     inputs:
       revision:

@@ -1,5 +1,7 @@
 // HE-05/GE-02: pure structural checks and advisory execution graph.
-const INDEX="docs/workflows/development/implementation-status.md";
+import {isKnowledgePath} from "./graph.mjs";
+const INDEX="execution/task-index.md";
+const PRE_REFACTOR_INDEX="docs/workflows/development/implementation-status.md";
 const TEMPLATE="docs/governance/harness/execution-graph.md";
 const HEADER="| ID | Status | Type | Owner | Priority | Depends on / gates | Record / evidence |";
 const statuses=new Set(["DRAFT","APPROVED","IN_PROGRESS","BLOCKED","PREPARED","IN_REVIEW","INTEGRATED","RELEASED"]);
@@ -51,12 +53,12 @@ export function taskErrors(rows,files,paths,baseRows){
     if(terminal(r.status)){
       if(!immutable.test(r.record))errors.push(r.id+": terminal evidence must pin immutable Git commit");
     }else if(r.status!=="DRAFT"){
-      const expected="tasks/active/"+r.id+".md",p="docs/workflows/development/"+r.record;
+      const expected="tasks/active/"+r.id+".md",p="execution/"+r.record;
       if(r.record!==expected||!pathsSet.has(p)||!docs.get(p)?.split(/\r?\n/)[0].startsWith("# "+r.id+" —"))errors.push(r.id+": missing or mismatched active record");
       if(records.has(p))errors.push(r.id+": duplicate active record link");
       records.add(p);
       if(r.type==="Tracking"&&r.owner!=="—")errors.push(r.id+": tracking parent must not have executable owner");
-    }else if(!immutable.test(r.record)&&!pathsSet.has("docs/workflows/development/"+r.record))errors.push(r.id+": missing draft reference");
+    }else if(!immutable.test(r.record)&&!pathsSet.has("execution/"+r.record))errors.push(r.id+": missing draft reference");
     const before=baseRows?.get(r.id);
     if(before&&terminal(before.status)){
       if(!terminal(r.status)||(before.status==="RELEASED"&&r.status!=="RELEASED"))errors.push(r.id+": terminal ID reopened or regressed");
@@ -66,9 +68,9 @@ export function taskErrors(rows,files,paths,baseRows){
     }
   }
   if(baseRows)for(const id of baseRows.keys())if(!rows.has(id))errors.push(id+": removed Task ID");
-  for(const p of pathsSet)if(/^docs\/workflows\/development\/tasks\/active\/[^/]+\.md$/.test(p)&&!records.has(p)){
+  for(const p of pathsSet)if(/^execution\/tasks\/active\/[^/]+\.md$/.test(p)&&!records.has(p)){
     // DRAFT may retain a record without becoming executable.
-    if(![...rows.values()].some(r=>r.status==="DRAFT"&&"docs/workflows/development/"+r.record===p))errors.push("Orphan active task record: "+p);
+    if(![...rows.values()].some(r=>r.status==="DRAFT"&&"execution/"+r.record===p))errors.push("Orphan active task record: "+p);
   }
   return errors.sort(compare);
 }
@@ -114,11 +116,13 @@ function bootstrapFiles(docs){
 export function guard(snapshot,graph,baseSnapshot,baseGraph){
   const errors=[...graph.structuralErrors],warnings=[...graph.warnings],docs=new Map(snapshot.files.map(f=>[f.path,f.content]));
   let rows=null,baseRows=null,plan=null;
+  for(const path of snapshot.paths)if(path.startsWith("docs/")&&!isKnowledgePath(path)&&!/^docs\/(?:engineering|governance|content-production|quality|delivery)\//.test(path))errors.push("Non-knowledge path under docs/: "+path);
   try{bootstrapFiles(docs);}catch(e){errors.push(e.message);}
   try{rows=parseIndex(docs.get(INDEX));}catch(e){errors.push(e.message);}
   if(baseSnapshot){
-    const old=baseSnapshot.files.find(f=>f.path===INDEX)?.content;
-    if(old?.includes(HEADER)){try{baseRows=parseIndex(old);}catch(e){errors.push("Invalid baseline index: "+e.message);}}
+    const currentBase=baseSnapshot.files.find(f=>f.path===INDEX);
+    const old=(currentBase||baseSnapshot.files.find(f=>f.path===PRE_REFACTOR_INDEX))?.content;
+    if(currentBase||old?.includes(HEADER)){try{baseRows=parseIndex(old);}catch(e){errors.push("Invalid baseline index: "+e.message);}}
     else warnings.push("Base predates HE-03 canonical index; lifecycle comparison not applicable. Review migration manually.");
   }
   if(rows)errors.push(...taskErrors(rows,snapshot.files,snapshot.paths,baseRows));

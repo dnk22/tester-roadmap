@@ -5,7 +5,7 @@ description: Review GitHub PRs and commits for spec compliance, defects, regress
 
 # testerlab-pr-review
 
-Read latest dev, implementation-status.md, AGENTS and approved immutable specs. Fetch PR head/base/diff/file list and related source. Do not mutate or merge unless authorized.
+Read latest dev, execution/task-index.md, AGENTS and approved immutable specs. Fetch PR head/base/diff/file list and related source. Do not mutate or merge unless authorized.
 - Check admission, task ownership, scope, contracts and surrounding consumers, not only diff. Use relevant UI/data/browser skills.
 - Separate current-spec defects from proposed design changes; prioritize severity and user impact. Inspect failure tests and scope regressions.
 - Verify exact-head CI, actual browser evidence and limitations. Mergeable is not approved. Distinguish reported checks from independent execution.

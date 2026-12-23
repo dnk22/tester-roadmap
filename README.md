@@ -6,7 +6,7 @@ Chương trình đào tạo Manual Tester từ Newbie đến Middle.
 
 - [Documentation index — tài liệu theo chức năng](docs/README.md)
 
-- [Current curriculum and module tree](docs/curriculum/foundational-knowledge.md)
+- [Current curriculum and module tree](curriculum/foundational-knowledge.md)
 
 - [Website Architecture v1.1 (Markdown)](docs/engineering/standards/project-architecture.md)
 
@@ -82,14 +82,14 @@ Database CI kiểm tra ba đường migration (database trống và nâng cấp 
 - [AGENTS.md](AGENTS.md)
 - [Coding Conventions](docs/engineering/standards/coding-standards.md)
 - [Development Workflow — Git, CI & Release](docs/delivery/development-workflow.md)
-- [Implementation Status — execution queue](docs/workflows/development/implementation-status.md)
+- [Implementation Status — execution queue](execution/task-index.md)
 - [Mít — scheduled execution protocol](docs/governance/harness/context-loading.md)
 - [Content Authoring Guide](docs/content-production/shared-authoring-standards.md)
 - [Lịch sử WEB-01 — Implementation Prompt](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/prompts/web-01-implementation.md)
 - [Lịch sử WEB-01 — Implementation Report](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/web-01-implementation-report.md)
 - [Lịch sử WEB-02 — Implementation Prompt](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/prompts/web-02-implementation.md)
 
-Mít là primary developer; Codex hỗ trợ khi cần. Website là nội dung giảng dạy chi tiết; PDF kiến thức là summary. Tài liệu kiến trúc, đặc tả và hướng dẫn nội bộ lưu Markdown theo chức năng tại docs/. Các entrypoint vận hành giữ đường dẫn ổn định như được ghi tại Documentation Index. PDF dành riêng cho tài liệu kiến thức bài học.
+Mít điều phối các agent được giao đúng vai trò; Codex hỗ trợ theo phạm vi được duyệt. Website là nội dung giảng dạy chi tiết; PDF kiến thức là summary. Quy chuẩn nội bộ nằm tại docs/; đặc tả chương trình học tại curriculum/; trạng thái task, findings và evidence tại execution/. Chỉ đọc dữ liệu thực thi liên quan đến task. PDF dành riêng cho tài liệu kiến thức bài học.
 
 ## Quy trình
 

@@ -6,7 +6,7 @@ import { parseIndex } from "./harness.mjs";
 import { websiteEvidence } from "./ci-scope.mjs";
 
 export const REPO = "dnk22/tester-roadmap";
-export const INDEX = "docs/workflows/development/implementation-status.md";
+export const INDEX = "execution/task-index.md";
 export const WORKFLOWS = Object.freeze({
   "website-ci.yml": ["validate"],
   "database-ci.yml": ["browser", "verify (0)", "verify (11)", "verify (12)"],
@@ -16,7 +16,7 @@ const SHA = /^[a-f0-9]{40}$/u;
 const check = (ok, msg) => { if (!ok) throw Error(msg); };
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const marker = /^<!-- publication-ci-catchup (.+) -->$/gm;
-const pathPattern = /^docs\/workflows\/development\/tasks\/active\/([A-Z][A-Z0-9.-]*)\.md$/u;
+const pathPattern = /^execution\/tasks\/active\/([A-Z][A-Z0-9.-]*)\.md$/u;
 
 export function pushContext(event, env) {
   return env.GITHUB_EVENT_NAME === "push" && env.GITHUB_REPOSITORY === REPO &&

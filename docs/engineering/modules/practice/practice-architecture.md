@@ -99,7 +99,7 @@ CA-06 [Versioning & Internationalization](../content/versioning-i18n.md) agreed:
 
 ## Practice UI and authoring amendment (PO approved 2026-12-15 ICT)
 
-[Practice UI Design System v1.0](../../ui/design-system.md) governs layout, shared component reuse, form/action/feedback standards, internal component gallery and mandatory browser-based visual acceptance for authorized Practice work. Automated visual regression is optional; existing Playwright, logic, CI and data/security gates remain. Start with intended learner artifact/outcome before choosing workspace. [N01 System Observation refinement](../../../curriculum/newbie/n01/n01-system-observation-refinement.md) is the approved first reference design; technical contracts/version and execution admission remain separate. No universal builder, new dependency, hosted mutation or release authority.
+[Practice UI Design System v1.0](../../ui/design-system.md) governs layout, shared component reuse, form/action/feedback standards, internal component gallery and mandatory browser-based visual acceptance for authorized Practice work. Automated visual regression is optional; existing Playwright, logic, CI and data/security gates remain. Start with intended learner artifact/outcome before choosing workspace. [N01 System Observation refinement](../../../../execution/refinements/newbie/n01/n01-system-observation-refinement.md) is the approved first reference design; technical contracts/version and execution admission remain separate. No universal builder, new dependency, hosted mutation or release authority.
 
 ## PO-approved Practice Production v1.0 — 2026-12-17 ICT
 

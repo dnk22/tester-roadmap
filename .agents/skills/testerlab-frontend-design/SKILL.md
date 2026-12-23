@@ -5,7 +5,7 @@ description: Design and implement TesterLab frontend pages, shared UI, responsiv
 
 # testerlab-frontend-design
 
-Read AGENTS.md, docs/workflows/development/coding-conventions.md, docs/ui/ui-color-foundation.md and applicable Lesson/Overview/Practice/CL/QS/DS specs. Confirm approved scope.
+Read AGENTS.md, docs/engineering/standards/coding-standards.md, docs/engineering/ui/design-system.md, docs/engineering/standards/component-standards.md and applicable product-module standards. Confirm approved scope.
 - Inspect existing components/ui, layout, tokens.css, ui.css, foundation.css and accepted screens before designing. Reuse first; Astro owns content/layout, React interactive features.
 - Identify learner goal, information hierarchy, primary CTA, responsive geometry, loading/empty/error/disabled states. For Stitch HTML, extract useful layout/spacing and interaction, reject foreign fonts, palette, dependencies, fake data and duplicate controls.
 - Use Be Vietnam Pro, JetBrains Mono, Lucide, existing semantic tokens, neutral-first surfaces and approved orange accents. Avoid generic card clutter, unnecessary decoration and per-feature palettes. No unrelated redesign.

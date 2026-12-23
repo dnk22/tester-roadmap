@@ -1,0 +1,38 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {execFileSync,spawnSync} from "node:child_process";
+import {mkdtempSync,mkdirSync,copyFileSync,writeFileSync,symlinkSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {dirname,join} from "node:path";
+import {fileURLToPath} from "node:url";
+
+test("pinned routing reads only knowledge and selected queue, full audit checks other roots",()=>{
+  const cwd=mkdtempSync(join(tmpdir(),"testerlab-context-"));
+  try{
+    const git=(...args)=>execFileSync("git",args,{cwd,encoding:"utf8",stdio:["ignore","pipe","pipe"]}).trim();
+    const put=(p,text)=>{const path=join(cwd,p);mkdirSync(dirname(path),{recursive:true});writeFileSync(path,text);};
+    git("init");
+    for(const name of ["cli.mjs","graph.mjs","harness.mjs"]){
+      const path=join(cwd,"scripts/docs",name);mkdirSync(dirname(path),{recursive:true});
+      copyFileSync(fileURLToPath(new URL(name,import.meta.url)),path);
+    }
+    put("AGENTS.md","# Entry");
+    for(const id of ["DEV-WORKFLOW","AGENT-ROLES","MA-PROTOCOL","ES-RULES"])
+      put("docs/governance/"+id+".md","<!-- docs-graph -->\n```json\n"+JSON.stringify({id,kind:"standard"})+"\n```\n<!-- /docs-graph -->");
+    put("execution/task-index.md","| ID | Status | Type | Owner | Priority | Depends on / gates | Record / evidence |\n| --- | --- | --- | --- | --- | --- | --- |\n| X | APPROVED | Feature | Mít | — | — | [record](tasks/active/X.md) |\n");
+    put("curriculum/foundation/f02.md","[broken](not-here.md)");
+    mkdirSync(join(cwd,"execution/tasks/active"),{recursive:true});
+    symlinkSync("unreadable",join(cwd,"execution/tasks/active/X.md"));
+    git("add",".");git("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-m","fixture");
+    const ref=git("rev-parse","HEAD"), run=(cmd,...args)=>spawnSync(process.execPath,["scripts/docs/cli.mjs",cmd,"--ref",ref,...args],{cwd,encoding:"utf8"});
+    const list=run("list");assert.equal(list.status,0,list.stderr);
+    const tasks=run("tasks","--task","X");assert.equal(tasks.status,0,tasks.stderr);
+    const resolved=run("resolve","--task","X","--node","ES-RULES");assert.equal(resolved.status,0,resolved.stderr);
+    const plan=JSON.parse(resolved.stdout);assert.equal(plan.task.record,"execution/tasks/active/X.md");assert.ok(plan.required.every(n=>!n.path.startsWith("execution/")&&!n.path.startsWith("curriculum/")));
+    const audit=run("validate");assert.notEqual(audit.status,0);assert.match(audit.stderr,/Not a regular file/);
+    rmSync(join(cwd,"execution/tasks/active/X.md"));put("execution/tasks/active/X.md","# X — Execution record");
+    git("add",".");git("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-m","regular");
+    const full=spawnSync(process.execPath,["scripts/docs/cli.mjs","validate","--ref",git("rev-parse","HEAD")],{cwd,encoding:"utf8"});
+    assert.equal(full.status,1);assert.match(full.stdout,/curriculum\/foundation\/f02.md: broken relative link/);
+  }finally{rmSync(cwd,{recursive:true,force:true});}
+});

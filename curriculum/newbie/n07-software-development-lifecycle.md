@@ -1,0 +1,30 @@
+# N07 — Software Development Lifecycle — Module Blueprint v1.0
+
+PO approved 2026-12-19 ICT (TesterLab conversation: acceptance of the four-lesson proposal and request to update Git). Domain Newbie; aspiring software testers without IT background. This is the approved curriculum skeleton, not authored lessons, assessment or simulator specification. Follow [CP](../../docs/content-production/lesson/README.md), [QP](../../docs/content-production/question/README.md) and [PP](../../docs/content-production/practice/README.md).
+
+## Purpose and depth
+
+Explain how a software product is conceived, developed, tested, delivered and maintained; distinguish lifecycle activities and approaches, understand iterative and incremental delivery and recognize how work is organized using Scrum or Kanban. Recognize where testers participate without teaching formal testing techniques or project management. Teach technology/process first, then tester application under CP-R13 and PED-01–04.
+
+| Lesson | Canonical ID / slug | Core knowledge and intended outcome |
+| --- | --- | --- |
+| N07.01 — Vòng đời phát triển phần mềm (SDLC) | newbie-n07-sdlc / sdlc | Purpose of SDLC; requirements, design, development, testing, deployment, operation/maintenance; typical purposes, inputs, outputs and relationships. Trace a simple feature from idea to use and subsequent feedback/change. Activities may overlap, repeat or occur in different orders; testing is not necessarily a late isolated phase. |
+| N07.02 — Các mô hình phát triển phần mềm truyền thống | newbie-n07-traditional-development-models / traditional-development-models | Waterfall and V-Model, illustrative sequential phases and correspondence between development work products and verification/testing activities, benefits, limitations and response to changing requirements. Distinguish model from actual project workflow; recognize why early consideration of testing matters, without teaching formal test levels. |
+| N07.03 — Agile và phát triển phần mềm thích ứng | newbie-n07-agile-adaptive-development / agile-adaptive-development | Motivation for adaptive development, introductory Agile values, feedback and response to change. Iterative development (revisit/refine) versus incremental development (add usable capabilities); often combined but not identical. Compare adaptive and sequential approaches without claiming one is universally superior; Agile is not Scrum, absence of planning/documentation, or a guarantee of quality. Use a simple shopping application evolution. |
+| N07.04 — Scrum và Kanban trong dự án phần mềm | newbie-n07-scrum-kanban / scrum-kanban | Scrum at recognition depth: Sprint, Product Backlog, Sprint Backlog, Increment and purpose of Scrum events (Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective); accountabilities only as needed to understand the flow, with N08 owning deeper role knowledge. Kanban: visualize workflow, limit WIP, manage flow and improve it; a board alone is not Kanban. Illustrate work progressing across statuses and distinctions from Sprint-based Scrum; practices may coexist. No universal board columns or mandatory separate testing handoff. |
+
+Module identity: newbie-n07; slug software-development-lifecycle; order 7; Vietnamese title **Vòng đời phát triển phần mềm**. Validate technical identities against actual registry/schema before authoring; escalate genuine conflicts.
+
+## Boundaries
+
+N01–N06 establish the system under test. N07 owns lifecycle activities and development approaches; N08 owns organization, roles, work-item types, requirements/acceptance criteria and collaboration; N09 owns environments, version control, build, deployment and release details; F02 owns testing in SDLC, test levels/types, maintenance testing, shift-left, TDD/ATDD/BDD. Quality Engineering deepens Agile/DevOps and process improvement; Test Management deepens project/test planning. Cross-reference rather than duplicate. No mandatory programming, formal test case design, Scrum certification, live project access, paid tools or project management specialization. Use original synthetic examples. Verify authoritative lifecycle, Agile, Scrum and Kanban references during CP research; distinguish framework-specific terminology from universal practice.
+
+## Deliverables
+
+- CP: one module overview, four ordered canonical Vietnamese lessons, four independently readable summaries/PDFs, verified shared knowledge and existing shared components. Use meaningful lifecycle/flow comparisons, not a fixed media quota.
+- QP: shared Question Bank at question-bank/newbie/n07/, four lesson assessments and one cumulative module assessment under existing CA-03 contracts. Assess interpretation of lifecycle events, approach differences and realistic scenarios rather than rote framework terminology or unsupported universal sequences. Reuse CP verified knowledge, stable IDs, semantic versioning and Draft isolation; Supabase runtime source.
+- PP: PP-01 decides need/count/form; nonbinding idea **Software Development Lifecycle Simulator** using a synthetic shopping application feature, requirement-to-delivery observations, Sprint/Kanban work flow and changed requirements. Inline, external or standalone practice using existing contracts is sufficient if learning objectives are met. No mandatory new simulator, backend/schema/engine/dependency, paid service or separate publication authorization. Mít reviews rationale internally.
+
+## Delivery boundary
+
+Follow the current [Module Delivery](../../docs/delivery/module-delivery.md), [publication](../../docs/delivery/publication/publication-standard.md) and [acceptance](../../docs/engineering/modules/content/validation-acceptance.md) rules. The [original approved blueprint and task-specific delivery decision](https://github.com/dnk22/tester-roadmap/blob/3be6a96cc3d2a3b91ce109d0474addf151e4233a/docs/curriculum/newbie/n07-software-development-lifecycle.md) remains immutable. Review exact task scope and approved exceptions from the [task index](../../execution/task-index.md); no execution, reopening, or publication authority is conferred here.

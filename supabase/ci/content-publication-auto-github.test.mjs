@@ -122,7 +122,7 @@ test("only real source changes on trusted dev trigger a publication candidate", 
     eligiblePush(
       event,
       env,
-      () => "docs/workflows/development/implementation-status.md",
+      () => "execution/task-index.md",
     ),
     false,
   );
@@ -132,6 +132,29 @@ test("only real source changes on trusted dev trigger a publication candidate", 
     ),
     false,
   );
+});
+test("new execution record path only enrolls a precisely bound publication catch-up", () => {
+  const path = "execution/tasks/active/F02-DEV-PUBLICATION.md";
+  const index =
+    "| ID | Status | Type | Owner | Priority | Depends on / gates | Record / evidence |\n" +
+    "| --- | --- | --- | --- | --- | --- | --- |\n" +
+    "| F02-DEV-PUBLICATION | APPROVED | Publication | Mít | — | source accepted | [record](tasks/active/F02-DEV-PUBLICATION.md) |\n";
+  const record = "# F02-DEV-PUBLICATION — Execution record";
+  const marker = '<!-- publication-ci-catchup {"base":"' + before + '","version":1} -->';
+  const read = (after, paths = path) => (...args) => {
+    if (args[0] === "diff") return args[1] === "--name-only" ? paths : "M\t" + path;
+    if (args[0] === "rev-parse") return before;
+    if (args[0] === "show") {
+      if (args[1].endsWith(":execution/task-index.md")) return index;
+      if (args[1] === before + ":" + path) return record;
+      if (args[1] === revision + ":" + path) return after;
+    }
+    assert.fail(args.join(" "));
+  };
+  assert.equal(eligiblePush(event, env, read(record + "\nprogress")), false);
+  assert.equal(eligiblePush(event, env, read(record + "\n" + marker)), true);
+  assert.equal(eligiblePush(event, env, read(record + "\n" + marker, path + "\nexecution/evidence/other.md")), false);
+  assert.equal(eligiblePush(event, env, read(record, "curriculum/foundation/f02.md\nexecution/task-index.md")), false);
 });
 test("exact protected dev, owner merge, DEV-only environment and both CI required", async () => {
   assert.equal((await verify({})).pr, 58);
