@@ -25,3 +25,8 @@ test("management records are not knowledge nodes or mandatory reads",()=>{
   assert.ok(!p.required.some(x=>x.path.includes("task-index")||x.path.includes("tasks/active")));
   assert.equal(p.task.id,"X");
 });
+
+test("exact task lookup recognizes cancelled work without making it runnable",()=>{
+  const row="| X | CANCELLED | Tracking | — | — | — | [draft](https://github.com/a/b/blob/"+"a".repeat(40)+"/docs/old.md) |";
+  assert.equal(resolveTask(row,"X").status,"CANCELLED");
+});

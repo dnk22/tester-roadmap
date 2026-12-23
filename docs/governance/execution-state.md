@@ -38,8 +38,9 @@
 | IN_REVIEW | Inspect the existing PR, review and CI; fix scoped feedback on the same branch; do not open a duplicate PR. |
 | INTEGRATED | Merged into dev or already present in its verified baseline. Do not reimplement. |
 | RELEASED | Included in a verified production release. Do not reimplement. |
+| CANCELLED | Explicit PO decision to discontinue work without claiming implementation, integration, release or acceptance. Terminal; never satisfies an integration/release dependency. |
 
-Approval belongs to the PO; ChatGPT records approved scope/revision. Mít can change execution status and evidence, not approve its own work. Explicit approval and spec revision are required even if a task name appears in architecture or roadmap. If a task is already integrated/released, register a new follow-up task ID rather than resetting the old task.
+Approval belongs to the PO; ChatGPT records approved scope/revision. Mít can change execution status and evidence, not approve its own work. Explicit approval and spec revision are required even if a task name appears in architecture or roadmap. If a task is already terminal, register a new follow-up task ID rather than resetting the old task.
 
 ## Claim and resume
 
@@ -59,7 +60,7 @@ HE-03 PO approval permits the existing metadata-only dev update to include the c
 
 ## Compaction
 
-On verified INTEGRATED/RELEASED, retain ID/status and the approved revision, dependency, integration/release evidence and applicable Execution Report with audit receipt through a pinned complete record at a reachable commit. Update the index link before removing the working record in the same atomic metadata commit. Preserve any independent open publication/review task. Never delete evidence before it is reachable and verified; no archive directory or parallel state store required. For historical migrated rows the original complete immutable queue row is the reference. Do not reopen a terminal ID; create a separately approved follow-up.
+On verified INTEGRATED/RELEASED, retain ID/status and the approved revision, dependency, integration/release evidence and applicable Execution Report with audit receipt through a pinned complete record at a reachable commit. Update the index link before removing the working record in the same atomic metadata commit. Preserve any independent open publication/review task. Never delete evidence before it is reachable and verified; no archive directory or parallel state store required. For historical migrated rows the original complete immutable queue row is the reference. PO cancellation records the actual closure decision and preserves pinned approval/evidence (or original draft reference when never admitted); no fabricated review, integration, release or acceptance. Compact active records only after the cancellation decision and actual safe stop are recorded at an immutable reachable revision. No cancellation by automatic task closure. Do not reopen a terminal ID; create a separately approved follow-up.
 
 ## ATC-01 — Automatic source task closure
 

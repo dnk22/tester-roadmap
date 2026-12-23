@@ -90,7 +90,7 @@ export function resolveTask(content, id) {
   const rows=content.split(/\r?\n/).filter(l=>l.startsWith("|")).map(l=>l.split(/(?<!\\)\|/).slice(1,-1).map(x=>x.trim())).filter(c=>c.length===7&&c[0]===id);
   invariant(rows.length===1,"Task ID missing or ambiguous: "+id);
   const [task,status,type,owner,priority,dependencies,record]=rows[0];
-  invariant(["DRAFT","APPROVED","IN_PROGRESS","BLOCKED","PREPARED","IN_REVIEW","INTEGRATED","RELEASED"].includes(status),"Invalid task status: "+task);
+  invariant(["DRAFT","APPROVED","IN_PROGRESS","BLOCKED","PREPARED","IN_REVIEW","INTEGRATED","RELEASED","CANCELLED"].includes(status),"Invalid task status: "+task);
   const link=record.match(/\[[^\]]+\]\(([^)]+)\)/)?.[1];invariant(link,"Missing task record link: "+id);
   return {task,status,type,owner,priority,dependencies,record:relativePath("execution/task-index.md",link)||link};
 }
