@@ -28,14 +28,7 @@ export function readReceipts(records) {
   return result;
 }
 
-export function checkReceipt(
-  unit,
-  fingerprint,
-  render,
-  receipt,
-  reader,
-  _ref,
-) {
+export function checkReceipt(unit, fingerprint, render, receipt, reader, _ref) {
   if (!receipt)
     return [
       "CP-QG07/08: missing bound independent review evidence in the active task record.",

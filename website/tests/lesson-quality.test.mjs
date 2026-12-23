@@ -397,7 +397,10 @@ test("published and Draft evidence require intact PDF and screenshot entries and
   assert.equal(check(artifactUnit), true);
   const draftUnit = { ...artifactUnit, status: "draft" };
   assert.equal(check(draftUnit), true);
-  assert.equal(check(draftUnit, "product", () => undefined), false);
+  assert.equal(
+    check(draftUnit, "product", () => undefined),
+    false,
+  );
   assert.equal(
     check({ ...draftUnit, pdf: { resourceSha256: pdf.resourceSha256 } }),
     false,
