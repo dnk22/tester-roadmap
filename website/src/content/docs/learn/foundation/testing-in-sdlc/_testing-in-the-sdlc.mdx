@@ -47,10 +47,15 @@ Trong tình huống giả lập, khách gửi yêu cầu lúc **14:06** và hệ
 
 Khi chỉ có bản nháp, có thể hỏi: “Tính 30 phút từ lúc gửi hay lúc xác nhận, và đúng thời điểm đủ 30 phút thì khách còn nhận được không?” Nếu tính từ lúc gửi, mốc đủ 30 phút là **14:36**; nếu tính từ lúc xác nhận, mốc đó là **14:38**. Hai cách hiểu có thể cho kết quả khác nhau ở _cùng một phút_. Đây là điểm chưa rõ của quy tắc, không phải kết quả không đạt của một bản chạy.
 
-| Lượt độc lập | Kỳ vọng theo EC-01 v2                                                 | Quan sát được cung cấp                                           |
-| ------------ | --------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| 14:37        | Chỗ giữ còn hiệu lực, khách vẫn được nhận.                            | Không có kết quả thực tế của lượt này.                           |
-| 14:38        | Báo hết hạn, không cho nhận bằng chỗ giữ cũ; chỗ khả dụng từ 0 lên 1. | Trên bản T31, hệ thống vẫn cho nhận và số chỗ khả dụng vẫn là 0. |
+**14:37 · Lượt độc lập**
+
+- **Kỳ vọng theo EC-01 v2:** Chỗ giữ còn hiệu lực, khách vẫn được nhận.
+- **Quan sát được cung cấp:** Không có kết quả thực tế của lượt này.
+
+**14:38 · Lượt độc lập**
+
+- **Kỳ vọng theo EC-01 v2:** Báo hết hạn, không cho nhận bằng chỗ giữ cũ; chỗ khả dụng từ 0 lên 1.
+- **Quan sát được cung cấp:** Trên bản T31, hệ thống vẫn cho nhận và số chỗ khả dụng vẫn là 0.
 
 Lượt 14:38 của T31 không phù hợp quy tắc đã chốt. Kiểm cả phản hồi lúc nhận và số chỗ ở kho giúp tránh kết luận chỉ dựa vào thông báo trên màn hình. Ta chưa biết bộ phận nào gây sai và không thể nói lượt 14:37 đạt khi chưa có kết quả. Hai lượt dùng dữ liệu khởi tạo riêng để lần nhận thành công ở lượt trước không làm thay đổi điều kiện lượt sau.
 
