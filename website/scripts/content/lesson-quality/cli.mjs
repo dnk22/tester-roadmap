@@ -19,7 +19,6 @@ const { values } = parseArgs({
   options: {
     base: { type: "string" },
     "calibrate-f01": { type: "boolean" },
-    "retain-private-evidence": { type: "boolean" },
   },
   strict: true,
 });
@@ -51,11 +50,6 @@ const report = {
   result: "NOT_RUN",
   units: [],
 };
-const retainRestricted = values["retain-private-evidence"] === true;
-assert.ok(
-  !retainRestricted || process.env.GITHUB_ACTIONS !== "true",
-  "Private browser files cannot be retained by the public artifact workflow.",
-);
 let fixture;
 const servers = [];
 
@@ -147,7 +141,7 @@ try {
       await capture(preview.url, { units: inspections }, output);
     }
     if (draft.length) {
-      // Only the restricted capture sees the DEV-shaped graph, so its
+      // Only the isolated Draft capture sees the DEV-shaped graph, so its
       // sidebar cannot bleed into a published lesson screenshot.
       const site = await fixture.checkout("site");
       Object.assign(fixture.env, {
@@ -164,20 +158,7 @@ try {
         ),
       );
       report.units.push(...inspections);
-      const restrictedOutput = retainRestricted
-        ? join(root, "website/test-results/lesson-quality-private", candidate)
-        : join(site, "restricted-evidence");
-      await mkdir(restrictedOutput, { recursive: true, mode: 0o700 });
-      try {
-        await capture(preview.url, { units: inspections }, restrictedOutput);
-      } finally {
-        if (retainRestricted)
-          await writeFile(
-            join(restrictedOutput, "private-observations.json"),
-            JSON.stringify({ ...report, units: inspections }, null, 2) + "\n",
-            { mode: 0o600 },
-          );
-      }
+      await capture(preview.url, { units: inspections }, output);
     }
     const receipts = readReceipts(reader.records(base, candidate));
     const getArtifact = artifactReader(process.env.GITHUB_TOKEN);

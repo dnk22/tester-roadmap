@@ -243,19 +243,14 @@ test("missing, stale, wrong-locale, skipped or self-review evidence and unclosed
     { ...receipt, producers: ["reviewer"] },
   ])
     assert.ok(check(changed).length);
-  assert.ok(check(receipt, { restricted: true }).length);
   assert.deepEqual(
-    check(
-      {
-        ...receipt,
-        visibility: "restricted",
-        privateReview: {
-          reference: "restricted-evidence-ref",
-          reviewer: "reviewer",
-          result: "PASS",
-        },
-      },
-      { restricted: true },
+    checkReceipt(
+      { ...unit, lesson: { ...lesson, status: "draft" } },
+      product,
+      routes,
+      receipt,
+      git,
+      rev,
     ),
     [],
   );
@@ -340,7 +335,7 @@ test("Website CI evidence reads a verified bounded archive without forwarding th
   );
 });
 
-test("published evidence requires actual intact PDF and screenshot entries, correct observations and exact source", async () => {
+test("published and Draft evidence require intact PDF and screenshot entries and exact source", async () => {
   const { matchesArtifact, verifyEvidenceFiles } =
     await import("../scripts/content/lesson-quality/artifact.mjs");
   const { sha256 } =
@@ -394,12 +389,36 @@ test("published evidence requires actual intact PDF and screenshot entries, corr
         { sourceHead: candidate, product, units: [unit] },
         readFile,
       ),
-      lessonUnit,
+      { ...lessonUnit, lesson: { ...lesson, status: unit.status } },
       "product",
       [route],
       receipt,
     );
   assert.equal(check(artifactUnit), true);
+  const draftUnit = { ...artifactUnit, status: "draft" };
+  assert.equal(check(draftUnit), true);
+  assert.equal(check(draftUnit, "product", () => undefined), false);
+  assert.equal(
+    check({ ...draftUnit, pdf: { resourceSha256: pdf.resourceSha256 } }),
+    false,
+  );
+  assert.equal(
+    check({
+      ...draftUnit,
+      rendered: [
+        {
+          ...route,
+          browser: route.browser.map(({ width, height, theme, outcome }) => ({
+            width,
+            height,
+            theme,
+            outcome,
+          })),
+        },
+      ],
+    }),
+    false,
+  );
   const verified = verifyEvidenceFiles(
     { sourceHead: candidate, product: "product", units: [artifactUnit] },
     read,
@@ -531,41 +550,28 @@ test("VI Summary change selects EN with active VI fallback but not EN with own c
   }
 });
 
-test("failed Draft browser capture cannot serialize authored paths, text, filenames, state, private refs or raw errors", async () => {
+test("Draft report retains exact reviewable evidence even on a failed gate", async () => {
   const { publicReport } =
     await import("../scripts/content/lesson-quality/report.mjs");
-  const hidden = "PRIVATE-TEXT";
   const draft = {
     status: "draft",
-    key: hidden,
-    mode: "lesson",
-    source: "source",
-    summary: null,
-    rawError: hidden,
-    issues: [hidden],
-    pdf: { file: hidden, result: "DOWNLOADED", resourceSha256: "bytes" },
+    key: "stable:vi",
     rendered: [
       {
-        route: hidden,
-        sha256: "html",
-        diagnostics: [{ id: "only-id", path: hidden, excerpt: hidden }],
+        route: "/learn/example/",
         browser: [
           {
-            width: 390,
-            height: 844,
-            theme: "dark",
             outcome: "FAIL",
-            error: hidden,
-            fullPage: { file: hidden },
+            fullPage: { file: "stable-vi-0.png", sha256: "capture" },
           },
         ],
       },
     ],
+    pdf: { file: "stable-vi-0.pdf", sha256: "pdf" },
   };
-  const safe = publicReport({ result: "FAIL", units: [draft] });
-  assert.equal(safe.units[0].rendered[0].browser[0].outcome, "FAIL");
-  assert.equal(safe.units[0].key, undefined);
-  assert.doesNotMatch(JSON.stringify(safe), /PRIVATE-TEXT/u);
+  const report = publicReport({ result: "FAIL", units: [draft] });
+  assert.deepEqual(report.units[0], draft);
+  assert.equal(report.result, "FAIL");
 });
 
 test("restoring an archived lesson admits it; approved source-first Summary is not an already rendered lesson", () => {

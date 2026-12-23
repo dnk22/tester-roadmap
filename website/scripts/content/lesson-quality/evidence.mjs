@@ -35,7 +35,6 @@ export function checkReceipt(
   receipt,
   reader,
   _ref,
-  { restricted = false } = {},
 ) {
   if (!receipt)
     return [
@@ -75,16 +74,6 @@ export function checkReceipt(
     artifactIdentity(receipt.artifact),
     "CP-QG08: missing Website CI machine evidence artifact URL.",
   );
-  if (restricted) {
-    const access = receipt.privateReview;
-    reject(
-      receipt.visibility === "restricted" &&
-        access?.result === "PASS" &&
-        access.reviewer === receipt.reviews?.["CP-09"]?.reviewer &&
-        /^[A-Za-z0-9._-]+$/u.test(access.reference ?? ""),
-      "CP-QG08: missing independently verified restricted MP evidence reference and access; do not publish Draft files.",
-    );
-  }
   const shown = Object.fromEntries(
     render.map(({ route, sha256 }) => [route, sha256]),
   );

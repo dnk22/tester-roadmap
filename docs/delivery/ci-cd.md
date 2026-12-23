@@ -12,7 +12,7 @@
 
 Follow [CA-08 Content Validation & Acceptance](../engineering/modules/content/validation-acceptance.md): risk-based regression in addition to mandatory CI, five quality gates, record actual evidence and N/A reasons, no waiver for blocking defects. PASS WITH CONDITIONS only for explicitly accepted noncritical residual issues. Use the exact current task and applicable integrated contracts.
 
-Website CI runs on pull requests targeting dev/main, pushes to both branches, and manual dispatch. No path filters so the validate check is produced even for documentation-only PRs. Cancel obsolete runs for the same event/ref; unrelated branches and PRs do not cancel each other. Existing pinned action revisions, Node and pnpm remain unchanged. Read-only workflow permissions; no backend credentials needed for the current static build.
+Website CI runs on pull requests targeting dev/main, pushes to both branches, and manual dispatch. No path filters so the validate check is produced even for documentation-only PRs. Cancel obsolete runs for the same event/ref; unrelated branches and PRs do not cancel each other. Existing pinned action revisions, Node and pnpm remain unchanged. Read-only workflow permissions; no backend credentials needed for the current static build. Under MP-02, Website CI retains exact-candidate Draft as well as Published lesson screenshots, interaction captures, PDFs and their manifest in the existing lesson-quality artifact, even when independent receipts are pending. The isolated Draft build is never uploaded or deployed; normal build visibility checks and all acceptance gates remain binding.
 
 Baseline full Website CI commands in `website/` (see the [workflow](../../.github/workflows/website-ci.yml) for the complete sequence):
 
