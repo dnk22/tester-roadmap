@@ -11,9 +11,11 @@
 
 Lightweight required information for each actual delegated subtask; message or structured note, no YAML infrastructure or extra queue entries. Extend MA-04. Mít confirms actual runtime capability before delegation; role/profile reference is not enough without context.
 
+Use an admitted parent for implementation. For an actual QA-PATROL session or bounded read-only corrective intake under existing standing authority, use the actual session ID instead of inventing a parent task. Pin the applicable policy and exact deployment/finding evidence as relevant. Scope tools and outputs to the authorized session or pre-admission decision; preserve applicable QA evidence writes and ER requirements. A session assignment does not admit work, grant new access or authorize a source/queue write; follow the owning QA/CD workflow.
+
 ```yaml
-parentTask: <existing admitted parent>
-approvedRevision: <immutable spec reference>
+parentTask: <existing admitted parent or actual authorized session ID>
+approvedRevision: <immutable spec or pinned applicable standing authority>
 subTask: <unique bounded subtask>
 instanceId: <unique worker instance within parent/session; not role name>
 role: <AR profile and MA authority>

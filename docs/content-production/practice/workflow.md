@@ -67,4 +67,13 @@ QP and PP share CP inputs and do not inherently depend on each other. Use stable
 ## Module delivery boundary
 
 For new module work, [Module Delivery](../../delivery/module-delivery.md) defines parent admission, delivery unit, shared handoffs, PO acceptance and separate publication. This workstream does not independently grant a claim, PR, merge or hosted authority. Previously approved corrections retain their exact scope.
-Apply its autonomous Practice discovery rule: PP-01/02 within every admitted module with independent AR-06 review, PP-03–08 as relevant to selected activities; justify none where appropriate. No artificial exercise or hidden scope expansion.
+Apply its autonomous Practice discovery rule: PP-01/02 within every admitted module with independent AR-06 review (AR-07 feasibility where applicable). Assess each selected activity independently; any combination may apply. Practice remains optional and does not gate a learner's lesson/module completion.
+
+| Reviewed selection | Evidence for the Practice delivery handoff |
+| --- | --- |
+| Standalone | Applicable PP-03–08 and independent final review on the actual activity. |
+| Inline | CP owns design/implementation and the affected applicable independent CP checks on the actual lesson candidate. If PP proposes an addition after the stable CP handoff, return it through the existing CP correction and affected-evidence rules; do not make the initial CP handoff depend on PP or open an unapproved component change. |
+| External | Independent checks on usable link, learning relevance, prerequisites and limits; no substitute for actual learner evidence and no tracked completion from opening a link. |
+| None | Independently reviewed PP-01/02 rationale; no artificial exercise or evidence for inapplicable stages. |
+
+An unresolved selection is not none. [Capability Graph](../../governance/harness/documentation-graph.md#capability-relationships--cg-po-refinement-2026-12-23-ict) projects the applicable verified outputs, not approval or a new stage, gate or authority. Keep existing module-level integrated review and exact-candidate validation.

@@ -1,6 +1,6 @@
 # Navigation & Routing v0.6
 
-Date: 2026-12-12. AGREED: NAV01–NAV25, including product terminology. Design approval only; CONTENT-ARCH remains DRAFT for implementation. Public copy follows [Product Terminology](product-terminology.md). Internal Domain/Module/Lesson names and IDs remain unchanged.
+Date: 2026-12-12. AGREED: NAV01–NAV25, including product terminology. This records the approved navigation contract, not implementation admission. Public copy follows [Product Terminology](product-terminology.md). Internal Domain/Module/Lesson names and IDs remain unchanged.
 
 ## 1. Global navigation and homepage
 
@@ -12,7 +12,7 @@ PO-approved CL target design (2026-12-15 ICT; execution limited to Quiz setup no
 
 ## 2. Lessons
 
-Sidebar: area overview -> expandable topic -> topic overview -> expandable chapter -> combined chapter overview -> ordered lessons -> chapter quiz. No separate chapter summary or nested Learn/Review/Practice under each lesson. Use human-readable localized titles, not technical IDs or internal taxonomy labels. Chapter overview summarizes knowledge and links corresponding lessons. Lesson ends with embedded Knowledge Check, references and related practice before quiz. Previous/next follows published content order, with last lesson next to chapter quiz. Overview and chapter quiz are not lessons; no learning-access gate based on progress. Show current route and expand ancestors on direct navigation/refresh. Preserve existing Starlight desktop/mobile behavior and accessibility; keep scroll/context where feasible. Right-side TOC remains available on suitable long content.
+Sidebar: area overview -> expandable topic -> topic overview -> expandable chapter -> combined chapter overview -> ordered lessons -> chapter quiz. No separate chapter summary or nested Learn/Review/Practice under each lesson. Use human-readable localized titles, not technical IDs or internal taxonomy labels. Chapter overview summarizes knowledge and links corresponding lessons. See the [Design System lesson shell](../../ui/design-system.md#lesson) for the order of references, embedded Knowledge Check, related Practice and navigation. Previous/next follows published content order, with last lesson next to chapter quiz. Overview and chapter quiz are not lessons; no learning-access gate based on progress. Show current route and expand ancestors on direct navigation/refresh. Preserve existing Starlight desktop/mobile behavior and accessibility; keep scroll/context where feasible. Right-side TOC remains available on suitable long content.
 
 ## 3. Canonical route contract
 

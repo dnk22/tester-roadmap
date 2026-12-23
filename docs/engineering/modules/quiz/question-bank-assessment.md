@@ -9,11 +9,11 @@
 ```
 <!-- /docs-graph -->
 
-Date: 2026-12-12. PO approved QB01–QB21 and the logical architecture below. Design only; CONTENT-ARCH remains DRAFT for implementation. Applies to Newbie and Foundation first, then subsequent approved module slices. This supersedes earlier OPEN logical sampling/count/grading proposals in Learning Content Framework, Content Hierarchy, Content Metadata and Navigation & Routing; physical contracts, implementation and version/publication details remain OPEN.
+Date: 2026-12-12. PO approved QB01–QB21 and the logical architecture below. This records the logical assessment contract, not task admission. Applies to Newbie and Foundation first, then subsequent approved module slices. This supersedes earlier logical sampling/count/grading proposals; follow the linked current Data, versioning and publication contracts for their respective implementation boundaries.
 
 ## 1. Source and relationships
 
-One centralized Supabase PostgreSQL Question Bank, maintained through CMS. One canonical question belongs to exactly one Lesson via lessonId; derive Module and Domain through explicit Content Registry parent relationships, not ID prefixes or redundant editable parent columns. Reuse questions across Lesson Quiz, Module Quiz and flexible Custom Quiz; future Mock Exams may reuse the bank but are outside MVP. Git lesson/overview metadata remains authoritative for curriculum; derived DB Content Registry links questions to it. No duplicate independently maintained JSON bank. No separate Backend Server required: Supabase Data API/RPC and database permissions enforce access.
+Git Question Bank JSON is the canonical authoring source. The centralized Supabase PostgreSQL bank is authoritative for eligible published questions at runtime. A canonical question belongs to one Lesson via lessonId; derive Module and Domain through explicit Content Registry parent relationships, not ID prefixes or redundant editable parent columns. Lesson, Module and Custom Quiz reuse that bank; Mock Exams are outside MVP. The DB Content Registry is derived from Git curriculum, not a second authoring source. No separate backend server or editable bank is introduced; Data API/RPC and the [data/security contracts](../../data/data-architecture.md) enforce access.
 
 ## 2. Logical question contract
 
@@ -32,11 +32,11 @@ One centralized Supabase PostgreSQL Question Bank, maintained through CMS. One c
 | version | Required question revision |
 | createdAt, updatedAt | Required audit timestamps |
 
-Limited safe Markdown for content/explanation (code, tables, images as needed); no executable MDX or unsanitized arbitrary HTML from CMS. Clear selection instructions, unambiguous answers, meaningful distractors testing misconceptions. No partial credit, custom weights, exam-specific metadata, or additional question types until justified by actual content. CA-06 [Versioning & Internationalization](../content/versioning-i18n.md) agrees semantic integer versions, shared option IDs/answers and VI/EN content localization; JSONB preferred pending physical schema.
+Limited safe Markdown for content/explanation (code, tables, images as needed); no executable MDX or unsanitized arbitrary HTML. Clear selection instructions, unambiguous answers, meaningful distractors testing misconceptions. No partial credit, custom weights, exam-specific metadata, or additional question types until justified by actual content. CA-06 [Versioning & Internationalization](../content/versioning-i18n.md) agrees semantic integer versions, shared option IDs/answers and VI/EN content localization; JSONB preferred pending physical schema.
 
 ## 3. Assessment definitions and assignment
 
-Question Bank stores reusable questions. Assessment Definition describes generation rules; Quiz Assignment fixes the ordered question IDs and versions for a single attempt; Quiz Attempt records submitted results. Lesson/Module assessment configuration may be declared with Git curriculum metadata and synchronized via Content Registry; no separate Assessment CMS required initially. Exact source/config format and manifest synchronization remain OPEN.
+Question Bank stores reusable questions. Assessment Definition describes generation rules; Quiz Assignment fixes the ordered question IDs and versions for a single attempt; Quiz Attempt records submitted results. Lesson/Module assessment definitions are Git-authored and synchronized through the derived Content Registry under the [publication standard](../../../delivery/publication/publication-standard.md).
 
 | Purpose | Scope | Count | Completion |
 |---|---|---|---|
@@ -63,15 +63,13 @@ Published Question Bank presentation-only via narrowly scoped public content API
 
 CA-06 agrees fixed Account authoritative assignment snapshots, Guest current-version-only server grading and explicit mismatch restart (PO amendment), old module assessment pass not applicable to newer scope, and explicit restart on unavailable/expired snapshot. Translation must match assigned version; no resampling on language switch. Exact storage, expiry/cleanup and read-model needs-review/mode semantics pending physical contracts.
 
-## 7. CMS and first slice
+## 7. Publication and runtime boundaries
 
-Supabase is the canonical bank. First slice may use validated seed/import artifacts via authorized admin tooling, or a minimal Question Management CMS if useful; neither a permanent second editable bank nor a full CMS prerequisite. CMS target: create/edit, find/filter, review, publish/archive, select lessons from registry, explicit admin authorization. Saving does not automatically publish. Exact timing, workflow/roles, import conflict semantics, media handling and physical schema remain OPEN; no CMS implementation approved by this document.
+Follow the [publication runbook](../../../delivery/publication/publication-runbook.md#authoring-validation-and-import-selection) for all-authored-row validation, eligible Published imports, Draft isolation, stable identity/version, explicit archive, conflict detection and affected coverage. No CMS prerequisite and no database editing as a second authoring channel. The [Quiz Engine](quiz-engine.md) uses the eligible published database pool under existing scope, version, assignment and grading contracts, without a global FE/DB digest or schema-equality veto. This does not remove publication compatibility checks or non-Quiz content gates.
 
-CA-07 [Content Publication Pipeline](../../../delivery/publication/publication-standard.md) agrees canonical DB bank and validated JSON import/dry run/conflict detection, no deletion by omission, validation of affected published assessment coverage on mutations, and compatible question-only publishing without FE deploy. Exact import transaction/API and safe FE/DB cutover pending implementation.
+## 8. BE-02 compatibility
 
-## 8. BE-02 impact and open contracts
-
-Replace LEVEL/PHASE scopes with DOMAIN/MODULE; retain LESSON/GLOBAL. Revise LESSON+ALL exact full-set completion to exact assigned random set; add designated Module Quiz purpose/pass state, official registry/bank, typed Guest/Account assignment and history/progress contracts. Preserve security, transactional grading, retention, idempotency, auth and sync baseline; no reopening BE-02, no dual legacy implementation. Applied PostgreSQL migrations immutable; reviewed forward migrations if needed. Physical PostgreSQL/IndexedDB schemas, RPC/DTO changes, version/translation, publication ordering, manifest, validation, CMS timing, and slice implementation/authoring authorization remain OPEN for CA-06/07/08 and bounded specs. No application code, DB mutation or release.
+The logical Quiz scope is DOMAIN/MODULE/LESSON/GLOBAL. Preserve BE-02 security, transactional grading, retention, idempotency, auth and sync; no dual legacy implementation. Follow [Data Architecture](../../data/data-architecture.md) and its linked API, schema and security contracts for physical fields, ACL/RLS and persistence. Applied migrations remain immutable. No application, database, deployment or release authority is introduced here.
 
 ## 9. Decision register
 
@@ -96,7 +94,7 @@ Replace LEVEL/PHASE scopes with DOMAIN/MODULE; retain LESSON/GLOBAL. Revise LESS
 | QB17 | Guest and Account server-side grading; Guest local persistence, Account server persistence (PO amendment 2026-12-13) |
 | QB18 | Account assignment authorized server-side |
 | QB19 | Durable Module Quiz pass independent of history |
-| QB20 | Validated import first or minimal CMS; no comprehensive CMS prerequisite |
+| QB20 | Validated Git authoring and authorized import; no CMS prerequisite |
 | QB21 | Mock Exam out of MVP |
 
 Revision v0.4 (2026-12-13 ICT): PO replaces Guest offline/local grading with online read-only server grading, presentation-only public bank, unchanged local persistence and Account authoritative submission. ABUSE-01 deferred system-wide design.

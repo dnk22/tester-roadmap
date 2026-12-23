@@ -12,7 +12,7 @@
 
 ## CP-09 acceptance requirements
 
-Verify exact integrated candidate in actual browser and downloaded PDF; accessibility, responsive, theme/locale/fallback, semantics/spacing, shared contract, no overflow, links and metadata, PDF pagination/legibility/embedded text and matching version, actual assessment/Practice behavior within scope, existing CI and tests. Use appropriate fixture/isolated data only. Record actual evidence and NOT_RUN, no fake browser/device/hosted results. Fix and rerun affected checks. AR-08 independently verifies the exact integrated candidate; Mít checks evidence completeness/provenance and coordinates handoff before IN_REVIEW. Architect/PO acceptance remains mandatory.
+Verify exact integrated candidate in actual browser and downloaded PDF; accessibility, responsive, theme/locale/fallback, semantics/spacing, shared contract, no overflow, links and metadata, PDF pagination/legibility/embedded text and matching version, actual assessment/Practice behavior for existing or pinned applicable artifacts at this [CP handoff](workflow.md#execution-and-handoffs), plus existing CI and tests. Integrated module QA still exercises the actual combined candidate. Use appropriate fixture/isolated data only. Record actual evidence and NOT_RUN, no fake browser/device/hosted results. Fix and rerun affected checks. AR-08 independently verifies the exact integrated candidate; Mít checks evidence completeness/provenance and coordinates handoff before IN_REVIEW. Architect/PO acceptance remains mandatory.
 
 ## Actual presentation/PDF evidence
 
