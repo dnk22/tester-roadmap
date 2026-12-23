@@ -4,8 +4,8 @@ const INDEX="execution/task-index.md";
 const PRE_REFACTOR_INDEX="docs/workflows/development/implementation-status.md";
 const TEMPLATE="docs/governance/harness/execution-graph.md";
 const HEADER="| ID | Status | Type | Owner | Priority | Depends on / gates | Record / evidence |";
-const statuses=new Set(["DRAFT","APPROVED","IN_PROGRESS","BLOCKED","PREPARED","IN_REVIEW","INTEGRATED","RELEASED"]);
-const terminal=s=>s==="INTEGRATED"||s==="RELEASED";
+const statuses=new Set(["DRAFT","APPROVED","IN_PROGRESS","BLOCKED","PREPARED","IN_REVIEW","INTEGRATED","RELEASED","CANCELLED"]);
+const terminal=s=>s==="INTEGRATED"||s==="RELEASED"||s==="CANCELLED";
 const immutable=/^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[a-f0-9]{40}\/.+/i;
 const stable=/^[A-Z][A-Z0-9.-]*$/;
 const mark=/<!-- execution-graph -->\r?\n```json\r?\n([\s\S]*?)\r?\n```\r?\n<!-- \/execution-graph -->/;
@@ -61,7 +61,7 @@ export function taskErrors(rows,files,paths,baseRows){
     }else if(!immutable.test(r.record)&&!pathsSet.has("execution/"+r.record))errors.push(r.id+": missing draft reference");
     const before=baseRows?.get(r.id);
     if(before&&terminal(before.status)){
-      if(!terminal(r.status)||(before.status==="RELEASED"&&r.status!=="RELEASED"))errors.push(r.id+": terminal ID reopened or regressed");
+      if(r.status!==before.status&&!(before.status==="INTEGRATED"&&r.status==="RELEASED"))errors.push(r.id+": terminal ID reopened or regressed");
       // A pinned target is immutable, but its pointer can still be silently replaced.
       // Preserve the full original URL (including its fragment) across revisions.
       if(r.record!==before.record)errors.push(r.id+": terminal evidence reference changed");

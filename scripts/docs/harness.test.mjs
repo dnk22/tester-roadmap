@@ -57,3 +57,16 @@ test("moving canonical index preserves baseline lifecycle comparison and exclude
   assert.ok(guard(newRef,graph,before,graph).errors.includes("X: terminal evidence reference changed"));
   assert.ok(guard(snapshot([...files,{path:legacy,content:head+row("X")}]),graph).errors.some(x=>x.includes("Non-knowledge path")));
 });
+
+test("PO-cancelled work is terminal, non-runnable, and never becomes implementation or release",()=>{
+  const prior=parseIndex(head+row("X","DRAFT"));
+  const cancelled=parseIndex(head+row("X","CANCELLED"));
+  assert.deepEqual(taskErrors(cancelled,[],[],prior),[]);
+  assert.deepEqual(projectTasks(head+row("X","CANCELLED")).tasks,[]);
+  assert.equal(projectTasks(head+row("X","CANCELLED"),"X").tasks[0].status,"CANCELLED");
+  for(const status of ["DRAFT","APPROVED","IN_PROGRESS","BLOCKED","PREPARED","IN_REVIEW","INTEGRATED","RELEASED"])
+    assert.ok(taskErrors(parseIndex(head+row("X",status)),[],[],cancelled).includes("X: terminal ID reopened or regressed"));
+  for(const status of ["INTEGRATED","RELEASED"])
+    assert.ok(taskErrors(cancelled,[],[],parseIndex(head+row("X",status))).includes("X: terminal ID reopened or regressed"));
+  assert.ok(taskErrors(parseIndex(head+row("X","CANCELLED","[record](missing.md)")),[],[],prior).some(x=>x.includes("immutable")));
+});
