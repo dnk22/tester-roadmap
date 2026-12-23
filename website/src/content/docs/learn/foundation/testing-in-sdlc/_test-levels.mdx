@@ -79,12 +79,7 @@ Một khách mua 2 món, mỗi món **120.000 ₫**, dùng mã giảm cố đị
 
 ### Chỉ kiểm phần tính tiền
 
-<Term
-  term="Component testing (unit testing)"
-  gloss="kiểm thử thành phần, hay kiểm thử đơn vị"
-  locale="vi"
-/>
-kiểm một phần riêng biệt.
+Ở cấp <Term term="Component testing (unit testing)" gloss="kiểm thử thành phần, hay kiểm thử đơn vị" locale="vi" />, ta kiểm một phần riêng biệt.
 
 - **Đối tượng/căn cứ:** Căn cứ là quy tắc tính giá; cho phần Tính giá trực tiếp nhận số lượng 2 và mã giảm hợp lệ, không gọi Giỏ hay PayLab.
 - **Quan sát/giới hạn:** Thực tế trả **240.000 ₫**, thay vì **220.000 ₫**. Lượt kiểm này cho thấy phần tính giá chưa cho kết quả có khoản giảm đúng với đầu vào đó. Nó không chứng minh Giỏ gửi sai hoặc hệ thanh toán có lỗi.
@@ -92,12 +87,7 @@ kiểm một phần riêng biệt.
 
 ### Kiểm Giỏ và Tính giá nói chuyện với nhau
 
-<Term
-  term="Component integration testing"
-  gloss="kiểm thử tích hợp thành phần"
-  locale="vi"
-/>
-kiểm tương tác giữa các thành phần trong cùng hệ.
+Ở cấp <Term term="Component integration testing" gloss="kiểm thử tích hợp thành phần" locale="vi" />, ta kiểm tương tác giữa các thành phần trong cùng hệ.
 
 - **Đối tượng/căn cứ:** Đối chiếu trao đổi giữa Giỏ và Tính giá trong Shop theo thỏa thuận nội bộ về số lượng, mã và số tiền trả về.
 - **Quan sát/giới hạn:** Lần này, phần Tính giá khi nhận đầu vào đúng trong lượt cô lập trả đúng. Nhưng quan sát trao đổi trong Shop cho thấy Giỏ gửi số lượng **1** thay cho **2**, dù giỏ có hai món. Đầu vào truyền giữa hai phần sai. Đây là bằng chứng ở chỗ hai phần phối hợp, không cần kiểm PayLab để thấy nó.
@@ -105,8 +95,7 @@ kiểm tương tác giữa các thành phần trong cùng hệ.
 
 ### Kiểm hành vi của Shop sau khi các phần đã ráp
 
-<Term term="System testing" gloss="kiểm thử hệ thống" locale="vi" /> kiểm hành
-vi và khả năng của một hệ đã ráp.
+Ở cấp <Term term="System testing" gloss="kiểm thử hệ thống" locale="vi" />, ta kiểm hành vi và khả năng của một hệ đã ráp.
 
 - **Đối tượng/căn cứ:** Theo đặc tả Shop, khi đặt mua giỏ trên và kết quả thanh toán thành công, Shop phải tạo đơn có tổng **220.000 ₫** và gắn đúng mã đơn với phiên đặt hàng thử. Nhóm dùng một bộ mô phỏng PayLab trả thành công để tập trung vào Shop.
 - **Quan sát/giới hạn:** Quan sát từ giỏ đến đơn cho thấy số tiền và mã liên kết đúng, nên Shop đạt phép kiểm hệ thống này. Bộ mô phỏng chỉ cung cấp phản hồi đã định; lượt đó không chứng minh Shop và PayLab thật trao đổi đúng.
@@ -116,12 +105,7 @@ vi và khả năng của một hệ đã ráp.
 
 ### Kiểm Shop nối đúng với hệ ngoài
 
-<Term
-  term="System integration testing"
-  gloss="kiểm thử tích hợp hệ thống"
-  locale="vi"
-/>
-kiểm sự trao đổi giữa các hệ thống.
+Ở cấp <Term term="System integration testing" gloss="kiểm thử tích hợp hệ thống" locale="vi" />, ta kiểm sự trao đổi giữa các hệ thống.
 
 - **Đối tượng/căn cứ:** Dùng một <Term term="sandbox" gloss="môi trường thử tách khỏi giao dịch thật" locale="vi" /> đại diện cho PayLab, thay vì dùng bộ mô phỏng chỉ trả đáp án có sẵn. Lượt kiểm đối chiếu hợp đồng trao đổi: hai bên thống nhất cách nhận diện đơn, số tiền, loại tiền và trạng thái.
 - **Quan sát/giới hạn:** Shop gửi đúng **220.000 ₫**, PayLab có trả kết quả nhưng kết quả đó không ghép được với mã đơn như thỏa thuận. Do đó phép kiểm liên kết không đạt, dù số tiền gửi đi đúng. Chưa đủ bằng chứng để quy sai cho một bên.
@@ -129,12 +113,7 @@ kiểm sự trao đổi giữa các hệ thống.
 
 ### Kiểm quy trình có đáp ứng việc người ta cần làm không
 
-<Term
-  term="Acceptance testing"
-  gloss="kiểm thử chấp nhận, hay nghiệm thu"
-  locale="vi"
-/>
-đánh giá sự phù hợp với nhu cầu và mức sẵn sàng sử dụng trong bối cảnh sẽ áp
+Ở cấp <Term term="Acceptance testing" gloss="kiểm thử chấp nhận, hay nghiệm thu" locale="vi" />, ta đánh giá sự phù hợp với nhu cầu và mức sẵn sàng sử dụng trong bối cảnh sẽ áp
 dụng.
 
 - **Đối tượng/căn cứ:** Căn cứ ở quầy Shop: nhân viên phải tìm đúng đơn **đã trả tiền** và xác nhận giao hàng đúng một lần. Cho người đại diện quầy thử tìm một đơn đã trả và một đơn chưa trả trong dữ liệu giả lập.
@@ -146,12 +125,7 @@ Cùng một hành trình đặt rồi nhận hàng, có thể đánh giá theo h
 - **Đặc tả Shop:** xem Shop làm đúng những gì đã đặc tả.
 - **Nhu cầu tại quầy:** xem nhân viên thực hiện được công việc ở điều kiện thực tế.
 
-<Term
-  term="End-to-end (E2E)"
-  gloss="kiểm một quá trình từ đầu đến cuối trong phạm vi đã nêu"
-  locale="vi"
-/>
-nói đến điểm bắt đầu, điểm đến và tính liền mạch, không tự biến một lượt thành
+Cụm từ <Term term="End-to-end (E2E)" gloss="kiểm một quá trình từ đầu đến cuối trong phạm vi đã nêu" locale="vi" /> nói đến điểm bắt đầu, điểm đến và tính liền mạch, không tự biến một lượt thành
 nghiệm thu. Các cấp kiểm thử có thể chồng thời gian; một dự án có thể quy định
 bước trước đủ điều kiện mới sang bước sau, nhưng năm cấp không phải lịch cứng áp
 dụng cho mọi dự án.
