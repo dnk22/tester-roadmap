@@ -77,7 +77,6 @@ export function verifyEvidenceFiles(manifest, read) {
     }
   }
   for (const unit of manifest.units) {
-    if (unit.status === "draft") continue;
     verify(unit.pdf, "pdf");
     for (const { browser } of unit.rendered)
       for (const state of browser ?? []) {
@@ -197,19 +196,10 @@ export function artifactReader(token, fetcher = fetch) {
   };
 }
 
-export function matchesArtifact(
-  manifest,
-  unit,
-  product,
-  render,
-  receipt,
-  { restricted = false } = {},
-) {
+export function matchesArtifact(manifest, unit, product, render, receipt) {
   if (manifest.sourceHead !== receipt.candidate || manifest.product !== product)
     return false;
-  const item = manifest.units?.find((entry) =>
-    restricted ? entry.keyHash === sha256(unit.key) : entry.key === unit.key,
-  );
+  const item = manifest.units?.find((entry) => entry.key === unit.key);
   const present = (proof, expected) =>
     proof &&
     typeof proof.file === "string" &&
@@ -233,7 +223,6 @@ export function matchesArtifact(
           state.outcome !== "PASS"
         )
           return false;
-        if (restricted) return true;
         return (
           present(state.fullPage, "png") &&
           state.interactions?.length === interactions.length &&
@@ -259,24 +248,13 @@ export function matchesArtifact(
     return false;
   if (unit.summary) {
     if (item.pdf?.result !== "DOWNLOADED") return false;
-    if (restricted) {
-      if (
-        !/^[a-f0-9]{64}$/u.test(receipt.pdf?.resourceSha256 ?? "") ||
-        item.pdf.resourceSha256 !== receipt.pdf.resourceSha256
-      )
-        return false;
-    } else if (
-      !present(item.pdf, "pdf") ||
-      item.pdf.sha256 !== receipt.pdf?.sha256
-    )
+    if (!present(item.pdf, "pdf") || item.pdf.sha256 !== receipt.pdf?.sha256)
       return false;
   }
   return render.every(({ route, sha256: digest, interactions }) =>
     item.rendered.some(
       (evidence) =>
-        (restricted
-          ? evidence.routeHash === sha256(route)
-          : evidence.route === route) &&
+        evidence.route === route &&
         evidence.sha256 === digest &&
         (!unit.summary ||
           evidence.pdf?.resourceSha256 === item.pdf.resourceSha256) &&
