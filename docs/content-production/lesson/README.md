@@ -338,4 +338,4 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
 ```
 <!-- /docs-graph -->
 
-[Module Delivery](../../workflows/module-delivery/content-module-delivery-workflow-v2.0.md) owns admission, integrated delivery, PO acceptance and publication handoff. This workstream grants no independent task claim, merge, hosted operation or release. Use pinned verified shared CP knowledge; reuse exact applicable evidence and reverify affected changes. Accepted work is not reopened.
+[Module Delivery](../../delivery/module-delivery.md) owns admission, integrated delivery, PO acceptance and publication handoff. This workstream grants no independent task claim, merge, hosted operation or release. Use pinned verified shared CP knowledge; reuse exact applicable evidence and reverify affected changes. Accepted work is not reopened.

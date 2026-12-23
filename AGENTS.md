@@ -19,10 +19,10 @@ Use `pnpm --dir website docs:tasks --ref FULL_SHA` for the canonical queue proje
 
 Use [Governance & Agent Harness](docs/governance/README.md) and [Documentation Graph](docs/governance/harness/documentation-graph.md) for role/stage-specific knowledge. Read exact approved task/record and actual relevant dependencies/evidence separately.
 
-- Module development: [Module Delivery](docs/workflows/module-delivery/content-module-delivery-workflow-v2.0.md), [CP](docs/content-production/lesson/README.md), [QP](docs/content-production/question/README.md), [PP](docs/content-production/practice/README.md).
-- Engineering: [Product Engineering](docs/engineering/README.md); applicable [Development Workflow](docs/workflows/development/development-workflow.md).
+- Module development: [Module Delivery](docs/delivery/module-delivery.md), [CP](docs/content-production/lesson/README.md), [QP](docs/content-production/question/README.md), [PP](docs/content-production/practice/README.md).
+- Engineering: [Product Engineering](docs/engineering/README.md); applicable [Development Workflow](docs/delivery/development-workflow.md).
 - Quality: [QA](docs/quality/patrol/README.md), [CD](docs/quality/corrective/README.md); distinct authority and state; [quality index](docs/quality/README.md).
-- Publication/migration: [Publication](docs/publication/content-publication.md), [DEV synchronization](docs/publication/dev-content-publication-automation.md), [DEV migration](docs/data/dev-database-migration-pipeline.md).
+- Publication/migration: [Publication](docs/delivery/publication/publication-standard.md), [DEV synchronization](docs/delivery/publication/automatic-dev-publication.md), [DEV migration](docs/delivery/operations/database-migration.md).
 
 Before delegation read applicable [orchestration](docs/governance/agent-orchestration.md), [roles](docs/governance/roles/README.md), [assignment](docs/governance/assignment-contract.md), [skills](.agents/skills/README.md) and [knowledge-gap rules](docs/governance/knowledge-gap-resolution.md). Apply the [model policy](docs/governance/agent-orchestration.md#ma-03--model-selection-and-resource-budget). Verify true runtime capability.
 

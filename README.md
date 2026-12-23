@@ -73,15 +73,15 @@ Database CI kiểm tra ba đường migration (database trống và nâng cấp 
 
 ### Supabase Auth và Data Core
 
-- [Thiết lập Supabase Local, DEV và Vercel Preview](docs/data/runbooks/be-01-auth-setup.md)
-- [Data runtime và kiểm thử BE-02.10](docs/data/runbooks/be-02.10-data-runtime.md)
+- [Thiết lập Supabase Local, DEV và Vercel Preview](docs/delivery/environment-configuration.md)
+- [Data runtime](docs/engineering/data/data-architecture.md)
 - [Lịch sử BE-01 — bằng chứng và giới hạn](https://github.com/dnk22/tester-roadmap/blob/043cbf8a4a04c2c2e2174833d13754777d37f03b/engineering/be-01-implementation-report.md)
 
 ## Engineering & handoff
 
 - [AGENTS.md](AGENTS.md)
 - [Coding Conventions](docs/engineering/standards/coding-standards.md)
-- [Development Workflow — Git, CI & Release](docs/workflows/development/development-workflow.md)
+- [Development Workflow — Git, CI & Release](docs/delivery/development-workflow.md)
 - [Implementation Status — execution queue](docs/workflows/development/implementation-status.md)
 - [Mít — scheduled execution protocol](docs/governance/harness/context-loading.md)
 - [Content Authoring Guide](docs/content-production/shared-authoring-standards.md)

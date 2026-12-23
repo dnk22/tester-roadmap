@@ -7,7 +7,8 @@
   "kind": "router",
   "related": [
     "PRODUCT-ENGINEERING",
-    "QUALITY"
+    "QUALITY",
+    "DELIVERY"
   ]
 }
 ```
@@ -23,9 +24,8 @@ Functional organization. This is the single navigation index for internal docume
 | Quiz and Question Bank | [Assessment](engineering/modules/quiz/question-bank-assessment.md), [Quiz Engine](engineering/modules/quiz/quiz-engine.md) |
 | Practice | [Practice architecture](engineering/modules/practice/practice-architecture.md), [Practice Engine](engineering/modules/practice/practice-engine.md) |
 | UI, UX and design assets | [UI standards and references](engineering/ui) |
-| Data, Auth, DB and security | [User data foundation](engineering/data/data-architecture.md), [integration/data contracts](engineering/data/data-architecture.md), [technical contracts](engineering/data), [runbooks](data/runbooks) |
-| Publication and synchronization | [Content publication](publication/content-publication.md), [DEV synchronization](publication/dev-content-publication-automation.md), [Question Bank import](publication/question-bank-import.md) |
-| Development and content workflows | [Development](workflows/development/development-workflow.md), [Module Delivery](workflows/module-delivery/content-module-delivery-workflow-v2.0.md), [CP](content-production/lesson/README.md), [QP](content-production/question/README.md), [PP](content-production/practice/README.md) |
+| Data, Auth, DB and security | [User data foundation](engineering/data/data-architecture.md), [integration/data contracts](engineering/data/data-architecture.md), [technical contracts](engineering/data), [Delivery & Operations](delivery/README.md) |
+| Delivery & Operations | [Delivery index](delivery/README.md) |
 | Governance and agent harness | [Governance index](governance/README.md) |
 | Agent roles and delegation | [Role framework](governance/roles/README.md), [MA protocol](governance/agent-orchestration.md), [skills](../.agents/skills/README.md) |
 | Quality & Corrective Development | [Quality index](quality/README.md) |

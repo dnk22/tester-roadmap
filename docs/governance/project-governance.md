@@ -14,7 +14,7 @@
 - Mít is the sole accountable orchestrator and authoritative Git/task writer for its assigned work. No substantive research, design, implementation, testing, QA, review, corrections or acceptance by Mít. See [Agent orchestration](agent-orchestration.md).
 - Sub-agents perform only explicitly assigned work within their role and safe resources. Codex is separately authorized support, never an implicit delegated tool.
 - Approval must identify exact scope and revision. A proposal, finding, diff or linked document is not approval. New material architecture, business, data/API/schema, dependency, security/privacy, major UX, cost or scope decisions require PO approval unless explicitly covered. Agent proposals do not authorize policy changes.
-- No direct feature push to dev/main, force-push, destructive reset, overlapping writers, unauthorized credentials/hosted mutation or PROD promotion. Mít may perform only existing authorized mechanical Git/CI/operational actions. Follow [Development workflow](../workflows/development/development-workflow.md), publication and CD-specific authority.
+- No direct feature push to dev/main, force-push, destructive reset, overlapping writers, unauthorized credentials/hosted mutation or PROD promotion. Mít may perform only existing authorized mechanical Git/CI/operational actions. Follow [Development workflow](../delivery/development-workflow.md), publication and CD-specific authority.
 - Independent evidence and exact candidate are mandatory. Never self-approve, fabricate checks/identity or waive a failed/unknown gate. Preserve task identity, valid checkpoints, immutable evidence and applied migrations. Stop on uncertain authority, unsafe environment or ambiguous writes.
 
 ## Permission matrix

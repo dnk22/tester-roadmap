@@ -66,5 +66,5 @@ QP and PP share CP inputs and do not inherently depend on each other. Use stable
 
 ## Module delivery boundary
 
-For new module work, [Module Delivery](../../workflows/module-delivery/content-module-delivery-workflow-v2.0.md) defines parent admission, delivery unit, shared handoffs, PO acceptance and separate publication. This workstream does not independently grant a claim, PR, merge or hosted authority. Previously approved corrections retain their exact scope.
+For new module work, [Module Delivery](../../delivery/module-delivery.md) defines parent admission, delivery unit, shared handoffs, PO acceptance and separate publication. This workstream does not independently grant a claim, PR, merge or hosted authority. Previously approved corrections retain their exact scope.
 Apply its autonomous Practice discovery rule: PP-01/02 within every admitted module with independent AR-06 review, PP-03–08 as relevant to selected activities; justify none where appropriate. No artificial exercise or hidden scope expansion.
