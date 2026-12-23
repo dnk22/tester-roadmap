@@ -63,12 +63,26 @@ The canonical assignment routes are in the structured metadata below (read manua
         "VERIFICATION"
       ],
       "roles": [
+        "AR-07"
+      ],
+      "requires": [
+        "QA-COVERAGE-TRACKING",
+        "QA-FINDING-MANAGEMENT"
+      ],
+      "guidance": "QA-R34 Retest First: independently retest the linked acceptance criteria on an authorized compatible READY DEV deployment containing the fix; report observed evidence or why retest remains pending.",
+      "assignment": "AR-07 / deployed retest"
+    },
+    {
+      "stages": [
+        "VERIFICATION"
+      ],
+      "roles": [
         "AR-08"
       ],
       "requires": [
         "QA-FINDING-MANAGEMENT"
       ],
-      "guidance": "Evidence, Findings, actual observation/contract",
+      "guidance": "Verify actual observation and contract evidence for classification and review the applicable patrol execution report; do not substitute this for AR-07 deployed retest.",
       "assignment": "AR-08 / verification"
     },
     {

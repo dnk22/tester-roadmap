@@ -5,7 +5,7 @@ description: Implement or review Astro, Starlight, React and TypeScript architec
 
 # testerlab-astro-react
 
-Read AGENTS.md, docs/architecture/website-architecture.md, coding conventions and approved feature contracts. Inspect website/package.json and actual APIs.
+Read [AGENTS](../../../AGENTS.md), [Project Architecture](../../../docs/engineering/standards/project-architecture.md), [Coding Standards](../../../docs/engineering/standards/coding-standards.md) and approved feature contracts. Inspect website/package.json and actual APIs.
 - Astro/Starlight owns static route, layout and reading content; React owns coherent interactive state. No SSR, Next.js conventions, dependency or framework swap.
 - Reuse UI and public framework APIs; shared UI never imports feature logic. Keep resolver/data ownership separate from presentation. No duplicated taxonomy or server truth.
 - Prefer derived state, narrow effects, cleanup, stable keys and explicit async cancellation/identity fences. Avoid speculative memoization or global state.
