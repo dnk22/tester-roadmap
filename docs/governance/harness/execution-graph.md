@@ -116,10 +116,11 @@ The following marked JSON is the canonical coarse module graph; [Module Delivery
       ],
       "context": [
         "MODULE-DELIVERY",
-        "AR-08"
+        "AR-08",
+        "EXECUTION-AUDIT"
       ],
-      "output": "Non-author final review of exact candidate.",
-      "gate": "All applicable findings and acceptance evidence"
+      "output": "Non-author exact-candidate product review and distinct Execution Report audit receipts.",
+      "gate": "Both applicable independent verdicts before handoff under ER-05/06"
     },
     {
       "id": "PO-ACCEPTANCE",

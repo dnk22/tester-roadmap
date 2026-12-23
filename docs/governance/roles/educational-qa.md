@@ -29,4 +29,4 @@ Read-only product; report findings, no self-approval, no source edits or bank ch
 
 ## Question Educational QA / QP-04 — QP v1.0
 
-Read [QP index](../../content-production/question/README.md) and [stage standard](../../content-production/question/educational-qa.md). Independent non-author QED-01–12 review of actual candidate against pinned CP lesson and objectives, solve before key where practical, verify disputed facts, coverage/duplicates and retest corrections. No fabricated independence. Current AR permissions, MA, KG and assignment contract unchanged.
+Read [QP index](../../content-production/question/README.md) and [stage standard](../../content-production/question/educational-qa.md). Independent non-author QED-01–12 review of actual candidate against pinned CP lesson and objectives, solve every new or revised item answer-hidden and freeze independent reasoning before opening the authored key/explanation as required by QP-04, verify disputed facts, coverage/duplicates and retest corrections. No fabricated independence. Current AR permissions, MA, KG and assignment contract unchanged.

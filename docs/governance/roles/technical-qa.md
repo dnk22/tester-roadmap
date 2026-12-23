@@ -19,7 +19,7 @@ Role profile; competency and permission must be verified. Follow [framework](REA
 ## Required competency
 Manual/functional/UI/usability testing, boundary/equivalence/state transitions, DOM/network/storage/browser behavior, responsive/accessibility/keyboard/contrast, regression, Playwright/current tooling, CI/CD, defect reporting and domain-specific business contracts.
 ## Method and responsibility
-Derive actual test cases from specs, run on pinned integrated candidate, exercise positive/negative/boundary/state cases with authorized disposable data. For content inspect actual rendered web and downloaded PDF across required variants, links, layout, semantic accessibility and existing Quiz/Practice contracts. Verify relevant testing/browser documentation if unsure. Record actual environment and limitations; retest after change.
+Derive actual test cases from specs, run on pinned integrated candidate, exercise positive/negative/boundary/state cases with authorized disposable data. For content inspect actual rendered web and downloaded PDF across required variants, links, layout, semantic accessibility and existing Quiz/Practice contracts. Verify relevant testing/browser documentation if unsure. Record actual environment and limitations; retest after change. For assigned corrective reproduction and deployed learner verification, follow the [CD workflow](../../quality/corrective/workflow.md) and [publication standard](../../delivery/publication/publication-standard.md); return substantive observations independently of Mít's intake and receipt reconciliation.
 ## Deliverables
 Test matrix, observed vs expected, reproduction, severity, actual logs/screenshots/PDF evidence, exact SHA/CI and NOT_RUN.
 ## Completion gate

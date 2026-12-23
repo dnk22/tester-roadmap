@@ -9,16 +9,19 @@
 ```
 <!-- /docs-graph -->
 
-Date: 2026-12-12. PO approved LES01–LES15 with amendments to interleaved explanation/illustration and bilingual terminology. Design only; CONTENT-ARCH remains DRAFT for execution. Applies to Newbie and Foundation first, reusable for later domains. Follow [Content Hierarchy](../content/content-hierarchy.md), [Content Metadata](../content/content-metadata.md), [Navigation & Routing](../content/navigation-routing.md), [Product Terminology](../content/product-terminology.md), and [Learning Content Framework](../../../content-production/learning-design-standards.md).
+Date: 2026-12-12. PO approved LES01–LES15 with amendments to interleaved explanation/illustration and bilingual terminology. This is the logical lesson contract, not task admission. Applies to Newbie and Foundation first, reusable for later domains. Follow [Content Hierarchy](../content/content-hierarchy.md), [Content Metadata](../content/content-metadata.md), [Navigation & Routing](../content/navigation-routing.md), [Product Terminology](../content/product-terminology.md), and [Learning Content Framework](../../../content-production/learning-design-standards.md).
 
 ## 1. Page structure
+
+The [Design System lesson shell](../../ui/design-system.md#lesson) owns the rendered order. The following describes the contents and applicability of those slots.
 
 - Learning header: breadcrumb, descriptive title, short description, optional estimated duration/difficulty, bookmark and progress using existing shared UI.
 - Introduction and learning objectives: orient learners and establish measurable goals; prerequisites only where useful.
 - Learning content: ordered concepts with explanation, examples, images, diagrams, comparison tables, screenshots, pseudocode/code and inline interactive simulations interleaved at the point of instruction. Do NOT separate knowledge into a theory-only block followed by a separate examples/illustrations block. Place a relevant visual/example/simulator directly next to the concept it explains; prioritize immediate understanding and meaningful interaction. Tester perspective and common mistakes may be integrated here wherever relevant.
 - Key takeaways: concise lesson summary.
-- References and related practice: credible sources, further reading, internal exercise where applicable, otherwise suitable external practice/reference links.
-- Knowledge Check: mandatory randomized lesson quiz from centralized DB Question Bank filtered by domain/module/lesson; rendered at the end, after content/resources, before previous/next navigation. Completion rule unchanged (answer entire assigned set, >=50%). No access gate on next lesson.
+- References: credible sources and further reading.
+- Knowledge Check: mandatory randomized lesson quiz from centralized DB Question Bank filtered by domain/module/lesson. Completion rule unchanged (answer entire assigned set, >=50%). No access gate on next lesson.
+- Related Practice: internal exercise where applicable; suitable external practice/reference links when relevant follow the resource contract.
 - Previous/next navigation: published curriculum order, last lesson next to Chapter Quiz. Module Overview already contains the chapter knowledge summary; no duplicate trailing summary page.
 
 Introduction, objectives, substantive knowledge, key takeaways, relevant references and Knowledge Check required. For newly admitted and expressly refined substantive lessons, [CP-QG01–10](../../../content-production/lesson/workflow.md#binding-gates-cp-qg0110) require a worked example, meaningful non-prose representation and embedded learner decision/action with feedback. Prefer a format that aids comprehension, not a mandatory simulator, component type or rigid length/heading count. Separate Practice remains optional.
@@ -35,7 +38,7 @@ Example VI: **Boundary Value Analysis** (phân tích giá trị biên) — paren
 
 Retain Astro/Starlight, Git Markdown (.md for static content) / MDX (.mdx where interactive components needed). Prefer native paragraphs, headings, tables, lists, images, code blocks and existing Starlight/shared components. Extract reusable enhanced blocks only where actual reuse warrants it: objectives, takeaways, tester perspective, common mistakes, interactive blocks and related resources. Reuse existing UI rather than creating custom components for every heading. Automatically resolve quiz, references and related practice via validated metadata/Content Registry, not duplicated author-entered IDs or per-lesson hardcoded question sets. Registry contains relationships/identity; question delivery uses DB bank, not compiled answers duplicated in lesson body.
 
-Illustrative source layout under website/src/content/docs/learn/<domainSlug>/<moduleSlug>/ with index.md for overview and lesson-slug.md/.mdx; assets under website/src/assets/learning/ and learning components under website/src/components/learning/. ENG-01 [WEB-03 Learning Engine](learning-engine.md) agrees frontmatter kind, shared registry, flexible authored body with automatic header/resources/quiz/navigation, native Starlight and minimal components. Actual renderer/locale integration follows checkpoint approval. Official authoring after Web Core acceptance. No premature new runtime or component library.
+Use the [Learning Engine](learning-engine.md) for source and integration boundaries and established Astro/Starlight components; use the approved CP workflow for lesson scope and acceptance. This page does not authorize a new runtime or component library.
 
 ## 4. Inline interaction versus practice
 
@@ -61,8 +64,8 @@ Inline simulation helps explore a concept freely, is embedded beside that concep
 | LES14 | AGREED | No rigid section count/length, no empty sections |
 | LES15 | AGREED | Tester-oriented learning goals |
 
-CA-02.5 agreed. Next in this thread: CA-04 Practice Architecture; CA-03 discussed separately. Exact implementation, first lesson tree, schema, component contracts, styling and publication remain pending. No official authoring/code/DB/release authorization.
+See [Practice Architecture](../practice/practice-architecture.md) and [Question Bank & Assessment](../quiz/question-bank-assessment.md) for their separate contracts. These decisions do not grant authoring, code, DB or release authority.
 
 ## 6. PO-approved content-first amendment (2026-12-16 ICT)
 
-[CP v2.0](../../../content-production/lesson/README.md) clarifies LES01–15: outer Lesson shell and required objectives/knowledge/takeaways/references/Knowledge Check/related Practice/navigation standardized; intellectual body freely organized by topic, not a template. Introduction may be contextual prose, not compulsory separate heading or scenario. Current Lesson Design System order (references -> Knowledge Check -> related Practice -> navigation) prevails over earlier generic resources ordering. Interleave meaningful teaching aids at the point of need; scoped CP-QG minima apply without fixed headings, component inventory or length. Research and topic-specific Instructional Design precede Summary and presentation; Educational QA complements technical QA. Shared visual components added only on real reusable need and explicitly admitted scope. Existing content/assessment/publication contracts unchanged.
+[CP v2.0](../../../content-production/lesson/README.md) clarifies LES01–15: outer Lesson shell and required objectives/knowledge/takeaways/references/Knowledge Check/related Practice/navigation standardized; intellectual body freely organized by topic, not a template. Introduction may be contextual prose, not compulsory separate heading or scenario. Use the canonical [Design System lesson shell](../../ui/design-system.md#lesson). Interleave meaningful teaching aids at the point of need; scoped CP-QG minima apply without fixed headings, component inventory or length. Research and topic-specific Instructional Design precede Summary and presentation; Educational QA complements technical QA. Shared visual components added only on real reusable need and explicitly admitted scope. Existing content/assessment/publication contracts unchanged.
