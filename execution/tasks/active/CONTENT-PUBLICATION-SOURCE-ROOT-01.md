@@ -14,11 +14,11 @@
 
 ## Execution context
 
-Owner Mít as indexed. Admission baseline above is not an execution claim. Base SHA, branch, PR, candidate, actual claim and resource/worker evidence: NOT_RUN / not assigned at admission. At claim, record current verified base and an isolated fix branch under existing workflow.
+Owner Mít as indexed. Admission baseline above is not an execution claim. Claim: PO-admitted v1.0 at [12266f5a2123184e268a84f32081318789f7a1e3](https://github.com/dnk22/tester-roadmap/commit/12266f5a2123184e268a84f32081318789f7a1e3); verified current dev is that SHA. Base SHA 12266f5a2123184e268a84f32081318789f7a1e3; branch `fix/content-publication-source-root` (reserved, creation after atomic claim); PR/candidate NOT_RUN. Live state: no existing open PR or matching remote branch, no active competing parent/implementation worker; M01 isolated read-only preflight child preparing, no source write. #100 integrated at 302fa42d2af3073118ed838067d3e8325246518e, three named publication dependencies terminal INTEGRATED. M02–M10 stays APPROVED, both schedules PAUSED. Single owner Mít, AR-05 implementation then distinct AR-07 and AR-08 review. Sequential handoff; no operational publication or closure.
 
 ## Resume / next action
 
-Reconcile actual state and resolve applicable role/context; claim atomically under ES before source write. Delegate qualified workers for diagnosis, implementation, independent verification and review. Both schedules remain PAUSED; do not claim F02.
+Resume the claimed isolated branch after verifying atomic claim. AR-05 bounded reproduction and implementation, then independent AR-07 technical tests and AR-08 review/audit; applicable exact CI. No source write before verified claim. Both schedules remain PAUSED; do not claim F02.
 
 ## Checkpoints and verification
 
