@@ -93,6 +93,7 @@ function fixture() {
         name,
         status: "completed",
         conclusion: "success",
+        steps: ciSteps(),
       })),
     };
   }
@@ -147,6 +148,13 @@ for (const [name, modify, message] of [
       ].workflow_runs[0].conclusion = "failure";
     },
     /not succeeded/,
+  ],
+  [
+    "docs-only Website CI",
+    ({ paths }) => {
+      paths["/actions/runs/51/attempts/1/jobs"].jobs[0].steps = ciSteps("docs");
+    },
+    /Full Website CI evidence/,
   ],
   [
     "skipped job",
@@ -212,4 +220,10 @@ for (const [name, modify, message] of [
     modify(fake);
     await assert.rejects(fake.verify(), message);
   });
+}
+
+function ciSteps(scope = "full") {
+  const full = scope === "full" ? "success" : "skipped";
+  const docs = scope === "docs" ? "success" : "skipped";
+  return [["Full Website CI evidence",full],["Docs-only CI evidence",docs],["Normal built-site smoke",full],["Exact candidate lesson quality gates",full]].map(([name,conclusion])=>({name,status:"completed",conclusion}));
 }

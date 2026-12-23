@@ -30,11 +30,12 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: website/.node-version
-      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
-        with:
-          package_json_file: website/package.json
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm docs:test
+      - name: Detect changed paths
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: node ../scripts/docs/ci-scope.mjs
+      - run: node --test ../scripts/docs/*.test.mjs
       - name: Harness structural guardrails
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
@@ -43,29 +44,48 @@ jobs:
           ref="$(git rev-parse HEAD)"
           if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
             git cat-file -e "$BASE_SHA^{commit}"
-            pnpm docs:guard --ref "$ref" --base "$BASE_SHA"
+            node ../scripts/docs/cli.mjs guard --ref "$ref" --base "$BASE_SHA"
           else
-            pnpm docs:guard --ref "$ref"
+            node ../scripts/docs/cli.mjs guard --ref "$ref"
           fi
-      - run: pnpm check
+      - if: steps.scope.outputs.scope == 'full'
+        uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+        with:
+          package_json_file: website/package.json
+      - if: steps.scope.outputs.scope == 'full'
+        run: pnpm install --frozen-lockfile
+      - if: steps.scope.outputs.scope == 'full'
+        run: pnpm check
       - name: Check formatting (show corrections on failure)
+        if: steps.scope.outputs.scope == 'full'
         run: |
           if ! pnpm format:check; then
             pnpm exec prettier --write . >/tmp/testerlab-format.log
             git diff -- .
             exit 1
           fi
-      - run: pnpm validate:content
-      - run: pnpm questions:validate
-      - run: pnpm pdf:validate
-      - run: pnpm test
-      - run: pnpm build
-      - run: pnpm verify:artifact
-      - run: node tests/fixtures/content-visibility/smoke.mjs
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: node tests/fixtures/lesson-pdf/smoke.mjs
-      - run: node tests/fixtures/quiz-integration/feedback.mjs
+      - if: steps.scope.outputs.scope == 'full'
+        run: pnpm validate:content
+      - if: steps.scope.outputs.scope == 'full'
+        run: pnpm questions:validate
+      - if: steps.scope.outputs.scope == 'full'
+        run: pnpm pdf:validate
+      - if: steps.scope.outputs.scope == 'full'
+        run: pnpm test
+      - if: steps.scope.outputs.scope == 'full'
+        run: pnpm build
+      - if: steps.scope.outputs.scope == 'full'
+        run: pnpm verify:artifact
+      - if: steps.scope.outputs.scope == 'full'
+        run: node tests/fixtures/content-visibility/smoke.mjs
+      - if: steps.scope.outputs.scope == 'full'
+        run: pnpm exec playwright install --with-deps chromium
+      - if: steps.scope.outputs.scope == 'full'
+        run: node tests/fixtures/lesson-pdf/smoke.mjs
+      - if: steps.scope.outputs.scope == 'full'
+        run: node tests/fixtures/quiz-integration/feedback.mjs
       - name: Normal built-site smoke
+        if: steps.scope.outputs.scope == 'full'
         run: |
           set -euo pipefail
           pnpm preview --host 127.0.0.1 --port 4321 > /tmp/testerlab-preview.log 2>&1 &
@@ -78,10 +98,11 @@ jobs:
           pnpm smoke
 
       - name: Lesson quality regression fixture
+        if: steps.scope.outputs.scope == 'full'
         id: lesson-quality-fixture
         run: node tests/fixtures/lesson-quality/smoke.mjs
       - name: Exact candidate lesson quality gates
-        if: ${{ !cancelled() && steps.lesson-quality-fixture.outcome != 'skipped' }}
+        if: ${{ steps.scope.outputs.scope == 'full' && !cancelled() && steps.lesson-quality-fixture.outcome != 'skipped' }}
         id: lesson-quality-candidate
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
@@ -104,14 +125,20 @@ jobs:
           pnpm lesson:quality "${options[@]}"
       - name: Keep authorized lesson quality evidence
         id: lesson-quality-artifact
-        if: ${{ !cancelled() && (steps.lesson-quality-fixture.outcome != 'skipped' || steps.lesson-quality-candidate.outcome != 'skipped') }}
+        if: ${{ steps.scope.outputs.scope == 'full' && !cancelled() && (steps.lesson-quality-fixture.outcome != 'skipped' || steps.lesson-quality-candidate.outcome != 'skipped') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lesson-quality-${{ github.run_attempt }}
           path: website/test-results/lesson-quality/
           if-no-files-found: error
       - name: Link lesson quality evidence
-        if: ${{ !cancelled() && steps.lesson-quality-artifact.outputs.artifact-url != '' }}
+        if: ${{ steps.scope.outputs.scope == 'full' && !cancelled() && steps.lesson-quality-artifact.outputs.artifact-url != '' }}
         env:
           LESSON_EVIDENCE: ${{ steps.lesson-quality-artifact.outputs.artifact-url }}
         run: printf '\n[Lesson quality evidence](%s)\n' "$LESSON_EVIDENCE" >> "$GITHUB_STEP_SUMMARY"
+      - name: Full Website CI evidence
+        if: steps.scope.outputs.scope == 'full'
+        run: echo 'Full Website CI completed' >> "$GITHUB_STEP_SUMMARY"
+      - name: Docs-only CI evidence
+        if: steps.scope.outputs.scope == 'docs'
+        run: echo 'Docs tests and guard completed; product CI not run' >> "$GITHUB_STEP_SUMMARY"

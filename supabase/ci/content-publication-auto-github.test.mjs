@@ -95,6 +95,7 @@ function fixture(edits = {}) {
           name,
           status: "completed",
           conclusion: "success",
+          steps: ciSteps(edits.docsOnly ? "docs" : "full"),
         }));
       return { total_count: jobs.length, jobs };
     }
@@ -224,4 +225,14 @@ test("first-parent source scope ignores tooling and rejects later canonical chan
     resolveContentScope(revision, () => ""),
     /UNVERIFIED_CONTENT_SOURCE/u,
   );
+});
+
+function ciSteps(scope = "full") {
+  const full = scope === "full" ? "success" : "skipped";
+  const docs = scope === "docs" ? "success" : "skipped";
+  return [["Full Website CI evidence",full],["Docs-only CI evidence",docs],["Normal built-site smoke",full],["Exact candidate lesson quality gates",full]].map(([name,conclusion])=>({name,status:"completed",conclusion}));
+}
+
+test("docs-only Website CI cannot authorize automatic hosted publication", async () => {
+  await assert.rejects(verify({ docsOnly: true }), /EXACT_CI_NOT_READY/u);
 });

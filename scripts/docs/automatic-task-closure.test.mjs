@@ -47,9 +47,9 @@ test("opt-in must exist on the pre-merge authoritative record, bound to one PR a
   assert.equal(eligible({...valid,beforeIndex:index.replace("IN_REVIEW","INTEGRATED")}),null);
 });
 
-function apiFixture({status="completed", conclusion="success", jobConclusion="success", actualJobs=["validate"], event="push", attempt=1, latestAttempt=attempt}={}) {
+function apiFixture({status="completed", conclusion="success", jobConclusion="success", scope="full", actualJobs=["validate"], event="push", attempt=1, latestAttempt=attempt}={}) {
   const run={id:60,workflow_id:10,head_sha:merge,head_branch:"dev",event,head_repository:{full_name:REPO},status,conclusion,run_attempt:attempt};
-  const jobs=actualJobs.map(name=>({name,status:"completed",conclusion:jobConclusion}));
+  const jobs=actualJobs.map(name=>({name,status:"completed",conclusion:jobConclusion,steps: ciSteps(scope)}));
   return async path=>{
     if(path==="/actions/workflows/website-ci.yml") return {id:10,path:".github/workflows/website-ci.yml",state:"active"};
     if(path.startsWith("/actions/workflows/website-ci.yml/runs?")) return {total_count:1,workflow_runs:[run]};
@@ -60,7 +60,7 @@ function apiFixture({status="completed", conclusion="success", jobConclusion="su
 }
 test("exact post-merge success, not PR checks, pending, skipped jobs or stale reruns", async () => {
   const evidence=await inspectCI(apiFixture(),"website-ci.yml",merge);
-  assert.deepEqual(evidence,{file:"website-ci.yml",id:60,attempt:1,jobs:["validate"]});
+  assert.deepEqual(evidence,{file:"website-ci.yml",id:60,attempt:1,jobs:["validate"],validationScope:"full"});
   assert.equal(await inspectCI(apiFixture({event:"pull_request"}),"website-ci.yml",merge),null);
   assert.equal(await inspectCI(apiFixture({status:"in_progress"}),"website-ci.yml",merge),null);
   assert.equal(await inspectCI(apiFixture({latestAttempt:2}),"website-ci.yml",merge),null);
@@ -125,4 +125,15 @@ test("isolated Git: failed guard and concurrent remote advance leave remote unmo
     peerGit("commit","--allow-empty","-m","concurrent metadata");peerGit("push","origin","dev");
   }}),/advanced/);
   assert.equal(remote("rev-parse","dev").trim(),peerGit("rev-parse","HEAD").trim());
+});
+
+function ciSteps(scope = "full") {
+  const full = scope === "full" ? "success" : "skipped";
+  const docs = scope === "docs" ? "success" : "skipped";
+  return [["Full Website CI evidence",full],["Docs-only CI evidence",docs],["Normal built-site smoke",full],["Exact candidate lesson quality gates",full]].map(([name,conclusion])=>({name,status:"completed",conclusion}));
+}
+
+test("docs-only green is not full source CI", async()=>{
+  await assert.rejects(inspectCI(apiFixture({scope:"docs"}),"website-ci.yml",merge),/Applicable Website CI/);
+  assert.equal((await inspectCI(apiFixture({scope:"docs"}),"website-ci.yml",merge,{allowDocs:true})).validationScope,"docs");
 });

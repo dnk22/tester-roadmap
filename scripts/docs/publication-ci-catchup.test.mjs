@@ -50,15 +50,15 @@ function mock({previous=["missing","missing"],current=["pending","missing"],head
         if(lateWebsite && i===0 && sha===revision && waited) val="pending";
         if(event!=="push"||val==="missing")return {total_count:0,workflow_runs:[]};
         const run={id:(sha===before?100:200)+i,workflow_id:workflowId,run_number:1,run_attempt:1,head_sha:wrongIdentity?later:sha,head_branch:"dev",event,head_repository:{full_name:REPO},
-          status:val==="pending"?"in_progress":"completed",conclusion:val==="success"?"success":val==="failed"?"failure":null};
-        cached.set(run.id,{run,f});
+          status:val==="pending"?"in_progress":"completed",conclusion:["success","docs"].includes(val)?"success":val==="failed"?"failure":null};
+        cached.set(run.id,{run,f,val});
         return {total_count:1,workflow_runs:[run]};
       }
     }
     const m=p.match(/^\/actions\/runs\/(\d+)(?:\/attempts\/1\/jobs\?per_page=100)?$/);
     if(m){
-      const {run,f}=cached.get(Number(m[1]));
-      if(p.includes("/jobs"))return {total_count:WORKFLOWS[f].length,jobs:WORKFLOWS[f].map(name=>({name,status:"completed",conclusion:"success"}))};
+      const {run,f,val}=cached.get(Number(m[1]));
+      if(p.includes("/jobs"))return {total_count:WORKFLOWS[f].length,jobs:WORKFLOWS[f].map(name=>({name,status:"completed",conclusion:"success",steps:ciSteps(val==="docs"?"docs":"full")}))};
       return run;
     }
     throw Error("Unexpected API "+p);
@@ -95,4 +95,16 @@ test("exact dispatched attempt is not retried after uncertain response or head r
 test("a green run with missing jobs is not accepted",async()=>{
   const c=mock({current:["success","success"]});
   await assert.rejects(inspect(async p=>p.includes("/jobs?")?{total_count:0,jobs:[]}:c.api(p),"website-ci.yml",revision),/jobs missing/);
+});
+
+function ciSteps(scope = "full") {
+  const full = scope === "full" ? "success" : "skipped";
+  const docs = scope === "docs" ? "success" : "skipped";
+  return [["Full Website CI evidence",full],["Docs-only CI evidence",docs],["Normal built-site smoke",full],["Exact candidate lesson quality gates",full]].map(([name,conclusion])=>({name,status:"completed",conclusion}));
+}
+
+test("explicit publication catch-up requests full CI when latest push only tested docs",async()=>{
+ const c=mock({current:["docs","success"]});
+ assert.equal(await inspect(c.api,"website-ci.yml",revision),"missing");
+ assert.deepEqual((await catchUp(c)).dispatched,["website-ci.yml"]);
 });

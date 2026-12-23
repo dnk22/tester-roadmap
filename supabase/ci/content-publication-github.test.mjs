@@ -47,6 +47,7 @@ function fixture({
   dbDispatch,
   noDatabasePush,
   badJobs,
+  docsOnly,
   secondHead,
   missingProtection,
   badPolicy,
@@ -128,6 +129,7 @@ function fixture({
         name,
         status: "completed",
         conclusion: badJobs ?? "success",
+        steps: ciSteps(docsOnly && workflow === 1 ? "docs" : "full"),
       }));
       value = { total_count: jobs.length, jobs };
     } else {
@@ -257,4 +259,14 @@ test("early or superseded automation completion quietly skips, while hard failur
     ),
     /Latest required/u,
   );
+});
+
+function ciSteps(scope = "full") {
+  const full = scope === "full" ? "success" : "skipped";
+  const docs = scope === "docs" ? "success" : "skipped";
+  return [["Full Website CI evidence",full],["Docs-only CI evidence",docs],["Normal built-site smoke",full],["Exact candidate lesson quality gates",full]].map(([name,conclusion])=>({name,status:"completed",conclusion}));
+}
+
+test("docs-only evidence blocks guarded publication", async()=>{
+  await assert.rejects(verify({docsOnly:true}), /Full Website CI evidence/u);
 });

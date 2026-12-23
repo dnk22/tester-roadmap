@@ -4,6 +4,7 @@ import { posix } from "node:path";
 import { pathToFileURL } from "node:url";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseIndex } from "./harness.mjs";
+import { databaseImpact, fullWebsite, websiteEvidence } from "./ci-scope.mjs";
 
 export const REPO = "dnk22/tester-roadmap";
 export const INDEX = "docs/workflows/development/implementation-status.md";
@@ -63,8 +64,7 @@ export function optIn(record, number) {
 }
 
 export function requiredCI(paths) {
-  const db = paths.some(p => /^(supabase\/|website\/|question-bank\/|docs\/data\/contracts\/)/.test(p) ||
-    p.startsWith("docs/engineering/data/") || p === ".github/workflows/database-ci.yml");
+  const db = databaseImpact(paths);
   return db ? ["website-ci.yml", "database-ci.yml"] : ["website-ci.yml"];
 }
 
@@ -76,11 +76,11 @@ export function eligible({ beforeIndex, mergeIndex, beforeRecord, mergeRecord, i
   if (!marker) return null;
   check(equal(before, after) && beforeRecord === mergeRecord, "PR changed authoritative task state or approval");
   check(equal(marker.requiredCi, requiredCI(paths)), "Required CI differs from actual merged paths");
-  return { row: before, record: beforeRecord, workflows: marker.requiredCi };
+  return { row: before, record: beforeRecord, workflows: marker.requiredCi, docsOnly: !fullWebsite(paths) };
 }
 
 // Only exact push runs of the canonical workflows are evidence; a green PR run is not enough.
-export async function inspectCI(api, file, merge) {
+export async function inspectCI(api, file, merge, { allowDocs = false } = {}) {
   const workflow = await api("/actions/workflows/" + file);
   check(workflow.path === ".github/workflows/" + file && workflow.state === "active", "Required workflow unavailable: " + file);
   const result = await api("/actions/workflows/" + file + "/runs?branch=dev&event=push&head_sha=" + merge + "&per_page=100");
@@ -105,13 +105,19 @@ export async function inspectCI(api, file, merge) {
   check(latest.conclusion === "success" && latest.head_sha === merge && latest.workflow_id === workflow.id &&
     latest.event === "push" && latest.head_branch === "dev" &&
     latest.head_repository?.full_name === REPO, "CI evidence changed");
-  return { file, id: run.id, attempt: run.run_attempt, jobs: jobs.map(j => j.name) };
+  let validationScope;
+  if (file === "website-ci.yml") {
+    const scope = websiteEvidence(jobs);
+    check(scope === "full" || (allowDocs && scope === "docs"), "Applicable Website CI evidence missing or ambiguous");
+    validationScope = scope;
+  }
+  return { file, id: run.id, attempt: run.run_attempt, jobs: jobs.map(j => j.name), ...(validationScope ? {validationScope} : {}) };
 }
 
-export async function waitForCI(api, workflows, merge, { interval = 30_000, timeout = 28 * 60_000 } = {}) {
+export async function waitForCI(api, workflows, merge, { interval = 30_000, timeout = 28 * 60_000, allowDocs = false } = {}) {
   const deadline = Date.now() + timeout;
   do {
-    const evidence = await Promise.all(workflows.map(f => inspectCI(api, f, merge)));
+    const evidence = await Promise.all(workflows.map(f => inspectCI(api, f, merge, {allowDocs})));
     if (evidence.every(Boolean)) return evidence;
     if (Date.now() >= deadline) break;
     await sleep(interval);
@@ -179,7 +185,7 @@ export function publishClosure({ cwd, git, merge, before, id, number, candidate,
     "- PO merger: dnk22 (GitHub account ID 42001499).",
     "- Exact merged dev SHA: `" + merge + "`.",
     "- Pre-merge approved and bound record: " + pinned(before,target),
-    ...evidence.map(e => "- " + e.file + ": https://github.com/" + REPO + "/actions/runs/" + e.id + "/attempts/" + e.attempt + " — successful jobs: " + e.jobs.join(", ") + "."),
+    ...evidence.map(e => "- " + e.file + ": https://github.com/" + REPO + "/actions/runs/" + e.id + "/attempts/" + e.attempt + " — successful jobs: " + e.jobs.join(", ") + (e.validationScope ? "; scope: " + e.validationScope : "") + "."),
     "- Source integration verified. Supersedes prior resume/merge action. No Hosted DEV, DB publication or production acceptance inferred.", "",
   ].join("\n");
   git("config","user.name","github-actions[bot]");
@@ -243,10 +249,10 @@ export async function main(env = process.env, cwd = process.cwd()) {
   check(git("rev-parse",merge+"^1").trim() === before, "Not a single final merge/squash push; reconcile manually");
   const candidate = eligible({beforeIndex,mergeIndex:readAt(git,merge,INDEX),
     beforeRecord,mergeRecord:readAt(git,merge,target),id,number,
-    paths:git("diff","--name-only","-z",before,merge).split("\0").filter(Boolean)});
+    paths:git("diff","--no-renames","--name-only","-z",before,merge).split("\0").filter(Boolean)});
   if (!candidate) { console.log("Task type or state not eligible."); return; }
   assertFresh(git,merge);
-  const evidence = await waitForCI(api,candidate.workflows,merge);
+  const evidence = await waitForCI(api,candidate.workflows,merge,{allowDocs:candidate.docsOnly});
   const result = publishClosure({cwd,git,merge,before,id,number,candidate,evidence,
     guard:(final,base) => execFileSync(process.execPath,["scripts/docs/cli.mjs","guard","--ref",final,"--base",base],{cwd,stdio:"inherit"})});
   console.log("Integrated "+id+"; evidence "+result.evidenceSha+"; dev "+result.final);

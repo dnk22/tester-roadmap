@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseIndex } from "./harness.mjs";
+import { websiteEvidence } from "./ci-scope.mjs";
 
 export const REPO = "dnk22/tester-roadmap";
 export const INDEX = "docs/workflows/development/implementation-status.md";
@@ -98,6 +99,11 @@ export async function inspect(api, file, revision) {
     latest.head_repository?.full_name === REPO && latest.event === run.event &&
     latest.run_attempt === run.run_attempt && latest.status === "completed" &&
     latest.conclusion === "success", "CI attempt changed: " + file);
+  if (file === "website-ci.yml") {
+    const scope = websiteEvidence(jobs.jobs);
+    if (scope === "docs" && run.event === "push") return "missing";
+    check(scope === "full", "Full Website CI evidence is missing or ambiguous");
+  }
   return "success";
 }
 
