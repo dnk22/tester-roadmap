@@ -8,35 +8,39 @@ locale: "vi"
 version: 1
 ---
 
-## Phản hồi để quyết định bước tiếp theo
+DevOps là cách phát triển, kiểm thử và vận hành cùng tạo phản hồi để giao phần mềm tin cậy. **CI (tích hợp liên tục)** ghép thay đổi nhỏ vào kho chung, tạo bản chạy và trả kết quả của các kiểm tra. Mỗi kết quả cho biết **bản nào, dữ liệu nào, kỳ vọng nào, kiểm việc gì**, không phải dấu chứng nhận cả sản phẩm.
 
-**DevOps** (phối hợp giữa phát triển, kiểm thử và vận hành) cho các bên cùng nhìn bằng chứng và chuyển phản hồi về người có thể xử lý. **Continuous integration (CI)** (tích hợp liên tục) thường xuyên đưa thay đổi nhỏ vào nền mã chung, tạo bản có thể chạy (build) và chạy kiểm tra nhanh để sớm thấy sai lệch. **Continuous testing** (kiểm thử liên tục) lấy phản hồi ở nhiều điểm: có kiểm nhanh, kiểm sau khi lắp các phần cần thiết và đánh giá bằng tay. Không có một bước “Test” bắt buộc cho mọi đội, cũng không cần chạy hết mỗi lần tích hợp.
+## Vì sao cả xanh lẫn đỏ đều có ích?
 
-- **Continuous delivery**: duy trì khả năng triển khai bản đủ điều kiện khi cần. Có thể vẫn có người quyết định mỗi lần đưa bản lên môi trường phục vụ người dùng thật (PROD).
-- **Continuous deployment**: bản đủ điều kiện được tự động đưa lên PROD theo chính sách, không có quyết định thủ công cho từng lần triển khai. Tự đưa bản lên môi trường kiểm thử (TEST) chưa đủ chứng minh điều này. Nhóm vẫn có thể quyết định riêng, bằng tay, khi nào mở tính năng đã triển khai cho người dùng.
+Trong ví dụ kho, **A17** là mã một bản chạy cụ thể. **Staging** là môi trường diễn tập ngoài môi trường thật; **SKU** là mã mặt hàng dạng chữ.
 
-## Đọc một chuỗi kiểm giữ chỗ
+Dữ liệu staging **Z3** của A17 đã được xác nhận riêng: khu A có `0007` (5) và `0042` (12) đã duyệt, cùng `0099` (8) là nháp. Quy tắc xuất chỉ lấy dòng đã duyệt, giữ các số 0 đầu mã SKU, không quan trọng thứ tự.
 
-Trong ví dụ giả lập, một yêu cầu hợp lệ ở TEST-Tu-2 phải hiện “đã giữ” trong tối đa 5 giây. **Gate** là điều kiện để được đi tiếp; nó có phạm vi, không phải chứng nhận cả bản.
+| A17                               | Bằng chứng trong tình huống                                         |
+| --------------------------------- | ------------------------------------------------------------------- |
+| Kiểm nhanh khi tích hợp           | 18/18 qua, kể cả lượt chuyển riêng dòng `0042` thành chữ trong tệp. |
+| EX-02, lượt bắt buộc trên staging | Mong đợi `0007`: 5 và `0042`: 12. Tệp mô phỏng chỉ có `0007`: 5.    |
 
-| Bước                                         | Quan sát và kết luận                                                                                                                 |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| P-203: tạo bản và kiểm nhỏ                   | Tạo bản thành công; 14/14 kiểm thành phần đạt với phụ thuộc giả báo “đã giữ”. Chưa đo thời gian của luồng tích hợp.                  |
-| P-203: kiểm tích hợp                         | Giây thứ 5 vẫn “đang xử lý”: gate không đạt. Lượt kiểm khám phá vì vậy chưa chạy, không phải không đạt. Chưa biết phần nào gây chậm. |
-| P-204: cùng phép kiểm, điều kiện tương đương | “Đã giữ” tại giây thứ 3: riêng phép kiểm này đạt; chưa kết luận toàn luồng hay quyền chuyển PROD.                                    |
+Dòng nháp đã được loại nhưng còn thiếu một dòng duyệt, nên **EX-02 không đạt; giữ A17**. Kiểm riêng một dòng không đi qua bước chọn nhiều dòng; kết quả không mâu thuẫn và chưa chỉ ra nguyên nhân. Chia sẻ cùng hồ sơ để phát triển xem logic, tester đối chiếu quy tắc/dữ liệu, vận hành xác nhận môi trường.
 
-Khi bàn giao, ghi bản, môi trường, điều kiện, kết quả mong đợi, điều quan sát và phần chưa chạy. Nếu thiếu dữ liệu thử nên chưa bắt đầu, hãy nêu rõ trở ngại chuẩn bị chứ không báo sai lệch nghiệp vụ chưa quan sát.
+Sau xử lý, chạy lại EX-02 trên đúng ứng viên đủ điều kiện, **tạo bằng chứng mới trên bản mới nếu mã đổi**. Không dùng kết quả A17 để xác nhận bản đã sửa. Trên đúng ứng viên có EX-02 đã được xác minh, kiểm tiếp ở **360 px**: nút “Tải bảng đếm” không bị khuất/cắt và trạng thái đang tải khác đã xong. Cả lượt EX-02 sau xử lý và 360 px **chưa chạy**.
 
-Kiểm tự động đáng tin cho phản hồi nhanh, lặp lại kiểm hồi quy, có thể tạo điều kiện chạy nhất quán và làm rõ tín hiệu như thời gian phản hồi. Cần đổi lại công viết, chạy và bảo trì bộ kiểm, dữ liệu thử và môi trường. Phép kiểm chập chờn hoặc mô phỏng không đại diện có thể cho tín hiệu sai. Con người vẫn cần kiểm khám phá, thử mức dễ dùng và đối chiếu nhu cầu.
+Kiểm tệp lặp lại tốt bằng tự động hóa; người thao tác cho bằng chứng về giao diện. Công cụ, dữ liệu và bộ kiểm đều cần duy trì; kiểm chập chờn hoặc môi trường không đại diện dễ gây hiểu sai. **Kiểm thử liên tục** kết hợp các lượt phù hợp ở nhiều thời điểm, không phải một bước cố định.
 
-## Nhìn lại bằng dấu hiệu so sánh được
+## Sẵn sàng, cài mã và mở quyền dùng
 
-**Retrospective** (buổi nhìn lại cách làm) hỏi điều gì nên giữ, điều gì nên thử cải thiện và khi nào xem tác dụng; dùng được ngoài Agile. Trong Scrum, Sprint Retrospective xem cách làm, còn Sprint Review xem kết quả Sprint và điều chỉnh hướng sản phẩm với các bên liên quan.
+**Continuous delivery** giữ bản có thể triển khai an toàn khi cần, có thể vẫn cần duyệt một lần cài. **Continuous deployment** tự cài lên môi trường thật khi bản đạt các điều kiện đặt trước, không duyệt thủ công từng bản; các điều kiện vẫn còn.
 
-Ví dụ: 3/5 lượt tích hợp thiếu bộ chỗ trống thử, không phải ba lỗi giữ chỗ. Giữ bộ kiểm nhanh khoảng 2 phút. Một người bên dev/test theo dõi việc xác nhận dữ liệu trước lượt kiểm và tách nhãn “thiếu dữ liệu” khỏi “kiểm không đạt”. Sau 5 lượt tương đương, xem có thiếu không quá 1/5 lượt mà không làm phản hồi ban đầu chậm đáng kể không. Kết quả 2/5 chưa đạt mục tiêu; nếu chưa đo thời gian sau thì chưa biết tác động đến tốc độ. Mẫu nhỏ này không chứng minh nguyên nhân.
+Với một **ứng viên khác A17, giả định** đủ điều kiện và được cài, công tắc tắt vẫn giữ tính năng mới ngoài tầm truy cập của người dùng thường. Mở cho nhóm thử là một quyết định khác; nếu được phép có thể quan sát kết quả xuất và việc thiếu dòng ở nhóm đó. Không có kết quả cài, mở hay theo dõi thật trong ví dụ. Chỉ biết mã đã cài chưa đủ để nói chính sách cài là tự động.
 
-## Tài liệu tham khảo
+## Nhìn lại bằng một phép đo rõ
 
-- [ISTQB CTFL v4.0.1, §2.1.4 và §2.1.6 (tr. 26–28)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26): DevOps, kiểm thử và retrospective.
-- [DORA: Continuous delivery](https://dora.dev/capabilities/continuous-delivery/): duy trì khả năng triển khai khi cần.
-- [Scrum Guide 2020: Sprint Retrospective](https://scrumguides.org/scrum-guide#sprint-retrospective): mục đích của buổi nhìn lại trong Scrum.
+**Retrospective (nhìn lại cách làm)** giúp đội giữ điều có ích, cải tiến quy trình và đo lại hiệu quả, không phải tìm người có lỗi. Có thể tổ chức sau một vòng lặp, đợt phát hành, dự án hoặc khi cần.
+
+Trong các báo cáo lỗi staging đầu tiên A14–A17, chỉ **A15** có đủ mã bản chạy, phiên bản dữ liệu và lượt kiểm lỗi: **1/4**. Dữ liệu Z3 của A17 tìm ở chỗ khác không làm báo cáo đầu trở nên đầy đủ. Nhóm giữ tự động dừng khi lượt bắt buộc không đạt; tester Linh cùng phát triển và vận hành thêm ba trường vào báo cáo đầu trước vòng kế. Xem **bốn lỗi tương đương tiếp theo**, mục tiêu **4/4 đủ**. Chưa đo lại; nếu có ít hơn bốn, báo số đủ trên số đã xem. Đây là phép đo chất lượng ghi nhận, không phải phép đo độ tin cậy của bản chạy.
+
+## Đọc thêm
+
+- [ISTQB CTFL v4.0.1, §2.1.4 và §2.1.6](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26): phản hồi khi giao phần mềm và buổi nhìn lại.
+- [DORA: Continuous delivery](https://dora.dev/capabilities/continuous-delivery/): giữ phần mềm có thể triển khai khi cần.
+- [Pete Hodgson: Release Toggles](https://martinfowler.com/articles/feature-toggles.html#ReleaseToggles): tách cài mã và mở tính năng.

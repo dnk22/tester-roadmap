@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="336" height="518" viewBox="0 0 336 518" role="img" aria-labelledby="title description" xml:lang="vi">
+  <title id="title">Hai cách thu phản hồi về MNT-12</title>
+  <desc id="description">Đường đã xảy ra: r0 chưa rõ, M11 chạy và thấy E-17 có 1 thông báo trong app, 1 email tại hộp thư thử, rồi mới quay lại hỏi ý định. Đường có thể dùng trước lần sửa: chốt r1, lập ví dụ và chỉ chạy khi có bản phù hợp.</desc>
+  <rect x="1" y="1" width="334" height="516" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <g fill="#fff" stroke="#cbd5e1" stroke-width="1.5">
+    <rect x="12" y="53" width="312" height="218" rx="11"/>
+    <rect x="12" y="283" width="312" height="223" rx="11"/>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="#9a3412"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#9a3412" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" aria-hidden="true">
+    <path d="M34 119v23"/>
+    <path d="M34 160v23"/>
+    <path d="M34 221v23"/>
+    <path d="M34 347v23"/>
+    <path d="M34 389v23"/>
+    <path d="M34 431v23"/>
+  </g>
+  <g fill="#1e293b" font-family="Be Vietnam Pro, Noto Sans, Arial, sans-serif" font-size="19">
+    <text x="24" y="33" font-size="22" font-weight="700">Cùng yêu cầu MNT-12</text>
+    <text x="24" y="82" font-weight="700">Đã quan sát trong ví dụ</text>
+    <text x="54" y="118">r0 chưa rõ</text>
+    <text x="54" y="159">M11 chạy được</text>
+    <text x="54" y="200"><tspan font-weight="700">E-17:</tspan> 1 trong app</text>
+    <text x="54" y="223">1 tại hộp thư thử</text>
+    <text x="54" y="254">Quay lại hỏi ý định</text>
+
+    <text x="24" y="312" font-weight="700">Có thể làm sớm cho lần sửa</text>
+    <text x="54" y="347">r0 chưa rõ</text>
+    <text x="54" y="389">Thống nhất r1 trước khi sửa</text>
+    <text x="54" y="431">Lập ví dụ</text>
+    <text x="54" y="472">Chỉ chạy khi có</text>
+    <text x="54" y="494">bản phù hợp</text>
+  </g>
+</svg>
