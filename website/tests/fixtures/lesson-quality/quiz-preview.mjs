@@ -1,0 +1,406 @@
+import assert from "node:assert/strict";
+import {
+  access,
+  appendFile,
+  cp,
+  mkdir,
+  readFile,
+  readdir,
+  writeFile,
+} from "node:fs/promises";
+import { join } from "node:path";
+import { chromium } from "playwright";
+import {
+  createStaticFixture,
+  isolateInjectedBrowserPort,
+} from "../staticBuildFixture.mjs";
+import { readQuestionBankSource } from "../../../scripts/content/question-bank-source.mjs";
+import {
+  captureTopPage,
+  viewports,
+} from "../../../scripts/content/lesson-quality/preview.mjs";
+import { t } from "../../../src/i18n/messages.ts";
+import {
+  buildQuizPreviewSource,
+  createPreviewRpc,
+  fixtureReleaseSource,
+  moduleId,
+} from "./quiz-preview-source.mjs";
+
+const marker = "data-fixture-quiz";
+const api = "/rest/v1/rpc/";
+const wsDir = "website/";
+
+async function assertNoBankOutput(root, questions, rejectFixture) {
+  const sentinels = questions.flatMap(
+    ({ id, content, explanation, translations }) =>
+      [
+        id,
+        content,
+        explanation,
+        translations?.en?.content,
+        translations?.en?.explanation,
+      ].filter(Boolean),
+  );
+  if (rejectFixture) sentinels.push(marker, "fixture-only-test-public-key");
+  for (const entry of await readdir(root, {
+    recursive: true,
+    withFileTypes: true,
+  })) {
+    if (!entry.isFile()) continue;
+    const body = await readFile(join(entry.parentPath, entry.name));
+    assert.ok(
+      !sentinels.some((word) => body.includes(word)),
+      "Quiz fixture data reached static output.",
+    );
+  }
+}
+
+export async function prepareQuizPreview({ fixture, data, normalDist }) {
+  for (const { chapter } of Object.values(data.siteLessons)) {
+    await assert.rejects(
+      access(join(normalDist, chapter, "index.html")),
+      { code: "ENOENT" },
+      "Normal build must not emit a Draft module's Quiz route.",
+    );
+  }
+  await assertNoBankOutput(normalDist, data.questions, true);
+  const site = await fixture.checkout("site");
+  await isolateInjectedBrowserPort(site);
+  for (const { path, id, source } of data.documents) {
+    assert.ok(path.startsWith(wsDir));
+    const target = join(site, path.slice(wsDir.length));
+    assert.equal(await readFile(target, "utf8"), source);
+    await writeFile(target, fixtureReleaseSource(source, id));
+  }
+  const target = join(site, "src/fixtures/quiz-integration");
+  await mkdir(target, { recursive: true });
+  await cp(
+    new URL("./quiz-preview-bootstrap.ts", import.meta.url),
+    join(target, "quiz-preview-bootstrap.ts"),
+  );
+  const page = join(site, "src/features/learning/CanonicalLearningPage.astro");
+  const source = await readFile(page, "utf8");
+  const slot = "  {draft && (";
+  assert.equal(source.split(slot).length, 2);
+  await writeFile(
+    page,
+    source.replace(
+      slot,
+      `  {route.kind === "chapter-quiz" && route.id === ${JSON.stringify(moduleId)} && (
+    <p class="tl-alert tl-alert-warning" role="status" ${marker}={JSON.stringify(${JSON.stringify(data.siteLessons)})}>
+      {locale === "vi" ? "Quiz xem trước · Dữ liệu thử nghiệm cô lập" : "Quiz preview · Isolated fixture data"}
+    </p>
+  )}
+${slot}`,
+    ),
+  );
+  await appendFile(
+    page,
+    '\n<script>import "../../fixtures/quiz-integration/quiz-preview-bootstrap.ts";</script>\n',
+  );
+  fixture.build(site);
+  const dist = join(site, "dist");
+  for (const { chapter } of Object.values(data.siteLessons)) {
+    const html = await readFile(join(dist, chapter, "index.html"), "utf8");
+    assert.ok(html.includes(marker));
+  }
+  await assertNoBankOutput(dist, data.questions, false);
+  return site;
+}
+
+// A capture is evidence only after every owned resource has been released.
+// Report only resource labels, never raw errors from a browser or filesystem.
+export async function finishQuizCapture(state, captured, releases) {
+  const failures = [];
+  for (const [resource, release] of releases) {
+    try {
+      await release();
+    } catch {
+      failures.push(resource);
+    }
+  }
+  if (failures.length) {
+    state.phase = "cleanup";
+    state.cleanupFailures = failures;
+  }
+  state.result = captured && failures.length === 0 ? "PASS" : "FAIL";
+}
+
+async function captureJourney(browser, origin, data, output, state) {
+  const { width, height, theme, locale, route } = state;
+  const rpc = createPreviewRpc(data);
+  const context = await browser.newContext({
+    viewport: { width, height },
+    colorScheme: theme,
+    hasTouch: width < 500,
+    reducedMotion: "reduce",
+    serviceWorkers: "block",
+  });
+  let captured = false;
+  try {
+    const violations = [];
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    page.on("pageerror", () => violations.push("pageerror"));
+    const files = [];
+    state.phases = files;
+    const frame = page.locator(".quiz-workspace");
+    const feedback = frame.locator(".quiz-feedback");
+    // The mobile navigator is portalled into the page toolbar.
+    const navigator = page.locator(".quiz-navigator");
+    const gradeHeading = navigator.getByRole("heading", {
+      name: t("quizResults", locale),
+      exact: true,
+    });
+    const button = (key) =>
+      frame.getByRole("button", { name: t(key, locale), exact: true });
+    const count = data.selections.length;
+    const heading = (index) =>
+      frame.getByRole("heading", {
+        name: `${t("quizQuestion", locale)} ${index + 1} / ${count}`,
+        exact: true,
+      });
+    const capture = async (stage) => {
+      state.phase = stage;
+      assert.deepEqual(
+        violations,
+        [],
+        "Browser isolation or UI script contract failed.",
+      );
+      assert.equal(new URL(page.url()).pathname, route);
+      assert.equal(
+        await page.locator("html").getAttribute("data-theme"),
+        theme,
+      );
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth + 1,
+        ),
+      );
+      const filename = `f02-quiz-${locale}-${width}-${theme}-${stage}.png`;
+      const { fullPage, top } = await captureTopPage(
+        page,
+        join(output, filename),
+      );
+      files.push({ stage, ...fullPage, top });
+    };
+    await context.route("**/*", async (intercepted) => {
+      const request = intercepted.request();
+      const url = new URL(request.url());
+      if (
+        url.origin === origin &&
+        ["GET", "HEAD"].includes(request.method()) &&
+        !url.pathname.startsWith("/rest/")
+      )
+        return intercepted.continue();
+      if (
+        url.origin === origin &&
+        request.method() === "POST" &&
+        url.pathname.startsWith(api) &&
+        !url.search
+      ) {
+        try {
+          const json = rpc.answer(
+            url.pathname.slice(api.length),
+            request.postDataJSON(),
+          );
+          return intercepted.fulfill({ status: 200, json });
+        } catch {
+          violations.push("unexpected_quiz_rpc");
+          return intercepted.fulfill({ status: 400, json: { code: "22023" } });
+        }
+      }
+      violations.push("outside_fixture");
+      return intercepted.abort();
+    });
+    state.phase = "open";
+    const response = await page.goto(origin + route, { waitUntil: "load" });
+    assert.equal(response?.status(), 200);
+    assert.equal(response?.url(), origin + route);
+    assert.equal(await page.locator("html").getAttribute("lang"), locale);
+    await page.locator(`[${marker}]`).waitFor();
+    await page.locator("body[data-fixture-ready='1']").waitFor();
+    await page
+      .getByRole("button", { name: t("quizOpenAttempt", locale), exact: true })
+      .click();
+    await heading(0).waitFor();
+    const firstQuestion = data.selections[0];
+    const english =
+      locale === "en" ? firstQuestion.translations?.en : undefined;
+    const prompt = frame.locator(".quiz-main > .quiz-markdown");
+    assert.equal(await prompt.getAttribute("lang"), english ? "en" : "vi");
+    assert.ok(
+      (await prompt.innerText()).includes((english ?? firstQuestion).content),
+    );
+    assert.equal(await feedback.count(), 0);
+    assert.equal(await frame.locator("[data-feedback]").count(), 0);
+    assert.equal(await gradeHeading.count(), 0);
+    assert.ok(await button("quizSubmit").isDisabled());
+    assert.equal(rpc.calls.grade, 0);
+    await capture("taking");
+
+    state.phase = "answer";
+    for (const [index, question] of data.selections.entries()) {
+      await heading(index).waitFor();
+      const inputs = frame.locator(".quiz-option input");
+      const actualIds = await inputs.evaluateAll((items) =>
+        items.map((input) => input.value),
+      );
+      assert.deepEqual(
+        actualIds,
+        question.options.map(({ id }) => id),
+      );
+      for (const id of question.selectedAnswerIds)
+        await frame.locator(`.quiz-option input[value="${id}"]`).check();
+      assert.equal(await feedback.count(), 0);
+      assert.equal(await frame.locator("[data-feedback]").count(), 0);
+      assert.equal(rpc.calls.grade, 0);
+      if (index + 1 < count) await button("quizNext").click();
+    }
+
+    state.phase = "submit";
+    rpc.allowSubmit();
+    await button("quizSubmit").click();
+    await gradeHeading.waitFor();
+    assert.equal(rpc.calls.grade, 1);
+    const score = (count - 1) / count;
+    const expectedPercent = new Intl.NumberFormat(
+      locale === "vi" ? "vi-VN" : "en-US",
+      {
+        style: "percent",
+        maximumFractionDigits: 1,
+      },
+    ).format(score);
+    const summary = await gradeHeading.innerText();
+    assert.ok(
+      summary.includes(`${count - 1}/${count}`) &&
+        summary.includes(expectedPercent),
+    );
+    await capture("result");
+    const first = navigator.getByRole("button", {
+      name: `${t("quizGoToQuestion", locale)} 1: ${t("quizAnswered", locale)}`,
+      exact: true,
+    });
+    await first.click();
+    await heading(0).waitFor();
+    await feedback.waitFor();
+    const question = data.selections[0];
+    const lesson = data.siteLessons[locale].links.find(
+      ({ id }) => id === question.lessonId,
+    );
+    assert.ok(lesson);
+    assert.equal(
+      await feedback
+        .getByRole("link", { name: lesson.title, exact: true })
+        .getAttribute("href"),
+      lesson.path,
+    );
+    const explanation = (english ?? question).explanation;
+    assert.ok(
+      (await feedback.locator(".quiz-markdown").innerText()).includes(
+        explanation,
+      ),
+    );
+    assert.ok(await frame.locator(".quiz-options").isDisabled());
+    assert.equal(
+      await frame.locator(".quiz-option[data-feedback=incorrect]").count(),
+      1,
+    );
+    assert.equal(
+      await frame.locator(".quiz-option[data-feedback=correct]").count(),
+      question.correctAnswers.length,
+    );
+    assert.equal(rpc.calls.grade, 1);
+    await capture("review");
+    Object.assign(state, {
+      rpc: rpc.calls,
+      graded: { total: count, correct: count - 1, incorrect: 1 },
+    });
+    captured = true;
+  } finally {
+    await finishQuizCapture(state, captured, [
+      ["context", () => context.close()],
+    ]);
+  }
+}
+
+export async function captureQuizPreview({
+  root,
+  reader,
+  candidate,
+  normalDist,
+  plan,
+  output,
+  report,
+}) {
+  const result = {
+    result: "FAIL",
+    mode: "isolated-local-guest-rpc",
+    moduleId,
+    phase: "source",
+    captures: [],
+  };
+  report.quizPreview = result;
+  let fixture;
+  let server;
+  let browser;
+  let captured = false;
+  try {
+    const bank = await readQuestionBankSource(join(root, "website"), candidate);
+    const data = buildQuizPreviewSource(reader, candidate, bank, plan);
+    Object.assign(result, {
+      bankSize: data.questions.length,
+      assessmentVersion: data.assessment.version,
+      assignmentSize: data.assessment.count,
+      questionIds: data.selections.map(({ id }) => id),
+      sources: data.sources,
+      phase: "build",
+    });
+    fixture = await createStaticFixture("quiz-integration");
+    const site = await prepareQuizPreview({ fixture, data, normalDist });
+    result.phase = "browser";
+    const preview = await fixture.openPreview(site);
+    server = preview.server;
+    browser = await chromium.launch({
+      executablePath: process.env.SMOKE_CHROMIUM || undefined,
+    });
+    for (const [width, height, theme] of viewports) {
+      for (const locale of ["vi", "en"]) {
+        const state = {
+          width,
+          height,
+          theme,
+          locale,
+          route: data.siteLessons[locale].chapter,
+          result: "FAIL",
+        };
+        result.captures.push(state);
+        try {
+          await captureJourney(browser, preview.url, data, output, state);
+        } catch {
+          // Fail closed without serializing browser requests, DOM or credentials.
+        }
+      }
+    }
+    captured =
+      result.captures.length === 4 &&
+      result.captures.every((state) => state.result === "PASS");
+  } finally {
+    await finishQuizCapture(result, captured, [
+      ["browser", () => browser?.close()],
+      [
+        "server",
+        () => {
+          if (
+            server?.kill() === false &&
+            server.exitCode == null &&
+            server.signalCode == null
+          )
+            throw new Error("Could not stop the fixture server.");
+        },
+      ],
+      ["fixture", () => fixture?.dispose()],
+    ]);
+  }
+}

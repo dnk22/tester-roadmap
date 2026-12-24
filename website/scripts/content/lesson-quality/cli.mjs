@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { createStaticFixture } from "../../../tests/fixtures/staticBuildFixture.mjs";
+import { captureQuizPreview } from "../../../tests/fixtures/lesson-quality/quiz-preview.mjs";
+import { previewApplicable } from "../../../tests/fixtures/lesson-quality/quiz-preview-source.mjs";
 import { artifactReader } from "./artifact.mjs";
 import { capture } from "./browser.mjs";
 import { inspectUnit } from "./candidate.mjs";
@@ -175,6 +177,23 @@ try {
         overviews,
         new Map(draft.map(({ key, lesson }) => [key, lesson.body])),
       );
+      if (previewApplicable(draft))
+        try {
+          await captureQuizPreview({
+            root,
+            reader,
+            candidate,
+            normalDist: dist,
+            plan,
+            output,
+            report,
+          });
+        } catch {
+          // Quiz preview has its own exact-candidate result and must not turn
+          // a passing CP lesson check into a failure attributed to that gate.
+          report.quizPreview ??= { phase: "capture", captures: [] };
+          report.quizPreview.result = "FAIL";
+        }
     }
     const receipts = readReceipts(reader.records(base, candidate));
     const getArtifact = artifactReader(process.env.GITHUB_TOKEN);
@@ -215,8 +234,12 @@ try {
     );
   }
   const heading = `CP-QG10 ${report.result} · candidate ${candidate} · ${report.units.length} affected unit(s)`;
-  console.log(heading);
+  const quiz = report.quizPreview
+    ? `\nF02 Quiz preview ${report.quizPreview.result} · ${report.quizPreview.captures.length} attempted journey(s)`
+    : "";
+  console.log(heading + quiz);
   if (process.env.GITHUB_STEP_SUMMARY)
-    await appendFile(process.env.GITHUB_STEP_SUMMARY, `\n${heading}\n`);
+    await appendFile(process.env.GITHUB_STEP_SUMMARY, `\n${heading}${quiz}\n`);
 }
-if (report.result === "FAIL") process.exitCode = 1;
+if (report.result === "FAIL" || report.quizPreview?.result === "FAIL")
+  process.exitCode = 1;
