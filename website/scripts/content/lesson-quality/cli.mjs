@@ -10,7 +10,12 @@ import { inspectUnit } from "./candidate.mjs";
 import { readReceipts } from "./evidence.mjs";
 import { evaluateUnit } from "./evaluate.mjs";
 import { publicReport } from "./report.mjs";
-import { changedRouteUnits, routesAt } from "./routes.mjs";
+import {
+  changedRouteUnits,
+  newDraftOverviews,
+  routePlanAt,
+  routesAt,
+} from "./routes.mjs";
 import { gitReader, productPaths, selectUnits } from "./scope.mjs";
 
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
@@ -54,10 +59,12 @@ let fixture;
 const servers = [];
 
 try {
-  const routes = routesAt(reader, candidate);
+  const plan = routePlanAt(reader, candidate);
+  const previous = routePlanAt(reader, base);
+  const routes = plan.lessons;
   const releaseRoutes = routesAt(reader, candidate, { includeDrafts: false });
   const changed = new Set([
-    ...changedRouteUnits(routesAt(reader, base), routes),
+    ...changedRouteUnits(previous.lessons, routes),
     ...changedRouteUnits(
       routesAt(reader, base, { includeDrafts: false }),
       releaseRoutes,
@@ -158,7 +165,10 @@ try {
         ),
       );
       report.units.push(...inspections);
-      await capture(preview.url, { units: inspections }, output);
+      const overviews = newDraftOverviews(previous, plan, draft);
+      const evidence = { units: inspections, overviews: [] };
+      report.overviews = evidence.overviews;
+      await capture(preview.url, evidence, output, overviews);
     }
     const receipts = readReceipts(reader.records(base, candidate));
     const getArtifact = artifactReader(process.env.GITHUB_TOKEN);
@@ -174,9 +184,15 @@ try {
         getArtifact,
       });
     }
-    report.result = report.units.some(({ result }) => result !== "MACHINE_PASS")
-      ? "FAIL"
-      : "MACHINE_PASS";
+    report.result =
+      report.units.some(({ result }) => result !== "MACHINE_PASS") ||
+      report.overviews?.some(
+        ({ browser }) =>
+          browser.length !== 2 ||
+          browser.some(({ outcome }) => outcome !== "PASS"),
+      )
+        ? "FAIL"
+        : "MACHINE_PASS";
   }
 } catch {
   report.result = "FAIL";

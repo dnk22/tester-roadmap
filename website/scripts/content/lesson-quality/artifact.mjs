@@ -78,13 +78,18 @@ export function verifyEvidenceFiles(manifest, read) {
   }
   for (const unit of manifest.units) {
     verify(unit.pdf, "pdf");
-    for (const { browser } of unit.rendered)
+    for (const { browser, preview320 } of unit.rendered) {
       for (const state of browser ?? []) {
         verify(state.fullPage, "png");
         for (const interaction of state.interactions ?? [])
           verify(interaction.capture, "png");
       }
+      verify(preview320?.keyboard?.focusCapture, "png");
+      verify(preview320?.keyboard?.revealedCapture, "png");
+    }
   }
+  for (const overview of manifest.overviews ?? [])
+    for (const state of overview.browser) verify(state.fullPage, "png");
   // Overwrite any untrusted claim in the ZIP manifest itself.
   return { ...manifest, verifiedFiles: confirmed };
 }
@@ -251,14 +256,69 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
     if (!present(item.pdf, "pdf") || item.pdf.sha256 !== receipt.pdf?.sha256)
       return false;
   }
-  return render.every(({ route, sha256: digest, interactions }) =>
+  return render.every(({ route, sha256: digest, interactions, preview320 }) =>
     item.rendered.some(
       (evidence) =>
         evidence.route === route &&
         evidence.sha256 === digest &&
         (!unit.summary ||
           evidence.pdf?.resourceSha256 === item.pdf.resourceSha256) &&
-        tested(evidence, interactions ?? []),
+        tested(evidence, interactions ?? []) &&
+        (!preview320 || testedPreview(route, evidence.preview320, preview320)),
     ),
   );
+
+  function testedPreview(route, evidence, expected) {
+    if (
+      expected.outcome !== "PASS" ||
+      evidence?.outcome !== "PASS" ||
+      evidence.width !== 320 ||
+      evidence.height !== expected.height ||
+      evidence.theme !== expected.theme
+    )
+      return false;
+    const { keyboard } = evidence;
+    const overview = manifest.overviews?.find(({ lessons }) =>
+      lessons.some(({ path }) => path === route),
+    );
+    return (
+      overview?.browser.length === 2 &&
+      [
+        [1440, 900, "light"],
+        [390, 844, "dark"],
+      ].every(([width, height, theme]) =>
+        overview.browser.some(
+          (state) =>
+            state.width === width &&
+            state.height === height &&
+            state.theme === theme &&
+            state.outcome === "PASS" &&
+            state.robots === "noindex,nofollow" &&
+            state.top?.x === 0 &&
+            state.top?.y === 0 &&
+            Math.abs(state.top.headerTop) < 1 &&
+            present(state.fullPage, "png"),
+        ),
+      ) &&
+      (expected.keyboard.notApplicable
+        ? keyboard?.notApplicable === expected.keyboard.notApplicable
+        : keyboard?.name === expected.keyboard.name &&
+          keyboard.focusRetainedOnEnterAndSpace === true &&
+          keyboard.shiftTabRestored === true &&
+          keyboard.siblingsUnchanged === true &&
+          keyboard.ax?.closed?.expanded === false &&
+          keyboard.ax?.opened?.expanded === true &&
+          keyboard.ax?.reclosed?.expanded === false &&
+          present(keyboard.focusCapture, "png") &&
+          (!expected.keyboard.timestamps?.length ||
+            (keyboard.timestamps?.length ===
+              expected.keyboard.timestamps.length &&
+              keyboard.timestamps.every(
+                ({ token, intact }, index) =>
+                  intact === true &&
+                  token === expected.keyboard.timestamps[index].token,
+              ) &&
+              present(keyboard.revealedCapture, "png"))))
+    );
+  }
 }

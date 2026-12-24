@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 import {
   checkReceipt,
   readReceipts,
 } from "../scripts/content/lesson-quality/evidence.mjs";
 import { inspectLesson } from "../scripts/content/lesson-quality/inspect.mjs";
+import { resetPageTop } from "../scripts/content/lesson-quality/preview.mjs";
 import {
   changedRouteUnits,
+  newDraftOverviews,
   routesAt,
 } from "../scripts/content/lesson-quality/routes.mjs";
 import {
@@ -397,6 +400,70 @@ test("published and Draft evidence require intact PDF and screenshot entries and
   assert.equal(check(artifactUnit), true);
   const draftUnit = { ...artifactUnit, status: "draft" };
   assert.equal(check(draftUnit), true);
+  const focus = { ...screen, file: "focus.png" };
+  const reveal = { ...screen, file: "timestamp.png" };
+  const overviewShot = { ...screen, file: "overview.png" };
+  const preview320 = {
+    width: 320,
+    height: 844,
+    theme: "dark",
+    outcome: "PASS",
+    keyboard: {
+      name: "Check the cutoff",
+      focusCapture: focus,
+      revealedCapture: reveal,
+      timestamps: [
+        { token: "14:37", intact: true },
+        { token: "14:38", intact: true },
+      ],
+      focusRetainedOnEnterAndSpace: true,
+      shiftTabRestored: true,
+      siblingsUnchanged: true,
+      ax: {
+        closed: { expanded: false },
+        opened: { expanded: true },
+        reclosed: { expanded: false },
+      },
+    },
+  };
+  const supplementalRoute = { ...route, preview320 };
+  const overviews = [
+    {
+      lessons: [{ path: route.route }],
+      browser: route.browser.map((state) => ({
+        ...state,
+        robots: "noindex,nofollow",
+        top: { x: 0, y: 0, headerTop: 0 },
+        fullPage: overviewShot,
+      })),
+    },
+  ];
+  const checkPreview = (manifest, readFile = read) =>
+    matchesArtifact(
+      verifyEvidenceFiles(manifest, readFile),
+      { ...lessonUnit, lesson: { ...lesson, status: "draft" } },
+      "product",
+      [supplementalRoute],
+      receipt,
+    );
+  const supplemental = {
+    sourceHead: candidate,
+    product: "product",
+    overviews,
+    units: [{ ...draftUnit, rendered: [supplementalRoute] }],
+  };
+  assert.equal(checkPreview(supplemental), true);
+  assert.equal(checkPreview({ ...supplemental, overviews: [] }), false);
+  for (const missing of [focus, reveal, overviewShot])
+    assert.equal(
+      checkPreview(supplemental, (file) =>
+        file === missing.file ? Buffer.alloc(0) : read(file),
+      ),
+      false,
+    );
+  const closed = structuredClone(supplemental);
+  closed.units[0].rendered[0].preview320.keyboard.ax.opened.expanded = false;
+  assert.equal(checkPreview(closed), false);
   assert.equal(
     check(draftUnit, "product", () => undefined),
     false,
@@ -901,4 +968,93 @@ test("native Markdown and MDX collect emitted image sources rather than comments
     select(lessonPath, "![Another image](/diagrams/unrelated.svg)"),
     [],
   );
+});
+
+test("new Draft Overview supplement selects both shells without reopening older or published modules", () => {
+  const selected = {
+    key: "new:vi",
+    mode: "lesson",
+    lesson: { status: "draft" },
+  };
+  const overview = (id, shellLocale, status = "draft") => {
+    const prefix = shellLocale === "en" ? "/en" : "";
+    const path = prefix + "/learn/example/" + id + "/";
+    return {
+      id,
+      status,
+      path,
+      shellLocale,
+      lessons: [{ path: path + "lesson/" }],
+    };
+  };
+  const vi = overview("new", "vi"),
+    en = overview("new", "en");
+  const old = overview("old", "vi"),
+    publicModule = overview("public", "vi", "published");
+  const previous = { overviews: new Map([["old:vi", old]]) };
+  const candidate = {
+    lessons: new Map([
+      [
+        selected.key,
+        [...vi.lessons, ...en.lessons, ...old.lessons, ...publicModule.lessons],
+      ],
+    ]),
+    overviews: new Map([
+      ["new:vi", vi],
+      ["new:en", en],
+      ["old:vi", old],
+      ["public:vi", publicModule],
+    ]),
+  };
+  assert.deepEqual(newDraftOverviews(previous, candidate, [selected]), [
+    vi,
+    en,
+  ]);
+  assert.deepEqual(
+    newDraftOverviews(previous, candidate, [{ ...selected, mode: "summary" }]),
+    [],
+  );
+});
+
+test("full-page setup resets Figure scroll instantly and rejects displaced headers", async () => {
+  const events = [];
+  function pageAt(headerTop) {
+    const window = {
+      scrollX: 0,
+      scrollY: 927,
+      scrollTo({ left, top, behavior }) {
+        events.push(behavior);
+        window.scrollX = left;
+        window.scrollY = top;
+      },
+    };
+    const document = {
+      fonts: { ready: Promise.resolve().then(() => events.push("fonts")) },
+      querySelector(selector) {
+        assert.equal(selector, ".shell-header");
+        events.push("header");
+        return {
+          getBoundingClientRect: () => ({ top: headerTop, height: 64 }),
+        };
+      },
+    };
+    return {
+      evaluate: (fn) =>
+        runInNewContext(`(${fn.toString()})()`, {
+          window,
+          document,
+          requestAnimationFrame(callback) {
+            events.push("frame");
+            callback();
+          },
+        }),
+    };
+  }
+  const top = await resetPageTop(pageAt(0));
+  assert.deepEqual(
+    { ...top },
+    { beforeY: 927, x: 0, y: 0, headerTop: 0, headerHeight: 64 },
+  );
+  assert.deepEqual(events, ["fonts", "instant", "frame", "frame", "header"]);
+  await assert.rejects(resetPageTop(pageAt(512)), /header in place/u);
 });
