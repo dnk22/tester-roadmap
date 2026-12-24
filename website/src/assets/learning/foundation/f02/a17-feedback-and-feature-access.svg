@@ -1,83 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="336" height="1154" viewBox="0 0 336 1154" role="img" aria-labelledby="title description" xml:lang="vi">
-  <title id="title">Phản hồi theo bản chạy; cài mã khác mở tính năng</title>
-  <desc id="description">A17 có 18 trên 18 ở kiểm tra nhanh, nhưng lượt bắt buộc EX-02 với Z3 không đạt nên bản được giữ. Hai bằng chứng về cùng đội; lượt thử trên ứng viên đã xử lý chưa chạy. Nhánh giả định riêng: bản đủ điều kiện có thể được cài mà công tắc vẫn tắt. Chỉ khi được phép mới bật cho nhóm thử và theo dõi.</desc>
-  <rect x="1" y="1" width="334" height="1152" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
-  <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto">
-      <path d="M0 0l8 4-8 4z" fill="#9a3412"/>
-    </marker>
-  </defs>
-  <g fill="#fff" stroke="#cbd5e1" stroke-width="1.5">
-    <rect x="12" y="12" width="312" height="716" rx="11"/>
-    <rect x="12" y="744" width="312" height="398" rx="11"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="252" viewBox="0 0 480 252" role="img" aria-labelledby="title description" xml:lang="vi">
+  <title id="title">Hai kết quả theo A17, một quyết định giữ bản</title>
+  <desc id="description">A17 có hai kết quả trong cùng hồ sơ. Kiểm nhanh CI qua 18 trên 18; lượt bắt buộc EX-02 trên staging với Z3 không đạt. Cả hai được gửi cho đội; giữ A17 vì EX-02 không đạt. Đường nối không mô tả thứ tự chạy.</desc>
+  <g aria-hidden="true">
+    <rect x="1" y="1" width="478" height="250" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+    <path d="M240 37v11m-113 16V48h226v16m-231-5 5 5 5-5m216 0 5 5 5-5M127 129v14h226v-14m-113 14v16m-5-5 5 5 5-5" fill="none" stroke="#475569" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M444 101h19v125h-96m5-5-5 5 5 5" fill="none" stroke="#9a3412" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="199" y="8" width="82" height="31" rx="9" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+    <rect x="36" y="66" width="182" height="62" rx="10" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="262" y="66" width="182" height="62" rx="10" fill="#fff7ed" stroke="#9a3412" stroke-width="1.8"/>
+    <rect x="93" y="161" width="294" height="36" rx="9" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="118" y="208" width="246" height="35" rx="9" fill="#ffedd5" stroke="#9a3412" stroke-width="1.8"/>
   </g>
-  <g fill="#f1f5f9" stroke="#64748b" stroke-width="1.5">
-    <rect x="116" y="170" width="104" height="39" rx="8"/>
-    <rect x="24" y="244" width="136" height="106" rx="8"/>
-    <rect x="176" y="244" width="136" height="106" rx="8"/>
-    <rect x="24" y="418" width="288" height="62" rx="8"/>
-    <rect x="24" y="515" width="288" height="201" rx="8" fill="#f8fafc" stroke-dasharray="5 4"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#0f172a" font-size="23" font-weight="700">
+    <text x="240" y="32">A17</text>
+    <text x="127" y="94">CI · 18/18 qua</text>
+    <text x="353" y="94">Staging · EX-02</text>
+    <text x="240" y="187">Gửi bằng chứng cho đội</text>
+    <text x="241" y="233" fill="#7c2d12">Quyết định · Giữ A17</text>
   </g>
-  <g fill="none" stroke="#9a3412" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" aria-hidden="true">
-    <path d="M35 92v18"/>
-    <path d="M35 144v12h133v12"/>
-    <path d="M168 209v17H92v16"/>
-    <path d="M168 209v17h76v16"/>
-    <path d="M92 350v18h76v12"/>
-    <path d="M244 350v18h-76v12"/>
-    <path d="M168 407v9"/>
-    <path d="M35 482v31"/>
-    <path d="M35 868v15"/>
-    <path d="M35 900v15"/>
-    <path d="M35 967v43" stroke-dasharray="4 3"/>
-    <path d="M35 1029v16"/>
-    <path d="M35 1086v15"/>
-  </g>
-  <path d="M36 628h264" fill="none" stroke="#94a3b8" stroke-width="1" aria-hidden="true"/>
-
-  <g fill="#1e293b" font-family="Be Vietnam Pro, Noto Sans, Arial, sans-serif" font-size="19">
-    <text x="24" y="41" font-size="21" font-weight="700">Phản hồi trước khi đi tiếp</text>
-    <text x="53" y="70">Ghép thay đổi nhỏ</text>
-    <text x="53" y="92">vào kho chung</text>
-    <text x="53" y="122">Tạo gói và nối</text>
-    <text x="53" y="144">các bước kiểm</text>
-    <text x="168" y="196" text-anchor="middle" font-weight="700">Bản A17</text>
-
-    <text x="36" y="270" font-weight="700">CI</text>
-    <text x="36" y="295">18/18</text>
-    <text x="36" y="318">kiểm nhanh</text>
-
-    <text x="188" y="270" font-weight="700">Staging Z3</text>
-    <text x="188" y="295">EX-02</text>
-    <text x="188" y="318">không đạt</text>
-    <text x="188" y="341" fill="#9a3412" font-weight="700">Giữ A17</text>
-
-    <text x="168" y="400" text-anchor="middle">Chia sẻ phạm vi và sai khác</text>
-    <text x="168" y="443" text-anchor="middle" font-weight="700">Nhóm phát triển,</text>
-    <text x="168" y="466" text-anchor="middle" font-weight="700">kiểm thử, vận hành</text>
-    <text x="53" y="504" fill="#9a3412" font-weight="700">Sau khi xử lý</text>
-
-    <text x="37" y="542" font-weight="700">Chưa chạy: EX-02</text>
-    <text x="37" y="568">Chạy lại trên đúng</text>
-    <text x="37" y="590">ứng viên đủ điều kiện.</text>
-    <text x="37" y="614">Đổi mã → bản mới.</text>
-    <text x="37" y="651" font-weight="700">Chưa chạy: kiểm 360 px</text>
-    <text x="37" y="677">Kiểm tiếp trên cùng bản</text>
-    <text x="37" y="700">đã xác minh.</text>
-
-    <text x="24" y="773" font-size="21" font-weight="700">Cài mã khác mở tính năng</text>
-    <text x="24" y="799" fill="#9a3412" font-weight="700">Minh họa, chưa thực hiện</text>
-    <text x="24" y="821">Không phải diễn biến của A17</text>
-    <text x="53" y="847">Ứng viên đủ điều kiện</text>
-    <text x="53" y="869">và được phép</text>
-    <text x="53" y="897">Cài ở môi trường thật</text>
-    <text x="53" y="923" font-weight="700">Công tắc TẮT</text>
-    <text x="53" y="945">Người dùng thường chưa</text>
-    <text x="53" y="967">dùng tính năng mới</text>
-    <text x="53" y="997" fill="#9a3412" font-weight="700">Nếu được phép thử</text>
-    <text x="53" y="1026"><tspan font-weight="700">BẬT</tspan> chỉ cho nhóm thử</text>
-    <text x="53" y="1054">Theo dõi lượt xuất</text>
-    <text x="53" y="1076">và dữ liệu quan sát</text>
-    <text x="53" y="1113">Phản hồi cho đội</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-size="22">
+    <text x="127" y="118" fill="#334155">Kiểm nhanh</text>
+    <text x="353" y="118" fill="#9a3412" font-weight="700">Z3 · Không đạt</text>
   </g>
 </svg>

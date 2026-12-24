@@ -12,7 +12,7 @@ version: 1
 
 Kiểm thử **chức năng** hỏi hệ thống làm đúng, làm đủ và có đáp ứng việc người dùng cần làm không. Kiểm thử **phi chức năng** hỏi hệ thống làm việc đó tốt đến mức nào hoặc đáp ứng thuộc tính chất lượng nào, trong điều kiện cụ thể. Cùng một lượt có thể phục vụ cả hai mục đích.
 
-Trong cổng chứng chỉ giả lập CaseFlow, người đã xác minh điểm danh phải nhận đúng một chứng chỉ PDF đúng học viên và khóa học, tải được từ Lịch sử. Trong ca CF-41, học viên đủ điều kiện, chưa có chứng chỉ trước lượt. Tester gửi yêu cầu và kiểm chứng chỉ tại Lịch sử. Số liệu sau đều là mô phỏng:
+Trong cổng chứng chỉ giả lập CaseFlow, người đã xác minh điểm danh phải nhận đúng một chứng chỉ PDF đúng học viên và khóa học, tải được từ Lịch sử. Trong ca CF-41, học viên đủ điều kiện, chưa có chứng chỉ trước lượt. Tester gửi yêu cầu bằng tay, rồi kiểm chứng chỉ tại Lịch sử. Số liệu sau đều là mô phỏng:
 
 | Tiêu chí  | Mong đợi                                         | Quan sát và kết luận                                      |
 | --------- | ------------------------------------------------ | --------------------------------------------------------- |
@@ -31,13 +31,13 @@ Các thuộc tính khác cần bằng chứng riêng: hỗ trợ trình duyệt 
 
 Bốn loại CTFL nêu (chức năng, phi chức năng, hộp đen, hộp trắng) không phải danh sách đầy đủ. Cả bốn đều có thể áp dụng ở từng cấp độ với trọng tâm khác nhau. Hộp đen chủ yếu đối chiếu hành vi với đặc tả; hộp trắng chủ yếu đánh giá cấu trúc đã được bao phủ tới mức đặt ra chưa. PDF đúng không chứng minh nhánh mặc định đã chạy, và bao phủ nhánh cũng không bảo đảm PDF đúng mọi yêu cầu.
 
-Ví dụ, ở cấp thành phần có thể kiểm PDF theo đặc tả hoặc đo hiệu năng riêng của bộ kết xuất, ngoài ca chọn nhánh cấu trúc CF-44. Ở cấp hệ thống có thể chọn đường tích hợp theo cấu trúc CaseFlow để kiểm bao phủ, ngoài ca CF-41 chọn theo yêu cầu. Đó là những khả năng áp dụng, không phải kết quả mới.
+Ví dụ khác: đo riêng hiệu năng bộ tạo PDF ở cấp thành phần, hoặc chọn đường tích hợp từ cấu trúc CaseFlow ở cấp hệ thống. Đây là lượt đề xuất, chưa có kết quả.
 
 ## Hành trình và dữ liệu nói những điều khác nhau
 
-Kiểm **đầu cuối (E2E)** đi qua các phần tích hợp đến kết quả cuối của một hành trình, với môi trường đại diện ở phần cần kiểm và ranh giới, phần giả lập được nói rõ. Ví dụ: **Gửi, sau đó xét điểm danh, rồi tạo PDF, cuối cùng tải và đối chiếu PDF trong Lịch sử**. UI hoặc API có thể khởi động; chỉ gửi một yêu cầu mà không kiểm đích chưa đủ. E2E không phải cấp độ mới hay đồng nghĩa nghiệm thu.
+Kiểm **đầu cuối (E2E)** đi qua các phần tích hợp đến kết quả cuối của một hành trình, với môi trường đại diện ở phần cần kiểm và ranh giới, phần giả lập được nói rõ. Ví dụ: **Gửi → xét điểm danh → tạo PDF → tải và đối chiếu PDF trong Lịch sử**. UI hoặc API có thể khởi động; chỉ gửi một yêu cầu mà không đối chiếu kết quả cuối chưa đủ. E2E không phải cấp độ mới hay đồng nghĩa nghiệm thu.
 
-Đầu vào đủ điều kiện đi theo **luồng hợp lệ điển hình (happy path)**. Với **kiểm tình huống không hợp lệ (negative testing)**, đầu vào cố ý không thỏa quy tắc. Người chưa xác minh nhận đúng thông báo từ chối và không có chứng chỉ mới là một ca negative **đạt** về chức năng trong phạm vi đã nhìn thấy, không phải bằng chứng về nhánh cấp và tải thành công.
+Đầu vào đủ điều kiện đi theo **luồng hợp lệ điển hình (happy path)**. Với **kiểm tình huống không hợp lệ (negative testing)**, đầu vào cố ý không thỏa quy tắc. Trong CF-42, người chưa xác minh nhận đúng thông báo từ chối; Lịch sử bắt đầu và kết thúc với 0 chứng chỉ. Đây là ca negative **đạt** về chức năng trong phạm vi đã nhìn thấy, không phải bằng chứng về đường cấp và tải thành công.
 
 ## Đọc thêm
 

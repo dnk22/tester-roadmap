@@ -39,16 +39,16 @@ Ngoài **thời điểm và phạm vi** nêu trên, chọn bốn yếu tố trê
 - **Tự động hóa:** nếu I1/I2 cần lặp thường xuyên lượt 11 + 1, cân nhắc tự động khi r1 ổn định và đặt lại dữ liệu đáng tin. Nếu S1 chỉ cần kiểm vài mốc, có thể ưu tiên chạy tay chọn lọc; cũng tự động được khi cần và đủ điều kiện.
 - **Phân công:** ở S1, nghiệp vụ chốt r1 với góp ý của tester từ mốc yêu cầu, người phát triển có thể kiểm phần chạy riêng rồi bàn giao dữ liệu để tester kiểm hai luồng. Ở I1/I2, các bên phối hợp mỗi đợt, dùng phản hồi I1 chọn lượt đặt cá nhân cần kiểm lại cùng phần nhóm mới. Ai làm việc nào phụ thuộc chuyên môn và quyền truy cập.
 
-## V-model: nối mỗi căn cứ với đúng đích kiểm
+## V-model: nối mỗi căn cứ với mục tiêu kiểm thử phù hợp
 
-V-model thường được xếp trong họ phát triển tuần tự; cách nối căn cứ với đích kiểm dưới đây cũng dùng linh hoạt ở từng đợt giao phần.
+V-model thường được xếp trong họ phát triển tuần tự; cách nối căn cứ với mục tiêu kiểm thử dưới đây cũng dùng linh hoạt ở từng đợt giao phần.
 
 - **Nhu cầu người dùng** định hướng thiết kế kiểm chấp nhận: người dùng có hoàn tất việc đặt chỗ cần thiết không?
 - **Quy tắc hệ thống r1** định hướng thiết kế kiểm hệ thống: kết quả và số ghế hiển thị có nhất quán suốt luồng không?
 - **Thiết kế trao đổi giữa phần đặt chỗ và phần quản lý số ghế** định hướng thiết kế kiểm tích hợp: số ghế được truyền đúng; khi bị từ chối có tránh giữ dở không?
 - **Quy tắc tính và quyết định đặt ghế** định hướng thiết kế kiểm thành phần: phần chạy riêng xử lý đúng yêu cầu không dương, vừa đủ và vượt số ghế còn lại không?
 
-Các cặp trên giúp chọn đích kiểm từ căn cứ tương ứng, không quy định lịch chạy hay người chạy. Bốn thực hành dùng được qua các vòng đời: **gắn việc đánh giá với việc đang phát triển; tách mục tiêu theo cấp độ; phân tích và thiết kế khi có căn cứ tương ứng; mời tester góp ý ngay khi có bản nháp.** Kiểm đúng phép tính riêng không thay bằng chứng trao đổi hay bằng chứng trên cả luồng.
+Các cặp trên giúp chọn mục tiêu kiểm thử từ căn cứ tương ứng, không quy định lịch chạy hay người chạy. Bốn thực hành dùng được qua các vòng đời: **gắn việc đánh giá với việc đang phát triển; tách mục tiêu theo cấp độ; phân tích và thiết kế khi có căn cứ tương ứng; mời tester góp ý ngay khi có bản nháp.** Kiểm đúng phép tính riêng không thay bằng chứng trao đổi hay bằng chứng trên cả luồng.
 
 ## Đọc thêm
 

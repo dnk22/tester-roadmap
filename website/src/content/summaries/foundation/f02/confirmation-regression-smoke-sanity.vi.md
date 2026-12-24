@@ -16,7 +16,7 @@ Cổng kho giả lập quy định mã là chuỗi sáu ký tự số, nên **00
 
 ## Chọn phạm vi theo đường ảnh hưởng
 
-**Nhận hàng và trả hàng cùng dùng bộ kiểm tra hình thức mã sáu ký tự.** Hai luồng có điều kiện nghiệp vụ và kết quả cuối khác nhau. Việc dùng chung chỉ ra nơi đáng thử, không phải bằng chứng đã xảy ra lỗi hoặc đã tìm được nguyên nhân.
+**Nhận hàng và trả hàng cùng dùng bộ kiểm tra hình thức mã sáu ký tự.** Hai luồng có điều kiện nghiệp vụ và kết quả cuối khác nhau. Kết quả nhận hàng không thay được lượt trả. Việc dùng chung chỉ ra nơi đáng thử, không chứng minh đã xảy ra lỗi hoặc đã tìm được nguyên nhân.
 
 | Ca trên Q13                              | Kỳ vọng và dữ liệu mô phỏng                                                                                                       |
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -28,10 +28,10 @@ RT25 **không đạt theo yêu cầu trên Q13 và nghi hồi quy**. Cần một
 
 ## Hai cách dùng kiểm nhanh
 
-- **Smoke:** hỏi bản dựng và đường chính đã đủ sẵn sàng để kiểm sâu chưa. Ví dụ: đăng nhập, mở hàng đợi, xác nhận có bản ghi Ready. Nếu thiếu bản ghi, chưa đủ điều kiện thử nghiệp vụ.
+- **Smoke:** hỏi bản dựng và đường chính đã đủ sẵn sàng để kiểm sâu chưa. Ví dụ: đăng nhập, mở hàng đợi, xác nhận có bản ghi Ready. Nếu thiếu bản ghi, chuẩn bị dữ liệu trước: đăng nhập được chưa nói gì về lượt nhập mã.
 - **Sanity:** thường kiểm nhanh vùng vừa đổi và phần liền kề. Ví dụ: PK61 xác nhận lỗi gốc và PK62 kiểm hồi quy luồng nhận thông thường. RT25 và PK63 không nằm trong gói nhanh này nhưng vẫn có lý do để kiểm.
 
-Tên hai nhóm có thể chồng lấp hoặc thay đổi theo đội. Hỏi nhóm đang kiểm gì, cho quyết định nào; không suy ra thứ tự bắt buộc hay quyền phát hành từ tên hoặc từ việc gói nhanh đạt.
+Tên hai nhóm có thể chồng lấp hoặc thay đổi theo đội. Hai gói ở đây là đề xuất, không có kết quả chạy gói. Hỏi gói gồm ca nào và dùng để quyết định gì; ngay cả khi gói nhanh đạt, nó không thay kết quả ca xác nhận hay hồi quy nằm ngoài gói.
 
 ## Đọc thêm
 

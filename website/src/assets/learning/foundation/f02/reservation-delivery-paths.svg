@@ -1,34 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="344" height="536" viewBox="0 0 344 536" role="img" aria-labelledby="title description" xml:lang="vi">
-  <title id="title">Cùng căn cứ, hai cách đưa phần đặt chỗ vào bản chạy</title>
-  <desc id="description">Cùng soát BK-17 r0 rồi thiết kế từ r1. Tuần tự: chuẩn bị cả hai lượt, đến S1-09 mới có bản ghép chạy cả hai, chưa có kết quả trong ví dụ. Tăng dần: I1-04 có đặt cá nhân; phản hồi giúp chọn phần kiểm lại khi I2-07 thêm đặt nhóm.</desc>
-  <rect x="1" y="1" width="342" height="534" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
-  <rect x="12" y="120" width="320" height="188" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
-  <rect x="12" y="320" width="320" height="204" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
-  <g fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M23 49v22m-5-5 5 5 5-5"/>
-    <path d="M23 178v39m-5-5 5 5 5-5"/>
-    <path d="M23 380v66m-5-5 5 5 5-5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="224" viewBox="0 0 480 224" role="img" aria-labelledby="title description" xml:lang="vi">
+  <title id="title">Cùng căn cứ, hai đường tới bản chạy</title>
+  <desc id="description">Cả hai soát r0 rồi thiết kế lượt từ r1. Phương án tuần tự chuẩn bị hai luồng, S1-09 chạy được cả hai nhưng chưa có kết quả. Phương án tăng dần có đặt cá nhân ở I1-04; phản hồi I1 giúp chọn phạm vi khi I2-07 thêm đặt nhóm và kiểm lại cá nhân. Hai hàng không dùng chung lịch chạy.</desc>
+  <g aria-hidden="true">
+    <rect x="1" y="1" width="478" height="222" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+    <rect x="25" y="56" width="444" height="77" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="25" y="152" width="444" height="68" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <path d="M239 40v11H13v133h18m-18-87h18M26 92l5 5-5 5m0 77 5 5-5 5" fill="none" stroke="#475569" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="63" y="9" width="102" height="32" rx="9" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+    <rect x="198" y="9" width="218" height="32" rx="9" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+    <path d="M171 25h20m-6-5 6 5-6 5m64 72h26m-6-5 6 5-6 5" fill="none" stroke="#475569" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M262 184h22m-6-5 6 5-6 5m-5-31v17" fill="none" stroke="#9a3412" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <g font-family="Noto Sans, Arial, sans-serif" font-size="18" fill="#1e293b">
-    <text x="36" y="29" font-weight="700" fill="#9a3412">Căn cứ chung</text>
-    <text x="36" y="58"><tspan font-weight="700">BK-17 r0:</tspan> soát bản nháp</text>
-    <text x="36" y="84"><tspan font-weight="700">BK-17 r1:</tspan> chốt quy tắc và</text>
-    <text x="36" y="106">thiết kế lượt kiểm</text>
-
-    <text x="36" y="149" font-weight="700" font-size="20">Tuần tự (Waterfall)</text>
-    <text x="36" y="177">Chuẩn bị lượt cá nhân</text>
-    <text x="36" y="200">và lượt nhóm</text>
-    <text x="36" y="229"><tspan font-weight="700">S1-09:</tspan> lần đầu cả hai luồng</text>
-    <text x="36" y="252">chạy được trên bản ghép</text>
-    <text x="36" y="278" font-size="17" fill="#596a80">Có thể kiểm; chưa có kết quả</text>
-    <text x="36" y="298" font-size="17" fill="#596a80">trong ví dụ</text>
-
-    <text x="36" y="348" font-weight="700" font-size="20">Giao tăng dần</text>
-    <text x="36" y="376"><tspan font-weight="700">I1-04:</tspan> đặt cá nhân chạy được</text>
-    <text x="36" y="404" fill="#596a80">Phản hồi I1 giúp chọn</text>
-    <text x="36" y="426" fill="#596a80">phần cần kiểm lại</text>
-    <text x="36" y="459"><tspan font-weight="700">I2-07:</tspan> thêm đặt nhóm;</text>
-    <text x="36" y="482">kiểm phần mới và kiểm lại</text>
-    <text x="36" y="505">luồng cá nhân liên quan</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#0f172a">
+    <g font-size="22" font-weight="700">
+      <text x="114" y="32">Soát r0</text>
+      <text x="307" y="32">Thiết kế lượt từ r1</text>
+      <text x="85" y="104">Tuần tự</text>
+      <text x="85" y="191">Tăng dần</text>
+      <text x="375" y="80">S1-09</text>
+      <text x="198" y="178">I1-04</text>
+      <text x="375" y="172">I2-07</text>
+    </g>
+    <g font-size="22" fill="#334155">
+      <text x="198" y="92">Chuẩn bị</text>
+      <text x="198" y="115">hai luồng</text>
+      <text x="375" y="102" font-size="21">Cả hai chạy được</text>
+      <text x="375" y="124" font-size="21">Chưa có kết quả</text>
+      <text x="198" y="202">Đặt cá nhân</text>
+      <text x="375" y="192" font-size="21">Thêm đặt nhóm</text>
+      <text x="375" y="213" font-size="21">Kiểm lại cá nhân</text>
+    </g>
+    <text x="273" y="148" fill="#9a3412" font-size="20" font-weight="700">Phản hồi I1</text>
   </g>
 </svg>

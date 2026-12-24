@@ -37,13 +37,12 @@ import koipayExpectedFlow from "../../../../../assets/learning/foundation/f02/ko
 
 <LearningBlock kind="objectives" locale="vi" id="f02-07-objectives">
 
-- Nhận ra thay đổi nào kích hoạt kiểm thử bảo trì và vì sao có thể kiểm ngay trong diễn tập.
-- Lần từ chỗ thay đổi đến công việc và dữ liệu phụ thuộc; giải thích phạm vi theo rủi ro, quy mô hệ và quy mô thay đổi.
-- Chọn bằng chứng thích hợp và phân biệt điều mong đợi, điều đã quan sát và lượt chưa chạy.
+- Nhận ra các thay đổi kích hoạt kiểm thử bảo trì, kể cả khi màn hình không đổi hoặc bản thay đổi chưa đưa vào sử dụng.
+- Từ một thay đổi, chọn đầu ra nghiệp vụ và bằng chứng dữ liệu cần kiểm; giải thích phạm vi theo rủi ro, quy mô hệ và quy mô thay đổi.
 
 </LearningBlock>
 
-Cổng bán hàng đã hoạt động. Nhà cung cấp thanh toán KoiPay báo sẽ đổi tên tín hiệu thành công mà họ gửi sang cổng. Không có màn hình nào đổi. Nếu cổng không còn nhận ra tín hiệu mới, người bán vẫn có thể thấy nút và bảng quen thuộc nhưng một đơn đã hoàn tất ở phía thanh toán có thể còn chờ trên cổng. Vậy cần nhìn vào đâu để biết bản thay đổi có giữ được công việc đang chạy?
+Cổng bán hàng đã hoạt động. Nhà cung cấp thanh toán KoiPay báo sẽ đổi tên tín hiệu thành công họ gửi sang cổng, nhưng không đổi màn hình nào. Ngay cả khi mọi nút và bảng vẫn trông quen thuộc, điều gì có thể không còn làm việc như trước?
 
 ## Khi nào thay đổi trở thành chuyện bảo trì?
 
@@ -58,13 +57,15 @@ Bài trước phân biệt mục đích của từng lượt thử. Trong bảo 
 
 Kiểm thử bảo trì là một loại kiểm thử theo ISTQB, không phải cấp độ thứ sáu. Bốn loại được giới thiệu ở mục 2.2.2 của giáo trình không phải danh sách đầy đủ.
 
-Nhận diện lý do kích hoạt từ chính thứ thay đổi:
+Tưởng tượng một hệ đã theo dõi việc mượn thiết bị trong nhiều năm. Cùng là bảo trì, nhưng mỗi thay đổi đặt ra một câu hỏi:
 
-- **Sửa hoặc cải tiến hệ đang dùng.** Bản sửa gấp, một tính năng mới có kế hoạch, một cải tiến tốc độ hoặc cách tổ chức phần mềm để dễ sửa sau này đều có thể kích hoạt. Kiểm điều bản đó định sửa hoặc cải thiện và những luồng phụ thuộc cần giữ. Làm gấp không đổi tiêu chí để kết luận.
-- **Nâng cấp hoặc chuyển môi trường vận hành.** Đổi nền tảng, cấu hình hay phiên bản dịch vụ kết nối có thể đổi cách hai bên trao đổi dù giao diện giữ nguyên. Nếu một phần việc là chuyển dữ liệu, cần kiểm cả bản ghi và khả năng sử dụng ở nơi nhận.
-- **Ngừng vận hành một hệ hoặc một dịch vụ.** Xác định dữ liệu nào phải chuyển hoặc lưu theo yêu cầu. Nếu công việc còn đòi hỏi tra cứu hoặc khôi phục sau khi tắt hệ cũ, việc đó cũng cần bằng chứng.
+- **Sửa lỗi hoặc sửa gấp:** Khi quầy trả thiết bị thường không được cập nhật trạng thái, hãy kiểm đúng trường hợp từng sai trên bản sửa. Làm gấp không bỏ qua tiêu chí.
+- **Cải tiến, kể cả hiệu năng hoặc khả năng bảo trì:** Nếu kéo dài thời hạn trả, hãy kiểm quy tắc mới và những trường hợp không được gia hạn. Không nhất thiết có một lỗi cũ để xác nhận.
+- **Đổi môi trường hoặc kết nối:** Nếu nâng cấp nơi chạy hoặc bộ kết nối nhà cung cấp, hãy kiểm lại dữ liệu trao đổi và công việc dùng dữ liệu đó. Giao diện có thể không đổi.
+- **Chuyển dữ liệu:** Nếu thay nơi lưu phiếu mượn, phải xem còn đúng phiếu, đúng thiết bị và đúng trạng thái ở nơi mới không.
+- **Ngừng hệ cũ:** Nếu tắt sổ cũ, cần thử xem người có quyền còn tra được hồ sơ phải giữ hay không, và khôi phục được nếu kế hoạch yêu cầu.
 
-Các nhóm không phải thứ tự thực hiện. Một dự án có thể chuyển dữ liệu trước rồi ngừng hệ cũ; hai việc này đặt ra hai câu hỏi kiểm khác nhau.
+Có thể chuyển dữ liệu rồi ngừng hệ cũ trong cùng dự án. Chuyển đúng hồ sơ đến nơi mới không tự chứng minh hồ sơ vẫn tìm và sử dụng được khi hệ cũ không còn hỗ trợ.
 
 ## Theo dấu tín hiệu đi qua cổng bán hàng
 
@@ -77,33 +78,44 @@ Thông báo thành công ở phiên bản cũ mang tên `capture_ok`; phiên b�
 Trên bảng đơn, **Pending** là đang chờ thanh toán; **Paid** là đã thanh toán.
 
 <Figure
-  caption="Luồng mong đợi trong mô phỏng: đầu gửi ở ngoài, trạng thái đơn và mục thanh toán do cổng bán hàng tạo."
+  caption="Theo dấu một thông báo qua ranh giới đến hai nơi cần quan sát trên cổng."
   image={{
     src: koipayExpectedFlow,
     width: 312,
     height: 588,
-    alt: "Bộ mô phỏng nhà cung cấp KoiPay bên ngoài gửi thông báo thành công sang cổng bán hàng. Tín hiệu đổi tên từ capture_ok ở v1 sang collection_ok ở v2; có mã đơn, số tiền và mã sự kiện. Cổng nhận, đối chiếu mã đơn và số tiền. Nếu khớp, trong vòng 30 giây từ lúc gửi, cổng đưa đơn sang Paid và ghi đúng một mục thanh toán. Gửi lại y hệt cùng mã sự kiện không được ghi thêm hay xử lý lại đơn.",
+    alt: "Bộ mô phỏng KoiPay bên ngoài gửi một thông báo sang cổng bán hàng: capture_ok ở v1 hoặc collection_ok ở v2, kèm mã đơn, số tiền và mã sự kiện. Cổng đối chiếu mã đơn và số tiền. Nếu khớp, trong vòng 30 giây từ lúc gửi, đơn chuyển sang Paid và báo cáo ghi đúng một mục thanh toán.",
   }}
 />
 
-Để đối chiếu một lượt, theo **cùng mã đơn và số tiền** giữa dữ liệu được gửi, bảng đơn và báo cáo của cổng. Bảng đơn cho biết đơn ở trạng thái nào; báo cáo cho biết có bao nhiêu mục thanh toán được ghi cho đơn đó. Hai chỗ đọc khác nhau, nhận xét ở một chỗ không thay cho chỗ còn lại.
+Nếu đầu nhận vẫn chỉ hiểu tên cũ, người bán có thể giữ lại một đơn vốn đã hoàn tất phía thanh toán. Việc nhận thông báo và việc tạo kết quả nghiệp vụ là hai việc khác nhau. Bảng đơn và báo cáo giúp quan sát hai kết quả đó theo cùng mã đơn; không dùng kết quả ở bảng này để điền thay bảng kia.
 
-### M701: ghi gì khi mới có dấu giao?
+### M701: từ dấu giao đến kết quả nghiệp vụ
 
-Bắt đầu với đơn **M701**, **180.000 ₫**, đang **Pending**. Bộ mô phỏng KoiPay gửi một thông báo v2 `collection_ok` đúng mã đơn và số tiền vào cổng bán hàng. Hiện bạn chỉ được cấp dấu giao của bộ mô phỏng.
+Đơn **M701** ở trạng thái **Pending**, số tiền **180.000 ₫**. Bộ mô phỏng gửi một thông báo v2 **`collection_ok`** đúng mã đơn và số tiền. Thông tin đầu tiên bạn có là dấu giao của bộ mô phỏng.
 
-Nếu đồng nghiệp bảo ghi **Đạt** ngay, bạn sẽ điền dòng kết quả thế nào? Nêu **hai chỗ phải đối chiếu trên cổng**, **mốc tính từ lúc gửi** và giải thích vì sao dấu giao có hoặc không đủ. Tự nêu câu trả lời trước khi mở quan sát.
+**Chưa mở dữ liệu trên cổng: bạn sẽ xem hai nơi nào, ở mốc nào, trước khi ghi Đạt?**
 
 <details>
-<summary>Mở quan sát M701</summary>
+<summary>Đối chiếu nơi cần xem</summary>
 
-**Mong đợi ở giây 30:** M701 là **Paid** và báo cáo có đúng **1 mục 180.000 ₫** của M701.
+Xem trạng thái M701 trên bảng đơn và số mục của M701 trong báo cáo thanh toán ở mốc 30 giây tính từ lúc gửi. Với thông báo khớp, mong đợi **Paid** và **đúng 1 mục 180.000 ₫**. Dấu giao không cho biết hai đầu ra này đã có hay chưa.
 
-**Quan sát mô phỏng ở giây 30:** Bộ mô phỏng KoiPay ghi giao được thông báo. Cổng vẫn hiển thị M701 **Pending**; báo cáo có **0 mục** của M701.
+</details>
 
-Nếu chỉ được cấp dấu giao, hai đầu ra chưa được quan sát, nên không thể ghi Đạt. Khi có đủ quan sát tại giây 30, ghi **Không đạt ở lượt mô phỏng M701**: cả trạng thái lẫn báo cáo đều khác kỳ vọng. Dấu giao có ích để định hướng, không chứng minh cổng đã đối chiếu đúng hoặc đã ghi kết quả nghiệp vụ.
+<details>
+<summary>Xem dữ liệu trên cổng ở giây 30</summary>
 
-Để người khác dựng lại lượt này, ghi bản đang thử, môi trường, mã đơn và mã sự kiện dùng trong lượt, hai đầu ra và mốc quan sát. Việc tiếp theo có thể là xin dấu vết thử xem thông báo đúng đã tới đầu nhận của cổng chưa. Kết quả hiện có chưa xác nhận nguyên nhân hay lỗi thuộc bên nào.
+- **Theo yêu cầu:** M701 là **Paid**; báo cáo có **1 mục 180.000 ₫** của M701.
+- **Quan sát mô phỏng:** M701 vẫn **Pending**; báo cáo có **0 mục** của M701.
+
+**Bây giờ bạn ghi kết luận gì cho lượt M701?**
+
+<details>
+<summary>Đối chiếu kết luận M701</summary>
+
+**Không đạt trong lượt mô phỏng M701.** Cả trạng thái đơn và báo cáo đều sai khác. Dấu giao vẫn có ích để lần theo thông báo, nhưng chưa xác nhận nguyên nhân hay bên gây lỗi. Ghi bản thử, môi trường, mã đơn, mã sự kiện, mốc quan sát và cả hai đầu ra để người khác có thể dựng lại lượt này.
+
+</details>
 
 </details>
 
@@ -126,66 +138,53 @@ Nếu phải ưu tiên, đừng đếm số màn hình hay số chỗ sửa. Ph�
 
 Với cổng này, ưu tiên bằng chứng Paid và báo cáo, rồi chọn lượt gửi lại và hoàn giao dịch cũ theo phụ thuộc. Nếu kiểm được bên nhận nhưng chưa có dữ liệu lịch sử thích hợp, ghi rõ hoãn M672 và rủi ro còn lại: chưa biết giao dịch v1 có hoàn đúng hay không. Khi có thêm bằng chứng, cập nhật phạm vi. Chẳng hạn, nếu xác nhận quy trình bàn giao dùng trạng thái đơn của cổng, thêm một quan sát đúng ở quy trình bàn giao; không tự gán sai lệch cho chính quy trình đó.
 
-## Chuyển bản ghi và tắt hệ cũ cần hai cách đối chiếu
+## Chuyển dữ liệu xong chưa trả lời được chuyện ngừng hệ cũ
 
-### Chuyển dữ liệu: so bản ghi theo định danh
+### Sau chuyển nơi lưu: đối chiếu theo định danh
 
-Bản chụp dữ liệu thử có hai mục, cần giữ đúng từng mục ở nơi mới:
+Trong dữ liệu nguồn thử, **A11** là **Paid**, **115.000 ₫**; **A12** là **Refunded (đã hoàn tiền)**, **74.000 ₫**. Sau khi chuyển, từng trạng thái và số tiền phải đi đúng với từng mã. Nếu hai trạng thái bị đổi chỗ, vẫn có hai dòng với tổng **189.000 ₫**. Đây là phản ví dụ về giới hạn của phép đếm, **không phải sai khác đã quan sát**; lượt chuyển chưa chạy.
 
-- **A11:** trước chuyển là Paid, **115.000 ₫**; sau chuyển mong đúng A11, đúng trạng thái và số tiền này.
-- **A12:** trước chuyển là Refunded (đã hoàn tiền), **74.000 ₫**; sau chuyển mong đúng A12, đúng trạng thái và số tiền này.
+Khi kiểm ở nơi nhận, hãy tìm theo định danh, so từng trường cùng quan hệ cần giữ, rồi ghi phần thiếu, trùng hoặc sai. Nếu mã chỉ duy nhất trong từng nhóm, phải giữ cả nhóm lẫn mã khi so. Công việc nào đọc dữ liệu mới thì thử đại diện công việc đó, thay vì chỉ xác nhận hệ thống xem được một dòng.
 
-**Vì sao không chỉ đếm và cộng tiền?** Hai mục có tổng **189.000 ₫**. Nếu trạng thái của A11 và A12 bị gắn nhầm cho nhau, số dòng và tổng tiền vẫn đúng nhưng dữ liệu theo đơn sai. Đây là cách thấy điểm mù của phép đếm, **không phải kết quả đã quan sát**; lượt chuyển chưa chạy.
+### Trước khi quyết định ngừng hệ cũ: diễn tập với lối tra còn lại
 
-Khi đối chiếu ở nơi mới, chú ý:
+Giả sử hồ sơ thử **AR-22** phải lưu khi dịch vụ xuất cũ ngừng hoạt động. Muốn có bằng chứng **trước khi quyết định ngừng thật**, hãy diễn tập vô hiệu truy cập dịch vụ cũ, **sau đó** thử qua kho lưu:
 
-- **Định danh:** dùng đúng quy tắc nhận diện hồ sơ ở hệ đó. Nếu một mã chỉ duy nhất trong từng nhóm, phải giữ cả nhóm lẫn mã khi so.
-- **Bản ghi:** kiểm thiếu, trùng hoặc sai giá trị theo định danh.
-- **Khả năng sử dụng:** nếu công việc cần dùng dữ liệu mới, thêm một lượt sử dụng phù hợp thay vì chỉ đọc bản ghi.
+- **Tra cứu:** Người có đúng quyền tìm, mở AR-22 và so các trường đã chốt với bản ghi mẫu, không dựa vào dịch vụ cũ. Nếu đã tìm đúng cách mà không thấy, ghi **Không đạt**. Chỉ thấy có tệp hoặc tra được trước khi vô hiệu dịch vụ không đủ.
+- **Khôi phục, nếu kế hoạch yêu cầu:** Trong một lượt riêng ở môi trường cách ly, khôi phục dữ liệu rồi mở hoặc dùng bản đã phục hồi, đối chiếu với mẫu đã biết. Ghi kết quả riêng, không suy từ kết quả tra cứu. Nếu chưa thử thì ghi **Chưa chạy**, không ghi đạt hay không đạt.
 
-### Ngừng dịch vụ: thử công việc còn phải làm sau khi tắt
+Chưa chạy các lượt AR-22 nêu trên. Kế hoạch đang xét mới xác định phải lưu hồ sơ; chỉ thêm lượt khôi phục khi có yêu cầu. Bài này không đặt thời hạn lưu chung.
 
-Giả sử dịch vụ xuất dữ liệu cũ sẽ dừng, còn hồ sơ thử **AR-22** phải lưu theo kế hoạch.
+### Áp dụng khi đổi nơi lưu phiếu mượn thiết bị
 
-Cả hai phép kiểm AR-22 **chưa chạy**. Cần giữ riêng cách kiểm và kết quả của từng phép:
+Trung tâm sinh hoạt cộng đồng chuyển sổ điện tử sang nơi lưu mới. Phiếu thử **QD-37** (mã duy nhất) ghi máy chiếu **MC-08**, trạng thái **Đang mượn**. Quầy dùng trạng thái để xử lý mượn và trả. Tại mốc chốt tháng giả định, MC-08 vẫn đang cho mượn; báo cáo thiết bị đang cho mượn phải hiện đúng một dòng **QD-37 / MC-08 / Đang mượn**. Nhân viên kiểm kê có quyền vẫn cần tra phiếu trong kho lưu sau khi ngừng sổ cũ.
 
-- **Tra cứu:** trong diễn tập, sau khi tắt dịch vụ cũ, người có đúng quyền cần tìm và đọc đúng AR-22 cùng các trường đã chốt qua kho lưu. Nếu đã thử tìm đúng cách nhưng không thấy AR-22, ghi **Không đạt** cho phép tra cứu.
-- **Khôi phục (nếu kế hoạch còn yêu cầu):** diễn tập khôi phục trong môi trường riêng, rồi đối chiếu dữ liệu phục hồi với mẫu đã biết và xem có dùng được theo yêu cầu không. Nếu chưa thử khôi phục, giữ riêng trạng thái **Chưa chạy**.
-
-Tệp lưu xuất hiện mới là bằng chứng có tệp, chưa phải bằng chứng tra được hoặc khôi phục được. Bài này không đặt thời hạn lưu chung; dùng yêu cầu áp dụng của hệ đang xét.
-
-### Tự chọn hai dòng bằng chứng
-
-Một trung tâm sinh hoạt cộng đồng giả định chuyển dữ liệu từ sổ điện tử theo dõi việc mượn thiết bị sang hệ mới. Trong dữ liệu nguồn, phiếu mượn thử **QD-37** (mã duy nhất) ghi máy chiếu **MC-08**, trạng thái **Đang mượn**. Quầy cho mượn dựa vào trạng thái này khi xử lý việc cho mượn thiết bị.
-
-Theo kế hoạch diễn tập, sổ cũ sẽ ngừng hoạt động sau khi chuyển. Nhân viên kiểm kê có quyền vẫn cần tra được QD-37 trong kho lưu sau đó. Chương trình sao chép chỉ báo **Đã nhập xong**; chưa đối chiếu độc lập dữ liệu ở nơi nhận, cũng chưa tra kho sau khi ngừng sổ cũ.
-
-Trước khi mở phần đối chiếu, hãy tự viết hai dòng kiểm đề xuất, một cho việc chuyển dữ liệu, một cho việc tra hồ sơ sau khi ngừng sổ. Mỗi dòng nêu **kiểm ở đâu, bằng cách nào và mong thấy gì**.
-
-Vì sao phạm vi kiểm khác với việc chỉ sửa một lỗi chính tả trên trang Giới thiệu tách biệt, không liên quan phiếu mượn? Từ thông báo hiện có, điều gì chưa thể kết luận?
+Chương trình sao chép báo **Đã nhập xong**. **Bạn có thể điền kết luận gì chỉ từ thông báo này?**
 
 <details>
-<summary>Mở phần đối chiếu</summary>
+<summary>Đối chiếu thông báo nhập</summary>
 
-**Hai dòng kiểm đề xuất:**
-
-- **Chuyển dữ liệu:** theo mã QD-37, đối chiếu bản ghi nguồn với nơi nhận. Có thể tra trực tiếp hoặc xem bản xuất từ nơi nhận theo định danh. Mong có đúng một bản ghi QD-37, đúng máy chiếu MC-08 và trạng thái Đang mượn, không có bản trùng QD-37.
-- **Tra sau khi ngừng:** trong diễn tập, ngừng sổ cũ rồi để nhân viên kiểm kê có đúng quyền tìm và đọc QD-37 qua chức năng tra cứu của kho lưu. Mong tìm và đọc được đúng phiếu QD-37, với mã thiết bị MC-08 và trạng thái Đang mượn.
-
-**Phạm vi:** trạng thái sai có thể khiến quầy tưởng MC-08 còn rảnh và xử lý lượt mượn sai. Vì vậy, ngoài đối chiếu dữ liệu, phạm vi cần kiểm cách quầy dùng trạng thái và việc tra hồ sơ sau khi ngừng sổ. Với lỗi chính tả tách biệt như đã nêu, kiểm cục bộ chữ hiển thị đã sửa là tương xứng.
-
-**Giới hạn bằng chứng:** thông báo Đã nhập xong hay phép đếm đủ bản ghi không thay cho đối chiếu từng bản ghi. Có tệp lưu hoặc tra được trước khi ngừng cũng không chứng minh tra được sau khi ngừng.
-
-Hiện chỉ quan sát được thông báo của chương trình sao chép. Hai phép kiểm đề xuất đều **Chưa chạy (NOT_RUN)**, nên chưa thể kết luận dữ liệu chuyển đúng hay nhân viên còn tra được sau khi ngừng sổ. Tình huống không nêu yêu cầu khôi phục; không tự giả định có yêu cầu đó. Dù hai phép kiểm sau này đạt, kết luận vẫn chỉ giới hạn ở phạm vi đã kiểm.
+Chỉ ghi chương trình báo đã nhập xong. Chưa đối chiếu bản ghi ở nơi nhận, chưa thử công việc cần dùng nó, cũng chưa tra kho sau khi ngừng sổ trong diễn tập. Không dùng thông báo để điền thay các kết quả đó.
 
 </details>
 
-Nếu cùng một thay đổi vừa chuyển nơi lưu vừa tắt hệ cũ, hãy ghi hai dòng bằng chứng:
+**Bạn sẽ kiểm phạm vi nào ở nơi mới, ngoài việc đếm phiếu?** Dựa vào những công việc dùng QD-37 để giải thích.
 
-- **Chuyển nơi lưu:** đã giữ đúng dữ liệu nào ở nơi mới?
-- **Tắt hệ cũ:** ai còn dùng được dữ liệu nào sau khi tắt?
+<details>
+<summary>Đối chiếu phạm vi ở nơi mới</summary>
 
-Không dùng kết quả của một dòng để điền cho dòng còn lại.
+Tra nơi nhận theo mã QD-37 và so với nguồn: đúng một phiếu, đúng MC-08 và Đang mượn. Kiểm đại diện cách quầy dùng trạng thái trong mượn/trả và kết quả báo cáo chốt tháng theo mẫu đã nêu. Trạng thái sai có thể làm quầy tưởng máy chiếu đang rảnh, hoặc làm báo cáo thiếu thiết bị. Nơi lưu có ít màn hình vẫn có nhiều phần đọc; đổi nơi lưu ảnh hưởng rộng hơn sửa chữ trên một trang tĩnh tách biệt. Nếu biết thêm công việc dùng phiếu, cân nhắc mở rộng theo mức ảnh hưởng và điều kiện thử. Các lượt này **chưa chạy**.
+
+</details>
+
+**Trước khi quyết định ngừng sổ thật, kiểm kê phải thực hiện được việc gì trong diễn tập?**
+
+<details>
+<summary>Đối chiếu bằng chứng còn tra được phiếu</summary>
+
+Sau khi ngắt đường truy cập sổ cũ trong diễn tập, để nhân viên kiểm kê có quyền dùng kho lưu tìm và mở QD-37, rồi đối chiếu đúng MC-08 và Đang mượn với mẫu đã biết. Lượt tra này **chưa chạy**. Ví dụ không nêu yêu cầu khôi phục, nên không tự thêm nó. Phép đối chiếu nơi nhận và phép tra kho có hai kết quả riêng.
+
+</details>
 
 <LearningBlock kind="takeaways" locale="vi" id="f02-07-takeaways">
 

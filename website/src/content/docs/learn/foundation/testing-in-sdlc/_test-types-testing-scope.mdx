@@ -46,9 +46,8 @@ Bạn vừa tải được đúng chứng chỉ, nhưng nút tải xuất hiện
 
 <LearningBlock kind="objectives" locale="vi" id="f02-05-objectives">
 
-- Phân biệt bốn loại kiểm thử trong CTFL.
-- Nói được vì sao một lượt có thể mang nhiều nhãn.
-- Giải thích giới hạn của phép kiểm đầu-cuối, đường thuận và ca kiểm điều kiện bất thường.
+- Tách bằng chứng về chức năng và chất lượng; phân biệt chọn ca từ đặc tả với chọn ca từ cấu trúc bên trong.
+- Mô tả cấp độ, phạm vi đầu cuối và cách chạy của một lượt kiểm; giải thích vì sao ca thử điều kiện không hợp lệ vẫn có thể đạt.
 
 </LearningBlock>
 
@@ -56,18 +55,23 @@ Bạn vừa tải được đúng chứng chỉ, nhưng nút tải xuất hiện
 
 **CaseFlow** là cổng cấp chứng chỉ giả lập. Ở bản thử CF-r17, người đã xác minh điểm danh được cấp đúng một chứng chỉ PDF cho đúng học viên, đúng khóa học, tải được từ mục **Lịch sử (History)**. Người chưa xác minh phải thấy thông báo không đủ điều kiện và không được cấp chứng chỉ. Các ca dưới đây dùng tài khoản giả, dữ liệu được đặt lại riêng cho mỗi ca. Kết quả quan sát đều là số liệu minh họa.
 
-Với <Term term="Functional testing" gloss="kiểm thử chức năng" locale="vi" />, ta xem hệ thống có đáp ứng những việc nó cần làm hay không. Không chỉ hỏi “PDF có đúng tên không?”. Còn phải xem hệ thống có làm **đủ** việc quy định (cấp và đưa đúng một mục vào Lịch sử) và chức năng có **phù hợp với việc người dùng cần làm** (lấy được chứng chỉ của mình từ đó, không phải nhờ người khác lấy hộ). Còn <Term term="Non-functional testing" gloss="kiểm thử phi chức năng" locale="vi" /> xem hệ thống làm việc đó tốt đến mức nào hoặc đáp ứng thuộc tính chất lượng nào trong điều kiện đã nêu.
+Với <Term term="Functional testing" gloss="kiểm thử chức năng" locale="vi" />, hãy hỏi hệ thống làm **đúng và đủ việc** đã quy định, và chức năng có **phù hợp việc người dùng cần làm** không. Với CaseFlow, PDF phải đúng thông tin; học viên còn phải tự lấy được chứng chỉ của mình qua Lịch sử. <Term term="Non-functional testing" gloss="kiểm thử phi chức năng" locale="vi" /> hỏi hệ thống làm việc đó tốt đến mức nào hoặc đáp ứng thuộc tính chất lượng nào trong điều kiện đã nêu.
 
-### Hai kết luận từ một bảng kết quả
+### Hai kết luận sau một lượt gửi
 
-Trong lượt **CF-41**, học viên A đã xác minh điểm danh, Lịch sử ban đầu chưa có chứng chỉ. Tester gửi yêu cầu bằng tay rồi kiểm mục Lịch sử. Bản thử quy định nút **Tải xuống (Download)** của chứng chỉ mới phải khả dụng trong **không quá 3,0 giây** khi có một người dùng. Tính từ lúc kích hoạt **Gửi (Submit)** đến lúc nút Tải xuống dùng được. Đây không phải thời gian tải xong hoặc mở PDF, cũng không phải thời gian xử lý riêng của máy chủ.
+Trong lượt **CF-41**, học viên A đã xác minh điểm danh và Lịch sử ban đầu chưa có chứng chỉ. Tester bấm **Gửi** bằng tay, chờ nút **Tải xuống** dùng được, rồi tải và đối chiếu tệp. Nghĩa của lần đo ở đây là **từ lúc bấm Gửi đến lúc nút Tải xuống khả dụng**, không phải đến lúc tải xong PDF hay thời gian riêng của máy chủ.
 
-| Tiêu chí                            | Mong đợi                                                      | Quan sát mô phỏng                                                 |
-| ----------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Chứng chỉ                           | Đúng một PDF, đúng học viên và khóa học, tải được qua Lịch sử | Đúng một PDF, tải được; đối chiếu tệp thấy đúng người và khóa học |
-| Thời gian đến khi nút tải dùng được | Tối đa 3,0 giây, một người dùng trên bản thử                  | 3,2 giây                                                          |
+**Chứng chỉ**
 
-**Chức năng đạt trong lượt này. Hiệu năng không đạt ngưỡng của lượt này**, vì 3,2 giây vượt 3,0 giây đúng 0,2 giây. Một kết luận không xóa kết luận kia. Bạn chưa biết khi nhiều người cùng gửi sẽ ra sao, thời gian chờ có lặp lại không, hoặc đoạn nào gây chậm. Ghi rõ hai mốc đồng hồ để người đọc có thể lặp phép đo mà không vô tình đổi tiêu chí.
+- **Yêu cầu:** Tải được đúng một PDF từ Lịch sử, đúng học viên và khóa học.
+- **Quan sát mô phỏng:** Tải được đúng một PDF từ Lịch sử; nội dung khớp học viên và khóa học.
+
+**Thời gian nút Tải xuống khả dụng**
+
+- **Yêu cầu:** Không quá **3,0 giây** trên bản thử với một người dùng.
+- **Quan sát mô phỏng:** **3,2 giây** trong điều kiện đó.
+
+Chức năng đạt theo kết quả đã quan sát, còn hiệu năng không đạt vì quá ngưỡng 0,2 giây. Ghi hai kết luận thay vì để một kết quả che kết quả kia. Một lượt với một người dùng không cho biết tốc độ khi có nhiều người gửi đồng thời, kết quả có lặp lại hay đoạn nào gây chậm.
 
 ### Chất lượng không chỉ là nhanh hay chậm
 
@@ -75,42 +79,51 @@ Mỗi thuộc tính cần bằng chứng riêng, theo điều kiện có ích ch
 
 - **Tương thích:** trên các trình duyệt thuộc danh sách hỗ trợ, người dùng có mở được Lịch sử và nhận đúng tệp để tải không?
 - **Dễ sử dụng:** học viên mới có tự tìm được chứng chỉ của đúng khóa học ngay trong Lịch sử không?
-- **Tin cậy:** nếu lặp thao tác với dữ liệu được đặt lại và điều kiện như nhau, việc cấp đúng một chứng chỉ có ổn định không? Sau một gián đoạn đã xác định, hệ thống có duy trì hoặc khôi phục trạng thái đúng theo yêu cầu không?
+- **Tin cậy:** khi đặt lại dữ liệu và lặp cùng điều kiện, kết quả có ổn định không? Sau một gián đoạn đã xác định, trạng thái có được giữ đúng hoặc khôi phục đúng theo yêu cầu không? Ví dụ, nếu CaseFlow quy định yêu cầu đang xử lý phải còn ở trạng thái chờ sau khi phiên thử bị ngắt, cần quan sát trạng thái đó khi quay lại. PDF đúng ở CF-41 không trả lời câu hỏi này.
 - **Bảo mật:** người không có quyền có bị từ chối khi thử xem chứng chỉ của tài khoản giả khác không? Đây là câu hỏi về quyền, không phải tốc độ tìm nút.
 - **Khả năng tiếp cận:** ở ca CF-43, học viên C đã xác minh. Khi chỉ dùng bàn phím, có thể đưa tiêu điểm đến rồi kích hoạt Gửi và Tải xuống khi các nút ấy khả dụng không? Ca này **chưa chạy**. Dù có đạt, một đường thao tác không đủ kết luận cả cổng đáp ứng WCAG.
 
 Những hệ thống khác còn cần quan tâm khả năng bảo trì, tính linh hoạt như khả năng chuyển sang môi trường khác, hoặc mức độ an toàn. Rủi ro quyết định thuộc tính nào cần kiểm kỹ. Chọn kiểm tốc độ trước vì có nhiều người sắp nhận chứng chỉ vẫn không biến ngưỡng thời gian thành yêu cầu về nội dung chứng chỉ.
 
-## Cùng thao tác, khác cơ sở chọn ca
+## Căn cứ nào khiến bạn chọn ca này?
 
-Ở bài trước, **cấp độ (test level)** nói ta tổ chức kiểm thử đối tượng nào, với mục tiêu gì. <Term term="Test type" gloss="loại kiểm thử" locale="vi" /> giúp nhóm kiểm theo mục đích, thuộc tính muốn xem hoặc căn cứ dùng để chọn ca. Để gọi là <Term term="black-box" gloss="hộp đen" locale="vi" /> hay <Term term="white-box" gloss="hộp trắng" locale="vi" />, hãy nhìn vào **thông tin đã dẫn bạn đến ca kiểm**, không nhìn vào ai bấm nút hoặc dùng công cụ gì.
+Hai người cùng kiểm PDF có thể chọn dữ liệu vì những lý do khác nhau: một người đọc quy tắc cấp chứng chỉ, người kia thấy bộ tạo PDF có một nhánh riêng mà họ muốn kiểm. Ghi lại lý do chọn ca trước khi đọc kết quả.
 
-Với **hộp đen**, mục tiêu chính là xem hành vi có đúng đặc tả không; với **hộp trắng**, mục tiêu chính là xem các phép kiểm đã bao phủ cấu trúc bên trong đến mức đặt ra chưa. Ví dụ, nhìn thấy PDF đúng chưa chứng minh nhánh tạo PDF mặc định đã chạy. Ngược lại, có bằng chứng đã đi qua nhánh đó cũng chưa chứng minh PDF đáp ứng mọi yêu cầu. Cần đối chiếu bằng chứng với mục tiêu tương ứng.
+- **CF-41, chọn từ yêu cầu:** Chọn học viên đã xác minh vì quy tắc nói người đó được cấp chứng chỉ. Dùng ngưỡng đã nêu để đối chiếu thời gian. Đây là <Term term="black-box testing" gloss="kiểm thử hộp đen" locale="vi" />: ca được chọn để đối chiếu hành vi với đặc tả, không dựa vào cấu trúc bên trong. Lượt này vừa kiểm chức năng vừa kiểm hiệu năng.
+- **CF-44, chọn từ cấu trúc:** Tách riêng bộ tạo PDF. Có mẫu riêng thì dùng mẫu đó; không có thì dùng mẫu mặc định. Chủ động chọn học viên hợp lệ **không có mẫu riêng** để đi qua nhánh mặc định. Đây là <Term term="white-box testing" gloss="kiểm thử hộp trắng" locale="vi" />: chọn ca dựa trên cấu trúc và tìm bằng chứng đã bao phủ phần đặt mục tiêu. Mẫu mặc định là kết quả chức năng mong đợi. **Chưa chạy** CF-44.
 
-- **CF-41, đi theo yêu cầu:** Chọn học viên đã xác minh vì quy tắc nói họ được cấp chứng chỉ; dùng ngưỡng đã nêu để đối chiếu thời gian. Không dùng cấu trúc bên trong để chọn ca: đó là **hộp đen**. Đối tượng là cả CaseFlow từ gửi đến Lịch sử, nên đây là cấp hệ thống. Một lượt kiểm thủ công cho hai mục đích, chức năng và hiệu năng.
-- **CF-44, đi theo cấu trúc:** Tách riêng bộ kết xuất PDF. Bộ này có hai nhánh: có mẫu tùy chỉnh thì dùng mẫu đó; không có thì chuyển sang mẫu mặc định. Chọn học viên hợp lệ **không có mẫu tùy chỉnh** chính vì muốn đi qua nhánh mặc định. Mong nhận PDF mẫu mặc định và có bằng chứng nhánh đã chạy. Đây là ca cấp thành phần, căn cứ **hộp trắng**, vẫn kiểm một kết quả chức năng. Ca này **chưa chạy**, chưa có kết quả hay cách thực thi được xác định.
+**Nếu sau này CF-44 trả đúng PDF mặc định, chỉ nhìn tệp có đủ để nói nhánh mặc định đã chạy không?**
 
-**Cả bốn loại** CTFL trình bày ở đây (chức năng, phi chức năng, hộp đen, hộp trắng) đều có thể áp dụng ở từng cấp độ, với trọng tâm khác nhau; danh sách này không bao quát tất cả các loại kiểm thử. Không có nghĩa dự án phải thực hiện cả bốn ở mọi cấp.
+<details>
+<summary>Đối chiếu bằng chứng về nhánh</summary>
 
-Chẳng hạn, ngoài ca chọn nhánh CF-44, ở cấp thành phần có thể kiểm PDF theo đặc tả đầu vào/đầu ra (hộp đen) hoặc kiểm hiệu năng riêng của bộ kết xuất với tiêu chí riêng. Ở cấp hệ thống, ngoài CF-41 chọn theo yêu cầu, có thể dựa vào sơ đồ cấu trúc giữa các phần của CaseFlow để chọn một đường tích hợp cần bao phủ và tìm bằng chứng đã đi qua đường đó (hộp trắng). Đây là các khả năng minh họa, chưa có kết quả chạy thêm.
+Chưa đủ. Cần thêm dấu vết đáng tin cho thấy chính nhánh đó đã được thực thi. Ngược lại, dấu vết có đi qua nhánh không thay cho việc đối chiếu tệp với yêu cầu. Hộp trắng mô tả căn cứ chọn ca ngay từ lúc thiết kế; chỉ sau khi chạy và quan sát được đường đi mới kết luận về phần cấu trúc đã thực thi.
 
-<Term term="Test technique" gloss="kỹ thuật kiểm thử" locale="vi" /> là cách cụ
-thể biến một căn cứ thành ca và dữ liệu; nhãn “hộp đen” chưa cho biết ta đã dùng
-kỹ thuật nào. <Term term="Scope" gloss="phạm vi" locale="vi" /> ghi ca bao gồm
-bước, dữ liệu và ranh giới nào, bỏ phần nào. Những chiều này có thể kết hợp ở
-nhiều cấp độ; không cần ép mọi lượt kiểm vừa đúng một ô phân loại vừa có đủ
-thông tin để gán mọi nhãn.
+</details>
 
-### Đổi đúng một điều kiện
+Các câu hỏi sau mô tả những phần khác nhau của một ca:
 
-Nếu dùng chương trình chạy lại CF-41 với cùng dữ liệu, yêu cầu, ranh giới và tiêu chí, điều đổi là **cách thực thi**: từ thủ công sang tự động. Xem nhật ký sau khi chạy để tìm nơi chờ lâu cũng chưa làm ca đó thành hộp trắng. Chọn ca mới vì cấu trúc cho thấy một nhánh chưa đi qua mới là dùng căn cứ hộp trắng.
+- **Cấp độ (test level):** ta đang kiểm riêng một phần hay cả hệ thống, và cho mục tiêu nào? CF-44 tách bộ tạo PDF, còn CF-41 kiểm cả CaseFlow trong ranh giới thử.
+- <Term term="Test type" gloss="loại kiểm thử" locale="vi" /> giúp nói về chức
+  năng, thuộc tính chất lượng hoặc căn cứ xem xét hành vi/cấu trúc. Cả bốn loại
+  CTFL nêu ở đây có thể áp dụng ở mỗi cấp độ, với trọng tâm khác nhau. Ví dụ, có
+  thể đo riêng thời gian tạo PDF ở cấp thành phần hoặc dùng sơ đồ nội bộ để chọn
+  một đường cần bao phủ ở cấp hệ thống. Đây không phải danh sách đầy đủ hay yêu
+  cầu chạy đủ bốn loại ở mọi cấp.
+- <Term term="Test technique" gloss="kỹ thuật kiểm thử" locale="vi" /> là cách
+  cụ thể lấy ca và dữ liệu từ căn cứ. Biết CF-41 là hộp đen chưa đủ để biết kỹ
+  thuật nào được dùng.
+- <Term term="Scope" gloss="phạm vi" locale="vi" /> cho biết kiểm những bước, dữ
+  liệu và ranh giới nào. **Cách thực thi** cho biết người hay chương trình thực
+  hiện. Viết chương trình chạy lại CF-41 sẽ đổi cách chạy; đọc nhật ký sau đó để
+  tìm nguyên nhân chậm cũng không đổi căn cứ đã dùng để chọn ca.
 
 ## Theo hết hành trình không có nghĩa thử hết mọi đường
 
 Trong <Term term="End-to-end testing (E2E)" gloss="kiểm thử đầu cuối" locale="vi" />, ta đi hết một hành trình xác định qua các phần đã tích hợp, từ điểm bắt đầu đến kết quả cuối mà người dùng hoặc hệ thống nhận được. Môi trường và các phụ thuộc cần đại diện cho cách hệ thống được dùng, thường là môi trường thử gần với vận hành thật ở những phần quan trọng. Nếu dùng dịch vụ giả hoặc bỏ qua tích hợp ngoài, nói rõ để người đọc hiểu phép thử có thể chứng minh đến đâu.
 
 <Figure
-  caption="Đường đi CF-41 trong CaseFlow: mũi tên chỉ thứ tự, từ yêu cầu đến đối chiếu chứng chỉ tại Lịch sử."
+  caption="Hành trình CF-41: kết quả cuối cần đối chiếu là chứng chỉ lấy được từ Lịch sử."
   image={{
     src: caseflowE2EChain,
     width: 296,
@@ -119,27 +132,47 @@ Trong <Term term="End-to-end testing (E2E)" gloss="kiểm thử đầu cuối" l
   }}
 />
 
-Ở CF-41, phạm vi là từ gửi yêu cầu qua xét điểm danh, tạo PDF rồi tải và đối chiếu tệp trong Lịch sử của CaseFlow. Không có người hay dịch vụ ngoài trong phạm vi mô phỏng này. Giao diện hoặc API đều có thể khởi động phép thử; nếu chỉ gửi yêu cầu qua API, thấy hệ thống nhận rồi dừng trước khi kiểm kết quả cuối thì chưa chứng minh cả hành trình. E2E mô tả đường đi, không phải cấp độ thứ sáu hay mặc định là kiểm thử chấp nhận.
+CF-41 không chỉ kiểm việc gửi được yêu cầu. Tester theo qua khâu xét điểm danh, tạo PDF và lấy được tệp để đối chiếu. Một ca khởi động qua API cũng có thể kiểm đầu cuối nếu theo đến cùng kết quả; thấy API báo đã nhận yêu cầu rồi dừng thì chưa đủ. Lượt này không có dịch vụ bên ngoài trong phạm vi. Đi hết một hành trình không làm nó thành một cấp độ riêng, cũng không tự chứng minh chấp nhận hay bao phủ mọi nhánh.
 
-CF-41 đi theo <Term term="happy path" gloss="luồng hợp lệ điển hình" locale="vi" />: người đủ điều kiện gửi yêu cầu và nhận chứng chỉ. <Term term="Negative testing" gloss="kiểm thử tình huống không hợp lệ" locale="vi" /> chủ động đưa dữ liệu hoặc điều kiện không thỏa quy tắc để xem hệ thống xử lý thế nào. Hãy tự kết luận cho trường hợp dưới đây trước khi xem đối chiếu.
+CF-41 là <Term term="happy path" gloss="luồng hợp lệ điển hình" locale="vi" />: học viên đủ điều kiện được cấp chứng chỉ. <Term term="Negative testing" gloss="kiểm thử tình huống không hợp lệ" locale="vi" /> chủ động thử điều kiện không thỏa quy tắc rồi so cách hệ thống xử lý với yêu cầu.
 
-**Ca CF-42.** B chưa xác minh điểm danh, Lịch sử bắt đầu có 0 chứng chỉ, trong một lượt thử riêng. Sau khi gửi, hệ thống mô phỏng hiển thị “Không đủ điều kiện”, Lịch sử vẫn có 0 chứng chỉ. Đối chiếu quy tắc của CaseFlow: lượt này đạt mục tiêu chức năng không? Nó có cho thấy đường cấp và tải chứng chỉ thành công đã được kiểm không?
+**CF-42:** Học viên B chưa xác minh điểm danh. Trong lượt độc lập, Lịch sử có 0 chứng chỉ từ đầu. Sau khi gửi yêu cầu, hệ thống mô phỏng hiển thị “Không đủ điều kiện” và Lịch sử vẫn có 0 chứng chỉ. **Theo quy tắc CaseFlow, lượt này đạt chức năng hay không?**
 
 <details>
-<summary>Đối chiếu nhận định CF-42</summary>
+<summary>Đối chiếu kết luận CF-42</summary>
 
-**Đạt về chức năng trong phạm vi đã quan sát.** Điều kiện đầu vào không hợp lệ làm đây là ca negative; kết quả đạt vì ứng dụng từ chối đúng và không xuất hiện chứng chỉ. Ca được chọn theo quy tắc điểm danh, nên căn cứ là hộp đen. Bạn đã thấy đường từ chối, chưa đi qua đường tạo và tải chứng chỉ. Hai kết quả nhìn thấy cũng không tự cho biết dữ liệu trong các phần nội bộ.
+**Đạt về chức năng trong phạm vi đã quan sát.** Điều kiện không hợp lệ được chủ động chọn từ quy tắc điểm danh, nên đây là ca negative dựa trên yêu cầu. Hệ thống từ chối đúng và không cấp chứng chỉ. Đầu vào không hợp lệ khác với kết quả kiểm thử không đạt.
 
 </details>
 
-### Mang cách đọc sang một bài kiểm khác
-
-Cổng thư viện giả lập dùng luồng gửi đề nghị, xét điều kiện, cấp thẻ rồi cho tải thẻ trong Hồ sơ. Một chương trình chọn độc giả đủ điều kiện theo yêu cầu, không dựa vào cấu trúc, gửi qua API và kiểm đến khi lấy được đúng thẻ trong Hồ sơ. Trên bản thử với một người dùng, thẻ tải được và đúng độc giả; nút tải dùng được sau **2,4 giây** kể từ lúc gửi, ngưỡng là **2,0 giây**. Bạn sẽ ghi những nhãn và kết luận nào? Kết quả này không trả lời được câu hỏi nào về nhiều người dùng?
+**Dùng CF-42 thay cho CF-41 để chứng minh rằng người đủ điều kiện có thể tải đúng tệp được không?**
 
 <details>
-<summary>Đối chiếu ghi chú về cổng thư viện</summary>
+<summary>Đối chiếu hai đường đi</summary>
 
-Đối tượng là cả cổng trong ranh giới đã nêu (**cấp hệ thống**). Lượt này kiểm **E2E** vì đi qua các phần đến đúng thẻ trong Hồ sơ, không phải vì dùng API. Căn cứ là **hộp đen**, cách chạy là **tự động**, đầu vào đi theo **happy path**. Kết quả chức năng đạt; hiệu năng không đạt vì trễ 0,4 giây. Một người dùng không đủ bằng chứng về tải đồng thời. Nếu thay đầu vào bằng độc giả không đủ điều kiện và hệ thống từ chối đúng, đó có thể là một ca negative đạt, không phải bằng chứng về đường cấp thẻ.
+Không. CF-42 cho biết nhánh từ chối có thông báo đúng và không cấp chứng chỉ; nó không đi qua tạo và tải tệp. CF-41 theo đường hợp lệ cho tới lúc đối chiếu được tệp. Hai ca trả lời những câu hỏi khác nhau.
+
+</details>
+
+### Áp dụng cho cổng cấp thẻ thư viện
+
+Một chương trình tự chọn độc giả thử đủ điều kiện theo yêu cầu, không dựa vào cấu trúc bên trong. Nó gửi đề nghị qua API, chờ cổng xét điều kiện và lấy được đúng thẻ mới từ Hồ sơ. Trên bản thử với một người dùng, nút tải khả dụng **2,4 giây** sau khi gửi, so với ngưỡng **2,0 giây**. Đây là dữ liệu giả định.
+
+**Nếu phải ghi riêng kết quả về thẻ và về thời gian, bạn điền gì?**
+
+<details>
+<summary>Đối chiếu kết quả thẻ và thời gian</summary>
+
+Tệp đúng và tải được, nên đạt về chức năng. Nút tải chậm hơn 0,4 giây, nên không đạt ngưỡng hiệu năng đã nêu. Kết quả không cho biết khi nhiều độc giả gửi đồng thời.
+
+</details>
+
+**Điều nào trong mô tả xác định cấp độ, đường đi và cách chạy?**
+
+<details>
+<summary>Đối chiếu các chiều của lượt kiểm</summary>
+
+Đối tượng là toàn cổng trong ranh giới thử (**cấp hệ thống**). Chương trình đi từ đề nghị đến đúng thẻ trong Hồ sơ (**E2E**) và tự thực hiện lượt kiểm (**tự động**). Độc giả đủ điều kiện là **happy path**. Dữ liệu được chọn từ yêu cầu (**hộp đen**); chưa đủ thông tin để gọi tên một kỹ thuật cụ thể. API chỉ là cách khởi động, không thay cho quan sát kết quả cuối.
 
 </details>
 

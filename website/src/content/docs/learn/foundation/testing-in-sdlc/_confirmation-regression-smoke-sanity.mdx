@@ -42,21 +42,20 @@ import Term from "../../../../../features/learning/Term.astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
 import warehouseSharedValidator from "../../../../../assets/learning/foundation/f02/warehouse-shared-validator.vi.svg?url&no-inline";
 
-Một lỗi nhận hàng đã biến mất trên bản thử mới. Đội kho hỏi ngay: “Vậy bên trả hàng đã dùng được chưa?” Một lượt kiểm có thể trả lời rất rõ câu hỏi về lỗi cũ mà chưa nói gì về quy trình trả. Bài này giúp bạn phân biệt hai câu hỏi, lần theo chỗ có thể bị ảnh hưởng và chọn bằng chứng cần tìm tiếp.
+Đội kho có bản sửa lỗi nhập mã khi nhận hàng. Nhân viên ở quầy trả hàng cũng muốn biết có thể làm việc bình thường không. Hãy xem từng lượt có thể trả lời câu hỏi nào, trước khi dùng kết quả để chọn việc kiểm tiếp.
 
 <LearningBlock kind="objectives" locale="vi" id="f02-06-objectives">
 
-- Phân biệt kiểm thử xác nhận và kiểm thử hồi quy theo câu hỏi mà mỗi phép kiểm trả lời.
-- Dùng kết quả trước và sau thay đổi để nêu điều đã chứng minh, điều còn thiếu, và chọn phần cần kiểm tiếp.
-- Đọc báo cáo smoke hoặc sanity theo dữ liệu và phạm vi thực tế, không suy từ tên gọi.
+- Dùng kết quả trước và sau thay đổi để xác nhận bản sửa, rồi chọn những đường cần kiểm hồi quy theo tác động.
+- Phân biệt kiểm nhanh mức sẵn sàng với kiểm nhanh vùng vừa đổi; nói rõ phần mỗi lượt chưa chứng minh.
 
 </LearningBlock>
 
-## Một lần chạy, hai câu hỏi
+## Chạy lại điều kiện từng làm lộ lỗi
 
 Phiếu **GH62** ghi nhận lỗi trên bản Q12 của một cổng kho giả lập. Chỉ thử trên <Term term="staging" gloss="môi trường thử riêng" locale="vi" />, không có đơn thật. Đơn ở trạng thái **Ready** đã sẵn sàng để nhận; **Picked up** nghĩa là đã nhận. Mã là chuỗi đúng sáu ký tự số: **004182** không phải **4182**. Một lần nhận hợp lệ tạo đúng một mục ghi nhận.
 
-Với <Term term="Confirmation testing" gloss="kiểm thử xác nhận" locale="vi" /> (thường gọi là retest), ta hỏi lỗi đã được sửa chưa. Cần quay lại điều kiện làm lộ lỗi ban đầu hoặc một phép kiểm có căn cứ cho cùng lỗi. Ca PK61 đưa cùng bản ghi về Ready trước mỗi lượt, nhập đúng 004182 rồi đối chiếu trạng thái và mục ghi nhận.
+Với <Term term="Confirmation testing" gloss="kiểm thử xác nhận" locale="vi" /> (thường gọi là retest), ta hỏi lỗi đã được sửa chưa. Cần quay lại điều kiện làm lộ lỗi ban đầu hoặc một phép kiểm có căn cứ cho cùng lỗi. Ca PK61 đưa cùng bản ghi về Ready trước mỗi lượt, nhập đúng 004182 rồi đối chiếu trạng thái và mục ghi nhận. Hai lượt mô phỏng giữ cùng điều kiện thử, chỉ đổi bản dựng.
 
 | Bằng chứng của PK61 | Kết quả                                            |
 | ------------------- | -------------------------------------------------- |
@@ -78,7 +77,7 @@ cần cả hai sau cùng một bản sửa.
 Cổng kho có hai quy trình riêng: **nhận hàng** và **trả hàng**. Cả hai dùng chung bước kiểm tra hình thức mã sáu ký tự số. Việc nhập đúng hình thức chỉ là một bước; điều kiện được nhận và điều kiện được trả không giống nhau. Đó là lý do không thể lấy một kết quả ở luồng nhận để thay cho kết quả ở luồng trả.
 
 <Figure
-  caption="Hai nghiệp vụ dùng chung bước kiểm hình thức mã. Sơ đồ phụ thuộc giúp chọn chỗ kiểm, không phải bằng chứng lỗi."
+  caption="Đường nhận và đường trả gặp nhau ở bước kiểm mã, nhưng mỗi đường có điều kiện nghiệp vụ và đầu ra riêng."
   image={{
     src: warehouseSharedValidator,
     width: 296,
@@ -99,18 +98,32 @@ kiểm. Nó chưa chứng minh chỗ đó đã hỏng hoặc là nguyên nhân c
 - **RT25 · Trả hàng.** Bản ghi đủ điều kiện trả, mã thường **638507**. Mong đợi Return registered và một nhãn nháp. Q13 mô phỏng báo mã không hợp lệ, bản ghi vẫn đủ điều kiện trả, không có nhãn nháp. Gói bằng chứng chưa có lượt Q12 tương đương để so sánh.
 - **PK63 · Nhận hàng.** Bản ghi độc lập ở Ready có mã **004182**. Nếu nhập nhầm **4182**, ứng dụng phải từ chối, giữ Ready và không tạo mục ghi nhận. **Chưa chạy**.
 
-Bạn sẽ viết nhận định gì cho RT25? Chọn một bằng chứng cần tìm tiếp và một ca chưa chạy đáng ưu tiên, giải thích vì sao. Nếu không đủ giờ để kiểm các đường còn lại, ghi một điều kiện sẽ khiến bạn quay lại kiểm.
+**RT25 có đáp ứng yêu cầu trên Q13 không?** Nêu đầu ra còn thiếu.
 
 <details>
-<summary>Đối chiếu quyết định GH62</summary>
+<summary>Đối chiếu kết quả Q13</summary>
 
-**RT25 không đạt theo yêu cầu trên Q13; nghi hồi quy, chưa đủ bằng chứng khẳng định hành vi suy giảm.** Gói dữ liệu chỉ ghi nhận triệu chứng trên Q13; chưa biết Q12 sẽ xử lý ra sao với cùng quy tắc, mã, bản ghi và môi trường.
+**Không đạt trên Q13.** Bản ghi đủ điều kiện nhưng không chuyển sang Return registered và không tạo nhãn nháp. Kết luận này dựa trên kết quả của Q13, không cần đợi thêm một lần chạy.
 
-Hãy tìm kết quả Q12 đủ tương đương, hoặc chạy đối chứng trên Q12 nếu có môi trường thử và dữ liệu phù hợp. Nếu Q12 thực sự đạt và Q13 không đạt dưới điều kiện so sánh được, có bằng chứng suy giảm ở ca này. Vẫn chưa xác định bộ dùng chung là nguyên nhân.
+</details>
 
-PK61 trả lời về lỗi gốc; PK62 cho bằng chứng luồng nhận với một mã hợp lệ cũ vẫn làm việc trên Q13. Hai lượt không thay cho RT25. **PK63 đáng chạy** vì sửa cách xử lý số 0 ở đầu không được vô tình cho phép mã bốn ký tự. Với RT25, có lý do ưu tiên tìm đối chứng vì cả đường trả đang không tạo được nhãn ở ca đã thử. Bạn có thể đổi thứ tự nếu giải thích được độ nghiêm trọng, khả năng xảy ra và điều kiện thử hiện có.
+**Để nói Q13 làm luồng trả xử lý kém hơn bản trước, bạn cần bằng chứng nào?**
 
-Nếu chưa thấy đường ảnh hưởng đến tra cứu lịch sử của đơn đã hoàn tất và không đủ giờ, có thể hoãn kiểm đường đó, ghi phần chưa phủ. Quay lại nếu phát hiện nó cũng diễn giải mã sau phép sửa. Khi bàn giao RT25, ghi bản Q13, dữ liệu đã đặt, bước thử, mong đợi, quan sát và phần Q12 còn thiếu. Đừng biến việc hoãn kiểm hay việc xác nhận PK61 thành quyết định phát hành.
+<details>
+<summary>Đối chiếu bằng chứng trước thay đổi</summary>
+
+Cần một kết quả Q12 thực sự đạt với cùng quy tắc, mã, trạng thái nghiệp vụ và môi trường so sánh được. Có thể tìm bản ghi thử đủ thông tin hoặc chạy đối chứng với dữ liệu phù hợp; giữ các điều kiện như nhau khi khả thi, chỉ đổi bản dựng. Hiện **nghi hồi quy**, chưa chứng minh được hành vi suy giảm. Nếu đối chứng cho thấy Q12 đạt và Q13 không đạt, đó là bằng chứng hồi quy của ca này, chưa xác nhận bộ kiểm mã dùng chung là nguyên nhân.
+
+</details>
+
+**Bạn có thời gian kiểm thêm ít lượt. Trong ba bản ghi, việc nào đáng ưu tiên?** Chọn một việc trước và nói vì sao.
+
+<details>
+<summary>Đối chiếu phạm vi cần kiểm tiếp</summary>
+
+Hai việc có căn cứ: tìm đối chứng cho **RT25**, vì một ca trả đủ điều kiện chưa đăng ký được và thiếu nhãn; chạy **PK63**, vì bản sửa không được làm mã bốn ký tự trở thành hợp lệ. Ưu tiên tùy mức ảnh hưởng, khả năng gặp lỗi và dữ liệu sẵn có. PK62 đã cho thấy một mã thường vẫn dùng được ở đường nhận, nhưng không thay cho hai việc trên.
+
+Nếu hoãn tra cứu đơn cũ vì chưa thấy phụ thuộc và không đủ giờ, ghi đường chưa kiểm và quay lại khi có bằng chứng nó cũng đọc mã qua phần vừa sửa. Khi bàn giao RT25, ghi bản Q13, dữ liệu, mong đợi, quan sát và phần đối chứng còn thiếu.
 
 </details>
 
@@ -118,30 +131,43 @@ Nếu chưa thấy đường ảnh hưởng đến tra cứu lịch sử của �
 
 ## Một lượt nhanh không nói thay phạm vi
 
-Hai nhóm kiểm nhanh hữu ích khi bạn nói rõ **cần ra quyết định gì**, thay vì chỉ ghi tên nhóm:
+Hai nhóm kiểm nhanh hữu ích khi báo cáo nói rõ kết quả dùng để quyết định gì:
 
-- <Term term="Smoke test" gloss="kiểm nhanh mức sẵn sàng" locale="vi" />: hỏi
-  các khả năng thiết yếu của bản dựng hoặc môi trường có đủ sẵn sàng để kiểm sâu
-  hơn không. Nếu chưa biết Q13 có dùng được trên staging, có thể thử đăng nhập,
-  mở hàng đợi và kiểm có bản ghi Ready dùng để thử. Đây là gói đề xuất, chưa có
-  kết quả cho tình huống này. Không mở được hàng đợi thì ghi trở ngại; chưa đi
-  đến bước nhập mã thì chưa có bằng chứng lỗi xử lý mã.
-- Với <Term term="Sanity test" gloss="kiểm nhanh vùng vừa đổi và phần sát bên" locale="vi" />, trong cách dùng phổ biến ở một số đội, hãy hỏi vùng vừa đổi và phần sát bên có cho tín hiệu nhanh như mong đợi không. Khi đã có môi trường dùng được, gói minh họa có thể gồm PK61 và PK62. Mục tiêu của hai ca vẫn khác nhau: một ca xác nhận lỗi gốc, một ca kiểm hành vi nhận thông thường. Gói nhanh không bao phủ RT25 hay PK63; chúng vẫn còn trong phạm vi xem xét.
+- <Term term="Smoke test" gloss="kiểm nhanh mức sẵn sàng" locale="vi" />: kiểm
+  vài khả năng thiết yếu của bản dựng hoặc môi trường trước khi đầu tư kiểm sâu.
+  Ví dụ, gói **đề xuất** cho Q13 là đăng nhập, mở hàng đợi và xác nhận có bản
+  ghi Ready. Nếu thiếu bản ghi, ghi trở ngại chuẩn bị dữ liệu; chưa thử nhập mã
+  thì chưa có bằng chứng lỗi xử lý mã.
+- <Term
+    term="Sanity test"
+    gloss="kiểm nhanh vùng vừa đổi và phần liên quan"
+    locale="vi"
+  />
+  : cách gọi ở một số đội cho việc lấy tín hiệu sớm quanh chỗ sửa. Ví dụ đội đề
+  xuất đưa PK61 và PK62 vào gói. Ca PK61 xác nhận lỗi gốc, còn PK62 kiểm một
+  hành vi cần giữ. Gói này không có RT25 hay PK63.
 
-Tên smoke và sanity có thể khác hoặc chồng lấp giữa các đội. Hỏi gói kiểm gồm những ca nào và kết quả dùng để quyết định gì. Không có quy tắc chung ép chạy hai gói theo một thứ tự. Gói nhanh đạt chỉ hỗ trợ bước tiếp theo trong phạm vi đã kiểm, không tự bảo đảm bản phát hành.
+Tên gọi có thể khác hoặc chồng lấp giữa các đội. Tên gói không cho biết nó đã chạy, đã xác nhận lỗi hay đã bao phủ một phụ thuộc. Cần đọc danh sách ca, dữ liệu và kết quả; không có thứ tự chung bắt buộc hay quyết định phát hành chỉ vì gói nhanh đạt.
 
 ### Áp dụng cho mã vé bắt đầu bằng số 0
 
 Hệ đặt chỗ quy định mã vé có đúng sáu ký tự số. Trên bản X ở môi trường thử, vé hợp lệ **003111** bị từ chối trong bước lấy vé. Bản Y với cùng dữ liệu bắt đầu đã nhận đúng mã này. Một lượt khác trên Y thấy luồng vào cửa chấp nhận mã rút gọn **3111** dù quy tắc cấm; luồng đó dùng chung bộ kiểm mã, chưa có lượt tương đương trên X. Hôm nay bạn đăng nhập được vào Y nhưng hàng đợi thử đang trống, không có bản ghi để lặp hai lượt.
 
-Hãy tách phần đã có bằng chứng khỏi việc có thể kiểm hôm nay. Bạn sẽ đề xuất bước nào trước khi chạy tiếp?
+**Với hàng đợi đang trống, việc đầu tiên hôm nay là gì?**
 
 <details>
-<summary>Đối chiếu quyết định với hệ vé</summary>
+<summary>Đối chiếu điều kiện kiểm hôm nay</summary>
 
-Lượt lấy vé trước đó trên Y là bằng chứng xác nhận lỗi **003111** trong đường đã thử. Lượt vào cửa không đạt yêu cầu và có dấu hiệu hồi quy, nhưng chưa có đối chứng trên X; dùng cùng bộ kiểm là lý do khoanh vùng, không phải bằng chứng nguyên nhân.
+Chuẩn bị hoặc đặt lại bản ghi đủ điều kiện, rồi xác nhận hàng đợi có dữ liệu để thử. Đăng nhập được chỉ chứng minh bước đăng nhập; hiện chưa thể chạy lại ca cần bản ghi. Việc thiếu dữ liệu hôm nay không làm mất các quan sát X/Y trước đó, cũng không chứng minh lỗi xử lý mã.
 
-Hôm nay cần chuẩn bị bản ghi đủ điều kiện và kiểm hàng đợi đã sẵn sàng rồi mới chạy lại. Khi có dữ liệu, ưu tiên đối chứng X/Y cho **3111** và thử một vé hợp lệ ở luồng vào cửa để xem việc từ chối mã ngắn có ảnh hưởng đường đúng không. Đăng nhập được không có nghĩa đã kiểm hai nghiệp vụ hoặc có thể quyết định phát hành.
+</details>
+
+**Nếu chỉ nhận dòng báo “kiểm nhanh trên Y đã qua”, bạn có thể dùng dòng đó thay cho bằng chứng về 003111 hoặc 3111 không?**
+
+<details>
+<summary>Đối chiếu kết quả nào trả lời câu hỏi nào</summary>
+
+Không. Quan sát lấy vé trước đây trên Y, với dữ liệu từng làm X từ chối **003111**, là bằng chứng xác nhận đường đó. Lượt vào cửa nhận nhầm **3111** đã không đạt yêu cầu; thiếu đối chứng tương đương trên X nên mới nghi hồi quy. Gói kiểm nhanh chỉ chứng minh các việc có tên và kết quả trong gói. Khi có dữ liệu, ưu tiên đối chiếu X/Y cho mã ngắn và kiểm một vé hợp lệ ở đường vào cửa để xem việc từ chối mã ngắn có làm hỏng đường đúng không.
 
 </details>
 

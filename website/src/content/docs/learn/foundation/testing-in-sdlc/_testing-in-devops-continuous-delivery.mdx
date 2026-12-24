@@ -44,19 +44,18 @@ import a17FeedbackAndFeatureAccess from "../../../../../assets/learning/foundati
 
 <LearningBlock kind="objectives" locale="vi" id="f02-03-objectives">
 
-- Đọc phạm vi của kết quả kiểm thử trên một bản chạy và dùng bằng chứng để quyết định có cho bản đó đi tiếp không.
-- Giải thích vì sao đội phát triển, kiểm thử và vận hành cần chia sẻ phản hồi; phân biệt lúc có thể triển khai, lúc mã được cài và lúc người dùng dùng được tính năng.
-- Chọn một thay đổi quy trình có người phụ trách và biết cách kiểm tra lại kết quả.
+- Đọc phạm vi của một kết quả kiểm, giải thích lợi ích và giới hạn của phản hồi tự động, chọn lượt kiểm bổ sung và phân biệt chính sách cài mã với việc mở tính năng.
+- Đề xuất một cải tiến từ buổi nhìn lại, có người phụ trách và có cách so sánh thời gian nhận phản hồi dùng được.
 
 </LearningBlock>
 
 ## Một bản chạy, hai kết quả
 
-Ở bài trước, đọc yêu cầu và chạy phần mềm trả lời những câu hỏi khác nhau. Ngay cả khi đã có bản chạy, hai lượt kiểm của **cùng một bản** cũng có thể cho hai kết quả khác nhau mà không mâu thuẫn.
+Ở bài trước, soát yêu cầu và chạy phần mềm trả lời hai câu hỏi khác nhau. Ngay cả khi đã có bản chạy, hai lượt kiểm của **cùng một bản** vẫn có thể cho kết quả khác nhau mà không mâu thuẫn.
 
-Nhân viên kho cần tải bảng số lượng đã kiểm đếm ở khu A. **SKU** là mã mặt hàng lưu dưới dạng chữ; các số 0 ở đầu là một phần của mã. **A17** chỉ một gói phần mềm chạy được cụ thể (bản chạy). Mọi bản ghi trong bài, kể cả các lượt trên <Term term="staging" gloss="môi trường diễn tập ngoài môi trường thật" locale="vi" />, đều là dữ liệu tình huống, không phải một lượt chạy trên kho thật.
+Nhân viên kho tải bảng đếm cho khu A. **SKU** là mã mặt hàng lưu dưới dạng chữ; số 0 ở đầu là một phần của mã. **A17** là mã của một bản chạy cụ thể. Các bản ghi dưới đây là dữ liệu mô phỏng, không phải lượt kiểm trên kho thật.
 
-**Căn cứ kiểm:** tệp xuất chỉ chứa dòng đã duyệt của khu A, giữ nguyên SKU dạng chữ, không quan trọng thứ tự dòng. Ảnh chụp dữ liệu Z3 ở staging được kiểm riêng, xác nhận cả ba dòng sau đều có mặt ở khu A:
+**Căn cứ kiểm:** tệp chỉ chứa các dòng đã duyệt của khu A, giữ nguyên SKU, không quan trọng thứ tự. Trên <Term term="staging" gloss="môi trường diễn tập ngoài môi trường thật" locale="vi" />, đội đã xác nhận dữ liệu Z3 có đủ ba dòng ở khu A:
 
 | Ô   | Tình trạng | SKU    | Số lượng |
 | --- | ---------- | ------ | -------: |
@@ -64,142 +63,169 @@ Nhân viên kho cần tải bảng số lượng đã kiểm đếm ở khu A. *
 | A4  | Đã duyệt   | `0042` |       12 |
 | A5  | Nháp       | `0099` |        8 |
 
-**Kiểm tra nhanh khi tích hợp · A17:** 18/18 qua. Trong đó có lượt đưa riêng một dòng mang mã `0042` vào phần chuyển một bản ghi thành chữ trong tệp.
+**A17, kiểm nhanh khi tích hợp:** 18/18 qua. Một lượt đưa riêng dòng `0042` thẳng vào phần chuyển một bản ghi thành chữ trong tệp.
 
-**Lượt tải bảng trên staging · A17 / Z3 / EX-02:** tệp thực tế trong tình huống chỉ có **`0007`: 5**.
+**A17 / Z3 / EX-02, lượt tải bảng trên staging:** tệp trong quan sát mô phỏng chỉ có **`0007`: 5**.
 
 ### Có cho A17 đi tiếp không?
 
-EX-02 là một <Term term="quality gate" gloss="điều kiện bắt buộc để đi tiếp" locale="vi" />. Tự ghi ra tập dòng đúng, điểm khác giữa mong đợi và quan sát, rồi chọn **cho A17 đi tiếp hoặc giữ A17 lại**. Nếu cần kiểm lại, hãy nêu mã bản chạy, mã dữ liệu và lượt kiểm bạn muốn lấy.
-
-**Giả định một lượt riêng với A17 không đổi:** kiểm nhanh khi tích hợp vẫn qua 18/18. Trên staging, khâu chuẩn bị Z3 báo lỗi và dừng trước EX-02, không có tệp xuất. Hãy viết **một câu bàn giao cho đội**: nêu phạm vi của 18/18, tình trạng chuẩn bị dữ liệu và EX-02, cùng bằng chứng cần lấy tiếp.
+**Đọc theo quy tắc:** với Z3, những dòng nào phải có trong tệp?
 
 <details>
-<summary>Đối chiếu quyết định từ hai kết quả</summary>
+<summary>Đối chiếu tập dòng mong đợi</summary>
 
-- **Mong đợi theo quy tắc và dữ liệu Z3:** `0007`: 5 và `0042`: 12; không có `0099`.
-- **Quan sát mô phỏng:** `0007`: 5; thiếu `0042`. Dòng nháp `0099` không xuất, nên điều kiện loại nháp đã đúng trong lượt này.
-- **Kết quả:** EX-02 không đạt, giữ A17 lại. 18/18 là kết quả hợp lệ của các lượt kiểm nhanh chứ không phải quyền cho qua EX-02.
+Phải có **`0007`: 5** và **`0042`: 12**; không có `0099` vì còn là nháp. Tệp mô phỏng đã loại dòng nháp, nhưng thiếu dòng `0042` đã được duyệt.
 
-Lượt nhỏ đưa `0042` thẳng vào phần ghi tệp nên có thể giữ nguyên số 0 đầu mã mà không chạm tới bước chọn dòng trong dữ liệu nhiều dòng. Z3 đã được xác nhận có A4, nhưng chưa biết vì sao A17 thiếu dòng đó trong tệp. Không kết luận kho dữ liệu hay phần ghi tệp bị hỏng từ một quan sát.
+</details>
 
-Để đội khác tái lập, gửi **A17 / Z3 / EX-02**, quy tắc xuất, tập mong đợi và tập thực tế. Thông báo “tệp xuất lỗi” hoặc ảnh đèn xanh sẽ không đủ để người khác biết bạn vừa so sánh điều gì.
+EX-02 là một <Term term="quality gate" gloss="điều kiện bắt buộc để đi tiếp" locale="vi" />. **Chọn quyết định:** với hai kết quả trên, cho A17 đi tiếp hay giữ lại?
 
-**Với lượt giả định riêng:** bước chuẩn bị Z3 không đạt (FAIL), nhưng EX-02 chưa chạy (NOT_RUN) vì chưa có tệp để đối chiếu. Không đổi kết quả EX-02 không đạt ở lượt đầu, cũng không gán sai khác thiếu dòng cho lượt giả định.
+<details>
+<summary>Đối chiếu quyết định về A17</summary>
 
-**Một câu bàn giao có thể dùng:** “A17: 18/18 lượt kiểm nhanh qua, không thay cho EX-02; chuẩn bị Z3 không đạt, EX-02 chưa chạy và chưa có tệp; cần khôi phục, xác nhận Z3 trên staging rồi chạy lại EX-02 trên đúng A17 nếu mã không đổi, đối chiếu tập dòng tệp thực với mong đợi.”
+**Giữ A17.** EX-02 đã chạy và không đạt. 18/18 vẫn đúng trong phạm vi kiểm nhanh, nhưng không thể thay EX-02. Lượt đưa `0042` trực tiếp vào phần ghi tệp không đi qua bước chọn dòng từ cả bảng, nên hai kết quả không mâu thuẫn. Biết A4 có trong Z3 giúp tái lập, chưa cho biết nguyên nhân thiếu dòng trong tệp.
+
+Gửi cho đội **A17 / Z3 / EX-02**, căn cứ, tập dòng mong đợi và tập dòng thực tế. Một ảnh đèn xanh hoặc một tin “tệp xuất lỗi” thiếu dữ liệu để người khác dựng lại lượt.
+
+</details>
+
+### Bàn giao khi chưa có kết quả lượt bắt buộc
+
+**Giả định một lượt khác, mã A17 không đổi:** kiểm nhanh vẫn qua 18/18. Staging báo lỗi khi chuẩn bị Z3 và dừng trước EX-02; không có tệp xuất. Viết **một câu bàn giao** cho đội: nói rõ lượt nào qua, việc nào không đạt, việc nào chưa chạy và cần lấy bằng chứng gì tiếp.
+
+<details>
+<summary>Đối chiếu câu bàn giao</summary>
+
+“A17 qua 18/18 lượt kiểm nhanh; khâu chuẩn bị Z3 không đạt (FAIL), EX-02 chưa chạy (NOT_RUN) và chưa có tệp; hãy dựng lại và xác nhận Z3 trên staging, chạy EX-02 trên đúng A17 rồi đối chiếu tập dòng thực tế với mong đợi.”
+
+Ở lượt giả định này, thất bại bước chuẩn bị không phải thất bại của hành vi xuất tệp. Nó cũng không thay đổi hồ sơ EX-02 **đã không đạt** của lượt quan sát trước.
 
 </details>
 
 ## Cùng đọc tín hiệu, không chuyền việc theo hàng
 
-<Term term="CI" gloss="tích hợp liên tục" locale="vi" /> là thường xuyên ghép
-những thay đổi nhỏ vào kho mã chung, tạo bản chạy và chạy các kiểm tra để đội có
-thể phản hồi trên thay đổi cụ thể. Một
-<Term term="Pipeline" gloss="chuỗi các bước được nối lại" locale="vi" /> có thể
-gồm: tạo gói → kiểm nhanh → diễn tập có điều kiện. Mỗi lần ghép ít thay đổi giúp
-thu hẹp nơi cần xem nếu lần chạy kế tiếp báo khác thường. Đọc ID của bản và phạm
-vi của từng lượt trước khi đọc màu.
-
-Ở đây, <Term term="DevOps" gloss="phối hợp phát triển, kiểm thử và vận hành" locale="vi" /> là cách đội cùng chịu trách nhiệm về phản hồi và độ tin cậy khi giao phần mềm. Với A17, người phát triển xem logic chọn/ghi dòng, tester xác nhận căn cứ Z3 và cùng tái lập sai khác, người vận hành xác nhận môi trường và bản đang chạy. Vai trò có thể kiêm nhiệm. Quan trọng là ba người dùng chung một hồ sơ bằng chứng, không chuyển một nhãn “đỏ” cho nhau rồi đoán nguyên nhân.
+<Term term="CI" gloss="tích hợp liên tục" locale="vi" /> là ghép thường xuyên
+các thay đổi nhỏ vào kho mã chung, tạo bản chạy và kiểm để phản hồi trên thay
+đổi cụ thể. Một
+<Term term="pipeline" gloss="chuỗi các bước được nối lại" locale="vi" /> có thể
+gồm tạo gói, kiểm nhanh và diễn tập có điều kiện. Ghép ít thay đổi mỗi lần giúp
+đội thu hẹp nơi cần xem khi thấy sai khác.
 
 <Figure
-  caption="Phía trên: hai phép kiểm cùng A17 đưa bằng chứng khác nhau về đội. Phía dưới: minh họa riêng về cài và cấp quyền dùng; không phải diễn biến của A17."
+  caption="Hai kết quả có phạm vi khác nhau cùng được gửi cho đội. Đường nối chỉ quan hệ bằng chứng và lý do giữ A17, không cho biết các lượt chạy đồng thời hay thứ tự cài mã."
   image={{
     src: a17FeedbackAndFeatureAccess,
-    width: 336,
-    height: 1154,
-    alt: "A17 có 18 trên 18 ở kiểm tra nhanh, nhưng lượt bắt buộc EX-02 với Z3 không đạt nên bản được giữ. Hai bằng chứng về cùng đội; lượt thử trên ứng viên đã xử lý chưa chạy. Nhánh giả định riêng: bản đủ điều kiện có thể được cài mà công tắc vẫn tắt. Chỉ khi được phép mới bật cho nhóm thử và theo dõi.",
+    width: 480,
+    height: 252,
+    alt: "Cùng bản A17 có hai kết quả: kiểm nhanh khi tích hợp qua 18 trên 18; lượt bắt buộc EX-02 trên staging với Z3 không đạt. Cả hai về đội; giữ A17 vì EX-02 không đạt.",
   }}
 />
 
-Đọc nhánh phản hồi trong hình theo mã ứng viên. 18/18 và EX-02 cùng mang A17 nên có thể đối chiếu phạm vi, **không** lấy kết quả của nhánh này thay cho nhánh kia. Đường quay về đội là chia sẻ một sai khác có thể tái lập. Nó không có nghĩa là tự động thử lại cho tới lúc xanh.
+Với <Term term="DevOps" gloss="phối hợp phát triển, kiểm thử và vận hành" locale="vi" />, đội cùng chịu trách nhiệm về phản hồi và độ tin cậy khi giao phần mềm. Với hồ sơ A17, người phát triển xem logic chọn và ghi dòng; tester xác nhận căn cứ và tái lập với Z3; người vận hành xác nhận bản và điều kiện môi trường. Vai trò có thể kiêm nhiệm. Điều quan trọng là mọi người xem cùng bằng chứng, thay vì chuyền một nhãn “đỏ” rồi đoán nguyên nhân.
 
 ### Kiểm lại trên đúng ứng viên
 
-Giữ nguyên bằng chứng A17 đã không đạt. Sau khi xử lý sai khác, chạy lại EX-02 trên **đúng ứng viên đủ điều kiện đã xử lý**. Nếu đổi mã, ứng viên là **bản mới**, phải có kết quả áp dụng của chính nó; bảng xanh của A17 hoặc tệp lưu từ lượt cũ không xác nhận được bản mới. Nếu không đổi mã, vẫn phải ghi và kiểm lại đúng bản cùng điều kiện mới liên quan, không sửa lịch sử lượt trước.
+Giữ nguyên hồ sơ A17 đã không đạt. Sau khi xử lý sai khác, chạy lại EX-02 trên đúng bản đủ điều kiện kiểm lại. Nếu đổi mã, ứng viên là **bản mới**; kết quả A17 không xác nhận bản mới. Nếu mã không đổi nhưng điều kiện đã được xử lý, vẫn ghi rõ đúng bản và điều kiện của lượt mới, không viết lại lịch sử.
 
-Khi EX-02 đạt trên ứng viên đó, kiểm thủ công ở **360 px trên chính bản đã được xác minh**: nhân viên có tìm thấy nút **“Tải bảng đếm”** không bị khuất hay cắt không, và có phân biệt được đang tải với đã tải xong không? Câu hỏi này khác câu hỏi “tệp có đúng dòng không?”. **Cả EX-02 của ứng viên sau xử lý lẫn lượt 360 px đều chưa chạy.** Lượt 360 px không thể thay EX-02.
-
-Nếu khâu nạp Z3 dừng và chưa có tệp, báo “chưa có kết quả EX-02, không đi tiếp được”, không báo “thiếu một dòng trong tệp”. Xác nhận môi trường, tập dữ liệu và điều kiện trước khi so nội dung. Đó là khác biệt giữa không quan sát được hành vi và quan sát thấy hành vi sai.
-
-| Đang cần biết                        | Bằng chứng phù hợp                                           |
-| ------------------------------------ | ------------------------------------------------------------ |
-| Tệp có đúng các dòng đã duyệt?       | Kiểm tra tự động chạy lại trên dữ liệu đã biết, so tập dòng. |
-| Nhân viên có thao tác được ở 360 px? | Quan sát người thao tác trên đúng bản và màn hình cần kiểm.  |
-
-Tự động hóa giúp lặp kiểm tra nhanh, giảm công tay và báo lỗi sớm nếu dữ liệu và điều kiện so sánh đáng tin. Đội vẫn phải chuẩn bị công cụ, duy trì bộ kiểm và đặt lại dữ liệu. Kiểm tra lúc qua lúc trượt hoặc dùng thành phần thay thế không đại diện có thể tạo tín hiệu sai; 18 lượt xanh không bù cho một rủi ro chưa kiểm. **Kiểm thử liên tục** là phối hợp các hoạt động phù hợp xuyên vòng đời, không phải gom mọi việc vào một ô “Test” hay tự động hóa hết.
-
-### Cài mã không đồng nghĩa mở tính năng
-
-- <Term
-    term="Continuous delivery"
-    gloss="luôn sẵn sàng triển khai"
-    locale="vi"
-  />
-  : bản thay đổi được giữ ở trạng thái có thể triển khai an toàn khi cần. Đội có
-  thể vẫn giữ quyết định cho phép triển khai từng lần, như chính sách giả định ở
-  kho.
-- <Term
-    term="Continuous deployment"
-    gloss="tự động triển khai liên tục"
-    locale="vi"
-  />
-  : bản qua các điều kiện đã đặt sẽ tự được cài vào môi trường thật, không cần
-  một lần duyệt thủ công riêng cho mỗi bản. Tự động không có nghĩa là bỏ điều
-  kiện kiểm.
-
-Trong một nhánh **giả định riêng, không phải A17**, một ứng viên đủ điều kiện và được phép được cài ở môi trường thật. Nếu **công tắc tính năng TẮT**, người dùng thường chưa dùng được tính năng tải bảng mới. Nếu đội cho phép **BẬT chỉ cho nhóm thử (pilot)**, quyền sử dụng thay đổi đối với nhóm đó. Có thể theo dõi số lượt xuất thành công và các kiểm tra có kiểm soát về việc thiếu dòng, nếu được phép. Những tín hiệu sau khi mở giúp điều chỉnh tiếp, không chứng minh ngược rằng đã kiểm đủ trước khi cài.
-
-**Tự kiểm:** Bạn chỉ biết “mã đã được cài và công tắc đang tắt”. Có thể kết luận đó là triển khai tự động không? Ai dùng được tính năng mới theo trạng thái đã nêu?
+**Giả sử EX-02 đã qua trên ứng viên sau xử lý.** Nhân viên cần dùng nút **“Tải bảng đếm”** ở **360 px**. Bạn sẽ nhờ người thử làm gì để lấy bằng chứng mà lượt so tệp không có?
 
 <details>
-<summary>Đối chiếu việc cài, quyền truy cập và chính sách</summary>
+<summary>Đối chiếu lượt quan sát trên màn hình hẹp</summary>
 
-Không suy được bản được cài tự động hay bằng quyết định của người có thẩm quyền nếu không biết quy tắc và bằng chứng triển khai. Công tắc tắt chỉ cho biết tính năng mới chưa mở cho người dùng thường trong cấu hình đã nêu. Cài ở môi trường thật, bật cho pilot và các quan sát sau bật đều **chưa diễn ra trong tình huống A17**.
+Trên đúng ứng viên, nhờ người thử tìm và thao tác với nút ở 360 px. Quan sát nút có bị khuất hay cắt không và người thử có phân biệt được đang tải với đã tải xong không. EX-02 trả lời câu hỏi về các dòng trong tệp, không trả lời việc dùng nút. Trong câu chuyện, **cả EX-02 sau xử lý và lượt 360 px đều chưa chạy**; giả định EX-02 qua chỉ để chọn hành động tiếp.
 
 </details>
 
-## Nhìn lại lần đầu báo lỗi, không tìm người có lỗi
+| Câu hỏi                        | Nguồn bằng chứng phù hợp                              |
+| ------------------------------ | ----------------------------------------------------- |
+| Tệp có đúng các dòng đã duyệt? | Chạy phép so tập dòng trên dữ liệu đã biết.           |
+| Nhân viên dùng được ở 360 px?  | Quan sát người thao tác trên đúng bản và màn hình đó. |
 
-Một buổi <Term term="retrospective" gloss="nhìn lại cách làm" locale="vi" /> có thể diễn ra sau một vòng lặp, một đợt phát hành, một dự án hoặc khi cần. Mục đích là giữ điều hữu ích và thử một thay đổi đo lại được, không phải xem ai chịu trách nhiệm cho lỗi A17.
+Tự động hóa phép so tệp giúp lặp nhanh và giảm công tay, nhưng đội phải dựng dữ liệu, lo công cụ và duy trì bộ kiểm. Một phép kiểm lúc qua lúc trượt, dùng sai dữ liệu hoặc chạy trong điều kiện không đại diện có thể làm đội tin nhầm. **Kiểm thử liên tục** kết hợp các hoạt động phù hợp ở nhiều mốc, không dồn vào một ô “Test” hay tự động hóa hết.
 
-Nhóm xem **báo cáo lỗi đầu tiên** của bốn lượt lỗi staging tương đương. Một báo cáo đủ khi có **mã bản chạy, phiên bản dữ liệu và mã lượt kiểm lỗi**.
+### Cài mã không đồng nghĩa mở tính năng
 
-| Báo cáo đầu | Đủ ba trường? |
-| ----------- | ------------- |
-| A14         | Không         |
-| A15         | Có            |
-| A16         | Không         |
-| A17         | Không         |
+Dưới đây là **hai phương án giả định cho bản khác A17**. Cả hai bắt đầu với một bản đủ điều kiện và công tắc tính năng tắt.
 
-**Mốc trước thay đổi: 1/4.** Z3 của A17 được tìm thấy ở ảnh chụp riêng, không làm báo cáo đầu tiên của A17 trở thành đầy đủ. Không biết A14 và A16 vắng trường nào thì không điền suy đoán.
+- **<Term term="Continuous delivery" gloss="luôn sẵn sàng triển khai" locale="vi" />:** đội giữ bản có thể triển khai an toàn khi cần. Theo chính sách ví dụ, bản đủ điều kiện vẫn **chờ quyết định cài**, rồi mới được cài vào môi trường thật.
+- **<Term term="Continuous deployment" gloss="tự động triển khai liên tục" locale="vi" />:** khi bản đạt các điều kiện đã đặt, hệ thống **tự cài** vào môi trường thật, không đợi một lần duyệt thủ công riêng cho bản đó.
 
-**Giữ:** tiếp tục tự động giữ bản khi điều kiện bắt buộc không đạt. Việc này đã ngăn A17 đi tiếp.  
-**Đổi:** tester Linh cùng người phát triển và vận hành thêm ba trường vào mẫu báo cáo lỗi đầu tiên, trước vòng lặp tiếp theo.  
-**Đo lại:** đọc bốn lỗi staging tương đương tiếp theo, mục tiêu **4/4 báo cáo đầu tiên đủ**. Nếu chỉ có ba lỗi và hai báo cáo đủ, ghi **2/3**, chưa thể kết luận đạt mục tiêu 4/4. Theo dõi **chưa thực hiện**.
+**Sau khi cài, ở cả hai phương án:** công tắc còn tắt nghĩa là người dùng thường chưa dùng được tính năng mới. Khi được phép, đội có thể bật chỉ cho nhóm thử và theo dõi lượt xuất ở nhóm đó. Phản hồi sau khi bật có ích cho quyết định tiếp theo, không thay thế bằng chứng cần có trước khi cài.
 
-Chỉ đếm những lượt có cùng yêu cầu lập báo cáo đầu sau lỗi staging bắt buộc; không pha cả lượt chưa có lỗi vào mẫu so sánh. Nếu nhóm chọn thêm điều kiện giữ phản hồi nhanh không chậm đi, phải đo điều kiện đó riêng. Mốc 4/4 chỉ đo chất lượng ghi nhận, không đo tần suất lỗi, tốc độ phát hành hay độ tin cậy của hệ thống.
+**Đọc chính sách:** chỉ thấy mã đã cài và công tắc còn tắt. Có biết mã đã được cài tự động không?
+
+<details>
+<summary>Đối chiếu bằng chứng về cách cài</summary>
+
+Không. Cần biết quy tắc triển khai và bằng chứng về lần cài đó. Kể cả thấy mã đã cài trên môi trường thử, đó cũng không phải bằng chứng về chính sách cài ở môi trường thật.
+
+</details>
+
+**Đọc quyền sử dụng:** trong cấu hình trên, người dùng thường đã dùng được tính năng mới chưa?
+
+<details>
+<summary>Đối chiếu trạng thái công tắc</summary>
+
+Chưa. Cài mã và mở quyền dùng là hai quyết định khác nhau. Công tắc còn tắt; nếu chỉ bật cho nhóm thử, quyền dùng chỉ thay đổi với nhóm đó. Không có lượt cài, bật hay theo dõi nào cho A17 trong tình huống.
+
+</details>
+
+## Nhìn lại lúc đội nhận phản hồi
+
+Một buổi <Term term="retrospective" gloss="nhìn lại cách làm" locale="vi" /> giúp đội giữ việc có ích, chọn một việc để đổi và xem thay đổi có tác dụng không. Có thể nhìn lại sau một vòng lặp, một đợt phát hành hay khi đội cần; không phải buổi tìm người có lỗi.
+
+Trong **một ví dụ giả định riêng**, hai thay đổi tương đương về xuất bảng cùng cần dữ liệu thử và một lượt staging bắt buộc. Mỗi lần đội phải chờ staging sẵn sàng trước khi lấy được kết quả. Đây không phải thời gian đã đo của A17.
+
+| Lượt tương đương | Yêu cầu kiểm | Nhận kết quả dùng được | Chờ     |
+| ---------------- | ------------ | ---------------------- | ------- |
+| Lượt thứ nhất    | 09:00        | 09:45                  | 45 phút |
+| Lượt thứ hai     | 10:10        | 11:00                  | 50 phút |
+
+**Bắt đầu** khi ứng viên đã sẵn sàng và đội yêu cầu lượt kiểm staging. **Kết thúc** khi đội nhận kết quả đầu tiên của lượt staging đã thực thi, gắn đúng bản, dữ liệu và phép kiểm để biết cần làm gì tiếp. Một kết quả không đạt vẫn tính nếu đủ căn cứ. Kiểm nhanh xanh, tin lỗi chuẩn bị staging hoặc báo cáo không gắn được với lượt không kết thúc phép đo này; đội vẫn xử lý các tin đó theo mục đích riêng.
+
+**Thử một thay đổi:** trước hai yêu cầu tương đương tiếp theo, tester Linh phối hợp với vận hành để xác nhận staging và dữ liệu thử đã sẵn sàng. Sau hai lượt, Linh đối chiếu từng khoảng chờ với mốc 45 và 50 phút, giữ nguyên cách ghi mốc, cùng loại thay đổi, điều kiện staging và lượt kiểm bắt buộc. Nếu lượt nào không lấy được kết quả hoặc không còn tương đương, ghi riêng và nêu lý do; đừng ghi 0 phút hoặc bỏ qua không nói. Chưa có số sau thay đổi để kết luận.
+
+Nếu đội còn muốn **giữ kiểm nhanh không chậm đi**, đặt mốc và đo thời gian của kiểm nhanh riêng trên chính các lượt so sánh. Khi mục tiêu có hai điều kiện, giảm thời gian chờ staging không bù cho kiểm nhanh bị chậm hơn mốc đã đặt.
+
+**Một phép đo khác: độ đầy đủ báo cáo.** Trong bốn báo cáo đầu của bốn lỗi staging tương đương A14–A17, chỉ A15 có đủ mã bản, dữ liệu và lượt kiểm lỗi (**1/4**). Tìm thấy Z3 ở chỗ khác không làm báo cáo đầu A17 đầy đủ.
+
+Linh cùng người phát triển và vận hành đề xuất thêm ba trường này vào mẫu báo cáo đầu trước vòng tiếp theo. Xem báo cáo đầu của từng lượt trong bốn lượt lỗi staging tương đương tiếp theo, mục tiêu **4/4 đủ**. Chưa đo lại; nếu mới xem ba báo cáo, hai đủ thì ghi **2/3**, chưa kết luận đạt. Chỉ đếm báo cáo đầu của lượt lỗi cùng phạm vi, không trộn lượt không lỗi. Tỷ lệ đủ báo cáo không đo tốc độ phản hồi, tần suất lỗi hay tổng công sức.
+
+**Giữ đúng mẫu so sánh:** tương tự, khi đo tỷ lệ lượt bị chặn vì thiếu một môi trường, chỉ tính trên các lượt thực sự cần môi trường đó.
+
+**Thử chọn mốc:** lượt giả định khác được yêu cầu lúc **14:00** khi bản sẵn sàng. Lỗi chuẩn bị được báo lúc **14:05**. Đến **14:20**, đội nhận kết quả đã chạy, có đúng mã bản, dữ liệu và lượt staging bắt buộc. Khoảng chờ là bao nhiêu?
+
+<details>
+<summary>Đối chiếu mốc kết thúc phép đo</summary>
+
+Tính đến **14:20**, tức **20 phút**. Tin 14:05 có ích để xử lý staging, nhưng lúc đó chưa có kết quả của lượt kiểm cần lấy. Đây là số của bài tập giả định, không phải số sau cải tiến.
+
+</details>
+
+**Nếu quy trình của đội bạn cũng thường phải đợi dữ liệu thử**, hãy chọn một người chuẩn bị hoặc phối hợp chuẩn bị dữ liệu, rồi nêu mốc sẽ xem lại kết quả.
+
+<details>
+<summary>Đối chiếu một cải tiến có thể theo dõi</summary>
+
+Ví dụ: tester trực cùng người quản lý dữ liệu thử xác nhận bộ dữ liệu trước lượt tương đương tiếp theo. Sau hai yêu cầu tương đương, tester trực xem chênh lệch thời gian nhận kết quả đầu tiên có thể dùng được và ghi các lượt chưa có kết quả. Nêu việc cần đổi và bằng chứng sẽ xem, thay vì kết luận ai làm chậm.
+
+</details>
 
 ## Thử chuyển sang ứng dụng đọc tài liệu
 
-Bản **V6** của ứng dụng đọc tài liệu qua bộ kiểm nhanh. Trên staging của V6, ở **360 px**, người thử có quyền tải nhưng nút tải bị cắt và không thể thao tác. Bạn giữ lại bằng chứng gì, thiếu bằng chứng gì và sẽ kiểm bản nào sau khi có thay đổi?
-
-Một nhóm khác xử lý lỗi định kỳ từ hai môi trường thử, nhưng báo cáo đầu nhiều lần bỏ mất mã môi trường. Hãy đề xuất một thay đổi có người phụ trách, thời điểm làm và cách đo lại. Việc thêm một trường giúp trả lời câu hỏi nào, và chưa cho biết gì về lỗi đang xảy ra?
+Bản **V6** qua bộ kiểm nhanh. Trên staging của V6, người thử có quyền tải nhưng ở **360 px** nút tải bị cắt, không thao tác được. Sau khi mã đổi, bạn cần thấy điều gì trên ứng viên mới để nói lỗi thao tác đã được xử lý?
 
 <details>
-<summary>Đối chiếu hai tình huống chuyển giao</summary>
+<summary>Đối chiếu bằng chứng cần trên bản mới</summary>
 
-Giữ kết quả V6 qua bộ kiểm nhanh và lỗi thao tác quan sát ở 360 px trên V6. Để xác nhận thay đổi, chạy lại điều kiện có cùng quyền và chiều rộng trên **ứng viên mới chính xác**, thấy nút có thể dùng và quan sát luồng tải. Một phép so tệp qua không thay quan sát này; chỉ thấy nút bị cắt không chứng minh trình duyệt gây lỗi.
-
-Ví dụ về nhóm thứ hai: tester trực cùng người vận hành thêm mã môi trường vào báo cáo đầu trước vòng sau; đọc các lỗi tương đương tiếp theo và ghi số có đúng mã trên tổng số đã nhìn. Điều này giúp nhóm so sánh đúng môi trường, không tự sửa được công việc định kỳ.
+Giữ đúng hai kết quả trên V6. Trên ứng viên mới, thử lại với cùng quyền và chiều rộng: nút phải dùng được và người thử phải thao tác được qua bước tải. Một phép so nội dung tệp qua không thay lượt này; hiện tượng nút bị cắt ở V6 không tự chỉ ra nguyên nhân.
 
 </details>
 
 <LearningBlock kind="takeaways" locale="vi" id="f02-03-takeaways">
 
-- Mỗi kết quả gắn với ứng viên, dữ liệu, căn cứ và phép kiểm. Một tín hiệu xanh không thay kết quả bắt buộc ở phạm vi khác.
-- Tích hợp, sẵn sàng triển khai, cài mã và mở tính năng là các việc khác nhau. Đội dùng bằng chứng cùng phạm vi để quyết định ở từng việc.
-- Nhìn lại một kết quả quy trình có mốc, người phụ trách, hành động và phép kiểm tra lại.
+- Cùng một bản, đọc mỗi kết quả theo dữ liệu, căn cứ và phép kiểm của nó. Bước chuẩn bị không đạt khác lượt kiểm đã chạy và không đạt.
+- Sẵn sàng triển khai, cài mã, mở tính năng và theo dõi sau mở là các quyết định có bằng chứng riêng.
+- Muốn biết một cải tiến giúp nhận phản hồi sớm hơn, thống nhất mốc bắt đầu và kết thúc, giao người phụ trách và đo lại ở các lượt tương đương.
 
 </LearningBlock>

@@ -12,11 +12,13 @@ version: 1
 
 **Kiểm thử bảo trì** (_maintenance testing_) là một loại kiểm thử đánh giá tác động của sửa đổi lên hệ đã vận hành hoặc môi trường của hệ. Có thể diễn tập trên bản thử **trước khi triển khai thay đổi bảo trì**. Đây không phải kiểm cho lần đầu đưa sản phẩm vào dùng, cũng không phải cấp độ kiểm thử thứ sáu. Bốn loại ở mục 2.2.2 của giáo trình CTFL không phải toàn bộ danh mục.
 
-| Lý do kích hoạt                                                                  | Điều cần có bằng chứng                                                                                     |
-| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Sửa lỗi, sửa gấp hoặc cải tiến có kế hoạch, kể cả hiệu năng hay khả năng bảo trì | Phần đổi đạt kỳ vọng mới; phần phụ thuộc vẫn làm đúng việc phải giữ.                                       |
-| Nâng cấp hoặc chuyển môi trường, phần mềm, dịch vụ tích hợp hay dữ liệu          | Hành vi qua ranh giới vẫn đúng; nếu chuyển dữ liệu, giữ đúng từng hồ sơ và công việc cần dùng dữ liệu.     |
-| Ngừng vận hành hệ hoặc dịch vụ                                                   | Dữ liệu được giữ hoặc chuyển theo yêu cầu; người có quyền vẫn tra cứu hoặc khôi phục nếu kế hoạch đòi hỏi. |
+| Thay đổi ở hệ đang dùng                         | Điều cần có bằng chứng                                                                                  |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Sửa lỗi hoặc sửa gấp                            | Trường hợp từng sai không còn tái hiện; hành vi phụ thuộc vẫn đúng.                                     |
+| Cải tiến, kể cả hiệu năng hoặc khả năng bảo trì | Kỳ vọng mới đạt và việc cần giữ không bị ảnh hưởng, dù không có lỗi cũ.                                 |
+| Nâng cấp môi trường hay kết nối                 | Hai đầu còn trao đổi đúng và công việc dùng dữ liệu vẫn cho kết quả đúng, kể cả khi màn hình không đổi. |
+| Chuyển dữ liệu                                  | Đúng hồ sơ, trường và quan hệ ở nơi nhận; công việc còn dùng được dữ liệu mới.                          |
+| Ngừng hệ hoặc dịch vụ                           | Dữ liệu được giữ theo yêu cầu; người có quyền tra được, và khôi phục được nếu có yêu cầu khôi phục.     |
 
 Một bản sửa có thể cần **kiểm thử xác nhận** với trường hợp từng sai và **kiểm thử hồi quy** ở phần vốn đúng nhưng có thể bị tác động. Cải tiến không nhằm sửa lỗi vẫn cần kiểm, nhưng không có lỗi cũ để xác nhận.
 
@@ -43,15 +45,13 @@ Phân tích tác động lần từ chỗ đổi đến nơi dùng kết quả v
 
 Đổi một tên tín hiệu có phạm vi sửa hẹp nhưng cổng dùng nó để xử lý nhiều đơn. Ưu tiên trạng thái, báo cáo, việc giao lại và khả năng hoàn giao dịch cũ trước phần giao diện tách biệt. Nếu chưa có dữ liệu để chạy M672, không dùng M701 làm bằng chứng cho khoản hoàn; báo rõ phần chưa kiểm và cập nhật phạm vi khi biết thêm chỗ phụ thuộc.
 
-## Dữ liệu tới nơi mới và dữ liệu dùng được sau khi tắt
+## Đối chiếu sau chuyển dữ liệu
 
-### Chuyển dữ liệu
+Mẫu A11 là Paid, 115.000 ₫; A12 là Refunded (đã hoàn tiền), 74.000 ₫. Ở nơi nhận, tìm theo từng định danh, so trạng thái và số tiền, kiểm thiếu, trùng hoặc sai quan hệ; dùng đủ phần định danh nếu mã lặp giữa các nhóm. Hai dòng và tổng 189.000 ₫ vẫn có thể đúng khi hai trạng thái bị gắn nhầm. Đây là phản ví dụ; lượt chuyển chưa chạy. Nếu quầy và báo cáo dùng cùng dữ liệu, hãy thử đại diện cả công việc ở quầy lẫn một kết quả báo cáo, không chỉ kiểm số lượng dòng.
 
-Mẫu A11 là Paid, 115.000 ₫; A12 là Refunded (đã hoàn tiền), 74.000 ₫. Sau chuyển cần đối chiếu đúng trạng thái và số tiền **theo từng định danh**; dùng đủ các phần của định danh nếu một mã có thể lặp giữa các nhóm. Hai bản ghi với tổng 189.000 ₫ vẫn có thể bị gắn nhầm trạng thái. Đây là phản ví dụ, chưa chạy phép chuyển.
+## Tra cứu sau khi ngừng hệ cũ
 
-### Ngừng hệ cũ
-
-Với hồ sơ thử AR-22 cần lưu, diễn tập tắt dịch vụ cũ rồi kiểm người có quyền tìm và đọc đúng hồ sơ trong kho. Nếu yêu cầu còn có khôi phục, thử trong môi trường riêng và đối chiếu dữ liệu khôi phục có dùng được theo yêu cầu. Hai phép thử chưa chạy; tệp lưu hiện diện không chứng minh tra cứu hay khôi phục đạt.
+Trước khi quyết định ngừng thật, diễn tập vô hiệu dịch vụ cũ rồi để người có quyền tìm, mở AR-22 qua kho lưu và so các trường với mẫu. Nếu kế hoạch yêu cầu khôi phục, khôi phục trong lượt riêng, mở hoặc dùng dữ liệu phục hồi rồi đối chiếu với mẫu. Ghi kết quả riêng: tìm đúng cách mà thiếu hồ sơ là không đạt; chưa thử là chưa chạy. Chưa chạy các lượt AR-22; có tệp lưu chưa chứng minh tra được hay khôi phục được.
 
 ## Đọc thêm
 

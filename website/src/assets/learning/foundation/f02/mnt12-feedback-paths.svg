@@ -1,38 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="336" height="518" viewBox="0 0 336 518" role="img" aria-labelledby="title description" xml:lang="vi">
-  <title id="title">Hai cách thu phản hồi về MNT-12</title>
-  <desc id="description">Đường đã xảy ra: r0 chưa rõ, M11 chạy và thấy E-17 có 1 thông báo trong app, 1 email tại hộp thư thử, rồi mới quay lại hỏi ý định. Đường có thể dùng trước lần sửa: chốt r1, lập ví dụ và chỉ chạy khi có bản phù hợp.</desc>
-  <rect x="1" y="1" width="334" height="516" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
-  <g fill="#fff" stroke="#cbd5e1" stroke-width="1.5">
-    <rect x="12" y="53" width="312" height="218" rx="11"/>
-    <rect x="12" y="283" width="312" height="223" rx="11"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="210" viewBox="0 0 480 210" role="img" aria-labelledby="title description" xml:lang="vi">
+  <title id="title">Lịch sử M11 và cách chuẩn bị lần sửa</title>
+  <desc id="description">Cùng điểm xuất phát r0 chưa rõ. Lịch sử: M11 chạy, thấy E-17 có một thông báo trong ứng dụng và một thư thử, rồi hỏi quy tắc. Lần sửa: dùng ví dụ mute để hỏi và chốt r1, lập lượt kiểm, chờ bản phù hợp. Hàng dưới là kế hoạch, chưa có kết quả r1.</desc>
+  <g aria-hidden="true">
+    <rect x="1" y="1" width="478" height="208" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+    <rect x="25" y="53" width="444" height="75" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="25" y="132" width="444" height="74" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <path d="M240 38v7H13v106h18m-18-79h18M26 67l5 5-5 5m0 69 5 5-5 5" fill="none" stroke="#475569" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="160" y="8" width="160" height="32" rx="9" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+    <path d="M156 95h20m-6-5 6 5-6 5m144-5h22m-6-5 6 5-6 5M158 173h17m-6-5 6 5-6 5m147-5h21m-6-5 6 5-6 5" fill="none" stroke="#475569" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto">
-      <path d="M0 0l8 4-8 4z" fill="#9a3412"/>
-    </marker>
-  </defs>
-  <g fill="none" stroke="#9a3412" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" aria-hidden="true">
-    <path d="M34 119v23"/>
-    <path d="M34 160v23"/>
-    <path d="M34 221v23"/>
-    <path d="M34 347v23"/>
-    <path d="M34 389v23"/>
-    <path d="M34 431v23"/>
-  </g>
-  <g fill="#1e293b" font-family="Be Vietnam Pro, Noto Sans, Arial, sans-serif" font-size="19">
-    <text x="24" y="33" font-size="22" font-weight="700">Cùng yêu cầu MNT-12</text>
-    <text x="24" y="82" font-weight="700">Đã quan sát trong ví dụ</text>
-    <text x="54" y="118">r0 chưa rõ</text>
-    <text x="54" y="159">M11 chạy được</text>
-    <text x="54" y="200"><tspan font-weight="700">E-17:</tspan> 1 trong app</text>
-    <text x="54" y="223">1 tại hộp thư thử</text>
-    <text x="54" y="254">Quay lại hỏi ý định</text>
-
-    <text x="24" y="312" font-weight="700">Có thể làm sớm cho lần sửa</text>
-    <text x="54" y="347">r0 chưa rõ</text>
-    <text x="54" y="389">Thống nhất r1 trước khi sửa</text>
-    <text x="54" y="431">Lập ví dụ</text>
-    <text x="54" y="472">Chỉ chạy khi có</text>
-    <text x="54" y="494">bản phù hợp</text>
+  <g font-family="Arial, sans-serif" fill="#0f172a">
+    <text x="240" y="32" text-anchor="middle" font-size="23" font-weight="700">r0 chưa rõ</text>
+    <g fill="#334155" font-size="20" font-weight="700">
+      <text x="39" y="77">Lịch sử</text>
+      <text x="39" y="156">Lần sửa</text>
+    </g>
+    <g text-anchor="middle" font-size="22">
+      <text x="92" y="103">M11 chạy</text>
+      <text x="248" y="101" font-weight="700">E-17</text>
+      <text x="397" y="103">Hỏi quy tắc</text>
+      <text x="92" y="179" font-size="21">Hỏi &amp; chốt r1</text>
+      <text x="248" y="180" font-size="21">Lập lượt kiểm</text>
+      <text x="397" y="172">Chờ bản</text>
+      <text x="397" y="194">phù hợp</text>
+    </g>
+    <g text-anchor="middle" fill="#334155" font-size="22">
+      <text x="248" y="119">1 app · 1 thư thử</text>
+      <text x="92" y="198">Ví dụ mute</text>
+    </g>
   </g>
 </svg>

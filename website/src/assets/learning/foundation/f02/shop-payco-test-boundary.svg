@@ -1,44 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="336" height="574" viewBox="0 0 336 574" role="img" aria-labelledby="title description" xml:lang="vi">
   <title id="title">Ranh giới Shop và PayCo</title>
-  <desc id="description">Trong Shop, giỏ hàng gửi số lượng hiện tại cho phần tính tiền; phần tính tiền trả số tiền. Có thể kiểm riêng phần tính tiền. PayCo nằm ngoài Shop và gửi thông điệp trạng thái thanh toán qua ranh giới vào đầu nhận của Shop. Thanh toán/đơn hàng và màn nhận hàng thuộc Shop.</desc>
+  <desc id="description">Trong Shop, Giỏ hàng gửi số lượng hiện tại cho Tính tiền; Tính tiền trả số tiền và có thể kiểm riêng. PayCo là hệ thống riêng bên ngoài, gửi thông báo thanh toán qua ranh giới vào đầu nhận của Shop. Thanh toán, đơn hàng và màn nhận hàng thuộc Shop.</desc>
   <rect x="1" y="1" width="334" height="572" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
-  <rect x="12" y="13" width="312" height="407" rx="11" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+  <rect x="12" y="14" width="312" height="433" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5"/>
   <g fill="#f1f5f9" stroke="#64748b" stroke-width="1.5">
-    <rect x="28" y="64" width="280" height="45" rx="8"/>
-    <rect x="28" y="204" width="280" height="46" rx="8"/>
-    <rect x="28" y="284" width="280" height="35" rx="8"/>
-    <rect x="28" y="329" width="280" height="35" rx="8"/>
-    <rect x="28" y="374" width="280" height="35" rx="8"/>
+    <rect x="28" y="60" width="280" height="51" rx="8"/>
+    <rect x="28" y="188" width="280" height="68" rx="8"/>
+    <rect x="28" y="274" width="280" height="34" rx="8"/>
+    <rect x="28" y="321" width="280" height="34" rx="8"/>
+    <rect x="28" y="377" width="280" height="56" rx="8"/>
     <rect x="28" y="502" width="280" height="57" rx="8"/>
   </g>
-  <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto">
-      <path d="M0 0l8 4-8 4z" fill="#9a3412"/>
-    </marker>
-  </defs>
-  <g fill="none" stroke="#9a3412" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" aria-hidden="true">
-    <path d="M57 109v93"/>
-    <path d="M278 204v-93"/>
-    <path d="M253 260v-8" stroke-dasharray="2 2"/>
-    <path d="M82 501v-91" stroke-width="3"/>
+  <g fill="none" stroke="#9a3412" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M72 111v73m-6-6 6 6 6-6"/>
+    <path d="M264 188v-73m-6 6 6-6 6 6"/>
+    <path d="M68 502v-65m-6 6 6-6 6 6" stroke-width="3"/>
   </g>
-  <g fill="#1e293b" font-family="Be Vietnam Pro, Noto Sans, Arial, sans-serif" font-size="19">
-    <text x="29" y="44" font-size="22" font-weight="700">Hệ thống Shop</text>
+  <g fill="#1e293b" font-family="Noto Sans, Arial, sans-serif" font-size="19">
+    <text id="shop" x="28" y="45" font-size="23" font-weight="700">Hệ thống Shop</text>
     <g text-anchor="middle">
-      <text x="168" y="94"><tspan font-weight="700">Cart</tspan> · Giỏ hàng</text>
-      <text x="168" y="234"><tspan font-weight="700">Pricing</tspan> · Tính tiền</text>
-      <text x="168" y="308" font-weight="700">Thanh toán/Đơn hàng</text>
-      <text x="168" y="353" font-weight="700">Màn nhận hàng</text>
-      <text x="168" y="398" font-weight="700">Đầu nhận của Shop</text>
-      <text x="168" y="527" font-weight="700">PayCo · hệ thống độc lập</text>
-      <text x="168" y="549">(sandbox)</text>
+      <text id="cart" x="168" y="93" font-size="23" font-weight="700">Giỏ hàng</text>
+      <text id="pricing" x="168" y="217" font-size="23" font-weight="700">Tính tiền</text>
+      <text id="isolation" x="168" y="242" fill="#475569">Có thể kiểm riêng</text>
+      <text id="orders" x="168" y="298" font-weight="700">Thanh toán / Đơn hàng</text>
+      <text id="pickup" x="168" y="345" font-weight="700">Màn nhận hàng</text>
+      <text id="receiver" x="168" y="413" font-size="22" font-weight="700">Đầu nhận Shop</text>
+      <text id="payco" x="168" y="527" font-size="22" font-weight="700">PayCo</text>
+      <text id="external" x="168" y="552" fill="#475569">Hệ thống riêng</text>
     </g>
-    <text x="74" y="150">Số lượng</text>
-    <text x="74" y="173">hiện tại</text>
-    <text x="261" y="150" text-anchor="end">Tiền tính</text>
-    <text x="261" y="173" text-anchor="end">được</text>
-    <text x="295" y="274" text-anchor="end" fill="#9a3412">Tính riêng tại Pricing</text>
-    <text x="100" y="454" fill="#9a3412" font-weight="700">Callback trạng thái</text>
-    <text x="100" y="477" fill="#9a3412" font-weight="700">thanh toán</text>
+    <text id="quantity" x="87" y="155" fill="#9a3412" font-weight="700">Số lượng</text>
+    <text id="amount" x="249" y="155" text-anchor="end" fill="#9a3412" font-weight="700">Số tiền</text>
+    <text id="notice" x="86" y="482" fill="#9a3412" font-weight="700">Thông báo thanh toán</text>
   </g>
 </svg>

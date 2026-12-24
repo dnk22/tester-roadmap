@@ -8,21 +8,21 @@ locale: "vi"
 version: 1
 ---
 
-Hỏi **đối tượng kiểm thử (test object)** là gì, để biết điều gì, căn cứ ở đâu, và ranh giới hệ thống nằm ở đâu. Đây là cách phân biệt **cấp độ kiểm thử (test level)** đáng tin hơn hỏi ai nhấp chuột hay dùng công cụ nào. Cấp độ là nhóm hoạt động theo đích kiểm; không buộc năm nhóm chạy theo một thứ tự.
+Hỏi **đối tượng kiểm thử (test object)** là gì, để biết điều gì, căn cứ ở đâu, và ranh giới hệ thống nằm ở đâu. Đây là cách phân biệt **cấp độ kiểm thử (test level)** đáng tin hơn hỏi ai nhấp chuột hay dùng công cụ nào. Các cấp độ nhóm hoạt động theo đối tượng và mục tiêu kiểm thử; không bắt buộc chạy theo một thứ tự.
 
-## Một Shop, năm đối tượng hoặc mục đích kiểm
+## Năm cấp độ trong ví dụ Shop
 
 Shop gồm giỏ hàng, tính tiền, thanh toán/đơn hàng và màn nhận hàng. PayCo là hệ thống đối tác ở **ngoài** Shop. Ranh giới này phân biệt hai cấp của **kiểm thử tích hợp (integration testing)**. Bộ mô phỏng có thể thay PayCo ở một lượt để kiểm cách Shop phản ứng, nhưng không chứng minh hai hệ thống thật tương thích.
 
-Mua 3 chiếc bút giá 22.000 ₫/chiếc, không phí, thuế hay giảm giá: **66.000 ₫**. Các bằng chứng sau là **lượt mô phỏng độc lập**, không phải một chuỗi giao dịch.
+Mua 3 chiếc bút giá 22.000 ₫/chiếc, không phí, thuế hay giảm giá: **66.000 ₫**. Các lượt dưới đây là ví dụ giả định độc lập, không phải một chuỗi giao dịch.
 
 1. **Thành phần (component/unit):** đưa riêng số 3 và đơn giá 22.000 ₫ vào phần tính. Căn cứ là quy tắc nhân; mong đợi và quan sát đều **66.000 ₫**. Lượt kiểm có thể phát hiện sai phép tính, không kiểm dữ liệu thật do giỏ hàng truyền. Người phát triển thường chạy, tester góp trường hợp kiểm.
 2. **Kiểm thử tích hợp thành phần (component integration testing):** giỏ hàng phải gửi số lượng hiện tại cho phần tính bên trong Shop. Màn có 3, mong đợi gửi 3 và nhận 66.000 ₫. Dấu vết lại **gửi 1, nhận 22.000 ₫**. Tính đúng với 1 vẫn có thể đi cùng sai khác trao đổi. Tester và người phát triển xem hai đầu; chưa biết lỗi trạng thái hay ánh xạ.
 3. **Kiểm thử hệ thống (system testing):** theo đặc tả cả luồng Shop, bộ mô phỏng gửi thành công hợp lệ; sau khi xử lý hết việc của lượt, đơn nên **Paid**, với 3/66.000 ₫. Quan sát đúng số/tiền nhưng **Pending**. Có sai khác luồng hoặc trạng thái để đội kiểm thử và phát triển xem xét, không chứng minh PayCo hỏng.
-4. **Kiểm thử tích hợp hệ thống (system integration testing):** trong sandbox, PayCo gửi callback hợp lệ về **P27 / 66.000 VND** sang Shop. Hợp đồng giao diện mong **Received**; quan sát **Rejected** từ Shop. Lượt này giúp tester, phát triển và bên dịch vụ/vận hành điều tra tương tác, không chứng minh đã quyết toán hay chỉ ra nguyên nhân.
+4. **Kiểm thử tích hợp hệ thống (system integration testing):** trong bản ghi giả định, sandbox PayCo gửi thông báo hợp lệ về **P27 / 66.000 VND** sang Shop. Thỏa thuận giao diện mong **Received** (đã tiếp nhận); bản ghi lại có **Rejected** (bị từ chối) từ Shop. Lượt này giúp tester, phát triển và bên dịch vụ/vận hành điều tra tương tác, không chứng minh đã quyết toán hay chỉ ra nguyên nhân.
 5. **Kiểm thử chấp nhận (acceptance testing):** với mẫu quầy P27 **khác và độc lập**, đã biết Paid/Ready, nhân viên phải tìm đúng đơn và thấy 3/66.000 ₫ trong luồng quầy, không tra riêng tài chính. Đây là căn cứ nghiệp vụ, khác căn cứ trao đổi với PayCo. Tester chuẩn bị và quan sát, người dùng dự kiến thực hiện nếu phù hợp. **Chưa chạy**; không có kết quả chấp nhận. Callback qua cũng không chứng minh được việc ở quầy.
 
-Cùng dùng màn hình nhận hàng nhưng so hành vi với đặc tả Shop là đích hệ thống; để người dùng dự kiến thực hiện công việc theo tiêu chí nghiệp vụ là đích chấp nhận. Một luồng từ đầu đến cuối không tự quyết định cấp độ.
+Cùng nhập mã P27, mở phiếu rồi xem số lượng và số tiền, nhưng có hai lượt đề xuất độc lập: so trường hiển thị với **đặc tả Shop và bản ghi mẫu** là kiểm hệ thống; để nhân viên thực hiện tại quầy thử và xác nhận không cần tra tài chính, theo **tiêu chí công việc đã thống nhất**, là kiểm chấp nhận. Cả hai chưa chạy. Một đường thao tác không tự quyết định cấp độ.
 
 ## Hai câu hỏi về chấp nhận
 
