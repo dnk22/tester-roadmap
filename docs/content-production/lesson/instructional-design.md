@@ -40,9 +40,9 @@ Progress from prerequisites through the underlying normal mechanism to applicati
 
 ## Concept-level Instructional Design — Representation by Learning Intent
 
-After CP-02 independent PASS, AR-02 groups material concepts into Knowledge Units (KUs): bounded teaching intents that may share or span headings, not new tasks, schema or mandatory heading granularity.
+After CP-02 independent PASS, AR-02 groups material concepts into Knowledge Units (KUs): bounded teaching intents, not tasks/schema or mandatory headings. **CP-03A:** derive what learners need to see, compare, trace or manipulate before consulting the pinned CP-01 capability map. Compare plausible forms (not a count quota); map the chosen need to a supported pattern/asset or a material gap with rationale. Resolve the gap via an equally effective reviewed alternative or approved scope; ask Mít for targeted CP-01 contract verification if unknown. No weaker prose/generic reveal by convenience. A material unresolved gap blocks affected CP-04 work.
 
-In the existing Instructional Plan, make a compact storyboard per material KU, using prose, a sketch or table:
+**CP-03B:** in the same Instructional Plan, finalize a compact storyboard per material KU (prose, sketch or table) incorporating the CP-03A decision and actual contract reference:
 - Outcome, prerequisites, expected mental model and likely misunderstanding.
 - What the learner needs to see or do: concrete semantic payload (actual labels, relationships, states, values, worked evidence), sequence and placement.
 - Form and rationale: what becomes easier to reconstruct; what position, shape, alignment or grouping communicates; what prose adds rather than repeats. Plan desktop/mobile readability and learner action/feedback.
@@ -60,7 +60,7 @@ Choose by knowledge type, not a template or media quota:
 | Tool action | Authorized annotated screenshot or faithful illustrative UI with context. |
 | Decision or application | Scenario, prediction, manipulation or interactive model with feedback and static equivalent. |
 
-Forms may complement each other or serve several KUs. If a diagram would materially help but may mislead, first try a simplified annotated alternative (sketch, accurate labels/conditions and limitation), compare learning fit, and record the reviewed rationale before dropping it. Do not default to prose or generic disclosure because production is easier. CP-03 owns teaching choices; CP-05/06 owns production and feasibility. Existing lesson-level CP-QG02–04 minima remain; a visual elsewhere cannot cure a material local gap. AR-06 checks the actual storyboard against frozen learner expectations before CP-04. Reuse KU references, no extra artifact.
+Forms may complement each other or serve several KUs. If a diagram would materially help but may mislead, first try a simplified annotated alternative (sketch, accurate labels/conditions and limitation), compare learning fit, and record the reviewed rationale before dropping it. Do not default to prose or generic disclosure because production is easier. CP-03 owns teaching choices and early gap decisions; CP-05/06 produces and confirms actual feasibility. Existing lesson-level CP-QG02–04 minima remain; a visual elsewhere cannot cure a material local gap. AR-06 checks the actual storyboard against frozen learner expectations before CP-04. Reuse KU references, no extra artifact.
 
 ## Four layers
 1. Lesson Shell: global header, breadcrumb/sidebar/TOC, Lesson Header, PDF/bookmark, footer; stable product contracts.
@@ -82,4 +82,4 @@ Apply the storyboard above: each substantive lesson has a realistic worked examp
 
 ## Design comprehension before authoring
 
-Review the storyboard for progression, unexplained terms, identifiers and dense instructions; restructure before writing without sacrificing necessary depth. Do not force a shared lesson outline. Reserve technical feasibility for CP-05/06.
+Review the storyboard for progression, unexplained terms, identifiers and dense instructions; restructure before writing without sacrificing necessary depth. Do not force a shared lesson outline. Resolve material capability uncertainty before storyboard approval; reserve final actual feasibility for CP-06.
