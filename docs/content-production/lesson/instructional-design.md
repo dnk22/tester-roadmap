@@ -12,7 +12,7 @@
 
 ## Standing rules
 
-- CP-R01 Content first: start from knowledge, audience, prerequisites and objectives; build an intelligible narrative, then choose presentation. UI must serve understanding.
+- CP-R01 Content first: start from knowledge, audience, prerequisites and objectives; design the mental model, representation and narrative together before writing. UI must serve understanding.
 - CP-R02 The Learning Content body has no standardized outline, fixed number of sections, mandatory ordering of definitions/examples/tester perspectives, compulsory introductory scenario or heading quota. Natural headings express the topic; do not fill template slots.
 - CP-R03 Preserve mandatory outer structure: accepted Lesson Header/shell/navigation/PDF, objectives at beginning of lesson, takeaways at end of knowledge body, references, existing Knowledge Check, related Practice and previous/next navigation in approved product order. Introduction may be plain prose or meaningful scenario. Use real assessment/relationships, never fabricate missing content. Actual applicability and approved empty/unavailable states prevail.
 - CP-R09 Approved representative lessons are references for design system, quality and existing shared contracts only; never a template for outline, prose, scenario, section order, length or examples. Do not rewrite accepted L01 without separate admission.
@@ -31,31 +31,36 @@
 
 - PED-01: teach from familiar/simple mental models to deeper explanation; explain prerequisites before use; analogies must be accurate in context and labeled simplified where needed.
 - PED-02: teach the domain knowledge first, then apply it to testing at appropriate points. Newbie prioritizes technology fundamentals (rough guidance 70–80% knowledge, 20–30% tester application, never a word-count gate); Foundation may emphasize testing methods. No forced section ordering.
-- PED-03: introduce technical English terms with natural local-language gloss at first relevant use, then use familiar short terms; avoid stacked unexplained jargon and literal translation.
-- PED-04: write clear, affirmative, natural teaching prose; consolidate repetitive defensive caveats into meaningful common mistakes/tester perspectives when helpful, preserving material technical qualifications.
+- PED-03: explain in everyday Vietnamese with a concrete example where useful, introduce the recognized English term at first relevant use, then use consistent short terms. Avoid stacked jargon; no rigid definition order.
+- PED-04: each paragraph adds a mechanism, example, condition, application or necessary transition. Cut restatement and defensive filler; preserve material qualifications.
 
 ## Concept-first learning and depth
 
-- Plan from the approved learning outcomes and a novice's starting mental model: introduce prerequisite terminology before use, progress from familiar examples through the underlying mechanism/relationships to worked application and a useful contrasting context when transfer requires it. Link earlier lessons rather than repeat them; avoid hidden prerequisites from later domains. A single narrow troubleshooting scenario must not stand in for the full approved concept.
-- For each material concept, determine what the learner should be able to explain, distinguish, trace, interpret or apply after reading. In the existing Instructional Plan record the intended knowledge coverage, an outcome probe, the worked evidence where useful (which may be shared across concepts), and why the chosen depth is sufficient. Explain why additional specialist detail is deferred. Do not pad with more vocabulary, headings or near-identical scenarios.
-- Apply PED-02 as an intellectual priority: teach the technology/process and its causal or organizational model first or alongside practical application. Tester-first means relevant depth, not replacing explanation with instructions to record evidence. The 70–80/20–30 guidance remains qualitative; do not measure words or enforce a sequence of headings. Include the successful or normal mechanism before a failure example when that contrast helps understanding.
-- PED-03/04: introduce the recognized industry English term with a clear Vietnamese explanation at first use, then use a consistent natural term across the module, Summary and MDX. Avoid awkward literal translations that conceal the professional vocabulary. Consolidate repeating limitations and warnings; retain qualifications essential to correct knowledge and safe practice. State the main mechanism confidently before context-dependent exceptions.
-- Independent AR-06 returns findings on plans that merely enumerate definitions, skip a required relationship or assume a novice can infer the example; Mít routes the findings. Apply the same reasoning when reviewing authoring; examples should include enough context, concrete data and reasoning to make a conclusion interpretable.
+Progress from prerequisites through the underlying normal mechanism to application and contrast where useful; link earlier lessons instead of repeating them. Do not assume later-domain knowledge or substitute one narrow troubleshooting scenario for the approved concept. Explain why the selected depth is sufficient and specialist detail deferred. Preserve PED-02 and consistent terminology across Summary/MDX. AR-06 rejects missing relationships, definition lists and examples that depend on unstated context.
 
 ## Concept-level Instructional Design — Representation by Learning Intent
 
-After CP-02 independent PASS, AR-02 organizes the verified knowledge into meaningful Knowledge Units (KUs): bounded teaching intents that can span or share headings. A KU is a planning/evidence reference, not a new lesson type, source schema, fixed heading, task, graph node or mandated granularity. Cover every material concept and its necessary supporting explanation; group related simple concepts naturally.
+After CP-02 independent PASS, AR-02 groups material concepts into Knowledge Units (KUs): bounded teaching intents that may share or span headings, not new tasks, schema or mandatory heading granularity.
 
-In the existing Instructional Plan, make the following decisions traceable for each KU (compact prose, table or other useful format):
+In the existing Instructional Plan, make a compact storyboard per material KU, using prose, a sketch or table:
+- Outcome, prerequisites, expected mental model and likely misunderstanding.
+- What the learner needs to see or do: concrete semantic payload (actual labels, relationships, states, values, worked evidence), sequence and placement.
+- Form and rationale: what becomes easier to reconstruct; what the accompanying prose adds rather than repeats. Where relevant specify learner action and feedback.
+- Novice probe and evidence of success, including transfer where appropriate.
 
-- Learning intent and core knowledge: what the learner needs to understand, explain or apply; map approved outcomes and verified prerequisites.
-- Learning difficulty: identify likely misunderstanding, abstraction, unfamiliar terminology, cognitive load or observation gap.
-- Teaching strategy: select the sequence of explanation, concrete evidence, example, contrast, exploration or other suitable method.
-- Representation: deliberately assess prose, examples, diagrams, screenshots, artifacts, data/comparisons, dynamic or interactive representations and combinations as applicable. Short clear prose alone is valid when it best teaches the intent. Several complementary forms may serve one KU; a shared rich example or representation can cover several KUs. Do not default to prose because it is easier to produce or to existing components because they are available.
-- Design rationale: state why the selection makes understanding easier and, where a meaningful alternative would help, why it was selected or not selected. Avoid redundant visuals, repeated information and unnecessary interaction.
-- Outcome probe: identify what a novice can explain, trace, distinguish, inspect or apply using the teaching, and the evidence that would demonstrate this.
+Choose by knowledge type, not a template or media quota:
 
-Mandatory assessment of the teaching choice does not mandate any particular medium per KU. Existing lesson-level worked-example, non-prose representation and embedded active-learning minima remain applicable (CP-QG02–04); satisfying those minima in one section does not excuse dense or poorly taught material elsewhere. No media/interaction or heading quota per KU. CP-03 owns the learning intent and strategy, not final component/asset selection. AR-06 independently checks KU coverage and the effectiveness of planned teaching against frozen learner expectations before CP-04; reject a material missed opportunity to explain more effectively, not an absence of imagery by itself. Reuse the same KU references in handoffs and review evidence; no extra artifact.
+| Knowledge | Useful forms (not exclusive) |
+| --- | --- |
+| Simple concept or definition | Everyday explanation, concrete example, then/alongside professional term; prose alone if best. |
+| Process, mechanism, exchange | Steps, flow/sequence, paired request/response, logs or worked artifact. |
+| Relationship or structure | Labeled diagram, architecture/ER model with representative records. |
+| Comparison or quantitative model | Table, paired before/after, chart with real values and conditions. |
+| Time or state change | Timeline, state/branch graph, visible transitions. |
+| Tool action | Authorized annotated screenshot or faithful illustrative UI with context. |
+| Decision or application | Scenario, prediction, manipulation or interactive model with feedback and static equivalent. |
+
+Forms may complement each other or serve several KUs. If a diagram would materially help but may mislead, first try a simplified annotated alternative (sketch, accurate labels/conditions and limitation), compare learning fit, and record the reviewed rationale before dropping it. Do not default to prose or generic disclosure because production is easier. CP-03 owns teaching choices; CP-05/06 owns production and feasibility. Existing lesson-level CP-QG02–04 minima remain; a visual elsewhere cannot cure a material local gap. AR-06 checks the actual storyboard against frozen learner expectations before CP-04. Reuse KU references, no extra artifact.
 
 ## Four layers
 1. Lesson Shell: global header, breadcrumb/sidebar/TOC, Lesson Header, PDF/bookmark, footer; stable product contracts.
@@ -73,12 +78,8 @@ For new admissions and expressly authorized future refinements under [QL-01–06
 
 ## Plan the learner experience — CP-QG01–04 / CP-QG07
 
-Use the existing Instructional Plan to connect each material outcome to its prerequisite, expected mental model, likely misconception, tester scenario, observable evidence, teaching and a novice probe. Show why the progression helps. Include a realistic worked example in each lesson: concrete inputs and context, steps/observation or comparison, expected versus actual where relevant, result and the rationale for what follows. A rich example may support several outcomes. An abstract claim, vague anecdote, hidden prerequisite or answer-only example does not meet the gate. Preserve important nuance and test transfer without duplicating examples.
-
-For each material Knowledge Unit, assess which teaching choices help a novice reconstruct or interpret the mechanism, process, relationship, state, comparison or worked example. Prose alone can be sufficient; combine forms if they add distinct learning value. Across each substantive lesson in scope, plan at least one meaningful non-prose representation and one embedded learner decision/action with feedback under CP-QG03/04. Document placement, what learners inspect/predict/compare/change and the feedback; a native predict-then-reveal can serve when a simulator would not add value. Use functioning interaction when manipulating or exploring states improves understanding. Carry decisions into the existing [Presentation Standard](presentation.md), not a new plan or fixed headings.
-
-Independent AR-06 tests the actual plan against independently frozen outcomes/probes before CP-04. Missing evidence or content fails the affected gate regardless of score.
+Apply the storyboard above: each substantive lesson has a realistic worked example (context, concrete input, observation/steps or comparison, result and reasoning), meaningful non-prose representation and embedded decision/action with feedback. A rich example can cover several outcomes; answer-only or vague examples fail. Plan visible context, placement and what learners inspect/predict/compare/change. Use native reveal only when it teaches reasoning; manipulation where it improves learning. Carry decisions to [Presentation](presentation.md); AR-06 independently reviews before CP-04.
 
 ## Design comprehension before authoring
 
-In the existing CP-03 plan, for difficult material outcomes identify what a novice must understand or do, the likely point of cognitive overload, the practical scenario/evidence, and the most helpful form of explanation or action. Progress from prerequisites to mechanism to application; flag dense sequences of unfamiliar terms, identifiers or instructions before CP-04. Consider a diagram for relationships/processes/states, a concrete comparison for distinctions, annotated UI for tool observation, or a meaningful decision/simulation for application. These are choices, not a fixed template. Explain why prose alone suffices when a non-prose alternative would otherwise materially improve comprehension. Do not overload learners with every detail at once, or remove necessary depth to meet length metrics. Independent AR-06 checks learning fit and progression against frozen outcomes before approving the actual plan; reserve detailed component/state feasibility for CP-05/06.
+Review the storyboard for progression, unexplained terms, identifiers and dense instructions; restructure before writing without sacrificing necessary depth. Do not force a shared lesson outline. Reserve technical feasibility for CP-05/06.
