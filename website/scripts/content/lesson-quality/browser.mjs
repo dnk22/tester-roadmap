@@ -1,12 +1,19 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { chromium } from "playwright";
 import { sha256 } from "./scope.mjs";
+import {
+  learnerStateBindings,
+  learnerTextLimitation,
+  requiresCentralP27,
+  requiresLearnerText,
+} from "./artifact.mjs";
 import { representationSelectors } from "./inspect.mjs";
 import { t } from "../../../src/i18n/messages.ts";
 import {
   captureOverview,
+  captureCentralP27,
   captureExpandedDisclosure,
   captureTopPage,
   expectedTimestampHeaders,
@@ -18,6 +25,7 @@ import {
   resetPageTop,
   verifyDisclosureKeyboard,
   viewports,
+  visibleLearnerText,
 } from "./preview.mjs";
 
 const bodySelector = ".lesson-body.learning-content";
@@ -181,6 +189,7 @@ async function verifyDetails(item, context) {
       ({ revealBy }) => revealBy?.at(-1) === item.ordinal,
     ),
   );
+  if (context.recordFeedback) await context.recordFeedback(card);
   const capture = await captureExpandedDisclosure(
     page,
     card,
@@ -287,6 +296,12 @@ async function captureNarrow(browser, url, unit, rendered, prefix) {
       representations.filter(({ revealBy }) => !revealBy?.length),
     );
     state.reflow = await reflow320(body);
+    if (requiresCentralP27(unit, rendered))
+      state.centralP27 = await captureCentralP27(
+        page,
+        body,
+        prefix + "-320-dark-central-p27.png",
+      );
     const item = interactions.find(
       ({ kind, revealBy }) => kind === "details" && !revealBy?.length,
     );
@@ -490,6 +505,10 @@ export async function capture(
               representations.filter(({ revealBy }) => !revealBy?.length),
             );
             const stem = prefix + "-" + width + "-" + options.colorScheme;
+            const learnerStates =
+              width === 1440 && requiresLearnerText(unit, rendered)
+                ? [{ id: "default", text: await visibleLearnerText(body) }]
+                : null;
             Object.assign(state, await captureTopPage(page, stem + ".png"));
             const resets = [];
             for (const [index, item] of interactions.entries()) {
@@ -503,6 +522,23 @@ export async function capture(
                 route,
                 rendered,
               };
+              if (learnerStates) {
+                assert.equal(
+                  item.kind,
+                  "details",
+                  "Learner text witness requires native disclosure states.",
+                );
+                test.recordFeedback = async (card) => {
+                  learnerStates.push({
+                    id: "details:" + item.ordinal,
+                    text: await visibleLearnerText(
+                      card,
+                      true,
+                      item.revealBy ?? [],
+                    ),
+                  });
+                };
+              }
               let capture;
               if (item.kind === "details")
                 capture = await verifyDetails(item, test);
@@ -594,6 +630,46 @@ export async function capture(
               rendered.pdf = {
                 resource: unit.summaryResource,
                 resourceSha256: unit.pdf.resourceSha256,
+              };
+            }
+            if (learnerStates) {
+              const states = learnerStateBindings(
+                unit,
+                rendered,
+                state,
+                routeIndex,
+              );
+              assert.deepEqual(
+                learnerStates.map(({ id }) => id),
+                states.map(({ id }) => id),
+              );
+              assert.ok(
+                learnerStates.every(({ text }) => /\p{L}|\p{N}/u.test(text)),
+              );
+              const bytes = Buffer.from(
+                JSON.stringify({
+                  limitation: learnerTextLimitation,
+                  states: learnerStates,
+                }) + "\n",
+              );
+              assert.ok(
+                bytes.length <= 256 * 1024,
+                "Learner text witness too large.",
+              );
+              const file = prefix + "-learner.json";
+              await writeFile(file, bytes);
+              rendered.learnerText = {
+                file: basename(file),
+                sha256: sha256(bytes),
+                bytes: bytes.length,
+                route,
+                renderSha256: rendered.sha256,
+                locale,
+                shellLocale,
+                width,
+                height,
+                theme,
+                states,
               };
             }
             state.outcome = "PASS";

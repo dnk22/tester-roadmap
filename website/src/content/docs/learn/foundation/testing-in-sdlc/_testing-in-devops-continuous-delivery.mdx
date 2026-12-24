@@ -181,17 +181,9 @@ Trong **một ví dụ giả định riêng**, hai thay đổi tương đương 
 | Lượt thứ nhất    | 09:00        | 09:45                  | 45 phút |
 | Lượt thứ hai     | 10:10        | 11:00                  | 50 phút |
 
-**Bắt đầu** khi ứng viên đã sẵn sàng và đội yêu cầu lượt kiểm staging. **Kết thúc** khi đội nhận kết quả đầu tiên của lượt staging đã thực thi, gắn đúng bản, dữ liệu và phép kiểm để biết cần làm gì tiếp. Một kết quả không đạt vẫn tính nếu đủ căn cứ. Kiểm nhanh xanh, tin lỗi chuẩn bị staging hoặc báo cáo không gắn được với lượt không kết thúc phép đo này; đội vẫn xử lý các tin đó theo mục đích riêng.
-
-**Thử một thay đổi:** trước hai yêu cầu tương đương tiếp theo, tester Linh phối hợp với vận hành để xác nhận staging và dữ liệu thử đã sẵn sàng. Sau hai lượt, Linh đối chiếu từng khoảng chờ với mốc 45 và 50 phút, giữ nguyên cách ghi mốc, cùng loại thay đổi, điều kiện staging và lượt kiểm bắt buộc. Nếu lượt nào không lấy được kết quả hoặc không còn tương đương, ghi riêng và nêu lý do; đừng ghi 0 phút hoặc bỏ qua không nói. Chưa có số sau thay đổi để kết luận.
-
-Nếu đội còn muốn **giữ kiểm nhanh không chậm đi**, đặt mốc và đo thời gian của kiểm nhanh riêng trên chính các lượt so sánh. Khi mục tiêu có hai điều kiện, giảm thời gian chờ staging không bù cho kiểm nhanh bị chậm hơn mốc đã đặt.
-
-**Một phép đo khác: độ đầy đủ báo cáo.** Trong bốn báo cáo đầu của bốn lỗi staging tương đương A14–A17, chỉ A15 có đủ mã bản, dữ liệu và lượt kiểm lỗi (**1/4**). Tìm thấy Z3 ở chỗ khác không làm báo cáo đầu A17 đầy đủ.
-
-Linh cùng người phát triển và vận hành đề xuất thêm ba trường này vào mẫu báo cáo đầu trước vòng tiếp theo. Xem báo cáo đầu của từng lượt trong bốn lượt lỗi staging tương đương tiếp theo, mục tiêu **4/4 đủ**. Chưa đo lại; nếu mới xem ba báo cáo, hai đủ thì ghi **2/3**, chưa kết luận đạt. Chỉ đếm báo cáo đầu của lượt lỗi cùng phạm vi, không trộn lượt không lỗi. Tỷ lệ đủ báo cáo không đo tốc độ phản hồi, tần suất lỗi hay tổng công sức.
-
-**Giữ đúng mẫu so sánh:** tương tự, khi đo tỷ lệ lượt bị chặn vì thiếu một môi trường, chỉ tính trên các lượt thực sự cần môi trường đó.
+- **Bắt đầu:** khi ứng viên đã sẵn sàng và đội yêu cầu lượt kiểm staging.
+- **Kết thúc:** khi đội nhận kết quả đầu tiên của lượt staging đã thực thi, gắn đúng bản, dữ liệu và phép kiểm để biết cần làm gì tiếp. Một kết quả không đạt vẫn tính nếu đủ căn cứ.
+- **Không kết thúc phép đo:** kiểm nhanh xanh, tin lỗi chuẩn bị staging hoặc báo cáo không gắn được với lượt. Đội vẫn xử lý các tin đó theo mục đích riêng.
 
 **Thử chọn mốc:** lượt giả định khác được yêu cầu lúc **14:00** khi bản sẵn sàng. Lỗi chuẩn bị được báo lúc **14:05**. Đến **14:20**, đội nhận kết quả đã chạy, có đúng mã bản, dữ liệu và lượt staging bắt buộc. Khoảng chờ là bao nhiêu?
 
@@ -202,6 +194,12 @@ Tính đến **14:20**, tức **20 phút**. Tin 14:05 có ích để xử lý st
 
 </details>
 
+### Thử một thay đổi và đo lại
+
+Trước hai yêu cầu tương đương tiếp theo, tester Linh phối hợp với vận hành để xác nhận staging và dữ liệu thử đã sẵn sàng. Sau hai lượt, Linh đối chiếu từng khoảng chờ với mốc 45 và 50 phút, giữ nguyên cách ghi mốc, cùng loại thay đổi, điều kiện staging và lượt kiểm bắt buộc. Nếu lượt nào không lấy được kết quả hoặc không còn tương đương, ghi riêng và nêu lý do; đừng ghi 0 phút hoặc bỏ qua không nói. Chưa có số sau thay đổi để kết luận.
+
+Nếu đội còn muốn **giữ kiểm nhanh không chậm đi**, đặt mốc và đo thời gian của kiểm nhanh riêng trên chính các lượt so sánh. Khi mục tiêu có hai điều kiện, giảm thời gian chờ staging không bù cho kiểm nhanh bị chậm hơn mốc đã đặt.
+
 **Nếu quy trình của đội bạn cũng thường phải đợi dữ liệu thử**, hãy chọn một người chuẩn bị hoặc phối hợp chuẩn bị dữ liệu, rồi nêu mốc sẽ xem lại kết quả.
 
 <details>
@@ -210,6 +208,22 @@ Tính đến **14:20**, tức **20 phút**. Tin 14:05 có ích để xử lý st
 Ví dụ: tester trực cùng người quản lý dữ liệu thử xác nhận bộ dữ liệu trước lượt tương đương tiếp theo. Sau hai yêu cầu tương đương, tester trực xem chênh lệch thời gian nhận kết quả đầu tiên có thể dùng được và ghi các lượt chưa có kết quả. Nêu việc cần đổi và bằng chứng sẽ xem, thay vì kết luận ai làm chậm.
 
 </details>
+
+### Độ đầy đủ báo cáo là một phép đo khác
+
+Trong bốn báo cáo đầu của bốn lỗi staging tương đương A14–A17, chỉ A15 có đủ mã bản, dữ liệu và lượt kiểm lỗi. Tìm thấy Z3 ở chỗ khác không làm báo cáo đầu A17 đầy đủ.
+
+Linh cùng người phát triển và vận hành đề xuất thêm ba trường này vào mẫu báo cáo đầu trước vòng tiếp theo. Xem báo cáo đầu của từng lượt trong bốn lượt lỗi staging tương đương tiếp theo.
+
+| Mốc                      | Đủ / tổng |
+| ------------------------ | --------- |
+| A14–A17 đã xem           | 1/4       |
+| Bốn lượt tiếp (mục tiêu) | 4/4       |
+| Giả sử mới xem 3, đủ 2   | 2/3       |
+
+Chưa đo lại; ví dụ mới xem ba báo cáo chưa thể kết luận đạt mục tiêu 4/4. Chỉ đếm báo cáo đầu của lượt lỗi cùng phạm vi, không trộn lượt không lỗi. Tỷ lệ đủ báo cáo không đo tốc độ phản hồi, tần suất lỗi hay tổng công sức.
+
+**Giữ đúng mẫu so sánh:** tương tự, khi đo tỷ lệ lượt bị chặn vì thiếu một môi trường, chỉ tính trên các lượt thực sự cần môi trường đó.
 
 ## Thử chuyển sang ứng dụng đọc tài liệu
 

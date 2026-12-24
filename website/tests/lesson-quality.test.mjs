@@ -1526,3 +1526,270 @@ test("expanded disclosure capture rejects closed, clipped or wrong-dimension evi
   );
   assert.equal(calls, 1);
 });
+
+test("F02 published learner receipts require exact verified packet bytes and native ancestor states", async () => {
+  const {
+    learnerTextLimitation,
+    matchesArtifact,
+    requiresLearnerText,
+    verifyEvidenceFiles,
+  } = await import("../scripts/content/lesson-quality/artifact.mjs");
+  const { sha256 } =
+    await import("../scripts/content/lesson-quality/scope.mjs");
+  const key = "foundation-f02-example:vi";
+  const png = Buffer.from("89504e470d0a1a0a0000", "hex");
+  const prefix = "foundation-f02-example-vi-0";
+  const proof = (file) => ({ file, sha256: sha256(png) });
+  const full = proof(prefix + "-1440-light.png");
+  const reveal = (i) =>
+    proof(prefix + "-1440-light-interaction-" + i + "-revealed.png");
+  const interactions = [
+    { kind: "details", ordinal: 0, section: "Outer" },
+    { kind: "details", ordinal: 1, section: "Inner", revealBy: [0] },
+  ];
+  const states = [
+    { id: "default", ancestors: [], screenshot: full },
+    { id: "details:0", ancestors: [], screenshot: reveal(0) },
+    { id: "details:1", ancestors: [0], screenshot: reveal(1) },
+  ];
+  const packet = {
+    limitation: learnerTextLimitation,
+    states: [
+      { id: "default", text: "Bảng và câu hỏi" },
+      { id: "details:0", text: "Phản hồi đã mở và câu hỏi nhỏ" },
+      { id: "details:1", text: "Chỉ phản hồi câu hỏi nhỏ" },
+    ],
+  };
+  const bytes = Buffer.from(JSON.stringify(packet));
+  const file = prefix + "-learner.json";
+  const desktop = {
+    width: 1440,
+    height: 900,
+    theme: "light",
+    outcome: "PASS",
+    fullPage: full,
+    interactions: interactions.map((item, i) => ({
+      kind: item.kind,
+      section: item.section,
+      result: "PASS",
+      capture: reveal(i),
+    })),
+  };
+  const rendered = {
+    route: "/learn/f02/example/",
+    sha256: "b".repeat(64),
+    locale: "vi",
+    shellLocale: "vi",
+    interactions,
+    browser: [desktop, { ...desktop, width: 390, height: 844, theme: "dark" }],
+    previewScope: { overview: { status: "published" } },
+    learnerText: {
+      file,
+      sha256: sha256(bytes),
+      bytes: bytes.length,
+      route: "/learn/f02/example/",
+      renderSha256: "b".repeat(64),
+      locale: "vi",
+      shellLocale: "vi",
+      width: 1440,
+      height: 900,
+      theme: "light",
+      states,
+    },
+  };
+  const artifactUnit = {
+    key,
+    mode: "lesson",
+    source: lesson.digest,
+    summary: null,
+    rendered: [rendered],
+  };
+  const scoped = {
+    key,
+    mode: "lesson",
+    lesson: { ...lesson, status: "published" },
+  };
+  const manifest = {
+    sourceHead: "a".repeat(40),
+    product: "c".repeat(64),
+    units: [artifactUnit],
+  };
+  const current = { ...rendered, previewScope: undefined };
+  const reader = (name) => (name === file ? bytes : png);
+  const checked = (candidate, read = reader, actual = current) =>
+    matchesArtifact(
+      verifyEvidenceFiles(candidate, read),
+      scoped,
+      manifest.product,
+      [actual],
+      { candidate: manifest.sourceHead },
+    );
+  assert.equal(requiresLearnerText(scoped, current), true);
+  assert.equal(
+    requiresLearnerText(
+      { ...scoped, lesson: { ...scoped.lesson, status: "draft" } },
+      current,
+    ),
+    false,
+  );
+  assert.equal(
+    requiresLearnerText(scoped, { ...current, shellLocale: "en" }),
+    false,
+  );
+  assert.equal(checked(manifest), true);
+  assert.equal(
+    checked(manifest, reader, { ...current, learnerText: {} }),
+    false,
+  );
+  for (const change of [
+    (m, r) => (r.learnerText = {}),
+    (m, r) => delete r.learnerText,
+    (m, r) => (r.learnerText.extra = "reviewer"),
+    (m, r) => (r.learnerText.file = "other-learner.json"),
+    (m, r) => (r.learnerText.sha256 = "d".repeat(64)),
+    (m, r) => r.learnerText.bytes++,
+    (m, r) => (r.learnerText.route = "/other/"),
+    (m, r) => (r.learnerText.renderSha256 = "d".repeat(64)),
+    (m, r) => (r.learnerText.states[2].ancestors = []),
+    (m, r) => (r.learnerText.states[1].screenshot = full),
+    (m, r) => r.learnerText.states.reverse(),
+    (m, r) => (m.product = "d".repeat(64)),
+    (m, r) => (m.sourceHead = "e".repeat(40)),
+  ]) {
+    const copy = structuredClone(manifest);
+    change(copy, copy.units[0].rendered[0]);
+    assert.equal(checked(copy), false);
+  }
+  assert.equal(
+    checked(manifest, (name) =>
+      name === file ? Buffer.from("wrong bytes") : png,
+    ),
+    false,
+  );
+  assert.equal(
+    checked(manifest, (name) =>
+      name === reveal(1).file ? Buffer.alloc(0) : reader(name),
+    ),
+    false,
+  );
+  for (const bad of [
+    { ...packet, reviewer: "forbidden extra metadata" },
+    {
+      ...packet,
+      states: [
+        { ...packet.states[0], text: "Replaced but valid-shaped text" },
+        ...packet.states.slice(1),
+      ],
+    },
+    {
+      ...packet,
+      states: [packet.states[0], packet.states[2], packet.states[1]],
+    },
+    {
+      ...packet,
+      states: [{ ...packet.states[0], text: "" }, ...packet.states.slice(1)],
+    },
+  ]) {
+    const copy = structuredClone(manifest),
+      r = copy.units[0].rendered[0];
+    const payload = Buffer.from(JSON.stringify(bad));
+    r.learnerText.sha256 = sha256(payload);
+    r.learnerText.bytes = payload.length;
+    assert.equal(
+      checked(copy, (name) => (name === file ? payload : png)),
+      false,
+    );
+  }
+});
+
+test("central P27 witness rejects split header words, wrong rows, clipping and mismatched PNG dimensions", async () => {
+  const { centralP27Headers, validCentralP27, verifyEvidenceFiles } =
+    await import("../scripts/content/lesson-quality/artifact.mjs");
+  const { sha256 } =
+    await import("../scripts/content/lesson-quality/scope.mjs");
+  const strings = [
+    centralP27Headers,
+    [
+      "Lượt 1: Màn nhận hàng có hiển thị đúng phiếu, số lượng và số tiền không?",
+      "Đặc tả hiển thị của Shop và bản ghi thử đã biết",
+    ],
+    [
+      "Lượt 2: Nhân viên có tìm và kiểm được phiếu khi làm việc tại quầy, không phải tra riêng hệ thống tài chính không?",
+      "Tiêu chí làm việc tại quầy đã thống nhất, thử trong điều kiện đại diện",
+    ],
+  ];
+  const rows = strings.map((row, i) =>
+    row.map((text) => ({
+      type: i ? "td" : "th",
+      text,
+      clientWidth: 140,
+      scrollWidth: 140,
+      fontSize: 13,
+      contained: true,
+      words: text
+        .split(" ")
+        .map((text) => ({ text, fragments: 1, contained: true })),
+    })),
+  );
+  const file = "foundation-f02-test-levels-vi-0-320-dark-central-p27.png";
+  const clip = { x: 16, y: 1500, width: 288, height: 260 };
+  const png = Buffer.alloc(24);
+  Buffer.from("89504e470d0a1a0a", "hex").copy(png);
+  png.write("IHDR", 12);
+  png.writeUInt32BE(clip.width, 16);
+  png.writeUInt32BE(clip.height, 20);
+  const witness = {
+    viewport: 320,
+    left: 16,
+    right: 304,
+    documentWidth: 320,
+    rows,
+    capture: { file, sha256: sha256(png), clip },
+  };
+  assert.equal(validCentralP27(witness), true);
+  const rendered = {
+    locale: "vi",
+    shellLocale: "en",
+    previewScope: { overview: { status: "published" } },
+    preview320: { centralP27: witness },
+    browser: [],
+  };
+  const manifest = {
+    units: [
+      {
+        key: "foundation-f02-test-levels:vi",
+        mode: "lesson",
+        rendered: [rendered],
+      },
+    ],
+  };
+  assert.equal(
+    verifyEvidenceFiles(manifest, () => png).verifiedFiles[file],
+    sha256(png),
+  );
+  for (const change of [
+    (w) => (w.rows[0][0].words[0].fragments = 2),
+    (w) => (w.rows[1][1].scrollWidth = 200),
+    (w) => (w.rows[2][0].words[0].contained = false),
+    (w) => (w.rows[2][0].text = "wrong row"),
+    (w) => (w.right = 330),
+    (w) => (w.capture.clip.width = 287),
+    (w) => (w.capture.file = "wrong.png"),
+  ]) {
+    const copy = structuredClone(manifest);
+    change(copy.units[0].rendered[0].preview320.centralP27);
+    assert.equal(
+      verifyEvidenceFiles(copy, () => png).verifiedFiles[file],
+      undefined,
+    );
+  }
+  const wrong = Buffer.from(png);
+  wrong.writeUInt32BE(clip.height - 1, 20);
+  const copy = structuredClone(manifest);
+  copy.units[0].rendered[0].preview320.centralP27.capture.sha256 =
+    sha256(wrong);
+  assert.equal(
+    verifyEvidenceFiles(copy, () => wrong).verifiedFiles[file],
+    undefined,
+  );
+});
