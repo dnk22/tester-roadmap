@@ -17,6 +17,7 @@ import {
   seedCanonicalFixture,
 } from "../canonical-site/catalog.mjs";
 import { createStaticFixture } from "../staticBuildFixture.mjs";
+import { readQuizPngAnchor } from "./quiz-preview-png.mjs";
 
 const fixture = await createStaticFixture("cp-quality-journey");
 const draftOverview = "/learn/sample-topic/draft-preview/";
@@ -174,7 +175,9 @@ status: draft
 <p>Yêu cầu bị từ chối.</p>
 </div></details>
 
-<details><summary>Xem cách đặt lại dữ liệu</summary><p>Tạo lượt khác với đúng một chỗ đã giữ trước khi thử.</p></details>`,
+<div aria-hidden="true" style="min-height:1000px"></div>
+
+<details><summary>Xem cách đặt lại dữ liệu</summary><div style="min-height:1100px"><p>Tạo lượt khác với đúng một chỗ đã giữ trước khi thử.</p></div><div style="height:28px;background:#11df8c;margin:0">Dấu cuối của fixture</div></details>`,
   );
   // A real canonical Summary exercises the existing lazy PDF download.
   for (const [unit, slug] of [
@@ -366,6 +369,30 @@ version: 1
         ],
       );
     }
+    for (const { browser } of narrowPreview.rendered)
+      for (const state of browser) {
+        assert.equal(state.outcome, "PASS", state.error);
+        const tall = state.interactions[1].capture;
+        assert.ok(
+          tall.clip.y > state.height && tall.clip.height > state.height,
+        );
+        const png = await readFile(join(output, tall.file));
+        const { width, height, pixels } = readQuizPngAnchor(png, {
+          x: Math.floor(tall.clip.width * 0.8),
+          y: tall.clip.height - 100,
+          width: 4,
+          height: 100,
+        });
+        assert.equal(width, tall.clip.width);
+        assert.equal(height, tall.clip.height);
+        let markerPixels = 0;
+        for (let index = 0; index < pixels.length; index += 4)
+          if (pixels.readUInt32BE(index) === 0x11df8cff) markerPixels++;
+        assert.ok(
+          markerPixels >= 64,
+          "The bottom marker must actually be painted in the captured disclosure.",
+        );
+      }
     assert.equal(report.overviews.length, 2);
     for (const { browser } of report.overviews) {
       assert.equal(browser.length, 2);

@@ -7,6 +7,7 @@ import { representationSelectors } from "./inspect.mjs";
 import { t } from "../../../src/i18n/messages.ts";
 import {
   captureOverview,
+  captureExpandedDisclosure,
   captureTopPage,
   expectedTimestampHeaders,
   measureReflow,
@@ -180,12 +181,15 @@ async function verifyDetails(item, context) {
       ({ revealBy }) => revealBy?.at(-1) === item.ordinal,
     ),
   );
-  const screenshot = stem + "-revealed.png";
-  await card.screenshot({ path: screenshot });
+  const capture = await captureExpandedDisclosure(
+    page,
+    card,
+    stem + "-revealed.png",
+  );
   if (mobile) await summary.tap();
   else await page.keyboard.press("Space");
   assert.equal(await card.getAttribute("open"), null);
-  return proof(screenshot);
+  return capture;
 }
 
 async function verifyIsland(item, context) {

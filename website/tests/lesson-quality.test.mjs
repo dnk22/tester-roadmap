@@ -7,6 +7,7 @@ import {
 } from "../scripts/content/lesson-quality/evidence.mjs";
 import { inspectLesson } from "../scripts/content/lesson-quality/inspect.mjs";
 import {
+  captureExpandedDisclosure,
   expectedTimestampHeaders,
   resetPageTop,
 } from "../scripts/content/lesson-quality/preview.mjs";
@@ -1452,4 +1453,76 @@ Inline time **14:38** differs from the label below.
     ),
     [{ token: "14:37", label: "14:37 · Separate attempt" }],
   );
+});
+
+test("expanded disclosure capture rejects closed, clipped or wrong-dimension evidence", async () => {
+  const rect = { x: 16, y: 1200, width: 358, height: 1024 };
+  const actual = {
+    rect,
+    open: true,
+    positive: true,
+    documentWidth: 390,
+    documentHeight: 2400,
+  };
+  let calls = 0;
+  const page = {
+    evaluate: async () => ({
+      beforeY: 1500,
+      x: 0,
+      y: 0,
+      headerTop: 0,
+      headerHeight: 64,
+    }),
+    screenshot: async ({ fullPage, clip, scale }) => {
+      calls++;
+      assert.equal(fullPage, true);
+      assert.deepEqual(clip, rect);
+      assert.equal(scale, "css");
+      const png = Buffer.alloc(24);
+      Buffer.from("89504e470d0a1a0a", "hex").copy(png);
+      png.write("IHDR", 12);
+      png.writeUInt32BE(rect.width, 16);
+      png.writeUInt32BE(rect.height - 1, 20);
+      return png;
+    },
+  };
+  const card = (data) => ({ evaluate: async () => data });
+  await assert.rejects(
+    captureExpandedDisclosure(
+      page,
+      card({ ...actual, open: false }),
+      "unused.png",
+    ),
+    /actual open disclosure/u,
+  );
+  await assert.rejects(
+    captureExpandedDisclosure(
+      page,
+      card({ ...actual, positive: false }),
+      "unused.png",
+    ),
+    /bounds/u,
+  );
+  await assert.rejects(
+    captureExpandedDisclosure(
+      page,
+      card({ ...actual, documentHeight: 2000 }),
+      "unused.png",
+    ),
+    /bounds/u,
+  );
+  await assert.rejects(
+    captureExpandedDisclosure(
+      page,
+      card({ ...actual, rect: { ...rect, x: -1 } }),
+      "unused.png",
+    ),
+    /bounds/u,
+  );
+  assert.equal(calls, 0);
+  await assert.rejects(
+    captureExpandedDisclosure(page, card(actual), "unused.png"),
+    /PNG dimensions/u,
+  );
+  assert.equal(calls, 1);
 });

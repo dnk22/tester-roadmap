@@ -44,6 +44,70 @@ export async function captureTopPage(page, path) {
   return { fullPage: await proof(path), top };
 }
 
+export async function captureExpandedDisclosure(page, card, path) {
+  await resetPageTop(page);
+  const { rect, documentWidth, documentHeight, open, positive } =
+    await card.evaluate((element) => {
+      const { left, top, right, bottom, width, height } =
+        element.getBoundingClientRect();
+      const x = Math.floor(left + window.scrollX);
+      const y = Math.floor(top + window.scrollY);
+      return {
+        open: element.localName === "details" && element.open,
+        positive: width > 0 && height > 0,
+        rect: {
+          x,
+          y,
+          width: Math.ceil(right + window.scrollX) - x,
+          height: Math.ceil(bottom + window.scrollY) - y,
+        },
+        documentWidth: Math.max(
+          document.documentElement.scrollWidth,
+          document.documentElement.offsetWidth,
+          document.documentElement.clientWidth,
+          document.body.scrollWidth,
+          document.body.offsetWidth,
+          document.body.clientWidth,
+        ),
+        documentHeight: Math.max(
+          document.documentElement.scrollHeight,
+          document.documentElement.offsetHeight,
+          document.documentElement.clientHeight,
+          document.body.scrollHeight,
+          document.body.offsetHeight,
+          document.body.clientHeight,
+        ),
+      };
+    });
+  assert.ok(open, "Capture requires the actual open disclosure.");
+  assert.ok(
+    positive &&
+      Object.values(rect).every(Number.isSafeInteger) &&
+      rect.x >= 0 &&
+      rect.y >= 0 &&
+      rect.width > 0 &&
+      rect.height > 0 &&
+      rect.x + rect.width <= documentWidth &&
+      rect.y + rect.height <= documentHeight,
+    "Disclosure capture bounds must fit the full document.",
+  );
+  const png = await page.screenshot({
+    path,
+    fullPage: true,
+    clip: rect,
+    scale: "css",
+  });
+  assert.ok(
+    png.length >= 24 &&
+      png.subarray(0, 8).toString("hex") === "89504e470d0a1a0a" &&
+      png.toString("ascii", 12, 16) === "IHDR" &&
+      png.readUInt32BE(16) === rect.width &&
+      png.readUInt32BE(20) === rect.height,
+    "Disclosure PNG dimensions must match its full document bounds.",
+  );
+  return { ...(await proof(path)), clip: rect };
+}
+
 export async function isolate(context, url) {
   await context.route("**/*", (route) =>
     route

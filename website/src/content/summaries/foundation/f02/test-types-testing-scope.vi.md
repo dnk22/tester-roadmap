@@ -35,7 +35,7 @@ Ví dụ khác: đo riêng hiệu năng bộ tạo PDF ở cấp thành phần, 
 
 ## Hành trình và dữ liệu nói những điều khác nhau
 
-Kiểm **đầu cuối (E2E)** đi qua các phần tích hợp đến kết quả cuối của một hành trình, với môi trường đại diện ở phần cần kiểm và ranh giới, phần giả lập được nói rõ. Ví dụ: **Gửi → xét điểm danh → tạo PDF → tải và đối chiếu PDF trong Lịch sử**. UI hoặc API có thể khởi động; chỉ gửi một yêu cầu mà không đối chiếu kết quả cuối chưa đủ. E2E không phải cấp độ mới hay đồng nghĩa nghiệm thu.
+Kiểm **đầu cuối (E2E)** đi qua các phần tích hợp đến kết quả cuối của một hành trình, với môi trường đại diện ở phần cần kiểm và ranh giới, phần giả lập được nói rõ. Ví dụ: **Gửi, xét điểm danh, tạo PDF, rồi tải và đối chiếu PDF trong Lịch sử**. UI hoặc API có thể khởi động; chỉ gửi một yêu cầu mà không đối chiếu kết quả cuối chưa đủ. E2E không phải cấp độ mới hay đồng nghĩa nghiệm thu.
 
 Đầu vào đủ điều kiện đi theo **luồng hợp lệ điển hình (happy path)**. Với **kiểm tình huống không hợp lệ (negative testing)**, đầu vào cố ý không thỏa quy tắc. Trong CF-42, người chưa xác minh nhận đúng thông báo từ chối; Lịch sử bắt đầu và kết thúc với 0 chứng chỉ. Đây là ca negative **đạt** về chức năng trong phạm vi đã nhìn thấy, không phải bằng chứng về đường cấp và tải thành công.
 
