@@ -72,6 +72,8 @@ Nhân viên kho cần tải bảng số lượng đã kiểm đếm ở khu A. *
 
 EX-02 là một <Term term="quality gate" gloss="điều kiện bắt buộc để đi tiếp" locale="vi" />. Tự ghi ra tập dòng đúng, điểm khác giữa mong đợi và quan sát, rồi chọn **cho A17 đi tiếp hoặc giữ A17 lại**. Nếu cần kiểm lại, hãy nêu mã bản chạy, mã dữ liệu và lượt kiểm bạn muốn lấy.
 
+**Giả định một lượt riêng với A17 không đổi:** kiểm nhanh khi tích hợp vẫn qua 18/18. Trên staging, khâu chuẩn bị Z3 báo lỗi và dừng trước EX-02, không có tệp xuất. Hãy viết **một câu bàn giao cho đội**: nêu phạm vi của 18/18, tình trạng chuẩn bị dữ liệu và EX-02, cùng bằng chứng cần lấy tiếp.
+
 <details>
 <summary>Đối chiếu quyết định từ hai kết quả</summary>
 
@@ -82,6 +84,10 @@ EX-02 là một <Term term="quality gate" gloss="điều kiện bắt buộc đ�
 Lượt nhỏ đưa `0042` thẳng vào phần ghi tệp nên có thể giữ nguyên số 0 đầu mã mà không chạm tới bước chọn dòng trong dữ liệu nhiều dòng. Z3 đã được xác nhận có A4, nhưng chưa biết vì sao A17 thiếu dòng đó trong tệp. Không kết luận kho dữ liệu hay phần ghi tệp bị hỏng từ một quan sát.
 
 Để đội khác tái lập, gửi **A17 / Z3 / EX-02**, quy tắc xuất, tập mong đợi và tập thực tế. Thông báo “tệp xuất lỗi” hoặc ảnh đèn xanh sẽ không đủ để người khác biết bạn vừa so sánh điều gì.
+
+**Với lượt giả định riêng:** bước chuẩn bị Z3 không đạt (FAIL), nhưng EX-02 chưa chạy (NOT_RUN) vì chưa có tệp để đối chiếu. Không đổi kết quả EX-02 không đạt ở lượt đầu, cũng không gán sai khác thiếu dòng cho lượt giả định.
+
+**Một câu bàn giao có thể dùng:** “A17: 18/18 lượt kiểm nhanh qua, không thay cho EX-02; chuẩn bị Z3 không đạt, EX-02 chưa chạy và chưa có tệp; cần khôi phục, xác nhận Z3 trên staging rồi chạy lại EX-02 trên đúng A17 nếu mã không đổi, đối chiếu tập dòng tệp thực với mong đợi.”
 
 </details>
 

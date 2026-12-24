@@ -154,6 +154,32 @@ Cả hai phép kiểm AR-22 **chưa chạy**. Cần giữ riêng cách kiểm v�
 
 Tệp lưu xuất hiện mới là bằng chứng có tệp, chưa phải bằng chứng tra được hoặc khôi phục được. Bài này không đặt thời hạn lưu chung; dùng yêu cầu áp dụng của hệ đang xét.
 
+### Tự chọn hai dòng bằng chứng
+
+Một trung tâm sinh hoạt cộng đồng giả định chuyển dữ liệu từ sổ điện tử theo dõi việc mượn thiết bị sang hệ mới. Trong dữ liệu nguồn, phiếu mượn thử **QD-37** (mã duy nhất) ghi máy chiếu **MC-08**, trạng thái **Đang mượn**. Quầy cho mượn dựa vào trạng thái này khi xử lý việc cho mượn thiết bị.
+
+Theo kế hoạch diễn tập, sổ cũ sẽ ngừng hoạt động sau khi chuyển. Nhân viên kiểm kê có quyền vẫn cần tra được QD-37 trong kho lưu sau đó. Chương trình sao chép chỉ báo **Đã nhập xong**; chưa đối chiếu độc lập dữ liệu ở nơi nhận, cũng chưa tra kho sau khi ngừng sổ cũ.
+
+Trước khi mở phần đối chiếu, hãy tự viết hai dòng kiểm đề xuất, một cho việc chuyển dữ liệu, một cho việc tra hồ sơ sau khi ngừng sổ. Mỗi dòng nêu **kiểm ở đâu, bằng cách nào và mong thấy gì**.
+
+Vì sao phạm vi kiểm khác với việc chỉ sửa một lỗi chính tả trên trang Giới thiệu tách biệt, không liên quan phiếu mượn? Từ thông báo hiện có, điều gì chưa thể kết luận?
+
+<details>
+<summary>Mở phần đối chiếu</summary>
+
+**Hai dòng kiểm đề xuất:**
+
+- **Chuyển dữ liệu:** theo mã QD-37, đối chiếu bản ghi nguồn với nơi nhận. Có thể tra trực tiếp hoặc xem bản xuất từ nơi nhận theo định danh. Mong có đúng một bản ghi QD-37, đúng máy chiếu MC-08 và trạng thái Đang mượn, không có bản trùng QD-37.
+- **Tra sau khi ngừng:** trong diễn tập, ngừng sổ cũ rồi để nhân viên kiểm kê có đúng quyền tìm và đọc QD-37 qua chức năng tra cứu của kho lưu. Mong tìm và đọc được đúng phiếu QD-37, với mã thiết bị MC-08 và trạng thái Đang mượn.
+
+**Phạm vi:** trạng thái sai có thể khiến quầy tưởng MC-08 còn rảnh và xử lý lượt mượn sai. Vì vậy, ngoài đối chiếu dữ liệu, phạm vi cần kiểm cách quầy dùng trạng thái và việc tra hồ sơ sau khi ngừng sổ. Với lỗi chính tả tách biệt như đã nêu, kiểm cục bộ chữ hiển thị đã sửa là tương xứng.
+
+**Giới hạn bằng chứng:** thông báo Đã nhập xong hay phép đếm đủ bản ghi không thay cho đối chiếu từng bản ghi. Có tệp lưu hoặc tra được trước khi ngừng cũng không chứng minh tra được sau khi ngừng.
+
+Hiện chỉ quan sát được thông báo của chương trình sao chép. Hai phép kiểm đề xuất đều **Chưa chạy (NOT_RUN)**, nên chưa thể kết luận dữ liệu chuyển đúng hay nhân viên còn tra được sau khi ngừng sổ. Tình huống không nêu yêu cầu khôi phục; không tự giả định có yêu cầu đó. Dù hai phép kiểm sau này đạt, kết luận vẫn chỉ giới hạn ở phạm vi đã kiểm.
+
+</details>
+
 Nếu cùng một thay đổi vừa chuyển nơi lưu vừa tắt hệ cũ, hãy ghi hai dòng bằng chứng:
 
 - **Chuyển nơi lưu:** đã giữ đúng dữ liệu nào ở nơi mới?

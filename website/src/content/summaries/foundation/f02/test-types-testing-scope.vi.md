@@ -19,12 +19,14 @@ Trong cổng chứng chỉ giả lập CaseFlow, người đã xác minh điểm
 | Chứng chỉ | Một PDF đúng, tải được từ Lịch sử                | Đúng một tệp, đúng nội dung và tải được: đạt về chức năng |
 | Thời gian | Tối đa 3,0 giây, một người dùng ở môi trường thử | 3,2 giây: không đạt ngưỡng, vượt 0,2 giây                 |
 
-Đồng hồ tính từ khi kích hoạt Gửi đến lúc nút Tải xuống khả dụng cho chứng chỉ mới, không tính lúc tải xong tệp. Một lượt không nói được về tải đồng thời, độ ổn định hay nguyên nhân chậm. Những thuộc tính khác cũng cần bằng chứng riêng: hỗ trợ trình duyệt (tương thích), tìm được mục cần dùng (dễ sử dụng), kết quả ổn định khi lặp (tin cậy), chặn xem tệp trái quyền (bảo mật), hoàn tất bằng bàn phím (khả năng tiếp cận). Một ca bàn phím đạt không chứng minh toàn cổng đạt WCAG. Khả năng bảo trì, linh hoạt và an toàn có thể quan trọng ở hệ thống khác.
+Đồng hồ tính từ khi kích hoạt Gửi đến lúc nút Tải xuống khả dụng cho chứng chỉ mới, không tính lúc tải xong tệp. Một lượt không nói được về tải đồng thời, độ ổn định hay nguyên nhân chậm.
+
+Các thuộc tính khác cần bằng chứng riêng: hỗ trợ trình duyệt (tương thích), tìm được mục cần dùng (dễ sử dụng), kết quả ổn định khi lặp và khả năng duy trì hoặc khôi phục trạng thái đúng theo yêu cầu khi có gián đoạn đã xác định (tin cậy), chặn xem tệp trái quyền (bảo mật), hoàn tất bằng bàn phím (khả năng tiếp cận). Một ca bàn phím đạt không chứng minh toàn cổng đạt WCAG. Khả năng bảo trì, linh hoạt và an toàn có thể quan trọng ở hệ khác.
 
 ## Gọi tên ca kiểm theo nhiều chiều
 
 - **Cấp độ** dựa vào đối tượng và mục đích tổ chức kiểm thử. CF-41 kiểm cả cổng trong ranh giới thử, nên ở cấp hệ thống.
-- **Loại kiểm thử** có thể nói về mục đích chất lượng hoặc căn cứ chọn ca. CF-41 dùng yêu cầu, không dùng cấu trúc bên trong để chọn ca: **hộp đen**. Nếu tách bộ kết xuất PDF rồi cố ý chọn dữ liệu không có mẫu riêng nhằm đi qua nhánh mẫu mặc định, đó là **hộp trắng**, ở cấp thành phần, vẫn nhằm kiểm một kết quả chức năng. Ca nhánh mặc định này chưa chạy.
+- **Loại kiểm thử** có thể nói về mục đích chất lượng hoặc căn cứ chọn ca. CF-41 chọn theo yêu cầu, không dựa vào cấu trúc bên trong: **hộp đen**. Nếu tách bộ kết xuất PDF rồi cố ý chọn dữ liệu không có mẫu riêng để đi qua nhánh mẫu mặc định, đó là **hộp trắng** ở cấp thành phần, vẫn nhằm kiểm một kết quả chức năng. Ca nhánh mặc định chưa chạy.
 - **Kỹ thuật** là cách cụ thể lấy ca và dữ liệu từ căn cứ. **Phạm vi** ghi đường đi, dữ liệu, phần bao gồm và phần loại ra. **Cách thực thi** cho biết người hay chương trình chạy ca. Tự động hóa CF-41 hoặc xem nhật ký sau khi thử không tự biến nó thành hộp trắng.
 
 Bốn loại CTFL nêu (chức năng, phi chức năng, hộp đen, hộp trắng) không phải danh sách đầy đủ. Cả bốn đều có thể áp dụng ở từng cấp độ với trọng tâm khác nhau. Hộp đen chủ yếu đối chiếu hành vi với đặc tả; hộp trắng chủ yếu đánh giá cấu trúc đã được bao phủ tới mức đặt ra chưa. PDF đúng không chứng minh nhánh mặc định đã chạy, và bao phủ nhánh cũng không bảo đảm PDF đúng mọi yêu cầu.
