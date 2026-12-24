@@ -6,4 +6,4 @@ Product scope and approved module blueprints, not project-wide rules or task sta
 - [Newbie and Foundation roadmap / detailed module blueprints](foundational-knowledge.md)
 - [Reference frameworks](reference-frameworks.md)
 
-Shared authoring rules belong to [Content Production](../docs/content-production/README.md). Module work products (research, instructional handoff, review and execution evidence) belong under [execution](../execution/README.md), not here.
+When preparing a module task, fill the per-lesson brief in its existing blueprint per [Module Delivery §1](../docs/delivery/module-delivery.md#1-module-admission-and-practice-autonomy), not a separate form. Shared authoring rules belong to [Content Production](../docs/content-production/README.md). Module work products (research, instructional handoff, review and execution evidence) belong under [execution](../execution/README.md), not here.
