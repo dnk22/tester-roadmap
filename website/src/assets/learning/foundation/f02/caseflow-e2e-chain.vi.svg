@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="420" viewBox="0 0 296 420" role="img" aria-labelledby="title desc" xml:lang="vi">
+  <title id="title">Đường đi CF-41 từ yêu cầu đến đối chiếu chứng chỉ</title>
+  <desc id="desc">Trong cổng thử CaseFlow, A gửi yêu cầu, hệ thống xét điểm danh đã xác minh, tạo PDF, rồi tester tải và đối chiếu PDF tại Lịch sử. Không có tích hợp bên ngoài trong phạm vi sơ đồ.</desc>
+  <rect x="1" y="1" width="294" height="418" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <g fill="#fff" stroke="#64748b" stroke-width="1.5">
+    <rect x="14" y="67" width="268" height="68" rx="10"/>
+    <rect x="14" y="157" width="268" height="68" rx="10"/>
+    <rect x="14" y="247" width="268" height="68" rx="10"/>
+    <rect x="14" y="337" width="268" height="68" rx="10"/>
+  </g>
+  <g fill="none" stroke="#9a3412" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M37 138v15m-5-5 5 5 5-5"/>
+    <path d="M37 228v15m-5-5 5 5 5-5"/>
+    <path d="M37 318v15m-5-5 5 5 5-5"/>
+  </g>
+  <g fill="#9a3412" aria-hidden="true">
+    <circle cx="37" cy="101" r="12"/>
+    <circle cx="37" cy="191" r="12"/>
+    <circle cx="37" cy="281" r="12"/>
+    <circle cx="37" cy="371" r="12"/>
+  </g>
+  <g font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1e293b">
+    <text id="heading" x="14" y="29" font-size="17" font-weight="700">CF-41 · Đường kiểm chức năng</text>
+    <text id="scope" x="14" y="52" fill="#596a80">CaseFlow · CF-r17 (mô phỏng)</text>
+    <g fill="#fff" font-weight="700" text-anchor="middle">
+      <text id="n1" x="37" y="107">1</text>
+      <text id="n2" x="37" y="197">2</text>
+      <text id="n3" x="37" y="287">3</text>
+      <text id="n4" x="37" y="377">4</text>
+    </g>
+    <g font-size="20" font-weight="700">
+      <text id="step1" x="60" y="95">Gửi yêu cầu</text>
+      <text id="step2" x="60" y="185">Xét điểm danh</text>
+      <text id="step3" x="60" y="268">Tạo PDF</text>
+      <text id="step4" x="60" y="365">Lịch sử</text>
+    </g>
+    <text id="action1" x="60" y="118">Học viên A kích hoạt Gửi</text>
+    <text id="action2" x="60" y="208">A đã xác minh</text>
+    <text id="action3" x="60" y="289">Chứng chỉ của lần</text>
+    <text id="action3b" x="60" y="307">yêu cầu này</text>
+    <text id="action4" x="60" y="388">Tải và đối chiếu PDF</text>
+  </g>
+</svg>

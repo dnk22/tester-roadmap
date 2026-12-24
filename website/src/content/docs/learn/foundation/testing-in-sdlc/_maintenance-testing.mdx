@@ -128,18 +128,38 @@ Với cổng này, ưu tiên bằng chứng Paid và báo cáo, rồi chọn lư
 
 ## Chuyển bản ghi và tắt hệ cũ cần hai cách đối chiếu
 
-**Khi chuyển dữ liệu: so bản ghi theo định danh.** Bản chụp dữ liệu thử có hai mục, cần giữ đúng từng mục ở nơi mới:
+### Chuyển dữ liệu: so bản ghi theo định danh
+
+Bản chụp dữ liệu thử có hai mục, cần giữ đúng từng mục ở nơi mới:
 
 - **A11:** trước chuyển là Paid, **115.000 ₫**; sau chuyển mong đúng A11, đúng trạng thái và số tiền này.
 - **A12:** trước chuyển là Refunded (đã hoàn tiền), **74.000 ₫**; sau chuyển mong đúng A12, đúng trạng thái và số tiền này.
 
-Hai mục có tổng **189.000 ₫**. Nếu trạng thái của A11 và A12 bị gắn nhầm cho nhau, số dòng và tổng tiền vẫn đúng nhưng dữ liệu theo đơn sai. Đây là cách thấy điểm mù của phép đếm, **không phải kết quả đã quan sát**; lượt chuyển chưa chạy. Dùng đúng quy tắc nhận diện hồ sơ ở hệ đó: nếu một mã chỉ duy nhất trong từng nhóm, phải giữ cả nhóm lẫn mã khi so. Kiểm thiếu, trùng hoặc sai giá trị theo định danh; nếu công việc cần dùng dữ liệu mới, thêm một lượt sử dụng phù hợp thay vì chỉ đọc bản ghi.
+**Vì sao không chỉ đếm và cộng tiền?** Hai mục có tổng **189.000 ₫**. Nếu trạng thái của A11 và A12 bị gắn nhầm cho nhau, số dòng và tổng tiền vẫn đúng nhưng dữ liệu theo đơn sai. Đây là cách thấy điểm mù của phép đếm, **không phải kết quả đã quan sát**; lượt chuyển chưa chạy.
 
-**Khi ngừng dịch vụ: thử công việc vẫn phải làm sau khi tắt.** Giả sử dịch vụ xuất dữ liệu cũ sẽ dừng, còn hồ sơ thử **AR-22** phải lưu theo kế hoạch. Trong diễn tập, sau khi tắt dịch vụ cũ, người có đúng quyền cần tìm và đọc đúng AR-22 cùng các trường đã chốt qua kho lưu. Nếu kế hoạch còn yêu cầu khôi phục, diễn tập khôi phục trong môi trường riêng, rồi đối chiếu dữ liệu phục hồi với mẫu đã biết và xem có dùng được theo yêu cầu không.
+Khi đối chiếu ở nơi mới, chú ý:
 
-Cả hai phép kiểm AR-22 **chưa chạy**. Tệp lưu xuất hiện mới là bằng chứng có tệp, chưa phải bằng chứng tra được hoặc khôi phục được. Nếu đã thử tìm đúng cách nhưng không thấy AR-22, ghi Không đạt cho phép tra cứu; nếu chưa thử khôi phục, giữ riêng trạng thái Chưa chạy. Bài này không đặt thời hạn lưu chung; dùng yêu cầu áp dụng của hệ đang xét.
+- **Định danh:** dùng đúng quy tắc nhận diện hồ sơ ở hệ đó. Nếu một mã chỉ duy nhất trong từng nhóm, phải giữ cả nhóm lẫn mã khi so.
+- **Bản ghi:** kiểm thiếu, trùng hoặc sai giá trị theo định danh.
+- **Khả năng sử dụng:** nếu công việc cần dùng dữ liệu mới, thêm một lượt sử dụng phù hợp thay vì chỉ đọc bản ghi.
 
-Nếu cùng một thay đổi vừa chuyển nơi lưu vừa tắt hệ cũ, hãy ghi hai dòng bằng chứng. Dòng đầu trả lời **đã giữ đúng dữ liệu nào ở nơi mới**. Dòng thứ hai trả lời **ai còn dùng được dữ liệu nào sau khi tắt**. Không dùng kết quả của một dòng để điền cho dòng còn lại.
+### Ngừng dịch vụ: thử công việc còn phải làm sau khi tắt
+
+Giả sử dịch vụ xuất dữ liệu cũ sẽ dừng, còn hồ sơ thử **AR-22** phải lưu theo kế hoạch.
+
+Cả hai phép kiểm AR-22 **chưa chạy**. Cần giữ riêng cách kiểm và kết quả của từng phép:
+
+- **Tra cứu:** trong diễn tập, sau khi tắt dịch vụ cũ, người có đúng quyền cần tìm và đọc đúng AR-22 cùng các trường đã chốt qua kho lưu. Nếu đã thử tìm đúng cách nhưng không thấy AR-22, ghi **Không đạt** cho phép tra cứu.
+- **Khôi phục (nếu kế hoạch còn yêu cầu):** diễn tập khôi phục trong môi trường riêng, rồi đối chiếu dữ liệu phục hồi với mẫu đã biết và xem có dùng được theo yêu cầu không. Nếu chưa thử khôi phục, giữ riêng trạng thái **Chưa chạy**.
+
+Tệp lưu xuất hiện mới là bằng chứng có tệp, chưa phải bằng chứng tra được hoặc khôi phục được. Bài này không đặt thời hạn lưu chung; dùng yêu cầu áp dụng của hệ đang xét.
+
+Nếu cùng một thay đổi vừa chuyển nơi lưu vừa tắt hệ cũ, hãy ghi hai dòng bằng chứng:
+
+- **Chuyển nơi lưu:** đã giữ đúng dữ liệu nào ở nơi mới?
+- **Tắt hệ cũ:** ai còn dùng được dữ liệu nào sau khi tắt?
+
+Không dùng kết quả của một dòng để điền cho dòng còn lại.
 
 <LearningBlock kind="takeaways" locale="vi" id="f02-07-takeaways">
 

@@ -8,38 +8,32 @@ locale: "vi"
 version: 1
 ---
 
-## Tách hai mục đích kiểm
+## Lỗi cũ và hành vi cần giữ là hai câu hỏi
 
-**Confirmation testing** (kiểm thử xác nhận, thường gọi là _retest_) kiểm một lỗi cụ thể đã được sửa chưa: trên bản sửa, lặp đúng ca từng không đạt hoặc bước tái lập cùng những điều kiện cần thiết, rồi so với kỳ vọng của lỗi đó. Có thể kiểm thêm phần liên quan trực tiếp đến thay đổi để sửa lỗi nếu cần.
+**Xác nhận (confirmation testing, retest)** kiểm lỗi gốc đã được sửa chưa. Dùng điều kiện từng làm lộ lỗi hoặc phép kiểm có căn cứ cho cùng lỗi. **Hồi quy (regression testing)** kiểm một thay đổi có làm hỏng hành vi lẽ ra vẫn đúng không, trong vùng sửa hoặc vùng phụ thuộc. Thêm tính năng, cải tiến hay đổi môi trường cũng có thể cần hồi quy, không nhất thiết phải có bản sửa lỗi. Hai mục đích có thể cùng xuất hiện ở các cấp độ phù hợp.
 
-**Regression testing** (kiểm thử hồi quy) tìm tác động không mong muốn của thay đổi đối với hành vi cần giữ. Nó có thể kiểm chính phần sửa, phần khác dùng chung dữ liệu, hệ kết nối hoặc hành vi trên môi trường liên quan. Cải tiến hay đổi cấu hình có thể cần hồi quy dù không có lỗi gốc để xác nhận. Hai mục đích đều áp dụng ở cấp độ phù hợp, không chỉ ở giao diện; một lượt có thể cho hai bằng chứng nếu nêu rõ từng kỳ vọng.
+Cổng kho giả lập quy định mã là chuỗi sáu ký tự số, nên **004182** không phải **4182**. Với lỗi GH62, ca nhận hàng PK61 được đưa về Ready trước mỗi lượt, nhập 004182. Mong đợi chuyển sang **Picked up** (đã nhận) và ghi đúng một mục. Q12 báo mã không hợp lệ và vẫn Ready; Q13 chuyển sang Picked up và ghi đúng một mục. Đây là kết quả mô phỏng xác nhận đường tái hiện PK61, không phải bằng chứng mọi luồng đều đúng.
 
-## Đọc một phép so trước và sau thay đổi
+## Chọn phạm vi theo đường ảnh hưởng
 
-Shop giảm cố định **40.000 ₫** bằng mã hợp lệ khi tiền hàng **từ 400.000 ₫**. Giao hàng miễn phí khi tiền hàng **trước giảm từ 400.000 ₫**; dưới đó phí **25.000 ₫**. Không có khoản khác: tổng cần trả bằng tiền hàng sau giảm cộng phí giao.
+**Nhận hàng và trả hàng cùng dùng bộ kiểm tra hình thức mã sáu ký tự.** Hai luồng có điều kiện nghiệp vụ và kết quả cuối khác nhau. Việc dùng chung chỉ ra nơi đáng thử, không phải bằng chứng đã xảy ra lỗi hoặc đã tìm được nguyên nhân.
 
-Hai lượt thử dựng lại cùng giỏ **400.000 ₫**, mã hợp lệ, vùng giao, dữ liệu, môi trường và phiên bản quy tắc; chỉ đổi bản chạy.
+| Ca trên Q13                              | Kỳ vọng và dữ liệu mô phỏng                                                                                                       |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| PK62, nhận với 827391                    | Theo yêu cầu và quan sát đều đã nhận, đúng một mục; một đường hợp lệ cũ vẫn làm việc                                              |
+| RT25, trả đủ điều kiện với 638507        | Mong đăng ký trả và một nhãn nháp. Thấy báo mã không hợp lệ, vẫn đủ điều kiện trả, không có nhãn; chưa có kết quả Q12 tương đương |
+| PK63, nhập 4182 cho bản ghi có mã 004182 | Mong từ chối, vẫn Ready, không sinh mục; chưa chạy                                                                                |
 
-| Khoản cần so       | D40 quan sát | D41 quan sát | Kỳ vọng   |
-| ------------------ | ------------ | ------------ | --------- |
-| Tiền hàng sau giảm | 400.000 ₫    | 360.000 ₫    | 360.000 ₫ |
-| Phí giao           | 0 ₫          | 25.000 ₫     | 0 ₫       |
+RT25 **không đạt theo yêu cầu trên Q13 và nghi hồi quy**. Cần một Q12 thực sự đạt với quy tắc, dữ liệu và môi trường so sánh được mới có bằng chứng về suy giảm ở đường này. Phép so sánh vẫn chưa chứng minh nguyên nhân. Ưu tiên theo phụ thuộc, khả năng và mức độ ảnh hưởng, tầm quan trọng của nghiệp vụ và điều kiện thử. Chạy cả bộ cũ không tự lấp ca còn thiếu; tự động hóa ca ổn định không thay cho chọn phạm vi. Ghi phần hoãn, rủi ro và điều kiện kiểm tiếp.
 
-- **Xác nhận:** D40 sai vì không áp giảm ở đúng ngưỡng. D41 cho **400.000 ₫ − 40.000 ₫ = 360.000 ₫**, đạt ở trường hợp đã tái lập.
-- **Hồi quy:** Mức phí phải dựa trên **400.000 ₫ trước giảm**, không phải 360.000 ₫ sau giảm. Phí từ đúng **0 ₫** trên D40 sang sai **25.000 ₫** trên D41 trong phép so tương đương. Tổng D41 thực tế là **385.000 ₫**, thay vì **360.000 ₫**. Chưa biết nguyên nhân kỹ thuật hoặc có khoản tiền nào thực sự bị thu.
-- **Thiếu bằng chứng cũ:** Nếu không có ghi phí D40, vẫn báo được phí sai được phát hiện khi kiểm hồi quy; chưa khẳng định nó mới phát sinh.
+## Hai cách dùng kiểm nhanh
 
-## Chọn phần cần kiểm tiếp
+- **Smoke:** hỏi bản dựng và đường chính đã đủ sẵn sàng để kiểm sâu chưa. Ví dụ: đăng nhập, mở hàng đợi, xác nhận có bản ghi Ready. Nếu thiếu bản ghi, chưa đủ điều kiện thử nghiệp vụ.
+- **Sanity:** thường kiểm nhanh vùng vừa đổi và phần liền kề. Ví dụ: PK61 xác nhận lỗi gốc và PK62 kiểm hồi quy luồng nhận thông thường. RT25 và PK63 không nằm trong gói nhanh này nhưng vẫn có lý do để kiểm.
 
-Dùng tiền hàng trước giảm để xác định phí giao, rồi cộng phí giao vào tiền hàng sau giảm để tính tổng cần trả. Tổng và mã đơn có thể được chuyển sang môi trường thanh toán giả lập (_sandbox_). Quan hệ này chỉ nơi cần xem, không chỉ ra sẵn nguyên nhân sai.
+Tên hai nhóm có thể chồng lấp hoặc thay đổi theo đội. Hỏi nhóm đang kiểm gì, cho quyết định nào; không suy ra thứ tự bắt buộc hay quyền phát hành từ tên hoặc từ việc gói nhanh đạt.
 
-Ưu tiên theo khả năng và hậu quả nếu sai, phần dùng chung dữ liệu, thời gian, quyền và môi trường có sẵn. Chẳng hạn, so thêm giỏ không dùng mã ở đúng ngưỡng: phí vẫn **0 ₫**. Khi chỉ còn một lượt, ưu tiên phí hoặc tổng được truyền sang khâu thanh toán giả lập nếu được phép; ghi rõ phần chưa kiểm. Không cần chạy mọi ca mặc định, nhưng cả bộ kiểm thử cũng không đủ nếu thiếu điều kiện có ảnh hưởng. Có thể tự động hóa phép kiểm lặp lại với dữ liệu ổn định, không bắt buộc.
+## Đọc thêm
 
-## Hiểu đúng tên của lượt kiểm nhanh
-
-**Smoke test** thường kiểm nhanh vài khả năng cốt lõi để biết bản đủ sẵn sàng cho đợt kiểm dự định, ví dụ tạo được giỏ và vào checkout. Có đội dùng **sanity check** cho lượt nhanh, hẹp quanh phần mới sửa, ví dụ thử áp mã gần ngưỡng rồi đọc giá và phí. Hai tên có thể chồng lấp. Chúng không thay mục tiêu xác nhận hay hồi quy và không chứng minh nghiệm thu. Thay vì chỉ báo “sanity xanh”, hãy ghi bản, dữ liệu, hành vi đã so và phần chưa kiểm.
-
-## Tài liệu tham khảo
-
-- [ISTQB CTFL v4.0.1, mục 2.2.3, tr. 30–31](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=30): xác nhận, hồi quy và phân tích ảnh hưởng.
-- [Microsoft Learn, ví dụ smoke test trong triển khai cloud-native](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/cloud-native/deploy-cloud-native-solutions): bối cảnh của một lượt kiểm nhanh.
+- [ISTQB CTFL v4.0.1, §2.2.3: xác nhận và hồi quy](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=30)
+- [Microsoft Learn: ví dụ dùng smoke test trong một quy trình triển khai](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/cloud-native/deploy-cloud-native-solutions)

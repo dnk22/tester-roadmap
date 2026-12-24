@@ -8,36 +8,37 @@ locale: "vi"
 version: 1
 ---
 
-## Một lượt kiểm, nhiều câu hỏi
+## Đọc từng kết luận theo tiêu chí
 
-**Cấp**: đang kiểm đối tượng nào, ví dụ một thành phần hay hệ đã ráp? **Loại kiểm thử (test type)**: đang đánh giá điều gì hoặc thiết kế dựa vào đâu? **Kỹ thuật**: chọn trường hợp cụ thể bằng cách nào? **Thực thi**: người chạy bằng tay hay dùng công cụ tự động? **Phạm vi**: phần, hành trình và điều kiện nào được tính đến? Những câu hỏi này có thể cùng mô tả một lượt kiểm.
+Kiểm thử **chức năng** hỏi hệ thống làm đúng, làm đủ và có đáp ứng việc người dùng cần làm không. Kiểm thử **phi chức năng** hỏi hệ thống làm việc đó tốt đến mức nào hoặc đáp ứng thuộc tính chất lượng nào, trong điều kiện cụ thể. Cùng một lượt có thể phục vụ cả hai mục đích.
 
-- **Functional testing** (kiểm thử chức năng): hệ có đủ chức năng cần thiết, thực hiện đúng và phù hợp với việc cần làm không?
-- **Non-functional testing** (kiểm thử phi chức năng): hệ thực hiện tốt đến đâu trong điều kiện nêu ra? Ví dụ, đo hiệu quả thời gian/tài nguyên, tương thích, dễ dùng/khả năng tương tác, tin cậy, bảo mật, khả năng bảo trì, chuyển đổi/thích ứng và an toàn. Khả năng tiếp cận cũng cần bằng chứng phù hợp, chẳng hạn kiểm thao tác bằng bàn phím riêng thay vì suy từ một lượt dùng chuột.
-- **Black-box testing** (kiểm thử hộp đen): chọn ca theo hành vi đặc tả, không dùng cấu trúc bên trong làm căn cứ thiết kế.
-- **White-box testing** (kiểm thử hộp trắng): chọn ca theo cấu trúc, như đường xử lý hoặc luồng dữ liệu. Cùng thao tác trên giao diện có thể thuộc hai loại khác nhau nếu căn cứ khác nhau. Hộp đen và hộp trắng cũng là tên họ kỹ thuật; chúng không cho biết bản thân ca được chạy tay hay tự động.
+Trong cổng chứng chỉ giả lập CaseFlow, người đã xác minh điểm danh phải nhận đúng một chứng chỉ PDF đúng học viên và khóa học, tải được từ Lịch sử. Trong ca CF-41, học viên đủ điều kiện, chưa có chứng chỉ trước lượt. Tester gửi yêu cầu và kiểm chứng chỉ tại Lịch sử. Số liệu sau đều là mô phỏng:
 
-Các loại trên có thể áp dụng ở các cấp khi phù hợp và không tạo thành bốn nhãn loại trừ nhau.
+| Tiêu chí  | Mong đợi                                         | Quan sát và kết luận                                      |
+| --------- | ------------------------------------------------ | --------------------------------------------------------- |
+| Chứng chỉ | Một PDF đúng, tải được từ Lịch sử                | Đúng một tệp, đúng nội dung và tải được: đạt về chức năng |
+| Thời gian | Tối đa 3,0 giây, một người dùng ở môi trường thử | 3,2 giây: không đạt ngưỡng, vượt 0,2 giây                 |
 
-## Đọc kết quả S-10
+Đồng hồ tính từ khi kích hoạt Gửi đến lúc nút Tải xuống khả dụng cho chứng chỉ mới, không tính lúc tải xong tệp. Một lượt không nói được về tải đồng thời, độ ổn định hay nguyên nhân chậm. Những thuộc tính khác cũng cần bằng chứng riêng: hỗ trợ trình duyệt (tương thích), tìm được mục cần dùng (dễ sử dụng), kết quả ổn định khi lặp (tin cậy), chặn xem tệp trái quyền (bảo mật), hoàn tất bằng bàn phím (khả năng tiếp cận). Một ca bàn phím đạt không chứng minh toàn cổng đạt WCAG. Khả năng bảo trì, linh hoạt và an toàn có thể quan trọng ở hệ thống khác.
 
-Ví dụ giả lập: cùng bản S-10, thiết bị, cấu hình mạng thử và điều kiện khung 18:00–19:00 còn chỗ. Hai tiêu chí riêng: lưu đúng khung và hiện xác nhận trong tối đa 1,2 giây **từng lượt**.
+## Gọi tên ca kiểm theo nhiều chiều
 
-| Tiêu chí                                | Quan sát trong năm lượt       | Kết luận                                                                                                               |
-| --------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Lưu đúng khung 18:00–19:00              | Cả năm lưu đúng.              | Chức năng lưu đạt trên mẫu.                                                                                            |
-| Xác nhận trong tối đa 1,2 giây mỗi lượt | 0,7; 0,9; 1,0; 1,1; 1,6 giây. | Lượt 5 vượt ngưỡng: phép thử thời gian không đạt. Không đổi thành phép so trung bình hay kết luận cho môi trường khác. |
+- **Cấp độ** dựa vào đối tượng và mục đích tổ chức kiểm thử. CF-41 kiểm cả cổng trong ranh giới thử, nên ở cấp hệ thống.
+- **Loại kiểm thử** có thể nói về mục đích chất lượng hoặc căn cứ chọn ca. CF-41 dùng yêu cầu, không dùng cấu trúc bên trong để chọn ca: **hộp đen**. Nếu tách bộ kết xuất PDF rồi cố ý chọn dữ liệu không có mẫu riêng nhằm đi qua nhánh mẫu mặc định, đó là **hộp trắng**, ở cấp thành phần, vẫn nhằm kiểm một kết quả chức năng. Ca nhánh mặc định này chưa chạy.
+- **Kỹ thuật** là cách cụ thể lấy ca và dữ liệu từ căn cứ. **Phạm vi** ghi đường đi, dữ liệu, phần bao gồm và phần loại ra. **Cách thực thi** cho biết người hay chương trình chạy ca. Tự động hóa CF-41 hoặc xem nhật ký sau khi thử không tự biến nó thành hộp trắng.
 
-Nếu chọn ca từ hai tiêu chí đó, đây là kiểm chức năng và phi chức năng theo hộp đen ở cấp hệ thống. Nếu giữ cách chạy nhưng chọn ca vì muốn đi qua đường đọc bản lưu tạm (cache) và đường tra nguồn chính đã biết, căn cứ chọn đã chuyển sang hộp trắng. Đối tượng kiểm và điều đang đo không vì thế thay đổi.
+Bốn loại CTFL nêu (chức năng, phi chức năng, hộp đen, hộp trắng) không phải danh sách đầy đủ. Cả bốn đều có thể áp dụng ở từng cấp độ với trọng tâm khác nhau. Hộp đen chủ yếu đối chiếu hành vi với đặc tả; hộp trắng chủ yếu đánh giá cấu trúc đã được bao phủ tới mức đặt ra chưa. PDF đúng không chứng minh nhánh mặc định đã chạy, và bao phủ nhánh cũng không bảo đảm PDF đúng mọi yêu cầu.
 
-## Ba cách mô tả phạm vi và đường đi
+Ví dụ, ở cấp thành phần có thể kiểm PDF theo đặc tả hoặc đo hiệu năng riêng của bộ kết xuất, ngoài ca chọn nhánh cấu trúc CF-44. Ở cấp hệ thống có thể chọn đường tích hợp theo cấu trúc CaseFlow để kiểm bao phủ, ngoài ca CF-41 chọn theo yêu cầu. Đó là những khả năng áp dụng, không phải kết quả mới.
 
-- **End-to-end (E2E)** (kiểm từ đầu đến cuối trong phạm vi nêu): gửi đặt khung qua API, xem lịch đúng và nhận xác nhận thử, theo cùng mã đặt từ đầu tới cuối. Điều kiện thử phải đủ đại diện cho mục đích. Dịch vụ gửi tin mô phỏng không chứng minh khách nhận tin thật. Không bắt buộc qua giao diện, không phải tên một cấp hay tự thành nghiệm thu; gọi riêng từng điểm không kiểm được liên kết giữa chúng.
-- **Happy path** (đường thuận): một đường thành công thường gặp. Có thể là một đoạn hoặc toàn hành trình, không bao hết đường đi.
-- **Negative testing** (kiểm phản ứng với điều kiện ngoài đường thuận hoặc không hợp lệ): với khung đã hết chỗ, mong đợi báo hết và không tạo lịch. Quan sát đúng cả hai thì ca đạt, dù nghiệp vụ từ chối.
+## Hành trình và dữ liệu nói những điều khác nhau
 
-## Tài liệu tham khảo
+Kiểm **đầu cuối (E2E)** đi qua các phần tích hợp đến kết quả cuối của một hành trình, với môi trường đại diện ở phần cần kiểm và ranh giới, phần giả lập được nói rõ. Ví dụ: **Gửi, sau đó xét điểm danh, rồi tạo PDF, cuối cùng tải và đối chiếu PDF trong Lịch sử**. UI hoặc API có thể khởi động; chỉ gửi một yêu cầu mà không kiểm đích chưa đủ. E2E không phải cấp độ mới hay đồng nghĩa nghiệm thu.
 
-- [ISTQB CTFL v4.0.1, §2.2.2 (tr. 29–30)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=29): bốn loại và các thuộc tính chất lượng.
-- [ISTQB Glossary, ghi chú thuật ngữ end-to-end testing](https://api.glossary.istqb.org/storage/help/zsbmVUA9KghcXUrcOoTUZMsGufs1tp2mZj3uQK10.pdf#page=2): kiểm một quy trình từ đầu đến cuối.
-- [W3C WCAG 2.2, §2.1.1 Keyboard](https://www.w3.org/TR/WCAG22/#keyboard): ví dụ nguồn cho yêu cầu thao tác bằng bàn phím.
+Đầu vào đủ điều kiện đi theo **luồng hợp lệ điển hình (happy path)**. Với **kiểm tình huống không hợp lệ (negative testing)**, đầu vào cố ý không thỏa quy tắc. Người chưa xác minh nhận đúng thông báo từ chối và không có chứng chỉ mới là một ca negative **đạt** về chức năng trong phạm vi đã nhìn thấy, không phải bằng chứng về nhánh cấp và tải thành công.
+
+## Đọc thêm
+
+- [ISTQB CTFL v4.0.1, §2.2.2: các loại kiểm thử](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=29)
+- [ISTQB Glossary: ghi chú thuật ngữ kiểm thử đầu cuối](https://api.glossary.istqb.org/storage/help/zsbmVUA9KghcXUrcOoTUZMsGufs1tp2mZj3uQK10.pdf#page=2)
+- [W3C WCAG 2.2: điều khiển bằng bàn phím](https://www.w3.org/TR/WCAG22/#keyboard)

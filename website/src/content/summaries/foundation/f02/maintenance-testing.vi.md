@@ -24,10 +24,11 @@ Một bản sửa có thể cần **kiểm thử xác nhận** với trường h
 
 Trong lượt mô phỏng, bộ mô phỏng thay nhà cung cấp bên ngoài **KoiPay** gửi thông báo vào cổng bán hàng đang vận hành. Tín hiệu thành công đổi tên từ v1 `capture_ok` sang v2 `collection_ok`. Cổng nhận thông báo, đối chiếu mã đơn và số tiền, rồi áp dụng quy tắc của cổng: với thông báo khớp, đơn chuyển sang **Paid (đã thanh toán)** và báo cáo có đúng một mục thanh toán trong vòng **30 giây từ lúc gửi**. Mã sự kiện nhận diện lần phát sinh tín hiệu; gửi lại y hệt giữ cùng mã.
 
-**M701, 180.000 ₫, ban đầu Pending (chờ thanh toán):**
+### M701: 180.000 ₫, ban đầu Pending (chờ thanh toán)
 
-- **Mong đợi ở giây 30:** M701 Paid; báo cáo có đúng 1 mục 180.000 ₫ của M701.
-- **Quan sát mô phỏng ở giây 30:** bộ mô phỏng KoiPay ghi giao được; M701 vẫn Pending; báo cáo có 0 mục của M701.
+| Mong đợi ở giây 30                                   | Quan sát mô phỏng ở giây 30                                                    |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------ |
+| M701 Paid; báo cáo có đúng 1 mục 180.000 ₫ của M701. | Bộ mô phỏng KoiPay ghi giao được; M701 vẫn Pending; báo cáo có 0 mục của M701. |
 
 Dấu giao là bằng chứng ở đầu gửi, không thay được trạng thái đơn và báo cáo do cổng tạo. Lượt mô phỏng M701 không đạt ở hai đầu ra đó; chưa biết nguyên nhân. Ghi bản thử, dữ liệu dùng, mốc quan sát và phạm vi bằng chứng thay vì suy cả hệ thất bại.
 
@@ -44,8 +45,13 @@ Phân tích tác động lần từ chỗ đổi đến nơi dùng kết quả v
 
 ## Dữ liệu tới nơi mới và dữ liệu dùng được sau khi tắt
 
-- **Chuyển dữ liệu:** mẫu A11 là Paid, 115.000 ₫; A12 là Refunded (đã hoàn tiền), 74.000 ₫. Sau chuyển cần đối chiếu đúng trạng thái và số tiền **theo từng định danh**; dùng đủ các phần của định danh nếu một mã có thể lặp giữa các nhóm. Hai bản ghi với tổng 189.000 ₫ vẫn có thể bị gắn nhầm trạng thái. Đây là phản ví dụ, chưa chạy phép chuyển.
-- **Ngừng hệ cũ:** với hồ sơ thử AR-22 cần lưu, diễn tập tắt dịch vụ cũ rồi kiểm người có quyền tìm và đọc đúng hồ sơ trong kho. Nếu yêu cầu còn có khôi phục, thử trong môi trường riêng và đối chiếu dữ liệu khôi phục có dùng được theo yêu cầu. Hai phép thử chưa chạy; tệp lưu hiện diện không chứng minh tra cứu hay khôi phục đạt.
+### Chuyển dữ liệu
+
+Mẫu A11 là Paid, 115.000 ₫; A12 là Refunded (đã hoàn tiền), 74.000 ₫. Sau chuyển cần đối chiếu đúng trạng thái và số tiền **theo từng định danh**; dùng đủ các phần của định danh nếu một mã có thể lặp giữa các nhóm. Hai bản ghi với tổng 189.000 ₫ vẫn có thể bị gắn nhầm trạng thái. Đây là phản ví dụ, chưa chạy phép chuyển.
+
+### Ngừng hệ cũ
+
+Với hồ sơ thử AR-22 cần lưu, diễn tập tắt dịch vụ cũ rồi kiểm người có quyền tìm và đọc đúng hồ sơ trong kho. Nếu yêu cầu còn có khôi phục, thử trong môi trường riêng và đối chiếu dữ liệu khôi phục có dùng được theo yêu cầu. Hai phép thử chưa chạy; tệp lưu hiện diện không chứng minh tra cứu hay khôi phục đạt.
 
 ## Đọc thêm
 
