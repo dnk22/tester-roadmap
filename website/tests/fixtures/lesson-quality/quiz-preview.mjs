@@ -22,6 +22,7 @@ import {
 } from "../../../scripts/content/lesson-quality/preview.mjs";
 import { t } from "../../../src/i18n/messages.ts";
 import { readQuizReviewLock } from "./f01-preview.mjs";
+import { verifyQuizTopPng } from "./quiz-preview-png.mjs";
 import {
   buildQuizPreviewSource,
   createPreviewRpc,
@@ -173,6 +174,59 @@ export function settledQuizNavigator({ mobile, stage }) {
     : false;
 }
 
+// Wait for native React focus/scroll effects to settle before resetting the
+// page, not after the position stamp has already been taken.
+export async function quizScrollSettled(atTop) {
+  await document.fonts.ready;
+  if (atTop && (window.scrollX !== 0 || window.scrollY !== 0)) return false;
+  const x = window.scrollX;
+  const y = window.scrollY;
+  const focus = document.activeElement;
+  for (let frame = 0; frame < 6; frame++) {
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    if (
+      window.scrollX !== x ||
+      window.scrollY !== y ||
+      document.activeElement !== focus
+    )
+      return false;
+  }
+  return true;
+}
+
+export function quizTopWitness() {
+  const header = document.querySelector(".shell-header");
+  const logo = header?.querySelector(".brand-wordmark");
+  if (!header || !logo) return null;
+  const shell = header.getBoundingClientRect();
+  const mark = logo.getBoundingClientRect();
+  const x = Math.ceil(mark.left),
+    y = Math.ceil(mark.top);
+  const width = Math.floor(mark.right) - x,
+    height = Math.floor(mark.bottom) - y;
+  if (
+    window.scrollX !== 0 ||
+    window.scrollY !== 0 ||
+    Math.abs(shell.top) > 1 ||
+    width < 16 ||
+    height < 8 ||
+    x < 0 ||
+    x + width > window.innerWidth ||
+    y < 0 ||
+    y + height > shell.bottom ||
+    !logo.contains(document.elementFromPoint(x + width / 2, y + height / 2))
+  )
+    return null;
+  return {
+    anchor: { x, y, width, height },
+    actualTop: shell.top,
+    actualHeight: shell.height,
+    viewport: { width: window.innerWidth, height: window.innerHeight },
+    reviewFocused:
+      document.activeElement?.matches(".quiz-question-header h3") ?? false,
+  };
+}
+
 async function captureJourney(browser, origin, data, output, state) {
   const { width, height, theme, locale, route } = state;
   const rpc = createPreviewRpc(data);
@@ -226,7 +280,6 @@ async function captureJourney(browser, origin, data, output, state) {
       );
       const filename = `f02-quiz-${locale}-${width}-${theme}-${stage}.png`;
       const path = join(output, filename);
-      const top = await resetPageTop(page);
       let navigatorState;
       if (stage !== "taking") {
         state.phase = stage + "-navigator-settle";
@@ -241,12 +294,65 @@ async function captureJourney(browser, origin, data, output, state) {
           await settled.dispose();
         }
       }
+      state.phase = stage + "-top-stabilization";
+      const quiet = async (atTop) => {
+        const settled = await page.waitForFunction(quizScrollSettled, atTop, {
+          timeout: 5000,
+        });
+        await settled.dispose();
+      };
+      await quiet(false);
+      await resetPageTop(page);
+      await quiet(true);
+      const referenceWitness = await page.evaluate(quizTopWitness);
+      assert.ok(referenceWitness);
+      assert.deepEqual(referenceWitness.viewport, { width, height });
+      if (stage === "review") assert.ok(referenceWitness.reviewFocused);
+      const reference = await page.screenshot({
+        animations: "disabled",
+        scale: "css",
+      });
+      // The viewport paint itself may trigger browser focus/scroll work.
+      // Force and reverify top once more immediately before the full paint.
+      await quiet(false);
+      const top = await resetPageTop(page);
+      await quiet(true);
+      const before = await page.evaluate(quizTopWitness);
+      assert.deepEqual(before, referenceWitness);
+      if (navigatorState)
+        assert.deepEqual(
+          await page.evaluate(settledQuizNavigator, {
+            mobile: width < 1024,
+            stage,
+          }),
+          navigatorState,
+        );
       state.phase = stage + "-screenshot";
-      await page.screenshot({ path, fullPage: true, animations: "disabled" });
+      const full = await page.screenshot({
+        fullPage: true,
+        animations: "disabled",
+        scale: "css",
+      });
+      state.phase = stage + "-png-top-verification";
+      assert.deepEqual(await page.evaluate(quizTopWitness), before);
+      if (navigatorState)
+        assert.deepEqual(
+          await page.evaluate(settledQuizNavigator, {
+            mobile: width < 1024,
+            stage,
+          }),
+          navigatorState,
+        );
+      const headerPixels = verifyQuizTopPng(reference, full, before.anchor, {
+        width,
+        height,
+      });
+      await writeFile(path, full);
       files.push({
         stage,
         ...(await proof(path)),
         top,
+        headerPixels,
         ...(navigatorState ? { navigator: navigatorState } : {}),
       });
     };
@@ -350,6 +456,20 @@ async function captureJourney(browser, origin, data, output, state) {
     });
     await first.click();
     await heading(0).waitFor();
+    state.phase = "review-native-focus";
+    const focused = await page.waitForFunction(
+      (expected) => {
+        const active = document.activeElement;
+        return (
+          active?.matches(".quiz-question-header h3") &&
+          active.textContent.trim() === expected
+        );
+      },
+      `${t("quizQuestion", locale)} 1 / ${count}`,
+      { timeout: 5000 },
+    );
+    await focused.dispose();
+    state.reviewFocused = true;
     state.phase = "review-feedback-visibility";
     await feedback.waitFor();
     state.phase = "review-feedback-link";

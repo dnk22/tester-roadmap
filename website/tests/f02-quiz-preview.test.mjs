@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
+import { crc32, deflateSync } from "node:zlib";
+import { verifyQuizTopPng } from "./fixtures/lesson-quality/quiz-preview-png.mjs";
 import {
   finishQuizCapture,
+  quizScrollSettled,
   settledQuizNavigator,
   verifyQuizReviewLock,
 } from "./fixtures/lesson-quality/quiz-preview.mjs";
@@ -351,4 +354,136 @@ test("Quiz navigator snapshot waits for real visibility, opacity and native anim
     { mobile: false, portal: true },
   ])
     assert.equal(inspect(invalid), false);
+});
+
+// Genuine PNG bytes (RGB or RGBA), using the lossless None/Sub/Up/Average/Paeth
+// scanline encodings. The shifted fixture models the actual mid-page header.
+function headerPng(width, height, offset, channels = 3, filter = 0) {
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width, 0);
+  header.writeUInt32BE(height, 4);
+  header[8] = 8;
+  header[9] = channels === 3 ? 2 : 6;
+  const chunk = (tag, body) => {
+    const raw = Buffer.concat([Buffer.from(tag), body]);
+    const crc = Buffer.alloc(4);
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(body.length);
+    crc.writeUInt32BE(crc32(raw));
+    return Buffer.concat([len, raw, crc]);
+  };
+  const stride = width * channels;
+  const raw = Buffer.alloc((stride + 1) * height);
+  let previous = Buffer.alloc(stride);
+  for (let y = 0; y < height; y++) {
+    const row = Buffer.alloc(stride);
+    for (let x = 0; x < width; x++) {
+      const palette = [
+        [255, 255, 255],
+        [30, 60, 120],
+        [225, 120, 10],
+      ];
+      const rgb =
+        y >= offset + 1 && y < offset + 4 && x >= 2 && x < 6
+          ? palette[(x + y - offset) % palette.length]
+          : palette[0];
+      row.set(rgb, x * channels);
+      if (channels === 4) row[x * 4 + 3] = 255;
+    }
+    raw[y * (stride + 1)] = filter;
+    for (let col = 0; col < stride; col++) {
+      const a = col >= channels ? row[col - channels] : 0;
+      const b = previous[col];
+      const c = col >= channels ? previous[col - channels] : 0;
+      const paeth = [a, b, c].reduce((best, value) =>
+        Math.abs(a + b - c - value) < Math.abs(a + b - c - best) ? value : best,
+      );
+      const prediction = [0, a, b, Math.floor((a + b) / 2), paeth][filter];
+      raw[y * (stride + 1) + col + 1] = (row[col] - prediction + 256) % 256;
+    }
+    previous = row;
+  }
+  return Buffer.concat([
+    Buffer.from("89504e470d0a1a0a", "hex"),
+    chunk("IHDR", header),
+    chunk("IDAT", deflateSync(raw)),
+    chunk("IEND", Buffer.alloc(0)),
+  ]);
+}
+
+test("actual PNG top witness rejects a vertically displaced header and blank reference", () => {
+  const viewport = { width: 12, height: 6 };
+  const anchor = { x: 2, y: 1, width: 4, height: 3 };
+  const reference = headerPng(12, 6, 0);
+  const baseline = verifyQuizTopPng(
+    reference,
+    headerPng(12, 15, 0),
+    anchor,
+    viewport,
+  );
+  assert.equal(baseline.comparedPixels, 12);
+  assert.equal(baseline.distinctColors, 3);
+  for (const channels of [3, 4]) {
+    for (const filter of [0, 1, 2, 3, 4]) {
+      const valid = headerPng(12, 15, 0, channels, filter);
+      assert.equal(
+        verifyQuizTopPng(reference, valid, anchor, viewport).rgbaSha256,
+        baseline.rgbaSha256,
+      );
+      assert.throws(
+        () =>
+          verifyQuizTopPng(
+            reference,
+            headerPng(12, 15, 5, channels, filter),
+            anchor,
+            viewport,
+          ),
+        /actual full-page PNG/u,
+      );
+    }
+  }
+  assert.throws(() =>
+    verifyQuizTopPng(
+      reference.subarray(0, -1),
+      headerPng(12, 15, 0),
+      anchor,
+      viewport,
+    ),
+  );
+  const blank = headerPng(12, 6, 6);
+  assert.throws(
+    () => verifyQuizTopPng(blank, headerPng(12, 15, 8), anchor, viewport),
+    /reference logo crop/u,
+  );
+});
+
+test("top capture waits for native focus and scroll to stay settled for six frames", async () => {
+  async function run({ atTop = true, initialY = 0, shiftAt, focusAt } = {}) {
+    const window = { scrollX: 0, scrollY: initialY };
+    const document = { activeElement: {}, fonts: { ready: Promise.resolve() } };
+    let frames = 0;
+    const result = await runInNewContext(
+      `(${quizScrollSettled.toString()})(atTop)`,
+      {
+        atTop,
+        document,
+        window,
+        requestAnimationFrame(callback) {
+          frames++;
+          if (frames === shiftAt) window.scrollY += 388;
+          if (frames === focusAt) document.activeElement = {};
+          callback();
+        },
+      },
+    );
+    return { result, frames };
+  }
+  assert.deepEqual(await run(), { result: true, frames: 6 });
+  assert.deepEqual(await run({ initialY: 388 }), { result: false, frames: 0 });
+  assert.deepEqual(await run({ atTop: false, initialY: 388 }), {
+    result: true,
+    frames: 6,
+  });
+  assert.deepEqual(await run({ shiftAt: 3 }), { result: false, frames: 3 });
+  assert.deepEqual(await run({ focusAt: 4 }), { result: false, frames: 4 });
 });
