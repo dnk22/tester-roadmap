@@ -1,6 +1,6 @@
 # Lesson production — CP
 
-Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Documentation Graph; read applicable [shared authoring](../shared-authoring-standards.md), [learning design](../learning-design-standards.md), [Governance](../../governance/README.md), Product Engineering and actual dependencies. Each CP route/assignment must pin and load the [CP Quick Guide](../../../.agents/skills/testerlab-content-authoring/SKILL.md#cp-quick-guide) at the current revision (resolver: `--skill testerlab-content-authoring`); Mít verifies this at intake. AR-06 independently locks outcome probes and verifies actual teaching at CP-08; never delegates. Independent gates follow QL; no substantive Mít review.
+Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Documentation Graph; read applicable [shared authoring](../shared-authoring-standards.md), [learning design](../learning-design-standards.md), [Governance](../../governance/README.md), Product Engineering and actual dependencies. Each CP route/assignment must pin and load the [CP Quick Guide](../../../.agents/skills/testerlab-content-authoring/SKILL.md#cp-quick-guide) at the current revision (resolver: `--skill testerlab-content-authoring`); Mít verifies this at intake. AR-06 locks outcome probes and verifies actual teaching at CP-08; never delegates. Mít separately launches the [Fresh-context Learner](educational-qa.md#blind-learner-assignment--cp-08-only), a scoped exception to ordinary context loading. Independent gates follow QL; no substantive Mít review.
 
 ## Read by assignment
 
@@ -157,7 +157,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS"
       ],
-      "guidance": "AR-06 locks outcome probes; independently traces answers from actual render and reviews Summary/MDX/PDF, feedback, transfer and QP/PP alignment",
+      "guidance": "AR-06 locks probes/key; Mít dispatches Fresh-context Learner with render/probes only; AR-06 compares response, independently traces support and reviews Summary/MDX/PDF, feedback, transfer and QP/PP alignment",
       "assignment": "AR-06 / CP-08"
     },
     {
@@ -336,7 +336,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
   ],
   "inputs": "CP workflow, actual parent approval and current MA/AR/KG",
   "capabilities": [
-    {"id": "CAP-CP-01", "name": "Rules and component research", "requires": [], "input": "Approved scope, objectives and actual shared contracts", "output": "Verified authoring guidance and existing component capabilities", "gate": "Applicable CP-01 readiness gate", "route": {"workflow": "CP", "stage": "CP-01"}, "coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-CP-01", "name": "Rules and component research", "requires": [], "input": "Approved scope, complete per-lesson curriculum briefs and actual shared contracts", "output": "Verified authoring guidance and existing component capabilities", "gate": "Applicable CP-01 readiness gate", "route": {"workflow": "CP", "stage": "CP-01"}, "coordinatedBy": "CAP-ORCHESTRATE"},
     {"id": "CAP-CP-02", "name": "Knowledge research", "requires": ["CAP-CP-01"], "input": "Approved objectives and actual sources", "output": "Verified research, knowledge and representative evidence", "gate": "Independent research gate", "route": {"workflow": "CP", "stage": "CP-02"}, "supportedBy": ["SKILL-TESTERLAB-CONTENT-AUTHORING"], "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
     {"id": "CAP-CP-03", "name": "Instructional design", "requires": ["CAP-CP-02"], "input": "Verified knowledge and learner baseline", "output": "Reviewed Knowledge Unit plan with storyboard, semantic payload, complementary prose, representation and probes", "gate": "Independent instructional design gate", "route": {"workflow": "CP", "stage": "CP-03"}, "supportedBy": ["SKILL-TESTERLAB-CONTENT-AUTHORING"], "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
     {"id": "CAP-CP-04", "name": "Content authoring", "requires": ["CAP-CP-03"], "input": "Reviewed plan and verified knowledge", "output": "Detailed Knowledge Unit teaching, reviewed semantic payload and standalone Summary", "gate": "Independent educational gate", "route": {"workflow": "CP", "stage": "CP-04"}, "supportedBy": ["SKILL-TESTERLAB-CONTENT-AUTHORING"], "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},

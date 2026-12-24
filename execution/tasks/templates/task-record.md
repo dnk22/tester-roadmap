@@ -2,7 +2,7 @@
 
 - Index: [Implementation Status](../../task-index.md#queue) (sole lifecycle status).
 - Approved revision: path, version, immutable commit/blob, PO decision/date; exact scoped exceptions.
-- Scope/acceptance: canonical spec sections, required review/merge authority, actual dependencies.
+- Scope/acceptance: canonical spec sections, required review/merge authority, actual dependencies. For CP work, pin the existing approved blueprint with complete per-lesson briefs under [Module Delivery §1](../../../docs/delivery/module-delivery.md#1-module-admission-and-practice-autonomy); missing fields block CP intake. Do not duplicate the briefs here.
 - Execution context: owner as indexed, base SHA, deterministic branch or authorized evidence-only route, PR, candidate, actual claim and resource/worker evidence.
 
 ## Resume / next action

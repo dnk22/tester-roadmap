@@ -15,7 +15,7 @@ Report paths, objective coverage, validation, evidence and limitations.
 
 ## CP Quick Guide
 
-CP-03 storyboards understanding, form, payload, placement, complementary text, action and probe. CP-04 writes around it; CP-05 produces. Keep essential visuals visible; simplify/annotate before dropping useful diagrams. Report missing components; no weaker substitution.
+Intake pins complete per-lesson curriculum briefs. CP-03 storyboards understanding, form, payload, placement, complementary text, action and probe. CP-04 writes around it; CP-05 produces. Keep essential visuals visible; simplify/annotate before dropping useful diagrams. Report missing components; no weaker substitution.
 
 | Avoid | Prefer |
 | --- | --- |
@@ -28,4 +28,4 @@ CP-03 storyboards understanding, form, payload, placement, complementary text, a
 | Screenshot without context | Annotate exact input, action and observed result |
 | Reveal repeating prose | Predict a result, reveal evidence and reasoning |
 
-Cut duplication, not depth. Check desktop layout/mobile readability; density and repetition trigger review, not quotas. CP-08: AR-06 freezes probes, verifies render support and facts independently. Separate learner runs suspended; missing evidence or material gaps block.
+Cut duplication, not depth. Check desktop layout/mobile readability; density and repetition trigger review, not quotas. CP-08: AR-06 freezes probes, verifies render support and facts independently. Mít launches Fresh-context Learner (`fork_turns=none`) with render/probes only; AR-06 compares. Strict isolation suspended. Missing expert evidence/material gaps block.

@@ -39,16 +39,18 @@ For new admissions and expressly authorized future refinements under [QL-01–06
 
 ## Independent learner evidence — CP-QG07 at CP-03/04/05/06/08
 
-AR-06 independently freezes material outcomes, expected mechanisms, prerequisites, misconceptions, concrete probes and answer criteria before viewing producer outputs; compares actual upstream artifacts at CP-03–06. Mít coordinates and checks provenance; substantive judgment remains with AR-06.
+AR-06 freezes material outcomes, prerequisites, misconceptions, probes and criteria/key before seeing producer outputs, using the approved curriculum brief and authoritative knowledge; compares upstream artifacts at CP-03–06.
 
 CP-08:
-1. AR-06 tests teaching sufficiency in the full exact learner-facing render, including relevant revealed states: for each frozen outcome, explain, trace, compare or apply it to a different concrete situation. Locate the taught premise and support for the answer; distinguish assumptions explicitly stated as prior knowledge from missing teaching. Do not use expert knowledge or producer notes to fill a gap.
-2. Separately verify factual accuracy against approved sources, actual MDX, standalone Summary/PDF and existing/pinned applicable QP/PP alignment. Check short plain-language labels, visual meaning, non-repeated prose, first-use explanations of standard terms and small answerable exercise prompts with feedback.
-3. Record reviewer independence/context, probe criteria and mapping, exact render/revision, actual answer-support locations, verdict/reason, gaps, corrections and retest. A material comprehension gap fails even at >=90. Absent independent review/render or bound evidence is NOT_RUN/NOT_VERIFIED, not PASS. This is expert assessment of teaching sufficiency, not empirical novice learning.
+1. AR-06 supplies locked answer-hidden probes and separate sealed key to Mít. Mít launches a real Fresh-context Learner as below, freezes its unedited response, returns it to AR-06; no AR-06 delegation or Mít substantive judgment.
+2. AR-06 compares the response to the criteria and independently locates the taught support for each explanation, trace, comparison and transfer answer in the full exact render, including relevant revealed states. Do not fill missing teaching with expert knowledge or producer notes. Record unstated prerequisites.
+3. Separately verify accuracy against approved sources, MDX, standalone Summary/PDF and applicable pinned QP/PP alignment. Check plain language, first-use terms, spatial meaning, non-repeated prose and small prompts with feedback. Record independent reviewer, probe mapping, exact render/revision, answer-support locations, verdict, corrections and retest. Material gaps or absent independent expert/render evidence block even at >=90. This is teaching-sufficiency evidence, not empirical novice learning.
 
 ### Blind learner assignment — CP-08 only
 
-Separate Fresh-context Learner and Strict Blind Learner runs are temporarily suspended, including `fork_turns=none` dispatch/retries; neither is a mandatory gate or a substitute for AR-06. Preserve previous NOT_RUN/NOT_VERIFIED and contaminated results as historical evidence; never relabel them PASS. Reintroduction requires PO-approved scope and a verified method. The ordinary AR-06 route and independent CP-QG07/08 evidence remain mandatory.
+Mít actually launches a separate Fresh-context Learner with `fork_turns=none`, never simulates answers. Scoped AR-06/bootstrap exception: read-only participant, not reviewer/delegate. Record assignment ID, model/capability, candidate/render, probe IDs, inputs and unedited return. Send only full render (relevant states), answer-hidden probes, prerequisites and neutral no-lookup instructions, no repo links/key/AGENTS.md/guide/source/prior findings. Instruct no tools, lookup, write, delegation or verdict; cite visible support, flag guesses/gaps.
+
+Strict isolation (tools, memory, repo, automatic context) is suspended. Fresh history is not isolation. Record observed/UNKNOWN limits and reject externally sourced/contaminated learner evidence as NOT_VERIFIED; preserve prior results. Actual launch required; if unavailable, NOT_RUN and escalate. Runtime contamination after launch need not block CP-08 if AR-06 independently demonstrates teaching sufficiency and records the limit, not learner PASS. Valid material learner gaps require correction/retest. Reintroduce strict isolation only with PO approval and verified capability.
 
 ## Knowledge Unit review — CP-QG07
 
