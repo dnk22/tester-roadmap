@@ -18,115 +18,166 @@ references:
     access: "free"
     importance: "recommended"
     verifiedAt: "2026-12-23"
+  - title: "Các nguyên tắc đằng sau Tuyên ngôn Agile"
+    url: "https://agilemanifesto.org/principles.html"
+    provider: "Agile Manifesto"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-24"
 ---
 
+import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Term from "../../../../../features/learning/Term.astro";
+import reservationDeliveryPaths from "../../../../../assets/learning/foundation/f02/reservation-delivery-paths.svg?url&no-inline";
+import reservationVModelObjectives from "../../../../../assets/learning/foundation/f02/reservation-v-model-objectives.svg?url&no-inline";
 
 <LearningBlock kind="objectives" locale="vi" id="f02-01-objectives">
 
-- Giải thích vì sao hai đội phát triển cùng một tính năng có thể chọn thời điểm, phạm vi và cách kiểm khác nhau.
-- Nhận ra những thực hành kiểm thử vẫn có ích dù đội làm theo các mốc tuần tự hay giao phần mềm từng đợt.
+- Giải thích vì sao cùng một tính năng, hai cách phát triển có thể dẫn đến lựa chọn khác nhau về thời điểm, phạm vi, tài liệu, cách kiểm, tự động hóa và phân công.
+- Nhận ra bốn thực hành kiểm thử hữu ích trong nhiều vòng đời và chọn bằng chứng phù hợp với từng đích kiểm.
 
 </LearningBlock>
 
-## Bắt đầu từ thứ đang có để kiểm
+## Khi “còn chỗ” chưa đủ để viết kỳ vọng
 
-Cửa hàng sắp cho khách giữ chỗ nhận hàng. Hôm nay, trên bàn chỉ có một câu trong bản nháp: “Giữ chỗ nhận hàng trong 30 phút”. Chưa có bản phần mềm để chạy. Chờ tới lúc đó mới làm gì thì có thể bỏ lỡ một câu hỏi làm thay đổi cả cách xây lẫn cách kiểm: đồng hồ bắt đầu từ sự kiện nào?
+Một buổi thực hành mở 12 ghế. Có người đặt riêng một ghế, có nhóm muốn đặt đủ ghế cho cả nhóm. Đội đang xây phần đặt chỗ trên web. Liệu tester phải đợi màn hình chạy được mới bắt đầu? Hãy theo dõi tính năng này qua hai cách phát triển. Mọi dữ liệu và quan sát dưới đây đều là tình huống mô phỏng, không phải kết quả chạy ứng dụng thật.
 
-Bản nháp là một _work product_ (sản phẩm công việc). Đọc nó mà không chạy phần mềm là kiểm thử tĩnh. Ta có thể ghi nhận chỗ chưa rõ và xin người phụ trách quy tắc làm rõ. Muốn biết hệ thống có thực sự cho khách nhận hàng hay trả chỗ về kho thì cần kiểm thử động: chạy đối tượng phù hợp dưới điều kiện đã chuẩn bị và quan sát. Giữa hai việc còn một bước quan trọng: dùng quy tắc đã chốt làm **căn cứ** để viết trước kết quả mong đợi. Một kết quả mong đợi viết ra không phải là một kết quả đã quan sát.
+<Term term="SDLC" gloss="vòng đời phát triển phần mềm" locale="vi" /> mô tả cách
+các công việc như làm rõ yêu cầu, thiết kế, xây và kiểm phần mềm liên hệ với
+nhau. Mỗi công việc tạo ra thứ tester có thể xem xét: một bản nháp để góp ý, một
+quy tắc đã chốt để chuẩn bị lượt kiểm, hay một phần chạy được để quan sát.
 
-### Chọn mốc để đối chiếu
+### Soát bản nháp để làm rõ quy tắc
 
-Trong tình huống giả lập, khách gửi yêu cầu lúc **14:06** và hệ thống xác nhận giữ chỗ lúc **14:08**.
+Phiếu yêu cầu của buổi WS-12 có mã BK-17. Bản nháp **r0** ghi “nhận đặt chỗ khi còn chỗ”. Nếu còn đúng một ghế, yêu cầu một ghế có hợp lệ không? Nếu một nhóm xin nhiều hơn số ghế còn lại, có được giữ trước vài ghế không? Tester đưa hai câu hỏi cho người phụ trách nghiệp vụ thay vì tự chọn một cách hiểu. Đây là **kiểm thử tĩnh**: đánh giá bản nháp mà không cần chạy phần mềm.
 
-1. Khi chỉ có câu nháp, bạn sẽ báo “bản chạy không đạt” hay ghi một việc cần làm rõ? Hãy viết đúng một câu hỏi để người phụ trách quy tắc có thể trả lời.
-2. Sau đó, người phụ trách ban hành quy tắc **EC-01 v2**: giữ 30 phút **tính từ lúc xác nhận**, hết hạn **ngay khi đủ 30 phút**, chỗ chưa dùng được trả lại kho. Chuẩn bị hai lượt riêng, đặt lại dữ liệu trước mỗi lượt: một chỗ đang được giữ, ban đầu còn **0** chỗ khả dụng. Chưa chạy phần mềm. Lượt thứ nhất thử nhận lúc **14:37**, lượt thứ hai lúc **14:38**. Bạn kỳ vọng điều gì ở thao tác nhận hàng và số chỗ khả dụng khi hết hạn?
+### Chuẩn bị lượt kiểm từ quy tắc đã chốt
+
+Ở bản đã chốt **BK-17 r1**, một yêu cầu có số ghế lớn hơn 0 được nhận nếu số ghế yêu cầu không vượt số còn lại. Nhận là xác nhận đủ toàn bộ số ghế yêu cầu; không đủ thì từ chối và không giữ một phần. **Ghế còn lại = sức chứa − số ghế đã xác nhận.** R1 là **căn cứ kiểm thử**: nó cho biết kết quả nào được coi là đúng, độc lập với màn hình hiện đang làm gì.
+
+Phân tích cho tester biết cần kiểm tình huống nào. Ở đây, đó là yêu cầu đúng bằng số ghế còn lại. Thiết kế biến tình huống thành một phiếu kiểm cụ thể:
+
+- **Dữ liệu đầu:** WS-12 có sức chứa 12, đã xác nhận 11.
+- **Thao tác:** gửi yêu cầu đặt 1 ghế.
+- **Kỳ vọng theo r1:** được nhận, tổng 12, còn 0.
+- **Quan sát được:** để trống vì chưa chạy.
+
+Có thể lập phiếu này trước khi có màn hình.
+
+### Chạy lượt đã thiết kế khi đủ điều kiện
+
+Để **kiểm thử động**, cần đúng phiên bản có phần muốn kiểm chạy được, môi trường thử nghiệm được phép truy cập và dữ liệu ban đầu có thể dựng lại. Ví dụ, sau mỗi lượt, đưa WS-12 về đúng số ghế đã xác nhận của lượt kế tiếp; nếu dùng tiếp dữ liệu vừa bị thay đổi, lời từ chối có thể là do đã hết ghế. Môi trường thử nghiệm là nơi và điều kiện chạy, không phải người chịu trách nhiệm kiểm.
+
+## Một quy tắc, hai thời điểm có bản chạy
+
+<Term term="Waterfall" gloss="mô hình thác nước" locale="vi" /> tổ chức công
+việc theo các giai đoạn chủ đạo nối tiếp. Giao **tăng dần** nghĩa là mỗi đợt bổ
+sung một phần dùng được; làm **lặp** nghĩa là quay lại chỉnh phần đã có dựa trên
+điều vừa học. Hai cách sau có thể đi cùng nhau, chẳng hạn đợt thêm đặt nhóm cũng
+tinh chỉnh màn hình đặt cá nhân. Phần dùng được có thể chỉ mới nằm trong môi
+trường thử nghiệm, chưa nhất thiết phát hành cho người dùng.
+
+<Figure
+  caption="Cùng một quy tắc, hai phương án phát triển. Mũi tên chỉ thứ tự logic trong từng phương án, không phải cùng một trục thời gian."
+  image={{
+    src: reservationDeliveryPaths,
+    width: 344,
+    height: 536,
+    alt: "Hai phương án cùng bắt đầu bằng soát BK-17 r0 rồi thiết kế từ r1. Tuần tự: chuẩn bị cả hai lượt, đến S1-09 mới có bản ghép chạy cả hai. Tăng dần: I1-04 có đặt cá nhân; phản hồi giúp chọn phần kiểm lại khi I2-07 thêm đặt nhóm.",
+  }}
+/>
+
+Đọc hai nhánh như hai lựa chọn của cùng một đội, không phải hai đoạn nối tiếp. Trong phương án tuần tự minh họa, **S1-09** là bản đầu tiên chạy được cả hai luồng sau khi ghép các phần liên quan. Trước đó vẫn soát và thiết kế được; nếu phần tính số ghế chạy riêng rồi thì kiểm phần đó được, nhưng chưa biết luồng đặt hoàn chỉnh hoạt động ra sao. S1-09 ở đây là một mốc có thể kiểm, không có kết quả chạy được cung cấp.
+
+Trong phương án giao tăng dần, **I1-04** có đặt cá nhân; khi **I2-07** thêm đặt nhóm, đội có thể kiểm luồng mới và kiểm lại phần đặt cá nhân có thể bị ảnh hưởng, vì cả hai dựa trên cùng quy tắc số ghế. Việc chạy lại phần cũ để tìm ảnh hưởng ngoài ý muốn là **kiểm thử hồi quy**. Có bản mới không có nghĩa phải làm lại mọi lượt: chọn phần có liên quan và nói rõ bằng chứng mình thu được.
+
+<Term term="Agile" gloss="cách phát triển linh hoạt" locale="vi" /> khuyến khích
+giao phần mềm hoạt động thường xuyên và điều chỉnh khi có thông tin mới. Giao
+tăng dần có thể tạo nhịp phản hồi đó, nhưng không biến mọi đội thành một nhóm
+Scrum, cũng không bỏ việc lên kế hoạch hoặc ghi lại điều cần dùng lại. Nếu
+nghiệp vụ đổi quy tắc ở đợt sau, cập nhật kỳ vọng từ bản đã chốt mới; đừng lấy
+hành vi đang thấy làm quy tắc mới.
+
+### Bốn lựa chọn đi cùng thời điểm và phạm vi
+
+- **Ghi tới mức người sau có thể dùng.** Ở mốc bàn giao S1-09, người khác cần biết r1, phiên bản, dữ liệu đầu, thao tác và điều đã thấy để dựng lại lượt. Với cùng một nhóm trao đổi ở I1/I2, một ghi chú ngắn cạnh yêu cầu có thể đủ, nếu vẫn chỉ ra các thông tin đó và sửa khi căn cứ đổi. Nếu rủi ro đặt nhầm hoặc mất ghế cao, hay việc tái lập khó, cả hai đội đều cần ghi chi tiết hơn.
+- **Chọn cách kiểm theo điều cần biết.** Lượt dựng sẵn với một ghế còn lại cho phép đối chiếu kết quả tại ngưỡng trên cả hai phương án. Khi lần đầu gặp màn hình đặt nhóm, có thể thăm dò có mục tiêu: quan sát cách nhập số ghế và nơi thấy kết quả, rồi dùng điều vừa quan sát để chọn lượt kế tiếp. Người bấm tay theo các bước đã viết vẫn đang thực hiện lượt thiết kế sẵn, không mặc định là thăm dò.
+- **Tự động hóa phần đáng lặp.** Lượt cá nhân 11 ghế đã xác nhận, xin thêm 1, là ứng viên nếu kỳ vọng ổn định, có thể đưa dữ liệu về cùng trạng thái và cần chạy ở nhiều bản. Nếu r1 còn thay đổi hoặc không đặt lại được dữ liệu, đầu tư tự động ngay có thể cho tín hiệu khó tin hoặc phải sửa nhiều; nhóm tuần tự cũng có thể tự động hóa khi điều kiện phù hợp.
+- **Giao đích kiểm và phối hợp theo nhịp.** Ví dụ về cách phân công trên WS-12:
+  - **S1, theo mốc:** nghiệp vụ chốt r1 với góp ý của tester ở mốc yêu cầu; người phát triển kiểm phần chạy riêng nếu có, rồi bàn giao S1-09 và dữ liệu cần thiết để tester đối chiếu cả hai luồng.
+  - **I1/I2, theo đợt:** nghiệp vụ, người phát triển và tester trao đổi về r1 và dữ liệu kiểm ở từng đợt. Nhóm dùng phản hồi mà tester thu trên I1-04 để cùng chọn lượt đặt cá nhân cần kiểm lại khi thêm đặt nhóm ở I2-07.
+
+  Vai trò có thể thay đổi, nhưng phải phù hợp với chuyên môn và quyền truy cập; chuyển sai khác kèm bằng chứng cho người có thể xử lý. Kết quả ở phần chạy riêng không thay bằng chứng trên bản ghép.
+
+**Tự đối chiếu hai kế hoạch:** nếu theo mốc S1-09 và nếu theo hai đợt I1-04/I2-07, hãy giải thích năm lựa chọn: thời điểm và phạm vi lượt kiểm, mức ghi chép, lúc dùng lượt dựng sẵn hoặc thăm dò, điều kiện tự động hóa, và ai cần phối hợp ở từng mốc. Với mỗi lựa chọn, nêu lý do từ phần chạy được, nhu cầu bàn giao hoặc rủi ro của chính WS-12.
+
+## I2-07: dự đoán trước khi xem phản hồi
+
+Bạn có BK-17 r1 và một buổi WS-12 sức chứa **12 ghế**, đã xác nhận **9 ghế**. Trên bản I2-07, gửi một yêu cầu đặt nhóm **3 ghế**. Đây là dữ liệu riêng của lượt này, không phải trạng thái để lại từ một lượt trước.
+
+Trước khi mở phản hồi, hãy chọn **chấp nhận hoặc từ chối** theo r1. Ghi nhẩm **tổng ghế đã xác nhận**, **số ghế còn lại** và **một dấu hiệu trên màn hình** bạn sẽ dùng để đối chiếu.
 
 <details>
-<summary>Đối chiếu quyết định của bạn</summary>
+<summary>Xem phản hồi để đối chiếu</summary>
 
-Khi chỉ có bản nháp, có thể hỏi: “Tính 30 phút từ lúc gửi hay lúc xác nhận, và đúng thời điểm đủ 30 phút thì khách còn nhận được không?” Nếu tính từ lúc gửi, mốc đủ 30 phút là **14:36**; nếu tính từ lúc xác nhận, mốc đó là **14:38**. Hai cách hiểu có thể cho kết quả khác nhau ở _cùng một phút_. Đây là điểm chưa rõ của quy tắc, không phải kết quả không đạt của một bản chạy.
+**Mốc tham chiếu I1-04, đặt cá nhân.** Với 11 ghế đã xác nhận, xin thêm 1 ghế: mong đợi chấp nhận; quan sát mô phỏng cũng chấp nhận, tổng **12**, còn **0**. Ghi lại kết quả ấy để còn đối chiếu khi sang bản có đặt nhóm.
 
-**14:37 · Lượt độc lập**
+**I2-07, lượt đặt nhóm vừa dự đoán:**
 
-- **Kỳ vọng theo EC-01 v2:** Chỗ giữ còn hiệu lực, khách vẫn được nhận.
-- **Quan sát được cung cấp:** Không có kết quả thực tế của lượt này.
+- **Mong đợi theo r1:** chấp nhận đủ 3 ghế. Còn 12 − 9 = 3 ghế trước lượt, nên yêu cầu vừa đủ vẫn hợp lệ. Sau lượt, tổng **12**, còn **0**.
+- **Quan sát mô phỏng trên màn hình:** bị từ chối; tổng hiển thị **9**, còn **3**; danh sách không hiện lượt đặt mới.
 
-**14:38 · Lượt độc lập**
+Nếu bạn chọn từ chối vì nghĩ phải _còn dư_ ghế sau khi đặt, hãy đọc lại điều kiện “không vượt”: bằng số ghế còn lại cũng được. Dấu hiệu đối chiếu là trạng thái trả về, số ghế hiển thị hoặc lượt mới trong danh sách. Ghi được sai khác ở luồng đặt nhóm; riêng màn hình chưa cho biết dữ liệu đã lưu ra sao hay nguyên nhân nằm ở đâu.
 
-- **Kỳ vọng theo EC-01 v2:** Báo hết hạn, không cho nhận bằng chỗ giữ cũ; chỗ khả dụng từ 0 lên 1.
-- **Quan sát được cung cấp:** Trên bản T31, hệ thống vẫn cho nhận và số chỗ khả dụng vẫn là 0.
+**Hai kiểm tra tiếp theo, với dữ liệu đặt lại riêng:**
 
-Lượt 14:38 của T31 không phù hợp quy tắc đã chốt. Kiểm cả phản hồi lúc nhận và số chỗ ở kho giúp tránh kết luận chỉ dựa vào thông báo trên màn hình. Ta chưa biết bộ phận nào gây sai và không thể nói lượt 14:37 đạt khi chưa có kết quả. Hai lượt dùng dữ liệu khởi tạo riêng để lần nhận thành công ở lượt trước không làm thay đổi điều kiện lượt sau.
+- **Nhóm xin quá số còn lại:** trở về 9 ghế đã xác nhận rồi xin 4. Dự kiến từ chối, không giữ một phần, tổng **9**, còn **3**. **Chưa chạy**, nên không có quan sát cho trường hợp này.
+- **Đặt cá nhân trên I2-07:** đưa số đã xác nhận về 11 rồi xin thêm 1. Dự kiến chấp nhận; quan sát mô phỏng cũng chấp nhận, tổng **12**, còn **0**, như I1-04. Lượt này chỉ cho bằng chứng hồi quy với tình huống đặt cá nhân vừa đủ; không phủ nhận sai khác của luồng nhóm.
 
 </details>
 
-## Cùng quy tắc, hai nhịp làm việc
+## Mỗi đích kiểm cần một loại bằng chứng
 
-_Software Development Life Cycle_ (SDLC, vòng đời phát triển phần mềm) mô tả các hoạt động phát triển liên hệ và diễn ra theo nhịp nào. Với tester, nhịp đó làm thay đổi **lúc nào có căn cứ, có bản để chạy, và có đủ phần liên quan để nhìn thấy hậu quả**. Cùng quy tắc EC-01 v2, hãy nhìn vào thứ mỗi đội đã có, thay vì xếp tất cả các đội lên một lịch mẫu:
+<Term term="V-model" gloss="mô hình chữ V" locale="vi" /> thường được trình bày
+như một mô hình thuộc họ phát triển tuần tự. Nó giúp nối thứ đang được viết hay
+thiết kế với mục tiêu cần kiểm sau này; cách nối này cũng hữu ích khi áp dụng
+linh hoạt vào từng đợt tăng dần.
 
-| Nhịp và thứ đã có                                       | Việc có thể làm                                                                                                                     | Điều chưa thể kết luận                                                         |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Theo mốc tuần tự: có nháp, chưa có bản tích hợp.        | Soát hai cách tính; khi chốt quy tắc, ghi hai mốc và kết quả mong đợi, chuẩn bị dữ liệu thử.                                        | Chưa biết phần mềm nhận hay từ chối, hoặc kho có nhận lại chỗ hay không.       |
-| Theo mốc tuần tự: nay đã có bản tích hợp với kho.       | Chạy từng lượt sạch, đối chiếu cả phản hồi và số chỗ khả dụng của bản đó.                                                           | Kết quả của hai lượt không đại diện cho mọi trường hợp hoặc bản khác.          |
-| Giao từng phần: đợt 1 đã chạy được phần tạo và hết hạn. | Lấy phản hồi ngay ở phạm vi đã có; nếu đủ kết nối với kho thì quan sát được việc trả chỗ.                                           | Chưa thể kết luận chức năng hủy sẽ phối hợp đúng với hết hạn.                  |
-| Giao từng phần: đợt 2 đã thêm hủy.                      | Kiểm chức năng mới và kiểm lại trường hợp hết hạn có liên quan; xem việc hủy rồi tới mốc hết hạn có trả cùng một chỗ hai lần không. | Nếu thiếu phần kho trong bản đang chạy, chưa đủ bằng chứng cho tác động ở kho. |
+Ví dụ, người phụ trách nghiệp vụ cần biết người dùng có hoàn tất việc đặt chỗ được không; người đang thiết kế hai phần trao đổi cần biết số ghế được chuyển giữa chúng thế nào. Hai câu hỏi đều quan trọng, nhưng câu trả lời không đến từ cùng một quan sát.
 
-Trong _Waterfall_ (mô hình thác nước, theo các mốc tương đối tuần tự), khoảng cách giữa lúc có đặc tả và lúc có hệ tích hợp có thể dài. Vì vậy, công việc có ý nghĩa trước khi có bản chạy là làm rõ căn cứ và chuẩn bị các lượt kiểm sẽ chạy sau. Nếu dùng _V-model_ (mô hình chữ V), ta nhìn rõ hơn việc chuẩn bị đó nhờ nối hiện vật phía xây dựng với điều cần đánh giá phía kiểm thử:
+<Figure
+  caption="Bốn cặp minh họa trong V-model. Mũi tên nối căn cứ với đích kiểm, không ấn định lịch chạy hay người chạy."
+  image={{
+    src: reservationVModelObjectives,
+    width: 344,
+    height: 590,
+    alt: "Bốn cặp căn cứ và đích kiểm: nhu cầu đặt chỗ giúp thiết kế kiểm chấp nhận; r1 giúp kiểm cả luồng hệ thống; thiết kế trao đổi giúp kiểm số ghế truyền và việc không giữ dở; quy tắc chi tiết giúp kiểm kết quả khi xin số không dương, vừa đủ và xin vượt ở thành phần.",
+  }}
+/>
 
-| Căn cứ đang thành hình                       | Đích kiểm tương ứng có thể chuẩn bị                                     |
-| -------------------------------------------- | ----------------------------------------------------------------------- |
-| Quy tắc thời hạn giữ chỗ                     | Đánh giá khách được nhận hay bị chặn đúng theo thời hạn.                |
-| Thỏa thuận trao đổi giữa phần giữ chỗ và kho | Đánh giá hai phần phối hợp để một chỗ chưa dùng được trả lại đúng cách. |
+Hãy lần theo hàng **trao đổi giữa hai phần**: lúc thiết kế, chuẩn bị dữ liệu và điều cần quan sát; khi hai phần chạy cùng nhau, đối chiếu số ghế được chuyển và xem lần bị từ chối có để lại trạng thái giữ dở không. Phần tính đúng với dữ liệu cấp sẵn không chứng minh dữ liệu đó đã thực sự đi qua hai phần đúng.
 
-Đây là quan hệ **căn cứ ↔ đích kiểm**, không phải thứ tự chạy hay sơ đồ phân công. Một hiện vật có thể phục vụ nhiều lượt kiểm. Mô hình minh họa đơn giản cũng không làm mất việc kiểm tương tác; nếu lỗi xảy ra khi hai phần trao đổi, biết phần tính thời hạn chạy đúng chưa đủ.
+Mũi tên gợi ý cách thiết kế kiểm; không ấn định thứ tự chạy, vai trò hay mỗi căn cứ chỉ được có một đích.
 
-Trong cách phát triển _iterative_ (lặp), đội quay lại tinh chỉnh điều đã hiểu hoặc đã làm. Chốt lại mốc bắt đầu sau khi đọc nháp là một lượt tinh chỉnh. _Incremental_ (tăng dần) nói tới việc bổ sung năng lực: thêm khả năng hủy vào phần vốn chỉ hỗ trợ tạo và hết hạn. Hai việc có thể xảy ra trong cùng đợt. “Có một vòng mới” không đồng nghĩa “đã có bản đủ cho mọi lượt kiểm”.
+### Điều giữ lại qua mọi nhịp
 
-## Năm quyết định đổi theo nhịp
+1. **Đặt một việc đánh giá cạnh việc đang xây.** Khi thiết kế trao đổi số ghế, lên mục tiêu kiểm trao đổi; khi có luồng chạy được, dùng nó để thu quan sát tương ứng.
+2. **Tách mục tiêu theo cấp độ.** Đúng ở phép tính, đúng khi truyền số ghế và dùng được cả luồng là những bằng chứng khác nhau; thu từng loại theo rủi ro cần xử lý.
+3. **Phân tích và thiết kế sớm khi có căn cứ.** Từ r1 có thể chọn dữ liệu sát ngưỡng và điều cần thấy, không đợi đến hôm chạy mới nghĩ cách kiểm.
+4. **Mời tester phản hồi ngay trên bản nháp.** Câu hỏi “vừa đủ có được nhận không?” ở r0 đáng giải quyết trước khi ai đó mã hóa một cách hiểu chưa thống nhất.
 
-1. **Kiểm lúc nào, và tới đâu?**
+### Thử chuyển sang tủ gửi đồ
 
-   Hãy bắt đầu từ phần đã sẵn có và câu hỏi cần trả lời. Chưa có bản thì đọc nháp, thiết kế lượt kiểm; có phần tính thời hạn chạy độc lập thì có thể kiểm quy tắc ở phần đó. Muốn biết quá hạn có trả chỗ về kho không thì cần tới phạm vi có cả tương tác cần quan sát. Đợt mới có hủy thì phạm vi thay đổi: thêm kiểm hủy, đồng thời kiểm lại phần hết hạn mà việc hủy có thể ảnh hưởng. Phạm vi không phình ra chỉ vì đổi tên mô hình.
+Một dãy tủ có **8 ô**, **6 ô đã được cấp**; quy tắc đã duyệt là cấp đủ nếu yêu cầu dương và không vượt số ô còn trống, nếu thiếu thì không giữ lẻ. Đợt 1 cho phép mượn một ô, đợt 2 thêm mượn nhiều ô cùng lúc. Trên đợt 2, khi xin **2 ô**, màn hình báo từ chối, vẫn hiện **6 đã cấp, 2 còn trống**.
 
-2. **Ghi chi tiết đến đâu?**
-
-   Một đội bàn giao qua nhiều mốc có thể cần ghi tách phiên bản quy tắc, dữ liệu thử và kết quả để người ở mốc sau dựng lại được lượt đó. Đội gặp nhau thường xuyên có thể dùng ví dụ ngắn ngay trong phiếu công việc. Cả hai vẫn cần giữ ít nhất thông tin đủ để trả lời: đã đối chiếu với quy tắc nào, trên bản nào và trong điều kiện nào? Thiếu các dấu vết này, một chữ “đạt” không giúp người khác hiểu điều đã kiểm.
-
-3. **Chọn cách kiểm nào?**
-
-   Khi cần biết câu “30 phút” có hai cách hiểu, đọc và soát nháp trả lời trực tiếp hơn bấm thử một bản ngẫu nhiên. Khi đã có kỳ vọng và bản chạy, đối chiếu kết quả ở từng mốc. Khi lần đầu có cả hủy lẫn hết hạn, có thể dành một lượt kiểm khám phá có mục tiêu: theo dõi trạng thái chỗ nếu khách hủy sát mốc hết hạn. Đích kiểm và căn cứ chọn cách kiểm; tên mô hình không tự chọn thay bạn.
-
-4. **Lặp bằng tay hay tự động?**
-
-   - Nếu đội có bản mới thường xuyên, kỳ vọng đã ổn định và dữ liệu khởi tạo có thể đặt lại đáng tin cậy, một lượt tự động kiểm mốc hết hạn có thể báo nhanh khi phần cũ bị hỏng.
-   - Nếu quy tắc còn đổi liên tục hoặc cách đặt lại dữ liệu chưa chắc chắn, công duy trì phép kiểm dễ vượt lợi ích; trao đổi và kiểm chọn lọc thường có ích hơn trước mắt.
-
-   Dự án theo mốc cũng có thể tự động hóa khi cần lặp, và dự án _Agile_ (phát triển thích ứng, dùng phản hồi để điều chỉnh) vẫn có chỗ cho kiểm thủ công, lập kế hoạch và tài liệu đủ dùng.
-
-5. **Ai cần biết gì và khi nào?**
-
-   Trong ví dụ này, người nghiệp vụ chốt mốc và điều phải xảy ra, lập trình viên có thể kiểm riêng phép tính thời hạn, tester có thể soát nháp rồi kiểm phản hồi cùng số chỗ ở bản tích hợp. Một người có thể đảm trách nhiều việc; cách chia phụ thuộc đội. Điều cần giữ là người có thể quyết định nhận được câu hỏi hoặc bằng chứng đúng lúc, thay vì chờ một vai trò “phụ trách kiểm thử” đến cuối mới thấy vấn đề.
-
-## Bốn việc vẫn cần, dù đội làm theo nhịp nào
-
-1. **Nối việc xây với việc đánh giá tương ứng.** Khi viết quy tắc giữ chỗ, soát tính rõ ràng và khả năng đối chiếu của nó. Khi xây phần trao đổi với kho, chuẩn bị kiểm tương tác đó.
-2. **Đặt đích khác nhau cho từng cấp kiểm.** Kiểm phần tính giờ trả lời “mốc hết hạn có đúng không?”. Kiểm phần giữ chỗ phối hợp với kho trả lời “chỗ hết hạn có được trả lại không?”. Đích thứ hai không chỉ là lặp lại đích thứ nhất trên màn hình lớn hơn.
-3. **Phân tích và thiết kế sớm cho cấp tương ứng.** Khi quy tắc và thiết kế đang thành hình, có thể xác định cần kiểm mốc nào, với dữ liệu nào và mong thấy gì. Cần đợi đối tượng chạy được mới thu kết quả động.
-4. **Cho tester xem sản phẩm công việc ngay khi có nháp.** Hỏi người nghiệp vụ về 14:06 hay 14:08 trước khi đội dùng một cách hiểu để xây. “Chưa chốt đặc tả” là lý do để phản hồi sớm, không phải lý do bỏ qua bản nháp.
-
-### Thử chuyển sang ngữ cảnh khác
-
-Trung tâm học liệu đang làm tính năng giữ máy tính bảng 20 phút. Đội A mới có câu nháp và phải bàn giao điều khoản cho một đội khác. Đội B giao bản hàng tuần, đã có phần tạo và hết hạn chạy được, tuần tới mới thêm hủy.
-
-- Với đội A, hãy nói một điều bạn có thể ghi nhận từ nháp và một kết luận về bản chạy chưa có căn cứ. Nếu đợt sau đội chỉnh cách tính mốc, việc đó khác gì thêm chức năng hủy?
-- Đề xuất cho mỗi đội thời điểm và phạm vi kiểm, mức chi tiết ghi lại, cách kiểm, việc đáng hoặc chưa đáng tự động, và ai có thể giúp chốt hoặc dùng kết quả. Nêu một bằng chứng nên giữ ở cả hai đội và một việc vẫn phải đợi.
-- Đồng nghiệp nói “đợi có chức năng hủy rồi mới bắt đầu kiểm”, dù đã có nháp và phần tính giờ chạy riêng. Dựa vào bốn thực hành ở trên, bạn sẽ đề nghị bắt đầu từ đâu? Điều gì phải được ghi là **chưa có kết quả**?
+Tự ghi kỳ vọng và sai khác bằng một câu chỉ nói điều màn hình cho thấy. Sau đó chọn phần có thể kiểm ngay trong đợt 1 và phần cần đợt 2. Để phân biệt dữ liệu đã có với việc mới chuẩn bị, xem thêm phiếu dự kiến: **đặt lại 6 ô đã cấp, xin 3; kỳ vọng từ chối, vẫn 6 đã cấp và 2 còn trống; chưa chạy**. Bạn có đủ căn cứ để báo kết quả của lượt xin 3 chưa?
 
 <LearningBlock kind="takeaways" locale="vi" id="f02-01-takeaways">
 
-- Nhịp phát triển thay đổi thời điểm và phạm vi **có thể lấy chứng cứ**, không quyết định rằng kiểm thử phải đến cuối.
-- Hãy hỏi hiện có sản phẩm công việc hay bản chạy nào, nó trả lời được câu hỏi nào, và còn phần nào thiếu.
-- Gắn việc kiểm tương ứng với việc xây, giữ mục đích riêng cho từng cấp, chuẩn bị sớm và xem bản nháp ngay khi có.
+- Căn cứ cho biết điều gì là đúng; bản chạy và dữ liệu phù hợp mới cho phép quan sát hành vi. Ngay khi mới có bản nháp, tester đã có thể góp ý.
+- Giao từng phần tạo mốc kiểm sớm cho phần đã chạy và lý do kiểm lại nơi có thể bị ảnh hưởng. Mỗi đích kiểm cần đúng bằng chứng của nó.
 
 </LearningBlock>

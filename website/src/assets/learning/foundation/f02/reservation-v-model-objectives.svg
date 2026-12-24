@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="590" viewBox="0 0 344 590" role="img" aria-labelledby="title description" xml:lang="vi">
+  <title id="title">Thiết kế kiểm từ căn cứ đang có</title>
+  <desc id="description">Bốn cặp minh họa: nhu cầu đặt chỗ giúp thiết kế kiểm chấp nhận; r1 giúp kiểm cả luồng hệ thống; thiết kế trao đổi giúp kiểm số ghế truyền và việc không giữ dở; quy tắc chi tiết giúp kiểm số không dương, vừa đủ và xin vượt ở thành phần. Mỗi mũi tên nối hai phần trong cùng một cặp, không biểu thị trình tự chạy.</desc>
+  <rect x="1" y="1" width="342" height="588" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <g fill="#fff" stroke="#e2e8f0" stroke-width="2">
+    <rect x="12" y="79" width="320" height="117" rx="12"/>
+    <rect x="12" y="207" width="320" height="105" rx="12"/>
+    <rect x="12" y="323" width="320" height="121" rx="12"/>
+    <rect x="12" y="455" width="320" height="123" rx="12"/>
+  </g>
+  <g fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M28 136v20h16m-5-5 5 5-5 5"/>
+    <path d="M28 241v29h16m-5-5 5 5-5 5"/>
+    <path d="M28 385v19h16m-5-5 5 5-5 5"/>
+    <path d="M28 517v19h16m-5-5 5 5-5 5"/>
+  </g>
+  <g font-family="Noto Sans, Arial, sans-serif" font-size="18" fill="#1e293b">
+    <text x="28" y="31" font-weight="700" font-size="20">Căn cứ đang có</text>
+    <text x="55" y="59" font-weight="700" font-size="20" fill="#9a3412">Đích kiểm tương ứng</text>
+
+    <text x="28" y="108">Nhu cầu người dùng: đặt chỗ</text>
+    <text x="28" y="131">cho buổi học</text>
+    <text x="55" y="160"><tspan font-weight="700">Chấp nhận:</tspan> hoàn tất việc</text>
+    <text x="55" y="183">đặt chỗ cần thiết</text>
+
+    <text x="28" y="236">Quy tắc hệ thống: BK-17 r1</text>
+    <text x="55" y="274"><tspan font-weight="700">Hệ thống:</tspan> kết quả và số ghế</text>
+    <text x="55" y="297">đúng trên cả luồng</text>
+
+    <text x="28" y="352">Thiết kế trao đổi giữa phần</text>
+    <text x="28" y="375">đặt chỗ và phần quản lý ghế</text>
+    <text x="55" y="408"><tspan font-weight="700">Tích hợp:</tspan> truyền đúng</text>
+    <text x="55" y="431">số ghế; từ chối không giữ dở</text>
+
+    <text x="28" y="484">Quy tắc chi tiết: số yêu cầu &gt; 0</text>
+    <text x="28" y="507">và không vượt số ghế còn</text>
+    <text x="55" y="540"><tspan font-weight="700">Thành phần:</tspan> đúng với số</text>
+    <text x="55" y="563">không dương, vừa đủ và vượt</text>
+  </g>
+</svg>
