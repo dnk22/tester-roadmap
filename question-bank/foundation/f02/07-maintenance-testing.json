@@ -37,7 +37,7 @@
           "importance": "recommended"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -80,7 +80,7 @@
           "importance": "recommended"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -113,7 +113,7 @@
       "explanation": "Định dạng là điểm dùng chung nhưng mỗi nơi đọc một đầu vào khác nhau và có một việc phải giữ. Việc mã không đổi nghĩa không bảo đảm sổ trực đọc đúng mã từ định dạng mới; sổ trực đọc đúng cũng không thay cho lịch treo. Có thể lần theo hai phụ thuộc trước khi chốt thay đổi, chưa cần chờ lỗi xuất hiện.",
       "difficulty": "beginner",
       "references": [],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -156,7 +156,7 @@
           "importance": "recommended"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -189,7 +189,7 @@
       "explanation": "Với P-18, kỳ vọng một dòng, quan sát hai dòng: phép kiểm nhật ký không đạt. Nhật ký không cho biết đầu ra máy in hay nơi tạo ra bản ghi lặp. Thiếu lượt chạy tương đương ở bản cũ, cũng chưa có căn cứ nói sai lệch chỉ xuất hiện sau nâng cấp.",
       "difficulty": "intermediate",
       "references": [],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -222,7 +222,7 @@
       "explanation": "Đọc được phiếu cũ và thấy ngày gốc là điều kiện để bắt đầu, chưa phải kết quả gia hạn. Cần quan sát ngày mới ở cả phiếu và dòng bàn giao của đúng H-39. Một dòng chỉ trùng ngày hoặc một lượt thành công trên phiếu tạo mới không chứng minh hồ sơ cũ này vẫn xử lý được.",
       "difficulty": "intermediate",
       "references": [],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -255,7 +255,7 @@
       "explanation": "“Đã nhận” ở đầu ghi không đồng nghĩa “Sẵn sàng” ở nơi dùng bản ghi. Quầy phụ thuộc vào trạng thái đó dù quy tắc phát không đổi, nên cần lần theo cùng mã và xem công việc ở quầy phản ứng ra sao. Quan sát của Q-24 chưa cho biết nơi nào gây sai lệch hay các nơi đọc khác có bị ảnh hưởng không.",
       "difficulty": "intermediate",
       "references": [],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -288,7 +288,7 @@
       "explanation": "Hai nhóm có thể cùng dùng K2; điều cần duy nhất là mỗi cặp nhóm và mã. Cặp Tím K2 xuất hiện hai lần, cặp Tím N1 không xuất hiện và Cam V5 đổi từ Vắng thành Có mặt. Đếm bốn dòng ở mỗi bên không phát hiện được ba sai lệch đó.",
       "difficulty": "beginner",
       "references": [],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -331,7 +331,7 @@
           "importance": "recommended"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -364,7 +364,7 @@
       "explanation": "Hai yêu cầu cần hai quan sát: đúng vai trò mở đúng hồ sơ, và chính vai trò đó khôi phục báo cáo từ kho rồi kiểm nội dung mong đợi. Thấy mã trong danh mục, đọc bản báo cáo có sẵn hoặc nhận kết quả từ người có quyền khác không chứng minh đủ điều kiện này.",
       "difficulty": "beginner",
       "references": [],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }

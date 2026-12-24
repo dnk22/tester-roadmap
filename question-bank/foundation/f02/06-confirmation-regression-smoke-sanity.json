@@ -40,7 +40,7 @@
           "description": "Một lần chạy, hai câu hỏi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -86,7 +86,7 @@
           "description": "Một lần chạy, hai câu hỏi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -132,7 +132,7 @@
           "description": "Một lần chạy, hai câu hỏi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -178,7 +178,7 @@
           "description": "Một lần chạy, hai câu hỏi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -224,7 +224,7 @@
           "description": "Một lần chạy, hai câu hỏi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -270,7 +270,7 @@
           "description": "Một lần chạy, hai câu hỏi; Lần đường ảnh hưởng để chọn chỗ kiểm tiếp"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -316,7 +316,7 @@
           "description": "Lần đường ảnh hưởng để chọn chỗ kiểm tiếp"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -362,7 +362,7 @@
           "description": "Lần đường ảnh hưởng để chọn chỗ kiểm tiếp"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -408,7 +408,7 @@
           "description": "Một lượt nhanh không nói thay phạm vi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -454,7 +454,7 @@
           "description": "Một lượt nhanh không nói thay phạm vi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }

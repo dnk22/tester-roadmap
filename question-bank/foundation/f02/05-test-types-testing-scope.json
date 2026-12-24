@@ -40,7 +40,7 @@
           "description": "Đúng việc và làm việc đó tốt đến đâu"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -86,7 +86,7 @@
           "description": "Hai kết luận từ một bảng kết quả"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -132,7 +132,7 @@
           "description": "Chất lượng không chỉ là nhanh hay chậm"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -178,7 +178,7 @@
           "description": "Chất lượng không chỉ là nhanh hay chậm"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -224,7 +224,7 @@
           "description": "Cùng thao tác, khác cơ sở chọn ca"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -270,7 +270,7 @@
           "description": "Đổi đúng một điều kiện"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -316,7 +316,7 @@
           "description": "Cùng thao tác, khác cơ sở chọn ca"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -364,7 +364,7 @@
           "description": "Đúng việc và làm việc đó tốt đến đâu; Cùng thao tác, khác cơ sở chọn ca"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -410,7 +410,7 @@
           "description": "Theo hết hành trình không có nghĩa thử hết mọi đường"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -456,7 +456,7 @@
           "description": "Theo hết hành trình không có nghĩa thử hết mọi đường"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -502,7 +502,7 @@
           "description": "Theo hết hành trình không có nghĩa thử hết mọi đường"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
