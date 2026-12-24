@@ -280,7 +280,7 @@
       "id": "f02-05-q07",
       "lessonId": "foundation-f02-test-types-testing-scope",
       "type": "SINGLE_CHOICE",
-      "content": "Bảng tin có hai luồng cấp thông báo: theo khu vực hoặc cho toàn bộ thành viên. Nhóm chọn hai hồ sơ thử để nhắm tới hai luồng. Nhật ký mỗi lượt chỉ ghi nội dung lời nhắc hiển thị đúng, không cho biết luồng nào đã cấp nội dung. Nên báo gì về cách chọn ca và bằng chứng thu được?",
+      "content": "Sơ đồ xử lý nội bộ của bản đang thử chỉ ra hai luồng đã triển khai trong bảng tin: đọc danh sách thông báo theo khu vực và đọc danh sách thông báo cho toàn bộ thành viên. Dựa vào hai luồng trên sơ đồ, nhóm chọn hai hồ sơ thử để nhắm tới từng luồng. Nhật ký mỗi lượt chỉ ghi nội dung lời nhắc hiển thị đúng, không cho biết luồng nào đã cấp nội dung. Nên báo gì về cách chọn ca và bằng chứng thu được?",
       "options": [
         {
           "id": "a",
