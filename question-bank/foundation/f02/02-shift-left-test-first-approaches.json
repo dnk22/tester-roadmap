@@ -1,0 +1,442 @@
+[
+  {
+    "question": {
+      "id": "f02-02-q01",
+      "lessonId": "foundation-f02-shift-left-test-first-approaches",
+      "type": "SINGLE_CHOICE",
+      "content": "Dự thảo vé chuyển tuyến xe buýt ghi “chuyển trong 30 phút”, nhưng chưa nói tính từ lần quẹt lên xe đầu hay lần quẹt xuống. Đội chưa xây phần tính hạn. Việc nào làm rõ quyết định sớm mà không nhầm với kiểm bản chạy?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dời buổi thử từ cuối tuần lên đầu tuần, giữ hai cách hiểu để chọn sau khi đã chạy thử."
+        },
+        {
+          "id": "b",
+          "content": "Nhờ người phụ trách chốt lần quẹt tính hạn và lưu ví dụ phân biệt hai cách; kiểm xử lý thực tế khi có bản chạy."
+        },
+        {
+          "id": "c",
+          "content": "Lập một lượt kiểm theo lần quẹt lên xe, rồi dùng nó làm quy tắc tạm cho bản đầu thay vì chờ làm rõ."
+        },
+        {
+          "id": "d",
+          "content": "Chốt dữ liệu mẫu cho buổi thử, gửi bản nháp để đọc và dành câu hỏi về lần quẹt cho đợt thử tích hợp."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Lấy phản hồi sớm có ích khi người có thẩm quyền giải quyết điều làm thay đổi hành vi hai bên kỳ vọng. Ví dụ phân biệt hai lần quẹt giữ quyết định đó để xây và kiểm. Dời lịch hay chọn mốc thay người phụ trách chưa giải quyết được mơ hồ; bản chạy vẫn cần kiểm sau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.5: Dịch hoạt động kiểm thử về sớm (Shift Left)",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=27",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-02-q02",
+      "lessonId": "foundation-f02-shift-left-test-first-approaches",
+      "type": "SINGLE_CHOICE",
+      "content": "Quyền in của sinh viên dùng được tối đa 5 phút tính từ lúc máy chủ đưa yêu cầu vào hàng đợi, kể cả đúng phút thứ 5. Một yêu cầu giả lập được bấm gửi lúc 09:08, vào hàng đợi lúc 09:10 và được báo sẵn sàng lúc 09:11. Mỗi lượt kiểm độc lập. Hôm nay mới có quy tắc; khi có bản ghép mới đọc được sự kiện hàng đợi thật. Nên làm gì ở hai mốc?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi kỳ vọng 09:15 được in, 09:16 bị từ chối; khi ghép, chỉ nhìn thời điểm máy báo sẵn sàng để xác nhận mốc tính."
+        },
+        {
+          "id": "b",
+          "content": "Ghi kỳ vọng 09:15 và 09:16 đều bị từ chối theo lúc bấm gửi; khi ghép, đối chiếu sự kiện hàng đợi và kết quả cấp quyền."
+        },
+        {
+          "id": "c",
+          "content": "Đợi bản ghép để có thể ghi hai kỳ vọng quanh hạn; lúc đó kiểm sự kiện hàng đợi và kết quả cấp quyền trong cùng lượt."
+        },
+        {
+          "id": "d",
+          "content": "Ghi kỳ vọng 09:15 được in, 09:16 bị từ chối; khi ghép, đối chiếu sự kiện vào hàng đợi và kết quả cấp quyền."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Cộng 5 phút từ 09:10 và tính cả đúng hạn nên có thể ghi ngay hai kết quả mong đợi. Bản ghép còn phải cho thấy hệ thống thực sự dùng sự kiện vào hàng đợi và cấp quyền đúng. Giờ bấm gửi hay giờ báo sẵn sàng không chứng minh được điều đó.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.5: Dịch hoạt động kiểm thử về sớm (Shift Left)",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=27",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-02-q03",
+      "lessonId": "foundation-f02-shift-left-test-first-approaches",
+      "type": "SINGLE_CHOICE",
+      "content": "Phần đọc nội dung vé QR đã chạy riêng được với chuỗi nhập trực tiếp. Quy ước thử đã chốt: chuỗi đúng phải cho ra mã vé, chuỗi thiếu mã phải bị từ chối. Máy quét thực tế chưa gửi dữ liệu lên được. Kế hoạch nào vừa cho phản hồi hôm nay vừa giữ đúng việc phải kiểm sau?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kiểm phần đọc bằng chuỗi mẫu; khi máy quét kết nối, quan sát chuỗi thực gửi và kết quả mà phần đọc trả về."
+        },
+        {
+          "id": "b",
+          "content": "Kiểm phần đọc bằng chuỗi mẫu; khi máy quét kết nối, xác nhận thiết bị báo đã gửi mà không cần đối chiếu dữ liệu đến."
+        },
+        {
+          "id": "c",
+          "content": "Đợi máy quét kết nối rồi kiểm cả việc gửi và nội dung; hôm nay chỉ ghi cấu hình để tái hiện các lượt đó."
+        },
+        {
+          "id": "d",
+          "content": "Nạp lại chuỗi mẫu từng lấy từ một máy quét; coi đó là kết quả trao đổi của máy hiện tại rồi thử thêm chuỗi thiếu mã."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Phần đọc chạy được nên có thể kiểm nó xử lý đầu vào hợp lệ và thiếu mã ra sao. Chuỗi đưa trực tiếp vào không đi qua máy quét đang xét, dù lấy từ thiết bị tương tự. Khi kết nối sẵn sàng, phải nhìn cả đầu vào thực sự đến và kết quả xử lý.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.5: Dịch hoạt động kiểm thử về sớm (Shift Left)",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=27",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-02-q04",
+      "lessonId": "foundation-f02-shift-left-test-first-approaches",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội tra cứu hiện vật sắp chốt có tìm cả tên cũ của hiện vật hay không. Nhãn mẫu thay mỗi ngày; trước khi xây, đội có 30 phút với người quản lý để chốt quy tắc, đủ soát hai nhãn cố định nhưng chưa có người duy trì bộ dữ liệu tự động. Bản tích hợp sẽ có sau. Cách nào lấy phản hồi sớm với công sức phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng 30 phút để thống nhất bộ tự động theo danh mục đổi mỗi ngày, rồi lấy kết quả bộ đó thay lượt thử của người dùng."
+        },
+        {
+          "id": "b",
+          "content": "Dành 30 phút bàn thời điểm thử, hoãn chốt tên cũ đến lúc có danh mục thật và một người dùng thử chức năng."
+        },
+        {
+          "id": "c",
+          "content": "Dùng 30 phút để chốt cách tìm qua hai nhãn cố định; giữ lượt thử tra cứu của người dùng cho bản tích hợp."
+        },
+        {
+          "id": "d",
+          "content": "Chọn một nhãn mẫu và tự đặt kỳ vọng để lập kiểm tự động; đợi người quản lý xem kết quả ở lượt thử tích hợp."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Chỗ dễ phải làm lại là cách hiểu về tên cũ. Hai nhãn cố định đủ hỗ trợ quyết định trong buổi ngắn, không bắt đội bảo trì cả danh mục biến động. Phản hồi về quy tắc chưa cho biết người dùng tìm được gì qua luồng tích hợp với dữ liệu đại diện.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.5: Dịch hoạt động kiểm thử về sớm (Shift Left)",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=27",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-02-q05",
+      "lessonId": "foundation-f02-shift-left-test-first-approaches",
+      "type": "SINGLE_CHOICE",
+      "content": "Ở dự án xếp hàng sửa nhà thuê, đội vốn đọc nháp yêu cầu ngay khi có nháp. Trước đây, lượt chạy kiểm thứ tự ưu tiên chỉ làm khi ghép toàn hệ thống. Nay thiết kế đã chốt và bộ sắp xếp chạy riêng được với dữ liệu đã chuẩn bị; phần chuyển phiếu từ cổng tiếp nhận thì chưa ghép. Việc nào là một thay đổi cụ thể theo hướng shift left?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ nguyên lịch đọc nháp và lịch chạy tích hợp, nhưng ghi thêm mục tiêu phản hồi sớm vào kế hoạch."
+        },
+        {
+          "id": "b",
+          "content": "Đọc lại quy tắc ưu tiên ở buổi soát thiết kế và ghi rằng lượt chạy kiểm thứ tự đã có kết quả."
+        },
+        {
+          "id": "c",
+          "content": "Giữ lượt kiểm thứ tự đến mốc tích hợp vì đội đã đọc nháp sớm, rồi chạy kèm lượt chuyển phiếu."
+        },
+        {
+          "id": "d",
+          "content": "Chạy kiểm thứ tự trên bộ sắp xếp ngay bây giờ; giữ lượt kiểm chuyển phiếu cho khi các phần ghép được."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Lần này đội chuyển một hoạt động vốn làm muộn về sớm vì đã có phần chạy riêng và dữ liệu phù hợp. Đọc nháp vẫn là một cách lấy phản hồi sớm nhưng giữ nguyên lịch đọc không phải thay đổi đang xét. Phần chuyển phiếu chưa có để lấy bằng chứng, nên không cần ép về cùng mốc.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.5: Dịch hoạt động kiểm thử về sớm (Shift Left)",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=27",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-02-q06",
+      "lessonId": "foundation-f02-shift-left-test-first-approaches",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội làm album ảnh muốn phần tạo nhãn hiển thị ngày chụp, không phải ngày tải lên. Ngày chụp mẫu là 12/5 và ngày tải lên là 13/5. Dòng nhật ký nào là lượt RED có ích để dẫn bước sửa trong TDD?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Trước khi sửa, lượt kiểm dừng vì bộ dữ liệu mẫu chưa tải được; không thấy nhãn ngày."
+        },
+        {
+          "id": "b",
+          "content": "Sau khi sửa, đội thêm lượt kiểm và thấy nhãn hiện 12/5; dữ liệu được tải thành công."
+        },
+        {
+          "id": "c",
+          "content": "Trước khi sửa, lượt kiểm chạy với cả hai ngày và thấy nhãn hiện 13/5 thay vì 12/5."
+        },
+        {
+          "id": "d",
+          "content": "Trước khi sửa, lượt kiểm chạy với hai ngày và đối chiếu được nhãn có đúng định dạng ngày."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Lượt kiểm được viết trước bước sửa và đã quan sát đúng sai khác cần xử lý: phần đang trả ngày tải lên. Không có đầu vào thì chưa đo được hành vi, còn kiểm định dạng có thể đạt dù ngày bị chọn sai. Lượt thêm sau sửa không phải bằng chứng RED của vòng này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.3: Phát triển định hướng kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-02-q07",
+      "lessonId": "foundation-f02-shift-left-test-first-approaches",
+      "type": "SINGLE_CHOICE",
+      "content": "Một lượt kiểm viết trước yêu cầu phần gắn nhãn sơ đồ ghế trả “Sát lối đi” cho ghế A2. Lượt đầu trả sai. Sau thay đổi vừa đủ, chính lượt đó trả “Sát lối đi”. Dòng nhật ký tiếp theo nào phù hợp với bước refactor sau GREEN?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tách phần đặt nhãn để dễ đọc, sửa kỳ vọng A2 thành “Gần lối đi” và ghi lượt kiểm đạt."
+        },
+        {
+          "id": "b",
+          "content": "Tách phần đặt nhãn để dễ đọc, chạy lại lượt A2 và vẫn nhận “Sát lối đi”."
+        },
+        {
+          "id": "c",
+          "content": "Tách phần đặt nhãn để dễ đọc, rồi dùng kết quả lượt GREEN trước khi tách cho bản đã tách."
+        },
+        {
+          "id": "d",
+          "content": "Giữ phần mới, đổi dữ liệu từ A2 sang A3 và ghi rằng hành vi A2 vẫn đạt như lúc GREEN."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "GREEN đến từ việc lượt đã đỏ nay đạt sau thay đổi vừa đủ. Refactor chỉnh cấu trúc mà không đổi lời hứa với lượt A2; chạy lại chính lượt đó cho bằng chứng sau khi dọn. Đổi kỳ vọng, đổi ca hoặc viện kết quả từ bản trước không chứng minh điều này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.3: Phát triển định hướng kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-02-q08",
+      "lessonId": "foundation-f02-shift-left-test-first-approaches",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội làm chức năng đăng ký bữa trưa cho trường mầm non. Ghi chép nào đủ cho thấy họ đã dùng ATDD cho điều kiện “chỉ đăng ký khi còn suất”?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Trước khi xây, nghiệp vụ, lập trình viên và tester cùng chốt ví dụ còn và hết suất, gồm kết quả phải thấy."
+        },
+        {
+          "id": "b",
+          "content": "Sau khi xây, người phụ trách bữa ăn dùng bản chạy để duyệt hai tình huống còn và hết suất cùng tester."
+        },
+        {
+          "id": "c",
+          "content": "Trước khi xây, lập trình viên viết kiểm tự động cho phần đếm suất rồi báo cho người phụ trách bữa ăn khi lượt kiểm đạt."
+        },
+        {
+          "id": "d",
+          "content": "Trước khi xây, tester chép tiêu chí vào mẫu kiểm chấp nhận để cả đội xem sau khi kết thúc phát triển."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Dấu hiệu không phải tên mẫu kiểm hay việc có người nghiệp vụ nghiệm thu. ATDD dùng các ví dụ chấp nhận được những người liên quan cùng thống nhất trước triển khai để làm rõ điều phải xây. Kiểm một phần riêng hoặc duyệt sau xây có ích nhưng không cung cấp dấu vết đó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.3: Phát triển định hướng kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-02-q09",
+      "lessonId": "foundation-f02-shift-left-test-first-approaches",
+      "type": "SINGLE_CHOICE",
+      "content": "Ki-ốt tại kho cần xử lý yêu cầu in lại khi kiện hàng đã có nhãn còn hiệu lực. Ghi chép nào cho thấy cách làm BDD, thay vì chỉ có chữ giống một ví dụ hành vi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tester viết ví dụ Given/When/Then sau khi chạy thử; tệp ví dụ không được dùng để lấy phản hồi từ lượt chạy nào."
+        },
+        {
+          "id": "b",
+          "content": "Nhân viên kho và đội phát triển thống nhất cách xử lý bằng lời, nhưng lượt chạy chỉ kiểm máy in bật được."
+        },
+        {
+          "id": "c",
+          "content": "Lập trình viên viết lượt kiểm trước cho bộ đếm số lần in; lượt đó dẫn sửa nhưng không đi qua thảo luận và ví dụ nghiệp vụ."
+        },
+        {
+          "id": "d",
+          "content": "Nhân viên kho và đội phát triển cùng chốt ví dụ không tạo nhãn thứ hai; họ gắn ví dụ với lượt chạy kiểm số nhãn thực tế."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Dấu vết đầy đủ nối một hành vi có ích cho nhân viên kho với cách mô tả cả đội hiểu và một lượt kiểm quan sát chính hành vi đó. Cú pháp đẹp, trao đổi chưa nối với lượt kiểm, hoặc vòng kiểm kỹ thuật riêng đều không cho đủ bằng chứng cho kết luận này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.3: Phát triển định hướng kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-02-q10",
+      "lessonId": "foundation-f02-shift-left-test-first-approaches",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Đội làm phiếu ưu đãi lễ hội ghi hai việc. A: trước khi xây, nghiệp vụ, lập trình viên và tester cùng chốt ví dụ chấp nhận từ tiêu chí hiện mã khi còn lượt. B: lập trình viên viết trước một lượt kiểm phần tính lượt, chạy thấy kết quả sai, sửa vừa đủ rồi dọn cấu trúc và chạy lại vẫn đạt. Chọn tất cả phương án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "A cho thấy BDD đã có phản hồi thực thi, vì cuộc trao đổi có ví dụ viết bằng lời nghiệp vụ."
+        },
+        {
+          "id": "b",
+          "content": "A cho thấy ATDD: ví dụ chấp nhận được chốt chung trước khi xây để dẫn phần triển khai."
+        },
+        {
+          "id": "c",
+          "content": "B cho thấy TDD: lượt kiểm nhỏ viết trước đã dẫn các bước sửa và kiểm lại phần tính lượt."
+        },
+        {
+          "id": "d",
+          "content": "B cho thấy ATDD: một lượt kiểm nhỏ viết trước đủ chứng minh đội đã chốt hành vi chấp nhận."
+        }
+      ],
+      "correctAnswers": ["b", "c"],
+      "explanation": "A chứng minh cuộc thống nhất tiêu chí chấp nhận trước khi xây, chưa cho biết ví dụ đã nối lượt thực thi theo BDD hay chưa. B cho thấy vòng kiểm dẫn việc sửa một phần nhỏ, không thay cho cuộc thống nhất tiêu chí chấp nhận. Hai cách có thể được dùng trong cùng tính năng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.3: Phát triển định hướng kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

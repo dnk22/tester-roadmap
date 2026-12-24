@@ -1,12 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 import {
   checkReceipt,
   readReceipts,
 } from "../scripts/content/lesson-quality/evidence.mjs";
 import { inspectLesson } from "../scripts/content/lesson-quality/inspect.mjs";
 import {
+  expectedTimestampHeaders,
+  resetPageTop,
+} from "../scripts/content/lesson-quality/preview.mjs";
+import {
   changedRouteUnits,
+  newDraftOverviews,
   routesAt,
 } from "../scripts/content/lesson-quality/routes.mjs";
 import {
@@ -356,7 +362,7 @@ test("published and Draft evidence require intact PDF and screenshot entries and
     lesson,
     summary: { digest: "summary" },
   };
-  const interaction = { kind: "details", section: "Examples" };
+  const interaction = { kind: "details", ordinal: 0, section: "Examples" };
   const state = {
     outcome: "PASS",
     fullPage: screen,
@@ -397,6 +403,278 @@ test("published and Draft evidence require intact PDF and screenshot entries and
   assert.equal(check(artifactUnit), true);
   const draftUnit = { ...artifactUnit, status: "draft" };
   assert.equal(check(draftUnit), true);
+  const named = (file) => ({ ...screen, file });
+  const prefix = "stable-vi-0";
+  const focus = named(prefix + "-320-dark-focus.png");
+  const reveal = named(prefix + "-320-dark-timestamp-feedback.png");
+  const overviewShot = named("synthetic-overview-vi-1440-light.png");
+  const top = { beforeY: 900, x: 0, y: 0, headerTop: 0, headerHeight: 64 };
+  const box = {
+    left: 16,
+    right: 304,
+    width: 288,
+    clientWidth: 288,
+    scrollWidth: 288,
+  };
+  const reflow = (viewport) => ({
+    viewport,
+    document: viewport,
+    lesson: { ...box },
+    figures: [],
+  });
+  const label = "Check the cutoff";
+  const axis = (expanded) => ({
+    name: label,
+    role: "DisclosureTriangle",
+    expanded,
+    feedback: expanded ? ["Action after cutoff is refused."] : [],
+  });
+  const tokens = ["14:37", "14:38"];
+  const timestampHeaders = tokens.map((token) => ({
+    token,
+    label: token + " · Separate attempt",
+  }));
+  const observation = (token) => ({
+    token,
+    intact: true,
+    rects: 1,
+    left: 16,
+    right: 58,
+    width: 42,
+  });
+  const preview320 = {
+    width: 320,
+    height: 844,
+    theme: "dark",
+    outcome: "PASS",
+    reflow: reflow(320),
+    keyboard: {
+      ordinal: 0,
+      name: label,
+      tabs: 4,
+      outline: {
+        focusVisible: true,
+        unobscured: true,
+        outlineWidth: "2px",
+        outlineStyle: "solid",
+        outlineColor: "blue",
+      },
+      next: "summary",
+      siblingCount: 1,
+      focusCapture: focus,
+      revealedCapture: reveal,
+      timestamps: tokens.map(observation),
+      timestampHeaders: timestampHeaders.map(({ token, label }) => ({
+        ...observation(token),
+        label,
+      })),
+      revealedReflow: { ...reflow(320), card: { ...box } },
+      focusRetainedOnEnterAndSpace: true,
+      shiftTabRestored: true,
+      siblingsUnchanged: true,
+      ax: { closed: axis(false), opened: axis(true), reclosed: axis(false) },
+    },
+  };
+  const overview = {
+    id: "synthetic",
+    status: "draft",
+    path: "/learn/",
+    title: "Example Overview",
+    shellLocale: "vi",
+    locale: "vi",
+    lessons: [
+      { path: route.route, title: "Example" },
+      { path: "/learn/example-next/", title: "Next lesson" },
+    ],
+  };
+  const previewScope = { overview, timestampHeaders, fallbackLabel: null };
+  const supplementalRoute = {
+    ...route,
+    preview320,
+    previewScope,
+    browser: route.browser.map((state) => {
+      const stem = `${prefix}-${state.width}-${state.theme}`;
+      return {
+        ...state,
+        top: { ...top },
+        fullPage: named(stem + ".png"),
+        interactions: state.interactions.map((interaction, index) => ({
+          ...interaction,
+          capture: named(`${stem}-interaction-${index}-revealed.png`),
+        })),
+      };
+    }),
+  };
+  const overviews = [
+    {
+      ...overview,
+      browser: route.browser.map((state) => ({
+        ...state,
+        title: overview.title,
+        locale: "vi",
+        shellLocale: "vi",
+        status: 200,
+        responsePath: overview.path,
+        responseSha256: sha256("overview"),
+        links: overview.lessons.map(({ path, title }) => ({
+          path,
+          title,
+          status: 200,
+          responsePath: path,
+        })),
+        robots: "noindex,nofollow",
+        top: { ...top },
+        fallbackLabel: null,
+        reflow: reflow(state.width),
+        fullPage: named(
+          `synthetic-overview-vi-${state.width}-${state.theme}.png`,
+        ),
+      })),
+    },
+  ];
+  const checkPreview = (
+    manifest,
+    readFile = read,
+    expected = supplementalRoute,
+  ) =>
+    matchesArtifact(
+      verifyEvidenceFiles(manifest, readFile),
+      { ...lessonUnit, lesson: { ...lesson, status: "draft" } },
+      "product",
+      [expected],
+      receipt,
+    );
+  const supplemental = {
+    sourceHead: candidate,
+    product: "product",
+    overviews,
+    units: [{ ...draftUnit, rendered: [supplementalRoute] }],
+  };
+  assert.equal(checkPreview(supplemental), true);
+  assert.equal(checkPreview({ ...supplemental, overviews: [] }), false);
+  assert.equal(
+    checkPreview(supplemental, read, {
+      ...supplementalRoute,
+      preview320: undefined,
+    }),
+    false,
+    "The live scope must not silently downgrade eligibility when the 320px witness is absent.",
+  );
+  for (const missing of [focus, reveal, overviewShot])
+    assert.equal(
+      checkPreview(supplemental, (file) =>
+        file === missing.file ? Buffer.alloc(0) : read(file),
+      ),
+      false,
+    );
+  const mutations = [
+    ["lesson top absent", (r) => delete r.browser[0].top],
+    [
+      "lesson desktop proof reused on mobile",
+      (r) => (r.browser[1].fullPage = r.browser[0].fullPage),
+    ],
+    [
+      "lesson mobile proof swapped onto desktop",
+      (r) => (r.browser[0].fullPage = r.browser[1].fullPage),
+    ],
+    [
+      "interaction desktop proof reused on mobile",
+      (r) =>
+        (r.browser[1].interactions[0].capture =
+          r.browser[0].interactions[0].capture),
+    ],
+    [
+      "interaction full-page proof reused",
+      (r) => (r.browser[0].interactions[0].capture = r.browser[0].fullPage),
+    ],
+    [
+      "overview desktop proof reused on mobile",
+      (_, o) => (o.browser[1].fullPage = o.browser[0].fullPage),
+    ],
+    [
+      "overview mobile proof swapped onto desktop",
+      (_, o) => (o.browser[0].fullPage = o.browser[1].fullPage),
+    ],
+    [
+      "320 focus and reveal paths reused",
+      (r) =>
+        (r.preview320.keyboard.revealedCapture =
+          r.preview320.keyboard.focusCapture),
+    ],
+    ["lesson top displaced", (r) => (r.browser[0].top.y = 999)],
+    ["scope absent", (r) => delete r.previewScope],
+    ["320 absent", (r) => delete r.preview320],
+    [
+      "closed feedback exposed",
+      (r) => (r.preview320.keyboard.ax.closed.feedback = ["Answer leaked"]),
+    ],
+    [
+      "reclosed feedback exposed",
+      (r) => (r.preview320.keyboard.ax.reclosed.feedback = ["Answer leaked"]),
+    ],
+    [
+      "opened feedback absent",
+      (r) => (r.preview320.keyboard.ax.opened.feedback = []),
+    ],
+    [
+      "expanded absent",
+      (r) => (r.preview320.keyboard.ax.opened.expanded = false),
+    ],
+    ["wrong AX role", (r) => (r.preview320.keyboard.ax.opened.role = "link")],
+    [
+      "wrong AX name",
+      (r) => (r.preview320.keyboard.ax.opened.name = "Wrong control"),
+    ],
+    ["320 overflow", (r) => (r.preview320.reflow.document = 999)],
+    [
+      "320 body overflow",
+      (r) => (r.preview320.reflow.lesson.scrollWidth = 999),
+    ],
+    [
+      "post-reveal overflow",
+      (r) => (r.preview320.keyboard.revealedReflow.document = 999),
+    ],
+    [
+      "post-reveal card overflow",
+      (r) => (r.preview320.keyboard.revealedReflow.card.scrollWidth = 999),
+    ],
+    ["zero Tab count", (r) => (r.preview320.keyboard.tabs = 0)],
+    [
+      "focus invisible",
+      (r) => (r.preview320.keyboard.outline.focusVisible = false),
+    ],
+    [
+      "timestamp headers vacuous",
+      (r) => (r.preview320.keyboard.timestampHeaders = []),
+    ],
+    [
+      "wrong timing label",
+      (r) => (r.preview320.keyboard.timestampHeaders[0].label = "Wrong header"),
+    ],
+    [
+      "split timestamp",
+      (r) => (r.preview320.keyboard.timestampHeaders[0].rects = 2),
+    ],
+    ["Overview links absent", (_, o) => (o.browser[0].links = [])],
+    ["Overview order wrong", (_, o) => o.browser[0].links.reverse()],
+    ["Overview link wrong", (_, o) => (o.browser[0].links[0].path = "/wrong/")],
+    [
+      "Overview link response bad",
+      (_, o) => (o.browser[0].links[0].status = 404),
+    ],
+    ["Overview title wrong", (_, o) => (o.browser[0].title = "Wrong Overview")],
+    ["Overview overflow", (_, o) => (o.browser[0].reflow.document = 9999)],
+    [
+      "Overview wrong fallback",
+      (_, o) => (o.browser[0].fallbackLabel = "Unexpected fallback"),
+    ],
+    ["Overview wrong robots", (_, o) => (o.browser[0].robots = "index")],
+  ];
+  for (const [name, mutate] of mutations) {
+    const altered = structuredClone(supplemental);
+    mutate(altered.units[0].rendered[0], altered.overviews[0]);
+    assert.equal(checkPreview(altered), false, name);
+  }
   assert.equal(
     check(draftUnit, "product", () => undefined),
     false,
@@ -900,5 +1178,125 @@ test("native Markdown and MDX collect emitted image sources rather than comments
   assert.deepEqual(
     select(lessonPath, "![Another image](/diagrams/unrelated.svg)"),
     [],
+  );
+});
+
+test("new Draft Overview supplement selects both shells without reopening older or published modules", () => {
+  const selected = {
+    key: "new:vi",
+    mode: "lesson",
+    lesson: { status: "draft" },
+  };
+  const overview = (id, shellLocale, status = "draft") => {
+    const prefix = shellLocale === "en" ? "/en" : "";
+    const path = prefix + "/learn/example/" + id + "/";
+    return {
+      id,
+      status,
+      path,
+      shellLocale,
+      lessons: [{ path: path + "lesson/" }],
+    };
+  };
+  const vi = overview("new", "vi"),
+    en = overview("new", "en");
+  const old = overview("old", "vi"),
+    publicModule = overview("public", "vi", "published");
+  const previous = { overviews: new Map([["old:vi", old]]) };
+  const candidate = {
+    lessons: new Map([
+      [
+        selected.key,
+        [...vi.lessons, ...en.lessons, ...old.lessons, ...publicModule.lessons],
+      ],
+    ]),
+    overviews: new Map([
+      ["new:vi", vi],
+      ["new:en", en],
+      ["old:vi", old],
+      ["public:vi", publicModule],
+    ]),
+  };
+  assert.deepEqual(newDraftOverviews(previous, candidate, [selected]), [
+    vi,
+    en,
+  ]);
+  assert.deepEqual(
+    newDraftOverviews(previous, candidate, [{ ...selected, mode: "summary" }]),
+    [],
+  );
+});
+
+test("full-page setup resets Figure scroll instantly and rejects displaced headers", async () => {
+  const events = [];
+  function pageAt(headerTop) {
+    const window = {
+      scrollX: 0,
+      scrollY: 927,
+      scrollTo({ left, top, behavior }) {
+        events.push(behavior);
+        window.scrollX = left;
+        window.scrollY = top;
+      },
+    };
+    const document = {
+      fonts: { ready: Promise.resolve().then(() => events.push("fonts")) },
+      querySelector(selector) {
+        assert.equal(selector, ".shell-header");
+        events.push("header");
+        return {
+          getBoundingClientRect: () => ({ top: headerTop, height: 64 }),
+        };
+      },
+    };
+    return {
+      evaluate: (fn) =>
+        runInNewContext(`(${fn.toString()})()`, {
+          window,
+          document,
+          requestAnimationFrame(callback) {
+            events.push("frame");
+            callback();
+          },
+        }),
+    };
+  }
+  const top = await resetPageTop(pageAt(0));
+  assert.deepEqual(
+    { ...top },
+    { beforeY: 927, x: 0, y: 0, headerTop: 0, headerHeight: 64 },
+  );
+  assert.deepEqual(events, ["fonts", "instant", "frame", "frame", "header"]);
+  await assert.rejects(resetPageTop(pageAt(512)), /header in place/u);
+});
+
+test("exact native disclosure source declares both standalone timing headers; inline and later timestamps do not substitute", () => {
+  const source = `Outside **14:06**
+<details>
+<summary>Check</summary>
+
+**14:37 · Separate attempt**
+
+Inline time **14:38** differs from the label below.
+
+**14:38 · Separate attempt**
+
+</details>
+<details>
+**11:22 · Different disclosure**
+</details>`;
+  assert.deepEqual(expectedTimestampHeaders(source), [
+    { token: "14:37", label: "14:37 · Separate attempt" },
+    { token: "14:38", label: "14:38 · Separate attempt" },
+  ]);
+  assert.deepEqual(
+    expectedTimestampHeaders("<details>Inline **14:38**.</details>"),
+    [],
+  );
+  assert.deepEqual(
+    expectedTimestampHeaders(
+      "<details>\n<p><strong>14:37 · Separate attempt</strong></p>\n</details>",
+    ),
+    [{ token: "14:37", label: "14:37 · Separate attempt" }],
   );
 });

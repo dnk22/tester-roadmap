@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="492" viewBox="0 0 360 492">
+  <title>Ranh giới Shop và hai đường trao đổi</title>
+  <desc>Trong ranh giới Shop, Giỏ gửi số lượng và mã giảm đến Tính giá; Tính giá trả số tiền về Giỏ. Giao diện, Đơn hàng và Nhận hàng cũng thuộc Shop. Qua ranh giới, Shop gửi mã đơn, số tiền và loại tiền đến PayLab bên ngoài. PayLab trả kết quả thanh toán để Shop ghép với đúng đơn.</desc>
+  <rect width="360" height="492" rx="12" fill="#F8FAFC"/>
+  <rect x="12" y="12" width="336" height="342" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="2.5"/>
+  <g fill="#FFFFFF" stroke="#64748B" stroke-width="1.5">
+    <rect x="30" y="56" width="300" height="39" rx="6"/>
+    <rect x="30" y="166" width="300" height="39" rx="6"/>
+    <rect x="30" y="427" width="300" height="49" rx="6"/>
+  </g>
+  <path d="M30 242H330" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g fill="none" stroke="#9A3412" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 95V164m-6-7 6 7 6-7"/>
+    <path d="M307 166V97m-6 7 6-7 6 7"/>
+    <path d="M52 284V425m-6-7 6 7 6-7"/>
+    <path d="M307 427V284m-6 7 6-7 6 7"/>
+  </g>
+  <g font-family="sans-serif" fill="#0F172A">
+    <g font-size="22" font-weight="700">
+      <text x="30" y="40">Shop</text>
+      <text x="180" y="83" text-anchor="middle">Giỏ</text>
+      <text x="180" y="193" text-anchor="middle">Tính giá</text>
+    </g>
+    <g font-size="18" fill="#334155">
+      <text x="330" y="39" text-anchor="end">Ranh giới hệ</text>
+      <text x="68" y="123">Số lượng,</text>
+      <text x="68" y="146">mã giảm</text>
+      <text x="291" y="134" text-anchor="end">Số tiền</text>
+      <text x="180" y="229" text-anchor="middle">Giao diện · Đơn hàng · Nhận hàng</text>
+      <text x="68" y="315">Mã đơn, số tiền,</text>
+      <text x="68" y="338">loại tiền</text>
+      <text x="291" y="387" text-anchor="end">Kết quả thanh toán</text>
+    </g>
+    <text x="180" y="271" text-anchor="middle" font-size="19" font-weight="700">Trao đổi của Shop</text>
+    <text x="180" y="458" text-anchor="middle" font-size="20" font-weight="700">PayLab · Hệ bên ngoài</text>
+  </g>
+</svg>

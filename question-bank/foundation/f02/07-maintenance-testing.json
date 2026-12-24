@@ -1,0 +1,372 @@
+[
+  {
+    "question": {
+      "id": "f02-07-q01",
+      "lessonId": "foundation-f02-maintenance-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Trung tâm hội nghị đang dùng hệ thống bảng chỉ dẫn. Bản sửa thứ nhất khắc phục lỗi bảng cắt mất tên cánh nhà khi tên dài. Bản thứ hai bổ sung báo cáo lượt xem theo sảnh, không nhằm sửa lỗi đã biết. Nhận định nào đúng về hai bản này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ bản thứ nhất kích hoạt kiểm thử bảo trì; báo cáo mới thuộc phạm vi kiểm tính năng trước khi hệ vận hành."
+        },
+        {
+          "id": "b",
+          "content": "Cả hai kích hoạt kiểm thử bảo trì; lần chạy lại tình huống tên dài để xác nhận lỗi đã sửa thuộc bản thứ nhất."
+        },
+        {
+          "id": "c",
+          "content": "Cả hai kích hoạt kiểm thử bảo trì; chạy báo cáo mới là phép kiểm xác nhận tương đương chạy lại tình huống tên dài."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ bản thứ hai kích hoạt kiểm thử bảo trì; chạy lại tình huống từng sai của bản thứ nhất là việc tách khỏi bảo trì."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Cả sửa lỗi lẫn bổ sung chức năng đều thay đổi một hệ đang dùng. Kiểm thử bảo trì là bối cảnh của cả hai bản. Chạy lại tình huống tên dài từng sai để kiểm bản sửa là kiểm thử xác nhận; với báo cáo mới, kiểm kỳ vọng của báo cáo và những phần liên quan cần giữ, không cần giả định có lỗi gốc.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 2.3: Kiểm thử bảo trì",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=31",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-07-q02",
+      "lessonId": "foundation-f02-maintenance-testing",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Những tình huống nào là lý do kích hoạt kiểm thử bảo trì? Chọn tất cả phương án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đưa dịch vụ phát số thứ tự đang dùng sang nền tảng chạy mới, giữ nguyên quy tắc cấp số."
+        },
+        {
+          "id": "b",
+          "content": "Chạy lượt kiểm định kỳ trên hệ đặt lịch đang dùng, không có thay đổi hay kế hoạch ngừng hệ."
+        },
+        {
+          "id": "c",
+          "content": "Chuyển tập hồ sơ của hệ ghi danh đang dùng sang kho mới, giữ nguyên thao tác ghi danh."
+        },
+        {
+          "id": "d",
+          "content": "Sau khi đổi nền tảng, ngừng bộ tra cứu cũ của hệ đang dùng; quầy vẫn cần tra hồ sơ lưu."
+        }
+      ],
+      "correctAnswers": ["a", "c", "d"],
+      "explanation": "Đổi nền tảng, chuyển dữ liệu và ngừng một phần hệ đang dùng đều có thể kích hoạt kiểm thử bảo trì. Chúng không phải ba bước bắt buộc: cùng một đợt đổi nền tảng có thể kèm việc ngừng bộ tra cứu cũ. Kiểm định kỳ khi không có thay đổi hay việc ngừng hệ không tự tạo ra lý do kích hoạt này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 2.3: Kiểm thử bảo trì",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=31",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-07-q03",
+      "lessonId": "foundation-f02-maintenance-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Thị trấn chưa quyết định có đổi định dạng thông báo duyệt áp phích hay không. Lịch treo lấy kết quả duyệt từ thông báo để xếp lịch; sổ trực lấy mã điểm treo từ cùng thông báo để giao việc. Màn hình nộp yêu cầu không đổi. Nhóm nên làm gì để ước lượng phạm vi kiểm trước quyết định?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kiểm nội dung mẫu vừa tạo và màn hình nộp; đưa lịch treo và sổ trực vào phạm vi khi có báo cáo lỗi."
+        },
+        {
+          "id": "b",
+          "content": "Xem cách lịch treo đọc kết quả duyệt; loại sổ trực vì mã điểm treo vẫn mang nghĩa như cũ."
+        },
+        {
+          "id": "c",
+          "content": "Xem sổ trực tìm đúng điểm treo; dùng kết quả đó để đại diện cho việc lịch treo đọc thông báo."
+        },
+        {
+          "id": "d",
+          "content": "Lần theo việc lịch treo đọc kết quả duyệt và sổ trực nhận mã điểm; lập kiểm tra cho cả hai luồng."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Định dạng là điểm dùng chung nhưng mỗi nơi đọc một đầu vào khác nhau và có một việc phải giữ. Việc mã không đổi nghĩa không bảo đảm sổ trực đọc đúng mã từ định dạng mới; sổ trực đọc đúng cũng không thay cho lịch treo. Có thể lần theo hai phụ thuộc trước khi chốt thay đổi, chưa cần chờ lỗi xuất hiện.",
+      "difficulty": "beginner",
+      "references": [],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-07-q04",
+      "lessonId": "foundation-f02-maintenance-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Cùng một hệ điều phối sân phục vụ 18 địa điểm có hai thay đổi độc lập. X đổi định dạng trạng thái sân đang được bảng đặt chỗ, lịch trực và màn hình lễ tân dùng; đọc sai trạng thái có thể giao nhầm sân. Y sửa chữ trên một nhãn cục bộ, không đổi dữ liệu hay hành động, không có nơi khác dùng nhãn. Nếu phải chọn phạm vi ưu tiên cho mỗi thay đổi, phương án nào có cơ sở nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Với X, kiểm cách từng nơi đọc trạng thái và hành động liên quan; với Y, kiểm nhãn ở màn hình bị sửa."
+        },
+        {
+          "id": "b",
+          "content": "Với X, kiểm nơi phát trạng thái và mẫu thông báo mới; với Y, kiểm nhãn ở mọi màn hình có đặt sân."
+        },
+        {
+          "id": "c",
+          "content": "Với X, kiểm bảng đặt chỗ rồi dùng nó đại diện cho hai nơi đọc còn lại; với Y, kiểm nhãn ở màn hình bị sửa."
+        },
+        {
+          "id": "d",
+          "content": "Với cả X và Y, lấy cùng một bộ kiểm tại mỗi địa điểm vì hai thay đổi nằm trên cùng một hệ."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Cùng quy mô hệ nhưng phạm vi thay đổi và hậu quả khác nhau. X đổi đầu vào chung của ba nơi, nên cần kiểm cách từng nơi dùng trạng thái cho công việc của mình; một nơi đọc đúng không đại diện cho các nơi khác. Y chỉ đổi nhãn cô lập. Số địa điểm là thông tin để lần theo ảnh hưởng, không phải công thức ấn định số ca.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 2.3: Kiểm thử bảo trì",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=31",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-07-q05",
+      "lessonId": "foundation-f02-maintenance-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Dịch vụ in đang dùng vừa được nâng cấp. Theo quy tắc, với một lệnh in thử, gửi lại cùng thông báo hoàn tất vẫn phải giữ đúng một dòng kiểm toán. Sau lượt gửi lại trên bản mới trong môi trường thử, nhật ký kiểm toán có hai dòng cho cùng mã lệnh P-18. Nhóm không có lượt thử tương đương trên bản cũ và không quan sát đầu ra máy in. Kết luận nào phù hợp với chứng cứ hiện có?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nhật ký lệch quy tắc; đã xác nhận in hai lần, còn nguyên nhân và tình trạng trên bản cũ chưa rõ."
+        },
+        {
+          "id": "b",
+          "content": "Nhật ký lệch quy tắc; đã xác định lỗi ở bộ ghi, còn số lượt in và tình trạng trên bản cũ chưa rõ."
+        },
+        {
+          "id": "c",
+          "content": "Nhật ký lệch quy tắc; số lượt in, nguyên nhân và tình trạng trên bản cũ đều chưa được xác minh."
+        },
+        {
+          "id": "d",
+          "content": "Nhật ký lệch quy tắc; đã xác nhận chỉ bản mới có lỗi, còn số lượt in và nguyên nhân chưa rõ."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Với P-18, kỳ vọng một dòng, quan sát hai dòng: phép kiểm nhật ký không đạt. Nhật ký không cho biết đầu ra máy in hay nơi tạo ra bản ghi lặp. Thiếu lượt chạy tương đương ở bản cũ, cũng chưa có căn cứ nói sai lệch chỉ xuất hiện sau nâng cấp.",
+      "difficulty": "intermediate",
+      "references": [],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-07-q06",
+      "lessonId": "foundation-f02-maintenance-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau khi đổi nền tảng cho hệ thống cho mượn tác phẩm, nhóm mở được phiếu thử H-39 tạo trên bản cũ, có hạn trả ngày 11/05. Yêu cầu khi gia hạn phiếu này đến 18/05: ngày mới phải xuất hiện trên phiếu H-39 và trên dòng bàn giao gắn với chính phiếu đó. Nhóm chưa chạy thao tác gia hạn trên H-39. Cần bằng chứng nào để kết luận yêu cầu đạt cho phiếu này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Gia hạn H-39; thấy phiếu hiện 18/05 và danh sách bàn giao có một dòng mang ngày 18/05."
+        },
+        {
+          "id": "b",
+          "content": "Gia hạn H-39; thấy phiếu và dòng bàn giao mang mã H-39 cùng hiện ngày 18/05."
+        },
+        {
+          "id": "c",
+          "content": "Gia hạn một phiếu tạo trên bản mới; thấy phiếu đó và dòng bàn giao của nó cùng hiện ngày 18/05."
+        },
+        {
+          "id": "d",
+          "content": "Mở lại H-39; thấy phiếu và dòng bàn giao mang mã H-39 cùng giữ ngày 11/05."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Đọc được phiếu cũ và thấy ngày gốc là điều kiện để bắt đầu, chưa phải kết quả gia hạn. Cần quan sát ngày mới ở cả phiếu và dòng bàn giao của đúng H-39. Một dòng chỉ trùng ngày hoặc một lượt thành công trên phiếu tạo mới không chứng minh hồ sơ cũ này vẫn xử lý được.",
+      "difficulty": "intermediate",
+      "references": [],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-07-q07",
+      "lessonId": "foundation-f02-maintenance-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Hệ thống bản đồ cộng đồng đổi định dạng lưu kết quả in. Quầy chỉ phát bản in khi hệ đọc ở quầy thấy bản ghi ở trạng thái “Sẵn sàng”. Trong môi trường thử, đến mốc bản ghi Q-24 phải sẵn sàng theo yêu cầu, đầu ghi đã báo nhận Q-24 nhưng hệ đọc ở quầy vẫn thấy “Đang chờ”. Quy tắc phát bản in không đổi. Phạm vi kiểm nên cập nhật thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kiểm lại mã nhận ở đầu ghi và định dạng mới; giữ quầy ngoài phạm vi vì quy tắc phát không đổi."
+        },
+        {
+          "id": "b",
+          "content": "Kiểm lại quy tắc phát với một bản ghi đã sẵn sàng; dùng kết quả đó thay cho đối chiếu Q-24."
+        },
+        {
+          "id": "c",
+          "content": "Mở rộng sang các nơi đọc khác trước; dùng thông báo đã nhận Q-24 làm bằng chứng luồng quầy hoạt động."
+        },
+        {
+          "id": "d",
+          "content": "Lần theo Q-24 từ chỗ ghi đến trạng thái quầy đọc; kiểm cả quyết định phát dựa trên trạng thái đó."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "“Đã nhận” ở đầu ghi không đồng nghĩa “Sẵn sàng” ở nơi dùng bản ghi. Quầy phụ thuộc vào trạng thái đó dù quy tắc phát không đổi, nên cần lần theo cùng mã và xem công việc ở quầy phản ứng ra sao. Quan sát của Q-24 chưa cho biết nơi nào gây sai lệch hay các nơi đọc khác có bị ảnh hưởng không.",
+      "difficulty": "intermediate",
+      "references": [],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-07-q08",
+      "lessonId": "foundation-f02-maintenance-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi chuyển dữ liệu điểm danh thử, mã chỉ cần duy nhất trong từng nhóm. Một hồ sơ được nhận diện bằng cả nhóm và mã, và trạng thái phải giữ nguyên. Trước chuyển: nhóm Cam có K2 (Có mặt), V5 (Vắng); nhóm Tím có K2 (Vắng), N1 (Có mặt). Bản nhận có Cam K2 (Có mặt), Cam V5 (Có mặt), Tím K2 (Vắng) và thêm một dòng Tím K2 (Vắng). Đối chiếu nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tím K2 bị lặp, Tím N1 bị thiếu và Cam V5 sai trạng thái."
+        },
+        {
+          "id": "b",
+          "content": "Tím K2 bị lặp, Tím N1 bị thiếu nhưng các hồ sơ khớp mã đều đúng trạng thái."
+        },
+        {
+          "id": "c",
+          "content": "Tím N1 bị thiếu, Cam V5 sai trạng thái nhưng Tím K2 không bị lặp vì K2 dùng được ở nhiều nhóm."
+        },
+        {
+          "id": "d",
+          "content": "Cam K2 và Tím K2 bị tính là cùng một hồ sơ, Tím N1 bị thiếu và Cam V5 sai trạng thái."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Hai nhóm có thể cùng dùng K2; điều cần duy nhất là mỗi cặp nhóm và mã. Cặp Tím K2 xuất hiện hai lần, cặp Tím N1 không xuất hiện và Cam V5 đổi từ Vắng thành Có mặt. Đếm bốn dòng ở mỗi bên không phát hiện được ba sai lệch đó.",
+      "difficulty": "beginner",
+      "references": [],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-07-q09",
+      "lessonId": "foundation-f02-maintenance-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Một hệ quản lý danh mục sắp ngừng. Sau khi tắt hệ cũ trong buổi diễn tập, người có quyền phải tìm và mở được hai hồ sơ thử C-16 và C-51 qua kho lưu. Tệp lưu có mặt. Người có đúng quyền tra theo đường quy định và nhận “Không tìm thấy” với C-16. Chưa ai tra C-51. Nên ghi nhận thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả hai hồ sơ chưa có kết quả kiểm; muốn ghi nhận kết quả phải mở được ít nhất một hồ sơ."
+        },
+        {
+          "id": "b",
+          "content": "C-16 không đạt phép tra; C-51 đạt vì tệp lưu của đợt diễn tập có mặt."
+        },
+        {
+          "id": "c",
+          "content": "C-16 không đạt phép tra đã chạy; C-51 chưa được kiểm trong điều kiện yêu cầu."
+        },
+        {
+          "id": "d",
+          "content": "Cả hai hồ sơ không đạt phép tra; kết quả của C-16 đại diện cho kho lưu."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Với C-16, phép tra đã chạy theo đúng điều kiện và không tìm thấy mã, nên yêu cầu tìm rồi mở không đạt trong lượt này. Với C-51, phép thử chưa chạy; không được chuyển “chưa biết” thành đạt hoặc không đạt. Tệp lưu tồn tại không thay cho phép truy xuất theo quyền đã chốt.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 2.3: Kiểm thử bảo trì",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=31",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-07-q10",
+      "lessonId": "foundation-f02-maintenance-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Hệ thống đặt ghế chiếu phim được tắt trong diễn tập. Yêu cầu cho vai trò Lưu trữ là mở đúng hồ sơ thử H-8 từ kho và khôi phục từ kho báo cáo tổng ghế của H-8; tổng đối chiếu đã chốt là 38 ghế. Cặp quan sát nào đáp ứng cả hai yêu cầu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Vai trò Lưu trữ mở đúng H-8 và nhìn thấy báo cáo đã lưu ghi 38 ghế; không thử khôi phục."
+        },
+        {
+          "id": "b",
+          "content": "Vai trò Lưu trữ mở đúng H-8, rồi khôi phục báo cáo H-8 từ kho và thấy tổng 38 ghế."
+        },
+        {
+          "id": "c",
+          "content": "Vai trò Lưu trữ thấy mã H-8 trong danh mục và khôi phục báo cáo H-8 đúng 38 ghế; chưa mở hồ sơ."
+        },
+        {
+          "id": "d",
+          "content": "Vai trò Lưu trữ mở đúng H-8 và nhận báo cáo đúng 38 ghế do quản trị viên khôi phục."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Hai yêu cầu cần hai quan sát: đúng vai trò mở đúng hồ sơ, và chính vai trò đó khôi phục báo cáo từ kho rồi kiểm nội dung mong đợi. Thấy mã trong danh mục, đọc bản báo cáo có sẵn hoặc nhận kết quả từ người có quyền khác không chứng minh đủ điều kiện này.",
+      "difficulty": "beginner",
+      "references": [],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

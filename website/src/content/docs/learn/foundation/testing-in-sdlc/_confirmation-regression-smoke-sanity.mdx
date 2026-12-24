@@ -1,0 +1,139 @@
+---
+kind: "lesson"
+id: "foundation-f02-confirmation-regression-smoke-sanity"
+slug: "confirmation-regression-smoke-sanity"
+title: "Kiểm thử khi phần mềm thay đổi"
+description: "Tách bằng chứng xác nhận bản sửa và hồi quy, chọn phần cần kiểm tiếp, đọc smoke và sanity theo phạm vi thực tế."
+order: 6
+moduleId: "foundation-f02"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, mục 2.2.3, tr. 30–31"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=30"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Mục đích của xác nhận, hồi quy và phân tích ảnh hưởng."
+    verifiedAt: "2026-12-23"
+  - title: "Microsoft Learn, ví dụ smoke test trong triển khai cloud-native"
+    url: "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/cloud-native/deploy-cloud-native-solutions"
+    provider: "Microsoft"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "optional"
+    description: "Ví dụ về vai trò kiểm tra nhanh trong một quy trình cụ thể, không phải hướng dẫn thử hệ thật của bài này."
+  - title: "ISTQB Glossary v2.4, tr. 36–37 (bản lịch sử)"
+    url: "https://astqb.org/assets/documents/ISTQB_glossary_of_testing_terms_2.4.pdf#page=36"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "optional"
+    description: "Minh họa cách hai tên smoke và sanity từng được dùng chồng lấp, không phải định nghĩa chuẩn hiện hành cho sanity."
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import shopCheckoutImpact from "../../../../../assets/learning/foundation/f02/shop-checkout-impact.vi.svg?url&no-inline";
+
+Bạn mở checkout trên bản vừa thay đổi cách áp mã giảm giá. Ở đó có hai khoản để đọc: tiền hàng sau giảm và phí giao. Mỗi khoản có thể cho bạn biết gì về bản mới? Trước khi báo kết quả, bạn cần đối chiếu chúng với bằng chứng nào?
+
+<LearningBlock kind="objectives" locale="vi" id="f02-06-objectives">
+
+- Phân biệt kiểm thử xác nhận và kiểm thử hồi quy theo câu hỏi mà mỗi phép kiểm trả lời.
+- Dùng kết quả trước và sau thay đổi để nêu điều đã chứng minh, điều còn thiếu, và chọn phần cần kiểm tiếp.
+- Đọc báo cáo smoke hoặc sanity theo dữ liệu và phạm vi thực tế, không suy từ tên gọi.
+
+</LearningBlock>
+
+## Một lần chạy, hai câu hỏi
+
+**Confirmation testing** (kiểm thử xác nhận, thường gọi là _retest_) hỏi: lỗi cụ thể đã được sửa chưa? Trên bản đã sửa, dùng lại ca từng không đạt hoặc đúng các bước từng tái lập lỗi, với điều kiện cần thiết và kết quả mong đợi của lỗi đó. Nếu thay đổi để sửa lỗi đụng đến thêm một nhánh liên quan trực tiếp, có thể bổ sung một phép kiểm nhánh đó. Chạy lại một ca tiện tay nhưng không đi vào điều kiện từng gây lỗi không đủ để xác nhận.
+
+**Regression testing** (kiểm thử hồi quy) hỏi: thay đổi có làm sai hành vi đáng lẽ vẫn đúng không? Tác động có thể nằm ở chính phần sửa, phần không sửa nhưng dùng chung quy tắc hoặc dữ liệu, hay một hệ kết nối và môi trường liên quan. Nâng cấp một thành phần hoặc đổi cấu hình cũng có thể cần hồi quy, dù không có lỗi gốc nào để xác nhận. Cả xác nhận lẫn hồi quy đều có thể diễn ra ở cấp độ phù hợp, không nhất thiết phải qua giao diện. Một lượt có thể thu hai bằng chứng nếu ngay từ đầu bạn tách hai phép đối chiếu và hai kỳ vọng.
+
+### Hai bản Shop, cùng một giỏ
+
+Shop áp hai quy tắc độc lập. Mã hợp lệ giảm cố định **40.000 ₫** khi tiền hàng **từ 400.000 ₫**, kể cả đúng 400.000 ₫. Phí giao là **0 ₫** nếu tiền hàng **trước giảm** từ 400.000 ₫, dưới ngưỡng đó là **25.000 ₫**. Trong ví dụ, tổng cần trả bằng tiền hàng sau giảm cộng phí giao, không có khoản cộng trừ khác.
+
+Trên môi trường thử giả lập, mỗi lượt dựng lại giỏ sạch **400.000 ₫** và áp cùng một mã hợp lệ, cùng vùng giao, cùng dữ liệu, cùng môi trường và cùng phiên bản quy tắc. Chỉ bản chạy đổi từ D40 sang D41. Sau khi áp mã, hồ sơ lưu riêng tiền hàng sau giảm và phí giao; không lấy chênh lệch của một con số tổng để đoán hai thành phần.
+
+| Khoản đọc sau khi áp mã | Quan sát D40 | Quan sát D41 |
+| ----------------------- | ------------ | ------------ |
+| Tiền hàng sau giảm      | 400.000 ₫    | 360.000 ₫    |
+| Phí giao                | 0 ₫          | 25.000 ₫     |
+
+**Tự đối chiếu trước khi mở phản hồi.** Tính số đúng của từng dòng rồi viết hai kết luận ngắn cho bản D41: mức giảm ở đúng ngưỡng và phí giao. Nếu phải bỏ bản ghi phí của D40 nhưng giữ toàn bộ dữ kiện khác, câu nào cần đổi? Nếu còn một lượt kiểm, bạn sẽ theo dấu khoản tiền nào?
+
+<details>
+<summary>Đối chiếu hai kết luận và phạm vi kiểm tiếp</summary>
+
+- **Mức giảm:** 400.000 ₫ − 40.000 ₫ = **360.000 ₫**. D40 từng giữ nguyên 400.000 ₫ tại đúng ngưỡng; D41 trả 360.000 ₫ trong cùng điều kiện. Phép kiểm xác nhận lỗi gốc đạt **ở tình huống đã tái lập**, không có nghĩa mọi mã hoặc mọi giá trị giỏ đều đúng.
+- **Phí giao:** Điều kiện dùng 400.000 ₫ **trước giảm**, nên phí phải là **0 ₫**, không phải 25.000 ₫. Phí đúng trên D40 và sai trên D41 với một phép so tương đương: có bằng chứng hồi quy phí giao ở tình huống này. Tổng D41 thực tế là **385.000 ₫**, thay vì **360.000 ₫**. Chưa biết đoạn nào gây sai, và tổng tính ra không chứng minh có khách bị thu tiền.
+- **Nếu bỏ bản ghi phí D40:** Bạn vẫn báo được phí D41 sai so với quy tắc và sai lệch được phát hiện trong lượt kiểm hồi quy. Chưa đủ bằng chứng nói phí vốn đúng rồi mới sai. Kết luận về mức giảm không đổi vì dữ kiện dùng để xác nhận vẫn còn.
+- **Lượt tiếp theo:** Ưu tiên xem tổng sai có truyền tới nơi nhận số tiền cho đúng đơn thử hay không, nếu được phép quan sát môi trường thanh toán giả lập. Nếu chưa có quyền hoặc dữ liệu, vẫn ghi được sai lệch tại Shop và báo phần tích hợp chưa kiểm. Không dùng thanh toán thật để bù cho bằng chứng còn thiếu.
+
+</details>
+
+## Lần đường ảnh hưởng để chọn chỗ kiểm tiếp
+
+Sửa cách áp mã nghe như chỉ đụng đến khuyến mãi. Nhưng kết quả sau giảm đi vào tổng giỏ, còn phí giao phụ thuộc một giá trị khác ở trước giảm. Khi hai giá trị cùng xuất hiện trong checkout, một phép kiểm chỉ nhìn dòng “đã áp mã” không phát hiện được chúng bị dùng nhầm. Lần theo luồng dưới đây để **chọn nơi quan sát**; luồng là quan hệ nghiệp vụ, không phải sơ đồ mã nguồn và không chỉ ra sẵn nguyên nhân lỗi.
+
+<Figure
+  caption="Luồng nghiệp vụ giả lập. Lần theo từng giá trị để chọn nơi quan sát, không dùng sơ đồ để kết luận lỗi nằm ở đâu."
+  image={{
+    src: shopCheckoutImpact,
+    width: 360,
+    height: 411,
+    alt: "Tiền hàng trước giảm làm căn cứ tính phí giao; phí giao và tiền hàng sau giảm hợp thành tổng. Tổng và mã đơn thử đi sang sandbox; chỉ đối chiếu khi có quyền.",
+  }}
+/>
+
+Phí dựa vào tiền hàng **trước giảm** nên giỏ 400.000 ₫ vẫn miễn phí dù áp mã. Cộng tiền hàng **sau giảm** với phí để ra tổng cần trả. Nếu được phép xem sandbox, đối chiếu **cùng mã đơn thử và số tiền**.
+
+Đường ảnh hưởng còn có thể đi qua các phần khác dùng chung cách tính. Cân nhắc hành vi nào dễ bị lỗi sau thay đổi, hậu quả nếu sai và điều kiện thực sự có để kiểm. Với Shop, sai lệch có thể đi đến số tiền cần trả, nên có lý do ưu tiên đối chiếu phí và tổng được chuyển tiếp hơn việc chỉ xem lại dòng thông báo áp mã. Nếu chưa xem được tích hợp, phân biệt **sai ở Shop** với **chưa biết tích hợp nhận gì**.
+
+Khi có thời gian, chọn thêm điều kiện vì chúng trả lời các câu hỏi khác nhau, thay vì chạy thêm cho đủ số:
+
+| Ca trên D41 cần thử thêm     | Kỳ vọng và lý do chọn                                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Giỏ 399.000 ₫, có mã hợp lệ  | Không giảm; phí 25.000 ₫; tổng **424.000 ₫**. Thiếu 1.000 ₫ so với ngưỡng, cả hai quy tắc phải đi theo nhánh dưới ngưỡng. |
+| Giỏ 500.000 ₫, có mã hợp lệ  | Sau giảm **460.000 ₫**; phí 0 ₫; tổng **460.000 ₫**. Kiểm tình huống cao hơn ngưỡng thay vì suy từ một giỏ đúng ngưỡng.   |
+| Giỏ 400.000 ₫, không dùng mã | Phí vẫn 0 ₫ và tổng **400.000 ₫**. Giữ mốc tính phí và bỏ riêng tác động của mã để so sánh hành vi.                       |
+
+Đây là **các phép kiểm đề xuất**, chưa phải kết quả đã chạy. Chạy toàn bộ bộ kiểm thử sẵn có không bảo đảm đụng đúng nhánh nếu bộ đó thiếu giỏ tại ngưỡng hoặc không đối chiếu số tiền chuyển tiếp. Ngược lại, chỉ thử nơi có mã thay đổi có thể bỏ sót nơi dùng kết quả. Những phép kiểm có kỳ vọng rõ, chạy lặp lại và dựng được dữ liệu ổn định là ứng viên tốt để tự động hóa; điều đó không thay việc chọn đúng phạm vi kiểm lần này.
+
+## Một lượt nhanh không nói thay phạm vi
+
+| Tên thường dùng                                                                             | Câu hỏi trong ví dụ Shop                                                                                                                   |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Smoke test** (kiểm tra nhanh khả năng cốt lõi)                                            | Bản có đủ sẵn sàng cho đợt kiểm định làm không? Mở danh sách sản phẩm, tạo giỏ thử và vào checkout giúp biết có thể bắt đầu kiểm checkout. |
+| **Sanity check** (kiểm tra nhanh, tập trung vào phần vừa đổi, theo cách gọi của một số đội) | Phần mới sửa và các hành vi sát bên có biểu hiện hợp lý không? Chẳng hạn, áp mã ở hai giỏ 399.000 ₫ và 400.000 ₫ rồi đọc giá và phí.       |
+
+Tên gọi và phạm vi có thể chồng nhau giữa các đội. Không có quy tắc bài này yêu cầu sanity luôn theo sau smoke, luôn chạy tay hay nhất thiết là một tập con của hồi quy. Một lượt nhanh có thể chứa cả xác nhận và hồi quy, nhưng từng phép kiểm vẫn cần kỳ vọng riêng. Nếu báo “sanity xanh” sau khi chỉ mở được checkout, hãy hỏi **bản nào, giỏ và quy tắc nào, thực tế đã so khoản gì với kỳ vọng gì** trước khi coi lỗi giảm giá đã sửa hoặc phí giao đã được kiểm. Đủ để bắt đầu kiểm sâu không đồng nghĩa đã nghiệm thu.
+
+### Chuyển sang bối cảnh khác: cảm biến kho
+
+Màn hình quản lý kho từng hiển thị giá **80.000 ₫** cho cảm biến K8 dù giá hợp lệ là **90.000 ₫**. Khi bản mới hiển thị đúng 90.000 ₫, báo cáo lại cộng hai chiếc K8 vào tổng **170.000 ₫**. Theo quy tắc giả lập, báo cáo chỉ cộng tiền hàng, không thuế hay phí. Nhóm chưa lưu số tổng trước bản mới.
+
+Bạn cần ghi riêng điều gì về lỗi giá cũ và sai lệch báo cáo? Muốn nói phần báo cáo bị hồi quy, cần bổ sung chứng cứ nào?
+
+<details>
+<summary>Xem cách bàn giao cho ca cảm biến</summary>
+
+Lặp ca hiển thị đã từng sai với đúng K8 và cùng dữ liệu giá. Giá 90.000 ₫ trên bản sửa xác nhận ca đó. Lần tiếp từ giá theo mã K8 tới lượng mua và báo cáo; hai chiếc phải thành **180.000 ₫**, nên **170.000 ₫** là sai lệch đáng báo khi kiểm hồi quy. Để kết luận sai lệch mới xuất hiện, tìm bản ghi cũ hoặc dựng lại một lượt có thể so sánh trên bản trước: cùng mã, lượng, giá, môi trường và quy tắc báo cáo. Không dùng việc hiển thị giá đúng để thay cho bằng chứng báo cáo.
+
+</details>
+
+<LearningBlock kind="takeaways" locale="vi" id="f02-06-takeaways">
+
+- Xác nhận hỏi lỗi cũ đã được sửa trong điều kiện từng gây lỗi chưa; hồi quy hỏi thay đổi có làm sai hành vi cần giữ không.
+- Phân biệt một kết quả sai được gặp khi kiểm hồi quy với bằng chứng cho thấy hành vi đúng trước đó đã bị phá vỡ. Cả hai đều đáng ghi, nhưng không phải cùng một kết luận.
+- Khi thời gian hoặc quyền giới hạn, ưu tiên đường ảnh hưởng có hậu quả đáng kể. Ghi phần chưa kiểm; tên smoke hoặc sanity không mở rộng phạm vi đã thấy.
+
+</LearningBlock>

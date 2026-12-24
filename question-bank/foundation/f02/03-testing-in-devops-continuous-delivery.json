@@ -1,0 +1,475 @@
+[
+  {
+    "question": {
+      "id": "f02-03-q01",
+      "lessonId": "foundation-f02-testing-in-devops-continuous-delivery",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai nhóm làm phần mềm phụ đề hội trường với cùng số thay đổi trong tuần và cùng bộ kiểm tra nhanh đáng tin cậy. Nhóm S tích hợp từng thay đổi nhỏ và chạy bộ kiểm ngay sau mỗi lần; nhóm G gom các thay đổi đến cuối tuần mới tích hợp và chạy. Nhóm S có lợi thế gì khi bộ kiểm phát hiện một sai lệch?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chạy nhiều lượt giúp nhóm sớm thay được kiểm tra phụ đề trong buổi diễn."
+        },
+        {
+          "id": "b",
+          "content": "Nhóm có thể thấy sai lệch sớm hơn và đối chiếu một nhóm thay đổi nhỏ hơn."
+        },
+        {
+          "id": "c",
+          "content": "Nhóm có thể khoanh ngay nguyên nhân vào thay đổi được tích hợp gần nhất."
+        },
+        {
+          "id": "d",
+          "content": "Tách các lần tích hợp giúp nhóm phát hiện được cả lỗi ngoài phạm vi bộ kiểm."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Kiểm ngay sau lần tích hợp nhỏ giúp phản hồi đến sớm hơn và thu hẹp phạm vi cần xem lại. Thay đổi gần nhất là manh mối, không tự chứng minh nguyên nhân; chạy thường xuyên cũng không làm bộ kiểm bao phủ thêm hành vi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.4: DevOps và kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-03-q02",
+      "lessonId": "foundation-f02-testing-in-devops-continuous-delivery",
+      "type": "SINGLE_CHOICE",
+      "content": "Công viên sửa cảnh báo đóng lối đi. Khi hợp nhất mã, nhóm có thể kiểm ngay quy tắc không gửi cảnh báo trùng trên bản vừa tạo. Để biết máy quét gửi đúng mã lối bị đóng, nhóm cần máy thật chỉ có ở môi trường tích hợp. Chưa có quy tắc đủ rõ để chấm tự động việc khách hiểu phải đổi lối thế nào. Cách bố trí nào cho cả phản hồi sớm và bằng chứng về hai việc còn lại?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kiểm quy tắc khi hợp nhất, mô phỏng máy quét ở lượt sau, nhờ khách thử đọc cảnh báo."
+        },
+        {
+          "id": "b",
+          "content": "Đợi có máy quét rồi mới kiểm quy tắc và tương tác, nhờ khách thử đọc cảnh báo."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm quy tắc khi hợp nhất, thử với máy quét khi có, dùng kiểm đủ chữ để đánh giá cách khách hiểu."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm quy tắc khi hợp nhất, thử với máy quét khi có, quan sát khách đại diện đọc và chọn lối."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Mỗi câu hỏi cần đúng điều kiện để có bằng chứng: kiểm quy tắc ngay trên bản mới, kiểm trao đổi khi máy quét đã sẵn sàng, rồi quan sát khách có chọn được lối phù hợp không. Có đủ chữ không đồng nghĩa với việc người đọc biết phải làm gì.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.4: DevOps và kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-03-q03",
+      "lessonId": "foundation-f02-testing-in-devops-continuous-delivery",
+      "type": "SINGLE_CHOICE",
+      "content": "Ở kho tư liệu bảo tàng, lượt kiểm đồng bộ với danh mục thử đại diện yêu cầu mã hiện vật giữ nguyên khi chuyển sang kho. Hôm qua, ở bản B61, mã đổi khi chạy với danh mục thử đại diện. Hôm nay, B62 tạo bản thành công và giữ đúng mã với danh mục mô phỏng; chưa chạy với danh mục thử đại diện. Nhóm nên dùng hai kết quả này thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi B61 không đạt ở lượt dùng danh mục thử; giữ B62 ở trạng thái chưa chạy lượt đó và kiểm lại trên B62."
+        },
+        {
+          "id": "b",
+          "content": "Ghi B61 không đạt ở lượt dùng danh mục thử; dùng kết quả mô phỏng để cho B62 qua cổng đồng bộ."
+        },
+        {
+          "id": "c",
+          "content": "Ghi cả B61 và B62 không đạt ở lượt dùng danh mục thử cho đến khi B62 chứng minh được điều ngược lại."
+        },
+        {
+          "id": "d",
+          "content": "Ghi B62 đạt lượt mô phỏng; chạy lại danh mục thử trên B61 để quyết định có cho B62 qua cổng hay không."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "B61 đã được thử và làm đổi mã; B62 mới giữ đúng mã trong lượt mô phỏng. Không lấy kết quả của bản khác hoặc điều kiện khác thay cho lượt kiểm với danh mục thử trên B62.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.4: DevOps và kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-03-q04",
+      "lessonId": "foundation-f02-testing-in-devops-continuous-delivery",
+      "type": "SINGLE_CHOICE",
+      "content": "Ở bản S18 trên TEST-Bảng điểm, lượt kiểm phải thấy đúng 8 trận trên bảng công bố, nhưng bước nạp dữ liệu báo thiếu bản ghi sự kiện và quy trình dừng trước khi mở bảng. Trong nhóm này, vận hành có quyền tạo lại tập dữ liệu thử, tester phụ trách lượt kiểm, dev hỗ trợ đối chiếu dấu vết khi cần. Bàn giao nào giúp nhóm tiếp tục mà không gán nhầm kết quả?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Báo bảng S18 không đạt mốc 8 trận; nhờ dev đối chiếu vì sao bảng đếm thiếu sau khi vận hành nạp lại."
+        },
+        {
+          "id": "b",
+          "content": "Báo S18 đã sẵn sàng để công bố vì bảng chưa hiện lỗi; nhờ tester kiểm 8 trận ở vòng kế tiếp."
+        },
+        {
+          "id": "c",
+          "content": "Báo bước nạp ở TEST-Bảng điểm bị lỗi, bảng chưa được kiểm; nhờ vận hành tạo dữ liệu rồi tester chạy lại S18."
+        },
+        {
+          "id": "d",
+          "content": "Báo bảng S18 chưa được kiểm; nhờ tester mở ngay bảng với dữ liệu hiện tại, đưa phần nạp lỗi sang việc riêng."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Bước nạp dữ liệu đã không thành công; chưa ai quan sát bảng nên chưa có kết quả cho tiêu chí 8 trận. Vận hành có thể khôi phục điều kiện thử, sau đó tester kiểm trên đúng S18; dev có thể đối chiếu dấu vết nếu cần.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.4: DevOps và kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-03-q05",
+      "lessonId": "foundation-f02-testing-in-devops-continuous-delivery",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai dịch vụ nhận biểu mẫu giả lập đều tự đưa bản mới lên TEST và đều có người bấm mở biểu mẫu sau khi bản đã có mặt trên PROD. Nhật ký của một dịch vụ không cho thấy bản đủ điều kiện đã được đưa lên PROD bằng cách nào. Nên tìm thêm bằng chứng nào để biết dịch vụ đó có tự triển khai liên tục lên PROD không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Xem thời điểm bấm mở biểu mẫu có trùng với lúc người dùng đầu tiên gửi được biểu mẫu không."
+        },
+        {
+          "id": "b",
+          "content": "Xem bản đủ điều kiện tự lên PROD hay từng lần đưa bản lên cần một người cho phép."
+        },
+        {
+          "id": "c",
+          "content": "Xem ở PROD có đúng bản như ở TEST và bộ kiểm khi tích hợp có chạy thường xuyên không."
+        },
+        {
+          "id": "d",
+          "content": "Xem TEST nhận bản tự động ngay sau lần hợp nhất hay theo một lịch cố định trong ngày."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Cần biết chính bước đưa bản đủ điều kiện lên PROD có tự chạy hay cần quyết định theo từng bản. Bản ở TEST, bản hiện có trên PROD hay thời điểm mở biểu mẫu không cho biết ai hoặc điều gì đã quyết định đưa bản lên.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "DORA: Continuous delivery",
+          "url": "https://dora.dev/capabilities/continuous-delivery/",
+          "type": "documentation",
+          "provider": "DORA",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-03-q06",
+      "lessonId": "foundation-f02-testing-in-devops-continuous-delivery",
+      "type": "SINGLE_CHOICE",
+      "content": "Trang lịch thành phố duy trì bản đủ điều kiện để đưa lên PROD khi cần. Hiện bản nào lên PROD cũng phải được điều phối viên duyệt riêng; sau khi bản lên, họ lại quyết định riêng lúc mở lịch cho cư dân. Đề xuất X chỉ tự mở lịch sau khi triển khai. Đề xuất Y chỉ tự đưa bản đủ điều kiện lên PROD theo chính sách, bỏ duyệt triển khai từng bản. Không đề xuất nào sửa chức năng xem lịch. Nếu xét riêng continuous deployment (tự động triển khai liên tục), điều gì thay đổi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Y làm đổi cách bản lên PROD; X chỉ làm đổi cách cư dân được mở quyền dùng lịch."
+        },
+        {
+          "id": "b",
+          "content": "X làm đổi cách bản lên PROD; Y chỉ giảm việc duyệt mà bộ phận điều phối phải làm."
+        },
+        {
+          "id": "c",
+          "content": "Cả X và Y làm đổi cách bản lên PROD vì mỗi đề xuất bỏ đi một lần thao tác của điều phối viên."
+        },
+        {
+          "id": "d",
+          "content": "Cả X và Y giữ nguyên cách bản lên PROD vì chức năng xem lịch không đổi."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Y bỏ quyết định thủ công cho từng lượt đưa bản lên PROD, nên thay đổi chính bước triển khai. X chỉ tự mở tính năng sau khi triển khai; có bớt thao tác thủ công nhưng việc đưa bản lên vẫn giữ nguyên.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "DORA: Continuous delivery",
+          "url": "https://dora.dev/capabilities/continuous-delivery/",
+          "type": "documentation",
+          "provider": "DORA",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-03-q07",
+      "lessonId": "foundation-f02-testing-in-devops-continuous-delivery",
+      "type": "SINGLE_CHOICE",
+      "content": "Kiosk căng tin đã có dữ liệu mẫu tạo lại được và quy tắc rõ: số suất trên phiếu cuối ca phải khớp số lượt bán đã ghi. Kiểm này lặp mỗi lần cập nhật. Với dòng “chờ nhận”, nhóm chưa biết khách sẽ đứng đợi hay vô tình bấm đặt lần nữa. Phương án nào tận dụng phản hồi tự động mà vẫn đo được điều chưa rõ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tự đối chiếu số suất, rồi dùng kiểm tra dòng “chờ nhận” có hiện để đánh giá khách sẽ làm gì."
+        },
+        {
+          "id": "b",
+          "content": "Cho nhân viên đối chiếu số suất mỗi lần, rồi dùng kiểm tra dòng “chờ nhận” có hiện để đánh giá cách hiểu."
+        },
+        {
+          "id": "c",
+          "content": "Cho nhân viên đối chiếu số suất mỗi lần, rồi quan sát khách đại diện xử lý trạng thái “chờ nhận”."
+        },
+        {
+          "id": "d",
+          "content": "Tự đối chiếu số suất, rồi quan sát khách đại diện xử lý trạng thái “chờ nhận”."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Việc đối chiếu số suất có kỳ vọng rõ, dữ liệu lặp được và phải kiểm thường xuyên, nên phù hợp để tự động hóa. Quan sát hành động của khách cung cấp bằng chứng về cách họ hiểu thông báo; dòng chữ hiện đúng chưa cho biết họ sẽ làm gì.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.4: DevOps và kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-03-q08",
+      "lessonId": "foundation-f02-testing-in-devops-continuous-delivery",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm quản lý phòng muốn kiểm: với đặt chỗ còn hiệu lực, người đến sau phải thấy “đang có người”. Lượt tự động dừng ở kết quả “đạt” nếu trạng thái khớp tập dữ liệu đã nạp. Một số lượt dùng nhầm dữ liệu mà đặt chỗ đã hết hạn; các lượt đó vẫn xanh vì ứng dụng hiện “còn trống”, khớp dữ liệu đã nạp. Thay đổi nào làm tín hiệu hữu ích hơn cho tiêu chí muốn kiểm?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tách số lượt xanh theo giờ chạy và giữ cách nạp dữ liệu để thấy khung giờ có tỷ lệ đạt cao hơn."
+        },
+        {
+          "id": "b",
+          "content": "Lặp lượt kiểm trên cùng tập đã nạp và báo đạt nếu nhiều lượt liên tiếp hiện cùng một trạng thái."
+        },
+        {
+          "id": "c",
+          "content": "Tạo dữ liệu theo từng lượt, xác nhận đặt chỗ còn hiệu lực trước khi kiểm và báo riêng nếu không có dữ liệu phù hợp."
+        },
+        {
+          "id": "d",
+          "content": "Giữ cách nạp dữ liệu, đổi kỳ vọng của các lượt dùng đặt chỗ đã hết hạn thành “đang có người”."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Lượt xanh với đặt chỗ đã hết hạn không kiểm hành vi khi còn hiệu lực. Xác nhận điều kiện thử rồi mới chấm trường hợp đó; nếu dữ liệu không đúng, báo trở ngại chuẩn bị. Đổi kỳ vọng mà không đổi điều kiện thử chỉ tạo kết quả gây hiểu lầm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.4: DevOps và kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-03-q09",
+      "lessonId": "foundation-f02-testing-in-devops-continuous-delivery",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm bảng tin nhận phản hồi từ bước biên dịch trong khoảng một phút. Nhưng trước khi thử trên màn hình đại diện, thời gian đặt lại môi trường giữa các lượt thường kéo dài; các ca đã bắt đầu vẫn cho kết quả có ích. Nhóm muốn bớt chờ mà không làm phản hồi sớm chậm đi. Nên chốt hành động nào khi nhìn lại?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giao Lan thử chuẩn bị sẵn cấu hình đặt lại TEST; sau 6 lượt tương đương, đo thời gian đặt lại và phản hồi biên dịch."
+        },
+        {
+          "id": "b",
+          "content": "Giao Lan thử giảm số ca trên màn hình đại diện; sau 6 lượt tương đương, đo thời gian chạy bộ ca và phản hồi biên dịch."
+        },
+        {
+          "id": "c",
+          "content": "Giao Lan thử dời bước biên dịch đến lúc TEST sẵn sàng; sau 6 lượt tương đương, đo thời gian đặt lại và tổng thời gian kiểm."
+        },
+        {
+          "id": "d",
+          "content": "Giao Lan thử chuẩn bị sẵn cấu hình đặt lại TEST; sau 6 lượt tương đương, lấy tỷ lệ ca trên màn hình đạt làm thước đo duy nhất."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Chuẩn bị cấu hình đặt lại tác động vào đúng đoạn gây chờ. Có người theo, có mốc và có phép đo cho cả thời gian đặt lại lẫn tín hiệu nhanh cần giữ. Tỷ lệ ca đạt không cho biết nhóm mất bao lâu để có môi trường hoặc phản hồi đầu tiên.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.6: Nhìn lại và cải tiến quy trình",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-03-q10",
+      "lessonId": "foundation-f02-testing-in-devops-continuous-delivery",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm làm phần mềm nhắc lịch phòng tập cử một người bàn giao môi trường thử trước mỗi lượt kiểm đại diện. Họ đặt mục tiêu cho 8 lượt có điều kiện tương đương: không quá 2 lượt chờ bàn giao trên 10 phút, và cả 8 lượt đều nhận phản hồi kiểm nhanh trong 3 phút đầu. Trước thử nghiệm có 5 lượt chờ lâu và cả 8 phản hồi kịp. Sau thử nghiệm có 2 lượt chờ lâu; 7 phản hồi kịp, lượt còn lại mất 4 phút. Nhóm đã đạt mục tiêu đặt trước chưa?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đã đạt: số lượt chờ lâu giảm từ 5 xuống 2 và đa số phản hồi nhanh vẫn kịp."
+        },
+        {
+          "id": "b",
+          "content": "Chưa đạt: còn 2 lượt chờ lâu, trong khi mục tiêu yêu cầu dưới 2 lượt."
+        },
+        {
+          "id": "c",
+          "content": "Chưa đạt: thời gian chờ đã trong giới hạn, nhưng một lượt phản hồi nhanh vượt 3 phút."
+        },
+        {
+          "id": "d",
+          "content": "Chưa kết luận được: cần biết hai lượt chờ lâu có trùng lượt phản hồi chậm hay không."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "“Không quá 2” chấp nhận đúng 2 lượt chờ lâu, nhưng điều kiện còn lại đòi cả 8 phản hồi trong 3 phút đầu. Một lượt mất 4 phút nên mục tiêu chung chưa đạt, dù phần chờ giảm. Hai lượt chờ lâu có trùng lượt phản hồi chậm hay không không làm đổi kết quả đối chiếu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.6: Nhìn lại và cải tiến quy trình",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-03-q11",
+      "lessonId": "foundation-f02-testing-in-devops-continuous-delivery",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau khi đổi cách đặt lịch bộ mô phỏng, nhóm phát thanh báo số lượt bị chặn do không có bộ mô phỏng giảm từ 6 xuống 3. Mỗi đợt ghi 20 lượt kiểm, nhưng đợt sau có nhiều lượt chỉ kiểm văn bản và không cần mô phỏng. Muốn biết trở ngại này có ít xảy ra hơn ở những lượt thực sự cần bộ mô phỏng, nhóm nên bổ sung phép so sánh nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chia 6 và 3 cho 20 lượt của mỗi đợt để so tỷ lệ bị chặn trên toàn bộ lượt kiểm."
+        },
+        {
+          "id": "b",
+          "content": "Lấy số lượt bị chặn chia cho số lượt cần mô phỏng ở mỗi đợt, rồi so các nhóm có điều kiện tương đương."
+        },
+        {
+          "id": "c",
+          "content": "So tỷ lệ ca đạt trong các lượt đã dùng được bộ mô phỏng, bỏ các lượt không thể bắt đầu."
+        },
+        {
+          "id": "d",
+          "content": "So số lượt bị chặn trong hai đợt dài bằng nhau, không tính loại kiểm được chọn trong từng đợt."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Mẫu so sánh cần gồm cả lượt bắt đầu được lẫn lượt bị chặn, nhưng chỉ tính lượt cần mô phỏng. Nếu trước có 12 lượt cần và sau có 6 lượt cần, 6/12 và 3/6 đều bằng một nửa. Số đếm giảm chưa cho thấy trở ngại giảm trong các lượt tương đương, càng chưa cho biết nguyên nhân.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.6: Nhìn lại và cải tiến quy trình",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

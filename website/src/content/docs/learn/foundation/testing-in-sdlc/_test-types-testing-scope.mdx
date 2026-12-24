@@ -1,0 +1,175 @@
+---
+kind: "lesson"
+id: "foundation-f02-test-types-testing-scope"
+slug: "test-types-testing-scope"
+title: "Các loại và phạm vi kiểm thử"
+description: "Phân biệt điều cần đánh giá, căn cứ chọn ca và phạm vi của một lượt kiểm."
+order: 5
+moduleId: "foundation-f02"
+version: 1
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+references:
+  - title: "ISTQB CTFL v4.0.1, §2.2.2 (tr. 29–30)"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=29"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "bốn loại và các nhóm thuộc tính chất lượng."
+  - title: "ISTQB Glossary, ghi chú thuật ngữ end-to-end testing"
+    url: "https://api.glossary.istqb.org/storage/help/zsbmVUA9KghcXUrcOoTUZMsGufs1tp2mZj3uQK10.pdf#page=2"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "mục đích kiểm cả quá trình từ đầu đến cuối."
+  - title: "W3C WCAG 2.2, §2.1.1 Keyboard"
+    url: "https://www.w3.org/TR/WCAG22/#keyboard"
+    provider: "W3C"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "ví dụ về yêu cầu có bằng chứng riêng đối với thao tác bằng bàn phím."
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+
+Khi kiểm tra chức năng đặt khung giờ giao hàng, nhóm vừa xem hệ lưu khung nào, vừa đo thời gian chờ xác nhận. Báo “đạt” hay “không đạt” đều thiếu nếu không nói điều mình đang đánh giá. Cùng một lần chạy có thể cho hai kết luận, vì nó được dùng để trả lời hai câu hỏi khác nhau.
+
+<LearningBlock kind="objectives" locale="vi" id="f02-05-objectives">
+
+- Phân biệt bốn loại kiểm thử trong CTFL.
+- Nói được vì sao một lượt có thể mang nhiều nhãn.
+- Giải thích giới hạn của phép kiểm đầu-cuối, đường thuận và ca kiểm điều kiện bất thường.
+
+</LearningBlock>
+
+Bạn không cần đọc mã hoặc gọi dịch vụ thật để làm các ví dụ.
+
+## Đúng việc và làm việc đó tốt đến đâu
+
+**Test type** (loại kiểm thử) nhóm các hoạt động kiểm theo đặc tính cần đánh giá hoặc cơ sở dùng để thiết kế phép kiểm. Loại không thay cho cấp: cấp cho biết đối tượng và mục đích ở cấp nào, ví dụ một thành phần hay cả hệ đã ráp. Biết nhóm đang kiểm cả hệ chưa cho biết họ quan tâm hệ lưu đúng khung giờ hay phản hồi kịp.
+
+**Functional testing** (kiểm thử chức năng) xem hệ thống làm việc cần làm: có đủ chức năng để thực hiện công việc, kết quả có đúng và chức năng có phù hợp với mục đích dùng không. Ví dụ, hệ cho chọn khung còn chỗ, lưu đúng khung người dùng chọn và hiển thị lại đúng khung ở lịch; nếu lưu thành khung khác thì hành vi không đúng.
+
+**Non-functional testing** (kiểm thử phi chức năng) hỏi hệ thực hiện công việc đó tốt đến đâu trong những điều kiện được nêu. Không chỉ hỏi “chậm không?”, mà có thể đặt điều kiện “trên thiết bị và mạng thử này, sau khi chọn thời gian thì xác nhận xuất hiện trong tối đa 1,2 giây ở từng lượt”. Khi biết ngưỡng và điều kiện đo, hai người có thể đọc cùng một số và giải thích được kết luận.
+
+### Hai kết luận từ một bảng kết quả
+
+Ví dụ giả lập: nhóm dùng bản S-10 của hệ đặt khung giao hàng đã ráp. Trong mỗi lượt, khung **18:00–19:00** còn chỗ ở cùng bộ dữ liệu thử, trên cùng thiết bị và cấu hình mạng thử. Hai tiêu chí chấp nhận đã thống nhất: lưu đúng khung này, và hiện xác nhận trong **không quá 1,2 giây ở mỗi lượt** tính từ khi gửi lựa chọn. Nhóm lặp năm lần trong điều kiện đó.
+
+| Lượt | Lưu đúng khung 18:00–19:00? | Thời gian thấy xác nhận (giây) |
+| ---- | --------------------------- | ------------------------------ |
+| 1    | Có                          | 0,7                            |
+| 2    | Có                          | 0,9                            |
+| 3    | Có                          | 1,0                            |
+| 4    | Có                          | 1,1                            |
+| 5    | Có                          | 1,6                            |
+
+Hãy ghi **hai kết luận riêng** về việc lưu đúng và về thời gian. Đánh dấu lượt làm bạn đưa ra kết luận về thời gian, rồi nói một điều phép thử chưa cho biết.
+
+<details>
+<summary>Mở cách đọc kết quả</summary>
+
+Cả năm lượt lưu đúng khung, nên việc lưu đúng đạt **trên mẫu này**. Lượt 5 mất **1,6 giây**, vượt ngưỡng **1,2 giây**, nên phép thử không đạt tiêu chí thời gian. Dù lấy trung bình cho ra 1,06 giây, phép tính đó không trả lời yêu cầu “mỗi lượt”. Kết quả không chỉ ra nguyên nhân lượt 5 chậm, cũng không cho biết thiết bị hoặc mạng khác sẽ phản hồi thế nào.
+
+</details>
+
+### Chất lượng không chỉ là nhanh hay chậm
+
+Mỗi thuộc tính cần bằng chứng riêng. Ngoài thời gian phản hồi, nhóm có thể hỏi:
+
+- **Hiệu quả hiệu năng:** xác nhận mất bao lâu, sử dụng bao nhiêu tài nguyên trong điều kiện đã nêu?
+- **Tương thích:** hệ có trao đổi lịch đúng khi chạy cùng ứng dụng lịch hoặc môi trường được hỗ trợ?
+- **Dễ dùng / khả năng tương tác:** người lần đầu có tìm và chọn được khung phù hợp không?
+- **Tin cậy:** hệ có duy trì hoặc khôi phục trạng thái đúng sau một gián đoạn đã định không?
+- **Bảo mật:** dữ liệu đặt lịch có được bảo vệ để chỉ vai có quyền xem được không?
+- **Khả năng bảo trì:** khi thay đổi quy tắc khung giờ, nhóm có thể cô lập và kiểm lại phần bị ảnh hưởng không?
+- **Khả năng chuyển đổi / thích ứng:** khi chuyển sang một môi trường được hỗ trợ, hành vi cần giữ có còn đúng không?
+- **An toàn:** trong bối cảnh có hậu quả gây hại, hệ có ngăn thao tác đặt lịch dẫn đến tình huống nguy hiểm đã nêu không?
+
+Các nhóm ở trên theo phạm vi CTFL, không phải toàn bộ danh mục ISO. **Accessibility** (khả năng tiếp cận) là một ví dụ cần phép kiểm phù hợp: người dùng chỉ dùng bàn phím có thể tìm và chọn khung không? Năm lượt bấm chuột lưu đúng không trả lời câu đó. Tương tự, nếu nhóm đổi cách tải lịch để phản hồi nhanh hơn, vẫn cần bằng chứng riêng rằng lịch hiển thị còn cập nhật đúng. Tốt lên ở một mặt không bảo đảm giữ được mặt khác.
+
+## Cùng thao tác, khác cơ sở chọn ca
+
+**Black-box testing** (kiểm thử hộp đen) chọn ca từ yêu cầu hoặc hành vi được đặc tả mà không dựa vào cấu trúc bên trong. Nhóm có thể biết mã triển khai, nhưng nếu chọn trường hợp từ yêu cầu “chọn giờ còn chỗ, lưu đúng và hiện xác nhận trong hạn” thì cơ sở vẫn là hộp đen. Thao tác có thể qua giao diện, qua điểm trao đổi với hệ, bằng tay hoặc tự động.
+
+**White-box testing** (kiểm thử hộp trắng) chọn ca dựa vào cấu trúc triển khai, như luồng xử lý hoặc đường dữ liệu. Giả sử nhóm biết hệ đọc khung giờ theo hai đường: lấy dữ liệu từ **cache** (bản lưu tạm để dùng lại) khi đã có, hoặc tra nguồn chính khi chưa có. Nhóm chọn các điều kiện thử để đi qua cả hai đường đó. Cơ sở chọn đã là cấu trúc, kể cả khi người chạy vẫn bấm đúng nút “Chọn khung”. Biết hai đường tồn tại chưa chứng minh lượt nào đã đi qua đường nào; cần dấu vết phù hợp nếu muốn khẳng định đã đi qua.
+
+Bốn loại CTFL không loại trừ nhau và có thể áp dụng ở các cấp khi phù hợp.
+
+**Kỹ thuật kiểm thử** là cách cụ thể để tạo hoặc chọn trường hợp; “hộp đen” và “hộp trắng” còn được dùng để gọi các họ kỹ thuật sẽ gặp khi học cách thiết kế ca kiểm thử. Ở đây, chỉ cần giải thích **dựa vào gì** để gọi loại, không cần áp dụng một kỹ thuật cụ thể.
+
+**Cách thực thi** là ai hay công cụ chạy các bước; tự động hóa không đổi thứ được đo hay căn cứ đã dùng để chọn ca.
+
+### Đổi đúng một điều kiện
+
+Hai người đều gửi lựa chọn trên giao diện S-10, trên hệ đã ráp, đều kiểm khung có lưu đúng và xác nhận có kịp không. Giả sử cả hai thao tác bằng tay.
+
+<ConceptGrid>
+  <ConceptCard title="Người A">
+
+Chọn dữ liệu từ hai tiêu chí chấp nhận của S-10, không dùng cấu trúc bên trong.
+
+  </ConceptCard>
+  <ConceptCard title="Người B">
+
+Chọn dữ liệu để đi qua đường đọc bản lưu tạm và đường tra nguồn chính đã biết.
+
+  </ConceptCard>
+</ConceptGrid>
+
+Hãy nói nhãn nào đổi từ A sang B, còn cấp, mục đích và cách thực thi nào giữ nguyên. Chỉ biết “kiểm qua giao diện” thì có đủ để gọi hộp đen không?
+
+<details>
+<summary>Mở cách gán nhãn</summary>
+
+A dùng yêu cầu hành vi để chọn ca nên là hộp đen; B chọn theo cấu trúc nên là hộp trắng. Đổi nguồn chọn ca, không đổi đối tượng là hệ S-10 đã ráp, không đổi mục đích là kiểm cả kết quả lưu và giới hạn thời gian, cũng không đổi cách chạy tay. Giao diện là nơi thực hiện thao tác, không cho biết cơ sở chọn ca. Nếu đề chỉ nói “qua giao diện” thì chưa xác định được ca thuộc hộp nào.
+
+Ví dụ, kiểm hệ S-10 theo yêu cầu bên ngoài có thể vừa là hộp đen, vừa kiểm chức năng và phi chức năng.
+
+</details>
+
+## Theo hết hành trình không có nghĩa thử hết mọi đường
+
+**End-to-end testing (E2E)** (kiểm thử đầu-cuối) theo một quá trình nghiệp vụ liền mạch, từ điểm bắt đầu đến kết quả cuối trong **phạm vi đã tuyên bố**, với điều kiện đủ đại diện cho mục đích kiểm. Nhóm không nhất thiết phải đi qua màn hình. Ví dụ giả lập, nhóm gửi yêu cầu đặt khung qua **API** (điểm để phần mềm gửi yêu cầu cho hệ) rồi theo cùng một lượt đặt:
+
+1. **Bắt đầu:** gửi yêu cầu chọn khung 18:00–19:00 còn chỗ; hệ nhận và tạo mã đặt.
+2. **Mốc nối:** lịch hiển thị đúng khung giờ và cùng mã đặt vừa nhận.
+3. **Kết quả cuối trong phạm vi kiểm:** nơi nhận xác nhận thử ghi nhận thông báo đúng mã đặt và khung giờ. Trong ví dụ này nơi nhận là bộ mô phỏng dịch vụ gửi tin; nó không xác nhận tin thực sự đến hộp thư hoặc điện thoại khách.
+
+Chạy riêng ba điểm mà không theo cùng mã đặt chỉ cho kết quả từng điểm. Nó chưa chứng minh kết quả từ mốc này đi được đến mốc kia. Một lượt đầu-cuối cũng không đồng nghĩa đã thử mọi đường đi hay xác nhận người dùng chấp nhận quy trình.
+
+**Happy path** (đường thuận) là chuỗi bước dẫn đến kết quả thành công thường gặp, như đặt khung còn chỗ và nhận xác nhận. Kiểm đường thuận có thể chạy qua cả hành trình hoặc chỉ kiểm một đoạn ngắn. Từ đó chưa suy được khi khung hết, hệ sẽ phản hồi đúng.
+
+**Negative testing** (kiểm điều kiện bất thường hoặc không hợp lệ) đặt hệ vào tình huống ngoài đường thuận để kiểm phản ứng đã quy định. Nếu thử một khung **đã hết chỗ**, mong đợi là báo hết chỗ và **không** tạo lịch. Quan sát đủ cả hai thì ca negative **đạt**. Nếu báo hết chỗ nhưng vẫn tạo lịch, ca không đạt. Không dựa vào việc có thông báo từ chối hay không để kết luận; phải so hành vi với kỳ vọng của ca.
+
+### Mang cách đọc sang một bài kiểm khác
+
+Một nhóm kiểm riêng thành phần Tổng điểm bằng tay. Họ chọn dữ liệu từ yêu cầu “tính đúng tổng và trả kết quả trong hạn”. Nhóm khác giữ nguyên đối tượng, kỳ vọng và cách chạy, nhưng chọn dữ liệu để đi qua hai đường xử lý đã biết bên trong thành phần. Hãy mô tả các nhãn áp dụng cho từng lượt, và chỉ ra điều gì chưa biết về việc tích hợp thành phần này với hệ bên ngoài.
+
+Ở một hệ mượn phòng, đội muốn chứng minh từ lúc gửi yêu cầu mượn đến khi lịch và thông báo thử cùng hiện đúng mã. Một kiểm tra gọi riêng ba điểm không đối chiếu mã; một kiểm tra theo đúng một mã từ yêu cầu đến thông báo thử. Chọn lượt có bằng chứng đầu-cuối. Nếu phòng đã kín, hệ từ chối và không tạo lịch như đã quy định, kết luận về lượt đó là gì?
+
+<details>
+<summary>Mở lời giải thích</summary>
+
+Cả hai lượt Tổng điểm là kiểm thành phần, đo chức năng (đúng tổng) và phi chức năng (kịp hạn), thực hiện bằng tay. Lượt đầu hộp đen vì chọn từ yêu cầu, lượt sau hộp trắng vì chọn từ cấu trúc. Kiểm cách ly chưa chứng minh hệ khác trao đổi đúng với thành phần.
+
+Lượt theo cùng mã có bằng chứng E2E trong phạm vi đến nơi nhận thông báo thử; gọi rời không có bằng chứng nối mốc. Lượt phòng kín là kiểm negative đạt nếu từ chối đúng và không sinh lịch. Việc nghiệp vụ từ chối không giống việc phép kiểm thất bại.
+
+</details>
+
+<LearningBlock kind="takeaways" locale="vi" id="f02-05-takeaways">
+
+- Mô tả một lượt bằng các câu hỏi riêng: đang kiểm cấp nào, đo điều gì, chọn ca dựa vào đâu, dùng kỹ thuật nào, chạy cách nào và phạm vi tới đâu. Thiếu thông tin cho một câu thì chưa gán nhãn đó.
+- Một lượt có thể đạt chức năng nhưng không đạt phi chức năng. Hộp đen/hộp trắng được phân biệt bởi nguồn thiết kế ca, không bởi màn hình hay công cụ chạy.
+- Nêu rõ điểm bắt đầu, kết thúc và giới hạn mô phỏng khi báo E2E. Đường thuận chỉ là một đường đi, và từ chối đúng có thể là kết quả đạt của một ca negative.
+
+</LearningBlock>

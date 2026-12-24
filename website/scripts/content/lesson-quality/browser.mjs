@@ -5,12 +5,25 @@ import { chromium } from "playwright";
 import { sha256 } from "./scope.mjs";
 import { representationSelectors } from "./inspect.mjs";
 import { t } from "../../../src/i18n/messages.ts";
+import {
+  captureOverview,
+  captureTopPage,
+  expectedTimestampHeaders,
+  overviewFallback,
+  isolate,
+  proof,
+  reflow320,
+  resetPageTop,
+  verifyDisclosureKeyboard,
+  viewports,
+} from "./preview.mjs";
 
 const bodySelector = ".lesson-body.learning-content";
 
 async function visit(page, url, route, contentLocale, shellLocale) {
   const response = await page.goto(url + route, { waitUntil: "load" });
   assert.equal(response?.status(), 200, route);
+  assert.equal(response.url(), url + route);
   const html = page.locator("html");
   assert.equal(await html.getAttribute("lang"), shellLocale);
   const body = page.locator(bodySelector);
@@ -78,11 +91,6 @@ async function revealAncestors(body, ids, mobile = false) {
     if (mobile) await summary.tap();
     else await summary.click();
   }
-}
-
-async function proof(path) {
-  const bytes = await readFile(path);
-  return { file: basename(path), sha256: sha256(bytes) };
 }
 
 async function revealedFeedback(card) {
@@ -251,7 +259,87 @@ async function verifyIsland(item, context) {
   }
 }
 
-export async function capture(url, report, output) {
+async function captureNarrow(browser, url, unit, rendered, prefix) {
+  const { route, locale, shellLocale, representations, interactions } =
+    rendered;
+  const width = 320,
+    height = 844,
+    theme = "dark";
+  const state = { width, height, theme, outcome: "FAIL" };
+  rendered.preview320 = state;
+  const context = await browser.newContext({
+    viewport: { width, height },
+    colorScheme: theme,
+    hasTouch: true,
+  });
+  try {
+    await isolate(context, url);
+    const page = await context.newPage();
+    const body = await visit(page, url, route, locale, shellLocale);
+    assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
+    await verifyRepresentations(
+      body,
+      representations.filter(({ revealBy }) => !revealBy?.length),
+    );
+    state.reflow = await reflow320(body);
+    const item = interactions.find(
+      ({ kind, revealBy }) => kind === "details" && !revealBy?.length,
+    );
+    if (item) {
+      await resetPageTop(page);
+      state.keyboard = {};
+      await verifyDisclosureKeyboard(
+        page,
+        body,
+        item.ordinal,
+        prefix + "-320-dark",
+        state.keyboard,
+        rendered.previewScope.timestampHeaders,
+      );
+    } else {
+      assert.equal(
+        rendered.previewScope.timestampHeaders.length,
+        0,
+        "Source disclosure timing headers have no rendered keyboard target.",
+      );
+      state.keyboard = {
+        notApplicable: "No top-level native disclosure in this lesson.",
+      };
+    }
+    state.outcome = "PASS";
+  } catch (error) {
+    state.error = error.message;
+    unit.issues.push(`CP-QG08: ${route} at 320px dark: ${error.message}`);
+  } finally {
+    await context.close();
+  }
+}
+
+export async function capture(
+  url,
+  report,
+  output,
+  overviews = [],
+  lessonSources = new Map(),
+) {
+  for (const unit of report.units)
+    for (const rendered of unit.rendered) {
+      const overview = overviews.find(({ lessons }) =>
+        lessons.some(({ path }) => path === rendered.route),
+      );
+      if (!overview) continue;
+      const source = lessonSources.get(unit.key);
+      assert.equal(
+        typeof source,
+        "string",
+        "Missing exact lesson source for supplemental preview scope.",
+      );
+      rendered.previewScope = {
+        overview,
+        timestampHeaders: expectedTimestampHeaders(source),
+        fallbackLabel: overviewFallback(overview),
+      };
+    }
   const browser = await chromium.launch();
   const downloads = new Map();
   try {
@@ -264,14 +352,11 @@ export async function capture(url, report, output) {
           unit.key.replace(":", "-") + "-" + routeIndex,
         );
         rendered.browser = [];
-        for (const [width, height, dark] of [
-          [1440, 900, false],
-          [390, 844, true],
-        ]) {
+        for (const [width, height, theme] of viewports) {
           const mobile = width < 500;
           const options = {
             viewport: { width, height },
-            colorScheme: dark ? "dark" : "light",
+            colorScheme: theme,
             hasTouch: mobile,
             acceptDownloads: true,
           };
@@ -291,14 +376,7 @@ export async function capture(url, report, output) {
           rendered.browser.push(state);
           try {
             for (const browserContext of [context, noJsContext])
-              await browserContext.route("**/*", (request) =>
-                request
-                  .request()
-                  .url()
-                  .startsWith(url + "/")
-                  ? request.continue()
-                  : request.abort(),
-              );
+              await isolate(browserContext, url);
             const page = await context.newPage();
             const noJs = await noJsContext.newPage();
             const body = await visit(page, url, route, locale, shellLocale);
@@ -316,8 +394,7 @@ export async function capture(url, report, output) {
               representations.filter(({ revealBy }) => !revealBy?.length),
             );
             const stem = prefix + "-" + width + "-" + options.colorScheme;
-            await page.screenshot({ path: stem + ".png", fullPage: true });
-            state.fullPage = await proof(stem + ".png");
+            Object.assign(state, await captureTopPage(page, stem + ".png"));
             const resets = [];
             for (const [index, item] of interactions.entries()) {
               const test = {
@@ -434,7 +511,14 @@ export async function capture(url, report, output) {
             await noJsContext.close();
           }
         }
+        if (rendered.previewScope)
+          await captureNarrow(browser, url, unit, rendered, prefix);
       }
+    }
+    for (const overview of overviews) {
+      const result = { ...overview, browser: [] };
+      report.overviews.push(result);
+      await captureOverview(browser, url, overview, output, result);
     }
   } finally {
     await browser.close();

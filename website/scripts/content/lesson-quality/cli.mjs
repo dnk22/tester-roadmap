@@ -4,13 +4,20 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { createStaticFixture } from "../../../tests/fixtures/staticBuildFixture.mjs";
+import { captureQuizPreview } from "../../../tests/fixtures/lesson-quality/quiz-preview.mjs";
+import { previewApplicable } from "../../../tests/fixtures/lesson-quality/quiz-preview-source.mjs";
 import { artifactReader } from "./artifact.mjs";
 import { capture } from "./browser.mjs";
 import { inspectUnit } from "./candidate.mjs";
 import { readReceipts } from "./evidence.mjs";
 import { evaluateUnit } from "./evaluate.mjs";
 import { publicReport } from "./report.mjs";
-import { changedRouteUnits, routesAt } from "./routes.mjs";
+import {
+  changedRouteUnits,
+  newDraftOverviews,
+  routePlanAt,
+  routesAt,
+} from "./routes.mjs";
 import { gitReader, productPaths, selectUnits } from "./scope.mjs";
 
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
@@ -54,10 +61,12 @@ let fixture;
 const servers = [];
 
 try {
-  const routes = routesAt(reader, candidate);
+  const plan = routePlanAt(reader, candidate);
+  const previous = routePlanAt(reader, base);
+  const routes = plan.lessons;
   const releaseRoutes = routesAt(reader, candidate, { includeDrafts: false });
   const changed = new Set([
-    ...changedRouteUnits(routesAt(reader, base), routes),
+    ...changedRouteUnits(previous.lessons, routes),
     ...changedRouteUnits(
       routesAt(reader, base, { includeDrafts: false }),
       releaseRoutes,
@@ -158,7 +167,33 @@ try {
         ),
       );
       report.units.push(...inspections);
-      await capture(preview.url, { units: inspections }, output);
+      const overviews = newDraftOverviews(previous, plan, draft);
+      const evidence = { units: inspections, overviews: [] };
+      report.overviews = evidence.overviews;
+      await capture(
+        preview.url,
+        evidence,
+        output,
+        overviews,
+        new Map(draft.map(({ key, lesson }) => [key, lesson.body])),
+      );
+      if (previewApplicable(draft))
+        try {
+          await captureQuizPreview({
+            root,
+            reader,
+            candidate,
+            normalDist: dist,
+            plan,
+            output,
+            report,
+          });
+        } catch {
+          // Quiz preview has its own exact-candidate result and must not turn
+          // a passing CP lesson check into a failure attributed to that gate.
+          report.quizPreview ??= { phase: "capture", captures: [] };
+          report.quizPreview.result = "FAIL";
+        }
     }
     const receipts = readReceipts(reader.records(base, candidate));
     const getArtifact = artifactReader(process.env.GITHUB_TOKEN);
@@ -174,9 +209,15 @@ try {
         getArtifact,
       });
     }
-    report.result = report.units.some(({ result }) => result !== "MACHINE_PASS")
-      ? "FAIL"
-      : "MACHINE_PASS";
+    report.result =
+      report.units.some(({ result }) => result !== "MACHINE_PASS") ||
+      report.overviews?.some(
+        ({ browser }) =>
+          browser.length !== 2 ||
+          browser.some(({ outcome }) => outcome !== "PASS"),
+      )
+        ? "FAIL"
+        : "MACHINE_PASS";
   }
 } catch {
   report.result = "FAIL";
@@ -193,8 +234,12 @@ try {
     );
   }
   const heading = `CP-QG10 ${report.result} · candidate ${candidate} · ${report.units.length} affected unit(s)`;
-  console.log(heading);
+  const quiz = report.quizPreview
+    ? `\nF02 Quiz preview ${report.quizPreview.result} · ${report.quizPreview.captures.length} attempted journey(s)`
+    : "";
+  console.log(heading + quiz);
   if (process.env.GITHUB_STEP_SUMMARY)
-    await appendFile(process.env.GITHUB_STEP_SUMMARY, `\n${heading}\n`);
+    await appendFile(process.env.GITHUB_STEP_SUMMARY, `\n${heading}${quiz}\n`);
 }
-if (report.result === "FAIL") process.exitCode = 1;
+if (report.result === "FAIL" || report.quizPreview?.result === "FAIL")
+  process.exitCode = 1;

@@ -19,6 +19,8 @@ import {
 import { createStaticFixture } from "../staticBuildFixture.mjs";
 
 const fixture = await createStaticFixture("cp-quality-journey");
+const draftOverview = "/learn/sample-topic/draft-preview/";
+const draftLesson = draftOverview + "timestamp/";
 const dir = new URL("../../../test-results/lesson-quality/", import.meta.url);
 await mkdir(dir, { recursive: true });
 const output = decodeURIComponent(dir.pathname);
@@ -58,6 +60,10 @@ Một đơn đã bàn giao vừa đổi địa chỉ nhận. Hãy dự đoán n�
 
 <details open><summary>Ghi chú tra cứu</summary><p>Mã trạng thái đến từ hệ thống giao vận.</p></details>`,
   );
+  await writeFile(
+    join(site, "public/cp-quality-figure.svg"),
+    '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100"><rect width="160" height="100" fill="#293972"/><circle cx="80" cy="50" r="24" fill="#facc15"/></svg>',
+  );
   const live = await body(
     islands,
     `import InteractiveBlock from "../../../features/learning/interactive/InteractiveBlock.astro";
@@ -74,7 +80,9 @@ So sánh bằng chứng ở từng lần thay đổi trạng thái trước khi 
   <InteractiveBlock locale="vi" definition={{id:"proof",engineKey:"step-flow",engineVersion:1,config:{title:"Theo dõi bản ghi",steps:[{title:"Ghi mã đơn",description:"Đối chiếu mã đơn A17 trong log."},{title:"Ghi trạng thái",description:"Log xác nhận đơn A17 đã được bàn giao."}]}}} />
 </details>
 
-<InteractiveBlock locale="vi" definition={{id:"memory",engineKey:"range-simulator",engineVersion:1,config:{title:"Đối chiếu dung lượng",capacityGiB:8,maxDemandGiB:16,initialDemandGiB:4}}} />`,
+<InteractiveBlock locale="vi" definition={{id:"memory",engineKey:"range-simulator",engineVersion:1,config:{title:"Đối chiếu dung lượng",capacityGiB:8,maxDemandGiB:16,initialDemandGiB:4}}} />
+
+<figure style={{marginTop:"1300px"}}><img src="/cp-quality-figure.svg" width="160" height="100" loading="lazy" alt="Điểm vàng biểu thị mẫu quan sát giao vận" /><figcaption>Mẫu quan sát của fixture</figcaption></figure>`,
   );
   const bad = await body(
     blocked,
@@ -119,20 +127,73 @@ So sánh bằng chứng ở từng lần thay đổi trạng thái trước khi 
         .replace('slug: "unreleased"', 'slug: "occluded-answer"')
         .replace("order: 3", "order: 5"),
   );
+  await writeFile(
+    join(site, "src/content/docs/learn/_preview-module.md"),
+    `---
+kind: module
+id: stable-draft-preview
+slug: draft-preview
+title: Chương kiểm tra bản nháp
+description: Tổng quan kỹ thuật trong bản dựng cô lập.
+domainId: stable-topic-id
+order: 2
+status: draft
+---
+
+## Bằng chứng kỹ thuật
+
+Mở bài học và đối chiếu hai mốc thời gian.
+`,
+  );
+  const narrowPath = "src/content/docs/learn/_timestamp-fixture.md";
+  await writeFile(
+    join(site, narrowPath),
+    `---
+kind: lesson
+id: stable-timestamp
+slug: timestamp
+title: Đối chiếu hai mốc thời gian
+description: So sánh phản hồi của hệ thống tại hai thời điểm.
+moduleId: stable-draft-preview
+order: 1
+version: 1
+status: draft
+---
+`,
+  );
+  const narrow = await body(
+    narrowPath,
+    `## Đối chiếu thời gian
+
+<table><thead><tr><th>Ngữ cảnh</th><th>Việc thử</th></tr></thead><tbody><tr><td>Hai lượt riêng</td><td>Đối chiếu hạn giữ chỗ</td></tr></tbody></table>
+
+<details><summary>Kiểm tra kết quả theo giờ</summary><div>
+<p><strong>14:37 · Lượt độc lập</strong></p>
+<p>Vẫn nhận được hàng.</p>
+<p><strong>14:38 · Lượt độc lập</strong></p>
+<p>Yêu cầu bị từ chối.</p>
+</div></details>
+
+<details><summary>Xem cách đặt lại dữ liệu</summary><p>Tạo lượt khác với đúng một chỗ đã giữ trước khi thử.</p></details>`,
+  );
   // A real canonical Summary exercises the existing lazy PDF download.
   for (const [unit, slug] of [
     [good, "reading"],
     [live, "interactive"],
+    [narrow, "timestamp"],
   ]) {
+    const moduleId =
+      unit === narrow ? "stable-draft-preview" : "stable-chapter-id";
     const summaryDir = join(
       site,
-      "src/content/summaries/stable-topic-id/stable-chapter-id",
+      "src/content/summaries/stable-topic-id",
+      moduleId,
     );
     await mkdir(summaryDir, { recursive: true });
     const summary = `---
 lessonId: ${unit.lesson.id}
 domainId: stable-topic-id
-moduleId: stable-chapter-id
+moduleId: ${moduleId}
 slug: ${slug}
 title: Tài liệu lưu nội dung fixture
 locale: vi
@@ -155,6 +216,12 @@ version: 1
     release,
     /\/learn\/sample-topic\/sample-chapter\/(?:unreleased|concealed)\//u,
   );
+  for (const prefix of ["", "/en"])
+    for (const route of [draftOverview, draftLesson])
+      await assert.rejects(
+        readFile(join(site, "dist", prefix + route, "index.html")),
+        { code: "ENOENT" },
+      );
   Object.assign(fixture.env, {
     VERCEL: "1",
     VERCEL_ENV: "preview",
@@ -162,12 +229,22 @@ version: 1
   });
   fixture.build(site);
   const dist = join(site, "dist");
+  for (const prefix of ["", "/en"]) {
+    const overview = await readFile(
+      join(dist, prefix + draftOverview, "index.html"),
+      "utf8",
+    );
+    assert.match(overview, /<meta name="robots" content="noindex,nofollow"/u);
+    assert.ok(overview.includes(`href="${prefix + draftLesson}"`));
+    assert.match(overview, /Chương kiểm tra bản nháp/u);
+  }
   for (const [unit, route] of [
     [good, reading],
     [live, interactive],
     [bad, chapter + "unreleased/"],
     [concealed, chapter + "concealed/"],
     [hiddenAnswer, chapter + "occluded-answer/"],
+    [narrow, draftLesson],
   ]) {
     report.units.push(
       await inspectUnit(
@@ -181,8 +258,14 @@ version: 1
       ),
     );
   }
-  const [valid, allowedIslands, invalid, hidden, invisibleFeedback] =
-    report.units;
+  const [
+    valid,
+    allowedIslands,
+    invalid,
+    hidden,
+    invisibleFeedback,
+    narrowPreview,
+  ] = report.units;
   assert.deepEqual(valid.issues, []);
   assert.deepEqual(allowedIslands.issues, []);
   assert.ok(
@@ -210,11 +293,84 @@ version: 1
   if (!process.argv.includes("--static-only")) {
     const preview = await fixture.openPreview(site);
     server = preview.server;
+    report.overviews = [];
     await capture(
       preview.url,
-      { units: [valid, allowedIslands, hidden, invisibleFeedback] },
+      {
+        units: [
+          valid,
+          allowedIslands,
+          hidden,
+          invisibleFeedback,
+          narrowPreview,
+        ],
+        overviews: report.overviews,
+      },
       output,
+      ["vi", "en"].map((shellLocale) => {
+        const prefix = shellLocale === "en" ? "/en" : "";
+        return {
+          id: "stable-draft-preview",
+          path: prefix + draftOverview,
+          title: "Chương kiểm tra bản nháp",
+          locale: "vi",
+          shellLocale,
+          lessons: [
+            {
+              path: prefix + draftLesson,
+              title: "Đối chiếu hai mốc thời gian",
+            },
+          ],
+        };
+      }),
+      new Map([[narrow.key, narrow.lesson.body]]),
     );
+    for (const { browser } of allowedIslands.rendered)
+      for (const { top } of browser) {
+        assert.ok(
+          top.beforeY > 0,
+          "Below-the-fold Figure must scroll before capture.",
+        );
+        assert.equal(top.y, 0);
+        assert.ok(Math.abs(top.headerTop) < 1);
+      }
+    assert.deepEqual(narrowPreview.issues, []);
+    for (const { preview320 } of narrowPreview.rendered) {
+      assert.equal(preview320.outcome, "PASS", preview320.error);
+      assert.equal(preview320.reflow.viewport, 320);
+      assert.equal(preview320.keyboard.revealedReflow.viewport, 320);
+      assert.ok(
+        preview320.keyboard.revealedReflow.card.scrollWidth <=
+          preview320.keyboard.revealedReflow.card.clientWidth + 1,
+      );
+      assert.deepEqual(
+        preview320.keyboard.timestampHeaders.map(({ label }) => label),
+        ["14:37 · Lượt độc lập", "14:38 · Lượt độc lập"],
+      );
+      const { keyboard } = preview320;
+      assert.equal(keyboard.name, "Kiểm tra kết quả theo giờ");
+      assert.equal(keyboard.outline.focusVisible, true);
+      assert.equal(keyboard.siblingCount, 1);
+      assert.equal(keyboard.siblingsUnchanged, true);
+      assert.equal(keyboard.shiftTabRestored, true);
+      assert.deepEqual(
+        Object.values(keyboard.ax).map(({ expanded }) => expanded),
+        [false, true, false],
+      );
+      assert.deepEqual(
+        keyboard.timestamps.map(({ token, intact }) => [token, intact]),
+        [
+          ["14:37", true],
+          ["14:38", true],
+        ],
+      );
+    }
+    assert.equal(report.overviews.length, 2);
+    for (const { browser } of report.overviews) {
+      assert.equal(browser.length, 2);
+      for (const state of browser)
+        assert.equal(state.outcome, "PASS", state.error);
+    }
     assert.ok(
       hidden.rendered.every(
         ({ browser }) =>

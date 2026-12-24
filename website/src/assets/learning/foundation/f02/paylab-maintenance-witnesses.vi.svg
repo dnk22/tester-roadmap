@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="407" viewBox="0 0 360 407" xml:lang="vi" role="img" aria-labelledby="title desc">
+  <title id="title">Hai đường kiểm độc lập sau nâng cấp PayLab</title>
+  <desc id="desc">Với O-701, từ thông báo chấp nhận, kiểm mã đơn, trạng thái rồi bản ghi đối soát. Riêng O-702, từ bản ghi thanh toán v1, đọc đúng hồ sơ ở v2 rồi kiểm khoản hoàn nối đúng giao dịch cũ. Các bước là chỗ cần đối chiếu, không phải kết quả.</desc>
+  <rect x="0.5" y="0.5" width="359" height="406" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g fill="#FFF" stroke="#64748B" stroke-width="1.2">
+    <rect x="12" y="13" width="336" height="182" rx="8"/>
+    <rect x="12" y="212" width="336" height="182" rx="8"/>
+  </g>
+  <g fill="#FBF4F0">
+    <rect x="19" y="20" width="322" height="36" rx="8"/>
+    <rect x="19" y="219" width="322" height="36" rx="8"/>
+  </g>
+  <g font-family="sans-serif" fill="#1E293B">
+    <g font-weight="700" font-size="19">
+      <text x="31" y="44">O-701 · Đơn mới trên v2</text>
+      <text x="31" y="243">O-702 · Hồ sơ có từ v1</text>
+    </g>
+    <g font-size="17.5">
+      <text x="57" y="81">Thông báo chấp nhận</text>
+      <text x="57" y="128">Đối chiếu mã đơn và trạng thái</text>
+      <text x="57" y="175">Đọc số tiền và số dòng đối soát</text>
+      <text x="57" y="280">Bản ghi thanh toán từ v1</text>
+      <text x="57" y="327">Mở đúng hồ sơ trong v2</text>
+      <text x="57" y="374">Nối kết quả hoàn với giao dịch cũ</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#9A3412" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 80v35m-5-5 5 5 5-5m-5 17v35m-5-5 5 5 5-5"/>
+    <path d="M35 279v35m-5-5 5 5 5-5m-5 17v35m-5-5 5 5 5-5"/>
+  </g>
+  <g fill="#9A3412">
+    <circle cx="35" cy="75" r="3.5"/>
+    <circle cx="35" cy="122" r="3.5"/>
+    <circle cx="35" cy="169" r="3.5"/>
+    <circle cx="35" cy="274" r="3.5"/>
+    <circle cx="35" cy="321" r="3.5"/>
+    <circle cx="35" cy="368" r="3.5"/>
+  </g>
+</svg>

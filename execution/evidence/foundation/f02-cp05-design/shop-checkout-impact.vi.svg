@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="411" viewBox="0 0 360 411" xml:lang="vi" role="img" aria-labelledby="title desc">
+  <title id="title">Đường ảnh hưởng trong ví dụ checkout của Shop</title>
+  <desc id="desc">Tiền hàng trước giảm là căn cứ tính phí giao. Phí giao và tiền hàng sau giảm cùng tạo tổng cần trả. Tổng và mã đơn thử được chuyển sang sandbox; tại đó chỉ đối chiếu khi có quyền.</desc>
+  <rect x="0.5" y="0.5" width="359" height="410" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g fill="#FFF" stroke="#64748B" stroke-width="1.3">
+    <rect x="12" y="42" width="158" height="63" rx="8"/>
+    <rect x="190" y="42" width="158" height="63" rx="8"/>
+    <rect x="12" y="142" width="158" height="42" rx="8"/>
+    <rect x="90" y="237" width="180" height="46" rx="8"/>
+    <rect x="16" y="328" width="328" height="64" rx="8"/>
+  </g>
+  <g fill="none" stroke="#9A3412" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M91 107v32m-5-5 5 5 5-5"/>
+    <path d="M91 186v17h89m89-96v96h-89v31m-5-5 5 5 5-5"/>
+    <path d="M180 285v40m-5-5 5 5 5-5"/>
+  </g>
+  <circle cx="180" cy="203" r="3" fill="#9A3412"/>
+  <g font-family="sans-serif" text-anchor="middle" fill="#1E293B">
+    <text x="180" y="28" font-size="19" font-weight="700">Shop · Đọc từ trên xuống</text>
+    <g font-size="17.5" font-weight="700">
+      <text x="91" y="68">Tiền hàng</text>
+      <text x="91" y="91">trước giảm</text>
+      <text x="269" y="68">Tiền hàng</text>
+      <text x="269" y="91">sau giảm</text>
+      <text x="91" y="169">Phí giao</text>
+      <text x="180" y="266">Tổng cần trả</text>
+      <text x="180" y="354">Thanh toán giả lập (sandbox)</text>
+    </g>
+    <g font-size="16.5" fill="#596A80">
+      <text x="126" y="130">căn cứ</text>
+      <text x="111" y="223">cộng hai khoản</text>
+      <text x="257" y="311">kèm mã đơn thử</text>
+      <text x="180" y="377">Đối chiếu số tiền và mã nếu có quyền</text>
+    </g>
+  </g>
+</svg>
