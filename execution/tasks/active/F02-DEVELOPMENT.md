@@ -170,9 +170,9 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
   "mode": "lesson",
   "source": "8eae48997b15d44cec3f604dff0eb4227df33b67276678c3c1ab00adc704d426",
   "summary": "b9dd849a01b5e3679efe4f54846ffeaf507eb32f728d21871a8245116d6cb1a1",
-  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
-  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "candidate": "2e5d9a0c46f063815741875f3d3ac3de0d0a9309",
+  "product": "79a37599aaf3359a7281d2f9e0315ccf673b7b9eb847d722c51aea0d70160891",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51509902747/artifacts/17737680898",
   "rendered": {
     "/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/": "8f3f467e3c3b9432f8bba5a3b84d11223663fea4e4806e437f9c22f385d95d88",
     "/en/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/": "8f3f467e3c3b9432f8bba5a3b84d11223663fea4e4806e437f9c22f385d95d88"
@@ -201,19 +201,19 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
     "CP-08": {
       "reviewer": "F02-CP08-R4-AR06-01",
       "result": "PASS",
-      "observation": "100/100, KU06A–C FL2.2.3; D40 400k fee0 vs D41 360k fee25k, total385k vs360k, comparable fixture and novelty unknown without prior witness; actual corrected Figure, smoke/sanity contextual, two PDF pages preserve numeric evidence and limits. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak."
+      "observation": "100/100, KU06A–C FL2.2.3; D40 400k fee0 vs D41 360k fee25k, total385k vs360k, comparable fixture and novelty unknown without prior witness; actual corrected Figure, smoke/sanity contextual, two PDF pages preserve numeric evidence and limits. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak. Current combined actual artifact 17737680898 independently rebound by same AR06: all exact lesson/Summary/overview/SVG bytes and source/render/density bindings unchanged; 28+4 actual full PNG byte-identical, changed icon-only pixels inspected, PDF resource/pixels/text/links equal, no material educational change; receipt729b7248…."
     },
     "CP-09": {
       "result": "PASS",
       "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
-      "observation": "F02.06 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 8/8 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 1585/2853→0, focus 12 Tab, AX closed/open/reclosed 0/20/0 feedback items; en 1440/390 pre-scroll 1612/2880→0, focus 12 Tab, AX closed/open/reclosed 0/20/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. Four corrected Figure full pages now at top: VI 1585/2853, EN 1612/2880; before/after D40/D41 400000→360000 item cost, 0→25000 delivery; flow labels, caption, evidence table and two disclosures unobscured. Currency suffix may wrap at 320, numeric amount remains intact. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+      "observation": "F02.06 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 8/8 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 1585/2853→0, focus 12 Tab, AX closed/open/reclosed 0/20/0 feedback items; en 1440/390 pre-scroll 1612/2880→0, focus 12 Tab, AX closed/open/reclosed 0/20/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. Four corrected Figure full pages now at top: VI 1585/2853, EN 1612/2880; before/after D40/D41 400000→360000 item cost, 0→25000 delivery; flow labels, caption, evidence table and two disclosures unobscured. Currency suffix may wrap at 320, numeric amount remains intact. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech. Current combined actual artifact 17737680898 independently rebound by same AR07: all exact source/render/diagnostic and complete browser geometry/AX metadata unchanged, 166/166 new+old files separately hash-verified, 28+4 full images identical and changed chevron/header-only pixel regions visually verified; no teaching/focus region difference. 14/14 narrow, 4/4 Overview and 60/60 reveals machine PASS, prior technical observations still applicable. Not Quiz preview."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Actual VI v1 foundation-f02-confirmation-regression-smoke-sanity-vi-0.pdf downloaded by CI, matched exact Summary resource hash f4a75ab6df1ebda6bde10b108c8713a4137b2a421f277f4b2aa807fdf7981767. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
-    "sha256": "faa9fd2334480d86ba9feae2db96cfd1544b1b57dfdd6563b23e1f6ee37f8c33"
+    "observation": "Actual VI v1 foundation-f02-confirmation-regression-smoke-sanity-vi-0.pdf downloaded by CI, matched exact Summary resource hash f4a75ab6df1ebda6bde10b108c8713a4137b2a421f277f4b2aa807fdf7981767. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved. Actual current combined candidate browser download (new binary SHA above) independently rerendered and compared: both A4 pages pixel/text/normalized annotation identical, resource SHA unchanged.",
+    "sha256": "6fb0f5c8f32bd850788e2b468ab2790c550a32a98a95ec6766ce4d20334fab1b"
   },
   "density": {},
   "producers": [
@@ -236,9 +236,9 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
   "mode": "lesson",
   "source": "ef3393f7e953a13c4d7d4ef61dd37b32ace7128f0e00a1cab1d655514ed6961c",
   "summary": "29d97e645a3ef0d55f24a6fcfab8d87e75a7046eb981a0fa02824d74be54bc98",
-  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
-  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "candidate": "2e5d9a0c46f063815741875f3d3ac3de0d0a9309",
+  "product": "79a37599aaf3359a7281d2f9e0315ccf673b7b9eb847d722c51aea0d70160891",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51509902747/artifacts/17737680898",
   "rendered": {
     "/learn/foundation/testing-in-sdlc/maintenance-testing/": "18418b0620f45997e4ebe8d7f0d81d1983985eeacfc142562d95bf84e569d54a",
     "/en/learn/foundation/testing-in-sdlc/maintenance-testing/": "18418b0620f45997e4ebe8d7f0d81d1983985eeacfc142562d95bf84e569d54a"
@@ -267,19 +267,19 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
     "CP-08": {
       "reviewer": "F02-CP08-R4-AR06-01",
       "result": "PASS",
-      "observation": "100/100, KU07A–C FL2.3.1; trigger vs objective, risk/system size/change size, O-701 one ledger posting420k vs duplicate acceptance, O-702 420k−90k=330k and matching original ID, unmatched 12 lines fail readback, archive retrieval; corrected Figure and both actual PDF pages. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak."
+      "observation": "100/100, KU07A–C FL2.3.1; trigger vs objective, risk/system size/change size, O-701 one ledger posting420k vs duplicate acceptance, O-702 420k−90k=330k and matching original ID, unmatched 12 lines fail readback, archive retrieval; corrected Figure and both actual PDF pages. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak. Current combined actual artifact 17737680898 independently rebound by same AR06: all exact lesson/Summary/overview/SVG bytes and source/render/density bindings unchanged; 28+4 actual full PNG byte-identical, changed icon-only pixels inspected, PDF resource/pixels/text/links equal, no material educational change; receipt729b7248…."
     },
     "CP-09": {
       "result": "PASS",
       "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
-      "observation": "F02.07 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 8/8 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 2105/3919→0, focus 13 Tab, AX closed/open/reclosed 0/12/0 feedback items; en 1440/390 pre-scroll 2132/3946→0, focus 13 Tab, AX closed/open/reclosed 0/12/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. Four corrected Figure full pages now at top: VI 2105/3919, EN 2132/3946; O-701/O-702 diagram branches, caption, 420000/90000 evidence tables and two disclosures unobscured. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+      "observation": "F02.07 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 8/8 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 2105/3919→0, focus 13 Tab, AX closed/open/reclosed 0/12/0 feedback items; en 1440/390 pre-scroll 2132/3946→0, focus 13 Tab, AX closed/open/reclosed 0/12/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. Four corrected Figure full pages now at top: VI 2105/3919, EN 2132/3946; O-701/O-702 diagram branches, caption, 420000/90000 evidence tables and two disclosures unobscured. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech. Current combined actual artifact 17737680898 independently rebound by same AR07: all exact source/render/diagnostic and complete browser geometry/AX metadata unchanged, 166/166 new+old files separately hash-verified, 28+4 full images identical and changed chevron/header-only pixel regions visually verified; no teaching/focus region difference. 14/14 narrow, 4/4 Overview and 60/60 reveals machine PASS, prior technical observations still applicable. Not Quiz preview."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Actual VI v1 foundation-f02-maintenance-testing-vi-0.pdf downloaded by CI, matched exact Summary resource hash d4002837c84aed3211968129fd156cdab2e3d68d2c736246ad8fb4dadf0114c3. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
-    "sha256": "bac50a243eaf106cb9a4e04df71d22dc3860ea589090163a3c628306cbb539f3"
+    "observation": "Actual VI v1 foundation-f02-maintenance-testing-vi-0.pdf downloaded by CI, matched exact Summary resource hash d4002837c84aed3211968129fd156cdab2e3d68d2c736246ad8fb4dadf0114c3. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved. Actual current combined candidate browser download (new binary SHA above) independently rerendered and compared: both A4 pages pixel/text/normalized annotation identical, resource SHA unchanged.",
+    "sha256": "f5f07bad767a0af95c15951206e478ca29d49b38cd21a27d2008d45ffdda8125"
   },
   "density": {},
   "producers": [
@@ -300,9 +300,9 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
   "mode": "lesson",
   "source": "aeccda7ae2c3c2baee6b00405fe851c5442b6aa2b8f1a94f8728ab83fd36f16c",
   "summary": "78a1de824fae6aa40131826c31f018209600e54163898ce3cebee0b4e6e9c745",
-  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
-  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "candidate": "2e5d9a0c46f063815741875f3d3ac3de0d0a9309",
+  "product": "79a37599aaf3359a7281d2f9e0315ccf673b7b9eb847d722c51aea0d70160891",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51509902747/artifacts/17737680898",
   "rendered": {
     "/learn/foundation/testing-in-sdlc/shift-left-test-first-approaches/": "e0e81c48fcc1f5531a2382d49d123daf09d679d91be656391bcaee682b0236c9",
     "/en/learn/foundation/testing-in-sdlc/shift-left-test-first-approaches/": "e0e81c48fcc1f5531a2382d49d123daf09d679d91be656391bcaee682b0236c9"
@@ -331,19 +331,19 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
     "CP-08": {
       "reviewer": "F02-CP08-R4-AR06-01",
       "result": "PASS",
-      "observation": "97/100, KU02A–C FL2.1.3/5; O-272 7×24h June 3 10:00 to June 10 10:00 and +1 minute, RED wrong behavior vs missing environment, TDD/ATDD/BDD and later integration distinct; PDF two necessary pages, GWT and later-test limitations. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak. Actual 320px compact-table TDD/header wrap costs one component point; surrounding prose/headings reinforce names, no ambiguous outcome; PDF p2 slim but useful."
+      "observation": "97/100, KU02A–C FL2.1.3/5; O-272 7×24h June 3 10:00 to June 10 10:00 and +1 minute, RED wrong behavior vs missing environment, TDD/ATDD/BDD and later integration distinct; PDF two necessary pages, GWT and later-test limitations. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak. Actual 320px compact-table TDD/header wrap costs one component point; surrounding prose/headings reinforce names, no ambiguous outcome; PDF p2 slim but useful. Current combined actual artifact 17737680898 independently rebound by same AR06: all exact lesson/Summary/overview/SVG bytes and source/render/density bindings unchanged; 28+4 actual full PNG byte-identical, changed icon-only pixels inspected, PDF resource/pixels/text/links equal, no material educational change; receipt729b7248…."
     },
     "CP-09": {
       "result": "PASS",
       "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
-      "observation": "F02.02 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 4/4 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 0/0→0, focus 16 Tab, AX closed/open/reclosed 0/4/0 feedback items; en 1440/390 pre-scroll 0/0→0, focus 16 Tab, AX closed/open/reclosed 0/4/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. The 354-unit ATDD/BDD prose run is spaced with distinct paragraphs, actor list, and Given/When/Then list; concrete date and cutoff evidence readable. Minor TDD/ATDD and Cách làm wrapping in narrow table header/label, no loss of identity because nearby definitions and table cells are intact. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+      "observation": "F02.02 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 4/4 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 0/0→0, focus 16 Tab, AX closed/open/reclosed 0/4/0 feedback items; en 1440/390 pre-scroll 0/0→0, focus 16 Tab, AX closed/open/reclosed 0/4/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. The 354-unit ATDD/BDD prose run is spaced with distinct paragraphs, actor list, and Given/When/Then list; concrete date and cutoff evidence readable. Minor TDD/ATDD and Cách làm wrapping in narrow table header/label, no loss of identity because nearby definitions and table cells are intact. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech. Current combined actual artifact 17737680898 independently rebound by same AR07: all exact source/render/diagnostic and complete browser geometry/AX metadata unchanged, 166/166 new+old files separately hash-verified, 28+4 full images identical and changed chevron/header-only pixel regions visually verified; no teaching/focus region difference. 14/14 narrow, 4/4 Overview and 60/60 reveals machine PASS, prior technical observations still applicable. Not Quiz preview."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Actual VI v1 foundation-f02-shift-left-test-first-approaches-vi-0.pdf downloaded by CI, matched exact Summary resource hash 47b196a36b682992c93bdf126a0836cdf5d21fe6c1f79f21135ccda18f94cb87. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
-    "sha256": "614a5da491cbb7e91fb28df6bf8d5d182d6f0d3b9b42d730b478536a55dfd0d7"
+    "observation": "Actual VI v1 foundation-f02-shift-left-test-first-approaches-vi-0.pdf downloaded by CI, matched exact Summary resource hash 47b196a36b682992c93bdf126a0836cdf5d21fe6c1f79f21135ccda18f94cb87. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved. Actual current combined candidate browser download (new binary SHA above) independently rerendered and compared: both A4 pages pixel/text/normalized annotation identical, resource SHA unchanged.",
+    "sha256": "8ca165091ca2332bcda705c4871fff10aed3e82c24233e576703c481f840a775"
   },
   "density": {
     "62ab08a30902d0a2e3cbca60c0a802750ae0e043b8eda0ce79d2ba0e389d329e": {
@@ -377,9 +377,9 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
   "mode": "lesson",
   "source": "61d04a3c7d882f18048983113fe49a7be43c3c7dc846f5f49738f4442489960d",
   "summary": "78b09c2779a42b2bccb8e11b6ea83334ec8b96ae351095eb2457c7194bac6516",
-  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
-  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "candidate": "2e5d9a0c46f063815741875f3d3ac3de0d0a9309",
+  "product": "79a37599aaf3359a7281d2f9e0315ccf673b7b9eb847d722c51aea0d70160891",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51509902747/artifacts/17737680898",
   "rendered": {
     "/learn/foundation/testing-in-sdlc/test-levels/": "335a12e9edeee8b1fdb5c42580ec3dbbc3abcad488dee688d24b258d0a4e0475",
     "/en/learn/foundation/testing-in-sdlc/test-levels/": "335a12e9edeee8b1fdb5c42580ec3dbbc3abcad488dee688d24b258d0a4e0475"
@@ -408,19 +408,19 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
     "CP-08": {
       "reviewer": "F02-CP08-R4-AR06-01",
       "result": "PASS",
-      "observation": "99/100, KU04A–D FL2.2.1; actual corrected readable boundary Figure, external PayLab/SUT, five levels and four distinct acceptance bases, alpha vs beta external participants/environment; two PDF pages headed continuation no lost relationship. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak."
+      "observation": "99/100, KU04A–D FL2.2.1; actual corrected readable boundary Figure, external PayLab/SUT, five levels and four distinct acceptance bases, alpha vs beta external participants/environment; two PDF pages headed continuation no lost relationship. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak. Current combined actual artifact 17737680898 independently rebound by same AR06: all exact lesson/Summary/overview/SVG bytes and source/render/density bindings unchanged; 28+4 actual full PNG byte-identical, changed icon-only pixels inspected, PDF resource/pixels/text/links equal, no material educational change; receipt729b7248…."
     },
     "CP-09": {
       "result": "PASS",
       "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
-      "observation": "F02.04 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 12/12 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 712/1393→0, focus 19 Tab, AX closed/open/reclosed 0/7/0 feedback items; en 1440/390 pre-scroll 739/1420→0, focus 19 Tab, AX closed/open/reclosed 0/7/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. All four corrected Figure full pages now at top: scroll witnesses VI 712/1393, EN 739/1420; Shop/PayLab boundary diagram, labels, caption, all five level sections, three disclosures and bottom content visually unobscured. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+      "observation": "F02.04 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 12/12 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 712/1393→0, focus 19 Tab, AX closed/open/reclosed 0/7/0 feedback items; en 1440/390 pre-scroll 739/1420→0, focus 19 Tab, AX closed/open/reclosed 0/7/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. All four corrected Figure full pages now at top: scroll witnesses VI 712/1393, EN 739/1420; Shop/PayLab boundary diagram, labels, caption, all five level sections, three disclosures and bottom content visually unobscured. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech. Current combined actual artifact 17737680898 independently rebound by same AR07: all exact source/render/diagnostic and complete browser geometry/AX metadata unchanged, 166/166 new+old files separately hash-verified, 28+4 full images identical and changed chevron/header-only pixel regions visually verified; no teaching/focus region difference. 14/14 narrow, 4/4 Overview and 60/60 reveals machine PASS, prior technical observations still applicable. Not Quiz preview."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Actual VI v1 foundation-f02-test-levels-vi-0.pdf downloaded by CI, matched exact Summary resource hash ea4a87f15a358e0b3a4b4c6e29695a1b35b037678bd120f8db3cf087b3112a18. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
-    "sha256": "acc3ba5f93429b19df27e43a08675439856540efdf9693da1d7b8eb88e162e82"
+    "observation": "Actual VI v1 foundation-f02-test-levels-vi-0.pdf downloaded by CI, matched exact Summary resource hash ea4a87f15a358e0b3a4b4c6e29695a1b35b037678bd120f8db3cf087b3112a18. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved. Actual current combined candidate browser download (new binary SHA above) independently rerendered and compared: both A4 pages pixel/text/normalized annotation identical, resource SHA unchanged.",
+    "sha256": "c9b85816fba7f45d72506d71b60e0d4688c06d9d8ee3ef83b257755d532845fd"
   },
   "density": {},
   "producers": [
@@ -442,9 +442,9 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
   "mode": "lesson",
   "source": "0768f9dee02ce3b15863d200074ff09b63600946de64f55c20c48f7a2dd530cd",
   "summary": "dca444020074624dbfbc84e95f192998d2af760fb79e6dea9569b7200051db5d",
-  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
-  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "candidate": "2e5d9a0c46f063815741875f3d3ac3de0d0a9309",
+  "product": "79a37599aaf3359a7281d2f9e0315ccf673b7b9eb847d722c51aea0d70160891",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51509902747/artifacts/17737680898",
   "rendered": {
     "/learn/foundation/testing-in-sdlc/test-types-testing-scope/": "0b28f7e6353dcbf4d0c6d12fb40852e9fd89cd7d5f4de8af9879111852ebab25",
     "/en/learn/foundation/testing-in-sdlc/test-types-testing-scope/": "0b28f7e6353dcbf4d0c6d12fb40852e9fd89cd7d5f4de8af9879111852ebab25"
@@ -473,19 +473,19 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
     "CP-08": {
       "reviewer": "F02-CP08-R4-AR06-01",
       "result": "PASS",
-      "observation": "99/100, KU05A–C FL2.2.2; 5 stored vs 1.6s > 1.2, different bases with system/purpose/run held constant, correlated same ID boundary and negative can pass; actual PDF threshold/observations; narrow Lượt wrap nonmaterial. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak."
+      "observation": "99/100, KU05A–C FL2.2.2; 5 stored vs 1.6s > 1.2, different bases with system/purpose/run held constant, correlated same ID boundary and negative can pass; actual PDF threshold/observations; narrow Lượt wrap nonmaterial. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak. Current combined actual artifact 17737680898 independently rebound by same AR06: all exact lesson/Summary/overview/SVG bytes and source/render/density bindings unchanged; 28+4 actual full PNG byte-identical, changed icon-only pixels inspected, PDF resource/pixels/text/links equal, no material educational change; receipt729b7248…."
     },
     "CP-09": {
       "result": "PASS",
       "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
-      "observation": "F02.05 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 12/12 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 0/0→0, focus 12 Tab, AX closed/open/reclosed 0/7/0 feedback items; en 1440/390 pre-scroll 0/0→0, focus 12 Tab, AX closed/open/reclosed 0/7/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. S-10 timing table, distinguish functional/quality, black-box/white-box A/B comparison and E2E linked-ID list, three native disclosures intact; minor Lượt header wrap retained with row data clearly readable. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+      "observation": "F02.05 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 12/12 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 0/0→0, focus 12 Tab, AX closed/open/reclosed 0/7/0 feedback items; en 1440/390 pre-scroll 0/0→0, focus 12 Tab, AX closed/open/reclosed 0/7/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. S-10 timing table, distinguish functional/quality, black-box/white-box A/B comparison and E2E linked-ID list, three native disclosures intact; minor Lượt header wrap retained with row data clearly readable. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech. Current combined actual artifact 17737680898 independently rebound by same AR07: all exact source/render/diagnostic and complete browser geometry/AX metadata unchanged, 166/166 new+old files separately hash-verified, 28+4 full images identical and changed chevron/header-only pixel regions visually verified; no teaching/focus region difference. 14/14 narrow, 4/4 Overview and 60/60 reveals machine PASS, prior technical observations still applicable. Not Quiz preview."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Actual VI v1 foundation-f02-test-types-testing-scope-vi-0.pdf downloaded by CI, matched exact Summary resource hash 2346191b88ca56195305932c21bb5d0b94fa8b69719521c33682653fcf2a9240. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
-    "sha256": "1e4402d25a2e99a7de3eb291d217dbe01dcc6a1c07b2e2228e694923ab2cb167"
+    "observation": "Actual VI v1 foundation-f02-test-types-testing-scope-vi-0.pdf downloaded by CI, matched exact Summary resource hash 2346191b88ca56195305932c21bb5d0b94fa8b69719521c33682653fcf2a9240. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved. Actual current combined candidate browser download (new binary SHA above) independently rerendered and compared: both A4 pages pixel/text/normalized annotation identical, resource SHA unchanged.",
+    "sha256": "caa039a893045fc9470e2a382ca39e77f469a0165f70642a7dd97ded81e1031a"
   },
   "density": {
     "47dfe33f107db50246bc9e4f6731cbb459b195def75f575ea25e06621f8471c1": {
@@ -531,9 +531,9 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
   "mode": "lesson",
   "source": "bd2dd236d7e09e33ffa69e887efbfc9c96a5d8ce6f37d0b68b1e3e9ea6c1d03b",
   "summary": "507b1dc52c99f6288c6f894474bd68dbc25c4b30d6065f96320493fea7f11cb7",
-  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
-  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "candidate": "2e5d9a0c46f063815741875f3d3ac3de0d0a9309",
+  "product": "79a37599aaf3359a7281d2f9e0315ccf673b7b9eb847d722c51aea0d70160891",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51509902747/artifacts/17737680898",
   "rendered": {
     "/learn/foundation/testing-in-sdlc/testing-in-devops-continuous-delivery/": "2d366cf28b2e37fce063e1a338ece2bb4e728041761f60c98b1f6b3f8d810f7c",
     "/en/learn/foundation/testing-in-sdlc/testing-in-devops-continuous-delivery/": "2d366cf28b2e37fce063e1a338ece2bb4e728041761f60c98b1f6b3f8d810f7c"
@@ -562,19 +562,19 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
     "CP-08": {
       "reviewer": "F02-CP08-R4-AR06-01",
       "result": "PASS",
-      "observation": "100/100, KU03A–C FL2.1.4/6; same automated TEST but different PROD deployment, activation manual; Q-52 12/12 small mocks, integration NOT_RUN; comparable retrospective owner/trial/time/metric; actual PDF P-203 5s fails integration, P-204 3s scoped, retrospective 2/5 not proof. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak."
+      "observation": "100/100, KU03A–C FL2.1.4/6; same automated TEST but different PROD deployment, activation manual; Q-52 12/12 small mocks, integration NOT_RUN; comparable retrospective owner/trial/time/metric; actual PDF P-203 5s fails integration, P-204 3s scoped, retrospective 2/5 not proof. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak. Current combined actual artifact 17737680898 independently rebound by same AR06: all exact lesson/Summary/overview/SVG bytes and source/render/density bindings unchanged; 28+4 actual full PNG byte-identical, changed icon-only pixels inspected, PDF resource/pixels/text/links equal, no material educational change; receipt729b7248…."
     },
     "CP-09": {
       "result": "PASS",
       "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
-      "observation": "F02.03 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 12/12 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 0/0→0, focus 15 Tab, AX closed/open/reclosed 0/2/0 feedback items; en 1440/390 pre-scroll 0/0→0, focus 15 Tab, AX closed/open/reclosed 0/2/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. Deployment/release evidence, P-203/P-204 table and gate, two additional native disclosures and retrospective material preserved; actual screenshots byte-identical to R3. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+      "observation": "F02.03 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 12/12 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 0/0→0, focus 15 Tab, AX closed/open/reclosed 0/2/0 feedback items; en 1440/390 pre-scroll 0/0→0, focus 15 Tab, AX closed/open/reclosed 0/2/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. Deployment/release evidence, P-203/P-204 table and gate, two additional native disclosures and retrospective material preserved; actual screenshots byte-identical to R3. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech. Current combined actual artifact 17737680898 independently rebound by same AR07: all exact source/render/diagnostic and complete browser geometry/AX metadata unchanged, 166/166 new+old files separately hash-verified, 28+4 full images identical and changed chevron/header-only pixel regions visually verified; no teaching/focus region difference. 14/14 narrow, 4/4 Overview and 60/60 reveals machine PASS, prior technical observations still applicable. Not Quiz preview."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Actual VI v1 foundation-f02-testing-in-devops-continuous-delivery-vi-0.pdf downloaded by CI, matched exact Summary resource hash d0a640151625066580bdf6f7978f73e97aa2559992c46692dd74518a68448f0f. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
-    "sha256": "31c387ec2453077174fdf880bfe5b9053e27fb712116159423ee6118b67e7862"
+    "observation": "Actual VI v1 foundation-f02-testing-in-devops-continuous-delivery-vi-0.pdf downloaded by CI, matched exact Summary resource hash d0a640151625066580bdf6f7978f73e97aa2559992c46692dd74518a68448f0f. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved. Actual current combined candidate browser download (new binary SHA above) independently rerendered and compared: both A4 pages pixel/text/normalized annotation identical, resource SHA unchanged.",
+    "sha256": "efdc0c484206e57f14f44c2505acd6af0f0f9b30b04e0ea7cb3f5c0f4aba9bb2"
   },
   "density": {},
   "producers": [
@@ -596,9 +596,9 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
   "mode": "lesson",
   "source": "183b531a997b9cb62a636ea3094ddfe3eaae67e099a6a24350a76a7d6a6f281a",
   "summary": "42e62fc92a5bc4d2fbe9aaff9ba51a3bd10abfcbc9f5f5b5014b70409f776ddb",
-  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
-  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "candidate": "2e5d9a0c46f063815741875f3d3ac3de0d0a9309",
+  "product": "79a37599aaf3359a7281d2f9e0315ccf673b7b9eb847d722c51aea0d70160891",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51509902747/artifacts/17737680898",
   "rendered": {
     "/learn/foundation/testing-in-sdlc/testing-in-the-sdlc/": "da1fd6b8d787b33b74baecba585d225b4ea15ac71a2944ea2949eab7008df27f",
     "/en/learn/foundation/testing-in-sdlc/testing-in-the-sdlc/": "da1fd6b8d787b33b74baecba585d225b4ea15ac71a2944ea2949eab7008df27f"
@@ -627,19 +627,19 @@ Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d4491
     "CP-08": {
       "reviewer": "F02-CP08-R4-AR06-01",
       "result": "PASS",
-      "observation": "99/100, KU01A–C, FL2.1.1/2; static no-run vs executable and two rhythms, 14:37 actual absent / 14:38 expected block+inventory 1 vs T31 allowed+0, five decisions; actual .01 320/390/1440 reveal preserves meaning; PDF both rows and stand-alone recall. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak."
+      "observation": "99/100, KU01A–C, FL2.1.1/2; static no-run vs executable and two rhythms, 14:37 actual absent / 14:38 expected block+inventory 1 vs T31 allowed+0, five decisions; actual .01 320/390/1440 reveal preserves meaning; PDF both rows and stand-alone recall. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak. Current combined actual artifact 17737680898 independently rebound by same AR06: all exact lesson/Summary/overview/SVG bytes and source/render/density bindings unchanged; 28+4 actual full PNG byte-identical, changed icon-only pixels inspected, PDF resource/pixels/text/links equal, no material educational change; receipt729b7248…."
     },
     "CP-09": {
       "result": "PASS",
       "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
-      "observation": "F02.01 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 4/4 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 0/0→0, focus 12 Tab, AX closed/open/reclosed 0/18/0 feedback items; en 1440/390 pre-scroll 0/0→0, focus 12 Tab, AX closed/open/reclosed 0/18/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. 14:37 and 14:38 both real 320 headers one rectangle x=34–79 and 34–80, both locale fallback runs; full reveal visually intact and correct expected/observed/unknown distinctions; 390/1440 captures identical R3. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+      "observation": "F02.01 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 4/4 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 0/0→0, focus 12 Tab, AX closed/open/reclosed 0/18/0 feedback items; en 1440/390 pre-scroll 0/0→0, focus 12 Tab, AX closed/open/reclosed 0/18/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. 14:37 and 14:38 both real 320 headers one rectangle x=34–79 and 34–80, both locale fallback runs; full reveal visually intact and correct expected/observed/unknown distinctions; 390/1440 captures identical R3. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech. Current combined actual artifact 17737680898 independently rebound by same AR07: all exact source/render/diagnostic and complete browser geometry/AX metadata unchanged, 166/166 new+old files separately hash-verified, 28+4 full images identical and changed chevron/header-only pixel regions visually verified; no teaching/focus region difference. 14/14 narrow, 4/4 Overview and 60/60 reveals machine PASS, prior technical observations still applicable. Not Quiz preview."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Actual VI v1 foundation-f02-testing-in-the-sdlc-vi-0.pdf downloaded by CI, matched exact Summary resource hash 6fe7a04611bd66d2573a57bba4599654ce89679a0f8274883fa51560c086140a. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
-    "sha256": "2af4810ad662197fc5fd3c7c0adfaea42dad59be8c12e658a8c5720c9df3f024"
+    "observation": "Actual VI v1 foundation-f02-testing-in-the-sdlc-vi-0.pdf downloaded by CI, matched exact Summary resource hash 6fe7a04611bd66d2573a57bba4599654ce89679a0f8274883fa51560c086140a. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved. Actual current combined candidate browser download (new binary SHA above) independently rerendered and compared: both A4 pages pixel/text/normalized annotation identical, resource SHA unchanged.",
+    "sha256": "ed349705bb6c57120932063f0ad19afbebaee66e4fed80037077ea18d159590c"
   },
   "density": {
     "9810341f9d71fc345d2454c1071ae8d8bfd871b3a4486055d12c1e50c1ef296a": {
@@ -698,6 +698,10 @@ Independent F02-QP05-R0-AR07-01 exact candidate4473d1c source technical PASS, 53
 
 **MP-01 Quiz witness gap:** AR07 verified existing lesson-quality CI only lesson/inline/overview/PDF, toast fixture generic, quiz-integration smoke strips authored curriculum and seeds fixture sample, Database browser lane no artifact; none provides exact F02 taking/result/review. Authorized synthetic isolated F02 source+bank fixture with local-only effective Published overlay/transport and actual capture using existing CI pipeline possible, requires scoped test/capture extension; earlier PO capture approval limited to CP evidence. PO asked to choose bounded fixture within #103 vs Architect separate (question 11:28 ICT), no shared change pending. QP05/06 exact CI/combined MP/final AR08 remain gated, not Ready/merge/publication. Continue authorized source/CI evidence independently; no new architecture, schema, engine, workflow/job, Hosted/PROD/F03, no ungated claims. All requested Sol Ultra, actual model/effort UNKNOWN. Activity tracking and schedule unchanged.
 
+### Exact combined product CP/PP rebind; QP05 R1 static and exact CI progress (24 Dec ICT)
+
+Independent F02-QP05-R0-AR07-01 revalidated exact R1 f26a301/tree4bf79811, only one .05 stem field, reverse byte identity, product79a37599aaf3359a7281d2f9e0315ccf673b7b9eb847d722c51aea0d70160891. Actual locked 531 validator/typecheck/format/content/PDF PASS, 350/350 unit, normal 154 pages/13,499 links and 354 artifacts including 94 Pagefind scan with zero Draft content/IDs/route/feedback. Actual isolated DEV-shaped build 16/16 F02 lesson/Overview Draft marker/noindex, no lesson/quiz runtime or F02 quiz route, 290 artifacts zero raw bank payload; SHA bb6b1afd4962f3b20a97d09ae1b5690144a084f69838ba590f2066daf97a4d30. 457 released unchanged, 74 Draft/v1, canonical release digest2eec31fdc6c18194725042018693689046e3f44d3a21c10809ec798fa3a80814, in-memory planners NO_CHANGE/rev11→11 and published→Draft rejection. Actual local Chromium/DB unavailable, don't claim live import. Mít verified exact metadata merge [2e5d9a0](https://github.com/dnk22/tester-roadmap/commit/2e5d9a0c46f063815741875f3d3ac3de0d0a9309) tree055a668… and preserved 15 scoped bank/config paths. [Database CI51509902672](https://github.com/dnk22/tester-roadmap/actions/runs/51509902672) all four jobs SUCCESS; existing historical disposable fixture does not prove F02 authored rows imported. [Website CI51509902747](https://github.com/dnk22/tester-roadmap/actions/runs/51509902747) steps1–22 SUCCESS including actual Chromium fixture; step23 expected FAIL solely CP-QG07/08 old product receipt mismatch for all 7, not runtime failure; actual [artifact17737680898](https://github.com/dnk22/tester-roadmap/actions/runs/51509902747/artifacts/17737680898) 27,089,979B SHA973a08c3f811a709d1ec15de6de8940fa5c5315a610499318113ee738190cfa7, manifest dd9723985fcda722052b4398d8dad68e4377d21fe0261f7fcb172ef1083d1cc3, synthetic2c1025ac0b9448e4602f1f9a50afef58eb456760 (actual exact tree/parents verified AR07). Both independent prior CP reviewers revalidated exact new artifact, not only product string: 18/18 CP lesson/Summary/overview/SVG identical, 14/14 rendered/source/diagnostic and all 14 keyboard/AX/reflow machine payloads equal; 166/166 bound proof hashes each old/new, 28 lesson+4 Overview default PNG byte-identical. 24 F02 PNG changes only native chevron/top border, visually examined, body/focus region unchanged (14 reveal+9 top header+1 narrow timestamp), 7 actual PDFs new binary sha but resource hash and all14 A4 page pixels/text and 131 normalized links equal. All 28 original/14 narrow/4 Overview/60 reveal machine states PASS. F02-CP08-R4-AR06-01 actual independent educational rebind PASS7/7 same scores99/97/100/99/99/100/100, receipt729b7248e8bbb3be6c617184f195932277485096354a74e86caa05b3a93ca19e; 8 density IDs no change, exact 24 selected PP reveal captures physically inspected same six actions/semantic limits. F02-CP09-R4-AR07-BASELINE-01 actual independent technical rebind PASS7/7 and PP selected40 proof list new SHAfa5be95fd6f00108f9379a8d1eb25768d2e1c45955e97879a77f3ab575751f56; 8 reveal chevron-only +2 focus header-only, remaining30 exact. Native semantics and original direct320 only .06/.07 ord0 (other four not directly 320) retained. Educational/technical selected six inline evidence PASS applicable combined product; no learner-performance claim. Prior CP evidence retained through pinned 3c4c5ca and c0ec3e9; current seven receipts below/before mechanically rebind actual independently verified candidate/product/artifact/PDF sha and preserve exact stage reviews, no self-issued PASS. Exact record-only CI pending, QP05 full gate/QP06 and final integrated MP/AR08 still pending. Quiz MP taking/result/review separate PO decision still awaiting; no source modification beyond approved F02, no governance/CI change. Actual model/effort UNKNOWN, Sol Ultra requested.
+
 ## Module Execution Report
 
 Live execution ledger (22:01 ICT): first actual children launched and confirmed running after claim `a083bf8b15aca912dcfe58101abc0de78a9ca70c`. Requested GPT-6.2 Sol Ultra, actual model/effort UNKNOWN (runtime telemetry unavailable), no fallback yet. Peak observed 2. F02-CP01-R0-AR01-01 (CP-01 rules/component readiness, read-only scoped pinned repo, no CP-02 until gate); F02-CP02-BL-AR06-01 (independent baseline, fork-free, blueprint and canonical source only, no producer output, read-only except owned scratch). Both fork-free isolated role contexts, child remote writes prohibited. Mít performs mechanical claim/branch/receipt checks, no substantive authorship/review. CP-02 producer handoff withheld until CP-01 actual gate and independent baseline preparation. QP/PP pending verified CP handoff. Exact candidate CI, MP, AR-08 product and execution audit NOT_RUN at this point. Initial claim tree locally guard verified 110 IDs, no errors/debt, six existing warnings; remote tree identical. Local Git push unavailable (no CLI credentials); authorized Git connector expected-head nonforce ref update succeeded, branch created from same claim. No hosted mutation/F03/PROD.
@@ -708,3 +712,7 @@ To be populated from actual execution in this record or a pinned existing eviden
 ### PR-specific receipt selection reconciliation (2026-12-24 ICT)
 
 Independent AR07 inspected actual exact candidate `59bde5d` CI [51501797800](https://github.com/dnk22/tester-roadmap/actions/runs/51501797800) and [artifact 17733891587](https://github.com/dnk22/tester-roadmap/actions/runs/51501797800/artifacts/17733891587), archive SHA256 `565f70dc018126058adf654b145a32dac3d66d7ca87962352f58165b78e04085`. All seven units still report missing bound independent review evidence, not artifact authentication nor a runtime failure. Actual record on base dev `3c4c5ca` and PR had identical blob `55d1600e1ea01b1c68a51dafd20d2b09e6110c91` containing all seven receipts. Existing `gitReader.records(base,candidate)` intentionally selects changed Task Record paths only; identical base/PR record meant no receipts selected. This exact PR-only note records the observed integration-state correction, leaves all seven fenced receipts and actual source/product evidence untouched, and restores changed-path selection under the existing guard. Do not mirror this PR-specific note to dev before CI; no governance or source code change. Repeat existing CI once with changed metadata; if any material gate remains unresolved, investigate actual failure, no waiver. No downstream work yet until machine handoff PASS.
+
+### MP-01 Quiz fixture scope decision (24 Dec 11:45 ICT)
+
+PO explicitly approved the bounded Quiz fixture capture in existing PR #103 (11:45 ICT). Scope: isolated synthetic preview of taking → result → review using exact F02 authored bank and assessment contract; existing artifact pipeline only, no new job, no engine/governance change, no Hosted/PROD DB mutation, preserve Draft exclusion from normal/runtime release builds. F02-MP-QUIZ-AR05 assigned actual producer work, separate checkout and local owned outputs, requested GPT-6.2 Sol Ultra; independent AR07 source/technical review and exact artifact verification required. Actual model/effort telemetry UNKNOWN; assignment launch confirmed. QP05 exact CI and QP06 remain pending. No PASS from this assignment alone.
