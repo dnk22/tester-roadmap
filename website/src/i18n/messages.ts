@@ -206,6 +206,7 @@ export const messages = {
   navigation: ["Khu vực website", "Website sections"],
   areaNav: ["Điều hướng khu vực", "Section navigation"],
   drawerTitle: ["Điều hướng TesterLab", "TesterLab navigation"],
+  drawerSections: ["Danh mục", "Sections"],
   breadcrumb: ["Đường dẫn", "Breadcrumb"],
   breadcrumbMore: ["Hiển thị đầy đủ đường dẫn", "Show full breadcrumb"],
   sectionMenu: ["Menu khu vực", "Section menu"],
