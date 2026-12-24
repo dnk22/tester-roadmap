@@ -1,0 +1,518 @@
+[
+  {
+    "question": {
+      "id": "f02-04-q01",
+      "lessonId": "foundation-f02-test-levels",
+      "type": "SINGLE_CHOICE",
+      "content": "Phần mềm phụ đề hội trường có bộ đổi thời lượng riêng. Quy tắc của bộ đổi là làm tròn lên bội số 5 giây: đầu vào 12 giây phải cho 15 giây. Tester gọi trực tiếp bộ đổi với đầu vào đó, không nối phần đọc tệp hay màn hình phát; bộ đổi trả 10 giây. Đây là bằng chứng ở cấp độ nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kiểm thử hệ thống: đối chiếu thời lượng hiển thị của phần mềm phụ đề đã ráp."
+        },
+        {
+          "id": "b",
+          "content": "Kiểm thử tích hợp thành phần: đối chiếu thời lượng do bộ đọc tệp chuyển sang bộ đổi."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm thử chấp nhận: đối chiếu thời lượng với nhu cầu thực tế của người phụ trách phụ đề."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm thử thành phần: đối chiếu đầu ra của riêng bộ đổi với quy tắc làm tròn."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Có đầu vào kiểm soát được và đầu ra lệch quy tắc của một thành phần chạy riêng. Không quan sát dữ liệu do bộ đọc tệp chuyển qua, phần mềm đã ráp hay khả năng người dùng thực hiện công việc.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.1: Các cấp độ kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-04-q02",
+      "lessonId": "foundation-f02-test-levels",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong cùng hệ điều phối lễ hội, phần Xếp sân gửi mã khu cho phần Đếm ghế. Quy ước nội bộ yêu cầu gửi mã khu của suất diễn: suất thử thuộc khu B, nhưng quan sát thấy phần Đếm ghế nhận mã A từ phần Xếp sân. Khi được cấp thẳng mã B ở lượt riêng, phần Đếm ghế tính đúng. Kết quả quan sát ở chỗ giao giữa hai phần là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kiểm thử thành phần: thuật toán đếm ghế không đạt vì có kết quả cho sai khu."
+        },
+        {
+          "id": "b",
+          "content": "Kiểm thử tích hợp thành phần: mã khu hai phần trao đổi không khớp quy ước nội bộ."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm thử hệ thống: toàn hệ điều phối đạt vì phần Đếm ghế tính đúng khi nhận mã B."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm thử tích hợp hệ thống: hai hệ riêng không thống nhất mã khu của suất diễn."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Hai đầu trao đổi đều ở trong một hệ và mã truyền thực tế lệch quy ước của chúng. Đó là kết quả của kiểm tích hợp thành phần. Lượt đếm riêng với mã B không xóa sai lệch ở chỗ giao, cũng không xác định chính xác nguyên nhân.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.1: Các cấp độ kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-04-q03",
+      "lessonId": "foundation-f02-test-levels",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm kiểm hệ thống vào vườn đã lắp đầy đủ các phần trong hệ. Đặc tả yêu cầu khách có vé theo nhóm chỉ nhận một mã vào chung, còn vé lẻ nhận một mã riêng. Cả hai trường hợp cho đúng mã trên toàn luồng thử; máy in nhãn là hệ riêng và chỉ được mô phỏng trả “in thành công”. Báo cáo nào đúng mục đích và giới hạn của lượt kiểm?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kiểm thử tích hợp thành phần đạt vì phần Vé tạo mã đúng; chưa biết hành vi toàn hệ thống vào vườn."
+        },
+        {
+          "id": "b",
+          "content": "Kiểm thử tích hợp hệ thống đạt trên hai loại vé vì có phản hồi in; chưa biết máy in chạy được bao lâu."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm thử hệ thống đạt theo quy tắc hai loại vé; chưa xác nhận trao đổi với hệ in nhãn thật."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm thử chấp nhận đạt theo nhu cầu phục vụ khách; chỉ còn kiểm khả năng in nhãn thật."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Nhóm đối chiếu hành vi của hệ đã ráp với đặc tả vé. Phản hồi in được định sẵn để phục vụ lượt kiểm đó, không chứng minh giao tiếp với hệ in thật; cũng không có tiêu chí nghiệm thu người dùng trong lượt này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.1: Các cấp độ kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-04-q04",
+      "lessonId": "foundation-f02-test-levels",
+      "type": "SINGLE_CHOICE",
+      "content": "Hệ Điều tuyến của hãng giao hàng và hệ Phiếu kho của kho nhận là hai hệ do hai bên vận hành. Trong môi trường thử đại diện, thỏa thuận trao đổi yêu cầu phản hồi chấp nhận phải lặp mã phiếu K-72 mà Điều tuyến gửi. Quan sát thấy phản hồi ghi “đã nhận” nhưng mang mã K-27. Báo kết quả nào có căn cứ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kiểm thử tích hợp hệ thống không đạt vì mã phiếu phản hồi không khớp, dù trạng thái báo “đã nhận”."
+        },
+        {
+          "id": "b",
+          "content": "Kiểm thử tích hợp hệ thống đạt vì kho báo “đã nhận”; kiểm mã phiếu là việc riêng của Điều tuyến."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm thử tích hợp thành phần không đạt vì hai phần của Điều tuyến không thống nhất mã phiếu."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm thử hệ thống của kho không đạt và mã sai đủ để xác định nguyên nhân nằm trong hệ Phiếu kho."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Hai hệ riêng đang được đối chiếu theo hợp đồng trao đổi. Mã phản hồi sai là bằng chứng không đạt điều kiện, dù trạng thái có vẻ đúng; dấu vết chưa đủ để quy nguyên nhân cho một hệ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.1: Các cấp độ kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-04-q05",
+      "lessonId": "foundation-f02-test-levels",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảo tàng đã kiểm các màn hình cho mượn máy thuyết minh theo đặc tả. Ở lượt khác, nhân viên giáo dục đại diện thử đổi máy giữa chừng: mục tiêu đã nêu là khách tiếp tục đúng mục đang nghe mà không cần hỏi lại ở quầy. Họ không tìm được mục cũ trên máy thay. Phân loại và diễn giải nào sát lượt này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kiểm thử hệ thống không đạt: kết quả chứng minh một yêu cầu trong đặc tả màn hình bị vi phạm."
+        },
+        {
+          "id": "b",
+          "content": "Kiểm thử chấp nhận đạt: các màn hình đã đạt đặc tả ở lượt trước nên công việc được đáp ứng."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm thử chấp nhận chưa đạt tiêu chí: nhân viên không bàn giao được máy để khách nghe tiếp đúng mục."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm thử tích hợp thành phần không đạt: thao tác đổi máy chứng minh hai phần truyền sai dữ liệu."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Căn cứ chính ở lượt này là công việc nhân viên phải thực hiện cho khách. Nhu cầu chưa được đáp ứng trong lượt thử, dù bằng chứng kiểm theo đặc tả màn hình có thể vẫn đúng; chưa biết cơ chế nào gây trở ngại.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.1: Các cấp độ kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-04-q06",
+      "lessonId": "foundation-f02-test-levels",
+      "type": "SINGLE_CHOICE",
+      "content": "Cả hai lượt đều bắt đầu bằng nút “Lưu” ở hệ Sự kiện của thành phố. Lượt A đối chiếu mã khu trưng bày khi phần Biên tập chuyển sang phần Lịch, đều thuộc hệ Sự kiện. Lượt B đối chiếu mã phiên mà hệ Sự kiện gửi và nhận lại theo thỏa thuận với điểm thử đại diện của hệ Treo bảng do đối tác vận hành riêng. Nhóm nên ghi hai lượt thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả hai là tích hợp hệ thống vì nút “Lưu” khởi động việc truyền dữ liệu giữa hai đầu."
+        },
+        {
+          "id": "b",
+          "content": "A là tích hợp thành phần, B là tích hợp hệ thống; cả hai đều thuộc kiểm thử tích hợp."
+        },
+        {
+          "id": "c",
+          "content": "A là kiểm thử thành phần, B là kiểm thử hệ thống vì hai lượt quan sát hai phạm vi khác nhau."
+        },
+        {
+          "id": "d",
+          "content": "Cả hai là tích hợp thành phần vì mã được khởi tạo từ cùng một màn hình của hệ Sự kiện."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Lượt A theo trao đổi bên trong một hệ; B theo trao đổi qua ranh giới giữa hai hệ. “Kiểm thử tích hợp” gọi chung hai cách kiểm trao đổi, không thêm một cấp độ ngoài hai cấp đó. Nút bấm chỉ cho biết nơi bắt đầu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.1: Các cấp độ kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-04-q07",
+      "lessonId": "foundation-f02-test-levels",
+      "type": "SINGLE_CHOICE",
+      "content": "Hệ Thông báo ga và hệ Bảng tin nhà ga là hai hệ riêng trong ví dụ giả lập. Thỏa thuận yêu cầu khi Thông báo ga gửi mã chuyến T8 ở trạng thái “đổi sân”, hệ Bảng tin phải xác nhận đã nhận đúng T8 và đúng trạng thái. Chỉ người phụ trách môi trường thử của hai phía mới có quyền xem bản ghi gửi và nhận tương ứng. Nhóm nên phối hợp để thu bằng chứng nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nhờ người kiểm màn hình đối chiếu thông báo T8 với bản mô phỏng đã phản hồi “đổi sân”."
+        },
+        {
+          "id": "b",
+          "content": "Nhờ đại diện hành khách thử tìm thông báo và cho biết họ có biết sang sân nào không."
+        },
+        {
+          "id": "c",
+          "content": "Nhờ người kiểm bộ tạo tin xác nhận T8 không bị đổi khi chỉ chạy phần đó với dữ liệu cố định."
+        },
+        {
+          "id": "d",
+          "content": "Nhờ đầu mối có quyền hai phía chạy trên môi trường thử rồi đối chiếu mã và trạng thái gửi, nhận."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Mục tiêu là bằng chứng ở chỗ hai hệ thực sự trao đổi trong môi trường thử đại diện. Dùng cùng lượt T8, xem cả hai phía theo thỏa thuận. Người tham gia được chọn vì cần quyền thấy bản ghi, không vì một chức danh luôn sở hữu cấp kiểm này.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.1: Các cấp độ kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-04-q08",
+      "lessonId": "foundation-f02-test-levels",
+      "type": "SINGLE_CHOICE",
+      "content": "Phần mềm đặt lịch họp phụ huynh đạt đặc tả “hiện tên phòng đã đặt” khi dùng phản hồi giả luôn trả “P.12”. Trong môi trường thử kết nối với hệ Xếp phòng riêng của trường, một lượt hiện “P.21” trong khi phiếu Xếp phòng cho thấy P.12. Nhóm cần bằng chứng nào để phân biệt việc phần mềm đạt trong lượt mô phỏng với việc trao đổi đúng giữa hai hệ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Truy dấu yêu cầu và phản hồi hai hệ của cùng một lượt đặt, đối chiếu mã lượt và phòng theo thỏa thuận trao đổi."
+        },
+        {
+          "id": "b",
+          "content": "Chạy lại lượt với phản hồi giả P.12, đối chiếu ảnh màn hình hai lần để xác nhận kết quả có lặp lại."
+        },
+        {
+          "id": "c",
+          "content": "So ảnh màn hình P.21 với phiếu P.12 của bất kỳ lượt cùng khung giờ để xác định hệ nào gửi sai."
+        },
+        {
+          "id": "d",
+          "content": "Cho một phụ huynh thử đi đến P.12 rồi hỏi có hiểu tên phòng trên màn hình không."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Lượt với phản hồi cố định vẫn là bằng chứng về hành vi trong điều kiện đã kiểm. Muốn biết việc trao đổi đúng không, phải theo dõi tín hiệu hai hệ của cùng lượt và so với thỏa thuận. Hai số phòng khác nhau chưa cho biết điểm lệch nằm ở đâu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.1: Các cấp độ kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-04-q09",
+      "lessonId": "foundation-f02-test-levels",
+      "type": "SINGLE_CHOICE",
+      "content": "Trước khi bàn giao, cùng một màn hình trưng bày số được dùng trong hai lượt đánh giá. Lượt M: hướng dẫn viên phải tự tìm và bật đúng nội dung theo lịch dẫn đoàn. Lượt N: sau khi khôi phục dữ liệu trong môi trường thử, đội tiếp quản phải xác nhận đúng danh sách nội dung đã lên lịch. Cặp hình thức nghiệm thu nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "M: nghiệm thu vận hành; N: nghiệm thu người dùng."
+        },
+        {
+          "id": "b",
+          "content": "M: nghiệm thu người dùng; N: nghiệm thu vận hành."
+        },
+        {
+          "id": "c",
+          "content": "M và N: đều là nghiệm thu người dùng vì cùng sử dụng một màn hình."
+        },
+        {
+          "id": "d",
+          "content": "M và N: đều là nghiệm thu vận hành vì cả hai lượt diễn ra trước tiếp quản."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Lượt M xét công việc thật của hướng dẫn viên, nên là nghiệm thu người dùng. N xét khả năng khôi phục theo tiêu chí của đội tiếp quản, nên là nghiệm thu vận hành. Màn hình giống nhau không làm căn cứ hai lượt giống nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.1: Các cấp độ kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-04-q10",
+      "lessonId": "foundation-f02-test-levels",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong ví dụ giả lập về báo cáo trung tâm thể thao, lượt H đối chiếu tên các cột với điều khoản chấp nhận đã ký giữa bên mua và bên làm. Lượt Q đối chiếu kỳ báo cáo với một yêu cầu được cung cấp riêng từ quy định áp dụng cho trung tâm, với đại diện có thẩm quyền tham gia. Chỉ dựa trên căn cứ đã nêu, nên gọi hai lượt là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "H: nghiệm thu theo quy định; Q: nghiệm thu theo hợp đồng."
+        },
+        {
+          "id": "b",
+          "content": "H và Q: đều là nghiệm thu theo hợp đồng vì yêu cầu đều được viết thành văn bản."
+        },
+        {
+          "id": "c",
+          "content": "H và Q: đều là nghiệm thu theo quy định vì bên nhận báo cáo đều dùng yêu cầu để quyết định chấp nhận."
+        },
+        {
+          "id": "d",
+          "content": "H: nghiệm thu theo hợp đồng; Q: nghiệm thu theo quy định."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Tiêu chí H đến từ điều khoản đã ký giữa hai bên; tiêu chí Q đến từ quy định áp dụng được nêu cho tình huống. Hình thức nghiệm thu khác nhau ở nguồn của tiêu chí, không phải ở việc cả hai đều dùng văn bản.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.1: Các cấp độ kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-04-q11",
+      "lessonId": "foundation-f02-test-levels",
+      "type": "SINGLE_CHOICE",
+      "content": "Một nhóm khách tham quan đại diện, không thuộc tổ chức phát triển ứng dụng triển lãm, thử cùng một bản chưa phát hành và thực hiện cùng các công việc. Lượt P diễn ra trong môi trường kiểm thử của nhà phát triển. Lượt T diễn ra tại điểm trưng bày riêng của đơn vị khách, bên ngoài môi trường đó. Gọi hai lượt theo alpha/beta thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "P là beta vì ở môi trường của bên phát triển; T là alpha vì ở điểm trưng bày."
+        },
+        {
+          "id": "b",
+          "content": "P và T đều là beta vì người thử đều ở ngoài tổ chức phát triển."
+        },
+        {
+          "id": "c",
+          "content": "P là alpha, T là beta vì vai trò người thử không đổi, còn nơi kiểm thử thay đổi."
+        },
+        {
+          "id": "d",
+          "content": "P và T đều là alpha vì phần mềm là cùng một bản chưa phát hành."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Cả hai lượt có người thử đảm nhiệm vai trò bên ngoài tổ chức phát triển. P ở môi trường kiểm thử của nhà phát triển nên là alpha; T ở địa điểm bên ngoài môi trường đó nên là beta. Dùng cùng một bản không quyết định tên gọi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB Glossary v3.3: Bối cảnh kiểm thử alpha và beta",
+          "url": "https://api.glossary.istqb.org/storage/help/R0uz58NqLzUz48LVUuyGSF76NFj4LHQazSs0GlNS.pdf#page=6",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-04-q12",
+      "lessonId": "foundation-f02-test-levels",
+      "type": "SINGLE_CHOICE",
+      "content": "Hệ đăng ký lớp ở trung tâm sinh hoạt đã chạy đầu đến cuối với một hồ sơ giả: nhận đơn, lưu, gửi xác nhận đúng theo đặc tả; lớp thử còn chỗ. Nhân viên quầy nêu tiêu chí nghiệm thu riêng: khi lớp hết chỗ, họ phải tìm đúng hồ sơ chờ và chuyển sang lớp thay thế mà không tạo hồ sơ trùng. Trước khi nghiệm thu, nhóm nên làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ kết quả kiểm hệ thống đã có; cho nhân viên thử xử lý hồ sơ chờ theo tiêu chí công việc."
+        },
+        {
+          "id": "b",
+          "content": "Dùng kết quả đầu đến cuối để nghiệm thu; trạng thái hết chỗ chỉ là dữ liệu khác của cùng hành trình."
+        },
+        {
+          "id": "c",
+          "content": "Giữ kết quả kiểm hệ thống đã có; cho nhân viên lặp lại hành trình lớp còn chỗ để nghiệm thu hồ sơ chờ."
+        },
+        {
+          "id": "d",
+          "content": "Dùng tiêu chí hồ sơ chờ để đánh lại lượt trước là không đạt; yêu cầu chạy lại hành trình đã có."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Lượt đầu có giá trị đối với đặc tả và hồ sơ đăng ký lớp còn chỗ. Nó chưa quan sát được việc xử lý hồ sơ chờ khi hết chỗ. Cần lượt nghiệm thu với người đại diện và đúng điều kiện nghiệp vụ, không phủ nhận kết quả kiểm hệ thống đã có.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.2.1: Các cấp độ kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

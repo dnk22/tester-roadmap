@@ -1,0 +1,510 @@
+[
+  {
+    "question": {
+      "id": "f02-05-q01",
+      "lessonId": "foundation-f02-test-types-testing-scope",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảng theo dõi trạm thời tiết phải hiển thị nhiệt độ theo đơn vị đã chọn và cập nhật trong tối đa 2 giây sau khi đổi đơn vị. Trong một lượt trên mạng thử, màn hình hiển thị đúng nhiệt độ theo °F sau 3 giây. Nên ghi kết quả thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chức năng và hiệu năng đều đạt vì giá trị °F cuối cùng hiển thị đúng."
+        },
+        {
+          "id": "b",
+          "content": "Chức năng và hiệu năng đều không đạt vì kết quả xuất hiện quá hạn."
+        },
+        {
+          "id": "c",
+          "content": "Chức năng hiển thị đạt, còn tiêu chí thời gian không đạt trong lượt này."
+        },
+        {
+          "id": "d",
+          "content": "Hiệu năng không đạt, còn chức năng chưa thể đánh giá vì đã quá 2 giây."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Hiển thị đúng giá trị theo °F và cập nhật trong 2 giây là hai tiêu chí riêng. Kết quả đến muộn làm trượt tiêu chí thời gian, nhưng vẫn cho thấy chức năng hiển thị đúng trong lượt đó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các loại và phạm vi kiểm thử",
+          "url": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Đúng việc và làm việc đó tốt đến đâu"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-05-q02",
+      "lessonId": "foundation-f02-test-types-testing-scope",
+      "type": "SINGLE_CHOICE",
+      "content": "Ở một đợt thử xuất vé PDF, yêu cầu ghi đúng mã ghế và hoàn tất trong không quá 4 giây ở từng lượt. Ba lượt cùng điều kiện ghi đúng mã, mất lần lượt 2, 4 và 5 giây. Báo cáo nào bám sát yêu cầu nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mã ghế đạt trên mẫu; lượt 4 giây đạt và lượt 5 giây vượt giới hạn."
+        },
+        {
+          "id": "b",
+          "content": "Mã ghế đạt trên mẫu; cả lượt 4 và 5 giây đều chạm hoặc vượt giới hạn nên không đạt."
+        },
+        {
+          "id": "c",
+          "content": "Mã ghế đạt trên mẫu; tiêu chí thời gian đạt vì trung bình dưới 4 giây."
+        },
+        {
+          "id": "d",
+          "content": "Mã ghế và thời gian đều không đạt trên mẫu vì lượt 5 giây không đạt cả hai tiêu chí."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "“Không quá 4 giây” bao gồm đúng 4 giây; 5 giây thì vượt. Trung bình dưới 4 giây không bù được một lượt vượt ngưỡng vì yêu cầu áp dụng cho từng lượt. Cả ba mã ghế vẫn đúng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Các loại và phạm vi kiểm thử",
+          "url": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Hai kết luận từ một bảng kết quả"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-05-q03",
+      "lessonId": "foundation-f02-test-types-testing-scope",
+      "type": "SINGLE_CHOICE",
+      "content": "Mẫu đăng ký triển lãm yêu cầu người chỉ dùng bàn phím phải tới được ô chọn phiên, chọn phiên rồi lưu. Dùng chuột, tester lưu đúng phiên đã chọn. Dùng bàn phím, tester đi qua các ô theo thứ tự nhưng không thể tới ô chọn phiên. Kết luận nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ca bàn phím đạt vì mẫu đã chứng minh lưu được đúng phiên bằng chuột."
+        },
+        {
+          "id": "b",
+          "content": "Ca bàn phím chưa cho kết quả vì tester chưa thực hiện được thao tác lưu."
+        },
+        {
+          "id": "c",
+          "content": "Cả hai ca đều không đạt vì lưu đúng phiên đòi hỏi hai cách nhập hoạt động."
+        },
+        {
+          "id": "d",
+          "content": "Lượt dùng chuột lưu đúng; lượt bàn phím không đáp ứng điều kiện tiếp cận ô chọn."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Việc chọn và lưu bằng chuột không thay được phép kiểm bàn phím. Không tới được ô chọn đã vi phạm một điều kiện rõ ràng, dù chưa tới bước lưu. Bằng chứng này chỉ nói về đường thao tác vừa thử, không kết luận toàn bộ khả năng tiếp cận.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các loại và phạm vi kiểm thử",
+          "url": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Chất lượng không chỉ là nhanh hay chậm"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-05-q04",
+      "lessonId": "foundation-f02-test-types-testing-scope",
+      "type": "SINGLE_CHOICE",
+      "content": "Danh sách nhãn bảo tàng xuất ra có đủ các hàng, và khi đọc trực tiếp tệp thử, cột “Phòng trưng bày” có giá trị đúng. Yêu cầu trao đổi dữ liệu nói trình đọc R được hỗ trợ phải đọc được cột ấy. R mở đúng tệp thử và hiện đủ hàng, nhưng cột đó trống. Nhận định nào sát bằng chứng nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Việc xuất dữ liệu không đạt vì cột đã mất trong tệp trước khi đưa vào R."
+        },
+        {
+          "id": "b",
+          "content": "Việc trao đổi cột với R không đạt dù tệp nguồn chứa đúng giá trị."
+        },
+        {
+          "id": "c",
+          "content": "Việc trao đổi với R đạt vì số hàng nhận được đúng với số hàng đã xuất."
+        },
+        {
+          "id": "d",
+          "content": "Việc xuất và trao đổi đều chưa đánh giá được cho tới khi thử thêm trình đọc."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Mẫu đã cho thấy giá trị có trong tệp, nhưng không đến đúng đầu đọc được yêu cầu. Đó là bằng chứng không đạt tiêu chí tương thích với R trong phép thử này. Đủ số hàng không chứng minh đủ trường dữ liệu; chưa xác định được nguyên nhân hay kết quả với trình đọc khác.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các loại và phạm vi kiểm thử",
+          "url": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Chất lượng không chỉ là nhanh hay chậm"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-05-q05",
+      "lessonId": "foundation-f02-test-types-testing-scope",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi kiểm chức năng xuất phụ đề, tester từng xem sơ đồ xử lý. Lần này họ chọn toàn bộ ca từ yêu cầu về phụ đề có và không có nội dung, không dùng sơ đồ để chọn, rồi gửi lệnh xuất qua API. Nên mô tả căn cứ chọn ca thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hộp đen, vì ca được chọn từ hành vi đặc tả chứ không dựa trên sơ đồ."
+        },
+        {
+          "id": "b",
+          "content": "Hộp trắng, vì tester đã biết các bước xử lý bên trong trước khi chạy."
+        },
+        {
+          "id": "c",
+          "content": "Hộp trắng, vì điểm gửi lệnh là API chứ không phải màn hình."
+        },
+        {
+          "id": "d",
+          "content": "Cả hộp đen và hộp trắng, vì nhóm có tài liệu hành vi lẫn sơ đồ xử lý."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Căn cứ là tài liệu thực sự dùng để chọn ca. Biết sơ đồ không có nghĩa đã dùng sơ đồ trong thiết kế, và chạy qua API không làm ca thành hộp trắng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các loại và phạm vi kiểm thử",
+          "url": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Cùng thao tác, khác cơ sở chọn ca"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-05-q06",
+      "lessonId": "foundation-f02-test-types-testing-scope",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai tester gõ từ khóa bằng tay trên ứng dụng tìm địa điểm đã ráp. Cả hai đều kiểm kết quả đúng quy tắc và trả trong hạn. A chọn từ khóa theo hai quy tắc người dùng nêu; B chọn từ khóa để hệ đi theo hai đường đọc dữ liệu đã biết bên trong. Từ A sang B, mô tả nào thay đổi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cấp kiểm chuyển từ hệ thống sang thành phần; căn cứ chọn ca giữ nguyên."
+        },
+        {
+          "id": "b",
+          "content": "Cách thực thi chuyển từ tay sang tự động; điều được kiểm giữ nguyên."
+        },
+        {
+          "id": "c",
+          "content": "Căn cứ chuyển từ hộp đen sang hộp trắng; cấp và hai tiêu chí giữ nguyên."
+        },
+        {
+          "id": "d",
+          "content": "Tiêu chí chuyển từ chức năng sang phi chức năng; cấp và căn cứ giữ nguyên."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "A chọn từ hành vi đặc tả, còn B dùng cấu trúc. Cả hai vẫn chạy tay trên cùng đối tượng ở cấp hệ thống, đo đúng kết quả và đo thời gian. Việc B nhắm vào đường dữ liệu không tự biến phép chạy trên cả hệ thành kiểm thành phần.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các loại và phạm vi kiểm thử",
+          "url": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Đổi đúng một điều kiện"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-05-q07",
+      "lessonId": "foundation-f02-test-types-testing-scope",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảng tin có hai luồng cấp thông báo: theo khu vực hoặc cho toàn bộ thành viên. Nhóm chọn hai hồ sơ thử để nhắm tới hai luồng. Nhật ký mỗi lượt chỉ ghi nội dung lời nhắc hiển thị đúng, không cho biết luồng nào đã cấp nội dung. Nên báo gì về cách chọn ca và bằng chứng thu được?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chọn theo hộp đen vì kết quả quan sát được là nội dung bảng tin, chưa biết đường nào chạy."
+        },
+        {
+          "id": "b",
+          "content": "Chọn theo hộp trắng, nhưng nhật ký hiển thị chưa cho thấy luồng nào đã chạy."
+        },
+        {
+          "id": "c",
+          "content": "Chọn theo hộp trắng và đã thấy cả hai đường chạy vì cả hai bộ dữ liệu cho kết quả đúng."
+        },
+        {
+          "id": "d",
+          "content": "Chưa phân loại được cách chọn cho tới khi nhật ký phân biệt hai luồng cấp lời nhắc."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Hai đường xử lý là cấu trúc đã dùng để chọn ca, nên căn cứ là hộp trắng. Màn hình đúng có thể xuất hiện từ cả hai đường; chỉ biết kết quả đó không chứng minh đường nào đã chạy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Các loại và phạm vi kiểm thử",
+          "url": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Cùng thao tác, khác cơ sở chọn ca"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-05-q08",
+      "lessonId": "foundation-f02-test-types-testing-scope",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Trên hệ xuất thời khóa biểu đã ráp, đặc tả yêu cầu tệp PDF mang đúng tiêu đề đã chọn và, sau một lần ngắt rồi nối lại kết nối thử, bản đang soạn phải được khôi phục. Nhóm dùng đặc tả này để chọn ca, không dùng cấu trúc bên trong. Công cụ chạy các bước và đối chiếu cả hai kết quả. Chọn tất cả phương án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đối chiếu tiêu đề là kiểm thử chức năng trên hệ đã ráp."
+        },
+        {
+          "id": "b",
+          "content": "Đối chiếu khôi phục sau gián đoạn là kiểm thử phi chức năng về độ tin cậy."
+        },
+        {
+          "id": "c",
+          "content": "Căn cứ chọn ca là hộp đen, dù việc thực thi do công cụ tự động."
+        },
+        {
+          "id": "d",
+          "content": "Các ca là kiểm thử thành phần vì từng tiêu chí được đối chiếu riêng."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "Tiêu đề đúng trả lời kết quả chức năng; giữ được bản đang soạn sau gián đoạn là bằng chứng về khả năng khôi phục. Căn cứ là đặc tả, còn tự động hóa là cách thực thi. Đối tượng vẫn là hệ đã ráp, không phải một thành phần riêng khi tách tiêu chí.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Các loại và phạm vi kiểm thử",
+          "url": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Đúng việc và làm việc đó tốt đến đâu; Cùng thao tác, khác cơ sở chọn ca"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-05-q09",
+      "lessonId": "foundation-f02-test-types-testing-scope",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm cần kiểm từ lúc hệ nhận một tác phẩm đến lúc hộp thư kiểm duyệt mô phỏng nhận đúng mã tác phẩm đó. Lượt 1 dùng ba tác phẩm khác nhau để thử riêng việc nhận, lên danh sách và nhận thư. Lượt 2 theo mã T-17 liên tục từ lúc gửi qua danh sách tới hộp thư mô phỏng. Báo cáo nào đúng về phạm vi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Lượt 1 đủ bằng chứng đầu-cuối trong môi trường thử vì cả ba điểm đều chạy."
+        },
+        {
+          "id": "b",
+          "content": "Lượt 2 đủ bằng chứng thư thật đã đến vì mô phỏng ghi đúng mã tác phẩm."
+        },
+        {
+          "id": "c",
+          "content": "Hai lượt tương đương vì đều quan sát đủ điểm nhận, danh sách và hộp thư."
+        },
+        {
+          "id": "d",
+          "content": "Lượt 2 liên kết được toàn hành trình đến hộp thư mô phỏng, chưa tới hộp thư thật."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Mã T-17 nối các quan sát thuộc cùng một lượt nộp. Lượt 1 chỉ chứng minh từng điểm riêng, không chứng minh chúng nối đúng. Điểm cuối của lượt 2 là nơi nhận mô phỏng, không phải hộp thư thật.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các loại và phạm vi kiểm thử",
+          "url": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Theo hết hành trình không có nghĩa thử hết mọi đường"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-05-q10",
+      "lessonId": "foundation-f02-test-types-testing-scope",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy trình bàn giao tủ gồm: cấp mã, mở ngăn, người nhận xác nhận đã lấy đồ, rồi hồ sơ bàn giao được đóng. Tester đưa một mã hợp lệ vào mô-đun khóa thử riêng; ngăn mở và báo thành công. Phép kiểm đã bao phủ đến đâu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Toàn bộ đường thuận, vì mở được ngăn là kết quả mà người nhận cần."
+        },
+        {
+          "id": "b",
+          "content": "Toàn bộ hành trình tới lúc đóng hồ sơ, vì ngăn báo thành công với mã hợp lệ."
+        },
+        {
+          "id": "c",
+          "content": "Đường thuận của bước mở ngăn; các bước cấp mã và kết thúc bàn giao chưa được kiểm."
+        },
+        {
+          "id": "d",
+          "content": "Bước mở ngăn với cả mã hợp lệ và không hợp lệ, vì tín hiệu mở đã được kiểm."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Phép thử bắt đầu với mã đã có và kết thúc khi ngăn mở, nên có bằng chứng cho đoạn thành công đó. Nó không kiểm việc cấp mã, xác nhận lấy đồ, đóng hồ sơ hay phản ứng với mã không hợp lệ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các loại và phạm vi kiểm thử",
+          "url": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Theo hết hành trình không có nghĩa thử hết mọi đường"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-05-q11",
+      "lessonId": "foundation-f02-test-types-testing-scope",
+      "type": "SINGLE_CHOICE",
+      "content": "Khung nhận yêu cầu sửa chữa đã đóng. Quy tắc yêu cầu từ chối lần gửi và không tạo phiếu việc. Trong dữ liệu thử, màn hình báo từ chối đúng, nhưng danh sách việc xuất hiện phiếu mới mang mã của chính lần gửi đó. Nên ghi kết quả ca này thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đạt, vì màn hình đã từ chối đúng trong điều kiện khung đóng."
+        },
+        {
+          "id": "b",
+          "content": "Không đạt, vì vẫn có phiếu việc dù thông báo từ chối đúng."
+        },
+        {
+          "id": "c",
+          "content": "Chưa kết luận, vì cần chạy một ca khung còn mở để so kết quả ca này."
+        },
+        {
+          "id": "d",
+          "content": "Chưa kết luận, vì chưa biết bộ phận nào đã tạo phiếu việc."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Ca negative đạt nếu phản ứng đúng cả hai phần của kỳ vọng. Phiếu cùng mã chứng minh phần không tạo việc đã sai. Không cần biết nguyên nhân hay chạy một ca đường thuận mới ghi được kết quả này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các loại và phạm vi kiểm thử",
+          "url": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Theo hết hành trình không có nghĩa thử hết mọi đường"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

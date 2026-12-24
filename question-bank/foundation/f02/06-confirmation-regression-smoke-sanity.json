@@ -1,0 +1,462 @@
+[
+  {
+    "question": {
+      "id": "f02-06-q01",
+      "lessonId": "foundation-f02-confirmation-regression-smoke-sanity",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiếu mượn thiết bị phải in mã người nhận đúng như bộ dữ liệu gốc. Với một ca thử sạch, bản cũ in R-27 thay vì R-72. Tester dựng lại đúng ca đó trên bản sửa, giữ mẫu phiếu và dữ liệu, rồi thấy phiếu in R-72. Kết quả này chứng minh điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ca xác nhận đạt: lỗi in sai mã không lặp lại trong điều kiện đã tái lập."
+        },
+        {
+          "id": "b",
+          "content": "Ca hồi quy đạt: mã R-72 chứng minh các trường khác của phiếu không bị ảnh hưởng."
+        },
+        {
+          "id": "c",
+          "content": "Ca xác nhận đạt với mọi mã người nhận dùng trên cùng mẫu phiếu."
+        },
+        {
+          "id": "d",
+          "content": "Ca xác nhận chưa có kết quả vì chỉ có một mã người nhận được đem ra thử."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Tester lặp lại trường hợp từng sai trên bản sửa với đúng điều kiện và thấy mã đúng. Đủ để xác nhận trên trường hợp đó, nhưng không kiểm mọi mã người nhận hay các trường chưa được đối chiếu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểm thử khi phần mềm thay đổi",
+          "url": "/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Một lần chạy, hai câu hỏi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-06-q02",
+      "lessonId": "foundation-f02-confirmation-regression-smoke-sanity",
+      "type": "SINGLE_CHOICE",
+      "content": "Lịch tình nguyện từng làm rơi số 0 đầu mã 047, dù quy tắc yêu cầu giữ nguyên mọi ký tự. Trên bản sửa, tester dựng lại cùng dữ liệu và bước xuất: mã 047 vẫn thành 47. Một ca khác với mã 582 lại in đúng. Báo cáo xác nhận nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đạt, vì bản sửa xuất đúng ít nhất một mã tình nguyện."
+        },
+        {
+          "id": "b",
+          "content": "Chưa chạy, vì kết quả của hai ca thử chưa đồng nhất."
+        },
+        {
+          "id": "c",
+          "content": "Đạt đối với việc xuất lịch, còn sai lệch mã 047 được ghi thành một lỗi riêng."
+        },
+        {
+          "id": "d",
+          "content": "Không đạt trên ca gốc, dù ca khác với mã 582 đạt."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Ca gốc đã được chạy lại và lỗi bỏ số 0 xuất hiện đúng như trước, nên xác nhận không đạt. Việc bản sửa in đúng 582 không bù được kết quả đó. Đây là lỗi tái diễn quan sát được, không phải thiếu bằng chứng chạy ca.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểm thử khi phần mềm thay đổi",
+          "url": "/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Một lần chạy, hai câu hỏi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-06-q03",
+      "lessonId": "foundation-f02-confirmation-regression-smoke-sanity",
+      "type": "SINGLE_CHOICE",
+      "content": "Báo cáo hội viên từng sai cách viết tên khi mở một bản nháp đã lưu rồi mới xuất. Bản sửa chỉ được thử với báo cáo tạo mới; tên hiển thị đúng. Không ai mở lại bản nháp để chạy ca từng lỗi. Nên ghi trạng thái nào cho kiểm thử xác nhận?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đạt, vì thao tác xuất tên cho kết quả đúng ở bản sửa."
+        },
+        {
+          "id": "b",
+          "content": "Chưa chạy ca xác nhận; kết quả trên báo cáo mới không thay được ca nháp đã lưu."
+        },
+        {
+          "id": "c",
+          "content": "Không đạt, vì chưa có kết quả đúng từ bản nháp đã lưu."
+        },
+        {
+          "id": "d",
+          "content": "Đã chạy ca xác nhận nhưng không đọc được kết quả của ca nháp đã lưu."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Điều kiện cần của ca ban đầu là bản nháp đã lưu. Ca tạo mới được chạy, nhưng ca xác nhận lỗi gốc chưa chạy. Chưa thấy bằng chứng lỗi hết không đồng nghĩa đã thấy lỗi lặp lại.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểm thử khi phần mềm thay đổi",
+          "url": "/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Một lần chạy, hai câu hỏi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-06-q04",
+      "lessonId": "foundation-f02-confirmation-regression-smoke-sanity",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong hệ đặt phòng tập giả lập, khách dùng tín dụng trả trước. Số phải trả sau khi trừ tín dụng không được thấp hơn 30 điểm. Tệp hóa đơn xuất ra phải giữ nguyên giá gốc ở một cột riêng. Hai lượt cùng phòng, giá gốc 100 điểm, tín dụng 80 điểm, cùng dữ liệu, quy tắc và môi trường; chỉ đổi bản chạy. Ca từng lỗi ghi phải trả 20 điểm trên bản cũ và 30 trên bản sửa. Cột giá gốc ghi 100 điểm trên bản cũ và 30 trên bản sửa. Nên báo gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Xác nhận không đạt vì phải trả vẫn thấp hơn giá gốc; hóa đơn giữ đúng giá gốc mới."
+        },
+        {
+          "id": "b",
+          "content": "Xác nhận đạt; hóa đơn cũng đạt vì giá gốc được cập nhật theo số phải trả."
+        },
+        {
+          "id": "c",
+          "content": "Xác nhận đạt ở ca đã lặp; cột giá gốc từ đúng sang sai trong phép so tương đương."
+        },
+        {
+          "id": "d",
+          "content": "Xác nhận đạt; cột giá gốc sai, nhưng chưa có bản ghi cũ tương đương để so."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Sau khi trừ còn 20 điểm, nhỏ hơn mức tối thiểu, nên số đúng phải trả là 30. Cột giá gốc trên hóa đơn phải giữ 100 điểm; bản cũ đúng, bản sửa sai trong cùng điều kiện. Hai đối chiếu cung cấp bằng chứng riêng về bản sửa và hồi quy, không chỉ ra đoạn xử lý nào gây sai.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử khi phần mềm thay đổi",
+          "url": "/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Một lần chạy, hai câu hỏi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-06-q05",
+      "lessonId": "foundation-f02-confirmation-regression-smoke-sanity",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản mới đổi giờ được phép đặt bàn làm việc. Danh sách in vẫn phải giữ đúng mã bàn đã cấp theo cùng quy tắc. Danh sách hiện tại in D-12 thay cho D-21 ở hồ sơ ca đêm. Hồ sơ thử duy nhất từ bản cũ là một người dùng ca ngày với mã bàn khác, có bản in đúng. Nên báo gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đây là hồi quy mới ở ca đêm vì bản in của ca ngày đã đúng trên bản cũ."
+        },
+        {
+          "id": "b",
+          "content": "Đây là lỗi vốn có ở ca đêm vì không có bằng chứng bản cũ in ca đêm đúng."
+        },
+        {
+          "id": "c",
+          "content": "Chưa báo sai lệch ca đêm cho tới khi chạy lại bản cũ với dữ liệu tương đương."
+        },
+        {
+          "id": "d",
+          "content": "Bản in ca đêm hiện sai; muốn nói lỗi mới xuất hiện cần bản cũ với ca đêm và đầu vào tương đương."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "So bản in hiện tại với mã đã cấp là đủ để báo sai lệch. Ca ngày không cho biết bản cũ xử lý bộ dữ liệu ca đêm ra sao. Để xác định tính mới, cần kết quả cũ có ca, đầu vào, môi trường và quy tắc có thể đối chiếu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử khi phần mềm thay đổi",
+          "url": "/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Một lần chạy, hai câu hỏi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-06-q06",
+      "lessonId": "foundation-f02-confirmation-regression-smoke-sanity",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đổi cấu hình nhà cung cấp thẻ tên để logo in rõ hơn, không có lỗi cũ cần sửa. Danh sách gửi đi vẫn phải xếp theo nhóm như trước. Cách nào cho bằng chứng hồi quy đúng vào hành vi đó?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Xuất cùng bộ tên có nhiều nhóm trước và sau thay đổi, so thứ tự với quy tắc cần giữ."
+        },
+        {
+          "id": "b",
+          "content": "In một thẻ trên bản mới, so độ nét logo với mục tiêu của cấu hình mới."
+        },
+        {
+          "id": "c",
+          "content": "Mở màn hình nhà cung cấp trên bản mới, xem cấu hình vừa chọn có được lưu không."
+        },
+        {
+          "id": "d",
+          "content": "Đối chiếu thứ tự hai danh sách được xuất từ hai bộ tên thuộc những nhóm khác nhau."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Thứ tự nhóm là hành vi cần giữ. Dữ liệu tương đương và quy tắc rõ cho phép kiểm tra tác động không mong muốn dù không có lỗi gốc. Kiểm độ nét logo cho biết cải tiến có đạt mục tiêu, không trả lời câu hỏi về thứ tự nhóm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểm thử khi phần mềm thay đổi",
+          "url": "/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Một lần chạy, hai câu hỏi; Lần đường ảnh hưởng để chọn chỗ kiểm tiếp"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-06-q07",
+      "lessonId": "foundation-f02-confirmation-regression-smoke-sanity",
+      "type": "SINGLE_CHOICE",
+      "content": "Đội vừa đổi quy tắc tạo trạng thái “đủ điều kiện nhận suất ăn”. Sổ cấp phát dùng trạng thái này để quyết định giao suất; huy hiệu ở trang chủ dùng cùng trạng thái nhưng chỉ để hiển thị. Giao nhầm làm thiếu suất đã dành. Đội còn một lượt trên bộ dữ liệu thử và có quyền xem cả hai nơi. Kiểm gì trước?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đổi trạng thái của một hồ sơ thử rồi nhìn xem huy hiệu ở trang chủ đổi ra sao."
+        },
+        {
+          "id": "b",
+          "content": "Đọc trạng thái của hồ sơ ngay ở màn hình vừa đổi và dừng trước các nơi dùng nó."
+        },
+        {
+          "id": "c",
+          "content": "Dùng hồ sơ mới không đủ điều kiện, theo nó đến sổ cấp phát và đối chiếu quyết định giao suất."
+        },
+        {
+          "id": "d",
+          "content": "Dùng một hồ sơ đã cấp suất từ trước để xem có mở được sổ cấp phát hay không."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Sổ cấp phát dùng trực tiếp dữ liệu vừa thay đổi và quyết định ở đó có hậu quả lớn hơn sai huy hiệu. Theo một hồ sơ cụ thể và so quyết định thực tế kiểm được sự lan truyền trạng thái, thay vì chỉ kiểm đầu nguồn hoặc khả năng mở sổ.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử khi phần mềm thay đổi",
+          "url": "/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Lần đường ảnh hưởng để chọn chỗ kiểm tiếp"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-06-q08",
+      "lessonId": "foundation-f02-confirmation-regression-smoke-sanity",
+      "type": "SINGLE_CHOICE",
+      "content": "Hệ giả lập nhận lại đồ chơi vừa đổi cách tính phí. Bộ kiểm thử hiện có đều đạt, nhưng không có ca kiểm số tổng được gửi sang nơi nhận. Nhóm được xem nhật ký gửi của một lượt thử, không có quyền xem sổ ghi nhận phía bên kia. Quy tắc cho lượt này: tổng gửi phải là 12 điểm. Bước nào cho báo cáo chắc nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng kết quả xanh của bộ kiểm thử để ghi rằng cả tính tổng lẫn chuyển tổng đều đạt."
+        },
+        {
+          "id": "b",
+          "content": "So mã lượt và tổng trong nhật ký gửi với kỳ vọng; ghi rõ chưa kiểm bản ghi phía nhận."
+        },
+        {
+          "id": "c",
+          "content": "So tổng trên giao diện với 12 điểm; nếu trùng, ghi rằng nơi nhận cũng ghi 12 điểm."
+        },
+        {
+          "id": "d",
+          "content": "Yêu cầu quyền xem sổ nơi nhận rồi mới kiểm nhật ký gửi để chỉ ghi một kết quả chung."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Bộ kiểm hiện có bỏ sót điểm bàn giao. Nhật ký cho phép đối chiếu số đã gửi cho đúng lượt mà không vượt quyền. Ngay cả khi đầu gửi đúng, vẫn chưa biết phía nhận đã ghi giá trị nào.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử khi phần mềm thay đổi",
+          "url": "/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Lần đường ảnh hưởng để chọn chỗ kiểm tiếp"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-06-q09",
+      "lessonId": "foundation-f02-confirmation-regression-smoke-sanity",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảng tin cộng đồng từng không hiện bài vừa đăng trong danh sách. Báo cáo của bản sửa ghi “smoke xanh”; nhật ký chỉ có đăng nhập và mở được mẫu đăng bài, chưa gửi bài thử. Kết luận nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Lỗi hiển thị bài đã được xác nhận sửa vì mẫu đăng bài mở bình thường."
+        },
+        {
+          "id": "b",
+          "content": "Ca xác nhận không đạt vì nhật ký không có bằng chứng bài xuất hiện."
+        },
+        {
+          "id": "c",
+          "content": "Hồi quy luồng đăng bài đã đạt vì kiểm tra khởi đầu chạy trên bản sửa."
+        },
+        {
+          "id": "d",
+          "content": "Có thể bắt đầu kiểm luồng đăng; chưa biết bản sửa hiện bài sau khi gửi hay không."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Đăng nhập và mở mẫu chỉ chứng minh bước đầu hoạt động. Nhật ký không chứa thao tác tái lập và đối chiếu bài trong danh sách; chưa có kết quả xác nhận, không phải kết quả xác nhận thất bại.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểm thử khi phần mềm thay đổi",
+          "url": "/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Một lượt nhanh không nói thay phạm vi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-06-q10",
+      "lessonId": "foundation-f02-confirmation-regression-smoke-sanity",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai đội đều gọi kiểm tra nhanh sau sửa là “sanity”. Đội A lặp đúng ca từng xuất sai ngày, so ngày với kỳ vọng, rồi đối chiếu báo cáo tổng hợp phụ thuộc theo quy tắc cần giữ; cả hai đúng. Đội B chỉ mở được trang xuất. Mô tả nào phản ánh các phép kiểm đã làm?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A có bằng chứng xác nhận và hồi quy trên ca đã so; B chỉ kiểm khả năng mở trang."
+        },
+        {
+          "id": "b",
+          "content": "A và B đều có bằng chứng xác nhận vì cùng kiểm khu vực vừa sửa trên bản mới."
+        },
+        {
+          "id": "c",
+          "content": "A chỉ có bằng chứng hồi quy vì kiểm cả báo cáo; B có bằng chứng xác nhận vì vào đúng trang."
+        },
+        {
+          "id": "d",
+          "content": "A chỉ có bằng chứng xác nhận ngày; B có bằng chứng hồi quy của toàn luồng vì trang vẫn mở được."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Với A, đối chiếu ngày từ ca từng sai trả lời lỗi gốc có lặp không; báo cáo phụ thuộc được kiểm theo kỳ vọng riêng để tìm tác động ngoài ý muốn. B chỉ có bằng chứng trang mở được. Tên sanity không thay đổi các bước đã làm hay phạm vi kết luận.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểm thử khi phần mềm thay đổi",
+          "url": "/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Một lượt nhanh không nói thay phạm vi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

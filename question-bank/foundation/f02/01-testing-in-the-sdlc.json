@@ -1,0 +1,442 @@
+[
+  {
+    "question": {
+      "id": "f02-01-q01",
+      "lessonId": "foundation-f02-testing-in-the-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảo tàng chuẩn bị thêm chức năng tra cứu mẫu vật theo mã. Đội A bàn giao theo mốc, mới có bản nháp chưa nói có được nhập một phần mã hay không. Đội B giao bản hằng tuần và đã chốt chỉ chấp nhận mã đầy đủ. Cả hai chưa có phần tra cứu chạy được. Hôm nay, mỗi đội có thể chuẩn bị gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A chọn kỳ vọng theo phương án đang thảo luận; B soát quy tắc nhưng đợi bản chạy mới viết trường hợp."
+        },
+        {
+          "id": "b",
+          "content": "A chốt dữ liệu theo cách nhập một phần mã; B dùng quy tắc đã chốt để ghi nhận kết quả trên bản chạy."
+        },
+        {
+          "id": "c",
+          "content": "A nêu chỗ chưa rõ để người phụ trách quyết định; B chuẩn bị mã thử và kết quả mong đợi theo quy tắc."
+        },
+        {
+          "id": "d",
+          "content": "A đợi bản chạy để xác định tra cứu một phần mã có đúng không; B ghi lại yêu cầu để soát cùng lúc đó."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "A có thể soát bản nháp để tránh biến một cách hiểu thành kỳ vọng chính thức. B đã có căn cứ để thiết kế lượt kiểm, nhưng chưa có hành vi nào được quan sát. Sự khác biệt hôm nay đến từ mức sẵn sàng của căn cứ, không phải vì cứ giao hằng tuần thì kiểm được mọi thứ sớm hơn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.1: Ảnh hưởng của vòng đời đến kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=25",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-01-q02",
+      "lessonId": "foundation-f02-testing-in-the-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai đội đã duyệt cùng quy tắc điểm danh: mỗi lượt vào hợp lệ được ghi và phải xuất hiện trong danh sách xuất từ chính sổ đó. Đội A theo mốc tuần tự, lần đầu cả hai chức năng chạy được là trên bản tích hợp. Đội B giao sổ điểm danh chạy được ở đợt 1, thêm chức năng xuất ở đợt 2. Kế hoạch nào dùng được từng mốc để thu đúng bằng chứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A chuẩn bị trước, rồi kiểm ghi và xuất trên bản tích hợp. B kiểm việc ghi ở đợt 1, rồi ghi lượt thử và đối chiếu danh sách ở đợt 2."
+        },
+        {
+          "id": "b",
+          "content": "A chuẩn bị trước, rồi kiểm ghi và xuất trên bản tích hợp. B để đợt 2 mới chạy cả hai chức năng vì lúc đó mới có danh sách để đối chiếu."
+        },
+        {
+          "id": "c",
+          "content": "A ghi trước kết quả tích hợp từ các ví dụ đã duyệt. B kiểm việc ghi ở đợt 1, rồi ghi lượt thử và đối chiếu danh sách ở đợt 2."
+        },
+        {
+          "id": "d",
+          "content": "A chạy ghi và xuất riêng trên bản tích hợp. B kiểm việc ghi ở đợt 1, rồi kiểm mẫu danh sách có đúng định dạng ở đợt 2."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "A có thể thiết kế kiểm thử khi quy tắc đã chốt, nhưng chỉ thu kết quả động trên bản chạy. B không cần đợi tính năng xuất để kiểm việc ghi. Khi đã xuất được, đối chiếu danh sách với chính lượt vừa ghi mới kiểm được liên kết; kiểm định dạng hoặc dự kiến kết quả trước không thay được đối chiếu đó.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.1: Ảnh hưởng của vòng đời đến kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=25",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-01-q03",
+      "lessonId": "foundation-f02-testing-in-the-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Kho phim có hai mục: P1 “Mưa Đêm” và P2 “MƯA ĐÊM”. Bản 1 đổi tìm theo tên đầy đủ từ phân biệt sang không phân biệt hoa thường. Bản 2 giữ quy tắc mới, thêm xuất danh sách chỉ gồm các mục được chọn từ kết quả tìm. Dùng cùng dữ liệu trên hai bản, cần sửa và bổ sung lượt kiểm thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bản 1 giữ kỳ vọng “mưa đêm” không có kết quả; bản 2 tìm, chọn P1 và kiểm tệp chỉ có P1."
+        },
+        {
+          "id": "b",
+          "content": "Bản 1 mong “mưa đêm” tìm thấy P1 và P2; bản 2 chọn P1 rồi mong tệp xuất có đủ cả hai mục."
+        },
+        {
+          "id": "c",
+          "content": "Bản 1 mong “mưa đêm” tìm thấy P1 và P2; bản 2 kiểm tệp chỉ có P1 bằng cách cấp sẵn P1 cho phần xuất."
+        },
+        {
+          "id": "d",
+          "content": "Bản 1 mong “mưa đêm” tìm thấy P1 và P2; bản 2 tìm, chọn P1 và kiểm tệp chỉ có P1."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Bản 1 cần cập nhật kỳ vọng: từ không có kết quả thành tìm thấy cả P1 và P2. Bản 2 bổ sung đích kiểm khác: theo dấu lựa chọn đến tệp và xác nhận P2 không xuất khi chỉ chọn P1. Cấp sẵn P1 cho bộ xuất kiểm được một phần, nhưng bỏ qua tương tác với kết quả tìm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.1: Ảnh hưởng của vòng đời đến kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=25",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-01-q04",
+      "lessonId": "foundation-f02-testing-in-the-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Tại buổi soát thiết kế tủ nhận hàng, quy tắc nghiệp vụ nói mỗi mã thử được phép tối đa hai lượt, chặn lượt thứ ba. Thỏa thuận trao đổi giữa hai trạm yêu cầu trạm sau nhận đúng số lượt đã dùng ở trạm trước cho cùng mã. Kế hoạch nào nối từng căn cứ với đúng việc cần kiểm?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng quy tắc giới hạn để thử cấp sẵn số lượt đã dùng và kiểm chặn; dùng thỏa thuận trao đổi để kiểm mã có xuất hiện ở trạm sau."
+        },
+        {
+          "id": "b",
+          "content": "Dùng quy tắc giới hạn để thử cho qua lượt hai và chặn lượt ba; dùng thỏa thuận trao đổi để đối chiếu số lượt chuyển theo cùng mã."
+        },
+        {
+          "id": "c",
+          "content": "Dùng quy tắc giới hạn để thử cho qua lượt hai và chặn lượt ba; dùng thỏa thuận trao đổi để thử lại lần chặn với số lượt cấp sẵn."
+        },
+        {
+          "id": "d",
+          "content": "Dùng quy tắc giới hạn để đối chiếu số lượt của cùng mã ở hai trạm; dùng thỏa thuận trao đổi để kiểm trạm sau đọc được mã đó."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Một căn cứ đặt ra quyết định ở ngưỡng, căn cứ kia đặt ra dữ liệu mà trạm sau phải nhận. Chặn đúng khi được cấp sẵn số lượt không chứng minh số thực sự đi qua giữa hai trạm là đúng. Hai đích giúp chuẩn bị kiểm ngay từ thiết kế, không áp đặt thứ tự chạy hay người chạy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.1: Ảnh hưởng của vòng đời đến kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=25",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-01-q05",
+      "lessonId": "foundation-f02-testing-in-the-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai đội cùng kiểm tính năng in bản đồ theo tỉ lệ đã duyệt. Đội A bàn giao từ xa ở từng mốc; người nhận phải dựng lại lượt kiểm mà không hỏi người chạy. Đội B đối chiếu trong ngày với cùng người tham gia và cần ôn lại kết quả tuần sau. Cách ghi nào phù hợp với mỗi đội?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A giữ ảnh đầu ra kèm bản chạy; B giữ ảnh và tỉ lệ mong đợi. Cả hai nhóm tra lại dữ liệu khi phát sinh sai khác."
+        },
+        {
+          "id": "b",
+          "content": "A lưu đủ bước và dữ liệu để dựng lại; B dùng phiếu ngắn. Cả hai giữ căn cứ, bản, dữ liệu thử và kết quả thực tế."
+        },
+        {
+          "id": "c",
+          "content": "A lưu đủ bước và dữ liệu để dựng lại; B ghi kết luận đạt hoặc không đạt vì mọi người đã đối chiếu cùng nhau."
+        },
+        {
+          "id": "d",
+          "content": "A và B ghi cùng một mức chi tiết dựa vào tỉ lệ in; chi tiết bàn giao và thời điểm xem lại không đổi cách ghi."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Một bản ghi đủ dùng phụ thuộc vào người phải dùng lại và điều họ cần làm. Đội bàn giao từ xa cần dấu vết để tái lập; đội làm cùng nhau có thể ghi gọn hơn. Cả hai vẫn cần xác định đã kiểm theo căn cứ nào, trên bản nào, với dữ liệu gì và thực tế ra sao.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.1: Ảnh hưởng của vòng đời đến kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=25",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-01-q06",
+      "lessonId": "foundation-f02-testing-in-the-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi kiểm cách tính số dư suất ăn, đội A giao theo mốc, quy tắc vẫn đổi và dữ liệu mẫu có lúc không đặt lại được. Đội B giao từng phần hằng tuần, quy tắc đã ổn định và có sẵn dữ liệu đặt lại đáng tin cậy. A có thể rà soát chọn lọc ở các mốc; B cần phản hồi nhanh mỗi tuần, không đủ người chạy tay mọi lần. Cách phân bổ nào có căn cứ nhất lúc này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A tự động hóa ngay để chặn sai khác ở mốc bàn giao; B chạy tay để tận dụng dữ liệu đã có thể đặt lại."
+        },
+        {
+          "id": "b",
+          "content": "Cả hai tự động hóa ngay theo từng lần giao; dùng khởi tạo dữ liệu giống nhau để tiết kiệm công theo dõi."
+        },
+        {
+          "id": "c",
+          "content": "Cả hai rà soát và chạy tay chọn lọc; tiết kiệm công làm lượt kiểm tự động cho tới một đợt bàn giao lớn hơn."
+        },
+        {
+          "id": "d",
+          "content": "A làm rõ quy tắc, kiểm chọn lọc khi dựng được dữ liệu; B tự động hóa lượt tính số dư cần lặp hằng tuần."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Kiểm tự động lặp lại có ích khi kỳ vọng đủ ổn định và lượt chạy có thể bắt đầu từ dữ liệu đáng tin. Đội B có hai điều đó và nhu cầu phản hồi thường xuyên. Với A, tự động hóa ngay có thể phải sửa theo quy tắc hoặc cho tín hiệu khó tin do dữ liệu; lựa chọn có thể đổi khi hai điều kiện ổn định hơn.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.1: Ảnh hưởng của vòng đời đến kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=25",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-01-q07",
+      "lessonId": "foundation-f02-testing-in-the-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm làm cổng hỗ trợ đô thị chuẩn bị bàn giao bản phân luồng phiếu. Hiện chưa rõ phiếu “cây chắn lối” chuyển về đội nào. Người nghiệp vụ có quyền chốt quy tắc, lập trình viên chạy riêng được phần phân luồng, tester xem được đội nhận trên bản ghép với sổ tiếp nhận. Với cách phân công này, luồng bằng chứng nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nghiệp vụ chốt đội nhận; lập trình viên kiểm quyết định của phần phân luồng; tester đối chiếu đội nhận trong sổ và gửi lại sai khác."
+        },
+        {
+          "id": "b",
+          "content": "Lập trình viên dùng đội nhận đang hiện làm kỳ vọng, kiểm phần phân luồng; tester lưu bản ghi để người nghiệp vụ xem sau bàn giao."
+        },
+        {
+          "id": "c",
+          "content": "Nghiệp vụ chốt đội nhận; lập trình viên báo phần phân luồng đúng; tester dùng kết quả riêng đó làm bằng chứng cho sổ tiếp nhận."
+        },
+        {
+          "id": "d",
+          "content": "Nghiệp vụ chốt đội nhận; tester ghi đội hiện trong sổ làm kỳ vọng; lập trình viên đổi phần phân luồng nếu bản ghép trả đội khác."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Cần tách người chốt câu trả lời, kết quả ở phần chạy riêng và dấu vết trên bản ghép. Một kết quả đúng ở phần phân luồng không chứng minh sổ ghi đúng. Kết quả đang hiện cũng không tự thành quy tắc; đưa sai khác về người có thể dùng hoặc quyết định từ bằng chứng mới giúp bàn giao.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.1: Ảnh hưởng của vòng đời đến kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=25",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-01-q08",
+      "lessonId": "foundation-f02-testing-in-the-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Tester nhận được bản nháp ghi “ẩn lối mòn khi có cảnh báo”. Chưa có bản chạy; tài liệu chưa nói cảnh báo của cả khu hay riêng lối đó mới làm lối mòn bị ẩn. Hành động nào là ví dụ cho việc để tester phản hồi ngay trên sản phẩm công việc?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đưa câu hỏi vào kế hoạch kiểm cuối đợt, đợi tới buổi chạy bản đầu rồi hỏi người viết quy tắc."
+        },
+        {
+          "id": "b",
+          "content": "Ghi nhận lỗi bản đồ đã ẩn sai lối mòn, kèm ví dụ giả định để người phụ trách điều tra."
+        },
+        {
+          "id": "c",
+          "content": "Đánh dấu ngay điểm mơ hồ trên nháp, hỏi người phụ trách loại cảnh báo nào phải làm lối mòn bị ẩn."
+        },
+        {
+          "id": "d",
+          "content": "Soạn lượt kiểm theo cảnh báo của cả khu, gửi người xây để họ dùng như kỳ vọng đã duyệt."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Đã có sản phẩm công việc để đọc và một quyết định cụ thể để hỏi. Làm rõ lúc này giúp đội không xây theo hai cách hiểu khác nhau. Chưa có bản chạy nên không thể báo kết quả động sai, và ví dụ do tester tự chọn chưa phải quy tắc đã duyệt.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.2: Thực hành kiểm thử qua các vòng đời",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-01-q09",
+      "lessonId": "foundation-f02-testing-in-the-sdlc",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Một ki-ốt bảo tàng cần tính giá vé và chuyển giá đó sang bộ phận in vé. Nhóm muốn nhận ra các thực hành vẫn hữu ích dù giao theo mốc hay theo từng phần. Chọn tất cả phương án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Khi thiết kế cách hai phần trao đổi, chuẩn bị lượt kiểm để đối chiếu giá gửi đi với giá phần in nhận được."
+        },
+        {
+          "id": "b",
+          "content": "Khi phần tính giá chạy đúng, dùng kết quả đó để ghi đích kiểm trao đổi giá sang phần in đã đạt."
+        },
+        {
+          "id": "c",
+          "content": "Đợi phần in chạy được mới định nghĩa giá cần được trao đổi, dù đã có bản nháp mô tả trao đổi."
+        },
+        {
+          "id": "d",
+          "content": "Đặt đích riêng: kiểm phép tính ra đúng giá, và kiểm giá gửi đi có tới phần in đúng giá trị."
+        }
+      ],
+      "correctAnswers": ["a", "d"],
+      "explanation": "Chuẩn bị lượt kiểm khi thiết kế trao đổi là nối việc đánh giá với việc đang xây. Tách hai đích giúp phát hiện việc tính đúng nhưng truyền sai. Không cần đợi chạy mới đặt đích; ngược lại, kết quả tính giá không thể thay cho bằng chứng trao đổi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.2: Thực hành kiểm thử qua các vòng đời",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=25",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f02-01-q10",
+      "lessonId": "foundation-f02-testing-in-the-sdlc",
+      "type": "SINGLE_CHOICE",
+      "content": "Địa điểm biểu diễn đã chốt: máy đọc thẻ tại cửa phải ghi đúng mã vào sổ vào cửa khi cho khách qua. Bản tích hợp chưa chạy được. Dòng nào mô tả việc phân tích và thiết kế sớm cho lượt kiểm tích hợp này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chạy phần đọc thẻ riêng với mã hợp lệ, ghi kết quả nhận mã vào hồ sơ kiểm phần đọc."
+        },
+        {
+          "id": "b",
+          "content": "Chọn mã thẻ thử, viết trước kết quả mở cửa và mục ghi tương ứng để đối chiếu khi có bản ghép."
+        },
+        {
+          "id": "c",
+          "content": "Nhập mã mẫu trên bản thiết kế, ghi lượt kiểm trao đổi đạt nếu mã trong hai ô minh họa trùng nhau."
+        },
+        {
+          "id": "d",
+          "content": "Đề nghị ghép phần ghi sổ trước khi viết dữ liệu thử và đặt lịch kiểm trao đổi cho tuần tiếp theo."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Quy tắc đã đủ để chọn dữ liệu và mô tả điều phải quan sát. Đây là đầu vào cho lượt chạy sau, chưa phải kết quả tích hợp. Chạy phần đọc riêng có ích cho đích khác; các ô trên bản thiết kế chưa cho thấy bản chạy ghi sổ đúng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §2.1.2: Thực hành kiểm thử qua các vòng đời",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
