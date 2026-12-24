@@ -239,7 +239,13 @@ try {
       "?lesson=stable-first",
     );
     await page.getByRole("button", { name: "Open menu", exact: true }).click();
-    await page.getByRole("dialog").locator("[data-login-return]").click();
+    const mobileDrawer = page.getByRole("dialog");
+    assert.equal(await mobileDrawer.locator(".drawer-footer").count(), 0);
+    assert.equal(await mobileDrawer.locator("[data-login-return]").count(), 0);
+    await page.keyboard.press("Escape");
+    await mobileDrawer.waitFor({ state: "hidden" });
+    await openAccount();
+    await page.locator("[data-account-guest] a").click();
     await page.waitForURL((url) => url.pathname === "/en/login/");
     assertScopedLoginReturn();
     await page.setViewportSize({ width: 1280, height: 850 });

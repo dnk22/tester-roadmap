@@ -1,15 +1,12 @@
 ---
-import {
-  localeFromPath,
-  pathForLocale,
-  withoutLocale,
-} from "../../i18n/routing.ts";
+import { localeFromPath, withoutLocale } from "../../i18n/routing.ts";
 import { t } from "../../i18n/messages.ts";
 import UiText from "../ui/UiText.astro";
 import { CircleCheck, Info, TriangleAlert, CircleX, X } from "@lucide/astro";
-import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+import BrandLogo from "./BrandLogo.astro";
 import ContentToolbar from "./ContentToolbar.astro";
 import SectionLinks from "./SectionLinks.astro";
+import IconButton from "../ui/IconButton.astro";
 
 import { loadCanonicalSite } from "../../features/content/loadCanonicalSite.ts";
 import { buildBrowserRuntimeCatalog } from "../../features/data-core/runtimeCatalogV2.ts";
@@ -118,31 +115,31 @@ const runtimeContent = buildBrowserRuntimeCatalog(
     </div>
   </div>
   {!bare && !home && (
-    <dialog id="site-menu" aria-labelledby="site-menu-label">
+    <dialog
+      id="site-menu"
+      aria-label={t("drawerTitle", locale)}
+      data-ui-aria="drawerTitle"
+    >
       <div class="drawer-title">
-        <strong id="site-menu-label">
-          <UiText k="drawerTitle" />
-        </strong>
+        <BrandLogo />
         <form method="dialog">
-          <button
+          <IconButton
             type="submit"
-            class="shell-icon"
-            aria-label={t("closeMenu", locale)}
+            label={t("closeMenu", locale)}
             data-ui-aria="closeMenu"
             autofocus
           >
-            <X size={22} aria-hidden="true" />
-          </button>
+            <X size={18} aria-hidden="true" />
+          </IconButton>
         </form>
       </div>
-      <SectionLinks />
-      <div data-drawer-tree></div>
-      <div class="drawer-footer">
-        <a href={pathForLocale("/login/", locale)} data-login-return>
-          <UiText k="login" />
-        </a>
-        <SocialIcons />
+      <div class="drawer-sections">
+        <p class="drawer-section-label">
+          <UiText k="drawerSections" />
+        </p>
+        <SectionLinks />
       </div>
+      <div data-drawer-tree></div>
     </dialog>
   )}
 </div>
@@ -307,26 +304,29 @@ const runtimeContent = buildBrowserRuntimeCatalog(
       opacity: 1;
     }
   }
-  .drawer-title,
-  .drawer-footer {
+  .drawer-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-left: 12px;
-  }
-  .drawer-title {
+    gap: 12px;
+    padding-bottom: 10px;
     border-block-end: 1px solid var(--tl-border);
-    margin-block-end: 8px;
+    margin-block-end: 14px;
   }
-  .drawer-footer {
-    padding-block: 12px;
-    border-block-start: 1px solid var(--tl-border);
-  }
-  .drawer-footer :global(a) {
+  .drawer-title :global(.brand-icon) {
     display: grid;
-    align-items: center;
-    min-width: 44px;
-    min-height: 44px;
+  }
+  .drawer-sections {
+    padding-bottom: 14px;
+    margin-block-end: 14px;
+    border-block-end: 1px solid var(--tl-border);
+  }
+  .drawer-section-label {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    color: var(--tl-muted);
   }
   .no-js-nav {
     display: none;

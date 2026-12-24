@@ -103,9 +103,29 @@ const icons = {
   @media (width < 1024px) {
     .section-links {
       display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
     a {
       min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid var(--tl-border);
+      border-radius: var(--tl-radius-lg);
+      background: var(--tl-sidebar);
+      color: var(--tl-text);
+      font-weight: 500;
+      transition:
+        background var(--tl-motion-fast),
+        border-color var(--tl-motion-fast);
+    }
+    a:hover {
+      background: var(--tl-surface);
+    }
+    a[aria-current] {
+      background: var(--tl-accent-surface-selected);
+      border-color: var(--tl-accent);
+      color: var(--tl-accent-selected-text);
+      font-weight: 700;
     }
   }
 </style>
