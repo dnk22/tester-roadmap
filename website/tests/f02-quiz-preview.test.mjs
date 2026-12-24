@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { finishQuizCapture } from "./fixtures/lesson-quality/quiz-preview.mjs";
+import { runInNewContext } from "node:vm";
+import {
+  finishQuizCapture,
+  settledQuizNavigator,
+  verifyQuizReviewLock,
+} from "./fixtures/lesson-quality/quiz-preview.mjs";
 import {
   createPreviewRpc,
   fixtureReleaseSource,
@@ -233,4 +238,117 @@ test("failed journey stays FAIL and a context-close rejection cannot become PASS
     phase: "cleanup",
     cleanupFailures: ["context"],
   });
+});
+
+test("F02 review lock requires the native fieldset and every answer input effectively disabled", async () => {
+  const fields = (localName, disabled, effective, count = 1) => ({
+    count: async () => count,
+    evaluate: async (read) =>
+      read({
+        localName,
+        disabled,
+        querySelectorAll(selector) {
+          assert.equal(selector, "input");
+          return effective.map((flag) => ({
+            disabled: false,
+            matches(state) {
+              assert.equal(state, ":disabled");
+              return flag;
+            },
+          }));
+        },
+      }),
+  });
+  assert.deepEqual(
+    await verifyQuizReviewLock(
+      fields("fieldset", true, [true, true, true, true]),
+      4,
+    ),
+    { fieldsetDisabled: true, inputs: 4, disabledInputs: 4 },
+  );
+  for (const invalid of [
+    fields("div", true, [true, true, true, true]),
+    fields("fieldset", false, [true, true, true, true]),
+    fields("fieldset", true, [true, true, true, false]),
+    fields("fieldset", true, [true, true, true]),
+    fields("fieldset", true, [true, true, true, true, true]),
+    fields("fieldset", true, [], 0),
+    fields("fieldset", true, [true, true, true, true], 2),
+  ])
+    await assert.rejects(verifyQuizReviewLock(invalid, 4));
+  await assert.rejects(verifyQuizReviewLock(fields("fieldset", true, []), 0));
+});
+
+test("Quiz navigator snapshot waits for real visibility, opacity and native animation state", () => {
+  const inspect = ({
+    mobile = true,
+    stage = "result",
+    portal = mobile,
+    open = mobile && stage === "result",
+    displayed = !mobile || open,
+    opacity = "1",
+    animations = [],
+    missing = false,
+  } = {}) => {
+    const panel = {
+      matches: (selector) => {
+        assert.equal(selector, ":popover-open");
+        return open;
+      },
+      getAnimations: ({ subtree }) => {
+        assert.equal(subtree, true);
+        return animations;
+      },
+    };
+    const navigator = {
+      ...panel,
+      closest(selector) {
+        assert.equal(selector, ".qw-popup .tl-dropdown-panel");
+        return portal ? panel : null;
+      },
+    };
+    const state = runInNewContext(
+      `(${settledQuizNavigator.toString()})(input)`,
+      {
+        input: { mobile, stage },
+        document: { querySelector: () => (missing ? null : navigator) },
+        getComputedStyle: () => ({
+          opacity,
+          display: displayed ? "grid" : "none",
+        }),
+      },
+    );
+    return state && JSON.parse(JSON.stringify(state));
+  };
+  const settled = inspect();
+  assert.deepEqual(settled, {
+    popover: true,
+    open: true,
+    displayed: true,
+    opacity: 1,
+    activeAnimations: 0,
+  });
+  assert.deepEqual(inspect({ stage: "review" }), {
+    ...settled,
+    open: false,
+    displayed: false,
+  });
+  assert.deepEqual(inspect({ mobile: false }), {
+    ...settled,
+    popover: false,
+    open: false,
+  });
+  for (const invalid of [
+    { missing: true },
+    { open: false },
+    { displayed: false },
+    { opacity: "0.85" },
+    { animations: [{ playState: "running" }] },
+    { animations: [{ playState: "paused", pending: true }] },
+    { stage: "review", open: true },
+    { stage: "review", displayed: true },
+    { portal: false },
+    { mobile: false, portal: true },
+  ])
+    assert.equal(inspect(invalid), false);
 });

@@ -16,10 +16,12 @@ import {
 } from "../staticBuildFixture.mjs";
 import { readQuestionBankSource } from "../../../scripts/content/question-bank-source.mjs";
 import {
-  captureTopPage,
+  proof,
+  resetPageTop,
   viewports,
 } from "../../../scripts/content/lesson-quality/preview.mjs";
 import { t } from "../../../src/i18n/messages.ts";
+import { readQuizReviewLock } from "./f01-preview.mjs";
 import {
   buildQuizPreviewSource,
   createPreviewRpc,
@@ -127,6 +129,50 @@ export async function finishQuizCapture(state, captured, releases) {
   state.result = captured && failures.length === 0 ? "PASS" : "FAIL";
 }
 
+export async function verifyQuizReviewLock(fields, expectedInputs) {
+  assert.ok(Number.isInteger(expectedInputs) && expectedInputs > 0);
+  assert.equal(await fields.count(), 1);
+  // FIELDSET is not included in Playwright's isDisabled() element list.
+  // Reuse the native fieldset and inherited input-disabled F01 witness.
+  const lock = await fields.evaluate(readQuizReviewLock);
+  assert.deepEqual(lock, {
+    fieldsetDisabled: true,
+    inputs: expectedInputs,
+    disabledInputs: expectedInputs,
+  });
+  return lock;
+}
+
+// The real mobile navigator opens with a native CSS animation. Wait for
+// genuine final visual state (rather than changing product styles).
+export function settledQuizNavigator({ mobile, stage }) {
+  const navigator = document.querySelector(".quiz-navigator");
+  if (!navigator) return false;
+  const panel = navigator.closest(".qw-popup .tl-dropdown-panel");
+  if (Boolean(panel) !== mobile) return false;
+  const target = panel ?? navigator;
+  const style = getComputedStyle(target);
+  const observed = {
+    popover: Boolean(panel),
+    open: panel?.matches(":popover-open") ?? false,
+    displayed: style.display !== "none",
+    opacity: Number(style.opacity),
+    activeAnimations: target
+      .getAnimations({ subtree: true })
+      .filter(
+        (animation) => animation.pending || animation.playState === "running",
+      ).length,
+  };
+  const expectedOpen = mobile && stage === "result";
+  const expectedVisible = !mobile || expectedOpen;
+  return observed.open === expectedOpen &&
+    observed.displayed === expectedVisible &&
+    observed.activeAnimations === 0 &&
+    (!expectedVisible || observed.opacity === 1)
+    ? observed
+    : false;
+}
+
 async function captureJourney(browser, origin, data, output, state) {
   const { width, height, theme, locale, route } = state;
   const rpc = createPreviewRpc(data);
@@ -162,7 +208,7 @@ async function captureJourney(browser, origin, data, output, state) {
         exact: true,
       });
     const capture = async (stage) => {
-      state.phase = stage;
+      state.phase = stage === "review" ? "review-screenshot" : stage;
       assert.deepEqual(
         violations,
         [],
@@ -179,11 +225,30 @@ async function captureJourney(browser, origin, data, output, state) {
         ),
       );
       const filename = `f02-quiz-${locale}-${width}-${theme}-${stage}.png`;
-      const { fullPage, top } = await captureTopPage(
-        page,
-        join(output, filename),
-      );
-      files.push({ stage, ...fullPage, top });
+      const path = join(output, filename);
+      const top = await resetPageTop(page);
+      let navigatorState;
+      if (stage !== "taking") {
+        state.phase = stage + "-navigator-settle";
+        const settled = await page.waitForFunction(
+          settledQuizNavigator,
+          { mobile: width < 1024, stage },
+          { timeout: 5000 },
+        );
+        try {
+          navigatorState = await settled.jsonValue();
+        } finally {
+          await settled.dispose();
+        }
+      }
+      state.phase = stage + "-screenshot";
+      await page.screenshot({ path, fullPage: true, animations: "disabled" });
+      files.push({
+        stage,
+        ...(await proof(path)),
+        top,
+        ...(navigatorState ? { navigator: navigatorState } : {}),
+      });
     };
     await context.route("**/*", async (intercepted) => {
       const request = intercepted.request();
@@ -278,13 +343,16 @@ async function captureJourney(browser, origin, data, output, state) {
         summary.includes(expectedPercent),
     );
     await capture("result");
+    state.phase = "review-navigation";
     const first = navigator.getByRole("button", {
       name: `${t("quizGoToQuestion", locale)} 1: ${t("quizAnswered", locale)}`,
       exact: true,
     });
     await first.click();
     await heading(0).waitFor();
+    state.phase = "review-feedback-visibility";
     await feedback.waitFor();
+    state.phase = "review-feedback-link";
     const question = data.selections[0];
     const lesson = data.siteLessons[locale].links.find(
       ({ id }) => id === question.lessonId,
@@ -296,21 +364,29 @@ async function captureJourney(browser, origin, data, output, state) {
         .getAttribute("href"),
       lesson.path,
     );
+    state.phase = "review-feedback-text";
     const explanation = (english ?? question).explanation;
     assert.ok(
       (await feedback.locator(".quiz-markdown").innerText()).includes(
         explanation,
       ),
     );
-    assert.ok(await frame.locator(".quiz-options").isDisabled());
+    state.phase = "review-lock";
+    state.reviewLock = await verifyQuizReviewLock(
+      frame.locator(".quiz-options"),
+      question.options.length,
+    );
+    state.phase = "review-incorrect-status";
     assert.equal(
       await frame.locator(".quiz-option[data-feedback=incorrect]").count(),
       1,
     );
+    state.phase = "review-correct-status";
     assert.equal(
       await frame.locator(".quiz-option[data-feedback=correct]").count(),
       question.correctAnswers.length,
     );
+    state.phase = "review-grade-call";
     assert.equal(rpc.calls.grade, 1);
     await capture("review");
     Object.assign(state, {
