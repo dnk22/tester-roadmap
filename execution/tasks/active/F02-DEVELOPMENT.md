@@ -156,6 +156,518 @@ Remaining mandatory evidence gap confirmed by both independent reviewers: 12 Fig
 
 PO selected “Duyệt sửa capture/kiểm thử trong #103” in response to the exact scoped proposal: capture state reset and regression for Figure-bearing full-page screenshots; supplement actual Overview, 320px, real sequential Tab/focus and applicable AX evidence through the existing capture/check tooling. No governance or gate change, no new CI job/workflow, no scope beyond existing test/capture support, no product refactor. Prior independent F02.01 mobile correction and verified CP01–07/source/PDF/limited browser evidence preserved. Reconcile actual dev 0637ca6 and Draft #103 head 030a83ce; no live worker on preflight. Use exact stable Task ID F02-DEVELOPMENT v1.0; resume same content/f02 only, delegate AR05 bounded implementation and independent AR07 verification/AR06 educational actual artifact review, scoped AR08 as applicable. Requested GPT-6.2 Sol Ultra; actual telemetry UNKNOWN. Full CP08/09 and downstream QP/PP remain gated pending actual independent evidence; no F03, Hosted DB/PROD, merge or publication. No repeated identical attempts.
 
+### R4 authorized capture correction and exact independent CP-08/09 evidence
+
+PO approved 09:54 ICT scoped capture/test correction on #103. Resume state verified dev a04fef6 and branch 69b7050; metadata guard 110 Task IDs, zero errors/debt, 6 existing warnings. AR05 F02-CP07-R4-AR05-CAPTURE-01 and independent AR07 F02-CP09-R4-AR07-BASELINE-01 requested Sol Ultra, actual model/effort UNKNOWN; independent baseline froze before producer output SHA ca7a1af05ad74591c33e19282a7a160e901deba4c43902ad70952227db961ec9. Cloud rolled back isolated writes twice; actual exact tree recovery, no fabricated ancestry, no denied adjustment applied. Initial local 3498769 tree 6fb47d72 restored byte-exact at Git object 44bf687; AR07 source RETRY (27df2d18cd7fc87a2b26ee7b0740657891abaeab61b559a92d3d048f0d060e4d), nine invalid proof states accepted. Corrected local 283aad tree 00faed89 reproduced exact f154e5a; AR07 RETRY narrowed duplicate cross-width screenshot binding (87bf92ba35d8888f9fa2bce0f8911cdaf2d6fed1cdaae772357f70199312d80c), prior actual normal isolation of all 16 canonical F02 routes PASS. Final local 3cd0f48 tree 819c2b06, product 6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d, 7 exact scoped paths (capture artifact/browser/cli/preview/routes, existing fixture/unit test); unit350/350, focused25/25, docs53/53, Astro506 files 0 errors/warnings and one old hint, normal154/13499 links, exact 16/16 absent, static fixture PASS_BROWSER_NOT_RUN. Independent AR07 final scoped source PASS positive correct distinct paths despite same bytes, 22/22 invalid proof cases rejected, actual focused25/25. Source receipt e31e04e2389deb79896c2eaff3b61a3c40985fb2afcb52ecff3a74c91bd06e7e. Mít mechanical exact 7 blobs/tree, normal expected-head integration [db04b0e](https://github.com/dnk22/tester-roadmap/commit/db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089); 3 equivalent remote commit objects now reachable on branch, no governance, dependency, workflow, F02 learner source or product CSS changes. No self-review.
+
+Exact [Website CI 51499548712](https://github.com/dnk22/tester-roadmap/actions/runs/51499548712), job159154531773 steps1–22 PASS (actual Chromium fixture BROWSER_AND_MACHINE_PIPELINE_PASS); step23 CP-QG10 FAIL solely missing bound independent review receipts for 7 units, steps24–25 success. [Database CI 51499548692](https://github.com/dnk22/tester-roadmap/actions/runs/51499548692) all four jobs SUCCESS. [Actual artifact 17732668514](https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514) 27,088,528 B SHA256 6f0449a2d363bd4ab69d5ad846cd6465dc4db486733fc4008e373c8f0069cc2d; manifest 783b5e7ec50db6da235d5605810ef1d544650e505f763b838f13ab420551f1cd, source db04b0e/synthetic 4d8b6cfc7aeb280945e5d88d1bcfff0ccce472c9 same tree/product. Actual machine 28/28 original contexts, 14/14 narrow, 4/4 Overview, 60/60 reveal, 7/7 PDF; 166/166 bound files independently verified (115 F02 plus 51 fixture, 168 unique archive entries). AR07 actual CP09 technical/visual scoped PASS, receipt c671781568284fa2c96a02433a0fbc6087ee9d873ede8307e4f2c2f95f4ede76, fragment hash 64a3339a173030701fe8836e8e28ef5f1fc2d6acd799c4819136228052f47eb0. 12 Figure full captures corrected top, 16 unchanged full pages, 60 reveal bytes unchanged. Actual 14 narrow focus/AX: native 12–19 Tabs from fresh state, visible orange 2px outline, next/Shift+Tab return, Enter/Space retains focus, closed/open/reclosed feedback AX zero/nonempty/zero, siblings unchanged, 320 doc width, body288/card286; .01 both locale time headers 14:37 & 14:38 one Range rect intact. Actual 4 Overview 7 ordered links, VI fallback/en shell, noindex/Draft, full page. Actual 7 PDF/14 A4 page pixels/text exact to R3, 131 normalized annotations identical, binary PDF hashes differ from date metadata, resource unchanged. Not physical hardware or screen-reader speech.
+
+Separate fresh F02-CP08-R4-AR06-01 blind independent baseline SHA57b511e172d449181bf1207e4fff1b55e659c9297e5efe6725c436877d1bb1fd, actual receipt 18,368B SHA7a24c96d25a8ebb0c338594ca8d9027a928e4da53c7df66962d0f4af1bd3c33c; verified 115/115 bound F02 files and 14/14 source/Summary digests independently, actual 28 defaults+60 reveals+14 focus+2 .01 width captures+4 Overview and 7 PDF all 14 pages. Scoped educational CP08 PASS all seven 99/97/100/99/99/100/100, all 22 KU/10 LO and 8 densities reviewed; .02 mobile TDD/header wrap and useful slim PDF p2 nonmaterial, .05 narrow Lượt wrap nonmaterial. No withheld required feedback, no material issue; actual independent density rationale bound below. Both reviewers nonauthors, separate contexts, actual model/effort UNKNOWN. CP-03/04/05/06 historical independent evidence is retained by immutable references and actual scoped verdicts in earlier sections; AR06 current corroborated historical applicability, no self attestation. Current exact per-unit receipts mechanically bind actual reviewer observations and source/product/routes/PDF/diagnostic IDs. CP08/09 independent PASS for CP-only scope; **full machine/CP handoff pending exact record-bound CI**, full module MP/QP/PP/combined QA/final AR08/PO acceptance remain separately gated. No F03/merge/publication/Hosted DB/PROD. Existing schedule overlap skipped, cadence unchanged.
+
+```lesson-quality
+{
+  "unit": "foundation-f02-confirmation-regression-smoke-sanity:vi",
+  "mode": "lesson",
+  "source": "8eae48997b15d44cec3f604dff0eb4227df33b67276678c3c1ab00adc704d426",
+  "summary": "b9dd849a01b5e3679efe4f54846ffeaf507eb32f728d21871a8245116d6cb1a1",
+  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
+  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "rendered": {
+    "/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/": "8f3f467e3c3b9432f8bba5a3b84d11223663fea4e4806e437f9c22f385d95d88",
+    "/en/learn/foundation/testing-in-sdlc/confirmation-regression-smoke-sanity/": "8f3f467e3c3b9432f8bba5a3b84d11223663fea4e4806e437f9c22f385d95d88"
+  },
+  "reviews": {
+    "CP-03": {
+      "reviewer": "F02-CP03-R1-AR06-05",
+      "result": "PASS",
+      "observation": "Confirmation vs regression and evidence uncertainty mapped to comparable D40/D41 witnesses. Actual independent R1 CP03 receipt 0cfd8fd4… pinned 652d4477."
+    },
+    "CP-04": {
+      "reviewer": "F02-CP04-R1-AR06-A-REVIEW",
+      "result": "PASS",
+      "observation": "R1 neutral opener prevents answer leak, 360k vs fee 25k only computed at prompt, .06 100. Actual independent CP04 checkpoint aaf1bc78, applicable retained/corrected teaching and Summary."
+    },
+    "CP-05": {
+      "reviewer": "F02-CP05-R0-AR06-06",
+      "result": "PASS",
+      "observation": "Native controls and 360/288 diagram rerasterization pixel-identical, fee/cost witness separation. Actual independent design PASS documented at CP05 9e10d283 and Task Record."
+    },
+    "CP-06": {
+      "reviewer": "AR07-02",
+      "result": "PASS",
+      "observation": "Independent source-feasibility PASS on actual AR04+AR05 collaboration, 15 unique native controls and 3 actual SVG safety/visual witnesses, no component gap/dependency; exact prior CP06 final message receipt 4efb406a… (no durable file), actual source/asset handoff unchanged."
+    },
+    "CP-08": {
+      "reviewer": "F02-CP08-R4-AR06-01",
+      "result": "PASS",
+      "observation": "100/100, KU06A–C FL2.2.3; D40 400k fee0 vs D41 360k fee25k, total385k vs360k, comparable fixture and novelty unknown without prior witness; actual corrected Figure, smoke/sanity contextual, two PDF pages preserve numeric evidence and limits. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "observation": "F02.06 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 8/8 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 1585/2853→0, focus 12 Tab, AX closed/open/reclosed 0/20/0 feedback items; en 1440/390 pre-scroll 1612/2880→0, focus 12 Tab, AX closed/open/reclosed 0/20/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. Four corrected Figure full pages now at top: VI 1585/2853, EN 1612/2880; before/after D40/D41 400000→360000 item cost, 0→25000 delivery; flow labels, caption, evidence table and two disclosures unobscured. Currency suffix may wrap at 320, numeric amount remains intact. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "observation": "Actual VI v1 foundation-f02-confirmation-regression-smoke-sanity-vi-0.pdf downloaded by CI, matched exact Summary resource hash f4a75ab6df1ebda6bde10b108c8713a4137b2a421f277f4b2aa807fdf7981767. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
+    "sha256": "faa9fd2334480d86ba9feae2db96cfd1544b1b57dfdd6563b23e1f6ee37f8c33"
+  },
+  "density": {},
+  "producers": [
+    "F02-CP03-R0-AR02-01",
+    "AR02-02",
+    "AR03-C",
+    "AR03-C06",
+    "AR04-A",
+    "AR05-D",
+    "AR05-D06",
+    "F02-CP06-R0-AR05-ASSIST-A",
+    "F02-CP07-R4-AR05-CAPTURE-01"
+  ]
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f02-maintenance-testing:vi",
+  "mode": "lesson",
+  "source": "ef3393f7e953a13c4d7d4ef61dd37b32ace7128f0e00a1cab1d655514ed6961c",
+  "summary": "29d97e645a3ef0d55f24a6fcfab8d87e75a7046eb981a0fa02824d74be54bc98",
+  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
+  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "rendered": {
+    "/learn/foundation/testing-in-sdlc/maintenance-testing/": "18418b0620f45997e4ebe8d7f0d81d1983985eeacfc142562d95bf84e569d54a",
+    "/en/learn/foundation/testing-in-sdlc/maintenance-testing/": "18418b0620f45997e4ebe8d7f0d81d1983985eeacfc142562d95bf84e569d54a"
+  },
+  "reviews": {
+    "CP-03": {
+      "reviewer": "F02-CP03-R1-AR06-05",
+      "result": "PASS",
+      "observation": "Trigger, scope/risk and migration/retirement outcomes mapped with O-701/O-702. Actual independent R1 CP03 receipt 0cfd8fd4… pinned 652d4477."
+    },
+    "CP-04": {
+      "reviewer": "F02-CP04-R0-AR06-A-REVIEW",
+      "result": "PASS",
+      "observation": "Post-update maintenance records and evidence scope .07 98; exact adopted teaching/Summary retained. Actual independent CP04 checkpoint aaf1bc78, applicable retained/corrected teaching and Summary."
+    },
+    "CP-05": {
+      "reviewer": "F02-CP05-R0-AR06-06",
+      "result": "PASS",
+      "observation": "Native controls and 360/288 maintenance diagram actual pixel match, trace branches and readable captions. Actual independent design PASS documented at CP05 9e10d283 and Task Record."
+    },
+    "CP-06": {
+      "reviewer": "AR07-02",
+      "result": "PASS",
+      "observation": "Independent source-feasibility PASS on actual AR04+AR05 collaboration, 15 unique native controls and 3 actual SVG safety/visual witnesses, no component gap/dependency; exact prior CP06 final message receipt 4efb406a… (no durable file), actual source/asset handoff unchanged."
+    },
+    "CP-08": {
+      "reviewer": "F02-CP08-R4-AR06-01",
+      "result": "PASS",
+      "observation": "100/100, KU07A–C FL2.3.1; trigger vs objective, risk/system size/change size, O-701 one ledger posting420k vs duplicate acceptance, O-702 420k−90k=330k and matching original ID, unmatched 12 lines fail readback, archive retrieval; corrected Figure and both actual PDF pages. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "observation": "F02.07 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 8/8 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 2105/3919→0, focus 13 Tab, AX closed/open/reclosed 0/12/0 feedback items; en 1440/390 pre-scroll 2132/3946→0, focus 13 Tab, AX closed/open/reclosed 0/12/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. Four corrected Figure full pages now at top: VI 2105/3919, EN 2132/3946; O-701/O-702 diagram branches, caption, 420000/90000 evidence tables and two disclosures unobscured. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "observation": "Actual VI v1 foundation-f02-maintenance-testing-vi-0.pdf downloaded by CI, matched exact Summary resource hash d4002837c84aed3211968129fd156cdab2e3d68d2c736246ad8fb4dadf0114c3. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
+    "sha256": "bac50a243eaf106cb9a4e04df71d22dc3860ea589090163a3c628306cbb539f3"
+  },
+  "density": {},
+  "producers": [
+    "F02-CP03-R0-AR02-01",
+    "AR02-02",
+    "AR03-C",
+    "AR04-A",
+    "AR05-D",
+    "F02-CP06-R0-AR05-ASSIST-A",
+    "F02-CP07-R4-AR05-CAPTURE-01"
+  ]
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f02-shift-left-test-first-approaches:vi",
+  "mode": "lesson",
+  "source": "aeccda7ae2c3c2baee6b00405fe851c5442b6aa2b8f1a94f8728ab83fd36f16c",
+  "summary": "78a1de824fae6aa40131826c31f018209600e54163898ce3cebee0b4e6e9c745",
+  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
+  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "rendered": {
+    "/learn/foundation/testing-in-sdlc/shift-left-test-first-approaches/": "e0e81c48fcc1f5531a2382d49d123daf09d679d91be656391bcaee682b0236c9",
+    "/en/learn/foundation/testing-in-sdlc/shift-left-test-first-approaches/": "e0e81c48fcc1f5531a2382d49d123daf09d679d91be656391bcaee682b0236c9"
+  },
+  "reviews": {
+    "CP-03": {
+      "reviewer": "F02-CP03-R1-AR06-05",
+      "result": "PASS",
+      "observation": "Independent 10 LO/22 KU plan; shift-left and test-first distinctions with cutoff-based worked comparison and no premature answer. Actual independent R1 CP03 receipt 0cfd8fd4… pinned 652d4477."
+    },
+    "CP-04": {
+      "reviewer": "F02-CP04-R0-AR06-A-REVIEW",
+      "result": "PASS",
+      "observation": "Test-first methods and rule/collaboration distinction independently verified, .02 99 and Summary retained. Actual independent CP04 checkpoint aaf1bc78, applicable retained/corrected teaching and Summary."
+    },
+    "CP-05": {
+      "reviewer": "F02-CP05-R0-AR06-06",
+      "result": "PASS",
+      "observation": "Boundary inputs and collaboration representation, one native reveal and meaningful source. Actual independent design PASS documented at CP05 9e10d283 and Task Record."
+    },
+    "CP-06": {
+      "reviewer": "AR07-02",
+      "result": "PASS",
+      "observation": "Independent source-feasibility PASS on actual AR04+AR05 collaboration, 15 unique native controls and 3 actual SVG safety/visual witnesses, no component gap/dependency; exact prior CP06 final message receipt 4efb406a… (no durable file), actual source/asset handoff unchanged."
+    },
+    "CP-08": {
+      "reviewer": "F02-CP08-R4-AR06-01",
+      "result": "PASS",
+      "observation": "97/100, KU02A–C FL2.1.3/5; O-272 7×24h June 3 10:00 to June 10 10:00 and +1 minute, RED wrong behavior vs missing environment, TDD/ATDD/BDD and later integration distinct; PDF two necessary pages, GWT and later-test limitations. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak. Actual 320px compact-table TDD/header wrap costs one component point; surrounding prose/headings reinforce names, no ambiguous outcome; PDF p2 slim but useful."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "observation": "F02.02 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 4/4 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 0/0→0, focus 16 Tab, AX closed/open/reclosed 0/4/0 feedback items; en 1440/390 pre-scroll 0/0→0, focus 16 Tab, AX closed/open/reclosed 0/4/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. The 354-unit ATDD/BDD prose run is spaced with distinct paragraphs, actor list, and Given/When/Then list; concrete date and cutoff evidence readable. Minor TDD/ATDD and Cách làm wrapping in narrow table header/label, no loss of identity because nearby definitions and table cells are intact. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "observation": "Actual VI v1 foundation-f02-shift-left-test-first-approaches-vi-0.pdf downloaded by CI, matched exact Summary resource hash 47b196a36b682992c93bdf126a0836cdf5d21fe6c1f79f21135ccda18f94cb87. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
+    "sha256": "614a5da491cbb7e91fb28df6bf8d5d182d6f0d3b9b42d730b478536a55dfd0d7"
+  },
+  "density": {
+    "62ab08a30902d0a2e3cbca60c0a802750ae0e043b8eda0ce79d2ba0e389d329e": {
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "result": "PASS",
+      "observation": "/learn/foundation/testing-in-sdlc/shift-left-test-first-approaches/ khi-cần-cùng-thống-nhất-điều-phải-xây line 111 (354): Actual ATDD/BDD section is six separated paragraphs and two meaningful lists (actor roles and Given/When/Then); 354 units, dates and cutoff result remain legible; four full-page views byte-identical to R3.",
+      "rationale": "The two distinct team approaches use the same O-272 rule and concrete cutoff, so preserve that worked comparison; paragraphs and lists already provide semantic reading breaks."
+    },
+    "0e71215fbcadda3b30bae930a4dd2fa01f8fc78de0dd95cfe09d410d142c363a": {
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "result": "PASS",
+      "observation": "/en/learn/foundation/testing-in-sdlc/shift-left-test-first-approaches/ khi-cần-cùng-thống-nhất-điều-phải-xây line 111 (354): Actual ATDD/BDD section is six separated paragraphs and two meaningful lists (actor roles and Given/When/Then); 354 units, dates and cutoff result remain legible; four full-page views byte-identical to R3.",
+      "rationale": "The two distinct team approaches use the same O-272 rule and concrete cutoff, so preserve that worked comparison; paragraphs and lists already provide semantic reading breaks."
+    }
+  },
+  "producers": [
+    "F02-CP03-R0-AR02-01",
+    "AR02-02",
+    "AR03-A",
+    "AR04-A",
+    "AR05-A",
+    "F02-CP06-R0-AR05-ASSIST-A",
+    "F02-CP07-R4-AR05-CAPTURE-01"
+  ]
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f02-test-levels:vi",
+  "mode": "lesson",
+  "source": "61d04a3c7d882f18048983113fe49a7be43c3c7dc846f5f49738f4442489960d",
+  "summary": "78b09c2779a42b2bccb8e11b6ea83334ec8b96ae351095eb2457c7194bac6516",
+  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
+  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "rendered": {
+    "/learn/foundation/testing-in-sdlc/test-levels/": "335a12e9edeee8b1fdb5c42580ec3dbbc3abcad488dee688d24b258d0a4e0475",
+    "/en/learn/foundation/testing-in-sdlc/test-levels/": "335a12e9edeee8b1fdb5c42580ec3dbbc3abcad488dee688d24b258d0a4e0475"
+  },
+  "reviews": {
+    "CP-03": {
+      "reviewer": "F02-CP03-R1-AR06-05",
+      "result": "PASS",
+      "observation": "Five levels arranged by objectives/bases with SUT boundary and distinct acceptance cases. Actual independent R1 CP03 receipt 0cfd8fd4… pinned 652d4477."
+    },
+    "CP-04": {
+      "reviewer": "F02-CP04-R1-AR06-B-REVIEW",
+      "result": "PASS",
+      "observation": "R1 distinct four acceptance purposes, separated label cases and alpha/beta correction retained, .04 99. Actual independent CP04 checkpoint aaf1bc78, applicable retained/corrected teaching and Summary."
+    },
+    "CP-05": {
+      "reviewer": "F02-CP05-BL-AR06-C",
+      "result": "PASS",
+      "observation": "Actual 360×492 and 288×394 SVG reraster checks, four acceptance cues and native controls. Actual independent design PASS documented at CP05 9e10d283 and Task Record."
+    },
+    "CP-06": {
+      "reviewer": "AR07-02",
+      "result": "PASS",
+      "observation": "Independent source-feasibility PASS on actual AR04+AR05 collaboration, 15 unique native controls and 3 actual SVG safety/visual witnesses, no component gap/dependency; exact prior CP06 final message receipt 4efb406a… (no durable file), actual source/asset handoff unchanged."
+    },
+    "CP-08": {
+      "reviewer": "F02-CP08-R4-AR06-01",
+      "result": "PASS",
+      "observation": "99/100, KU04A–D FL2.2.1; actual corrected readable boundary Figure, external PayLab/SUT, five levels and four distinct acceptance bases, alpha vs beta external participants/environment; two PDF pages headed continuation no lost relationship. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "observation": "F02.04 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 12/12 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 712/1393→0, focus 19 Tab, AX closed/open/reclosed 0/7/0 feedback items; en 1440/390 pre-scroll 739/1420→0, focus 19 Tab, AX closed/open/reclosed 0/7/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. All four corrected Figure full pages now at top: scroll witnesses VI 712/1393, EN 739/1420; Shop/PayLab boundary diagram, labels, caption, all five level sections, three disclosures and bottom content visually unobscured. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "observation": "Actual VI v1 foundation-f02-test-levels-vi-0.pdf downloaded by CI, matched exact Summary resource hash ea4a87f15a358e0b3a4b4c6e29695a1b35b037678bd120f8db3cf087b3112a18. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
+    "sha256": "acc3ba5f93429b19df27e43a08675439856540efdf9693da1d7b8eb88e162e82"
+  },
+  "density": {},
+  "producers": [
+    "F02-CP03-R0-AR02-01",
+    "AR02-02",
+    "AR03-B",
+    "AR03-B34",
+    "AR04-C",
+    "AR05-B",
+    "AR05-ASSIST-C",
+    "F02-CP07-R4-AR05-CAPTURE-01"
+  ]
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f02-test-types-testing-scope:vi",
+  "mode": "lesson",
+  "source": "0768f9dee02ce3b15863d200074ff09b63600946de64f55c20c48f7a2dd530cd",
+  "summary": "dca444020074624dbfbc84e95f192998d2af760fb79e6dea9569b7200051db5d",
+  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
+  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "rendered": {
+    "/learn/foundation/testing-in-sdlc/test-types-testing-scope/": "0b28f7e6353dcbf4d0c6d12fb40852e9fd89cd7d5f4de8af9879111852ebab25",
+    "/en/learn/foundation/testing-in-sdlc/test-types-testing-scope/": "0b28f7e6353dcbf4d0c6d12fb40852e9fd89cd7d5f4de8af9879111852ebab25"
+  },
+  "reviews": {
+    "CP-03": {
+      "reviewer": "F02-CP03-R1-AR06-05",
+      "result": "PASS",
+      "observation": "R1 basis teaching before second AL05 probe, first decision preserved. Actual independent R1 CP03 receipt 0cfd8fd4… pinned 652d4477."
+    },
+    "CP-04": {
+      "reviewer": "F02-CP04-R0-AR06-B",
+      "result": "PASS",
+      "observation": "R0 multi-label scope/basis verified .05 99; R1 retained exact .05 and Summary. Actual independent CP04 checkpoint aaf1bc78, applicable retained/corrected teaching and Summary."
+    },
+    "CP-05": {
+      "reviewer": "F02-CP05-R0-AR06-06",
+      "result": "PASS",
+      "observation": "Neutral A/B plus same-ID route design, moved answer-bearing Web cue to reveal; Summary unchanged. Actual independent design PASS documented at CP05 9e10d283 and Task Record."
+    },
+    "CP-06": {
+      "reviewer": "AR07-02",
+      "result": "PASS",
+      "observation": "Independent source-feasibility PASS on actual AR04+AR05 collaboration, 15 unique native controls and 3 actual SVG safety/visual witnesses, no component gap/dependency; exact prior CP06 final message receipt 4efb406a… (no durable file), actual source/asset handoff unchanged."
+    },
+    "CP-08": {
+      "reviewer": "F02-CP08-R4-AR06-01",
+      "result": "PASS",
+      "observation": "99/100, KU05A–C FL2.2.2; 5 stored vs 1.6s > 1.2, different bases with system/purpose/run held constant, correlated same ID boundary and negative can pass; actual PDF threshold/observations; narrow Lượt wrap nonmaterial. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "observation": "F02.05 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 12/12 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 0/0→0, focus 12 Tab, AX closed/open/reclosed 0/7/0 feedback items; en 1440/390 pre-scroll 0/0→0, focus 12 Tab, AX closed/open/reclosed 0/7/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. S-10 timing table, distinguish functional/quality, black-box/white-box A/B comparison and E2E linked-ID list, three native disclosures intact; minor Lượt header wrap retained with row data clearly readable. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "observation": "Actual VI v1 foundation-f02-test-types-testing-scope-vi-0.pdf downloaded by CI, matched exact Summary resource hash 2346191b88ca56195305932c21bb5d0b94fa8b69719521c33682653fcf2a9240. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
+    "sha256": "1e4402d25a2e99a7de3eb291d217dbe01dcc6a1c07b2e2228e694923ab2cb167"
+  },
+  "density": {
+    "47dfe33f107db50246bc9e4f6731cbb459b195def75f575ea25e06621f8471c1": {
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "result": "PASS",
+      "observation": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/ cùng-thao-tác-khác-cơ-sở-chọn-ca line 102 (293): Actual 293-unit black-box/white-box section has separate bold basis terms, short transition paragraphs and following neutral A/B card comparison; visually no clipped text; four views byte-identical to R3.",
+      "rationale": "Keep the contrasting sources of test selection adjacent before the A/B probe; arbitrary splits would break the conceptual comparison; current separation is meaningful."
+    },
+    "401ee30d6f946aaae174d56d0ecea7a5d01802e857cd406f3503f6f160180c79": {
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "result": "PASS",
+      "observation": "/learn/foundation/testing-in-sdlc/test-types-testing-scope/ theo-hết-hành-trình-không-có-nghĩa-thử-hết-mọi-đường line 142 (267): Actual 267-unit E2E section has visually distinct three linked-ID numbered steps, separate boundaries in subsequent short paragraphs, bold Happy path and Negative testing cues; all four views exact R3.",
+      "rationale": "The continuation explains scope and limitations of the same linked-ID example; the ordered steps and paragraph boundaries already break density without weakening the scenario."
+    },
+    "0537eba3a173871b33f34c3ef3f72691d8e5e7aa6a616b18f360d82eb0b5bc97": {
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "result": "PASS",
+      "observation": "/en/learn/foundation/testing-in-sdlc/test-types-testing-scope/ cùng-thao-tác-khác-cơ-sở-chọn-ca line 102 (293): Actual 293-unit black-box/white-box section has separate bold basis terms, short transition paragraphs and following neutral A/B card comparison; visually no clipped text; four views byte-identical to R3.",
+      "rationale": "Keep the contrasting sources of test selection adjacent before the A/B probe; arbitrary splits would break the conceptual comparison; current separation is meaningful."
+    },
+    "a98a338b43eb5e93f49a41dd1f3aa488ad62fd39b3cbe2e1b8dd3efb7910ea08": {
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "result": "PASS",
+      "observation": "/en/learn/foundation/testing-in-sdlc/test-types-testing-scope/ theo-hết-hành-trình-không-có-nghĩa-thử-hết-mọi-đường line 142 (267): Actual 267-unit E2E section has visually distinct three linked-ID numbered steps, separate boundaries in subsequent short paragraphs, bold Happy path and Negative testing cues; all four views exact R3.",
+      "rationale": "The continuation explains scope and limitations of the same linked-ID example; the ordered steps and paragraph boundaries already break density without weakening the scenario."
+    }
+  },
+  "producers": [
+    "F02-CP03-R0-AR02-01",
+    "AR02-02",
+    "AR03-B",
+    "AR04-B",
+    "AR05-C",
+    "F02-CP06-R0-AR05-ASSIST-A",
+    "F02-CP07-R4-AR05-CAPTURE-01"
+  ]
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f02-testing-in-devops-continuous-delivery:vi",
+  "mode": "lesson",
+  "source": "bd2dd236d7e09e33ffa69e887efbfc9c96a5d8ce6f37d0b68b1e3e9ea6c1d03b",
+  "summary": "507b1dc52c99f6288c6f894474bd68dbc25c4b30d6065f96320493fea7f11cb7",
+  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
+  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "rendered": {
+    "/learn/foundation/testing-in-sdlc/testing-in-devops-continuous-delivery/": "2d366cf28b2e37fce063e1a338ece2bb4e728041761f60c98b1f6b3f8d810f7c",
+    "/en/learn/foundation/testing-in-sdlc/testing-in-devops-continuous-delivery/": "2d366cf28b2e37fce063e1a338ece2bb4e728041761f60c98b1f6b3f8d810f7c"
+  },
+  "reviews": {
+    "CP-03": {
+      "reviewer": "F02-CP03-R1-AR06-05",
+      "result": "PASS",
+      "observation": "R1 corrected separate manual PROD deployment decision vs feature activation; scope and feedback checked. Actual independent R1 CP03 receipt 0cfd8fd4… pinned 652d4477."
+    },
+    "CP-04": {
+      "reviewer": "F02-CP04-R1-AR06-B-REVIEW",
+      "result": "PASS",
+      "observation": "R1 K2 PROD deploy vs activation transfer probe restored, .03 99; Summary exact unchanged. Actual independent CP04 checkpoint aaf1bc78, applicable retained/corrected teaching and Summary."
+    },
+    "CP-05": {
+      "reviewer": "F02-CP05-BL-AR06-C",
+      "result": "PASS",
+      "observation": "Native gate/retrospective tables and three controls aligned to same planned cases. Actual independent design PASS documented at CP05 9e10d283 and Task Record."
+    },
+    "CP-06": {
+      "reviewer": "AR07-02",
+      "result": "PASS",
+      "observation": "Independent source-feasibility PASS on actual AR04+AR05 collaboration, 15 unique native controls and 3 actual SVG safety/visual witnesses, no component gap/dependency; exact prior CP06 final message receipt 4efb406a… (no durable file), actual source/asset handoff unchanged."
+    },
+    "CP-08": {
+      "reviewer": "F02-CP08-R4-AR06-01",
+      "result": "PASS",
+      "observation": "100/100, KU03A–C FL2.1.4/6; same automated TEST but different PROD deployment, activation manual; Q-52 12/12 small mocks, integration NOT_RUN; comparable retrospective owner/trial/time/metric; actual PDF P-203 5s fails integration, P-204 3s scoped, retrospective 2/5 not proof. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "observation": "F02.03 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 12/12 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 0/0→0, focus 15 Tab, AX closed/open/reclosed 0/2/0 feedback items; en 1440/390 pre-scroll 0/0→0, focus 15 Tab, AX closed/open/reclosed 0/2/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. Deployment/release evidence, P-203/P-204 table and gate, two additional native disclosures and retrospective material preserved; actual screenshots byte-identical to R3. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "observation": "Actual VI v1 foundation-f02-testing-in-devops-continuous-delivery-vi-0.pdf downloaded by CI, matched exact Summary resource hash d0a640151625066580bdf6f7978f73e97aa2559992c46692dd74518a68448f0f. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
+    "sha256": "31c387ec2453077174fdf880bfe5b9053e27fb712116159423ee6118b67e7862"
+  },
+  "density": {},
+  "producers": [
+    "F02-CP03-R0-AR02-01",
+    "AR02-02",
+    "AR03-B",
+    "AR03-B34",
+    "AR04-C",
+    "AR05-B",
+    "AR05-ASSIST-C",
+    "F02-CP07-R4-AR05-CAPTURE-01"
+  ]
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f02-testing-in-the-sdlc:vi",
+  "mode": "lesson",
+  "source": "183b531a997b9cb62a636ea3094ddfe3eaae67e099a6a24350a76a7d6a6f281a",
+  "summary": "42e62fc92a5bc4d2fbe9aaff9ba51a3bd10abfcbc9f5f5b5014b70409f776ddb",
+  "candidate": "db04b0e82ea5fc0b4087e7f1e7ab36d3dd3ca089",
+  "product": "6d8120a625ac2d5c52f2d49b3dfaaa7a6811f33b27224bbe2ac4acd67872d40d",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51499548712/artifacts/17732668514",
+  "rendered": {
+    "/learn/foundation/testing-in-sdlc/testing-in-the-sdlc/": "da1fd6b8d787b33b74baecba585d225b4ea15ac71a2944ea2949eab7008df27f",
+    "/en/learn/foundation/testing-in-sdlc/testing-in-the-sdlc/": "da1fd6b8d787b33b74baecba585d225b4ea15ac71a2944ea2949eab7008df27f"
+  },
+  "reviews": {
+    "CP-03": {
+      "reviewer": "F02-CP03-R1-AR06-05",
+      "result": "PASS",
+      "observation": "Five decisions anchored EC-01 and two rhythms; static/dynamic evidence and context-specific SDLC progression. Actual independent R1 CP03 receipt 0cfd8fd4… pinned 652d4477."
+    },
+    "CP-04": {
+      "reviewer": "F02-CP04-R0-AR06-A-REVIEW",
+      "result": "PASS",
+      "observation": "Static/dynamic and missing actual witness independently reviewed; .01 99 and Summary stand-alone. Actual independent CP04 checkpoint aaf1bc78, applicable retained/corrected teaching and Summary."
+    },
+    "CP-05": {
+      "reviewer": "F02-CP05-R0-AR06-06",
+      "result": "PASS",
+      "observation": "Native disclosure held until reveal and timings, no premature clue; meaningful tables/lists. Actual independent design PASS documented at CP05 9e10d283 and Task Record."
+    },
+    "CP-06": {
+      "reviewer": "AR07-02",
+      "result": "PASS",
+      "observation": "Independent source-feasibility PASS on actual AR04+AR05 collaboration, 15 unique native controls and 3 actual SVG safety/visual witnesses, no component gap/dependency; exact prior CP06 final message receipt 4efb406a… (no durable file), actual source/asset handoff unchanged."
+    },
+    "CP-08": {
+      "reviewer": "F02-CP08-R4-AR06-01",
+      "result": "PASS",
+      "observation": "99/100, KU01A–C, FL2.1.1/2; static no-run vs executable and two rhythms, 14:37 actual absent / 14:38 expected block+inventory 1 vs T31 allowed+0, five decisions; actual .01 320/390/1440 reveal preserves meaning; PDF both rows and stand-alone recall. Independent actual R4 artifact 17732668514, VI teaching in VI/EN shell, no material educational finding or disclosure answer leak."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "observation": "F02.01 actual independent CP09 R4 from Website CI 51499548712 artifact 17732668514, verified source/render and 4/4 1440-light/390-dark actual default full pages, 4/4 actual native revealed interaction states and two 320-dark contexts across VI and EN-shell/VI-fallback. vi 1440/390 pre-scroll 0/0→0, focus 12 Tab, AX closed/open/reclosed 0/18/0 feedback items; en 1440/390 pre-scroll 0/0→0, focus 12 Tab, AX closed/open/reclosed 0/18/0 feedback items. Orange 2px visible unobscured native focus, actual Enter/Space keeps focus, Tab/Shift+Tab local return, siblings unchanged. No page/body/card overflow; PDF fallback resource v1 matched. 14:37 and 14:38 both real 320 headers one rectangle x=34–79 and 34–80, both locale fallback runs; full reveal visually intact and correct expected/observed/unknown distinctions; 390/1440 captures identical R3. Derived from actual CI Chromium evidence and independent inspection, not native device/Safari or screen-reader speech."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "observation": "Actual VI v1 foundation-f02-testing-in-the-sdlc-vi-0.pdf downloaded by CI, matched exact Summary resource hash 6fe7a04611bd66d2573a57bba4599654ce89679a0f8274883fa51560c086140a. Independently rendered both A4 595.28×841.89pt pages at 100dpi, visually examined, pixel identical to authorized R3 both pages; extracted layout text identical and normalized link URI/action/rect annotations unchanged. Correct title/header/footer/page numbering and no new clipping, blank glyph, lost table cell, reference-only extra page or overflow; accepted historical pagination preserved.",
+    "sha256": "2af4810ad662197fc5fd3c7c0adfaea42dad59be8c12e658a8c5720c9df3f024"
+  },
+  "density": {
+    "9810341f9d71fc345d2454c1071ae8d8bfd871b3a4486055d12c1e50c1ef296a": {
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "result": "PASS",
+      "observation": "/learn/foundation/testing-in-sdlc/testing-in-the-sdlc/ năm-quyết-định-đổi-theo-nhịp line 88 (438): Five visually distinct numbered question-led decisions, white space, bold question anchors, separate alternatives in decision 4; R4 mobile page inspected, all four default view bytes equal independently inspected R3; no wall or clipping.",
+      "rationale": "Keep the necessary EC-01 scenario decision sequence together; splitting by arbitrary length would separate rule version, action, scope and timing evidence from each question. No blanket threshold waiver."
+    },
+    "7f629496af2a35ea689c1f96c6b2d7c4e6ed86c3a8feb3f9c5914d42b938a6a4": {
+      "reviewer": "F02-CP09-R4-AR07-BASELINE-01",
+      "result": "PASS",
+      "observation": "/en/learn/foundation/testing-in-sdlc/testing-in-the-sdlc/ năm-quyết-định-đổi-theo-nhịp line 88 (438): Five visually distinct numbered question-led decisions, white space, bold question anchors, separate alternatives in decision 4; R4 mobile page inspected, all four default view bytes equal independently inspected R3; no wall or clipping.",
+      "rationale": "Keep the necessary EC-01 scenario decision sequence together; splitting by arbitrary length would separate rule version, action, scope and timing evidence from each question. No blanket threshold waiver."
+    }
+  },
+  "producers": [
+    "F02-CP03-R0-AR02-01",
+    "AR02-02",
+    "AR03-A",
+    "AR04-A",
+    "AR05-A",
+    "AR05-A01",
+    "F02-CP06-R0-AR05-ASSIST-A",
+    "F02-CP07-R4-AR05-CAPTURE-01"
+  ]
+}
+```
+
 ## Module Execution Report
 
 Live execution ledger (22:01 ICT): first actual children launched and confirmed running after claim `a083bf8b15aca912dcfe58101abc0de78a9ca70c`. Requested GPT-6.2 Sol Ultra, actual model/effort UNKNOWN (runtime telemetry unavailable), no fallback yet. Peak observed 2. F02-CP01-R0-AR01-01 (CP-01 rules/component readiness, read-only scoped pinned repo, no CP-02 until gate); F02-CP02-BL-AR06-01 (independent baseline, fork-free, blueprint and canonical source only, no producer output, read-only except owned scratch). Both fork-free isolated role contexts, child remote writes prohibited. Mít performs mechanical claim/branch/receipt checks, no substantive authorship/review. CP-02 producer handoff withheld until CP-01 actual gate and independent baseline preparation. QP/PP pending verified CP handoff. Exact candidate CI, MP, AR-08 product and execution audit NOT_RUN at this point. Initial claim tree locally guard verified 110 IDs, no errors/debt, six existing warnings; remote tree identical. Local Git push unavailable (no CLI credentials); authorized Git connector expected-head nonforce ref update succeeded, branch created from same claim. No hosted mutation/F03/PROD.
