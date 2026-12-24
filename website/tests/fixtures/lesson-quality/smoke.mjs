@@ -311,6 +311,7 @@ version: 1
         const prefix = shellLocale === "en" ? "/en" : "";
         return {
           id: "stable-draft-preview",
+          status: "draft",
           path: prefix + draftOverview,
           title: "Chương kiểm tra bản nháp",
           locale: "vi",

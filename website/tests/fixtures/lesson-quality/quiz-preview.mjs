@@ -60,12 +60,23 @@ async function assertNoBankOutput(root, questions, rejectFixture) {
 }
 
 export async function prepareQuizPreview({ fixture, data, normalDist }) {
+  assert.ok(["draft", "published-refinement"].includes(data.sourceMode));
   for (const { chapter } of Object.values(data.siteLessons)) {
-    await assert.rejects(
-      access(join(normalDist, chapter, "index.html")),
-      { code: "ENOENT" },
-      "Normal build must not emit a Draft module's Quiz route.",
-    );
+    const file = join(normalDist, chapter, "index.html");
+    if (data.sourceMode === "draft") {
+      await assert.rejects(
+        access(file),
+        { code: "ENOENT" },
+        "Normal build must not emit a Draft module's Quiz route.",
+      );
+    } else {
+      const html = await readFile(file, "utf8");
+      assert.ok(
+        html.includes(`data-canonical-chapter-quiz="${moduleId}"`),
+        "Normal build must emit the Published Quiz route.",
+      );
+      assert.doesNotMatch(html, /data-content-draft/u);
+    }
   }
   await assertNoBankOutput(normalDist, data.questions, true);
   const site = await fixture.checkout("site");
@@ -74,7 +85,8 @@ export async function prepareQuizPreview({ fixture, data, normalDist }) {
     assert.ok(path.startsWith(wsDir));
     const target = join(site, path.slice(wsDir.length));
     assert.equal(await readFile(target, "utf8"), source);
-    await writeFile(target, fixtureReleaseSource(source, id));
+    if (data.sourceMode === "draft")
+      await writeFile(target, fixtureReleaseSource(source, id));
   }
   const target = join(site, "src/fixtures/quiz-integration");
   await mkdir(target, { recursive: true });
@@ -525,14 +537,18 @@ export async function captureQuizPreview({
   root,
   reader,
   candidate,
+  base,
   normalDist,
   plan,
   output,
   report,
+  sourceMode = "draft",
 }) {
   const result = {
     result: "FAIL",
     mode: "isolated-local-guest-rpc",
+    sourceMode,
+    ...(sourceMode === "published-refinement" ? { base } : {}),
     moduleId,
     phase: "source",
     captures: [],
@@ -544,7 +560,10 @@ export async function captureQuizPreview({
   let captured = false;
   try {
     const bank = await readQuestionBankSource(join(root, "website"), candidate);
-    const data = buildQuizPreviewSource(reader, candidate, bank, plan);
+    const data = buildQuizPreviewSource(reader, candidate, bank, plan, {
+      sourceMode,
+      base,
+    });
     Object.assign(result, {
       bankSize: data.questions.length,
       assessmentVersion: data.assessment.version,

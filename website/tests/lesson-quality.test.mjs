@@ -13,6 +13,7 @@ import {
 import {
   changedRouteUnits,
   newDraftOverviews,
+  publishedF02Overviews,
   routesAt,
 } from "../scripts/content/lesson-quality/routes.mjs";
 import {
@@ -523,6 +524,7 @@ test("published and Draft evidence require intact PDF and screenshot entries and
           responsePath: path,
         })),
         robots: "noindex,nofollow",
+        draftMarkers: 1,
         top: { ...top },
         fallbackLabel: null,
         reflow: reflow(state.width),
@@ -1224,6 +1226,157 @@ test("new Draft Overview supplement selects both shells without reopening older 
   assert.deepEqual(
     newDraftOverviews(previous, candidate, [{ ...selected, mode: "summary" }]),
     [],
+  );
+});
+
+test("Published F02 supplement selects only an affected, already-released F02 lesson", () => {
+  const id = "foundation-f02";
+  const selected = {
+    key: "stable:vi",
+    mode: "lesson",
+    lesson: {
+      status: "published",
+      source: source().replace("foundation-f01", id),
+    },
+  };
+  const overview = (shellLocale) => {
+    const path = (shellLocale === "en" ? "/en" : "") + "/learn/f02/";
+    return {
+      id,
+      status: "published",
+      path,
+      locale: "vi",
+      shellLocale,
+      lessons: [{ path: path + "lesson/", title: "F02 lesson" }],
+    };
+  };
+  const vi = overview("vi"),
+    en = overview("en");
+  const released = {
+    lessons: new Map([
+      [
+        selected.key,
+        [
+          { ...vi.lessons[0], shellLocale: "vi" },
+          { ...en.lessons[0], shellLocale: "en" },
+        ],
+      ],
+    ]),
+    overviews: new Map([
+      [id + ":vi", vi],
+      [id + ":en", en],
+    ]),
+  };
+  assert.deepEqual(publishedF02Overviews(released, released, [selected]), [
+    vi,
+    en,
+  ]);
+  for (const unit of [
+    { ...selected, mode: "summary" },
+    { ...selected, lesson: { ...selected.lesson, status: "draft" } },
+    { ...selected, lesson: { ...selected.lesson, source: source() } },
+  ])
+    assert.deepEqual(publishedF02Overviews(released, released, [unit]), []);
+  assert.deepEqual(
+    publishedF02Overviews({ overviews: new Map() }, released, [selected]),
+    [],
+  );
+  assert.throws(
+    () =>
+      publishedF02Overviews(released, { ...released, overviews: new Map() }, [
+        selected,
+      ]),
+    /Missing a Published F02 Overview/u,
+  );
+  assert.throws(
+    () =>
+      publishedF02Overviews(released, { ...released, lessons: new Map() }, [
+        selected,
+      ]),
+    /not in its release Overview/u,
+  );
+});
+
+test("Published intermediate widths require actual drawer and desktop-dock geometry", async () => {
+  const { validIntermediateState, validOverviewIndexing } =
+    await import("../scripts/content/lesson-quality/artifact.mjs");
+  const viewport = (width) => ({
+    width,
+    height: 900,
+    theme: "light",
+    outcome: "PASS",
+    reflow: {
+      viewport: width,
+      document: width,
+      lesson: {
+        left: 380,
+        right: width,
+        width: width - 380,
+        scrollWidth: width - 380,
+        clientWidth: width - 380,
+      },
+      figures: [],
+    },
+  });
+  const mobile = {
+    ...viewport(768),
+    layout: {
+      kind: "drawer",
+      bounds: { x: 0, y: 0, width: 340, height: 900 },
+      escapeRestoresFocus: true,
+    },
+  };
+  const desktop = {
+    ...viewport(1024),
+    layout: {
+      kind: "desktop-dock",
+      bounds: { x: 0, y: 64, width: 300, height: 850 },
+    },
+  };
+  assert.ok(validIntermediateState(mobile, 768));
+  assert.ok(validIntermediateState(desktop, 1024));
+  for (const [state, width, change] of [
+    [mobile, 768, (s) => (s.layout.escapeRestoresFocus = false)],
+    [mobile, 768, (s) => (s.layout.bounds.width = 900)],
+    [mobile, 768, (s) => (s.layout.bounds.height = 950)],
+    [desktop, 1024, (s) => (s.layout.bounds.width = 450)],
+    [desktop, 1024, (s) => (s.reflow.document = 1200)],
+    [desktop, 1024, (s) => (s.outcome = "FAIL")],
+  ]) {
+    const bad = structuredClone(state);
+    change(bad);
+    assert.equal(validIntermediateState(bad, width), false);
+  }
+  const route = { status: "published", locale: "vi", shellLocale: "vi" };
+  const fallback = { ...route, shellLocale: "en" };
+  const draft = { ...fallback, status: "draft" };
+  assert.ok(validOverviewIndexing(route, { robots: null, draftMarkers: 0 }));
+  assert.ok(
+    validOverviewIndexing(fallback, {
+      robots: "noindex,follow",
+      draftMarkers: 0,
+    }),
+  );
+  assert.ok(
+    validOverviewIndexing(draft, {
+      robots: "noindex,nofollow",
+      draftMarkers: 1,
+    }),
+  );
+  assert.equal(
+    validOverviewIndexing(fallback, { robots: null, draftMarkers: 0 }),
+    false,
+  );
+  assert.equal(
+    validOverviewIndexing(draft, {
+      robots: "noindex,nofollow",
+      draftMarkers: 0,
+    }),
+    false,
+  );
+  assert.equal(
+    validOverviewIndexing(route, { robots: null, draftMarkers: 1 }),
+    false,
   );
 });
 

@@ -79,7 +79,7 @@ export function verifyEvidenceFiles(manifest, read) {
   }
   for (const unit of manifest.units) {
     verify(unit.pdf, "pdf");
-    for (const { browser, preview320 } of unit.rendered) {
+    for (const { browser, preview320, previewWidths } of unit.rendered) {
       for (const state of browser ?? []) {
         verify(state.fullPage, "png");
         for (const interaction of state.interactions ?? [])
@@ -87,6 +87,7 @@ export function verifyEvidenceFiles(manifest, read) {
       }
       verify(preview320?.keyboard?.focusCapture, "png");
       verify(preview320?.keyboard?.revealedCapture, "png");
+      for (const state of previewWidths ?? []) verify(state.capture, "png");
     }
   }
   for (const overview of manifest.overviews ?? [])
@@ -245,6 +246,49 @@ export function validReflow(measured, width, needsCard = false) {
   );
 }
 
+export function validOverviewIndexing(overview, { robots, draftMarkers }) {
+  if (overview.status === "draft")
+    return robots === "noindex,nofollow" && draftMarkers === 1;
+  if (overview.status !== "published" || draftMarkers !== 0) return false;
+  return (
+    robots ===
+    (overview.locale === overview.shellLocale ? null : "noindex,follow")
+  );
+}
+
+export function validIntermediateState(state, width) {
+  if (
+    state?.width !== width ||
+    state.height !== 900 ||
+    state.theme !== "light" ||
+    state.outcome !== "PASS" ||
+    !validReflow(state.reflow, width)
+  )
+    return false;
+  const { kind, bounds, escapeRestoresFocus } = state.layout ?? {};
+  const { x, y, width: boxWidth, height } = bounds ?? {};
+  if (
+    ![x, y, boxWidth, height].every(Number.isFinite) ||
+    x < -1 ||
+    boxWidth <= 0 ||
+    height <= 0
+  )
+    return false;
+  if (width === 768)
+    return (
+      kind === "drawer" &&
+      escapeRestoresFocus === true &&
+      y >= -1 &&
+      x + boxWidth < width &&
+      y + height <= state.height + 1
+    );
+  return (
+    width === 1024 &&
+    kind === "desktop-dock" &&
+    x + boxWidth <= state.reflow.lesson.left + 1
+  );
+}
+
 function validTimestamp(item) {
   return (
     item?.intact === true &&
@@ -350,7 +394,14 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
   }
   return render.every(
     (
-      { route, sha256: digest, interactions, previewScope, preview320 },
+      {
+        route,
+        sha256: digest,
+        interactions,
+        previewScope,
+        preview320,
+        previewWidths,
+      },
       routeIndex,
     ) => {
       const prefix = previewScope
@@ -371,12 +422,35 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
                 preview320,
                 interactions ?? [],
                 prefix,
+                previewWidths,
               )),
       );
     },
   );
 
-  function testedPreview(rendered, scope, expected, interactions, prefix) {
+  function testedPreview(
+    rendered,
+    scope,
+    expected,
+    interactions,
+    prefix,
+    expectedWidths,
+  ) {
+    if (scope.intermediate) {
+      const matched = (states) =>
+        states?.length === 2 &&
+        [768, 1024].every((width) =>
+          states.some((state) => validIntermediateState(state, width)),
+        );
+      if (
+        !matched(expectedWidths) ||
+        !matched(rendered.previewWidths) ||
+        !rendered.previewWidths.every((state) =>
+          boundPng(state.capture, `${prefix}-${state.width}-light-layout.png`),
+        )
+      )
+        return false;
+    }
     const evidence = rendered.preview320;
     if (
       expected?.outcome !== "PASS" ||
@@ -424,7 +498,7 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
             state.height === height &&
             state.theme === theme &&
             state.outcome === "PASS" &&
-            state.robots === "noindex,nofollow" &&
+            validOverviewIndexing(requiredOverview, state) &&
             state.title === requiredOverview.title &&
             state.locale === requiredOverview.locale &&
             state.shellLocale === requiredOverview.shellLocale &&

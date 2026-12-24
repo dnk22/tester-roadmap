@@ -9,6 +9,7 @@ import {
   captureOverview,
   captureTopPage,
   expectedTimestampHeaders,
+  measureReflow,
   overviewFallback,
   isolate,
   proof,
@@ -315,6 +316,91 @@ async function captureNarrow(browser, url, unit, rendered, prefix) {
   }
 }
 
+async function captureIntermediate(browser, url, unit, rendered, prefix) {
+  const { route, locale, shellLocale } = rendered;
+  rendered.previewWidths = [];
+  for (const width of [768, 1024]) {
+    const height = 900;
+    const theme = "light";
+    const mobile = width < 1024;
+    const state = { width, height, theme, outcome: "FAIL" };
+    rendered.previewWidths.push(state);
+    const context = await browser.newContext({
+      viewport: { width, height },
+      colorScheme: theme,
+      reducedMotion: "reduce",
+    });
+    try {
+      await isolate(context, url);
+      const page = await context.newPage();
+      const body = await visit(page, url, route, locale, shellLocale);
+      assert.equal(
+        await page.locator("html").getAttribute("data-theme"),
+        theme,
+      );
+      await resetPageTop(page);
+      state.reflow = await measureReflow(body, width);
+      const drawer = page.getByRole("dialog", {
+        name: t("drawerTitle", shellLocale),
+      });
+      const opener = page.locator(".content-toolbar [data-open-menu]");
+      const dock = page.locator("[data-sidebar-dock] #starlight__sidebar");
+      const screenshot = prefix + "-" + width + "-" + theme + "-layout.png";
+      assert.equal(await drawer.count(), 0, "Drawer must start closed.");
+      if (mobile) {
+        assert.equal(await dock.isVisible(), false);
+        await opener.click();
+        await drawer.waitFor();
+        assert.ok(await drawer.evaluate((dialog) => dialog.matches(":modal")));
+        const bounds = await drawer.boundingBox();
+        assert.ok(
+          bounds &&
+            bounds.x >= -1 &&
+            bounds.y >= -1 &&
+            bounds.width > 0 &&
+            bounds.x + bounds.width < width &&
+            bounds.y + bounds.height <= height + 1,
+          "Open drawer is outside its viewport.",
+        );
+        assert.ok(await drawer.locator("#starlight__sidebar").isVisible());
+        assert.ok(
+          await drawer
+            .getByRole("button", { name: t("closeMenu", shellLocale) })
+            .evaluate((button) => button === document.activeElement),
+        );
+        await page.screenshot({ path: screenshot });
+        await page.keyboard.press("Escape");
+        await drawer.waitFor({ state: "hidden" });
+        const restored = await page.waitForFunction(() =>
+          document.activeElement?.matches(".content-toolbar [data-open-menu]"),
+        );
+        await restored.dispose();
+        state.layout = { kind: "drawer", bounds, escapeRestoresFocus: true };
+      } else {
+        assert.equal(await opener.isVisible(), false);
+        assert.ok(await dock.isVisible());
+        const bounds = await dock.boundingBox();
+        assert.ok(
+          bounds &&
+            bounds.x >= -1 &&
+            bounds.width > 0 &&
+            bounds.x + bounds.width <= state.reflow.lesson.left + 1,
+          "Docked navigation overlaps the teaching content.",
+        );
+        await page.screenshot({ path: screenshot });
+        state.layout = { kind: "desktop-dock", bounds };
+      }
+      state.capture = await proof(screenshot);
+      state.outcome = "PASS";
+    } catch (error) {
+      state.error = error.message;
+      unit.issues.push(`CP-QG08: ${route} at ${width}px: ${error.message}`);
+    } finally {
+      await context.close();
+    }
+  }
+}
+
 export async function capture(
   url,
   report,
@@ -322,6 +408,7 @@ export async function capture(
   overviews = [],
   lessonSources = new Map(),
 ) {
+  const witnessedShells = new Set();
   for (const unit of report.units)
     for (const rendered of unit.rendered) {
       const overview = overviews.find(({ lessons }) =>
@@ -334,7 +421,12 @@ export async function capture(
         "string",
         "Missing exact lesson source for supplemental preview scope.",
       );
+      const intermediate =
+        overview.status === "published" &&
+        !witnessedShells.has(rendered.shellLocale);
+      if (intermediate) witnessedShells.add(rendered.shellLocale);
       rendered.previewScope = {
+        ...(intermediate ? { intermediate } : {}),
         overview,
         timestampHeaders: expectedTimestampHeaders(source),
         fallbackLabel: overviewFallback(overview),
@@ -513,6 +605,8 @@ export async function capture(
         }
         if (rendered.previewScope)
           await captureNarrow(browser, url, unit, rendered, prefix);
+        if (rendered.previewScope?.intermediate)
+          await captureIntermediate(browser, url, unit, rendered, prefix);
       }
     }
     for (const overview of overviews) {

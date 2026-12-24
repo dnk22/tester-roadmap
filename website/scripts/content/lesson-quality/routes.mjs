@@ -86,6 +86,39 @@ export function newDraftOverviews(previous, candidate, units) {
     .map(([, overview]) => overview);
 }
 
+export function publishedF02Overviews(previous, releasePlan, units) {
+  const id = "foundation-f02";
+  const affected = units.filter(
+    ({ lesson, mode }) =>
+      mode === "lesson" &&
+      lesson.status === "published" &&
+      parseFrontmatter(lesson.source).frontmatter.moduleId === id,
+  );
+  if (!affected.length) return [];
+  const keys = ["vi", "en"].map((locale) => unitKey(id, locale));
+  if (!keys.every((key) => previous.overviews.get(key)?.status === "published"))
+    return [];
+  const overviews = keys.map((key) => releasePlan.overviews.get(key));
+  if (overviews.some((overview) => overview?.status !== "published"))
+    throw new Error("Missing a Published F02 Overview shell.");
+  for (const { key } of affected) {
+    const routes = releasePlan.lessons.get(key);
+    if (
+      !routes?.length ||
+      routes.some(
+        ({ path, shellLocale }) =>
+          !overviews
+            .find((overview) => overview.shellLocale === shellLocale)
+            ?.lessons.some((link) => link.path === path),
+      )
+    )
+      throw new Error(
+        "Affected Published F02 lesson is not in its release Overview.",
+      );
+  }
+  return overviews;
+}
+
 export function changedRouteUnits(previous, candidate) {
   const touched = new Set();
   for (const [key, routes] of candidate) {

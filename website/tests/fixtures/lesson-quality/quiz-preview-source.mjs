@@ -7,6 +7,8 @@ import {
   questionBankPageSchema,
   questionBankSummarySchema,
 } from "../../../src/features/quiz/provider/questionBankContract.ts";
+import { compareCodeUnits } from "../../../src/features/content/manifest/canonicalManifest.ts";
+import { bankChangeSetSchema } from "../../../scripts/content/publication-plan.ts";
 import { isExactSelection } from "../../../src/utils/exactSelection.ts";
 import { sha256 } from "../../../scripts/content/lesson-quality/scope.mjs";
 
@@ -38,13 +40,33 @@ export function previewApplicable(units) {
   });
 }
 
-export function buildQuizPreviewSource(reader, candidate, bank, plan) {
-  assert.ok(!bank.manifest.modules.some(({ id }) => id === moduleId));
-  assert.ok(
-    !bank.manifest.assessments.some((item) => item.moduleId === moduleId),
+export function buildQuizPreviewSource(
+  reader,
+  candidate,
+  bank,
+  plan,
+  { sourceMode = "draft", base } = {},
+) {
+  assert.ok(["draft", "published-refinement"].includes(sourceMode));
+  const published = sourceMode === "published-refinement";
+  const status = published ? "published" : "draft";
+  const modules = bank.manifest.modules.filter(({ id }) => id === moduleId);
+  const assessments = bank.manifest.assessments.filter(
+    (item) => item.moduleId === moduleId,
   );
+  if (published) {
+    assert.ok(
+      base,
+      "Published refinement requires a verified comparison base.",
+    );
+    assert.equal(modules.length, 1);
+    assert.equal(modules[0].status, status);
+  } else {
+    assert.equal(modules.length, 0);
+    assert.equal(assessments.length, 0);
+  }
   const overview = plan.overviews.get(moduleId + ":vi");
-  assert.ok(overview?.status === "draft" && overview.lessons.length);
+  assert.ok(overview?.status === status && overview.lessons.length);
   const documents = reader.paths(candidate, routeRoot).flatMap((path) => {
     if (!/\/_.*\.mdx?$/u.test(path)) return [];
     const source = reader.read(candidate, path);
@@ -52,8 +74,8 @@ export function buildQuizPreviewSource(reader, candidate, bank, plan) {
     if (data.id !== moduleId && data.moduleId !== moduleId) return [];
     assert.equal(
       data.status,
-      "draft",
-      "Preview must not overlay published content.",
+      status,
+      "Preview cannot mix published and Draft document sources.",
     );
     return [{ path, id: data.id, data, source }];
   });
@@ -61,11 +83,11 @@ export function buildQuizPreviewSource(reader, candidate, bank, plan) {
   const lessonIds = [...new Set(lessons.map(({ id }) => id))].sort();
   assert.equal(lessonIds.length, overview.lessons.length);
   assert.equal(documents.filter(({ id }) => id === moduleId).length, 1);
-  assert.ok(
-    lessons.every(
-      ({ id }) => !bank.manifest.lessons.some((entry) => entry.id === id),
-    ),
-  );
+  for (const id of lessonIds) {
+    const released = bank.manifest.lessons.filter((entry) => entry.id === id);
+    assert.equal(released.length, published ? 1 : 0);
+    if (published) assert.equal(released[0].status, status);
+  }
   const questionFiles = reader.paths(candidate, bankRoot);
   assert.equal(questionFiles.length, lessonIds.length);
   const questions = bank.questions.filter(
@@ -75,23 +97,50 @@ export function buildQuizPreviewSource(reader, candidate, bank, plan) {
   assert.ok(
     questions.every(
       ({ status, lessonId }) =>
-        status === "draft" && lessonIds.includes(lessonId),
+        status === (published ? "published" : "draft") &&
+        lessonIds.includes(lessonId),
     ),
   );
   assert.deepEqual(
     [...new Set(questions.map(({ lessonId }) => lessonId))].sort(),
     lessonIds,
   );
+  const sourcePaths = [assessmentPath, ...questionFiles];
+  if (published) {
+    assert.deepEqual(
+      [...reader.paths(base, bankRoot)].sort(),
+      [...questionFiles].sort(),
+      "Published Quiz source inventory changed.",
+    );
+    for (const path of sourcePaths)
+      assert.equal(
+        reader.read(candidate, path),
+        reader.read(base, path),
+        "Published Quiz source differs from the reviewed baseline.",
+      );
+  }
   const authored = questionFiles.flatMap((path) =>
-    JSON.parse(reader.read(candidate, path)).map(({ question }) => question.id),
+    bankChangeSetSchema
+      .parse(JSON.parse(reader.read(candidate, path)))
+      .map(({ question }) => question),
   );
-  assert.deepEqual(authored.sort(), questions.map(({ id }) => id).sort());
+  assert.deepEqual(
+    authored.toSorted((a, b) => compareCodeUnits(a.id, b.id)),
+    questions,
+  );
   const assessment = designatedAssessmentSchema.parse(
     JSON.parse(reader.read(candidate, assessmentPath)),
   );
   assert.equal(assessment.purpose, "MODULE_QUIZ");
   assert.equal(assessment.moduleId, moduleId);
   assert.ok(Number.isInteger(assessment.count));
+  if (published) {
+    const { count, ...definition } = assessment;
+    assert.deepEqual(
+      assessments.filter(({ purpose }) => purpose === "MODULE_QUIZ"),
+      [{ ...definition, questionCount: count }],
+    );
+  }
   const selected = selectTargetDesignatedQuizQuestions(
     questions,
     assessment,
@@ -115,7 +164,7 @@ export function buildQuizPreviewSource(reader, candidate, bank, plan) {
   const siteLessons = Object.fromEntries(
     ["vi", "en"].map((locale) => {
       const module = plan.overviews.get(moduleId + ":" + locale);
-      assert.ok(module?.status === "draft");
+      assert.ok(module?.status === status);
       const links = lessons.flatMap(({ id, data }) =>
         (plan.lessons.get(id + ":" + (data.locale ?? "vi")) ?? [])
           .filter(({ shellLocale }) => shellLocale === locale)
@@ -131,13 +180,14 @@ export function buildQuizPreviewSource(reader, candidate, bank, plan) {
     }),
   );
   return {
+    sourceMode,
     assessment,
     documents,
     questions,
     selections,
     siteLessons,
     lessonIds,
-    sources: [assessmentPath, ...questionFiles].map((path) => ({
+    sources: sourcePaths.map((path) => ({
       path,
       sha256: sha256(reader.read(candidate, path)),
     })),

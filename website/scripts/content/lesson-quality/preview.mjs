@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { sha256 } from "./scope.mjs";
-import { validTop, validReflow } from "./artifact.mjs";
+import { validOverviewIndexing, validTop, validReflow } from "./artifact.mjs";
 import { t } from "../../../src/i18n/messages.ts";
 
 export const viewports = [
@@ -96,11 +96,19 @@ export async function captureOverview(browser, url, expected, output, result) {
         await page.locator("html").getAttribute("data-theme"),
         theme,
       );
-      assert.equal(await page.locator("[data-content-draft]").count(), 1);
-      const robots = await page
-        .locator('meta[name="robots"]')
-        .getAttribute("content");
-      assert.equal(robots, "noindex,nofollow");
+      const robotsMeta = page.locator('meta[name="robots"]');
+      assert.ok(
+        (await robotsMeta.count()) <= 1,
+        "Ambiguous Overview robots policy.",
+      );
+      const robots = (await robotsMeta.count())
+        ? await robotsMeta.getAttribute("content")
+        : null;
+      const draftMarkers = await page.locator("[data-content-draft]").count();
+      assert.ok(
+        validOverviewIndexing(expected, { robots, draftMarkers }),
+        "Overview build did not honor its exact publication/locale policy.",
+      );
       const overview = page.locator(".learning-overview");
       const heading = overview.getByRole("heading", {
         level: 1,
@@ -154,6 +162,7 @@ export async function captureOverview(browser, url, expected, output, result) {
       Object.assign(state, {
         title: (await heading.innerText()).trim(),
         robots,
+        draftMarkers,
         locale: await overview.locator(".overview-body").getAttribute("lang"),
         shellLocale: await page.locator("html").getAttribute("lang"),
         fallbackLabel,
@@ -176,7 +185,7 @@ export async function captureOverview(browser, url, expected, output, result) {
   }
 }
 
-async function measureReflow(body, width, cardOrdinal = null) {
+export async function measureReflow(body, width, cardOrdinal = null) {
   const measured = await body.evaluate(async (article, ordinal) => {
     await document.fonts.ready;
     const bounds = (element) => {
