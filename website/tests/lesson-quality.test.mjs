@@ -6,7 +6,10 @@ import {
   readReceipts,
 } from "../scripts/content/lesson-quality/evidence.mjs";
 import { inspectLesson } from "../scripts/content/lesson-quality/inspect.mjs";
-import { resetPageTop } from "../scripts/content/lesson-quality/preview.mjs";
+import {
+  expectedTimestampHeaders,
+  resetPageTop,
+} from "../scripts/content/lesson-quality/preview.mjs";
 import {
   changedRouteUnits,
   newDraftOverviews,
@@ -359,7 +362,7 @@ test("published and Draft evidence require intact PDF and screenshot entries and
     lesson,
     summary: { digest: "summary" },
   };
-  const interaction = { kind: "details", section: "Examples" };
+  const interaction = { kind: "details", ordinal: 0, section: "Examples" };
   const state = {
     outcome: "PASS",
     fullPage: screen,
@@ -403,47 +406,127 @@ test("published and Draft evidence require intact PDF and screenshot entries and
   const focus = { ...screen, file: "focus.png" };
   const reveal = { ...screen, file: "timestamp.png" };
   const overviewShot = { ...screen, file: "overview.png" };
+  const top = { beforeY: 900, x: 0, y: 0, headerTop: 0, headerHeight: 64 };
+  const box = {
+    left: 16,
+    right: 304,
+    width: 288,
+    clientWidth: 288,
+    scrollWidth: 288,
+  };
+  const reflow = (viewport) => ({
+    viewport,
+    document: viewport,
+    lesson: { ...box },
+    figures: [],
+  });
+  const label = "Check the cutoff";
+  const axis = (expanded) => ({
+    name: label,
+    role: "DisclosureTriangle",
+    expanded,
+    feedback: expanded ? ["Action after cutoff is refused."] : [],
+  });
+  const tokens = ["14:37", "14:38"];
+  const timestampHeaders = tokens.map((token) => ({
+    token,
+    label: token + " · Separate attempt",
+  }));
+  const observation = (token) => ({
+    token,
+    intact: true,
+    rects: 1,
+    left: 16,
+    right: 58,
+    width: 42,
+  });
   const preview320 = {
     width: 320,
     height: 844,
     theme: "dark",
     outcome: "PASS",
+    reflow: reflow(320),
     keyboard: {
-      name: "Check the cutoff",
+      ordinal: 0,
+      name: label,
+      tabs: 4,
+      outline: {
+        focusVisible: true,
+        unobscured: true,
+        outlineWidth: "2px",
+        outlineStyle: "solid",
+        outlineColor: "blue",
+      },
+      next: "summary",
+      siblingCount: 1,
       focusCapture: focus,
       revealedCapture: reveal,
-      timestamps: [
-        { token: "14:37", intact: true },
-        { token: "14:38", intact: true },
-      ],
+      timestamps: tokens.map(observation),
+      timestampHeaders: timestampHeaders.map(({ token, label }) => ({
+        ...observation(token),
+        label,
+      })),
+      revealedReflow: { ...reflow(320), card: { ...box } },
       focusRetainedOnEnterAndSpace: true,
       shiftTabRestored: true,
       siblingsUnchanged: true,
-      ax: {
-        closed: { expanded: false },
-        opened: { expanded: true },
-        reclosed: { expanded: false },
-      },
+      ax: { closed: axis(false), opened: axis(true), reclosed: axis(false) },
     },
   };
-  const supplementalRoute = { ...route, preview320 };
+  const overview = {
+    id: "synthetic",
+    status: "draft",
+    path: "/learn/",
+    title: "Example Overview",
+    shellLocale: "vi",
+    locale: "vi",
+    lessons: [
+      { path: route.route, title: "Example" },
+      { path: "/learn/example-next/", title: "Next lesson" },
+    ],
+  };
+  const previewScope = { overview, timestampHeaders, fallbackLabel: null };
+  const supplementalRoute = {
+    ...route,
+    preview320,
+    previewScope,
+    browser: route.browser.map((state) => ({ ...state, top: { ...top } })),
+  };
   const overviews = [
     {
-      lessons: [{ path: route.route }],
+      ...overview,
       browser: route.browser.map((state) => ({
         ...state,
+        title: overview.title,
+        locale: "vi",
+        shellLocale: "vi",
+        status: 200,
+        responsePath: overview.path,
+        responseSha256: sha256("overview"),
+        links: overview.lessons.map(({ path, title }) => ({
+          path,
+          title,
+          status: 200,
+          responsePath: path,
+        })),
         robots: "noindex,nofollow",
-        top: { x: 0, y: 0, headerTop: 0 },
+        top: { ...top },
+        fallbackLabel: null,
+        reflow: reflow(state.width),
         fullPage: overviewShot,
       })),
     },
   ];
-  const checkPreview = (manifest, readFile = read) =>
+  const checkPreview = (
+    manifest,
+    readFile = read,
+    expected = supplementalRoute,
+  ) =>
     matchesArtifact(
       verifyEvidenceFiles(manifest, readFile),
       { ...lessonUnit, lesson: { ...lesson, status: "draft" } },
       "product",
-      [supplementalRoute],
+      [expected],
       receipt,
     );
   const supplemental = {
@@ -454,6 +537,14 @@ test("published and Draft evidence require intact PDF and screenshot entries and
   };
   assert.equal(checkPreview(supplemental), true);
   assert.equal(checkPreview({ ...supplemental, overviews: [] }), false);
+  assert.equal(
+    checkPreview(supplemental, read, {
+      ...supplementalRoute,
+      preview320: undefined,
+    }),
+    false,
+    "The live scope must not silently downgrade eligibility when the 320px witness is absent.",
+  );
   for (const missing of [focus, reveal, overviewShot])
     assert.equal(
       checkPreview(supplemental, (file) =>
@@ -461,9 +552,82 @@ test("published and Draft evidence require intact PDF and screenshot entries and
       ),
       false,
     );
-  const closed = structuredClone(supplemental);
-  closed.units[0].rendered[0].preview320.keyboard.ax.opened.expanded = false;
-  assert.equal(checkPreview(closed), false);
+  const mutations = [
+    ["lesson top absent", (r) => delete r.browser[0].top],
+    ["lesson top displaced", (r) => (r.browser[0].top.y = 999)],
+    ["scope absent", (r) => delete r.previewScope],
+    ["320 absent", (r) => delete r.preview320],
+    [
+      "closed feedback exposed",
+      (r) => (r.preview320.keyboard.ax.closed.feedback = ["Answer leaked"]),
+    ],
+    [
+      "reclosed feedback exposed",
+      (r) => (r.preview320.keyboard.ax.reclosed.feedback = ["Answer leaked"]),
+    ],
+    [
+      "opened feedback absent",
+      (r) => (r.preview320.keyboard.ax.opened.feedback = []),
+    ],
+    [
+      "expanded absent",
+      (r) => (r.preview320.keyboard.ax.opened.expanded = false),
+    ],
+    ["wrong AX role", (r) => (r.preview320.keyboard.ax.opened.role = "link")],
+    [
+      "wrong AX name",
+      (r) => (r.preview320.keyboard.ax.opened.name = "Wrong control"),
+    ],
+    ["320 overflow", (r) => (r.preview320.reflow.document = 999)],
+    [
+      "320 body overflow",
+      (r) => (r.preview320.reflow.lesson.scrollWidth = 999),
+    ],
+    [
+      "post-reveal overflow",
+      (r) => (r.preview320.keyboard.revealedReflow.document = 999),
+    ],
+    [
+      "post-reveal card overflow",
+      (r) => (r.preview320.keyboard.revealedReflow.card.scrollWidth = 999),
+    ],
+    ["zero Tab count", (r) => (r.preview320.keyboard.tabs = 0)],
+    [
+      "focus invisible",
+      (r) => (r.preview320.keyboard.outline.focusVisible = false),
+    ],
+    [
+      "timestamp headers vacuous",
+      (r) => (r.preview320.keyboard.timestampHeaders = []),
+    ],
+    [
+      "wrong timing label",
+      (r) => (r.preview320.keyboard.timestampHeaders[0].label = "Wrong header"),
+    ],
+    [
+      "split timestamp",
+      (r) => (r.preview320.keyboard.timestampHeaders[0].rects = 2),
+    ],
+    ["Overview links absent", (_, o) => (o.browser[0].links = [])],
+    ["Overview order wrong", (_, o) => o.browser[0].links.reverse()],
+    ["Overview link wrong", (_, o) => (o.browser[0].links[0].path = "/wrong/")],
+    [
+      "Overview link response bad",
+      (_, o) => (o.browser[0].links[0].status = 404),
+    ],
+    ["Overview title wrong", (_, o) => (o.browser[0].title = "Wrong Overview")],
+    ["Overview overflow", (_, o) => (o.browser[0].reflow.document = 9999)],
+    [
+      "Overview wrong fallback",
+      (_, o) => (o.browser[0].fallbackLabel = "Unexpected fallback"),
+    ],
+    ["Overview wrong robots", (_, o) => (o.browser[0].robots = "index")],
+  ];
+  for (const [name, mutate] of mutations) {
+    const altered = structuredClone(supplemental);
+    mutate(altered.units[0].rendered[0], altered.overviews[0]);
+    assert.equal(checkPreview(altered), false, name);
+  }
   assert.equal(
     check(draftUnit, "product", () => undefined),
     false,
@@ -1057,4 +1221,35 @@ test("full-page setup resets Figure scroll instantly and rejects displaced heade
   );
   assert.deepEqual(events, ["fonts", "instant", "frame", "frame", "header"]);
   await assert.rejects(resetPageTop(pageAt(512)), /header in place/u);
+});
+
+test("exact native disclosure source declares both standalone timing headers; inline and later timestamps do not substitute", () => {
+  const source = `Outside **14:06**
+<details>
+<summary>Check</summary>
+
+**14:37 · Separate attempt**
+
+Inline time **14:38** differs from the label below.
+
+**14:38 · Separate attempt**
+
+</details>
+<details>
+**11:22 · Different disclosure**
+</details>`;
+  assert.deepEqual(expectedTimestampHeaders(source), [
+    { token: "14:37", label: "14:37 · Separate attempt" },
+    { token: "14:38", label: "14:38 · Separate attempt" },
+  ]);
+  assert.deepEqual(
+    expectedTimestampHeaders("<details>Inline **14:38**.</details>"),
+    [],
+  );
+  assert.deepEqual(
+    expectedTimestampHeaders(
+      "<details>\n<p><strong>14:37 · Separate attempt</strong></p>\n</details>",
+    ),
+    [{ token: "14:37", label: "14:37 · Separate attempt" }],
+  );
 });

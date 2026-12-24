@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { sha256 } from "./scope.mjs";
+import { validTop, validReflow } from "./artifact.mjs";
+import { t } from "../../../src/i18n/messages.ts";
 
 export const viewports = [
   [1440, 900, "light"],
@@ -30,10 +32,7 @@ export async function resetPageTop(page) {
     };
   });
   assert.ok(
-    top.x === 0 &&
-      top.y === 0 &&
-      Math.abs(top.headerTop) < 1 &&
-      top.headerHeight > 0,
+    validTop(top),
     "Full-page capture did not start at the page top with the header in place.",
   );
   return top;
@@ -54,6 +53,23 @@ export async function isolate(context, url) {
       ? route.continue()
       : route.abort(),
   );
+}
+
+export function expectedTimestampHeaders(source) {
+  const disclosure =
+    source.match(/<details\b[^>]*>([\s\S]*?)<\/details>/iu)?.[1] ?? "";
+  const header =
+    /^[ \t]*(?:\*\*|<p><strong>)((?:[01]\d|2[0-3]):[0-5]\d(?:[ \t]+[^*<>\r\n]+)?)(?:\*\*|<\/strong><\/p>)[ \t]*$/gmu;
+  return [...disclosure.matchAll(header)].map(([, label]) => ({
+    label: label.trim(),
+    token: label.slice(0, 5),
+  }));
+}
+
+export function overviewFallback(overview) {
+  return overview.locale === overview.shellLocale
+    ? null
+    : t("learningInVietnamese", overview.shellLocale);
 }
 
 export async function captureOverview(browser, url, expected, output, result) {
@@ -96,6 +112,16 @@ export async function captureOverview(browser, url, expected, output, result) {
         await overview.locator(".overview-body").getAttribute("lang"),
         locale,
       );
+      assert.equal(await heading.getAttribute("lang"), locale);
+      const fallback = overview.locator(".lesson-fallback");
+      const expectedFallback = overviewFallback(expected);
+      let fallbackLabel = null;
+      if (expectedFallback === null) assert.equal(await fallback.count(), 0);
+      else {
+        assert.equal(await fallback.isVisible(), true);
+        fallbackLabel = (await fallback.innerText()).trim();
+        assert.equal(fallbackLabel, expectedFallback);
+      }
       const list = overview
         .locator("section")
         .filter({ has: page.locator("#module-lesson-list") });
@@ -112,12 +138,29 @@ export async function captureOverview(browser, url, expected, output, result) {
         const path = await link.getAttribute("href");
         const title = await link.getAttribute("aria-label");
         assert.deepEqual({ path, title }, lesson);
-        observed.push({ path, title });
+        const response = await page.request.get(url + path, {
+          maxRedirects: 0,
+        });
+        assert.equal(response.url(), url + path);
+        assert.equal(response.status(), 200);
+        observed.push({
+          path,
+          title,
+          status: response.status(),
+          responsePath: new URL(response.url()).pathname,
+        });
+        await response.dispose();
       }
       Object.assign(state, {
         title: (await heading.innerText()).trim(),
         robots,
+        locale: await overview.locator(".overview-body").getAttribute("lang"),
+        shellLocale: await page.locator("html").getAttribute("lang"),
+        fallbackLabel,
+        status: response.status(),
+        responsePath: new URL(response.url()).pathname,
         links: observed,
+        reflow: await measureReflow(overview, width),
         responseSha256: sha256(await response.body()),
         ...(await captureTopPage(
           page,
@@ -133,42 +176,49 @@ export async function captureOverview(browser, url, expected, output, result) {
   }
 }
 
-export async function reflow320(body) {
-  const measured = await body.evaluate(async (article) => {
+async function measureReflow(body, width, cardOrdinal = null) {
+  const measured = await body.evaluate(async (article, ordinal) => {
     await document.fonts.ready;
-    const bounds = ({ left, right, width }) => ({ left, right, width });
+    const bounds = (element) => {
+      const { left, right, width } = element.getBoundingClientRect();
+      return {
+        left,
+        right,
+        width,
+        scrollWidth: element.scrollWidth,
+        clientWidth: element.clientWidth,
+      };
+    };
     const visible = (element) =>
       element.getClientRects().length > 0 &&
       !element.closest("details:not([open])") &&
       getComputedStyle(element).visibility === "visible";
+    const card =
+      ordinal === null ? null : article.querySelectorAll("details")[ordinal];
     return {
       viewport: window.innerWidth,
       document: document.documentElement.scrollWidth,
-      lesson: bounds(article.getBoundingClientRect()),
+      lesson: bounds(article),
       figures: [...article.querySelectorAll("figure")]
         .filter(visible)
         .map((figure) => {
           const image = figure.querySelector("img");
-          return {
-            ...bounds(figure.getBoundingClientRect()),
-            image: image ? bounds(image.getBoundingClientRect()) : null,
-          };
+          return { ...bounds(figure), image: image ? bounds(image) : null };
         }),
+      card: card?.open ? bounds(card) : null,
     };
-  });
-  const contained = ({ left, right, width }) =>
-    left >= -1 && right <= measured.viewport + 1 && width > 0;
+  }, cardOrdinal);
   assert.ok(
-    measured.viewport === 320 &&
-      measured.document <= 321 &&
-      contained(measured.lesson) &&
-      measured.figures.every(
-        (figure) =>
-          contained(figure) && (!figure.image || contained(figure.image)),
-      ),
-    "320px overflow or clipped Figure: " + JSON.stringify(measured),
+    validReflow(measured, width, cardOrdinal !== null),
+    width +
+      "px overflow or clipped Figure/disclosure: " +
+      JSON.stringify(measured),
   );
   return measured;
+}
+
+export async function reflow320(body, cardOrdinal = null) {
+  return measureReflow(body, 320, cardOrdinal);
 }
 
 async function disclosureAX(client, ordinal, name, expanded) {
@@ -245,6 +295,7 @@ async function measureTimestamps(card) {
     const walker = document.createTreeWalker(details, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
     const observations = [];
+    const headers = [];
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (
         node.parentElement.closest(
@@ -271,7 +322,7 @@ async function measureTimestamps(card) {
           (rect) => rect.width && rect.height,
         );
         const [{ left, right, width } = {}] = rects;
-        observations.push({
+        const observation = {
           token: match[0],
           rects: rects.length,
           left,
@@ -282,10 +333,20 @@ async function measureTimestamps(card) {
             rects.length === 1 &&
             left >= 0 &&
             right <= window.innerWidth,
-        });
+        };
+        observations.push(observation);
+        const strong = node.parentElement;
+        if (
+          match.index === 0 &&
+          strong.tagName === "STRONG" &&
+          strong.parentElement.tagName === "P" &&
+          strong.parentElement.textContent.trim() === strong.textContent.trim()
+        ) {
+          headers.push({ ...observation, label: strong.textContent.trim() });
+        }
       }
     }
-    return observations;
+    return { timestamps: observations, headers };
   });
 }
 
@@ -295,6 +356,7 @@ export async function verifyDisclosureKeyboard(
   ordinal,
   stem,
   result,
+  expectedHeaders,
 ) {
   const card = body.locator("details").nth(ordinal);
   const summary = card.locator(":scope > summary");
@@ -352,7 +414,8 @@ export async function verifyDisclosureKeyboard(
       siblingCount: before.length,
     });
     assert.ok(
-      outline.focusVisible &&
+      tabs > 0 &&
+        outline.focusVisible &&
         outline.unobscured &&
         parseFloat(outline.outlineWidth) > 0 &&
         !["none", "hidden"].includes(outline.outlineStyle) &&
@@ -370,9 +433,11 @@ export async function verifyDisclosureKeyboard(
     assert.equal(await active(), true);
     assert.deepEqual(await siblings(), before);
     result.ax.opened = await disclosureAX(client, ordinal, name, true);
-    const timestamps = await measureTimestamps(card);
+    result.revealedReflow = await reflow320(body, ordinal);
+    const { timestamps, headers } = await measureTimestamps(card);
     result.timestamps = timestamps;
-    if (timestamps.length) {
+    result.timestampHeaders = headers;
+    if (timestamps.length > 0 || expectedHeaders.length > 0) {
       const revealedPath = stem + "-timestamp-feedback.png";
       await card.screenshot({ path: revealedPath });
       result.revealedCapture = await proof(revealedPath);
@@ -403,8 +468,14 @@ export async function verifyDisclosureKeyboard(
       shiftTabRestored: true,
     });
     assert.ok(
-      timestamps.every(({ intact }) => intact),
+      timestamps.every(({ intact }) => intact) &&
+        headers.every(({ intact }) => intact),
       "Revealed timestamp wraps or overflows at 320px.",
+    );
+    assert.deepEqual(
+      headers.map(({ token, label }) => ({ token, label })),
+      expectedHeaders,
+      "Rendered timing headers do not match the exact source disclosure.",
     );
   } finally {
     await client.detach();

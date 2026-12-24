@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
+import { isDeepStrictEqual } from "node:util";
 import { sha256 } from "./scope.mjs";
 
 const API = "https://api.github.com";
@@ -201,6 +202,81 @@ export function artifactReader(token, fetcher = fetch) {
   };
 }
 
+export function validTop(top) {
+  return (
+    Number.isFinite(top?.beforeY) &&
+    top.beforeY >= 0 &&
+    top.x === 0 &&
+    top.y === 0 &&
+    Number.isFinite(top.headerTop) &&
+    Math.abs(top.headerTop) < 1 &&
+    Number.isFinite(top.headerHeight) &&
+    top.headerHeight > 0
+  );
+}
+
+export function validReflow(measured, width, needsCard = false) {
+  const contained = (box) =>
+    Number.isFinite(box?.left) &&
+    Number.isFinite(box.right) &&
+    Number.isFinite(box.width) &&
+    box.left >= -1 &&
+    box.right <= width + 1 &&
+    box.width > 0;
+  const fits = (box) =>
+    contained(box) &&
+    Number.isFinite(box.clientWidth) &&
+    box.clientWidth > 0 &&
+    Number.isFinite(box.scrollWidth) &&
+    box.scrollWidth >= box.clientWidth &&
+    box.scrollWidth <= box.clientWidth + 1;
+  return (
+    measured?.viewport === width &&
+    Number.isFinite(measured.document) &&
+    measured.document >= width &&
+    measured.document <= width + 1 &&
+    fits(measured.lesson) &&
+    Array.isArray(measured.figures) &&
+    measured.figures.every(
+      (figure) =>
+        fits(figure) && (figure.image === null || contained(figure.image)),
+    ) &&
+    (!needsCard || fits(measured.card))
+  );
+}
+
+function validTimestamp(item) {
+  return (
+    item?.intact === true &&
+    item.rects === 1 &&
+    Number.isFinite(item.left) &&
+    item.left >= 0 &&
+    Number.isFinite(item.right) &&
+    item.right <= 320 &&
+    Number.isFinite(item.width) &&
+    item.width > 0 &&
+    typeof item.token === "string" &&
+    /^\d{2}:\d{2}$/u.test(item.token)
+  );
+}
+
+function validAX(state, name, expanded) {
+  return (
+    state?.expanded === expanded &&
+    state.name === name &&
+    ["DisclosureTriangle", "DisclosureTriangleGrouped", "button"].includes(
+      state.role,
+    ) &&
+    Array.isArray(state.feedback) &&
+    (expanded
+      ? state.feedback.length > 0 &&
+        state.feedback.every(
+          (text) => typeof text === "string" && /\p{L}|\p{N}/u.test(text),
+        )
+      : state.feedback.length === 0)
+  );
+}
+
 export function matchesArtifact(manifest, unit, product, render, receipt) {
   if (manifest.sourceHead !== receipt.candidate || manifest.product !== product)
     return false;
@@ -214,7 +290,7 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
     /^[a-f0-9]{64}$/u.test(proof.sha256) &&
     Object.hasOwn(manifest.verifiedFiles ?? {}, proof.file) &&
     manifest.verifiedFiles[proof.file] === proof.sha256;
-  function tested(evidence, interactions) {
+  function tested(evidence, interactions, requireTop) {
     if (evidence.browser?.length !== 2) return false;
     return [
       [1440, 900, "light"],
@@ -230,6 +306,7 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
           return false;
         return (
           present(state.fullPage, "png") &&
+          (!requireTop || validTop(state.top)) &&
           state.interactions?.length === interactions.length &&
           interactions.every((expected, index) => {
             const observed = state.interactions[index];
@@ -256,34 +333,65 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
     if (!present(item.pdf, "pdf") || item.pdf.sha256 !== receipt.pdf?.sha256)
       return false;
   }
-  return render.every(({ route, sha256: digest, interactions, preview320 }) =>
-    item.rendered.some(
-      (evidence) =>
-        evidence.route === route &&
-        evidence.sha256 === digest &&
-        (!unit.summary ||
-          evidence.pdf?.resourceSha256 === item.pdf.resourceSha256) &&
-        tested(evidence, interactions ?? []) &&
-        (!preview320 || testedPreview(route, evidence.preview320, preview320)),
-    ),
+  return render.every(
+    ({ route, sha256: digest, interactions, previewScope, preview320 }) =>
+      item.rendered.some(
+        (evidence) =>
+          evidence.route === route &&
+          evidence.sha256 === digest &&
+          (!unit.summary ||
+            evidence.pdf?.resourceSha256 === item.pdf.resourceSha256) &&
+          tested(evidence, interactions ?? [], Boolean(previewScope)) &&
+          (!previewScope
+            ? !preview320
+            : testedPreview(
+                evidence,
+                previewScope,
+                preview320,
+                interactions ?? [],
+              )),
+      ),
   );
 
-  function testedPreview(route, evidence, expected) {
+  function testedPreview(rendered, scope, expected, interactions) {
+    const evidence = rendered.preview320;
     if (
-      expected.outcome !== "PASS" ||
+      expected?.outcome !== "PASS" ||
       evidence?.outcome !== "PASS" ||
       evidence.width !== 320 ||
       evidence.height !== expected.height ||
-      evidence.theme !== expected.theme
+      evidence.theme !== expected.theme ||
+      !validReflow(evidence.reflow, 320) ||
+      !isDeepStrictEqual(rendered.previewScope, scope)
     )
       return false;
     const { keyboard } = evidence;
-    const overview = manifest.overviews?.find(({ lessons }) =>
-      lessons.some(({ path }) => path === route),
+    const {
+      overview: requiredOverview,
+      timestampHeaders,
+      fallbackLabel,
+    } = scope;
+    const overview = manifest.overviews?.find(
+      ({ id, shellLocale }) =>
+        id === requiredOverview.id &&
+        shellLocale === requiredOverview.shellLocale,
     );
-    return (
-      overview?.browser.length === 2 &&
-      [
+    const expectedLinks = requiredOverview.lessons.map(({ path, title }) => ({
+      path,
+      title,
+      status: 200,
+      responsePath: path,
+    }));
+    const observedOverview =
+      overview &&
+      Object.fromEntries(
+        Object.keys(requiredOverview).map((key) => [key, overview[key]]),
+      );
+    if (
+      !isDeepStrictEqual(observedOverview, requiredOverview) ||
+      !expectedLinks.length ||
+      overview.browser?.length !== 2 ||
+      ![
         [1440, 900, "light"],
         [390, 844, "dark"],
       ].every(([width, height, theme]) =>
@@ -294,31 +402,78 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
             state.theme === theme &&
             state.outcome === "PASS" &&
             state.robots === "noindex,nofollow" &&
-            state.top?.x === 0 &&
-            state.top?.y === 0 &&
-            Math.abs(state.top.headerTop) < 1 &&
+            state.title === requiredOverview.title &&
+            state.locale === requiredOverview.locale &&
+            state.shellLocale === requiredOverview.shellLocale &&
+            state.fallbackLabel === fallbackLabel &&
+            state.status === 200 &&
+            state.responsePath === requiredOverview.path &&
+            /^[a-f0-9]{64}$/u.test(state.responseSha256 ?? "") &&
+            isDeepStrictEqual(state.links, expectedLinks) &&
+            validTop(state.top) &&
+            validReflow(state.reflow, width) &&
             present(state.fullPage, "png"),
         ),
-      ) &&
-      (expected.keyboard.notApplicable
-        ? keyboard?.notApplicable === expected.keyboard.notApplicable
-        : keyboard?.name === expected.keyboard.name &&
-          keyboard.focusRetainedOnEnterAndSpace === true &&
-          keyboard.shiftTabRestored === true &&
-          keyboard.siblingsUnchanged === true &&
-          keyboard.ax?.closed?.expanded === false &&
-          keyboard.ax?.opened?.expanded === true &&
-          keyboard.ax?.reclosed?.expanded === false &&
-          present(keyboard.focusCapture, "png") &&
-          (!expected.keyboard.timestamps?.length ||
-            (keyboard.timestamps?.length ===
-              expected.keyboard.timestamps.length &&
-              keyboard.timestamps.every(
-                ({ token, intact }, index) =>
-                  intact === true &&
-                  token === expected.keyboard.timestamps[index].token,
-              ) &&
-              present(keyboard.revealedCapture, "png"))))
+      )
+    )
+      return false;
+    const target = interactions.find(
+      ({ kind, revealBy }) => kind === "details" && !revealBy?.length,
+    );
+    if (!target)
+      return (
+        timestampHeaders.length === 0 &&
+        expected.keyboard?.notApplicable &&
+        keyboard?.notApplicable === expected.keyboard.notApplicable
+      );
+    const expectedKeyboard = expected.keyboard;
+    if (
+      !keyboard ||
+      keyboard.notApplicable ||
+      !expectedKeyboard ||
+      keyboard.ordinal !== target.ordinal ||
+      keyboard.name !== expectedKeyboard.name ||
+      typeof keyboard.name !== "string" ||
+      !keyboard.name.trim() ||
+      !Number.isInteger(keyboard.tabs) ||
+      keyboard.tabs < 1 ||
+      keyboard.tabs > 160 ||
+      keyboard.outline?.focusVisible !== true ||
+      keyboard.outline.unobscured !== true ||
+      !(parseFloat(keyboard.outline.outlineWidth) > 0) ||
+      !keyboard.outline.outlineStyle ||
+      ["none", "hidden"].includes(keyboard.outline.outlineStyle) ||
+      !keyboard.outline.outlineColor ||
+      ["transparent", "rgba(0, 0, 0, 0)"].includes(
+        keyboard.outline.outlineColor,
+      ) ||
+      !keyboard.next ||
+      !Number.isInteger(keyboard.siblingCount) ||
+      keyboard.siblingCount !== expectedKeyboard.siblingCount ||
+      keyboard.focusRetainedOnEnterAndSpace !== true ||
+      keyboard.shiftTabRestored !== true ||
+      keyboard.siblingsUnchanged !== true ||
+      !validAX(keyboard.ax?.closed, keyboard.name, false) ||
+      !validAX(keyboard.ax?.opened, keyboard.name, true) ||
+      !validAX(keyboard.ax?.reclosed, keyboard.name, false) ||
+      !validReflow(keyboard.revealedReflow, 320, true) ||
+      !present(keyboard.focusCapture, "png") ||
+      !Array.isArray(keyboard.timestamps) ||
+      !keyboard.timestamps.every(validTimestamp) ||
+      !isDeepStrictEqual(
+        keyboard.timestamps.map(({ token }) => token),
+        expectedKeyboard.timestamps?.map(({ token }) => token),
+      ) ||
+      !Array.isArray(keyboard.timestampHeaders) ||
+      !keyboard.timestampHeaders.every(validTimestamp) ||
+      !isDeepStrictEqual(
+        keyboard.timestampHeaders.map(({ token, label }) => ({ token, label })),
+        timestampHeaders,
+      )
+    )
+      return false;
+    return (
+      !keyboard.timestamps.length || present(keyboard.revealedCapture, "png")
     );
   }
 }

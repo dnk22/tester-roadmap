@@ -168,7 +168,13 @@ try {
       const overviews = newDraftOverviews(previous, plan, draft);
       const evidence = { units: inspections, overviews: [] };
       report.overviews = evidence.overviews;
-      await capture(preview.url, evidence, output, overviews);
+      await capture(
+        preview.url,
+        evidence,
+        output,
+        overviews,
+        new Map(draft.map(({ key, lesson }) => [key, lesson.body])),
+      );
     }
     const receipts = readReceipts(reader.records(base, candidate));
     const getArtifact = artifactReader(process.env.GITHUB_TOKEN);

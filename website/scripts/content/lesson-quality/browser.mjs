@@ -8,6 +8,8 @@ import { t } from "../../../src/i18n/messages.ts";
 import {
   captureOverview,
   captureTopPage,
+  expectedTimestampHeaders,
+  overviewFallback,
   isolate,
   proof,
   reflow320,
@@ -292,8 +294,14 @@ async function captureNarrow(browser, url, unit, rendered, prefix) {
         item.ordinal,
         prefix + "-320-dark",
         state.keyboard,
+        rendered.previewScope.timestampHeaders,
       );
     } else {
+      assert.equal(
+        rendered.previewScope.timestampHeaders.length,
+        0,
+        "Source disclosure timing headers have no rendered keyboard target.",
+      );
       state.keyboard = {
         notApplicable: "No top-level native disclosure in this lesson.",
       };
@@ -307,7 +315,31 @@ async function captureNarrow(browser, url, unit, rendered, prefix) {
   }
 }
 
-export async function capture(url, report, output, overviews = []) {
+export async function capture(
+  url,
+  report,
+  output,
+  overviews = [],
+  lessonSources = new Map(),
+) {
+  for (const unit of report.units)
+    for (const rendered of unit.rendered) {
+      const overview = overviews.find(({ lessons }) =>
+        lessons.some(({ path }) => path === rendered.route),
+      );
+      if (!overview) continue;
+      const source = lessonSources.get(unit.key);
+      assert.equal(
+        typeof source,
+        "string",
+        "Missing exact lesson source for supplemental preview scope.",
+      );
+      rendered.previewScope = {
+        overview,
+        timestampHeaders: expectedTimestampHeaders(source),
+        fallbackLabel: overviewFallback(overview),
+      };
+    }
   const browser = await chromium.launch();
   const downloads = new Map();
   try {
@@ -479,11 +511,7 @@ export async function capture(url, report, output, overviews = []) {
             await noJsContext.close();
           }
         }
-        if (
-          overviews.some(({ lessons }) =>
-            lessons.some(({ path }) => path === route),
-          )
-        )
+        if (rendered.previewScope)
           await captureNarrow(browser, url, unit, rendered, prefix);
       }
     }

@@ -167,7 +167,12 @@ status: draft
 
 <table><thead><tr><th>Ngữ cảnh</th><th>Việc thử</th></tr></thead><tbody><tr><td>Hai lượt riêng</td><td>Đối chiếu hạn giữ chỗ</td></tr></tbody></table>
 
-<details><summary>Kiểm tra kết quả theo giờ</summary><div><p><strong>14:37</strong> vẫn nhận được hàng.</p><p><strong>14:38</strong> yêu cầu bị từ chối.</p></div></details>
+<details><summary>Kiểm tra kết quả theo giờ</summary><div>
+<p><strong>14:37 · Lượt độc lập</strong></p>
+<p>Vẫn nhận được hàng.</p>
+<p><strong>14:38 · Lượt độc lập</strong></p>
+<p>Yêu cầu bị từ chối.</p>
+</div></details>
 
 <details><summary>Xem cách đặt lại dữ liệu</summary><p>Tạo lượt khác với đúng một chỗ đã giữ trước khi thử.</p></details>`,
   );
@@ -312,6 +317,7 @@ version: 1
           ],
         };
       }),
+      new Map([[narrow.key, narrow.lesson.body]]),
     );
     for (const { browser } of allowedIslands.rendered)
       for (const { top } of browser) {
@@ -326,6 +332,15 @@ version: 1
     for (const { preview320 } of narrowPreview.rendered) {
       assert.equal(preview320.outcome, "PASS", preview320.error);
       assert.equal(preview320.reflow.viewport, 320);
+      assert.equal(preview320.keyboard.revealedReflow.viewport, 320);
+      assert.ok(
+        preview320.keyboard.revealedReflow.card.scrollWidth <=
+          preview320.keyboard.revealedReflow.card.clientWidth + 1,
+      );
+      assert.deepEqual(
+        preview320.keyboard.timestampHeaders.map(({ label }) => label),
+        ["14:37 · Lượt độc lập", "14:38 · Lượt độc lập"],
+      );
       const { keyboard } = preview320;
       assert.equal(keyboard.name, "Kiểm tra kết quả theo giờ");
       assert.equal(keyboard.outline.focusVisible, true);
