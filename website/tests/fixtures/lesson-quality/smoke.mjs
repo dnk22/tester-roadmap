@@ -216,6 +216,12 @@ version: 1
     release,
     /\/learn\/sample-topic\/sample-chapter\/(?:unreleased|concealed)\//u,
   );
+  for (const prefix of ["", "/en"])
+    for (const route of [draftOverview, draftLesson])
+      await assert.rejects(
+        readFile(join(site, "dist", prefix + route, "index.html")),
+        { code: "ENOENT" },
+      );
   Object.assign(fixture.env, {
     VERCEL: "1",
     VERCEL_ENV: "preview",

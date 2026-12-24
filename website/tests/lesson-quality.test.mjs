@@ -403,9 +403,11 @@ test("published and Draft evidence require intact PDF and screenshot entries and
   assert.equal(check(artifactUnit), true);
   const draftUnit = { ...artifactUnit, status: "draft" };
   assert.equal(check(draftUnit), true);
-  const focus = { ...screen, file: "focus.png" };
-  const reveal = { ...screen, file: "timestamp.png" };
-  const overviewShot = { ...screen, file: "overview.png" };
+  const named = (file) => ({ ...screen, file });
+  const prefix = "stable-vi-0";
+  const focus = named(prefix + "-320-dark-focus.png");
+  const reveal = named(prefix + "-320-dark-timestamp-feedback.png");
+  const overviewShot = named("synthetic-overview-vi-1440-light.png");
   const top = { beforeY: 900, x: 0, y: 0, headerTop: 0, headerHeight: 64 };
   const box = {
     left: 16,
@@ -490,7 +492,18 @@ test("published and Draft evidence require intact PDF and screenshot entries and
     ...route,
     preview320,
     previewScope,
-    browser: route.browser.map((state) => ({ ...state, top: { ...top } })),
+    browser: route.browser.map((state) => {
+      const stem = `${prefix}-${state.width}-${state.theme}`;
+      return {
+        ...state,
+        top: { ...top },
+        fullPage: named(stem + ".png"),
+        interactions: state.interactions.map((interaction, index) => ({
+          ...interaction,
+          capture: named(`${stem}-interaction-${index}-revealed.png`),
+        })),
+      };
+    }),
   };
   const overviews = [
     {
@@ -513,7 +526,9 @@ test("published and Draft evidence require intact PDF and screenshot entries and
         top: { ...top },
         fallbackLabel: null,
         reflow: reflow(state.width),
-        fullPage: overviewShot,
+        fullPage: named(
+          `synthetic-overview-vi-${state.width}-${state.theme}.png`,
+        ),
       })),
     },
   ];
@@ -554,6 +569,38 @@ test("published and Draft evidence require intact PDF and screenshot entries and
     );
   const mutations = [
     ["lesson top absent", (r) => delete r.browser[0].top],
+    [
+      "lesson desktop proof reused on mobile",
+      (r) => (r.browser[1].fullPage = r.browser[0].fullPage),
+    ],
+    [
+      "lesson mobile proof swapped onto desktop",
+      (r) => (r.browser[0].fullPage = r.browser[1].fullPage),
+    ],
+    [
+      "interaction desktop proof reused on mobile",
+      (r) =>
+        (r.browser[1].interactions[0].capture =
+          r.browser[0].interactions[0].capture),
+    ],
+    [
+      "interaction full-page proof reused",
+      (r) => (r.browser[0].interactions[0].capture = r.browser[0].fullPage),
+    ],
+    [
+      "overview desktop proof reused on mobile",
+      (_, o) => (o.browser[1].fullPage = o.browser[0].fullPage),
+    ],
+    [
+      "overview mobile proof swapped onto desktop",
+      (_, o) => (o.browser[0].fullPage = o.browser[1].fullPage),
+    ],
+    [
+      "320 focus and reveal paths reused",
+      (r) =>
+        (r.preview320.keyboard.revealedCapture =
+          r.preview320.keyboard.focusCapture),
+    ],
     ["lesson top displaced", (r) => (r.browser[0].top.y = 999)],
     ["scope absent", (r) => delete r.previewScope],
     ["320 absent", (r) => delete r.preview320],

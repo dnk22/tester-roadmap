@@ -290,7 +290,14 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
     /^[a-f0-9]{64}$/u.test(proof.sha256) &&
     Object.hasOwn(manifest.verifiedFiles ?? {}, proof.file) &&
     manifest.verifiedFiles[proof.file] === proof.sha256;
-  function tested(evidence, interactions, requireTop) {
+  const boundPng = (proof, file) =>
+    present(proof, "png") && proof.file === file;
+  const stateSuffix = {
+    details: "revealed",
+    StepFlow: "next",
+    RangeSimulator: "above-capacity",
+  };
+  function tested(evidence, interactions, prefix) {
     if (evidence.browser?.length !== 2) return false;
     return [
       [1440, 900, "light"],
@@ -306,7 +313,9 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
           return false;
         return (
           present(state.fullPage, "png") &&
-          (!requireTop || validTop(state.top)) &&
+          (!prefix ||
+            (validTop(state.top) &&
+              boundPng(state.fullPage, `${prefix}-${width}-${theme}.png`))) &&
           state.interactions?.length === interactions.length &&
           interactions.every((expected, index) => {
             const observed = state.interactions[index];
@@ -314,7 +323,13 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
               observed.kind === expected.kind &&
               observed.section === expected.section &&
               observed.result === "PASS" &&
-              present(observed.capture, "png")
+              present(observed.capture, "png") &&
+              (!prefix ||
+                (Object.hasOwn(stateSuffix, expected.kind) &&
+                  boundPng(
+                    observed.capture,
+                    `${prefix}-${width}-${theme}-interaction-${index}-${stateSuffix[expected.kind]}.png`,
+                  )))
             );
           })
         );
@@ -334,14 +349,20 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
       return false;
   }
   return render.every(
-    ({ route, sha256: digest, interactions, previewScope, preview320 }) =>
-      item.rendered.some(
+    (
+      { route, sha256: digest, interactions, previewScope, preview320 },
+      routeIndex,
+    ) => {
+      const prefix = previewScope
+        ? unit.key.replace(":", "-") + "-" + routeIndex
+        : null;
+      return item.rendered.some(
         (evidence) =>
           evidence.route === route &&
           evidence.sha256 === digest &&
           (!unit.summary ||
             evidence.pdf?.resourceSha256 === item.pdf.resourceSha256) &&
-          tested(evidence, interactions ?? [], Boolean(previewScope)) &&
+          tested(evidence, interactions ?? [], prefix) &&
           (!previewScope
             ? !preview320
             : testedPreview(
@@ -349,11 +370,13 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
                 previewScope,
                 preview320,
                 interactions ?? [],
+                prefix,
               )),
-      ),
+      );
+    },
   );
 
-  function testedPreview(rendered, scope, expected, interactions) {
+  function testedPreview(rendered, scope, expected, interactions, prefix) {
     const evidence = rendered.preview320;
     if (
       expected?.outcome !== "PASS" ||
@@ -412,7 +435,10 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
             isDeepStrictEqual(state.links, expectedLinks) &&
             validTop(state.top) &&
             validReflow(state.reflow, width) &&
-            present(state.fullPage, "png"),
+            boundPng(
+              state.fullPage,
+              `${requiredOverview.id}-overview-${requiredOverview.shellLocale}-${width}-${theme}.png`,
+            ),
         ),
       )
     )
@@ -457,7 +483,7 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
       !validAX(keyboard.ax?.opened, keyboard.name, true) ||
       !validAX(keyboard.ax?.reclosed, keyboard.name, false) ||
       !validReflow(keyboard.revealedReflow, 320, true) ||
-      !present(keyboard.focusCapture, "png") ||
+      !boundPng(keyboard.focusCapture, prefix + "-320-dark-focus.png") ||
       !Array.isArray(keyboard.timestamps) ||
       !keyboard.timestamps.every(validTimestamp) ||
       !isDeepStrictEqual(
@@ -473,7 +499,11 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
     )
       return false;
     return (
-      !keyboard.timestamps.length || present(keyboard.revealedCapture, "png")
+      !keyboard.timestamps.length ||
+      boundPng(
+        keyboard.revealedCapture,
+        prefix + "-320-dark-timestamp-feedback.png",
+      )
     );
   }
 }
