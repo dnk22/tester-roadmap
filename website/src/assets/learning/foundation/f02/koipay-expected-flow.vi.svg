@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="588" viewBox="0 0 312 588" role="img" aria-labelledby="title description" xml:lang="vi">
+  <title id="title">Đầu gửi và kết quả cần kiểm</title>
+  <desc id="description">Bộ mô phỏng nhà cung cấp KoiPay bên ngoài gửi thông báo thành công sang cổng bán hàng. Tín hiệu đổi tên từ capture_ok ở v1 sang collection_ok ở v2; có mã đơn, số tiền và mã sự kiện. Cổng nhận, đối chiếu mã đơn và số tiền. Nếu khớp, trong vòng 30 giây từ lúc gửi, cổng đưa đơn sang Paid và ghi đúng một mục thanh toán. Gửi lại y hệt cùng mã sự kiện không được ghi thêm hay xử lý lại đơn.</desc>
+
+  <rect x="1" y="1" width="310" height="586" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <g fill="#fff" stroke="#64748b" stroke-width="1.5">
+    <rect x="12" y="48" width="288" height="138" rx="12"/>
+    <rect x="12" y="256" width="288" height="74" rx="12"/>
+    <rect x="12" y="396" width="288" height="91" rx="12" fill="#fbf4f0"/>
+  </g>
+  <g fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M33 187v70m-6-6 6 6 6-6"/>
+    <path d="M33 331v66m-6-6 6 6 6-6"/>
+  </g>
+  <path d="M24 504h264" stroke="#64748b" stroke-width="1.5" aria-hidden="true"/>
+
+  <g font-family="Be Vietnam Pro, Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1e293b">
+    <text id="heading" x="24" y="32" font-size="19" font-weight="700">Đầu gửi và kết quả cần kiểm</text>
+
+    <text id="sender" x="25" y="76" font-size="19" font-weight="700">Bộ mô phỏng KoiPay</text>
+    <text id="external" x="25" y="100">Đại diện nhà cung cấp bên ngoài</text>
+    <text id="versions" x="25" y="127" font-weight="700">Hai tên theo phiên bản</text>
+    <text id="version-one" x="25" y="150">v1: <tspan font-family="DejaVu Sans Mono, monospace" font-weight="700">capture_ok</tspan></text>
+    <text id="version-two" x="25" y="173">v2: <tspan font-family="DejaVu Sans Mono, monospace" font-weight="700">collection_ok</tspan></text>
+
+    <text id="sent" x="52" y="214" font-weight="700" fill="#9a3412">Gửi thông báo thành công</text>
+    <text id="message" x="52" y="238">Mã đơn · Số tiền · Mã sự kiện</text>
+
+    <text id="receiver" x="25" y="284" font-size="19" font-weight="700">Cổng bán hàng</text>
+    <text id="validator" x="25" y="310">Nhận, đối chiếu mã đơn và số tiền</text>
+
+    <text id="if-matched" x="52" y="354" font-weight="700" fill="#9a3412">Nếu thông báo khớp</text>
+    <text id="timing" x="52" y="378">Trong vòng <tspan font-weight="700">30 giây</tspan> từ lúc gửi</text>
+
+    <text id="expected" x="25" y="422" font-size="17" font-weight="700">Kết quả cổng cần tạo</text>
+    <text id="order" x="25" y="446"><tspan font-weight="700">Đơn:</tspan> Paid</text>
+    <text id="report" x="25" y="471"><tspan font-weight="700">Báo cáo:</tspan> đúng 1 mục thanh toán</text>
+
+    <text id="repeat" x="24" y="528" font-weight="700">Gửi lại y hệt, cùng mã sự kiện:</text>
+    <text id="no-extra-entry" x="24" y="552">Không ghi thêm,</text>
+    <text id="no-repeat-order" x="24" y="575">không xử lý lại đơn.</text>
+  </g>
+</svg>

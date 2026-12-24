@@ -8,33 +8,30 @@ locale: "vi"
 version: 1
 ---
 
-## Chọn cấp bằng ranh giới và mục đích
+Hỏi **đối tượng kiểm thử (test object)** là gì, để biết điều gì, căn cứ ở đâu, và ranh giới hệ thống nằm ở đâu. Đây là cách phân biệt **cấp độ kiểm thử (test level)** đáng tin hơn hỏi ai nhấp chuột hay dùng công cụ nào. Cấp độ là nhóm hoạt động theo đích kiểm; không buộc năm nhóm chạy theo một thứ tự.
 
-Một **test level** (cấp độ kiểm thử) là nhóm hoạt động kiểm thử được tổ chức và quản lý cùng nhau. Xác định **test object** (đối tượng đang kiểm) và mục đích trước; dùng **test basis** (căn cứ kiểm thử) như quy tắc, hợp đồng giao tiếp hoặc nhu cầu để đặt kỳ vọng. API, số màn hình và chức danh không quyết định cấp. Các cấp có thể thực hiện chồng thời gian, tùy điều kiện dự án.
+## Một Shop, năm đối tượng hoặc mục đích kiểm
 
-Trong ví dụ giả lập, **Giỏ, Tính giá, Đơn hàng và Nhận hàng đều trong Shop**. **PayLab** là hệ thanh toán bên ngoài. Giỏ gửi số lượng và mã giảm sang Tính giá, Tính giá trả số tiền; đường đó nằm trong Shop. Shop gửi mã đơn và số tiền sang PayLab, PayLab trả kết quả để Shop ghép với đơn; đường đó qua biên hệ thống. Cả hai đều thuộc **integration testing** (kiểm thử tích hợp), không có thêm cấp thứ sáu.
+Shop gồm giỏ hàng, tính tiền, thanh toán/đơn hàng và màn nhận hàng. PayCo là hệ thống đối tác ở **ngoài** Shop. Ranh giới này phân biệt hai cấp của **kiểm thử tích hợp (integration testing)**. Bộ mô phỏng có thể thay PayCo ở một lượt để kiểm cách Shop phản ứng, nhưng không chứng minh hai hệ thống thật tương thích.
 
-## Năm lượt kiểm cho một quy tắc
+Mua 3 chiếc bút giá 22.000 ₫/chiếc, không phí, thuế hay giảm giá: **66.000 ₫**. Các bằng chứng sau là **lượt mô phỏng độc lập**, không phải một chuỗi giao dịch.
 
-Đơn có 2 món × 120.000 ₫, giảm cố định 20.000 ₫ hợp lệ, nhận tại cửa hàng phí 0 ₫. Kỳ vọng **220.000 ₫**. Dưới đây là các lượt độc lập; không có giao dịch thật.
+1. **Thành phần (component/unit):** đưa riêng số 3 và đơn giá 22.000 ₫ vào phần tính. Căn cứ là quy tắc nhân; mong đợi và quan sát đều **66.000 ₫**. Lượt kiểm có thể phát hiện sai phép tính, không kiểm dữ liệu thật do giỏ hàng truyền. Người phát triển thường chạy, tester góp trường hợp kiểm.
+2. **Kiểm thử tích hợp thành phần (component integration testing):** giỏ hàng phải gửi số lượng hiện tại cho phần tính bên trong Shop. Màn có 3, mong đợi gửi 3 và nhận 66.000 ₫. Dấu vết lại **gửi 1, nhận 22.000 ₫**. Tính đúng với 1 vẫn có thể đi cùng sai khác trao đổi. Tester và người phát triển xem hai đầu; chưa biết lỗi trạng thái hay ánh xạ.
+3. **Kiểm thử hệ thống (system testing):** theo đặc tả cả luồng Shop, bộ mô phỏng gửi thành công hợp lệ; sau khi xử lý hết việc của lượt, đơn nên **Paid**, với 3/66.000 ₫. Quan sát đúng số/tiền nhưng **Pending**. Có sai khác luồng hoặc trạng thái để đội kiểm thử và phát triển xem xét, không chứng minh PayCo hỏng.
+4. **Kiểm thử tích hợp hệ thống (system integration testing):** trong sandbox, PayCo gửi callback hợp lệ về **P27 / 66.000 VND** sang Shop. Hợp đồng giao diện mong **Received**; quan sát **Rejected** từ Shop. Lượt này giúp tester, phát triển và bên dịch vụ/vận hành điều tra tương tác, không chứng minh đã quyết toán hay chỉ ra nguyên nhân.
+5. **Kiểm thử chấp nhận (acceptance testing):** với mẫu quầy P27 **khác và độc lập**, đã biết Paid/Ready, nhân viên phải tìm đúng đơn và thấy 3/66.000 ₫ trong luồng quầy, không tra riêng tài chính. Đây là căn cứ nghiệp vụ, khác căn cứ trao đổi với PayCo. Tester chuẩn bị và quan sát, người dùng dự kiến thực hiện nếu phù hợp. **Chưa chạy**; không có kết quả chấp nhận. Callback qua cũng không chứng minh được việc ở quầy.
 
-| Cấp                                                              | Đối tượng, căn cứ và ví dụ bằng chứng                                                                                                                                                                        |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Component testing** (kiểm thử thành phần hoặc đơn vị)          | Kiểm Tính giá riêng theo quy tắc. Đầu vào đúng mà trả 240.000 ₫ thay vì 220.000 ₫: kết quả tính giảm chưa đúng.                                                                                              |
-| **Component integration testing** (kiểm thử tích hợp thành phần) | Kiểm việc trao đổi giữa Giỏ và Tính giá theo thỏa thuận nội bộ. Tính riêng đúng, nhưng Giỏ gửi 1 thay vì 2: sai lệch khi trao đổi trong Shop.                                                                |
-| **System testing** (kiểm thử hệ thống)                           | Kiểm Shop đã ráp theo đặc tả. Từ giỏ tạo đúng đơn và tổng 220.000 ₫ với PayLab mô phỏng thành công. Phép kiểm đạt trong Shop, không xác nhận giao tiếp thật với PayLab.                                      |
-| **System integration testing** (kiểm thử tích hợp hệ thống)      | Đối chiếu hợp đồng giao tiếp giữa Shop và PayLab trong môi trường thử đại diện. Shop gửi đúng số tiền, nhưng không ghép được kết quả với mã đơn theo hợp đồng: trao đổi chưa đạt, chưa biết bên nào gây sai. |
-| **Acceptance testing** (kiểm thử chấp nhận, nghiệm thu)          | Đối chiếu nhu cầu quầy: tìm đúng đơn đã trả và xác nhận giao một lần. Người đại diện quầy không phân biệt được đơn chưa trả: nhu cầu chưa được đáp ứng, dù các màn hình có thể đúng đặc tả hiện có.          |
+Cùng dùng màn hình nhận hàng nhưng so hành vi với đặc tả Shop là đích hệ thống; để người dùng dự kiến thực hiện công việc theo tiêu chí nghiệp vụ là đích chấp nhận. Một luồng từ đầu đến cuối không tự quyết định cấp độ.
 
-Người chọn để phối hợp tùy bằng chứng cần: người có thể cô lập thành phần; người phụ trách các phần hoặc hai hệ giao tiếp; người có quyền kiểm toàn Shop; người dùng, vận hành hoặc bên thẩm định khi nghiệm thu. Kiểm đầu-cuối (**E2E**) nói đến hành trình liền mạch trong phạm vi đã nêu, không tự là nghiệm thu.
+## Hai câu hỏi về chấp nhận
 
-## Nhận diện hình thức nghiệm thu
+**Xác nhận điều gì?** **User Acceptance Testing (UAT)**, kiểm thử chấp nhận của người dùng: người dùng thực hiện được nhiệm vụ; **Operational Acceptance Testing (OAT)**, kiểm thử chấp nhận vận hành: đội vận hành có thể vận hành và hỗ trợ, chẳng hạn khôi phục bản sao lưu thử; theo hợp đồng: điều khoản đã thỏa thuận; theo quy định: yêu cầu thực sự áp dụng.
 
-**UAT** đối chiếu công việc của người dùng; **nghiệm thu vận hành** đối chiếu khả năng tiếp quản/vận hành như khôi phục theo tiêu chí; **nghiệm thu theo hợp đồng** dựa trên điều khoản chấp nhận; **nghiệm thu theo quy định** dựa trên yêu cầu áp dụng với bên có thẩm quyền thích hợp.
+**Thử ở môi trường nào?** Alpha và beta đều do vai trò **bên ngoài tổ chức phát triển** thực hiện theo định nghĩa ISTQB. Alpha ở môi trường kiểm thử của bên phát triển; beta ở địa điểm/môi trường ngoài môi trường kiểm thử đó. Cùng nhân viên và cùng tác vụ quầy, thay môi trường có thể đổi alpha thành beta nhưng không đổi mục đích UAT. Không bắt buộc công khai hay theo một thứ tự cố định.
 
-**Alpha** và **beta** đều do người đảm nhiệm vai trò bên ngoài tổ chức phát triển thực hiện. Alpha ở môi trường kiểm thử của bên phát triển; beta ở địa điểm bên ngoài môi trường đó. QA nội bộ khác đội không đủ để gọi alpha hay beta; số phiên bản cũng không xác định được.
+## Đọc thêm
 
-## Tài liệu tham khảo
-
-- [ISTQB CTFL v4.0.1, §2.2–2.2.1 (tr. 28–29)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=28): phân biệt năm cấp và mục tiêu nghiệm thu.
-- [ISTQB Glossary v3.3, ghi chú thuật ngữ (tr. 6)](https://api.glossary.istqb.org/storage/help/R0uz58NqLzUz48LVUuyGSF76NFj4LHQazSs0GlNS.pdf#page=6): phân biệt alpha và beta theo người thực hiện và nơi kiểm thử.
+- [ISTQB CTFL v4.0.1, §2.2.1](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=29): năm cấp độ và các khía cạnh để phân biệt.
+- [ISTQB Glossary, các mục alpha/beta](https://api.glossary.istqb.org/storage/help/R0uz58NqLzUz48LVUuyGSF76NFj4LHQazSs0GlNS.pdf#page=6): vai trò bên ngoài và môi trường thử.
+- [ISTQB Acceptance Testing Syllabus v1.0, §1.1](https://istqb.org/wp-content/uploads/2024/11/ISTQB-CT-AcT_Syllabus_v1.0_2019.pdf#page=8): mục đích và các hình thức chấp nhận.

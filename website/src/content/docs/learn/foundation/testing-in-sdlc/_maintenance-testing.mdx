@@ -19,122 +19,133 @@ references:
     importance: "recommended"
     description: "Hoạt động kích hoạt, phạm vi và phân tích ảnh hưởng khi bảo trì."
     verifiedAt: "2026-12-23"
-  - title: "ISO/IEC/IEEE 14764:2022, phần tóm lược công khai"
-    url: "https://www.iso.org/standard/80710.html"
-    provider: "ISO"
+  - title: "ISTQB Glossary: maintenance testing"
+    url: "https://glossary.istqb.org/en_US/term/maintenance-testing"
+    provider: "ISTQB"
     type: "documentation"
     language: "en"
     access: "free"
-    importance: "optional"
-    description: "Bối cảnh phạm vi bảo trì phần mềm; bài học không suy ra quy trình lưu trữ hay khôi phục cụ thể từ phần tóm lược."
+    importance: "recommended"
+    description: "Định nghĩa kiểm thử bảo trì và cách ISTQB xếp thuật ngữ này vào loại kiểm thử."
+    verifiedAt: "2026-12-24"
 ---
 
 import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
-import payLabMaintenanceWitnesses from "../../../../../assets/learning/foundation/f02/paylab-maintenance-witnesses.vi.svg?url&no-inline";
-
-Khách mở Shop sau một lần nâng cấp vẫn thấy nút thanh toán ở đúng chỗ cũ. Với người vận hành, câu hỏi khác hẳn: đơn mới còn nhận đúng trạng thái không, và đơn đã tạo tháng trước còn hoàn tiền được không? Giao diện không đổi, nhưng cả việc đang làm lẫn dữ liệu đã có đều có thể bị ảnh hưởng.
+import Term from "../../../../../features/learning/Term.astro";
+import koipayExpectedFlow from "../../../../../assets/learning/foundation/f02/koipay-expected-flow.vi.svg?url&no-inline";
 
 <LearningBlock kind="objectives" locale="vi" id="f02-07-objectives">
 
-- Nhận ra những thay đổi nào cần kiểm thử bảo trì.
-- Giải thích vì sao phạm vi không tỷ lệ trực tiếp với số màn hình đổi.
-- Chọn bằng chứng phù hợp cho hệ đang dùng, dữ liệu di chuyển hoặc hệ sắp ngừng.
+- Nhận ra thay đổi nào kích hoạt kiểm thử bảo trì và vì sao có thể kiểm ngay trong diễn tập.
+- Lần từ chỗ thay đổi đến công việc và dữ liệu phụ thuộc; giải thích phạm vi theo rủi ro, quy mô hệ và quy mô thay đổi.
+- Chọn bằng chứng thích hợp và phân biệt điều mong đợi, điều đã quan sát và lượt chưa chạy.
 
 </LearningBlock>
 
-## Thứ gì đổi, thứ gì phải còn dùng được?
+Cổng bán hàng đã hoạt động. Nhà cung cấp thanh toán KoiPay báo sẽ đổi tên tín hiệu thành công mà họ gửi sang cổng. Không có màn hình nào đổi. Nếu cổng không còn nhận ra tín hiệu mới, người bán vẫn có thể thấy nút và bảng quen thuộc nhưng một đơn đã hoàn tất ở phía thanh toán có thể còn chờ trên cổng. Vậy cần nhìn vào đâu để biết bản thay đổi có giữ được công việc đang chạy?
 
-**Maintenance testing** (kiểm thử trong giai đoạn bảo trì) diễn ra khi thay đổi hoặc đưa ra khỏi vận hành một hệ thống đã được sử dụng. Hệ đã có người dùng, dữ liệu và công việc phụ thuộc vào nó. Vì thế, bên cạnh việc xem phần thay đổi có đáp ứng kỳ vọng mới, ta cần xem những việc đáng lẽ giữ nguyên có còn làm được không.
+## Khi nào thay đổi trở thành chuyện bảo trì?
 
-Ba nhóm dưới đây là **ba lý do kích hoạt** kiểm thử, không phải các bước theo thứ tự. Một lần chuyển hệ có thể vừa đổi môi trường, vừa phải ngừng phần cũ.
+<Term term="Maintenance testing" gloss="kiểm thử bảo trì" locale="vi" /> là một
+loại kiểm thử đánh giá tác động của sửa đổi đối với một hệ đã vận hành hoặc môi
+trường vận hành của nó. “Đã vận hành” nói về **hệ đang được bảo trì**, không
+buộc người kiểm thử đợi đến khi **thay đổi** đã chạy thật. Chuẩn bị và chạy một
+bản diễn tập trước khi đưa thay đổi bảo trì vào vận hành vẫn phục vụ mục tiêu
+này. Đó không phải phép thử cho lần đầu đưa sản phẩm vào sử dụng.
 
-| Điều kích hoạt                                                                                                 | Bằng chứng cần tìm                                                                                                                                                          |
-| -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Sửa đổi:** bản sửa gấp (_hotfix_), cải tiến có kế hoạch, thay đổi hiệu năng hoặc khả năng bảo trì.           | Sau hotfix tính phí, dùng trường hợp từng sai để xác nhận bản sửa. Với một cải tiến, kiểm kỳ vọng của chính cải tiến và những luồng liên quan vẫn phải đúng.                |
-| **Đổi môi trường hoặc di chuyển:** chuyển máy chủ, đổi nền tảng, nâng cấp dịch vụ tích hợp hay chuyển dữ liệu. | Xem hệ có còn hiểu đúng đầu vào hoặc kết quả từ phần vừa đổi không. Nếu chuyển dữ liệu, đối chiếu đúng hồ sơ, giá trị và trạng thái, không chỉ nhìn thấy dữ liệu xuất hiện. |
-| **Ngừng vận hành** (_retirement_): dừng hệ hay một phần dịch vụ.                                               | Nếu đã có yêu cầu giữ hồ sơ, cần bằng chứng đọc, tìm hoặc khôi phục hồ sơ theo yêu cầu và quyền đã chốt, ngay cả khi hệ cũ không còn phục vụ.                               |
+Bài trước phân biệt mục đích của từng lượt thử. Trong bảo trì, nếu sửa một lỗi đã biết, **kiểm thử xác nhận** xem trường hợp từng sai có còn sai sau bản sửa không. **Kiểm thử hồi quy** kiểm các hành vi vốn đúng nhưng có thể bị ảnh hưởng ngoài ý định. Cả hai có thể cùng cần cho một bản sửa. Với một cải tiến có kế hoạch, ta kiểm kỳ vọng mới và những hành vi cần giữ; không nhất thiết có lỗi cũ để xác nhận.
 
-“Bảo trì” nói **vì sao đang kiểm** trong vòng đời của hệ; “xác nhận” và “hồi quy” nói **mục đích của phép kiểm**. Một hotfix có thể cần cả hai. Ngược lại, nâng cấp dịch vụ vì phiên bản cũ sắp hết hỗ trợ không nhất thiết có lỗi gốc để xác nhận; vẫn cần kiểm thay đổi và những việc đang phụ thuộc vào nó.
+Kiểm thử bảo trì là một loại kiểm thử theo ISTQB, không phải cấp độ thứ sáu. Bốn loại được giới thiệu ở mục 2.2.2 của giáo trình không phải danh sách đầy đủ.
 
-## Từ một nâng cấp nhỏ tới việc cả hệ phải giữ
+Nhận diện lý do kích hoạt từ chính thứ thay đổi:
 
-**Phân tích ảnh hưởng** (_impact analysis_) là lần theo những nơi dùng kết quả, dữ liệu hay khả năng của phần sắp đổi, để thấy điều gì có thể bị tác động. Có thể làm ngay **trước khi quyết định** thực hiện thay đổi: nếu biết hệ còn phải đọc hồ sơ của bản cũ, nhóm sẽ không chỉ ước lượng kiểm đơn mới. Khi đã có thông tin và kết quả trên môi trường thử, cập nhật lại phạm vi theo những gì thực sự đổi hoặc sai.
+- **Sửa hoặc cải tiến hệ đang dùng.** Bản sửa gấp, một tính năng mới có kế hoạch, một cải tiến tốc độ hoặc cách tổ chức phần mềm để dễ sửa sau này đều có thể kích hoạt. Kiểm điều bản đó định sửa hoặc cải thiện và những luồng phụ thuộc cần giữ. Làm gấp không đổi tiêu chí để kết luận.
+- **Nâng cấp hoặc chuyển môi trường vận hành.** Đổi nền tảng, cấu hình hay phiên bản dịch vụ kết nối có thể đổi cách hai bên trao đổi dù giao diện giữ nguyên. Nếu một phần việc là chuyển dữ liệu, cần kiểm cả bản ghi và khả năng sử dụng ở nơi nhận.
+- **Ngừng vận hành một hệ hoặc một dịch vụ.** Xác định dữ liệu nào phải chuyển hoặc lưu theo yêu cầu. Nếu công việc còn đòi hỏi tra cứu hoặc khôi phục sau khi tắt hệ cũ, việc đó cũng cần bằng chứng.
 
-- **Rủi ro của thay đổi:** điều gì có thể hỏng và hậu quả là gì? Một lỗi cập nhật trạng thái có thể làm bộ phận xử lý đơn không biết nên giao hay chờ.
-- **Độ lớn hệ hiện tại:** bao nhiêu phần, loại dữ liệu hoặc hệ khác đang dựa vào hành vi đó? Nếu nhiều quầy dùng chung kết quả thanh toán, cần xem những đường liên quan chứ không chỉ màn hình của một quầy.
-- **Độ lớn thay đổi:** những hành vi, dữ liệu hay cách hai bên trao đổi có thay đổi rộng không? Một bản nâng cấp đụng đến kết quả giao dịch và hồ sơ lịch sử khác với sửa nhãn ở màn hình cô lập.
+Các nhóm không phải thứ tự thực hiện. Một dự án có thể chuyển dữ liệu trước rồi ngừng hệ cũ; hai việc này đặt ra hai câu hỏi kiểm khác nhau.
 
-Ba yếu tố này giúp giải thích lựa chọn chứ không phải phép tính ra số ca. Ngay cả khi nút bấm giống hệt trước, đổi cách dịch vụ báo kết quả có thể đáng ưu tiên hơn một bản sửa giao diện thấy rõ. Ta đọc luồng phụ thuộc để chọn phép kiểm cho phần đổi **và** những phần cần giữ.
+## Theo dấu tín hiệu đi qua cổng bán hàng
 
-### Hai hồ sơ, hai điều phải chứng minh
+**Phân tích tác động** bắt đầu bằng chỗ sẽ đổi, rồi lần đến các luồng và dữ liệu dùng trực tiếp hoặc gián tiếp kết quả từ chỗ đó. Có thể làm việc này ngay khi nhóm còn cân nhắc thay đổi. Nó cho biết nên kiểm ở đâu, không cho biết kết quả lượt thử sẽ là gì.
 
-Shop đang nâng nhà cung cấp giả định **PayLab từ v1 lên v2**. Ví dụ dùng môi trường thanh toán thử (_sandbox_) và hồ sơ dựng sẵn (_fixture_), không có thanh toán hay hồ sơ thật. _Đối soát_ ở đây là đối chiếu các bản ghi để biết mã đơn, trạng thái và số tiền liên quan có khớp hay không.
+Trong tình huống giả định này, **KoiPay là nhà cung cấp bên ngoài**; **cổng bán hàng** là hệ đã vận hành, do bên bán sử dụng. Cổng nhận thông báo KoiPay gửi và kiểm mã đơn cùng số tiền theo quy tắc của cổng. Với ví dụ thử, một **bộ mô phỏng** thay KoiPay để phát thông báo và ghi dấu giao thông báo. Không có giao dịch thật.
 
-| Dấu vết từ PayLab đến Shop                                    | Hành vi phải giữ theo yêu cầu giả lập                                                                           |
-| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Chưa nhận thông báo kết quả cho đơn                           | Đơn vẫn **chờ thanh toán** (_pending_), không tự chuyển sang đã thanh toán.                                     |
-| PayLab báo chấp nhận giao dịch **O-701**, **420.000 ₫**       | Kết quả phải gắn đúng **O-701**, đơn chuyển sang **đã thanh toán**, và đối soát có đúng **một dòng 420.000 ₫**. |
-| Môi trường thử gửi lại **cùng thông báo chấp nhận** cho O-701 | Vẫn cùng kết quả nghiệp vụ; Shop phải giữ đúng một dòng đối soát cho giao dịch đó.                              |
+Thông báo thành công ở phiên bản cũ mang tên `capture_ok`; phiên bản mới gọi là `collection_ok`. Đây là hai tên theo hai phiên bản, không phải hai thông báo nối tiếp. Thông báo chứa **mã đơn, số tiền và mã sự kiện**. Mã sự kiện nhận diện lần phát sinh tín hiệu và được giữ lại nếu gửi lại y hệt chính tín hiệu đó.
 
-Đọc riêng đường của đơn lịch sử: **O-702 có bản ghi thanh toán 420.000 ₫ từ v1 → mở đúng hồ sơ đó trong v2 → kiểm hoàn một phần 90.000 ₫ gắn với giao dịch cũ → đối chiếu số tiền ròng còn lại.** Đây không phải bước tiếp theo của O-701; nó kiểm khả năng dùng dữ liệu cũ sau nâng cấp.
+Trên bảng đơn, **Pending** là đang chờ thanh toán; **Paid** là đã thanh toán.
 
 <Figure
-  caption="Hai đường đối chiếu của Shop sau nâng cấp giả lập. Đọc từng hồ sơ riêng; các mũi tên chỉ chỗ kiểm tiếp, không phải kết quả đã có."
+  caption="Luồng mong đợi trong mô phỏng: đầu gửi ở ngoài, trạng thái đơn và mục thanh toán do cổng bán hàng tạo."
   image={{
-    src: payLabMaintenanceWitnesses,
-    width: 360,
-    height: 407,
-    alt: "O-701: từ thông báo chấp nhận, kiểm mã đơn, trạng thái rồi đọc đối soát. Riêng O-702: từ bản ghi thanh toán v1, mở đúng hồ sơ trong v2 rồi kiểm kết quả hoàn có nối đúng giao dịch cũ.",
+    src: koipayExpectedFlow,
+    width: 312,
+    height: 588,
+    alt: "Bộ mô phỏng nhà cung cấp KoiPay bên ngoài gửi thông báo thành công sang cổng bán hàng. Tín hiệu đổi tên từ capture_ok ở v1 sang collection_ok ở v2; có mã đơn, số tiền và mã sự kiện. Cổng nhận, đối chiếu mã đơn và số tiền. Nếu khớp, trong vòng 30 giây từ lúc gửi, cổng đưa đơn sang Paid và ghi đúng một mục thanh toán. Gửi lại y hệt cùng mã sự kiện không được ghi thêm hay xử lý lại đơn.",
   }}
 />
 
-| Phiếu trên môi trường thử        | Quan sát đang có                                                                                   |
-| -------------------------------- | -------------------------------------------------------------------------------------------------- |
-| **O-701**, giao dịch mới trên v2 | Sau khi bộ dữ liệu thử gửi lại cùng thông báo, nơi đối soát hiện **hai dòng 420.000 ₫** cho O-701. |
-| **O-702**, hồ sơ có từ v1        | Trên v2 đọc được khoản gốc **420.000 ₫**; chưa có lượt đối chiếu kết quả hoàn **90.000 ₫**.        |
+Để đối chiếu một lượt, theo **cùng mã đơn và số tiền** giữa dữ liệu được gửi, bảng đơn và báo cáo của cổng. Bảng đơn cho biết đơn ở trạng thái nào; báo cáo cho biết có bao nhiêu mục thanh toán được ghi cho đơn đó. Hai chỗ đọc khác nhau, nhận xét ở một chỗ không thay cho chỗ còn lại.
 
-**Chọn bằng chứng trước khi mở phản hồi.** Với O-701, nói rõ điều gì đã sai, vì sao hai dòng không đồng nghĩa hai lần giao dịch thật, và trạng thái nào đúng khi chưa có thông báo kết quả. Với O-702, tính số ròng rồi chỉ ra một bằng chứng nối được kết quả hoàn tiền với hồ sơ cũ. Nếu thời gian ít, điều gì đáng kiểm trước một lượt so từng chi tiết giao diện?
+### M701: ghi gì khi mới có dấu giao?
+
+Bắt đầu với đơn **M701**, **180.000 ₫**, đang **Pending**. Bộ mô phỏng KoiPay gửi một thông báo v2 `collection_ok` đúng mã đơn và số tiền vào cổng bán hàng. Hiện bạn chỉ được cấp dấu giao của bộ mô phỏng.
+
+Nếu đồng nghiệp bảo ghi **Đạt** ngay, bạn sẽ điền dòng kết quả thế nào? Nêu **hai chỗ phải đối chiếu trên cổng**, **mốc tính từ lúc gửi** và giải thích vì sao dấu giao có hoặc không đủ. Tự nêu câu trả lời trước khi mở quan sát.
 
 <details>
-<summary>Đối chiếu chứng cứ cho đơn mới và hồ sơ cũ</summary>
+<summary>Mở quan sát M701</summary>
 
-- **O-701:** Sau thông báo chấp nhận, đối chiếu mã đơn với trạng thái và bản ghi đối soát. Mặc dù cùng thông báo được gửi lại, kỳ vọng vẫn là **một dòng 420.000 ₫**. Hai dòng là sai lệch có thật trong phép kiểm đối soát trên môi trường thử, không chứng minh có hai giao dịch thanh toán riêng, có khách bị thu hai lần hay vì sao dữ liệu bị nhân đôi. Đơn chưa nhận kết quả phải còn chờ theo yêu cầu giả lập; nếu chưa đọc trạng thái, ghi phần đó là chưa có bằng chứng.
-- **O-702:** Tìm bản ghi kết quả hoàn nối đúng giao dịch cũ của O-702, kiểm số hoàn **90.000 ₫** và số ròng **420.000 ₫ − 90.000 ₫ = 330.000 ₫**. Mở được hồ sơ gốc mới là điều kiện để kiểm tiếp, không chứng minh đã hoàn tiền và đối soát đúng.
-- **Nếu phải chọn:** Ưu tiên bằng chứng về mã đơn, số tiền, trạng thái, đối soát và khả năng xử lý hồ sơ cũ. Chúng quyết định công việc phía sau có làm đúng không. Một luồng xử lý đơn không đổi nhưng nhận trạng thái thanh toán cũng đáng kiểm hồi quy. Nếu không có đối chiếu tương đương trên v1, mô tả đúng sai lệch v2 chứ chưa kết luận lỗi đối soát mới phát sinh.
+**Mong đợi ở giây 30:** M701 là **Paid** và báo cáo có đúng **1 mục 180.000 ₫** của M701.
+
+**Quan sát mô phỏng ở giây 30:** Bộ mô phỏng KoiPay ghi giao được thông báo. Cổng vẫn hiển thị M701 **Pending**; báo cáo có **0 mục** của M701.
+
+Nếu chỉ được cấp dấu giao, hai đầu ra chưa được quan sát, nên không thể ghi Đạt. Khi có đủ quan sát tại giây 30, ghi **Không đạt ở lượt mô phỏng M701**: cả trạng thái lẫn báo cáo đều khác kỳ vọng. Dấu giao có ích để định hướng, không chứng minh cổng đã đối chiếu đúng hoặc đã ghi kết quả nghiệp vụ.
+
+Để người khác dựng lại lượt này, ghi bản đang thử, môi trường, mã đơn và mã sự kiện dùng trong lượt, hai đầu ra và mốc quan sát. Việc tiếp theo có thể là xin dấu vết thử xem thông báo đúng đã tới đầu nhận của cổng chưa. Kết quả hiện có chưa xác nhận nguyên nhân hay lỗi thuộc bên nào.
 
 </details>
 
-Khi bàn giao, người đọc cần biết đây là bản nào, môi trường và bộ hồ sơ nào, bản ghi nào đã thấy, phần nào chưa đọc hoặc chưa chạy. Ví dụ: “PayLab v2, sandbox, O-701: thấy 2 dòng 420.000 ₫ sau khi nhận lại cùng thông báo, kỳ vọng 1 dòng. Chưa đối chiếu trạng thái chưa có thông báo; O-702 chưa có kết quả hoàn tiền.” Báo điều đã kiểm như vậy không đòi quyền tự triển khai hay truy cập dữ liệu thật.
+### Hai lượt cần giữ riêng trên phiếu kiểm
 
-## Có tệp hoặc có đủ số dòng chưa phải là xong
+Để kiểm khi nhận lại một tín hiệu hoặc khi dùng hồ sơ từ phiên bản cũ, dùng hai lượt có dữ liệu thử độc lập. Không dùng tiếp đơn M701.
 
-| Hiện vật vừa có                                                                                                                                                           | Kỳ vọng cần kiểm và kết luận                                                                                                                                                                     |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Chuyển dữ liệu:** trước khi chuyển có 12 mã đơn giả duy nhất từ M-01 đến M-12. Bản nhận cũng có 12 dòng, nhưng M-04 xuất hiện hai lần và M-09 biến mất.                 | Không đạt yêu cầu giữ đủ 12 mã đã biết dù số dòng không đổi. Đối chiếu mã trước, rồi kiểm đơn vị tiền và trạng thái theo cùng mã để biết nội dung còn đúng, không chỉ để biết có dòng tương ứng. |
-| **Ngừng hệ quản lý đơn cũ:** yêu cầu đã chốt là người được phép còn tìm và đọc được đơn thử M-09. Có tệp lưu nhưng thử qua đường truy xuất được phép không tìm được M-09. | Chưa có bằng chứng đáp ứng yêu cầu truy xuất. Kiểm trên kho giả bằng một hồ sơ đã biết; nếu còn yêu cầu khôi phục thì cần quan sát cả kết quả khôi phục trong phạm vi được phép.                 |
+- **M702, gửi lại cùng sự kiện.** Ban đầu, sự kiện đúng đã được xử lý, đơn Paid và báo cáo có 1 mục. Gửi lại y hệt dữ liệu với **cùng mã sự kiện**. Mong đợi đơn vẫn Paid, báo cáo vẫn đúng 1 mục, không ghi thêm vào sổ thanh toán và không làm lại phần xử lý đơn. **Chưa chạy (NOT_RUN).** Chưa thể nói hệ có tạo mục trùng hay không. Nếu sau một lượt thực sự quan sát được hai mục thì đó là sai lệch báo cáo; phải có thêm bằng chứng mới kết luận có xử lý đơn hoặc thu tiền hai lần.
+- **M672, hoàn một phần giao dịch từ v1.** Hồ sơ v1 ở trạng thái Paid, khoản gốc **240.000 ₫**, chưa hoàn tiền. Trong môi trường thử, đề nghị hoàn **40.000 ₫**. Mong đợi đúng 1 khoản hoàn nối với **mã giao dịch thanh toán cũ**, trạng thái **Partially refunded** (đã hoàn một phần), số thu ròng **200.000 ₫**. **Chưa chạy (NOT_RUN).** Mở được hồ sơ M672 chỉ cho biết hồ sơ có thể đọc; chưa chứng minh thao tác hoàn đạt.
 
-Ở tình huống thứ hai, nếu chưa biết ai phải được đọc hay dữ liệu nào cần giữ, hỏi người sở hữu yêu cầu trước khi viết kỳ vọng. Không tự đặt thời hạn lưu, mặc định phải có một kiểu tệp nhất định, hoặc dùng dữ liệu thật để thử. Điểm chung của hai tình huống: hiện vật tồn tại không chứng minh công việc mà người dùng phụ thuộc đã hoạt động sau thay đổi.
+Chọn M702 vì việc giao lại đi qua đường nhận vừa đổi và có thể ảnh hưởng báo cáo hoặc xử lý đơn. Chọn M672 để xem một việc đối với giao dịch lịch sử, vốn phải giữ, còn làm được sau thay đổi. Nếu một lượt cho thấy sai lệch và nhóm có bản sửa, chạy lại đúng trường hợp từng sai nhằm xác nhận bản sửa; hai lượt ở trên giúp kiểm hành vi có thể bị ảnh hưởng. Đó là những mục đích khác nhau trong cùng bối cảnh bảo trì, không phải kết quả đã có.
 
-### Thử chuyển sang hệ thư viện
+## Phạm vi thay đổi khi biết thêm một nơi phụ thuộc
 
-Một thư viện dùng chung danh sách hồ sơ ở nhiều quầy. Họ chuyển nơi lưu hồ sơ và sẽ ngừng hệ cũ. Tập thử có 8 mã đã biết; bản nhận có 8 dòng nhưng thiếu L-03 và có hai dòng L-07. Sau khi tắt hệ cũ, nhân viên được phép vẫn phải mở được hồ sơ giả L-03.
+Nếu phải ưu tiên, đừng đếm số màn hình hay số chỗ sửa. Phân tích ba yếu tố trước khi chọn lượt:
 
-Hãy chọn một phép kiểm cần ưu tiên khi chuyển và một phép kiểm khi hệ cũ ngừng phục vụ. Vì sao phạm vi này khác một lần chỉnh chữ trên nút? Bạn vẫn chưa được kết luận điều gì?
+- **Rủi ro của thay đổi:** việc sai nghiêm trọng đến đâu và khả năng xảy ra có căn cứ gì? Ở cổng bán hàng, nếu trạng thái sai thì người bán có thể giữ lại đơn đáng lẽ được xử lý. Đầu nhận phụ thuộc trực tiếp vào tên tín hiệu, nên cần kiểm đường này ngay. Nếu chưa biết một luồng có dùng chung đường nhận hay không, ghi là chưa biết, không kết luận nó an toàn.
+- **Quy mô hệ đang dùng:** có bao nhiêu phần, loại hồ sơ hoặc công việc có thể phụ thuộc? Một cổng lớn có thể có nhiều luồng đọc kết quả thanh toán. Biết bảng đơn đúng chưa đủ nếu báo cáo hoặc bộ phận xử lý đơn đọc kết quả theo đường khác.
+- **Quy mô của chính thay đổi:** thay một nhãn chữ ở trang tĩnh tách biệt khác với đổi định dạng thông báo, môi trường chạy và nơi lưu dữ liệu cùng lúc. Đổi **một** tên tín hiệu là phạm vi sửa hẹp nhưng vẫn có thể chạm mọi đơn đi qua đầu nhận đó.
 
-<details>
-<summary>Đối chiếu lựa chọn cho thư viện</summary>
+Với cổng này, ưu tiên bằng chứng Paid và báo cáo, rồi chọn lượt gửi lại và hoàn giao dịch cũ theo phụ thuộc. Nếu kiểm được bên nhận nhưng chưa có dữ liệu lịch sử thích hợp, ghi rõ hoãn M672 và rủi ro còn lại: chưa biết giao dịch v1 có hoàn đúng hay không. Khi có thêm bằng chứng, cập nhật phạm vi. Chẳng hạn, nếu xác nhận quy trình bàn giao dùng trạng thái đơn của cổng, thêm một quan sát đúng ở quy trình bàn giao; không tự gán sai lệch cho chính quy trình đó.
 
-Khi chuyển, đối chiếu từng mã với tập mẫu trước khi chuyển, rồi kiểm nội dung theo mã, chẳng hạn trạng thái đang mượn hay đã trả. Thiếu L-03 và trùng L-07 là không đạt, dù đếm đủ tám dòng. Kết quả trên tám mẫu không khẳng định mọi hồ sơ ngoài mẫu dùng được.
+## Chuyển bản ghi và tắt hệ cũ cần hai cách đối chiếu
 
-Khi ngừng hệ cũ, dùng đường truy xuất được phép trên kho giả để tìm và mở đúng L-03. Chỉ thấy tệp lưu hoặc chưa chạy phép truy xuất thì chưa thể kết luận mở được hồ sơ sau khi dừng hệ. Đổi nơi lưu có thể làm gián đoạn việc tra hồ sơ ở nhiều quầy, nên chọn kiểm các chỗ phụ thuộc đó thay vì chỉ nhìn giao diện như khi sửa một nhãn cô lập.
+**Khi chuyển dữ liệu: so bản ghi theo định danh.** Bản chụp dữ liệu thử có hai mục, cần giữ đúng từng mục ở nơi mới:
 
-</details>
+- **A11:** trước chuyển là Paid, **115.000 ₫**; sau chuyển mong đúng A11, đúng trạng thái và số tiền này.
+- **A12:** trước chuyển là Refunded (đã hoàn tiền), **74.000 ₫**; sau chuyển mong đúng A12, đúng trạng thái và số tiền này.
+
+Hai mục có tổng **189.000 ₫**. Nếu trạng thái của A11 và A12 bị gắn nhầm cho nhau, số dòng và tổng tiền vẫn đúng nhưng dữ liệu theo đơn sai. Đây là cách thấy điểm mù của phép đếm, **không phải kết quả đã quan sát**; lượt chuyển chưa chạy. Dùng đúng quy tắc nhận diện hồ sơ ở hệ đó: nếu một mã chỉ duy nhất trong từng nhóm, phải giữ cả nhóm lẫn mã khi so. Kiểm thiếu, trùng hoặc sai giá trị theo định danh; nếu công việc cần dùng dữ liệu mới, thêm một lượt sử dụng phù hợp thay vì chỉ đọc bản ghi.
+
+**Khi ngừng dịch vụ: thử công việc vẫn phải làm sau khi tắt.** Giả sử dịch vụ xuất dữ liệu cũ sẽ dừng, còn hồ sơ thử **AR-22** phải lưu theo kế hoạch. Trong diễn tập, sau khi tắt dịch vụ cũ, người có đúng quyền cần tìm và đọc đúng AR-22 cùng các trường đã chốt qua kho lưu. Nếu kế hoạch còn yêu cầu khôi phục, diễn tập khôi phục trong môi trường riêng, rồi đối chiếu dữ liệu phục hồi với mẫu đã biết và xem có dùng được theo yêu cầu không.
+
+Cả hai phép kiểm AR-22 **chưa chạy**. Tệp lưu xuất hiện mới là bằng chứng có tệp, chưa phải bằng chứng tra được hoặc khôi phục được. Nếu đã thử tìm đúng cách nhưng không thấy AR-22, ghi Không đạt cho phép tra cứu; nếu chưa thử khôi phục, giữ riêng trạng thái Chưa chạy. Bài này không đặt thời hạn lưu chung; dùng yêu cầu áp dụng của hệ đang xét.
+
+Nếu cùng một thay đổi vừa chuyển nơi lưu vừa tắt hệ cũ, hãy ghi hai dòng bằng chứng. Dòng đầu trả lời **đã giữ đúng dữ liệu nào ở nơi mới**. Dòng thứ hai trả lời **ai còn dùng được dữ liệu nào sau khi tắt**. Không dùng kết quả của một dòng để điền cho dòng còn lại.
 
 <LearningBlock kind="takeaways" locale="vi" id="f02-07-takeaways">
 
-- Việc sửa đổi, đổi môi trường hoặc chuyển dữ liệu, và ngừng hệ đang dùng đều có thể dẫn đến kiểm thử bảo trì.
-- Phân tích ảnh hưởng trước quyết định và cập nhật khi có thêm bằng chứng. Dùng rủi ro, quy mô hệ hiện tại và quy mô thay đổi để chọn phần đổi và phần phụ thuộc cần kiểm.
-- Kết quả đáng tin cho thấy dữ liệu và công việc được giữ đúng qua thay đổi: đúng mã, đúng số, đúng trạng thái và còn dùng lại được theo yêu cầu. Không suy từ giao diện giữ nguyên, số dòng bằng nhau hay tệp lưu tồn tại.
+- Kiểm thử bảo trì đánh giá tác động lên hệ đã vận hành khi sửa đổi, nâng cấp, chuyển môi trường hoặc dữ liệu, và ngừng hệ. Có thể kiểm trong diễn tập trước khi triển khai thay đổi bảo trì.
+- Phân tích tác động để tìm các phần phụ thuộc; chọn phạm vi theo rủi ro, quy mô hệ hiện tại và quy mô thay đổi.
+- Kiểm cả kỳ vọng mới và công việc, dữ liệu cần giữ. Dùng đúng đầu ra nghiệp vụ, đối chiếu theo định danh và kiểm khả năng tra cứu, khôi phục khi có yêu cầu.
+- Ghi riêng điều mong đợi, điều đã quan sát và lượt chưa chạy. Không suy nguyên nhân hay kết luận ngoài phạm vi bằng chứng.
 
 </LearningBlock>

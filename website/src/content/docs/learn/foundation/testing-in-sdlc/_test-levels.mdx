@@ -32,219 +32,143 @@ references:
 import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import Term from "../../../../../features/learning/Term.astro";
-import boundaryMap from "../../../../../assets/learning/foundation/f02/shop-paylab-test-boundary.svg?url&no-inline";
-
-Hai người cùng bấm “Đặt hàng” trên Shop. Một người muốn biết phần Giỏ có chuyển đúng số lượng sang phần Tính giá không. Người kia muốn biết Shop và hệ thanh toán bên ngoài có hiểu cùng một mã đơn không. Họ nhìn thấy cùng một nút, nhưng cần hai loại bằng chứng khác nhau.
+import shopPaycoTestBoundary from "../../../../../assets/learning/foundation/f02/shop-payco-test-boundary.svg?url&no-inline";
 
 <LearningBlock kind="objectives" locale="vi" id="f02-04-objectives">
 
-- Chỉ ra ranh giới hệ đang kiểm và phân biệt năm cấp độ bằng đối tượng và mục đích.
-- Giải thích căn cứ, sai lệch có thể phát hiện và người nên phối hợp.
-- Nhận diện những hình thức nghiệm thu thường gặp từ mục đích và ngữ cảnh của lượt kiểm.
+- Phân biệt năm cấp độ kiểm thử theo đối tượng, mục tiêu, căn cứ, loại sai khác dễ phát hiện và người thường phối hợp.
+- Từ một bằng chứng, xác định ranh giới đã kiểm và điều chưa thể kết luận. Phân biệt mục đích chấp nhận với bối cảnh của alpha và beta.
 
 </LearningBlock>
 
-## Vạch ranh giới trước khi chọn cấp
+## Cùng ba chiếc bút, nhưng đang hỏi điều gì?
 
-<Term term="Test object" gloss="đối tượng kiểm thử" locale="vi" /> là thành
-phần, hệ thống hoặc phần trao đổi mà mình đang đánh giá.
-<Term term="Test basis" gloss="căn cứ kiểm thử" locale="vi" /> là thông tin dùng
-để xác định điều mong đợi, chẳng hạn quy tắc tính giá, thỏa thuận về dữ liệu hai
-bên trao đổi hoặc tiêu chí nghiệp vụ.
-<Term term="Test level" gloss="cấp độ kiểm thử" locale="vi" /> là một nhóm hoạt
-động kiểm thử được tổ chức và quản lý cùng nhau. Đối tượng và mục đích giúp chọn
-cấp; căn cứ giúp biết thế nào là đúng. Cùng lúc đó, hãy hỏi sai lệch nào có thể
-lộ ra và ai có thông tin hoặc quyền truy cập cần thiết.
+Ba chiếc bút giá **22.000 ₫/chiếc**, không phí, thuế hay giảm giá: tổng **66.000 ₫**. Mua trực tuyến rồi lấy hàng tại quầy. Tính đúng tiền và cửa hàng nhận được thông báo trả tiền có phải cùng một điều?
 
-Trong ví dụ giả lập này, ranh giới của hệ đang kiểm là **Shop**, gồm giao diện, Giỏ, Tính giá, Đơn hàng và phần Nhận hàng. **PayLab** là hệ thanh toán riêng nằm ngoài Shop. Cố định ranh giới đó khi đọc cả bài:
+Khi phân biệt <Term term="test level" gloss="cấp độ kiểm thử" locale="vi" />, hãy bắt đầu từ <Term term="test object" gloss="đối tượng kiểm thử" locale="vi" /> (thứ đang được đánh giá), **mục tiêu** (điều cần biết) và **căn cứ** (tài liệu, quy tắc hoặc thỏa thuận giúp xác định điều đúng). Xác định thêm **ranh giới** đang xét: phần nào thuộc hệ thống Shop, và phần nào là hệ thống khác. **Giao diện trao đổi** ở đây là nơi các phần chuyển dữ liệu hoặc sự kiện, không nhất thiết là màn hình.
+
+Trong ví dụ giả định, Shop gồm **Giỏ hàng (Cart)**, **Tính tiền (Pricing)**, **Thanh toán/Đơn hàng** và **Màn nhận hàng** của nhân viên. Đối tác PayCo vận hành hệ thống riêng với <Term term="sandbox" gloss="môi trường thử tách biệt" locale="vi" /> của họ. <Term term="Callback" gloss="thông điệp về trạng thái" locale="vi" /> được PayCo gửi sang đầu nhận của Shop.
 
 <Figure
-  caption="Sơ đồ giản lược Shop và PayLab. Theo dõi mũi tên để tìm đường nằm trong Shop và đường cắt ranh giới."
+  caption="Một ranh giới, hai kiểu trao đổi. Giỏ hàng và phần tính tiền ở trong Shop; thông điệp trạng thái từ đối tác đi qua ranh giới bên ngoài. Hình không chỉ thứ tự chạy kiểm."
   image={{
-    src: boundaryMap,
-    width: 360,
-    height: 492,
-    alt: "Trong Shop, Giỏ gửi số lượng và mã giảm sang Tính giá; Tính giá trả số tiền về Giỏ. Qua ranh giới, Shop gửi mã đơn, số tiền và loại tiền sang PayLab bên ngoài; PayLab trả kết quả thanh toán để Shop ghép với đúng đơn.",
+    src: shopPaycoTestBoundary,
+    width: 336,
+    height: 574,
+    alt: "Trong Shop, giỏ hàng gửi số lượng hiện tại cho phần tính tiền; phần tính tiền trả số tiền. Có thể kiểm riêng phần tính tiền. PayCo nằm ngoài Shop và gửi thông điệp trạng thái thanh toán qua ranh giới vào đầu nhận của Shop. Thanh toán/đơn hàng và màn nhận hàng thuộc Shop.",
   }}
 />
 
-- **Bên trong Shop:** Giỏ gửi số lượng và mã giảm sang Tính giá; Tính giá trả số tiền về Giỏ. Hai đầu đều thuộc Shop.
-- **Qua ranh giới Shop và PayLab:** Shop gửi mã đơn, số tiền và loại tiền sang PayLab, hệ thanh toán bên ngoài; PayLab trả kết quả để Shop ghép với đúng đơn.
+Đọc xem mũi tên nào nằm trọn trong Shop và mũi tên nào đi từ PayCo vào Shop. Khi <Term term="integration testing" gloss="kiểm thử tích hợp" locale="vi" />, hai đường trao đổi có thể dùng công nghệ giống nhau; khác biệt cần giữ là hai đầu ở **trong cùng một hệ thống** hay **qua ranh giới hai hệ thống**. Hình không phải thứ tự chạy kiểm. Các bản ghi dưới đây là những lượt mô phỏng đặt lại dữ liệu độc lập, không phải diễn biến của cùng một giao dịch.
 
-Có thể gọi cả hai là <Term term="integration testing" gloss="kiểm thử tích hợp" locale="vi" /> vì đều đánh giá sự trao đổi. Đó là tên nhóm, không phải cấp thứ sáu. Muốn gọi đúng cấp cụ thể, hãy nhìn hai đầu của đường kiểm và mục đích; chỉ biết có gọi API hay có nhiều màn hình không đủ.
+## Một phần tính đúng vẫn có thể nhận sai dữ liệu
 
-## Cùng một đơn, ba cách nhìn bên trong Shop
+### Kiểm thử thành phần: Pricing khi chạy riêng
 
-Một khách mua 2 món, mỗi món **120.000 ₫**, dùng mã giảm cố định **20.000 ₫** hợp lệ và đến nhận tại cửa hàng nên phí nhận là **0 ₫**. Tổng đúng là **2 × 120.000 ₫ − 20.000 ₫ + 0 ₫ = 220.000 ₫**. Những lượt dưới đây độc lập với nhau: chúng dùng cùng quy tắc, không phải các bước của một lần chạy. Không có thanh toán thật.
+Đối tượng là quy tắc tính của Pricing, không có Giỏ hàng tham gia. Căn cứ là quy tắc lấy số lượng nhân đơn giá. Cho đúng đầu vào **3 chiếc, 22.000 ₫/chiếc**.
 
-### Chỉ kiểm phần tính tiền
+- **Mong đợi:** 66.000 ₫.
+- **Quan sát mô phỏng:** 66.000 ₫.
 
-Ở cấp <Term term="Component testing (unit testing)" gloss="kiểm thử thành phần, hay kiểm thử đơn vị" locale="vi" />, ta kiểm một phần riêng biệt.
+Đây là <Term term="component testing" gloss="kiểm thử thành phần" locale="vi" />, thường gọi unit testing trong ngữ cảnh kiểm riêng. Dạng sai khác có thể bắt được là tính sai hoặc làm tròn sai trong phần đó. Không có dấu hiệu ấy với dữ liệu này. Người phát triển thường chạy phép kiểm riêng; tester có thể gợi ý bộ dữ liệu như giá trị sát ranh giới. Không có Giỏ hàng trong lượt nên chưa biết Giỏ hàng sẽ truyền số nào.
 
-- **Đối tượng/căn cứ:** Căn cứ là quy tắc tính giá; cho phần Tính giá trực tiếp nhận số lượng 2 và mã giảm hợp lệ, không gọi Giỏ hay PayLab.
-- **Quan sát/giới hạn:** Thực tế trả **240.000 ₫**, thay vì **220.000 ₫**. Lượt kiểm này cho thấy phần tính giá chưa cho kết quả có khoản giảm đúng với đầu vào đó. Nó không chứng minh Giỏ gửi sai hoặc hệ thanh toán có lỗi.
-- **Người có thể phối hợp:** Người phát triển thường có thể chạy phép kiểm cô lập với dữ liệu kiểm soát được; tester hoặc nghiệp vụ có thể giúp đối chiếu quy tắc giảm.
+### Kiểm thử tích hợp thành phần: Cart gửi gì cho Pricing?
 
-### Kiểm Giỏ và Tính giá nói chuyện với nhau
+Trong <Term term="component integration testing" gloss="kiểm thử tích hợp thành phần" locale="vi" />, đối tượng là hai thành phần bên trong Shop và cách chúng trao đổi. Thỏa thuận của giao diện nội bộ: **Cart gửi đúng số lượng hiện tại**. Trên màn hình Cart có 3 chiếc.
 
-Ở cấp <Term term="Component integration testing" gloss="kiểm thử tích hợp thành phần" locale="vi" />, ta kiểm tương tác giữa các thành phần trong cùng hệ.
+| Bằng chứng       | Cart gửi | Pricing trả |
+| ---------------- | -------: | ----------: |
+| Mong đợi         |        3 |    66.000 ₫ |
+| Dấu vết mô phỏng |        1 |    22.000 ₫ |
 
-- **Đối tượng/căn cứ:** Đối chiếu trao đổi giữa Giỏ và Tính giá trong Shop theo thỏa thuận nội bộ về số lượng, mã và số tiền trả về.
-- **Quan sát/giới hạn:** Lần này, phần Tính giá khi nhận đầu vào đúng trong lượt cô lập trả đúng. Nhưng quan sát trao đổi trong Shop cho thấy Giỏ gửi số lượng **1** thay cho **2**, dù giỏ có hai món. Đầu vào truyền giữa hai phần sai. Đây là bằng chứng ở chỗ hai phần phối hợp, không cần kiểm PayLab để thấy nó.
-- **Người có thể phối hợp:** Dev và tester có thể cùng đối chiếu dữ liệu Giỏ gửi và Tính giá nhận; vai trò phụ thuộc quyền và cấu trúc nhóm.
+Với số 1 thực nhận, Pricing nhân đúng đơn giá. Sai khác được thấy là **màn đang có 3 nhưng dữ liệu gửi chỉ là 1**. Tester và người phát triển có thể so dấu vết đọc/gửi/nhận; dùng trạng thái cũ hoặc ánh xạ sai là giả thuyết để kiểm, chưa phải nguyên nhân được xác nhận.
 
-### Kiểm hành vi của Shop sau khi các phần đã ráp
+Hai kết quả có thể đồng thời đúng: ở cấp thành phần, đưa 3 thì Pricing tính được 66.000 ₫; ở cấp tích hợp thành phần, dữ liệu 3 không được đưa sang trong lượt đang xét. Thử đổi đầu vào: nếu màn đang hiển thị 2 bút và bộ tính riêng trả đúng 44.000 ₫ khi được đưa số 2, nhưng dấu vết trao đổi gửi số 1, đâu là sai khác bạn sẽ đối chiếu với thỏa thuận nội bộ? Không cần mở rộng đến PayCo để trả lời câu hỏi này.
 
-Ở cấp <Term term="System testing" gloss="kiểm thử hệ thống" locale="vi" />, ta kiểm hành vi và khả năng của một hệ đã ráp.
+## Một lượt cho Shop, một lượt cho hai hệ thống
 
-- **Đối tượng/căn cứ:** Theo đặc tả Shop, khi đặt mua giỏ trên và kết quả thanh toán thành công, Shop phải tạo đơn có tổng **220.000 ₫** và gắn đúng mã đơn với phiên đặt hàng thử. Nhóm dùng một bộ mô phỏng PayLab trả thành công để tập trung vào Shop.
-- **Quan sát/giới hạn:** Quan sát từ giỏ đến đơn cho thấy số tiền và mã liên kết đúng, nên Shop đạt phép kiểm hệ thống này. Bộ mô phỏng chỉ cung cấp phản hồi đã định; lượt đó không chứng minh Shop và PayLab thật trao đổi đúng.
-- **Người có thể phối hợp:** Người có thể chuẩn bị và quan sát toàn luồng Shop, chẳng hạn nhóm kiểm hệ thống, phù hợp với lượt này.
+### Kiểm thử hệ thống: Shop làm gì sau tín hiệu hợp lệ?
 
-## Qua biên khác với nghiệm thu
+Với <Term term="system testing" gloss="kiểm thử hệ thống" locale="vi" />, chạy cả luồng thanh toán của Shop theo đặc tả hệ thống. Một **bộ mô phỏng** thay cho đối tác để gửi tín hiệu thành công hợp lệ theo dữ liệu thử và ghi nhận tín hiệu đã tới trong mô phỏng. Setup này giúp biết Shop đã nhận loại tín hiệu nào mà không dùng đối tác độc lập. Chỉ đọc kết quả sau khi môi trường xác nhận đã xử lý hết việc thử của lượt.
 
-### Kiểm Shop nối đúng với hệ ngoài
+- **Mong đợi theo đặc tả Shop:** tóm tắt 3 chiếc, 66.000 ₫; đơn là **Paid (đã thanh toán)** sau tín hiệu thành công.
+- **Quan sát mô phỏng:** tóm tắt đúng 3 chiếc, 66.000 ₫; trạng thái vẫn **Pending (đang chờ)**.
 
-Ở cấp <Term term="System integration testing" gloss="kiểm thử tích hợp hệ thống" locale="vi" />, ta kiểm sự trao đổi giữa các hệ thống.
+Luồng và trạng thái trong Shop là điều cần kiểm. Nhóm kiểm thử có thể chạy luồng và nhờ phát triển kiểm tra dẫn chứng về chuyển trạng thái. Một vấn đề xử lý luồng hoặc cập nhật trạng thái là giả thuyết. Bộ mô phỏng không chứng minh tương thích thực với PayCo; kết quả Pending không đổ lỗi được cho PayCo.
 
-- **Đối tượng/căn cứ:** Dùng một <Term term="sandbox" gloss="môi trường thử tách khỏi giao dịch thật" locale="vi" /> đại diện cho PayLab, thay vì dùng bộ mô phỏng chỉ trả đáp án có sẵn. Lượt kiểm đối chiếu hợp đồng trao đổi: hai bên thống nhất cách nhận diện đơn, số tiền, loại tiền và trạng thái.
-- **Quan sát/giới hạn:** Shop gửi đúng **220.000 ₫**, PayLab có trả kết quả nhưng kết quả đó không ghép được với mã đơn như thỏa thuận. Do đó phép kiểm liên kết không đạt, dù số tiền gửi đi đúng. Chưa đủ bằng chứng để quy sai cho một bên.
-- **Người có thể phối hợp:** Người phụ trách hai hệ và môi trường thử có thể cùng đối chiếu yêu cầu, phản hồi và quy ước định danh.
+### Kiểm thử tích hợp hệ thống: PayCo và Shop trao đổi được không?
 
-### Kiểm quy trình có đáp ứng việc người ta cần làm không
+Ví dụ <Term term="system integration testing" gloss="kiểm thử tích hợp hệ thống" locale="vi" />: trong một lượt staging độc lập, sandbox **PayCo → Shop** gửi callback hợp lệ cho đơn **P27**, **66.000 VND**. Đặc tả trao đổi giữa hai hệ thống yêu cầu **Shop → PayCo** trả **Received (đã tiếp nhận)**. Đây là phản hồi của giao diện, không phải bằng chứng tiền đã được quyết toán hay mọi việc đã xử lý xong.
 
-Ở cấp <Term term="Acceptance testing" gloss="kiểm thử chấp nhận, hay nghiệm thu" locale="vi" />, ta đánh giá sự phù hợp với nhu cầu và mức sẵn sàng sử dụng trong bối cảnh sẽ áp
-dụng.
+- **Dấu vết mô phỏng phía PayCo:** nội dung callback khớp thỏa thuận, nhưng phản hồi nhận là **Rejected (bị từ chối)**.
+- **Điều cần xác minh:** tương tác thật giữa hai hệ thống trong môi trường thử đại diện. Tester phối hợp với phát triển và người sở hữu dịch vụ/vận hành để so dữ liệu gửi và trả ở hai đầu. Sai khác có thể nằm ở tương thích, cấu hình hoặc xử lý callback; chưa biết nguyên nhân.
 
-- **Đối tượng/căn cứ:** Căn cứ ở quầy Shop: nhân viên phải tìm đúng đơn **đã trả tiền** và xác nhận giao hàng đúng một lần. Cho người đại diện quầy thử tìm một đơn đã trả và một đơn chưa trả trong dữ liệu giả lập.
-- **Quan sát/giới hạn:** Nếu họ không thể phân biệt đơn chưa trả để giữ hàng lại, tiêu chí đó chưa đạt. Ngay cả nếu các màn hình làm đúng đặc tả hiện có, điều đó không bù cho nhu cầu nghiệp vụ chưa được đáp ứng.
-- **Người có thể phối hợp:** Người dùng đại diện, nghiệp vụ, vận hành hoặc bên thẩm định tham gia tùy mục đích nghiệm thu.
+Lượt kiểm hệ thống dùng thành phần thay thế để hỏi “Shop xử lý tín hiệu ra sao?”. Lượt tích hợp hệ thống gồm sandbox của đối tác độc lập để hỏi “hai đầu hiểu nhau không?”. Một mô phỏng có thể kiểm được phần giao diện mà nó mô hình hóa, nhưng không thay môi trường thử của đối tác cho câu hỏi tương thích. Cả hai đều có thể đi qua màn hình hoặc giao diện gọi dịch vụ; cách kích hoạt không quyết định cấp độ.
 
-Cùng một hành trình đặt rồi nhận hàng, có thể đánh giá theo hai mục đích và hai căn cứ:
+## Nhân viên cần hoàn tất việc ở quầy
 
-- **Đặc tả Shop:** xem Shop làm đúng những gì đã đặc tả.
-- **Nhu cầu tại quầy:** xem nhân viên thực hiện được công việc ở điều kiện thực tế.
+Có hai hồ sơ cho bài sau đây:
 
-Cụm từ <Term term="End-to-end (E2E)" gloss="kiểm một quá trình từ đầu đến cuối trong phạm vi đã nêu" locale="vi" /> nói đến điểm bắt đầu, điểm đến và tính liền mạch, không tự biến một lượt thành
-nghiệm thu. Các cấp kiểm thử có thể chồng thời gian; một dự án có thể quy định
-bước trước đủ điều kiện mới sang bước sau, nhưng năm cấp không phải lịch cứng áp
-dụng cho mọi dự án.
+- **Hồ sơ trao đổi P27:** dấu vết callback và phản hồi từ lượt sandbox ở trên.
+- **Hồ sơ quầy P27:** một mẫu dữ liệu **riêng**, đã biết **Paid và Ready (sẵn sàng nhận)** ngay từ đầu; không phải đơn vừa đi qua callback. Mã P27 giống nhau trong hai hồ sơ độc lập, không dùng để nối chúng.
 
-### Đặt đường kiểm vào đúng biên
-
-Cả A và B đều bắt đầu bằng nút “Đặt hàng”:
-
-- **A:** Theo dõi Giỏ chuyển số lượng sang Tính giá. Cả hai phần thuộc Shop. Thỏa thuận nội bộ yêu cầu chuyển đúng số lượng hiện có trong giỏ.
-- **B:** Theo dõi Shop gửi mã đơn qua PayLab sandbox. Hai bên là hai hệ riêng; hợp đồng trao đổi cho biết mã đơn phải được hiểu và gắn lại như thế nào.
-- **C:** Cho nhân viên quầy dùng Shop với hai đơn có trạng thái trả tiền khác nhau. Nhu cầu là không giao hàng cho đơn chưa trả.
-
-Hãy đặt mỗi đường kiểm vào bên trong hoặc qua biên nếu đang nhìn trao đổi dữ liệu; nếu không, nói rõ điều đang đánh giá. Ghi tên cấp, căn cứ và một sai lệch mà lượt đó có thể cho thấy. Nếu chỉ có bộ mô phỏng phản hồi thanh toán thành công, bạn sẽ không được khẳng định điều gì về B?
+Nhu cầu của nhân viên: từ mã P27, tìm đúng lượt nhận hàng và kiểm được **3 chiếc, 66.000 ₫** trong cùng luồng nhận hàng, không phải tra hệ thống tài chính riêng. Bạn dùng hồ sơ nào để kiểm nhu cầu này? Nêu **ai làm việc gì**, **điều quan sát để quyết định** và **một điều phản hồi của đối tác không chứng minh được**.
 
 <details>
-<summary>Mở cách phân loại</summary>
+<summary>Đối chiếu bằng chứng cho công việc tại quầy</summary>
 
-- **A là tích hợp thành phần.** Đường kiểm nằm trong Shop. Nếu Giỏ chuyển 1 thay cho 2, nó lệch thỏa thuận về dữ liệu nội bộ, dù phép tính với đầu vào đúng vẫn hoạt động.
-- **B là tích hợp hệ thống.** Đường kiểm đi qua biên. Hợp đồng định danh giữa Shop và PayLab cho biết phải gắn kết quả với đơn nào. Một bộ mô phỏng trả thành công không chứng minh Shop ghép đúng kết quả thật của PayLab.
-- **C là nghiệm thu.** Mục đích là xác định quầy có thể làm đúng công việc theo nhu cầu nghiệp vụ hay không. Ví dụ, nếu hai đơn không thể phân biệt thì không có bằng chứng quầy sẽ giữ lại đơn chưa trả. Không phải cứ nhìn từ quầy hay bấm nhiều màn hình là nghiệm thu; căn cứ mới cho biết nhóm đang đánh giá điều gì.
+Dùng hồ sơ quầy P27 đã biết Paid/Ready và để người dự kiến làm công việc, ví dụ nhân viên nhận hàng, thử tìm theo mã rồi kiểm số lượng và số tiền tại quầy. Tiêu chí là thực hiện được việc đó trong luồng quầy mà không cần sang tài chính. Đây là <Term term="acceptance testing" gloss="kiểm thử chấp nhận" locale="vi" />: căn cứ là nhu cầu đã thống nhất của nghiệp vụ, không chỉ thông số kỹ thuật của callback. Tester có thể chuẩn bị dữ liệu, quan sát và ghi nhận.
 
-Nút bấm không đổi giữa A và B, nhưng đối tượng trao đổi và căn cứ đã đổi.
+Lượt quầy **chưa chạy**, chưa có kết quả hay quyết định phát hành. Ngay cả nếu đối tác nhận **Received**, điều đó không cho biết nhân viên có tìm được đơn và thấy đủ thông tin hay không. Một hệ thống hiển thị đúng từng trường vẫn có thể khiến thao tác tại quầy không làm được theo cách cần thiết.
+
+Tương tự, dùng chính màn quầy để đối chiếu trường và trạng thái với đặc tả kỹ thuật có thể phục vụ mục tiêu kiểm thử hệ thống. Bối cảnh, căn cứ và điều được chứng minh, không phải cú nhấp, cho biết thuộc cấp nào.
 
 </details>
 
-## Các hình thức nghiệm thu nhìn vào điều gì?
+### Mục đích chấp nhận và bối cảnh thử không phải một trục
 
-- <Term
-    term="User acceptance testing (UAT)"
-    gloss="nghiệm thu người dùng"
-    locale="vi"
-  />
-  : người đại diện quầy dùng hai đơn đã trả và chưa trả để xem Shop có hỗ trợ
-  công việc của họ không.
-- <Term
-    term="Operational acceptance testing"
-    gloss="nghiệm thu vận hành"
-    locale="vi"
-  />
-  : đội sẽ tiếp quản chạy thử việc khôi phục theo tiêu chí đã thống nhất, chẳng
-  hạn xác định đúng các đơn nhận hàng còn chờ sau khi khôi phục trong môi trường
-  thử.
-- <Term
-    term="Contractual acceptance testing"
-    gloss="nghiệm thu theo hợp đồng"
-    locale="vi"
-  />
-  : đối chiếu sản phẩm với một điều khoản chấp nhận đã ký, chẳng hạn điều khoản
-  yêu cầu xuất báo cáo đơn giao trong mẫu thỏa thuận.
-- <Term
-    term="Regulatory acceptance testing"
-    gloss="nghiệm thu theo quy định"
-    locale="vi"
-  />
-  : đối chiếu một yêu cầu áp dụng với sự tham gia của bên thích hợp hoặc có thẩm
-  quyền. Căn cứ là quy định áp dụng, không chỉ một điều khoản giữa hai bên.
-  Không suy ra yêu cầu pháp lý nào từ ví dụ Shop.
+Hai tên thường gặp: <Term term="User Acceptance Testing (UAT)" gloss="kiểm thử chấp nhận của người dùng" locale="vi" /> và <Term term="Operational Acceptance Testing (OAT)" gloss="kiểm thử chấp nhận vận hành" locale="vi" />.
 
-### Bốn lượt cùng xem hệ thống có sẵn sàng không
+| Mục đích                          | Ví dụ bằng chứng                                                             |
+| --------------------------------- | ---------------------------------------------------------------------------- |
+| UAT: người dùng làm được việc     | Nhân viên nhận hàng hoàn tất công việc P27 theo nhu cầu quầy.                |
+| OAT: vận hành được và hỗ trợ được | Đội vận hành khôi phục một bản sao lưu giả trong diễn tập an toàn.           |
+| Theo hợp đồng                     | Kiểm một điều kiện chấp nhận được ghi rõ trong thỏa thuận.                   |
+| Theo quy định                     | Đối chiếu tiêu chí với quy định thực sự áp dụng, không tự giả định luật nào. |
 
-- **A:** Nhân viên thư viện thử nhận lại một cuốn sách và tìm phiếu mượn tương ứng để xem hệ mới có phục vụ đúng công việc tại quầy không.
-- **B:** Đội nhận vận hành thử khôi phục bản sao dữ liệu, rồi kiểm xem các phiếu còn mở có được khôi phục theo tiêu chí tiếp quản không.
-- **C:** Bên đặt hàng đối chiếu mẫu báo cáo với điều khoản chấp nhận đã ký.
-- **D:** Bên thẩm định kiểm một yêu cầu lấy từ quy định áp dụng cho hệ, không phải từ điều khoản đã ký.
+Trong định nghĩa ISTQB, cả **alpha** và **beta** đều có người thực hiện **thuộc các vai trò bên ngoài tổ chức phát triển**. Nếu cùng nhóm nhân viên bán lẻ bên ngoài thử luồng nhận hàng, phân biệt theo môi trường:
 
-Hãy gọi tên hình thức nghiệm thu cho từng lượt và chỉ ra căn cứ giúp bạn phân biệt. C và D đều có thể dựa vào một tài liệu viết; vì sao không phải cùng hình thức?
+- **Alpha:** họ thử trong **môi trường kiểm thử của bên phát triển**.
+- **Beta:** họ thử ở **địa điểm/môi trường bên ngoài môi trường kiểm thử đó**, chẳng hạn môi trường thử của nhà bán lẻ tham gia.
+
+Không phải “đội phát triển làm alpha, người ngoài làm beta”, cũng không cần mở thử công khai để gọi là beta. Nếu cùng công việc quầy nhằm xác nhận nhu cầu của người dùng thực hiện, nó có thể mang mục đích UAT trong một trong hai bối cảnh. Đổi môi trường có thể đổi cách gọi alpha/beta nhưng không tự đổi mục đích của lượt kiểm. Không có nghĩa vụ luôn tổ chức alpha rồi beta.
+
+Các cấp độ là nhóm hoạt động theo đích bằng chứng. Kế hoạch thực tế có thể tách thời điểm kiểm khi phụ thuộc bản chạy, hoặc chồng nhau theo các đợt phát triển. Một luồng dài từ đầu đến cuối không tự tạo cấp độ thứ sáu và không tự là kiểm thử chấp nhận.
+
+## Thử khoanh ranh giới cho lịch hẹn
+
+Trong một sản phẩm lịch hẹn giả định, **phần đặt lịch và phần lịch làm việc đều ở trong hệ thống**, còn đơn vị gửi SMS ở bên ngoài. Không có dữ liệu bệnh nhân thật. Ba bản ghi là ba lượt thử độc lập:
+
+- **Trao đổi nội bộ:** phần đặt lịch đã chọn ô **S08** theo thỏa thuận phải truyền mã ô hiện tại; phần lịch chỉ nhận giờ **09:00**, không nhận S08.
+- **Trao đổi với đối tác:** hợp đồng giao diện yêu cầu đơn vị SMS trả **Accepted** cho yêu cầu thử hợp lệ **A42**; đối tác trả **Rejected**. Trao đổi này chưa cho biết tin nhắn đã đến người nhận.
+- **Công việc lễ tân:** tiêu chí đã thống nhất là lễ tân có thể tìm **A42** và chuyển ô hẹn từ 09:00 sang 09:30 trên lịch, không phải ghi riêng ra giấy. Có mẫu đã đặt sẵn, chưa có quan sát kết quả thao tác.
+
+Gắn từng lượt với cấp độ, chỉ ra căn cứ và điều còn thiếu. Nếu bỏ phần trao đổi và thử riêng quy tắc chọn ô, hoặc chạy cả luồng đặt lịch của sản phẩm với bộ SMS mô phỏng theo đặc tả, cấp độ thay đổi ra sao?
 
 <details>
-<summary>Mở cách nhận diện</summary>
+<summary>Đối chiếu ranh giới và đích kiểm của lịch hẹn</summary>
 
-- A là **nghiệm thu người dùng (UAT)** vì đối chiếu nhu cầu công việc tại quầy.
-- B là **nghiệm thu vận hành** vì chứng cứ là khả năng khôi phục theo tiêu chí tiếp quản.
-- C là **nghiệm thu theo hợp đồng** vì căn cứ là điều khoản chấp nhận đã ký.
-- D là **nghiệm thu theo quy định** vì căn cứ là yêu cầu áp dụng từ quy định.
-
-C và D khác ở nguồn đặt ra điều kiện chấp nhận, không phải ở việc tài liệu có được viết ra hay ai đọc nó.
-
-</details>
-
-**Alpha testing** và **beta testing** cũng là những hình thức thường gặp trong kiểm thử chấp nhận. Để phân biệt, giữ nguyên nhóm người dùng đại diện đóng vai trò bên ngoài tổ chức phát triển.
-
-- **Alpha:** họ thử trong môi trường kiểm thử của bên phát triển.
-- **Beta:** họ thử ở địa điểm bên ngoài môi trường kiểm thử đó, ví dụ tại chỗ làm của khách hàng.
-
-Một QA vẫn thuộc tổ chức phát triển không trở thành người thực hiện alpha/beta chỉ vì khác đội với người viết tính năng. Không suy từ nhãn phiên bản hoặc thời điểm ra mắt.
-
-### Thử chuyển sang hệ giữ đồ thư viện
-
-Hệ thư viện có phần Giữ đồ và Tính phí ở bên trong; hãng giao đồ là một hệ bên ngoài. Xem bốn lượt kiểm riêng:
-
-- **Lượt 1:** Kiểm riêng Tính phí với quy tắc tính theo số ngày đã cho.
-- **Lượt 2:** Theo dõi Giữ đồ chuyển số ngày sang Tính phí.
-- **Lượt 3:** Kiểm toàn hệ thư viện tạo đúng phiếu sau khi có thông báo giao mô phỏng.
-- **Lượt 4:** Kiểm hãng giao trả mã theo dõi để thư viện ghép lại với phiếu.
-
-Với từng lượt, nêu cấp độ, căn cứ, một sai lệch có thể lộ và người nên phối hợp.
-
-Bây giờ xét riêng nhu cầu của quầy: nhân viên cần phân biệt phiếu có và chưa có người tới nhận. Một lượt đi từ tạo phiếu đến cập nhật trạng thái thành công đã đủ cho nghiệm thu chưa?
-
-Thử thêm một cặp: cùng nhóm người dùng đại diện bên ngoài tổ chức phát triển thử quy trình ở môi trường kiểm của bên phát triển rồi ở chỗ làm của khách ngoài môi trường đó. Hai lượt lần lượt là gì, và vì sao một đội QA nội bộ khác nhóm không đủ để suy ra cùng kết luận?
-
-<details>
-<summary>Xem cách lập luận</summary>
-
-- **Kiểm thành phần:** tính phí riêng theo quy tắc số ngày; số tiền sai với đầu vào đúng là bằng chứng để người có thể chạy Tính phí cách ly đối chiếu.
-- **Tích hợp thành phần:** Giữ đồ ↔ Tính phí; dùng quy ước trong hệ về số ngày. Sai lệch có thể là gửi một ngày thay vì hai; người phụ trách hai phần cùng đối chiếu.
-- **Kiểm hệ thống:** dùng đặc tả tạo phiếu của thư viện; người kiểm toàn hệ có thể thấy phiếu không khớp với lượt mượn. Thông báo mô phỏng không chứng minh kết nối đến hãng thật.
-- **Tích hợp hệ thống:** Thư viện ↔ hãng giao; dùng hợp đồng mã theo dõi và cách ghép phiếu. Hai bên có thể cùng kiểm nếu mã trả về không gắn được với phiếu.
-
-Để **nghiệm thu**, quầy cần thử hai trạng thái dễ nhầm và đối chiếu nhu cầu của họ. Một đường thành công chưa cung cấp bằng chứng đó.
-
-Với cùng nhóm bên ngoài tổ chức, alpha ở môi trường kiểm của bên phát triển, beta ở địa điểm ngoài môi trường đó. Chỉ đổi nhóm trong nội bộ tổ chức chưa thỏa điều kiện về người thực hiện, và bản thân tên nhóm không nói nơi lượt kiểm diễn ra.
+- Lượt S08 là **tích hợp thành phần**: kiểm chuyển đúng mã ô giữa hai phần nội bộ. Thiếu mã là sai khác so với thỏa thuận, chưa biết phần nào gây ra.
+- Lượt A42 với đối tác là **tích hợp hệ thống**: hợp đồng định nghĩa phản hồi mong đợi qua ranh giới. Không suy được tin đã tới người nhận hay thao tác lễ tân.
+- Lượt lễ tân là **chấp nhận** nếu lấy công việc thực tế đã thống nhất làm căn cứ; cần để người phù hợp thao tác, thấy ô 09:30 trên lịch và không cần bước ngoài luồng. Chưa chạy thì chưa nói đạt.
+- Khi đưa đầu vào cho riêng quy tắc chọn ô và đối chiếu quy tắc đó, bạn đang kiểm **thành phần**. Khi chạy luồng của cả hệ thống theo đặc tả với SMS mô phỏng, mục tiêu có thể là kiểm **hệ thống**; không tuyên bố đã xác minh tương thích với đối tác SMS.
 
 </details>
 
 <LearningBlock kind="takeaways" locale="vi" id="f02-04-takeaways">
 
-- Bắt đầu bằng đối tượng, mục đích và ranh giới; dùng căn cứ để quyết định thế nào là đạt. Không đoán cấp độ từ chức danh, API, nút bấm hay số màn hình.
-- Tích hợp thành phần kiểm trao đổi bên trong hệ; tích hợp hệ thống kiểm trao đổi qua biên. Hệ thống đạt với phụ thuộc mô phỏng không xác nhận giao tiếp thật.
-- Nghiệm thu cần bằng chứng về nhu cầu hoặc sự sẵn sàng sử dụng theo căn cứ phù hợp. Nhận diện alpha/beta cần cả người thực hiện lẫn nơi kiểm thử.
+- Đọc đối tượng, mục tiêu, căn cứ và ranh giới trước khi gọi tên cấp độ. Hai loại tích hợp khác nhau ở các bên đang trao đổi.
+- Kết quả đúng ở phần hẹp không phủ nhận một sai khác ở mục tiêu rộng hơn. Chấp nhận cần bằng chứng về điều người có vai trò liên quan thực sự cần làm.
+- UAT, OAT, hợp đồng và quy định nói về điều muốn xác nhận; alpha và beta phân biệt bối cảnh thử theo định nghĩa áp dụng.
 
 </LearningBlock>
