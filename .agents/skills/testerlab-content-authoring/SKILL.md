@@ -26,4 +26,4 @@ CP-03 storyboard each material KU: what must be understood, what to see/do, form
 | Screenshot without context | Annotate exact input, action and observed result |
 | Reveal repeating prose | Predict a result, reveal evidence and reasoning |
 
-Remove redundant prose, not depth. Density, jargon clusters and repeated layouts trigger review, not quotas. CP-08: AR-06 locks probes/key; Mít dispatches a repo-inaccessible blind context with render + probes only (never this guide/AGENTS.md); AR-06 compares returned response and checks facts. Unverified isolation is NOT_RUN. Material misunderstanding or absent evidence blocks despite component counts or score.
+Remove redundant prose, not depth. Density, jargon clusters and repeated layouts trigger review, not quotas. CP-08: AR-06 locks probes/key; Mít dispatches Fresh-context Learner with render + probes, no lookup or supplied guide/AGENTS.md; disclose runtime limits. AR-06 checks evidence and facts. Discard contaminated runs; strict isolation optional. Material misunderstanding or absent evidence blocks despite component counts or score.

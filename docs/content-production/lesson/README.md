@@ -1,6 +1,6 @@
 # Lesson production — CP
 
-Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Documentation Graph; read applicable [shared authoring](../shared-authoring-standards.md), [learning design](../learning-design-standards.md), [Governance](../../governance/README.md), Product Engineering and actual dependencies. Each CP route/assignment must pin and load the [CP Quick Guide](../../../.agents/skills/testerlab-content-authoring/SKILL.md#cp-quick-guide) at the current revision (resolver: `--skill testerlab-content-authoring`); Mít verifies this at intake. Exception: Mít resolves the ordinary CP-08 AR-06 route, then separately dispatches the [blind learner assignment](educational-qa.md#blind-learner-assignment--cp-08-only) outside repo context; no routed docs, AGENTS.md or Quick Guide reach that participant. AR-06 locks probes and compares returned evidence; never delegates. Independent gates follow QL; no substantive Mít review.
+Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Documentation Graph; read applicable [shared authoring](../shared-authoring-standards.md), [learning design](../learning-design-standards.md), [Governance](../../governance/README.md), Product Engineering and actual dependencies. Each CP route/assignment must pin and load the [CP Quick Guide](../../../.agents/skills/testerlab-content-authoring/SKILL.md#cp-quick-guide) at the current revision (resolver: `--skill testerlab-content-authoring`); Mít verifies this at intake. Exception: Mít resolves the ordinary CP-08 AR-06 route, then separately dispatches the [blind learner assignment](educational-qa.md#blind-learner-assignment--cp-08-only) in a fresh conversation; Mít supplies no routed docs, AGENTS.md or Quick Guide to that participant. Disclose runtime limits; strict isolation is optional. AR-06 locks probes and compares returned evidence; never delegates. Independent gates follow QL; no substantive Mít review.
 
 ## Read by assignment
 
@@ -157,7 +157,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS"
       ],
-      "guidance": "AR-06 locks probes/key; Mít dispatches isolated learner with render/probes only; AR-06 compares returned response and reviews Summary/MDX/PDF, feedback, transfer and QP/PP alignment",
+      "guidance": "AR-06 locks probes/key; Mít dispatches fresh-context learner with render/probes only; AR-06 compares returned response and reviews Summary/MDX/PDF, feedback, transfer and QP/PP alignment",
       "assignment": "AR-06 / CP-08"
     },
     {
