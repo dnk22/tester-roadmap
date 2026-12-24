@@ -19,13 +19,13 @@
 ## Visual learning
 
 - VIS-01: choose visuals for semantic teaching needs (relationships, mechanisms, lifecycle, comparisons, timelines, data, file trees); use existing components/native Markdown or approved local Figure assets, accurate labels and accessible equivalents; no additional media quota or unapproved shared component.
-- VIS-02: reduce reading density with one main idea per paragraph, meaningful headings, examples and visuals at point of need. Do not replace every paragraph with cards/callouts.
+- VIS-02: reduce reading density with one main idea per paragraph, examples and visuals at point of need. Remove prose that repeats the visual; retain explanatory context, qualifications and accessible equivalents. Do not replace prose with walls of cards/callouts.
 
 ## Meaningful representations
 
 Implement the [CP-03 representation taxonomy and storyboard](instructional-design.md#concept-level-instructional-design--representation-by-learning-intent). A material mechanism left exclusively in prose when a better form aids understanding fails CP-QG03. Simplify and annotate a materially helpful diagram before considering removal; review its alternative, not a silent substitution.
 
-Place visuals beside the concept, label actors/arrows/states/conditions accurately, explain what to trace or compare, identify simplified diagrams/synthetic screenshots, provide accessible alternatives and verify mobile/light/dark readability, rights and data safeguards. A screenshot without explanation or diagram without meaningful relations does not prove comprehension. Reconcile Summary/MDX if meaning or essential evidence changes. No new renderer or external tool requirement.
+Place visuals beside the concept. Encode relations by position, shape, alignment, direction, branches and containment, not just stacked text boxes: parallel aligned timelines for concurrent paths, an actual V when that shape teaches the model, side-by-side comparisons, nested boundaries for structure, horizontal flows when they improve desktop reading. Choose the arrangement by meaning, never imply unsupported timing/relations. Keep labels short and accurate; use text/caption for what to notice, not a transcription. Use available responsive layout or an appropriate readable accessible equivalent on mobile; a narrow portrait diagram with unused desktop space is not proof of adaptation. Verify labels, light/dark, rights and data safeguards; identify simplifications/synthetic screenshots. Reconcile Summary/MDX if essential meaning changes. No new renderer or unapproved shared component.
 
 ## Visual production and representation choices — CP-05
 

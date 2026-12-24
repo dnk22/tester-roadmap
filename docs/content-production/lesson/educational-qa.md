@@ -39,26 +39,16 @@ For new admissions and expressly authorized future refinements under [QL-01–06
 
 ## Independent learner evidence — CP-QG07 at CP-03/04/05/06/08
 
-Before seeing producer outputs, AR-06 freezes outcomes, expected mechanisms, misconceptions and probe criteria from approved blueprint, prerequisites and authoritative evidence; compares actual upstream artifacts at CP-03–06.
+AR-06 independently freezes material outcomes, expected mechanisms, prerequisites, misconceptions, concrete probes and answer criteria before viewing producer outputs; compares actual upstream artifacts at CP-03–06. Mít coordinates and checks provenance; substantive judgment remains with AR-06.
 
-CP-08 runs in this order:
-1. AR-06 independently prepares and locks answer-hidden probes, expected answers, material outcome mapping and criteria before viewing producer outputs. Return the pinned probe packet and separate sealed key to Mít; never delegate.
-2. Mít checks provenance and fresh-history capability, then assigns the Fresh-context Learner using only locked probes and the exact rendered lesson (Strict Blind Learner may substitute when verified). Mít records the dispatch/return, not a substantive judgment.
-3. The learner explains, traces, compares or applies the taught knowledge to a new concrete situation; cites supporting rendered sections/states and identifies guesses or unstated knowledge. Freeze the unedited response before handoff.
-4. Mít returns the response to AR-06, who compares it to the sealed key, performs expert review using verified sources/plan/MDX/Summary/PDF, and issues the independent gate verdict. Retest material gaps with new contexts and answer-hidden probes. This tests teaching sufficiency, not empirical novice learning.
+CP-08:
+1. AR-06 tests teaching sufficiency in the full exact learner-facing render, including relevant revealed states: for each frozen outcome, explain, trace, compare or apply it to a different concrete situation. Locate the taught premise and support for the answer; distinguish assumptions explicitly stated as prior knowledge from missing teaching. Do not use expert knowledge or producer notes to fill a gap.
+2. Separately verify factual accuracy against approved sources, actual MDX, standalone Summary/PDF and existing/pinned applicable QP/PP alignment. Check short plain-language labels, visual meaning, non-repeated prose, first-use explanations of standard terms and small answerable exercise prompts with feedback.
+3. Record reviewer independence/context, probe criteria and mapping, exact render/revision, actual answer-support locations, verdict/reason, gaps, corrections and retest. A material comprehension gap fails even at >=90. Absent independent review/render or bound evidence is NOT_RUN/NOT_VERIFIED, not PASS. This is expert assessment of teaching sufficiency, not empirical novice learning.
 
 ### Blind learner assignment — CP-08 only
 
-A PO-approved exception to the ordinary repository-agent context load and AR-06 profile: a read-only probe participant, not a second expert reviewer, a new AR role or a delegate. Mít retains the full assignment contract in the parent evidence (parent/revision, unique subtask/instance, role family AR-06 / learner probe mode, exact candidate/render and probe IDs, audience, acceptance of supplied input/unedited response, actual capability/model, scope and handoff to Mít). Do not send that envelope or standard/profile to the participant.
-
-Participant payload: full actual learner-facing render (applicable visible/revealed states, no repository links or credentials), answer-hidden probes and neutral response/no-lookup instructions only. State assumed prerequisites in the probes. Do not send role/profile, Quick Guide, AGENTS.md, source, plan, key, prior findings or other lesson context. No write, delegation, tools, lookup or verdict; answer from render, cite locations, flag unsupported knowledge rather than filling gaps.
-
-- **Fresh-context Learner (required baseline):** Mít verifies a new conversation without parent history (e.g. `fork_turns=none` where supported), records actual inputs and forbids external lookup. Runtime may retain tool access or auto-load context; disclose these limits rather than claiming isolation. Check tool/activity trace when observable; record UNKNOWN when unavailable. AR-06 corroborates responses against render, rejects unsupported claims and treats guesses as evidence gaps, not correct answers. Missing tool telemetry alone does not invalidate this mode; agent self-report cannot establish strict isolation.
-- **Strict Blind Learner (optional stronger substitute):** also verify runtime-enforced denial of repo/workspace, network, tools/connectors, automatic instructions/skills, memory and inherited context. Without proof do not label a run Strict; use the Fresh-context baseline if eligible.
-
-Observed external lookup, access to source/answers or relevant context contamination invalidates the learner run; discard and rerun with a fresh invocation. If fresh history, exact render/probes, independent response or valid retest cannot be established, mark NOT_RUN/NOT_VERIFIED and block. No new infrastructure required.
-
-Record locked probe/key identities, Mít's dispatch/return, mode, context provenance, observed activity and capability limits, actual model/capability (UNKNOWN if unobservable), exact revision/render, each outcome's unedited response, AR-06 comparison, location, result/reason, gaps, fixes and retest. Check examples, diagram semantics, feedback and transfer; expert checks Summary/PDF and existing/pinned applicable QP/PP alignment without requiring downstream outputs. A material comprehension gap fails even at >=90; missing valid fresh context, render or mandatory evidence is NOT_RUN/NOT_VERIFIED, not PASS. No checklist, producer notes or score substitutes.
+Separate Fresh-context Learner and Strict Blind Learner runs are temporarily suspended, including `fork_turns=none` dispatch/retries; neither is a mandatory gate or a substitute for AR-06. Preserve previous NOT_RUN/NOT_VERIFIED and contaminated results as historical evidence; never relabel them PASS. Reintroduction requires PO-approved scope and a verified method. The ordinary AR-06 route and independent CP-QG07/08 evidence remain mandatory.
 
 ## Knowledge Unit review — CP-QG07
 

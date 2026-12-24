@@ -15,15 +15,17 @@ Report paths, objective coverage, validation, evidence and limitations.
 
 ## CP Quick Guide
 
-CP-03 storyboard each material KU: what must be understood, what to see/do, form and why, complementary text, feedback/probe. CP-04 writes around it; CP-05 produces/refines it. Keep essential visuals visible. Try a simplified annotated diagram before rejecting a useful diagram. Report missing component capability; no weaker silent substitution.
+CP-03 storyboards understanding, form, payload, placement, complementary text, action and probe. CP-04 writes around it; CP-05 produces. Keep essential visuals visible; simplify/annotate before dropping useful diagrams. Report missing components; no weaker substitution.
 
 | Avoid | Prefer |
 | --- | --- |
 | Abstract jargon definition | Everyday meaning + concrete example + term |
 | Paragraph listing request steps | Labeled flow with a real request/result |
 | Prose repeating two states | Paired values and labeled difference |
-| Diagram with unexplained arrows | Simplified roles, arrows, conditions and caption |
+| Stacked boxes or unexplained arrows | Meaningful shape, alignment, concise labels (e.g. parallel timelines or a real V) |
+| Invented shorthand | Plain wording; explain the standard term at first use |
+| Compound exercise | Small answerable prompts with feedback |
 | Screenshot without context | Annotate exact input, action and observed result |
 | Reveal repeating prose | Predict a result, reveal evidence and reasoning |
 
-Remove redundant prose, not depth. Density, jargon clusters and repeated layouts trigger review, not quotas. CP-08: AR-06 locks probes/key; Mít dispatches Fresh-context Learner with render + probes, no lookup or supplied guide/AGENTS.md; disclose runtime limits. AR-06 checks evidence and facts. Discard contaminated runs; strict isolation optional. Material misunderstanding or absent evidence blocks despite component counts or score.
+Cut duplication, not depth. Check desktop layout/mobile readability; density and repetition trigger review, not quotas. CP-08: AR-06 freezes probes, verifies render support and facts independently. Separate learner runs suspended; missing evidence or material gaps block.
