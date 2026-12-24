@@ -31,8 +31,8 @@
 
 - PED-01: teach from familiar/simple mental models to deeper explanation; explain prerequisites before use; analogies must be accurate in context and labeled simplified where needed.
 - PED-02: teach the domain knowledge first, then apply it to testing at appropriate points. Newbie prioritizes technology fundamentals (rough guidance 70–80% knowledge, 20–30% tester application, never a word-count gate); Foundation may emphasize testing methods. No forced section ordering.
-- PED-03: explain in everyday Vietnamese with a concrete example where useful, introduce the recognized English term at first relevant use, then use consistent short terms. Avoid stacked jargon; no rigid definition order.
-- PED-04: each paragraph adds a mechanism, example, condition, application or necessary transition. Cut restatement and defensive filler; preserve material qualifications.
+- PED-03: use everyday Vietnamese before technical shorthand; explain each standard term at first use with a concrete example where useful. Retain recognized English terminology and use consistent short terms. Do not invent obscure equivalents (e.g. “đích kiểm” instead of “mục tiêu kiểm thử”). No rigid definition order.
+- PED-04: each paragraph adds a mechanism, example, condition, application or necessary transition. Cut restatement, defensive filler and prose already conveyed by the visual; keep essential qualifications and accessible equivalents.
 
 ## Concept-first learning and depth
 
@@ -45,7 +45,7 @@ After CP-02 independent PASS, AR-02 groups material concepts into Knowledge Unit
 In the existing Instructional Plan, make a compact storyboard per material KU, using prose, a sketch or table:
 - Outcome, prerequisites, expected mental model and likely misunderstanding.
 - What the learner needs to see or do: concrete semantic payload (actual labels, relationships, states, values, worked evidence), sequence and placement.
-- Form and rationale: what becomes easier to reconstruct; what the accompanying prose adds rather than repeats. Where relevant specify learner action and feedback.
+- Form and rationale: what becomes easier to reconstruct; what position, shape, alignment or grouping communicates; what prose adds rather than repeats. Plan desktop/mobile readability and learner action/feedback.
 - Novice probe and evidence of success, including transfer where appropriate.
 
 Choose by knowledge type, not a template or media quota:
@@ -78,7 +78,7 @@ For new admissions and expressly authorized future refinements under [QL-01–06
 
 ## Plan the learner experience — CP-QG01–04 / CP-QG07
 
-Apply the storyboard above: each substantive lesson has a realistic worked example (context, concrete input, observation/steps or comparison, result and reasoning), meaningful non-prose representation and embedded decision/action with feedback. A rich example can cover several outcomes; answer-only or vague examples fail. Plan visible context, placement and what learners inspect/predict/compare/change. Use native reveal only when it teaches reasoning; manipulation where it improves learning. Carry decisions to [Presentation](presentation.md); AR-06 independently reviews before CP-04.
+Apply the storyboard above: each substantive lesson has a realistic worked example (context, concrete input, observation/steps or comparison, result and reasoning), meaningful non-prose representation and embedded decision/action with feedback. A rich example can cover several outcomes; answer-only or vague examples fail. Plan visible context, placement and what learners inspect/predict/compare/change; decompose compound exercises into small answerable prompts with feedback and preserve scenario continuity. Use native reveal only when it teaches reasoning; manipulation where it improves learning. Carry decisions to [Presentation](presentation.md); AR-06 independently reviews before CP-04.
 
 ## Design comprehension before authoring
 
