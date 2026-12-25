@@ -15,7 +15,7 @@ Report paths, objective coverage, validation, evidence and limitations.
 
 ## CP Quick Guide
 
-Intake pins complete per-lesson curriculum briefs. CP-03 storyboards understanding, form, payload, placement, complementary text, action and probe. CP-04 writes around it; CP-05 produces. Keep essential visuals visible; simplify/annotate before dropping useful diagrams. Report missing components; no weaker substitution.
+Intake pins complete lesson briefs and applicable policy. CP-01 verifies available presentation capabilities. CP-03A chooses by learning need, resolves material gaps; CP-03B finalizes storyboard (payload, placement, complement, action/probe). CP-04 writes; CP-05 produces; CP-06 confirms actual feasibility. Keep essential visuals visible; simplify/annotate before dropping useful diagrams; no weaker substitution.
 
 | Avoid | Prefer |
 | --- | --- |
