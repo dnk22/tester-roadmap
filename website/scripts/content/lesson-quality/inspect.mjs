@@ -138,14 +138,97 @@ function meaningfulDetails(node) {
   );
 }
 
+export function decisionReasonKey(value) {
+  const text = normalize(value ?? "")
+    .replace(/[\s.!?:,…]+$/u, "")
+    .toLocaleLowerCase("vi");
+  return useful(text) &&
+    !/^(?:good job|well done|try again|chúc mừng|chính xác rồi|bạn đã trả lời đúng|đáp án đúng là đáp án đúng|the correct answer is the correct answer)$/iu.test(
+      text,
+    )
+    ? text
+    : "";
+}
+
+function meaningfulDecisionChecks(checks, individualReasons) {
+  const read = (node) =>
+    find(node, (child) => "data-decision-reason" in attrs(child));
+  const alternatives = checks.flatMap(read);
+  const primary = alternatives.filter(
+    (reason) => attrs(reason)["data-decision-reason"] !== "complete",
+  );
+  const distinct = new Set(
+    primary.map((reason) => decisionReasonKey(prose(reason))),
+  );
+  return (
+    checks.length > 0 &&
+    checks.every(
+      (check) => meaningfulDetails(check) && read(check).length > 0,
+    ) &&
+    alternatives.every((reason) => decisionReasonKey(prose(reason))) &&
+    distinct.size >= 2 &&
+    (!individualReasons || distinct.size === primary.length)
+  );
+}
+
 function registeredIsland(node) {
-  const [island] = elements(node, "astro-island");
-  const component = island && attrs(island)["component-url"];
-  // The explicit currently registered, supported components own real SSR fallback.
-  const engine = component?.match(
-    /\/(RangeSimulator|StepFlow)\.[^/]+\.js(?:$|\?)/u,
+  const islands = elements(node, "astro-island");
+  if (islands.length !== 1) return null;
+  const [island] = islands;
+  const engine = attrs(island)["component-url"]?.match(
+    /\/(RangeSimulator|StepFlow|ScenarioChoice|ArtifactInspector)\.[^/]+\.js(?:$|\?)/u,
   )?.[1];
-  return engine && useful(prose(island)) ? engine : null;
+  if (!engine || !useful(prose(island))) return null;
+  if (engine === "RangeSimulator" || engine === "StepFlow") return { engine };
+  const fallback = find(
+    island,
+    (child) => "data-decision-fallback" in attrs(child),
+  );
+  if (
+    fallback.length !== 1 ||
+    find(fallback[0], (child) =>
+      ["button", "input", "select"].includes(child.tagName),
+    ).length
+  )
+    return null;
+  const steps = find(
+    fallback[0],
+    (child) => "data-decision-static-step" in attrs(child),
+  );
+  const stepIds = steps.map((step) => attrs(step)["data-decision-static-step"]);
+  if (
+    !steps.length ||
+    steps.length > 8 ||
+    new Set(stepIds).size !== steps.length ||
+    !stepIds.every((id) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(id)) ||
+    !steps.every((step) => {
+      const context = find(
+        step,
+        (child) => "data-decision-context" in attrs(child),
+      );
+      const checks = elements(step, "details").filter(
+        (child) => "data-decision-self-check" in attrs(child),
+      );
+      return (
+        context.length === 1 &&
+        useful(prose(context[0])) &&
+        meaningfulDecisionChecks(
+          checks,
+          engine === "ScenarioChoice" ||
+            attrs(step)["data-decision-mode"] === "status",
+        )
+      );
+    })
+  )
+    return null;
+  const alternateSteps = steps
+    .filter(
+      (step) =>
+        attrs(step)["data-decision-mode"] === "inspect" ||
+        find(step, (child) => "data-decision-evidence" in attrs(child)).length,
+    )
+    .map((step) => attrs(step)["data-decision-static-step"]);
+  return { engine, stepIds, alternateSteps };
 }
 
 function locateSource(lesson, text, section) {
@@ -287,9 +370,18 @@ export function inspectLesson(html, lesson, route) {
       }
     } else if (hasClass(node, "learning-interactive")) {
       closeRun();
-      const kind = registeredIsland(node);
-      if (kind) {
-        const item = { kind, section: section.anchor || section.title };
+      const registered = registeredIsland(node);
+      if (registered) {
+        const item = {
+          kind: registered.engine,
+          section: section.anchor || section.title,
+          ...(registered.stepIds
+            ? {
+                stepIds: registered.stepIds,
+                alternateSteps: registered.alternateSteps,
+              }
+            : {}),
+        };
         interactions.push({
           ...item,
           revealBy,

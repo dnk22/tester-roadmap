@@ -10,6 +10,11 @@ import {
   requiresLearnerText,
 } from "./artifact.mjs";
 import { representationSelectors } from "./inspect.mjs";
+import {
+  checkDecisionDefault,
+  isDecisionKind,
+  verifyDecision,
+} from "./decision-proof.mjs";
 import { t } from "../../../src/i18n/messages.ts";
 import {
   captureOverview,
@@ -173,7 +178,13 @@ async function verifyDetails(item, context) {
   );
   await revealAncestors(noScriptBody, item.revealBy);
   const noScriptCard = noScriptBody.locator("details").nth(item.ordinal);
-  await noScriptCard.locator(":scope > summary").click();
+  const noScriptSummary = noScriptCard.locator(":scope > summary");
+  assert.equal(
+    await noScriptSummary.innerText(),
+    await summary.innerText(),
+    "Native disclosure resolves differently with and without hydration.",
+  );
+  await noScriptSummary.click();
   assert.notEqual(await noScriptCard.getAttribute("open"), null);
   const withoutScripts = /\p{L}|\p{N}/u.test(
     await revealedFeedback(noScriptCard),
@@ -219,6 +230,8 @@ async function verifyIsland(item, context) {
   assert.ok(await perceivable(fallback));
   assert.ok(await perceivable(card));
   await card.scrollIntoViewIfNeeded();
+  if (isDecisionKind(item.kind))
+    return verifyDecision(item, card, fallback, { stem, mobile });
   if (item.kind === "StepFlow") {
     assert.ok((await fallback.locator("ol li").count()) >= 2);
     const feedback = card.locator('[aria-live="polite"]');
@@ -249,6 +262,7 @@ async function verifyIsland(item, context) {
     assert.notEqual(await feedback.innerText(), initial);
     return { initial, capture: await proof(screenshot) };
   } else {
+    assert.equal(item.kind, "RangeSimulator");
     assert.match(await fallback.innerText(), /\bGiB\b/u);
     assert.equal(await fallback.getByRole("slider").count(), 0);
     const slider = card.getByRole("slider");
@@ -286,6 +300,7 @@ async function captureNarrow(browser, url, unit, rendered, prefix) {
     colorScheme: theme,
     hasTouch: true,
   });
+  let noJsContext;
   try {
     await isolate(context, url);
     const page = await context.newPage();
@@ -326,11 +341,38 @@ async function captureNarrow(browser, url, unit, rendered, prefix) {
         notApplicable: "No top-level native disclosure in this lesson.",
       };
     }
+    const decisions = interactions
+      .map((item, index) => ({ item, index }))
+      .filter(({ item }) => isDecisionKind(item.kind));
+    if (decisions.length) {
+      noJsContext = await browser.newContext({
+        viewport: { width, height },
+        colorScheme: theme,
+        javaScriptEnabled: false,
+      });
+      await isolate(noJsContext, url);
+      const noJs = await noJsContext.newPage();
+      state.decisions = [];
+      for (const { item, index } of decisions) {
+        const { steps } = await verifyIsland(item, {
+          body,
+          page,
+          noJs,
+          url,
+          route,
+          rendered,
+          mobile: false,
+          stem: prefix + "-320-dark-interaction-" + index,
+        });
+        state.decisions.push({ index, kind: item.kind, steps });
+      }
+    }
     state.outcome = "PASS";
   } catch (error) {
     state.error = error.message;
     unit.issues.push(`CP-QG08: ${route} at 320px dark: ${error.message}`);
   } finally {
+    await noJsContext?.close();
     await context.close();
   }
 }
@@ -540,11 +582,13 @@ export async function capture(
                 };
               }
               let capture;
+              let decisionSteps;
               if (item.kind === "details")
                 capture = await verifyDetails(item, test);
               else {
                 const observed = await verifyIsland(item, test);
                 capture = observed.capture;
+                decisionSteps = observed.steps;
                 resets.push({ ...item, initial: observed.initial });
               }
               state.interactions.push({
@@ -552,6 +596,7 @@ export async function capture(
                 section: item.section,
                 result: "PASS",
                 capture,
+                ...(decisionSteps ? { steps: decisionSteps } : {}),
               });
             }
             if (interactions.length) {
@@ -572,7 +617,9 @@ export async function capture(
                   .locator(".learning-interactive")
                   .nth(ordinal);
                 await widget.scrollIntoViewIfNeeded();
-                if (kind === "StepFlow") {
+                if (isDecisionKind(kind)) {
+                  await checkDecisionDefault(widget, initial);
+                } else if (kind === "StepFlow") {
                   const live = widget.locator('[aria-live="polite"]');
                   await live.waitFor();
                   assert.equal(await live.innerText(), initial);

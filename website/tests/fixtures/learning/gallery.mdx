@@ -17,6 +17,12 @@ import Definition from "../../../src/features/learning/content/Definition.astro"
 import ConceptGrid from "../../../src/features/learning/content/ConceptGrid.astro";
 import ConceptCard from "../../../src/features/learning/content/ConceptCard.astro";
 import Figure from "../../../src/features/learning/content/Figure.astro";
+import InteractiveBlock from "../../../src/features/learning/interactive/InteractiveBlock.astro";
+import {
+  englishScenario,
+  inspectorExample,
+  scenarioExample,
+} from "./interactiveExamples.ts";
 
 Thử so sánh hai bản nháp sau khi chỉnh sửa **cùng một ghi chú mẫu**. Đây là dữ liệu giả lập.
 
@@ -136,3 +142,16 @@ Mở lại bản chia sẻ trên thiết bị khác, so sánh tiêu đề và n�
 - Tách quan sát khỏi giả thuyết.
 
 </LearningBlock>
+
+## Đọc tình huống và chọn căn cứ
+
+<InteractiveBlock definition={scenarioExample} locale="vi" />
+
+<InteractiveBlock definition={inspectorExample} locale="vi" />
+
+<details>
+  <summary>Đối chiếu biên bản riêng</summary>
+  <p>Biên bản xác định phòng và phiên bản bản tin cần rà soát.</p>
+</details>
+
+<InteractiveBlock definition={englishScenario} locale="en" />

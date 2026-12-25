@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { admitInteractiveBlock } from "../src/features/learning/interactive/interactiveRegistry.ts";
+import {
+  inspectionFeedback,
+  statusFeedback,
+} from "../src/features/learning/interactive/artifact-inspector/inspectorFeedback.ts";
 import { moveStep } from "../src/features/learning/interactive/step-flow/stepFlow.ts";
 import {
   isSupportedDemand,
@@ -8,6 +12,9 @@ import {
 } from "../src/features/learning/interactive/range-simulator/rangeSimulator.ts";
 import {
   englishFlow,
+  englishScenario,
+  inspectorExample,
+  scenarioExample,
   memoryA,
   memoryB,
   vietnameseFlow,
@@ -139,4 +146,117 @@ test("memory model gives remaining or shortage around exact capacity", () => {
     assert.equal(isSupportedDemand(value, 16), true);
   for (const value of [NaN, Infinity, -1, 16.5, 17])
     assert.equal(isSupportedDemand(value, 16), false);
+});
+
+test("admits only bounded, distinct Scenario Choice definitions", () => {
+  for (const definition of [scenarioExample, englishScenario]) {
+    const item = admit(definition);
+    assert.equal(item.engineKey, "scenario-choice");
+  }
+  const [step] = scenarioExample.config.steps;
+  for (const steps of [
+    [],
+    Array(9).fill(step),
+    [step, step],
+    [{ ...step, options: [step.options[0], step.options[0]] }],
+    [
+      {
+        ...step,
+        options: [{ ...step.options[0], feedback: " " }, step.options[1]],
+      },
+    ],
+    [
+      {
+        ...step,
+        options: [{ ...step.options[0], correctness: true }, step.options[1]],
+      },
+    ],
+  ]) {
+    assert.throws(
+      () =>
+        admit({
+          ...scenarioExample,
+          config: { ...scenarioExample.config, steps },
+        }),
+      /config\.steps/,
+    );
+  }
+});
+
+test("rejects nonliteral references, repeated pairs and incomplete status contracts", () => {
+  const [first, second] = inspectorExample.config.steps;
+  assert.ok(first?.mode === "inspect" && second?.mode === "status");
+  const pair = first.pairs[0];
+  for (const step of [
+    { ...first, pairs: [{ ...pair, selections: ["closed", "unknown"] }] },
+    {
+      ...first,
+      pairs: [pair, { ...pair, selections: [...pair.selections].reverse() }],
+    },
+    { ...first, pairs: [{ ...pair, selections: ["open", "open"] }] },
+    {
+      ...first,
+      columns: [
+        {
+          ...first.columns[0],
+          clauses: first.columns[0].clauses.map((clause) => ({
+            ...clause,
+            regions: clause.regions.map((entry) => ({
+              ...entry,
+              excerpts: ["not in the clause"],
+            })),
+          })),
+        },
+      ],
+    },
+    { ...second, completeEvidence: ["missing"] },
+    { ...second, completeEvidence: ["time", "time"] },
+    { ...second, completeEvidence: undefined },
+    {
+      ...second,
+      choices: second.choices.map(({ completeFeedback, ...choice }) => choice),
+    },
+  ])
+    assert.throws(
+      () =>
+        admit({
+          ...inspectorExample,
+          config: { ...inspectorExample.config, steps: [step] },
+        }),
+      /config\.steps/,
+    );
+});
+
+test("inspector feedback is scoped to selected evidence, not selection order", () => {
+  const block = admit(inspectorExample);
+  assert.equal(block.engineKey, "artifact-inspector");
+  const [first, second] = block.config.steps;
+  assert.ok(first?.mode === "inspect" && second?.mode === "status");
+  assert.deepEqual(
+    inspectionFeedback(first, ["open", "closed"]),
+    inspectionFeedback(first, ["closed", "open"]),
+  );
+  assert.equal(inspectionFeedback(first, ["open"]).pair, undefined);
+  assert.equal(inspectionFeedback(first, ["open"]).selected.length, 1);
+  assert.equal(
+    inspectionFeedback(first, ["room", "open"]).unrelated,
+    first.unrelatedFeedback,
+  );
+  assert.equal(
+    inspectionFeedback(first, ["room", "unknown"]).selected.length,
+    1,
+  );
+  assert.equal(
+    statusFeedback(second, "verify", [])?.text,
+    second.choices[1]?.feedback,
+  );
+  assert.equal(
+    statusFeedback(second, "verify", ["time"])?.text,
+    second.choices[1]?.feedback,
+  );
+  assert.equal(
+    statusFeedback(second, "verify", ["time", "day"])?.text,
+    second.choices[1]?.completeFeedback,
+  );
+  assert.equal(statusFeedback(second, "unknown", ["time", "day"]), undefined);
 });

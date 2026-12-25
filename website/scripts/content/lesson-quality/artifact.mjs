@@ -340,9 +340,23 @@ export function verifyEvidenceFiles(manifest, read) {
     for (const { browser, preview320, previewWidths } of unit.rendered) {
       for (const state of browser ?? []) {
         verify(state.fullPage, "png");
-        for (const interaction of state.interactions ?? [])
+        for (const interaction of state.interactions ?? []) {
           verify(interaction.capture, "png");
+          for (const step of interaction.steps ?? []) {
+            verify(step.before, "png", true);
+            verify(step.feedback, "png", true);
+            verify(step.fallback, "png", true);
+            verify(step.alternative, "png", true);
+          }
+        }
       }
+      for (const decision of preview320?.decisions ?? [])
+        for (const step of decision.steps ?? []) {
+          verify(step.before, "png", true);
+          verify(step.feedback, "png", true);
+          verify(step.fallback, "png", true);
+          verify(step.alternative, "png", true);
+        }
       verify(preview320?.keyboard?.focusCapture, "png");
       verify(preview320?.keyboard?.revealedCapture, "png");
       for (const state of previewWidths ?? []) verify(state.capture, "png");
@@ -619,8 +633,40 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
     details: "revealed",
     StepFlow: "next",
     RangeSimulator: "above-capacity",
+    ScenarioChoice: "decision-feedback",
+    ArtifactInspector: "decision-feedback",
   };
-  function tested(evidence, interactions, prefix) {
+  function testedDecisionSteps(observed, expected, stem) {
+    return (
+      Array.isArray(observed) &&
+      observed.length === expected.stepIds.length &&
+      expected.stepIds.every((id, index) => {
+        const step = observed[index];
+        const prefix = stem + "-step-" + index;
+        return (
+          step?.id === id &&
+          Number.isInteger(step.observations) &&
+          step.observations >= (expected.kind === "ScenarioChoice" ? 2 : 1) &&
+          boundPng(step.before, prefix + "-before.png") &&
+          boundPng(
+            step.feedback,
+            index === 0
+              ? stem + "-decision-feedback.png"
+              : prefix + "-feedback.png",
+          ) &&
+          ["light", "dark"].includes(step.fallbackTheme) &&
+          boundPng(
+            step.fallback,
+            prefix + "-self-check-no-js-" + step.fallbackTheme + ".png",
+          ) &&
+          (expected.alternateSteps.includes(id)
+            ? boundPng(step.alternative, prefix + "-alternative.png")
+            : step.alternative === undefined)
+        );
+      })
+    );
+  }
+  function tested(evidence, interactions, prefix, routePrefix) {
     if (evidence.browser?.length !== 2) return false;
     return [
       [1440, 900, "light"],
@@ -647,6 +693,16 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
               observed.section === expected.section &&
               observed.result === "PASS" &&
               present(observed.capture, "png") &&
+              (!expected.stepIds ||
+                (boundPng(
+                  observed.capture,
+                  `${routePrefix}-${width}-${theme}-interaction-${index}-decision-feedback.png`,
+                ) &&
+                  testedDecisionSteps(
+                    observed.steps,
+                    expected,
+                    `${routePrefix}-${width}-${theme}-interaction-${index}`,
+                  ))) &&
               (!prefix ||
                 (Object.hasOwn(stateSuffix, expected.kind) &&
                   boundPng(
@@ -680,16 +736,15 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
       preview320,
       previewWidths,
     } = current;
-    const prefix = previewScope
-      ? unit.key.replace(":", "-") + "-" + routeIndex
-      : null;
+    const routePrefix = unit.key.replace(":", "-") + "-" + routeIndex;
+    const prefix = previewScope ? routePrefix : null;
     return item.rendered.some(
       (evidence) =>
         evidence.route === route &&
         evidence.sha256 === digest &&
         (!unit.summary ||
           evidence.pdf?.resourceSha256 === item.pdf.resourceSha256) &&
-        tested(evidence, interactions ?? [], prefix) &&
+        tested(evidence, interactions ?? [], prefix, routePrefix) &&
         (!requiresLearnerText(unit, current) ||
           (validLearnerTextMetadata(unit, current, routeIndex) &&
             validLearnerTextMetadata(unit, evidence, routeIndex) &&
@@ -753,6 +808,25 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
       evidence.theme !== expected.theme ||
       !validReflow(evidence.reflow, 320) ||
       !isDeepStrictEqual(rendered.previewScope, scope)
+    )
+      return false;
+    const narrowDecisions = interactions
+      .map((item, index) => ({ item, index }))
+      .filter(({ item }) => item.stepIds);
+    if (
+      (evidence.decisions?.length ?? 0) !== narrowDecisions.length ||
+      !narrowDecisions.every(({ item, index }, position) => {
+        const decision = evidence.decisions[position];
+        return (
+          decision.index === index &&
+          decision.kind === item.kind &&
+          testedDecisionSteps(
+            decision.steps,
+            item,
+            `${prefix}-320-dark-interaction-${index}`,
+          )
+        );
+      })
     )
       return false;
     const { keyboard } = evidence;

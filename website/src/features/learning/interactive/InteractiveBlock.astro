@@ -5,6 +5,8 @@ import {
   admitInteractiveBlock,
   type InteractiveDefinition,
 } from "./interactiveRegistry.ts";
+import ArtifactInspector from "./artifact-inspector/ArtifactInspector.tsx";
+import ScenarioChoice from "./scenario-choice/ScenarioChoice.tsx";
 import RangeSimulator from "./range-simulator/RangeSimulator.tsx";
 import StepFlow from "./step-flow/StepFlow.tsx";
 import "./interactive.css";
@@ -23,6 +25,20 @@ const headingId = "learning-interaction-" + block.id;
   <h3 id={headingId}>{block.config.title}</h3>
   {block.engineKey === "step-flow" ? (
     <StepFlow client:visible steps={block.config.steps} {locale} />
+  ) : block.engineKey === "scenario-choice" ? (
+    <ScenarioChoice
+      client:visible
+      id={headingId}
+      config={block.config}
+      {locale}
+    />
+  ) : block.engineKey === "artifact-inspector" ? (
+    <ArtifactInspector
+      client:visible
+      id={headingId}
+      config={block.config}
+      {locale}
+    />
   ) : (
     <RangeSimulator
       client:visible

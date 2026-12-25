@@ -583,6 +583,70 @@ export const messages = {
   learningStep: ["Bước", "Step"],
   learningPreviousStep: ["Bước trước", "Previous step"],
   learningNextStep: ["Bước sau", "Next step"],
+  learningDecisionUseInteractive: [
+    "Dùng bản tương tác",
+    "Use the interactive version",
+  ],
+  learningDecisionConfirm: ["Xác nhận", "Confirm"],
+  learningDecisionRetry: ["Thử lại", "Try again"],
+  learningDecisionInspectConfirm: [
+    "Xem nhận xét cho đoạn đã chọn",
+    "Compare the selected excerpts",
+  ],
+  learningDecisionInspectRetry: ["Thử đoạn khác", "Try other excerpts"],
+  learningDecisionReset: ["Đặt lại", "Reset"],
+  learningDecisionSelfCheck: [
+    "Tự đối chiếu bước",
+    "Compare your reasoning for step",
+  ],
+  learningDecisionStaticInstruction: [
+    "Đọc tình huống và quyết định trước khi mở phần tự đối chiếu.",
+    "Read the situation and decide before opening the self-check.",
+  ],
+  learningDecisionInspectInstruction: [
+    "Chọn một đoạn hoặc hai đoạn để đối chiếu.",
+    "Select one or two excerpts to compare.",
+  ],
+  learningDecisionEvidenceInstruction: [
+    "Đánh dấu các trích đoạn làm căn cứ cho trạng thái em chọn.",
+    "Mark the excerpts that support your chosen status.",
+  ],
+  learningDecisionEvidenceReady: [
+    "Đã có nhận xét ngay cạnh các đoạn đã chọn.",
+    "Feedback is ready next to the selected excerpts.",
+  ],
+  learningDecisionFeedbackReady: [
+    "Nhận xét đã xuất hiện ngay phía trên nút xác nhận.",
+    "The feedback is immediately above the confirmation button.",
+  ],
+  learningDecisionJumpToEvidence: [
+    "Đến nhận xét trong tài liệu",
+    "Go to feedback in the document",
+  ],
+  learningDecisionChooseOption: [
+    "Chọn một phương án trước.",
+    "Choose an option first.",
+  ],
+  learningDecisionChooseStatus: [
+    "Chọn trạng thái để xem lý do.",
+    "Choose a status to read the reasoning.",
+  ],
+  learningDecisionPartialEvidence: [
+    "Khi chưa chỉ ra đủ căn cứ",
+    "Without all of the evidence",
+  ],
+  learningDecisionCompleteEvidence: [
+    "Khi đã chỉ ra đủ căn cứ",
+    "With all of the evidence",
+  ],
+  learningDecisionEvidenceLimit: [
+    "Bỏ chọn một đoạn trước khi chọn đoạn khác.",
+    "Deselect an excerpt before selecting another.",
+  ],
+  learningDecisionCompareOther: [
+    "Tự đối chiếu hai đoạn khác",
+    "Compare another pair of excerpts",
+  ],
   learningMemoryAssumption: [
     "Mô hình giả định: so sánh nhu cầu với dung lượng cố định, không đo bộ nhớ của thiết bị.",
     "This simplified example compares demand with a fixed capacity. It does not measure your device.",

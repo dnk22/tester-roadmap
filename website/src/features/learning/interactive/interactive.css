@@ -34,3 +34,148 @@
   min-block-size: var(--tl-control-height);
   inline-size: 100%;
 }
+
+.learning-interactive:has([data-decision-fallback]) {
+  container-type: inline-size;
+}
+
+.learning-interactive .decision-fieldset {
+  display: grid;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: 0.25rem;
+}
+
+.learning-interactive .decision-fieldset legend,
+.learning-interactive .decision-records dt,
+.learning-interactive .decision-pair dt {
+  font-weight: 600;
+}
+
+.learning-interactive .decision-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--tl-control-height);
+  min-inline-size: 0;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--tl-border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.learning-interactive .decision-option:has(:checked) {
+  border-color: var(--tl-accent);
+  background: var(--tl-accent-surface-selected);
+}
+
+.learning-interactive .decision-announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.learning-interactive .decision-region {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.learning-interactive .decision-region-feedback[data-decision-inline-feedback] {
+  margin: 0;
+  padding: 0.5rem;
+  border-inline-start: 2px solid var(--tl-accent);
+  border-radius: 0.25rem;
+  background: var(--tl-surface);
+}
+
+.learning-interactive .decision-evidence-jump {
+  margin-block-start: 0.75rem;
+}
+
+.learning-interactive .decision-region-feedback:focus {
+  outline: 2px solid var(--tl-link);
+  outline-offset: 2px;
+}
+
+.learning-interactive .decision-option input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--tl-accent);
+}
+
+.learning-interactive .decision-option:has(:focus-visible),
+.learning-interactive .decision-self-check > summary:focus-visible {
+  outline: 2px solid var(--tl-link);
+  outline-offset: 2px;
+}
+
+.learning-interactive .decision-option span {
+  min-inline-size: 0;
+}
+
+.learning-interactive .decision-feedback:not(:empty),
+.learning-interactive .decision-evidence-column,
+.learning-interactive .decision-pair {
+  min-inline-size: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--tl-border);
+  border-radius: 0.5rem;
+}
+
+.learning-interactive .decision-feedback:not(:empty) {
+  margin-block-start: 0.75rem;
+  background: var(--tl-surface);
+}
+
+.learning-interactive .decision-records > div + div,
+.learning-interactive .decision-clause + .decision-clause,
+.learning-interactive [data-decision-static-step] + * {
+  margin-block-start: 0.75rem;
+}
+
+.learning-interactive :is(.decision-records, .decision-pair) dd {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+.learning-interactive .decision-self-check > summary {
+  align-content: center;
+  min-block-size: var(--tl-control-height);
+  cursor: pointer;
+}
+
+.learning-interactive .decision-evidence-columns,
+.learning-interactive .decision-pair-branches,
+.learning-interactive .decision-clause {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.learning-interactive .decision-pair-reason {
+  white-space: pre-line;
+}
+
+.learning-interactive .decision-pair-branches > div {
+  min-inline-size: 0;
+  margin-block-start: 0;
+  border-inline-start: 2px solid var(--tl-border);
+  padding-inline-start: 0.5rem;
+}
+
+@container (min-width: 38rem) {
+  .learning-interactive .decision-region:has([data-decision-inline-feedback]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .learning-interactive .decision-evidence-columns,
+  .learning-interactive .decision-pair-branches {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+}

@@ -8,9 +8,13 @@ import {
   isolate,
   visibleLearnerText,
 } from "../../../scripts/content/lesson-quality/preview.mjs";
-import { verifyEvidenceFiles } from "../../../scripts/content/lesson-quality/artifact.mjs";
+import {
+  matchesArtifact,
+  verifyEvidenceFiles,
+} from "../../../scripts/content/lesson-quality/artifact.mjs";
 import { evaluateUnit } from "../../../scripts/content/lesson-quality/evaluate.mjs";
 import { capture } from "../../../scripts/content/lesson-quality/browser.mjs";
+import { verifyDecision } from "../../../scripts/content/lesson-quality/decision-proof.mjs";
 import { inspectUnit } from "../../../scripts/content/lesson-quality/candidate.mjs";
 import {
   readLesson,
@@ -24,6 +28,10 @@ import {
 } from "../canonical-site/catalog.mjs";
 import { createStaticFixture } from "../staticBuildFixture.mjs";
 import { readQuizPngAnchor } from "./quiz-preview-png.mjs";
+import {
+  inspectorExample,
+  scenarioExample,
+} from "../learning/interactiveExamples.ts";
 
 const fixture = await createStaticFixture("cp-quality-journey");
 const draftOverview = "/learn/sample-topic/draft-preview/";
@@ -152,7 +160,7 @@ status: draft
 Mở bài học và đối chiếu hai mốc thời gian.
 `,
   );
-  const narrowPath = "src/content/docs/learn/_timestamp-fixture.md";
+  const narrowPath = "src/content/docs/learn/_timestamp-fixture.mdx";
   await writeFile(
     join(site, narrowPath),
     `---
@@ -170,20 +178,29 @@ status: draft
   );
   const narrow = await body(
     narrowPath,
-    `## Đối chiếu thời gian
+    `import InteractiveBlock from "../../../features/learning/interactive/InteractiveBlock.astro";
+
+## Đối chiếu thời gian
+
+<InteractiveBlock locale="vi" definition={${JSON.stringify(scenarioExample)}} />
+
+<InteractiveBlock locale="vi" definition={${JSON.stringify(inspectorExample)}} />
 
 <table><thead><tr><th>Ngữ cảnh</th><th>Việc thử</th></tr></thead><tbody><tr><td>Hai lượt riêng</td><td>Đối chiếu hạn giữ chỗ</td></tr></tbody></table>
 
-<details><summary>Kiểm tra kết quả theo giờ</summary><div>
-<p><strong>14:37 · Lượt độc lập</strong></p>
-<p>Vẫn nhận được hàng.</p>
-<p><strong>14:38 · Lượt độc lập</strong></p>
-<p>Yêu cầu bị từ chối.</p>
-</div></details>
+<details>
+  <summary>Kiểm tra kết quả theo giờ</summary>
+  <div>
+    <p><strong>14:37 · Lượt độc lập</strong></p>
+    <p>Vẫn nhận được hàng.</p>
+    <p><strong>14:38 · Lượt độc lập</strong></p>
+    <p>Yêu cầu bị từ chối.</p>
+  </div>
+</details>
 
-<div aria-hidden="true" style="min-height:1000px"></div>
+<div aria-hidden="true" style={{minHeight:"1000px"}} />
 
-<details><summary>Xem cách đặt lại dữ liệu</summary><div style="min-height:1100px"><p>Tạo lượt khác với đúng một chỗ đã giữ trước khi thử.</p></div><div style="height:28px;background:#11df8c;margin:0">Dấu cuối của fixture</div></details>`,
+<details><summary>Xem cách đặt lại dữ liệu</summary><div style={{minHeight:"1100px"}}><p>Tạo lượt khác với đúng một chỗ đã giữ trước khi thử.</p></div><div style={{height:"28px",background:"#11df8c",margin:"0"}}>Dấu cuối của fixture</div></details>`,
   );
   // A real canonical Summary exercises the existing lazy PDF download.
   for (const [unit, slug] of [
@@ -304,6 +321,54 @@ version: 1
     server = preview.server;
     const learnerBrowser = await chromium.launch();
     try {
+      const [observed] = narrowPreview.rendered;
+      const item = observed.interactions.find(
+        ({ kind }) => kind === "ScenarioChoice",
+      );
+      assert.ok(item);
+      for (const [dummy, expected] of [
+        ["Correct!", /rationale is empty or placeholder/u],
+        [
+          "The comparison does not settle the exact opening time.",
+          /Options do not teach distinct reasons/u,
+        ],
+      ]) {
+        const context = await learnerBrowser.newContext();
+        const noScripts = await learnerBrowser.newContext({
+          javaScriptEnabled: false,
+        });
+        try {
+          await isolate(context, preview.url);
+          await isolate(noScripts, preview.url);
+          const url = preview.url + draftLesson;
+          await context.route(url, async (route) => {
+            const response = await route.fetch();
+            let body = await response.text();
+            for (const { feedback } of scenarioExample.config.steps[0]
+              .options) {
+              assert.ok(body.includes(feedback));
+              body = body.replaceAll(feedback, dummy);
+            }
+            await route.fulfill({ response, body });
+          });
+          const page = await context.newPage();
+          const noJs = await noScripts.newPage();
+          await page.goto(url);
+          await noJs.goto(url);
+          const card = page.locator(".learning-interactive").nth(item.ordinal);
+          await card.scrollIntoViewIfNeeded();
+          const fallback = noJs
+            .locator(".learning-interactive")
+            .nth(item.ordinal);
+          await assert.rejects(
+            verifyDecision(item, card, fallback, { mobile: false }),
+            expected,
+          );
+        } finally {
+          await context.close();
+          await noScripts.close();
+        }
+      }
       const context = await learnerBrowser.newContext({
         viewport: { width: 1440, height: 900 },
       });
@@ -459,6 +524,13 @@ version: 1
     assert.deepEqual(narrowPreview.issues, []);
     for (const { preview320 } of narrowPreview.rendered) {
       assert.equal(preview320.outcome, "PASS", preview320.error);
+      assert.deepEqual(
+        preview320.decisions.map(({ kind, steps }) => [kind, steps.length]),
+        [
+          ["ScenarioChoice", 2],
+          ["ArtifactInspector", 2],
+        ],
+      );
       assert.equal(preview320.reflow.viewport, 320);
       assert.equal(preview320.keyboard.revealedReflow.viewport, 320);
       assert.ok(
@@ -472,7 +544,7 @@ version: 1
       const { keyboard } = preview320;
       assert.equal(keyboard.name, "Kiểm tra kết quả theo giờ");
       assert.equal(keyboard.outline.focusVisible, true);
-      assert.equal(keyboard.siblingCount, 1);
+      assert.equal(keyboard.siblingCount, 10);
       assert.equal(keyboard.siblingsUnchanged, true);
       assert.equal(keyboard.shiftTabRestored, true);
       assert.deepEqual(
@@ -490,7 +562,11 @@ version: 1
     for (const { browser } of narrowPreview.rendered)
       for (const state of browser) {
         assert.equal(state.outcome, "PASS", state.error);
-        const tall = state.interactions[1].capture;
+        assert.deepEqual(
+          state.interactions.map(({ kind }) => kind),
+          ["ScenarioChoice", "ArtifactInspector", "details", "details"],
+        );
+        const tall = state.interactions[3].capture;
         assert.ok(
           tall.clip.y > state.height && tall.clip.height > state.height,
         );
@@ -556,6 +632,53 @@ version: 1
     const manifest = verifyEvidenceFiles(
       { sourceHead: candidate, product, units: [valid] },
       (filename) => readFileSync(join(output, filename)),
+    );
+    const decisionManifest = verifyEvidenceFiles(
+      {
+        sourceHead: candidate,
+        product,
+        units: [narrowPreview],
+        overviews: report.overviews,
+      },
+      (filename) => readFileSync(join(output, filename)),
+    );
+    const decisionReceipt = { candidate, pdf: narrowPreview.pdf };
+    assert.ok(
+      matchesArtifact(
+        decisionManifest,
+        narrow,
+        product,
+        narrowPreview.rendered,
+        decisionReceipt,
+      ),
+    );
+    const stale = structuredClone(decisionManifest);
+    const captures =
+      stale.units[0].rendered[0].browser[0].interactions[1].steps;
+    // Existing valid bytes from a different state cannot impersonate this state.
+    captures[0].before = captures[0].alternative;
+    assert.equal(
+      matchesArtifact(
+        stale,
+        narrow,
+        product,
+        narrowPreview.rendered,
+        decisionReceipt,
+      ),
+      false,
+    );
+    const missing = structuredClone(decisionManifest);
+    delete missing.units[0].rendered[0].preview320.decisions[1].steps[0]
+      .alternative;
+    assert.equal(
+      matchesArtifact(
+        missing,
+        narrow,
+        product,
+        narrowPreview.rendered,
+        decisionReceipt,
+      ),
+      false,
     );
     // The fixture intentionally supplies a trailing slash in output; receipt
     // names must still be exact archive basenames, not path-string offsets.

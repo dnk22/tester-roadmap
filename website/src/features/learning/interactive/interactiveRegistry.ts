@@ -1,13 +1,13 @@
 import { z } from "astro/zod";
+import {
+  artifactInspector,
+  decisionId,
+  scenarioChoice,
+} from "./decision/decisionSchemas.ts";
 import { MAX_SIMULATED_GIB } from "./range-simulator/rangeSimulator.ts";
 
 const title = z.string().trim().min(1).max(120);
 const description = z.string().trim().min(1).max(640);
-const blockId = z
-  .string()
-  .max(128)
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u);
-
 const stepFlow = z.strictObject({
   title,
   steps: z.array(z.strictObject({ title, description })).min(2).max(12),
@@ -32,19 +32,30 @@ const rangeSimulator = z
     },
   );
 
-// The renderer matches these same two known dispatch cases with static imports.
 const blockSchema = z.discriminatedUnion("engineKey", [
   z.strictObject({
-    id: blockId,
+    id: decisionId,
     engineKey: z.literal("step-flow"),
     engineVersion: z.literal(1),
     config: stepFlow,
   }),
   z.strictObject({
-    id: blockId,
+    id: decisionId,
     engineKey: z.literal("range-simulator"),
     engineVersion: z.literal(1),
     config: rangeSimulator,
+  }),
+  z.strictObject({
+    id: decisionId,
+    engineKey: z.literal("scenario-choice"),
+    engineVersion: z.literal(1),
+    config: scenarioChoice,
+  }),
+  z.strictObject({
+    id: decisionId,
+    engineKey: z.literal("artifact-inspector"),
+    engineVersion: z.literal(1),
+    config: artifactInspector,
   }),
 ]);
 
