@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { createStaticFixture } from "../../../tests/fixtures/staticBuildFixture.mjs";
 import { captureQuizPreview } from "../../../tests/fixtures/lesson-quality/quiz-preview.mjs";
-import { previewApplicable } from "../../../tests/fixtures/lesson-quality/quiz-preview-source.mjs";
+import { quizPreviewTargets } from "../../../tests/fixtures/lesson-quality/quiz-preview-source.mjs";
 import { artifactReader } from "./artifact.mjs";
 import { capture } from "./browser.mjs";
 import { inspectUnit } from "./candidate.mjs";
@@ -187,12 +187,11 @@ try {
         new Map(draft.map(({ key, lesson }) => [key, lesson.body])),
       );
     }
-    const quizMode = publishedOverviews.length
-      ? "published-refinement"
-      : previewApplicable(draft)
-        ? "draft"
-        : null;
-    if (quizMode)
+    for (const target of quizPreviewTargets(
+      draft,
+      publishedOverviews.length > 0,
+    )) {
+      const quizReport = {};
       try {
         await captureQuizPreview({
           root,
@@ -200,17 +199,24 @@ try {
           candidate,
           base,
           normalDist: dist,
-          plan: quizMode === "draft" ? plan : releasePlan,
+          plan: target.sourceMode === "draft" ? plan : releasePlan,
           output,
-          report,
-          sourceMode: quizMode,
+          report: quizReport,
+          ...target,
         });
       } catch {
         // Quiz preview has its own exact-candidate result and must not turn
         // a passing CP lesson check into a failure attributed to that gate.
-        report.quizPreview ??= { phase: "capture", captures: [] };
-        report.quizPreview.result = "FAIL";
+        quizReport.quizPreview ??= {
+          ...target,
+          phase: "capture",
+          captures: [],
+        };
+        quizReport.quizPreview.result = "FAIL";
       }
+      if (!report.quizPreview) report.quizPreview = quizReport.quizPreview;
+      else (report.additionalQuizPreviews ??= []).push(quizReport.quizPreview);
+    }
     const receipts = readReceipts(reader.records(base, candidate));
     const getArtifact = artifactReader(process.env.GITHUB_TOKEN);
     for (const unit of units) {
@@ -250,12 +256,24 @@ try {
     );
   }
   const heading = `CP-QG10 ${report.result} · candidate ${candidate} · ${report.units.length} affected unit(s)`;
-  const quiz = report.quizPreview
-    ? `\nF02 Quiz preview ${report.quizPreview.result} · ${report.quizPreview.captures.length} attempted journey(s)`
-    : "";
+  const quiz = quizPreviews()
+    .map(
+      ({ moduleId, result, captures }) =>
+        `\n${moduleId.slice("foundation-".length).toUpperCase()} Quiz preview ${result} · ${captures.length} attempted journey(s)`,
+    )
+    .join("");
   console.log(heading + quiz);
   if (process.env.GITHUB_STEP_SUMMARY)
     await appendFile(process.env.GITHUB_STEP_SUMMARY, `\n${heading}${quiz}\n`);
 }
-if (report.result === "FAIL" || report.quizPreview?.result === "FAIL")
+function quizPreviews() {
+  return report.quizPreview
+    ? [report.quizPreview, ...(report.additionalQuizPreviews ?? [])]
+    : [];
+}
+
+if (
+  report.result === "FAIL" ||
+  quizPreviews().some(({ result }) => result !== "PASS")
+)
   process.exitCode = 1;

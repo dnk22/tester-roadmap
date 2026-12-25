@@ -4,9 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
-import { crc32, deflateSync } from "node:zlib";
+import { crc32, deflateSync, gzipSync } from "node:zlib";
 import { verifyQuizTopPng } from "./fixtures/lesson-quality/quiz-preview-png.mjs";
 import {
+  armQuizTopSync,
   finishQuizCapture,
   prepareQuizPreview,
   quizScrollSettled,
@@ -18,7 +19,7 @@ import {
   createPreviewRpc,
   fixtureReleaseSource,
   moduleId,
-  previewApplicable,
+  quizPreviewTargets,
   takingQuestion,
 } from "./fixtures/lesson-quality/quiz-preview-source.mjs";
 
@@ -69,22 +70,38 @@ const serve = () =>
     assessment: { purpose: "MODULE_QUIZ", moduleId, version: 1, count: 1 },
   });
 
-test("preview is scoped to F02 Draft, with a frontmatter-only disposable projection", () => {
-  assert.equal(previewApplicable([{ lesson: { source } }]), true);
-  assert.equal(
-    previewApplicable([
-      {
-        lesson: {
-          source: source.replace(
-            `moduleId: ${moduleId}`,
-            "moduleId: other-module",
-          ),
-        },
-      },
-    ]),
-    false,
+test("only the two authorized Draft profiles are selected; Published remains F02-only", () => {
+  const unit = (id, status = "draft") => ({
+    lesson: {
+      source: source
+        .replace(`moduleId: ${moduleId}`, `moduleId: ${id}`)
+        .replace('status: "draft"', `status: "${status}"`),
+    },
+  });
+  const f02 = { moduleId, sourceMode: "draft" };
+  const f03 = { moduleId: "foundation-f03", sourceMode: "draft" };
+  const published = { moduleId, sourceMode: "published-refinement" };
+  assert.deepEqual(quizPreviewTargets([]), []);
+  assert.deepEqual(quizPreviewTargets([unit(moduleId)]), [f02]);
+  assert.deepEqual(
+    quizPreviewTargets([unit("foundation-f03"), unit("foundation-f03")]),
+    [f03],
   );
-  assert.equal(previewApplicable([]), false);
+  assert.deepEqual(
+    quizPreviewTargets([
+      unit("foundation-f03", "published"),
+      unit("other-module"),
+    ]),
+    [],
+  );
+  assert.deepEqual(
+    quizPreviewTargets([unit("foundation-f03"), unit(moduleId)]),
+    [f02, f03],
+  );
+  assert.deepEqual(
+    quizPreviewTargets([unit("foundation-f03"), unit(moduleId)], true),
+    [published, f03],
+  );
   const projected = fixtureReleaseSource(source, lessonId);
   assert.equal(
     projected,
@@ -206,6 +223,7 @@ test("normal Quiz route presence differs by source mode, but leakage checks neve
       fixture,
       normalDist,
       data: {
+        assessment: { moduleId },
         questions: [question],
         siteLessons: { vi: { chapter } },
         sourceMode: "published-refinement",
@@ -235,6 +253,12 @@ test("normal Quiz route presence differs by source mode, but leakage checks neve
       await writeFile(join(root, "leak.js"), sentinel);
       await assert.rejects(prepareQuizPreview(route), /fixture data reached/u);
     }
+    await rm(join(root, "leak.js"));
+    await writeFile(
+      join(root, "search.pf_index"),
+      gzipSync(question.explanation),
+    );
+    await assert.rejects(prepareQuizPreview(route), /fixture data reached/u);
     assert.equal(reachCheckout, 1);
   } finally {
     await rm(normalDist, { recursive: true, force: true });
@@ -638,4 +662,138 @@ test("top capture waits for native focus and scroll to stay settled for six fram
   });
   assert.deepEqual(await run({ shiftAt: 3 }), { result: false, frames: 3 });
   assert.deepEqual(await run({ focusAt: 4 }), { result: false, frames: 4 });
+});
+
+test("capture-only top synchronization is bounded and never corrects after disarm", () => {
+  function fixture({ initialY = 0, maxCorrections = 2 } = {}) {
+    const listeners = new Set();
+    const events = () => ({
+      addEventListener(name, handler) {
+        listeners.add(name + ":" + String(handler));
+      },
+      removeEventListener(name, handler) {
+        listeners.delete(name + ":" + String(handler));
+      },
+    });
+    const root = { scrollLeft: 0, scrollTop: initialY };
+    const document = { activeElement: {}, scrollingElement: root, ...events() };
+    const window = {
+      ...events(),
+      scrollX: 0,
+      scrollY: initialY,
+      innerWidth: 1440,
+      innerHeight: 900,
+      visualViewport: {
+        ...events(),
+        width: 1440,
+        height: 900,
+        offsetTop: 0,
+        offsetLeft: 0,
+        scale: 1,
+      },
+      scrollTo(args) {
+        assert.equal(args.left, 0);
+        assert.equal(args.top, 0);
+        assert.equal(args.behavior, "instant");
+        calls++;
+        window.scrollY = root.scrollTop = 0;
+      },
+    };
+    let clock = 100;
+    let pending;
+    let scheduledTimer;
+    let calls = 0;
+    const controller = runInNewContext(
+      `(${armQuizTopSync.toString()})({maxMs: 1000, maxCorrections})`,
+      {
+        maxCorrections,
+        document,
+        window,
+        performance: { now: () => clock },
+        requestAnimationFrame(callback) {
+          pending = callback;
+          return 1;
+        },
+        cancelAnimationFrame() {
+          pending = undefined;
+        },
+        setTimeout(callback) {
+          scheduledTimer = callback;
+          return 1;
+        },
+        clearTimeout() {
+          scheduledTimer = undefined;
+        },
+      },
+    );
+    return {
+      document,
+      window,
+      step(y, elapsed = 20) {
+        clock += elapsed;
+        window.scrollY = root.scrollTop = y;
+        pending?.();
+      },
+      expire() {
+        clock += 1000;
+        scheduledTimer?.();
+      },
+      stop() {
+        const actual = controller.stop();
+        assert.equal(listeners.size, 0);
+        assert.equal(pending, undefined);
+        assert.equal(scheduledTimer, undefined);
+        return actual;
+      },
+      calls: () => calls,
+    };
+  }
+
+  const passing = fixture();
+  passing.step(324);
+  assert.equal(passing.window.scrollY, 0);
+  const complete = passing.stop();
+  assert.equal(complete.failure, null);
+  assert.equal(complete.corrections, 1);
+  assert.deepEqual(
+    Array.from(complete.observations, ({ kind }) => kind),
+    ["initial", "frame", "corrected", "final"],
+  );
+  passing.step(99);
+  assert.equal(passing.window.scrollY, 99);
+  assert.equal(passing.calls(), 1);
+
+  const excessive = fixture({ maxCorrections: 1 });
+  excessive.step(324);
+  excessive.step(324);
+  assert.equal(excessive.stop().failure, "correction-budget");
+  assert.equal(excessive.calls(), 1);
+  assert.equal(excessive.window.scrollY, 324);
+
+  const initial = fixture({ initialY: 40 });
+  assert.equal(initial.stop().failure, "initial-not-top");
+  assert.equal(initial.calls(), 0);
+
+  const focus = fixture();
+  focus.document.activeElement = {};
+  focus.step(324);
+  assert.equal(focus.stop().failure, "state-changed");
+  assert.equal(focus.calls(), 0);
+
+  const viewport = fixture();
+  viewport.window.visualViewport.width--;
+  viewport.step(324);
+  assert.equal(viewport.stop().failure, "state-changed");
+  assert.equal(viewport.calls(), 0);
+
+  const time = fixture();
+  time.expire();
+  time.step(324);
+  assert.equal(time.stop().failure, "time-budget");
+  assert.equal(time.calls(), 0);
+
+  const late = fixture();
+  late.window.scrollY = late.document.scrollingElement.scrollTop = 324;
+  assert.equal(late.stop().failure, "final-state");
+  assert.equal(late.calls(), 0);
 });
