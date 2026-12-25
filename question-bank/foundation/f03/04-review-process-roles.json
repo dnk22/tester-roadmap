@@ -1,0 +1,436 @@
+[
+  {
+    "question": {
+      "id": "f03-04-q01",
+      "lessonId": "foundation-f03-review-process-roles",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Kế hoạch rà soát danh bạ ứng phó sự cố đã ghi phạm vi, thời lượng và tiêu chí: nhãn nhóm trong danh bạ phải khớp nhãn trong sơ đồ liên lạc. Một số người vẫn mở danh bạ D2 thay vì D3; cả nhóm chưa biết ai xem phần nào và ghi ở đâu. Hãy chọn tất cả việc cần làm để hoàn tất khởi động theo kế hoạch này.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chốt lại phạm vi và tiêu chí so khớp nhãn trước khi dùng bản D3."
+        },
+        {
+          "id": "b",
+          "content": "Cấp quyền mở D3 và đúng bản sơ đồ dùng để đối chiếu."
+        },
+        {
+          "id": "c",
+          "content": "Lấy cuộc họp chung làm mốc bắt đầu, dù chưa kiểm tra ai mở được D3."
+        },
+        {
+          "id": "d",
+          "content": "Xác nhận phần được giao cho từng người và nơi lưu ghi nhận."
+        }
+      ],
+      "correctAnswers": ["b", "d"],
+      "explanation": "Khởi động đưa kế hoạch vào việc: cả nhóm cần truy cập đúng tài liệu và biết phần mình phụ trách, cách lưu phát hiện. Phạm vi và tiêu chí đã được chốt, không có dữ kiện buộc lập lại kế hoạch. Một cuộc họp có thể giúp phổ biến thông tin nhưng không thay cho quyền truy cập và phân công rõ ràng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.2.2: Các hoạt động trong quy trình rà soát",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-04-q02",
+      "lessonId": "foundation-f03-review-process-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm chia sổ hướng dẫn xếp chỗ thành nhiều phần để rà soát. Mục H4 chỉ khách theo đoàn tới hàng B, còn phụ lục P2 chỉ cùng nhóm khách tới hàng D ở cùng suất. Hai người đã đọc riêng và ghi cùng một mâu thuẫn ở hai phiếu. Chưa có hướng xử lý. Đầu ra nào phù hợp với bước trao đổi và phân tích?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ hai phiếu theo từng phần; chuyển từng phiếu cho người sửa phần đó để xử lý độc lập."
+        },
+        {
+          "id": "b",
+          "content": "Gộp hai phiếu theo nhãn “xếp chỗ”; giữ trích dẫn H4 và chuyển sang kiểm những hàng còn lại."
+        },
+        {
+          "id": "c",
+          "content": "Lưu một mục dẫn cả H4 và P2, nêu nguy cơ chỉ dẫn sai hàng và giao người theo dõi việc chốt hướng."
+        },
+        {
+          "id": "d",
+          "content": "Lưu một mục dẫn cả H4 và P2, dùng hướng của phần chính và ghi mâu thuẫn đã có cách xử lý."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Hai người ghi cùng một phát hiện: nếu áp dụng một trong hai chỉ dẫn, khách cùng suất có thể tới sai hàng so với chỉ dẫn còn lại. Mục chung cần giữ cả hai căn cứ, tác động và việc theo dõi. Tách xử lý độc lập làm mất liên hệ; gộp mà bỏ P2 làm thiếu chứng cứ; chưa có căn cứ để lấy phần chính làm quyết định.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.2.2: Các hoạt động trong quy trình rà soát",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-04-q03",
+      "lessonId": "foundation-f03-review-process-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm rà soát hướng dẫn ký giấy miễn trừ điện tử đã xác nhận lỗi: mục hướng dẫn ghi dùng nút “Gửi yêu cầu”, trong khi tên nút đã được duyệt trong bản thiết kế là “Gửi giấy miễn trừ”. Người viết hẹn cập nhật; chưa có ai đọc bản cập nhật. Tiêu chí kết thúc yêu cầu đối chiếu tên nút trong đúng bản sửa. Báo cáo còn thiếu căn cứ nào để ghi lỗi này đã được xác minh?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bản sửa xác định được phiên bản, kèm kết quả đối chiếu tên nút với bản thiết kế đã duyệt."
+        },
+        {
+          "id": "b",
+          "content": "Phiếu lỗi có cả câu gốc và tên nút đã duyệt, kèm hạn hoàn thành do người viết xác nhận."
+        },
+        {
+          "id": "c",
+          "content": "Biên bản phân tích xác nhận đây là lỗi câu chữ, kèm ý kiến thống nhất về phạm vi sửa."
+        },
+        {
+          "id": "d",
+          "content": "Kết quả chạy thử gửi giấy thành công, kèm ảnh tên nút trên giao diện của bản thử."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Tiêu chí nêu rõ đối tượng cần xem là bản tài liệu đã sửa. Phiếu lỗi và biên bản cho biết lỗi gì, hướng sửa và ai theo dõi, nhưng chưa cho thấy câu chữ mới. Kết quả chạy thử có thể nói về giao diện ở bản thử, không xác nhận tên nút trong bản tài liệu đã sửa.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.2.2: Các hoạt động trong quy trình rà soát",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-04-q04",
+      "lessonId": "foundation-f03-review-process-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Bộ phận kho đã bố trí hai người và hai giờ để rà soát hướng dẫn sử dụng máy đóng kiện. Việc còn lại là xếp lịch để người có chuyên môn tham gia và chọn nơi trao đổi ghi nhận. Ai chịu trách nhiệm tổ chức chung việc này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Quản lý, theo vai trò chọn phần tài liệu cần rà soát và cấp thời gian cho nhóm."
+        },
+        {
+          "id": "b",
+          "content": "Điều phối viên, theo vai trò giữ buổi trao đổi tập trung và xử lý bất đồng."
+        },
+        {
+          "id": "c",
+          "content": "Người ghi biên bản, theo vai trò gom phát hiện và ghi hành động đã thống nhất."
+        },
+        {
+          "id": "d",
+          "content": "Người phụ trách review, theo vai trò thu xếp thời điểm, người tham gia và cách làm."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Thu xếp thời điểm, người tham gia và cách tổ chức là việc của người phụ trách review. Quản lý cấp thời gian và người; điều phối viên dẫn buổi trao đổi nếu có; người ghi biên bản lưu phát hiện, quyết định và hành động. Không suy ra ai sẽ dẫn buổi trao đổi từ việc họ xếp lịch.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.2.3: Vai trò và trách nhiệm trong rà soát",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-04-q05",
+      "lessonId": "foundation-f03-review-process-roles",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhóm đang xem sơ đồ ki-ốt tra cứu hồ sơ lưu trữ. Họ cần điều hòa bất đồng về cách đọc sơ đồ, chỉ ra bằng chứng từ từng nhánh và cập nhật hình sau khi chốt hướng. Hãy chọn tất cả cách ghép đúng giữa việc đang làm và vai trò được thể hiện qua việc đó.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Điều phối viên: mời hai bên giải thích cách đọc, giữ trao đổi tập trung vào sơ đồ."
+        },
+        {
+          "id": "b",
+          "content": "Quản lý: gom phát hiện trùng và ghi quyết định cùng người nhận việc vào biên bản."
+        },
+        {
+          "id": "c",
+          "content": "Người rà soát: xem hình và chỉ đúng hai nhánh đang dẫn đến chỉ dẫn không khớp."
+        },
+        {
+          "id": "d",
+          "content": "Người ghi biên bản: chọn cách rà soát, thu xếp lịch và mời người đủ chuyên môn."
+        },
+        {
+          "id": "e",
+          "content": "Tác giả: sửa nhánh mũi tên và nhãn trong hình theo hướng xử lý đã thống nhất."
+        }
+      ],
+      "correctAnswers": ["a", "c", "e"],
+      "explanation": "Điều phối viên giúp buổi trao đổi hiệu quả; người rà soát tìm và nêu căn cứ; tác giả sửa sản phẩm được xem. Gom phát hiện và ghi quyết định là trách nhiệm của người ghi biên bản, còn thu xếp lịch, người tham gia và cách làm là việc của người phụ trách review. Nếu một người kiêm vai, vẫn phân biệt các trách nhiệm theo việc họ làm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.2.3: Vai trò và trách nhiệm trong rà soát",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-04-q06",
+      "lessonId": "foundation-f03-review-process-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đang rà soát hướng dẫn giao đồ thất lạc cho khách. Hòa được giao cả việc tổ chức đợt rà soát lẫn dẫn buổi trao đổi. Mai ghi biên bản và không được giao quyền quyết định cách giao đồ. Dung phụ trách dịch vụ và là người duy nhất được giao quyền chốt quy tắc này. Khi còn hai cách giao đồ, cách bàn giao nào đúng với phân công?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hòa chốt quy tắc từ kết quả trao đổi; Mai ghi quy tắc; Dung nhận bản tổng hợp để theo dõi."
+        },
+        {
+          "id": "b",
+          "content": "Hòa chuyển hai cách còn mở cho Dung chốt; Mai ghi quyết định của Dung và việc cần theo dõi."
+        },
+        {
+          "id": "c",
+          "content": "Mai ghi cách có nhiều người ủng hộ; Hòa xác nhận cách đó; Dung nhận bản hướng dẫn đã cập nhật."
+        },
+        {
+          "id": "d",
+          "content": "Dung giải thích cách mình thiên về; Hòa chốt quy tắc từ ý kiến đó; Mai lưu kết quả trao đổi."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Quyền quyết định trong tình huống này được giao riêng cho Dung. Hòa có thể kiêm hai vai được giao nhưng việc tổ chức và dẫn buổi không trao quyền chốt. Mai lưu hướng đã chốt và hành động, không biến ý kiến đa số thành quyết định. Ý kiến nghiêng về một cách cũng chưa phải quyết định nếu Dung chưa chốt.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.2.3: Vai trò và trách nhiệm trong rà soát",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-04-q07",
+      "lessonId": "foundation-f03-review-process-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "An mở đúng bản ghi chú cập nhật đã giao. An dùng danh sách kiểm tra để so tên tùy chọn giữa phần mô tả và bảng minh họa, rồi ghi hai vị trí đặt tên khác nhau vào phiếu của mình. Nhóm chưa trao đổi về phiếu. An vừa tạo đầu ra của hoạt động nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Khởi động: xác nhận đúng bản và hoàn thành phân công người đọc bảng minh họa."
+        },
+        {
+          "id": "b",
+          "content": "Trao đổi và phân tích: thống nhất tình trạng của chênh lệch và người theo dõi."
+        },
+        {
+          "id": "c",
+          "content": "Rà soát cá nhân: ghi nhận điểm bất thường có vị trí để nhóm đọc lại."
+        },
+        {
+          "id": "d",
+          "content": "Sửa và báo cáo: kiểm lại bảng đã cập nhật và ghi tiêu chí kết thúc đạt."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "An đã dùng tiêu chí để tự xem tài liệu và ghi nhận căn cứ. Mở đúng bản là điều kiện đã có từ lúc khởi động; không mô tả đầu ra mới của An. Chưa có trao đổi để chốt tình trạng hay người theo dõi, cũng chưa có bản sửa để kiểm lại. Dùng danh sách kiểm tra không tự xác định kiểu review.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.2.2: Các hoạt động trong quy trình rà soát",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-04-q08",
+      "lessonId": "foundation-f03-review-process-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai mục trong hướng dẫn dùng trình đọc màn hình chỉ hai phím tắt khác nhau để trở về cùng một khu vực. Cuối buổi, nhóm đã ghi được cả hai đoạn nhưng người được giao quyền chốt hướng dẫn trợ năng chưa trả lời. Nên bàn giao gì sau buổi này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ mục còn mở, gửi hai đoạn cùng câu hỏi chọn phím cho người có quyền chốt, rồi phân tích lại khi có trả lời."
+        },
+        {
+          "id": "b",
+          "content": "Ghi cách được nhiều người chọn là hướng sửa tạm; giao tác giả cập nhật rồi gửi kết quả cho người có quyền chốt."
+        },
+        {
+          "id": "c",
+          "content": "Gửi cả hai đoạn cho người viết để thống nhất cách diễn đạt; chuyển sang chờ kiểm bản sửa trong lúc đợi trả lời."
+        },
+        {
+          "id": "d",
+          "content": "Đóng mục hiện tại với ghi chú chờ tư vấn; nếu người phụ trách phản hồi khác kỳ vọng thì lập mục mới."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Nhóm đã có vật chứng nhưng thiếu quyết định, nên giữ cùng mục và chuyển câu hỏi kèm cả hai đoạn tới đúng người. Ý kiến đa số chưa đủ để giao sửa; sửa câu chữ khi chưa chốt phím không giải quyết mâu thuẫn. Đóng rồi mở mục mới che mất trạng thái đang chờ quyết định và làm đứt dấu vết theo dõi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.2.2: Các hoạt động trong quy trình rà soát",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-04-q09",
+      "lessonId": "foundation-f03-review-process-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Người có quyền chốt hướng dẫn in đã quyết định: mục thiết lập và bảng tóm tắt đều phải chỉ ra hồ sơ “Màu chuẩn” cho bản in giới thiệu. Thư mục tài liệu vẫn chỉ có bản cũ; một mục ghi “Màu chuẩn”, mục còn lại ghi “Tiết kiệm”. Việc tiếp theo nào dùng đúng quyết định và bằng chứng đang có?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi kết quả đã sửa dựa trên mục thiết lập đúng; giữ bảng tóm tắt làm việc cải tiến sau."
+        },
+        {
+          "id": "b",
+          "content": "Chạy thử lệnh in bằng hồ sơ đã chọn; dùng bản in để xác nhận hai mục tài liệu đã khớp."
+        },
+        {
+          "id": "c",
+          "content": "Đọc lại bản cũ và đóng mục tài liệu theo quyết định; theo dõi bảng tóm tắt khi xuất bản."
+        },
+        {
+          "id": "d",
+          "content": "Giao tác giả cập nhật cặp mục cho khớp quyết định; ghi rõ mã bản sẽ giao để người rà soát kiểm."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Quyết định cho biết tài liệu phải viết gì, chưa phải vật chứng rằng tài liệu đã đổi. Cần theo dõi cả hai mục có liên hệ, kể cả giữ nguyên phần đã đúng, rồi đối chiếu đúng bản được giao. Không trì hoãn phần còn sai, không đóng theo biên bản và không lấy bản in thay bằng chứng trên văn bản.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.2.2: Các hoạt động trong quy trình rà soát",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-04-q10",
+      "lessonId": "foundation-f03-review-process-roles",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm rà soát cẩm nang dán nhãn thực phẩm đã đọc lại bản H3. Tiêu chí kết thúc đợt này chỉ yêu cầu hai mục trong cẩm nang khớp nhau về vị trí dán nhãn cho khay thường; nhóm đã đối chiếu và thấy khớp. Nhãn cho khay khuyến mãi được chuyển sang đợt sau. Báo cáo nào phản ánh đúng cả kết quả và giới hạn của đợt này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "H3 đã qua rà soát quy tắc dán nhãn; chỉ cần đợt sau nếu có yêu cầu mới cho khay khuyến mãi."
+        },
+        {
+          "id": "b",
+          "content": "H3 đạt tiêu chí tài liệu đã đối chiếu cho khay thường; còn việc rà soát khay khuyến mãi ở đợt sau."
+        },
+        {
+          "id": "c",
+          "content": "H3 vẫn chưa đạt tiêu chí đợt này; hoãn báo kết quả khay thường đến khi đã xem cả khay khuyến mãi."
+        },
+        {
+          "id": "d",
+          "content": "H3 đạt tiêu chí cho khay thường; có thể dùng kết quả đó để xác nhận quy trình dán nhãn đang làm đúng."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Đợt này đã có lần đối chiếu thật trên đúng bản và đạt tiêu chí đã đặt cho khay thường. Có thể báo kết quả đó ngay, đồng thời giữ phần khay khuyến mãi là chưa rà soát. Không mở rộng kết luận ra toàn bộ cẩm nang hay thao tác dán nhãn thực tế; kết quả đọc tài liệu cũng không cấp quyền phát hành.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.2.2: Các hoạt động trong quy trình rà soát",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

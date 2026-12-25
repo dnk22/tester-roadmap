@@ -1,0 +1,475 @@
+[
+  {
+    "question": {
+      "id": "f03-02-q01",
+      "lessonId": "foundation-f03-static-testing-value-early-feedback",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Điểm cho mượn dụng cụ vừa chốt một nhóm trả chung tiền đặt cọc, thay vì từng người trả riêng. Bản thiết kế phiếu in và bản nháp kiểm thử đều đang tính tiền theo từng người. Ghi chú đổi nhãn đăng nhập không liên quan đến tiền cọc. Chưa đối chiếu phần mã. Chọn tất cả việc có căn cứ làm ngay.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Rà mẫu phiếu in vì cách ghi khoản tiền theo từng người không còn khớp."
+        },
+        {
+          "id": "b",
+          "content": "Sửa ghi chú đăng nhập để cả hai nhóm cùng dùng một bộ nhãn."
+        },
+        {
+          "id": "c",
+          "content": "Yêu cầu làm lại phần thu cọc trong mã vì đã thấy bản nháp dùng quy tắc cũ."
+        },
+        {
+          "id": "d",
+          "content": "Rà kỳ vọng kiểm thử vì số khoản tiền cần đối chiếu có thể thay đổi."
+        }
+      ],
+      "correctAnswers": ["a", "d"],
+      "explanation": "Mẫu phiếu in và kỳ vọng kiểm thử đều có dấu vết dùng quy tắc theo từng người. Ghi chú đăng nhập không phụ thuộc quy tắc trả cọc. Với mã, cần tìm phần nào dùng giả định cũ trước khi yêu cầu sửa; bản nháp không chứng minh điều đó.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1.2 và §3.2.1: giá trị của kiểm thử tĩnh và phản hồi sớm",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-02-q02",
+      "lessonId": "foundation-f03-static-testing-value-early-feedback",
+      "type": "SINGLE_CHOICE",
+      "content": "Trang đăng ký thu gom rác hữu cơ đã có giao diện và màu nền. Nhóm sắp chốt cấu trúc dữ liệu hộ và bộ ví dụ dùng để kiểm: một căn hộ có hai gia đình đăng ký được tính là một hay hai hộ? Chủ dịch vụ trả lời trước khi hai việc đó được chốt. Vì sao phản hồi vẫn là sớm với quyết định này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giao diện đã có màu nên định nghĩa mới chỉ còn ảnh hưởng phần lưu dữ liệu."
+        },
+        {
+          "id": "b",
+          "content": "Dịch vụ chưa mở cho người dân, nên mọi quyết định của đội đều còn ở giai đoạn sớm."
+        },
+        {
+          "id": "c",
+          "content": "Cấu trúc dữ liệu và ví dụ kiểm thử chưa bị chốt theo một cách hiểu về hộ."
+        },
+        {
+          "id": "d",
+          "content": "Đội có thể ghi ý kiến ngay và dùng giao diện hiện có để xác nhận quy tắc đã chạy đúng."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Mốc có ý nghĩa ở đây là khi cấu trúc dữ liệu và ví dụ kiểm thử bắt đầu dựa vào cách tính hộ. Giao diện đã có và dịch vụ chưa ra mắt không quyết định mốc đó. Ý kiến làm rõ yêu cầu, không xác nhận giao diện đã xử lý đúng quy tắc.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1.2 và §3.2.1: giá trị của kiểm thử tĩnh và phản hồi sớm",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-02-q03",
+      "lessonId": "foundation-f03-static-testing-value-early-feedback",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm làm bài học ngôn ngữ ký hiệu mới có bản phác. Một chú thích đặt video mẫu cạnh phần luyện tập, chú thích khác yêu cầu cùng video mẫu chỉ hiện ở màn trước. Chưa có bản để mở thử. Lý do nào ủng hộ việc rà bản phác ngay?",
+      "options": [
+        {
+          "id": "a",
+          "content": "So lại hai chú thích có thể phát hiện bất đồng trước khi đội dựng bài theo một trong hai cách."
+        },
+        {
+          "id": "b",
+          "content": "Đọc bản phác cho biết cách đặt video nào ít che tay người diễn hơn trên thiết bị thật."
+        },
+        {
+          "id": "c",
+          "content": "Đợi bản chạy để biết chú thích nào hợp với cách bố trí mà nhóm đã làm."
+        },
+        {
+          "id": "d",
+          "content": "Tách thời gian rà soát khỏi kế hoạch vì bản phác dễ đổi hơn bài đã dựng."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Hai chú thích là bằng chứng để trao đổi ngay, không cần đợi bài chạy. Bản phác không thay cho việc quan sát video trên thiết bị. Bản chạy sau này cũng không tự xác định ý định nào đúng, và vẫn phải dành thời gian đọc, làm rõ, phản hồi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1.2 và §3.2.1: giá trị của kiểm thử tĩnh và phản hồi sớm",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-02-q04",
+      "lessonId": "foundation-f03-static-testing-value-early-feedback",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Trước khi chốt báo cáo mức nước mưa, đội đang cân nhắc biểu đồ tại chỗ hoặc tệp tải về. Người trực trạm dùng báo cáo hằng ngày; trưởng vận hành là người duyệt phương án. Nhóm có cả lập trình viên lẫn tester. Chọn tất cả việc có ích cho cuộc trao đổi sớm.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hỏi trưởng vận hành duyệt dạng tệp theo khả năng xuất dữ liệu, rồi mới hỏi người trực trạm dùng vào việc gì."
+        },
+        {
+          "id": "b",
+          "content": "Hỏi người trực trạm cần quyết định việc gì từ số liệu; đưa nhu cầu đó cho trưởng vận hành xác nhận."
+        },
+        {
+          "id": "c",
+          "content": "Giao tester chọn biểu đồ hoặc tệp theo phương án dễ chuẩn bị kết quả kiểm thử hơn."
+        },
+        {
+          "id": "d",
+          "content": "Nhờ lập trình viên nêu dữ liệu sẵn có và tester chỉ ra chỗ chưa thể đối chiếu kết quả mong đợi."
+        }
+      ],
+      "correctAnswers": ["b", "d"],
+      "explanation": "Người trực trạm cho biết họ cần dùng báo cáo để làm gì, trưởng vận hành xác nhận phương án. Lập trình viên và tester đóng góp về dữ liệu và bằng chứng có thể kiểm. Không chốt chỉ theo khả năng xuất tệp hoặc độ dễ kiểm rồi mới hỏi người dùng; tester không thay người duyệt.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1.2 và §3.2.1: giá trị của kiểm thử tĩnh và phản hồi sớm",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-02-q05",
+      "lessonId": "foundation-f03-static-testing-value-early-feedback",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong quy trình bàn giao đèn quay ở studio, chưa rõ biên nhận đến tay người mượn hay người giữ kho. Mẫu tin nhắn và hướng dẫn đối chiếu khi nhận đèn đã tạm ghi hai người nhận khác nhau. Tài liệu còn một lỗi chính tả ở tiêu đề, không đổi nghĩa. Nếu chỉ có thời gian trao đổi một điểm ngay, nên làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sửa lỗi chính tả trước để tài liệu đồng nhất, rồi gộp các câu hỏi còn lại cho lần sau."
+        },
+        {
+          "id": "b",
+          "content": "Làm rõ người nhận biên nhận vì hai tài liệu phụ thuộc đang dẫn người dùng theo hai hướng."
+        },
+        {
+          "id": "c",
+          "content": "Chọn người giữ kho theo mẫu tin nhắn để khi giao đèn, bên vận hành có người chịu trách nhiệm."
+        },
+        {
+          "id": "d",
+          "content": "Giữ hai cách ghi cho đến lượt chạy thử, vì hiện chưa thể biết phần mềm gửi biên nhận cho ai."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Người nhận ảnh hưởng trực tiếp đến hai tài liệu phụ thuộc; lỗi chính tả không thay đổi hướng dẫn. Trao đổi ngay với đầu mối giúp thống nhất ý định. Không tự chốt người giữ kho và không cần đợi bản chạy mới chỉ ra vấn đề trên tài liệu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1.2 và §3.2.1: giá trị của kiểm thử tĩnh và phản hồi sớm",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-02-q06",
+      "lessonId": "foundation-f03-static-testing-value-early-feedback",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhà tổ chức đã thống nhất cách in vé cho một quầy. Nay ba quầy hoạt động độc lập, mỗi quầy có máy in riêng. Sơ đồ gửi lệnh in và kỳ vọng kiểm thử hiện vẫn dựa trên giả định có một máy. Đội nên làm gì với phản hồi mới?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ quyết định một máy cho đến lần nghiệm thu vì các bên đã ký đồng ý trước khi mở thêm quầy."
+        },
+        {
+          "id": "b",
+          "content": "Đổi ngay sơ đồ sang ba máy và lấy sơ đồ mới làm căn cứ cập nhật kỳ vọng của tester."
+        },
+        {
+          "id": "c",
+          "content": "Chuyển thông tin mở quầy cho người viết hướng dẫn, giữ nguyên kỳ vọng cho đến khi có kết quả chạy."
+        },
+        {
+          "id": "d",
+          "content": "Cùng vận hành hỏi lại cách định tuyến in, ghi quyết định mới và báo nhóm thiết kế, kiểm thử."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Việc mở thêm quầy làm giả định trong sơ đồ và kỳ vọng cũ cần xem lại. Người liên quan phải làm rõ cách gửi lệnh in, ghi lại và chia sẻ căn cứ. Số máy mới không tự quyết định cách định tuyến; hướng dẫn hay bản chạy không thay việc xác nhận yêu cầu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1.2 và §3.2.1: giá trị của kiểm thử tĩnh và phản hồi sớm",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-02-q07",
+      "lessonId": "foundation-f03-static-testing-value-early-feedback",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản mẫu báo cáo cuộc gọi tình nguyện có đủ ba trường mà yêu cầu quy định. Nhân viên nhận báo cáo nói họ không thể phân công hỗ trợ từ các thông tin đó. Đội có căn cứ để báo lại điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bản mẫu chưa đạt tiêu chí về số trường vì nhân viên nhận chưa dùng được báo cáo."
+        },
+        {
+          "id": "b",
+          "content": "Đã đáp ứng nhu cầu của nhân viên vì ba trường đều giống với yêu cầu hiện tại."
+        },
+        {
+          "id": "c",
+          "content": "Đủ trường theo tài liệu, nhưng cần hỏi người dùng cần thông tin nào để phân công."
+        },
+        {
+          "id": "d",
+          "content": "Nên chờ báo cáo chạy thật rồi mới hỏi người dùng thiếu thông tin ở bước nào."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Đối chiếu bản mẫu với yêu cầu xác nhận có đủ trường đã quy định. Phản hồi của người nhận nói về khả năng đáp ứng nhu cầu, không đổi kết quả kiểm đếm trường. Có thể hỏi ngay để hiểu việc phân công khi chưa có báo cáo chạy thật.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1.2 và §3.2.1: giá trị của kiểm thử tĩnh và phản hồi sớm",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-02-q08",
+      "lessonId": "foundation-f03-static-testing-value-early-feedback",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhà tài trợ cho đội thêm một giờ rà bản quy tắc cấp thùng rác cộng đồng. Lần trước đội bắt được hai điểm chưa rõ trên tài liệu, nhưng chưa theo dõi công sửa ở bước sau. Nhận định nào có căn cứ nhất để quyết định dùng giờ này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai phát hiện trước cho phép dự báo mức tiết kiệm của lần này nếu số quy tắc được đọc tương đương."
+        },
+        {
+          "id": "b",
+          "content": "Ưu tiên điều khoản sắp được dùng để thiết kế hoặc kiểm thử, rồi cân công rà và hỏi lại."
+        },
+        {
+          "id": "c",
+          "content": "Nên dồn giờ vào chỗ từng gây lỗi trên bản chạy, vì hai phát hiện trước chưa đo được công sửa."
+        },
+        {
+          "id": "d",
+          "content": "Rà toàn bộ quy tắc ngay thì có thể dùng bản được duyệt làm bằng chứng đã tránh lỗi vận hành."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Chọn phần sắp phát sinh công việc phụ thuộc và cân thời gian đọc, điều tra, hỏi lại. Hai phát hiện không đủ để dự báo mức tiết kiệm; thiếu số đo không làm phản hồi sớm mất giá trị. Duyệt tài liệu không chứng minh đã tránh được lỗi trên bản chạy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1.2 và §3.2.1: giá trị của kiểm thử tĩnh và phản hồi sớm",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-02-q09",
+      "lessonId": "foundation-f03-static-testing-value-early-feedback",
+      "type": "SINGLE_CHOICE",
+      "content": "Một danh sách tình trạng phòng dùng biểu mẫu có nhiều quy tắc định dạng lặp lại, như mỗi mã phòng chỉ xuất hiện một lần. Đội có công cụ dò các quy tắc đã ghi, còn người dùng chưa quyết định ai cần thấy phòng đang giữ chỗ. Kế hoạch rà nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng công cụ dò định dạng; trao đổi với người dùng về mục đích và người cần thấy trạng thái."
+        },
+        {
+          "id": "b",
+          "content": "Yêu cầu người dùng đọc từng mã phòng trước; dùng kết quả để chốt ai cần thấy trạng thái."
+        },
+        {
+          "id": "c",
+          "content": "Dò định dạng xong rồi lấy cách bố trí hiện tại làm căn cứ chốt đối tượng được xem."
+        },
+        {
+          "id": "d",
+          "content": "Tạm hoãn kiểm định dạng cho đến khi người dùng chốt phạm vi hiển thị phòng đang giữ chỗ."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Công cụ phù hợp với quy tắc đã định nghĩa được, còn ai cần thấy trạng thái là câu hỏi về nhu cầu. Việc dò mã không quyết định người xem; không cần bắt người dùng dò từng mã hoặc hoãn kiểm phần định dạng đã đủ căn cứ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1.2 và §3.2.1: giá trị của kiểm thử tĩnh và phản hồi sớm",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-02-q10",
+      "lessonId": "foundation-f03-static-testing-value-early-feedback",
+      "type": "SINGLE_CHOICE",
+      "content": "Phòng trưng bày đã duyệt yêu cầu hai màn hình cùng đổi sang nhãn hiện vật mới khi nhân viên bấm chuyển. Mô hình giấy thể hiện đúng ý đó. Đội từng chạy bản demo một màn hình và thấy nhãn đổi. Cần bằng chứng gì để kết luận bản chạy đáp ứng yêu cầu đã duyệt?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Canh thời gian đổi nhãn trên bản một màn hình rồi ghi làm kết quả chung cho cả hai màn hình."
+        },
+        {
+          "id": "b",
+          "content": "Cho người phụ trách duyệt lại mô hình giấy cùng video bản demo một màn trước khi kết luận."
+        },
+        {
+          "id": "c",
+          "content": "Chạy từng màn hình riêng để kiểm nhãn mới có xuất hiện trên từng màn hình hay không."
+        },
+        {
+          "id": "d",
+          "content": "Chạy với cả hai màn hình, bấm chuyển rồi quan sát kết quả trên cả hai trong cùng một lượt."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Kỳ vọng áp dụng cho hai màn hình cùng hoạt động. Bản phác xác nhận ý định; một màn chạy riêng, kể cả lặp trên hai thiết bị, không cho biết chúng đổi trong cùng điều kiện. Xem cả hai trong một lượt rồi đối chiếu yêu cầu, không thay bằng số đo hoặc phê duyệt mô hình.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1.2 và §3.2.1: giá trị của kiểm thử tĩnh và phản hồi sớm",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-02-q11",
+      "lessonId": "foundation-f03-static-testing-value-early-feedback",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong buổi diễn tập bằng giấy, hai cán bộ tiếp nhận thống nhất file xuất khảo sát cần mã khu phố và số phiếu hợp lệ. Nhóm đã ghi lại kỳ vọng và chưa có chức năng để chạy. Kết quả nào nên ghi vào biên bản?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đã làm rõ nội dung cần xuất; vẫn phải kiểm bản chạy để biết file có đúng nội dung."
+        },
+        {
+          "id": "b",
+          "content": "Đã xác nhận mẫu giấy có hai cột, nên có thể ghi chức năng xuất qua lượt kiểm đầu tiên."
+        },
+        {
+          "id": "c",
+          "content": "Chưa thể ghi nhận hai cột là kỳ vọng vì file thực tế chưa được hệ thống xuất ra."
+        },
+        {
+          "id": "d",
+          "content": "Diễn tập đã cho thấy hệ thống sẽ đếm đúng phiếu nếu sắp xếp file theo mẫu giấy."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Cuộc trao đổi mang lại kỳ vọng có thể lưu trong tài liệu dù chưa có bản chạy. Một mẫu giấy không phải lượt kiểm xuất file và không chứng minh phần mềm đếm đúng. Ghi tách kỳ vọng đã rõ với hành vi còn cần quan sát.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1.2 và §3.2.1: giá trị của kiểm thử tĩnh và phản hồi sớm",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
