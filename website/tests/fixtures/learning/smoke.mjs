@@ -82,13 +82,46 @@ async function assertDecisionGallery(page, theme, touch) {
   assert.match(await first.getByRole("status").innerText(), /Giờ mở cụ thể/u);
   await hydrate(inspector);
   const [a, b, c] = await inspector.getByRole("checkbox").all();
+  const marks = [a, b, c];
+  const names = await Promise.all(
+    marks.map((mark) => mark.locator("..").innerText()),
+  );
+  async function assertMarks(expected) {
+    for (const [index, mark] of marks.entries()) {
+      const active = expected.includes(index);
+      const indicator = mark.locator("..").locator("[data-decision-selected]");
+      assert.equal(await indicator.count(), active ? 1 : 0);
+      assert.equal(await mark.isChecked(), active);
+      // Native checked semantics convey the state once; the literal accessible
+      // name stays unchanged as sighted learners gain the textual cue.
+      assert.equal(
+        await inspector
+          .getByRole("checkbox", { name: names[index], exact: true })
+          .isChecked(),
+        active,
+      );
+      if (active) {
+        assert.ok(await indicator.isVisible());
+        assert.match(await indicator.innerText(), /Đang chọn/u);
+        assert.equal(await indicator.getAttribute("aria-hidden"), "true");
+      }
+    }
+  }
+  await assertMarks([]);
   await activate(c);
+  await assertMarks([2]);
   await activate(a);
+  await assertMarks([0, 2]);
   await activate(b); // A third mark is denied, not substituted for either existing one.
   assert.deepEqual(
     await Promise.all([a, b, c].map((mark) => mark.isChecked())),
     [true, false, true],
   );
+  await assertMarks([0, 2]);
+  await activate(c);
+  await assertMarks([0]);
+  await activate(c);
+  await assertMarks([0, 2]);
   await activate(
     inspector.getByRole("button", { name: "Xem nhận xét cho đoạn đã chọn" }),
     "Enter",
@@ -101,6 +134,66 @@ async function assertDecisionGallery(page, theme, touch) {
     await inspector.locator("[data-decision-feedback]").innerText(),
     /trạng thái không thể cùng đúng/u,
   );
+  await assertMarks([0, 2]);
+  await activate(inspector.locator('[data-decision-action="retry"]'), "Enter");
+  await assertMarks([]);
+  await activate(a);
+  await assertMarks([0]);
+  await activate(inspector.locator('[data-decision-action="reset"]'), "Enter");
+  await assertMarks([]);
+  await activate(a);
+  await activate(
+    inspector.locator('[data-decision-action="confirm"]'),
+    "Enter",
+  );
+  await activate(inspector.locator('[data-decision-action="next"]'), "Enter");
+  const statusMarks = inspector.getByRole("checkbox");
+  await statusMarks.first().waitFor();
+  assert.equal(await inspector.locator("[data-decision-selected]").count(), 0);
+  await activate(statusMarks.first());
+  assert.match(
+    await statusMarks.first().locator("..").innerText(),
+    /Đang chọn/u,
+  );
+  const evidence = await inspector
+    .locator("[data-decision-active] .decision-evidence-columns")
+    .evaluate((grid) => {
+      const columns = [...grid.children].map((column) => {
+        const rect = column.getBoundingClientRect();
+        return {
+          top: rect.top,
+          bottom: rect.bottom,
+          margin: getComputedStyle(column).marginBlockStart,
+        };
+      });
+      return {
+        columns,
+        gap: parseFloat(getComputedStyle(grid).rowGap),
+        wide: getComputedStyle(grid).gridAutoFlow === "column",
+      };
+    });
+  assert.equal(evidence.columns.length, 3);
+  assert.deepEqual(
+    evidence.columns.map(({ margin }) => margin),
+    ["0px", "0px", "0px"],
+  );
+  if (evidence.wide)
+    assert.ok(
+      evidence.columns.every(
+        ({ top }) => Math.abs(top - evidence.columns[0].top) < 1,
+      ),
+    );
+  else
+    for (const [index, column] of evidence.columns.entries()) {
+      if (index)
+        assert.ok(
+          Math.abs(
+            column.top - evidence.columns[index - 1].bottom - evidence.gap,
+          ) < 1,
+        );
+    }
+  await activate(inspector.locator('[data-decision-action="reset"]'), "Enter");
+  await assertMarks([]);
   const native = page
     .locator("summary")
     .filter({ hasText: "Đối chiếu biên bản riêng" });
@@ -596,6 +689,13 @@ try {
         await html.evaluate((node) =>
           getComputedStyle(node).getPropertyValue("--tl-bg").trim(),
         ),
+      );
+      const nativeInspector = page.getByRole("region", {
+        name: "So sánh hai ghi chú lịch mở cửa",
+      });
+      assert.equal(
+        await nativeInspector.locator("[data-decision-selected]").count(),
+        0,
       );
       const card = page.getByRole("region", {
         name: "Đối chiếu cách đọc thông báo",

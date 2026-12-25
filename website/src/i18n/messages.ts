@@ -611,6 +611,7 @@ export const messages = {
     "Đánh dấu các trích đoạn làm căn cứ cho trạng thái em chọn.",
     "Mark the excerpts that support your chosen status.",
   ],
+  learningDecisionEvidenceSelected: ["Đang chọn", "Selected"],
   learningDecisionEvidenceReady: [
     "Đã có nhận xét ngay cạnh các đoạn đã chọn.",
     "Feedback is ready next to the selected excerpts.",

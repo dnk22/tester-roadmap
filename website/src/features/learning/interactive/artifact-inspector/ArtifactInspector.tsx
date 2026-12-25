@@ -25,12 +25,14 @@ interface Props {
 
 function EvidenceColumns({
   step,
+  locale,
   selected,
   toggle,
   staticAnchors = false,
   activeFeedback,
 }: {
   step: Step;
+  locale: Locale;
   staticAnchors?: boolean;
   activeFeedback?: ReadonlySet<string>;
   selected?: readonly string[];
@@ -58,6 +60,7 @@ function EvidenceColumns({
               )}
               {regions?.map((region) => {
                 const { id, label } = region;
+                const marked = selected?.includes(id) ?? false;
                 const reason =
                   "feedback" in region ? region.feedback : undefined;
                 if (toggle)
@@ -67,10 +70,18 @@ function EvidenceColumns({
                         <input
                           type="checkbox"
                           value={id}
-                          checked={selected?.includes(id) ?? false}
+                          checked={marked}
                           onChange={() => toggle(id)}
                         />
-                        <span>{label}</span>
+                        <span>
+                          {label}
+                          {marked && (
+                            <span aria-hidden="true" data-decision-selected>
+                              {" · "}
+                              {t("learningDecisionEvidenceSelected", locale)}
+                            </span>
+                          )}
+                        </span>
                       </label>
                       {activeFeedback?.has(id) && reason && (
                         <p
@@ -138,7 +149,11 @@ function StaticInspectorStep({
       <p>
         <strong>{step.prompt}</strong>
       </p>
-      <EvidenceColumns step={step} staticAnchors={step.mode === "status"} />
+      <EvidenceColumns
+        step={step}
+        locale={locale}
+        staticAnchors={step.mode === "status"}
+      />
       {step.mode === "inspect" ? (
         <>
           <p>{t("learningDecisionInspectInstruction", locale)}</p>
@@ -294,6 +309,7 @@ function ActiveInspection({
       )}
       <EvidenceColumns
         step={step}
+        locale={locale}
         selected={marks}
         toggle={toggle}
         activeFeedback={new Set(inline.map(({ id }) => id))}
