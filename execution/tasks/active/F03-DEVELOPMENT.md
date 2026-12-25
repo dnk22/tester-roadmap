@@ -24,15 +24,15 @@ Required under ER-01–06. Populate this record or pin accessible evidence from 
 
 ### Agent Registry
 
-No launched assignment at claim; first CP-01 AR-01 planned.
+- `F03-CP01-R0-AR01-01` — actual separate internal worker `f03_cp01_ar01`, AR-01 research; requested GPT-6.2 Sol Ultra, actual model/effort UNKNOWN pending telemetry; launched 2026-12-25 ICT. Scope read-only exact source and independent isolated evidence packet; no remote writes.
 
 ### Assignment Log
 
-Pending actual dispatch after branch and claim confirmation.
+- `F03-CP01-R0-AR01-01`: launched after confirmed atomic claim `65188c566886d973a37857b3e89c6259819b3785` and creation of `content/f03`. Inputs approved v1.0 blueprint and policy; exact source `72d33945d386beaf21d7a529eaf2be933eb64516`, CAP-CP-01 / AR-01 route and actual relevant conditional standards/Quick Guide. Output per-lesson verified capability inventory, readiness Playbook and gaps for CP-03A. Read-only source, isolated evidence files, no nested workers, no hosted data. Return pending; CP-02 not dispatched.
 
 ### Role Compliance
 
-Mít performed intake and mechanical metadata claim only.
+Mít performed intake, mechanical metadata claim/branch creation and dispatched AR-01 only; substantive evidence remains pending.
 
 ### Workflow Compliance
 
