@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="588" viewBox="0 0 312 588" role="img" aria-labelledby="title description" xml:lang="vi">
+  <title id="title">Thông báo và hai đầu ra cần kiểm</title>
+  <desc id="description">Bộ mô phỏng KoiPay bên ngoài gửi một thông báo thành công sang cổng bán hàng: capture_ok ở v1 hoặc collection_ok ở v2, kèm mã đơn, số tiền và mã sự kiện. Cổng đối chiếu mã đơn và số tiền. Nếu khớp, trong vòng 30 giây từ lúc gửi, hai đầu ra mong đợi là đơn chuyển sang Paid và báo cáo ghi đúng một mục thanh toán.</desc>
+  <rect x="1" y="1" width="310" height="586" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="12" y="55" width="288" height="174" rx="12" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <rect x="12" y="312" width="288" height="261" rx="12" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <g fill="#f1f5f9" stroke="#64748b" stroke-width="1.5">
+    <rect x="24" y="148" width="123" height="64" rx="8"/>
+    <rect x="165" y="148" width="123" height="64" rx="8"/>
+  </g>
+  <g fill="#fff7ed" stroke="#9a3412" stroke-width="1.5">
+    <rect x="24" y="493" width="123" height="64" rx="8"/>
+    <rect x="165" y="493" width="123" height="64" rx="8"/>
+  </g>
+  <g fill="none" stroke="#9a3412" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M36 229v81m-6-6 6 6 6-6"/>
+    <path d="M156 438v23M85.5 490v-29h141v29m-6-6 6 6 6-6M79.5 484l6 6 6-6"/>
+  </g>
+  <g font-family="Noto Sans, Arial, sans-serif" font-size="18" fill="#1e293b">
+    <text id="heading" x="24" y="34" font-size="21" font-weight="700">Thông báo và đầu ra</text>
+    <text id="sender" x="24" y="85" font-size="21" font-weight="700">Bộ mô phỏng KoiPay</text>
+    <text id="external" x="24" y="111" fill="#475569">Nhà cung cấp bên ngoài</text>
+    <text id="versions" x="24" y="137" font-weight="700">Một tên theo phiên bản</text>
+    <g text-anchor="middle">
+      <text id="v1" x="85.5" y="174" font-weight="700">v1</text>
+      <text id="v2" x="226.5" y="174" font-weight="700">v2</text>
+      <text id="version-one" x="85.5" y="197" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="700">capture_ok</text>
+      <text id="version-two" x="226.5" y="197" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="700">collection_ok</text>
+    </g>
+    <text id="sent" x="54" y="263" fill="#9a3412" font-weight="700">Thông báo thành công</text>
+    <text id="message" x="54" y="290" font-size="16">Mã đơn · số tiền · mã sự kiện</text>
+    <text id="receiver" x="24" y="347" font-size="21" font-weight="700">Cổng bán hàng</text>
+    <text id="validator" x="24" y="374">Đối chiếu mã đơn và số tiền</text>
+    <text id="condition" x="156" y="406" text-anchor="middle" font-weight="700" fill="#9a3412">Nếu khớp, cần thấy trong</text>
+    <text id="timing" x="156" y="429" text-anchor="middle" font-weight="700" fill="#9a3412">30 giây từ lúc gửi</text>
+    <g font-weight="700" text-anchor="middle">
+      <text id="order" x="85.5" y="520">Bảng đơn</text>
+      <text id="paid" x="85.5" y="544" font-size="20" fill="#9a3412">Paid</text>
+      <text id="report" x="226.5" y="520">Báo cáo</text>
+      <text id="count" x="226.5" y="544" font-size="18" fill="#9a3412">Đúng 1 mục</text>
+    </g>
+  </g>
+</svg>

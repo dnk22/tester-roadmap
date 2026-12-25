@@ -54,9 +54,261 @@ function byteLimit(max, hash) {
   });
 }
 
+export const centralP27Headers = [
+  "Câu hỏi cần trả lời",
+  "Căn cứ dùng để kết luận",
+];
+const centralP27Text = [
+  centralP27Headers,
+  [
+    "Lượt 1: Màn nhận hàng có hiển thị đúng phiếu, số lượng và số tiền không?",
+    "Đặc tả hiển thị của Shop và bản ghi thử đã biết",
+  ],
+  [
+    "Lượt 2: Nhân viên có tìm và kiểm được phiếu khi làm việc tại quầy, không phải tra riêng hệ thống tài chính không?",
+    "Tiêu chí làm việc tại quầy đã thống nhất, thử trong điều kiện đại diện",
+  ],
+];
+
+function publishedF02(unit, rendered) {
+  return (
+    unit.mode === "lesson" &&
+    /^foundation-f02-[a-z0-9-]+:vi$/u.test(unit.key) &&
+    rendered.locale === "vi" &&
+    (unit.lesson?.status ?? rendered.previewScope?.overview?.status) ===
+      "published"
+  );
+}
+
+export function requiresCentralP27(unit, rendered) {
+  return (
+    publishedF02(unit, rendered) &&
+    unit.key === "foundation-f02-test-levels:vi" &&
+    ["vi", "en"].includes(rendered.shellLocale)
+  );
+}
+
+export function validCentralP27(witness) {
+  if (
+    witness?.viewport !== 320 ||
+    ![witness.left, witness.right, witness.documentWidth].every(
+      Number.isFinite,
+    ) ||
+    witness.left < -1 ||
+    witness.right > 321 ||
+    witness.right <= witness.left ||
+    witness.documentWidth < 320 ||
+    witness.documentWidth > 321 ||
+    !Array.isArray(witness.rows) ||
+    witness.rows.length !== centralP27Text.length
+  )
+    return false;
+  return witness.rows.every(
+    (row, index) =>
+      Array.isArray(row) &&
+      row.length === 2 &&
+      row.every(
+        (cell, col) =>
+          cell?.text === centralP27Text[index][col] &&
+          cell.type === (index ? "td" : "th") &&
+          cell.contained === true &&
+          Number.isFinite(cell.fontSize) &&
+          cell.fontSize > 0 &&
+          Number.isFinite(cell.clientWidth) &&
+          cell.clientWidth > 0 &&
+          Number.isFinite(cell.scrollWidth) &&
+          cell.scrollWidth <= cell.clientWidth + 1 &&
+          Array.isArray(cell.words) &&
+          cell.words.length > 0 &&
+          cell.words.map(({ text }) => text).join(" ") === cell.text &&
+          cell.words.every(
+            (word) =>
+              typeof word.text === "string" &&
+              word.text.length > 0 &&
+              word.contained === true &&
+              Number.isInteger(word.fragments) &&
+              (index ? word.fragments > 0 : word.fragments === 1),
+          ),
+      ),
+  );
+}
+
+function validCentralP27Capture(witness, prefix) {
+  const clip = witness?.capture?.clip;
+  return (
+    validCentralP27(witness) &&
+    typeof prefix === "string" &&
+    witness.capture?.file === prefix + "-320-dark-central-p27.png" &&
+    /^[a-f0-9]{64}$/u.test(witness.capture?.sha256 ?? "") &&
+    clip &&
+    [clip.x, clip.y, clip.width, clip.height].every(Number.isSafeInteger) &&
+    clip.x >= 0 &&
+    clip.y >= 0 &&
+    clip.width > 0 &&
+    clip.height > 0 &&
+    clip.x === Math.floor(witness.left) &&
+    clip.width === Math.ceil(witness.right) - clip.x
+  );
+}
+
+export const learnerTextLimitation =
+  "Text-only transcription of learner-visible lesson states; spatial layout and visual appearance are not reproduced.";
+
+export function requiresLearnerText(unit, rendered) {
+  return publishedF02(unit, rendered) && rendered.shellLocale === "vi";
+}
+
+const exactKeys = (object, keys) =>
+  object !== null &&
+  typeof object === "object" &&
+  !Array.isArray(object) &&
+  isDeepStrictEqual(Object.keys(object).sort(), [...keys].sort());
+
+export function learnerStateBindings(unit, rendered, desktop, routeIndex) {
+  assert.ok(desktop && Array.isArray(desktop.interactions));
+  assert.equal(desktop.interactions.length, rendered.interactions.length);
+  const prefix = unit.key.replace(":", "-") + "-" + routeIndex + "-1440-light";
+  const screenshot = (proof, name) => {
+    assert.equal(proof?.file, name);
+    assert.match(proof.sha256, /^[a-f0-9]{64}$/u);
+    return { file: proof.file, sha256: proof.sha256 };
+  };
+  const states = [
+    {
+      id: "default",
+      ancestors: [],
+      screenshot: screenshot(desktop.fullPage, prefix + ".png"),
+    },
+  ];
+  const seen = new Set();
+  for (const [index, item] of rendered.interactions.entries()) {
+    const observed = desktop.interactions[index];
+    const ancestors = item.revealBy ?? [];
+    assert.equal(item.kind, "details", "Unsupported learner text interaction.");
+    assert.ok(
+      Number.isInteger(item.ordinal) &&
+        item.ordinal >= 0 &&
+        !seen.has(item.ordinal),
+    );
+    assert.ok(
+      Array.isArray(ancestors) &&
+        ancestors.every(
+          (id, i) => seen.has(id) && (!i || ancestors[i - 1] < id),
+        ),
+    );
+    assert.equal(observed.kind, item.kind);
+    assert.equal(observed.section, item.section);
+    assert.equal(observed.result, "PASS");
+    states.push({
+      id: "details:" + item.ordinal,
+      ancestors,
+      screenshot: screenshot(
+        observed.capture,
+        prefix + "-interaction-" + index + "-revealed.png",
+      ),
+    });
+    seen.add(item.ordinal);
+  }
+  return states;
+}
+
+function validLearnerTextMetadata(unit, rendered, routeIndex) {
+  try {
+    if (!requiresLearnerText(unit, rendered)) return false;
+    const proof = rendered.learnerText;
+    assert.ok(
+      exactKeys(proof, [
+        "file",
+        "sha256",
+        "bytes",
+        "route",
+        "renderSha256",
+        "width",
+        "height",
+        "theme",
+        "locale",
+        "shellLocale",
+        "states",
+      ]),
+    );
+    assert.equal(
+      proof.file,
+      `${unit.key.replace(":", "-")}-${routeIndex}-learner.json`,
+    );
+    assert.match(proof.sha256, /^[a-f0-9]{64}$/u);
+    assert.ok(
+      Number.isInteger(proof.bytes) &&
+        proof.bytes > 0 &&
+        proof.bytes <= 256 * 1024,
+    );
+    assert.equal(proof.route, rendered.route);
+    assert.equal(proof.renderSha256, rendered.sha256);
+    assert.match(proof.renderSha256, /^[a-f0-9]{64}$/u);
+    assert.deepEqual(
+      [proof.width, proof.height, proof.theme, proof.locale, proof.shellLocale],
+      [1440, 900, "light", "vi", "vi"],
+    );
+    const desktops = rendered.browser.filter(
+      ({ width, height, theme, outcome }) =>
+        width === 1440 &&
+        height === 900 &&
+        theme === "light" &&
+        outcome === "PASS",
+    );
+    assert.equal(desktops.length, 1);
+    assert.deepEqual(
+      proof.states,
+      learnerStateBindings(unit, rendered, desktops[0], routeIndex),
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function verifyLearnerTextFile(
+  manifest,
+  unit,
+  rendered,
+  routeIndex,
+  read,
+  verifiedFiles,
+) {
+  try {
+    if (!validLearnerTextMetadata(unit, rendered, routeIndex)) return false;
+    assert.match(manifest.sourceHead, /^[a-f0-9]{40}$/u);
+    assert.match(manifest.product, /^[a-f0-9]{64}$/u);
+    const proof = rendered.learnerText;
+    for (const { screenshot } of proof.states) {
+      assert.ok(Object.hasOwn(verifiedFiles, screenshot.file));
+      assert.equal(verifiedFiles[screenshot.file], screenshot.sha256);
+    }
+    const bytes = read(proof.file);
+    assert.equal(bytes.length, proof.bytes);
+    assert.equal(sha256(bytes), proof.sha256);
+    const packet = JSON.parse(
+      new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+    );
+    assert.ok(exactKeys(packet, ["limitation", "states"]));
+    assert.equal(packet.limitation, learnerTextLimitation);
+    assert.deepEqual(
+      packet.states.map(({ id }) => id),
+      proof.states.map(({ id }) => id),
+    );
+    for (const state of packet.states) {
+      assert.ok(exactKeys(state, ["id", "text"]));
+      assert.equal(typeof state.text, "string");
+      assert.match(state.text, /\p{L}|\p{N}/u);
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function verifyEvidenceFiles(manifest, read) {
   const confirmed = {};
-  function verify(item, expected) {
+  function verify(item, expected, matchClip = false) {
     if (
       !item ||
       !/^[a-z0-9._-]+\.(?:png|pdf)$/u.test(item.file) ||
@@ -64,13 +316,19 @@ export function verifyEvidenceFiles(manifest, read) {
       !/^[a-f0-9]{64}$/u.test(item.sha256 ?? "")
     )
       return;
-    if (confirmed[item.file] === item.sha256) return;
+    if (confirmed[item.file] === item.sha256 && !matchClip) return;
+    if (matchClip) delete confirmed[item.file];
     try {
       const bytes = read(item.file);
       const signature = expected === "png" ? "89504e470d0a1a0a" : "255044462d";
       if (
         bytes.subarray(0, signature.length / 2).toString("hex") === signature &&
-        sha256(bytes) === item.sha256
+        sha256(bytes) === item.sha256 &&
+        (!matchClip ||
+          (bytes.length >= 24 &&
+            bytes.toString("ascii", 12, 16) === "IHDR" &&
+            bytes.readUInt32BE(16) === item.clip?.width &&
+            bytes.readUInt32BE(20) === item.clip?.height))
       )
         confirmed[item.file] = item.sha256;
     } catch {
@@ -79,7 +337,7 @@ export function verifyEvidenceFiles(manifest, read) {
   }
   for (const unit of manifest.units) {
     verify(unit.pdf, "pdf");
-    for (const { browser, preview320 } of unit.rendered) {
+    for (const { browser, preview320, previewWidths } of unit.rendered) {
       for (const state of browser ?? []) {
         verify(state.fullPage, "png");
         for (const interaction of state.interactions ?? [])
@@ -87,10 +345,32 @@ export function verifyEvidenceFiles(manifest, read) {
       }
       verify(preview320?.keyboard?.focusCapture, "png");
       verify(preview320?.keyboard?.revealedCapture, "png");
+      for (const state of previewWidths ?? []) verify(state.capture, "png");
     }
   }
   for (const overview of manifest.overviews ?? [])
     for (const state of overview.browser) verify(state.fullPage, "png");
+  for (const unit of manifest.units)
+    for (const [routeIndex, rendered] of unit.rendered.entries()) {
+      const prefix = unit.key.replace(":", "-") + "-" + routeIndex;
+      const central = rendered.preview320?.centralP27;
+      if (
+        requiresCentralP27(unit, rendered) &&
+        validCentralP27Capture(central, prefix)
+      )
+        verify(central.capture, "png", true);
+      if (
+        verifyLearnerTextFile(
+          manifest,
+          unit,
+          rendered,
+          routeIndex,
+          read,
+          confirmed,
+        )
+      )
+        confirmed[rendered.learnerText.file] = rendered.learnerText.sha256;
+    }
   // Overwrite any untrusted claim in the ZIP manifest itself.
   return { ...manifest, verifiedFiles: confirmed };
 }
@@ -245,6 +525,49 @@ export function validReflow(measured, width, needsCard = false) {
   );
 }
 
+export function validOverviewIndexing(overview, { robots, draftMarkers }) {
+  if (overview.status === "draft")
+    return robots === "noindex,nofollow" && draftMarkers === 1;
+  if (overview.status !== "published" || draftMarkers !== 0) return false;
+  return (
+    robots ===
+    (overview.locale === overview.shellLocale ? null : "noindex,follow")
+  );
+}
+
+export function validIntermediateState(state, width) {
+  if (
+    state?.width !== width ||
+    state.height !== 900 ||
+    state.theme !== "light" ||
+    state.outcome !== "PASS" ||
+    !validReflow(state.reflow, width)
+  )
+    return false;
+  const { kind, bounds, escapeRestoresFocus } = state.layout ?? {};
+  const { x, y, width: boxWidth, height } = bounds ?? {};
+  if (
+    ![x, y, boxWidth, height].every(Number.isFinite) ||
+    x < -1 ||
+    boxWidth <= 0 ||
+    height <= 0
+  )
+    return false;
+  if (width === 768)
+    return (
+      kind === "drawer" &&
+      escapeRestoresFocus === true &&
+      y >= -1 &&
+      x + boxWidth < width &&
+      y + height <= state.height + 1
+    );
+  return (
+    width === 1024 &&
+    kind === "desktop-dock" &&
+    x + boxWidth <= state.reflow.lesson.left + 1
+  );
+}
+
 function validTimestamp(item) {
   return (
     item?.intact === true &&
@@ -348,35 +671,79 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
     if (!present(item.pdf, "pdf") || item.pdf.sha256 !== receipt.pdf?.sha256)
       return false;
   }
-  return render.every(
-    (
-      { route, sha256: digest, interactions, previewScope, preview320 },
-      routeIndex,
-    ) => {
-      const prefix = previewScope
-        ? unit.key.replace(":", "-") + "-" + routeIndex
-        : null;
-      return item.rendered.some(
-        (evidence) =>
-          evidence.route === route &&
-          evidence.sha256 === digest &&
-          (!unit.summary ||
-            evidence.pdf?.resourceSha256 === item.pdf.resourceSha256) &&
-          tested(evidence, interactions ?? [], prefix) &&
-          (!previewScope
-            ? !preview320
-            : testedPreview(
-                evidence,
-                previewScope,
-                preview320,
-                interactions ?? [],
-                prefix,
-              )),
-      );
-    },
-  );
+  return render.every((current, routeIndex) => {
+    const {
+      route,
+      sha256: digest,
+      interactions,
+      previewScope,
+      preview320,
+      previewWidths,
+    } = current;
+    const prefix = previewScope
+      ? unit.key.replace(":", "-") + "-" + routeIndex
+      : null;
+    return item.rendered.some(
+      (evidence) =>
+        evidence.route === route &&
+        evidence.sha256 === digest &&
+        (!unit.summary ||
+          evidence.pdf?.resourceSha256 === item.pdf.resourceSha256) &&
+        tested(evidence, interactions ?? [], prefix) &&
+        (!requiresLearnerText(unit, current) ||
+          (validLearnerTextMetadata(unit, current, routeIndex) &&
+            validLearnerTextMetadata(unit, evidence, routeIndex) &&
+            evidence.learnerText.sha256 === current.learnerText.sha256 &&
+            evidence.learnerText.bytes === current.learnerText.bytes &&
+            Object.hasOwn(
+              manifest.verifiedFiles ?? {},
+              evidence.learnerText.file,
+            ) &&
+            manifest.verifiedFiles[evidence.learnerText.file] ===
+              evidence.learnerText.sha256)) &&
+        (!requiresCentralP27(unit, current) ||
+          (validCentralP27Capture(preview320?.centralP27, prefix) &&
+            validCentralP27Capture(evidence.preview320?.centralP27, prefix) &&
+            boundPng(
+              evidence.preview320.centralP27.capture,
+              prefix + "-320-dark-central-p27.png",
+            ))) &&
+        (!previewScope
+          ? !preview320
+          : testedPreview(
+              evidence,
+              previewScope,
+              preview320,
+              interactions ?? [],
+              prefix,
+              previewWidths,
+            )),
+    );
+  });
 
-  function testedPreview(rendered, scope, expected, interactions, prefix) {
+  function testedPreview(
+    rendered,
+    scope,
+    expected,
+    interactions,
+    prefix,
+    expectedWidths,
+  ) {
+    if (scope.intermediate) {
+      const matched = (states) =>
+        states?.length === 2 &&
+        [768, 1024].every((width) =>
+          states.some((state) => validIntermediateState(state, width)),
+        );
+      if (
+        !matched(expectedWidths) ||
+        !matched(rendered.previewWidths) ||
+        !rendered.previewWidths.every((state) =>
+          boundPng(state.capture, `${prefix}-${state.width}-light-layout.png`),
+        )
+      )
+        return false;
+    }
     const evidence = rendered.preview320;
     if (
       expected?.outcome !== "PASS" ||
@@ -424,7 +791,7 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
             state.height === height &&
             state.theme === theme &&
             state.outcome === "PASS" &&
-            state.robots === "noindex,nofollow" &&
+            validOverviewIndexing(requiredOverview, state) &&
             state.title === requiredOverview.title &&
             state.locale === requiredOverview.locale &&
             state.shellLocale === requiredOverview.shellLocale &&

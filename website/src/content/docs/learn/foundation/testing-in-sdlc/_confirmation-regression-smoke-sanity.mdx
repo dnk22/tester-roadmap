@@ -37,103 +37,144 @@ references:
     description: "Minh họa cách hai tên smoke và sanity từng được dùng chồng lấp, không phải định nghĩa chuẩn hiện hành cho sanity."
 ---
 
-import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
-import shopCheckoutImpact from "../../../../../assets/learning/foundation/f02/shop-checkout-impact.vi.svg?url&no-inline";
+import Term from "../../../../../features/learning/Term.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import warehouseSharedValidator from "../../../../../assets/learning/foundation/f02/warehouse-shared-validator.vi.svg?url&no-inline";
 
-Bạn mở checkout trên bản vừa thay đổi cách áp mã giảm giá. Ở đó có hai khoản để đọc: tiền hàng sau giảm và phí giao. Mỗi khoản có thể cho bạn biết gì về bản mới? Trước khi báo kết quả, bạn cần đối chiếu chúng với bằng chứng nào?
+Đội kho có bản sửa lỗi nhập mã khi nhận hàng. Nhân viên ở quầy trả hàng cũng muốn biết có thể làm việc bình thường không. Hãy xem từng lượt có thể trả lời câu hỏi nào, trước khi dùng kết quả để chọn việc kiểm tiếp.
 
 <LearningBlock kind="objectives" locale="vi" id="f02-06-objectives">
 
-- Phân biệt kiểm thử xác nhận và kiểm thử hồi quy theo câu hỏi mà mỗi phép kiểm trả lời.
-- Dùng kết quả trước và sau thay đổi để nêu điều đã chứng minh, điều còn thiếu, và chọn phần cần kiểm tiếp.
-- Đọc báo cáo smoke hoặc sanity theo dữ liệu và phạm vi thực tế, không suy từ tên gọi.
+- Dùng kết quả trước và sau thay đổi để xác nhận bản sửa, rồi chọn những đường cần kiểm hồi quy theo tác động.
+- Phân biệt kiểm nhanh mức sẵn sàng với kiểm nhanh vùng vừa đổi; nói rõ phần mỗi lượt chưa chứng minh.
 
 </LearningBlock>
 
-## Một lần chạy, hai câu hỏi
+## Chạy lại điều kiện từng làm lộ lỗi
 
-**Confirmation testing** (kiểm thử xác nhận, thường gọi là _retest_) hỏi: lỗi cụ thể đã được sửa chưa? Trên bản đã sửa, dùng lại ca từng không đạt hoặc đúng các bước từng tái lập lỗi, với điều kiện cần thiết và kết quả mong đợi của lỗi đó. Nếu thay đổi để sửa lỗi đụng đến thêm một nhánh liên quan trực tiếp, có thể bổ sung một phép kiểm nhánh đó. Chạy lại một ca tiện tay nhưng không đi vào điều kiện từng gây lỗi không đủ để xác nhận.
+Phiếu **GH62** ghi nhận lỗi trên bản Q12 của một cổng kho giả lập. Chỉ thử trên <Term term="staging" gloss="môi trường thử riêng" locale="vi" />, không có đơn thật. Đơn ở trạng thái **Ready** đã sẵn sàng để nhận; **Picked up** nghĩa là đã nhận. Mã là chuỗi đúng sáu ký tự số: **004182** không phải **4182**. Một lần nhận hợp lệ tạo đúng một mục ghi nhận.
 
-**Regression testing** (kiểm thử hồi quy) hỏi: thay đổi có làm sai hành vi đáng lẽ vẫn đúng không? Tác động có thể nằm ở chính phần sửa, phần không sửa nhưng dùng chung quy tắc hoặc dữ liệu, hay một hệ kết nối và môi trường liên quan. Nâng cấp một thành phần hoặc đổi cấu hình cũng có thể cần hồi quy, dù không có lỗi gốc nào để xác nhận. Cả xác nhận lẫn hồi quy đều có thể diễn ra ở cấp độ phù hợp, không nhất thiết phải qua giao diện. Một lượt có thể thu hai bằng chứng nếu ngay từ đầu bạn tách hai phép đối chiếu và hai kỳ vọng.
+Với <Term term="Confirmation testing" gloss="kiểm thử xác nhận" locale="vi" /> (thường gọi là retest), ta hỏi lỗi đã được sửa chưa. Cần quay lại điều kiện làm lộ lỗi ban đầu hoặc một phép kiểm có căn cứ cho cùng lỗi. Ca PK61 đưa cùng bản ghi về Ready trước mỗi lượt, nhập đúng 004182 rồi đối chiếu trạng thái và mục ghi nhận. Hai lượt mô phỏng giữ cùng điều kiện thử, chỉ đổi bản dựng.
 
-### Hai bản Shop, cùng một giỏ
+| Bằng chứng của PK61 | Kết quả                                            |
+| ------------------- | -------------------------------------------------- |
+| Theo yêu cầu        | Chuyển sang Picked up và tạo đúng một mục ghi nhận |
+| Q12 trước sửa       | Báo mã không hợp lệ, vẫn Ready                     |
+| Q13 sau sửa         | Chuyển sang Picked up, có đúng một mục ghi nhận    |
 
-Shop áp hai quy tắc độc lập. Mã hợp lệ giảm cố định **40.000 ₫** khi tiền hàng **từ 400.000 ₫**, kể cả đúng 400.000 ₫. Phí giao là **0 ₫** nếu tiền hàng **trước giảm** từ 400.000 ₫, dưới ngưỡng đó là **25.000 ₫**. Trong ví dụ, tổng cần trả bằng tiền hàng sau giảm cộng phí giao, không có khoản cộng trừ khác.
+Đây là bằng chứng mô phỏng rằng **đường tái hiện PK61 đạt trên Q13**. Nếu chỉ thử một mã thường như 827391, một kết quả đạt không trả lời được trường hợp số 0 ở đầu. Tùy cách sửa, tester có thể thêm ca kiểm cần thiết quanh lỗi; không nhất thiết chỉ lặp một kịch bản cũ y nguyên. Điều quan trọng là bằng chứng phải chạm đúng lỗi, thay vì chỉ cho biết “đã chạy lại một ca”.
 
-Trên môi trường thử giả lập, mỗi lượt dựng lại giỏ sạch **400.000 ₫** và áp cùng một mã hợp lệ, cùng vùng giao, cùng dữ liệu, cùng môi trường và cùng phiên bản quy tắc. Chỉ bản chạy đổi từ D40 sang D41. Sau khi áp mã, hồ sơ lưu riêng tiền hàng sau giảm và phí giao; không lấy chênh lệch của một con số tổng để đoán hai thành phần.
-
-| Khoản đọc sau khi áp mã | Quan sát D40 | Quan sát D41 |
-| ----------------------- | ------------ | ------------ |
-| Tiền hàng sau giảm      | 400.000 ₫    | 360.000 ₫    |
-| Phí giao                | 0 ₫          | 25.000 ₫     |
-
-**Tự đối chiếu trước khi mở phản hồi.** Tính số đúng của từng dòng rồi viết hai kết luận ngắn cho bản D41: mức giảm ở đúng ngưỡng và phí giao. Nếu phải bỏ bản ghi phí của D40 nhưng giữ toàn bộ dữ kiện khác, câu nào cần đổi? Nếu còn một lượt kiểm, bạn sẽ theo dấu khoản tiền nào?
-
-<details>
-<summary>Đối chiếu hai kết luận và phạm vi kiểm tiếp</summary>
-
-- **Mức giảm:** 400.000 ₫ − 40.000 ₫ = **360.000 ₫**. D40 từng giữ nguyên 400.000 ₫ tại đúng ngưỡng; D41 trả 360.000 ₫ trong cùng điều kiện. Phép kiểm xác nhận lỗi gốc đạt **ở tình huống đã tái lập**, không có nghĩa mọi mã hoặc mọi giá trị giỏ đều đúng.
-- **Phí giao:** Điều kiện dùng 400.000 ₫ **trước giảm**, nên phí phải là **0 ₫**, không phải 25.000 ₫. Phí đúng trên D40 và sai trên D41 với một phép so tương đương: có bằng chứng hồi quy phí giao ở tình huống này. Tổng D41 thực tế là **385.000 ₫**, thay vì **360.000 ₫**. Chưa biết đoạn nào gây sai, và tổng tính ra không chứng minh có khách bị thu tiền.
-- **Nếu bỏ bản ghi phí D40:** Bạn vẫn báo được phí D41 sai so với quy tắc và sai lệch được phát hiện trong lượt kiểm hồi quy. Chưa đủ bằng chứng nói phí vốn đúng rồi mới sai. Kết luận về mức giảm không đổi vì dữ kiện dùng để xác nhận vẫn còn.
-- **Lượt tiếp theo:** Ưu tiên xem tổng sai có truyền tới nơi nhận số tiền cho đúng đơn thử hay không, nếu được phép quan sát môi trường thanh toán giả lập. Nếu chưa có quyền hoặc dữ liệu, vẫn ghi được sai lệch tại Shop và báo phần tích hợp chưa kiểm. Không dùng thanh toán thật để bù cho bằng chứng còn thiếu.
-
-</details>
+<Term term="Regression testing" gloss="kiểm thử hồi quy" locale="vi" /> hỏi thay
+đổi có làm hỏng hành vi lẽ ra phải giữ nguyên không. Một tính năng mới, một cải
+tiến hoặc đổi môi trường cũng có thể cần kiểm hồi quy dù không có lỗi nào được
+sửa. Xác nhận và hồi quy đều có thể thực hiện ở những cấp độ phù hợp; chúng khác
+nhau ở điều cần chứng minh, không phải nút bấm, công cụ hay số ca. Bạn có thể
+cần cả hai sau cùng một bản sửa.
 
 ## Lần đường ảnh hưởng để chọn chỗ kiểm tiếp
 
-Sửa cách áp mã nghe như chỉ đụng đến khuyến mãi. Nhưng kết quả sau giảm đi vào tổng giỏ, còn phí giao phụ thuộc một giá trị khác ở trước giảm. Khi hai giá trị cùng xuất hiện trong checkout, một phép kiểm chỉ nhìn dòng “đã áp mã” không phát hiện được chúng bị dùng nhầm. Lần theo luồng dưới đây để **chọn nơi quan sát**; luồng là quan hệ nghiệp vụ, không phải sơ đồ mã nguồn và không chỉ ra sẵn nguyên nhân lỗi.
+Cổng kho có hai quy trình riêng: **nhận hàng** và **trả hàng**. Cả hai dùng chung bước kiểm tra hình thức mã sáu ký tự số. Việc nhập đúng hình thức chỉ là một bước; điều kiện được nhận và điều kiện được trả không giống nhau. Đó là lý do không thể lấy một kết quả ở luồng nhận để thay cho kết quả ở luồng trả.
 
 <Figure
-  caption="Luồng nghiệp vụ giả lập. Lần theo từng giá trị để chọn nơi quan sát, không dùng sơ đồ để kết luận lỗi nằm ở đâu."
+  caption="Đường nhận và đường trả gặp nhau ở bước kiểm mã, nhưng mỗi đường có điều kiện nghiệp vụ và đầu ra riêng."
   image={{
-    src: shopCheckoutImpact,
-    width: 360,
-    height: 411,
-    alt: "Tiền hàng trước giảm làm căn cứ tính phí giao; phí giao và tiền hàng sau giảm hợp thành tổng. Tổng và mã đơn thử đi sang sandbox; chỉ đối chiếu khi có quyền.",
+    src: warehouseSharedValidator,
+    width: 296,
+    height: 346,
+    alt: "Nhận hàng với PK61, PK62, PK63 và trả hàng với RT25 đều đi đến cùng bước kiểm hình thức mã sáu ký tự số. Không có hướng chuyển từ quy trình nhận sang quy trình trả.",
   }}
 />
 
-Phí dựa vào tiền hàng **trước giảm** nên giỏ 400.000 ₫ vẫn miễn phí dù áp mã. Cộng tiền hàng **sau giảm** với phí để ra tổng cần trả. Nếu được phép xem sandbox, đối chiếu **cùng mã đơn thử và số tiền**.
+<Term term="Impact analysis" gloss="phân tích tác động" locale="vi" /> là dùng
+điều đã đổi và các phụ thuộc để chọn nơi cần nhìn. Nếu bộ kiểm mã thay đổi, hãy
+nghĩ tới cả mã hợp lệ cũ và mã rút gọn có thể lọt qua, cả nghiệp vụ gọi chung bộ
+kiểm mã, và đầu ra mà mỗi nghiệp vụ phải bảo toàn. Phụ thuộc làm một ca đáng
+kiểm. Nó chưa chứng minh chỗ đó đã hỏng hoặc là nguyên nhân của một triệu chứng.
 
-Đường ảnh hưởng còn có thể đi qua các phần khác dùng chung cách tính. Cân nhắc hành vi nào dễ bị lỗi sau thay đổi, hậu quả nếu sai và điều kiện thực sự có để kiểm. Với Shop, sai lệch có thể đi đến số tiền cần trả, nên có lý do ưu tiên đối chiếu phí và tổng được chuyển tiếp hơn việc chỉ xem lại dòng thông báo áp mã. Nếu chưa xem được tích hợp, phân biệt **sai ở Shop** với **chưa biết tích hợp nhận gì**.
+Đội còn ít thời gian trên staging. Các bản ghi dưới đây được đặt lại độc lập. Khi một lần trả hàng hợp lệ được đăng ký, màn hình phải báo **Return registered** và có đúng một bản nháp nhãn giả lập, không sinh vận đơn thật.
 
-Khi có thời gian, chọn thêm điều kiện vì chúng trả lời các câu hỏi khác nhau, thay vì chạy thêm cho đủ số:
+- **PK62 · Nhận hàng.** Bản ghi ở Ready, mã thường **827391**. Mong đợi Picked up và một mục ghi nhận. Q13 mô phỏng đúng trạng thái và số mục.
+- **RT25 · Trả hàng.** Bản ghi đủ điều kiện trả, mã thường **638507**. Mong đợi Return registered và một nhãn nháp. Q13 mô phỏng báo mã không hợp lệ, bản ghi vẫn đủ điều kiện trả, không có nhãn nháp. Gói bằng chứng chưa có lượt Q12 tương đương để so sánh.
+- **PK63 · Nhận hàng.** Bản ghi độc lập ở Ready có mã **004182**. Nếu nhập nhầm **4182**, ứng dụng phải từ chối, giữ Ready và không tạo mục ghi nhận. **Chưa chạy**.
 
-| Ca trên D41 cần thử thêm     | Kỳ vọng và lý do chọn                                                                                                     |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Giỏ 399.000 ₫, có mã hợp lệ  | Không giảm; phí 25.000 ₫; tổng **424.000 ₫**. Thiếu 1.000 ₫ so với ngưỡng, cả hai quy tắc phải đi theo nhánh dưới ngưỡng. |
-| Giỏ 500.000 ₫, có mã hợp lệ  | Sau giảm **460.000 ₫**; phí 0 ₫; tổng **460.000 ₫**. Kiểm tình huống cao hơn ngưỡng thay vì suy từ một giỏ đúng ngưỡng.   |
-| Giỏ 400.000 ₫, không dùng mã | Phí vẫn 0 ₫ và tổng **400.000 ₫**. Giữ mốc tính phí và bỏ riêng tác động của mã để so sánh hành vi.                       |
+**RT25 có đáp ứng yêu cầu trên Q13 không?** Nêu đầu ra còn thiếu.
 
-Đây là **các phép kiểm đề xuất**, chưa phải kết quả đã chạy. Chạy toàn bộ bộ kiểm thử sẵn có không bảo đảm đụng đúng nhánh nếu bộ đó thiếu giỏ tại ngưỡng hoặc không đối chiếu số tiền chuyển tiếp. Ngược lại, chỉ thử nơi có mã thay đổi có thể bỏ sót nơi dùng kết quả. Những phép kiểm có kỳ vọng rõ, chạy lặp lại và dựng được dữ liệu ổn định là ứng viên tốt để tự động hóa; điều đó không thay việc chọn đúng phạm vi kiểm lần này.
+<details>
+<summary>Đối chiếu kết quả Q13</summary>
+
+**Không đạt trên Q13.** Bản ghi đủ điều kiện nhưng không chuyển sang Return registered và không tạo nhãn nháp. Kết luận này dựa trên kết quả của Q13, không cần đợi thêm một lần chạy.
+
+</details>
+
+**Để nói Q13 làm luồng trả xử lý kém hơn bản trước, bạn cần bằng chứng nào?**
+
+<details>
+<summary>Đối chiếu bằng chứng trước thay đổi</summary>
+
+Cần một kết quả Q12 thực sự đạt với cùng quy tắc, mã, trạng thái nghiệp vụ và môi trường so sánh được. Có thể tìm bản ghi thử đủ thông tin hoặc chạy đối chứng với dữ liệu phù hợp; giữ các điều kiện như nhau khi khả thi, chỉ đổi bản dựng. Hiện **nghi hồi quy**, chưa chứng minh được hành vi suy giảm. Nếu đối chứng cho thấy Q12 đạt và Q13 không đạt, đó là bằng chứng hồi quy của ca này, chưa xác nhận bộ kiểm mã dùng chung là nguyên nhân.
+
+</details>
+
+**Bạn có thời gian kiểm thêm ít lượt. Trong ba bản ghi, việc nào đáng ưu tiên?** Chọn một việc trước và nói vì sao.
+
+<details>
+<summary>Đối chiếu phạm vi cần kiểm tiếp</summary>
+
+Hai việc có căn cứ: tìm đối chứng cho **RT25**, vì một ca trả đủ điều kiện chưa đăng ký được và thiếu nhãn; chạy **PK63**, vì bản sửa không được làm mã bốn ký tự trở thành hợp lệ. Ưu tiên tùy mức ảnh hưởng, khả năng gặp lỗi và dữ liệu sẵn có. PK62 đã cho thấy một mã thường vẫn dùng được ở đường nhận, nhưng không thay cho hai việc trên.
+
+Nếu hoãn tra cứu đơn cũ vì chưa thấy phụ thuộc và không đủ giờ, ghi đường chưa kiểm và quay lại khi có bằng chứng nó cũng đọc mã qua phần vừa sửa. Khi bàn giao RT25, ghi bản Q13, dữ liệu, mong đợi, quan sát và phần đối chứng còn thiếu.
+
+</details>
+
+**Chạy toàn bộ bộ kiểm thử cũ cũng chưa chắc đủ.** Nếu trong đó không có đường trả qua bộ kiểm dùng chung hoặc không có đầu vào 4182, chạy hết vẫn bỏ hai rủi ro vừa chỉ ra. Ngược lại, không cần mặc định chạy mọi ca nếu phân tích được ảnh hưởng và ghi phần chưa phủ. Khi ca ổn định và đặt lại dữ liệu được, có thể tự động hóa để chạy đều hơn; vẫn phải chọn đúng ca và đọc kết quả. Nếu phụ thuộc đã biết nằm bên ngoài cổng, có thể cần kiểm thêm tại ranh giới với hệ thống kết nối đó.
 
 ## Một lượt nhanh không nói thay phạm vi
 
-| Tên thường dùng                                                                             | Câu hỏi trong ví dụ Shop                                                                                                                   |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Smoke test** (kiểm tra nhanh khả năng cốt lõi)                                            | Bản có đủ sẵn sàng cho đợt kiểm định làm không? Mở danh sách sản phẩm, tạo giỏ thử và vào checkout giúp biết có thể bắt đầu kiểm checkout. |
-| **Sanity check** (kiểm tra nhanh, tập trung vào phần vừa đổi, theo cách gọi của một số đội) | Phần mới sửa và các hành vi sát bên có biểu hiện hợp lý không? Chẳng hạn, áp mã ở hai giỏ 399.000 ₫ và 400.000 ₫ rồi đọc giá và phí.       |
+Hai nhóm kiểm nhanh hữu ích khi báo cáo nói rõ kết quả dùng để quyết định gì:
 
-Tên gọi và phạm vi có thể chồng nhau giữa các đội. Không có quy tắc bài này yêu cầu sanity luôn theo sau smoke, luôn chạy tay hay nhất thiết là một tập con của hồi quy. Một lượt nhanh có thể chứa cả xác nhận và hồi quy, nhưng từng phép kiểm vẫn cần kỳ vọng riêng. Nếu báo “sanity xanh” sau khi chỉ mở được checkout, hãy hỏi **bản nào, giỏ và quy tắc nào, thực tế đã so khoản gì với kỳ vọng gì** trước khi coi lỗi giảm giá đã sửa hoặc phí giao đã được kiểm. Đủ để bắt đầu kiểm sâu không đồng nghĩa đã nghiệm thu.
+- <Term term="Smoke test" gloss="kiểm nhanh mức sẵn sàng" locale="vi" />: kiểm
+  vài khả năng thiết yếu của bản dựng hoặc môi trường trước khi đầu tư kiểm sâu.
+  Ví dụ, gói **đề xuất** cho Q13 là đăng nhập, mở hàng đợi và xác nhận có bản
+  ghi Ready. Nếu thiếu bản ghi, ghi trở ngại chuẩn bị dữ liệu; chưa thử nhập mã
+  thì chưa có bằng chứng lỗi xử lý mã.
+- <Term
+    term="Sanity test"
+    gloss="kiểm nhanh vùng vừa đổi và phần liên quan"
+    locale="vi"
+  />
+  : cách gọi ở một số đội cho việc lấy tín hiệu sớm quanh chỗ sửa. Ví dụ đội đề
+  xuất đưa PK61 và PK62 vào gói. Ca PK61 xác nhận lỗi gốc, còn PK62 kiểm một
+  hành vi cần giữ. Gói này không có RT25 hay PK63.
 
-### Chuyển sang bối cảnh khác: cảm biến kho
+Tên gọi có thể khác hoặc chồng lấp giữa các đội. Tên gói không cho biết nó đã chạy, đã xác nhận lỗi hay đã bao phủ một phụ thuộc. Cần đọc danh sách ca, dữ liệu và kết quả; không có thứ tự chung bắt buộc hay quyết định phát hành chỉ vì gói nhanh đạt.
 
-Màn hình quản lý kho từng hiển thị giá **80.000 ₫** cho cảm biến K8 dù giá hợp lệ là **90.000 ₫**. Khi bản mới hiển thị đúng 90.000 ₫, báo cáo lại cộng hai chiếc K8 vào tổng **170.000 ₫**. Theo quy tắc giả lập, báo cáo chỉ cộng tiền hàng, không thuế hay phí. Nhóm chưa lưu số tổng trước bản mới.
+### Áp dụng cho mã vé bắt đầu bằng số 0
 
-Bạn cần ghi riêng điều gì về lỗi giá cũ và sai lệch báo cáo? Muốn nói phần báo cáo bị hồi quy, cần bổ sung chứng cứ nào?
+Hệ đặt chỗ quy định mã vé có đúng sáu ký tự số. Trên bản X ở môi trường thử, vé hợp lệ **003111** bị từ chối trong bước lấy vé. Bản Y với cùng dữ liệu bắt đầu đã nhận đúng mã này. Một lượt khác trên Y thấy luồng vào cửa chấp nhận mã rút gọn **3111** dù quy tắc cấm; luồng đó dùng chung bộ kiểm mã, chưa có lượt tương đương trên X. Hôm nay bạn đăng nhập được vào Y nhưng hàng đợi thử đang trống, không có bản ghi để lặp hai lượt.
+
+**Với hàng đợi đang trống, việc đầu tiên hôm nay là gì?**
 
 <details>
-<summary>Xem cách bàn giao cho ca cảm biến</summary>
+<summary>Đối chiếu điều kiện kiểm hôm nay</summary>
 
-Lặp ca hiển thị đã từng sai với đúng K8 và cùng dữ liệu giá. Giá 90.000 ₫ trên bản sửa xác nhận ca đó. Lần tiếp từ giá theo mã K8 tới lượng mua và báo cáo; hai chiếc phải thành **180.000 ₫**, nên **170.000 ₫** là sai lệch đáng báo khi kiểm hồi quy. Để kết luận sai lệch mới xuất hiện, tìm bản ghi cũ hoặc dựng lại một lượt có thể so sánh trên bản trước: cùng mã, lượng, giá, môi trường và quy tắc báo cáo. Không dùng việc hiển thị giá đúng để thay cho bằng chứng báo cáo.
+Chuẩn bị hoặc đặt lại bản ghi đủ điều kiện, rồi xác nhận hàng đợi có dữ liệu để thử. Đăng nhập được chỉ chứng minh bước đăng nhập; hiện chưa thể chạy lại ca cần bản ghi. Việc thiếu dữ liệu hôm nay không làm mất các quan sát X/Y trước đó, cũng không chứng minh lỗi xử lý mã.
+
+</details>
+
+**Nếu chỉ nhận dòng báo “kiểm nhanh trên Y đã qua”, bạn có thể dùng dòng đó thay cho bằng chứng về 003111 hoặc 3111 không?**
+
+<details>
+<summary>Đối chiếu kết quả nào trả lời câu hỏi nào</summary>
+
+Không. Quan sát lấy vé trước đây trên Y, với dữ liệu từng làm X từ chối **003111**, là bằng chứng xác nhận đường đó. Lượt vào cửa nhận nhầm **3111** đã không đạt yêu cầu; thiếu đối chứng tương đương trên X nên mới nghi hồi quy. Gói kiểm nhanh chỉ chứng minh các việc có tên và kết quả trong gói. Khi có dữ liệu, ưu tiên đối chiếu X/Y cho mã ngắn và kiểm một vé hợp lệ ở đường vào cửa để xem việc từ chối mã ngắn có làm hỏng đường đúng không.
 
 </details>
 
 <LearningBlock kind="takeaways" locale="vi" id="f02-06-takeaways">
 
-- Xác nhận hỏi lỗi cũ đã được sửa trong điều kiện từng gây lỗi chưa; hồi quy hỏi thay đổi có làm sai hành vi cần giữ không.
-- Phân biệt một kết quả sai được gặp khi kiểm hồi quy với bằng chứng cho thấy hành vi đúng trước đó đã bị phá vỡ. Cả hai đều đáng ghi, nhưng không phải cùng một kết luận.
-- Khi thời gian hoặc quyền giới hạn, ưu tiên đường ảnh hưởng có hậu quả đáng kể. Ghi phần chưa kiểm; tên smoke hoặc sanity không mở rộng phạm vi đã thấy.
+- Xác nhận tìm bằng chứng lỗi gốc đã được sửa; hồi quy kiểm hành vi lẽ ra vẫn đúng sau một thay đổi. Có thể cần cả hai sau một bản sửa.
+- Chọn phạm vi hồi quy theo phụ thuộc, rủi ro và điều kiện thử, kể cả ngoài vùng sửa. Không đạt hiện tại chưa chứng minh hồi quy: cần bằng chứng trước đó đạt trong điều kiện tương đương. Ghi rõ ca chưa chạy, dữ liệu còn thiếu và rủi ro khi hoãn.
+- Smoke thường hỏi bản thử có đủ sẵn sàng để kiểm sâu; sanity thường kiểm nhanh vùng đổi và phần liên quan. Tên có thể chồng lấp giữa các đội; đọc bằng chứng và phạm vi thật, không suy ra bản phát hành đã đạt từ gói kiểm nhanh.
 
 </LearningBlock>

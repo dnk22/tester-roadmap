@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="312" viewBox="0 0 480 312" role="img" aria-labelledby="title description" xml:lang="vi">
+  <title id="title">Bốn liên hệ lập kế hoạch trên mô hình chữ V</title>
+  <desc id="description">Nhánh căn cứ đi xuống điểm xây phần chạy; nhánh mục tiêu kiểm thử đi lên. Theo từng hàng: nhu cầu và chấp nhận, quy tắc r1 và hệ thống, trao đổi và tích hợp, tính ghế và thành phần. Các nét đứt là liên hệ lập kế hoạch, không phải thứ tự chạy.</desc>
+  <g aria-hidden="true">
+    <rect x="1" y="1" width="478" height="310" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+    <path d="M147 69h186M168 113h144M188 155h104M209 198h62" fill="none" stroke="#475569" stroke-width="2.3" stroke-dasharray="5 6" stroke-linecap="round"/>
+    <path d="M138 50 240 263 342 50" fill="none" stroke="#9a3412" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m219 232 11 7-1-13m107-171 7-7-1 10" fill="none" stroke="#9a3412" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#fff" stroke="#9a3412" stroke-width="3">
+      <circle cx="147" cy="69" r="5"/>
+      <circle cx="333" cy="69" r="5"/>
+      <circle cx="168" cy="113" r="5"/>
+      <circle cx="312" cy="113" r="5"/>
+      <circle cx="188" cy="155" r="5"/>
+      <circle cx="292" cy="155" r="5"/>
+      <circle cx="209" cy="198" r="5"/>
+      <circle cx="271" cy="198" r="5"/>
+      <circle cx="240" cy="263" r="6"/>
+    </g>
+    <rect x="152" y="275" width="176" height="28" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#0f172a" font-size="23">
+    <g font-weight="700">
+      <text x="137" y="32" text-anchor="end">Căn cứ</text>
+      <text x="348" y="32" text-anchor="middle">Mục tiêu kiểm thử</text>
+      <text x="240" y="296" text-anchor="middle">Xây phần chạy</text>
+    </g>
+    <g text-anchor="end">
+      <text x="133" y="77">Nhu cầu</text>
+      <text x="154" y="121">Quy tắc r1</text>
+      <text x="174" y="163">Trao đổi</text>
+      <text x="195" y="206">Tính ghế</text>
+    </g>
+    <g>
+      <text x="347" y="77">Chấp nhận</text>
+      <text x="326" y="121">Hệ thống</text>
+      <text x="306" y="163">Tích hợp</text>
+      <text x="285" y="206">Thành phần</text>
+    </g>
+  </g>
+</svg>

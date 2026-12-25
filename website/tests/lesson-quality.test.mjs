@@ -7,12 +7,14 @@ import {
 } from "../scripts/content/lesson-quality/evidence.mjs";
 import { inspectLesson } from "../scripts/content/lesson-quality/inspect.mjs";
 import {
+  captureExpandedDisclosure,
   expectedTimestampHeaders,
   resetPageTop,
 } from "../scripts/content/lesson-quality/preview.mjs";
 import {
   changedRouteUnits,
   newDraftOverviews,
+  publishedF02Overviews,
   routesAt,
 } from "../scripts/content/lesson-quality/routes.mjs";
 import {
@@ -523,6 +525,7 @@ test("published and Draft evidence require intact PDF and screenshot entries and
           responsePath: path,
         })),
         robots: "noindex,nofollow",
+        draftMarkers: 1,
         top: { ...top },
         fallbackLabel: null,
         reflow: reflow(state.width),
@@ -1227,6 +1230,157 @@ test("new Draft Overview supplement selects both shells without reopening older 
   );
 });
 
+test("Published F02 supplement selects only an affected, already-released F02 lesson", () => {
+  const id = "foundation-f02";
+  const selected = {
+    key: "stable:vi",
+    mode: "lesson",
+    lesson: {
+      status: "published",
+      source: source().replace("foundation-f01", id),
+    },
+  };
+  const overview = (shellLocale) => {
+    const path = (shellLocale === "en" ? "/en" : "") + "/learn/f02/";
+    return {
+      id,
+      status: "published",
+      path,
+      locale: "vi",
+      shellLocale,
+      lessons: [{ path: path + "lesson/", title: "F02 lesson" }],
+    };
+  };
+  const vi = overview("vi"),
+    en = overview("en");
+  const released = {
+    lessons: new Map([
+      [
+        selected.key,
+        [
+          { ...vi.lessons[0], shellLocale: "vi" },
+          { ...en.lessons[0], shellLocale: "en" },
+        ],
+      ],
+    ]),
+    overviews: new Map([
+      [id + ":vi", vi],
+      [id + ":en", en],
+    ]),
+  };
+  assert.deepEqual(publishedF02Overviews(released, released, [selected]), [
+    vi,
+    en,
+  ]);
+  for (const unit of [
+    { ...selected, mode: "summary" },
+    { ...selected, lesson: { ...selected.lesson, status: "draft" } },
+    { ...selected, lesson: { ...selected.lesson, source: source() } },
+  ])
+    assert.deepEqual(publishedF02Overviews(released, released, [unit]), []);
+  assert.deepEqual(
+    publishedF02Overviews({ overviews: new Map() }, released, [selected]),
+    [],
+  );
+  assert.throws(
+    () =>
+      publishedF02Overviews(released, { ...released, overviews: new Map() }, [
+        selected,
+      ]),
+    /Missing a Published F02 Overview/u,
+  );
+  assert.throws(
+    () =>
+      publishedF02Overviews(released, { ...released, lessons: new Map() }, [
+        selected,
+      ]),
+    /not in its release Overview/u,
+  );
+});
+
+test("Published intermediate widths require actual drawer and desktop-dock geometry", async () => {
+  const { validIntermediateState, validOverviewIndexing } =
+    await import("../scripts/content/lesson-quality/artifact.mjs");
+  const viewport = (width) => ({
+    width,
+    height: 900,
+    theme: "light",
+    outcome: "PASS",
+    reflow: {
+      viewport: width,
+      document: width,
+      lesson: {
+        left: 380,
+        right: width,
+        width: width - 380,
+        scrollWidth: width - 380,
+        clientWidth: width - 380,
+      },
+      figures: [],
+    },
+  });
+  const mobile = {
+    ...viewport(768),
+    layout: {
+      kind: "drawer",
+      bounds: { x: 0, y: 0, width: 340, height: 900 },
+      escapeRestoresFocus: true,
+    },
+  };
+  const desktop = {
+    ...viewport(1024),
+    layout: {
+      kind: "desktop-dock",
+      bounds: { x: 0, y: 64, width: 300, height: 850 },
+    },
+  };
+  assert.ok(validIntermediateState(mobile, 768));
+  assert.ok(validIntermediateState(desktop, 1024));
+  for (const [state, width, change] of [
+    [mobile, 768, (s) => (s.layout.escapeRestoresFocus = false)],
+    [mobile, 768, (s) => (s.layout.bounds.width = 900)],
+    [mobile, 768, (s) => (s.layout.bounds.height = 950)],
+    [desktop, 1024, (s) => (s.layout.bounds.width = 450)],
+    [desktop, 1024, (s) => (s.reflow.document = 1200)],
+    [desktop, 1024, (s) => (s.outcome = "FAIL")],
+  ]) {
+    const bad = structuredClone(state);
+    change(bad);
+    assert.equal(validIntermediateState(bad, width), false);
+  }
+  const route = { status: "published", locale: "vi", shellLocale: "vi" };
+  const fallback = { ...route, shellLocale: "en" };
+  const draft = { ...fallback, status: "draft" };
+  assert.ok(validOverviewIndexing(route, { robots: null, draftMarkers: 0 }));
+  assert.ok(
+    validOverviewIndexing(fallback, {
+      robots: "noindex,follow",
+      draftMarkers: 0,
+    }),
+  );
+  assert.ok(
+    validOverviewIndexing(draft, {
+      robots: "noindex,nofollow",
+      draftMarkers: 1,
+    }),
+  );
+  assert.equal(
+    validOverviewIndexing(fallback, { robots: null, draftMarkers: 0 }),
+    false,
+  );
+  assert.equal(
+    validOverviewIndexing(draft, {
+      robots: "noindex,nofollow",
+      draftMarkers: 0,
+    }),
+    false,
+  );
+  assert.equal(
+    validOverviewIndexing(route, { robots: null, draftMarkers: 1 }),
+    false,
+  );
+});
+
 test("full-page setup resets Figure scroll instantly and rejects displaced headers", async () => {
   const events = [];
   function pageAt(headerTop) {
@@ -1298,5 +1452,344 @@ Inline time **14:38** differs from the label below.
       "<details>\n<p><strong>14:37 · Separate attempt</strong></p>\n</details>",
     ),
     [{ token: "14:37", label: "14:37 · Separate attempt" }],
+  );
+});
+
+test("expanded disclosure capture rejects closed, clipped or wrong-dimension evidence", async () => {
+  const rect = { x: 16, y: 1200, width: 358, height: 1024 };
+  const actual = {
+    rect,
+    open: true,
+    positive: true,
+    documentWidth: 390,
+    documentHeight: 2400,
+  };
+  let calls = 0;
+  const page = {
+    evaluate: async () => ({
+      beforeY: 1500,
+      x: 0,
+      y: 0,
+      headerTop: 0,
+      headerHeight: 64,
+    }),
+    screenshot: async ({ fullPage, clip, scale }) => {
+      calls++;
+      assert.equal(fullPage, true);
+      assert.deepEqual(clip, rect);
+      assert.equal(scale, "css");
+      const png = Buffer.alloc(24);
+      Buffer.from("89504e470d0a1a0a", "hex").copy(png);
+      png.write("IHDR", 12);
+      png.writeUInt32BE(rect.width, 16);
+      png.writeUInt32BE(rect.height - 1, 20);
+      return png;
+    },
+  };
+  const card = (data) => ({ evaluate: async () => data });
+  await assert.rejects(
+    captureExpandedDisclosure(
+      page,
+      card({ ...actual, open: false }),
+      "unused.png",
+    ),
+    /actual open disclosure/u,
+  );
+  await assert.rejects(
+    captureExpandedDisclosure(
+      page,
+      card({ ...actual, positive: false }),
+      "unused.png",
+    ),
+    /bounds/u,
+  );
+  await assert.rejects(
+    captureExpandedDisclosure(
+      page,
+      card({ ...actual, documentHeight: 2000 }),
+      "unused.png",
+    ),
+    /bounds/u,
+  );
+  await assert.rejects(
+    captureExpandedDisclosure(
+      page,
+      card({ ...actual, rect: { ...rect, x: -1 } }),
+      "unused.png",
+    ),
+    /bounds/u,
+  );
+  assert.equal(calls, 0);
+  await assert.rejects(
+    captureExpandedDisclosure(page, card(actual), "unused.png"),
+    /PNG dimensions/u,
+  );
+  assert.equal(calls, 1);
+});
+
+test("F02 published learner receipts require exact verified packet bytes and native ancestor states", async () => {
+  const {
+    learnerTextLimitation,
+    matchesArtifact,
+    requiresLearnerText,
+    verifyEvidenceFiles,
+  } = await import("../scripts/content/lesson-quality/artifact.mjs");
+  const { sha256 } =
+    await import("../scripts/content/lesson-quality/scope.mjs");
+  const key = "foundation-f02-example:vi";
+  const png = Buffer.from("89504e470d0a1a0a0000", "hex");
+  const prefix = "foundation-f02-example-vi-0";
+  const proof = (file) => ({ file, sha256: sha256(png) });
+  const full = proof(prefix + "-1440-light.png");
+  const reveal = (i) =>
+    proof(prefix + "-1440-light-interaction-" + i + "-revealed.png");
+  const interactions = [
+    { kind: "details", ordinal: 0, section: "Outer" },
+    { kind: "details", ordinal: 1, section: "Inner", revealBy: [0] },
+  ];
+  const states = [
+    { id: "default", ancestors: [], screenshot: full },
+    { id: "details:0", ancestors: [], screenshot: reveal(0) },
+    { id: "details:1", ancestors: [0], screenshot: reveal(1) },
+  ];
+  const packet = {
+    limitation: learnerTextLimitation,
+    states: [
+      { id: "default", text: "Bảng và câu hỏi" },
+      { id: "details:0", text: "Phản hồi đã mở và câu hỏi nhỏ" },
+      { id: "details:1", text: "Chỉ phản hồi câu hỏi nhỏ" },
+    ],
+  };
+  const bytes = Buffer.from(JSON.stringify(packet));
+  const file = prefix + "-learner.json";
+  const desktop = {
+    width: 1440,
+    height: 900,
+    theme: "light",
+    outcome: "PASS",
+    fullPage: full,
+    interactions: interactions.map((item, i) => ({
+      kind: item.kind,
+      section: item.section,
+      result: "PASS",
+      capture: reveal(i),
+    })),
+  };
+  const rendered = {
+    route: "/learn/f02/example/",
+    sha256: "b".repeat(64),
+    locale: "vi",
+    shellLocale: "vi",
+    interactions,
+    browser: [desktop, { ...desktop, width: 390, height: 844, theme: "dark" }],
+    previewScope: { overview: { status: "published" } },
+    learnerText: {
+      file,
+      sha256: sha256(bytes),
+      bytes: bytes.length,
+      route: "/learn/f02/example/",
+      renderSha256: "b".repeat(64),
+      locale: "vi",
+      shellLocale: "vi",
+      width: 1440,
+      height: 900,
+      theme: "light",
+      states,
+    },
+  };
+  const artifactUnit = {
+    key,
+    mode: "lesson",
+    source: lesson.digest,
+    summary: null,
+    rendered: [rendered],
+  };
+  const scoped = {
+    key,
+    mode: "lesson",
+    lesson: { ...lesson, status: "published" },
+  };
+  const manifest = {
+    sourceHead: "a".repeat(40),
+    product: "c".repeat(64),
+    units: [artifactUnit],
+  };
+  const current = { ...rendered, previewScope: undefined };
+  const reader = (name) => (name === file ? bytes : png);
+  const checked = (candidate, read = reader, actual = current) =>
+    matchesArtifact(
+      verifyEvidenceFiles(candidate, read),
+      scoped,
+      manifest.product,
+      [actual],
+      { candidate: manifest.sourceHead },
+    );
+  assert.equal(requiresLearnerText(scoped, current), true);
+  assert.equal(
+    requiresLearnerText(
+      { ...scoped, lesson: { ...scoped.lesson, status: "draft" } },
+      current,
+    ),
+    false,
+  );
+  assert.equal(
+    requiresLearnerText(scoped, { ...current, shellLocale: "en" }),
+    false,
+  );
+  assert.equal(checked(manifest), true);
+  assert.equal(
+    checked(manifest, reader, { ...current, learnerText: {} }),
+    false,
+  );
+  for (const change of [
+    (m, r) => (r.learnerText = {}),
+    (m, r) => delete r.learnerText,
+    (m, r) => (r.learnerText.extra = "reviewer"),
+    (m, r) => (r.learnerText.file = "other-learner.json"),
+    (m, r) => (r.learnerText.sha256 = "d".repeat(64)),
+    (m, r) => r.learnerText.bytes++,
+    (m, r) => (r.learnerText.route = "/other/"),
+    (m, r) => (r.learnerText.renderSha256 = "d".repeat(64)),
+    (m, r) => (r.learnerText.states[2].ancestors = []),
+    (m, r) => (r.learnerText.states[1].screenshot = full),
+    (m, r) => r.learnerText.states.reverse(),
+    (m, r) => (m.product = "d".repeat(64)),
+    (m, r) => (m.sourceHead = "e".repeat(40)),
+  ]) {
+    const copy = structuredClone(manifest);
+    change(copy, copy.units[0].rendered[0]);
+    assert.equal(checked(copy), false);
+  }
+  assert.equal(
+    checked(manifest, (name) =>
+      name === file ? Buffer.from("wrong bytes") : png,
+    ),
+    false,
+  );
+  assert.equal(
+    checked(manifest, (name) =>
+      name === reveal(1).file ? Buffer.alloc(0) : reader(name),
+    ),
+    false,
+  );
+  for (const bad of [
+    { ...packet, reviewer: "forbidden extra metadata" },
+    {
+      ...packet,
+      states: [
+        { ...packet.states[0], text: "Replaced but valid-shaped text" },
+        ...packet.states.slice(1),
+      ],
+    },
+    {
+      ...packet,
+      states: [packet.states[0], packet.states[2], packet.states[1]],
+    },
+    {
+      ...packet,
+      states: [{ ...packet.states[0], text: "" }, ...packet.states.slice(1)],
+    },
+  ]) {
+    const copy = structuredClone(manifest),
+      r = copy.units[0].rendered[0];
+    const payload = Buffer.from(JSON.stringify(bad));
+    r.learnerText.sha256 = sha256(payload);
+    r.learnerText.bytes = payload.length;
+    assert.equal(
+      checked(copy, (name) => (name === file ? payload : png)),
+      false,
+    );
+  }
+});
+
+test("central P27 witness rejects split header words, wrong rows, clipping and mismatched PNG dimensions", async () => {
+  const { centralP27Headers, validCentralP27, verifyEvidenceFiles } =
+    await import("../scripts/content/lesson-quality/artifact.mjs");
+  const { sha256 } =
+    await import("../scripts/content/lesson-quality/scope.mjs");
+  const strings = [
+    centralP27Headers,
+    [
+      "Lượt 1: Màn nhận hàng có hiển thị đúng phiếu, số lượng và số tiền không?",
+      "Đặc tả hiển thị của Shop và bản ghi thử đã biết",
+    ],
+    [
+      "Lượt 2: Nhân viên có tìm và kiểm được phiếu khi làm việc tại quầy, không phải tra riêng hệ thống tài chính không?",
+      "Tiêu chí làm việc tại quầy đã thống nhất, thử trong điều kiện đại diện",
+    ],
+  ];
+  const rows = strings.map((row, i) =>
+    row.map((text) => ({
+      type: i ? "td" : "th",
+      text,
+      clientWidth: 140,
+      scrollWidth: 140,
+      fontSize: 13,
+      contained: true,
+      words: text
+        .split(" ")
+        .map((text) => ({ text, fragments: 1, contained: true })),
+    })),
+  );
+  const file = "foundation-f02-test-levels-vi-0-320-dark-central-p27.png";
+  const clip = { x: 16, y: 1500, width: 288, height: 260 };
+  const png = Buffer.alloc(24);
+  Buffer.from("89504e470d0a1a0a", "hex").copy(png);
+  png.write("IHDR", 12);
+  png.writeUInt32BE(clip.width, 16);
+  png.writeUInt32BE(clip.height, 20);
+  const witness = {
+    viewport: 320,
+    left: 16,
+    right: 304,
+    documentWidth: 320,
+    rows,
+    capture: { file, sha256: sha256(png), clip },
+  };
+  assert.equal(validCentralP27(witness), true);
+  const rendered = {
+    locale: "vi",
+    shellLocale: "en",
+    previewScope: { overview: { status: "published" } },
+    preview320: { centralP27: witness },
+    browser: [],
+  };
+  const manifest = {
+    units: [
+      {
+        key: "foundation-f02-test-levels:vi",
+        mode: "lesson",
+        rendered: [rendered],
+      },
+    ],
+  };
+  assert.equal(
+    verifyEvidenceFiles(manifest, () => png).verifiedFiles[file],
+    sha256(png),
+  );
+  for (const change of [
+    (w) => (w.rows[0][0].words[0].fragments = 2),
+    (w) => (w.rows[1][1].scrollWidth = 200),
+    (w) => (w.rows[2][0].words[0].contained = false),
+    (w) => (w.rows[2][0].text = "wrong row"),
+    (w) => (w.right = 330),
+    (w) => (w.capture.clip.width = 287),
+    (w) => (w.capture.file = "wrong.png"),
+  ]) {
+    const copy = structuredClone(manifest);
+    change(copy.units[0].rendered[0].preview320.centralP27);
+    assert.equal(
+      verifyEvidenceFiles(copy, () => png).verifiedFiles[file],
+      undefined,
+    );
+  }
+  const wrong = Buffer.from(png);
+  wrong.writeUInt32BE(clip.height - 1, 20);
+  const copy = structuredClone(manifest);
+  copy.units[0].rendered[0].preview320.centralP27.capture.sha256 =
+    sha256(wrong);
+  assert.equal(
+    verifyEvidenceFiles(copy, () => wrong).verifiedFiles[file],
+    undefined,
   );
 });

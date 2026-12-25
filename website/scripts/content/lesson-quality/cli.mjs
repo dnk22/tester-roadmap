@@ -15,8 +15,8 @@ import { publicReport } from "./report.mjs";
 import {
   changedRouteUnits,
   newDraftOverviews,
+  publishedF02Overviews,
   routePlanAt,
-  routesAt,
 } from "./routes.mjs";
 import { gitReader, productPaths, selectUnits } from "./scope.mjs";
 
@@ -64,13 +64,12 @@ try {
   const plan = routePlanAt(reader, candidate);
   const previous = routePlanAt(reader, base);
   const routes = plan.lessons;
-  const releaseRoutes = routesAt(reader, candidate, { includeDrafts: false });
+  const releasePlan = routePlanAt(reader, candidate, { includeDrafts: false });
+  const previousRelease = routePlanAt(reader, base, { includeDrafts: false });
+  const releaseRoutes = releasePlan.lessons;
   const changed = new Set([
     ...changedRouteUnits(previous.lessons, routes),
-    ...changedRouteUnits(
-      routesAt(reader, base, { includeDrafts: false }),
-      releaseRoutes,
-    ),
+    ...changedRouteUnits(previousRelease.lessons, releaseRoutes),
   ]);
   const units = selectUnits(reader, base, candidate, { routeChanges: changed });
   const dist = join(root, "website/dist");
@@ -120,6 +119,12 @@ try {
       ({ lesson }) => lesson.status === "published",
     );
     const draft = units.filter(({ lesson }) => lesson.status === "draft");
+    const publishedOverviews = publishedF02Overviews(
+      previousRelease,
+      releasePlan,
+      published,
+    );
+    report.overviews = [];
     if (published.length) {
       const release = await fixture.checkout("published");
       await cp(dist, join(release, "dist"), { recursive: true });
@@ -147,7 +152,13 @@ try {
         ),
       );
       report.units.push(...inspections);
-      await capture(preview.url, { units: inspections }, output);
+      await capture(
+        preview.url,
+        { units: inspections, overviews: report.overviews },
+        output,
+        publishedOverviews,
+        new Map(published.map(({ key, lesson }) => [key, lesson.body])),
+      );
     }
     if (draft.length) {
       // Only the isolated Draft capture sees the DEV-shaped graph, so its
@@ -168,33 +179,38 @@ try {
       );
       report.units.push(...inspections);
       const overviews = newDraftOverviews(previous, plan, draft);
-      const evidence = { units: inspections, overviews: [] };
-      report.overviews = evidence.overviews;
       await capture(
         preview.url,
-        evidence,
+        { units: inspections, overviews: report.overviews },
         output,
         overviews,
         new Map(draft.map(({ key, lesson }) => [key, lesson.body])),
       );
-      if (previewApplicable(draft))
-        try {
-          await captureQuizPreview({
-            root,
-            reader,
-            candidate,
-            normalDist: dist,
-            plan,
-            output,
-            report,
-          });
-        } catch {
-          // Quiz preview has its own exact-candidate result and must not turn
-          // a passing CP lesson check into a failure attributed to that gate.
-          report.quizPreview ??= { phase: "capture", captures: [] };
-          report.quizPreview.result = "FAIL";
-        }
     }
+    const quizMode = publishedOverviews.length
+      ? "published-refinement"
+      : previewApplicable(draft)
+        ? "draft"
+        : null;
+    if (quizMode)
+      try {
+        await captureQuizPreview({
+          root,
+          reader,
+          candidate,
+          base,
+          normalDist: dist,
+          plan: quizMode === "draft" ? plan : releasePlan,
+          output,
+          report,
+          sourceMode: quizMode,
+        });
+      } catch {
+        // Quiz preview has its own exact-candidate result and must not turn
+        // a passing CP lesson check into a failure attributed to that gate.
+        report.quizPreview ??= { phase: "capture", captures: [] };
+        report.quizPreview.result = "FAIL";
+      }
     const receipts = readReceipts(reader.records(base, candidate));
     const getArtifact = artifactReader(process.env.GITHUB_TOKEN);
     for (const unit of units) {
