@@ -222,3 +222,11 @@ Separate AR06 reviews before CP05; .04–.06 await their CP03B independent resul
 Actual separate nonauthor `F03-CP03B-R0-AR06-B` **PASS .04–.06, 8/8 outcomes**, exact 49,212B/149L storyboard `0e397fd890ad13258579b197f9468a871c2bb30d5517977bb610d9a40a7a3e35`, CP03A R1 / CP02 B R0 / C R1 rehashed. Weighted (25/25/20/10/15/5) .04 25/25/20/10/14.5/5=99.5; .05/.06 all 100. No material findings. .04 L19–59 five evidence-bearing directed activities incl unresolved return, six roles and separate authority, choice missing decision/edit/verification; nonblocking L24 shorten arrow to “Đã chốt hướng, giao sửa” rather than imply actual correction already exists before node 5; CP04/05 retain wording/alt. .05 L64–90 four defining types, technical quality purpose, four contexts + changed constraint with two defensible routes and precise feedback, no rank. .06 L94–136 nine factors, reported vs actual evidence aligned before action, exact open/partial/inclusive/one linked finding, distinct F04 scope/open action, no runtime/release. All 8 probes and reserve checks observed, no teaching leakage. CP-QG01–04/06 design/07 expert scope only, no actual CP06/render/CP08/CI. Manual pinned graph + Quick Guide, official CTFL §§3.2.2–5 and IREB v3.3.0 §§3.8/4.4, exact current claim/blueprint, distinct nonauthor read-only no remote/Hosted. Requested Sol Ultra telemetry UNKNOWN.
 
 **CP-03B independent PASS all six lessons, 17/17 outcomes** on exact A/B R0 artifact hashes. CP04 B eligible; A already in progress. No actual component/render/PDF/CI/CP08 gate claimed.
+
+
+### CP-04 R0 actual author wave B
+
+Actual separate AR03 workers launched 2026-12-25 ICT after CP03B B independent PASS at exact checkpoint `2b8cb41d5d9e18171ce445a858ff9528d15563a6`, same pinned CP04 rubric, verified B R0/C R1 and CP03A/CP03B B. Disjoint draft/standalone Markdown files, no repo or remote product writes; no new shared contracts. Requested Sol Ultra actual UNKNOWN. Peak CP04 author concurrency observed 4 launches.
+- `F03-CP04-R0-AR03-B1` / `f03_cp04_ar03_b1` .04/.05 four files, actual start confirmed. 
+- `F03-CP04-R0-AR03-B2` / `f03_cp04_ar03_b2` .06 two files, actual launch returned.
+Independent expert review per actual artifact after producer return; CP05/06/07 and QP/PP remain gated.
