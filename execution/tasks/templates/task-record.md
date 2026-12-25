@@ -27,7 +27,7 @@ Record inline or reference one accessible pinned existing evidence record using 
 - **Assignment Log:** chronological dispatch/return/checkpoints, responsibility, authorized scope and exact input, output/candidate, actual tools/evidence, findings/fixes/retest, actual observed times or UNKNOWN.
 - **Role Compliance:** per-assignment profile and actual actions/artifacts versus responsibility/permissions; Mít orchestration/authorized mechanical operations only.
 - **Workflow Compliance:** applicable process nodes, dependencies, actual gate results and evidence; justified N/A.
-- **Independence Audit:** producer/QA/reviewer IDs, actual isolation and upstream authorship, frozen baseline/candidate, decisions and evidence.
+- **Independence Audit:** producer/QA/reviewer IDs, actual assignments/context limitations and upstream authorship, pinned criteria/candidate, decisions and evidence.
 - **Deviations:** missing/failed/unknown/stale evidence, violations, impact, correction, authorized exception and remaining gates.
 - **Final audit receipt:** independent AR-08 assignment, reviewed candidate and report snapshot, observed verdict/evidence and unresolved limits. Append receipt after independent audit; no recursive audit.
 

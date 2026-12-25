@@ -28,4 +28,4 @@ Intake pins complete per-lesson curriculum briefs. CP-03 storyboards understandi
 | Screenshot without context | Annotate exact input, action and observed result |
 | Reveal repeating prose | Predict a result, reveal evidence and reasoning |
 
-Cut duplication, not depth. Check desktop layout/mobile readability; density and repetition trigger review, not quotas. CP-08: AR-06 freezes probes, verifies render support and facts independently. Mít launches Fresh-context Learner (`fork_turns=none`) with render/probes only; AR-06 compares. Strict isolation suspended. Missing expert evidence/material gaps block.
+Cut duplication, not depth. Check desktop layout/mobile readability; density and repetition trigger review, not quotas. Expert reviews use pinned criteria, actual non-author evidence; no blind context or repeated baseline lock. CP-08: AR-06 freezes probes/key before learner dispatch, verifies render support and facts independently. Mít launches Fresh-context Learner (`fork_turns=none`) with render/probes only; AR-06 compares. Strict isolation suspended. Missing expert evidence/material gaps block.

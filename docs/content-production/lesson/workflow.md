@@ -77,7 +77,7 @@ Applicable standard: [lesson-presentation-standard.md](presentation.md).
 
 ## CP-08 — Educational QA (AR-06)
 
-AR-06 locks probes/key before reviewing producer outputs; Mít assigns the Fresh-context Learner and returns the unedited response. AR-06 compares it, independently tests teaching sufficiency on exact render, checks sources, MDX, Summary/PDF and issues the verdict under [Educational QA](educational-qa.md). No AR-06 delegation or Mít substantive review. Missing independent expert evidence blocks progression.
+AR-06 locks probes/key before Fresh-context Learner dispatch; Mít assigns the Fresh-context Learner and returns the unedited response. AR-06 compares it, independently tests teaching sufficiency on exact render, checks sources, MDX, Summary/PDF and issues the verdict under [Educational QA](educational-qa.md). No AR-06 delegation or Mít substantive review. Missing independent expert evidence blocks progression.
 
 Applicable standard: [lesson-educational-qa.md](educational-qa.md).
 

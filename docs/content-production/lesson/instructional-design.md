@@ -74,7 +74,7 @@ Forms may complement each other or serve several KUs. If a diagram would materia
 
 ## Stage quality loop
 
-For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): AR-06 independently derives expected outcomes, prerequisites, causal model and learner probes before opening the designer's plan. Verify teaching progression, concept depth, useful worked examples, cross-lesson continuity, cognitive load and transfer. Reject superficial outlines or unexplained relationships before CP-04. No fixed heading or length quota.
+For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): AR-06 independently verifies the designer's actual plan against pinned outcomes, prerequisites, expected causal model and authoritative knowledge; check proposed probes, not criterion adaptation to the candidate. Verify teaching progression, concept depth, useful worked examples, cross-lesson continuity, cognitive load and transfer. Reject superficial outlines or unexplained relationships before CP-04. No fixed heading or length quota.
 
 ## Plan the learner experience — CP-QG01–04 / CP-QG07
 
