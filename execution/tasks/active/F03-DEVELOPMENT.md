@@ -188,3 +188,9 @@ Actual two distinct AR02 workers launched 2026-12-25 ICT after CP03A R1 both ind
 - `F03-CP03B-R0-AR02-A` / `f03_cp03b_ar02_a` .01–.03 nine outcomes; actual start acknowledged. 
 - `F03-CP03B-R0-AR02-B` / `f03_cp03b_ar02_b` .04–.06 eight outcomes; actual launch returned, receipt pending.
 Exact reviewed storyboards with semantic payload/placement/state/action/feedback/fallback/geometry and reserved-check separation require independent AR06 before CP04.
+
+
+### CP-03B R0 A producer and independent assignment
+
+- Actual `F03-CP03B-R0-AR02-A` COMPLETED, original storyboard A 50,102B/169 lines SHA256 `2a92341d5e4ed660432698d2b503ad0031e0d8462bc37c10c0bf9614f10bb060`, 9/9 outcome sections, 6/6 literal R0 rows, verified exact CP03A R1/A R1/B R0 inputs. .01 L15–64 parallel R04 static/45s hypothetical lanes, duplicate signal, aligned 2 vs3 declaration, three single decisions with 9 reasons, mandatory recognition incl verification/validation/property table. .02 L71–111 two committed decisions, common-x early/late bands KT overlap HT, value/risk/timing, 5/30 interpretations, conditional effects and doc/runtime separation. .03 L114–158 intact R01–R06 neutral meaningful anchors, after-action annotations/partial alternatives, one linked static contradiction vs downstream effect/runtime/precedence, draft then bad/good contrast. L160–169 narrow/theme/locale, keyboard/touch, no-JS, reset/reload, hydration ordinal options and exact guard prerequisites. Same gap decisions, no new code/API/engine/authoring or reserve reuse/hosted, pinned manual graph fallback; requested Sol Ultra, actual UNKNOWN.
+- Actual `F03-CP03B-R0-AR06-A` / `f03_cp03b_ar06_a` distinct nonauthor launched after producer return, exact artifact/research/design checkpoints, full CP03 rubric and hard gates for nine outcomes .01–.03, read-only. Pending independent result; no CP04 for these lessons yet. Requested Sol Ultra actual UNKNOWN.
