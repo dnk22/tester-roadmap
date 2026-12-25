@@ -27,6 +27,11 @@ import {
   seedCanonicalFixture,
 } from "../canonical-site/catalog.mjs";
 import { createStaticFixture } from "../staticBuildFixture.mjs";
+import {
+  assertDecisionOptionSpacing,
+  assertInteractiveActionSpacing,
+  assertInspectorRegionSpacing,
+} from "../learning/shared-interactive-spacing.mjs";
 import { readQuizPngAnchor } from "./quiz-preview-png.mjs";
 import {
   inspectorExample,
@@ -321,6 +326,77 @@ version: 1
     server = preview.server;
     const learnerBrowser = await chromium.launch();
     try {
+      for (const [width, colorScheme, prefix] of [
+        [1440, "light", ""],
+        [320, "dark", "/en"],
+      ]) {
+        const context = await learnerBrowser.newContext({
+          viewport: { width, height: 900 },
+          colorScheme,
+        });
+        try {
+          await isolate(context, preview.url);
+          const page = await context.newPage();
+          assert.equal(
+            (await page.goto(preview.url + prefix + draftLesson))?.status(),
+            200,
+          );
+          await page.evaluate(() => document.fonts.ready);
+          let wrapped = false;
+          for (const example of [scenarioExample, inspectorExample]) {
+            const label = `${example.engineKey} fixture, ${width}px, ${colorScheme}`;
+            const card = page
+              .locator(`#learning-interaction-${example.id}`)
+              .locator("..");
+            await card.scrollIntoViewIfNeeded();
+            const active = card.locator("[data-decision-active]");
+            const row = active.locator(".interactive-actions");
+            const layout = await assertInteractiveActionSpacing(row, label);
+            assert.ok(layout.buttons.length >= 2, label);
+            if (width === 1440) assert.equal(layout.rows, 1, label);
+            wrapped ||= layout.rows > 1;
+            if (example.engineKey === "scenario-choice")
+              await assertDecisionOptionSpacing(
+                active.locator(".decision-fieldset"),
+                label,
+              );
+            else await assertInspectorRegionSpacing(active, label);
+            if (width === 320 && example.engineKey === "artifact-inspector") {
+              // Stress the actual Inspector label in a narrower component container.
+              await row.evaluate(
+                (element) => (element.style.inlineSize = "9rem"),
+              );
+              const narrow = await assertInteractiveActionSpacing(
+                row,
+                label + " (constrained)",
+              );
+              assert.ok(
+                narrow.buttons.some(({ lines }) => lines > 1),
+                label,
+              );
+              assert.ok(narrow.rows > 1, label);
+              await active.getByRole("checkbox").first().press("Space");
+              await row
+                .locator('[data-decision-action="confirm"]')
+                .press("Enter");
+              await row.locator('[data-decision-action="next"]').press("Enter");
+              await assertDecisionOptionSpacing(
+                active.locator(".decision-fieldset"),
+                label + " status",
+              );
+            }
+          }
+          if (width === 320)
+            assert.ok(wrapped, "Mobile decisions wrap with gaps");
+          assert.ok(
+            await page.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth + 1,
+            ),
+          );
+        } finally {
+          await context.close();
+        }
+      }
       const [observed] = narrowPreview.rendered;
       const item = observed.interactions.find(
         ({ kind }) => kind === "ScenarioChoice",

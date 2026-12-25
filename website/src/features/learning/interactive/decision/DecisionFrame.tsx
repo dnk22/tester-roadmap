@@ -74,6 +74,8 @@ interface ActionsProps {
   nextLabel?: string;
   confirmLabel?: string;
   retryLabel?: string;
+  primaryConfirm?: boolean;
+  singleStep?: boolean;
   onConfirm: () => void;
   onRetry: () => void;
   onNext: () => void;
@@ -88,36 +90,50 @@ export function DecisionActions({
   nextLabel,
   confirmLabel,
   retryLabel,
+  primaryConfirm,
+  singleStep,
   onConfirm,
   onRetry,
   onNext,
   onReset,
 }: ActionsProps) {
+  const confirmEnabled = canConfirm && !committed;
+  const clearsSelection = singleStep && !committed;
+  const secondaryEnabled = clearsSelection ? canConfirm : committed;
   return (
     <div className="interactive-actions">
       <button
         type="button"
         data-decision-action="confirm"
-        className="tl-button outline tl-size-md"
-        aria-disabled={!canConfirm || committed}
+        className={
+          primaryConfirm && confirmEnabled
+            ? "tl-button tl-size-md"
+            : "tl-button outline tl-size-md"
+        }
+        aria-disabled={!confirmEnabled}
         onClick={() => {
-          if (canConfirm && !committed) onConfirm();
+          if (confirmEnabled) onConfirm();
         }}
       >
         {confirmLabel ?? t("learningDecisionConfirm", locale)}
       </button>
       <button
         type="button"
-        data-decision-action="retry"
+        data-decision-action={clearsSelection ? "reset" : "retry"}
         className="tl-button outline tl-size-md"
-        aria-disabled={!committed}
+        aria-disabled={!secondaryEnabled}
         onClick={() => {
-          if (committed) onRetry();
+          if (secondaryEnabled) {
+            if (clearsSelection) onReset();
+            else onRetry();
+          }
         }}
       >
-        {retryLabel ?? t("learningDecisionRetry", locale)}
+        {clearsSelection
+          ? t("learningDecisionClearSelection", locale)
+          : (retryLabel ?? t("learningDecisionRetry", locale))}
       </button>
-      {canAdvance && (
+      {!singleStep && canAdvance && (
         <button
           type="button"
           data-decision-action="next"
@@ -130,14 +146,16 @@ export function DecisionActions({
           {nextLabel ?? t("learningNextStep", locale)}
         </button>
       )}
-      <button
-        type="button"
-        data-decision-action="reset"
-        className="tl-button outline tl-size-md"
-        onClick={onReset}
-      >
-        {t("learningDecisionReset", locale)}
-      </button>
+      {!singleStep && (
+        <button
+          type="button"
+          data-decision-action="reset"
+          className="tl-button outline tl-size-md"
+          onClick={onReset}
+        >
+          {t("learningDecisionReset", locale)}
+        </button>
+      )}
     </div>
   );
 }
@@ -145,19 +163,29 @@ export function DecisionActions({
 export function DecisionOptions({
   name,
   prompt,
+  promptRef,
   options,
   selected,
   onSelect,
 }: {
   name: string;
   prompt: string;
+  promptRef?: RefObject<HTMLSpanElement | null>;
   options: readonly { id: string; label: string }[];
   selected: string;
   onSelect: (id: string) => void;
 }) {
   return (
     <fieldset className="decision-fieldset">
-      <legend>{prompt}</legend>
+      <legend>
+        {promptRef ? (
+          <span ref={promptRef} tabIndex={-1} data-decision-prompt>
+            {prompt}
+          </span>
+        ) : (
+          prompt
+        )}
+      </legend>
       {options.map(({ id, label }) => (
         <label className="decision-option" key={id}>
           <input

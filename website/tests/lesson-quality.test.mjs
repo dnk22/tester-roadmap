@@ -1184,6 +1184,72 @@ test("native Markdown and MDX collect emitted image sources rather than comments
   );
 });
 
+test("a native picture selects the lesson on compact-only and wide-only asset edits", () => {
+  const directory = "website/src/content/docs/learn/diagrams/";
+  const compact = directory + "compact.svg";
+  const wide = directory + "wide.svg";
+  const imported = [
+    'import compact from "./diagrams/compact.svg?url&no-inline";',
+    'import wide from "./diagrams/wide.svg?url&no-inline";',
+  ].join("\n");
+  const sourceElement = '<source media="(min-width: 1344px)" srcSet={wide} />';
+  const picture = (element) =>
+    "<picture>" + element + '<img src={compact} alt="Diagram" /></picture>';
+  const select = (path, body, changed) => {
+    const base = { [path]: source(body), [compact]: "old", [wide]: "old" };
+    return selectUnits(
+      readFrom(base, { ...base, [changed]: "updated" }),
+      "old",
+      "new",
+    ).map(({ key, mode }) => [key, mode]);
+  };
+  const selected = [["stable:vi", "lesson"]];
+  const actual =
+    imported + "\n\n<Figure>\n" + picture(sourceElement) + "\n</Figure>";
+  for (const changed of [compact, wide])
+    assert.deepEqual(select(lessonPath, actual, changed), selected);
+
+  const html = [
+    "<picture>",
+    '<source srcset="diagrams/wide.svg">',
+    '<img src="diagrams/compact.svg" alt="Diagram">',
+    "</picture>",
+  ].join("\n");
+  assert.deepEqual(
+    select(lessonPath.replace(".mdx", ".md"), html, wide),
+    selected,
+  );
+  assert.deepEqual(
+    select(
+      lessonPath,
+      picture('<source srcset="./diagrams/wide.svg" />'),
+      wide,
+    ),
+    selected,
+  );
+
+  const tick = String.fromCharCode(96);
+  for (const body of [
+    imported + "\n\n" + picture(""),
+    imported + "\n\n{/* " + picture(sourceElement) + " */}",
+    imported + "\n\n" + tick + picture(sourceElement) + tick,
+    imported +
+      "\n\n" +
+      tick.repeat(3) +
+      "mdx\n" +
+      picture(sourceElement) +
+      "\n" +
+      tick.repeat(3),
+    imported + "\n\n<video>" + sourceElement + "</video>",
+    '<picture><source srcset="./diagrams/unrelated.svg" /><img src={compact} alt="Diagram" /></picture>',
+  ])
+    assert.deepEqual(select(lessonPath, body, wide), []);
+  assert.deepEqual(
+    select(lessonPath.replace(".mdx", ".md"), "<!-- " + html + " -->", wide),
+    [],
+  );
+});
+
 test("new Draft Overview supplement selects both shells without reopening older or published modules", () => {
   const selected = {
     key: "new:vi",

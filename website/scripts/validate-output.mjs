@@ -22,6 +22,11 @@ function readHtml(html) {
           : undefined;
     const url = attribute && attributes.get(attribute);
     if (url) links.push({ attribute, url });
+    if (node.tagName === "source" && node.parentNode?.tagName === "picture") {
+      const srcSet = attributes.get("srcset")?.trim();
+      if (srcSet && !/[\s,]/u.test(srcSet))
+        links.push({ attribute: "srcset", url: srcSet });
+    }
     node.childNodes?.forEach(visit);
   }
   visit(parse(html));

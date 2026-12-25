@@ -13,7 +13,9 @@ import {
   useDecisionSession,
   type DecisionFocus,
 } from "../decision/useDecisionSession.ts";
+import { splitEvidenceText } from "./evidenceExcerpts.ts";
 import { inspectionFeedback, statusFeedback } from "./inspectorFeedback.ts";
+import "./evidence-excerpts.css";
 
 type Step = ArtifactInspectorConfig["steps"][number];
 type Pair = NonNullable<Extract<Step, { mode: "inspect" }>["pairs"]>[number];
@@ -28,12 +30,16 @@ function EvidenceColumns({
   locale,
   selected,
   toggle,
+  excerptIdPrefix,
+  confirmed = false,
   staticAnchors = false,
   activeFeedback,
 }: {
   step: Step;
   locale: Locale;
   staticAnchors?: boolean;
+  excerptIdPrefix?: string;
+  confirmed?: boolean;
   activeFeedback?: ReadonlySet<string>;
   selected?: readonly string[];
   toggle?: (id: string) => void;
@@ -45,59 +51,91 @@ function EvidenceColumns({
           <p>
             <strong>{label}</strong>
           </p>
-          {clauses.map(({ id, label, text, regions }) => (
-            <div className="decision-clause" key={id}>
-              <p>
-                <strong>{label}</strong>
-              </p>
-              <p>{text}</p>
-              {staticAnchors && Boolean(regions?.length) && (
-                <ul>
-                  {regions?.map(({ id, label }) => (
-                    <li key={id}>{label}</li>
-                  ))}
-                </ul>
-              )}
-              {regions?.map((region) => {
-                const { id, label } = region;
-                const marked = selected?.includes(id) ?? false;
-                const reason =
-                  "feedback" in region ? region.feedback : undefined;
-                if (toggle)
-                  return (
-                    <div className="decision-region" key={id}>
-                      <label className="decision-option">
-                        <input
-                          type="checkbox"
-                          value={id}
-                          checked={marked}
-                          onChange={() => toggle(id)}
-                        />
-                        <span>
-                          {label}
-                          {marked && (
-                            <span aria-hidden="true" data-decision-selected>
-                              {" · "}
-                              {t("learningDecisionEvidenceSelected", locale)}
-                            </span>
-                          )}
-                        </span>
-                      </label>
-                      {activeFeedback?.has(id) && reason && (
-                        <p
-                          className="decision-region-feedback"
-                          data-decision-inline-feedback
-                          tabIndex={-1}
-                        >
-                          <DecisionReason>{reason}</DecisionReason>
-                        </p>
-                      )}
-                    </div>
-                  );
-                return null;
-              })}
-            </div>
-          ))}
+          {clauses.map(({ id, label, text, regions }) => {
+            const parts = splitEvidenceText(
+              text,
+              excerptIdPrefix ? regions : [],
+            );
+            const excerptIds = new Map<string, string[]>();
+            const originalText = parts.map(({ text, excerpt }) => {
+              if (
+                !excerptIdPrefix ||
+                !excerpt ||
+                !selected?.includes(excerpt.regionId)
+              )
+                return text;
+              const { regionId, ordinal } = excerpt;
+              const spanId = [excerptIdPrefix, regionId, ordinal].join(":");
+              const ids = excerptIds.get(regionId) ?? [];
+              ids.push(spanId);
+              excerptIds.set(regionId, ids);
+              return (
+                <span
+                  key={spanId}
+                  id={spanId}
+                  data-inspection-highlight={
+                    confirmed ? "confirmed" : "selected"
+                  }
+                >
+                  {text}
+                </span>
+              );
+            });
+
+            return (
+              <div className="decision-clause" key={id}>
+                <p>
+                  <strong>{label}</strong>
+                </p>
+                <p data-inspection-original>{originalText}</p>
+                {staticAnchors && Boolean(regions?.length) && (
+                  <ul>
+                    {regions?.map(({ id, label }) => (
+                      <li key={id}>{label}</li>
+                    ))}
+                  </ul>
+                )}
+                {toggle &&
+                  regions?.map((region) => {
+                    const { id, label } = region;
+                    const marked = selected?.includes(id) ?? false;
+                    const reason =
+                      "feedback" in region ? region.feedback : undefined;
+                    return (
+                      <div className="decision-region" key={id}>
+                        <label className="decision-option">
+                          <input
+                            type="checkbox"
+                            value={id}
+                            checked={marked}
+                            aria-describedby={excerptIds.get(id)?.join(" ")}
+                            onChange={() => toggle(id)}
+                          />
+                          <span>
+                            {label}
+                            {marked && (
+                              <span aria-hidden="true" data-decision-selected>
+                                {" · "}
+                                {t("learningDecisionEvidenceSelected", locale)}
+                              </span>
+                            )}
+                          </span>
+                        </label>
+                        {activeFeedback?.has(id) && reason && (
+                          <p
+                            className="decision-region-feedback"
+                            data-decision-inline-feedback
+                            tabIndex={-1}
+                          >
+                            <DecisionReason>{reason}</DecisionReason>
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+              </div>
+            );
+          })}
         </section>
       ))}
     </div>
@@ -168,12 +206,16 @@ function StaticInspectorStep({
               )),
             ),
           )}
-          {step.pairs?.map((pair) => (
+          {step.pairs?.map((pair, index) => (
             <DecisionSelfCheck
               key={pair.selections.join(":")}
-              label={pair.label}
-              evidence={pair.selections}
+              label={
+                t("learningDecisionComparePair", locale) + " " + (index + 1)
+              }
             >
+              <p data-decision-evidence={pair.selections.join(" ")}>
+                <strong>{pair.label}</strong>
+              </p>
               <PairFeedback pair={pair} />
             </DecisionSelfCheck>
           ))}
@@ -312,6 +354,8 @@ function ActiveInspection({
         locale={locale}
         selected={marks}
         toggle={toggle}
+        excerptIdPrefix={id + ":" + step.id + ":excerpt"}
+        confirmed={confirmed}
         activeFeedback={new Set(inline.map(({ id }) => id))}
       />
       {step.mode === "status" && (

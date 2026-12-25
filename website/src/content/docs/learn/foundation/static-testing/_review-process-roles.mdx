@@ -30,6 +30,7 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
 import reviewProcessEvidenceFlow from "../../../../../assets/learning/foundation/f03/review-process-evidence-flow.svg?url&no-inline";
+import reviewProcessEvidenceFlowWide from "../../../../../assets/learning/foundation/f03/review-process-evidence-flow-wide.svg?url&no-inline";
 
 <LearningBlock kind="objectives" locale="vi" id="f03-04-objectives">
 
@@ -51,17 +52,26 @@ Hai người đọc cùng một yêu cầu về đăng nhập. Một người th
 
 ## Từ phạm vi đến bản sửa có thể kiểm lại
 
-**Review (rà soát)** là xem xét một sản phẩm công việc, chẳng hạn đặc tả yêu cầu, để nhận ra vấn đề và giúp cải thiện nó. Với R05/R06, điều quan trọng không phải lịch họp, mà là **đầu ra đủ để người kế tiếp làm việc**. Nhìn đường đi trong hình, đặc biệt là nhánh quay lại phân tích: câu hỏi chưa có người xác nhận không tự trở thành quyết định.
+**Review (rà soát)** là xem xét một sản phẩm công việc, chẳng hạn đặc tả yêu cầu, để nhận ra vấn đề và giúp cải thiện nó. Với R05/R06, điều quan trọng không phải lịch họp, mà là **đầu ra đủ để người kế tiếp làm việc**.
 
-<Figure
-  caption="Đọc theo mũi tên để thấy mỗi chặng bàn giao gì và khi nào phải quay lại phân tích."
-  image={{
-    src: reviewProcessEvidenceFlow,
-    width: 480,
-    height: 744,
-    alt: "Luồng từ lập kế hoạch, khởi động và rà soát cá nhân tới trao đổi, phân tích cặp R05/R06. Nếu chưa có quyết định, hỏi người có thẩm quyền rồi quay lại phân tích khi có trả lời. Đã chốt hướng thì giao sửa, đối chiếu bản sửa và báo cáo.",
-  }}
-/>
+<Figure caption="Theo dõi đầu ra; kết thúc trao đổi không thay cho một quyết định.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={reviewProcessEvidenceFlowWide}
+      width={864}
+      height={390}
+    />
+    <img
+      src={reviewProcessEvidenceFlow}
+      width={480}
+      height={744}
+      alt="Luồng từ lập kế hoạch, khởi động và rà soát cá nhân tới trao đổi, phân tích cặp R05/R06. Nếu chưa có quyết định, hỏi người có thẩm quyền rồi quay lại phân tích khi có trả lời. Đã chốt hướng thì giao sửa, đối chiếu bản sửa và báo cáo."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
 ### Chuẩn bị đúng việc, đúng bản
 

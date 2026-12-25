@@ -13,6 +13,7 @@ import {
   useDecisionSession,
   type DecisionFocus,
 } from "../decision/useDecisionSession.ts";
+import "./scenario-choice.css";
 
 type Step = ScenarioChoiceConfig["steps"][number];
 
@@ -60,17 +61,21 @@ function ActiveChoice({
   const [selected, setSelected] = useState("");
   const [committed, setCommitted] = useState("");
   const response = step.options.find(({ id }) => id === committed);
+  const singleStep = count === 1;
   return (
     <div data-decision-active data-decision-step={step.id}>
-      <p className="interactive-caption">
-        <span ref={promptRef} tabIndex={-1}>
-          {t("learningStep", locale)} {position + 1}/{count}
-        </span>
-      </p>
+      {!singleStep && (
+        <p className="interactive-caption">
+          <span ref={promptRef} tabIndex={-1}>
+            {t("learningStep", locale)} {position + 1}/{count}
+          </span>
+        </p>
+      )}
       <ScenarioContext step={step} />
       <DecisionOptions
         name={id}
         prompt={step.prompt}
+        promptRef={singleStep ? promptRef : undefined}
         options={step.options}
         selected={selected}
         onSelect={(option) => {
@@ -94,6 +99,8 @@ function ActiveChoice({
       </div>
       <DecisionActions
         locale={locale}
+        primaryConfirm
+        singleStep={singleStep}
         canConfirm={selected !== ""}
         committed={!!response}
         canAdvance={position + 1 < count}

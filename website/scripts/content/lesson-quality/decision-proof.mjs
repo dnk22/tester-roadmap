@@ -9,6 +9,10 @@ const button = (active, action) =>
   active.locator('button[data-decision-action="' + action + '"]');
 const control = (active, type, value) =>
   active.locator('input[type="' + type + '"][value="' + value + '"]');
+const focusedPrompt = (active) =>
+  active.locator(
+    ":is([data-decision-prompt], .interactive-caption [tabindex]):focus",
+  );
 
 async function use(locator, mobile, key = "Space") {
   if (mobile) await locator.tap();
@@ -30,6 +34,44 @@ async function noAnswer(root) {
     await root.locator("[data-decision-inline-feedback]").count(),
     0,
   );
+  await checkExcerptLinks(root, "selected");
+}
+
+async function checkExcerptLinks(root, state) {
+  assert.deepEqual(
+    await root
+      .evaluate((node, state) => {
+        const checks = Array.from(
+          node.querySelectorAll('input[type="checkbox"]'),
+        );
+        const linked = checks.flatMap((input) =>
+          (input.getAttribute("aria-describedby") ?? "")
+            .split(" ")
+            .filter(Boolean)
+            .map((id) => ({ id, checked: input.checked })),
+        );
+        const highlights = Array.from(
+          node.querySelectorAll("[data-inspection-highlight]"),
+        );
+        return {
+          linked: linked.map(({ id }) => id).sort(),
+          highlighted: highlights.map(({ id }) => id).sort(),
+          anyUnchecked: linked.some(({ checked }) => !checked),
+          anyWrongState: highlights.some(
+            (part) => part.dataset.inspectionHighlight !== state,
+          ),
+          anyOutsideOriginal: highlights.some(
+            (part) => !part.closest("[data-inspection-original]"),
+          ),
+        };
+      }, state)
+      .then(({ linked, highlighted, ...mismatches }) => [
+        linked.join(" ") === highlighted.join(" "),
+        Object.values(mismatches).some(Boolean),
+      ]),
+    [true, false],
+    "Evidence styles/links aren't limited to the exact selected, inline excerpts.",
+  );
 }
 
 async function visibleReasons(container) {
@@ -49,6 +91,7 @@ async function visibleReasons(container) {
 }
 
 async function feedback(root) {
+  await checkExcerptLinks(root, "confirmed");
   const reasons = await visibleReasons(root);
   assert.ok(await root.getByRole("status").last().isVisible());
   return reasons.join("\n");
@@ -86,7 +129,12 @@ async function checkStatic(step, index, stem) {
   assert.ok(await step.locator("[data-decision-context]").isVisible());
   const expected = [];
   for (const choice of await checks.all()) {
-    const selections = await choice.getAttribute("data-decision-evidence");
+    const inlineEvidence = choice.locator("[data-decision-evidence]");
+    const selections =
+      (await choice.getAttribute("data-decision-evidence")) ??
+      ((await inlineEvidence.count())
+        ? await inlineEvidence.getAttribute("data-decision-evidence")
+        : null);
     if (selections) {
       const ids = selections.split(" ");
       assert.ok(ids.every((id) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(id)));
@@ -149,10 +197,12 @@ export async function verifyDecision(item, card, fallback, { stem, mobile }) {
   await hydrated.or(activation).waitFor();
   if (await activation.isVisible()) {
     await use(activation, mobile, "Enter");
-    await hydrated.locator(".interactive-caption [tabindex]:focus").waitFor();
+    await focusedPrompt(hydrated).waitFor();
   }
   await checkDecisionDefault(card, item.stepIds[0]);
   let active;
+  const singleChoice =
+    item.kind === "ScenarioChoice" && item.stepIds.length === 1;
   const staticSteps = fallback.locator("[data-decision-static-step]");
   const sameOrdinals =
     (await card.locator("details").count()) ===
@@ -178,6 +228,34 @@ export async function verifyDecision(item, card, fallback, { stem, mobile }) {
       : null;
     const radios = active.getByRole("radio");
     const checks = active.getByRole("checkbox");
+    if (singleChoice) {
+      assert.equal(await active.locator(".interactive-caption").count(), 0);
+      assert.equal(
+        await active
+          .locator("legend [data-decision-prompt][tabindex='-1']")
+          .count(),
+        1,
+      );
+      assert.equal(
+        await active.locator("button[data-decision-action]").count(),
+        2,
+      );
+      const clear = button(active, "reset");
+      assert.equal(await button(active, "retry").count(), 0);
+      assert.equal(await clear.getAttribute("aria-disabled"), "true");
+      const confirm = button(active, "confirm");
+      await use(confirm, false, "Enter");
+      await noAnswer(active);
+      await use(clear, false, "Space");
+      await checkDecisionDefault(card, id);
+      await use(radios.first(), mobile);
+      assert.equal(await clear.getAttribute("aria-disabled"), "false");
+      assert.equal(await confirm.getAttribute("aria-disabled"), "false");
+      await noAnswer(active);
+      await use(clear, mobile, "Enter");
+      active = await checkDecisionDefault(card, id);
+      await focusedPrompt(active).waitFor();
+    }
     let comparisonProof;
     let alternativeProof;
     let observations;
@@ -189,6 +267,17 @@ export async function verifyDecision(item, card, fallback, { stem, mobile }) {
         await noAnswer(active);
         await use(button(active, "confirm"), mobile, "Enter");
         result.push(await feedback(active));
+        if (singleChoice) {
+          assert.equal(await button(active, "reset").count(), 0);
+          assert.equal(
+            await button(active, "retry").getAttribute("aria-disabled"),
+            "false",
+          );
+          assert.equal(
+            await active.locator("button[data-decision-action]").count(),
+            2,
+          );
+        }
       }
       assert.ok(
         new Set(result).size === result.length && result.length >= 2,
@@ -333,7 +422,7 @@ export async function verifyDecision(item, card, fallback, { stem, mobile }) {
     }
     if (index < item.stepIds.length - 1) {
       await use(button(active, "next"), mobile, "Enter");
-      await active.locator(".interactive-caption [tabindex]:focus").waitFor();
+      await focusedPrompt(active).waitFor();
     }
     steps.push({
       id,
@@ -345,8 +434,20 @@ export async function verifyDecision(item, card, fallback, { stem, mobile }) {
       ...(alternativeProof ? { alternative: alternativeProof } : {}),
     });
   }
-  await use(button(active, "reset"), mobile, "Enter");
-  active = await checkDecisionDefault(card, item.stepIds[0]);
-  await active.locator(".interactive-caption [tabindex]:focus").waitFor();
+  if (singleChoice) {
+    await use(button(active, "retry"), mobile, "Enter");
+    active = await checkDecisionDefault(card, item.stepIds[0]);
+    const first = active.getByRole("radio").first();
+    await first.and(active.locator("input:focus")).waitFor();
+    assert.equal(await first.isChecked(), false);
+    assert.equal(
+      await button(active, "reset").getAttribute("aria-disabled"),
+      "true",
+    );
+  } else {
+    await use(button(active, "reset"), mobile, "Enter");
+    active = await checkDecisionDefault(card, item.stepIds[0]);
+    await focusedPrompt(active).waitFor();
+  }
   return { initial: item.stepIds[0], capture: steps[0]?.feedback, steps };
 }

@@ -589,6 +589,7 @@ export const messages = {
   ],
   learningDecisionConfirm: ["Xác nhận", "Confirm"],
   learningDecisionRetry: ["Thử lại", "Try again"],
+  learningDecisionClearSelection: ["Bỏ chọn", "Clear selection"],
   learningDecisionInspectConfirm: [
     "Xem nhận xét cho đoạn đã chọn",
     "Compare the selected excerpts",
@@ -643,6 +644,10 @@ export const messages = {
   learningDecisionEvidenceLimit: [
     "Bỏ chọn một đoạn trước khi chọn đoạn khác.",
     "Deselect an excerpt before selecting another.",
+  ],
+  learningDecisionComparePair: [
+    "Tự đối chiếu cặp đoạn",
+    "Compare excerpt pair",
   ],
   learningDecisionCompareOther: [
     "Tự đối chiếu hai đoạn khác",

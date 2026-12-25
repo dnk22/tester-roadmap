@@ -32,6 +32,7 @@ import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 import r04FeedbackTimelines from "../../../../../assets/learning/foundation/f03/r04-feedback-timelines.svg?url&no-inline";
+import r04FeedbackTimelinesWide from "../../../../../assets/learning/foundation/f03/r04-feedback-timelines-wide.svg?url&no-inline";
 
 R04 của bản nháp R0 ở dự án A vẫn ghi: “Khi yêu cầu khôi phục mật khẩu, người dùng nhận được email nhanh chóng.” Trong tình huống giả lập này, một người đọc hiểu là **5 giây**, người khác hiểu là **30 giây**. Đó là hai cách hiểu, không phải hai kết quả đo hay hai ngưỡng đã được chốt.
 
@@ -103,17 +104,24 @@ Phản hồi như vậy cho đội lý do để ưu tiên: gỡ bất định c�
 
 Ở đây, “sớm” nghĩa là trước khi **giả định cụ thể** được dùng trong một quyết định phụ thuộc. Nó không có nghĩa mọi việc lập trình phải chưa bắt đầu. Người chuẩn bị kiểm thử có thể đọc yêu cầu và ghi câu hỏi lúc thiết kế đang diễn ra, rồi tiếp tục trong khi một phần phần mềm đang được hiện thực.
 
-<Figure
-  caption={
-    "Giả định được phát hiện ở hai thời điểm khác nhau, khi thiết kế, hiện thực và chuẩn bị kiểm thử đang có thể chồng lấn."
-  }
-  image={{
-    src: r04FeedbackTimelines,
-    width: 480,
-    height: 815,
-    alt: "Cả hai tiến độ của cùng R04 đều có chuẩn bị kiểm thử chồng lên hiện thực. Dấu phát hiện sớm nối tới đầu mối làm rõ trước khi chốt theo giả định. Dấu phát hiện muộn cũng nối tới đầu mối; đường nét đứt gợi lần theo mốc thiết kế, kỳ vọng thời gian trong chuẩn bị kiểm thử và phần hiện thực nếu đã dùng giả định.",
-  }}
-/>
+<Figure caption="So vị trí phát hiện với thời điểm chốt theo giả định, không so thời lượng.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={r04FeedbackTimelinesWide}
+      width={864}
+      height={548}
+    />
+    <img
+      src={r04FeedbackTimelines}
+      width={480}
+      height={815}
+      alt="Cả hai tiến độ của cùng R04 đều có chuẩn bị kiểm thử chồng lên hiện thực. Dấu phát hiện sớm nối tới đầu mối làm rõ trước khi chốt theo giả định. Dấu phát hiện muộn cũng nối tới đầu mối; đường nét đứt gợi lần theo mốc thiết kế, kỳ vọng thời gian trong chuẩn bị kiểm thử và phần hiện thực nếu đã dùng giả định."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
 YC: yêu cầu · TK: thiết kế · HT: hiện thực · KT: chuẩn bị kiểm thử. Chấm tròn: điểm phát hiện. Mũi tên: phản hồi tới đầu mối. Hình thoi nét đứt: chỉ xét nếu đã dùng giả định.
 

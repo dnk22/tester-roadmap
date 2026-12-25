@@ -164,11 +164,24 @@ function inventory(reader, ref) {
   return { lessons, summaries };
 }
 
+function addPictureSource(urls, value) {
+  const src = value?.trim();
+  if (src && !/[\s,]/u.test(src)) urls.add(src);
+}
+
 function htmlImageSources(value, urls) {
   function visit(node) {
     if (node.tagName === "img") {
       const src = node.attrs?.find(({ name }) => name === "src")?.value;
       if (src) urls.add(src);
+    } else if (
+      node.tagName === "source" &&
+      node.parentNode?.tagName === "picture"
+    ) {
+      addPictureSource(
+        urls,
+        node.attrs?.find(({ name }) => name === "srcset")?.value,
+      );
     }
     node.childNodes?.forEach(visit);
   }
@@ -224,14 +237,14 @@ function authoredAssetSources(lesson) {
   const imports = new Map();
   const imageLabels = new Set();
   const elements = [];
-  function visit(node) {
+  function visit(node, parent) {
     if (node.type === "image") urls.add(node.url);
     if (node.type === "imageReference") imageLabels.add(node.identifier);
     if (node.type === "definition" && !definitions.has(node.identifier))
       definitions.set(node.identifier, node.url);
     if (node.type === "html") htmlImageSources(node.value, urls);
     if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement")
-      elements.push(node);
+      elements.push({ element: node, parent });
     if (node.type === "mdxjsEsm") {
       for (const declaration of node.data.estree.body) {
         if (declaration.type !== "ImportDeclaration") continue;
@@ -240,7 +253,7 @@ function authoredAssetSources(lesson) {
       }
     }
     // Comments and fenced/inline examples are not rendered children.
-    node.children?.forEach(visit);
+    node.children?.forEach((child) => visit(child, node));
   }
   const parser = lesson.path.endsWith(".mdx") ? mdx : markdown;
   try {
@@ -253,7 +266,13 @@ function authoredAssetSources(lesson) {
   }
   for (const label of imageLabels)
     if (definitions.has(label)) urls.add(definitions.get(label));
-  for (const element of elements) {
+  for (const { element, parent } of elements) {
+    if (element.name === "source" && parent?.name === "picture") {
+      const srcSet =
+        jsxAttribute(element, "srcSet") ?? jsxAttribute(element, "srcset");
+      addPictureSource(urls, assetSource(srcSet, imports));
+      continue;
+    }
     let expression;
     if (element.name === "Figure")
       expression = objectProperty(jsxAttribute(element, "image"), "src");

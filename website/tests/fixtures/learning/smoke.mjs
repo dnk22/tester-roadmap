@@ -66,19 +66,35 @@ async function assertDecisionGallery(page, theme, touch) {
     await radio.getAttribute("name"),
     await other.getAttribute("name"),
   );
+  const confirm = second.getByRole("button", { name: "Confirm", exact: true });
+  const clear = second.getByRole("button", {
+    name: "Clear selection",
+    exact: true,
+  });
+  const retry = second.getByRole("button", { name: "Try again", exact: true });
+  const checked = second.getByRole("radio", { checked: true });
+  const status = second.getByRole("status");
+  assert.equal(await second.getByRole("button").count(), 2);
+  assert.equal(await confirm.isDisabled(), true);
+  assert.equal(await clear.isDisabled(), true);
   assert.equal(await other.isChecked(), false);
   await activate(other);
-  await activate(
-    second.getByRole("button", { name: "Confirm", exact: true }),
-    "Enter",
-  );
-  assert.match(await second.getByRole("status").innerText(), /A stated time/u);
+  assert.equal(await confirm.isEnabled(), true);
+  assert.equal(await clear.isEnabled(), true);
+  await activate(clear, "Enter");
+  await second.locator("legend [data-decision-prompt]:focus").waitFor();
+  assert.equal(await checked.count(), 0);
+  assert.equal(await status.innerText(), "");
+
+  await activate(other);
+  await activate(confirm, "Enter");
+  assert.match(await status.innerText(), /A stated time/u);
   assert.equal(await radio.isChecked(), true);
-  await activate(
-    second.getByRole("button", { name: "Reset", exact: true }),
-    "Enter",
-  );
-  assert.equal(await other.isChecked(), false);
+  assert.equal(await clear.count(), 0);
+  await activate(retry, "Enter");
+  await second.getByRole("radio").first().and(page.locator(":focus")).waitFor();
+  assert.equal(await checked.count(), 0);
+  assert.equal(await status.innerText(), "");
   assert.match(await first.getByRole("status").innerText(), /Giờ mở cụ thể/u);
   await hydrate(inspector);
   const [a, b, c] = await inspector.getByRole("checkbox").all();
