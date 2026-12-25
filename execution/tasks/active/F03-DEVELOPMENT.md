@@ -215,3 +215,10 @@ Actual separate AR03 children launched 2026-12-25 ICT after A-only CP03B indepen
 - `F03-CP04-R0-AR03-A1` / `f03_cp04_ar03_a1`, .01/.02, four files; actual start acknowledgment returned.
 - `F03-CP04-R0-AR03-A2` / `f03_cp04_ar03_a2`, .03, two files; actual launch returned.
 Separate AR06 reviews before CP05; .04–.06 await their CP03B independent result. No CP05/07, QP/PP or publication.
+
+
+### CP-03B R0 B independent PASS; complete storyboard gate
+
+Actual separate nonauthor `F03-CP03B-R0-AR06-B` **PASS .04–.06, 8/8 outcomes**, exact 49,212B/149L storyboard `0e397fd890ad13258579b197f9468a871c2bb30d5517977bb610d9a40a7a3e35`, CP03A R1 / CP02 B R0 / C R1 rehashed. Weighted (25/25/20/10/15/5) .04 25/25/20/10/14.5/5=99.5; .05/.06 all 100. No material findings. .04 L19–59 five evidence-bearing directed activities incl unresolved return, six roles and separate authority, choice missing decision/edit/verification; nonblocking L24 shorten arrow to “Đã chốt hướng, giao sửa” rather than imply actual correction already exists before node 5; CP04/05 retain wording/alt. .05 L64–90 four defining types, technical quality purpose, four contexts + changed constraint with two defensible routes and precise feedback, no rank. .06 L94–136 nine factors, reported vs actual evidence aligned before action, exact open/partial/inclusive/one linked finding, distinct F04 scope/open action, no runtime/release. All 8 probes and reserve checks observed, no teaching leakage. CP-QG01–04/06 design/07 expert scope only, no actual CP06/render/CP08/CI. Manual pinned graph + Quick Guide, official CTFL §§3.2.2–5 and IREB v3.3.0 §§3.8/4.4, exact current claim/blueprint, distinct nonauthor read-only no remote/Hosted. Requested Sol Ultra telemetry UNKNOWN.
+
+**CP-03B independent PASS all six lessons, 17/17 outcomes** on exact A/B R0 artifact hashes. CP04 B eligible; A already in progress. No actual component/render/PDF/CI/CP08 gate claimed.
