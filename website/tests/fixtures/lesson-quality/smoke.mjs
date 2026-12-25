@@ -2,6 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { chromium } from "playwright";
+import {
+  captureCentralP27,
+  isolate,
+  visibleLearnerText,
+} from "../../../scripts/content/lesson-quality/preview.mjs";
 import { verifyEvidenceFiles } from "../../../scripts/content/lesson-quality/artifact.mjs";
 import { evaluateUnit } from "../../../scripts/content/lesson-quality/evaluate.mjs";
 import { capture } from "../../../scripts/content/lesson-quality/browser.mjs";
@@ -17,6 +23,7 @@ import {
   seedCanonicalFixture,
 } from "../canonical-site/catalog.mjs";
 import { createStaticFixture } from "../staticBuildFixture.mjs";
+import { readQuizPngAnchor } from "./quiz-preview-png.mjs";
 
 const fixture = await createStaticFixture("cp-quality-journey");
 const draftOverview = "/learn/sample-topic/draft-preview/";
@@ -62,7 +69,7 @@ Một đơn đã bàn giao vừa đổi địa chỉ nhận. Hãy dự đoán n�
   );
   await writeFile(
     join(site, "public/cp-quality-figure.svg"),
-    '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100"><rect width="160" height="100" fill="#293972"/><circle cx="80" cy="50" r="24" fill="#facc15"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100"><rect width="160" height="100" fill="#293972"/><circle cx="80" cy="50" r="24" fill="#facc15"/><text x="8" y="20" fill="#fff">LABEL_VI</text><text x="8" y="40" visibility="hidden">SVG_SECRET</text></svg>',
   );
   const live = await body(
     islands,
@@ -174,7 +181,9 @@ status: draft
 <p>Yêu cầu bị từ chối.</p>
 </div></details>
 
-<details><summary>Xem cách đặt lại dữ liệu</summary><p>Tạo lượt khác với đúng một chỗ đã giữ trước khi thử.</p></details>`,
+<div aria-hidden="true" style="min-height:1000px"></div>
+
+<details><summary>Xem cách đặt lại dữ liệu</summary><div style="min-height:1100px"><p>Tạo lượt khác với đúng một chỗ đã giữ trước khi thử.</p></div><div style="height:28px;background:#11df8c;margin:0">Dấu cuối của fixture</div></details>`,
   );
   // A real canonical Summary exercises the existing lazy PDF download.
   for (const [unit, slug] of [
@@ -293,6 +302,118 @@ version: 1
   if (!process.argv.includes("--static-only")) {
     const preview = await fixture.openPreview(site);
     server = preview.server;
+    const learnerBrowser = await chromium.launch();
+    try {
+      const context = await learnerBrowser.newContext({
+        viewport: { width: 1440, height: 900 },
+      });
+      await isolate(context, preview.url);
+      const page = await context.newPage();
+      await page.goto(preview.url + "/");
+      await page.setContent(
+        `<article class="lesson-body learning-content" lang="vi">
+        <h2>BEGIN_HEADING</h2><p>VISIBLE_FIRST <strong>VISIBLE_INLINE</strong></p>
+        <ol start="3"><li>ORDER_A</li><li>ORDER_B</li></ol>
+        <table><thead><tr><th>HEADER_A</th><th>HEADER_B</th></tr></thead><tbody><tr><td>ROW_KEY</td><td>ROW_VALUE</td></tr></tbody></table>
+        <pre><code>CODE_FIRST
+  CODE_INDENTED</code></pre>
+        <figure><img width="160" height="100" alt="FIGURE_ALT" src="/cp-quality-figure.svg"><figcaption>FIGURE_CAPTION</figcaption></figure>
+        <p hidden>HIDDEN_SECRET</p><p inert>INERT_SECRET</p><p aria-hidden="true">ARIA_SECRET</p>
+        <p style="opacity:0">OPACITY_SECRET</p><p style="visibility:hidden">VISIBILITY_SECRET</p>
+        <template>TEMPLATE_SECRET</template><script type="application/json">SCRIPT_SECRET</script>
+        <details><summary>OUTER_PROMPT</summary><p>OUTER_FEEDBACK</p>
+          <details><summary>INNER_PROMPT</summary><p>INNER_FEEDBACK</p></details>
+        </details><details><summary>OTHER_PROMPT</summary><p>OTHER_FEEDBACK</p></details>
+        <p>END_VISIBLE</p></article>`,
+        { waitUntil: "load" },
+      );
+      const lesson = page.locator(".lesson-body");
+      const initial = await visibleLearnerText(lesson);
+      for (const text of [
+        "BEGIN_HEADING",
+        "VISIBLE_FIRST VISIBLE_INLINE",
+        "3. ORDER_A",
+        "4. ORDER_B",
+        "HEADER_A | HEADER_B",
+        "ROW_KEY | ROW_VALUE",
+        "CODE_FIRST\n  CODE_INDENTED",
+        "FIGURE_ALT",
+        "LABEL_VI",
+        "FIGURE_CAPTION",
+        "[Prompt 1] OUTER_PROMPT",
+        "[Prompt 3] OTHER_PROMPT",
+        "END_VISIBLE",
+      ])
+        assert.ok(initial.includes(text), text);
+      assert.ok(initial.indexOf("BEGIN_HEADING") < initial.indexOf("ROW_KEY"));
+      assert.ok(
+        initial.indexOf("FIGURE_ALT") < initial.indexOf("FIGURE_CAPTION"),
+      );
+      assert.doesNotMatch(
+        initial,
+        /SECRET|OUTER_FEEDBACK|INNER_PROMPT|INNER_FEEDBACK|OTHER_FEEDBACK/u,
+      );
+      const outer = lesson.locator("details").nth(0);
+      const inner = lesson.locator("details").nth(1);
+      await outer.locator(":scope > summary").click();
+      const opened = await visibleLearnerText(outer, true);
+      assert.ok(
+        opened.includes("OUTER_FEEDBACK") &&
+          opened.includes("[Prompt 2] INNER_PROMPT"),
+      );
+      assert.doesNotMatch(opened, /INNER_FEEDBACK|OTHER_PROMPT|OUTER_PROMPT/u);
+      await inner.locator(":scope > summary").click();
+      await assert.rejects(visibleLearnerText(inner, true), /ancestor order/u);
+      assert.equal(
+        await visibleLearnerText(inner, true, [0]),
+        "INNER_FEEDBACK",
+      );
+      await inner.locator(":scope > summary").click();
+      await outer.locator(":scope > summary").click();
+      assert.equal(await visibleLearnerText(lesson), initial);
+      await context.close();
+      for (const shell of ["vi", "en"]) {
+        const narrowContext = await learnerBrowser.newContext({
+          viewport: { width: 320, height: 844 },
+          colorScheme: "dark",
+        });
+        await isolate(narrowContext, preview.url);
+        const narrowPage = await narrowContext.newPage();
+        await narrowPage.goto(preview.url + "/");
+        await narrowPage.setContent(
+          `<html lang="${shell}"><body style="margin:0"><header class="shell-header" style="height:56px;position:sticky;top:0"></header><article class="lesson-body learning-content" lang="vi" style="margin:16px"><table style="width:100%;table-layout:fixed;font:14px sans-serif;border-collapse:collapse"><thead><tr><th>Câu hỏi cần trả lời</th><th>Căn cứ dùng để kết luận</th></tr></thead><tbody><tr><td>Lượt 1: Màn nhận hàng có hiển thị đúng phiếu, số lượng và số tiền không?</td><td>Đặc tả hiển thị của Shop và bản ghi thử đã biết</td></tr><tr><td>Lượt 2: Nhân viên có tìm và kiểm được phiếu khi làm việc tại quầy, không phải tra riêng hệ thống tài chính không?</td><td>Tiêu chí làm việc tại quầy đã thống nhất, thử trong điều kiện đại diện</td></tr></tbody></table><table><thead><tr><th>Mục đích</th><th>Ví dụ bằng chứng</th></tr></thead><tbody><tr><td>Other</td><td>Other evidence</td></tr></tbody></table></article></body></html>`,
+          { waitUntil: "load" },
+        );
+        const narrowBody = narrowPage.locator(".lesson-body");
+        const result = await captureCentralP27(
+          narrowPage,
+          narrowBody,
+          join(output, `synthetic-p27-${shell}.png`),
+        );
+        assert.equal(result.rows.length, 3);
+        assert.equal(result.capture.clip.width, 288);
+        await narrowPage
+          .getByRole("columnheader", {
+            name: "Câu hỏi cần trả lời",
+            exact: true,
+          })
+          .evaluate((el) => {
+            el.style.width = "18px";
+            el.style.wordBreak = "break-all";
+          });
+        await assert.rejects(
+          captureCentralP27(
+            narrowPage,
+            narrowBody,
+            join(output, `synthetic-p27-invalid-${shell}.png`),
+          ),
+          /not intact/u,
+        );
+        await narrowContext.close();
+      }
+    } finally {
+      await learnerBrowser.close();
+    }
     report.overviews = [];
     await capture(
       preview.url,
@@ -311,6 +432,7 @@ version: 1
         const prefix = shellLocale === "en" ? "/en" : "";
         return {
           id: "stable-draft-preview",
+          status: "draft",
           path: prefix + draftOverview,
           title: "Chương kiểm tra bản nháp",
           locale: "vi",
@@ -365,6 +487,30 @@ version: 1
         ],
       );
     }
+    for (const { browser } of narrowPreview.rendered)
+      for (const state of browser) {
+        assert.equal(state.outcome, "PASS", state.error);
+        const tall = state.interactions[1].capture;
+        assert.ok(
+          tall.clip.y > state.height && tall.clip.height > state.height,
+        );
+        const png = await readFile(join(output, tall.file));
+        const { width, height, pixels } = readQuizPngAnchor(png, {
+          x: Math.floor(tall.clip.width * 0.8),
+          y: tall.clip.height - 100,
+          width: 4,
+          height: 100,
+        });
+        assert.equal(width, tall.clip.width);
+        assert.equal(height, tall.clip.height);
+        let markerPixels = 0;
+        for (let index = 0; index < pixels.length; index += 4)
+          if (pixels.readUInt32BE(index) === 0x11df8cff) markerPixels++;
+        assert.ok(
+          markerPixels >= 64,
+          "The bottom marker must actually be painted in the captured disclosure.",
+        );
+      }
     assert.equal(report.overviews.length, 2);
     for (const { browser } of report.overviews) {
       assert.equal(browser.length, 2);

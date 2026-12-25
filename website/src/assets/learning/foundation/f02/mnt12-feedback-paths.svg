@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="210" viewBox="0 0 480 210" role="img" aria-labelledby="title description" xml:lang="vi">
+  <title id="title">Lịch sử M11 và cách chuẩn bị lần sửa</title>
+  <desc id="description">Cùng điểm xuất phát r0 chưa rõ. Lịch sử: M11 chạy, thấy E-17 có một thông báo trong ứng dụng và một thư thử, rồi hỏi quy tắc. Lần sửa: dùng ví dụ mute để hỏi và chốt r1, lập lượt kiểm, chờ bản phù hợp. Hàng dưới là kế hoạch, chưa có kết quả r1.</desc>
+  <g aria-hidden="true">
+    <rect x="1" y="1" width="478" height="208" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+    <rect x="25" y="53" width="444" height="75" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="25" y="132" width="444" height="74" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <path d="M240 38v7H13v106h18m-18-79h18M26 67l5 5-5 5m0 69 5 5-5 5" fill="none" stroke="#475569" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="160" y="8" width="160" height="32" rx="9" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+    <path d="M156 95h20m-6-5 6 5-6 5m144-5h22m-6-5 6 5-6 5M158 173h17m-6-5 6 5-6 5m147-5h21m-6-5 6 5-6 5" fill="none" stroke="#475569" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#0f172a">
+    <text x="240" y="32" text-anchor="middle" font-size="23" font-weight="700">r0 chưa rõ</text>
+    <g fill="#334155" font-size="20" font-weight="700">
+      <text x="39" y="77">Lịch sử</text>
+      <text x="39" y="156">Lần sửa</text>
+    </g>
+    <g text-anchor="middle" font-size="22">
+      <text x="92" y="103">M11 chạy</text>
+      <text x="248" y="101" font-weight="700">E-17</text>
+      <text x="397" y="103">Hỏi quy tắc</text>
+      <text x="92" y="179" font-size="21">Hỏi &amp; chốt r1</text>
+      <text x="248" y="180" font-size="21">Lập lượt kiểm</text>
+      <text x="397" y="172">Chờ bản</text>
+      <text x="397" y="194">phù hợp</text>
+    </g>
+    <g text-anchor="middle" fill="#334155" font-size="22">
+      <text x="248" y="119">1 app · 1 thư thử</text>
+      <text x="92" y="198">Ví dụ mute</text>
+    </g>
+  </g>
+</svg>

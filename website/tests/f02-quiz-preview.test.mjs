@@ -1,15 +1,20 @@
 import assert from "node:assert/strict";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { crc32, deflateSync } from "node:zlib";
 import { verifyQuizTopPng } from "./fixtures/lesson-quality/quiz-preview-png.mjs";
 import {
   finishQuizCapture,
+  prepareQuizPreview,
   quizScrollSettled,
   settledQuizNavigator,
   verifyQuizReviewLock,
 } from "./fixtures/lesson-quality/quiz-preview.mjs";
 import {
+  buildQuizPreviewSource,
   createPreviewRpc,
   fixtureReleaseSource,
   moduleId,
@@ -87,6 +92,153 @@ test("preview is scoped to F02 Draft, with a frontmatter-only disposable project
   );
   assert.throws(() => fixtureReleaseSource(source, "another-lesson"));
   assert.throws(() => fixtureReleaseSource(projected, lessonId));
+});
+
+test("Published F02 Quiz uses unchanged reviewed bank and assessment sources only", () => {
+  const assessment = { purpose: "MODULE_QUIZ", moduleId, count: 1, version: 1 };
+  const assessmentPath =
+    "website/src/content/assessments/foundation-f02-module-quiz.json";
+  const bankPath = "question-bank/foundation/f02/0001-sample.json";
+  const route = "website/src/content/docs/learn/foundation/testing-in-sdlc/";
+  const published = { ...question, status: "published" };
+  const candidate = {
+    [route + "_module.md"]: `---
+kind: module
+id: ${moduleId}
+status: "published"
+---
+Example module.
+`,
+    [route + "_sample.md"]: fixtureReleaseSource(source, lessonId),
+    [assessmentPath]: JSON.stringify(assessment),
+    [bankPath]: JSON.stringify([{ question: published }]),
+  };
+  const base = { ...candidate };
+  const reader = {
+    paths: (ref, prefix) =>
+      Object.keys(ref === "reviewed" ? base : candidate).filter((path) =>
+        path.startsWith(prefix),
+      ),
+    read: (ref, path) => (ref === "reviewed" ? base : candidate)[path],
+  };
+  const routes = ["vi", "en"].map((shellLocale) => {
+    const path = (shellLocale === "en" ? "/en" : "") + "/learn/f02/";
+    return {
+      path,
+      shellLocale,
+      status: "published",
+      lessons: [{ path: path + "sample/", title: "Sample" }],
+    };
+  });
+  const plan = {
+    lessons: new Map([
+      [
+        lessonId + ":vi",
+        routes.map(({ path, shellLocale }) => ({
+          path: path + "sample/",
+          shellLocale,
+        })),
+      ],
+    ]),
+    overviews: new Map(
+      routes.map((route) => [moduleId + ":" + route.shellLocale, route]),
+    ),
+  };
+  const bank = {
+    manifest: {
+      modules: [{ id: moduleId, status: "published" }],
+      lessons: [{ id: lessonId, status: "published" }],
+      assessments: [
+        { purpose: "MODULE_QUIZ", moduleId, questionCount: 1, version: 1 },
+      ],
+    },
+    questions: [published],
+    parents: new Map([[lessonId, { moduleId }]]),
+  };
+  const build = (
+    input = bank,
+    options = { sourceMode: "published-refinement", base: "reviewed" },
+  ) => buildQuizPreviewSource(reader, "candidate", input, plan, options);
+  const result = build();
+  assert.equal(result.sourceMode, "published-refinement");
+  assert.deepEqual(
+    result.sources.map(({ path }) => path),
+    [assessmentPath, bankPath],
+  );
+  assert.deepEqual(
+    result.selections.map(({ selectedAnswerIds }) => selectedAnswerIds),
+    [["a"]],
+  );
+  assert.throws(() => build(bank, { sourceMode: "draft" }));
+  assert.throws(
+    () => build(bank, { sourceMode: "published-refinement" }),
+    /comparison base/u,
+  );
+  assert.throws(() =>
+    build({
+      ...bank,
+      questions: [{ ...published, explanation: "Different loaded bytes." }],
+    }),
+  );
+  assert.throws(() => build({ ...bank, questions: [question] }));
+  base[assessmentPath] += "\n";
+  assert.throws(() => build(), /differs from the reviewed baseline/u);
+  base[assessmentPath] = candidate[assessmentPath];
+  base["question-bank/foundation/f02/0002-other.json"] = "[]";
+  assert.throws(() => build(), /inventory changed/u);
+});
+
+test("normal Quiz route presence differs by source mode, but leakage checks never do", async () => {
+  const normalDist = await mkdtemp(join(tmpdir(), "normal-quiz-"));
+  try {
+    const chapter = "/learn/f02/quiz/";
+    const root = join(normalDist, chapter);
+    await mkdir(root, { recursive: true });
+    const index = join(root, "index.html");
+    let reachCheckout = 0;
+    const fixture = {
+      checkout() {
+        reachCheckout++;
+        throw new Error("checkout reached");
+      },
+    };
+    const route = {
+      fixture,
+      normalDist,
+      data: {
+        questions: [question],
+        siteLessons: { vi: { chapter } },
+        sourceMode: "published-refinement",
+      },
+    };
+    await assert.rejects(prepareQuizPreview(route), { code: "ENOENT" });
+    await writeFile(
+      index,
+      `<div data-canonical-chapter-quiz="${moduleId}"></div>`,
+    );
+    await assert.rejects(prepareQuizPreview(route), /checkout reached/u);
+    assert.equal(reachCheckout, 1);
+    await assert.rejects(
+      prepareQuizPreview({
+        ...route,
+        data: { ...route.data, sourceMode: "draft" },
+      }),
+      /Normal build must not emit/u,
+    );
+    for (const sentinel of [
+      "data-fixture-quiz",
+      "fixture-only-test-public-key",
+      question.id,
+      question.explanation,
+      question.translations.en.explanation,
+    ]) {
+      await writeFile(join(root, "leak.js"), sentinel);
+      await assert.rejects(prepareQuizPreview(route), /fixture data reached/u);
+    }
+    assert.equal(reachCheckout, 1);
+  } finally {
+    await rm(normalDist, { recursive: true, force: true });
+  }
 });
 
 test("prompt DTO allowlist excludes grading fields at base, translated and option levels", () => {

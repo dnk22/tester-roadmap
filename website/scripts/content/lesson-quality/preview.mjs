@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { sha256 } from "./scope.mjs";
-import { validTop, validReflow } from "./artifact.mjs";
+import {
+  centralP27Headers,
+  validCentralP27,
+  validOverviewIndexing,
+  validTop,
+  validReflow,
+} from "./artifact.mjs";
 import { t } from "../../../src/i18n/messages.ts";
 
 export const viewports = [
@@ -42,6 +48,416 @@ export async function captureTopPage(page, path) {
   const top = await resetPageTop(page);
   await page.screenshot({ path, fullPage: true });
   return { fullPage: await proof(path), top };
+}
+
+export function captureExpandedDisclosure(page, card, path) {
+  return captureDocumentRect(page, card, path, true);
+}
+
+async function captureDocumentRect(page, card, path, disclosure = false) {
+  await resetPageTop(page);
+  const { rect, documentWidth, documentHeight, open, positive } =
+    await card.evaluate((element) => {
+      const { left, top, right, bottom, width, height } =
+        element.getBoundingClientRect();
+      const x = Math.floor(left + window.scrollX);
+      const y = Math.floor(top + window.scrollY);
+      return {
+        open: element.localName === "details" && element.open,
+        positive: width > 0 && height > 0,
+        rect: {
+          x,
+          y,
+          width: Math.ceil(right + window.scrollX) - x,
+          height: Math.ceil(bottom + window.scrollY) - y,
+        },
+        documentWidth: Math.max(
+          document.documentElement.scrollWidth,
+          document.documentElement.offsetWidth,
+          document.documentElement.clientWidth,
+          document.body.scrollWidth,
+          document.body.offsetWidth,
+          document.body.clientWidth,
+        ),
+        documentHeight: Math.max(
+          document.documentElement.scrollHeight,
+          document.documentElement.offsetHeight,
+          document.documentElement.clientHeight,
+          document.body.scrollHeight,
+          document.body.offsetHeight,
+          document.body.clientHeight,
+        ),
+      };
+    });
+  if (disclosure)
+    assert.ok(open, "Capture requires the actual open disclosure.");
+  assert.ok(
+    positive &&
+      Object.values(rect).every(Number.isSafeInteger) &&
+      rect.x >= 0 &&
+      rect.y >= 0 &&
+      rect.width > 0 &&
+      rect.height > 0 &&
+      rect.x + rect.width <= documentWidth &&
+      rect.y + rect.height <= documentHeight,
+    "Disclosure capture bounds must fit the full document.",
+  );
+  const png = await page.screenshot({
+    path,
+    fullPage: true,
+    clip: rect,
+    scale: "css",
+  });
+  assert.ok(
+    png.length >= 24 &&
+      png.subarray(0, 8).toString("hex") === "89504e470d0a1a0a" &&
+      png.toString("ascii", 12, 16) === "IHDR" &&
+      png.readUInt32BE(16) === rect.width &&
+      png.readUInt32BE(20) === rect.height,
+    "Disclosure PNG dimensions must match its full document bounds.",
+  );
+  return { ...(await proof(path)), clip: rect };
+}
+
+export async function captureCentralP27(page, body, path) {
+  const table = centralP27Headers.reduce(
+    (matches, name) =>
+      matches.filter({
+        has: page.getByRole("columnheader", { name, exact: true }),
+      }),
+    body.getByRole("table"),
+  );
+  assert.equal(await table.count(), 1, "Expected one exact P27 central table.");
+  await resetPageTop(page);
+  const witness = await table.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    const normalize = (text) => text.replace(/\s+/gu, " ").trim();
+    const inside = (rect, bounds) =>
+      rect.width > 0 &&
+      rect.height > 0 &&
+      rect.left >= bounds.left - 1 &&
+      rect.right <= bounds.right + 1 &&
+      rect.top >= bounds.top - 1 &&
+      rect.bottom <= bounds.bottom + 1;
+    const rows = [...element.rows].map((row) =>
+      [...row.cells].map((cell) => {
+        const bounds = cell.getBoundingClientRect();
+        const style = getComputedStyle(cell);
+        const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+        const words = [];
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          for (const match of node.textContent.matchAll(/\S+/gu)) {
+            const range = document.createRange();
+            range.setStart(node, match.index);
+            range.setEnd(node, match.index + match[0].length);
+            const rects = [...range.getClientRects()].filter(
+              ({ width, height }) => width > 0 && height > 0,
+            );
+            words.push({
+              text: match[0],
+              fragments: rects.length,
+              contained:
+                rects.length > 0 && rects.every((rect) => inside(rect, bounds)),
+            });
+          }
+        }
+        return {
+          type: cell.localName,
+          text: normalize(cell.innerText),
+          clientWidth: cell.clientWidth,
+          scrollWidth: cell.scrollWidth,
+          fontSize: parseFloat(style.fontSize),
+          contained: inside(bounds, box) && style.visibility === "visible",
+          words,
+        };
+      }),
+    );
+    return {
+      viewport: innerWidth,
+      left: box.left,
+      right: box.right,
+      documentWidth: document.documentElement.scrollWidth,
+      rows,
+    };
+  });
+  assert.ok(
+    validCentralP27(witness),
+    "Central P27 table text, header words or cell bounds are not intact at 320px.",
+  );
+  return { ...witness, capture: await captureDocumentRect(page, table, path) };
+}
+
+export async function visibleLearnerText(
+  locator,
+  feedbackOnly = false,
+  ancestors = [],
+) {
+  return locator.evaluate(
+    async (root, { feedbackOnly, ancestors }) => {
+      const doc = root.ownerDocument;
+      const lesson = root.closest(".lesson-body.learning-content");
+      if (!lesson)
+        throw new Error("Learner text must come from the actual lesson body.");
+      const details = [...lesson.querySelectorAll("details")];
+      const excluded =
+        "script,style,template,noscript,[hidden],[inert],[aria-hidden='true']";
+      const clean = (text) => text.replace(/\s+/gu, " ").trim();
+      function visible(element) {
+        let opacity = 1;
+        for (let node = element; node; node = node.parentElement) {
+          if (node.matches(excluded)) return false;
+          const style = getComputedStyle(node);
+          if (
+            style.display === "none" ||
+            style.visibility !== "visible" ||
+            style.contentVisibility === "hidden"
+          )
+            return false;
+          opacity *= Number(style.opacity);
+          if (opacity <= 0.01) return false;
+          if (
+            node.matches("details:not([open])") &&
+            node !== element &&
+            !node.querySelector(":scope > summary")?.contains(element)
+          )
+            return false;
+        }
+        return true;
+      }
+      function paintedText(node) {
+        const parent = node.parentElement;
+        if (!parent || !visible(parent)) return false;
+        const range = doc.createRange();
+        range.selectNodeContents(node);
+        return [...range.getClientRects()].some((rect) => {
+          if (
+            rect.width <= 0 ||
+            rect.height <= 0 ||
+            rect.right + scrollX <= 0 ||
+            rect.bottom + scrollY <= 0
+          )
+            return false;
+          for (let el = parent; el && el !== lesson; el = el.parentElement) {
+            const style = getComputedStyle(el);
+            const box = el.getBoundingClientRect();
+            if (
+              (style.clip !== "auto" || style.clipPath !== "none") &&
+              (box.width <= 1 || box.height <= 1)
+            )
+              return false;
+            if (
+              ["hidden", "clip"].includes(style.overflowX) &&
+              (rect.right <= box.left || rect.left >= box.right)
+            )
+              return false;
+            if (
+              ["hidden", "clip"].includes(style.overflowY) &&
+              (rect.bottom <= box.top || rect.top >= box.bottom)
+            )
+              return false;
+          }
+          return true;
+        });
+      }
+      async function figureLabels(image) {
+        const source = new URL(image.currentSrc, doc.baseURI);
+        if (
+          source.origin !== location.origin ||
+          !source.pathname.toLowerCase().endsWith(".svg")
+        )
+          return [];
+        await image.decode();
+        if (!image.naturalWidth || !image.naturalHeight)
+          throw new Error("Visible Figure asset did not decode.");
+        const frame = doc.createElement("iframe");
+        frame.setAttribute("sandbox", "allow-same-origin");
+        const bounds = image.getBoundingClientRect();
+        frame.style.cssText = `position:fixed;left:-10000px;top:0;border:0;width:${bounds.width}px;height:${bounds.height}px;pointer-events:none`;
+        try {
+          await new Promise((resolve, reject) => {
+            const timeout = setTimeout(
+              () => reject(new Error("SVG label capture timed out.")),
+              8000,
+            );
+            frame.addEventListener(
+              "load",
+              () => {
+                clearTimeout(timeout);
+                resolve();
+              },
+              { once: true },
+            );
+            frame.src = source.href;
+            doc.body.append(frame);
+          });
+          const svg = frame.contentDocument?.documentElement;
+          if (svg?.localName !== "svg")
+            throw new Error("Figure did not render a same-origin SVG.");
+          const win = svg.ownerDocument.defaultView;
+          await svg.ownerDocument.fonts.ready;
+          const shown = (element) => {
+            let opacity = 1;
+            for (let node = element; node; node = node.parentElement) {
+              if (
+                node.matches(
+                  "defs,symbol,clipPath,mask,pattern,marker,[hidden]",
+                )
+              )
+                return false;
+              const style = win.getComputedStyle(node);
+              if (style.display === "none" || style.visibility !== "visible")
+                return false;
+              opacity *= Number(style.opacity);
+              if (opacity <= 0.01) return false;
+            }
+            return true;
+          };
+          function text(node) {
+            if (node.nodeType === Node.TEXT_NODE)
+              return shown(node.parentElement) ? node.textContent : "";
+            if (node.nodeType !== Node.ELEMENT_NODE) return "";
+            return shown(node) ? [...node.childNodes].map(text).join("") : "";
+          }
+          return [...svg.querySelectorAll("text")]
+            .filter((element) => {
+              if (!shown(element)) return false;
+              const box = element.getBBox();
+              const viewport = svg.viewBox.baseVal;
+              return (
+                box.width > 0 &&
+                box.height > 0 &&
+                (!viewport.width ||
+                  (box.x < viewport.x + viewport.width &&
+                    box.x + box.width > viewport.x &&
+                    box.y < viewport.y + viewport.height &&
+                    box.y + box.height > viewport.y))
+              );
+            })
+            .map((element) => clean(text(element)))
+            .filter(Boolean);
+        } finally {
+          frame.remove();
+        }
+      }
+      const block = new Set([
+        "article",
+        "section",
+        "div",
+        "p",
+        "blockquote",
+        "header",
+        "footer",
+        "ol",
+        "ul",
+        "dl",
+        "dt",
+        "dd",
+        "figure",
+        "figcaption",
+        "caption",
+        "hr",
+      ]);
+      async function children(element, skip = null, raw = false) {
+        let result = "";
+        for (const node of element.childNodes)
+          if (node !== skip) result += await walk(node, raw);
+        return result;
+      }
+      async function walk(node, raw = false) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          if (!node.textContent.trim()) return raw ? node.textContent : " ";
+          return paintedText(node)
+            ? raw
+              ? node.textContent
+              : node.textContent.replace(/\s+/gu, " ")
+            : "";
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE || !visible(node)) return "";
+        const tag = node.localName;
+        if (tag === "details" && !node.open) {
+          const summary = node.querySelector(":scope > summary");
+          return summary ? walk(summary) : "";
+        }
+        if (tag === "summary") {
+          const ordinal = details.indexOf(node.parentElement);
+          return `\n[Prompt ${ordinal + 1}] ${clean(await children(node))}\n`;
+        }
+        if (tag === "img") {
+          const box = node.getBoundingClientRect();
+          if (box.width <= 1 || box.height <= 1) return "";
+          const alt = node.alt.trim();
+          const labels = node.closest("figure") ? await figureLabels(node) : [];
+          return `\n${alt ? "[Image alt] " + alt : ""}${labels.length ? "\n[Figure visible text labels; spatial layout not reproduced] " + labels.join(" | ") : ""}\n`;
+        }
+        if (tag === "br") return "\n";
+        if (tag === "pre")
+          return (
+            "\n[Code]\n" + (await children(node, null, true)).trimEnd() + "\n"
+          );
+        if (tag === "tr") {
+          const cells = [];
+          for (const cell of node.children)
+            if (["th", "td"].includes(cell.localName) && visible(cell))
+              cells.push(clean(await children(cell)));
+          return "\n" + cells.join(" | ") + "\n";
+        }
+        const body = await children(node, null, raw);
+        if (/^h[1-6]$/u.test(tag))
+          return "\n" + "#".repeat(Number(tag[1])) + " " + clean(body) + "\n";
+        if (tag === "li") {
+          let marker = "-";
+          const list = node.parentElement;
+          if (list?.localName === "ol") {
+            const items = [...list.children].filter(
+              (item) => item.localName === "li",
+            );
+            let number = list.hasAttribute("start")
+              ? list.start
+              : list.reversed
+                ? items.length
+                : 1;
+            for (const item of items) {
+              if (item.hasAttribute("value")) number = item.value;
+              if (item === node) break;
+              number += list.reversed ? -1 : 1;
+            }
+            marker = number + ".";
+          }
+          return "\n" + marker + " " + body.trim() + "\n";
+        }
+        if (tag === "figcaption")
+          return "\n[Figure caption] " + body.trim() + "\n";
+        return block.has(tag) ? "\n" + body.trim() + "\n" : body;
+      }
+      if (feedbackOnly) {
+        if (root.localName !== "details" || !root.open)
+          throw new Error(
+            "Learner feedback text requires the observed open disclosure.",
+          );
+        const actual = [];
+        for (
+          let ancestor = root.parentElement.closest("details");
+          ancestor;
+          ancestor = ancestor.parentElement.closest("details")
+        ) {
+          if (!ancestor.open)
+            throw new Error("Learner disclosure ancestor is closed.");
+          actual.unshift(details.indexOf(ancestor));
+        }
+        if (JSON.stringify(actual) !== JSON.stringify(ancestors))
+          throw new Error("Learner disclosure ancestor order mismatch.");
+      } else if (details.some((detail) => detail.open)) {
+        throw new Error(
+          "Default learner witness includes an already open disclosure.",
+        );
+      }
+      const result = feedbackOnly
+        ? await children(root, root.querySelector(":scope > summary"))
+        : await walk(root);
+      return result.trim();
+    },
+    { feedbackOnly, ancestors },
+  );
 }
 
 export async function isolate(context, url) {
@@ -96,11 +512,19 @@ export async function captureOverview(browser, url, expected, output, result) {
         await page.locator("html").getAttribute("data-theme"),
         theme,
       );
-      assert.equal(await page.locator("[data-content-draft]").count(), 1);
-      const robots = await page
-        .locator('meta[name="robots"]')
-        .getAttribute("content");
-      assert.equal(robots, "noindex,nofollow");
+      const robotsMeta = page.locator('meta[name="robots"]');
+      assert.ok(
+        (await robotsMeta.count()) <= 1,
+        "Ambiguous Overview robots policy.",
+      );
+      const robots = (await robotsMeta.count())
+        ? await robotsMeta.getAttribute("content")
+        : null;
+      const draftMarkers = await page.locator("[data-content-draft]").count();
+      assert.ok(
+        validOverviewIndexing(expected, { robots, draftMarkers }),
+        "Overview build did not honor its exact publication/locale policy.",
+      );
       const overview = page.locator(".learning-overview");
       const heading = overview.getByRole("heading", {
         level: 1,
@@ -154,6 +578,7 @@ export async function captureOverview(browser, url, expected, output, result) {
       Object.assign(state, {
         title: (await heading.innerText()).trim(),
         robots,
+        draftMarkers,
         locale: await overview.locator(".overview-body").getAttribute("lang"),
         shellLocale: await page.locator("html").getAttribute("lang"),
         fallbackLabel,
@@ -176,7 +601,7 @@ export async function captureOverview(browser, url, expected, output, result) {
   }
 }
 
-async function measureReflow(body, width, cardOrdinal = null) {
+export async function measureReflow(body, width, cardOrdinal = null) {
   const measured = await body.evaluate(async (article, ordinal) => {
     await document.fonts.ready;
     const bounds = (element) => {

@@ -50,124 +50,173 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Term from "../../../../../features/learning/Term.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import mnt12FeedbackPaths from "../../../../../assets/learning/foundation/f02/mnt12-feedback-paths.svg?url&no-inline";
 
 <LearningBlock kind="objectives" locale="vi" id="f02-02-objectives">
 
-- Chọn một hoạt động đem lại phản hồi sớm và nói rõ bằng chứng nào vẫn phải chờ.
-- Nhận ra TDD, ATDD và BDD từ cách đội làm việc, không chỉ từ tên công cụ hay cách viết một tệp.
+- Chọn cách lấy phản hồi sớm có ích, giải thích cái giá của việc làm sớm và chỉ ra bằng chứng vẫn cần bản chạy.
+- Phân biệt TDD, ATDD và BDD qua việc đội làm và mục đích của việc đó; nhận ra khi các cách có thể đi cùng nhau.
 
 </LearningBlock>
 
-## Hai cách hiểu có thể dẫn tới hai bản phần mềm
+## Một thông báo, hai kênh
 
-Đội đang xây chức năng đổi hàng theo câu “Đổi trong 7 ngày”. Bạn thử nhìn bằng hai góc: người viết phần tính hạn có thể chọn ngày đặt vì hệ thống đã có giờ đặt; người nhận hỗ trợ có thể chọn ngày giao vì khách chỉ bắt đầu dùng món hàng lúc nhận. Câu còn bỏ ngỏ một việc nữa: đúng mốc hết bảy ngày, yêu cầu có còn được chấp nhận không?
+Trong diễn đàn, một tác giả có thể nhắc tên thành viên trong bài viết để báo cho họ. Thành viên cũng có thể **tắt báo theo chủ đề** (bật mute). Diễn đàn có hai kênh: mục thông báo trong ứng dụng và email. Mỗi kênh có thể tuân theo một quy tắc khác.
 
-Nếu đợi tới buổi thử luồng hoàn chỉnh mới hỏi, mỗi người có thể đã xây hoặc viết kiểm thử theo một đồng hồ khác. Phản hồi khi đọc nháp chưa cho biết phần mềm chạy thế nào, nhưng có thể đổi quyết định ngay lúc đội còn dễ sửa cách hiểu hơn sửa cả luồng.
+**Bản nháp MNT-12 r0:** “Thông báo cho thành viên được nhắc tên.” Chưa nói nên báo qua kênh nào khi bật mute.
 
-## Đưa phản hồi về sớm, không đưa mọi lượt kiểm về sớm
+**Bản chạy M11, quan sát mô phỏng về sau:** chủ đề T-09 bật mute. Một tác giả khác nhắc thành viên một lần, tạo sự kiện E-17. Tài khoản và địa chỉ hợp lệ, không có thông báo cũ. Sau khi xử lý hết việc đã xếp hàng cho E-17, đội thấy **1 thông báo trong ứng dụng**, **1 email tại hộp thư thử**. Hộp thư thử chỉ ghi nhận thư được chuyển đến nó, không xác nhận thư đến người dùng thật.
 
-_Early Testing_ (kiểm thử sớm) là chủ ý tìm phản hồi càng sớm càng hữu ích. _Shift left_ (dịch hoạt động kiểm thử về sớm hơn trong vòng đời) biến chủ ý đó thành lựa chọn cụ thể: hoạt động nào có thể chuyển lên gần lúc người ta viết yêu cầu, thiết kế hoặc làm phần mềm, và bằng chứng nào đủ để thực hiện hoạt động đó?
+### Quay về thời điểm chỉ có r0
 
-| Thứ đã sẵn có                             | Phản hồi có thể lấy                                                                                               | Chưa thay được                                                                |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Nháp yêu cầu hoặc thiết kế                | Soát mâu thuẫn, hỏi mốc thiếu, viết ví dụ với kết quả quan sát được trước khi có mã.                              | Quan sát hành vi của phần mềm khi chạy.                                       |
-| Đã có mã hoặc có một phần chạy riêng      | Đọc hoặc dùng phân tích tĩnh trên mã; nếu phần đó chạy được, kiểm thành phần hoặc đo đặc tính cô lập khi phù hợp. | Kết quả của những tương tác, điều kiện và người dùng chưa có trong lượt kiểm. |
-| Có bản tích hợp và môi trường đủ đại diện | Kiểm luồng qua nhiều phần, dữ liệu từ hệ phụ thuộc và các tình huống sử dụng hoặc vận hành phù hợp.               | Bằng chứng ngoài những điều kiện đã chọn để kiểm.                             |
-
-Đây là dải điều kiện để chọn việc kiểm, không phải ba bậc bắt buộc. Khi đội có tích hợp liên tục (_Continuous Integration_, CI), đưa kiểm nhanh vào lúc thay đổi còn nhỏ có thể báo sớm cho người vừa sửa. Khi chỉ có phần tính hạn chạy riêng, đo tốc độ tính tại phần đó có thể phát hiện vấn đề cục bộ, nhưng không cho biết khách phải đợi bao lâu khi còn tải và lưu cả hồ sơ đổi hàng.
-
-Đưa việc lên sớm cũng tốn công: phải dành thời gian thống nhất ví dụ, duy trì dữ liệu mẫu dùng được nhiều lần, học công cụ hoặc đổi thói quen trao đổi. Bù lại, nếu phản hồi làm rõ một quyết định mà đội sắp xây sai, nó có thể tránh làm lại. Nếu chưa có dữ liệu giao hàng từ hệ liên quan hoặc chưa có môi trường đại diện, vẫn phải dành lượt sau để lấy chứng cứ đó.
-
-### Chốt cách tính từ các mốc quan sát được
-
-Trong ví dụ giả lập, hãy so hai cách tính thời hạn đổi của đơn **O-272**. Tất cả các mốc dùng giờ Việt Nam (ICT).
-
-| Mốc làm căn cứ         | Đủ 7 × 24 giờ     |
-| ---------------------- | ----------------- |
-| Đặt 01/06/2026, 09:00  | 08/06/2026, 09:00 |
-| Giao 03/06/2026, 10:00 | 10/06/2026, 10:00 |
-
-Sự khác nhau thấy được ngay trên giấy, không cần đợi bản tích hợp.
-
-Đội thống nhất: tính **7 × 24 giờ từ lúc giao**, **vẫn cho đổi tại đúng mốc**. Ví dụ ở phút sau hạn sẽ kiểm cả thông báo và việc có tạo yêu cầu hay không. Khi đọc từng dòng, giả sử đơn đã giao và chưa có yêu cầu đổi từ trước; hai lượt độc lập, không gửi nối tiếp trên cùng trạng thái.
-
-| Thời điểm gửi        | Kết quả mong đợi theo quy tắc đã thống nhất |
-| -------------------- | ------------------------------------------- |
-| 10/06/2026 lúc 10:00 | Cho đổi; yêu cầu hợp lệ được tạo.           |
-| 10/06/2026 lúc 10:01 | Báo quá hạn và không tạo yêu cầu.           |
-
-Đây là kỳ vọng dành cho tính năng trong ví dụ, không phải chính sách đổi hàng chung. Đội có thể dùng **cùng quy tắc** theo nhiều cách để dẫn việc triển khai.
-
-## Một vòng phản hồi ngắn cho phần tính hạn
-
-_TDD_ (_Test-Driven Development_, phát triển định hướng kiểm thử) lấy một lượt kiểm làm điểm bắt đầu cho một thay đổi nhỏ. Hãy xem phần tính hạn của O-272, chạy riêng với các mốc đã đưa vào. Đội chọn một hành vi hẹp: gửi lúc **09:59 ngày 10/06**, trước mốc hết hạn, phần tính phải trả về “còn hạn”.
-
-1. **RED (chưa đạt vì hành vi mục tiêu chưa đúng).** Viết lượt kiểm trước phần sửa. Chạy và thấy phần tính trả về “hết hạn” vì phiên bản cô lập còn dùng giờ đặt. Một lượt đỏ do thiếu dữ liệu hoặc không khởi động được không cho cùng thông tin: khi đó chưa biết phần tính đã từ chối vì dùng mốc nào.
-2. **GREEN (đạt sau thay đổi vừa đủ).** Sửa phần tính để dùng giờ giao theo quy tắc. Chạy lại đúng lượt 09:59, thấy “còn hạn”. Kết quả này nói về hành vi được chọn, không kết luận cả tính năng đã hoàn chỉnh.
-3. **REFACTOR (chỉnh cấu trúc mà giữ hành vi).** Dọn phần tính cho dễ đọc hoặc dễ sửa hơn. Chạy lại, 09:59 vẫn “còn hạn”. Nếu việc dọn làm đổi kết quả đã chốt thì không còn là thay đổi cấu trúc thuần túy.
-
-Điểm nhận ra TDD là **lượt kiểm dẫn bước xây** và vòng phản hồi được lặp lại. Bổ sung lượt kiểm sau khi đã xây vẫn có ích, nhưng chỉ bằng chứng đó không cho thấy đội đã dùng TDD.
-
-## Khi cần cùng thống nhất điều phải xây
-
-_ATDD_ (_Acceptance Test-Driven Development_, phát triển dựa trên kiểm thử chấp nhận) bắt đầu bằng việc người nghiệp vụ, lập trình viên và tester cùng chuyển tiêu chí chấp nhận thành các ví dụ kiểm được **trước khi triển khai**. Với O-272:
-
-- **Người nghiệp vụ** chốt giờ giao và đúng mốc còn hạn.
-- **Lập trình viên** làm rõ hành động được phép.
-- **Tester** hỏi đội sẽ nhìn thấy gì khi từ chối.
-
-Họ giữ cả dòng 10:00 và 10:01 làm căn cứ xây và đối chiếu. Mời người dùng nghiệm thu ở cuối có thể hữu ích, nhưng không phải bằng chứng của cuộc thống nhất này. Có tự động hóa hay không không quyết định việc đội đã làm ATDD.
-
-_BDD_ (_Behavior-Driven Development_, phát triển định hướng hành vi) tập trung vào việc cùng khám phá **hành vi có giá trị** rồi mô tả bằng ví dụ dễ hiểu cho cả nghiệp vụ và kỹ thuật. Ở đây, hành vi quan trọng không chỉ là báo quá hạn; khách cũng không được để lại một yêu cầu đổi trong hệ thống khi đã quá hạn. Đội có thể diễn đạt ví dụ 10:01 như sau:
-
-- **Given (bối cảnh):** O-272 đã được giao lúc 10:00 ngày 03/06/2026 và chưa có yêu cầu đổi.
-- **When (hành động hoặc sự kiện):** Khách gửi yêu cầu đổi lúc 10:01 ngày 10/06/2026.
-- **Then (kết quả quan sát được):** Hệ thống báo quá hạn **và** không tạo yêu cầu đổi.
-
-Trong cách làm đầy đủ, khi có đối tượng chạy được, đội nối ví dụ với kiểm thực thi để biết hai kết quả ấy có xuất hiện hay không. Không chỉ tìm dòng thông báo rồi tự coi dữ liệu không được ghi. Một câu theo cú pháp Given/When/Then chưa tự chạy, cũng không chứng minh đội đã cùng khám phá hành vi.
-
-Ngược lại, cùng một buổi làm rõ có thể vừa chốt kiểm chấp nhận trước xây, vừa khám phá và diễn đạt hành vi sẽ nối với lượt kiểm. Đội vẫn có thể dùng TDD cho logic tính giờ bên trong.
-
-Cả việc thống nhất lẫn lượt kiểm phần tính 09:59 đều chưa chứng minh hệ thống nhận đúng mốc giao thật. Khi có bản tích hợp trong điều kiện đủ đại diện, phải đối chiếu sự kiện giao đến với giờ hệ thống dùng, rồi quan sát cả phản hồi và trạng thái/yêu cầu lưu lại. Đó là loại phản hồi mà một ví dụ trên giấy hoặc một phần được cấp giờ sẵn không thể thay thế.
-
-### Bạn đọc được gì từ dấu vết của đội đặt lịch?
-
-Với một tính năng khác, nhật ký nội bộ chỉ ghi hai điều:
-
-- Đội viết một lượt kiểm trước khi sửa phần tính hạn đặt lịch. Lượt đầu chạy được nhưng thất bại vì phần tính dùng nhầm mốc; đội sửa vừa đủ để lượt kiểm đạt, dọn cấu trúc rồi chạy lại, vẫn đạt.
-- Trong cuộc trò chuyện có một câu viết theo Given/When/Then. Không kèm lịch sử trao đổi, mốc chốt trước hay sau khi xây, hoặc kết quả thực thi.
-
-Dấu vết nào đủ hỗ trợ việc gọi tên một phương pháp? Dấu vết nào chưa đủ, và bạn còn cần biết điều gì? Nếu bản tích hợp chưa có, hãy nêu một việc đáng đưa về trước khi xây và một việc vẫn phải đợi.
+Khi mới đọc r0, bạn chưa có bản chạy và chưa thể thấy số đếm của M11. Thay vì chờ hoặc báo lỗi gửi thư, bạn sẽ hỏi người phụ trách sản phẩm (PO) câu gì để đội có thể thống nhất kỳ vọng?
 
 <details>
-<summary>Đối chiếu cách bạn đọc dấu vết</summary>
+<summary>Đối chiếu câu hỏi về hai kênh</summary>
 
-Nhật ký lượt kiểm nhỏ hỗ trợ nhận diện **TDD**: có kiểm trước, có lần đỏ do sai chính hành vi đang xét, có thay đổi vừa đủ rồi chỉnh cấu trúc và kiểm lại. Dòng Given/When/Then chỉ chứng minh có một cách ghi ví dụ. Chưa đủ để nói đội đã khám phá hành vi và nối với kiểm thực thi theo BDD, cũng chưa đủ để biết nghiệp vụ, lập trình viên và tester đã cùng thống nhất kiểm chấp nhận trước khi xây theo ATDD.
+“Cùng một lượt nhắc tên: khi chủ đề bật mute, người được nhắc còn được báo trong ứng dụng và qua email không? Khi chủ đề không tắt báo thì sao?” Có thể đặt hai ví dụ **bật mute và tắt mute** cạnh nhau ngay trong buổi làm rõ, giữ nguyên người và lượt nhắc. Chưa điền số đúng thay cho PO: mục đích là phát hiện hai cách hiểu trước khi mã hóa một trong hai.
 
-Một việc làm sớm: cùng chốt đồng hồ đặt lịch bắt đầu từ lúc gửi hay lúc xác nhận, và viết hai kết quả quan sát được quanh mốc. Để xem hệ thống có lấy đúng giờ từ sự kiện xác nhận và lưu đúng trạng thái đặt lịch, cần chờ bản tích hợp và dữ liệu đủ đại diện. Hai việc tạo ra hai loại bằng chứng; cái này không thay cái kia.
+Số đếm của M11 là quan sát, nhưng riêng r0 không nói email phải là 0 hay 1. “Chưa rõ mute tác động đến kênh nào” là phản hồi có căn cứ hơn “M11 gửi sai theo r0”.
 
 </details>
 
-## Nhìn khác biệt bằng ba dấu hiệu
+### Chọn điều có thể biết sớm hơn
 
-| Cách làm | Tìm dấu hiệu gì trong công việc?                                                                               |
-| -------- | -------------------------------------------------------------------------------------------------------------- |
-| TDD      | Lượt kiểm nhỏ được viết trước, báo đúng hành vi chưa đạt và dẫn một vòng sửa vừa đủ, chỉnh cấu trúc, chạy lại. |
-| ATDD     | Trước khi xây, nghiệp vụ và đội phát triển cùng chốt các kiểm chấp nhận từ tiêu chí cụ thể.                    |
-| BDD      | Đội cùng khám phá hành vi, ghi ví dụ bằng tiếng nói nghiệp vụ và gắn ví dụ với phản hồi thực thi.              |
+<Term
+  term="Shift left"
+  gloss="đưa hoạt động kiểm thử có ích về sớm hơn"
+  locale="vi"
+/>
+không có nghĩa là dời mọi lượt chạy về đầu dự án. Trong ca này, ví dụ đối chiếu
+giúp đội chốt ý định sớm. Khi quy tắc đã rõ, đội chuẩn bị kỳ vọng; còn kết quả
+chạy chỉ có khi đúng phần mềm và điều kiện đã sẵn sàng.
 
-Bảng phân biệt nơi sinh ra quyết định, không phải ba lựa chọn loại trừ nhau. Đừng chọn nhãn chỉ vì nhìn thấy một công cụ, một bài kiểm tự động hoặc một mẫu câu.
+<Figure
+  caption="Hai cách xử lý một yêu cầu chưa rõ. Hàng trên là lịch sử mô phỏng; hàng dưới là cách chuẩn bị lần sửa. Không có trục đo thời gian chung."
+  image={{
+    src: mnt12FeedbackPaths,
+    width: 480,
+    height: 210,
+    alt: "Cùng điểm xuất phát r0 chưa rõ. M11 đã chạy: E-17 có 1 trong ứng dụng và 1 thư thử, rồi đội mới hỏi quy tắc. Với lần sửa: dùng ví dụ mute để hỏi và chốt r1, lập lượt kiểm, chờ bản phù hợp mới chạy.",
+  }}
+/>
 
-### Thử với tình huống mới
+Điều thay đổi không phải là số đếm cũ của M11. Nếu chốt quy tắc trước khi viết phần sửa, đội có cách đọc số đếm của **bản theo r1**, thay vì đoán ý định từ điều phần mềm đang làm.
 
-- Thư viện chỉ có câu “trả thiết bị trong một tuần”. Chọn việc lấy phản hồi hôm nay, mốc cần hỏi, một bằng chứng cần đợi luồng thực tế và một khoản công phải bỏ ra. Lợi ích kỳ vọng phụ thuộc điều gì?
-- Một lượt kiểm lối vào lớp học báo đỏ vì không khởi tạo được dữ liệu; lượt khác chạy được và từ chối sai lượt vào vì hệ thống dùng thời điểm đăng ký thay vì xác nhận. Lượt nào cho biết hành vi mục tiêu chưa đạt? Khi chỉ dọn cấu trúc, điều gì phải giữ nguyên?
-- Với chức năng dời chuyến giao hàng, hãy so ba hiện vật: biên bản cùng thống nhất hai kiểm chấp nhận trước xây; một tệp có ba dòng Given/When/Then nhưng không có thông tin khác; ghi chép thảo luận hành vi nối với kết quả chạy lại chính ví dụ đó. Mỗi hiện vật hỗ trợ kết luận nào, và không cho phép suy gì?
+**Còn phải chờ điều gì?** Giả sử đội đã thống nhất quy tắc mới nhưng chưa có bản ghép. Nêu một quan sát mà buổi làm rõ không thể cung cấp.
+
+<details>
+<summary>Xem bằng chứng phải chờ bản chạy</summary>
+
+Trên đúng bản đã nối cả hai kênh, tạo một lượt nhắc có dữ liệu đầu đã đặt lại và đếm riêng từng kênh khi phần xử lý đã làm hết việc của lượt đó. Buổi làm rõ chỉ cho kỳ vọng; không cho số đếm thực tế trên bản này. Hộp thư thử cũng không chứng minh thư đến người dùng thật.
+
+</details>
+
+#### Khi phần chạy riêng đã sẵn sàng
+
+Khi đã có mã, có thể soát mã mà không chạy. Khi phần quyết định gửi email đã chạy riêng được, có thể đưa đầu vào đã biết vào đó trước khi toàn bộ diễn đàn sẵn sàng. Một kiểm tra nhỏ có thể chạy mỗi lần ghép thay đổi vào kho chung theo <Term term="CI" gloss="tích hợp liên tục" locale="vi" />, nếu mã và môi trường kiểm đáp ứng điều kiện.
+
+Ngay cả rủi ro hiệu năng cũng có thể được xem từ sớm. Đo thời gian xử lý với một mức tải và một mốc so sánh đã thống nhất cho biết phần chạy riêng có dấu hiệu chậm hay không. Kết quả đó chưa cho biết độ trễ của cả hành trình thông báo.
+
+Hỏi và kiểm sớm có thể tránh làm lại sau khi viết theo một giả định sai. Đổi lại, đội phải dành thời gian phối hợp ngay lúc làm rõ, dựng dữ liệu, chuẩn bị công cụ và học cách dùng. Hãy ưu tiên câu hỏi hiện có thể trả lời đáng tin; giữ lại lượt tích hợp cần môi trường đại diện.
+
+## Một quy tắc, hai trường hợp chấp nhận
+
+Trước khi đội viết phần sửa, PO chốt **MNT-12 r1**: mute chỉ chặn email; thông báo nhắc tên trong ứng dụng vẫn còn. **Tiêu chí chấp nhận** là điều có thể quan sát để đánh giá thay đổi có đáp ứng nhu cầu đã thống nhất không. PO giải thích ý định; tester và người phát triển cùng chọn một cặp ví dụ có thể phân biệt hai trạng thái.
+
+Mỗi dòng là một lượt độc lập trong T-09: dùng E-17 cho đúng một lần tác giả khác nhắc thành viên, với tài khoản và địa chỉ hợp lệ, không có thông báo cũ. Đặt lại dữ liệu giữa hai lượt; chỉ đổi trạng thái mute.
+
+| Trạng thái T-09 | Mong đợi trong ứng dụng | Mong đợi tại hộp thư thử |
+| --------------- | ----------------------: | -----------------------: |
+| Bật mute        |                       1 |                        0 |
+| Tắt mute        |                       1 |                        1 |
+
+Đội dùng hai kỳ vọng đã chốt **trước khi viết phần sửa** để quyết định phần mềm phải làm gì. Đó là <Term term="ATDD" gloss="phát triển định hướng kiểm thử chấp nhận" locale="vi" />. Các lượt có thể chạy tay hoặc tự động khi có bản phù hợp; có một bảng chấp nhận sau khi viết mã không chứng minh đội đã dùng nó để dẫn việc xây.
+
+M11 có 1 email ở trạng thái bật mute, khác với 0 của **r1 chốt về sau**. Đó là dữ liệu để chuẩn bị lượt kiểm cho bản theo r1, không phải bằng chứng rằng M11 từng vi phạm một quy tắc email đã có ở r0.
+
+## Cùng một lượt nhắc, ba câu hỏi khác nhau
+
+### TDD: quyết định nhỏ có đổi đúng không?
+
+Với <Term term="TDD" gloss="phát triển định hướng kiểm thử" locale="vi" />, người phát triển viết phép kiểm nhỏ để dẫn thay đổi mã. Ở đây chỉ kiểm quyết định “có yêu cầu gửi email không?”. Giá trị **false** là không yêu cầu gửi, **true** là có yêu cầu gửi. Phép kiểm chạy được với đầu vào đã biết; màu đỏ là do sai hành vi cần sửa, không phải do môi trường hỏng.
+
+| Bước                                     | Bật mute, có nhắc tên     |
+| ---------------------------------------- | ------------------------- |
+| Đỏ: chạy phép kiểm trước khi sửa         | Mong đợi false, nhận true |
+| Xanh: sửa vừa đủ để đáp ứng phép kiểm    | Mong đợi và nhận false    |
+| Tái cấu trúc mã (refactor), rồi chạy lại | Vẫn nhận false            |
+
+Tái cấu trúc là đổi cách tổ chức mã mà không đổi hành vi mong đợi. Một lượt bảo vệ riêng, tắt mute và có nhắc tên, vẫn trả **true**. Chu trình đỏ → xanh → tái cấu trúc có ý nghĩa vì phép kiểm bắt được khác biệt **trước** khi sửa và bảo vệ hành vi sau đó. Dấu vết mô phỏng của phần quyết định không cho biết đã lưu thông báo, xử lý hàng chờ hay chuyển email thành công.
+
+### BDD: cả đội đang hiểu cùng một hành vi chứ?
+
+Với <Term term="BDD" gloss="phát triển định hướng hành vi" locale="vi" />, nghiệp vụ, tester và người phát triển cùng nêu ví dụ bằng từ ngữ họ đều hiểu. Họ mô tả điều quan sát được, không thay nó bằng tên hàm hay chi tiết cài đặt.
+
+- <Term term="Given" gloss="trạng thái đầu" locale="vi" />: T-09 bật mute; thành
+  viên hợp lệ, không có thông báo cũ.
+- <Term term="When" gloss="sự kiện" locale="vi" />: một tác giả khác nhắc thành
+  viên đúng một lần, tạo E-17.
+- <Term term="Then" gloss="kết quả có thể quan sát" locale="vi" />: sau khi phần
+  xử lý việc đã xếp hàng (worker) làm hết việc thử của E-17, thấy 1 thông báo
+  trong ứng dụng và 0 email ở hộp thư thử cho E-17.
+
+Đội có thể chuẩn bị ví dụ thành một phép kiểm chạy được: mô tả cách đặt lại trạng thái, tạo đúng sự kiện, đợi tín hiệu xử lý xong và so cả hai số đếm. **Chuẩn bị phép kiểm không phải đã chạy phép kiểm.** Khi có đúng bản và điều kiện, đội mới thực thi và ghi quan sát. Một tệp có ba nhãn Given/When/Then không tự tạo đồng thuận hay kết quả chạy; không bắt buộc một công cụ cụ thể.
+
+**Nhìn vào cách đội làm:** ở một tính năng đổi lịch, người phát triển viết phép kiểm “từ chối đổi sau giờ đóng”, thấy phép kiểm bắt đúng hành vi cũ, sửa vừa đủ cho qua rồi chỉnh lại mã. Điểm nhấn là gì?
+
+<details>
+<summary>Đối chiếu dấu hiệu từ phép kiểm nhỏ</summary>
+
+Đó là TDD: phép kiểm nhỏ bắt sai hành vi, sau đó dẫn mã đi qua chu trình đỏ, xanh và tái cấu trúc. Nếu chỉ có một phép kiểm chạy sau khi viết mã, chưa có bằng chứng nó đã dẫn việc xây.
+
+</details>
+
+**Nhìn vào cách cả nhóm dùng ví dụ:** trước khi xây đổi lịch, PO, tester và người phát triển chốt ví dụ dùng làm điều kiện nhận tính năng, rồi viết lại bằng ngôn ngữ hành vi họ cùng hiểu. Có cần chọn đúng một trong ATDD và BDD không?
+
+<details>
+<summary>Đối chiếu hai mục đích có thể đi cùng</summary>
+
+Không. Việc cùng chốt ví dụ chấp nhận để dẫn phần xây là trọng tâm ATDD; việc cùng khám phá và diễn đạt hành vi quan sát được là trọng tâm BDD. Một tệp Given/When/Then do một người viết mà không có bằng chứng trao đổi hay sử dụng thì chưa cho thấy cả nhóm đã áp dụng cách làm này.
+
+</details>
+
+### Lượt kiểm tích hợp còn thiếu
+
+Trên <Term term="staging" gloss="môi trường diễn tập ngoài môi trường thật" locale="vi" />, cần đúng bản theo r1 đã nối ứng dụng, worker và hộp thư thử. Đặt lại dữ liệu, bật mute, tạo E-17 một lần và đợi hết việc của sự kiện. Nếu chỉ thấy thông báo trong ứng dụng, còn thiếu quan sát nào?
+
+<details>
+<summary>Đối chiếu điều kiện và quan sát còn thiếu</summary>
+
+Cần kiểm hộp thư thử cũng theo E-17; kỳ vọng ở lượt mute là **1 trong ứng dụng, 0 email**. Chưa có kết quả vì lượt tích hợp theo r1 **chưa chạy**. Lượt kiểm nhỏ về quyết định gửi không thay lượt này; hộp thư thử cũng không nói thư được chuyển đến hộp thư thật.
+
+</details>
+
+## Thử chuyển sang quyền xem bản in PDF
+
+Nhân viên được xuất PDF. Bản nháp nói khách ngoài không được tải xuống, nhưng không nói khách có được mở **xem trước khi in**. Bạn sẽ hỏi gì khi chưa có bản chạy?
+
+<details>
+<summary>Đối chiếu câu hỏi làm rõ</summary>
+
+Hỏi việc cấm tải xuống có bao gồm chặn xem trước khi in hay không. Dùng hai ví dụ cùng tài liệu cho khách và nhân viên để làm rõ quyền thay vì đoán từ tên nút. Có thể cấm tải mà vẫn cho xem trước; hai hành động cần kỳ vọng riêng.
+
+</details>
+
+**Sau khi có bản chạy:** ở trình duyệt rộng **390 px**, dấu hiệu nào cho biết khách có mở được xem trước theo quy tắc đã chốt?
+
+<details>
+<summary>Đối chiếu quan sát cần lấy</summary>
+
+Dùng tài khoản khách thử mở tài liệu, thao tác mở xem trước và ghi lại màn có mở hay có thông báo chặn, rồi đối chiếu với quy tắc. Dấu hiệu mở được màn xem trước không chứng minh có thể tải xuống; kiểm chuyện tải bằng lượt riêng nếu phạm vi yêu cầu.
+
+</details>
 
 <LearningBlock kind="takeaways" locale="vi" id="f02-02-takeaways">
 
-- Dời hoạt động về sớm khi đã có đối tượng và căn cứ phù hợp.
-- Chọn vòng kiểm nhỏ để dẫn bước xây, ví dụ chấp nhận để cùng chốt điều phải xây, và ví dụ hành vi nối với thực thi để cả đội cùng hiểu và lấy phản hồi.
-- Tới khi các phần kết nối được, vẫn phải kiểm các điều kiện và hành vi vốn không thể quan sát sớm hơn.
+- Đưa câu hỏi có thể trả lời đáng tin về sớm hơn, không thay lượt kiểm trên đúng bản chạy bằng thảo luận hoặc một kết quả ở phần chạy riêng.
+- TDD dùng phép kiểm nhỏ để dẫn việc sửa mã; ATDD dùng ví dụ chấp nhận đã cùng chốt để dẫn tính năng; BDD dùng ví dụ hành vi để cùng hiểu và hướng tới kiểm được.
 
 </LearningBlock>

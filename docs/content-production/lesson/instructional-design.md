@@ -60,7 +60,7 @@ Choose by knowledge type, not a template or media quota:
 | Tool action | Authorized annotated screenshot or faithful illustrative UI with context. |
 | Decision or application | Scenario, prediction, manipulation or interactive model with feedback and static equivalent. |
 
-Forms may complement each other or serve several KUs. If a diagram would materially help but may mislead, first try a simplified annotated alternative (sketch, accurate labels/conditions and limitation), compare learning fit, and record the reviewed rationale before dropping it. Do not default to prose or generic disclosure because production is easier. CP-03 owns teaching choices and early gap decisions; CP-05/06 produces and confirms actual feasibility. Existing lesson-level CP-QG02–04 minima remain; a visual elsewhere cannot cure a material local gap. AR-06 checks the actual storyboard against frozen learner expectations before CP-04. Reuse KU references, no extra artifact.
+Forms may complement each other or serve several KUs. If a diagram would materially help but may mislead, first try a simplified annotated alternative (sketch, accurate labels/conditions and limitation), compare learning fit, and record the reviewed rationale before dropping it. Do not default to prose or generic disclosure because production is easier. CP-03 owns teaching choices and early gap decisions; CP-05/06 produces and confirms actual feasibility. Existing lesson-level CP-QG02–04 minima remain; a visual elsewhere cannot cure a material local gap. AR-06 checks the actual storyboard against pinned learner outcomes/criteria before CP-04. Reuse KU references, no extra artifact.
 
 ## Four layers
 1. Lesson Shell: global header, breadcrumb/sidebar/TOC, Lesson Header, PDF/bookmark, footer; stable product contracts.
@@ -74,7 +74,7 @@ Forms may complement each other or serve several KUs. If a diagram would materia
 
 ## Stage quality loop
 
-For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): AR-06 independently derives expected outcomes, prerequisites, causal model and learner probes before opening the designer's plan. Verify teaching progression, concept depth, useful worked examples, cross-lesson continuity, cognitive load and transfer. Reject superficial outlines or unexplained relationships before CP-04. No fixed heading or length quota.
+For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): AR-06 independently verifies the designer's actual plan against pinned outcomes, prerequisites, expected causal model and authoritative knowledge; check proposed probes, not criterion adaptation to the candidate. Verify teaching progression, concept depth, useful worked examples, cross-lesson continuity, cognitive load and transfer. Reject superficial outlines or unexplained relationships before CP-04. No fixed heading or length quota.
 
 ## Plan the learner experience — CP-QG01–04 / CP-QG07
 

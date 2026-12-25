@@ -35,11 +35,11 @@ Read the actual Summary and MDX against [instructional design](instructional-des
 
 ## Stage quality loop
 
-For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): The existing CP-08 rubric is the default weighted actual-lesson profile; QL mandatory 90 threshold and zero material findings apply per lesson. Independently check upstream research/design/content and actual integrated MDX/Summary/generated PDF content against frozen independent expectations, not producer reports. This supersedes guidance-only/when-supported wording for QL scope; CP-09 actual PDF/browser checks remain.
+For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): The existing CP-08 rubric is the default weighted actual-lesson profile; QL mandatory 90 threshold and zero material findings apply per lesson. Independently check upstream research/design/content and actual integrated MDX/Summary/generated PDF content against pinned approved expectations and authoritative evidence, not producer reports. This supersedes guidance-only/when-supported wording for QL scope; CP-09 actual PDF/browser checks remain.
 
 ## Independent learner evidence — CP-QG07 at CP-03/04/05/06/08
 
-AR-06 freezes material outcomes, prerequisites, misconceptions, probes and criteria/key before seeing producer outputs, using the approved curriculum brief and authoritative knowledge; compares upstream artifacts at CP-03–06.
+At CP-03–06, AR-06 independently checks actual artifacts against approved curriculum/criteria and authoritative knowledge under QL. Expert familiarity with the candidate does not itself invalidate review; non-authorship and concrete evidence remain mandatory. At CP-08, lock answer-hidden probes and key before learner dispatch, using pinned outcomes, prerequisites and misconceptions; record exact candidate and source.
 
 CP-08:
 1. AR-06 supplies locked answer-hidden probes and separate sealed key to Mít. Mít launches a real Fresh-context Learner as below, freezes its unedited response, returns it to AR-06; no AR-06 delegation or Mít substantive judgment.

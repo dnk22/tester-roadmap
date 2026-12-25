@@ -8,35 +8,41 @@ locale: "vi"
 version: 1
 ---
 
-## Phản hồi để quyết định bước tiếp theo
+**DevOps** phối hợp phát triển, kiểm thử và vận hành để giao phần mềm tin cậy. **CI (tích hợp liên tục)** thường xuyên ghép thay đổi nhỏ vào kho chung, tạo bản chạy và kiểm. Mỗi kết quả chỉ có nghĩa với bản, dữ liệu, căn cứ và phạm vi đã kiểm.
 
-**DevOps** (phối hợp giữa phát triển, kiểm thử và vận hành) cho các bên cùng nhìn bằng chứng và chuyển phản hồi về người có thể xử lý. **Continuous integration (CI)** (tích hợp liên tục) thường xuyên đưa thay đổi nhỏ vào nền mã chung, tạo bản có thể chạy (build) và chạy kiểm tra nhanh để sớm thấy sai lệch. **Continuous testing** (kiểm thử liên tục) lấy phản hồi ở nhiều điểm: có kiểm nhanh, kiểm sau khi lắp các phần cần thiết và đánh giá bằng tay. Không có một bước “Test” bắt buộc cho mọi đội, cũng không cần chạy hết mỗi lần tích hợp.
+## Hai tín hiệu trên cùng một bản
 
-- **Continuous delivery**: duy trì khả năng triển khai bản đủ điều kiện khi cần. Có thể vẫn có người quyết định mỗi lần đưa bản lên môi trường phục vụ người dùng thật (PROD).
-- **Continuous deployment**: bản đủ điều kiện được tự động đưa lên PROD theo chính sách, không có quyết định thủ công cho từng lần triển khai. Tự đưa bản lên môi trường kiểm thử (TEST) chưa đủ chứng minh điều này. Nhóm vẫn có thể quyết định riêng, bằng tay, khi nào mở tính năng đã triển khai cho người dùng.
+Ở kho giả định, **A17** là mã bản chạy; **staging** là môi trường diễn tập ngoài môi trường thật; **SKU** là mã mặt hàng dạng chữ. Dữ liệu Z3 đã xác nhận ở khu A: `0007` (5) và `0042` (12) đã duyệt; `0099` (8) nháp. Quy tắc xuất chỉ lấy dòng đã duyệt, giữ số 0 đầu SKU, không quan trọng thứ tự.
 
-## Đọc một chuỗi kiểm giữ chỗ
+| A17                          | Bằng chứng                                                       |
+| ---------------------------- | ---------------------------------------------------------------- |
+| Kiểm nhanh khi tích hợp      | 18/18 qua, kể cả chuyển riêng dòng `0042` vào tệp.               |
+| EX-02, bắt buộc trên staging | Mong đợi `0007`: 5 và `0042`: 12; tệp mô phỏng chỉ có `0007`: 5. |
 
-Trong ví dụ giả lập, một yêu cầu hợp lệ ở TEST-Tu-2 phải hiện “đã giữ” trong tối đa 5 giây. **Gate** là điều kiện để được đi tiếp; nó có phạm vi, không phải chứng nhận cả bản.
+**EX-02 không đạt; giữ A17.** Dòng nháp được loại nhưng thiếu `0042`. Kiểm riêng một dòng không qua bước chọn nhiều dòng, nên hai tín hiệu không mâu thuẫn, chưa rõ nguyên nhân. Dùng chung hồ sơ: phát triển xem logic, tester đối chiếu quy tắc/dữ liệu, vận hành xác nhận môi trường.
 
-| Bước                                         | Quan sát và kết luận                                                                                                                 |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| P-203: tạo bản và kiểm nhỏ                   | Tạo bản thành công; 14/14 kiểm thành phần đạt với phụ thuộc giả báo “đã giữ”. Chưa đo thời gian của luồng tích hợp.                  |
-| P-203: kiểm tích hợp                         | Giây thứ 5 vẫn “đang xử lý”: gate không đạt. Lượt kiểm khám phá vì vậy chưa chạy, không phải không đạt. Chưa biết phần nào gây chậm. |
-| P-204: cùng phép kiểm, điều kiện tương đương | “Đã giữ” tại giây thứ 3: riêng phép kiểm này đạt; chưa kết luận toàn luồng hay quyền chuyển PROD.                                    |
+Nạp Z3 lỗi thì EX-02 chưa chạy, chưa thể kết luận thiếu dòng. Sau xử lý, kiểm EX-02 trên đúng ứng viên; **đổi mã thì bản mới cần kết quả mới**. Khi EX-02 đã đạt, quan sát người thử ở **360 px** tìm và dùng nút “Tải bảng đếm” không bị khuất/cắt, phân biệt đang tải với đã xong. Cả hai lượt sau xử lý chưa chạy.
 
-Khi bàn giao, ghi bản, môi trường, điều kiện, kết quả mong đợi, điều quan sát và phần chưa chạy. Nếu thiếu dữ liệu thử nên chưa bắt đầu, hãy nêu rõ trở ngại chuẩn bị chứ không báo sai lệch nghiệp vụ chưa quan sát.
+Tự động hóa phép so tệp giúp lặp nhanh, giảm công tay; người thao tác cho bằng chứng giao diện. Công cụ, dữ liệu và bộ kiểm cần duy trì; kiểm chập chờn, điều kiện không đại diện dễ gây hiểu sai. **Kiểm thử liên tục** kết hợp các lượt phù hợp ở nhiều mốc, không phải một bước cố định.
 
-Kiểm tự động đáng tin cho phản hồi nhanh, lặp lại kiểm hồi quy, có thể tạo điều kiện chạy nhất quán và làm rõ tín hiệu như thời gian phản hồi. Cần đổi lại công viết, chạy và bảo trì bộ kiểm, dữ liệu thử và môi trường. Phép kiểm chập chờn hoặc mô phỏng không đại diện có thể cho tín hiệu sai. Con người vẫn cần kiểm khám phá, thử mức dễ dùng và đối chiếu nhu cầu.
+## Sẵn sàng, cài mã và mở quyền dùng
 
-## Nhìn lại bằng dấu hiệu so sánh được
+**Continuous delivery** giữ bản có thể cài an toàn khi cần, có thể vẫn chờ duyệt từng lần. **Continuous deployment** tự cài bản đạt điều kiện vào môi trường thật, không duyệt thủ công riêng từng bản.
 
-**Retrospective** (buổi nhìn lại cách làm) hỏi điều gì nên giữ, điều gì nên thử cải thiện và khi nào xem tác dụng; dùng được ngoài Agile. Trong Scrum, Sprint Retrospective xem cách làm, còn Sprint Review xem kết quả Sprint và điều chỉnh hướng sản phẩm với các bên liên quan.
+Ở bản khác A17 (giả định), đã cài nhưng công tắc tắt: người dùng thường chưa dùng tính năng mới. Nếu được phép mở cho nhóm thử, có thể theo dõi lượt xuất và việc thiếu dòng. Chỉ biết mã đã cài không suy ra chính sách cài tự động; chưa có quan sát cài, mở hay theo dõi thật.
 
-Ví dụ: 3/5 lượt tích hợp thiếu bộ chỗ trống thử, không phải ba lỗi giữ chỗ. Giữ bộ kiểm nhanh khoảng 2 phút. Một người bên dev/test theo dõi việc xác nhận dữ liệu trước lượt kiểm và tách nhãn “thiếu dữ liệu” khỏi “kiểm không đạt”. Sau 5 lượt tương đương, xem có thiếu không quá 1/5 lượt mà không làm phản hồi ban đầu chậm đáng kể không. Kết quả 2/5 chưa đạt mục tiêu; nếu chưa đo thời gian sau thì chưa biết tác động đến tốc độ. Mẫu nhỏ này không chứng minh nguyên nhân.
+## Nhìn lại bằng một phép đo rõ
 
-## Tài liệu tham khảo
+**Retrospective (nhìn lại cách làm)** sau vòng lặp, đợt phát hành hoặc khi cần: chọn cải tiến quy trình, đo lại, không đổ lỗi.
 
-- [ISTQB CTFL v4.0.1, §2.1.4 và §2.1.6 (tr. 26–28)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26): DevOps, kiểm thử và retrospective.
-- [DORA: Continuous delivery](https://dora.dev/capabilities/continuous-delivery/): duy trì khả năng triển khai khi cần.
-- [Scrum Guide 2020: Sprint Retrospective](https://scrumguides.org/scrum-guide#sprint-retrospective): mục đích của buổi nhìn lại trong Scrum.
+**Ví dụ giả định khác A17:** hai thay đổi xuất bảng tương đương chờ staging. Đo từ khi bản sẵn sàng và có yêu cầu kiểm đến kết quả staging đầu tiên đã chạy, đúng bản, dữ liệu và phép kiểm, đủ để hành động. 09:00 đến 09:45: **45 phút**; 10:10 đến 11:00: **50 phút**. Yêu cầu 14:00, báo lỗi chuẩn bị 14:05, kết quả dùng được 14:20: **20 phút**. Kết quả không đạt vẫn tính nếu dùng được; tin lỗi chuẩn bị và kiểm nhanh xanh chưa kết thúc phép đo.
+
+Tester Linh cùng vận hành xác nhận staging/dữ liệu trước hai lượt tương đương kế tiếp. So lại với cùng mốc và phép kiểm; ghi riêng lượt thiếu kết quả hoặc không tương đương. Chưa đo lại. Nếu còn mục tiêu kiểm nhanh đúng hạn, đo riêng, xét cả hai điều kiện.
+
+**Độ đầy đủ báo cáo:** trong bốn lỗi staging tương đương A14–A17, chỉ báo cáo đầu A15 đủ mã bản, dữ liệu, lượt kiểm lỗi (**1/4**); Z3 ở chỗ khác không bù A17. Linh cùng phát triển và vận hành đề xuất thêm ba trường vào mẫu báo cáo đầu trước vòng sau. Đếm báo cáo đầu đủ của bốn lỗi tương đương tiếp theo, mục tiêu **4/4**, chưa đo lại. Hai trong ba đủ thì ghi **2/3**, chưa kết luận đạt; không pha lượt không lỗi. Tỷ lệ này không đo thời gian phản hồi, độ tin cậy bản chạy hay công sức.
+
+## Đọc thêm
+
+- [ISTQB CTFL v4.0.1, §2.1.4 và §2.1.6](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26): phản hồi khi giao phần mềm và buổi nhìn lại.
+- [DORA: Continuous delivery](https://dora.dev/capabilities/continuous-delivery/): giữ phần mềm có thể triển khai khi cần.
+- [Pete Hodgson: Release Toggles](https://martinfowler.com/articles/feature-toggles.html#ReleaseToggles): tách cài mã và mở tính năng.
