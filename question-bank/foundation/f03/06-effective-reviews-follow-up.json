@@ -1,0 +1,484 @@
+[
+  {
+    "question": {
+      "id": "f03-06-q01",
+      "lessonId": "foundation-f03-effective-reviews-follow-up",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhóm rà soát bản đặc tả quyền của bảng đặt phòng làm việc. Hai đoạn quy định xem và sửa khung giờ dùng chung một nhóm người. Hiện nhóm chia hai đoạn cho hai lượt không liên hệ với nhau và ghi số phát hiện theo từng người, chưa có tiêu chí kết thúc. Điều chỉnh nào giúp lượt rà soát có ích hơn? Chọn tất cả phương án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đặt số phát hiện tối thiểu cho mỗi người và kết thúc lượt khi mọi người đạt số được giao trên đúng bản đặc tả."
+        },
+        {
+          "id": "b",
+          "content": "Nêu hai quyền cần làm rõ và chốt tiêu chí kết thúc có thể kiểm lại trên đúng phiên bản tài liệu."
+        },
+        {
+          "id": "c",
+          "content": "Đọc quy tắc xem và sửa trong cùng một phần vừa sức, để đối chiếu được khi chúng có điều kiện chung."
+        },
+        {
+          "id": "d",
+          "content": "Giao mỗi quy tắc cho một người, gộp tổng số phát hiện ở cuối mà không cần so lại hai điều kiện."
+        }
+      ],
+      "correctAnswers": ["b", "c"],
+      "explanation": "Tiêu chí đối chiếu giúp biết hai quyền đã rõ đến đâu. Giữ hai quy tắc có điều kiện chung trong một phần giúp nhận ra chỗ lệch; gộp số ghi chú sau khi đọc tách rời không làm phép so đó. Số phát hiện có thể hỗ trợ theo dõi nhưng không thay mục tiêu hoặc đo chất lượng từng người.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.5: Các yếu tố thành công của review",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=37",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-06-q02",
+      "lessonId": "foundation-f03-effective-reviews-follow-up",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản hướng dẫn cho quầy sự kiện cần giúp nhân viên mới cùng hiểu luồng và hỏi những chỗ chưa rõ. Tác giả có thể dẫn giải; lần này không cần chốt phương án kỹ thuật hay nộp hồ sơ chính thức. Mọi người thường nhận bản chưa đọc ngay hôm họp, một nhân viên đang quá tải; quản lý có thể bố trí giờ đọc và chia lại việc. Cách tổ chức nào phù hợp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Gửi bản sớm và chia lại lượt đọc; để nhóm kỹ thuật điều phối buổi chọn cách triển khai, rồi gửi quyết định cho nhân viên mới."
+        },
+        {
+          "id": "b",
+          "content": "Để tác giả dẫn walkthrough, ghi câu hỏi tại buổi; gửi bản khi bắt đầu và giữ nguyên việc của người đang quá tải."
+        },
+        {
+          "id": "c",
+          "content": "Để tác giả dẫn walkthrough trên bản đã gửi trước; quản lý dành giờ đọc và chia lại việc để mọi người chuẩn bị câu hỏi."
+        },
+        {
+          "id": "d",
+          "content": "Gửi bản sớm và dành giờ đọc cho cả nhóm; thu góp ý riêng bằng mẫu, lấy tổng số ghi chú làm dấu hiệu đã hiểu chung."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Walkthrough dùng được tác giả để giúp nhân viên mới cùng hiểu và hỏi. Giờ đọc trước và chia lại tải là cách quản lý hỗ trợ trong ca này, không phải thủ tục bắt buộc cho mọi walkthrough. Một buổi chốt kỹ thuật lệch mục tiêu. Gửi ngay lúc họp không giải quyết chuẩn bị; tổng số góp ý cũng không chứng minh mọi người hiểu giống nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.4–3.2.5: Chọn loại review và tạo điều kiện chuẩn bị",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-06-q03",
+      "lessonId": "foundation-f03-effective-reviews-follow-up",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi rà soát các mẫu thông báo ở không gian làm việc chung, nhóm đã có đúng phạm vi, phiên bản và thời gian chuẩn bị. Biên bản ghi một câu hỏi là quyết định đã chốt; trong buổi, một ý kiến trái chiều có dẫn chứng lại không được nghe. Cách cải thiện nào xử lý đúng hai vấn đề?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dành thêm giờ để mỗi người đọc lại bản đúng; yêu cầu họ nộp đủ nhận xét trước khi nhóm họp lần nữa."
+        },
+        {
+          "id": "b",
+          "content": "Nhờ người chịu trách nhiệm quyết định sửa biên bản; dùng bản sửa đó làm căn cứ kết thúc việc thảo luận."
+        },
+        {
+          "id": "c",
+          "content": "Cho nhóm bỏ phiếu giữa hai cách diễn giải; giữ biên bản hiện tại rồi bổ sung số phiếu bên cạnh câu đang tranh luận."
+        },
+        {
+          "id": "d",
+          "content": "Hướng dẫn người ghi tách câu hỏi khỏi quyết định; điều phối để cả nhóm xem căn cứ của ý kiến trái chiều."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Sai sót nằm ở cách ghi và điều phối. Biên bản phải phản ánh câu nào chưa chốt; ý kiến khác cần được nghe rồi so với câu chữ để cả nhóm học được chỗ dễ hiểu nhầm. Đọc lại không tự sửa hai việc này. Nhờ người có thẩm quyền sửa biên bản hay bỏ phiếu không thay được việc làm rõ căn cứ và không tự biến câu hỏi thành quyết định.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.3: Trách nhiệm của người ghi biên bản và điều phối",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.5: Hướng dẫn theo vai trò, điều phối và cải tiến",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=37",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-06-q04",
+      "lessonId": "foundation-f03-effective-reviews-follow-up",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Đặc tả xuất tệp của trung tâm truyền thông có một đoạn cần sửa theo quyết định đã chốt, và một điều kiện liên quan chưa thống nhất. Tác giả đã nhận mã đoạn và hướng sửa. Nhóm đào tạo cần biết điều kiện đó để viết tài liệu, còn chị Mai là người có quyền chốt. Nhóm nên gửi hay giữ nội dung nào trong bàn giao? Chọn tất cả phương án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ cho tác giả mã đoạn, hướng sửa đã chốt và yêu cầu báo đúng bản mới để nhóm có thể đối chiếu lại."
+        },
+        {
+          "id": "b",
+          "content": "Gửi cho nhóm đào tạo hướng sửa đã chốt, rồi đề nghị dùng cùng cách xử lý đó cho điều kiện đang chờ quyết định."
+        },
+        {
+          "id": "c",
+          "content": "Chuyển điều kiện còn mở cho tác giả tự thống nhất với nhóm đào tạo, rồi báo lại chị Mai sau khi đã sửa đoạn."
+        },
+        {
+          "id": "d",
+          "content": "Báo cho nhóm đào tạo phần nào chưa thể dùng làm quy tắc; chuyển câu hỏi và tác động có thể có tới chị Mai."
+        }
+      ],
+      "correctAnswers": ["a", "d"],
+      "explanation": "Phản hồi cho tác giả phải đủ cụ thể để sửa và kiểm lại. Nhóm đào tạo cần biết phần đang mở để không viết dựa vào giả định; chị Mai cần câu hỏi và tác động để chốt. Hướng sửa của đoạn đã rõ không tự mở rộng sang điều kiện khác, và những người chịu ảnh hưởng không vì thế có quyền quyết định.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.5: Các yếu tố thành công của review",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=37",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-06-q05",
+      "lessonId": "foundation-f03-effective-reviews-follow-up",
+      "type": "SINGLE_CHOICE",
+      "content": "Người có quyền quyết định đã chốt rằng bản thông báo công cộng phải ghi hai nơi nhận bản sao. Tác giả nhắn “đã bổ sung cả hai”, nhưng chưa gửi phiên bản hay câu chữ cập nhật. Theo cách theo dõi trong bài, ghi gì ở thời điểm này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi đã xác minh trên tài liệu, đính kèm quyết định và tin nhắn để người khác biết bản thông báo đã đủ hai nơi."
+        },
+        {
+          "id": "b",
+          "content": "Ghi còn mở do bản sửa mới có một nơi nhận, rồi yêu cầu tác giả bổ sung nơi thứ hai vào đoạn đã sửa."
+        },
+        {
+          "id": "c",
+          "content": "Ghi còn mở do chưa có quyết định về nơi nhận; hỏi người có thẩm quyền xác nhận lại cả hai nơi nhận."
+        },
+        {
+          "id": "d",
+          "content": "Ghi đã báo sửa, chờ xác minh; lấy đúng phiên bản và đối chiếu hai nơi nhận với quyết định."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Quyết định đã rõ và có báo sửa, nhưng không có bản để kiểm. Tin nhắn không phải bằng chứng đã thấy đủ hai nơi; cũng không chứng minh thiếu một nơi hay buộc chốt lại quy tắc. Việc tiếp theo là lấy đúng bản và đối chiếu câu chữ.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.2: Phân tích, theo dõi, sửa và báo cáo kết quả review",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-06-q06",
+      "lessonId": "foundation-f03-effective-reviews-follow-up",
+      "type": "SINGLE_CHOICE",
+      "content": "Người phụ trách hồ sơ thiết bị đã chốt: lưu số đo gốc và ghi số điều chỉnh ở một mục riêng nhìn thấy được. Người rà soát đã đọc trọn bản sửa V3. V3 yêu cầu nhập số điều chỉnh vào chính ô số đo gốc, ghi đè số cũ; phần chỉnh sửa không có nơi lưu riêng. Nhóm nên cập nhật phát hiện thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Còn mở: ghi V3 đang làm mất số gốc và yêu cầu tách mục điều chỉnh trước lần đối chiếu tiếp."
+        },
+        {
+          "id": "b",
+          "content": "Đã báo sửa, chờ xác minh: yêu cầu gửi V3 đầy đủ để biết số gốc có thực sự được giữ trong hướng dẫn."
+        },
+        {
+          "id": "c",
+          "content": "Đã xác minh trên tài liệu: V3 đã nêu vị trí nhập số điều chỉnh nên người dùng biết chỗ cần nhập."
+        },
+        {
+          "id": "d",
+          "content": "Còn mở: đề nghị người phụ trách quyết định lại có giữ số cũ không, rồi mới đánh giá yêu cầu ghi đè của V3."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Đã có quyết định và V3 đầy đủ để cho thấy câu chữ không khớp: việc ghi đè làm mất mục gốc theo chính hướng dẫn. Đây không phải chờ lấy đủ phiên bản và không cần hỏi lại tiêu chí đã chốt. Việc V3 có chỗ nhập giá trị điều chỉnh chỉ đáp ứng một phần; cần giữ số gốc và có mục riêng rồi đọc lại bản sửa.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.2: Phân tích, theo dõi, sửa và báo cáo kết quả review",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-06-q07",
+      "lessonId": "foundation-f03-effective-reviews-follow-up",
+      "type": "SINGLE_CHOICE",
+      "content": "Hướng dẫn in tranh phải nêu cả khổ giấy tại mục 1 và dấu định hướng tại mục 2. Tác giả báo đã sửa V4. Bản xem trước V4 hiển thị đúng khổ giấy, nhưng bị cắt trước mục 2; nhóm chưa đọc được bản đầy đủ. Với phát hiện cần kiểm cả hai mục, nhận định nào có căn cứ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Còn mở do V4 thiếu dấu định hướng; ghi vị trí lỗi là mục 2 và yêu cầu tác giả bổ sung nội dung."
+        },
+        {
+          "id": "b",
+          "content": "Đã xác minh trên tài liệu; tiêu chí khổ giấy đã khớp và tác giả cũng báo đã cập nhật phần còn lại."
+        },
+        {
+          "id": "c",
+          "content": "Đã báo sửa, chờ xác minh; lấy bản V4 đầy đủ và đối chiếu cả hai mục trước khi đổi trạng thái."
+        },
+        {
+          "id": "d",
+          "content": "Còn mở do yêu cầu về dấu định hướng chưa được duyệt; hỏi lại người ra quyết định rồi mới lấy V4."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Điểm bị cắt trong bản xem trước không nói mục 2 có hay thiếu trong V4 đầy đủ. Mục 1 chỉ xác minh được một phần; tin nhắn không bổ sung bằng chứng ở mục 2. Quyết định về hai điều kiện đã có, nên cần lấy đúng bản để kiểm đủ chứ không hỏi lại yêu cầu hay báo ngay một sai khác chưa thấy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.2: Phân tích, theo dõi, sửa và báo cáo kết quả review",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-06-q08",
+      "lessonId": "foundation-f03-effective-reviews-follow-up",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản cũ của hướng dẫn màn hình ga tàu điện vừa yêu cầu hiện nhãn “Đổi vị trí lên tàu” vừa yêu cầu giữ nhãn “Lên tàu tại đây” khi bật chế độ cảnh báo. Quyết định cho cùng điều kiện là hiện nhãn thứ nhất và ẩn nhãn thứ hai. Nhóm đã đọc đúng V5: hai câu đều khớp quyết định và cùng chỉ rõ chế độ cảnh báo. Mục ghi nào sát với bằng chứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Còn mở đến khi đo được hành vi trên màn hình thật; văn bản không đủ để đổi trạng thái của phát hiện về câu chữ."
+        },
+        {
+          "id": "b",
+          "content": "Đã xác minh trên V5 một phát hiện liên kết hai câu, giới hạn ở điều kiện cảnh báo; chưa kiểm tra màn hình chạy."
+        },
+        {
+          "id": "c",
+          "content": "Đã xác minh hai phát hiện độc lập trên V5, vì một câu quy định hiện nhãn còn câu kia quy định ẩn nhãn."
+        },
+        {
+          "id": "d",
+          "content": "Đã xác minh luồng hiển thị trong và ngoài chế độ cảnh báo, vì hai câu V5 đã mô tả được hai nhãn."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Phát hiện là xung đột giữa hai câu trong cùng một điều kiện, không phải hai lỗi riêng theo số câu. Cả hai đã khớp quyết định trên V5 nên có thể xác minh phần tài liệu mà không đợi chạy hệ thống. Bằng chứng này không bao quát khi tắt cảnh báo và không phải kết quả thực thi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.2: Phân tích, theo dõi, sửa và báo cáo kết quả review",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-06-q09",
+      "lessonId": "foundation-f03-effective-reviews-follow-up",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Sổ hướng dẫn lưu mẫu môi trường V6 đã được đối chiếu với quyết định D8: đoạn về lời nhắc hết hạn ghi đúng nội dung thông báo. Việc kho thư mục nào phải nhận nhắc vẫn chưa được người phụ trách kho quyết định. Tổ phân tích chuẩn bị ca kiểm tài liệu và có một người được giao theo dõi lần sửa tiếp. Nên bàn giao những mục nào? Chọn tất cả phương án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng lời nhắc trong V6 làm căn cứ khẳng định các kho đều phải nhận nhắc, để tổ phân tích viết kết quả mong đợi chung."
+        },
+        {
+          "id": "b",
+          "content": "Dẫn đoạn V6 đã đối chiếu và quyết định D8, nêu rõ bằng chứng chỉ áp dụng cho nội dung của lời nhắc."
+        },
+        {
+          "id": "c",
+          "content": "Ghi cả lời nhắc lẫn phạm vi kho là chờ xác minh, rồi giữ lại bản bàn giao đến khi có phiên bản tiếp theo."
+        },
+        {
+          "id": "d",
+          "content": "Ghi riêng câu hỏi kho nào phải nhận; chuyển cho người phụ trách và theo dõi để đối chiếu lại khi có quyết định."
+        }
+      ],
+      "correctAnswers": ["b", "d"],
+      "explanation": "Có thể chuyển ngay phần câu chữ đã khớp cùng phiên bản và quyết định, cho đúng phạm vi. Chính sách về kho chưa được chốt thì phải giao đúng người và theo dõi, không suy từ nội dung lời nhắc. Gom hai mục thành một trạng thái làm mất cả bằng chứng đã có lẫn thông tin cần xử lý tiếp.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.2: Phân tích, theo dõi, sửa và báo cáo kết quả review",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-06-q10",
+      "lessonId": "foundation-f03-effective-reviews-follow-up",
+      "type": "SINGLE_CHOICE",
+      "content": "Quầy tiếp nhận góp ý đã rà soát V7. Mục phản hồi trên phiếu giấy khớp quyết định K2; cách phản hồi cuộc gọi chưa có quyết định. Người phân tích tiếp theo ghi tắt “đã review mọi kênh” để chuẩn bị các kỳ vọng. Nhóm nên thay dòng bàn giao đó bằng nội dung nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phiếu giấy: V7 khớp K2, tiếp tục phân tích. Cuộc gọi: chuyển câu hỏi đến đầu mối chốt."
+        },
+        {
+          "id": "b",
+          "content": "Đối chiếu được mục phiếu giấy ở V7 với K2; áp quy tắc đó cho cuộc gọi đến khi có tài liệu yêu cầu riêng."
+        },
+        {
+          "id": "c",
+          "content": "Ghi cả hai kênh chưa sẵn sàng phân tích; chờ có quyết định cho cuộc gọi rồi mới bàn giao mục phiếu giấy."
+        },
+        {
+          "id": "d",
+          "content": "Ghi mục phiếu giấy đã chạy đúng theo V7; tiếp tục phân tích cuộc gọi khi có báo cáo thực hiện trên quầy."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Ghi rõ bản, quyết định và kênh để người phân tích dùng được phần đã rõ. Cuộc gọi cần quyết định riêng, không mượn kỳ vọng từ phiếu giấy cũng không giữ lại phần phiếu giấy chỉ vì còn điểm mở. Đối chiếu tài liệu chưa phải chạy thử quy trình.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.2: Phân tích, theo dõi, sửa và báo cáo kết quả review",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-06-q11",
+      "lessonId": "foundation-f03-effective-reviews-follow-up",
+      "type": "SINGLE_CHOICE",
+      "content": "Hướng dẫn ghi chú ảnh bảo quản hiện vật V3 có hai thay đổi: câu về vị trí ghi tình trạng đã được đối chiếu và khớp quyết định; câu về tên người duyệt còn tranh luận, chờ người phụ trách chốt. Trường tiêu đề nguồn không đổi, được dẫn chỉ để định vị mẫu. Mục bàn giao nào ghi đúng những gì đã biết?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi hai mục đã xác minh là vị trí ghi tình trạng và tiêu đề nguồn; để trống phần tên người duyệt đến khi có câu mới."
+        },
+        {
+          "id": "b",
+          "content": "Ghi vị trí ghi tình trạng đã khớp ở V3, dùng tiêu đề làm ngữ cảnh; theo dõi và kiểm lại tên sau khi chốt."
+        },
+        {
+          "id": "c",
+          "content": "Ghi V3 đã sẵn sàng vì phần được thay đổi chính đã khớp; giữ cách ghi tên đang tranh luận như một hướng dẫn tạm thời."
+        },
+        {
+          "id": "d",
+          "content": "Chuyển cả hai thay đổi sang còn mở vì chưa đủ lúc ký duyệt; hẹn rà soát lại trường tiêu đề nguồn ở bản tiếp theo."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Vị trí ghi tình trạng có bằng chứng đối chiếu; tiêu đề không đổi chỉ giúp tìm mẫu, không phải một kết quả sửa. Tên người duyệt cần quyết định của đúng đầu mối và một lần kiểm lại. Không phủ nhận phần đã xác minh, cũng không biến nó thành kết luận về toàn V3 hay một chỉ dẫn tạm chưa được duyệt.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.2: Phân tích, theo dõi, sửa và báo cáo kết quả review",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
