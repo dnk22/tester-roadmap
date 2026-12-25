@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "f03-05-q01",
+      "lessonId": "foundation-f03-review-types",
+      "type": "SINGLE_CHOICE",
+      "content": "Một nhóm đang dựng bản nháp menu cho khóa học trực tuyến. Họ muốn phát hiện những chỗ dễ chọn nhầm trước khi làm tiếp. Ba đồng nghiệp tự xem bản nháp và để lại bình luận lúc thuận tiện; nhóm không quy định trình tự hay hồ sơ phải nộp. Cách gọi nào phù hợp với việc họ đang làm?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Walkthrough, vì các đồng nghiệp đều đi qua menu theo cùng thứ tự mà người thiết kế đã chọn."
+        },
+        {
+          "id": "b",
+          "content": "Informal review, vì nhóm góp ý để tìm điểm bất thường mà không phải theo quy trình định sẵn."
+        },
+        {
+          "id": "c",
+          "content": "Technical review, vì mỗi bình luận có thể dẫn tới một quyết định về cách tổ chức menu."
+        },
+        {
+          "id": "d",
+          "content": "Inspection, vì bình luận được lưu lại và người thiết kế có thể đọc chúng sau lần rà soát."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Đây là rà soát không chính thức: tìm chỗ bất thường mà không cần một trình tự hay hồ sơ quy định sẵn. Cùng đi qua menu không phải tác giả dẫn walkthrough. Có thể sửa menu sau góp ý không chứng minh đã điều phối một quyết định kỹ thuật. Lưu bình luận hữu ích, nhưng riêng dấu vết đó không đủ để gọi là inspection.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.4: Các loại review và yếu tố lựa chọn",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-05-q02",
+      "lessonId": "foundation-f03-review-types",
+      "type": "SINGLE_CHOICE",
+      "content": "Tại xưởng sáng chế, tác giả hướng dẫn dùng màn hình đăng ký lần lượt trình bày hai luồng để nhân viên mới hiểu lúc nào chọn từng luồng và đề xuất cách diễn đạt. Một kỹ sư xin làm rõ nguồn của nhãn trên màn hình; mục tiêu buổi này vẫn là hiểu hướng dẫn. Cách mô tả nào phù hợp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Technical review, vì nhóm đã dành một phần buổi trao đổi cho câu hỏi về nguồn của nhãn."
+        },
+        {
+          "id": "b",
+          "content": "Informal review, vì nhân viên có thể góp ý trực tiếp mà không cần một hồ sơ chính thức."
+        },
+        {
+          "id": "c",
+          "content": "Walkthrough, vì tác giả dẫn nhóm đi qua hướng dẫn để thống nhất cách hiểu."
+        },
+        {
+          "id": "d",
+          "content": "Inspection, vì nhóm lần lượt xem hai luồng để tìm những chỗ người đọc dễ nhầm."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Căn cứ chính là tác giả dẫn nhóm qua sản phẩm công việc để cùng hiểu và nêu ý kiến. Câu hỏi về nhãn không biến mục tiêu thành chốt kỹ thuật. Việc không có hồ sơ định sẵn không xóa đi vai trò dẫn dắt của tác giả. Đi lần lượt qua các luồng cũng chưa phải toàn bộ quy trình inspection.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.4: Các loại review và yếu tố lựa chọn",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-05-q03",
+      "lessonId": "foundation-f03-review-types",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhóm định dạng nhãn thiết bị có hai hồ sơ. X ghi lý do chọn cách mã hóa, được các kỹ sư đủ chuyên môn thống nhất qua một buổi có người điều phối. Y chứa kế hoạch rà soát bản đặc tả, ghi chú đọc riêng, biên bản phân tích, đối chiếu bản sửa và số đo phục vụ cải tiến. Nhận định nào đọc đúng mục đích của từng hồ sơ? Chọn tất cả phương án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "X ghi được một quyết định do nhiều kỹ sư thống nhất, nên tự nó cũng chứng minh đã thực hiện đầy đủ các hoạt động của inspection."
+        },
+        {
+          "id": "b",
+          "content": "X phù hợp với mục tiêu của technical review: người đủ chuyên môn được điều phối để thống nhất và ghi lại căn cứ kỹ thuật."
+        },
+        {
+          "id": "c",
+          "content": "Y có biên bản phân tích và bản sửa, nên có thể suy ra các kỹ sư đã chốt một lựa chọn mã hóa riêng trong lần đó."
+        },
+        {
+          "id": "d",
+          "content": "Y lưu dấu vết cho nhiều hoạt động của inspection; số đo cải tiến không thay thế bằng chứng đã kiểm lại bản sửa."
+        }
+      ],
+      "correctAnswers": ["b", "d"],
+      "explanation": "X làm rõ ai tham gia, việc được điều phối và lý do chọn; bằng chứng đó không tự chứng minh đủ quy trình inspection. Y giữ cả kết quả kiểm lại bản sửa và số đo cải tiến quy trình; hai phần không thay thế nhau. Biên bản phân tích của Y không cho biết đã có quyết định mã hóa riêng như X.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.4: Các loại review và yếu tố lựa chọn",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-05-q04",
+      "lessonId": "foundation-f03-review-types",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đã chọn inspection cho đặc tả bảng điều khiển năng lượng. Kế hoạch hiện để tác giả ghi biên bản vì người này hiểu rõ các thay đổi. Tác giả vẫn cần giải thích hai thay đổi khó và cập nhật đặc tả. Hai đồng nghiệp đủ năng lực đảm nhận các vai còn thiếu. Nhóm nên sửa phân công thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giao ghi biên bản cho đồng nghiệp; tác giả vẫn giải thích đặc tả và thực hiện phần sửa."
+        },
+        {
+          "id": "b",
+          "content": "Giữ tác giả ghi biên bản; giao đồng nghiệp điều phối để tách dẫn họp khỏi ghi chép."
+        },
+        {
+          "id": "c",
+          "content": "Giao ghi biên bản cho đồng nghiệp; chuyển tác giả sang phụ trách quy trình rà soát."
+        },
+        {
+          "id": "d",
+          "content": "Giao ghi biên bản và giải thích cho đồng nghiệp; để tác giả chỉ nhận bàn giao bản sửa sau buổi họp."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Trong inspection, tác giả không làm người ghi biên bản hoặc người phụ trách review. Có người khác điều phối không làm cho phương án tác giả ghi biên bản hợp lệ; chuyển tác giả sang phụ trách review cũng vướng ràng buộc. Không cần loại tác giả khỏi hoạt động: họ vẫn có thể giải thích và cập nhật sản phẩm công việc.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.4: Các loại review và yếu tố lựa chọn",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-05-q05",
+      "lessonId": "foundation-f03-review-types",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảng theo dõi của nhóm phần mềm quản lý xử lý thiết bị xếp bốn lần review theo mức độ quy định về vai trò, trình tự và hồ sơ. Bảng không ghi mục tiêu cụ thể hoặc kết quả đối chiếu của từng lần. Nhóm định dùng thứ hạng này làm điểm chất lượng. Nhận định nào có căn cứ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có thể dùng thứ hạng để so chất lượng nếu các lần review xem cùng loại tài liệu và đều có ghi chú."
+        },
+        {
+          "id": "b",
+          "content": "Một lần có đủ các đầu mục hồ sơ có thể được chấm chất lượng cao dù chưa biết mục tiêu của lần đó."
+        },
+        {
+          "id": "c",
+          "content": "Một lần thiếu mẫu báo cáo chuẩn có thể được chấm thấp hơn vì kết quả khó so sánh với các lần còn lại."
+        },
+        {
+          "id": "d",
+          "content": "Thứ hạng nói về mức chính thức; cần xem mục tiêu và bằng chứng thực tế mới đánh giá được mỗi lần."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Mức chính thức cho biết cách tổ chức và lưu dấu vết, không đo kết quả. Cùng loại tài liệu hoặc có ghi chú không làm hai lần có cùng đích. Hồ sơ đầy đủ cũng cần được đánh giá theo mục tiêu. Ngược lại, không có một mẫu báo cáo chung không tự nói lên chất lượng kém nếu lần đó không cần mẫu ấy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.4: Các loại review và yếu tố lựa chọn",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-05-q06",
+      "lessonId": "foundation-f03-review-types",
+      "type": "SINGLE_CHOICE",
+      "content": "Tài liệu bàn giao quầy tự phục vụ trên xe đã được mọi người hiểu giống nhau. Vấn đề còn lại là chọn giữa hai quy tắc chuyển lượt đã mô tả. Các chuyên gia dịch vụ có mặt; bên nhận cần lý do lựa chọn, không yêu cầu bộ hồ sơ quy trình đầy đủ. Cách tổ chức nào đáp ứng trực tiếp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Để tác giả trình bày lại hai quy tắc, thu câu hỏi từ người dự và ghi cách hiểu đã thống nhất."
+        },
+        {
+          "id": "b",
+          "content": "Điều phối chuyên gia so hai quy tắc theo bối cảnh sử dụng, chốt lựa chọn và lưu căn cứ."
+        },
+        {
+          "id": "c",
+          "content": "Đề nghị từng người đọc nhanh hai quy tắc và gửi ý kiến riêng, rồi bàn giao toàn bộ bình luận."
+        },
+        {
+          "id": "d",
+          "content": "Dành buổi đầu lập kế hoạch inspection đầy đủ, thu số đo quy trình và chuẩn bị các biểu mẫu."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Việc còn thiếu là một quyết định có căn cứ, không phải giải thích lại tài liệu. Rà soát kỹ thuật với chuyên gia và điều phối viên nhắm đúng đầu ra. Ý kiến rời là đầu vào chứ chưa có kết luận. Inspection có thể hữu ích khi cần đủ hoạt động và số đo, nhưng lập bộ hồ sơ ấy không phải cách trực tiếp nhất trong phạm vi đã nêu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.4: Các loại review và yếu tố lựa chọn",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-05-q07",
+      "lessonId": "foundation-f03-review-types",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Với bản đặc tả chỉ đường trong tòa nhà, hai mốc đã được chốt. Ở mốc đầu, tác giả cần giúp đồng nghiệp ngoài kỹ thuật hiểu luồng bàn giao và nêu điểm chưa rõ. Ở mốc sau, bên nhận yêu cầu đủ các hoạt động rà soát, dấu vết sửa, kiểm lại và số đo cải tiến. Việc nào phù hợp với mốc mà nó đề cập? Chọn tất cả phương án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ở mốc đầu, để tác giả dẫn walkthrough qua các điểm bàn giao, làm rõ cách hiểu và ghi các câu hỏi còn lại."
+        },
+        {
+          "id": "b",
+          "content": "Ở mốc đầu, chỉ cho chuyên gia kỹ thuật chốt cách triển khai rồi gửi biên bản, coi đó là căn cứ nhóm đã hiểu."
+        },
+        {
+          "id": "c",
+          "content": "Ở mốc sau, tổ chức inspection với vai phù hợp và giữ dấu vết xuyên suốt từ lập kế hoạch đến kiểm bản sửa."
+        },
+        {
+          "id": "d",
+          "content": "Ở mốc sau, nộp câu hỏi và ghi chú của walkthrough dưới tên hồ sơ audit, thay cho việc đối chiếu bản sửa."
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Mốc đầu cần người ngoài kỹ thuật hiểu và có cơ hội hỏi, nên walkthrough đúng mục đích; biên bản một quyết định riêng không chứng minh họ hiểu. Mốc sau có yêu cầu về hoạt động và bằng chứng, nên inspection với phân vai và hồ sơ tương ứng phù hợp. Đổi tên ghi chú không tạo ra bằng chứng kiểm lại.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.4: Các loại review và yếu tố lựa chọn",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-05-q08",
+      "lessonId": "foundation-f03-review-types",
+      "type": "SINGLE_CHOICE",
+      "content": "Một đặc tả cho máy quét tài nguyên được nhóm gọi là “một cuộc họp”. Trước họp họ đã lập kế hoạch, phân vai đúng quy định và phát bản tài liệu; từng người đọc riêng, ghi phát hiện. Họp để phân tích; sau đó tác giả sửa, nhóm đối chiếu, báo cáo và lưu số đo cải tiến. Căn cứ nào phân loại sát nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Walkthrough: nhóm cùng đi qua các phát hiện tại một cuộc họp và tác giả là người cập nhật tài liệu."
+        },
+        {
+          "id": "b",
+          "content": "Technical review: nhóm dùng cuộc họp để thống nhất các vấn đề về đặc tả của một thiết bị kỹ thuật."
+        },
+        {
+          "id": "c",
+          "content": "Informal review: chỉ có một buổi họp; các việc trước và sau là phần chuẩn bị hoặc theo dõi riêng."
+        },
+        {
+          "id": "d",
+          "content": "Inspection: chuỗi hoạt động và dấu vết từ lúc lập kế hoạch đến báo cáo đáp ứng quy trình chính thức."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Đếm cuộc họp bỏ qua phần đọc riêng, kiểm lại và báo cáo. Inspection được nhận diện qua hoạt động, vai và dấu vết, kể cả công việc trước và sau họp. Tác giả sửa không đồng nghĩa tác giả dẫn walkthrough; chủ đề kỹ thuật không đủ phân loại technical review khi toàn bộ quy trình inspection đã được xác lập.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.4: Các loại review và yếu tố lựa chọn",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-05-q09",
+      "lessonId": "foundation-f03-review-types",
+      "type": "SINGLE_CHOICE",
+      "content": "Một nhóm hỗ trợ phải rà soát checklist xử lý sự cố trước bàn giao. Bên nhận không cho giảm yêu cầu về bằng chứng, nhưng cụm “có dấu vết kiểm lại” chưa chỉ rõ phạm vi mục và hồ sơ cần giữ. Nhóm chỉ có một khung giờ chung với người đủ chuyên môn. Bước nào giúp chọn cách rà soát khả thi mà không làm yếu yêu cầu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Xác nhận mục nào phải kiểm lại và bằng chứng bên nhận cần; rồi cân rủi ro, thời gian và người để chốt cách làm."
+        },
+        {
+          "id": "b",
+          "content": "Đặt lịch inspection cho trọn checklist ngay; sau khi hoàn tất sẽ hỏi bên nhận cần lấy những phần nào trong hồ sơ."
+        },
+        {
+          "id": "c",
+          "content": "Đề nghị người viết dẫn walkthrough trong khung giờ chung; gửi ghi chú của buổi đó làm dấu vết kiểm lại."
+        },
+        {
+          "id": "d",
+          "content": "Dành giờ chung để chọn cách diễn đạt kỹ thuật; suy ra có thể dùng lý do lựa chọn thay cho bằng chứng kiểm lại."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Ràng buộc về bằng chứng không được bỏ, nhưng cần hiểu nó yêu cầu gì trước khi chọn mức chính thức và phân bổ người. Inspection toàn bộ có thể quá sức hoặc sai trọng tâm khi phạm vi chưa rõ. Ghi chú giúp hiểu và lý do chọn cách diễn đạt đều có giá trị riêng, nhưng không thay được bằng chứng kiểm lại theo yêu cầu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.4: Các loại review và yếu tố lựa chọn",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-05-q10",
+      "lessonId": "foundation-f03-review-types",
+      "type": "SINGLE_CHOICE",
+      "content": "Chương trình dùng chung thiết bị có hai tài liệu độc lập. A đặc tả quy tắc phân bổ rủi ro cao, phải thực hiện đủ hoạt động rà soát, lưu dấu vết sửa/kiểm lại và số đo quy trình. B là lựa chọn giao thức điều tuyến đã được hiểu giống nhau, chỉ cần người đủ chuyên môn chốt có điều phối và lưu lý do. Nhân lực đủ làm một quy trình đầy đủ và một lượt chốt tập trung, không đủ hai quy trình đầy đủ. Cách phân bổ nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A technical review, lưu lý do chốt quy tắc; B inspection, giữ hồ sơ hoạt động và số đo quy trình cho quyết định giao thức."
+        },
+        {
+          "id": "b",
+          "content": "A inspection, giữ hồ sơ đầy đủ và số đo; B walkthrough do tác giả dẫn, ghi cách hiểu và các câu hỏi về giao thức."
+        },
+        {
+          "id": "c",
+          "content": "A inspection, giữ dấu vết sửa, kiểm lại và số đo; B technical review có điều phối, lưu lý do chọn giao thức."
+        },
+        {
+          "id": "d",
+          "content": "A và B cùng inspection với hai hồ sơ đầy đủ; lập lịch sau cho phần kiểm lại nếu khung nhân lực hiện tại không đủ."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "A cần đầy đủ hoạt động và bằng chứng nên một biên bản quyết định kỹ thuật không đủ. B cần chuyên môn để chốt lựa chọn, không cần học lại tài liệu hay gánh mức chính thức của A. Ghép inspection cho A với technical review có điều phối cho B vừa đáp ứng hai đầu ra, vừa nằm trong nguồn lực đã nêu.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, mục 3.2.4: Các loại review và yếu tố lựa chọn",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

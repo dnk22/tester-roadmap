@@ -1,0 +1,203 @@
+---
+kind: "lesson"
+id: "foundation-f03-static-testing-value-early-feedback"
+slug: "static-testing-value-early-feedback"
+title: "Giá trị của kiểm thử tĩnh và phản hồi sớm"
+description: "Dùng phản hồi để làm rõ điều người dùng cần, nhận ra công việc nào đang dựa trên giả định và giới hạn kết luận về phần mềm."
+order: 2
+moduleId: "foundation-f03"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §3.1.2 và §3.2.1: giá trị của kiểm thử tĩnh và phản hồi sớm"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-25"
+  - title: "IREB CPRE Foundation v3.3.0, §2.2 và §4.4: làm rõ nhu cầu với các bên liên quan"
+    url: "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=35"
+    provider: "IREB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-25"
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import r04FeedbackTimelines from "../../../../../assets/learning/foundation/f03/r04-feedback-timelines.svg?url&no-inline";
+import r04FeedbackTimelinesWide from "../../../../../assets/learning/foundation/f03/r04-feedback-timelines-wide.svg?url&no-inline";
+
+R04 của bản nháp R0 ở dự án A vẫn ghi: “Khi yêu cầu khôi phục mật khẩu, người dùng nhận được email nhanh chóng.” Trong tình huống giả lập này, một người đọc hiểu là **5 giây**, người khác hiểu là **30 giây**. Đó là hai cách hiểu, không phải hai kết quả đo hay hai ngưỡng đã được chốt.
+
+Bài trước đã dùng việc đọc R04 để chỉ ra tiêu chí còn thiếu. Bài này theo dõi bước tiếp theo: **khi một câu chưa rõ sắp đi vào thiết kế và chuẩn bị kiểm thử, nói với ai và phản hồi có thể thay đổi phần việc nào?**
+
+<LearningBlock id="f03-02-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Chọn người cần hỏi, thời điểm và căn cứ để giúp đội làm rõ nhu cầu, giá trị và rủi ro.
+- Theo dõi một giả định từ yêu cầu đến những phần thiết kế, hiện thực và chuẩn bị kiểm thử đã dùng nó; giải thích khi nào việc làm lại có thể tránh được.
+- Tách điều đã rõ trong tài liệu khỏi hành vi thực tế còn cần kiểm.
+
+</LearningBlock>
+
+## Chốt điều cần biết trước khi chọn một con số
+
+Người đang chờ thư muốn lấy lại quyền truy cập để tiếp tục việc của mình. Đội dự án chuẩn bị dùng chữ “nhanh chóng” để lên thiết kế và dự kiến cách kiểm. Cả hai cách hiểu trên đều có thể đi vào các quyết định đó nếu không ai nêu sự khác nhau.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "f03-02-early-feedback",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Quyết định 1: Hỏi ai và khi nào?",
+      steps: [
+        {
+          id: "ask-before-committing",
+          prompt:
+            "Trước khi đội làm tiếp dựa vào một con số, bạn sẽ đưa vấn đề cho ai và vào lúc nào?",
+          context: "Đọc lại R04 và hai cách hiểu.",
+          options: [
+            {
+              id: "ask-authorized-owner",
+              label:
+                "Hỏi đầu mối có thẩm quyền cùng nhóm liên quan ngay khi nhận thấy hai cách hiểu.",
+              feedback:
+                "Bạn đưa đúng câu chữ và hai cách hiểu cho người có thể làm rõ nhu cầu và chốt tiêu chí. Cần hỏi người dùng có thể chờ bao lâu để vẫn tiếp tục khôi phục, và dùng mốc bắt đầu, kết thúc nào. Người phát triển giúp xác định những mốc quan sát được; tester giúp chỉ ra kỳ vọng nào còn mơ hồ.",
+            },
+            {
+              id: "set-five-seconds",
+              label: "Tester chọn 5 giây làm tiêu chí rồi mới thông báo.",
+              feedback:
+                "Một con số dễ đo hơn “nhanh chóng”, nhưng 5 giây chưa được duyệt, 30 giây cũng vậy. Nếu tự chọn, tester có thể đưa một giả định mới vào thiết kế và tài liệu kiểm thử. Hãy chuyển hai cách hiểu như thông tin cần làm rõ, không phải quyết định nghiệp vụ.",
+            },
+            {
+              id: "wait-for-running-build",
+              label: "Chờ đến khi có bản chạy rồi hỏi.",
+              feedback:
+                "Chạy ứng dụng có thể cho biết thư xuất hiện lúc nào, không cho biết người dùng cần chờ tối đa bao lâu. Nếu chờ mới hỏi, một cách hiểu có thể đã trở thành kỳ vọng ở nhiều nơi. Khi đủ phần mềm để chạy, bạn vẫn cần kiểm động; việc đó không thay cho việc hỏi sớm.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+### Một lượt phản hồi có ích tạo ra gì?
+
+1. **Trích đúng căn cứ.** Nêu bản R0, điều R04 và hai cách hiểu. Khoanh câu hỏi có ảnh hưởng trước mắt: cần chờ từ mốc nào, đến sự kiện nào, và đến bao lâu thì quy trình khôi phục vẫn hữu ích cho người dùng?
+2. **Trao đổi với đúng người.** Đại diện nghiệp vụ hoặc người dùng làm rõ điều có giá trị và hậu quả nếu phải chờ quá lâu. Người phát triển cho biết mốc nào có thể quan sát tin cậy, những phần nào có thể chịu ảnh hưởng. Tester chỉ ra chỗ chưa thể viết kỳ vọng nhất quán và cần thu bằng chứng gì. Người có thẩm quyền mới xác nhận tiêu chí; chức danh cụ thể phụ thuộc cách phân công trong dự án.
+3. **Ghi điều đã xác nhận hoặc câu hỏi còn mở.** Nếu chưa có quyết định, giữ trạng thái “chưa rõ” và **báo nhóm đang dựa vào giả định**. Khi giả định đang được dùng để chốt thiết kế hoặc kỳ vọng kiểm thử, làm rõ nó đáng ưu tiên hơn một chỉnh sửa câu chữ không ảnh hưởng mục tiêu sử dụng.
+4. **Quay lại khi có thông tin mới.** Nếu nhu cầu người dùng hay phạm vi thay đổi, xem điều khoản và quyết định nào bị ảnh hưởng, hỏi lại khi cần rồi báo nhóm dùng kết quả đó. Đồng thuận một lần không bảo đảm đội luôn hiểu cùng một yêu cầu sau các lần sửa.
+
+Phản hồi như vậy cho đội lý do để ưu tiên: gỡ bất định có ảnh hưởng đến việc người dùng lấy lại quyền truy cập, thay vì đoán một ngưỡng cho dễ viết. Nó cũng cho từng người cùng một căn cứ để kiểm tra tài liệu, thay vì chỉ truyền miệng rằng yêu cầu đã rõ.
+
+## Phát hiện sớm hay muộn: khác nhau ở những phần đã dùng giả định
+
+Ở đây, “sớm” nghĩa là trước khi **giả định cụ thể** được dùng trong một quyết định phụ thuộc. Nó không có nghĩa mọi việc lập trình phải chưa bắt đầu. Người chuẩn bị kiểm thử có thể đọc yêu cầu và ghi câu hỏi lúc thiết kế đang diễn ra, rồi tiếp tục trong khi một phần phần mềm đang được hiện thực.
+
+<Figure caption="So vị trí phát hiện với thời điểm chốt theo giả định, không so thời lượng.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={r04FeedbackTimelinesWide}
+      width={864}
+      height={548}
+    />
+    <img
+      src={r04FeedbackTimelines}
+      width={480}
+      height={815}
+      alt="Cả hai tiến độ của cùng R04 đều có chuẩn bị kiểm thử chồng lên hiện thực. Dấu phát hiện sớm nối tới đầu mối làm rõ trước khi chốt theo giả định. Dấu phát hiện muộn cũng nối tới đầu mối; đường nét đứt gợi lần theo mốc thiết kế, kỳ vọng thời gian trong chuẩn bị kiểm thử và phần hiện thực nếu đã dùng giả định."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+YC: yêu cầu · TK: thiết kế · HT: hiện thực · KT: chuẩn bị kiểm thử. Chấm tròn: điểm phát hiện. Mũi tên: phản hồi tới đầu mối. Hình thoi nét đứt: chỉ xét nếu đã dùng giả định.
+
+Khi nêu được chỗ mơ hồ trước bước phụ thuộc, đội có thể thống nhất tiêu chí hoặc ghi mở trước khi biến cách hiểu riêng thành cam kết. Nếu chỉ ra muộn, việc cần làm không phải là đoán bao nhiêu phần phải sửa; phải nhìn xem **phần nào đã dựa vào con số hoặc vào mốc chưa thống nhất**.
+
+### Đọc ba ghi chú trong nhánh thấy muộn
+
+Dưới đây là các ghi chú **giả định của ví dụ**, không phải lịch sử thực của dự án A. Tài liệu R04 vẫn chưa có mốc và giới hạn được duyệt.
+
+- Thiết kế: dự kiến hiển thị trạng thái chờ, giả định bắt đầu tính từ khi bấm gửi.
+- Chuẩn bị kiểm thử: dự kiến so kỳ vọng 5 giây kể từ khi bấm gửi.
+- Hiện thực: ghi chú đổi câu chữ của tiêu đề biểu mẫu, không đề cập thời điểm hoặc cách nhận thư.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "f03-02-late-dependency",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Quyết định 2: Rà lại đâu trước?",
+      steps: [
+        {
+          id: "trace-dependent-artifacts",
+          prompt:
+            "Giả sử đầu mối sau đó làm rõ tiêu chí, dựa trên ba ghi chú này bạn sẽ rà lại phần nào trước?",
+          context: "Bạn không cần tự đặt một con số mới để chọn.",
+          options: [
+            {
+              id: "trace-actual-dependencies",
+              label:
+                "Rà R04, mốc trong thiết kế và kỳ vọng đã ghi cho lượt kiểm; xem thêm phần hiện thực nào thực sự dùng giả định.",
+              feedback:
+                "R04 còn thiếu tiêu chí. So mốc thiết kế với quyết định mới; kỳ vọng nháp 5 giây có thể phải sửa cả mốc lẫn thời gian, chưa có kết quả chạy. Ghi chú đổi tiêu đề chưa cho thấy phụ thuộc; chỉ rà phần hiện thực nếu thực sự dùng giả định.",
+            },
+            {
+              id: "redo-all-dependent-work",
+              label: "Làm lại toàn bộ mã và tất cả phần chuẩn bị kiểm thử.",
+              feedback:
+                "Không phải phần nào cũng dùng giả định. Đổi tiêu đề là ví dụ không có dấu vết phụ thuộc ở đây. Rà phần có căn cứ cần xem lại, giữ lại phần còn đúng.",
+            },
+            {
+              id: "edit-only-r04",
+              label:
+                "Chỉ sửa câu R04; thiết kế, hiện thực và phần chuẩn bị kiểm thử luôn giữ nguyên.",
+              feedback:
+                "Thiết kế và kỳ vọng kiểm thử nháp đã dùng một diễn giải chưa duyệt. Chỉ chỉnh tài liệu có thể làm các phần đó không còn nhất quán với quyết định. Rà lại trước khi kết luận có hay không cần sửa.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+Kiểm tĩnh sớm có giá trị vì tài liệu chưa chạy được vẫn có thể chứa lỗi, và có những điểm như nhánh mã không đi tới mà một lượt kiểm động không phát hiện trực tiếp. Với một số vấn đề mã có quy tắc rõ, phân tích tĩnh còn giúp dò hiệu quả hơn việc đọc từng chỗ. Cả rà soát và phân tích đều cần công sức: người tham gia cần thời gian đọc, hiểu phát hiện và phản hồi.
+
+Làm rõ sớm có thể tránh một số công việc sửa lại và giúp đội tin cậy hơn vào tài liệu **đã được kiểm trong phạm vi đó**.
+
+Phát hiện muộn có thể dẫn đến chậm trễ, lãng phí hoặc đổ lỗi trong lúc truy lại các quyết định. Nếu sản phẩm cuối cùng vẫn không đáp ứng nhu cầu, vấn đề thậm chí có thể góp phần làm dự án thất bại. Đây là khả năng có điều kiện, không phải kết quả đã xảy ra ở dự án A, cũng không phải lời hứa rằng rà soát sẽ tiết kiệm một mức công sức cố định.
+
+## Yêu cầu đã rõ chưa nói phần mềm đã chạy đúng
+
+Nếu người có thẩm quyền xác nhận cách hiểu và bản yêu cầu được bổ sung đủ mốc cùng giới hạn, bạn có thể đối chiếu xem bản sửa đáp ứng tiêu chí tài liệu chưa. Trao đổi với người hiểu nhu cầu cũng giúp xác nhận ý định ghi trong tài liệu có phản ánh điều họ cần không. Hai việc này bổ sung cho nhau, nhưng đều có phạm vi ở yêu cầu và ý định.
+
+| Câu hỏi                                         | Bằng chứng cần có                                                                                                      |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Đội đã thống nhất hiểu yêu cầu thế nào?         | Quyết định được xác nhận và phiên bản tài liệu thể hiện đúng điều đó.                                                  |
+| Chức năng có thực hiện được theo yêu cầu không? | Lượt kiểm động có điều kiện, mốc bắt đầu/kết thúc và kỳ vọng phù hợp, rồi mới đối chiếu quan sát thực tế với tiêu chí. |
+
+Lượt 45 giây giả lập ở bài trước không đủ để kết luận theo R0, và cũng không tự thành chứng cứ cho một tiêu chí bổ sung sau này. Cần đúng điều kiện, đúng cách đo và một lượt kiểm thực sự. Khi báo cáo, ghi rõ phần **đã làm rõ trên tài liệu** và phần **chưa kiểm trên bản chạy**, thay vì gom thành một lời xác nhận “đã đạt”.
+
+<LearningBlock id="f03-02-takeaways" kind="takeaways" locale="vi" label="Nhớ để áp dụng">
+
+- Nêu khác biệt khi nó còn là câu hỏi; hỏi người hiểu nhu cầu và người có quyền chốt, rồi báo nhóm đang dựa vào giả định.
+- Truy công việc phụ thuộc bằng dấu vết thực tế. Rà lại phần đã dùng giả định, không mặc định làm lại tất cả.
+- Tài liệu tốt hơn là kết quả có giá trị. Bằng chứng về phần mềm chạy đúng vẫn cần quan sát đối tượng chạy trong điều kiện thích hợp.
+
+</LearningBlock>

@@ -25,6 +25,207 @@ async function open(page, scenario) {
   );
 }
 
+async function assertDecisionGallery(page, theme, touch) {
+  const response = await page.goto(origin + path("gallery/" + theme));
+  assert.equal(response?.status(), 200);
+  const first = page.getByRole("region", {
+    name: "Đối chiếu cách đọc thông báo",
+  });
+  const second = page.getByRole("region", { name: "Read an office notice" });
+  const inspector = page.getByRole("region", {
+    name: "So sánh hai ghi chú lịch mở cửa",
+  });
+  const radio = first.getByRole("radio", { name: "Hỏi giờ mở cửa" });
+  const other = second.getByRole("radio", { name: "Ask for the closing time" });
+  async function hydrate(region) {
+    await region.scrollIntoViewIfNeeded();
+    await region.locator("[data-decision-active]").waitFor();
+    assert.equal(
+      await region.locator("[data-decision-fallback][hidden][inert]").count(),
+      1,
+    );
+  }
+  async function activate(locator, key = "Space") {
+    if (touch) await locator.tap();
+    else await locator.press(key);
+  }
+  await hydrate(first);
+  assert.equal(await first.getAttribute("lang"), "vi");
+  assert.ok((await radio.locator("..").boundingBox()).height >= 44);
+  await activate(radio);
+  assert.equal(await radio.isChecked(), true);
+  assert.equal(await first.getByRole("status").innerText(), "");
+  await activate(
+    first.getByRole("button", { name: "Xác nhận", exact: true }),
+    "Enter",
+  );
+  assert.match(await first.getByRole("status").innerText(), /Giờ mở cụ thể/u);
+  await hydrate(second);
+  assert.equal(await second.getAttribute("lang"), "en");
+  assert.notEqual(
+    await radio.getAttribute("name"),
+    await other.getAttribute("name"),
+  );
+  const confirm = second.getByRole("button", { name: "Confirm", exact: true });
+  const clear = second.getByRole("button", {
+    name: "Clear selection",
+    exact: true,
+  });
+  const retry = second.getByRole("button", { name: "Try again", exact: true });
+  const checked = second.getByRole("radio", { checked: true });
+  const status = second.getByRole("status");
+  assert.equal(await second.getByRole("button").count(), 2);
+  assert.equal(await confirm.isDisabled(), true);
+  assert.equal(await clear.isDisabled(), true);
+  assert.equal(await other.isChecked(), false);
+  await activate(other);
+  assert.equal(await confirm.isEnabled(), true);
+  assert.equal(await clear.isEnabled(), true);
+  await activate(clear, "Enter");
+  await second.locator("legend [data-decision-prompt]:focus").waitFor();
+  assert.equal(await checked.count(), 0);
+  assert.equal(await status.innerText(), "");
+
+  await activate(other);
+  await activate(confirm, "Enter");
+  assert.match(await status.innerText(), /A stated time/u);
+  assert.equal(await radio.isChecked(), true);
+  assert.equal(await clear.count(), 0);
+  await activate(retry, "Enter");
+  await second.getByRole("radio").first().and(page.locator(":focus")).waitFor();
+  assert.equal(await checked.count(), 0);
+  assert.equal(await status.innerText(), "");
+  assert.match(await first.getByRole("status").innerText(), /Giờ mở cụ thể/u);
+  await hydrate(inspector);
+  const [a, b, c] = await inspector.getByRole("checkbox").all();
+  const marks = [a, b, c];
+  const names = await Promise.all(
+    marks.map((mark) => mark.locator("..").innerText()),
+  );
+  async function assertMarks(expected) {
+    for (const [index, mark] of marks.entries()) {
+      const active = expected.includes(index);
+      const indicator = mark.locator("..").locator("[data-decision-selected]");
+      assert.equal(await indicator.count(), active ? 1 : 0);
+      assert.equal(await mark.isChecked(), active);
+      // Native checked semantics convey the state once; the literal accessible
+      // name stays unchanged as sighted learners gain the textual cue.
+      assert.equal(
+        await inspector
+          .getByRole("checkbox", { name: names[index], exact: true })
+          .isChecked(),
+        active,
+      );
+      if (active) {
+        assert.ok(await indicator.isVisible());
+        assert.match(await indicator.innerText(), /Đang chọn/u);
+        assert.equal(await indicator.getAttribute("aria-hidden"), "true");
+      }
+    }
+  }
+  await assertMarks([]);
+  await activate(c);
+  await assertMarks([2]);
+  await activate(a);
+  await assertMarks([0, 2]);
+  await activate(b); // A third mark is denied, not substituted for either existing one.
+  assert.deepEqual(
+    await Promise.all([a, b, c].map((mark) => mark.isChecked())),
+    [true, false, true],
+  );
+  await assertMarks([0, 2]);
+  await activate(c);
+  await assertMarks([0]);
+  await activate(c);
+  await assertMarks([0, 2]);
+  await activate(
+    inspector.getByRole("button", { name: "Xem nhận xét cho đoạn đã chọn" }),
+    "Enter",
+  );
+  assert.match(
+    await inspector.locator("[data-decision-feedback]").innerText(),
+    /Phạm vi nói về căn phòng/u,
+  );
+  assert.doesNotMatch(
+    await inspector.locator("[data-decision-feedback]").innerText(),
+    /trạng thái không thể cùng đúng/u,
+  );
+  await assertMarks([0, 2]);
+  await activate(inspector.locator('[data-decision-action="retry"]'), "Enter");
+  await assertMarks([]);
+  await activate(a);
+  await assertMarks([0]);
+  await activate(inspector.locator('[data-decision-action="reset"]'), "Enter");
+  await assertMarks([]);
+  await activate(a);
+  await activate(
+    inspector.locator('[data-decision-action="confirm"]'),
+    "Enter",
+  );
+  await activate(inspector.locator('[data-decision-action="next"]'), "Enter");
+  const statusMarks = inspector.getByRole("checkbox");
+  await statusMarks.first().waitFor();
+  assert.equal(await inspector.locator("[data-decision-selected]").count(), 0);
+  await activate(statusMarks.first());
+  assert.match(
+    await statusMarks.first().locator("..").innerText(),
+    /Đang chọn/u,
+  );
+  const evidence = await inspector
+    .locator("[data-decision-active] .decision-evidence-columns")
+    .evaluate((grid) => {
+      const columns = [...grid.children].map((column) => {
+        const rect = column.getBoundingClientRect();
+        return {
+          top: rect.top,
+          bottom: rect.bottom,
+          margin: getComputedStyle(column).marginBlockStart,
+        };
+      });
+      return {
+        columns,
+        gap: parseFloat(getComputedStyle(grid).rowGap),
+        wide: getComputedStyle(grid).gridAutoFlow === "column",
+      };
+    });
+  assert.equal(evidence.columns.length, 3);
+  assert.deepEqual(
+    evidence.columns.map(({ margin }) => margin),
+    ["0px", "0px", "0px"],
+  );
+  if (evidence.wide)
+    assert.ok(
+      evidence.columns.every(
+        ({ top }) => Math.abs(top - evidence.columns[0].top) < 1,
+      ),
+    );
+  else
+    for (const [index, column] of evidence.columns.entries()) {
+      if (index)
+        assert.ok(
+          Math.abs(
+            column.top - evidence.columns[index - 1].bottom - evidence.gap,
+          ) < 1,
+        );
+    }
+  await activate(inspector.locator('[data-decision-action="reset"]'), "Enter");
+  await assertMarks([]);
+  const native = page
+    .locator("summary")
+    .filter({ hasText: "Đối chiếu biên bản riêng" });
+  await activate(native, "Enter");
+  assert.ok(
+    await page
+      .getByText("Biên bản xác định phòng và phiên bản bản tin cần rà soát.")
+      .isVisible(),
+  );
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+}
+
 function luminance(channels) {
   const [r, g, b] = channels.map((channel) => {
     const value = channel / 255;
@@ -432,9 +633,10 @@ try {
         path("english"),
       );
       assert.equal(await page.locator('.lesson-nav a[rel="next"]').count(), 0);
+      await assertDecisionGallery(page, scheme, width < 500);
       assert.deepEqual(errors, []);
       console.log(
-        `${width}px/${scheme}: overview, MD/MDX, objectives, glossary, resources, Step Flow, simulator bounds/reset/isolation and keyboard passed`,
+        `${width}px/${scheme}: overview, MD/MDX, objectives, glossary, resources, Step Flow, simulator/decision controls, isolation, keyboard/touch and disclosure passed`,
       );
     } finally {
       await context.close();
@@ -494,8 +696,37 @@ try {
         .isVisible(),
       true,
     );
+    const noScriptPalettes = new Set();
+    for (const theme of ["light", "dark"]) {
+      await page.goto(origin + path("gallery/" + theme));
+      const html = page.locator("html");
+      assert.equal(await html.getAttribute("data-theme"), theme);
+      noScriptPalettes.add(
+        await html.evaluate((node) =>
+          getComputedStyle(node).getPropertyValue("--tl-bg").trim(),
+        ),
+      );
+      const nativeInspector = page.getByRole("region", {
+        name: "So sánh hai ghi chú lịch mở cửa",
+      });
+      assert.equal(
+        await nativeInspector.locator("[data-decision-selected]").count(),
+        0,
+      );
+      const card = page.getByRole("region", {
+        name: "Đối chiếu cách đọc thông báo",
+      });
+      assert.equal(await card.getByRole("button").count(), 0);
+      const check = card.locator("details").first();
+      assert.equal(await check.getAttribute("open"), null);
+      await check.locator("summary").press("Enter");
+      assert.ok(
+        await check.locator("[data-decision-reason]").first().isVisible(),
+      );
+    }
+    assert.equal(noScriptPalettes.size, 2);
     console.log(
-      "No JavaScript: Markdown/MDX, complete flow, memory example and navigation passed",
+      "No JavaScript: Markdown/MDX, native self-checks in both explicit Gallery themes, memory example and navigation passed",
     );
   } finally {
     await noJs.close();

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { assertInteractiveActionSpacing } from "../tests/fixtures/learning/shared-interactive-spacing.mjs";
 import { readCanonicalSources } from "./content/canonical-input.mjs";
 import { buildCanonicalSite } from "../src/features/content/canonicalSite.ts";
 import { createPracticeEngineRegistry } from "../src/features/practice/registry/practiceEngineRegistry.ts";
@@ -171,6 +172,39 @@ async function assertF01PracticeDisclosure(page, go, width) {
   await page.reload();
   assert.equal(await solution.isVisible(), false);
   console.log(`PASS F01 Practice disclosure at ${width}px`);
+}
+
+async function assertPublishedStepFlowSpacing(page, go, variant, width) {
+  const path =
+    variant.prefix + "/learn/newbie/internet-networking/connection-quality/";
+  const context = `N02 StepFlow, ${width}px, ${variant.locale}`;
+  assert.equal((await go(path)).status(), 200, context);
+  const card = page
+    .locator("#learning-interaction-n02-booking-handoff")
+    .locator("..");
+  await card.scrollIntoViewIfNeeded();
+  const row = card.locator(".interactive-actions");
+  await row.waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const layout = await assertInteractiveActionSpacing(row, context);
+  assert.equal(layout.buttons.length, 2, context);
+  assert.equal(
+    await row.getByRole("button").first().getAttribute("aria-disabled"),
+    "true",
+    context,
+  );
+  const next = row.getByRole("button").last();
+  await next.press("Enter");
+  assert.match(
+    await card.locator("[aria-live]").textContent(),
+    /2\/4/u,
+    context,
+  );
+  assert.equal(
+    await next.evaluate((button) => button === document.activeElement),
+    true,
+    context,
+  );
 }
 
 async function assertLearningBlockLayout(page, go) {
@@ -591,6 +625,9 @@ try {
     if (width === 1440 || width === 390) {
       await assertF01PracticeDisclosure(page, go, width);
     }
+    if ([1440, 390, 320].includes(width))
+      for (const variant of variants)
+        await assertPublishedStepFlowSpacing(page, go, variant, width);
     assert.deepEqual(errors, [], `runtime errors at width ${width}`);
     await context.close();
     console.log(

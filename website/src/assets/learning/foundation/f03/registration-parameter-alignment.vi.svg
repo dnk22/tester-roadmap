@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="272" viewBox="0 0 480 272" role="img" aria-labelledby="title description" xml:lang="vi">
+  <title id="title">Đối chiếu hai bản mô tả giao diện đăng ký</title>
+  <desc id="description">Màn hình gửi email và mật khẩu; cả hai ghép được với trường dịch vụ cần. Dịch vụ còn bắt buộc ngôn ngữ ưu tiên, không có mặc định, nhưng phía màn hình không gửi trường này.</desc>
+  <g aria-hidden="true">
+    <rect x="1" y="1" width="478" height="270" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+    <g fill="#f1f5f9" stroke="#64748b" stroke-width="1.5">
+      <rect x="13" y="13" width="205" height="246" rx="12"/>
+      <rect x="262" y="13" width="205" height="246" rx="12"/>
+    </g>
+    <g fill="#fff" stroke="#64748b" stroke-width="1.5">
+      <rect x="24" y="86" width="194" height="42" rx="8"/>
+      <rect x="262" y="86" width="194" height="42" rx="8"/>
+      <rect x="24" y="139" width="194" height="42" rx="8"/>
+      <rect x="262" y="139" width="194" height="42" rx="8"/>
+    </g>
+    <path d="M220 107h39m-7-7 7 7-7 7m-32 46h39m-7-7 7 7-7 7" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="24" y="188" width="194" height="63" rx="8" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="262" y="188" width="194" height="63" rx="8" fill="#fbf4f0" stroke="#c2410c" stroke-width="2"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#0f172a">
+    <g font-size="23" font-weight="700">
+      <text id="b-left" x="115.5" y="40">Màn hình đăng ký</text>
+      <text id="b-right" x="364.5" y="40">Dịch vụ đăng ký</text>
+    </g>
+    <g fill="#334155" font-size="22">
+      <text id="b-two" x="115.5" y="65">Gửi 2 trường</text>
+      <text id="b-three" x="364.5" y="65">Cần 3 trường</text>
+    </g>
+    <g font-size="24" font-weight="700">
+      <text id="b-left-email" x="121" y="116">Email</text>
+      <text id="b-right-email" x="359" y="116">Email</text>
+      <text id="b-left-password" x="121" y="169">Mật khẩu</text>
+      <text id="b-right-password" x="359" y="169">Mật khẩu</text>
+    </g>
+    <text id="b-no-pair" x="121" y="227" fill="#334155" font-size="23">Không gửi</text>
+    <g fill="#9a3412" font-size="22" font-weight="700">
+      <text id="b-required-language" x="359" y="211">Ngôn ngữ ưu tiên</text>
+      <text id="b-required-label" x="359" y="240">Bắt buộc</text>
+    </g>
+  </g>
+</svg>

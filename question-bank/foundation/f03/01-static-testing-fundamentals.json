@@ -1,0 +1,612 @@
+[
+  {
+    "question": {
+      "id": "f03-01-q01",
+      "lessonId": "foundation-f03-static-testing-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm quản lý phòng tập ghi lại ba việc trong ca bàn giao: (1) Linh đọc hướng dẫn báo sự cố và nhận ra chưa ghi người nhận báo cáo. (2) Công cụ so ngày trong phụ lục với mẫu định dạng đã duyệt, không mở ứng dụng bàn giao. (3) Linh dùng ứng dụng để hoàn tất một lượt bàn giao thử và quan sát trạng thái. Theo thứ tự, ba việc thuộc loại nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Rà soát → kiểm thử động → phân tích tĩnh."
+        },
+        {
+          "id": "b",
+          "content": "Rà soát → phân tích tĩnh → kiểm thử động."
+        },
+        {
+          "id": "c",
+          "content": "Phân tích tĩnh → rà soát → kiểm thử động."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm thử động → phân tích tĩnh → rà soát."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Ở (1), Linh đọc và xét ý nghĩa của hướng dẫn: đó là rà soát. Ở (2), công cụ đối chiếu ngày với quy tắc nhưng không chạy đối tượng được kiểm: đó là phân tích tĩnh. Ở (3), Linh thực thi chức năng bàn giao để quan sát trạng thái: đó là kiểm thử động. Đừng đổi tên (1) và (2) chỉ vì cả hai đều tĩnh, hay gọi (2) là kiểm động chỉ vì công cụ có chạy.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Bản chất kiểm thử tĩnh",
+          "url": "/learn/foundation/static-testing/static-testing-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Cùng hỏi về thời gian, hai cách kiểm cho hai bằng chứng khác nhau"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1: phương pháp, đối tượng và giá trị của kiểm thử tĩnh",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-01-q02",
+      "lessonId": "foundation-f03-static-testing-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Thư mời của một câu lạc bộ có mẫu A đã lưu trữ và mẫu B đang được rà soát. Quy tắc đã duyệt đòi hỏi cả hai mẫu có chỗ điền tên chi nhánh. Báo cáo của công cụ ghi rõ đầu vào là mẫu A và cảnh báo thiếu chỗ điền này. Chưa ai mở mẫu B hoặc tạo thư thử. Nhận định nào bám đúng bằng chứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi mẫu B thiếu chỗ điền; quy tắc đã duyệt của hai mẫu giống nhau."
+        },
+        {
+          "id": "b",
+          "content": "Ghi thư tạo từ mẫu A thiếu tên chi nhánh; mẫu A có cảnh báo tương ứng."
+        },
+        {
+          "id": "c",
+          "content": "Ghi mẫu B không thiếu chỗ điền; báo cáo chỉ nêu cảnh báo tại mẫu A."
+        },
+        {
+          "id": "d",
+          "content": "Ghi cảnh báo thuộc mẫu A; kiểm đúng mẫu B trước khi kết luận về B."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Quy tắc chung không cho biết mỗi phiên bản thực sự chứa gì. Cảnh báo chỉ nói về đầu vào A; việc B không xuất hiện trong báo cáo không phải kết quả đạt, cũng không chứng minh B thiếu chỗ điền. Muốn kết luận về B, hãy áp dụng quy tắc và xem trực tiếp đúng mẫu B. Để nói thư tạo ra thiếu tên, còn cần quan sát kết quả tạo thư; công cụ chưa thực hiện việc đó.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Bản chất kiểm thử tĩnh",
+          "url": "/learn/foundation/static-testing/static-testing-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Khi công cụ chạy, thứ gì đang được kiểm?"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1: phương pháp, đối tượng và giá trị của kiểm thử tĩnh",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-01-q03",
+      "lessonId": "foundation-f03-static-testing-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Yêu cầu đã duyệt của ứng dụng in nhãn phòng ghi: một lệnh in phải tạo hai bản giống nhau. Trên bản thử, máy được chuẩn bị theo hướng dẫn, còn đủ giấy và không báo kẹt. Tester gửi một lệnh rồi đợi đến khi tác vụ kết thúc; khay chỉ có một bản. Nên ghi kết quả nào ngay lúc này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Rà soát phát hiện quy tắc hai bản không phù hợp với thiết lập máy in."
+        },
+        {
+          "id": "b",
+          "content": "Kiểm thử động xác định xử lý tác vụ đã bỏ lệnh in bản thứ hai."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm thử động ghi nhận một bản thay vì hai trong lượt chạy này."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm thử động chưa có bằng chứng sai lệch vì chưa xác định nguyên nhân."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Hai bản là kỳ vọng có căn cứ; một bản là quan sát sau khi chạy đến hết tác vụ. Có thể ghi sai lệch cùng điều kiện mà vẫn để nguyên nhân mở. Máy có giấy và không báo kẹt không chỉ ra bộ phận bỏ lệnh. Đây không phải phát hiện từ việc đọc thiết kế, và không cần biết nguyên nhân mới ghi lại chênh lệch.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Bản chất kiểm thử tĩnh",
+          "url": "/learn/foundation/static-testing/static-testing-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Cùng hỏi về thời gian, hai cách kiểm cho hai bằng chứng khác nhau"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1: phương pháp, đối tượng và giá trị của kiểm thử tĩnh",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-01-q04",
+      "lessonId": "foundation-f03-static-testing-fundamentals",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Trong ca chuẩn bị làm ứng dụng thư viện, nhóm có các mục dưới đây. Tài liệu và mã được liệt kê đều đọc được và được phép xem; nhóm chưa chạy ứng dụng. Chọn tất cả mục có thể là đối tượng rà soát trực tiếp.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bản định hướng một phiên kiểm thử và kế hoạch kiểm tra."
+        },
+        {
+          "id": "b",
+          "content": "Việc ứng dụng phản hồi chậm hay nhanh trong lượt chạy tới."
+        },
+        {
+          "id": "c",
+          "content": "Sơ đồ kiến trúc và mô hình luồng mượn sách."
+        },
+        {
+          "id": "d",
+          "content": "Việc phần mềm dừng hay tiếp tục khi mất kết nối trong lượt chạy tới."
+        },
+        {
+          "id": "e",
+          "content": "Điều khoản hợp đồng và mục việc trong danh sách yêu cầu."
+        },
+        {
+          "id": "f",
+          "content": "Đoạn mã nguồn tính thời hạn trả sách."
+        }
+      ],
+      "correctAnswers": ["a", "c", "e", "f"],
+      "explanation": "Bản định hướng và kế hoạch, sơ đồ và mô hình, hợp đồng và yêu cầu, lẫn mã nguồn đều là sản phẩm công việc mà nhóm có thể đọc và kiểm tra. Hai phương án còn lại là hành vi cần quan sát khi chạy, không phải hiện vật có sẵn để đọc. Quyền xem tài liệu hay mã cũng không mặc nhiên là quyền chạy ứng dụng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Bản chất kiểm thử tĩnh",
+          "url": "/learn/foundation/static-testing/static-testing-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Chọn thứ có thể đọc, kiểm theo quy tắc hoặc thực thi"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1: phương pháp, đối tượng và giá trị của kiểm thử tĩnh",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-01-q05",
+      "lessonId": "foundation-f03-static-testing-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Mẫu ghi nhận kết quả buổi hướng dẫn có trường bắt buộc “Mốc hẹn tiếp theo”, khai báo theo mẫu ngày trong tài liệu. Nhóm cần biết trường này có đúng định dạng và nội dung thu thập có đủ để điều phối viên sắp lịch không. Nhóm được phép đọc mẫu và dùng công cụ kiểm định dạng trường. Nên chia việc thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Người duyệt xét mẫu theo nhu cầu sắp lịch; công cụ kiểm định dạng ngày của trường bắt buộc."
+        },
+        {
+          "id": "b",
+          "content": "Người duyệt xác nhận định dạng từ tài liệu; công cụ suy ra trường có đủ để điều phối viên sắp lịch."
+        },
+        {
+          "id": "c",
+          "content": "Công cụ kiểm định dạng của trường; nếu đạt, người duyệt xác nhận mẫu đã đáp ứng nhu cầu sắp lịch."
+        },
+        {
+          "id": "d",
+          "content": "Người duyệt xác nhận mẫu đáp ứng nhu cầu; từ đó kết luận định dạng trường cũng đúng theo tài liệu."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Người duyệt có thể trao đổi với điều phối viên để xem thông tin thu thập đáp ứng việc sắp lịch không. Công cụ có quy tắc cụ thể để kiểm định dạng ngày, không có quy tắc xác định nhu cầu điều phối. Kết quả đúng định dạng không chứng minh đủ thông tin, và nhận xét đủ thông tin cũng không thay cho kiểm tra định dạng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Bản chất kiểm thử tĩnh",
+          "url": "/learn/foundation/static-testing/static-testing-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Chọn thứ có thể đọc, kiểm theo quy tắc hoặc thực thi"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1: phương pháp, đối tượng và giá trị của kiểm thử tĩnh",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-01-q06",
+      "lessonId": "foundation-f03-static-testing-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm so hai bản mô tả cho cùng một giao diện tạo nhãn vật tư. Màn hình gửi hai giá trị bắt buộc theo thứ tự: mã kệ dạng chữ, rồi số lượng dạng số. Dịch vụ nhận bắt buộc số lượng dạng số ở vị trí 1 và mã kệ dạng chữ ở vị trí 2. Dịch vụ ghép theo vị trí, không ghép theo tên, không có mặc định hay tự đổi kiểu. Hai bản chưa được thực thi. Có thể ghi nhận gì ngay khi đọc chúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đủ hai giá trị và khớp theo tên; còn lại là xác nhận thứ tự bằng lượt chạy."
+        },
+        {
+          "id": "b",
+          "content": "Sai số lượng giá trị: dịch vụ cần bổ sung mục riêng để đọc mã kệ từ màn hình."
+        },
+        {
+          "id": "c",
+          "content": "Hai vị trí khớp kiểu dữ liệu, nhưng chưa rõ bên nào quy định tên của mỗi giá trị."
+        },
+        {
+          "id": "d",
+          "content": "Đủ số lượng, nhưng giá trị ở từng vị trí không đúng kiểu mà bên nhận yêu cầu."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Cả hai bên mô tả đúng hai giá trị, không thiếu tên trường. Nhưng vị trí 1 gửi chữ và cần số; vị trí 2 gửi số và cần chữ. Nối theo tên sẽ che mất điểm không khớp vì giao diện này nối theo vị trí. Đây là lỗi nhất quán giữa hai bản mô tả, không phải kết quả chạy hay căn cứ để khẳng định mã lỗi sẽ xuất hiện.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Bản chất kiểm thử tĩnh",
+          "url": "/learn/foundation/static-testing/static-testing-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Đối chiếu hai bên của một giao diện"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1: phương pháp, đối tượng và giá trị của kiểm thử tĩnh",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-01-q07",
+      "lessonId": "foundation-f03-static-testing-fundamentals",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhóm rà soát ứng dụng ghi danh triển lãm, chưa chạy chương trình. Có quy ước đặt tên biến, báo cáo công cụ trong CI, mã nguồn và thiết kế màn hình khách. Quy tắc sản phẩm ghi chú nội bộ chỉ dành cho ban tổ chức. Chọn tất cả phát hiện có thể xác nhận trên đúng hiện vật đang xem mà không chạy ứng dụng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Màn hình khách trên bản chạy đã hiện ghi chú vì bản thiết kế có vùng ghi chú."
+        },
+        {
+          "id": "b",
+          "content": "Tên biến đã đối chiếu trong mã không theo quy ước đang áp dụng."
+        },
+        {
+          "id": "c",
+          "content": "Mã dùng một biến trong công thức mà không có khai báo cho biến ấy."
+        },
+        {
+          "id": "d",
+          "content": "Thao tác mở màn hình đạt thời gian phản hồi yêu cầu vì CI qua bước kiểm tên."
+        },
+        {
+          "id": "e",
+          "content": "Mã có nhánh không thể đi tới theo điều kiện đã viết và lặp lại một đoạn đã có."
+        },
+        {
+          "id": "f",
+          "content": "Thiết kế màn hình khách đặt một ghi chú có nhãn nội bộ vào vùng hiển thị cho khách."
+        }
+      ],
+      "correctAnswers": ["b", "c", "e", "f"],
+      "explanation": "Có thể đối chiếu tên với quy ước, kiểm khai báo, đọc điều kiện để xác định nhánh không đi tới và nhìn phần mã lặp. Trên thiết kế, vị trí của ghi chú mâu thuẫn với quy tắc chỉ ban tổ chức được xem; đó là vấn đề trên thiết kế. Chưa thể nói khách đã đọc ghi chú trên bản chạy. Việc CI qua một bước kiểm tên cũng không đo được tốc độ mở màn hình.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Bản chất kiểm thử tĩnh",
+          "url": "/learn/foundation/static-testing/static-testing-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Những gì bạn có thể gặp khi kiểm tĩnh"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1: phương pháp, đối tượng và giá trị của kiểm thử tĩnh",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-01-q08",
+      "lessonId": "foundation-f03-static-testing-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc sửa điểm danh yêu cầu đồng thời ngày chưa khóa và người sửa thuộc nhóm được phép. Bảng đối chiếu yêu cầu với các ca kiểm dự kiến có ba ca về ngày chưa khóa, không có ca đối với người không thuộc nhóm được phép. Chưa có lượt chạy. Kết luận nào nên ghi ở bước rà soát?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ba ca có cùng mục đích nên đang thiếu một ca nữa về ngày chưa khóa."
+        },
+        {
+          "id": "b",
+          "content": "Các ca dự kiến chưa bao phủ điều kiện về nhóm của người thực hiện."
+        },
+        {
+          "id": "c",
+          "content": "Hệ thống chưa từ chối người ngoài nhóm vì chưa có ca kiểm từ chối."
+        },
+        {
+          "id": "d",
+          "content": "Yêu cầu chưa đầy đủ vì bảng ca kiểm chưa mô tả cả hai điều kiện."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Yêu cầu đã nêu hai điều kiện, còn bảng ca dự kiến mới có bằng chứng cho điều kiện về ngày. Ba lượt cho một điều kiện không bù được điều kiện quyền được sửa còn thiếu. Khoảng trống nằm ở phần kiểm dự kiến, không phải ở câu chữ của yêu cầu. Chưa chạy nên cũng chưa biết ứng dụng cho phép hay từ chối người ngoài nhóm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Bản chất kiểm thử tĩnh",
+          "url": "/learn/foundation/static-testing/static-testing-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Những gì bạn có thể gặp khi kiểm tĩnh"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1: phương pháp, đối tượng và giá trị của kiểm thử tĩnh",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-01-q09",
+      "lessonId": "foundation-f03-static-testing-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm soạn mẫu phiếu giấy xin hỗ trợ sau bão. Họ làm hai việc: (1) đối chiếu tên và địa chỉ trên phiếu với danh sách trường bắt buộc đã ban hành; (2) hỏi đại diện đội cứu trợ xem thông tin trên phiếu có đủ để tìm được hộ cần hỗ trợ không. Hai việc hỗ trợ điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "(1) Xác nhận đáp ứng nhu cầu; (2) xác minh theo tiêu chí."
+        },
+        {
+          "id": "b",
+          "content": "(1) Xác minh theo tiêu chí; (2) đo hiệu quả khi phần mềm chạy."
+        },
+        {
+          "id": "c",
+          "content": "(1) Xác minh theo tiêu chí; (2) xác nhận đáp ứng nhu cầu."
+        },
+        {
+          "id": "d",
+          "content": "(1) Xác nhận đáp ứng nhu cầu; (2) xác nhận theo tiêu chí về biểu mẫu."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Ở (1), danh sách trường là căn cứ để kiểm phiếu có khớp điều đã định: xác minh. Ở (2), đại diện hoạt động cho biết phiếu có đáp ứng việc tìm hộ hay chưa: xác nhận đáp ứng nhu cầu. Khớp tên và địa chỉ không tự chứng minh phiếu đủ dùng. Trao đổi về nhu cầu cũng không thay cho kiểm các trường, và không có phần mềm nào được chạy hoặc đo.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Bản chất kiểm thử tĩnh",
+          "url": "/learn/foundation/static-testing/static-testing-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Những gì bạn có thể gặp khi kiểm tĩnh"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1: phương pháp, đối tượng và giá trị của kiểm thử tĩnh",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-01-q10",
+      "lessonId": "foundation-f03-static-testing-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Thiết kế hệ thống báo khẩn ghi cùng quy tắc chọn người nhận ở bốn luồng. Tài liệu nói rõ khi đổi chính sách phải sửa đồng bộ cả bốn, kể cả luồng hiếm dùng. Nhóm cũng cần biết số tin thực sự đến người nhận mỗi phút. Họ có thể dùng cùng một bản thử, 300 người nhận giả lập và cùng lịch gửi trong các lượt diễn tập đủ dài. Nên dùng hai nguồn bằng chứng nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đọc bốn luồng để thấy nguy cơ sửa sót; chạy diễn tập và đếm tin thực sự đến theo từng phút."
+        },
+        {
+          "id": "b",
+          "content": "Đọc bốn luồng để tính thông lượng từ lịch gửi; chạy diễn tập để xem sửa các luồng có đồng bộ không."
+        },
+        {
+          "id": "c",
+          "content": "Chạy những luồng thường gặp để đánh giá việc sửa; đếm tin được xếp vào hàng mỗi phút để đo tin đến."
+        },
+        {
+          "id": "d",
+          "content": "Đọc luồng hiếm để đánh giá khả năng bảo trì; chạy một lượt riêng luồng đó để đo thông lượng toàn hệ thống."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Bốn bản sao phải đổi cùng nhau cho thấy nguy cơ sửa sót, kể cả ở luồng khó chạy thử; chưa chứng minh có bốn lỗi hay sửa mất bao lâu. Thông lượng đang hỏi là số tin tới đích theo thời gian thực, trong điều kiện diễn tập đã nêu. Lịch gửi hoặc số tin mới xếp hàng không cho biết số tin đã tới. Chạy vài luồng phổ biến có thể bỏ sót chỗ phải sửa; đo riêng luồng hiếm cũng không đại diện cho tải nhiều người nhận đã định.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Bản chất kiểm thử tĩnh",
+          "url": "/learn/foundation/static-testing/static-testing-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Chọn cách kiểm theo điều muốn biết"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1: phương pháp, đối tượng và giá trị của kiểm thử tĩnh",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-01-q11",
+      "lessonId": "foundation-f03-static-testing-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đánh giá bộ tạo phiếu đặt chỗ. Họ không đọc được phần thực thi do nhà cung cấp giao, không được phép dùng công cụ phân tích hoặc chạy phần đó. Họ có quyền xem bộ quy tắc nghiệp vụ và sơ đồ trường của chính nhóm, cả hai đọc được. Họ muốn tìm tiêu chí bắt buộc có thể bị bỏ sót trong thiết kế. Kế hoạch nào phù hợp hôm nay?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đọc bộ quy tắc để chọn lượt chạy thử đầu tiên; chờ có quyền chạy rồi mới đối chiếu trường."
+        },
+        {
+          "id": "b",
+          "content": "Dùng công cụ đọc sơ đồ trường và coi mức khớp của sơ đồ là kết quả xử lý phiếu của bộ tạo."
+        },
+        {
+          "id": "c",
+          "content": "Soát chỉnh tả quy tắc và sơ đồ; hoãn kiểm tính nhất quán vì chúng mô tả phần của nhà cung cấp."
+        },
+        {
+          "id": "d",
+          "content": "Đối chiếu từng trường bắt buộc giữa quy tắc và sơ đồ; để hành vi của bộ tạo ở trạng thái chưa kiểm."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Bộ quy tắc và sơ đồ là hiện vật đọc được, được phép xem và liên quan trực tiếp đến tiêu chí bắt buộc. Đối chiếu chúng ngay có thể chỉ ra chênh lệch trên giấy, nên không cần chờ quyền chạy hay chỉ dừng ở chỉnh tả. Kết quả trên sơ đồ không chứng minh bộ tạo xử lý đúng khi chạy. Hạn chế chỉ áp dụng cho phần thực thi đã nêu, không loại mọi tài liệu liên quan đến nhà cung cấp.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Bản chất kiểm thử tĩnh",
+          "url": "/learn/foundation/static-testing/static-testing-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Chọn thứ có thể đọc, kiểm theo quy tắc hoặc thực thi"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §3.1: phương pháp, đối tượng và giá trị của kiểm thử tĩnh",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended",
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

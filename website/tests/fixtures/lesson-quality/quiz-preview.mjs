@@ -9,6 +9,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
 import { chromium } from "playwright";
 import {
   createStaticFixture,
@@ -52,8 +53,10 @@ async function assertNoBankOutput(root, questions, rejectFixture) {
   })) {
     if (!entry.isFile()) continue;
     const body = await readFile(join(entry.parentPath, entry.name));
+    const decoded =
+      body[0] === 0x1f && body[1] === 0x8b ? gunzipSync(body) : body;
     assert.ok(
-      !sentinels.some((word) => body.includes(word)),
+      !sentinels.some((word) => decoded.includes(word)),
       "Quiz fixture data reached static output.",
     );
   }
@@ -61,6 +64,7 @@ async function assertNoBankOutput(root, questions, rejectFixture) {
 
 export async function prepareQuizPreview({ fixture, data, normalDist }) {
   assert.ok(["draft", "published-refinement"].includes(data.sourceMode));
+  const previewId = data.assessment.moduleId;
   for (const { chapter } of Object.values(data.siteLessons)) {
     const file = join(normalDist, chapter, "index.html");
     if (data.sourceMode === "draft") {
@@ -72,7 +76,7 @@ export async function prepareQuizPreview({ fixture, data, normalDist }) {
     } else {
       const html = await readFile(file, "utf8");
       assert.ok(
-        html.includes(`data-canonical-chapter-quiz="${moduleId}"`),
+        html.includes(`data-canonical-chapter-quiz="${previewId}"`),
         "Normal build must emit the Published Quiz route.",
       );
       assert.doesNotMatch(html, /data-content-draft/u);
@@ -102,7 +106,7 @@ export async function prepareQuizPreview({ fixture, data, normalDist }) {
     page,
     source.replace(
       slot,
-      `  {route.kind === "chapter-quiz" && route.id === ${JSON.stringify(moduleId)} && (
+      `  {route.kind === "chapter-quiz" && route.id === ${JSON.stringify(previewId)} && (
     <p class="tl-alert tl-alert-warning" role="status" ${marker}={JSON.stringify(${JSON.stringify(data.siteLessons)})}>
       {locale === "vi" ? "Quiz xem trước · Dữ liệu thử nghiệm cô lập" : "Quiz preview · Isolated fixture data"}
     </p>
@@ -206,6 +210,139 @@ export async function quizScrollSettled(atTop) {
   return true;
 }
 
+function documentSize() {
+  const { body, documentElement: root } = document;
+  return Object.fromEntries(
+    ["Width", "Height"].map((dimension) => [
+      dimension.toLowerCase(),
+      Math.max(
+        ...[body, root].flatMap((element) =>
+          ["scroll", "offset", "client"].map(
+            (kind) => element?.[kind + dimension] ?? 0,
+          ),
+        ),
+      ),
+    ]),
+  );
+}
+
+export function armQuizTopSync({ maxMs, maxCorrections }) {
+  const start = performance.now();
+  const active = document.activeElement;
+  const observations = [];
+  let corrections = 0;
+  let failure = null;
+  let stopped = false;
+  let frame;
+  let timer;
+
+  function sample(kind) {
+    const root = document.scrollingElement;
+    const viewport = window.visualViewport;
+    return {
+      kind,
+      elapsedMs: Math.round(performance.now() - start),
+      scroll: [window.scrollX, window.scrollY],
+      root: [root.scrollLeft, root.scrollTop],
+      viewport: [
+        window.innerWidth,
+        window.innerHeight,
+        viewport.width,
+        viewport.height,
+        viewport.offsetLeft,
+        viewport.offsetTop,
+        viewport.scale,
+      ],
+      focusUnchanged: document.activeElement === active,
+    };
+  }
+
+  const initial = sample("initial");
+  observations.push(initial);
+
+  function cleanup() {
+    stopped = true;
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", onScroll);
+    document.removeEventListener("focusin", onScroll);
+    window.visualViewport.removeEventListener("scroll", onScroll);
+    window.visualViewport.removeEventListener("resize", onScroll);
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+  }
+
+  function fail(reason) {
+    failure = reason;
+    cleanup();
+  }
+
+  function inspect(kind) {
+    if (stopped) return;
+    const current = sample(kind);
+    if (
+      JSON.stringify(current.viewport) !== JSON.stringify(initial.viewport) ||
+      !current.focusUnchanged ||
+      current.root.some((value, index) => value !== current.scroll[index])
+    ) {
+      observations.push(current);
+      fail("state-changed");
+      return;
+    }
+    if (!current.scroll.some(Boolean)) return;
+    observations.push(current);
+    if (corrections >= maxCorrections) {
+      fail("correction-budget");
+      return;
+    }
+    if (performance.now() - start >= maxMs) {
+      fail("time-budget");
+      return;
+    }
+    corrections++;
+    window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+    observations.push(sample("corrected"));
+  }
+
+  function onScroll() {
+    inspect("scroll");
+  }
+
+  function tick() {
+    inspect("frame");
+    if (!stopped) frame = requestAnimationFrame(tick);
+  }
+
+  if (initial.scroll.some(Boolean) || initial.root.some(Boolean)) {
+    fail("initial-not-top");
+  } else {
+    window.addEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    document.addEventListener("focusin", onScroll);
+    window.visualViewport.addEventListener("scroll", onScroll);
+    window.visualViewport.addEventListener("resize", onScroll);
+    frame = requestAnimationFrame(tick);
+    timer = setTimeout(() => fail("time-budget"), maxMs);
+  }
+
+  return {
+    stop() {
+      cleanup();
+      const final = sample("final");
+      observations.push(final);
+      if (
+        !failure &&
+        (final.scroll.some(Boolean) ||
+          final.root.some(Boolean) ||
+          JSON.stringify(final.viewport) !== JSON.stringify(initial.viewport) ||
+          !final.focusUnchanged ||
+          performance.now() - start >= maxMs)
+      )
+        failure = "final-state";
+      return { corrections, failure, observations };
+    },
+  };
+}
+
 export function quizTopWitness() {
   const header = document.querySelector(".shell-header");
   const logo = header?.querySelector(".brand-wordmark");
@@ -290,7 +427,8 @@ async function captureJourney(browser, origin, data, output, state) {
           () => document.documentElement.scrollWidth <= innerWidth + 1,
         ),
       );
-      const filename = `f02-quiz-${locale}-${width}-${theme}-${stage}.png`;
+      const moduleCode = data.assessment.moduleId.slice("foundation-".length);
+      const filename = `${moduleCode}-quiz-${locale}-${width}-${theme}-${stage}.png`;
       const path = join(output, filename);
       let navigatorState;
       if (stage !== "taking") {
@@ -340,12 +478,33 @@ async function captureJourney(browser, origin, data, output, state) {
           navigatorState,
         );
       state.phase = stage + "-screenshot";
-      const full = await page.screenshot({
-        fullPage: true,
-        animations: "disabled",
-        scale: "css",
+      const dimensions = await page.evaluate(documentSize);
+      const sync = await page.evaluateHandle(armQuizTopSync, {
+        maxMs: 5000,
+        maxCorrections: 4,
       });
-      state.phase = stage + "-png-top-verification";
+      let full;
+      let synchronization;
+      try {
+        full = await page.screenshot({
+          fullPage: true,
+          animations: "disabled",
+          scale: "css",
+          timeout: 4000,
+        });
+      } finally {
+        try {
+          synchronization = await sync.evaluate((controller) =>
+            controller.stop(),
+          );
+        } finally {
+          await sync.dispose();
+        }
+        state.synchronization = synchronization;
+      }
+      assert.equal(synchronization.failure, null);
+      state.phase = stage + "-post-screenshot-stabilization";
+      await quiet(true);
       assert.deepEqual(await page.evaluate(quizTopWitness), before);
       if (navigatorState)
         assert.deepEqual(
@@ -355,15 +514,19 @@ async function captureJourney(browser, origin, data, output, state) {
           }),
           navigatorState,
         );
+      state.phase = stage + "-png-top-verification";
       const headerPixels = verifyQuizTopPng(reference, full, before.anchor, {
         width,
         height,
       });
+      assert.deepEqual(headerPixels.capturedDimensions, dimensions);
+      assert.deepEqual(await page.evaluate(documentSize), dimensions);
       await writeFile(path, full);
       files.push({
         stage,
         ...(await proof(path)),
         top,
+        synchronization,
         headerPixels,
         ...(navigatorState ? { navigator: navigatorState } : {}),
       });
@@ -543,13 +706,14 @@ export async function captureQuizPreview({
   output,
   report,
   sourceMode = "draft",
+  moduleId: previewId = moduleId,
 }) {
   const result = {
     result: "FAIL",
     mode: "isolated-local-guest-rpc",
     sourceMode,
     ...(sourceMode === "published-refinement" ? { base } : {}),
-    moduleId,
+    moduleId: previewId,
     phase: "source",
     captures: [],
   };
@@ -563,6 +727,7 @@ export async function captureQuizPreview({
     const data = buildQuizPreviewSource(reader, candidate, bank, plan, {
       sourceMode,
       base,
+      moduleId: previewId,
     });
     Object.assign(result, {
       bankSize: data.questions.length,
@@ -573,6 +738,7 @@ export async function captureQuizPreview({
       phase: "build",
     });
     fixture = await createStaticFixture("quiz-integration");
+    assert.equal(fixture.sourceRevision, candidate);
     const site = await prepareQuizPreview({ fixture, data, normalDist });
     result.phase = "browser";
     const preview = await fixture.openPreview(site);
@@ -600,7 +766,12 @@ export async function captureQuizPreview({
     }
     captured =
       result.captures.length === 4 &&
-      result.captures.every((state) => state.result === "PASS");
+      result.captures.every(
+        ({ result, phases }) =>
+          result === "PASS" &&
+          phases?.map(({ stage }) => stage).join(",") ===
+            "taking,result,review",
+      );
   } finally {
     await finishQuizCapture(result, captured, [
       ["browser", () => browser?.close()],

@@ -1184,6 +1184,72 @@ test("native Markdown and MDX collect emitted image sources rather than comments
   );
 });
 
+test("a native picture selects the lesson on compact-only and wide-only asset edits", () => {
+  const directory = "website/src/content/docs/learn/diagrams/";
+  const compact = directory + "compact.svg";
+  const wide = directory + "wide.svg";
+  const imported = [
+    'import compact from "./diagrams/compact.svg?url&no-inline";',
+    'import wide from "./diagrams/wide.svg?url&no-inline";',
+  ].join("\n");
+  const sourceElement = '<source media="(min-width: 1344px)" srcSet={wide} />';
+  const picture = (element) =>
+    "<picture>" + element + '<img src={compact} alt="Diagram" /></picture>';
+  const select = (path, body, changed) => {
+    const base = { [path]: source(body), [compact]: "old", [wide]: "old" };
+    return selectUnits(
+      readFrom(base, { ...base, [changed]: "updated" }),
+      "old",
+      "new",
+    ).map(({ key, mode }) => [key, mode]);
+  };
+  const selected = [["stable:vi", "lesson"]];
+  const actual =
+    imported + "\n\n<Figure>\n" + picture(sourceElement) + "\n</Figure>";
+  for (const changed of [compact, wide])
+    assert.deepEqual(select(lessonPath, actual, changed), selected);
+
+  const html = [
+    "<picture>",
+    '<source srcset="diagrams/wide.svg">',
+    '<img src="diagrams/compact.svg" alt="Diagram">',
+    "</picture>",
+  ].join("\n");
+  assert.deepEqual(
+    select(lessonPath.replace(".mdx", ".md"), html, wide),
+    selected,
+  );
+  assert.deepEqual(
+    select(
+      lessonPath,
+      picture('<source srcset="./diagrams/wide.svg" />'),
+      wide,
+    ),
+    selected,
+  );
+
+  const tick = String.fromCharCode(96);
+  for (const body of [
+    imported + "\n\n" + picture(""),
+    imported + "\n\n{/* " + picture(sourceElement) + " */}",
+    imported + "\n\n" + tick + picture(sourceElement) + tick,
+    imported +
+      "\n\n" +
+      tick.repeat(3) +
+      "mdx\n" +
+      picture(sourceElement) +
+      "\n" +
+      tick.repeat(3),
+    imported + "\n\n<video>" + sourceElement + "</video>",
+    '<picture><source srcset="./diagrams/unrelated.svg" /><img src={compact} alt="Diagram" /></picture>',
+  ])
+    assert.deepEqual(select(lessonPath, body, wide), []);
+  assert.deepEqual(
+    select(lessonPath.replace(".mdx", ".md"), "<!-- " + html + " -->", wide),
+    [],
+  );
+});
+
 test("new Draft Overview supplement selects both shells without reopening older or published modules", () => {
   const selected = {
     key: "new:vi",
@@ -1404,8 +1470,9 @@ test("full-page setup resets Figure scroll instantly and rejects displaced heade
       },
     };
     return {
-      evaluate: (fn) =>
-        runInNewContext(`(${fn.toString()})()`, {
+      evaluate: (fn, argument) =>
+        runInNewContext(`(${fn.toString()})(argument)`, {
+          argument,
           window,
           document,
           requestAnimationFrame(callback) {
@@ -1421,7 +1488,11 @@ test("full-page setup resets Figure scroll instantly and rejects displaced heade
     { beforeY: 927, x: 0, y: 0, headerTop: 0, headerHeight: 64 },
   );
   assert.deepEqual(events, ["fonts", "instant", "frame", "frame", "header"]);
+  events.length = 0;
+  assert.deepEqual({ ...(await resetPageTop(pageAt(0), false)) }, { ...top });
+  assert.deepEqual(events, ["fonts", "instant", "header"]);
   await assert.rejects(resetPageTop(pageAt(512)), /header in place/u);
+  await assert.rejects(resetPageTop(pageAt(512), false), /header in place/u);
 });
 
 test("exact native disclosure source declares both standalone timing headers; inline and later timestamps do not substitute", () => {
@@ -1792,4 +1863,50 @@ test("central P27 witness rejects split header words, wrong rows, clipping and m
     verifyEvidenceFiles(copy, () => wrong).verifiedFiles[file],
     undefined,
   );
+});
+
+test("registered decision widgets require real distinct rationales and keep subsequent native ordinals", () => {
+  const reasonA = "The order record disagrees with the shipping estimate.";
+  const reasonB = "The receipt gives the actual delivery date.";
+  const scenarioReasons = `<dl><div><dt>Compare the two sources</dt><dd><span data-decision-reason>${reasonA}</span></dd></div>
+    <div><dt>Read the signed receipt</dt><dd><span data-decision-reason>${reasonB}</span></dd></div></dl>`;
+  for (const kind of ["ScenarioChoice", "ArtifactInspector"]) {
+    const mode =
+      kind === "ArtifactInspector" ? ' data-decision-mode="status"' : "";
+    const fallback = `<div data-decision-fallback>
+      <section data-decision-static-step="one"${mode}><p data-decision-context>Compare this original order and the shipping record.</p><details data-decision-self-check>
+        <summary>Check your observation</summary>${scenarioReasons}
+      </details></section>
+    </div>`;
+    const island = `<section class="learning-interactive"><astro-island component-url="/_astro/${kind}.hash.js">${fallback}</astro-island></section>`;
+    const result = inspect(island + details);
+    assert.deepEqual(result.issues, []);
+    assert.deepEqual(
+      result.interactions.map(({ kind, ordinal }) => [kind, ordinal]),
+      [
+        [kind, 0],
+        ["details", 1],
+      ],
+    );
+    assert.deepEqual(result.interactions[0].stepIds, ["one"]);
+    for (const broken of [
+      island.replace("data-decision-fallback", "hidden data-decision-fallback"),
+      island.replace(
+        'data-decision-static-step="one"',
+        'data-decision-static-step="TODO?"',
+      ),
+      island.replace(
+        "<details data-decision-self-check>",
+        "<details open data-decision-self-check>",
+      ),
+      island.replace(reasonA, "Correct!"),
+      island.replace(reasonB, reasonA.toUpperCase().replace(".", "   !")),
+      island.replaceAll("data-decision-reason", "data-fake"),
+      island.replace("</summary>", "</summary><button disabled>Check</button>"),
+    ]) {
+      const rejected = inspect(broken);
+      assert.equal(rejected.interactions.length, 0);
+      assert.ok(rejected.issues.some((issue) => issue.startsWith("CP-QG04")));
+    }
+  }
 });

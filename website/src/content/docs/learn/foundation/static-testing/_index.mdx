@@ -1,0 +1,33 @@
+---
+kind: "module"
+id: "foundation-f03"
+slug: "static-testing"
+title: "Kiểm thử tĩnh"
+description: "Phát hiện vấn đề ngay khi đọc yêu cầu, đưa phản hồi để đội xử lý và phân biệt điều đã xác minh trên tài liệu với điều còn phải kiểm khi chạy."
+order: 3
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+domainId: "foundation"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+Yêu cầu viết: “Khi yêu cầu khôi phục mật khẩu, người dùng nhận được email nhanh chóng.” Chưa cần mở ứng dụng, bạn đã có thể hỏi: “Nhanh chóng là bao lâu, tính từ lúc nào?” Đọc và rà soát yêu cầu giúp cả đội làm rõ điều cần xây dựng. Nhưng chỉ từ câu chữ, bạn chưa thể biết email thực sự đến sau bao lâu.
+
+Chương này dành cho người mới học kiểm thử thủ công và cũng hữu ích nếu bạn theo hướng kiểm thử khác. Kiến thức Newbie hoặc tương đương, các khái niệm kiểm thử ở F01 và vòng đời phát triển ở F02 là nền tảng khuyến nghị, không phải điều kiện để bắt đầu. Bạn sẽ làm việc với tài liệu giả lập của một dự án xuyên suốt, không cần biết lập trình, cài công cụ phân tích hay truy cập hệ thống thật.
+
+<LearningBlock kind="objectives" locale="vi" id="f03-module-objectives">
+
+1. Nhận ra sản phẩm công việc nào có thể kiểm tra mà không cần thực thi đối tượng được kiểm; phân biệt rà soát (review), phân tích tĩnh và kiểm thử động.
+2. Giải thích phản hồi sớm giúp đội thống nhất cách hiểu và có thể giảm việc phải làm lại như thế nào, đồng thời chỉ ra điều vẫn cần kiểm khi chạy.
+3. Tìm yêu cầu mơ hồ, thiếu, mâu thuẫn hoặc chưa có tiêu chí để kiểm; chỉ ra câu chữ liên quan và đặt câu hỏi trung lập để đội xử lý.
+4. Mô tả các hoạt động trong một lượt rà soát, phân biệt trách nhiệm từng vai trò và biết ai theo dõi quyết định.
+5. So sánh rà soát không chính thức, walkthrough (tác giả dẫn dắt), rà soát kỹ thuật và inspection (rà soát theo quy trình chính thức chặt chẽ); chọn cách phù hợp với mục tiêu và bối cảnh.
+6. Đối chiếu tài liệu đã sửa với quyết định rà soát, ghi lại điểm còn mở và bàn giao yêu cầu đã làm rõ cho bước phân tích và thiết kế kiểm thử ở F04.
+
+</LearningBlock>
+
+## Tài liệu tham khảo
+
+- [ISTQB CTFL v4.0.1, Chương 3: Static Testing (tr. 32–37)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=32)

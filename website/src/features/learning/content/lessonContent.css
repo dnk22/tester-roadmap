@@ -89,6 +89,25 @@
   background: var(--tl-surface);
   font-weight: 600;
 }
+.learning-content .lc-table-scroll--matrix table {
+  min-inline-size: 44rem;
+  table-layout: fixed;
+}
+.learning-content .lc-table-scroll--matrix thead th:first-child {
+  inline-size: 7.5rem;
+}
+.learning-content .lc-table-scroll--matrix tbody th {
+  border-radius: 0;
+}
+.learning-content .lc-table-scroll--matrix tbody tr:not(:last-child) th {
+  border-bottom: 1px solid var(--tl-border);
+}
+.learning-content .lc-table-scroll--matrix .lc-table-gloss {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
 .learning-content
   :is(.lc-block, .lc-definition, .lc-callout, .lc-concept-grid) {
   margin-block: 1rem;

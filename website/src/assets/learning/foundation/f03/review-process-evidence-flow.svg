@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="744" viewBox="0 0 480 744" role="img" aria-labelledby="flow-title flow-desc" xml:lang="vi">
+  <title id="flow-title">Một phát hiện đi qua năm hoạt động</title>
+  <desc id="flow-desc">Lập kế hoạch, khởi động, rà soát cá nhân, trao đổi và phân tích. Từ phân tích, khi đã chốt hướng thì giao sửa và báo cáo. Nếu chưa có quyết định, hỏi người có thẩm quyền và quay lại phân tích khi có trả lời.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="11" markerHeight="11" viewBox="0 0 11 11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0,0 L 11,5.5 L 0,11 Z" fill="#465465"/>
+    </marker>
+    <marker id="return-arrow" markerWidth="11" markerHeight="11" viewBox="0 0 11 11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0,0 L 11,5.5 L 0,11 Z" fill="#9a3412"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="478" height="742" rx="20" fill="#fbf7f0" stroke="#9b8370" stroke-width="2"/>
+  <g fill="none" stroke="#465465" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 233,106 V 125" marker-end="url(#arrow)"/>
+    <path d="M 233,214 V 233" marker-end="url(#arrow)"/>
+    <path d="M 233,322 V 341" marker-end="url(#arrow)"/>
+    <path d="M 122,430 V 459"/>
+    <path d="M 122,523 V 551" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="none" stroke="#9a3412" stroke-width="2.7" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 355,430 V 459"/>
+    <path d="M 355,523 V 551" marker-end="url(#return-arrow)"/>
+    <path d="M 355,668 V 685"/>
+    <path d="M 443,707 H 467 V 385 H 450" marker-end="url(#return-arrow)"/>
+  </g>
+  <g font-family="Noto Sans, DejaVu Sans, sans-serif" fill="#18222d">
+    <g id="node-1">
+      <rect x="18" y="18" width="430" height="86" rx="13" fill="#fff" stroke="#a7927f" stroke-width="1.7"/>
+      <circle cx="43" cy="61" r="15" fill="#f9e6d6"/>
+      <path d="M 247,35 V 87" stroke="#b7a490" stroke-width="1.4"/>
+      <text id="s1-number" x="43" y="68" text-anchor="middle" font-weight="700" font-size="20" fill="#82300e">1</text>
+      <text id="s1-label" x="67" y="69" font-weight="700" font-size="23">Lập kế hoạch</text>
+      <text id="s1-evidence" x="262" y="57" font-size="21" fill="#344355">Phạm vi R0,</text>
+      <text id="s1-evidence2" x="262" y="82" font-size="21" fill="#344355">tiêu chí</text>
+    </g>
+    <g id="node-2">
+      <rect x="18" y="126" width="430" height="86" rx="13" fill="#fff" stroke="#a7927f" stroke-width="1.7"/>
+      <circle cx="43" cy="169" r="15" fill="#f9e6d6"/>
+      <path d="M 247,143 V 195" stroke="#b7a490" stroke-width="1.4"/>
+      <text id="s2-number" x="43" y="176" text-anchor="middle" font-weight="700" font-size="20" fill="#82300e">2</text>
+      <text id="s2-label" x="67" y="177" font-weight="700" font-size="23">Khởi động</text>
+      <text id="s2-evidence" x="262" y="165" font-size="21" fill="#344355">Cùng bản R0,</text>
+      <text id="s2-evidence2" x="262" y="190" font-size="21" fill="#344355">phân công</text>
+    </g>
+    <g id="node-3">
+      <rect x="18" y="234" width="430" height="86" rx="13" fill="#fff" stroke="#a7927f" stroke-width="1.7"/>
+      <circle cx="43" cy="277" r="15" fill="#f9e6d6"/>
+      <path d="M 247,251 V 303" stroke="#b7a490" stroke-width="1.4"/>
+      <text id="s3-number" x="43" y="284" text-anchor="middle" font-weight="700" font-size="20" fill="#82300e">3</text>
+      <text id="s3-label" x="67" y="272" font-weight="700" font-size="23">Rà soát</text>
+      <text id="s3-label2" x="67" y="299" font-weight="700" font-size="23">cá nhân</text>
+      <text id="s3-evidence" x="262" y="273" font-size="21" fill="#344355">Cặp R05 + R06,</text>
+      <text id="s3-evidence2" x="262" y="298" font-size="21" fill="#344355">cùng điều kiện</text>
+    </g>
+    <g id="node-4">
+      <rect x="18" y="342" width="430" height="86" rx="13" fill="#fff4e7" stroke="#9a3412" stroke-width="2"/>
+      <circle cx="43" cy="385" r="15" fill="#f9e6d6"/>
+      <path d="M 247,359 V 411" stroke="#b7a490" stroke-width="1.4"/>
+      <text id="s4-number" x="43" y="392" text-anchor="middle" font-weight="700" font-size="20" fill="#82300e">4</text>
+      <text id="s4-label" x="67" y="380" font-weight="700" font-size="23">Trao đổi và</text>
+      <text id="s4-label2" x="67" y="407" font-weight="700" font-size="23">phân tích</text>
+      <text id="s4-evidence" x="262" y="381" font-size="21" fill="#344355">Quyết định,</text>
+      <text id="s4-evidence2" x="262" y="406" font-size="21" fill="#344355">người phụ trách</text>
+    </g>
+    <g id="branch-go">
+      <rect x="18" y="458" width="208" height="66" rx="12" fill="#fff" stroke="#77838e" stroke-width="1.8"/>
+      <text id="go-label" x="122" y="486" text-anchor="middle" font-size="21" font-weight="650">Đã chốt hướng,</text>
+      <text id="go-label2" x="122" y="511" text-anchor="middle" font-size="21" font-weight="650">giao sửa</text>
+    </g>
+    <g id="branch-open">
+      <rect x="255" y="458" width="200" height="66" rx="12" fill="#fff4e7" stroke="#9a3412" stroke-width="1.8"/>
+      <text id="open-label" x="355" y="486" text-anchor="middle" font-size="21" font-weight="650" fill="#82300e">Chưa có</text>
+      <text id="open-label2" x="355" y="511" text-anchor="middle" font-size="21" font-weight="650" fill="#82300e">quyết định</text>
+    </g>
+    <g id="node-5">
+      <rect x="18" y="552" width="208" height="115" rx="13" fill="#fff" stroke="#a7927f" stroke-width="1.7"/>
+      <circle cx="40" cy="583" r="14" fill="#f9e6d6"/>
+      <text id="s5-number" x="40" y="590" text-anchor="middle" font-weight="700" font-size="20" fill="#82300e">5</text>
+      <text id="s5-label" x="61" y="579" font-size="23" font-weight="700">Sửa và</text>
+      <text id="s5-label2" x="61" y="605" font-size="23" font-weight="700">báo cáo</text>
+      <text id="s5-evidence" x="34" y="632" font-size="21" fill="#344355">Đối chiếu bản sửa,</text>
+      <text id="s5-evidence2" x="34" y="656" font-size="21" fill="#344355">báo kết quả</text>
+    </g>
+    <g id="ask">
+      <rect x="255" y="552" width="200" height="115" rx="13" fill="#fff" stroke="#9a3412" stroke-width="1.8"/>
+      <text id="ask-label" x="270" y="581" font-size="23" font-weight="700">Hỏi người có</text>
+      <text id="ask-label2" x="270" y="608" font-size="23" font-weight="700">thẩm quyền</text>
+      <text id="ask-evidence" x="270" y="645" font-size="21" fill="#344355">Giữ câu hỏi mở</text>
+    </g>
+    <g id="return">
+      <rect x="259" y="684" width="185" height="45" rx="12" fill="#fff4e7" stroke="#9a3412" stroke-width="1.8"/>
+      <text id="return-label" x="351" y="714" text-anchor="middle" font-size="21" font-weight="650" fill="#82300e">Khi có trả lời</text>
+    </g>
+  </g>
+</svg>

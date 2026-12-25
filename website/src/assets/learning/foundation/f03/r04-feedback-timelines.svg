@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="815" viewBox="0 0 480 815" role="img" aria-labelledby="title desc" xml:lang="vi">
+  <title id="title">Cùng một chỗ mơ hồ ở R04, phát hiện sớm và muộn</title>
+  <desc id="desc">Hai nhóm làn căn cùng các mốc khái niệm, không đo thời lượng. Trong cả hai nhóm, chuẩn bị kiểm thử bắt đầu khi yêu cầu còn được xử lý và chồng lên hiện thực. Hai dấu phát hiện trên làn yêu cầu đều dẫn đến đầu mối làm rõ. Khi thấy muộn, rà lại mốc trong thiết kế, kỳ vọng thời gian trong chuẩn bị kiểm thử và phần hiện thực nếu đã dùng giả định.</desc>
+  <defs>
+    <marker id="feedback-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9A3412"/>
+    </marker>
+    <marker id="progress-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#596A80"/>
+    </marker>
+    <g id="lanes" fill="#E2E8F0" stroke="#596A80" stroke-width="2.5">
+      <rect x="84" y="-8" width="238" height="16" rx="8"/>
+      <rect x="185" y="26" width="143" height="16" rx="8"/>
+      <rect x="250" y="60" width="187" height="16" rx="8"/>
+      <rect x="150" y="94" width="258" height="16" rx="8"/>
+    </g>
+    <g id="lane-labels" fill="#1E293B" font-size="23" font-weight="700" text-anchor="middle">
+      <text x="47" y="8">YC</text>
+      <text x="47" y="42">TK</text>
+      <text x="47" y="76">HT</text>
+      <text x="47" y="110">KT</text>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="478" height="813" rx="15" fill="#F8FAFC" stroke="#596A80" stroke-width="2"/>
+  <rect x="12" y="158" width="456" height="251" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="12" y="427" width="456" height="375" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <g fill="none" stroke="#64748B" stroke-width="1.75" stroke-dasharray="4 6" opacity=".8">
+    <path d="M84 139V151M185 139V151M300 139V151M416 139V151"/>
+    <path d="M84 223V356M185 223V356M300 223V356M416 223V356"/>
+    <path d="M84 492V625M185 492V625M300 492V625M416 492V625"/>
+  </g>
+  <g font-family="sans-serif" fill="#1E293B">
+    <text x="24" y="37" font-size="27" font-weight="700">Cùng một chỗ mơ hồ ở R04</text>
+    <text x="24" y="66" font-size="22" fill="#596A80">Mốc khái niệm, không đo thời lượng</text>
+    <g font-size="22" text-anchor="middle">
+      <text x="84" y="119">Bản nháp</text>
+      <text x="185" y="119">Chuẩn bị</text>
+      <text x="300" y="102">Công việc<tspan x="300" dy="25">tiến triển</tspan></text>
+      <text x="416" y="119">Đối chiếu</text>
+    </g>
+    <path d="M26 139H447" fill="none" stroke="#596A80" stroke-width="2.5" marker-end="url(#progress-arrow)"/>
+
+    <text x="24" y="199" font-size="26" font-weight="700">Thấy sớm</text>
+    <rect x="227" y="171" width="223" height="43" rx="8" fill="#FBF4F0" stroke="#9A3412" stroke-width="2"/>
+    <text x="338.5" y="200" font-size="23" font-weight="700" text-anchor="middle">Đầu mối làm rõ</text>
+
+    <text x="24" y="468" font-size="26" font-weight="700">Thấy muộn</text>
+    <rect x="227" y="440" width="223" height="43" rx="8" fill="#FBF4F0" stroke="#9A3412" stroke-width="2"/>
+    <text x="338.5" y="469" font-size="23" font-weight="700" text-anchor="middle">Đầu mối làm rõ</text>
+
+    <use href="#lanes" transform="translate(0 239)"/>
+    <use href="#lanes" transform="translate(0 508)"/>
+    <use href="#lane-labels" transform="translate(0 239)"/>
+    <use href="#lane-labels" transform="translate(0 508)"/>
+
+    <!-- Work bands are not arrows. Only feedback and the shared conceptual axis are directional. -->
+    <g fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#feedback-arrow)">
+      <path d="M146 228V222L187 193H224"/>
+      <path d="M295 497V491L279 486V484"/>
+    </g>
+    <g fill="#FFFFFF" stroke="#9A3412" stroke-width="3">
+      <circle cx="146" cy="239" r="9"/>
+      <circle cx="295" cy="508" r="9"/>
+    </g>
+    <g fill="#9A3412">
+      <circle cx="146" cy="239" r="3.5"/>
+      <circle cx="295" cy="508" r="3.5"/>
+    </g>
+
+    <!-- Open square: a decision is still ahead; the current preparation band already exists. -->
+    <path d="M209 352V367" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <rect x="201" y="333" width="16" height="16" rx="1" fill="#FFFFFF" stroke="#9A3412" stroke-width="2.5"/>
+    <rect x="24" y="367" width="432" height="33" rx="7" fill="#FBF4F0" stroke="#9A3412" stroke-width="1.8"/>
+    <text x="240" y="391" font-size="22" text-anchor="middle">Chưa chốt theo giả định</text>
+
+    <!-- Squares: trace a possible dependency; a dashed diamond marks the conditional HT path. -->
+    <g fill="none" stroke="#9A3412" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round">
+      <path d="M309 542H451V632H417V640"/>
+      <path d="M311 576H451M309 610H451"/>
+    </g>
+    <g fill="#F9E8DE" stroke="#9A3412" stroke-width="2.5">
+      <rect x="292" y="534" width="16" height="16" rx="1"/>
+      <rect x="292" y="602" width="16" height="16" rx="1"/>
+    </g>
+    <path d="M300 565L311 576L300 587L289 576Z" fill="#FFFFFF" stroke="#9A3412" stroke-width="2.5" stroke-dasharray="5 3"/>
+
+    <rect x="24" y="640" width="432" height="148" rx="9" fill="#FBF4F0" stroke="#9A3412" stroke-width="2"/>
+    <text x="240" y="669" font-size="23" font-weight="700" text-anchor="middle">Rà lại phần dùng giả định</text>
+    <g fill="#F9E8DE" stroke="#9A3412" stroke-width="2.5">
+      <rect x="44" y="687" width="15" height="15" rx="1"/>
+      <rect x="44" y="752" width="15" height="15" rx="1"/>
+    </g>
+    <path d="M51.5 716L61.5 726L51.5 736L41.5 726Z" fill="#FFFFFF" stroke="#9A3412" stroke-width="2.5" stroke-dasharray="5 3"/>
+    <g font-size="23">
+      <text x="74" y="702">TK · Mốc trong thiết kế</text>
+      <text x="74" y="734">HT · Nếu đã dùng</text>
+      <text x="74" y="767">KT · Kỳ vọng thời gian</text>
+    </g>
+  </g>
+</svg>

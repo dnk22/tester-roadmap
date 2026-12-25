@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="342" viewBox="0 0 480 342" role="img" aria-labelledby="title description" xml:lang="vi">
+  <title id="title">R04: đọc yêu cầu và quan sát lần chạy</title>
+  <desc id="description">Làn tài liệu: đọc R04 trong R0 và thấy thiếu mốc bắt đầu, kết thúc và giới hạn. Làn chạy: gửi yêu cầu khôi phục và thấy thư sau 45 giây trong giả lập. R0 không đủ tiêu chí thời gian để kết luận đạt hay trượt.</desc>
+  <g aria-hidden="true">
+    <rect x="1" y="1" width="478" height="340" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+    <g fill="#fff" stroke="#64748b" stroke-width="1.5">
+      <rect x="14" y="58" width="206" height="118" rx="12"/>
+      <rect x="260" y="58" width="206" height="118" rx="12"/>
+      <rect x="14" y="188" width="206" height="140" rx="12"/>
+      <rect x="260" y="188" width="206" height="140" rx="12"/>
+    </g>
+    <path d="M225 118h29m-8-8 8 8-8 8m-21 133h29m-8-8 8 8-8 8" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#0f172a">
+    <g font-weight="700" font-size="23">
+      <text id="a-head-left1" x="117" y="23">Đối tượng</text>
+      <text id="a-head-left2" x="117" y="49">và cách kiểm</text>
+      <text id="a-head-right" x="363" y="38">Bằng chứng</text>
+    </g>
+    <g font-weight="700" font-size="24">
+      <text id="a-static" x="117" y="92">Tài liệu</text>
+      <text id="a-lack" x="363" y="88">Thiếu mốc</text>
+      <text id="a-run" x="117" y="224">Lần chạy giả lập</text>
+      <text id="a-observation" x="363" y="225">Thư sau 45 giây</text>
+    </g>
+    <g fill="#334155" font-size="23">
+      <text id="a-read" x="117" y="124">Đọc R04 trong R0</text>
+      <text id="a-no-run" x="117" y="150">Không chạy app</text>
+      <text id="a-criterion1" x="363" y="114">bắt đầu, kết thúc</text>
+      <text id="a-criterion2" x="363" y="139">và giới hạn</text>
+      <text id="a-recover" x="117" y="261">Chạy khôi phục</text>
+      <text id="a-request" x="117" y="287">Gửi yêu cầu</text>
+    </g>
+    <g fill="#9a3412" font-weight="700" font-size="22">
+      <text id="a-static-limit" x="363" y="163">Chưa có tiêu chí</text>
+      <text id="a-simulated" x="363" y="253">Quan sát giả lập</text>
+      <text id="a-run-limit1" x="363" y="282">Không kết luận</text>
+      <text id="a-run-limit2" x="363" y="307">đạt/trượt theo R0</text>
+    </g>
+  </g>
+</svg>

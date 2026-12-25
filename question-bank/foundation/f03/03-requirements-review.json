@@ -1,0 +1,475 @@
+[
+  {
+    "question": {
+      "id": "f03-03-q01",
+      "lessonId": "foundation-f03-requirements-review",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Điều H6 của hướng dẫn sửa đồ điện ghi: “Khi tiếp nhận yêu cầu ưu tiên, hệ thống đưa yêu cầu vào hàng đợi.” Phần mô tả cùng phiên bản không xác định yêu cầu nào thuộc diện ưu tiên, cũng không nói vị trí hiển thị so với yêu cầu thường. Nhóm cần biết cách xử lý thứ tự. Chọn tất cả nhận xét có căn cứ từ tài liệu này.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Điều H6 mâu thuẫn vì một yêu cầu không thể vừa được tiếp nhận vừa có mặt trong hàng đợi."
+        },
+        {
+          "id": "b",
+          "content": "Chưa rõ điều kiện để hai người cùng phân loại một phiếu là yêu cầu ưu tiên."
+        },
+        {
+          "id": "c",
+          "content": "Điều H6 yêu cầu xếp trước mọi phiếu thường, nhưng chưa nói cách xếp nếu cùng giờ."
+        },
+        {
+          "id": "d",
+          "content": "Chưa có kết quả về thứ tự để đối chiếu vị trí của phiếu ưu tiên khi quan sát hàng đợi."
+        }
+      ],
+      "correctAnswers": ["b", "d"],
+      "explanation": "Tài liệu thiếu cả căn cứ phân loại và kết quả về thứ tự. Một nhận xét có thể chạm độ rõ, độ đầy đủ hoặc khả năng kiểm chứng. Tiếp nhận và đưa vào hàng đợi không xung đột; không được tự suy từ “ưu tiên” ra quy tắc luôn xếp trước mọi phiếu thường.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "IREB CPRE Foundation v3.3.0, §§3.8, 4.3–4.4: chất lượng và rà soát yêu cầu",
+          "url": "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29",
+          "type": "documentation",
+          "provider": "IREB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-03-q02",
+      "lessonId": "foundation-f03-requirements-review",
+      "type": "SINGLE_CHOICE",
+      "content": "Hướng dẫn phòng dụng cụ ghi: “Khi chuyển dụng cụ sang trạng thái Không có sẵn, danh sách hiển thị nhãn ‘Tạm không có’ cạnh tên dụng cụ đó.” Tester chỉ cần rà xem có căn cứ kiểm nội dung và vị trí của nhãn không. Kết luận nào đúng phạm vi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cần quy định bao nhiêu giây sau khi đổi trạng thái thì mới kiểm được nội dung nhãn."
+        },
+        {
+          "id": "b",
+          "content": "Cần hỏi người dùng có muốn xem nhãn khác không trước khi coi nhãn đã có tiêu chí."
+        },
+        {
+          "id": "c",
+          "content": "Có thể đổi trạng thái rồi đối chiếu dòng dụng cụ với nhãn và vị trí đã nêu."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ biết quy tắc về trạng thái, phải mở bản chạy mới biết nhãn mong đợi là gì."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Điều kiện, nội dung nhãn và vị trí đều đã nêu, nên có thể chuẩn bị một kiểm tra quan sát được. Giới hạn thời gian là một câu hỏi khác nếu phạm vi cần đo. Ý kiến về nhãn khác không xóa tiêu chí đang có, và không cần dùng bản chạy để đoán chữ mong đợi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "IREB CPRE Foundation v3.3.0, §§3.8, 4.3–4.4: chất lượng và rà soát yêu cầu",
+          "url": "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29",
+          "type": "documentation",
+          "provider": "IREB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-03-q03",
+      "lessonId": "foundation-f03-requirements-review",
+      "type": "SINGLE_CHOICE",
+      "content": "Điều T8 của tài liệu chuyến tham quan ghi: “Mục đã có đoạn mô tả bằng tiếng nói mang dấu nhận diện theo từ điển D2.” Từ điển D2 được ghi là bản áp dụng và chỉ rõ nhãn “Có thuyết minh” bên phải tiêu đề. Bản D1 cũ đang mở trên máy, trong đó chỉ có tên trường dữ liệu. Nhận xét nào có căn cứ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "T8 thiếu kết quả quan sát được vì D1 chỉ cho biết tên trường dữ liệu."
+        },
+        {
+          "id": "b",
+          "content": "Dùng chỉ dẫn nhãn ở D2 để rà T8; không còn thiếu căn cứ chỉ vì câu T8 viết ngắn."
+        },
+        {
+          "id": "c",
+          "content": "D1 và D2 không dùng cùng tên trường nên yêu cầu T8 có hai kết quả đối lập."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ chấp nhận tiêu chí nếu chép nhãn từ D2 vào T8, tránh phải dùng phiên bản khác."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "T8 dẫn chính xác phiên bản D2, và D2 cho biết dấu hiệu cần quan sát; không lấy danh mục ở D1 thay tài liệu đang áp dụng. D1 và D2 khác nhau không tạo hai yêu cầu cùng áp dụng. Dẫn đúng nguồn có thể đủ, không bắt buộc chép lại.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "IREB CPRE Foundation v3.3.0, §§3.8, 4.3–4.4: chất lượng và rà soát yêu cầu",
+          "url": "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29",
+          "type": "documentation",
+          "provider": "IREB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-03-q04",
+      "lessonId": "foundation-f03-requirements-review",
+      "type": "SINGLE_CHOICE",
+      "content": "Danh mục phòng V4 đã duyệt tên phòng P12 là “Xưởng Mây”. Hướng dẫn đặt phòng lấy V4 làm chuẩn nhưng mục B6 vẫn viết “Xưởng Tre (P12)”. Mục B9 chỉ dẫn “Tra tên phòng theo V4” và không tự lưu tên. Nên ghi nhận điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "B6 và B9 đều giữ quy tắc đặt tên riêng, nên cần gộp hai mục trước khi sửa."
+        },
+        {
+          "id": "b",
+          "content": "B9 thiếu thông tin vì người đọc không thấy tên phòng P12 ngay tại dòng tham chiếu."
+        },
+        {
+          "id": "c",
+          "content": "B6 còn mơ hồ vì V4 nêu tên phòng nhưng không cho biết hai tài liệu dùng cùng mã."
+        },
+        {
+          "id": "d",
+          "content": "B6 ghi sai tên so với V4 cho cùng phòng P12; B9 chỉ trỏ về nguồn đã duyệt."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Mã P12 và nguồn V4 được xác định rõ, nên có căn cứ cho sai khác ở B6. B9 không duy trì một bản tên riêng. Tham chiếu hữu ích không tự là thiếu hay trùng lặp; trường hợp này cũng không thiếu mã để đối chiếu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "IREB CPRE Foundation v3.3.0, §§3.8, 4.3–4.4: chất lượng và rà soát yêu cầu",
+          "url": "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29",
+          "type": "documentation",
+          "provider": "IREB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-03-q05",
+      "lessonId": "foundation-f03-requirements-review",
+      "type": "SINGLE_CHOICE",
+      "content": "Hướng dẫn chốt ca ở xưởng V9 chép cùng một câu về nơi nộp bảng kiểm tại H2 và H7. Hai mục do hai nhóm sửa riêng. Mục mở đầu chỉ dẫn “Xem quy tắc tại H2”. Nhận xét nào mô tả đúng bằng chứng hiện có?",
+      "options": [
+        {
+          "id": "a",
+          "content": "H2 và H7 có nguy cơ lệch khi sửa riêng; dòng mở đầu chỉ giúp người đọc tìm H2."
+        },
+        {
+          "id": "b",
+          "content": "Hai nhóm sửa độc lập nghĩa là H2 và H7 đã mâu thuẫn về nơi nộp dù câu chữ giống nhau."
+        },
+        {
+          "id": "c",
+          "content": "Dòng mở đầu là bản chép thứ ba nên có cùng nguy cơ lệch thông tin như H2 và H7."
+        },
+        {
+          "id": "d",
+          "content": "H2 và H7 hiện giống nhau nên có thể xác nhận sau khi sửa, hai bản vẫn thống nhất."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Hai bản do hai nhóm duy trì có thể lệch về sau, nhưng hiện chúng còn giống nhau. Đường dẫn đến H2 không chép lại quy tắc. Không dùng quy trình sửa riêng làm bằng chứng đã có mâu thuẫn, cũng không dùng sự giống nhau hiện tại để bảo đảm lần sửa sau.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "IREB CPRE Foundation v3.3.0, §§3.8, 4.3–4.4: chất lượng và rà soát yêu cầu",
+          "url": "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29",
+          "type": "documentation",
+          "provider": "IREB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-03-q06",
+      "lessonId": "foundation-f03-requirements-review",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Quy định bảng tin nhà sinh hoạt V3 có hai điều áp dụng cùng lúc bắt đầu buổi. N3: buổi có hướng dẫn viên phải hiện dải thông báo nhưng không phát loa. N8: buổi tập có hỗ trợ tiếp cận phải phát loa nhưng không hiện dải. Sáng thứ Bảy có một buổi vừa thuộc loại có hướng dẫn viên vừa là buổi tập có hỗ trợ tiếp cận. Không có điều khoản ưu tiên. Chọn tất cả kết luận có căn cứ.",
+      "options": [
+        {
+          "id": "a",
+          "content": "N3 và N8 yêu cầu hai kết quả không thể cùng đúng tại thời điểm bắt đầu buổi thứ Bảy."
+        },
+        {
+          "id": "b",
+          "content": "Buổi thứ Bảy cần phát loa trước vì điều kiện ở N8 cụ thể hơn điều kiện có hướng dẫn viên."
+        },
+        {
+          "id": "c",
+          "content": "Nếu dựa vào hai điều khác nhau, nhóm phát triển và kiểm thử có thể dùng hai kỳ vọng trái nhau."
+        },
+        {
+          "id": "d",
+          "content": "Có thể đáp ứng cả N3 và N8 bằng cách bật cả dải lẫn loa tại đúng thời điểm bắt đầu."
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Buổi thứ Bảy thuộc cả hai điều kiện; mỗi điều đòi một kênh và loại trừ kênh kia, nên có mâu thuẫn trên V3 và nguy cơ dùng kỳ vọng khác nhau. Bật cả hai vi phạm cả hai vế loại trừ. Không có căn cứ để gọi N8 ưu tiên hay kết luận phần mềm hiện đang làm gì.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "IREB CPRE Foundation v3.3.0, §§3.8, 4.3–4.4: chất lượng và rà soát yêu cầu",
+          "url": "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29",
+          "type": "documentation",
+          "provider": "IREB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-03-q07",
+      "lessonId": "foundation-f03-requirements-review",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong danh mục ảnh triển lãm, D2 quy định khách đang xem ảnh đã công bố thấy chú thích “Ảnh triển lãm”. D5 quy định người biên tập đang tạo bản nháp thấy nhãn “Chờ duyệt”. Hai điều chỉ áp dụng cho hai thao tác và hai nhóm này, không có trường hợp giao nhau. Kết luận nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai nhãn khác nhau cho cùng danh mục ảnh là mâu thuẫn cần chọn một nhãn chung."
+        },
+        {
+          "id": "b",
+          "content": "Khác nhãn không chứng minh mâu thuẫn vì hai điều áp dụng cho các trường hợp riêng."
+        },
+        {
+          "id": "c",
+          "content": "Bản nháp về sau có thể được công bố, nên hai điều cùng áp dụng ở màn tạo nháp."
+        },
+        {
+          "id": "d",
+          "content": "Đã xác nhận ứng dụng sẽ hiện đúng hai nhãn vì điều kiện của từng nhóm đã được ghi."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Cần so cùng điều kiện mới kết luận được hai kỳ vọng đối lập. Việc một bản nháp được công bố sau này không làm hai thao tác trùng nhau tại cùng thời điểm. Tài liệu mô tả điều phải thấy, không phải bằng chứng ứng dụng đã hiển thị.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "IREB CPRE Foundation v3.3.0, §§3.8, 4.3–4.4: chất lượng và rà soát yêu cầu",
+          "url": "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29",
+          "type": "documentation",
+          "provider": "IREB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-03-q08",
+      "lessonId": "foundation-f03-requirements-review",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảng đề xuất V7 quy định: “Đưa các hồ sơ đã đánh dấu lên đầu danh sách.” Một người hiểu là hồ sơ được cán bộ gắn cờ, người khác hiểu là hồ sơ đang được chọn bằng ô tích. V7 dẫn bảng thuật ngữ đã duyệt nhưng tester chưa mở được bản áp dụng. Nên ghi gì trước khi kết luận?",
+      "options": [
+        {
+          "id": "a",
+          "content": "V7 không có định nghĩa hợp lệ vì hai người đọc đã hiểu khác nhau; cần thêm định nghĩa vào chính câu đó."
+        },
+        {
+          "id": "b",
+          "content": "Chốt dùng dấu cờ để tránh việc thứ tự phụ thuộc vào các ô người dùng đang chọn."
+        },
+        {
+          "id": "c",
+          "content": "Chờ kiểm trên bản chạy để biết cách sắp xếp nào đúng với định nghĩa được dẫn trong V7."
+        },
+        {
+          "id": "d",
+          "content": "Ghi cụm từ và hai cách hiểu có thể đổi thứ tự, rồi xin đúng bảng thuật ngữ để đối chiếu."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Có thể chỉ ra cụm từ và hai cách hiểu có hệ quả khác nhau. Chưa mở được tài liệu dẫn không chứng minh định nghĩa bị thiếu; không tự chọn dấu cờ. Bản chạy cho thấy điều hệ thống làm, không thay thế định nghĩa đã duyệt.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "IREB CPRE Foundation v3.3.0, §§3.8, 4.3–4.4: chất lượng và rà soát yêu cầu",
+          "url": "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29",
+          "type": "documentation",
+          "provider": "IREB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-03-q09",
+      "lessonId": "foundation-f03-requirements-review",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản nháp hồ sơ xin tài trợ nghệ thuật WD4/C7 yêu cầu đính kèm bản thuyết minh, nhưng không có tiêu chí loại tệp trong điều này hay phần dẫn kèm. Ban thư ký chương trình có thẩm quyền xác nhận. Nhóm cần thống nhất hướng dẫn nộp hồ sơ. Nhận xét nào giúp ban thư ký trả lời trực tiếp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "WD4/C7 cần chỉ rõ cách nộp; đề nghị ban thư ký xác nhận người làm hồ sơ phải có bản thuyết minh hay không."
+        },
+        {
+          "id": "b",
+          "content": "WD4/C7 chưa nêu định dạng. Đề nghị nhóm phát triển lấy các đuôi tệp đang chấp nhận để khóa hướng dẫn nộp."
+        },
+        {
+          "id": "c",
+          "content": "WD4/C7 chưa nêu loại tệp, nên hướng dẫn nộp có thể lệch. Ban thư ký xác nhận các định dạng được nhận?"
+        },
+        {
+          "id": "d",
+          "content": "WD4/C7 chưa nêu loại tệp; đề nghị ban thư ký bổ sung PDF vào hướng dẫn để người nộp dùng một định dạng."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Vị trí, điểm thiếu và hệ quả đi cùng một câu hỏi về loại tệp gửi đúng nơi có quyền xác nhận. Bản thuyết minh đã là yêu cầu, không cần hỏi lại nó có bắt buộc không. Lấy hành vi đang có ở phần mềm hay tự đặt PDF đều đi trước quyết định nghiệp vụ.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "IREB CPRE Foundation v3.3.0, §§3.8, 4.3–4.4: chất lượng và rà soát yêu cầu",
+          "url": "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29",
+          "type": "documentation",
+          "provider": "IREB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-03-q10",
+      "lessonId": "foundation-f03-requirements-review",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản L4 quy định hai điều cho cùng thư tư vấn của người chọn tiếng Việt. L2 yêu cầu gửi thư tiếng Việt và lưu nguyên văn thư đã gửi. L9 yêu cầu trường lưu nguyên văn của chính thư đó chỉ chứa bản tiếng Anh. Nội dung hai bản khác nhau và L4 chưa chọn điều nào ưu tiên. Nhận xét nào nên gửi người duyệt nghiệp vụ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "L4/L2 và L9: với người chọn tiếng Việt, bản lưu phải vừa khớp thư Việt vừa là bản Anh. Xác nhận bản nào cần lưu?"
+        },
+        {
+          "id": "b",
+          "content": "L4/L2 ghi lưu nguyên văn thư Việt; đề nghị xác nhận cách chọn mẫu gửi. Có thể giữ L9 cho phần lưu vì đây là điều riêng."
+        },
+        {
+          "id": "c",
+          "content": "L4/L9 quy định trường lưu dùng bản Anh; đề nghị chốt cách chuyển thư Việt sang Anh để kiểm thử cùng một kỳ vọng."
+        },
+        {
+          "id": "d",
+          "content": "L4/L2 và L9 cùng nhắc đến ngôn ngữ bản lưu; đề nghị ghi bản Việt làm kỳ vọng vì L2 bao quát cả gửi và lưu."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Nhận xét có ích dẫn cả hai điều, nêu cùng một thư/cùng trường lưu và hỏi rõ kỳ vọng. Chỉ xác nhận mẫu gửi hoặc bỏ qua một điều không giải quyết xung đột; phương án chuyển ngữ hay ưu tiên L2 là tự chọn cách làm chưa được duyệt. Không có kết luận nào về hành vi đã chạy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "IREB CPRE Foundation v3.3.0, §§3.8, 4.3–4.4: chất lượng và rà soát yêu cầu",
+          "url": "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29",
+          "type": "documentation",
+          "provider": "IREB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f03-03-q11",
+      "lessonId": "foundation-f03-requirements-review",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản chấm công V2/A5 ghi khi bấm “Ghi nhận đến muộn”, dòng của người tham dự hiện nhãn “Đến muộn”. Cùng điều cho phép đính chính dấu đến muộn nhưng không ghi ai có quyền đính chính. Người phụ trách sổ chấm công được phân công xác nhận quyền. Nên hỏi người này điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "V2/A5: Khi ghi nhận đến muộn, có cần giữ nhãn hiện tại hay dùng một dấu hiệu dễ nhận biết hơn?"
+        },
+        {
+          "id": "b",
+          "content": "V2/A5: Ai được phép đính chính dấu đến muộn để nhóm xác định kỳ vọng khi từng vai trò thao tác?"
+        },
+        {
+          "id": "c",
+          "content": "V2/A5: Có thể cấp quyền đính chính cho người ghi nhận ban đầu để khớp hai bước không?"
+        },
+        {
+          "id": "d",
+          "content": "V2/A5: Khi đã đính chính dấu đến muộn, có cần áp dụng quy tắc mới cho cả các nhãn khác trong sổ?"
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Điểm còn thiếu là ai có quyền thực hiện thao tác đính chính. Ghi rõ A5 rồi hỏi người có trách nhiệm để làm rõ kỳ vọng theo vai trò. Nhãn khi ghi nhận đã được quy định, không cần mở lại; không đề xuất quyền mặc định hoặc tự mở rộng sang nhãn khác.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "IREB CPRE Foundation v3.3.0, §§3.8, 4.3–4.4: chất lượng và rà soát yêu cầu",
+          "url": "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29",
+          "type": "documentation",
+          "provider": "IREB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

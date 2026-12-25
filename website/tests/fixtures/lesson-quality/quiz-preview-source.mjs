@@ -13,11 +13,16 @@ import { isExactSelection } from "../../../src/utils/exactSelection.ts";
 import { sha256 } from "../../../scripts/content/lesson-quality/scope.mjs";
 
 export const moduleId = "foundation-f02";
-const bankRoot = "question-bank/foundation/f02/";
-const routeRoot = "website/src/content/docs/learn/foundation/testing-in-sdlc/";
-const assessmentPath =
-  "website/src/content/assessments/foundation-f02-module-quiz.json";
-const scope = { scopeType: "MODULE", scopeId: moduleId };
+const PREVIEW_PROFILES = new Map([
+  [moduleId, { slug: "testing-in-sdlc" }],
+  [
+    "foundation-f03",
+    {
+      slug: "static-testing",
+      draftInventory: { lessons: 6, questions: 64, count: 10, version: 1 },
+    },
+  ],
+]);
 const revision = "1";
 export const previewRandom = () => 0;
 
@@ -33,10 +38,17 @@ export function fixtureReleaseSource(source, id) {
   return result + source.slice(opening.length);
 }
 
-export function previewApplicable(units) {
-  return units.some(({ lesson }) => {
-    const { frontmatter } = parseFrontmatter(lesson.source);
-    return frontmatter.status === "draft" && frontmatter.moduleId === moduleId;
+export function quizPreviewTargets(units, publishedF02 = false) {
+  const draftIds = new Set(
+    units.flatMap(({ lesson }) => {
+      const { frontmatter } = parseFrontmatter(lesson.source);
+      return frontmatter.status === "draft" ? [frontmatter.moduleId] : [];
+    }),
+  );
+  return [...PREVIEW_PROFILES.keys()].flatMap((id) => {
+    if (id === moduleId && publishedF02)
+      return [{ moduleId: id, sourceMode: "published-refinement" }];
+    return draftIds.has(id) ? [{ moduleId: id, sourceMode: "draft" }] : [];
   });
 }
 
@@ -45,14 +57,24 @@ export function buildQuizPreviewSource(
   candidate,
   bank,
   plan,
-  { sourceMode = "draft", base } = {},
+  { sourceMode = "draft", base, moduleId: previewId = moduleId } = {},
 ) {
+  const profile = PREVIEW_PROFILES.get(previewId);
+  assert.ok(profile, "Quiz preview module is not authorized.");
   assert.ok(["draft", "published-refinement"].includes(sourceMode));
   const published = sourceMode === "published-refinement";
+  const { draftInventory, slug } = profile;
+  assert.ok(
+    !published || !draftInventory,
+    "Quiz preview profile is Draft-only.",
+  );
+  const bankRoot = `question-bank/foundation/${previewId.slice("foundation-".length)}/`;
+  const routeRoot = `website/src/content/docs/learn/foundation/${slug}/`;
+  const assessmentPath = `website/src/content/assessments/${previewId}-module-quiz.json`;
   const status = published ? "published" : "draft";
-  const modules = bank.manifest.modules.filter(({ id }) => id === moduleId);
+  const modules = bank.manifest.modules.filter(({ id }) => id === previewId);
   const assessments = bank.manifest.assessments.filter(
-    (item) => item.moduleId === moduleId,
+    (item) => item.moduleId === previewId,
   );
   if (published) {
     assert.ok(
@@ -65,13 +87,16 @@ export function buildQuizPreviewSource(
     assert.equal(modules.length, 0);
     assert.equal(assessments.length, 0);
   }
-  const overview = plan.overviews.get(moduleId + ":vi");
+  const overview = plan.overviews.get(previewId + ":vi");
   assert.ok(overview?.status === status && overview.lessons.length);
   const documents = reader.paths(candidate, routeRoot).flatMap((path) => {
     if (!/\/_.*\.mdx?$/u.test(path)) return [];
     const source = reader.read(candidate, path);
     const { frontmatter: data } = parseFrontmatter(source);
-    if (data.id !== moduleId && data.moduleId !== moduleId) return [];
+    if (data.id !== previewId && data.moduleId !== previewId) {
+      assert.ok(!draftInventory, "Unrelated document in the Draft profile.");
+      return [];
+    }
     assert.equal(
       data.status,
       status,
@@ -82,7 +107,7 @@ export function buildQuizPreviewSource(
   const lessons = documents.filter(({ data }) => data.kind === "lesson");
   const lessonIds = [...new Set(lessons.map(({ id }) => id))].sort();
   assert.equal(lessonIds.length, overview.lessons.length);
-  assert.equal(documents.filter(({ id }) => id === moduleId).length, 1);
+  assert.equal(documents.filter(({ id }) => id === previewId).length, 1);
   for (const id of lessonIds) {
     const released = bank.manifest.lessons.filter((entry) => entry.id === id);
     assert.equal(released.length, published ? 1 : 0);
@@ -91,7 +116,7 @@ export function buildQuizPreviewSource(
   const questionFiles = reader.paths(candidate, bankRoot);
   assert.equal(questionFiles.length, lessonIds.length);
   const questions = bank.questions.filter(
-    ({ lessonId }) => bank.parents.get(lessonId)?.moduleId === moduleId,
+    ({ lessonId }) => bank.parents.get(lessonId)?.moduleId === previewId,
   );
   assert.ok(questions.length > 0);
   assert.ok(
@@ -132,8 +157,17 @@ export function buildQuizPreviewSource(
     JSON.parse(reader.read(candidate, assessmentPath)),
   );
   assert.equal(assessment.purpose, "MODULE_QUIZ");
-  assert.equal(assessment.moduleId, moduleId);
+  assert.equal(assessment.moduleId, previewId);
   assert.ok(Number.isInteger(assessment.count));
+  if (draftInventory) {
+    assert.equal(lessons.length, draftInventory.lessons);
+    assert.equal(questions.length, draftInventory.questions);
+    assert.ok(
+      questions.every(({ version }) => version === draftInventory.version),
+    );
+    assert.equal(assessment.count, draftInventory.count);
+    assert.equal(assessment.version, draftInventory.version);
+  }
   if (published) {
     const { count, ...definition } = assessment;
     assert.deepEqual(
@@ -163,7 +197,7 @@ export function buildQuizPreviewSource(
   }));
   const siteLessons = Object.fromEntries(
     ["vi", "en"].map((locale) => {
-      const module = plan.overviews.get(moduleId + ":" + locale);
+      const module = plan.overviews.get(previewId + ":" + locale);
       assert.ok(module?.status === status);
       const links = lessons.flatMap(({ id, data }) =>
         (plan.lessons.get(id + ":" + (data.locale ?? "vi")) ?? [])
@@ -225,9 +259,11 @@ export function takingQuestion(question) {
 
 export function createPreviewRpc(data) {
   const { questions, selections, assessment, lessonIds } = data;
+  assert.ok(PREVIEW_PROFILES.has(assessment.moduleId));
+  const scope = { scopeType: "MODULE", scopeId: assessment.moduleId };
   const gradeAssessment = {
     purpose: assessment.purpose,
-    scopeId: moduleId,
+    scopeId: assessment.moduleId,
     version: assessment.version,
   };
   const grouped = lessonIds.map((lessonId) => ({

@@ -28,6 +28,10 @@ Required under ER-01–06. Populate this record or pin accessible evidence from 
 
 ### Agent Registry
 
+**Current refinement: 11 distinct named worker instances observed, 6 peak concurrent children within this refinement; repeated assignments and evidence-only persistence use existing instances. Actual role and assignment IDs in the appended R0 ledger; AR08 final/ER05 actual launch pending verdict. Requested GPT-6.2 Sol Ultra; runtime telemetry UNKNOWN.**
+
+**Historical previous handoff (before the PO refinement):**
+
 **Current — final product review complete, ER-05 re-audit pending.** Actual role/worker registry is the append-only ledger below; each assignment names the role, worker ID, stage, scope and observed model request/result where available. Mít is sole orchestration/Git metadata owner, not a producer or reviewer. The actual role waves are:
 
 | Role | Actual scope and ledger locator |
@@ -50,6 +54,10 @@ All assigned Sol Ultra requests/actual runtime identity and effort UNKNOWN where
 
 ### Assignment Log
 
+**Current refinement: see the actual R0 intake/implementation/independent review ledger and exact artifact/candidate receipts below. No duplicate claim; separate assignments for scoped visual design, baseline/feasibility, five disjoint producers, AR06 and AR07 integrated review, and final AR08.**
+
+**Historical previous handoff (before the PO refinement):**
+
 **Current.** Full actual launch/return/role/inputs/outcomes and per-unit reviewer linkage are preserved in the chronological sections below. Use these named groups as the current assignment index: “CP-02 R0 actual assignments” → “CP-02 verified stable knowledge handoff”; “CP-03A actual assignment” → “CP-03B R0 B independent PASS”; “CP-04 R0 actual author wave A/B” → all six CP04/05 handoffs; “CP-06 bounded capability execution baseline” → component review; “CP-07 R0 actual implementation wave” → “CP-07/08/09 R1 independent actual verification”; “Verified CP handoff and actual independent QP/PP intake” → “QP-02 / PP-02 design gates”; “Production R0 receipts” → “Runtime interruption and exact-evidence recovery”; “Recovery continuation” → “Independent QP04 complete”; “QP05 scoped technical result” → “Fixture stall review and runtime interruption recovery”; “Final exact CI, independent QP completion and Module Preview evidence” → actual integrated AR06/07, final AR08 product, independent ER05 launch and audit correction. Producer receipts are not review receipts. Historical failed/unverified work stays visible; no duplicated claim or worker restart asserted as identical without matching bytes.
 
 **Historical admission entry (intake only):**
@@ -57,6 +65,10 @@ All assigned Sol Ultra requests/actual runtime identity and effort UNKNOWN where
 - `F03-CP01-R0-AR01-01`: launched after confirmed atomic claim `65188c566886d973a37857b3e89c6259819b3785` and creation of `content/f03`. Inputs approved v1.0 blueprint and policy; exact source `72d33945d386beaf21d7a529eaf2be933eb64516`, CAP-CP-01 / AR-01 route and actual relevant conditional standards/Quick Guide. Output per-lesson verified capability inventory, readiness Playbook and gaps for CP-03A. Read-only source, isolated evidence files, no nested workers, no hosted data. Returned COMPLETED (producer only) at 2026-12-25 ICT. Actual telemetry UNKNOWN; no fallback observed. Exact Playbook SHA-256 `038a7f510b58cec7eeb26bf25ca0aac78f8981fc60499d1fb761f359b3961eb6`, adjacent source-check receipt `921a1baf4751bd81d66a383ad206fffd097106c17d37f0ed1c01a442a9687f1c`, route `123e634f421d8ca4d6abc3a8fd15c0a59b46a68214144fc8ba1b0fb98d2141c3`; artifact retrieval and independent readiness review pending. CP-02 not dispatched.
 
 ### Role Compliance
+
+**Current refinement: Mít orchestration/mechanical Git/evidence only, disjoint authorized worker ownership, no child remote writes; AR04/05 producers distinct from AR06/07 and AR08 final. Original fixture-smoke scope denial retained, resolved via separate explicitly initially scoped test-only worker with verified output.**
+
+**Historical previous handoff (before the PO refinement):**
 
 **Current.** Mít performed actual intake/claims, assignment/coordination, mechanical source/receipt integration, Git writes, status/evidence and MP pack assembly from exact independently checked data. The actual research/design/author/asset/implementation/technical/educational/product/audit decisions are the named AR01–08 or learner outputs in the ledger, not Mít self-verdicts. AR05 producer and AR07 fixture verification are separate; AR06/07 integrated QA and final AR08 product review are distinct; ER05 assigned another AR08. No source change by reviewers, no external worker remote/Hosted write, no merge or publication. Requested model recorded; actual telemetry UNKNOWN.
 
@@ -66,6 +78,10 @@ Mít performed intake, mechanical metadata claim/branch creation and dispatched 
 
 ### Workflow Compliance
 
+**Current refinement: actual PO REQUEST CHANGES; no full CP replay. Scoped design and feasibility PASS, exact five producer patches composed f1796e07, independent educational and technical review PASS, original affected CP-QG10 receipt identities stale in actual CI; exact proposed six replacements verified locally, no CI green claim yet. Distinct final product/ER05 and exact final CI pending.**
+
+**Historical previous handoff (before the PO refinement):**
+
 **Current.** Verified ordered CP01→CP09 and six CP-QG10 units; CP03A gap decision and CP06 two bounded capabilities, CP07 implementation and actual independent CP08/09; stable CP handoff unlocked QP01/PP01. Inline PP selected via actual design/feasibility and scoped dependent CP re-entry, not a new standalone engine. QP02 recovery re-reviewed after lost source; 64 regenerated questions independently QP04 64/64 and exact QP05 full/CI/QP06 PASS. PO approved bounded F03 fixture separately; failed R0/R2 and timeout R1 retained, R3 exact source restored and independent 8/8 actual browsers verified, final artifact and six metadata receipts rebind. Integrated AR06 and AR07, AR08 product review actual PASS; exact product17edcb3 and both CI green; MP actual green artifact and pack delivered. Independent ER05 found stale report index requiring metadata RETRY; no product rework, final exact report audit/ER06/PO acceptance still pending.
 
 **Historical admission observation (intake only):**
@@ -74,6 +90,10 @@ CP-01 producer returned exact-source read-only inventory; independent readiness 
 
 ### Independence Audit
 
+**Current refinement: scoped fresh-context expert workers as recorded, distinct nonauthors for baseline, design gate, feasibility, integrated education/technical and final AR08. Prior frozen learner responses historical with unverified/contaminated attempts retained; no new learner session or empirical novice claim. Actual model/effort UNKNOWN.**
+
+**Historical previous handoff (before the PO refinement):**
+
 **Current.** Distinct author and nonauthor assignments and gate receipts are documented by stage below; no blanket strict runtime isolation claim. F03.01 fresh learner contaminated attempt discarded, canonical independent expert fallback separately recorded, not converted to novice PASS. QP04 recovery solvers and actual locked Workshop learner launched with fork_turns=none, answer-hidden packets and pre-reveal frozen outputs; no key before lock, strict tool/memory enforcement UNKNOWN. The original unarmed Workshop learner was corroborative only; actual later AR06 pre-lock, W1/W2-W3/W4 and independent adjudication supply scope evidence. QP05 technical AR07, QP06 AR08, integrated AR06/07, product AR08, and separate ER05 AR08 are nonauthors. Actual ER05 reviewer reported inherited parent context (see Deviations); no contamination/authoring inferred, observed independent exact evidence audit and role separation retained. Actual model/effort UNKNOWN; no invented independent verdict.
 
 **Historical admission observation (intake only):**
@@ -81,6 +101,10 @@ CP-01 producer returned exact-source read-only inventory; independent readiness 
 Independent review pending; no verdict yet.
 
 ### Deviations
+
+**Current refinement: native Astro preview startup timeout and exact static loopback evidence, incorrect local probe classification fixed in test harness, reconnect interrupted browser and exact observations recovered; original Gallery test edit denied, separate initial-scope test writer succeeded. Wide-asset dependency and static-target checks corrected within existing gate scope, no requirement weakened. Prior F03 receipt staleness reproduced in exact CI; rebind pending final audit and exact CI. No physical-device/WebKit/Hosted proof claimed. Prior report below is historical, not current approval.**
+
+**Historical previous handoff (before the PO refinement):**
 
 **Current.** Actual runtime interruptions and cloud rollback lost specific unpushed material; original bank not reconstructed as identical, instead regenerated and re-reviewed; assessment/Workshop/R3 recovered exact byte/tree where proven, actual interrupted browser NOT_VERIFIED until exact resumed run; failed/abandoned attempts retained. Original .01 learner contamination discarded, no strict isolation promise; unarmed Workshop sample not counted, new locked fresh run actual. Fixture R0/R2 capture failures and R1 timeout retained; R3 bounded actual both-profile pass, zero observed correction events, no causal fix claim. Optional authored internal refs, indirect .04 planning, three readable PDF pagination polish observations, existing mobile sticky footer capture and no physical/WebKit/Hosted/new F03 live DB test reported, no P0–P2 material product issue. Actual ER05 normal launch inherited parent context rather than MA-04 default scoped cold fork, per auditor's direct observation; this included unrelated sensitive historical context, not used or shared by the reviewer; no external exposure evidenced. No details or values are reproduced. This is a documented minimization deviation for THIS reviewer only, no upstream authoring, learner contamination or material impact on the expert audit observed, no retroactive compliance/waiver and no inference about other workers. Bounded corrective action: future relevant assignments use scoped fresh-context fork when supported, with only necessary inputs. Full actual child count/peak concurrent count UNKNOWN after interrupted sessions; no invented aggregate. ER05 initial snapshot RETRY because top ER04 sections still described admission, plus interim line now explicitly historical; this bounded metadata correction preserves all original evidence. Independent focused ER05 re-audit pending.
 
@@ -550,18 +574,18 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
   "mode": "lesson",
   "source": "5a2a508cc15fdd5b9047f43d0b13af3f1e4bd703d6ec6423dcbfa709100ea497",
   "summary": "c769ef881400de011c038e1b5fca4311395e81cee6c8a120c014b7cd56d21bc4",
-  "candidate": "b4812afcab4d735973fc9c003eddd92a11e4151d",
-  "product": "ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51766675147/artifacts/17841042958",
+  "candidate": "f1796e07f821625909babbf4645c8750f62d96a3",
+  "product": "11cbc1078885462f13405ed620aa5a4e9e9b66b1efe230a769695c54b0d3d85e",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51805821271/artifacts/17856827820",
   "rendered": {
-    "/learn/foundation/static-testing/effective-reviews-follow-up/": "8613ee1dc728f9b931f8d513d64004787d526473c0f50889f288e2a9f2944101",
-    "/en/learn/foundation/static-testing/effective-reviews-follow-up/": "8613ee1dc728f9b931f8d513d64004787d526473c0f50889f288e2a9f2944101"
+    "/learn/foundation/static-testing/effective-reviews-follow-up/": "79eda0a379a17154a8799679265378a64e81cba001359dcea4f46b548364269f",
+    "/en/learn/foundation/static-testing/effective-reviews-follow-up/": "79eda0a379a17154a8799679265378a64e81cba001359dcea4f46b548364269f"
   },
   "reviews": {
     "CP-09": {
-      "reviewer": "f03_inline06_cp06_resume",
+      "reviewer": "F03-REFINEMENT-R0-AR07-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent scoped CP07/09 on f7ccef6: 26/26 real browser contexts and 8/8 targeted 320 keyboard/AX cases, including new ordinals 13 and 14, concealment, proper order, no overflow and reload restores closed. Independently inspected actual screenshots and all three PDF pages. Receipt SHA256 d88c845c21a1ff6a488631611f6de20d8d570d6a7456d35940f03df61fea9a9f. Exact current public CI artifact 17841042958 rehashed; both locale body hashes and all four initial fullpage PNGs match independently revalidated intermediate artifact 17838971038 (actual scoped review body matched there), same renderer and no related runtime delta; original core body and PDF retained by exact preservation. No hosted, real-device or WebKit claim. Earlier unchanged core reviewer F03-CP07-R1-AR07-COMBINED independently recorded: Actual distinct nonauthor AR07 reviewed exact product 77c39c281d1c0f70f7dffc0d3a51c55cb91a5360 (tree 432cc6fc93700439a03ff55f4a4e012e69fb535e). Chromium160.0.8195.19 / Playwright1.66 local isolated Draft actual VI/EN fallback 1440 light / 390 dark / 320 dark+light, full actual visual + state review, matching public CI artifact 17829626888 sourceHead b545d115dbe4d8128aca84f74022da773abca37d checked with exact unmodified verifier. No hosted or physical device/WebKit claim. Corrected actual R0/decision/R1 comparison same-top in all 6 hydrated desktop stages, previously 16px sibling offset removed, narrow ordered same-region stack; preserve literal evidence, explicit marked state/local native checked semantic and meaningful step prompts, 21 actual committed states and native self-checks; 2 teaching disclosures and actual staged R1 reveal, keyboard/focus/reset/reload, no JS fallback, no clipping. Handoff role table remains readable with some long-label wrapping on 320."
+      "observation": "Exact current source f1796e07 / product 11cbc107 and Website artifact 17856827820; authentic manifest with 4/4 1440-light and 390-dark VI/EN-fallback main viewport outcomes and 2/2 320-dark narrow outcomes for this unit, exact source/Summary/render/PDF and named image proofs rehashed. Actual six-stage Inspector on .06 preserved complete rendered evidence at every step, including nine selected regions with ten exact marked substrings and the two-fragment R04 bound; confirmed reasons, condition and original text retained, and Reset restores initial step. Exact CI additionally exercised both preserved native Workshop disclosures in each main route/theme. No Hosted/device/WebKit claim; Website run itself failed stale on-branch receipts, not a green claim."
     },
     "CP-03": {
       "reviewer": "F03-CP03-R1-AR06-INLINE06",
@@ -574,26 +598,26 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
       "observation": "Actual independent scoped R2 CP04 PASS 99/100 after exact review correction; joined frozen authored blocks SHA256 9eb12da28d71f420921b0d635a87e64556492fffaa2e2d650f361864a8d81972. Independent original core and standalone Summary review retained by exact preservation. Workshop asks learner to derive findings, resolve BM-1 and leave BM-3 open without implying observed execution. Earlier unchanged core reviewer F03-CP04-R0-AR06-B2 independently recorded: Actual independent CP04 99.25/100. All nine success factors, 10/10 literal R0/R1, R02 open, R03 limited, inclusive R04 document-only, linked R05/R06, bounded handoff and standalone Summary. See exact historical source/summary receipt and final AR06 render rebind above/below."
     },
     "CP-05": {
-      "reviewer": "f03_inline06_cp05_resume",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent scoped CP05/06 learning-fit PASS 98.75/100; exact approved Workshop block and recipe, native staged disclosures and five meaningful learner actions. No new artifact or alternative component. Retains actual independent core visual evidence; AR07 independently verified real rendered disclosures. Earlier unchanged core reviewer F03-CP05-R0-AR06-B2 independently recorded: Actual independent visual learning fit 99.25/100. Separate evidence/decision/R1 before action; actual wide/narrow study, 18 status reasons and 10/10 literals; final R1 selected marker and side-by-side alignment rebind."
+      "observation": "Scoped exact rendered learning-fit revalidation. Exact ten excerpts across staged evidence, including two separate R04 bound fragments; verification is document-only. Distinct QĐ-1/BM1 resolution and valid BM2 mapping are preserved; BM3 remains open, and both native Workshop stages default closed."
     },
     "CP-06": {
-      "reviewer": "f03_inline06_cp06_resume",
+      "reviewer": "F03-REFINEMENT-R0-AR07-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent scoped technical feasibility PASS with 24/24 real Chromium configurations and 8/8 targeted 320px native disclosure keyboard/AX checks, receipt bbff0a6202c72e533ad5ce625eb64e2f90bccee0fde3e2456e5b04529ed444b5; original Inspector technical evidence applies to unchanged implementation. Earlier unchanged core reviewer F03-CP06-R0-AR07-COMPONENTS independently recorded: Actual separate independent CP06 technical PASS exact 243341337c9b1ad6db8688ce7fdf6b949d148775; 370 units, strict SSR and hydrated 3/3 malformed feedback rejects per surface, Gallery and 135/135 bound artifact hashes, 100/100 crop geometry. Distinct AR06-COMPONENTS learning fit 99/100. Exact final R1 independent AR07 actual Gallery and lesson states/keyboard/native fallback pass; Inspector narrow visual state and scoped alignment corrections independently rebound by original AR06 CP05 B1 on 77c39c2. No architecture or library change; source and evidence detailed above/below."
+      "observation": "Scoped production capability verified in exact local DEV-shaped Draft build and exact current CI evidence. Actual six-stage Inspector on .06 preserved complete rendered evidence at every step, including nine selected regions with ten exact marked substrings and the two-fragment R04 bound; confirmed reasons, condition and original text retained, and Reset restores initial step. Exact CI additionally exercised both preserved native Workshop disclosures in each main route/theme."
     },
     "CP-08": {
-      "reviewer": "f03_inline06_final_pedagogy",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent affected CP08 PASS 99/100; pre-dispatch locked learner W1–W3 before self-check and W4 afterward, independently compared; initial unarmed run corroborative only NOT_VERIFIED. Receipt SHA256 3c89cf0b82cd933d4276e92575e1f3312582e39afc264a3631e0461a5451b04e. Original unchanged core independent CP08 PASS retained. PP inline evidence independent PASS 99.5/100, not a standalone product gate. Enforced learner isolation/model telemetry UNKNOWN. Earlier unchanged core reviewer F03-CP08-BASELINE-AR06-B independently recorded: Actual independent expert CP08 98.5/100 on 77c39c2; Actual separate learner 3/3 outcomes supported, P1 review-type/culture wording implicit/partial but taught; P2/P3 accurate scoped evidence; 21 sampled states and six native groups, 3 PDF pages. Receipt SHA256 2401f1b2c25505406fb689887699447843fa4f01f685c1a483bc167a8c043c17. Runtime model/effort, tool/memory isolation UNKNOWN; no contamination declared or observed lookup in valid returns. No empirical novice proof."
+      "observation": "Scoped expert teaching sufficiency PASS 99.25/100, exact f1796e07 and Website artifact 17856827820, no fresh-learner replay or transfer of an historical learner PASS. Exact ten excerpts across staged evidence, including two separate R04 bound fragments; verification is document-only. Distinct QĐ-1/BM1 resolution and valid BM2 mapping are preserved; BM3 remains open, and both native Workshop stages default closed. Prior locked learner evidence is historical only."
     }
   },
   "pdf": {
     "result": "PASS",
-    "sha256": "0f836998974c85a76b8c58c09ff019eeeafd9ba062121ca0271ed13e326e6f02",
+    "sha256": "2beb11cb375f557d2e6bb79d2222add2beb75b86714bff4309a9de0e7ac6f4e5",
     "pages": 3,
-    "observation": "Historical independent PDF review (artifact 17829626888): Actual CI downloaded VI/v1 A4 3/3 pages, file foundation-f03-effective-reviews-follow-up-vi-0.pdf SHA bound to this CI artifact. All raster pages and extracted page text independently compared exact pixel/text identical to actual visually inspected local final PDFs. No clipping, missing glyphs or version mismatch observed. CI-rebind log SHA256 fe00f502fbd703ff36c065712ba2775c2856f42b145dac001383f132ed34c141. Page2→3 handoff cell continuation with repeated column heading retains all text; nonblocking pagination hygiene. Exact current run 51766675147 artifact 17841042958 PDF verified by f03_final_cp_artifact_ar07: all A4 pages have byte-identical 120 DPI raster PNGs, laid-out text and page-scoped URI sets compared directly to artifact 17838971038, previously independently compared byte-identical to the visually inspected artifact 17829626888 pages; same versioned Summary resource hash, independently rehashed. Current downloaded SHA replaces the historical download SHA only."
+    "observation": "Independent exact artifact 17856827820 downloaded VI/v1 PDF, 3 A4 pages. Visually opened all current pages; all 120 dpi page rasters, laid-out text, and page-scoped URI sets matched the original reviewed pre-fix F03 Preview Pack. Current file digest is rebound; Summary source/resources and the original PDF pagination are preserved. Preserved nonblocking prior pagination: page 3 continues the handoff table with repeated headings."
   },
   "density": {},
   "producers": [
@@ -607,7 +631,10 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
     "F03-CP03-R1-AR02-INLINE06",
     "F03-CP04-R1-AR03-INLINE06",
     "F03-CP04-R2-AR03-INLINE06",
-    "F03-CP07-R1-AR05-INLINE06"
+    "F03-CP07-R1-AR05-INLINE06",
+    "F03-REFINEMENT-R0-AR05-CSS",
+    "F03-REFINEMENT-R0-AR05-INTERACTIONS",
+    "F03-REFINEMENT-R0-AR05-FIXTURE-COMPAT"
   ]
 }
 ```
@@ -620,18 +647,18 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
   "mode": "lesson",
   "source": "2fb0252bb2567ad690eb8822817b7187e3b1597ad72f5ceb922279a6e935144c",
   "summary": "c6c2a218144ecf5cadf389a290e9ba57598e1bdf654b9fd96bd6bedbca385df4",
-  "candidate": "b4812afcab4d735973fc9c003eddd92a11e4151d",
-  "product": "ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51766675147/artifacts/17841042958",
+  "candidate": "f1796e07f821625909babbf4645c8750f62d96a3",
+  "product": "11cbc1078885462f13405ed620aa5a4e9e9b66b1efe230a769695c54b0d3d85e",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51805821271/artifacts/17856827820",
   "rendered": {
-    "/learn/foundation/static-testing/requirements-review/": "21ad57b67bdde062d5afcd03efbaef3331c3cb942d4511a8b9b6ff012d5b1e8b",
-    "/en/learn/foundation/static-testing/requirements-review/": "21ad57b67bdde062d5afcd03efbaef3331c3cb942d4511a8b9b6ff012d5b1e8b"
+    "/learn/foundation/static-testing/requirements-review/": "d054e7344800e92d0c7896eff9231c9e279eb5417ed0db3e824867e83615ffa6",
+    "/en/learn/foundation/static-testing/requirements-review/": "d054e7344800e92d0c7896eff9231c9e279eb5417ed0db3e824867e83615ffa6"
   },
   "reviews": {
     "CP-09": {
-      "reviewer": "F03-CP07-R1-AR07-COMBINED",
+      "reviewer": "F03-REFINEMENT-R0-AR07-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual distinct nonauthor AR07 reviewed exact product 77c39c281d1c0f70f7dffc0d3a51c55cb91a5360 (tree 432cc6fc93700439a03ff55f4a4e012e69fb535e). Chromium160.0.8195.19 / Playwright1.66 local isolated Draft actual VI/EN fallback 1440 light / 390 dark / 320 dark+light, full actual visual + state review, matching public CI artifact 17829626888 sourceHead b545d115dbe4d8128aca84f74022da773abca37d checked with exact unmodified verifier. No hosted or physical device/WebKit claim. Actual R0 retains 6 literal clauses/9 marks and neutral precommit; all 9 solo cases show scoped rationale beside selected quote and actual jump focuses the adjacent feedback, two authored pair states plus unrelated pair tested; R05/R06 shares one named same-condition group and two readable desktop sibling/narrow ordered branches; corrected visible Đang chọn marker accompanies native checked AX and clears on reset/retry. Actual 320/390/1440 table local keyboard scroll 0→34→0 at 320, full width at 390/1440; actual native contrast concealed/revealed by Enter/Space with focus; no-JS all reasons intentionally revealed behind closed self-checks, no clipping. Rebound to actual run 51766675147 artifact 17841042958 by independent AR07 f03_final_cp_artifact_ar07: unchanged source and actual serialized learner-body hashes both locale paths, matching reviewed interaction inventories and current successful capture outcomes, all four initial fullpage PNGs byte-identical to independently verified intermediate 17838971038, PDF compared exact raster/text/page-link equivalence. Earlier scoped independent observations remain applicable; no unrun acceptance claimed."
+      "observation": "Exact current source f1796e07 / product 11cbc107 and Website artifact 17856827820; authentic manifest with 4/4 1440-light and 390-dark VI/EN-fallback main viewport outcomes and 2/2 320-dark narrow outcomes for this unit, exact source/Summary/render/PDF and named image proofs rehashed. Actual Inspector default concealment, exact unchanged document, R05/R06 both orders, R03 single reason and jump focus, unrelated and third-selection cap, deselect, Retry/Reset; described-by targets exact substrings inside original clause and selected/confirmed are dashed/solid plus native checked state. No Hosted/device/WebKit claim; Website run itself failed stale on-branch receipts, not a green claim."
     },
     "CP-03": {
       "reviewer": "F03-CP03B-R0-AR06-A",
@@ -644,26 +671,26 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
       "observation": "Actual independent CP04 99.5/100. Four overlapping lenses, all six R0 literal clauses, one document conflict, neutral finding draft and BA/PO gloss tracked, standalone Summary. See exact historical source/summary receipt and final AR06 render rebind above/below."
     },
     "CP-05": {
-      "reviewer": "F03-CP05-R0-AR06-A13",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent visual learning fit 100/100. 9 authored marks, 12 scoped response cases, 2 paired branch outcomes and neutral before action; separate private draft before closed contrasting note."
+      "observation": "Scoped exact rendered learning-fit revalidation. All six original clauses remain intact, without a revealed answer before the learner acts. The exact R05/R06 pairs in both orders and unrelated cases preserve different feedback; exact AX relation and selected vs confirmed are present without forcing a correctness signal."
     },
     "CP-06": {
-      "reviewer": "F03-CP06-R0-AR07-COMPONENTS",
+      "reviewer": "F03-REFINEMENT-R0-AR07-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual separate independent CP06 technical PASS exact 243341337c9b1ad6db8688ce7fdf6b949d148775; 370 units, strict SSR and hydrated 3/3 malformed feedback rejects per surface, Gallery and 135/135 bound artifact hashes, 100/100 crop geometry. Distinct AR06-COMPONENTS learning fit 99/100. Exact final R1 independent AR07 actual Gallery and lesson states/keyboard/native fallback pass; Inspector narrow visual state and scoped alignment corrections independently rebound by original AR06 CP05 B1 on 77c39c2. No architecture or library change; source and evidence detailed above/below."
+      "observation": "Scoped production capability verified in exact local DEV-shaped Draft build and exact current CI evidence. Actual Inspector default concealment, exact unchanged document, R05/R06 both orders, R03 single reason and jump focus, unrelated and third-selection cap, deselect, Retry/Reset; described-by targets exact substrings inside original clause and selected/confirmed are dashed/solid plus native checked state."
     },
     "CP-08": {
-      "reviewer": "F03-CP08-BASELINE-AR06-A",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent expert CP08 98.65/100 on 77c39c2; Actual separate learner 4/4 probes, 3 core; all 12 committed states and native disclosure, actual 3 PDF pages; same-condition conflict scoped properly. Receipt SHA256 1f6cb4ec775e81275bbbc24de258037904b817a9e9f44ce44b011c097eac6348. Runtime model/effort, tool/memory isolation UNKNOWN; no contamination declared or observed lookup in valid returns. No empirical novice proof."
+      "observation": "Scoped expert teaching sufficiency PASS 99/100, exact f1796e07 and Website artifact 17856827820, no fresh-learner replay or transfer of an historical learner PASS. All six original clauses remain intact, without a revealed answer before the learner acts. The exact R05/R06 pairs in both orders and unrelated cases preserve different feedback; exact AX relation and selected vs confirmed are present without forcing a correctness signal. Prior locked learner evidence is historical only."
     }
   },
   "pdf": {
     "result": "PASS",
-    "sha256": "6927d084471e205e26bbb9c27f5977f27a910c78d6a4b344391ef9fcafdae302",
+    "sha256": "f26281fbecfa8a078ee252ddc45568c9a862a3a33a9556dd6a5e92e9c6de3e82",
     "pages": 3,
-    "observation": "Historical independent PDF review (artifact 17829626888): Actual CI downloaded VI/v1 A4 3/3 pages, file foundation-f03-requirements-review-vi-0.pdf SHA bound to this CI artifact. All raster pages and extracted page text independently compared exact pixel/text identical to actual visually inspected local final PDFs. No clipping, missing glyphs or version mismatch observed. CI-rebind log SHA256 fe00f502fbd703ff36c065712ba2775c2856f42b145dac001383f132ed34c141. p3 readable references-only tail retained as nonblocking layout hygiene; p2 full, no forced page-count change. Exact current run 51766675147 artifact 17841042958 PDF verified by f03_final_cp_artifact_ar07: all A4 pages have byte-identical 120 DPI raster PNGs, laid-out text and page-scoped URI sets compared directly to artifact 17838971038, previously independently compared byte-identical to the visually inspected artifact 17829626888 pages; same versioned Summary resource hash, independently rehashed. Current downloaded SHA replaces the historical download SHA only."
+    "observation": "Independent exact artifact 17856827820 downloaded VI/v1 PDF, 3 A4 pages. Visually opened all current pages; all 120 dpi page rasters, laid-out text, and page-scoped URI sets matched the original reviewed pre-fix F03 Preview Pack. Current file digest is rebound; Summary source/resources and the original PDF pagination are preserved. Preserved nonblocking prior pagination: page 3 references-only."
   },
   "density": {},
   "producers": [
@@ -673,7 +700,10 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
     "F03-CP05-R0-AR04-A13",
     "F03-CP06-R0-AR05-COMPONENTS",
     "F03-CP07-R0-AR05-B",
-    "F03-CP07-R1-AR05-INSPECTOR-VISIBLE-SELECTION"
+    "F03-CP07-R1-AR05-INSPECTOR-VISIBLE-SELECTION",
+    "F03-REFINEMENT-R0-AR05-CSS",
+    "F03-REFINEMENT-R0-AR05-INTERACTIONS",
+    "F03-REFINEMENT-R0-AR05-FIXTURE-COMPAT"
   ]
 }
 ```
@@ -684,20 +714,20 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
 {
   "unit": "foundation-f03-review-process-roles:vi",
   "mode": "lesson",
-  "source": "826f439e31521a5149ed092aed9f5a88a8f38e1b5fd898113eaf4b667456632a",
+  "source": "54482b2affcf7550225187442cb250e20142a63e3727e8678b0f5c805bd8621d",
   "summary": "20a862ecadf810275fffed7d2df667f17fae25b2bb92036a55e3c6a215876a16",
-  "candidate": "b4812afcab4d735973fc9c003eddd92a11e4151d",
-  "product": "ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51766675147/artifacts/17841042958",
+  "candidate": "f1796e07f821625909babbf4645c8750f62d96a3",
+  "product": "11cbc1078885462f13405ed620aa5a4e9e9b66b1efe230a769695c54b0d3d85e",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51805821271/artifacts/17856827820",
   "rendered": {
-    "/learn/foundation/static-testing/review-process-roles/": "4367953f3418c9ccf64a4c158bc8c4607b25cd8e94ae6216ac5e685e2e8db3f7",
-    "/en/learn/foundation/static-testing/review-process-roles/": "4367953f3418c9ccf64a4c158bc8c4607b25cd8e94ae6216ac5e685e2e8db3f7"
+    "/learn/foundation/static-testing/review-process-roles/": "357678db2b39b2e88a5c54778c330ec7056875e50d8f3eeafc52f7c87900d96b",
+    "/en/learn/foundation/static-testing/review-process-roles/": "357678db2b39b2e88a5c54778c330ec7056875e50d8f3eeafc52f7c87900d96b"
   },
   "reviews": {
     "CP-09": {
-      "reviewer": "F03-CP07-R1-AR07-COMBINED",
+      "reviewer": "F03-REFINEMENT-R0-AR07-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual distinct nonauthor AR07 reviewed exact product 77c39c281d1c0f70f7dffc0d3a51c55cb91a5360 (tree 432cc6fc93700439a03ff55f4a4e012e69fb535e). Chromium160.0.8195.19 / Playwright1.66 local isolated Draft actual VI/EN fallback 1440 light / 390 dark / 320 dark+light, full actual visual + state review, matching public CI artifact 17829626888 sourceHead b545d115dbe4d8128aca84f74022da773abca37d checked with exact unmodified verifier. No hosted or physical device/WebKit claim. Actual five-activity directed Figure and unresolved-return readable at 288px and desktop; R1 table corrected 6 scoped rowheaders/3 colheaders in four width/theme+locale variants, actual 320 local scroll 0→34→0 with retained focus, far cell identity and reversible scroll, full table at 390/1440. Four choice steps and 17 distinct committed reasons actual neutral/feedback/reset/reload; no-JS native equivalents; density 268 diagnostic objectively displays named heading, 119/69/48 paragraphs and 32-unit indented decision quote, no visual wall; separately independent AR06 closure below. Rebound to actual run 51766675147 artifact 17841042958 by independent AR07 f03_final_cp_artifact_ar07: unchanged source and actual serialized learner-body hashes both locale paths, matching reviewed interaction inventories and current successful capture outcomes, all four initial fullpage PNGs byte-identical to independently verified intermediate 17838971038, PDF compared exact raster/text/page-link equivalence. Earlier scoped independent observations remain applicable; no unrun acceptance claimed."
+      "observation": "Exact current source f1796e07 / product 11cbc107 and Website artifact 17856827820; authentic manifest with 4/4 1440-light and 390-dark VI/EN-fallback main viewport outcomes and 2/2 320-dark narrow outcomes for this unit, exact source/Summary/render/PDF and named image proofs rehashed. Actual responsive .04 process figure and multi-step choice preserve behavior, local diagram assets, alt/caption and compact byte identity; responsive narrow and desktop CSS layout, alternate feedback, Next/Retry/Reset and focus checked. No Hosted/device/WebKit claim; Website run itself failed stale on-branch receipts, not a green claim."
     },
     "CP-03": {
       "reviewer": "F03-CP03B-R0-AR06-B",
@@ -710,39 +740,39 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
       "observation": "Actual independent CP04 99.5/100. Five evidence outputs, roles/authority and missing decision/edit/verification distinguished; standalone Summary. See exact historical source/summary receipt and final AR06 render rebind above/below."
     },
     "CP-05": {
-      "reviewer": "F03-CP05-R0-AR06-B1",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent visual learning fit 99.5/100. Directed Figure incl unresolved return actual visual; six-role table and 17 scoped reasons; R1 AR07 confirms native row headers, values unchanged."
+      "observation": "Scoped exact rendered learning-fit revalidation. Five activities, unresolved return to analysis and authorized decision versus independent verified revision remain distinct. Independently revalidated scoped prose-density rationale on both actual locale shells."
     },
     "CP-06": {
-      "reviewer": "F03-CP06-R0-AR07-COMPONENTS",
+      "reviewer": "F03-REFINEMENT-R0-AR07-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual separate independent CP06 technical PASS exact 243341337c9b1ad6db8688ce7fdf6b949d148775; 370 units, strict SSR and hydrated 3/3 malformed feedback rejects per surface, Gallery and 135/135 bound artifact hashes, 100/100 crop geometry. Distinct AR06-COMPONENTS learning fit 99/100. Exact final R1 independent AR07 actual Gallery and lesson states/keyboard/native fallback pass; Inspector narrow visual state and scoped alignment corrections independently rebound by original AR06 CP05 B1 on 77c39c2. No architecture or library change; source and evidence detailed above/below."
+      "observation": "Scoped production capability verified in exact local DEV-shaped Draft build and exact current CI evidence. Actual responsive .04 process figure and multi-step choice preserve behavior, local diagram assets, alt/caption and compact byte identity; responsive narrow and desktop CSS layout, alternate feedback, Next/Retry/Reset and focus checked."
     },
     "CP-08": {
-      "reviewer": "F03-CP08-BASELINE-AR06-B",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent expert CP08 99/100 on 77c39c2; Actual separate learner 3/3 probes; all 17 committed states, 2 PDF pages; separate density dispositions verified actual 320/390/1440. Receipt SHA256 a9cbe00715d7b921946a70f3e4c859872cc0783a9e92079b3af06a934c6bb5fd. Runtime model/effort, tool/memory isolation UNKNOWN; no contamination declared or observed lookup in valid returns. No empirical novice proof."
+      "observation": "Scoped expert teaching sufficiency PASS 99.5/100, exact f1796e07 and Website artifact 17856827820, no fresh-learner replay or transfer of an historical learner PASS. Five activities, unresolved return to analysis and authorized decision versus independent verified revision remain distinct. Independently revalidated scoped prose-density rationale on both actual locale shells. Prior locked learner evidence is historical only."
     }
   },
   "pdf": {
     "result": "PASS",
-    "sha256": "9fad9b051ada749d62fa687c14c078d61656721b26f67807057f3ae98c03b24f",
+    "sha256": "2b9d96bc82c373f947f6b23a8aa4d6d7b78f49b75e7c8bfcdf3e1be4444f94c2",
     "pages": 2,
-    "observation": "Historical independent PDF review (artifact 17829626888): Actual CI downloaded VI/v1 A4 2/2 pages, file foundation-f03-review-process-roles-vi-0.pdf SHA bound to this CI artifact. All raster pages and extracted page text independently compared exact pixel/text identical to actual visually inspected local final PDFs. No clipping, missing glyphs or version mismatch observed. CI-rebind log SHA256 fe00f502fbd703ff36c065712ba2775c2856f42b145dac001383f132ed34c141.  Exact current run 51766675147 artifact 17841042958 PDF verified by f03_final_cp_artifact_ar07: all A4 pages have byte-identical 120 DPI raster PNGs, laid-out text and page-scoped URI sets compared directly to artifact 17838971038, previously independently compared byte-identical to the visually inspected artifact 17829626888 pages; same versioned Summary resource hash, independently rehashed. Current downloaded SHA replaces the historical download SHA only."
+    "observation": "Independent exact artifact 17856827820 downloaded VI/v1 PDF, 2 A4 pages. Visually opened all current pages; all 120 dpi page rasters, laid-out text, and page-scoped URI sets matched the original reviewed pre-fix F03 Preview Pack. Current file digest is rebound; Summary source/resources and the original PDF pagination are preserved."
   },
   "density": {
     "ec27dac5917e691c6f4d2a34443e23f394927a76d03c0d5891cb14ceef1cd70c": {
-      "reviewer": "F03-CP08-BASELINE-AR06-B",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Independent AR06 observed actual /learn/foundation/static-testing/review-process-roles/ section “Từ ghi nhận đến quyết định” at L74: 268 whitespace units, bold stage labels, separate paragraphs, indented authorized decision quote, distinct attribution/return paragraph, clear preceding Figure and following heading in 320/390/1440 actual render. Exact receipt a9cbe00715d7b921946a70f3e4c859872cc0783a9e92079b3af06a934c6bb5fd.",
-      "rationale": "AR06 determined the actual run is nonmaterial: one coherent causal progression from individual finding to documented decision, not unbroken or duplicated facts. Further decorative splitting or shortening would weaken novice causal explanation; actual learner reconstructed path/return from these exact locations. Retain only these two bound IDs, not a general waiver."
+      "observation": "Exact /learn/foundation/static-testing/review-process-roles/ render, MDX line 84, 268 whitespace-delimited units under Từ ghi nhận đến quyết định. Visible bold leads for individual review and analysis, indented quoted scoped authorized decision, a separately spaced attribution/hold-return explanation and then a distinct next heading.",
+      "rationale": "Four distinct rendered blocks keep the causal evidence-to-analysis-to-authorized-decision-or-hold-and-return chain intelligible; the figure is complementary. Shortening or splitting by count alone would remove the scoped comparison; closure only for this precise route diagnostic, no general waiver."
     },
     "4e857a4dff100ac5187bebbfda3e2e35e002b7b6f054935963eead749d8da1cd": {
-      "reviewer": "F03-CP08-BASELINE-AR06-B",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Independent AR06 observed actual /en/learn/foundation/static-testing/review-process-roles/ section “Từ ghi nhận đến quyết định” at L74: 268 whitespace units, bold stage labels, separate paragraphs, indented authorized decision quote, distinct attribution/return paragraph, clear preceding Figure and following heading in 320/390/1440 actual render. Exact receipt a9cbe00715d7b921946a70f3e4c859872cc0783a9e92079b3af06a934c6bb5fd.",
-      "rationale": "AR06 determined the actual run is nonmaterial: one coherent causal progression from individual finding to documented decision, not unbroken or duplicated facts. Further decorative splitting or shortening would weaken novice causal explanation; actual learner reconstructed path/return from these exact locations. Retain only these two bound IDs, not a general waiver."
+      "observation": "Exact /en/learn/foundation/static-testing/review-process-roles/ render, MDX line 84, 268 whitespace-delimited units under Từ ghi nhận đến quyết định. Visible bold leads for individual review and analysis, indented quoted scoped authorized decision, a separately spaced attribution/hold-return explanation and then a distinct next heading.",
+      "rationale": "Four distinct rendered blocks keep the causal evidence-to-analysis-to-authorized-decision-or-hold-and-return chain intelligible; the figure is complementary. Shortening or splitting by count alone would remove the scoped comparison; closure only for this precise route diagnostic, no general waiver."
     }
   },
   "producers": [
@@ -752,7 +782,13 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
     "F03-CP05-R0-AR04-B1",
     "F03-CP06-R0-AR05-COMPONENTS",
     "F03-CP07-R0-AR05-B",
-    "F03-CP07-R1-AR05-B-04"
+    "F03-CP07-R1-AR05-B-04",
+    "F03-REFINEMENT-R0-AR05-CSS",
+    "F03-REFINEMENT-R0-AR05-INTERACTIONS",
+    "F03-REFINEMENT-R0-AR05-FIXTURE-COMPAT",
+    "F03-REFINEMENT-R0-AR04-01",
+    "F03-REFINEMENT-R0-AR04-ASSETS",
+    "F03-REFINEMENT-R0-AR05-VISUALS"
   ]
 }
 ```
@@ -763,20 +799,20 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
 {
   "unit": "foundation-f03-review-types:vi",
   "mode": "lesson",
-  "source": "329d06bcfc05ed9fa0e82a75cc99f7a9614f25370b5d2c6a9173f2d93195f068",
+  "source": "bf541e9d16e30863b190754c714f2c920227c36022bad1f1aff45fb2e3102bad",
   "summary": "3609c3908124301e59e3448a6630f7bc36411ba062ebfcba5ab9b197405a01a6",
-  "candidate": "b4812afcab4d735973fc9c003eddd92a11e4151d",
-  "product": "ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51766675147/artifacts/17841042958",
+  "candidate": "f1796e07f821625909babbf4645c8750f62d96a3",
+  "product": "11cbc1078885462f13405ed620aa5a4e9e9b66b1efe230a769695c54b0d3d85e",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51805821271/artifacts/17856827820",
   "rendered": {
-    "/learn/foundation/static-testing/review-types/": "3e4436dfd73423315ff70427d6c8a517940f4c38943c52c9afe99f4bda4ce42c",
-    "/en/learn/foundation/static-testing/review-types/": "3e4436dfd73423315ff70427d6c8a517940f4c38943c52c9afe99f4bda4ce42c"
+    "/learn/foundation/static-testing/review-types/": "a4861def493e0f66f0620507e8306fc6e10a9713cf44bdcd7ec10de1bf151454",
+    "/en/learn/foundation/static-testing/review-types/": "a4861def493e0f66f0620507e8306fc6e10a9713cf44bdcd7ec10de1bf151454"
   },
   "reviews": {
     "CP-09": {
-      "reviewer": "F03-CP07-R1-AR07-COMBINED",
+      "reviewer": "F03-REFINEMENT-R0-AR07-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual distinct nonauthor AR07 reviewed exact product 77c39c281d1c0f70f7dffc0d3a51c55cb91a5360 (tree 432cc6fc93700439a03ff55f4a4e012e69fb535e). Chromium160.0.8195.19 / Playwright1.66 local isolated Draft actual VI/EN fallback 1440 light / 390 dark / 320 dark+light, full actual visual + state review, matching public CI artifact 17829626888 sourceHead b545d115dbe4d8128aca84f74022da773abca37d checked with exact unmodified verifier. No hosted or physical device/WebKit claim. Corrected axis-first native comparison by the approved R1 projection: actual all 5 aligned criteria x 4 ordered review types, 20/20 original rendered value cells exactly preserved, all 25 explicit row/rowgroup headers + 2 column headers, every data cell associates its own row and criterion and uses complete words, no prior single-glyph vertical fragmentation at 320/390; readable 320/390/1440, wide repeated labels preserve same-axis comparison with accepted layout tradeoff; 5 steps/20 committed reasons and genuine native fallback. Rebound to actual run 51766675147 artifact 17841042958 by independent AR07 f03_final_cp_artifact_ar07: unchanged source and actual serialized learner-body hashes both locale paths, matching reviewed interaction inventories and current successful capture outcomes, all four initial fullpage PNGs byte-identical to independently verified intermediate 17838971038, PDF compared exact raster/text/page-link equivalence. Earlier scoped independent observations remain applicable; no unrun acceptance claimed."
+      "observation": "Exact current source f1796e07 / product 11cbc107 and Website artifact 17856827820; authentic manifest with 4/4 1440-light and 390-dark VI/EN-fallback main viewport outcomes and 2/2 320-dark narrow outcomes for this unit, exact source/Summary/render/PDF and named image proofs rehashed. Actual native 5x5 matrix structure including 20 literal cells, local keyboard scroll from the named region, final cell reachable at 320/390, document width unchanged, multi-step decision feedback/Retry/Next/Reset verified. No Hosted/device/WebKit claim; Website run itself failed stale on-branch receipts, not a green claim."
     },
     "CP-03": {
       "reviewer": "F03-CP03B-R0-AR06-B",
@@ -789,26 +825,26 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
       "observation": "Actual independent CP04 99.5/100. Four aligned types including quality purpose, five choice contexts with both exact timing ranges repeated, protected terms and standalone Summary. See exact historical source/summary receipt and final AR06 render rebind above/below."
     },
     "CP-05": {
-      "reviewer": "F03-CP05-R0-AR06-B1",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent visual learning fit 99/100. R1 exact actual two-column five grouped criteria matrix, 20/20 values, 25 rowheaders, same-axis compare; visually rehashed 24 files incl 4 exact AX; independent scoped actual implementation rebind at 77c39c2; 99/100."
+      "observation": "Scoped exact rendered learning-fit revalidation. Actual 20/20 preserved values, five row and five column headers, all four review types displayed side by side on desktop, locally scrollable on narrow screens without page overflow; standard terminology, roles and no ranking preserved."
     },
     "CP-06": {
-      "reviewer": "F03-CP06-R0-AR07-COMPONENTS",
+      "reviewer": "F03-REFINEMENT-R0-AR07-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual separate independent CP06 technical PASS exact 243341337c9b1ad6db8688ce7fdf6b949d148775; 370 units, strict SSR and hydrated 3/3 malformed feedback rejects per surface, Gallery and 135/135 bound artifact hashes, 100/100 crop geometry. Distinct AR06-COMPONENTS learning fit 99/100. Exact final R1 independent AR07 actual Gallery and lesson states/keyboard/native fallback pass; Inspector narrow visual state and scoped alignment corrections independently rebound by original AR06 CP05 B1 on 77c39c2. No architecture or library change; source and evidence detailed above/below."
+      "observation": "Scoped production capability verified in exact local DEV-shaped Draft build and exact current CI evidence. Actual native 5x5 matrix structure including 20 literal cells, local keyboard scroll from the named region, final cell reachable at 320/390, document width unchanged, multi-step decision feedback/Retry/Next/Reset verified."
     },
     "CP-08": {
-      "reviewer": "F03-CP08-BASELINE-AR06-B",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent expert CP08 98.75/100 on 77c39c2; Actual separate learner 2/2 probes; all 20 actual states and noJS equivalent, 2 PDF pages and grouped same-axis comparison. Receipt SHA256 de655d2a87af69b7e9421454bbcb4ba396e5f6c4ff86ff1f4ed366185cb53ace. Runtime model/effort, tool/memory isolation UNKNOWN; no contamination declared or observed lookup in valid returns. No empirical novice proof."
+      "observation": "Scoped expert teaching sufficiency PASS 98.75/100, exact f1796e07 and Website artifact 17856827820, no fresh-learner replay or transfer of an historical learner PASS. Actual 20/20 preserved values, five row and five column headers, all four review types displayed side by side on desktop, locally scrollable on narrow screens without page overflow; standard terminology, roles and no ranking preserved. Prior locked learner evidence is historical only."
     }
   },
   "pdf": {
     "result": "PASS",
-    "sha256": "ce105462c842ff437b51ff026f51fa548d6b52bea153c6a45efede7dd84986bf",
+    "sha256": "c94185cb64859b805e6716b0fd9a9b54edfe0db27c6e5cd42338e89ae92e91b0",
     "pages": 2,
-    "observation": "Historical independent PDF review (artifact 17829626888): Actual CI downloaded VI/v1 A4 2/2 pages, file foundation-f03-review-types-vi-0.pdf SHA bound to this CI artifact. All raster pages and extracted page text independently compared exact pixel/text identical to actual visually inspected local final PDFs. No clipping, missing glyphs or version mismatch observed. CI-rebind log SHA256 fe00f502fbd703ff36c065712ba2775c2856f42b145dac001383f132ed34c141. p2 orphan word 'review.' after preceding paragraph split remains legible, nonblocking pagination hygiene. Exact current run 51766675147 artifact 17841042958 PDF verified by f03_final_cp_artifact_ar07: all A4 pages have byte-identical 120 DPI raster PNGs, laid-out text and page-scoped URI sets compared directly to artifact 17838971038, previously independently compared byte-identical to the visually inspected artifact 17829626888 pages; same versioned Summary resource hash, independently rehashed. Current downloaded SHA replaces the historical download SHA only."
+    "observation": "Independent exact artifact 17856827820 downloaded VI/v1 PDF, 2 A4 pages. Visually opened all current pages; all 120 dpi page rasters, laid-out text, and page-scoped URI sets matched the original reviewed pre-fix F03 Preview Pack. Current file digest is rebound; Summary source/resources and the original PDF pagination are preserved. Preserved nonblocking prior pagination: page 2 starts with the tail “review.”"
   },
   "density": {},
   "producers": [
@@ -818,7 +854,12 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
     "F03-CP05-R0-AR04-B1",
     "F03-CP06-R0-AR05-COMPONENTS",
     "F03-CP07-R0-AR05-C",
-    "F03-CP07-R1-AR05-C-05"
+    "F03-CP07-R1-AR05-C-05",
+    "F03-REFINEMENT-R0-AR05-CSS",
+    "F03-REFINEMENT-R0-AR05-INTERACTIONS",
+    "F03-REFINEMENT-R0-AR05-FIXTURE-COMPAT",
+    "F03-REFINEMENT-R0-AR04-01",
+    "F03-REFINEMENT-R0-AR05-MATRIX"
   ]
 }
 ```
@@ -831,18 +872,18 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
   "mode": "lesson",
   "source": "e3d6bf6df9632dd94f547a16b5b678591a1892523e8c9ced2bc2ed74bfd5a807",
   "summary": "3f81ac5701b6f932f21b15b81195050219075d6ba222ff1ebc8c5acd5782e119",
-  "candidate": "b4812afcab4d735973fc9c003eddd92a11e4151d",
-  "product": "ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51766675147/artifacts/17841042958",
+  "candidate": "f1796e07f821625909babbf4645c8750f62d96a3",
+  "product": "11cbc1078885462f13405ed620aa5a4e9e9b66b1efe230a769695c54b0d3d85e",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51805821271/artifacts/17856827820",
   "rendered": {
-    "/learn/foundation/static-testing/static-testing-fundamentals/": "0845ba182ad772f850791b4b32a593787a76f7297ab2a7594c2c39032d674162",
-    "/en/learn/foundation/static-testing/static-testing-fundamentals/": "0845ba182ad772f850791b4b32a593787a76f7297ab2a7594c2c39032d674162"
+    "/learn/foundation/static-testing/static-testing-fundamentals/": "5970005aaa679158457aed37fe381fc6fd24d98c0f28c4a5b1024aa2d06b3542",
+    "/en/learn/foundation/static-testing/static-testing-fundamentals/": "5970005aaa679158457aed37fe381fc6fd24d98c0f28c4a5b1024aa2d06b3542"
   },
   "reviews": {
     "CP-09": {
-      "reviewer": "F03-CP07-R1-AR07-COMBINED",
+      "reviewer": "F03-REFINEMENT-R0-AR07-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual distinct nonauthor AR07 reviewed exact product 77c39c281d1c0f70f7dffc0d3a51c55cb91a5360 (tree 432cc6fc93700439a03ff55f4a4e012e69fb535e). Chromium160.0.8195.19 / Playwright1.66 local isolated Draft actual VI/EN fallback 1440 light / 390 dark / 320 dark+light, full actual visual + state review, matching public CI artifact 17829626888 sourceHead b545d115dbe4d8128aca84f74022da773abca37d checked with exact unmodified verifier. No hosted or physical device/WebKit claim. Two actual 480-unit figures decoded and independently visually legible at 288px, aligned evidence and 2↔3 field diagram; corrected A-copy header preserves both literal R04 on a single line in all 4 tested width/theme/locale cases, no confusion by split R0/4. Three decision steps and nine distinct committed reasons; native fallback reveals only on intentional action, keyboard/touch/confirm/retry/reset/reload tested, no page-wide overflow. Rebound to actual run 51766675147 artifact 17841042958 by independent AR07 f03_final_cp_artifact_ar07: unchanged source and actual serialized learner-body hashes both locale paths, matching reviewed interaction inventories and current successful capture outcomes, all four initial fullpage PNGs byte-identical to independently verified intermediate 17838971038, PDF compared exact raster/text/page-link equivalence. Earlier scoped independent observations remain applicable; no unrun acceptance claimed."
+      "observation": "Exact current source f1796e07 / product 11cbc107 and Website artifact 17856827820; authentic manifest with 4/4 1440-light and 390-dark VI/EN-fallback main viewport outcomes and 2/2 320-dark narrow outcomes for this unit, exact source/Summary/render/PDF and named image proofs rehashed. Actual .01 multi-step default, wrong/alternate confirmed responses, guarded disabled control, Retry clears and restores radio focus, Next focuses the prompt, Reset restores original stage/focus; shared row and radio gaps measured against the pre-fix controlled witness. No Hosted/device/WebKit claim; Website run itself failed stale on-branch receipts, not a green claim."
     },
     "CP-03": {
       "reviewer": "F03-CP03B-R0-AR06-A",
@@ -855,26 +896,26 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
       "observation": "Actual independent CP04 100/100. Actual teaching/Summary independently rehashed with static/dynamic distinct, limits and approved recognition; no reserve leakage. See exact historical source/summary receipt and final AR06 render rebind above/below."
     },
     "CP-05": {
-      "reviewer": "F03-CP05-R0-AR06-A13",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent visual learning fit 100/100. Two exact SVGs independently rendered 288/358/480 pixel identical, 17+11 labels inside SVG no overlap, aligned lanes and mismatch; 9 exact reasons."
+      "observation": "Scoped exact rendered learning-fit revalidation. Actual both locale shells preserve the static vs dynamic mechanism and evidence distinction. Observed default, wrong feedback, Next and Retry; no scope or reserved prompt change."
     },
     "CP-06": {
-      "reviewer": "F03-CP06-R0-AR07-COMPONENTS",
+      "reviewer": "F03-REFINEMENT-R0-AR07-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual separate independent CP06 technical PASS exact 243341337c9b1ad6db8688ce7fdf6b949d148775; 370 units, strict SSR and hydrated 3/3 malformed feedback rejects per surface, Gallery and 135/135 bound artifact hashes, 100/100 crop geometry. Distinct AR06-COMPONENTS learning fit 99/100. Exact final R1 independent AR07 actual Gallery and lesson states/keyboard/native fallback pass; Inspector narrow visual state and scoped alignment corrections independently rebound by original AR06 CP05 B1 on 77c39c2. No architecture or library change; source and evidence detailed above/below."
+      "observation": "Scoped production capability verified in exact local DEV-shaped Draft build and exact current CI evidence. Actual .01 multi-step default, wrong/alternate confirmed responses, guarded disabled control, Retry clears and restores radio focus, Next focuses the prompt, Reset restores original stage/focus; shared row and radio gaps measured against the pre-fix controlled witness."
     },
     "CP-08": {
-      "reviewer": "F03-CP08-BASELINE-AR06-A",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent expert CP08 98.4/100 on 77c39c2; Actual fresh participant returned only CONTAMINATED, discarded, learner NOT_VERIFIED and comparison NOT_RUN; no retry, no novice-learning claim. AR06 independent located 5/5 probe targets, 3 core, full actual lesson/reveals and all 2 PDF pages under canonical suspended strict isolation policy. Receipt SHA256 5bd1853684a69562417cc6871c9442b4434f60de2cc11970cafaceeb641498e7. Runtime model/effort, tool/memory isolation UNKNOWN; no contamination declared or observed lookup in valid returns. No empirical novice proof."
+      "observation": "Scoped expert teaching sufficiency PASS 99.5/100, exact f1796e07 and Website artifact 17856827820, no fresh-learner replay or transfer of an historical learner PASS. Actual both locale shells preserve the static vs dynamic mechanism and evidence distinction. Observed default, wrong feedback, Next and Retry; no scope or reserved prompt change. Prior contaminated fresh context remains NOT_VERIFIED; independent expert fallback was historical."
     }
   },
   "pdf": {
     "result": "PASS",
-    "sha256": "b1eda4a87d73e229791c445c04eca34b8f32bb4cd6274f4699b37a577349821c",
+    "sha256": "c3817c7083af7e6c748d08aac0f3fca8142ab8f2bd4d1546e1eb9823c1461570",
     "pages": 2,
-    "observation": "Historical independent PDF review (artifact 17829626888): Actual CI downloaded VI/v1 A4 2/2 pages, file foundation-f03-static-testing-fundamentals-vi-0.pdf SHA bound to this CI artifact. All raster pages and extracted page text independently compared exact pixel/text identical to actual visually inspected local final PDFs. No clipping, missing glyphs or version mismatch observed. CI-rebind log SHA256 fe00f502fbd703ff36c065712ba2775c2856f42b145dac001383f132ed34c141.  Exact current run 51766675147 artifact 17841042958 PDF verified by f03_final_cp_artifact_ar07: all A4 pages have byte-identical 120 DPI raster PNGs, laid-out text and page-scoped URI sets compared directly to artifact 17838971038, previously independently compared byte-identical to the visually inspected artifact 17829626888 pages; same versioned Summary resource hash, independently rehashed. Current downloaded SHA replaces the historical download SHA only."
+    "observation": "Independent exact artifact 17856827820 downloaded VI/v1 PDF, 2 A4 pages. Visually opened all current pages; all 120 dpi page rasters, laid-out text, and page-scoped URI sets matched the original reviewed pre-fix F03 Preview Pack. Current file digest is rebound; Summary source/resources and the original PDF pagination are preserved."
   },
   "density": {},
   "producers": [
@@ -884,7 +925,10 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
     "F03-CP05-R0-AR04-A13",
     "F03-CP06-R0-AR05-COMPONENTS",
     "F03-CP07-R0-AR05-A",
-    "F03-CP07-R1-AR05-A-01"
+    "F03-CP07-R1-AR05-A-01",
+    "F03-REFINEMENT-R0-AR05-CSS",
+    "F03-REFINEMENT-R0-AR05-INTERACTIONS",
+    "F03-REFINEMENT-R0-AR05-FIXTURE-COMPAT"
   ]
 }
 ```
@@ -895,20 +939,20 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
 {
   "unit": "foundation-f03-static-testing-value-early-feedback:vi",
   "mode": "lesson",
-  "source": "869a2ad06f68a430d7321223cd525c80b890714713be80952ec9da8eebd20e88",
+  "source": "36b9d7bc4ac7f7a927b56427c31f8b4f804b6da26b476ba89312456fa9890c42",
   "summary": "30808a0ae4f10db9a22415a598ac7e4e1a04f7af3991e0d46f276e726d924d78",
-  "candidate": "b4812afcab4d735973fc9c003eddd92a11e4151d",
-  "product": "ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51766675147/artifacts/17841042958",
+  "candidate": "f1796e07f821625909babbf4645c8750f62d96a3",
+  "product": "11cbc1078885462f13405ed620aa5a4e9e9b66b1efe230a769695c54b0d3d85e",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51805821271/artifacts/17856827820",
   "rendered": {
-    "/learn/foundation/static-testing/static-testing-value-early-feedback/": "8e45669e71d58427567c7e87d543d1ea10f74da8e23e4a2d5d0081475b976e6d",
-    "/en/learn/foundation/static-testing/static-testing-value-early-feedback/": "8e45669e71d58427567c7e87d543d1ea10f74da8e23e4a2d5d0081475b976e6d"
+    "/learn/foundation/static-testing/static-testing-value-early-feedback/": "d521164768df28cad2383f4d9502a4f7dde1cae9b84ade4217404f97cff68dcf",
+    "/en/learn/foundation/static-testing/static-testing-value-early-feedback/": "d521164768df28cad2383f4d9502a4f7dde1cae9b84ade4217404f97cff68dcf"
   },
   "reviews": {
     "CP-09": {
-      "reviewer": "F03-CP07-R1-AR07-COMBINED",
+      "reviewer": "F03-REFINEMENT-R0-AR07-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual distinct nonauthor AR07 reviewed exact product 77c39c281d1c0f70f7dffc0d3a51c55cb91a5360 (tree 432cc6fc93700439a03ff55f4a4e012e69fb535e). Chromium160.0.8195.19 / Playwright1.66 local isolated Draft actual VI/EN fallback 1440 light / 390 dark / 320 dark+light, full actual visual + state review, matching public CI artifact 17829626888 sourceHead b545d115dbe4d8128aca84f74022da773abca37d checked with exact unmodified verifier. No hosted or physical device/WebKit claim. Timeline actual 288px mobile and desktop diagram legible with shared conceptual x-axis and unchanged neutral early/late contexts; two independent choice widgets tested twice with six option-specific committed reasons, no precommit feedback or inter-widget bleed, clean reset/reload, genuine JS-disabled checks. Exact R0/R1 teaching text, all committed/no-JS states and all three actual 320/390/1440 full-page PNGs pixel-identical; rebind log ecc369f692b8a772d54f3cb328999a2d584706bc58bca831860b6bbd2744e17c. Rebound to actual run 51766675147 artifact 17841042958 by independent AR07 f03_final_cp_artifact_ar07: unchanged source and actual serialized learner-body hashes both locale paths, matching reviewed interaction inventories and current successful capture outcomes, all four initial fullpage PNGs byte-identical to independently verified intermediate 17838971038, PDF compared exact raster/text/page-link equivalence. Earlier scoped independent observations remain applicable; no unrun acceptance claimed."
+      "observation": "Exact current source f1796e07 / product 11cbc107 and Website artifact 17856827820; authentic manifest with 4/4 1440-light and 390-dark VI/EN-fallback main viewport outcomes and 2/2 320-dark narrow outcomes for this unit, exact source/Summary/render/PDF and named image proofs rehashed. Actual both .02 single-step decisions: available Confirm is the differentiated primary; empty state disabled, Clear returns to the prompt, confirm produces feedback and disables itself, Retry replaces Clear only after commitment and restores first radio focus. Both responsive versions use unchanged compact SVG bytes and local wide SVG on desktop. No Hosted/device/WebKit claim; Website run itself failed stale on-branch receipts, not a green claim."
     },
     "CP-03": {
       "reviewer": "F03-CP03B-R0-AR06-A",
@@ -921,26 +965,26 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
       "observation": "Actual independent CP04 100/100. R0 answer-first finding closed on exact R1 three neutral records then choice, distinct postcommit reasons, Summary unchanged; no claimed measured savings. See exact historical source/summary receipt and final AR06 render rebind above/below."
     },
     "CP-05": {
-      "reviewer": "F03-CP05-R0-AR06-A2",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent visual learning fit 99.5/100. Actual SVG 288/358/480 inspected, 18 labels, shared x and overlapping bands, feedback arrows; 6 reasons and neutral records."
+      "observation": "Scoped exact rendered learning-fit revalidation. Actual early/late teaching lanes preserve shared conceptual order, conditional rework and the stakeholder feedback path without quantitative duration or cost. Both single-step decisions teach a discrete outcome and omit the redundant counter."
     },
     "CP-06": {
-      "reviewer": "F03-CP06-R0-AR07-COMPONENTS",
+      "reviewer": "F03-REFINEMENT-R0-AR07-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual separate independent CP06 technical PASS exact 243341337c9b1ad6db8688ce7fdf6b949d148775; 370 units, strict SSR and hydrated 3/3 malformed feedback rejects per surface, Gallery and 135/135 bound artifact hashes, 100/100 crop geometry. Distinct AR06-COMPONENTS learning fit 99/100. Exact final R1 independent AR07 actual Gallery and lesson states/keyboard/native fallback pass; Inspector narrow visual state and scoped alignment corrections independently rebound by original AR06 CP05 B1 on 77c39c2. No architecture or library change; source and evidence detailed above/below."
+      "observation": "Scoped production capability verified in exact local DEV-shaped Draft build and exact current CI evidence. Actual both .02 single-step decisions: available Confirm is the differentiated primary; empty state disabled, Clear returns to the prompt, confirm produces feedback and disables itself, Retry replaces Clear only after commitment and restores first radio focus. Both responsive versions use unchanged compact SVG bytes and local wide SVG on desktop."
     },
     "CP-08": {
-      "reviewer": "F03-CP08-BASELINE-AR06-A",
+      "reviewer": "F03-REFINEMENT-R0-AR06-INTEGRATED",
       "result": "PASS",
-      "observation": "Actual independent expert CP08 98.8/100 on 77c39c2; Actual independent learner 4/4 probes, 3 core taught; R0 PASS rebind R1 same fullpage pixels, six actual reasons, native fallback and exact PDF pixels/text/links; no invented rerun. Receipt SHA256 70fa5905621fbbc5576883bc2f8c07118b6f40288f9bfeb6e4c53cb43cdcc904. Runtime model/effort, tool/memory isolation UNKNOWN; no contamination declared or observed lookup in valid returns. No empirical novice proof."
+      "observation": "Scoped expert teaching sufficiency PASS 99.5/100, exact f1796e07 and Website artifact 17856827820, no fresh-learner replay or transfer of an historical learner PASS. Actual early/late teaching lanes preserve shared conceptual order, conditional rework and the stakeholder feedback path without quantitative duration or cost. Both single-step decisions teach a discrete outcome and omit the redundant counter. Prior locked learner evidence is historical only."
     }
   },
   "pdf": {
     "result": "PASS",
-    "sha256": "6a3237a421ae5a335c5db61ba0632694275d6f6ca94312d8a936ef552694ebe7",
+    "sha256": "1c24adee38bae887cec201189af3d6f0f5dc50122702d3d0788547d0f9b12f7b",
     "pages": 2,
-    "observation": "Historical independent PDF review (artifact 17829626888): Actual CI downloaded VI/v1 A4 2/2 pages, file foundation-f03-static-testing-value-early-feedback-vi-0.pdf SHA bound to this CI artifact. All raster pages and extracted page text independently compared exact pixel/text identical to actual visually inspected local final PDFs. No clipping, missing glyphs or version mismatch observed. CI-rebind log SHA256 fe00f502fbd703ff36c065712ba2775c2856f42b145dac001383f132ed34c141.  Exact current run 51766675147 artifact 17841042958 PDF verified by f03_final_cp_artifact_ar07: all A4 pages have byte-identical 120 DPI raster PNGs, laid-out text and page-scoped URI sets compared directly to artifact 17838971038, previously independently compared byte-identical to the visually inspected artifact 17829626888 pages; same versioned Summary resource hash, independently rehashed. Current downloaded SHA replaces the historical download SHA only."
+    "observation": "Independent exact artifact 17856827820 downloaded VI/v1 PDF, 2 A4 pages. Visually opened all current pages; all 120 dpi page rasters, laid-out text, and page-scoped URI sets matched the original reviewed pre-fix F03 Preview Pack. Current file digest is rebound; Summary source/resources and the original PDF pagination are preserved."
   },
   "density": {},
   "producers": [
@@ -949,7 +993,13 @@ Actual distinct Fresh-context Learner launches per exact locked probes after AR0
     "F03-CP04-R0-AR03-A1",
     "F03-CP05-R0-AR04-A2",
     "F03-CP06-R0-AR05-COMPONENTS",
-    "F03-CP07-R0-AR05-A"
+    "F03-CP07-R0-AR05-A",
+    "F03-REFINEMENT-R0-AR05-CSS",
+    "F03-REFINEMENT-R0-AR05-INTERACTIONS",
+    "F03-REFINEMENT-R0-AR05-FIXTURE-COMPAT",
+    "F03-REFINEMENT-R0-AR04-01",
+    "F03-REFINEMENT-R0-AR04-ASSETS",
+    "F03-REFINEMENT-R0-AR05-VISUALS"
   ]
 }
 ```
@@ -1088,3 +1138,476 @@ Append only this actual receipt mechanically; exact final-head CI, evidence reac
 ### ER-06 / review-state administrative handoff
 
 Actual final post-ER-receipt candidate [e2e661950e78de926415f9ea7abdf09d99dcd3a8](https://github.com/dnk22/tester-roadmap/commit/e2e661950e78de926415f9ea7abdf09d99dcd3a8), tree4407cedfe0d64bbca995c9a560de537db1ad7b8d, source product unchanged from 17edcb3 reviewed product ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee. Actual final post-audit [Website CI 51772872608](https://github.com/dnk22/tester-roadmap/actions/runs/51772872608) SUCCESS, exact Step23 success; [Database CI 51772872570](https://github.com/dnk22/tester-roadmap/actions/runs/51772872570) SUCCESS; current exact artifact [17844525212](https://github.com/dnk22/tester-roadmap/actions/runs/51772872608/artifacts/17844525212), nonexpired, SHA256 446162234e5f999ef5a0fa72fe92fa5391ec728c28d8280521ef2a6d141cfa1b. ER05 actual receipt appended and reachable; PR #114 exact head/base readback, mergeable true, still Draft. State handoff to IN_REVIEW on dev is metadata only, no source acceptance: this record and queue transition atomically, then reconcile exact same metadata into content/f03, verify product unchanged and exact current PR checks before Ready. Final post-reconciliation SHA/runs and readiness will be recorded in PR description after actual checks, no circular record-only commits solely to self-reference future CI. PO acceptance/merge and separate publication still not authorized by this handoff. No automatic closure opt-in, no main/Hosted/PROD mutation.
+
+### Final base-metadata evidence rebind (no product change)
+
+Actual ES review-state metadata dev0b60d0e572a878b9a0c2185b4134db16d0ac32da and normal two-parent branch reconciliation1a21d57572cf1e547371eeaf14f494689b17f717/tree48932c8e2b6bb67b09285316ccc6183f73d598db changed only owned task-index and linked record; product ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee unchanged. Actual Website51774011651 FAIL exact QG10 six due canonical changed-record selection (identical F03 record on base0b60d0e and source1a21d575, reader.records count0), other executed gates/artifact successful, F03 Quiz4/4 PASS and Database51774011568 SUCCESS. No product fault or gate relaxation. Actual supplemental independent AR07 f03_final_cp_artifact_ar07 assigned evidence-only rebind after that result, completed on exact artifact17843498562, ZIP55,096,414B SHA256 f3a46102ff21d2ce2994a3eb570de07d6404810e329cda964a69cce5325bda6a, manifest SHA256 34f7093b5529a1ec789e5e552e36ef53b6d93b952fffe016abb94d9b4bedaa5d; all472 actual refs rehashed, 289 PNG identical (all24 main,4 Overview,12 Quiz), 177 same-dimension interaction images only localized transient control tint/disclosure arrow/focus/scrollbar changes (max2.151% pixels), all14 actual PDF raster/text/URI sets match prior green, current PDF download hash updated. Exact canonical evaluation of proposed six updated receipts selected6, verifyEvidenceFiles460, checkReceipt=[]/matchesArtifact=true/MACHINE_PASS6/6; not actual new CI PASS. Mít performed exact reviewer-defined mechanical replacement; reviewed snapshot288242B SHA256 5226f283b641e023642fba64afd7c995be0e4c2d0f440df2c8918a6afb1ead59 Git blob56ffd76c8536b7d84f2d5d12f896f299ff794992/treefaa39eed799ceed887800c22b171feafedcd966a. Actual separate independent AR08 f03_execution_audit_ar08 assigned read-only scoped applicability after rebind; independently rehashed same snapshot/tree, six fences exactly five allowed field changes each (candidate, artifact, PDF SHA, appended CP09/PDF observations), prior observation strings exact prefixes, non-fence text identical, unchanged product/source/Summary/rendered/reviewer/verdict/history. Actual scoped ER applicability PASS, original ER05 receipt remains valid under ER05/VL-R04; no full re-audit needed and no new source/product gate. This appended actual supplemental assignment/return evidence only; actual final new-head CI and ER06 branch checks still required. Requested Sol Ultra, actual runtime telemetry UNKNOWN; no new task, approval, merge or hosted mutation. Keep Draft until exact final checks actually green.
+
+### PO pre-merge refinement — R0 actual intake and assignments (2026-12-25 ICT)
+
+- Pinned PO review disposition and approval at dev `e1f5ab6d2e9f03a0a2fe51cb4aacf50fa70d5395`, [refinement record](../../refinements/F03-DEVELOPMENT.md), PO comment 8069165004. Exact previous head `a45cb1034e2aafed7d78c1cf2ae525f2612fcc48`; original green CI/receipts remain historical. Same parent, task-index IN_REVIEW, scope UI/UX only. PR #114 returned to Draft; no merge/publication. Verified no prior live F03 worker. No question, assessment, Workshop semantics, DB, governance or scope change. Mít orchestration/Git only.
+- Actual `F03-REFINEMENT-R0-AR04-01` / `f03ref_r0_ar04_design`: launched around 21:54 ICT, independent scoped visual design producer, read-only product, exact prior head + pinned refinement, CP-05/06 role route, all seven applicable conditional standards, actual UI/presentation designs for five findings; no remote writes, source writes or learner data. Requested GPT-6.2 Sol Ultra; runtime telemetry UNKNOWN. Return pending; design learning-fit verification by separate AR-06 precedes dependent product change.
+- Actual `F03-REFINEMENT-R0-AR07-BASELINE` / `f03ref_r0_ar07_baseline`: launched around 21:55 ICT, non-author technical baseline, read-only product + isolated disposable browser probes, exact prior head and refinement. CAP-CP-09 route/all seven applicable conditionals, actual pre-fix lesson computed styles, 1440/320/390 and theme/locale, regression reproduction, evidence hashes. No product change, remote writes or Hosted/PROD. Requested GPT-6.2 Sol Ultra, runtime telemetry UNKNOWN. Return pending; no new PASS asserted. Separate integrated non-author verification and AR-08 final review/audit required.
+- Canonical node CLI verified queue and capability projection. Resolver initially returned 2 with seven explicit conditionals; relevant conditions communicated to scoped children, no assumed false. Continue with applicable role routes, exact evidence and distinct reviewers. Prior product and ER evidence needs affected-scope revalidation only, plus all exact candidate CI gates. Preserve actual findings/limits; no retroactive PASS.
+
+### Historical CP-QG10 proof before the scoped PO refinement
+
+The original six receipts are preserved below as historical evidence, not competing current machine receipts. Their earlier PASS statuses apply only to the exact historical sources and scopes recorded in them.
+
+```json
+{
+  "unit": "foundation-f03-effective-reviews-follow-up:vi",
+  "mode": "lesson",
+  "source": "5a2a508cc15fdd5b9047f43d0b13af3f1e4bd703d6ec6423dcbfa709100ea497",
+  "summary": "c769ef881400de011c038e1b5fca4311395e81cee6c8a120c014b7cd56d21bc4",
+  "candidate": "1a21d57572cf1e547371eeaf14f494689b17f717",
+  "product": "ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51774011651/artifacts/17843498562",
+  "rendered": {
+    "/learn/foundation/static-testing/effective-reviews-follow-up/": "8613ee1dc728f9b931f8d513d64004787d526473c0f50889f288e2a9f2944101",
+    "/en/learn/foundation/static-testing/effective-reviews-follow-up/": "8613ee1dc728f9b931f8d513d64004787d526473c0f50889f288e2a9f2944101"
+  },
+  "reviews": {
+    "CP-09": {
+      "reviewer": "f03_inline06_cp06_resume",
+      "result": "PASS",
+      "observation": "Actual independent scoped CP07/09 on f7ccef6: 26/26 real browser contexts and 8/8 targeted 320 keyboard/AX cases, including new ordinals 13 and 14, concealment, proper order, no overflow and reload restores closed. Independently inspected actual screenshots and all three PDF pages. Receipt SHA256 d88c845c21a1ff6a488631611f6de20d8d570d6a7456d35940f03df61fea9a9f. Exact current public CI artifact 17841042958 rehashed; both locale body hashes and all four initial fullpage PNGs match independently revalidated intermediate artifact 17838971038 (actual scoped review body matched there), same renderer and no related runtime delta; original core body and PDF retained by exact preservation. No hosted, real-device or WebKit claim. Earlier unchanged core reviewer F03-CP07-R1-AR07-COMBINED independently recorded: Actual distinct nonauthor AR07 reviewed exact product 77c39c281d1c0f70f7dffc0d3a51c55cb91a5360 (tree 432cc6fc93700439a03ff55f4a4e012e69fb535e). Chromium160.0.8195.19 / Playwright1.66 local isolated Draft actual VI/EN fallback 1440 light / 390 dark / 320 dark+light, full actual visual + state review, matching public CI artifact 17829626888 sourceHead b545d115dbe4d8128aca84f74022da773abca37d checked with exact unmodified verifier. No hosted or physical device/WebKit claim. Corrected actual R0/decision/R1 comparison same-top in all 6 hydrated desktop stages, previously 16px sibling offset removed, narrow ordered same-region stack; preserve literal evidence, explicit marked state/local native checked semantic and meaningful step prompts, 21 actual committed states and native self-checks; 2 teaching disclosures and actual staged R1 reveal, keyboard/focus/reset/reload, no JS fallback, no clipping. Handoff role table remains readable with some long-label wrapping on 320. Supplemental metadata-base verification by f03_final_cp_artifact_ar07: exact sourceHead 1a21d57572cf1e547371eeaf14f494689b17f717, checked-out synthetic b1100ef90882876bdeada8bd67505d4042dd509f, base 0b60d0e572a878b9a0c2185b4134db16d0ac32da. Product unchanged; prior independent reviewer attribution and observations retain applicability. Actual Website run 51774011651 artifact 17843498562 ZIP SHA256 f3a46102ff21d2ce2994a3eb570de07d6404810e329cda964a69cce5325bda6a; all 472 references independently rehashed, all full-page lesson/Overview and Quiz PNGs identical to previous green artifact 17842925571; localized transient control-color, disclosure-arrow/focus or scrollbar-only variation in interaction PNGs independently inspected, dimensions and body hashes unchanged, actual browser outcomes retained. Run remains FAIL solely because the Task Record is byte-identical to its new baseline and therefore omitted by canonical changed-record selection. This observation is a verified evidence rebind, not a new CI PASS or a replacement of original independent review."
+    },
+    "CP-03": {
+      "reviewer": "F03-CP03-R1-AR06-INLINE06",
+      "result": "PASS",
+      "observation": "Actual independent scoped CP03 Workshop design PASS 99/100; 14,467-byte design addendum SHA256 7e2965ca95bfa52c094392fc20c582fcac39deae876d8d96dfa50f5d5af3b649. Retains independent original core CP03 evidence. Three distinct label operations; separate closed decision and feedback, with private work before each reveal. Earlier unchanged core reviewer F03-CP03B-R0-AR06-B independently recorded: Actual independent CP03A R1 full PASS; CP03B 100/100. Nine effective review conditions, report versus inspected document and scoped F04 handoff; three outcomes. Exact storyboard 0e397fd890ad13258579b197f9468a871c2bb30d5517977bb610d9a40a7a3e35; original evidence above."
+    },
+    "CP-04": {
+      "reviewer": "F03-CP04-R2-AR06-INLINE06",
+      "result": "PASS",
+      "observation": "Actual independent scoped R2 CP04 PASS 99/100 after exact review correction; joined frozen authored blocks SHA256 9eb12da28d71f420921b0d635a87e64556492fffaa2e2d650f361864a8d81972. Independent original core and standalone Summary review retained by exact preservation. Workshop asks learner to derive findings, resolve BM-1 and leave BM-3 open without implying observed execution. Earlier unchanged core reviewer F03-CP04-R0-AR06-B2 independently recorded: Actual independent CP04 99.25/100. All nine success factors, 10/10 literal R0/R1, R02 open, R03 limited, inclusive R04 document-only, linked R05/R06, bounded handoff and standalone Summary. See exact historical source/summary receipt and final AR06 render rebind above/below."
+    },
+    "CP-05": {
+      "reviewer": "f03_inline06_cp05_resume",
+      "result": "PASS",
+      "observation": "Actual independent scoped CP05/06 learning-fit PASS 98.75/100; exact approved Workshop block and recipe, native staged disclosures and five meaningful learner actions. No new artifact or alternative component. Retains actual independent core visual evidence; AR07 independently verified real rendered disclosures. Earlier unchanged core reviewer F03-CP05-R0-AR06-B2 independently recorded: Actual independent visual learning fit 99.25/100. Separate evidence/decision/R1 before action; actual wide/narrow study, 18 status reasons and 10/10 literals; final R1 selected marker and side-by-side alignment rebind."
+    },
+    "CP-06": {
+      "reviewer": "f03_inline06_cp06_resume",
+      "result": "PASS",
+      "observation": "Actual independent scoped technical feasibility PASS with 24/24 real Chromium configurations and 8/8 targeted 320px native disclosure keyboard/AX checks, receipt bbff0a6202c72e533ad5ce625eb64e2f90bccee0fde3e2456e5b04529ed444b5; original Inspector technical evidence applies to unchanged implementation. Earlier unchanged core reviewer F03-CP06-R0-AR07-COMPONENTS independently recorded: Actual separate independent CP06 technical PASS exact 243341337c9b1ad6db8688ce7fdf6b949d148775; 370 units, strict SSR and hydrated 3/3 malformed feedback rejects per surface, Gallery and 135/135 bound artifact hashes, 100/100 crop geometry. Distinct AR06-COMPONENTS learning fit 99/100. Exact final R1 independent AR07 actual Gallery and lesson states/keyboard/native fallback pass; Inspector narrow visual state and scoped alignment corrections independently rebound by original AR06 CP05 B1 on 77c39c2. No architecture or library change; source and evidence detailed above/below."
+    },
+    "CP-08": {
+      "reviewer": "f03_inline06_final_pedagogy",
+      "result": "PASS",
+      "observation": "Actual independent affected CP08 PASS 99/100; pre-dispatch locked learner W1–W3 before self-check and W4 afterward, independently compared; initial unarmed run corroborative only NOT_VERIFIED. Receipt SHA256 3c89cf0b82cd933d4276e92575e1f3312582e39afc264a3631e0461a5451b04e. Original unchanged core independent CP08 PASS retained. PP inline evidence independent PASS 99.5/100, not a standalone product gate. Enforced learner isolation/model telemetry UNKNOWN. Earlier unchanged core reviewer F03-CP08-BASELINE-AR06-B independently recorded: Actual independent expert CP08 98.5/100 on 77c39c2; Actual separate learner 3/3 outcomes supported, P1 review-type/culture wording implicit/partial but taught; P2/P3 accurate scoped evidence; 21 sampled states and six native groups, 3 PDF pages. Receipt SHA256 2401f1b2c25505406fb689887699447843fa4f01f685c1a483bc167a8c043c17. Runtime model/effort, tool/memory isolation UNKNOWN; no contamination declared or observed lookup in valid returns. No empirical novice proof."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "sha256": "51afc066fc44fce64426339fce1a912118cea4e19b374c6dc9a041cb2965ad64",
+    "pages": 3,
+    "observation": "Historical independent PDF review (artifact 17829626888): Actual CI downloaded VI/v1 A4 3/3 pages, file foundation-f03-effective-reviews-follow-up-vi-0.pdf SHA bound to this CI artifact. All raster pages and extracted page text independently compared exact pixel/text identical to actual visually inspected local final PDFs. No clipping, missing glyphs or version mismatch observed. CI-rebind log SHA256 fe00f502fbd703ff36c065712ba2775c2856f42b145dac001383f132ed34c141. Page2→3 handoff cell continuation with repeated column heading retains all text; nonblocking pagination hygiene. Exact current run 51766675147 artifact 17841042958 PDF verified by f03_final_cp_artifact_ar07: all A4 pages have byte-identical 120 DPI raster PNGs, laid-out text and page-scoped URI sets compared directly to artifact 17838971038, previously independently compared byte-identical to the visually inspected artifact 17829626888 pages; same versioned Summary resource hash, independently rehashed. Current downloaded SHA replaces the historical download SHA only. Supplemental metadata-base verification by f03_final_cp_artifact_ar07 on exact actual artifact 17843498562: current PDF download independently hashed; 120 DPI raster PNGs of all pages, laid-out text, URI sets and versioned Summary resource SHA256 match previous independently reviewed green artifact 17842925571. Current download SHA only is replaced; prior actual PDF inspection remains applicable."
+  },
+  "density": {},
+  "producers": [
+    "F03-CP03A-R0-AR02-01",
+    "F03-CP03B-R0-AR02-B",
+    "F03-CP04-R0-AR03-B2",
+    "F03-CP05-R0-AR04-B2",
+    "F03-CP06-R0-AR05-COMPONENTS",
+    "F03-CP07-R0-AR05-C",
+    "F03-CP07-R1-AR05-INSPECTOR-VISIBLE-SELECTION",
+    "F03-CP03-R1-AR02-INLINE06",
+    "F03-CP04-R1-AR03-INLINE06",
+    "F03-CP04-R2-AR03-INLINE06",
+    "F03-CP07-R1-AR05-INLINE06"
+  ]
+}
+```
+
+```json
+{
+  "unit": "foundation-f03-requirements-review:vi",
+  "mode": "lesson",
+  "source": "2fb0252bb2567ad690eb8822817b7187e3b1597ad72f5ceb922279a6e935144c",
+  "summary": "c6c2a218144ecf5cadf389a290e9ba57598e1bdf654b9fd96bd6bedbca385df4",
+  "candidate": "1a21d57572cf1e547371eeaf14f494689b17f717",
+  "product": "ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51774011651/artifacts/17843498562",
+  "rendered": {
+    "/learn/foundation/static-testing/requirements-review/": "21ad57b67bdde062d5afcd03efbaef3331c3cb942d4511a8b9b6ff012d5b1e8b",
+    "/en/learn/foundation/static-testing/requirements-review/": "21ad57b67bdde062d5afcd03efbaef3331c3cb942d4511a8b9b6ff012d5b1e8b"
+  },
+  "reviews": {
+    "CP-09": {
+      "reviewer": "F03-CP07-R1-AR07-COMBINED",
+      "result": "PASS",
+      "observation": "Actual distinct nonauthor AR07 reviewed exact product 77c39c281d1c0f70f7dffc0d3a51c55cb91a5360 (tree 432cc6fc93700439a03ff55f4a4e012e69fb535e). Chromium160.0.8195.19 / Playwright1.66 local isolated Draft actual VI/EN fallback 1440 light / 390 dark / 320 dark+light, full actual visual + state review, matching public CI artifact 17829626888 sourceHead b545d115dbe4d8128aca84f74022da773abca37d checked with exact unmodified verifier. No hosted or physical device/WebKit claim. Actual R0 retains 6 literal clauses/9 marks and neutral precommit; all 9 solo cases show scoped rationale beside selected quote and actual jump focuses the adjacent feedback, two authored pair states plus unrelated pair tested; R05/R06 shares one named same-condition group and two readable desktop sibling/narrow ordered branches; corrected visible Đang chọn marker accompanies native checked AX and clears on reset/retry. Actual 320/390/1440 table local keyboard scroll 0→34→0 at 320, full width at 390/1440; actual native contrast concealed/revealed by Enter/Space with focus; no-JS all reasons intentionally revealed behind closed self-checks, no clipping. Rebound to actual run 51766675147 artifact 17841042958 by independent AR07 f03_final_cp_artifact_ar07: unchanged source and actual serialized learner-body hashes both locale paths, matching reviewed interaction inventories and current successful capture outcomes, all four initial fullpage PNGs byte-identical to independently verified intermediate 17838971038, PDF compared exact raster/text/page-link equivalence. Earlier scoped independent observations remain applicable; no unrun acceptance claimed. Supplemental metadata-base verification by f03_final_cp_artifact_ar07: exact sourceHead 1a21d57572cf1e547371eeaf14f494689b17f717, checked-out synthetic b1100ef90882876bdeada8bd67505d4042dd509f, base 0b60d0e572a878b9a0c2185b4134db16d0ac32da. Product unchanged; prior independent reviewer attribution and observations retain applicability. Actual Website run 51774011651 artifact 17843498562 ZIP SHA256 f3a46102ff21d2ce2994a3eb570de07d6404810e329cda964a69cce5325bda6a; all 472 references independently rehashed, all full-page lesson/Overview and Quiz PNGs identical to previous green artifact 17842925571; localized transient control-color, disclosure-arrow/focus or scrollbar-only variation in interaction PNGs independently inspected, dimensions and body hashes unchanged, actual browser outcomes retained. Run remains FAIL solely because the Task Record is byte-identical to its new baseline and therefore omitted by canonical changed-record selection. This observation is a verified evidence rebind, not a new CI PASS or a replacement of original independent review."
+    },
+    "CP-03": {
+      "reviewer": "F03-CP03B-R0-AR06-A",
+      "result": "PASS",
+      "observation": "Actual independent CP03A R1 full PASS; CP03B 99.75/100. Literal six R0 clauses before action; evidence pair and neutral feedback design, three outcomes. Exact storyboard 2a92341d5e4ed660432698d2b503ad0031e0d8462bc37c10c0bf9614f10bb060; original evidence above."
+    },
+    "CP-04": {
+      "reviewer": "F03-CP04-R0-AR06-A2",
+      "result": "PASS",
+      "observation": "Actual independent CP04 99.5/100. Four overlapping lenses, all six R0 literal clauses, one document conflict, neutral finding draft and BA/PO gloss tracked, standalone Summary. See exact historical source/summary receipt and final AR06 render rebind above/below."
+    },
+    "CP-05": {
+      "reviewer": "F03-CP05-R0-AR06-A13",
+      "result": "PASS",
+      "observation": "Actual independent visual learning fit 100/100. 9 authored marks, 12 scoped response cases, 2 paired branch outcomes and neutral before action; separate private draft before closed contrasting note."
+    },
+    "CP-06": {
+      "reviewer": "F03-CP06-R0-AR07-COMPONENTS",
+      "result": "PASS",
+      "observation": "Actual separate independent CP06 technical PASS exact 243341337c9b1ad6db8688ce7fdf6b949d148775; 370 units, strict SSR and hydrated 3/3 malformed feedback rejects per surface, Gallery and 135/135 bound artifact hashes, 100/100 crop geometry. Distinct AR06-COMPONENTS learning fit 99/100. Exact final R1 independent AR07 actual Gallery and lesson states/keyboard/native fallback pass; Inspector narrow visual state and scoped alignment corrections independently rebound by original AR06 CP05 B1 on 77c39c2. No architecture or library change; source and evidence detailed above/below."
+    },
+    "CP-08": {
+      "reviewer": "F03-CP08-BASELINE-AR06-A",
+      "result": "PASS",
+      "observation": "Actual independent expert CP08 98.65/100 on 77c39c2; Actual separate learner 4/4 probes, 3 core; all 12 committed states and native disclosure, actual 3 PDF pages; same-condition conflict scoped properly. Receipt SHA256 1f6cb4ec775e81275bbbc24de258037904b817a9e9f44ce44b011c097eac6348. Runtime model/effort, tool/memory isolation UNKNOWN; no contamination declared or observed lookup in valid returns. No empirical novice proof."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "sha256": "b206132dcba8529299903146f36627adee5a790eb93ef76be9394ae0e9047525",
+    "pages": 3,
+    "observation": "Historical independent PDF review (artifact 17829626888): Actual CI downloaded VI/v1 A4 3/3 pages, file foundation-f03-requirements-review-vi-0.pdf SHA bound to this CI artifact. All raster pages and extracted page text independently compared exact pixel/text identical to actual visually inspected local final PDFs. No clipping, missing glyphs or version mismatch observed. CI-rebind log SHA256 fe00f502fbd703ff36c065712ba2775c2856f42b145dac001383f132ed34c141. p3 readable references-only tail retained as nonblocking layout hygiene; p2 full, no forced page-count change. Exact current run 51766675147 artifact 17841042958 PDF verified by f03_final_cp_artifact_ar07: all A4 pages have byte-identical 120 DPI raster PNGs, laid-out text and page-scoped URI sets compared directly to artifact 17838971038, previously independently compared byte-identical to the visually inspected artifact 17829626888 pages; same versioned Summary resource hash, independently rehashed. Current downloaded SHA replaces the historical download SHA only. Supplemental metadata-base verification by f03_final_cp_artifact_ar07 on exact actual artifact 17843498562: current PDF download independently hashed; 120 DPI raster PNGs of all pages, laid-out text, URI sets and versioned Summary resource SHA256 match previous independently reviewed green artifact 17842925571. Current download SHA only is replaced; prior actual PDF inspection remains applicable."
+  },
+  "density": {},
+  "producers": [
+    "F03-CP03A-R0-AR02-01",
+    "F03-CP03B-R0-AR02-A",
+    "F03-CP04-R0-AR03-A2",
+    "F03-CP05-R0-AR04-A13",
+    "F03-CP06-R0-AR05-COMPONENTS",
+    "F03-CP07-R0-AR05-B",
+    "F03-CP07-R1-AR05-INSPECTOR-VISIBLE-SELECTION"
+  ]
+}
+```
+
+```json
+{
+  "unit": "foundation-f03-review-process-roles:vi",
+  "mode": "lesson",
+  "source": "826f439e31521a5149ed092aed9f5a88a8f38e1b5fd898113eaf4b667456632a",
+  "summary": "20a862ecadf810275fffed7d2df667f17fae25b2bb92036a55e3c6a215876a16",
+  "candidate": "1a21d57572cf1e547371eeaf14f494689b17f717",
+  "product": "ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51774011651/artifacts/17843498562",
+  "rendered": {
+    "/learn/foundation/static-testing/review-process-roles/": "4367953f3418c9ccf64a4c158bc8c4607b25cd8e94ae6216ac5e685e2e8db3f7",
+    "/en/learn/foundation/static-testing/review-process-roles/": "4367953f3418c9ccf64a4c158bc8c4607b25cd8e94ae6216ac5e685e2e8db3f7"
+  },
+  "reviews": {
+    "CP-09": {
+      "reviewer": "F03-CP07-R1-AR07-COMBINED",
+      "result": "PASS",
+      "observation": "Actual distinct nonauthor AR07 reviewed exact product 77c39c281d1c0f70f7dffc0d3a51c55cb91a5360 (tree 432cc6fc93700439a03ff55f4a4e012e69fb535e). Chromium160.0.8195.19 / Playwright1.66 local isolated Draft actual VI/EN fallback 1440 light / 390 dark / 320 dark+light, full actual visual + state review, matching public CI artifact 17829626888 sourceHead b545d115dbe4d8128aca84f74022da773abca37d checked with exact unmodified verifier. No hosted or physical device/WebKit claim. Actual five-activity directed Figure and unresolved-return readable at 288px and desktop; R1 table corrected 6 scoped rowheaders/3 colheaders in four width/theme+locale variants, actual 320 local scroll 0→34→0 with retained focus, far cell identity and reversible scroll, full table at 390/1440. Four choice steps and 17 distinct committed reasons actual neutral/feedback/reset/reload; no-JS native equivalents; density 268 diagnostic objectively displays named heading, 119/69/48 paragraphs and 32-unit indented decision quote, no visual wall; separately independent AR06 closure below. Rebound to actual run 51766675147 artifact 17841042958 by independent AR07 f03_final_cp_artifact_ar07: unchanged source and actual serialized learner-body hashes both locale paths, matching reviewed interaction inventories and current successful capture outcomes, all four initial fullpage PNGs byte-identical to independently verified intermediate 17838971038, PDF compared exact raster/text/page-link equivalence. Earlier scoped independent observations remain applicable; no unrun acceptance claimed. Supplemental metadata-base verification by f03_final_cp_artifact_ar07: exact sourceHead 1a21d57572cf1e547371eeaf14f494689b17f717, checked-out synthetic b1100ef90882876bdeada8bd67505d4042dd509f, base 0b60d0e572a878b9a0c2185b4134db16d0ac32da. Product unchanged; prior independent reviewer attribution and observations retain applicability. Actual Website run 51774011651 artifact 17843498562 ZIP SHA256 f3a46102ff21d2ce2994a3eb570de07d6404810e329cda964a69cce5325bda6a; all 472 references independently rehashed, all full-page lesson/Overview and Quiz PNGs identical to previous green artifact 17842925571; localized transient control-color, disclosure-arrow/focus or scrollbar-only variation in interaction PNGs independently inspected, dimensions and body hashes unchanged, actual browser outcomes retained. Run remains FAIL solely because the Task Record is byte-identical to its new baseline and therefore omitted by canonical changed-record selection. This observation is a verified evidence rebind, not a new CI PASS or a replacement of original independent review."
+    },
+    "CP-03": {
+      "reviewer": "F03-CP03B-R0-AR06-B",
+      "result": "PASS",
+      "observation": "Actual independent CP03A R1 full PASS; CP03B 99.5/100. Five directed evidence-bearing activities including unresolved return and six roles separate from authority; three outcomes. Exact storyboard 0e397fd890ad13258579b197f9468a871c2bb30d5517977bb610d9a40a7a3e35; original evidence above."
+    },
+    "CP-04": {
+      "reviewer": "F03-CP04-R0-AR06-B1",
+      "result": "PASS",
+      "observation": "Actual independent CP04 99.5/100. Five evidence outputs, roles/authority and missing decision/edit/verification distinguished; standalone Summary. See exact historical source/summary receipt and final AR06 render rebind above/below."
+    },
+    "CP-05": {
+      "reviewer": "F03-CP05-R0-AR06-B1",
+      "result": "PASS",
+      "observation": "Actual independent visual learning fit 99.5/100. Directed Figure incl unresolved return actual visual; six-role table and 17 scoped reasons; R1 AR07 confirms native row headers, values unchanged."
+    },
+    "CP-06": {
+      "reviewer": "F03-CP06-R0-AR07-COMPONENTS",
+      "result": "PASS",
+      "observation": "Actual separate independent CP06 technical PASS exact 243341337c9b1ad6db8688ce7fdf6b949d148775; 370 units, strict SSR and hydrated 3/3 malformed feedback rejects per surface, Gallery and 135/135 bound artifact hashes, 100/100 crop geometry. Distinct AR06-COMPONENTS learning fit 99/100. Exact final R1 independent AR07 actual Gallery and lesson states/keyboard/native fallback pass; Inspector narrow visual state and scoped alignment corrections independently rebound by original AR06 CP05 B1 on 77c39c2. No architecture or library change; source and evidence detailed above/below."
+    },
+    "CP-08": {
+      "reviewer": "F03-CP08-BASELINE-AR06-B",
+      "result": "PASS",
+      "observation": "Actual independent expert CP08 99/100 on 77c39c2; Actual separate learner 3/3 probes; all 17 committed states, 2 PDF pages; separate density dispositions verified actual 320/390/1440. Receipt SHA256 a9cbe00715d7b921946a70f3e4c859872cc0783a9e92079b3af06a934c6bb5fd. Runtime model/effort, tool/memory isolation UNKNOWN; no contamination declared or observed lookup in valid returns. No empirical novice proof."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "sha256": "bfc3a83effd2cfe6755e7183b2515d704503b82fa960d5d7ace8415fe360c7ec",
+    "pages": 2,
+    "observation": "Historical independent PDF review (artifact 17829626888): Actual CI downloaded VI/v1 A4 2/2 pages, file foundation-f03-review-process-roles-vi-0.pdf SHA bound to this CI artifact. All raster pages and extracted page text independently compared exact pixel/text identical to actual visually inspected local final PDFs. No clipping, missing glyphs or version mismatch observed. CI-rebind log SHA256 fe00f502fbd703ff36c065712ba2775c2856f42b145dac001383f132ed34c141.  Exact current run 51766675147 artifact 17841042958 PDF verified by f03_final_cp_artifact_ar07: all A4 pages have byte-identical 120 DPI raster PNGs, laid-out text and page-scoped URI sets compared directly to artifact 17838971038, previously independently compared byte-identical to the visually inspected artifact 17829626888 pages; same versioned Summary resource hash, independently rehashed. Current downloaded SHA replaces the historical download SHA only. Supplemental metadata-base verification by f03_final_cp_artifact_ar07 on exact actual artifact 17843498562: current PDF download independently hashed; 120 DPI raster PNGs of all pages, laid-out text, URI sets and versioned Summary resource SHA256 match previous independently reviewed green artifact 17842925571. Current download SHA only is replaced; prior actual PDF inspection remains applicable."
+  },
+  "density": {
+    "ec27dac5917e691c6f4d2a34443e23f394927a76d03c0d5891cb14ceef1cd70c": {
+      "reviewer": "F03-CP08-BASELINE-AR06-B",
+      "result": "PASS",
+      "observation": "Independent AR06 observed actual /learn/foundation/static-testing/review-process-roles/ section “Từ ghi nhận đến quyết định” at L74: 268 whitespace units, bold stage labels, separate paragraphs, indented authorized decision quote, distinct attribution/return paragraph, clear preceding Figure and following heading in 320/390/1440 actual render. Exact receipt a9cbe00715d7b921946a70f3e4c859872cc0783a9e92079b3af06a934c6bb5fd.",
+      "rationale": "AR06 determined the actual run is nonmaterial: one coherent causal progression from individual finding to documented decision, not unbroken or duplicated facts. Further decorative splitting or shortening would weaken novice causal explanation; actual learner reconstructed path/return from these exact locations. Retain only these two bound IDs, not a general waiver."
+    },
+    "4e857a4dff100ac5187bebbfda3e2e35e002b7b6f054935963eead749d8da1cd": {
+      "reviewer": "F03-CP08-BASELINE-AR06-B",
+      "result": "PASS",
+      "observation": "Independent AR06 observed actual /en/learn/foundation/static-testing/review-process-roles/ section “Từ ghi nhận đến quyết định” at L74: 268 whitespace units, bold stage labels, separate paragraphs, indented authorized decision quote, distinct attribution/return paragraph, clear preceding Figure and following heading in 320/390/1440 actual render. Exact receipt a9cbe00715d7b921946a70f3e4c859872cc0783a9e92079b3af06a934c6bb5fd.",
+      "rationale": "AR06 determined the actual run is nonmaterial: one coherent causal progression from individual finding to documented decision, not unbroken or duplicated facts. Further decorative splitting or shortening would weaken novice causal explanation; actual learner reconstructed path/return from these exact locations. Retain only these two bound IDs, not a general waiver."
+    }
+  },
+  "producers": [
+    "F03-CP03A-R0-AR02-01",
+    "F03-CP03B-R0-AR02-B",
+    "F03-CP04-R0-AR03-B1",
+    "F03-CP05-R0-AR04-B1",
+    "F03-CP06-R0-AR05-COMPONENTS",
+    "F03-CP07-R0-AR05-B",
+    "F03-CP07-R1-AR05-B-04"
+  ]
+}
+```
+
+```json
+{
+  "unit": "foundation-f03-review-types:vi",
+  "mode": "lesson",
+  "source": "329d06bcfc05ed9fa0e82a75cc99f7a9614f25370b5d2c6a9173f2d93195f068",
+  "summary": "3609c3908124301e59e3448a6630f7bc36411ba062ebfcba5ab9b197405a01a6",
+  "candidate": "1a21d57572cf1e547371eeaf14f494689b17f717",
+  "product": "ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51774011651/artifacts/17843498562",
+  "rendered": {
+    "/learn/foundation/static-testing/review-types/": "3e4436dfd73423315ff70427d6c8a517940f4c38943c52c9afe99f4bda4ce42c",
+    "/en/learn/foundation/static-testing/review-types/": "3e4436dfd73423315ff70427d6c8a517940f4c38943c52c9afe99f4bda4ce42c"
+  },
+  "reviews": {
+    "CP-09": {
+      "reviewer": "F03-CP07-R1-AR07-COMBINED",
+      "result": "PASS",
+      "observation": "Actual distinct nonauthor AR07 reviewed exact product 77c39c281d1c0f70f7dffc0d3a51c55cb91a5360 (tree 432cc6fc93700439a03ff55f4a4e012e69fb535e). Chromium160.0.8195.19 / Playwright1.66 local isolated Draft actual VI/EN fallback 1440 light / 390 dark / 320 dark+light, full actual visual + state review, matching public CI artifact 17829626888 sourceHead b545d115dbe4d8128aca84f74022da773abca37d checked with exact unmodified verifier. No hosted or physical device/WebKit claim. Corrected axis-first native comparison by the approved R1 projection: actual all 5 aligned criteria x 4 ordered review types, 20/20 original rendered value cells exactly preserved, all 25 explicit row/rowgroup headers + 2 column headers, every data cell associates its own row and criterion and uses complete words, no prior single-glyph vertical fragmentation at 320/390; readable 320/390/1440, wide repeated labels preserve same-axis comparison with accepted layout tradeoff; 5 steps/20 committed reasons and genuine native fallback. Rebound to actual run 51766675147 artifact 17841042958 by independent AR07 f03_final_cp_artifact_ar07: unchanged source and actual serialized learner-body hashes both locale paths, matching reviewed interaction inventories and current successful capture outcomes, all four initial fullpage PNGs byte-identical to independently verified intermediate 17838971038, PDF compared exact raster/text/page-link equivalence. Earlier scoped independent observations remain applicable; no unrun acceptance claimed. Supplemental metadata-base verification by f03_final_cp_artifact_ar07: exact sourceHead 1a21d57572cf1e547371eeaf14f494689b17f717, checked-out synthetic b1100ef90882876bdeada8bd67505d4042dd509f, base 0b60d0e572a878b9a0c2185b4134db16d0ac32da. Product unchanged; prior independent reviewer attribution and observations retain applicability. Actual Website run 51774011651 artifact 17843498562 ZIP SHA256 f3a46102ff21d2ce2994a3eb570de07d6404810e329cda964a69cce5325bda6a; all 472 references independently rehashed, all full-page lesson/Overview and Quiz PNGs identical to previous green artifact 17842925571; localized transient control-color, disclosure-arrow/focus or scrollbar-only variation in interaction PNGs independently inspected, dimensions and body hashes unchanged, actual browser outcomes retained. Run remains FAIL solely because the Task Record is byte-identical to its new baseline and therefore omitted by canonical changed-record selection. This observation is a verified evidence rebind, not a new CI PASS or a replacement of original independent review."
+    },
+    "CP-03": {
+      "reviewer": "F03-CP03B-R0-AR06-B",
+      "result": "PASS",
+      "observation": "Actual independent CP03A R1 full PASS; CP03B 100/100. Four review types on common criteria and changed constraint with two defensible choices; two outcomes. Exact storyboard 0e397fd890ad13258579b197f9468a871c2bb30d5517977bb610d9a40a7a3e35; original evidence above."
+    },
+    "CP-04": {
+      "reviewer": "F03-CP04-R0-AR06-B1",
+      "result": "PASS",
+      "observation": "Actual independent CP04 99.5/100. Four aligned types including quality purpose, five choice contexts with both exact timing ranges repeated, protected terms and standalone Summary. See exact historical source/summary receipt and final AR06 render rebind above/below."
+    },
+    "CP-05": {
+      "reviewer": "F03-CP05-R0-AR06-B1",
+      "result": "PASS",
+      "observation": "Actual independent visual learning fit 99/100. R1 exact actual two-column five grouped criteria matrix, 20/20 values, 25 rowheaders, same-axis compare; visually rehashed 24 files incl 4 exact AX; independent scoped actual implementation rebind at 77c39c2; 99/100."
+    },
+    "CP-06": {
+      "reviewer": "F03-CP06-R0-AR07-COMPONENTS",
+      "result": "PASS",
+      "observation": "Actual separate independent CP06 technical PASS exact 243341337c9b1ad6db8688ce7fdf6b949d148775; 370 units, strict SSR and hydrated 3/3 malformed feedback rejects per surface, Gallery and 135/135 bound artifact hashes, 100/100 crop geometry. Distinct AR06-COMPONENTS learning fit 99/100. Exact final R1 independent AR07 actual Gallery and lesson states/keyboard/native fallback pass; Inspector narrow visual state and scoped alignment corrections independently rebound by original AR06 CP05 B1 on 77c39c2. No architecture or library change; source and evidence detailed above/below."
+    },
+    "CP-08": {
+      "reviewer": "F03-CP08-BASELINE-AR06-B",
+      "result": "PASS",
+      "observation": "Actual independent expert CP08 98.75/100 on 77c39c2; Actual separate learner 2/2 probes; all 20 actual states and noJS equivalent, 2 PDF pages and grouped same-axis comparison. Receipt SHA256 de655d2a87af69b7e9421454bbcb4ba396e5f6c4ff86ff1f4ed366185cb53ace. Runtime model/effort, tool/memory isolation UNKNOWN; no contamination declared or observed lookup in valid returns. No empirical novice proof."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "sha256": "e44f75c192bc78951882dcd943f07d54bcbaa6732dd2cf60119118f6c553f50d",
+    "pages": 2,
+    "observation": "Historical independent PDF review (artifact 17829626888): Actual CI downloaded VI/v1 A4 2/2 pages, file foundation-f03-review-types-vi-0.pdf SHA bound to this CI artifact. All raster pages and extracted page text independently compared exact pixel/text identical to actual visually inspected local final PDFs. No clipping, missing glyphs or version mismatch observed. CI-rebind log SHA256 fe00f502fbd703ff36c065712ba2775c2856f42b145dac001383f132ed34c141. p2 orphan word 'review.' after preceding paragraph split remains legible, nonblocking pagination hygiene. Exact current run 51766675147 artifact 17841042958 PDF verified by f03_final_cp_artifact_ar07: all A4 pages have byte-identical 120 DPI raster PNGs, laid-out text and page-scoped URI sets compared directly to artifact 17838971038, previously independently compared byte-identical to the visually inspected artifact 17829626888 pages; same versioned Summary resource hash, independently rehashed. Current downloaded SHA replaces the historical download SHA only. Supplemental metadata-base verification by f03_final_cp_artifact_ar07 on exact actual artifact 17843498562: current PDF download independently hashed; 120 DPI raster PNGs of all pages, laid-out text, URI sets and versioned Summary resource SHA256 match previous independently reviewed green artifact 17842925571. Current download SHA only is replaced; prior actual PDF inspection remains applicable."
+  },
+  "density": {},
+  "producers": [
+    "F03-CP03A-R0-AR02-01",
+    "F03-CP03B-R0-AR02-B",
+    "F03-CP04-R0-AR03-B1",
+    "F03-CP05-R0-AR04-B1",
+    "F03-CP06-R0-AR05-COMPONENTS",
+    "F03-CP07-R0-AR05-C",
+    "F03-CP07-R1-AR05-C-05"
+  ]
+}
+```
+
+```json
+{
+  "unit": "foundation-f03-static-testing-fundamentals:vi",
+  "mode": "lesson",
+  "source": "e3d6bf6df9632dd94f547a16b5b678591a1892523e8c9ced2bc2ed74bfd5a807",
+  "summary": "3f81ac5701b6f932f21b15b81195050219075d6ba222ff1ebc8c5acd5782e119",
+  "candidate": "1a21d57572cf1e547371eeaf14f494689b17f717",
+  "product": "ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51774011651/artifacts/17843498562",
+  "rendered": {
+    "/learn/foundation/static-testing/static-testing-fundamentals/": "0845ba182ad772f850791b4b32a593787a76f7297ab2a7594c2c39032d674162",
+    "/en/learn/foundation/static-testing/static-testing-fundamentals/": "0845ba182ad772f850791b4b32a593787a76f7297ab2a7594c2c39032d674162"
+  },
+  "reviews": {
+    "CP-09": {
+      "reviewer": "F03-CP07-R1-AR07-COMBINED",
+      "result": "PASS",
+      "observation": "Actual distinct nonauthor AR07 reviewed exact product 77c39c281d1c0f70f7dffc0d3a51c55cb91a5360 (tree 432cc6fc93700439a03ff55f4a4e012e69fb535e). Chromium160.0.8195.19 / Playwright1.66 local isolated Draft actual VI/EN fallback 1440 light / 390 dark / 320 dark+light, full actual visual + state review, matching public CI artifact 17829626888 sourceHead b545d115dbe4d8128aca84f74022da773abca37d checked with exact unmodified verifier. No hosted or physical device/WebKit claim. Two actual 480-unit figures decoded and independently visually legible at 288px, aligned evidence and 2↔3 field diagram; corrected A-copy header preserves both literal R04 on a single line in all 4 tested width/theme/locale cases, no confusion by split R0/4. Three decision steps and nine distinct committed reasons; native fallback reveals only on intentional action, keyboard/touch/confirm/retry/reset/reload tested, no page-wide overflow. Rebound to actual run 51766675147 artifact 17841042958 by independent AR07 f03_final_cp_artifact_ar07: unchanged source and actual serialized learner-body hashes both locale paths, matching reviewed interaction inventories and current successful capture outcomes, all four initial fullpage PNGs byte-identical to independently verified intermediate 17838971038, PDF compared exact raster/text/page-link equivalence. Earlier scoped independent observations remain applicable; no unrun acceptance claimed. Supplemental metadata-base verification by f03_final_cp_artifact_ar07: exact sourceHead 1a21d57572cf1e547371eeaf14f494689b17f717, checked-out synthetic b1100ef90882876bdeada8bd67505d4042dd509f, base 0b60d0e572a878b9a0c2185b4134db16d0ac32da. Product unchanged; prior independent reviewer attribution and observations retain applicability. Actual Website run 51774011651 artifact 17843498562 ZIP SHA256 f3a46102ff21d2ce2994a3eb570de07d6404810e329cda964a69cce5325bda6a; all 472 references independently rehashed, all full-page lesson/Overview and Quiz PNGs identical to previous green artifact 17842925571; localized transient control-color, disclosure-arrow/focus or scrollbar-only variation in interaction PNGs independently inspected, dimensions and body hashes unchanged, actual browser outcomes retained. Run remains FAIL solely because the Task Record is byte-identical to its new baseline and therefore omitted by canonical changed-record selection. This observation is a verified evidence rebind, not a new CI PASS or a replacement of original independent review."
+    },
+    "CP-03": {
+      "reviewer": "F03-CP03B-R0-AR06-A",
+      "result": "PASS",
+      "observation": "Actual independent CP03A R1 full PASS; CP03B 100/100. Distinct two evidence lanes, exact R04 hypothetical timing and separate registration parameter alignment; three outcomes and recognition mapped. Exact storyboard 2a92341d5e4ed660432698d2b503ad0031e0d8462bc37c10c0bf9614f10bb060; original evidence above."
+    },
+    "CP-04": {
+      "reviewer": "F03-CP04-R0-AR06-A1",
+      "result": "PASS",
+      "observation": "Actual independent CP04 100/100. Actual teaching/Summary independently rehashed with static/dynamic distinct, limits and approved recognition; no reserve leakage. See exact historical source/summary receipt and final AR06 render rebind above/below."
+    },
+    "CP-05": {
+      "reviewer": "F03-CP05-R0-AR06-A13",
+      "result": "PASS",
+      "observation": "Actual independent visual learning fit 100/100. Two exact SVGs independently rendered 288/358/480 pixel identical, 17+11 labels inside SVG no overlap, aligned lanes and mismatch; 9 exact reasons."
+    },
+    "CP-06": {
+      "reviewer": "F03-CP06-R0-AR07-COMPONENTS",
+      "result": "PASS",
+      "observation": "Actual separate independent CP06 technical PASS exact 243341337c9b1ad6db8688ce7fdf6b949d148775; 370 units, strict SSR and hydrated 3/3 malformed feedback rejects per surface, Gallery and 135/135 bound artifact hashes, 100/100 crop geometry. Distinct AR06-COMPONENTS learning fit 99/100. Exact final R1 independent AR07 actual Gallery and lesson states/keyboard/native fallback pass; Inspector narrow visual state and scoped alignment corrections independently rebound by original AR06 CP05 B1 on 77c39c2. No architecture or library change; source and evidence detailed above/below."
+    },
+    "CP-08": {
+      "reviewer": "F03-CP08-BASELINE-AR06-A",
+      "result": "PASS",
+      "observation": "Actual independent expert CP08 98.4/100 on 77c39c2; Actual fresh participant returned only CONTAMINATED, discarded, learner NOT_VERIFIED and comparison NOT_RUN; no retry, no novice-learning claim. AR06 independent located 5/5 probe targets, 3 core, full actual lesson/reveals and all 2 PDF pages under canonical suspended strict isolation policy. Receipt SHA256 5bd1853684a69562417cc6871c9442b4434f60de2cc11970cafaceeb641498e7. Runtime model/effort, tool/memory isolation UNKNOWN; no contamination declared or observed lookup in valid returns. No empirical novice proof."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "sha256": "91f1a91fed3464b7c10568c735d7b82bb33ba18e8b42ff93cbc5ce9ab4a2ea41",
+    "pages": 2,
+    "observation": "Historical independent PDF review (artifact 17829626888): Actual CI downloaded VI/v1 A4 2/2 pages, file foundation-f03-static-testing-fundamentals-vi-0.pdf SHA bound to this CI artifact. All raster pages and extracted page text independently compared exact pixel/text identical to actual visually inspected local final PDFs. No clipping, missing glyphs or version mismatch observed. CI-rebind log SHA256 fe00f502fbd703ff36c065712ba2775c2856f42b145dac001383f132ed34c141.  Exact current run 51766675147 artifact 17841042958 PDF verified by f03_final_cp_artifact_ar07: all A4 pages have byte-identical 120 DPI raster PNGs, laid-out text and page-scoped URI sets compared directly to artifact 17838971038, previously independently compared byte-identical to the visually inspected artifact 17829626888 pages; same versioned Summary resource hash, independently rehashed. Current downloaded SHA replaces the historical download SHA only. Supplemental metadata-base verification by f03_final_cp_artifact_ar07 on exact actual artifact 17843498562: current PDF download independently hashed; 120 DPI raster PNGs of all pages, laid-out text, URI sets and versioned Summary resource SHA256 match previous independently reviewed green artifact 17842925571. Current download SHA only is replaced; prior actual PDF inspection remains applicable."
+  },
+  "density": {},
+  "producers": [
+    "F03-CP03A-R0-AR02-01",
+    "F03-CP03B-R0-AR02-A",
+    "F03-CP04-R0-AR03-A1",
+    "F03-CP05-R0-AR04-A13",
+    "F03-CP06-R0-AR05-COMPONENTS",
+    "F03-CP07-R0-AR05-A",
+    "F03-CP07-R1-AR05-A-01"
+  ]
+}
+```
+
+```json
+{
+  "unit": "foundation-f03-static-testing-value-early-feedback:vi",
+  "mode": "lesson",
+  "source": "869a2ad06f68a430d7321223cd525c80b890714713be80952ec9da8eebd20e88",
+  "summary": "30808a0ae4f10db9a22415a598ac7e4e1a04f7af3991e0d46f276e726d924d78",
+  "candidate": "1a21d57572cf1e547371eeaf14f494689b17f717",
+  "product": "ac7ba8a41b486a369b2907f663978313c58dedf682064e0525dca6da6090e4ee",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/51774011651/artifacts/17843498562",
+  "rendered": {
+    "/learn/foundation/static-testing/static-testing-value-early-feedback/": "8e45669e71d58427567c7e87d543d1ea10f74da8e23e4a2d5d0081475b976e6d",
+    "/en/learn/foundation/static-testing/static-testing-value-early-feedback/": "8e45669e71d58427567c7e87d543d1ea10f74da8e23e4a2d5d0081475b976e6d"
+  },
+  "reviews": {
+    "CP-09": {
+      "reviewer": "F03-CP07-R1-AR07-COMBINED",
+      "result": "PASS",
+      "observation": "Actual distinct nonauthor AR07 reviewed exact product 77c39c281d1c0f70f7dffc0d3a51c55cb91a5360 (tree 432cc6fc93700439a03ff55f4a4e012e69fb535e). Chromium160.0.8195.19 / Playwright1.66 local isolated Draft actual VI/EN fallback 1440 light / 390 dark / 320 dark+light, full actual visual + state review, matching public CI artifact 17829626888 sourceHead b545d115dbe4d8128aca84f74022da773abca37d checked with exact unmodified verifier. No hosted or physical device/WebKit claim. Timeline actual 288px mobile and desktop diagram legible with shared conceptual x-axis and unchanged neutral early/late contexts; two independent choice widgets tested twice with six option-specific committed reasons, no precommit feedback or inter-widget bleed, clean reset/reload, genuine JS-disabled checks. Exact R0/R1 teaching text, all committed/no-JS states and all three actual 320/390/1440 full-page PNGs pixel-identical; rebind log ecc369f692b8a772d54f3cb328999a2d584706bc58bca831860b6bbd2744e17c. Rebound to actual run 51766675147 artifact 17841042958 by independent AR07 f03_final_cp_artifact_ar07: unchanged source and actual serialized learner-body hashes both locale paths, matching reviewed interaction inventories and current successful capture outcomes, all four initial fullpage PNGs byte-identical to independently verified intermediate 17838971038, PDF compared exact raster/text/page-link equivalence. Earlier scoped independent observations remain applicable; no unrun acceptance claimed. Supplemental metadata-base verification by f03_final_cp_artifact_ar07: exact sourceHead 1a21d57572cf1e547371eeaf14f494689b17f717, checked-out synthetic b1100ef90882876bdeada8bd67505d4042dd509f, base 0b60d0e572a878b9a0c2185b4134db16d0ac32da. Product unchanged; prior independent reviewer attribution and observations retain applicability. Actual Website run 51774011651 artifact 17843498562 ZIP SHA256 f3a46102ff21d2ce2994a3eb570de07d6404810e329cda964a69cce5325bda6a; all 472 references independently rehashed, all full-page lesson/Overview and Quiz PNGs identical to previous green artifact 17842925571; localized transient control-color, disclosure-arrow/focus or scrollbar-only variation in interaction PNGs independently inspected, dimensions and body hashes unchanged, actual browser outcomes retained. Run remains FAIL solely because the Task Record is byte-identical to its new baseline and therefore omitted by canonical changed-record selection. This observation is a verified evidence rebind, not a new CI PASS or a replacement of original independent review."
+    },
+    "CP-03": {
+      "reviewer": "F03-CP03B-R0-AR06-A",
+      "result": "PASS",
+      "observation": "Actual independent CP03A R1 full PASS; CP03B 99.75/100. Shared-x two timelines with overlapping early preparation and conditional feedback, not invented savings; three outcomes. Exact storyboard 2a92341d5e4ed660432698d2b503ad0031e0d8462bc37c10c0bf9614f10bb060; original evidence above."
+    },
+    "CP-04": {
+      "reviewer": "F03-CP04-R1-AR06-A1",
+      "result": "PASS",
+      "observation": "Actual independent CP04 100/100. R0 answer-first finding closed on exact R1 three neutral records then choice, distinct postcommit reasons, Summary unchanged; no claimed measured savings. See exact historical source/summary receipt and final AR06 render rebind above/below."
+    },
+    "CP-05": {
+      "reviewer": "F03-CP05-R0-AR06-A2",
+      "result": "PASS",
+      "observation": "Actual independent visual learning fit 99.5/100. Actual SVG 288/358/480 inspected, 18 labels, shared x and overlapping bands, feedback arrows; 6 reasons and neutral records."
+    },
+    "CP-06": {
+      "reviewer": "F03-CP06-R0-AR07-COMPONENTS",
+      "result": "PASS",
+      "observation": "Actual separate independent CP06 technical PASS exact 243341337c9b1ad6db8688ce7fdf6b949d148775; 370 units, strict SSR and hydrated 3/3 malformed feedback rejects per surface, Gallery and 135/135 bound artifact hashes, 100/100 crop geometry. Distinct AR06-COMPONENTS learning fit 99/100. Exact final R1 independent AR07 actual Gallery and lesson states/keyboard/native fallback pass; Inspector narrow visual state and scoped alignment corrections independently rebound by original AR06 CP05 B1 on 77c39c2. No architecture or library change; source and evidence detailed above/below."
+    },
+    "CP-08": {
+      "reviewer": "F03-CP08-BASELINE-AR06-A",
+      "result": "PASS",
+      "observation": "Actual independent expert CP08 98.8/100 on 77c39c2; Actual independent learner 4/4 probes, 3 core taught; R0 PASS rebind R1 same fullpage pixels, six actual reasons, native fallback and exact PDF pixels/text/links; no invented rerun. Receipt SHA256 70fa5905621fbbc5576883bc2f8c07118b6f40288f9bfeb6e4c53cb43cdcc904. Runtime model/effort, tool/memory isolation UNKNOWN; no contamination declared or observed lookup in valid returns. No empirical novice proof."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "sha256": "04cb8bb91c1a76e1f34e53c4f67998d9c393cf1100d3351e0a6ab6104792e005",
+    "pages": 2,
+    "observation": "Historical independent PDF review (artifact 17829626888): Actual CI downloaded VI/v1 A4 2/2 pages, file foundation-f03-static-testing-value-early-feedback-vi-0.pdf SHA bound to this CI artifact. All raster pages and extracted page text independently compared exact pixel/text identical to actual visually inspected local final PDFs. No clipping, missing glyphs or version mismatch observed. CI-rebind log SHA256 fe00f502fbd703ff36c065712ba2775c2856f42b145dac001383f132ed34c141.  Exact current run 51766675147 artifact 17841042958 PDF verified by f03_final_cp_artifact_ar07: all A4 pages have byte-identical 120 DPI raster PNGs, laid-out text and page-scoped URI sets compared directly to artifact 17838971038, previously independently compared byte-identical to the visually inspected artifact 17829626888 pages; same versioned Summary resource hash, independently rehashed. Current downloaded SHA replaces the historical download SHA only. Supplemental metadata-base verification by f03_final_cp_artifact_ar07 on exact actual artifact 17843498562: current PDF download independently hashed; 120 DPI raster PNGs of all pages, laid-out text, URI sets and versioned Summary resource SHA256 match previous independently reviewed green artifact 17842925571. Current download SHA only is replaced; prior actual PDF inspection remains applicable."
+  },
+  "density": {},
+  "producers": [
+    "F03-CP03A-R0-AR02-01",
+    "F03-CP03B-R0-AR02-A",
+    "F03-CP04-R0-AR03-A1",
+    "F03-CP05-R0-AR04-A2",
+    "F03-CP06-R0-AR05-COMPONENTS",
+    "F03-CP07-R0-AR05-A"
+  ]
+}
+```
+
+### F03 PO pre-merge refinement — implementation and verified handoffs (R0, 2026-12-25 ICT)
+
+Approved decision and scope: dev e1f5ab6d2e9f03a0a2fe51cb4aacf50fa70d5395, [refinement](../../refinements/F03-DEVELOPMENT.md), #114 PO comment 8069165004. Same parent and v1.0 revision. Exact source f1796e07f821625909babbf4645c8750f62d96a3/tree ffc851fa2a439441847bb7963765da79c9ddf0fd; metadata ancestor ba182818b412f8567a3c320cd3f1bae56193be3f. Mít reconciled actual policy, kept previous accepted checkpoints as historical, returned PR #114 to Draft, launched scoped actual children (peak 6 concurrently observed), mechanically checked SHA, disjoint ownership and patch replay, created exact same Git tree via connector, fast-forward expected head, no remote child writes, no Hosted/PROD mutation. No curriculum/assessment/QBank/Summary/DB/workflow/lockfile changes. Requested GPT-6.2 Sol Ultra for all actual launches; model/effort runtime UNKNOWN, no observed fallback, no unrelated parent conversation passed. The following reflects actual outputs, not aggregate gate assertions.
+
+| Assignment / actual worker | Role and output / scope | Evidence and limit |
+| --- | --- | --- |
+| F03-REFINEMENT-R0-AR07-BASELINE / f03ref_r0_ar07_baseline | Independent pre-fix technical reproduction; real F03+N02 and fixture | 96 real cases/528 states, 42 gallery/174 states, 2 no-JS disclosures; 88/96 defaults and 480/528 states reproduced, N02 12/12. Starlight 0.43.2 sibling margin 16px + flex stretch produced first 60 vs 44px; temporary margin-only reset 44px all. 47 PNG hash/dimension checked, ZIP SHA256 811e0cba177ebb2787cf08e86ac8f54c69fe06a1a880de14e488c05f09808aa4, 1568082B private Library libfile_de801fe2b0d08191924e12fca8466abe. No post-fix PASS. |
+| F03-REFINEMENT-R0-AR04-01 and F03-REFINEMENT-R0-AR04-ASSETS / f03ref_r0_ar04_design | Actual design-only handoff and editable wide assets; exact source-based 9 Inspector regions, matrix 20 cells, one-step focus and responsive visual plan | CP05/06 routes 30/0 unresolved; prior preview SHA verified, not computed cascade. Final exact wide .02 044b9b5c87c8ca80adb8a47072dc36b857cfc71eeca97ccdbbe3a76c8d01ff31 / .04 85997904ffdfa2e808cfee07da0d2c7d5fbf3c76ae7b340a265d26f4618b140c, compact unchanged. 13 payload hashes/manifest, private durable ZIP libfile_c04f42297db081918018d8edee98d8cc SHA256 041d2ecb7e7cd6c8809bef152350e8a54b7cadcdda58f5d2d9a06dbcc69af8fa, 609104B; no source writes or self-review. |
+| F03-REFINEMENT-R0-AR06-DESIGN / f03ref_r0_ar06_design_gate | Separate independent CP05/06 learning-fit design gate; exact final asset rebind, no technical/product acceptance | .02 timeline 98, .03 Inspector 98, .04 flow 99, .05 matrix 99, ScenarioChoice 99; actual weighted 30/25/20/15/10 and caveats preserved. Exact final timeline guide endpoint rebind, prior 64053e hash historical; no material design finding, one nonblocking SVG comment does not appear in rendered content. |
+| F03-REFINEMENT-R0-AR07-VISUAL-FEASIBILITY / f03ref_r0_ar07_baseline | Separate nonauthor technical CP06 feasibility after exact AR04 handoff, one native picture in existing Figure; boundary of two existing guard compatibility gaps | Actual 38/38 browser, 8/8 PNG integrity, exact selected bytes and source size, 1344 threshold >704 px actual content, compact exact. Actual wide-only dependency omission and missing source target allowed demonstrated, scoped compatibility correction necessary to preserve existing guard. ZIP libfile_6a7fbf12bf94819185e6e5116c9fd2e8 500750B SHA256 434d1a10c46847ff86a56205298d3e8c81cf582e0b0efeb50e5c329d97735329. Feasibility PASS only. |
+| F03-REFINEMENT-R0-AR05-CSS / f03ref_r0_ar05_css | Bounded shared interactive.css action/choice/region gap fix and regression helper in existing two smoke entry points | 36 before +36 exact patched real cases, 30 gallery passed; F03.01 60/44→44 same top, choices20→4; F03.03 wrap26.391→10.391, region24→8; N02 same correction. 47 focused tests, Astro zero errors/warnings, normal smoke and existing fixture both exit0 BROWSER_AND_MACHINE_PIPELINE_PASS. Initial standalone gallery probe used inapplicable Starlight height standard and was superseded by actual gallery contract. Patch 8bfc4f6f15d10c37feaaf9a1d2cc62e768ab741a034b4fff93edc52937a56504 tree cfe08d172fa2f0fc6ad70acc8eb045340bd80614; evidence ZIP libfile_93dc1457368881919153c64790133646 173913B SHA256 c5c730ff861683f5d1a359f126cb8720245c65ea711734bf9571b818cbc5d1e6, verified readback. Producer only. |
+| F03-REFINEMENT-R0-AR05-INTERACTIONS / f03ref_r0_ar05_interactions | Bounded Inspector exact excerpts/fallback/ScenarioChoice shared API, locale strings, decision-proof and unit tests; original Gallery smoke path denied and untouched | 6/6 browser sets, .03 selected/confirmed/wrong/paired, .06 ten exact fragments and ambiguity-safe behavior, real multi-step focus, 13 new+31 existing focused tests, Astro zero errors/warnings. Patch 600d77b36e4900e3054caa0d14edb077021d0a98f7ca03cddc883091b9b3c3c3 tree 398282087febb0d02f11003b07b0e16dccf33469. ZIP libfile_504469a1c5b48191badd39effe4d368d 1624848B SHA256 ed30ad7e359bdb4e4d07ae80935bccaba4579950c1810e73a30949392bba4f50 receipt 72db541b1c5fff260e777afe3f4ce6828ee18319934398a62c06f2190851f1a4, 43 CRC clean, exact readback. Scope denial preserved; no unauthorized retry/write. |
+| F03-REFINEMENT-R0-AR05-MATRIX / f03ref_r0_ar05_matrix | Two files: F03.05 semantic table and scoped CSS, all 20 values exactly preserved | Actual 29/29 incl noJS, 38/38 focused, 5 column + 5 row headers, all columns fit 1440; 320 local max418px keyboard reaches last col, no page overflow; Summary bytes unchanged. Patch 6d7323d684ca3600acd60ee5bc07840e0931492a12456462dd3bb87c5a334b37 tree 477d99d092e63952b4d589a5809be668f03f7891. Private ZIP libfile_af4558b107c881919ebf48479fcd9c83 2386961B SHA256 d13c6f38a3c074f251ce8bf68d79de9af84163c85f75e46b8438c1aa2e334ce7, 35 CRC clean, exact patch readback. |
+| F03-REFINEMENT-R0-AR05-VISUALS / f03ref_r0_ar05_visuals | .02/.04 MDX and exact reviewed SVGs, scoped existing picture dependency/static-target compatibility incl negative tests | 34/34 focused, 186 pages/19525 refs, 38/38 actual Chromium cases incl 4 noJS and 1343/1344 transition, exact currentSrc and source SHA; native Astro preview startup timed out, actual compiled static bytes served via isolated loopback. Original patch aae75bcb… superseded by removing two comments per coding standard only, final patch fe8b041b368ed32cf776033e60ebd979727a345dd0a5d6fe060eea610da30108 tree 779791bf69ff19cc92538e029320e322c8b7a0c2. ZIP libfile_e0e2105eacd88191b14b3aa5b3903da6 501460B SHA256 e05832397bf6d74242a0709c95805e91e4a68f38a9e5205b5cffc85fea9aa0c6 receipt 2cb51b50d7c69234cc3c28334a3b7aff5733bd3d2c67ec1fc8a0467791dfcbc5, exact readback. No new governance, blanket gate or dependency. |
+| F03-REFINEMENT-R0-AR05-FIXTURE-COMPAT / f03ref_r0_ar05_fixture_compat | Separate explicitly bounded test-only fixture smoke owner; no fixture data, engine or workflow change | Actual full existing Gallery smoke exit0 desktop keyboard/mobile touch/noJS both themes on exact dependency tree ca92ceec7b74d44cf808602cb60b3aafdf5f9040; patch 3fce53a9b51ac44d552e48f6ee00014288b5bba3bb46cf442e7afbfd61c60a60 private libfile_3c7d5b9f91bc81918d16584301188901 exact readback, receipt c75fcb09d19609eee8a93cc7d28d0d2782d61d5102d1a44fe3a3c42283c50bac. Denial of prior limited writer's attempted path remained no-write; separate initial-scope permission confirmed. |
+
+Final integrated product candidate f1796e07 is the exact mechanical composition of the five verified disjoint patches; old visual patch reversed only then exact final patch applied. Staged exact tree ffc851fa, 24 scoped paths, diff check passed. Actual [Website CI 51805821271](https://github.com/dnk22/tester-roadmap/actions/runs/51805821271) failed only exact candidate lesson quality step 23 on six affected units with old receipt identities, while preceding docs53/unit378/frozen install/check/format/content/questions/PDF/build/visibility/normal smoke/lesson quality fixture all PASSED and F03 Quiz preview 4/4. [Database CI 51805821284](https://github.com/dnk22/tester-roadmap/actions/runs/51805821284) SUCCESS. Exact synthetic checkout e104e605daeb2f15d3faacd4d6c1bdead3b96201 merges f1796e0 into e1f5ab6. Actual [preview artifact 17856827820](https://github.com/dnk22/tester-roadmap/actions/runs/51805821271/artifacts/17856827820), 54755045B SHA256 d06de385a9ff8ba789763418c0a2f96f1b3917e4b613fc3a2440813cd8e1651e, 611 unique CRC clean; authorized File Service materialization verified in local workspace. Independent AR07 independently verified manifest: exact product 11cbc1078885462f13405ed620aa5a4e9e9b66b1efe230a769695c54b0d3d85e; 24/24 main +12/12 narrow routes, Overview4/4, Quiz4/4. Historical old candidate receipts intentionally not relabelled. No CI PASS claim until exact final verification.
+
+Actual two independent post-integration nonauthor children F03-REFINEMENT-R0-AR06-INTEGRATED / f03ref_r0_ar06_combined_qa and F03-REFINEMENT-R0-AR07-INTEGRATED / f03ref_r0_ar07_combined_qa launched after combined candidate; scoped prior evidence/actual renders and exact CI artifact. Runtime reconnect interrupted their local browser checks; partial observations preserved, no inference of execution beyond actual records. AR07 first local probe incorrectly classified multi-step as single-step; corrected test harness only, candidate unchanged. Subsequent required evidence from exact local/actual GitHub artifact is reviewed independently. Final product and execution audit remains separate AR08.
+
+### Actual independent integrated educational review — F03-REFINEMENT-R0-AR06-INTEGRATED
+
+Returned PASS (scoped educational refinement only, no material findings or RETRY) for exact f1796e07/tree ffc851fa against a45cb103, product 11cbc1078885462f13405ed620aa5a4e9e9b66b1efe230a769695c54b0d3d85e, exact CI artifact 17856827820 SHA256 d06de385a9ff8ba789763418c0a2f96f1b3917e4b613fc3a2440813cd8e1651e. Worker f03ref_r0_ar06_combined_qa was separate, nonauthor; no hosted/product writes. Actual two local before/after builds and CI render both shells 1440 light,390/320 dark; local keyboard tests .01–.03 and no-JS equivalent all six at1440 VI and320 EN shell VI fallback. AR07 supplied separately observed exact keyboard/scroll/focus .04–.06 after reconnect; no invented local execution. Weighted flow25/accuracy20/representation20/depth15/transfer10/Summary-PDF10, no average or technical verdict.
+
+| Unit | Scoped score | MDX→CI body hash prefixes (both locales) | Actual teaching evidence |
+| --- | --- | --- | --- |
+| .01 | 99.5 (25/20/19.5/15/10/10) | e3d6bf6d→5970005a | actual three-stage ScenarioChoice distinguishes running checker vs executing object, wrong-choice feedback in 320 EN fallback explains causal distinction, Next focuses prompt and Retry restores radio/removes feedback. |
+| .02 | 99.5 (25/20/19.5/15/10/10) | 36b9d7bc→d5211647 | actual wide1440 and compact320/390 compared to original portrait; common conceptual time axis and simultaneous bands, detection→clarification; later work conditional not promised duration; decisions separate who/when and dependent work, no 1/1, available primary Confirm, Retry clears prior feedback. |
+| .03 | 99.0 (25/20/19.5/15/10/9.5) | 2fb0252b→d054e734 | actual six intact R0 clauses, default no highlight/selected/feedback; wrong and defensible solo, R03 pair, reversed R05/R06, unrelated; selected spans aria-describedby and distinct confirmed treatment; same-condition locked-account/correct-credentials contradiction, not runtime verification; inline jump/retry/reset observed; 320 fallback readable; inherited PDF references-only tail nonblocking. |
+| .04 | 99.5 (25/20/19.5/15/10/10) | 54482b2a→357678db | actual both diagrams five activities, authorized decision to fix/report and unresolved branch back to analysis; scenario distinguishes author's report vs independently checking both clauses in right revision; two codes are not two findings. |
+| .05 | 98.75 (25/20/19/15/10/9.75) | bf541e9d→a4861def | 20/20 actual rendered cell values, five column/five row headers; all four review types visible at1440, intact optional walkthrough prep/qualified technical reviewers+facilitator/inspection-author restrictions; narrow named local scroll last cell reached (AR07 286/704 at320,356/704 at390) no page overflow; distant columns need scroll, no ranking. |
+| .06 | 99.25 (25/20/19.5/15/10/9.75) | 5a2a508c→79eda0a3 | actual 320 Inspector R0/decision/R1 six statuses/ten literal excerpts including two-part inclusive R04 document-only; actual 390 EN fallback two Workshop disclosures BM1 QĐ-1 fix, BM2 distinct operation valid, BM3 open, no runtime/release claim; both native stages closed by default and payload exact; inherited PDF table continuation nonblocking. |
+
+.04 CP-QG05 density exact VI diagnostic ec27dac5917e691c6f4d2a34443e23f394927a76d03c0d5891cb14ceef1cd70c and EN fallback 4e857a4dff100ac5187bebbfda3e2e35e002b7b6f054935963eead749d8da1cd, MDX L84 heading từ-ghi-nhận-đến-quyết-định 268 units: independent exact VI1440light/ENfallback390dark inspection showed separated bold-led individual review/analysis paragraphs, indented decision, separate attribution/hold-return paragraph and next heading; status sequence complementary to figure. Retain distinction; close precisely these two IDs, no threshold waiver.
+
+QG01/02 retain original approved outcomes/examples; QG03/04/05/06 reverified actual educational output. QG07 expert teaching sufficiency independently revalidated at same taught loci, no fresh participant/replay claimed. Original locks/returns remain pinned historical .01 contaminated NOT_VERIFIED with prior expert fallback; .02/.03 4/4; .04 3/3; .05 2/2; .06 core3/3 and separate locked W1–W4 Workshop; original unarmed Workshop sample NOT_VERIFIED. No empirical novice claim or retroactive learner PASS. All six banks 64 unique, seven assessments, six Summary, metadata/version, teaching configs and blueprint byte-identical; 14/14 actual A4 VI v1 PDF pages exact 120dpi raster, laid-out text and URI vs prior reviewed pack, inherited pagination notes nonblocking. QP/PP semantic prior gates applicable; refreshed exact technical binding separate. No overall, technical, QG08/09/10, CI or PO acceptance from this independent educational gate. Requested Sol Ultra actual model/effort UNKNOWN.
+
+### Actual independent integrated technical review — F03-REFINEMENT-R0-AR07-INTEGRATED
+
+Worker f03ref_r0_ar07_combined_qa returned separate exact nonauthor technical PASS on all five findings, f1796e07/tree ffc851fa, product 11cbc1078885462f13405ed620aa5a4e9e9b66b1efe230a769695c54b0d3d85e, exact CI artifact17856827820. 96/96 actual real card geometry cases 1440/390/320 × light/dark × VI/actual EN fallback; 40 intentional wrapped rows fit. .01 all four controls 44px same top, margin 16→0, gap10.4px; options4px, Inspector sibling8px. Supplemental actual 22/22 at390, 22/22 at320, 36/36 at1440/threshold/noJS; 12 noJS routes plus six fallback interactions. Prior StepFlow/Range fixture and official Gallery exercised; real N02 baseline reproduced and patched verified. Inspector R05/R06 both orders, R03/unrelated/third-choice/selection/feedback/retry/reset, dashed selected and solid confirmed exact excerpts, accessible association and no reveal; .06 Workshop all ten exact substrings and two native disclosures. Matrix 20/20 before equality, five column and row headers, named region keyboard scroll final cell in viewport without global overflow (286/704 at320,356/704 at390). .02/.04 1343 compact/1344 wide, native one image/caption/alt and exact bytes, original compact unchanged and both real wide-only dependency selectUnits and missing emitted wide target regression PASS. Single-step Confirm/Clear/Retry focus and multi-step transitions/noJS verified. Local 378/378, normal output 172 pages/16797 refs, draft+Gallery198/20566 refs, exact unit/content/PDF validation; six actual PDFs/14 pages raster/text/URI exact and 12/12 Quiz PNG byte-identical after comparison. No Hosted, WebKit, physical-device or screen-reader claim. Requested Sol Ultra, runtime telemetry UNKNOWN.
+
+Actual artifact 17856827820 SHA256 d06de385a9ff8ba789763418c0a2f96f1b3917e4b613fc3a2440813cd8e1651e, verified 460 core evidence refs via canonical verifier, exact six proposed semantic/machine receipt replacements. Proposed patch SHA256 707e0ee05c392fc3532dcac17014ede2b1c97e1b5c6d0f0cc2f2e1ac78a173ea; JSON fields SHA256 78c6f8400a5a53054f2b482116e5b0a7968f46d24088b68bdaf56c5eab6857db; git apply --check exact f1796e07, unmodified readReceipts six, checkReceipt zero issues 6/6, matchesArtifact true6/6; prior six exact JSONs retained in inert historical fences. This is local exact evidence validation, not actual new CI success. Root mechanically applied only scoped record patch and verified diff check; no source changes from technical reviewer. Exact private QA ZIP libfile_576d6b0104f88191b7e19aacc737e9f4 14141557B, 86 CRC clean entries SHA256 c19b370a6e82d95ef384871a1961dae5c69e95ff63a15e20d71d0294e0f8b59c, materialized byte-equal, actual receipt/patch and before/after images, measurements, PDFs and Quiz images retained. Website exact earlier step23 failed stale receipt fields, two .04 diagnostics independently closed by AR06 exact IDs; DB exact green. Final product/ER05 review distinct and exact final CI pending.
+
+### Actual final review and ER05 assignment (22:33 ICT, 25/12)
+
+F03-REFINEMENT-R0-AR08-FINAL-ER / f03ref_r0_ar08_final — newly launched distinct independent AR08, no prior production or research/design participation; scoped fresh context, requested GPT-6.2 Sol Ultra, runtime telemetry UNKNOWN. Read-only exact product f1796e07, pinned dev e1f5ab6, approval refinement, actual CI artifacts/AR06 and AR07 independent evidence and this frozen report. Scope: independent exact product verdict and separate ER05 audit; verify six ER sections, role input/output/ownership, scoped guard compatibility, actual denied path resolution, preserved historical evidence, exact receipt and diagnostics, current limits. No product or remote writes, no nested delegation, no Hosted/PROD; verdict pending, no Mít self-review. The review snapshot will be bound by exact Git object and SHA before reviewer concludes. ER06 requires green exact final-head CI after actual audited receipt append. PO acceptance, source merge/publication explicitly separate.
+
+
+### Actual independent final product review and ER-05 receipt — F03-REFINEMENT-R0-AR08-FINAL-ER
+
+Independent AR08 f03ref_r0_ar08_final returned **Product PASS** all five approved refinements, no unresolved P0–P2; **ER-05 PASS** on exact frozen snapshot 2db365920d720b7756ae9f9337c28b72f131a0d6/tree 6646b1cf1117361b01e5f2ba0f71c0562b26f561, exact reviewed report 346762B, blob 62ea6f04b87a0a5d4eceaaf41acb43d27215507d, SHA256 e9cb750319d436b3ad1c1636f34a937c2f8561d76a52faa534897d06285169a9; refinement blob 3f410772b46e5b85a89dfffa33a6758eb1ee25ab. Exact product f1796e07f821625909babbf4645c8750f62d96a3/tree ffc851fa2a439441847bb7963765da79c9ddf0fd/fingerprint 11cbc1078885462f13405ed620aa5a4e9e9b66b1efe230a769695c54b0d3d85e. Compared only two metadata files vs source. This returned actual independent verdict supersedes pending review references above; ER06 remains WAIT until exact final CI.
+
+Actual product review: verified before/after 16px Starlight sibling margin + flex stretch causing 60/44px, after same top/all44, exact 96/96 geometry +40 wraps including prior N02, Gallery/legacy supplements. Inspected actual Inspector selected-only regions/intact clauses and meaningful pairs, wrong/feedback/retry/reset/fallback, independently passed focused excerpt3/3. Actual desktop matrix intact20 values, narrow local scroll; both native figures preserve overlap/conditional rework and unresolved loop to analysis, missing-wide-asset negative checks fail closed. Single-step Clear/Retry/primary distinct, multi-step/focus preserved. Independently verified unchanged64 questions/7 assessments/Summary/Workshop, 14/14 PDF rendered pixels, layout text and URI positions identical, 12/12 Quiz PNGs exact. No new learner verdict or empirical claim.
+
+Actual distinct ER05: verified six ER headings, assignment ledger and nonauthor separation, failed/interrupted attempts, denied Gallery edit and separate initially authorized test-only owner, Mít mechanical integration only. Rehashed both exact evidence ZIPs and proposed receipt patch, reran canonical receipt/artifact matching 6/6 and 460 references, all six old receipts preserved historical, two exact .04 density diagnostic closures match actual route and rationale. Nonblocking clerical correction expressly directed by AR08: change only .04 QG04 density label to .04 CP-QG05 density; CP-QG04 active learning. Exact diagnostic IDs, reasoning and verdict already correct; no product retest or substantive re-audit required. Root mechanically appended provenance of actual AR06 raw observations (not new gate): private Library libfile_8b9fde23607081918c20a064860a2d81, 69988B SHA256 6f5650770cf39bc9923e5758a9b2288592ad43e0bade9ff8954001d760389548, four exact raw files plus manifest+README, byte-equal materialized readback; original AR06 final UTF8 response mechanically transcribed by its author 6651B incl LF SHA256 0ff624a726c8579af6e23cf4be8403933a5b14c7133ba3bdcc1587c10d798b28 (without LF 6650B 2159531ec3772672aae5a11a7d2f85a95ae80e934c49892bee81a9be84c3bb6a), not a new verdict or root-generated raw hash. AR06 original full exact PDF comparison was in-memory, not local early partial log; separate read-only recomputed six-PDF/14-page manifest 4249B SHA256 cbd198e6d4ebe26fba72b7a7b7ef90f4102e7091fd6addbae72ec151e7781c17, all raster/text/URI match, optional provenance only. AR07 technical ZIP includes actual PDFs and evidence. No prior report content overwritten except that clerical label, no receipt circular hash.
+
+**ER-06 WAIT:** exact prior Website51805821271 failed step23 only stale receipt binding, Database51805821284 PASS; canonical local receipt check not actual final-head CI. Keep Draft until actual final-head checks green and evidence reachability verified. Final metadata-only append preserves product and frozen audited snapshot via parent; no PO acceptance, merge, publication, Hosted, WebKit, physical device or screen-reader claim. Requested Sol Ultra, actual model/effort and strict runtime context isolation unverified. Mít appended this actual returned review/audit receipt mechanically exactly within ER05 and recorded AR08's clerical correction, not a Mít verdict.

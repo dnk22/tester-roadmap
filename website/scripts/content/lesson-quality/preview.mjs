@@ -20,14 +20,16 @@ export async function proof(path) {
   return { file: basename(path), sha256: sha256(await readFile(path)) };
 }
 
-export async function resetPageTop(page) {
-  const top = await page.evaluate(async () => {
+export async function resetPageTop(page, waitForFrames = true) {
+  const top = await page.evaluate(async (scripted) => {
     await document.fonts.ready;
     const beforeY = window.scrollY;
     window.scrollTo({ left: 0, top: 0, behavior: "instant" });
-    await new Promise((resolve) =>
-      requestAnimationFrame(() => requestAnimationFrame(resolve)),
-    );
+    // JavaScript-disabled Chromium renders and scrolls, but never fires RAF.
+    if (scripted)
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
     const header = document.querySelector(".shell-header");
     return {
       beforeY,
@@ -36,7 +38,7 @@ export async function resetPageTop(page) {
       headerTop: header?.getBoundingClientRect().top,
       headerHeight: header?.getBoundingClientRect().height,
     };
-  });
+  }, waitForFrames);
   assert.ok(
     validTop(top),
     "Full-page capture did not start at the page top with the header in place.",
@@ -51,11 +53,16 @@ export async function captureTopPage(page, path) {
 }
 
 export function captureExpandedDisclosure(page, card, path) {
-  return captureDocumentRect(page, card, path, true);
+  return captureDocumentRect(page, card, path, { disclosure: true });
 }
 
-async function captureDocumentRect(page, card, path, disclosure = false) {
-  await resetPageTop(page);
+export async function captureDocumentRect(
+  page,
+  card,
+  path,
+  { disclosure = false, waitForFrames = true } = {},
+) {
+  await resetPageTop(page, waitForFrames);
   const { rect, documentWidth, documentHeight, open, positive } =
     await card.evaluate((element) => {
       const { left, top, right, bottom, width, height } =
