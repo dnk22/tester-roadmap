@@ -248,7 +248,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS"
       ],
-      "guidance": "Freeze expected outcomes/source criteria before the actual research handoff.",
+      "guidance": "Verify actual research against pinned outcomes/source criteria and authoritative evidence.",
       "assignment": "AR-06 / CP-02 independent gate"
     },
     {
@@ -264,7 +264,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS"
       ],
-      "guidance": "Freeze learner probes before reading the plan; check progression, example, representation and embedded action.",
+      "guidance": "Use pinned outcomes/criteria; independently check progression, example, representation and embedded action.",
       "assignment": "AR-06 / CP-03 independent gate"
     },
     {
