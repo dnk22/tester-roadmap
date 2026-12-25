@@ -75,3 +75,13 @@ Actual separate non-author AR-07 `F03-CP01-R0-AR07-01` / `f03_cp01_ar07` returne
 #### CP-02 baseline (QL-01)
 
 Approved v1.0 lesson outcomes, depth/exclusions, intended beginning Vietnamese Manual Tester, Project A and reserved Checks segregation, verified CP-01 handoff; CP-02 research rubric pinned from QL-01: accuracy 25, core coverage 25, mechanisms/depth 20, sources 15, examples/tester relevance 10, audience 5. CP-QG01 all material outcomes require novice baseline, mental model, prerequisites, misconceptions, teaching artifact, observable application/transfer and authoritative references. Material gaps block regardless of score. Research is not lesson design/implementation, no bank or PP authoring, no reserved example leakage. Independent actual AR-06 reviews each returned research output before dependent CP-03.
+
+
+Independent CP01 final return confirmed: 36/36 curriculum fields; exact 66 Learn sources scan; Figure CSS scales only; identity/parent/sibling/VI fallback and Summary contracts inspected; exact original local Playbook bytes unavailable, durable actual returned packet independently reviewed. AR07 independently used GitHub connector, public exact archive/tree reads, Python/JS read-only; no source/remote writes, browser/PDF/CI or Hosted DB. No numeric score; no CP06 declaration. Model requested GPT-6.2 Sol Ultra; telemetry UNKNOWN, no fallback.
+
+### CP-02 R0 actual assignments
+
+Disjoint read-only knowledge scopes under one parent; no product/remote writes. Successfully launched distinct internal workers after gate PASS 2026-12-25 ICT with same pinned approved v1.0, exact current source `65188c566886d973a37857b3e89c6259819b3785`, verified CP01 handoff and CP02 rubric at `32f5143ff94b415e11468a3fb027ff31cccc228d`; actual model/effort UNKNOWN for all, GPT-6.2 Sol Ultra requested. Each uses AR-01 role, exact CP-02 graph scope, primary authoritative references and QL/CP-QG01; write only isolated local research evidence, no authored product or reserved-check leakage; independent AR-06 after actual returns. Peak observed active CP-02 children 3.
+- `F03-CP02-R0-AR01-A` / `f03_cp02_ar01_a` .01–.02 static testing, early feedback, six outcomes; return pending.
+- `F03-CP02-R0-AR01-B` / `f03_cp02_ar01_b` .03–.04 review requirements, process/roles, six outcomes; return pending.
+- `F03-CP02-R0-AR01-C` / `f03_cp02_ar01_c` .05–.06 review types, effective follow-up, five outcomes; return pending.
