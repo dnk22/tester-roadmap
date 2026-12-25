@@ -19,4 +19,12 @@ PO disposition: REQUEST CHANGES on reviewed head `a45cb1034e2aafed7d78c1cf2ae525
 
 ## Closure evidence
 
-Pending. Mít to append only actual independently verified evidence and disposition per finding, with exact candidate and linked receipts; no retrospective PASS or duplicate task. Existing Task Record is canonical for execution and audit evidence.
+**Independent scoped remediation verification — candidate `f1796e07f821625909babbf4645c8750f62d96a3`.** Exact AR06 and AR07 integrated nonauthor verdicts PASS for affected educational and technical scope; all five findings verified on exact candidate, PO final acceptance and exact new-head CI pending. See [Task Record](../tasks/active/F03-DEVELOPMENT.md) for actual assignment ledger and independent gate receipts. No previous evidence was treated as fresh acceptance.
+
+- P2 shared action spacing: actual before first 60px/peers44px, Starlight sibling margin16px; after same top all44px, option4px/Inspector8px; real N02 and Gallery covered, 96/96 combined geometry cases and 40 intentional wraps PASS.
+- P2 Inspector: exact original regions, both pair orders/alternate/invalid/third-selection/retry/reset, selected-only accessible associations, neutral default and closed native fallback; real .06 Workshop ten substrings and BM3 remains open.
+- P2 matrix: exact 20 cells, 5 row/5 column headers, all types visible desktop, 320/390 named local scroll and final cell reachable without document overflow.
+- P3 timeline and flow: exact independent wide design assets, 1343 compact/1344 wide, actual decoded selected asset, compact bytes unchanged, five-stage unresolved loop back to analysis. Existing scoped image dependency/static-target regression preserves fail-closed gates.
+- P3 ScenarioChoice: single-step Clear/Retry/available primary Confirm, real focus and multi-step/Inspector distinct actions retained. Six Summary and 64 questions/seven assessments unchanged; 14/14 PDF pages and 12/12 Quiz captures exact versus prior reviewed content.
+
+Exact [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/51805821271) failed only stale CP-QG10 receipt bindings after earlier gates passed; [artifact](https://github.com/dnk22/tester-roadmap/actions/runs/51805821271/artifacts/17856827820) digest d06de385a9ff8ba789763418c0a2f96f1b3917e4b613fc3a2440813cd8e1651e, Database CI 51805821284 passed. Scoped receipt replacements independently verified, final AR08 product/ER and exact green candidate CI pending. No merge/publication/Hosted or PROD mutation.
