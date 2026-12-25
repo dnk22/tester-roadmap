@@ -230,3 +230,9 @@ Actual separate AR03 workers launched 2026-12-25 ICT after CP03B B independent P
 - `F03-CP04-R0-AR03-B1` / `f03_cp04_ar03_b1` .04/.05 four files, actual start confirmed. 
 - `F03-CP04-R0-AR03-B2` / `f03_cp04_ar03_b2` .06 two files, actual launch returned.
 Independent expert review per actual artifact after producer return; CP05/06/07 and QP/PP remain gated.
+
+
+### CP-04 R0 A2 actual handoff and independent review
+
+- Actual AR03 A2 COMPLETED .03, teaching `requirements-review.teaching.md` 21,082B/136L SHA256 `5309e7e1b947fbbc6287abd2fb57acd565047ad5259ce2bfd32ba95bc142210f`; canonical Summary candidate `requirements-review.vi.md` 5,377B/55L `764923cba8fd1a2b480a94e89704d20c2d5f02e92c3ea078d3d58e39b2891661`. Actual L15–26 four overlap lenses, L28–74 six literal R0 clauses and neutral commit/scoped feedback paired one contradiction, L75 fallback/reset/ordinal, L77–96 observation vs conditional effect vs confirmed static defect, rule precedence/runtime unknown and six Recognize types; L97–119 self-draft evidence/conditional impact before exact bad/good contrast, L130–136 O1–3 source/probe alignment. 2 verified primary refs each CTFL and IREB Syllabus. Producer actual exact-source parseSummary/parseMarkdown exit0, 18 content nodes, 2 valid refs, metadata VI/v1, EN fallback and stale rejection; verified source and lock blobs against existing dependency tree; 6/6 literal matches, distinctive reserve scan zero, density heuristic. No actual MDX/registry/render/PDF/CI, no product/remote/hosted. Manual pinned route, Sol Ultra requested actual UNKNOWN. 
+- Actual distinct nonauthor `F03-CP04-R0-AR06-A2` / `f03_cp04_ar06_a2` launched after exact producer handoff, separate independent expert review of both files, three outcomes & rubric. Pending, no CP05 before verdict. Requested Sol Ultra actual UNKNOWN.
