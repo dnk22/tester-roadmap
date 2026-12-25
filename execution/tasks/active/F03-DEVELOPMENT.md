@@ -85,3 +85,9 @@ Disjoint read-only knowledge scopes under one parent; no product/remote writes. 
 - `F03-CP02-R0-AR01-A` / `f03_cp02_ar01_a` .01–.02 static testing, early feedback, six outcomes; return pending.
 - `F03-CP02-R0-AR01-B` / `f03_cp02_ar01_b` .03–.04 review requirements, process/roles, six outcomes; return pending.
 - `F03-CP02-R0-AR01-C` / `f03_cp02_ar01_c` .05–.06 review types, effective follow-up, five outcomes; return pending.
+
+
+### CP-02 R0 B return and independent review launch
+
+- Producer `F03-CP02-R0-AR01-B` returned COMPLETED, .03/.04 6/6 outcome handoffs. Actual research evidence 27,717 bytes, SHA-256 `1b971380e8fc79dcdb74f564e3ca19f328cb8fe21b3b204bf47d8f03c183ad37`; Mít mechanically rehashed exact artifact after return, matching. Primary sources CTFL v4.0.1 §§1.2.3,3.1,3.2.2–4, IREB CPRE FL v3.3.0 §§3.8,4.3–4.4,6.2–6.4, IREB Glossary, NASA Appendix C. R0 clause text, one linked R05/R06 contradiction, neutral actionable feedback, five tailored activities and six roles; specified simulated R1 decisions only; R02 and unspecified R03 genuinely open. No reserved teaching case use or product edits; requested 6.2 Sol Ultra, actual telemetry UNKNOWN, manual pinned GitHub route fallback due local unavailable exact commits. 
+- Actual distinct non-author `F03-CP02-R0-AR06-B` / `f03_cp02_ar06_b` launched after B return. Read-only exact research artifact and approved six outcomes, source/policy, CP-QG01 and pre-pinned rubric; independent piecewise scoring and actual evidence; pending verdict. Requested Sol Ultra, actual UNKNOWN.
