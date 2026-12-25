@@ -1,0 +1,227 @@
+---
+kind: "lesson"
+id: "foundation-f03-static-testing-fundamentals"
+slug: "static-testing-fundamentals"
+title: "Bản chất kiểm thử tĩnh"
+description: "Phân biệt đọc tài liệu, phân tích bằng công cụ và chạy phần mềm; chọn cách kiểm theo bằng chứng cần có."
+order: 1
+moduleId: "foundation-f03"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §3.1: phương pháp, đối tượng và giá trị của kiểm thử tĩnh"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-25"
+  - title: "NIST SSDF v1.1, PW.7–PW.8: phân tích mã và kiểm thử phần chạy được"
+    url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf"
+    provider: "NIST"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "optional"
+    verifiedAt: "2026-12-25"
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import Term from "../../../../../features/learning/Term.astro";
+import r04EvidenceLanes from "../../../../../assets/learning/foundation/f03/r04-evidence-lanes.vi.svg?url&no-inline";
+import registrationParameterAlignment from "../../../../../assets/learning/foundation/f03/registration-parameter-alignment.vi.svg?url&no-inline";
+
+Trong yêu cầu khôi phục mật khẩu, một từ nghe rất rõ khi đọc lướt có thể khiến hai người kiểm theo hai cách khác nhau: **“nhanh chóng”**. Tester có cần chờ đến lúc gửi được email mới chỉ ra vấn đề không?
+
+<LearningBlock id="f03-01-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Phân loại một hoạt động là rà soát, phân tích tĩnh hay kiểm thử động từ đối tượng được kiểm và bằng chứng thu được.
+- Chọn tài liệu hoặc phần mềm phù hợp với câu hỏi cần kiểm; chỉ ra một điểm không khớp khi hai bên mô tả cùng một giao diện.
+- Giải thích vì sao thấy dấu hiệu khó bảo trì và đo thời gian phản hồi thực tế cần hai loại bằng chứng khác nhau.
+
+</LearningBlock>
+
+## Cùng hỏi về thời gian, hai cách kiểm cho hai bằng chứng khác nhau
+
+Dự án A là tình huống giả lập về đăng nhập và khôi phục mật khẩu. Trong bản nháp yêu cầu **R0**, điều khoản **R04** ghi: “Khi yêu cầu khôi phục mật khẩu, người dùng nhận được email nhanh chóng.”
+
+Khi đọc câu này, bạn có thể hỏi: bắt đầu chờ từ lúc nào, kết thúc khi nào, chậm nhất là bao lâu? Không cần chạy ứng dụng để chỉ ra bản R0 chưa nói đủ ba điều đó. Nhưng đọc tài liệu không cho bạn biết email đã mất bao lâu để đến.
+
+<Figure
+  caption={
+    "Cùng quan tâm thời gian nhận thư, nhưng đọc yêu cầu và chạy chức năng không tạo ra cùng loại bằng chứng."
+  }
+  image={{
+    src: r04EvidenceLanes,
+    width: 480,
+    height: 342,
+    alt: "Làn tài liệu chỉ ra R04 thiếu mốc bắt đầu, kết thúc và giới hạn. Làn chạy minh họa ghi nhận thư xuất hiện sau 45 giây trong giả lập; R0 chưa có tiêu chí để kết luận đạt hay trượt về thời gian.",
+  }}
+/>
+
+Việc đọc và đối chiếu như ở làn trên là <Term term="Review" gloss="rà soát" locale="vi" />: người đọc kiểm tra một sản phẩm công việc như yêu cầu, bản thiết kế hay tài liệu kiểm thử. Rà soát là một cách của <Term term="Static Testing" gloss="kiểm thử tĩnh" locale="vi" />. Điểm chung của các cách kiểm tĩnh là không thực thi đối tượng đang được kiểm.
+
+Làn dưới là <Term term="Dynamic Testing" gloss="kiểm thử động" locale="vi" />: thực thi phần mềm để quan sát hành vi. Nếu quan sát khác với kỳ vọng có căn cứ, hãy ghi cả kỳ vọng, kết quả và điều kiện lúc chạy, rồi tìm nguyên nhân. Hành vi khác kỳ vọng chưa cho biết lỗi nằm ở đâu. Trong minh họa R04, **chưa thể gọi 45 giây là một sai lệch về thời gian** vì R0 không có tiêu chí để đối chiếu. Không có lượt đo thật trong ví dụ này.
+
+### Khi công cụ chạy, thứ gì đang được kiểm?
+
+Lấy **một bản xuất minh họa riêng**, A-copy, không phải bản R0 gốc. Quy tắc của bản xuất này: mỗi yêu cầu có một mã riêng. Công cụ đọc dữ liệu báo “ID R04 trùng, dòng 2 và 5”.
+
+| Dòng trong A-copy | Mã  | Nội dung rút gọn  |
+| ----------------- | --- | ----------------- |
+| 2                 | R04 | Yêu cầu khôi phục |
+| 5                 | R04 | Bản sao minh họa  |
+
+Công cụ **có chạy**, nhưng chỉ kiểm quy tắc trên dữ liệu có cấu trúc, không chạy chức năng khôi phục. Đây là <Term term="Static Analysis" gloss="phân tích tĩnh" locale="vi" />.
+
+Công cụ có thể giúp khoanh đúng chỗ cần xem; trước khi ghi lỗi, người kiểm mở đúng phiên bản bản xuất, kiểm tra hai dòng có phải hai bản ghi riêng và quy tắc duy nhất có áp dụng không. Nếu có, lỗi trùng mã được xác nhận trong **bản xuất đó**. Khi đủ căn cứ, bạn chỉ ra được lỗi ngay trên bản xuất mà không cần tái hiện trên ứng dụng. Cảnh báo này không nói R0 gốc có hai R04, cũng không nói tính năng khôi phục đã lỗi khi chạy.
+
+Mỗi tình huống chỉ kể lại một việc đã làm. Hãy chọn tên cho việc đó, không chọn cách bạn muốn làm tiếp. Sau khi xác nhận, đọc xem bằng chứng nào làm lựa chọn phù hợp hoặc không phù hợp.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "f03-01-evidence-classification",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Thử phân loại theo bằng chứng",
+      steps: [
+        {
+          id: "read-requirement",
+          prompt: "Đây là hoạt động nào?",
+          context:
+            "Một người đọc R04 trong R0, chỉ ra không biết lấy mốc nào để xét chữ “nhanh chóng”. Người đó chưa mở ứng dụng.",
+          options: [
+            {
+              id: "review",
+              label: "Rà soát",
+              feedback:
+                "Phù hợp. Người đó đọc câu chữ và chỉ ra tiêu chí còn thiếu. Ghi đúng bản R0 và điều khoản để hỏi lại.",
+            },
+            {
+              id: "static-analysis",
+              label: "Phân tích tĩnh",
+              feedback:
+                "Chưa đúng với việc vừa làm. Quy tắc trên dữ liệu có cấu trúc có thể bắt lỗi định dạng, nhưng ở đây một người đối chiếu ý nghĩa của yêu cầu.",
+            },
+            {
+              id: "dynamic-testing",
+              label: "Kiểm thử động",
+              feedback:
+                "Chưa đúng với việc vừa làm. Chưa thực thi chức năng khôi phục nên chưa có thời gian quan sát trên bản chạy.",
+            },
+          ],
+        },
+        {
+          id: "duplicate-work-item",
+          prompt: "Đây là hoạt động nào?",
+          context:
+            "Công cụ báo R04 ở dòng 2 và 5 của A-copy, theo quy tắc mỗi yêu cầu có mã riêng. Công cụ không dùng ứng dụng khôi phục.",
+          options: [
+            {
+              id: "review",
+              label: "Rà soát",
+              feedback:
+                "Một người có thể rà soát cảnh báo tiếp theo. Nhưng việc được mô tả là công cụ đối chiếu dữ liệu với quy tắc.",
+            },
+            {
+              id: "static-analysis",
+              label: "Phân tích tĩnh",
+              feedback:
+                "Phù hợp. Công cụ kiểm dữ liệu mà không thực thi chức năng khôi phục. Hãy xem hai dòng, phiên bản và phạm vi quy tắc trước khi xác nhận lỗi.",
+            },
+            {
+              id: "dynamic-testing",
+              label: "Kiểm thử động",
+              feedback:
+                "Công cụ báo trùng mã có chạy, nhưng chức năng khôi phục không chạy. Kết quả ở đây là cảnh báo trên dữ liệu, không phải hành vi phần mềm.",
+            },
+          ],
+        },
+        {
+          id: "observe-recovery",
+          prompt: "Đây là hoạt động nào?",
+          context:
+            "Trong một lượt giả lập, người kiểm gửi yêu cầu khôi phục trên bản chạy và thấy thư xuất hiện trong hộp thư mô phỏng sau 45 giây. R0 vẫn chỉ nói “nhanh chóng”.",
+          options: [
+            {
+              id: "review",
+              label: "Rà soát",
+              feedback:
+                "Đọc R04 có thể chỉ ra thiếu tiêu chí. Con số 45 giây trong tình huống này đến từ việc quan sát chức năng khi chạy, không phải từ việc đọc.",
+            },
+            {
+              id: "static-analysis",
+              label: "Phân tích tĩnh",
+              feedback:
+                "Không phải kết quả của một quy tắc kiểm dữ liệu hay mã nguồn. Đó là thời gian quan sát trong lượt chạy giả lập.",
+            },
+            {
+              id: "dynamic-testing",
+              label: "Kiểm thử động",
+              feedback:
+                "Phù hợp. Đã thực thi chức năng và quan sát một lượt. R0 chưa cho biết 45 giây là đạt hay trượt, và lượt minh họa không chỉ ra lỗi hay nguyên nhân.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+## Chọn thứ có thể đọc, kiểm theo quy tắc hoặc thực thi
+
+Trước khi chọn cách kiểm, hãy nhìn vào sản phẩm công việc đang có. Tài liệu người đọc hiểu được thì có thể rà soát. Một mô hình, đoạn mã hoặc văn bản có cấu trúc mà công cụ hiểu được thì có thể phân tích tĩnh theo quy tắc phù hợp. Một tài liệu có thể dùng cả hai cách: để một người kiểm ý nghĩa yêu cầu, và để công cụ kiểm mã trùng hoặc trường bắt buộc.
+
+Điều kiện còn lại là quyền thực hiện. Nếu bạn không đọc hiểu được một sản phẩm và cũng không được phép dùng công cụ để phân tích nó, nó không phù hợp với việc kiểm tĩnh đang xét. Hạn chế đó không có nghĩa mọi sản phẩm bên thứ ba đều không thể rà soát. Để kiểm động, cần đối tượng chạy được, điều kiện thực hiện và quyền sử dụng tương ứng.
+
+### Đối chiếu hai bên của một giao diện
+
+Ví dụ thiết kế riêng, không phải quy tắc mới của dự án A: một bản mô tả giao diện đăng ký ghi các dữ liệu mà màn hình sẽ gửi; bản mô tả dịch vụ đăng ký ghi các dữ liệu mà dịch vụ bắt buộc phải nhận. Trong ví dụ này, cả ba trường bên dịch vụ đều bắt buộc, không có mặc định. Đọc hai bản cùng lúc để xem từng trường dịch vụ cần có trường tương ứng ở bên gửi không.
+
+<Figure
+  caption={
+    "Đối chiếu dữ liệu gửi với dữ liệu bắt buộc phải nhận trong hai bản thiết kế."
+  }
+  image={{
+    src: registrationParameterAlignment,
+    width: 480,
+    height: 272,
+    alt: "Email và mật khẩu có mặt ở cả hai bên và ghép được. Dịch vụ còn bắt buộc ngôn ngữ ưu tiên, nhưng phía màn hình không gửi trường này.",
+  }}
+/>
+
+Đã thấy một điểm không khớp ngay trong thiết kế: bên nhận cần ba trường, bên gửi chỉ có hai. Bạn có thể ghi tên hai bản mô tả, trường thiếu và đề nghị người phụ trách làm chúng nhất quán. Chưa có kết quả chạy để nói ứng dụng sẽ báo mã lỗi nào hay người dùng sẽ thấy gì.
+
+### Những gì bạn có thể gặp khi kiểm tĩnh
+
+- **Yêu cầu, mục việc trong backlog, hợp đồng và tài liệu dự án.** Đọc để tìm yêu cầu thiếu, mâu thuẫn, mơ hồ, sai hoặc lặp. Chẳng hạn, một từ không có cách kiểm rõ ràng làm giảm tính kiểm thử được; một điều khoản mâu thuẫn làm giảm tính nhất quán.
+- **Thiết kế, kiến trúc và mô hình.** Đọc cách chia phần trong hệ thống hoặc cách sắp xếp dữ liệu để tìm cấu trúc khó hiểu hay kết nối không khớp. Khi đối chiếu một giao diện, có thể kiểm cả số lượng, kiểu và thứ tự trường nếu đó là điều hợp đồng giao diện yêu cầu.
+- **Mã nguồn.** Người đọc hoặc công cụ có thể phát hiện biến dùng khi chưa khai báo hay chưa có giá trị xác định, đoạn mã không thể đi tới, lặp hoặc quá phức tạp, chỗ không theo quy ước và một số vấn đề bảo mật nhận biết được từ mã. Có thể tự động hóa một số quy tắc trong <Term term="CI" gloss="tích hợp liên tục" locale="vi" />; danh sách cảnh báo không thay cho việc xem căn cứ của từng cảnh báo.
+- **Kế hoạch, ca kiểm thử và bản định hướng phiên kiểm thử (test charter).** Đọc để xem các lượt kiểm đã định có bám đúng yêu cầu chưa. Ví dụ, một điều kiện chấp nhận được duyệt nhưng không xuất hiện trong các lượt kiểm dự kiến là một khoảng trống có thể phát hiện bằng đối chiếu.
+
+Tùy câu hỏi, bằng chứng trên tài liệu có thể giúp đánh giá độ dễ đọc, đầy đủ, chính xác, khả năng kiểm được, tính nhất quán hoặc một phần an toàn bảo mật. Đối chiếu tài liệu với tiêu chí đã định là cách hỗ trợ <Term term="Verification" gloss="xác minh theo tiêu chí" locale="vi" />. Đọc lại yêu cầu với người hiểu nhu cầu để xem ý định đã được mô tả đúng chưa hỗ trợ <Term term="Validation" gloss="xác nhận đáp ứng nhu cầu" locale="vi" />. Cả hai việc trên đều chưa đo được hành vi của phần mềm.
+
+## Chọn cách kiểm theo điều muốn biết
+
+Kiểm tĩnh có thể chỉ ra lỗi trong tài liệu không chạy được, hoặc xem được một nhánh mã khó đi tới trong kiểm động. Kiểm động lại cho phép quan sát điều chỉ xuất hiện khi có phần mềm chạy. Hai cách bổ sung cho nhau vì **mỗi bằng chứng có một phạm vi**:
+
+| Điều muốn biết                                      | Bằng chứng phù hợp                                                                                                                             | Không thể kết luận chỉ từ bằng chứng đó                                                        |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Một lần sửa nhãn có dễ bỏ sót chỗ khác không?       | Đọc bản thiết kế và thấy cùng một quy tắc hiển thị được ghi ở ba nơi. Đây là dấu hiệu cần xem xét về khả năng bảo trì.                         | Chưa biết sửa thật mất bao nhiêu công; ba chỗ không tự động là ba lỗi.                         |
+| Chức năng khôi phục thực tế phản hồi trong bao lâu? | Chạy phần mềm với điều kiện rõ và ghi thời gian từ một mốc bắt đầu đến một mốc kết thúc. Lượt 45 giây ở trên chỉ minh họa kiểu bằng chứng này. | Một lượt không đại diện mọi điều kiện; muốn kết luận đạt thời gian còn cần tiêu chí có căn cứ. |
+
+Khi bàn giao một phát hiện, ghi cụ thể **đã kiểm gì, trên bản nào, thấy gì và chưa chứng minh được gì**. Một lần rà soát không có phát hiện hoặc một lần chạy không thấy sai khác không khẳng định sản phẩm không còn lỗi.
+
+<LearningBlock id="f03-01-takeaways" kind="takeaways" locale="vi" label="Nhớ để áp dụng">
+
+- Phân loại theo **đối tượng được thực thi**, không theo việc trong tay có công cụ hay không.
+- Câu chữ, cảnh báo theo quy tắc và quan sát lúc chạy trả lời các câu hỏi khác nhau. Giữ đúng đối tượng, phiên bản, điều kiện và giới hạn khi diễn giải bằng chứng.
+- Chọn cách kiểm theo đặc tính cần biết; nếu một loại bằng chứng không trả lời được câu hỏi, xác định bằng chứng khác cần bổ sung.
+
+</LearningBlock>
