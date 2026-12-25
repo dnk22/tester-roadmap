@@ -1,0 +1,287 @@
+---
+kind: "lesson"
+id: "foundation-f03-requirements-review"
+slug: "requirements-review"
+title: "Rà soát yêu cầu phần mềm"
+description: "Đọc đúng bản yêu cầu, chỉ ra chỗ thiếu căn cứ và viết nhận xét để người có trách nhiệm biết cần làm rõ điều gì."
+order: 3
+moduleId: "foundation-f03"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §3.1 và §3.2.2: phạm vi kiểm thử tĩnh, ví dụ lỗi tài liệu và phân tích các điểm bất thường khi rà soát."
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=33"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "IREB CPRE Foundation v3.3.0, §§3.8, 4.3–4.4: tiêu chí chất lượng yêu cầu, xử lý xung đột và xác nhận yêu cầu với bên liên quan."
+    url: "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29"
+    provider: "IREB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+
+Hai người cùng đọc một yêu cầu, nhưng mỗi người chuẩn bị một kết quả mong đợi khác nhau. Ngay cả khi chưa có phần mềm để chạy, bạn có thể đặt hai cách hiểu cạnh câu chữ gốc và chỉ ra điều cần làm rõ. Đó là việc của **requirements review (rà soát yêu cầu)**: đọc một phiên bản cụ thể, xem yêu cầu có đủ căn cứ để dùng hay chưa và gửi phản hồi mà người liên quan có thể trả lời.
+
+<LearningBlock kind="objectives" locale="vi" id="f03-03-objectives">
+
+- Chỉ ra cụm từ hoặc cặp điều khoản có vấn đề về độ rõ, độ đầy đủ, tính nhất quán hay khả năng kiểm chứng.
+- Giải thích kỳ vọng thiết kế hoặc kiểm thử nào có thể bị ảnh hưởng, không suy ra kết quả chạy.
+- Viết nhận xét trung tính, có vị trí, bằng chứng và câu hỏi cụ thể cho người có trách nhiệm làm rõ.
+
+</LearningBlock>
+
+## Đọc câu chữ trước khi kết luận
+
+Hãy bắt đầu bằng hai phần: **yêu cầu áp dụng trong điều kiện nào**, và **kết quả nào được mong đợi trong điều kiện đó**. Tiêu chí chấp nhận cho ta căn cứ để so kết quả mong đợi với điều có thể quan sát. Nếu căn cứ nằm trong một tài liệu khác, cần tìm đúng tài liệu và phiên bản được áp dụng, không điền phần thiếu bằng trí nhớ.
+
+<div class="lc-table-scroll" role="region" aria-label="Bốn câu hỏi khi rà soát yêu cầu" tabIndex="0">
+
+| Khi rà soát, hỏi…                                                                                        | Dấu hiệu nên xem thêm                                                  |
+| -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **Rõ:** Những người cần dùng yêu cầu có thể hiểu theo cùng một cách không?                               | Một từ có hai cách hiểu hợp lý.                                        |
+| **Đủ:** Đã có điều kiện, kết quả và tham chiếu cần thiết cho phạm vi này chưa?                           | Biết sự kiện nào xảy ra nhưng chưa biết hệ thống phải phản hồi ra sao. |
+| **Nhất quán:** Với cùng điều kiện áp dụng, các kết quả được yêu cầu có thể cùng đúng không?              | Hai điều khoản cho hai kỳ vọng không tương thích.                      |
+| **Kiểm chứng được:** Có thể dựa vào bằng chứng quan sát nào để quyết định yêu cầu có được đáp ứng không? | Yêu cầu có nêu kết quả, nhưng không cho biết thế nào là đạt.           |
+
+</div>
+
+Các câu hỏi này có thể cùng chỉ vào một chỗ. Một cụm từ vừa có thể mơ hồ, vừa bỏ sót tiêu chí khiến chưa thể kiểm chứng. Cũng không phải cứ có số mới kiểm được: một yêu cầu nói rõ **khi nào** và **nhãn nào phải hiện** đã cho ta dấu hiệu quan sát, dù không có ngưỡng số.
+
+### Tự rà soát bản R0 của Dự án A
+
+Dự án A là tình huống giả lập về đăng nhập, đăng ký và khôi phục mật khẩu. **R0** là bản nháp yêu cầu; **R01–R06** là mã điều khoản. Bạn chỉ có tài liệu, không có ứng dụng đang chạy. Hãy chỉ vào một đoạn hoặc cặp điều khoản: **điểm nào bạn cần hỏi trước khi dựa vào đó để triển khai hoặc kiểm thử?**
+
+<InteractiveBlock
+  definition={{
+    id: "f03-03-review-r0",
+    engineKey: "artifact-inspector",
+    engineVersion: 1,
+    config: {
+      title: "Rà soát bản R0",
+      steps: [
+        {
+          id: "review-r0",
+          mode: "inspect",
+          prompt:
+            "Điểm nào bạn cần hỏi trước khi dựa vào đó để triển khai hoặc kiểm thử?",
+          columns: [
+            {
+              id: "r0",
+              label: "Nguyên văn R0",
+              clauses: [
+                {
+                  id: "r01",
+                  label: "R01",
+                  text: "Người dùng có tài khoản đang hoạt động được đăng nhập bằng email và mật khẩu hợp lệ.",
+                  regions: [
+                    {
+                      id: "r01-account-active",
+                      label: "R01: “đang hoạt động”",
+                      excerpts: ["đang hoạt động"],
+                      feedback:
+                        "Đây là điều kiện của R01. Chỉ riêng cụm này chưa chứng minh thiếu một quy tắc hay giải quyết trường hợp tài khoản bị khóa. Nếu cần phân biệt các trạng thái, đối chiếu thêm điều khoản liên quan hoặc hỏi định nghĩa trạng thái đang dùng.",
+                    },
+                  ],
+                },
+                {
+                  id: "r02",
+                  label: "R02",
+                  text: "Khi đăng ký, mật khẩu phải đủ mạnh.",
+                  regions: [
+                    {
+                      id: "r02-registration",
+                      label: "R02: “Khi đăng ký”",
+                      excerpts: ["Khi đăng ký"],
+                      feedback:
+                        "Bạn đã xác định thời điểm áp dụng. Nếu cần biết mật khẩu nào được chấp nhận, hãy tìm phần mô tả tiêu chí ngay trong câu hoặc tài liệu được dẫn.",
+                    },
+                    {
+                      id: "r02-password-strength",
+                      label: "R02: “đủ mạnh”",
+                      excerpts: ["đủ mạnh"],
+                      feedback:
+                        "R0 không chỉ ra tiêu chí hoặc chính sách được dẫn để hiểu “đủ mạnh”. Hai người có thể kỳ vọng các điều kiện chấp nhận khác nhau. Hỏi người phụ trách: dùng quy tắc đã thống nhất nào, ở phiên bản nào? Nếu đã có tham chiếu đúng, hãy đối chiếu trước khi ghi nhận là thiếu.",
+                    },
+                  ],
+                },
+                {
+                  id: "r03",
+                  label: "R03",
+                  text: "Khi thông tin không hợp lệ, hệ thống hiển thị thông báo phù hợp.",
+                  regions: [
+                    {
+                      id: "r03-invalid-information",
+                      label: "R03: “thông tin không hợp lệ”",
+                      excerpts: ["thông tin không hợp lệ"],
+                      feedback:
+                        "Đây là phần điều kiện, nhưng R0 chưa nói những trường hợp nào thuộc phạm vi. Người đọc có thể chọn các tình huống khác nhau để chuẩn bị. Chẳng hạn, thiếu email có thuộc trường hợp này không? Hãy hỏi để xác định phạm vi; câu hỏi đó chưa nói hệ thống phải phản hồi thế nào.",
+                    },
+                    {
+                      id: "r03-notice",
+                      label: "R03: “thông báo phù hợp”",
+                      excerpts: ["thông báo phù hợp"],
+                      feedback:
+                        "Đây là phần kết quả, nhưng chưa biết người dùng cần thấy phản hồi nào theo từng trường hợp, hoặc thấy ở đâu nếu vị trí có ý nghĩa. Hỏi phản hồi quan sát được cần là gì cho một điều kiện cụ thể; từ câu chữ này không thể kết luận phần mềm không hiện thông báo.",
+                    },
+                  ],
+                },
+                {
+                  id: "r04",
+                  label: "R04",
+                  text: "Khi yêu cầu khôi phục mật khẩu, người dùng nhận được email nhanh chóng.",
+                  regions: [
+                    {
+                      id: "r04-recovery-request",
+                      label: "R04: “yêu cầu khôi phục mật khẩu”",
+                      excerpts: ["yêu cầu khôi phục mật khẩu"],
+                      feedback:
+                        "Bạn đã tìm ra sự kiện liên quan. Câu này chưa chỉ rõ thời điểm bắt đầu tính chờ; cũng cần tìm cụm nói về thời gian để biết còn thiếu tiêu chí nào.",
+                    },
+                    {
+                      id: "r04-fast",
+                      label: "R04: “nhanh chóng”",
+                      excerpts: ["nhanh chóng"],
+                      feedback:
+                        "R0 chưa cho biết bắt đầu tính từ lúc nào, dừng ở đâu và chờ tối đa bao lâu. Vì vậy, hai người có thể đặt kỳ vọng khác nhau về cùng một yêu cầu gửi thư. Hỏi người phụ trách xác nhận cả ba điểm; đây không phải bằng chứng email đã đến trễ.",
+                    },
+                  ],
+                },
+                {
+                  id: "r05",
+                  label: "R05",
+                  text: "Tài khoản bị khóa không được truy cập hệ thống.",
+                  regions: [
+                    {
+                      id: "r05-locked-account",
+                      label: "R05: “Tài khoản bị khóa”",
+                      excerpts: ["Tài khoản bị khóa"],
+                      feedback:
+                        "Câu này cấm tài khoản bị khóa truy cập. Bạn có một vế; muốn xác nhận mâu thuẫn, hãy tìm điều khoản khác cùng áp dụng khi tài khoản bị khóa và so hai kết quả.",
+                    },
+                  ],
+                },
+                {
+                  id: "r06",
+                  label: "R06",
+                  text: "Người dùng nhập đúng thông tin đăng nhập luôn được chuyển đến trang Tổng quan.",
+                  regions: [
+                    {
+                      id: "r06-always-redirect",
+                      label: "R06: “luôn được chuyển”",
+                      excerpts: ["luôn được chuyển"],
+                      feedback:
+                        "Câu này nói “luôn” chuyển đến Tổng quan nếu nhập đúng thông tin. Bạn có một vế; muốn xác nhận mâu thuẫn, hãy tìm ràng buộc về trạng thái tài khoản cùng áp dụng.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          pairs: [
+            {
+              selections: ["r03-invalid-information", "r03-notice"],
+              label: "Đối chiếu R03: điều kiện và kết quả",
+              feedback:
+                "Bạn đã khoanh cả điều kiện và kết quả. Làm rõ một vế chưa giải quyết vế còn lại: biết trường hợp nào xảy ra vẫn chưa biết phản hồi cần thấy. Hỏi theo cặp: với tình huống cụ thể này, người dùng cần thấy phản hồi gì?",
+            },
+            {
+              selections: ["r05-locked-account", "r06-always-redirect"],
+              label: "Đối chiếu R05 và R06",
+              feedback:
+                "Cùng một trường hợp: tài khoản bị khóa và thông tin đăng nhập đúng. R05 cấm truy cập; R06 lại yêu cầu luôn chuyển đến Tổng quan. Hai kỳ vọng không thể cùng được dùng làm kết quả mong đợi cho trường hợp này. R01 nêu điều kiện “đang hoạt động”, nhưng không cho biết điều khoản nào được ưu tiên khi R05 và R06 xung đột.\n\nNếu hai người dùng hai vế khác nhau, họ có thể chuẩn bị cách xử lý và kỳ vọng kiểm thử khác nhau. Điều đã xác nhận là mâu thuẫn trong tài liệu R0, không phải hành vi phần mềm. Hãy hỏi người có trách nhiệm quyết định nghiệp vụ: với tài khoản bị khóa nhưng nhập đúng thông tin, kết quả được yêu cầu là gì?",
+              comparison: {
+                label: "1 mâu thuẫn của R0",
+                condition: "Tài khoản bị khóa + thông tin đăng nhập đúng",
+                branches: [
+                  {
+                    label: "R05",
+                    outcome: "Không truy cập",
+                  },
+                  {
+                    label: "R06",
+                    outcome: "Luôn đến Tổng quan",
+                  },
+                ],
+              },
+            },
+          ],
+          unrelatedFeedback:
+            "Muốn kết luận hai điều khoản mâu thuẫn, hãy chỉ ra điều kiện mà cả hai cùng áp dụng và hai kỳ vọng không thể cùng đúng. Nếu bạn thấy một điểm khác, ghi nguyên văn, nêu lý do và cho biết còn cần đối chiếu gì.",
+        },
+      ],
+    },
+  }}
+  locale="vi"
+/>
+
+### Từ chỗ đáng hỏi đến lỗi có căn cứ
+
+Một **anomaly (điểm bất thường)** là điều đáng xem xét, chưa chắc là lỗi. Chẳng hạn, gặp cụm từ có vẻ mơ hồ, bạn cần tìm xem đã có định nghĩa hoặc tiêu chí được dẫn chưa. Có định nghĩa phù hợp thì nghi vấn có thể được giải đáp; không có thì hãy ghi phần thiếu, đừng tự đoán.
+
+Xem lại cách ta đi từ câu chữ đến kết luận về cặp trong R0:
+
+1. **Quan sát:** ghi đoạn nào nói gì và điều kiện nào cùng áp dụng. Đây là bằng chứng có thể chỉ lại trên bản đang đọc.
+2. **Vấn đề nghi ngờ hoặc hệ quả có thể:** nói ai có thể dựa vào những cách hiểu khác nhau và điều gì khi đó chưa thể thống nhất. Đây là dự đoán có điều kiện, không phải điều đã xảy ra.
+3. **Lỗi tài liệu đã xác nhận:** chỉ kết luận khi có căn cứ đủ rõ. Với cặp đã đối chiếu, hai kỳ vọng không tương thích ngay trong R0; việc cần chốt tiếp là quy tắc áp dụng. Không cần chạy phần mềm để thấy mâu thuẫn này, và chưa biết bản chạy xử lý ra sao.
+
+So với một cặp khác: “mở bản nháp khi người biên tập **đang soạn**” và “mở bản đã gửi khi người nhận **xem thư đã nhận**”. Hai kết quả khác nhau, nhưng câu chữ mô tả hai việc khác nhau. Nếu chưa chỉ được một trường hợp mà cả hai quy tắc cùng áp dụng, chưa có căn cứ gọi đó là mâu thuẫn.
+
+Khi gặp điểm khác ngoài các ví dụ, quay lại bằng chứng:
+
+- **Mơ hồ hoặc bỏ sót:** nhiều cách hiểu hợp lý, hay thiếu thông tin thật sự cần trong phạm vi đang xét. Một câu dài vẫn có thể thiếu điều quyết định.
+- **Mâu thuẫn hoặc chưa kiểm chứng được:** đối chiếu điều kiện trước khi so kết quả; nếu chưa có dấu hiệu quan sát hoặc tiêu chí quyết định, nói rõ cần bổ sung gì. Một điểm có thể thuộc nhiều nhóm.
+- **Sai thông tin hoặc trùng lặp:** nếu yêu cầu dùng nhãn “Gửi bản nháp” trong khi từ điển giao diện đã duyệt cho cùng nút ghi “Lưu bản nháp”, hãy dẫn đúng nguồn và phiên bản để đối chiếu. Nếu cùng quy tắc bị chép ở hai chỗ độc lập, hai bản có thể lệch khi sửa; một dòng dẫn lại quy tắc để người đọc tìm thấy nó không tự động là trùng lặp có vấn đề.
+
+Các nhận xét mẫu về R0 chỉ minh họa cách tìm bằng chứng. Một phát hiện khác vẫn đáng xem nếu bạn chỉ được câu chữ, căn cứ và điều cần giải quyết.
+
+### Viết để người nhận biết phải trả lời gì
+
+Trước khi xem mẫu, hãy tự ghi một nhận xét ngắn về **R0/R04** trên giấy hoặc tự nói thành câu. Người nhận sẽ tìm đoạn đó ở đâu? **Chi tiết quan sát được nào còn thiếu, và nếu chưa làm rõ thì việc gì có thể bị ảnh hưởng?** Bạn cần người nào xác nhận điều gì? Chưa cần tìm cách sửa câu yêu cầu hay tự chốt quy tắc.
+
+<details>
+<summary>Xem đối chiếu hai cách ghi</summary>
+
+<ConceptGrid>
+<ConceptCard title="Đoán chính sách" variant="compact">
+
+> R04 sai, email phải đến trong 5 giây.
+
+Chỉ có mã điều khoản, chưa nói đang đọc bản nào hay thiếu gì trong câu. Con số được đưa vào như thể là quy tắc đã chốt, nên nhận xét cũng chưa có căn cứ để gọi điều gì là “sai”.
+
+</ConceptCard>
+
+<ConceptCard title="Hỏi để làm rõ" variant="compact">
+
+Trong ví dụ, BA là người phân tích nghiệp vụ và PO là người phụ trách sản phẩm.
+
+> R0/R04: ‘nhanh chóng’ chưa xác định mốc bắt đầu, kết thúc và thời gian tối đa; chưa thể kết luận đạt hay không. Đề nghị BA/PO xác nhận các mốc và giới hạn.
+
+- **Vị trí và quan sát:** người nhận tìm được R04 trên R0, thấy đúng cụm và các tiêu chí đang thiếu.
+- **Tác động:** “chưa thể kết luận đạt hay không” nói về thiếu căn cứ đánh giá thời gian theo R0, không phải đã chạy rồi thấy lỗi.
+- **Câu hỏi và người nhận:** cần xác nhận cách đo và giới hạn. BA/PO là ví dụ bên tiếp nhận, làm rõ phân tích nghiệp vụ hoặc quyết định phạm vi trong nhóm mô phỏng. Ở dự án khác, tìm người có trách nhiệm xác nhận yêu cầu. Tester chỉ ra hệ quả và đặt câu hỏi, không tự đặt chính sách.
+
+</ConceptCard>
+</ConceptGrid>
+
+</details>
+
+Không cần viết giống từng chữ. Khi nhận xét dùng hai điều khoản, ghi cả hai mã và điều kiện chung; người nhận cần thấy vì sao phải xem chúng cùng nhau. Một lời góp ý hữu ích cho phép người khác **tìm lại bằng chứng, hiểu vì sao cần làm rõ, và biết câu hỏi nào cần trả lời**.
+
+<LearningBlock kind="takeaways" locale="vi" id="f03-03-takeaways">
+
+- Dùng các câu hỏi rõ, đủ, nhất quán và kiểm chứng được để đọc đúng phiên bản và tìm chỗ có căn cứ, không ép mỗi điểm vào đúng một nhóm.
+- Tách câu chữ quan sát được, tác động có thể và lỗi tài liệu có bằng chứng. Đừng suy từ đó ra quy tắc đã chọn, nguyên nhân hay kết quả phần mềm.
+- Ghi mã và phiên bản, nêu chi tiết quan sát cùng tác động, rồi hỏi điều cụ thể với đúng người. Không lấy kết luận của mình thay cho quyết định còn thiếu.
+
+</LearningBlock>

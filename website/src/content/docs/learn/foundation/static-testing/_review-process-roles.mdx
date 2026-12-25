@@ -1,0 +1,273 @@
+---
+kind: "lesson"
+id: "foundation-f03-review-process-roles"
+slug: "review-process-roles"
+title: "Quy trình và vai trò trong Review"
+description: "Theo dấu một mâu thuẫn từ phạm vi rà soát đến bản sửa, rồi chọn việc tiếp theo từ bằng chứng đang có."
+order: 4
+moduleId: "foundation-f03"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §§3.2.2–3.2.3: mô hình hoạt động chung và các vai trò trong review."
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "IREB CPRE Foundation Level Syllabus v3.3.0, §§4.3–4.4: làm rõ xung đột và kiểm tra lại yêu cầu theo bối cảnh; không phải nguồn phân vai CTFL."
+    url: "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=34"
+    provider: "IREB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import reviewProcessEvidenceFlow from "../../../../../assets/learning/foundation/f03/review-process-evidence-flow.svg?url&no-inline";
+
+<LearningBlock kind="objectives" locale="vi" id="f03-04-objectives">
+
+- Giải thích đầu vào, đầu ra và đường đi của một phát hiện qua năm hoạt động rà soát.
+- Phân biệt sáu vai trò, nhất là người tổ chức, điều phối, ghi biên bản và người có quyền quyết định nghiệp vụ.
+- Nhìn vào bằng chứng đang có để chọn việc tiếp theo khi còn thiếu quyết định, bản sửa hoặc xác minh.
+
+</LearningBlock>
+
+Hai người đọc cùng một yêu cầu về đăng nhập. Một người thấy tài khoản bị khóa không được truy cập; người kia thấy cứ nhập đúng thông tin thì phải vào Tổng quan. Nhóm đã chỉ ra mâu thuẫn. Nhưng nếu cuối buổi chỉ ghi “đã trao đổi”, tác giả vẫn chưa biết phải sửa theo hướng nào, và người rà soát cũng chưa có gì để đối chiếu.
+
+Đó là tình huống của **Project A**, một tài liệu yêu cầu giả lập, không phải ứng dụng đã chạy. **R0** là phiên bản ban đầu; **R05** và **R06** là mã điều khoản:
+
+> R05: Tài khoản bị khóa không được truy cập hệ thống.
+>
+> R06: Người dùng nhập đúng thông tin đăng nhập luôn được chuyển đến trang Tổng quan.
+
+Đọc hai câu với cùng điều kiện: **tài khoản bị khóa, thông tin đăng nhập đúng**. R05 cấm truy cập, còn R06 vẫn yêu cầu chuyển trang. Đây là một mâu thuẫn trong tài liệu, gắn với cả hai điều khoản; chưa biết hệ thống thực tế xử lý ra sao. Mục tiêu của bài này là theo dấu xem nhóm xử lý mâu thuẫn ấy bằng những việc và bằng chứng nào.
+
+## Từ phạm vi đến bản sửa có thể kiểm lại
+
+**Review (rà soát)** là xem xét một sản phẩm công việc, chẳng hạn đặc tả yêu cầu, để nhận ra vấn đề và giúp cải thiện nó. Với R05/R06, điều quan trọng không phải lịch họp, mà là **đầu ra đủ để người kế tiếp làm việc**. Nhìn đường đi trong hình, đặc biệt là nhánh quay lại phân tích: câu hỏi chưa có người xác nhận không tự trở thành quyết định.
+
+<Figure
+  caption="Đọc theo mũi tên để thấy mỗi chặng bàn giao gì và khi nào phải quay lại phân tích."
+  image={{
+    src: reviewProcessEvidenceFlow,
+    width: 480,
+    height: 744,
+    alt: "Luồng từ lập kế hoạch, khởi động và rà soát cá nhân tới trao đổi, phân tích cặp R05/R06. Nếu chưa có quyết định, hỏi người có thẩm quyền rồi quay lại phân tích khi có trả lời. Đã chốt hướng thì giao sửa, đối chiếu bản sửa và báo cáo.",
+  }}
+/>
+
+### Chuẩn bị đúng việc, đúng bản
+
+**Lập kế hoạch** trả lời “xem tài liệu nào, để biết điều gì và đến đâu thì xong”. Với R0, nhóm chọn kiểm tra tính nhất quán của các điều khoản về khóa tài khoản, lấy những mục liên quan làm phạm vi. Kế hoạch ghi căn cứ hoặc chuẩn áp dụng, tiêu chí kết thúc, công sức/thời gian và người cần tham gia. Ví dụ, nhóm có thể yêu cầu đối chiếu cả hai điều khoản liên quan và ghi rõ kết quả hoặc điểm còn mở; đó là tiêu chí rà soát, không phải chính sách đăng nhập mới.
+
+**Khởi động** biến kế hoạch thành việc có thể làm. Người được phân công cần đọc được đúng R0, biết điều kiện cần xem và biết ghi nhận ở đâu. Nếu gửi đường dẫn mà một người vẫn mở bản cũ, nhóm chưa có đầu vào chung. Khi quyền truy cập, phiên bản và trách nhiệm đã rõ, họ mới có thể mang các ghi nhận so sánh được về cùng một chỗ.
+
+### Từ ghi nhận đến quyết định
+
+**Rà soát cá nhân** là lúc mỗi người tự xem tư liệu đã giao. Người rà soát có thể dùng danh sách kiểm tra, chẳng hạn hỏi hai câu có cùng điều kiện nhưng yêu cầu hai kết quả khác nhau không; hoặc đọc theo tình huống như “bị khóa nhưng nhập đúng”. Kết quả ở đây là vị trí, điểm bất thường, câu hỏi hoặc đề xuất, đủ cụ thể để người khác đọc lại. Một điểm bất thường chưa mặc nhiên là lỗi: có thể đang đọc sai phiên bản hoặc thiếu ngữ cảnh. Riêng ở R0, đặt hai câu nguyên văn dưới cùng điều kiện là đủ căn cứ chỉ ra mâu thuẫn của tài liệu.
+
+**Trao đổi và phân tích** dùng những ghi nhận đó để thống nhất phát hiện nào trùng, phát hiện nào có căn cứ và còn thiếu quyết định gì. Người ghi biên bản giữ R05 và R06 trong **một** mục để không mất quan hệ. Nhóm đánh giá chất lượng phần tài liệu đã xem, ghi tình trạng, người phụ trách, việc cần làm và điểm phải theo dõi.
+
+> Hướng đã ghi cho R05/R06: tài khoản bị khóa không được truy cập dù thông tin đúng; chỉ tài khoản đang hoạt động với thông tin đúng mới chuyển đến Tổng quan.
+
+Đây là kết quả trao đổi giả lập với đầu mối phân tích nghiệp vụ hoặc đại diện sản phẩm (BA/PO), không phải kết quả chạy. Nếu chưa có hướng được xác nhận, nhóm giữ câu hỏi mở và mang câu trả lời trở lại bước phân tích.
+
+### Từ quyết định đến kết quả rà soát
+
+**Sửa và báo cáo** bắt đầu với hướng xử lý đã chốt cho phần có thể sửa. Tác giả cập nhật cả hai điều khoản và báo phiên bản. Nhóm ghi nhận lỗi tài liệu đã xác nhận, theo dõi việc sửa, rồi người được giao kiểm lại lấy đúng bản sửa và đối chiếu **cả cặp** với hướng đã ghi, dưới cùng điều kiện khóa và nhập đúng. Nếu chỉ nhìn bản sửa R05, chưa biết R06 còn nói “luôn” hay không.
+
+Khi bằng chứng khớp, báo cáo nêu phần tài liệu nào đã kiểm và tiêu chí kết thúc nào đã đáp ứng; câu hỏi chưa xử lý vẫn được ghi riêng. Việc đạt tiêu chí có thể cho phép chấp nhận sản phẩm công việc trong phạm vi rà soát, không phải phát hành phần mềm. Một kết quả như “mâu thuẫn R05/R06 đã được xác minh trên bản sửa” cần có lần đối chiếu thật trên tài liệu. Nó không xác nhận ứng dụng đã tuân thủ, không nghiệm thu toàn bộ đặc tả và không cho phép phát hành.
+
+### Điều chỉnh theo phần tài liệu đang xem
+
+Năm hoạt động là **mô hình chung**, không phải năm cuộc họp bắt buộc. Có phần được thực hiện qua ghi nhận bằng văn bản. Tài liệu lớn có thể chia thành nhiều phần để xem, nhưng nên giữ các điều khoản phụ thuộc như R05/R06 trong cùng phần đối chiếu. Mức chuẩn bị và cách ghi lại phụ thuộc mục tiêu, rủi ro và phương pháp rà soát.
+
+## Ai làm gì với cùng một phát hiện?
+
+Đừng phân vai theo người đang nói. Hãy nhìn **việc cần làm** và **đầu ra cần có**. Người phụ trách review lo cách tổ chức cả đợt; điều phối viên giúp buổi trao đổi có ích nếu có họp. Tương tự, người rà soát tìm và giải thích vật chứng, còn người ghi biên bản giữ được dấu vết về điều nhóm đã chốt. Một người có thể kiêm các vai được phép; số vai không phải số người bắt buộc.
+
+Đối chiếu từng cột; có thể cuộn ngang trong bảng nếu cần.
+
+<div class="lc-table-scroll" role="region" aria-label="Sáu vai trò trong rà soát" tabIndex="0">
+
+| Vai trò                                | Trách nhiệm chính                                                               | Dấu vết trong Project A                                 |
+| -------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Quản lý (manager)                      | Chọn phần việc cần rà soát, cấp người và thời gian.                             | Dành nguồn lực cho phạm vi R0.                          |
+| Tác giả (author)                       | Tạo và sửa sản phẩm công việc.                                                  | Cập nhật cả R05/R06 theo hướng đã ghi.                  |
+| Người phụ trách review (review leader) | Chịu trách nhiệm tổ chức chung: khi nào, ở đâu hoặc bằng cách nào, ai tham gia. | Thu xếp đợt rà soát để người cần thiết có thể tham gia. |
+| Điều phối viên (moderator/facilitator) | Giúp buổi trao đổi an toàn và hiệu quả, điều hòa bất đồng khi cần.              | Đưa hai cách đọc về cùng điều kiện khóa và nhập đúng.   |
+| Người rà soát (reviewer)               | Xem xét nội dung, nêu bằng chứng; kiểm lại khi được giao.                       | Chỉ đúng hai câu gây mâu thuẫn.                         |
+| Người ghi biên bản (scribe/recorder)   | Gom ghi nhận, ghi các quyết định và hành động.                                  | Ghi một mục với cả R05 và R06, cùng người phụ trách.    |
+
+</div>
+
+Trong ví dụ, **BA/PO** là đầu mối phân tích nghiệp vụ hoặc đại diện sản phẩm được trao đổi để xác nhận hướng xử lý. Thẩm quyền đến từ trách nhiệm được giao trong dự án, không tự có vì một người điều phối, viết câu yêu cầu hay ghi biên bản. Người ghi có thể lưu hướng đã chốt, nhưng không nhờ việc ghi mà trở thành người chốt.
+
+## Chọn việc cần bàn giao
+
+Cùng một phát hiện R05/R06, nhóm có thể dừng ở những chỗ khác nhau. Hãy xem mỗi lần nhóm đã có vật chứng gì, rồi chọn một việc tiếp theo. Bạn sẽ nhận phản hồi sau khi xác nhận lựa chọn.
+
+<InteractiveBlock
+  definition={{
+    id: "f03-04-review-handoff",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Bàn giao phát hiện R05/R06",
+      steps: [
+        {
+          id: "record-evidence",
+          context: "Người rà soát đã nêu hai câu R05/R06.",
+          prompt:
+            "Ai chịu trách nhiệm gom chúng vào biên bản và ghi hành động đã thống nhất?",
+          options: [
+            {
+              id: "scribe",
+              label: "Người ghi biên bản",
+              feedback:
+                "Đúng việc cần bàn giao: lưu cả hai mã trong một mục và ghi quyết định hoặc hành động đã được nhóm thống nhất. Ghi lại không đồng nghĩa quyết định nghiệp vụ.",
+            },
+            {
+              id: "reviewer",
+              label: "Người rà soát",
+              feedback:
+                "Người này đưa vị trí và lý do hai câu mâu thuẫn. Để giữ dấu vết của cuộc trao đổi, cần người đảm nhận vai ghi biên bản.",
+            },
+            {
+              id: "facilitator",
+              label: "Điều phối viên",
+              feedback:
+                "Điều phối viên giúp nhóm xét cùng điều kiện và lắng nghe các cách đọc. Việc gom ghi nhận và ghi hành động thuộc vai ghi biên bản.",
+            },
+            {
+              id: "review-leader",
+              label: "Người phụ trách review",
+              feedback:
+                "Vai này thu xếp đợt rà soát và người tham gia; không mặc nhiên ghi biên bản thay người được phân công.",
+            },
+            {
+              id: "business-owner",
+              label: "Người có thẩm quyền nghiệp vụ",
+              feedback:
+                "Người này có thể xác nhận hướng xử lý, nhưng việc chốt hướng khác việc lưu dấu vết đã thảo luận.",
+            },
+          ],
+        },
+        {
+          id: "decision-open",
+          context:
+            "Hai điều khoản và điều kiện chung đã được ghi. Buổi trao đổi kết thúc mà người có thẩm quyền chưa chốt cách xử lý.",
+          prompt: "Tiếp theo làm gì?",
+          options: [
+            {
+              id: "refer-both-clauses",
+              label: "Giữ mở, chuyển cả hai câu để hỏi người có thẩm quyền",
+              feedback:
+                "Có đủ căn cứ về mâu thuẫn, chưa có căn cứ chọn hướng sửa. Ghi người theo dõi và quay lại phân tích khi có trả lời.",
+            },
+            {
+              id: "assume-fix",
+              label: "Yêu cầu tác giả sửa theo cách mình hiểu",
+              feedback:
+                "Câu chữ có thể đổi nhưng chưa biết có phản ánh đúng nghiệp vụ. Cần làm rõ hướng trước khi giao sửa.",
+            },
+            {
+              id: "close-at-meeting",
+              label: "Đóng vì cuộc họp đã kết thúc",
+              feedback:
+                "Kết thúc trao đổi chỉ là mốc thời gian, không bổ sung quyết định còn thiếu.",
+            },
+            {
+              id: "run-for-policy",
+              label: "Chạy phần mềm để chọn chính sách",
+              feedback:
+                "Chạy có thể cho biết hệ thống hiện làm gì; không quyết định hệ thống nên làm gì. Bước còn thiếu là xác nhận nghiệp vụ.",
+            },
+          ],
+        },
+        {
+          id: "awaiting-revision",
+          context:
+            "Hướng đã ghi là khóa thì không truy cập dù nhập đúng; chỉ tài khoản hoạt động với thông tin đúng mới chuyển trang. Tài liệu đang đọc vẫn là R0.",
+          prompt: "Tiếp theo làm gì?",
+          options: [
+            {
+              id: "track-both-clauses",
+              label: "Theo dõi tác giả sửa cả cặp và báo phiên bản",
+              feedback:
+                "Đã có căn cứ để sửa, nhưng chưa có văn bản mới để kiểm. Giao sửa cả hai câu và ghi phiên bản cần đọc lại.",
+            },
+            {
+              id: "mark-verified",
+              label: "Đánh dấu đã xác minh",
+              feedback:
+                "Bạn có quyết định, chưa có vật chứng cho việc sửa. Cần đợi bản sửa rồi mới đối chiếu.",
+            },
+            {
+              id: "only-r05",
+              label: "Chỉ sửa R05",
+              feedback:
+                "R06 vẫn có thể còn nói “luôn” chuyển trang. Đây là một mâu thuẫn liên kết hai câu, không thể kết luận từ một câu.",
+            },
+            {
+              id: "ask-again",
+              label: "Hỏi lại nghiệp vụ ngay",
+              feedback:
+                "Hướng cho trường hợp này đã được ghi. Chỉ cần hỏi lại nếu xuất hiện điểm chưa chốt; việc thiếu lúc này là bản sửa.",
+            },
+          ],
+        },
+        {
+          id: "reported-not-verified",
+          context:
+            "Tác giả báo đã sửa cả hai điều khoản nhưng người rà soát chưa đọc đúng bản được báo.",
+          prompt: "Tiếp theo làm gì?",
+          options: [
+            {
+              id: "inspect-both",
+              label: "Lấy đúng phiên bản và đối chiếu cả hai câu",
+              feedback:
+                "So hai câu với cùng điều kiện và hướng đã ghi. Khớp thì báo kết quả trong phạm vi tài liệu; nếu lệch, chỉ rõ phần cần sửa tiếp.",
+            },
+            {
+              id: "accept-report",
+              label: "Xác minh theo lời báo",
+              feedback:
+                "Lời báo cho biết tác giả nói đã sửa, không cho thấy câu chữ đã khớp. Giữ trạng thái chờ đối chiếu.",
+            },
+            {
+              id: "claim-software-defect",
+              label: "Chuyển kết luận thành lỗi phần mềm",
+              feedback:
+                "Bằng chứng đang được xem là tài liệu, không phải một lượt chạy. Không suy ra ứng dụng hoạt động ra sao.",
+            },
+            {
+              id: "split-finding",
+              label: "Tách thành hai phát hiện vì có hai mã",
+              feedback:
+                "Hai mã cho phép người khác tìm đúng chỗ; chúng vẫn thuộc cùng một mâu thuẫn. Lưu cặp và kiểm cả hai.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+  locale="vi"
+/>
+
+Nếu một công việc vừa được báo xong, hãy hỏi thêm: **mình đã thấy đầu ra mới hay chỉ nghe báo?** Câu hỏi này giữ cho bản ghi nói đúng điều đã biết. Ở bài sau, tài liệu vẫn có thể là R0, nhưng kiểu rà soát thay đổi khi mục tiêu của nhóm thay đổi.
+
+<LearningBlock kind="takeaways" locale="vi" id="f03-04-takeaways">
+
+- Lập kế hoạch và khởi động tạo phạm vi, căn cứ và đầu vào chung; rà soát cá nhân tạo vật chứng; phân tích làm rõ tình trạng, quyết định và người chịu trách nhiệm; sửa rồi kiểm lại cung cấp căn cứ để báo cáo.
+- Phân vai theo việc thực tế. Người thu xếp, người dẫn trao đổi, người tìm bằng chứng, người ghi và người sửa có việc khác nhau; không ai mặc nhiên có quyền quyết định nghiệp vụ vì một vai review.
+- Để chọn bước tiếp theo, chỉ ra thứ còn thiếu: quyết định, bản sửa hay kết quả đối chiếu. Hết buổi trao đổi không thay cho bất kỳ thứ nào trong ba thứ đó.
+
+</LearningBlock>

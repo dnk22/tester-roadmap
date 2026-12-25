@@ -1,0 +1,338 @@
+---
+kind: "lesson"
+id: "foundation-f03-review-types"
+slug: "review-types"
+title: "Các loại Review"
+description: "So sánh bốn loại rà soát và chọn cách làm theo mục tiêu, người tham gia, mức chính thức cùng dấu vết cần giữ."
+order: 5
+moduleId: "foundation-f03"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §3.2.4: các loại review"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=36"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-25"
+  - title: "IREB CPRE Foundation Level Syllabus v3.3.0, §4.4: kiểm tra yêu cầu theo bối cảnh"
+    url: "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=35"
+    provider: "IREB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-25"
+---
+
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+export const interaction = {
+  id: "f03-05-review-types",
+  engineKey: "scenario-choice",
+  engineVersion: 1,
+  config: {
+    title: "Một tài liệu, nhiều mục đích",
+    steps: [
+      {
+        id: "r03-wording",
+        prompt: "Cách nào đủ để xem câu chữ R03?",
+        context:
+          "Một đồng nghiệp xem thay đổi nhỏ về diễn đạt có dễ đọc hơn không. Việc này không yêu cầu hồ sơ chính thức và không chốt điều kiện hay thông báo chưa rõ trong R03.",
+        options: [
+          {
+            id: "informal-review",
+            label: "Informal review",
+            feedback:
+              "Một nhận xét ngắn gắn với R03 đủ cho việc xem cách viết. Câu dễ đọc hơn không có nghĩa đã biết khi nào cần hiện thông báo nào.",
+          },
+          {
+            id: "walkthrough",
+            label: "Walkthrough",
+            feedback:
+              "Có ích nếu nhiều người cần nghe tác giả giải thích và thống nhất cách hiểu. Hiện tại chỉ cần góp ý câu chữ; không cần tổ chức thêm cho mục tiêu này.",
+          },
+          {
+            id: "technical-review",
+            label: "Technical review",
+            feedback:
+              "Hiện không có quyết định kỹ thuật cần chốt. Đủ người có chuyên môn không tự làm rõ yêu cầu nghiệp vụ còn thiếu.",
+          },
+          {
+            id: "inspection",
+            label: "Inspection",
+            feedback:
+              "Ghi dấu vết chặt có thể cần ở phạm vi hoặc rủi ro khác. Việc nhỏ này chưa có yêu cầu đủ quy trình và hồ sơ.",
+          },
+        ],
+      },
+      {
+        id: "r0-shared-understanding",
+        prompt: "Cách nào giúp nhóm cùng hiểu bản R0?",
+        context:
+          "Một vài người chưa hiểu phạm vi tài khoản hoạt động ở R01 và quan hệ giữa R05 với R06. Tác giả sẵn sàng dẫn nhóm qua câu chữ để những người khác đặt câu hỏi. Chưa cần chốt thiết kế.",
+        options: [
+          {
+            id: "informal-review",
+            label: "Informal review",
+            feedback:
+              "Có thể nhận thêm góp ý nhanh của từng người, nhưng chưa chắc tạo được cách hiểu chung nhóm đang cần.",
+          },
+          {
+            id: "walkthrough",
+            label: "Walkthrough",
+            feedback:
+              "Tác giả dẫn nhóm đọc từng điều khoản và thu lại cách hiểu, câu hỏi. Đọc riêng trước có thể giúp, không phải điều kiện bắt buộc. Điều này không trao quyền tự quyết cho tác giả.",
+          },
+          {
+            id: "technical-review",
+            label: "Technical review",
+            feedback:
+              "Phù hợp ở chặng có câu hỏi kỹ thuật cần chốt và người đủ chuyên môn. Bước hiện tại là hiểu tài liệu để góp ý, chưa phải chốt thiết kế.",
+          },
+          {
+            id: "inspection",
+            label: "Inspection",
+            feedback:
+              "Chỉ cân thêm khi cần mức xem xét và dấu vết đầy đủ hơn. Có nhiều người đọc không tự tạo yêu cầu đó.",
+          },
+        ],
+      },
+      {
+        id: "r04-technical-evidence",
+        prompt: "Cách nào phù hợp để chọn dấu vết kỹ thuật cho R04?",
+        context:
+          "Nhóm có người đủ chuyên môn và điều phối viên. Hai phác thảo giả lập của yêu cầu khôi phục mật khẩu R04 cho thấy hai phạm vi quan sát khác nhau. Nhóm cần thống nhất dấu vết nào trả lời câu hỏi kỹ thuật đang xét, ví dụ hai mốc nào mô tả phần chờ của người dùng. Hai khoảng này không đo cùng một việc; chưa có số đo, ngưỡng hay chính sách thời gian đã duyệt.",
+        options: [
+          {
+            id: "informal-review",
+            label: "Informal review",
+            feedback:
+              "Nhận xét nhanh có thể cung cấp ý kiến đầu vào. Riêng các góp ý rời chưa thay cho quyết định kỹ thuật có căn cứ của nhóm này.",
+          },
+          {
+            id: "walkthrough",
+            label: "Walkthrough",
+            feedback:
+              "Tác giả có thể đi qua hai phác thảo giúp mọi người hiểu trước. Hiểu giống nhau chưa phải quyết định cần giữ dấu vết nào cho câu hỏi kỹ thuật.",
+          },
+          {
+            id: "technical-review",
+            label: "Technical review",
+            feedback:
+              "Người đủ chuyên môn có thể đối chiếu hai khoảng dưới sự điều phối và chốt dùng dấu vết nào, vì sao. Nếu nhu cầu của người dùng chưa rõ, hỏi đầu mối nghiệp vụ; không tự đặt ngưỡng.",
+          },
+          {
+            id: "inspection",
+            label: "Inspection",
+            feedback:
+              "Có thể cân nhắc để rà soát tài liệu chính thức nếu có thêm đích phù hợp. Tình huống này chưa đòi đủ các hoạt động và số đo; đừng thêm chúng chỉ vì vấn đề có tính kỹ thuật.",
+          },
+        ],
+        records: [
+          {
+            label: "Bề mặt người dùng",
+            text: "Từ lúc bấm gửi đến lúc thấy thư trong hộp thư.",
+          },
+          {
+            label: "Bên trong hệ thống",
+            text: "Từ lúc hệ thống nhận yêu cầu đến lúc bàn giao thư nội bộ.",
+          },
+        ],
+      },
+      {
+        id: "lock-review-record",
+        prompt: "Cách nào đáp ứng yêu cầu rà soát tài liệu về khóa tài khoản?",
+        context:
+          "Trong tình huống giả lập, nhóm phải thực hiện đủ các hoạt động rà soát, ghi phát hiện và người phụ trách, và có số đo để cải tiến cách làm. Cần đáp ứng yêu cầu đã nêu, không chỉ hiểu rõ câu chữ.",
+        options: [
+          {
+            id: "informal-review",
+            label: "Informal review",
+            feedback:
+              "Góp ý nhanh có thể tìm được vấn đề, nhưng riêng cách đó không đáp ứng yêu cầu đủ các hoạt động và dấu vết.",
+          },
+          {
+            id: "walkthrough",
+            label: "Walkthrough",
+            feedback:
+              "Tác giả có thể giúp nhóm hiểu tài liệu; mục tiêu ấy không thay hồ sơ với phát hiện, người phụ trách và số đo đã yêu cầu.",
+          },
+          {
+            id: "technical-review",
+            label: "Technical review",
+            feedback:
+              "Có thể hữu ích để chốt một điểm kỹ thuật. Nếu chỉ ghi quyết định kỹ thuật, chưa chứng minh đã có đủ các hoạt động và dấu vết cần thiết.",
+          },
+          {
+            id: "inspection",
+            label: "Inspection",
+            feedback:
+              "Phù hợp với yêu cầu đủ hoạt động, lưu dấu vết và dùng số đo cải tiến. Giữ giới hạn vai tác giả; hồ sơ nói về việc rà soát tài liệu, không chứng minh hệ thống an toàn hay tuân thủ quy định thật.",
+          },
+        ],
+      },
+      {
+        id: "r04-added-record-requirement",
+        prompt: "Cách tiến hành nào có thể bảo vệ được?",
+        context:
+          "Nhóm có người đủ chuyên môn và điều phối viên. Hai phác thảo giả lập của yêu cầu khôi phục mật khẩu R04 cho thấy hai phạm vi quan sát. Nhóm vẫn cần thống nhất dấu vết nào trả lời câu hỏi kỹ thuật đang xét. Hai khoảng này không đo cùng một việc; chưa có số đo, ngưỡng hay chính sách thời gian đã duyệt. Mới: cần dấu vết đầy đủ của các hoạt động rà soát để đối chiếu về sau. Đích kỹ thuật vẫn còn.",
+        options: [
+          {
+            id: "technical-then-inspection",
+            label: "Chốt kỹ thuật, rồi inspection tài liệu",
+            feedback:
+              "Có lý nếu có nguồn lực cho cả hai đích. Giữ liên kết giữa lý do đã chốt và hồ sơ rà soát để không mất căn cứ.",
+          },
+          {
+            id: "inspection-with-experts",
+            label:
+              "Tổ chức inspection có người đủ chuyên môn giải quyết cả câu hỏi kỹ thuật",
+            feedback:
+              "Cũng có thể bảo vệ được. Cần có người phù hợp, ghi được quyết định kỹ thuật và thực hiện đủ các hoạt động, dấu vết cùng giới hạn vai tác giả. Không chỉ đổi tên buổi họp.",
+          },
+          {
+            id: "only-technical",
+            label: "Chỉ technical review rồi lưu lý do",
+            feedback:
+              "Đáp ứng một phần: có căn cứ cho quyết định kỹ thuật. Chưa đủ để cho thấy các hoạt động và dấu vết bổ sung đã có.",
+          },
+          {
+            id: "walkthrough-only",
+            label: "Walkthrough rồi kết thúc",
+            feedback:
+              "Có ích để cùng hiểu phác thảo. Một mình nó chưa đáp ứng cả quyết định kỹ thuật lẫn hồ sơ đầy đủ theo ràng buộc mới.",
+          },
+        ],
+        records: [
+          {
+            label: "Bề mặt người dùng",
+            text: "Từ lúc bấm gửi đến lúc thấy thư trong hộp thư.",
+          },
+          {
+            label: "Bên trong hệ thống",
+            text: "Từ lúc hệ thống nhận yêu cầu đến lúc bàn giao thư nội bộ.",
+          },
+        ],
+      },
+    ],
+  },
+};
+
+<LearningBlock kind="objectives" locale="vi" id="f03-05-objectives">
+
+- So sánh bốn loại rà soát theo cùng các tiêu chí: làm để biết gì, ai dẫn và ai tham gia, chuẩn bị gì, cần quy trình hoặc hồ sơ thế nào.
+- Chọn cách rà soát hợp lý cho mục tiêu và điều kiện đã nêu; giải thích khi nào lựa chọn nên đổi hoặc có hơn một cách phù hợp.
+
+</LearningBlock>
+
+Cùng đọc tài liệu đăng nhập của **Project A**, một nhóm chỉ muốn biết câu R03 có dễ đọc hơn sau khi sửa chữ. Nhóm khác cần quyết định dùng dấu vết nào để xem xét thiết kế khôi phục mật khẩu ở R04. Cả hai đều là rà soát tài liệu, nhưng một nhận xét nhanh đủ dùng cho việc thứ nhất có thể không đủ cho việc thứ hai. Project A chỉ là tài liệu và tình huống giả lập; ở đây không có hệ thống đã chạy.
+
+## Bốn cách rà soát, cùng một thước so sánh
+
+**Mức chính thức** nói về việc tổ chức, thực hiện và lưu dấu vết theo những yêu cầu nào. Đó không phải điểm chất lượng. Dùng bảng sau để so từng cột, chẳng hạn xem ai dẫn và nhóm cần đạt kết quả gì. **Dấu vết** là thứ có thể đọc lại để biết đã xem gì, ghi nhận hoặc chốt gì; có thể đơn giản là một nhận xét có vị trí, hoặc là hồ sơ có nhiều phần.
+
+<div class="lc-table-scroll" role="region" aria-label="So sánh bốn loại review" tabIndex="0">
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Loại review</th>
+      <th scope="col">Mục tiêu chính</th>
+      <th scope="col">Dẫn dắt / tham gia</th>
+      <th scope="col">Chuẩn bị</th>
+      <th scope="col">Quy trình / dấu vết</th>
+      <th scope="col">Mức chính thức</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Informal review (rà soát không chính thức)</th>
+      <td>Tìm điểm bất thường.</td>
+      <td>Không quy định riêng người dẫn; chọn người phù hợp.</td>
+      <td>Theo nhu cầu.</td>
+      <td>
+        Không có quy trình định sẵn hay bắt buộc đầu ra chính thức; vẫn có thể
+        ghi nhận xét.
+      </td>
+      <td>Không chính thức.</td>
+    </tr>
+    <tr>
+      <th scope="row">Walkthrough (tác giả dẫn qua tài liệu)</th>
+      <td>
+        Hiểu chung, tìm đồng thuận, nảy ý tưởng, cải thiện chất lượng và phát
+        hiện bất thường.
+      </td>
+      <td>Tác giả dẫn; người tham gia theo mục tiêu.</td>
+      <td>Đọc riêng trước có thể hữu ích, không bắt buộc.</td>
+      <td>Có thể giữ lại cách hiểu và câu hỏi; không mặc định một bộ hồ sơ.</td>
+      <td>Theo bối cảnh.</td>
+    </tr>
+    <tr>
+      <th scope="row">Technical review (rà soát kỹ thuật)</th>
+      <td>
+        Đồng thuận hoặc chốt vấn đề kỹ thuật; tìm bất thường và cải thiện chất
+        lượng sản phẩm công việc.
+      </td>
+      <td>
+        Người rà soát đủ chuyên môn kỹ thuật; điều phối viên dẫn trao đổi.
+      </td>
+      <td>Theo vấn đề cần chốt.</td>
+      <td>
+        Có thể ghi lý do/điểm đã chốt; loại review không tự quy định một mẫu báo
+        cáo.
+      </td>
+      <td>Theo bối cảnh.</td>
+    </tr>
+    <tr>
+      <th scope="row">Inspection (rà soát theo quy trình chặt chẽ)</th>
+      <td>
+        Tìm nhiều điểm bất thường nhất có thể; dùng số đo để cải tiến quy trình.
+      </td>
+      <td>
+        Theo các vai của quy trình; tác giả không làm người phụ trách review
+        hoặc người ghi biên bản.
+      </td>
+      <td>Có chuẩn bị và rà soát cá nhân.</td>
+      <td>
+        Dùng đủ năm hoạt động chung; thu thập số đo phục vụ cải tiến việc review
+        và cách phát triển.
+      </td>
+      <td>Chính thức nhất trong bốn loại.</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+Điểm dễ nhầm nằm ở hai hàng giữa. Tác giả dẫn người khác **hiểu** một tài liệu không giống một nhóm đủ chuyên môn được điều phối để **chốt** câu hỏi kỹ thuật. Có góp ý kỹ thuật trong walkthrough cũng không tự đổi cách tổ chức của buổi đó. Ngược lại, chỉ có người chủ trì chưa đủ căn cứ gọi đó là technical review: hãy xem chuyên môn nào tham gia và vấn đề nào cần giải quyết.
+
+Inspection có ràng buộc vai trò cụ thể. Tác giả không làm người phụ trách review hoặc người ghi biên bản trong inspection; không vì thế mà cấm tác giả tham gia nói chung, cũng không mang giới hạn này áp cho cả bốn loại. Số đo ở đây dùng để hiểu và cải tiến quy trình, không xếp hạng người tham gia. Không suy “chính thức nhất” thành “tốt nhất cho mọi việc”.
+
+## Chọn theo điều cần biết và bằng chứng cần giữ
+
+Trước khi chọn, thử hoàn thành câu: **“Sau khi rà soát, nhóm cần có … để làm việc gì tiếp theo?”** Nếu chỗ trống là “cách hiểu chung về bản nháp”, không nên lập tức chọn như khi chỗ trống là “quyết định kỹ thuật có lý do”. Mục tiêu rõ giúp phân biệt một bước chuẩn bị hữu ích với một cách đã đủ cho kết quả cần có.
+
+Sau đó xem **phức tạp và mức quan trọng** của phần tài liệu, hậu quả nếu bỏ sót, thời gian và người đủ chuyên môn. Xem cả **vòng đời phát triển phần mềm (SDLC)**, độ trưởng thành của quy trình (nhóm đã làm việc theo cách ổn định đến đâu), khả năng trao đổi trong nhóm, lĩnh vực và quy định áp dụng. Ví dụ, nhóm quen góp ý ngắn bằng văn bản có thể xử lý việc sửa chữ nhỏ mà không cần tổ chức họp; một quyết định tác động nhiều người có thể cần thời gian, người có chuyên môn và dấu vết rõ hơn.
+
+Nếu nghe “cần cho **audit**” (đối chiếu hồ sơ về sau), hãy hỏi hồ sơ hoặc hành động cụ thể nào phải có. Chỉ cần lưu lý do cho một quyết định khác với yêu cầu thể hiện đủ các hoạt động rà soát và theo dõi việc sửa. Không suy một yêu cầu luật hay kiểm toán thật từ ví dụ mô phỏng này.
+
+## Cùng Project A, chọn cách làm
+
+Bạn sẽ gặp bốn việc trên cùng tài liệu, sau đó gặp lại một việc với **một điều kiện mới**. Hãy chọn theo mục tiêu và dữ kiện đã cho. Khi xem phản hồi, chú ý điều kiện khiến một cách khác cũng có thể bảo vệ được, thay vì chỉ nhớ tên.
+
+<InteractiveBlock definition={interaction} locale="vi" />
+
+Hai cách có thể nối tiếp nhau nếu chúng đáp ứng **hai đích khác nhau**. Lúc giải thích cho nhóm hiểu tài liệu, mục tiêu là cùng đọc một cách; lúc quyết định kỹ thuật, phải có người đủ chuyên môn và căn cứ phù hợp. Nếu những điều kiện đã nêu không khớp với người/thời gian thực có, cần làm rõ với đầu mối có thẩm quyền, không tự giảm yêu cầu về bằng chứng. Chọn được phương pháp phù hợp cũng chưa chứng minh văn bản đã sửa xong: bài sau sẽ đọc đích thân bản sửa và đối chiếu.
+
+<LearningBlock kind="takeaways" locale="vi" id="f03-05-takeaways">
+
+- So bốn loại bằng mục tiêu, người dẫn/người tham gia, chuẩn bị, quy trình và dấu vết; đừng xếp hạng bằng mức chính thức.
+- Cùng một tài liệu có thể cần cách khác khi đổi mục tiêu hoặc yêu cầu bằng chứng. Một lựa chọn có căn cứ phải nêu **vì sao đủ** và **còn thiếu gì**.
+- Hồ sơ rà soát cho biết đã xử lý tài liệu thế nào. Nó không thay cho kết quả chạy, và từ “audit” không tự quyết một loại review.
+
+</LearningBlock>

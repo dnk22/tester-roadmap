@@ -1,0 +1,608 @@
+---
+kind: "lesson"
+id: "foundation-f03-effective-reviews-follow-up"
+slug: "effective-reviews-follow-up"
+title: "Review hiệu quả và theo dõi kết quả"
+description: "Xác minh bản sửa theo điều đã chốt, phân biệt bằng chứng tài liệu với kết quả chạy và bàn giao các câu hỏi còn mở."
+order: 6
+moduleId: "foundation-f03"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §3.2.2–3.2.5: hoạt động, trách nhiệm và yếu tố thành công của review"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=35"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-25"
+  - title: "IREB CPRE Foundation Level Syllabus v3.3.0, §3.8, 4.4, 6.3 và 6.6"
+    url: "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf"
+    provider: "IREB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-25"
+---
+
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+export const interaction = {
+  id: "f03-06-review-follow-up",
+  engineKey: "artifact-inspector",
+  engineVersion: 1,
+  config: {
+    title: "Kiểm lại bản sửa của Project A",
+    steps: [
+      {
+        id: "r04-report",
+        mode: "status",
+        prompt: "Em ghi trạng thái nào với những gì đang có?",
+        columns: [
+          {
+            id: "r0",
+            label: "R0 · Câu chữ ban đầu",
+            clauses: [
+              {
+                id: "r04-r0",
+                label: "R04 · Khoảng chờ thư",
+                text: "“Khi yêu cầu khôi phục mật khẩu, người dùng nhận được email nhanh chóng.”",
+              },
+            ],
+          },
+          {
+            id: "decision",
+            label: "Quyết định đã ghi · Tóm lược",
+            clauses: [
+              {
+                id: "recorded-decision",
+                label: "Căn cứ đã ghi",
+                text: "Trong mô phỏng: tính từ lúc bấm gửi đến khi thư xuất hiện trong hộp thư mô phỏng, không quá 60 giây, kể cả đúng 60.",
+              },
+              {
+                id: "r04-report",
+                label: "Tin nhắn của tác giả",
+                text: "“Tôi đã sửa R04 trong bản R1.”",
+              },
+            ],
+          },
+          {
+            id: "r1",
+            label: "R1 · Câu chữ hoặc ghi nhận",
+            clauses: [
+              {
+                id: "r04-r1-unavailable",
+                label: "R04 · Chưa có bản để đối chiếu ở bước này",
+                text: "Em chưa có câu chữ R1 trong lượt này.",
+              },
+            ],
+          },
+        ],
+        choices: [
+          {
+            id: "open",
+            label: "Còn mở",
+            feedback:
+              "Nhóm đã ghi hướng xử lý và tác giả đã báo sửa. Điều còn thiếu bây giờ là câu chữ R1, không phải quyết định về khoảng chờ. Hãy mở đúng bản R1 để đối chiếu.",
+          },
+          {
+            id: "unverified",
+            label: "Đã báo sửa, chờ xác minh",
+            feedback:
+              "Em đã phân biệt tin báo sửa với bằng chứng kiểm lại. Chưa thể trỏ vào câu R1, nên chưa xác minh được. Mở R1 và tìm mốc bắt đầu, mốc kết thúc và giới hạn.",
+          },
+          {
+            id: "verified",
+            label: "Đã xác minh trên tài liệu",
+            feedback:
+              "Tin báo không cho thấy câu mới chứa những mốc nào. Hãy mở đúng bản R1 và đối chiếu với quyết định trước khi ghi đã xác minh.",
+          },
+        ],
+        context:
+          "R04 · Khoảng chờ thư. Lượt này, em mới có tin báo sửa, chưa có câu chữ R1 để kiểm lại.",
+        nextLabel: "Xem R1 để đối chiếu",
+      },
+      {
+        id: "r04-recheck",
+        mode: "status",
+        prompt: "Sau khi đối chiếu, em ghi trạng thái nào cho phần khoảng chờ?",
+        columns: [
+          {
+            id: "r0",
+            label: "R0 · Câu chữ ban đầu",
+            clauses: [
+              {
+                id: "r04-r0",
+                label: "R04 · Khoảng chờ thư",
+                text: "“Khi yêu cầu khôi phục mật khẩu, người dùng nhận được email nhanh chóng.”",
+              },
+            ],
+          },
+          {
+            id: "decision",
+            label: "Quyết định đã ghi · Tóm lược",
+            clauses: [
+              {
+                id: "recorded-decision",
+                label: "Căn cứ đã ghi",
+                text: "Trong mô phỏng: tính từ lúc bấm gửi đến khi thư xuất hiện trong hộp thư mô phỏng, không quá 60 giây, kể cả đúng 60.",
+              },
+            ],
+          },
+          {
+            id: "r1",
+            label: "R1 · Câu chữ hoặc ghi nhận",
+            clauses: [
+              {
+                id: "r04-r1",
+                label: "R04 · Khoảng chờ thư",
+                text: "“Trong tình huống mô phỏng, thư đến hộp thư mô phỏng không quá 60 giây kể từ lúc bấm gửi đến lúc thư xuất hiện (tính cả 60 giây).”",
+                regions: [
+                  {
+                    id: "r04-start",
+                    label: "R04 trong R1 · bấm gửi",
+                    excerpts: ["bấm gửi"],
+                  },
+                  {
+                    id: "r04-end",
+                    label: "R04 trong R1 · thư xuất hiện",
+                    excerpts: ["đến lúc thư xuất hiện"],
+                  },
+                  {
+                    id: "r04-limit",
+                    label: "R04 trong R1 · câu chữ về giới hạn",
+                    excerpts: ["không quá 60 giây", "(tính cả 60 giây)"],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        choices: [
+          {
+            id: "open",
+            label: "Còn mở",
+            feedback:
+              "Phần khoảng chờ đã có quyết định ghi rõ. Đối chiếu câu R1; nếu chưa chỉ ra đủ bằng chứng thì giữ chờ kiểm, không coi như chưa có quyết định.",
+            completeFeedback:
+              "Phần khoảng chờ đã có quyết định ghi rõ. Đối chiếu câu R1; nếu chưa chỉ ra đủ bằng chứng thì giữ chờ kiểm, không coi như chưa có quyết định.",
+          },
+          {
+            id: "unverified",
+            label: "Đã báo sửa, chờ xác minh",
+            feedback:
+              "Chờ là hợp lý khi em chưa đối chiếu được đủ mốc và giới hạn. Tìm phần còn thiếu trong R1.",
+            completeFeedback:
+              "Em đã nhìn được cả mốc và giới hạn khớp. Có thể xác minh câu chữ của phát hiện này, không cần đánh đồng với kiểm thử chạy phần mềm.",
+          },
+          {
+            id: "verified",
+            label: "Đã xác minh trên tài liệu",
+            feedback:
+              "Đoạn em chỉ ra chưa đủ để đối chiếu cả quyết định. Đọc và chỉ thêm mốc hoặc giới hạn còn thiếu; bản R1 không bị đổi khi em chọn một phần.",
+            completeFeedback:
+              "Mốc bấm gửi, mốc thư xuất hiện trong hộp thư mô phỏng và giới hạn gồm đúng 60 đều có trong R1. Ghi phần mơ hồ về khoảng chờ đã được làm rõ trên R1; chưa có số đo thực tế.",
+          },
+        ],
+        context:
+          "R04 · Khoảng chờ thư. So cùng một phát hiện qua phiên bản và quyết định; hãy chỉ ra mốc bắt đầu, mốc kết thúc và giới hạn trong R1.",
+        completeEvidence: ["r04-start", "r04-end", "r04-limit"],
+      },
+      {
+        id: "r05-r06-pair",
+        mode: "status",
+        prompt:
+          "Cặp câu đã khớp cùng quyết định chưa? Chọn trạng thái cho một phát hiện liên kết.",
+        columns: [
+          {
+            id: "r0",
+            label: "R0 · Câu chữ ban đầu",
+            clauses: [
+              {
+                id: "r0-r05",
+                label: "R05 · Truy cập",
+                text: "“Tài khoản bị khóa không được truy cập hệ thống.”",
+              },
+              {
+                id: "r0-r06",
+                label: "R06 · Chuyển trang",
+                text: "“Người dùng nhập đúng thông tin đăng nhập luôn được chuyển đến trang Tổng quan.”",
+              },
+            ],
+          },
+          {
+            id: "decision",
+            label: "Quyết định đã ghi · Tóm lược",
+            clauses: [
+              {
+                id: "recorded-decision",
+                label: "Căn cứ đã ghi",
+                text: "Khóa vẫn không truy cập dù thông tin đúng. Chỉ tài khoản đang hoạt động và nhập đúng thông tin mới chuyển đến Tổng quan.",
+              },
+            ],
+          },
+          {
+            id: "r1",
+            label: "R1 · Câu chữ hoặc ghi nhận",
+            clauses: [
+              {
+                id: "r1-r05",
+                label: "R05 · Truy cập",
+                text: "“Tài khoản bị khóa không được truy cập hệ thống, kể cả khi thông tin đăng nhập đúng.”",
+                regions: [
+                  {
+                    id: "r05-condition",
+                    label: "R05 trong R1 · thông tin đăng nhập đúng",
+                    excerpts: ["kể cả khi thông tin đăng nhập đúng"],
+                  },
+                ],
+              },
+              {
+                id: "r1-r06",
+                label: "R06 · Chuyển trang",
+                text: "“Chỉ tài khoản đang hoạt động, nhập đúng thông tin đăng nhập, mới được chuyển đến Tổng quan.”",
+                regions: [
+                  {
+                    id: "r06-condition",
+                    label: "R06 trong R1 · tài khoản đang hoạt động",
+                    excerpts: ["Chỉ tài khoản đang hoạt động"],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        choices: [
+          {
+            id: "open",
+            label: "Còn mở",
+            feedback:
+              "Việc phần mềm sau này có làm đúng vẫn chưa biết. Nhưng về câu chữ, nhóm đã có quyết định; hãy dùng cả cặp R1 để đối chiếu. Đừng gộp điều chưa biết về phần mềm vào trạng thái phát hiện tài liệu.",
+            completeFeedback:
+              "Việc phần mềm sau này có làm đúng vẫn chưa biết. Nhưng về câu chữ, nhóm đã có quyết định; hãy dùng cả cặp R1 để đối chiếu. Đừng gộp điều chưa biết về phần mềm vào trạng thái phát hiện tài liệu.",
+          },
+          {
+            id: "unverified",
+            label: "Đã báo sửa, chờ xác minh",
+            feedback:
+              "Chờ đối chiếu cả cặp là hợp lý; câu kia có thể còn nêu kỳ vọng khác.",
+            completeFeedback:
+              "Hai câu đã có và cùng khớp quyết định trong R1; có thể xác minh cặp trên tài liệu.",
+          },
+          {
+            id: "verified",
+            label: "Đã xác minh trên tài liệu",
+            feedback:
+              "Một câu chưa chứng minh cặp đã hết mâu thuẫn. Đọc và chỉ câu còn lại dưới cùng điều kiện, đừng đóng một nửa phát hiện.",
+            completeFeedback:
+              "R05 nói khóa vẫn không truy cập kể cả thông tin đúng; R06 chỉ chuyển tài khoản đang hoạt động và nhập đúng. Hai câu cùng khớp hướng đã ghi. Ghi một phát hiện, hai mã, bản R1.",
+          },
+        ],
+        context:
+          "R05/R06 · Tài khoản bị khóa và nhập đúng thông tin. Đọc cả hai câu trong cùng điều kiện rồi đối chiếu với quyết định đã ghi.",
+        completeEvidence: ["r05-condition", "r06-condition"],
+      },
+      {
+        id: "r02-policy",
+        mode: "status",
+        prompt: "Câu R1 này đã cho tiêu chí mật khẩu chưa?",
+        columns: [
+          {
+            id: "r0",
+            label: "R0 · Câu chữ ban đầu",
+            clauses: [
+              {
+                id: "r02-r0",
+                label: "R02 · Chính sách mật khẩu",
+                text: "“Khi đăng ký, mật khẩu phải đủ mạnh.”",
+              },
+            ],
+          },
+          {
+            id: "decision",
+            label: "Quyết định đã ghi · Tóm lược",
+            clauses: [
+              {
+                id: "recorded-decision",
+                label: "Căn cứ đã ghi",
+                text: "Chưa chốt tiêu chí thế nào là mật khẩu đủ mạnh. Cần người phân tích nghiệp vụ (BA) hoặc người phụ trách sản phẩm (PO) có quyền chốt xác nhận.",
+              },
+            ],
+          },
+          {
+            id: "r1",
+            label: "R1 · Câu chữ hoặc ghi nhận",
+            clauses: [
+              {
+                id: "r02-r1",
+                label: "R02 · Chính sách mật khẩu",
+                text: "“Chính sách mật khẩu cụ thể vẫn chờ BA/PO xác nhận.”",
+              },
+            ],
+          },
+        ],
+        choices: [
+          {
+            id: "open",
+            label: "Còn mở",
+            feedback:
+              "R1 nói ‘vẫn chờ BA/PO xác nhận’, nên chưa biết quy tắc. Ghi câu hỏi cho đầu mối có thẩm quyền và theo dõi bản cập nhật.",
+          },
+          {
+            id: "unverified",
+            label: "Đã báo sửa, chờ xác minh",
+            feedback:
+              "Chờ quyết định khác với có quyết định rồi chờ kiểm bản sửa. Ở đây chưa có tiêu chí để so.",
+          },
+          {
+            id: "verified",
+            label: "Đã xác minh trên tài liệu",
+            feedback:
+              "Văn bản xác nhận còn một câu hỏi, không xác nhận chính sách mật khẩu cụ thể. Để điểm này mở; đừng tự đặt điều kiện.",
+          },
+        ],
+        context: "R02 · Chính sách mật khẩu khi đăng ký.",
+      },
+      {
+        id: "r03-missing-email",
+        mode: "status",
+        prompt:
+          "Chỉ xét thiếu email khi đăng nhập. Bằng chứng R1 cho phép ghi gì?",
+        columns: [
+          {
+            id: "r0",
+            label: "R0 · Câu chữ ban đầu",
+            clauses: [
+              {
+                id: "r03-r0",
+                label: "R03 · Đầu vào không hợp lệ",
+                text: "“Khi thông tin không hợp lệ, hệ thống hiển thị thông báo phù hợp.”",
+              },
+            ],
+          },
+          {
+            id: "decision",
+            label: "Quyết định đã ghi · Tóm lược",
+            clauses: [
+              {
+                id: "recorded-decision",
+                label: "Căn cứ đã ghi",
+                text: "Chỉ chốt ca thiếu email khi đăng nhập: giữ biểu mẫu, hiện “Nhập email” dưới ô email.",
+              },
+            ],
+          },
+          {
+            id: "r1",
+            label: "R1 · Câu chữ hoặc ghi nhận",
+            clauses: [
+              {
+                id: "r03-r1",
+                label: "R03 · Ca được mô tả trong R1",
+                text: "“Nếu thiếu email khi đăng nhập, giữ người dùng ở biểu mẫu và hiện “Nhập email” dưới ô email.”",
+                regions: [
+                  {
+                    id: "r03-condition",
+                    label: "R03 trong R1 · tình huống thiếu email",
+                    excerpts: ["thiếu email khi đăng nhập"],
+                  },
+                  {
+                    id: "r03-form",
+                    label: "R03 trong R1 · biểu mẫu",
+                    excerpts: ["giữ người dùng ở biểu mẫu"],
+                  },
+                  {
+                    id: "r03-message",
+                    label: "R03 trong R1 · nội dung thông báo",
+                    excerpts: ["hiện “Nhập email”"],
+                  },
+                  {
+                    id: "r03-location",
+                    label: "R03 trong R1 · vị trí thông báo",
+                    excerpts: ["dưới ô email"],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        choices: [
+          {
+            id: "open",
+            label: "Còn mở",
+            feedback:
+              "Riêng ca thiếu email, ca và phản hồi đã được chốt. Hãy so câu trong R1; các ca khác mới còn mở.",
+            completeFeedback:
+              "Riêng ca thiếu email, ca và phản hồi đã được chốt. Hãy so câu trong R1; các ca khác mới còn mở.",
+          },
+          {
+            id: "unverified",
+            label: "Đã báo sửa, chờ xác minh",
+            feedback:
+              "Hãy đọc đủ điều kiện, phản hồi và vị trí rồi đối chiếu; thiếu phần căn cứ thì vẫn chờ.",
+            completeFeedback:
+              "Cả ba dữ kiện đã có trong câu R1. Có thể ghi đã xác minh trên tài liệu cho ca này.",
+          },
+          {
+            id: "verified",
+            label: "Đã xác minh trên tài liệu",
+            feedback:
+              "Dẫn đủ tình huống, phản hồi và vị trí để chứng minh ca đang xét; chỉ cụm ‘Nhập email’ chưa đủ.",
+            completeFeedback:
+              "R1 khớp quyết định cho ca thiếu email khi đăng nhập: giữ biểu mẫu và hiện ‘Nhập email’ dưới ô email. Bàn giao đúng ca này.",
+          },
+        ],
+        context:
+          "Chỉ xét trường hợp thiếu email khi đăng nhập. Đối chiếu đúng phạm vi trong quyết định và R1.",
+        completeEvidence: [
+          "r03-condition",
+          "r03-form",
+          "r03-message",
+          "r03-location",
+        ],
+      },
+      {
+        id: "r03-other-cases",
+        mode: "status",
+        prompt: "Còn các trường hợp đầu vào không hợp lệ khác?",
+        columns: [
+          {
+            id: "r0",
+            label: "R0 · Câu chữ ban đầu",
+            clauses: [
+              {
+                id: "r03-r0",
+                label: "R03 · Đầu vào không hợp lệ",
+                text: "“Khi thông tin không hợp lệ, hệ thống hiển thị thông báo phù hợp.”",
+              },
+            ],
+          },
+          {
+            id: "decision",
+            label: "Quyết định đã ghi · Tóm lược",
+            clauses: [
+              {
+                id: "recorded-decision",
+                label: "Căn cứ đã ghi",
+                text: "Chỉ chốt ca thiếu email khi đăng nhập: giữ biểu mẫu, hiện “Nhập email” dưới ô email.",
+              },
+            ],
+          },
+          {
+            id: "r1",
+            label: "R1 · Câu chữ hoặc ghi nhận",
+            clauses: [
+              {
+                id: "r03-r1",
+                label: "R03 · Ca được mô tả trong R1",
+                text: "“Nếu thiếu email khi đăng nhập, giữ người dùng ở biểu mẫu và hiện “Nhập email” dưới ô email.”",
+              },
+            ],
+          },
+        ],
+        choices: [
+          {
+            id: "open",
+            label: "Còn mở",
+            feedback:
+              "Quyết định và R1 mới nêu thiếu email khi đăng nhập, không nêu các trường hợp còn lại. Ghi câu hỏi về trường hợp nào cần xử lý và phản hồi nào được yêu cầu.",
+          },
+          {
+            id: "unverified",
+            label: "Đã báo sửa, chờ xác minh",
+            feedback:
+              "Chưa có quyết định cho phạm vi này để coi đã báo sửa theo quyết định. Xác định phạm vi và hỏi đầu mối trước.",
+          },
+          {
+            id: "verified",
+            label: "Đã xác minh trên tài liệu",
+            feedback:
+              "Bằng chứng thiếu email chỉ áp dụng cho đúng ca đó. Không dùng nó để xác minh cả nhóm đầu vào không hợp lệ.",
+          },
+        ],
+        context:
+          "R03 · Đọc lại quyết định và câu R1 để xem chúng mô tả phạm vi nào. Xét những trường hợp đầu vào không hợp lệ khác ca thiếu email khi đăng nhập.",
+      },
+    ],
+  },
+};
+
+<LearningBlock kind="objectives" locale="vi" id="f03-06-objectives">
+
+- Giải thích mục tiêu, tiêu chí kết thúc, điều kiện làm việc và cách phản hồi giúp cải thiện tài liệu và cách phối hợp, thay vì đánh giá từng người.
+- Đọc quyết định đã ghi và đúng bản sửa để phân biệt một điểm còn mở, một điểm đã báo sửa nhưng chưa kiểm và một điểm đã xác minh trên tài liệu.
+- Bàn giao phần yêu cầu đã làm rõ và các câu hỏi còn mở cho F04, kèm căn cứ, người nhận hoặc đầu mối xử lý, và việc tiếp theo.
+
+</LearningBlock>
+
+## Giới thiệu
+
+Tác giả nhắn: “Tôi đã sửa R04 trong bản R1.” Em có thể ghi nhận tin nhắn này, nhưng có nên đổi trạng thái của phát hiện thành **đã xác minh** ngay không?
+
+Ở bài trước, em đã chọn cách rà soát phù hợp với việc cần làm. Bài này tiếp tục sau khâu thảo luận: đặt tiêu chí để biết một lượt **review** (rà soát) có giúp ích, đối chiếu bản sửa và chuyển cho người làm tiếp đúng phần đã rõ. Ta dùng tài liệu xác thực giả lập của Project A, không có ứng dụng để chạy. **R0/R1 là phiên bản tài liệu; R01–R06 là mã điều khoản.**
+
+## Một lượt rà soát tốt để lại thứ người khác dùng được
+
+Giả sử nhóm nhận R0 ngay khi buổi trao đổi bắt đầu. Không có phạm vi đọc trước. Cuối buổi, bản ghi chỉ còn một dòng “Đã review”. Nhóm có thể đã nói nhiều điều có ích, nhưng dòng đó không cho tác giả biết sửa ở đâu, cũng không cho người phụ trách nghiệp vụ biết cần quyết định gì.
+
+Thử đổi cách chuẩn bị. Thay vì “đọc tài liệu và tìm thật nhiều lỗi”, nhóm muốn làm rõ **khoảng chờ thư khôi phục** (R04) và giải quyết **hai kỳ vọng trái nhau đối với tài khoản bị khóa dù nhập đúng thông tin** (R05/R06). Đó là mục tiêu của một phần rà soát, không phải mục tiêu cho toàn bộ Project A.
+
+| Câu hỏi cần xử lý                                        | Dấu hiệu đối chiếu được khi kiểm lại                                                                                |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| R04: Người dùng phải chờ từ đâu đến đâu và bao lâu?      | Bản sửa ghi mốc bắt đầu, mốc kết thúc và giới hạn theo quyết định của nhóm.                                         |
+| R05/R06: Tài khoản bị khóa, nhập đúng thông tin thì sao? | Đọc cả hai câu dưới cùng điều kiện: không còn một câu cấm truy cập trong khi câu kia vẫn buộc chuyển đến Tổng quan. |
+
+Những dấu hiệu này là **tiêu chí kết thúc** (_exit criteria_): điều người tham gia có thể kiểm tra trước khi kết luận về phần đã rà soát. “Đo được” ở đây không nhất thiết là đếm số. Chẳng hạn, có thể đối chiếu xem hai câu còn mâu thuẫn hay không. Nếu chưa có tiêu chí hoặc chưa thấy bản sửa, hãy ghi rõ phần còn thiếu thay vì ghi rằng đã đạt.
+
+### Chọn đúng việc, tạo điều kiện và truyền kết quả
+
+- **Chọn việc đủ rõ để kiểm.** Nêu mục tiêu và tiêu chí kết thúc như bảng trên. Chọn loại review theo mục tiêu, sản phẩm công việc, người tham gia và bối cảnh: một lượt để cùng hiểu R0 khác một lượt cần lưu bằng chứng xử lý. Chia phạm vi vừa sức để đọc sâu; giữ R05 và R06 chung một phần để còn thấy chỗ vướng.
+- **Tạo điều kiện trước khi trao đổi.** Gửi đúng R0 và cho mọi người đủ thời gian đọc để họ đến với đoạn trích và câu hỏi. Người quản lý bố trí thời gian và người phù hợp. Hướng dẫn theo vai trò: người ghi biên bản tách điều đã thấy khỏi điều đã chốt; người rà soát chỉ ra câu chữ làm căn cứ. Nếu có cuộc họp, người điều phối giúp nghe cả hai cách đọc và chuyển câu chưa chốt tới đúng đầu mối.
+- **Để phản hồi dẫn tới thay đổi.** Báo kết quả cho **cả tác giả và các bên liên quan** (_stakeholders_). Tác giả cần câu nào, hướng sửa nào và báo lại bản nào. Người có quyền quyết định và nhóm đang dựa vào yêu cầu cần biết điểm mở, ảnh hưởng có thể có và việc cần chốt.
+
+Khi trao đổi, nói “R04 chưa cho biết bắt đầu tính từ đâu” thay vì nhận xét người viết cẩu thả. Văn hóa học hỏi giúp nhóm tìm cách làm yêu cầu rõ hơn từ lần sau. Số phát hiện có thể giúp theo dõi việc còn lại; nó không cho biết ai làm tốt hay kém.
+
+**Thử giải thích trước khi xem gợi ý:** Nếu chỉ gửi bản ghi cho tác giả, việc nào ở phía còn lại có thể mắc lại?
+
+<details>
+<summary>Xem gợi ý về người cần nhận kết quả</summary>
+
+Tác giả có thể biết chỗ cần viết lại, nhưng câu hỏi chưa có quyết định vẫn cần tới người có thẩm quyền. Nhóm đang dùng yêu cầu cũng cần biết phần nào chưa được chốt để không làm tiếp theo giả định. Không cần hai biểu mẫu khác nhau; cần đúng thông tin tới đúng người.
+
+</details>
+
+## Đổi trạng thái khi căn cứ thay đổi
+
+Trong ví dụ này, ba nhãn giúp nói rõ ta đang có bằng chứng gì. Chúng không phải bộ trạng thái bắt buộc cho mọi nhóm:
+
+| Trạng thái của phát hiện      | Căn cứ và việc tiếp theo                                                                                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Còn mở**                    | Chưa có quyết định đủ rõ cho phạm vi đang xét, hoặc bản sửa đã xem vẫn không khớp. Ghi thiếu gì, hỏi người có quyền chốt hoặc yêu cầu sửa lại.                      |
+| **Đã báo sửa, chờ xác minh**  | Đã có hướng xử lý và tác giả báo đã sửa, nhưng người rà soát chưa đối chiếu được đúng bản hoặc chưa đủ câu chữ. Mở đúng phiên bản, đọc cả các điều khoản phụ thuộc. |
+| **Đã xác minh trên tài liệu** | Đã đối chiếu bản sửa với quyết định và thấy đủ căn cứ cho đúng phát hiện, đúng điều kiện. Ghi phiên bản và các đoạn làm bằng chứng.                                 |
+
+Tin nhắn của tác giả chỉ cho biết tác giả **báo** đã sửa, không cho thấy câu mới. Trong Project A, em sẽ chọn một trạng thái khi mới có tin nhắn, rồi đọc R1 và cân nhắc lại. Khi đối chiếu, hãy hỏi: _Quyết định đòi hỏi những điều kiện nào, và câu chữ nào cho thấy từng điều kiện đã có?_ Đọc một đoạn có số liệu chưa chắc đã đủ nếu đoạn đó bỏ mốc đo.
+
+<InteractiveBlock definition={interaction} locale="vi" />
+
+**Ranh giới của kết luận:** Người rà soát có thể xác nhận câu chữ R1 đã diễn đạt đúng một quyết định. Muốn biết phần mềm có làm theo hay không, phải có bằng chứng khi thực thi phù hợp với yêu cầu đó. Ở đây không có lượt chạy, không có thời gian nhận thư đo được và không có quyết định phát hành.
+
+## Bàn giao phần đã làm rõ, đừng chuyển tiếp giả định
+
+Một bản bàn giao có ích cho F04 không chỉ nói “đã review R1”. Người nhận cần biết **điều khoản nào, ở phiên bản nào, đã đối chiếu với quyết định nào**; với chỗ chưa rõ, cần biết ai nhận câu hỏi và bước nào sẽ tạo thêm bằng chứng. Không cần đợi mọi câu hỏi được giải quyết mới chuyển phần đã đủ rõ, nhưng phải phân ranh giới ngay trong bản ghi.
+
+**Bàn giao minh họa · Project A · R1.** Tester gửi cho người phụ trách phân tích ở F04 phần đã đối chiếu; tác giả và các bên liên quan nhận bản ghi để sửa, chốt hoặc theo dõi phần còn mở. Vai trò/đầu mối dưới đây chỉ thuộc tình huống này.
+
+| Phạm vi · điều khoản ở R1                                      | Căn cứ, người nhận hoặc việc tiếp                                                                                                                                                                                                         |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Đã làm rõ · R03, chỉ ca thiếu email khi đăng nhập**          | Dẫn quyết định về ca thiếu email và câu R03 ở R1: giữ biểu mẫu, hiện “Nhập email” dưới ô email. Chuyển riêng phạm vi này cho người phân tích F04.                                                                                         |
+| **Đã làm rõ · R04, khoảng chờ mô phỏng**                       | Dẫn quyết định và đoạn R04 ở R1: bấm gửi đến khi thư xuất hiện trong hộp thư mô phỏng, không quá 60 giây, gồm đúng 60 giây. Chuyển tiêu chí tài liệu; không ghi kết quả đo.                                                               |
+| **Đã làm rõ · R05/R06, một phát hiện liên kết**                | Dẫn cả hai câu R1 và quyết định: khóa thì không truy cập dù đúng thông tin; chỉ tài khoản đang hoạt động, nhập đúng thông tin, mới chuyển đến Tổng quan. Bàn giao cặp điều khoản cùng nhau.                                               |
+| **Câu hỏi mở · R02, chính sách mật khẩu khi đăng ký**          | Tester ghi câu hỏi “Tiêu chí nào dùng để xác định mật khẩu đủ mạnh?”, chuyển cho người phân tích nghiệp vụ (BA) hoặc người phụ trách sản phẩm (PO) theo phân quyền của dự án. Đợi quyết định và câu chữ cập nhật trước khi đối chiếu lại. |
+| **Câu hỏi mở · R03, các trường hợp đầu vào không hợp lệ khác** | Tester ghi lại những trường hợp cần xác định và hỏi đầu mối quyết định về phản hồi mong đợi. Người rà soát đối chiếu bản tiếp theo sau khi có quyết định và bản sửa; không áp “Nhập email” cho mọi trường hợp.                            |
+
+R01 chỉ là ngữ cảnh không đổi, không tính là một phát hiện vừa sửa. Bản ghi này không kết luận rằng toàn bộ R1 đã sẵn sàng; nó chuyển giao **phần câu chữ đủ rõ cho bước phân tích và câu hỏi cần làm rõ tiếp**, không thay cho ca kiểm thử hoàn chỉnh, kết quả chạy hoặc phê duyệt phát hành.
+
+### Thử mang cách đối chiếu sang tài liệu khác
+
+Một nhóm tình nguyện viết tài liệu cho bảng bàn giao ca trực. Bản V0 yêu cầu hiển thị tình trạng bàn giao. Nhóm đã chốt rằng ngoài biểu tượng, mục đã bàn giao phải có nhãn chữ “Đã bàn giao”. Tác giả gửi đúng bản V1; câu chữ V1 ghi đủ biểu tượng và nhãn. Một câu khác trong V1 vẫn ghi “Người được phép có thể sửa ghi chú”, nhưng nhóm chưa quyết ai được phép.
+
+Tự viết hai dòng bàn giao: một dòng dẫn phần có thể xác minh, một dòng nói điều chưa rõ và bước tiếp theo. Nêu bằng chứng đang thiếu nếu ai đó muốn kết luận bảng hoạt động đúng.
+
+<details>
+<summary>Xem gợi ý bàn giao ca trực</summary>
+
+Có thể đối chiếu và bàn giao yêu cầu hiển thị nhãn theo đúng quyết định và V1. Quyền sửa ghi chú vẫn là câu hỏi mở cho đầu mối có thẩm quyền; ghi người theo dõi và đọc lại phiên bản khi có câu mới. V1 chỉ cho biết điều đã viết, chưa chứng minh bảng đang chạy hiển thị đúng. Không dùng kết quả đối chiếu phần nhãn để đóng câu hỏi quyền sửa.
+
+</details>
+
+<LearningBlock kind="takeaways" locale="vi" id="f03-06-takeaways">
+
+- Chốt mục tiêu và dấu hiệu kiểm được; chuẩn bị đủ, chia phần hợp lý và chuyển kết quả cho cả người sửa lẫn người liên quan. Không dùng kết quả review để chấm người.
+- Câu “đã sửa” giúp biết cần tìm phiên bản nào. Điều giúp xác minh là câu chữ thực tế khớp quyết định, kể cả các điều kiện hoặc điều khoản phụ thuộc.
+- Bàn giao phần đã rõ và câu hỏi mở riêng, giữ dấu vết tài liệu và người/việc tiếp theo. Đã xác minh trên tài liệu không có nghĩa đã chạy kiểm thử hoặc được phát hành.
+
+</LearningBlock>
