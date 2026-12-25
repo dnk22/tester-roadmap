@@ -45,7 +45,7 @@ Outcome: choose relevant testing activities and scope for a feature/change in it
 
 ### F03 — Static Testing
 
-[Detailed F03 Module Blueprint v0.1](foundation/f03-static-testing.md) — **DESIGN IN REVIEW / NOT ADMITTED — 2026-12-25 ICT**. Proposed six ordered lessons, all eight CTFL v4.0.1 Chapter 3 objectives, shared Project A requirements and six-field per-lesson briefs. Continue design review; not final PO approval or execution authority.
+[Detailed F03 Module Blueprint v0.2](foundation/f03-static-testing.md) — **DESIGN IN REVIEW / NOT ADMITTED — 2026-12-25 ICT**. Proposed six ordered lessons, all eight CTFL v4.0.1 Chapter 3 objectives, shared Project A requirements, six-field briefs with two knowledge-depth levels and reserved transfer checks. Continue design review; not final PO approval or execution authority.
 
 - Static vs dynamic testing; reviewable work products, value and limitations of static testing; static analysis awareness.
 - Requirement review; early stakeholder feedback; review process, roles/responsibilities, informal review, walkthrough, technical review, inspection; review success factors.
