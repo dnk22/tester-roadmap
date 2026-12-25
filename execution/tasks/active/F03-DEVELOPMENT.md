@@ -8,6 +8,10 @@
 
 ## Resume / next action
 
+**Latest PO review disposition — 2026-12-25 ICT:** REQUEST CHANGES; [approved pre-merge refinement](../../refinements/F03-DEVELOPMENT.md) ([PO decision and handoff](https://github.com/dnk22/tester-roadmap/pull/114#issuecomment-8069165004)). Resume the same exclusive parent and `content/f03` / PR #114 after verifying current dev, head, owner and worker state. Correct the five scoped findings, refresh affected checkpoints and exact-candidate evidence, then return to PO for renewed review. Preserve all prior evidence below as historical; no approval, merge or publication implied. No new task or full CP replay.
+
+**Previous handoff (historical):**
+
 Resume the same claimed F03 parent on content/f03, [Draft PR #114](https://github.com/dnk22/tester-roadmap/pull/114), exact current green candidate 17edcb3c6277a57b654a0ae32582e23715a48022. CP, QP and inline PP evidence are complete at their independently verified scopes; exact Website/Database CI PASS. [Actual green Module Preview evidence](https://github.com/dnk22/tester-roadmap/actions/runs/51768838724/artifacts/17842925571) verified, curated pack delivered to PO for preview. Integrated nonauthor AR06/07 QA and final AR08 product review PASS; independent ER-05 audit and exact metadata closeout CI remain before readiness. Preserve all checkpoints, failures/limits and no self-merge/publication or new parent.
 
 ## Checkpoints and verification

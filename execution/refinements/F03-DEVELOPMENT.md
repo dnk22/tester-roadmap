@@ -1,0 +1,22 @@
+# F03-DEVELOPMENT — PO pre-merge refinement
+
+- Parent: [F03-DEVELOPMENT Task Record](../tasks/active/F03-DEVELOPMENT.md).
+- Approved decision: [PO approval / review handoff](https://github.com/dnk22/tester-roadmap/pull/114#issuecomment-8069165004), 2026-12-25 ICT. Existing blueprint v1.0 and parent authority retained; current index remains IN_REVIEW.
+- Candidate: [PR #114](https://github.com/dnk22/tester-roadmap/pull/114), reviewed head `a45cb1034e2aafed7d78c1cf2ae525f2612fcc48`; reviewed product `17edcb3c6277a57b654a0ae32582e23715a48022`. Evidence: [original product preview](https://github.com/dnk22/tester-roadmap/actions/runs/51768838724/artifacts/17842925571), curated pack SHA-256 `7095cdc5e8d23ff60787258cb195175ab72df5783e9dd890e7c4f6aeb7d38150`; PO supplied screenshot of unequal button heights. Architect inspected source and preview imagery, not live computed styles or all 64 questions anew. 
+
+PO disposition: REQUEST CHANGES on reviewed head `a45cb1034e2aafed7d78c1cf2ae525f2612fcc48` (product `17edcb3c6277a57b654a0ae32582e23715a48022`). Mít: resume this same parent and branch `content/f03`; no new task ID/PR and no full CP replay. Scope: UI/UX/visual representation only; preserve approved v1.0 curriculum, six lesson learning objectives/core content, all 64 questions and assessments, inline Workshop semantics, prior evidence. No merge/publication/Hosted write or F04.
+
+**P2 — required before PO acceptance**
+1. Shared interaction CSS: reproduce the PO-reported unequal button heights (also visible across desktop/mobile preview images); verify actual computed styles/cascade on rendered lesson. Current hypothesis: Markdown/Starlight sibling margins + flex stretch, not proven. Fix common DecisionActions/interactive CSS rather than lesson-specific workarounds; consistent row height/alignment, intentional wrapping and gap, no global !important/fixed-height concealment. Check prior modules using affected shared style without changing their content. Control spacing between choices too.
+2. ArtifactInspector (F03.03): link each finding to its exact phrase/region in the original artifact, with accessible selected/feedback highlighting after learner action; no pre-revealed answer. Preserve intact document/context, paired-clause relationships and feedback; demonstrate correct/wrong/retry/reset.
+3. F03.05: true comparison matrix showing four review types side-by-side against shared criteria on desktop. Preserve CTFL-correct existing content, mobile readable via local scroll or equivalent adaptive representation; no global overflow.
+
+**P3 — approved polish in this pass**
+4. F03.02 timeline and F03.04 review-flow: use desktop width meaningfully while preserving time/branch/loop relationships and mobile readability; remove prose that merely repeats the diagram, not necessary knowledge.
+5. ScenarioChoice/common UX: suppress redundant Step 1/1; distinguish available primary Confirm from secondary actions; combine Retry/Reset only where semantics really coincide, maintain keyboard/focus and all multi-step/reset behavior.
+
+**Acceptance / evidence:** delegate qualified implementation and independent verification under current CP/engineering/ER rules. Use real rendered lesson (not gallery alone), gallery and affected existing interactions. Test 1440 desktop and 320/390 mobile, light/dark, VI/EN or actual supported fallback; default/selected/disabled/enabled/feedback/retry/reset, wrapped labels/rows and no clipping/overflow. Add regression assertion comparing bounding boxes of controls in same row (top and height within 1 CSS px for equal-size single-line buttons), direct margins/spacing as appropriate, responsive wrap and no overflow; allow intentional multiline controls, test keyboard and focus. Before/after images of affected views and actual computed-style cause; exact final product/head SHA, refreshed preview pack and applicable independent CP-09/product/ER evidence; exact Website/Database CI and impacted checkpoints per governance. Prior green evidence stays historical; do not mark findings closed from old green CI. No new CP stage or blanket hard gate. Return to PO for review, no self-merge.
+
+## Closure evidence
+
+Pending. Mít to append only actual independently verified evidence and disposition per finding, with exact candidate and linked receipts; no retrospective PASS or duplicate task. Existing Task Record is canonical for execution and audit evidence.
