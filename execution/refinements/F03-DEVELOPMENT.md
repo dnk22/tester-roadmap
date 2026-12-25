@@ -1,6 +1,6 @@
 # F03-DEVELOPMENT — PO pre-merge refinement
 
-- Parent: [F03-DEVELOPMENT Task Record](../tasks/active/F03-DEVELOPMENT.md).
+- Parent: [F03-DEVELOPMENT Task Record](https://github.com/dnk22/tester-roadmap/blob/21af2339ec607ad5261dc963c498bdc3eb39f287/execution/tasks/active/F03-DEVELOPMENT.md).
 - Approved decision: [PO approval / review handoff](https://github.com/dnk22/tester-roadmap/pull/114#issuecomment-8069165004), 2026-12-25 ICT. Existing blueprint v1.0 and parent authority retained; current index remains IN_REVIEW.
 - Candidate: [PR #114](https://github.com/dnk22/tester-roadmap/pull/114), reviewed head `a45cb1034e2aafed7d78c1cf2ae525f2612fcc48`; reviewed product `17edcb3c6277a57b654a0ae32582e23715a48022`. Evidence: [original product preview](https://github.com/dnk22/tester-roadmap/actions/runs/51768838724/artifacts/17842925571), curated pack SHA-256 `7095cdc5e8d23ff60787258cb195175ab72df5783e9dd890e7c4f6aeb7d38150`; PO supplied screenshot of unequal button heights. Architect inspected source and preview imagery, not live computed styles or all 64 questions anew. 
 
@@ -19,7 +19,7 @@ PO disposition: REQUEST CHANGES on reviewed head `a45cb1034e2aafed7d78c1cf2ae525
 
 ## Closure evidence
 
-**Independent scoped remediation verification — candidate `f1796e07f821625909babbf4645c8750f62d96a3`.** Exact AR06 and AR07 integrated nonauthor verdicts PASS for affected educational and technical scope; all five findings verified on exact candidate, PO final acceptance and exact new-head CI pending. See [Task Record](../tasks/active/F03-DEVELOPMENT.md) for actual assignment ledger and independent gate receipts. No previous evidence was treated as fresh acceptance.
+**Independent scoped remediation verification — candidate `f1796e07f821625909babbf4645c8750f62d96a3`.** Exact AR06 and AR07 integrated nonauthor verdicts PASS for affected educational and technical scope; all five findings verified on exact candidate, PO final acceptance and exact new-head CI pending. See [Task Record](https://github.com/dnk22/tester-roadmap/blob/21af2339ec607ad5261dc963c498bdc3eb39f287/execution/tasks/active/F03-DEVELOPMENT.md) for actual assignment ledger and independent gate receipts. No previous evidence was treated as fresh acceptance.
 
 - P2 shared action spacing: actual before first 60px/peers44px, Starlight sibling margin16px; after same top all44px, option4px/Inspector8px; real N02 and Gallery covered, 96/96 combined geometry cases and 40 intentional wraps PASS.
 - P2 Inspector: exact original regions, both pair orders/alternate/invalid/third-selection/retry/reset, selected-only accessible associations, neutral default and closed native fallback; real .06 Workshop ten substrings and BM3 remains open.
