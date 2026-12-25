@@ -234,82 +234,321 @@ Cùng đọc tài liệu đăng nhập của **Project A**, một nhóm chỉ mu
 
 ## Bốn cách rà soát, cùng một thước so sánh
 
-**Mức chính thức** nói về việc tổ chức, thực hiện và lưu dấu vết theo những yêu cầu nào. Đó không phải điểm chất lượng. Dùng bảng sau để so từng cột, chẳng hạn xem ai dẫn và nhóm cần đạt kết quả gì. **Dấu vết** là thứ có thể đọc lại để biết đã xem gì, ghi nhận hoặc chốt gì; có thể đơn giản là một nhận xét có vị trí, hoặc là hồ sơ có nhiều phần.
+**Mức chính thức** nói về việc tổ chức, thực hiện và lưu dấu vết theo những yêu cầu nào. Đó không phải điểm chất lượng. Dùng bảng sau để đối chiếu cả bốn loại trong từng tiêu chí, chẳng hạn xem ai dẫn và nhóm cần đạt kết quả gì. **Dấu vết** là thứ có thể đọc lại để biết đã xem gì, ghi nhận hoặc chốt gì; có thể đơn giản là một nhận xét có vị trí, hoặc là hồ sơ có nhiều phần.
 
-<div class="lc-table-scroll" role="region" aria-label="So sánh bốn loại review" tabIndex="0">
-
-<table>
+<table aria-label="So sánh bốn loại review">
   <thead>
     <tr>
-      <th scope="col">Loại review</th>
-      <th scope="col">Mục tiêu chính</th>
-      <th scope="col">Dẫn dắt / tham gia</th>
-      <th scope="col">Chuẩn bị</th>
-      <th scope="col">Quy trình / dấu vết</th>
-      <th scope="col">Mức chính thức</th>
+      <th scope="col" id="f03-05-compare-type">
+        {"Loại review"}
+      </th>
+      <th scope="col" id="f03-05-compare-value">
+        {"Đối chiếu theo tiêu chí"}
+      </th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th scope="row">Informal review (rà soát không chính thức)</th>
-      <td>Tìm điểm bất thường.</td>
-      <td>Không quy định riêng người dẫn; chọn người phù hợp.</td>
-      <td>Theo nhu cầu.</td>
-      <td>
-        Không có quy trình định sẵn hay bắt buộc đầu ra chính thức; vẫn có thể
-        ghi nhận xét.
-      </td>
-      <td>Không chính thức.</td>
+      <th scope="rowgroup" colSpan="2" id="f03-05-compare-goal">
+        {"Mục tiêu chính"}
+      </th>
     </tr>
     <tr>
-      <th scope="row">Walkthrough (tác giả dẫn qua tài liệu)</th>
-      <td>
-        Hiểu chung, tìm đồng thuận, nảy ý tưởng, cải thiện chất lượng và phát
-        hiện bất thường.
+      <th
+        scope="row"
+        id="f03-05-compare-goal-informal-review"
+        headers="f03-05-compare-goal f03-05-compare-type"
+      >
+        {"Informal review (rà soát không chính thức)"}
+      </th>
+      <td headers="f03-05-compare-goal f03-05-compare-goal-informal-review f03-05-compare-value">
+        {"Tìm điểm bất thường."}
       </td>
-      <td>Tác giả dẫn; người tham gia theo mục tiêu.</td>
-      <td>Đọc riêng trước có thể hữu ích, không bắt buộc.</td>
-      <td>Có thể giữ lại cách hiểu và câu hỏi; không mặc định một bộ hồ sơ.</td>
-      <td>Theo bối cảnh.</td>
     </tr>
     <tr>
-      <th scope="row">Technical review (rà soát kỹ thuật)</th>
-      <td>
-        Đồng thuận hoặc chốt vấn đề kỹ thuật; tìm bất thường và cải thiện chất
-        lượng sản phẩm công việc.
+      <th
+        scope="row"
+        id="f03-05-compare-goal-walkthrough"
+        headers="f03-05-compare-goal f03-05-compare-type"
+      >
+        {"Walk"}
+        <wbr />
+        {"through (tác giả dẫn qua tài liệu)"}
+      </th>
+      <td headers="f03-05-compare-goal f03-05-compare-goal-walkthrough f03-05-compare-value">
+        {
+          "Hiểu chung, tìm đồng thuận, nảy ý tưởng, cải thiện chất lượng và phát hiện bất thường."
+        }
       </td>
-      <td>
-        Người rà soát đủ chuyên môn kỹ thuật; điều phối viên dẫn trao đổi.
-      </td>
-      <td>Theo vấn đề cần chốt.</td>
-      <td>
-        Có thể ghi lý do/điểm đã chốt; loại review không tự quy định một mẫu báo
-        cáo.
-      </td>
-      <td>Theo bối cảnh.</td>
     </tr>
     <tr>
-      <th scope="row">Inspection (rà soát theo quy trình chặt chẽ)</th>
-      <td>
-        Tìm nhiều điểm bất thường nhất có thể; dùng số đo để cải tiến quy trình.
+      <th
+        scope="row"
+        id="f03-05-compare-goal-technical-review"
+        headers="f03-05-compare-goal f03-05-compare-type"
+      >
+        {"Technical review (rà soát kỹ thuật)"}
+      </th>
+      <td headers="f03-05-compare-goal f03-05-compare-goal-technical-review f03-05-compare-value">
+        {
+          "Đồng thuận hoặc chốt vấn đề kỹ thuật; tìm bất thường và cải thiện chất lượng sản phẩm công việc."
+        }
       </td>
-      <td>
-        Theo các vai của quy trình; tác giả không làm người phụ trách review
-        hoặc người ghi biên bản.
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-goal-inspection"
+        headers="f03-05-compare-goal f03-05-compare-type"
+      >
+        {"Inspection (rà soát theo quy trình chặt chẽ)"}
+      </th>
+      <td headers="f03-05-compare-goal f03-05-compare-goal-inspection f03-05-compare-value">
+        {
+          "Tìm nhiều điểm bất thường nhất có thể; dùng số đo để cải tiến quy trình."
+        }
       </td>
-      <td>Có chuẩn bị và rà soát cá nhân.</td>
-      <td>
-        Dùng đủ năm hoạt động chung; thu thập số đo phục vụ cải tiến việc review
-        và cách phát triển.
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th scope="rowgroup" colSpan="2" id="f03-05-compare-leadership">
+        {"Dẫn dắt / tham gia"}
+      </th>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-leadership-informal-review"
+        headers="f03-05-compare-leadership f03-05-compare-type"
+      >
+        {"Informal review"}
+      </th>
+      <td headers="f03-05-compare-leadership f03-05-compare-leadership-informal-review f03-05-compare-value">
+        {"Không quy định riêng người dẫn; chọn người phù hợp."}
       </td>
-      <td>Chính thức nhất trong bốn loại.</td>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-leadership-walkthrough"
+        headers="f03-05-compare-leadership f03-05-compare-type"
+      >
+        {"Walk"}
+        <wbr />
+        {"through"}
+      </th>
+      <td headers="f03-05-compare-leadership f03-05-compare-leadership-walkthrough f03-05-compare-value">
+        {"Tác giả dẫn; người tham gia theo mục tiêu."}
+      </td>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-leadership-technical-review"
+        headers="f03-05-compare-leadership f03-05-compare-type"
+      >
+        {"Technical review"}
+      </th>
+      <td headers="f03-05-compare-leadership f03-05-compare-leadership-technical-review f03-05-compare-value">
+        {"Người rà soát đủ chuyên môn kỹ thuật; điều phối viên dẫn trao đổi."}
+      </td>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-leadership-inspection"
+        headers="f03-05-compare-leadership f03-05-compare-type"
+      >
+        {"Inspection"}
+      </th>
+      <td headers="f03-05-compare-leadership f03-05-compare-leadership-inspection f03-05-compare-value">
+        {
+          "Theo các vai của quy trình; tác giả không làm người phụ trách review hoặc người ghi biên bản."
+        }
+      </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th scope="rowgroup" colSpan="2" id="f03-05-compare-preparation">
+        {"Chuẩn bị"}
+      </th>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-preparation-informal-review"
+        headers="f03-05-compare-preparation f03-05-compare-type"
+      >
+        {"Informal review"}
+      </th>
+      <td headers="f03-05-compare-preparation f03-05-compare-preparation-informal-review f03-05-compare-value">
+        {"Theo nhu cầu."}
+      </td>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-preparation-walkthrough"
+        headers="f03-05-compare-preparation f03-05-compare-type"
+      >
+        {"Walk"}
+        <wbr />
+        {"through"}
+      </th>
+      <td headers="f03-05-compare-preparation f03-05-compare-preparation-walkthrough f03-05-compare-value">
+        {"Đọc riêng trước có thể hữu ích, không bắt buộc."}
+      </td>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-preparation-technical-review"
+        headers="f03-05-compare-preparation f03-05-compare-type"
+      >
+        {"Technical review"}
+      </th>
+      <td headers="f03-05-compare-preparation f03-05-compare-preparation-technical-review f03-05-compare-value">
+        {"Theo vấn đề cần chốt."}
+      </td>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-preparation-inspection"
+        headers="f03-05-compare-preparation f03-05-compare-type"
+      >
+        {"Inspection"}
+      </th>
+      <td headers="f03-05-compare-preparation f03-05-compare-preparation-inspection f03-05-compare-value">
+        {"Có chuẩn bị và rà soát cá nhân."}
+      </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th scope="rowgroup" colSpan="2" id="f03-05-compare-procedure">
+        {"Quy trình / dấu vết"}
+      </th>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-procedure-informal-review"
+        headers="f03-05-compare-procedure f03-05-compare-type"
+      >
+        {"Informal review"}
+      </th>
+      <td headers="f03-05-compare-procedure f03-05-compare-procedure-informal-review f03-05-compare-value">
+        {
+          "Không có quy trình định sẵn hay bắt buộc đầu ra chính thức; vẫn có thể ghi nhận xét."
+        }
+      </td>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-procedure-walkthrough"
+        headers="f03-05-compare-procedure f03-05-compare-type"
+      >
+        {"Walk"}
+        <wbr />
+        {"through"}
+      </th>
+      <td headers="f03-05-compare-procedure f03-05-compare-procedure-walkthrough f03-05-compare-value">
+        {"Có thể giữ lại cách hiểu và câu hỏi; không mặc định một bộ hồ sơ."}
+      </td>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-procedure-technical-review"
+        headers="f03-05-compare-procedure f03-05-compare-type"
+      >
+        {"Technical review"}
+      </th>
+      <td headers="f03-05-compare-procedure f03-05-compare-procedure-technical-review f03-05-compare-value">
+        {
+          "Có thể ghi lý do/điểm đã chốt; loại review không tự quy định một mẫu báo cáo."
+        }
+      </td>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-procedure-inspection"
+        headers="f03-05-compare-procedure f03-05-compare-type"
+      >
+        {"Inspection"}
+      </th>
+      <td headers="f03-05-compare-procedure f03-05-compare-procedure-inspection f03-05-compare-value">
+        {
+          "Dùng đủ năm hoạt động chung; thu thập số đo phục vụ cải tiến việc review và cách phát triển."
+        }
+      </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th scope="rowgroup" colSpan="2" id="f03-05-compare-formality">
+        {"Mức chính thức"}
+      </th>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-formality-informal-review"
+        headers="f03-05-compare-formality f03-05-compare-type"
+      >
+        {"Informal review"}
+      </th>
+      <td headers="f03-05-compare-formality f03-05-compare-formality-informal-review f03-05-compare-value">
+        {"Không chính thức."}
+      </td>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-formality-walkthrough"
+        headers="f03-05-compare-formality f03-05-compare-type"
+      >
+        {"Walk"}
+        <wbr />
+        {"through"}
+      </th>
+      <td headers="f03-05-compare-formality f03-05-compare-formality-walkthrough f03-05-compare-value">
+        {"Theo bối cảnh."}
+      </td>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-formality-technical-review"
+        headers="f03-05-compare-formality f03-05-compare-type"
+      >
+        {"Technical review"}
+      </th>
+      <td headers="f03-05-compare-formality f03-05-compare-formality-technical-review f03-05-compare-value">
+        {"Theo bối cảnh."}
+      </td>
+    </tr>
+    <tr>
+      <th
+        scope="row"
+        id="f03-05-compare-formality-inspection"
+        headers="f03-05-compare-formality f03-05-compare-type"
+      >
+        {"Inspection"}
+      </th>
+      <td headers="f03-05-compare-formality f03-05-compare-formality-inspection f03-05-compare-value">
+        {"Chính thức nhất trong bốn loại."}
+      </td>
     </tr>
   </tbody>
 </table>
 
-</div>
-
-Điểm dễ nhầm nằm ở hai hàng giữa. Tác giả dẫn người khác **hiểu** một tài liệu không giống một nhóm đủ chuyên môn được điều phối để **chốt** câu hỏi kỹ thuật. Có góp ý kỹ thuật trong walkthrough cũng không tự đổi cách tổ chức của buổi đó. Ngược lại, chỉ có người chủ trì chưa đủ căn cứ gọi đó là technical review: hãy xem chuyên môn nào tham gia và vấn đề nào cần giải quyết.
+Điểm dễ nhầm nằm ở walkthrough và technical review. Tác giả dẫn người khác **hiểu** một tài liệu không giống một nhóm đủ chuyên môn được điều phối để **chốt** câu hỏi kỹ thuật. Có góp ý kỹ thuật trong walkthrough cũng không tự đổi cách tổ chức của buổi đó. Ngược lại, chỉ có người chủ trì chưa đủ căn cứ gọi đó là technical review: hãy xem chuyên môn nào tham gia và vấn đề nào cần giải quyết.
 
 Inspection có ràng buộc vai trò cụ thể. Tác giả không làm người phụ trách review hoặc người ghi biên bản trong inspection; không vì thế mà cấm tác giả tham gia nói chung, cũng không mang giới hạn này áp cho cả bốn loại. Số đo ở đây dùng để hiểu và cải tiến quy trình, không xếp hạng người tham gia. Không suy “chính thức nhất” thành “tốt nhất cho mọi việc”.
 
