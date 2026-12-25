@@ -141,3 +141,8 @@ A R1 .01/.02 100/100 each; B R0 .03 99.55/.04 100; C R1 .05/.06 100 each. Pin ex
 #### CP-03 QL-01 baseline
 
 Pinned approved blueprint v1.0, actual reviewed CP-02 A-R1/B-R0/C-R1, actual CP-01 technical inventory and hard gate, novice audience and full per-lesson requirements, Project A/reserved transfer separation. Rubric (CP-03) outcome coverage25/progression25/mental model20/prerequisites10/worked examples and representation15/cross-lesson continuity5. CP-03A need-first comparison of options per material KU, genuine gaps before authoring, required semantic geometry and learner action/feedback as floor; existing approved narrow component scope only if evidence justifies. CP-03B in same plan after appropriate gap resolution and independently reviewed exact storyboard; no product implementation by AR-02; no later gate implied. No new dependency/engine/DB or material shared capture tooling outside approved scope.
+
+
+### CP-03A actual assignment
+
+- `F03-CP03A-R0-AR02-01` / `f03_cp03a_ar02` actual distinct AR-02 Instructional Designer launched 2026-12-25 ICT after all CP-02 PASS, exact input checkpoint `f012f60a2f90bf63a9802cfb92e705f6d0ecfc2d` + exact reviewed A R1/B R0/C R1. One shared design owner across six lessons; read-only source and isolated draft evidence. Need-first KU representation/action options, verified contract mapping + conditional decisions for two bounded capabilities and required geometry, feedback, fallback and CP-QG10 scope; no code, invented API, standalone PP/engine or remote/hosted authority. CP-03B dependent on reviewed decisions; AR06 independent learning fit and later actual feasibility AR07 as applicable. Requested GPT-6.2 Sol Ultra; actual telemetry UNKNOWN, no fallback observed at launch. Return pending.
