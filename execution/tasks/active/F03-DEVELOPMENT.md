@@ -28,7 +28,7 @@ Required under ER-01–06. Populate this record or pin accessible evidence from 
 
 ### Assignment Log
 
-- `F03-CP01-R0-AR01-01`: launched after confirmed atomic claim `65188c566886d973a37857b3e89c6259819b3785` and creation of `content/f03`. Inputs approved v1.0 blueprint and policy; exact source `72d33945d386beaf21d7a529eaf2be933eb64516`, CAP-CP-01 / AR-01 route and actual relevant conditional standards/Quick Guide. Output per-lesson verified capability inventory, readiness Playbook and gaps for CP-03A. Read-only source, isolated evidence files, no nested workers, no hosted data. Return pending; CP-02 not dispatched.
+- `F03-CP01-R0-AR01-01`: launched after confirmed atomic claim `65188c566886d973a37857b3e89c6259819b3785` and creation of `content/f03`. Inputs approved v1.0 blueprint and policy; exact source `72d33945d386beaf21d7a529eaf2be933eb64516`, CAP-CP-01 / AR-01 route and actual relevant conditional standards/Quick Guide. Output per-lesson verified capability inventory, readiness Playbook and gaps for CP-03A. Read-only source, isolated evidence files, no nested workers, no hosted data. Returned COMPLETED (producer only) at 2026-12-25 ICT. Actual telemetry UNKNOWN; no fallback observed. Exact Playbook SHA-256 `038a7f510b58cec7eeb26bf25ca0aac78f8981fc60499d1fb761f359b3961eb6`, adjacent source-check receipt `921a1baf4751bd81d66a383ad206fffd097106c17d37f0ed1c01a442a9687f1c`, route `123e634f421d8ca4d6abc3a8fd15c0a59b46a68214144fc8ba1b0fb98d2141c3`; artifact retrieval and independent readiness review pending. CP-02 not dispatched.
 
 ### Role Compliance
 
@@ -36,7 +36,7 @@ Mít performed intake, mechanical metadata claim/branch creation and dispatched 
 
 ### Workflow Compliance
 
-CP-01 first; downstream substantive work remains NOT_RUN.
+CP-01 producer returned exact-source read-only inventory; independent readiness review pending, no dependent CP-02 launch. Downstream substantive work remains NOT_RUN.
 
 ### Independence Audit
 
@@ -45,3 +45,11 @@ Independent review pending; no verdict yet.
 ### Deviations
 
 None observed at intake; record actual limitations as encountered.
+
+
+#### CP-01 R0 producer handoff (not independent PASS)
+
+- Exact base `72d33945d386beaf21d7a529eaf2be933eb64516`, tree `905495dfefee71e4df143acfe9ab3a3a59a1bcaa`; loaded all 17 required and eight applicable conditional route docs. Reported six complete briefs, 17 outcome–reserved check mappings, required visual/action each, no F03 source identity collision; built registry NOT_RUN. Existing Summary/PDF and VI/EN fallback contracts to preserve. No source writes.
+- Candidate capability inventory: Figure supports semantic SVG local assets and actual responsive validation; native comparison tables and details only as suitable. Scenario Choice and Artifact Inspector are not supported by present interactive registry/renderer (only StepFlow/RangeSimulator); conditional gap decisions belong to CP-03A, not an assumed build or permission. Existing interaction inspection/behavior/artifact binding only covers legacy components; a new interaction must preserve actual CP-QG10 evidence, not just be allowlisted. Exact F03 learner render/state evidence still required; F02-only learner text path is not transferable.
+- Existing standalone Practice engine contracts do not demonstrate a configuration-only Requirements Review Workshop; PP-01/02 must resolve supported format with actual CP handoff and independent approval or escalate a real gap, not invent an engine or create CP↔PP cycle.
+- No CP-02 factual research, product implementation, browser/PDF/CI actually performed by producer; all remain NOT_RUN. Actual independent gate pending.
