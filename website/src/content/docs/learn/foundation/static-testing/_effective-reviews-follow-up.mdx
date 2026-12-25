@@ -599,6 +599,67 @@ Có thể đối chiếu và bàn giao yêu cầu hiển thị nhãn theo đúng
 
 </details>
 
+### Thực hành: rà soát yêu cầu về nhãn bảng mẫu
+
+Xưởng làm bảng mẫu cho khách chọn vật liệu. Với vật liệu **Xám Mây**, em có hai chỗ để tra lời mô tả trên nhãn:
+
+- **Bản in thử đã dùng để duyệt bảng:** “Màu tro, mặt nhám”. Xưởng giữ lại bản in này.
+- **Thẻ vật liệu dùng chung hiện tại:** “Màu tro, vân mờ”. Thẻ đã đổi lời mô tả sau khi bảng được duyệt.
+
+Người phụ trách quy trình bảng mẫu có quyền chốt dùng lời mô tả nào; tác giả tài liệu cập nhật yêu cầu sau khi có quyết định.
+
+**Tài liệu yêu cầu BM/v1**
+
+- **BM-1:** “Khi làm lại chính bảng đã duyệt, ghi lời mô tả vật liệu lên nhãn của bảng làm lại.”
+- **BM-2:** “Khi chỉnh nhãn của bản nháp chưa duyệt được tạo từ trang trống, dùng lời mô tả trên thẻ vật liệu dùng chung hiện tại.”
+- **BM-3:** “Khi sao chép bố cục của bảng đã duyệt để tạo bản nháp mới, bản nháp mới có nhãn ban đầu.”
+
+Ba dòng mô tả ba thao tác riêng, không phải ba bước trên cùng một bảng.
+
+**Việc của em:** Đọc từng dòng. Thao tác nào đang được mô tả? Câu chữ đã chỉ ra lấy lời nhãn từ đâu chưa? Với mỗi điểm em thấy chưa rõ, ghi phiên bản, mã yêu cầu và đoạn chữ liên quan.
+
+Nếu có hai cách đọc hợp lý, thử viết nhãn sẽ ra sao theo mỗi cách. Viết một câu hỏi trung lập cho người có quyền chốt và nêu điều có thể xảy ra nếu hai người chọn khác nhau.
+
+Ghi vào sổ riêng, không cần nhập hay gửi gì trên trang. Viết xong ghi nhận ban đầu rồi mới mở phần tiếp theo.
+
+<details>
+<summary>Xem quyết định và bản sửa</summary>
+
+**Quyết định QĐ-1 · Người phụ trách quy trình bảng mẫu**
+
+“Khi làm lại chính bảng đã duyệt, lấy lời mô tả từ bản in thử đã dùng để duyệt bảng đó; không lấy lời mới trên thẻ vật liệu dùng chung.”
+
+**Tài liệu yêu cầu BM/v2**
+
+- **BM-1:** “Khi làm lại chính bảng đã duyệt, ghi nguyên lời mô tả từ bản in thử đã dùng để duyệt bảng đó lên nhãn.”
+- **BM-2:** “Khi chỉnh nhãn của bản nháp chưa duyệt được tạo từ trang trống, dùng lời mô tả trên thẻ vật liệu dùng chung hiện tại.”
+- **BM-3:** “Khi sao chép bố cục của bảng đã duyệt để tạo bản nháp mới, bản nháp mới có nhãn ban đầu.”
+
+</details>
+
+**Việc tiếp theo: đối chiếu và viết bàn giao**
+
+Đọc QĐ-1 và BM/v2 cạnh nhau. Trong bản sửa, thao tác nào dùng nguồn nào? Có chỗ nào chỉ nghe báo “đã sửa” thì chưa đủ căn cứ để kết luận không?
+
+Viết hai mục ngắn để người thiết kế kiểm thử ở F04 có thể dùng tiếp:
+
+- **Đã rõ:** Nêu phạm vi em xác nhận được, điều kiện áp dụng và nguồn lời nhãn. Dẫn câu chữ đã đối chiếu từ cả quyết định của người có quyền chốt (ghi rõ mã quyết định) và điều khoản trong bản sửa (ghi rõ phiên bản, mã điều khoản).
+- **Còn mở:** Nêu phần chưa đủ căn cứ, câu hỏi còn lại, ai cần trả lời và em sẽ đối chiếu lại tài liệu nào sau khi có quyết định.
+
+Ghi một câu về giới hạn của bàn giao: từ quyết định và bản sửa này, em chưa thể kết luận điều gì? Viết xong rồi mới mở phần tự đối chiếu.
+
+<details>
+<summary>Mở phần tự đối chiếu</summary>
+
+Đọc lại ghi chú của em theo các dấu hiệu dưới đây. Không cần viết giống từng chữ.
+
+- **Trước khi có quyết định:** BM/v1, BM-1 yêu cầu ghi lời mô tả nhưng không chỉ ra nguồn. Với cùng thao tác làm lại bảng, một người có thể chọn “Màu tro, mặt nhám” theo bản in thử, người khác chọn “Màu tro, vân mờ” theo thẻ hiện tại. Cả hai đều là cách đọc có căn cứ lúc đó, không phải kết luận. Gọi đây là “nguồn chưa được nêu” hay “mơ hồ giữa hai nguồn” đều được nếu em chỉ đúng câu chữ và không biến hai kết quả có thể xảy ra thành lỗi đã quan sát.
+- **Khi kiểm tra bản sửa:** QĐ-1 và BM/v2, BM-1 nói về cùng thao tác và cùng nguồn. Điều đó cho phép chốt lời nhãn của bảng làm lại theo bản in thử (“Màu tro, mặt nhám”) ở cấp tài liệu. Lời báo đã sửa, nếu đứng riêng, không chứng minh câu chữ trong bản sửa khớp với quyết định.
+- **Không gom các thao tác:** BM-2 đã chỉ nguồn là thẻ hiện tại khi chỉnh nhãn bản nháp tạo từ trang trống. Việc dùng nguồn khác BM-1 không tự nó là mâu thuẫn. BM-3 chỉ nói sao chép bố cục để tạo bản nháp mới có nhãn ban đầu; cả hai phiên bản đều chưa chỉ nguồn lời nhãn cho thao tác này. Không lấy QĐ-1 hay quy tắc của BM-2 để điền hộ. Nếu còn mở, chuyển câu hỏi về nguồn lời nhãn ban đầu cho người phụ trách quy trình; khi tác giả sửa tài liệu, đối chiếu lại đúng điều khoản và phiên bản mới.
+- **Giới hạn của bằng chứng:** Hai tài liệu giúp em phân biệt điều đã rõ và điều còn mở trong yêu cầu; không chứng minh thao tác đã chạy, kết quả thực tế đã đúng hay thay đổi đã phát hành.
+
+</details>
+
 <LearningBlock kind="takeaways" locale="vi" id="f03-06-takeaways">
 
 - Chốt mục tiêu và dấu hiệu kiểm được; chuẩn bị đủ, chia phần hợp lý và chuyển kết quả cho cả người sửa lẫn người liên quan. Không dùng kết quả review để chấm người.
