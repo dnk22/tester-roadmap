@@ -44,6 +44,9 @@ Outcome: explain why testing matters, distinguish failure from cause without uns
 Outcome: choose relevant testing activities and scope for a feature/change in its lifecycle.
 
 ### F03 — Static Testing
+
+[Detailed F03 Module Blueprint v1.0](foundation/f03-static-testing.md) — **APPROVED DESIGN — 2026-12-25 ICT**. Six ordered lessons, eight CTFL v4.0.1 Chapter 3 objectives, Project A, two knowledge-depth levels, required visual/interaction intent and reserved transfer checks. Conditional F03 component scope and integrated Practice direction approved; actual admission and execution state belong to the task index.
+
 - Static vs dynamic testing; reviewable work products, value and limitations of static testing; static analysis awareness.
 - Requirement review; early stakeholder feedback; review process, roles/responsibilities, informal review, walkthrough, technical review, inspection; review success factors.
 Outcome: identify ambiguities, omissions and contradictions in requirements before execution; provide actionable review feedback.
@@ -102,5 +105,6 @@ The current [learning design standards](../docs/content-production/learning-desi
 - [N09 — Software Environments & Delivery — Module Blueprint v1.0](newbie/n09-software-environments-delivery.md)
 - [F01 — Fundamentals of Testing](foundation/f01-fundamentals-of-testing.md)
 - [F02 — Testing in SDLC](foundation/f02-testing-in-sdlc.md)
+- [F03 — Static Testing (design in review)](foundation/f03-static-testing.md)
 
-The [original roadmap and PO decision history](https://github.com/dnk22/tester-roadmap/blob/3be6a96cc3d2a3b91ce109d0474addf151e4233a/docs/curriculum/foundational-knowledge.md) preserve the exact historical approval, revision identities and delivery decisions. F03–F07 remain module-level scope pending separate detailed design approval.
+The [original roadmap and PO decision history](https://github.com/dnk22/tester-roadmap/blob/3be6a96cc3d2a3b91ce109d0474addf151e4233a/docs/curriculum/foundational-knowledge.md) preserve the exact historical approval, revision identities and delivery decisions. F03 has an approved detailed design; F04–F07 remain module-level scope pending separate detailed design approval.
