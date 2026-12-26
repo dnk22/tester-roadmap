@@ -862,6 +862,25 @@ version: 1
         false,
       );
     }
+    // Old B1 paper disclosure expanded to 660px at the real 320px viewport.
+    // Even a consistent forged clip-enumeration alias cannot make that
+    // out-of-viewport paper scene a valid family semantic receipt.
+    const overwide = structuredClone(familyManifest);
+    const paper = overwide.units[0].rendered[0].f04Widths[0].interactions
+      .find(({ kind }) => kind === "DecisionTableBuilder")
+      .f04Proof.captures.find(({ scene }) => scene === "paper");
+    paper.clip.width = 660;
+    overwide.verifiedFamilyClips[paper.file].clip.width = 660;
+    assert.equal(
+      matchesArtifact(
+        overwide,
+        family,
+        product,
+        familyPreview.rendered,
+        familyReceipt,
+      ),
+      false,
+    );
     const decisionReceipt = { candidate, pdf: narrowPreview.pdf };
     assert.ok(
       matchesArtifact(

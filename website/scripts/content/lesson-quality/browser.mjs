@@ -21,6 +21,7 @@ import {
   mandatoryWidths,
   nativeSelector,
   primaryCapture,
+  validFamilyProof,
 } from "./f04-family-contract.mjs";
 import { checkExplorerDefault, verifyExplorer } from "./explorer-proof.mjs";
 import {
@@ -459,6 +460,27 @@ async function captureFamilyWidths(
           item,
           mobile,
         );
+        assert.ok(
+          validFamilyProof(
+            witness.f04Proof,
+            { item, index },
+            rendered,
+            width,
+            basename(prefix) +
+              "-" +
+              width +
+              "-" +
+              theme +
+              "-interaction-" +
+              index,
+            canonical,
+          ),
+          "Invalid produced F04 width evidence for " +
+            item.family.blockId +
+            " at " +
+            width +
+            "px.",
+        );
       }
       state.outcome = "PASS";
     } catch (error) {
@@ -842,7 +864,12 @@ export async function capture(
                 capture = observed.capture;
                 decisionSteps = observed.steps;
                 f04Proof = observed.f04Proof;
-                resets.push({ ...item, initial: observed.initial, f04Proof });
+                resets.push({
+                  ...item,
+                  index,
+                  initial: observed.initial,
+                  f04Proof,
+                });
               }
               state.interactions.push({
                 kind: item.kind,
@@ -867,7 +894,8 @@ export async function capture(
                   null,
                 );
               for (const item of resets) {
-                const { ordinal, kind, initial, revealBy, f04Proof } = item;
+                const { ordinal, kind, index, initial, revealBy, f04Proof } =
+                  item;
                 await revealAncestors(body, revealBy, mobile, interactions);
                 const widget = body
                   .locator(".learning-interactive")
@@ -878,6 +906,21 @@ export async function capture(
                     widget,
                     item,
                     mobile,
+                  );
+                  assert.ok(
+                    validFamilyProof(
+                      f04Proof,
+                      { item, index },
+                      rendered,
+                      width,
+                      basename(stem) + "-interaction-" + index,
+                      canonical,
+                    ),
+                    "Invalid produced F04 regular evidence for " +
+                      item.family.blockId +
+                      " at " +
+                      width +
+                      "px.",
                   );
                 } else if (isDecisionKind(kind)) {
                   await checkDecisionDefault(widget, initial);

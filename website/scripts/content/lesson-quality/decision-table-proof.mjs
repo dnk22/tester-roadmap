@@ -119,6 +119,118 @@ async function localScrollRegion(region) {
     );
   }
 }
+// B1 owns its paper tables. Open native disclosures must fit the actual
+// viewport, while only their named table regions may scroll horizontally.
+// Verify the rightmost header is reachable within each region and restore the
+// original left edge before taking the real paper screenshot.
+async function verifyVisiblePaper(container) {
+  const box = await container.evaluate((element) => {
+    const { left, right, width } = element.getBoundingClientRect();
+    return {
+      left,
+      right,
+      width,
+      viewport: window.innerWidth,
+      document: document.documentElement.scrollWidth,
+    };
+  });
+  assert.ok(
+    box.left >= -1 &&
+      box.right <= box.viewport + 1 &&
+      box.width > 0 &&
+      box.document <= box.viewport + 1,
+    "B1 open native paper overflows the viewport: " + JSON.stringify(box),
+  );
+  for (const region of await container.locator(".dt-scroll").all()) {
+    const initial = await region.evaluate((element) => {
+      if (element.closest("details:not([open])")) return null;
+      const { left, right, width } = element.getBoundingClientRect();
+      const label = element.getAttribute("aria-labelledby");
+      const caption = element.querySelector("table > caption");
+      const headers = [...element.querySelectorAll("table > thead th")];
+      return {
+        left,
+        right,
+        width,
+        client: element.clientWidth,
+        scroll: element.scrollWidth,
+        role: element.getAttribute("role"),
+        tabIndex: element.tabIndex,
+        overflow: getComputedStyle(element).overflowX,
+        named: label === caption?.id && Boolean(caption?.innerText.trim()),
+        columns: headers.length,
+        native: headers.every((th) => th.getAttribute("scope") === "col"),
+      };
+    });
+    if (!initial) continue;
+    assert.ok(
+      initial.left >= box.left - 1 &&
+        initial.right <= box.right + 1 &&
+        initial.width > 0 &&
+        initial.client > 0 &&
+        initial.role === "region" &&
+        initial.tabIndex === 0 &&
+        initial.named &&
+        initial.columns >= 2 &&
+        initial.native,
+      "B1 native paper table region is not contained, named or semantic: " +
+        JSON.stringify(initial),
+    );
+    if (initial.scroll > initial.client + 1) {
+      assert.ok(
+        ["auto", "scroll"].includes(initial.overflow),
+        "Only the local native table region may horizontally scroll.",
+      );
+      await region.evaluate((element) => {
+        element.scrollTo({ left: 0, behavior: "instant" });
+      });
+      await localScrollRegion(region);
+      // Verify both the keyboard movement and the far edge of the real
+      // local scroll range without adding dozens of animated key events to
+      // each repeated browser receipt.
+      await region.evaluate((element) => {
+        element.scrollTo({ left: element.scrollWidth, behavior: "instant" });
+        if (element.scrollWidth - element.clientWidth - element.scrollLeft > 1)
+          throw new Error(
+            "B1 last paper column is not reachable in the local scroll region.",
+          );
+      });
+      assert.ok(
+        await region.evaluate((element) => {
+          const last = [...element.querySelectorAll("table > thead th")].at(-1);
+          const lastCell = [
+            ...element.querySelectorAll("table > tbody tr > :is(th,td)"),
+          ].at(-1);
+          const bounds = element.getBoundingClientRect();
+          return (
+            window.scrollX === 0 &&
+            document.documentElement.scrollWidth <= window.innerWidth + 1 &&
+            Boolean(last?.innerText.trim()) &&
+            [last, lastCell].every((cell) => {
+              if (!cell) return false;
+              const rect = cell.getBoundingClientRect();
+              return (
+                rect.right <= bounds.right + 1 &&
+                rect.right > bounds.left &&
+                rect.width > 0 &&
+                rect.height > 0 &&
+                getComputedStyle(cell).visibility === "visible"
+              );
+            })
+          );
+        }),
+        "The actual final native column header or cell remains clipped at the scroll end.",
+      );
+      await region.evaluate((element) => {
+        element.scrollTo({ left: 0, behavior: "instant" });
+      });
+      assert.ok(
+        await region.evaluate((element) => element.scrollLeft <= 1),
+        "Paper table must return to the initial left edge before capture.",
+      );
+    }
+  }
+}
 async function assertRealTable(root, name, expectedColumns) {
   const table = await unique(part(root, name));
   await localScrollRegion(table);
@@ -144,7 +256,13 @@ export async function checkDecisionTableDefault(card, item, mobile) {
   return snapshot;
 }
 export async function verifyDecisionTable(card, fallback, context) {
-  const paper = await paperProof(fallback, context);
+  const paper = await paperProof(
+    fallback,
+    context,
+    [],
+    "paper",
+    verifyVisiblePaper,
+  );
   const paperRoot = await unique(fallback.locator("[data-f04-family-root]"));
   assert.equal(await part(paperRoot, "independent-example").count(), 2);
   const before = await unique(card.locator("[data-f04-family-root]"));

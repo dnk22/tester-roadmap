@@ -372,6 +372,7 @@ export async function paperProof(
   context,
   externalNames = [],
   scene = "paper",
+  verifyVisiblePaper,
 ) {
   const root = await visible(realRoot(fallback));
   assert.equal(
@@ -380,6 +381,7 @@ export async function paperProof(
   );
   const paper = await visible(part(root, "paper"));
   const paperText = await text(paper);
+  if (verifyVisiblePaper) await verifyVisiblePaper(root);
   const internal = await root.locator("details").all();
   const external = [];
   if (context.canonical) {
@@ -416,6 +418,7 @@ export async function paperProof(
     assert.equal(await detail.getAttribute("open"), null);
     await summary.click();
     assert.notEqual(await detail.getAttribute("open"), null);
+    if (verifyVisiblePaper) await verifyVisiblePaper(detail);
     const reason = clean(await visibleFeedback(detail));
     assert.ok(reason.length >= 8 && /\p{L}|\p{N}/u.test(reason));
     summaries.push({ name, feedbackLength: reason.length });
