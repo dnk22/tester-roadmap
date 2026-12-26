@@ -134,6 +134,11 @@
   min-inline-size: 44rem;
 }
 
+.b03-simulator .lc-table-scroll.b03-paper-scroll thead th:first-child {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
 .b03-simulator table caption {
   padding: 0.5rem;
   text-align: start;
