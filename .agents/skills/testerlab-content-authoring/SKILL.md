@@ -9,7 +9,7 @@ Read docs/content-production/shared-authoring-standards.md and applicable conten
 - Confirm authorized module, objectives, prerequisites, stable IDs and publication status. No unapproved curriculum/activation.
 - For Lesson assignments read the [CP router](../../../docs/content-production/lesson/README.md), applicable standards and Quick Guide below; preserve Vietnamese/English identity and fallback. CP-QG gates and exact-candidate evidence apply.
 - Use approved content blocks/components, no per-lesson CSS or decorative filler. Align examples, mistakes and interactions with objectives.
-- Quiz stems must be unambiguous, distractors plausible, rationale correct; preserve bank mapping and grading. Practice tasks verifiable, use approved fixtures.
+- Apply shared LANG-01–06 to all learner-facing copy, including Overview, Summary/PDF, quiz stems/options/feedback, practice guidance and interactive text. Natural Vietnamese teacher voice; keep established English technical terms with short understandable adjacent Vietnamese explanation at first relevant use, not forced translation. Use “bạn” when addressing reader; name actor/action/object/context when needed. Quiz stems must be unambiguous, distractors plausible, rationale correct; no gloss that reveals answer; preserve bank mapping and grading. Practice tasks verifiable, use approved fixtures.
 - Summaries contain standalone core lesson knowledge, not implementation/architecture docs. Validate content/PDF/manifest and applicable browser acceptance; follow module delivery/publication gates.
 Report paths, objective coverage, validation, evidence and limitations.
 
@@ -19,13 +19,13 @@ Intake pins complete lesson briefs and applicable policy. CP-01 verifies availab
 
 | Avoid | Prefer |
 | --- | --- |
-| Abstract jargon definition | Everyday meaning + concrete example + term |
+| Abstract jargon / literal translation | Established English term with adjacent plain Vietnamese gloss + concrete example when useful (Test Coverage: cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) |
 | Paragraph listing request steps | Labeled flow with a real request/result |
 | Prose repeating two states | Paired values and labeled difference |
 | Stacked boxes or unexplained arrows | Meaningful shape, alignment, concise labels (e.g. parallel timelines or a real V) |
-| Invented shorthand | Plain wording; explain the standard term at first use |
+| Invented shorthand or vague referent | Name the thing and action: “kết quả kiểm thử giúp xác định lỗi ban đầu đã được sửa hay chưa”, not “bằng chứng phải chạm đúng lỗi” |
 | Compound exercise | Small answerable prompts with feedback |
 | Screenshot without context | Annotate exact input, action and observed result |
 | Reveal repeating prose | Predict a result, reveal evidence and reasoning |
 
-Cut duplication, not depth. Check desktop layout/mobile readability; density and repetition trigger review, not quotas. Expert reviews use pinned criteria, actual non-author evidence; no blind context or repeated baseline lock. CP-08: AR-06 freezes probes/key before learner dispatch, verifies render support and facts independently. Mít launches Fresh-context Learner (`fork_turns=none`) with render/probes only; AR-06 compares. Strict isolation suspended. Missing expert evidence/material gaps block.
+Cut duplication, not depth. CP-04 edits language/meaning after drafting; independent EDU-02/10 reviewers locate material ambiguous wording, term/gloss gaps and learner impact in actual text/feedback/standalone Summary, verify correction and AR-08 checks integrated consistency. Material comprehension obstruction fails existing gate; no separate score or workflow. Check desktop layout/mobile readability; density and repetition trigger review, not quotas. Expert reviews use pinned criteria, actual non-author evidence; no blind context or repeated baseline lock. CP-08: AR-06 freezes probes/key before learner dispatch, verifies render support and facts independently. Mít launches Fresh-context Learner (`fork_turns=none`) with render/probes only; AR-06 compares. Strict isolation suspended. Missing expert evidence/material gaps block.
