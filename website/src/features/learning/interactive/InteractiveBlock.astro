@@ -9,6 +9,10 @@ import ArtifactInspector from "./artifact-inspector/ArtifactInspector.tsx";
 import ScenarioChoice from "./scenario-choice/ScenarioChoice.tsx";
 import RangeSimulator from "./range-simulator/RangeSimulator.tsx";
 import StepFlow from "./step-flow/StepFlow.tsx";
+import PartitionBoundaryExplorer from "./partition-boundary-explorer/PartitionBoundaryExplorer.tsx";
+import DecisionTableBuilder from "./decision-table-builder/DecisionTableBuilder.tsx";
+import StateTransitionSimulator from "./state-transition-simulator/StateTransitionSimulator.tsx";
+import CodeCoverageVisualizer from "./code-coverage-visualizer/CodeCoverageVisualizer.tsx";
 import "./interactive.css";
 
 interface Props {
@@ -19,9 +23,34 @@ const { definition, locale } = Astro.props;
 const ids = (Astro.locals.learningInteractiveIds ??= new Set<string>());
 const block = admitInteractiveBlock(definition, ids, Astro.url.pathname);
 const headingId = "learning-interaction-" + block.id;
+const familyVariant =
+  block.engineKey === "partition-boundary-explorer"
+    ? block.config.view
+    : block.engineKey === "decision-table-builder" ||
+        block.engineKey === "state-transition-simulator"
+      ? block.config.model
+      : block.engineKey === "code-coverage-visualizer"
+        ? block.config.fixture
+        : undefined;
+const familyAttributes = familyVariant
+  ? {
+      "data-interactive-engine": block.engineKey,
+      "data-interactive-version": String(block.engineVersion),
+      "data-interactive-id": block.id,
+      "data-interactive-variant": familyVariant,
+    }
+  : {};
+function unreachable(unknownBlock: never): never {
+  throw new Error("Unregistered interactive block: " + unknownBlock);
+}
 ---
 
-<Card class="learning-interactive" lang={locale} aria-labelledby={headingId}>
+<Card
+  class="learning-interactive"
+  lang={locale}
+  aria-labelledby={headingId}
+  {...familyAttributes}
+>
   <h3 id={headingId}>{block.config.title}</h3>
   {block.engineKey === "step-flow" ? (
     <StepFlow client:visible steps={block.config.steps} {locale} />
@@ -39,7 +68,35 @@ const headingId = "learning-interaction-" + block.id;
       config={block.config}
       {locale}
     />
-  ) : (
+  ) : block.engineKey === "partition-boundary-explorer" ? (
+    <PartitionBoundaryExplorer
+      client:visible
+      id={headingId}
+      config={block.config}
+      {locale}
+    />
+  ) : block.engineKey === "decision-table-builder" ? (
+    <DecisionTableBuilder
+      client:visible
+      id={headingId}
+      config={block.config}
+      {locale}
+    />
+  ) : block.engineKey === "state-transition-simulator" ? (
+    <StateTransitionSimulator
+      client:visible
+      id={headingId}
+      config={block.config}
+      {locale}
+    />
+  ) : block.engineKey === "code-coverage-visualizer" ? (
+    <CodeCoverageVisualizer
+      client:visible
+      id={headingId}
+      config={block.config}
+      {locale}
+    />
+  ) : block.engineKey === "range-simulator" ? (
     <RangeSimulator
       client:visible
       capacityGiB={block.config.capacityGiB}
@@ -47,5 +104,7 @@ const headingId = "learning-interaction-" + block.id;
       initialDemandGiB={block.config.initialDemandGiB}
       {locale}
     />
+  ) : (
+    unreachable(block)
   )}
 </Card>

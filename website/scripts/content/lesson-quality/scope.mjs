@@ -231,6 +231,48 @@ function assetSource(expression, imports) {
     return imports.get(expression.object.name);
 }
 
+// F04.07 renders its approved finite CFG asset once in the React island.
+// Bind its two literal, trusted model assets to the actual MDX consumer; do
+// not follow arbitrary TS imports or credit unused MDX imports.
+function coverageModelSources(lesson, element, imports) {
+  const lessonPath =
+    "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx";
+  if (
+    lesson.id !== "foundation-f04-white-box-test-techniques" ||
+    lesson.path !== lessonPath ||
+    element.name !== "InteractiveBlock"
+  )
+    return [];
+  const component = imports.get(element.name);
+  if (
+    typeof component !== "string" ||
+    posix.normalize(posix.join(posix.dirname(lesson.path), component)) !==
+      "website/src/features/learning/interactive/InteractiveBlock.astro"
+  )
+    return [];
+  const definition = jsxAttribute(element, "definition");
+  const config = objectProperty(definition, "config");
+  const version = objectProperty(definition, "engineVersion");
+  if (
+    literal(objectProperty(definition, "id")) !==
+      "f04-07-shipping-fee-coverage" ||
+    literal(objectProperty(definition, "engineKey")) !==
+      "code-coverage-visualizer" ||
+    version?.type !== "Literal" ||
+    version.value !== 1 ||
+    literal(objectProperty(config, "fixture")) !== "shipping-fee-fragment-v1"
+  )
+    return [];
+  return ["compact", "wide"].map((tier) =>
+    posix.relative(
+      posix.dirname(lesson.path),
+      "website/src/assets/learning/foundation/f04/f04-07-cfg-" +
+        tier +
+        ".vi.svg",
+    ),
+  );
+}
+
 function authoredAssetSources(lesson) {
   const urls = new Set();
   const definitions = new Map();
@@ -267,6 +309,8 @@ function authoredAssetSources(lesson) {
   for (const label of imageLabels)
     if (definitions.has(label)) urls.add(definitions.get(label));
   for (const { element, parent } of elements) {
+    for (const src of coverageModelSources(lesson, element, imports))
+      urls.add(src);
     if (element.name === "source" && parent?.name === "picture") {
       const srcSet =
         jsxAttribute(element, "srcSet") ?? jsxAttribute(element, "srcset");

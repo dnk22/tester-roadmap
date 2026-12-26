@@ -9,6 +9,16 @@ import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { isDeepStrictEqual } from "node:util";
 import { sha256 } from "./scope.mjs";
+import {
+  descriptorsAtWidth,
+  familyDescriptors,
+  isF04Kind,
+  lessonProfile,
+  mandatoryWidths,
+  primaryCapture,
+  validClip,
+  validFamilyProof,
+} from "./f04-family-contract.mjs";
 
 const API = "https://api.github.com";
 const MAX_ARCHIVE_BYTES = 64 * 1024 ** 2;
@@ -385,8 +395,56 @@ export function verifyEvidenceFiles(manifest, read) {
       )
         confirmed[rendered.learnerText.file] = rendered.learnerText.sha256;
     }
+  // Family captures are enumerated separately, after every legacy alias.
+  // One rejected/duplicated clip claim must not be re-admitted by a later alias.
+  const familyFiles = new Set();
+  const rejected = new Set();
+  const verifiedFamilyClips = {};
+  function familyCapture(capture) {
+    const file = capture?.file;
+    if (typeof file !== "string") return;
+    if (familyFiles.has(file) || !validClip(capture.clip)) {
+      rejected.add(file);
+      delete confirmed[file];
+      return;
+    }
+    familyFiles.add(file);
+    if (rejected.has(file)) return;
+    delete confirmed[file];
+    verify(capture, "png", true);
+    if (confirmed[file] !== capture.sha256) rejected.add(file);
+    else
+      verifiedFamilyClips[file] = {
+        sha256: capture.sha256,
+        clip: { ...capture.clip },
+      };
+  }
+  function enumerateProof(interaction) {
+    if (Array.isArray(interaction?.f04Proof?.captures))
+      for (const capture of interaction.f04Proof.captures)
+        familyCapture(capture);
+  }
+  for (const unit of manifest.units)
+    for (const rendered of unit.rendered) {
+      for (const state of rendered.browser ?? [])
+        for (const interaction of state.interactions ?? [])
+          enumerateProof(interaction);
+      for (const state of rendered.f04Widths ?? [])
+        for (const interaction of state.interactions ?? [])
+          enumerateProof(interaction);
+    }
+  for (const file of rejected) {
+    delete confirmed[file];
+    delete verifiedFamilyClips[file];
+  }
   // Overwrite any untrusted claim in the ZIP manifest itself.
-  return { ...manifest, verifiedFiles: confirmed };
+  const { verifiedFamilyClips: _untrustedFamilyClips, ...cleanManifest } =
+    manifest;
+  return {
+    ...cleanManifest,
+    verifiedFiles: confirmed,
+    ...(familyFiles.size ? { verifiedFamilyClips } : {}),
+  };
 }
 
 export function artifactReader(token, fetcher = fetch) {
@@ -614,6 +672,193 @@ function validAX(state, name, expanded) {
   );
 }
 
+export function testedF04Route(manifest, unit, current, archived, routePrefix) {
+  // A current candidate source, not the linked report, decides which native
+  // family proof is compulsory. Summary-only never earns lesson acceptance.
+  try {
+    const id = unit.lesson?.id;
+    const canonical = Boolean(lessonProfile(id));
+    const expected = familyDescriptors(
+      id,
+      current.interactions ?? [],
+      unit.mode,
+    );
+    const stray = (rendered) =>
+      (rendered.browser ?? []).some((state) =>
+        (state.interactions ?? []).some((i) => i.f04Proof !== undefined),
+      ) || rendered.f04Widths !== undefined;
+    if (!expected.length) {
+      if (stray(current) || stray(archived)) return false;
+      if (
+        unit.mode === "lesson" &&
+        (archived.interactions ?? []).some(
+          (i) => isF04Kind(i.kind) || i.family !== undefined,
+        )
+      )
+        return false;
+      return true;
+    }
+    if (
+      canonical &&
+      (unit.key !== id + ":" + unit.lesson.locale ||
+        current.locale !== unit.lesson.locale)
+    )
+      return false;
+    if (
+      archived.route !== current.route ||
+      archived.sha256 !== current.sha256 ||
+      archived.locale !== current.locale ||
+      archived.shellLocale !== current.shellLocale
+    )
+      return false;
+    const got = familyDescriptors(id, archived.interactions, unit.mode);
+    if (!isDeepStrictEqual(got, expected)) return false;
+
+    const validFiles = (proof) =>
+      proof.captures.every(
+        (c) =>
+          Object.hasOwn(manifest.verifiedFiles ?? {}, c.file) &&
+          manifest.verifiedFiles[c.file] === c.sha256 &&
+          Object.hasOwn(manifest.verifiedFamilyClips ?? {}, c.file) &&
+          isDeepStrictEqual(manifest.verifiedFamilyClips[c.file], {
+            sha256: c.sha256,
+            clip: c.clip,
+          }),
+      );
+    function compareProof(actual, recorded, descriptor, width, theme) {
+      const stem =
+        routePrefix +
+        "-" +
+        width +
+        "-" +
+        theme +
+        "-interaction-" +
+        descriptor.index;
+      if (
+        !validFamilyProof(
+          actual,
+          descriptor,
+          current,
+          width,
+          stem,
+          canonical,
+        ) ||
+        !validFamilyProof(
+          recorded,
+          descriptor,
+          current,
+          width,
+          stem,
+          canonical,
+        ) ||
+        !validFiles(recorded)
+      )
+        return false;
+      // Observed semantics are compared; measured dimensions may legitimately
+      // differ within the validated bounds. Exact asset-byte identities are
+      // independently required by validFamilyProof for both records.
+      return (
+        isDeepStrictEqual(actual.observed.paper, recorded.observed.paper) &&
+        isDeepStrictEqual(actual.observed.notes, recorded.observed.notes)
+      );
+    }
+    const regular = [
+      [1440, 900, "light"],
+      [390, 844, "dark"],
+    ];
+    if (current.browser?.length !== 2 || archived.browser?.length !== 2)
+      return false;
+    for (const [width, height, theme] of regular) {
+      const find = (rendered) =>
+        rendered.browser.filter(
+          (s) => s.width === width && s.height === height && s.theme === theme,
+        );
+      const first = find(current),
+        second = find(archived);
+      if (first.length !== 1 || second.length !== 1) return false;
+      const [actual] = first,
+        [recorded] = second;
+      if (
+        [actual, recorded].some(
+          (state) =>
+            state.outcome !== "PASS" ||
+            state.shellLocale !== current.shellLocale ||
+            state.interactions?.length !== current.interactions.length,
+        )
+      )
+        return false;
+      const indexes = new Set(expected.map((d) => d.index));
+      for (const state of [actual, recorded]) {
+        if (
+          state.interactions.some(
+            (i, index) => !indexes.has(index) && i.f04Proof !== undefined,
+          )
+        )
+          return false;
+      }
+      for (const descriptor of expected) {
+        const a = actual.interactions[descriptor.index],
+          b = recorded.interactions[descriptor.index];
+        if (
+          a?.kind !== descriptor.item.kind ||
+          b?.kind !== descriptor.item.kind ||
+          a.result !== "PASS" ||
+          b.result !== "PASS" ||
+          !compareProof(a.f04Proof, b.f04Proof, descriptor, width, theme) ||
+          !isDeepStrictEqual(a.capture, primaryCapture(a.f04Proof)) ||
+          !isDeepStrictEqual(b.capture, primaryCapture(b.f04Proof))
+        )
+          return false;
+      }
+    }
+    const widths = mandatoryWidths(expected, unit.lesson.status ?? unit.status);
+    if (
+      current.f04Widths?.length !== widths.length ||
+      archived.f04Widths?.length !== widths.length
+    )
+      return false;
+    for (const [position, [width, height, theme]] of widths.entries()) {
+      const a = current.f04Widths[position],
+        b = archived.f04Widths[position];
+      const descriptors = descriptorsAtWidth(expected, width);
+      if (
+        [a, b].some(
+          (state) =>
+            state.width !== width ||
+            state.height !== height ||
+            state.theme !== theme ||
+            state.shellLocale !== current.shellLocale ||
+            state.outcome !== "PASS" ||
+            !validReflow(state.reflow, width) ||
+            state.interactions?.length !== descriptors.length,
+        )
+      )
+        return false;
+      for (const [i, descriptor] of descriptors.entries()) {
+        const actual = a.interactions[i],
+          recorded = b.interactions[i];
+        if (
+          actual.index !== descriptor.index ||
+          recorded.index !== descriptor.index ||
+          actual.kind !== descriptor.item.kind ||
+          recorded.kind !== descriptor.item.kind ||
+          !compareProof(
+            actual.f04Proof,
+            recorded.f04Proof,
+            descriptor,
+            width,
+            theme,
+          )
+        )
+          return false;
+      }
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function matchesArtifact(manifest, unit, product, render, receipt) {
   if (manifest.sourceHead !== receipt.candidate || manifest.product !== product)
     return false;
@@ -703,7 +948,8 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
                     expected,
                     `${routePrefix}-${width}-${theme}-interaction-${index}`,
                   ))) &&
-              (!prefix ||
+              (isF04Kind(expected.kind) ||
+                !prefix ||
                 (Object.hasOwn(stateSuffix, expected.kind) &&
                   boundPng(
                     observed.capture,
@@ -744,6 +990,7 @@ export function matchesArtifact(manifest, unit, product, render, receipt) {
         evidence.sha256 === digest &&
         (!unit.summary ||
           evidence.pdf?.resourceSha256 === item.pdf.resourceSha256) &&
+        testedF04Route(manifest, unit, current, evidence, routePrefix) &&
         tested(evidence, interactions ?? [], prefix, routePrefix) &&
         (!requiresLearnerText(unit, current) ||
           (validLearnerTextMetadata(unit, current, routeIndex) &&
