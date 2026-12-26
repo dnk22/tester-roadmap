@@ -159,6 +159,7 @@
 
 .learning-interactive .pbe-explorer .pbe-track {
   --pbe-columns: 4;
+  --pbe-other-layer-display: none;
   display: grid;
   grid-template-columns: repeat(var(--pbe-columns), minmax(0, 1fr));
   gap: 0.25rem;
@@ -243,19 +244,17 @@
   background: var(--tl-accent);
 }
 
-@container (width < 680px) {
-  .learning-interactive
-    .pbe-explorer
-    .pbe-layer[data-edge="lower"]
-    .pbe-layer-track
-    > span:not([data-region="lower"]),
-  .learning-interactive
-    .pbe-explorer
-    .pbe-layer[data-edge="upper"]
-    .pbe-layer-track
-    > span:not([data-region="upper"]) {
-    display: none;
-  }
+.learning-interactive
+  .pbe-explorer
+  .pbe-layer[data-edge="lower"]
+  .pbe-layer-track
+  > span:not([data-region="lower"]),
+.learning-interactive
+  .pbe-explorer
+  .pbe-layer[data-edge="upper"]
+  .pbe-layer-track
+  > span:not([data-region="upper"]) {
+  display: var(--pbe-other-layer-display);
 }
 
 @container (min-width: 580px) {
@@ -271,6 +270,7 @@
 @container (min-width: 680px) {
   .learning-interactive .pbe-explorer .pbe-track {
     --pbe-columns: 14;
+    --pbe-other-layer-display: block;
   }
 
   .learning-interactive .pbe-explorer .pbe-compact-label {
