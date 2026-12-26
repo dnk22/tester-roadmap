@@ -1,0 +1,174 @@
+---
+kind: "lesson"
+id: "foundation-f04-white-box-test-techniques"
+slug: "white-box-test-techniques"
+title: "Kỹ thuật kiểm thử hộp trắng"
+description: "Lần theo câu lệnh và cạnh trong một đoạn xử lý minh họa, tính độ bao phủ và dùng căn cứ độc lập để xét kết quả."
+order: 7
+moduleId: "foundation-f04"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, mục 4.3: White-box Test Techniques"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=42"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "JaCoCo: ví dụ về quy ước đếm coverage của một công cụ"
+    url: "https://www.jacoco.org/jacoco/trunk/doc/counters.html"
+    provider: "JaCoCo"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "optional"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+
+Bạn chỉ có một đoạn xử lý phí giao hàng, còn quy định tính phí chưa được làm rõ. Đọc đoạn xử lý ấy, bạn vẫn có thể chỉ ra chỗ nào bộ test chưa đi qua và chọn thêm dữ liệu để đi vào chỗ đó. Điều chưa thể nói là: “Mức phí đoạn xử lý cho ra đã đúng yêu cầu.”
+
+**White-box Testing** (kiểm thử dựa trên cấu trúc bên trong đối tượng kiểm thử) giúp bạn tìm test theo các thao tác và đường đi trong thiết kế hoặc mã. Trong bài này, bạn sẽ dò tay một đoạn xử lý giả định, không cần biết ngôn ngữ lập trình hay chạy chương trình. Sau đó, bạn sẽ dùng một quy định tính phí độc lập để xem việc đi qua đủ các cạnh trong sơ đồ còn bỏ sót điều gì.
+
+<LearningBlock id="f04-07-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Đọc một đoạn xử lý và đồ thị luồng điều khiển để lần theo câu lệnh có thể thực thi.
+- Tính và giải thích Statement Coverage, Branch Coverage trên các lượt dò tay và cả bộ test theo cách đếm đã nêu.
+- Đề xuất lượt kiểm mới từ cạnh chưa đi qua, rồi dùng một căn cứ độc lập và kinh nghiệm để xét điều mô hình còn bỏ sót.
+
+</LearningBlock>
+
+## Đọc thao tác và đường đi của đoạn xử lý
+
+Trong mô hình bên dưới, đoạn mô tả logic dùng **pseudocode** (cách viết ngắn để mô tả logic, không cần cú pháp của một ngôn ngữ lập trình). `member` cho biết người mua có phải thành viên hay không: `true` là có, `false` là không. Số 30 là **30 nghìn đồng**.
+
+- **S1** đặt phí ban đầu là 30 nghìn đồng.
+- Ở **IF**, đoạn xử lý hỏi “Người mua là thành viên?”. Nếu câu trả lời là có, luồng đi qua **S2** để đổi phí thành 0. Nếu không, luồng bỏ qua S2.
+- **S3** hiển thị mức phí đang có sau khi xử lý câu hỏi. Cả hai đường đều đi đến S3; không cần có chữ `ELSE` mới có đường bỏ qua S2.
+
+**Statement Testing** (chọn test để đi qua các câu lệnh có thể thực thi) nhìn vào ba thao tác S1, S2 và S3. Khi tính **Statement Coverage** (tỷ lệ câu lệnh có thể thực thi đã được test chạy qua), bài này đếm đúng ba mục đó. Không đếm số dòng, chú thích, `END IF` hay điểm kết thúc. Trong đồ thị của bài, IF là **điểm quyết định D**, không phải một thao tác thứ tư.
+
+**Control Flow Graph (CFG)** (sơ đồ các đường có thể đi khi đoạn mã chạy) cho thấy điều xảy ra giữa những thao tác đó. Hãy tìm hình thoi D. Hai mũi tên đi ra mang nhãn **T · Có** và **F · Không**; chữ T/F ở đây chỉ câu trả lời cho IF, **không** phải test đạt hay không đạt.
+
+## Đếm mũi tên, không chỉ đếm câu trả lời Có và Không
+
+**Decision Outcome** (kết quả ở điểm quyết định, giúp xác định đoạn mã đi tiếp đường nào) của IF này là T hoặc F. Kiểu quyết định khác có thể chọn một nhánh theo giá trị, như `switch/case`, hoặc chọn tiếp tục hay thoát vòng lặp. Nhưng đoạn xử lý còn có những bước đi **không cần quyết định**: từ S1, nó luôn tiếp tục đến D.
+
+**Branch Testing** (chọn test để đi qua các cạnh luồng điều khiển) xét mũi tên có hướng. Theo cách đếm CTFL dùng trong bài, **Branch Coverage** (tỷ lệ cạnh luồng điều khiển đã được test đi qua) gồm cả cạnh có điều kiện và không điều kiện. Sơ đồ bắt đầu tại S1, không tính cạnh đi vào S1; cạnh E5 rời S3 để kết thúc **có** trong mẫu số năm.
+
+<div class="lc-table-scroll" role="region" aria-label="Năm cạnh trong đồ thị luồng điều khiển" tabIndex="0">
+
+| Cạnh | Đi từ đâu đến đâu? | Khi nào đi? |
+| --- | --- | --- |
+| E1 | S1 → D | Luôn đi sau S1 |
+| E2 | D → S2 | T · Là thành viên |
+| E3 | D → S3 | F · Không là thành viên |
+| E4 | S2 → S3 | Luôn đi sau S2 |
+| E5 | S3 → Kết thúc | Luôn đi sau S3 |
+
+</div>
+
+Hai câu hỏi bây giờ có mẫu số khác nhau: **đã qua bao nhiêu câu lệnh trong 3** và **đã qua bao nhiêu cạnh trong 5**. Đó là hai cách xem **Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét). Ta chưa dùng những phân số này để nói phí tính đúng hay sai.
+
+## Tự chọn dữ liệu, lần theo mô hình
+
+Ở lượt đầu, thử đóng vai người mua là thành viên. Lần theo sơ đồ bằng mắt: từ D bạn chọn đường T hay F, và đoạn xử lý có thực hiện S2 không? Ghi hai dự đoán rồi thử. Bạn cũng có thể chọn không là thành viên trước; sau đó hãy thử lượt thành viên và dùng kết quả **riêng** của lượt đó để xem nó còn bỏ sót cạnh nào.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "f04-07-shipping-fee-coverage",
+    engineKey: "code-coverage-visualizer",
+    engineVersion: 1,
+    config: {
+      title: "Lần theo đoạn xử lý phí",
+      fixture: "shipping-fee-fragment-v1",
+    },
+  }}
+/>
+
+**Tìm test còn thiếu khi yêu cầu chưa rõ.** Sau khi tự lần theo lượt thành viên, hãy xem kết quả riêng của lượt đó. Bạn đã đi qua những câu lệnh nào? Đọc mục cạnh còn thiếu rồi chọn **một đầu vào** có thể đưa luồng qua cạnh ấy. Nếu đã thử cả hai lượt, bạn có thể chọn lại đầu vào T và chỉ nhìn số của case hiện tại. Thử lại T không làm tăng số bao phủ của cả bộ.
+
+Dùng phần chọn và dự đoán ở trên để kiểm ý tưởng. Lúc này bạn đang trả lời “Dữ liệu nào giúp đi qua cạnh còn thiếu?”, chưa trả lời “Phí bao nhiêu là đúng nghiệp vụ?”.
+
+<details data-f04-disclosure="CFG-WORKED">
+<summary>Xem cách lần theo hai lượt và gộp kết quả</summary>
+
+<div class="lc-table-scroll" role="region" aria-label="Lời giải lần theo hai lượt và gộp" tabIndex="0">
+
+| Đầu vào | Câu lệnh đã qua | Thứ tự cạnh đã qua | Statement Coverage | Branch Coverage |
+| --- | --- | --- | ---: | ---: |
+| Thành viên, T | S1, S2, S3 | E1, E2, E4, E5 | 3/3 | 4/5 |
+| Không là thành viên, F | S1, S3 | E1, E3, E5 | 2/3 | 3/5 |
+| Gộp hai lượt | S1, S2, S3 | E1–E5 là một tập, không phải một đường đi | 3/3 | 5/5 |
+
+</div>
+
+Nếu chỉ lặp lượt thành viên, E3 vẫn thiếu. Lượt không là thành viên đi E3 và bỏ qua S2; nhờ đó hai lượt bổ sung cho nhau. Trong sơ đồ này, đi đủ năm cạnh bảo đảm đã qua cả ba câu lệnh. Chiều ngược lại không đúng: riêng T đã đủ 3/3 câu lệnh nhưng chưa đi E3. Mẫu số 2 chỉ dùng nếu bạn hỏi “Trong **hai cạnh đi ra từ D**, đã đi bao nhiêu cạnh?”, không phải Branch Coverage của sơ đồ này. Khi đọc báo cáo của một công cụ, hãy kiểm tra công cụ đếm gì trước khi so kết quả.
+
+Thông tin về cấu trúc đủ để đề xuất lượt F dù yêu cầu về phí còn thiếu. Nhưng con số 30 của lượt F vẫn chỉ là **mức phí đoạn xử lý minh họa cho ra**.
+
+</details>
+
+Cấu trúc giúp bạn đề xuất lượt thử mới. Kết quả mà đoạn xử lý cho ra và kết quả đúng nghiệp vụ là hai điều khác nhau. Để đánh giá kết quả, **Test Oracle** (căn cứ xác định kết quả mong đợi hoặc đánh giá kết quả quan sát được) phải đến từ một nguồn phù hợp, chẳng hạn yêu cầu đã thống nhất. Không dùng chính dòng mã đang kiểm để tự xác nhận nó tính đúng phí.
+
+## Cùng một đường đi, khác kết quả mong đợi
+
+Bây giờ nhóm làm rõ quy định phí B02. Tổng tiền hàng là số nguyên không âm, tính theo **nghìn đồng**. Thành viên **hoặc** người mua có tổng tiền hàng từ **500** trở lên được miễn phí giao hàng. Trường hợp còn lại trả **30**.
+
+**Black-box Testing** (kiểm thử dựa trên hành vi mong đợi, không cần xem cấu trúc bên trong) cho bạn một hướng chọn dữ liệu khác. Để kiểm cách xử lý ngưỡng của B02, bạn muốn thử người mua không là thành viên ở **499 và 500**, hay **lặp lại lượt thành viên**? Hãy dự đoán B02 đòi mức phí nào cho dữ liệu bạn chọn, đồng thời dự đoán mức phí đoạn xử lý minh họa sẽ cho ra, rồi mở phần đối chiếu.
+
+<details data-f04-disclosure="B02-COMPARISON">
+<summary>Đối chiếu yêu cầu B02 với đoạn xử lý</summary>
+
+<div class="lc-table-scroll" role="region" aria-label="Kết quả mô hình và yêu cầu B02" tabIndex="0">
+
+| Người mua | Tổng tiền hàng (nghìn đồng) | Đường trong đoạn xử lý | Phí mô hình cho (nghìn đồng) | Phí B02 yêu cầu (nghìn đồng) |
+| --- | ---: | --- | ---: | ---: |
+| Không là thành viên | 499 | F | 30 | 30 |
+| Không là thành viên | 500 | F | 30 | 0 |
+
+</div>
+
+Chọn **499 và 500** để kiểm hai phía của ngưỡng trong cùng điều kiện không là thành viên. Ở 499 chưa đạt ngưỡng nên B02 vẫn thu 30; ở 500 vừa đủ ngưỡng nên B02 miễn phí.
+
+Đoạn xử lý chỉ nhìn `member`, vì thế cả hai đi cùng đường F và đều cho 30. Nếu coi đoạn xử lý này là toàn bộ phần tính phí, nó không đáp ứng B02 ở 500. Đây là đối chiếu **mô hình với yêu cầu**, không phải bằng chứng đã phát hiện lỗi trên sản phẩm thật. Lặp thành viên không kiểm được điều kiện miễn phí mà B02 dành cho người không là thành viên.
+
+Ngay cả khi đã đi đủ năm cạnh, phần kiểm tra tổng tiền bị thiếu không tự sinh ra một cạnh để bạn đánh dấu.
+
+</details>
+
+Chính các test chọn từ yêu cầu cũng có thể cho số đo **Code Coverage** (độ bao phủ của các mục trong mã, như câu lệnh và cạnh) nếu bạn chạy chúng ở môi trường đo được. Trong bài này ta chỉ dò tay mô hình, không có số đo thực tế.
+
+## Nhận biết mình đang đếm thứ gì
+
+<div class="lc-table-scroll" role="region" aria-label="Nhận biết mục đếm của bốn tiêu chí" tabIndex="0">
+
+| Tiêu chí | Mục được đếm |
+| --- | --- |
+| Statement Coverage | Từng câu lệnh có thể thực thi đã được đi qua. |
+| Branch Coverage | Từng cạnh luồng điều khiển đã đi qua, có hoặc không có điều kiện theo cách đếm đã nêu. |
+| Condition Coverage (mức bao phủ giá trị đúng/sai của từng điều kiện logic riêng) | True/False của từng điều kiện **thực sự được đánh giá**, không phải kết quả của cả quyết định. |
+| Path Coverage (mức bao phủ các đường thực thi trong phạm vi đang xét) | Cả một đường theo chuỗi cạnh đúng thứ tự, không phải từng cạnh riêng. |
+
+</div>
+
+Nếu một quyết định phối hợp nhiều điều kiện, có thể mỗi điều kiện riêng đã từng đúng và sai mà kết quả chung vẫn chưa đủ các khả năng. Nếu trình xử lý bỏ qua một điều kiện vì đã đủ thông tin để quyết định, đừng tính như điều kiện đó đã được đánh giá. Tương tự, đi qua từng cạnh ở các lượt khác nhau không có nghĩa đã đi qua mọi **chuỗi** cạnh; vòng lặp có thể tạo ra rất nhiều, thậm chí vô hạn đường.
+
+## Thêm một test dựa trên kinh nghiệm
+
+**Experience-based Testing** (kiểm thử dựa vào kinh nghiệm để nghĩ ra tình huống đáng kiểm tra) giúp bạn đề xuất dữ liệu mà các kỹ thuật khác có thể bỏ sót.
+
+Ví dụ riêng, không liên quan đến phí: để tính thời gian trung bình, một đoạn xử lý chia tổng thời gian cho số lượt. Bạn đã đi qua phép chia với **2 lượt**. Để tìm dữ liệu dễ gây vấn đề, nên **lặp 2** hay **thử 0 lượt**? Hãy nghĩ vì sao một trong hai dữ liệu đáng thử hơn, rồi mở lời giải.
+
+<details data-f04-disclosure="EXPERIENCE-ZERO">
+<summary>Xem lý do chọn dữ liệu</summary>
+
+**Thử 0 lượt.** Kinh nghiệm cho bạn biết mẫu số 0 là tình huống phép chia thông thường không xác định. Đó là lý do để đề xuất test, **chưa** nói sản phẩm có lỗi hoặc sẽ hiện thông báo nào. Bạn còn phải làm rõ hệ thống nên xử lý thế nào khi chưa có lượt nào.
+
+</details>
+
+Ba cách nhìn có thể bổ sung cho nhau: cấu trúc chỉ ra những phần chưa đi qua, yêu cầu cho biết dữ liệu nào cần kiểm và kết quả nào cần đạt, kinh nghiệm giúp bạn nghĩ đến các tình huống đặc biệt. Bao phủ thêm phần cấu trúc có thể tăng thông tin về những gì đã kiểm; nó không thay yêu cầu, không thử thay mọi dữ liệu và không bảo đảm phần mềm không còn lỗi.
