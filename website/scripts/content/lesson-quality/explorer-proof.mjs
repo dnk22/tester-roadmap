@@ -111,6 +111,7 @@ export async function explorerSnapshot(root, variant) {
       "bva-missing",
       "bva-extra",
       "bva-coverage",
+      "bva-coverage-count",
     ])
       await absence(part(root, name));
   }
@@ -122,7 +123,9 @@ export async function explorerSnapshot(root, variant) {
           required: await numericList(part(root, "bva-required")),
           missing: await numericList(part(root, "bva-missing")),
           extra: await numericList(part(root, "bva-extra")),
-          coverage: await ratio(part(root, "bva-coverage")),
+          coverage: await ratio(
+            part(part(root, "bva-coverage"), "bva-coverage-count"),
+          ),
         }
       : null,
   };

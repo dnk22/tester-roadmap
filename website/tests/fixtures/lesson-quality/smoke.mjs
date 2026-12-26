@@ -15,6 +15,7 @@ import {
 import { evaluateUnit } from "../../../scripts/content/lesson-quality/evaluate.mjs";
 import { capture } from "../../../scripts/content/lesson-quality/browser.mjs";
 import { verifyDecision } from "../../../scripts/content/lesson-quality/decision-proof.mjs";
+import { verifyStateTransitionResize } from "../../../scripts/content/lesson-quality/state-transition-proof.mjs";
 import { inspectUnit } from "../../../scripts/content/lesson-quality/candidate.mjs";
 import {
   readLesson,
@@ -637,6 +638,11 @@ version: 1
         );
         await narrowContext.close();
       }
+      report.b03Resize = await verifyStateTransitionResize(
+        learnerBrowser,
+        preview.url,
+        familyLesson,
+      );
     } finally {
       await learnerBrowser.close();
     }

@@ -5,7 +5,6 @@ import {
   captureScene,
   checkedValue,
   checkpointRecorder,
-  checkOverlay,
   choose,
   click,
   input,
@@ -18,6 +17,7 @@ import {
   unique,
   visible,
 } from "./f04-proof-runtime.mjs";
+import { isolate } from "./preview.mjs";
 const states = ["P", "D", "C", "X"];
 const events = {
   pay: "Thanh toán thành công",
@@ -31,10 +31,266 @@ const external = [
   "GUARD-COVERAGE",
 ];
 
+const WIDE_MIN = 790;
+const tiers = b03Assets["b03-order"];
+
+// Actual decoded geometry is the proof; readiness/request attributes only
+// select when to inspect it. A matching rectangle alone cannot identify the
+// image bytes, intrinsic aspect ratio or the coordinate space of SVG marks.
+async function graphGeometry(root, requested, displayed = requested) {
+  const graph = root.locator(
+    `[data-f04-part="model-graph"][data-b03-requested-tier="${requested}"][data-b03-geometry-ready="true"]`,
+  );
+  await unique(graph);
+  const img = graph.locator(
+    `[data-f04-part="graph-image"][data-tier="${displayed}"]`,
+  );
+  await visible(img);
+  await img.evaluate(async (image) => {
+    const source = image.currentSrc;
+    await image.decode();
+    if (image.currentSrc !== source)
+      throw new Error("B03 source changed during actual DOM decode.");
+  });
+  const actual = await graph.evaluate((figure) => {
+    const image = figure.querySelector('[data-f04-part="graph-image"]');
+    const overlay = figure.querySelector('[data-f04-part="graph-overlay"]');
+    const region = figure.closest('[data-f04-part="graph-region"]');
+    const box = (el) => {
+      const { x, y, width, height } = el.getBoundingClientRect();
+      return { x, y, width, height };
+    };
+    const painted = (el) =>
+      getComputedStyle(el).visibility === "visible" &&
+      getComputedStyle(el).display !== "none" &&
+      Number(getComputedStyle(el).opacity) > 0 &&
+      !el.closest("[hidden]") &&
+      el.getBoundingClientRect().width > 0 &&
+      el.getBoundingClientRect().height > 0;
+    const view = overlay.viewBox.baseVal;
+    return {
+      source: image.currentSrc,
+      origin: figure.ownerDocument.location.origin,
+      complete: image.complete,
+      tier: image.dataset.tier,
+      natural: [image.naturalWidth, image.naturalHeight],
+      requested: figure.getAttribute("data-b03-requested-tier"),
+      ready: figure.getAttribute("data-b03-geometry-ready"),
+      image: box(image),
+      overlay: box(overlay),
+      imagePainted: painted(image),
+      overlayPainted: painted(overlay),
+      viewBox: [view.x, view.y, view.width, view.height],
+      regionWidth: region.getBoundingClientRect().width,
+      activeMarks: [...overlay.querySelectorAll('[data-f04-mark="active"]')]
+        .filter((node) =>
+          node instanceof SVGPathElement
+            ? painted(overlay) &&
+              getComputedStyle(node).visibility === "visible" &&
+              node.getTotalLength() > 0
+            : painted(node),
+        )
+        .map((node) => node.getAttribute("data-f04-key"))
+        .sort(),
+    };
+  });
+  const expected = tiers[displayed];
+  const url = new URL(actual.source);
+  assert.equal(url.origin, actual.origin);
+  assert.match(
+    url.pathname,
+    new RegExp("/b03-order-" + displayed + "(?:\\.[^/]+)?\\.svg$", "u"),
+  );
+  assert.equal(actual.complete, true);
+  assert.equal(actual.requested, requested);
+  assert.equal(actual.ready, "true");
+  assert.equal(actual.tier, displayed);
+  assert.deepEqual(actual.natural, [expected.width, expected.height]);
+  assert.deepEqual(actual.viewBox, [0, 0, expected.width, expected.height]);
+  assert.ok(
+    actual.imagePainted && actual.overlayPainted,
+    "A verified B03 graph must display the decoded image and matching marks.",
+  );
+  assert.ok(actual.image.width > 0 && actual.image.height > 0);
+  assert.ok(
+    actual.image.width <= actual.regionWidth + 1,
+    "B03 decoded image must fit the actual graph region.",
+  );
+  assert.ok(
+    Math.abs(
+      actual.image.height -
+        (actual.image.width * expected.height) / expected.width,
+    ) <= 2,
+    "B03 painted image aspect ratio differs from the decoded original.",
+  );
+  assert.ok(
+    ["x", "y", "width", "height"].every(
+      (key) => Math.abs(actual.image[key] - actual.overlay[key]) <= 2,
+    ),
+    "B03 marked SVG must align to the actual decoded image.",
+  );
+  return {
+    requested,
+    displayed,
+    source: url.pathname,
+    natural: actual.natural,
+    viewBox: actual.viewBox,
+    regionWidth: actual.regionWidth,
+    imageWidth: actual.image.width,
+    imageHeight: actual.image.height,
+    activeMarks: actual.activeMarks,
+  };
+}
+async function settledGraph(root) {
+  const region = await visible(part(root, "graph-region"));
+  const width = await region.evaluate((el) => el.getBoundingClientRect().width);
+  const requested = width >= WIDE_MIN ? "wide" : "compact";
+  return graphGeometry(root, requested);
+}
+
+// Observe the real in-document picture at rendering frames and after relevant
+// DOM mutations. No source/geometry assignment, mock dimensions, or CSS
+// override is performed by this observer.
+async function monitorGeometry(root) {
+  return root.evaluateHandle((element) => {
+    let frames = 0,
+      observations = 0,
+      pendingHidden = 0,
+      raf;
+    let requireCompact = false;
+    const failures = [];
+    const observe = (type) => {
+      observations++;
+      if (type === "frame") frames++;
+      const figure = element.querySelector('[data-f04-part="model-graph"]');
+      if (!figure) return;
+      const image = figure.querySelector('[data-f04-part="graph-image"]');
+      const overlay = figure.querySelector('[data-f04-part="graph-overlay"]');
+      if (!image || !overlay) {
+        if (failures.length < 12)
+          failures.push("Graph DOM disappeared during resize.");
+        return;
+      }
+      const visible = (el) => {
+        const style = getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        return (
+          style.display !== "none" &&
+          style.visibility === "visible" &&
+          Number(style.opacity) > 0 &&
+          !el.closest("[hidden]") &&
+          rect.width > 0 &&
+          rect.height > 0
+        );
+      };
+      const imageRect = image.getBoundingClientRect();
+      const overlayRect = overlay.getBoundingClientRect();
+      const view = overlay.viewBox.baseVal;
+      const natural = [image.naturalWidth, image.naturalHeight];
+      const tier =
+        natural[0] === 288 && natural[1] === 490
+          ? "compact"
+          : natural[0] === 900 && natural[1] === 308
+            ? "wide"
+            : null;
+      const source = image.currentSrc;
+      const imageVisible = visible(image);
+      const marksVisible =
+        visible(overlay) &&
+        [...overlay.querySelectorAll('[data-f04-mark="active"]')].some(
+          (node) =>
+            node instanceof SVGPathElement
+              ? getComputedStyle(node).visibility === "visible" &&
+                node.getTotalLength() > 0
+              : visible(node),
+        );
+      const ready = figure.getAttribute("data-b03-geometry-ready") === "true";
+      const aspect =
+        tier &&
+        Math.abs(
+          imageRect.height - (imageRect.width * natural[1]) / natural[0],
+        ) <= 2;
+      const aligned =
+        image.complete &&
+        tier &&
+        image.dataset.tier === tier &&
+        source.includes("/b03-order-" + tier) &&
+        new URL(source, figure.ownerDocument.location.href).origin ===
+          figure.ownerDocument.location.origin &&
+        imageVisible &&
+        visible(overlay) &&
+        aspect &&
+        view.x === 0 &&
+        view.y === 0 &&
+        view.width === natural[0] &&
+        view.height === natural[1] &&
+        ["x", "y", "width", "height"].every(
+          (key) => Math.abs(imageRect[key] - overlayRect[key]) <= 2,
+        );
+      if (!marksVisible && !ready) pendingHidden++;
+      // A hidden, not-ready overlay is permitted during an actual DOM image
+      // swap. A ready/visible mark with mismatched image or aspect never is.
+      if (
+        (requireCompact && image.dataset.tier !== "compact") ||
+        ((marksVisible || ready) && !aligned) ||
+        (imageVisible && image.complete && tier && !aspect)
+      ) {
+        if (failures.length < 12)
+          failures.push({
+            type,
+            ready,
+            marksVisible,
+            imageVisible,
+            tier,
+            source: source.split("/").at(-1),
+            requested: figure.getAttribute("data-b03-requested-tier"),
+            natural,
+            viewBox: [view.x, view.y, view.width, view.height],
+            image: [imageRect.width, imageRect.height],
+            overlay: [overlayRect.width, overlayRect.height],
+          });
+      }
+    };
+    const tick = () => {
+      observe("frame");
+      raf = requestAnimationFrame(tick);
+    };
+    const observer = new MutationObserver(() => observe("mutation"));
+    observer.observe(element, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: [
+        "src",
+        "viewBox",
+        "style",
+        "class",
+        "data-tier",
+        "data-b03-geometry-ready",
+        "data-b03-requested-tier",
+        "data-f04-mark",
+      ],
+    });
+    raf = requestAnimationFrame(tick);
+    return {
+      expectCompact(value) {
+        requireCompact = value;
+        observe("stale-window");
+      },
+      stop() {
+        cancelAnimationFrame(raf);
+        observer.disconnect();
+        return { frames, observations, pendingHidden, failures };
+      },
+    };
+  });
+}
+
 function orderedUnique(values) {
   return [...new Set(values)].sort();
 }
 async function marks(root, trace, current) {
+  const geometry = await settledGraph(root);
   const graph = await unique(part(root, "model-graph"));
   const matrix = await unique(part(root, "model-matrix"));
   assert.equal(await graph.locator("img").count(), 1);
@@ -65,6 +321,11 @@ async function marks(root, trace, current) {
   assert.deepEqual(actualCurrent, [current]);
   assert.deepEqual(actualEdges, edges);
   assert.deepEqual(actualCells, attempted);
+  assert.deepEqual(
+    geometry.activeMarks,
+    orderedUnique([current, ...visited, ...edges]),
+    "The actual decoded overlay must show precisely the case marks.",
+  );
   const latest = trace.at(-1);
   const latestCells = matrix.locator('[data-b03-cell][data-latest="true"]');
   if (latest) {
@@ -94,7 +355,6 @@ async function marks(root, trace, current) {
       0,
     );
   }
-  await checkOverlay(root, "graph-image", "graph-overlay");
 }
 async function rowData(locator) {
   const row = {};
@@ -230,6 +490,7 @@ async function references(page, canonical, width) {
   return result;
 }
 async function liveAsset(page, root, width) {
+  await settledGraph(root);
   const img = part(root, "graph-image");
   const asset = await recordAsset(
     page,
@@ -359,5 +620,208 @@ export async function verifyStateTransition(card, fallback, context) {
       reload: null,
     },
     captures: [before, valid, rejected, paper],
+  };
+}
+
+// Existing isolated fixture only. Use real network routing to hold the incoming
+// wide SVG; do not fake an image, replace its bytes or manipulate widget state.
+export async function verifyStateTransitionResize(browser, url, route) {
+  async function run(cold, stale = false) {
+    const initial = cold ? 1000 : 600;
+    const context = await browser.newContext({
+      viewport: { width: initial, height: 900 },
+      colorScheme: "light",
+      serviceWorkers: "block",
+    });
+    let release,
+      resolveRequest,
+      requestCount = 0,
+      monitor;
+    let released = false;
+    const held = new Promise((resolve) => {
+      release = resolve;
+    });
+    const requested = new Promise((resolve) => {
+      resolveRequest = resolve;
+    });
+    const completed = [];
+    const unexpected = [];
+    try {
+      await isolate(context, url);
+      const page = await context.newPage();
+      await page.route(
+        /\/b03-order-wide(?:\.[^/]+)?\.svg(?:\?.*)?$/u,
+        (route) => {
+          requestCount++;
+          resolveRequest();
+          const completion = held
+            .then(() => route.continue())
+            .catch((error) => {
+              // A superseded detached preload may be canceled by the browser.
+              if (!/abort|cancel|closed|handled|intercept/i.test(error.message))
+                unexpected.push(error.message);
+            });
+          completed.push(completion);
+          return completion;
+        },
+      );
+      const response = await page.goto(url + route, {
+        waitUntil: "domcontentloaded",
+      });
+      assert.equal(response?.status(), 200);
+      const card = page.locator(
+        '.learning-interactive[data-interactive-id="f04-gallery-b03"]',
+      );
+      const nativeRoot = await unique(
+        card.locator("astro-island > [data-f04-family-root]"),
+      );
+      monitor = await monitorGeometry(nativeRoot);
+      const root = await activate(card, "event", false);
+      const samples = [];
+      async function frame() {
+        await page.evaluate(
+          () =>
+            new Promise((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(resolve)),
+            ),
+        );
+      }
+      async function heldWide() {
+        let timer;
+        try {
+          await Promise.race([
+            requested,
+            new Promise((_, reject) => {
+              timer = setTimeout(
+                () =>
+                  reject(
+                    new Error("Actual wide SVG preload request was not held."),
+                  ),
+                10000,
+              );
+            }),
+          ]);
+        } finally {
+          clearTimeout(timer);
+        }
+        assert.ok(requestCount >= 1);
+        const read = await graphGeometry(root, "wide", "compact");
+        assert.ok(
+          read.regionWidth >= WIDE_MIN,
+          "Actual 1000px fixture region did not request wide.",
+        );
+        await frame();
+        samples.push({ viewport: 1000, held: true, ...read });
+        return read;
+      }
+      let before;
+      if (cold) {
+        await heldWide();
+      } else {
+        const compact = await settledGraph(root);
+        assert.equal(compact.displayed, "compact");
+        assert.ok(compact.regionWidth < WIDE_MIN);
+        // The learner has an actual traversed edge to preserve throughout
+        // the transition; all values are local synthetic B03 fixture input.
+        await choose(root, "event", "pay", false);
+        await choose(root, "acceptance", "yes", false);
+        await choose(root, "destination", "D", false);
+        await click(root, "commit", false);
+        before = await stateTransitionSnapshot(root);
+        assert.equal(before.state, "D");
+        assert.equal(before.trace.length, 1);
+        assert.equal(before.trace[0].edge, "edge-P-pay");
+        const ready = await graphGeometry(root, "compact");
+        assert.ok(ready.activeMarks.includes("edge-P-pay"));
+        samples.push({ viewport: 600, held: false, ...ready });
+        await page.setViewportSize({ width: 1000, height: 900 });
+        const first = await heldWide();
+        assert.deepEqual(first.activeMarks, ready.activeMarks);
+        await page.setViewportSize({ width: 600, height: 900 });
+        const restored = await graphGeometry(root, "compact");
+        assert.ok(restored.regionWidth < WIDE_MIN);
+        await frame();
+        assert.deepEqual(restored.activeMarks, ready.activeMarks);
+        samples.push({ viewport: 600, held: true, ...restored });
+        if (stale) {
+          await monitor.evaluate((m) => m.expectCompact(true));
+          const received = page.waitForResponse((response) => {
+            const path = new URL(response.url()).pathname;
+            return path.includes("/b03-order-wide") && path.endsWith(".svg");
+          });
+          released = true;
+          release();
+          const staleResponse = await received;
+          assert.equal(staleResponse.status(), 200);
+          assert.equal(await staleResponse.finished(), null);
+          await frame();
+          await frame();
+          const unchanged = await graphGeometry(root, "compact");
+          assert.deepEqual(unchanged.activeMarks, ready.activeMarks);
+          assert.deepEqual(await stateTransitionSnapshot(root), before);
+          samples.push({
+            viewport: 600,
+            held: false,
+            staleRelease: true,
+            ...unchanged,
+          });
+          await monitor.evaluate((m) => m.expectCompact(false));
+          await page.setViewportSize({ width: 1000, height: 900 });
+        } else {
+          await page.setViewportSize({ width: 1000, height: 900 });
+          const again = await heldWide();
+          assert.deepEqual(again.activeMarks, ready.activeMarks);
+        }
+      }
+      if (!released) {
+        released = true;
+        release();
+      }
+      const wide = await graphGeometry(root, "wide");
+      const asset = await liveAsset(page, root, 1000);
+      assert.equal(asset.tier, "wide");
+      await frame();
+      const final = await stateTransitionSnapshot(root);
+      if (cold) assert.deepEqual(final, expectedDefault("b03-order"));
+      else
+        assert.deepEqual(
+          final,
+          before,
+          "Rapid art resize changed actual B03 learner state.",
+        );
+      samples.push({ viewport: 1000, held: false, ...wide });
+      const observed = await monitor.evaluate((m) => m.stop());
+      await monitor.dispose();
+      monitor = undefined;
+      assert.ok(
+        observed.frames > 0 && observed.observations >= observed.frames,
+      );
+      assert.deepEqual(
+        observed.failures,
+        [],
+        "B03 displayed inaccurate geometry during actual resize.",
+      );
+      assert.deepEqual(
+        unexpected,
+        [],
+        "Unexpected failure releasing actual wide source.",
+      );
+      return { cold, stale, requestCount, samples, observed };
+    } finally {
+      release();
+      if (monitor) {
+        try {
+          await monitor.evaluate((m) => m.stop());
+        } catch {}
+        await monitor.dispose();
+      }
+      await context.close();
+      await Promise.allSettled(completed);
+    }
+  }
+  return {
+    rapid: await run(false),
+    stale: await run(false, true),
+    cold: await run(true),
   };
 }
