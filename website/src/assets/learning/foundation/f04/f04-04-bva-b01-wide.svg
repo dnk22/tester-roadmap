@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="832" height="182" viewBox="0 0 832 182" role="img" aria-labelledby="f04-04-bva-b01-wide-title f04-04-bva-b01-wide-desc" xml:lang="vi">
+<title id="f04-04-bva-b01-wide-title">Hai mép của B01 trên dải số nguyên</title>
+<desc id="f04-04-bva-b01-wide-desc">Các số nguyên liền kề cách nhau một đơn vị. Quy tắc đổi ở khoảng giữa 0 từ chối và 1 chấp nhận, rồi giữa 10 chấp nhận và 11 từ chối. Dải minh họa không giới hạn miền mọi số nguyên. Bản rộng hiển thị mọi vạch từ âm một đến mười hai.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="1" y="1" width="830" height="180" rx="14" fill="#FFFCF7" stroke="#AAB2BC"/>
+<text x="416" y="32" text-anchor="middle" font-size="23" font-weight="700" fill="#17212B">Miền B01: mọi số nguyên · Bước 1</text>
+<rect x="34" y="78" width="132" height="30" rx="0" fill="#EDF0F3" stroke="none"/><rect x="166" y="78" width="500" height="30" rx="0" fill="#F8DFC3" stroke="none"/><rect x="666" y="78" width="132" height="30" rx="0" fill="#EDF0F3" stroke="none"/><path d="M34 93L798 93" stroke="#17212B" stroke-width="2" fill="none"/><path d="M42 87L34 93l8 6" fill="none" stroke="#17212B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M790 87L798 93l-8 6" fill="none" stroke="#17212B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M166 65L166 108" stroke="#9B2F00" stroke-width="2" fill="none" stroke-dasharray="4 3"/><path d="M666 65L666 108" stroke="#9B2F00" stroke-width="2" fill="none" stroke-dasharray="4 3"/><text x="100" y="69" text-anchor="middle" font-size="19" font-weight="700" fill="#17212B">Từ chối</text><text x="416" y="69" text-anchor="middle" font-size="19" font-weight="700" fill="#17212B">Chấp nhận</text><text x="732" y="69" text-anchor="middle" font-size="19" font-weight="700" fill="#17212B">Từ chối</text><path d="M91 87L91 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="91" y="127" text-anchor="middle" font-size="19" font-weight="400" fill="#17212B">−1</text>
+<path d="M141 87L141 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="141" y="127" text-anchor="middle" font-size="19" font-weight="700" fill="#17212B">0</text>
+<path d="M191 87L191 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="191" y="127" text-anchor="middle" font-size="19" font-weight="700" fill="#17212B">1</text>
+<path d="M241 87L241 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="241" y="127" text-anchor="middle" font-size="19" font-weight="400" fill="#17212B">2</text>
+<path d="M291 87L291 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="291" y="127" text-anchor="middle" font-size="19" font-weight="400" fill="#17212B">3</text>
+<path d="M341 87L341 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="341" y="127" text-anchor="middle" font-size="19" font-weight="400" fill="#17212B">4</text>
+<path d="M391 87L391 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="391" y="127" text-anchor="middle" font-size="19" font-weight="400" fill="#17212B">5</text>
+<path d="M441 87L441 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="441" y="127" text-anchor="middle" font-size="19" font-weight="400" fill="#17212B">6</text>
+<path d="M491 87L491 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="491" y="127" text-anchor="middle" font-size="19" font-weight="400" fill="#17212B">7</text>
+<path d="M541 87L541 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="541" y="127" text-anchor="middle" font-size="19" font-weight="400" fill="#17212B">8</text>
+<path d="M591 87L591 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="591" y="127" text-anchor="middle" font-size="19" font-weight="400" fill="#17212B">9</text>
+<path d="M641 87L641 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="641" y="127" text-anchor="middle" font-size="19" font-weight="700" fill="#17212B">10</text>
+<path d="M691 87L691 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="691" y="127" text-anchor="middle" font-size="19" font-weight="700" fill="#17212B">11</text>
+<path d="M741 87L741 101" stroke="#17212B" stroke-width="2" fill="none"/><text x="741" y="127" text-anchor="middle" font-size="19" font-weight="400" fill="#17212B">12</text>
+<text x="166" y="157" text-anchor="middle" font-size="16" font-weight="700" fill="#17212B">Đổi giữa 0 và 1</text><text x="666" y="157" text-anchor="middle" font-size="16" font-weight="700" fill="#17212B">Đổi giữa 10 và 11</text>
+
+</g>
+</svg>

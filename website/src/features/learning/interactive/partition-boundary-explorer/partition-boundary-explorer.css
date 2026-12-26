@@ -1,0 +1,293 @@
+.learning-interactive .pbe-explorer {
+  container-type: inline-size;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.learning-interactive .pbe-explorer [hidden] {
+  display: none !important;
+}
+
+.learning-interactive .pbe-explorer [data-f04-part="prompt"]:focus {
+  outline: 2px solid var(--tl-link);
+  outline-offset: 2px;
+}
+
+.learning-interactive .pbe-explorer .pbe-active,
+.learning-interactive .pbe-explorer .pbe-ep-bands,
+.learning-interactive .pbe-explorer .pbe-criteria,
+.learning-interactive .pbe-explorer .pbe-result {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.75rem;
+}
+
+.learning-interactive .pbe-explorer .pbe-band,
+.learning-interactive .pbe-explorer .pbe-result {
+  padding: 0.5rem;
+  border: 1px solid var(--tl-border);
+  border-radius: 0.5rem;
+}
+
+.learning-interactive .pbe-explorer .pbe-band h4,
+.learning-interactive .pbe-explorer .pbe-layer p {
+  margin: 0 0 0.375rem;
+}
+
+.learning-interactive .pbe-explorer .pbe-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.4rem;
+  min-inline-size: 0;
+}
+
+.learning-interactive .pbe-explorer .pbe-buttons > button,
+.learning-interactive .pbe-explorer .pbe-samples > button,
+.learning-interactive .pbe-explorer .pbe-ep-bands > section,
+.learning-interactive .pbe-explorer .pbe-criteria > fieldset,
+.learning-interactive .pbe-explorer .pbe-criteria label,
+.learning-interactive .pbe-explorer .pbe-result > *,
+.learning-interactive .pbe-explorer .pbe-layer-track > * {
+  margin-block-start: 0;
+}
+
+.learning-interactive .pbe-explorer .pbe-toggle {
+  min-block-size: var(--tl-control-height);
+  min-inline-size: var(--tl-control-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.375rem;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.learning-interactive .pbe-explorer .pbe-toggle[aria-pressed="true"] {
+  background: var(--tl-accent-surface-selected);
+  border-color: var(--tl-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.learning-interactive .pbe-explorer .pbe-static-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.learning-interactive .pbe-explorer .pbe-static-values > li {
+  margin-block-start: 0;
+}
+
+.learning-interactive .pbe-explorer summary {
+  min-block-size: var(--tl-control-height);
+  align-content: center;
+  cursor: pointer;
+}
+
+.learning-interactive .pbe-explorer summary:focus-visible,
+.learning-interactive .pbe-explorer .pbe-criteria label:has(:focus-visible) {
+  outline: 2px solid var(--tl-link);
+  outline-offset: 2px;
+}
+
+.learning-interactive .pbe-explorer .pbe-matrix-wrap {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.learning-interactive .pbe-explorer .pbe-matrix {
+  display: table;
+  min-inline-size: 0;
+  inline-size: 100%;
+  table-layout: fixed;
+}
+
+.learning-interactive .pbe-explorer .pbe-matrix caption {
+  text-align: start;
+  margin-block-end: 0.375rem;
+  font-weight: 600;
+}
+
+.learning-interactive .pbe-explorer .pbe-matrix :is(th, td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+  padding: 0.25rem;
+  vertical-align: middle;
+}
+
+.learning-interactive .pbe-explorer .pbe-matrix th:first-child {
+  inline-size: 39%;
+}
+
+.learning-interactive .pbe-explorer .pbe-matrix button {
+  inline-size: 100%;
+  min-inline-size: 44px;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.learning-interactive .pbe-explorer .pbe-criteria fieldset {
+  min-inline-size: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--tl-border);
+  border-radius: 0.5rem;
+}
+
+.learning-interactive .pbe-explorer .pbe-criteria legend {
+  font-weight: 600;
+}
+
+.learning-interactive .pbe-explorer .pbe-criteria label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: var(--tl-control-height);
+  cursor: pointer;
+}
+
+.learning-interactive .pbe-explorer .pbe-criteria input {
+  flex: none;
+  accent-color: var(--tl-accent);
+}
+
+.learning-interactive .pbe-explorer .pbe-track {
+  --pbe-columns: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--pbe-columns), minmax(0, 1fr));
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.learning-interactive .pbe-explorer .pbe-sample {
+  min-inline-size: 44px;
+  inline-size: 100%;
+  justify-self: stretch;
+  font-variant-numeric: tabular-nums;
+}
+
+.learning-interactive .pbe-explorer .pbe-sample[data-band="allow"] {
+  border-block-end-width: 3px;
+}
+
+.learning-interactive .pbe-explorer .pbe-compact-label {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.learning-interactive .pbe-explorer .pbe-lists {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.learning-interactive .pbe-explorer .pbe-lists dt {
+  font-weight: 600;
+}
+
+.learning-interactive .pbe-explorer .pbe-lists dd {
+  margin-inline-start: 0;
+}
+
+.learning-interactive .pbe-explorer .pbe-layer-track > span {
+  position: relative;
+  min-inline-size: 0;
+  padding-block-start: 0.6rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--tl-muted);
+}
+
+.learning-interactive .pbe-explorer .pbe-layer-track > span[data-mark] {
+  color: var(--tl-text);
+  font-weight: 600;
+}
+
+.learning-interactive .pbe-explorer .pbe-layer-track > span[data-mark]::after {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  inset-inline: -0.125rem;
+  border-block-start: 2px solid var(--tl-accent);
+}
+
+.learning-interactive
+  .pbe-explorer
+  .pbe-layer-track
+  > span[data-mark="start"]::after {
+  inset-inline-start: 50%;
+}
+
+.learning-interactive
+  .pbe-explorer
+  .pbe-layer-track
+  > span[data-mark="end"]::after {
+  inset-inline-end: 50%;
+}
+
+.learning-interactive .pbe-explorer .pbe-layer-track > span[data-mark]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: 50%;
+  inline-size: 2px;
+  block-size: 0.45rem;
+  background: var(--tl-accent);
+}
+
+@container (max-width: 679px) {
+  .learning-interactive
+    .pbe-explorer
+    .pbe-layer[data-edge="lower"]
+    .pbe-layer-track
+    > span:not([data-region="lower"]),
+  .learning-interactive
+    .pbe-explorer
+    .pbe-layer[data-edge="upper"]
+    .pbe-layer-track
+    > span:not([data-region="upper"]) {
+    display: none;
+  }
+}
+
+@container (min-width: 580px) {
+  .learning-interactive .pbe-explorer .pbe-ep-bands {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .learning-interactive .pbe-explorer .pbe-criteria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 680px) {
+  .learning-interactive .pbe-explorer .pbe-track {
+    --pbe-columns: 14;
+  }
+
+  .learning-interactive .pbe-explorer .pbe-compact-label {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .learning-interactive .pbe-explorer .pbe-toggle[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+.learning-interactive .pbe-explorer .pbe-axis-state {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--tl-muted);
+  margin-block-start: 0.25rem;
+}

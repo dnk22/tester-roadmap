@@ -1,0 +1,230 @@
+---
+kind: "lesson"
+id: "foundation-f04-equivalence-partitioning"
+slug: "equivalence-partitioning"
+title: "Phân vùng tương đương"
+description: "Chia miền dữ liệu thành các vùng có cùng cách xử lý mong đợi, chọn đại diện và phân biệt độ bao phủ từng đầu vào với từng cặp."
+order: 3
+moduleId: "foundation-f04"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL Syllabus v4.0.1, §4.2.1: Equivalence Partitioning và Each Choice"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=39"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "ISTQB Glossary: Coverage"
+    url: "https://glossary.istqb.org/en_US/term/coverage?exact_matches_first=true"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import { partitionBoundaryExplorerExamples } from "../../../../../features/learning/interactive/partition-boundary-explorer/explorerSchemas.ts";
+import bandsWide from "../../../../../assets/learning/foundation/f04/f04-03-ep-bands-wide.svg?url&no-inline";
+import bandsCompact from "../../../../../assets/learning/foundation/f04/f04-03-ep-bands-compact.svg?url&no-inline";
+
+Một cửa hàng cho khách nhập số lượng từ 1 đến 10. Nếu chỉ được chọn vài số để thiết kế test, bạn sẽ lấy ba số bất kỳ hay chọn sao cho mỗi số giúp kiểm tra một phần khác của quy tắc?
+
+Bài này dùng **Equivalence Partitioning** (EP, gom dữ liệu dự kiến được xử lý giống nhau để chọn giá trị thử đại diện). Bạn sẽ chia dữ liệu theo cách xử lý, chọn đại diện cho các vùng, rồi xem điều gì thay đổi khi một bài toán có hai đầu vào.
+
+<LearningBlock id="f04-03-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Xác định miền và chia các giá trị có cùng cách xử lý mong đợi thành vùng không chồng lấn.
+- Chọn các giá trị đại diện và tính độ bao phủ theo vùng.
+- Phân biệt Each Choice với độ bao phủ theo từng cặp đầu vào.
+
+</LearningBlock>
+
+## Chốt miền trước khi chia vùng
+
+Bắt đầu với **Project B**, cửa hàng mô phỏng, tách biệt với ví dụ đăng nhập ở hai bài trước. Quy tắc **B01** cho phép chọn số lượng q từ 1 đến 10, kể cả 1 và 10. Bài chỉ xét q là số nguyên và chỉ hỏi cửa hàng cần chấp nhận hay từ chối số lượng đó.
+
+Nếu bạn so sánh 5 với 6, quy tắc cho cùng một kết quả mong đợi: chấp nhận. Nhưng số 0 không thuộc vùng của chúng: 0 cũng là số nguyên, song nằm dưới mức cho phép. Hãy nhìn vị trí của 0, 1, 10 và 11 trên dải dưới đây.
+
+<Figure caption="Quy tắc đổi giữa 0 và 1, rồi giữa 10 và 11. Hai mũi tên cho biết miền còn kéo dài.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={bandsWide}
+      width={832}
+      height={194}
+    />
+    <img
+      src={bandsCompact}
+      width={360}
+      height={274}
+      alt="Mọi số nguyên q chia thành ba vùng kề nhau: q đến 0 bị từ chối, từ 1 đến 10 kể cả hai đầu được chấp nhận, từ 11 trở lên bị từ chối."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+| Vùng theo thứ tự số nguyên                  | Cách xử lý theo B01 |
+| ------------------------------------------- | ------------------- |
+| Vùng thấp: …, −2, −1, 0; gồm 0              | Từ chối             |
+| Vùng chấp nhận: 1, 2, …, 10; gồm cả 1 và 10 | Chấp nhận           |
+| Vùng cao: 11, 12, 13, …; gồm 11             | Từ chối             |
+
+Mỗi vùng ở đây là một **Equivalence Partition** (nhóm giá trị được dự kiến xử lý cùng cách theo tiêu chí đã chọn). Để kiểm tra mô hình, bạn có thể tự hỏi: mỗi vùng có ít nhất một giá trị không? Một số có bị xếp vào hai vùng không? Có số nguyên nào không được xếp vào vùng nào không?
+
+Ba vùng không cần rộng bằng nhau. Nếu quy tắc xử lý riêng một giá trị, một vùng có thể chỉ gồm giá trị đó. Ở B01, ta tách phía dưới và phía trên khoảng cho phép để chọn dữ liệu thử ở cả hai phía. Cả hai đều có kết quả mong đợi là từ chối; điều đó không có nghĩa mỗi phía phải có thông báo lỗi hay luồng xử lý riêng.
+
+**Từ chối khác với chưa có quy tắc.** Với q = 0, B01 cho đủ căn cứ để mong đợi từ chối. Với ô bỏ trống, chữ “abc” hay số 1,5, B01 chưa nói phải xử lý ra sao vì chúng không phải số nguyên. Hãy ghi câu hỏi riêng, chẳng hạn: “Nếu người dùng nhập 1,5, hệ thống phải làm gì?” Đừng xếp các giá trị này vào vùng thấp hoặc vùng cao chỉ vì chúng trông có vẻ không hợp lệ.
+
+## Đếm số vùng có đại diện, không đếm số giá trị
+
+Giờ bạn cần chuẩn bị dữ liệu thử cho B01. Bạn có thể chọn bất kỳ số nguyên nào; bảng chọn bên dưới chỉ đưa ra vài số dễ so sánh.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "f04-03-b01-ep",
+    engineKey: "partition-boundary-explorer",
+    engineVersion: 1,
+    config: partitionBoundaryExplorerExamples.ep,
+  }}
+/>
+
+Đây là **Test Coverage** (cho biết bộ test bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét). Theo EP, mục cần bao phủ là **vùng**, không phải từng giá trị. Chia số vùng khác nhau đã có đại diện cho tổng số vùng trong mô hình rồi nhân 100% nếu cần ghi theo phần trăm.
+
+Giả sử một người chọn 5, 6 và 15. Hãy chỉ ra vùng còn thiếu và viết lại bộ ba số để mỗi vùng có đúng một đại diện. Sau đó hãy lập Test Case để mong đợi cách xử lý ở từng vùng.
+
+<details>
+  <summary>Đối chiếu bộ đại diện và Test Case</summary>
+
+“5 và 6 cùng đại diện cho 1–10; 15 đại diện cho vùng từ 11 trở lên. Bộ &#123;5, 6, 15&#125; bao phủ 2 trong 3 vùng, thiếu vùng q ≤ 0. Giữ 5, giữ 15 và thay 6 bằng 0 thì bộ &#123;0, 5, 15&#125; bao phủ 3/3 vùng. Chọn −1 thay 0 cũng bao phủ được vùng thấp. Số 1,5 không thuộc miền số nguyên, nên không bổ sung được vùng nào theo B01.”
+
+Để dùng bộ &#123;0, 5, 15&#125;, hãy ghi lại mỗi số đại diện cho vùng nào và bạn sẽ quan sát điều gì. Một **Test Case** (mô tả cách thử một tình huống, gồm dữ liệu và kết quả mong đợi) cần nhiều hơn một con số: người chạy phải biết gửi số đó vào đâu và so với điều gì.
+
+Với ba Test Case minh họa bên dưới, **Test Basis** (căn cứ để quyết định cần kiểm thử gì) là B01. Chuẩn bị phần chọn số lượng ở trạng thái có thể nhận q. Mỗi lần, gửi một số q để phần mềm quyết định có chấp nhận số lượng đó không.
+
+| Test Case | Giá trị và vùng đại diện | Expected Result (kết quả cần thấy theo B01) |
+| --------- | ------------------------ | ------------------------------------------- |
+| TC-B01-E1 | q = 0; vùng thấp         | Từ chối số lượng                            |
+| TC-B01-E2 | q = 5; vùng chấp nhận    | Chấp nhận số lượng                          |
+| TC-B01-E3 | q = 15; vùng cao         | Từ chối số lượng                            |
+
+_Cả ba Test Case mới ở bước thiết kế. Kết quả thực tế: chưa có._ “Chấp nhận số lượng” không có nghĩa còn đủ hàng hay đã đặt hàng thành công. B01 không quy định phí hoặc nội dung thông báo.
+
+Bộ dữ liệu trên đạt 3/3 vùng theo thiết kế, không phải đã chạy qua mọi giá trị hay đã chứng minh mọi giá trị đều xử lý đúng.
+
+</details>
+
+## Phân vùng không chỉ dùng cho các khoảng số
+
+Giả sử một mô hình riêng phân loại phương thức giao nhận. Quy tắc ghi rõ ba cách xử lý. Đọc bảng theo từng dòng, không cần xếp phương thức lên một trục số.
+
+| Nhóm phương thức              | Cách xử lý trong mô hình               |
+| ----------------------------- | -------------------------------------- |
+| pickup (nhận tại điểm)        | Xử lý theo phương thức nhận tại điểm   |
+| courier (giao qua đơn vị)     | Xử lý theo phương thức giao qua đơn vị |
+| Phương thức khác; ví dụ drone | Từ chối phương thức                    |
+
+Không phải cứ ngoài danh sách là ngoài miền. “Drone” là ví dụ thuộc nhóm “phương thức khác” mà quy tắc yêu cầu từ chối. Khác với số 1,5 ở B01, ở đây bạn có căn cứ để mong đợi từ chối.
+
+EP dùng được với dữ liệu có thứ tự như số lượng hoặc không có thứ tự như phương thức giao nhận. Vùng có thể rời rạc như các số nguyên, hoặc liên tục nếu mô hình cho phép mọi số thực trong một khoảng. Danh sách phương thức có thể hữu hạn; vùng số nguyên q ≤ 0 thì vô hạn.
+
+Bạn cũng có thể phân vùng đầu ra, giá trị cấu hình, tham số trao đổi giữa các hệ thống, giá trị liên quan đến thời gian hoặc giá trị bên trong hệ thống. Trước hết cần quy tắc đủ rõ, rồi kiểm tra xem có cách được phép để tạo điều kiện thử hoặc quan sát kết quả hay không.
+
+## Hai đầu vào: đủ từng loại chưa chắc đã đủ từng cặp
+
+Giữ nguyên mô hình phương thức bên trên và thêm đầu vào “Thành viên?” với hai lựa chọn “Có” và “Không”. Nếu chọn “Có”, chỉ dấu thành viên cần hiển thị tương ứng với “Có”; nếu chọn “Không”, chỉ dấu cần hiển thị tương ứng với “Không”.
+
+Trong **mô hình minh họa này**, cả sáu cặp đều gửi vào được. Bạn có thể quan sát độc lập cách xử lý phương thức và chỉ dấu thành viên, kể cả khi phương thức bị từ chối. Điều đó không có nghĩa cả sáu cặp là đơn hàng hợp lệ. Ví dụ này không xét phí giao hàng.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "f04-03-each-choice",
+    engineKey: "partition-boundary-explorer",
+    engineVersion: 1,
+    config: partitionBoundaryExplorerExamples.pairs,
+  }}
+/>
+
+**Đối chiếu một cách chọn:** Hãy tự đánh dấu vài cặp, rồi so sánh với bộ ba cặp minh họa bên dưới và giải thích hai cách đếm.
+
+<details>
+  <summary>Xem một bộ ba cặp và cách đếm</summary>
+
+Đây là một bộ ba cặp có đại diện ở mọi hàng và cột:
+
+| Phương thức               | Thành viên Có | Thành viên Không |
+| ------------------------- | ------------- | ---------------- |
+| Nhận tại điểm (pickup)    | Đã chọn       | Chưa chọn        |
+| Giao qua đơn vị (courier) | Chưa chọn     | Đã chọn          |
+| Khác (ví dụ drone)        | Đã chọn       | Chưa chọn        |
+
+Cả ba nhóm phương thức đều có đại diện (**3/3**) và cả hai nhóm thành viên đều có đại diện (**2/2**). Bộ này đạt **Each Choice** (mỗi vùng của từng đầu vào xuất hiện ít nhất một lần). Nếu đổi câu hỏi thành “Có bao nhiêu cặp thực sự trong bộ dữ liệu?”, chỉ có **3/6 cặp**. Đếm riêng từng đầu vào không thể cho biết mọi cặp có mặt hay chưa.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "f04-03-courier-member",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Chọn thêm cặp theo một mối lo cụ thể",
+      steps: [
+        {
+          id: "courier-member-indicator",
+          context:
+            "Giữ nguyên bộ ba cặp minh họa trong bảng. Nhóm lo chỉ dấu thành viên có thể hiển thị không đúng khi phương thức là giao qua đơn vị và khách là thành viên. Đây là mối lo giả định, chưa phải lỗi đã quan sát.",
+          prompt:
+            "Hãy chọn một trong ba cặp còn thiếu để kiểm tra trực tiếp mối lo này. Trước khi đối chiếu, hãy nói rõ bạn muốn giữ thông tin nào và thay đổi thông tin nào so với một cặp đã chọn.",
+          options: [
+            {
+              id: "pickup-no",
+              label: "Nhận tại điểm, thành viên Không",
+              feedback:
+                "Bạn thêm một cặp ở phương thức nhận tại điểm, không phải giao qua đơn vị. Vì vậy lần thử này không trực tiếp kiểm tra chỉ dấu thành viên ở cặp giao qua đơn vị, thành viên Có. Còn thiếu giao qua đơn vị, thành viên Có; và phương thức khác, thành viên Không. Theo thiết kế: 4/6 cặp; phương thức 3/3 nhóm, thành viên 2/2 nhóm.",
+            },
+            {
+              id: "courier-yes",
+              label: "Giao qua đơn vị, thành viên Có",
+              feedback:
+                "Giữ phương thức giao qua đơn vị, đổi thành viên từ Không sang Có. Hai cặp đều được xử lý theo phương thức giao qua đơn vị; chỉ dấu thành viên phải tương ứng với Có hoặc Không theo mô hình. Đây là cặp trực tiếp kiểm mối lo, không phải lỗi đã thấy. Còn thiếu nhận tại điểm, thành viên Không; và phương thức khác, thành viên Không. Theo thiết kế: 4/6 cặp; phương thức 3/3 nhóm, thành viên 2/2 nhóm.",
+            },
+            {
+              id: "other-no",
+              label: "Phương thức khác (drone), thành viên Không",
+              feedback:
+                "Mô hình từ chối phương thức này nhưng vẫn cho bạn quan sát chỉ dấu thành viên Không. Cặp này không kiểm tra giao qua đơn vị với thành viên Có. Còn thiếu nhận tại điểm, thành viên Không; và giao qua đơn vị, thành viên Có. Theo thiết kế: 4/6 cặp; phương thức 3/3 nhóm, thành viên 2/2 nhóm.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+Thêm bất kỳ một trong ba cặp đều làm bộ dữ liệu có 4/6 cặp; phương thức vẫn 3/3, thành viên vẫn 2/2. Cùng là 4/6, nhưng chỉ một cách chọn trực tiếp trả lời câu hỏi đang cần kiểm.
+
+</details>
+
+Trong một hệ thống khác, nếu phần mềm dừng ngay khi từ chối phương thức, bạn chưa thể nói lần chạy đó đã kiểm tra cách xử lý thành viên chỉ vì có nhập trạng thái thành viên. Hãy kiểm tra xem lần chạy thực sự cho bạn quan sát được kết quả nào. Ở bài này, việc hai đầu vào quan sát được độc lập là giả định của mô hình minh họa.
+
+## Mang cách chọn này sang một quy tắc khác
+
+Khi đọc một quy tắc mới, hãy ghi miền trước, rồi ghi cách xử lý mong đợi của từng vùng. Chọn một đại diện cho vùng được chấp nhận và cho các vùng bị từ chối theo quy tắc. Nếu có nhiều đầu vào, hỏi thêm: “Mình chỉ cần mỗi loại xuất hiện, hay phải xem một vài cặp cụ thể vì hai đầu vào có thể tương tác?”
+
+Bài tiếp theo quay lại B01. Số 5 là một đại diện tốt cho vùng chấp nhận theo EP; để xem phần mềm xử lý đúng chỗ quy tắc đổi hay không, bạn sẽ cần chọn những số khác.
+
+<LearningBlock id="f04-03-takeaways" kind="takeaways" locale="vi" label="Nhớ để áp dụng">
+
+- Chốt miền dữ liệu và cách xử lý mong đợi trước khi chia vùng, không tự đoán quy tắc cho dữ liệu ngoài miền.
+- Test Coverage theo EP đếm số vùng khác nhau có đại diện, không đếm số giá trị hay số lần xuất hiện.
+- Each Choice bao phủ từng nhóm của từng đầu vào; cần chọn các cặp phù hợp để kiểm trực tiếp mối lo về tương tác. Tỷ lệ trong bài là theo thiết kế, chưa phải kết quả chạy test.
+
+</LearningBlock>

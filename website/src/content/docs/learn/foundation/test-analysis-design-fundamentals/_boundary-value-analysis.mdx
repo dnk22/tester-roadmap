@@ -1,0 +1,221 @@
+---
+kind: "lesson"
+id: "foundation-f04-boundary-value-analysis"
+slug: "boundary-value-analysis"
+title: "Phân tích giá trị biên"
+description: "Tìm các giá trị ở hai phía của mép, xây tập theo 2-value và 3-value BVA, rồi tính độ bao phủ theo phương pháp và phạm vi."
+order: 4
+moduleId: "foundation-f04"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "ISTQB Glossary: Coverage"
+    url: "https://glossary.istqb.org/en_US/term/coverage?exact_matches_first=true"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import { partitionBoundaryExplorerExamples } from "../../../../../features/learning/interactive/partition-boundary-explorer/explorerSchemas.ts";
+import b01Wide from "../../../../../assets/learning/foundation/f04/f04-04-bva-b01-wide.svg?url&no-inline";
+import b01Compact from "../../../../../assets/learning/foundation/f04/f04-04-bva-b01-compact.svg?url&no-inline";
+import decimalWide from "../../../../../assets/learning/foundation/f04/f04-04-bva-decimal-wide.svg?url&no-inline";
+import decimalCompact from "../../../../../assets/learning/foundation/f04/f04-04-bva-decimal-compact.svg?url&no-inline";
+import rangeWide from "../../../../../assets/learning/foundation/f04/f04-04-bva-18-60-wide.svg?url&no-inline";
+import rangeCompact from "../../../../../assets/learning/foundation/f04/f04-04-bva-18-60-compact.svg?url&no-inline";
+
+Ở bài trước, số 5 đại diện cho vùng số lượng từ 1 đến 10. Nó giúp bạn kiểm tra một giá trị bình thường trong vùng. Nhưng nếu phần mềm lỡ từ chối 10, hoặc lỡ chấp nhận 11, chỉ thử 5 sẽ không cho bạn thấy điều đó.
+
+**Boundary Value Analysis** (BVA, chọn giá trị ở mép và sát mép nơi quy tắc đổi cách xử lý) tập trung vào những chỗ như vậy. Bạn sẽ tìm hai phía của một mép, chọn giá trị đủ cho cách kiểm thử đang dùng, rồi so sánh xem bộ dữ liệu của mình còn thiếu gì.
+
+<LearningBlock id="f04-04-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Xác định các giá trị biên và điểm kề theo miền dữ liệu.
+- Lập tập cần kiểm thử theo 2-value và 3-value BVA cho một hoặc cả hai mép.
+- Tính và giải thích độ bao phủ theo tiêu chí; phân biệt dự định chọn dữ liệu với bằng chứng chạy test.
+
+</LearningBlock>
+
+## “Sát mép” nghĩa là sát theo miền dữ liệu
+
+Giữ mô hình B01 của cửa hàng minh họa: số lượng q là **số nguyên bất kỳ**. Cửa hàng cần chấp nhận các số từ 1 đến 10, kể cả hai đầu; các số nguyên còn lại bị từ chối. Không xét tồn kho, phí hoặc việc đặt hàng thành công.
+
+Ở mép trên, 10 là số lớn nhất của vùng chấp nhận; 11 là số nhỏ nhất của vùng từ chối phía trên. Cả **10 và 11** đều là giá trị biên của vùng tương ứng. Chỗ đổi cách xử lý nằm **giữa** hai số. Ở mép dưới, 0 và 1 nằm ở hai phía tương tự.
+
+<Figure caption="Các vạch liền nhau cách 1 đơn vị. Dải chỉ cho thấy một phần miền; −1 và 12 không phải đầu mút.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={b01Wide}
+      width={832}
+      height={182}
+    />
+    <img
+      src={b01Compact}
+      width={360}
+      height={288}
+      alt="0 bị từ chối liền trước 1 được chấp nhận; 10 được chấp nhận liền trước 11 bị từ chối. Mọi số nguyên thuộc miền; hai đầu còn kéo dài."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Bản gọn lược các số 3 đến 8, vẫn được chấp nhận.
+
+| Mép      | Các vạch đến điểm đổi | Các vạch sau điểm đổi |
+| -------- | --------------------- | --------------------- |
+| Mép dưới | …, −1, 0: từ chối     | 1, 2, …: chấp nhận    |
+| Mép trên | …, 9, 10: chấp nhận   | 11, 12, …: từ chối    |
+
+**Equivalence Partitioning** (EP, gom dữ liệu dự kiến được xử lý giống nhau rồi chọn giá trị thử đại diện) có thể dùng 5 để đại diện cho vùng chấp nhận. BVA nhắm vào việc có xử lý đúng tại chỗ đổi quy tắc không. Các vùng dùng cho BVA phải có thứ tự và liền theo thứ tự đó: nếu hai giá trị ở cùng một vùng thì các giá trị giữa chúng cũng ở trong vùng. “Nhận tại điểm” và “giao qua đơn vị” không có một giá trị nằm liền bên trái hay bên phải; gắn mã 1 và 2 không tạo ra láng giềng cho BVA.
+
+### Khi bước không phải 1
+
+Xét một ví dụ khác, không phải số lượng B01. Giả sử miền chỉ gồm **các bội của 0,1**; quanh mép trên, 2,5 là giá trị cuối được chấp nhận và 2,6 là giá trị đầu bị từ chối. Bạn đang đi trên một lưới có bước 0,1, không phải miền mọi số thực.
+
+<Figure caption="Giữa 2,5 và 2,6 không có vạch nào trên lưới bước 0,1.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={decimalWide}
+      width={672}
+      height={177}
+    />
+    <img
+      src={decimalCompact}
+      width={360}
+      height={157}
+      alt="2,4 và 2,5 được chấp nhận; 2,6 và 2,7 bị từ chối; các vạch cách nhau 0,1."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Không có điểm nào trên lưới nằm giữa 2,5 và 2,6. Nếu tài liệu chỉ ghi một giới hạn thập phân mà chưa nói đầu vào nhận những giá trị nào, hãy hỏi độ phân giải trước khi chọn điểm kề. Không tự cộng trừ 1 hay thêm một lượng nhỏ tùy ý. Nếu miền thật sự có đầu mút mà không còn giá trị kề về một phía, đừng tạo thêm một điểm ngoài miền để đủ số lượng.
+
+## Từ giá trị biên đến bộ dữ liệu cần chọn
+
+Có hai cách chọn trong bài này:
+
+- **2-value BVA** (lấy mỗi giá trị biên và giá trị gần nhất ở vùng liền bên kia mép). Hãy tìm cặp kề nhau nằm ở hai phía của chỗ đổi.
+- **3-value BVA** (với mỗi giá trị biên, lấy chính giá trị đó và hai giá trị kề ngay trước, ngay sau nếu có). Làm riêng cho từng giá trị biên rồi gộp. Nếu một số xuất hiện trong hai nhóm, nó chỉ là một mục cần kiểm thử.
+
+Hãy dùng quy tắc trên, không đoán từ tên gọi. “3-value” không có nghĩa mỗi chỗ đổi chỉ cần đúng ba số.
+
+**Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) theo BVA được tính bằng số giá trị cần có khác nhau đã thực sự được kiểm thử, chia cho tổng số giá trị cần có của phương pháp và phạm vi đã xác định. Muốn biểu diễn theo phần trăm, nhân tỷ lệ với 100%.
+
+Ở đây bạn chưa chạy test. Để xem thiết kế đã đủ dữ liệu hay chưa, ta đếm các giá trị **khác nhau vừa đã chọn, vừa thuộc tập cần có**. Cùng cách đếm đó nhưng tỷ lệ mới là **độ bao phủ dự kiến theo thiết kế**. Muốn báo độ bao phủ thực tế, bạn phải dựa vào bằng chứng chạy để biết những giá trị nào đã thực sự được kiểm thử. Kết quả đúng hay sai là thông tin riêng.
+
+### Thử tại mép trên, rồi mở rộng phạm vi
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "f04-04-b01-bva",
+    engineKey: "partition-boundary-explorer",
+    engineVersion: 1,
+    config: partitionBoundaryExplorerExamples.bva,
+  }}
+/>
+
+**So sánh hai tỷ lệ.** Nếu chỉ giữ bộ số theo 2-value ở mép trên, thiết kế còn thiếu gì khi xét 3-value ở mép trên? Còn khi xét 2-value ở cả hai mép? Dự đoán các điểm thiếu trước khi đối chiếu.
+
+<details>
+  <summary>Vì sao hai tỷ lệ giống nhau nhưng vẫn còn thiếu những điểm khác nhau?</summary>
+
+Cùng bộ &#123;10, 11&#125;, độ bao phủ dự kiến 2/4 theo 3-value ở mép trên nghĩa là còn thiếu 9, 12; 2/4 theo 2-value ở cả hai mép nghĩa là còn thiếu 0, 1. Thêm 5 không tăng hai tỷ lệ này vì 5 không thuộc các tập cần có. Khi ghi một tỷ lệ, hãy ghi cả phương pháp, phạm vi và đó là tỷ lệ thiết kế hay thực tế.
+
+</details>
+
+### Tập khác, vẫn làm theo từng mép
+
+Xét mô hình riêng: mọi số nguyên đều thuộc miền, nhưng chỉ **18 đến 60**, kể cả hai đầu, được chấp nhận. Hãy tìm hai số kề nhau ở mỗi chỗ đổi, dự đoán bộ 2-value và 3-value cho **cả hai mép**, rồi mới đối chiếu.
+
+<Figure caption="Các vạch liền nhau trong từng đoạn cách 1 đơn vị. Phần giữa lược các số 20–58 vẫn thuộc vùng chấp nhận.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={rangeWide}
+      width={832}
+      height={192}
+    />
+    <img
+      src={rangeCompact}
+      width={360}
+      height={288}
+      alt="Mọi số nguyên; hai mép quanh 17 và 18, 60 và 61. Dải gọn lược 20 đến 58, không tạo thêm mép."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+<details>
+  <summary>Đối chiếu ví dụ 18–60</summary>
+
+Mép dưới là 17/18, mép trên là 60/61. Các vạch liền kề ở từng đoạn lần lượt là 16, 17 | 18, 19 và 59, 60 | 61, 62. Dấu ngắt giữa 19 và 59 chỉ lược số, không phải một mép nữa. 2-value cần &#123;17, 18, 60, 61&#125;. 3-value cần &#123;16, 17, 18, 19, 59, 60, 61, 62&#125;. Theo quy tắc, 18, 19, 59, 60 được chấp nhận; 16, 17, 61, 62 bị từ chối.
+
+</details>
+
+Nếu hai mép gần nhau, kết quả mở rộng từ mép này có thể trùng cả với kết quả ở mép kia. Chẳng hạn trên miền mọi số nguyên, nếu chỉ 4 và 5 được chấp nhận, các giá trị biên lần lượt là 3, 4, 5 và 6. Thử nhóm ba số quanh từng điểm trước khi đối chiếu.
+
+<details>
+  <summary>Đối chiếu trường hợp hai mép gần nhau</summary>
+
+Quanh 3 là &#123;2, 3, 4&#125;, quanh 4 là &#123;3, 4, 5&#125;, quanh 5 là &#123;4, 5, 6&#125;, quanh 6 là &#123;5, 6, 7&#125;. Gộp lại chỉ có sáu số &#123;2, 3, 4, 5, 6, 7&#125;, không phải 12 lượt xuất hiện. Chấp nhận 4, 5; từ chối 2, 3, 6, 7.
+
+</details>
+
+Trở lại ví dụ thập phân: hai điểm 2,5 và 2,6 nằm kề nhau ở hai phía mép. Theo 2-value bạn cần cặp nào ở chỗ đổi? Hãy dự đoán bạn cần thêm điểm nào nếu chuyển sang 3-value.
+
+<details>
+  <summary>Đối chiếu các điểm trên lưới 0,1</summary>
+
+2-value cần &#123;2,5; 2,6&#125;. 3-value bổ sung 2,4 và 2,7 vì đó là hai điểm ngoài liền kề trên lưới đã nêu.
+
+</details>
+
+## Vì sao có lúc cần thêm giá trị?
+
+Giả sử chỉ xét **q từ 9 đến 12 ở quanh mép trên B01**. Một cách xử lý sai giả định là chỉ chấp nhận q = 10, thay vì chấp nhận q ≤ 10 trong đoạn này. Đây là giả thuyết để so sánh dữ liệu thử, không phải lỗi đã quan sát.
+
+**Tự kiểm:** “Nếu chỉ thử 10 và 11, hai cách xử lý có cho kết quả khác nhau không? Giữa 9 và 12, bạn sẽ thử thêm số nào để phân biệt? Hãy nói kết quả mong đợi ở cả hai cách xử lý trước khi đối chiếu.”
+
+<details>
+  <summary>Đối chiếu kết quả của hai cách xử lý</summary>
+
+| Giá trị | Theo B01  | Giả định sai: chỉ chấp nhận q = 10 |
+| ------- | --------- | ---------------------------------- |
+| q = 9   | Chấp nhận | Từ chối                            |
+| q = 10  | Chấp nhận | Chấp nhận                          |
+| q = 11  | Từ chối   | Từ chối                            |
+| q = 12  | Từ chối   | Từ chối                            |
+
+10 và 11 cho kết quả giống nhau trong cả hai hàng. **9 phân biệt được**: lẽ ra chấp nhận nhưng cách xử lý giả định sẽ từ chối. Nếu bạn chọn 12, cả hai hàng đều từ chối. 12 vẫn là một mục cần có theo 3-value, nhưng không phân biệt hai cách xử lý trong giả thuyết này.
+
+</details>
+
+Các điểm sát mép có thể giúp phát hiện lỗi như dùng nhầm dấu so sánh, đặt sai ngưỡng hoặc bỏ qua một mép. Chúng không thay cho việc thử các tình huống khác trong vùng, và bao phủ đủ các điểm theo một tiêu chí không chứng minh tính năng đúng. Khi đọc kết quả thiết kế, hãy hỏi: “Đủ cho phương pháp nào, ở mép nào, và mình đã chạy hay mới chọn dữ liệu?”
+
+<LearningBlock id="f04-04-takeaways" kind="takeaways" locale="vi" label="Nhớ để áp dụng">
+
+- Điểm kề phụ thuộc vào miền dữ liệu và độ phân giải; không tạo điểm ngoài miền hay coi đầu dải minh họa là đầu mút thật.
+- 2-value lấy cặp ở hai phía của chỗ đổi; 3-value xét quanh từng giá trị biên, rồi gộp bỏ số trùng.
+- Khi báo Test Coverage, nêu phương pháp, phạm vi và bằng chứng đã chạy hay mới chọn dữ liệu. Bao phủ đủ một tiêu chí không chứng minh phần mềm đúng.
+
+</LearningBlock>
