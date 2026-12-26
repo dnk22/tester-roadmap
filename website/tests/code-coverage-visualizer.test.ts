@@ -27,7 +27,10 @@ function choose(
   predictedS2: Prediction,
 ) {
   let state = coverageReducer(start, { type: "membership", value: membership });
-  state = coverageReducer(state, { type: "predicted-edge", value: predictedEdge });
+  state = coverageReducer(state, {
+    type: "predicted-edge",
+    value: predictedEdge,
+  });
   return coverageReducer(state, { type: "predicted-s2", value: predictedS2 });
 }
 
@@ -37,7 +40,10 @@ function run(
   predictedEdge = (membership === "T" ? "E2" : "E3") as DecisionEdge,
   predictedS2 = (membership === "T" ? "yes" : "no") as Prediction,
 ) {
-  return coverageReducer(choose(start, membership, predictedEdge, predictedS2), { type: "commit" });
+  return coverageReducer(
+    choose(start, membership, predictedEdge, predictedS2),
+    { type: "commit" },
+  );
 }
 
 const counts = (sets: ReturnType<typeof currentCoverage>) => [
@@ -46,7 +52,10 @@ const counts = (sets: ReturnType<typeof currentCoverage>) => [
 ];
 
 test("config admits a single literal fixture, bounded title and no unsupported state or data", () => {
-  const base = { title: "  Lần theo mô hình  ", fixture: "shipping-fee-fragment-v1" };
+  const base = {
+    title: "  Lần theo mô hình  ",
+    fixture: "shipping-fee-fragment-v1",
+  };
   assert.deepEqual(codeCoverageVisualizerConfig.parse(base), {
     title: "Lần theo mô hình",
     fixture: "shipping-fee-fragment-v1",
@@ -63,7 +72,11 @@ test("config admits a single literal fixture, bounded title and no unsupported s
     { ...base, model: "shipping-fee-fragment-v1" },
     { title: base.title },
     null,
-  ]) assert.equal(codeCoverageVisualizerConfig.safeParse(invalid).success, false);
+  ])
+    assert.equal(
+      codeCoverageVisualizerConfig.safeParse(invalid).success,
+      false,
+    );
 });
 
 test("fixed traces reach exit over five defined edges with no entry or extra statement", () => {
@@ -95,10 +108,16 @@ test("fixed traces reach exit over five defined edges with no entry or extra sta
     assert.equal(trace.nodes[0], "S1");
     assert.equal(trace.nodes.at(-1), "exit");
     assert.equal(trace.edges.at(-1), "E5");
-    assert.deepEqual(trace.edges.map((edge) => endpoints[edge]), trace.nodes.slice(1).map((to, i) => [trace.nodes[i], to]));
+    assert.deepEqual(
+      trace.edges.map((edge) => endpoints[edge]),
+      trace.nodes.slice(1).map((to, i) => [trace.nodes[i], to]),
+    );
   }
   for (const input of ["true", false, 0, "", null, "E2"] as const) {
-    assert.throws(() => traceCoverage(input as unknown as Membership), /Unknown/);
+    assert.throws(
+      () => traceCoverage(input as unknown as Membership),
+      /Unknown/,
+    );
   }
 });
 
@@ -107,11 +126,23 @@ test("all eight prediction combinations commit only the selected actual trace", 
     const expected = traceCoverage(membership);
     for (const predictedEdge of ["E2", "E3"] as const) {
       for (const predictedS2 of ["yes", "no"] as const) {
-        const state = run(createCoverageState(), membership, predictedEdge, predictedS2);
+        const state = run(
+          createCoverageState(),
+          membership,
+          predictedEdge,
+          predictedS2,
+        );
         assert.deepEqual(state.current?.trace, expected);
-        assert.equal(state.current?.predictionsMatch, predictedEdge === expected.decision && predictedS2 === expected.executesS2);
+        assert.equal(
+          state.current?.predictionsMatch,
+          predictedEdge === expected.decision &&
+            predictedS2 === expected.executesS2,
+        );
         assert.deepEqual(state.seen, []);
-        assert.deepEqual(counts(currentCoverage(state.current)), membership === "T" ? [3, 4] : [2, 3]);
+        assert.deepEqual(
+          counts(currentCoverage(state.current)),
+          membership === "T" ? [3, 4] : [2, 3],
+        );
       }
     }
   }
@@ -120,7 +151,11 @@ test("all eight prediction combinations commit only the selected actual trace", 
 test("cold/incomplete/pending selections cannot produce, erase or relabel covered items", () => {
   const cold = createCoverageState();
   assert.equal(cold.mode, "single");
-  assert.deepEqual(cold.draft, { membership: null, predictedEdge: null, predictedS2: null });
+  assert.deepEqual(cold.draft, {
+    membership: null,
+    predictedEdge: null,
+    predictedS2: null,
+  });
   assert.equal(cold.current, null);
   assert.deepEqual(counts(currentCoverage(cold.current)), [0, 0]);
   assert.equal(isComplete(cold.draft), false);
@@ -142,13 +177,20 @@ test("cold/incomplete/pending selections cannot produce, erase or relabel covere
     { type: "predicted-edge", value: "E5" },
     { type: "predicted-s2", value: "unknown" },
     { type: "mode", value: "third" },
-  ]) assert.equal(coverageReducer(next, action as unknown as CoverageAction), next);
+  ])
+    assert.equal(
+      coverageReducer(next, action as unknown as CoverageAction),
+      next,
+    );
 });
 
 test("compare accumulates distinct coverage in either order, never a third path; repeats preserve union", () => {
   for (const first of ["T", "F"] as const) {
     const second = first === "T" ? "F" : "T";
-    let state = coverageReducer(createCoverageState(), { type: "mode", value: "compare" });
+    let state = coverageReducer(createCoverageState(), {
+      type: "mode",
+      value: "compare",
+    });
     state = run(state, first);
     const firstOnly = first === "T" ? [3, 4] : [2, 3];
     assert.deepEqual(counts(suiteCoverage(state.seen)), firstOnly);
@@ -170,9 +212,15 @@ test("compare accumulates distinct coverage in either order, never a third path;
 
 test("mode guard retains suite after Clear Current for either input; Clear All makes switching safe", () => {
   for (const membership of ["T", "F"] as const) {
-    const initial = coverageReducer(createCoverageState(), { type: "mode", value: "compare" });
+    const initial = coverageReducer(createCoverageState(), {
+      type: "mode",
+      value: "compare",
+    });
     const committed = run(initial, membership);
-    const blocked = coverageReducer(committed, { type: "mode", value: "single" });
+    const blocked = coverageReducer(committed, {
+      type: "mode",
+      value: "single",
+    });
     assert.equal(blocked.mode, "compare");
     assert.equal(blocked.notice, "mode-blocked");
     assert.equal(blocked.current, committed.current);
@@ -183,22 +231,40 @@ test("mode guard retains suite after Clear Current for either input; Clear All m
     assert.deepEqual(cleared.draft, initial.draft);
     assert.deepEqual(counts(currentCoverage(cleared.current)), [0, 0]);
     assert.deepEqual(counts(retained), membership === "T" ? [3, 4] : [2, 3]);
-    const stillBlocked = coverageReducer(cleared, { type: "mode", value: "single" });
+    const stillBlocked = coverageReducer(cleared, {
+      type: "mode",
+      value: "single",
+    });
     assert.equal(stillBlocked.mode, "compare");
     assert.equal(stillBlocked.notice, "mode-blocked");
     assert.equal(stillBlocked.current, null);
     assert.deepEqual(suiteCoverage(stillBlocked.seen), retained);
     const reset = coverageReducer(stillBlocked, { type: "clear-all" });
     assert.deepEqual({ ...reset, notice: null }, createCoverageState());
-    assert.equal(coverageReducer(reset, { type: "mode", value: "compare" }).mode, "compare");
+    assert.equal(
+      coverageReducer(reset, { type: "mode", value: "compare" }).mode,
+      "compare",
+    );
   }
   const single = run(createCoverageState(), "F");
-  assert.equal(coverageReducer(single, { type: "mode", value: "compare" }).mode, "single");
-  assert.equal(coverageReducer(coverageReducer(single, { type: "clear-current" }), { type: "mode", value: "compare" }).mode, "compare");
+  assert.equal(
+    coverageReducer(single, { type: "mode", value: "compare" }).mode,
+    "single",
+  );
+  assert.equal(
+    coverageReducer(coverageReducer(single, { type: "clear-current" }), {
+      type: "mode",
+      value: "compare",
+    }).mode,
+    "compare",
+  );
 });
 
 test("two lesson instances and fresh reload state do not share mutable traces or suite", () => {
-  const one = coverageReducer(createCoverageState(), { type: "mode", value: "compare" });
+  const one = coverageReducer(createCoverageState(), {
+    type: "mode",
+    value: "compare",
+  });
   const other = createCoverageState();
   const progressed = run(one, "T");
   assert.deepEqual(one.seen, []);
@@ -214,11 +280,26 @@ test("approved graph references are exact, contain five directed edges and no ex
     wide: "24ce119dd8d5262968b5ea0e92881b27595bd731d2c4a112136f058cebe9c591",
   };
   for (const variant of ["compact", "wide"] as const) {
-    const raw = readFileSync(new URL(`../src/assets/learning/foundation/f04/f04-07-cfg-${variant}.vi.svg`, import.meta.url));
-    assert.equal(createHash("sha256").update(raw).digest("hex"), expected[variant]);
+    const raw = readFileSync(
+      new URL(
+        `../src/assets/learning/foundation/f04/f04-07-cfg-${variant}.vi.svg`,
+        import.meta.url,
+      ),
+    );
+    assert.equal(
+      createHash("sha256").update(raw).digest("hex"),
+      expected[variant],
+    );
     const source = raw.toString("utf8");
-    const records = [...source.matchAll(/<path id="(?:compact|wide)-(E[1-5])" data-from="([^"]+)" data-to="([^"]+)"/g)];
+    const records = [
+      ...source.matchAll(
+        /<path id="(?:compact|wide)-(E[1-5])" data-from="([^"]+)" data-to="([^"]+)"/g,
+      ),
+    ];
     assert.equal(records.length, 5);
-    assert.deepEqual(records.map((record) => record.slice(1)), edgeIds.map((edge) => [edge, ...endpoints[edge]]));
+    assert.deepEqual(
+      records.map((record) => record.slice(1)),
+      edgeIds.map((edge) => [edge, ...endpoints[edge]]),
+    );
   }
 });

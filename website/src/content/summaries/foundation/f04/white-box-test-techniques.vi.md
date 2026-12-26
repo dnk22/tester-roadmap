@@ -43,11 +43,11 @@ T/F là kết quả logic của IF, không phải test đạt/rớt. E2 và E3 p
 
 **Statement Coverage** (tỷ lệ câu lệnh có thể thực thi đã được test chạy qua) đếm S1, S2, S3, không đếm số dòng; D chỉ là điểm quyết định theo cách biểu diễn này. **Branch Coverage** (tỷ lệ cạnh luồng điều khiển đã được test đi qua) đếm cả cạnh có điều kiện lẫn cạnh không điều kiện. CFG này có **5 cạnh**, gồm E5 ra điểm kết thúc và không có cạnh riêng đi vào S1.
 
-| Lượt dò tay | Câu lệnh | Cạnh theo thứ tự | Statements | Branches |
-| --- | --- | --- | ---: | ---: |
-| T · Thành viên | S1, S2, S3 | E1, E2, E4, E5 | 3/3 | 4/5 |
-| F · Không là thành viên | S1, S3 | E1, E3, E5 | 2/3 | 3/5 |
-| Gộp hai lượt | S1, S2, S3 | Tập E1–E5 | 3/3 | 5/5 |
+| Lượt dò tay             | Câu lệnh   | Cạnh theo thứ tự | Statements | Branches |
+| ----------------------- | ---------- | ---------------- | ---------: | -------: |
+| T · Thành viên          | S1, S2, S3 | E1, E2, E4, E5   |        3/3 |      4/5 |
+| F · Không là thành viên | S1, S3     | E1, E3, E5       |        2/3 |      3/5 |
+| Gộp hai lượt            | S1, S2, S3 | Tập E1–E5        |        3/3 |      5/5 |
 
 Riêng T đủ ba câu lệnh nhưng còn thiếu cạnh E3; lượt F đi đúng cạnh đó. Chỉ đếm mỗi mục một lần khi gộp. Trong CFG này, đủ năm cạnh thì đủ ba câu lệnh, nhưng chiều ngược lại không đúng. Hai cạnh T/F chỉ là hai cạnh đi ra từ D, không phải toàn bộ Branch Coverage. Khi so báo cáo của công cụ, kiểm tra quy ước đếm. Đây là các phân số trên mô hình, không phải số đo thực thi.
 
@@ -58,9 +58,9 @@ Riêng T đủ ba câu lệnh nhưng còn thiếu cạnh E3; lượt F đi đún
 Khi mới có đoạn mã, nhìn E3 còn thiếu sau lượt T đủ để đề xuất test F. Muốn kết luận phí đúng hay sai, vẫn cần **Test Oracle** (căn cứ xác định kết quả mong đợi hoặc đánh giá kết quả quan sát). B02 quy định: với tổng tiền hàng là số nguyên không âm tính theo nghìn đồng, thành viên **hoặc** tổng tiền từ **500** trở lên được miễn phí; các trường hợp khác trả **30**.
 
 | Không là thành viên | Đường | Mô hình cho (nghìn) | B02 yêu cầu (nghìn) |
-| --- | --- | ---: | ---: |
-| 499 nghìn | F | 30 | 30 |
-| 500 nghìn | F | 30 | 0 |
+| ------------------- | ----- | ------------------: | ------------------: |
+| 499 nghìn           | F     |                  30 |                  30 |
+| 500 nghìn           | F     |                  30 |                   0 |
 
 **Black-box Testing** (kiểm thử dựa trên hành vi mong đợi) gợi ý lấy 499 và 500 hai phía ngưỡng. Đoạn mô tả chỉ xét thành viên nên cùng đi F và cùng cho 30; B02 lại đòi 0 ở 500. Ngay cả 5/5 cạnh cũng không nhận ra chỉ bằng cách đếm rằng đoạn mô tả thiếu quy tắc này. Đây là chỗ không khớp giữa mô hình và yêu cầu, không phải lỗi đã quan sát trên sản phẩm.
 

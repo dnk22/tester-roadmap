@@ -79,7 +79,13 @@ export function CoverageRepresentation({
     if (!element?.complete || !width) {
       setPainted(null);
     } else {
-      setPainted(width === geometry.wide.width ? "wide" : width === geometry.compact.width ? "compact" : null);
+      setPainted(
+        width === geometry.wide.width
+          ? "wide"
+          : width === geometry.compact.width
+            ? "compact"
+            : null,
+      );
     }
   };
 
@@ -101,11 +107,15 @@ export function CoverageRepresentation({
   const variant = painted ?? selected ?? "compact";
   const art = geometry[variant];
   const synchronized = selected !== null && painted === selected;
-  const currentEdges = synchronized ? trace?.edges ?? [] : [];
-  const currentStatements = synchronized ? trace?.statements ?? [] : [];
+  const currentEdges = synchronized ? (trace?.edges ?? []) : [];
+  const currentStatements = synchronized ? (trace?.statements ?? []) : [];
 
   return (
-    <div ref={layout} className="coverage-representation" data-geometry={selected ?? "responsive"}>
+    <div
+      ref={layout}
+      className="coverage-representation"
+      data-geometry={selected ?? "responsive"}
+    >
       <pre data-f04-part="code">
         <code>
           {code.map(({ text, statement }, index) => (
@@ -113,7 +123,11 @@ export function CoverageRepresentation({
               key={index}
               className="coverage-code-line"
               data-f04-key={statement ?? undefined}
-              data-f04-mark={statement && trace?.statements.includes(statement) ? "active" : undefined}
+              data-f04-mark={
+                statement && trace?.statements.includes(statement)
+                  ? "active"
+                  : undefined
+              }
             >
               {text}
               {index < code.length - 1 ? "\n" : ""}
@@ -121,11 +135,21 @@ export function CoverageRepresentation({
           ))}
         </code>
       </pre>
-      <figure data-f04-part="coverage-graph" className="coverage-graph" data-geometry={selected ?? "responsive"}>
+      <figure
+        data-f04-part="coverage-graph"
+        className="coverage-graph"
+        data-geometry={selected ?? "responsive"}
+      >
         <div className="coverage-graph-art">
           <picture>
             <source
-              media={selected === null ? "(min-width: 1344px)" : selected === "wide" ? "all" : "not all"}
+              media={
+                selected === null
+                  ? "(min-width: 1344px)"
+                  : selected === "wide"
+                    ? "all"
+                    : "not all"
+              }
               srcSet={wideArt}
               width={geometry.wide.width}
               height={geometry.wide.height}
@@ -162,7 +186,9 @@ export function CoverageRepresentation({
                 {...art.boxes[id]}
                 rx={8}
                 data-f04-key={id}
-                data-f04-mark={currentStatements.includes(id) ? "active" : undefined}
+                data-f04-mark={
+                  currentStatements.includes(id) ? "active" : undefined
+                }
               />
             ))}
           </svg>

@@ -61,13 +61,13 @@ Trong mô hình bên dưới, đoạn mô tả logic dùng **pseudocode** (cách
 
 <div class="lc-table-scroll" role="region" aria-label="Năm cạnh trong đồ thị luồng điều khiển" tabIndex="0">
 
-| Cạnh | Đi từ đâu đến đâu? | Khi nào đi? |
-| --- | --- | --- |
-| E1 | S1 → D | Luôn đi sau S1 |
-| E2 | D → S2 | T · Là thành viên |
-| E3 | D → S3 | F · Không là thành viên |
-| E4 | S2 → S3 | Luôn đi sau S2 |
-| E5 | S3 → Kết thúc | Luôn đi sau S3 |
+| Cạnh | Đi từ đâu đến đâu? | Khi nào đi?             |
+| ---- | ------------------ | ----------------------- |
+| E1   | S1 → D             | Luôn đi sau S1          |
+| E2   | D → S2             | T · Là thành viên       |
+| E3   | D → S3             | F · Không là thành viên |
+| E4   | S2 → S3            | Luôn đi sau S2          |
+| E5   | S3 → Kết thúc      | Luôn đi sau S3          |
 
 </div>
 
@@ -99,11 +99,11 @@ Dùng phần chọn và dự đoán ở trên để kiểm ý tưởng. Lúc nà
 
 <div class="lc-table-scroll" role="region" aria-label="Lời giải lần theo hai lượt và gộp" tabIndex="0">
 
-| Đầu vào | Câu lệnh đã qua | Thứ tự cạnh đã qua | Statement Coverage | Branch Coverage |
-| --- | --- | --- | ---: | ---: |
-| Thành viên, T | S1, S2, S3 | E1, E2, E4, E5 | 3/3 | 4/5 |
-| Không là thành viên, F | S1, S3 | E1, E3, E5 | 2/3 | 3/5 |
-| Gộp hai lượt | S1, S2, S3 | E1–E5 là một tập, không phải một đường đi | 3/3 | 5/5 |
+| Đầu vào                | Câu lệnh đã qua | Thứ tự cạnh đã qua                        | Statement Coverage | Branch Coverage |
+| ---------------------- | --------------- | ----------------------------------------- | -----------------: | --------------: |
+| Thành viên, T          | S1, S2, S3      | E1, E2, E4, E5                            |                3/3 |             4/5 |
+| Không là thành viên, F | S1, S3          | E1, E3, E5                                |                2/3 |             3/5 |
+| Gộp hai lượt           | S1, S2, S3      | E1–E5 là một tập, không phải một đường đi |                3/3 |             5/5 |
 
 </div>
 
@@ -126,10 +126,10 @@ Bây giờ nhóm làm rõ quy định phí B02. Tổng tiền hàng là số ngu
 
 <div class="lc-table-scroll" role="region" aria-label="Kết quả mô hình và yêu cầu B02" tabIndex="0">
 
-| Người mua | Tổng tiền hàng (nghìn đồng) | Đường trong đoạn xử lý | Phí mô hình cho (nghìn đồng) | Phí B02 yêu cầu (nghìn đồng) |
-| --- | ---: | --- | ---: | ---: |
-| Không là thành viên | 499 | F | 30 | 30 |
-| Không là thành viên | 500 | F | 30 | 0 |
+| Người mua           | Tổng tiền hàng (nghìn đồng) | Đường trong đoạn xử lý | Phí mô hình cho (nghìn đồng) | Phí B02 yêu cầu (nghìn đồng) |
+| ------------------- | --------------------------: | ---------------------- | ---------------------------: | ---------------------------: |
+| Không là thành viên |                         499 | F                      |                           30 |                           30 |
+| Không là thành viên |                         500 | F                      |                           30 |                            0 |
 
 </div>
 
@@ -147,12 +147,12 @@ Chính các test chọn từ yêu cầu cũng có thể cho số đo **Code Cove
 
 <div class="lc-table-scroll" role="region" aria-label="Nhận biết mục đếm của bốn tiêu chí" tabIndex="0">
 
-| Tiêu chí | Mục được đếm |
-| --- | --- |
-| Statement Coverage | Từng câu lệnh có thể thực thi đã được đi qua. |
-| Branch Coverage | Từng cạnh luồng điều khiển đã đi qua, có hoặc không có điều kiện theo cách đếm đã nêu. |
+| Tiêu chí                                                                         | Mục được đếm                                                                                   |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Statement Coverage                                                               | Từng câu lệnh có thể thực thi đã được đi qua.                                                  |
+| Branch Coverage                                                                  | Từng cạnh luồng điều khiển đã đi qua, có hoặc không có điều kiện theo cách đếm đã nêu.         |
 | Condition Coverage (mức bao phủ giá trị đúng/sai của từng điều kiện logic riêng) | True/False của từng điều kiện **thực sự được đánh giá**, không phải kết quả của cả quyết định. |
-| Path Coverage (mức bao phủ các đường thực thi trong phạm vi đang xét) | Cả một đường theo chuỗi cạnh đúng thứ tự, không phải từng cạnh riêng. |
+| Path Coverage (mức bao phủ các đường thực thi trong phạm vi đang xét)            | Cả một đường theo chuỗi cạnh đúng thứ tự, không phải từng cạnh riêng.                          |
 
 </div>
 

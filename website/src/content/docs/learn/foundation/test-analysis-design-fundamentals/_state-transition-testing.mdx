@@ -47,8 +47,21 @@ Trong mô hình đơn hàng B03, một đơn mới bắt đầu ở **P · Chờ
 
 <Figure caption="Mũi tên chỉ những chuyển hợp lệ của đơn. Dấu Bắt đầu cho biết nơi đặt đơn mới, không phải một lần chuyển.">
   <picture>
-    <source media="(min-width: 830px) and (max-width: 1023px), (min-width: 1440px)" srcSet={b03OrderWide} width={900} height={308} />
-    <img src={b03OrderCompact} width={288} height={490} data-f04-reference="b03-order" alt="B03: bắt đầu tại P; pay đưa P đến D, receive đưa D đến C; cancel đưa P đến X. Không có mũi tên đi ra từ C hoặc X." decoding="async" loading="eager" />
+    <source
+      media="(min-width: 830px) and (max-width: 1023px), (min-width: 1440px)"
+      srcSet={b03OrderWide}
+      width={900}
+      height={308}
+    />
+    <img
+      src={b03OrderCompact}
+      width={288}
+      height={490}
+      data-f04-reference="b03-order"
+      alt="B03: bắt đầu tại P; pay đưa P đến D, receive đưa D đến C; cancel đưa P đến X. Không có mũi tên đi ra từ C hoặc X."
+      decoding="async"
+      loading="eager"
+    />
   </picture>
 </Figure>
 
@@ -63,9 +76,15 @@ Khi cùng một sự kiện có các điều kiện xử lý khác nhau, bảng 
   <thead>
     <tr>
       <th scope="col">Trạng thái trước</th>
-      <th scope="col"><code>pay</code> · Thanh toán thành công</th>
-      <th scope="col"><code>cancel</code> · Hủy đơn</th>
-      <th scope="col"><code>receive</code> · Nhận hàng</th>
+      <th scope="col">
+        <code>pay</code> · Thanh toán thành công
+      </th>
+      <th scope="col">
+        <code>cancel</code> · Hủy đơn
+      </th>
+      <th scope="col">
+        <code>receive</code> · Nhận hàng
+      </th>
     </tr>
   </thead>
   <tbody>
@@ -108,8 +127,21 @@ Trên mũi tên, bạn có thể viết `event [guard] / action`. **Guard** (đi
 
 <Figure caption="Ví dụ riêng: mũi tên Xem trước chỉ được đi khi bản nháp có nội dung.">
   <picture>
-    <source media="(min-width: 582px) and (max-width: 1023px), (min-width: 1210px)" srcSet={draftPreviewWide} width={550} height={192} />
-    <img src={draftPreviewCompact} width={288} height={203} data-f04-reference="draft-preview" alt="Cạnh hợp lệ Xem trước quay về Đang sửa khi bản nháp có nội dung và hiện bản xem trước." decoding="async" loading="eager" />
+    <source
+      media="(min-width: 582px) and (max-width: 1023px), (min-width: 1210px)"
+      srcSet={draftPreviewWide}
+      width={550}
+      height={192}
+    />
+    <img
+      src={draftPreviewCompact}
+      width={288}
+      height={203}
+      data-f04-reference="draft-preview"
+      alt="Cạnh hợp lệ Xem trước quay về Đang sửa khi bản nháp có nội dung và hiện bản xem trước."
+      decoding="async"
+      loading="eager"
+    />
   </picture>
 </Figure>
 
@@ -120,11 +152,23 @@ Nếu đưa ví dụ này vào bảng trạng thái, hàng sẽ là Đang sửa,
 <table data-f04-reference-table="draft-preview">
   <caption>Hai trường hợp Xem trước khi bản nháp đang sửa</caption>
   <thead>
-    <tr><th scope="col">Khi thử “Xem trước” ở Đang sửa</th><th scope="col">Mô hình xử lý</th><th scope="col">Trạng thái sau</th></tr>
+    <tr>
+      <th scope="col">Khi thử “Xem trước” ở Đang sửa</th>
+      <th scope="col">Mô hình xử lý</th>
+      <th scope="col">Trạng thái sau</th>
+    </tr>
   </thead>
   <tbody>
-    <tr><th scope="row">Có nội dung</th><td>Chấp nhận, hiện bản xem trước</td><td>Đang sửa</td></tr>
-    <tr><th scope="row">Chưa có nội dung</th><td>Từ chối, không hiện bản xem trước</td><td>Đang sửa</td></tr>
+    <tr>
+      <th scope="row">Có nội dung</th>
+      <td>Chấp nhận, hiện bản xem trước</td>
+      <td>Đang sửa</td>
+    </tr>
+    <tr>
+      <th scope="row">Chưa có nội dung</th>
+      <td>Từ chối, không hiện bản xem trước</td>
+      <td>Đang sửa</td>
+    </tr>
   </tbody>
 </table>
 
@@ -172,10 +216,10 @@ Nếu chuẩn bị sẵn một đơn ở D bằng dữ liệu kiểm thử, ho�
 
 **Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) không phải tỷ lệ test đạt. Trước khi tính, hãy chốt **mục nào được đếm** và **tổng cộng có bao nhiêu mục** trong B03. Số dưới đây chỉ đến từ những bước bạn đã thử trong mô hình; nó không đo sản phẩm thật.
 
-| Tiêu chí | Đếm mỗi mục đã thử một lần | Tổng trong B03 |
-| --- | --- | ---: |
-| All States Coverage (tỷ lệ trạng thái có trong các bước đã thử) | Trạng thái trước và sau mỗi bước đã thử; trùng nhau chỉ tính một. | 4 trạng thái |
-| Valid Transitions Coverage, hay 0-switch (tỷ lệ từng cạnh hợp lệ đã đi qua) | Mỗi mũi tên hợp lệ đã đi qua. Không tính từ chối hay bắt đầu đơn mới. | 3 cạnh |
+| Tiêu chí                                                                       | Đếm mỗi mục đã thử một lần                                             |                 Tổng trong B03 |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | -----------------------------: |
+| All States Coverage (tỷ lệ trạng thái có trong các bước đã thử)                | Trạng thái trước và sau mỗi bước đã thử; trùng nhau chỉ tính một.      |                   4 trạng thái |
+| Valid Transitions Coverage, hay 0-switch (tỷ lệ từng cạnh hợp lệ đã đi qua)    | Mỗi mũi tên hợp lệ đã đi qua. Không tính từ chối hay bắt đầu đơn mới.  |                         3 cạnh |
 | All Transitions Coverage (tỷ lệ mọi ô hợp lệ hoặc không hợp lệ đã thực sự thử) | Mỗi cặp trạng thái × sự kiện đã thử, dù được chấp nhận hay bị từ chối. | 12 ô: 3 hợp lệ, 9 không hợp lệ |
 
 Khi trang chỉ hiện P thì chưa thử gì. Đến lần thử đầu tiên, P xuất hiện trong nhật ký với tư cách trạng thái trước, lúc đó P mới được tính. Tương tự, một lượt bị từ chối vẫn tạo bằng chứng **đã thử đúng ô** đó, nhưng không tạo bằng chứng **đã đi qua cạnh hợp lệ**.
@@ -191,11 +235,11 @@ Nếu đã thử sai hoặc thêm nhiều bước, bạn vẫn có thể giữ v
 <details data-f04-disclosure="CASE-WORKED">
   <summary>Xem cách lập ba test case</summary>
 
-| Case | Chuẩn bị và thao tác | Kiểm tra sau mỗi lần thử |
-| --- | --- | --- |
-| S-A · Đến Hoàn tất | Đơn mới ở P; thử `pay`; sau đó thử `receive` | `pay` được chấp nhận, đến D. Từ D, `receive` được chấp nhận, đến C. |
-| S-B · Hủy khi còn chờ thanh toán | Đơn mới độc lập ở P; thử `cancel` | `cancel` được chấp nhận, đến X. Từ C của S-A mà thử `cancel` thì bị từ chối và vẫn ở C. |
-| S-N · Từ chối hủy sau thanh toán | Đơn mới ở P; thử `pay`, xác nhận đã ở D rồi thử `cancel` | `pay` được chấp nhận, đến D. Từ D, `cancel` bị từ chối và đơn vẫn ở D. |
+| Case                             | Chuẩn bị và thao tác                                     | Kiểm tra sau mỗi lần thử                                                                |
+| -------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| S-A · Đến Hoàn tất               | Đơn mới ở P; thử `pay`; sau đó thử `receive`             | `pay` được chấp nhận, đến D. Từ D, `receive` được chấp nhận, đến C.                     |
+| S-B · Hủy khi còn chờ thanh toán | Đơn mới độc lập ở P; thử `cancel`                        | `cancel` được chấp nhận, đến X. Từ C của S-A mà thử `cancel` thì bị từ chối và vẫn ở C. |
+| S-N · Từ chối hủy sau thanh toán | Đơn mới ở P; thử `pay`, xác nhận đã ở D rồi thử `cancel` | `pay` được chấp nhận, đến D. Từ D, `cancel` bị từ chối và đơn vẫn ở D.                  |
 
 S-N chỉ có một lượt thử không hợp lệ. Đó là một ví dụ về lựa chọn cho case thứ ba. Bạn có thể chọn ô không hợp lệ khác; điều quan trọng là ô đó trước đây chưa được thử và bạn tạo đúng trạng thái trước của nó.
 
@@ -205,12 +249,12 @@ S-N chỉ có một lượt thử không hợp lệ. Đó là một ví dụ v�
   <summary>Xem cách đếm và gộp ba case</summary>
 
 | Các bước đã thử trong mô hình | Trạng thái | Cạnh hợp lệ | Tất cả ô |
-| --- | ---: | ---: | ---: |
-| Chỉ S-A | 3/4 | 2/3 | 2/12 |
-| Chỉ S-B | 2/4 | 1/3 | 1/12 |
-| Gộp S-A và S-B | 4/4 | 3/3 | 3/12 |
-| Chỉ S-N | 2/4 | 1/3 | 2/12 |
-| Gộp S-A, S-B và S-N | 4/4 | 3/3 | 4/12 |
+| ----------------------------- | ---------: | ----------: | -------: |
+| Chỉ S-A                       |        3/4 |         2/3 |     2/12 |
+| Chỉ S-B                       |        2/4 |         1/3 |     1/12 |
+| Gộp S-A và S-B                |        4/4 |         3/3 |     3/12 |
+| Chỉ S-N                       |        2/4 |         1/3 |     2/12 |
+| Gộp S-A, S-B và S-N           |        4/4 |         3/3 |     4/12 |
 
 S-A và S-B đi qua đủ bốn trạng thái và ba cạnh hợp lệ, nhưng mới thử ba ô hợp lệ, chưa thử ô bị từ chối nào. S-N đi lại P × pay; ô đó đã có, không cộng lần hai. Điều mới là **D × cancel**. Hãy gộp các mục khác nhau rồi đếm; đừng cộng các phân số của từng case.
 

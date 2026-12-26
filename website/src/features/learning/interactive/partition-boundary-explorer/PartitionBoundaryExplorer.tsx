@@ -875,14 +875,16 @@ function Bva({ config, frame }: { config: BvaConfig; frame: FrameProps }) {
                 {c.treatment.accept}:{" "}
                 {list(
                   expected.filter(
-                    (value) => bandFor(config.model, value)?.treatment === "accept",
+                    (value) =>
+                      bandFor(config.model, value)?.treatment === "accept",
                   ),
                   c.none,
                 )}
                 . {c.treatment.reject}:{" "}
                 {list(
                   expected.filter(
-                    (value) => bandFor(config.model, value)?.treatment === "reject",
+                    (value) =>
+                      bandFor(config.model, value)?.treatment === "reject",
                   ),
                   c.none,
                 )}

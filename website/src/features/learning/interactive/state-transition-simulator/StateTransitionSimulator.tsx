@@ -126,11 +126,7 @@ function ModelGraph({ state }: { state: Simulation }) {
     ),
   );
   return (
-    <div
-      className="b03-model-region"
-      ref={region}
-      data-f04-part="graph-region"
-    >
+    <div className="b03-model-region" ref={region} data-f04-part="graph-region">
       <figure className="b03-model-figure" data-f04-part="model-graph">
         <div className="b03-model-art" style={{ maxInlineSize: art.width }}>
           <img
@@ -199,8 +195,7 @@ function ModelGraph({ state }: { state: Simulation }) {
           {stateNames(state.caseCoverage.states)}
         </p>
         <p>
-          <strong>Cạnh đã đi qua:</strong>{" "}
-          {edgeNames(state.caseCoverage.edges)}
+          <strong>Cạnh đã đi qua:</strong> {edgeNames(state.caseCoverage.edges)}
         </p>
         <p>
           <strong>Ô đã thử và bị từ chối:</strong> {cellNames(rejected)}
@@ -283,11 +278,11 @@ function PaperFallback() {
     <div className="b03-paper" data-f04-part="paper">
       <p>
         Bạn có thể làm bằng tay. Ghi P và để trống nhật ký cho case đầu tiên.
-        Dựa vào sơ đồ và bảng, ghi dự đoán trước mỗi sự kiện. Sau đó tra mô
-        hình và ghi trạng thái trước, sự kiện, cách xử lý và trạng thái sau.
-        Với case mới, ghi P vào phần chuẩn bị, không ghi một lần chuyển. Giữ
-        riêng từng nhật ký và danh sách các mục đã thử để tính cả bộ test.
-        Thực hiện các bước so sánh bên dưới trước khi mở lời giải.
+        Dựa vào sơ đồ và bảng, ghi dự đoán trước mỗi sự kiện. Sau đó tra mô hình
+        và ghi trạng thái trước, sự kiện, cách xử lý và trạng thái sau. Với case
+        mới, ghi P vào phần chuẩn bị, không ghi một lần chuyển. Giữ riêng từng
+        nhật ký và danh sách các mục đã thử để tính cả bộ test. Thực hiện các
+        bước so sánh bên dưới trước khi mở lời giải.
       </p>
       <div
         className="lc-table-scroll b03-paper-scroll"
@@ -597,7 +592,9 @@ function ActiveControls({
         values={STATE_IDS}
         labels={STATE_LABELS}
         selected={state.draft.destination}
-        onSelect={(destination) => dispatch({ type: "destination", destination })}
+        onSelect={(destination) =>
+          dispatch({ type: "destination", destination })
+        }
       />
       <RadioGroup
         groupId={id}
@@ -617,9 +614,7 @@ function ActiveControls({
           className="tl-button tl-size-md"
           data-f04-part="commit"
           aria-disabled={!canCommit(state.draft)}
-          onClick={() =>
-            dispatch({ type: "commit", nonce: state.nonce })
-          }
+          onClick={() => dispatch({ type: "commit", nonce: state.nonce })}
         >
           Thử sự kiện
         </button>

@@ -20,12 +20,12 @@ P là Chờ thanh toán, D là Đã thanh toán, C là Hoàn tất và X là Đ�
 
 Bắt đầu ở P không phải một lần chuyển. Trong bảng, hàng là trạng thái trước, cột là sự kiện. Ô hợp lệ cho biết đích; những ô còn lại đều bị từ chối và không đổi trạng thái.
 
-| Trạng thái trước | pay | cancel | receive |
-| --- | --- | --- | --- |
-| P | Đến D | Đến X | Từ chối, vẫn P |
-| D | Từ chối, vẫn D | Từ chối, vẫn D | Đến C |
-| C | Từ chối, vẫn C | Từ chối, vẫn C | Từ chối, vẫn C |
-| X | Từ chối, vẫn X | Từ chối, vẫn X | Từ chối, vẫn X |
+| Trạng thái trước | pay            | cancel         | receive        |
+| ---------------- | -------------- | -------------- | -------------- |
+| P                | Đến D          | Đến X          | Từ chối, vẫn P |
+| D                | Từ chối, vẫn D | Từ chối, vẫn D | Đến C          |
+| C                | Từ chối, vẫn C | Từ chối, vẫn C | Từ chối, vẫn C |
+| X                | Từ chối, vẫn X | Từ chối, vẫn X | Từ chối, vẫn X |
 
 Trong B03, `pay` là thanh toán thành công, `cancel` là hủy đơn, `receive` là nhận hàng. Chẳng hạn, mũi tên từ P đến X điền cho ô P × cancel, không phải cả cột: cùng `cancel` ở D bị từ chối.
 
@@ -54,12 +54,12 @@ Bắt đầu case mới là chuẩn bị, không phải một lần chuyển và
 - **All Transitions Coverage**: tỷ lệ mọi ô trạng thái × sự kiện đã thử, kể cả ô bị từ chối. B03 có **12** ô: 3 hợp lệ và 9 không hợp lệ.
 
 | Phạm vi trong mô hình | Trạng thái | Cạnh hợp lệ | Tất cả ô |
-| --- | ---: | ---: | ---: |
-| Chỉ S-A | 3/4 | 2/3 | 2/12 |
-| Chỉ S-B | 2/4 | 1/3 | 1/12 |
-| S-A và S-B | 4/4 | 3/3 | 3/12 |
-| Chỉ S-N | 2/4 | 1/3 | 2/12 |
-| S-A, S-B và S-N | 4/4 | 3/3 | 4/12 |
+| --------------------- | ---------: | ----------: | -------: |
+| Chỉ S-A               |        3/4 |         2/3 |     2/12 |
+| Chỉ S-B               |        2/4 |         1/3 |     1/12 |
+| S-A và S-B            |        4/4 |         3/3 |     3/12 |
+| Chỉ S-N               |        2/4 |         1/3 |     2/12 |
+| S-A, S-B và S-N       |        4/4 |         3/3 |     4/12 |
 
 Sau S-A và S-B, mọi trạng thái và cạnh hợp lệ của B03 đã được đi qua, nhưng mới thử ba ô trong bảng. S-N thêm ô D × cancel, không thêm cạnh hợp lệ. P × pay xuất hiện ở cả S-A lẫn S-N, nên chỉ tính một lần khi gộp.
 

@@ -72,11 +72,7 @@ export interface Latest {
 }
 
 export type Notice =
-  | "initial"
-  | "committed"
-  | "new-case"
-  | "clear-single"
-  | "clear-suite";
+  "initial" | "committed" | "new-case" | "clear-single" | "clear-suite";
 
 export interface Simulation {
   readonly mode: Mode;

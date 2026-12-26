@@ -57,7 +57,14 @@ export interface Commit {
   repeated: boolean;
 }
 
-type Notice = null | "pending" | "incomplete" | "committed" | "mode-blocked" | "current-cleared" | "all-cleared";
+type Notice =
+  | null
+  | "pending"
+  | "incomplete"
+  | "committed"
+  | "mode-blocked"
+  | "current-cleared"
+  | "all-cleared";
 
 export interface CoverageState {
   mode: CoverageMode;
@@ -93,9 +100,11 @@ export function createCoverageState(): CoverageState {
 }
 
 export function isComplete(draft: Draft): draft is CompleteDraft {
-  return (draft.membership === "T" || draft.membership === "F") &&
+  return (
+    (draft.membership === "T" || draft.membership === "F") &&
     (draft.predictedEdge === "E2" || draft.predictedEdge === "E3") &&
-    (draft.predictedS2 === "yes" || draft.predictedS2 === "no");
+    (draft.predictedS2 === "yes" || draft.predictedS2 === "no")
+  );
 }
 
 const isStatement = (node: NodeId): node is StatementId =>
@@ -127,7 +136,10 @@ export function traceCoverage(membership: Membership): Trace {
     }
     nodes.push(to);
   }
-  if (nodes[nodes.length - 1] !== "exit" || new Set(nodes).size !== nodes.length) {
+  if (
+    nodes[nodes.length - 1] !== "exit" ||
+    new Set(nodes).size !== nodes.length
+  ) {
     throw new Error("Invalid finite coverage endpoints.");
   }
   const statements = nodes.filter(isStatement);
@@ -167,10 +179,17 @@ export function suiteCoverage(seen: readonly Membership[]) {
   };
 }
 
-export function coverageReducer(state: CoverageState, action: CoverageAction): CoverageState {
+export function coverageReducer(
+  state: CoverageState,
+  action: CoverageAction,
+): CoverageState {
   switch (action.type) {
     case "mode": {
-      if (action.value !== "single" && action.value !== "compare" || action.value === state.mode) return state;
+      if (
+        (action.value !== "single" && action.value !== "compare") ||
+        action.value === state.mode
+      )
+        return state;
       if (state.current !== null || state.seen.length > 0) {
         return { ...state, notice: "mode-blocked" };
       }
@@ -178,27 +197,45 @@ export function coverageReducer(state: CoverageState, action: CoverageAction): C
     }
     case "membership":
       if (action.value !== "T" && action.value !== "F") return state;
-      return { ...state, draft: { ...state.draft, membership: action.value }, notice: "pending" };
+      return {
+        ...state,
+        draft: { ...state.draft, membership: action.value },
+        notice: "pending",
+      };
     case "predicted-edge":
       if (action.value !== "E2" && action.value !== "E3") return state;
-      return { ...state, draft: { ...state.draft, predictedEdge: action.value }, notice: "pending" };
+      return {
+        ...state,
+        draft: { ...state.draft, predictedEdge: action.value },
+        notice: "pending",
+      };
     case "predicted-s2":
       if (action.value !== "yes" && action.value !== "no") return state;
-      return { ...state, draft: { ...state.draft, predictedS2: action.value }, notice: "pending" };
+      return {
+        ...state,
+        draft: { ...state.draft, predictedS2: action.value },
+        notice: "pending",
+      };
     case "commit": {
       if (!isComplete(state.draft)) return { ...state, notice: "incomplete" };
       const draft = { ...state.draft };
       const trace = traceCoverage(draft.membership);
-      const repeated = state.mode === "compare" && state.seen.includes(trace.membership);
+      const repeated =
+        state.mode === "compare" && state.seen.includes(trace.membership);
       return {
         ...state,
         current: {
           draft,
           trace,
-          predictionsMatch: draft.predictedEdge === trace.decision && draft.predictedS2 === trace.executesS2,
+          predictionsMatch:
+            draft.predictedEdge === trace.decision &&
+            draft.predictedS2 === trace.executesS2,
           repeated,
         },
-        seen: state.mode === "compare" && !repeated ? [...state.seen, trace.membership] : state.seen,
+        seen:
+          state.mode === "compare" && !repeated
+            ? [...state.seen, trace.membership]
+            : state.seen,
         notice: "committed",
       };
     }

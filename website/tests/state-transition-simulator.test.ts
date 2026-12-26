@@ -104,12 +104,15 @@ test("only the strict bounded B03 model config is admitted", () => {
     { title: " ".repeat(8), model: "b03-order" },
     { title: "x".repeat(121), model: "b03-order" },
   ])
-    assert.equal(stateTransitionSimulatorConfig.safeParse(invalid).success, false);
+    assert.equal(
+      stateTransitionSimulatorConfig.safeParse(invalid).success,
+      false,
+    );
 });
 
 test("the canonical matrix has exactly four states, three valid edges and twelve distinct cells", () => {
-  assert.deepEqual(STATE_IDS, ["P", "D", "C", "X"]);
-  assert.deepEqual(EVENT_IDS, ["pay", "cancel", "receive"]);
+  assert.deepEqual([...STATE_IDS], ["P", "D", "C", "X"]);
+  assert.deepEqual([...EVENT_IDS], ["pay", "cancel", "receive"]);
   const expected = {
     "P:pay": ["D", "edge-P-pay"],
     "P:cancel": ["X", "edge-P-cancel"],
@@ -118,7 +121,7 @@ test("the canonical matrix has exactly four states, three valid edges and twelve
   const accepted: Record<string, string[]> = {};
   const rejected: string[] = [];
   for (const from of STATE_IDS) {
-    assert.deepEqual(Object.keys(B03_MATRIX[from]), EVENT_IDS);
+    assert.deepEqual(Object.keys(B03_MATRIX[from]), [...EVENT_IDS]);
     for (const event of EVENT_IDS) {
       const rule = B03_MATRIX[from][event];
       if (rule.kind === "accepted") {
@@ -130,7 +133,10 @@ test("the canonical matrix has exactly four states, three valid edges and twelve
     }
   }
   assert.deepEqual(accepted, expected);
-  assert.deepEqual(Object.values(accepted).map(([, edge]) => edge), EDGE_IDS);
+  assert.deepEqual(
+    Object.values(accepted).map(([, edge]) => edge),
+    EDGE_IDS,
+  );
   assert.equal(rejected.length, 9);
   assert.equal(new Set(CELL_IDS).size, 12);
 });
@@ -151,10 +157,10 @@ test("cold load, incomplete choices and draft edits do not observe an attempt", 
   assert.deepEqual(initial.trace, []);
   assert.equal(canCommit(initial.draft), false);
   assert.strictEqual(reduce(initial, { type: "commit", nonce: 0 }), initial);
-  const partial = reduce(
-    reduce(initial, { type: "event", event: "cancel" }),
-    { type: "destination", destination: "C" },
-  );
+  const partial = reduce(reduce(initial, { type: "event", event: "cancel" }), {
+    type: "destination",
+    destination: "C",
+  });
   assert.strictEqual(
     reduce(partial, { type: "commit", nonce: partial.nonce }),
     partial,
@@ -228,10 +234,7 @@ test("mode lock preserves real results and Single cannot carry a hidden aggregat
   assert.equal(newCase.suiteCoverage, null);
   assert.equal(newCase.latest, null);
   assert.deepEqual(newCase.trace, []);
-  assert.strictEqual(
-    reduce(newCase, { type: "mode", mode: "suite" }),
-    newCase,
-  );
+  assert.strictEqual(reduce(newCase, { type: "mode", mode: "suite" }), newCase);
   const cleared = reduce(newCase, { type: "clear-all" });
   assert.equal(cleared.notice, "clear-single");
   assert.equal(cleared.locked, false);
