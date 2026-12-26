@@ -243,7 +243,7 @@
   background: var(--tl-accent);
 }
 
-@container (max-width: 679px) {
+@container (width < 680px) {
   .learning-interactive
     .pbe-explorer
     .pbe-layer[data-edge="lower"]
