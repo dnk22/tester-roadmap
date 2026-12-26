@@ -1,0 +1,49 @@
+---
+kind: "module"
+id: "foundation-f04"
+slug: "test-analysis-design-fundamentals"
+title: "Phân tích và thiết kế kiểm thử"
+description: "Từ yêu cầu đã làm rõ, chọn điều cần kiểm tra, thiết kế phép kiểm có căn cứ và giải thích phần nào bộ kiểm thử còn bỏ sót."
+order: 4
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+domainId: "foundation"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+Trong ví dụ đăng nhập ở chương [Kiểm thử tĩnh](/learn/foundation/static-testing/), nhóm làm rõ cách hệ thống phải xử lý tài khoản bị khóa. Biết hệ thống phải làm gì là điểm bắt đầu. Bạn còn phải chọn tình huống để kiểm tra, chuẩn bị dữ liệu và biết dấu hiệu nào cho thấy kết quả đúng. Viết nhiều Test Case (bản mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi) chưa chắc đã giúp bạn kiểm đúng điều quan trọng.
+
+Bạn sẽ dễ theo dõi hơn nếu đã nắm kiến thức phần mềm ở mức Newbie hoặc tương đương, biết các hoạt động kiểm thử và cách chỉ ra một phép kiểm dựa vào yêu cầu nào. Kiến thức về cấp độ và loại kiểm thử trong vòng đời phát triển, cách chuẩn bị phép kiểm sớm và cách rà soát yêu cầu cũng sẽ hữu ích. Đây là phần chuẩn bị được khuyến nghị, không phải điều kiện để bắt đầu. Bạn không cần biết lập trình, cài thêm công cụ hay có tài khoản để học.
+
+<LearningBlock
+  kind="objectives"
+  locale="vi"
+  id="f04-module-objectives"
+  label="Sau chương này, bạn làm được gì?"
+>
+
+1. Đọc Test Basis (tài liệu hoặc thông tin dùng làm căn cứ kiểm thử), xác định điều cần kiểm tra và chỉ ra căn cứ cho từng điều. Ghi lại câu hỏi nếu thông tin chưa đủ.
+2. Chọn kỹ thuật phù hợp để viết Test Case, chọn dữ liệu và ghi kết quả mong đợi. Nêu Test Oracle (căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế).
+3. Tính và giải thích Test Coverage (cho biết bộ kiểm thử bao phủ bao nhiêu mục cần kiểm theo tiêu chí đang xét). Nói rõ bạn đếm mục gì, tổng cộng có bao nhiêu mục trong phạm vi đó và mục nào chưa có phép kiểm tương ứng. Phân biệt những mục dự kiến được kiểm với những mục thực sự được kiểm khi chạy.
+4. Cùng nhóm làm rõ nhu cầu của người dùng, thống nhất Acceptance Criteria (những điều tính năng cần đáp ứng để cả nhóm chấp nhận) và thiết kế các phép kiểm theo tiêu chí đó trước khi triển khai.
+
+</LearningBlock>
+
+## Cách 10 bài nối với nhau
+
+- **Bài 1–2:** Trở lại với yêu cầu đăng nhập. Dùng phần nhóm đã làm rõ để chọn điều cần kiểm và cách kiểm. Với phần chưa thống nhất, đặt câu hỏi thay vì tự điền kết quả mong đợi.
+- **Bài 3–6:** Dùng kỹ thuật Black-box (chọn phép kiểm từ hành vi đã được mô tả, không dựa vào cấu trúc bên trong). Qua ví dụ cửa hàng giả định, bạn chọn giá trị đại diện cho từng nhóm và các giá trị sát ranh giới, xét quy tắc có nhiều điều kiện, rồi xét một thao tác có thể làm đơn hàng đổi trạng thái hay bị từ chối tùy vào trạng thái hiện tại.
+- **Bài 7–8:** Dùng thêm hai nguồn để chọn phép kiểm. White-box (dựa vào cấu trúc bên trong) giúp bạn lần theo một luồng xử lý minh họa để xem với dữ liệu đã chọn, chương trình sẽ đi qua câu lệnh và nhánh nào. Experience-based (dựa vào kinh nghiệm và các kiểu lỗi từng gặp) giúp chọn hướng khám phá và lập danh sách những điểm cần kiểm. Những cách này bổ sung cho Black-box.
+- **Bài 9–10:** Nhìn cùng một tính năng từ phía nghiệp vụ, phát triển và kiểm thử. Cả nhóm viết User Story (mô tả ngắn điều người dùng cần và lý do), rồi chọn cách ghi tiêu chí: theo quy tắc hoặc bằng tình huống cụ thể. Bạn dùng Acceptance Test-Driven Development (ATDD: nhóm xác định các phép kiểm chấp nhận trước để định hướng việc xây dựng tính năng) để chuyển tiêu chí đã thống nhất thành những phép kiểm cụ thể.
+
+## Phạm vi của chương
+
+Test Case đã viết mới cho biết bạn định kiểm tra gì. Nếu chạy trên mô hình minh họa, kết quả chỉ nói về mô hình đó. Muốn kết luận phần mềm thật đã làm gì, bạn cần bằng chứng từ lúc chạy chính phần mềm đó.
+
+Chương này dựa trên các mục tiêu của Chương 4 trong ISTQB CTFL v4.0.1 và hướng dẫn thêm cách đi từ yêu cầu đến Test Case. Đây là phần học kỹ năng nền tảng, không phải kỳ thi hay chương trình cấp chứng chỉ.
+
+## Tài liệu tham khảo
+
+- [ISTQB CTFL v4.0.1, Chương 4: Test Analysis and Design (tr. 38–46)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=38)
