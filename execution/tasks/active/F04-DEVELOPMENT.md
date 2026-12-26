@@ -10,6 +10,8 @@
 
 ## Resume / next action
 
+- Exclusive claim, 2026-12-27 ICT: Mít verified actual origin/dev `bb0e358a769c64ac9fe28187600569b88ae69cf0`, approved blueprint blob `3cbdf01a46272c591099ca156edeb289cbd1c65e`, policy baseline ancestry, all three integrated dependency rows and reachable evidence; exact admission [Website CI](https://github.com/dnk22/tester-roadmap/actions/runs/51979610543) SUCCESS. Actual child list contains only Mít, remote `content/f04` absent, no open PR returned. Feature First applies. Base `bb0e358a769c64ac9fe28187600569b88ae69cf0`; branch `content/f04` to be created after atomic claim verification. CAP-CP-01 route AR-01 resolved at exact base; conditional context to be read for applicable scope; CP Quick Guide checked. GPT-6.2 Sol Ultra available for explicit child selection, actual runtime model/effort unverified until launch. Next: CP-01 readiness, then scoped CP-02 after actual readiness evidence; no substantive work yet.
+
 Mít's existing Development Intake: read verified current dev and this approved task, reconcile actual runtime/worker/PR/CI and dependencies; claim exclusively using atomic expected-head metadata-only update, then create intended branch and dispatch qualified CP-01 readiness under applicable graph routes and actual capability. No implementation until claim and required upstream gates; stop or escalate genuine blockers. Keep PR Draft until all applicable independent reviews, exact-candidate and preview evidence, ER audit and acceptance handoff are complete. Return to PO for review, not self-merge or publish. Record actual checkpoints rather than duplicate brief contents.
 
 ## Checkpoints and verification
