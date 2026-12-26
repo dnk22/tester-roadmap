@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="508" viewBox="0 0 288 508" role="img" aria-labelledby="figure-title figure-desc" xml:lang="vi">
+<title id="figure-title">Từ điều cần kiểm tra đến kết quả quan sát</title>
+<desc id="figure-desc">Phân tích tạo điều kiện C-A04 và C-A05; thiết kế tạo bản nháp TC-A3; chuẩn bị tạo dữ liệu, thủ tục và môi trường để chạy; thực thi tạo kết quả quan sát và đối chiếu. Có đường quay lại từ thiết kế về phân tích khi thiếu căn cứ. Bài chưa chạy TC-A3.</desc>
+<defs>
+<marker id="forward" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#465465"/></marker>
+<marker id="return" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#9b2f00"/></marker>
+</defs>
+<rect x="1" y="1" width="286" height="506" rx="13" fill="#fbf7f0" stroke="#9b8370" stroke-width="2"/>
+<g font-family="Noto Sans, DejaVu Sans, sans-serif">
+<text x="144" y="33" font-size="14" font-weight="700" text-anchor="middle" fill="#772500">Thiếu căn cứ? Quay lại làm rõ</text>
+
+<path d="M41 202H23Q17 202 17 196V114Q17 108 23 108H37" fill="none" stroke="#9b2f00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#return)"/>
+
+<path d="M156 144V166" fill="none" stroke="#465465" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M156 241V263" fill="none" stroke="#465465" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M156 349V366" fill="none" stroke="#465465" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+
+<rect x="41" y="64" width="230" height="80" rx="11" fill="#ffffff" stroke="#a7927f" stroke-width="1.5"/>
+<text x="156" y="89" font-size="17" font-weight="700" text-anchor="middle" fill="#772500">Phân tích</text>
+<path d="M55 98H257" stroke="#b7a490"/>
+<text x="156" y="118" font-size="14" font-weight="500" text-anchor="middle" fill="#344355">Điều kiện C-A04 và C-A05</text>
+
+<rect x="41" y="170" width="230" height="71" rx="11" fill="#ffffff" stroke="#a7927f" stroke-width="1.5"/>
+<text x="156" y="195" font-size="17" font-weight="700" text-anchor="middle" fill="#772500">Thiết kế</text>
+<path d="M55 204H257" stroke="#b7a490"/>
+<text x="156" y="224" font-size="14" font-weight="500" text-anchor="middle" fill="#344355">Bản nháp TC-A3</text>
+
+<rect x="41" y="267" width="230" height="82" rx="11" fill="#ffffff" stroke="#a7927f" stroke-width="1.5"/>
+<text x="156" y="292" font-size="17" font-weight="700" text-anchor="middle" fill="#772500">Chuẩn bị</text>
+<path d="M55 301H257" stroke="#b7a490"/>
+<text x="156" y="321" font-size="14" font-weight="500" text-anchor="middle" fill="#344355">Dữ liệu, thủ tục</text>
+<text x="156" y="338" font-size="14" font-weight="500" text-anchor="middle" fill="#344355">và môi trường để chạy</text>
+
+<rect x="41" y="370" width="230" height="77" rx="11" fill="#ffffff" stroke="#a7927f" stroke-width="1.5"/>
+<text x="156" y="395" font-size="17" font-weight="700" text-anchor="middle" fill="#772500">Thực thi</text>
+<path d="M55 404H257" stroke="#b7a490"/>
+<text x="156" y="424" font-size="14" font-weight="500" text-anchor="middle" fill="#344355">Kết quả quan sát và đối chiếu</text>
+
+<text x="144" y="470" font-size="13" font-weight="700" text-anchor="middle" fill="#344355">TC-A3 ở đây chỉ là thiết kế.</text>
+
+<text x="144" y="489" font-size="13" font-weight="700" text-anchor="middle" fill="#344355">Chưa có kết quả thực tế.</text>
+</g>
+</svg>

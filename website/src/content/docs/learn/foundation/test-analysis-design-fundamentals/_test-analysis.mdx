@@ -1,0 +1,469 @@
+---
+kind: "lesson"
+id: "foundation-f04-test-analysis"
+slug: "test-analysis"
+title: "Phân tích kiểm thử"
+description: "Tách yêu cầu thành những điều quan sát được, phân biệt các nhóm công việc kiểm thử và ghi riêng câu hỏi còn mở."
+order: 1
+moduleId: "foundation-f04"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §1.4: hoạt động kiểm thử, sản phẩm công việc và liên kết về căn cứ"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=18"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "TesterLab F03.06: điều khoản đã làm rõ và câu hỏi còn mở của Project A"
+    url: "https://github.com/dnk22/tester-roadmap/blob/bb0e358a769c64ac9fe28187600569b88ae69cf0/website/src/content/docs/learn/foundation/static-testing/_effective-reviews-follow-up.mdx#L569-L587"
+    provider: "TesterLab"
+    type: "documentation"
+    language: "vi"
+    access: "unknown"
+    importance: "recommended"
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import traceWide from "../../../../../assets/learning/foundation/f04/f04-01-r1-trace-wide.svg?url&no-inline";
+import traceCompact from "../../../../../assets/learning/foundation/f04/f04-01-r1-trace-compact.svg?url&no-inline";
+import workProductsWide from "../../../../../assets/learning/foundation/f04/f04-01-work-products-wide.svg?url&no-inline";
+import workProductsCompact from "../../../../../assets/learning/foundation/f04/f04-01-work-products-compact.svg?url&no-inline";
+
+Ở cuối F03, nhóm dự án giả lập Project A đã rà soát tài liệu đăng nhập và khôi phục mật khẩu. Bản R1 để lại một việc cho bạn: đọc từng điều khoản, tìm ra điều cần kiểm thử và đánh dấu những chỗ chưa đủ căn cứ để nói hệ thống phải làm gì.
+
+Hãy bắt đầu với câu “tài khoản đang hoạt động đăng nhập bằng email và mật khẩu hợp lệ”. Bạn chưa cần viết các bước bấm. Việc đầu tiên là xác định **trong tình huống nào** và **cần kiểm tra điều gì**.
+
+<LearningBlock
+  id="f04-01-objectives"
+  kind="objectives"
+  locale="vi"
+  label="Sau bài này, bạn làm được gì?"
+>
+
+- Tìm căn cứ, xác định đối tượng và nêu điều cần kiểm tra từ một yêu cầu.
+- Phân biệt bốn nhóm công việc kiểm thử qua thứ mỗi nhóm tạo ra.
+- Chỉ ra điều đã đủ căn cứ và điều cần hỏi thêm trước khi viết kết quả mong đợi.
+
+</LearningBlock>
+
+## Từ điều khoản đến điều cần kiểm tra
+
+**Test Basis** (căn cứ để quyết định cần kiểm thử gì) ở đây là tài liệu R1. Ở dự án khác, căn cứ có thể là yêu cầu, tiêu chí chấp nhận đã thống nhất, một mô hình hay bản thiết kế liên quan. Ghi rõ bản tài liệu bạn dùng để người đọc có thể tìm lại đúng quy tắc.
+
+**Test Object** (thứ đang được kiểm thử) trong ví dụ này là tính năng đăng nhập. Ở F03, tài liệu là thứ nhóm đem ra rà soát. Sang bài này, bạn dùng chính tài liệu đó để chuẩn bị kiểm thử hành vi của tính năng. Cùng một tài liệu, nhưng vai trò của nó đã khác.
+
+**Test Condition** (điều hoặc tình huống cụ thể cần kiểm tra) có thể viết: “Tài khoản đang hoạt động dùng email và mật khẩu hợp lệ thì đăng nhập được.” Câu này nêu đủ bối cảnh và điều cần quan sát. Nó chưa chỉ định tài khoản giả nào, mở biểu mẫu bằng cách nào hay phải bấm những nút gì.
+
+### Đọc ba điều khoản cùng nhau
+
+| Điều khoản | Nội dung trong R1                                                                           |
+| ---------- | ------------------------------------------------------------------------------------------- |
+| R01        | Người dùng có tài khoản đang hoạt động được đăng nhập bằng email và mật khẩu hợp lệ.        |
+| R05        | Tài khoản bị khóa không được truy cập hệ thống, kể cả khi thông tin đăng nhập đúng.         |
+| R06        | Chỉ tài khoản đang hoạt động, nhập đúng thông tin đăng nhập, mới được chuyển đến Tổng quan. |
+
+Từ R01, ghi C-A01: tài khoản đang hoạt động, nhập đúng thông tin thì đăng nhập được. Khi đọc R01 cùng R06 trong tình huống thành công đã thống nhất của Project A, kiểm tra thêm C-A02: người dùng được chuyển đến Tổng quan. Chữ “chỉ … mới” trong R06 đặt ra điều kiện cần để vào Tổng quan. Một mình câu đó chưa đủ để kết luận cứ thỏa điều kiện là chắc chắn được vào. Thiết kế ở đây dựa vào cả R01 và tình huống thành công đã thống nhất, không dựa vào cách đọc ngược R06.
+
+Tiếp theo, giữ nguyên việc nhập đúng email và mật khẩu nhưng xét một tài khoản đã bị khóa. C-A03 kiểm tra việc tài khoản đó không được truy cập. R05 nói thẳng về trường hợp này; R06 loại tài khoản bị khóa khỏi nhóm có thể vào Tổng quan. Đừng đoán hệ thống sẽ hiện thông báo nào hay chuyển tới trang nào: hai điều khoản không nói điều đó.
+
+### Khi một điều khoản cho bạn hai điều để quan sát
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "f04-01-r03-observations",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Một quyết định về R03",
+      steps: [
+        {
+          id: "missing-email",
+          prompt: "Khi thiếu email, theo R03 bạn cần quan sát những gì?",
+          context:
+            "R03: Nếu thiếu email khi đăng nhập, giữ người dùng ở biểu mẫu và hiện “Nhập email” dưới ô email.",
+          options: [
+            {
+              id: "form-and-message",
+              label: "Biểu mẫu vẫn mở và có đúng “Nhập email” dưới ô email.",
+              feedback:
+                "R03 quy định hai điều có thể quan sát riêng: người dùng vẫn ở biểu mẫu, và dòng “Nhập email” xuất hiện đúng dưới ô email. Chỉ nhìn thấy một điều chưa đủ để đối chiếu toàn bộ câu này.",
+            },
+            {
+              id: "generic-error",
+              label: "Chỉ cần thấy một thông báo lỗi bất kỳ.",
+              feedback:
+                "R03 nói rõ nội dung và vị trí thông báo. Lựa chọn này cũng bỏ qua việc người dùng phải ở lại biểu mẫu.",
+            },
+            {
+              id: "go-to-overview",
+              label: "Người dùng được chuyển sang Tổng quan.",
+              feedback:
+                "R03 bảo giữ người dùng ở biểu mẫu. Tình huống thiếu email không phải tình huống đăng nhập thành công.",
+            },
+            {
+              id: "write-steps-first",
+              label:
+                "Phải biết mọi trường và từng bước thao tác rồi mới phân tích được.",
+              feedback:
+                "R03 đã nêu tình huống và hai điều cần quan sát. Bạn có thể ghi chúng trước; chọn dữ liệu và mô tả cách thao tác là việc khi thiết kế Test Case.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+<Figure caption="Từ điều khoản R1 đến điều cần kiểm tra. Hai nhánh từ R03 thuộc cùng một tình huống, nhưng cho hai dấu hiệu quan sát khác nhau.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={traceWide}
+      width={864}
+      height={532}
+    />
+    <img
+      src={traceCompact}
+      width={288}
+      height={603}
+      alt="Sơ đồ nối các điều khoản R1 với những điều cần kiểm tra. R05 và R06 nối vào C-A03 về tài khoản bị khóa. R03 tách thành hai nhánh về biểu mẫu và thông báo dưới ô email."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
+
+<div
+  class="lc-table-scroll"
+  role="region"
+  aria-label="Đối chiếu điều khoản R1 với điều cần kiểm tra, có thể cuộn ngang"
+  tabIndex={0}
+>
+  <table>
+    <caption>{"Đối chiếu điều khoản R1 với điều cần kiểm tra"}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{"Điều khoản"}</th>
+        <th scope="col">{"Điều cần kiểm tra"}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">{"R01"}</th>
+        <td>
+          {
+            "C-A01: Tài khoản đang hoạt động nhập đúng thông tin thì đăng nhập được."
+          }
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{"R01 cùng R06"}</th>
+        <td>
+          {
+            "C-A02: Trong tình huống thành công của Project A, tài khoản đang hoạt động nhập đúng thông tin được chuyển đến Tổng quan."
+          }
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{"R05 cùng R06"}</th>
+        <td>
+          {
+            "C-A03: Tài khoản bị khóa nhập đúng thông tin nhưng không được truy cập."
+          }
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{"R03"}</th>
+        <td>
+          {
+            "C-A04: Khi thiếu email, biểu mẫu vẫn mở. C-A05: Cùng tình huống đó, đúng dòng “Nhập email” ở dưới ô email."
+          }
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Các mã R01, R03, R05, R06 chỉ điều khoản. Mã C-A chỉ điều cần kiểm tra. **Traceability** (khả năng lần từ một điều cần kiểm tra về căn cứ của nó) giúp bạn giải thích vì sao đường nối có ở đó. Khi điều khoản đổi, đường nối cũng cho biết phần thiết kế nào cần xem lại.
+
+C-A04 và C-A05 cùng thuộc tình huống thiếu email, nhưng không thay thế nhau. Biểu mẫu có thể vẫn mở mà thông báo không xuất hiện đúng chỗ. Nếu chỉ ghi “kiểm thử nút gửi” hoặc “kiểm thử ô email”, người khác không biết phải nhận ra khác biệt đó bằng cách nào.
+
+Một **Test Scenario** (tình huống hoặc hành trình đang xét) có thể gom nhiều điều cần kiểm tra, như tình huống thiếu email ở trên. **Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi) cho biết cách thực hiện. Ở bài sau, TC-A3 là mã Test Case dùng để kiểm tra cả C-A04 và C-A05. Một điều kiện cũng có thể cần nhiều Test Case. Không thể đếm số Test Case rồi kết luận ngay rằng mọi điều khoản đã được kiểm tra.
+
+## Biết cần kiểm gì rồi, công việc tiếp theo là gì?
+
+Dùng lại tình huống thiếu email để xem C-A04 và C-A05 đi qua từng nhóm công việc thế nào. Cùng một bối cảnh, nhưng thứ bạn tạo ra ở mỗi nhóm công việc thì khác.
+
+<Figure caption="Mỗi công việc để lại một thứ khác nhau. Khi thiếu căn cứ, người thiết kế có thể quay lại phân tích hoặc hỏi người phụ trách yêu cầu.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={workProductsWide}
+      width={864}
+      height={258}
+    />
+    <img
+      src={workProductsCompact}
+      width={288}
+      height={508}
+      alt="Bốn công việc nối bằng mũi tên theo thứ chúng tạo ra: điều cần kiểm tra, bản nháp Test Case, những thứ chuẩn bị để chạy và kết quả quan sát. Có đường quay lại từ thiết kế về phân tích khi thiếu căn cứ."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
+
+<div
+  class="lc-table-scroll"
+  role="region"
+  aria-label="Bạn làm gì với tình huống thiếu email?, có thể cuộn ngang"
+  tabIndex={0}
+>
+  <table>
+    <caption>{"Bạn làm gì với tình huống thiếu email?"}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{"Công việc"}</th>
+        <th scope="col">{"Bạn làm gì với tình huống thiếu email?"}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">
+          <strong>{"Test Analysis"}</strong>
+          {" (xác định điều cần kiểm thử)"}
+        </th>
+        <td>
+          {
+            "Ghi C-A04 và C-A05: kiểm tra biểu mẫu có còn mở không và phản hồi dưới ô email có đúng không."
+          }
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <strong>{"Test Design"}</strong>
+          {" (mô tả cách kiểm thử)"}
+        </th>
+        <td>
+          {
+            "Viết bản nháp TC-A3: cần bắt đầu từ biểu mẫu khi chưa đăng nhập, để trống email, điền mật khẩu giả thông thường rồi bấm gửi; ghi hai điều mong đợi theo R03."
+          }
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <strong>{"Test Implementation"}</strong>
+          {" (chuẩn bị những thứ cần để chạy kiểm thử)"}
+        </th>
+        <td>
+          {
+            "Khi có môi trường phù hợp, chuẩn bị dữ liệu giả dùng được, sắp xếp Test Case vào bộ test và thủ tục chạy, kiểm tra môi trường đã sẵn sàng. Đây là các việc cần làm, không phải những thứ bài học đã tạo."
+          }
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <strong>{"Test Execution"}</strong>
+          {" (chạy kiểm thử và đối chiếu kết quả)"}
+        </th>
+        <td>
+          {
+            "Thực hiện trên hệ thống được phép kiểm thử, quan sát biểu mẫu và thông báo, đối chiếu R03 rồi lưu kết quả. Bài này chưa thực hiện bước đó. Nếu chỉ chạy trên một mô hình, kết quả chỉ nói về mô hình ấy."
+          }
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Bạn có thể bắt đầu phân tích khi đã có yêu cầu đủ rõ, chưa cần đợi có phần mềm chạy được. Mũi tên cho thấy công việc sau dùng kết quả từ công việc trước, không ấn định thứ tự cứng cho cả dự án. Chẳng hạn, khi viết Test Case, bạn có thể phát hiện chưa có căn cứ cho một kết quả mong đợi và quay lại làm rõ yêu cầu.
+
+**Thử phân biệt hai việc gần nhau.** Một Test Case ghi “cần tài khoản giả đã bị khóa”. Bạn tạo sẵn tài khoản giả đó trong môi trường kiểm thử và xác nhận trạng thái khóa, chưa thử đăng nhập. Bạn đang làm nhóm công việc nào? Hãy tự gọi tên nhóm việc và nói thứ bạn vừa chuẩn bị được.
+
+<details>
+  <summary>Xem vì sao</summary>
+
+Đó là Test Implementation. Test Design nói **cần** tài khoản giả nào và ở trạng thái gì. Bạn vừa làm cho tài khoản giả ở đúng trạng thái ấy **sẵn để dùng**. Vì bạn chưa thử đăng nhập và chưa ghi nhận kết quả, đây chưa phải Test Execution.
+
+</details>
+
+## Khi nào đã đủ căn cứ, khi nào cần hỏi thêm?
+
+**Testability** (mức độ có thể kiểm tra được một yêu cầu hay đối tượng) có hai mặt dễ thấy ở đây: bạn có biết kết quả nào được chấp nhận không, và bạn có cách tạo tình huống rồi quan sát kết quả đó không? Một điều khoản có thể đã nói rõ yêu cầu nhưng vẫn cần chuẩn bị cách quan sát. Hãy đọc hai điều khoản sau và quyết định riêng từng trường hợp.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "f04-01-open-decisions",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Hai quyết định, mỗi lần chỉ một điều khoản",
+      steps: [
+        {
+          id: "registration-password",
+          prompt:
+            "Để viết kết quả mong đợi cho mật khẩu khi đăng ký, bạn sẽ làm gì tiếp?",
+          context: "R02: Chính sách mật khẩu cụ thể vẫn chờ BA/PO xác nhận.",
+          options: [
+            {
+              id: "ask-requirement-owner",
+              label:
+                "Hỏi BA/PO tiêu chí nào dùng để chấp nhận hoặc từ chối mật khẩu khi đăng ký.",
+              feedback:
+                "R02 giao cho BA/PO xác nhận chính sách, chưa cho biết tiêu chí cụ thể. Bạn có thể bàn giao câu hỏi cho BA (người làm rõ yêu cầu nghiệp vụ) hoặc PO (người phụ trách quyết định yêu cầu sản phẩm), thay vì ghi trước mật khẩu nào phải được nhận.",
+            },
+            {
+              id: "invent-rule",
+              label: "Ghi “ít nhất 8 ký tự, có chữ số” làm kết quả mong đợi.",
+              feedback:
+                "R02 không nêu số ký tự hay yêu cầu chữ số. Tiêu chí tự đặt không thể dùng để kết luận hệ thống chấp nhận hay từ chối đúng.",
+            },
+            {
+              id: "use-login-rule",
+              label:
+                "Dùng quy tắc đăng nhập bằng mật khẩu hợp lệ ở R01 để quyết định mật khẩu đăng ký nào đủ mạnh.",
+              feedback:
+                "R01 nói về thông tin dùng để đăng nhập. Nó không cho biết mật khẩu mới khi đăng ký phải thỏa tiêu chí gì.",
+            },
+          ],
+        },
+        {
+          id: "reset-mail-observation",
+          prompt:
+            "Bạn có thể ghi gì về thời gian nhận thư khôi phục, và cần hỏi thêm điều gì?",
+          context:
+            "R04: Trong tình huống mô phỏng, thư đến hộp thư mô phỏng không quá 60 giây kể từ lúc bấm gửi đến lúc thư xuất hiện (tính cả 60 giây).",
+          options: [
+            {
+              id: "scope-and-measurement",
+              label:
+                "Ghi mốc bắt đầu, mốc kết thúc và ngưỡng kể cả đúng 60 giây; hỏi thêm cách đo và cách nhận ra đúng thư.",
+              feedback:
+                "R04 tính từ lúc bấm gửi yêu cầu khôi phục đến lúc đúng thư đó xuất hiện trong hộp thư mô phỏng. Ngưỡng là không quá 60 giây. Để áp dụng khi chạy, cần biết lấy mốc thế nào, phân biệt được khoảng thời gian nhỏ đến đâu và nhận diện đúng thư của lần gửi. Chưa có số đo.",
+            },
+            {
+              id: "assume-neighbors",
+              label:
+                "Chốt 59 và 61 giây là hai giá trị liền kề ngưỡng để dùng ngay.",
+              feedback:
+                "R04 chốt ngưỡng nhưng chưa chốt độ phân giải đo. Việc tài liệu viết “60 giây” không chứng minh môi trường chỉ phân biệt được từng giây, hay người kiểm thử có thể ấn định đúng thời gian nhận thư.",
+            },
+            {
+              id: "claim-pass",
+              label: "Ghi đã đạt vì tài liệu đã quy định không quá 60 giây.",
+              feedback:
+                "Tài liệu mô tả điều phải xảy ra. Bạn chỉ có thể nói lượt kiểm thử đạt khi đã quan sát đúng thư, đo được khoảng thời gian và đối chiếu kết quả trong phạm vi đó.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+<details>
+  <summary>Đối chiếu hai quyết định với R1</summary>
+
+Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
+
+<div
+  class="lc-table-scroll lc-table-scroll--matrix"
+  role="region"
+  aria-label="Đối chiếu hai quyết định với R1, có thể cuộn ngang"
+  tabIndex={0}
+>
+  <table>
+    <caption>{"Đối chiếu hai quyết định với R1"}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{"Điều khoản"}</th>
+        <th scope="col">{"Điều đã đủ căn cứ"}</th>
+        <th scope="col">{"Điều còn mở / hỏi ai"}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">{"R02 · Đăng ký"}</th>
+        <td>
+          {"Chưa thể chốt kết quả chấp nhận hay từ chối một mật khẩu cụ thể."}
+        </td>
+        <td>
+          {
+            "Hỏi BA/PO mật khẩu mới cần thỏa tiêu chí nào. Có thể có rủi ro cho qua mật khẩu quá yếu hoặc từ chối mật khẩu phù hợp; chưa có bằng chứng việc đó đã xảy ra."
+          }
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{"R03 · Thiếu email"}</th>
+        <td>
+          {
+            "Đủ để thiết kế C-A04 và C-A05: giữ biểu mẫu và hiện đúng “Nhập email” dưới ô email."
+          }
+        </td>
+        <td>
+          {
+            "Với mật khẩu sai hoặc email sai định dạng, hỏi BA/PO phản hồi cần quan sát là gì. R03 không áp thông báo thiếu email cho các lỗi khác."
+          }
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{"R04 · Thư khôi phục"}</th>
+        <td>
+          {
+            "Đủ để ghi C-A06: trong mô phỏng, thời gian từ lúc bấm gửi đến khi thư xuất hiện trong hộp thư mô phỏng không quá 60 giây, tính cả đúng 60."
+          }
+        </td>
+        <td>
+          {
+            "Hỏi BA/PO và người phụ trách môi trường mô phỏng cách lấy hai mốc, đo chi tiết đến mức nào và xác nhận đúng thư của lần gửi."
+          }
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**C-A06, khoảng cần đo:** Bấm gửi yêu cầu khôi phục → Khoảng cần đo: không quá 60 giây (gồm đúng 60) → Đúng thư xuất hiện trong hộp thư mô phỏng.
+
+Đây là hai mốc cần quan sát, không phải nhật ký đo. Không suy ra thời gian nhận thư ở dịch vụ thật từ quy tắc mô phỏng. Nếu chưa biết cách đo hoặc nhận diện đúng thư, giữ phần đó ở trạng thái cần làm rõ.
+
+</details>
+
+Khi bàn giao kết quả phân tích, hãy ghi riêng **điều kiểm được từ tài liệu** và **câu hỏi còn mở**. Giữ mã điều khoản cạnh cả hai loại để lần lại được. Nếu liên kết thêm một rủi ro, hãy nói đó là điều có thể xảy ra. “Người dùng có thể không biết phải bổ sung gì khi thiếu email” giải thích vì sao C-A05 đáng kiểm tra; đó chưa phải sự cố đã thấy. Tương tự, nếu chưa rõ tiêu chí mật khẩu, hãy ghi câu hỏi cần giải quyết thay vì tự đặt một tiêu chí rồi dùng nó để kết luận đúng sai.
+
+Đôi khi chính việc phân tích giúp nhóm phát hiện tài liệu thiếu hoặc mâu thuẫn. Nêu rõ câu nào gây vướng và bạn chưa thể quyết định điều gì. Việc phát hiện câu hỏi ở tài liệu khác với việc phát hiện phần mềm đã xử lý sai.
+
+**Thử áp dụng với một yêu cầu khác.** Tài liệu ghi: “Báo cáo tải về ở dạng PDF; file phải nhỏ.” Hãy chỉ ra điều nào bạn đã có thể thiết kế cách kiểm và điều nào cần người phụ trách yêu cầu làm rõ.
+
+<details>
+  <summary>Đối chiếu cách tách yêu cầu</summary>
+
+Đã có căn cứ để kiểm tra định dạng của file tải về: tài liệu yêu cầu PDF. Còn “file phải nhỏ” chưa cho biết giới hạn dung lượng hoặc dung lượng được xác định ở khâu nào. Hãy ghi lại câu hỏi và hỏi người phụ trách yêu cầu; đừng tự chọn một ngưỡng rồi xem file vượt ngưỡng đó là sai.
+
+</details>
+
+Ở bài tiếp theo, bạn sẽ dùng các điều kiện đăng nhập đã rõ để viết Test Case mà người khác có thể đọc, chuẩn bị và đối chiếu khi chạy.
+
+<LearningBlock
+  id="f04-01-takeaways"
+  kind="takeaways"
+  locale="vi"
+  label="Nhớ để áp dụng"
+>
+
+- Khi bàn giao kết quả phân tích, hãy ghi riêng **điều kiểm được từ tài liệu** và **câu hỏi còn mở**. Giữ mã điều khoản cạnh cả hai loại để lần lại được.
+- Bạn có thể bắt đầu phân tích khi đã có yêu cầu đủ rõ, chưa cần đợi có phần mềm chạy được.
+- Nếu khi viết Test Case mới thấy thiếu căn cứ, hãy quay lại phân tích và hỏi thêm.
+
+</LearningBlock>
