@@ -48,6 +48,25 @@
   min-inline-size: 25rem;
   max-inline-size: none;
 }
+.dt-builder [data-f04-part="case-suite-table"] .dt-table {
+  min-inline-size: 44rem;
+  table-layout: fixed;
+}
+.dt-builder [data-f04-part="case-suite-table"] thead th:nth-child(1) {
+  inline-size: 10rem;
+}
+.dt-builder [data-f04-part="case-suite-table"] thead th:nth-child(2) {
+  inline-size: 5rem;
+}
+.dt-builder [data-f04-part="case-suite-table"] thead th:nth-child(3) {
+  inline-size: 6rem;
+}
+.dt-builder [data-f04-part="case-suite-table"] thead th:nth-child(4) {
+  inline-size: 8rem;
+}
+.dt-builder [data-f04-part="case-suite-table"] .dt-table :is(th, td) {
+  overflow-wrap: normal;
+}
 .dt-builder .dt-axis .dt-table {
   min-inline-size: 40rem;
   table-layout: fixed;

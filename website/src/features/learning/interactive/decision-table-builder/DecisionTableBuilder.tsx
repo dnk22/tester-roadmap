@@ -1361,6 +1361,7 @@ function LiveC({
           ) : (
             <NativeTable
               id={id + "-suite"}
+              part="case-suite-table"
               caption="Dữ liệu đã thêm vào bộ test"
               headers={[
                 "Dữ liệu test (nghìn đồng)",
