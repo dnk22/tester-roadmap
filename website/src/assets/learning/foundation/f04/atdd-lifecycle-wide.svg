@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="520" viewBox="0 0 864 520" role="img" aria-labelledby="vis10-title vis10-desc" font-family="Be Vietnam Pro, DejaVu Sans, sans-serif">
+<title id="vis10-title">Test chấp nhận trước và sau khi triển khai</title>
+<desc id="vis10-desc">Nhóm đọc bản nháp và làm rõ tiêu chí; nếu còn câu hỏi, quay lại trao đổi. Từ tiêu chí đã thống nhất, nhóm thiết kế phép kiểm với điều kiện, dữ liệu, hành động và kỳ vọng trước khi triển khai story. Nhóm bắt đầu triển khai story; khi có phần mềm để chạy, nhóm kiểm bằng tay hoặc tự động, so điều quan sát được với kỳ vọng. Người có thẩm quyền dùng bằng chứng để cân nhắc chấp nhận. Phát hành là một quyết định riêng.</desc>
+<defs><marker id="neutral" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#596579"/></marker><marker id="accent" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#9B2F00"/></marker></defs>
+<rect x="0" y="0" width="864" height="520" rx="12" fill="#F8FAFC" stroke="none"/>
+<rect x="12" y="12" width="418" height="496" rx="10" fill="#FFFFFF" stroke="#C8D0DA"/>
+<rect x="466" y="12" width="386" height="496" rx="10" fill="#FFFFFF" stroke="#C8D0DA"/>
+<rect x="27" y="26" width="388" height="47" rx="8" fill="#EEF2F6" stroke="none"/>
+<rect x="481" y="26" width="356" height="47" rx="8" fill="#EEF2F6" stroke="none"/>
+<text x="221" y="56" font-size="20" font-weight="700" text-anchor="middle" fill="#111827" data-budget="365"><tspan x="221" dy="0">Trước khi triển khai story</tspan></text>
+<text x="659" y="56" font-size="17" font-weight="700" text-anchor="middle" fill="#111827" data-budget="338"><tspan x="659" dy="0">Triển khai rồi kiểm trên phần mềm</tspan></text>
+<rect x="27" y="93" width="178" height="84" rx="8" fill="#FFFFFF" stroke="#B6C1CF"/>
+<text x="116" y="122.76" font-size="14" font-weight="650" text-anchor="middle" fill="#111827" data-budget="164"><tspan x="116" dy="0">Bản nháp story</tspan><tspan x="116" dy="17">Góc nhìn nghiệp vụ,</tspan><tspan x="116" dy="17">phát triển, kiểm thử</tspan></text>
+<rect x="218" y="93" width="197" height="84" rx="8" fill="#FFFFFF" stroke="#B6C1CF"/>
+<text x="316.5" y="121.44" font-size="16" font-weight="650" text-anchor="middle" fill="#111827" data-budget="183"><tspan x="316.5" dy="0">Specification</tspan><tspan x="316.5" dy="19">workshop</tspan><tspan x="316.5" dy="19">Cùng làm rõ</tspan></text>
+<path d="M205 135 H218" fill="none" stroke="#596579" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#neutral)"/>
+<path d="M315 177 V194" fill="none" stroke="#596579" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#neutral)"/>
+<path d="M315 194 L411 229 L315 264 L219 229 Z" fill="#FFF4EB" stroke="#EDBA9F"/>
+<text x="315" y="225" font-size="15" font-weight="700" text-anchor="middle" fill="#782905" data-budget="114"><tspan x="315" dy="0">Còn điều cần</tspan><tspan x="315" dy="18">thống nhất?</tspan></text>
+<path d="M219 229 H108 V178" fill="none" stroke="#9B2F00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#accent)"/>
+<text x="117" y="207" font-size="14" font-weight="700" text-anchor="start" fill="#782905" data-budget="164"><tspan x="117" dy="0">Có · Hỏi và làm rõ</tspan></text>
+<path d="M315 264 V306" fill="none" stroke="#596579" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#neutral)"/>
+<text x="305" y="290" font-size="15" font-weight="650" text-anchor="end" fill="#374151" data-budget="297"><tspan x="305" dy="0">Các điều cần cho phép kiểm đã rõ</tspan></text>
+<rect x="94" y="306" width="321" height="58" rx="8" fill="#FFFFFF" stroke="#B6C1CF"/>
+<text x="254.5" y="340.44" font-size="16" font-weight="650" text-anchor="middle" fill="#111827" data-budget="307"><tspan x="254.5" dy="0">Tiêu chí chấp nhận đã thống nhất</tspan></text>
+<path d="M259 364 V385" fill="none" stroke="#596579" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#neutral)"/>
+<rect x="103" y="385" width="312" height="86" rx="10" fill="#FFFFFF" stroke="#C8D0DA"/>
+<text x="259" y="414" font-size="19" font-weight="700" text-anchor="middle" fill="#111827" data-budget="289"><tspan x="259" dy="0">Phép kiểm đã thiết kế</tspan></text>
+<text x="259" y="442" font-size="15" font-weight="500" text-anchor="middle" fill="#111827" data-budget="289"><tspan x="259" dy="0">Điều kiện, dữ liệu, thao tác, kỳ vọng</tspan></text>
+<path d="M415 428 H447 V128 H490" fill="none" stroke="#9B2F00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#accent)"/>
+<text x="659" y="94" font-size="14" font-weight="700" text-anchor="middle" fill="#782905" data-budget="300"><tspan x="659" dy="0">Dẫn đường cho triển khai</tspan></text>
+<rect x="491" y="101" width="336" height="55" rx="8" fill="#FFF4EB" stroke="#EDBA9F"/>
+<text x="659" y="124" font-size="17" font-weight="700" text-anchor="middle" fill="#782905" data-budget="311"><tspan x="659" dy="0">Bắt đầu triển khai story</tspan></text>
+<text x="659" y="144" font-size="15" font-weight="650" text-anchor="middle" fill="#111827" data-budget="311"><tspan x="659" dy="0">Triển khai</tspan></text>
+<path d="M659 156 V179" fill="none" stroke="#596579" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#neutral)"/>
+<rect x="491" y="179" width="336" height="65" rx="8" fill="#FFFFFF" stroke="#B6C1CF"/>
+<text x="659" y="207.28" font-size="17" font-weight="650" text-anchor="middle" fill="#111827" data-budget="322"><tspan x="659" dy="0">Khi có phần mềm để chạy:</tspan><tspan x="659" dy="20">kiểm bằng tay hoặc tự động</tspan></text>
+<path d="M659 244 V264" fill="none" stroke="#596579" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#neutral)"/>
+<rect x="491" y="264" width="336" height="60" rx="8" fill="#FFFFFF" stroke="#B6C1CF"/>
+<text x="659" y="289.78" font-size="17" font-weight="650" text-anchor="middle" fill="#111827" data-budget="322"><tspan x="659" dy="0">Ghi điều thực tế thấy</tspan><tspan x="659" dy="20">và đối chiếu</tspan></text>
+<path d="M659 324 V344" fill="none" stroke="#596579" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#neutral)"/>
+<rect x="491" y="344" width="336" height="60" rx="8" fill="#FFFFFF" stroke="#B6C1CF"/>
+<text x="659" y="369.78" font-size="17" font-weight="650" text-anchor="middle" fill="#111827" data-budget="322"><tspan x="659" dy="0">Người có thẩm quyền</tspan><tspan x="659" dy="20">cân nhắc chấp nhận</tspan></text>
+<rect x="575" y="442" width="252" height="41" rx="8" fill="#F8FAFC" stroke="#D3DBE4"/>
+<text x="701" y="467" font-size="14" font-weight="650" text-anchor="middle" fill="#374151" data-budget="238"><tspan x="701" dy="0">Phát hành là quyết định khác</tspan></text>
+</svg>

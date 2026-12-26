@@ -1,0 +1,435 @@
+---
+kind: "lesson"
+id: "foundation-f04-acceptance-test-driven-development"
+slug: "acceptance-test-driven-development"
+title: "Phát triển hướng kiểm thử chấp nhận (ATDD)"
+description: "Từ tiêu chí đã thống nhất, thiết kế các phép kiểm chấp nhận trước khi triển khai và phân biệt phạm vi thiết kế với kết quả chạy."
+order: 10
+moduleId: "foundation-f04"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB Certified Tester Foundation Level Syllabus v4.0.1, §4.5.3, tr. 46: Acceptance Test-Driven Development"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=46"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "ISTQB Certified Tester Foundation Level Syllabus v4.0.1, §2.1.3, tr. 26: Test-first Approaches"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=26"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Đọc thêm về điểm chung của thiết kế test trước triển khai."
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import assetCompact from "../../../../../assets/learning/foundation/f04/atdd-lifecycle.svg?url&no-inline";
+import assetWide from "../../../../../assets/learning/foundation/f04/atdd-lifecycle-wide.svg?url&no-inline";
+
+Nhóm đã thống nhất người mua cần thấy đúng phí giao hàng trước khi xác nhận. Nhưng hãy hình dung một người hiểu “đúng phí” là miễn khi **đạt ngưỡng**, người khác hiểu là miễn khi **vừa là thành viên, vừa đạt ngưỡng**. Nếu đợi tới lúc mở được màn hình mới đưa một ví dụ cụ thể cho nhau, phần mềm có thể đã được xây theo hai cách hiểu khác nhau.
+
+Acceptance Test-Driven Development (ATDD: cùng thống nhất các phép kiểm chấp nhận trước khi triển khai để dẫn đường cho việc phát triển) đưa ví dụ đó lên sớm. Acceptance Criteria (AC: những điều story cần đáp ứng để được chấp nhận) nói hành vi đã thống nhất. Còn acceptance test (phép kiểm dùng để đối chiếu hành vi với tiêu chí chấp nhận) làm câu chuyện cụ thể: trong điều kiện này, người mua làm gì và phải thấy gì?
+
+<LearningBlock id="f04-10-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Giải thích cách cả nhóm làm rõ tiêu chí, thiết kế phép kiểm trước khi triển khai rồi chạy khi có phần mềm.
+- Thiết kế các Test Case cho những hành vi khác nhau, kể cả tiêu chí về thời gian đã thống nhất trong điều kiện cụ thể.
+- Nối Test Case với tiêu chí, chỉ ra chỗ còn thiếu và tách Test Coverage của bản thiết kế khỏi kết quả chạy, việc chấp nhận và quyết định phát hành.
+
+</LearningBlock>
+
+## Làm rõ rồi thiết kế trước; có phần mềm mới chạy
+
+Trong một specification workshop (buổi nhóm cùng làm rõ đặc tả), người phụ trách nghiệp vụ giải thích điều người dùng cần và quy tắc, người phát triển nêu dữ liệu và giới hạn, người kiểm thử đưa giỏ mẫu để đối chiếu. Nếu nhóm chưa thống nhất kết quả đúng cho một tình huống, hỏi lại trước khi viết kỳ vọng như thể đã chốt.
+
+<Figure caption="Các phép kiểm chấp nhận được thiết kế trước khi triển khai để định hướng phát triển. Muốn có bằng chứng về hành vi thực tế của phần mềm khi chạy, cần thực hiện phép kiểm và ghi điều quan sát được.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={assetWide}
+      width={864}
+      height={520}
+    />
+    <img
+      src={assetCompact}
+      width={384}
+      height={1044}
+      alt="Nhóm đọc bản nháp và làm rõ tiêu chí; nếu còn câu hỏi, quay lại trao đổi. Từ tiêu chí đã thống nhất, nhóm thiết kế phép kiểm với điều kiện, dữ liệu, hành động và kỳ vọng trước khi triển khai story. Nhóm bắt đầu triển khai story; khi có phần mềm để chạy, nhóm kiểm bằng tay hoặc tự động, so điều quan sát được với kỳ vọng. Người có thẩm quyền dùng bằng chứng để cân nhắc chấp nhận. Phát hành là một quyết định riêng."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Khi tiêu chí đủ rõ, nhóm hoặc người kiểm thử có thể viết các phép kiểm bằng ngôn ngữ bình thường. Given/When/Then (bối cảnh, sự kiện, rồi điều quan sát được) là một cách viết, không phải điều kiện để làm ATDD. Viết test trước giúp người phát triển hiểu điều cần xây ngay cả khi sau này nhóm chạy test bằng tay. Chạy tự động là một lựa chọn, không phải định nghĩa. Một buổi làm rõ trong ví dụ này cũng không phải một nghi thức Scrum bắt buộc.
+
+## Đọc tiêu chí rồi chọn dữ liệu có mục đích
+
+Mô hình sử dụng hai điều kiện: khách có phải thành viên không, và tiền hàng có từ 500.000 đồng trở lên không. Cả bốn tổ hợp có/không đều có thể xảy ra. Tiền hàng là số không âm theo từng nghìn đồng. Dưới đây là các tiêu chí đã thống nhất cho ví dụ; các mã ngắn chỉ để bạn nối test với tiêu chí.
+
+<table aria-label="Bảng các tiêu chí chấp nhận đã thống nhất">
+  <thead>
+    <tr>
+      <th scope="col">{"Tiêu chí"}</th>
+      <th scope="col">{"Điều đã thống nhất"}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        <strong>{"AC-PHI · Tính đúng phí"}</strong>
+      </th>
+      <td>
+        {"Là thành viên "}
+        <strong>{"hoặc"}</strong>
+        {
+          " có tiền hàng từ 500.000 đồng trở lên thì phí 0 đồng. Trường hợp còn lại phí 30.000 đồng. Đây là quy tắc phí B02."
+        }
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <strong>{"AC-XEM · Thấy phí trước xác nhận"}</strong>
+      </th>
+      <td>
+        {
+          "Khách thấy phí của giỏ trên màn hình xem lại, trước khi xác nhận đơn."
+        }
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <strong>{"AC-MIEN · Không cộng phí khi được miễn"}</strong>
+      </th>
+      <td>
+        {
+          "Phí được miễn không làm tăng số tiền hàng. Ví dụ có dữ liệu để đối chiếu tiền hàng cộng phí, không có thuế, mã giảm giá hay khoản cộng khác; không giả định giao diện phải có một nhãn nhất định."
+        }
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <strong>{"AC-TG · Phí xuất hiện đúng hạn trong B05-T"}</strong>
+      </th>
+      <td>
+        <strong>{"Chỉ với điều kiện tham chiếu B05-T của bài này:"}</strong>
+        {
+          " từ lúc mở màn hình xem lại đến lúc phí giao hàng nhìn thấy được, không quá "
+        }
+        <strong>{"2 giây"}</strong>
+        {", tính cả đúng 2 giây."}
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+B05-T là bộ điều kiện giả lập đã thống nhất để kiểm thời gian: giỏ hợp lệ của khách không phải thành viên, 499.000 đồng tiền hàng, chưa mở màn hình xem lại, chưa xác nhận đơn; dùng dữ liệu đã chuẩn bị và giữ cố định môi trường, phiên và cấu hình trình duyệt tham chiếu, không tạo thêm tải. Đây là một tiêu chí chất lượng riêng của ví dụ, không phải cam kết tốc độ cho mọi giỏ hoặc mọi hệ thống. Bài không cung cấp số liệu đo thực tế.
+
+Bạn sẽ thiết kế một Test Case (mô tả cách kiểm một tình huống bằng điều kiện, dữ liệu, thao tác và kết quả mong đợi) cho mỗi đặc điểm cần kiểm. Expected Result (kết quả mong đợi từ tiêu chí) là điều bạn dự đoán sẽ quan sát được, chưa phải điều hệ thống đã làm. Test Oracle (căn cứ để xác định hoặc chấm kết quả) ở đây là các tiêu chí đã thống nhất trong đúng phạm vi của chúng.
+
+## Ba phép kiểm chức năng đã thiết kế
+
+Với mỗi trường hợp, lấy một giỏ mẫu hợp lệ, màn hình xem lại chưa mở và đơn chưa xác nhận. Trước mỗi lượt, dùng giỏ mẫu mới hoặc đưa giỏ mẫu về đúng điều kiện ban đầu đã nêu; không đặt đơn thật. Bảng là **bản thiết kế, chưa chạy**.
+
+<div class="lc-table-scroll" role="region" aria-label="Ba phép kiểm chức năng đã thiết kế, có thể cuộn ngang" tabIndex="0">
+
+<table aria-label="Ba phép kiểm chức năng đã thiết kế">
+  <thead>
+    <tr>
+      <th scope="col">{"Trường hợp và dữ liệu"}</th>
+      <th scope="col">{"Thao tác và điều cần đọc"}</th>
+      <th scope="col">{"Kết quả mong đợi và tiêu chí"}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        <strong>{"C1 · Miễn nhờ thành viên"}</strong>
+        {". Thành viên, tiền hàng 499.000 đồng."}
+      </th>
+      <td>
+        {
+          "Mở xem lại, không xác nhận. Đọc phí và đối chiếu thêm khoản tiền hàng cộng phí trong dữ liệu mẫu."
+        }
+      </td>
+      <td>
+        {
+          "Phí 0 đồng; tiền hàng cộng phí vẫn 499.000 đồng. Hàng R2; AC-PHI, AC-XEM, AC-MIEN."
+        }
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <strong>{"C2 · Không được miễn"}</strong>
+        {". Không phải thành viên, tiền hàng 499.000 đồng."}
+      </th>
+      <td>{"Mở xem lại trước khi xác nhận, đọc số tiền phí."}</td>
+      <td>{"Phí 30.000 đồng. Hàng R4; AC-PHI, AC-XEM."}</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <strong>{"C3 · Vừa chạm ngưỡng"}</strong>
+        {". Không phải thành viên, tiền hàng đúng 500.000 đồng."}
+      </th>
+      <td>{"Mở xem lại trước khi xác nhận, đọc số tiền phí."}</td>
+      <td>{"Phí 0 đồng. Hàng R3; AC-PHI, AC-XEM."}</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+Vì sao chọn các giỏ này? Giữ tiền hàng 499.000 đồng và đổi loại khách giữa C1 và C2 để thấy quyền thành viên tự làm thay đổi mức phí. Giữ nguyên loại khách không phải thành viên và đổi từ 499.000 đến 500.000 đồng giữa C2 và C3 để kiểm mốc bắt đầu được miễn, không để quyền thành viên che mất điều kiện tiền hàng. C2 là một nhánh thay thế hợp lệ; trả phí không đồng nghĩa phải báo lỗi hay từ chối đơn.
+
+Ở C1 cần hai quan sát: **phí hiển thị bằng 0** và **tiền hàng cộng phí không tăng**. Nếu bản phần mềm không cung cấp dữ liệu cần thiết để đối chiếu khoản thứ hai, hãy hỏi nhóm có thể quan sát ở đâu. Đừng lấy con số phí 0 làm bằng chứng thay cho cả hai. C3 chỉ được thiết kế để đọc phí, không tự có thêm phép kiểm AC-MIEN.
+
+## Xem tiêu chí nào chưa có phép kiểm
+
+Bảng sau là cách nối tiêu chí với điều cần quan sát. Test Coverage (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) không có nghĩa cố định nếu bạn không nói rõ đang đếm mục nào.
+
+<table aria-label="Bảng nối tiêu chí với các phép kiểm đã thiết kế">
+  <thead>
+    <tr>
+      <th scope="col">{"Tiêu chí"}</th>
+      <th scope="col">{"Test Case đã thiết kế và điều mong đợi"}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        <strong>{"AC-PHI · Tính đúng phí"}</strong>
+      </th>
+      <td>{"C1 / R2: 0 đồng; C2 / R4: 30.000 đồng; C3 / R3: 0 đồng."}</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <strong>{"AC-XEM · Thấy phí trước xác nhận"}</strong>
+      </th>
+      <td>{"C1–C3: thấy phí trên màn hình xem lại trước khi xác nhận."}</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <strong>{"AC-MIEN · Không cộng phí khi được miễn"}</strong>
+      </th>
+      <td>{"C1: tiền hàng cộng phí vẫn là 499.000 đồng."}</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <strong>{"AC-TG · Thời gian theo B05-T"}</strong>
+      </th>
+      <td>
+        <strong>{"Chưa có Test Case thiết kế."}</strong>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+Nếu đếm **tiêu chí có ít nhất một phép kiểm được nối**, bộ thiết kế mới có **3/4 tiêu chí (75%)**. Nếu đếm **hàng chức năng của bảng quyết định đầy đủ**, bộ này có **3/4 hàng B02**, gồm R2, R4 và R3. Đây là hai mẫu số khác nhau dù con số hiện giống nhau.
+
+Nếu từ đầu nhóm đã chọn bảng **rút gọn** của bài bảng quyết định, “là thành viên” là một hàng bất kể tiền hàng; hai hàng còn lại là khách không phải thành viên đạt ngưỡng, và khách không phải thành viên dưới ngưỡng. C1–C3 có mỗi hàng một phép kiểm, tức **3/3 theo mô hình rút gọn đó**. Không có con số nào nói rằng test đã chạy hoặc mọi giá trị trong các nhóm đều đã được thử.
+
+**Tự thiết kế trường hợp còn thiếu.** Dùng AC-TG và bộ điều kiện B05-T đã cho. Trước khi xem lời giải, hãy tự viết ba dòng, trên giấy hoặc trong đầu:
+
+1. **Điều kiện và dữ liệu:** cần chuẩn bị gì trước khi bắt đầu?
+2. **Thao tác và quan sát:** bạn sẽ làm gì và ghi lại điều gì để người khác có thể đối chiếu? Vì sao?
+3. **Kết quả mong đợi:** dựa vào điều nào để đánh giá, và test này trả lời tiêu chí nào?
+
+<details>
+<summary>Đối chiếu trường hợp test bạn vừa thiết kế</summary>
+
+**C4 · Kiểm thời gian phí xuất hiện theo AC-TG.**
+
+1. **Điều kiện và dữ liệu:** Chuẩn bị giỏ B05-T: khách không phải thành viên, 499.000 đồng tiền hàng, chưa mở xem lại và chưa xác nhận; giữ môi trường, phiên, cấu hình trình duyệt và dữ liệu đã định, không tạo thêm tải. Khi thực sự chạy, ghi phiên bản phần mềm, môi trường, phiên và giỏ để người khác biết phép đo áp dụng cho lượt nào.
+2. **Thao tác và mốc thời gian:** Ghi thời điểm **mở màn hình xem lại** và thời điểm **phí thực sự xuất hiện và đọc được trên màn hình đó**, dùng **cùng một đồng hồ hoặc cùng một bản ghi thời gian cho cả hai mốc**. Lấy thời điểm sau trừ thời điểm trước. Việc nút đã vẽ xong, trang đã tải xong hay máy chủ đã trả dữ liệu đều không chứng minh người mua đã thấy phí. Các mốc lấy từ hai đồng hồ không đồng bộ cũng không dùng để trừ trực tiếp.
+3. **Expected Result:** thời gian không quá **2.000 ms**, tức **2 giây**, tính cả dấu bằng. Chẳng hạn, nếu hiệu hai mốc là 1.999 ms hoặc 2.000 ms thì đáp ứng tiêu chí; nếu là 2.001 ms thì không. Đây chỉ là ba ví dụ để đọc ngưỡng, không phải số đo. Chỉ đối chiếu sát ngưỡng khi bản ghi đủ chính xác; không làm tròn một kết quả vượt ngưỡng thành đạt.
+4. **Khi đọc kết quả:** Nếu có bằng chứng đáng tin rằng đã quá giới hạn mà phí vẫn chưa hiện, ghi điều đó, không bịa mốc kết thúc. Nếu không có lần chạy hoặc bản ghi không đủ để đối chiếu, lần lượt ghi “chưa chạy” hoặc “thiếu bằng chứng”, không ghi đạt hay không đạt.
+5. **Đối chiếu bản thiết kế của bạn:** Nếu bản thiết kế chỉ mong thấy phí 30.000 đồng, bạn đang kiểm lại **số tiền** của C2 chứ chưa thiết kế cách kiểm **thời gian** của C4. Nếu dùng dấu “nhỏ hơn”, bạn bỏ mất trường hợp đúng 2 giây được phép.
+
+**Bảng nối tiêu chí trước và sau khi thêm C4. Cả hai cột đều là thiết kế, chưa chạy.**
+
+<div class="lc-table-scroll" role="region" aria-label="Bảng nối tiêu chí trước và sau khi thiết kế C4, có thể cuộn ngang" tabIndex="0">
+
+<table aria-label="Bảng nối tiêu chí trước và sau khi thiết kế C4">
+  <thead>
+    <tr>
+      <th scope="col">{"Tiêu chí"}</th>
+      <th scope="col">{"Trước C4"}</th>
+      <th scope="col">{"Sau khi thiết kế thêm C4"}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">{"AC-PHI · Đúng phí"}</th>
+      <td>{"C1/R2: 0 đồng; C2/R4: 30.000 đồng; C3/R3: 0 đồng."}</td>
+      <td>{"Không đổi. C4 không đối chiếu số tiền."}</td>
+    </tr>
+    <tr>
+      <th scope="row">{"AC-XEM · Thấy trước xác nhận"}</th>
+      <td>{"C1–C3: đọc phí ở màn hình xem lại trước xác nhận."}</td>
+      <td>{"Không đổi các phép kiểm chức năng trên."}</td>
+    </tr>
+    <tr>
+      <th scope="row">{"AC-MIEN · Không cộng phí"}</th>
+      <td>{"C1: tiền hàng cộng phí vẫn 499.000 đồng."}</td>
+      <td>{"Không đổi."}</td>
+    </tr>
+    <tr>
+      <th scope="row">{"AC-TG · Thời gian B05-T"}</th>
+      <td>{"Chưa có phép kiểm."}</td>
+      <td>
+        {"C4: mở xem lại → phí nhìn thấy được, không quá 2.000 ms trong B05-T."}
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+Số tiêu chí **có phép kiểm nối tới** tăng từ 3/4 lên 4/4. Không có hàng chức năng mới của B02: vẫn 3/4 hàng đầy đủ, hoặc 3/3 nếu mục tiêu đã chọn là bảng rút gọn. Một số tăng vì bạn thiết kế thêm phép kiểm thời gian; số kia không tăng vì bạn chưa thêm phép kiểm chức năng của tổ hợp mới.
+
+</details>
+
+## Cùng dữ liệu có thể kiểm hai việc khác nhau
+
+Muốn giữ hay bỏ một phép kiểm, hãy nhìn **điều phép kiểm định đối chiếu**, đừng chỉ nhìn số tiền trong giỏ. Thử ba quyết định dưới đây. Mỗi quyết định cho một mục tiêu riêng; không cần chọn đúng câu trước để làm câu sau.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "atdd-distinct-cases",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Mỗi trường hợp test cần một lý do",
+      steps: [
+        {
+          id: "timing-not-fee",
+          context:
+            "C1 kiểm phí và không cộng phí cho thành viên có giỏ 499.000 đồng. C2 kiểm phí 30.000 đồng cho khách không phải thành viên với giỏ 499.000 đồng. C3 kiểm phí 0 đồng cho khách không phải thành viên với giỏ 500.000 đồng. C4 chỉ kiểm thời gian với bộ điều kiện B05-T và giỏ không thành viên 499.000 đồng. Tất cả mới thiết kế.",
+          prompt:
+            "Nếu vẫn cần một phép kiểm chức năng cho từng hàng của bảng rút gọn, thay như vậy có tác động gì?",
+          options: [
+            {
+              id: "same-input-enough",
+              label:
+                "Không mất phép kiểm nào vì C4 dùng cùng loại khách và số tiền như C2.",
+              feedback:
+                "C4 đo thời gian thấy phí, không so số tiền với 30.000 đồng. Phí có thể xuất hiện nhanh mà sai. Cùng dữ liệu không thay cho cùng kết quả cần đối chiếu.",
+            },
+            {
+              id: "lose-r4",
+              label:
+                "Mất phép kiểm phí 30.000 đồng của khách không phải thành viên dưới ngưỡng.",
+              feedback:
+                "Giỏ thành viên 480.000 đồng lặp cơ chế miễn của C1; C4 không kiểm số tiền thay C2. Bộ thiết kế còn 2/3 hàng chức năng của bảng rút gọn, nhưng vẫn có phép kiểm thời gian.",
+            },
+            {
+              id: "more-amounts-more-rules",
+              label: "Bao phủ thêm một hàng vì 480.000 đồng là giá trị mới.",
+              feedback:
+                "480.000 đồng là một đầu vào mới nhưng khách là thành viên, nên vẫn thuộc hàng C1 đã nhắm đến. Số giá trị khác nhau không phải số hàng khác nhau trong bảng.",
+            },
+          ],
+          records: [
+            {
+              label: "Đề nghị",
+              text: "Bỏ C2, thay bằng phép kiểm phí của thành viên với giỏ 480.000 đồng vì C4 đã dùng giỏ 499.000 đồng.",
+            },
+          ],
+        },
+        {
+          id: "full-table-missing",
+          context:
+            "B02 có bốn tổ hợp có/không thành viên và có/không đạt 500.000 đồng tiền hàng. C1 nhắm vào thành viên dưới ngưỡng, C2 vào khách không phải thành viên dưới ngưỡng, C3 vào khách không phải thành viên đúng ngưỡng. C4 chỉ kiểm thời gian.",
+          prompt:
+            "Nếu nhóm cần phép kiểm phí cho đủ bốn hàng của bảng đầy đủ, nên thêm trường hợp nào?",
+          options: [
+            {
+              id: "higher-nonmember",
+              label:
+                "Khách không phải thành viên, giỏ 501.000 đồng; mở xem lại, mong phí 0 đồng.",
+              feedback:
+                "Đây có thể là phép kiểm có ích cho mục tiêu thử một giá trị sát trên ngưỡng. Nhưng giỏ vẫn là R3 như C3, không thêm được hàng còn thiếu.",
+            },
+            {
+              id: "higher-member",
+              label:
+                "Thành viên, giỏ 501.000 đồng; mở xem lại trước xác nhận, mong phí 0 đồng.",
+              feedback:
+                "Đây là C5, hàng R1: hai điều kiện miễn đều đúng. Thêm C5 giúp bộ thiết kế có 4/4 hàng B02 đầy đủ. Nếu nhóm chỉ đếm ba hàng rút gọn, C1 đã được thiết kế để kiểm cơ chế theo thành viên nên vẫn 3/3. Chưa có kết quả chạy.",
+            },
+            {
+              id: "repeat-member-low",
+              label:
+                "Thành viên, giỏ 480.000 đồng; mở xem lại trước xác nhận, mong phí 0 đồng.",
+              feedback:
+                "Giỏ khác nhưng vẫn là R2, thành viên dưới ngưỡng, như C1. Phép kiểm này không bổ sung hàng còn thiếu cho mục tiêu đang xét.",
+            },
+          ],
+        },
+        {
+          id: "unagreed-failure-policy",
+          context:
+            "Nhóm chưa thống nhất màn hình phải làm gì nếu không lấy được phí giao hàng. Mốc thời gian chỉ được chốt cho giỏ và môi trường tham chiếu B05-T.",
+          prompt:
+            "Trước khi viết Expected Result cho hành vi chưa lấy được phí, cần làm gì?",
+          options: [
+            {
+              id: "ask-business",
+              label:
+                "Hỏi nhóm sẽ hiện gì và có cho xác nhận đơn khi khách chưa biết phí không.",
+              feedback:
+                "Đây là hành vi chưa được thống nhất. Ghi lại câu hỏi để nhóm chốt hoặc bổ sung tiêu chí; đừng tự cho rằng hệ thống phải thử lại, chặn hoặc cho xác nhận. Phép kiểm thời gian đã chốt là việc riêng.",
+            },
+            {
+              id: "assume-retry",
+              label: "Chốt luôn hệ thống phải tự thử lại sau 2 giây.",
+              feedback:
+                "B05-T nói khi nào phí cần nhìn thấy trong điều kiện đã cho. Nó không quy định thử lại hoặc cách xử lý lỗi. Bạn không thể lấy thời gian ở một tiêu chí để đặt chính sách cho tiêu chí khác.",
+            },
+            {
+              id: "add-all-security",
+              label:
+                "Thêm các phép kiểm mã giảm giá, tải cao và bảo mật cho story này.",
+              feedback:
+                "Các chủ đề đó có thể đáng bàn ở phạm vi khác, nhưng không làm rõ hành vi khi chưa lấy được phí. Trao đổi nhu cầu với nhóm thay vì tự mở rộng các phép kiểm chấp nhận cho story.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+Sau khi thử ba quyết định, hãy đối chiếu cách bạn chọn và cách đếm phạm vi kiểm thử.
+
+<details>
+<summary>Đối chiếu hai mục tiêu kiểm thử</summary>
+
+C2 và C4 có cùng loại khách và tiền hàng, nhưng trả lời hai câu khác nhau: **đúng 30.000 đồng không**, và **phí có hiện trong thời gian đã chốt không**. Nếu bỏ C2 nhưng giữ C1, C3 và C4, vẫn có thể nối phép kiểm tới 4/4 AC, vì C1 và C3 còn kiểm phí và nơi hiển thị, C1 còn đối chiếu không cộng phí, C4 còn kiểm thời gian. Tuy vậy, bạn đã mất phép kiểm phí cho **R4**. Đó là lý do phải nói rõ mình đang đếm tiêu chí hay hàng chức năng.
+
+C5 hữu ích nếu mục tiêu đã chốt là đủ bốn tổ hợp trong bảng đầy đủ. Kiểm phí 0 cho thành viên 501.000 đồng không tự kiểm thêm số tiền hàng sau khi cộng phí, không tạo tiêu chí mới và không thay cho việc chạy test. Nếu nhóm chọn bảng rút gọn và không có mục tiêu bổ sung, không cần thêm một giá trị chỉ để con số trông nhiều hơn.
+
+</details>
+
+**Thử viết một trường hợp khác.** Một khách **không phải thành viên** có giỏ hợp lệ với tiền hàng **503.000 đồng**, chưa mở màn hình xem lại và chưa xác nhận. Viết một Test Case kiểm phí: ghi điều kiện ban đầu, bạn sẽ làm gì, cần thấy điều gì ở đâu, và vì sao. Nêu thêm: trường hợp này có tăng số hàng B02 đã chọn không?
+
+<details>
+<summary>Đối chiếu Test Case bạn vừa viết</summary>
+
+Từ giỏ đã cho, mở màn hình xem lại trước khi xác nhận. Mong thấy phí **0 đồng** vì 503.000 đồng đạt ngưỡng, dù khách không phải thành viên. Trường hợp này nối với AC-PHI và AC-XEM, cùng hàng **R3** với C3. Thêm giá trị 503.000 đồng không tự tăng số hàng ở bảng đầy đủ hoặc rút gọn; chỉ nên thêm nếu giúp một mục tiêu riêng của nhóm. Nếu muốn đối chiếu việc không cộng phí, cần ghi rõ điều bạn sẽ quan sát và có dữ liệu tiền hàng cộng phí phù hợp. Không áp mốc thời gian B05-T cho giỏ này.
+
+</details>
+
+## Khi nào bạn có thể nói “đã đáp ứng”?
+
+**Tiêu chí đã thống nhất** cho biết cần đạt gì. **Test Case đã thiết kế** nói sẽ kiểm bằng cách nào. **Kết quả chạy** ghi điều thực tế quan sát được trên đúng phiên bản, môi trường và dữ liệu rồi đối chiếu với tiêu chí. Người có thẩm quyền mới cân nhắc chấp nhận dựa trên bằng chứng đó và những điều kiện liên quan. Chấp nhận không tự quyết định phát hành.
+
+Tất cả trường hợp trong bài **chưa chạy**. Khi nhóm thấy bảng còn một ô trống, hãy phân biệt: có tiêu chí rồi mà thiếu phép kiểm, hay chưa thống nhất hành vi nên chưa có căn cứ để viết kết quả mong đợi? Hai khoảng trống đó cần hai việc khác nhau.

@@ -1,0 +1,246 @@
+---
+kind: "lesson"
+id: "foundation-f04-collaborative-test-design"
+slug: "collaborative-test-design"
+title: "Thiết kế kiểm thử qua cộng tác"
+description: "Dùng ba góc nhìn để làm rõ một câu chuyện người dùng, giữ đúng nghĩa của tiêu chí khi đổi cách viết và hỏi về điều nhóm chưa thống nhất."
+order: 9
+moduleId: "foundation-f04"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB Certified Tester Foundation Level Syllabus v4.0.1, §4.5.1–2, tr. 45–46: User Story và Acceptance Criteria"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=45"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "Bill Wake, INVEST in Good Stories, and SMART Tasks (2003)"
+    url: "https://xp123.com/invest-in-good-stories-and-smart-tasks/"
+    provider: "XP123"
+    type: "article"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Nguồn gốc sáu góc nhìn INVEST."
+  - title: "Cucumber, Gherkin Reference: Given, When và Then"
+    url: "https://cucumber.io/docs/gherkin/reference/"
+    provider: "Cucumber"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Phân biệt bối cảnh, sự kiện và điều quan sát được."
+  - title: "Ken Schwaber và Jeff Sutherland, The Scrum Guide (2020): Increment và Definition of Done"
+    url: "https://scrumguides.org/scrum-guide"
+    provider: "Scrum Guides"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Chuẩn chất lượng chung, không phải tiêu chí riêng của mỗi story."
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import assetCompact from "../../../../../assets/learning/foundation/f04/collaborative-test-design.svg?url&no-inline";
+import assetWide from "../../../../../assets/learning/foundation/f04/collaborative-test-design-wide.svg?url&no-inline";
+
+Hãy đọc câu này như thể nhóm sắp xây tính năng: **“Hiển thị phí giao hàng rõ ràng.”** Bạn có thể viết một phép kiểm từ câu đó chưa? Có lẽ bạn đã hình dung một nơi để hiển thị phí. Điều khó là người viết yêu cầu, người làm giao diện và người kiểm thử có thể đang nghĩ đến ba nơi khác nhau.
+
+Trong bài này, bạn sẽ xem cách cả nhóm tìm ra chỗ hiểu khác nhau rồi thống nhất hành vi trước khi thiết kế test. Tình huống là **một cuộc trao đổi minh họa** về cửa hàng giả lập; bản nháp ban đầu dưới đây chưa phải yêu cầu đã chốt.
+
+<LearningBlock id="f04-09-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Giải thích ba góc nhìn đóng góp điều gì khi cả nhóm dùng 3Cs để làm rõ một User Story và đặt câu hỏi theo INVEST.
+- Đọc tiêu chí dạng quy tắc và dạng tình huống; giữ đúng bối cảnh, hành động và kết quả quan sát được khi đổi cách viết.
+- Đặt câu hỏi cho một tiêu chí chưa rõ và phân biệt tiêu chí với Test Case, việc triển khai và Definition of Done.
+
+</LearningBlock>
+
+## Từ một câu chuyện đến điều cả nhóm có thể kiểm
+
+User Story (mô tả ngắn điều người dùng cần và lý do) trong ví dụ là: “Là người mua, tôi muốn biết phí giao hàng trước khi xác nhận để quyết định có đặt đơn hay không.” Mẫu “Là…, tôi muốn…, để…” giúp người đọc thấy nhu cầu thuộc về ai và có ích gì. Đúng mẫu không bảo đảm cả nhóm cùng hiểu tính năng phải làm gì.
+
+Collaborative Test Design (cùng các vai trò làm rõ yêu cầu và nghĩ cách kiểm từ sớm) dùng những góc nhìn khác nhau để tránh hiểu sai.
+
+- Người mang góc nhìn **business** (nghiệp vụ) giúp chốt giá trị và quy tắc phí.
+- Người làm **development** (phát triển) chỉ ra dữ liệu nào sẵn có và giới hạn nào ảnh hưởng đến cách làm.
+- Người làm **testing** (kiểm thử) mang ví dụ, nêu chỗ chưa rõ và hỏi người kiểm có thể quan sát điều gì.
+
+Không nhất thiết phải có đúng ba người hay ba chức danh.
+
+Gọi cách nhìn từ câu chuyện tới điều đã thống nhất là **3Cs**: Card (thẻ ghi ngắn nhu cầu), Conversation (cuộc trao đổi để làm rõ), và Confirmation (những điều nhóm thống nhất cần đạt để chấp nhận story). Những điều đó gọi là Acceptance Criteria (AC: tiêu chí hành vi mà story phải đáp ứng để được chấp nhận). Trong 3Cs, _Confirmation_ không phải _Confirmation Testing_ (chạy lại phép kiểm để xác nhận lỗi đã được sửa). Chốt tiêu chí cũng chưa có nghĩa nhóm đã thấy phần mềm làm đúng.
+
+<Figure caption="Ba góc nhìn góp vào cùng một câu chuyện và cùng chốt điều cần đạt.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={assetWide}
+      width={864}
+      height={384}
+    />
+    <img
+      src={assetCompact}
+      width={384}
+      height={536}
+      alt="Thẻ nêu nhu cầu biết phí của người mua. Nghiệp vụ góp giá trị và quy tắc, phát triển góp dữ liệu và giới hạn thực hiện, kiểm thử góp ví dụ và điểm chưa rõ. Cả ba góp vào một cuộc trao đổi; kết quả là tiêu chí chấp nhận đã thống nhất."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Bạn không cần chờ một bộ tài liệu hoàn chỉnh mới góp ý. Đưa một ví dụ đối lập hoặc chỉ ra điều người kiểm không thể nhìn thấy cũng có thể giúp nhóm diễn đạt rõ hơn. Nếu khó theo dõi nhiều ý, nhóm có thể ghi nhanh các câu hỏi hoặc vẽ sơ đồ ý tưởng chung. Công cụ chỉ hỗ trợ cuộc trao đổi, không thay quyết định.
+
+## Hỏi đúng điều còn thiếu
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "story-clarify",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Hỏi để cả nhóm hiểu giống nhau",
+      steps: [
+        {
+          id: "visible-before-confirmation",
+          context:
+            "Người mua muốn biết phí giao hàng trước khi quyết định có đặt đơn không. Bản tiêu chí đang thảo luận chỉ ghi: ‘Hiển thị phí giao hàng rõ ràng’. Nhóm chưa thống nhất người mua sẽ thấy phí ở đâu.",
+          prompt:
+            "Câu hỏi nào giúp nhóm thống nhất nơi và thời điểm người mua phải thấy phí?",
+          options: [
+            {
+              id: "choose-ui",
+              label: "Dòng phí nên màu xanh hay màu đen?",
+              feedback:
+                "Màu sắc có thể cần bàn khi thiết kế giao diện. Nó không giải đáp khách phải nhìn thấy phí ở bước nào để còn quyết định có đặt đơn không.",
+            },
+            {
+              id: "choose-moment",
+              label:
+                "Khách phải thấy phí ở bước nào, trên màn hình nào trước khi xác nhận đơn?",
+              feedback:
+                "Câu hỏi cụ thể hóa thông tin khách cần và lúc họ cần nó. Nghiệp vụ có thể chốt hành vi; phát triển và kiểm thử cùng xem cần dữ liệu gì và làm sao đối chiếu. Bạn chưa tự quyết cách trình bày.",
+            },
+            {
+              id: "choose-duration",
+              label:
+                "Có cần thống nhất thêm yêu cầu về tốc độ hiển thị phí không?",
+              feedback:
+                "Câu này có ích nếu nhóm muốn đánh giá tốc độ. Nó chưa giải đáp phí phải xuất hiện ở đâu trong quy trình đặt đơn. Hãy chốt nơi người mua cần thấy phí trước.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+**Nhóm đã thống nhất điều gì?** Trong ví dụ, người phụ trách nghiệp vụ xác nhận người mua cần thấy phí ở **màn hình xem lại, trước khi xác nhận đơn**. Người phát triển xác định thông tin cần có để tính phí đúng cho giỏ đó. Người kiểm thử đưa các ví dụ để đối chiếu: giữ cùng loại khách, đổi số tiền hàng và kiểm xem quy tắc tính phí có được giữ nguyên không. Câu hỏi mở ra cuộc trao đổi; chính sự thống nhất của nhóm mới xác định yêu cầu.
+
+Ba điều đã chốt cho mô hình:
+
+1. Nếu là thành viên **hoặc** tiền hàng từ 500.000 đồng trở lên, phí là 0 đồng. Các trường hợp còn lại có phí 30.000 đồng.
+2. Phí đúng của giỏ phải nhìn thấy được trên màn hình xem lại trước khi xác nhận.
+3. Khi được miễn, phí giao hàng không làm tăng số tiền hàng.
+
+Mô hình này chưa nói màn hình sẽ xử lý thế nào khi chưa lấy được phí, cũng chưa chốt yêu cầu về tốc độ. Đừng biến một khoảng trống thành quy tắc tự đặt.
+
+## Dùng INVEST để biết story cần bàn thêm chỗ nào
+
+INVEST (sáu góc nhìn giúp nhóm xem lại một story) hữu ích hơn khi bạn dùng nó để đặt câu hỏi về ví dụ vừa làm rõ, thay vì chấm điểm câu chữ.
+
+| Điều cần xem xét                                         | Câu hỏi với story                                                                                                                     |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Independent (ít phụ thuộc vào story khác đến mức có thể) | Có thể làm phần xem phí mà không thiết kế lại thanh toán không? Tính phí vẫn cần dữ liệu giỏ; không phải phụ thuộc nào cũng bỏ được.  |
+| Negotiable (còn chỗ trao đổi về cách làm)                | Nhóm đã chốt nơi khách cần thấy phí nhưng còn có thể chọn cách bố trí không? Có thể bàn cách trình bày; không tự đổi hành vi đã chốt. |
+| Valuable (mang giá trị cho người dùng)                   | Người mua biết khoản phí phải trả trước khi quyết định. Mô tả một việc kỹ thuật như kết nối dữ liệu không tự nói được giá trị đó.     |
+| Estimable (đủ thông tin để nhóm ước lượng)               | Nhóm đã hiểu ai được miễn phí và điều gì còn mở chưa? Đủ thông tin để ước lượng không có nghĩa phải đoán đúng tới từng giờ.           |
+| Small (phần việc đủ gọn)                                 | Có cần gộp hoàn tiền hay theo dõi vận chuyển vào story xem phí không?                                                                 |
+| Testable (có thể kiểm bằng điều quan sát được)           | Với loại khách và giỏ cụ thể, người kiểm biết phải đọc thông tin gì và so với giá trị nào không?                                      |
+
+Các câu hỏi này giúp nhóm hiểu phạm vi, nghĩ tới cả trường hợp thường và trường hợp thay thế, thiết kế phép kiểm và ước lượng thực tế hơn. Không có điểm INVEST nào bảo đảm story đã sẵn sàng hoặc phần mềm đã làm đúng.
+
+## Một quy tắc chung, một tình huống cụ thể
+
+Có hai cách diễn đạt hữu ích. Dạng quy tắc làm rõ cách xử lý nhiều nhóm dữ liệu. Dạng tình huống giúp người đọc hình dung người mua làm gì và thấy điều gì với một giỏ cụ thể. Với Given/When/Then, **Given** nêu bối cảnh đã có, **When** nêu hành động hoặc sự kiện, còn **Then** nêu điều có thể quan sát để đối chiếu. “Giỏ 499.000 đồng” là bối cảnh, không phải việc khách làm.
+
+| Dạng quy tắc cho các giỏ trong mô hình                                                                                                                       | Dạng tình huống cho một giỏ cụ thể                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| **Điều kiện:** Là thành viên **hoặc** có ít nhất 500.000 đồng tiền hàng thì được miễn; chỉ khách không phải thành viên dưới 500.000 đồng thuộc nhánh có phí. | **Given – Bối cảnh:** Khách không phải thành viên, tiền hàng 499.000 đồng.   |
+| **Thời điểm:** Khách phải thấy phí của giỏ ở màn hình xem lại trước xác nhận.                                                                                | **When – Hành động:** Khách mở màn hình xem lại trước khi xác nhận.          |
+| **Kết quả:** Nhánh miễn có phí 0 đồng, không cộng phí vào tiền hàng; nhánh còn lại có phí 30.000 đồng.                                                       | **Then – Kết quả quan sát được:** Màn hình xem lại hiển thị phí 30.000 đồng. |
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "story-scenario-equivalence",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Giữ nguyên nghĩa khi đổi cách viết",
+      steps: [
+        {
+          id: "member-below-rule",
+          context:
+            "Thành viên hoặc khách có tiền hàng từ 500.000 đồng trở lên được miễn phí. Trường hợp khác có phí 30.000 đồng. Phí phải hiện ở màn hình xem lại trước xác nhận; khi miễn thì không cộng phí vào tiền hàng. Bạn cần diễn đạt trường hợp khách là thành viên có giỏ 490.000 đồng.",
+          prompt: "Cách viết nào giữ đúng hành vi đã chốt cho giỏ này?",
+          options: [
+            {
+              id: "member-free-review",
+              label:
+                "Given thành viên, giỏ 490.000 đồng; When mở xem lại trước xác nhận; Then phí 0 đồng, không cộng phí vào tiền hàng.",
+              feedback:
+                "Trạng thái thành viên đã đủ điều kiện miễn phí. Cách viết cũng giữ hành động mở xem lại trước xác nhận và điều khách cần thấy ở đó. Đây là một ví dụ của quy tắc, không thay những nhánh khác.",
+            },
+            {
+              id: "member-needs-both",
+              label:
+                "Given thành viên, giỏ 490.000 đồng; When mở xem lại; Then phí 30.000 đồng vì chưa đạt ngưỡng.",
+              feedback:
+                "Ba phần có mặt nhưng ý của quy tắc đã đổi. Khách chỉ cần là thành viên hoặc đạt ngưỡng, không cần đồng thời cả hai. Trường hợp này thuộc nhánh miễn.",
+            },
+            {
+              id: "member-free-late",
+              label:
+                "Given thành viên, giỏ 490.000 đồng; When xác nhận đơn; Then phí hiển thị 0 đồng.",
+              feedback:
+                "Con số đúng nhưng thời điểm sai. Nếu chỉ thấy phí lúc xác nhận, người mua không thể dùng thông tin đó để cân nhắc trước khi đặt đơn.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+Nếu vẫn là khách đó nhưng tiền hàng **đúng 500.000 đồng**, phí mong đợi là 0 đồng trước xác nhận và không có khoản phí cộng vào tiền hàng. Cụm “từ 500.000 đồng” tính cả đúng mốc đó. Trong cả hai ví dụ, giỏ đều hợp lệ; trả phí là hành vi thay thế đúng, không phải lỗi của người mua. Hai ví dụ chưa nói hết các trường hợp thành viên. Một tiêu chí cũng có thể được viết bằng danh sách, bảng hoặc văn xuôi rõ nghĩa; đủ ba chữ Given/When/Then không tự làm câu đúng, và không bắt buộc phải dùng công cụ tự động.
+
+## Tiêu chí, phép kiểm và việc cần làm không phải một
+
+Một tình huống Given/When/Then đôi khi đọc giống một Test Case (mô tả cách kiểm một tình huống, với dữ liệu và kết quả mong đợi). Chúng có thể trùng câu chữ. Điểm khác là **tiêu chí nói điều nhóm nhất trí cần đạt**, còn **Test Case chỉ ra cách kiểm hành vi với một trường hợp cụ thể**.
+
+| Thứ bạn đang đọc                                                                                                                                                                                   | Nó trả lời câu hỏi nào?                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| **Acceptance Criteria:** phí đúng phải thấy trước xác nhận, ở màn hình xem lại.                                                                                                                    | Story cần đáp ứng điều gì?                                                              |
+| **Test Case:** dùng khách không phải thành viên với giỏ 499.000 đồng, mở xem lại và đối chiếu phí với 30.000 đồng.                                                                                 | Ta sẽ kiểm một trường hợp của tiêu chí bằng cách nào?                                   |
+| **Việc kỹ thuật:** kết nối dữ liệu phí với màn hình xem lại.                                                                                                                                       | Nhóm phát triển cần làm việc gì để hiện thực hóa hành vi đó?                            |
+| **Definition of Done:** chuẩn chất lượng chung để công việc được tính là một phần của Increment (phần sản phẩm bổ sung có thể sử dụng được). Chẳng hạn, nhóm có thể yêu cầu người khác xem lại mã. | Công việc phải đáp ứng chuẩn chất lượng chung nào ngoài những điều riêng của story này? |
+
+Không phải nhóm Scrum nào cũng phải dùng ví dụ xem lại mã trong bảng. Đó có thể là thỏa thuận của nhóm. Việc đã xem lại mã không cho biết phí đúng; một phép kiểm phí đúng cũng không chứng minh đã đáp ứng toàn bộ Definition of Done.
+
+**Tập viết câu hỏi làm rõ.** Một thành viên đề xuất bổ sung “Phí hiện nhanh” vào tiêu chí. Hiện nhóm chưa thống nhất thế nào là “nhanh”. Bạn sẽ hỏi điều gì để sau này có thể biết tiêu chí này đã được đáp ứng không? Viết một câu hỏi của bạn trước khi đối chiếu.
+
+<details>
+<summary>Xem một cách làm rõ</summary>
+
+“Tính từ hành động nào đến lúc quan sát được điều gì? Giới hạn bao lâu và trong những điều kiện nào?” Đây là câu hỏi xin nhóm thống nhất căn cứ đánh giá, không tự ấn định câu trả lời. Bạn có thể hỏi bằng cách khác, miễn câu hỏi nêu được điều cần quan sát, cách xác định thời gian và phạm vi áp dụng. Câu hỏi về màu hay vị trí trên màn hình không giải đáp “nhanh” là bao lâu.
+
+</details>
+
+Khi gặp một tiêu chí mơ hồ, bạn không cần đoán thay nhóm. Nêu **quyết định người dùng cần đưa ra**, hỏi **nhóm sẽ quan sát được hành vi nào**, rồi dùng ví dụ để kiểm xem mọi người có còn hiểu khác nhau không. Có một cách viết đẹp chưa quan trọng bằng việc giữ đúng hành vi đã thống nhất.
