@@ -87,7 +87,9 @@
 .dt-builder .dt-table th[scope="row"] {
   border-radius: 0;
 }
-.dt-builder .dt-detail {
+.dt-builder .dt-detail,
+.dt-builder [data-f04-part="canonical"],
+.dt-builder [data-f04-part="reduced"] {
   min-inline-size: 0;
   max-inline-size: 100%;
 }
