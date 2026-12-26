@@ -130,7 +130,7 @@
   margin-block: 0.5rem;
 }
 
-.b03-paper-scroll table {
+.b03-simulator .lc-table-scroll.b03-paper-scroll table {
   min-inline-size: 44rem;
 }
 
