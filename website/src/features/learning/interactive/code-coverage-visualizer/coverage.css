@@ -285,12 +285,20 @@
   .learning-interactive .coverage-option-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* Give the compact labels back some card padding without extending past
-     the actual card or shrinking the other touch controls. */
-  .learning-interactive .coverage-representation .coverage-graph {
-    max-inline-size: none;
+  /* Give the compact graph region back some card padding while keeping
+     its actual figure contained. The code remains at the original inset. */
+  .learning-interactive .coverage-representation {
     inline-size: calc(100% + 16px);
     margin-inline: -8px;
+  }
+
+  .learning-interactive .coverage-representation pre {
+    margin-inline: 8px;
+  }
+
+  .learning-interactive .coverage-representation .coverage-graph {
+    inline-size: 100%;
+    margin-inline: 0;
     justify-self: start;
   }
 }
