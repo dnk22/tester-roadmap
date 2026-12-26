@@ -1,0 +1,62 @@
+---
+kind: "lesson"
+id: "foundation-f04-decision-table-testing"
+slug: "decision-table-testing"
+title: "Kiểm thử bảng quyết định"
+description: "Lập từng tổ hợp điều kiện, dự đoán hành động, quyết định gộp hay loại cột và tính hai tỷ lệ bao phủ trên cùng bộ test."
+order: 5
+moduleId: "foundation-f04"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §4.2.3: Decision Table Testing"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Cấu trúc bảng, ký hiệu và cách đếm quy tắc khả thi."
+  - title: "ISTQB CTAL-TA v4.0 GA, §3.3.1: Decision Table Testing"
+    url: "https://istqb.org/wp-content/uploads/sdm-uploads/ISTQB-CTAL-TA-Syllabus-v4.0-EN-4.pdf#page=35"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    description: "Bảng đầy đủ, bảng rút gọn và việc chọn dữ liệu."
+---
+
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+Ở bài trước, bạn chọn giá trị ngay dưới và ngay tại một ngưỡng. Nhưng khi tính phí giao hàng, tổng tiền không phải thông tin duy nhất. Giữ nguyên tổng tiền rồi đổi tư cách thành viên: phí có thể khác không? Để trả lời đủ, bạn cần xét cả hai thông tin trong cùng một tình huống.
+
+**Decision Table Testing** (dùng bảng để đối chiếu từng tổ hợp điều kiện với hành động mong đợi) giúp bạn không bỏ sót những tình huống như vậy. Sau bài này, bạn có thể:
+
+<LearningBlock id="f04-05-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Lập bảng đầy đủ từ một yêu cầu tính phí, rồi chỉ ra chỗ yêu cầu chưa rõ.
+- Phân biệt khi nào gộp hai cột và khi nào loại một tổ hợp không thể xảy ra.
+- Chọn dữ liệu cho từng cột và giải thích vì sao cùng một bộ test có thể cho hai tỷ lệ bao phủ khác nhau.
+
+</LearningBlock>
+
+## Đọc yêu cầu, rồi lập từng cột
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "fulfillment-decision-table",
+    engineKey: "decision-table-builder",
+    engineVersion: 1,
+    config: { title: "Lập bảng quyết định", model: "b02" },
+  }}
+/>
+
+## Khi báo cáo cho nhóm
+
+Hãy ghi tên bảng, số cột khả thi có dữ liệu và số cột khả thi trong bảng. Nếu bộ test mới được thiết kế, hãy nói “bao phủ theo thiết kế”. Nếu bạn chỉ chạy mô hình minh họa trong bài, kết quả đó chỉ thuộc mô hình. Muốn báo cáo bao phủ đo được trên sản phẩm, cần chạy các Test Case và có bằng chứng cho phạm vi và tiêu chí đã công bố. Ngay cả khi đạt 100% theo một bảng, bạn cũng chưa kiểm mọi số tiền và chưa chứng minh phần mềm không có lỗi.
+
+**Mang theo khi thiết kế test:** Đọc yêu cầu thành các cột điều kiện → hành động. Gộp khi đổi giá trị mà giữ nguyên toàn bộ hành động; loại khi có ràng buộc chứng minh tổ hợp không thể xảy ra. Cuối cùng, chọn dữ liệu cụ thể và đếm từng cột khả thi một lần. Ở bài sau, bạn sẽ xét một câu hỏi khác: sau mỗi sự kiện, hệ thống đang ở trạng thái nào và có thể làm gì tiếp?
