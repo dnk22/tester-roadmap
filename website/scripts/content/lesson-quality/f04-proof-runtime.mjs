@@ -418,15 +418,19 @@ export async function paperProof(
     assert.equal(await detail.getAttribute("open"), null);
     await summary.click();
     assert.notEqual(await detail.getAttribute("open"), null);
-    if (verifyVisiblePaper) await verifyVisiblePaper(detail);
+    const verifyCapturedPaper = verifyVisiblePaper
+      ? await verifyVisiblePaper(detail)
+      : undefined;
     const reason = clean(await visibleFeedback(detail));
     assert.ok(reason.length >= 8 && /\p{L}|\p{N}/u.test(reason));
     summaries.push({ name, feedbackLength: reason.length });
-    if (!capture)
+    if (!capture) {
       capture = await captureScene(context, scene, detail, {
         noJs: true,
         disclosure: true,
       });
+      if (capture && verifyCapturedPaper) await verifyCapturedPaper();
+    }
     await summary.click();
     assert.equal(await detail.getAttribute("open"), null);
     for (const ancestor of toggled.reverse())

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { setTimeout as sampleAfter } from "node:timers/promises";
 import { expectedDefault } from "./f04-family-contract.mjs";
 import {
   activate,
@@ -119,6 +120,68 @@ async function localScrollRegion(region) {
     );
   }
 }
+// A native keyboard scroll is compositor-driven and may still move after the
+// first non-zero scrollLeft. Sample the real offset (also in a no-JS context)
+// until both the required condition and a stable position are observed. The
+// polling interval is not a fixed sleep or a substitute for the condition.
+async function settledPaperScroll(region, accepts, description) {
+  const deadline = performance.now() + 2500;
+  let previous;
+  let stableSince;
+  let stableSamples = 0;
+  let latest;
+  do {
+    latest = await region.evaluate((element) => ({
+      left: element.scrollLeft,
+      max: element.scrollWidth - element.clientWidth,
+    }));
+    const now = performance.now();
+    if (
+      accepts(latest) &&
+      previous?.left === latest.left &&
+      previous?.max === latest.max
+    ) {
+      stableSince ??= now;
+      stableSamples++;
+      if (stableSamples >= 4 && now - stableSince >= 80) return latest;
+    } else {
+      stableSince = undefined;
+      stableSamples = 0;
+    }
+    previous = latest;
+    await sampleAfter(16);
+  } while (performance.now() < deadline);
+  assert.fail(description + ": last actual offset " + JSON.stringify(latest));
+}
+
+async function assertPaperLeftEdge(region) {
+  assert.ok(
+    await region.evaluate((element) => {
+      const first = element.querySelector("table > thead th");
+      const firstCell = element.querySelector("table > tbody tr > :is(th,td)");
+      const bounds = element.getBoundingClientRect();
+      return (
+        element.scrollLeft === 0 &&
+        window.scrollX === 0 &&
+        document.documentElement.scrollWidth <= window.innerWidth + 1 &&
+        Boolean(first?.innerText.trim()) &&
+        [first, firstCell].every((cell) => {
+          if (!cell) return false;
+          const rect = cell.getBoundingClientRect();
+          return (
+            rect.left >= bounds.left - 1 &&
+            rect.left < bounds.right &&
+            rect.width > 0 &&
+            rect.height > 0 &&
+            getComputedStyle(cell).visibility === "visible"
+          );
+        })
+      );
+    }),
+    "Paper table must return to the initial left edge with its actual first native header and cell visible.",
+  );
+}
+
 // B1 owns its paper tables. Open native disclosures must fit the actual
 // viewport, while only their named table regions may scroll horizontally.
 // Verify the rightmost header is reachable within each region and restore the
@@ -141,6 +204,7 @@ async function verifyVisiblePaper(container) {
       box.document <= box.viewport + 1,
     "B1 open native paper overflows the viewport: " + JSON.stringify(box),
   );
+  const restored = [];
   for (const region of await container.locator(".dt-scroll").all()) {
     const initial = await region.evaluate((element) => {
       if (element.closest("details:not([open])")) return null;
@@ -184,17 +248,27 @@ async function verifyVisiblePaper(container) {
       await region.evaluate((element) => {
         element.scrollTo({ left: 0, behavior: "instant" });
       });
+      await settledPaperScroll(
+        region,
+        ({ left }) => left === 0,
+        "B1 paper table did not settle at its initial edge",
+      );
       await localScrollRegion(region);
-      // Verify both the keyboard movement and the far edge of the real
-      // local scroll range without adding dozens of animated key events to
-      // each repeated browser receipt.
+      await settledPaperScroll(
+        region,
+        ({ left }) => left > 0,
+        "B1 native keyboard scroll did not settle after actual movement",
+      );
+      // Verify the real programmatic maximum separately, after native
+      // keyboard scrolling has settled instead of racing its animation.
       await region.evaluate((element) => {
         element.scrollTo({ left: element.scrollWidth, behavior: "instant" });
-        if (element.scrollWidth - element.clientWidth - element.scrollLeft > 1)
-          throw new Error(
-            "B1 last paper column is not reachable in the local scroll region.",
-          );
       });
+      await settledPaperScroll(
+        region,
+        ({ left, max }) => Math.abs(max - left) <= 1,
+        "B1 last paper column is not reachable in the local scroll region",
+      );
       assert.ok(
         await region.evaluate((element) => {
           const last = [...element.querySelectorAll("table > thead th")].at(-1);
@@ -224,12 +298,21 @@ async function verifyVisiblePaper(container) {
       await region.evaluate((element) => {
         element.scrollTo({ left: 0, behavior: "instant" });
       });
-      assert.ok(
-        await region.evaluate((element) => element.scrollLeft <= 1),
-        "Paper table must return to the initial left edge before capture.",
+      await settledPaperScroll(
+        region,
+        ({ left }) => left === 0,
+        "Paper table must return to the initial left edge before capture",
       );
+      await assertPaperLeftEdge(region);
+      restored.push(region);
     }
   }
+  // Recheck the exact same actual regions after the screenshot is taken
+  // (before the native disclosure is closed), so a late scroll cannot
+  // silently turn its capture into a different learner-facing state.
+  return async () => {
+    for (const region of restored) await assertPaperLeftEdge(region);
+  };
 }
 async function assertRealTable(root, name, expectedColumns) {
   const table = await unique(part(root, name));
