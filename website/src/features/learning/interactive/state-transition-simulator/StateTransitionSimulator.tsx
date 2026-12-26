@@ -95,14 +95,48 @@ function cellNames(ids: readonly CellId[]) {
   return ids.map((id) => cellName(id)).join("; ") || NONE;
 }
 
+interface GraphRequest {
+  tier: GraphTier;
+  generation: number;
+}
+
+const INITIAL_GRAPH: GraphRequest = { tier: "compact", generation: 0 };
+
+function matchingGraphImage(image: HTMLImageElement, tier: GraphTier) {
+  const art = B03_ART[tier];
+  return (
+    image.complete &&
+    image.currentSrc === new URL(art.url, image.ownerDocument.baseURI).href &&
+    image.naturalWidth === art.width &&
+    image.naturalHeight === art.height
+  );
+}
+
 function useGraphTier() {
   const region = useRef<HTMLDivElement>(null);
-  const [tier, setTier] = useState<GraphTier>("compact");
+  const imageRef = useRef<HTMLImageElement>(null);
+  const latestRequest = useRef(INITIAL_GRAPH);
+  const [requested, setRequested] = useState(INITIAL_GRAPH);
+  const [selected, setSelected] = useState(INITIAL_GRAPH);
+  const [client, setClient] = useState(false);
+  const [decoded, setDecoded] = useState<number | null>(null);
+  const [requestFailed, setRequestFailed] = useState<number | null>(null);
+  const [imageFailed, setImageFailed] = useState<number | null>(null);
+
   useEffect(() => {
     const element = region.current;
     if (!element) return;
-    const measure = (width: number) =>
-      setTier(width >= WIDE_MIN_WIDTH ? "wide" : "compact");
+    setClient(true);
+    const measure = (width: number) => {
+      const tier = width >= WIDE_MIN_WIDTH ? "wide" : "compact";
+      if (latestRequest.current.tier === tier) return;
+      const request = {
+        tier,
+        generation: latestRequest.current.generation + 1,
+      } satisfies GraphRequest;
+      latestRequest.current = request;
+      setRequested(request);
+    };
     measure(element.getBoundingClientRect().width);
     const observer = new ResizeObserver(([entry]) => {
       if (entry) measure(entry.contentRect.width);
@@ -110,11 +144,100 @@ function useGraphTier() {
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  return { region, tier };
+
+  useEffect(() => {
+    if (requested.tier === selected.tier) return;
+    let cancelled = false;
+    const preload = new Image();
+    const isCurrent = () =>
+      !cancelled && latestRequest.current.generation === requested.generation;
+
+    async function prepare() {
+      try {
+        preload.src = B03_ART[requested.tier].url;
+        await preload.decode();
+        if (!isCurrent()) return;
+        if (!matchingGraphImage(preload, requested.tier)) {
+          setRequestFailed(requested.generation);
+          return;
+        }
+        setSelected((previous) =>
+          isCurrent() && previous.tier !== requested.tier
+            ? requested
+            : previous,
+        );
+      } catch {
+        if (isCurrent()) setRequestFailed(requested.generation);
+      }
+    }
+    void prepare();
+    return () => {
+      cancelled = true;
+    };
+  }, [requested, selected.tier]);
+
+  useEffect(() => {
+    const image = imageRef.current;
+    if (!image) return;
+    let cancelled = false;
+    async function confirmPaintedSource(image: HTMLImageElement) {
+      try {
+        await image.decode();
+        if (cancelled) return;
+        if (matchingGraphImage(image, selected.tier)) {
+          setDecoded(selected.generation);
+        } else {
+          setImageFailed(selected.generation);
+        }
+      } catch {
+        if (!cancelled) setImageFailed(selected.generation);
+      }
+    }
+    void confirmPaintedSource(image);
+    return () => {
+      cancelled = true;
+    };
+  }, [selected]);
+
+  const decodedSource = decoded === selected.generation;
+  const unsuitable = requested.tier === "compact" && selected.tier === "wide";
+  const geometryReady = decodedSource && !unsuitable;
+  const waitingForTier = requested.tier !== selected.tier;
+  const failed =
+    (waitingForTier && requestFailed === requested.generation) ||
+    imageFailed === selected.generation;
+  const loading = client && !failed && (waitingForTier || !decodedSource);
+  const hideImage = unsuitable || (selected.generation > 0 && !decodedSource);
+  const message = failed
+    ? geometryReady
+      ? "Chưa tải được cách hiển thị mới. Bạn vẫn có thể tra theo hình và bảng."
+      : "Chưa tải được hình phù hợp. Bạn vẫn có thể dùng bảng trạng thái × sự kiện."
+    : loading
+      ? "Đang tải cách hiển thị phù hợp. Bạn vẫn có thể dùng bảng trạng thái × sự kiện."
+      : null;
+  return {
+    region,
+    imageRef,
+    requestedTier: requested.tier,
+    tier: selected.tier,
+    geometryReady,
+    loading,
+    hideImage,
+    message,
+  };
 }
 
-function ModelGraph({ state }: { state: Simulation }) {
-  const { region, tier } = useGraphTier();
+function ModelGraph({ id, state }: { id: string; state: Simulation }) {
+  const {
+    region,
+    imageRef,
+    requestedTier,
+    tier,
+    geometryReady,
+    loading,
+    hideImage,
+    message,
+  } = useGraphTier();
   const art = B03_ART[tier];
   const rejected = state.caseCoverage.cells.filter((cell) =>
     STATE_IDS.some((from) =>
@@ -127,11 +250,26 @@ function ModelGraph({ state }: { state: Simulation }) {
   );
   return (
     <div className="b03-model-region" ref={region} data-f04-part="graph-region">
-      <figure className="b03-model-figure" data-f04-part="model-graph">
-        <div className="b03-model-art" style={{ maxInlineSize: art.width }}>
+      <figure
+        className="b03-model-figure"
+        data-f04-part="model-graph"
+        data-b03-geometry-ready={geometryReady}
+        data-b03-requested-tier={requestedTier}
+        aria-busy={loading || undefined}
+        aria-describedby={message ? id + "-graph-status" : undefined}
+      >
+        <div
+          className="b03-model-art"
+          style={{
+            maxInlineSize: art.width,
+            aspectRatio: `${art.width} / ${art.height}`,
+          }}
+        >
           <img
+            ref={imageRef}
             data-f04-part="graph-image"
             data-tier={tier}
+            data-b03-image-hidden={hideImage || undefined}
             src={art.url}
             width={art.width}
             height={art.height}
@@ -184,6 +322,11 @@ function ModelGraph({ state }: { state: Simulation }) {
             ))}
           </svg>
         </div>
+        {message && (
+          <p className="b03-graph-message" id={id + "-graph-status"}>
+            {message}
+          </p>
+        )}
         <figcaption>{B03_CAPTION}</figcaption>
       </figure>
       <div className="b03-graph-legend">
@@ -698,7 +841,7 @@ export default function StateTransitionSimulator({
       <p data-f04-part="current-state" data-state-id={state.current}>
         <strong>Trạng thái hiện tại:</strong> {STATE_LABELS[state.current]}
       </p>
-      <ModelGraph state={state} />
+      <ModelGraph id={id} state={state} />
       <ModelMatrix state={state} />
       <DecisionFrame locale="vi" fallback={<PaperFallback />}>
         {(promptRef) => (

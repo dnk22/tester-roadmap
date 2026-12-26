@@ -38,11 +38,27 @@
 }
 
 .b03-model-art img {
+  position: absolute;
+  inset: 0;
   display: block;
   inline-size: 100%;
-  block-size: auto;
+  block-size: 100%;
   max-inline-size: 100%;
+  object-fit: contain;
   margin: 0;
+}
+
+.b03-model-art img[data-b03-image-hidden] {
+  visibility: hidden;
+}
+
+.b03-model-figure[data-b03-geometry-ready="false"] .b03-model-overlay {
+  visibility: hidden;
+}
+
+.b03-model-figure .b03-graph-message {
+  margin: 0.5rem var(--b03-card-inset);
+  color: var(--tl-muted);
 }
 
 .b03-model-art .b03-model-overlay {
