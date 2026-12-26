@@ -828,7 +828,9 @@ function Bva({ config, frame }: { config: BvaConfig; frame: FrameProps }) {
               <p data-f04-part="bva-coverage">
                 <strong>
                   {c.design}: {c.scope[state.scope]}, {c.mode[state.mode]}:{" "}
-                  {result.chosen.length}/{result.required.length}{" "}
+                  <span data-f04-part="bva-coverage-count">
+                    {result.chosen.length}/{result.required.length}
+                  </span>{" "}
                   {c.selectedTotal}.
                 </strong>
               </p>
