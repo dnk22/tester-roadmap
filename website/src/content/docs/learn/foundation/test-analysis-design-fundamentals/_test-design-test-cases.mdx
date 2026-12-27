@@ -3,7 +3,7 @@ kind: "lesson"
 id: "foundation-f04-test-design-test-cases"
 slug: "test-design-test-cases"
 title: "Thiết kế kiểm thử và Test Case"
-description: "Viết Test Case có căn cứ, tính độ bao phủ theo phạm vi đã chọn và phân biệt ba nguồn để chọn test."
+description: "Viết Test Case có căn cứ, tính Test Coverage trong phạm vi đã chọn và phân biệt ba họ kỹ thuật theo nguồn thông tin dùng để chọn test."
 order: 2
 moduleId: "foundation-f04"
 version: 1
@@ -36,9 +36,9 @@ references:
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
-Ở bài trước, bạn đã xác định những điều cần kiểm tra trong Project A, một dự án giả lập về đăng nhập và khôi phục mật khẩu. Giờ bạn cần viết sao cho người khác có thể chuẩn bị, thực hiện và nhận ra điều gì phải xảy ra. Dòng ghi chú “login works” chưa làm được việc đó.
+Ở bài trước, bạn đã xác định những điều cần kiểm tra trong Project A, một dự án giả lập về đăng nhập và khôi phục mật khẩu. Giờ bạn cần viết cách kiểm thử sao cho người khác biết phải chuẩn bị gì, làm gì và quan sát kết quả nào. Dòng ghi chú “login works” chưa đủ để họ làm được ba việc đó.
 
-**Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi) không chỉ là danh sách thao tác. Với cùng thao tác điền email, mật khẩu rồi bấm gửi, tài khoản đang hoạt động và tài khoản bị khóa phải có kết quả khác nhau. Nếu không ghi tình trạng tài khoản, hai người có thể làm đúng các bước nhưng thực chất đang kiểm hai tình huống khác nhau.
+**Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi) không chỉ là danh sách thao tác. Với cùng thao tác nhập email và mật khẩu đúng rồi bấm gửi, tài khoản đang hoạt động và tài khoản bị khóa phải cho kết quả khác nhau. Nếu bạn không ghi trạng thái tài khoản, hai người có thể làm đúng các bước mà vẫn kiểm thử hai tình huống khác nhau.
 
 <LearningBlock
   id="f04-02-objectives"
@@ -48,7 +48,7 @@ import InteractiveBlock from "../../../../../features/learning/interactive/Inter
 >
 
 - Viết Test Case từ điều cần kiểm tra, ghi riêng kết quả mong đợi và điều quan sát được khi chạy.
-- Chọn căn cứ để đối chiếu kết quả và tính độ bao phủ theo phạm vi đã xác định.
+- Chọn căn cứ để đối chiếu kết quả và tính tỷ lệ bao phủ theo phạm vi đã xác định.
 - Phân biệt ba họ kỹ thuật theo nguồn thông tin dùng để chọn test.
 
 </LearningBlock>
@@ -65,7 +65,7 @@ Bạn nhận được dòng sau để kiểm tra tài khoản bị khóa:
 >
 > **R06:** Chỉ tài khoản đang hoạt động, nhập đúng thông tin đăng nhập, mới được chuyển đến Tổng quan.
 
-Hãy sửa từng phần: bắt đầu từ dữ liệu và điều kiện có trước, rồi quyết định kết quả nào thực sự có căn cứ.
+Hãy sửa từng phần. Trước hết, ghi **Precondition** (điều kiện cần chuẩn bị trước khi chạy test) và dữ liệu cần dùng. Sau đó, xác định kết quả mong đợi nào có căn cứ từ R1.
 
 <InteractiveBlock
   locale="vi"
@@ -79,7 +79,7 @@ Hãy sửa từng phần: bắt đầu từ dữ liệu và điều kiện có t
         {
           id: "prepare-fixture",
           prompt:
-            "Cần chuẩn bị gì để việc không đăng nhập được có ý nghĩa đối với điều cần kiểm này?",
+            "Cần chuẩn bị phiên đăng nhập và tài khoản như thế nào để kiểm tra đúng tình huống tài khoản bị khóa theo R05?",
           context: "Đây là đoạn nháp chưa đủ để chạy.",
           records: [
             {
@@ -100,14 +100,14 @@ Hãy sửa từng phần: bắt đầu từ dữ liệu và điều kiện có t
               label:
                 "Dùng một tài khoản đang hoạt động và thông tin đúng để chắc chắn hệ thống nhận dữ liệu.",
               feedback:
-                "Tài khoản hoạt động có thể phù hợp với tình huống đăng nhập thành công, nhưng không giúp kiểm quy tắc dành cho tài khoản bị khóa.",
+                "Tài khoản đang hoạt động phù hợp với tình huống đăng nhập thành công, nhưng không giúp bạn kiểm thử quy tắc dành cho tài khoản bị khóa.",
             },
             {
               id: "unspecified-account",
               label:
                 "Mở biểu mẫu và dùng bất kỳ tài khoản, mật khẩu nào; không cần ghi trạng thái tài khoản.",
               feedback:
-                "Nếu không biết trạng thái và thông tin có đúng không, bạn không biết lần gửi có thuộc tình huống R05 nói đến không.",
+                "Nếu không ghi trạng thái tài khoản và không biết email, mật khẩu có đúng không, bạn không thể biết lần đăng nhập đó có thuộc tình huống R05 hay không.",
             },
           ],
         },
@@ -132,13 +132,13 @@ Hãy sửa từng phần: bắt đầu từ dữ liệu và điều kiện có t
               label:
                 "Tài khoản không được truy cập hệ thống qua lần đăng nhập này.",
               feedback:
-                "R05 nêu điều bị ngăn; R06 không cho tài khoản bị khóa vào Tổng quan. Trước khi chạy cần chọn dấu hiệu quyền truy cập có thể quan sát được trong môi trường test. Hai điều khoản không quy định câu báo lỗi hay trang chuyển đến.",
+                "R05 quy định tài khoản bị khóa không được truy cập. Theo R06, tài khoản đó cũng không được vào Tổng quan. Trước khi chạy, hãy xác định môi trường kiểm thử cho phép dùng dấu hiệu nào để quan sát quyền truy cập. Hai điều khoản không quy định câu báo lỗi hay trang đích.",
             },
             {
               id: "guess-message",
               label: "Biểu mẫu phải hiện đúng câu “Sai mật khẩu”.",
               feedback:
-                "Mật khẩu trong tình huống này đúng. R05 không chỉ định câu chữ mà hệ thống phải hiển thị, nên bạn không có căn cứ đòi đúng câu này.",
+                "Mật khẩu trong tình huống này đúng. R05 không chỉ định câu chữ mà hệ thống phải hiển thị, nên bạn không có căn cứ để yêu cầu hệ thống hiện đúng câu này.",
             },
             {
               id: "guess-redirect",
@@ -153,14 +153,14 @@ Hãy sửa từng phần: bắt đầu từ dữ liệu và điều kiện có t
   }}
 />
 
-Dùng mã TC-A2 cho bản mô tả đã sửa. Cụm “thông tin đúng” ở đây có nghĩa là email và mật khẩu khớp với **chính tài khoản đã bị khóa**. Nếu bạn cố tình dùng sai mật khẩu mà hệ thống không cho vào, kết quả đó chưa giúp phân biệt hệ thống xử lý trạng thái khóa hay chỉ từ chối thông tin sai.
+Dùng mã TC-A2 cho Test Case vừa sửa. Cụm “thông tin đúng” ở đây có nghĩa là email và mật khẩu khớp với **chính tài khoản đã bị khóa**. Nếu bạn cố tình dùng sai mật khẩu mà hệ thống không cho vào, kết quả đó chưa giúp phân biệt hệ thống xử lý trạng thái khóa hay chỉ từ chối thông tin sai.
 
-Khi viết một Test Case, hãy giữ đủ các phần giúp người khác hiểu và lặp lại phép kiểm:
+Khi viết Test Case, hãy ghi đủ thông tin để người khác hiểu và làm lại theo cùng cách:
 
-- **Mã, mục đích và liên kết:** đang kiểm điều gì và điều đó đến từ điều khoản nào? Mã R chỉ điều khoản R1, mã C-A chỉ điều cần kiểm tra, mã TC-A chỉ Test Case.
-- **Điều kiện có trước, dữ liệu và hành động:** phiên phải ở trạng thái nào, dùng dữ liệu gì, thực hiện thao tác nào? Nêu điều kiện có ảnh hưởng đến kết quả, không cần mô tả mọi nút trên màn hình.
+- **Mã, mục đích và liên kết:** bạn cần kiểm tra điều gì và dựa vào điều khoản nào? Mã R chỉ điều khoản R1, mã C-A chỉ điều cần kiểm tra, mã TC-A chỉ Test Case.
+- **Precondition, dữ liệu và thao tác:** bắt đầu ở trạng thái nào, dùng dữ liệu gì và làm gì? Ghi những điều có ảnh hưởng đến kết quả; không cần mô tả cả những nút không liên quan.
 - **Expected Result** (kết quả mong đợi theo căn cứ): viết điều người chạy có thể quan sát, kể cả trạng thái sau thao tác nếu liên quan. “Vẫn ở biểu mẫu” là dấu hiệu cụ thể hơn “xử lý đúng”.
-- **Actual Result** (điều thật sự quan sát được khi chạy): ghi riêng khi có bằng chứng. Không chép Expected Result sang ô này. Trạng thái cho biết đã chạy và đối chiếu được hay chưa; nó không thay thế lời ghi kết quả.
+- **Actual Result** (điều bạn thực sự quan sát được khi chạy): ghi riêng khi có bằng chứng, không chép Expected Result vào đây. Trạng thái cho biết tiến độ chạy hoặc kết quả đối chiếu; nó không thay thế mô tả điều bạn quan sát được.
 
 ### Ba Test Case từ cùng một tài liệu
 
@@ -169,20 +169,20 @@ Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
 <div
   class="lc-table-scroll lc-table-scroll--matrix"
   role="region"
-  aria-label="Từ căn cứ đến cách kiểm và kết quả cần quan sát. Mục Actual Result chưa có dữ liệu vì cả ba Test Case đều chưa chạy., có thể cuộn ngang"
+  aria-label="Ba Test Case theo tài liệu R1, có thể cuộn ngang. Chưa có Actual Result vì cả ba Test Case chưa chạy."
   tabIndex={0}
 >
   <table>
     <caption>
       {
-        "Từ căn cứ đến cách kiểm và kết quả cần quan sát. Mục Actual Result chưa có dữ liệu vì cả ba Test Case đều chưa chạy."
+        "Ba Test Case theo tài liệu R1. Chưa có Actual Result vì cả ba Test Case chưa chạy."
       }
     </caption>
     <thead>
       <tr>
         <th scope="col">{"Căn cứ → điều cần kiểm"}</th>
         <th scope="col">
-          {"Test Case · mục đích, điều kiện có trước, dữ liệu và thao tác"}
+          {"Test Case: mục đích, Precondition, dữ liệu và thao tác"}
         </th>
         <th scope="col">{"Expected Result / Actual Result / Trạng thái"}</th>
       </tr>
@@ -214,7 +214,9 @@ Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
       <tr>
         <th scope="row">{"R05 + R06 → C-A03"}</th>
         <td>
-          <strong>{"TC-A2 · Kiểm việc từ chối tài khoản đã khóa."}</strong>
+          <strong>
+            {"TC-A2 · Kiểm tra hệ thống từ chối tài khoản bị khóa."}
+          </strong>
           {
             " Bắt đầu ở biểu mẫu khi chưa đăng nhập. Chọn tài khoản giả LOCK-A đã được đặt trạng thái khóa; điền đúng email và mật khẩu giả của tài khoản này, rồi bấm gửi."
           }
@@ -237,7 +239,7 @@ Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
       <tr>
         <th scope="row">{"R03 → C-A04, C-A05"}</th>
         <td>
-          <strong>{"TC-A3 · Kiểm phản hồi khi thiếu email."}</strong>
+          <strong>{"TC-A3 · Kiểm tra phản hồi khi thiếu email."}</strong>
           {
             " Bắt đầu ở biểu mẫu khi chưa đăng nhập. Để trống email, điền mật khẩu giả thông thường rồi bấm gửi; không dùng tình huống này để kiểm độ mạnh mật khẩu."
           }
@@ -261,30 +263,32 @@ Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
   </table>
 </div>
 
-Các tên ACT-A và LOCK-A chỉ là nhãn cho dữ liệu giả cần chuẩn bị. Chúng không phải thông tin đăng nhập hay tài khoản đã được tạo. Viết “cần tài khoản đã khóa” là mô tả nhu cầu dữ liệu; làm cho tài khoản giả như vậy sẵn dùng trong môi trường test là việc chuẩn bị.
+ACT-A và LOCK-A là nhãn cho hai tài khoản giả cần chuẩn bị, không phải thông tin đăng nhập hay tài khoản đã tạo. Khi thiết kế, bạn ghi cần một tài khoản bị khóa. Khi chuẩn bị chạy test, bạn mới tạo hoặc bố trí tài khoản giả ở đúng trạng thái trong môi trường kiểm thử.
 
-Ở TC-A2, căn cứ cho phép đối chiếu việc có được truy cập hệ thống hay không. Trước khi thực thi, người chạy cần biết môi trường giả lập cho phép quan sát dấu hiệu nào để xác nhận quyền truy cập. Không lấy riêng việc “không thấy Tổng quan” làm bằng chứng cho **mọi** cách truy cập, và không tự thêm thông báo lỗi, mã phản hồi hay trang chuyển đến.
+Với TC-A2, hãy đối chiếu xem tài khoản có được truy cập hệ thống hay không. Trước khi chạy, cần xác định dấu hiệu quan sát được trong môi trường giả lập để kiểm tra quyền truy cập. Chỉ không thấy trang Tổng quan không chứng minh **mọi** cách truy cập đều bị chặn. Đừng tự thêm thông báo lỗi, mã phản hồi hay trang đích vào kết quả mong đợi.
 
-Trong bản thiết kế, cả ba Test Case đều **Chưa chạy**, nên chưa có Actual Result. Chỉ ghi **Pass** (đạt) hoặc **Fail** (không đạt) khi có điều đã quan sát và có căn cứ để đối chiếu. Nếu dự định chạy nhưng đang bị cản bởi điều kiện cần thiết, chẳng hạn môi trường không có cách đặt trạng thái khóa, dùng **Blocked** (chưa thể thực hiện hoặc kết luận vì vướng điều kiện cần thiết) nếu đội dùng trạng thái đó. Việc đó không chứng minh phần mềm sai.
+Trong bản thiết kế, cả ba Test Case đều **Chưa chạy**, nên chưa có Actual Result. Chỉ ghi **Pass** (đạt) hoặc **Fail** (không đạt) khi có điều đã quan sát và có căn cứ để đối chiếu. Nếu chưa thể chạy hoặc đánh giá vì thiếu điều kiện cần thiết, chẳng hạn môi trường không cho đặt trạng thái khóa, hãy dùng **Blocked** (đang vướng điều kiện cần thiết) nếu nhóm có quy ước này. Điều đó không chứng minh phần mềm sai.
 
 #### Phân biệt các cách tổ chức kiểm thử
 
 - **Test Scenario** (tình huống hoặc hành trình đang xét) có thể là “đăng nhập” và bao gồm nhiều điều cần kiểm.
-- **Test Case** mô tả cách kiểm một tình huống cụ thể.
+- **Test Case** mô tả cách kiểm thử một tình huống cụ thể.
 - **Test Procedure** (trình tự chuẩn bị, chạy và dọn dẹp khi cần) có thể đặt vài Test Case theo thứ tự.
 - **Test Suite** (nhóm Test Case được gom để chạy) giúp đội thực hiện một nhóm kiểm thử cùng nhau.
 
-Đội có thể tổ chức bộ test theo nhiều cách; không phải Test Suite nào cũng bắt buộc chứa một Test Procedure riêng.
+Nhóm có thể tổ chức bộ test theo nhiều cách. Một Test Suite không bắt buộc phải có Test Procedure riêng.
 
 ## Lấy gì để quyết định kết quả đúng?
 
-**Test Oracle** (căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế) trả lời câu hỏi “Vì sao mình biết kết quả này đúng?”. Với TC-A3, R03 cho bạn hai dấu hiệu: giữ nguyên biểu mẫu và hiện đúng “Nhập email” dưới ô email. Khi chạy sau này, nếu biểu mẫu vẫn mở nhưng câu đó lại hiện ở chỗ khác, bạn đã có căn cứ để chỉ ra sự khác biệt. Đây là ví dụ giả định, không phải lỗi đã thấy trong Project A.
+**Test Oracle** (căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế) trả lời câu hỏi “Vì sao mình biết kết quả này đúng?”. Với TC-A3, R03 cho bạn hai điều cần quan sát: người dùng vẫn ở biểu mẫu và hệ thống hiện đúng “Nhập email” dưới ô email. Khi chạy sau này, nếu người dùng vẫn ở biểu mẫu nhưng thông báo đó lại hiện ở chỗ khác, bạn đã có căn cứ để chỉ ra sự khác biệt. Đây là ví dụ giả định, không phải lỗi đã thấy trong Project A.
 
-Một tiêu chí chấp nhận đã thống nhất, phép tính tham chiếu đã được kiểm chứng, mô hình phù hợp hoặc quy tắc nghiệp vụ có căn cứ đều có thể giúp bạn xác định kết quả mong đợi. Đừng lấy chính câu giao diện đang hiện làm chuẩn chỉ vì đó là thứ bạn thấy. Nếu tài liệu chưa nói phản hồi khi nhập sai mật khẩu, ghi câu hỏi cần xác nhận thay vì chép một thông báo bất kỳ vào Test Case.
+Một tiêu chí chấp nhận đã thống nhất, phép tính tham chiếu đã được kiểm chứng, mô hình phù hợp hoặc quy tắc nghiệp vụ có căn cứ đều có thể giúp bạn xác định kết quả mong đợi. Đừng dùng thông báo đang hiện trên giao diện làm chuẩn chỉ vì bạn nhìn thấy nó. Nếu tài liệu chưa nói phản hồi khi nhập sai mật khẩu, ghi câu hỏi cần xác nhận thay vì chép một thông báo bất kỳ vào Test Case.
 
 ## Đếm điều kiện, không đếm số ô đánh dấu
 
-**Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) chỉ có nghĩa khi bạn nói rõ mình đang đếm gì. Ở đây tiêu chí là các **Test Condition** (những điều cụ thể cần kiểm tra) khác nhau đã được gắn với Test Case theo thiết kế. Phạm vi nhỏ gồm C-A03 (tài khoản bị khóa không được truy cập), C-A04 (biểu mẫu vẫn mở khi thiếu email) và C-A05 (thông báo thiếu email ở đúng chỗ). Không tính các điều kiện khác của R1 vào ví dụ này.
+Khi báo **Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét), hãy nói rõ bạn đang đếm gì. Trong ví dụ này, ta đếm số **Test Condition** (điều cụ thể cần kiểm tra) khác nhau mà Test Case được thiết kế để kiểm tra.
+
+Chỉ xét ba điều kiện: C-A03 (tài khoản bị khóa không được truy cập), C-A04 (biểu mẫu vẫn mở khi thiếu email) và C-A05 (thông báo thiếu email xuất hiện đúng chỗ). Các điều kiện khác của R1 không thuộc phạm vi phép đếm.
 
 Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
 
@@ -312,7 +316,7 @@ Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
         <td>{"Có"}</td>
       </tr>
       <tr>
-        <th scope="row">{"TC-A3b · Bản nháp lặp một quan sát"}</th>
+        <th scope="row">{"TC-A3b · Bản nháp kiểm lại biểu mẫu"}</th>
         <td>{"—"}</td>
         <td>{"Có"}</td>
         <td>{"—"}</td>
@@ -324,7 +328,7 @@ Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
 <p id="f04-02-design-matrix-legend">
   <strong>{"Chú thích:"}</strong>
   {
-    " “Có” = Test Case được thiết kế để kiểm điều kiện này; “—” = không gắn với điều kiện này. TC-A3b là bản nháp phụ chỉ định kiểm lại việc biểu mẫu vẫn mở, không phải Test Case đã chốt hay đã chạy. Bảng chỉ trình bày các liên kết, chưa đưa phép đếm."
+    " “Có” nghĩa là Test Case được thiết kế để kiểm tra điều kiện tương ứng; “—” nghĩa là không liên kết với điều kiện đó. TC-A3b chỉ là bản nháp kiểm lại việc biểu mẫu vẫn mở, chưa được chốt hay chạy."
   }
 </p>
 
@@ -337,7 +341,7 @@ TC-A3 có liên kết với C-A04 và C-A05. Bản nháp TC-A3b chỉ lặp C-A0
 
 **Test Coverage theo thiết kế** = số điều kiện khác nhau đã được gắn với Test Case ÷ tổng số điều kiện đã xác định trong phạm vi × 100%.
 
-Trong bảng này, tử số là **2 điều kiện khác nhau**, mẫu số là **3 điều kiện thuộc phạm vi**. Độ bao phủ theo thiết kế là **2/3 ≈ 66,7%**. Hai Test Case cho kết quả 2 điều kiện trong ví dụ này, nhưng không có quy tắc “mỗi Test Case bằng một điều kiện”.
+Trong bảng này, tử số là **2 điều kiện khác nhau**, mẫu số là **3 điều kiện thuộc phạm vi**. Test Coverage theo thiết kế là **2/3 ≈ 66,7%**. Hai Test Case cho kết quả 2 điều kiện trong ví dụ này, nhưng không có quy tắc “mỗi Test Case bằng một điều kiện”.
 
 </details>
 
@@ -375,11 +379,13 @@ Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
   </table>
 </div>
 
-C-A03 được bổ sung; C-A04 và C-A05 đã có. Tử số thành **3 điều kiện khác nhau**; mẫu số vẫn là **3 điều kiện trong phạm vi ban đầu**. Kết quả là **3/3 = 100% theo thiết kế trong phạm vi ba điều kiện này**, không phải toàn bộ R1. Nếu thêm TC-A1, hai điều kiện C-A01 và C-A02 của nó nằm ngoài mẫu số đang xét, nên không làm tăng tử số ở đây.
+TC-A2 bổ sung C-A03; C-A04 và C-A05 đã có. Tử số tăng lên **3 điều kiện khác nhau**; mẫu số vẫn là **3 điều kiện trong phạm vi ban đầu**. Kết quả là **3/3 = 100% theo thiết kế trong phạm vi ba điều kiện này**, không phải toàn bộ R1. Nếu thêm TC-A1, hai điều kiện C-A01 và C-A02 của nó nằm ngoài mẫu số đang xét, nên không làm tăng tử số ở đây.
 
 </details>
 
-Trong ví dụ này, các dấu trong bảng là **dự định kiểm**, không cho biết điều gì đã xảy ra khi chạy. Muốn nói về độ bao phủ thực tế, cần có bằng chứng cho thấy từng mục đã thật sự được kiểm. Một điều kiện đã được kiểm vẫn có thể không đạt kết quả mong đợi. Vì vậy, Test Coverage không phải tỷ lệ Pass. Kể cả đủ mọi mục trong phạm vi đã chọn, bạn cũng chưa chứng minh đã thử mọi dữ liệu hay phần mềm không còn lỗi. Nếu chạy trên mô hình, bằng chứng cũng chỉ thuộc về mô hình đó.
+Các dấu “Có” cho biết bạn **dự định kiểm tra điều gì**, không phải bằng chứng đã chạy. Muốn báo Test Coverage thực tế, hãy dùng bằng chứng chạy test để xác định những điều kiện nào đã được kiểm tra. Một điều kiện đã kiểm tra vẫn có thể cho kết quả khác mong đợi, nên Test Coverage không phải tỷ lệ Pass.
+
+Bao phủ đủ các điều kiện trong phạm vi không có nghĩa bạn đã thử mọi dữ liệu hay phần mềm không còn lỗi. Nếu chạy trên mô hình, bằng chứng chỉ nói về mô hình đó.
 
 ## Cùng một tính năng, ba nguồn để chọn test
 
@@ -390,11 +396,11 @@ Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
 <div
   class="lc-table-scroll lc-table-scroll--matrix"
   role="region"
-  aria-label="Cùng tính năng đăng nhập, khác nguồn chọn test, có thể cuộn ngang"
+  aria-label="Ba họ kỹ thuật trên cùng tính năng đăng nhập, có thể cuộn ngang"
   tabIndex={0}
 >
   <table>
-    <caption>{"Cùng tính năng đăng nhập, khác nguồn chọn test"}</caption>
+    <caption>{"Ba họ kỹ thuật trên cùng tính năng đăng nhập"}</caption>
     <thead>
       <tr>
         <th scope="col">{"Họ kỹ thuật"}</th>
@@ -407,17 +413,17 @@ Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
         <th scope="row">
           <strong lang="en">{"Black-box"}</strong>{" "}
           <span class="lc-table-gloss">
-            {"(chọn test từ hành vi được đặc tả)"}
+            {"(chọn test dựa vào điều hệ thống phải làm theo yêu cầu)"}
           </span>
         </th>
         <td>
           {
-            "Yêu cầu về điều hệ thống phải làm, không cần đọc cách hiện thực bên trong."
+            "Bạn đọc yêu cầu về hành vi của hệ thống, không cần biết hệ thống được xây dựng bên trong ra sao."
           }
         </td>
         <td>
           {
-            "Từ R05 và R06, bạn chọn TC-A2: thông tin đúng của tài khoản đã khóa vẫn không được truy cập. Bạn chưa biết phần mềm dùng cấu trúc nào để chặn."
+            "Dựa vào R05 và R06, bạn chọn TC-A2: tài khoản bị khóa không được truy cập, kể cả khi nhập đúng thông tin. Bạn không cần biết phần mềm chặn truy cập bằng cách nào."
           }
         </td>
       </tr>
@@ -430,13 +436,13 @@ Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
         </th>
         <td>
           {
-            "Cấu trúc đã biết, chẳng hạn sơ đồ một chỗ rẽ trong luồng xử lý. Có thể chọn test từ thiết kế nội bộ trước khi code chạy được."
+            "Bạn dựa vào cấu trúc đã biết, chẳng hạn sơ đồ có một điểm rẽ trong luồng xử lý. Có thể chọn test từ bản thiết kế nội bộ trước khi có phần mềm chạy được."
           }
         </td>
         <td>
           <strong>{"Mô hình minh họa:"}</strong>
           {
-            " giả sử một bản thiết kế có đường cho phép và đường chặn. Chọn dữ liệu để đi qua các đường đó; không nói Project A đã có đúng hai nhánh. Đi qua các nhánh không tự cho biết hành vi có đúng yêu cầu hay không, và cũng không tự phát hiện yêu cầu bị bỏ sót khỏi mọi nhánh."
+            " giả sử thiết kế có một nhánh cho phép truy cập và một nhánh chặn. Bạn chọn dữ liệu để đi qua hai nhánh. Đây không phải cấu trúc đã xác nhận của Project A. Đi qua cả hai nhánh chưa chứng minh hành vi đúng yêu cầu và có thể không phát hiện yêu cầu chưa được xử lý ở nhánh nào."
           }
         </td>
       </tr>
@@ -462,9 +468,9 @@ Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
   </table>
 </div>
 
-Bạn có thể dùng cả ba trong một đợt kiểm thử: yêu cầu giúp chọn những hành vi cần đối chiếu, cấu trúc giúp tìm những luồng xử lý cần đi qua, kinh nghiệm giúp đặt thêm câu hỏi ở chỗ dễ có vấn đề. Sự khác nhau nằm ở **nguồn thông tin dùng để chọn test**, không phải người chạy là tester hay lập trình viên, làm bằng tay hay tự động, hoặc đang kiểm ở cấp nào.
+Bạn có thể dùng cả ba trong một đợt kiểm thử. Yêu cầu cho biết hành vi cần đối chiếu; cấu trúc giúp tìm luồng xử lý cần đi qua; kinh nghiệm gợi ý nơi đáng kiểm tra thêm. Điểm phân biệt là **nguồn thông tin dùng để chọn test**, không phải người thực hiện, mức kiểm thử hay cách chạy thủ công hoặc tự động.
 
-Mỗi tình huống chỉ hỏi vì sao bạn chọn phép kiểm cụ thể đó. Ba lựa chọn ở từng bước là Black-box, White-box và Experience-based. Bạn có thể dùng kỹ thuật khác cho mục tiêu khác trong cùng đợt kiểm thử.
+Trong mỗi tình huống, hãy xác định thông tin nào khiến bạn chọn cách kiểm thử đó. Ba lựa chọn ở từng bước là Black-box, White-box và Experience-based. Bạn có thể dùng kỹ thuật khác cho mục tiêu khác trong cùng đợt kiểm thử.
 
 <InteractiveBlock
   locale="vi"
@@ -473,11 +479,12 @@ Mỗi tình huống chỉ hỏi vì sao bạn chọn phép kiểm cụ thể đ�
     engineKey: "scenario-choice",
     engineVersion: 1,
     config: {
-      title: "Chọn nguồn cho từng quyết định",
+      title: "Xác định nguồn thông tin dùng để chọn test",
       steps: [
         {
           id: "repeat-submit",
-          prompt: "Bạn dựa vào đâu để chọn phép kiểm này?",
+          prompt:
+            "Thông tin nào khiến bạn chọn thử tình huống bấm gửi hai lần?",
           context:
             "Giả sử ở một dự án khác, bạn từng thấy biểu mẫu bị treo khi người dùng bấm nút gửi hai lần liên tiếp. Vì vậy, bạn muốn thử tình huống tương tự trong Project A: nhập đúng thông tin của tài khoản giả đang hoạt động rồi thử bấm gửi hai lần, nếu biểu mẫu cho phép. R1 chưa quy định riêng cách xử lý hai lần bấm.",
           options: [
@@ -503,7 +510,8 @@ Mỗi tình huống chỉ hỏi vì sao bạn chọn phép kiểm cụ thể đ�
         },
         {
           id: "missing-email-rule",
-          prompt: "Bạn dựa vào đâu để chọn phép kiểm?",
+          prompt:
+            "Thông tin nào khiến bạn chọn kiểm thử tình huống thiếu email?",
           context:
             "R03 ghi: Nếu thiếu email khi đăng nhập, giữ người dùng ở biểu mẫu và hiện “Nhập email” dưới ô email. Bạn để trống email, điền mật khẩu giả thông thường rồi gửi để đối chiếu hai dấu hiệu trong điều khoản này.",
           options: [
@@ -531,7 +539,7 @@ Mỗi tình huống chỉ hỏi vì sao bạn chọn phép kiểm cụ thể đ�
           id: "internal-validation-step",
           prompt: "Bạn dựa vào đâu để chọn dữ liệu?",
           context:
-            "Trong một sơ đồ xử lý nội bộ giả định (chưa phải cấu trúc đã xác nhận của Project A), nút quyết định “Ô email có dữ liệu?” nối sang bước “Đối chiếu thông tin đăng nhập” nếu có dữ liệu. Bạn chọn một email giả không trống để tìm cách đi tới đúng bước đối chiếu đó.",
+            "Một sơ đồ giả định có câu hỏi “Ô email có dữ liệu?”. Nếu có, luồng xử lý đi đến bước “Đối chiếu thông tin đăng nhập”. Bạn chọn email giả không trống để đi đến bước đó. Đây không phải sơ đồ đã xác nhận của Project A.",
           options: [
             {
               id: "black-box",
@@ -558,7 +566,7 @@ Mỗi tình huống chỉ hỏi vì sao bạn chọn phép kiểm cụ thể đ�
   }}
 />
 
-Nếu đội đổi cách xử lý bên trong nhưng vẫn giữ hành vi đăng nhập đã thống nhất, ý tưởng kiểm tài khoản bị khóa vẫn có giá trị. Nếu thay đổi giao diện mà bộ test dùng để thực thi, cách chạy hoặc quan sát có thể phải sửa. Còn khi các nhánh xử lý bên trong đã đổi, bạn cần đọc cấu trúc mới để biết bộ test cũ có còn đi qua những nhánh cần kiểm không.
+Nếu nhóm đổi cách xử lý bên trong nhưng giữ nguyên hành vi đăng nhập đã thống nhất, bạn vẫn có thể kiểm thử quy tắc dành cho tài khoản bị khóa. Nếu thay đổi giao diện mà bộ test dùng để thực thi, cách chạy hoặc quan sát có thể phải sửa. Còn khi các nhánh xử lý bên trong đã đổi, bạn cần đọc cấu trúc mới để biết bộ test cũ có còn đi qua những nhánh cần kiểm không.
 
 Bài tiếp theo sẽ dùng một tính năng khác để bạn tập chọn dữ liệu đại diện cho những nhóm đầu vào được xử lý giống nhau.
 
@@ -569,8 +577,8 @@ Bài tiếp theo sẽ dùng một tính năng khác để bạn tập chọn d�
   label="Nhớ để áp dụng"
 >
 
-- **Actual Result** (điều thật sự quan sát được khi chạy): ghi riêng khi có bằng chứng. Không chép Expected Result sang ô này.
-- Một điều kiện đã được kiểm vẫn có thể không đạt kết quả mong đợi. Vì vậy, Test Coverage không phải tỷ lệ Pass.
-- Sự khác nhau nằm ở **nguồn thông tin dùng để chọn test**, không phải người chạy là tester hay lập trình viên, làm bằng tay hay tự động, hoặc đang kiểm ở cấp nào.
+- Ghi Actual Result dựa trên bằng chứng quan sát được khi chạy. Đừng chép Expected Result vào đó.
+- Một điều kiện đã kiểm tra vẫn có thể cho kết quả khác mong đợi. Test Coverage không phải tỷ lệ Pass.
+- Phân biệt ba họ kỹ thuật bằng **nguồn thông tin dùng để chọn test**, không phải người thực hiện, cấp kiểm thử hay cách chạy thủ công hoặc tự động.
 
 </LearningBlock>

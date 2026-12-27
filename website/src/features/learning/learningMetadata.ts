@@ -20,6 +20,24 @@ export function childCount(
   return count + " " + unit;
 }
 
+export function overviewCount(
+  kind: "domain" | "module",
+  count: number,
+  draftLessonCount: number | undefined,
+  locale: Locale,
+) {
+  const published = childCount(kind, count, locale);
+  if (kind !== "module" || !draftLessonCount) return published;
+  const unit = t(
+    draftLessonCount === 1
+      ? "learningDraftLessonUnit"
+      : "learningDraftLessonUnits",
+    locale,
+  );
+  const draft = draftLessonCount + " " + unit;
+  return count ? published + " · " + draft : draft;
+}
+
 export function itemMetadata(item: OverviewItem, locale: Locale) {
   return [
     item.difficulty && t(difficultyKeys[item.difficulty], locale),

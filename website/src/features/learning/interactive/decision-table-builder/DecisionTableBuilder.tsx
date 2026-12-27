@@ -63,7 +63,7 @@ const REASONS: Record<Tuple, string> = {
   FF: "Ở cột này, khách không phải thành viên và tổng tiền dưới ngưỡng. Không điều kiện nào thỏa, nên phí là 30 nghìn đồng.",
 };
 const NEUTRAL =
-  "Bảng đầy đủ còn thiếu một quy tắc. Hãy đối chiếu các cột đã có và chọn dữ liệu để bổ sung";
+  "Bộ test chưa bao phủ một quy tắc trong bảng đầy đủ. Hãy xem cột nào chưa có dữ liệu rồi chọn một đầu vào phù hợp.";
 
 type TableRow = {
   label: ReactNode;
@@ -354,12 +354,12 @@ function Premise() {
       <p>
         <strong>Limited-entry decision table</strong> (bảng dùng các lựa chọn
         có/không cho điều kiện và hành động) phù hợp với bài này. Điền{" "}
-        <strong>T</strong> nếu điều kiện thỏa và <strong>F</strong> nếu điều
-        kiện không thỏa. T/F không nói test đạt hay không. Ở phần hành động của{" "}
+        <strong>T</strong> nếu điều kiện được đáp ứng và <strong>F</strong> nếu
+        không. T/F không nói test đạt hay không. Ở phần hành động của{" "}
         <strong>bảng đã giải</strong>, <strong>X</strong> đánh dấu việc phải
         làm; ô trống là việc đã xác định không làm. Trong lúc lập, hãy để câu
-        chưa trả lời ở trạng thái <strong>Chưa dự đoán</strong>, không dùng ô
-        trống của bảng đã giải để đoán hộ.
+        chưa trả lời ở trạng thái <strong>Chưa dự đoán</strong>, đừng ghi ô
+        trống thay cho phần chưa dự đoán.
       </p>
       <p>
         Một quy tắc ở bài toán khác có thể yêu cầu nhiều hành động cùng lúc.
@@ -655,9 +655,9 @@ function CaseContext({ paper = false }: { paper?: boolean }) {
         <strong>Test Coverage</strong> (cho biết bộ test đã bao phủ bao nhiêu
         mục cần kiểm thử theo tiêu chí đang xét) ở đây đếm{" "}
         <strong>quy tắc khả thi khác nhau</strong>. Nếu hai Test Case đi vào
-        cùng cột, cột đó chỉ được tính một lần. Hãy dùng nguyên ba dữ liệu trên
-        để đối chiếu với từng bảng: bạn chạm bao nhiêu quy tắc trên tổng số quy
-        tắc khả thi của mỗi bảng?
+        cùng cột, chỉ tính cột đó một lần. Dùng lại ba đầu vào trên cho cả hai
+        bảng. Trong từng bảng, bộ test bao phủ bao nhiêu quy tắc trên tổng số
+        quy tắc khả thi?
       </p>
     </>
   );
@@ -695,11 +695,11 @@ function WorkedCases({
 function ThirdCaseExample() {
   return (
     <p>
-      Ví dụ viết thành Test Case cho dữ liệu cuối:{" "}
-      <strong>Tiền điều kiện:</strong> khách giả lập không phải thành viên.{" "}
-      <strong>Dữ liệu:</strong> tổng tiền hàng 499 nghìn đồng.{" "}
-      <strong>Thao tác:</strong> yêu cầu tính phí giao hàng cho giỏ đó.{" "}
-      <strong>Kết quả mong đợi:</strong> phí là 30 nghìn đồng, theo B02, cột R4.
+      Ví dụ viết thành Test Case cho dữ liệu cuối: <strong>Precondition</strong>{" "}
+      (điều kiện cần chuẩn bị trước khi chạy test): dùng hồ sơ khách giả lập
+      không phải thành viên. <strong>Dữ liệu:</strong> tổng tiền hàng 499 nghìn
+      đồng. <strong>Thao tác:</strong> yêu cầu tính phí giao hàng cho giỏ đó.{" "}
+      <strong>Expected Result:</strong> phí là 30 nghìn đồng, theo B02, cột R4.
       Ở đây bạn mới thiết kế test, chưa quan sát phí trên sản phẩm.
     </p>
   );
@@ -708,9 +708,9 @@ function StarterExplanation() {
   return (
     <>
       <p>
-        So hai khách không phải thành viên: 499 và 500 nằm ngay hai phía của
-        ngưỡng theo đơn vị nghìn đồng. Giữ nguyên tư cách thành viên ở đây giúp
-        bạn thấy điều kiện về tổng tiền làm phí đổi thế nào khi qua ngưỡng.
+        Xét hai đơn đều của khách không phải thành viên, một đơn 499 nghìn đồng,
+        một đơn 500 nghìn đồng. Hai số nằm sát ngưỡng và ở hai phía khác nhau.
+        Chỉ đổi tổng tiền để thấy điều kiện đó làm phí thay đổi thế nào.
       </p>
       <p>
         Hai tỷ lệ không mâu thuẫn. Bảng rút gọn gom hai tình huống thành viên
@@ -729,10 +729,11 @@ function Supplement({ id }: { id: string }) {
         caption="Một Test Case bổ sung cho bộ ba"
       />
       <p>
-        Thêm thành viên với tổng 499 nghìn đồng chạm R2, nên bảng đầy đủ lên
-        4/4. Bảng rút gọn vẫn là 3/3 vì đã có M. Nếu chỉ lặp dữ liệu không phải
-        thành viên với tổng 499 nghìn đồng trong bộ ba ban đầu, bạn lại chạm R4
-        và L: vẫn 3/4 và 3/3.
+        Một Test Case với khách là thành viên và tổng tiền 499 nghìn đồng bổ
+        sung quy tắc R2. Bảng đầy đủ đạt 4/4 quy tắc khả thi. Bảng rút gọn vẫn
+        đạt 3/3 vì bộ test đã bao phủ M. Nếu lặp lại đầu vào khách không phải
+        thành viên, 499 nghìn đồng, bạn chỉ kiểm lại R4 và L; hai tỷ lệ vẫn là
+        3/4 và 3/3.
       </p>
       <p>
         Thử nhìn riêng R1 và R4: mỗi dòng điều kiện đã có cả T và F. Nhưng bộ
@@ -764,7 +765,7 @@ function PaperC({ id }: { id: string }) {
             "Tiêu chí với cùng ba Test Case",
             "Các cột khác nhau đã có dữ liệu",
             "Tổng số cột khả thi",
-            "Bao phủ theo thiết kế",
+            "Test Coverage theo thiết kế",
           ]}
           groups={[
             {
@@ -963,7 +964,7 @@ function LiveA({
         </p>
       )}
       <p data-f04-part="a-progress">
-        Đã kiểm {checked.length}/4 tổ hợp khác nhau.
+        Đã đối chiếu dự đoán với B02 cho {checked.length}/4 tổ hợp khác nhau.
       </p>
       {state.scaffold && (
         <>
@@ -1022,7 +1023,11 @@ function LiveA({
                     }
                     part={k}
                     keyId={v}
-                    label={v === "T" ? "T (thỏa)" : "F (không thỏa)"}
+                    label={
+                      v === "T"
+                        ? "T (đáp ứng điều kiện)"
+                        : "F (không đáp ứng điều kiện)"
+                    }
                   />
                 ))}
               </fieldset>
@@ -1147,7 +1152,7 @@ function LiveA({
                 disabled={state.first === null}
                 onClick={() => send({ type: "first-check" })}
               >
-                Xác nhận cách xử lý
+                Đối chiếu cách xử lý đã chọn
               </Btn>
             </div>
             {state.firstChecked && (
@@ -1184,7 +1189,7 @@ function LiveA({
                     disabled={state.second === null}
                     onClick={() => send({ type: "second-check" })}
                   >
-                    Xác nhận hành động
+                    Đối chiếu dự đoán đã chọn
                   </Btn>
                 </div>
                 {state.secondChecked && (
@@ -1212,6 +1217,15 @@ function percent(n: number, total: number) {
     ? n + "/" + total + " = " + p + "%"
     : n + "/" + total + " (khoảng " + p.toFixed(1).replace(".", ",") + "%)";
 }
+// The complete rule explanation is in the tables above; keep this review
+// beside each input short so the selected Test Case stays easy to scan.
+const CASE_REASONS: Record<Tuple, string> = {
+  TT: "Khách là thành viên và tổng tiền đạt ngưỡng. Mỗi điều kiện đều đủ để được miễn phí.",
+  TF: "Tổng tiền chưa đạt ngưỡng, nhưng khách là thành viên nên được miễn phí.",
+  FT: "Khách không phải thành viên, nhưng tổng tiền đạt ngưỡng nên được miễn phí.",
+  FF: "Khách không phải thành viên và tổng tiền chưa đạt ngưỡng, nên phải trả phí.",
+};
+
 function CaseDifference({ record }: { record: CaseRecord }) {
   const result = resultFor(record.data);
   const different = result.full !== record.rule || result.fee !== record.fee;
@@ -1219,11 +1233,14 @@ function CaseDifference({ record }: { record: CaseRecord }) {
     <>
       {different && (
         <p>
-          Dự đoán của bạn: {record.rule}, {record.fee} nghìn đồng. Căn cứ B02
-          cho {result.full}, {result.fee} nghìn đồng.
+          Bạn chọn {record.rule}, phí {record.fee} nghìn đồng. Theo B02:{" "}
+          {result.full}, phí {result.fee} nghìn đồng.
         </p>
       )}
-      <p>{REASONS[result.tuple]}</p>
+      <p>
+        <strong>{different ? "Chưa khớp với B02." : "Khớp với B02."}</strong>{" "}
+        {CASE_REASONS[result.tuple]}
+      </p>
     </>
   );
 }
@@ -1340,8 +1357,8 @@ function LiveC({
           {state.attempt?.duplicate && (
             <div className="decision-feedback">
               <strong>
-                Dữ liệu này đã có trong bộ test. Quy tắc này đã có dữ liệu trong
-                bộ test.
+                Đầu vào này đã có trong bộ test. Lặp lại đầu vào không bổ sung
+                quy tắc nào.
               </strong>
               <CaseDifference record={state.attempt.record} />
             </div>
@@ -1350,7 +1367,8 @@ function LiveC({
             !state.attempt.duplicate &&
             state.attempt.coveredReduced && (
               <p className="decision-feedback">
-                Bảng rút gọn: Quy tắc này đã có dữ liệu trong bộ test.
+                Test Case mới dùng một quy tắc mà bộ test đã bao phủ trong bảng
+                rút gọn.
               </p>
             )}
           <h5 tabIndex={-1} ref={suiteRef} data-f04-part="c-suite">
@@ -1362,13 +1380,13 @@ function LiveC({
             <NativeTable
               id={id + "-suite"}
               part="case-suite-table"
-              caption="Dữ liệu đã thêm vào bộ test"
+              caption="Dữ liệu đã thêm vào bộ test (số tiền tính bằng nghìn đồng)"
               headers={[
-                "Dữ liệu test (nghìn đồng)",
+                "Đầu vào (nghìn đồng)",
                 "Cột đầy đủ",
                 "Cột rút gọn",
-                "Phí mong đợi (nghìn đồng)",
-                "Đối chiếu và sửa bộ test",
+                "Phí mong đợi",
+                "Đối chiếu với B02",
               ]}
               groups={[
                 {
@@ -1387,22 +1405,23 @@ function LiveC({
                         result.full,
                         result.reduced,
                         result.fee,
-                        <>
+                        <div className="dt-suite-review">
                           <CaseDifference record={r} />
                           <button
                             type="button"
                             className="tl-button outline tl-size-md"
                             data-f04-part="case-remove"
                             data-f04-key={r.data}
+                            aria-label={`Xóa Test Case: ${dataLabel(r.data).toLowerCase()} nghìn đồng`}
                             ref={(node) => {
                               if (node) removeRefs.current.set(r.data, node);
                               else removeRefs.current.delete(r.data);
                             }}
                             onClick={(e) => remove(r.data, e.currentTarget)}
                           >
-                            Xóa {dataLabel(r.data).toLowerCase()}
+                            Xóa Test Case
                           </button>
-                        </>,
+                        </div>,
                       ],
                     };
                   }),
@@ -1412,16 +1431,16 @@ function LiveC({
           )}
           <div className="dt-coverage">
             <p data-f04-part="case-full-coverage">
-              <strong>Bao phủ theo thiết kế: bảng đầy đủ</strong>
+              <strong>Test Coverage theo thiết kế: bảng đầy đủ</strong>
               <br />
-              {suite.full.join(", ") || "Chưa có quy tắc có dữ liệu"}
+              {suite.full.join(", ") || "Chưa có quy tắc nào được bao phủ"}
               <br />
               {percent(full, 4)}
             </p>
             <p data-f04-part="case-reduced-coverage">
-              <strong>Bao phủ theo thiết kế: bảng rút gọn</strong>
+              <strong>Test Coverage theo thiết kế: bảng rút gọn</strong>
               <br />
-              {suite.reduced.join(", ") || "Chưa có quy tắc có dữ liệu"}
+              {suite.reduced.join(", ") || "Chưa có quy tắc nào được bao phủ"}
               <br />
               {percent(reduced, 3)}
             </p>
@@ -1444,9 +1463,9 @@ function LiveC({
             </div>
           )}
           <p>
-            Đây là bao phủ theo thiết kế, chưa phải kết quả chạy sản phẩm. 100%
-            theo một bảng không có nghĩa bạn đã kiểm mọi số tiền hoặc phần mềm
-            không có lỗi.
+            Test Coverage ở đây tính theo dữ liệu bạn đã chọn, không phải theo
+            kết quả chạy sản phẩm. Bao phủ 100% quy tắc không có nghĩa đã thử
+            mọi số tiền hoặc phần mềm không có lỗi.
           </p>
         </>
       )}
@@ -1495,13 +1514,15 @@ export default function DecisionTableBuilder({
     notice === "reset"
       ? "Đã lập lại bảng và xóa các lựa chọn trước đó."
       : notice === "check-slots"
-        ? "Đã kiểm " + checkedTuples(state).length + "/4 tổ hợp khác nhau."
+        ? "Đã đối chiếu dự đoán với B02 cho " +
+          checkedTuples(state).length +
+          "/4 tổ hợp khác nhau."
         : notice === "reveal"
           ? "Đã mở bảng mẫu."
           : notice === "case-add" && state.missingCaseInput
             ? "Hãy chọn đủ dữ liệu, cột và phí mong đợi."
             : notice?.startsWith("case-")
-              ? "Bao phủ theo thiết kế: bảng đầy đủ " +
+              ? "Test Coverage theo thiết kế: bảng đầy đủ " +
                 cov.full.length +
                 "/4, bảng rút gọn " +
                 cov.reduced.length +

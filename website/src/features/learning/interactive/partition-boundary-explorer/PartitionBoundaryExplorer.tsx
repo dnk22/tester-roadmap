@@ -29,7 +29,7 @@ import "./partition-boundary-explorer.css";
 
 const copy = {
   vi: {
-    rule: "B01 xét mọi số nguyên q. Chấp nhận từ 1 đến 10, kể cả hai đầu; từ chối các số nguyên còn lại. Các số hiển thị chỉ là mẫu trong miền.",
+    rule: "B01 xét mọi số nguyên q. Chấp nhận từ 1 đến 10, kể cả hai đầu; từ chối các số nguyên còn lại. Dải số chỉ hiển thị vài giá trị trong miền này.",
     bands: {
       low: "Vùng thấp (q ≤ 0)",
       allow: "Vùng chấp nhận (1 ≤ q ≤ 10)",
@@ -39,7 +39,7 @@ const copy = {
     epPrompt:
       "Hãy chọn các số để mỗi vùng có ít nhất một đại diện. Thử thêm một số vào vùng đã có đại diện và xem số vùng đã bao phủ có thay đổi không.",
     epPaperPrompt:
-      "Một người chọn 5, 6 và 15. Hãy chỉ ra vùng còn thiếu và viết lại bộ ba số sao cho mỗi vùng có đúng một đại diện. Nếu thay một trong ba số bằng 1,5, vì sao bạn không thể dùng nó để bổ sung vùng còn thiếu?",
+      "Một bạn chọn 5, 6 và 15. Vùng nào chưa có đại diện? Hãy chọn lại ba số sao cho mỗi vùng có đúng một đại diện. Vì sao không thể dùng 1,5 làm đại diện cho vùng còn thiếu?",
     epPaperTitle: "Đối chiếu bộ đại diện",
     epPaper:
       "5 và 6 cùng đại diện cho 1–10; 15 đại diện cho vùng từ 11 trở lên. Bộ {5, 6, 15} bao phủ 2 trong 3 vùng, thiếu vùng q ≤ 0. Giữ 5, giữ 15 và thay 6 bằng 0 thì bộ {0, 5, 15} bao phủ 3/3 vùng. Chọn −1 thay 0 cũng bao phủ được vùng thấp. Số 1,5 không thuộc miền số nguyên, nên không bổ sung được vùng nào theo B01.",
@@ -59,13 +59,13 @@ const copy = {
     pairPrompt:
       "Hãy đánh dấu vài cặp sao cho mỗi phương thức xuất hiện ít nhất một lần và cả hai lựa chọn thành viên đều xuất hiện. Bạn có cần đánh dấu cả sáu cặp để làm được điều đó không?",
     pairRule:
-      "Trong mô hình minh họa, cả sáu cặp đều gửi vào được. Cách xử lý phương thức và chỉ dấu thành viên quan sát được độc lập, kể cả khi phương thức bị từ chối. Không phải cả sáu cặp là đơn hàng hợp lệ.",
+      "Bạn có thể gửi cả sáu cặp đầu vào trong mô hình. Mô hình cho thấy riêng cách xử lý phương thức nhận hàng và dấu hiệu khách có phải thành viên hay không, kể cả khi phương thức bị từ chối. Gửi được đầu vào không có nghĩa đơn hàng hợp lệ.",
     pairCaption: "Sáu cặp có thể nhập trong mô hình minh họa",
     pairPaperPrompt:
-      "Phác bảng trên giấy và đánh dấu vài cặp theo lời mời. Sau đó hãy đối chiếu cách đếm riêng từng đầu vào và từng cặp.",
+      "Vẽ lại bảng trên giấy và đánh dấu các cặp bạn chọn. Sau đó đối chiếu ba số đếm: nhóm phương thức, nhóm thành viên và cặp đầu vào.",
     pairPaperTitle: "Xem một bộ ba cặp và cách đếm",
     pairPaper:
-      "Chọn nhận tại điểm, thành viên Có; giao qua đơn vị, thành viên Không; phương thức khác, thành viên Có. Có 3/3 nhóm phương thức, 2/2 nhóm thành viên và 3/6 cặp. Đủ từng nhóm không có nghĩa đủ từng cặp.",
+      "Ví dụ: chọn nhận tại điểm với khách là thành viên, giao qua đơn vị với khách không phải thành viên và phương thức khác với khách là thành viên. Bộ này bao phủ 3/3 nhóm phương thức, 2/2 nhóm thành viên nhưng chỉ 3/6 cặp. Đủ nhóm ở mỗi đầu vào không có nghĩa đã thử đủ mọi cặp.",
     methodLabel: "Phương thức",
     memberLabel: "Thành viên",
     pairLabel: "Tổ hợp",
@@ -88,7 +88,7 @@ const copy = {
       "upper/three":
         "Hãy lần lượt tìm các giá trị biên ở mép trên và hai điểm kề mỗi giá trị đó. Gộp các số trùng rồi dự đoán tập cần có.",
       "both/two":
-        "Xác định cặp điểm ở hai phía của từng chỗ đổi. Bạn cần giữ hoặc bổ sung những số nào để xét cả hai mép?",
+        "Ở mỗi mép, tìm hai số nguyên liền nhau mà B01 xử lý khác nhau. Bạn cần giữ hoặc bổ sung số nào để xét cả hai mép?",
       "both/three":
         "Hãy dự đoán tập cần có khi lấy từng giá trị biên cùng hai điểm kề ở cả mép trên và mép dưới. Nhớ gộp các số trùng.",
     },
@@ -101,8 +101,8 @@ const copy = {
         label: "Đối chiếu 2-value ở mép trên",
         prompt:
           "Viết tập điểm cần có. Vì sao bắt đầu từ mỗi giá trị biên lại dẫn đến cùng một bộ điểm?",
-        body: "Từ mỗi giá trị biên, 10 và 11, đều lấy được cặp {10, 11} nằm ở hai phía của chỗ đổi. Tập cần có là {10, 11}. Theo thiết kế, nếu chọn cả hai thì đạt 2/2 điểm theo 2-value ở mép trên. Theo B01, 10 được chấp nhận, 11 bị từ chối.",
-        case: "Để biến bộ số đó thành Test Case (mô tả cách thử một tình huống, gồm dữ liệu và kết quả mong đợi), chuẩn bị phần chọn số lượng để nhận q. Gửi q = 10 trong một lần, kiểm tra quyết định mong đợi là chấp nhận. Trong lần khác, gửi q = 11, mong đợi từ chối theo B01. Đây mới là thiết kế; chưa có kết quả thực tế.",
+        body: "Xét 10 hay 11 trước cũng cho cùng cặp {10, 11}: một số được chấp nhận, số liền kề bị từ chối. Tập cần có là {10, 11}. Theo thiết kế, nếu chọn cả hai thì đạt 2/2 điểm theo 2-value ở mép trên. Theo B01, 10 được chấp nhận, 11 bị từ chối.",
+        case: "Để viết Test Case (mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi), chuẩn bị nơi nhập số lượng q. Gửi q = 10 trong một lần, kiểm tra quyết định mong đợi là chấp nhận. Trong lần khác, gửi q = 11, mong đợi từ chối theo B01. Đây mới là thiết kế; chưa có kết quả thực tế.",
       },
       {
         scope: "upper",
@@ -116,7 +116,8 @@ const copy = {
         scope: "lower",
         mode: "two",
         label: "Đối chiếu 2-value ở mép dưới",
-        prompt: "Chỗ đổi nằm giữa hai số nào? Lập tập cần có theo 2-value.",
+        prompt:
+          "Ở mép dưới, hai số nguyên liền nhau nào nhận hai kết quả khác nhau? Dùng chúng để lập tập 2-value.",
         body: "Cần {0, 1}. Theo B01, 0 bị từ chối; 1 được chấp nhận.",
       },
       {
@@ -165,8 +166,8 @@ const copy = {
     extraReason:
       "Các số chọn thêm vẫn thuộc miền B01 nhưng không thuộc tập cần có theo tiêu chí này, nên không làm tăng độ bao phủ dự kiến.",
     nextReason:
-      "Thử bổ sung một điểm còn thiếu và xem số giá trị cần có chưa được chọn thay đổi ra sao.",
-    design: "Theo thiết kế",
+      "Thử chọn thêm một giá trị còn thiếu rồi đối chiếu lại. Kiểm tra xem số giá trị cần có đã chọn tăng bao nhiêu.",
+    design: "Test Coverage theo thiết kế",
     notRun: "Chưa chạy test",
     none: "Không có",
     reset: "Chọn lại từ đầu",
@@ -913,10 +914,10 @@ function Bva({ config, frame }: { config: BvaConfig; frame: FrameProps }) {
                       </li>
                     ))}
                   </ul>
+                  <p data-f04-part="bva-next-missing">{c.nextReason}</p>
                 </>
               )}
               {result.extra.length > 0 && <p>{c.extraReason}</p>}
-              <p>{c.nextReason}</p>
             </section>
           )}
           <p>{c.notRun}</p>

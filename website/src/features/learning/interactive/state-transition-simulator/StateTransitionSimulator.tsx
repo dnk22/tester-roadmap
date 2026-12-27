@@ -60,8 +60,8 @@ const EDGE_LABELS: Record<EdgeId, string> = {
 };
 
 const MODE_LABELS: Record<Mode, string> = {
-  single: "Một test case",
-  suite: "Bộ test nhiều case",
+  single: "Một Test Case",
+  suite: "Bộ nhiều Test Case",
 };
 
 function cellName(cell: CellId): string {
@@ -334,7 +334,7 @@ function ModelGraph({ id, state }: { id: string; state: Simulation }) {
           <strong>Đang ở đây:</strong> {STATE_LABELS[state.current]}
         </p>
         <p>
-          <strong>Đã có trong các bước đã thử:</strong>{" "}
+          <strong>Trạng thái xuất hiện trong các bước đã thử:</strong>{" "}
           {stateNames(state.caseCoverage.states)}
         </p>
         <p>
@@ -420,12 +420,12 @@ function PaperFallback() {
   return (
     <div className="b03-paper" data-f04-part="paper">
       <p>
-        Bạn có thể làm bằng tay. Ghi P và để trống nhật ký cho case đầu tiên.
-        Dựa vào sơ đồ và bảng, ghi dự đoán trước mỗi sự kiện. Sau đó tra mô hình
-        và ghi trạng thái trước, sự kiện, cách xử lý và trạng thái sau. Với case
-        mới, ghi P vào phần chuẩn bị, không ghi một lần chuyển. Giữ riêng từng
-        nhật ký và danh sách các mục đã thử để tính cả bộ test. Thực hiện các
-        bước so sánh bên dưới trước khi mở lời giải.
+        Bạn có thể làm bằng tay. Bắt đầu Test Case đầu tiên ở P với nhật ký
+        trống. Trước mỗi sự kiện, ghi dự đoán. Sau đó đối chiếu với sơ đồ và
+        bảng B03; ghi trạng thái trước, sự kiện, cách mô hình xử lý và trạng
+        thái sau. Với mỗi Test Case mới, chuẩn bị đơn ở P. Đây là bước chuẩn bị,
+        không phải một lần chuyển trạng thái. Giữ riêng từng nhật ký để gộp
+        những mục khác nhau đã thử khi tính kết quả cả bộ.
       </p>
       <div
         className="lc-table-scroll b03-paper-scroll"
@@ -434,7 +434,7 @@ function PaperFallback() {
         tabIndex={0}
       >
         <table data-f04-part="paper-log">
-          <caption>Nhật ký để bạn tự ghi cho từng case</caption>
+          <caption>Nhật ký viết tay cho từng Test Case</caption>
           <thead>
             <tr>
               <th scope="col">Bước</th>
@@ -585,8 +585,8 @@ function LatestFeedback({ latest }: { latest: Latest }) {
       )}
       {repeatedInSuite && (
         <p>
-          Ô {label} đã có trong bộ test. Lượt thử vẫn xuất hiện trong lịch sử,
-          nhưng không cộng thêm một mục cho ô này.
+          Bộ test đã thử ô {label} trước đó. Nhật ký vẫn ghi lượt thử này, nhưng
+          khi tính Test Coverage, mỗi ô chỉ được đếm một lần.
         </p>
       )}
     </div>
@@ -598,11 +598,13 @@ function statusText(state: Simulation) {
     case "initial":
       return "P là trạng thái bắt đầu. Bạn chưa thử sự kiện nào.";
     case "new-case":
-      return "Đơn mới ở P. Chưa thử sự kiện nào trong case này.";
+      return state.mode === "suite"
+        ? "Đơn mới ở P, nhật ký hiện tại trống. Test Coverage của cả bộ vẫn giữ nguyên."
+        : "Đơn mới ở P, nhật ký hiện tại trống. Bạn chưa thử sự kiện nào trong Test Case này.";
     case "clear-single":
-      return "Đã xóa các bước đã thử và số bao phủ. Đơn mới ở P.";
+      return "Đã xóa nhật ký hiện tại và Test Coverage của Test Case đang thử. Đơn mới ở P.";
     case "clear-suite":
-      return "Đã xóa lịch sử và số bao phủ của cả bộ test. Đơn mới ở P.";
+      return "Đã xóa nhật ký hiện tại và Test Coverage của cả bộ test. Đơn mới ở P, chế độ quay về Một Test Case.";
     case "committed": {
       const row = state.latest?.row;
       return row
@@ -622,12 +624,15 @@ function CoveragePanel({
   return (
     <section data-f04-part={`${scope}-coverage`} className="b03-coverage">
       <h4>
-        {scope === "case" ? "Case hiện tại" : "Cả bộ test đã thử trong mô hình"}
+        {scope === "case"
+          ? "Test Case hiện tại"
+          : "Cả bộ Test Case đã thử trong mô hình"}
       </h4>
       <div className="b03-criteria">
         <div data-coverage="states" className="b03-criterion">
           <p>
-            All States Coverage{" "}
+            All States Coverage (đếm các trạng thái khác nhau xuất hiện trong
+            các bước đã thử){" "}
             <strong
               data-f04-part={`${scope}-state-count`}
               data-count={counts.states.length}
@@ -636,7 +641,10 @@ function CoveragePanel({
               {counts.states.length}/{STATE_IDS.length}
             </strong>
           </p>
-          <p>Đã có trong các bước đã thử: {stateNames(counts.states)}</p>
+          <p>
+            Trạng thái xuất hiện trong các bước đã thử:{" "}
+            {stateNames(counts.states)}
+          </p>
           <p>
             Trạng thái chưa thử:{" "}
             {stateNames(STATE_IDS.filter((id) => !counts.states.includes(id)))}
@@ -644,7 +652,8 @@ function CoveragePanel({
         </div>
         <div data-coverage="edges" className="b03-criterion">
           <p>
-            Valid Transitions Coverage (0-switch){" "}
+            Valid Transitions Coverage (0-switch: đếm từng chuyển trạng thái hợp
+            lệ đã đi qua){" "}
             <strong
               data-f04-part={`${scope}-edge-count`}
               data-count={counts.edges.length}
@@ -661,7 +670,8 @@ function CoveragePanel({
         </div>
         <div data-coverage="cells" className="b03-criterion">
           <p>
-            All Transitions Coverage{" "}
+            All Transitions Coverage (đếm các ô trạng thái–sự kiện khác nhau đã
+            thử, kể cả ô bị từ chối){" "}
             <strong
               data-f04-part={`${scope}-cell-count`}
               data-count={counts.cells.length}
@@ -705,17 +715,22 @@ function ActiveControls({
         onSelect={(mode) => dispatch({ type: "mode", mode })}
       />
       <p className="interactive-caption">
-        Chọn Bộ test nhiều case trước lượt thử đầu tiên để tính bao phủ của cả
-        ba case.
+        Nếu muốn cộng dồn Test Coverage cho cả bộ, hãy chọn Bộ nhiều Test Case
+        trước khi thử sự kiện đầu tiên. Mô hình giữ các mục đã đếm cho cả bộ,
+        không lưu nhật ký của những Test Case trước.
+      </p>
+      <p className="interactive-caption">
+        Khi bắt đầu Test Case mới, nhật ký hiện tại sẽ trống. Hãy ghi lại các
+        bước muốn giữ trước khi bấm Bắt đầu Test Case mới.
       </p>
       {state.locked && (
         <p className="b03-lock-note">
           {state.trace.length
             ? "Bạn đang có kết quả ở chế độ này."
             : "Bạn đã thử sự kiện ở chế độ này."}{" "}
-          Muốn đổi cách xem, hãy ghi lại các bước muốn giữ. Khi sẵn sàng, chọn
-          Xóa toàn bộ kết quả, rồi chọn chế độ bạn muốn. Nếu chưa muốn xóa, cứ
-          giữ nguyên kết quả hiện tại.
+          Muốn đổi chế độ, hãy ghi lại các bước bạn muốn giữ. Sau đó bấm Xóa
+          toàn bộ kết quả rồi chọn chế độ khác. Nếu chưa muốn xóa, bạn có thể
+          tiếp tục ở chế độ hiện tại.
         </p>
       )}
       <RadioGroup
@@ -767,7 +782,7 @@ function ActiveControls({
           data-f04-part="new-case"
           onClick={() => dispatch({ type: "new-case" })}
         >
-          Bắt đầu test case mới
+          Bắt đầu Test Case mới
         </button>
         <button
           type="button"

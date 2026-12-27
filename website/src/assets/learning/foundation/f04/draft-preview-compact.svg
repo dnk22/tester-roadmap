@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="288" height="203" viewBox="0 0 288 203" role="img" aria-labelledby="draft-preview-compact-title draft-preview-compact-desc" xml:lang="vi">
 <title id="draft-preview-compact-title">Cạnh Xem trước của bản nháp</title>
-<desc id="draft-preview-compact-desc">Cạnh hợp lệ Xem trước quay về Đang sửa khi bản nháp có nội dung và hiện bản xem trước.</desc>
+<desc id="draft-preview-compact-desc">Từ Đang sửa, nếu bản nháp có nội dung thì hệ thống hiển thị bản xem trước. Bản nháp vẫn ở Đang sửa: đây là một Self-loop hợp lệ.</desc>
 <rect width="288" height="203" rx="15" fill="#F8FAFC"/>
 <g font-family="Be Vietnam Pro, Noto Sans, sans-serif" fill="#17212F" text-anchor="middle">
 <defs>

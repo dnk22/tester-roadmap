@@ -8,11 +8,11 @@ locale: "vi"
 version: 1
 ---
 
-**Equivalence Partitioning** (EP, gom dữ liệu dự kiến được xử lý giống nhau rồi chọn giá trị thử đại diện) giúp bạn chọn test theo quy tắc thay vì thử nhiều giá trị gần như nhau. Chốt miền dữ liệu trước. Mỗi vùng phải có ít nhất một giá trị; các vùng không chồng lấn và cùng bao hết miền đang xét. Vùng có thể chỉ gồm một giá trị, không cần cùng kích thước.
+**Equivalence Partitioning** (EP, chia dữ liệu thành các nhóm dự kiến có cùng cách xử lý, rồi chọn giá trị thử đại diện) giúp bạn chọn test theo quy tắc thay vì thử nhiều giá trị gần như nhau. Chốt miền dữ liệu trước. Mỗi vùng phải có ít nhất một giá trị; các vùng không chồng lấn và cùng bao hết miền đang xét. Vùng có thể chỉ gồm một giá trị, không cần cùng kích thước.
 
 ## Một quy tắc, ba vùng cần đại diện
 
-Cửa hàng mô phỏng B01 xét **mọi số nguyên q**. Quy tắc chỉ quyết định chấp nhận số lượng từ 1 đến 10, kể cả hai đầu, hay từ chối số lượng đó.
+Trong ví dụ cửa hàng, quy tắc B01 xét số lượng q trên miền **mọi số nguyên**. Quy tắc chấp nhận từ 1 đến 10, kể cả 1 và 10, và từ chối các số nguyên khác.
 
 | Vùng của q               | Kết quả mong đợi | Đại diện |
 | ------------------------ | ---------------- | -------- |
@@ -20,17 +20,17 @@ Cửa hàng mô phỏng B01 xét **mọi số nguyên q**. Quy tắc chỉ quy�
 | 1 ≤ q ≤ 10 (gồm 1 và 10) | Chấp nhận        | 5        |
 | q ≥ 11 (gồm 11)          | Từ chối          | 15       |
 
-Phía thấp và phía cao cùng bị từ chối, nhưng được tách để thử cả hai phía của khoảng chấp nhận. Không suy ra hai thông báo lỗi. Ô trống, chữ “abc” và số 1,5 không thuộc miền số nguyên. Hãy hỏi quy tắc xử lý chúng thay vì gán một kết quả chưa có căn cứ.
+Hai vùng ngoài khoảng từ 1 đến 10 có cùng kết quả mong đợi: từ chối. Ta vẫn tách hai vùng để chọn dữ liệu ở cả hai phía; B01 không nói mỗi phía phải có thông báo lỗi riêng. Ô trống, chữ “abc” và số 1,5 không thuộc miền số nguyên. Hãy hỏi hệ thống phải xử lý chúng thế nào thay vì đoán kết quả.
 
-**Test Coverage** (cho biết bộ test bao phủ bao nhiêu mục theo tiêu chí đang xét) theo EP đếm các **vùng khác nhau** có đại diện. Bộ {0, 5, 15} có đại diện ở 3/3 vùng; bộ {5, 6, 15} chỉ đạt 2/3 vì 5 và 6 cùng vùng, còn phía thấp chưa có đại diện. Một mẫu trong vùng không chứng minh mọi giá trị trong vùng đều đúng.
+**Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) theo EP lấy số **vùng khác nhau** có đại diện chia cho tổng số vùng. Theo thiết kế, bộ {0, 5, 15} có đại diện ở 3/3 vùng. Bộ {5, 6, 15} chỉ đạt 2/3 vì 5 và 6 cùng vùng, còn vùng q ≤ 0 chưa có đại diện. Thử một giá trị trong vùng không chứng minh hệ thống xử lý đúng mọi giá trị trong vùng đó.
 
-Để chuyển giá trị thành **Test Case** (mô tả cách thử, gồm dữ liệu và kết quả mong đợi), chuẩn bị phần chọn số lượng có thể nhận q, rồi gửi từng số và kiểm tra quyết định theo bảng: TC-B01-E1 gửi 0, TC-B01-E2 gửi 5, TC-B01-E3 gửi 15. Cả ba mới được thiết kế, chưa có kết quả thực tế; không suy ra tồn kho, phí hay đặt hàng thành công.
+Với một **Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi), hãy chuẩn bị màn hình có thể nhận q, nhập một số và đối chiếu quyết định theo bảng. TC-B01-E1 nhập 0, TC-B01-E2 nhập 5, TC-B01-E3 nhập 15. Cả ba mới được thiết kế, chưa có kết quả thực tế. B01 không xét tồn kho, phí hay đơn hàng có được đặt thành công không.
 
 EP cũng dùng được với nhóm không có thứ tự như phương thức giao nhận, và với dữ liệu rời rạc, liên tục, hữu hạn hoặc vô hạn nếu có quy tắc phù hợp. Với dữ liệu cấu hình, đầu ra, trao đổi giữa hệ thống, thời gian hoặc giá trị bên trong hệ thống, cần kiểm tra khả năng thiết lập hoặc quan sát.
 
 ## Hai đầu vào: bao phủ từng nhóm khác với bao phủ từng cặp
 
-Mô hình riêng có ba nhóm: nhận tại điểm (pickup), giao qua đơn vị (courier), và phương thức khác (ví dụ drone, bị từ chối), mỗi nhóm có cách xử lý đã nêu. Thành viên Có và Không có chỉ dấu tương ứng. Cả sáu cặp đều có thể gửi vào và quan sát hai kết quả độc lập theo giả định của mô hình; không phải cả sáu đều là đơn hàng hợp lệ. Không xét phí.
+Trong mô hình riêng, hệ thống xử lý theo phương thức nhận tại điểm (pickup) hoặc giao qua đơn vị (courier), và từ chối phương thức khác như drone. Trạng thái thành viên hiển thị phải tương ứng với Có hoặc Không. Theo giả định của ví dụ, bạn có thể gửi cả sáu cặp và quan sát riêng hai kết quả: cách xử lý phương thức và trạng thái thành viên hiển thị. Điều đó không có nghĩa cả sáu đều là đơn hàng hợp lệ. Ví dụ không xét phí.
 
 | Phương thức      | Thành viên Có | Thành viên Không |
 | ---------------- | ------------- | ---------------- |
@@ -40,7 +40,7 @@ Mô hình riêng có ba nhóm: nhận tại điểm (pickup), giao qua đơn v�
 
 Bộ đã chọn đạt **Each Choice** (mỗi vùng của từng đầu vào xuất hiện ít nhất một lần): 3/3 nhóm phương thức và 2/2 nhóm thành viên. Tuy vậy, chỉ có 3/6 cặp.
 
-Nếu lo chỉ dấu thành viên hiển thị sai khi giao qua đơn vị, hãy thêm **giao qua đơn vị, thành viên Có**. So với cặp giao qua đơn vị, thành viên Không đã chọn, bạn giữ phương thức và đổi trạng thái thành viên. Bộ mới bao phủ 4/6 cặp, còn thiếu nhận tại điểm/Không và phương thức khác/Không. Thêm một trong hai cặp kia cũng làm tỷ lệ tăng lên 4/6, nhưng không kiểm tra trực tiếp mối lo đã nêu.
+Để kiểm thử rủi ro hiển thị sai khi khách là thành viên và chọn giao qua đơn vị, hãy thêm **giao qua đơn vị, thành viên Có**. So với cặp giao qua đơn vị, thành viên Không đã chọn, bạn giữ phương thức và chỉ đổi trạng thái thành viên. Theo thiết kế, bộ mới bao phủ 4/6 cặp, còn thiếu hai cặp: nhận tại điểm với thành viên Không và phương thức khác với thành viên Không. Thêm một trong hai cặp đó thay thế cũng đưa tỷ lệ lên 4/6, nhưng không kiểm thử trực tiếp rủi ro đang xét.
 
 ## Đọc thêm
 

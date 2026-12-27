@@ -34,19 +34,19 @@ Trong bài này, cả ba cách làm đều dùng một quy trình đặt hàng g
 
 <LearningBlock id="f04-08-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
 
-- Dùng một kiểu lỗi từng gặp để chọn phép kiểm có trọng tâm, rồi tách điều bạn nghi ngờ khỏi điều mong đợi và điều thực tế quan sát được.
-- Chọn phép kiểm tiếp theo dựa trên điều vừa quan sát trong một lượt khám phá và ghi lại phần chưa kiểm.
-- Sửa một mục Checklist quá rộng thành câu hỏi có thể kiểm riêng, rồi chọn cách làm phù hợp với điều bạn muốn biết.
+- Dựa vào một kiểu lỗi từng gặp để chọn cách kiểm. Phân biệt điều bạn nghi ngờ, kết quả bạn mong đợi và điều thực tế quan sát được.
+- Dựa vào điều vừa quan sát để chọn cách kiểm tiếp theo và ghi rõ phần chưa kiểm.
+- Viết lại một mục quá rộng trong checklist (danh sách những điểm cần kiểm) thành câu hỏi có thể kiểm riêng. Chọn kỹ thuật phù hợp với điều bạn muốn biết.
 
 </LearningBlock>
 
 ## Ba cách chọn phép kiểm
 
 - Error Guessing (dựa vào kinh nghiệm để đoán chỗ dễ lỗi rồi chọn cách kiểm): bắt đầu bằng một kiểu lỗi đã biết hoặc từng gặp.
-- Exploratory Testing (vừa tìm hiểu, nghĩ cách kiểm, chạy và đánh giá để quyết định bước tiếp): để điều vừa quan sát dẫn dắt phép kiểm tiếp theo.
-- Checklist-based Testing (dùng danh sách các điểm cần kiểm để chọn phép kiểm): bắt đầu bằng những điều nhóm muốn các lượt kiểm không quên.
+- Exploratory Testing (vừa tìm hiểu tính năng, thiết kế và chạy test, vừa đánh giá kết quả): dùng điều vừa quan sát để quyết định sẽ kiểm gì tiếp.
+- Checklist-based Testing (dùng danh sách để không bỏ sót những điểm cần kiểm): bắt đầu từ những điều nhóm đã ghi, rồi chọn dữ liệu và thao tác phù hợp.
 
-<Figure caption="Cùng một màn hình, ba cách chọn phép kiểm. Bạn có thể dùng chúng bổ sung cho nhau.">
+<Figure caption="Cùng một màn hình, ba cách chọn điều cần kiểm. Bạn có thể kết hợp cả ba.">
   <picture>
     <source
       media="(min-width: 1344px)"
@@ -58,20 +58,22 @@ Trong bài này, cả ba cách làm đều dùng một quy trình đặt hàng g
       src={assetCompact}
       width={384}
       height={1064}
-      alt="Error Guessing đi từ một kiểu lỗi từng gặp tới giả thuyết và phép kiểm tập trung. Exploratory Testing chọn việc cần tìm hiểu, nghĩ test, chạy và đánh giá; kết quả dẫn bạn quay lại tìm hiểu hoặc nghĩ cách kiểm khác, rồi ghi điều đã biết và chưa biết để trao đổi. Checklist-based Testing kiểm các điểm đã nêu, giữ bằng chứng và cập nhật danh sách. Cả ba cần căn cứ đánh giá."
+      alt="Với Error Guessing, một kiểu lỗi từng gặp giúp bạn nêu giả thuyết và chọn cách kiểm phù hợp. Với Exploratory Testing, bạn tìm hiểu, nghĩ cách kiểm, chạy test và dùng kết quả để chọn bước tiếp theo; ghi lại cả phần chưa kiểm. Với Checklist-based Testing, bạn kiểm từng điểm trong danh sách, lưu bằng chứng và cập nhật danh sách. Cả ba đều cần căn cứ đánh giá."
       loading="eager"
       decoding="async"
     />
   </picture>
 </Figure>
 
-Bạn có thể dùng danh sách để nhớ kiểm phí trước xác nhận, dùng kinh nghiệm để thử đường sửa giỏ, rồi đổi phép kiểm khi thấy một khoản phí bất ngờ. Ba cách làm không phải ba bước bắt buộc theo thứ tự.
+Bạn có thể nhìn checklist để nhớ kiểm phí trước khi xác nhận đơn, dựa vào lỗi cũ để thử sửa giỏ, rồi chọn cách kiểm khác nếu thấy phí bất ngờ. Bạn không cần làm đủ ba bước theo thứ tự này.
 
 ## Từ một kiểu lỗi từng gặp đến một giả thuyết
 
-Giả sử một bản demo cũ từng cho thấy phí không đổi khi người mua sửa giỏ. Đây là **lịch sử hư cấu để tập chọn phép kiểm**, không phải thông tin về một sản phẩm đang chạy. Kiểu lỗi đó gợi cho bạn một giả thuyết cụ thể: màn hình xem lại có thể vẫn lấy phí theo giỏ trước lần sửa.
+Giả sử một bản demo cũ từng giữ nguyên phí sau khi người mua sửa giỏ. Đây là **ví dụ hư cấu để tập chọn cách kiểm**, không phải lỗi đã ghi nhận ở một sản phẩm thật. Ví dụ gợi một giả thuyết: màn hình xem lại có thể vẫn hiển thị phí của giỏ cũ.
 
 Để thử ý này, giữ nguyên khách không phải thành viên. Mở màn hình xem lại với 499.000 đồng tiền hàng. Sau đó quay về giỏ, tăng đúng 1.000 đồng rồi mở màn hình xem lại lần nữa. Không xác nhận đơn ở cả hai lượt.
+
+Expected Result (kết quả cần thấy nếu phần mềm xử lý đúng) dựa trên quy tắc tính phí. Actual Result (điều thực sự quan sát được khi chạy test) chưa có vì bạn mới thiết kế cách kiểm.
 
 <div class="lc-table-scroll" role="region" aria-label="Bảng so sánh phí trước và sau khi sửa giỏ, có thể cuộn ngang" tabIndex="0">
 
@@ -95,12 +97,12 @@ Giả sử một bản demo cũ từng cho thấy phí không đổi khi ngườ
       <td>{"Không phải thành viên"}</td>
     </tr>
     <tr>
-      <th scope="row">{"Expected Result (điều bạn mong đợi sẽ quan sát)"}</th>
+      <th scope="row">{"Expected Result"}</th>
       <td>{"Phí 30.000 đồng ở màn hình xem lại"}</td>
       <td>{"Phí 0 đồng ở màn hình xem lại"}</td>
     </tr>
     <tr>
-      <th scope="row">{"Điều thực tế quan sát được"}</th>
+      <th scope="row">{"Actual Result"}</th>
       <td>{"Chưa chạy"}</td>
       <td>{"Chưa chạy"}</td>
     </tr>
@@ -109,7 +111,7 @@ Giả sử một bản demo cũ từng cho thấy phí không đổi khi ngườ
 
 </div>
 
-Bạn chọn hai giá trị vì quy tắc đổi ngay tại 500.000 đồng, **tính cả đúng 500.000 đồng**. Nếu giữ tổng tiền ở cùng phía của ngưỡng, hai giỏ có thể có cùng mức phí đúng, nên giữ phí cũ cũng khó lộ ra. Khi thực sự chạy, ghi giá trị giỏ, đường đi và phí đọc được ở từng lượt. Bài này không yêu cầu phí đổi ngay trong lúc bạn sửa giỏ, cũng chưa cho biết dữ liệu cũ đến từ đâu.
+Bạn chọn hai giá trị vì quy tắc đổi ngay tại 500.000 đồng, **tính cả đúng 500.000 đồng**. Nếu hai giỏ đều ở cùng phía của ngưỡng, phí đúng có thể không đổi. Khi đó, bạn khó nhận ra màn hình có còn dùng phí của giỏ cũ hay không. Khi thực sự chạy, ghi giá trị giỏ, đường đi và phí đọc được ở từng lượt. Bài này không yêu cầu phí đổi ngay trong lúc bạn sửa giỏ, cũng chưa cho biết dữ liệu cũ đến từ đâu.
 
 Kinh nghiệm có thể gợi ra nhiều kiểu phép kiểm. Chẳng hạn, bạn có thể nghĩ đến ba nhóm sau:
 
@@ -117,14 +119,14 @@ Kinh nghiệm có thể gợi ra nhiều kiểu phép kiểm. Chẳng hạn, b�
 - **Logic và tính toán:** thiếu một nhánh xử lý hoặc tính sai tiền.
 - **Trao đổi và sử dụng dữ liệu:** hai phần của hệ thống trao đổi dữ liệu không khớp, hoặc màn hình dùng dữ liệu cũ như ví dụ trên.
 
-Fault attack list (danh sách có tổ chức các kiểu lỗi thường gặp để nghĩ phép kiểm) giúp nhóm không chỉ nhớ mỗi sự cố gần nhất. Ở đây đó là cách chọn phép kiểm có trọng tâm, không phải kiểm thử xâm nhập.
+Fault attack list (danh sách các kiểu lỗi thường gặp, sắp xếp để gợi ý cách kiểm) giúp nhóm không chỉ dựa vào sự cố gần nhất. Trong bài này, đó là nguồn ý tưởng kiểm thử, không phải hướng dẫn kiểm thử xâm nhập.
 
 **Thử tự chọn một phép kiểm.** Trong một bản demo hư cấu, người dùng từng gửi lại cùng một thao tác và hệ thống tạo bản ghi trùng. Mô hình đặt hàng trong bài chưa nói lần gửi thứ hai phải được xử lý thế nào. Bạn sẽ đề xuất kiểm gì trên dữ liệu giả lập được phép dùng? Bạn còn cần biết điều gì trước khi kết luận kết quả không đúng? Hãy nghĩ câu trả lời trước khi đối chiếu.
 
 <details>
 <summary>Đối chiếu cách chọn phép kiểm</summary>
 
-Thử gửi lại cùng thao tác trên bản giả lập rồi quan sát điều xảy ra có liên quan trực tiếp đến kiểu lỗi đã gặp. Nhưng bạn cần hỏi nhóm: lần thứ hai phải bị bỏ qua, trả lại kết quả trước đó, hay được xử lý theo quy tắc khác? Ví dụ chưa chốt bất kỳ cách nào trong số đó. Bạn có thể ghi nhận có bản ghi trùng hay không nếu sau này chạy phép kiểm; chưa thể kết luận fail bằng quy tắc tự đặt như “lần hai luôn phải báo lỗi”. Thử một thao tác không liên quan cũng không giúp trả lời câu hỏi về gửi lặp.
+Thử gửi lại cùng thao tác trên bản giả lập rồi quan sát điều xảy ra có liên quan trực tiếp đến kiểu lỗi đã gặp. Nhưng bạn cần hỏi nhóm: lần thứ hai phải bị bỏ qua, trả lại kết quả trước đó, hay được xử lý theo quy tắc khác? Ví dụ chưa chốt bất kỳ cách nào trong số đó. Bạn có thể ghi nhận có bản ghi trùng hay không nếu sau này chạy phép kiểm; chưa thể kết luận kết quả không đạt theo quy tắc tự đặt như “lần hai luôn phải báo lỗi”. Thử một thao tác không liên quan cũng không giúp trả lời câu hỏi về gửi lặp.
 
 </details>
 
@@ -132,7 +134,7 @@ Thử gửi lại cùng thao tác trên bản giả lập rồi quan sát điề
 
 Giả sử đường sửa giỏ có ít tài liệu và bạn có một lượt ngắn để tìm hiểu. Hãy bắt đầu bằng một test charter (mục tiêu và phần bạn định khám phá): **Tìm hiểu phí trước xác nhận có theo giỏ vừa chỉnh hay không.** Chỉ dùng giỏ giả lập, không đặt đơn. Nhóm có thể dành một timebox (khoảng thời gian dành riêng cho lượt khám phá), chẳng hạn 12 phút. Con số này chỉ để tổ chức lượt làm việc, không phải điều kiện để gọi đó là Exploratory Testing.
 
-Trong lượt đó, bạn đọc điều đã biết về giỏ và quy tắc phí, nghĩ ra một cách kiểm, thử rồi đối chiếu điều thấy với quy tắc. Kết quả có thể khiến bạn quay lại tìm hiểu hoặc đổi ngay phép kiểm kế tiếp. Đây là điểm khác với ví dụ trước: ở đó bạn dùng _lịch sử_ để đề xuất phép kiểm đầu tiên; ở đây bạn có thêm _một quan sát trong lượt_ để chọn xem cần làm gì tiếp.
+Trong lượt khám phá, bạn đọc quy tắc phí, chọn cách kiểm, chạy test và đối chiếu điều quan sát được với quy tắc. Bạn có thể quay lại tìm hiểu hoặc đổi hướng ngay khi thấy điều bất ngờ. Ở ví dụ trước, một lỗi cũ gợi ý nên bắt đầu kiểm từ đâu. Ở đây, điều vừa quan sát giúp bạn quyết định sẽ kiểm gì tiếp.
 
 <InteractiveBlock
   locale="vi"
@@ -146,28 +148,29 @@ Trong lượt đó, bạn đọc điều đã biết về giỏ và quy tắc ph
         {
           id: "same-cart-history",
           context:
-            "Bạn nhận được một quan sát hư cấu cho lượt khám phá: khách không phải thành viên đã mở màn hình xem lại với tiền hàng 499.000 đồng. Sau khi sửa giỏ lên đúng 500.000 đồng rồi mở màn hình xem lại lần nữa, phí hiển thị vẫn là 30.000 đồng. Theo quy tắc của mô hình, phí mong đợi ở giỏ 500.000 đồng là 0 đồng. Bạn chưa biết nguyên nhân.",
+            "Trong tình huống giả lập, một khách không phải thành viên mở màn hình xem lại khi giỏ có 499.000 đồng tiền hàng. Khách sửa giỏ lên đúng 500.000 đồng rồi quay lại màn hình đó. Phí vẫn là 30.000 đồng, dù theo quy tắc, giỏ 500.000 đồng được miễn phí. Bạn chưa biết vì sao.",
           prompt:
-            "Bạn ưu tiên phép kiểm nào để xem khoản phí bất ngờ có liên quan đến đường sửa giỏ rồi mở lại không?",
+            "Bạn nên kiểm gì tiếp để biết mức phí bất ngờ có liên quan đến việc sửa giỏ rồi mở lại màn hình xem lại không?",
           options: [
             {
               id: "repeat-edited",
-              label: "Lặp lại đường sửa giỏ từ 499.000 lên 500.000 đồng.",
+              label:
+                "Với khách không phải thành viên, lặp lại các bước sửa giỏ từ 499.000 lên 500.000 đồng rồi mở màn hình xem lại.",
               feedback:
-                "Phép kiểm này giúp xem hiện tượng có lặp lại không. Nhưng cả hai lượt đều qua đường sửa giỏ, nên bạn chưa biết giỏ 500.000 đồng không qua chỉnh sửa sẽ cho phí nào.",
+                "Lặp lại giúp bạn biết hiện tượng có tái diễn không. Vì cả hai lượt đều có bước sửa giỏ, bạn vẫn chưa biết phí của giỏ 500.000 đồng nếu không sửa sẽ là bao nhiêu.",
             },
             {
               id: "fresh-same-total",
               label:
                 "Tạo giỏ mới 500.000 đồng cho khách không phải thành viên, rồi mở màn hình xem lại.",
               feedback:
-                "Bạn giữ nguyên số tiền và loại khách, đổi đường đi trước khi mở xem lại. Nếu giỏ mới hiện phí 0, hãy xem tiếp đường quay lại sau sửa giỏ. Nếu giỏ mới cũng hiện 30.000 đồng, hãy kiểm lại dữ liệu và cách xử lý đúng ngưỡng. Đây là hai khả năng, chưa phải kết quả hay nguyên nhân.",
+                "Bạn giữ nguyên số tiền và loại khách, chỉ bỏ bước sửa giỏ. Nếu giỏ mới hiện phí 0 đồng, hãy xem kỹ điều xảy ra khi khách sửa giỏ rồi mở lại màn hình. Nếu giỏ mới vẫn hiện 30.000 đồng, hãy kiểm dữ liệu và cách hệ thống xử lý mốc 500.000 đồng. Đây là hai khả năng, không phải kết quả đã quan sát hay nguyên nhân đã xác định.",
             },
             {
               id: "change-membership",
               label: "Tạo giỏ 500.000 đồng và đổi sang khách là thành viên.",
               feedback:
-                "Bạn thay cả đường đi và một điều kiện miễn phí. Nếu thấy phí 0, chưa biết sự khác biệt đến từ giỏ chưa qua sửa hay từ quyền thành viên. Phép kiểm này có ích cho câu hỏi khác, nhưng khó so sánh hai đường đi trong lượt này.",
+                "Bạn vừa bỏ bước sửa giỏ, vừa đổi loại khách. Nếu thấy phí 0 đồng, bạn chưa biết khác biệt đến từ việc không sửa giỏ hay từ quyền thành viên. Cách này có ích cho câu hỏi khác, nhưng không giúp tách hai yếu tố trong lượt này.",
             },
           ],
         },
@@ -187,7 +190,7 @@ Hãy để lại vài dòng ghi chú để đồng đội có thể đọc lại
 | Điều được cung cấp trong kịch bản | Quan sát hư cấu ở màn hình xem lại: 30.000 đồng. Không có kết quả chạy sản phẩm thật.                                                             |
 | Bước tiếp và phần chưa khám phá   | Tự ghi phép kiểm bạn chọn ở trên và lý do chọn. Chưa có kết quả của phép kiểm mới. Chưa xét đổi loại khách, gửi lặp, gián đoạn phiên hoặc tốc độ. |
 
-Một debrief (cuộc trao đổi ngắn sau lượt kiểm) dùng ghi chú đó để thống nhất điều đã thử, điều còn chưa biết và việc nên làm sau. Bạn vẫn có thể dùng Equivalence Partitioning (chia dữ liệu thành nhóm mà quy tắc xử lý giống nhau) hoặc Boundary Value Analysis (chọn giá trị sát chỗ quy tắc đổi) ngay trong một lượt khám phá. Chẳng hạn, sau khi xem một lượt qua mốc 499.000 → 500.000 đồng, bạn có thể thử sửa ngược để xem phí có quay lại đúng không. Hai hướng sửa như vậy không đại diện cho mọi chuỗi chỉnh sửa.
+Một debrief (cuộc trao đổi ngắn sau lượt kiểm) dùng ghi chú đó để thống nhất điều đã thử, điều còn chưa biết và việc nên làm sau. Bạn vẫn có thể dùng Equivalence Partitioning (EP, chia dữ liệu thành nhóm mà hệ thống dự kiến xử lý giống nhau) hoặc Boundary Value Analysis (BVA, chọn giá trị tại và ngay cạnh ranh giới nơi cách xử lý thay đổi) trong một lượt khám phá. Chẳng hạn, sau khi xem một lượt qua mốc 499.000 → 500.000 đồng, bạn có thể thử sửa ngược để xem phí có quay lại đúng không. Hai hướng sửa như vậy không đại diện cho mọi chuỗi chỉnh sửa.
 
 ## Checklist nhắc điểm cần kiểm, không thay bạn thiết kế mọi thao tác
 
@@ -195,7 +198,7 @@ Một debrief (cuộc trao đổi ngắn sau lượt kiểm) dùng ghi chú đó
 | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | “Checkout hoạt động tốt.” Không rõ người kiểm cần nhìn gì, lúc nào, hay so với điều gì. | “Trước khi xác nhận đơn, khách có thấy phí giao hàng trên màn hình xem lại không?” Câu hỏi nêu rõ thông tin cần thấy và nơi, thời điểm quan sát. |
 
-Một mục kiểm đúng giá và một mục kiểm **có hiển thị** không phải cùng một việc. Giữ chúng tách riêng để nếu mục nào chưa đạt, người đọc ghi chú biết thật sự thiếu gì.
+Kiểm **có hiển thị phí** và kiểm **số tiền phí có đúng** là hai việc khác nhau. Tách thành hai mục để đồng đội biết chính xác mục nào chưa đạt.
 
 | Mục cần kiểm                                                                      | Cách đối chiếu                                                                                     |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -211,8 +214,8 @@ Có thể viết: **“Hệ thống có từ chối số lượng 11 không?”*
 
 </details>
 
-Checklist tốt giúp cả nhóm nhớ **cùng điểm cần kiểm**, không nhất thiết đi qua cùng dữ liệu hoặc các bước y hệt. Sự linh hoạt có thể giúp nhóm chạm tới nhiều đường đi hơn, nhưng cũng làm khó tái hiện đúng một lượt nếu thiếu ghi chú. Với một phép kiểm cần lặp lại chính xác, hãy viết các bước và dữ liệu cụ thể hơn.
+Checklist tốt giúp cả nhóm nhớ **cùng điểm cần kiểm**, không nhất thiết đi qua cùng dữ liệu hoặc các bước y hệt. Sự linh hoạt giúp nhóm thử nhiều cách thao tác hơn. Nếu thiếu ghi chú, đồng đội có thể khó lặp lại đúng một lượt kiểm. Với một phép kiểm cần lặp lại chính xác, hãy viết các bước và dữ liệu cụ thể hơn.
 
-Bạn cũng nên sửa, thêm hoặc bỏ mục khi có bằng chứng mới thay vì để danh sách dài dần. Có thể giữ điểm kiểm chức năng hoặc điểm kiểm chất lượng đã có căn cứ; đừng dùng checklist kiểu này để chứa điều kiện bắt đầu/kết thúc một đợt kiểm hay việc chỉ dành cho chạy tự động.
+Bạn cũng nên sửa, thêm hoặc bỏ mục khi có bằng chứng mới thay vì để danh sách dài dần. Có thể giữ điểm kiểm chức năng hoặc điểm kiểm chất lượng đã có căn cứ; đừng dùng checklist kiểu này để chứa điều kiện để bắt đầu hoặc kết thúc cả đợt kiểm, hay những mục chỉ phù hợp với kiểm thử tự động.
 
 Khi phân vân, hãy hỏi mình cần gì ngay lúc này: **một ý tưởng có căn cứ từ lỗi cũ, một phép kiểm tiếp theo dựa trên điều vừa thấy, hay một điểm không được quên?** Chọn cách phù hợp rồi đối chiếu với quy tắc, ghi điều đã biết và nói rõ phần chưa được kiểm.

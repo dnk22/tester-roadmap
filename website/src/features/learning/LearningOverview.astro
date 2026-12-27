@@ -20,6 +20,11 @@ const { content, locale, children, kind } = page;
 const domain = kind === "domain";
 const { entry, contentLocale, isFallback } = content;
 const published = children.filter((item) => item.published);
+// The canonical registry has already gated draft routes. Count only draft
+// lesson links that this preview can actually show, not hidden entries.
+const draftLessonCount = domain
+  ? 0
+  : children.filter((item) => !item.published && item.href).length;
 const back = domain ? page.areaHref : page.breadcrumbs[0]?.href;
 const firstLesson = !domain && published[0]?.href;
 const label = t(
@@ -40,6 +45,7 @@ const label = t(
     overview={{
       kind,
       count: published.length,
+      draftLessonCount,
       subtitle: entry.kind === "domain" ? entry.subtitle : undefined,
     }}
   />

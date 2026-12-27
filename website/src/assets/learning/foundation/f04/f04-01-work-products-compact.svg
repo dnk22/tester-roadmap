@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="288" height="508" viewBox="0 0 288 508" role="img" aria-labelledby="figure-title figure-desc" xml:lang="vi">
 <title id="figure-title">Từ điều cần kiểm tra đến kết quả quan sát</title>
-<desc id="figure-desc">Phân tích tạo điều kiện C-A04 và C-A05; thiết kế tạo bản nháp TC-A3; chuẩn bị tạo dữ liệu, thủ tục và môi trường để chạy; thực thi tạo kết quả quan sát và đối chiếu. Có đường quay lại từ thiết kế về phân tích khi thiếu căn cứ. Bài chưa chạy TC-A3.</desc>
+<desc id="figure-desc">Khi phân tích, ghi C-A04 và C-A05; khi thiết kế, viết bản nháp TC-A3. Trước khi chạy, chuẩn bị dữ liệu, trình tự chạy và môi trường. Khi chạy, ghi kết quả quan sát và đối chiếu với yêu cầu. Nếu thiếu căn cứ, có thể quay lại phân tích. Bài chưa chạy TC-A3.</desc>
 <defs>
 <marker id="forward" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#465465"/></marker>
 <marker id="return" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#9b2f00"/></marker>

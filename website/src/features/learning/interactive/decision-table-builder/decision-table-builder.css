@@ -49,23 +49,34 @@
   max-inline-size: none;
 }
 .dt-builder [data-f04-part="case-suite-table"] .dt-table {
-  min-inline-size: 44rem;
+  inline-size: 100%;
+  min-inline-size: 36rem;
   table-layout: fixed;
 }
 .dt-builder [data-f04-part="case-suite-table"] thead th:nth-child(1) {
-  inline-size: 10rem;
-}
-.dt-builder [data-f04-part="case-suite-table"] thead th:nth-child(2) {
-  inline-size: 5rem;
-}
-.dt-builder [data-f04-part="case-suite-table"] thead th:nth-child(3) {
-  inline-size: 6rem;
-}
-.dt-builder [data-f04-part="case-suite-table"] thead th:nth-child(4) {
   inline-size: 8rem;
 }
+.dt-builder [data-f04-part="case-suite-table"] thead th:nth-child(2),
+.dt-builder [data-f04-part="case-suite-table"] thead th:nth-child(3) {
+  inline-size: 4rem;
+}
+.dt-builder [data-f04-part="case-suite-table"] thead th:nth-child(4) {
+  inline-size: 5.5rem;
+}
 .dt-builder [data-f04-part="case-suite-table"] .dt-table :is(th, td) {
+  padding: 0.5rem;
   overflow-wrap: normal;
+}
+.dt-builder .dt-suite-review {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+.dt-builder .dt-suite-review > :is(p, button) {
+  margin: 0;
+}
+.dt-builder .dt-suite-review > .tl-button {
+  min-block-size: var(--tl-control-height);
 }
 .dt-builder .dt-axis .dt-table {
   min-inline-size: 40rem;

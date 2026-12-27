@@ -33,23 +33,23 @@ import InteractiveBlock from "../../../../../features/learning/interactive/Inter
 import assetCompact from "../../../../../assets/learning/foundation/f04/atdd-lifecycle.svg?url&no-inline";
 import assetWide from "../../../../../assets/learning/foundation/f04/atdd-lifecycle-wide.svg?url&no-inline";
 
-Nhóm đã thống nhất người mua cần thấy đúng phí giao hàng trước khi xác nhận. Nhưng hãy hình dung một người hiểu “đúng phí” là miễn khi **đạt ngưỡng**, người khác hiểu là miễn khi **vừa là thành viên, vừa đạt ngưỡng**. Nếu đợi tới lúc mở được màn hình mới đưa một ví dụ cụ thể cho nhau, phần mềm có thể đã được xây theo hai cách hiểu khác nhau.
+Nhóm đã thống nhất người mua cần thấy đúng phí giao hàng trước khi xác nhận đơn. Nhưng một người hiểu rằng khách **đạt ngưỡng tiền hàng** thì được miễn; người khác lại hiểu khách phải **vừa là thành viên vừa đạt ngưỡng**. Nếu đợi đến khi phần mềm chạy được mới đem một giỏ cụ thể ra đối chiếu, nhóm có thể đã xây tính năng theo cách hiểu sai.
 
-Acceptance Test-Driven Development (ATDD: cùng thống nhất các phép kiểm chấp nhận trước khi triển khai để dẫn đường cho việc phát triển) đưa ví dụ đó lên sớm. Acceptance Criteria (AC: những điều story cần đáp ứng để được chấp nhận) nói hành vi đã thống nhất. Còn acceptance test (phép kiểm dùng để đối chiếu hành vi với tiêu chí chấp nhận) làm câu chuyện cụ thể: trong điều kiện này, người mua làm gì và phải thấy gì?
+Acceptance Test-Driven Development (ATDD, cả nhóm thống nhất cách kiểm tính năng trước khi lập trình để hiểu phần mềm cần đáp ứng gì) giúp phát hiện cách hiểu khác nhau từ sớm. Acceptance Criteria (AC, những hành vi tính năng phải đáp ứng để được chấp nhận) ghi điều nhóm đã thống nhất. Acceptance Test (cách kiểm xem phần mềm có đáp ứng tiêu chí chấp nhận không) cụ thể hóa tiêu chí: với giỏ này, người mua làm gì và cần thấy gì?
 
 <LearningBlock id="f04-10-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
 
-- Giải thích cách cả nhóm làm rõ tiêu chí, thiết kế phép kiểm trước khi triển khai rồi chạy khi có phần mềm.
+- Giải thích cách cả nhóm làm rõ tiêu chí, thiết kế Acceptance Test trước khi lập trình rồi thực hiện khi có phần mềm.
 - Thiết kế các Test Case cho những hành vi khác nhau, kể cả tiêu chí về thời gian đã thống nhất trong điều kiện cụ thể.
-- Nối Test Case với tiêu chí, chỉ ra chỗ còn thiếu và tách Test Coverage của bản thiết kế khỏi kết quả chạy, việc chấp nhận và quyết định phát hành.
+- Chỉ ra Test Case nào kiểm tiêu chí nào và tiêu chí nào chưa có Test Case. Phân biệt Test Coverage của bản thiết kế, kết quả chạy test, việc chấp nhận và quyết định phát hành.
 
 </LearningBlock>
 
-## Làm rõ rồi thiết kế trước; có phần mềm mới chạy
+## Thiết kế test trước khi lập trình, chạy test khi có phần mềm
 
-Trong một specification workshop (buổi nhóm cùng làm rõ đặc tả), người phụ trách nghiệp vụ giải thích điều người dùng cần và quy tắc, người phát triển nêu dữ liệu và giới hạn, người kiểm thử đưa giỏ mẫu để đối chiếu. Nếu nhóm chưa thống nhất kết quả đúng cho một tình huống, hỏi lại trước khi viết kỳ vọng như thể đã chốt.
+Trong một specification workshop (buổi nhóm cùng làm rõ đặc tả), người phụ trách nghiệp vụ giải thích điều người dùng cần và quy tắc, người phát triển nêu dữ liệu và giới hạn, người kiểm thử đưa giỏ mẫu để đối chiếu. Nếu nhóm chưa thống nhất kết quả đúng cho một tình huống, hãy hỏi lại trước khi ghi điều bạn mong đợi phần mềm thực hiện.
 
-<Figure caption="Các phép kiểm chấp nhận được thiết kế trước khi triển khai để định hướng phát triển. Muốn có bằng chứng về hành vi thực tế của phần mềm khi chạy, cần thực hiện phép kiểm và ghi điều quan sát được.">
+<Figure caption="Nhóm thiết kế Acceptance Test để biết cần xây hành vi nào. Khi có phần mềm, nhóm mới chạy test và ghi kết quả làm bằng chứng.">
   <picture>
     <source
       media="(min-width: 1344px)"
@@ -61,18 +61,18 @@ Trong một specification workshop (buổi nhóm cùng làm rõ đặc tả), ng
       src={assetCompact}
       width={384}
       height={1044}
-      alt="Nhóm đọc bản nháp và làm rõ tiêu chí; nếu còn câu hỏi, quay lại trao đổi. Từ tiêu chí đã thống nhất, nhóm thiết kế phép kiểm với điều kiện, dữ liệu, hành động và kỳ vọng trước khi triển khai story. Nhóm bắt đầu triển khai story; khi có phần mềm để chạy, nhóm kiểm bằng tay hoặc tự động, so điều quan sát được với kỳ vọng. Người có thẩm quyền dùng bằng chứng để cân nhắc chấp nhận. Phát hành là một quyết định riêng."
+      alt="Nhóm đọc bản nháp, trao đổi đến khi tiêu chí cần kiểm đã rõ. Trước khi lập trình, nhóm thiết kế Acceptance Test với điều kiện, dữ liệu, thao tác và kết quả mong đợi. Khi có phần mềm, nhóm chạy test bằng tay hoặc tự động rồi đối chiếu kết quả. Người có thẩm quyền dùng bằng chứng để cân nhắc chấp nhận. Phát hành là quyết định riêng."
       loading="eager"
       decoding="async"
     />
   </picture>
 </Figure>
 
-Khi tiêu chí đủ rõ, nhóm hoặc người kiểm thử có thể viết các phép kiểm bằng ngôn ngữ bình thường. Given/When/Then (bối cảnh, sự kiện, rồi điều quan sát được) là một cách viết, không phải điều kiện để làm ATDD. Viết test trước giúp người phát triển hiểu điều cần xây ngay cả khi sau này nhóm chạy test bằng tay. Chạy tự động là một lựa chọn, không phải định nghĩa. Một buổi làm rõ trong ví dụ này cũng không phải một nghi thức Scrum bắt buộc.
+Khi tiêu chí đã rõ, nhóm có thể viết cách kiểm bằng ngôn ngữ bình thường. Given/When/Then (bối cảnh, hành động hoặc sự kiện, rồi kết quả quan sát được) là một cách trình bày, không bắt buộc. Viết test trước giúp người phát triển hiểu điều cần xây, dù nhóm sau đó chọn chạy bằng tay hay tự động. Buổi làm rõ trong ví dụ cũng không phải một sự kiện bắt buộc của Scrum.
 
 ## Đọc tiêu chí rồi chọn dữ liệu có mục đích
 
-Mô hình sử dụng hai điều kiện: khách có phải thành viên không, và tiền hàng có từ 500.000 đồng trở lên không. Cả bốn tổ hợp có/không đều có thể xảy ra. Tiền hàng là số không âm theo từng nghìn đồng. Dưới đây là các tiêu chí đã thống nhất cho ví dụ; các mã ngắn chỉ để bạn nối test với tiêu chí.
+Phí giao hàng phụ thuộc vào hai câu hỏi: khách có phải thành viên không? Tiền hàng có từ 500.000 đồng trở lên không? Mỗi câu có thể trả lời có hoặc không, nên có bốn tổ hợp; cả bốn đều có thể xảy ra. Tiền hàng là số không âm theo từng nghìn đồng. Mỗi tiêu chí dưới đây có một mã để bạn ghi rõ Test Case nào kiểm tiêu chí nào.
 
 <table aria-label="Bảng các tiêu chí chấp nhận đã thống nhất">
   <thead>
@@ -110,7 +110,7 @@ Mô hình sử dụng hai điều kiện: khách có phải thành viên không,
       </th>
       <td>
         {
-          "Phí được miễn không làm tăng số tiền hàng. Ví dụ có dữ liệu để đối chiếu tiền hàng cộng phí, không có thuế, mã giảm giá hay khoản cộng khác; không giả định giao diện phải có một nhãn nhất định."
+          "Khi khách được miễn, số tiền hàng cộng phí phải bằng số tiền hàng ban đầu. Dữ liệu mẫu có đủ hai khoản để đối chiếu; không có thuế, mã giảm giá hay khoản cộng khác. Tiêu chí không yêu cầu một nhãn cụ thể trên giao diện."
         }
       </td>
     </tr>
@@ -130,17 +130,17 @@ Mô hình sử dụng hai điều kiện: khách có phải thành viên không,
   </tbody>
 </table>
 
-B05-T là bộ điều kiện giả lập đã thống nhất để kiểm thời gian: giỏ hợp lệ của khách không phải thành viên, 499.000 đồng tiền hàng, chưa mở màn hình xem lại, chưa xác nhận đơn; dùng dữ liệu đã chuẩn bị và giữ cố định môi trường, phiên và cấu hình trình duyệt tham chiếu, không tạo thêm tải. Đây là một tiêu chí chất lượng riêng của ví dụ, không phải cam kết tốc độ cho mọi giỏ hoặc mọi hệ thống. Bài không cung cấp số liệu đo thực tế.
+B05-T là bộ điều kiện giả lập đã thống nhất cho bài kiểm thời gian. Chuẩn bị giỏ hợp lệ của khách không phải thành viên với 499.000 đồng tiền hàng. Chưa mở màn hình xem lại và chưa xác nhận đơn. Dùng dữ liệu đã chuẩn bị, giữ nguyên môi trường, phiên làm việc và cấu hình trình duyệt tham chiếu; không tạo thêm tải. Giới hạn 2 giây chỉ áp dụng trong các điều kiện đó. Bài không cung cấp số liệu đo thực tế.
 
-Bạn sẽ thiết kế một Test Case (mô tả cách kiểm một tình huống bằng điều kiện, dữ liệu, thao tác và kết quả mong đợi) cho mỗi đặc điểm cần kiểm. Expected Result (kết quả mong đợi từ tiêu chí) là điều bạn dự đoán sẽ quan sát được, chưa phải điều hệ thống đã làm. Test Oracle (căn cứ để xác định hoặc chấm kết quả) ở đây là các tiêu chí đã thống nhất trong đúng phạm vi của chúng.
+Khi viết Test Case (mô tả cách kiểm một tình huống để người khác có thể thực hiện), hãy ghi Precondition (điều kiện cần chuẩn bị trước khi chạy test), dữ liệu, thao tác và Expected Result (điều cần quan sát nếu phần mềm làm đúng). Các tiêu chí đã thống nhất trong phạm vi tương ứng là Test Oracle (căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế).
 
-## Ba phép kiểm chức năng đã thiết kế
+## Ba Test Case chức năng đã thiết kế
 
-Với mỗi trường hợp, lấy một giỏ mẫu hợp lệ, màn hình xem lại chưa mở và đơn chưa xác nhận. Trước mỗi lượt, dùng giỏ mẫu mới hoặc đưa giỏ mẫu về đúng điều kiện ban đầu đã nêu; không đặt đơn thật. Bảng là **bản thiết kế, chưa chạy**.
+Trước mỗi lượt, chuẩn bị giỏ mẫu hợp lệ, chưa mở màn hình xem lại và chưa xác nhận đơn. Dùng giỏ mới hoặc đưa giỏ về đúng điều kiện ban đầu; không đặt đơn thật. Bảng là **bản thiết kế, chưa chạy**.
 
-<div class="lc-table-scroll" role="region" aria-label="Ba phép kiểm chức năng đã thiết kế, có thể cuộn ngang" tabIndex="0">
+<div class="lc-table-scroll" role="region" aria-label="Ba Test Case chức năng đã thiết kế, có thể cuộn ngang" tabIndex="0">
 
-<table aria-label="Ba phép kiểm chức năng đã thiết kế">
+<table aria-label="Ba Test Case chức năng đã thiết kế">
   <thead>
     <tr>
       <th scope="col">{"Trường hợp và dữ liệu"}</th>
@@ -175,7 +175,7 @@ Với mỗi trường hợp, lấy một giỏ mẫu hợp lệ, màn hình xem 
     </tr>
     <tr>
       <th scope="row">
-        <strong>{"C3 · Vừa chạm ngưỡng"}</strong>
+        <strong>{"C3 · Đúng ngưỡng miễn phí"}</strong>
         {". Không phải thành viên, tiền hàng đúng 500.000 đồng."}
       </th>
       <td>{"Mở xem lại trước khi xác nhận, đọc số tiền phí."}</td>
@@ -186,15 +186,15 @@ Với mỗi trường hợp, lấy một giỏ mẫu hợp lệ, màn hình xem 
 
 </div>
 
-Vì sao chọn các giỏ này? Giữ tiền hàng 499.000 đồng và đổi loại khách giữa C1 và C2 để thấy quyền thành viên tự làm thay đổi mức phí. Giữ nguyên loại khách không phải thành viên và đổi từ 499.000 đến 500.000 đồng giữa C2 và C3 để kiểm mốc bắt đầu được miễn, không để quyền thành viên che mất điều kiện tiền hàng. C2 là một nhánh thay thế hợp lệ; trả phí không đồng nghĩa phải báo lỗi hay từ chối đơn.
+**So C1 với C2:** cùng 499.000 đồng tiền hàng. Chỉ đổi loại khách để kiểm tác động của quyền thành viên lên phí. **So C2 với C3:** cùng là khách không phải thành viên. Đổi tiền hàng từ 499.000 lên 500.000 đồng để kiểm mốc bắt đầu được miễn. Trả phí ở C2 là hành vi đúng, không phải lỗi cần báo hay lý do từ chối đơn.
 
-Ở C1 cần hai quan sát: **phí hiển thị bằng 0** và **tiền hàng cộng phí không tăng**. Nếu bản phần mềm không cung cấp dữ liệu cần thiết để đối chiếu khoản thứ hai, hãy hỏi nhóm có thể quan sát ở đâu. Đừng lấy con số phí 0 làm bằng chứng thay cho cả hai. C3 chỉ được thiết kế để đọc phí, không tự có thêm phép kiểm AC-MIEN.
+C1 cần đối chiếu hai điều: **phí hiển thị bằng 0** và **số tiền hàng cộng phí vẫn là 499.000 đồng**. Nếu phần mềm không cho thấy khoản thứ hai, hãy hỏi nhóm có thể lấy dữ liệu ở đâu. Phí hiển thị 0 không đủ để kết luận khoản thứ hai đúng. C3 chỉ kiểm phí hiển thị, không kiểm thêm AC-MIEN.
 
-## Xem tiêu chí nào chưa có phép kiểm
+## Xem tiêu chí nào chưa có Test Case
 
-Bảng sau là cách nối tiêu chí với điều cần quan sát. Test Coverage (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) không có nghĩa cố định nếu bạn không nói rõ đang đếm mục nào.
+Bảng sau cho thấy Test Case nào kiểm tiêu chí nào và cần quan sát điều gì. Test Coverage (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) chỉ có nghĩa khi bạn nói rõ mình đếm gì và có bao nhiêu mục phải kiểm.
 
-<table aria-label="Bảng nối tiêu chí với các phép kiểm đã thiết kế">
+<table aria-label="Bảng nối tiêu chí với các Test Case đã thiết kế">
   <thead>
     <tr>
       <th scope="col">{"Tiêu chí"}</th>
@@ -225,31 +225,31 @@ Bảng sau là cách nối tiêu chí với điều cần quan sát. Test Covera
         <strong>{"AC-TG · Thời gian theo B05-T"}</strong>
       </th>
       <td>
-        <strong>{"Chưa có Test Case thiết kế."}</strong>
+        <strong>{"Chưa thiết kế Test Case."}</strong>
       </td>
     </tr>
   </tbody>
 </table>
 
-Nếu đếm **tiêu chí có ít nhất một phép kiểm được nối**, bộ thiết kế mới có **3/4 tiêu chí (75%)**. Nếu đếm **hàng chức năng của bảng quyết định đầy đủ**, bộ này có **3/4 hàng B02**, gồm R2, R4 và R3. Đây là hai mẫu số khác nhau dù con số hiện giống nhau.
+Nếu đếm **tiêu chí đã có ít nhất một Test Case**, bộ thiết kế có **3/4 tiêu chí (75%)**. Nếu đếm **hàng chức năng của bảng quyết định đầy đủ B02**, bộ này có **3/4 hàng**, gồm R2, R4 và R3. Cùng ra 3/4, nhưng một bên đếm tiêu chí, bên kia đếm hàng chức năng.
 
-Nếu từ đầu nhóm đã chọn bảng **rút gọn** của bài bảng quyết định, “là thành viên” là một hàng bất kể tiền hàng; hai hàng còn lại là khách không phải thành viên đạt ngưỡng, và khách không phải thành viên dưới ngưỡng. C1–C3 có mỗi hàng một phép kiểm, tức **3/3 theo mô hình rút gọn đó**. Không có con số nào nói rằng test đã chạy hoặc mọi giá trị trong các nhóm đều đã được thử.
+Nếu từ đầu nhóm đã chọn bảng **rút gọn** của bài bảng quyết định, “là thành viên” là một hàng bất kể tiền hàng; hai hàng còn lại là khách không phải thành viên đạt ngưỡng, và khách không phải thành viên dưới ngưỡng. C1–C3 có một Test Case cho mỗi hàng, tức **3/3 theo mô hình rút gọn**. Không có con số nào nói rằng test đã chạy hoặc mọi giá trị trong các nhóm đều đã được thử.
 
-**Tự thiết kế trường hợp còn thiếu.** Dùng AC-TG và bộ điều kiện B05-T đã cho. Trước khi xem lời giải, hãy tự viết ba dòng, trên giấy hoặc trong đầu:
+**Tự thiết kế Test Case còn thiếu.** Đọc AC-TG và bộ điều kiện B05-T. Trước khi mở phần đối chiếu, hãy tự trả lời ba câu hỏi:
 
-1. **Điều kiện và dữ liệu:** cần chuẩn bị gì trước khi bắt đầu?
-2. **Thao tác và quan sát:** bạn sẽ làm gì và ghi lại điều gì để người khác có thể đối chiếu? Vì sao?
-3. **Kết quả mong đợi:** dựa vào điều nào để đánh giá, và test này trả lời tiêu chí nào?
+1. **Precondition và dữ liệu:** cần chuẩn bị gì trước khi bắt đầu?
+2. **Thao tác và quan sát:** bạn sẽ làm gì? Ghi lại điều gì để người khác có thể đối chiếu, và vì sao?
+3. **Expected Result:** cần quan sát kết quả nào và căn cứ vào tiêu chí nào để đánh giá?
 
 <details>
-<summary>Đối chiếu trường hợp test bạn vừa thiết kế</summary>
+<summary>Đối chiếu Test Case bạn vừa thiết kế</summary>
 
 **C4 · Kiểm thời gian phí xuất hiện theo AC-TG.**
 
 1. **Điều kiện và dữ liệu:** Chuẩn bị giỏ B05-T: khách không phải thành viên, 499.000 đồng tiền hàng, chưa mở xem lại và chưa xác nhận; giữ môi trường, phiên, cấu hình trình duyệt và dữ liệu đã định, không tạo thêm tải. Khi thực sự chạy, ghi phiên bản phần mềm, môi trường, phiên và giỏ để người khác biết phép đo áp dụng cho lượt nào.
 2. **Thao tác và mốc thời gian:** Ghi thời điểm **mở màn hình xem lại** và thời điểm **phí thực sự xuất hiện và đọc được trên màn hình đó**, dùng **cùng một đồng hồ hoặc cùng một bản ghi thời gian cho cả hai mốc**. Lấy thời điểm sau trừ thời điểm trước. Việc nút đã vẽ xong, trang đã tải xong hay máy chủ đã trả dữ liệu đều không chứng minh người mua đã thấy phí. Các mốc lấy từ hai đồng hồ không đồng bộ cũng không dùng để trừ trực tiếp.
 3. **Expected Result:** thời gian không quá **2.000 ms**, tức **2 giây**, tính cả dấu bằng. Chẳng hạn, nếu hiệu hai mốc là 1.999 ms hoặc 2.000 ms thì đáp ứng tiêu chí; nếu là 2.001 ms thì không. Đây chỉ là ba ví dụ để đọc ngưỡng, không phải số đo. Chỉ đối chiếu sát ngưỡng khi bản ghi đủ chính xác; không làm tròn một kết quả vượt ngưỡng thành đạt.
-4. **Khi đọc kết quả:** Nếu có bằng chứng đáng tin rằng đã quá giới hạn mà phí vẫn chưa hiện, ghi điều đó, không bịa mốc kết thúc. Nếu không có lần chạy hoặc bản ghi không đủ để đối chiếu, lần lượt ghi “chưa chạy” hoặc “thiếu bằng chứng”, không ghi đạt hay không đạt.
+4. **Khi đọc kết quả:** Nếu có bằng chứng đáng tin rằng đã quá giới hạn mà phí vẫn chưa hiện, hãy ghi đúng điều quan sát đó, không tự đặt mốc kết thúc. Nếu chưa thực hiện, ghi “Chưa chạy”. Nếu đã chạy nhưng bản ghi không đủ để đối chiếu, ghi “Thiếu bằng chứng”. Cả hai trường hợp đều chưa thể kết luận đạt hay không đạt.
 5. **Đối chiếu bản thiết kế của bạn:** Nếu bản thiết kế chỉ mong thấy phí 30.000 đồng, bạn đang kiểm lại **số tiền** của C2 chứ chưa thiết kế cách kiểm **thời gian** của C4. Nếu dùng dấu “nhỏ hơn”, bạn bỏ mất trường hợp đúng 2 giây được phép.
 
 **Bảng nối tiêu chí trước và sau khi thêm C4. Cả hai cột đều là thiết kế, chưa chạy.**
@@ -292,13 +292,13 @@ Nếu từ đầu nhóm đã chọn bảng **rút gọn** của bài bảng quy�
 
 </div>
 
-Số tiêu chí **có phép kiểm nối tới** tăng từ 3/4 lên 4/4. Không có hàng chức năng mới của B02: vẫn 3/4 hàng đầy đủ, hoặc 3/3 nếu mục tiêu đã chọn là bảng rút gọn. Một số tăng vì bạn thiết kế thêm phép kiểm thời gian; số kia không tăng vì bạn chưa thêm phép kiểm chức năng của tổ hợp mới.
+Thêm C4 giúp số tiêu chí **đã có Test Case** tăng từ 3/4 lên 4/4. C4 kiểm thời gian, không bổ sung tổ hợp chức năng nào của B02. Vì vậy bộ thiết kế vẫn có 3/4 hàng trong bảng đầy đủ, hoặc 3/3 nếu mục tiêu là bảng rút gọn.
 
 </details>
 
 ## Cùng dữ liệu có thể kiểm hai việc khác nhau
 
-Muốn giữ hay bỏ một phép kiểm, hãy nhìn **điều phép kiểm định đối chiếu**, đừng chỉ nhìn số tiền trong giỏ. Thử ba quyết định dưới đây. Mỗi quyết định cho một mục tiêu riêng; không cần chọn đúng câu trước để làm câu sau.
+Khi cân nhắc giữ hay bỏ một Test Case, hãy xem **Test Case đó kiểm điều gì** chứ đừng chỉ so số tiền trong giỏ. Ba câu dưới đây có mục tiêu riêng; bạn không cần chọn đúng câu trước để làm câu sau.
 
 <InteractiveBlock
   locale="vi"
@@ -307,40 +307,40 @@ Muốn giữ hay bỏ một phép kiểm, hãy nhìn **điều phép kiểm đ�
     engineKey: "scenario-choice",
     engineVersion: 1,
     config: {
-      title: "Mỗi trường hợp test cần một lý do",
+      title: "Từng Test Case giúp kiểm điều gì?",
       steps: [
         {
           id: "timing-not-fee",
           context:
-            "C1 kiểm phí và không cộng phí cho thành viên có giỏ 499.000 đồng. C2 kiểm phí 30.000 đồng cho khách không phải thành viên với giỏ 499.000 đồng. C3 kiểm phí 0 đồng cho khách không phải thành viên với giỏ 500.000 đồng. C4 chỉ kiểm thời gian với bộ điều kiện B05-T và giỏ không thành viên 499.000 đồng. Tất cả mới thiết kế.",
+            "C1 kiểm phí và không cộng phí cho thành viên có giỏ 499.000 đồng. C2 kiểm phí 30.000 đồng cho khách không phải thành viên với giỏ 499.000 đồng. C3 kiểm phí 0 đồng cho khách không phải thành viên với giỏ 500.000 đồng. C4 chỉ kiểm thời gian trong điều kiện B05-T: khách không phải thành viên với giỏ 499.000 đồng. Cả bốn Test Case mới được thiết kế, chưa chạy.",
           prompt:
-            "Nếu vẫn cần một phép kiểm chức năng cho từng hàng của bảng rút gọn, thay như vậy có tác động gì?",
+            "Nếu thay C2 theo đề nghị, bộ thiết kế còn đủ Test Case chức năng cho từng hàng của bảng rút gọn không?",
           options: [
             {
               id: "same-input-enough",
               label:
-                "Không mất phép kiểm nào vì C4 dùng cùng loại khách và số tiền như C2.",
+                "Không mất phần nào cần kiểm vì C4 dùng cùng loại khách và số tiền hàng như C2.",
               feedback:
-                "C4 đo thời gian thấy phí, không so số tiền với 30.000 đồng. Phí có thể xuất hiện nhanh mà sai. Cùng dữ liệu không thay cho cùng kết quả cần đối chiếu.",
+                "C4 đo thời gian đến lúc phí xuất hiện, không kiểm số tiền có đúng 30.000 đồng không. Phí có thể hiện nhanh mà vẫn sai. Dù dùng cùng dữ liệu, hai Test Case kiểm hai điều khác nhau.",
             },
             {
               id: "lose-r4",
               label:
                 "Mất phép kiểm phí 30.000 đồng của khách không phải thành viên dưới ngưỡng.",
               feedback:
-                "Giỏ thành viên 480.000 đồng lặp cơ chế miễn của C1; C4 không kiểm số tiền thay C2. Bộ thiết kế còn 2/3 hàng chức năng của bảng rút gọn, nhưng vẫn có phép kiểm thời gian.",
+                "Giỏ 480.000 đồng của thành viên thuộc cùng hàng với C1. C4 không kiểm số tiền để thay C2. Bộ thiết kế còn Test Case cho 2/3 hàng chức năng trong bảng rút gọn và vẫn giữ bài kiểm thời gian.",
             },
             {
               id: "more-amounts-more-rules",
               label: "Bao phủ thêm một hàng vì 480.000 đồng là giá trị mới.",
               feedback:
-                "480.000 đồng là một đầu vào mới nhưng khách là thành viên, nên vẫn thuộc hàng C1 đã nhắm đến. Số giá trị khác nhau không phải số hàng khác nhau trong bảng.",
+                "480.000 đồng là giá trị mới, nhưng đây vẫn là khách thành viên dưới ngưỡng, thuộc hàng C1 đã kiểm theo thiết kế. Thêm một giá trị không có nghĩa thêm một hàng.",
             },
           ],
           records: [
             {
               label: "Đề nghị",
-              text: "Bỏ C2, thay bằng phép kiểm phí của thành viên với giỏ 480.000 đồng vì C4 đã dùng giỏ 499.000 đồng.",
+              text: "Bỏ C2 và thêm Test Case kiểm phí cho thành viên có giỏ 480.000 đồng, vì C4 đã dùng giỏ 499.000 đồng.",
             },
           ],
         },
@@ -349,28 +349,28 @@ Muốn giữ hay bỏ một phép kiểm, hãy nhìn **điều phép kiểm đ�
           context:
             "B02 có bốn tổ hợp có/không thành viên và có/không đạt 500.000 đồng tiền hàng. C1 nhắm vào thành viên dưới ngưỡng, C2 vào khách không phải thành viên dưới ngưỡng, C3 vào khách không phải thành viên đúng ngưỡng. C4 chỉ kiểm thời gian.",
           prompt:
-            "Nếu nhóm cần phép kiểm phí cho đủ bốn hàng của bảng đầy đủ, nên thêm trường hợp nào?",
+            "Để thiết kế Test Case kiểm phí cho đủ bốn hàng B02 trong bảng đầy đủ, nhóm cần bổ sung trường hợp nào?",
           options: [
             {
               id: "higher-nonmember",
               label:
                 "Khách không phải thành viên, giỏ 501.000 đồng; mở xem lại, mong phí 0 đồng.",
               feedback:
-                "Đây có thể là phép kiểm có ích cho mục tiêu thử một giá trị sát trên ngưỡng. Nhưng giỏ vẫn là R3 như C3, không thêm được hàng còn thiếu.",
+                "Giỏ này có thể dùng để thử giá trị ngay trên ngưỡng, nhưng vẫn thuộc R3 như C3. Nó không bổ sung hàng còn thiếu.",
             },
             {
               id: "higher-member",
               label:
                 "Thành viên, giỏ 501.000 đồng; mở xem lại trước xác nhận, mong phí 0 đồng.",
               feedback:
-                "Đây là C5, hàng R1: hai điều kiện miễn đều đúng. Thêm C5 giúp bộ thiết kế có 4/4 hàng B02 đầy đủ. Nếu nhóm chỉ đếm ba hàng rút gọn, C1 đã được thiết kế để kiểm cơ chế theo thành viên nên vẫn 3/3. Chưa có kết quả chạy.",
+                "Đây là C5, thuộc R1: khách là thành viên và cũng đạt ngưỡng tiền hàng. Thêm C5 thì bộ thiết kế có Test Case cho 4/4 hàng B02 trong bảng đầy đủ. Nếu đếm theo bảng rút gọn, C1 đã kiểm điều kiện thành viên theo thiết kế nên vẫn là 3/3. Chưa có kết quả chạy test.",
             },
             {
               id: "repeat-member-low",
               label:
                 "Thành viên, giỏ 480.000 đồng; mở xem lại trước xác nhận, mong phí 0 đồng.",
               feedback:
-                "Giỏ khác nhưng vẫn là R2, thành viên dưới ngưỡng, như C1. Phép kiểm này không bổ sung hàng còn thiếu cho mục tiêu đang xét.",
+                "Giỏ có số tiền khác nhưng vẫn thuộc R2 như C1: thành viên dưới ngưỡng. Thêm Test Case này không bổ sung hàng còn thiếu.",
             },
           ],
         },
@@ -384,15 +384,15 @@ Muốn giữ hay bỏ một phép kiểm, hãy nhìn **điều phép kiểm đ�
             {
               id: "ask-business",
               label:
-                "Hỏi nhóm sẽ hiện gì và có cho xác nhận đơn khi khách chưa biết phí không.",
+                "Hỏi nhóm màn hình cần hiển thị gì và khách có được xác nhận đơn khi chưa biết phí không.",
               feedback:
-                "Đây là hành vi chưa được thống nhất. Ghi lại câu hỏi để nhóm chốt hoặc bổ sung tiêu chí; đừng tự cho rằng hệ thống phải thử lại, chặn hoặc cho xác nhận. Phép kiểm thời gian đã chốt là việc riêng.",
+                "Ghi lại câu hỏi để nhóm thống nhất cách xử lý hoặc bổ sung tiêu chí. Đừng tự đặt kết quả phải thử lại, chặn đơn hay cho xác nhận. Bài kiểm thời gian đã chốt không giải đáp câu hỏi này.",
             },
             {
               id: "assume-retry",
               label: "Chốt luôn hệ thống phải tự thử lại sau 2 giây.",
               feedback:
-                "B05-T nói khi nào phí cần nhìn thấy trong điều kiện đã cho. Nó không quy định thử lại hoặc cách xử lý lỗi. Bạn không thể lấy thời gian ở một tiêu chí để đặt chính sách cho tiêu chí khác.",
+                "B05-T chỉ nêu điều kiện áp dụng giới hạn thời gian hiển thị phí. Nhóm chưa quy định có thử lại hay xử lý thế nào nếu không lấy được phí.",
             },
             {
               id: "add-all-security",
@@ -413,9 +413,9 @@ Sau khi thử ba quyết định, hãy đối chiếu cách bạn chọn và cá
 <details>
 <summary>Đối chiếu hai mục tiêu kiểm thử</summary>
 
-C2 và C4 có cùng loại khách và tiền hàng, nhưng trả lời hai câu khác nhau: **đúng 30.000 đồng không**, và **phí có hiện trong thời gian đã chốt không**. Nếu bỏ C2 nhưng giữ C1, C3 và C4, vẫn có thể nối phép kiểm tới 4/4 AC, vì C1 và C3 còn kiểm phí và nơi hiển thị, C1 còn đối chiếu không cộng phí, C4 còn kiểm thời gian. Tuy vậy, bạn đã mất phép kiểm phí cho **R4**. Đó là lý do phải nói rõ mình đang đếm tiêu chí hay hàng chức năng.
+C2 hỏi **số tiền phí có đúng 30.000 đồng không**. C4 hỏi **phí có xuất hiện trong thời gian đã chốt không**. Nếu bỏ C2 nhưng giữ C1, C3 và C4, cả 4/4 Acceptance Criteria vẫn có Test Case: C1 và C3 kiểm phí và nơi hiển thị, C1 kiểm không cộng phí, C4 kiểm thời gian. Nhưng bộ thiết kế không còn Test Case kiểm phí cho **R4**. Vì vậy hãy nói rõ bạn đếm tiêu chí hay hàng chức năng.
 
-C5 hữu ích nếu mục tiêu đã chốt là đủ bốn tổ hợp trong bảng đầy đủ. Kiểm phí 0 cho thành viên 501.000 đồng không tự kiểm thêm số tiền hàng sau khi cộng phí, không tạo tiêu chí mới và không thay cho việc chạy test. Nếu nhóm chọn bảng rút gọn và không có mục tiêu bổ sung, không cần thêm một giá trị chỉ để con số trông nhiều hơn.
+C5 hữu ích nếu mục tiêu đã chốt là đủ bốn tổ hợp trong bảng đầy đủ. Kiểm phí 0 cho thành viên 501.000 đồng không tự kiểm thêm số tiền hàng sau khi cộng phí, không tạo tiêu chí mới và không thay cho việc chạy test. Nếu nhóm đếm theo bảng rút gọn và không có mục tiêu khác, thêm một giá trị không giúp kiểm thêm hàng nào.
 
 </details>
 
@@ -430,82 +430,88 @@ Từ giỏ đã cho, mở màn hình xem lại trước khi xác nhận. Mong th
 
 ## Khi nào bạn có thể nói “đã đáp ứng”?
 
-**Tiêu chí đã thống nhất** cho biết cần đạt gì. **Test Case đã thiết kế** nói sẽ kiểm bằng cách nào. **Kết quả chạy** ghi điều thực tế quan sát được trên đúng phiên bản, môi trường và dữ liệu rồi đối chiếu với tiêu chí. Người có thẩm quyền mới cân nhắc chấp nhận dựa trên bằng chứng đó và những điều kiện liên quan. Chấp nhận không tự quyết định phát hành.
+**Acceptance Criteria** nêu điều tính năng cần đáp ứng. **Test Case** mô tả cách kiểm. Khi chạy test, hãy ghi Actual Result (điều thực sự quan sát được khi chạy), kèm phiên bản phần mềm, môi trường và dữ liệu, rồi đối chiếu với kết quả mong đợi. Người có thẩm quyền dùng bằng chứng đó và các điều kiện liên quan để cân nhắc chấp nhận. Phát hành là quyết định riêng.
 
-Tất cả trường hợp trong bài **chưa chạy**. Khi nhóm thấy bảng còn một ô trống, hãy phân biệt: có tiêu chí rồi mà thiếu phép kiểm, hay chưa thống nhất hành vi nên chưa có căn cứ để viết kết quả mong đợi? Hai khoảng trống đó cần hai việc khác nhau.
+Tất cả Test Case trong bài **chưa chạy**. Nếu đã có tiêu chí nhưng thiếu cách kiểm, hãy thiết kế thêm Test Case. Nếu nhóm chưa thống nhất hành vi, hãy hỏi lại trước khi viết Expected Result.
 
 ## Bài thực hành tổng hợp: Thiết kế test cho bảng thông báo
 
-Bạn đang giúp một nhóm thiết kế test cho tính năng xếp lịch thông báo ở sảnh. Nhân viên chọn thời lượng hiển thị và khung giờ, rồi gửi yêu cầu. Nhóm đã thống nhất các quy tắc dưới đây trước khi xây tính năng.
+Bạn đang giúp nhóm thiết kế test cho tính năng xếp lịch bảng thông báo ở sảnh. Nhân viên chọn thời lượng hiển thị và khung giờ rồi gửi yêu cầu. Nhóm đã thống nhất các quy tắc dưới đây trước khi xây tính năng.
 
-Đây là một tình huống giả lập riêng để bạn phối hợp các kỹ thuật đã học. Hãy làm trên giấy hoặc trong phần ghi chú của bạn. Không có hệ thống thật để gửi yêu cầu, nên bạn chỉ ghi điều mong đợi, chưa ghi nhận kết quả chạy.
+Đây là tình huống giả lập. Hãy viết bản thiết kế trên giấy hoặc trong phần ghi chú của bạn. Bạn không gửi yêu cầu thật, nên chỉ ghi kết quả mong đợi, không ghi kết quả chạy.
 
 ### Đọc các quy tắc đã thống nhất
 
-Mỗi tình huống bắt đầu với một phiếu **chưa gửi**. Bạn chuẩn bị tình trạng duyệt nội dung và tình trạng khung giờ theo dữ liệu của tình huống. Sau đó, chọn thời lượng và thực hiện thao tác **Gửi yêu cầu** theo mô tả. Hãy chuẩn bị lại phiếu chưa gửi cho từng tình huống.
+Mỗi tình huống bắt đầu với một **phiếu chưa gửi**. Chuẩn bị trạng thái duyệt nội dung và tình trạng khung giờ theo dữ liệu đã chọn. Chọn thời lượng rồi thực hiện thao tác **Gửi yêu cầu** theo bản thiết kế. Mỗi tình huống cần một phiếu chưa gửi riêng.
 
-Khi khung kết quả xuất hiện trên màn hình yêu cầu, bạn cần đối chiếu hai dòng: **Thời lượng** và **Kết quả yêu cầu**. Bài này chỉ xét hai dòng tại thời điểm đó.
+Khi khung kết quả xuất hiện trên màn hình yêu cầu, đối chiếu hai dòng: **Thời lượng** và **Kết quả yêu cầu**. Bài chỉ xét hai dòng tại thời điểm đó.
 
 #### NT-01 · Kiểm tra thời lượng
 
-Bộ chọn chỉ có các mức sau, tính bằng phút: **5, 10, 15, 20, 25, 30, 35, 40, 45, 50**. Các mức từ **15 đến 35 phút**, kể cả 15 và 35, là hợp lệ.
+Bộ chọn có mười mức, tính bằng phút: **5, 10, 15, 20, 25, 30, 35, 40, 45, 50**. Từ **15 đến 35 phút** là hợp lệ, tính cả 15 và 35.
 
-- Với mức dưới 15, dòng **Thời lượng** hiện “Quá ngắn”.
-- Với mức trên 35, dòng **Thời lượng** hiện “Quá dài”.
-- Cả hai trường hợp đều có **Kết quả yêu cầu** là “Không xếp lịch”. Nhóm không áp dụng NT-02 khi thời lượng không hợp lệ.
+| Thời lượng đã chọn | Dòng Thời lượng | Dòng Kết quả yêu cầu |
+| ------------------ | --------------- | -------------------- |
+| Dưới 15 phút       | “Quá ngắn”      | “Không xếp lịch”     |
+| Từ 15 đến 35 phút  | “Hợp lệ”        | Xem NT-02.           |
+| Trên 35 phút       | “Quá dài”       | “Không xếp lịch”     |
 
-Bài không xét giá trị ngoài bộ chọn.
+Nếu thời lượng không hợp lệ, không áp dụng NT-02. Bài không xét giá trị ngoài bộ chọn.
 
 #### NT-02 · Quyết định xếp lịch
 
-Khi thời lượng hợp lệ, dòng **Thời lượng** hiện “Hợp lệ”. Để xác định **Kết quả yêu cầu**, nhóm xét hai thông tin: nội dung đã được duyệt chưa, và khung giờ đã chọn còn trống không. Cả bốn tổ hợp giữa hai thông tin đều có thể xảy ra.
+Khi thời lượng hợp lệ, nhóm xét hai điều: **nội dung đã được duyệt chưa?** và **khung giờ đã chọn còn trống không?** Cả bốn tổ hợp đều có thể xảy ra.
 
-- Nếu nội dung chưa được duyệt, hiện “Cần duyệt nội dung”, kể cả khi khung giờ không còn trống.
-- Nếu nội dung đã được duyệt nhưng khung giờ không còn trống, hiện “Chọn khung giờ khác”.
-- Nếu nội dung đã được duyệt và khung giờ còn trống, hiện “Đã xếp lịch”.
+- **Nội dung chưa duyệt:** hiện “Cần duyệt nội dung”, kể cả khi khung giờ không còn trống.
+- **Nội dung đã duyệt, khung giờ không còn trống:** hiện “Chọn khung giờ khác”.
+- **Nội dung đã duyệt, khung giờ còn trống:** hiện “Đã xếp lịch”.
 
 #### Điều chưa thống nhất
 
-Sau khi nhận kết quả “Cần duyệt nội dung”, yêu cầu có tự hết hạn không? Người phụ trách quy tắc bảng thông báo cần xác nhận. Câu hỏi này nói về việc xảy ra **sau** khi khung kết quả xuất hiện, không làm thay đổi hai dòng mà nhóm đã thống nhất.
+Yêu cầu có tự hết hạn **sau khi** hiện “Cần duyệt nội dung” không? Người phụ trách quy tắc bảng thông báo chưa xác nhận. Câu hỏi này không làm thay đổi hai dòng kết quả đã chốt cho thời điểm ngay sau khi gửi.
 
 ### Tự thiết kế test
 
 #### 1. Ghi điều cần kiểm và điều cần hỏi
 
-Từ NT-01 và NT-02, ghi những điều bạn cần kiểm. Viết câu bạn sẽ hỏi người phụ trách quy tắc để làm rõ việc tự hết hạn. Vì sao bạn chưa thể ghi Expected Result (điều bạn cần thấy nếu phần mềm làm đúng) cho việc hết hạn?
+- Dựa vào NT-01 và NT-02, liệt kê những điều cần kiểm.
+- Viết một câu hỏi cho người phụ trách quy tắc về việc yêu cầu tự hết hạn.
+- Giải thích vì sao lúc này bạn chưa thể ghi Expected Result cho việc hết hạn.
 
 #### 2. Chọn dữ liệu để kiểm thời lượng
 
-Giữ nội dung đã được duyệt và khung giờ còn trống để chỉ thay đổi thời lượng. Dùng hai cách chọn dữ liệu sau cho hai mục đích khác nhau:
+Giữ nội dung **đã duyệt** và khung giờ **còn trống**. Chỉ thay đổi thời lượng.
 
-- Với **Equivalence Partitioning (EP: gom các giá trị mà hệ thống dự kiến xử lý giống nhau)**, chia các mức thời lượng thành nhóm theo NT-01. Chọn một mức đại diện mỗi nhóm, ghi hai dòng mong đợi. Giải thích vì sao ở bước này bạn chọn một mức đại diện thay vì thử từng mức.
-- Với **Boundary Value Analysis (BVA: chọn dữ liệu quanh chỗ cách xử lý đổi)**, tìm cặp giá trị liền nhau ở hai phía của mỗi chỗ đổi trong danh sách. Đây là cách làm **2-value BVA** cho bài này. Ghi hai dòng mong đợi ứng với từng giá trị. Vì sao phải để ý khoảng cách giữa hai mức liền nhau?
+1. Dùng **Equivalence Partitioning** (EP, chia dữ liệu thành các nhóm mà hệ thống dự kiến xử lý giống nhau). Chia các mức thời lượng theo NT-01, chọn một mức đại diện mỗi nhóm, rồi ghi kết quả mong đợi ở cả hai dòng. Vì sao ở bước này bạn chọn một mức đại diện thay vì kiểm từng mức?
+2. Dùng **Boundary Value Analysis** (BVA, chọn giá trị tại và ngay cạnh ranh giới nơi cách xử lý thay đổi). Tìm hai mức liền nhau trong bộ chọn ở hai phía của mỗi ranh giới. Đây là cách làm **2-value BVA** trong bài. Ghi kết quả mong đợi ở cả hai dòng cho từng mức bạn chọn. Vì sao phải dựa vào các mức mà bộ chọn cho phép khi tìm giá trị ngay sát ranh giới?
 
-#### 3. Lập bảng quyết định và tìm chỗ còn thiếu
+#### 3. Lập bảng đầy đủ cho NT-02 và tìm quy tắc còn thiếu
 
-Chọn một thời lượng hợp lệ. Với NT-02, lập bảng đầy đủ: ghi một hàng cho mỗi tổ hợp, đặt tên hàng, ghi hai điều kiện và Kết quả yêu cầu. Nếu quen đặt mỗi quy tắc thành một cột, bạn có thể dùng cách đó. Điều quan trọng là vẫn thấy đủ từng tổ hợp và kết quả của nó.
+Chọn **một thời lượng hợp lệ**. Lập bảng đầy đủ với một hàng cho mỗi tổ hợp. Đặt tên cho từng quy tắc, ghi tình trạng duyệt nội dung, tình trạng khung giờ và kết quả mong đợi ở dòng **Kết quả yêu cầu**. Bạn có thể đặt mỗi quy tắc thành một cột nếu quen cách đó, miễn vẫn thể hiện đủ tổ hợp và kết quả tương ứng.
 
-Nhóm đang định dùng bốn phép kiểm dưới đây. Đây mới là kế hoạch, chưa có kết quả chạy.
+Nhóm dự định chạy bốn Test Case sau nhưng **chưa chạy**:
 
-- **D1:** 25 phút; nội dung đã duyệt; khung giờ còn trống.
-- **D2:** 25 phút; nội dung chưa duyệt; khung giờ còn trống.
-- **D3:** 25 phút; nội dung chưa duyệt; khung giờ không còn trống.
-- **D4:** 30 phút; nội dung đã duyệt; khung giờ còn trống.
+| Test Case | Thời lượng | Nội dung   | Khung giờ       |
+| --------- | ---------- | ---------- | --------------- |
+| D1        | 25 phút    | Đã duyệt   | Còn trống       |
+| D2        | 25 phút    | Chưa duyệt | Còn trống       |
+| D3        | 25 phút    | Chưa duyệt | Không còn trống |
+| D4        | 30 phút    | Đã duyệt   | Còn trống       |
 
-Nối từng phép kiểm với một quy tắc trong bảng. So với việc chỉ đổi thời lượng, bảng quyết định giúp bạn kiểm được điều gì khác?
-
-Tính **Test Coverage (cho biết kế hoạch đã có phép kiểm cho bao nhiêu mục theo tiêu chí bạn đang xét)**: lấy số quy tắc **khác nhau** đã có phép kiểm chia cho tổng số quy tắc khả thi trong bảng đầy đủ NT-02. Quy tắc nào chưa có phép kiểm? Đừng cộng các giá trị biên của NT-01 vào cách đếm này.
+1. Nối D1–D4 với các quy tắc trong bảng của bạn. Bảng quyết định giúp bạn kiểm được điều gì mà chỉ đổi thời lượng thì không kiểm được?
+2. Tính **Test Coverage theo thiết kế**: chia số quy tắc **khác nhau** đã có ít nhất một Test Case cho tổng số quy tắc khả thi trong bảng đầy đủ NT-02. Không đếm giá trị biên của NT-01 trong tỷ lệ này.
+3. Chỉ ra quy tắc chưa có Test Case.
 
 #### 4. Viết một Test Case cho quy tắc còn thiếu
 
-Hãy soạn Test Case (mô tả cách kiểm một tình huống sao cho người khác có thể thực hiện) đủ để bàn giao:
+Viết đủ để người khác có thể thực hiện:
 
-- Mã và quy tắc cần kiểm; ghi rõ căn cứ NT-01, NT-02 khi dùng.
-- Điều kiện ban đầu, dữ liệu sẽ chọn và thao tác sẽ làm.
-- **Expected Result:** xem tại đâu, cần thấy gì ở cả hai dòng.
-- **Actual Result (điều thực sự quan sát được khi chạy): Chưa chạy.**
+- **Mã Test Case và quy tắc cần kiểm:** ghi rõ căn cứ NT-01 và NT-02 khi dùng.
+- **Precondition, dữ liệu và thao tác:** cần chuẩn bị gì, chọn dữ liệu nào, làm gì?
+- **Expected Result:** đọc ở đâu, cần thấy gì ở cả hai dòng?
+- **Actual Result:** ghi “Chưa chạy”.
 
-Tính lại Test Coverage theo thiết kế sau khi bổ sung phép kiểm. Nếu chỉ thay một thời lượng hợp lệ bằng một thời lượng hợp lệ khác, nhưng giữ nguyên hai điều kiện xếp lịch, việc đó có thêm quy tắc nào vào kế hoạch không? Ghi lý do trước khi mở phần đối chiếu.
+Tính lại Test Coverage theo thiết kế sau khi bổ sung Test Case. Nếu chỉ thay một thời lượng hợp lệ bằng một thời lượng hợp lệ khác và giữ nguyên hai điều kiện xếp lịch, kế hoạch có bao phủ thêm quy tắc nào không? Ghi lý do trước khi mở phần đối chiếu.
 
 <details>
 <summary>Mở phần đối chiếu sau khi bạn đã thử</summary>
@@ -516,7 +522,7 @@ NT-01 cho biết cách đánh giá thời lượng. NT-02 xác định kết qu�
 
 Bạn có thể hỏi người phụ trách: “Yêu cầu đang cần duyệt có tự hết hạn không? Nếu có, thời hạn tính từ mốc nào, kéo dài bao lâu và người dùng sẽ thấy gì khi hết hạn?” Chưa có câu trả lời thì chưa thể viết Expected Result cho việc hết hạn. Bạn vẫn có thể thiết kế test cho hai dòng xuất hiện ngay sau khi gửi.
 
-**Thử đại diện rồi thử sát chỗ đổi quy tắc**
+**Thử giá trị đại diện rồi thử các giá trị sát ranh giới**
 
 Giữ nội dung đã được duyệt và khung giờ còn trống. Trong bảng, cột phải ghi lần lượt dòng **Thời lượng** và dòng **Kết quả yêu cầu**.
 
@@ -526,18 +532,18 @@ Giữ nội dung đã được duyệt và khung giờ còn trống. Trong bản
 | 15, 20, 25, 30, 35 phút. Ví dụ: **25 phút**. | “Hợp lệ”; “Đã xếp lịch”      |
 | 40, 45, 50 phút. Ví dụ: **45 phút**.         | “Quá dài”; “Không xếp lịch”  |
 
-Ba nhóm không chồng nhau và bao hết mười mức trong bộ chọn. Bạn có thể chọn 10 thay cho 5, chọn 40 hoặc 50 thay cho 45, hoặc chọn một mức hợp lệ khác thay cho 25. Chọn một đại diện giúp bạn lên kế hoạch kiểm mỗi nhóm, không có nghĩa là đã chạy test cho mọi mức trong nhóm.
+Ba nhóm không chồng nhau và bao hết mười mức trong bộ chọn. Bạn có thể chọn 10 thay cho 5, chọn 40 hoặc 50 thay cho 45, hoặc chọn một mức hợp lệ khác thay cho 25. Chọn một đại diện để dự kiến kiểm từng nhóm, không phải để kết luận đã kiểm mọi mức trong nhóm.
 
-Khi muốn kiểm sát chỗ đổi kết quả, hãy nhìn hai mức liền nhau trong **bộ chọn**. Hai mức đó cách nhau 5 phút, không phải 1 phút. Vẫn giữ nguyên tình trạng nội dung và khung giờ:
+Mỗi lần bộ chọn tăng **5 phút**, nên hai giá trị kề nhau ở ranh giới cũng cách nhau 5 phút, không phải 1 phút. Giữ nội dung đã duyệt và khung giờ còn trống:
 
 - **Mép dưới:** 10 phút → “Quá ngắn”; “Không xếp lịch”. 15 phút → “Hợp lệ”; “Đã xếp lịch”.
 - **Mép trên:** 35 phút → “Hợp lệ”; “Đã xếp lịch”. 40 phút → “Quá dài”; “Không xếp lịch”.
 
-Bộ 2-value BVA ở hai chỗ đổi này gồm **10, 15, 35 và 40 phút**. Không chọn 14 hay 36 vì bộ chọn không có hai mức đó. 5 và 50 là hai đầu danh sách, không có mức kề ở phía ngoài miền đã cho để lập thêm cặp. Có phép kiểm cho cả bốn mức biên nêu trên là **4/4 theo thiết kế**, chưa phải kết quả chạy.
+Bộ 2-value BVA ở hai ranh giới này gồm **10, 15, 35 và 40 phút**. Không chọn 14 hay 36 vì bộ chọn không có hai mức đó. 5 và 50 là hai đầu danh sách, không có mức kề ở phía ngoài miền đã cho để lập thêm cặp. Có phép kiểm cho cả bốn mức biên nêu trên là **4/4 theo thiết kế**, chưa phải kết quả chạy.
 
 **Giữ thời lượng hợp lệ, đổi điều kiện xếp lịch**
 
-Ví dụ dùng 25 phút cho tất cả các quy tắc. Dòng **Thời lượng** đều phải hiện “Hợp lệ”; dòng còn lại thay đổi như sau:
+Trong bảng dưới đây, tất cả quy tắc đều dùng thời lượng hợp lệ 25 phút. Dòng **Thời lượng** đều phải hiện “Hợp lệ”; dòng còn lại thay đổi như sau:
 
 | Quy tắc và hai điều kiện                      | Kết quả yêu cầu mong đợi |
 | --------------------------------------------- | ------------------------ |
@@ -546,20 +552,20 @@ Ví dụ dùng 25 phút cho tất cả các quy tắc. Dòng **Thời lượng**
 | **R3:** Nội dung chưa duyệt; còn trống.       | “Cần duyệt nội dung”     |
 | **R4:** Nội dung chưa duyệt; không còn trống. | “Cần duyệt nội dung”     |
 
-Ở R4, nội dung chưa được duyệt và khung giờ cũng không còn trống. Kết quả vẫn là “Cần duyệt nội dung” vì quy tắc ưu tiên việc duyệt. R3 và R4 có cùng kết quả, nhưng vẫn là hai tổ hợp trong **bảng đầy đủ**. Nếu nhóm chọn bảng rút gọn, cần nói rõ mô hình và tiêu chí đếm khác trước khi so tỷ lệ.
+Ở R4, nội dung chưa được duyệt và khung giờ không còn trống. Kết quả vẫn là “Cần duyệt nội dung” vì quy tắc ưu tiên việc duyệt. R3 và R4 có cùng kết quả nhưng vẫn là hai tổ hợp riêng trong **bảng đầy đủ**. Nếu dùng bảng rút gọn, hãy nói rõ bạn đếm theo bảng nào trước khi so tỷ lệ.
 
-Nhìn vào kế hoạch: D1 và D4 đều kiểm R1 dù thời lượng khác nhau; D2 kiểm R3; D3 kiểm R4. Kế hoạch có **3/4 quy tắc khả thi, tức 75%** theo thiết kế của bảng đầy đủ NT-02. Còn thiếu R2. Khi chỉ đổi từ 25 lên 30 phút và giữ hai điều kiện xếp lịch, bạn vẫn ở cùng một quy tắc.
+D1 và D4 đều thuộc R1 dù thời lượng khác nhau. D2 thuộc R3; D3 thuộc R4. Theo bảng đầy đủ NT-02, kế hoạch có Test Case cho **3/4 quy tắc khả thi, tức 75% Test Coverage theo thiết kế**. R2 chưa có Test Case. Đổi 25 thành 30 phút mà không đổi hai điều kiện xếp lịch thì vẫn ở cùng quy tắc.
 
-**Bổ sung một phép kiểm có thể bàn giao**
+**Bổ sung một Test Case có thể bàn giao**
 
 - **Mã:** TC-NT-R2. **Căn cứ:** NT-01 và NT-02, quy tắc R2 trong bảng đầy đủ.
-- **Điều kiện ban đầu:** phiếu chưa gửi; nội dung đã được duyệt; khung giờ đã chọn không còn trống.
+- **Precondition:** phiếu chưa gửi; nội dung đã được duyệt; khung giờ đã chọn không còn trống.
 - **Dữ liệu và thao tác:** chọn 25 phút rồi **Gửi yêu cầu**. Khi khung kết quả xuất hiện trên màn hình yêu cầu, đọc hai dòng.
 - **Expected Result:** dòng **Thời lượng** hiện “Hợp lệ”; dòng **Kết quả yêu cầu** hiện “Chọn khung giờ khác”.
 - **Actual Result: Chưa chạy.**
 
 Bạn có thể dùng 20 phút thay cho 25 phút mà vẫn kiểm đúng R2. Cách đặt tên quy tắc hoặc mã Test Case cũng có thể khác, miễn người thực hiện biết chuẩn bị gì, làm gì và đọc đúng hai dòng ở đâu.
 
-Nếu thêm phép kiểm R2 hoặc thay D4 đang lặp R1 bằng phép kiểm R2, kế hoạch sẽ có **4/4 quy tắc, tức 100% Test Coverage theo thiết kế của bảng đầy đủ NT-02**. Con số này không nói test đã chạy hay đạt, không chứng minh đã kiểm mọi thời lượng và không trả lời câu hỏi về hết hạn.
+Nếu thêm Test Case cho R2 hoặc thay D4 (đang lặp R1) bằng Test Case đó, kế hoạch sẽ có **4/4 quy tắc, tức 100% Test Coverage theo thiết kế của bảng đầy đủ NT-02**. Con số này không nói test đã chạy hay đạt, không chứng minh đã kiểm mọi thời lượng và không trả lời câu hỏi về hết hạn.
 
 </details>

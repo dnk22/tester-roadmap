@@ -31,19 +31,21 @@ references:
 import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
-Ở bài trước, bạn chọn giá trị ngay dưới và ngay tại một ngưỡng. Nhưng khi tính phí giao hàng, tổng tiền không phải thông tin duy nhất. Giữ nguyên tổng tiền rồi đổi tư cách thành viên: phí có thể khác không? Để trả lời đủ, bạn cần xét cả hai thông tin trong cùng một tình huống.
+Hai khách có giỏ hàng cùng số tiền, nhưng chỉ một người là thành viên. Hai người có trả cùng phí giao hàng không? Nếu quy định tính phí xét cả tổng tiền hàng lẫn việc khách có phải thành viên, bạn cần xét hai điều kiện cùng lúc.
 
-**Decision Table Testing** (dùng bảng để đối chiếu từng tổ hợp điều kiện với hành động mong đợi) giúp bạn không bỏ sót những tình huống như vậy. Sau bài này, bạn có thể:
+**Decision Table Testing** (dùng bảng để đối chiếu từng tổ hợp điều kiện với hành động mong đợi) giúp bạn liệt kê các tình huống cần kiểm thử và phát hiện chỗ yêu cầu chưa nói rõ hệ thống phải làm gì.
 
 <LearningBlock id="f04-05-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
 
-- Lập bảng đầy đủ từ một yêu cầu tính phí, rồi chỉ ra chỗ yêu cầu chưa rõ.
-- Phân biệt khi nào gộp hai cột và khi nào loại một tổ hợp không thể xảy ra.
-- Chọn dữ liệu cho từng cột và giải thích vì sao cùng một bộ test có thể cho hai tỷ lệ bao phủ khác nhau.
+- Lập bảng đầy đủ từ yêu cầu tính phí giao hàng và chỉ ra tổ hợp nào chưa có cách xử lý rõ ràng.
+- Giải thích khi nào có thể gộp hai cột, khi nào cần loại một tổ hợp không thể xảy ra.
+- Chọn dữ liệu để kiểm thử các quy tắc và giải thích vì sao cùng một bộ test có thể cho tỷ lệ bao phủ khác nhau ở bảng đầy đủ và bảng rút gọn.
 
 </LearningBlock>
 
 ## Đọc yêu cầu, rồi lập từng cột
+
+Đọc quy định tính phí trước khi điền bảng bên dưới. Với mỗi cột, hãy xác định tổ hợp điều kiện trước, rồi dự đoán hệ thống cần làm gì theo yêu cầu. Từ đó, bạn có thể thiết kế **Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu, thao tác và kết quả mong đợi).
 
 <InteractiveBlock
   locale="vi"
@@ -57,6 +59,10 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## Khi báo cáo cho nhóm
 
-Hãy ghi tên bảng, số cột khả thi có dữ liệu và số cột khả thi trong bảng. Nếu bộ test mới được thiết kế, hãy nói “bao phủ theo thiết kế”. Nếu bạn chỉ chạy mô hình minh họa trong bài, kết quả đó chỉ thuộc mô hình. Muốn báo cáo bao phủ đo được trên sản phẩm, cần chạy các Test Case và có bằng chứng cho phạm vi và tiêu chí đã công bố. Ngay cả khi đạt 100% theo một bảng, bạn cũng chưa kiểm mọi số tiền và chưa chứng minh phần mềm không có lỗi.
+**Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) ở đây tính theo quy tắc. Khi báo cáo, hãy ghi rõ tên bảng, số quy tắc khả thi khác nhau mà bộ Test Case bao phủ và tổng số quy tắc khả thi trong bảng đó.
 
-**Mang theo khi thiết kế test:** Đọc yêu cầu thành các cột điều kiện → hành động. Gộp khi đổi giá trị mà giữ nguyên toàn bộ hành động; loại khi có ràng buộc chứng minh tổ hợp không thể xảy ra. Cuối cùng, chọn dữ liệu cụ thể và đếm từng cột khả thi một lần. Ở bài sau, bạn sẽ xét một câu hỏi khác: sau mỗi sự kiện, hệ thống đang ở trạng thái nào và có thể làm gì tiếp?
+Nếu mới chọn dữ liệu và đối chiếu với bảng, hãy ghi đây là Test Coverage theo thiết kế. Nếu chỉ chạy mô hình minh họa trong bài, kết quả chỉ phản ánh mô hình. Để báo cáo Test Coverage quan sát được trên sản phẩm, bạn cần chạy các Test Case và có bằng chứng cho biết đã kiểm thử quy tắc nào. Bao phủ 100% quy tắc trong một bảng không có nghĩa đã thử mọi số tiền hay chứng minh phần mềm không có lỗi.
+
+**Khi thiết kế Test Case:** Mỗi cột nối một tổ hợp điều kiện với hành động hệ thống phải làm. Chỉ gộp các quy tắc nếu thay đổi điều kiện đang xét không làm thay đổi bất kỳ hành động nào. Chỉ loại tổ hợp nếu có ràng buộc cho thấy nó không thể xảy ra. Cuối cùng, chọn dữ liệu cụ thể và chỉ tính mỗi quy tắc đã bao phủ một lần.
+
+Ở bài sau, bạn sẽ xét một câu hỏi khác: sau mỗi sự kiện, hệ thống đang ở trạng thái nào và có thể làm gì tiếp?

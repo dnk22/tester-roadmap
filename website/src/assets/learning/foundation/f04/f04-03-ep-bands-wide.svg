@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="832" height="194" viewBox="0 0 832 194" role="img" aria-labelledby="f04-03-ep-bands-wide-title f04-03-ep-bands-wide-desc" xml:lang="vi">
 <title id="f04-03-ep-bands-wide-title">Ba vùng số nguyên theo B01</title>
-<desc id="f04-03-ep-bands-wide-desc">Miền là mọi số nguyên q. A gồm các số tới 0, từ chối; B từ 1 đến 10, chấp nhận; C từ 11 trở lên, từ chối. Hai miền từ chối vẫn dùng một kết quả mong đợi. Các mũi tên chỉ phần miền còn kéo dài.</desc>
+<desc id="f04-03-ep-bands-wide-desc">Miền gồm mọi số nguyên q. Vùng A gồm q từ 0 trở xuống và bị từ chối. Vùng B gồm q từ 1 đến 10 và được chấp nhận. Vùng C gồm q từ 11 trở lên và bị từ chối. A và C có cùng kết quả mong đợi. Các mũi tên cho thấy miền còn kéo dài.</desc>
 <g font-family="DejaVu Sans, sans-serif">
 <rect x="1" y="1" width="830" height="192" rx="14" fill="#FFFCF7" stroke="#AAB2BC"/>
 <text x="416" y="34" text-anchor="middle" font-size="23" font-weight="700" fill="#17212B">Miền đang xét: mọi số nguyên q</text>

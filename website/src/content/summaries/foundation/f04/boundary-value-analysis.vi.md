@@ -8,39 +8,43 @@ locale: "vi"
 version: 1
 ---
 
-**Boundary Value Analysis** (BVA, chọn giá trị ở mép và sát mép nơi quy tắc đổi cách xử lý) dùng cho các vùng có thứ tự và liền trong thứ tự xét. Trong B01, miền là **mọi số nguyên q**: q ≤ 0 bị từ chối, 1 ≤ q ≤ 10 được chấp nhận, q ≥ 11 bị từ chối. Mép dưới nằm giữa 0 và 1; mép trên nằm giữa 10 và 11. Mỗi số ở hai phía là giá trị biên của vùng tương ứng; các số ngoài đoạn trục minh họa vẫn thuộc miền.
+**Boundary Value Analysis** (BVA, chọn các giá trị tại và ngay cạnh ranh giới nơi hệ thống đổi cách xử lý) dùng cho các vùng có thứ tự và liền nhau. Nếu hai giá trị ở cùng một vùng, mọi giá trị của miền nằm giữa chúng cũng phải thuộc vùng đó.
 
-**Equivalence Partitioning** (EP, chọn giá trị đại diện cho vùng cùng cách xử lý) có thể dùng 5 cho vùng chấp nhận. BVA nhắm vào chỗ đổi như 10/11. Nhóm phương thức giao nhận không có láng giềng chỉ vì được gắn mã số.
+Quy tắc số lượng B01 xét **mọi số nguyên q**: từ chối q ≤ 0; chấp nhận 1 ≤ q ≤ 10; từ chối q ≥ 11. Biên dưới nằm giữa 0 và 1; biên trên nằm giữa 10 và 11. Mỗi cặp gồm hai giá trị biên, mỗi số thuộc một vùng. Ranh giới không phải một giá trị đầu vào bổ sung, và miền số nguyên không dừng ở hai đầu hình minh họa.
 
-“Kề” là giá trị gần nhất **mà miền cho phép**. Trong ví dụ riêng có lưới bước 0,1, quanh mép trên 2,4 và 2,5 được chấp nhận, 2,6 và 2,7 bị từ chối. 2-value dùng 2,5/2,6; 3-value bổ sung 2,4 và 2,7. Nếu chưa biết độ phân giải, hãy hỏi; nếu miền có đầu mút thật, đừng lấy điểm kề ngoài miền.
+**Equivalence Partitioning** (EP, chia dữ liệu thành các nhóm dự kiến có cùng cách xử lý, rồi chọn giá trị thử đại diện) có thể dùng 5 cho vùng chấp nhận. BVA kiểm thử ngay nơi quy tắc đổi cách xử lý, như cặp 10 và 11. Gắn mã số cho các phương thức giao nhận không tạo ra thứ tự để áp dụng BVA.
 
-## Lập tập điểm cần kiểm thử
+**Giá trị liền kề** phụ thuộc vào bước dữ liệu của miền. Nếu đầu vào chỉ nhận các bội của 0,1, thì 2,5 và 2,6 nằm liền nhau. Trong ví dụ riêng này, 2,4 và 2,5 được chấp nhận, 2,6 và 2,7 bị từ chối. 2-value dùng cặp 2,5 và 2,6; 3-value thêm 2,4 và 2,7. Nếu chưa biết bước dữ liệu, hãy hỏi trước khi chọn. Nếu không còn giá trị liền kề về một phía của miền, đừng lấy giá trị ngoài miền.
 
-- **2-value BVA** (lấy giá trị biên và điểm kề gần nhất ở vùng bên kia mép): xét 10 và 11 thì hai hướng cho cùng cặp {10, 11}.
-- **3-value BVA** (lấy mỗi giá trị biên và hai điểm kề trước/sau nếu có): quanh 10 được {9, 10, 11}; quanh 11 được {10, 11, 12}. Gộp hai nhóm, đếm 10 và 11 mỗi số một lần.
+## Chọn giá trị cần kiểm thử
 
-| Phạm vi B01  | Tập 2-value  | Tập 3-value                |
-| ------------ | ------------ | -------------------------- |
-| Chỉ mép trên | 10, 11       | 9, 10, 11, 12              |
-| Chỉ mép dưới | 0, 1         | −1, 0, 1, 2                |
-| Cả hai mép   | 0, 1, 10, 11 | −1, 0, 1, 2, 9, 10, 11, 12 |
+- **2-value BVA**: lấy mỗi giá trị biên và giá trị liền kề bên kia ranh giới. Xét từ 10 hoặc từ 11 đều thu được cặp {10, 11}.
+- **3-value BVA**: với mỗi giá trị biên, lấy chính nó và giá trị liền trước, liền sau nếu có. Quanh 10 được {9, 10, 11}; quanh 11 được {10, 11, 12}. Gộp hai nhóm và chỉ đếm mỗi số một lần.
 
-B01 chấp nhận 1, 2, 9, 10; từ chối −1, 0, 11, 12. Khi chuyển sang **Test Case** (mô tả cách thử, gồm dữ liệu và kết quả mong đợi), chẳng hạn gửi q = 10 trong một lần và mong đợi chấp nhận; gửi q = 11 trong lần khác và mong đợi từ chối. Kết quả thực tế chưa có.
+| Phạm vi B01   | Tập 2-value  | Tập 3-value                |
+| ------------- | ------------ | -------------------------- |
+| Chỉ biên trên | 10, 11       | 9, 10, 11, 12              |
+| Chỉ biên dưới | 0, 1         | −1, 0, 1, 2                |
+| Cả hai biên   | 0, 1, 10, 11 | −1, 0, 1, 2, 9, 10, 11, 12 |
 
-**Ví dụ riêng:** miền mọi số nguyên, chấp nhận 18 đến 60 kể cả hai đầu. Cả hai mép, 2-value cần {17, 18, 60, 61}; 3-value cần {16, 17, 18, 19, 59, 60, 61, 62}. Theo quy tắc, 18, 19, 59, 60 được chấp nhận; 16, 17, 61, 62 bị từ chối.
+B01 chấp nhận 1, 2, 9 và 10; từ chối −1, 0, 11 và 12. Để viết **Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi), bạn có thể gửi q = 10 trong một lần và mong đợi hệ thống chấp nhận; gửi q = 11 trong lần khác và mong đợi hệ thống từ chối. Đây là thiết kế test, chưa có kết quả thực tế.
 
-## Báo độ bao phủ theo phương pháp và phạm vi
+**Ví dụ khác:** miền gồm mọi số nguyên, nhưng quy tắc chỉ chấp nhận từ 18 đến 60, kể cả hai đầu. Xét cả hai biên, 2-value cần {17, 18, 60, 61}; 3-value cần {16, 17, 18, 19, 59, 60, 61, 62}. Theo quy tắc, 18, 19, 59 và 60 được chấp nhận; 16, 17, 61 và 62 bị từ chối.
 
-**Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục theo tiêu chí đang xét) theo BVA là số giá trị khác nhau trong tập cần có đã thực sự được kiểm thử, chia cho kích thước tập đó. Khi mới thiết kế, đếm số giá trị **khác nhau đã chọn trong tập cần có** để dự kiến độ bao phủ. Với bộ {10, 11} trong B01, các tỷ lệ dưới đây đều là tỷ lệ dự kiến:
+## Tính Test Coverage theo phương pháp và phạm vi
 
-| Phạm vi B01  | 2-value — theo thiết kế | 3-value — theo thiết kế       |
-| ------------ | ----------------------- | ----------------------------- |
-| Chỉ mép trên | 2/2; không thiếu        | 2/4; thiếu 9, 12              |
-| Cả hai mép   | 2/4; thiếu 0, 1         | 2/8; thiếu −1, 0, 1, 2, 9, 12 |
+**Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) theo BVA chỉ đếm các giá trị khác nhau trong tập mà phương pháp và phạm vi yêu cầu. Mẫu số là tổng số giá trị trong tập đó. Để tính tỷ lệ dự kiến, tử số là số giá trị trong tập mà bạn đã chọn. Để tính tỷ lệ thực tế, tử số là số giá trị trong tập mà bằng chứng cho thấy đã thực sự được kiểm thử. Kết quả đúng hay sai là thông tin riêng.
 
-Thêm 5 không tăng các tỷ lệ này. Hai tỷ lệ 2/4 có cùng số nhưng khác các điểm còn thiếu. Muốn tính độ bao phủ thực tế, cần bằng chứng chạy test xác định những điểm nào trong tập cần có đã thực sự được kiểm thử; test đúng hay sai là thông tin riêng.
+Với bộ {10, 11} trong B01, các tỷ lệ dưới đây đều là **Test Coverage dự kiến**:
 
-**Vì sao thử thêm 9?** Chỉ xét đoạn 9 đến 12. B01 mong đợi chấp nhận 9 và 10, từ chối 11 và 12. Nếu cách xử lý giả định chỉ chấp nhận q = 10, nó vẫn cho kết quả giống B01 ở 10, 11 và 12, nhưng từ chối 9. Thử 9 mới giúp phân biệt trong ví dụ này. 12 vẫn là một điểm cần có theo 3-value ở mép trên, dù không phân biệt được hai cách xử lý giả định. Đây không phải lỗi đã quan sát; đủ giá trị theo BVA không bảo đảm phát hiện mọi lỗi.
+| Phạm vi B01   | 2-value: tỷ lệ và giá trị thiếu | 3-value: tỷ lệ và giá trị thiếu |
+| ------------- | ------------------------------- | ------------------------------- |
+| Chỉ biên trên | 2/2; không thiếu                | 2/4; thiếu 9, 12                |
+| Cả hai biên   | 2/4; thiếu 0, 1                 | 2/8; thiếu −1, 0, 1, 2, 9, 12   |
+
+Hai tỷ lệ 2/4 bằng nhau nhưng thiếu những giá trị khác nhau. Thêm 5 không làm tăng tỷ lệ nào, vì 5 không thuộc tập cần kiểm thử trong những trường hợp này.
+
+**Vì sao thử thêm 9?** Chỉ xét đoạn 9 đến 12. B01 chấp nhận 9 và 10, từ chối 11 và 12. Nếu hệ thống chỉ chấp nhận q = 10, ba số 10, 11 và 12 vẫn cho cùng kết quả như B01, nhưng 9 sẽ bị từ chối nhầm. Thử 9 giúp phân biệt hai cách xử lý trong giả thuyết này. 12 vẫn là giá trị cần kiểm thử theo 3-value ở biên trên, dù không phân biệt được hai cách. Đây không phải lỗi đã quan sát. Bao phủ đủ theo BVA không bảo đảm phát hiện mọi lỗi.
 
 ## Đọc thêm
 

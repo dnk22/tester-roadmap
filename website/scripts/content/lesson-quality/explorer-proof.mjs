@@ -211,10 +211,12 @@ export async function verifyExplorer(card, fallback, context) {
     await record("picked");
     await button("confirm");
     await record("upper-two");
+    await absence(part(root, "bva-next-missing"));
     await choose(root, "bva-criterion", "three", context.mobile);
     await record("upper-three-pending");
     await button("confirm");
     await record("upper-three");
+    assert.ok(await shown(part(root, "bva-next-missing")));
     await choose(root, "bva-scope", "both", context.mobile);
     await choose(root, "bva-criterion", "two", context.mobile);
     await record("both-two-pending");

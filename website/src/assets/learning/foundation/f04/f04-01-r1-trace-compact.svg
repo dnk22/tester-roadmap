@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="288" height="603" viewBox="0 0 288 603" role="img" aria-labelledby="figure-title figure-desc" xml:lang="vi">
 <title id="figure-title">Sơ đồ truy vết điều khoản R1</title>
-<desc id="figure-desc">R01 nối đến C-A01. R01 cùng R06 nối đến C-A02; R05 cùng R06 nối đến C-A03. R03 phân nhánh sang C-A04 và C-A05.</desc>
+<desc id="figure-desc">R01 là căn cứ cho C-A01. Đọc R01 cùng R06 để xác định C-A02; đọc R05 cùng R06 để xác định C-A03. R03 nêu hai điều cần quan sát riêng: C-A04 và C-A05.</desc>
 <defs>
 <marker id="forward" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#465465"/></marker>
 <marker id="return" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#9b2f00"/></marker>

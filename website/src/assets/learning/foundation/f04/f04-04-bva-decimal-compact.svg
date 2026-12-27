@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="157" viewBox="0 0 360 157" role="img" aria-labelledby="f04-04-bva-decimal-compact-title f04-04-bva-decimal-compact-desc" xml:lang="vi">
-<title id="f04-04-bva-decimal-compact-title">Một lưới đã biết bước: 0,1</title>
-<desc id="f04-04-bva-decimal-compact-desc">Ví dụ riêng, không phải B01. Các vạch 2,4 và 2,5 được chấp nhận; 2,6 và 2,7 bị từ chối. Mỗi vạch cách nhau 0,1, không có bội nào của 0,1 ở giữa 2,5 và 2,6.</desc>
+<title id="f04-04-bva-decimal-compact-title">Các giá trị liền kề cách nhau 0,1</title>
+<desc id="f04-04-bva-decimal-compact-desc">Ví dụ riêng, không phải B01. Các vạch 2,4 và 2,5 được chấp nhận; 2,6 và 2,7 bị từ chối. Hai giá trị liền nhau cách 0,1. Vì miền chỉ gồm các bội của 0,1, không có giá trị nào của miền nằm giữa 2,5 và 2,6.</desc>
 <g font-family="DejaVu Sans, sans-serif">
 <rect x="1" y="1" width="358" height="155" rx="14" fill="#FFFCF7" stroke="#AAB2BC"/>
 <text x="180" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#17212B">Miền: các bội của 0,1</text>

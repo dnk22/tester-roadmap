@@ -8,17 +8,17 @@ locale: "vi"
 version: 1
 ---
 
-**State Transition Testing** (kiểm thử hành vi dựa trên trạng thái hiện tại và sự kiện xảy ra) dùng khi cùng một sự kiện có thể cho kết quả khác nhau tùy tình trạng của đối tượng. **State** (tình trạng có ảnh hưởng đến cách xử lý) của một đơn không phải tên trang hiển thị đơn. **Event** (sự kiện có thể dẫn đến một chuyển trạng thái) chỉ đủ để đoán kết quả khi bạn biết cả trạng thái trước. **State Transition** (chuyển trạng thái được mô hình quy định) nối nguồn với đích theo sự kiện hợp lệ.
+**State Transition Testing** (kiểm thử cách hệ thống xử lý mỗi sự kiện tùy theo trạng thái hiện tại) hữu ích khi cùng một thao tác có thể cho kết quả khác nhau. **State** (tình trạng có ảnh hưởng đến cách hệ thống xử lý) của đơn hàng không phải tên trang hiển thị đơn. Để dự đoán kết quả của một **Event** (sự kiện mà hệ thống nhận và xử lý), hãy xét cả trạng thái ban đầu. **State Transition** (một bước chuyển được mô hình cho phép) nối trạng thái hiện tại với trạng thái đích khi có sự kiện phù hợp.
 
 ## B03: đọc vòng đời đơn hàng
 
-P là Chờ thanh toán, D là Đã thanh toán, C là Hoàn tất và X là Đã hủy. Đơn mới bắt đầu ở P. C và X kết thúc trong mô hình. Ba mũi tên của sơ đồ là:
+Đơn mới bắt đầu ở P · Chờ thanh toán. D là Đã thanh toán, C là Hoàn tất, X là Đã hủy. C và X là hai trạng thái kết thúc trong mô hình. Sự kiện `pay` nghĩa là thanh toán đã thành công, `cancel` là yêu cầu hủy đơn, `receive` là nhận hàng.
 
     P --pay--> D --receive--> C
     |
     +--cancel--> X
 
-Bắt đầu ở P không phải một lần chuyển. Trong bảng, hàng là trạng thái trước, cột là sự kiện. Ô hợp lệ cho biết đích; những ô còn lại đều bị từ chối và không đổi trạng thái.
+Trạng thái bắt đầu không phải một bước chuyển. Trong bảng, chọn hàng của trạng thái trước khi thử và cột của sự kiện. Ô hợp lệ ghi trạng thái đích; ở các ô còn lại, mô hình từ chối sự kiện và đơn không đổi trạng thái.
 
 | Trạng thái trước | pay            | cancel         | receive        |
 | ---------------- | -------------- | -------------- | -------------- |
@@ -27,31 +27,33 @@ Bắt đầu ở P không phải một lần chuyển. Trong bảng, hàng là t
 | C                | Từ chối, vẫn C | Từ chối, vẫn C | Từ chối, vẫn C |
 | X                | Từ chối, vẫn X | Từ chối, vẫn X | Từ chối, vẫn X |
 
-Trong B03, `pay` là thanh toán thành công, `cancel` là hủy đơn, `receive` là nhận hàng. Chẳng hạn, mũi tên từ P đến X điền cho ô P × cancel, không phải cả cột: cùng `cancel` ở D bị từ chối.
+Mũi tên hủy đơn từ P đến X xác định một ô: hàng P, cột `cancel`. Không suy ra cả cột `cancel` đều hợp lệ: ở hàng D, yêu cầu hủy bị từ chối.
 
-## Khi trạng thái sau giống trạng thái trước
+## Giữ nguyên trạng thái: hợp lệ hay bị từ chối?
 
-Nhãn `event [guard] / action` ghi sự kiện, **Guard** (điều kiện phải thỏa để đi theo cạnh) và **Action** (việc xảy ra khi đi theo cạnh); bỏ phần không cần. Trong bảng trạng thái, hàng là trạng thái trước; cột có thể là sự kiện kèm guard khi cần tách điều kiện; ô hợp lệ ghi trạng thái đích và action nếu có. **Self-loop** (cạnh hợp lệ quay về chính trạng thái xuất phát) khác với việc từ chối rồi giữ nguyên trạng thái.
+Nhãn `event [guard] / action` ghi sự kiện, **Guard** (điều kiện cần thỏa để đi theo mũi tên) và **Action** (việc hệ thống thực hiện khi đi theo mũi tên). Có thể bỏ phần không cần. Trong bảng, có thể đặt một cột cho mỗi trường hợp sự kiện kèm Guard; ô hợp lệ ghi trạng thái đích và Action nếu có.
 
-Ví dụ riêng: bản nháp ở Đang sửa; Xem trước **[có nội dung] / hiện bản xem trước** là một cạnh quay về Đang sửa. Nếu chưa có nội dung, Xem trước bị từ chối, không hiện bản xem trước và vẫn Đang sửa. Nếu chỉ thử lúc trống thì có 1/1 trạng thái, 0/1 cạnh hợp lệ và 1/2 ô sự kiện có xét guard. Mô hình bản nháp không tính vào B03.
+Ví dụ riêng: bản nháp ở “Đang sửa”. Nếu có nội dung thì khi người dùng yêu cầu xem trước, hệ thống hiện bản xem trước và bản nháp vẫn ở “Đang sửa”. Mô hình có **Self-loop** (một mũi tên hợp lệ quay về chính trạng thái xuất phát). Nếu bản nháp trống, yêu cầu bị từ chối, không hiện bản xem trước và trạng thái cũng không đổi. Chỉ nhìn trạng thái sau không thể phân biệt hai trường hợp.
+
+Nếu chỉ thử bản nháp trống, kết quả là 1/1 trạng thái, 0/1 cạnh hợp lệ và 1/2 trường hợp của sự kiện có xét Guard. Các mục trong ví dụ bản nháp không tính vào B03.
 
 ## Lập Test Case và kiểm từng bước
 
-**Test Case** (mô tả cách kiểm một tình huống, gồm các bước và kết quả mong đợi) cần nêu trạng thái trước, sự kiện, **Expected Result** (kết quả mong đợi) và việc cần đối chiếu sau mỗi sự kiện.
+**Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu, thao tác và kết quả mong đợi) cần nêu **Precondition** (điều kiện cần chuẩn bị trước khi chạy test), như trạng thái đơn lúc bắt đầu. Đặt **Expected Result** (kết quả mong đợi để đối chiếu khi chạy) cho từng sự kiện, gồm cách hệ thống xử lý và trạng thái sau.
 
-- **S-A**: đơn mới P. `pay` được chấp nhận và đến D. Từ D, `receive` được chấp nhận và đến C.
-- **S-B**: đơn mới P. `cancel` được chấp nhận và đến X. Không dùng đơn đã ở C của S-A.
-- **S-N**: đơn mới P. `pay` được chấp nhận và đến D. Sau khi xác nhận D, thử `cancel`: bị từ chối và vẫn ở D.
+- **S-A:** Đơn mới ở P. Thử `pay`: chấp nhận, đến D. Từ D thử `receive`: chấp nhận, đến C.
+- **S-B:** Dùng đơn mới ở P, không dùng đơn ở C của S-A. Thử `cancel`: chấp nhận, đến X.
+- **S-N:** Đơn mới ở P. Thử `pay`: chấp nhận, đến D. Xác nhận đã ở D rồi thử `cancel`: từ chối, vẫn ở D.
 
-Bắt đầu case mới là chuẩn bị, không phải một lần chuyển và không tự cộng trạng thái đã thử. Nên tách mỗi lượt thử không hợp lệ vào một case riêng khi có thể để tránh bước trước làm lệch trạng thái và che lỗi ở bước sau. Nếu case được chuẩn bị sẵn ở D, đừng tính cạnh từ P đến D như một bước đã thử trong case đó.
+Chuẩn bị đơn mới không phải một lần chuyển và chưa tính thêm trạng thái đã thử. Nếu có thể, chỉ thử một cặp không hợp lệ trong mỗi Test Case. Một lượt bị xử lý sai có thể làm đổi trạng thái, khiến lượt sau không còn kiểm tình huống dự định. Nếu chuẩn bị sẵn đơn ở D, không tính bước từ P đến D như thể đã thử.
 
-## Tính theo đúng tập mục đã thử
+## Tính Test Coverage theo ba tiêu chí
 
-**Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) đếm các mục **khác nhau**, không đếm số lần lặp. P chỉ được tính khi nó xuất hiện trong bước đã thử, không phải vì đang hiển thị.
+**Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) ở đây là số mục **khác nhau** đã thử chia cho tổng số mục trong mô hình. P chỉ được tính khi có trong một bước đã thử, không phải vì đang hiển thị.
 
-- **All States Coverage**: tỷ lệ trạng thái có trong bước đã thử (cả nguồn và đích). B03 có **4** trạng thái.
-- **Valid Transitions Coverage (0-switch)**: tỷ lệ từng cạnh hợp lệ đã đi qua. B03 có **3** cạnh.
-- **All Transitions Coverage**: tỷ lệ mọi ô trạng thái × sự kiện đã thử, kể cả ô bị từ chối. B03 có **12** ô: 3 hợp lệ và 9 không hợp lệ.
+- **All States Coverage** (tỷ lệ trạng thái có trong các bước đã thử): tính cả trạng thái trước và sau. B03 có **4** trạng thái.
+- **Valid Transitions Coverage (0-switch)** (tỷ lệ cạnh hợp lệ đã đi qua): chỉ tính các bước chuyển hợp lệ. B03 có **3** cạnh.
+- **All Transitions Coverage** (tỷ lệ cặp trạng thái và sự kiện đã thử, kể cả sự kiện bị từ chối): B03 có **12** ô, gồm 3 hợp lệ và 9 không hợp lệ.
 
 | Phạm vi trong mô hình | Trạng thái | Cạnh hợp lệ | Tất cả ô |
 | --------------------- | ---------: | ----------: | -------: |
@@ -61,8 +63,8 @@ Bắt đầu case mới là chuẩn bị, không phải một lần chuyển và
 | Chỉ S-N               |        2/4 |         1/3 |     2/12 |
 | S-A, S-B và S-N       |        4/4 |         3/3 |     4/12 |
 
-Sau S-A và S-B, mọi trạng thái và cạnh hợp lệ của B03 đã được đi qua, nhưng mới thử ba ô trong bảng. S-N thêm ô D × cancel, không thêm cạnh hợp lệ. P × pay xuất hiện ở cả S-A lẫn S-N, nên chỉ tính một lần khi gộp.
+S-A và S-B đi qua đủ bốn trạng thái và ba cạnh hợp lệ, nhưng chưa thử ô bị từ chối. S-N thử lại `pay` ở P (không đếm lần hai) và bổ sung `cancel` ở D (không thêm cạnh hợp lệ).
 
-Trong B03, nếu mỗi case bắt đầu ở P, đi đủ bốn trạng thái cần cả ba cạnh hợp lệ vì mỗi đích D, C và X chỉ có một cạnh hợp lệ đi vào. Thử đủ mọi ô B03 cũng bao phủ đủ cạnh hợp lệ và trạng thái. Ở mô hình khác, hai trạng thái đã được đi qua vẫn có thể có một cạnh nối chưa được thử; không áp quan hệ bao hàm của B03 cho mọi mô hình. Đủ từng cạnh chưa chứng minh mọi thứ tự sự kiện, mọi dữ liệu hay phần mềm thật đã được kiểm.
+Khi mỗi Test Case bắt đầu ở P, để đến đủ D, C và X phải đi qua cả ba cạnh hợp lệ của B03 vì mỗi đích chỉ có một cạnh dẫn vào. Thử đủ 12 ô B03 cũng bao phủ cả cạnh hợp lệ và trạng thái. Với mô hình khác, bạn có thể đi qua hai trạng thái mà chưa thử cạnh nối trực tiếp giữa chúng. Đủ từng cạnh không có nghĩa đã thử mọi thứ tự sự kiện hay mọi dữ liệu. Các số liệu trên chỉ phản ánh mô hình, không phải kết quả đo trên phần mềm thật.
 
 **Đọc thêm:** [ISTQB CTFL v4.0.1, mục 4.2.4: State Transition Testing](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41).

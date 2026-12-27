@@ -588,6 +588,10 @@ export async function verifyStateTransition(card, fallback, context) {
   await record("case-a");
   await button("new-case");
   await record("new-a");
+  assert.match(
+    await text(part(root, "status")),
+    /nhật ký hiện tại trống.*Test Coverage của cả bộ vẫn giữ nguyên/u,
+  );
   await complete("cancel", "yes", "X");
   await record("case-b");
   await button("new-case");
@@ -610,6 +614,10 @@ export async function verifyStateTransition(card, fallback, context) {
       ),
     );
   await record("reset");
+  assert.match(
+    await text(part(root, "status")),
+    /Đã xóa nhật ký hiện tại.*chế độ quay về Một Test Case/u,
+  );
   return {
     observed: {
       checkpoints: steps.complete(),

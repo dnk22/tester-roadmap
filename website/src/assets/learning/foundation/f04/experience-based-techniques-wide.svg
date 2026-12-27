@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="864" height="540" viewBox="0 0 864 540" role="img" aria-labelledby="vis08-title vis08-desc" font-family="Be Vietnam Pro, DejaVu Sans, sans-serif">
-<title id="vis08-title">Ba cách chọn phép kiểm</title>
-<desc id="vis08-desc">Error Guessing đi từ một kiểu lỗi từng gặp tới giả thuyết và phép kiểm tập trung. Exploratory Testing chọn việc cần tìm hiểu, nghĩ test, chạy và đánh giá; kết quả dẫn bạn quay lại tìm hiểu hoặc nghĩ cách kiểm khác, rồi ghi điều đã biết và chưa biết để trao đổi. Checklist-based Testing kiểm các điểm đã nêu, giữ bằng chứng và cập nhật danh sách. Cả ba cần căn cứ đánh giá.</desc>
+<title id="vis08-title">Ba cách chọn điều cần kiểm</title>
+<desc id="vis08-desc">Với Error Guessing, một kiểu lỗi từng gặp giúp bạn nêu giả thuyết và chọn cách kiểm phù hợp. Với Exploratory Testing, bạn tìm hiểu, nghĩ cách kiểm, chạy test và dùng kết quả để chọn bước tiếp theo; ghi lại cả phần chưa kiểm. Với Checklist-based Testing, bạn kiểm từng điểm trong danh sách, lưu bằng chứng và cập nhật danh sách. Cả ba đều cần căn cứ đánh giá.</desc>
 <defs><marker id="neutral" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#596579"/></marker><marker id="accent" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#9B2F00"/></marker></defs>
 <rect x="0" y="0" width="864" height="540" rx="12" fill="#F8FAFC" stroke="none"/>
-<text x="34" y="34" font-size="14" font-weight="650" text-anchor="start" fill="#374151" data-budget="226"><tspan x="34" dy="0">Điều dẫn bạn tới phép kiểm</tspan></text>
+<text x="34" y="34" font-size="14" font-weight="650" text-anchor="start" fill="#374151" data-budget="226"><tspan x="34" dy="0">Bạn bắt đầu từ đâu?</tspan></text>
 <text x="275" y="34" font-size="14" font-weight="650" text-anchor="start" fill="#374151" data-budget="318"><tspan x="275" dy="0">Bạn làm gì</tspan></text>
-<text x="618" y="34" font-size="14" font-weight="650" text-anchor="start" fill="#374151" data-budget="214"><tspan x="618" dy="0">Điều mang sang bước sau</tspan></text>
+<text x="618" y="34" font-size="14" font-weight="650" text-anchor="start" fill="#374151" data-budget="214"><tspan x="618" dy="0">Bạn có gì để làm tiếp?</tspan></text>
 <rect x="14" y="50" width="836" height="111" rx="10" fill="#FFFFFF" stroke="#C8D0DA"/>
 <text x="34" y="77" font-size="17" font-weight="700" text-anchor="start" fill="#782905" data-budget="275"><tspan x="34" dy="0">Error Guessing</tspan></text>
 <text x="34" y="113" font-size="16" font-weight="500" text-anchor="start" fill="#111827" data-budget="176"><tspan x="34" dy="0">Từng thấy phí cũ</tspan><tspan x="34" dy="22">sau khi sửa giỏ</tspan></text>
 <path d="M220 121 H247" fill="none" stroke="#596579" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#neutral)"/>
 <path d="M590 121 H611" fill="none" stroke="#596579" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#neutral)"/>
-<text x="261" y="113" font-size="17" font-weight="500" text-anchor="start" fill="#111827" data-budget="298"><tspan x="261" dy="0">Nêu giả thuyết, chọn</tspan><tspan x="261" dy="22">phép kiểm tập trung</tspan></text>
+<text x="261" y="113" font-size="17" font-weight="500" text-anchor="start" fill="#111827" data-budget="298"><tspan x="261" dy="0">Nêu giả thuyết, chọn</tspan><tspan x="261" dy="22">cách kiểm phù hợp</tspan></text>
 <text x="618" y="113" font-size="16" font-weight="500" text-anchor="start" fill="#111827" data-budget="217"><tspan x="618" dy="0">Một cách kiểm</tspan><tspan x="618" dy="22">có lý do</tspan></text>
 <rect x="14" y="172" width="836" height="186" rx="10" fill="#FFFFFF" stroke="#C8D0DA"/>
 <text x="34" y="199" font-size="17" font-weight="700" text-anchor="start" fill="#782905" data-budget="275"><tspan x="34" dy="0">Exploratory Testing</tspan></text>
@@ -39,7 +39,7 @@
 <path d="M486 259 H494" fill="none" stroke="#596579" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#neutral)"/>
 <path d="M540 283 V309 H281 V284" fill="none" stroke="#9B2F00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#accent)"/>
 <path d="M368 309 V284" fill="none" stroke="#9B2F00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#accent)"/>
-<text x="409" y="335" font-size="15" font-weight="700" text-anchor="middle" fill="#782905" data-budget="345"><tspan x="409" dy="0">Điều vừa thấy dẫn bạn quay lại</tspan></text>
+<text x="409" y="335" font-size="15" font-weight="700" text-anchor="middle" fill="#782905" data-budget="345"><tspan x="409" dy="0">Kết quả giúp bạn chọn bước tiếp</tspan></text>
 <rect x="14" y="489" width="836" height="37" rx="8" fill="#FFF4EB" stroke="#EDBA9F"/>
 <text x="432" y="513" font-size="16" font-weight="700" text-anchor="middle" fill="#782905" data-budget="800"><tspan x="432" dy="0">Cả ba đều cần căn cứ đánh giá kết quả</tspan></text>
 </svg>
