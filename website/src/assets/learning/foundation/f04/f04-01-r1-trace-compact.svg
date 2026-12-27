@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="603" viewBox="0 0 288 603" role="img" aria-labelledby="figure-title figure-desc" xml:lang="vi">
+<title id="figure-title">Sơ đồ truy vết điều khoản R1</title>
+<desc id="figure-desc">R01 là căn cứ cho C-A01. Đọc R01 cùng R06 để xác định C-A02; đọc R05 cùng R06 để xác định C-A03. R03 nêu hai điều cần quan sát riêng: C-A04 và C-A05.</desc>
+<defs>
+<marker id="forward" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#465465"/></marker>
+<marker id="return" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#9b2f00"/></marker>
+</defs>
+<rect x="1" y="1" width="286" height="601" rx="13" fill="#fbf7f0" stroke="#9b8370" stroke-width="2"/>
+<g font-family="Noto Sans, DejaVu Sans, sans-serif">
+<text x="14" y="30" font-size="18" font-weight="700" text-anchor="start" fill="#18222d">Điều khoản R1</text>
+
+<rect x="9" y="48" width="84" height="78" rx="8" fill="#ffffff" stroke="#a7927f" stroke-width="1.5"/>
+<text x="51" y="68" font-size="14" font-weight="700" text-anchor="middle" fill="#772500">R01</text>
+<text x="51" y="87" font-size="12.5" font-weight="500" text-anchor="middle" fill="#18222d">Đăng nhập</text>
+<text x="51" y="103" font-size="12.5" font-weight="500" text-anchor="middle" fill="#18222d">hợp lệ</text>
+
+<rect x="102" y="48" width="84" height="78" rx="8" fill="#ffffff" stroke="#a7927f" stroke-width="1.5"/>
+<text x="144" y="68" font-size="14" font-weight="700" text-anchor="middle" fill="#772500">R06</text>
+<text x="144" y="87" font-size="12.5" font-weight="500" text-anchor="middle" fill="#18222d">Điều kiện</text>
+<text x="144" y="103" font-size="12.5" font-weight="500" text-anchor="middle" fill="#18222d">vào Tổng</text>
+<text x="144" y="119" font-size="12.5" font-weight="500" text-anchor="middle" fill="#18222d">quan</text>
+
+<rect x="195" y="48" width="84" height="78" rx="8" fill="#ffffff" stroke="#a7927f" stroke-width="1.5"/>
+<text x="237" y="68" font-size="14" font-weight="700" text-anchor="middle" fill="#772500">R05</text>
+<text x="237" y="87" font-size="12.5" font-weight="500" text-anchor="middle" fill="#18222d">Tài khoản</text>
+<text x="237" y="103" font-size="12.5" font-weight="500" text-anchor="middle" fill="#18222d">bị khóa</text>
+
+<path d="M51 126V258" fill="none" stroke="#465465" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+
+<path d="M51 144C51 160 123 148 123 174" fill="none" stroke="#465465" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+<circle cx="51" cy="144" r="3.6" fill="#465465"/>
+
+<path d="M144 126V174" fill="none" stroke="#465465" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+
+<path d="M144 144C144 159 216 148 216 174" fill="none" stroke="#465465" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+<circle cx="144" cy="144" r="3.6" fill="#465465"/>
+
+<path d="M237 126V174" fill="none" stroke="#465465" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+
+<rect x="105" y="177" width="78" height="48" rx="9" fill="#fff4e7" stroke="#9b2f00" stroke-width="1.5"/>
+<text x="144" y="196" font-size="13" font-weight="700" text-anchor="middle" fill="#772500">Đọc cùng</text>
+<text x="144" y="214" font-size="13" font-weight="700" text-anchor="middle" fill="#772500">nhau</text>
+
+<rect x="198" y="177" width="78" height="48" rx="9" fill="#fff4e7" stroke="#9b2f00" stroke-width="1.5"/>
+<text x="237" y="196" font-size="13" font-weight="700" text-anchor="middle" fill="#772500">Đọc cùng</text>
+<text x="237" y="214" font-size="13" font-weight="700" text-anchor="middle" fill="#772500">nhau</text>
+
+<path d="M144 225V258" fill="none" stroke="#465465" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M237 225V258" fill="none" stroke="#465465" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+
+<rect x="9" y="261" width="84" height="82" rx="8" fill="#fffdf9" stroke="#a7927f" stroke-width="1.5"/>
+<text x="51" y="281" font-size="14" font-weight="700" text-anchor="middle" fill="#772500">C-A01</text>
+<text x="51" y="300" font-size="12.5" font-weight="600" text-anchor="middle" fill="#18222d">Đăng nhập</text>
+<text x="51" y="316" font-size="12.5" font-weight="600" text-anchor="middle" fill="#18222d">được</text>
+
+<rect x="102" y="261" width="84" height="82" rx="8" fill="#fffdf9" stroke="#a7927f" stroke-width="1.5"/>
+<text x="144" y="281" font-size="14" font-weight="700" text-anchor="middle" fill="#772500">C-A02</text>
+<text x="144" y="300" font-size="12.5" font-weight="600" text-anchor="middle" fill="#18222d">Vào Tổng</text>
+<text x="144" y="316" font-size="12.5" font-weight="600" text-anchor="middle" fill="#18222d">quan</text>
+
+<rect x="195" y="261" width="84" height="82" rx="8" fill="#fffdf9" stroke="#a7927f" stroke-width="1.5"/>
+<text x="237" y="281" font-size="14" font-weight="700" text-anchor="middle" fill="#772500">C-A03</text>
+<text x="237" y="300" font-size="12.5" font-weight="600" text-anchor="middle" fill="#18222d">Không</text>
+<text x="237" y="316" font-size="12.5" font-weight="600" text-anchor="middle" fill="#18222d">được</text>
+<text x="237" y="332" font-size="12.5" font-weight="600" text-anchor="middle" fill="#18222d">truy cập</text>
+
+<text x="144" y="367" font-size="15" font-weight="700" text-anchor="middle" fill="#18222d">Điều cần kiểm tra</text>
+
+<path d="M14 387H274" stroke="#b7a490" stroke-width="1.5"/>
+<rect x="90" y="407" width="108" height="62" rx="8" fill="#ffffff" stroke="#a7927f" stroke-width="1.5"/>
+<text x="144" y="427" font-size="14" font-weight="700" text-anchor="middle" fill="#772500">R03</text>
+<text x="144" y="446" font-size="12.5" font-weight="500" text-anchor="middle" fill="#18222d">Thiếu email</text>
+
+<path d="M144 469V492Q144 500 136 500H79Q72 500 72 507V519" fill="none" stroke="#465465" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+
+<path d="M144 469V492Q144 500 152 500H209Q216 500 216 507V519" fill="none" stroke="#465465" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+<circle cx="144" cy="491" r="3.6" fill="#465465"/>
+
+<rect x="9" y="522" width="126" height="64" rx="8" fill="#fffdf9" stroke="#a7927f" stroke-width="1.5"/>
+<text x="72" y="542" font-size="14" font-weight="700" text-anchor="middle" fill="#772500">C-A04</text>
+<text x="72" y="561" font-size="12.5" font-weight="600" text-anchor="middle" fill="#18222d">Biểu mẫu vẫn mở</text>
+
+<rect x="153" y="522" width="126" height="64" rx="8" fill="#fffdf9" stroke="#a7927f" stroke-width="1.5"/>
+<text x="216" y="542" font-size="14" font-weight="700" text-anchor="middle" fill="#772500">C-A05</text>
+<text x="216" y="561" font-size="12.5" font-weight="600" text-anchor="middle" fill="#18222d">“Nhập email”</text>
+<text x="216" y="577" font-size="12.5" font-weight="600" text-anchor="middle" fill="#18222d">dưới ô email</text>
+</g>
+</svg>

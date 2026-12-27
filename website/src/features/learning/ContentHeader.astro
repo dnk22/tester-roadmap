@@ -9,7 +9,7 @@ import {
 } from "@lucide/astro";
 import { t } from "../../i18n/messages.ts";
 import type { Locale } from "../../i18n/locales.ts";
-import { childCount, difficultyKeys } from "./learningMetadata.ts";
+import { overviewCount, difficultyKeys } from "./learningMetadata.ts";
 import "./contentHeader.css";
 
 interface Props {
@@ -21,7 +21,12 @@ interface Props {
   difficulty?: "beginner" | "intermediate" | "advanced";
   estimatedMinutes?: number;
   metadataLabel: string;
-  overview?: { kind: "domain" | "module"; count: number; subtitle?: string };
+  overview?: {
+    kind: "domain" | "module";
+    count: number;
+    draftLessonCount?: number;
+    subtitle?: string;
+  };
 }
 const {
   locale,
@@ -92,7 +97,12 @@ const DifficultyIcon = difficultyIcons[difficulty ?? "beginner"];
             </dt>
             <dd>
               <BookOpen size={15} aria-hidden="true" />
-              {childCount(overview.kind, overview.count, locale)}
+              {overviewCount(
+                overview.kind,
+                overview.count,
+                overview.draftLessonCount,
+                locale,
+              )}
             </dd>
           </div>
         )}

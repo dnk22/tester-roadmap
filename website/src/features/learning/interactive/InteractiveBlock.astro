@@ -1,5 +1,5 @@
 ---
-import Card from "../../../components/ui/Card.astro";
+import InteractiveFrame from "./InteractiveFrame.astro";
 import type { Locale } from "../../../i18n/locales.ts";
 import {
   admitInteractiveBlock,
@@ -9,7 +9,6 @@ import ArtifactInspector from "./artifact-inspector/ArtifactInspector.tsx";
 import ScenarioChoice from "./scenario-choice/ScenarioChoice.tsx";
 import RangeSimulator from "./range-simulator/RangeSimulator.tsx";
 import StepFlow from "./step-flow/StepFlow.tsx";
-import "./interactive.css";
 
 interface Props {
   definition: InteractiveDefinition;
@@ -18,11 +17,23 @@ interface Props {
 const { definition, locale } = Astro.props;
 const ids = (Astro.locals.learningInteractiveIds ??= new Set<string>());
 const block = admitInteractiveBlock(definition, ids, Astro.url.pathname);
+if (
+  block.engineKey !== "step-flow" &&
+  block.engineKey !== "scenario-choice" &&
+  block.engineKey !== "artifact-inspector" &&
+  block.engineKey !== "range-simulator"
+) {
+  throw new Error(
+    "This interactive block requires F04InteractiveBlock: " + block.engineKey,
+  );
+}
 const headingId = "learning-interaction-" + block.id;
+function unreachable(unknownBlock: never): never {
+  throw new Error("Unregistered interactive block: " + unknownBlock);
+}
 ---
 
-<Card class="learning-interactive" lang={locale} aria-labelledby={headingId}>
-  <h3 id={headingId}>{block.config.title}</h3>
+<InteractiveFrame {block} {headingId} {locale}>
   {block.engineKey === "step-flow" ? (
     <StepFlow client:visible steps={block.config.steps} {locale} />
   ) : block.engineKey === "scenario-choice" ? (
@@ -39,7 +50,7 @@ const headingId = "learning-interaction-" + block.id;
       config={block.config}
       {locale}
     />
-  ) : (
+  ) : block.engineKey === "range-simulator" ? (
     <RangeSimulator
       client:visible
       capacityGiB={block.config.capacityGiB}
@@ -47,5 +58,7 @@ const headingId = "learning-interaction-" + block.id;
       initialDemandGiB={block.config.initialDemandGiB}
       {locale}
     />
+  ) : (
+    unreachable(block)
   )}
-</Card>
+</InteractiveFrame>

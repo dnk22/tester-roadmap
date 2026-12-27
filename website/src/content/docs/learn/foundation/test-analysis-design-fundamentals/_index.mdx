@@ -1,0 +1,49 @@
+---
+kind: "module"
+id: "foundation-f04"
+slug: "test-analysis-design-fundamentals"
+title: "Phân tích và thiết kế kiểm thử"
+description: "Từ yêu cầu đã làm rõ, chọn điều cần kiểm tra, chuẩn bị dữ liệu và kết quả mong đợi, rồi chỉ ra những phần bộ kiểm thử chưa bao phủ."
+order: 4
+status: "draft"
+locale: "vi"
+difficulty: "beginner"
+domainId: "foundation"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+Ở chương [Kiểm thử tĩnh](/learn/foundation/static-testing/), nhóm đã làm rõ hệ thống phải xử lý thế nào khi tài khoản bị khóa. Sang chương này, bạn dùng yêu cầu đó để quyết định: cần kiểm tra tình huống nào, cần chuẩn bị dữ liệu gì và dựa vào đâu để biết kết quả đúng? Bạn sẽ ghi những quyết định đó thành từng **Test Case** (bản mô tả cách kiểm thử một tình huống, gồm dữ liệu cần dùng và kết quả mong đợi). Viết nhiều Test Case chưa chắc đã giúp bạn kiểm được những điều quan trọng.
+
+Bạn sẽ dễ theo dõi hơn nếu đã học chủ đề Kiến thức IT và phần mềm (Newbie) hoặc có kiến thức tương đương. Những kiến thức đã học về hoạt động, cấp độ và loại kiểm thử, cũng như cách rà soát yêu cầu và chuẩn bị kiểm thử sớm, sẽ giúp bạn nối từng Test Case với yêu cầu làm căn cứ. Đây là phần chuẩn bị được khuyến nghị, không phải điều kiện bắt đầu. Bạn không cần biết lập trình, cài thêm công cụ hay có tài khoản để học.
+
+<LearningBlock
+  kind="objectives"
+  locale="vi"
+  id="f04-module-objectives"
+  label="Sau chương này, bạn làm được gì?"
+>
+
+1. Đọc **Test Basis** (tài liệu hoặc thông tin dùng làm căn cứ kiểm thử). Xác định từng điều cần kiểm tra và chỉ ra yêu cầu hoặc thông tin làm căn cứ cho điều đó. Ghi lại câu hỏi nếu còn thiếu dữ kiện.
+2. Chọn kỹ thuật phù hợp để viết Test Case, xác định dữ liệu và ghi kết quả mong đợi. Giải thích **Test Oracle** (căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế) mà bạn dùng.
+3. Tính và giải thích **Test Coverage** (cho biết bộ kiểm thử đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét). Nêu rõ bạn đếm loại mục nào, bao phủ được những mục nào, còn thiếu mục nào và tổng cộng có bao nhiêu mục trong phạm vi. Mỗi mục đã được bao phủ chỉ tính một lần, dù nhiều Test Case cùng kiểm mục đó. Phân biệt phần dự kiến sẽ kiểm với phần có bằng chứng đã kiểm khi chạy.
+4. Cùng nhóm làm rõ nhu cầu của người dùng và thống nhất **Acceptance Criteria** (những điều tính năng cần đáp ứng để được chấp nhận). Dựa vào đó, thiết kế cách kiểm tra trước khi lập trình.
+
+</LearningBlock>
+
+## Mười bài học nối với nhau thế nào?
+
+- **Bài 1–2:** Trở lại với yêu cầu đăng nhập. Từ những điểm nhóm đã thống nhất, bạn chọn điều cần kiểm tra và viết Test Case. Nếu yêu cầu vẫn chưa rõ ở một tình huống, hãy hỏi lại thay vì tự đoán hệ thống nên làm gì.
+- **Bài 3–6:** Dùng các kỹ thuật **Black-box** (thiết kế kiểm thử dựa vào hành vi được mô tả, không dựa vào cấu trúc bên trong). Với ví dụ cửa hàng giả định, bạn chọn giá trị đại diện cho từng nhóm và giá trị tại hoặc ngay cạnh ranh giới. Bạn cũng kiểm tra các quy tắc có nhiều điều kiện và xem cùng một thao tác có thể làm đơn đổi trạng thái hoặc bị từ chối ra sao tùy vào trạng thái hiện tại.
+- **Bài 7–8:** Bạn học thêm hai cách chọn Test Case. Các kỹ thuật **White-box** (dựa vào cấu trúc bên trong) giúp bạn lần theo một luồng xử lý minh họa để dự đoán chương trình sẽ đi qua câu lệnh và nhánh nào với dữ liệu đã chọn. Các kỹ thuật **Experience-based** (dựa vào kinh nghiệm và những kiểu lỗi từng gặp) giúp bạn chọn hướng khám phá hoặc lập danh sách điểm cần kiểm. Cả hai bổ sung cho Black-box.
+- **Bài 9–10:** Cùng xem một tính năng từ góc nhìn nghiệp vụ, phát triển và kiểm thử. Nhóm viết **User Story** (mô tả ngắn điều người dùng cần và lý do) rồi chọn cách ghi tiêu chí chấp nhận: dùng quy tắc hoặc nêu tình huống cụ thể. Với **Acceptance Test-Driven Development** (ATDD, cách làm trong đó cả nhóm thống nhất trước cách kiểm tra các tiêu chí chấp nhận để định hướng việc lập trình), bạn viết Test Case để kiểm tra tính năng có đáp ứng các tiêu chí đã thống nhất hay không.
+
+## Phạm vi của chương
+
+Test Case đã viết cho thấy bạn **định** kiểm tra gì. Nếu chạy trên mô hình minh họa, kết quả chỉ cho biết mô hình đó hoạt động ra sao. Muốn kết luận về hành vi của phần mềm thật, hãy dựa vào bằng chứng thu được khi chạy chính phần mềm đó.
+
+Chương này dựa trên các mục tiêu của Chương 4 trong ISTQB CTFL v4.0.1 và hướng dẫn thêm cách đi từ yêu cầu đến Test Case. Đây là phần học kỹ năng nền tảng, không phải kỳ thi hay chương trình cấp chứng chỉ.
+
+## Tài liệu tham khảo
+
+- [ISTQB CTFL v4.0.1, Chương 4: Test Analysis and Design (tr. 38–46)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=38)

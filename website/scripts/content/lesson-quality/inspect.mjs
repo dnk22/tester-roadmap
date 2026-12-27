@@ -1,5 +1,11 @@
 import { parse, serializeOuter } from "parse5";
 import { sha256 } from "./scope.mjs";
+import {
+  admittedPathIdentity,
+  componentKind,
+  familyDescriptors,
+  validFamily,
+} from "./f04-family-contract.mjs";
 
 const PLACEHOLDER =
   /^(?:todo|tbd|lorem ipsum|placeholder|sample image|example image|test image|decorative|icon|figure|image|diagram|screenshot|hình minh họa|ảnh minh họa|biểu tượng|sơ đồ|xem(?: đáp án| lời giải)?|đáp án|phản hồi|mở|bấm vào đây|thử|test|correct|incorrect|đúng|sai|đúng rồi|chính xác|chưa đúng|thử lại|không đúng|ok|feedback|answer|click here|learn more|open|reveal|click|show answer)$/iu;
@@ -171,10 +177,185 @@ function meaningfulDecisionChecks(checks, individualReasons) {
   );
 }
 
+function registeredFamily(node, island, kind) {
+  const card = attrs(node);
+  const family = {
+    engineKey: card["data-interactive-engine"],
+    engineVersion: card["data-interactive-version"] === "1" ? 1 : null,
+    blockId: card["data-interactive-id"],
+    variant: card["data-interactive-variant"],
+  };
+  if (!validFamily(family, kind)) return null;
+  const rootMarkers = find(
+    island,
+    (child) => "data-f04-family-root" in attrs(child),
+  );
+  if (rootMarkers.length !== 1) return null;
+  const [root] = rootMarkers;
+  const h3 = children(node).filter((child) => child.tagName === "h3");
+  const heading = "learning-interaction-" + family.blockId;
+  if (
+    root.parentNode !== island ||
+    island.parentNode !== node ||
+    attrs(root)["data-f04-family-root"] !== family.engineKey ||
+    attrs(root)["data-f04-family-id"] !== family.blockId ||
+    card["aria-labelledby"] !== heading ||
+    !["vi", "en"].includes(card.lang) ||
+    h3.length !== 1 ||
+    attrs(h3[0]).id !== heading ||
+    !useful(prose(h3[0])) ||
+    !useful(prose(root)) ||
+    skip(root) ||
+    find(root, (child) =>
+      ["button", "input", "select", "textarea"].includes(child.tagName),
+    ).length
+  )
+    return null;
+  const part = (name) =>
+    find(root, (child) => attrs(child)["data-f04-part"] === name);
+  const papers = part("paper");
+  if (papers.length !== 1 || skip(papers[0]) || !useful(prose(papers[0])))
+    return null;
+  const checks = elements(root, "details");
+  if (!checks.every(meaningfulDetails)) return null;
+  if (family.variant === "ep" || family.variant === "bva") {
+    const expected = family.variant === "ep" ? 1 : 6;
+    const values =
+      family.variant === "ep"
+        ? [-1, 0, 1, 5, 6, 10, 11, 15]
+        : Array.from({ length: 14 }, (_, i) => i - 1);
+    const lists = find(papers[0], (child) =>
+      hasClass(child, "pbe-static-values"),
+    );
+    if (
+      part("paper-check").length !== expected ||
+      part("paper-check").some(
+        (check) => check.tagName !== "details" || !meaningfulDetails(check),
+      ) ||
+      lists.length !== 1 ||
+      !["ol", "ul"].includes(lists[0].tagName) ||
+      elements(lists[0], "li")
+        .map((li) => prose(li).replaceAll("−", "-"))
+        .join(",") !== values.join(",")
+    )
+      return null;
+    if (
+      family.variant === "bva" &&
+      part("paper-check")
+        .map((check) => attrs(check)["data-tuple"])
+        .sort()
+        .join(",") !==
+        [
+          "both/three",
+          "both/two",
+          "lower/three",
+          "lower/two",
+          "upper/three",
+          "upper/two",
+        ].join(",")
+    )
+      return null;
+  } else if (family.variant === "pairs") {
+    const [matrix, ...rest] = part("pairs-table");
+    if (
+      checks.length < 1 ||
+      !matrix ||
+      rest.length ||
+      matrix.tagName !== "table" ||
+      elements(root, "table").length !== 1 ||
+      elements(papers[0], "table").includes(matrix) ||
+      elements(matrix, "caption").length !== 1 ||
+      elements(matrix, "th").filter((header) => attrs(header).scope === "row")
+        .length !== 3 ||
+      elements(matrix, "th").filter((header) => attrs(header).scope === "col")
+        .length < 2 ||
+      elements(matrix, "td").length !== 6
+    )
+      return null;
+  } else if (family.variant === "b02") {
+    const names = [
+      "paper-a-reveal",
+      "paper-b-reveal",
+      "paper-c1-reveal",
+      "paper-c2-reveal",
+    ];
+    if (
+      checks.length !== 6 ||
+      names.some(
+        (name) => part(name).length !== 1 || !checks.includes(part(name)[0]),
+      ) ||
+      part("independent-example").length !== 2 ||
+      part("independent-example").some((item) => !checks.includes(item)) ||
+      !elements(root, "table").some(meaningfulTable)
+    )
+      return null;
+  } else if (family.variant === "b03-order") {
+    const matrix = part("model-matrix");
+    const image = part("graph-image");
+    const cells =
+      matrix.length === 1
+        ? find(matrix[0], (child) => "data-b03-cell" in attrs(child))
+        : [];
+    const expected = ["P", "D", "C", "X"].flatMap((state) =>
+      ["pay", "cancel", "receive"].map((event) => state + ":" + event),
+    );
+    if (
+      matrix.length !== 1 ||
+      matrix[0].tagName !== "table" ||
+      cells.map((cell) => attrs(cell)["data-b03-cell"]).join(",") !==
+        expected.join(",") ||
+      cells.some((cell) => {
+        const key = attrs(cell)["data-b03-cell"],
+          content = prose(cell);
+        const target = { "P:pay": "D", "P:cancel": "X", "D:receive": "C" }[key];
+        return (
+          cell.tagName !== "td" ||
+          !useful(content) ||
+          (target
+            ? attrs(cell)["data-outcome"] !== "accepted" ||
+              !content.startsWith(target)
+            : attrs(cell)["data-outcome"] !== "rejected" ||
+              !/từ chối/iu.test(content) ||
+              !content.includes("vẫn " + key.split(":")[0]))
+        );
+      }) ||
+      image.length !== 1 ||
+      image[0].tagName !== "img" ||
+      !meaningfulImage(image[0]) ||
+      !elements(papers[0], "table").length
+    )
+      return null;
+  } else if (family.variant === "shipping-fee-fragment-v1") {
+    const graph = part("coverage-graph"),
+      image = part("graph-image");
+    if (
+      graph.length !== 1 ||
+      image.length !== 1 ||
+      image[0].tagName !== "img" ||
+      !meaningfulImage(image[0]) ||
+      !elements(root, "code").some((code) => useful(prose(code))) ||
+      find(root, (child) => attrs(child)["data-f04-mark"] === "active")
+        .length ||
+      find(
+        root,
+        (child) =>
+          child.tagName === "span" &&
+          ["S1", "S2", "S3"].includes(attrs(child)["data-f04-key"]),
+      )
+        .map((child) => attrs(child)["data-f04-key"])
+        .join(",") !== "S1,S2,S3"
+    )
+      return null;
+  } else return null;
+  return { engine: kind, family, root };
+}
+
 function registeredIsland(node) {
   const islands = elements(node, "astro-island");
   if (islands.length !== 1) return null;
   const [island] = islands;
+  const familyKind = componentKind(attrs(island)["component-url"]);
+  if (familyKind) return registeredFamily(node, island, familyKind);
   const engine = attrs(island)["component-url"]?.match(
     /\/(RangeSimulator|StepFlow|ScenarioChoice|ArtifactInspector)\.[^/]+\.js(?:$|\?)/u,
   )?.[1];
@@ -267,17 +448,49 @@ export function inspectLesson(html, lesson, route) {
       ...(predicate(child) ? [child] : []),
       ...all(child, predicate),
     ]);
-  const allDetails = all(body, (child) => child.tagName === "details");
+  const issues = [];
   const allIslands = all(body, (child) =>
     hasClass(child, "learning-interactive"),
   );
+  const registration = new Map(
+    allIslands.map((card) => [card, registeredIsland(card)]),
+  );
+  const allFamilyRoots = new Set(
+    [...registration.values()]
+      .filter((entry) => entry?.family)
+      .map((entry) => entry.root),
+  );
+  const qualifiedB1 = new Set(
+    [...registration.values()]
+      .filter(
+        (entry) => entry?.engine === "DecisionTableBuilder" && entry.family,
+      )
+      .map((entry) => entry.root),
+  );
+  const roots = all(body, (child) => "data-f04-family-root" in attrs(child));
+  const cards = all(body, (child) => "data-interactive-engine" in attrs(child));
+  if (
+    roots.length !== allFamilyRoots.size ||
+    roots.some((node) => !allFamilyRoots.has(node)) ||
+    cards.length !== allFamilyRoots.size ||
+    cards.some((card) => !registration.get(card)?.family)
+  ) {
+    issues.push("Malformed, foreign or ambiguous F04 family ownership.");
+  }
+  function ownedB1Descendant(node) {
+    for (let parent = node.parentNode; parent; parent = parent.parentNode)
+      if (qualifiedB1.has(parent)) return true;
+    return false;
+  }
+  const pool = (predicate) =>
+    all(body, (child) => predicate(child) && !ownedB1Descendant(child));
+  const allDetails = pool((child) => child.tagName === "details");
   const allRepresentations = Object.fromEntries(
     Object.entries(representationMatches).map(([kind, predicate]) => [
       kind,
-      all(body, predicate),
+      pool(predicate),
     ]),
   );
-  const issues = [];
   const diagnostics = [];
   const seen = new Map();
   let section = { title: "Introduction", anchor: "" };
@@ -370,11 +583,12 @@ export function inspectLesson(html, lesson, route) {
       }
     } else if (hasClass(node, "learning-interactive")) {
       closeRun();
-      const registered = registeredIsland(node);
+      const registered = registration.get(node);
       if (registered) {
         const item = {
           kind: registered.engine,
           section: section.anchor || section.title,
+          ...(registered.family ? { family: registered.family } : {}),
           ...(registered.stepIds
             ? {
                 stepIds: registered.stepIds,
@@ -431,6 +645,14 @@ export function inspectLesson(html, lesson, route) {
   }
   children(body).forEach((child) => visit(child));
   closeRun();
+  try {
+    const expectedId = admittedPathIdentity(lesson.path);
+    if (expectedId && lesson.id !== expectedId)
+      throw new Error("Admitted F04 source lesson ID mismatch.");
+    familyDescriptors(lesson.id, interactions);
+  } catch (error) {
+    issues.push("CP-QG04/10: " + error.message);
+  }
   if (!representations.length)
     issues.push(
       "CP-QG03: no supported learner-facing representation in actual lesson body.",

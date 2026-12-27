@@ -1,0 +1,442 @@
+[
+  {
+    "question": {
+      "id": "f04-02-q01",
+      "lessonId": "foundation-f04-test-design-test-cases",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn có một bảng gồm đúng một hàng với hai ô `Sáng` và `Chiều`. Đặc tả TXT-2 quy định: khi chuyển bảng đã sao chép sang văn bản thuần, hai ô liên tiếp cách nhau đúng một ký tự tab, không chèn dấu cách. Quy ước `⟨TAB⟩` tượng trưng cho một ký tự tab. Test Case nào đủ để một tester khác thực hiện và kiểm riêng quy tắc TXT-2?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sao chép bảng, chọn Chuyển sang văn bản thuần; ghi lại văn bản công cụ hiển thị."
+        },
+        {
+          "id": "b",
+          "content": "Sao chép bảng, chọn Chuyển sang văn bản thuần; kiểm `Sáng` và `Chiều` cách nhau đúng một dấu cách."
+        },
+        {
+          "id": "c",
+          "content": "Sao chép bảng, chọn Chuyển sang văn bản thuần; dùng kết quả quan sát để điền mong đợi."
+        },
+        {
+          "id": "d",
+          "content": "Sao chép bảng, chọn Chuyển sang văn bản thuần; kiểm `Sáng` và `Chiều` cách nhau đúng một ký tự tab (`⟨TAB⟩`), không có dấu cách xen giữa."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Test Case mô tả cách kiểm một tình huống để người khác có thể làm lại. Phương án này nêu rõ cách xử lý bảng có dữ liệu đã cho và kiểm đúng phần phân cách mà TXT-2 quy định: giữa `Sáng` và `Chiều` có đúng một ký tự tab, không chèn dấu cách. Quy tắc này không mô tả toàn bộ văn bản sau khi chuyển đổi. Kết quả thực tế chưa có cho đến khi tester chạy, nên không dùng nó để điền hoặc thay kết quả mong đợi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thiết kế kiểm thử và Test Case",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Từ yêu cầu đến Test Case có thể chạy"
+        }
+      ],
+      "status": "draft",
+      "version": 2,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-02-q02",
+      "lessonId": "foundation-f04-test-design-test-cases",
+      "type": "SINGLE_CHOICE",
+      "content": "Trình vẽ chỉ xuất được bản vẽ đã lưu. Nhóm thống nhất: nếu bản vẽ lưu với tên `Sơ đồ kho`, sau khi chọn Xuất, mục Tệp đã xuất phải có `Sơ đồ kho.svg`. Cách ghi nào phân biệt đúng Precondition (điều kiện cần chuẩn bị trước khi chạy Test Case), thao tác kiểm và kết quả mong đợi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Trước khi chạy: có bản vẽ đã lưu tên `Sơ đồ kho`. Thao tác: chọn Xuất. Mong đợi: danh sách có `Sơ đồ kho.svg`."
+        },
+        {
+          "id": "b",
+          "content": "Trước khi chạy: có bản vẽ chưa lưu tên `Sơ đồ kho`. Thao tác: chọn Xuất. Mong đợi: danh sách có `Sơ đồ kho.svg`."
+        },
+        {
+          "id": "c",
+          "content": "Trước khi chạy: có bản vẽ đã lưu tên `Sơ đồ kho`. Thao tác: mở Tệp đã xuất. Mong đợi: danh sách có `Sơ đồ kho.svg`."
+        },
+        {
+          "id": "d",
+          "content": "Trước khi chạy: có bản vẽ đã lưu tên `Sơ đồ kho`. Thao tác: chọn Xuất. Mong đợi: tên bản vẽ hiện trong trình vẽ."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Đã lưu là điều kiện để chạy tình huống này; Xuất là hành động kích hoạt khi kiểm; dòng `Sơ đồ kho.svg` ở Tệp đã xuất là dấu hiệu quan sát đã thống nhất. Đọc tên trong trình vẽ khác với kiểm tệp đã xuất. Chỉ mở danh sách cũng không thực hiện thao tác mà Test Case cần kiểm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Thiết kế kiểm thử và Test Case",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Phân biệt chuẩn bị, thao tác và kết quả"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-02-q03",
+      "lessonId": "foundation-f04-test-design-test-cases",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Quy tắc DB-4 nói sau khi đổi tên bảng điều khiển, tên mới phải hiện trong danh sách Bảng của tôi. Bản nháp Test Case ghi: “Mở bảng → đổi tên → chọn Lưu. Mong đợi: tên đúng.” Cần bổ sung những chi tiết nào để tester khác kiểm được DB-4 mà không phải đoán? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tên bộ test sẽ chứa Test Case này, để biết test được xếp vào nhóm nào."
+        },
+        {
+          "id": "b",
+          "content": "Bảng cụ thể dùng để thử và tên mới chính xác cần nhập."
+        },
+        {
+          "id": "c",
+          "content": "Trạng thái Không đạt cho bản hiện tại, vì Test Case đang thiếu dữ liệu."
+        },
+        {
+          "id": "d",
+          "content": "Vị trí kiểm là Bảng của tôi và dòng tên chính xác phải hiện sau khi lưu."
+        }
+      ],
+      "correctAnswers": ["b", "d"],
+      "explanation": "Test Case cần nói nhập gì ở bảng nào và tìm giá trị nào, ở đâu. Khi đã nêu tên mới cụ thể, Expected Result phải yêu cầu chính tên đó xuất hiện trong Bảng của tôi. Tên bộ test chỉ để tổ chức chạy; thiếu chi tiết của Test Case cho thấy cần sửa thiết kế, không chứng minh ứng dụng đã chạy sai.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thiết kế kiểm thử và Test Case",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Tìm dữ liệu và kết quả còn thiếu"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-02-q04",
+      "lessonId": "foundation-f04-test-design-test-cases",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc đã duyệt cho mục Nhắc việc: nếu lời nhắc đã được đánh dấu xử lý xong, mục Chi tiết phải hiện `Hoàn tất`. Ở bản thử hôm nay, mục này hiện `Đã đọc`; ảnh một bản cũ cũng hiện `Đã đọc`. Khi thử đúng trạng thái đã xử lý xong, căn cứ nào dùng để chọn trạng thái mong đợi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ảnh bản cũ; dùng `Đã đọc` vì có bằng chứng trạng thái này từng được hiển thị."
+        },
+        {
+          "id": "b",
+          "content": "Bản hiện tại; dùng `Đã đọc` vì đây là kết quả gần với phiên bản đang kiểm nhất."
+        },
+        {
+          "id": "c",
+          "content": "Quy tắc đã duyệt; dùng `Hoàn tất` rồi đối chiếu với trạng thái thực tế."
+        },
+        {
+          "id": "d",
+          "content": "Tên Test Case `Nhắc việc đã xử lý`; ghi mong đợi là `Đã xử lý` cho giống cách đặt tên."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Test Oracle là căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế. Trong tình huống này, quy tắc đã duyệt chỉ rõ `Hoàn tất`. Hai quan sát về `Đã đọc` có ích khi điều tra sai khác, nhưng không thay được oracle. Tên Test Case chỉ mô tả mục đích kiểm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thiết kế kiểm thử và Test Case",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Chọn căn cứ cho kết quả mong đợi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-02-q05",
+      "lessonId": "foundation-f04-test-design-test-cases",
+      "type": "SINGLE_CHOICE",
+      "content": "Phạm vi có đúng năm điều kiện A, B, C, D, E. Các Test Case được thiết kế như sau: T1 để kiểm A và D; T2 để kiểm A và C; T3 để kiểm C và D; T4 để kiểm Z, không thuộc phạm vi. Chưa chạy Test Case nào. Theo số điều kiện khác nhau mà các Test Case được thiết kế để kiểm, Test Coverage theo thiết kế và phần còn thiếu là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "4/5 (80%); chỉ thiếu E vì mỗi Test Case được tính như một điều kiện."
+        },
+        {
+          "id": "b",
+          "content": "3/5 (60%); đã phủ A, C, D; còn thiếu B và E."
+        },
+        {
+          "id": "c",
+          "content": "5/5 (100%); đã có sáu lượt kiểm điều kiện trong phạm vi nên không thiếu."
+        },
+        {
+          "id": "d",
+          "content": "0/5 (0%); cả năm còn thiếu vì chưa có kết quả chạy nào."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Mỗi điều kiện trong phạm vi chỉ tính một lần. Gộp những điều kiện có Test Case tương ứng ở T1, T2 và T3, ta được A, C, D. T4 không thêm điều kiện nào trong năm điều kiện đã chốt. Đây là Test Coverage theo thiết kế (ba trong năm điều kiện được nhắm tới), không phải tỷ lệ đã chạy hoặc số Test Case đạt.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thiết kế kiểm thử và Test Case",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Tính độ bao phủ theo điều kiện khác nhau"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-02-q06",
+      "lessonId": "foundation-f04-test-design-test-cases",
+      "type": "SINGLE_CHOICE",
+      "content": "Yêu cầu đổi tên tài liệu có hai phần: trang Chi tiết hiển thị tên mới và mã tài liệu công khai không đổi. Test Case đang chọn Lưu rồi kiểm tên mới. Bổ sung nào phát hiện trực tiếp trường hợp đổi tên đúng nhưng mã tài liệu bị thay?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi mã trước khi đổi tên, sau đó mở lại Chi tiết và so mã với giá trị đã ghi."
+        },
+        {
+          "id": "b",
+          "content": "Đổi tên hai lần rồi mở Chi tiết, kiểm đúng tên mới nhất của tài liệu."
+        },
+        {
+          "id": "c",
+          "content": "So tên ở danh sách và ở Chi tiết sau khi lưu, xác nhận hai nơi cùng hiện tên mới."
+        },
+        {
+          "id": "d",
+          "content": "Ghi mã sau khi đổi tên rồi tải lại Chi tiết, xác nhận mã sau tải lại vẫn giống mã vừa ghi."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Để đánh giá `không đổi`, cần so cùng thuộc tính trước và sau hành động. Nếu chỉ ghi mã sau khi lưu, test không phát hiện được mã đã bị thay trong lúc lưu và sau đó giữ ổn định. Cả hai kiểm tra tên có thể đạt ngay cả khi mã đổi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thiết kế kiểm thử và Test Case",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Thiết kế điểm kiểm cho thuộc tính phải bất biến"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-02-q07",
+      "lessonId": "foundation-f04-test-design-test-cases",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai tester đều bấm nút Sắp xếp trong cùng một giao diện. An chọn dữ liệu từ quy tắc đã duyệt về thứ tự tên. Bình chọn dữ liệu để chương trình đi qua nhánh xử lý “hai tên bằng nhau” trong sơ đồ luồng nội bộ. Dựa vào đâu họ thiết kế test?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả hai đều dùng Black-box Testing vì thao tác diễn ra trên giao diện."
+        },
+        {
+          "id": "b",
+          "content": "An dùng White-box Testing vì cần dữ liệu tên; Bình dùng Black-box Testing vì cũng bấm nút Sắp xếp."
+        },
+        {
+          "id": "c",
+          "content": "Cả hai đều dùng White-box Testing vì hai lượt thử đi qua cùng một chức năng."
+        },
+        {
+          "id": "d",
+          "content": "An dùng Black-box Testing từ đặc tả hành vi; Bình dùng White-box Testing từ cấu trúc nội bộ."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Black-box Testing (thiết kế từ hành vi được mô tả) phù hợp với cách An chọn dữ liệu từ quy tắc thứ tự. White-box Testing (thiết kế từ cấu trúc bên trong) phù hợp với cách Bình nhắm một nhánh cụ thể. Hai người có thể dùng chung giao diện để chạy test; cách bấm nút không quyết định kỹ thuật.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Thiết kế kiểm thử và Test Case",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Nhận diện kỹ thuật qua nguồn thông tin"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-02-q08",
+      "lessonId": "foundation-f04-test-design-test-cases",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhóm thiết kế test cho chức năng cắt ảnh. Có ba nguồn: đặc tả ghi ảnh kết quả phải đúng chiều rộng và chiều cao đã chọn; sơ đồ nội bộ có hai nhánh khi đọc góc xuất phát; và một sự cố cũ trong ứng dụng tương tự làm lệch góc với ảnh sát mép. Những cách dùng nguồn nào phù hợp với kỹ thuật được nêu? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng sự cố cũ để nghĩ đến ảnh sát mép và kiểm giả thuyết lệch góc bằng Experience-based Testing."
+        },
+        {
+          "id": "b",
+          "content": "Dựa vào kích thước đã cam kết để chọn dữ liệu, rồi gọi đây là White-box Testing vì kiểm được hai số."
+        },
+        {
+          "id": "c",
+          "content": "Dựa vào hai nhánh trên sơ đồ để chọn đầu vào đi qua từng nhánh bằng White-box Testing."
+        },
+        {
+          "id": "d",
+          "content": "Dựa vào cam kết kích thước để chọn đầu vào và đối chiếu ảnh kết quả bằng Black-box Testing."
+        }
+      ],
+      "correctAnswers": ["a", "c", "d"],
+      "explanation": "Experience-based Testing (chọn điều đáng thử từ kinh nghiệm) dùng lỗi cũ để gợi ý trường hợp sát mép; nó không tự chứng minh lỗi lặp lại. Sơ đồ giúp chọn đầu vào theo cấu trúc, còn đặc tả giúp thiết kế kiểm từ hành vi cam kết. Việc kiểm hai số không khiến test trở thành White-box Testing. Các cách có thể bổ sung cho nhau.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thiết kế kiểm thử và Test Case",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Dùng ba loại nguồn mà không nhầm vai trò"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-02-q09",
+      "lessonId": "foundation-f04-test-design-test-cases",
+      "type": "SINGLE_CHOICE",
+      "content": "Bộ lọc dịch vụ cần kiểm đúng ba điều kiện thiết kế: F1 chỉ hiện thẻ thuộc khu đã chọn; F2 khi không khớp, danh sách rỗng và có dòng `Không tìm thấy dịch vụ`; F3 bỏ chọn khu thì hiện lại thẻ của cả hai khu đã nạp. Hai Test Case hiện có được thiết kế để kiểm F1 và F3. Một test sắp xếp ngoài phạm vi đã đạt. Thiết kế bổ sung nào lấp đúng khoảng trống?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chọn khu Tây có hai dịch vụ; kiểm cả hai thẻ ở khu Tây xuất hiện, dù dữ liệu ở khu khác chưa được kiểm."
+        },
+        {
+          "id": "b",
+          "content": "Chọn khu Đông có một dịch vụ, sau đó bỏ chọn khu; kiểm có lại thẻ của cả hai khu."
+        },
+        {
+          "id": "c",
+          "content": "Nạp dữ liệu chỉ có dịch vụ ở khu Đông; chọn khu Tây và kiểm danh sách rỗng, có dòng `Không tìm thấy dịch vụ`."
+        },
+        {
+          "id": "d",
+          "content": "Nạp dữ liệu chỉ có dịch vụ ở khu Đông; chạy lại sắp xếp và kiểm thứ tự tên các thẻ."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "F2 cần một lựa chọn không khớp bất kỳ bản ghi nào và hai điểm quan sát: danh sách rỗng, đúng dòng thông báo. Khu Tây không có dữ liệu tạo được tình huống đó. Kiểm lại F1 hoặc F3 không bù F2; kết quả đạt của sắp xếp cũng không thay đổi phạm vi ba điều kiện.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thiết kế kiểm thử và Test Case",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Chọn thêm test theo khoảng trống, không theo số lượng"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-02-q10",
+      "lessonId": "foundation-f04-test-design-test-cases",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc về tiêu đề công khai vẫn giữ: sau khi lưu, tiêu đề hiển thị không còn khoảng trắng ở hai đầu. Mã chuẩn hóa vừa đổi từ một đường xử lý sang hai nhánh đã biết: có và không có khoảng trắng. Trước khi dùng lại bộ test, nhận định nào có căn cứ nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bỏ Test Case theo đặc tả vì cách thực hiện nội bộ đã khác, nên test cũ không còn liên quan."
+        },
+        {
+          "id": "b",
+          "content": "Rà lại bộ test theo cấu trúc cho hai nhánh; giữ test theo đặc tả còn phù hợp với hành vi đã chốt."
+        },
+        {
+          "id": "c",
+          "content": "Giữ nguyên số nhánh được tính bao phủ; hành vi người dùng quan sát vẫn là cùng một quy tắc."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ kiểm đầu vào đi qua cả hai nhánh mới; bỏ đối chiếu tiêu đề hiển thị vì cùng một quy tắc."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Thay đổi cấu trúc có thể tạo mục cần kiểm mới, dẫu hợp đồng công khai giữ nguyên. Hãy rà lại Test Case thiết kế theo cấu trúc bên trong để xét các nhánh hiện có. Test Case dựa vào đặc tả còn phù hợp có thể dùng để kiểm hồi quy; không nên bỏ Test Oracle dựa vào hành vi đã chốt chỉ vì đã đi qua nhánh, cũng không mặc định kết quả cũ là bằng chứng chạy cho bản mới.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thiết kế kiểm thử và Test Case",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Giữ bài kiểm đúng phạm vi khi cấu trúc đổi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

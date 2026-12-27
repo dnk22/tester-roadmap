@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="157" viewBox="0 0 360 157" role="img" aria-labelledby="f04-04-bva-decimal-compact-title f04-04-bva-decimal-compact-desc" xml:lang="vi">
+<title id="f04-04-bva-decimal-compact-title">Các giá trị liền kề cách nhau 0,1</title>
+<desc id="f04-04-bva-decimal-compact-desc">Ví dụ riêng, không phải B01. Các vạch 2,4 và 2,5 được chấp nhận; 2,6 và 2,7 bị từ chối. Hai giá trị liền nhau cách 0,1. Vì miền chỉ gồm các bội của 0,1, không có giá trị nào của miền nằm giữa 2,5 và 2,6.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="1" y="1" width="358" height="155" rx="14" fill="#FFFCF7" stroke="#AAB2BC"/>
+<text x="180" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#17212B">Miền: các bội của 0,1</text>
+<rect x="23" y="70" width="157" height="30" rx="0" fill="#F8DFC3" stroke="none"/><rect x="180" y="70" width="157" height="30" rx="0" fill="#EDF0F3" stroke="none"/><path d="M23 85L337 85" stroke="#17212B" stroke-width="2" fill="none"/><path d="M180 59L180 99" stroke="#9B2F00" stroke-width="2" fill="none" stroke-dasharray="4 3"/><text x="101.5" y="63" text-anchor="middle" font-size="17" font-weight="700" fill="#17212B">Chấp nhận</text><text x="258.5" y="63" text-anchor="middle" font-size="17" font-weight="700" fill="#17212B">Từ chối</text><path d="M69 79L69 93" stroke="#17212B" stroke-width="2" fill="none"/><text x="69" y="117" text-anchor="middle" font-size="17" font-weight="700" fill="#17212B">2,4</text><path d="M143 79L143 93" stroke="#17212B" stroke-width="2" fill="none"/><text x="143" y="117" text-anchor="middle" font-size="17" font-weight="700" fill="#17212B">2,5</text><path d="M217 79L217 93" stroke="#17212B" stroke-width="2" fill="none"/><text x="217" y="117" text-anchor="middle" font-size="17" font-weight="700" fill="#17212B">2,6</text><path d="M291 79L291 93" stroke="#17212B" stroke-width="2" fill="none"/><text x="291" y="117" text-anchor="middle" font-size="17" font-weight="700" fill="#17212B">2,7</text>
+<text x="180" y="141" text-anchor="middle" font-size="16" font-weight="700" fill="#17212B">Quy tắc đổi giữa 2,5 và 2,6</text>
+
+</g>
+</svg>

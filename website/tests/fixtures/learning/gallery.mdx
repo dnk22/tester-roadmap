@@ -18,8 +18,10 @@ import ConceptGrid from "../../../src/features/learning/content/ConceptGrid.astr
 import ConceptCard from "../../../src/features/learning/content/ConceptCard.astro";
 import Figure from "../../../src/features/learning/content/Figure.astro";
 import InteractiveBlock from "../../../src/features/learning/interactive/InteractiveBlock.astro";
+import F04InteractiveBlock from "../../../src/features/learning/interactive/F04InteractiveBlock.astro";
 import {
   englishScenario,
+  f04Examples,
   inspectorExample,
   scenarioExample,
 } from "./interactiveExamples.ts";
@@ -155,3 +157,7 @@ Mở lại bản chia sẻ trên thiết bị khác, so sánh tiêu đề và n�
 </details>
 
 <InteractiveBlock definition={englishScenario} locale="en" />
+
+## F04: Mô hình minh họa
+
+{f04Examples.map((definition) => <F04InteractiveBlock definition={definition} locale="vi" />)}

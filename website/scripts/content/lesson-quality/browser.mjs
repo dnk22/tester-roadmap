@@ -11,6 +11,29 @@ import {
 } from "./artifact.mjs";
 import { representationSelectors } from "./inspect.mjs";
 import {
+  assertRuntimeFamilyOwners,
+  capturedLessonId,
+  descriptorsAtWidth,
+  familyDescriptors,
+  familyIdentity,
+  isF04Kind,
+  lessonProfile,
+  mandatoryWidths,
+  nativeSelector,
+  primaryCapture,
+  validFamilyProof,
+} from "./f04-family-contract.mjs";
+import { checkExplorerDefault, verifyExplorer } from "./explorer-proof.mjs";
+import {
+  checkDecisionTableDefault,
+  verifyDecisionTable,
+} from "./decision-table-proof.mjs";
+import {
+  checkStateTransitionDefault,
+  verifyStateTransition,
+} from "./state-transition-proof.mjs";
+import { checkCoverageDefault, verifyCoverage } from "./coverage-proof.mjs";
+import {
   checkDecisionDefault,
   isDecisionKind,
   verifyDecision,
@@ -35,7 +58,7 @@ import {
 
 const bodySelector = ".lesson-body.learning-content";
 
-async function visit(page, url, route, contentLocale, shellLocale) {
+async function visit(page, url, route, contentLocale, shellLocale, rendered) {
   const response = await page.goto(url + route, { waitUntil: "load" });
   assert.equal(response?.status(), 200, route);
   assert.equal(response.url(), url + route);
@@ -44,6 +67,7 @@ async function visit(page, url, route, contentLocale, shellLocale) {
   const body = page.locator(bodySelector);
   assert.equal(await body.count(), 1);
   assert.equal(await body.getAttribute("lang"), contentLocale);
+  if (rendered) await assertRuntimeFamilyOwners(body, rendered.interactions);
   return body;
 }
 
@@ -68,11 +92,17 @@ async function perceivable(locator) {
   );
 }
 
-export async function verifyRepresentations(body, representations) {
+export async function verifyRepresentations(
+  body,
+  representations,
+  interactions = [],
+) {
   for (const item of representations) {
     const selector = representationSelectors[item.kind];
     if (!selector) continue; // Registered islands are exercised separately.
-    const locator = body.locator(selector).nth(item.ordinal);
+    const locator = body
+      .locator(nativeSelector(selector, interactions))
+      .nth(item.ordinal);
     assert.ok(
       await perceivable(locator),
       `${item.kind} is not perceivable in ${item.section}.`,
@@ -98,9 +128,11 @@ export async function verifyRepresentations(body, representations) {
   }
 }
 
-async function revealAncestors(body, ids, mobile = false) {
+async function revealAncestors(body, ids, mobile = false, interactions = []) {
   for (const ordinal of ids ?? []) {
-    const disclosure = body.locator("details").nth(ordinal);
+    const disclosure = body
+      .locator(nativeSelector("details", interactions))
+      .nth(ordinal);
     if ((await disclosure.getAttribute("open")) !== null) continue;
     const summary = disclosure.locator(":scope > summary");
     if (mobile) await summary.tap();
@@ -150,9 +182,11 @@ async function revealedFeedback(card) {
 
 async function verifyDetails(item, context) {
   const { body, page, stem, mobile, noJs, url, route, rendered } = context;
-  const card = body.locator("details").nth(item.ordinal);
+  await assertRuntimeFamilyOwners(body, rendered.interactions);
+  const detailsSelector = nativeSelector("details", rendered.interactions);
+  const card = body.locator(detailsSelector).nth(item.ordinal);
   const summary = card.locator(":scope > summary");
-  await revealAncestors(body, item.revealBy, mobile);
+  await revealAncestors(body, item.revealBy, mobile, rendered.interactions);
   assert.equal(await perceivable(summary), true);
   assert.equal(await card.getAttribute("open"), null);
   assert.equal(await card.isEnabled(), true);
@@ -175,9 +209,15 @@ async function verifyDetails(item, context) {
     route,
     rendered.locale,
     rendered.shellLocale,
+    rendered,
   );
-  await revealAncestors(noScriptBody, item.revealBy);
-  const noScriptCard = noScriptBody.locator("details").nth(item.ordinal);
+  await revealAncestors(
+    noScriptBody,
+    item.revealBy,
+    false,
+    rendered.interactions,
+  );
+  const noScriptCard = noScriptBody.locator(detailsSelector).nth(item.ordinal);
   const noScriptSummary = noScriptCard.locator(":scope > summary");
   assert.equal(
     await noScriptSummary.innerText(),
@@ -199,6 +239,7 @@ async function verifyDetails(item, context) {
     rendered.representations.filter(
       ({ revealBy }) => revealBy?.at(-1) === item.ordinal,
     ),
+    rendered.interactions,
   );
   if (context.recordFeedback) await context.recordFeedback(card);
   const capture = await captureExpandedDisclosure(
@@ -214,21 +255,46 @@ async function verifyDetails(item, context) {
 
 async function verifyIsland(item, context) {
   const { body, page, stem, noJs, url, route, rendered, mobile } = context;
+  await assertRuntimeFamilyOwners(body, rendered.interactions);
   const card = body.locator(".learning-interactive").nth(item.ordinal);
-  await revealAncestors(body, item.revealBy, mobile);
+  await revealAncestors(body, item.revealBy, mobile, rendered.interactions);
   const noScriptBody = await visit(
     noJs,
     url,
     route,
     rendered.locale,
     rendered.shellLocale,
+    rendered,
   );
-  await revealAncestors(noScriptBody, item.revealBy);
+  await revealAncestors(
+    noScriptBody,
+    item.revealBy,
+    false,
+    rendered.interactions,
+  );
   const fallback = noScriptBody
     .locator(".learning-interactive")
     .nth(item.ordinal);
   assert.ok(await perceivable(fallback));
   assert.ok(await perceivable(card));
+  if (isF04Kind(item.kind)) {
+    const familyContext = {
+      ...context,
+      item,
+      canonical: context.canonical === true,
+    };
+    const result = await familyVerifier[item.kind](
+      card,
+      fallback,
+      familyContext,
+    );
+    const f04Proof = {
+      proofVersion: 1,
+      identity: familyIdentity(item, context.index, rendered),
+      ...result,
+    };
+    return { f04Proof, capture: primaryCapture(f04Proof) };
+  }
   await card.scrollIntoViewIfNeeded();
   if (isDecisionKind(item.kind))
     return verifyDecision(item, card, fallback, { stem, mobile });
@@ -287,6 +353,155 @@ async function verifyIsland(item, context) {
   }
 }
 
+const familyVerifier = {
+  PartitionBoundaryExplorer: verifyExplorer,
+  DecisionTableBuilder: verifyDecisionTable,
+  StateTransitionSimulator: verifyStateTransition,
+  CodeCoverageVisualizer: verifyCoverage,
+};
+const familyDefault = {
+  PartitionBoundaryExplorer: checkExplorerDefault,
+  DecisionTableBuilder: checkDecisionTableDefault,
+  StateTransitionSimulator: checkStateTransitionDefault,
+  CodeCoverageVisualizer: checkCoverageDefault,
+};
+async function captureFamilyWidths(
+  browser,
+  url,
+  unit,
+  rendered,
+  prefix,
+  descriptors,
+  canonical,
+) {
+  const plan = mandatoryWidths(descriptors, unit.status);
+  if (!plan.length) return;
+  rendered.f04Widths = [];
+  for (const [width, height, theme] of plan) {
+    const mobile = width < 1024;
+    const options = {
+      viewport: { width, height },
+      colorScheme: theme,
+      hasTouch: mobile,
+    };
+    const context = await browser.newContext(options);
+    const noJsContext = await browser.newContext({
+      ...options,
+      javaScriptEnabled: false,
+    });
+    const state = {
+      width,
+      height,
+      theme,
+      shellLocale: rendered.shellLocale,
+      outcome: "FAIL",
+      interactions: [],
+    };
+    rendered.f04Widths.push(state);
+    try {
+      await isolate(context, url);
+      await isolate(noJsContext, url);
+      const page = await context.newPage(),
+        noJs = await noJsContext.newPage();
+      const { route, locale, shellLocale } = rendered;
+      const body = await visit(page, url, route, locale, shellLocale, rendered);
+      assert.equal(
+        await page.locator("html").getAttribute("data-theme"),
+        theme,
+      );
+      state.reflow = await measureReflow(
+        body,
+        width,
+        null,
+        nativeSelector("details", rendered.interactions),
+      );
+      await verifyRepresentations(
+        body,
+        rendered.representations.filter(({ revealBy }) => !revealBy?.length),
+        rendered.interactions,
+      );
+      const requested = descriptorsAtWidth(descriptors, width);
+      for (const { item, index } of requested) {
+        const observed = await verifyIsland(item, {
+          body,
+          page,
+          noJs,
+          url,
+          route,
+          rendered,
+          mobile,
+          width,
+          height,
+          theme,
+          index,
+          canonical,
+          stem: prefix + "-" + width + "-" + theme + "-interaction-" + index,
+        });
+        state.interactions.push({
+          index,
+          kind: item.kind,
+          f04Proof: observed.f04Proof,
+        });
+      }
+      await page.reload();
+      await assertRuntimeFamilyOwners(body, rendered.interactions);
+      for (const [position, { item, index }] of requested.entries()) {
+        await revealAncestors(
+          body,
+          item.revealBy,
+          mobile,
+          rendered.interactions,
+        );
+        const widget = body.locator(".learning-interactive").nth(item.ordinal);
+        const witness = state.interactions[position];
+        assert.equal(witness.index, index);
+        witness.f04Proof.observed.reload = await familyDefault[item.kind](
+          widget,
+          item,
+          mobile,
+        );
+        assert.ok(
+          validFamilyProof(
+            witness.f04Proof,
+            { item, index },
+            rendered,
+            width,
+            basename(prefix) +
+              "-" +
+              width +
+              "-" +
+              theme +
+              "-interaction-" +
+              index,
+            canonical,
+          ),
+          "Invalid produced F04 width evidence for " +
+            item.family.blockId +
+            " at " +
+            width +
+            "px.",
+        );
+      }
+      state.outcome = "PASS";
+    } catch (error) {
+      state.error = error.message;
+      unit.issues.push(
+        "CP-QG08: " +
+          rendered.route +
+          " at required F04 " +
+          width +
+          "px " +
+          theme +
+          ": " +
+          error.message,
+      );
+    } finally {
+      await context.close();
+      await noJsContext.close();
+    }
+  }
+}
+
 async function captureNarrow(browser, url, unit, rendered, prefix) {
   const { route, locale, shellLocale, representations, interactions } =
     rendered;
@@ -304,13 +519,25 @@ async function captureNarrow(browser, url, unit, rendered, prefix) {
   try {
     await isolate(context, url);
     const page = await context.newPage();
-    const body = await visit(page, url, route, locale, shellLocale);
+    const body = await visit(
+      page,
+      url,
+      route,
+      locale,
+      shellLocale,
+      unit.mode === "lesson" ? rendered : undefined,
+    );
     assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
     await verifyRepresentations(
       body,
       representations.filter(({ revealBy }) => !revealBy?.length),
+      interactions,
     );
-    state.reflow = await reflow320(body);
+    state.reflow = await reflow320(
+      body,
+      null,
+      nativeSelector("details", interactions),
+    );
     if (requiresCentralP27(unit, rendered))
       state.centralP27 = await captureCentralP27(
         page,
@@ -330,6 +557,7 @@ async function captureNarrow(browser, url, unit, rendered, prefix) {
         prefix + "-320-dark",
         state.keyboard,
         rendered.previewScope.timestampHeaders,
+        nativeSelector("details", interactions),
       );
     } else {
       assert.equal(
@@ -394,13 +622,25 @@ async function captureIntermediate(browser, url, unit, rendered, prefix) {
     try {
       await isolate(context, url);
       const page = await context.newPage();
-      const body = await visit(page, url, route, locale, shellLocale);
+      const body = await visit(
+        page,
+        url,
+        route,
+        locale,
+        shellLocale,
+        unit.mode === "lesson" ? rendered : undefined,
+      );
       assert.equal(
         await page.locator("html").getAttribute("data-theme"),
         theme,
       );
       await resetPageTop(page);
-      state.reflow = await measureReflow(body, width);
+      state.reflow = await measureReflow(
+        body,
+        width,
+        null,
+        nativeSelector("details", rendered.interactions),
+      );
       const drawer = page.getByRole("dialog", {
         name: t("drawerTitle", shellLocale),
       });
@@ -505,6 +745,15 @@ export async function capture(
           unit.key.replace(":", "-") + "-" + routeIndex,
         );
         rendered.browser = [];
+        let descriptors, canonical;
+        try {
+          const lessonId = capturedLessonId(unit, rendered);
+          descriptors = familyDescriptors(lessonId, interactions, unit.mode);
+          canonical = Boolean(lessonProfile(lessonId));
+        } catch (error) {
+          unit.issues.push("CP-QG04/10: " + route + ": " + error.message);
+          continue;
+        }
         for (const [width, height, theme] of viewports) {
           const mobile = width < 500;
           const options = {
@@ -532,7 +781,14 @@ export async function capture(
               await isolate(browserContext, url);
             const page = await context.newPage();
             const noJs = await noJsContext.newPage();
-            const body = await visit(page, url, route, locale, shellLocale);
+            const body = await visit(
+              page,
+              url,
+              route,
+              locale,
+              shellLocale,
+              unit.mode === "lesson" ? rendered : undefined,
+            );
             const theme = await page.locator("html").getAttribute("data-theme");
             assert.equal(theme, options.colorScheme);
             assert.ok(
@@ -545,11 +801,22 @@ export async function capture(
             await verifyRepresentations(
               body,
               representations.filter(({ revealBy }) => !revealBy?.length),
+              interactions,
             );
             const stem = prefix + "-" + width + "-" + options.colorScheme;
             const learnerStates =
               width === 1440 && requiresLearnerText(unit, rendered)
-                ? [{ id: "default", text: await visibleLearnerText(body) }]
+                ? [
+                    {
+                      id: "default",
+                      text: await visibleLearnerText(
+                        body,
+                        false,
+                        [],
+                        nativeSelector("details", interactions),
+                      ),
+                    },
+                  ]
                 : null;
             Object.assign(state, await captureTopPage(page, stem + ".png"));
             const resets = [];
@@ -563,6 +830,11 @@ export async function capture(
                 url,
                 route,
                 rendered,
+                index,
+                width,
+                height,
+                theme,
+                canonical,
               };
               if (learnerStates) {
                 assert.equal(
@@ -577,19 +849,27 @@ export async function capture(
                       card,
                       true,
                       item.revealBy ?? [],
+                      nativeSelector("details", interactions),
                     ),
                   });
                 };
               }
               let capture;
               let decisionSteps;
+              let f04Proof;
               if (item.kind === "details")
                 capture = await verifyDetails(item, test);
               else {
                 const observed = await verifyIsland(item, test);
                 capture = observed.capture;
                 decisionSteps = observed.steps;
-                resets.push({ ...item, initial: observed.initial });
+                f04Proof = observed.f04Proof;
+                resets.push({
+                  ...item,
+                  index,
+                  initial: observed.initial,
+                  f04Proof,
+                });
               }
               state.interactions.push({
                 kind: item.kind,
@@ -597,27 +877,52 @@ export async function capture(
                 result: "PASS",
                 capture,
                 ...(decisionSteps ? { steps: decisionSteps } : {}),
+                ...(f04Proof ? { f04Proof } : {}),
               });
             }
             if (interactions.length) {
               await page.reload();
+              await assertRuntimeFamilyOwners(body, interactions);
               for (const item of interactions.filter(
                 ({ kind, revealBy }) => kind === "details" && !revealBy?.length,
               ))
                 assert.equal(
                   await body
-                    .locator("details")
+                    .locator(nativeSelector("details", interactions))
                     .nth(item.ordinal)
                     .getAttribute("open"),
                   null,
                 );
-              for (const { ordinal, kind, initial, revealBy } of resets) {
-                await revealAncestors(body, revealBy, mobile);
+              for (const item of resets) {
+                const { ordinal, kind, index, initial, revealBy, f04Proof } =
+                  item;
+                await revealAncestors(body, revealBy, mobile, interactions);
                 const widget = body
                   .locator(".learning-interactive")
                   .nth(ordinal);
                 await widget.scrollIntoViewIfNeeded();
-                if (isDecisionKind(kind)) {
+                if (isF04Kind(kind)) {
+                  f04Proof.observed.reload = await familyDefault[kind](
+                    widget,
+                    item,
+                    mobile,
+                  );
+                  assert.ok(
+                    validFamilyProof(
+                      f04Proof,
+                      { item, index },
+                      rendered,
+                      width,
+                      basename(stem) + "-interaction-" + index,
+                      canonical,
+                    ),
+                    "Invalid produced F04 regular evidence for " +
+                      item.family.blockId +
+                      " at " +
+                      width +
+                      "px.",
+                  );
+                } else if (isDecisionKind(kind)) {
                   await checkDecisionDefault(widget, initial);
                 } else if (kind === "StepFlow") {
                   const live = widget.locator('[aria-live="polite"]');
@@ -730,6 +1035,15 @@ export async function capture(
             await noJsContext.close();
           }
         }
+        await captureFamilyWidths(
+          browser,
+          url,
+          unit,
+          rendered,
+          prefix,
+          descriptors,
+          canonical,
+        );
         if (rendered.previewScope)
           await captureNarrow(browser, url, unit, rendered, prefix);
         if (rendered.previewScope?.intermediate)

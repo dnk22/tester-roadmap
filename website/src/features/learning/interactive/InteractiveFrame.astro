@@ -1,0 +1,40 @@
+---
+import Card from "../../../components/ui/Card.astro";
+import type { Locale } from "../../../i18n/locales.ts";
+import type { admitInteractiveBlock } from "./interactiveRegistry.ts";
+import "./interactive.css";
+
+interface Props {
+  block: ReturnType<typeof admitInteractiveBlock>;
+  headingId: string;
+  locale: Locale;
+}
+const { block, headingId, locale } = Astro.props;
+const familyVariant =
+  block.engineKey === "partition-boundary-explorer"
+    ? block.config.view
+    : block.engineKey === "decision-table-builder" ||
+        block.engineKey === "state-transition-simulator"
+      ? block.config.model
+      : block.engineKey === "code-coverage-visualizer"
+        ? block.config.fixture
+        : undefined;
+const familyAttributes = familyVariant
+  ? {
+      "data-interactive-engine": block.engineKey,
+      "data-interactive-version": String(block.engineVersion),
+      "data-interactive-id": block.id,
+      "data-interactive-variant": familyVariant,
+    }
+  : {};
+---
+
+<Card
+  class="learning-interactive"
+  lang={locale}
+  aria-labelledby={headingId}
+  {...familyAttributes}
+>
+  <h3 id={headingId}>{block.config.title}</h3>
+  <slot />
+</Card>

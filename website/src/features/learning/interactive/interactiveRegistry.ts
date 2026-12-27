@@ -5,6 +5,10 @@ import {
   scenarioChoice,
 } from "./decision/decisionSchemas.ts";
 import { MAX_SIMULATED_GIB } from "./range-simulator/rangeSimulator.ts";
+import { partitionBoundaryExplorerConfig } from "./partition-boundary-explorer/explorerSchemas.ts";
+import { decisionTableBuilderConfig } from "./decision-table-builder/decisionTableConfig.ts";
+import { stateTransitionSimulatorConfig } from "./state-transition-simulator/stateTransitionConfig.ts";
+import { codeCoverageVisualizerConfig } from "./code-coverage-visualizer/coverageConfig.ts";
 
 const title = z.string().trim().min(1).max(120);
 const description = z.string().trim().min(1).max(640);
@@ -57,10 +61,46 @@ const blockSchema = z.discriminatedUnion("engineKey", [
     engineVersion: z.literal(1),
     config: artifactInspector,
   }),
+  z.strictObject({
+    id: decisionId,
+    engineKey: z.literal("partition-boundary-explorer"),
+    engineVersion: z.literal(1),
+    config: partitionBoundaryExplorerConfig,
+  }),
+  z.strictObject({
+    id: decisionId,
+    engineKey: z.literal("decision-table-builder"),
+    engineVersion: z.literal(1),
+    config: decisionTableBuilderConfig,
+  }),
+  z.strictObject({
+    id: decisionId,
+    engineKey: z.literal("state-transition-simulator"),
+    engineVersion: z.literal(1),
+    config: stateTransitionSimulatorConfig,
+  }),
+  z.strictObject({
+    id: decisionId,
+    engineKey: z.literal("code-coverage-visualizer"),
+    engineVersion: z.literal(1),
+    config: codeCoverageVisualizerConfig,
+  }),
 ]);
 
 export type StepFlowConfig = z.infer<typeof stepFlow>;
 export type RangeSimulatorConfig = z.infer<typeof rangeSimulator>;
+export type PartitionBoundaryExplorerConfig = z.infer<
+  typeof partitionBoundaryExplorerConfig
+>;
+export type DecisionTableBuilderConfig = z.infer<
+  typeof decisionTableBuilderConfig
+>;
+export type StateTransitionSimulatorConfig = z.infer<
+  typeof stateTransitionSimulatorConfig
+>;
+export type CodeCoverageVisualizerConfig = z.infer<
+  typeof codeCoverageVisualizerConfig
+>;
 export type InteractiveDefinition = z.input<typeof blockSchema>;
 
 export function admitInteractiveBlock(

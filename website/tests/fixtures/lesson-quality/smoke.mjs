@@ -15,6 +15,7 @@ import {
 import { evaluateUnit } from "../../../scripts/content/lesson-quality/evaluate.mjs";
 import { capture } from "../../../scripts/content/lesson-quality/browser.mjs";
 import { verifyDecision } from "../../../scripts/content/lesson-quality/decision-proof.mjs";
+import { verifyStateTransitionResize } from "../../../scripts/content/lesson-quality/state-transition-proof.mjs";
 import { inspectUnit } from "../../../scripts/content/lesson-quality/candidate.mjs";
 import {
   readLesson,
@@ -34,6 +35,7 @@ import {
 } from "../learning/shared-interactive-spacing.mjs";
 import { readQuizPngAnchor } from "./quiz-preview-png.mjs";
 import {
+  f04Examples,
   inspectorExample,
   scenarioExample,
 } from "../learning/interactiveExamples.ts";
@@ -41,6 +43,8 @@ import {
 const fixture = await createStaticFixture("cp-quality-journey");
 const draftOverview = "/learn/sample-topic/draft-preview/";
 const draftLesson = draftOverview + "timestamp/";
+const familyOverview = "/learn/sample-topic/family-preview/";
+const familyLesson = familyOverview + "families/";
 const dir = new URL("../../../test-results/lesson-quality/", import.meta.url);
 await mkdir(dir, { recursive: true });
 const output = decodeURIComponent(dir.pathname);
@@ -207,14 +211,76 @@ status: draft
 
 <details><summary>Xem cách đặt lại dữ liệu</summary><div style={{minHeight:"1100px"}}><p>Tạo lượt khác với đúng một chỗ đã giữ trước khi thử.</p></div><div style={{height:"28px",background:"#11df8c",margin:"0"}}>Dấu cuối của fixture</div></details>`,
   );
+  // An existing isolated journey exercises all six new actual family widgets
+  // without any optional Overview passed to capture(). These are synthetic
+  // model fixtures, not extra published F04 lessons.
+  await writeFile(
+    join(site, "src/content/docs/learn/_family-preview-module.md"),
+    `---
+kind: module
+id: stable-family-preview
+slug: family-preview
+title: Mô hình kiểm tra thành phần
+description: Ví dụ kỹ thuật trong bản dựng cô lập.
+domainId: stable-topic-id
+order: 3
+status: draft
+---
+`,
+  );
+  const familyPath = "src/content/docs/learn/_family-fixture.mdx";
+  await writeFile(
+    join(site, familyPath),
+    `---
+kind: lesson
+id: stable-family-journey
+slug: families
+title: Kiểm tra các mô hình tương tác
+description: Dữ liệu minh họa để kiểm tra hành vi trong bản dựng cô lập.
+moduleId: stable-family-preview
+order: 1
+version: 1
+status: draft
+---
+`,
+  );
+  const sentinelTable =
+    "<table><caption>Đối chiếu độc lập</caption><thead><tr><th>Tình trạng</th><th>Kết quả</th></tr></thead><tbody><tr><td>Đang xử lý</td><td>Giữ để đối chiếu</td></tr></tbody></table>";
+  const sentinelGrid =
+    '<div class="lc-concept-grid"><div class="lc-card-example">Dữ liệu đã xác định rõ</div><div class="lc-card-example">Điều cần kiểm tra thêm</div></div>';
+  const family = await body(
+    familyPath,
+    'import F04InteractiveBlock from "../../../features/learning/interactive/F04InteractiveBlock.astro";\n\n## Trước mô hình\n\n' +
+      sentinelTable +
+      "\n\n" +
+      sentinelGrid +
+      "\n\n" +
+      f04Examples
+        .map(
+          (definition) =>
+            '<F04InteractiveBlock locale="vi" definition={' +
+            JSON.stringify(definition) +
+            "} />",
+        )
+        .join("\n\n") +
+      "\n\n## Sau mô hình\n\n<details><summary>Đối chiếu kết quả ở ngoài mô hình</summary><p>Dùng mã bản ghi để đối chiếu với trạng thái trước đó.</p>" +
+      sentinelTable +
+      sentinelGrid +
+      "</details>",
+  );
   // A real canonical Summary exercises the existing lazy PDF download.
   for (const [unit, slug] of [
     [good, "reading"],
     [live, "interactive"],
     [narrow, "timestamp"],
+    [family, "families"],
   ]) {
     const moduleId =
-      unit === narrow ? "stable-draft-preview" : "stable-chapter-id";
+      unit === narrow
+        ? "stable-draft-preview"
+        : unit === family
+          ? "stable-family-preview"
+          : "stable-chapter-id";
     const summaryDir = join(
       site,
       "src/content/summaries/stable-topic-id",
@@ -248,7 +314,12 @@ version: 1
     /\/learn\/sample-topic\/sample-chapter\/(?:unreleased|concealed)\//u,
   );
   for (const prefix of ["", "/en"])
-    for (const route of [draftOverview, draftLesson])
+    for (const route of [
+      draftOverview,
+      draftLesson,
+      familyOverview,
+      familyLesson,
+    ])
       await assert.rejects(
         readFile(join(site, "dist", prefix + route, "index.html")),
         { code: "ENOENT" },
@@ -276,6 +347,7 @@ version: 1
     [concealed, chapter + "concealed/"],
     [hiddenAnswer, chapter + "occluded-answer/"],
     [narrow, draftLesson],
+    [family, familyLesson],
   ]) {
     report.units.push(
       await inspectUnit(
@@ -296,9 +368,23 @@ version: 1
     hidden,
     invisibleFeedback,
     narrowPreview,
+    familyPreview,
   ] = report.units;
   assert.deepEqual(valid.issues, []);
   assert.deepEqual(allowedIslands.issues, []);
+  assert.deepEqual(familyPreview.issues, []);
+  for (const rendered of familyPreview.rendered)
+    assert.deepEqual(
+      rendered.interactions.filter((x) => x.family).map((x) => x.kind),
+      [
+        "PartitionBoundaryExplorer",
+        "PartitionBoundaryExplorer",
+        "PartitionBoundaryExplorer",
+        "DecisionTableBuilder",
+        "StateTransitionSimulator",
+        "CodeCoverageVisualizer",
+      ],
+    );
   assert.ok(
     invalid.rendered.every(
       ({ issues }) =>
@@ -552,6 +638,11 @@ version: 1
         );
         await narrowContext.close();
       }
+      report.b03Resize = await verifyStateTransitionResize(
+        learnerBrowser,
+        preview.url,
+        familyLesson,
+      );
     } finally {
       await learnerBrowser.close();
     }
@@ -565,6 +656,7 @@ version: 1
           hidden,
           invisibleFeedback,
           narrowPreview,
+          familyPreview,
         ],
         overviews: report.overviews,
       },
@@ -598,6 +690,20 @@ version: 1
         assert.ok(Math.abs(top.headerTop) < 1);
       }
     assert.deepEqual(narrowPreview.issues, []);
+    assert.deepEqual(familyPreview.issues, []);
+    for (const rendered of familyPreview.rendered) {
+      assert.equal(rendered.previewScope, undefined);
+      assert.deepEqual(
+        rendered.f04Widths.map((state) => state.width),
+        [320, 768, 1024],
+      );
+      assert.deepEqual(
+        rendered.f04Widths.map((state) => state.interactions.length),
+        [6, 1, 1],
+      );
+      for (const state of [...rendered.browser, ...rendered.f04Widths])
+        assert.equal(state.outcome, "PASS", state.error);
+    }
     for (const { preview320 } of narrowPreview.rendered) {
       assert.equal(preview320.outcome, "PASS", preview320.error);
       assert.deepEqual(
@@ -717,6 +823,63 @@ version: 1
         overviews: report.overviews,
       },
       (filename) => readFileSync(join(output, filename)),
+    );
+    const familyManifest = verifyEvidenceFiles(
+      { sourceHead: candidate, product, units: [familyPreview] },
+      (file) => readFileSync(join(output, file)),
+    );
+    const familyReceipt = { candidate, pdf: familyPreview.pdf };
+    assert.ok(
+      matchesArtifact(
+        familyManifest,
+        family,
+        product,
+        familyPreview.rendered,
+        familyReceipt,
+      ),
+    );
+    for (const change of [
+      (rendered) => delete rendered.f04Widths,
+      (rendered) => rendered.f04Widths[0].interactions.pop(),
+      (rendered) => {
+        rendered.f04Widths[1].interactions[0].f04Proof.identity.blockId =
+          "foreign";
+      },
+      (rendered) => {
+        rendered.f04Widths[0].interactions[0].f04Proof.captures[0].clip.width += 1;
+      },
+    ]) {
+      const tampered = structuredClone(familyManifest);
+      change(tampered.units[0].rendered[0]);
+      assert.equal(
+        matchesArtifact(
+          tampered,
+          family,
+          product,
+          familyPreview.rendered,
+          familyReceipt,
+        ),
+        false,
+      );
+    }
+    // Old B1 paper disclosure expanded to 660px at the real 320px viewport.
+    // Even a consistent forged clip-enumeration alias cannot make that
+    // out-of-viewport paper scene a valid family semantic receipt.
+    const overwide = structuredClone(familyManifest);
+    const paper = overwide.units[0].rendered[0].f04Widths[0].interactions
+      .find(({ kind }) => kind === "DecisionTableBuilder")
+      .f04Proof.captures.find(({ scene }) => scene === "paper");
+    paper.clip.width = 660;
+    overwide.verifiedFamilyClips[paper.file].clip.width = 660;
+    assert.equal(
+      matchesArtifact(
+        overwide,
+        family,
+        product,
+        familyPreview.rendered,
+        familyReceipt,
+      ),
+      false,
     );
     const decisionReceipt = { candidate, pdf: narrowPreview.pdf };
     assert.ok(

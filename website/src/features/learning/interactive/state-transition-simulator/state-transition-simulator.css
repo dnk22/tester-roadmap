@@ -1,0 +1,245 @@
+.b03-simulator {
+  --b03-card-inset: clamp(16px, 2vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.b03-simulator > *,
+.b03-active > *,
+.b03-paper > *,
+.b03-criteria > *,
+.b03-trace > li,
+.b03-option-grid > .decision-option {
+  margin-block-start: 0;
+  min-inline-size: 0;
+}
+
+.b03-simulator .b03-model-region {
+  margin-inline: calc(-1 * var(--b03-card-inset));
+  padding-inline: 0;
+  inline-size: auto;
+  max-inline-size: none;
+  justify-self: stretch;
+}
+
+.b03-simulator .b03-model-figure {
+  inline-size: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.b03-model-art {
+  position: relative;
+  inline-size: 100%;
+  margin-inline: auto;
+  forced-color-adjust: none;
+}
+
+.b03-model-art img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+
+.b03-model-art img[data-b03-image-hidden] {
+  visibility: hidden;
+}
+
+.b03-model-figure[data-b03-geometry-ready="false"] .b03-model-overlay {
+  visibility: hidden;
+}
+
+.b03-model-figure .b03-graph-message {
+  margin: 0.5rem var(--b03-card-inset);
+  color: var(--tl-muted);
+}
+
+.b03-model-art .b03-model-overlay {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  pointer-events: none;
+  fill: none;
+  stroke: #17212f;
+}
+
+.b03-state-mark:not([data-f04-mark]),
+.b03-edge-mark:not([data-f04-mark]) {
+  visibility: hidden;
+}
+
+.b03-state-mark[data-current] {
+  stroke-width: 4;
+}
+
+.b03-state-mark[data-visited]:not([data-current]) {
+  stroke-width: 3;
+}
+
+.b03-edge-mark {
+  stroke-width: 5;
+}
+
+.b03-edge-mark[data-latest] {
+  stroke-width: 7;
+}
+
+.b03-model-figure figcaption {
+  margin: 0.5rem var(--b03-card-inset);
+  color: var(--tl-muted);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.b03-graph-legend {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.25rem var(--b03-card-inset) 0;
+}
+
+.b03-simulator .b03-graph-legend p,
+.b03-simulator .b03-criterion p,
+.b03-simulator .b03-trace p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.b03-matrix-region,
+.b03-paper,
+.b03-active {
+  min-inline-size: 0;
+}
+
+.b03-active,
+.b03-criteria {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.b03-simulator :is(.b03-matrix-region, .b03-paper) .lc-table-scroll {
+  margin-block: 0.5rem;
+}
+
+.b03-simulator .lc-table-scroll.b03-paper-scroll table {
+  min-inline-size: 44rem;
+}
+
+.b03-simulator .lc-table-scroll.b03-paper-scroll thead th:first-child {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.b03-simulator table caption {
+  padding: 0.5rem;
+  text-align: start;
+  font-weight: 600;
+}
+
+.b03-simulator .b03-cell-evidence {
+  display: block;
+  margin-block-start: 0.25rem;
+  color: var(--tl-muted);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.b03-simulator td[data-f04-mark="active"] {
+  box-shadow: inset 0 0 0 2px var(--tl-accent);
+}
+
+.b03-simulator td[data-f04-mark="active"][data-outcome="rejected"] {
+  box-shadow: inset 0 0 0 2px var(--tl-error);
+}
+
+.b03-simulator td[data-f04-mark="active"] .b03-cell-evidence {
+  color: var(--tl-text);
+  font-weight: 600;
+}
+
+.b03-option-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+}
+
+.b03-simulator .b03-option-grid > .decision-option {
+  min-block-size: var(--tl-control-height);
+}
+
+.b03-simulator fieldset:disabled .decision-option {
+  cursor: default;
+}
+
+.b03-simulator .interactive-actions > .tl-button {
+  flex: 1 1 10rem;
+  min-block-size: var(--tl-control-height);
+  min-inline-size: 0;
+  white-space: normal;
+  margin-block-start: 0;
+  align-self: stretch;
+}
+
+.b03-lock-note,
+.b03-status,
+.b03-criterion,
+.b03-trace li {
+  padding: 0.75rem;
+  border: 1px solid var(--tl-border);
+  border-radius: var(--tl-radius-md);
+}
+
+.b03-lock-note,
+.b03-status {
+  background: var(--tl-surface);
+}
+
+.b03-latest {
+  min-inline-size: 0;
+}
+
+.b03-simulator .b03-trace {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.25rem;
+}
+
+.b03-simulator .b03-trace p + p,
+.b03-simulator .b03-criterion p + p {
+  margin-block-start: 0.5rem;
+}
+
+.b03-coverage h4 {
+  margin-block: 0 0.5rem;
+}
+
+.b03-criterion strong {
+  white-space: nowrap;
+  color: var(--tl-accent-selected-text);
+}
+
+@container (min-width: 38rem) {
+  .b03-option-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (forced-colors: active) {
+  .b03-simulator td[data-f04-mark="active"] {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+
+  .b03-simulator .b03-model-art {
+    forced-color-adjust: none;
+  }
+}

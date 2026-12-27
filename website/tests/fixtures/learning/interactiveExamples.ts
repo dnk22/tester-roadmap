@@ -1,4 +1,5 @@
 import type { InteractiveDefinition } from "../../../src/features/learning/interactive/interactiveRegistry.ts";
+import { partitionBoundaryExplorerExamples } from "../../../src/features/learning/interactive/partition-boundary-explorer/explorerSchemas.ts";
 
 export const vietnameseFlow = {
   id: "observation-flow",
@@ -305,3 +306,48 @@ export const englishScenario = {
     ],
   },
 } satisfies InteractiveDefinition;
+
+export const f04Examples = [
+  {
+    id: "f04-gallery-ep",
+    engineKey: "partition-boundary-explorer",
+    engineVersion: 1,
+    config: partitionBoundaryExplorerExamples.ep,
+  },
+  {
+    id: "f04-gallery-pairs",
+    engineKey: "partition-boundary-explorer",
+    engineVersion: 1,
+    config: partitionBoundaryExplorerExamples.pairs,
+  },
+  {
+    id: "f04-gallery-bva",
+    engineKey: "partition-boundary-explorer",
+    engineVersion: 1,
+    config: partitionBoundaryExplorerExamples.bva,
+  },
+  {
+    id: "f04-gallery-b02",
+    engineKey: "decision-table-builder",
+    engineVersion: 1,
+    config: { title: "Lập bảng quyết định", model: "b02" },
+  },
+  {
+    id: "f04-gallery-b03",
+    engineKey: "state-transition-simulator",
+    engineVersion: 1,
+    config: {
+      title: "Mô phỏng chuyển trạng thái của đơn hàng",
+      model: "b03-order",
+    },
+  },
+  {
+    id: "f04-gallery-coverage",
+    engineKey: "code-coverage-visualizer",
+    engineVersion: 1,
+    config: {
+      title: "Lần theo đoạn xử lý phí",
+      fixture: "shipping-fee-fragment-v1",
+    },
+  },
+] satisfies InteractiveDefinition[];

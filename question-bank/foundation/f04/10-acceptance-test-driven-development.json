@@ -1,0 +1,475 @@
+[
+  {
+    "question": {
+      "id": "f04-10-q01",
+      "lessonId": "foundation-f04-acceptance-test-driven-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm sắp xây chức năng công bố nhãn trên bảng. Họ muốn dùng Acceptance Test-Driven Development (ATDD). Trình tự nào phù hợp?",
+      "options": [
+        {
+          "id": "c",
+          "content": "Viết kịch bản tự động từ bản nháp, chạy rồi mới mời nghiệp vụ giải thích kết quả mong đợi."
+        },
+        {
+          "id": "b",
+          "content": "Chốt tiêu chí cùng nhóm, thiết kế Test Case trước khi lập trình, rồi chạy khi có phần mềm."
+        },
+        {
+          "id": "a",
+          "content": "Xây chức năng theo bản nháp, ghi lại cách nó đang chạy rồi dùng đó để chốt phép kiểm."
+        },
+        {
+          "id": "d",
+          "content": "Cùng chốt tiêu chí trước khi xây; sau khi thấy chức năng chạy được, mới thiết kế các Test Case chấp nhận."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Với ATDD (cả nhóm thiết kế cách kiểm tra tiêu chí chấp nhận trước khi lập trình để định hướng phát triển), nghiệp vụ, phát triển và kiểm thử dùng các ví dụ đã rõ để thiết kế Test Case trước khi làm tính năng. Khi có phần mềm kiểm được, mới có kết quả thực thi. Chỉ chốt tiêu chí rồi hoãn thiết kế phép kiểm đến sau, hoặc viết tự động trên yêu cầu chưa rõ, bỏ qua mục đích định hướng triển khai từ sớm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phát triển hướng kiểm thử chấp nhận (ATDD)",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-10-q02",
+      "lessonId": "foundation-f04-acceptance-test-driven-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đã có ví dụ về chú giải của nút “Lưu bản sao” khi đã có tên tệp. Riêng trường hợp chưa có tên, bản nháp chỉ ghi “hiện thông báo phù hợp”. Các bên chưa chốt thông báo thay thế và hiện chưa có phần mềm để chạy. Việc nào giúp nhóm tiếp tục thiết kế kiểm thử theo ATDD?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chọn thông báo đang dùng ở nút khác, coi đó là kết quả mong đợi và ghi phép kiểm đạt theo ví dụ."
+        },
+        {
+          "id": "d",
+          "content": "Cùng chốt lời nhắn khi thiếu tên, viết Test Case theo lời nhắn đó và ghi “Chưa chạy”."
+        },
+        {
+          "id": "c",
+          "content": "Bỏ trường hợp chưa có tên khỏi buổi trao đổi; sau khi tự động hóa trường hợp có tên mới quay lại."
+        },
+        {
+          "id": "b",
+          "content": "Ghi chỉ cần hiện bất kỳ thông báo nào; để người phát triển quyết định nội dung rồi dùng bản chạy để chấm."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Điều còn thiếu là hành vi được các bên đồng ý. Sau khi làm rõ, nhóm có thể thiết kế phép kiểm có kết quả mong đợi mà không cần có phần mềm chạy ngay. Dùng tạm lời nhắn khác hay chấp nhận mọi lời nhắn đều tự thay tiêu chí. Tự động hóa không phải điều kiện để bắt đầu hoặc bằng chứng đã chạy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phát triển hướng kiểm thử chấp nhận (ATDD)",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-10-q03",
+      "lessonId": "foundation-f04-acceptance-test-driven-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Tùy chọn hiện lời nhắc đã được triển khai. Sau khi thấy màn hình đã được làm xong, tester tự viết thêm ví dụ. Chưa có bằng chứng cả nhóm cùng dùng Test Case đó trước khi làm tính năng. Nhận định nào có căn cứ?",
+      "options": [
+        {
+          "id": "c",
+          "content": "Đây là bằng chứng ATDD nếu ví dụ được chạy tự động sau đó, dù lúc xây chưa có phép kiểm."
+        },
+        {
+          "id": "b",
+          "content": "Đây là bằng chứng ATDD nếu ví dụ mô tả điều người dùng quan sát, bất kể thời điểm và người tham gia."
+        },
+        {
+          "id": "a",
+          "content": "Ví dụ giúp kiểm sau triển khai, nhưng chưa chứng minh nhóm đã dùng nó để dẫn hướng xây tính năng."
+        },
+        {
+          "id": "d",
+          "content": "Ví dụ không dùng để kiểm được vì mọi phép kiểm chấp nhận đều phải được viết trước khi xây."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Phép kiểm viết sau vẫn có thể hữu ích. Điều chưa có bằng chứng là việc cộng tác làm rõ và thiết kế phép kiểm trước, rồi dùng nó để định hướng việc triển khai. Cách diễn đạt quan sát được hay tự động hóa sau đó không chứng minh phần việc trước triển khai.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phát triển hướng kiểm thử chấp nhận (ATDD)",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-10-q04",
+      "lessonId": "foundation-f04-acceptance-test-driven-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong ứng dụng ghi chú giả lập, nhóm chốt: từ trạng thái chưa ghim, nút Ghim thêm ghi chú vào danh sách ghim nếu ghi chú được đánh dấu Công khai và do chính người đang thao tác tạo. Nếu thiếu một trong hai điều kiện, nút báo “Không thể ghim” và danh sách không đổi. Nếu chủ ghi chú đã ghim chuyển nó sang Riêng tư, ghi chú phải rời danh sách ghim. Bộ thiết kế nào kiểm cả thao tác thành công, một trường hợp bị từ chối và hành vi sau khi đổi trạng thái?",
+      "options": [
+        {
+          "id": "b",
+          "content": "Công khai của mình: bấm Ghim, mong ghi chú vào danh sách. Công khai của người khác: bấm Ghim, mong cũng được thêm. Ghi chú của mình đang ghim: chuyển sang Riêng tư, mong ghi chú rời danh sách."
+        },
+        {
+          "id": "a",
+          "content": "Công khai của mình: bấm Ghim, mong ghi chú vào danh sách. Công khai của người khác: bấm Ghim, mong hiện “Không thể ghim” và danh sách không đổi. Chuyển ghi chú của mình chưa ghim sang Riêng tư, mong danh sách không đổi."
+        },
+        {
+          "id": "d",
+          "content": "Công khai của mình: bấm Ghim, mong ghi chú vào danh sách. Riêng tư của mình: bấm Ghim, mong hiện “Không thể ghim” nhưng danh sách thêm ghi chú. Ghi chú của mình đang ghim: chuyển sang Riêng tư, mong ghi chú rời danh sách."
+        },
+        {
+          "id": "c",
+          "content": "Công khai của mình: bấm Ghim, mong ghi chú vào danh sách. Công khai của người khác: bấm Ghim, mong hiện “Không thể ghim” và danh sách không đổi. Ghi chú của mình đang ghim: chuyển sang Riêng tư, mong ghi chú rời danh sách."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Cả Công khai và đúng chủ đều cần có để phép kiểm đầu mong thêm ghi chú. Ghi chú Công khai của người khác giữ một điều kiện đúng để kiểm điều kiện còn lại, với cả thông báo “Không thể ghim” và danh sách giữ nguyên. Phép kiểm khi đổi trạng thái phải bắt đầu từ một ghi chú đang ghim; đổi một ghi chú chưa ghim không cho thấy mục đã được gỡ. Báo từ chối nhưng vẫn thêm cũng sai.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phát triển hướng kiểm thử chấp nhận (ATDD)",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 2,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-10-q05",
+      "lessonId": "foundation-f04-acceptance-test-driven-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm chốt hai tiêu chí cho màn Tùy chọn điều hướng. Lưu lựa chọn “Thu gọn” thì lần sau mở lại màn vẫn thấy lựa chọn đó. Trong lượt thử bằng bàn phím, bắt đầu với lựa chọn “Thu gọn”. Khi dùng bàn phím kích hoạt Khôi phục, hệ thống đổi về “Mở rộng” và đưa Focus (vị trí nhận thao tác bàn phím) tới tiêu đề “Điều hướng”. Cách thiết kế nào có phép kiểm cho chức năng Lưu và đủ cả hai quan sát khi Khôi phục?",
+      "options": [
+        {
+          "id": "c",
+          "content": "Lưu “Thu gọn”, đọc lời nhắn lưu xong mà không mở lại. Từ “Thu gọn”, kích hoạt Khôi phục bằng bàn phím và kiểm đúng hai kết quả đã chốt."
+        },
+        {
+          "id": "a",
+          "content": "Lưu “Thu gọn”, mở lại và đọc lựa chọn. Kích hoạt Khôi phục bằng bàn phím từ “Thu gọn”, xem lựa chọn “Mở rộng” và xem vị trí cuộn của màn hình có thay đổi không."
+        },
+        {
+          "id": "d",
+          "content": "Lưu “Thu gọn”, mở lại và đọc lựa chọn. Dùng chuột kích hoạt Khôi phục, kiểm “Mở rộng” và vị trí Focus."
+        },
+        {
+          "id": "b",
+          "content": "Lưu rồi mở lại để kiểm “Thu gọn”. Từ “Thu gọn”, Khôi phục bằng bàn phím; kiểm “Mở rộng” và Focus tại tiêu đề “Điều hướng”."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Việc mở lại mới đối chiếu được lựa chọn đã giữ. Với Khôi phục, cần đúng điều kiện dùng bàn phím, kiểm giá trị trở về mặc định và Focus ở đúng tiêu đề. Việc trang cuộn không chứng minh Focus đã ở đúng nơi. Lời nhắn lưu xong và thao tác chuột không thay cho hai điều kiện đã chốt.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phát triển hướng kiểm thử chấp nhận (ATDD)",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-10-q06",
+      "lessonId": "foundation-f04-acceptance-test-driven-development",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Trong mô hình tùy chọn thông báo ngoại tuyến, khi chọn một chế độ được hỗ trợ rồi bấm Lưu, hệ thống thay giá trị đã lưu bằng chế độ vừa chọn và hiện “Đã lưu”. Tắt tiếng và Có lời nhắc đều được hỗ trợ. Mục Rung là lựa chọn thử không được hỗ trợ: nếu chọn mục này rồi bấm Lưu phải hiện “Không hỗ trợ” và giữ chế độ đang lưu. Chọn tất cả Test Case (mô tả dữ liệu, thao tác và kết quả mong đợi) khớp với các tiêu chí này.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đang lưu Có lời nhắc, chọn Tắt tiếng rồi bấm Lưu: hệ thống lưu Tắt tiếng và hiện “Đã lưu”."
+        },
+        {
+          "id": "b",
+          "content": "Đang lưu Tắt tiếng, chọn Rung rồi bấm Lưu: hệ thống giữ Tắt tiếng và hiện “Không hỗ trợ”."
+        },
+        {
+          "id": "c",
+          "content": "Đang lưu Có lời nhắc, chọn Rung rồi bấm Lưu: hệ thống giữ Có lời nhắc và hiện “Đã lưu”."
+        },
+        {
+          "id": "d",
+          "content": "Đang lưu Tắt tiếng, chọn Có lời nhắc rồi bấm Lưu: hệ thống lưu Có lời nhắc và hiện “Đã lưu”."
+        }
+      ],
+      "correctAnswers": ["a", "b", "d"],
+      "explanation": "Cả hai lựa chọn được hỗ trợ đều phải được lưu khi chọn và bấm Lưu, với nhãn “Đã lưu”. Rung phải giữ chế độ cũ và báo “Không hỗ trợ”. Kiểm đúng việc giữ chế độ mà đòi nhãn “Đã lưu” vẫn đặt sai một phần kết quả mong đợi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phát triển hướng kiểm thử chấp nhận (ATDD)",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-10-q07",
+      "lessonId": "foundation-f04-acceptance-test-driven-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm chốt: khi Ẩn kết quả cuối cùng, danh sách trống và hiện lời nhắn “Không còn kết quả”. Lời nhắn phải xuất hiện chậm nhất sau 3 nhịp, tính từ khi hệ thống xác nhận thao tác Ẩn; lời nhắn vẫn hiện khi danh sách còn trống. Đồng hồ mô phỏng chỉ đếm các nhịp nguyên. Trong Test Case đang thiết kế, giả sử hệ thống xác nhận thao tác Ẩn ở nhịp 20; bạn dự kiến quan sát ở nhịp 23. Cặp điều cần đối chiếu nào đúng?",
+      "options": [
+        {
+          "id": "c",
+          "content": "Lời nhắn đúng có mặt ở nhịp 23; kết luận phần mềm đã chạy đạt và lời nhắn bắt đầu xuất hiện chính xác ở nhịp đó."
+        },
+        {
+          "id": "d",
+          "content": "Danh sách trống với đúng lời nhắn; lời nhắn phải nhìn thấy được ở nhịp 23 vì 23 − 20 = 3 nằm trong giới hạn."
+        },
+        {
+          "id": "a",
+          "content": "Danh sách trống; lời nhắn đúng phải hiện trước nhịp 23, đúng nhịp 23 vẫn trễ."
+        },
+        {
+          "id": "b",
+          "content": "Danh sách trống tại nhịp 23; chỉ cần xác nhận danh sách trống để kết luận lời nhắn đúng hạn."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Phép kiểm chức năng đối chiếu danh sách trống và đúng lời nhắn. Điều kiện thời gian gồm cả đúng 3 nhịp, nên có thể kiểm lời nhắn đã nhìn thấy được khi đến hạn ở nhịp 23. Một quan sát ở nhịp 23 không cho biết đó là nhịp đầu tiên nó xuất hiện. Đây là thiết kế chưa chạy, không phải kết quả đạt.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phát triển hướng kiểm thử chấp nhận (ATDD)",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-10-q08",
+      "lessonId": "foundation-f04-acceptance-test-driven-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Trình sửa chú thích có hai tiêu chí đã chốt: (1) khi lưu mẫu “Tối”, mở lại màn Chỉnh sửa phải thấy mẫu “Tối” còn được chọn; (2) ở vùng xem trước mà mỗi dòng chứa tối đa 12 ký tự, câu “Sân ga lúc sớm” phải hiển thị đủ, được xuống dòng ở khoảng trắng. Hai Test Case hiện có đều chỉ lưu rồi mở lại màn Chỉnh sửa để kiểm mẫu đã chọn. Test Case nào kiểm được tiêu chí còn thiếu?",
+      "options": [
+        {
+          "id": "b",
+          "content": "Dùng vùng xem trước giới hạn 12 ký tự mỗi dòng; đổi mẫu thành “Tối” rồi mở lại màn Chỉnh sửa, kiểm còn chọn “Tối”."
+        },
+        {
+          "id": "d",
+          "content": "Dùng vùng xem trước giới hạn 12 ký tự mỗi dòng; mở xem trước và kiểm có nhãn “Tối”, không đối chiếu câu đã hiển thị."
+        },
+        {
+          "id": "c",
+          "content": "Mở xem trước câu “Sân ga lúc sớm” ở vùng giới hạn 20 ký tự mỗi dòng; kiểm cả câu hiển thị trên một dòng."
+        },
+        {
+          "id": "a",
+          "content": "Với vùng xem trước giới hạn 12 ký tự mỗi dòng, mở xem trước câu đã nêu; kiểm cả câu hiển thị đầy đủ, mỗi dòng không quá 12 ký tự và chỉ xuống dòng ở khoảng trắng."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Hai Test Case hiện có kiểm trạng thái mẫu sau khi lưu. Test Case mới cần đúng câu và ba điều cần quan sát theo tiêu chí hiển thị: cả câu hiện đầy đủ, mỗi dòng có tối đa 12 ký tự, và chỉ xuống dòng tại khoảng trắng. Thay mẫu hay kiểm nhãn mẫu không kiểm phần đó; chiều rộng 20 thay đổi bối cảnh. Thiếu Test Case trong thiết kế không nói phần mềm đã có lỗi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phát triển hướng kiểm thử chấp nhận (ATDD)",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 2,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-10-q09",
+      "lessonId": "foundation-f04-acceptance-test-driven-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Ba tiêu chí cho ngôn ngữ giao diện đã được chốt: (1) đổi từ Tiếng Việt sang English thì nhãn “Cài đặt” đổi thành “Settings”; (2) sau thao tác đổi đó bằng bàn phím, tiêu điểm vẫn ở nút Ngôn ngữ; (3) từ English, chọn Khôi phục thì nhãn trở về “Cài đặt”. Hai Test Case A và B đều đổi từ Tiếng Việt sang English bằng bàn phím. A đối chiếu nhãn, B đối chiếu tiêu điểm. Nên sửa bộ Test Case thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ A, bỏ B vì dùng cùng bước đổi, rồi thêm một Test Case Khôi phục từ English."
+        },
+        {
+          "id": "b",
+          "content": "Giữ cả hai Test Case nhưng thay kết quả mong đợi của B bằng nhãn “Cài đặt” ngay sau thao tác đổi sang English."
+        },
+        {
+          "id": "d",
+          "content": "Giữ A và B, không thêm Test Case vì có thể suy ra Khôi phục đúng từ việc đổi sang English."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm cả nhãn lẫn tiêu điểm, có thể trong cùng một Test Case; thêm Test Case chọn Khôi phục từ English và kiểm nhãn “Cài đặt”."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Cùng dữ liệu và thao tác không làm hai kết quả mong đợi trùng nhau. Dù giữ hai Test Case hay gộp thành một, phải kiểm cả nhãn lẫn tiêu điểm. Khôi phục bắt đầu ở trạng thái khác và là thao tác khác, nên cần Test Case riêng cho tiêu chí 3; không suy ra đúng từ chiều đổi ngôn ngữ còn lại.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phát triển hướng kiểm thử chấp nhận (ATDD)",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-10-q10",
+      "lessonId": "foundation-f04-acceptance-test-driven-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảng truy vết của một tính năng ghi rõ: mỗi tiêu chí chấp nhận có ít nhất một Test Case tương ứng, với dữ liệu, thao tác và kết quả mong đợi. Cả bộ đang ở trạng thái “Chưa chạy”. Báo cáo nào đúng với bằng chứng hiện có?",
+      "options": [
+        {
+          "id": "b",
+          "content": "Theo bảng, đã có Test Case để kiểm từng tiêu chí. Chưa có kết quả chạy để kết luận đáp ứng tiêu chí."
+        },
+        {
+          "id": "a",
+          "content": "Tính năng đạt các tiêu chí vì mỗi tiêu chí đã có một kết quả mong đợi ghi rõ."
+        },
+        {
+          "id": "d",
+          "content": "Chưa có gì để báo về thiết kế vì phải chạy xong mới có thể biết tiêu chí nào đã có Test Case."
+        },
+        {
+          "id": "c",
+          "content": "Đã đủ bằng chứng để chấp nhận tính năng, chỉ chưa thể chọn thời điểm phát hành."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Bảng truy vết cho thấy phạm vi đã được thiết kế, không cho thấy phần mềm đã làm gì. Kết quả mong đợi không phải kết quả thực tế. Cần chạy và ghi nhận bằng chứng trước khi đánh giá tính năng; việc chấp nhận và phát hành còn là các quyết định riêng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phát triển hướng kiểm thử chấp nhận (ATDD)",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-10-q11",
+      "lessonId": "foundation-f04-acceptance-test-driven-development",
+      "type": "SINGLE_CHOICE",
+      "content": "Công cụ nhập chú thích đã chốt: nếu mã chưa tồn tại, hệ thống lưu chính dòng chữ vừa nhập cho mã đó. Nếu mã đã tồn tại, công cụ phải báo “Mã đã có” và không thay dòng chữ đang lưu. Test Case hiện có nhập mã K8 chưa tồn tại với “Sương sớm”, rồi đọc lại đúng dòng chữ của K8. Giữ Test Case hiện có. Bạn chỉ muốn bổ sung một Test Case để kiểm đủ phần hành vi còn thiếu. Chọn cách đáp ứng yêu cầu đó.",
+      "options": [
+        {
+          "id": "d",
+          "content": "P4 đã có “Bờ kè”, nhập “Mây sáng” với P4; mong báo “Mã đã có” và đọc lại vẫn là “Bờ kè”."
+        },
+        {
+          "id": "a",
+          "content": "Thêm Test Case nhập mã P4 chưa tồn tại với “Nắng nhẹ”, rồi đọc lại chữ của P4."
+        },
+        {
+          "id": "b",
+          "content": "Chuẩn bị P4 đã lưu “Bờ kè”, nhập “Mây sáng” với P4 và chỉ đối chiếu lời báo “Mã đã có”."
+        },
+        {
+          "id": "c",
+          "content": "Chuẩn bị P4 đã lưu “Bờ kè”, nhập lại chính “Bờ kè” với P4, kiểm lời báo và thấy chữ vẫn như cũ."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Test Case K8 được thiết kế để kiểm nhánh mã mới. Một Test Case dùng mã đã có nhưng nhập dòng chữ khác với nội dung đang lưu là đủ để kiểm cả lời báo và việc không ghi đè. Chỉ nhìn lời báo bỏ sót dữ liệu đã lưu; nhập lại đúng chữ cũ không phân biệt giữ nguyên với ghi đè bằng cùng giá trị.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phát triển hướng kiểm thử chấp nhận (ATDD)",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

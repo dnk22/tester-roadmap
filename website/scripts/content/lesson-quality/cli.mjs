@@ -248,13 +248,13 @@ try {
 } finally {
   for (const server of servers) server.kill();
   if (fixture) await fixture.dispose();
-  if (report.result !== "NOT_APPLICABLE" || report.calibration) {
-    await mkdir(output, { recursive: true });
-    await writeFile(
-      join(output, "lesson-quality.json"),
-      JSON.stringify(publicReport(report), null, 2) + "\n",
-    );
-  }
+  // The standalone candidate artifact also records a real no-op run, so a
+  // missing archive is never confused with an explicit NOT_APPLICABLE result.
+  await mkdir(output, { recursive: true });
+  await writeFile(
+    join(output, "lesson-quality.json"),
+    JSON.stringify(publicReport(report), null, 2) + "\n",
+  );
   const heading = `CP-QG10 ${report.result} · candidate ${candidate} · ${report.units.length} affected unit(s)`;
   const quiz = quizPreviews()
     .map(

@@ -1,0 +1,418 @@
+[
+  {
+    "question": {
+      "id": "f04-01-q01",
+      "lessonId": "foundation-f04-test-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Ở sảnh một phòng trưng bày, tài liệu đã duyệt quy định: sau khi quét vé hợp lệ, thẻ hiện trên màn hình ki-ốt có tên người tham dự. Bạn chuẩn bị kiểm chức năng hiển thị thẻ trên ki-ốt, không kiểm riêng máy in. Trong phạm vi này, đâu là Test Basis và Test Object?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Test Basis: ảnh một thẻ đã hiển thị. Test Object: quy tắc quét vé."
+        },
+        {
+          "id": "b",
+          "content": "Test Basis: quy tắc đã duyệt. Test Object: chức năng hiển thị thẻ."
+        },
+        {
+          "id": "c",
+          "content": "Test Basis: tên người tham dự trong vé mẫu. Test Object: mẫu dữ liệu của vé."
+        },
+        {
+          "id": "d",
+          "content": "Test Basis: mã xử lý của máy in. Test Object: toàn bộ luồng phát thẻ."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Quy tắc đã duyệt là Test Basis (căn cứ để thiết kế test): nó cho bạn biết ki-ốt phải làm gì sau khi quét vé hợp lệ. Phần đang được đánh giá, tức Test Object, là chức năng hiển thị thẻ. Vé mẫu là dữ liệu đầu vào, còn ảnh thẻ đã hiển thị là bằng chứng quan sát; chúng không thay cho quy tắc về hành vi mong đợi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân tích kiểm thử",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Căn cứ và đối tượng kiểm thử"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-01-q02",
+      "lessonId": "foundation-f04-test-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc đã duyệt: “Hệ thống chỉ cho xem trước bản tin nếu bản tin có nội dung và người yêu cầu có vai trò người duyệt.” Quy tắc không nói khi nào hệ thống chắc chắn mở bản xem trước. Kết luận nào có căn cứ chỉ từ quy tắc này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Người duyệt có bản tin không rỗng phải mở được bản xem trước; hai điều kiện đã đủ để cho phép."
+        },
+        {
+          "id": "b",
+          "content": "Người xem thường có thể mở bản xem trước nếu bản tin có nội dung; vai trò chỉ ảnh hưởng lúc bản tin rỗng."
+        },
+        {
+          "id": "c",
+          "content": "Với người duyệt, bản tin rỗng phải bị từ chối; với người xem thường, quy tắc chưa có căn cứ để kết luận."
+        },
+        {
+          "id": "d",
+          "content": "Người xem thường không được xem trước; chưa thể khẳng định người duyệt được xem trước ngay cả khi bản tin có nội dung."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "`Chỉ … nếu` đặt ra điều kiện cần. Người xem thường thiếu vai trò bắt buộc nên không được xem trước dù bản tin có nội dung. Tương tự, người duyệt cũng không được xem bản tin rỗng. Khi đã có cả nội dung lẫn đúng vai trò, câu này không cho biết liệu còn điều kiện nào khác; cần làm rõ trước khi chốt một Test Case có kết quả mong đợi là mở được.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích kiểm thử",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Đọc điều kiện cần trong quy tắc"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-01-q03",
+      "lessonId": "foundation-f04-test-analysis",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Khi người biên tập lưu một chú thích đúng định dạng, đặc tả yêu cầu chú thích vừa lưu xuất hiện đúng một lần trên trang ảnh, và mục Lịch sử được thêm đúng một dòng mới ghi ngày của lượt lưu này. Trước lượt lưu này, ảnh dùng để thử chưa có chú thích nào. Bạn biết ngày lưu của lượt thử. Những điều kiện kiểm thử quan sát được nào bám trực tiếp vào đặc tả? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Trang ảnh hiển thị chú thích vừa lưu đúng một lần."
+        },
+        {
+          "id": "b",
+          "content": "Nút Lưu chỉ hoạt động khi chú thích có ít nhất 10 ký tự."
+        },
+        {
+          "id": "c",
+          "content": "Mục Lịch sử có đúng một dòng mới với ngày lưu tương ứng."
+        },
+        {
+          "id": "d",
+          "content": "Test Case dùng mọi cách mở mục Lịch sử để quan sát cùng một lượt lưu."
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Một lượt lưu có hai nơi để quan sát: chú thích trên ảnh và dòng mới trong Lịch sử. Thấy chú thích đúng chưa chứng minh Lịch sử đúng, và ngược lại. Đặc tả không đặt ngưỡng 10 ký tự; việc chọn đường mở Lịch sử thuộc cách thực hiện test, không phải một hành vi mà câu yêu cầu này cam kết.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích kiểm thử",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Tách hai điều kiện từ một yêu cầu"
+        }
+      ],
+      "status": "draft",
+      "version": 2,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-01-q04",
+      "lessonId": "foundation-f04-test-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Từ điều kiện “Chọn `Màu tối` thì màn hình cài đặt dùng nền tối”, Vân viết: mở Cài đặt ở chế độ sáng, chọn `Màu tối`, mong đợi nền màn hình chuyển tối. Vân chưa chuẩn bị thiết bị hoặc chạy thử. Việc Vân vừa làm thuộc hoạt động nào?",
+      "options": [
+        { "id": "a", "content": "Test Design" },
+        { "id": "b", "content": "Test Analysis" },
+        { "id": "c", "content": "Test Implementation" },
+        { "id": "d", "content": "Test Execution" }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Điều kiện cần kiểm đã có. Vân chọn trạng thái ban đầu, thao tác và kết quả mong đợi, tức đã làm Test Design (thiết kế cách kiểm). Vân chưa chuẩn bị thiết bị để thực hiện Test Case này, nên chưa làm phần việc đó của Test Implementation. Vân cũng chưa chạy test để có kết quả quan sát.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân tích kiểm thử",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Phân biệt công việc theo đầu ra"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-01-q05",
+      "lessonId": "foundation-f04-test-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Test Case xuất tệp ngoại tuyến đã ghi dữ liệu mẫu, thao tác xuất và nội dung mong đợi. Theo kế hoạch chạy, tester còn phải nạp bản dữ liệu mẫu vào máy thử và xếp Test Case này chạy sau Test Case tạo dữ liệu. Công việc còn lại, trước khi bấm Xuất, thuộc nhóm nào?",
+      "options": [
+        { "id": "a", "content": "Test Analysis" },
+        { "id": "b", "content": "Test Design" },
+        { "id": "c", "content": "Test Implementation" },
+        { "id": "d", "content": "Test Execution" }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Test Case đã mô tả cách kiểm. Đưa dữ liệu mẫu vào máy và sắp thứ tự chạy biến thiết kế thành bộ test có thể thực hiện: đó là Test Implementation (chuẩn bị để chạy test). Chỉ khi thực hiện thao tác xuất và quan sát tệp, tester mới có kết quả thực tế để đối chiếu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích kiểm thử",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Chuẩn bị trước khi chạy test"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-01-q06",
+      "lessonId": "foundation-f04-test-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc đã duyệt yêu cầu máy quét hiện `Kho B` với thẻ B-17. Trong lượt kiểm, Thảo quét đúng thẻ B-17 và thấy `Kho A`. Dòng nào ghi đúng đầu ra của Test Execution (chạy test và đối chiếu kết quả) cho chính lượt này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sửa Expected Result thành `Kho A` để Test Case khớp với nhãn mà máy đang hiện."
+        },
+        {
+          "id": "b",
+          "content": "Ghi Test Basis mới là nhãn `Kho A` trên máy, chờ lần quét tiếp theo mới đối chiếu."
+        },
+        {
+          "id": "c",
+          "content": "Ghi một điều kiện kiểm thử mới cho thẻ kho A; chưa thể ghi kết quả của thẻ B-17."
+        },
+        {
+          "id": "d",
+          "content": "Giữ Expected Result `Kho B`, ghi Actual Result `Kho A`, đánh dấu Không đạt cho lượt kiểm."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Expected Result (kết quả mong đợi) đến từ quy tắc đã duyệt: `Kho B`. Actual Result (kết quả thực tế) là nhãn thật sự thấy: `Kho A`. Hai nhãn khác nhau nên lượt kiểm không đạt; kết quả này chưa cho biết nguyên nhân, và cũng không phải lý do tự sửa yêu cầu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích kiểm thử",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Ghi kết quả thực tế mà không đổi tiêu chí"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-01-q07",
+      "lessonId": "foundation-f04-test-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong sổ bàn giao thiết bị, điều phối viên được đánh dấu phiếu `Đã nhận`; khách mời chỉ được xem, không được đánh dấu. Quy tắc chưa nói điều gì xảy ra nếu người có quyền gửi lại yêu cầu sau khi đường truyền bị gián đoạn. Khi phân tích kiểm thử, bạn nên lập kế hoạch thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tạm dừng kiểm cả hai vai trò cho đến khi có quy tắc hoàn chỉnh cho thao tác gửi lại."
+        },
+        {
+          "id": "b",
+          "content": "Giữ các điều kiện đã rõ về quyền; hỏi người phụ trách yêu cầu về kết quả khi gửi lại."
+        },
+        {
+          "id": "c",
+          "content": "Chốt thao tác gửi lại phải bị từ chối vì nó không thuộc quy tắc về lần đánh dấu đầu tiên."
+        },
+        {
+          "id": "d",
+          "content": "Lấy kết quả khi gửi lại trên bản hiện tại làm kết quả mong đợi, rồi tiếp tục kiểm quyền."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Điều đã chốt là ai có quyền đánh dấu, nên vẫn có thể viết điều kiện kiểm cho hành vi đó. Với lần gửi lại, cần hỏi người phụ trách yêu cầu, chẳng hạn: nếu lần đầu chưa được ghi nhận, khi gửi lại thành công phiếu cần ở trạng thái nào? Không cần dừng phần đã rõ hoặc tự coi hành vi quan sát được trên phiên bản đang thử là đúng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích kiểm thử",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Tách kiểm thử đã rõ khỏi hành vi mở"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-01-q08",
+      "lessonId": "foundation-f04-test-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Yêu cầu nói “Sau khi chọn Khôi phục, ứng dụng khôi phục bản nháp nhanh và hiện đúng dòng `Bản nháp đã khôi phục`.” Nội dung thông báo đã được duyệt. Chưa có mốc đo, môi trường thử hoặc thời gian tối đa. Bạn nên xử lý hai điểm cần kiểm này thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tạm hoãn cả hai điểm kiểm cho đến khi người phụ trách yêu cầu chốt cách đo và mức thời gian."
+        },
+        {
+          "id": "b",
+          "content": "Kiểm nội dung thông báo; dùng thời lượng đo lần đầu trên máy hiện tại làm mức tối đa cho các lần sau."
+        },
+        {
+          "id": "c",
+          "content": "Đối chiếu nội dung thông báo; hỏi người phụ trách yêu cầu để thống nhất mốc bắt đầu, mốc kết thúc, môi trường và ngưỡng."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm thông báo; lấy thời điểm người dùng bấm lại làm mốc chấp nhận, vì đây là điều có thể quan sát."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Chuỗi thông báo có thể kiểm ngay vì có kết quả cụ thể. `Nhanh` chỉ kiểm được một cách nhất quán khi nhóm chốt đo từ đâu đến đâu, trong điều kiện nào và ngưỡng nào được chấp nhận. Đo thử có thể cung cấp thông tin cho cuộc trao đổi, nhưng số đo đầu tiên không tự trở thành tiêu chí.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích kiểm thử",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Làm rõ điều kiện đo mà không đặt ngưỡng thay nhóm"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-01-q09",
+      "lessonId": "foundation-f04-test-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc cho biết: khi lệnh bắt đầu ghi âm bị từ chối, máy ghi vẫn ở trạng thái `Đang chờ`. Quy tắc không nói phải hiện hộp thoại hay dùng câu báo lỗi nào. Bạn có thể chốt Expected Result nào khi máy từ chối lệnh ghi âm?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Máy ghi vẫn ở trạng thái `Đang chờ` sau khi lệnh bị từ chối."
+        },
+        {
+          "id": "b",
+          "content": "Máy ghi vẫn ở `Đang chờ` và hiện đúng câu `Không thể ghi âm`."
+        },
+        {
+          "id": "c",
+          "content": "Máy ghi vẫn ở `Đang chờ` và không được hiện hộp thoại."
+        },
+        {
+          "id": "d",
+          "content": "Máy ghi vẫn ở `Đang chờ` và hiển thị mã lý do từ chối."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Expected Result (kết quả mong đợi) có căn cứ là máy ghi vẫn ở trạng thái `Đang chờ`. Trước khi chạy, cần xác định cách quan sát trạng thái đó một cách đáng tin cậy, không mặc định máy phải hiển thị trạng thái trên màn hình. Quy tắc cũng chưa nói gì về hộp thoại, mã hay câu báo lỗi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân tích kiểm thử",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Chỉ chốt kết quả có căn cứ"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-01-q10",
+      "lessonId": "foundation-f04-test-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc đã duyệt cho bản tóm tắt: “Vào ngày làm việc không trùng ngày lễ, mọi thông báo chưa đọc thuộc cùng một dự án phải nằm trong đúng một nhóm của dự án đó.” Nhóm chưa chốt cách xử lý ngày lễ. Điều kiện kiểm thử nào giữ đúng phạm vi của quy tắc?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thử vào ngày lễ rơi vào thứ Ba; chốt mỗi dự án có một nhóm vì thứ Ba thường là ngày làm việc."
+        },
+        {
+          "id": "b",
+          "content": "Thử vào ngày làm việc không trùng lễ; tạo hai tin chưa đọc của X và kiểm cả hai ở đúng một nhóm của X."
+        },
+        {
+          "id": "c",
+          "content": "Thử vào ngày làm việc không trùng lễ; tạo một tin đã đọc và một chưa đọc của X, chốt cả hai nằm chung nhóm."
+        },
+        {
+          "id": "d",
+          "content": "Thử vào ngày làm việc không trùng lễ; tạo hai tin chưa đọc của X, rồi kiểm mỗi tin có nhóm riêng."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Cả hai thông báo đều chưa đọc và cùng thuộc dự án X. Ngày làm việc không trùng ngày lễ cũng đúng phạm vi đã duyệt. Mong đợi là cùng một nhóm, không phải một nhóm cho mỗi tin. Quy tắc này không cho bạn quyền suy ra cách xử lý tin đã đọc hoặc ngày lễ.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích kiểm thử",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/test-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Bám đúng điều kiện ngày và trạng thái thông báo"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

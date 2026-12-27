@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="348" viewBox="0 0 320 348" role="img" aria-label="Truy vết R03 đến hai kết quả mong đợi của TC-A3">
+  <title>Truy vết Test Case TC-A3</title>
+  <desc>R03 tách thành C-A04 về biểu mẫu và C-A05 về thông báo thiếu email. TC-A3 kiểm tra cả hai: vẫn ở biểu mẫu và thấy đúng dòng “Nhập email” dưới ô email.</desc>
+  <rect x="1" y="1" width="318" height="346" rx="14" fill="#fbf7f0" stroke="#9b8370" stroke-width="2"/>
+  <g fill="none" stroke="#465465" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 64V74H82V85M78 81L82 85L86 81M160 74H238V85M234 81L238 85L242 81"/>
+    <path d="M82 143V157H128V168M124 164L128 168L132 164M238 143V157H192V168M188 164L192 168L196 164"/>
+    <path d="M160 222V258H82V271M78 267L82 271L86 267M160 258H238V271M234 267L238 271L242 267"/>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="79" y="12" width="162" height="52" rx="9" fill="#ffffff" stroke="#a7927f"/>
+    <rect x="12" y="88" width="140" height="55" rx="9" fill="#ffffff" stroke="#a7927f"/>
+    <rect x="168" y="88" width="140" height="55" rx="9" fill="#ffffff" stroke="#a7927f"/>
+    <rect x="79" y="171" width="162" height="51" rx="9" fill="#fff0df" stroke="#9b2f00"/>
+    <rect x="12" y="274" width="140" height="62" rx="9" fill="#ffffff" stroke="#a7927f"/>
+    <rect x="168" y="274" width="140" height="62" rx="9" fill="#ffffff" stroke="#a7927f"/>
+  </g>
+  <rect x="93" y="229" width="134" height="24" rx="8" fill="#fbf7f0"/>
+  <g font-family="Noto Sans, DejaVu Sans, sans-serif" text-anchor="middle" fill="#18222d" font-size="15.5">
+    <text x="160" y="33" font-size="17" font-weight="700" fill="#772500">R03</text>
+    <text x="160" y="53">Thiếu email</text>
+    <text x="82" y="110" font-size="17" font-weight="700" fill="#772500">C-A04</text>
+    <text x="82" y="131">Biểu mẫu vẫn mở</text>
+    <text x="238" y="110" font-size="17" font-weight="700" fill="#772500">C-A05</text>
+    <text x="238" y="131">Báo thiếu email</text>
+    <text x="160" y="193" font-size="17" font-weight="700" fill="#772500">TC-A3</text>
+    <text x="160" y="212">Gửi khi thiếu email</text>
+    <text x="160" y="247" font-size="15" font-weight="700" fill="#772500">Expected Result</text>
+    <text x="82" y="299" font-weight="700">1. Vẫn ở</text>
+    <text x="82" y="320">biểu mẫu</text>
+    <text x="238" y="299" font-weight="700">2. “Nhập email”</text>
+    <text x="238" y="320">dưới ô email</text>
+  </g>
+</svg>

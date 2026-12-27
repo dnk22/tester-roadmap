@@ -1,3 +1,4 @@
+import { overviewCount } from "../src/features/learning/learningMetadata.ts";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { overviewHeadings } from "../src/features/learning/overviewHeadings.ts";
@@ -24,4 +25,16 @@ test("overview TOC follows the rendered order without losing native Markdown lab
     overviewHeadings('<h2 id="domain-chapter-list">Chapters</h2>', []),
     [],
   );
+});
+
+test("overview shows accessible draft lesson counts without altering published-only counts", () => {
+  assert.equal(overviewCount("module", 0, 10, "vi"), "10 bài học bản nháp");
+  assert.equal(overviewCount("module", 0, 10, "en"), "10 draft lessons");
+  assert.equal(
+    overviewCount("module", 1, 1, "en"),
+    "1 lesson · 1 draft lesson",
+  );
+  assert.equal(overviewCount("module", 1, 0, "vi"), "1 bài học");
+  assert.equal(overviewCount("module", 0, undefined, "en"), "0 lessons");
+  assert.equal(overviewCount("domain", 1, 2, "en"), "1 chapter");
 });

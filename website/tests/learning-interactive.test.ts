@@ -13,6 +13,7 @@ import {
 import {
   englishFlow,
   englishScenario,
+  f04Examples,
   inspectorExample,
   scenarioExample,
   memoryA,
@@ -259,4 +260,46 @@ test("inspector feedback is scoped to selected evidence, not selection order", (
     second.choices[1]?.completeFeedback,
   );
   assert.equal(statusFeedback(second, "unknown", ["time", "day"]), undefined);
+});
+
+test("F04 admits only six exact v1 fixture variants and shares lesson-local ID uniqueness", () => {
+  const observed = f04Examples.map((example) => {
+    const block = admit(example);
+    assert.equal(block.engineVersion, 1);
+    return block.engineKey;
+  });
+  assert.deepEqual(observed, [
+    "partition-boundary-explorer",
+    "partition-boundary-explorer",
+    "partition-boundary-explorer",
+    "decision-table-builder",
+    "state-transition-simulator",
+    "code-coverage-visualizer",
+  ]);
+  for (const definition of f04Examples) {
+    for (const invalid of [
+      { ...definition, engineVersion: 2 },
+      { ...definition, engineKey: "not-a-family" },
+      { ...definition, config: { ...definition.config, unknown: true } },
+    ])
+      assert.throws(() => admit(invalid), /Invalid interactive block/);
+  }
+  const ids = new Set<string>();
+  const first = f04Examples[0];
+  assert.ok(first);
+  admitInteractiveBlock(first, ids, pathname);
+  assert.throws(
+    () => admitInteractiveBlock({ ...memoryA, id: first.id }, ids, pathname),
+    /Duplicate interactive block ID/,
+  );
+  assert.throws(
+    () =>
+      admit({
+        id: "wrong-coverage",
+        engineKey: "code-coverage-visualizer",
+        engineVersion: 1,
+        config: { title: "Example", fixture: "arbitrary-code" },
+      }),
+    /Invalid interactive block/,
+  );
 });

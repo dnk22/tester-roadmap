@@ -1,0 +1,228 @@
+---
+kind: "lesson"
+id: "foundation-f04-boundary-value-analysis"
+slug: "boundary-value-analysis"
+title: "Phân tích giá trị biên"
+description: "Chọn giá trị ở hai phía của ranh giới theo 2-value và 3-value BVA, rồi tính Test Coverage theo phương pháp và phạm vi."
+order: 4
+moduleId: "foundation-f04"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "ISTQB Glossary: Coverage"
+    url: "https://glossary.istqb.org/en_US/term/coverage?exact_matches_first=true"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import F04InteractiveBlock from "../../../../../features/learning/interactive/F04InteractiveBlock.astro";
+import { partitionBoundaryExplorerExamples } from "../../../../../features/learning/interactive/partition-boundary-explorer/explorerSchemas.ts";
+import b01Wide from "../../../../../assets/learning/foundation/f04/f04-04-bva-b01-wide.svg?url&no-inline";
+import b01Compact from "../../../../../assets/learning/foundation/f04/f04-04-bva-b01-compact.svg?url&no-inline";
+import decimalWide from "../../../../../assets/learning/foundation/f04/f04-04-bva-decimal-wide.svg?url&no-inline";
+import decimalCompact from "../../../../../assets/learning/foundation/f04/f04-04-bva-decimal-compact.svg?url&no-inline";
+import rangeWide from "../../../../../assets/learning/foundation/f04/f04-04-bva-18-60-wide.svg?url&no-inline";
+import rangeCompact from "../../../../../assets/learning/foundation/f04/f04-04-bva-18-60-compact.svg?url&no-inline";
+
+Ở bài trước, bạn dùng số 5 để đại diện cho nhóm số lượng được chấp nhận từ 1 đến 10. Nhưng nếu phần mềm từ chối nhầm số 10 hoặc chấp nhận nhầm số 11, chỉ thử số 5 sẽ không phát hiện được lỗi đó.
+
+**Boundary Value Analysis** (BVA, chọn các giá trị tại và ngay cạnh ranh giới nơi hệ thống đổi cách xử lý) giúp bạn kiểm thử những chỗ dễ sai như vậy. Trước tiên, hãy xác định các giá trị nằm ở hai phía của ranh giới. Sau đó, chọn dữ liệu theo cách BVA bạn dùng và kiểm tra xem mình còn thiếu giá trị nào.
+
+<LearningBlock id="f04-04-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Xác định các giá trị biên và giá trị liền kề dựa vào những giá trị thuộc miền dữ liệu.
+- Chọn dữ liệu cần kiểm thử theo 2-value và 3-value BVA cho một hoặc cả hai ranh giới.
+- Tính và giải thích tỷ lệ bao phủ theo tiêu chí; phân biệt dữ liệu đã chọn với dữ liệu thực sự được kiểm thử.
+
+</LearningBlock>
+
+## Giá trị nào nằm ngay cạnh giá trị biên?
+
+Ta tiếp tục dùng quy tắc B01 của cửa hàng minh họa. Bạn có thể nhập **bất kỳ số nguyên nào** làm số lượng q. Quy tắc chấp nhận từ 1 đến 10, kể cả 1 và 10, và từ chối mọi số nguyên khác. Ở đây ta chỉ xét quy tắc về số lượng, không xét tồn kho, phí hay đơn hàng có được đặt thành công hay không.
+
+Ở biên trên, 10 là giá trị cuối cùng được chấp nhận, còn 11 là giá trị đầu tiên bị từ chối khi tăng số lượng. **10 và 11** đều là giá trị biên, mỗi số thuộc một vùng khác nhau. Ranh giới phân cách hai vùng; nó **không** phải một giá trị đầu vào nằm giữa 10 và 11. Tương tự, ở biên dưới, 0 là giá trị bị từ chối nằm ngay trước 1, giá trị đầu tiên được chấp nhận.
+
+<Figure caption="Các giá trị liền kề cách nhau 1 đơn vị. Hình chỉ minh họa một phần miền số nguyên, nên −1 và 12 không phải giới hạn của miền.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={b01Wide}
+      width={832}
+      height={182}
+    />
+    <img
+      src={b01Compact}
+      width={360}
+      height={288}
+      alt="Quy tắc từ chối 0, chấp nhận từ 1 đến 10, rồi từ chối 11. Các cặp 0 và 1, 10 và 11 nằm liền nhau. Miền số nguyên còn kéo dài về hai phía."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Hình thu gọn không vẽ các số từ 3 đến 8, nhưng quy tắc vẫn chấp nhận chúng.
+
+| Ranh giới | Các giá trị bên trái | Các giá trị bên phải |
+| --------- | -------------------- | -------------------- |
+| Biên dưới | …, −1, 0: từ chối    | 1, 2, …: chấp nhận   |
+| Biên trên | …, 9, 10: chấp nhận  | 11, 12, …: từ chối   |
+
+**Equivalence Partitioning** (EP, chia dữ liệu thành các nhóm dự kiến có cùng cách xử lý, rồi chọn giá trị thử đại diện) có thể dùng 5 để đại diện cho vùng được chấp nhận. BVA có mục đích khác: kiểm tra xem hệ thống có đổi cách xử lý đúng chỗ hay không.
+
+Để áp dụng BVA, các giá trị phải có thứ tự và mỗi vùng phải liền nhau. Nếu hai giá trị thuộc cùng một vùng thì mọi giá trị của miền nằm giữa chúng cũng phải thuộc vùng đó. Hai lựa chọn “nhận tại điểm” và “giao qua đơn vị” không có thứ tự như dãy số lượng. Gán mã 1 và 2 chỉ giúp gọi tên hai lựa chọn, không biến chúng thành hai giá trị liền kề để áp dụng BVA.
+
+### Khi hai giá trị liền kề cách nhau 0,1
+
+Xét một quy tắc khác B01. Đầu vào chỉ nhận **các bội của 0,1**. Ở biên trên, 2,5 là giá trị cuối được chấp nhận và 2,6 là giá trị đầu bị từ chối. Hai số này liền kề vì đầu vào thay đổi theo bước 0,1, chứ không nhận mọi số thực.
+
+<Figure caption="Giữa 2,5 và 2,6 không có vạch nào trên lưới bước 0,1.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={decimalWide}
+      width={672}
+      height={177}
+    />
+    <img
+      src={decimalCompact}
+      width={360}
+      height={157}
+      alt="2,4 và 2,5 được chấp nhận; 2,6 và 2,7 bị từ chối; các vạch cách nhau 0,1."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Nếu tài liệu chỉ ghi ngưỡng thập phân mà chưa nói đầu vào nhận những giá trị nào, hãy hỏi bước nhỏ nhất giữa hai giá trị liền kề trước khi chọn dữ liệu thử. Đừng mặc định cộng hoặc trừ 1, cũng đừng tự chọn một lượng nhỏ bất kỳ. Nếu miền có giá trị nhỏ nhất hoặc lớn nhất và không còn giá trị liền kề về phía đó, đừng lấy thêm một giá trị ngoài miền chỉ để đủ số lượng.
+
+## Từ giá trị biên đến bộ dữ liệu cần chọn
+
+Có hai cách chọn trong bài này:
+
+- **2-value BVA** (lấy mỗi giá trị biên và giá trị liền kề ở vùng bên kia ranh giới). Hãy tìm cặp giá trị nằm liền nhau nhưng thuộc hai vùng khác nhau.
+- **3-value BVA** (với mỗi giá trị biên, lấy chính giá trị đó và giá trị liền trước, liền sau nếu có). Làm lần lượt với từng giá trị biên rồi gộp kết quả. Mỗi giá trị chỉ tính một lần, dù xuất hiện trong nhiều nhóm.
+
+“3-value” nói về cách chọn quanh **từng giá trị biên**, không có nghĩa mỗi ranh giới chỉ cần đúng ba số.
+
+**Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) theo BVA chỉ đếm các giá trị khác nhau trong tập cần kiểm thử. Để chọn mẫu số, hãy xác định phương pháp (2-value hay 3-value) và phạm vi (một biên hay cả hai). Mẫu số là tổng số giá trị khác nhau cần kiểm thử theo phương pháp và phạm vi đó.
+
+Ở bài này, bạn mới chọn dữ liệu. Để tính **Test Coverage dự kiến**, hãy lấy số giá trị khác nhau bạn đã chọn trong tập cần kiểm thử chia cho mẫu số. Để tính **Test Coverage thực tế**, hãy dựa vào bằng chứng chạy test để đếm số giá trị trong tập đã thực sự được kiểm thử. Nhân tỷ lệ với 100% nếu muốn ghi theo phần trăm. Test đã chạy cho kết quả đúng hay sai là chuyện khác với việc giá trị đó đã được kiểm thử hay chưa.
+
+### Chọn dữ liệu cho biên trên, rồi xét cả hai biên
+
+<F04InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "f04-04-b01-bva",
+    engineKey: "partition-boundary-explorer",
+    engineVersion: 1,
+    config: partitionBoundaryExplorerExamples.bva,
+  }}
+/>
+
+**So sánh hai cách tính.** Trong phần này, dùng đúng bộ &#123;10, 11&#125; (bộ tối thiểu theo 2-value ở biên trên), không dùng các giá trị khác bạn có thể đã chọn trong bài tương tác. Hãy tính Test Coverage dự kiến và ghi các giá trị còn thiếu trong hai trường hợp: (1) đổi sang 3-value nhưng chỉ xét biên trên; (2) giữ 2-value và xét cả hai biên. Ghi câu trả lời trước khi mở phần đối chiếu.
+
+<details>
+  <summary>Đối chiếu hai cách tính</summary>
+
+Với bộ &#123;10, 11&#125;, Test Coverage dự kiến theo 3-value ở biên trên là 2/4 và còn thiếu 9, 12. Theo 2-value ở cả hai biên, tỷ lệ cũng là 2/4 nhưng còn thiếu 0, 1. Thêm 5 không làm tăng tỷ lệ nào vì cả hai phương pháp, trong phạm vi đang xét, đều không yêu cầu giá trị 5. Khi báo Test Coverage, hãy ghi rõ phương pháp, phạm vi và đó là tỷ lệ dự kiến hay thực tế.
+
+</details>
+
+### Áp dụng lại với một khoảng chấp nhận khác
+
+Trong ví dụ này, miền vẫn gồm mọi số nguyên, nhưng quy tắc chỉ chấp nhận **từ 18 đến 60**, kể cả 18 và 60. Hãy tìm cặp giá trị biên ở mỗi ranh giới. Sau đó lập bộ 2-value và bộ 3-value cho **cả hai biên** trước khi mở phần đối chiếu.
+
+<Figure caption="Trong mỗi đoạn, các giá trị liền kề cách nhau 1 đơn vị. Hình không vẽ các số từ 20 đến 58, nhưng quy tắc vẫn chấp nhận chúng.">
+  <picture>
+    <source
+      media="(min-width: 1344px)"
+      srcSet={rangeWide}
+      width={832}
+      height={192}
+    />
+    <img
+      src={rangeCompact}
+      width={360}
+      height={288}
+      alt="Trục số nguyên có biên dưới giữa 17 và 18, biên trên giữa 60 và 61. Hình lược các số từ 20 đến 58 trong vùng được chấp nhận; đây không phải ranh giới mới."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+<details>
+  <summary>Đối chiếu ví dụ 18–60</summary>
+
+Ở biên dưới, 17 và 18 nằm liền nhau; ở biên trên, đó là 60 và 61. Đi ra thêm một bước về mỗi phía cho hai nhóm &#123;16, 17, 18, 19&#125; và &#123;59, 60, 61, 62&#125;. Dấu ngắt giữa 19 và 59 trên hình chỉ để lược bớt số.
+
+- **2-value BVA:** &#123;17, 18, 60, 61&#125;.
+- **3-value BVA:** &#123;16, 17, 18, 19, 59, 60, 61, 62&#125;.
+
+Theo quy tắc, 18, 19, 59 và 60 được chấp nhận; 16, 17, 61 và 62 bị từ chối.
+
+</details>
+
+Nếu hai biên gần nhau, dữ liệu 3-value ở hai biên có thể trùng nhau. Trên miền số nguyên, giả sử quy tắc chỉ chấp nhận 4 và 5. Bốn giá trị biên là 3, 4, 5 và 6. Với mỗi giá trị biên, hãy ghi chính nó cùng số liền trước và số liền sau. Gộp các nhóm và bỏ số trùng trước khi đối chiếu.
+
+<details>
+  <summary>Đối chiếu trường hợp hai biên gần nhau</summary>
+
+Quanh 3 là &#123;2, 3, 4&#125;, quanh 4 là &#123;3, 4, 5&#125;, quanh 5 là &#123;4, 5, 6&#125;, quanh 6 là &#123;5, 6, 7&#125;. Gộp lại chỉ có sáu số &#123;2, 3, 4, 5, 6, 7&#125;, không phải 12 lượt xuất hiện. Chấp nhận 4, 5; từ chối 2, 3, 6, 7.
+
+</details>
+
+Trở lại ví dụ thập phân với bước 0,1. Hãy ghi cặp giá trị cần thử theo 2-value ở biên trên. Sau đó, xác định hai giá trị cần thêm nếu chuyển sang 3-value.
+
+<details>
+  <summary>Đối chiếu các điểm trên lưới 0,1</summary>
+
+2-value cần &#123;2,5; 2,6&#125;. 3-value thêm 2,4 ngay trước 2,5 và 2,7 ngay sau 2,6. Mỗi cặp giá trị liền kề trên lưới cách nhau 0,1.
+
+</details>
+
+## Vì sao có lúc cần thêm giá trị?
+
+Quay lại B01, chỉ xét **q từ 9 đến 12 quanh biên trên**. Theo B01, cả 9 và 10 đều được chấp nhận trong đoạn này. Giả sử phần mềm có cách xử lý sai: chỉ chấp nhận q = 10. Đây là một giả thuyết để so sánh hai bộ dữ liệu thử, không phải lỗi đã quan sát.
+
+**Tự kiểm:** Nếu chỉ thử 10 và 11, quyết định chấp nhận hay từ chối có khác giữa hai cách xử lý không? Trong hai số 9 và 12, bạn sẽ thử thêm số nào để phân biệt? Với mỗi số bạn chọn, hãy ghi kết quả đúng theo B01 và kết quả mà cách xử lý giả định sẽ trả về, rồi mới đối chiếu.
+
+<details>
+  <summary>Đối chiếu kết quả của hai cách xử lý</summary>
+
+| Giá trị | Theo B01  | Giả định sai: chỉ chấp nhận q = 10 |
+| ------- | --------- | ---------------------------------- |
+| q = 9   | Chấp nhận | Từ chối                            |
+| q = 10  | Chấp nhận | Chấp nhận                          |
+| q = 11  | Từ chối   | Từ chối                            |
+| q = 12  | Từ chối   | Từ chối                            |
+
+Với 10 và 11, hai cách xử lý cho cùng kết quả ở mỗi giá trị. **Thử 9 giúp phân biệt**: theo B01 phải chấp nhận, còn cách xử lý giả định sẽ từ chối. Với 12, cả hai cách đều từ chối. 12 vẫn là giá trị cần thử theo 3-value ở biên trên, dù không giúp phân biệt trong giả thuyết này.
+
+</details>
+
+Các giá trị sát biên có thể giúp phát hiện lỗi như dùng sai dấu so sánh, đặt sai ngưỡng hoặc quên xử lý một biên. Bạn vẫn cần kiểm thử các tình huống khác trong vùng khi có rủi ro cần xem xét. Khi đọc Test Coverage, hãy hỏi: “Tỷ lệ này theo phương pháp nào, xét những biên nào, và dựa trên dữ liệu đã chọn hay bằng chứng chạy test?”
+
+<LearningBlock id="f04-04-takeaways" kind="takeaways" locale="vi" label="Nhớ để áp dụng">
+
+- Giá trị liền kề phụ thuộc vào miền và bước dữ liệu. Không lấy giá trị ngoài miền hoặc coi đầu mút của hình là giới hạn của miền.
+- 2-value lấy cặp giá trị ở hai phía của ranh giới. 3-value xét quanh từng giá trị biên rồi gộp, mỗi giá trị chỉ tính một lần.
+- Khi báo Test Coverage, nêu phương pháp, phạm vi và cơ sở tính: dữ liệu đã chọn hay bằng chứng chạy test. Bao phủ đủ theo một tiêu chí không chứng minh phần mềm không có lỗi.
+
+</LearningBlock>

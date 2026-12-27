@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="832" height="194" viewBox="0 0 832 194" role="img" aria-labelledby="f04-03-ep-bands-wide-title f04-03-ep-bands-wide-desc" xml:lang="vi">
+<title id="f04-03-ep-bands-wide-title">Ba vùng số nguyên theo B01</title>
+<desc id="f04-03-ep-bands-wide-desc">Miền gồm mọi số nguyên q. Vùng A gồm q từ 0 trở xuống và bị từ chối. Vùng B gồm q từ 1 đến 10 và được chấp nhận. Vùng C gồm q từ 11 trở lên và bị từ chối. A và C có cùng kết quả mong đợi. Các mũi tên cho thấy miền còn kéo dài.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="1" y="1" width="830" height="192" rx="14" fill="#FFFCF7" stroke="#AAB2BC"/>
+<text x="416" y="34" text-anchor="middle" font-size="23" font-weight="700" fill="#17212B">Miền đang xét: mọi số nguyên q</text>
+<rect x="30" y="69" width="148" height="36" rx="0" fill="#EDF0F3" stroke="none"/><rect x="178" y="69" width="480" height="36" rx="0" fill="#F8DFC3" stroke="none"/><rect x="658" y="69" width="144" height="36" rx="0" fill="#EDF0F3" stroke="none"/>
+<path d="M30 87L802 87" stroke="#17212B" stroke-width="2" fill="none"/><path d="M38 81L30 87l8 6" fill="none" stroke="#17212B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M794 81L802 87l-8 6" fill="none" stroke="#17212B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 68L178 106" stroke="#9B2F00" stroke-width="2" fill="none" stroke-dasharray="4 3"/><path d="M658 68L658 106" stroke="#9B2F00" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M154 81L154 94" stroke="#17212B" stroke-width="2" fill="none"/><text x="154" y="125" text-anchor="middle" font-size="20" font-weight="700" fill="#17212B">0</text>
+<path d="M202 81L202 94" stroke="#17212B" stroke-width="2" fill="none"/><text x="202" y="125" text-anchor="middle" font-size="20" font-weight="700" fill="#17212B">1</text>
+<path d="M634 81L634 94" stroke="#17212B" stroke-width="2" fill="none"/><text x="634" y="125" text-anchor="middle" font-size="20" font-weight="700" fill="#17212B">10</text>
+<path d="M682 81L682 94" stroke="#17212B" stroke-width="2" fill="none"/><text x="682" y="125" text-anchor="middle" font-size="20" font-weight="700" fill="#17212B">11</text>
+<rect x="92" y="44" width="24" height="24" rx="6" fill="#FFFFFF" stroke="#687482"/><text x="104" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#17212B">A</text><text x="104" y="151" text-anchor="middle" font-size="19" font-weight="700" fill="#17212B">q ≤ 0</text><text x="104" y="176" text-anchor="middle" font-size="18" font-weight="400" fill="#17212B">Từ chối</text>
+<rect x="406" y="44" width="24" height="24" rx="6" fill="#FFFFFF" stroke="#687482"/><text x="418" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#17212B">B</text><text x="418" y="151" text-anchor="middle" font-size="19" font-weight="700" fill="#17212B">1 ≤ q ≤ 10</text><text x="418" y="176" text-anchor="middle" font-size="18" font-weight="400" fill="#17212B">Chấp nhận</text>
+<rect x="718" y="44" width="24" height="24" rx="6" fill="#FFFFFF" stroke="#687482"/><text x="730" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#17212B">C</text><text x="730" y="151" text-anchor="middle" font-size="19" font-weight="700" fill="#17212B">q ≥ 11</text><text x="730" y="176" text-anchor="middle" font-size="18" font-weight="400" fill="#17212B">Từ chối</text>
+
+</g>
+</svg>

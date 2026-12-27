@@ -1,0 +1,305 @@
+---
+kind: "lesson"
+id: "foundation-f04-state-transition-testing"
+slug: "state-transition-testing"
+title: "Kiểm thử chuyển trạng thái"
+description: "Đọc sơ đồ và bảng trạng thái, kiểm từng sự kiện và tính bao phủ trạng thái, cạnh hợp lệ cùng các ô đã thử."
+order: 6
+moduleId: "foundation-f04"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, mục 4.2.4: State Transition Testing"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import F04InteractiveBlock from "../../../../../features/learning/interactive/F04InteractiveBlock.astro";
+import b03OrderCompact from "../../../../../assets/learning/foundation/f04/b03-order-compact.svg?url&no-inline";
+import b03OrderWide from "../../../../../assets/learning/foundation/f04/b03-order-wide.svg?url&no-inline";
+import draftPreviewCompact from "../../../../../assets/learning/foundation/f04/draft-preview-compact.svg?url&no-inline";
+import draftPreviewWide from "../../../../../assets/learning/foundation/f04/draft-preview-wide.svg?url&no-inline";
+
+Trong mô hình của bài, bạn thử hủy một đơn đang chờ thanh toán: mô hình chấp nhận và đơn chuyển sang “Đã hủy”. Nếu đơn đã thanh toán, mô hình từ chối và đơn vẫn ở “Đã thanh toán”. Cùng một yêu cầu hủy, nhưng kết quả phụ thuộc vào trạng thái của đơn lúc bạn gửi yêu cầu.
+
+**State Transition Testing** (kiểm thử cách hệ thống xử lý mỗi sự kiện tùy theo trạng thái hiện tại) giúp bạn biết hệ thống cần làm gì trong từng tình huống và chọn thêm sự kiện để kiểm thử phần còn thiếu.
+
+<LearningBlock id="f04-06-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Đọc sơ đồ và bảng trạng thái để biết sự kiện nào được chấp nhận, sự kiện nào bị từ chối.
+- Thiết kế kịch bản kiểm thử bắt đầu ở đúng trạng thái, rồi dự đoán và đối chiếu kết quả sau từng sự kiện.
+- Tính Test Coverage (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) theo ba cách, rồi chọn lượt thử bổ sung mục còn thiếu.
+
+</LearningBlock>
+
+## Đọc cùng một vòng đời theo hai cách
+
+**State** (tình trạng của đối tượng có ảnh hưởng đến cách hệ thống xử lý) ở đây là tình trạng của **đơn hàng**, không phải trang bạn đang mở. Một trang có thể hiển thị nhiều đơn ở các trạng thái khác nhau.
+
+**Event** (sự kiện mà hệ thống nhận và xử lý) có thể đến từ thao tác của người dùng hoặc do hệ thống ghi nhận. **State Transition** (một bước chuyển được mô hình cho phép khi có sự kiện phù hợp) nối trạng thái hiện tại với trạng thái đích.
+
+Trong mô hình đơn hàng B03, đơn mới bắt đầu ở **P · Chờ thanh toán**. Sự kiện `pay` nghĩa là thanh toán đã thành công, `cancel` là yêu cầu hủy đơn, còn `receive` là nhận hàng. **C · Hoàn tất** và **X · Đã hủy** là trạng thái kết thúc: mô hình không cho phép chuyển tiếp từ hai trạng thái này.
+
+<Figure caption="Mỗi mũi tên nối hai trạng thái theo một sự kiện hợp lệ. Nhãn “Bắt đầu” chỉ trạng thái của đơn mới, không phải một bước chuyển.">
+  <picture>
+    <source
+      media="(min-width: 830px) and (max-width: 1023px), (min-width: 1440px)"
+      srcSet={b03OrderWide}
+      width={900}
+      height={308}
+    />
+    <img
+      src={b03OrderCompact}
+      width={288}
+      height={490}
+      data-f04-reference="b03-order"
+      alt="B03: Đơn mới ở P (Chờ thanh toán). Thanh toán thành công đưa đơn đến D (Đã thanh toán); nhận hàng đưa đơn từ D đến C (Hoàn tất). Hủy đơn ở P đưa đơn đến X (Đã hủy). Không có bước chuyển hợp lệ từ C hay X."
+      decoding="async"
+      loading="eager"
+    />
+  </picture>
+</Figure>
+
+Trong **bảng trạng thái và sự kiện của B03**, chọn hàng ứng với trạng thái trước khi thử, rồi tìm cột của sự kiện. Nếu sự kiện hợp lệ, ô ghi trạng thái đích và hành động khi chuyển, nếu mô hình có quy định. Nếu không có mũi tên cho cặp trạng thái và sự kiện đó, B03 từ chối sự kiện và giữ nguyên trạng thái. Hãy ghi rõ kết quả này, đừng để trống ô.
+
+Nếu hệ thống xử lý cùng một sự kiện khác nhau tùy điều kiện, có thể đặt một cột cho mỗi trường hợp. Ví dụ về bản nháp bên dưới cho thấy cách đó.
+
+<div class="lc-table-scroll lc-table-scroll--matrix" role="region" aria-label="Bảng trạng thái × sự kiện của B03, có thể cuộn ngang" tabIndex="0">
+
+<table data-f04-reference-table="b03-order">
+  <caption>Bảng trạng thái × sự kiện của B03</caption>
+  <thead>
+    <tr>
+      <th scope="col">Trạng thái trước</th>
+      <th scope="col">
+        <code>pay</code> · Thanh toán thành công
+      </th>
+      <th scope="col">
+        <code>cancel</code> · Hủy đơn
+      </th>
+      <th scope="col">
+        <code>receive</code> · Nhận hàng
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr data-b03-state="P">
+      <th scope="row">P · Chờ thanh toán</th>
+      <td data-b03-cell="P:pay">D</td>
+      <td data-b03-cell="P:cancel">X</td>
+      <td data-b03-cell="P:receive">Từ chối, vẫn P</td>
+    </tr>
+    <tr data-b03-state="D">
+      <th scope="row">D · Đã thanh toán</th>
+      <td data-b03-cell="D:pay">Từ chối, vẫn D</td>
+      <td data-b03-cell="D:cancel">Từ chối, vẫn D</td>
+      <td data-b03-cell="D:receive">C</td>
+    </tr>
+    <tr data-b03-state="C">
+      <th scope="row">C · Hoàn tất</th>
+      <td data-b03-cell="C:pay">Từ chối, vẫn C</td>
+      <td data-b03-cell="C:cancel">Từ chối, vẫn C</td>
+      <td data-b03-cell="C:receive">Từ chối, vẫn C</td>
+    </tr>
+    <tr data-b03-state="X">
+      <th scope="row">X · Đã hủy</th>
+      <td data-b03-cell="X:pay">Từ chối, vẫn X</td>
+      <td data-b03-cell="X:cancel">Từ chối, vẫn X</td>
+      <td data-b03-cell="X:receive">Từ chối, vẫn X</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+Để lập bảng từ sơ đồ, đọc từng mũi tên từ trạng thái xuất phát đến trạng thái đích. Chẳng hạn, mũi tên `cancel` từ P đến X xác định đúng một ô: hàng P, cột `cancel`. Ở hàng D · Đã thanh toán không có mũi tên `cancel`, nên ô này ghi “Từ chối, vẫn D”. Bảng cho biết mô hình phải xử lý thế nào, không ghi lại những sự kiện bạn đã thử.
+
+## Giữ nguyên trạng thái có thể là một chuyển hợp lệ không?
+
+Hãy tạm rời mô hình đơn hàng. Một trình soạn thảo giả định có bản nháp ở trạng thái “Đang sửa”. Bạn có thể yêu cầu “Xem trước” dù bản nháp đã có nội dung hay chưa. Chỉ bản nháp **có nội dung** mới được hiện bản xem trước. Mở bản xem trước không làm bản nháp rời trạng thái “Đang sửa”.
+
+Bạn có thể ghi nhãn mũi tên theo mẫu `event [guard] / action`. **Guard** (điều kiện cần thỏa để sự kiện được xử lý theo mũi tên) ở đây là “có nội dung”. **Action** (việc hệ thống thực hiện khi đi theo mũi tên) là “hiện bản xem trước”. Nếu không có Guard hoặc Action thì có thể bỏ phần tương ứng khỏi nhãn.
+
+Khi một mũi tên hợp lệ nối một trạng thái với chính nó, ta có một **Self-loop** (mũi tên hợp lệ quay về chính trạng thái xuất phát).
+
+<Figure caption="Ví dụ riêng: chỉ khi bản nháp có nội dung thì mô hình mới cho xem trước.">
+  <picture>
+    <source
+      media="(min-width: 582px) and (max-width: 1023px), (min-width: 1210px)"
+      srcSet={draftPreviewWide}
+      width={550}
+      height={192}
+    />
+    <img
+      src={draftPreviewCompact}
+      width={288}
+      height={203}
+      data-f04-reference="draft-preview"
+      alt="Từ Đang sửa, nếu bản nháp có nội dung thì hệ thống hiển thị bản xem trước. Bản nháp vẫn ở Đang sửa: đây là một Self-loop hợp lệ."
+      decoding="async"
+      loading="eager"
+    />
+  </picture>
+</Figure>
+
+Trong bảng trạng thái, hàng là “Đang sửa”, còn hai cột là “Xem trước [có nội dung]” và “Xem trước [chưa có nội dung]”. Để dễ so sánh cách xử lý, bảng minh họa bên dưới đặt hai tình huống ở hai hàng.
+
+<div class="lc-table-scroll lc-table-scroll--matrix" role="region" aria-label="Hai trường hợp Xem trước khi bản nháp đang sửa, có thể cuộn ngang" tabIndex="0">
+
+<table data-f04-reference-table="draft-preview">
+  <caption>Hai trường hợp Xem trước khi bản nháp đang sửa</caption>
+  <thead>
+    <tr>
+      <th scope="col">Khi thử “Xem trước” ở Đang sửa</th>
+      <th scope="col">Mô hình xử lý</th>
+      <th scope="col">Trạng thái sau</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Có nội dung</th>
+      <td>Chấp nhận, hiện bản xem trước</td>
+      <td>Đang sửa</td>
+    </tr>
+    <tr>
+      <th scope="row">Chưa có nội dung</th>
+      <td>Từ chối, không hiện bản xem trước</td>
+      <td>Đang sửa</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+**Tự thử suy luận:** Sau khi bạn yêu cầu xem trước một bản nháp trống, bản nháp vẫn ở “Đang sửa”. Mô hình có đi qua Self-loop hợp lệ không? Hãy nghĩ xem bạn cần quan sát điều gì ngoài trạng thái sau, rồi mở **Xem lý do**.
+
+<details data-f04-disclosure="GUARD-REASON">
+  <summary>Xem lý do</summary>
+
+Không. Cả hai trường hợp đều giữ nguyên trạng thái. Hãy xem Guard có thỏa không và hệ thống đã làm gì. Bản nháp trống không thỏa điều kiện nên yêu cầu bị từ chối, bản xem trước không hiện. Chỉ khi bản nháp **có nội dung** thì mô hình mới đi qua cạnh hợp lệ.
+
+</details>
+
+Ví dụ này không thêm trạng thái, cạnh hay ô nào vào B03.
+
+## Từ mô hình đến một Test Case
+
+**Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu, thao tác và kết quả mong đợi) cần nêu **Precondition** (điều kiện cần chuẩn bị trước khi chạy test), chẳng hạn đơn phải ở đúng trạng thái xuất phát. Với một chuỗi sự kiện, hãy xác định **Expected Result** (kết quả mong đợi để đối chiếu khi chạy) sau mỗi sự kiện. Nếu đơn không đến đúng trạng thái ở bước trước, làm tiếp có thể khiến bước sau kiểm thử một tình huống khác với dự định.
+
+### Chọn chế độ và ghi lại nhật ký
+
+Bạn sẽ thử ba Test Case độc lập trên mô hình bên dưới để so sánh Test Coverage. Chọn chế độ trước khi thử sự kiện đầu tiên:
+
+- **“Bộ nhiều Test Case”**: mô hình tính Test Coverage từ các mục khác nhau đã thử của cả bộ.
+- **“Một Test Case”**: chọn nếu bạn muốn làm quen trước; bên dưới có cách ghi lại kết quả trước khi đổi chế độ.
+
+Khi bắt đầu Test Case mới, mô hình xóa nhật ký của Test Case trước. Hãy ghi lại nếu cần giữ từng bước.
+
+### Thử Test Case 1: đưa đơn mới từ P đến C
+
+Thực hiện lần lượt với mỗi sự kiện:
+
+1. Nhìn trạng thái hiện tại và chọn một sự kiện.
+2. Dự đoán sự kiện được chấp nhận hay bị từ chối, rồi chọn trạng thái bạn mong đợi.
+3. Thử sự kiện và đối chiếu kết quả ngay sau bước đó.
+
+Khi đến C, dừng để xem và ghi lại kết quả Test Case 1 trước khi bắt đầu Test Case khác.
+
+<F04InteractiveBlock
+  definition={{
+    id: "f04-06-b03-order",
+    engineKey: "state-transition-simulator",
+    engineVersion: 1,
+    config: {
+      title: "Mô phỏng chuyển trạng thái của đơn hàng",
+      model: "b03-order",
+    },
+  }}
+  locale="vi"
+/>
+
+Nếu đã chọn **“Một Test Case”** và muốn đổi chế độ, hãy ghi lại nhật ký và các tỷ lệ đang hiện. Sau đó bấm **“Xóa toàn bộ kết quả”** để xóa nhật ký và các số liệu hiện có, chọn **“Bộ nhiều Test Case”** và thử lại Test Case 1 từ P. Nếu không muốn đổi chế độ, bạn có thể tiếp tục thử từng Test Case, ghi lại nhật ký trước khi bắt đầu Test Case mới rồi tự gộp các mục khác nhau đã thử.
+
+Trên sản phẩm thật, nếu có thể, mỗi Test Case chỉ nên thử một cặp trạng thái và sự kiện không hợp lệ. Nếu sự kiện không hợp lệ đầu tiên làm đơn đổi trạng thái ngoài dự kiến, lượt thử sau có thể không còn bắt đầu ở trạng thái bạn muốn kiểm tra.
+
+Nếu dùng dữ liệu kiểm thử để chuẩn bị sẵn đơn ở D, bạn chưa thử bước chuyển từ P đến D trong Test Case đó. Tương tự, thấy nút bị ẩn chỉ cho biết giao diện không có nút để gửi sự kiện; điều đó không chứng minh máy chủ đã nhận và từ chối sự kiện.
+
+## Ba cách tính Test Coverage trên cùng mô hình
+
+Test Coverage không phải tỷ lệ Test Case đạt. Với mỗi tiêu chí dưới đây, lấy **số mục khác nhau đã thử** chia cho **tổng số mục của tiêu chí đó trong B03**. Các tỷ lệ tính từ những bước bạn đã thử trong mô hình, không phải số đo trên sản phẩm thật.
+
+| Tiêu chí                                                                       | Đếm mỗi mục đã thử một lần                                             |                 Tổng trong B03 |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | -----------------------------: |
+| All States Coverage (tỷ lệ trạng thái có trong các bước đã thử)                | Trạng thái trước và sau mỗi bước đã thử; trùng nhau chỉ tính một.      |                   4 trạng thái |
+| Valid Transitions Coverage, hay 0-switch (tỷ lệ từng cạnh hợp lệ đã đi qua)    | Mỗi mũi tên hợp lệ đã đi qua. Không tính từ chối hay bắt đầu đơn mới.  |                         3 cạnh |
+| All Transitions Coverage (tỷ lệ mọi ô hợp lệ hoặc không hợp lệ đã thực sự thử) | Mỗi cặp trạng thái × sự kiện đã thử, dù được chấp nhận hay bị từ chối. | 12 ô: 3 hợp lệ, 9 không hợp lệ |
+
+Chỉ nhìn thấy P trên trang chưa tính là đã thử P. P được tính khi xuất hiện trong nhật ký, chẳng hạn là trạng thái trước của lượt thử đầu tiên. Một sự kiện bị từ chối vẫn được tính vào số ô đã thử, nhưng không được tính là đã đi qua cạnh hợp lệ.
+
+**Chọn lượt thử để kiểm phần còn thiếu.** Tiếp tục trong chế độ **“Bộ nhiều Test Case”** hoặc giữ ba nhật ký viết tay riêng.
+
+Trong mô phỏng, **“Bắt đầu Test Case mới”** tạo đơn mới ở P, xóa nhật ký và số liệu của Test Case vừa thử. Ở chế độ **“Bộ nhiều Test Case”**, mô hình chỉ giữ lại tập các mục khác nhau đã thử để tính Test Coverage của cả bộ, không giữ nhật ký từng bước. Hãy ghi lại các bước trước khi bấm nút nếu muốn lưu nhật ký.
+
+**“Xóa toàn bộ kết quả”** xóa cả nhật ký hiện tại và số liệu của cả bộ, đồng thời đưa mô hình về chế độ **“Một Test Case”**. Chỉ chọn nút này nếu bạn muốn tính lại từ đầu.
+
+1. **Test Case 1: đến C.** Nếu bạn đã đi từ P đến C chỉ theo các mũi tên hợp lệ ở trên, giữ nguyên kết quả. Nếu đã thử thêm sự kiện, bạn vẫn có thể phân tích nhật ký đó. Để đối chiếu đúng bộ ba Test Case với lời giải, hãy ghi lại nhật ký trước, xóa toàn bộ kết quả, chọn chế độ bộ test rồi thử lại từ P.
+2. **Test Case 2: bổ sung cạnh hợp lệ còn thiếu.** Xem những trạng thái và cạnh chưa xuất hiện trong kết quả. Bạn cần đơn mới hay có thể tiếp tục trên đơn đã ở C? Chọn cách chuẩn bị và sự kiện, dự đoán rồi thử. Dừng khi đi qua cạnh còn thiếu. So các tỷ lệ của riêng Test Case này với cả bộ.
+3. **Test Case 3: thử một sự kiện bị từ chối.** Khi hai Test Case đầu đã đi qua cả ba cạnh hợp lệ và chưa thử ô bị từ chối nào, chọn một ô **chưa thử** mà B03 quy định từ chối. Bắt đầu Test Case mới. Chuẩn bị đơn ở trạng thái ứng với hàng của ô đó, rồi dự đoán và thử sự kiện ở cột tương ứng. Đối chiếu hành vi và trạng thái sau rồi dừng. Tính lại cả ba tỷ lệ của bộ test: mục nào vừa được bổ sung?
+
+<details data-f04-disclosure="CASE-WORKED">
+  <summary>Xem cách lập ba Test Case</summary>
+
+| Test Case                        | Chuẩn bị và thao tác                                     | Kiểm tra sau mỗi lần thử                                                                |
+| -------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| S-A · Đến Hoàn tất               | Đơn mới ở P; thử `pay`; sau đó thử `receive`             | `pay` được chấp nhận, đến D. Từ D, `receive` được chấp nhận, đến C.                     |
+| S-B · Hủy khi còn chờ thanh toán | Đơn mới độc lập ở P; thử `cancel`                        | `cancel` được chấp nhận, đến X. Từ C của S-A mà thử `cancel` thì bị từ chối và vẫn ở C. |
+| S-N · Từ chối hủy sau thanh toán | Đơn mới ở P; thử `pay`, xác nhận đã ở D rồi thử `cancel` | `pay` được chấp nhận, đến D. Từ D, `cancel` bị từ chối và đơn vẫn ở D.                  |
+
+S-N chỉ thử một sự kiện không hợp lệ. Bạn có thể chọn ô bị từ chối khác cho Test Case 3, miễn là ô chưa được thử và bạn chuẩn bị đơn ở đúng trạng thái trước.
+
+</details>
+
+<details data-f04-disclosure="COVERAGE-WORKED">
+  <summary>Xem cách gộp kết quả của ba Test Case</summary>
+
+| Các bước đã thử trong mô hình | Trạng thái | Cạnh hợp lệ | Tất cả ô |
+| ----------------------------- | ---------: | ----------: | -------: |
+| Chỉ S-A                       |        3/4 |         2/3 |     2/12 |
+| Chỉ S-B                       |        2/4 |         1/3 |     1/12 |
+| Gộp S-A và S-B                |        4/4 |         3/3 |     3/12 |
+| Chỉ S-N                       |        2/4 |         1/3 |     2/12 |
+| Gộp S-A, S-B và S-N           |        4/4 |         3/3 |     4/12 |
+
+S-A và S-B đã đi qua đủ bốn trạng thái và ba cạnh hợp lệ, nhưng chưa thử ô bị từ chối nào. S-N thử lại `pay` ở P; ô này đã được tính. S-N chỉ bổ sung ô **D × cancel**: thử hủy khi đơn đã thanh toán. Khi gộp, đếm mỗi mục một lần, không cộng các phân số của từng Test Case.
+
+Trong mô phỏng B03, mỗi Test Case bắt đầu từ P. Mỗi trạng thái D, C và X chỉ có đúng một cạnh hợp lệ dẫn vào. Vì vậy, nếu bắt đầu ở P và đã đi qua cả bốn trạng thái, bạn cũng đã đi qua đủ ba cạnh hợp lệ. Thử đủ 12 ô B03 cũng bao gồm đủ cạnh hợp lệ và trạng thái.
+
+</details>
+
+**Tính thử với ví dụ bản nháp.** Mô hình này có một trạng thái “Đang sửa”, một cạnh hợp lệ và hai cách xử lý sự kiện “Xem trước” tùy Guard. Nếu chỉ thử một lần với bản nháp trống, ba tỷ lệ sẽ là bao nhiêu? Dùng sơ đồ và bảng của bản nháp, không dùng mẫu số của đơn hàng.
+
+<details data-f04-disclosure="GUARD-COVERAGE">
+  <summary>Xem cách đếm ở bản nháp</summary>
+
+Kết quả là **1/1 trạng thái, 0/1 cạnh hợp lệ, 1/2 trường hợp của sự kiện có xét Guard**. Bạn đã thử ở trạng thái “Đang sửa”, nhưng bản nháp trống không thỏa Guard nên không đi qua cạnh hợp lệ. Bạn mới thử trường hợp bản nháp trống, chưa thử trường hợp có nội dung.
+
+</details>
+
+Ở mô hình khác, bạn có thể đến cả hai trạng thái qua những đường khác mà vẫn chưa thử cạnh nối trực tiếp giữa chúng. Vì thế, bao phủ đủ trạng thái không phải lúc nào cũng đồng nghĩa với đủ cạnh hợp lệ. Hãy dùng phạm vi và mẫu số của chính mô hình đang kiểm thử.
+
+0-switch chỉ xét từng cạnh riêng lẻ. Đi qua đủ cạnh chưa chứng minh bạn đã thử mọi thứ tự sự kiện hay mọi dữ liệu ảnh hưởng đến Guard. B03 không mô phỏng thanh toán thật, hoàn tiền hay mở lại đơn đã kết thúc.
+
+<LearningBlock id="f04-06-takeaways" kind="takeaways" locale="vi" label="Điều bạn cần nhớ">
+
+**Khi dùng kỹ thuật này:** Chuẩn bị đúng trạng thái, tra ô ứng với sự kiện định thử và ghi kết quả sau từng bước. Khi báo cáo Test Coverage, ghi rõ bạn đang tính cho một Test Case hay cả bộ, và tiêu chí là trạng thái, cạnh hợp lệ hay tất cả các ô đã thử.
+
+</LearningBlock>
+
+**Đọc thêm:** [ISTQB CTFL v4.0.1, mục 4.2.4: State Transition Testing](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41).

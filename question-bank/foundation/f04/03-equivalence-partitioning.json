@@ -1,0 +1,456 @@
+[
+  {
+    "question": {
+      "id": "f04-03-q01",
+      "lessonId": "foundation-f04-equivalence-partitioning",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong màn hình thử đèn bàn, độ sáng chỉ nhận số nguyên từ 0 đến 12. Đặc tả cho biết: 0 thì đèn tắt, từ 1 đến 4 thì đèn sáng dịu, từ 5 đến 12 thì đèn sáng mạnh. Nếu gom theo kết quả mong đợi, cách chia nào không bỏ sót số nào trong khoảng 0–12 và xếp mỗi số vào đúng một nhóm?",
+      "options": [
+        { "id": "a", "content": "0–1: tắt; 2–4: sáng dịu; 5–12: sáng mạnh." },
+        { "id": "b", "content": "0: tắt; 1–5: sáng dịu; 6–12: sáng mạnh." },
+        { "id": "c", "content": "0: tắt; 1–4: sáng dịu; 5–12: sáng mạnh." },
+        { "id": "d", "content": "0: tắt; 1–4: sáng dịu; 4–12: sáng mạnh." }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Equivalence Partitioning (EP, chia đầu vào thành các nhóm được xử lý theo cùng một cách) bắt đầu bằng miền đã cho. Số 0 có kết quả riêng. Số 4 còn sáng dịu, số 5 đã sáng mạnh; không được chuyển chúng sang vùng khác hoặc đưa số 4 vào hai vùng. Miền này không nói gì về số ngoài 0–12.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân vùng tương đương",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Lập vùng theo cách xử lý và giữ đúng đầu mút"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-03-q02",
+      "lessonId": "foundation-f04-equivalence-partitioning",
+      "type": "SINGLE_CHOICE",
+      "content": "Mô hình xem trước khi in chỉ xét bốn mã bố trí: `TRAI` và `LE-TRAI` đều đặt nội dung bên trái; `GIUA` đặt ở giữa; `CHEO` bị từ chối. Chỉ xét cách xử lý đã nêu với bốn mã này. Cách gom nào có thể dùng để chọn một mã đại diện cho mỗi vùng?",
+      "options": [
+        { "id": "a", "content": "{`TRAI`}; {`LE-TRAI`, `GIUA`}; {`CHEO`}." },
+        { "id": "b", "content": "{`TRAI`, `LE-TRAI`}; {`GIUA`}; {`CHEO`}." },
+        { "id": "c", "content": "{`TRAI`, `LE-TRAI`, `GIUA`}; {`CHEO`}." },
+        { "id": "d", "content": "{`TRAI`, `LE-TRAI`}; {`GIUA`, `CHEO`}." }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "`TRAI` và `LE-TRAI` khác cách viết nhưng cùng đặt nội dung bên trái. Vị trí giữa là kết quả khác; bị từ chối lại là một cách xử lý khác. Gom theo chữ giống nhau hoặc theo việc mã được chấp nhận nói chung sẽ làm mất khác biệt cần kiểm. Không suy ra quy tắc viết thường hay mã thứ năm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân vùng tương đương",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Gom các giá trị không có thứ tự theo kết quả"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-03-q03",
+      "lessonId": "foundation-f04-equivalence-partitioning",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảng hiển thị hỗ trợ đúng năm nhãn: `Tin` và `Lịch` dùng khung ngang, `Ảnh` dùng khung vuông, còn `Khẩn` và `Gấp` dùng khung có viền. Một bạn đề xuất ba vùng: ngang {`Tin`, `Lịch`}, vuông {`Lịch`, `Ảnh`}, có viền {`Gấp`}. Nhận xét nào chỉ ra đầy đủ lỗi của cách chia?",
+      "options": [
+        {
+          "id": "a",
+          "content": "`Lịch` bị xếp vào hai vùng; `Khẩn` chưa thuộc vùng nào."
+        },
+        {
+          "id": "b",
+          "content": "`Lịch` nằm ở hai vùng, nhưng `Khẩn` đã được tính vì nhóm có viền có một đại diện."
+        },
+        {
+          "id": "c",
+          "content": "`Khẩn` chưa có đại diện, còn `Lịch` ở cả hai nhóm vì đều dùng khung không viền."
+        },
+        {
+          "id": "d",
+          "content": "Nhóm có viền bị thiếu `Khẩn`; chuyển `Lịch` từ ngang sang vuông sẽ sửa phần còn lại."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Đối chiếu từng nhãn: `Lịch` xuất hiện ở ngang và vuông; `Khẩn` không xuất hiện. Việc `Gấp` có trong nhóm không bù được một thành viên bị bỏ sót khi đang định nghĩa vùng. Chỉ xếp `Lịch` vào nhóm khung ngang, đồng thời bổ sung `Khẩn` vào nhóm khung có viền.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân vùng tương đương",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Phát hiện chồng lấn và bỏ sót nhãn"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-03-q04",
+      "lessonId": "foundation-f04-equivalence-partitioning",
+      "type": "SINGLE_CHOICE",
+      "content": "Mô hình kiểm bộ nhớ chỉ xét mức sử dụng nguyên từ 0 đến 20 đơn vị. Từ 0–5 không hiện cảnh báo, 6–14 hiện vàng, 15–19 hiện đỏ, đúng 20 khóa ghi. Giả sử tester có thể đặt chính xác từng mức. Bộ nào vừa lấy một đại diện của mỗi vùng vừa gắn đúng kết quả mong đợi cho từng đại diện?",
+      "options": [
+        {
+          "id": "a",
+          "content": "3 → không cảnh báo; 8 → vàng; 14 → vàng; 20 → khóa ghi."
+        },
+        {
+          "id": "b",
+          "content": "3 → không cảnh báo; 6 → đỏ; 17 → đỏ; 20 → khóa ghi."
+        },
+        {
+          "id": "c",
+          "content": "5 → không cảnh báo; 10 → vàng; 17 → đỏ; 19 → khóa ghi."
+        },
+        {
+          "id": "d",
+          "content": "3 → không cảnh báo; 8 → vàng; 17 → đỏ; 20 → khóa ghi."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Bốn vùng có cách xử lý riêng: không cảnh báo, vàng, đỏ và khóa ghi. Các mức 3, 8, 17, 20 lần lượt đại diện đủ bốn vùng, với kỳ vọng khớp đặc tả. Hai mức 8 và 14 đều ở vùng vàng, nên chọn cả hai không bù được vùng đỏ. Mức 6 vẫn vàng và mức 19 vẫn đỏ, không phải mới sang vùng kế tiếp.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân vùng tương đương",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Chọn đủ đại diện và kết quả mong đợi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-03-q05",
+      "lessonId": "foundation-f04-equivalence-partitioning",
+      "type": "SINGLE_CHOICE",
+      "content": "Bộ chọn kênh có đúng sáu mã A–F. Khi gửi mã A hoặc C, hệ thống bắt đầu dò; mã B hoặc E thì bị chặn; mã D hoặc F thì mở chẩn đoán. Bộ Test Case đã chọn A, C và E. Theo mô hình ba vùng phân biệt bởi cách xử lý, bộ này bao phủ được gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "3/3 vùng; không còn thiếu vì ba mã đã chọn đều khác nhau."
+        },
+        {
+          "id": "b",
+          "content": "1/3 vùng; mới phủ vùng dò vì bị chặn không tính là kết quả cần kiểm."
+        },
+        {
+          "id": "c",
+          "content": "2/3 vùng; phủ vùng dò và vùng bị chặn, còn thiếu vùng mở chẩn đoán."
+        },
+        {
+          "id": "d",
+          "content": "3/6 vùng; còn thiếu một vùng ứng với mỗi mã B, D và F chưa chọn."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "A và C cùng bắt đầu dò, nên chúng chỉ đại diện cho một vùng. E đại diện vùng bị chặn; bị chặn là kết quả đã quy định và có thể kiểm. Muốn lấp khoảng trống, thêm D hoặc F với kỳ vọng mở chẩn đoán. Không cần thử cả sáu mã chỉ để đạt tiêu chí mỗi vùng có đại diện.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân vùng tương đương",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Đếm vùng đã phủ, không đếm mã đã chọn"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-03-q06",
+      "lessonId": "foundation-f04-equivalence-partitioning",
+      "type": "SINGLE_CHOICE",
+      "content": "Hệ thống thử chỉ nhận độ lệch nguyên từ −6 đến 6; số thập phân không thuộc mô hình. Đặc tả cho biết độ lệch âm làm vạch dịch sang trái, 0 giữ nguyên, độ lệch dương làm vạch dịch sang phải. Bộ hiện có −2 → trái và 0 → giữ nguyên. Test Case nào thêm đúng một đại diện của vùng còn thiếu với kết quả có căn cứ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đặt độ lệch 4; mong đợi vạch dịch sang phải."
+        },
+        { "id": "b", "content": "Đặt độ lệch 4; mong đợi vạch không dịch." },
+        {
+          "id": "c",
+          "content": "Đặt độ lệch 0,5; mong đợi vạch dịch sang phải."
+        },
+        {
+          "id": "d",
+          "content": "Đặt độ lệch −5; mong đợi vạch dịch sang trái."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Vùng chưa có đại diện là các số nguyên dương từ 1 đến 6. Giá trị 4 thuộc vùng đó và quy tắc cho kết quả dịch phải. Số 0,5 nằm ngoài miền, đề bài không quy định kết quả. Với −5, kết quả theo quy tắc vẫn đúng nhưng chỉ lặp lại vùng đã có đại diện. Một đại diện không chứng minh mọi giá trị dương đều xử lý đúng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân vùng tương đương",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Bổ sung đại diện trong đúng miền đã chốt"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-03-q07",
+      "lessonId": "foundation-f04-equivalence-partitioning",
+      "type": "SINGLE_CHOICE",
+      "content": "Mô hình nhóm theo cách hiển thị đã duyệt: các mã `TRE`, `GO` và `DA` đều dùng cùng nền sáng; mã `DEM` dùng nền tối. Tester đã thiết kế thử `TRE` và `DEM`. Có nghi ngờ riêng là bộ đọc nhận sai mã `GO`. Nếu thêm test cho `GO`, điều gì thay đổi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Độ bao phủ theo vùng tăng, vì một mã khác trong cùng vùng luôn tính thêm một vùng mới."
+        },
+        {
+          "id": "b",
+          "content": "Có thêm dữ liệu để kiểm mối lo về `GO`, nhưng số vùng có đại diện vẫn là 2/2."
+        },
+        {
+          "id": "c",
+          "content": "Không nên thử `GO`, vì có một mã đại diện thì những mã còn lại đã được chứng minh đúng."
+        },
+        {
+          "id": "d",
+          "content": "Phải coi `GO` là một vùng mới ngay, dù đặc tả vẫn yêu cầu đúng nền sáng như `TRE`."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Tiêu chí ở đây đếm hai nhóm nền, không đếm từng mã. `GO` vẫn ở vùng nền sáng; cả hai vùng đã có đại diện. Tuy vậy, thử thêm mã này là cách hợp lý để kiểm một giả thuyết cụ thể mà chọn đại diện chưa giải quyết. Không lấy 2/2 làm chứng cứ mọi mã đều đúng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân vùng tương đương",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Phân biệt giá trị của test bổ sung với tỷ lệ bao phủ"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-03-q08",
+      "lessonId": "foundation-f04-equivalence-partitioning",
+      "type": "SINGLE_CHOICE",
+      "content": "Trình xuất báo cáo có hai nhóm định dạng tệp A, B và ba cấu hình ngôn ngữ X, Y, Z; mỗi ký hiệu là một vùng của đầu vào tương ứng. Cả sáu cặp đều khả thi. Bộ đã chọn là A–X, A–Y, B–Z. Báo cáo nào mô tả đúng Each Choice (mỗi vùng của từng đầu vào xuất hiện ít nhất một lần) và số cặp đã chọn?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Không đạt Each Choice vì thiếu A–Z, B–X và B–Y; mới chọn 3/6 cặp."
+        },
+        {
+          "id": "b",
+          "content": "Đạt Each Choice: đủ 2/2 nhóm định dạng, 3/3 ngôn ngữ, nên đã bao phủ 6/6 cặp."
+        },
+        {
+          "id": "c",
+          "content": "Chưa đạt Each Choice ở ngôn ngữ vì X và Y cùng nhóm định dạng A; chỉ đạt 2/3 ngôn ngữ."
+        },
+        {
+          "id": "d",
+          "content": "Đạt Each Choice: 2/2 nhóm định dạng, 3/3 ngôn ngữ; 3/6 cặp, thiếu A–Z, B–X, B–Y."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Xét riêng từng đầu vào: A và B đều có mặt; X, Y, Z cũng vậy. Đó là đủ Each Choice. Khi xét theo từng cặp, chỉ ba cặp đã nêu xuất hiện. B–X, B–Y và A–Z đều khả thi nhưng chưa có mặt. Độ bao phủ đầy đủ theo từng đầu vào không thay được độ bao phủ theo cặp.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân vùng tương đương",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Tính riêng vùng theo từng đầu vào và cặp khả thi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-03-q09",
+      "lessonId": "foundation-f04-equivalence-partitioning",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Chế độ xem hoạt động có ba chủ đề màu (Trắng, Xanh, Cam) và hai mức thu phóng (1×, 2×). Theo đặc tả, Cam–2× không thể thiết lập; năm cặp còn lại đều khả thi. Bộ đã chọn Trắng–1× và Xanh–2×. Nhận định nào đúng về độ bao phủ theo từng đầu vào và theo cặp? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đã đạt Each Choice vì đã chọn hai màu khác nhau và cả hai mức thu phóng."
+        },
+        {
+          "id": "b",
+          "content": "Đã có đại diện cho 2/2 mức thu phóng, nhưng mới có 2/3 màu; còn thiếu Cam."
+        },
+        { "id": "c", "content": "Cam–1× là một cặp khả thi chưa chọn." },
+        {
+          "id": "d",
+          "content": "Cam–2× không thuộc mẫu số cặp khả thi; bộ đã chọn 2/5 cặp."
+        }
+      ],
+      "correctAnswers": ["b", "c", "d"],
+      "explanation": "Cam chưa có đại diện, nên chưa đạt Each Choice dù cả 1× và 2× đều có mặt. Cam–1× có thể kiểm để bổ sung nhóm màu; Cam–2× không thể thiết lập theo quy tắc nên không tính vào năm cặp khả thi. Hai cặp hiện có không đại diện cho mọi sự kết hợp.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân vùng tương đương",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Tách vùng thiếu, cặp chưa thử và cặp không thể thiết lập"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-03-q10",
+      "lessonId": "foundation-f04-equivalence-partitioning",
+      "type": "SINGLE_CHOICE",
+      "content": "Xem trước khi in nhận hai loại giấy Trơn và Bóng cùng hai chế độ mực Đen và Màu; cả bốn cặp đều dùng được. Test Case hiện có là Trơn–Màu và Bóng–Đen. Đặc tả nói Bóng–Màu phải hiện nhãn `Ảnh màu`. Tester nghi riêng nhãn sai trên giấy Bóng khi chuyển từ mực Đen sang Màu. Nên bổ sung test nào để kiểm trực tiếp mối lo đó?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bắt đầu với Bóng–Đen, giữ giấy Bóng rồi đổi mực sang Màu trong cùng lượt thử; kiểm nhãn `Ảnh màu`."
+        },
+        {
+          "id": "b",
+          "content": "Chọn Trơn–Đen và kiểm nhãn dự kiến của cấu hình đó; cặp này cũng bổ sung thêm một tổ hợp chưa có Test Case."
+        },
+        {
+          "id": "c",
+          "content": "Chạy lại Bóng–Đen; nếu nhãn của mực Đen vẫn đúng thì xem như đã kiểm được mực Màu trên giấy Bóng."
+        },
+        {
+          "id": "d",
+          "content": "Chạy lại Trơn–Màu; nếu chế độ Màu hiện đúng trên giấy Trơn thì xem như đã kiểm được giấy Bóng."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Bộ cũ có đại diện của mỗi vùng giấy và mực, nhưng chưa kiểm Bóng–Màu. Mối lo ở đây là khi đổi chế độ mực trên giấy Bóng, nên phải bắt đầu ở Bóng–Đen, giữ giấy Bóng và đổi mực sang Màu trong cùng lượt thử. Kiểm nhãn `Ảnh màu` theo đặc tả. Chỉ mở sẵn cấu hình Bóng–Màu hoặc thêm một cặp khác không đủ để kiểm trực tiếp việc chuyển đó.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân vùng tương đương",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Chọn cặp mới theo giả thuyết tương tác"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-03-q11",
+      "lessonId": "foundation-f04-equivalence-partitioning",
+      "type": "SINGLE_CHOICE",
+      "content": "Chu kỳ làm mới báo cáo chỉ xét số phút nguyên 0–7. Giá trị 0 tắt chức năng tự động làm mới, 1–3 làm hiện chế độ `Nhanh`, 4–7 làm hiện chế độ `Thường`. Hai bộ dự kiến, mỗi bộ ba Test Case: P gửi 1, 2, 4; Q gửi 0, 3, 7. Mọi Test Case đều so chế độ hiển thị của đúng giá trị đó với đặc tả. Nhận định nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "P và Q đều có độ bao phủ 3/3 vùng; trong mỗi bộ có ba giá trị khác nhau."
+        },
+        {
+          "id": "b",
+          "content": "P có 3/3 vùng còn Q có 2/3 vì tắt tự động làm mới không phải một chế độ cần kiểm."
+        },
+        {
+          "id": "c",
+          "content": "Q có 3/3 vùng còn P có 2/3; ở Q, giá trị 0 phải tắt, 3 phải là `Nhanh`, 7 phải là `Thường`."
+        },
+        {
+          "id": "d",
+          "content": "Q có 3/3 vùng còn P có 2/3; ở Q, giá trị 3 và 7 đều phải hiện `Thường`."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "P lặp vùng `Nhanh` ở 1 và 2, có thêm vùng `Thường` ở 4, nhưng thiếu vùng tắt. Q có một giá trị cho mỗi vùng, gồm giá trị 0 có hành vi rõ ràng. Hai bộ cùng ba Test Case nhưng khả năng đại diện khác nhau. Đây là độ bao phủ theo mô hình thiết kế; không phải kết luận sau khi chạy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân vùng tương đương",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "So sánh hai bộ cùng cỡ theo vùng và oracle"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

@@ -198,14 +198,15 @@ export async function visibleLearnerText(
   locator,
   feedbackOnly = false,
   ancestors = [],
+  detailsSelector = "details",
 ) {
   return locator.evaluate(
-    async (root, { feedbackOnly, ancestors }) => {
+    async (root, { feedbackOnly, ancestors, detailsSelector }) => {
       const doc = root.ownerDocument;
       const lesson = root.closest(".lesson-body.learning-content");
       if (!lesson)
         throw new Error("Learner text must come from the actual lesson body.");
-      const details = [...lesson.querySelectorAll("details")];
+      const details = [...lesson.querySelectorAll(detailsSelector)];
       const excluded =
         "script,style,template,noscript,[hidden],[inert],[aria-hidden='true']";
       const clean = (text) => text.replace(/\s+/gu, " ").trim();
@@ -463,7 +464,7 @@ export async function visibleLearnerText(
         : await walk(root);
       return result.trim();
     },
-    { feedbackOnly, ancestors },
+    { feedbackOnly, ancestors, detailsSelector },
   );
 }
 
@@ -608,38 +609,48 @@ export async function captureOverview(browser, url, expected, output, result) {
   }
 }
 
-export async function measureReflow(body, width, cardOrdinal = null) {
-  const measured = await body.evaluate(async (article, ordinal) => {
-    await document.fonts.ready;
-    const bounds = (element) => {
-      const { left, right, width } = element.getBoundingClientRect();
-      return {
-        left,
-        right,
-        width,
-        scrollWidth: element.scrollWidth,
-        clientWidth: element.clientWidth,
+export async function measureReflow(
+  body,
+  width,
+  cardOrdinal = null,
+  detailsSelector = "details",
+) {
+  const measured = await body.evaluate(
+    async (article, { ordinal, detailsSelector }) => {
+      await document.fonts.ready;
+      const bounds = (element) => {
+        const { left, right, width } = element.getBoundingClientRect();
+        return {
+          left,
+          right,
+          width,
+          scrollWidth: element.scrollWidth,
+          clientWidth: element.clientWidth,
+        };
       };
-    };
-    const visible = (element) =>
-      element.getClientRects().length > 0 &&
-      !element.closest("details:not([open])") &&
-      getComputedStyle(element).visibility === "visible";
-    const card =
-      ordinal === null ? null : article.querySelectorAll("details")[ordinal];
-    return {
-      viewport: window.innerWidth,
-      document: document.documentElement.scrollWidth,
-      lesson: bounds(article),
-      figures: [...article.querySelectorAll("figure")]
-        .filter(visible)
-        .map((figure) => {
-          const image = figure.querySelector("img");
-          return { ...bounds(figure), image: image ? bounds(image) : null };
-        }),
-      card: card?.open ? bounds(card) : null,
-    };
-  }, cardOrdinal);
+      const visible = (element) =>
+        element.getClientRects().length > 0 &&
+        !element.closest("details:not([open])") &&
+        getComputedStyle(element).visibility === "visible";
+      const card =
+        ordinal === null
+          ? null
+          : article.querySelectorAll(detailsSelector)[ordinal];
+      return {
+        viewport: window.innerWidth,
+        document: document.documentElement.scrollWidth,
+        lesson: bounds(article),
+        figures: [...article.querySelectorAll("figure")]
+          .filter(visible)
+          .map((figure) => {
+            const image = figure.querySelector("img");
+            return { ...bounds(figure), image: image ? bounds(image) : null };
+          }),
+        card: card?.open ? bounds(card) : null,
+      };
+    },
+    { ordinal: cardOrdinal, detailsSelector },
+  );
   assert.ok(
     validReflow(measured, width, cardOrdinal !== null),
     width +
@@ -649,15 +660,25 @@ export async function measureReflow(body, width, cardOrdinal = null) {
   return measured;
 }
 
-export async function reflow320(body, cardOrdinal = null) {
-  return measureReflow(body, 320, cardOrdinal);
+export async function reflow320(
+  body,
+  cardOrdinal = null,
+  detailsSelector = "details",
+) {
+  return measureReflow(body, 320, cardOrdinal, detailsSelector);
 }
 
-async function disclosureAX(client, ordinal, name, expanded) {
+async function disclosureAX(
+  client,
+  ordinal,
+  name,
+  expanded,
+  detailsSelector = "details",
+) {
   const { root } = await client.send("DOM.getDocument");
   const { nodeIds } = await client.send("DOM.querySelectorAll", {
     nodeId: root.nodeId,
-    selector: ".lesson-body.learning-content details",
+    selector: ".lesson-body.learning-content " + detailsSelector,
   });
   const { node } = await client.send("DOM.describeNode", {
     nodeId: nodeIds[ordinal],
@@ -789,20 +810,23 @@ export async function verifyDisclosureKeyboard(
   stem,
   result,
   expectedHeaders,
+  detailsSelector = "details",
 ) {
-  const card = body.locator("details").nth(ordinal);
+  const card = body.locator(detailsSelector).nth(ordinal);
   const summary = card.locator(":scope > summary");
   const name = (await summary.innerText()).trim().replace(/\s+/gu, " ");
   const siblings = () =>
-    card.evaluate((target) =>
-      [...target.closest(".lesson-body").querySelectorAll("details")]
-        .filter(
-          (other) =>
-            other !== target &&
-            !other.contains(target) &&
-            !target.contains(other),
-        )
-        .map((other) => other.open),
+    card.evaluate(
+      (target, selector) =>
+        [...target.closest(".lesson-body").querySelectorAll(selector)]
+          .filter(
+            (other) =>
+              other !== target &&
+              !other.contains(target) &&
+              !target.contains(other),
+          )
+          .map((other) => other.open),
+      detailsSelector,
     );
   const active = () =>
     summary.evaluate((target) => target === document.activeElement);
@@ -858,14 +882,26 @@ export async function verifyDisclosureKeyboard(
     await page.screenshot({ path: focusPath });
     result.focusCapture = await proof(focusPath);
     result.ax = {};
-    result.ax.closed = await disclosureAX(client, ordinal, name, false);
+    result.ax.closed = await disclosureAX(
+      client,
+      ordinal,
+      name,
+      false,
+      detailsSelector,
+    );
     assert.equal(await card.getAttribute("open"), null);
     await page.keyboard.press("Enter");
     assert.notEqual(await card.getAttribute("open"), null);
     assert.equal(await active(), true);
     assert.deepEqual(await siblings(), before);
-    result.ax.opened = await disclosureAX(client, ordinal, name, true);
-    result.revealedReflow = await reflow320(body, ordinal);
+    result.ax.opened = await disclosureAX(
+      client,
+      ordinal,
+      name,
+      true,
+      detailsSelector,
+    );
+    result.revealedReflow = await reflow320(body, ordinal, detailsSelector);
     const { timestamps, headers } = await measureTimestamps(card);
     result.timestamps = timestamps;
     result.timestampHeaders = headers;
@@ -878,7 +914,13 @@ export async function verifyDisclosureKeyboard(
     assert.equal(await card.getAttribute("open"), null);
     assert.equal(await active(), true);
     assert.deepEqual(await siblings(), before);
-    result.ax.reclosed = await disclosureAX(client, ordinal, name, false);
+    result.ax.reclosed = await disclosureAX(
+      client,
+      ordinal,
+      name,
+      false,
+      detailsSelector,
+    );
     await page.keyboard.press("Tab");
     const next = await page.evaluate(() => {
       const current = document.activeElement;

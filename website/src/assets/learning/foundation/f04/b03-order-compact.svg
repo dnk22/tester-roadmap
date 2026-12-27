@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="490" viewBox="0 0 288 490" role="img" aria-labelledby="b03-order-compact-title b03-order-compact-desc" xml:lang="vi">
+<title id="b03-order-compact-title">Sơ đồ trạng thái đơn hàng B03</title>
+<desc id="b03-order-compact-desc">B03: Đơn mới ở P (Chờ thanh toán). Thanh toán thành công đưa đơn đến D (Đã thanh toán); nhận hàng đưa đơn từ D đến C (Hoàn tất). Hủy đơn ở P đưa đơn đến X (Đã hủy). Không có bước chuyển hợp lệ từ C hay X.</desc>
+<rect width="288" height="490" rx="15" fill="#F8FAFC"/>
+<g font-family="Be Vietnam Pro, Noto Sans, sans-serif" fill="#17212F" text-anchor="middle">
+<defs>
+  <marker id="model-tip" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9B2F00"/></marker>
+  <marker id="start-tip" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/></marker>
+</defs>
+  <text x="79" y="25" font-size="16" font-weight="650" fill="#3F4C60">Bắt đầu</text>
+  <path id="setup-start" d="M 79 32 V 52" stroke="#475569" stroke-width="2" stroke-dasharray="3 4" fill="none" marker-end="url(#start-tip)"/>
+<g id="state-P">
+  <rect x="12" y="54" width="134" height="59" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+  <text x="79" y="77" font-size="19" font-weight="750">P</text>
+  <text x="79" y="99" font-size="16" font-weight="650">Chờ thanh toán</text>
+</g>
+<g id="state-D">
+  <rect x="12" y="239" width="134" height="59" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+  <text x="79" y="262" font-size="19" font-weight="750">D</text>
+  <text x="79" y="284" font-size="16" font-weight="650">Đã thanh toán</text>
+</g>
+<g id="state-C">
+  <rect x="12" y="386" width="134" height="91" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="79" y="409" font-size="19" font-weight="750">C</text>
+  <text x="79" y="431" font-size="16" font-weight="650">Hoàn tất</text>
+  <text x="79" y="451" font-size="15" font-weight="600" fill="#3F4C60">Kết thúc</text>
+  <text x="79" y="469" font-size="15" font-weight="600" fill="#3F4C60">trong mô hình</text>
+</g>
+<g id="state-X">
+  <rect x="157" y="210" width="119" height="91" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="216.5" y="233" font-size="19" font-weight="750">X</text>
+  <text x="216.5" y="255" font-size="16" font-weight="650">Đã hủy</text>
+  <text x="216.5" y="275" font-size="15" font-weight="600" fill="#3F4C60">Kết thúc</text>
+  <text x="216.5" y="293" font-size="15" font-weight="600" fill="#3F4C60">trong mô hình</text>
+</g>
+  <path id="edge-P-pay" d="M 79 115 V 237" fill="none" stroke="#9B2F00" stroke-width="3" stroke-linejoin="round" marker-end="url(#model-tip)"/>
+  <path id="edge-D-receive" d="M 79 300 V 384" fill="none" stroke="#9B2F00" stroke-width="3" stroke-linejoin="round" marker-end="url(#model-tip)"/>
+  <path id="edge-P-cancel" d="M 148 82 H 259 Q 266 82 266 89 V 189 Q 266 200 256 200 H 216 V 208" fill="none" stroke="#9B2F00" stroke-width="3" stroke-linejoin="round" marker-end="url(#model-tip)"/>
+  <text x="211" y="110" font-size="17" font-weight="750" fill="#922C06">cancel</text>
+  <text x="211" y="129" font-size="15" font-weight="550">Hủy đơn</text>
+  <text x="137" y="161" font-size="17" font-weight="750" fill="#922C06">pay</text>
+  <text x="137" y="180" font-size="15" font-weight="550">Thanh toán</text>
+  <text x="137" y="199" font-size="15" font-weight="550">thành công</text>
+  <text x="141" y="332" font-size="17" font-weight="750" fill="#922C06">receive</text>
+  <text x="141" y="351" font-size="15" font-weight="550">Nhận hàng</text>
+</g>
+</svg>

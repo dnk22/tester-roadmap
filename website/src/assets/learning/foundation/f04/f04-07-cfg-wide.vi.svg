@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="584" height="226" viewBox="0 0 584 226" role="img" aria-labelledby="f04-cfg-wide-title f04-cfg-wide-desc" xml:lang="vi">
+  <title id="f04-cfg-wide-title">Đồ thị luồng điều khiển của đoạn tính phí</title>
+  <desc id="f04-cfg-wide-desc">Đồ thị bắt đầu ở S1, E1 đi đến D. D đi qua E2 nếu T thì đến S2, qua E3 nếu F thì đến S3. E4 nối S2 đến S3; E5 nối S3 đến điểm kết thúc.</desc>
+  <defs>
+    <marker id="f04-cfg-wide-arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="4.2" markerHeight="4.2" orient="auto">
+      <path d="M0 0L9 4.5L0 9Z" fill="#596A80"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="584" height="226" rx="12" fill="#FFFFFF"/>
+  <g id="cfg-wide-edges" fill="none" stroke="#596A80" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f04-cfg-wide-arrow)">
+    <path id="wide-E1" data-from="S1" data-to="D" d="M92 160H110"/>
+    <path id="wide-E2" data-from="D" data-to="S2" d="M187 108V44H331"/>
+    <path id="wide-E3" data-from="D" data-to="S3" d="M264 160H331"/>
+    <path id="wide-E4" data-from="S2" data-to="S3" d="M387 70V134"/>
+    <path id="wide-E5" data-from="S3" data-to="exit" d="M443 160H487"/>
+  </g>
+  <g id="cfg-wide-nodes" fill="#F1F5F9" stroke="#596A80" stroke-width="2">
+    <rect id="wide-S1" x="6" y="134" width="86" height="52" rx="8"/>
+    <path id="wide-D" fill="#FBF4F0" stroke="#9A3412" d="M187 108L264 160L187 212L110 160Z"/>
+    <rect id="wide-S2" x="331" y="18" width="112" height="52" rx="8"/>
+    <rect id="wide-S3" x="331" y="134" width="112" height="52" rx="8"/>
+    <rect id="wide-exit" x="487" y="142" width="91" height="36" rx="18" fill="#FFFFFF"/>
+  </g>
+  <g fill="#1E293B" text-anchor="middle" font-family="Be Vietnam Pro, Noto Sans, DejaVu Sans, sans-serif" font-size="17">
+    <text x="49" y="153" font-weight="700">S1</text>
+    <text x="187" y="155" font-weight="700">D · member?</text>
+    <text x="187" y="172" font-size="15">Là thành viên?</text>
+    <text x="387" y="38" font-weight="700">S2</text>
+    <text x="387" y="153" font-weight="700">S3</text>
+    <text x="532.5" y="166" font-weight="600">Kết thúc</text>
+  </g>
+  <g fill="#1E293B" text-anchor="middle" font-family="JetBrains Mono, Noto Sans Mono, DejaVu Sans Mono, monospace" font-size="15">
+    <text x="49" y="174">fee = 30</text>
+    <text x="387" y="60">fee = 0</text>
+    <text x="387" y="174">display(fee)</text>
+  </g>
+  <g fill="#334155" text-anchor="middle" font-family="Be Vietnam Pro, Noto Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="700">
+    <text x="101" y="129">E1</text>
+    <text x="259" y="32">E2 · T · Có</text>
+    <text x="298" y="183">E3 · F</text>
+    <text x="298" y="202" font-weight="500">Không</text>
+    <text x="407" y="108">E4</text>
+    <text x="465" y="143">E5</text>
+  </g>
+</svg>

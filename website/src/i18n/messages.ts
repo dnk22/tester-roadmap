@@ -565,6 +565,8 @@ export const messages = {
   learningChapterUnits: ["chương", "chapters"],
   learningLessonUnit: ["bài học", "lesson"],
   learningLessonUnits: ["bài học", "lessons"],
+  learningDraftLessonUnit: ["bài học bản nháp", "draft lesson"],
+  learningDraftLessonUnits: ["bài học bản nháp", "draft lessons"],
   learningCatalogReturn: ["Về danh sách bài học", "Back to lessons"],
   learningTopicReturn: ["Về tổng quan chủ đề", "Back to topic overview"],
   learningStartChapterQuiz: ["Bắt đầu kiểm tra", "Start chapter quiz"],
