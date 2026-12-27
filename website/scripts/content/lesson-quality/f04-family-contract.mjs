@@ -291,13 +291,13 @@ export const b03Assets = Object.freeze({
   "b03-order": {
     compact: {
       sha256:
-        "f7ac96cc272996826f41cfb58c213223b7967d35efc31cdfb733dbf4320fbeb2",
+        "fdcd16a091659411fa9fe0369dad01b801f49c36a0989938353e56ead78d4359",
       width: 288,
       height: 490,
     },
     wide: {
       sha256:
-        "80c4534e73d7d61430a175c84b1a7f4a7ccb717b6e9982c8b1ecfebfdea2ffe5",
+        "4a49807ad8d04d93c5c1bec123289189b536df2d54d93693a136edc73910aed4",
       width: 900,
       height: 308,
     },
@@ -305,13 +305,13 @@ export const b03Assets = Object.freeze({
   "draft-preview": {
     compact: {
       sha256:
-        "0b6318cd20e6dc2ff1cdee7225871e4b4a5f88c56cedcb0846d9c118c7669cdf",
+        "311e549632158b142570a745ad174d9ff13faeeaaade2584076243c507a9e65c",
       width: 288,
       height: 203,
     },
     wide: {
       sha256:
-        "88b5cdab92df2530586ad5011a5b4af646cf1da9dea26c382b74d4b8fa893e72",
+        "b207b47d94a44eab6f8b2f1ea880163cbd66013786868389cb2d7e9436d0869d",
       width: 550,
       height: 192,
     },

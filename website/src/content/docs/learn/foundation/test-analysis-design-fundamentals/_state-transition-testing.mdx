@@ -193,9 +193,24 @@ Ví dụ này không thêm trạng thái, cạnh hay ô nào vào B03.
 
 **Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu, thao tác và kết quả mong đợi) cần nêu **Precondition** (điều kiện cần chuẩn bị trước khi chạy test), chẳng hạn đơn phải ở đúng trạng thái xuất phát. Với một chuỗi sự kiện, hãy xác định **Expected Result** (kết quả mong đợi để đối chiếu khi chạy) sau mỗi sự kiện. Nếu đơn không đến đúng trạng thái ở bước trước, làm tiếp có thể khiến bước sau kiểm thử một tình huống khác với dự định.
 
-Trong mô hình bên dưới, bạn sẽ thử ba Test Case độc lập để so sánh Test Coverage. Chọn **“Bộ nhiều Test Case”** trước khi thử sự kiện đầu tiên để mô hình tính Test Coverage từ các mục khác nhau đã thử của cả bộ. Khi bắt đầu Test Case mới, nhật ký của Test Case trước sẽ bị xóa; hãy ghi lại nếu cần giữ từng bước. Bạn cũng có thể chọn **“Một Test Case”** để làm quen trước; bên dưới có cách ghi lại kết quả trước khi đổi chế độ.
+### Chọn chế độ và ghi lại nhật ký
 
-**Test Case 1: đưa đơn mới từ P đến C.** Mỗi bước, hãy nhìn trạng thái hiện tại và chọn một sự kiện. Trước khi thử, hãy dự đoán sự kiện được chấp nhận hay bị từ chối, rồi chọn trạng thái bạn mong đợi. Đối chiếu kết quả ngay sau từng bước. Khi đến C, dừng để xem và ghi lại kết quả Test Case 1 trước khi bắt đầu Test Case khác.
+Bạn sẽ thử ba Test Case độc lập trên mô hình bên dưới để so sánh Test Coverage. Chọn chế độ trước khi thử sự kiện đầu tiên:
+
+- **“Bộ nhiều Test Case”**: mô hình tính Test Coverage từ các mục khác nhau đã thử của cả bộ.
+- **“Một Test Case”**: chọn nếu bạn muốn làm quen trước; bên dưới có cách ghi lại kết quả trước khi đổi chế độ.
+
+Khi bắt đầu Test Case mới, mô hình xóa nhật ký của Test Case trước. Hãy ghi lại nếu cần giữ từng bước.
+
+### Thử Test Case 1: đưa đơn mới từ P đến C
+
+Thực hiện lần lượt với mỗi sự kiện:
+
+1. Nhìn trạng thái hiện tại và chọn một sự kiện.
+2. Dự đoán sự kiện được chấp nhận hay bị từ chối, rồi chọn trạng thái bạn mong đợi.
+3. Thử sự kiện và đối chiếu kết quả ngay sau bước đó.
+
+Khi đến C, dừng để xem và ghi lại kết quả Test Case 1 trước khi bắt đầu Test Case khác.
 
 <InteractiveBlock
   definition={{

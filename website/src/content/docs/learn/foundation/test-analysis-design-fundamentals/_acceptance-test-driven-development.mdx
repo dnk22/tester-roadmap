@@ -161,7 +161,7 @@ Trước mỗi lượt, chuẩn bị giỏ mẫu hợp lệ, chưa mở màn hì
       </td>
       <td>
         {
-          "Phí 0 đồng; tiền hàng cộng phí vẫn 499.000 đồng. Hàng R2; AC-PHI, AC-XEM, AC-MIEN."
+          "Phí 0 đồng; tiền hàng cộng phí vẫn 499.000 đồng. Quy tắc R2; AC-PHI, AC-XEM, AC-MIEN."
         }
       </td>
     </tr>
@@ -171,7 +171,7 @@ Trước mỗi lượt, chuẩn bị giỏ mẫu hợp lệ, chưa mở màn hì
         {". Không phải thành viên, tiền hàng 499.000 đồng."}
       </th>
       <td>{"Mở xem lại trước khi xác nhận, đọc số tiền phí."}</td>
-      <td>{"Phí 30.000 đồng. Hàng R4; AC-PHI, AC-XEM."}</td>
+      <td>{"Phí 30.000 đồng. Quy tắc R4; AC-PHI, AC-XEM."}</td>
     </tr>
     <tr>
       <th scope="row">
@@ -179,7 +179,7 @@ Trước mỗi lượt, chuẩn bị giỏ mẫu hợp lệ, chưa mở màn hì
         {". Không phải thành viên, tiền hàng đúng 500.000 đồng."}
       </th>
       <td>{"Mở xem lại trước khi xác nhận, đọc số tiền phí."}</td>
-      <td>{"Phí 0 đồng. Hàng R3; AC-PHI, AC-XEM."}</td>
+      <td>{"Phí 0 đồng. Quy tắc R3; AC-PHI, AC-XEM."}</td>
     </tr>
   </tbody>
 </table>
@@ -231,9 +231,9 @@ Bảng sau cho thấy Test Case nào kiểm tiêu chí nào và cần quan sát 
   </tbody>
 </table>
 
-Nếu đếm **tiêu chí đã có ít nhất một Test Case**, bộ thiết kế có **3/4 tiêu chí (75%)**. Nếu đếm **hàng chức năng của bảng quyết định đầy đủ B02**, bộ này có **3/4 hàng**, gồm R2, R4 và R3. Cùng ra 3/4, nhưng một bên đếm tiêu chí, bên kia đếm hàng chức năng.
+Nếu đếm **tiêu chí đã có ít nhất một Test Case**, bộ thiết kế có **3/4 tiêu chí (75%)**. Nếu đếm **quy tắc chức năng trong bảng quyết định đầy đủ B02**, bộ này có **3/4 quy tắc**, gồm R2, R4 và R3. Cùng ra 3/4, nhưng một bên đếm tiêu chí, bên kia đếm quy tắc chức năng.
 
-Nếu từ đầu nhóm đã chọn bảng **rút gọn** của bài bảng quyết định, “là thành viên” là một hàng bất kể tiền hàng; hai hàng còn lại là khách không phải thành viên đạt ngưỡng, và khách không phải thành viên dưới ngưỡng. C1–C3 có một Test Case cho mỗi hàng, tức **3/3 theo mô hình rút gọn**. Không có con số nào nói rằng test đã chạy hoặc mọi giá trị trong các nhóm đều đã được thử.
+Nếu từ đầu nhóm đã chọn bảng **rút gọn** của bài bảng quyết định, “là thành viên” là một quy tắc bất kể tiền hàng; hai quy tắc còn lại là khách không phải thành viên đạt ngưỡng, và khách không phải thành viên dưới ngưỡng. C1–C3 có một Test Case cho mỗi quy tắc, tức **3/3 theo mô hình rút gọn**. Không có con số nào nói rằng test đã chạy hoặc mọi giá trị trong các nhóm đều đã được thử.
 
 **Tự thiết kế Test Case còn thiếu.** Đọc AC-TG và bộ điều kiện B05-T. Trước khi mở phần đối chiếu, hãy tự trả lời ba câu hỏi:
 
@@ -292,7 +292,7 @@ Nếu từ đầu nhóm đã chọn bảng **rút gọn** của bài bảng quy�
 
 </div>
 
-Thêm C4 giúp số tiêu chí **đã có Test Case** tăng từ 3/4 lên 4/4. C4 kiểm thời gian, không bổ sung tổ hợp chức năng nào của B02. Vì vậy bộ thiết kế vẫn có 3/4 hàng trong bảng đầy đủ, hoặc 3/3 nếu mục tiêu là bảng rút gọn.
+Thêm C4 giúp số tiêu chí **đã có Test Case** tăng từ 3/4 lên 4/4. C4 kiểm thời gian, không bổ sung tổ hợp chức năng nào của B02. Vì vậy bộ thiết kế vẫn có 3/4 quy tắc trong bảng đầy đủ, hoặc 3/3 nếu mục tiêu là bảng rút gọn.
 
 </details>
 
@@ -314,7 +314,7 @@ Khi cân nhắc giữ hay bỏ một Test Case, hãy xem **Test Case đó kiểm
           context:
             "C1 kiểm phí và không cộng phí cho thành viên có giỏ 499.000 đồng. C2 kiểm phí 30.000 đồng cho khách không phải thành viên với giỏ 499.000 đồng. C3 kiểm phí 0 đồng cho khách không phải thành viên với giỏ 500.000 đồng. C4 chỉ kiểm thời gian trong điều kiện B05-T: khách không phải thành viên với giỏ 499.000 đồng. Cả bốn Test Case mới được thiết kế, chưa chạy.",
           prompt:
-            "Nếu thay C2 theo đề nghị, bộ thiết kế còn đủ Test Case chức năng cho từng hàng của bảng rút gọn không?",
+            "Nếu thay C2 theo đề nghị, bộ thiết kế còn đủ Test Case chức năng cho từng quy tắc của bảng rút gọn không?",
           options: [
             {
               id: "same-input-enough",
@@ -328,13 +328,13 @@ Khi cân nhắc giữ hay bỏ một Test Case, hãy xem **Test Case đó kiểm
               label:
                 "Mất phép kiểm phí 30.000 đồng của khách không phải thành viên dưới ngưỡng.",
               feedback:
-                "Giỏ 480.000 đồng của thành viên thuộc cùng hàng với C1. C4 không kiểm số tiền để thay C2. Bộ thiết kế còn Test Case cho 2/3 hàng chức năng trong bảng rút gọn và vẫn giữ bài kiểm thời gian.",
+                "Giỏ 480.000 đồng của thành viên thuộc cùng quy tắc với C1. C4 không kiểm số tiền để thay C2. Bộ thiết kế còn Test Case cho 2/3 quy tắc chức năng trong bảng rút gọn và vẫn giữ bài kiểm thời gian.",
             },
             {
               id: "more-amounts-more-rules",
-              label: "Bao phủ thêm một hàng vì 480.000 đồng là giá trị mới.",
+              label: "Bao phủ thêm một quy tắc vì 480.000 đồng là giá trị mới.",
               feedback:
-                "480.000 đồng là giá trị mới, nhưng đây vẫn là khách thành viên dưới ngưỡng, thuộc hàng C1 đã kiểm theo thiết kế. Thêm một giá trị không có nghĩa thêm một hàng.",
+                "480.000 đồng là giá trị mới, nhưng đây vẫn là khách thành viên dưới ngưỡng, thuộc quy tắc mà C1 được thiết kế để kiểm. Thêm một giá trị không có nghĩa bao phủ thêm một quy tắc.",
             },
           ],
           records: [
@@ -349,28 +349,28 @@ Khi cân nhắc giữ hay bỏ một Test Case, hãy xem **Test Case đó kiểm
           context:
             "B02 có bốn tổ hợp có/không thành viên và có/không đạt 500.000 đồng tiền hàng. C1 nhắm vào thành viên dưới ngưỡng, C2 vào khách không phải thành viên dưới ngưỡng, C3 vào khách không phải thành viên đúng ngưỡng. C4 chỉ kiểm thời gian.",
           prompt:
-            "Để thiết kế Test Case kiểm phí cho đủ bốn hàng B02 trong bảng đầy đủ, nhóm cần bổ sung trường hợp nào?",
+            "Để thiết kế Test Case kiểm phí cho đủ bốn quy tắc B02 trong bảng đầy đủ, nhóm cần bổ sung trường hợp nào?",
           options: [
             {
               id: "higher-nonmember",
               label:
                 "Khách không phải thành viên, giỏ 501.000 đồng; mở xem lại, mong phí 0 đồng.",
               feedback:
-                "Giỏ này có thể dùng để thử giá trị ngay trên ngưỡng, nhưng vẫn thuộc R3 như C3. Nó không bổ sung hàng còn thiếu.",
+                "Giỏ này có thể dùng để thử giá trị ngay trên ngưỡng, nhưng vẫn thuộc R3 như C3. Nó không bao phủ quy tắc còn thiếu.",
             },
             {
               id: "higher-member",
               label:
                 "Thành viên, giỏ 501.000 đồng; mở xem lại trước xác nhận, mong phí 0 đồng.",
               feedback:
-                "Đây là C5, thuộc R1: khách là thành viên và cũng đạt ngưỡng tiền hàng. Thêm C5 thì bộ thiết kế có Test Case cho 4/4 hàng B02 trong bảng đầy đủ. Nếu đếm theo bảng rút gọn, C1 đã kiểm điều kiện thành viên theo thiết kế nên vẫn là 3/3. Chưa có kết quả chạy test.",
+                "Đây là C5, thuộc R1: khách là thành viên và cũng đạt ngưỡng tiền hàng. Thêm C5 thì bộ thiết kế có Test Case cho 4/4 quy tắc B02 trong bảng đầy đủ. Nếu đếm theo bảng rút gọn, C1 đã kiểm điều kiện thành viên theo thiết kế nên vẫn là 3/3. Chưa có kết quả chạy test.",
             },
             {
               id: "repeat-member-low",
               label:
                 "Thành viên, giỏ 480.000 đồng; mở xem lại trước xác nhận, mong phí 0 đồng.",
               feedback:
-                "Giỏ có số tiền khác nhưng vẫn thuộc R2 như C1: thành viên dưới ngưỡng. Thêm Test Case này không bổ sung hàng còn thiếu.",
+                "Giỏ có số tiền khác nhưng vẫn thuộc R2 như C1: thành viên dưới ngưỡng. Thêm Test Case này không bao phủ quy tắc còn thiếu.",
             },
           ],
         },
@@ -413,18 +413,18 @@ Sau khi thử ba quyết định, hãy đối chiếu cách bạn chọn và cá
 <details>
 <summary>Đối chiếu hai mục tiêu kiểm thử</summary>
 
-C2 hỏi **số tiền phí có đúng 30.000 đồng không**. C4 hỏi **phí có xuất hiện trong thời gian đã chốt không**. Nếu bỏ C2 nhưng giữ C1, C3 và C4, cả 4/4 Acceptance Criteria vẫn có Test Case: C1 và C3 kiểm phí và nơi hiển thị, C1 kiểm không cộng phí, C4 kiểm thời gian. Nhưng bộ thiết kế không còn Test Case kiểm phí cho **R4**. Vì vậy hãy nói rõ bạn đếm tiêu chí hay hàng chức năng.
+C2 hỏi **số tiền phí có đúng 30.000 đồng không**. C4 hỏi **phí có xuất hiện trong thời gian đã chốt không**. Nếu bỏ C2 nhưng giữ C1, C3 và C4, cả 4/4 Acceptance Criteria vẫn có Test Case: C1 và C3 kiểm phí và nơi hiển thị, C1 kiểm không cộng phí, C4 kiểm thời gian. Nhưng bộ thiết kế không còn Test Case kiểm phí cho **R4**. Vì vậy hãy nói rõ bạn đếm tiêu chí hay quy tắc chức năng.
 
-C5 hữu ích nếu mục tiêu đã chốt là đủ bốn tổ hợp trong bảng đầy đủ. Kiểm phí 0 cho thành viên 501.000 đồng không tự kiểm thêm số tiền hàng sau khi cộng phí, không tạo tiêu chí mới và không thay cho việc chạy test. Nếu nhóm đếm theo bảng rút gọn và không có mục tiêu khác, thêm một giá trị không giúp kiểm thêm hàng nào.
+C5 hữu ích nếu mục tiêu đã chốt là đủ bốn tổ hợp trong bảng đầy đủ. Kiểm phí 0 cho thành viên 501.000 đồng không tự kiểm thêm số tiền hàng sau khi cộng phí, không tạo tiêu chí mới và không thay cho việc chạy test. Nếu nhóm đếm theo bảng rút gọn và không có mục tiêu khác, thêm một giá trị không giúp kiểm thêm quy tắc nào.
 
 </details>
 
-**Thử viết một trường hợp khác.** Một khách **không phải thành viên** có giỏ hợp lệ với tiền hàng **503.000 đồng**, chưa mở màn hình xem lại và chưa xác nhận. Viết một Test Case kiểm phí: ghi điều kiện ban đầu, bạn sẽ làm gì, cần thấy điều gì ở đâu, và vì sao. Nêu thêm: trường hợp này có tăng số hàng B02 đã chọn không?
+**Thử viết một trường hợp khác.** Một khách **không phải thành viên** có giỏ hợp lệ với tiền hàng **503.000 đồng**, chưa mở màn hình xem lại và chưa xác nhận. Viết một Test Case kiểm phí: ghi điều kiện ban đầu, bạn sẽ làm gì, cần thấy điều gì ở đâu, và vì sao. Nêu thêm: trường hợp này có giúp bộ test bao phủ thêm quy tắc B02 trong bảng đang xét không?
 
 <details>
 <summary>Đối chiếu Test Case bạn vừa viết</summary>
 
-Từ giỏ đã cho, mở màn hình xem lại trước khi xác nhận. Mong thấy phí **0 đồng** vì 503.000 đồng đạt ngưỡng, dù khách không phải thành viên. Trường hợp này nối với AC-PHI và AC-XEM, cùng hàng **R3** với C3. Thêm giá trị 503.000 đồng không tự tăng số hàng ở bảng đầy đủ hoặc rút gọn; chỉ nên thêm nếu giúp một mục tiêu riêng của nhóm. Nếu muốn đối chiếu việc không cộng phí, cần ghi rõ điều bạn sẽ quan sát và có dữ liệu tiền hàng cộng phí phù hợp. Không áp mốc thời gian B05-T cho giỏ này.
+Từ giỏ đã cho, mở màn hình xem lại trước khi xác nhận. Mong thấy phí **0 đồng** vì 503.000 đồng đạt ngưỡng, dù khách không phải thành viên. Trường hợp này nối với AC-PHI và AC-XEM, cùng quy tắc **R3** với C3. Thêm giá trị 503.000 đồng không tự tăng số quy tắc được bao phủ trong bảng đầy đủ hoặc rút gọn; chỉ nên thêm nếu giúp một mục tiêu riêng của nhóm. Nếu muốn đối chiếu việc không cộng phí, cần ghi rõ điều bạn sẽ quan sát và có dữ liệu tiền hàng cộng phí phù hợp. Không áp mốc thời gian B05-T cho giỏ này.
 
 </details>
 

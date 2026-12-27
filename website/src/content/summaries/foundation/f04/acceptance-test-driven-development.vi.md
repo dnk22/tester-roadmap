@@ -22,12 +22,12 @@ Ví dụ dùng cửa hàng giả lập, không đặt đơn thật. **AC-PHI:** 
 
 Với mỗi Test Case chức năng, Precondition (điều kiện cần chuẩn bị trước khi chạy test) là giỏ hợp lệ, chưa mở màn hình xem lại và chưa xác nhận đơn. Mở màn hình xem lại và đọc phí, không xác nhận. Bảng ghi Expected Result (điều cần thấy nếu phần mềm làm đúng). Chưa chạy test.
 
-| Test đã thiết kế                             | Điều cần kiểm                                                 | Kết quả mong đợi                                                            |
-| -------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| **C1 · Thành viên, 499.000 đồng**            | Miễn nhờ thành viên; đọc phí và đối chiếu tiền hàng cộng phí. | Phí 0 đồng; tiền hàng cộng phí vẫn 499.000 đồng. R2, AC-PHI/AC-XEM/AC-MIEN. |
-| **C2 · Không phải thành viên, 499.000 đồng** | Hành vi có phí, không phải dữ liệu sai.                       | Phí 30.000 đồng. R4, AC-PHI/AC-XEM.                                         |
-| **C3 · Không phải thành viên, 500.000 đồng** | Kiểm đúng mốc miễn phí với khách không phải thành viên.       | Phí 0 đồng. R3, AC-PHI/AC-XEM.                                              |
-| **C5 · Thành viên, 501.000 đồng**            | Bổ sung khi cần kiểm hàng mà cả hai điều kiện miễn đều đúng.  | Phí 0 đồng. R1, AC-PHI/AC-XEM; không kiểm việc không cộng phí.              |
+| Test đã thiết kế                             | Điều cần kiểm                                                   | Kết quả mong đợi                                                            |
+| -------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| **C1 · Thành viên, 499.000 đồng**            | Miễn nhờ thành viên; đọc phí và đối chiếu tiền hàng cộng phí.   | Phí 0 đồng; tiền hàng cộng phí vẫn 499.000 đồng. R2, AC-PHI/AC-XEM/AC-MIEN. |
+| **C2 · Không phải thành viên, 499.000 đồng** | Hành vi có phí, không phải dữ liệu sai.                         | Phí 30.000 đồng. R4, AC-PHI/AC-XEM.                                         |
+| **C3 · Không phải thành viên, 500.000 đồng** | Kiểm đúng mốc miễn phí với khách không phải thành viên.         | Phí 0 đồng. R3, AC-PHI/AC-XEM.                                              |
+| **C5 · Thành viên, 501.000 đồng**            | Bổ sung khi cần kiểm quy tắc mà cả hai điều kiện miễn đều đúng. | Phí 0 đồng. R1, AC-PHI/AC-XEM; không kiểm việc không cộng phí.              |
 
 So C1 với C2 để thấy ảnh hưởng của quyền thành viên khi tiền hàng không đổi. So C2 với C3 để kiểm mốc miễn phí khi loại khách không đổi. C1 kiểm riêng khoản tiền hàng cộng phí, vì phí hiển thị 0 đồng chưa chứng minh khoản đó giữ nguyên.
 
@@ -47,12 +47,12 @@ Nếu có bằng chứng đáng tin rằng đã quá giới hạn mà phí vẫn
 Test Coverage (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) ở đây là **theo thiết kế**, chưa phải số liệu khi chạy. Cần phân biệt ba cách đếm:
 
 - **Theo Acceptance Criteria:** thêm C4 làm số tiêu chí có Test Case tăng từ 3/4 lên 4/4.
-- **Theo hàng chức năng B02 đầy đủ:** C1–C3 kiểm 3/4 hàng theo thiết kế. Thêm C4 không làm số hàng tăng. Chỉ khi thêm C5 để kiểm R1, bộ thiết kế mới có 4/4 hàng chức năng.
-- **Theo hàng chức năng B02 rút gọn:** gộp thành viên bất kể tiền hàng, giữ hai hàng riêng cho khách không phải thành viên đạt hoặc không đạt ngưỡng. Nếu chọn mô hình này, C1–C3 có 3/3 hàng; thêm C4 hoặc C5 vẫn là 3/3.
+- **Theo quy tắc chức năng trong bảng B02 đầy đủ:** C1–C3 kiểm 3/4 quy tắc theo thiết kế. Thêm C4 không bao phủ thêm quy tắc nào. Chỉ khi thêm C5 để kiểm R1, bộ thiết kế mới có 4/4 quy tắc chức năng.
+- **Theo quy tắc chức năng trong bảng B02 rút gọn:** gộp thành viên bất kể tiền hàng, giữ hai quy tắc riêng cho khách không phải thành viên đạt hoặc không đạt ngưỡng. Nếu chọn mô hình này, C1–C3 có 3/3 quy tắc; thêm C4 hoặc C5 vẫn là 3/3.
 
 Không bỏ C2 chỉ vì C4 dùng cùng giỏ: phí có thể hiện nhanh nhưng sai số tiền. Bỏ C2 làm mất Test Case kiểm phí cho R4, dù C1, C3 và C4 vẫn kiểm được cả bốn Acceptance Criteria theo thiết kế.
 
-Một giá trị khác không luôn tăng số hàng: giỏ 503.000 đồng của khách không phải thành viên vẫn là R3, mong thấy phí 0 đồng trên màn hình xem lại trước xác nhận.
+Thêm một giá trị không nhất thiết bao phủ thêm một quy tắc: giỏ 503.000 đồng của khách không phải thành viên vẫn là R3, mong thấy phí 0 đồng trên màn hình xem lại trước xác nhận.
 
 **Hỏi trước khi đoán.** Nếu chưa thống nhất cần làm gì khi không lấy được phí, hỏi nhóm: màn hình cần hiện gì và khách có được xác nhận khi chưa biết phí không? Mốc thời gian của B05-T không trả lời những câu đó.
 
