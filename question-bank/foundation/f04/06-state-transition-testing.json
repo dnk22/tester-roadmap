@@ -267,10 +267,10 @@
         { "id": "a", "content": "3/3 trạng thái; 3/4 cạnh hợp lệ; 5/9 ô." },
         { "id": "b", "content": "3/3 trạng thái; 3/4 cạnh hợp lệ; 4/9 ô." },
         { "id": "c", "content": "3/3 trạng thái; 4/4 cạnh hợp lệ; 4/9 ô." },
-        { "id": "d", "content": "3/3 trạng thái; 3/4 cạnh hợp lệ; 3/9 ô." }
+        { "id": "d", "content": "2/3 trạng thái; 3/4 cạnh hợp lệ; 4/9 ô." }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Trường hợp 1 đi qua ba cạnh A + ON, B + HOLD và C + OFF; cả A, B, C xuất hiện. Trường hợp 2 lặp A + ON, sau đó thử ô B + ON bị từ chối. Test Coverage (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) đếm mục khác nhau: ba cạnh hợp lệ trong bốn, bốn ô trong chín. B + OFF khác C + OFF dù cùng về A; không cộng cạnh chưa đi hoặc đếm lại lần lặp.",
+      "explanation": "Trường hợp 1 đi qua ba cạnh A + ON, B + HOLD và C + OFF; cả A, B, C xuất hiện. Trường hợp 2 lặp A + ON, sau đó thử ô B + ON bị từ chối. Test Coverage (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) đếm mục khác nhau: ba cạnh hợp lệ trong bốn, bốn ô trong chín. B + OFF khác C + OFF dù cùng về A; không cộng cạnh chưa đi hoặc đếm lại lần lặp. Nếu chỉ đếm A và B ở cuối hai trường hợp, bạn bỏ sót C ở giữa chuỗi thứ nhất dù C cũng xuất hiện trong bước đã thử.",
       "difficulty": "intermediate",
       "references": [
         {

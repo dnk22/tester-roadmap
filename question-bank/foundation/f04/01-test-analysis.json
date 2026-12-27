@@ -12,7 +12,7 @@
         },
         {
           "id": "b",
-          "content": "Test Basis: quy tắc hiển thị tên đã duyệt. Test Object: chức năng hiển thị thẻ của ki-ốt."
+          "content": "Test Basis: quy tắc đã duyệt. Test Object: chức năng hiển thị thẻ."
         },
         {
           "id": "c",
@@ -64,7 +64,7 @@
         },
         {
           "id": "d",
-          "content": "Người xem thường có bản tin không rỗng không được xem trước; chưa chốt kết quả cho người duyệt có bản tin không rỗng."
+          "content": "Người xem thường không được xem trước; chưa thể chốt người duyệt có bản tin không rỗng được xem."
         }
       ],
       "correctAnswers": ["d"],
@@ -138,22 +138,10 @@
       "type": "SINGLE_CHOICE",
       "content": "Từ điều kiện “Chọn `Màu tối` thì màn hình cài đặt dùng nền tối”, Vân viết: mở Cài đặt ở chế độ sáng, chọn `Màu tối`, mong đợi nền màn hình chuyển tối. Vân chưa chuẩn bị thiết bị hoặc chạy thử. Việc Vân vừa làm thuộc hoạt động nào?",
       "options": [
-        {
-          "id": "a",
-          "content": "Test Design: biến một điều kiện thành cách thử và kết quả mong đợi."
-        },
-        {
-          "id": "b",
-          "content": "Test Analysis: xác định chức năng hoặc hành vi cần kiểm thử."
-        },
-        {
-          "id": "c",
-          "content": "Test Implementation: chuẩn bị thiết bị, dữ liệu hoặc bộ test để có thể chạy."
-        },
-        {
-          "id": "d",
-          "content": "Test Execution: thao tác trên hệ thống và ghi nhận kết quả thực tế."
-        }
+        { "id": "a", "content": "Test Design" },
+        { "id": "b", "content": "Test Analysis" },
+        { "id": "c", "content": "Test Implementation" },
+        { "id": "d", "content": "Test Execution" }
       ],
       "correctAnswers": ["a"],
       "explanation": "Điều kiện cần kiểm đã có. Vân chọn trạng thái ban đầu, thao tác và kết quả mong đợi, tức đã làm Test Design (thiết kế cách kiểm). Chưa có thiết bị sẵn sàng để tính là phần chuẩn bị đã làm, cũng chưa có quan sát để gọi đây là Test Execution (chạy test).",
@@ -182,22 +170,10 @@
       "type": "SINGLE_CHOICE",
       "content": "Test Case xuất tệp ngoại tuyến đã ghi dữ liệu mẫu, thao tác xuất và nội dung mong đợi. Theo kế hoạch chạy, tester còn phải nạp bản dữ liệu mẫu vào máy thử và xếp Test Case này sau lượt kiểm tạo dữ liệu. Công việc còn lại, trước khi bấm Xuất, thuộc nhóm nào?",
       "options": [
-        {
-          "id": "a",
-          "content": "Test Analysis: tìm thêm điều kiện về loại tệp cần kiểm."
-        },
-        {
-          "id": "b",
-          "content": "Test Design: đổi kết quả mong đợi cho lần thử ngoại tuyến."
-        },
-        {
-          "id": "c",
-          "content": "Test Implementation: chuẩn bị dữ liệu thực tế và thứ tự chạy test."
-        },
-        {
-          "id": "d",
-          "content": "Test Execution: đối chiếu tệp tạo ra với kết quả mong đợi."
-        }
+        { "id": "a", "content": "Test Analysis" },
+        { "id": "b", "content": "Test Design" },
+        { "id": "c", "content": "Test Implementation" },
+        { "id": "d", "content": "Test Execution" }
       ],
       "correctAnswers": ["c"],
       "explanation": "Test Case đã mô tả cách kiểm. Đưa dữ liệu mẫu vào máy và sắp thứ tự chạy biến thiết kế thành bộ test có thể thực hiện: đó là Test Implementation (chuẩn bị để chạy test). Chỉ khi thực hiện thao tác xuất và quan sát tệp, tester mới có kết quả thực tế để đối chiếu.",
@@ -360,7 +336,7 @@
       "options": [
         {
           "id": "a",
-          "content": "Máy ghi vẫn hiển thị trạng thái `Đang chờ` sau lệnh bị từ chối."
+          "content": "Máy ghi vẫn ở trạng thái `Đang chờ` sau khi lệnh bị từ chối."
         },
         {
           "id": "b",
@@ -376,7 +352,7 @@
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Expected Result (điều quan sát được mà test mong thấy) có căn cứ là trạng thái `Đang chờ`. Không có quy định về hộp thoại, mã hay câu báo lỗi. Các chi tiết đó có thể được ghi như quan sát hoặc nêu ra để làm rõ, nhưng không dùng làm điều kiện Đạt/Không đạt của test này.",
+      "explanation": "Expected Result (kết quả mong đợi) có căn cứ là máy ghi vẫn ở trạng thái `Đang chờ`. Trước khi chạy, cần xác định cách quan sát trạng thái đó một cách đáng tin cậy, không mặc định máy phải hiển thị trạng thái trên màn hình. Quy tắc cũng chưa nói gì về hộp thoại, mã hay câu báo lỗi.",
       "difficulty": "beginner",
       "references": [
         {

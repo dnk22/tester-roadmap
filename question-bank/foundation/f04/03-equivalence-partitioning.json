@@ -289,19 +289,19 @@
       "options": [
         {
           "id": "a",
-          "content": "Không đạt Each Choice: thiếu A–Z dù đã chọn 3/6 cặp theo mô hình."
+          "content": "Không đạt Each Choice vì thiếu A–Z, B–X và B–Y; mới chọn 3/6 cặp."
         },
         {
           "id": "b",
-          "content": "Đạt Each Choice: đủ 2/2 họ, 3/3 ngôn ngữ, nên đã bao phủ cả 6/6 cặp."
+          "content": "Đạt Each Choice: đủ 2/2 họ, 3/3 ngôn ngữ, nên đã bao phủ 6/6 cặp."
         },
         {
           "id": "c",
-          "content": "Chưa đạt ở ngôn ngữ: X và Y cùng họ A nên chỉ mới tính được hai vùng ngôn ngữ."
+          "content": "Chưa đạt Each Choice ở ngôn ngữ vì X và Y cùng họ A; chỉ đạt 2/3 ngôn ngữ."
         },
         {
           "id": "d",
-          "content": "Đạt Each Choice: đủ 2/2 họ và 3/3 ngôn ngữ; 3/6 cặp, còn thiếu B–X."
+          "content": "Đạt Each Choice: 2/2 họ, 3/3 ngôn ngữ; 3/6 cặp, thiếu A–Z, B–X, B–Y."
         }
       ],
       "correctAnswers": ["d"],
@@ -374,7 +374,7 @@
       "options": [
         {
           "id": "a",
-          "content": "Chọn Bóng–Màu và kiểm nhãn `Ảnh màu`; cặp này giữ nguyên giấy Bóng, chỉ đổi chế độ mực so với Bóng–Đen."
+          "content": "Bắt đầu với Bóng–Đen, giữ giấy Bóng rồi đổi mực sang Màu trong cùng lượt thử; kiểm nhãn `Ảnh màu`."
         },
         {
           "id": "b",
@@ -390,7 +390,7 @@
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Bộ cũ đã có đại diện của từng vùng giấy và từng vùng mực, nhưng chưa kiểm cặp Bóng–Màu. Thêm cặp này cho phép đổi một đầu vào trên đúng loại giấy đang nghi ngờ, và có oracle `Ảnh màu` từ đặc tả. Thêm một cặp khác có thể tăng số cặp được phủ nhưng không trực tiếp trả lời mối lo.",
+      "explanation": "Bộ cũ có đại diện của mỗi vùng giấy và mực, nhưng chưa kiểm Bóng–Màu. Mối lo ở đây là khi đổi chế độ mực trên giấy Bóng, nên phải bắt đầu ở Bóng–Đen, giữ giấy và đổi sang Màu trong cùng lượt thử. Kiểm nhãn `Ảnh màu` theo đặc tả. Chỉ mở sẵn cấu hình Bóng–Màu hoặc thêm một cặp khác không đủ để kiểm trực tiếp việc chuyển đó.",
       "difficulty": "intermediate",
       "references": [
         {

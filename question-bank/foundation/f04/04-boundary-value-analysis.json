@@ -63,16 +63,16 @@
           "content": "Chọn cặp 7 và 8 vì hai mã cách nhau một đơn vị."
         },
         {
-          "id": "b",
-          "content": "Chọn cặp 7 và 9 vì chúng là mã nhỏ nhất và lớn nhất."
+          "id": "d",
+          "content": "Chọn phối màu theo cách ứng dụng xử lý, không theo dãy mã."
         },
         {
           "id": "c",
           "content": "Chọn mã 8 đại diện cho cả ba vì nằm giữa hai mã còn lại."
         },
         {
-          "id": "d",
-          "content": "Chọn phối màu theo cách ứng dụng xử lý, không theo dãy mã."
+          "id": "b",
+          "content": "Chọn cặp 7 và 9 vì chúng là mã nhỏ nhất và lớn nhất."
         }
       ],
       "correctAnswers": ["d"],
@@ -219,12 +219,12 @@
           "content": "0, 1 → nhấp nháy; 2 → ổn định."
         },
         {
-          "id": "b",
-          "content": "0, 1 → nhấp nháy; 2, 3 → ổn định."
-        },
-        {
           "id": "c",
           "content": "1 → nhấp nháy; 2, 3 → ổn định."
+        },
+        {
+          "id": "b",
+          "content": "0, 1 → nhấp nháy; 2, 3 → ổn định."
         },
         {
           "id": "d",
@@ -379,12 +379,12 @@
           "content": "4/4 theo thiết kế, không thiếu; mức 7 đại diện cho 4."
         },
         {
-          "id": "c",
-          "content": "3/4 theo thiết kế, còn thiếu mức 4."
-        },
-        {
           "id": "d",
           "content": "3/5 theo thiết kế, còn thiếu mức 4."
+        },
+        {
+          "id": "c",
+          "content": "3/4 theo thiết kế, còn thiếu mức 4."
         }
       ],
       "correctAnswers": ["c"],
