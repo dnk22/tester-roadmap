@@ -22,7 +22,7 @@
 ```
 <!-- /docs-graph -->
 
-Applies to admitted work at next safe checkpoint, not retroactive rework. No new task, worker, scheduler, approval, model, CI waiver or hosted authority.
+Applies to admitted work at next safe checkpoint, not retroactive rework; OPT-01–06 follow the explicit [Module Delivery rollout](../../delivery/module-delivery.md#opt-0106-rollout-and-pilot), not an automatic policy switch for active tasks. No new task, worker, scheduler, approval, model, CI waiver or hosted authority.
 
 ## VL-R01–10
 
@@ -62,10 +62,20 @@ Applies to new admissions and expressly authorized refinements; PO may adopt thi
 | --- | --- |
 | QL-01 — Baseline | Pin PO/Architect-approved blueprint, audience, objectives, depth/exclusions, prerequisites, exact predecessor revisions, deliverable, criteria and hard gates before execution. |
 | QL-02 — Independence | AR-06 reviews knowledge/pedagogy/assessment, AR-07 technical and visual feasibility/implementation. Reviewer must be an actual separate non-author child, not a producer of the artifact or its relevant upstream knowledge/design. Prior candidate visibility alone is not authorship or a failure of expert independence. Mít checks provenance, candidate identity and completeness of child evidence; never performs substantive QA/review, supplies a PASS or substitutes for independence. |
-| QL-03 — Immediate gate | At each substantive production node, producer self-checks and hands off output; independent QA compares actual artifact with the pinned approved curriculum, criteria and contracts, scores evidence and reports findings; Mít checks the actual independent child's evidence and gate decision without overriding it. Only independent PASS unlocks dependent work. Disjoint lessons or genuinely independent preparation may proceed. |
+| QL-03 — Immediate gate | At each substantive production node or explicitly permitted risk-tiered checkpoint package, producer self-checks and hands off output; independent QA compares actual artifacts with the pinned approved curriculum, criteria and contracts, scores evidence and reports findings; Mít checks the actual independent child's evidence and gate decision without overriding it. Only independent PASS unlocks dependent work outside its approved checkpoint package; within a package, verified inputs and producer self-checks permit bounded work pending independent review. Disjoint lessons or genuinely independent preparation may proceed. |
 | QL-04 — Local correction | Return observed vs expected, source, severity, correction and retest to responsible producer/node. Preserve passing artifacts; assess affected semantic/technical descendants, reverify only relevant dependencies plus required exact-candidate gates. No blanket restart/version bump. |
 | QL-05 — Bound loop | Initial submission R0 plus at most three corrective refinements R1–R3 per node/unit within admitted revision, each independently reassessed. Stop on first PASS; after R3 failure mark BLOCKED and escalate to PO/Architect with evidence/options. Stop earlier for stall, missing capability, material scope decision or unsafe action. No reset by renaming node, agent, PR or branch; WAIT on external dependency is not a correction attempt. |
 | QL-06 — Handoff | Freeze exact passing artifact/revision and review evidence. Keep integrated educational/technical QA, CP-09/MP, final non-author AR-08 review, actual applicable CI, PO acceptance and merge. Draft PR, score and child completion are not acceptance or publication. |
+
+### OPT-01 — Risk-tiered checkpoints
+
+Classify each KU/lesson, assessment group or exercise/component by actual risk, not the entire module. Record risk, justification, grouped stage IDs, producer/reviewer roles, inputs/outputs, criteria and applicable gates in existing QL-01/checkpoint evidence. Standard means verified taught knowledge, established contracts, familiar representation and reusable components with no material new mechanism, state or dependency. High risk includes new or disputed knowledge, complex reasoning/calculation, new interactive engine/component, consequential state/evaluation, safety/accessibility or significant contract changes. Unknown risk defaults to high until resolved. Reassess on material change or new finding; restore affected intermediate gates before handoff.
+
+Standard: group compatible design or production stages per CP/QP/PP workflow; retain every logical output, producer self-check, required technical feasibility and independent reviewer coverage, but combine independent checkpoint dispatch where scope and reviewer competency permit. A package is not permission to author before prerequisite knowledge is verified, to release unreviewed outputs to another workstream, or to combine author and reviewer. High risk: retain individual intermediate independent gates at relevant knowledge/model/design/component boundaries before dependent implementation. Mixed-risk packages keep the stricter boundary on affected units; disjoint work may proceed. Regardless of tier, final learner-facing educational, technical, answer-hidden checks, CP handoff, grouped module QA, AR-08 product and execution audit, exact CI and PO authority remain. No preset quota for gates/workers or additional artifact. R0–R3 remains per admitted node/unit, never refreshed by grouping or changing tier.
+
+### OPT-04 — Reuse independent evidence
+
+Reuse an actual prior independent PASS only for an identified unchanged contract and applicable criterion. Record source gate/reviewer identity, exact relevant source/data/config and environment fingerprint, tested behavior/state and evidence location, target criterion, impact assessment and remaining checks. If identity, behavior, environment, data or applicability is unknown, reverify. Preserve passing evidence when unrelated files/HEAD change; retest modified behavior, integration, new scenario data, feedback, state isolation/reset, accessibility or other affected paths. Never substitute inherited evidence for required exact-candidate independent final review, learner-task checks, CI or module QA. A producer assertion or a prior screenshot alone is not independent PASS.
 
 ### Independent baseline before producer output
 
@@ -75,39 +85,40 @@ Expert review: assign a distinct qualified read-only non-author child with uniqu
 
 Answer-hidden checks are a separate method: retain CP-08 actual Fresh-context Learner with probes/key locked before learner dispatch, QP-04 solving before authored key/explanation, and PP learner-task checks before solution/evaluation. Apply documented contamination/limits and exact evidence requirements; expert visibility does not waive these checks. Do not claim blind isolation.
 
+### OPT-03 — Sanitized answer-hidden review bundle
+
+For CP-08, QP-04 and PP-07, prepare a minimal learner-visible bundle from the exact candidate before answer reveal. CP: reviewed static/rendered lesson, learner prompts and stable probe IDs only. QP: stem, options, item IDs and learner-visible data; PP: learner scenario, instructions, permitted workspace/data and necessary safe interaction. Keep authored key, reserved probes/check explanations, solution/evaluation rubric and expected evidence separately restricted; lock their exact version before dispatch. Never include answer-bearing feedback, hidden HTML/JSON/props, scripts, source maps, filenames, comments, metadata, fixtures or links granting access to protected answers. Preserve necessary learning context and legitimate learner-visible hints; if evaluation requires an answer-bearing runtime, use a safe isolated learner-facing view or mark the affected check unavailable rather than disable substantive behavior silently.
+
+Use a deterministic allowlist/export (not merely removal of obvious key strings); bind bundle manifest to candidate SHA/artifact hash, included IDs, format, excluded material categories, protected baseline hash and actual recipient/context restrictions. Verify inputs and output against the exact artifact before dispatch, with positive fixtures (necessary learner-visible material retained) and negative fixtures (keys/solutions in nested fields, metadata, feedback, scripts, source maps and filenames rejected). Inspect actual delivered bundle, lock independent learner/item resolutions before comparison, then reveal only to designated expert for adjudication. Record bundle/version/hash, actual launch/return, accessible context/tools and contamination limitations in existing evidence. No mandatory separate per-item file or new service.
+
+Strict learner runtime isolation remains suspended where unavailable: sanitized delivery does not prove isolation. Prefer fresh scoped context without repository/answer access where supported; if evidence demonstrates contamination or required answer-hidden execution cannot be verified, report NOT_VERIFIED/NOT_RUN as applicable, follow existing workflow-specific exception/escalation and retain actual independent expert review. No invented learner PASS or silent waiver. Expert QA can see approved sources/candidate under QL-02; answer-hidden method is separate. Automation must satisfy the manifest, leak fixtures and actual end-to-end delivery checks before being called verified; until supported, use an independently checked scoped bundle where feasible and accurately report limits. No authorization for tools/services or new tasks from this rule.
+
 ### Evidence-based scoring
 
 Score weighted criterion fulfillment 0–100, not probability/confidence. Anchor 0 absent/incorrect, 25 major deficiency, 50 partial, 75 mostly fulfilled with gaps, 100 fully demonstrated; intermediate values require concrete evidence. Sum weight × fulfillment / 100. Use the pre-established QL-01 criteria and weights totaling 100; justify genuinely inapplicable criteria before grading, never drop a material criterion to improve the score. Record criterion weight, score, observed/expected evidence and gap. No aggregate if required evidence is NOT_RUN. Assess each lesson/substantive output, not a batch average masking a failure.
 
 | Score | Gate |
 | --- | --- |
-| 90–100 | Scoring threshold met; checkpoint PASS still requires every core outcome evidenced, zero unresolved material/critical findings and independent PASS on all applicable hard gates. |
-| 80–89 | Targeted refinement; dependent work remains blocked. |
-| 70–79 | Substantial refinement. |
-| 0–69 | Major deficiency; revisit assumptions and evidence before rewriting. |
+| 90–100 | Quality target met; checkpoint PASS still requires every core outcome evidenced, zero unresolved material/critical findings and independent PASS on all applicable hard gates. |
+| 80 to below 90 | Targeted refinement or independent adjudication under OPT-06 below; dependent work remains blocked pending a recorded independent PASS. |
+| 70 to below 80 | Substantial refinement. |
+| 0 to below 70 | Major deficiency; revisit assumptions and evidence before rewriting. |
 
 Material factual error, missing core outcome, hidden required prerequisite, misleading answer/feedback, security/accessibility violation, stale input or missing mandatory evidence blocks regardless of aggregate. Technical gates (actual tests, render/PDF/browser, schema/version/identity, security, CI as applicable) are actual PASS/FAIL/NOT_RUN, never replaced by educational score. The stricter decision prevails.
 
-Default profiles (weights %, total 100; tailor in QL-01 before production to applicable approved objectives/standards):
+### OPT-05 — Canonical scoring ownership
 
-| Node | Criteria |
-| --- | --- |
-| CP-02 Research | Accuracy 25; core coverage 25; mechanisms/depth 20; sources 15; examples/tester relevance 10; audience 5. |
-| CP-03 Instructional Design | Outcome coverage 25; progression 25; mental model 20; prerequisites 10; worked examples/representation 15; cross-lesson continuity 5. |
-| CP-04 Author | Accuracy 25; depth 20; coherence 20; coverage 15; examples/transfer 10; standalone Summary 10. |
-| CP-05/06 and PP-05 Design | Learning fit 30; usability/accessibility 25; contract feasibility 20; meaningful representation/state coverage 15; consistency 10. |
-| CP-07/08 actual lesson | Existing CP-08 rubric and EDU criteria; review actual MDX/Summary/PDF content and fidelity to reviewed handoff. |
-| QP-01/02 research/design | Taught scope and coverage 30; correctness 25; cognitive demand 20; transfer 15; gaps/duplicates 10. |
-| QP-03/04 bank | Correct unambiguous answer/reasoning 30; taught alignment 25; distractors 20; explanations/transfer 15; coverage/duplicates 10. |
-| PP-01/02 analysis/design | Skill/outcome/CP alignment 30; level/progression 20; realism 20; feasibility/safety 20; justified selection (including none) 10. |
-| PP-03/04 scenario/evaluation | Correctness/reproducibility 25; outcome validity/alternatives 25; taught alignment 20; feedback 20; isolation 10. |
-| PP-06/07 actual exercise | Observable outcome/correctness 30; alignment 25; tasks/feedback 20; scenarios/alternatives 15; usability/guidance 10. |
+QL owns aggregation, anchors, verdict rules and evidence requirements. Default criterion profiles (weights total 100) are owned by the specialist [CP workflow](../../content-production/lesson/workflow.md#default-stage-scoring-profiles), [CP-08 educational QA](../../content-production/lesson/educational-qa.md), [QP workflow](../../content-production/question/workflow.md#default-stage-scoring-profiles) and [PP workflow](../../content-production/practice/workflow.md#default-stage-scoring-profiles); PP-05 references the shared design profile owned by CP. Pin applicable profiles or justified tailoring in QL-01 before production; do not duplicate them or infer new thresholds from a graph label.
+
+### OPT-06 — Score informs the verdict, never replaces it
+
+For the pilot policy, 90 is a quality target, not a mechanical hard gate. At 80 to below 90, require documented independent reassessment against the unchanged pinned criteria and actual candidate. Only if all applicable hard gates PASS, every core outcome is evidenced, mandatory evidence is complete and there is no unresolved material/critical finding may the independent reviewer issue a reasoned PASS below target. Describe each remaining nonmaterial gap, why it does not impair the learner outcome, and any optional improvement; retain raw score and initial verdict. Do not raise scores without evidence, waive gates, relabel material findings, average away a failed unit, or permit Mít to adjudicate. Otherwise correct/retest within R0–R3. Below 80 requires remediation or escalation, never score-only acceptance. Missing evidence and material findings block at any score. A pre-pilot pinned mandatory threshold remains binding until explicit authorized transition.
 
 CP-01 actual rules and component readiness, technical validation, integrated and final review retain hard gates. Score substantive design/knowledge where applicable, not tests or CI. QA nodes verify production outputs, never recursively spawn reviewers of reviews.
 
 ### Compact traceability
 
-Use existing plan/blueprint, task checkpoint or review evidence: parent/blueprint revision; node/unit and R0–R3; producer/reviewer IDs and actual model/effort or UNKNOWN; non-authorship, actual context/limits and pinned criteria; exact inputs/output revision/hash; criteria/scores and concrete evidence; blocking findings, correction and retest; PASS/RETRY/WAIT/BLOCKED and next eligible node. Keep earlier attempts; reuse valid baselines and unaffected outputs. No artificial page/word/heading/media/source quotas; no extra mandatory artifact, child claim, separate PR or scheduler. One accountable Mít parent/branch/PR and actual authority remain.
+Use existing plan/blueprint, task checkpoint or review evidence: parent/blueprint revision; node/unit and R0–R3; producer/reviewer IDs and actual model/effort or UNKNOWN; non-authorship, actual context/limits and pinned criteria; exact inputs/output revision/hash; criteria/scores and concrete evidence; blocking findings, correction and retest; PASS/RETRY/WAIT/BLOCKED and next eligible node. Keep earlier attempts; reuse valid baselines and unaffected outputs. No artificial page/word/heading/media/source quotas; no extra mandatory artifact, child claim, mandatory separate PR or scheduler. One accountable Mít parent and final integration PR, with optional internal workstream PRs only under [Module Delivery](../../delivery/module-delivery.md), and actual authority remain.
 
 ### CP Knowledge Unit refinement (PO amendment 2026-12-23 ICT)
 
@@ -115,6 +126,6 @@ Use [Concept-level Instructional Design](../../content-production/lesson/instruc
 
 ### CP hard learning-experience gates (PO amendment 2026-12-22 ICT)
 
-Apply [CP-QG01–10](../../content-production/lesson/workflow.md#binding-gates-cp-qg0110) at existing milestones on newly admitted and expressly refined substantive lessons only. The 90 threshold is supplemental; machine-verifiable source/render checks and independent educational/technical decisions are both required. Record a per-affected-lesson gate result in existing verification evidence, binding exact candidate and artifacts to reviewer observations and any diagnostic closures. No batch average or automated pedagogical score can compensate for a missing hard gate.
+Apply [CP-QG01–10](../../content-production/lesson/workflow.md#binding-gates-cp-qg0110) at existing milestones on newly admitted and expressly refined substantive lessons only. The 90 quality target and OPT-06 decision rules are supplemental; machine-verifiable source/render checks and independent educational/technical decisions are both required. Record a per-affected-lesson gate result in existing verification evidence, binding exact candidate and artifacts to reviewer observations and any diagnostic closures. No batch average or automated pedagogical score can compensate for a missing hard gate.
 
 FAIL, NOT_RUN, BLOCKED or unverified/missing/stale required evidence stops the affected dependency. Apply R0–R3 and escalate after exhaustion or earlier for a material blocker. No status promotion, PR Ready, merge or publication with unresolved material findings or missing mandatory evidence. An explicit exceptional PO decision must record rationale, precise scope/limits and affected gate; never label a waived gate PASS or treat the exception as a new baseline. Preserve MP, exact CI, actual final AR-08 review and Execution Report audit. Mít coordinates and checks evidence completeness, not substantive QA. PO decides material educational/product choices, not routine layout QA.

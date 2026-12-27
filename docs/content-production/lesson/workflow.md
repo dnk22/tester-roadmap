@@ -17,7 +17,11 @@ Teach verified mechanisms, prerequisites and relationships with worked evidence 
 
 ## Stage quality loop
 
-For new admissions/expressly authorized refinements apply [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) at CP-01–09. AR-06 independently reviews substantive knowledge/design/content; AR-07 checks actual technical/visual contracts. CP-04 owns reviewable detailed teaching plus canonical Summary; final MDX/Summary remain learner sources. CP-07 implements faithfully. Route defects upstream and retest. QL >=90 supplements all mandatory gates; independence per QL/MA-01, no retrospective or per-node PO approval.
+For new admissions/expressly authorized refinements apply [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) at CP-01–09. AR-06 independently reviews substantive knowledge/design/content; AR-07 checks actual technical/visual contracts. CP-04 owns reviewable detailed teaching plus canonical Summary; final MDX/Summary remain learner sources. CP-07 implements faithfully. Route defects upstream and retest. QL quality target and independent verdict rules supplement all mandatory gates; independence per QL/MA-01, no retrospective or per-node PO approval.
+
+### OPT-01 checkpoint packaging
+
+For new-policy Standard units, combine CP-02/03 as a research and instructional-design checkpoint (retain distinct verified inputs/outputs); combine compatible CP-04–07 production outputs for scoped independent review, with author self-check and prerequisite feasibility before implementation. Pin reviewed knowledge/design before dependent production; where implementation relies on a new visual model/component or contract, retain CP-03/05/06 intermediate gates as applicable before implementation. High-risk units retain separate applicable intermediate checks. CP-QG01–10 retain their required independent checks and evidence, including language/meaning, render and Summary/PDF; CP-08/09 actual independent learner-facing and technical checks and CP handoff never collapse into authoring. Use OPT-03 sanitized bundle for CP-08.
 
 ## Binding gates (CP-QG01–10)
 
@@ -90,3 +94,15 @@ Use role profile, task assignment contract, actual capability verification, KG a
 Shared knowledge handoff: [Knowledge Research Standard](knowledge-research.md). Module admission, branch/PR, internal handoffs and PO acceptance follow [Module Delivery](../../delivery/module-delivery.md).
 
 For module work, the stable CP handoff requires independent CP-08/09 evidence on the exact taught lesson, Summary/PDF, actual CP-owned interaction and existing or pinned artifacts applicable to that checkpoint. Do not require or fabricate a new QP or PP output that needs this handoff. Record exact inputs and deferred downstream alignment; QP and PP then apply their own independent gates and the combined exact-candidate QA remains required by Module Delivery.
+
+## Default stage scoring profiles
+
+Use the pinned [QL scoring rules](../../governance/harness/verification-loop.md#evidence-based-scoring). Weights are percentages, total 100 per profile; tailor only before production under QL-01.
+
+| Node | Criteria |
+| --- | --- |
+| CP-02 Research | Accuracy 25; core coverage 25; mechanisms/depth 20; sources 15; examples/tester relevance 10; audience 5. |
+| CP-03 Instructional Design | Outcome coverage 25; progression 25; mental model 20; prerequisites 10; worked examples/representation 15; cross-lesson continuity 5. |
+| CP-04 Author | Accuracy 25; depth 20; coherence 20; coverage 15; examples/transfer 10; standalone Summary 10. |
+| CP-05/06 design (also PP-05) | Learning fit 30; usability/accessibility 25; contract feasibility 20; meaningful representation/state coverage 15; consistency 10. |
+| CP-07/08 actual lesson | Existing CP-08 rubric and EDU criteria; review actual MDX/Summary/PDF content and fidelity to reviewed handoff. |

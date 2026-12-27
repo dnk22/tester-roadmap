@@ -10,6 +10,9 @@
 <!-- /docs-graph -->
 
 
+
+For the new-policy pilot, use the [OPT-03 sanitized answer-hidden review bundle](../../governance/harness/verification-loop.md#opt-03--sanitized-answer-hidden-review-bundle); preserve the workflow-specific locked baseline, independent review and actual limitations. This is not proof of strict runtime isolation.
+
 ## Standing rule
 
 - CP-R10 Educational QA mandatory and distinct from Technical/Visual QA. Verify accuracy, depth, prerequisites, narrative, examples, transfer, standalone readability, terminology and Summary–MDX consistency, with evidence and actual independent non-author review. If unavailable record NOT_RUN and stop dependent work; self-review cannot substitute.
@@ -35,7 +38,7 @@ Apply the [shared LANG-01–06 standard](../shared-authoring-standards.md#learne
 
 ## Review rubric (default QL weights; not an automated score)
 
-Comprehension and learning flow 25%, accuracy and source fidelity 20%, representation effectiveness 20%, depth 15%, examples and transfer 10%, standalone Summary/PDF 10%. QL >=90 per lesson is supplemental: all applicable hard gates, source/mandatory envelope checks and zero unresolved material findings remain. No automated grade or count-based scoring; cite evidence for each dimension.
+Comprehension and learning flow 25%, accuracy and source fidelity 20%, representation effectiveness 20%, depth 15%, examples and transfer 10%, standalone Summary/PDF 10%. QL quality target and independent verdict per lesson are supplemental: all applicable hard gates, source/mandatory envelope checks and zero unresolved material findings remain. No automated grade or count-based scoring; cite evidence for each dimension.
 
 ## Applicable standards
 
@@ -43,7 +46,7 @@ Read the actual Summary and MDX against [instructional design](instructional-des
 
 ## Stage quality loop
 
-For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): The existing CP-08 rubric is the default weighted actual-lesson profile; QL mandatory 90 threshold and zero material findings apply per lesson. Independently check upstream research/design/content and actual integrated MDX/Summary/generated PDF content against pinned approved expectations and authoritative evidence, not producer reports. This supersedes guidance-only/when-supported wording for QL scope; CP-09 actual PDF/browser checks remain.
+For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): The existing CP-08 rubric is the default weighted actual-lesson profile; QL OPT-06 quality target/independent adjudication and zero material findings apply per lesson; pre-pilot pinned threshold remains binding. Independently check upstream research/design/content and actual integrated MDX/Summary/generated PDF content against pinned approved expectations and authoritative evidence, not producer reports. This supersedes guidance-only/when-supported wording for QL scope; CP-09 actual PDF/browser checks remain.
 
 ## Independent learner evidence — CP-QG07 at CP-03/04/05/06/08
 

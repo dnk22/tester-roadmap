@@ -13,7 +13,9 @@ Use [shared standards](../shared-authoring-standards.md), [learning design](../l
 
 ## Stage quality loop
 
-Apply [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) for new admissions/expressly authorized future refinements. AR-06 reviews PP-01 skill/selection, PP-02 design, PP-03 scenario/data, PP-04 evaluation, PP-05 learning presentation and PP-06 actual activity through PP-07, before dependent handoffs. Independently verify expected learner skills/evidence and acceptable alternatives against approved blueprint and actual taught CP. Reason through scenario or perform actual task from learner-visible information before viewing solution/evaluation rubric, then compare data, feedback and outcomes. AR-07 verifies applicable PP-04/05 feasibility/safety and PP-08 actual technical/visual checks; AR-08 final review remains. For justified none, independently review PP-01/02 rationale; subsequent inapplicable nodes are not fictional deliverables. Preserve synthetic isolation, existing engine, QP independence and publication limits.
+Apply [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict) for new admissions/expressly authorized future refinements. For Standard units AR-06 may review PP-01/02 skill selection/design and PP-03/04 scenario/data/evaluation as separate grouped checkpoints; PP-05 presentation/feasibility may reuse applicable evidence under OPT-04. Pin verified outputs before dependent implementation. High-risk units retain applicable individual intermediate gates. AR-06 independently reviews PP-06 actual activity through PP-07 using OPT-03 sanitized bundle before handoff. Independently verify expected learner skills/evidence and acceptable alternatives against approved blueprint and actual taught CP. Reason through scenario or perform actual task from learner-visible information before viewing solution/evaluation rubric, then compare data, feedback and outcomes. AR-07 verifies applicable PP-04/05 feasibility/safety and PP-08 actual technical/visual checks; AR-08 final review remains. For justified none, independently review PP-01/02 rationale; subsequent inapplicable nodes are not fictional deliverables. Preserve synthetic isolation, existing engine, QP independence and publication limits.
+
+Apply [ALIGN-R01–08](../shared-authoring-standards.md#shared-knowledge-and-assessment-alignment-align-r0108) for common taught-scope and semantic alignment.
 
 ## Standing rules
 
@@ -47,7 +49,7 @@ Create coherent business context, requirements, learner tasks, synthetic seeds, 
 Define observable completion rule, feedback, hints/solution or rubric, expected outcomes, acceptable alternatives and selected existing assessment method. Separate learning feedback, persisted assessment, completion and saved artifacts. Decide safe validation feasibility before UI/code; use unassessed/self-assessment if formal verification not justified. Output reviewed evaluation contract. See [evaluation standard](evaluation.md).
 
 ### PP-05 — UI & Component Design (AR-04/05)
-Audit actual shared components/features/registry, select approved Standard or Split and guidance ownership, map learner tasks and states. Reuse supported variants, document meaningful gaps and scope proposals. Choose client sandbox only as needed; no preemptive engine/dependency. Output presentation decisions and feasibility/gap report. See [presentation](presentation.md) and [sandbox](sandbox.md).
+Audit actual shared components/features/registry, select approved Standard or Split and guidance ownership, map learner tasks and states. Reuse supported variants, document meaningful gaps and scope proposals. Choose client sandbox only as needed; no preemptive engine/dependency. When PP reuses a component already independently verified in CP-06, apply OPT-04: reference exact relevant component/contract/environment and reviewer evidence; recheck PP-specific scenario, configuration, feedback, state/reset/isolation and integration. New or changed behavior needs applicable independent feasibility/technical checks. PP-07/08 actual checks remain. Output presentation decisions and feasibility/gap report. See [presentation](presentation.md) and [sandbox](sandbox.md).
 
 ### PP-06 — Practice Implementation (AR-05, AR-03 scoped content support)
 Implement only admitted definition/config and needed approved feature code/tests with actual existing contracts, stable IDs/versions and relations. Reuse user-data services and explicit registry; no new runtime/schema/BE authority from PP. Output integrated candidate, tests and actual changes/evidence. See [technical validation](technical-validation.md).
@@ -62,7 +64,7 @@ Verify exact candidate, actual applicable test/CI and browser evidence, security
 
 One compact blueprint/design/evidence set can cover the module, no mandatory separate file per stage/exercise. Each stage has verified inputs, deliverable and explicit gaps. Mít may combine stages or assign multiple instances under MA; no mandatory eight workers, nested delegation or child remote writes. Real non-author review, actual evidence, capability/model reporting and existing assignment contract apply. Return defects to responsible stage and revalidate affected outputs; missing independent capability must be disclosed and acceptance remains pending for PO decision.
 
-QP and PP share CP inputs and do not inherently depend on each other. Use stable reviewed or authorized pinned Lesson candidate and module delivery rules for real dependencies; independent work may proceed after safe handoff without waiting for unrelated review. Do not bypass integration/acceptance. Practice is an internal workstream in the single module parent/branch/PR per Module Delivery, no separate child claim/PR, no self-merge or new parent concurrency. Design approval is not implementation admission. No blanket retrofit; extend PP incrementally when concrete exercises reveal gaps.
+QP and PP share CP inputs and do not inherently depend on each other. Use stable reviewed or authorized pinned Lesson candidate and module delivery rules for real dependencies; independent work may proceed after safe handoff without waiting for unrelated review. Do not bypass integration/acceptance. Practice is an internal workstream in one module parent and final integration PR per Module Delivery; optional Mít-owned internal PRs follow OPT-02, no separate child claim/remote authority, no self-merge to dev or new parent concurrency. Design approval is not implementation admission. No blanket retrofit; extend PP incrementally when concrete exercises reveal gaps.
 
 ## Module delivery boundary
 
@@ -77,3 +79,15 @@ Apply its autonomous Practice discovery rule: PP-01/02 within every admitted mod
 | None | Independently reviewed PP-01/02 rationale; no artificial exercise or evidence for inapplicable stages. |
 
 An unresolved selection is not none. [Capability Graph](../../governance/harness/documentation-graph.md#capability-relationships--cg-po-refinement-2026-12-23-ict) projects the applicable verified outputs, not approval or a new stage, gate or authority. Keep existing module-level integrated review and exact-candidate validation.
+
+## Default stage scoring profiles
+
+Use the pinned [QL scoring rules](../../governance/harness/verification-loop.md#evidence-based-scoring). Weights are percentages, total 100 per profile; tailor only before production under QL-01.
+
+| Node | Criteria |
+| --- | --- |
+| PP-01/02 analysis/design | Skill/outcome/CP alignment 30; level/progression 20; realism 20; feasibility/safety 20; justified selection (including none) 10. |
+| PP-03/04 scenario/evaluation | Correctness/reproducibility 25; outcome validity/alternatives 25; taught alignment 20; feedback 20; isolation 10. |
+| PP-06/07 actual exercise | Observable outcome/correctness 30; alignment 25; tasks/feedback 20; scenarios/alternatives 15; usability/guidance 10. |
+
+PP-05 uses the [CP design profile](../lesson/workflow.md#default-stage-scoring-profiles), not a duplicate rubric.

@@ -17,6 +17,9 @@ Review: objective-to-skill-to-outcome alignment; accuracy of requirements, model
 
 Report actual findings with location/steps, expected/actual, evidence, severity and correction/retest; upstream knowledge gaps return to CP, design gaps to PP-02–05. No score-only acceptance, invented evidence or blanket waiver. See [CA-08](../../engineering/modules/content/validation-acceptance.md) and [Evaluation](evaluation.md).
 
+
+For the new-policy pilot, use the [OPT-03 sanitized answer-hidden review bundle](../../governance/harness/verification-loop.md#opt-03--sanitized-answer-hidden-review-bundle); preserve the workflow-specific locked baseline, independent review and actual limitations. This is not proof of strict runtime isolation.
+
 ## Stage quality loop
 
 For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): Review substantive PP-01–06 handoffs at respective nodes. Independently verify expected learner outcomes/acceptable alternatives against pinned criteria; perform actual exercise when implemented before reading the authored solution/evaluation rubric. Compare actual feedback, data and evaluation afterward. Missing capability is NOT_RUN; justified none gets independently reviewed rationale, not fabricated activity.
