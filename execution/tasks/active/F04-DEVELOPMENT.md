@@ -166,3 +166,640 @@ Exact current [Website CI 52013535041](https://github.com/dnk22/tester-roadmap/a
 ### 2026-12-27 08:05 ICT — PO scoped unblock and resume
 
 PO explicitly selected “Duyệt tách hai artifact trong #118” in reply to the documented packaging proposal (after the job timeout clarification). Scope: separate regression-fixture job/artifact and candidate verification job/artifact inside existing Website CI, preserving both mandatory checks, existing 15-minute job budgets, 64 MiB evidence cap, all checks and actual captures. No new workflow/dependency, gate waiver or change to governance. Resume same F04 v1.0, `content/f04`, Draft #118, exact prior head `906f3a46b7afbe6b4dc52c54b871d399643d35c2`. Fresh dev `411f64f32f83ba091ba1da7cd85fea98615d22db`; prior children finished. Assign distinct AR-05 producer for bounded CI partition and AR-07 technical verification; retain all previous scoped passing CP evidence and independently verify affected exact artifact/gates. No stable CP handoff until exact evidence binding; QP/PP wait. No merge/publication. Requested model GPT-6.2 Sol Ultra; actual telemetry unknown until verified.
+
+
+### 2026-12-27 ICT — approved CI partition, exact independent review and evidence binding
+
+AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition and explicit NOT_APPLICABLE manifest serialization on PR #118, exact source `486dd657923daeef31c24964608a3cde5ebc41e2`, tree `33fad91c7181b35abb7f33737a9c7fe77d8472d5`, product `1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8`. Actual producer 128 Bash aggregate cases, 4/4 ci-scope, 4/4 manifest and YAML/Bash checks PASS. Distinct nonauthor AR-07 `/root/f04_ci_split_ar07` independently reviewed exact two product blobs and authenticated Git objects, 353 Bash gate vectors and existing ci-scope classifier, 4/4 exact tests PASS. No changed lesson, Summary, asset, interaction, fixture or gate; existing cap, job budget and required aggregate validate semantics unchanged. Actual requested Sol Ultra, observed model/effort UNKNOWN. No remote write by children.
+
+[Website CI 52036490535](https://github.com/dnk22/tester-roadmap/actions/runs/52036490535), exact merge `1e4731f11d600375cec5ec75f0dcc8c2ea8fc680` equivalent tree/product: regression SUCCESS; candidate FAILURE solely ten missing bound receipts; validate FAILURE as required, neither job timed out. [Database CI 52036490552](https://github.com/dnk22/tester-roadmap/actions/runs/52036490552) all four jobs SUCCESS. Independent actual authenticated candidate [artifact 17946133377](https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377) 59,853,430 B SHA256 3710d6783a466c573c7033c03dfdd967baece6c841c540da0c11fc6e5fa87b6e, 531 CRC-clean files, all 530 referenced hashes verified, 88 native clips, 74/74 browser stages, 4/4 Overview states, 20/20 source/Summary and 20/20 render match, no density issues, 10 PDFs/29 A4 pages personally inspected. Independent fixture [artifact 17946703446](https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946703446) 13,268,869 B SHA256 a81b508ee4c345b708199dd567d3fd9c6bb8d7e2b30de99f59b724ecbcfb745c, 235 CRC-clean files, actual BROWSER_AND_MACHINE_PIPELINE_PASS. Both under unchanged 64 MiB cap. Independent exact scoped CP07/CP09 and PDF PASS all ten, current visual rerender inspected; no material finding. Prior independent CP03–06 and expert-only CP08 unaffected, actual source/render rebind verified. All learner attempts contaminated, no learner PASS/comparison. Mít mechanically records actual child receipts below; integrated CP-QG10 and CP handoff WAIT until subsequent exact CI success.
+
+```lesson-quality
+{
+  "unit": "foundation-f04-test-analysis:vi",
+  "mode": "lesson",
+  "source": "486b61e07b4afe219d3094dc805c829cb6cbdd49e7062142e31c7a915cc7f521",
+  "summary": "851880bd04777036b0d277b04637645e454581f82ade0c53cbe31bc3244ea5b9",
+  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
+  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "rendered": {
+    "/learn/foundation/test-analysis-design-fundamentals/test-analysis/": "dd553d8a33f255cfaef76abde54575c876fe12ded8f1279590e1138f96359332",
+    "/en/learn/foundation/test-analysis-design-fundamentals/test-analysis/": "dd553d8a33f255cfaef76abde54575c876fe12ded8f1279590e1138f96359332"
+  },
+  "producers": [
+    "F04-AR02-01",
+    "F04-AR03-01A",
+    "F04-AR04-01A",
+    "F04-AR05-SHARED",
+    "F04-AR01-02",
+    "F04-AR05-07A",
+    "/root/f04_ci_split_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-04",
+      "observation": "R1 storyboard separates six literal R1 premises from post-commit derived owners/open/timing answers; independent R1 13/13 and scoped planning 100."
+    },
+    "CP-04": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-07A",
+      "observation": "Independent 99.75: actual Lesson/Summary R0 31,570B, six premise examples, stage derivation recap and F03 oracle/open question distinctions."
+    },
+    "CP-05": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-10A",
+      "observation": "Independent .01 99.50: four original trace/workflow SVG variants in A1, seven native tables, 16 raster and 83 ink checks no clipping/overlap."
+    },
+    "CP-06": {
+      "result": "PASS",
+      "reviewer": "F04-AR07-01A",
+      "observation": "Independent feasibility .01: four registry configs, 17 invalid, eight actual SSR variants/50 reasons, 27 focused tests, source used/unused asset checks; shared CP06 R2 independently accepted."
+    },
+    "CP-08": {
+      "result": "PASS",
+      "reviewer": "/root/f04_cp08_lock_a",
+      "observation": "98.80 expert-only: all 3 outcomes/6 locked subparts support from actual R1–R6 condition derivation, artifact stage distinctions and timing criterion; independent teaching sufficiency. Fresh-context learner NOT_VERIFIED, contaminated raw discarded; answer comparison NOT_RUN, no empirical novice PASS."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "/root/f04_ci_split_ar07",
+      "observation": "Actual 486d official two locales×desktop/mobile and narrow preview PASS; current exact source/render rebind prior independent ScenarioChoice 6 live/6 opened native states, actual figures and native local matrix, no outer overflow. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "pages": 3,
+    "sha256": "b286c76470ad895c818fae7955616c0ecec2ae0f945d68dfdf37ba9255a54c61"
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f04-test-design-test-cases:vi",
+  "mode": "lesson",
+  "source": "08e6e6eb7419abe90e407fc36f754790f84659ab61f7ce08a86b564443c59813",
+  "summary": "9c3cfa5ee1c7854e67b7a21b50649ea0d470a544086056d542243d4daf2fffd8",
+  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
+  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "rendered": {
+    "/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/": "60e6ba5bc2dd20f8190b6b44d1c9d59723d7910ebaef7ccf3482fad105e6d133",
+    "/en/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/": "60e6ba5bc2dd20f8190b6b44d1c9d59723d7910ebaef7ccf3482fad105e6d133"
+  },
+  "producers": [
+    "F04-AR02-01",
+    "F04-AR03-01A",
+    "F04-AR04-01A",
+    "F04-AR05-SHARED",
+    "F04-AR01-02",
+    "F04-AR05-07A",
+    "/root/f04_ci_split_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-04",
+      "observation": "Independent storyboard .02 100: named condition/Case linkage, three source reasoning scenarios, scoped design coverage and clear scenario/case/procedure/suite distinctions."
+    },
+    "CP-04": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-07A",
+      "observation": "Independent R1 99.50: three .02.4 scenarios distinct from worked table, nine reasons/staged fallback; R2 source density and R3 unsupported print arrows corrected and independently rebound."
+    },
+    "CP-05": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-10A",
+      "observation": "Independent .02 99: A1 actual native tables and scenario configs, 16 independent rasters and 83 ink geometry checks zero clipping; no fabricated .02 figure."
+    },
+    "CP-06": {
+      "result": "PASS",
+      "reviewer": "F04-AR07-01A",
+      "observation": "Independent feasibility .02: scoped source density cleared and print R3 actual 3 A4 pages/1,122 words with unsupported arrows replaced; shared CP06 R2 independently accepted."
+    },
+    "CP-08": {
+      "result": "PASS",
+      "reviewer": "/root/f04_cp08_lock_a",
+      "observation": "99.20 expert-only: all 3 outcomes/6 subparts derive actual R7 case/setup/oracle, union condition coverage and test artifact distinctions; independent teaching sufficiency. Fresh-context learner NOT_VERIFIED, contaminated raw discarded; answer comparison NOT_RUN, no empirical novice PASS."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "/root/f04_ci_split_ar07",
+      "observation": "Actual official regular/narrow both locales PASS; exact unchanged render and prior 10 live, two true noJS paper/7 opened disclosures; local native table readable, current header snapshots checked. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "pages": 3,
+    "sha256": "16e5733d3c83a2a7f40b25ab2989b61c346d0b29445883688b7d174133a5458a"
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f04-equivalence-partitioning:vi",
+  "mode": "lesson",
+  "source": "b5792d782a130fed9de59f20d578f97ae73a37b846e98dbc99a879997c4065b3",
+  "summary": "5d385354585ee50e72e9b55250af1b2d7ee2ca266806c1b4b17690864d1e37c0",
+  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
+  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "rendered": {
+    "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/": "64089397ab2f51b90f50ad899835ddcb27ec826053636db4b7d834ef104951b2",
+    "/en/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/": "64089397ab2f51b90f50ad899835ddcb27ec826053636db4b7d834ef104951b2"
+  },
+  "producers": [
+    "F04-AR02-01",
+    "F04-AR03-01B",
+    "F04-AR04-01B",
+    "F04-AR05-01B",
+    "F04-AR05-SHARED",
+    "F04-AR01-02",
+    "/root/f04_ci_split_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-04",
+      "observation": "Independent R1 100: Each Choice two dimensions and purposeful paired selection holding courier constant; all exact other KU rows retained."
+    },
+    "CP-04": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-07B",
+      "observation": "Independent 99.50: scoped denominator and concern-driven Each Choice pair, exact 27,949B draft and standalone Summary."
+    },
+    "CP-05": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-10B",
+      "observation": "Independent 99.25: original eight A2 SVGs across EP/BVA, 12 width+8 intrinsic raster inspections and 24 state reference traces."
+    },
+    "CP-06": {
+      "result": "PASS",
+      "reviewer": "F04-AR07-01B",
+      "observation": "Independent A2 feasibility: 64/64 exact blobs, eight SVGs, 3 valid/34 malformed and 132,502 state assertions incl Each Choice; shared CP06 R2 accepted."
+    },
+    "CP-08": {
+      "result": "PASS",
+      "reviewer": "/root/f04_cp08_lock_a",
+      "observation": "99.30 expert-only: all 3 K3 outcomes/6 subparts derive nonempty/exhaustive/disjoint partitions, correct undefined domain distinction, Each Choice unique and purpose pair. Fresh-context learner NOT_VERIFIED, contaminated raw discarded; answer comparison NOT_RUN, no empirical novice PASS."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "/root/f04_ci_split_ar07",
+      "observation": "Actual official both locale desktop/mobile and 320 EP/Each Choice proof PASS with verified native capture bytes; current render identical independent scoped 4 live/3 paper/5 disclosures and selected asset/currentSrc proof. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "observation": "Current exact downloaded 2 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "pages": 2,
+    "sha256": "2c64d2e69370f5697d0cd29408f4a6ebb7a6a618c7a3d1ea0ffeca339a7b8340"
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f04-boundary-value-analysis:vi",
+  "mode": "lesson",
+  "source": "031e5e96d6a93079ef9580423d9063e7fb03a2850c9f1d7df5b834094cc6ef94",
+  "summary": "a76a22a3c317064e5f0a5c350134b468b4d71296016cf1cbe36963edbcee71c5",
+  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
+  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "rendered": {
+    "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/": "f1e6e5cbb3326377a5d9f99e9e3fcfaa9daa96eeba6a1985bd6cb76ad7a4530d",
+    "/en/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/": "f1e6e5cbb3326377a5d9f99e9e3fcfaa9daa96eeba6a1985bd6cb76ad7a4530d"
+  },
+  "producers": [
+    "F04-AR02-01",
+    "F04-AR03-01B",
+    "F04-AR04-01B",
+    "F04-AR05-01B",
+    "F04-AR05-SHARED",
+    "F04-AR01-02",
+    "/root/f04_ci_split_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-04",
+      "observation": "Independent 100: prediction before each scope/method result, distinct two/three-value items and clarified order."
+    },
+    "CP-04": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-07B",
+      "observation": "Independent R1 99.70: six closed scope/mode solutions and explicit prediction/confirmation, 24/24 orders and 1,056/1,056 specification assertions."
+    },
+    "CP-05": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-10B",
+      "observation": "Independent 98.85: A2 width-specific/intrinsic raster review, model threshold and reset/straddling label explicitly preserved."
+    },
+    "CP-06": {
+      "result": "PASS",
+      "reviewer": "F04-AR07-01B",
+      "observation": "Independent A2 feasibility: exact pinned model/asset blobs, scoped exhaustive selected-set/ordering state assertions; shared CP06 R2 independently accepted."
+    },
+    "CP-08": {
+      "result": "PASS",
+      "reviewer": "/root/f04_cp08_lock_a",
+      "observation": "99.00 expert-only: independent arithmetic 22/22, two/three-value variants and named scopes, inclusive limits and distinct coverage items supported by actual rendered teaching. Fresh-context learner NOT_VERIFIED, contaminated raw discarded; answer comparison NOT_RUN, no empirical novice PASS."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "/root/f04_ci_split_ar07",
+      "observation": "Actual official both locale desktop/mobile/320 family proof PASS with exact capture bytes; prior unchanged independently verified 15/15 fractional width and 84/84 visible coverage ratio checkpoints, no material regression. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "observation": "Current exact downloaded 2 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "pages": 2,
+    "sha256": "8bee540edaa6b8cb8bccae63852d1bd2dd51c44bba0e08701cb0f7124cffc42d"
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f04-decision-table-testing:vi",
+  "mode": "lesson",
+  "source": "ee205b2ac2e0044d615f7f7b107004a3ab1be380b452edeb1d6af5fc9c116138",
+  "summary": "f96a27e81417478b652e4dce7ca0b7c1cc616ccd1a60322089e80b61e6825219",
+  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
+  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "rendered": {
+    "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/": "b08161b8fffa36c48d19c285ce378ce6a43e48eda28bc31746d916537166ae65",
+    "/en/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/": "b08161b8fffa36c48d19c285ce378ce6a43e48eda28bc31746d916537166ae65"
+  },
+  "producers": [
+    "F04-AR02-02",
+    "F04-AR03-02A",
+    "F04-AR04-02A",
+    "F04-AR05-02A",
+    "F04-AR05-SHARED",
+    "F04-AR01-03",
+    "/root/f04_ci_split_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-05",
+      "observation": "Independent R1 99.5: infeasible versus N/A and each completed prediction/intentional Reveal before displaying canonical full table; unattempted stays unknown."
+    },
+    "CP-04": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-08A",
+      "observation": "Independent R1 99.8: neutral C3/R2 hint before commit/intentional reveal, 19/19 checks and unchanged 20 rebound; Summary preserved."
+    },
+    "CP-05": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-11A",
+      "observation": "Independent R1 99.6: nine native tables/203 header references, static paper instructions and separate numeric fee row, 22/22 independent checks."
+    },
+    "CP-06": {
+      "result": "PASS",
+      "reviewer": "F04-AR07-02A",
+      "observation": "Independent B1 feasibility: 29 pinned blobs, 18 tests, 6,561 finite snapshot patterns, observed ordinal drift and owner-qualified proof contract; shared CP06 R2 accepted."
+    },
+    "CP-08": {
+      "result": "PASS",
+      "reviewer": "/root/f04_cp08_lock_b",
+      "observation": "98.80 expert-only: all four locked probes/26 assertions derive Boolean full/reduced decisions, explicit N/A/infeasible, literal X/dash, named criterion counts and unresolved tuple action; current corrected learner-facing table and all four PDF pages inspected. Fresh-context learner NOT_VERIFIED, contaminated raw discarded; answer comparison NOT_RUN, no empirical novice PASS. Both original and corrected-input launch contaminated."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "/root/f04_ci_split_ar07",
+      "observation": "Actual official both locales desktop/mobile/320 family proof and capture bytes PASS; prior exact final native 17 live/6 paper per route, 1176 words zero splits and 46 ArrowRight. I inspected official 390px C right commit (whole-word column headers) and noJS full paper/X glyph feedback. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "observation": "Current exact downloaded 4 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect. Short fourth continuation and references retained nonblocking.",
+    "pages": 4,
+    "sha256": "e89c34c9b78ebb335d92f0e4c6523f022261c0b52cc44a750c3783455be726c7"
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f04-state-transition-testing:vi",
+  "mode": "lesson",
+  "source": "7e4d49027e4570719b35ba1919d1a7bbcf09de0c41380b076c7e3b79d754fa98",
+  "summary": "9479bcee976898f67a7a23992f56fe3654aff1c980e9863b63f6e5d3ce393a32",
+  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
+  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "rendered": {
+    "/learn/foundation/test-analysis-design-fundamentals/state-transition-testing/": "3cadb8c5f58ef56d61624efa4e43f58b739a461f9ff6a4164723de88f191f242",
+    "/en/learn/foundation/test-analysis-design-fundamentals/state-transition-testing/": "3cadb8c5f58ef56d61624efa4e43f58b739a461f9ff6a4164723de88f191f242"
+  },
+  "producers": [
+    "F04-AR02-02",
+    "F04-AR03-02B",
+    "F04-AR04-02B",
+    "F04-AR05-02B",
+    "F04-AR05-SHARED",
+    "F04-AR01-03",
+    "/root/f04_ci_split_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-05",
+      "observation": "Independent storyboard 99.5: valid/rejected/no-change cells, path, state/valid-edge/all-cell sets and distinct denominators, static paper route."
+    },
+    "CP-04": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-08B",
+      "observation": "Independent R1 99.5: explicit suite start/recovery, independent S-A/S-B/S-N, no forced erased suite, state/edge and event/guard/action recognition."
+    },
+    "CP-05": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-11B",
+      "observation": "Independent 99.10: four SVGs and seven independently rendered PNGs, separate guard loop, 12-cell native model and four closed explanations, nine invalid routes."
+    },
+    "CP-06": {
+      "result": "PASS",
+      "reviewer": "F04-AR07-02B",
+      "observation": "Independent B03 R1 feasibility: actual 12 cells/9 invalids/4 SVG, ≥272px graph at 320, exact emitted bytes and independent selector/byte tests; shared CP06 R2 accepted."
+    },
+    "CP-08": {
+      "result": "PASS",
+      "reviewer": "/root/f04_cp08_lock_b",
+      "observation": "99.25 expert-only: all four probes support state×event, explicit setup/Expected Result, valid/rejected and distinct 4/3/12 denominators, guard/action self-loop and actual paper/feedback. Fresh-context learner NOT_VERIFIED, contaminated raw discarded; answer comparison NOT_RUN, no empirical novice PASS."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "/root/f04_ci_split_ar07",
+      "observation": "Actual official both locales desktop/mobile/320 B03 family proof PASS; prior exact final actual 12 canonical JS/noJS routes, 360 words no fragmentation and 97 keyboard moves. I personally checked official rejected feedback and noJS journal with intact Bước header; prior asset/overlay cold/stale proof unchanged. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "pages": 3,
+    "sha256": "e6328e705f926e6eefee2d1a196f39994baef2b277e4d5337840c9d0c6cee809"
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f04-white-box-test-techniques:vi",
+  "mode": "lesson",
+  "source": "5ae21493b17c220463b5413edaaec9b9336553a182ba9e12fd8b09017980ee0d",
+  "summary": "3759b102e3d905240a9765588db4e2db33935c601f1b0cf1e79173eac726e0b2",
+  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
+  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "rendered": {
+    "/learn/foundation/test-analysis-design-fundamentals/white-box-test-techniques/": "9b305401b88bd9b800f53250a35311d3c2882304cceee5087ed0629995561b29",
+    "/en/learn/foundation/test-analysis-design-fundamentals/white-box-test-techniques/": "9b305401b88bd9b800f53250a35311d3c2882304cceee5087ed0629995561b29"
+  },
+  "producers": [
+    "F04-AR02-02",
+    "F04-AR03-02B",
+    "F04-AR04-02C",
+    "F04-AR05-02C",
+    "F04-AR05-SHARED",
+    "F04-AR01-03",
+    "/root/f04_ci_split_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-05",
+      "observation": "Independent R1 99.5: internal trace distinct from business oracle, missing-edge choice and complementary black-box B02 comparison; no invented CFG edge."
+    },
+    "CP-04": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-08B",
+      "observation": "Independent R2 99.5: L70 default T-result spoiler replaced with neutral question, all other R1 retained including CFG/math/B02 oracle, 26 scoped R2 assertions."
+    },
+    "CP-05": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-11C",
+      "observation": "Independent 99: compact/wide actual original CFG, 56/56 checks, 5/5 PNG decode, 488/264/240 raster review and correct suite compare/clear behavior."
+    },
+    "CP-06": {
+      "result": "PASS",
+      "reviewer": "F04-AR07-02C",
+      "observation": "Independent CFG feasibility: 9/9 source/asset binds, 16/16 baseline checks and 3,924 transitions/327 states; compare→commit→clear suite retained, widths/byte proof required; shared CP06 R2 accepted."
+    },
+    "CP-08": {
+      "result": "PASS",
+      "reviewer": "/root/f04_cp08_lock_b",
+      "observation": "99.35 expert-only: all four probes support statement/edge distinction, T/F unions 3/3 and 5/5, actual B02 oracle counterexample and experience-based separate noninvented input. Fresh-context learner NOT_VERIFIED, contaminated raw discarded; answer comparison NOT_RUN, no empirical novice PASS."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "/root/f04_ci_split_ar07",
+      "observation": "Actual official both locales desktop/mobile/320/768/1024 CFG family proofs and bytes PASS; exact prior 40 measured cases and 20 native table contexts/1920 words/222 keyboard moves remain applicable; current headers inspected. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "pages": 3,
+    "sha256": "437a8839e7c73774e2245faac1d20476483c7e786f532b22c83fe7567ecc26c7"
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f04-experience-based-testing:vi",
+  "mode": "lesson",
+  "source": "e8d4279545451d228ae9bcc75bdeb888b7b79e8b7786e39c52b9ad3a0ef715ad",
+  "summary": "7c5e8493dcf6e4720ac21afdb1d63616f38b081e716c07d183d8460634fde713",
+  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
+  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "rendered": {
+    "/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/": "09ddd1840f4783e9d4c491fd88877319155628cb448736e0a996ea6077031997",
+    "/en/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/": "09ddd1840f4783e9d4c491fd88877319155628cb448736e0a996ea6077031997"
+  },
+  "producers": [
+    "F04-AR02-03",
+    "F04-AR03-03",
+    "F04-AR04-03",
+    "F04-AR05-SHARED",
+    "F04-AR01-04",
+    "F04-AR05-07C",
+    "/root/f04_ci_split_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-06",
+      "observation": "Independent design 98.5: genuine error-guessing/test choice, fresh cart distinguishes path without proving root cause; native visual and pre-reveal choice."
+    },
+    "CP-04": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-09",
+      "observation": "Independent R1 99.25: removed default fresh-cart answer, neutral copy, conditional branches/Summary retained; later source density R2 independently cleared."
+    },
+    "CP-05": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-12",
+      "observation": "Independent 99.20: six exact original C-group SVG assets and raster proofs, actual SSR closed-only reasons, 11 native tables/6 disclosures/19 row headers scoped across C."
+    },
+    "CP-06": {
+      "result": "PASS",
+      "reviewer": "F04-AR07-03",
+      "observation": "Independent C print/density final rebind: .08 265-word diagnostic cleared, exact three isolated A4 pages and teaching representations preserved; shared CP06 R2 accepted."
+    },
+    "CP-08": {
+      "result": "PASS",
+      "reviewer": "/root/f04_cp08_lock_c",
+      "observation": "98.60 expert-only: all teaching outcomes from actual error-guessing/checklist/exploratory distinction, fresh cart meaningful test, evidence vs hypothesis, current PDF P3 reference tail nonmaterial. Fresh-context learner NOT_VERIFIED, contaminated raw discarded; answer comparison NOT_RUN, no empirical novice PASS."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "/root/f04_ci_split_ar07",
+      "observation": "Actual official all required both locale widths PASS; exact render equals prior real 2 live/1 paper/3 disclosures and selected figure, no unresolved density or visual material; current PDF p3 sparse references retained P3. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect. Sparse reference-only third page previously accepted P3.",
+    "pages": 3,
+    "sha256": "e08601a89c0b92267a0768cba7c7519175063b09f6098ad384143489284728b8"
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f04-collaborative-test-design:vi",
+  "mode": "lesson",
+  "source": "83970f5cfe102f1814a9bf84934b345331101973906a955a321243260618d49f",
+  "summary": "8dd0bca603844af98ca9db5ed7470538f578c708e5e919847a8837e11f72db0f",
+  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
+  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "rendered": {
+    "/learn/foundation/test-analysis-design-fundamentals/collaborative-test-design/": "46317009d7341721a193a51a4906c4c7cd01ba1bda9d3bb50931beab4d4e2526",
+    "/en/learn/foundation/test-analysis-design-fundamentals/collaborative-test-design/": "46317009d7341721a193a51a4906c4c7cd01ba1bda9d3bb50931beab4d4e2526"
+  },
+  "producers": [
+    "F04-AR02-03",
+    "F04-AR03-03",
+    "F04-AR04-03",
+    "F04-AR05-SHARED",
+    "F04-AR01-04",
+    "F04-AR05-07C",
+    "/root/f04_ci_split_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-06",
+      "observation": "Independent R1 98.5: neutral timing distractor no endpoint/limit clue, clarification then testable criterion with semantic equivalence."
+    },
+    "CP-04": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-09",
+      "observation": "Independent 99.00 draft and independently reviewed subsequent restricted prose referent R1 preserving other approved copy and Summary; current exact source/render verified."
+    },
+    "CP-05": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-12",
+      "observation": "Independent 99.75: C-group original SVGs and separately rasterized widths, actual SSR closed-only reasons and native structures, no new component."
+    },
+    "CP-06": {
+      "result": "PASS",
+      "reviewer": "F04-AR07-03",
+      "observation": "Independent C print/density rebind: .09 role bullets and 259-word diagnostic cleared, actual substantive third A4 page; shared CP06 R2 accepted."
+    },
+    "CP-08": {
+      "result": "PASS",
+      "reviewer": "/root/f04_cp08_lock_c",
+      "observation": "99.35 R1 expert-only: original referent RETRY corrected; actual new six route-width witnesses explicitly hold same nonmember 499k/30k→500k/0, all other locked outcome support/visual and Summary retained. Fresh-context learner NOT_VERIFIED, contaminated raw discarded; answer comparison NOT_RUN, no empirical novice PASS. No R1 repeat of contaminated learner; prior expert-specific corrected render reverified."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "/root/f04_ci_split_ar07",
+      "observation": "Actual official both locales regular and narrow preview PASS, source/render exact corrected R1; prior independently inspected 320/1440 explicit nonmember 499k/30k→500k/0 and all six responsive witnesses apply, actual current headings/PDF and captured interaction files verified. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "pages": 3,
+    "sha256": "16f387bae76d2349405b564446adb99ac7cf22f7e4afc5ae7c0870bcc9e0b04b"
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f04-acceptance-test-driven-development:vi",
+  "mode": "lesson",
+  "source": "4d0c9ef42d7486f7df5594d98c7fb71e5dda7035a6ed4139403ab3cd54ea1b4a",
+  "summary": "4c2af7294a2629d0f00fc897bde2cc10508477dd05e52eeca568512a6adb737b",
+  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
+  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "rendered": {
+    "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/": "d5df822d0fd041dd4c25ed1770fd32a764dd96a088e9c403fdfa5311133be844",
+    "/en/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/": "d5df822d0fd041dd4c25ed1770fd32a764dd96a088e9c403fdfa5311133be844"
+  },
+  "producers": [
+    "F04-AR02-03",
+    "F04-AR03-03",
+    "F04-AR04-03",
+    "F04-AR05-SHARED",
+    "F04-AR01-04",
+    "F04-AR05-07C",
+    "/root/f04_ci_split_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-06",
+      "observation": "Independent storyboard 99: K3 draft timing case before C4 worked Reveal/trace, both timing markers and inclusive <=2000ms, fee and timing separate."
+    },
+    "CP-04": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-09",
+      "observation": "Independent R1 99.20: closed C2/C4/C5 answers, actual behavior vs static caption, reset/clock and three denominator sections, 26/26 C R1; later print/density independently corrected."
+    },
+    "CP-05": {
+      "result": "PASS",
+      "reviewer": "F04-AR06-12",
+      "observation": "Independent 99.15: C-group six original assets checked exact hashes and alternative sizes, four ScenarioChoice blocks/six steps/18 reasons and 9 outcome mappings."
+    },
+    "CP-06": {
+      "result": "PASS",
+      "reviewer": "F04-AR07-03",
+      "observation": "Independent C corrected print R1/R3: seven lost arrows removed, exact timing and 354-word diagnostic cleared, preserved representations/actions and three A4 pages; shared CP06 R2 accepted."
+    },
+    "CP-08": {
+      "result": "PASS",
+      "reviewer": "/root/f04_cp08_lock_c",
+      "observation": "99.45 expert-only: all 3 locked outcomes incl K3 timing, authorized perspectives/test-first not automation, actual C1–C4 design and inclusive 2,000ms start/end, before/after scoped matrix. Fresh-context learner NOT_VERIFIED, contaminated raw discarded; answer comparison NOT_RUN, no empirical novice PASS."
+    },
+    "CP-09": {
+      "result": "PASS",
+      "reviewer": "/root/f04_ci_split_ar07",
+      "observation": "Actual official both locales regular and narrow preview PASS; unchanged exact prior 6 live/1 noJS/6 opened actual C4/feedback and lifecycle asset proof, no unresolved material, current actual header/PDF reviewed. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "pages": 3,
+    "sha256": "2afa8353ec89c603c1dc5733e61250b9e32105bf3291e9df44f736703d53093e"
+  }
+}
+```
