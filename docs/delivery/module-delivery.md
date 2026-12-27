@@ -61,6 +61,10 @@ New module admissions and expressly authorized refinements use [QL-01–06](../g
 
 The [CP-QG01–10 gates](../content-production/lesson/workflow.md#binding-gates-cp-qg0110) applies at existing QL milestones on newly admitted or expressly refined substantive lessons. Hard gates and exact render evidence take precedence over aggregate score. Keep dependent work gated, PR Draft and integration/publication pending on an applicable failed or unverified mandatory gate. Apply existing QL correction/escalation, without reopening unrelated accepted modules or changing Quiz/Practice scope.
 
+### Language and Vocabulary integration
+
+For F05 and later applicable new admissions, apply [consolidated LANG and Learning Vocabulary](../content-production/shared-authoring-standards.md#learner-facing-voice-and-meaning). Scope vocabulary changes to actual reviewed CP knowledge, reuse across QP/PP, and integrate them in the same module delivery unit with independent review and PO merge. AR-08 checks cross-lesson voice/meaning consistency under existing gates. No new gate, task, report or PR requirement; preserve active F04 and publication rules.
+
 ### OPT-01–06 rollout and pilot
 
 PO approval 2026-12-27 ICT: apply the optimized policy to F05 at admitted scope and later new admissions only after this policy is integrated; explicitly pin the policy revision at admission. F04 and other active/historical tasks keep their approved policy, gates and evidence; no retroactive threshold change, task admission or forced re-review. A later explicitly authorized refinement may adopt the new policy at a safe checkpoint. Before expanding use, compare actual F05 and F04 evidence in the existing Module Execution Report: risk mix, actual gate dispatches/assignments, observed wait and correction/rework causes, PR size and reviewability, independent evidence completeness, learner-facing material findings and PO findings. Report unavailable timing/token data as unknown, not estimates. No new report, target quota or automatic relaxation; PO reviews evidence and decides further adjustment.

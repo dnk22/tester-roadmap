@@ -1,0 +1,70 @@
+# Software development vocabulary
+
+<!-- docs-graph -->
+```json
+{"id":"VOCAB-SOFTWARE-DEVELOPMENT","kind":"standard","related":["LEARNING-VOCABULARY"]}
+```
+<!-- /docs-graph -->
+
+Use [Vocabulary lifecycle](README.md) and LANG-03. Glosses are editorial starting points, not fixed learner copy; verify scope and context against taught material.
+
+| Preferred term | Accessible Vietnamese gloss | Distinction / usage |
+| --- | --- | --- |
+| Hardware | Phần vật lý của máy | Dùng tiếng Việt tự nhiên khi không cần thuật ngữ. |
+| Software | Chương trình và dữ liệu điều khiển máy | Phân biệt Hardware. |
+| Operating System (OS) | Phần mềm quản lý tài nguyên và cung cấp môi trường chạy ứng dụng | Phân biệt ứng dụng. |
+| CPU | Bộ xử lý thực hiện lệnh | Mở rộng Central Processing Unit khi giới thiệu. |
+| RAM | Bộ nhớ làm việc tạm thời | Phân biệt lưu trữ lâu dài. |
+| Process | Một chương trình đang được hệ điều hành thực thi | Không đồng nhất với tệp chương trình. |
+| IP Address | Địa chỉ dùng để định danh giao tiếp trên mạng IP | Không suy ra danh tính người dùng. |
+| Domain Name | Tên giúp truy cập tài nguyên mạng dễ nhớ hơn địa chỉ số | Phân biệt DNS. |
+| DNS | Hệ thống phân giải tên miền và thông tin liên quan | Không chỉ là một máy chủ. |
+| Port | Số dùng để phân biệt điểm giao tiếp dịch vụ trên máy | Theo giao thức/ngữ cảnh. |
+| Client | Bên gửi yêu cầu sử dụng dịch vụ | Vai trò giao tiếp; không nhất thiết là máy riêng biệt. |
+| Server | Bên cung cấp dịch vụ | Vai trò giao tiếp; không nhất thiết là máy riêng biệt. |
+| Frontend | Phần người dùng tương tác | Không mặc định một kiến trúc. |
+| Backend | Phần xử lý nghiệp vụ và dịch vụ phía sau | Không mặc định một kiến trúc. |
+| HTTP | Giao thức trao đổi thông tin trên web | Hypertext Transfer Protocol. |
+| HTTPS | HTTP được bảo vệ bằng TLS | Không bảo đảm toàn bộ ứng dụng an toàn. |
+| Request | Yêu cầu gửi đi | Nêu bên gửi, bên nhận và dữ liệu cụ thể. |
+| Response | Phản hồi nhận về | Phân biệt Request. |
+| API | Giao diện cho các phần mềm giao tiếp theo hợp đồng | Không đồng nhất với HTTP hoặc UI. |
+| Database | Nơi tổ chức và lưu trữ dữ liệu để truy xuất/quản lý | Phân biệt tệp và hệ quản trị theo ngữ cảnh. |
+| JSON | Định dạng biểu diễn dữ liệu dạng đối tượng, mảng và giá trị | JavaScript Object Notation; không đồng nhất với cơ sở dữ liệu. |
+| XML | Định dạng biểu diễn dữ liệu bằng thẻ đánh dấu | Extensible Markup Language. |
+| CSV | Định dạng văn bản biểu diễn dữ liệu dạng bảng bằng các trường phân cách | Comma-Separated Values; kiểm tra quy ước phân cách thực tế. |
+| Authentication | Xác minh người dùng hoặc thực thể là ai | Phân biệt Authorization. |
+| Authorization | Xác định thực thể được phép làm gì | Không đồng nhất với đăng nhập. |
+| Session | Phiên tương tác với ứng dụng | Kiểm tra cách quản lý phiên thực tế. |
+| Cookie | Dữ liệu trình duyệt lưu và gửi theo quy tắc HTTP | Không đồng nhất với Session. |
+| Token | Giá trị đại diện cho thông tin hoặc quyền theo hợp đồng | Không phải mọi Token là JWT hoặc quyền truy cập. |
+| Role | Vai trò trong mô hình phân quyền | Nêu mô hình quyền thực tế. |
+| Permission | Quyền thực hiện hành động cụ thể | Phân biệt Role. |
+| SDLC | Vòng đời phát triển phần mềm | Software Development Lifecycle; không mặc định một mô hình tuần tự. |
+| Waterfall | Mô hình phát triển tuần tự | Không mặc định mọi dự án áp dụng giống nhau. |
+| V-model | Mô hình thể hiện quan hệ giữa phát triển và kiểm thử | Không áp đặt mọi mức test chạy theo một thứ tự. |
+| Agile | Cách tiếp cận phát triển linh hoạt, thích nghi | Không đồng nhất với Scrum. |
+| Scrum | Khung làm việc để phát triển sản phẩm phức tạp | Không đồng nhất với Agile nói chung. |
+| Kanban | Phương pháp quản lý và cải thiện dòng công việc | Không đồng nhất với Scrum. |
+| BA (Business Analyst) | Người phân tích nghiệp vụ và nhu cầu | Không gọi mọi business representative là BA. |
+| PO (Product Owner) | Người đảm nhiệm trách nhiệm về giá trị sản phẩm trong ngữ cảnh vai trò này | Không đánh đồng với PM. |
+| PM (Project Manager) | Người quản lý dự án | Abbreviation có thể khác trong ngữ cảnh, xác minh khi dùng. |
+| Developer | Người phát triển phần mềm | Trong câu thường dùng tiếng Việt tự nhiên. |
+| Tester | Người kiểm thử | Trong câu thường dùng tiếng Việt tự nhiên. |
+| DevOps | Cách tiếp cận cộng tác và cải tiến giữa phát triển, vận hành | Không chỉ là một chức danh. |
+| User Story | Mô tả nhu cầu người dùng và giá trị họ muốn nhận | Không đồng nhất với toàn bộ đặc tả. |
+| Acceptance Criteria | Điều kiện cần đáp ứng để chấp nhận công việc | Có thể là căn cứ cho kiểm thử; không tự đồng nhất với Test Case. |
+| Requirements | Các nhu cầu, điều kiện hoặc khả năng hệ thống cần đáp ứng | Giữ chính xác phạm vi/ngữ cảnh. |
+| DEV | Môi trường phát triển | Tên và chức năng tùy dự án. |
+| TEST | Môi trường kiểm thử | Tên và chức năng tùy dự án. |
+| UAT | Kiểm thử chấp nhận của người dùng; có thể chỉ môi trường phục vụ hoạt động này | Không đồng nhất hoạt động với môi trường. |
+| Staging | Môi trường chuẩn bị phát hành | Kiểm tra mức tương đồng thực tế với PROD. |
+| PROD | Môi trường vận hành thực tế | Không dùng dữ liệu hoặc truy cập thật khi không được phép. |
+| Build | Tạo bản phần mềm từ nguồn và cấu hình | Phân biệt Deployment. |
+| Deployment | Đưa bản phần mềm tới môi trường | Không nhất thiết đã Release. |
+| Release | Đưa tính năng hoặc phiên bản tới đối tượng sử dụng | Không đồng nhất với Deployment. |
+| Version Control | Quản lý lịch sử thay đổi của mã nguồn hoặc sản phẩm công việc | Phân biệt Git với dịch vụ lưu trữ Git. |
+| Log | Bản ghi sự kiện hoặc thông tin hoạt động | Không tự suy ra nguyên nhân từ một dòng log. |
+| Shift-left | Đưa hoạt động kiểm thử phù hợp về sớm hơn | Không thay thế toàn bộ kiểm thử muộn. |
+| TDD (Test-Driven Development) | Phát triển dựa trên kiểm thử được viết trước | Phân biệt BDD và [ATDD](test-design.md). |
+| BDD (Behavior-Driven Development) | Phát triển dựa trên mô tả hành vi mong muốn | Không đồng nhất với công cụ hoặc cú pháp Given/When/Then. |

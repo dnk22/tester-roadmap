@@ -17,7 +17,7 @@ Apply [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--conten
 
 ## Shared knowledge and authoring
 
-Apply [shared knowledge and assessment alignment (ALIGN-R01–08)](../shared-authoring-standards.md#shared-knowledge-and-assessment-alignment-align-r0108). Use pinned reviewed CP artifacts and actual taught lesson; research gaps and scenarios only, not a competing curriculum.
+Apply [shared knowledge and assessment alignment (ALIGN-R01–08)](../shared-authoring-standards.md#shared-knowledge-and-assessment-alignment-align-r0108). Use pinned reviewed CP artifacts, relevant [Learning Vocabulary](../vocabulary/README.md) and actual taught lesson; research gaps and scenarios only, not a competing curriculum. Apply LANG-06 when drafting and independently reviewing; route term/meaning conflicts upstream, never expose answer through a gloss.
 
 ## QP-01 — Knowledge Inheritance & Assessment Research (AR-01)
 Read the current approved Module Blueprint/objectives, CP outputs and existing bank, rules and actual schema. Identify assessable concepts, mechanisms, relationships, misconceptions, practical tester situations, reference support and actual gaps. Reuse research; verify uncertain or materially new scenarios with KG. Output compact Knowledge & Assessment Brief (can be part of blueprint or handoff) with pinned sources, scope exclusions and gap findings. Mít verifies readiness; no question authoring on unresolved knowledge.
