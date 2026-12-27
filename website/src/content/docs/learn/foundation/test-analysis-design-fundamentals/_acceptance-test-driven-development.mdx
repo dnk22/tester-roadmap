@@ -72,7 +72,7 @@ Khi tiêu chí đã rõ, nhóm có thể viết cách kiểm bằng ngôn ngữ 
 
 ## Đọc tiêu chí rồi chọn dữ liệu có mục đích
 
-Phí giao hàng phụ thuộc vào hai câu hỏi: khách có phải thành viên không? Tiền hàng có từ 500.000 đồng trở lên không? Mỗi câu có thể trả lời có hoặc không, nên có bốn tổ hợp; cả bốn đều có thể xảy ra. Tiền hàng là số không âm theo từng nghìn đồng. Mỗi tiêu chí dưới đây có một mã để bạn ghi rõ Test Case nào kiểm tiêu chí nào.
+Nhóm dùng mã AC để nối từng tiêu chí với Test Case. Với quy tắc phí B02, cả bốn tổ hợp giữa loại khách và ngưỡng tiền hàng đều có thể xảy ra. Tiền hàng không âm, tính theo từng nghìn đồng.
 
 <table aria-label="Bảng các tiêu chí chấp nhận đã thống nhất">
   <thead>
@@ -90,7 +90,7 @@ Phí giao hàng phụ thuộc vào hai câu hỏi: khách có phải thành viê
         {"Là thành viên "}
         <strong>{"hoặc"}</strong>
         {
-          " có tiền hàng từ 500.000 đồng trở lên thì phí 0 đồng. Trường hợp còn lại phí 30.000 đồng. Đây là quy tắc phí B02."
+          " có tiền hàng từ 500.000 đồng trở lên: phí 0 đồng. Trường hợp còn lại: 30.000 đồng."
         }
       </td>
     </tr>
@@ -110,7 +110,7 @@ Phí giao hàng phụ thuộc vào hai câu hỏi: khách có phải thành viê
       </th>
       <td>
         {
-          "Khi khách được miễn, số tiền hàng cộng phí phải bằng số tiền hàng ban đầu. Dữ liệu mẫu có đủ hai khoản để đối chiếu; không có thuế, mã giảm giá hay khoản cộng khác. Tiêu chí không yêu cầu một nhãn cụ thể trên giao diện."
+          "Khi được miễn, tiền hàng cộng phí bằng tiền hàng ban đầu. Giỏ mẫu có đủ số liệu để đối chiếu, không có khoản cộng khác, thuế hay mã giảm giá. Không yêu cầu nhãn giao diện cụ thể."
         }
       </td>
     </tr>
@@ -130,13 +130,13 @@ Phí giao hàng phụ thuộc vào hai câu hỏi: khách có phải thành viê
   </tbody>
 </table>
 
-B05-T là bộ điều kiện giả lập đã thống nhất cho bài kiểm thời gian. Chuẩn bị giỏ hợp lệ của khách không phải thành viên với 499.000 đồng tiền hàng. Chưa mở màn hình xem lại và chưa xác nhận đơn. Dùng dữ liệu đã chuẩn bị, giữ nguyên môi trường, phiên làm việc và cấu hình trình duyệt tham chiếu; không tạo thêm tải. Giới hạn 2 giây chỉ áp dụng trong các điều kiện đó. Bài không cung cấp số liệu đo thực tế.
+**B05-T:** Giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng, chưa mở xem lại, chưa xác nhận. Dùng dữ liệu, môi trường, phiên làm việc và cấu hình trình duyệt tham chiếu; không tạo thêm tải. Đây là điều kiện giả lập, không phải số liệu đo hay cam kết cho môi trường khác.
 
-Khi viết Test Case (mô tả cách kiểm một tình huống để người khác có thể thực hiện), hãy ghi Precondition (điều kiện cần chuẩn bị trước khi chạy test), dữ liệu, thao tác và Expected Result (điều cần quan sát nếu phần mềm làm đúng). Các tiêu chí đã thống nhất trong phạm vi tương ứng là Test Oracle (căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế).
+Khi viết **Test Case** (mô tả cách kiểm một tình huống), ghi **Precondition** (điều kiện cần chuẩn bị), dữ liệu, thao tác và **Expected Result** (điều cần quan sát nếu phần mềm làm đúng). Dùng tiêu chí đã chốt làm **Test Oracle** (căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế).
 
 ## Ba Test Case chức năng đã thiết kế
 
-Trước mỗi lượt, chuẩn bị giỏ mẫu hợp lệ, chưa mở màn hình xem lại và chưa xác nhận đơn. Dùng giỏ mới hoặc đưa giỏ về đúng điều kiện ban đầu; không đặt đơn thật. Bảng là **bản thiết kế, chưa chạy**.
+Mỗi lượt bắt đầu với giỏ hợp lệ, chưa mở xem lại, chưa xác nhận. Dùng giỏ mới hoặc đưa giỏ về trạng thái ban đầu; không đặt đơn thật. Bảng là **bản thiết kế, chưa chạy**.
 
 <div class="lc-table-scroll" role="region" aria-label="Ba Test Case chức năng đã thiết kế, có thể cuộn ngang" tabIndex="0">
 
@@ -186,13 +186,13 @@ Trước mỗi lượt, chuẩn bị giỏ mẫu hợp lệ, chưa mở màn hì
 
 </div>
 
-**So C1 với C2:** cùng 499.000 đồng tiền hàng. Chỉ đổi loại khách để kiểm tác động của quyền thành viên lên phí. **So C2 với C3:** cùng là khách không phải thành viên. Đổi tiền hàng từ 499.000 lên 500.000 đồng để kiểm mốc bắt đầu được miễn. Trả phí ở C2 là hành vi đúng, không phải lỗi cần báo hay lý do từ chối đơn.
+So **C1 với C2** để thấy chỉ đổi loại khách đã làm đổi phí. So **C2 với C3** để kiểm mốc bắt đầu miễn phí khi giữ nguyên loại khách. Tính phí ở C2 là hành vi đúng, không phải lỗi hay lý do từ chối đơn.
 
-C1 cần đối chiếu hai điều: **phí hiển thị bằng 0** và **số tiền hàng cộng phí vẫn là 499.000 đồng**. Nếu phần mềm không cho thấy khoản thứ hai, hãy hỏi nhóm có thể lấy dữ liệu ở đâu. Phí hiển thị 0 không đủ để kết luận khoản thứ hai đúng. C3 chỉ kiểm phí hiển thị, không kiểm thêm AC-MIEN.
+Ở C1, thấy phí 0 chưa đủ để kết luận AC-MIEN đạt. Cần đối chiếu cả tiền hàng cộng phí; hỏi nhóm lấy số liệu ở đâu nếu màn hình không hiện. C3 chỉ kiểm phí hiển thị.
 
 ## Xem tiêu chí nào chưa có Test Case
 
-Bảng sau cho thấy Test Case nào kiểm tiêu chí nào và cần quan sát điều gì. Test Coverage (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) chỉ có nghĩa khi bạn nói rõ mình đếm gì và có bao nhiêu mục phải kiểm.
+Khi báo cáo **Test Coverage** (mức độ bộ test bao phủ những mục cần kiểm), hãy nói rõ bạn đếm tiêu chí chấp nhận hay quy tắc tính phí.
 
 <table aria-label="Bảng nối tiêu chí với các Test Case đã thiết kế">
   <thead>
@@ -231,9 +231,7 @@ Bảng sau cho thấy Test Case nào kiểm tiêu chí nào và cần quan sát 
   </tbody>
 </table>
 
-Nếu đếm **tiêu chí đã có ít nhất một Test Case**, bộ thiết kế có **3/4 tiêu chí (75%)**. Nếu đếm **quy tắc chức năng trong bảng quyết định đầy đủ B02**, bộ này có **3/4 quy tắc**, gồm R2, R4 và R3. Cùng ra 3/4, nhưng một bên đếm tiêu chí, bên kia đếm quy tắc chức năng.
-
-Nếu từ đầu nhóm đã chọn bảng **rút gọn** của bài bảng quyết định, “là thành viên” là một quy tắc bất kể tiền hàng; hai quy tắc còn lại là khách không phải thành viên đạt ngưỡng, và khách không phải thành viên dưới ngưỡng. C1–C3 có một Test Case cho mỗi quy tắc, tức **3/3 theo mô hình rút gọn**. Không có con số nào nói rằng test đã chạy hoặc mọi giá trị trong các nhóm đều đã được thử.
+C1–C3 có Test Case cho **3/4 tiêu chí (75%)** và **3/4 quy tắc trong bảng đầy đủ B02** (R2, R4, R3). Nếu mục tiêu là bảng **rút gọn**, ba Test Case đã có đủ **3/3 quy tắc**: thành viên, không phải thành viên đạt ngưỡng, và không phải thành viên dưới ngưỡng. Đây là phạm vi thiết kế, không phải kết quả chạy hay bằng chứng đã thử mọi giá trị.
 
 **Tự thiết kế Test Case còn thiếu.** Đọc AC-TG và bộ điều kiện B05-T. Trước khi mở phần đối chiếu, hãy tự trả lời ba câu hỏi:
 
@@ -246,13 +244,13 @@ Nếu từ đầu nhóm đã chọn bảng **rút gọn** của bài bảng quy�
 
 **C4 · Kiểm thời gian phí xuất hiện theo AC-TG.**
 
-1. **Điều kiện và dữ liệu:** Chuẩn bị giỏ B05-T: khách không phải thành viên, 499.000 đồng tiền hàng, chưa mở xem lại và chưa xác nhận; giữ môi trường, phiên, cấu hình trình duyệt và dữ liệu đã định, không tạo thêm tải. Khi thực sự chạy, ghi phiên bản phần mềm, môi trường, phiên và giỏ để người khác biết phép đo áp dụng cho lượt nào.
+1. **Điều kiện và dữ liệu:** Chuẩn bị đúng giỏ và môi trường B05-T nêu trên. Khi chạy, ghi phiên bản phần mềm, môi trường, phiên làm việc và dữ liệu giỏ để nhận diện lượt đo.
 2. **Thao tác và mốc thời gian:** Ghi thời điểm **mở màn hình xem lại** và thời điểm **phí thực sự xuất hiện và đọc được trên màn hình đó**, dùng **cùng một đồng hồ hoặc cùng một bản ghi thời gian cho cả hai mốc**. Lấy thời điểm sau trừ thời điểm trước. Việc nút đã vẽ xong, trang đã tải xong hay máy chủ đã trả dữ liệu đều không chứng minh người mua đã thấy phí. Các mốc lấy từ hai đồng hồ không đồng bộ cũng không dùng để trừ trực tiếp.
 3. **Expected Result:** thời gian không quá **2.000 ms**, tức **2 giây**, tính cả dấu bằng. Chẳng hạn, nếu hiệu hai mốc là 1.999 ms hoặc 2.000 ms thì đáp ứng tiêu chí; nếu là 2.001 ms thì không. Đây chỉ là ba ví dụ để đọc ngưỡng, không phải số đo. Chỉ đối chiếu sát ngưỡng khi bản ghi đủ chính xác; không làm tròn một kết quả vượt ngưỡng thành đạt.
 4. **Khi đọc kết quả:** Nếu có bằng chứng đáng tin rằng đã quá giới hạn mà phí vẫn chưa hiện, hãy ghi đúng điều quan sát đó, không tự đặt mốc kết thúc. Nếu chưa thực hiện, ghi “Chưa chạy”. Nếu đã chạy nhưng bản ghi không đủ để đối chiếu, ghi “Thiếu bằng chứng”. Cả hai trường hợp đều chưa thể kết luận đạt hay không đạt.
 5. **Đối chiếu bản thiết kế của bạn:** Nếu bản thiết kế chỉ mong thấy phí 30.000 đồng, bạn đang kiểm lại **số tiền** của C2 chứ chưa thiết kế cách kiểm **thời gian** của C4. Nếu dùng dấu “nhỏ hơn”, bạn bỏ mất trường hợp đúng 2 giây được phép.
 
-**Bảng nối tiêu chí trước và sau khi thêm C4. Cả hai cột đều là thiết kế, chưa chạy.**
+Bảng dưới đối chiếu thiết kế trước và sau C4; chưa có kết quả chạy.
 
 <div class="lc-table-scroll" role="region" aria-label="Bảng nối tiêu chí trước và sau khi thiết kế C4, có thể cuộn ngang" tabIndex="0">
 
@@ -267,18 +265,18 @@ Nếu từ đầu nhóm đã chọn bảng **rút gọn** của bài bảng quy�
   <tbody>
     <tr>
       <th scope="row">{"AC-PHI · Đúng phí"}</th>
-      <td>{"C1/R2: 0 đồng; C2/R4: 30.000 đồng; C3/R3: 0 đồng."}</td>
-      <td>{"Không đổi. C4 không đối chiếu số tiền."}</td>
+      <td>{"C1, C2, C3"}</td>
+      <td>{"C1, C2, C3"}</td>
     </tr>
     <tr>
       <th scope="row">{"AC-XEM · Thấy trước xác nhận"}</th>
-      <td>{"C1–C3: đọc phí ở màn hình xem lại trước xác nhận."}</td>
-      <td>{"Không đổi các phép kiểm chức năng trên."}</td>
+      <td>{"C1, C2, C3"}</td>
+      <td>{"C1, C2, C3"}</td>
     </tr>
     <tr>
       <th scope="row">{"AC-MIEN · Không cộng phí"}</th>
-      <td>{"C1: tiền hàng cộng phí vẫn 499.000 đồng."}</td>
-      <td>{"Không đổi."}</td>
+      <td>{"C1"}</td>
+      <td>{"C1"}</td>
     </tr>
     <tr>
       <th scope="row">{"AC-TG · Thời gian B05-T"}</th>
@@ -408,14 +406,14 @@ Khi cân nhắc giữ hay bỏ một Test Case, hãy xem **Test Case đó kiểm
   }}
 />
 
-Sau khi thử ba quyết định, hãy đối chiếu cách bạn chọn và cách đếm phạm vi kiểm thử.
+Sau ba quyết định, thử đối chiếu hai cách đếm.
 
 <details>
 <summary>Đối chiếu hai mục tiêu kiểm thử</summary>
 
-C2 hỏi **số tiền phí có đúng 30.000 đồng không**. C4 hỏi **phí có xuất hiện trong thời gian đã chốt không**. Nếu bỏ C2 nhưng giữ C1, C3 và C4, cả 4/4 Acceptance Criteria vẫn có Test Case: C1 và C3 kiểm phí và nơi hiển thị, C1 kiểm không cộng phí, C4 kiểm thời gian. Nhưng bộ thiết kế không còn Test Case kiểm phí cho **R4**. Vì vậy hãy nói rõ bạn đếm tiêu chí hay quy tắc chức năng.
+Nếu bỏ C2 nhưng giữ C1, C3 và C4, cả **4/4 tiêu chí** vẫn có Test Case. Tuy vậy, không Test Case nào còn đối chiếu **phí 30.000 đồng của R4**: C4 chỉ đo thời gian.
 
-C5 hữu ích nếu mục tiêu đã chốt là đủ bốn tổ hợp trong bảng đầy đủ. Kiểm phí 0 cho thành viên 501.000 đồng không tự kiểm thêm số tiền hàng sau khi cộng phí, không tạo tiêu chí mới và không thay cho việc chạy test. Nếu nhóm đếm theo bảng rút gọn và không có mục tiêu khác, thêm một giá trị không giúp kiểm thêm quy tắc nào.
+C5 bổ sung R1 trong bảng đầy đủ, nhưng không tăng số quy tắc ở bảng rút gọn. C5 chỉ đọc phí, không đối chiếu tiền hàng cộng phí nên không kiểm thêm AC-MIEN.
 
 </details>
 
@@ -428,13 +426,26 @@ Từ giỏ đã cho, mở màn hình xem lại trước khi xác nhận. Mong th
 
 </details>
 
-## Khi nào bạn có thể nói “đã đáp ứng”?
+<h2 id="f04-10-atdd-conclusion" tabIndex="-1">
+  {"Khi nào bạn có thể nói “đã đáp ứng”?"}
+</h2>
 
-**Acceptance Criteria** nêu điều tính năng cần đáp ứng. **Test Case** mô tả cách kiểm. Khi chạy test, hãy ghi Actual Result (điều thực sự quan sát được khi chạy), kèm phiên bản phần mềm, môi trường và dữ liệu, rồi đối chiếu với kết quả mong đợi. Người có thẩm quyền dùng bằng chứng đó và các điều kiện liên quan để cân nhắc chấp nhận. Phát hành là quyết định riêng.
+Các Test Case trong bài **chưa chạy**. Khi chạy, ghi **Actual Result** (điều thực sự quan sát được) cùng phiên bản phần mềm, môi trường và dữ liệu, rồi đối chiếu với Expected Result. Người có thẩm quyền dùng bằng chứng để cân nhắc chấp nhận; phát hành là quyết định riêng.
 
-Tất cả Test Case trong bài **chưa chạy**. Nếu đã có tiêu chí nhưng thiếu cách kiểm, hãy thiết kế thêm Test Case. Nếu nhóm chưa thống nhất hành vi, hãy hỏi lại trước khi viết Expected Result.
+Nếu đã có tiêu chí nhưng thiếu cách kiểm, hãy thiết kế thêm Test Case. Nếu hành vi chưa rõ, hãy hỏi nhóm trước khi chốt Expected Result.
 
-## Bài thực hành tổng hợp: Thiết kế test cho bảng thông báo
+[Đến bài thực hành tổng hợp](#f04-10-workshop) để áp dụng cách làm này, EP, BVA và bảng quyết định vào một tình huống mới.
+
+<section aria-labelledby="f04-10-workshop">
+
+<h2 id="f04-10-workshop" tabIndex="-1">
+  {"Bài thực hành tổng hợp: Thiết kế test cho bảng thông báo"}
+</h2>
+
+Để in phiếu, hãy mở phần **Đề bài** bên dưới và giữ phần **đối chiếu** đóng.
+
+<details>
+<summary>Đề bài: mở quy tắc và bốn nhiệm vụ</summary>
 
 Bạn đang giúp nhóm thiết kế test cho tính năng xếp lịch bảng thông báo ở sảnh. Nhân viên chọn thời lượng hiển thị và khung giờ rồi gửi yêu cầu. Nhóm đã thống nhất các quy tắc dưới đây trước khi xây tính năng.
 
@@ -569,3 +580,9 @@ Bạn có thể dùng 20 phút thay cho 25 phút mà vẫn kiểm đúng R2. Cá
 Nếu thêm Test Case cho R2 hoặc thay D4 (đang lặp R1) bằng Test Case đó, kế hoạch sẽ có **4/4 quy tắc, tức 100% Test Coverage theo thiết kế của bảng đầy đủ NT-02**. Con số này không nói test đã chạy hay đạt, không chứng minh đã kiểm mọi thời lượng và không trả lời câu hỏi về hết hạn.
 
 </details>
+
+</details>
+
+[Quay lại phần kết bài ATDD](#f04-10-atdd-conclusion)
+
+</section>

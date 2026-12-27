@@ -43,9 +43,121 @@ Hai khách có giỏ hàng cùng số tiền, nhưng chỉ một người là th
 
 </LearningBlock>
 
-## Đọc yêu cầu, rồi lập từng cột
+## Ví dụ giải mẫu: Lập bảng tính phí giao hàng
 
-Đọc quy định tính phí trước khi điền bảng bên dưới. Với mỗi cột, hãy xác định tổ hợp điều kiện trước, rồi dự đoán hệ thống cần làm gì theo yêu cầu. Từ đó, bạn có thể thiết kế **Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu, thao tác và kết quả mong đợi).
+**Quy định B02:** Khách là thành viên **hoặc** có tổng tiền hàng từ **500.000 đồng** trở lên thì được miễn phí. Nếu cả hai điều kiện đều không thỏa, phí là **30.000 đồng**. Tiền hàng tính theo từng nghìn đồng, không âm. Cả bốn tổ hợp đều có thể xảy ra.
+
+Mỗi cột là một **Decision Rule** (quy tắc nối một tổ hợp điều kiện với hành động cần làm). Ở hàng điều kiện, **T** (True) là thỏa, **F** (False) là không thỏa. Ở hàng hành động, **X** là phải làm, ô trống là không làm.
+
+<div class="lc-table-scroll" role="region" aria-label="Bảng quyết định B02 đầy đủ, có thể cuộn ngang" tabIndex="0">
+
+<table aria-label="Bảng quyết định B02 đầy đủ">
+  <thead>
+    <tr>
+      <th scope="col">{"Điều kiện và hành động"}</th>
+      <th scope="col">{"R1"}</th>
+      <th scope="col">{"R2"}</th>
+      <th scope="col">{"R3"}</th>
+      <th scope="col">{"R4"}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">{"Là thành viên?"}</th>
+      <td>{"T"}</td>
+      <td>{"T"}</td>
+      <td>{"F"}</td>
+      <td>{"F"}</td>
+    </tr>
+    <tr>
+      <th scope="row">{"Tiền hàng ≥ 500 nghìn?"}</th>
+      <td>{"T"}</td>
+      <td>{"F"}</td>
+      <td>{"T"}</td>
+      <td>{"F"}</td>
+    </tr>
+    <tr>
+      <th scope="row">{"Miễn phí"}</th>
+      <td>{"X"}</td>
+      <td>{"X"}</td>
+      <td>{"X"}</td>
+      <td />
+    </tr>
+    <tr>
+      <th scope="row">{"Tính phí 30 nghìn"}</th>
+      <td />
+      <td />
+      <td />
+      <td>{"X"}</td>
+    </tr>
+    <tr>
+      <th scope="row">{"Phí mong đợi (nghìn đồng)"}</th>
+      <td>{"0"}</td>
+      <td>{"0"}</td>
+      <td>{"0"}</td>
+      <td>{"30"}</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+### Một lần gộp: R1 và R2 thành M
+
+Cả R1 và R2 đều có khách là thành viên. Chỉ điều kiện về tiền hàng thay đổi, nhưng cả hai cột đều yêu cầu miễn phí. Gộp hai cột thành **M** và ghi **–** ở hàng tiền hàng: điều kiện vẫn có giá trị T hoặc F, nhưng không làm đổi hành động trong cột M. Dấu **–** không phải **F** (điều kiện không thỏa) hay **N/A** (Not Applicable, điều kiện không áp dụng).
+
+<div class="lc-table-scroll" role="region" aria-label="Bảng quyết định B02 rút gọn, có thể cuộn ngang" tabIndex="0">
+
+<table aria-label="Bảng quyết định B02 rút gọn">
+  <thead>
+    <tr>
+      <th scope="col">{"Điều kiện và hành động"}</th>
+      <th scope="col">{"M (R1, R2)"}</th>
+      <th scope="col">{"H (R3)"}</th>
+      <th scope="col">{"L (R4)"}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">{"Là thành viên?"}</th>
+      <td>{"T"}</td>
+      <td>{"F"}</td>
+      <td>{"F"}</td>
+    </tr>
+    <tr>
+      <th scope="row">{"Tiền hàng ≥ 500 nghìn?"}</th>
+      <td>{"–"}</td>
+      <td>{"T"}</td>
+      <td>{"F"}</td>
+    </tr>
+    <tr>
+      <th scope="row">{"Miễn phí"}</th>
+      <td>{"X"}</td>
+      <td>{"X"}</td>
+      <td />
+    </tr>
+    <tr>
+      <th scope="row">{"Tính phí 30 nghìn"}</th>
+      <td />
+      <td />
+      <td>{"X"}</td>
+    </tr>
+    <tr>
+      <th scope="row">{"Phí mong đợi (nghìn đồng)"}</th>
+      <td>{"0"}</td>
+      <td>{"0"}</td>
+      <td>{"30"}</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+**Vì sao giữ R3 và R4 riêng?** Khách không phải thành viên có giỏ **499.000 đồng** thuộc **R4 (L)**, phí **30.000 đồng**. Với **500.000 đồng**, cùng loại khách thuộc **R3 (H)**, phí **0 đồng**. Cũng không gộp R2 và R3 chỉ vì cùng miễn phí: hai điều kiện cùng đổi. Nếu đặt **–** ở cả hai hàng, cột mới sẽ bao gồm cả R4, vốn phải tính phí.
+
+## Tự lập bảng và chọn Test Case
+
+Trước khi dùng công cụ, thử tự lập lại một cột mà không nhìn bảng mẫu. Ghi tổ hợp điều kiện trước, rồi dùng quy định B02 để quyết định hành động. Từ một quy tắc, chọn dữ liệu cụ thể để viết **Test Case** (mô tả dữ liệu, thao tác và kết quả mong đợi để kiểm một tình huống).
 
 <F04InteractiveBlock
   locale="vi"
@@ -63,6 +175,6 @@ Hai khách có giỏ hàng cùng số tiền, nhưng chỉ một người là th
 
 Nếu mới chọn dữ liệu và đối chiếu với bảng, hãy ghi đây là Test Coverage theo thiết kế. Nếu chỉ chạy mô hình minh họa trong bài, kết quả chỉ phản ánh mô hình. Để báo cáo Test Coverage quan sát được trên sản phẩm, bạn cần chạy các Test Case và có bằng chứng cho biết đã kiểm thử quy tắc nào. Bao phủ 100% quy tắc trong một bảng không có nghĩa đã thử mọi số tiền hay chứng minh phần mềm không có lỗi.
 
-**Khi thiết kế Test Case:** Mỗi cột nối một tổ hợp điều kiện với hành động hệ thống phải làm. Chỉ gộp các quy tắc nếu thay đổi điều kiện đang xét không làm thay đổi bất kỳ hành động nào. Chỉ loại tổ hợp nếu có ràng buộc cho thấy nó không thể xảy ra. Cuối cùng, chọn dữ liệu cụ thể và chỉ tính mỗi quy tắc đã bao phủ một lần.
+**Khi chốt bảng:** Chỉ loại tổ hợp nếu có ràng buộc cho thấy nó không thể xảy ra. Khi tính Test Coverage, mỗi quy tắc đã bao phủ chỉ được tính một lần.
 
 Ở bài sau, bạn sẽ xét một câu hỏi khác: sau mỗi sự kiện, hệ thống đang ở trạng thái nào và có thể làm gì tiếp?
