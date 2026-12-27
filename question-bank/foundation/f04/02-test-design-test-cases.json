@@ -38,7 +38,7 @@
           "description": "Từ yêu cầu đến Test Case có thể chạy"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 2,
       "translations": null
     }
@@ -82,7 +82,7 @@
           "description": "Phân biệt chuẩn bị, thao tác và kết quả"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -126,7 +126,7 @@
           "description": "Tìm dữ liệu và kết quả còn thiếu"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -170,7 +170,7 @@
           "description": "Chọn căn cứ cho kết quả mong đợi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -214,7 +214,7 @@
           "description": "Tính độ bao phủ theo điều kiện khác nhau"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -258,7 +258,7 @@
           "description": "Thiết kế điểm kiểm cho thuộc tính phải bất biến"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -302,7 +302,7 @@
           "description": "Nhận diện kỹ thuật qua nguồn thông tin"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -346,7 +346,7 @@
           "description": "Dùng ba loại nguồn mà không nhầm vai trò"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -390,7 +390,7 @@
           "description": "Chọn thêm test theo khoảng trống, không theo số lượng"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -434,7 +434,7 @@
           "description": "Giữ bài kiểm đúng phạm vi khi cấu trúc đổi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }

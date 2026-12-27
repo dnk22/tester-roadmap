@@ -26,7 +26,7 @@
           "description": "Lập vùng theo cách xử lý và giữ đúng đầu mút"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -58,7 +58,7 @@
           "description": "Gom các giá trị không có thứ tự theo kết quả"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -102,7 +102,7 @@
           "description": "Phát hiện chồng lấn và bỏ sót nhãn"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -146,7 +146,7 @@
           "description": "Chọn đủ đại diện và kết quả mong đợi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -190,7 +190,7 @@
           "description": "Đếm vùng đã phủ, không đếm mã đã chọn"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -231,7 +231,7 @@
           "description": "Bổ sung đại diện trong đúng miền đã chốt"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -275,7 +275,7 @@
           "description": "Phân biệt giá trị của test bổ sung với tỷ lệ bao phủ"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -319,7 +319,7 @@
           "description": "Tính riêng vùng theo từng đầu vào và cặp khả thi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -360,7 +360,7 @@
           "description": "Tách vùng thiếu, cặp chưa thử và cặp không thể thiết lập"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -404,7 +404,7 @@
           "description": "Chọn cặp mới theo giả thuyết tương tác"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -448,7 +448,7 @@
           "description": "So sánh hai bộ cùng cỡ theo vùng và oracle"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }

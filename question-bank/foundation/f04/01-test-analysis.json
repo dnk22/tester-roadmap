@@ -38,7 +38,7 @@
           "description": "Căn cứ và đối tượng kiểm thử"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -82,7 +82,7 @@
           "description": "Đọc điều kiện cần trong quy tắc"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -126,7 +126,7 @@
           "description": "Tách hai điều kiện từ một yêu cầu"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 2,
       "translations": null
     }
@@ -158,7 +158,7 @@
           "description": "Phân biệt công việc theo đầu ra"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -190,7 +190,7 @@
           "description": "Chuẩn bị trước khi chạy test"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -234,7 +234,7 @@
           "description": "Ghi kết quả thực tế mà không đổi tiêu chí"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -278,7 +278,7 @@
           "description": "Tách kiểm thử đã rõ khỏi hành vi mở"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -322,7 +322,7 @@
           "description": "Làm rõ điều kiện đo mà không đặt ngưỡng thay nhóm"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -366,7 +366,7 @@
           "description": "Chỉ chốt kết quả có căn cứ"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -410,7 +410,7 @@
           "description": "Bám đúng điều kiện ngày và trạng thái thông báo"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
