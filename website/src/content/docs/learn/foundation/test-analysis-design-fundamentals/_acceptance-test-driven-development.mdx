@@ -433,3 +433,133 @@ Từ giỏ đã cho, mở màn hình xem lại trước khi xác nhận. Mong th
 **Tiêu chí đã thống nhất** cho biết cần đạt gì. **Test Case đã thiết kế** nói sẽ kiểm bằng cách nào. **Kết quả chạy** ghi điều thực tế quan sát được trên đúng phiên bản, môi trường và dữ liệu rồi đối chiếu với tiêu chí. Người có thẩm quyền mới cân nhắc chấp nhận dựa trên bằng chứng đó và những điều kiện liên quan. Chấp nhận không tự quyết định phát hành.
 
 Tất cả trường hợp trong bài **chưa chạy**. Khi nhóm thấy bảng còn một ô trống, hãy phân biệt: có tiêu chí rồi mà thiếu phép kiểm, hay chưa thống nhất hành vi nên chưa có căn cứ để viết kết quả mong đợi? Hai khoảng trống đó cần hai việc khác nhau.
+
+## Bài thực hành tổng hợp: Thiết kế test cho bảng thông báo
+
+Bạn đang giúp một nhóm thiết kế test cho tính năng xếp lịch thông báo ở sảnh. Nhân viên chọn thời lượng hiển thị và khung giờ, rồi gửi yêu cầu. Nhóm đã thống nhất các quy tắc dưới đây trước khi xây tính năng.
+
+Đây là một tình huống giả lập riêng để bạn phối hợp các kỹ thuật đã học. Hãy làm trên giấy hoặc trong phần ghi chú của bạn. Không có hệ thống thật để gửi yêu cầu, nên bạn chỉ ghi điều mong đợi, chưa ghi nhận kết quả chạy.
+
+### Đọc các quy tắc đã thống nhất
+
+Mỗi tình huống bắt đầu với một phiếu **chưa gửi**. Bạn chuẩn bị tình trạng duyệt nội dung và tình trạng khung giờ theo dữ liệu của tình huống. Sau đó, chọn thời lượng và thực hiện thao tác **Gửi yêu cầu** theo mô tả. Hãy chuẩn bị lại phiếu chưa gửi cho từng tình huống.
+
+Khi khung kết quả xuất hiện trên màn hình yêu cầu, bạn cần đối chiếu hai dòng: **Thời lượng** và **Kết quả yêu cầu**. Bài này chỉ xét hai dòng tại thời điểm đó.
+
+#### NT-01 · Kiểm tra thời lượng
+
+Bộ chọn chỉ có các mức sau, tính bằng phút: **5, 10, 15, 20, 25, 30, 35, 40, 45, 50**. Các mức từ **15 đến 35 phút**, kể cả 15 và 35, là hợp lệ.
+
+- Với mức dưới 15, dòng **Thời lượng** hiện “Quá ngắn”.
+- Với mức trên 35, dòng **Thời lượng** hiện “Quá dài”.
+- Cả hai trường hợp đều có **Kết quả yêu cầu** là “Không xếp lịch”. Nhóm không áp dụng NT-02 khi thời lượng không hợp lệ.
+
+Bài không xét giá trị ngoài bộ chọn.
+
+#### NT-02 · Quyết định xếp lịch
+
+Khi thời lượng hợp lệ, dòng **Thời lượng** hiện “Hợp lệ”. Để xác định **Kết quả yêu cầu**, nhóm xét hai thông tin: nội dung đã được duyệt chưa, và khung giờ đã chọn còn trống không. Cả bốn tổ hợp giữa hai thông tin đều có thể xảy ra.
+
+- Nếu nội dung chưa được duyệt, hiện “Cần duyệt nội dung”, kể cả khi khung giờ không còn trống.
+- Nếu nội dung đã được duyệt nhưng khung giờ không còn trống, hiện “Chọn khung giờ khác”.
+- Nếu nội dung đã được duyệt và khung giờ còn trống, hiện “Đã xếp lịch”.
+
+#### Điều chưa thống nhất
+
+Sau khi nhận kết quả “Cần duyệt nội dung”, yêu cầu có tự hết hạn không? Người phụ trách quy tắc bảng thông báo cần xác nhận. Câu hỏi này nói về việc xảy ra **sau** khi khung kết quả xuất hiện, không làm thay đổi hai dòng mà nhóm đã thống nhất.
+
+### Tự thiết kế test
+
+#### 1. Ghi điều cần kiểm và điều cần hỏi
+
+Từ NT-01 và NT-02, ghi những điều bạn cần kiểm. Viết câu bạn sẽ hỏi người phụ trách quy tắc để làm rõ việc tự hết hạn. Vì sao bạn chưa thể ghi Expected Result (điều bạn cần thấy nếu phần mềm làm đúng) cho việc hết hạn?
+
+#### 2. Chọn dữ liệu để kiểm thời lượng
+
+Giữ nội dung đã được duyệt và khung giờ còn trống để chỉ thay đổi thời lượng. Dùng hai cách chọn dữ liệu sau cho hai mục đích khác nhau:
+
+- Với **Equivalence Partitioning (EP: gom các giá trị mà hệ thống dự kiến xử lý giống nhau)**, chia các mức thời lượng thành nhóm theo NT-01. Chọn một mức đại diện mỗi nhóm, ghi hai dòng mong đợi. Giải thích vì sao ở bước này bạn chọn một mức đại diện thay vì thử từng mức.
+- Với **Boundary Value Analysis (BVA: chọn dữ liệu quanh chỗ cách xử lý đổi)**, tìm cặp giá trị liền nhau ở hai phía của mỗi chỗ đổi trong danh sách. Đây là cách làm **2-value BVA** cho bài này. Ghi hai dòng mong đợi ứng với từng giá trị. Vì sao phải để ý khoảng cách giữa hai mức liền nhau?
+
+#### 3. Lập bảng quyết định và tìm chỗ còn thiếu
+
+Chọn một thời lượng hợp lệ. Với NT-02, lập bảng đầy đủ: ghi một hàng cho mỗi tổ hợp, đặt tên hàng, ghi hai điều kiện và Kết quả yêu cầu. Nếu quen đặt mỗi quy tắc thành một cột, bạn có thể dùng cách đó. Điều quan trọng là vẫn thấy đủ từng tổ hợp và kết quả của nó.
+
+Nhóm đang định dùng bốn phép kiểm dưới đây. Đây mới là kế hoạch, chưa có kết quả chạy.
+
+- **D1:** 25 phút; nội dung đã duyệt; khung giờ còn trống.
+- **D2:** 25 phút; nội dung chưa duyệt; khung giờ còn trống.
+- **D3:** 25 phút; nội dung chưa duyệt; khung giờ không còn trống.
+- **D4:** 30 phút; nội dung đã duyệt; khung giờ còn trống.
+
+Nối từng phép kiểm với một quy tắc trong bảng. So với việc chỉ đổi thời lượng, bảng quyết định giúp bạn kiểm được điều gì khác?
+
+Tính **Test Coverage (cho biết kế hoạch đã có phép kiểm cho bao nhiêu mục theo tiêu chí bạn đang xét)**: lấy số quy tắc **khác nhau** đã có phép kiểm chia cho tổng số quy tắc khả thi trong bảng đầy đủ NT-02. Quy tắc nào chưa có phép kiểm? Đừng cộng các giá trị biên của NT-01 vào cách đếm này.
+
+#### 4. Viết một Test Case cho quy tắc còn thiếu
+
+Hãy soạn Test Case (mô tả cách kiểm một tình huống sao cho người khác có thể thực hiện) đủ để bàn giao:
+
+- Mã và quy tắc cần kiểm; ghi rõ căn cứ NT-01, NT-02 khi dùng.
+- Điều kiện ban đầu, dữ liệu sẽ chọn và thao tác sẽ làm.
+- **Expected Result:** xem tại đâu, cần thấy gì ở cả hai dòng.
+- **Actual Result (điều thực sự quan sát được khi chạy): Chưa chạy.**
+
+Tính lại Test Coverage theo thiết kế sau khi bổ sung phép kiểm. Nếu chỉ thay một thời lượng hợp lệ bằng một thời lượng hợp lệ khác, nhưng giữ nguyên hai điều kiện xếp lịch, việc đó có thêm quy tắc nào vào kế hoạch không? Ghi lý do trước khi mở phần đối chiếu.
+
+<details>
+<summary>Mở phần đối chiếu sau khi bạn đã thử</summary>
+
+**Điều gì đã rõ, điều gì còn phải hỏi?**
+
+NT-01 cho biết cách đánh giá thời lượng. NT-02 xác định kết quả xếp lịch theo tình trạng duyệt và tình trạng khung giờ, nhưng chỉ áp dụng khi thời lượng hợp lệ.
+
+Bạn có thể hỏi người phụ trách: “Yêu cầu đang cần duyệt có tự hết hạn không? Nếu có, thời hạn tính từ mốc nào, kéo dài bao lâu và người dùng sẽ thấy gì khi hết hạn?” Chưa có câu trả lời thì chưa thể viết Expected Result cho việc hết hạn. Bạn vẫn có thể thiết kế test cho hai dòng xuất hiện ngay sau khi gửi.
+
+**Thử đại diện rồi thử sát chỗ đổi quy tắc**
+
+Giữ nội dung đã được duyệt và khung giờ còn trống. Trong bảng, cột phải ghi lần lượt dòng **Thời lượng** và dòng **Kết quả yêu cầu**.
+
+| Nhóm thời lượng và một mức đại diện          | Hai dòng mong đợi            |
+| -------------------------------------------- | ---------------------------- |
+| 5, 10 phút. Ví dụ: **5 phút**.               | “Quá ngắn”; “Không xếp lịch” |
+| 15, 20, 25, 30, 35 phút. Ví dụ: **25 phút**. | “Hợp lệ”; “Đã xếp lịch”      |
+| 40, 45, 50 phút. Ví dụ: **45 phút**.         | “Quá dài”; “Không xếp lịch”  |
+
+Ba nhóm không chồng nhau và bao hết mười mức trong bộ chọn. Bạn có thể chọn 10 thay cho 5, chọn 40 hoặc 50 thay cho 45, hoặc chọn một mức hợp lệ khác thay cho 25. Chọn một đại diện giúp bạn lên kế hoạch kiểm mỗi nhóm, không có nghĩa là đã chạy test cho mọi mức trong nhóm.
+
+Khi muốn kiểm sát chỗ đổi kết quả, hãy nhìn hai mức liền nhau trong **bộ chọn**. Hai mức đó cách nhau 5 phút, không phải 1 phút. Vẫn giữ nguyên tình trạng nội dung và khung giờ:
+
+- **Mép dưới:** 10 phút → “Quá ngắn”; “Không xếp lịch”. 15 phút → “Hợp lệ”; “Đã xếp lịch”.
+- **Mép trên:** 35 phút → “Hợp lệ”; “Đã xếp lịch”. 40 phút → “Quá dài”; “Không xếp lịch”.
+
+Bộ 2-value BVA ở hai chỗ đổi này gồm **10, 15, 35 và 40 phút**. Không chọn 14 hay 36 vì bộ chọn không có hai mức đó. 5 và 50 là hai đầu danh sách, không có mức kề ở phía ngoài miền đã cho để lập thêm cặp. Có phép kiểm cho cả bốn mức biên nêu trên là **4/4 theo thiết kế**, chưa phải kết quả chạy.
+
+**Giữ thời lượng hợp lệ, đổi điều kiện xếp lịch**
+
+Ví dụ dùng 25 phút cho tất cả các quy tắc. Dòng **Thời lượng** đều phải hiện “Hợp lệ”; dòng còn lại thay đổi như sau:
+
+| Quy tắc và hai điều kiện                      | Kết quả yêu cầu mong đợi |
+| --------------------------------------------- | ------------------------ |
+| **R1:** Nội dung đã duyệt; còn trống.         | “Đã xếp lịch”            |
+| **R2:** Nội dung đã duyệt; không còn trống.   | “Chọn khung giờ khác”    |
+| **R3:** Nội dung chưa duyệt; còn trống.       | “Cần duyệt nội dung”     |
+| **R4:** Nội dung chưa duyệt; không còn trống. | “Cần duyệt nội dung”     |
+
+Ở R4, nội dung chưa được duyệt và khung giờ cũng không còn trống. Kết quả vẫn là “Cần duyệt nội dung” vì quy tắc ưu tiên việc duyệt. R3 và R4 có cùng kết quả, nhưng vẫn là hai tổ hợp trong **bảng đầy đủ**. Nếu nhóm chọn bảng rút gọn, cần nói rõ mô hình và tiêu chí đếm khác trước khi so tỷ lệ.
+
+Nhìn vào kế hoạch: D1 và D4 đều kiểm R1 dù thời lượng khác nhau; D2 kiểm R3; D3 kiểm R4. Kế hoạch có **3/4 quy tắc khả thi, tức 75%** theo thiết kế của bảng đầy đủ NT-02. Còn thiếu R2. Khi chỉ đổi từ 25 lên 30 phút và giữ hai điều kiện xếp lịch, bạn vẫn ở cùng một quy tắc.
+
+**Bổ sung một phép kiểm có thể bàn giao**
+
+- **Mã:** TC-NT-R2. **Căn cứ:** NT-01 và NT-02, quy tắc R2 trong bảng đầy đủ.
+- **Điều kiện ban đầu:** phiếu chưa gửi; nội dung đã được duyệt; khung giờ đã chọn không còn trống.
+- **Dữ liệu và thao tác:** chọn 25 phút rồi **Gửi yêu cầu**. Khi khung kết quả xuất hiện trên màn hình yêu cầu, đọc hai dòng.
+- **Expected Result:** dòng **Thời lượng** hiện “Hợp lệ”; dòng **Kết quả yêu cầu** hiện “Chọn khung giờ khác”.
+- **Actual Result: Chưa chạy.**
+
+Bạn có thể dùng 20 phút thay cho 25 phút mà vẫn kiểm đúng R2. Cách đặt tên quy tắc hoặc mã Test Case cũng có thể khác, miễn người thực hiện biết chuẩn bị gì, làm gì và đọc đúng hai dòng ở đâu.
+
+Nếu thêm phép kiểm R2 hoặc thay D4 đang lặp R1 bằng phép kiểm R2, kế hoạch sẽ có **4/4 quy tắc, tức 100% Test Coverage theo thiết kế của bảng đầy đủ NT-02**. Con số này không nói test đã chạy hay đạt, không chứng minh đã kiểm mọi thời lượng và không trả lời câu hỏi về hết hạn.
+
+</details>
