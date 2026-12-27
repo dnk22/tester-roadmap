@@ -47,7 +47,7 @@
       "id": "f04-08-q02",
       "lessonId": "foundation-f04-experience-based-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Một phiên bản xuất bảng cũ từng bỏ mất cả hàng khi phần ghi chú tùy chọn để trống. Ở chức năng xuất danh sách thiết bị mới, quy tắc đã duyệt cho phép để trống **Vị trí** và yêu cầu xuất mọi thiết bị được chọn. Trường **Mã thiết bị** bắt buộc có giá trị. Phép kiểm nào dùng đúng kinh nghiệm cũ cho trường hợp mới?",
+      "content": "Một phiên bản xuất bảng cũ từng bỏ mất cả hàng khi phần ghi chú tùy chọn để trống. Ở chức năng xuất danh sách thiết bị mới, quy tắc đã duyệt cho phép để trống **Vị trí** và yêu cầu xuất đúng một hàng cho mỗi thiết bị được chọn. Trường **Mã thiết bị** bắt buộc có giá trị. Phép kiểm nào dùng đúng kinh nghiệm cũ cho trường hợp mới?",
       "options": [
         {
           "id": "a",
