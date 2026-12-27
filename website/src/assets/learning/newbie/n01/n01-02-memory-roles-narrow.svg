@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 399" width="288" height="399">
+  <title>Một bảng chi phí: đọc, tính, hiện và ghi là các việc khác nhau</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l6 3-6 3" fill="none" stroke="#69798b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    .node{fill:#f1f5f9;stroke:#69798b;stroke-width:1.4}
+    .focus{fill:#fbf4f0;stroke:#9a3412}
+    .edge{fill:none;stroke:#69798b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .conditional{stroke-dasharray:5 4}
+    .join{fill:#69798b}
+    .tag{fill:#f8fafc;stroke:#69798b;stroke-width:1}
+    .emphasis{fill:#f9e8de;stroke:#9a3412}
+    text{font-family:"Be Vietnam Pro","DejaVu Sans",sans-serif;text-anchor:middle;fill:#1e293b}
+    .main{font-size:16px;font-weight:700}
+    .sub{font-size:14px}
+    .label{font-size:14px}
+    .label-strong{font-weight:700;fill:#7c2d12}
+  </style>
+  <path class="edge" marker-end="url(#arrow)" d="M144 51V91"/>
+  <path class="edge" marker-end="url(#arrow)" d="M93 147V206"/>
+  <path class="edge" marker-end="url(#arrow)" d="M198 206V147"/>
+  <path class="edge" marker-end="url(#arrow)" d="M275 117H285V266H70V333"/>
+  <path class="edge conditional" marker-end="url(#arrow)" d="M218 266V333"/>
+  <circle class="join" cx="218" cy="266" r="3.25"/>
+  <rect class="node" x="5" y="5" width="278" height="46" rx="10"/>
+  <text class="main" x="144" y="33">Ổ lưu trữ: Chi phí (30 + 20)</text>
+  <rect class="node focus" x="13" y="92" width="262" height="55" rx="10"/>
+  <text class="main" x="144" y="115.5">RAM: bảng đang dùng</text>
+  <text class="sub" x="144" y="133.5">Dữ liệu và chỉ dẫn</text>
+  <rect class="node" x="30" y="207" width="228" height="45" rx="10"/>
+  <text class="main" x="144" y="224.5">CPU: thực hiện</text>
+  <text class="main" x="144" y="242.5">chỉ dẫn cộng</text>
+  <rect class="node" x="4" y="334" width="132" height="54" rx="10"/>
+  <text class="main" x="70" y="357">Màn hình</text>
+  <text class="sub" x="70" y="375">Tổng đang hiện</text>
+  <rect class="node" x="152" y="334" width="132" height="54" rx="10"/>
+  <text class="main" x="218" y="357">Ổ lưu trữ</text>
+  <text class="sub" x="218" y="375">Chi phí mới</text>
+  <rect class="tag" x="94" y="58" width="100" height="25" rx="6"/>
+  <text class="label" x="144" y="75">Đọc khi mở</text>
+  <rect class="tag" x="10" y="157" width="118" height="42" rx="6"/>
+  <text class="label" x="69" y="174">Đọc chỉ dẫn</text>
+  <text class="label" x="69" y="191">và số liệu</text>
+  <rect class="tag" x="157" y="164" width="120" height="25" rx="6"/>
+  <text class="label" x="217" y="181">Tính lại tổng</text>
+  <rect class="tag" x="3" y="283" width="132" height="25" rx="6"/>
+  <text class="label" x="69" y="300">Cập nhật hiển thị</text>
+  <rect class="tag emphasis" x="148" y="271" width="136" height="59" rx="6"/>
+  <text class="label label-strong" x="216" y="288">Chỉ ghi bản mới</text>
+  <text class="label label-strong" x="216" y="305">khi Lưu thành</text>
+  <text class="label label-strong" x="216" y="322">bản sao</text>
+</svg>

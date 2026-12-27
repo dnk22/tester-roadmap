@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 208" width="624" height="208">
+  <title>Cùng một tệp, hai cách dùng</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l6 3-6 3" fill="none" stroke="#69798b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    .node{fill:#f1f5f9;stroke:#69798b;stroke-width:1.4}
+    .focus{fill:#fbf4f0;stroke:#9a3412}
+    .edge{fill:none;stroke:#69798b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .conditional{stroke-dasharray:5 4}
+    .join{fill:#69798b}
+    .tag{fill:#f8fafc;stroke:#69798b;stroke-width:1}
+    .emphasis{fill:#f9e8de;stroke:#9a3412}
+    text{font-family:"Be Vietnam Pro","DejaVu Sans",sans-serif;text-anchor:middle;fill:#1e293b}
+    .main{font-size:16px;font-weight:700}
+    .sub{font-size:14px}
+    .label{font-size:14px}
+    .label-strong{font-weight:700;fill:#7c2d12}
+  </style>
+  <path class="edge" marker-end="url(#arrow)" d="M159 93H207"/>
+  <path class="edge" marker-end="url(#arrow)" d="M391 93H414V45H431"/>
+  <path class="edge" marker-end="url(#arrow)" d="M414 93V143H431"/>
+  <circle class="join" cx="414" cy="93" r="3.25"/>
+  <rect class="node" x="6" y="61" width="153" height="64" rx="10"/>
+  <text class="main" x="82.5" y="80">Bạn chọn Đồ ăn</text>
+  <text class="main" x="82.5" y="98">trong bộ chọn</text>
+  <text class="main" x="82.5" y="116">của Android</text>
+  <rect class="node focus" x="208" y="61" width="183" height="64" rx="10"/>
+  <text class="main" x="299.5" y="79">Android cho</text>
+  <text class="main" x="299.5" y="96">ứng dụng dùng</text>
+  <text class="main" x="299.5" y="113">tệp đã chọn</text>
+  <rect class="node" x="432" y="9" width="186" height="72" rx="10"/>
+  <text class="main" x="525" y="32">Ứng dụng thẻ từ</text>
+  <text class="sub" x="525" y="50">Đọc 20 dòng từ + nghĩa</text>
+  <text class="sub" x="525" y="68">→ 20 thẻ</text>
+  <rect class="node" x="432" y="107" width="186" height="72" rx="10"/>
+  <text class="main" x="525" y="139">Ứng dụng thư</text>
+  <text class="sub" x="525" y="157">Đính kèm tệp</text>
+  <rect class="tag" x="207.5" y="139" width="185" height="25" rx="6"/>
+  <text class="label" x="300" y="156">Cùng tệp, hai cách dùng</text>
+</svg>

@@ -38,14 +38,14 @@ references:
     verifiedAt: "2026-12-16"
 ---
 
-import Term from "../../../../../features/learning/Term.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import selectedFileNarrow from "../../../../../assets/learning/newbie/n01/n01-03-selected-file-narrow.svg?url&no-inline";
+import selectedFileWide from "../../../../../assets/learning/newbie/n01/n01-03-selected-file-wide.svg?url&no-inline";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
-import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
-import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
-import { Settings, AppWindow } from "@lucide/astro";
 
-Khi bạn đính kèm tài liệu vào thư và khi bạn nhập một bộ thẻ từ vào ứng dụng học ngoại ngữ, cửa sổ chọn tệp trên điện thoại có thể trông giống hệt nhau. Vì sao hai ứng dụng làm hai việc khác nhau lại có chung một màn hình?
+Bạn dùng điện thoại Android để nhập thẻ từ hoặc đính kèm tệp vào thư. Cả hai ứng dụng có thể mở cùng một màn hình chọn tệp. Vì sao màn hình chọn giống nhau, còn kết quả lại khác?
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
@@ -57,114 +57,410 @@ Khi bạn đính kèm tài liệu vào thư và khi bạn nhập một bộ th�
 
 ## Điều gì xảy ra khi mở một tệp?
 
-Cả hai ứng dụng có thể nhờ **hệ điều hành** mở cùng một bộ chọn tài liệu. Trên điện thoại Android, thử hình dung bạn chạm **Nhập thẻ** rồi chọn tệp mẫu **Đồ ăn**. Tệp có 20 dòng, mỗi dòng gồm một từ và nghĩa của nó. Bạn chỉ thấy vài lần chạm, nhưng công việc được chia cho hai bên.
+**Operating System (OS)** (hệ điều hành quản lý tài nguyên và cung cấp dịch vụ cho ứng dụng) làm những việc mà nhiều ứng dụng cùng cần. Các chức năng dùng chung này gọi là **System Services** (dịch vụ hệ thống). Chẳng hạn, hệ điều hành giúp nhận thao tác chạm, chọn tệp, đọc dữ liệu và hiện kết quả. Những việc này có thể diễn ra ngay trên máy, không nhất thiết cần mạng.
 
-<ConceptGrid>
-  <ConceptCard variant="compact" icon={Settings} title="Hệ điều hành" gloss="Operating system (OS)" glossLang="en">
+Trong ứng dụng học từ, bạn chạm **Nhập thẻ**. Android mở bộ chọn tài liệu và cho ứng dụng truy cập tệp bạn chọn là **Đồ ăn**. Tệp mẫu có 20 dòng, mỗi dòng gồm một từ và nghĩa. Ứng dụng thẻ từ đọc từng dòng, đưa từ lên mặt trước và nghĩa lên mặt sau. Trong ứng dụng thư, cùng tệp đó trở thành tệp đính kèm. Bộ chọn của hệ điều hành không quyết định ứng dụng sẽ tạo thẻ hay đính kèm tệp.
 
-Android nhận thao tác chạm, mở bộ chọn tài liệu theo yêu cầu và cho ứng dụng truy cập tệp bạn chọn.
+<Figure caption="Android giúp chọn và truy cập đúng tệp. Ứng dụng đang dùng quyết định tệp được dùng để tạo thẻ hay đính kèm.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={selectedFileNarrow}
+      width={288}
+      height={311}
+    />
+    <img
+      src={selectedFileWide}
+      width={624}
+      height={208}
+      alt="Bạn chọn tệp Đồ ăn trong bộ chọn của Android. Hệ điều hành cho ứng dụng đang dùng truy cập tệp đã chọn, không cấp quyền mọi tệp. Ứng dụng thẻ từ đọc 20 dòng để tạo thẻ; ứng dụng thư đính kèm chính tệp đó."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-  </ConceptCard>
-  <ConceptCard variant="compact" icon={AppWindow} title="Ứng dụng" gloss="Application" glossLang="en">
+Quyền dùng tệp đã chọn đủ để ứng dụng đọc tệp **Đồ ăn** trong ví dụ này; thao tác chọn không mở quyền đọc mọi tài liệu trên máy. Việc tách từ, kiểm tra nghĩa và tạo thẻ vẫn thuộc về ứng dụng.
 
-Ứng dụng thẻ từ đọc từng dòng, tách từ và nghĩa, rồi tạo mặt trước và mặt sau của mỗi thẻ.
-
-  </ConceptCard>
-</ConceptGrid>
-
-Nếu bạn chọn cùng tệp ấy trong ứng dụng thư, kết quả là một tệp đính kèm. Cách chọn giống nhau, còn **mục đích sử dụng dữ liệu** do từng ứng dụng quyết định.
-
-Hệ điều hành là phần mềm quản lý tài nguyên của máy và cung cấp những chức năng dùng chung gọi là <Term term="system services" gloss="dịch vụ hệ thống" locale="vi" />. Một dịch vụ có thể hoạt động ngay trên máy, chẳng hạn giúp ứng dụng nhận thao tác từ màn hình cảm ứng hoặc đọc tệp lưu trên điện thoại. Bạn không nhất thiết phải có kết nối mạng để dùng những dịch vụ này.
-
-Hệ điều hành còn quản lý **phạm vi truy cập**. Với bộ chọn tài liệu trong ví dụ, quyền đọc tệp **Đồ ăn** là đủ để nhập thẻ. Chọn một tệp không mở quyền đọc tất cả tài liệu trên máy.
-
-Giả sử bạn thấy dòng “Không thể mở tệp”. Ứng dụng có thể chưa đọc được tệp, hoặc đã đọc được nhưng gặp dữ liệu khác định dạng nó cần. Chẳng hạn, tệp có một cột ghi từ nhưng thiếu hẳn cột nghĩa. Trước khi đổi quyền, hãy ghi lại tệp mẫu, vị trí, thao tác, nguyên văn thông báo và môi trường gặp lỗi. Đổi quyền ngay có thể làm mất điều kiện cần để thử lại.
+Nếu ứng dụng báo “Không thể mở tệp”, hãy phân biệt hai khả năng: ứng dụng chưa đọc được tệp, hoặc đã đọc nhưng dữ liệu không có dạng cần thiết, chẳng hạn thiếu cả cột nghĩa. Trước khi đổi quyền, ghi tệp mẫu, vị trí, thao tác, nguyên văn thông báo và môi trường. Đổi quyền ngay có thể làm mất điều kiện cần để thử lại.
 
 ### Khi vẫn có nhạc phát trong lúc nhập
 
-Bộ chọn tệp là phần bạn nhìn thấy. Một công việc khác của hệ điều hành diễn ra ngay cả khi chẳng có cửa sổ nào mới hiện lên: phân chia tài nguyên cho các chương trình đang chạy.
+Trình nghe nhạc tiếp tục xử lý âm thanh; ứng dụng thẻ từ đọc và tách 20 dòng. Cả hai cần **CPU** (bộ xử lý thực thi chỉ dẫn) và **RAM** (bộ nhớ làm việc giữ dữ liệu đang dùng).
 
-Hãy nhớ lại hai tài nguyên ở bài trước: CPU thực thi chỉ dẫn và RAM giữ dữ liệu đang dùng. Trình nghe nhạc cần xử lý âm thanh liên tục. Trong lúc ấy, ứng dụng thẻ từ cần đọc và tách 20 dòng dữ liệu. Cả hai đều cần CPU và RAM.
+Một **Process** (tiến trình) là một lần chạy của chương trình do hệ điều hành quản lý. Một ứng dụng có thể dùng nhiều tiến trình. Hệ điều hành sắp xếp thời gian CPU cho từng công việc và quản lý vùng nhớ của từng tiến trình. Vì vậy, nhạc vẫn có thể phát khi nhập thẻ mà hai ứng dụng không nhất thiết phải chia đôi CPU hay dùng RAM bằng nhau.
 
-<Term term="Process" gloss="tiến trình" locale="vi" /> có thể hiểu đơn giản là
-một chương trình đang chạy dưới sự quản lý của hệ điều hành. Một ứng dụng có thể
-dùng nhiều tiến trình. Hệ điều hành sắp xếp thời gian sử dụng CPU cho các công
-việc đang chạy và quản lý vùng nhớ của từng tiến trình. Bởi vậy, bạn có thể vừa
-nghe nhạc vừa nhập thẻ mà hai ứng dụng không nhất thiết phải chia đôi CPU hay
-dùng lượng RAM bằng nhau.
-
-Bạn cũng gặp cách phân công này trên máy Mac. Khi phóng to một bức ảnh, trình xem ảnh quyết định phóng to bao nhiêu, còn macOS cung cấp các dịch vụ để ứng dụng đọc tệp và hiển thị kết quả trên màn hình.
+Trên Mac cũng có cách phân công tương tự: trình xem ảnh quyết định phóng to bao nhiêu; macOS cung cấp dịch vụ để đọc tệp và hiện kết quả.
 
 ## Hai kết quả sau một lần nhập
 
-Trở lại bộ **Đồ ăn**. Trên màn hình ứng dụng hiện “Đã thêm 20 thẻ”. Bạn kéo khu vực thông báo của điện thoại xuống nhưng chẳng thấy mục nào về lần nhập. Có cần nhập lại không?
+Bộ **Đồ ăn** ban đầu trống. Tệp mẫu có 20 từ khác nhau. Sau một lần nhập, ứng dụng hiện “Đã thêm 20 thẻ”. Nhưng khi mở khu vực thông báo của điện thoại, bạn không thấy mục báo lần nhập này. Có cần nhập lại không?
 
-Dòng xác nhận trong ứng dụng và thông báo của điện thoại có thể dùng cùng câu chữ, nhưng chúng xuất hiện theo hai cách. Ứng dụng tự cập nhật màn hình của mình. Muốn báo cho bạn cả khi đã chuyển sang ứng dụng khác, nó có thể gửi yêu cầu đến **dịch vụ thông báo của hệ điều hành**. Hệ thống xét các thiết lập liên quan trước khi hiển thị.
+| Bạn muốn biết gì?                | Xem ở đâu?                       | Bằng chứng cần tìm                       |
+| -------------------------------- | -------------------------------- | ---------------------------------------- |
+| Nội dung đã nhập đúng chưa?      | Bộ Đồ ăn trong ứng dụng          | Đủ 20 thẻ, từng từ và nghĩa khớp tệp     |
+| Điện thoại đã báo lần nhập chưa? | Khu vực thông báo của điện thoại | Mục báo nhập xong của chính lần nhập này |
 
-Giả sử tính năng mẫu cần nhập 20 từ khác nhau vào một bộ thẻ trống và báo khi nhập xong nếu người dùng cho phép. Hãy tìm bằng chứng ở hai nơi:
-
-| Điều cần biết            | Mở ở đâu?               | Đối chiếu gì?                     |
-| ------------------------ | ----------------------- | --------------------------------- |
-| Thẻ đã vào đúng bộ chưa? | Bộ Đồ ăn trong ứng dụng | Đủ 20 từ, từng từ đúng nghĩa      |
-| Điện thoại đã báo chưa?  | Khu vực thông báo       | Mục báo hoàn tất của lần nhập này |
-
-Nếu bộ thẻ đã khớp với tệp, nhập lại có thể tạo thẻ trùng. Lúc này, điều đáng tìm hiểu là điện thoại đang cho phép những thông báo nào.
+Ứng dụng tự cập nhật nội dung và dòng xác nhận trên màn hình. Muốn điện thoại báo cả khi bạn đã chuyển sang ứng dụng khác, ứng dụng có thể gửi yêu cầu đến dịch vụ thông báo của hệ điều hành. Nếu 20 thẻ đã đúng, nhập lại có thể tạo thẻ trùng và không cho biết vì sao khu vực thông báo không có mục mới.
 
 ### Quyền của ứng dụng và kênh thông báo
 
-Trên Android, một ứng dụng học từ có thể gửi cả lời nhắc ôn bài lẫn kết quả nhập thẻ. Bạn muốn nhận lời nhắc mỗi tối nhưng không cần điện thoại báo mỗi lần nhập tệp. Có hai mức thiết lập giúp phân biệt hai nhu cầu này:
+Trên Android, **Notification Permission** (quyền gửi thông báo của cả ứng dụng) khác với **Notification Channel** (kênh gom một loại thông báo để bật hoặc tắt riêng). Nếu ứng dụng tạo hai kênh, bạn có thể cho ứng dụng gửi thông báo, bật “Nhắc ôn bài” và vẫn tắt “Nhập dữ liệu”. Bật lời nhắc ôn bài không bật thay cho kênh nhập.
 
-- <Term
-    term="Notification permission"
-    gloss="quyền gửi thông báo"
-    locale="vi"
-  />
-  áp dụng cho cả ứng dụng.
-- <Term term="Notification channel" gloss="kênh thông báo" locale="vi" /> gom
-  các thông báo cùng loại. Nếu ứng dụng tạo hai kênh riêng, bạn có thể bật “Nhắc
-  ôn bài” và tắt “Nhập dữ liệu” trong khi vẫn cho phép ứng dụng gửi thông báo.
+Với bản cài mới trên thiết bị chạy **Android 13 trở lên**, xét ứng dụng chọn **Android 13 trở lên làm phiên bản mục tiêu** khi phát triển. Theo [quy tắc cấp quyền thông báo trên Android](https://developer.android.com/develop/ui/compose/notifications/notification-permission?hl=vi), mặc định ứng dụng chưa được phép gửi thông báo thông thường như báo nhập thẻ. Khi nâng cấp hệ điều hành hoặc khôi phục từ bản sao lưu, ứng dụng đủ điều kiện có thể đã được cấp quyền sẵn. Vì vậy, hai máy cùng phiên bản Android vẫn có thể có thiết lập ban đầu khác nhau.
 
-Với **bản cài mới** trên thiết bị chạy **Android 13 trở lên**, xét ứng dụng chọn Android 13 hoặc mới hơn làm phiên bản mục tiêu khi phát triển. Theo [quy tắc cấp quyền thông báo trên Android](https://developer.android.com/develop/ui/compose/notifications/notification-permission?hl=vi), mặc định ứng dụng chưa được phép gửi thông báo thông thường như thông báo nhập thẻ. Khi nâng cấp hệ điều hành hoặc khôi phục từ bản sao lưu, ứng dụng đủ điều kiện có thể đã được cấp quyền sẵn. Vì thế, hai máy cùng phiên bản Android vẫn có thể bắt đầu với thiết lập khác nhau.
+### Khi nào nên kỳ vọng thấy mục báo nhập xong?
 
-Nếu quyền đã bật nhưng kênh “Nhập dữ liệu” đang tắt, bạn đã tìm thấy một điều kiện hiển thị chưa thỏa. Nếu cả hai đều bật mà vẫn thiếu thông báo, hãy ghi lại trạng thái của cả hai và cách cài ứng dụng. Các thiết lập cho biết hệ thống cho phép điều gì, còn việc ứng dụng có thực sự gửi yêu cầu lần này hay không cần được kiểm tra riêng.
+Trong **ví dụ Android giả lập này**, mục báo nhập xong trong khu vực thông báo chỉ được kỳ vọng khi cả ba điều kiện sau đều thỏa: ứng dụng **đã gửi yêu cầu của lần nhập**, **được quyền** gửi thông báo, và kênh **Nhập dữ liệu** **đang bật**. Giả sử các điều kiện cần khác đã thỏa. Trong từng dòng dưới đây, bộ thẻ vẫn có đủ 20 từ và nghĩa đúng, ứng dụng vẫn hiện “Đã thêm 20 thẻ”. Các dòng là những tình huống độc lập, không phải các bước đổi thiết lập.
 
-**Trên Windows 11**, bạn có thể [chọn cách hiện thông báo cho từng ứng dụng](https://support.microsoft.com/vi-vn/windows/experience/notifications-and-do-not-disturb-in-windows). Biểu ngữ bật lên trên màn hình và mục lưu trong trung tâm thông báo có thiết lập riêng. Nếu yêu cầu chỉ cần có mục trong trung tâm, hãy mở đúng nơi đó để kiểm tra, kể cả khi không thấy biểu ngữ.
+<div class="lc-table-scroll" role="region" aria-label="Năm tình huống độc lập của thông báo nhập thẻ" tabIndex="0">
+
+| Đã gửi yêu cầu? | Quyền của ứng dụng | Kênh Nhập dữ liệu | Kỳ vọng trong khu vực thông báo | Vì sao?                                                               |
+| --------------- | ------------------ | ----------------- | ------------------------------- | --------------------------------------------------------------------- |
+| Có              | Cho phép           | Bật               | Có mục báo nhập xong            | Cả ba điều kiện đều thỏa.                                             |
+| Không           | Cho phép           | Bật               | Không có mục                    | Không có yêu cầu của lần nhập này để hiển thị.                        |
+| Có              | Chưa cho phép      | Bật               | Không có mục                    | Kênh bật không thay cho quyền của cả ứng dụng.                        |
+| Có              | Cho phép           | Tắt               | Không có mục                    | Kênh của lần nhập đang tắt, dù ứng dụng đã gửi yêu cầu và được quyền. |
+| Không           | Chưa cho phép      | Tắt               | Không có mục                    | Chưa gửi yêu cầu, chưa được quyền và kênh đang tắt.                   |
+
+</div>
+
+Trên máy thật, không thấy mục báo chưa cho biết điều kiện nào chưa thỏa. Ghi những gì kiểm tra được, gồm quyền, kênh và cách cài ứng dụng. Hai thiết lập cho biết hệ điều hành cho phép điều gì; chúng không chứng minh ứng dụng đã gửi yêu cầu.
+
+Sáu tình huống mẫu độc lập. Mỗi lần, bộ Đồ ăn ban đầu trống, sau đó đã có đủ 20 từ khác nhau cùng nghĩa đúng. Ứng dụng luôn hiện ‘Đã thêm 20 thẻ’. Bạn chỉ chọn cách đọc bằng chứng, không gửi thông báo hay thay đổi thiết lập của máy.
+
+<InteractiveBlock
+  definition={{
+    id: "n01-notification-observation",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Đọc dấu vết của thông báo nhập thẻ",
+      steps: [
+        {
+          id: "observe-separately",
+          context:
+            "Bạn mở khu vực thông báo và không thấy mục của lần nhập. Chưa kiểm tra yêu cầu thông báo, quyền của ứng dụng hay kênh Nhập dữ liệu.",
+          records: [
+            {
+              label: "Bộ Đồ ăn",
+              text: "Đủ 20 thẻ, tất cả từ và nghĩa đúng",
+            },
+            {
+              label: "Trong ứng dụng",
+              text: "Đã thêm 20 thẻ",
+            },
+          ],
+          prompt: "Bạn nên làm gì tiếp theo?",
+          options: [
+            {
+              id: "repeat-import",
+              label: "Nhập lại bộ 20 từ ngay.",
+              feedback:
+                "Nội dung đã khớp tệp. Nhập lại có thể tạo thẻ trùng mà vẫn không cho biết mục báo lần trước bị thiếu vì sao.",
+            },
+            {
+              id: "check-notification",
+              label: "Kiểm tra riêng thông báo, không nhập lại.",
+              feedback:
+                "Đúng. Kết quả nhập đã có bằng chứng riêng. Hãy kiểm tra riêng việc ứng dụng có gửi yêu cầu không, quyền của ứng dụng và kênh Nhập dữ liệu.",
+            },
+            {
+              id: "blame-permission",
+              label: "Ghi rằng quyền thông báo của ứng dụng đang tắt.",
+              feedback:
+                "Không thấy mục báo không chỉ ra quyền đang tắt. Cũng cần biết yêu cầu đã được gửi chưa và kênh Nhập dữ liệu đang ở trạng thái nào.",
+            },
+          ],
+        },
+        {
+          id: "all-enabled",
+          context:
+            "Giả sử các điều kiện cần khác đều thỏa. Bạn cần ghi điều kỳ vọng của tình huống này, chưa có kết quả quan sát trên máy thật.",
+          records: [
+            {
+              label: "Bộ Đồ ăn",
+              text: "Đủ 20 thẻ, tất cả từ và nghĩa đúng",
+            },
+            {
+              label: "Trong ứng dụng",
+              text: "Đã thêm 20 thẻ",
+            },
+            {
+              label: "Ứng dụng đã gửi yêu cầu?",
+              text: "Có",
+            },
+            {
+              label: "Quyền gửi thông báo",
+              text: "Cho phép",
+            },
+            {
+              label: "Kênh Nhập dữ liệu",
+              text: "Bật",
+            },
+          ],
+          prompt: "Nên đối chiếu kết quả thông báo ở đâu, và vì sao?",
+          options: [
+            {
+              id: "trust-deck",
+              label: "Chỉ cần thấy 20 thẻ là xác nhận đã có thông báo.",
+              feedback:
+                "Bộ thẻ chỉ chứng minh nội dung đã nhập. Để biết điện thoại đã hiện mục báo hay chưa, phải xem khu vực thông báo.",
+            },
+            {
+              id: "missing-banner",
+              label:
+                "Không thấy biểu ngữ thì kỳ vọng khu vực thông báo cũng không có mục.",
+              feedback:
+                "Biểu ngữ chỉ là phần có thể hiện lên thoáng qua. Tình huống này hỏi mục báo của lần nhập trong khu vực thông báo. Đủ ba điều kiện thì kỳ vọng có mục ở đó.",
+            },
+            {
+              id: "check-drawer",
+              label:
+                "Kỳ vọng có mục báo nhập xong trong khu vực thông báo; kiểm tra riêng với bộ thẻ.",
+              feedback:
+                "Đúng. Ứng dụng đã gửi yêu cầu, được quyền và đúng kênh đang bật. Đó là kết quả kỳ vọng trong ví dụ; trên máy thật vẫn phải mở khu vực thông báo để đối chiếu.",
+            },
+          ],
+        },
+        {
+          id: "request-missing",
+          context: "Trong tình huống mẫu, không kỳ vọng có mục báo nhập xong.",
+          records: [
+            {
+              label: "Bộ Đồ ăn",
+              text: "Đủ 20 thẻ, tất cả từ và nghĩa đúng",
+            },
+            {
+              label: "Trong ứng dụng",
+              text: "Đã thêm 20 thẻ",
+            },
+            {
+              label: "Ứng dụng đã gửi yêu cầu?",
+              text: "Không",
+            },
+            {
+              label: "Quyền gửi thông báo",
+              text: "Cho phép",
+            },
+            {
+              label: "Kênh Nhập dữ liệu",
+              text: "Bật",
+            },
+          ],
+          prompt:
+            "Chi tiết nào giải thích vì sao dù các thiết lập đều cho phép?",
+          options: [
+            {
+              id: "no-request",
+              label: "Ứng dụng chưa gửi yêu cầu của lần nhập.",
+              feedback:
+                "Đúng. Quyền và kênh cho phép hiển thị nhưng không tự tạo yêu cầu thông báo. Hai mươi thẻ vẫn đã nhập đúng.",
+            },
+            {
+              id: "blame-app-permission",
+              label: "Quyền thông báo của ứng dụng đang tắt.",
+              feedback:
+                "Dữ liệu tình huống cho thấy quyền đã được cho phép. Điều đang thiếu là yêu cầu do ứng dụng gửi.",
+            },
+            {
+              id: "blame-import-channel",
+              label: "Kênh Nhập dữ liệu đang tắt.",
+              feedback:
+                "Kênh Nhập dữ liệu đang bật. Thay đổi kênh không tạo ra yêu cầu mà ứng dụng chưa gửi.",
+            },
+          ],
+        },
+        {
+          id: "app-permission-missing",
+          context:
+            "Ứng dụng đã gửi yêu cầu báo lần nhập. Trong tình huống mẫu, không kỳ vọng có mục báo.",
+          records: [
+            {
+              label: "Bộ Đồ ăn",
+              text: "Đủ 20 thẻ, tất cả từ và nghĩa đúng",
+            },
+            {
+              label: "Trong ứng dụng",
+              text: "Đã thêm 20 thẻ",
+            },
+            {
+              label: "Ứng dụng đã gửi yêu cầu?",
+              text: "Có",
+            },
+            {
+              label: "Quyền gửi thông báo",
+              text: "Chưa cho phép",
+            },
+            {
+              label: "Kênh Nhập dữ liệu",
+              text: "Bật",
+            },
+          ],
+          prompt: "Điều kiện nào chưa thỏa?",
+          options: [
+            {
+              id: "blame-import-channel",
+              label: "Kênh Nhập dữ liệu đang tắt.",
+              feedback:
+                "Kênh đang bật. Thiết lập này chỉ áp dụng cho loại Nhập dữ liệu; nó không thay cho quyền của cả ứng dụng.",
+            },
+            {
+              id: "app-permission",
+              label: "Cả ứng dụng chưa được quyền gửi thông báo.",
+              feedback:
+                "Đúng. Với thông báo thông thường này, bật kênh không thay cho quyền của ứng dụng. Kết quả nhập 20 thẻ không đổi.",
+            },
+            {
+              id: "blame-request",
+              label: "Ứng dụng chưa gửi yêu cầu.",
+              feedback:
+                "Bằng chứng cho biết yêu cầu đã được gửi. Không hiện mục báo không có nghĩa là không có yêu cầu.",
+            },
+          ],
+        },
+        {
+          id: "import-channel-missing",
+          context:
+            "Ứng dụng đã gửi yêu cầu và được quyền. Kênh Nhắc ôn bài có thể bật riêng, nhưng tình huống này cần mục báo về lần nhập.",
+          records: [
+            {
+              label: "Bộ Đồ ăn",
+              text: "Đủ 20 thẻ, tất cả từ và nghĩa đúng",
+            },
+            {
+              label: "Trong ứng dụng",
+              text: "Đã thêm 20 thẻ",
+            },
+            {
+              label: "Ứng dụng đã gửi yêu cầu?",
+              text: "Có",
+            },
+            {
+              label: "Quyền gửi thông báo",
+              text: "Cho phép",
+            },
+            {
+              label: "Kênh Nhập dữ liệu",
+              text: "Tắt",
+            },
+          ],
+          prompt: "Điều kiện nào của thông báo nhập thẻ chưa thỏa?",
+          options: [
+            {
+              id: "blame-app-permission",
+              label: "Cả ứng dụng chưa được quyền gửi thông báo.",
+              feedback:
+                "Quyền của ứng dụng đã được cho phép. Quyền đó khác với việc bật kênh của loại thông báo cần xem.",
+            },
+            {
+              id: "blame-request",
+              label: "Ứng dụng chưa gửi yêu cầu.",
+              feedback:
+                "Tình huống cho biết ứng dụng đã gửi yêu cầu. Cần đọc trạng thái của đúng kênh thay vì kết luận không có yêu cầu.",
+            },
+            {
+              id: "relevant-channel",
+              label: "Kênh Nhập dữ liệu đang tắt.",
+              feedback:
+                "Đúng. Dù ứng dụng được quyền và đã gửi yêu cầu, kênh của lần nhập vẫn tắt. Bật kênh Nhắc ôn bài không thay thế kênh Nhập dữ liệu.",
+            },
+          ],
+        },
+        {
+          id: "none-enabled",
+          context:
+            "Không kỳ vọng có mục báo nhập xong. Bạn cần ghi đầy đủ những gì quan sát được, không chọn một nguyên nhân duy nhất.",
+          records: [
+            {
+              label: "Bộ Đồ ăn",
+              text: "Đủ 20 thẻ, tất cả từ và nghĩa đúng",
+            },
+            {
+              label: "Trong ứng dụng",
+              text: "Đã thêm 20 thẻ",
+            },
+            {
+              label: "Ứng dụng đã gửi yêu cầu?",
+              text: "Không",
+            },
+            {
+              label: "Quyền gửi thông báo",
+              text: "Chưa cho phép",
+            },
+            {
+              label: "Kênh Nhập dữ liệu",
+              text: "Tắt",
+            },
+          ],
+          prompt:
+            "Câu nào ghi đủ các điều kiện chưa thỏa mà không nhầm với kết quả nhập?",
+          options: [
+            {
+              id: "full-record",
+              label:
+                "Chưa gửi yêu cầu, ứng dụng chưa được quyền, kênh Nhập dữ liệu đang tắt.",
+              feedback:
+                "Đúng. Cả ba điều kiện đều chưa thỏa. Sửa một điều kiện chưa đủ để kỳ vọng có mục báo trong ví dụ này. Bộ thẻ vẫn có 20 thẻ đúng.",
+            },
+            {
+              id: "only-permission",
+              label:
+                "Chỉ ghi quyền chưa được cho phép; hai điều kia không liên quan.",
+              feedback:
+                "Quyền là một điều còn thiếu, không phải điều duy nhất. Bằng chứng còn cho thấy ứng dụng chưa gửi yêu cầu và kênh Nhập dữ liệu đang tắt.",
+            },
+            {
+              id: "channel-blocks-import",
+              label: "Kênh tắt nên 20 thẻ chưa được nhập.",
+              feedback:
+                "Kênh ảnh hưởng đến thông báo, không làm mất 20 thẻ đã xác nhận đúng. Câu này cũng bỏ sót yêu cầu chưa gửi và quyền chưa được cho phép.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+  locale="vi"
+/>
+
+**Trên Windows 11**, bạn có thể [chọn cách hiện thông báo cho từng ứng dụng](https://support.microsoft.com/vi-vn/windows/experience/notifications-and-do-not-disturb-in-windows). Biểu ngữ bật lên và mục trong trung tâm thông báo có thiết lập riêng. Nếu yêu cầu là có mục trong trung tâm thông báo, hãy mở đúng nơi đó để kiểm tra dù bạn không thấy biểu ngữ.
 
 ## Nhận biết đúng môi trường
 
-Máy tính có thể chạy Windows, macOS hoặc một bản phân phối Linux như Ubuntu. Điện thoại thường chạy Android hoặc iOS. Hai máy cùng mẫu vẫn có thể chạy hai phiên bản hệ điều hành khác nhau. Ngay trên một máy, ứng dụng cũng có thể được cập nhật mà hệ điều hành vẫn giữ nguyên.
+Máy tính có thể chạy Windows, macOS hoặc một bản phân phối Linux như Ubuntu. Điện thoại thường chạy Android hoặc iOS. Cùng mẫu máy chưa chắc cùng phiên bản hệ điều hành. Bạn cũng có thể cập nhật ứng dụng mà phiên bản hệ điều hành không đổi.
 
-Để người khác có thể thử lại, hãy tìm từng thông tin tại nguồn:
+<div class="lc-table-scroll" role="region" aria-label="Ví dụ thông tin cần ghi và nơi tìm trong môi trường thử" tabIndex="0">
 
-- **Thiết bị và hệ điều hành:** ví dụ điện thoại A, Android 14. Xem phiên bản Android trong phần thông tin điện thoại. Trên Windows, tìm thông tin hệ thống trong mục Giới thiệu.
-- **Bản ứng dụng đang cài:** ví dụ ứng dụng thẻ từ 2.4. Mở mục Giới thiệu của ứng dụng hoặc thông tin ứng dụng đã cài. Cửa hàng có thể đang giới thiệu một bản mới hơn bản trên máy.
-- **Thiết lập liên quan:** với thông báo, ghi quyền và kênh. Với chữ trên nút, ghi ngôn ngữ ứng dụng, cỡ chữ và cỡ hiển thị. Cỡ chữ thay đổi kích thước văn bản, còn cỡ hiển thị có thể làm nhiều thành phần trên màn hình cùng thay đổi kích thước.
+| Ghi riêng                          | Ví dụ và nơi tìm                                                                                                                                                                                                |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Thiết bị và phiên bản hệ điều hành | Điện thoại A, Android 14: xem thông tin điện thoại. Trên Windows, xem thông tin hệ thống trong mục Giới thiệu.                                                                                                  |
+| Bản ứng dụng đang cài              | Ứng dụng thẻ từ 2.4: xem mục Giới thiệu hoặc thông tin ứng dụng đã cài. Bản trên cửa hàng có thể mới hơn bản đang dùng.                                                                                         |
+| Thiết lập liên quan                | Với thông báo, ghi quyền của ứng dụng và kênh cần thử. Với chữ trên nút, ghi ngôn ngữ đang dùng, cỡ chữ và cỡ hiển thị. Cỡ chữ đổi kích thước văn bản; cỡ hiển thị có thể đổi kích thước nhiều thành phần khác. |
 
-<Term term="Compatibility" gloss="khả năng tương thích" locale="vi" /> nói đến
-việc ứng dụng hoạt động đúng trong môi trường cần hỗ trợ. Một ứng dụng có thể
-yêu cầu phiên bản hệ điều hành tối thiểu hoặc cần thiết bị có một tính năng nhất
-định. Cài đặt thành công là bước đầu. Muốn biết người học có đọc được nội dung
-và dùng được từng nút hay không, bạn cần mở chính màn hình đó.
+</div>
+
+**Compatibility** (khả năng ứng dụng hoạt động đúng trong môi trường cần hỗ trợ) không chỉ là cài thành công. Ứng dụng có thể cần phiên bản hệ điều hành tối thiểu hoặc một tính năng của thiết bị. Sau khi cài, hãy mở đúng màn hình cần thử để biết người dùng có đọc và thao tác được không.
 
 ## Ví dụ khi kiểm thử
 
-Dùng điện thoại A chạy Android 14, ứng dụng thẻ từ 2.4 bằng tiếng Việt, cỡ hiển thị mặc định. Vào **Đồ ăn**, chọn **Luyện tập**, mở cùng một thẻ mẫu. Chỉ thay đổi **cỡ chữ hệ thống** giữa hai lượt:
+Trên điện thoại A chạy **Android 14**, mở ứng dụng thẻ từ **2.4**, dùng tiếng Việt và giữ **cỡ hiển thị mặc định**. Vào **Đồ ăn → Luyện tập**, mở cùng một thẻ mẫu. Chỉ thay đổi cỡ chữ hệ thống giữa hai lượt:
 
-- Cỡ chữ mặc định: nút hiện đủ “Xem giải thích”.
-- Cỡ chữ lớn: nút chỉ còn “Xem giải”.
+| Cỡ chữ   | Nhãn nút thực tế |
+| -------- | ---------------- |
+| Mặc định | “Xem giải thích” |
+| Lớn      | “Xem giải”       |
 
 <LearningCallout variant="tester" locale="vi">
 
-Nếu yêu cầu là đọc được toàn bộ nhãn ở cả hai cỡ chữ, lượt cỡ lớn không đạt. Báo lại đường dẫn đến màn hình, hai mức chữ và phần nhãn nhìn thấy kèm thông tin môi trường ở trên. Như vậy, đồng đội có thể thử lại ngay cả khi chưa biết nguyên nhân nằm ở đâu.
-
-Dùng dữ liệu mẫu. Nếu cần ảnh minh họa, chỉ giữ vùng liên quan và che thông tin riêng tư. Ca này không cần email, mật khẩu hay số sê-ri của máy.
+Nếu yêu cầu là thấy trọn nhãn ở cả hai cỡ chữ, lượt cỡ lớn không đạt. Ghi đường đến màn hình, hai mức chữ, phần nhãn nhìn thấy và thông tin môi trường ở trên. Dùng dữ liệu mẫu; nếu cần ảnh minh họa, chỉ giữ vùng liên quan và che thông tin riêng tư. Không cần thu thập địa chỉ email, mật khẩu hay số sê-ri thiết bị.
 
 </LearningCallout>
 
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
-- Hệ điều hành quản lý tài nguyên và cung cấp dịch vụ dùng chung. Ứng dụng quyết định cách xử lý nội dung.
-- Kiểm tra kết quả nhập và thông báo riêng ở từng nơi. Xem cả quyền của ứng dụng và kênh thông báo.
-- Ghi riêng phiên bản hệ điều hành, bản ứng dụng đang cài và thiết lập liên quan. Mỗi lần đối chiếu, chỉ thay đổi một điều kiện.
+- Hệ điều hành quản lý tài nguyên và cung cấp dịch vụ dùng chung; ứng dụng quyết định cách dùng dữ liệu.
+- Đối chiếu kết quả nhập thẻ và mục trong khu vực thông báo ở hai nơi khác nhau.
+- Để thử lại, ghi riêng phiên bản hệ điều hành, bản ứng dụng đang cài và thiết lập cần đối chiếu. Khi muốn kiểm tra tác động của một thiết lập, giữ nguyên các điều kiện còn lại.
 
 </LearningBlock>

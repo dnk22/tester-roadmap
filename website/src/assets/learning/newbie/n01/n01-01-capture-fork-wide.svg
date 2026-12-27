@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 207" width="624" height="207">
+  <title>Xử lý ảnh: xem trước và ghi tệp là hai kết quả riêng</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l6 3-6 3" fill="none" stroke="#69798b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    .node{fill:#f1f5f9;stroke:#69798b;stroke-width:1.4}
+    .focus{fill:#fbf4f0;stroke:#9a3412}
+    .edge{fill:none;stroke:#69798b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .conditional{stroke-dasharray:5 4}
+    .join{fill:#69798b}
+    .tag{fill:#f8fafc;stroke:#69798b;stroke-width:1}
+    .emphasis{fill:#f9e8de;stroke:#9a3412}
+    text{font-family:"Be Vietnam Pro","DejaVu Sans",sans-serif;text-anchor:middle;fill:#1e293b}
+    .main{font-size:16px;font-weight:700}
+    .sub{font-size:14px}
+    .label{font-size:14px}
+    .label-strong{font-weight:700;fill:#7c2d12}
+  </style>
+  <path class="edge" marker-end="url(#arrow)" d="M178 52H208V101H221"/>
+  <path class="edge" d="M178 145H208V101"/>
+  <circle class="join" cx="208" cy="101" r="3.25"/>
+  <path class="edge" marker-end="url(#arrow)" d="M404 101H422V52H445"/>
+  <path class="edge conditional" marker-end="url(#arrow)" d="M422 101V145H445"/>
+  <circle class="join" cx="422" cy="101" r="3.25"/>
+  <rect class="node" x="8" y="28" width="170" height="48" rx="10"/>
+  <text class="main" x="93" y="57">Chạm nút chụp</text>
+  <rect class="node" x="8" y="119" width="170" height="52" rx="10"/>
+  <text class="main" x="93" y="141">Cảm biến</text>
+  <text class="sub" x="93" y="159">Nhận ánh sáng</text>
+  <rect class="node focus" x="222" y="66" width="182" height="70" rx="10"/>
+  <text class="main" x="313" y="85">Chuyển tín hiệu</text>
+  <text class="main" x="313" y="103">thành ảnh</text>
+  <text class="sub" x="313" y="122">Có thể chỉnh sáng, màu</text>
+  <rect class="node" x="446" y="28" width="170" height="48" rx="10"/>
+  <text class="main" x="531" y="48">Hiện ảnh</text>
+  <text class="main" x="531" y="66">xem trước</text>
+  <rect class="node" x="446" y="119" width="170" height="52" rx="10"/>
+  <text class="main" x="531" y="141">Ghi ảnh thành</text>
+  <text class="main" x="531" y="159">tệp để mở lại</text>
+  <rect class="tag emphasis" x="444" y="177" width="172" height="25" rx="6"/>
+  <text class="label label-strong" x="530" y="194">Nếu lưu thành công</text>
+</svg>

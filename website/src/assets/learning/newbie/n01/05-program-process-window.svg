@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="451" viewBox="0 0 500 451" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Chương trình, tiến trình và cửa sổ</title>
+  <desc id="diagram-desc">Chương trình đã cài có thể chạy thành một hoặc nhiều tiến trình do hệ điều hành quản lý. Nhiều tiến trình có thể phục vụ một cửa sổ; tiến trình nền có thể chạy không cần cửa sổ.</desc>
+  <!-- Original deterministic TesterLab synthetic teaching diagram. -->
+  <g font-family="Be Vietnam Pro, Noto Sans, sans-serif">
+  <rect x="1" y="1" width="498" height="449" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M180 77V149m-7-8 7 8 7-8" fill="none" stroke="#64748b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 304V382m-7-8 7 8 7-8" fill="none" stroke="#64748b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path d="M401 282V382m-7-8 7 8 7-8" fill="none" stroke="#9a3412" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <rect x="45" y="13" width="410" height="64" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="250" y="40" fill="#1e293b" font-size="27" font-weight="700" text-anchor="middle">Chương trình đã cài</text>
+  <text x="250" y="66" fill="#1e293b" font-size="25" text-anchor="middle">Chỉ dẫn lưu trên máy</text>
+  <text x="199" y="119" fill="#1e293b" font-size="25">Khi được thực thi</text>
+  <rect x="16" y="151" width="468" height="153" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="250" y="181" fill="#1e293b" font-size="28" font-weight="700" text-anchor="middle">Tiến trình đang chạy</text>
+  <text x="250" y="212" fill="#1e293b" font-size="25" text-anchor="middle">Ví dụ · Hệ điều hành quản lý</text>
+  <rect x="27" y="233" width="130" height="49" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="92" y="266" fill="#1e293b" font-size="25" text-anchor="middle">Giao diện</text>
+  <rect x="185" y="233" width="130" height="49" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="250" y="266" fill="#1e293b" font-size="25" text-anchor="middle">Nội dung</text>
+  <rect x="336" y="233" width="130" height="49" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="401" y="266" fill="#1e293b" font-size="25" text-anchor="middle">Nền</text>
+  <path d="M401 282V309" fill="none" stroke="#9a3412" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <rect x="30" y="326" width="196" height="32" rx="3" fill="#f8fafc"/>
+  <text x="128" y="350" fill="#1e293b" font-size="25" text-anchor="middle">Có thể phục vụ</text>
+  <rect x="307" y="326" width="188" height="32" rx="3" fill="#f8fafc"/>
+  <text x="401" y="350" fill="#1e293b" font-size="25" text-anchor="middle">Có thể chạy</text>
+  <rect x="16" y="383" width="223" height="55" rx="12" fill="#fbf4f0" stroke="#9a3412" stroke-width="2"/>
+  <text x="127.5" y="406" fill="#1e293b" font-size="26" font-weight="700" text-anchor="middle">Một cửa sổ</text>
+  <text x="127.5" y="431" fill="#1e293b" font-size="25" text-anchor="middle">Phần bạn thấy</text>
+  <rect x="257" y="383" width="227" height="55" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="370.5" y="417" fill="#1e293b" font-size="25" text-anchor="middle">Không có cửa sổ</text>
+  </g>
+</svg>

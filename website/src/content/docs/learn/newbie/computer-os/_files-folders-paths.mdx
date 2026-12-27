@@ -32,11 +32,12 @@ references:
     verifiedAt: "2026-12-16"
 ---
 
-import Term from "../../../../../features/learning/Term.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
-import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import scheduleFileTree from "../../../../../assets/learning/newbie/n01/04-lich-file-tree.svg?url&no-inline";
 
-An và Bình cùng mở `bang/ca.csv` trong ứng dụng xếp lịch mẫu. An thấy ca thứ Hai bắt đầu lúc 8 giờ. Bình thấy 9 giờ. Trước khi báo lịch bị sai, bạn có thể kiểm tra xem hai người đã mở cùng một tệp chưa?
+An và Bình cùng chọn `bang/ca.csv` trong ứng dụng xếp lịch mẫu. An thấy ca thứ Hai bắt đầu lúc 08:00, Bình thấy 09:00. Trước khi báo ứng dụng hiện sai giờ, bạn cần biết: hai người đã mở cùng một tệp chưa?
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
@@ -46,104 +47,167 @@ An và Bình cùng mở `bang/ca.csv` trong ứng dụng xếp lịch mẫu. An 
 
 </LearningBlock>
 
-## Đường dẫn trả lời “tệp nào, ở đâu?”
+## Cùng tên, khác tệp
 
-Lịch trực được lưu thành một <Term term="File" gloss="tệp" locale="vi" /> có tên `ca.csv`. Mỗi dòng trong tệp ghi ngày và giờ bắt đầu ca.
+Một **File (tệp lưu dữ liệu dưới một tên)** có thể chứa lịch trực: mỗi dòng ghi ngày và giờ bắt đầu ca. Người lập lịch dùng hai **Folder (thư mục chứa tệp hoặc thư mục con)** để tách kỳ 1 khỏi kỳ 2. Hai kỳ đều có tệp `ca.csv`, nhưng mỗi tệp nằm trên một nhánh khác nhau.
 
-Để tách lịch của hai kỳ, người lập lịch tạo hai <Term term="Folder" gloss="thư mục" locale="vi" /> là `ky1` và `ky2`. Thư mục có thể chứa cả tệp lẫn thư mục con. Trong cây thư mục dưới đây, mỗi kỳ đều có thư mục con `bang`.
+<Figure
+  caption="Hai tệp cùng tên ca.csv nằm ở hai nhánh. Lần ngược từ từng tệp để biết nó thuộc kỳ nào."
+  image={{
+    src: scheduleFileTree,
+    width: 500,
+    height: 332,
+    alt: "Từ thư mục /lich có hai nhánh. Nhánh kỳ 1 đi qua ky1 rồi bang đến ca.csv ghi ca thứ Hai lúc 08:00. Nhánh kỳ 2 đi qua ky2 rồi bang đến ca.csv ghi ca thứ Hai lúc 09:00.",
+  }}
+/>
 
-```text
-/lich
-├── ky1
-│   └── bang
-│       └── ca.csv
-└── ky2
-    └── bang
-        └── ca.csv
-```
-
-Hãy tìm hai dòng `ca.csv` rồi lần ngược từng nhánh lên trên. Cả hai đều đi qua `bang`, nhưng một nhánh thuộc `ky1`, nhánh kia thuộc `ky2`. Đây là **hai tệp riêng**.
+Trong cây, `/lich` là thư mục chung được đem ra minh họa. Hãy lần từ từng tệp `ca.csv` về `/lich`: một nhánh đi qua `ky1`, nhánh kia qua `ky2`. Tên giống nhau không làm hai tệp trở thành một.
 
 ### Bắt đầu từ thư mục nào?
 
-<Term term="Path" gloss="đường dẫn" locale="vi" /> chỉ cách đi tới một tệp hoặc
-thư mục. Trên hệ thống kiểu Unix như Linux, dấu `/` giữa hai tên ngăn cách từng
-bước. Đọc `bang/ca.csv` từ trái sang phải: vào `bang` rồi tìm `ca.csv`.
+**Path (đường dẫn cho biết phải đi qua đâu để tới một tệp hoặc thư mục)** là địa chỉ của mục bạn cần tìm. Đọc `bang/ca.csv` từ trái sang phải: vào thư mục `bang` rồi tìm `ca.csv`. Nhưng bạn chưa biết phải đi vào `bang` của kỳ nào.
 
-Có hai thư mục tên `bang`. Muốn biết phải vào thư mục nào, bạn cần một điểm xuất phát. Ta gọi đó là <Term term="Base directory" gloss="thư mục mốc" locale="vi" />. Trong ứng dụng mẫu, chọn kỳ trực là chọn mốc:
+**Base directory (thư mục mốc để bắt đầu lần đường dẫn)** giải quyết chỗ còn thiếu đó. Ứng dụng mẫu lấy kỳ trực đang chọn làm mốc. Cùng **Relative path (đường dẫn tương đối, được đọc từ mốc)** `bang/ca.csv` cho hai kết quả:
 
-- An chọn kỳ 1. Từ `/lich/ky1`, An đi tới `/lich/ky1/bang/ca.csv`. Lịch ghi 8 giờ.
-- Bình chọn kỳ 2. Từ `/lich/ky2`, Bình đi tới `/lich/ky2/bang/ca.csv`. Lịch ghi 9 giờ.
+<div class="lc-table-scroll" role="region" aria-label="Đối chiếu đường dẫn và giờ ca giữa hai kỳ, có thể cuộn ngang" tabIndex="0">
 
-`bang/ca.csv` là <Term term="Relative path" gloss="đường dẫn tương đối" locale="vi" /> vì nó phụ thuộc vào mốc. Khi thử lại, hãy hỏi ứng dụng dùng mốc nào. Đó có thể là thư mục làm việc của ứng dụng, khác với thư mục bạn đang xem trong trình quản lý tệp.
+| Mốc ứng dụng dùng | Địa chỉ đầy đủ của tệp  | Giờ ca thứ Hai |
+| ----------------- | ----------------------- | -------------- |
+| Kỳ 1: `/lich/ky1` | `/lich/ky1/bang/ca.csv` | `08:00`        |
+| Kỳ 2: `/lich/ky2` | `/lich/ky2/bang/ca.csv` | `09:00`        |
 
-### Khi đường dẫn đã có điểm xuất phát
+</div>
 
-Muốn chỉ cho An đúng tệp của Bình trên cùng máy, bạn có thể ghi `/lich/ky2/bang/ca.csv`. Dấu `/` **đầu tiên** chỉ <Term term="Root directory" gloss="thư mục gốc" locale="vi" />. Từ đó, đi lần lượt qua `lich`, `ky2` và `bang` để tới tệp.
+Khi thử lại, hỏi hoặc kiểm tra ứng dụng đang dùng mốc nào. Mốc làm việc của ứng dụng không nhất thiết là thư mục đang hiện trong trình quản lý tệp.
 
-Đây là <Term term="Absolute path" gloss="đường dẫn tuyệt đối" locale="vi" />. Trên Windows, một ví dụ cho **kỳ 1** là `C:\lich\ky1\bang\ca.csv`. Phần `C:\` chỉ gốc ổ C, còn dấu `\` giữa các tên phân cách từng bước.
+### Khi địa chỉ đã chỉ rõ nơi bắt đầu
 
-Khi ghi lại đường dẫn, giữ cả chữ hoa và chữ thường. `Ca.csv` và `ca.csv` có thể là hai tên khác nhau. Ngay trên Windows, [quy tắc phân biệt chữ hoa và chữ thường](https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity) có thể khác nhau giữa các thư mục.
+Trên hệ thống kiểu Unix như Linux, dấu `/` đầu tiên chỉ **Root directory (thư mục gốc, nơi bắt đầu cây thư mục)**. Các dấu `/` ở giữa phân cách từng bước. Địa chỉ `/lich/ky2/bang/ca.csv` là **Absolute path (đường dẫn tuyệt đối, ghi trọn đường đi từ gốc)**: đi từ gốc qua `lich`, `ky2`, `bang` rồi đến tệp. Trong cây mẫu không đổi, dù ứng dụng đang chọn kỳ 1 hay kỳ 2, địa chỉ này vẫn trỏ tới tệp kỳ 2 ghi 09:00.
 
-Viết được địa chỉ đầy đủ chưa có nghĩa là mở được tệp. Nếu thiếu thư mục `bang`, bạn không đi tiếp được. Nếu tệp nằm đúng chỗ nhưng ứng dụng không có quyền đọc, nó vẫn không lấy được lịch.
+Trên Windows, một ví dụ cho **kỳ 1** là `C:\lich\ky1\bang\ca.csv`. `C:\` chỉ gốc ổ C; dấu `\` phân cách các tên. Khi ghi lại đường dẫn, giữ nguyên chữ hoa và chữ thường: `Ca.csv` và `ca.csv` có thể là hai tên khác nhau, tùy hệ thống và thư mục. Ngay trên Windows, [quy tắc chữ hoa và chữ thường](https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity) cũng có thể khác giữa các thư mục.
 
-## Tên gần đúng chưa đủ
+Địa chỉ chỉ ra **tệp cần tìm**, không bảo đảm đọc được. Nếu thiếu thư mục `bang`, đường đi bị đứt ở đó. Nếu mọi thành phần đều có nhưng ứng dụng không được đọc tệp đích, đó là vấn đề quyền đọc.
 
-Giả sử Bình nhận thêm một tệp tên `ca.thu-hai.csv`. Phần từ dấu chấm cuối, `.csv`, là <Term term="File extension" gloss="phần mở rộng tên tệp" locale="vi" />, thường gọi là **đuôi tệp**. Nếu chỉ thấy `ca.thu-hai`, hãy xem tên đầy đủ trong thông tin tệp. Trình quản lý tệp có thể đang ẩn đuôi.
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n01-file-path-evidence",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Lần theo đường dẫn",
+      steps: [
+        {
+          id: "relative-base",
+          prompt:
+            "Ứng dụng đổi mốc từ /lich/ky1 sang /lich/ky2, nhưng vẫn nhận bang/ca.csv. Bạn cần đối chiếu địa chỉ và giờ nào?",
+          context:
+            "Cây thư mục mẫu giữ nguyên. Ở mỗi câu, chỉ đổi thư mục mà ứng dụng dùng làm mốc. Chọn kết quả bạn sẽ kiểm tra.",
+          options: [
+            {
+              id: "ky1-0800",
+              label: "/lich/ky1/bang/ca.csv — 08:00",
+              feedback:
+                "Đây là kết quả khi bắt đầu ở kỳ 1. Ở lượt này mốc đã đổi sang /lich/ky2; hãy lần bang rồi ca.csv từ mốc mới.",
+            },
+            {
+              id: "ky2-0900",
+              label: "/lich/ky2/bang/ca.csv — 09:00",
+              feedback:
+                "Đúng. Cùng hai bước bang rồi ca.csv, nhưng từ /lich/ky2 thì đi vào nhánh kỳ 2. Tệp ở nhánh này ghi ca thứ Hai lúc 09:00.",
+            },
+            {
+              id: "ky2-0800",
+              label: "/lich/ky2/bang/ca.csv — 08:00",
+              feedback:
+                "Bạn đã chọn đúng nhánh. Kiểm tra lại giờ trong tệp ở cuối nhánh kỳ 2: 08:00 thuộc tệp kỳ 1, không phải cứ cùng tên thì cùng nội dung.",
+            },
+          ],
+        },
+        {
+          id: "fixed-address",
+          prompt:
+            "Lần này ứng dụng giữ nguyên địa chỉ /lich/ky2/bang/ca.csv nhưng đổi mốc đang chọn từ /lich/ky2 về /lich/ky1. Trong cây thư mục mẫu, điều gì đúng?",
+          context: "Cây thư mục mẫu giữ nguyên.",
+          options: [
+            {
+              id: "moves-to-ky1",
+              label: "Địa chỉ chuyển sang tệp kỳ 1.",
+              feedback:
+                "Chỉ đường dẫn tương đối mới lấy mốc đang chọn làm nơi bắt đầu. Địa chỉ này đi từ / và vẫn có ky2.",
+            },
+            {
+              id: "same-target-check-access",
+              label:
+                "Địa chỉ vẫn trỏ tới tệp kỳ 2; đọc được hay không còn tùy quyền.",
+              feedback:
+                "Đúng. Đổi mốc ứng dụng không đổi đường đi ghi từ gốc. Trong cây mẫu đó vẫn là tệp kỳ 2 ghi 09:00; địa chỉ đúng không cấp quyền đọc.",
+            },
+            {
+              id: "same-target-guaranteed-read",
+              label:
+                "Địa chỉ vẫn trỏ tới tệp kỳ 2 nên ứng dụng chắc chắn mở được.",
+              feedback:
+                "Bạn đã giữ đúng tệp đích nhưng chưa tách việc tìm địa chỉ khỏi đọc tệp. Nếu ứng dụng không có quyền đọc, nó vẫn không lấy được lịch.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
 
-Đuôi là một gợi ý để chọn ứng dụng mở tệp. Còn <Term term="File format" gloss="định dạng tệp" locale="vi" /> là cách dữ liệu bên trong được tổ chức để phần mềm đọc được.
+### Nếu chỉ chuyển bài trình chiếu
 
-| Đuôi           | Dữ liệu thường gặp                                                      |
-| -------------- | ----------------------------------------------------------------------- |
-| `.txt`         | Văn bản thuần                                                           |
-| `.jpg`, `.png` | Hình ảnh                                                                |
-| `.mp4`         | Video, có thể kèm âm thanh                                              |
-| `.csv`         | Dữ liệu dạng bảng, thường tách các giá trị trong một dòng bằng dấu phẩy |
-| `.pdf`         | Tài liệu dàn theo trang                                                 |
-| `.zip`         | Gói chứa tệp hoặc thư mục, thường được nén                              |
+Một bài trình chiếu dùng thư mục chứa nó làm mốc. Khi bài ở `/lop`, liên kết `am/chao.mp3` dẫn đến `/lop/am/chao.mp3`. Nếu chỉ chuyển bài sang `/hoi-thao`, liên kết vẫn viết như cũ nhưng ứng dụng sẽ tìm `/hoi-thao/am/chao.mp3`. Tệp âm thanh không được chuyển cùng vẫn nằm ở chỗ cũ. Nếu bài không phát tiếng, kiểm tra địa chỉ đích và việc đọc tệp ở đó trước khi kết luận loa hỏng.
 
-<LearningCallout variant="mistake" locale="vi" misconception="Đổi tên ca.csv thành ca.pdf là đã có bản PDF.">
+## Tên tệp cho gợi ý, nội dung mới cho biết có gì
 
-Trong lịch mẫu, `Thu Hai,09:00` là một dòng gồm ngày và giờ, cách nhau bằng dấu phẩy. Đổi đuôi có thể làm biểu tượng tệp thay đổi, nhưng dòng chữ vẫn còn nguyên. Khi **xuất PDF**, ứng dụng đọc hai giá trị này, dàn chúng lên trang rồi ghi theo định dạng PDF.
+Ở tên `ca.thu-hai.csv`, phần từ dấu chấm cuối, `.csv`, là **File extension (đuôi tên tệp giúp nhận biết loại dữ liệu thường gặp)**. Nếu trình quản lý tệp chỉ hiện `ca.thu-hai`, hãy xem tên đầy đủ: nó có thể đang ẩn đuôi. **File format (định dạng quy định cách dữ liệu bên trong được tổ chức để phần mềm đọc)** không được quyết định chỉ bởi tên.
 
-</LearningCallout>
+| Cùng dữ liệu lịch kỳ 2    | Tên sau thao tác    | Điều thay đổi                                                                     |
+| ------------------------- | ------------------- | --------------------------------------------------------------------------------- |
+| Chỉ đổi đuôi của `ca.csv` | `ca.pdf`            | Tên và có thể cả biểu tượng; bên trong vẫn là dòng `Thu Hai,09:00`.               |
+| Xuất một bản PDF          | Ví dụ `ky2-thu.pdf` | Ứng dụng đọc ngày và giờ, dàn chúng lên trang rồi ghi dữ liệu theo định dạng PDF. |
 
-Bạn còn có thể xem <Term term="Metadata" gloss="thông tin mô tả tệp" locale="vi" /> như kích thước và thời điểm sửa. Kích thước cho biết tệp chứa bao nhiêu byte dữ liệu. Thời điểm sửa cho biết lần gần nhất hệ thống ghi nhận thay đổi.
+| Đuôi           | Dữ liệu thường gặp                                                        |
+| -------------- | ------------------------------------------------------------------------- |
+| `.txt`         | Văn bản thuần                                                             |
+| `.jpg`, `.png` | Hình ảnh                                                                  |
+| `.mp4`         | Video, có thể kèm âm thanh                                                |
+| `.csv`         | Dữ liệu dạng bảng; mỗi dòng thường có các giá trị cách nhau bằng dấu phẩy |
+| `.pdf`         | Tài liệu dàn theo trang                                                   |
+| `.zip`         | Gói tệp hoặc thư mục, thường được nén                                     |
 
-Thử so hai dòng `Thu Hai,08:00` và `Thu Hai,09:00`. Chúng chiếm cùng số byte dù khác giờ trực. Tệp được sửa gần đây hơn cũng có thể là lịch kỳ 1 vừa được đính chính. Muốn xác nhận giờ trực, hãy mở đúng tệp và so với lịch đã duyệt.
+**Metadata (thông tin mô tả tệp)** cho biết, chẳng hạn, tệp chứa bao nhiêu byte hoặc hệ thống ghi nhận lần sửa gần nhất vào lúc nào. Hai dòng mẫu `Thu Hai,08:00` và `Thu Hai,09:00` có cùng số byte khi lưu theo cùng cách mà giờ trực vẫn khác. Tệp sửa gần đây hơn có thể chỉ là lịch kỳ 1 vừa được đính chính. Muốn xác nhận đúng lịch, hãy mở đúng tệp và đối chiếu nội dung với lịch đã duyệt.
 
-## Đọc được không đồng nghĩa ghi được
+## Đọc nguồn, ghi đích, rồi mở lại
 
-Khi mở lịch, ứng dụng **đọc** dữ liệu từ tệp nguồn. Để xuất lịch, nó phải **ghi** dữ liệu ở nơi lưu mà bạn chọn, gọi là đích. Bạn có thể được xem lịch chung nhưng chỉ được lưu bản mới trong thư mục riêng.
+Mở lịch là **đọc** dữ liệu từ nguồn. Khi xuất PDF, ứng dụng phải **ghi** dữ liệu mới ở nơi bạn chọn. Bạn có thể đọc lịch chung mà chỉ được tạo bản mới trong thư mục riêng.
 
-Với dữ liệu mẫu, hãy thử dự đoán sau mỗi thao tác bạn sẽ tìm thấy gì:
+| Thao tác trên dữ liệu mẫu | Điều có thể đối chiếu sau thao tác                                                 |
+| ------------------------- | ---------------------------------------------------------------------------------- |
+| Tạo mới                   | Có thêm một tệp hoặc thư mục.                                                      |
+| Sao chép sang tên chưa có | Có thêm một bản ở đích; bản nguồn vẫn tại chỗ.                                     |
+| Di chuyển / đổi tên       | Di chuyển đổi vị trí. Đổi tên có thể vẫn ở cùng thư mục. Cả hai làm đổi đường dẫn. |
+| Xóa / ghi đè              | Xóa bỏ mục khỏi vị trí đó. Ghi đè có thể giữ tên đích nhưng thay nội dung cũ.      |
 
-- **Tạo mới** thêm một tệp hoặc thư mục. **Sao chép** tạo một bản nữa và giữ bản nguồn tại chỗ.
-- **Di chuyển** đưa tệp sang vị trí mới. **Đổi tên** có thể giữ nguyên thư mục. Cả hai đều làm thay đổi đường dẫn tới tệp.
-- **Xóa** bỏ mục khỏi vị trí đó. **Ghi đè** có thể giữ nguyên tên ở đích nhưng thay nội dung cũ.
+### Xuất lịch kỳ 2 mà không thay lịch kỳ 1
 
-### Tìm bản vừa xuất trong thư mục đã có bản cũ
+Thư mục `/lich/xuat` đã có `ky1.pdf` ghi 08:00. Bạn cần một PDF kỳ 2 mà không thay tệp nào đang có.
 
-Trong ví dụ này, thư mục `/lich/xuat` đã có `ky1.pdf` ghi 8 giờ. Bạn cần xuất lịch kỳ 2 thành PDF và giữ nguyên cả lịch nguồn lẫn bản PDF cũ. Chỉ dùng dữ liệu thử.
+1. **Đọc nguồn:** mở `/lich/ky2/bang/ca.csv` và ghi lại dòng lịch thứ Hai 09:00.
+2. **Ghi đích:** kiểm tra `/lich/xuat` có tồn tại, ứng dụng được tạo tệp ở đó và ổ còn đủ chỗ. Chọn tên mới `ky2-thu.pdf`. Nếu ứng dụng hỏi có thay thế tệp cũ không, hãy hủy và chọn tên chưa có.
+3. **Mở lại:** mở chính `/lich/xuat/ky2-thu.pdf`. Bản mới phải ghi 09:00, `ky1.pdf` vẫn ghi 08:00, và tệp nguồn không đổi.
 
-1. **Đọc nguồn.** Mở `/lich/ky2/bang/ca.csv`. Ghi lại nội dung ban đầu, trong đó ca thứ Hai bắt đầu lúc 9 giờ.
-2. **Chọn đích.** Kiểm tra ba điều: có thư mục `/lich/xuat`, ứng dụng được phép tạo tệp ở đó và ổ còn đủ chỗ cho bản mới. Xuất PDF với tên `ky2-thu.pdf`. Nếu được hỏi có thay thế tệp cũ không, hãy hủy và chọn tên chưa có.
-3. **Đối chiếu.** Mở chính bản vừa xuất từ thư mục đích. Bản mới phải ghi 9 giờ, `ky1.pdf` vẫn ghi 8 giờ và lịch nguồn phải còn nguyên.
+Nếu PDF mới ghi 08:00, **nguồn ghi 09:00 nhưng PDF mới ghi 08:00** là chênh lệch bạn có thể báo. “Ứng dụng đọc nhầm kỳ” mới là giả thuyết cần kiểm tra.
 
-Nếu bản mới ghi 8 giờ, hãy báo **bản xuất ghi 8 giờ trong khi nguồn ghi 9 giờ**. Việc ứng dụng đọc nhầm kỳ mới là một giả thuyết.
-
-Nếu không thấy bản mới, có thể ghi: “Mở được lịch kỳ 2. Khi xuất `/lich/xuat/ky2-thu.pdf`, ứng dụng báo ‘Không lưu được’. Kiểm tra lại thư mục đích, chỉ thấy `ky1.pdf`.” Thông báo chung này chưa cho biết lỗi nằm ở đường dẫn, quyền ghi hay dung lượng trống. Khi chia sẻ ví dụ thực tế, thay tên tài khoản và thư mục cá nhân bằng tên mẫu.
-
-### Tìm âm thanh sau khi chuyển bài trình chiếu
-
-Một bài trình chiếu lấy thư mục chứa nó làm mốc. Ở `/lop`, liên kết `am/chao.mp3` dẫn đến `/lop/am/chao.mp3`. Nếu chỉ chuyển bài trình chiếu sang `/hoi-thao`, ứng dụng sẽ tìm âm thanh ở đâu?
-
-Từ mốc mới, đi vào `am` rồi tìm `chao.mp3`. Địa chỉ cần kiểm tra là `/hoi-thao/am/chao.mp3`. Nếu tệp âm thanh vẫn ở thư mục cũ, bài trình chiếu có thể không đọc được nó. Hãy kiểm tra đường dẫn trước khi kết luận loa hỏng.
+Nếu không có tệp mới, hãy ghi đủ để người khác thử lại: “Mở được lịch kỳ 2. Khi xuất `/lich/xuat/ky2-thu.pdf`, ứng dụng báo ‘Không lưu được’. Kiểm tra lại `/lich/xuat`, chỉ thấy `ky1.pdf`.” Dòng thông báo không cho biết thư mục đích có vấn đề, ứng dụng thiếu quyền ghi hay ổ không đủ chỗ. Khi gửi bằng chứng từ môi trường thực tế, thay tên tài khoản và thư mục cá nhân bằng tên mẫu nhưng giữ cấu trúc cần đối chiếu.
 
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
-- Với đường dẫn tương đối, hỏi thêm thư mục mốc. Với đường dẫn tuyệt đối, tìm phần chỉ gốc.
-- Dùng tên và thông tin mô tả để tìm bản cần kiểm, rồi đối chiếu dữ liệu bên trong.
-- Tách kết quả đọc nguồn, ghi đích và mở lại bản mới. Giữ bản cũ để so sánh.
+- Khi hai tệp trùng tên, đối chiếu địa chỉ đầy đủ. Đường dẫn tương đối còn cần mốc ứng dụng đang dùng.
+- Đuôi và thông tin mô tả giúp tìm tệp; đối chiếu nội dung để biết đúng tệp, đúng dữ liệu.
+- Ghi riêng kết quả đọc nguồn, ghi đích và mở lại bản mới. Kiểm tra bản cũ và nguồn vẫn nguyên.
 
 </LearningBlock>
