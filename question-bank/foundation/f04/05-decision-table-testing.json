@@ -1,0 +1,578 @@
+[
+  {
+    "question": {
+      "id": "f04-05-q01",
+      "lessonId": "foundation-f04-decision-table-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Công cụ chỉ tạo tệp biểu đồ khi biểu đồ đã lưu. Công cụ chỉ thêm chú giải vào tệp nếu đã tạo tệp và ô “Kèm chú giải” được bật. Cả bốn tổ hợp đầu vào đều có thể gửi. Theo thứ tự `(đã lưu, kèm chú giải)`: `(Có, Có)`, `(Có, Không)`, `(Không, Có)`, `(Không, Không)`, dãy kết quả mong đợi nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tệp có chú giải; tệp không chú giải; tệp không chú giải; không tạo tệp."
+        },
+        {
+          "id": "b",
+          "content": "Tệp có chú giải; không tạo tệp; không tạo tệp; không tạo tệp."
+        },
+        {
+          "id": "c",
+          "content": "Tệp có chú giải; tệp không chú giải; tệp có chú giải; không tạo tệp."
+        },
+        {
+          "id": "d",
+          "content": "Tệp có chú giải; tệp không chú giải; không tạo tệp; không tạo tệp."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Biểu đồ đã lưu thì tạo tệp; bật hay tắt ô chỉ đổi việc thêm chú giải. Biểu đồ chưa lưu thì không có tệp để thêm chú giải, kể cả khi ô được bật. Nếu chỉ ghi một hành động, ta dễ biến “không có chú giải” thành “không có tệp”, hoặc vô tình tạo tệp trong hai trường hợp chưa lưu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử bảng quyết định",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.3: Decision Table Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-05-q02",
+      "lessonId": "foundation-f04-decision-table-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong tài liệu cho bản tin sự cố, quy tắc A nói “ngày làm việc thì gửi ngay”; quy tắc B nói “ngoài khung gửi thì đưa vào hàng chờ, chưa gửi”. Ngày làm việc ngoài khung gửi là tình huống có thể xảy ra. Tài liệu không ghi quy tắc nào được ưu tiên. Khi lập bảng quyết định, bạn nên ghi gì cho tổ hợp này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi nhận xung đột; hỏi nên gửi hay đưa vào chờ trước khi chốt kỳ vọng."
+        },
+        {
+          "id": "b",
+          "content": "Gửi ngay; quy tắc A được liệt kê trước nên áp dụng trước."
+        },
+        {
+          "id": "c",
+          "content": "Chưa gửi, đưa vào hàng chờ; giới hạn khung giờ mặc nhiên ưu tiên hơn loại ngày."
+        },
+        {
+          "id": "d",
+          "content": "Gửi ngay và đưa vào hàng chờ; ghi cả hai hành động để đủ dấu vết."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Ngày làm việc ngoài khung gửi thỏa cả A lẫn B. “Gửi ngay” và “chưa gửi” không thể đồng thời đúng cho bản tin đó. Thứ tự dòng tài liệu và trực giác về khung giờ không đặt ra ưu tiên. Ghi rõ tổ hợp gây mâu thuẫn và hỏi người có thẩm quyền trước khi dùng bất kỳ hành động nào làm kết quả mong đợi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử bảng quyết định",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.3: Decision Table Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-05-q03",
+      "lessonId": "foundation-f04-decision-table-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Màn hình có cờ “Trình chiếu” và cờ “Phủ toàn màn hình”. Chỉ được bật “Phủ toàn màn hình” khi bật “Trình chiếu”; bật “Trình chiếu” không bắt buộc phải phủ toàn màn hình. Khi cả hai tắt, giữ màn hình thường; khi chỉ bật “Trình chiếu”, mở khung nổi; khi bật cả hai, phủ toàn màn hình. Bảng nháp mới có hai cột cho cả hai tắt và cả hai bật. Cần bổ sung cột nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Trình chiếu tắt / Phủ bật → mở khung nổi; tổ hợp chỉ bật Trình chiếu không hợp lệ."
+        },
+        {
+          "id": "b",
+          "content": "Trình chiếu bật / Phủ tắt → giữ màn hình thường; tổ hợp Trình chiếu tắt / Phủ bật không hợp lệ."
+        },
+        {
+          "id": "c",
+          "content": "Trình chiếu bật / Phủ tắt → mở khung nổi; tổ hợp Trình chiếu tắt / Phủ bật không hợp lệ."
+        },
+        {
+          "id": "d",
+          "content": "Bổ sung cả hai tổ hợp còn lại; một tổ hợp mở khung nổi và tổ hợp kia giữ màn hình thường."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Điều kiện “Phủ bật thì Trình chiếu bật” chỉ loại tổ hợp Trình chiếu tắt / Phủ bật. Tổ hợp bật Trình chiếu nhưng tắt Phủ vẫn hợp lệ và có hành động đã ghi là mở khung nổi. Hai cờ không phải kiểu chỉ được bật đúng một cờ. Việc một tổ hợp còn thiếu trong bảng cũng không làm nó trở thành bất khả thi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử bảng quyết định",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.3: Decision Table Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-05-q04",
+      "lessonId": "foundation-f04-decision-table-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Bốn quy tắc xem trước bản in đều khả thi. Với bản nháp, dùng giấy A4 hay A5 đều mở xem trước và không ghi nhật ký. Với bản chính thức, cả A4 và A5 đều mở xem trước; chỉ A4 ghi nhật ký. Bảng đang kiểm cả hai hành động. Giữ nguyên loại bản, cặp nào có thể gộp bằng cách bỏ phân biệt cỡ giấy?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chỉ gộp cặp bản chính thức vì hai trường hợp đều mở xem trước."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ gộp cặp bản nháp vì cả hai hành động đều giống nhau."
+        },
+        {
+          "id": "c",
+          "content": "Gộp cả hai cặp vì đổi cỡ giấy không làm đổi việc mở xem trước."
+        },
+        {
+          "id": "d",
+          "content": "Không gộp cặp nào vì A4 và A5 luôn là hai giá trị khác nhau."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Với bản nháp, cả A4 và A5 đều mở xem trước và không ghi nhật ký; cỡ giấy không làm đổi hành động nào trong cặp này. Với bản chính thức, A4 ghi nhật ký và A5 không ghi. Nếu gộp theo riêng kết quả xem trước, bảng rút gọn sẽ làm mất hành động thứ hai. Hai giá trị khác nhau không tự ngăn việc gộp khi toàn bộ hành động giống nhau.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử bảng quyết định",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.3: Decision Table Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-05-q05",
+      "lessonId": "foundation-f04-decision-table-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Một thẻ có thể bật hoặc tắt chú thích bật lên. Khi bật, loại chú thích bắt buộc là Chữ hoặc Hình. Khi tắt, thông tin loại không tồn tại: cặp “Tắt nhưng vẫn có loại Chữ” không được phép. Bảng nên đặt gì ở ô Loại cho trường hợp **tắt và không có thông tin loại**?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi “Không phải Chữ”; xem như đã chọn nhóm Hình."
+        },
+        {
+          "id": "b",
+          "content": "Ghi “–”; xem Chữ hay Hình đều hợp lệ ở cột tắt."
+        },
+        {
+          "id": "c",
+          "content": "Bỏ cả cột; xem trường hợp tắt này là không thể xảy ra."
+        },
+        {
+          "id": "d",
+          "content": "Ghi N/A (không áp dụng); giữ cột tắt vì nó khả thi."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Tắt chú thích là một đầu vào hợp lệ, nhưng khi đó không có loại chú thích để xét. Ô N/A khác với “Không phải Chữ”, vốn vẫn là một nhận định về một loại đã có. Dấu – cũng không phù hợp: không có hai loại hợp lệ để đổi thử trong cột tắt. Chỉ tổ hợp tắt mà vẫn cung cấp loại mới bị ràng buộc loại bỏ.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử bảng quyết định",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.3: Decision Table Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-05-q06",
+      "lessonId": "foundation-f04-decision-table-testing",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Một tiện ích có chế độ Chỉ biểu tượng hoặc Chữ và biểu tượng. Ở chế độ Chỉ biểu tượng, cờ Gạch chân có thể bật hoặc tắt; cả hai đều mở cùng bảng và ghi cùng trạng thái. Trường Kiểu chữ chỉ tồn tại ở chế độ Chữ và biểu tượng. Kiểu chữ Nghiêng chỉ được phép khi bật Xem chi tiết. Chọn tất cả nhận định đúng về các quy tắc của bảng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ở Chỉ biểu tượng, có thể ghi “–” ở Gạch chân khi gộp hai quy tắc có cùng toàn bộ hành động."
+        },
+        {
+          "id": "b",
+          "content": "Có thể bỏ tổ hợp Chữ và biểu tượng, kiểu Nghiêng nhưng Xem chi tiết tắt vì nó trái ràng buộc."
+        },
+        {
+          "id": "c",
+          "content": "Ở Chỉ biểu tượng, để trống Kiểu chữ làm cả quy tắc đó không thể xảy ra."
+        },
+        {
+          "id": "d",
+          "content": "Ở Chỉ biểu tượng, ghi “Không nghiêng” cho Kiểu chữ; đây là kết quả kiểm trên một kiểu chữ thật."
+        },
+        {
+          "id": "e",
+          "content": "Ở Chỉ biểu tượng, Kiểu chữ không áp dụng, nhưng cột vẫn hợp lệ nếu các điều kiện còn lại hợp lệ."
+        }
+      ],
+      "correctAnswers": ["a", "b", "e"],
+      "explanation": "Cờ Gạch chân có hai giá trị hợp lệ mà không làm đổi hành động ở chế độ Chỉ biểu tượng, nên gộp và dùng dấu – cho cờ đó. Nhưng Kiểu chữ không có giá trị ở chế độ này; không thể suy ra “Không nghiêng” hay loại cả cột. Nghiêng mà tắt Xem chi tiết là tổ hợp khác, bị loại vì vi phạm ràng buộc được ghi rõ.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử bảng quyết định",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.3: Decision Table Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-05-q07",
+      "lessonId": "foundation-f04-decision-table-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc chú giải tài liệu ghi: R1 bút Đỏ và chia sẻ Có → hiện thẻ đỏ, ghi “Đã chia sẻ”; R2 bút Xanh và chia sẻ Có → hiện thẻ xanh, ghi “Đã chia sẻ”; R3 bút Đỏ và chia sẻ Không → hiện thẻ đỏ, không ghi chia sẻ. Cả ba cột đều khả thi. Sau khi bấm Lưu, Test Case nào kiểm đúng R2 và kiểm đủ hai hành động của nó?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bút Xanh, chia sẻ Có → thẻ xanh; có nhật ký “Đã chia sẻ”."
+        },
+        {
+          "id": "b",
+          "content": "Bút Đỏ, chia sẻ Có → thẻ đỏ; có nhật ký “Đã chia sẻ”."
+        },
+        {
+          "id": "c",
+          "content": "Bút Xanh, chia sẻ Có → thẻ xanh; không có nhật ký chia sẻ."
+        },
+        {
+          "id": "d",
+          "content": "Bút Xanh, chia sẻ Có → thẻ xanh; không kiểm nhật ký."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "R2 cần bút Xanh và chia sẻ Có, sau đó phải thấy thẻ xanh và nhật ký “Đã chia sẻ”. Chọn bút Đỏ có thể kiểm R1 nhưng không phải R2. Với đúng dữ liệu R2, mong đợi không có nhật ký là sai; chỉ kiểm thẻ xanh thì chưa kiểm đủ hành động của quy tắc.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử bảng quyết định",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.3: Decision Table Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-05-q08",
+      "lessonId": "foundation-f04-decision-table-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảng chế độ thiết bị có hai cờ A và B; `0` là tắt, `1` là bật, cờ A viết trước. Cả `00`, `01`, `10`, `11` đều khả thi. Bảng rút gọn gộp `00` và `01` vào một quy tắc M vì hai cột đó có cùng mọi hành động; `10`, `11` giữ riêng. Bộ test mới thiết kế có `00`, `10`, `11`, `10`. Kết quả Test Coverage theo quy tắc nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bảng đầy đủ 4/4; bảng rút gọn 3/3; không còn tổ hợp chưa được chọn."
+        },
+        {
+          "id": "b",
+          "content": "Bảng đầy đủ 3/4, thiếu `01`; bảng rút gọn 2/3 vì M phải có đủ `00` lẫn `01`."
+        },
+        {
+          "id": "c",
+          "content": "Bảng đầy đủ 3/4, thiếu `01`; bảng rút gọn 3/3 vì `00` đã đại diện cho M."
+        },
+        {
+          "id": "d",
+          "content": "Bảng đầy đủ 3/4, thiếu `01`; bảng rút gọn 3/4 vì mỗi test vẫn dùng một bộ hai cờ."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Bảng đầy đủ có bốn cột; bộ test chạm ba cột khác nhau vì `10` lặp lại, còn `01` chưa được chọn. Bảng rút gọn có ba cột: M đã có `00`, hai cột còn lại có `10` và `11`. 3/3 theo bảng rút gọn không có nghĩa `01` đã được thử hay bộ test đã chạy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử bảng quyết định",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.3: Decision Table Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-05-q09",
+      "lessonId": "foundation-f04-decision-table-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảng xử lý tài liệu có ba cờ: Lưu vết, Đã ký và Đã khóa. Bạn chỉ xét **Lưu vết bật**, khi đó bốn cặp Đã ký/Đã khóa đều khả thi. Chỉ cặp Có/Không được chuyển tài liệu và ghi “Đã chuyển”; ba cặp còn lại phải giữ tài liệu và ghi “Đã giữ”. Trong phạm vi này nhóm đã có Có/Không, Có/Có và Không/Không. Ngoài phạm vi còn có một test Lưu vết tắt với cặp Không/Có. Cần bổ sung test nào cho bảng đang xét?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Lưu vết tắt, Đã ký Không, Đã khóa Có → giữ tài liệu, ghi “Đã giữ”."
+        },
+        {
+          "id": "b",
+          "content": "Lưu vết bật, Đã ký Không, Đã khóa Có → giữ tài liệu, ghi “Đã giữ”."
+        },
+        {
+          "id": "c",
+          "content": "Lưu vết bật, Đã ký Không, Đã khóa Có → chuyển tài liệu, ghi “Đã chuyển”."
+        },
+        {
+          "id": "d",
+          "content": "Lưu vết bật, Đã ký Có, Đã khóa Có → giữ tài liệu, ghi “Đã giữ”."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Cặp Không/Có là cột duy nhất còn thiếu khi Lưu vết bật. Hành động là giữ tài liệu và ghi “Đã giữ”; nó không phải cặp Có/Không duy nhất được chuyển. Test Lưu vết tắt không thuộc phạm vi đã chốt, còn Có/Có đã được chọn. Các cờ xuất hiện đủ Có và Không riêng lẻ vẫn có thể bỏ sót một tổ hợp.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử bảng quyết định",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.3: Decision Table Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-05-q10",
+      "lessonId": "foundation-f04-decision-table-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảng thẻ trạng thái có hai cột hợp lệ cùng chế độ Hệ thống: cỡ chữ Nhỏ và cỡ chữ Lớn. Cột Nhỏ quy định phải hiện nhãn trạng thái; cột Lớn chưa ghi có hiện hay không. Một người đề xuất bỏ điều kiện cỡ chữ và ghi “hiện nhãn” cho cả hai. Bạn nên phản hồi thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Gộp ngay; vì chưa ghi “không hiện”, có thể xem cỡ chữ nào cũng hiện nhãn."
+        },
+        {
+          "id": "b",
+          "content": "Không gộp; ghi cột cỡ Lớn là “không hiện” vì hành động đang bỏ trống."
+        },
+        {
+          "id": "c",
+          "content": "Loại cột cỡ Lớn rồi gộp; một cột chưa có hành động là không thể xảy ra."
+        },
+        {
+          "id": "d",
+          "content": "Chưa gộp; xác nhận cỡ Lớn có hiện nhãn không trước khi so sánh."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Cả hai cỡ chữ đều khả thi, nhưng hành động ở cỡ Lớn **chưa được xác định**. Chưa biết khác với đã quyết định không hiện. Cũng chưa có căn cứ để bỏ điều kiện cỡ chữ hay loại cột Lớn. Sau khi làm rõ, chỉ gộp hai cột nếu toàn bộ hành động giống nhau.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử bảng quyết định",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.3: Decision Table Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-05-q11",
+      "lessonId": "foundation-f04-decision-table-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảng rút gọn của thiết bị quét có đúng ba quy tắc khả thi trong phạm vi: G, H và K. Nhóm đã lập bốn Test Case: hai cho G, một cho H, một cho chế độ Hiệu chuẩn nằm ngoài bảng. Chưa chạy Test Case nào. Báo cáo nào đúng về độ bao phủ quy tắc?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Theo thiết kế là 2/3; còn thiếu K. Chưa có báo cáo bao phủ thực tế."
+        },
+        {
+          "id": "b",
+          "content": "Theo thiết kế là 3/3; hai Test Case của G và một của H đã đủ ba lượt."
+        },
+        {
+          "id": "c",
+          "content": "Theo thiết kế là 3/4; tính cả Hiệu chuẩn, nhưng còn thiếu K."
+        },
+        {
+          "id": "d",
+          "content": "Bao phủ thực tế là 2/3; những quy tắc đã có Test Case xem như đã được thử."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Chỉ đếm các quy tắc khả thi khác nhau trong bảng đang xét: có G và H trên tổng G, H, K, nên 2/3 và còn thiếu K. Lặp G không tăng tử số; Hiệu chuẩn ngoài bảng không tăng tử số hay mẫu số. Có Test Case trên giấy không chứng minh test đã chạy.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểm thử bảng quyết định",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.3: Decision Table Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

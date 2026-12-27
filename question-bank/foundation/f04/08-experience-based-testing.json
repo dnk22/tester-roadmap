@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "f04-08-q01",
+      "lessonId": "foundation-f04-experience-based-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Một bản thử của trình tạo áp phích từng dùng lại ảnh thu nhỏ của giao diện Sáng sau khi người dùng đổi sang Tối. Bản mới có hai giao diện giống tên và quy tắc: sau khi đổi giao diện, ảnh thu nhỏ phải theo giao diện vừa chọn. Bạn dùng Error Guessing (dựa vào kinh nghiệm để nghĩ chỗ dễ lỗi) để chọn phép thử đầu tiên. Chọn phương án bám sát dấu hiệu cũ mà không kết luận lỗi trước khi chạy.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tạo áp phích mới trong giao diện Tối và kiểm ảnh thu nhỏ đầu tiên đã theo Tối."
+        },
+        {
+          "id": "b",
+          "content": "Mở áp phích đã có ảnh thu nhỏ Sáng; đổi sang Tối và đối chiếu ảnh thu nhỏ."
+        },
+        {
+          "id": "c",
+          "content": "Đổi qua Tối xong mở chức năng xuất ảnh; đối chiếu kích thước tệp ảnh xuất."
+        },
+        {
+          "id": "d",
+          "content": "Chạy nhiều áp phích với kích thước khác nhau nhưng giữ nguyên giao diện Sáng."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Kinh nghiệm cũ gợi ý phép kiểm với hai điều kiện quan trọng: đã có ảnh thu nhỏ và thực hiện chuyển giao diện. Mở mới trong Tối có thể kiểm ảnh ban đầu, nhưng không kiểm việc dùng lại ảnh Sáng sau khi đổi. Quy tắc của bản mới cho kết quả mong đợi; chuyện cũ chỉ giúp chọn nơi thử, không khẳng định lỗi hiện tại.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểm thử dựa trên kinh nghiệm",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-08-q02",
+      "lessonId": "foundation-f04-experience-based-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Một phiên bản xuất bảng cũ từng bỏ mất cả hàng khi phần ghi chú tùy chọn để trống. Ở chức năng xuất danh sách thiết bị mới, quy tắc đã duyệt cho phép để trống **Vị trí** và yêu cầu xuất mọi thiết bị được chọn. Trường **Mã thiết bị** bắt buộc có giá trị. Phép kiểm nào dùng đúng kinh nghiệm cũ cho trường hợp mới?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Xuất thiết bị thiếu Mã; mong giữ hàng như khi Vị trí trống."
+        },
+        {
+          "id": "b",
+          "content": "Xuất thiết bị có đủ dữ liệu; đối chiếu tệp xuất còn giá trị Vị trí đã điền."
+        },
+        {
+          "id": "c",
+          "content": "Xuất hai thiết bị có mã, một Vị trí trống; kiểm tệp có đủ hai hàng."
+        },
+        {
+          "id": "d",
+          "content": "Xuất thiết bị thiếu Vị trí; mong hệ thống tự điền vị trí mặc định."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Để kiểm nguy cơ bỏ mất hàng do trường tùy chọn trống, dùng mã hợp lệ và thay đúng dữ liệu Vị trí cho hai thiết bị. Yêu cầu xuất hết đối tượng đã chọn là căn cứ mong cả hai hàng. Mã bắt buộc trống là tình huống khác; việc tự điền vị trí không được quy định.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử dựa trên kinh nghiệm",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-08-q03",
+      "lessonId": "foundation-f04-experience-based-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong bản thử cũ, một màn hình từng giữ định dạng số của ngôn ngữ trước khi đổi ngôn ngữ. Ở bản mới, bạn đổi từ tiếng Anh sang tiếng Việt, thấy hai mục trên cùng màn hình hiển thị dấu phân cách phần thập phân khác nhau. Chưa có bảng quy tắc đã duyệt cho hai mục. Bạn ghi kết quả và bước tiếp thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi hai chuỗi đã thấy, nêu giả thuyết giữ định dạng cũ và hỏi tiêu chí cho từng mục trước khi ghi lỗi."
+        },
+        {
+          "id": "b",
+          "content": "Ghi cả hai mục phải có cùng cách viết; phản hồi ở bản cũ là căn cứ đủ để chốt quy tắc mới."
+        },
+        {
+          "id": "c",
+          "content": "Ghi mục hiển thị khác là lỗi đã xác nhận; thử đổi lần nữa chỉ để phân biệt bộ nhớ đệm với dữ liệu nguồn."
+        },
+        {
+          "id": "d",
+          "content": "Ghi nguyên nhân giữ định dạng cũ nếu hiện tượng lặp lại; không cần tiêu chí cho hai mục vì đã có kết quả ổn định."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Quan sát cho biết thao tác và hai kết quả hiển thị, không cho biết kết quả nào đúng hay nguyên nhân. Lỗi cũ gợi ý một giả thuyết có thể kiểm. Cần Test Oracle (căn cứ xác định kết quả mong đợi) cho từng mục, rồi mới coi khác biệt là sai hay chủ ý. Lặp lại giúp tái hiện, không biến giả thuyết thành tiêu chí hay nguyên nhân đã chứng minh.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử dựa trên kinh nghiệm",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-08-q04",
+      "lessonId": "foundation-f04-experience-based-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong lượt Exploratory Testing (vừa tìm hiểu, nghĩ cách kiểm, chạy và đánh giá), mục tiêu là xem **sắp xếp có giữ đúng tập thẻ trên bảng không**. Từ một bản sao có sẵn bốn thẻ phân biệt bằng mã, đổi riêng sắp xếp từ Tên sang Ngày thì thẻ K7 xuất hiện hai lần. Bạn còn thời gian cho một phép so sánh và có thể phục hồi đúng bản sao gốc. Phép so sánh nào giúp xem hiện tượng có gắn với thao tác đổi kiểu sắp xếp hay không?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ chế độ Ngày và tạo thêm một bản sao của K7; so số hàng sau khi tạo."
+        },
+        {
+          "id": "b",
+          "content": "Đổi sang bộ thẻ khác có sáu thẻ, sắp xếp theo Ngày và so tên các thẻ."
+        },
+        {
+          "id": "c",
+          "content": "Giữ bảng đã lặp K7, bật lọc thẻ hoạt động rồi đổi về Tên; ghi dãy mã để đối chiếu."
+        },
+        {
+          "id": "d",
+          "content": "Giữ Tên ở bản 1, chỉ đổi Tên → Ngày ở bản 2; so dãy mã và số lần K7 xuất hiện."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Hai bản sao cùng xuất phát từ một trạng thái, khác ở thao tác cần tìm hiểu. Dãy mã giúp thấy thêm/lặp/mất thẻ thay vì chỉ thấy số hàng. Vừa đổi dữ liệu, lọc hoặc dùng chính bảng đã có hiện tượng sẽ làm khó tách ảnh hưởng của sắp xếp. Kết quả so sánh chỉ giúp chọn bước điều tra tiếp, chưa chứng minh nguyên nhân.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử dựa trên kinh nghiệm",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-08-q05",
+      "lessonId": "foundation-f04-experience-based-testing",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhật ký một lượt thử của trình cắt âm thanh ghi: “Mục tiêu hôm nay: kiểm hành vi khi kéo điểm kết thúc gần điểm bắt đầu trên tệp mẫu. Khi thả chuột từ bên phải, thanh chọn đôi lúc trở về chỗ cũ. Có thể hướng kéo ảnh hưởng hiện tượng; lượt kế sẽ thử từ bên trái với cùng tệp. Chưa thử xuất tệp.” Khi đọc nhật ký, **chọn tất cả cách hiểu đúng**.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phạm vi khám phá là thao tác kéo điểm kết thúc quanh điểm bắt đầu, không phải toàn bộ chức năng cắt và xuất."
+        },
+        {
+          "id": "b",
+          "content": "Việc thử từ bên trái thay đổi bước kiểm nhưng vẫn phục vụ mục tiêu ban đầu."
+        },
+        {
+          "id": "c",
+          "content": "Hướng kéo là nguyên nhân đã được xác định, vì nhật ký nói lần kéo từ bên phải có hiện tượng."
+        },
+        {
+          "id": "d",
+          "content": "Xuất tệp là phần chưa khám phá, không phải phần đã đạt chỉ vì lượt thử kết thúc."
+        }
+      ],
+      "correctAnswers": ["a", "b", "d"],
+      "explanation": "Test Charter (mục tiêu và phạm vi cho lượt khám phá) vẫn là hành vi kéo điểm kết thúc ở khu vực đã nêu. Quan sát dẫn tới phép so sánh theo hướng kéo; đổi bước kế tiếp không đồng nghĩa đổi phạm vi. Hướng kéo mới là giả thuyết, còn xuất tệp chưa được thử nên không có kết quả đạt hay không đạt cho phần đó.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử dựa trên kinh nghiệm",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-08-q06",
+      "lessonId": "foundation-f04-experience-based-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc đã duyệt: khi trở về màn hình Cài đặt, ngăn Trợ giúp phải hiển thị mục Cài đặt. Từ dữ liệu mẫu, sau chuỗi **Cài đặt → Trợ giúp → Giới thiệu → Cài đặt**, ngăn mở nhầm mục **Giới thiệu**. Chưa kiểm đường đi nào khác. Lượt sau dùng đúng bộ dữ liệu này để tìm xem bước trung gian có đáng chú ý hay không. Cặp bước tiếp và ghi chú bàn giao nào hợp lý?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Lặp đúng chuỗi đã thấy, rồi ghi rằng mọi đường về Cài đặt đều mở nhầm mục nếu hiện tượng lặp lại."
+        },
+        {
+          "id": "b",
+          "content": "So hai lượt từ cùng dữ liệu, chỉ khác việc qua Giới thiệu; ghi đường đi, kỳ vọng, điều thấy và phần chưa thử."
+        },
+        {
+          "id": "c",
+          "content": "Thử chuỗi không qua Giới thiệu với tài khoản mới và đổi chủ đề hiển thị; ghi bước Giới thiệu là nguyên nhân nếu không còn hiện tượng."
+        },
+        {
+          "id": "d",
+          "content": "Chuyển sang kiểm màu chữ trong ngăn Trợ giúp, ghi mục mở nhầm đã được giải quyết nếu màu chữ đúng."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Giữ bộ dữ liệu và điểm kết thúc, chỉ thay việc qua Giới thiệu để có phép so sánh có ích trong phạm vi. Ghi đường đã đi và kết quả mong đợi/thực tế giúp người khác tái hiện; ghi cả phạm vi chưa thử. Lặp được hiện tượng không nói thay các đường khác, còn đổi thêm tài khoản hay chủ đề làm phép so sánh khó diễn giải.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử dựa trên kinh nghiệm",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-08-q07",
+      "lessonId": "foundation-f04-experience-based-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn đang khám phá bộ lọc nhãn của một danh sách mẫu. Quy tắc chia đầu vào thành ba nhóm xử lý khác nhau: **để trống**, **trùng một nhãn đã tạo**, **không trùng nhãn nào**. Bạn đã thử hai tên khác nhau đều trùng nhãn đã tạo và chưa thử hai nhóm còn lại. Bước nào vừa giữ mục tiêu khám phá, vừa dùng Equivalence Partitioning (chọn đại diện từ các nhóm đầu vào được xử lý giống nhau) để tìm thêm bằng chứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thử tên đã tạo thứ ba rồi tính đó là nhóm đầu vào thứ ba vì tên khác hai lần trước."
+        },
+        {
+          "id": "b",
+          "content": "Chỉ lặp hai lần trước, vì lượt khám phá không được dùng một nhóm đầu vào đã nêu trong quy tắc."
+        },
+        {
+          "id": "c",
+          "content": "Thử một đại diện của nhóm chưa thử; đối chiếu theo quy tắc của nhóm rồi chọn bước tiếp từ quan sát."
+        },
+        {
+          "id": "d",
+          "content": "Thử hai tên đã tạo thêm và kết luận đã khám phá mọi nhóm nếu kết quả cả bốn tên đều đúng."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Hai tên đang thử thuộc cùng nhóm trùng nhãn; thay một tên bằng tên khác chưa đổi nhóm xử lý. Thử đầu vào trống hoặc một tên không trùng giúp thu bằng chứng ở nhóm còn thiếu, rồi dùng quan sát để chọn bước tiếp. Exploratory Testing không ngăn dùng kỹ thuật có cấu trúc khi kỹ thuật ấy giúp khám phá.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Kiểm thử dựa trên kinh nghiệm",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-08-q08",
+      "lessonId": "foundation-f04-experience-based-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong màn hình ảnh mẫu, quy tắc đã duyệt tách hai yêu cầu: sau khi bấm **Đặt lại**, Focus (vị trí đang nhận điều khiển từ bàn phím) phải về nút **Chọn ảnh**, còn ảnh xem trước trở về **ảnh mẫu mặc định**. Bạn đang viết riêng mục Checklist (danh sách các điểm cần kiểm) cho **Focus**, chưa viết mục cho ảnh xem trước. Câu nào kiểm được đúng điểm đó?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sau Đặt lại, kiểm có di chuyển được Focus bằng các phím điều hướng không."
+        },
+        {
+          "id": "b",
+          "content": "Sau Đặt lại, kiểm ảnh xem trước trở về ảnh mẫu mặc định."
+        },
+        {
+          "id": "c",
+          "content": "Sau Đặt lại, kiểm nút Chọn ảnh vẫn xuất hiện ở cùng vị trí trên màn hình."
+        },
+        {
+          "id": "d",
+          "content": "Sau Đặt lại, kiểm nút Chọn ảnh đang là nơi nhận Focus."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Mục này cần gắn thao tác với một dấu hiệu rõ: sau Đặt lại, Focus phải nằm tại nút Chọn ảnh. Nút xuất hiện chưa cho biết bàn phím đang điều khiển nút đó. “Hoạt động bình thường” không đủ để hai người đối chiếu giống nhau. Ảnh xem trước đúng là một điểm kiểm khác và nên có mục riêng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử dựa trên kinh nghiệm",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-08-q09",
+      "lessonId": "foundation-f04-experience-based-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm dùng cùng Checklist (danh sách các điểm cần kiểm) cho bản xem đoạn ghi âm ngang và dọc. Mục cũ là “nghe lại ổn”. Quy tắc mới duyệt: với **bản xem dọc**, bấm **Tạm dừng** thì chỉ báo thời gian phải ngừng tăng; quy tắc cho bản ngang không đổi. Bạn cập nhật danh sách thế nào để đồng đội kiểm được yêu cầu mới mà không biến toàn bộ danh sách thành kịch bản bắt buộc?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thêm riêng cho bản dọc: sau Tạm dừng, chỉ báo thời gian không tăng. Giữ các mục còn phù hợp ở hai kiểu xem."
+        },
+        {
+          "id": "b",
+          "content": "Đổi mục chung thành “kiểm Tạm dừng ổn” cho cả hai kiểu xem và để mỗi người tự chọn dấu hiệu."
+        },
+        {
+          "id": "c",
+          "content": "Thay toàn bộ danh sách bằng một chuỗi cố định gồm mở tệp, kéo đến đúng giây thứ mười, đổi hai kiểu xem và bấm Tạm dừng."
+        },
+        {
+          "id": "d",
+          "content": "Giữ nguyên mục nghe lại vì cả hai kiểu xem dùng cùng danh sách; ghi quy tắc mới riêng trong nhật ký buổi thử."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Một mục theo đúng ngữ cảnh bản dọc, thao tác Tạm dừng và dấu hiệu thời gian không tăng giúp hai người đối chiếu nhất quán dù dùng tệp hay đường đi khác nhau. Không được suy rộng quy tắc sang bản ngang. Cụm “ổn” hoặc nhật ký riêng không biến yêu cầu mới thành điểm kiểm thấy được; cũng không cần đóng khung toàn bộ thao tác.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử dựa trên kinh nghiệm",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-08-q10",
+      "lessonId": "foundation-f04-experience-based-testing",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai người dùng cùng một thiết lập mô phỏng: màn hình phụ đề rộng 360 px, bật phụ đề và nút **Phát** đang hiện. Cả hai đều ghi “dòng phụ đề chạm vào vùng nút Phát”, nhưng một người đánh dấu đạt, người kia đánh dấu không đạt cho mục “phụ đề nhìn đẹp”. Quy tắc đã duyệt yêu cầu **dòng phụ đề không che bất kỳ phần nào của nút Phát** ở thiết lập này. Bạn xử lý sự chênh lệch đó thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ mục cũ và yêu cầu hai người bấm đúng cùng một thứ tự thao tác để loại khác biệt khi chọn đạt."
+        },
+        {
+          "id": "b",
+          "content": "Giữ mục cũ nhưng lấy kết luận của người đã kiểm ứng dụng lâu hơn để lần sau nhóm dùng làm mẫu."
+        },
+        {
+          "id": "c",
+          "content": "Ghi riêng điều quan sát; thay mục mơ hồ bằng việc đối chiếu ở 360 px, phụ đề không che phần nào của nút Phát."
+        },
+        {
+          "id": "d",
+          "content": "Đổi thành “dòng phụ đề không được quá một hàng ở 360 px” để mỗi người chỉ cần đếm số hàng."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Hai người ghi cùng một quan sát nhưng dùng một mục mang tính thẩm mỹ, nên chưa có cách nhất quán để gắn nhãn đạt. Hãy dùng đúng quy tắc che nút trong điều kiện đã duyệt; khi cần kết luận, đối chiếu mức chồng lấn thực tế với quy tắc. Cùng thứ tự bấm không làm rõ từ “đẹp”, còn cấm nhiều hàng là đặt một yêu cầu mới không có trong đề.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Kiểm thử dựa trên kinh nghiệm",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

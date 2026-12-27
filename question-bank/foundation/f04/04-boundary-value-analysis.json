@@ -1,0 +1,578 @@
+[
+  {
+    "question": {
+      "id": "f04-04-q01",
+      "lessonId": "foundation-f04-boundary-value-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Bộ chỉnh âm lượng nhận các mức từ 0,00 đến 1,00 theo bước 0,05. Chỉ báo “Cao” xuất hiện từ 0,70 trở lên; dưới 0,70 hiển thị “Thường”. Cặp giá trị nào nằm kề nhau ở hai phía điểm đổi chỉ báo?",
+      "options": [
+        {
+          "id": "a",
+          "content": "0,69 → Thường; 0,70 → Cao."
+        },
+        {
+          "id": "b",
+          "content": "0,65 → Thường; 0,70 → Cao."
+        },
+        {
+          "id": "c",
+          "content": "0,70 → Cao; 0,75 → Cao."
+        },
+        {
+          "id": "d",
+          "content": "0,60 → Thường; 0,70 → Cao."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Trên lưới bước 0,05, mức ngay trước 0,70 là 0,65. Đúng 0,70 đã thuộc vùng Cao. 0,69 không thuộc lưới; 0,75 cùng phía với 0,70; từ 0,60 đến 0,70 còn có 0,65 nên hai mức ấy không kề nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân tích giá trị biên",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-04-q02",
+      "lessonId": "foundation-f04-boundary-value-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Một ứng dụng cho phép chọn phối màu Xanh, Vàng hoặc Tím. Ba mục có mã lưu lần lượt 7, 8 và 9; yêu cầu không đặt thứ tự cho các phối màu và không có ngưỡng trên mã. Bạn nên chọn cách kiểm thử nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chọn cặp 7 và 8 vì hai mã cách nhau một đơn vị."
+        },
+        {
+          "id": "b",
+          "content": "Chọn cặp 7 và 9 vì chúng là mã nhỏ nhất và lớn nhất."
+        },
+        {
+          "id": "c",
+          "content": "Chọn mã 8 đại diện cho cả ba vì nằm giữa hai mã còn lại."
+        },
+        {
+          "id": "d",
+          "content": "Chọn phối màu theo cách ứng dụng xử lý, không theo dãy mã."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Mã 7, 8 và 9 chỉ nhận diện phối màu. Mã kề nhau hay nằm ở hai đầu dãy không tạo ra điểm đổi quy tắc. Cũng chưa có căn cứ cho rằng Vàng đại diện được cho hai phối màu còn lại. Bạn vẫn có thể thử từng lựa chọn hoặc chọn đại diện nếu có căn cứ cho thấy chúng được xử lý giống nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Phân tích giá trị biên",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-04-q03",
+      "lessonId": "foundation-f04-boundary-value-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Bộ chỉnh độ khuếch đại của máy ảnh gửi các mức từ 0,00 đến 1,00 theo bước 0,05. Hệ thống bật “Gain cao” với giá trị truyền từ 0,60 trở lên. Ô xem trước chỉ làm tròn giá trị hiển thị còn một chữ số thập phân. Để kiểm tra điểm đổi theo giá trị truyền, cách chọn và đọc dữ liệu nào có căn cứ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Gửi 0,55 và 0,60; kiểm dữ liệu gửi, không suy ngược từ ô xem trước."
+        },
+        {
+          "id": "b",
+          "content": "Gửi 0,50 và 0,60; dùng bước 0,10 vì ô xem trước có một chữ số sau dấu phẩy."
+        },
+        {
+          "id": "c",
+          "content": "Gửi 0,59 và 0,60; dùng bước 0,01 vì thông số truyền được viết với hai chữ số sau dấu phẩy."
+        },
+        {
+          "id": "d",
+          "content": "Gửi 0,55 và 0,60; dùng chữ số trên ô xem trước để xác nhận chính xác cả hai giá trị đã truyền."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Quy tắc xét giá trị truyền trên lưới 0,05, nên cặp đổi chỉ báo là 0,55 và 0,60. Số chữ số hiển thị không đổi lưới đầu vào: 0,50 bỏ qua 0,55, còn 0,59 không hợp lệ. Việc làm tròn bỏ bớt thông tin, nên muốn biết chính xác giá trị đã gửi cần đối chiếu dữ liệu truyền, không suy ngược từ ô xem trước.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích giá trị biên",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-04-q04",
+      "lessonId": "foundation-f04-boundary-value-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Một bảng chọn sức chứa chỉ nhận các số nguyên chẵn từ 0 đến 30. Mức 0–10 hiển thị Basic, 12–22 hiển thị Plus, 24–30 hiển thị Max. Với 2-value BVA, bộ nào ghi đúng các giá trị cần thử và kết quả mong đợi ở cả hai chỗ đổi hạng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "10 → Basic; 11 → Basic; 22 → Plus; 23 → Plus."
+        },
+        {
+          "id": "b",
+          "content": "8 → Basic; 12 → Plus; 20 → Plus; 24 → Max."
+        },
+        {
+          "id": "c",
+          "content": "10 → Basic; 12 → Plus; 22 → Plus; 24 → Max."
+        },
+        {
+          "id": "d",
+          "content": "10 → Basic; 12 → Basic; 22 → Plus; 24 → Plus."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Trên miền số chẵn, 10 kề 12 và 22 kề 24. 12 đã lên Plus, 24 đã lên Max. Các số 11 và 23 không thuộc miền; 8 và 20 thuộc miền nhưng không nằm sát hai chỗ đổi hạng. Giữ đầu mút ở hạng cũ sẽ làm sai kết quả mong đợi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích giá trị biên",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-04-q05",
+      "lessonId": "foundation-f04-boundary-value-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Bộ đếm ngược nhận số giây nguyên từ 0 đến 9. Ở 0–1 giây đồng hồ nhấp nháy, ở 2–9 giây đồng hồ hiển thị ổn định. Theo 3-value BVA, với riêng chỗ đổi giữa 1 và 2 giây, bộ nào đủ và ghi đúng kết quả mong đợi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "0, 1 → nhấp nháy; 2 → ổn định."
+        },
+        {
+          "id": "b",
+          "content": "0, 1 → nhấp nháy; 2, 3 → ổn định."
+        },
+        {
+          "id": "c",
+          "content": "1 → nhấp nháy; 2, 3 → ổn định."
+        },
+        {
+          "id": "d",
+          "content": "0 → nhấp nháy; 1, 2, 3 → ổn định."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Xét quanh 1 được 0, 1, 2; xét quanh 2 được 1, 2, 3. Gộp lại có bốn giá trị, không phải ba. Chỉ lấy một nhóm sẽ bỏ sót 0 hoặc 3. Cả 0 lẫn 1 phải nhấp nháy; chỗ đổi sang hiển thị ổn định bắt đầu ở 2.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích giá trị biên",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-04-q06",
+      "lessonId": "foundation-f04-boundary-value-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Một trang đo mức rung nhận số nguyên từ 0 đến 7. Mức 0–1 hiển thị “Êm”, đúng 2 hiển thị “Kiểm tra”, còn 3–7 hiển thị “Dừng”. Xét cả hai chỗ đổi theo 3-value BVA và gộp các giá trị trùng. Tập dữ liệu nào đủ theo tiêu chí?",
+      "options": [
+        {
+          "id": "a",
+          "content": "1; 2; 3; 4; 5."
+        },
+        {
+          "id": "b",
+          "content": "0; 1; 2; 3."
+        },
+        {
+          "id": "c",
+          "content": "1; 2; 3; 4."
+        },
+        {
+          "id": "d",
+          "content": "0; 1; 2; 3; 4."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Các giá trị biên ở hai phía các chỗ đổi là 1, 2 và 3. Xét quanh 1 được 0, 1, 2; quanh 2 được 1, 2, 3; quanh 3 được 2, 3, 4. Gộp lại là 0 đến 4, đếm 2 một lần dù thuộc cả hai cặp. Hai tập bốn điểm bỏ mất một láng giềng ngoài. Giá trị 5 không kề giá trị biên nào nên không thể thay cho 0.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích giá trị biên",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-04-q07",
+      "lessonId": "foundation-f04-boundary-value-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Thanh điều chỉnh độ đậm đi từ 0,00 đến 1,00 và chỉ cho chọn theo bước 0,25. Nếu mức **lớn hơn** 0,50, nhãn chuyển sang “Đậm”; nếu không, nhãn là “Nhạt”. Theo 2-value BVA, cặp nào kiểm đúng hai phía chỗ đổi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "0,50 → Nhạt; 0,75 → Đậm."
+        },
+        {
+          "id": "b",
+          "content": "0,25 → Nhạt; 0,50 → Đậm."
+        },
+        {
+          "id": "c",
+          "content": "0,50 → Nhạt; 0,51 → Đậm."
+        },
+        {
+          "id": "d",
+          "content": "0,50 → Đậm; 0,75 → Đậm."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Đúng 0,50 chưa lớn hơn ngưỡng nên vẫn Nhạt. Mức hợp lệ tiếp theo là 0,75 và phải Đậm. 0,25 và 0,50 cùng vùng Nhạt; 0,51 không chọn được trên lưới. Gán Đậm cho 0,50 là đổi quy tắc lớn hơn thành lớn hơn hoặc bằng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích giá trị biên",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-04-q08",
+      "lessonId": "foundation-f04-boundary-value-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Bộ chỉnh âm sắc nhận các mức nguyên 0–8; mức 0–3 hiện “Mềm”, mức 4–8 hiện “Sáng”. Nhóm đã xác định tập cần thử theo 3-value BVA ở chỗ đổi là 2, 3, 4, 5. Phiếu thiết kế đang có các mức 2, 3, 3, 5, 7; chưa chạy test nào. Báo cáo nào nêu đúng Test Coverage (phần giá trị cần thử đã có trong thiết kế) và phần còn thiếu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "4/4 theo thiết kế, không thiếu; hai lượt chọn 3 đều tính."
+        },
+        {
+          "id": "b",
+          "content": "4/4 theo thiết kế, không thiếu; mức 7 đại diện cho 4."
+        },
+        {
+          "id": "c",
+          "content": "3/4 theo thiết kế, còn thiếu mức 4."
+        },
+        {
+          "id": "d",
+          "content": "3/5 theo thiết kế, còn thiếu mức 4."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Trong tập cần thử, thiết kế có đúng ba mức khác nhau: 2, 3 và 5. Mức 3 lặp lại không tăng tử số; 7 ở trong miền nhưng ngoài tập cần thử của tiêu chí này, nên không thay cho 4. Mẫu số là bốn mức cần thử, không phải năm mục được ghi trên phiếu. Đây chưa phải bao phủ đo được khi chạy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích giá trị biên",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-04-q09",
+      "lessonId": "foundation-f04-boundary-value-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Một màn hình nhận số bản lưu nguyên từ 4 đến 15. Yêu cầu là hiện “Cho lưu” từ 9 bản trở lên, thấp hơn thì hiện “Chưa đủ”. Bạn nghi phần mềm chỉ hiện “Cho lưu” từ 10 bản trở lên. Chưa chạy thử. Test Case nào có thể phân biệt yêu cầu với giả thuyết sai đó?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nhập 8; yêu cầu mong đợi “Cho lưu”, giả thuyết cho “Chưa đủ”."
+        },
+        {
+          "id": "b",
+          "content": "Nhập 9; yêu cầu mong đợi “Cho lưu”, giả thuyết cho “Chưa đủ”."
+        },
+        {
+          "id": "c",
+          "content": "Nhập 10; yêu cầu mong đợi “Cho lưu”, giả thuyết cho “Chưa đủ”."
+        },
+        {
+          "id": "d",
+          "content": "Nhập 9,5; yêu cầu mong đợi “Cho lưu”, giả thuyết cho “Chưa đủ”."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Số 9 nằm đúng phần bị mất nếu ngưỡng tăng một đơn vị. Hai cách xử lý cho kết quả trái nhau tại đó. Ở 8, cả hai đều cho “Chưa đủ”; ở 10, cả hai đều cho “Cho lưu”. Giá trị 9,5 không thuộc miền số nguyên. Đây là cách chọn dữ liệu và kết quả mong đợi để kiểm giả thuyết, chưa phải lỗi đã quan sát.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích giá trị biên",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-04-q10",
+      "lessonId": "foundation-f04-boundary-value-analysis",
+      "type": "SINGLE_CHOICE",
+      "content": "Chỉ báo tín hiệu nhận các mức chẵn từ 0 đến 20, hiển thị “Đạt” từ 12 trở lên và “Thấp” nếu nhỏ hơn 12. Thiết kế hiện có 8, 10 và 12. Nhóm chỉ xét chỗ đổi này và chưa chạy test. Nên ghi kết luận nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "2-value đã đủ theo thiết kế; 3-value còn thiếu 14."
+        },
+        {
+          "id": "b",
+          "content": "2-value còn thiếu 14 theo thiết kế; 3-value đã đủ với ba giá trị đang có."
+        },
+        {
+          "id": "c",
+          "content": "Cả hai cách đã đủ theo thiết kế vì có dữ liệu ở hai phía chỗ đổi."
+        },
+        {
+          "id": "d",
+          "content": "Cả hai cách đều chưa thể đánh giá ngay cả về thiết kế vì chưa có lượt chạy."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "2-value cần cặp 10 và 12, đã có. 3-value cần các điểm quanh cả 10 lẫn 12: 8, 10, 12, 14. Có dữ liệu ở hai phía không có nghĩa đã đủ cho 3-value, và tên gọi không ấn định đúng ba số cho cả cặp. Kết luận chỉ về dữ liệu đã chọn, không phải độ bao phủ thực tế.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích giá trị biên",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f04-04-q11",
+      "lessonId": "foundation-f04-boundary-value-analysis",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Một bảng hiệu nhận mức sáng nguyên từ 0 đến 4. Nhập 0 thì đèn tắt; nhập 1–4 thì đèn bật. Không xét dữ liệu ngoài miền. Khi lập Test Case theo 3-value BVA cho chỗ đổi 0/1, chọn tất cả nhận định đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thử 2, mong đợi đèn bật; 2 đứng ngay sau giá trị biên 1."
+        },
+        {
+          "id": "b",
+          "content": "Thử −1, mong đợi đèn tắt; −1 đứng ngay trước giá trị biên 0."
+        },
+        {
+          "id": "c",
+          "content": "Thử 0, mong đợi đèn tắt; 0 là một trong hai giá trị biên."
+        },
+        {
+          "id": "d",
+          "content": "Thử 3, mong đợi đèn bật; 3 là điểm đứng ngay sau giá trị biên 1."
+        },
+        {
+          "id": "e",
+          "content": "Thử 1, mong đợi đèn bật; 1 là giá trị đầu tiên ở vùng đèn bật."
+        }
+      ],
+      "correctAnswers": ["a", "c", "e"],
+      "explanation": "Quanh 0 chỉ có 0 và 1 trong miền. Quanh 1 có 0, 1 và 2. Gộp hai nhóm được 0, 1, 2 với các kết quả tắt, bật, bật. −1 ở ngoài phạm vi, còn 3 thuộc miền nhưng không kề 0 hoặc 1; đèn bật ở 3 không làm nó trở thành mục bắt buộc của tiêu chí này.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Phân tích giá trị biên",
+          "url": "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL Syllabus v4.0.1, §4.2.2: Boundary Value Analysis",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
