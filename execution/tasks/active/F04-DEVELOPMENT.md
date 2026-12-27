@@ -180,9 +180,9 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
   "mode": "lesson",
   "source": "486b61e07b4afe219d3094dc805c829cb6cbdd49e7062142e31c7a915cc7f521",
   "summary": "851880bd04777036b0d277b04637645e454581f82ade0c53cbe31bc3244ea5b9",
-  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
-  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "candidate": "8e3cef9ecfcd1fd2954669602490aef631cb16a7",
+  "product": "1db14a366f26667a37c8ee2306bdc2df16fbfc239cd157b539452db234cb09f3",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52043462843/artifacts/17950260049",
   "rendered": {
     "/learn/foundation/test-analysis-design-fundamentals/test-analysis/": "dd553d8a33f255cfaef76abde54575c876fe12ded8f1279590e1138f96359332",
     "/en/learn/foundation/test-analysis-design-fundamentals/test-analysis/": "dd553d8a33f255cfaef76abde54575c876fe12ded8f1279590e1138f96359332"
@@ -225,14 +225,14 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
     "CP-09": {
       "result": "PASS",
       "reviewer": "/root/f04_ci_split_ar07",
-      "observation": "Actual 486d official two locales×desktop/mobile and narrow preview PASS; current exact source/render rebind prior independent ScenarioChoice 6 live/6 opened native states, actual figures and native local matrix, no outer overflow. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+      "observation": "Prior independently accepted CP09 scope: Actual 486d official two locales×desktop/mobile and narrow preview PASS; current exact source/render rebind prior independent ScenarioChoice 6 live/6 opened native states, actual figures and native local matrix, no outer overflow. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density. Current actual 8e3c official artifact 17950260049 independently downloaded, bound exact tested merge/product and all evidence bytes; source/Summary and both rendered route digests unchanged from 5608, all prior scoped observations applicable; actual desktop light 1440/mobile dark 390 in both shells and narrow 320 PASS, no density or new technical issue."
     }
   },
   "pdf": {
     "result": "PASS",
-    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "observation": "Current 8e3c authenticated actual PDF 3 A4 pages; exact current raw byte SHA verified, canonical Summary/resource unchanged. Current every extracted-page text hash and actual 1x rendered RGB pixel hash identical to independently personally reviewed 5608 official artifact; earlier detailed visual outcome retained.",
     "pages": 3,
-    "sha256": "b286c76470ad895c818fae7955616c0ecec2ae0f945d68dfdf37ba9255a54c61"
+    "sha256": "63b6bc5d4fef2edcfdd48e47ab53b406f76f5146b208682a9f1531e7c37cb9bb"
   }
 }
 ```
@@ -243,9 +243,9 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
   "mode": "lesson",
   "source": "08e6e6eb7419abe90e407fc36f754790f84659ab61f7ce08a86b564443c59813",
   "summary": "9c3cfa5ee1c7854e67b7a21b50649ea0d470a544086056d542243d4daf2fffd8",
-  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
-  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "candidate": "8e3cef9ecfcd1fd2954669602490aef631cb16a7",
+  "product": "1db14a366f26667a37c8ee2306bdc2df16fbfc239cd157b539452db234cb09f3",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52043462843/artifacts/17950260049",
   "rendered": {
     "/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/": "60e6ba5bc2dd20f8190b6b44d1c9d59723d7910ebaef7ccf3482fad105e6d133",
     "/en/learn/foundation/test-analysis-design-fundamentals/test-design-test-cases/": "60e6ba5bc2dd20f8190b6b44d1c9d59723d7910ebaef7ccf3482fad105e6d133"
@@ -288,14 +288,14 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
     "CP-09": {
       "result": "PASS",
       "reviewer": "/root/f04_ci_split_ar07",
-      "observation": "Actual official regular/narrow both locales PASS; exact unchanged render and prior 10 live, two true noJS paper/7 opened disclosures; local native table readable, current header snapshots checked. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+      "observation": "Prior independently accepted CP09 scope: Actual official regular/narrow both locales PASS; exact unchanged render and prior 10 live, two true noJS paper/7 opened disclosures; local native table readable, current header snapshots checked. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density. Current actual 8e3c official artifact 17950260049 independently downloaded, bound exact tested merge/product and all evidence bytes; source/Summary and both rendered route digests unchanged from 5608, all prior scoped observations applicable; actual desktop light 1440/mobile dark 390 in both shells and narrow 320 PASS, no density or new technical issue."
     }
   },
   "pdf": {
     "result": "PASS",
-    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "observation": "Current 8e3c authenticated actual PDF 3 A4 pages; exact current raw byte SHA verified, canonical Summary/resource unchanged. Current every extracted-page text hash and actual 1x rendered RGB pixel hash identical to independently personally reviewed 5608 official artifact; earlier detailed visual outcome retained.",
     "pages": 3,
-    "sha256": "16e5733d3c83a2a7f40b25ab2989b61c346d0b29445883688b7d174133a5458a"
+    "sha256": "4ab8acea3771c559b81955d9e4ea21f05db38582ebe122ede53025ce23be9d0e"
   }
 }
 ```
@@ -306,9 +306,9 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
   "mode": "lesson",
   "source": "b5792d782a130fed9de59f20d578f97ae73a37b846e98dbc99a879997c4065b3",
   "summary": "5d385354585ee50e72e9b55250af1b2d7ee2ca266806c1b4b17690864d1e37c0",
-  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
-  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "candidate": "8e3cef9ecfcd1fd2954669602490aef631cb16a7",
+  "product": "1db14a366f26667a37c8ee2306bdc2df16fbfc239cd157b539452db234cb09f3",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52043462843/artifacts/17950260049",
   "rendered": {
     "/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/": "64089397ab2f51b90f50ad899835ddcb27ec826053636db4b7d834ef104951b2",
     "/en/learn/foundation/test-analysis-design-fundamentals/equivalence-partitioning/": "64089397ab2f51b90f50ad899835ddcb27ec826053636db4b7d834ef104951b2"
@@ -351,14 +351,14 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
     "CP-09": {
       "result": "PASS",
       "reviewer": "/root/f04_ci_split_ar07",
-      "observation": "Actual official both locale desktop/mobile and 320 EP/Each Choice proof PASS with verified native capture bytes; current render identical independent scoped 4 live/3 paper/5 disclosures and selected asset/currentSrc proof. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+      "observation": "Prior independently accepted CP09 scope: Actual official both locale desktop/mobile and 320 EP/Each Choice proof PASS with verified native capture bytes; current render identical independent scoped 4 live/3 paper/5 disclosures and selected asset/currentSrc proof. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density. Current actual 8e3c official artifact 17950260049 independently downloaded, bound exact tested merge/product and all evidence bytes; source/Summary and both rendered route digests unchanged from 5608, all prior scoped observations applicable; actual desktop light 1440/mobile dark 390 in both shells and narrow 320 PASS, no density or new technical issue."
     }
   },
   "pdf": {
     "result": "PASS",
-    "observation": "Current exact downloaded 2 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "observation": "Current 8e3c authenticated actual PDF 2 A4 pages; exact current raw byte SHA verified, canonical Summary/resource unchanged. Current every extracted-page text hash and actual 1x rendered RGB pixel hash identical to independently personally reviewed 5608 official artifact; earlier detailed visual outcome retained.",
     "pages": 2,
-    "sha256": "2c64d2e69370f5697d0cd29408f4a6ebb7a6a618c7a3d1ea0ffeca339a7b8340"
+    "sha256": "897ea5f89880a3f7a990f4b450173d5e5bf33a26bd54ad4eafb538cfc5e6b207"
   }
 }
 ```
@@ -369,9 +369,9 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
   "mode": "lesson",
   "source": "031e5e96d6a93079ef9580423d9063e7fb03a2850c9f1d7df5b834094cc6ef94",
   "summary": "a76a22a3c317064e5f0a5c350134b468b4d71296016cf1cbe36963edbcee71c5",
-  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
-  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "candidate": "8e3cef9ecfcd1fd2954669602490aef631cb16a7",
+  "product": "1db14a366f26667a37c8ee2306bdc2df16fbfc239cd157b539452db234cb09f3",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52043462843/artifacts/17950260049",
   "rendered": {
     "/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/": "f1e6e5cbb3326377a5d9f99e9e3fcfaa9daa96eeba6a1985bd6cb76ad7a4530d",
     "/en/learn/foundation/test-analysis-design-fundamentals/boundary-value-analysis/": "f1e6e5cbb3326377a5d9f99e9e3fcfaa9daa96eeba6a1985bd6cb76ad7a4530d"
@@ -414,14 +414,14 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
     "CP-09": {
       "result": "PASS",
       "reviewer": "/root/f04_ci_split_ar07",
-      "observation": "Actual official both locale desktop/mobile/320 family proof PASS with exact capture bytes; prior unchanged independently verified 15/15 fractional width and 84/84 visible coverage ratio checkpoints, no material regression. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+      "observation": "Prior independently accepted CP09 scope: Actual official both locale desktop/mobile/320 family proof PASS with exact capture bytes; prior unchanged independently verified 15/15 fractional width and 84/84 visible coverage ratio checkpoints, no material regression. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density. Current actual 8e3c official artifact 17950260049 independently downloaded, bound exact tested merge/product and all evidence bytes; source/Summary and both rendered route digests unchanged from 5608, all prior scoped observations applicable; actual desktop light 1440/mobile dark 390 in both shells and narrow 320 PASS, no density or new technical issue."
     }
   },
   "pdf": {
     "result": "PASS",
-    "observation": "Current exact downloaded 2 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "observation": "Current 8e3c authenticated actual PDF 2 A4 pages; exact current raw byte SHA verified, canonical Summary/resource unchanged. Current every extracted-page text hash and actual 1x rendered RGB pixel hash identical to independently personally reviewed 5608 official artifact; earlier detailed visual outcome retained.",
     "pages": 2,
-    "sha256": "8bee540edaa6b8cb8bccae63852d1bd2dd51c44bba0e08701cb0f7124cffc42d"
+    "sha256": "a11e98a25abdf182b9cd1004e327d6587449892ecd4faeebe1c9b80b728888d2"
   }
 }
 ```
@@ -432,9 +432,9 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
   "mode": "lesson",
   "source": "ee205b2ac2e0044d615f7f7b107004a3ab1be380b452edeb1d6af5fc9c116138",
   "summary": "f96a27e81417478b652e4dce7ca0b7c1cc616ccd1a60322089e80b61e6825219",
-  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
-  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "candidate": "8e3cef9ecfcd1fd2954669602490aef631cb16a7",
+  "product": "1db14a366f26667a37c8ee2306bdc2df16fbfc239cd157b539452db234cb09f3",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52043462843/artifacts/17950260049",
   "rendered": {
     "/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/": "b08161b8fffa36c48d19c285ce378ce6a43e48eda28bc31746d916537166ae65",
     "/en/learn/foundation/test-analysis-design-fundamentals/decision-table-testing/": "b08161b8fffa36c48d19c285ce378ce6a43e48eda28bc31746d916537166ae65"
@@ -477,14 +477,14 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
     "CP-09": {
       "result": "PASS",
       "reviewer": "/root/f04_ci_split_ar07",
-      "observation": "Actual official both locales desktop/mobile/320 family proof and capture bytes PASS; prior exact final native 17 live/6 paper per route, 1176 words zero splits and 46 ArrowRight. I inspected official 390px C right commit (whole-word column headers) and noJS full paper/X glyph feedback. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+      "observation": "Prior independently accepted CP09 scope: Actual official both locales desktop/mobile/320 family proof and capture bytes PASS; prior exact final native 17 live/6 paper per route, 1176 words zero splits and 46 ArrowRight. I inspected official 390px C right commit (whole-word column headers) and noJS full paper/X glyph feedback. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density. Current actual 8e3c official artifact 17950260049 independently downloaded, bound exact tested merge/product and all evidence bytes; source/Summary and both rendered route digests unchanged from 5608, all prior scoped observations applicable; actual desktop light 1440/mobile dark 390 in both shells and narrow 320 PASS, no density or new technical issue."
     }
   },
   "pdf": {
     "result": "PASS",
-    "observation": "Current exact downloaded 4 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect. Short fourth continuation and references retained nonblocking.",
+    "observation": "Current 8e3c authenticated actual PDF 4 A4 pages; exact current raw byte SHA verified, canonical Summary/resource unchanged. Current every extracted-page text hash and actual 1x rendered RGB pixel hash identical to independently personally reviewed 5608 official artifact; earlier detailed visual outcome retained. Previously reviewed short continuation remains nonmaterial.",
     "pages": 4,
-    "sha256": "e89c34c9b78ebb335d92f0e4c6523f022261c0b52cc44a750c3783455be726c7"
+    "sha256": "519df41a752b6ac6e683dc5ae834f61b11349e26c00e9aa30750d919c00f8921"
   }
 }
 ```
@@ -495,9 +495,9 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
   "mode": "lesson",
   "source": "7e4d49027e4570719b35ba1919d1a7bbcf09de0c41380b076c7e3b79d754fa98",
   "summary": "9479bcee976898f67a7a23992f56fe3654aff1c980e9863b63f6e5d3ce393a32",
-  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
-  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "candidate": "8e3cef9ecfcd1fd2954669602490aef631cb16a7",
+  "product": "1db14a366f26667a37c8ee2306bdc2df16fbfc239cd157b539452db234cb09f3",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52043462843/artifacts/17950260049",
   "rendered": {
     "/learn/foundation/test-analysis-design-fundamentals/state-transition-testing/": "3cadb8c5f58ef56d61624efa4e43f58b739a461f9ff6a4164723de88f191f242",
     "/en/learn/foundation/test-analysis-design-fundamentals/state-transition-testing/": "3cadb8c5f58ef56d61624efa4e43f58b739a461f9ff6a4164723de88f191f242"
@@ -540,14 +540,14 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
     "CP-09": {
       "result": "PASS",
       "reviewer": "/root/f04_ci_split_ar07",
-      "observation": "Actual official both locales desktop/mobile/320 B03 family proof PASS; prior exact final actual 12 canonical JS/noJS routes, 360 words no fragmentation and 97 keyboard moves. I personally checked official rejected feedback and noJS journal with intact Bước header; prior asset/overlay cold/stale proof unchanged. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+      "observation": "Prior independently accepted CP09 scope: Actual official both locales desktop/mobile/320 B03 family proof PASS; prior exact final actual 12 canonical JS/noJS routes, 360 words no fragmentation and 97 keyboard moves. I personally checked official rejected feedback and noJS journal with intact Bước header; prior asset/overlay cold/stale proof unchanged. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density. Current actual 8e3c official artifact 17950260049 independently downloaded, bound exact tested merge/product and all evidence bytes; source/Summary and both rendered route digests unchanged from 5608, all prior scoped observations applicable; actual desktop light 1440/mobile dark 390 in both shells and narrow 320 PASS, no density or new technical issue."
     }
   },
   "pdf": {
     "result": "PASS",
-    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "observation": "Current 8e3c authenticated actual PDF 3 A4 pages; exact current raw byte SHA verified, canonical Summary/resource unchanged. Current every extracted-page text hash and actual 1x rendered RGB pixel hash identical to independently personally reviewed 5608 official artifact; earlier detailed visual outcome retained.",
     "pages": 3,
-    "sha256": "e6328e705f926e6eefee2d1a196f39994baef2b277e4d5337840c9d0c6cee809"
+    "sha256": "eb08b71d9fe8d74887d0a5de46cf9c3de9b69dc0aab71e298de784d409e8eb30"
   }
 }
 ```
@@ -558,9 +558,9 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
   "mode": "lesson",
   "source": "5ae21493b17c220463b5413edaaec9b9336553a182ba9e12fd8b09017980ee0d",
   "summary": "3759b102e3d905240a9765588db4e2db33935c601f1b0cf1e79173eac726e0b2",
-  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
-  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "candidate": "8e3cef9ecfcd1fd2954669602490aef631cb16a7",
+  "product": "1db14a366f26667a37c8ee2306bdc2df16fbfc239cd157b539452db234cb09f3",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52043462843/artifacts/17950260049",
   "rendered": {
     "/learn/foundation/test-analysis-design-fundamentals/white-box-test-techniques/": "9b305401b88bd9b800f53250a35311d3c2882304cceee5087ed0629995561b29",
     "/en/learn/foundation/test-analysis-design-fundamentals/white-box-test-techniques/": "9b305401b88bd9b800f53250a35311d3c2882304cceee5087ed0629995561b29"
@@ -603,14 +603,14 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
     "CP-09": {
       "result": "PASS",
       "reviewer": "/root/f04_ci_split_ar07",
-      "observation": "Actual official both locales desktop/mobile/320/768/1024 CFG family proofs and bytes PASS; exact prior 40 measured cases and 20 native table contexts/1920 words/222 keyboard moves remain applicable; current headers inspected. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+      "observation": "Prior independently accepted CP09 scope: Actual official both locales desktop/mobile/320/768/1024 CFG family proofs and bytes PASS; exact prior 40 measured cases and 20 native table contexts/1920 words/222 keyboard moves remain applicable; current headers inspected. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density. Current actual 8e3c official artifact 17950260049 independently downloaded, bound exact tested merge/product and all evidence bytes; source/Summary and both rendered route digests unchanged from 5608, all prior scoped observations applicable; actual desktop light 1440/mobile dark 390 in both shells and narrow 320 PASS, no density or new technical issue."
     }
   },
   "pdf": {
     "result": "PASS",
-    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "observation": "Current 8e3c authenticated actual PDF 3 A4 pages; exact current raw byte SHA verified, canonical Summary/resource unchanged. Current every extracted-page text hash and actual 1x rendered RGB pixel hash identical to independently personally reviewed 5608 official artifact; earlier detailed visual outcome retained.",
     "pages": 3,
-    "sha256": "437a8839e7c73774e2245faac1d20476483c7e786f532b22c83fe7567ecc26c7"
+    "sha256": "48cf8b1c776ac4e9bcd4c17e6260b5c429316a46de9ef834755ba21567df7f44"
   }
 }
 ```
@@ -621,9 +621,9 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
   "mode": "lesson",
   "source": "e8d4279545451d228ae9bcc75bdeb888b7b79e8b7786e39c52b9ad3a0ef715ad",
   "summary": "7c5e8493dcf6e4720ac21afdb1d63616f38b081e716c07d183d8460634fde713",
-  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
-  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "candidate": "8e3cef9ecfcd1fd2954669602490aef631cb16a7",
+  "product": "1db14a366f26667a37c8ee2306bdc2df16fbfc239cd157b539452db234cb09f3",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52043462843/artifacts/17950260049",
   "rendered": {
     "/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/": "09ddd1840f4783e9d4c491fd88877319155628cb448736e0a996ea6077031997",
     "/en/learn/foundation/test-analysis-design-fundamentals/experience-based-testing/": "09ddd1840f4783e9d4c491fd88877319155628cb448736e0a996ea6077031997"
@@ -666,14 +666,14 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
     "CP-09": {
       "result": "PASS",
       "reviewer": "/root/f04_ci_split_ar07",
-      "observation": "Actual official all required both locale widths PASS; exact render equals prior real 2 live/1 paper/3 disclosures and selected figure, no unresolved density or visual material; current PDF p3 sparse references retained P3. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+      "observation": "Prior independently accepted CP09 scope: Actual official all required both locale widths PASS; exact render equals prior real 2 live/1 paper/3 disclosures and selected figure, no unresolved density or visual material; current PDF p3 sparse references retained P3. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density. Current actual 8e3c official artifact 17950260049 independently downloaded, bound exact tested merge/product and all evidence bytes; source/Summary and both rendered route digests unchanged from 5608, all prior scoped observations applicable; actual desktop light 1440/mobile dark 390 in both shells and narrow 320 PASS, no density or new technical issue."
     }
   },
   "pdf": {
     "result": "PASS",
-    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect. Sparse reference-only third page previously accepted P3.",
+    "observation": "Current 8e3c authenticated actual PDF 3 A4 pages; exact current raw byte SHA verified, canonical Summary/resource unchanged. Current every extracted-page text hash and actual 1x rendered RGB pixel hash identical to independently personally reviewed 5608 official artifact; earlier detailed visual outcome retained. Previously reviewed sparse references-only continuation remains nonmaterial.",
     "pages": 3,
-    "sha256": "e08601a89c0b92267a0768cba7c7519175063b09f6098ad384143489284728b8"
+    "sha256": "6859255abf52fc65667ed019ef2b1b955ebf907fe0058c18c5fe6c1b38a12083"
   }
 }
 ```
@@ -684,9 +684,9 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
   "mode": "lesson",
   "source": "83970f5cfe102f1814a9bf84934b345331101973906a955a321243260618d49f",
   "summary": "8dd0bca603844af98ca9db5ed7470538f578c708e5e919847a8837e11f72db0f",
-  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
-  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "candidate": "8e3cef9ecfcd1fd2954669602490aef631cb16a7",
+  "product": "1db14a366f26667a37c8ee2306bdc2df16fbfc239cd157b539452db234cb09f3",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52043462843/artifacts/17950260049",
   "rendered": {
     "/learn/foundation/test-analysis-design-fundamentals/collaborative-test-design/": "46317009d7341721a193a51a4906c4c7cd01ba1bda9d3bb50931beab4d4e2526",
     "/en/learn/foundation/test-analysis-design-fundamentals/collaborative-test-design/": "46317009d7341721a193a51a4906c4c7cd01ba1bda9d3bb50931beab4d4e2526"
@@ -729,14 +729,14 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
     "CP-09": {
       "result": "PASS",
       "reviewer": "/root/f04_ci_split_ar07",
-      "observation": "Actual official both locales regular and narrow preview PASS, source/render exact corrected R1; prior independently inspected 320/1440 explicit nonmember 499k/30k→500k/0 and all six responsive witnesses apply, actual current headings/PDF and captured interaction files verified. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+      "observation": "Prior independently accepted CP09 scope: Actual official both locales regular and narrow preview PASS, source/render exact corrected R1; prior independently inspected 320/1440 explicit nonmember 499k/30k→500k/0 and all six responsive witnesses apply, actual current headings/PDF and captured interaction files verified. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density. Current actual 8e3c official artifact 17950260049 independently downloaded, bound exact tested merge/product and all evidence bytes; source/Summary and both rendered route digests unchanged from 5608, all prior scoped observations applicable; actual desktop light 1440/mobile dark 390 in both shells and narrow 320 PASS, no density or new technical issue."
     }
   },
   "pdf": {
     "result": "PASS",
-    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "observation": "Current 8e3c authenticated actual PDF 3 A4 pages; exact current raw byte SHA verified, canonical Summary/resource unchanged. Current every extracted-page text hash and actual 1x rendered RGB pixel hash identical to independently personally reviewed 5608 official artifact; earlier detailed visual outcome retained.",
     "pages": 3,
-    "sha256": "16f387bae76d2349405b564446adb99ac7cf22f7e4afc5ae7c0870bcc9e0b04b"
+    "sha256": "1c4fe8d8d91f14265faa5a8fe6d0df294057ad807e58f8e3b80453ea34f80ff4"
   }
 }
 ```
@@ -745,14 +745,14 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
 {
   "unit": "foundation-f04-acceptance-test-driven-development:vi",
   "mode": "lesson",
-  "source": "4d0c9ef42d7486f7df5594d98c7fb71e5dda7035a6ed4139403ab3cd54ea1b4a",
+  "source": "56eaec91f07b82df56f2691cbcbec49b86304fed916f39c526cbf827d8e68548",
   "summary": "4c2af7294a2629d0f00fc897bde2cc10508477dd05e52eeca568512a6adb737b",
-  "candidate": "486dd657923daeef31c24964608a3cde5ebc41e2",
-  "product": "1cdf3c390c76fd07de5e9449a72ceec4b3c919bfbf502f8722b37148887038d8",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52036490535/artifacts/17946133377",
+  "candidate": "8e3cef9ecfcd1fd2954669602490aef631cb16a7",
+  "product": "1db14a366f26667a37c8ee2306bdc2df16fbfc239cd157b539452db234cb09f3",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52043462843/artifacts/17950260049",
   "rendered": {
-    "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/": "d5df822d0fd041dd4c25ed1770fd32a764dd96a088e9c403fdfa5311133be844",
-    "/en/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/": "d5df822d0fd041dd4c25ed1770fd32a764dd96a088e9c403fdfa5311133be844"
+    "/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/": "d91b6237f70944d4a70340c61d412f1ca45856c9340a341fa73be367b8e4770f",
+    "/en/learn/foundation/test-analysis-design-fundamentals/acceptance-test-driven-development/": "d91b6237f70944d4a70340c61d412f1ca45856c9340a341fa73be367b8e4770f"
   },
   "producers": [
     "F04-AR02-03",
@@ -761,45 +761,50 @@ AR-05 `/root/f04_ci_split_ar05` implemented approved bounded workflow partition 
     "F04-AR05-SHARED",
     "F04-AR01-04",
     "F04-AR05-07C",
-    "/root/f04_ci_split_ar05"
+    "/root/f04_ci_split_ar05",
+    "/root/f04_pp01_ar01",
+    "/root/f04_pp02_ar02",
+    "/root/f04_inline_cp04_ar03",
+    "/root/f04_inline_cp05_ar04",
+    "/root/f04_inline_cp07_ar05"
   ],
   "reviews": {
     "CP-03": {
       "result": "PASS",
-      "reviewer": "F04-AR06-06",
-      "observation": "Independent storyboard 99: K3 draft timing case before C4 worked Reveal/trace, both timing markers and inclusive <=2000ms, fee and timing separate."
+      "reviewer": "/root/f04_pp_ar06",
+      "observation": "Earlier original ATDD independent F04-AR06-06: Independent storyboard 99: K3 draft timing case before C4 worked Reveal/trace, both timing markers and inclusive <=2000ms, fee and timing separate. Affected inline CP03A/B independent PASS99.35, locked answer-hidden expert 12/12 before reveal; finite grid, full four feasible rules, approval priority, missing R2 and planned scope, unknown expiration separate. Exact reviewed append receipt SHA256 64652a4e28e9a05037d0be0fabcea8020debeaeaba7619073d435bc69584eb92; actual exact original prefix and host integrity reconfirmed."
     },
     "CP-04": {
       "result": "PASS",
-      "reviewer": "F04-AR06-09",
-      "observation": "Independent R1 99.20: closed C2/C4/C5 answers, actual behavior vs static caption, reset/clock and three denominator sections, 26/26 C R1; later print/density independently corrected."
+      "reviewer": "/root/f04_pp_ar06",
+      "observation": "Earlier original ATDD independent F04-AR06-09: Independent R1 99.20: closed C2/C4/C5 answers, actual behavior vs static caption, reset/clock and three denominator sections, 26/26 C R1; later print/density independently corrected. Affected independent semantic authoring PASS99.6, distinct visible attempt and after-own-work comparison, exact NT-01/02, EP/BVA and full-rule gaps, complete Expected/Actual Not Run case; prior Summary unchanged. Actual receipt SHA256 24c55069c9c54c5040c00de2e7cfc4011a1b4a2187e51f0fcf6f146ee8ac41dc and exact append preserved."
     },
     "CP-05": {
       "result": "PASS",
-      "reviewer": "F04-AR06-12",
-      "observation": "Independent 99.15: C-group six original assets checked exact hashes and alternative sizes, four ScenarioChoice blocks/six steps/18 reasons and 9 outcome mappings."
+      "reviewer": "/root/f04_pp_ar06",
+      "observation": "Earlier original ATDD independent F04-AR06-12: Independent 99.15: C-group six original assets checked exact hashes and alternative sizes, four ScenarioChoice blocks/six steps/18 reasons and 9 outcome mappings. Affected exact presentation learning-fit PASS99.55, progressive own-work sections, two native semantic tables, one initially closed native disclosure, no unnecessary widgets or new visual/engine. Actual receipt SHA256 ce3fc47d3b7c9157f928008ae49b25a0dba96dc9fdbd089da13aca30688ca70f; exact append 12,033 bytes SHA e0e471bb6c13fc24baca2592bf8b2c7779cbd5fd48eda68415d53c55590e7b3c."
     },
     "CP-06": {
       "result": "PASS",
-      "reviewer": "F04-AR07-03",
-      "observation": "Independent C corrected print R1/R3: seven lost arrows removed, exact timing and 354-word diagnostic cleared, preserved representations/actions and three A4 pages; shared CP06 R2 accepted."
+      "reviewer": "/root/f04_inline_cp06_ar07",
+      "observation": "Earlier original ATDD independent F04-AR07-03: Independent C corrected print R1/R3: seven lost arrows removed, exact timing and 354-word diagnostic cleared, preserved representations/actions and three A4 pages; shared CP06 R2 accepted. Affected independent exact CP06 feasibility PASS (24/24 Chromium contexts, original + new native interactions, no-JS/320/keyboard/tap, actual three A4 pages) receipt SHA256 18bcc8f6018871084d4d6453fda795005d2d7a637243378060607f2d0f3dd61f. Independent integrated CP07 exact product PASS, local actual 4/4 full views and 20/20 interactions, 4/4 additional narrow JS/no-JS, same host and whole HTML bytes, receipt SHA256 c5d0f1ec030a23969b9c9cf114ad24e858ef4ab33fec0b91f7ebb49631fc7126."
     },
     "CP-08": {
       "result": "PASS",
-      "reviewer": "/root/f04_cp08_lock_c",
-      "observation": "99.45 expert-only: all 3 locked outcomes incl K3 timing, authorized perspectives/test-first not automation, actual C1–C4 design and inclusive 2,000ms start/end, before/after scoped matrix. Fresh-context learner NOT_VERIFIED, contaminated raw discarded; answer comparison NOT_RUN, no empirical novice PASS."
+      "reviewer": "/root/f04_pp_ar06",
+      "observation": "Earlier original ATDD independent /root/f04_cp08_lock_c: 99.45 expert-only: all 3 locked outcomes incl K3 timing, authorized perspectives/test-first not automation, actual C1–C4 design and inclusive 2,000ms start/end, before/after scoped matrix. Fresh-context learner NOT_VERIFIED, contaminated raw discarded; answer comparison NOT_RUN, no empirical novice PASS. Separate affected Workshop expert PASS99.75 and actual noncontaminated observed Fresh-context Learner answer comparison 5/5 supported (not strict isolation or empirical novice claim; no observed lookup/contamination). Actual independent locked/raw receipt SHA256 c49c8dd580b4259e434bb20263f38cb8f2db3d47be47945a9bbf7da44ec36014. Prior original ATDD learner NOT_VERIFIED and answer comparison NOT_RUN remains unchanged; only new Workshop comparison achieved."
     },
     "CP-09": {
       "result": "PASS",
       "reviewer": "/root/f04_ci_split_ar07",
-      "observation": "Actual official both locales regular and narrow preview PASS; unchanged exact prior 6 live/1 noJS/6 opened actual C4/feedback and lifecycle asset proof, no unresolved material, current actual header/PDF reviewed. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density."
+      "observation": "Prior independently accepted CP09 scope: Actual official both locales regular and narrow preview PASS; unchanged exact prior 6 live/1 noJS/6 opened actual C4/feedback and lifecycle asset proof, no unresolved material, current actual header/PDF reviewed. Exact 486d/17946133377 official source, Summary and both rendered routes match prior separately accepted scopes; 0 unresolved density. Current actual 8e3c official artifact 17950260049 independently downloaded, bound exact tested merge/product and all evidence bytes; source/Summary and both rendered route digests verified; old 28,783-byte ATDD host exact prefix, prior four interactions/six representations unchanged; actual desktop light 1440/mobile dark 390 in both shells and narrow 320 PASS, no density or new technical issue. Personally inspected actual official VI 1440 and 390 and EN-fallback opened native states, plus full actual VI390 default own-work groups; reveal closed initially, all 3 EP/4 rule rows fully visible with readable wrapping, complete missing-case Expected/Actual Not Run, planned 75→100% explicitly not execution, no clipping/overlap. Actual four reveal clips hash-verified; supplemental separate CP07 320 JS/no-JS actual no overflow; actual current 3 PDF page pixels and text exact prior. No unresolved material visual finding."
     }
   },
   "pdf": {
     "result": "PASS",
-    "observation": "Current exact downloaded 3 A4 pages, PDF byte SHA verified, same Summary/resource identity and matching prior detailed independent page review. Current all-page rasters inspected: titled content/table layout, footers, nonempty text; no new material defect.",
+    "observation": "Current 8e3c authenticated actual PDF 3 A4 pages; exact current raw byte SHA verified, canonical Summary/resource unchanged. Current every extracted-page text hash and actual 1x rendered RGB pixel hash identical to independently personally reviewed 5608 official artifact; earlier detailed visual outcome retained. Standalone ATDD Summary remains intact; additional Workshop is optional applied practice without new essential theory, separate actual affected expert reviewed current actual local PDF.",
     "pages": 3,
-    "sha256": "2afa8353ec89c603c1dc5733e61250b9e32105bf3291e9df44f736703d53093e"
+    "sha256": "85f9872cd37945817c1ace71cf2e25d6559404a9d9e542e061d1178c30352599"
   }
 }
 ```
@@ -817,3 +822,32 @@ QP01 producer `/root/f04_qp01_ar01` brief SHA256 516c163553cc35951d533f7308ee7b6
 QP01 and QP02 independent stage PASS (QP02 R1 independent SHA256 8fe80895f3441379832c2be1f2707f7b002d418aeb4a52b786a7b03e676114f0). 105 Draft v1 authored questions, 10 lesson bank files and 11 designated configs (five per lesson, ten for module; not an artificial quota). Actual separate AR03 authors A/B/C/D and config-only, independent AR06 A/B/C/D answer-hidden R0 locks before reveal (all105 intended keys matched but material flags corrected); exact R0 prepared source `3fd6edc6cf74528d97a114a1c0fd4bd5eb31539e` tree `6e9ec18ac71a224f0be9f215e18d936e8d1fc04f`. R1 scoped 16 affected items in five files only: A seven state/display, cross-item cue, missing pairs, exact transition; B q07 state-count discrimination; C eight (two ambiguity fixes and six actual ordered Guest ALL cue permutations). Independent fresh answer-hidden R1 A/B 8/8 and C 8/8 exact match; final affected receipts SHA256 a95ff4508e5ff4e4c082b2f15e6ee885cbe081115b6f8c048a4546d5218c8e5d and fa3aeb06eef690510320e30b1ada61894d2953d9d40fb787fd99d636fa6127e9, prior unaffected rows byte-identical; all ten independent QP04 PASS. No observed answer-key exposure; not empirical learner or enforced isolation. Exact prepared QP R1 `784c2cc8325886330b3a9612ac914386235eca0a` tree `979e219b1bcaaae4c1096b12050d683c5ff13014`, actual distinct nonauthor QP05 `/root/f04_qp05_ar07` PASS scoped technical receipt SHA256 fe1bc75b10b3105d099de4ad3b54997b6ee15d67cbb8c5c47a3edfd9c9e1c0c8: frozen install, questions:validate 700, format21/21, 421 unit, normal build188 HTML/19,899 links and artifact429, 495 output files incl104 gzip plus315 sentinels no leak, all595 prior untouched, unchanged release manifest and no-network import NO_CHANGE,33 sampler+2 negatives, 100+5 presentation; 4/4 actual isolated Quiz browser VI/EN desktop/mobile with synthetic local RPC only, no tracked fixture edit or Hosted/DB changes. QP06 AR08 independently reviewing; final combined validation remains pending.
 
 PP01 PASS98.8 and PP02 PASS99.2 selected one inline integrated Test Design Workshop appended F04.10, standalone/external/none not selected; standalone PP03–08 branch N/A per actual conditional route, affected CP gates required. Actual independent CP03A/B 99.35 with locked expert 12/12 scenario solve before reveal, CP04 99.6, CP05 99.55 and independent AR07 CP06 technical PASS receipt SHA256 18bcc8f6018871084d4d6453fda795005d2d7a637243378060607f2d0f3dd61f. Exact reviewed append 130 lines, 12,033B SHA256 e0e471bb6c13fc24baca2592bf8b2c7779cbd5fd48eda68415d53c55590e7b3c, original full prefix and standalone Summary retained. CP06 actual 24/24 Chromium contexts and 20/20 existing whole lesson interactions, PDF actual three pages, no material feasibility issue. Actual AR05 source producer `/root/f04_inline_cp07_ar05` completed exact same append blob b680bd9adecf5ea1e8dd96f0d7b73c05ff305ae4 (source SHA56eaec91f07b82df56f2691cbcbec49b86304fed916f39c526cbf827d8e68548); actual compiler/format/diff/pass and noindex. CP07/08/09 final exact affected review and all 10 artifact fingerprint rebind pending. Previous binding records remain historical and stale for changed product until new actual eligible artifact and independent rebind; do not treat prior CP clearance as full combined PASS. Requested Sol Ultra, runtime telemetry UNKNOWN. No merge/publication/Hosted mutation.
+
+
+### 2026-12-27 ICT — combined exact candidate rebind and Module Execution Report snapshot (pre-final audit)
+
+Exact combined feature source [8e3cef9](https://github.com/dnk22/tester-roadmap/commit/8e3cef9ecfcd1fd2954669602490aef631cb16a7), tree b73840224c2ae8575d1443ba3d948a6cd323c87b, product 1db14a366f26667a37c8ee2306bdc2df16fbfc239cd157b539452db234cb09f3. Current 10 receipt blocks above replace prior stale product bindings; immutable historical [5608628 CP binding record](https://github.com/dnk22/tester-roadmap/blob/5608628c59264bc16b8cf31e5955e501242d82b3/execution/tasks/active/F04-DEVELOPMENT.md) preserves prior exact values and evidence. Actual [Website CI 52043462843](https://github.com/dnk22/tester-roadmap/actions/runs/52043462843), tested merge 5a47746d3f1ec90476fdcb99774a1f40243bc6f1, regression SUCCESS / candidate FAIL only old product bindings (10, plus .10 source/render) / validate FAIL correctly. Actual [Database CI 52043462883](https://github.com/dnk22/tester-roadmap/actions/runs/52043462883) all four SUCCESS. Independent actual authenticated [candidate artifact 17950260049](https://github.com/dnk22/tester-roadmap/actions/runs/52043462843/artifacts/17950260049) 62,244,463 B SHA256 843a4ba5a20d7b4d024702c485ff10008c1f42b9bd3e889b3a5cad541044d03c, CRC535 entries (524 PNG,10 PDF,1 JSON), 534/534 hashes,88 native clips and 10/10 actual route binding checks; 74/74 browser stages and 4 Overview states, zero density/inspection per actual artifact. Independent reviewer personally inspected current desktop/mobile VI/EN Workshop reveal, both tables and all headings/control states, no material finding. Nine unchanged lessons' 18 rendered routes identical, all10 Summary unchanged, 29/29 A4 PDF text and rendered pixels identical prior personally reviewed official artifact. .10 original 28,783B prefix exact; existing four canonical interactive/six representation descriptors preserved and one native Workshop disclosure appended; actual affected CP07 4/4 full locale/viewport views,20/20 interactions,4/4 narrow no-JS/touch, same 3 PDF pages. Independent current scoped CP09 and PDF PASS; actual pinned production readReceipts/checkReceipt/matchesArtifact/evaluateUnit verified all10 proposed current receipts MACHINE_PASS in memory, real official CI still required.
+
+QP06 independent actual AR08 PASS at 784c2cc (receipt SHA256 ff4cad3565baebca995f20d55b7cc05443999167fd8e44842de89074172de1ca), no P0–P2, exact 21 paths,105/105 R0 +16/16 R1 locked keys,89 unchanged; 30 local/14 CTFL/39 model items across all five K3, no cross-bank or Workshop/reserved collision. Actual combined exact AR07 QP05/browser receipt SHA256 bfcc2e7dbee188b04f4ad8715192e62b344376ad7b276cfcb40260368bbec99d: 700 actual questions validate,421/421 unit,21/21 formatting, normal build188/19,899 links, actual 495-file inc104 gzip and315 sentinel anti-leak, no F04 routes/questions/explanations on normal output, actual importer NO_CHANGE 595 preserved and no hosted write, 105/105 source-specific Guest ALL order plus negative and stock browser regression, all four real synthetic isolated Quiz journeys VI/EN ×1440 light/390 dark PASS, actual taking/result/review 12 images, no outside network or real account. Preview Pack Quiz component TesterLab-F04-Quiz-Isolated-8e3cef9.zip 1,469,992 B SHA256 807c2c41149f2054279e6fc7409e92a9207a5268436ca9605754347ac37f0c88, actual CRC15 entries and exact 12 image hashes. Delivered owner as downloadable ChatGPT attachment at 09:36 ICT; no private data. Official lesson/overview/Workshop/PDF component linked above with actual route/state manifest. Organized pack completion and final exact product/audit acceptance remain pending; do not infer PO acceptance from delivery.
+
+#### Agent Registry
+Actual prior CP assignment identities, scoped owners, model requests and returned evidence are recorded in this same Task Record's earlier live ledger and immutable prior CP handoff; retain all stages and revisions. Subsequent actual registry (requested GPT-6.2 Sol Ultra, actual runtime model/effort UNKNOWN across all because no telemetry; no Work/Codex fallback):
+- CI: AR05 /root/f04_ci_split_ar05 producer, AR07 /root/f04_ci_split_ar07 independent technical/rebind; scope workflow and tiny no-applicable manifest only, no child remote writes.
+- QP01 AR01 /root/f04_qp01_ar01; QP02 AR02 /root/f04_qp02_ar02; AR06 independent /root/f04_qp_ar06, both pre-reveal design baselines and stage reviews.
+- QP03 exclusive AR03 /root/f04_qp03_a_ar03 (.01–03), /root/f04_qp03_b_ar03 (.06–08), /root/f04_qp03_c_ar03 (.04–05), /root/f04_qp03_d_ar03 (.09–10), /root/f04_qp03_assessment_ar03 (11 configs only); independent R0 AR06 /root/f04_qp04_a_ar06, /root/f04_qp04_b_ar06, /root/f04_qp04_c_ar06, /root/f04_qp04_d_ar06; R1 fresh separate /root/f04_qp04_r1_ab_ar06 and /root/f04_qp04_r1_c_ar06. AR07 /root/f04_qp05_ar07 independent technical, AR08 /root/f04_qp06_ar08 independent QP final source review.
+- PP01 AR01 /root/f04_pp01_ar01; PP02/affected CP03 AR02 /root/f04_pp02_ar02; AR06 /root/f04_pp_ar06 independent PP01/02 and affected CP03/04/05/08; CP04 AR03 /root/f04_inline_cp04_ar03; CP05 AR04 /root/f04_inline_cp05_ar04; CP06/CP07 independent AR07 /root/f04_inline_cp06_ar07; CP07 source AR05 /root/f04_inline_cp07_ar05; distinct actual learner /root/f04_workshop_learner (fork_turns=none, learner only), no producer/reviewer authority. All source-writing children provided exact manifests, no authoritative metadata/remote writes.
+
+#### Assignment Log
+Actual dispatches/returns in 08:05–09:36 ICT resumed same F04 parent after PO approval and stable CP; exact seconds only when observed, no invented timestamps. CI AR05/AR07 R0 producer 128 vectors, independent353, exact branch486dd65, both 15m and 64MiB unchanged; current prior run actual QA then CP handoff5608628 (immutable link). QP01/02 after CP verified, independent QP01 PASS and QP02 R0 two material findings corrected only 4 slots R1, 101 preserved; actual final R1 design SHA256 1aedc6aada02a0ec638fb6df31b4561d782038769fc0421ead7594c7b5435f40 and independent receipt above. QP03 separate actual manifest paths and response identities frozen; bank R0, QP04 independent answer-hidden before reveal, material A .01/.03, B .06, C .04/.05; D, .02/.07/.08 PASS. R1 16 items, exact same 105 IDs/version1/keys, independent new locks and closure; archive source R0/R1 Git SHAs above. AR07 actual technical exact R0/R1 and combined rebind, AR08 QP06 PASS. PP01/02 after CP verified independent; inline conditional selected, prior standalone path N/A not a waiver, affected CP03 exact separate 12/12 locked expert solve, no CP/PP circular dependency. CP04/05 AR03/04 producer and separate AR06 independent gates, CP06 actual technical feasibility 24/24, CP07 exact append only AR05 and independent AR07 technical; actual affected CP08 learner and expert; current AR07 official CP09 artifact. Earlier CP record contains all exact prior phase attempts and scoped correction receipts; no restarts. All launched assignments and terminal/current outcomes as recorded; attempted additional QP03 assessment launch denied by actual runtime thread limit, no worker created; after prior worker returned, actual launch successful. Additional QP04 C launch initially denied at capacity, waited for worker return then actual successful; no quota probing or substituted review.
+
+#### Role Compliance
+Mít performed only orchestration, exact approved scope/pinned Git readers, actual expected-head index/record and feature refs, mechanical manifests/blob compare/tree assembly, CI polling and evidence transfer/attachment. No substantive Mít design/coding/test/review/PASS. AR01/02/03/04/05 outputs bounded and independently verified, no overlapping source paths, source branch normal FF only; no force, no main/PROD/Hosted DB, no new dependency/engine or new task/scheduler. Actual producer and reviewer role separation tracked; local isolated build and synthetic Quiz profile test-process only, no committed fixture/normal output change; no hidden authority from graph. Explicit actual PO approval 08:05 for CI packaging; no quality gate or cap waiver.
+
+#### Workflow Compliance
+Existing CP01–09 scope verified at 5608628; QP/PP parallel only after actual prior stable CP gate. QP01–06 all actual independent scoped gates, R0/R1 recorded; applicable final combined rebind checked. PP01/02 independent, selected inline scope follows affected CP03–09; standalone PP03–08 branch genuinely N/A, not skipping actual scenario/evaluation, authoring, presentation/technical/learner evidence. All applicable current learner journeys, normal Draft exclusion and exact CI gates required; current stale-bound CI FAIL preserved, final official rerun pending. MP-01 exact representative Overview/ten full-pages/meaningful changed inline and actual local synthetic quiz taking/result/review, 10 PDFs; mark organized pack/accessibility and exact final source rebind when finished. AR08 final product and distinct audit verdicts pending.
+
+#### Independence Audit
+All substantive producer/reviewer pairs distinct actual children, independent QP04 R0 locks before actual keys, new nonauthor R1 solvers only affected packets before reveal. Exact 105/105 and 16/16 intended key match does not equal gate by itself; material findings actually corrected independently. CP08 original ten learners contaminated and rejected, expert-only PASS separately. Affected Workshop actual separate /root/f04_workshop_learner fork-none returned substantive WP01–05: 5/5 independent supported comparison, no observed external lookup/contamination, strict isolation/model/effort UNKNOWN. Actual unedited raw SHA256 b134b0254d2cb8362cb1381df14faea38815b66db7f7e04c8b3df359babff097, locked probes SHA256 975d06535cb889942364fc74c9156605b19355b21ccbd799c4c88e569117ba9d and sealed key SHA d2e1d30c6c162213e1532c7e6e336a5ab62910601559ccbafe0d8fa9bd8f19fe, actual compact render SHA a1c74e2380c4bbea54f734d327755e8fb309039f5fe8467eed2997d85ef090f4, reversible full render independently verified. Affected expert PASS99.75 receipt SHA c49c8dd580b4259e434bb20263f38cb8f2db3d47be47945a9bbf7da44ec36014. Original ATDD contaminated result stays NOT_VERIFIED/comparison NOT_RUN. Reviewers' exact sources and output evidence in prior/above bindings. No empirical novice study or enforced isolation claim.
+
+#### Deviations
+Earlier timeout/oversize blocker resolved by authorized CI split; prior failed/contaminated/stale gates retained explicitly. Temporary R0 Chromium shim missing binary, no capture/NOT_RUN; changed actual runtime Chrome for Testing successfully ran four R1/combined isolated real journeys. Official current fixture allowlist remains F02/F03; F04 Quiz verified with MP01-authorized local isolated exact-copy preview, in-memory test profile and synthetic RPC, tracked source/normal build untouched; no Hosted/real mutation. No unresolved material content defect observed by independent reviewers. Final actual exact combined machine CI, organized Preview Pack, independent integrated AR08 product/ER05 audit and ER06 handoff remain pending; no Ready/merge/publication. PO approval still required.
