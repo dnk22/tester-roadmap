@@ -4,7 +4,7 @@
       "id": "f04-01-q01",
       "lessonId": "foundation-f04-test-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Ở sảnh một phòng trưng bày, tài liệu đã duyệt quy định: ki-ốt hiển thị tên người tham dự trên thẻ sau khi quét vé hợp lệ. Bạn chuẩn bị kiểm việc hiển thị trên ki-ốt, không kiểm riêng máy in. Trong phạm vi này, đâu là Test Basis và Test Object?",
+      "content": "Ở sảnh một phòng trưng bày, tài liệu đã duyệt quy định: sau khi quét vé hợp lệ, thẻ hiện trên màn hình ki-ốt có tên người tham dự. Bạn chuẩn bị kiểm chức năng hiển thị thẻ trên ki-ốt, không kiểm riêng máy in. Trong phạm vi này, đâu là Test Basis và Test Object?",
       "options": [
         {
           "id": "a",
@@ -48,7 +48,7 @@
       "id": "f04-01-q02",
       "lessonId": "foundation-f04-test-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Quy tắc đã duyệt: “Hệ thống chỉ cho xem trước bản tin nếu bản tin có nội dung và người yêu cầu có vai trò người duyệt.” Quy tắc không nói khi nào hệ thống chắc chắn mở bản xem trước. Bạn có thể chốt điều kiện kiểm thử nào từ đúng câu này?",
+      "content": "Quy tắc đã duyệt: “Hệ thống chỉ cho xem trước bản tin nếu bản tin có nội dung và người yêu cầu có vai trò người duyệt.” Quy tắc không nói khi nào hệ thống chắc chắn mở bản xem trước. Kết luận nào có căn cứ chỉ từ quy tắc này?",
       "options": [
         {
           "id": "a",
@@ -64,7 +64,7 @@
         },
         {
           "id": "d",
-          "content": "Người xem thường không được xem trước; chưa thể chốt người duyệt có bản tin không rỗng được xem."
+          "content": "Người xem thường không được xem trước; chưa thể khẳng định người duyệt được xem trước ngay cả khi bản tin có nội dung."
         }
       ],
       "correctAnswers": ["d"],
@@ -92,11 +92,11 @@
       "id": "f04-01-q03",
       "lessonId": "foundation-f04-test-analysis",
       "type": "MULTIPLE_CHOICE",
-      "content": "Khi người biên tập lưu một chú thích đúng định dạng, đặc tả yêu cầu trang ảnh hiển thị đúng một bản chú thích và mục Lịch sử hiển thị đúng một dòng ghi ngày lưu. Bạn có ảnh từng chưa có chú thích và biết ngày lưu của lượt thử. Những điều kiện kiểm thử quan sát được nào bám trực tiếp vào đặc tả? Chọn tất cả đáp án đúng.",
+      "content": "Khi người biên tập lưu một chú thích đúng định dạng, đặc tả yêu cầu chú thích vừa lưu xuất hiện đúng một lần trên trang ảnh, và mục Lịch sử được thêm đúng một dòng mới ghi ngày của lượt lưu này. Trước lượt lưu này, ảnh dùng để thử chưa có chú thích nào. Bạn biết ngày lưu của lượt thử. Những điều kiện kiểm thử quan sát được nào bám trực tiếp vào đặc tả? Chọn tất cả đáp án đúng.",
       "options": [
         {
           "id": "a",
-          "content": "Ảnh hiển thị đúng một bản của chú thích vừa lưu."
+          "content": "Trang ảnh hiển thị chú thích vừa lưu đúng một lần."
         },
         {
           "id": "b",
@@ -127,7 +127,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -144,7 +144,7 @@
         { "id": "d", "content": "Test Execution" }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Điều kiện cần kiểm đã có. Vân chọn trạng thái ban đầu, thao tác và kết quả mong đợi, tức đã làm Test Design (thiết kế cách kiểm). Chưa có thiết bị sẵn sàng để tính là phần chuẩn bị đã làm, cũng chưa có quan sát để gọi đây là Test Execution (chạy test).",
+      "explanation": "Điều kiện cần kiểm đã có. Vân chọn trạng thái ban đầu, thao tác và kết quả mong đợi, tức đã làm Test Design (thiết kế cách kiểm). Vân chưa chuẩn bị thiết bị để thực hiện Test Case này, nên chưa làm phần việc đó của Test Implementation. Vân cũng chưa chạy test để có kết quả quan sát.",
       "difficulty": "beginner",
       "references": [
         {
@@ -168,7 +168,7 @@
       "id": "f04-01-q05",
       "lessonId": "foundation-f04-test-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Test Case xuất tệp ngoại tuyến đã ghi dữ liệu mẫu, thao tác xuất và nội dung mong đợi. Theo kế hoạch chạy, tester còn phải nạp bản dữ liệu mẫu vào máy thử và xếp Test Case này sau lượt kiểm tạo dữ liệu. Công việc còn lại, trước khi bấm Xuất, thuộc nhóm nào?",
+      "content": "Test Case xuất tệp ngoại tuyến đã ghi dữ liệu mẫu, thao tác xuất và nội dung mong đợi. Theo kế hoạch chạy, tester còn phải nạp bản dữ liệu mẫu vào máy thử và xếp Test Case này chạy sau Test Case tạo dữ liệu. Công việc còn lại, trước khi bấm Xuất, thuộc nhóm nào?",
       "options": [
         { "id": "a", "content": "Test Analysis" },
         { "id": "b", "content": "Test Design" },
@@ -264,7 +264,7 @@
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Điều đã chốt là ai có quyền đánh dấu, nên vẫn có thể viết điều kiện kiểm cho hành vi đó. Với lần gửi lại, cần hỏi người phụ trách yêu cầu, chẳng hạn: nếu lần đầu chưa được ghi nhận, khi gửi lại thành công phiếu cần ở trạng thái nào? Không cần dừng phần đã rõ hoặc tự coi hành vi của bản đang chạy là đúng.",
+      "explanation": "Điều đã chốt là ai có quyền đánh dấu, nên vẫn có thể viết điều kiện kiểm cho hành vi đó. Với lần gửi lại, cần hỏi người phụ trách yêu cầu, chẳng hạn: nếu lần đầu chưa được ghi nhận, khi gửi lại thành công phiếu cần ở trạng thái nào? Không cần dừng phần đã rõ hoặc tự coi hành vi quan sát được trên phiên bản đang thử là đúng.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -288,7 +288,7 @@
       "id": "f04-01-q08",
       "lessonId": "foundation-f04-test-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Yêu cầu nói “Sau khi chọn Khôi phục, ứng dụng khôi phục bản nháp nhanh và hiện đúng dòng `Bản nháp đã khôi phục`.” Nội dung thông báo đã được duyệt. Chưa có mốc đo, môi trường thử hoặc thời gian tối đa. Bạn nên xử lý thế nào?",
+      "content": "Yêu cầu nói “Sau khi chọn Khôi phục, ứng dụng khôi phục bản nháp nhanh và hiện đúng dòng `Bản nháp đã khôi phục`.” Nội dung thông báo đã được duyệt. Chưa có mốc đo, môi trường thử hoặc thời gian tối đa. Bạn nên xử lý hai điểm cần kiểm này thế nào?",
       "options": [
         {
           "id": "a",
@@ -300,7 +300,7 @@
         },
         {
           "id": "c",
-          "content": "Kiểm riêng thông báo; xin người phụ trách yêu cầu chốt mốc bắt đầu, mốc kết thúc, môi trường và ngưỡng."
+          "content": "Đối chiếu nội dung thông báo; hỏi người phụ trách yêu cầu để thống nhất mốc bắt đầu, mốc kết thúc, môi trường và ngưỡng."
         },
         {
           "id": "d",
@@ -332,7 +332,7 @@
       "id": "f04-01-q09",
       "lessonId": "foundation-f04-test-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Quy tắc cho biết: khi lệnh bắt đầu ghi âm bị từ chối, máy ghi vẫn ở trạng thái `Đang chờ`. Quy tắc không nói phải hiện hộp thoại hay dùng câu báo lỗi nào. Bạn có thể chốt Expected Result nào cho điều kiện bị từ chối?",
+      "content": "Quy tắc cho biết: khi lệnh bắt đầu ghi âm bị từ chối, máy ghi vẫn ở trạng thái `Đang chờ`. Quy tắc không nói phải hiện hộp thoại hay dùng câu báo lỗi nào. Bạn có thể chốt Expected Result nào khi máy từ chối lệnh ghi âm?",
       "options": [
         {
           "id": "a",
@@ -396,7 +396,7 @@
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Hai tin chưa đọc của X thỏa đối tượng của quy tắc; điều kiện ngày làm việc không trùng lễ giữ đúng phạm vi đã duyệt. Mong đợi là cùng một nhóm, không phải một nhóm cho mỗi tin. Quy tắc này không cho bạn quyền suy ra cách xử lý tin đã đọc hoặc ngày lễ.",
+      "explanation": "Cả hai thông báo đều chưa đọc và cùng thuộc dự án X. Ngày làm việc không trùng ngày lễ cũng đúng phạm vi đã duyệt. Mong đợi là cùng một nhóm, không phải một nhóm cho mỗi tin. Quy tắc này không cho bạn quyền suy ra cách xử lý tin đã đọc hoặc ngày lễ.",
       "difficulty": "intermediate",
       "references": [
         {

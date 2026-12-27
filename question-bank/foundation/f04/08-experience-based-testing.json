@@ -4,7 +4,7 @@
       "id": "f04-08-q01",
       "lessonId": "foundation-f04-experience-based-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Một bản thử của trình tạo áp phích từng dùng lại ảnh thu nhỏ của giao diện Sáng sau khi người dùng đổi sang Tối. Bản mới có hai giao diện giống tên và quy tắc: sau khi đổi giao diện, ảnh thu nhỏ phải theo giao diện vừa chọn. Bạn dùng Error Guessing (dựa vào kinh nghiệm để nghĩ chỗ dễ lỗi) để chọn phép thử đầu tiên. Chọn phương án bám sát dấu hiệu cũ mà không kết luận lỗi trước khi chạy.",
+      "content": "Một bản thử của trình tạo áp phích từng dùng lại ảnh thu nhỏ của giao diện Sáng sau khi người dùng đổi sang Tối. Bản mới vẫn có hai chế độ Sáng và Tối và quy tắc: sau khi đổi giao diện, ảnh thu nhỏ phải theo giao diện vừa chọn. Bạn dùng Error Guessing (dùng kinh nghiệm để chọn nơi có khả năng xảy ra lỗi) để chọn Test Case đầu tiên. Chọn phương án bám sát dấu hiệu cũ mà không kết luận lỗi trước khi chạy.",
       "options": [
         {
           "id": "a",
@@ -51,7 +51,7 @@
       "options": [
         {
           "id": "a",
-          "content": "Xuất thiết bị thiếu Mã; mong giữ hàng như khi Vị trí trống."
+          "content": "Xuất thiết bị thiếu Mã thiết bị; mong giữ hàng như khi Vị trí trống."
         },
         {
           "id": "b",
@@ -59,7 +59,7 @@
         },
         {
           "id": "c",
-          "content": "Xuất hai thiết bị có mã, một Vị trí trống; kiểm tệp có đủ hai hàng."
+          "content": "Xuất hai thiết bị có mã khác nhau, một thiết bị để trống Vị trí; kiểm tệp có đúng một hàng mang mã của từng thiết bị đã chọn."
         },
         {
           "id": "d",
@@ -67,7 +67,7 @@
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Để kiểm nguy cơ bỏ mất hàng do trường tùy chọn trống, dùng mã hợp lệ và thay đúng dữ liệu Vị trí cho hai thiết bị. Yêu cầu xuất hết đối tượng đã chọn là căn cứ mong cả hai hàng. Mã bắt buộc trống là tình huống khác; việc tự điền vị trí không được quy định.",
+      "explanation": "Để kiểm nguy cơ bỏ mất hàng do trường tùy chọn trống, chọn hai thiết bị có mã hợp lệ khác nhau, trong đó có một thiết bị để trống Vị trí. Theo yêu cầu, tệp xuất phải có đúng một hàng mang mã của mỗi thiết bị đã chọn. Chỉ đếm đủ hai hàng chưa chứng minh đã xuất cả hai thiết bị; có thể một mã bị lặp và mã kia bị bỏ mất. Mã bắt buộc trống là tình huống khác; việc tự điền vị trí không được quy định.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -81,7 +81,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -90,7 +90,7 @@
       "id": "f04-08-q03",
       "lessonId": "foundation-f04-experience-based-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Trong bản thử cũ, một màn hình từng giữ định dạng số của ngôn ngữ trước khi đổi ngôn ngữ. Ở bản mới, bạn đổi từ tiếng Anh sang tiếng Việt, thấy hai mục trên cùng màn hình hiển thị dấu phân cách phần thập phân khác nhau. Chưa có bảng quy tắc đã duyệt cho hai mục. Bạn ghi kết quả và bước tiếp thế nào?",
+      "content": "Ở phiên bản cũ, một màn hình từng tiếp tục dùng định dạng số của ngôn ngữ cũ sau khi người dùng đổi ngôn ngữ. Ở bản mới, bạn đổi từ tiếng Anh sang tiếng Việt, thấy hai mục trên cùng màn hình hiển thị dấu phân cách phần thập phân khác nhau. Chưa có bảng quy tắc đã duyệt cho hai mục. Bạn nên ghi lại những gì và chọn bước tiếp theo ra sao?",
       "options": [
         {
           "id": "a",
@@ -133,7 +133,7 @@
       "id": "f04-08-q04",
       "lessonId": "foundation-f04-experience-based-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Trong lượt Exploratory Testing (vừa tìm hiểu, nghĩ cách kiểm, chạy và đánh giá), mục tiêu là xem **sắp xếp có giữ đúng tập thẻ trên bảng không**. Từ một bản sao có sẵn bốn thẻ phân biệt bằng mã, đổi riêng sắp xếp từ Tên sang Ngày thì thẻ K7 xuất hiện hai lần. Bạn còn thời gian cho một phép so sánh và có thể phục hồi đúng bản sao gốc. Phép so sánh nào giúp xem hiện tượng có gắn với thao tác đổi kiểu sắp xếp hay không?",
+      "content": "Trong lượt Exploratory Testing (vừa tìm hiểu, nghĩ cách kiểm, chạy và đánh giá), mục tiêu là xem **việc sắp xếp lại có làm mất thẻ hoặc thêm thẻ không**. Từ một bản sao có sẵn bốn thẻ phân biệt bằng mã, đổi riêng sắp xếp từ Tên sang Ngày thì thẻ K7 xuất hiện hai lần. Bạn còn thời gian cho một phép so sánh và có thể phục hồi đúng bản sao gốc. Cách so sánh nào giúp bạn tìm hiểu hiện tượng có liên quan đến việc đổi kiểu sắp xếp không?",
       "options": [
         {
           "id": "a",
@@ -149,11 +149,11 @@
         },
         {
           "id": "d",
-          "content": "Giữ Tên ở bản 1, chỉ đổi Tên → Ngày ở bản 2; so dãy mã và số lần K7 xuất hiện."
+          "content": "Bắt đầu cả hai lượt từ cùng bản sao gốc: lượt 1 giữ Tên, lượt 2 chỉ đổi Tên → Ngày. So số lần xuất hiện của từng mã, không xét thứ tự."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Hai bản sao cùng xuất phát từ một trạng thái, khác ở thao tác cần tìm hiểu. Dãy mã giúp thấy thêm/lặp/mất thẻ thay vì chỉ thấy số hàng. Vừa đổi dữ liệu, lọc hoặc dùng chính bảng đã có hiện tượng sẽ làm khó tách ảnh hưởng của sắp xếp. Kết quả so sánh chỉ giúp chọn bước điều tra tiếp, chưa chứng minh nguyên nhân.",
+      "explanation": "Dùng cùng bản sao gốc cho cả hai lượt, chỉ thay đổi thao tác sắp xếp. So số lần xuất hiện của mỗi mã thẻ, không so thứ tự mã, vì thay đổi thứ tự là mục đích của sắp xếp. Cách này giúp nhận ra thẻ bị mất, thêm hoặc lặp. Vừa đổi dữ liệu, lọc hoặc dùng chính bảng đã có hiện tượng sẽ làm khó tách ảnh hưởng của sắp xếp. Kết quả so sánh chỉ giúp chọn bước điều tra tiếp, chưa chứng minh nguyên nhân.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -196,7 +196,7 @@
         }
       ],
       "correctAnswers": ["a", "b", "d"],
-      "explanation": "Test Charter (mục tiêu và phạm vi cho lượt khám phá) vẫn là hành vi kéo điểm kết thúc ở khu vực đã nêu. Quan sát dẫn tới phép so sánh theo hướng kéo; đổi bước kế tiếp không đồng nghĩa đổi phạm vi. Hướng kéo mới là giả thuyết, còn xuất tệp chưa được thử nên không có kết quả đạt hay không đạt cho phần đó.",
+      "explanation": "Test Charter (mục tiêu và phạm vi thử trong buổi khám phá) vẫn là hành vi kéo điểm kết thúc ở khu vực đã nêu. Quan sát dẫn tới phép so sánh theo hướng kéo; đổi bước kế tiếp không đồng nghĩa đổi phạm vi. Hướng kéo mới là giả thuyết, còn xuất tệp chưa được thử nên không có kết quả đạt hay không đạt cho phần đó.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -219,7 +219,7 @@
       "id": "f04-08-q06",
       "lessonId": "foundation-f04-experience-based-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Quy tắc đã duyệt: khi trở về màn hình Cài đặt, ngăn Trợ giúp phải hiển thị mục Cài đặt. Từ dữ liệu mẫu, sau chuỗi **Cài đặt → Trợ giúp → Giới thiệu → Cài đặt**, ngăn mở nhầm mục **Giới thiệu**. Chưa kiểm đường đi nào khác. Lượt sau dùng đúng bộ dữ liệu này để tìm xem bước trung gian có đáng chú ý hay không. Cặp bước tiếp và ghi chú bàn giao nào hợp lý?",
+      "content": "Quy tắc đã duyệt: khi trở về màn hình Cài đặt, ngăn Trợ giúp phải hiển thị mục Cài đặt. Với dữ liệu mẫu, bạn thực hiện chuỗi **Cài đặt → Trợ giúp → Giới thiệu → Cài đặt**. Khi quay lại Cài đặt, ngăn Trợ giúp hiện nhầm mục **Giới thiệu**. Chưa kiểm đường đi nào khác. Lượt sau dùng đúng bộ dữ liệu này để tìm xem bước trung gian có đáng chú ý hay không. Bạn nên chọn bước tiếp theo và ghi chú bàn giao như thế nào?",
       "options": [
         {
           "id": "a",
@@ -262,7 +262,7 @@
       "id": "f04-08-q07",
       "lessonId": "foundation-f04-experience-based-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Bạn đang khám phá bộ lọc nhãn của một danh sách mẫu. Quy tắc chia đầu vào thành ba nhóm xử lý khác nhau: **để trống**, **trùng một nhãn đã tạo**, **không trùng nhãn nào**. Bạn đã thử hai tên khác nhau đều trùng nhãn đã tạo và chưa thử hai nhóm còn lại. Bước nào vừa giữ mục tiêu khám phá, vừa dùng Equivalence Partitioning (chọn đại diện từ các nhóm đầu vào được xử lý giống nhau) để tìm thêm bằng chứng?",
+      "content": "Bạn đang khám phá bộ lọc nhãn của một danh sách mẫu. Quy tắc chia đầu vào thành ba nhóm xử lý khác nhau: **để trống**, **trùng một nhãn đã tạo**, **không trùng nhãn nào**. Bạn đã thử hai tên khác nhau đều trùng nhãn đã tạo và chưa thử hai nhóm còn lại. Bước nào vừa giữ mục tiêu khám phá, vừa dùng Equivalence Partitioning (EP, chia đầu vào thành các nhóm có cùng cách xử lý để chọn đại diện) để tìm thêm bằng chứng?",
       "options": [
         {
           "id": "a",
@@ -282,7 +282,7 @@
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Hai tên đang thử thuộc cùng nhóm trùng nhãn; thay một tên bằng tên khác chưa đổi nhóm xử lý. Thử đầu vào trống hoặc một tên không trùng giúp thu bằng chứng ở nhóm còn thiếu, rồi dùng quan sát để chọn bước tiếp. Exploratory Testing không ngăn dùng kỹ thuật có cấu trúc khi kỹ thuật ấy giúp khám phá.",
+      "explanation": "Hai tên đang thử thuộc cùng nhóm trùng nhãn; thay một tên bằng tên khác chưa đổi nhóm xử lý. Thử đầu vào trống hoặc một tên không khớp với nhãn đã có giúp bạn kiểm thêm một nhóm chưa thử, rồi dùng quan sát để chọn bước tiếp. Exploratory Testing không ngăn dùng kỹ thuật có cấu trúc khi kỹ thuật ấy giúp khám phá.",
       "difficulty": "beginner",
       "references": [
         {
@@ -305,7 +305,7 @@
       "id": "f04-08-q08",
       "lessonId": "foundation-f04-experience-based-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Trong màn hình ảnh mẫu, quy tắc đã duyệt tách hai yêu cầu: sau khi bấm **Đặt lại**, Focus (vị trí đang nhận điều khiển từ bàn phím) phải về nút **Chọn ảnh**, còn ảnh xem trước trở về **ảnh mẫu mặc định**. Bạn đang viết riêng mục Checklist (danh sách các điểm cần kiểm) cho **Focus**, chưa viết mục cho ảnh xem trước. Câu nào kiểm được đúng điểm đó?",
+      "content": "Trong màn hình ảnh mẫu, quy tắc đã duyệt tách hai yêu cầu: sau khi bấm **Đặt lại**, Focus (vị trí đang nhận thao tác từ bàn phím) phải về nút **Chọn ảnh**, còn ảnh xem trước trở về **ảnh mẫu mặc định**. Bạn đang viết riêng mục Checklist (danh sách các điểm cần kiểm) cho **Focus**, chưa viết mục cho ảnh xem trước. Câu nào kiểm được đúng điểm đó?",
       "options": [
         {
           "id": "a",
@@ -321,7 +321,7 @@
         },
         {
           "id": "d",
-          "content": "Sau Đặt lại, kiểm nút Chọn ảnh đang là nơi nhận Focus."
+          "content": "Sau Đặt lại, kiểm nút Chọn ảnh đang nhận thao tác từ bàn phím."
         }
       ],
       "correctAnswers": ["d"],
@@ -348,7 +348,7 @@
       "id": "f04-08-q09",
       "lessonId": "foundation-f04-experience-based-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Nhóm dùng cùng Checklist (danh sách các điểm cần kiểm) cho bản xem đoạn ghi âm ngang và dọc. Mục cũ là “nghe lại ổn”. Quy tắc mới duyệt: với **bản xem dọc**, bấm **Tạm dừng** thì chỉ báo thời gian phải ngừng tăng; quy tắc cho bản ngang không đổi. Bạn cập nhật danh sách thế nào để đồng đội kiểm được yêu cầu mới mà không biến toàn bộ danh sách thành kịch bản bắt buộc?",
+      "content": "Nhóm dùng cùng Checklist (danh sách các điểm cần kiểm) cho cả kiểu xem ngang và kiểu xem dọc của đoạn ghi âm. Mục cũ là “nghe lại ổn”. Quy tắc mới duyệt: với **bản xem dọc**, bấm **Tạm dừng** thì chỉ báo thời gian phải ngừng tăng; quy tắc cho bản ngang không đổi. Bạn cập nhật danh sách thế nào để đồng đội kiểm được yêu cầu mới mà không biến toàn bộ danh sách thành kịch bản bắt buộc?",
       "options": [
         {
           "id": "a",
@@ -411,7 +411,7 @@
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Hai người ghi cùng một quan sát nhưng dùng một mục mang tính thẩm mỹ, nên chưa có cách nhất quán để gắn nhãn đạt. Hãy dùng đúng quy tắc che nút trong điều kiện đã duyệt; khi cần kết luận, đối chiếu mức chồng lấn thực tế với quy tắc. Cùng thứ tự bấm không làm rõ từ “đẹp”, còn cấm nhiều hàng là đặt một yêu cầu mới không có trong đề.",
+      "explanation": "Hai người ghi cùng một quan sát nhưng dùng một mục mang tính thẩm mỹ, nên chưa có cách nhất quán để gắn nhãn đạt. Hãy dùng đúng quy tắc và điều kiện đã duyệt. Khi cần kết luận, kiểm tra xem dòng phụ đề có che bất kỳ phần nào của nút Phát hay không. Cùng thứ tự bấm không làm rõ từ “đẹp”, còn cấm nhiều hàng là đặt một yêu cầu mới không có trong đề.",
       "difficulty": "intermediate",
       "references": [
         {

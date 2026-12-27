@@ -4,7 +4,7 @@
       "id": "f04-04-q01",
       "lessonId": "foundation-f04-boundary-value-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Bộ chỉnh âm lượng nhận các mức từ 0,00 đến 1,00 theo bước 0,05. Chỉ báo “Cao” xuất hiện từ 0,70 trở lên; dưới 0,70 hiển thị “Thường”. Cặp giá trị nào nằm kề nhau ở hai phía điểm đổi chỉ báo?",
+      "content": "Bộ chỉnh âm lượng nhận các mức từ 0,00 đến 1,00 theo bước 0,05. Chỉ báo “Cao” xuất hiện từ 0,70 trở lên; dưới 0,70 hiển thị “Thường”. Hai mức nào đứng liền nhau và cho hai chỉ báo khác nhau?",
       "options": [
         {
           "id": "a",
@@ -24,7 +24,7 @@
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Trên lưới bước 0,05, mức ngay trước 0,70 là 0,65. Đúng 0,70 đã thuộc vùng Cao. 0,69 không thuộc lưới; 0,75 cùng phía với 0,70; từ 0,60 đến 0,70 còn có 0,65 nên hai mức ấy không kề nhau.",
+      "explanation": "Với các mức cách nhau 0,05, mức ngay trước 0,70 là 0,65. Đúng 0,70 đã thuộc vùng Cao. 0,69 không phải mức hợp lệ; 0,75 cùng phía với 0,70; từ 0,60 đến 0,70 còn có 0,65 nên hai mức ấy không kề nhau.",
       "difficulty": "beginner",
       "references": [
         {
@@ -76,7 +76,7 @@
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Mã 7, 8 và 9 chỉ nhận diện phối màu. Mã kề nhau hay nằm ở hai đầu dãy không tạo ra điểm đổi quy tắc. Cũng chưa có căn cứ cho rằng Vàng đại diện được cho hai phối màu còn lại. Bạn vẫn có thể thử từng lựa chọn hoặc chọn đại diện nếu có căn cứ cho thấy chúng được xử lý giống nhau.",
+      "explanation": "Mã 7, 8 và 9 chỉ nhận diện phối màu. Hai mã đứng liền nhau hoặc nằm ở hai đầu dãy số không có nghĩa cách xử lý phối màu thay đổi tại đó. Cũng chưa có căn cứ cho rằng Vàng đại diện được cho hai phối màu còn lại. Bạn vẫn có thể thử từng lựa chọn hoặc chọn đại diện nếu có căn cứ cho thấy chúng được xử lý giống nhau.",
       "difficulty": "beginner",
       "references": [
         {
@@ -108,11 +108,11 @@
       "id": "f04-04-q03",
       "lessonId": "foundation-f04-boundary-value-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Bộ chỉnh độ khuếch đại của máy ảnh gửi các mức từ 0,00 đến 1,00 theo bước 0,05. Hệ thống bật “Gain cao” với giá trị truyền từ 0,60 trở lên. Ô xem trước chỉ làm tròn giá trị hiển thị còn một chữ số thập phân. Để kiểm tra điểm đổi theo giá trị truyền, cách chọn và đọc dữ liệu nào có căn cứ?",
+      "content": "Bộ chỉnh độ khuếch đại của máy ảnh gửi các mức từ 0,00 đến 1,00 theo bước 0,05. Hệ thống bật “Gain cao” với giá trị truyền từ 0,60 trở lên. Ô xem trước chỉ làm tròn giá trị hiển thị còn một chữ số thập phân. Để kiểm tra ranh giới giữa hai cách xử lý dựa trên giá trị được gửi, bạn nên chọn và kiểm tra dữ liệu theo cách nào?",
       "options": [
         {
           "id": "a",
-          "content": "Gửi 0,55 và 0,60; kiểm dữ liệu gửi, không suy ngược từ ô xem trước."
+          "content": "Gửi 0,55 và 0,60; đối chiếu dữ liệu đã gửi, không suy ngược từ ô xem trước."
         },
         {
           "id": "b",
@@ -128,7 +128,7 @@
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Quy tắc xét giá trị truyền trên lưới 0,05, nên cặp đổi chỉ báo là 0,55 và 0,60. Số chữ số hiển thị không đổi lưới đầu vào: 0,50 bỏ qua 0,55, còn 0,59 không hợp lệ. Việc làm tròn bỏ bớt thông tin, nên muốn biết chính xác giá trị đã gửi cần đối chiếu dữ liệu truyền, không suy ngược từ ô xem trước.",
+      "explanation": "Quy tắc xét giá trị được gửi theo bước 0,05, nên hai mức liền nhau ở hai phía ranh giới là 0,55 và 0,60. Số chữ số hiển thị không làm thay đổi bước 0,05: 0,50 bỏ qua 0,55, còn 0,59 không hợp lệ. Việc làm tròn bỏ bớt thông tin, nên muốn biết chính xác giá trị đã gửi cần đối chiếu dữ liệu truyền, không suy ngược từ ô xem trước.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -160,7 +160,7 @@
       "id": "f04-04-q04",
       "lessonId": "foundation-f04-boundary-value-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Một bảng chọn sức chứa chỉ nhận các số nguyên chẵn từ 0 đến 30. Mức 0–10 hiển thị Basic, 12–22 hiển thị Plus, 24–30 hiển thị Max. Với 2-value BVA, bộ nào ghi đúng các giá trị cần thử và kết quả mong đợi ở cả hai chỗ đổi hạng?",
+      "content": "Một bảng chọn sức chứa chỉ nhận các số nguyên chẵn từ 0 đến 30. Mức 0–10 hiển thị Basic, 12–22 hiển thị Plus, 24–30 hiển thị Max. Với 2-value BVA, bộ nào ghi đúng các giá trị cần thử và kết quả mong đợi ở cả hai ranh giới nơi hạng thay đổi?",
       "options": [
         {
           "id": "a",
@@ -180,7 +180,7 @@
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Trên miền số chẵn, 10 kề 12 và 22 kề 24. 12 đã lên Plus, 24 đã lên Max. Các số 11 và 23 không thuộc miền; 8 và 20 thuộc miền nhưng không nằm sát hai chỗ đổi hạng. Giữ đầu mút ở hạng cũ sẽ làm sai kết quả mong đợi.",
+      "explanation": "Trên miền số chẵn, 10 kề 12 và 22 kề 24. 12 đã lên Plus, 24 đã lên Max. Các số 11 và 23 không thuộc miền; 8 và 20 thuộc miền nhưng không nằm sát hai ranh giới cần kiểm. Giữ đầu mút ở hạng cũ sẽ làm sai kết quả mong đợi.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -212,7 +212,7 @@
       "id": "f04-04-q05",
       "lessonId": "foundation-f04-boundary-value-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Bộ đếm ngược nhận số giây nguyên từ 0 đến 9. Ở 0–1 giây đồng hồ nhấp nháy, ở 2–9 giây đồng hồ hiển thị ổn định. Theo 3-value BVA, với riêng chỗ đổi giữa 1 và 2 giây, bộ nào đủ và ghi đúng kết quả mong đợi?",
+      "content": "Bộ đếm ngược nhận số giây nguyên từ 0 đến 9. Ở 0–1 giây đồng hồ nhấp nháy, ở 2–9 giây đồng hồ hiển thị ổn định. Theo 3-value BVA, chỉ xét ranh giới giữa 1 và 2 giây, bộ nào đủ và ghi đúng kết quả mong đợi?",
       "options": [
         {
           "id": "a",
@@ -232,7 +232,7 @@
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Xét quanh 1 được 0, 1, 2; xét quanh 2 được 1, 2, 3. Gộp lại có bốn giá trị, không phải ba. Chỉ lấy một nhóm sẽ bỏ sót 0 hoặc 3. Cả 0 lẫn 1 phải nhấp nháy; chỗ đổi sang hiển thị ổn định bắt đầu ở 2.",
+      "explanation": "Xét quanh 1 được 0, 1, 2; xét quanh 2 được 1, 2, 3. Gộp lại có bốn giá trị, không phải ba. Chỉ lấy một nhóm sẽ bỏ sót 0 hoặc 3. Cả 0 lẫn 1 phải nhấp nháy; đồng hồ hiển thị ổn định từ 2 giây trở lên.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -264,7 +264,7 @@
       "id": "f04-04-q06",
       "lessonId": "foundation-f04-boundary-value-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Một trang đo mức rung nhận số nguyên từ 0 đến 7. Mức 0–1 hiển thị “Êm”, đúng 2 hiển thị “Kiểm tra”, còn 3–7 hiển thị “Dừng”. Xét cả hai chỗ đổi theo 3-value BVA và gộp các giá trị trùng. Tập dữ liệu nào đủ theo tiêu chí?",
+      "content": "Một trang đo mức rung nhận số nguyên từ 0 đến 7. Mức 0–1 hiển thị “Êm”, đúng 2 hiển thị “Kiểm tra”, còn 3–7 hiển thị “Dừng”. Xét cả hai ranh giới theo 3-value BVA, mỗi giá trị chỉ tính một lần. Tập dữ liệu nào đủ theo tiêu chí?",
       "options": [
         {
           "id": "a",
@@ -284,7 +284,7 @@
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Các giá trị biên ở hai phía các chỗ đổi là 1, 2 và 3. Xét quanh 1 được 0, 1, 2; quanh 2 được 1, 2, 3; quanh 3 được 2, 3, 4. Gộp lại là 0 đến 4, đếm 2 một lần dù thuộc cả hai cặp. Hai tập bốn điểm bỏ mất một láng giềng ngoài. Giá trị 5 không kề giá trị biên nào nên không thể thay cho 0.",
+      "explanation": "Các giá trị biên ở hai phía của hai ranh giới là 1, 2 và 3. Xét quanh 1 được 0, 1, 2; quanh 2 được 1, 2, 3; quanh 3 được 2, 3, 4. Gộp lại là 0 đến 4, đếm 2 một lần dù thuộc cả hai cặp. Một tập thiếu mức 0 ngay trước 1; tập kia thiếu mức 4 ngay sau 3. Mức 5 không nằm ngay cạnh giá trị biên nào nên không thể thay cho 0.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -316,7 +316,7 @@
       "id": "f04-04-q07",
       "lessonId": "foundation-f04-boundary-value-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Thanh điều chỉnh độ đậm đi từ 0,00 đến 1,00 và chỉ cho chọn theo bước 0,25. Nếu mức **lớn hơn** 0,50, nhãn chuyển sang “Đậm”; nếu không, nhãn là “Nhạt”. Theo 2-value BVA, cặp nào kiểm đúng hai phía chỗ đổi?",
+      "content": "Thanh điều chỉnh độ đậm đi từ 0,00 đến 1,00 và chỉ cho chọn theo bước 0,25. Nếu mức **lớn hơn** 0,50, nhãn chuyển sang “Đậm”; nếu không, nhãn là “Nhạt”. Theo 2-value BVA, cặp nào kiểm đúng hai phía của ranh giới?",
       "options": [
         {
           "id": "a",
@@ -336,7 +336,7 @@
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Đúng 0,50 chưa lớn hơn ngưỡng nên vẫn Nhạt. Mức hợp lệ tiếp theo là 0,75 và phải Đậm. 0,25 và 0,50 cùng vùng Nhạt; 0,51 không chọn được trên lưới. Gán Đậm cho 0,50 là đổi quy tắc lớn hơn thành lớn hơn hoặc bằng.",
+      "explanation": "Đúng 0,50 chưa lớn hơn ngưỡng nên vẫn Nhạt. Mức hợp lệ tiếp theo là 0,75 và phải Đậm. 0,25 và 0,50 cùng vùng Nhạt; 0,51 không phải mức thanh điều chỉnh cho chọn. Gán Đậm cho 0,50 là đổi quy tắc lớn hơn thành lớn hơn hoặc bằng.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -368,7 +368,7 @@
       "id": "f04-04-q08",
       "lessonId": "foundation-f04-boundary-value-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Bộ chỉnh âm sắc nhận các mức nguyên 0–8; mức 0–3 hiện “Mềm”, mức 4–8 hiện “Sáng”. Nhóm đã xác định tập cần thử theo 3-value BVA ở chỗ đổi là 2, 3, 4, 5. Phiếu thiết kế đang có các mức 2, 3, 3, 5, 7; chưa chạy test nào. Báo cáo nào nêu đúng Test Coverage (phần giá trị cần thử đã có trong thiết kế) và phần còn thiếu?",
+      "content": "Bộ chỉnh âm sắc nhận các mức nguyên 0–8; mức 0–3 hiện “Mềm”, mức 4–8 hiện “Sáng”. Nhóm đã xác định tập cần thử theo 3-value BVA ở ranh giới này là 2, 3, 4, 5. Phiếu thiết kế đang có các mức 2, 3, 3, 5, 7; chưa chạy test nào. Báo cáo nào nêu đúng Test Coverage theo thiết kế (tỷ lệ giá trị cần thử đã có trong bộ Test Case) và phần còn thiếu?",
       "options": [
         {
           "id": "a",
@@ -388,7 +388,7 @@
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Trong tập cần thử, thiết kế có đúng ba mức khác nhau: 2, 3 và 5. Mức 3 lặp lại không tăng tử số; 7 ở trong miền nhưng ngoài tập cần thử của tiêu chí này, nên không thay cho 4. Mẫu số là bốn mức cần thử, không phải năm mục được ghi trên phiếu. Đây chưa phải bao phủ đo được khi chạy.",
+      "explanation": "Trong tập cần thử, thiết kế có đúng ba mức khác nhau: 2, 3 và 5. Mức 3 lặp lại không tăng tử số; 7 ở trong miền nhưng ngoài tập cần thử của tiêu chí này, nên không thay cho 4. Mẫu số là bốn mức cần thử, không phải năm mục được ghi trên phiếu. Đây là mức bao phủ theo thiết kế, chưa phải Test Coverage đo được khi chạy.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -420,7 +420,7 @@
       "id": "f04-04-q09",
       "lessonId": "foundation-f04-boundary-value-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Một màn hình nhận số bản lưu nguyên từ 4 đến 15. Yêu cầu là hiện “Cho lưu” từ 9 bản trở lên, thấp hơn thì hiện “Chưa đủ”. Bạn nghi phần mềm chỉ hiện “Cho lưu” từ 10 bản trở lên. Chưa chạy thử. Test Case nào có thể phân biệt yêu cầu với giả thuyết sai đó?",
+      "content": "Một màn hình nhận số lượng bản lưu, là số nguyên từ 4 đến 15. Yêu cầu là hiện “Cho lưu” từ 9 bản trở lên, thấp hơn thì hiện “Chưa đủ”. Bạn nghi phần mềm chỉ hiện “Cho lưu” từ 10 bản trở lên. Chưa chạy thử. Test Case nào có thể phân biệt yêu cầu với giả thuyết sai đó?",
       "options": [
         {
           "id": "a",
@@ -440,7 +440,7 @@
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Số 9 nằm đúng phần bị mất nếu ngưỡng tăng một đơn vị. Hai cách xử lý cho kết quả trái nhau tại đó. Ở 8, cả hai đều cho “Chưa đủ”; ở 10, cả hai đều cho “Cho lưu”. Giá trị 9,5 không thuộc miền số nguyên. Đây là cách chọn dữ liệu và kết quả mong đợi để kiểm giả thuyết, chưa phải lỗi đã quan sát.",
+      "explanation": "Theo yêu cầu, nhập 9 đã đủ để hiện “Cho lưu”. Nếu ngưỡng trong giả thuyết bị tăng lên 10, nhập 9 lại cho “Chưa đủ”. Ở 8, cả hai đều cho “Chưa đủ”; ở 10, cả hai đều cho “Cho lưu”. Giá trị 9,5 không thuộc miền số nguyên. Đây là cách chọn dữ liệu và kết quả mong đợi để kiểm giả thuyết, chưa phải lỗi đã quan sát.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -472,7 +472,7 @@
       "id": "f04-04-q10",
       "lessonId": "foundation-f04-boundary-value-analysis",
       "type": "SINGLE_CHOICE",
-      "content": "Chỉ báo tín hiệu nhận các mức chẵn từ 0 đến 20, hiển thị “Đạt” từ 12 trở lên và “Thấp” nếu nhỏ hơn 12. Thiết kế hiện có 8, 10 và 12. Nhóm chỉ xét chỗ đổi này và chưa chạy test. Nên ghi kết luận nào?",
+      "content": "Chỉ báo tín hiệu nhận các mức chẵn từ 0 đến 20, hiển thị “Đạt” từ 12 trở lên và “Thấp” nếu nhỏ hơn 12. Thiết kế hiện có 8, 10 và 12. Nhóm chỉ xét ranh giới này theo 2-value BVA và 3-value BVA, chưa chạy Test Case nào. Nên ghi kết luận nào?",
       "options": [
         {
           "id": "a",
@@ -484,7 +484,7 @@
         },
         {
           "id": "c",
-          "content": "Cả hai cách đã đủ theo thiết kế vì có dữ liệu ở hai phía chỗ đổi."
+          "content": "Cả hai cách đã đủ theo thiết kế vì có dữ liệu ở hai phía của ranh giới."
         },
         {
           "id": "d",
@@ -524,7 +524,7 @@
       "id": "f04-04-q11",
       "lessonId": "foundation-f04-boundary-value-analysis",
       "type": "MULTIPLE_CHOICE",
-      "content": "Một bảng hiệu nhận mức sáng nguyên từ 0 đến 4. Nhập 0 thì đèn tắt; nhập 1–4 thì đèn bật. Không xét dữ liệu ngoài miền. Khi lập Test Case theo 3-value BVA cho chỗ đổi 0/1, chọn tất cả nhận định đúng.",
+      "content": "Một bảng hiệu nhận mức sáng nguyên từ 0 đến 4. Nhập 0 thì đèn tắt; nhập 1–4 thì đèn bật. Không xét dữ liệu ngoài miền. Khi lập Test Case theo 3-value BVA cho ranh giới giữa 0 và 1, chọn tất cả nhận định đúng.",
       "options": [
         {
           "id": "a",

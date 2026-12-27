@@ -4,7 +4,7 @@
       "id": "f04-06-q01",
       "lessonId": "foundation-f04-state-transition-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Một máy ghi âm giả lập có hai trạng thái. Khi **Đang thu**, bấm **Đánh dấu** và còn chỗ lưu sẽ thêm một mốc vào bản ghi, máy vẫn **Đang thu**. Khi **Tạm dừng**, cùng nút đó báo “Hãy tiếp tục thu trước”, không thêm mốc và vẫn **Tạm dừng**. Nếu cả hai lần thử đều diễn ra đúng mô tả, bạn ghi chúng vào mô hình chuyển trạng thái thế nào?",
+      "content": "Một máy ghi âm giả lập có hai trạng thái. Khi **Đang thu**, bấm **Đánh dấu** và còn chỗ lưu sẽ thêm một mốc vào bản ghi, máy vẫn **Đang thu**. Khi **Tạm dừng**, cùng nút đó báo “Hãy tiếp tục thu trước”, không thêm mốc và vẫn **Tạm dừng**. Giả sử bạn thử ở hai trạng thái kể trên (lần ở Đang thu còn chỗ lưu) và cả hai lần đều cho kết quả đúng mô tả. Bạn ghi hai lần thử vào mô hình chuyển trạng thái thế nào?",
       "options": [
         {
           "id": "a",
@@ -24,7 +24,7 @@
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Self-loop (cạnh hợp lệ quay lại chính trạng thái xuất phát) ở đây là sự kiện Đánh dấu khi đang thu và còn chỗ lưu; Action (việc xảy ra khi đi qua cạnh) là thêm mốc. Ở Tạm dừng, thông báo cho biết thao tác bị từ chối, không phải mốc được thêm. Cùng kết quả “không đổi trạng thái” không đủ để gộp hai lần thử thành một cạnh hay một ô.",
+      "explanation": "Self-loop (một bước chuyển hợp lệ nhưng vẫn ở trạng thái xuất phát) ở đây là sự kiện Đánh dấu khi đang thu và còn chỗ lưu; Action (việc hệ thống thực hiện khi chuyển trạng thái) là thêm mốc. Ở Tạm dừng, thông báo cho biết thao tác bị từ chối, không phải mốc được thêm. Cùng kết quả “không đổi trạng thái” không đủ để gộp hai lần thử thành một cạnh hay một ô.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -47,7 +47,7 @@
       "id": "f04-06-q02",
       "lessonId": "foundation-f04-state-transition-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Một khung xem có ba trạng thái: **Đóng**, **Đang hiện**, **Đã ghim**. Bảng quy định: từ **Đang hiện**, khi bấm **Ghim**, nếu người xem có quyền ghim thì chuyển sang **Đã ghim** và sáng biểu tượng ghim; nếu không có quyền thì thao tác bị từ chối, hiện “Không có quyền ghim” và vẫn **Đang hiện**. Khung hiện ở **Đang hiện** và người xem không có quyền ghim. Kết quả mong đợi của lần bấm là gì?",
+      "content": "Một khung xem có ba trạng thái: **Đóng**, **Đang hiện**, **Đã ghim**. Bảng quy định: từ **Đang hiện**, khi bấm **Ghim**, nếu người xem có quyền ghim thì chuyển sang **Đã ghim** và sáng biểu tượng ghim; nếu không có quyền thì thao tác bị từ chối, hiện “Không có quyền ghim” và vẫn **Đang hiện**. Khung đang ở trạng thái **Đang hiện** và người xem không có quyền ghim. Kết quả mong đợi của lần bấm là gì?",
       "options": [
         {
           "id": "a",
@@ -67,7 +67,7 @@
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Sự kiện Ghim chỉ cho biết cột thao tác; còn phải xét trạng thái trước và Guard (điều kiện để được đi theo cạnh). Ở dòng Đang hiện, người xem không thỏa điều kiện có quyền nên bảng quy định giữ nguyên trạng thái và hiện thông báo. Không có căn cứ để ghim, sáng biểu tượng ghim hay đóng khung.",
+      "explanation": "Ngoài thao tác Ghim, cần xét trạng thái trước đó và Guard (điều kiện phải thỏa để hệ thống thực hiện bước chuyển). Ở dòng Đang hiện, người xem không thỏa điều kiện có quyền nên bảng quy định giữ nguyên trạng thái và hiện thông báo. Không có căn cứ để ghim, sáng biểu tượng ghim hay đóng khung.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -90,7 +90,7 @@
       "id": "f04-06-q03",
       "lessonId": "foundation-f04-state-transition-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Sơ đồ của bộ điều khiển có chấm bắt đầu trỏ vào **Ngoại tuyến** mà không ghi sự kiện. Hai cạnh có nhãn là **Ngoại tuyến → Đang nối** khi bấm **Kết nối** và **Đang nối → Đã nối** khi **Có tín hiệu**. Bạn mở bộ điều khiển ở trạng thái ban đầu, bấm Kết nối, thấy Đang nối, rồi dừng trước khi có tín hiệu. Bạn đã thử bao nhiêu trong hai cạnh hợp lệ có nhãn?",
+      "content": "Sơ đồ của bộ điều khiển có dấu chỉ trạng thái ban đầu trỏ vào **Ngoại tuyến** mà không ghi sự kiện. Hai cạnh có nhãn là **Ngoại tuyến → Đang nối** khi bấm **Kết nối** và **Đang nối → Đã nối** khi **Có tín hiệu**. Bạn mở bộ điều khiển ở trạng thái ban đầu, bấm Kết nối, thấy Đang nối, rồi dừng trước khi có tín hiệu. Bạn đã thử bao nhiêu trong hai cạnh hợp lệ có nhãn?",
       "options": [
         {
           "id": "a",
@@ -110,7 +110,7 @@
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Chấm bắt đầu cho biết trạng thái dùng để chuẩn bị, không phải một sự kiện đã được thử. Bạn chỉ thực hiện và quan sát cạnh Kết nối từ Ngoại tuyến. Cạnh Có tín hiệu cần sự kiện riêng, nên chưa được thử dù nó xuất hiện tiếp theo trên sơ đồ.",
+      "explanation": "Dấu chỉ trạng thái ban đầu cho biết bạn bắt đầu ở đâu, không biểu thị một sự kiện đã được thử. Bạn chỉ thực hiện và quan sát cạnh Kết nối từ Ngoại tuyến. Cạnh Có tín hiệu cần sự kiện riêng, nên chưa được thử dù nó xuất hiện tiếp theo trên sơ đồ.",
       "difficulty": "beginner",
       "references": [
         {
@@ -133,7 +133,7 @@
       "id": "f04-06-q04",
       "lessonId": "foundation-f04-state-transition-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Một thiết bị ghép đôi bắt đầu ở **Ngủ**. Chỉ có ba bước được chấp nhận: **Ngủ + Đánh thức → Đang nghe**, **Đang nghe + Chấp nhận → Đã ghép**, **Đã ghép + Tạm ngưng → Đang nghe**. Những ô khác bị từ chối và giữ nguyên trạng thái. Bạn muốn từ Ngủ đi qua vòng **Đang nghe → Đã ghép → Đang nghe** mà không thử ô bị từ chối. Chọn chuỗi thao tác và trạng thái cần đối chiếu sau mỗi bước.",
+      "content": "Một thiết bị ghép đôi bắt đầu ở **Ngủ**. Chỉ có ba bước chuyển hợp lệ: **Ngủ + Đánh thức → Đang nghe**, **Đang nghe + Chấp nhận → Đã ghép**, **Đã ghép + Tạm ngưng → Đang nghe**. Những tổ hợp trạng thái và thao tác còn lại bị từ chối và giữ nguyên trạng thái. Bạn muốn từ Ngủ đi qua vòng **Đang nghe → Đã ghép → Đang nghe** mà không thử ô bị từ chối. Chọn chuỗi thao tác và trạng thái cần đối chiếu sau mỗi bước.",
       "options": [
         {
           "id": "a",
@@ -176,7 +176,7 @@
       "id": "f04-06-q05",
       "lessonId": "foundation-f04-state-transition-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Bộ chọn phiên bản nhận các bước **Danh sách + Chọn bản v2 → Đang xem v2** và **Đang xem v2 + Quay lại → Danh sách**. Từ **Đang xem v2**, bấm **Chọn bản v2** bị từ chối, hiện “Hãy trở lại danh sách” và vẫn xem v2. Nhóm muốn thử Quay lại và ô bị từ chối trong hai trường hợp riêng. Dữ liệu chuẩn bị có thể đặt bộ chọn trực tiếp ở Đang xem v2. Kế hoạch nào dùng đúng dữ liệu chuẩn bị và ghi đúng các bước đã thử?",
+      "content": "Bộ chọn phiên bản nhận các bước **Danh sách + Chọn bản v2 → Đang xem v2** và **Đang xem v2 + Quay lại → Danh sách**. Từ **Đang xem v2**, bấm **Chọn bản v2** bị từ chối, hiện “Hãy trở lại danh sách” và vẫn xem v2. Nhóm muốn thử Quay lại và ô bị từ chối trong hai trường hợp riêng. Bạn có thể thiết lập bộ chọn trực tiếp ở trạng thái Đang xem v2 trước khi chạy Test Case. Kế hoạch nào dùng đúng dữ liệu chuẩn bị và ghi đúng các bước đã thử?",
       "options": [
         {
           "id": "a",
@@ -192,7 +192,7 @@
         },
         {
           "id": "d",
-          "content": "Đặt sẵn Đang xem v2 riêng cho hai trường hợp; thử từng nút theo bảng, không tính cạnh dùng để chuẩn bị."
+          "content": "Thiết lập Đang xem v2 trước từng Test Case; thử mỗi nút ở một Test Case riêng, không tính bước chuyển mà bạn không thực hiện."
         }
       ],
       "correctAnswers": ["d"],
@@ -223,11 +223,11 @@
       "options": [
         {
           "id": "a",
-          "content": "Lượt 1: Tăng → Sáng; Lưu mức → ghi, vẫn Sáng; Đặt lại → Dịu. Lượt 2 từ Dịu: Lưu mức → bị từ chối, không ghi, vẫn Dịu."
+          "content": "Lượt 1: Tăng → Sáng; Lưu mức → ghi, vẫn Sáng; Đặt lại → Dịu. Lượt 2 từ Dịu: Lưu mức → báo “Chưa đổi mức”, không ghi, vẫn Dịu."
         },
         {
           "id": "b",
-          "content": "Lượt 1: Tăng → Sáng; Đặt lại → Dịu; Lưu mức → ghi, vẫn Dịu. Lượt 2 từ Dịu: Lưu mức → bị từ chối, không ghi."
+          "content": "Lượt 1: Tăng → Sáng; Đặt lại → Dịu; Lưu mức → ghi, vẫn Dịu. Lượt 2 từ Dịu: Lưu mức → báo “Chưa đổi mức”, không ghi, vẫn Dịu."
         },
         {
           "id": "c",
@@ -235,11 +235,11 @@
         },
         {
           "id": "d",
-          "content": "Lượt 1: Tăng → Sáng; Lưu mức → ghi, vẫn Sáng; Đặt lại → Dịu. Lượt 2 từ Sáng: Lưu mức → bị từ chối, không ghi."
+          "content": "Lượt 1: Tăng → Sáng; Lưu mức → ghi, vẫn Sáng; Đặt lại → Dịu. Lượt 2 từ Sáng: Lưu mức → báo “Chưa đổi mức”, không ghi, vẫn Sáng."
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Chuỗi đầu đưa màn hình tới đúng nguồn của mỗi cạnh tiếp theo. Lưu mức có ghi cấu hình dù trạng thái sau vẫn là Sáng, rồi Đặt lại quay về Dịu. Để thử ô bị từ chối, bắt đầu trường hợp riêng ở Dịu: cùng sự kiện Lưu mức ở Sáng không cho kết quả đó. Kiểm cả phần ghi cấu hình/thông báo, không chỉ tên trạng thái.",
+      "explanation": "Trong chuỗi đầu, mỗi thao tác đưa màn hình tới đúng trạng thái để thực hiện thao tác tiếp theo. Lưu mức có ghi cấu hình dù trạng thái sau vẫn là Sáng, rồi Đặt lại quay về Dịu. Để thử ô bị từ chối, bắt đầu trường hợp riêng ở Dịu: cùng sự kiện Lưu mức ở Sáng không cho kết quả đó. Ở lần bị từ chối, kiểm đúng thông báo “Chưa đổi mức”, không ghi cấu hình và vẫn ở Dịu. Không chỉ kiểm tên trạng thái.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -253,7 +253,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -262,7 +262,7 @@
       "id": "f04-06-q07",
       "lessonId": "foundation-f04-state-transition-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Bộ phát màn hình có ba trạng thái **A, B, C**, mỗi trường hợp bắt đầu ở A. Bảng có chín ô (ba trạng thái × ba nút): **A + ON → B**, **B + HOLD → C**, **B + OFF → A**, **C + OFF → A** được chấp nhận; năm ô còn lại bị từ chối và giữ nguyên trạng thái. Bạn đã thử hai chuỗi: trường hợp 1 **ON, HOLD, OFF**; trường hợp 2 **ON, ON**. Các bước cho đúng kết quả của bảng. Ba phân số nào lần lượt đúng cho trạng thái xuất hiện trong các bước đã thử, cạnh hợp lệ đã đi qua và ô đã thử (kể cả bị từ chối)?",
+      "content": "Bộ phát màn hình có ba trạng thái **A, B, C**, mỗi trường hợp bắt đầu ở A. Bảng có chín ô (ba trạng thái × ba nút): **A + ON → B**, **B + HOLD → C**, **B + OFF → A**, **C + OFF → A** được chấp nhận; năm ô còn lại bị từ chối và giữ nguyên trạng thái. Bạn đã thử hai chuỗi: trường hợp 1 **ON, HOLD, OFF**; trường hợp 2 **ON, ON**. Các bước cho đúng kết quả của bảng. Tính Test Coverage theo ba tiêu chí: số trạng thái đã xuất hiện, số cạnh hợp lệ đã đi qua và số ô trạng thái–nút đã thử (kể cả ô bị từ chối). Ba phân số nào đúng theo thứ tự đó?",
       "options": [
         { "id": "a", "content": "3/3 trạng thái; 3/4 cạnh hợp lệ; 5/9 ô." },
         { "id": "b", "content": "3/3 trạng thái; 3/4 cạnh hợp lệ; 4/9 ô." },
@@ -270,7 +270,7 @@
         { "id": "d", "content": "2/3 trạng thái; 3/4 cạnh hợp lệ; 4/9 ô." }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Trường hợp 1 đi qua ba cạnh A + ON, B + HOLD và C + OFF; cả A, B, C xuất hiện. Trường hợp 2 lặp A + ON, sau đó thử ô B + ON bị từ chối. Test Coverage (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) đếm mục khác nhau: ba cạnh hợp lệ trong bốn, bốn ô trong chín. B + OFF khác C + OFF dù cùng về A; không cộng cạnh chưa đi hoặc đếm lại lần lặp. Nếu chỉ đếm A và B ở cuối hai trường hợp, bạn bỏ sót C ở giữa chuỗi thứ nhất dù C cũng xuất hiện trong bước đã thử.",
+      "explanation": "Trường hợp 1 đi qua ba cạnh A + ON, B + HOLD và C + OFF; cả A, B, C xuất hiện. Trường hợp 2 lặp A + ON, sau đó thử ô B + ON bị từ chối. Test Coverage cho biết bộ test bao phủ bao nhiêu mục cần thử theo tiêu chí đã chọn; mỗi mục chỉ được tính một lần: ba cạnh hợp lệ trong bốn, bốn ô trong chín. B + OFF khác C + OFF dù cùng về A; không cộng cạnh chưa đi hoặc đếm lại lần lặp. Nếu chỉ đếm A và B ở cuối hai trường hợp, bạn bỏ sót C ở giữa chuỗi thứ nhất dù C cũng xuất hiện trong bước đã thử.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -293,7 +293,7 @@
       "id": "f04-06-q08",
       "lessonId": "foundation-f04-state-transition-testing",
       "type": "MULTIPLE_CHOICE",
-      "content": "Bảng của màn hình cài đặt cảm ứng có ba trạng thái **Nghỉ**, **Đang chỉnh**, **Đã khóa** và ba sự kiện **Mở**, **Lưu**, **Thoát**. Năm ô hợp lệ là: Nghỉ + Mở → Đang chỉnh; Đang chỉnh + Lưu → Đang chỉnh (lưu giá trị); Đang chỉnh + Thoát → Đã khóa; Đã khóa + Thoát → Nghỉ; Đã khóa + Lưu → Đã khóa (lưu nhật ký). Bốn ô khác bị từ chối. Dữ liệu thử đặt sẵn ở Đang chỉnh. Bạn thực hiện **Lưu, Lưu, Thoát, Mở**. Giả sử cả bốn bước thực tế đúng bảng; **chọn tất cả nhận định đúng**.",
+      "content": "Bảng của màn hình cài đặt cảm ứng có ba trạng thái **Nghỉ**, **Đang chỉnh**, **Đã khóa** và ba sự kiện **Mở**, **Lưu**, **Thoát**. Năm ô hợp lệ là: Nghỉ + Mở → Đang chỉnh; Đang chỉnh + Lưu → Đang chỉnh (lưu giá trị); Đang chỉnh + Thoát → Đã khóa; Đã khóa + Thoát → Nghỉ; Đã khóa + Lưu → Đã khóa (lưu nhật ký). Bốn ô khác bị từ chối. Bạn bắt đầu ở trạng thái Đang chỉnh đã được thiết lập sẵn. Bạn thực hiện **Lưu, Lưu, Thoát, Mở**. Giả sử cả bốn bước thực tế đúng bảng; **chọn tất cả nhận định đúng**.",
       "options": [
         {
           "id": "a",
@@ -313,7 +313,7 @@
         }
       ],
       "correctAnswers": ["a", "c", "d"],
-      "explanation": "Hai lần Lưu đều dùng cùng một cạnh từ Đang chỉnh. Thoát đưa sang Đã khóa và Mở ở đó bị từ chối. Phạm vi đã thử gồm hai trạng thái, hai cạnh hợp lệ và ba ô khác nhau. Đặt sẵn ở Đang chỉnh không chứng minh đã thử Nghỉ + Mở; không cộng bước chuẩn bị hay lần Lưu lặp vào số cạnh.",
+      "explanation": "Hai lần Lưu đều dùng cùng một cạnh từ Đang chỉnh. Thoát đưa sang Đã khóa và Mở ở đó bị từ chối. Phạm vi đã thử gồm hai trạng thái, hai cạnh hợp lệ và ba ô khác nhau. Thiết lập sẵn trạng thái Đang chỉnh không có nghĩa bạn đã thực hiện bước chuyển Nghỉ + Mở; không cộng bước chuẩn bị hay lần Lưu lặp vào số cạnh.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -350,7 +350,7 @@
         { "id": "d", "content": "Mở, Chiếu, Hủy; kiểm Trống sau nút Hủy." }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Từ Trống, cần Mở để đến Chờ rồi mới thử Hủy ở đúng trạng thái trước. Không thể đi cạnh đó chỉ bằng một nút vì nguồn không phải Trống. Về Trống bằng Dừng là cạnh đã thử; bấm Hủy ở Trống hoặc Đang chiếu thử ô khác, bị từ chối. Đã thấy trạng thái đích không có nghĩa đã đi mọi cạnh dẫn tới nó.",
+      "explanation": "Từ Trống, cần Mở để đến Chờ rồi mới thử Hủy ở đúng trạng thái trước. Không thể thực hiện bước chuyển đó chỉ bằng nút Hủy, vì Hủy chỉ tạo bước chuyển cần kiểm khi bảng đang Chờ. Về Trống bằng Dừng là cạnh đã thử; bấm Hủy ở Trống hoặc Đang chiếu thử ô khác, bị từ chối. Đã thấy trạng thái đích không có nghĩa đã đi mọi cạnh dẫn tới nó.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -373,7 +373,7 @@
       "id": "f04-06-q10",
       "lessonId": "foundation-f04-state-transition-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Trong mô hình máy scan, **Đang bận + Quét lại** là ô bị từ chối: phải hiện “Đang quét” và vẫn Đang bận. Lượt đầu đã cho đúng kết quả này. Máy vẫn Đang bận, bạn bấm Quét lại lần nữa và thấy đúng thông báo, trạng thái như lần đầu. Kết luận nào chính xác?",
+      "content": "Trong mô hình máy quét, **Đang bận + Quét lại** là ô bị từ chối: phải hiện “Đang quét” và vẫn Đang bận. Lượt đầu đã cho đúng kết quả này. Máy vẫn Đang bận, bạn bấm Quét lại lần nữa và thấy đúng thông báo, trạng thái như lần đầu. Kết luận nào chính xác?",
       "options": [
         {
           "id": "a",
@@ -385,15 +385,15 @@
         },
         {
           "id": "c",
-          "content": "Không có mục coverage mới, nhưng lần thử bị từ chối phải bị ghi là không đạt."
+          "content": "Không có trạng thái, cạnh hợp lệ hay ô mới được ghi nhận, nhưng lần thử bị từ chối phải bị ghi là không đạt."
         },
         {
           "id": "d",
-          "content": "Không có mục mới; lần thử đạt vì trạng thái và phản hồi đúng."
+          "content": "Không có trạng thái, cạnh hợp lệ hay ô mới được ghi nhận; lần thử đạt vì trạng thái và phản hồi đúng."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Hai lượt dùng cùng ô Đang bận + Quét lại; không tăng số trạng thái, cạnh hợp lệ hay ô khác nhau đã thử. Đây là phép thử hành vi bị từ chối. Nó vẫn đạt khi hệ thống từ chối theo mong đợi. Không có cạnh hợp lệ chỉ vì hệ thống trả về thông báo.",
+      "explanation": "Hai lượt dùng cùng ô Đang bận + Quét lại; không tăng số trạng thái, cạnh hợp lệ hay ô khác nhau đã thử. Đây là lần thử một thao tác mà hệ thống phải từ chối. Nó vẫn đạt khi hệ thống từ chối theo mong đợi. Không có cạnh hợp lệ chỉ vì hệ thống trả về thông báo.",
       "difficulty": "beginner",
       "references": [
         {
@@ -416,11 +416,11 @@
       "id": "f04-06-q11",
       "lessonId": "foundation-f04-state-transition-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Mô hình bộ đo có ba trạng thái **Rỗi**, **Đang đo**, **Đã lưu**. Các ô được chấp nhận là Rỗi + **Bắt đầu** → Đang đo, Đang đo + **Lưu** → Đã lưu, Đã lưu + **Đóng** → Rỗi. Các ô khác bị từ chối, hiện “Chưa thể thực hiện” và giữ trạng thái. Mỗi trường hợp phải bắt đầu lại ở Rỗi. Mục tiêu là thử đúng ô bị từ chối **Đang đo + Đóng** và có thể đối chiếu từng bước. Kế hoạch nào đáp ứng?",
+      "content": "Mô hình bộ đo có ba trạng thái **Rỗi**, **Đang đo**, **Đã lưu**. Các ô được chấp nhận là Rỗi + **Bắt đầu** → Đang đo, Đang đo + **Lưu** → Đã lưu, Đã lưu + **Đóng** → Rỗi. Các ô khác bị từ chối, hiện “Chưa thể thực hiện” và giữ trạng thái. Mỗi trường hợp phải bắt đầu lại ở Rỗi. Mục tiêu là thử đúng tổ hợp bị từ chối **Đang đo + Đóng** và có thể đối chiếu từng bước. Kế hoạch nào đáp ứng?",
       "options": [
         {
           "id": "a",
-          "content": "Trường hợp 1 Bắt đầu → Đang đo; khởi tạo lại cho trường hợp 2 Đóng → từ chối, vẫn Đang đo."
+          "content": "Trường hợp 1 Bắt đầu → Đang đo; đưa mô hình về trạng thái Rỗi trước trường hợp 2 Đóng → từ chối, vẫn Đang đo."
         },
         {
           "id": "b",
@@ -436,7 +436,7 @@
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Bắt đầu và Đóng phải nằm cùng một trường hợp để Đóng xảy ra ở Đang đo; ô đó bị từ chối theo bảng. Nếu bắt đầu lại giữa hai bước, Đóng xảy ra ở Rỗi. Nếu Lưu trước, Đóng ở Đã lưu được chấp nhận. Cùng nút Đóng hoặc cùng loại thông báo không thay cho việc thử đúng trạng thái trước.",
+      "explanation": "Bắt đầu và Đóng phải nằm cùng một trường hợp để Đóng xảy ra ở Đang đo; theo bảng, khi bấm Đóng, hệ thống phải hiện “Chưa thể thực hiện” và vẫn ở Đang đo. Nếu bắt đầu lại giữa hai bước, Đóng xảy ra ở Rỗi. Nếu Lưu trước, Đóng ở Đã lưu được chấp nhận. Cùng nút Đóng hoặc cùng loại thông báo không thay cho việc thử đúng trạng thái trước.",
       "difficulty": "intermediate",
       "references": [
         {

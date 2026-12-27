@@ -12,7 +12,7 @@
         },
         {
           "id": "b",
-          "content": "Chốt tiêu chí cùng nhóm, thiết kế phép kiểm trước khi xây rồi chạy khi có phần mềm."
+          "content": "Chốt tiêu chí cùng nhóm, thiết kế Test Case trước khi lập trình, rồi chạy khi có phần mềm."
         },
         {
           "id": "a",
@@ -20,11 +20,11 @@
         },
         {
           "id": "d",
-          "content": "Cùng chốt tiêu chí trước khi xây; sau khi thấy chức năng chạy được, mới thiết kế các phép kiểm chấp nhận."
+          "content": "Cùng chốt tiêu chí trước khi xây; sau khi thấy chức năng chạy được, mới thiết kế các Test Case chấp nhận."
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Với ATDD (thiết kế phép kiểm chấp nhận trước để định hướng phát triển), nghiệp vụ, phát triển và kiểm thử dùng các ví dụ đã rõ để thiết kế phép kiểm trước khi làm tính năng. Khi có phần mềm kiểm được, mới có kết quả thực thi. Chỉ chốt tiêu chí rồi hoãn thiết kế phép kiểm đến sau, hoặc viết tự động trên yêu cầu chưa rõ, bỏ qua mục đích định hướng triển khai từ sớm.",
+      "explanation": "Với ATDD (cả nhóm thiết kế cách kiểm tra tiêu chí chấp nhận trước khi lập trình để định hướng phát triển), nghiệp vụ, phát triển và kiểm thử dùng các ví dụ đã rõ để thiết kế Test Case trước khi làm tính năng. Khi có phần mềm kiểm được, mới có kết quả thực thi. Chỉ chốt tiêu chí rồi hoãn thiết kế phép kiểm đến sau, hoặc viết tự động trên yêu cầu chưa rõ, bỏ qua mục đích định hướng triển khai từ sớm.",
       "difficulty": "beginner",
       "references": [
         {
@@ -47,7 +47,7 @@
       "id": "f04-10-q02",
       "lessonId": "foundation-f04-acceptance-test-driven-development",
       "type": "SINGLE_CHOICE",
-      "content": "Nhóm đã có ví dụ cho chú giải của nút “Lưu bản sao” khi có tên tệp. Bản nháp ghi “hiện thông báo phù hợp” khi chưa có tên. Các bên chưa chốt thông báo thay thế và hiện chưa có phần mềm để chạy. Việc nào giúp nhóm tiếp tục thiết kế kiểm thử theo ATDD?",
+      "content": "Nhóm đã có ví dụ về chú giải của nút “Lưu bản sao” khi đã có tên tệp. Riêng trường hợp chưa có tên, bản nháp chỉ ghi “hiện thông báo phù hợp”. Các bên chưa chốt thông báo thay thế và hiện chưa có phần mềm để chạy. Việc nào giúp nhóm tiếp tục thiết kế kiểm thử theo ATDD?",
       "options": [
         {
           "id": "a",
@@ -55,7 +55,7 @@
         },
         {
           "id": "d",
-          "content": "Cùng chốt lời nhắn khi thiếu tên, viết phép kiểm theo lời nhắn đó và ghi “Chưa chạy”."
+          "content": "Cùng chốt lời nhắn khi thiếu tên, viết Test Case theo lời nhắn đó và ghi “Chưa chạy”."
         },
         {
           "id": "c",
@@ -90,7 +90,7 @@
       "id": "f04-10-q03",
       "lessonId": "foundation-f04-acceptance-test-driven-development",
       "type": "SINGLE_CHOICE",
-      "content": "Tùy chọn hiện lời nhắc đã được triển khai. Một mình kiểm thử viên ghi thêm ví dụ sau khi thấy màn hình thực tế, nhưng chưa có chứng cứ các vai trò đã cùng dùng phép kiểm đó trước khi xây. Nhận định nào có căn cứ?",
+      "content": "Tùy chọn hiện lời nhắc đã được triển khai. Sau khi thấy màn hình đã được làm xong, tester tự viết thêm ví dụ. Chưa có bằng chứng cả nhóm cùng dùng Test Case đó trước khi làm tính năng. Nhận định nào có căn cứ?",
       "options": [
         {
           "id": "c",
@@ -110,7 +110,7 @@
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Phép kiểm viết sau vẫn có thể hữu ích. Điều chưa có bằng chứng là việc cộng tác làm rõ và thiết kế phép kiểm trước, rồi dùng nó để dẫn hướng triển khai. Cách diễn đạt quan sát được hay tự động hóa sau đó không chứng minh phần việc trước triển khai.",
+      "explanation": "Phép kiểm viết sau vẫn có thể hữu ích. Điều chưa có bằng chứng là việc cộng tác làm rõ và thiết kế phép kiểm trước, rồi dùng nó để định hướng việc triển khai. Cách diễn đạt quan sát được hay tự động hóa sau đó không chứng minh phần việc trước triển khai.",
       "difficulty": "beginner",
       "references": [
         {
@@ -141,19 +141,19 @@
         },
         {
           "id": "a",
-          "content": "Công khai của mình: bấm Ghim, mong ghi chú vào danh sách. Công khai của người khác: bấm Ghim, mong từ chối và danh sách không đổi. Chuyển ghi chú của mình chưa ghim sang Riêng tư, mong danh sách không đổi."
+          "content": "Công khai của mình: bấm Ghim, mong ghi chú vào danh sách. Công khai của người khác: bấm Ghim, mong hiện “Không thể ghim” và danh sách không đổi. Chuyển ghi chú của mình chưa ghim sang Riêng tư, mong danh sách không đổi."
         },
         {
           "id": "d",
-          "content": "Công khai của mình: bấm Ghim, mong ghi chú vào danh sách. Riêng tư của mình: bấm Ghim, mong từ chối nhưng danh sách thêm ghi chú. Ghi chú của mình đang ghim: chuyển sang Riêng tư, mong ghi chú rời danh sách."
+          "content": "Công khai của mình: bấm Ghim, mong ghi chú vào danh sách. Riêng tư của mình: bấm Ghim, mong hiện “Không thể ghim” nhưng danh sách thêm ghi chú. Ghi chú của mình đang ghim: chuyển sang Riêng tư, mong ghi chú rời danh sách."
         },
         {
           "id": "c",
-          "content": "Công khai của mình: bấm Ghim, mong ghi chú vào danh sách. Công khai của người khác: bấm Ghim, mong từ chối và danh sách không đổi. Ghi chú của mình đang ghim: chuyển sang Riêng tư, mong ghi chú rời danh sách."
+          "content": "Công khai của mình: bấm Ghim, mong ghi chú vào danh sách. Công khai của người khác: bấm Ghim, mong hiện “Không thể ghim” và danh sách không đổi. Ghi chú của mình đang ghim: chuyển sang Riêng tư, mong ghi chú rời danh sách."
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Cả Công khai và đúng chủ đều cần có để phép kiểm đầu mong thêm ghi chú. Ghi chú Công khai của người khác giữ một điều kiện đúng để kiểm điều kiện còn lại, với cả thông báo từ chối và danh sách giữ nguyên. Phép kiểm khi đổi trạng thái phải bắt đầu từ một ghi chú đang ghim; đổi một ghi chú chưa ghim không cho thấy mục đã được gỡ. Báo từ chối nhưng vẫn thêm cũng sai.",
+      "explanation": "Cả Công khai và đúng chủ đều cần có để phép kiểm đầu mong thêm ghi chú. Ghi chú Công khai của người khác giữ một điều kiện đúng để kiểm điều kiện còn lại, với cả thông báo “Không thể ghim” và danh sách giữ nguyên. Phép kiểm khi đổi trạng thái phải bắt đầu từ một ghi chú đang ghim; đổi một ghi chú chưa ghim không cho thấy mục đã được gỡ. Báo từ chối nhưng vẫn thêm cũng sai.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -167,7 +167,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -176,7 +176,7 @@
       "id": "f04-10-q05",
       "lessonId": "foundation-f04-acceptance-test-driven-development",
       "type": "SINGLE_CHOICE",
-      "content": "Nhóm chốt hai tiêu chí cho màn Tùy chọn điều hướng. Lưu lựa chọn “Thu gọn” thì lần sau mở lại màn vẫn thấy lựa chọn đó. Trong phiên thử bàn phím đã thiết lập, khi dùng bàn phím kích hoạt Khôi phục từ lựa chọn “Thu gọn”, hệ thống đổi về “Mở rộng” và đưa tiêu điểm tới tiêu đề “Điều hướng”. Cách thiết kế nào có phép kiểm cho chức năng Lưu và đủ cả hai quan sát khi Khôi phục?",
+      "content": "Nhóm chốt hai tiêu chí cho màn Tùy chọn điều hướng. Lưu lựa chọn “Thu gọn” thì lần sau mở lại màn vẫn thấy lựa chọn đó. Trong lượt thử bằng bàn phím, bắt đầu với lựa chọn “Thu gọn”. Khi dùng bàn phím kích hoạt Khôi phục, hệ thống đổi về “Mở rộng” và đưa Focus (vị trí nhận thao tác bàn phím) tới tiêu đề “Điều hướng”. Cách thiết kế nào có phép kiểm cho chức năng Lưu và đủ cả hai quan sát khi Khôi phục?",
       "options": [
         {
           "id": "c",
@@ -184,19 +184,19 @@
         },
         {
           "id": "a",
-          "content": "Lưu “Thu gọn”, mở lại và đọc lựa chọn. Kích hoạt Khôi phục bằng bàn phím từ “Thu gọn”, xem lựa chọn “Mở rộng” và xem vị trí cuộn có đổi không."
+          "content": "Lưu “Thu gọn”, mở lại và đọc lựa chọn. Kích hoạt Khôi phục bằng bàn phím từ “Thu gọn”, xem lựa chọn “Mở rộng” và xem vị trí cuộn của màn hình có thay đổi không."
         },
         {
           "id": "d",
-          "content": "Lưu “Thu gọn”, mở lại và đọc lựa chọn. Dùng chuột kích hoạt Khôi phục, kiểm “Mở rộng” và vị trí tiêu điểm."
+          "content": "Lưu “Thu gọn”, mở lại và đọc lựa chọn. Dùng chuột kích hoạt Khôi phục, kiểm “Mở rộng” và vị trí Focus."
         },
         {
           "id": "b",
-          "content": "Lưu rồi mở lại để kiểm “Thu gọn”. Từ “Thu gọn”, Khôi phục bằng bàn phím; kiểm “Mở rộng” và tiêu điểm tại tiêu đề “Điều hướng”."
+          "content": "Lưu rồi mở lại để kiểm “Thu gọn”. Từ “Thu gọn”, Khôi phục bằng bàn phím; kiểm “Mở rộng” và Focus tại tiêu đề “Điều hướng”."
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Việc mở lại mới đối chiếu được lựa chọn đã giữ. Với Khôi phục, cần đúng điều kiện dùng bàn phím, kiểm giá trị trở về mặc định và tiêu điểm ở đúng tiêu đề. Cuộn trang không chứng minh vị trí tiêu điểm. Lời nhắn lưu xong và thao tác chuột không thay cho hai điều kiện đã chốt.",
+      "explanation": "Việc mở lại mới đối chiếu được lựa chọn đã giữ. Với Khôi phục, cần đúng điều kiện dùng bàn phím, kiểm giá trị trở về mặc định và Focus ở đúng tiêu đề. Việc trang cuộn không chứng minh Focus đã ở đúng nơi. Lời nhắn lưu xong và thao tác chuột không thay cho hai điều kiện đã chốt.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -219,7 +219,7 @@
       "id": "f04-10-q06",
       "lessonId": "foundation-f04-acceptance-test-driven-development",
       "type": "MULTIPLE_CHOICE",
-      "content": "Trong mô hình tùy chọn báo ngoại tuyến, từ chế độ đang lưu, chọn chế độ được hỗ trợ rồi bấm Lưu sẽ đổi giá trị đã lưu và hiện “Đã lưu”. Tắt tiếng và Có lời nhắc đều được hỗ trợ. Mục Rung là lựa chọn thử không được hỗ trợ: bấm Lưu khi chọn mục đó phải hiện “Không hỗ trợ” và giữ chế độ đang lưu. Chọn tất cả Test Case (mô tả dữ liệu, thao tác và kết quả mong đợi) khớp với các tiêu chí này.",
+      "content": "Trong mô hình tùy chọn thông báo ngoại tuyến, khi chọn một chế độ được hỗ trợ rồi bấm Lưu, hệ thống thay giá trị đã lưu bằng chế độ vừa chọn và hiện “Đã lưu”. Tắt tiếng và Có lời nhắc đều được hỗ trợ. Mục Rung là lựa chọn thử không được hỗ trợ: nếu chọn mục này rồi bấm Lưu phải hiện “Không hỗ trợ” và giữ chế độ đang lưu. Chọn tất cả Test Case (mô tả dữ liệu, thao tác và kết quả mong đợi) khớp với các tiêu chí này.",
       "options": [
         {
           "id": "a",
@@ -262,7 +262,7 @@
       "id": "f04-10-q07",
       "lessonId": "foundation-f04-acceptance-test-driven-development",
       "type": "SINGLE_CHOICE",
-      "content": "Nhóm chốt: khi Ẩn kết quả cuối cùng, danh sách trống và hiện lời nhắn “Không còn kết quả”. Lời nhắn phải xuất hiện chậm nhất sau 3 nhịp, tính từ khi hệ thống xác nhận thao tác Ẩn; lời nhắn vẫn hiện khi danh sách còn trống. Đồng hồ của mô hình chỉ đếm nhịp nguyên. Bạn thiết kế phép kiểm với xác nhận ở nhịp 20 và điểm quan sát ở nhịp 23. Cặp điều cần đối chiếu nào đúng?",
+      "content": "Nhóm chốt: khi Ẩn kết quả cuối cùng, danh sách trống và hiện lời nhắn “Không còn kết quả”. Lời nhắn phải xuất hiện chậm nhất sau 3 nhịp, tính từ khi hệ thống xác nhận thao tác Ẩn; lời nhắn vẫn hiện khi danh sách còn trống. Đồng hồ mô phỏng chỉ đếm các nhịp nguyên. Trong Test Case đang thiết kế, giả sử hệ thống xác nhận thao tác Ẩn ở nhịp 20; bạn dự kiến quan sát ở nhịp 23. Cặp điều cần đối chiếu nào đúng?",
       "options": [
         {
           "id": "c",
@@ -282,7 +282,7 @@
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Phép kiểm chức năng đối chiếu danh sách trống và đúng lời nhắn. Điều kiện thời gian gồm cả đúng 3 nhịp, nên có thể kiểm lời nhắn đã nhìn thấy được tại hạn là nhịp 23. Một quan sát ở nhịp 23 không cho biết đó là nhịp đầu tiên nó xuất hiện. Đây là thiết kế chưa chạy, không phải kết quả đạt.",
+      "explanation": "Phép kiểm chức năng đối chiếu danh sách trống và đúng lời nhắn. Điều kiện thời gian gồm cả đúng 3 nhịp, nên có thể kiểm lời nhắn đã nhìn thấy được khi đến hạn ở nhịp 23. Một quan sát ở nhịp 23 không cho biết đó là nhịp đầu tiên nó xuất hiện. Đây là thiết kế chưa chạy, không phải kết quả đạt.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -305,27 +305,27 @@
       "id": "f04-10-q08",
       "lessonId": "foundation-f04-acceptance-test-driven-development",
       "type": "SINGLE_CHOICE",
-      "content": "Trình sửa chú thích có hai tiêu chí đã chốt: (1) khi lưu mẫu “Tối”, mở lại màn Chỉnh sửa phải thấy mẫu “Tối” còn được chọn; (2) ở vùng xem trước mà mỗi dòng chứa tối đa 12 ký tự, câu “Sân ga lúc sớm” phải hiển thị đủ, được xuống dòng ở khoảng trắng. Hai Test Case hiện có đều chỉ lưu và mở lại màn Chỉnh sửa để kiểm mẫu đã chọn, một ca trên mỗi thẻ. Phép kiểm nào bổ sung tiêu chí chưa được nối với phép kiểm?",
+      "content": "Trình sửa chú thích có hai tiêu chí đã chốt: (1) khi lưu mẫu “Tối”, mở lại màn Chỉnh sửa phải thấy mẫu “Tối” còn được chọn; (2) ở vùng xem trước mà mỗi dòng chứa tối đa 12 ký tự, câu “Sân ga lúc sớm” phải hiển thị đủ, được xuống dòng ở khoảng trắng. Hai Test Case hiện có đều chỉ lưu rồi mở lại màn Chỉnh sửa để kiểm mẫu đã chọn. Test Case nào kiểm được tiêu chí còn thiếu?",
       "options": [
         {
           "id": "b",
-          "content": "Dùng vùng xem trước rộng 12 ký tự; đổi mẫu thành “Tối” rồi mở lại màn Chỉnh sửa, kiểm còn chọn “Tối”."
+          "content": "Dùng vùng xem trước giới hạn 12 ký tự mỗi dòng; đổi mẫu thành “Tối” rồi mở lại màn Chỉnh sửa, kiểm còn chọn “Tối”."
         },
         {
           "id": "d",
-          "content": "Dùng vùng rộng 12 ký tự; mở xem trước và kiểm có nhãn “Tối”, không đối chiếu câu đã hiển thị."
+          "content": "Dùng vùng xem trước giới hạn 12 ký tự mỗi dòng; mở xem trước và kiểm có nhãn “Tối”, không đối chiếu câu đã hiển thị."
         },
         {
           "id": "c",
-          "content": "Mở xem trước câu “Sân ga lúc sớm” ở vùng rộng 20 ký tự; kiểm cả câu hiển thị trên một dòng."
+          "content": "Mở xem trước câu “Sân ga lúc sớm” ở vùng giới hạn 20 ký tự mỗi dòng; kiểm cả câu hiển thị trên một dòng."
         },
         {
           "id": "a",
-          "content": "Với vùng 12 ký tự, mở xem trước câu đã nêu; kiểm đủ chữ và chỉ xuống dòng ở khoảng trắng."
+          "content": "Với vùng xem trước giới hạn 12 ký tự mỗi dòng, mở xem trước câu đã nêu; kiểm cả câu hiển thị đầy đủ, mỗi dòng không quá 12 ký tự và chỉ xuống dòng ở khoảng trắng."
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Hai ca cũ kiểm trạng thái mẫu sau khi lưu. Ca mới cần đúng câu, chiều rộng và hai quan sát theo tiêu chí hiển thị: không mất chữ, xuống dòng tại khoảng trắng. Thay thẻ hay nhãn mẫu không kiểm phần đó; chiều rộng 20 thay đổi bối cảnh. Thiếu ca thiết kế không nói phần mềm đã có lỗi.",
+      "explanation": "Hai Test Case hiện có kiểm trạng thái mẫu sau khi lưu. Test Case mới cần đúng câu và ba điều cần quan sát theo tiêu chí hiển thị: cả câu hiện đầy đủ, mỗi dòng có tối đa 12 ký tự, và chỉ xuống dòng tại khoảng trắng. Thay mẫu hay kiểm nhãn mẫu không kiểm phần đó; chiều rộng 20 thay đổi bối cảnh. Thiếu Test Case trong thiết kế không nói phần mềm đã có lỗi.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -339,7 +339,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -348,27 +348,27 @@
       "id": "f04-10-q09",
       "lessonId": "foundation-f04-acceptance-test-driven-development",
       "type": "SINGLE_CHOICE",
-      "content": "Ba tiêu chí cho ngôn ngữ giao diện đã được chốt: (1) đổi từ Tiếng Việt sang English thì nhãn “Cài đặt” đổi thành “Settings”; (2) sau thao tác đổi đó bằng bàn phím, tiêu điểm vẫn ở nút Ngôn ngữ; (3) từ English, chọn Khôi phục thì nhãn trở về “Cài đặt”. Ca A và B đều đổi từ Tiếng Việt sang English bằng bàn phím. A đối chiếu nhãn, B đối chiếu tiêu điểm. Nên sửa bộ Test Case thế nào?",
+      "content": "Ba tiêu chí cho ngôn ngữ giao diện đã được chốt: (1) đổi từ Tiếng Việt sang English thì nhãn “Cài đặt” đổi thành “Settings”; (2) sau thao tác đổi đó bằng bàn phím, tiêu điểm vẫn ở nút Ngôn ngữ; (3) từ English, chọn Khôi phục thì nhãn trở về “Cài đặt”. Hai Test Case A và B đều đổi từ Tiếng Việt sang English bằng bàn phím. A đối chiếu nhãn, B đối chiếu tiêu điểm. Nên sửa bộ Test Case thế nào?",
       "options": [
         {
           "id": "a",
-          "content": "Giữ A, bỏ B vì dùng cùng bước đổi, rồi thêm ca Khôi phục từ English."
+          "content": "Giữ A, bỏ B vì dùng cùng bước đổi, rồi thêm một Test Case Khôi phục từ English."
         },
         {
           "id": "b",
-          "content": "Giữ cả hai ca nhưng thay kết quả mong đợi của B bằng nhãn “Cài đặt” ngay sau thao tác đổi sang English."
+          "content": "Giữ cả hai Test Case nhưng thay kết quả mong đợi của B bằng nhãn “Cài đặt” ngay sau thao tác đổi sang English."
         },
         {
           "id": "d",
-          "content": "Giữ A và B, không thêm ca vì có thể suy ra Khôi phục đúng từ việc đổi sang English."
+          "content": "Giữ A và B, không thêm Test Case vì có thể suy ra Khôi phục đúng từ việc đổi sang English."
         },
         {
           "id": "c",
-          "content": "Kiểm cả nhãn lẫn tiêu điểm, có thể trong cùng ca; thêm ca chọn Khôi phục từ English và kiểm nhãn “Cài đặt”."
+          "content": "Kiểm cả nhãn lẫn tiêu điểm, có thể trong cùng một Test Case; thêm Test Case chọn Khôi phục từ English và kiểm nhãn “Cài đặt”."
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Cùng dữ liệu và thao tác không làm hai kết quả mong đợi trùng nhau. Dù giữ hai ca hay gộp, phải kiểm cả nhãn lẫn tiêu điểm. Khôi phục bắt đầu ở trạng thái khác và là thao tác khác, nên cần phép kiểm riêng cho tiêu chí 3; không suy ra đúng từ chiều đổi ngôn ngữ còn lại.",
+      "explanation": "Cùng dữ liệu và thao tác không làm hai kết quả mong đợi trùng nhau. Dù giữ hai Test Case hay gộp thành một, phải kiểm cả nhãn lẫn tiêu điểm. Khôi phục bắt đầu ở trạng thái khác và là thao tác khác, nên cần Test Case riêng cho tiêu chí 3; không suy ra đúng từ chiều đổi ngôn ngữ còn lại.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -391,11 +391,11 @@
       "id": "f04-10-q10",
       "lessonId": "foundation-f04-acceptance-test-driven-development",
       "type": "SINGLE_CHOICE",
-      "content": "Bảng truy vết của một tính năng cho thấy mỗi tiêu chí chấp nhận đều đã nối tới ít nhất một Test Case có dữ liệu, thao tác và kết quả mong đợi. Cả bộ đang ở trạng thái “Chưa chạy”. Báo cáo nào đúng với bằng chứng hiện có?",
+      "content": "Bảng truy vết của một tính năng ghi rõ: mỗi tiêu chí chấp nhận có ít nhất một Test Case tương ứng, với dữ liệu, thao tác và kết quả mong đợi. Cả bộ đang ở trạng thái “Chưa chạy”. Báo cáo nào đúng với bằng chứng hiện có?",
       "options": [
         {
           "id": "b",
-          "content": "Đủ phép kiểm thiết kế theo bảng. Chưa có kết quả chạy để kết luận đáp ứng tiêu chí."
+          "content": "Theo bảng, đã có Test Case để kiểm từng tiêu chí. Chưa có kết quả chạy để kết luận đáp ứng tiêu chí."
         },
         {
           "id": "a",
@@ -434,7 +434,7 @@
       "id": "f04-10-q11",
       "lessonId": "foundation-f04-acceptance-test-driven-development",
       "type": "SINGLE_CHOICE",
-      "content": "Công cụ nhập chú thích đã chốt: nếu mã chưa tồn tại, hệ thống lưu chính dòng chữ vừa nhập cho mã đó. Nếu mã đã tồn tại, công cụ phải báo “Mã đã có” và không thay dòng chữ đang lưu. Ca hiện có nhập mã K8 chưa tồn tại với “Sương sớm”, rồi đọc lại đúng dòng chữ của K8. Giữ ca hiện có và chọn phần bổ sung ít nhất để kiểm đủ hành vi đã chốt.",
+      "content": "Công cụ nhập chú thích đã chốt: nếu mã chưa tồn tại, hệ thống lưu chính dòng chữ vừa nhập cho mã đó. Nếu mã đã tồn tại, công cụ phải báo “Mã đã có” và không thay dòng chữ đang lưu. Test Case hiện có nhập mã K8 chưa tồn tại với “Sương sớm”, rồi đọc lại đúng dòng chữ của K8. Giữ Test Case hiện có. Bạn chỉ muốn bổ sung một Test Case để kiểm đủ phần hành vi còn thiếu. Chọn cách đáp ứng yêu cầu đó.",
       "options": [
         {
           "id": "d",
@@ -442,7 +442,7 @@
         },
         {
           "id": "a",
-          "content": "Thêm ca nhập mã P4 chưa tồn tại với “Nắng nhẹ”, rồi đọc lại chữ của P4."
+          "content": "Thêm Test Case nhập mã P4 chưa tồn tại với “Nắng nhẹ”, rồi đọc lại chữ của P4."
         },
         {
           "id": "b",
@@ -454,7 +454,7 @@
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Ca K8 đã kiểm nhánh mã mới. Một ca trùng mã với dòng chữ mới khác chữ đang lưu đủ để kiểm cả lời báo và việc không ghi đè. Chỉ nhìn lời báo bỏ sót dữ liệu đã lưu; nhập lại đúng chữ cũ không phân biệt giữ nguyên với ghi đè bằng cùng giá trị.",
+      "explanation": "Test Case K8 được thiết kế để kiểm nhánh mã mới. Một Test Case dùng mã đã có nhưng nhập dòng chữ khác với nội dung đang lưu là đủ để kiểm cả lời báo và việc không ghi đè. Chỉ nhìn lời báo bỏ sót dữ liệu đã lưu; nhập lại đúng chữ cũ không phân biệt giữ nguyên với ghi đè bằng cùng giá trị.",
       "difficulty": "intermediate",
       "references": [
         {

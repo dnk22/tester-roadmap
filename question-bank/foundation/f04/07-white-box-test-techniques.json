@@ -4,7 +4,7 @@
       "id": "f04-07-q01",
       "lessonId": "foundation-f04-white-box-test-techniques",
       "type": "SINGLE_CHOICE",
-      "content": "Mô hình tạo ảnh thu nhỏ có ba thao tác mang nhãn: **S1** mở ảnh, **S2** thu nhỏ ảnh, **S3** hiện ảnh. Sau S1 có điểm quyết định **D**: ảnh rộng hơn mức cho phép thì qua S2, nếu không thì tới S3. Dòng ghi chú “chiều rộng tính bằng pixel” chỉ giải thích sơ đồ, không phải thao tác. Một lượt dò tay đi **S1 → D → S2 → S3**. Theo quy ước chỉ đếm thao tác S1–S3, Statement Coverage (tỷ lệ câu lệnh có thể thực thi đã đi qua) của lượt dò là bao nhiêu?",
+      "content": "Mô hình tạo ảnh thu nhỏ có ba thao tác mang nhãn: **S1** mở ảnh, **S2** thu nhỏ ảnh, **S3** hiện ảnh. Sau S1 có điểm quyết định **D**: ảnh rộng hơn mức cho phép thì qua S2, nếu không thì tới S3. Dòng ghi chú “chiều rộng tính bằng pixel” chỉ giải thích sơ đồ, không phải thao tác. Khi lần theo sơ đồ bằng tay, bạn đi **S1 → D → S2 → S3**. Theo quy ước chỉ đếm thao tác S1–S3, Statement Coverage (tỷ lệ câu lệnh có thể thực thi đã đi qua) trong ví dụ này là bao nhiêu?",
       "options": [
         {
           "id": "a",
@@ -16,7 +16,7 @@
         },
         {
           "id": "c",
-          "content": "3/3: cả S1, S2 và S3 đều xuất hiện trong lượt dò."
+          "content": "3/3: cả S1, S2 và S3 đều xuất hiện trên đường đã đi qua."
         },
         {
           "id": "d",
@@ -24,7 +24,7 @@
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Tập cần đếm đã nêu là S1, S2, S3 và đường đã dò chứa đủ cả ba. D quyết định đường đi nhưng không phải câu lệnh được đếm theo quy ước của câu hỏi; ghi chú cũng không phải thao tác. Lượt dò này cho 3/3 câu lệnh trong mô hình, không phải số đo từ chạy phần mềm.",
+      "explanation": "Ba câu lệnh cần đếm là S1, S2, S3. Đường đã đi qua chứa đủ cả ba. D quyết định đường đi nhưng không phải câu lệnh được đếm theo quy ước của câu hỏi; ghi chú cũng không phải thao tác. Kết quả lần theo sơ đồ là 3/3 câu lệnh trong mô hình, không phải số đo từ chạy phần mềm.",
       "difficulty": "beginner",
       "references": [
         {
@@ -47,7 +47,7 @@
       "id": "f04-07-q02",
       "lessonId": "foundation-f04-white-box-test-techniques",
       "type": "SINGLE_CHOICE",
-      "content": "Mô hình tạo phụ đề có bốn câu lệnh được đánh dấu S1, S2, S3, S4. Ba lượt dò với ba tệp mẫu cho: tệp A đi qua **S1, S2, S4**; tệp B đi qua **S1, S2, S4**; tệp C đi qua **S1, S4**. Khi gộp cả ba lượt, hãy cho biết Statement Coverage (tỷ lệ câu lệnh có thể thực thi đã đi qua) và câu lệnh còn thiếu.",
+      "content": "Mô hình tạo phụ đề có bốn câu lệnh được đánh dấu S1, S2, S3, S4. Khi lần theo sơ đồ với ba tệp mẫu, bạn ghi lại: tệp A đi qua **S1, S2, S4**; tệp B đi qua **S1, S2, S4**; tệp C đi qua **S1, S4**. Khi gộp cả ba lượt, hãy cho biết Statement Coverage (tỷ lệ câu lệnh có thể thực thi đã đi qua) và câu lệnh còn thiếu.",
       "options": [
         { "id": "a", "content": "3/4; còn thiếu câu lệnh S3." },
         { "id": "b", "content": "2/4; còn thiếu S2 và S3." },
@@ -55,7 +55,7 @@
         { "id": "d", "content": "3/4; còn thiếu câu lệnh S2." }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Gộp các lượt bằng hợp của các tập câu lệnh: S1, S2, S4. Phần lặp lại ở tệp B không thêm câu lệnh; lượt C cũng không xóa S2 đã đi qua ở A và B. S3 chưa xuất hiện ở lượt nào nên kết quả là 3/4, không phụ thuộc số tệp khác nhau.",
+      "explanation": "Gộp các câu lệnh khác nhau đã gặp ở cả ba lượt: S1, S2 và S4. Phần lặp lại ở tệp B không thêm câu lệnh; lượt C cũng không xóa S2 đã đi qua ở A và B. S3 chưa xuất hiện ở lượt nào nên kết quả là 3/4, không phụ thuộc số tệp khác nhau.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -121,7 +121,7 @@
       "id": "f04-07-q04",
       "lessonId": "foundation-f04-white-box-test-techniques",
       "type": "SINGLE_CHOICE",
-      "content": "Trong mô hình hiệu chỉnh điểm ảnh, các cạnh của sơ đồ là **E1**: Điểm vào → D; **E2**: D đúng → Hiệu chỉnh; **E3**: D sai → Điểm ra; **E4**: Hiệu chỉnh → Điểm ra. Một lượt dò làm D đúng và đi đến Điểm ra. Theo quy ước của bài này, Branch Coverage đếm lượt đi qua các cạnh khác nhau trong cả bốn cạnh đã nêu. Lượt dò bao phủ cạnh nào và được bao nhiêu?",
+      "content": "Trong mô hình hiệu chỉnh điểm ảnh, các cạnh của sơ đồ là **E1**: Điểm vào → D; **E2**: D đúng → Hiệu chỉnh; **E3**: D sai → Điểm ra; **E4**: Hiệu chỉnh → Điểm ra. Bạn lần theo sơ đồ với một trường hợp làm D đúng, đi đến Điểm ra. Trong bài này, Branch Coverage (tỷ lệ cạnh trong luồng điều khiển đã đi qua) được tính trên tổng bốn cạnh nêu trên. Bạn đã đi qua những cạnh nào, tỷ lệ là bao nhiêu?",
       "options": [
         { "id": "a", "content": "E2; 1/2 cạnh." },
         { "id": "b", "content": "E1, E2, E4; 3/4 cạnh." },
@@ -129,7 +129,7 @@
         { "id": "d", "content": "E1, E2, E3, E4; 4/4 cạnh." }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Lượt dò đi từ Điểm vào qua E1, chọn E2 khi D đúng và theo E4 từ Hiệu chỉnh ra ngoài. Điểm ra còn có cạnh E3 đi vào nhưng lượt dò không dùng nó. Branch Coverage (tỷ lệ cạnh luồng điều khiển đã được đi qua) ở đây chứa cả hai cạnh không phụ thuộc quyết định mới, không chỉ hai lựa chọn đúng/sai ở D.",
+      "explanation": "Khi lần theo sơ đồ, bạn đi từ Điểm vào qua E1, chọn E2 khi D đúng và theo E4 từ Hiệu chỉnh ra ngoài. Điểm ra còn có cạnh E3 đi vào nhưng bạn không đi qua cạnh đó. Branch Coverage (tỷ lệ cạnh luồng điều khiển đã được đi qua) ở đây tính cả cạnh đi vào D và cạnh đi từ Hiệu chỉnh tới Điểm ra, không chỉ hai lựa chọn đúng/sai ở D.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -152,7 +152,7 @@
       "id": "f04-07-q05",
       "lessonId": "foundation-f04-white-box-test-techniques",
       "type": "SINGLE_CHOICE",
-      "content": "Một công cụ xuất bản vẽ luôn đi qua câu lệnh **S1** chuẩn bị và **S4** trả kết quả. Từ điểm chọn chế độ D: **Bản nét** đi qua **S2** rồi S4; **Bản màu** đi qua **S3** rồi S4; **Dùng bản lưu** đi thẳng tới S4. Các cạnh nối những điểm vừa nêu đều thuộc đồ thị. Bộ test mới thử Bản nét và Bản màu. Báo cáo cho biết đã qua đủ bốn câu lệnh. Bạn kiểm gì thêm để biết bộ test còn thiếu gì về Branch Coverage (tỷ lệ cạnh luồng điều khiển đã được đi qua)?",
+      "content": "Một công cụ xuất bản vẽ luôn đi qua câu lệnh **S1** chuẩn bị và **S4** trả kết quả. Từ điểm chọn chế độ D: **Bản nét** đi qua **S2** rồi S4; **Bản màu** đi qua **S3** rồi S4; **Dùng bản lưu** đi thẳng tới S4. Các cạnh nối những điểm vừa nêu đều thuộc đồ thị. Bộ test mới thử Bản nét và Bản màu. Báo cáo cho biết đã qua đủ bốn câu lệnh. Để đạt 100% Branch Coverage (tỷ lệ cạnh trong luồng điều khiển đã đi qua) trên đồ thị này, bộ test hiện tại có cần chạy thêm Test Case không? Chọn phương án.",
       "options": [
         {
           "id": "a",
@@ -172,7 +172,7 @@
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Hai lượt trước đi qua S2 và S3 rồi tới S4. Chúng đã chạm mọi câu lệnh nhưng chưa dùng đường tắt đi từ D thẳng tới S4. Các cạnh được xác định bởi điểm đầu, điểm đến và đường được chọn chứ không gộp theo đích. Tập trung thêm một lượt Dùng bản lưu giúp thử chính cạnh còn thiếu; không suy ra phần mềm đã đúng.",
+      "explanation": "Hai lượt trước đi qua S2 và S3 rồi tới S4. Chúng đã đi qua cả bốn câu lệnh nhưng chưa dùng đường tắt đi từ D thẳng tới S4. Các cạnh được xác định bởi điểm đầu, điểm đến và đường được chọn chứ không gộp theo đích. Tập trung thêm một lượt Dùng bản lưu giúp thử chính cạnh còn thiếu; không suy ra phần mềm đã đúng.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -195,7 +195,7 @@
       "id": "f04-07-q06",
       "lessonId": "foundation-f04-white-box-test-techniques",
       "type": "MULTIPLE_CHOICE",
-      "content": "Một sơ đồ hiển thị chú giải khảo sát có năm cạnh: **E1** đi vào điểm chọn D; **E2** từ D tới Chú giải đầy đủ; **E3** từ D tới Chú giải rút gọn; **E4** từ Chú giải đầy đủ tới Điểm ra; **E5** từ Chú giải rút gọn tới Điểm ra. Hai lượt chạy đều ghi đúng chuỗi **E1 → E2 → E4**. Xét Test Coverage (mức bao phủ theo tiêu chí đang xét) của cạnh trong sơ đồ này, **chọn tất cả nhận định đúng**.",
+      "content": "Một sơ đồ hiển thị chú giải khảo sát có năm cạnh: **E1** đi vào điểm chọn D; **E2** từ D tới Chú giải đầy đủ; **E3** từ D tới Chú giải rút gọn; **E4** từ Chú giải đầy đủ tới Điểm ra; **E5** từ Chú giải rút gọn tới Điểm ra. Hai lượt chạy đều ghi đúng chuỗi **E1 → E2 → E4**. Xét Test Coverage theo các cạnh đã đi qua trong sơ đồ này, **chọn tất cả nhận định đúng**.",
       "options": [
         {
           "id": "a",
@@ -215,7 +215,7 @@
         }
       ],
       "correctAnswers": ["a", "b"],
-      "explanation": "Hai lượt cùng đi qua tập E1, E2, E4, nên hợp vẫn có ba cạnh; E3 và E5 chưa xuất hiện. E4 được tính dù không có điều kiện mới. Thực hiện D không chứng minh đã đi mọi lối ra, và một bản ghi cạnh càng không cho biết mọi tổ hợp điều kiện bên trong quyết định.",
+      "explanation": "Hai lượt cùng đi qua tập E1, E2, E4, nên gộp hai lượt vẫn chỉ có ba cạnh khác nhau; E3 và E5 chưa xuất hiện. E4 được tính dù không có điều kiện mới. Thực hiện D không chứng minh đã đi mọi lối ra, và một bản ghi cạnh càng không cho biết mọi tổ hợp điều kiện bên trong quyết định.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -238,7 +238,7 @@
       "id": "f04-07-q07",
       "lessonId": "foundation-f04-white-box-test-techniques",
       "type": "SINGLE_CHOICE",
-      "content": "Quy tắc của một mô hình tạo bản tin thử quy định: giữ **mã phòng**, bỏ **ghi chú nội bộ** khỏi bản tin công khai. Phiên bản mô tả cấu trúc có hai đường để chọn khổ trình bày nhưng không có bước hay quy tắc lọc trường nào. Bộ test cấu trúc đã đi hết các câu lệnh và cạnh của mô hình. Phép kiểm nào có thể làm lộ thiếu sót so với yêu cầu?",
+      "content": "Quy tắc của một mô hình tạo bản tin thử quy định: giữ **mã phòng**, bỏ **ghi chú nội bộ** khỏi bản tin công khai. Sơ đồ xử lý có hai đường đi tùy khổ trình bày, nhưng không có bước hay quy tắc lọc trường dữ liệu. Bộ test cấu trúc đã đi hết các câu lệnh và cạnh của mô hình. Test Case nào có thể phát hiện thiếu sót so với yêu cầu?",
       "options": [
         {
           "id": "a",
@@ -297,11 +297,11 @@
         },
         {
           "id": "d",
-          "content": "Chờ yêu cầu đầy đủ mới ghi đường chưa thử, vì khoảng thiếu coverage chỉ tính được khi có mockup màn hình."
+          "content": "Chờ yêu cầu đầy đủ mới ghi đường chưa thử, vì phần chưa được bao phủ chỉ xác định được khi có bản thiết kế giao diện."
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Cấu trúc đã đủ để thấy đường chưa được đi qua và đề xuất dữ liệu kích hoạt nó. Tuy nhiên, chưa có Test Oracle (căn cứ để đối chiếu đúng sai) cụ thể về hiển thị. Ghi tách khoảng thiếu coverage và phần cần làm rõ; đừng lấy cách hiển thị đang có làm chuẩn hoặc ghi lỗi chưa có tiêu chí và quan sát.",
+      "explanation": "Cấu trúc đã đủ để thấy đường chưa được đi qua và đề xuất dữ liệu kích hoạt nó. Tuy nhiên, chưa có Test Oracle (căn cứ để đối chiếu đúng sai) cụ thể về hiển thị. Ghi rõ nhánh chưa được thử và tiêu chí cần hỏi lại, tách hai việc đó với nhau; đừng lấy cách hiển thị đang có làm chuẩn hoặc ghi lỗi chưa có tiêu chí và quan sát.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -324,7 +324,7 @@
       "id": "f04-07-q09",
       "lessonId": "foundation-f04-white-box-test-techniques",
       "type": "SINGLE_CHOICE",
-      "content": "Quy tắc màn hình phòng đã duyệt ghi giá trị **DỌN** hiển thị “Đang dọn phòng”, giá trị **KHÁCH** hiển thị “Đang có khách”. Trong mô hình, cả hai giá trị hợp lệ đều đi cùng chuỗi: đọc giá trị → tra nhãn → hiện nhãn. Bộ test đã dùng DỌN và đi qua đủ ba câu lệnh. Bạn nghi bảng tra nhãn gán nhầm **KHÁCH**; phép kiểm nào phân biệt được điều đó mà không cần đường cấu trúc mới?",
+      "content": "Quy tắc màn hình phòng đã duyệt ghi giá trị **DỌN** hiển thị “Đang dọn phòng”, giá trị **KHÁCH** hiển thị “Đang có khách”. Trong mô hình, cả hai giá trị hợp lệ đều đi cùng chuỗi: đọc giá trị → tra nhãn → hiện nhãn. Bộ test đã dùng DỌN và đi qua đủ ba câu lệnh. Bạn nghi bảng tra nhãn gán nhầm **KHÁCH**; Test Case nào có thể phát hiện việc gán sai nhãn dù chương trình vẫn dùng cùng chuỗi ba câu lệnh?",
       "options": [
         {
           "id": "a",
@@ -367,7 +367,7 @@
       "id": "f04-07-q10",
       "lessonId": "foundation-f04-white-box-test-techniques",
       "type": "SINGLE_CHOICE",
-      "content": "Mô hình đồng bộ bảng thông tin có đúng năm cạnh đã liệt kê. Nhật ký của bộ test lưu được ít nhất một lần đi qua từng cạnh trong năm cạnh. Không có dữ liệu so sánh nội dung sau đồng bộ và bộ test chưa theo dõi mọi chuỗi lặp. Kết luận nào nên ghi?",
+      "content": "Mô hình đồng bộ bảng thông tin có đúng năm cạnh đã liệt kê. Nhật ký cho thấy bộ Test Case đã đi qua mỗi cạnh trong năm cạnh ít nhất một lần. Không có dữ liệu so sánh nội dung sau đồng bộ và bộ test chưa theo dõi mọi chuỗi lặp. Kết luận nào nên ghi?",
       "options": [
         {
           "id": "a",

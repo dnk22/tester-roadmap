@@ -4,7 +4,7 @@
       "id": "f04-09-q01",
       "lessonId": "foundation-f04-collaborative-test-design",
       "type": "SINGLE_CHOICE",
-      "content": "Trong buổi đối chiếu hai bản thảo, một biên tập viên cần lưu đoạn đang xem để lần sau quay lại đúng chỗ. Câu nào nêu nhu cầu và giá trị của User Story mà không chốt trước cách xây tính năng?",
+      "content": "Trong buổi đối chiếu hai bản thảo, một biên tập viên cần lưu đoạn đang xem để lần sau quay lại đúng chỗ. Cách viết User Story nào nêu rõ biên tập viên cần làm gì và vì sao mà không chốt trước cách xây tính năng?",
       "options": [
         {
           "id": "d",
@@ -47,27 +47,27 @@
       "id": "f04-09-q02",
       "lessonId": "foundation-f04-collaborative-test-design",
       "type": "SINGLE_CHOICE",
-      "content": "Một công cụ sắp xếp thẻ có mục tiêu: người chỉ dùng bàn phím phải nhận ra tay nắm dùng để di chuyển thẻ khi đặt tiêu điểm vào đó. Cả nhóm đang làm rõ hành vi trước khi chọn cách hiển thị. Cách phối hợp nào hữu ích nhất?",
+      "content": "Công cụ sắp xếp thẻ có phần điều khiển để đổi vị trí của từng thẻ. Người dùng chỉ dùng bàn phím cần nhận ra phần điều khiển đó khi bàn phím đang điều khiển nó. Cả nhóm chưa chọn cách báo hiệu và đang làm rõ hành vi mong muốn. Cách phối hợp nào hữu ích nhất?",
       "options": [
         {
           "id": "b",
-          "content": "Nghiệp vụ nhắc lại nhu cầu, phát triển chọn hiệu ứng, kiểm thử kiểm theo hiệu ứng đã chọn."
+          "content": "Nghiệp vụ nhắc lại nhu cầu, phát triển tự quyết định hiệu ứng hiển thị, kiểm thử xác nhận hiệu ứng đã chọn."
         },
         {
           "id": "d",
-          "content": "Nghiệp vụ làm rõ điều cần nhận ra, phát triển nêu giới hạn tiêu điểm, kiểm thử đưa ví dụ và đề xuất dấu hiệu để cả nhóm chốt."
+          "content": "Nghiệp vụ làm rõ nhu cầu, phát triển nêu giới hạn thao tác bàn phím, kiểm thử đưa ví dụ và dấu hiệu để cả nhóm thống nhất."
         },
         {
           "id": "c",
-          "content": "Nghiệp vụ nêu thao tác người dùng cần làm, phát triển nêu cách đặt tiêu điểm, rồi để kiểm thử tự chọn dấu hiệu nào được tính là nhận ra."
+          "content": "Nghiệp vụ nêu thao tác người dùng cần làm, phát triển giải thích cách di chuyển bằng bàn phím, rồi để kiểm thử tự chọn dấu hiệu nào được tính là nhận ra."
         },
         {
           "id": "a",
-          "content": "Nghiệp vụ chọn màu tay nắm, phát triển mô tả chi phí, kiểm thử xác nhận màu đó có xuất hiện."
+          "content": "Nghiệp vụ chọn màu cho phần điều khiển, phát triển mô tả chi phí, kiểm thử xác nhận màu đó có xuất hiện."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Ba góc nhìn bổ sung cho nhau: giá trị cần giữ, dữ liệu hoặc giới hạn thực hiện, và ví dụ có thể quan sát. Màu hay hiệu ứng chỉ là cách làm khả dĩ. Người kiểm thử có thể đề xuất dấu hiệu, nhưng không tự biến đề xuất đó thành tiêu chí. Không cần đúng ba người, miễn những góc nhìn này được trao đổi.",
+      "explanation": "Ba góc nhìn bổ sung cho nhau: điều người dùng cần đạt được, giới hạn về kỹ thuật, và ví dụ về kết quả có thể quan sát. Màu hoặc hiệu ứng chỉ là những cách hiển thị có thể cân nhắc. Người kiểm thử có thể đề xuất dấu hiệu, nhưng không tự biến đề xuất đó thành tiêu chí. Không cần đúng ba người, miễn những góc nhìn này được trao đổi.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -90,7 +90,7 @@
       "id": "f04-09-q03",
       "lessonId": "foundation-f04-collaborative-test-design",
       "type": "SINGLE_CHOICE",
-      "content": "Bản nháp story ghi: “Người dùng có thể xuất ghi chú theo ngôn ngữ đã chọn và chia sẻ tệp cho người được phép.” Chưa rõ người dùng được chọn ngôn ngữ nào hoặc ai được phép nhận tệp. Khi dùng INVEST (sáu góc nhìn để xem lại một story), nhóm nên làm gì trước khi ước lượng?",
+      "content": "Bản nháp story ghi: “Người dùng có thể xuất ghi chú theo ngôn ngữ đã chọn và chia sẻ tệp cho người được phép.” Chưa rõ người dùng được chọn ngôn ngữ nào hoặc ai được phép nhận tệp. Khi dùng INVEST (sáu tiêu chí để xem lại chất lượng của một User Story), nhóm nên làm gì trước khi ước lượng?",
       "options": [
         {
           "id": "b",
@@ -110,7 +110,7 @@
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Ví dụ cụ thể giúp cả nhóm biết phải kiểm gì, ước lượng sát hơn và xem việc nào đủ độc lập. Tách câu chữ không tự làm rõ phạm vi. Một ngôn ngữ mẫu không giải quyết quyền nhận tệp, còn tên tệp không quyết định ai được nhận.",
+      "explanation": "Ví dụ cụ thể giúp cả nhóm biết phải kiểm gì, ước lượng sát hơn và xem việc nào đủ độc lập. Chỉ tách câu thành hai phần không tự làm rõ phạm vi công việc. Một ngôn ngữ mẫu không giải quyết quyền nhận tệp, còn tên tệp không quyết định ai được nhận.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -133,7 +133,7 @@
       "id": "f04-09-q04",
       "lessonId": "foundation-f04-collaborative-test-design",
       "type": "SINGLE_CHOICE",
-      "content": "Nhóm làm dải thông tin tiến độ đọc. Ghi chú 1 nói “Tôi muốn biết mình đã đọc đến đâu để quay lại dễ hơn”. Trong buổi 2, nhóm bàn cả trường hợp chưa đọc trang nào. Sau buổi đó, nhóm ghi điều 3: với tài liệu 12 trang đã đọc 0 trang, dải thông tin hiện “0/12 trang”. Theo 3Cs, cách ghép nào đúng?",
+      "content": "Nhóm chuẩn bị dải thông tin tiến độ đọc:\n\n1. Ghi lại: “Tôi muốn biết mình đã đọc đến đâu để quay lại dễ hơn”.\n2. Nhóm trao đổi cả trường hợp chưa đọc trang nào.\n3. Sau buổi trao đổi, nhóm thống nhất: với tài liệu 12 trang đã đọc 0 trang, dải thông tin hiện “0/12 trang”.\n\nTheo 3Cs, cách ghép nào đúng?",
       "options": [
         {
           "id": "b",
@@ -176,7 +176,7 @@
       "id": "f04-09-q05",
       "lessonId": "foundation-f04-collaborative-test-design",
       "type": "SINGLE_CHOICE",
-      "content": "Nhóm chốt quy tắc xem trước ảnh: ở mục Tùy chọn, khi bật Xem trước cho ảnh đã lưu chú thích, vùng xem trước phải hiện chính chú thích đó. Lúc đầu, Xem trước đang tắt và ảnh Bìa có chú thích “Vườn sớm”. Cách viết Given/When/Then nào giữ đúng quy tắc cho riêng ảnh này?",
+      "content": "Nhóm chốt quy tắc xem trước ảnh: ở mục Tùy chọn, khi bật Xem trước cho ảnh đã lưu chú thích, vùng xem trước phải hiện chính chú thích đó. Ban đầu, tùy chọn Xem trước đang tắt. Ảnh Bìa đã lưu chú thích “Vườn sớm”. Cách viết Given/When/Then nào giữ đúng quy tắc cho riêng ảnh này?",
       "options": [
         {
           "id": "d",
@@ -210,7 +210,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -219,7 +219,7 @@
       "id": "f04-09-q06",
       "lessonId": "foundation-f04-collaborative-test-design",
       "type": "SINGLE_CHOICE",
-      "content": "Nhóm mới thống nhất một ví dụ của trình nghe: đang phát bản Âm mưa, bấm Tạm dừng thì nhãn đổi thành “Đã tạm dừng”. Chưa có thỏa thuận cho những bản khác hoặc khi đang không phát. Để biết có thể viết quy tắc Acceptance Criteria (các điều tính năng cần đáp ứng) cho nhiều trường hợp hay chưa, nên hỏi gì?",
+      "content": "Nhóm mới thống nhất một ví dụ của trình nghe: đang phát bản Âm mưa, bấm Tạm dừng thì nhãn đổi thành “Đã tạm dừng”. Chưa có thỏa thuận cho những bản khác hoặc khi đang không phát. Cần hỏi gì trước khi dùng ví dụ này để viết Acceptance Criteria (những điều tính năng cần đáp ứng) cho nhiều bản ghi hoặc trạng thái khác nhau?",
       "options": [
         {
           "id": "c",
@@ -274,7 +274,7 @@
         },
         {
           "id": "b",
-          "content": "When hệ thống phát hiện thẻ “Mây” được đưa vào vùng nhìn thấy, trước khi người dùng chọn Chi tiết."
+          "content": "When hệ thống phát hiện thẻ “Mây” được đưa vào phần màn hình đang hiển thị, trước khi người dùng chọn Chi tiết."
         },
         {
           "id": "d",
@@ -282,7 +282,7 @@
         }
       ],
       "correctAnswers": ["a", "c"],
-      "explanation": "Given mô tả điều đã có. Then nêu hai điều người kiểm có thể đối chiếu sau khi chọn Chi tiết: mô tả đúng và vùng xem trước vẫn đóng. Đưa thẻ vào vùng nhìn thấy không phải hành động đã chốt. Nơi lấy dữ liệu không nằm trong tiêu chí hành vi này.",
+      "explanation": "Given mô tả điều đã có. Then nêu hai điều người kiểm có thể đối chiếu sau khi chọn Chi tiết: mô tả đúng và vùng xem trước vẫn đóng. Đưa thẻ vào phần màn hình đang hiển thị không phải hành động đã chốt. Nơi lấy dữ liệu không nằm trong tiêu chí hành vi này.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -305,7 +305,7 @@
       "id": "f04-09-q08",
       "lessonId": "foundation-f04-collaborative-test-design",
       "type": "SINGLE_CHOICE",
-      "content": "Một story về nhãn trên bảng ghi: “Nhãn đã lưu trữ phải có dấu phù hợp.” Nhóm chưa thống nhất người dùng cần nhìn thấy dấu hay dòng chữ nào. Definition of Done (chuẩn chất lượng chung để hoàn thành Increment) của nhóm yêu cầu bộ kiểm thử hồi quy được chỉ định chạy đạt cho mọi Increment. Cách xử lý nào cho bạn căn cứ để viết phép kiểm của story?",
+      "content": "Một story về nhãn trên bảng ghi: “Nhãn đã lưu trữ phải có dấu phù hợp.” Nhóm chưa thống nhất người dùng cần nhìn thấy dấu hiệu hay dòng chữ nào. Definition of Done (chuẩn chất lượng chung cho mỗi phần sản phẩm hoàn thành, tức Increment) của nhóm yêu cầu bộ kiểm thử hồi quy được chỉ định phải chạy đạt cho mọi Increment. Cách xử lý nào cho bạn căn cứ để viết phép kiểm của story?",
       "options": [
         {
           "id": "d",
@@ -313,7 +313,7 @@
         },
         {
           "id": "a",
-          "content": "Chờ bộ hồi quy đạt, rồi dùng dấu xuất hiện trên bản chạy làm kết quả mong đợi cho story."
+          "content": "Chờ bộ hồi quy đạt, rồi dùng dấu xuất hiện trên phần mềm đang thử làm kết quả mong đợi cho story."
         },
         {
           "id": "b",
@@ -325,7 +325,7 @@
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Nhóm cần làm rõ hành vi nhìn thấy được của riêng story trước khi lấy nó làm căn cứ đối chiếu. Bộ hồi quy đạt là một yêu cầu chất lượng chung, không tự chốt dấu cho nhãn này. Biểu tượng vòng tròn mới là đề xuất, còn ảnh trên bản chạy chỉ ghi điều thực tế, không biến chữ “phù hợp” thành kết quả mong đợi.",
+      "explanation": "Nhóm cần làm rõ hành vi nhìn thấy được của riêng story trước khi lấy nó làm căn cứ đối chiếu. Bộ hồi quy đạt là một yêu cầu chất lượng chung, không cho biết nhãn này phải có dấu hiệu gì. Biểu tượng vòng tròn mới là đề xuất, còn ảnh chụp phần mềm đang thử chỉ ghi điều thực tế, không biến chữ “phù hợp” thành kết quả mong đợi.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -348,7 +348,7 @@
       "id": "f04-09-q09",
       "lessonId": "foundation-f04-collaborative-test-design",
       "type": "SINGLE_CHOICE",
-      "content": "Màn hình so sánh hai bản tài liệu có tiêu chí nháp “phải dễ tiếp cận”. Nhóm chưa nói rõ người dùng nào, họ muốn thao tác gì hay cần nhận được dấu hiệu nào. Bạn nên hỏi gì để có thể viết một phép kiểm dựa trên thỏa thuận, thay vì chọn giải pháp thay nhóm?",
+      "content": "Màn hình so sánh hai bản tài liệu có tiêu chí nháp “phải dễ tiếp cận”. Nhóm chưa nói rõ người dùng nào, họ muốn thao tác gì hay cần nhận được dấu hiệu nào. Bạn nên hỏi gì để có thể viết một phép kiểm dựa trên thỏa thuận, thay vì tự quyết định cách triển khai thay cho cả nhóm?",
       "options": [
         {
           "id": "c",
@@ -391,7 +391,7 @@
       "id": "f04-09-q10",
       "lessonId": "foundation-f04-collaborative-test-design",
       "type": "SINGLE_CHOICE",
-      "content": "Nhóm chốt cho story xem danh sách đoạn phim: tên dài phải xuống dòng và đọc đủ ở chế độ danh sách hẹp. Chia trang là một ý tưởng chưa chốt. Người phát triển định thêm Unit Test (phép kiểm một phần nhỏ của phần mềm). Chuẩn hoàn thành của nhóm yêu cầu ghi lại kết quả Review (rà soát) cho mọi thay đổi. Dòng nào là điều người dùng có thể yêu cầu story này đáp ứng?",
+      "content": "Nhóm chốt cho story xem danh sách đoạn phim: tên dài phải xuống dòng và đọc đủ ở chế độ danh sách hẹp. Chia trang là một ý tưởng chưa chốt. Người phát triển định thêm Unit Test (phép kiểm một phần nhỏ của phần mềm). Chuẩn hoàn thành của nhóm yêu cầu ghi lại kết quả Review (rà soát) cho mọi thay đổi. Lựa chọn nào mô tả hành vi mà người dùng cần thấy ở tính năng này?",
       "options": [
         {
           "id": "a",

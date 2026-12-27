@@ -4,27 +4,27 @@
       "id": "f04-02-q01",
       "lessonId": "foundation-f04-test-design-test-cases",
       "type": "SINGLE_CHOICE",
-      "content": "Bản đặc tả TXT-2 quy định: khi chuyển bảng một hàng đã được sao chép sang văn bản thuần, hai ô liên tiếp cách nhau đúng một ký tự tab, không chèn dấu cách. Quy ước `⟨TAB⟩` tượng trưng cho một ký tự tab. Test Case nào đủ để một tester khác thực hiện và kiểm riêng quy tắc TXT-2?",
+      "content": "Bạn có một bảng gồm đúng một hàng với hai ô `Sáng` và `Chiều`. Đặc tả TXT-2 quy định: khi chuyển bảng đã sao chép sang văn bản thuần, hai ô liên tiếp cách nhau đúng một ký tự tab, không chèn dấu cách. Quy ước `⟨TAB⟩` tượng trưng cho một ký tự tab. Test Case nào đủ để một tester khác thực hiện và kiểm riêng quy tắc TXT-2?",
       "options": [
         {
           "id": "a",
-          "content": "Sao chép hai ô bất kỳ trong một hàng, chọn Chuyển sang văn bản thuần; ghi lại văn bản công cụ hiển thị."
+          "content": "Sao chép bảng, chọn Chuyển sang văn bản thuần; ghi lại văn bản công cụ hiển thị."
         },
         {
           "id": "b",
-          "content": "Sao chép hai ô `Sáng` và `Chiều` trong một hàng, chọn Chuyển sang văn bản thuần; mong đợi `Sáng Chiều`."
+          "content": "Sao chép bảng, chọn Chuyển sang văn bản thuần; kiểm `Sáng` và `Chiều` cách nhau đúng một dấu cách."
         },
         {
           "id": "c",
-          "content": "Sao chép hai ô `Sáng` và `Chiều` trong một hàng, chọn Chuyển sang văn bản thuần; dùng kết quả quan sát để điền mong đợi."
+          "content": "Sao chép bảng, chọn Chuyển sang văn bản thuần; dùng kết quả quan sát để điền mong đợi."
         },
         {
           "id": "d",
-          "content": "Sao chép hai ô `Sáng` và `Chiều` trong một hàng, chọn Chuyển sang văn bản thuần; mong đợi `Sáng⟨TAB⟩Chiều`."
+          "content": "Sao chép bảng, chọn Chuyển sang văn bản thuần; kiểm `Sáng` và `Chiều` cách nhau đúng một ký tự tab (`⟨TAB⟩`), không có dấu cách xen giữa."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Test Case mô tả cách kiểm một tình huống để người khác có thể làm lại. Phương án này nêu đúng dữ liệu và trạng thái đã sao chép, hành động, cùng chuỗi phải quan sát được theo TXT-2. Dấu cách không phải tab. Kết quả thực tế chưa có cho đến khi tester chạy, nên không dùng nó để điền hoặc thay kết quả mong đợi.",
+      "explanation": "Test Case mô tả cách kiểm một tình huống để người khác có thể làm lại. Phương án này nêu rõ cách xử lý bảng có dữ liệu đã cho và kiểm đúng phần phân cách mà TXT-2 quy định: giữa `Sáng` và `Chiều` có đúng một ký tự tab, không chèn dấu cách. Quy tắc này không mô tả toàn bộ văn bản sau khi chuyển đổi. Kết quả thực tế chưa có cho đến khi tester chạy, nên không dùng nó để điền hoặc thay kết quả mong đợi.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -39,7 +39,7 @@
         }
       ],
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "translations": null
     }
   },
@@ -48,7 +48,7 @@
       "id": "f04-02-q02",
       "lessonId": "foundation-f04-test-design-test-cases",
       "type": "SINGLE_CHOICE",
-      "content": "Trình vẽ chỉ xuất được bản vẽ đã lưu. Nhóm thống nhất: nếu bản vẽ lưu với tên `Sơ đồ kho`, sau khi chọn Xuất, mục Tệp đã xuất phải có `Sơ đồ kho.svg`. Cách ghi nào phân biệt đúng precondition (điều phải có trước khi chạy), thao tác kiểm và kết quả mong đợi?",
+      "content": "Trình vẽ chỉ xuất được bản vẽ đã lưu. Nhóm thống nhất: nếu bản vẽ lưu với tên `Sơ đồ kho`, sau khi chọn Xuất, mục Tệp đã xuất phải có `Sơ đồ kho.svg`. Cách ghi nào phân biệt đúng Precondition (điều kiện cần chuẩn bị trước khi chạy Test Case), thao tác kiểm và kết quả mong đợi?",
       "options": [
         {
           "id": "a",
@@ -156,7 +156,7 @@
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Test Oracle là căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thật. Trong tình huống này, quy tắc đã duyệt chỉ rõ `Hoàn tất`. Hai quan sát về `Đã đọc` có ích khi điều tra sai khác, nhưng không thay được oracle. Tên Test Case chỉ mô tả mục đích kiểm.",
+      "explanation": "Test Oracle là căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế. Trong tình huống này, quy tắc đã duyệt chỉ rõ `Hoàn tất`. Hai quan sát về `Đã đọc` có ích khi điều tra sai khác, nhưng không thay được oracle. Tên Test Case chỉ mô tả mục đích kiểm.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -180,7 +180,7 @@
       "id": "f04-02-q05",
       "lessonId": "foundation-f04-test-design-test-cases",
       "type": "SINGLE_CHOICE",
-      "content": "Phạm vi có đúng năm điều kiện A, B, C, D, E. Khi thiết kế, T1 kiểm A và D; T2 kiểm A và C; T3 kiểm C và D; T4 kiểm Z, không thuộc phạm vi. Chưa chạy Test Case nào. Theo số điều kiện khác nhau mà các Test Case được thiết kế để kiểm, độ bao phủ trong phạm vi và phần còn thiếu là gì?",
+      "content": "Phạm vi có đúng năm điều kiện A, B, C, D, E. Các Test Case được thiết kế như sau: T1 để kiểm A và D; T2 để kiểm A và C; T3 để kiểm C và D; T4 để kiểm Z, không thuộc phạm vi. Chưa chạy Test Case nào. Theo số điều kiện khác nhau mà các Test Case được thiết kế để kiểm, Test Coverage theo thiết kế và phần còn thiếu là gì?",
       "options": [
         {
           "id": "a",
@@ -200,7 +200,7 @@
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Chỉ đếm mỗi điều kiện trong phạm vi một lần: hợp của T1, T2 và T3 là A, C, D. T4 không thêm điều kiện nào trong năm điều kiện đã chốt. Đây là Test Coverage theo thiết kế (ba trong năm điều kiện được nhắm tới), không phải tỷ lệ đã chạy hoặc số Test Case đạt.",
+      "explanation": "Mỗi điều kiện trong phạm vi chỉ tính một lần. Gộp những điều kiện có Test Case tương ứng ở T1, T2 và T3, ta được A, C, D. T4 không thêm điều kiện nào trong năm điều kiện đã chốt. Đây là Test Coverage theo thiết kế (ba trong năm điều kiện được nhắm tới), không phải tỷ lệ đã chạy hoặc số Test Case đạt.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -272,19 +272,19 @@
       "options": [
         {
           "id": "a",
-          "content": "Cả hai đều dùng kiểm thử hộp đen vì thao tác diễn ra trên giao diện."
+          "content": "Cả hai đều dùng Black-box Testing vì thao tác diễn ra trên giao diện."
         },
         {
           "id": "b",
-          "content": "An dùng kiểm thử hộp trắng vì cần dữ liệu tên; Bình dùng kiểm thử hộp đen vì cũng bấm nút Sắp xếp."
+          "content": "An dùng White-box Testing vì cần dữ liệu tên; Bình dùng Black-box Testing vì cũng bấm nút Sắp xếp."
         },
         {
           "id": "c",
-          "content": "Cả hai đều dùng kiểm thử hộp trắng vì hai lượt thử đi qua cùng một chức năng."
+          "content": "Cả hai đều dùng White-box Testing vì hai lượt thử đi qua cùng một chức năng."
         },
         {
           "id": "d",
-          "content": "An dùng kiểm thử hộp đen từ đặc tả hành vi; Bình dùng kiểm thử hộp trắng từ cấu trúc nội bộ."
+          "content": "An dùng Black-box Testing từ đặc tả hành vi; Bình dùng White-box Testing từ cấu trúc nội bộ."
         }
       ],
       "correctAnswers": ["d"],
@@ -316,23 +316,23 @@
       "options": [
         {
           "id": "a",
-          "content": "Dùng sự cố cũ để nghĩ đến ảnh sát mép và kiểm giả thuyết lệch góc bằng cách dựa trên kinh nghiệm."
+          "content": "Dùng sự cố cũ để nghĩ đến ảnh sát mép và kiểm giả thuyết lệch góc bằng Experience-based Testing."
         },
         {
           "id": "b",
-          "content": "Dựa vào kích thước đã cam kết để chọn dữ liệu, rồi gọi đây là kiểm thử hộp trắng vì kiểm được hai số."
+          "content": "Dựa vào kích thước đã cam kết để chọn dữ liệu, rồi gọi đây là White-box Testing vì kiểm được hai số."
         },
         {
           "id": "c",
-          "content": "Dựa vào hai nhánh trên sơ đồ để chọn đầu vào đi qua từng nhánh bằng kiểm thử hộp trắng."
+          "content": "Dựa vào hai nhánh trên sơ đồ để chọn đầu vào đi qua từng nhánh bằng White-box Testing."
         },
         {
           "id": "d",
-          "content": "Dựa vào cam kết kích thước để chọn đầu vào và đối chiếu ảnh kết quả bằng kiểm thử hộp đen."
+          "content": "Dựa vào cam kết kích thước để chọn đầu vào và đối chiếu ảnh kết quả bằng Black-box Testing."
         }
       ],
       "correctAnswers": ["a", "c", "d"],
-      "explanation": "Experience-based Testing (chọn điều đáng thử từ kinh nghiệm) dùng lỗi cũ để gợi ý trường hợp sát mép; nó không tự chứng minh lỗi lặp lại. Sơ đồ giúp chọn đầu vào theo cấu trúc, còn đặc tả giúp thiết kế kiểm từ hành vi cam kết. Việc kiểm hai số không khiến test trở thành hộp trắng. Các cách có thể bổ sung cho nhau.",
+      "explanation": "Experience-based Testing (chọn điều đáng thử từ kinh nghiệm) dùng lỗi cũ để gợi ý trường hợp sát mép; nó không tự chứng minh lỗi lặp lại. Sơ đồ giúp chọn đầu vào theo cấu trúc, còn đặc tả giúp thiết kế kiểm từ hành vi cam kết. Việc kiểm hai số không khiến test trở thành White-box Testing. Các cách có thể bổ sung cho nhau.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -356,11 +356,11 @@
       "id": "f04-02-q09",
       "lessonId": "foundation-f04-test-design-test-cases",
       "type": "SINGLE_CHOICE",
-      "content": "Bộ lọc dịch vụ cần kiểm đúng ba điều kiện thiết kế: F1 chỉ hiện thẻ thuộc khu đã chọn; F2 khi không khớp, danh sách rỗng và có dòng `Không tìm thấy dịch vụ`; F3 bỏ chọn khu thì hiện lại thẻ của cả hai khu đã nạp. Hai Test Case hiện kiểm F1 và F3. Một test sắp xếp ngoài phạm vi đã đạt. Thiết kế bổ sung nào lấp đúng khoảng trống?",
+      "content": "Bộ lọc dịch vụ cần kiểm đúng ba điều kiện thiết kế: F1 chỉ hiện thẻ thuộc khu đã chọn; F2 khi không khớp, danh sách rỗng và có dòng `Không tìm thấy dịch vụ`; F3 bỏ chọn khu thì hiện lại thẻ của cả hai khu đã nạp. Hai Test Case hiện có được thiết kế để kiểm F1 và F3. Một test sắp xếp ngoài phạm vi đã đạt. Thiết kế bổ sung nào lấp đúng khoảng trống?",
       "options": [
         {
           "id": "a",
-          "content": "Chọn khu Tây có hai dịch vụ; kiểm cả hai thẻ miền Tây xuất hiện, dù dữ liệu ở khu khác chưa được kiểm."
+          "content": "Chọn khu Tây có hai dịch vụ; kiểm cả hai thẻ ở khu Tây xuất hiện, dù dữ liệu ở khu khác chưa được kiểm."
         },
         {
           "id": "b",
@@ -420,7 +420,7 @@
         }
       ],
       "correctAnswers": ["b"],
-      "explanation": "Thay đổi cấu trúc có thể tạo mục cần kiểm mới, dẫu hợp đồng công khai giữ nguyên. Hãy rà lại Test Case hộp trắng theo nhánh thực sự tồn tại. Test Case hộp đen còn phù hợp có thể dùng để kiểm hồi quy; không nên bỏ oracle hành vi chỉ vì đã đi qua nhánh, cũng không mặc định kết quả cũ là bằng chứng chạy cho bản mới.",
+      "explanation": "Thay đổi cấu trúc có thể tạo mục cần kiểm mới, dẫu hợp đồng công khai giữ nguyên. Hãy rà lại Test Case thiết kế theo cấu trúc bên trong để xét các nhánh hiện có. Test Case dựa vào đặc tả còn phù hợp có thể dùng để kiểm hồi quy; không nên bỏ Test Oracle dựa vào hành vi đã chốt chỉ vì đã đi qua nhánh, cũng không mặc định kết quả cũ là bằng chứng chạy cho bản mới.",
       "difficulty": "intermediate",
       "references": [
         {

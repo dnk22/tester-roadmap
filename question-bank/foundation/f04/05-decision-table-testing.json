@@ -4,7 +4,7 @@
       "id": "f04-05-q01",
       "lessonId": "foundation-f04-decision-table-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Công cụ tạo tệp biểu đồ nếu biểu đồ đã lưu; nếu chưa lưu thì không tạo tệp và không thêm chú giải. Với tệp được tạo, bật ô “Kèm chú giải” thì tệp có chú giải, tắt ô thì tệp không có chú giải. Cả bốn tổ hợp đầu vào đều có thể gửi. Theo thứ tự `(đã lưu, kèm chú giải)`: `(Có, Có)`, `(Có, Không)`, `(Không, Có)`, `(Không, Không)`, dãy kết quả mong đợi nào đúng?",
+      "content": "Nếu biểu đồ chưa lưu, công cụ không tạo tệp hay thêm chú giải. Nếu biểu đồ đã lưu, công cụ tạo tệp. Khi tạo tệp, ô “Kèm chú giải” đang bật thì thêm chú giải, đang tắt thì không thêm. Cả bốn tổ hợp đầu vào đều có thể gửi. Xét các cặp giá trị theo thứ tự `(đã lưu, kèm chú giải)`: `(Có, Có)`, `(Có, Không)`, `(Không, Có)`, `(Không, Không)`, dãy kết quả mong đợi nào đúng?",
       "options": [
         {
           "id": "a",
@@ -24,7 +24,7 @@
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Biểu đồ đã lưu thì tạo tệp; bật hay tắt ô chỉ đổi việc thêm chú giải. Biểu đồ chưa lưu thì không có tệp để thêm chú giải, kể cả khi ô được bật. Nếu chỉ ghi một hành động, ta dễ biến “không có chú giải” thành “không có tệp”, hoặc vô tình tạo tệp trong hai trường hợp chưa lưu.",
+      "explanation": "Biểu đồ đã lưu thì tạo tệp; bật hay tắt ô chỉ quyết định tệp có chú giải hay không. Biểu đồ chưa lưu thì không có tệp để thêm chú giải, kể cả khi ô được bật. Nếu chỉ ghi một hành động, ta dễ biến “không có chú giải” thành “không có tệp”, hoặc vô tình tạo tệp trong hai trường hợp chưa lưu.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -68,7 +68,7 @@
         },
         {
           "id": "a",
-          "content": "Ghi nhận xung đột; hỏi nên gửi hay đưa vào chờ trước khi chốt kỳ vọng."
+          "content": "Ghi nhận xung đột; hỏi nên gửi hay đưa bản tin vào hàng chờ trước khi chốt kỳ vọng."
         },
         {
           "id": "d",
@@ -108,7 +108,7 @@
       "id": "f04-05-q03",
       "lessonId": "foundation-f04-decision-table-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Màn hình có cờ “Trình chiếu” và cờ “Phủ toàn màn hình”. Chỉ được bật “Phủ toàn màn hình” khi bật “Trình chiếu”; bật “Trình chiếu” không bắt buộc phải phủ toàn màn hình. Khi cả hai tắt, giữ màn hình thường; khi chỉ bật “Trình chiếu”, mở khung nổi; khi bật cả hai, phủ toàn màn hình. Bảng nháp mới có hai cột cho cả hai tắt và cả hai bật. Cần bổ sung cột nào?",
+      "content": "Màn hình có hai tùy chọn bật/tắt: “Trình chiếu” và “Phủ toàn màn hình”. Chỉ được bật “Phủ toàn màn hình” khi bật “Trình chiếu”; bật “Trình chiếu” không bắt buộc phải phủ toàn màn hình. Khi tắt cả hai tùy chọn, hệ thống giữ màn hình thường. Nếu chỉ bật “Trình chiếu”, hệ thống mở khung nổi; nếu bật cả hai, hệ thống phủ toàn màn hình. Bảng nháp mới có hai cột cho cả hai tắt và cả hai bật. Cần bổ sung cột nào?",
       "options": [
         {
           "id": "a",
@@ -128,7 +128,7 @@
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Điều kiện “Phủ bật thì Trình chiếu bật” chỉ loại tổ hợp Trình chiếu tắt / Phủ bật. Tổ hợp bật Trình chiếu nhưng tắt Phủ vẫn hợp lệ và có hành động đã ghi là mở khung nổi. Hai cờ không phải kiểu chỉ được bật đúng một cờ. Việc một tổ hợp còn thiếu trong bảng cũng không làm nó trở thành bất khả thi.",
+      "explanation": "Điều kiện “Phủ bật thì Trình chiếu bật” chỉ loại tổ hợp Trình chiếu tắt / Phủ bật. Tổ hợp bật Trình chiếu nhưng tắt Phủ vẫn hợp lệ và có hành động đã ghi là mở khung nổi. Không có quy tắc bắt buộc chỉ được bật một trong hai tùy chọn. Việc một tổ hợp còn thiếu trong bảng cũng không làm nó trở thành bất khả thi.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -160,7 +160,7 @@
       "id": "f04-05-q04",
       "lessonId": "foundation-f04-decision-table-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Bốn quy tắc xem trước bản in đều khả thi. Với bản nháp, dùng giấy A4 hay A5 đều mở xem trước và không ghi nhật ký. Với bản chính thức, cả A4 và A5 đều mở xem trước; chỉ A4 ghi nhật ký. Bảng đang kiểm cả hai hành động. Giữ nguyên loại bản, cặp nào có thể gộp bằng cách bỏ phân biệt cỡ giấy?",
+      "content": "Bốn quy tắc xem trước bản in đều khả thi. Với bản nháp, dùng giấy A4 hay A5 đều mở xem trước và không ghi nhật ký. Với bản chính thức, cả A4 và A5 đều mở xem trước; chỉ A4 ghi nhật ký. Bảng đang kiểm cả hai hành động. Xét riêng bản nháp và bản chính thức. Với loại bản nào bạn có thể gộp hai quy tắc A4/A5 mà không cần phân biệt cỡ giấy?",
       "options": [
         {
           "id": "a",
@@ -212,7 +212,7 @@
       "id": "f04-05-q05",
       "lessonId": "foundation-f04-decision-table-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Một thẻ có thể bật hoặc tắt chú thích bật lên. Khi bật, loại chú thích bắt buộc là Chữ hoặc Hình. Khi tắt, thông tin loại không tồn tại: cặp “Tắt nhưng vẫn có loại Chữ” không được phép. Bảng nên đặt gì ở ô Loại cho trường hợp **tắt và không có thông tin loại**?",
+      "content": "Một thẻ có tùy chọn bật hoặc tắt phần chú thích dạng cửa sổ bật lên. Khi bật, loại chú thích bắt buộc là Chữ hoặc Hình. Khi tắt, thông tin loại không tồn tại: cặp “Tắt nhưng vẫn có loại Chữ” không được phép. Bảng nên đặt gì ở ô Loại cho trường hợp **tắt và không có thông tin loại**?",
       "options": [
         {
           "id": "d",
@@ -232,7 +232,7 @@
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Tắt chú thích là một đầu vào hợp lệ, nhưng khi đó không có loại chú thích để xét. Ô N/A khác với “Không phải Chữ”, vốn vẫn là một nhận định về một loại đã có. Dấu – cũng không phù hợp: không có hai loại hợp lệ để đổi thử trong cột tắt. Chỉ tổ hợp tắt mà vẫn cung cấp loại mới bị ràng buộc loại bỏ.",
+      "explanation": "Tắt chú thích là một đầu vào hợp lệ, nhưng khi đó không có loại chú thích để xét. Ô N/A khác với “Không phải Chữ”, vốn vẫn là một nhận định về một loại đã có. Dấu – cũng không phù hợp: trong trường hợp tắt, không có giá trị loại nào để thay đổi. Chỉ tổ hợp tắt mà vẫn cung cấp loại mới bị ràng buộc loại bỏ.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -264,7 +264,7 @@
       "id": "f04-05-q06",
       "lessonId": "foundation-f04-decision-table-testing",
       "type": "MULTIPLE_CHOICE",
-      "content": "Một tiện ích có chế độ Chỉ biểu tượng hoặc Chữ và biểu tượng. Ở chế độ Chỉ biểu tượng, cờ Gạch chân có thể bật hoặc tắt; cả hai đều mở cùng bảng và ghi cùng trạng thái. Trường Kiểu chữ chỉ tồn tại ở chế độ Chữ và biểu tượng. Kiểu chữ Nghiêng chỉ được phép khi bật Xem chi tiết. Chọn tất cả nhận định đúng về các quy tắc của bảng.",
+      "content": "Một tiện ích có chế độ Chỉ biểu tượng hoặc Chữ và biểu tượng. Ở chế độ Chỉ biểu tượng, tùy chọn Gạch chân có thể bật hoặc tắt; cả hai trường hợp đều mở cùng một bảng và ghi cùng một giá trị trạng thái. Trường Kiểu chữ chỉ tồn tại ở chế độ Chữ và biểu tượng. Kiểu chữ Nghiêng chỉ được phép khi bật Xem chi tiết. Chọn tất cả nhận định đúng về các quy tắc của bảng.",
       "options": [
         {
           "id": "a",
@@ -288,7 +288,7 @@
         }
       ],
       "correctAnswers": ["a", "b", "e"],
-      "explanation": "Cờ Gạch chân có hai giá trị hợp lệ mà không làm đổi hành động ở chế độ Chỉ biểu tượng, nên gộp và dùng dấu – cho cờ đó. Nhưng Kiểu chữ không có giá trị ở chế độ này; không thể suy ra “Không nghiêng” hay loại cả cột. Nghiêng mà tắt Xem chi tiết là tổ hợp khác, bị loại vì vi phạm ràng buộc được ghi rõ.",
+      "explanation": "Tùy chọn Gạch chân có hai giá trị hợp lệ mà không làm đổi hành động ở chế độ Chỉ biểu tượng, nên gộp và dùng dấu – cho tùy chọn đó. Nhưng Kiểu chữ không có giá trị ở chế độ này; không thể suy ra “Không nghiêng” hay loại cả cột. Nghiêng mà tắt Xem chi tiết là tổ hợp khác, bị loại vì vi phạm ràng buộc được ghi rõ.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -320,7 +320,7 @@
       "id": "f04-05-q07",
       "lessonId": "foundation-f04-decision-table-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Quy tắc chú giải tài liệu ghi: R1 bút Đỏ và chia sẻ Có → hiện thẻ đỏ, ghi “Đã chia sẻ”; R2 bút Xanh và chia sẻ Có → hiện thẻ xanh, ghi “Đã chia sẻ”; R3 bút Đỏ và chia sẻ Không → hiện thẻ đỏ, không ghi chia sẻ. Cả ba cột đều khả thi. Sau khi bấm Lưu, Test Case nào kiểm đúng R2 và kiểm đủ hai hành động của nó?",
+      "content": "Bảng quyết định cho chú giải tài liệu có ba quy tắc:\n\n- R1: Bút Đỏ, chia sẻ Có → hiện thẻ đỏ, ghi “Đã chia sẻ”.\n- R2: Bút Xanh, chia sẻ Có → hiện thẻ xanh, ghi “Đã chia sẻ”.\n- R3: Bút Đỏ, chia sẻ Không → hiện thẻ đỏ, không ghi chia sẻ.\n\nCả ba quy tắc đều khả thi. Sau khi bấm Lưu, Test Case nào kiểm đúng R2 và kiểm đủ hai hành động của nó?",
       "options": [
         {
           "id": "a",
@@ -372,7 +372,7 @@
       "id": "f04-05-q08",
       "lessonId": "foundation-f04-decision-table-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Bảng chế độ thiết bị có hai cờ A và B; `0` là tắt, `1` là bật, cờ A viết trước. Cả `00`, `01`, `10`, `11` đều khả thi. Bảng rút gọn gộp `00` và `01` vào một quy tắc M vì hai cột đó có cùng mọi hành động; `10`, `11` giữ riêng. Bộ test mới thiết kế có `00`, `10`, `11`, `10`. Kết quả Test Coverage theo quy tắc nào đúng?",
+      "content": "Bảng chế độ thiết bị có hai cờ A và B; `0` là tắt, `1` là bật, trong mỗi mã hai chữ số, chữ số thứ nhất là A. Cả `00`, `01`, `10`, `11` đều khả thi. Bảng rút gọn gộp `00` và `01` vào một quy tắc M vì hai cột đó có cùng mọi hành động; `10`, `11` giữ riêng. Bộ test mới thiết kế có `00`, `10`, `11`, `10`. Báo cáo nào đúng về Test Coverage theo số quy tắc đã có Test Case trong từng bảng?",
       "options": [
         {
           "id": "a",
@@ -392,7 +392,7 @@
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Bảng đầy đủ có bốn cột; bộ test chạm ba cột khác nhau vì `10` lặp lại, còn `01` chưa được chọn. Bảng rút gọn có ba cột: M đã có `00`, hai cột còn lại có `10` và `11`. 3/3 theo bảng rút gọn không có nghĩa `01` đã được thử hay bộ test đã chạy.",
+      "explanation": "Bảng đầy đủ có bốn cột; bộ Test Case đã chọn ba quy tắc khác nhau vì `10` lặp lại, còn `01` chưa được chọn. Bảng rút gọn có ba cột: M đã có `00`, hai cột còn lại có `10` và `11`. 3/3 theo bảng rút gọn không có nghĩa `01` đã được thử hay bộ test đã chạy.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -424,7 +424,7 @@
       "id": "f04-05-q09",
       "lessonId": "foundation-f04-decision-table-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Bảng xử lý tài liệu có ba cờ: Lưu vết, Đã ký và Đã khóa. Bạn chỉ xét **Lưu vết bật**, khi đó bốn cặp Đã ký/Đã khóa đều khả thi. Chỉ cặp Có/Không được chuyển tài liệu và ghi “Đã chuyển”; ba cặp còn lại phải giữ tài liệu và ghi “Đã giữ”. Trong phạm vi này nhóm đã có Có/Không, Có/Có và Không/Không. Ngoài phạm vi còn có một test Lưu vết tắt với cặp Không/Có. Để bao phủ đủ bốn cột của bảng đầy đủ (không gộp cột), cần bổ sung test nào?",
+      "content": "Bảng xử lý tài liệu có ba cờ: Lưu vết, Đã ký và Đã khóa. Bạn chỉ xét **Lưu vết bật**, khi đó cả bốn tổ hợp đều khả thi, viết theo thứ tự (Đã ký, Đã khóa). Chỉ cặp Có/Không được chuyển tài liệu và ghi “Đã chuyển”; ba cặp còn lại phải giữ tài liệu và ghi “Đã giữ”. Trong phạm vi này, bộ Test Case hiện có ba tổ hợp: Có/Không, Có/Có và Không/Không. Ngoài phạm vi còn có một test Lưu vết tắt với cặp Không/Có. Để bao phủ đủ bốn cột của bảng đầy đủ (không gộp cột), cần bổ sung test nào?",
       "options": [
         {
           "id": "a",
@@ -496,7 +496,7 @@
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Cả hai cỡ chữ đều khả thi, nhưng hành động ở cỡ Lớn **chưa được xác định**. Chưa biết khác với đã quyết định không hiện. Cũng chưa có căn cứ để bỏ điều kiện cỡ chữ hay loại cột Lớn. Sau khi làm rõ, chỉ gộp hai cột nếu toàn bộ hành động giống nhau.",
+      "explanation": "Cả hai cỡ chữ đều khả thi, nhưng hành động ở cỡ Lớn **chưa được xác định**. Ô chưa ghi hành động không cho biết ở cỡ chữ Lớn có phải hiện nhãn hay không. Cũng chưa có căn cứ để bỏ điều kiện cỡ chữ hay loại cột Lớn. Sau khi làm rõ, chỉ gộp hai cột nếu toàn bộ hành động giống nhau.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -528,11 +528,11 @@
       "id": "f04-05-q11",
       "lessonId": "foundation-f04-decision-table-testing",
       "type": "SINGLE_CHOICE",
-      "content": "Bảng rút gọn của thiết bị quét có đúng ba quy tắc khả thi trong phạm vi: G, H và K. Nhóm đã lập bốn Test Case: hai cho G, một cho H, một cho chế độ Hiệu chuẩn nằm ngoài bảng. Chưa chạy Test Case nào. Báo cáo nào đúng về độ bao phủ quy tắc?",
+      "content": "Bảng rút gọn của thiết bị quét có đúng ba quy tắc khả thi trong phạm vi: G, H và K. Nhóm đã lập bốn Test Case: hai cho G, một cho H, một cho chế độ Hiệu chuẩn nằm ngoài bảng. Chưa chạy Test Case nào. Báo cáo nào đúng về Test Coverage theo quy tắc?",
       "options": [
         {
           "id": "a",
-          "content": "Theo thiết kế là 2/3; còn thiếu K. Chưa có báo cáo bao phủ thực tế."
+          "content": "Theo thiết kế là 2/3; còn thiếu K. Chưa có lượt chạy để xác nhận bao phủ thực tế."
         },
         {
           "id": "b",
@@ -548,7 +548,7 @@
         }
       ],
       "correctAnswers": ["a"],
-      "explanation": "Chỉ đếm các quy tắc khả thi khác nhau trong bảng đang xét: có G và H trên tổng G, H, K, nên 2/3 và còn thiếu K. Lặp G không tăng tử số; Hiệu chuẩn ngoài bảng không tăng tử số hay mẫu số. Có Test Case trên giấy không chứng minh test đã chạy.",
+      "explanation": "Chỉ đếm các quy tắc khả thi khác nhau trong bảng đang xét: có G và H trên tổng G, H, K, nên 2/3 và còn thiếu K. Hai Test Case cho G vẫn chỉ đại diện cho một quy tắc. Hiệu chuẩn nằm ngoài bảng, nên không được tính vào số quy tắc đã chọn hay tổng số cần kiểm. Có Test Case trên giấy không chứng minh test đã chạy.",
       "difficulty": "beginner",
       "references": [
         {
