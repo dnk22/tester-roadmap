@@ -16,3 +16,7 @@ Newbie / IT & Software Fundamentals; zero IT prerequisites, understand/recognize
 | 6 | Quyền truy cập và môi trường hệ thống / Permissions & System Context | Explain file/app permissions and standard/admin users, least privilege and permission-denied examples, OS/version/locale/device/config context in reproduction evidence; distinguish file permissions from app authentication/authorization (N06 later); no bypass, privilege escalation, security-testing techniques or destructive changes. |
 
 Outcome: learner explains basic computer/OS components, reads simple resource/file/process/permission observations and records environment/context for a tester. Teach only useful conceptual basics; networking N02, application architecture N03, Web/API N04, data formats/databases N05, identity N06, delivery N09, test design Foundation remain separate. No mandatory command line, programming, installation, OS admin, certification claim or external purchase. Mít may refine localized wording, examples and sequence within these approved objectives without new design approval; material scope changes need approval.
+
+## Post-publication Lesson refinement
+
+[PO-approved N01 Learning Experience Refinement v1.0](n01-learning-experience-refinement.md) specifies the scoped presentation/language refinement; original objectives and knowledge remain unchanged. Execution authorization and lifecycle are separate in the task index.
