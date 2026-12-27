@@ -250,7 +250,7 @@ status: draft
     '<div class="lc-concept-grid"><div class="lc-card-example">Dữ liệu đã xác định rõ</div><div class="lc-card-example">Điều cần kiểm tra thêm</div></div>';
   const family = await body(
     familyPath,
-    'import InteractiveBlock from "../../../features/learning/interactive/InteractiveBlock.astro";\n\n## Trước mô hình\n\n' +
+    'import F04InteractiveBlock from "../../../features/learning/interactive/F04InteractiveBlock.astro";\n\n## Trước mô hình\n\n' +
       sentinelTable +
       "\n\n" +
       sentinelGrid +
@@ -258,7 +258,7 @@ status: draft
       f04Examples
         .map(
           (definition) =>
-            '<InteractiveBlock locale="vi" definition={' +
+            '<F04InteractiveBlock locale="vi" definition={' +
             JSON.stringify(definition) +
             "} />",
         )

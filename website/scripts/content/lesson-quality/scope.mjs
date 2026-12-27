@@ -240,14 +240,14 @@ function coverageModelSources(lesson, element, imports) {
   if (
     lesson.id !== "foundation-f04-white-box-test-techniques" ||
     lesson.path !== lessonPath ||
-    element.name !== "InteractiveBlock"
+    element.name !== "F04InteractiveBlock"
   )
     return [];
   const component = imports.get(element.name);
   if (
     typeof component !== "string" ||
     posix.normalize(posix.join(posix.dirname(lesson.path), component)) !==
-      "website/src/features/learning/interactive/InteractiveBlock.astro"
+      "website/src/features/learning/interactive/F04InteractiveBlock.astro"
   )
     return [];
   const definition = jsxAttribute(element, "definition");

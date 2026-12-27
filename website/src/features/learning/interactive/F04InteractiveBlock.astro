@@ -1,0 +1,70 @@
+---
+import InteractiveFrame from "./InteractiveFrame.astro";
+import type { Locale } from "../../../i18n/locales.ts";
+import {
+  admitInteractiveBlock,
+  type InteractiveDefinition,
+} from "./interactiveRegistry.ts";
+import PartitionBoundaryExplorer from "./partition-boundary-explorer/PartitionBoundaryExplorer.tsx";
+import DecisionTableBuilder from "./decision-table-builder/DecisionTableBuilder.tsx";
+import StateTransitionSimulator from "./state-transition-simulator/StateTransitionSimulator.tsx";
+import CodeCoverageVisualizer from "./code-coverage-visualizer/CodeCoverageVisualizer.tsx";
+// Keep F04-only client import edges on the eligible lesson path. Importing
+// these islands from the generic wrapper emits Draft-only teaching bundles
+// even in a published-only build.
+interface Props {
+  definition: InteractiveDefinition;
+  locale: Locale;
+}
+const { definition, locale } = Astro.props;
+const ids = (Astro.locals.learningInteractiveIds ??= new Set<string>());
+const block = admitInteractiveBlock(definition, ids, Astro.url.pathname);
+if (
+  block.engineKey !== "partition-boundary-explorer" &&
+  block.engineKey !== "decision-table-builder" &&
+  block.engineKey !== "state-transition-simulator" &&
+  block.engineKey !== "code-coverage-visualizer"
+) {
+  throw new Error(
+    "This interactive block requires InteractiveBlock: " + block.engineKey,
+  );
+}
+const headingId = "learning-interaction-" + block.id;
+function unreachable(unknownBlock: never): never {
+  throw new Error("Unregistered F04 interactive block: " + unknownBlock);
+}
+---
+
+<InteractiveFrame {block} {headingId} {locale}>
+  {block.engineKey === "partition-boundary-explorer" ? (
+    <PartitionBoundaryExplorer
+      client:visible
+      id={headingId}
+      config={block.config}
+      {locale}
+    />
+  ) : block.engineKey === "decision-table-builder" ? (
+    <DecisionTableBuilder
+      client:visible
+      id={headingId}
+      config={block.config}
+      {locale}
+    />
+  ) : block.engineKey === "state-transition-simulator" ? (
+    <StateTransitionSimulator
+      client:visible
+      id={headingId}
+      config={block.config}
+      {locale}
+    />
+  ) : block.engineKey === "code-coverage-visualizer" ? (
+    <CodeCoverageVisualizer
+      client:visible
+      id={headingId}
+      config={block.config}
+      {locale}
+    />
+  ) : (
+    unreachable(block)
+  )}
+</InteractiveFrame>

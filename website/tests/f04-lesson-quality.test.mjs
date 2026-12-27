@@ -315,9 +315,9 @@ const readFrom = (a, b) => ({
 });
 const f07 = srcRoot + "_white-box-test-techniques.mdx";
 const component =
-  'import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";';
+  'import F04InteractiveBlock from "../../../../../features/learning/interactive/F04InteractiveBlock.astro";';
 const block =
-  '<InteractiveBlock locale="vi" definition={{ id: "f04-07-shipping-fee-coverage", engineKey: "code-coverage-visualizer", engineVersion: 1, config: { title: "Read the example", fixture: "shipping-fee-fragment-v1" } }} />';
+  '<F04InteractiveBlock locale="vi" definition={{ id: "f04-07-shipping-fee-coverage", engineKey: "code-coverage-visualizer", engineVersion: 1, config: { title: "Read the example", fixture: "shipping-fee-fragment-v1" } }} />';
 const f07Source = (body) =>
   `---\nkind: lesson\nid: foundation-f04-white-box-test-techniques\nlocale: vi\nversion: 1\nstatus: draft\nmoduleId: foundation-f04\n---\n\n${body}\n`;
 const assetRoot = "website/src/assets/learning/foundation/f04/";
@@ -346,7 +346,10 @@ test("both exact React-only CFG assets bind through real admitted MDX, not arbit
         "\n\n" +
         block.replace("engineVersion: 1", "engineVersion: 2"),
       component + "\n\n```mdx\n" + block + "\n```",
-      component.replace("InteractiveBlock.astro", "UnknownBlock.astro") +
+      component.replace("F04InteractiveBlock.astro", "UnknownBlock.astro") +
+        "\n\n" +
+        block,
+      component.replace("F04InteractiveBlock.astro", "InteractiveBlock.astro") +
         "\n\n" +
         block,
     ]) {

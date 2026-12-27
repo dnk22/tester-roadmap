@@ -27,7 +27,7 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
-import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import F04InteractiveBlock from "../../../../../features/learning/interactive/F04InteractiveBlock.astro";
 
 Giả sử bạn đang kiểm thử phí giao hàng nhưng nhóm chưa thống nhất cách tính phí. Nếu có đoạn mã tính phí và biết những đầu vào nào đã được thử, bạn có thể tìm phần mã bộ test chưa đi qua và chọn thêm dữ liệu. Nhưng chỉ đọc đoạn mã thì chưa thể biết phí tính ra có đúng yêu cầu nghiệp vụ hay không.
 
@@ -77,7 +77,7 @@ Giả sử bạn đang kiểm thử phí giao hàng nhưng nhóm chưa thống n
 
 Thử với đầu vào “là thành viên”. Hãy nhìn trên sơ đồ: từ D, đoạn mã đi theo T hay F? Nó có thực hiện S2 không? Ghi hai dự đoán rồi thử trong mô hình. Nếu muốn thử “không là thành viên” trước, sau đó hãy xem riêng kết quả lượt thành viên để biết lượt đó chưa đi qua cạnh nào.
 
-<InteractiveBlock
+<F04InteractiveBlock
   locale="vi"
   definition={{
     id: "f04-07-shipping-fee-coverage",
