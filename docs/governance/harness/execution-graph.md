@@ -151,7 +151,7 @@ The following marked JSON is the canonical coarse module graph; [Module Delivery
 
 ## Quality Loop refinement (2026-12-20 ICT)
 
-For new admissions/expressly authorized future refinements, each coarse CP/QP/PP node expands into the existing substantive stage outputs and independent gates under [QL-01–06](verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict). Coarse graph readiness is insufficient until actual predecessor local gates PASS. Keep R0–R3 in existing checkpoint evidence, not new graph nodes or queue rows. Affected descendant review follows EG-R06/07. Review baselines and disjoint preparation can proceed independently; scope, exact final-candidate gates and existing publication remain unchanged.
+For new admissions/expressly authorized future refinements, each coarse CP/QP/PP node expands into the existing substantive stage outputs and independent gates under [QL-01–06](verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict). Coarse graph readiness is insufficient until actual predecessor local gates PASS, except within an explicitly authorized OPT-01 risk-tiered checkpoint package where verified inputs and producer self-check permit bounded work. Outside the package, applicable independent PASS is required; graph cannot decide risk or issue PASS. Keep R0–R3 in existing checkpoint evidence, not new graph nodes or queue rows. Affected descendant review follows EG-R06/07. Review baselines and disjoint preparation can proceed independently; scope, exact final-candidate gates and existing publication remain unchanged.
 
 ## Capability connection
 

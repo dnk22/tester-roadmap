@@ -10,12 +10,15 @@
 <!-- /docs-graph -->
 
 
+
+For the new-policy pilot, use the [OPT-03 sanitized answer-hidden review bundle](../../governance/harness/verification-loop.md#opt-03--sanitized-answer-hidden-review-bundle); preserve the workflow-specific locked baseline, independent review and actual limitations. This is not proof of strict runtime isolation.
+
 ## Standing rule
 
 - CP-R10 Educational QA mandatory and distinct from Technical/Visual QA. Verify accuracy, depth, prerequisites, narrative, examples, transfer, standalone readability, terminology and Summary–MDX consistency, with evidence and actual independent non-author review. If unavailable record NOT_RUN and stop dependent work; self-review cannot substitute.
 
 ## Educational QA
-- EDU-01 audience-level suitability; EDU-02 natural pedagogical prose and explicit learner-facing meaning (LANG-01/02/04/05); EDU-03 prerequisites introduced before use; EDU-04 appropriate explanation/visualization of mechanisms; EDU-05 examples that enable understanding and transfer; EDU-06 no needless repetitive caveats; EDU-07 curated references; EDU-08 accurate, sparse useful inline references (optional, not a count gate); EDU-09 concise standalone recall aid consistent with MDX; EDU-10 coherent professional terminology, explanatory Vietnamese glosses and difficulty across the chapter (LANG-03/06). Review actual learner-facing content and report concrete findings, not numeric proxies. Reassess estimatedMinutes where appropriate without altering semantic version.
+- EDU-01 audience-level suitability; EDU-02 natural pedagogical prose and explicit learner-facing meaning (LANG-01/04); EDU-03 prerequisites introduced before use; EDU-04 appropriate explanation/visualization of mechanisms; EDU-05 examples that enable understanding and transfer; EDU-06 no needless repetitive caveats or cross-lesson duplicated explanations (LANG-04/06), with necessary independent context retained; EDU-07 curated references; EDU-08 accurate, sparse useful inline references (optional, not a count gate); EDU-09 concise standalone recall aid consistent with MDX; EDU-10 coherent professional terminology, explanatory Vietnamese glosses and difficulty across the chapter (LANG-03/06). Review actual learner-facing content and report concrete findings, not numeric proxies. Reassess estimatedMinutes where appropriate without altering semantic version.
 
 - EDU-11 — Tester-first Knowledge (CP-R13). For each material concept, verify that its tester purpose, realistic situation, feasible observation/check and audience-appropriate depth are clear in the actual lesson, not merely claimed in the plan. Check that tester examples use realistic test environment/data/access where applicable, tools illustrate an observable mechanism without becoming developer training, and observations are not presented as proven root causes. Retain the technical foundations and PED-02. Review actual Summary/MDX and affected QP/PP alignment, with concrete locations and corrective evidence. A missing useful example, unexplained tool step, inappropriate developer-only detail or hidden prerequisite is a finding to fix if material; no extra media or heading quotas beyond the scoped hard gates.
 
@@ -25,17 +28,19 @@ AR-06 checks EDU-01–11, approved Blueprint, reviewed plan, verified sources, a
 
 Reuse existing evidence: material outcome, exact location and observed deficiency, severity, upstream owner, correction, independent retest and limitations. Mít checks provenance; AR-08 checks integrated cross-lesson quality. Material findings block regardless of CI or score. Flag materially affected QP/PP for scoped impact review, not automatic edits; escalate alignment conflicts.
 
-## Language and meaning review — EDU-02/10
+<a id="language-and-meaning-review--edu-0210"></a>
 
-Apply the [shared LANG-01–06 standard](../shared-authoring-standards.md#learner-facing-voice-and-meaning) in existing CP-04 and CP-08 independent review; AR-08 checks integrated consistency. Read actual MDX, Overview, Summary/PDF, text/captions of visual and interactive states including incorrect-choice feedback, not only producer intent. For affected QP/PP, verify stems, responses, explanation and task guidance through the existing respective independent and integrated reviews.
+## Language and meaning review — EDU-02/06/10
+
+Apply the [shared consolidated LANG standard](../shared-authoring-standards.md#learner-facing-voice-and-meaning) in existing CP-04 and CP-08 independent review; AR-08 checks integrated consistency. Read actual MDX, Overview, Summary/PDF, text/captions of visual and interactive states including incorrect-choice feedback, not only producer intent. For affected QP/PP, verify stems, responses, explanation and task guidance through the existing respective independent and integrated reviews.
 
 - Ask whether the intended novice can accurately paraphrase the sentence, identify what is being compared or asked, and act/interpret feedback from what is actually visible. Do not supply omitted context from reviewer expertise. Check referents, sentence connection, natural "bạn" teaching voice, hidden prerequisites, unnecessary identifiers, jargon clusters and literal/invented translations. Correct language that obscures the meaning even if the underlying technical fact is true.
-- Verify established English terms remain recognizable and consistent, with natural Vietnamese explanatory gloss near first relevant introduction and when independently needed (including Summary/PDF). Do not reward literal translation, more glosses or fewer English terms. Preserve scope/conditions and technical precision; quizzes must not reveal answers through explanatory glosses.
-- For material findings identify exact location/quote, what a novice may misunderstand, corrected wording or editorial direction, and independent recheck of the actual changed context. Reuse existing reviewer finding/evidence; no new checklist file, score, gate or learner role. Material unresolved ambiguity or comprehension obstruction fails the existing gate even at >=90; minor stylistic alternatives alone do not fail. Fresh-context Learner prompts may identify unclear words and explain meaning in own words within locked outcome probes, without changing independence, verdict authority or answer-hidden rules.
+- Check actual terminology against pinned [Learning Vocabulary](../vocabulary/README.md) and reviewed taught source. Read the affected lesson on its own and the chapter in sequence: identify repeated generic qualifications, inconsistent terms and missing independent context, and verify contextual caveats/conditions and answer-hidden integrity. LANG owns the editorial criteria; EDU records evidence, not a second vocabulary or rewrite quota.
+- For material findings identify exact location/quote, what a novice may misunderstand, corrected wording or editorial direction, and independent recheck of the actual changed context. Reuse existing reviewer finding/evidence; no new checklist file, score, gate or learner role. Material unresolved ambiguity or comprehension obstruction fails the existing gate regardless of score; minor stylistic alternatives alone do not fail. Fresh-context Learner prompts may identify unclear words and explain meaning in own words within locked outcome probes, without changing independence, verdict authority or answer-hidden rules.
 
 ## Review rubric (default QL weights; not an automated score)
 
-Comprehension and learning flow 25%, accuracy and source fidelity 20%, representation effectiveness 20%, depth 15%, examples and transfer 10%, standalone Summary/PDF 10%. QL >=90 per lesson is supplemental: all applicable hard gates, source/mandatory envelope checks and zero unresolved material findings remain. No automated grade or count-based scoring; cite evidence for each dimension.
+Comprehension and learning flow 25%, accuracy and source fidelity 20%, representation effectiveness 20%, depth 15%, examples and transfer 10%, standalone Summary/PDF 10%. QL quality target and independent verdict per lesson are supplemental: all applicable hard gates, source/mandatory envelope checks and zero unresolved material findings remain. No automated grade or count-based scoring; cite evidence for each dimension.
 
 ## Applicable standards
 
@@ -43,7 +48,7 @@ Read the actual Summary and MDX against [instructional design](instructional-des
 
 ## Stage quality loop
 
-For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): The existing CP-08 rubric is the default weighted actual-lesson profile; QL mandatory 90 threshold and zero material findings apply per lesson. Independently check upstream research/design/content and actual integrated MDX/Summary/generated PDF content against pinned approved expectations and authoritative evidence, not producer reports. This supersedes guidance-only/when-supported wording for QL scope; CP-09 actual PDF/browser checks remain.
+For new admissions and expressly authorized future refinements under [QL-01–06](../../governance/harness/verification-loop.md#ql-0106--content-quality-loop-po-amendment-2026-12-20-ict): The existing CP-08 rubric is the default weighted actual-lesson profile; QL OPT-06 quality target/independent adjudication and zero material findings apply per lesson; pre-pilot pinned threshold remains binding. Independently check upstream research/design/content and actual integrated MDX/Summary/generated PDF content against pinned approved expectations and authoritative evidence, not producer reports. This supersedes guidance-only/when-supported wording for QL scope; CP-09 actual PDF/browser checks remain.
 
 ## Independent learner evidence — CP-QG07 at CP-03/04/05/06/08
 

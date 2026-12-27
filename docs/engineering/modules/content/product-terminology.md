@@ -39,9 +39,7 @@ Chapter/lesson titles describe actual knowledge; localize naturally, retain usef
 
 ## Learning-content language (CA-02.4)
 
-Vietnamese learning prose must be natural and readable, retaining necessary English professional terms and immediately following them with the Vietnamese meaning/explanation in parentheses rendered in a smaller, legible text size. Apply when introducing a term and where clarification is useful; avoid redundant repetition that impedes reading. English learning prose uses normal English terminology without compulsory Vietnamese glosses. Do not replace approved product navigation labels with technical architecture terms. Preserve the existing explicit Vietnamese fallback for unavailable translations. Exact reusable inline markup/component and typography token are pending implementation; glosses remain accessible text, not hover-only or image text.
-
-This is an instructional typography convention, separate from the localized product navigation glossary. See [Lesson Architecture](../learning/lesson-architecture.md).
+Instructional voice, English-first professional terminology, Vietnamese explanatory glosses and their usage are owned by [LANG](../../../content-production/shared-authoring-standards.md#learner-facing-voice-and-meaning) and [Learning Vocabulary](../../../content-production/vocabulary/README.md); this product glossary owns UI/navigation labels, not a second subject-matter glossary. Preserve the existing smaller legible gloss typography convention; exact reusable inline markup/component follows approved implementation contracts, accessible text not hover-only or image text. Do not replace approved navigation labels with technical architecture terms. See [Lesson Architecture](../learning/lesson-architecture.md).
 
 ## Locale fallback (CA-06)
 
