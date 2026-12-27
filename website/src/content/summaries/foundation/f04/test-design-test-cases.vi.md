@@ -16,11 +16,13 @@ Một dòng “login works” chưa nói tài khoản ở trạng thái nào, d�
 
 - **TC-A1 · Tài khoản hoạt động** (Từ R01 + R06: C-A01 và C-A02). Dùng email, mật khẩu giả hợp lệ của tài khoản ACT-A đang hoạt động; điền và gửi. **Mong đợi:** đăng nhập được và vào Tổng quan. Thiết kế dùng cùng một lần gửi để kiểm cả hai điều.
 - **TC-A2 · Tài khoản bị khóa** (Từ R05 + R06: C-A03). Nhập đúng email và mật khẩu giả của tài khoản LOCK-A đã bị khóa, rồi bấm gửi. **Mong đợi:** tài khoản không được truy cập hệ thống qua lần đăng nhập này. Dùng đúng thông tin để không nhầm với trường hợp hệ thống từ chối do nhập sai. Trước khi chạy, xác định dấu hiệu cho biết tài khoản có được truy cập hay không trong môi trường kiểm thử. Không đoán thông báo lỗi, mã phản hồi hay trang đích.
-- **TC-A3 · Thiếu email** (Từ R03: C-A04 và C-A05). Bỏ trống email, điền mật khẩu giả thông thường rồi gửi. **Mong đợi:** biểu mẫu vẫn mở và hiện đúng “Nhập email” dưới ô email. Không dùng Test Case này để kết luận về độ mạnh mật khẩu.
+- **TC-A3 · Kiểm tra phản hồi khi thiếu email.** R03 trong tài liệu R1 là căn cứ cho C-A04 và C-A05. Để trống email, điền mật khẩu giả thông thường rồi bấm gửi; không dùng Test Case này để kiểm tra độ mạnh mật khẩu. **Expected Result** (kết quả mong đợi theo căn cứ): người dùng vẫn ở biểu mẫu đăng nhập (C-A04); hệ thống hiện đúng dòng “Nhập email” dưới ô email (C-A05). Kiểm tra riêng từng dấu hiệu.
 
-Khi viết Test Case, ghi mục đích, liên kết với căn cứ, Precondition, dữ liệu, thao tác và **Expected Result** (kết quả mong đợi theo căn cứ). Nếu cần quan sát trạng thái sau thao tác, hãy nêu rõ trạng thái đó.
+![R03 tách thành C-A04 và C-A05. TC-A3 kiểm tra cả hai: vẫn ở biểu mẫu và thấy đúng dòng “Nhập email” dưới ô email.](./assets/f04-02-tc-a3-trace.svg)
 
-**Actual Result** (điều bạn thực sự quan sát được khi chạy) của cả ba Test Case trên đều **Chưa có** vì chưa chạy. Chỉ ghi **Pass** (đạt) hay **Fail** (không đạt) khi có bằng chứng và căn cứ để đối chiếu. Nếu thiếu điều kiện để chạy hoặc đánh giá, có thể ghi **Blocked** (đang vướng điều kiện cần thiết) theo quy ước của nhóm. Điều đó không chứng minh phần mềm sai.
+Mã và tên giúp tìm đúng Test Case. Liên kết với điều khoản cho biết vì sao cần kiểm tra. Precondition, dữ liệu và thao tác giúp người khác chạy đúng tình huống. Expected Result cho biết cần quan sát gì, kể cả trạng thái sau thao tác nếu có.
+
+**Actual Result** (điều bạn thực sự quan sát được khi chạy) của cả ba Test Case trên đều chưa ghi; trạng thái là **Not Run** (chưa chạy). Chỉ ghi **Pass** (đạt) hay **Fail** (không đạt) khi có bằng chứng và căn cứ để đối chiếu. Nếu thiếu điều kiện để chạy hoặc đánh giá, có thể ghi **Blocked** (đang vướng điều kiện cần thiết) theo quy ước của nhóm. Điều đó không chứng minh phần mềm sai.
 
 **Test Scenario** (tình huống hoặc hành trình đang xét) có thể bao gồm nhiều điều cần kiểm. **Test Procedure** (trình tự chuẩn bị, chạy và dọn dẹp khi cần) có thể sắp thứ tự các Test Case. **Test Suite** (nhóm Test Case được gom để chạy) không nhất thiết phải chứa một Test Procedure riêng. Nêu **cần** dữ liệu giả nào trong thiết kế khác với việc làm dữ liệu đó **sẵn dùng** khi chuẩn bị chạy.
 

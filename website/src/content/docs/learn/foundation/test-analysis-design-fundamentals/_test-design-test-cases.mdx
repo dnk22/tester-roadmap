@@ -33,6 +33,8 @@ references:
     importance: "recommended"
 ---
 
+import tcA3Trace from "../../../../summaries/foundation/f04/assets/f04-02-tc-a3-trace.svg?url&no-inline";
+import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
@@ -155,119 +157,37 @@ Hãy sửa từng phần. Trước hết, ghi **Precondition** (điều kiện c
 
 Dùng mã TC-A2 cho Test Case vừa sửa. Cụm “thông tin đúng” ở đây có nghĩa là email và mật khẩu khớp với **chính tài khoản đã bị khóa**. Nếu bạn cố tình dùng sai mật khẩu mà hệ thống không cho vào, kết quả đó chưa giúp phân biệt hệ thống xử lý trạng thái khóa hay chỉ từ chối thông tin sai.
 
-Khi viết Test Case, hãy ghi đủ thông tin để người khác hiểu và làm lại theo cùng cách:
+### Test Case mẫu có chú thích: TC-A3
 
-- **Mã, mục đích và liên kết:** bạn cần kiểm tra điều gì và dựa vào điều khoản nào? Mã R chỉ điều khoản R1, mã C-A chỉ điều cần kiểm tra, mã TC-A chỉ Test Case.
-- **Precondition, dữ liệu và thao tác:** bắt đầu ở trạng thái nào, dùng dữ liệu gì và làm gì? Ghi những điều có ảnh hưởng đến kết quả; không cần mô tả cả những nút không liên quan.
-- **Expected Result** (kết quả mong đợi theo căn cứ): viết điều người chạy có thể quan sát, kể cả trạng thái sau thao tác nếu liên quan. “Vẫn ở biểu mẫu” là dấu hiệu cụ thể hơn “xử lý đúng”.
-- **Actual Result** (điều bạn thực sự quan sát được khi chạy): ghi riêng khi có bằng chứng, không chép Expected Result vào đây. Trạng thái cho biết tiến độ chạy hoặc kết quả đối chiếu; nó không thay thế mô tả điều bạn quan sát được.
+- **Mã và tên: TC-A3 · Kiểm tra phản hồi khi thiếu email.** Mã để tìm lại đúng Test Case; tên cho biết tình huống cần kiểm.
+- **Test Basis** (căn cứ để thiết kế test) **và Test Condition** (điều cụ thể cần kiểm tra): R03 trong tài liệu R1 là căn cứ cho C-A04 (ở lại biểu mẫu) và C-A05 (thông báo thiếu email). Các mã giúp nhóm đối chiếu đúng điều khoản.
+- **Precondition:** Đã mở biểu mẫu đăng nhập, chưa đăng nhập. Ghi trạng thái ban đầu để người chạy không dùng nhầm một phiên đã đăng nhập.
+- **Dữ liệu:** Để trống email và dùng mật khẩu giả thông thường. Tình huống này kiểm tra thiếu email, không kiểm tra độ mạnh mật khẩu.
+- **Thao tác:** Giữ ô email trống, điền mật khẩu giả rồi bấm gửi. Nêu thao tác để người khác biết lúc nào cần quan sát.
+- **Expected Result** (kết quả mong đợi theo căn cứ): Sau khi gửi, đối chiếu riêng hai dấu hiệu:
+  1. Người dùng vẫn ở biểu mẫu đăng nhập.
+  2. Hệ thống hiện đúng dòng **“Nhập email”** bên dưới ô email.
+- **Actual Result** (điều thật sự quan sát được khi chạy): Chưa ghi. Không chép kết quả mong đợi vào đây.
+- **Trạng thái: Not Run** (chưa chạy). Trạng thái cho biết Test Case đã được chạy hay chưa; không thay cho bằng chứng quan sát.
 
-### Ba Test Case từ cùng một tài liệu
+<Figure
+  image={{
+    src: tcA3Trace,
+    width: 320,
+    height: 348,
+    alt: "R03 tách thành C-A04 và C-A05. Hai điều kiện cùng dẫn tới TC-A3, rồi tách thành hai dấu hiệu mong đợi: vẫn ở biểu mẫu và thấy đúng dòng “Nhập email” dưới ô email.",
+  }}
+  caption="Một lần gửi biểu mẫu, nhưng cần đối chiếu hai dấu hiệu độc lập."
+/>
 
-Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.
+#### Hai Test Case còn lại trong Project A
 
-<div
-  class="lc-table-scroll lc-table-scroll--matrix"
-  role="region"
-  aria-label="Ba Test Case theo tài liệu R1, có thể cuộn ngang. Chưa có Actual Result vì cả ba Test Case chưa chạy."
-  tabIndex={0}
->
-  <table>
-    <caption>
-      {
-        "Ba Test Case theo tài liệu R1. Chưa có Actual Result vì cả ba Test Case chưa chạy."
-      }
-    </caption>
-    <thead>
-      <tr>
-        <th scope="col">{"Căn cứ → điều cần kiểm"}</th>
-        <th scope="col">
-          {"Test Case: mục đích, Precondition, dữ liệu và thao tác"}
-        </th>
-        <th scope="col">{"Expected Result / Actual Result / Trạng thái"}</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row">{"R01 + R06 → C-A01, C-A02"}</th>
-        <td>
-          <strong>{"TC-A1 · Đăng nhập hợp lệ."}</strong>
-          {
-            " Bắt đầu ở biểu mẫu khi chưa đăng nhập. Chọn tài khoản giả ACT-A đã ở trạng thái hoạt động; điền email và mật khẩu giả hợp lệ của tài khoản này, rồi bấm gửi."
-          }
-        </td>
-        <td>
-          <p>
-            <strong>{"Expected Result:"}</strong>
-            {" Đăng nhập được và vào Tổng quan trong tình huống này."}
-          </p>
-          <p>
-            <strong>{"Actual Result:"}</strong>
-            {" Chưa có."}
-          </p>
-          <p>
-            <strong>{"Trạng thái:"}</strong>
-            {" Chưa chạy."}
-          </p>
-        </td>
-      </tr>
-      <tr>
-        <th scope="row">{"R05 + R06 → C-A03"}</th>
-        <td>
-          <strong>
-            {"TC-A2 · Kiểm tra hệ thống từ chối tài khoản bị khóa."}
-          </strong>
-          {
-            " Bắt đầu ở biểu mẫu khi chưa đăng nhập. Chọn tài khoản giả LOCK-A đã được đặt trạng thái khóa; điền đúng email và mật khẩu giả của tài khoản này, rồi bấm gửi."
-          }
-        </td>
-        <td>
-          <p>
-            <strong>{"Expected Result:"}</strong>
-            {" Tài khoản không được truy cập hệ thống qua lần đăng nhập này."}
-          </p>
-          <p>
-            <strong>{"Actual Result:"}</strong>
-            {" Chưa có."}
-          </p>
-          <p>
-            <strong>{"Trạng thái:"}</strong>
-            {" Chưa chạy."}
-          </p>
-        </td>
-      </tr>
-      <tr>
-        <th scope="row">{"R03 → C-A04, C-A05"}</th>
-        <td>
-          <strong>{"TC-A3 · Kiểm tra phản hồi khi thiếu email."}</strong>
-          {
-            " Bắt đầu ở biểu mẫu khi chưa đăng nhập. Để trống email, điền mật khẩu giả thông thường rồi bấm gửi; không dùng tình huống này để kiểm độ mạnh mật khẩu."
-          }
-        </td>
-        <td>
-          <p>
-            <strong>{"Expected Result:"}</strong>
-            {" Vẫn ở biểu mẫu; hiện đúng “Nhập email” dưới ô email."}
-          </p>
-          <p>
-            <strong>{"Actual Result:"}</strong>
-            {" Chưa có."}
-          </p>
-          <p>
-            <strong>{"Trạng thái:"}</strong>
-            {" Chưa chạy."}
-          </p>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+Cả hai bắt đầu ở biểu mẫu khi chưa đăng nhập. ACT-A và LOCK-A là nhãn của dữ liệu giả cần chuẩn bị, không phải tài khoản đã tạo.
 
-ACT-A và LOCK-A là nhãn cho hai tài khoản giả cần chuẩn bị, không phải thông tin đăng nhập hay tài khoản đã tạo. Khi thiết kế, bạn ghi cần một tài khoản bị khóa. Khi chuẩn bị chạy test, bạn mới tạo hoặc bố trí tài khoản giả ở đúng trạng thái trong môi trường kiểm thử.
+- **TC-A1 · Đăng nhập hợp lệ** (R01 + R06; C-A01 và C-A02): Nhập đúng email và mật khẩu của ACT-A đang hoạt động rồi bấm gửi. **Mong đợi:** đăng nhập được và vào Tổng quan.
+- **TC-A2 · Tài khoản bị khóa** (R05 + R06; C-A03): Nhập đúng email và mật khẩu của LOCK-A đã bị khóa rồi bấm gửi. **Mong đợi:** tài khoản không được truy cập hệ thống qua lần đăng nhập này. Hãy xác định dấu hiệu cho biết có quyền truy cập trong môi trường kiểm thử. Chỉ không thấy Tổng quan chưa đủ; R1 không quy định thông báo lỗi, mã phản hồi hay trang đích cho tình huống này.
 
-Với TC-A2, hãy đối chiếu xem tài khoản có được truy cập hệ thống hay không. Trước khi chạy, cần xác định dấu hiệu quan sát được trong môi trường giả lập để kiểm tra quyền truy cập. Chỉ không thấy trang Tổng quan không chứng minh **mọi** cách truy cập đều bị chặn. Đừng tự thêm thông báo lỗi, mã phản hồi hay trang đích vào kết quả mong đợi.
-
-Trong bản thiết kế, cả ba Test Case đều **Chưa chạy**, nên chưa có Actual Result. Chỉ ghi **Pass** (đạt) hoặc **Fail** (không đạt) khi có điều đã quan sát và có căn cứ để đối chiếu. Nếu chưa thể chạy hoặc đánh giá vì thiếu điều kiện cần thiết, chẳng hạn môi trường không cho đặt trạng thái khóa, hãy dùng **Blocked** (đang vướng điều kiện cần thiết) nếu nhóm có quy ước này. Điều đó không chứng minh phần mềm sai.
+Hai Test Case trên cũng chưa chạy. Chỉ ghi **Pass** (đạt) hoặc **Fail** (không đạt) khi đã quan sát và có căn cứ đối chiếu. Nếu môi trường không cho đặt trạng thái khóa, Test Case có thể là **Blocked** (đang vướng điều kiện cần thiết) theo quy ước của nhóm; điều đó không chứng minh phần mềm sai.
 
 #### Phân biệt các cách tổ chức kiểm thử
 
@@ -280,13 +200,13 @@ Nhóm có thể tổ chức bộ test theo nhiều cách. Một Test Suite khôn
 
 ## Lấy gì để quyết định kết quả đúng?
 
-**Test Oracle** (căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế) trả lời câu hỏi “Vì sao mình biết kết quả này đúng?”. Với TC-A3, R03 cho bạn hai điều cần quan sát: người dùng vẫn ở biểu mẫu và hệ thống hiện đúng “Nhập email” dưới ô email. Khi chạy sau này, nếu người dùng vẫn ở biểu mẫu nhưng thông báo đó lại hiện ở chỗ khác, bạn đã có căn cứ để chỉ ra sự khác biệt. Đây là ví dụ giả định, không phải lỗi đã thấy trong Project A.
+**Test Oracle** (căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế) trả lời câu hỏi “Vì sao mình biết kết quả này đúng?”. Với TC-A3, nếu sau này biểu mẫu vẫn mở nhưng thông báo hiện sai vị trí, R03 cho biết dấu hiệu thứ nhất đạt còn dấu hiệu thứ hai không đạt. Đây là giả định, không phải lỗi đã thấy trong Project A.
 
 Một tiêu chí chấp nhận đã thống nhất, phép tính tham chiếu đã được kiểm chứng, mô hình phù hợp hoặc quy tắc nghiệp vụ có căn cứ đều có thể giúp bạn xác định kết quả mong đợi. Đừng dùng thông báo đang hiện trên giao diện làm chuẩn chỉ vì bạn nhìn thấy nó. Nếu tài liệu chưa nói phản hồi khi nhập sai mật khẩu, ghi câu hỏi cần xác nhận thay vì chép một thông báo bất kỳ vào Test Case.
 
 ## Đếm điều kiện, không đếm số ô đánh dấu
 
-Khi báo **Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét), hãy nói rõ bạn đang đếm gì. Trong ví dụ này, ta đếm số **Test Condition** (điều cụ thể cần kiểm tra) khác nhau mà Test Case được thiết kế để kiểm tra.
+Khi báo **Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét), hãy nói rõ bạn đang đếm gì. Trong ví dụ này, ta đếm số **Test Condition** khác nhau mà Test Case được thiết kế để kiểm tra.
 
 Chỉ xét ba điều kiện: C-A03 (tài khoản bị khóa không được truy cập), C-A04 (biểu mẫu vẫn mở khi thiếu email) và C-A05 (thông báo thiếu email xuất hiện đúng chỗ). Các điều kiện khác của R1 không thuộc phạm vi phép đếm.
 
