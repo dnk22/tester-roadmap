@@ -57,11 +57,15 @@ Mai chia sẻ tệp lịch với bạn. Bạn đọc được giờ học nhưng
 
 **Permission (quyền cho biết ai được làm gì với tài nguyên nào)** có thể áp dụng cho một người, một tài khoản hoặc một ứng dụng. Tài nguyên là thứ bên đó muốn dùng, chẳng hạn tệp ảnh, thư viện ảnh, máy ảnh hoặc phòng trò chuyện. Từ lúc chọn ảnh đến lúc gửi, hãy xem riêng từng nơi quyết định quyền:
 
+<div class="lc-table-scroll lc-table-scroll--matrix" role="region" aria-label="So sánh quyền ở ba nơi, có thể cuộn ngang" tabIndex="0">
+
 | Nơi xét quyền        | Ai làm gì với tài nguyên nào?                                                                                    | Điều không thể suy ra                                                        |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | Tệp và thư mục       | Bạn đọc được ảnh gốc. Sửa tại chỗ cần quyền ghi vào tệp; lưu bản sao cần quyền tạo tệp ở thư mục đích.           | Đọc được ảnh gốc không có nghĩa ghi đè được hoặc được tạo bản sao ở mọi nơi. |
 | Hệ điều hành         | Ứng dụng có thể được đọc riêng ảnh được chọn. Để chụp ảnh mới trực tiếp, ứng dụng có thể cần quyền dùng máy ảnh. | Quyền đọc một ảnh không đồng nghĩa đọc cả thư viện hay được dùng máy ảnh.    |
 | Phòng trong ứng dụng | Tài khoản có thể đọc tin trong phòng nhưng không được gửi tin kèm ảnh vào phòng đó.                              | Chọn ảnh thành công không đồng nghĩa tài khoản được đăng tin.                |
+
+</div>
 
 Trên Android, **Photo Picker (bộ chọn ảnh của hệ thống)** có thể [cho ứng dụng nhận riêng ảnh bạn chọn](https://developer.android.com/training/data-storage/shared/photo-picker?hl=vi), thay vì cho đọc cả thư viện. Không phải ứng dụng nào cũng dùng cách này. **Preview (bản xem trước giúp bạn đối chiếu ảnh đã chọn)** chỉ cho thấy ảnh nào xuất hiện trong ô soạn. Nó chưa chứng minh ứng dụng đọc được các ảnh khác, tài khoản được gửi tin hoặc tin sẽ còn khi mở lại phòng.
 
@@ -82,12 +86,16 @@ Trên Mac, người dùng tiêu chuẩn có thể đổi thiết lập cá nhân
 
 **Môi trường kiểm thử** là các điều kiện có mặt khi bạn thử. **Build (bản dựng xác định bản ứng dụng đã cài)** giúp phân biệt hai bản cùng mang tên 2.4. **Locale (thiết lập ngôn ngữ và vùng ảnh hưởng cách hiển thị)** giúp đối chiếu đúng câu tiếng Việt và cách ứng dụng trình bày thông tin.
 
+<div class="lc-table-scroll lc-table-scroll--matrix" role="region" aria-label="Điều kiện giữ nguyên giữa hai lượt thử, có thể cuộn ngang" tabIndex="0">
+
 | Nhóm điều kiện       | Giữ nguyên ở cả hai lượt mẫu                                                                                    |
 | -------------------- | --------------------------------------------------------------------------------------------------------------- |
 | Thiết bị và hiển thị | Điện thoại mẫu M, màn hình dọc, Android 14.                                                                     |
 | Phần mềm và vùng     | Ứng dụng nhắn tin 2.4, bản dựng 24, `vi-VN`.                                                                    |
 | Tài khoản và phòng   | Người dùng thường trên thiết bị; cùng tài khoản mẫu đã đăng nhập; cùng phòng mẫu bật đính kèm và ban đầu trống. |
 | Ảnh và phạm vi đọc   | Bộ chọn ảnh của hệ thống chỉ cho đọc ảnh đã chọn `mau/lich.png` (120 kB).                                       |
+
+</div>
 
 Đây là **hai lượt mô phỏng độc lập**. Mỗi lượt bắt đầu từ một bản sao của phòng trống, không dùng tiếp phòng sau lượt kia; chỉ vai trò trong phòng đổi từ Reader sang Contributor. Nếu thực tế buộc phải dùng hai tài khoản khác nhau, ghi mã mẫu và vai trò từng tài khoản. Khi đó cả danh tính lẫn vai trò đều đổi, nên chưa thể tách riêng ảnh hưởng của vai trò.
 
@@ -101,11 +109,15 @@ Các giờ dưới đây chỉ minh họa thứ tự, không phải thời gian 
 
 **Expected Result (điều cần xảy ra theo yêu cầu)** và **Actual Result (điều thực sự quan sát được trong lượt thử)** phải được xét riêng ở từng bước:
 
-| Bước kiểm tra      | Ca A: Reader                                                                   | Ca B: Contributor                                                                                    |
-| ------------------ | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| 09:00, xem trước   | Hiện đúng ảnh lịch.                                                            | Hiện đúng ảnh lịch.                                                                                  |
-| 09:01, sau khi gửi | “Không thể gửi”; 0 tin mới. Yêu cầu là từ chối **và** nêu rõ lý do vai trò.    | Đúng yêu cầu ở bước này: 1 tin mới kèm đúng ảnh lịch.                                                |
-| 09:02, mở lại      | Phòng vẫn trống. Đạt phần không có tin mới, **thiếu giải thích theo vai trò**. | Vẫn 1 tin kèm đúng ảnh lịch. Chỉ sau lần mở lại mới đủ bằng chứng rằng tin còn hiển thị như yêu cầu. |
+<div class="lc-table-scroll" role="region" aria-label="Đối chiếu các bước và kết quả Reader, Contributor, có thể cuộn ngang" tabIndex="0">
+
+| Bước kiểm tra        | Ca A: Reader                                                                   | Ca B: Contributor                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `09:00`, xem trước   | Hiện đúng ảnh lịch.                                                            | Hiện đúng ảnh lịch.                                                                                  |
+| `09:01`, sau khi gửi | “Không thể gửi”; 0 tin mới. Yêu cầu là từ chối **và** nêu rõ lý do vai trò.    | Đúng yêu cầu ở bước này: 1 tin mới kèm đúng ảnh lịch.                                                |
+| `09:02`, mở lại      | Phòng vẫn trống. Đạt phần không có tin mới, **thiếu giải thích theo vai trò**. | Vẫn 1 tin kèm đúng ảnh lịch. Chỉ sau lần mở lại mới đủ bằng chứng rằng tin còn hiển thị như yêu cầu. |
+
+</div>
 
 Ảnh giống nhau đã hiện ở bước đầu; sự khác biệt xuất hiện ở bước gửi. Với Reader, việc chặn gửi là đúng, nhưng câu chung “Không thể gửi” không nói cho người đọc biết vai trò của mình không được gửi. Báo **phần thiếu của yêu cầu**, không quy sang việc cấp thêm quyền đọc ảnh hay dùng máy ảnh.
 
@@ -215,10 +227,14 @@ Các giờ dưới đây chỉ minh họa thứ tự, không phải thời gian 
 
 ## Giữ nguyên điều gì khi thử ở nơi khác?
 
+<div class="lc-table-scroll lc-table-scroll--matrix" role="region" aria-label="Tình huống, điều kiện giữ nguyên và yếu tố thay đổi, có thể cuộn ngang" tabIndex="0">
+
 | Tình huống                      | Giữ nguyên                                                                                  | Thứ thay đổi    |
 | ------------------------------- | ------------------------------------------------------------------------------------------- | --------------- |
 | Thử lưu bản sao                 | Tài khoản, bản ứng dụng, tệp mẫu, cùng lệnh **Lưu bản sao** và một tên chưa có ở cả hai nơi | Thư mục đích.   |
 | Thử hiển thị ngày hẹn 5 tháng 4 | Lịch hẹn, tài khoản, vai trò, múi giờ và bản dựng                                           | Thiết lập vùng. |
+
+</div>
 
 **Lưu bản sao.** “Không ghi đè được tệp gốc nhưng lưu được ở nơi khác” đã đổi cả thao tác lẫn nơi lưu. Dùng cùng lệnh **Lưu bản sao** ở hai thư mục. Ở nơi chỉ đọc, nếu yêu cầu là giải thích rõ lý do từ chối, không tạo bản sao và không sửa nguồn, kiểm tra đủ ba điều. Ở nơi được tạo và đọc tệp, mở lại bản sao đúng đường dẫn để đối chiếu và kiểm tra nguồn vẫn nguyên. Với câu “Không lưu được”, ghi quyền, vị trí và câu báo; dung lượng trống là điều kiện cần kiểm tra riêng, không phải tên gọi khác của quyền ghi.
 
