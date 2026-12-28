@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="436" viewBox="0 0 288 436" role="img" aria-labelledby="graphic-title graphic-desc" lang="vi">
+  <title id="graphic-title">Một lần hết thời gian chờ, hai khả năng cần kiểm tra</title>
+  <desc id="graphic-desc">Bấm Đặt chỗ một lần rồi hết thời gian chờ sau 8 giây. Có thể dịch vụ chưa nhận yêu cầu nên chưa tạo chỗ, hoặc đã lưu chỗ mà xác nhận chưa về kịp. Đây là hai ví dụ, chưa biết kết quả; làm mới danh sách và kiểm tra đúng tài khoản, buổi học.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="#526577" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+  <rect x="0" y="0" width="288" height="436" rx="12" fill="#f8fafc" stroke="none"/>
+  <path d="M144 51V68" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M144 122V130" fill="none" stroke="#526577" stroke-width="2"/>
+  <path d="M144 155V171H73V188" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M144 171H215V188" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M73 301V326H144M215 301V326H144V349" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="31" y="12" width="226" height="38" rx="8" fill="#e8f2fb" stroke="#20527c"/>
+  <text x="144" y="36.44" fill="#162335" font-size="16" font-weight="700" text-anchor="middle">Bấm Đặt chỗ một lần</text>
+  <rect x="31" y="69" width="226" height="52" rx="8" fill="#fbecea" stroke="#923931"/>
+  <text x="144" y="90.94" fill="#923931" font-size="16" font-weight="700" text-anchor="middle">Hết thời gian chờ</text>
+  <text x="144" y="109.94" fill="#923931" font-size="16" font-weight="700" text-anchor="middle">sau 8 giây</text>
+  <text x="144" y="144" fill="#334155" font-size="14.9" font-weight="700" text-anchor="middle">Hai khả năng, chưa có kết luận</text>
+  <rect x="8" y="189" width="130" height="111" rx="8" fill="#ffffff" stroke="#526577" stroke-dasharray="4 3"/>
+  <text x="73" y="219.77" fill="#162335" font-size="15.5" font-weight="400" text-anchor="middle">Có thể chưa</text>
+  <text x="73" y="239.77" fill="#162335" font-size="15.5" font-weight="400" text-anchor="middle">nhận yêu cầu</text>
+  <text x="73" y="259.77" fill="#162335" font-size="15.5" font-weight="400" text-anchor="middle"></text>
+  <text x="73" y="279.77" fill="#162335" font-size="15.5" font-weight="400" text-anchor="middle">Chưa tạo chỗ</text>
+  <rect x="150" y="189" width="130" height="111" rx="8" fill="#ffffff" stroke="#526577" stroke-dasharray="4 3"/>
+  <text x="215" y="211.77" fill="#162335" font-size="15.5" font-weight="400" text-anchor="middle">Có thể đã</text>
+  <text x="215" y="230.77" fill="#162335" font-size="15.5" font-weight="400" text-anchor="middle">lưu chỗ</text>
+  <text x="215" y="249.77" fill="#162335" font-size="15.5" font-weight="400" text-anchor="middle"></text>
+  <text x="215" y="268.77" fill="#162335" font-size="15.5" font-weight="400" text-anchor="middle">Xác nhận chưa</text>
+  <text x="215" y="287.77" fill="#162335" font-size="15.5" font-weight="400" text-anchor="middle">về kịp</text>
+  <rect x="17" y="350" width="254" height="70" rx="8" fill="#e6f4ef" stroke="#0f665f"/>
+  <text x="144" y="371.44" fill="#162335" font-size="16" font-weight="700" text-anchor="middle">Làm mới danh sách</text>
+  <text x="144" y="390.44" fill="#162335" font-size="16" font-weight="700" text-anchor="middle">Kiểm tra đúng tài khoản</text>
+  <text x="144" y="409.44" fill="#162335" font-size="16" font-weight="700" text-anchor="middle">và buổi học</text>
+  </g>
+</svg>

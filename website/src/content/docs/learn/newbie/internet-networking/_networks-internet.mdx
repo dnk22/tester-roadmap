@@ -38,13 +38,14 @@ references:
     verifiedAt: "2026-12-17"
 ---
 
-import Term from "../../../../../features/learning/Term.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
-import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
-import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import networkTopologyNarrow from "../../../../../assets/learning/newbie/n02/ref02-network-topology-narrow.svg?url&no-inline";
+import networkTopologyWide from "../../../../../assets/learning/newbie/n02/ref02-network-topology-wide.svg?url&no-inline";
 
-Máy tính ở quầy lễ tân vẫn gửi được phiếu đến máy in cuối phòng. Cùng lúc đó, ứng dụng lịch lại không lấy được giờ học mới từ trường. Nếu cả hai việc đều dùng mạng, vì sao một việc vẫn chạy?
+Ở quầy lễ tân, máy tính vẫn gửi được phiếu tới máy in cuối phòng, trong khi ứng dụng lịch không lấy được giờ học mới từ trường. Cả hai thao tác đều cần kết nối, nhưng dữ liệu không đi cùng một đường.
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
@@ -56,83 +57,214 @@ Máy tính ở quầy lễ tân vẫn gửi được phiếu đến máy in cu�
 
 ## Một chiếc máy in cần đến những ai?
 
-Giả sử máy in không cắm trực tiếp vào máy tính của bạn. Nó dùng chung cho ba máy ở quầy. Khi bạn chọn In, máy tính gửi nội dung phiếu qua mạng đến máy in. Nhân viên ngồi bên cạnh cũng có thể gửi phiếu từ máy của họ đến cùng chiếc máy in.
+Máy in ở quầy không cắm trực tiếp vào máy nào mà nhận phiếu từ ba máy tính. Các thiết bị được nối để trao đổi dữ liệu hoặc dùng chung tài nguyên như vậy tạo thành một **mạng máy tính**. Máy tính có thể dùng Wi-Fi còn máy in dùng dây cáp; hai thiết bị không cần cùng kiểu kết nối mới liên lạc được.
 
-Các thiết bị được nối với nhau để trao đổi dữ liệu và dùng chung tài nguyên tạo thành một **mạng máy tính**. Ở đây, dữ liệu là nội dung phiếu; tài nguyên dùng chung là máy in. Đường nối có thể là dây cáp hoặc sóng vô tuyến. Máy tính dùng Wi-Fi và máy in dùng dây vẫn có thể liên lạc nếu mạng cho phép.
-
-<Term term="Local Area Network (LAN)" gloss="mạng cục bộ" locale="vi" /> nối các
-thiết bị trong một phạm vi giới hạn như nhà ở, lớp học hoặc văn phòng. Từ “cục
-bộ” mô tả phạm vi mạng, chứ không quy định mỗi người được dùng tất cả thiết bị
-trong đó.
-
-<LearningCallout variant="example" locale="vi">
-
-Ở quầy lễ tân, máy tính đã có tệp phiếu. Máy in nhận việc trực tiếp trong mạng cục bộ, không cần dịch vụ bên ngoài. Nếu đường ra Internet bị ngắt nhưng mạng trong phòng vẫn hoạt động, phiếu vẫn có thể in ra.
-
-Nếu tệp cần in chỉ nằm trên một dịch vụ trực tuyến bên ngoài, bạn lại có thể mắc ở bước **lấy tệp**, trước cả khi gửi việc đến máy in.
-
-</LearningCallout>
-
-Khi gặp một thao tác mới, hãy hỏi: **dữ liệu hiện ở đâu, và thiết bị cần trao đổi với ai để hoàn thành việc này?** Câu hỏi ấy hữu ích hơn việc phân loại cả ứng dụng là “có mạng” hay “không có mạng”.
+**LAN** (Local Area Network, mạng cục bộ trong một phạm vi như văn phòng) nối các thiết bị ở quầy. Khi máy tính đã có tệp phiếu, nó có thể gửi phiếu tới máy in qua LAN, miễn là mạng trong phòng còn hoạt động và máy tính được phép dùng máy in. Phạm vi của mạng và quyền dùng tài nguyên là hai chuyện khác nhau.
 
 ## Đi xa hơn mạng trong phòng
 
-Internet là hệ thống liên kết nhiều mạng trên khắp thế giới. Trường có thể đặt dịch vụ lịch ở một mạng khác, bên ngoài văn phòng. Để lấy bản lịch mới qua Internet, máy ở quầy phải có đường ra ngoài mạng cục bộ. Dịch vụ lịch ở đầu kia cũng phải nhận và trả lời được yêu cầu.
+**Internet** liên kết nhiều mạng trên toàn thế giới. Nhờ đó, thiết bị ở văn phòng có thể liên lạc với dịch vụ lịch ở một mạng khác, nếu có đường kết nối tới đó và dịch vụ còn hoạt động.
 
-Điện thoại thường có hai cách bắt đầu hành trình ấy:
+<Figure caption="Gửi tệp đã có tới máy in là trao đổi trong LAN. Lấy lịch mới cần cả đường ra Internet lẫn dịch vụ lịch đang hoạt động.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={networkTopologyNarrow}
+      width={288}
+      height={546}
+    />
+    <img
+      src={networkTopologyWide}
+      width={704}
+      height={336}
+      alt="Máy tính nối qua mạng trong phòng tới máy in dùng chung. Một nhánh khác đi qua đường ra Internet đến dịch vụ lịch ở mạng khác."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-<ConceptGrid>
-  <ConceptCard title="Wi-Fi">
+Hãy hình dung đường ra Internet bị ngắt: phiếu đã có trên máy vẫn có thể in qua LAN. Nếu phiếu chỉ nằm trên dịch vụ bên ngoài, bạn có thể mắc ở bước **lấy tệp**, trước khi máy tính gửi nội dung tới máy in. Để hiểu một thao tác phụ thuộc vào kết nối nào, trước hết hãy xác định dữ liệu nằm ở đâu.
 
-Điện thoại dùng sóng vô tuyến để kết nối với điểm phát. Vạch sóng mạnh cho biết điện thoại thu được tín hiệu Wi-Fi mạnh, nhưng đường từ điểm phát đi tiếp có thể bị gián đoạn.
+Điện thoại có thể bắt đầu theo hai đường để đến cùng dịch vụ lịch:
 
-  </ConceptCard>
-  <ConceptCard title="Dữ liệu di động" gloss="Mobile data" glossLang="en">
+- **Wi-Fi** (kết nối không dây vào mạng): điện thoại → điểm phát Wi-Fi → Internet → dịch vụ lịch.
+- **Mobile Data** (dữ liệu qua mạng di động, chẳng hạn 4G/5G): điện thoại → mạng di động → Internet → dịch vụ lịch.
 
-Điện thoại truyền dữ liệu qua mạng của nhà mạng, chẳng hạn 4G hoặc 5G. Bạn có thể lấy lịch qua Internet mà không cần nối vào Wi-Fi của văn phòng.
+Vạch Wi-Fi cho biết tín hiệu từ điểm phát mà điện thoại thu được, không cho biết đường ra Internet có hoạt động hay ứng dụng đang dùng kết nối nào. Tin nhắn vừa tới cho thấy điện thoại liên lạc được với dịch vụ nhắn tin lúc đó. Chỉ nhìn tin nhắn và vạch sóng, bạn chưa biết tin đi qua Wi-Fi hay Mobile Data, cũng chưa biết dịch vụ lịch có truy cập được không.
 
-  </ConceptCard>
-</ConceptGrid>
+### Điều gì vẫn hoạt động?
 
-Vì vậy, **có Wi-Fi** và **có Internet** là hai nhận xét khác nhau. Ngay cả khi bạn vừa nhận được tin nhắn mới từ một dịch vụ khác, bạn cũng mới biết đường đến dịch vụ nhắn tin hoạt động ở thời điểm đó. Dịch vụ lịch có thể vẫn không phản hồi.
+Trong tình huống giả lập này, điện thoại đã có tệp phiếu và được phép dùng máy in đang sẵn sàng trong LAN. Khi còn kết nối vào LAN, điện thoại tới được máy in. Điện thoại chỉ dùng Wi-Fi, không có kết nối di động thay thế; địa chỉ dịch vụ lịch đã được cấu hình đúng. Mỗi lượt cho biết trạng thái của kết nối vào LAN, đường ra Internet và dịch vụ lịch. Hãy dự đoán những việc điện thoại còn làm được trước khi xem lời giải.
+
+<InteractiveBlock
+  definition={{
+    id: "n02-network-connection",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Dự đoán việc điện thoại còn làm được",
+      steps: [
+        {
+          id: "all-ready",
+          context:
+            "Điện thoại kết nối được vào LAN. Đường ra Internet và dịch vụ lịch đều hoạt động.",
+          prompt:
+            "Trong tình huống này, điện thoại còn làm được những việc nào?",
+          options: [
+            {
+              id: "option-1",
+              label: "Chỉ in được.",
+              feedback:
+                "In được nhờ LAN, nhưng đường ra Internet và dịch vụ lịch đều đang sẵn sàng. Điện thoại còn vào Internet và lấy được lịch mới.",
+            },
+            {
+              id: "option-2",
+              label: "In được, vào Internet được và lấy được lịch mới.",
+              feedback:
+                "Đúng: đường trong phòng tới máy in vẫn hoạt động. Đường ra Internet thông và dịch vụ lịch trả được lịch mới.",
+            },
+            {
+              id: "option-3",
+              label: "Vào Internet và lấy được lịch mới, nhưng không in được.",
+              feedback:
+                "Điện thoại còn kết nối vào LAN và được phép dùng máy in đang sẵn sàng. Việc in không bị chặn trong tình huống này.",
+            },
+          ],
+        },
+        {
+          id: "uplink-off",
+          context:
+            "Điện thoại vẫn vào được LAN. Đường ra Internet bị ngắt; dịch vụ lịch vẫn hoạt động ở mạng khác.",
+          prompt:
+            "Trong tình huống này, điện thoại còn làm được những việc nào?",
+          options: [
+            {
+              id: "option-1",
+              label: "Không làm được việc nào.",
+              feedback:
+                "Mất đường ra không làm mất kết nối trong LAN ở đây. Điện thoại vẫn gửi được phiếu đã có tới máy in.",
+            },
+            {
+              id: "option-2",
+              label: "In và lấy được lịch mới vì dịch vụ lịch vẫn hoạt động.",
+              feedback:
+                "Máy in nằm trong LAN nên vẫn dùng được. Dù dịch vụ lịch đang hoạt động, điện thoại không tới được dịch vụ khi mất đường ra Internet.",
+            },
+            {
+              id: "option-3",
+              label: "Chỉ in được.",
+              feedback:
+                "Đúng: đường tới máy in ở trong phòng vẫn còn. Đường ra Internet bị ngắt, nên điện thoại không vào Internet hay lấy lịch mới qua kết nối này.",
+            },
+          ],
+        },
+        {
+          id: "service-unavailable",
+          context:
+            "Điện thoại nối được vào LAN và đường ra Internet hoạt động. Dịch vụ lịch không hoạt động.",
+          prompt:
+            "Trong tình huống này, điện thoại còn làm được những việc nào?",
+          options: [
+            {
+              id: "option-1",
+              label: "In và vào Internet được, nhưng không lấy được lịch mới.",
+              feedback:
+                "Đúng: đường tới máy in và đường ra Internet vẫn còn. Chỉ việc nhận lịch mới dừng vì dịch vụ lịch không hoạt động.",
+            },
+            {
+              id: "option-2",
+              label: "Cả ba việc vẫn làm được vì điện thoại vào Internet được.",
+              feedback:
+                "Có đường ra Internet không làm dịch vụ lịch hoạt động trở lại. Hai điều kiện đó cần được xem riêng.",
+            },
+            {
+              id: "option-3",
+              label: "Mất dịch vụ lịch nên không in hay vào Internet được.",
+              feedback:
+                "Dịch vụ lịch không nằm trên đường tới máy in và không phải điều kiện để điện thoại vào Internet trong mô hình này.",
+            },
+          ],
+        },
+        {
+          id: "lan-off",
+          context:
+            "Điện thoại mất kết nối vào LAN. Đường ra Internet và dịch vụ lịch vẫn hoạt động ở phía sau kết nối đó.",
+          prompt:
+            "Trong tình huống này, điện thoại còn làm được những việc nào?",
+          options: [
+            {
+              id: "option-1",
+              label: "Vào Internet và lấy lịch mới được.",
+              feedback:
+                "Điện thoại chỉ dùng Wi-Fi ở đây. Nó chưa vào được LAN nên không tới được đường ra Internet, dù đường đó còn hoạt động.",
+            },
+            {
+              id: "option-2",
+              label: "Vẫn in được vì máy in và thiết bị mạng đang hoạt động.",
+              feedback:
+                "Máy in sẵn sàng không đủ: điện thoại đã mất kết nối tới LAN, nên không gửi được phiếu tới máy in.",
+            },
+            {
+              id: "option-3",
+              label: "Không in, không vào Internet và không lấy được lịch mới.",
+              feedback:
+                "Đúng: kết nối bị đứt ở chặng đầu từ điện thoại vào LAN. Hai chặng phía sau còn hoạt động cũng không khôi phục được đường đi từ điện thoại.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+  locale="vi"
+/>
+
+| Điều kiện của lượt thử                                               | Điện thoại còn làm được gì?                                                      |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Cả kết nối vào LAN, đường ra Internet và dịch vụ lịch đều hoạt động. | In được, vào Internet được và lấy được lịch mới.                                 |
+| Chỉ đường ra Internet bị ngắt.                                       | Vẫn in được qua LAN, nhưng không vào Internet hay lấy lịch mới.                  |
+| Chỉ dịch vụ lịch không hoạt động.                                    | Vẫn in và vào Internet được. Không lấy được lịch mới vì dịch vụ không hoạt động. |
+| Chỉ kết nối từ điện thoại vào LAN bị ngắt.                           | Không in, không vào Internet và không lấy được lịch mới từ điện thoại.           |
+
+Bạn có thể suy ra các trường hợp còn lại từ ba điều kiện: in cần tới được LAN; vào Internet cần thêm đường ra; lấy lịch mới còn cần chính dịch vụ lịch hoạt động. Nếu điện thoại không vào được LAN, cả ba việc đều dừng trong mô hình này, bất kể hai điều kiện sau ra sao. Nếu vào được LAN nhưng mất đường ra, điện thoại vẫn có thể in phiếu dù dịch vụ lịch đang ở trạng thái nào.
 
 ### Khi bạn mở môi trường thử được cấp
 
-Nhóm giao bạn kiểm tra lịch trên **SIT**, môi trường để thử các phần của hệ thống khi chúng làm việc cùng nhau. Một lần khác bạn được giao **UAT**, nơi người dùng đại diện kiểm tra tính năng có đáp ứng công việc thực tế không. Dùng đúng địa chỉ và điều kiện truy cập nhóm ghi trong phiếu thử.
+Nhóm có thể giao bạn thử lịch trên **SIT** (System Integration Testing, nơi thử các phần của hệ thống khi phối hợp với nhau). Ở một lượt khác, bạn có thể được giao môi trường **UAT** (User Acceptance Testing, nơi người dùng đại diện kiểm tra ứng dụng có đáp ứng công việc thực tế). Phiếu thử cho biết địa chỉ cần dùng và điều kiện truy cập.
 
-Một SIT nội bộ có thể chỉ mở được từ mạng công ty hoặc qua <Term term="VPN" gloss="mạng riêng ảo" locale="vi" /> được cấp phép để kết nối vào mạng nội bộ. Khi chuyển sang 4G/5G, điện thoại vẫn có thể vào Internet nhưng không vào được SIT nếu thiếu đường truy cập được cấp. Đây không phải quy tắc cho mọi SIT/UAT; hãy hỏi nhóm nếu điều kiện chưa rõ.
+Chẳng hạn, một SIT nội bộ có thể chỉ cho truy cập từ mạng công ty hoặc qua **VPN** (mạng riêng ảo được cấp phép để kết nối vào mạng nội bộ). Khi đó, vào được Internet bằng 4G/5G chưa đủ để mở SIT. Điều kiện này không giống nhau ở mọi SIT hay UAT, nên bạn có thể xác nhận với nhóm khi phiếu thử chưa nói rõ.
 
 ## Màn hình có dữ liệu từ lúc nào?
 
-Giả sử ứng dụng Lịch lớp lưu bản vừa nhận trên điện thoại để người học xem khi không có mạng. Bản được giữ lại để dùng nhanh là một dạng <Term term="cache" gloss="bộ nhớ đệm" locale="vi" />. Ứng dụng trong ví dụ ghi rõ giờ cập nhật và chỉ đổi giờ này khi nhận bản mới.
+Ứng dụng Lịch lớp lưu lịch vừa nhận trên điện thoại để bạn có thể mở lại kể cả khi mất kết nối. Bản giữ lại để dùng nhanh là một dạng **cache** (bộ nhớ đệm). Trong ví dụ, ứng dụng chỉ đổi giờ cập nhật khi nhận bản lịch mới.
 
-- **8 giờ:** điện thoại nhận lịch học ở phòng A và lưu bản này.
-- **9 giờ:** trường đổi sang phòng B. Bạn có xác nhận từ người quản lý lịch mẫu.
-- **9 giờ 05:** bạn mở ứng dụng, thấy phòng A và dòng “Cập nhật lúc 8:00”.
+- **8:00:** điện thoại nhận và lưu lịch học ở phòng A.
+- **9:00:** trường đổi sang phòng B, theo xác nhận của người quản lý lịch mẫu.
+- **9:05:** bạn mở ứng dụng, thấy phòng A và dòng “Cập nhật lúc 8:00”.
 
-Mở ứng dụng thành công cho thấy điện thoại đọc được bản cũ. Để kiểm tra khả năng **nhận thay đổi**, cần thêm một thao tác làm mới và một chi tiết có thể phân biệt hai bản. Ở đây, chi tiết đó là tên phòng.
+Màn hình mở được vì điện thoại vẫn đọc được bản đã lưu. Để biết thao tác làm mới có mang về thay đổi hay không, bạn cần một chi tiết phân biệt bản cũ với bản vừa nhận, chẳng hạn tên phòng hoặc mốc cập nhật trong ví dụ này.
 
 ## So sánh hai lượt thử
 
-Bạn có một điện thoại thử, một tài khoản mẫu và cùng buổi học trên lịch. Phiếu thử cho phép truy cập SIT bằng cả Wi-Fi văn phòng và dữ liệu di động; giữ nguyên SIT trong hai lượt. Trong tình huống giả định này, mỗi lượt chỉ có một đường truyền được dùng. Cả hai lần bạn đều bấm **Làm mới**, không đổi ngày hay tài khoản.
+Phiếu thử cho phép dùng cả Wi-Fi văn phòng lẫn Mobile Data để vào cùng SIT. Bạn thử trên cùng điện thoại, tài khoản mẫu và buổi học; mỗi lượt chỉ sử dụng một kết nối và đều bấm **Làm mới**.
 
-| Thời điểm | Đường truyền    | Kết quả quan sát                               |
-| --------- | --------------- | ---------------------------------------------- |
-| 9:05      | Wi-Fi văn phòng | Báo không cập nhật được. Vẫn hiện A, mốc 8:00. |
-| 9:06      | Dữ liệu di động | Hiện B, mốc 9:06.                              |
+| Giờ  | Kết nối đang dùng | Kết quả sau khi bấm Làm mới                                   |
+| ---- | ----------------- | ------------------------------------------------------------- |
+| 9:05 | Wi-Fi văn phòng   | Ứng dụng báo không cập nhật được; vẫn hiện phòng A, mốc 8:00. |
+| 9:06 | Mobile Data       | Ứng dụng hiện phòng B, mốc 9:06.                              |
+
+Lượt 9:06 cho thấy điện thoại đã nhận được lịch mới qua Mobile Data. Vì cả thời điểm lẫn kết nối đều đổi, kết quả chưa đủ để kết luận Wi-Fi gây ra lỗi ở lượt trước. Chẳng hạn, dịch vụ lịch có thể đã hoạt động trở lại giữa hai lượt.
 
 <LearningCallout variant="tester" locale="vi">
 
-Lượt thứ hai cho thấy điện thoại có thể nhận dữ liệu mới qua mạng di động. Đó là lý do đáng để so sánh thêm, chưa phải bằng chứng quy lỗi cho Wi-Fi. Giữa hai mốc, dịch vụ lịch cũng có thể đã hoạt động trở lại.
-
-Nếu thử lại với Wi-Fi, **phòng B đã nằm sẵn trên máy**. Hãy xem mốc cập nhật có tiến lên sau thao tác hay dùng một thay đổi mới được xác nhận. Chỉ nhìn chữ B lần nữa sẽ không phân biệt được bản vừa nhận với bản đã lưu.
+Nếu thử lại với Wi-Fi sau 9:06, phòng B đã nằm sẵn trên điện thoại. Để phân biệt bản lưu với bản vừa nhận, bạn có thể xem mốc cập nhật có tiến lên sau khi làm mới hay đối chiếu một thay đổi mới đã được xác nhận. Ghi lại môi trường thử, thiết bị, kết nối đang dùng, thời điểm và kết quả bạn quan sát được.
 
 </LearningCallout>
 
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
-- Hoạt động trong mạng cục bộ có thể tiếp tục khi đường ra Internet bị ngắt.
-- Biết cách thiết bị kết nối chưa đủ để biết một dịch vụ có dùng được hay không.
-- Khi kiểm tra dữ liệu mới, chọn dấu hiệu phân biệt các bản; ghi môi trường, thiết bị, đường truy cập, thời điểm và điều đã thấy.
+- Máy in có thể nhận tệp qua LAN dù đường ra Internet bị ngắt. Lấy tệp từ dịch vụ bên ngoài là một bước khác.
+- Có Wi-Fi không đồng nghĩa với có Internet; vào được Internet cũng không bảo đảm một dịch vụ cụ thể đang hoạt động.
+- Ứng dụng có thể mở lại dữ liệu đã lưu. Khi thử làm mới, mốc cập nhật hoặc thay đổi đã xác nhận giúp phân biệt bản cũ với bản vừa nhận.
 
 </LearningBlock>

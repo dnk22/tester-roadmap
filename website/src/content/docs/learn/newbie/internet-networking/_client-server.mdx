@@ -49,10 +49,14 @@ references:
 import Term from "../../../../../features/learning/Term.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
-import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
-import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import clientServerSequenceNarrow from "../../../../../assets/learning/newbie/n02/ref08-client-server-sequence-narrow.svg?url&no-inline";
+import clientServerSequenceWide from "../../../../../assets/learning/newbie/n02/ref08-client-server-sequence-wide.svg?url&no-inline";
+import requestPathsNarrow from "../../../../../assets/learning/newbie/n02/ref10-request-paths-narrow.svg?url&no-inline";
+import requestPathsWide from "../../../../../assets/learning/newbie/n02/ref10-request-paths-wide.svg?url&no-inline";
 
-Bạn chọn thứ Ba trong ứng dụng Lịch lớp. Một dòng hiện ra: **14:00 · Phòng B**. Ai đã chọn đúng buổi học, ai gửi dữ liệu và ai quyết định cách trình bày dòng chữ này?
+Bạn chọn thứ Ba trong ứng dụng Lịch lớp. Để hiện giờ học, ứng dụng cần hỏi dịch vụ lịch, nhận dữ liệu rồi trình bày kết quả. Nếu giờ trên màn hình không khớp với lịch đã xác nhận, bạn có thể so dữ liệu trả về với dòng chữ trên màn hình để biết chúng khác nhau ở đâu.
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
@@ -64,102 +68,283 @@ Bạn chọn thứ Ba trong ứng dụng Lịch lớp. Một dòng hiện ra: **
 
 ## Hai phía của cùng một câu hỏi
 
-Giả sử khi bạn chọn một ngày, ứng dụng sẽ hỏi dịch vụ của trường về lịch ngày đó. Dịch vụ có thông tin của nhiều lớp và nhiều ngày. Ứng dụng trên điện thoại chỉ cần phần liên quan đến lựa chọn của bạn.
+Dịch vụ của trường có lịch của nhiều lớp và nhiều ngày, còn ứng dụng chỉ cần phần tương ứng với lựa chọn của bạn. Trong lần trao đổi này, ứng dụng là <Term term="Client" gloss="bên gửi yêu cầu sử dụng dịch vụ" locale="vi" />, còn dịch vụ lịch là <Term term="Server" gloss="bên tiếp nhận, xử lý và trả lời yêu cầu" locale="vi" />.
 
-Trong kiểu giao tiếp này, một bên **đề nghị** và bên kia **phục vụ**. Đó là mô hình máy khách và máy chủ.
-
-<ConceptGrid>
-  <ConceptCard title="Máy khách" gloss="Client" glossLang="en">
-
-Phía yêu cầu dịch vụ. Ứng dụng trên điện thoại nhận lựa chọn của bạn, gửi câu hỏi, sau đó dùng dữ liệu nhận về để vẽ lịch.
-
-  </ConceptCard>
-  <ConceptCard title="Máy chủ" gloss="Server" glossLang="en">
-
-Phía cung cấp dịch vụ. Phần mềm quản lý lịch tiếp nhận câu hỏi, tìm các buổi học phù hợp rồi trả kết quả về cho ứng dụng.
-
-  </ConceptCard>
-</ConceptGrid>
-
-Người ta thường gọi cả thiết bị chạy phần mềm bằng tên vai trò ấy. Điều quan trọng là **ai đang làm gì trong lần trao đổi đang xét**, không phải bên nào có máy lớn hơn. Chẳng hạn, khi một dịch vụ lịch hỏi thêm một dịch vụ khác về phòng trống, dịch vụ lịch lại là máy khách trong lần hỏi phòng.
+Tên gọi phụ thuộc vào việc mỗi bên làm trong **lần trao đổi đang xét**, không phải kích thước hay loại máy. Nếu dịch vụ lịch hỏi một dịch vụ khác về phòng trống, chính dịch vụ lịch trở thành Client trong lần hỏi đó.
 
 ## Làm sao hai bên hiểu nhau?
 
-Bạn nhắn “03/04” cho hai người. Một người hiểu là ngày 3 tháng 4, người kia hiểu là ngày 4 tháng 3. Tin nhắn có thể đến nguyên vẹn mà hai người vẫn chuẩn bị cho hai ngày khác nhau.
+Cùng đọc chuỗi “03/04”, một người hiểu là ngày 3 tháng 4, người kia lại hiểu là ngày 4 tháng 3. Tin nhắn đến nguyên vẹn không có nghĩa là hai người hiểu đúng cùng một ngày.
 
-Máy tính cũng cần quy tắc chung. <Term term="Protocol" gloss="giao thức" locale="vi" /> quy định cách các bên trao đổi dữ liệu, chẳng hạn cách tổ chức một thông điệp để bên nhận đọc được. Ngoài quy tắc liên lạc, ứng dụng và dịch vụ cần thống nhất ý nghĩa của dữ liệu mà chúng gửi cho nhau.
-
-<LearningCallout variant="example" locale="vi">
-
-Với lịch mẫu, nhóm quy ước gửi ngày theo thứ tự **năm, tháng, ngày**. Dù màn hình hiện “3 tháng 4”, ứng dụng gửi giá trị `2026-04-03` để chỉ ngày 3 tháng 4 năm 2026. Hai bên còn cần biết ngày đó áp dụng cho lớp nào.
-
-</LearningCallout>
-
-Quy ước về ngày chỉ là một phần của cách ứng dụng hiểu dữ liệu. Giao thức truyền thông không tự quyết định buổi học diễn ra vào hôm nào.
+Khi hai bên trao đổi dữ liệu, <Term term="Protocol" gloss="giao thức, quy tắc để hai bên trao đổi dữ liệu" locale="vi" /> giúp bên nhận đọc được thông điệp. Hai bên còn cần thống nhất ý nghĩa của từng giá trị. Chẳng hạn, nhóm làm Lịch lớp dùng thứ tự năm, tháng, ngày: `2026-04-03` chỉ ngày 3 tháng 4 năm 2026. Một giá trị ngày như vậy chưa cho biết lớp nào, và giao thức cũng không tự quyết định hôm đó có buổi học hay không.
 
 ## Theo dấu lịch thứ Ba
 
-```text
-Trình duyệt  ── yêu cầu lịch thứ Ba ──→  Dịch vụ lịch
-Trình duyệt  ←── phản hồi: 14:00, B ───  Dịch vụ lịch
-     ↓
-Màn hình ghi 14:00 · Phòng B nếu hiển thị đúng
-```
+Ứng dụng gửi <Term term="Request" gloss="yêu cầu gửi đi" locale="vi" /> để lấy lịch của lớp M vào thứ Ba, ngày 07/04/2026. Dịch vụ dùng lớp và ngày để tìm buổi tương ứng, rồi gửi <Term term="Response" gloss="phản hồi nhận về" locale="vi" />. Ứng dụng đọc kết quả và quyết định dòng nào hiện trên màn hình.
 
-Sơ đồ cho thấy máy khách gửi yêu cầu, máy chủ trả lời, rồi máy khách mới dùng phản hồi để hiển thị. Dữ liệu nhận và nội dung nhìn thấy là hai bằng chứng khác nhau.
+Trong ví dụ này, lịch đã xác nhận là **14:00 · Phòng B**. Máy thử và trường dùng cùng múi giờ, màn hình được đặt ở định dạng 24 giờ. Sơ đồ đặt dữ liệu nhận được và giờ hiển thị ở hai chặng khác nhau để dễ so sánh.
 
-Quay lại lần bạn chọn thứ Ba. Trong tình huống giả định dưới đây, máy thử và trường dùng cùng múi giờ. Ta có sẵn cả thông tin trao đổi lẫn kết quả trên màn hình để đối chiếu.
+<Figure caption="Giờ trong phản hồi và giờ trên màn hình nằm ở hai chặng khác nhau.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={clientServerSequenceNarrow}
+      width={288}
+      height={519}
+    />
+    <img
+      src={clientServerSequenceWide}
+      width={624}
+      height={437}
+      alt="Ứng dụng Lịch lớp gửi yêu cầu lớp M ngày 07/04/2026 đến dịch vụ lịch. Dịch vụ tìm lịch trong ví dụ rồi trả 14:00, phòng B. Giờ đã xác nhận là 14:00, phòng B; màn hình quan sát hiện 04:00, phòng B."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-| Chặng                 | Điều xảy ra                                                                | Dữ liệu minh họa             |
-| --------------------- | -------------------------------------------------------------------------- | ---------------------------- |
-| 1. Máy khách gửi      | <Term term="Request" gloss="yêu cầu" locale="vi" /> nêu điều cần lấy.      | Lịch lớp M, ngày 07/04/2026  |
-| 2. Máy chủ xử lý      | Dịch vụ tìm buổi học khớp với lớp và ngày.                                 | Một buổi lúc 14 giờ, phòng B |
-| 3. Máy chủ trả lời    | <Term term="Response" gloss="phản hồi" locale="vi" /> mang kết quả trở về. | Giờ bắt đầu 14:00; phòng B   |
-| 4. Máy khách hiển thị | Ứng dụng đặt thông tin vào đúng ngày trên lịch.                            | **14:00 · Phòng B**          |
-
-Để nhận ra một phản hồi, đừng chỉ tìm dữ liệu bạn mong đợi. Nếu thứ Ba không có buổi nào và dịch vụ trả về danh sách rỗng, **vẫn có phản hồi**. Nếu dịch vụ trả lời rằng tài khoản không được xem lịch lớp M, đó cũng là phản hồi, dù bạn không xem được lịch.
-
-Một vòng tròn cứ xoay trên màn hình lại cho bạn ít thông tin hơn. Bạn chưa biết yêu cầu đã được gửi chưa, dịch vụ đã trả lời chưa hay ứng dụng đang gặp vấn đề khi hiển thị.
+Nếu dịch vụ trả về danh sách rỗng hoặc trả lời tài khoản không được xem lịch, Client vẫn đã nhận được phản hồi. Ngược lại, một vòng tròn đang xoay chỉ cho biết ứng dụng chưa hiện kết quả: nhìn màn hình thôi, bạn chưa biết yêu cầu đã được gửi, phản hồi đã về, hay ứng dụng đang xử lý dữ liệu.
 
 ### Mở tab Network để nhìn bằng chứng
 
-Bạn đang thử **bản web Lịch lớp trên SIT** với dữ liệu mẫu. Trong Chrome trên máy tính, mở Công cụ dành cho nhà phát triển (DevTools) bằng **F12** nếu phím này hoạt động; nếu không, chọn **⋮ → Công cụ khác → Công cụ dành cho nhà phát triển**. Tên hoặc vị trí menu có thể khác tùy trình duyệt/hệ điều hành.
+Giả sử bạn đang thử bản web Lịch lớp trong môi trường kiểm thử SIT, dùng lớp và tài khoản mẫu. Trên Chrome máy tính, mở <Term term="DevTools" gloss="bộ công cụ dành cho nhà phát triển" locale="vi" /> bằng **F12** nếu phím này hoạt động, hoặc chọn **⋮ → Công cụ khác → Công cụ dành cho nhà phát triển**. Vị trí và tên menu có thể khác tùy trình duyệt hoặc hệ điều hành.
 
-1. Chọn tab **Network** trước khi thử để trình duyệt ghi lại trao đổi.
-2. Chọn thứ Ba hoặc làm mới khi thứ Ba đang được chọn. Có thể xuất hiện nhiều dòng.
-3. Trong ví dụ, cột **Name** có hai dòng: `logo.svg` (ảnh logo) và `lich-lop` (dữ liệu lịch). Chọn `lich-lop`, xem thông tin yêu cầu (Request; mục **Headers** hoặc **Payload** khi có) để đối chiếu lớp M và ngày 07/04. Mở **Response** để xem dữ liệu phản hồi.
+1. Mở tab **Network** trước thao tác, rồi chọn thứ Ba hoặc làm mới khi thứ Ba đang được chọn.
+2. Trong các dòng ở cột **Name**, tìm dòng liên quan đến lịch. Xem thông tin yêu cầu ở **Headers** hoặc **Payload**, tùy phần trình duyệt có hiển thị, để đối chiếu lớp, ngày và đúng lượt vừa thực hiện.
+3. Mở **Response** của chính dòng đó, rồi so dữ liệu nhận được với màn hình.
 
-| Bằng chứng mẫu        | Bạn quan sát được             |
-| --------------------- | ----------------------------- |
-| Yêu cầu của dòng lịch | Lớp M, thứ Ba ngày 07/04/2026 |
-| Phản hồi (Response)   | 14:00, phòng B                |
-| Màn hình              | 04:00 · Phòng B               |
+Network cho thấy điều trình duyệt ghi nhận, không cho thấy toàn bộ việc diễn ra bên trong dịch vụ. Khi bàn giao kết quả, chỉ trích các trường cần đối chiếu; không gửi thông tin đăng nhập hoặc sao chép toàn bộ nội dung Network.
 
-Bảng là minh họa đã lược bỏ dữ liệu nhạy cảm, không cần truy cập trang thật để đọc. Network chỉ ghi điều trình duyệt quan sát được; nó không cho thấy toàn bộ công việc bên trong máy chủ. Đừng gửi thông tin đăng nhập hay sao chép toàn bộ nội dung Network khi bàn giao.
+### Chọn bằng chứng cho đúng lượt
+
+Hãy thử với hai dòng Network mô phỏng. Trước hết, chọn **một dòng** giúp kiểm tra lịch vừa mở; sau đó tìm **hai chỗ** cần đối chiếu để biết dữ liệu phản hồi và màn hình khác nhau ở đâu.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n02-network-evidence",
+    engineKey: "artifact-inspector",
+    engineVersion: 1,
+    config: {
+      title: "Đối chiếu một lượt xem lịch",
+      steps: [
+        {
+          id: "choose-schedule-record",
+          mode: "inspect",
+          prompt: "Dòng nào giúp kiểm tra lịch bạn vừa mở?",
+          context:
+            "Trên SIT, bạn vừa chọn thứ Ba 07/04/2026 cho lớp M. Chọn một dòng Network có dữ liệu của lượt xem lịch.",
+          columns: [
+            {
+              id: "logo-record",
+              label: "logo.svg",
+              clauses: [
+                {
+                  id: "logo-record-data",
+                  label: "Dữ liệu của dòng",
+                  text: "Dữ liệu ảnh logo",
+                  regions: [
+                    {
+                      id: "logo-line",
+                      label: "Dòng logo.svg",
+                      excerpts: ["Dữ liệu ảnh logo"],
+                      feedback:
+                        "Dòng này chứa dữ liệu ảnh logo, nên không cho biết lịch của lớp M.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "schedule-record",
+              label: "lich-lop",
+              clauses: [
+                {
+                  id: "schedule-record-data",
+                  label: "Dữ liệu của dòng",
+                  text: "Lớp M · Thứ Ba 07/04/2026",
+                  regions: [
+                    {
+                      id: "schedule-line",
+                      label: "Dòng lich-lop",
+                      excerpts: ["Lớp M · Thứ Ba 07/04/2026"],
+                      feedback:
+                        "Lớp và ngày khớp với lượt bạn vừa mở. Xem phản hồi của chính dòng này trước khi so với màn hình.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          pairs: [
+            {
+              selections: ["logo-line", "schedule-line"],
+              label: "Hai dòng Network",
+              feedback:
+                "Một lần bấm có thể tạo nhiều dòng Network. Dòng lịch có lớp và ngày cần tìm; dòng ảnh logo không giúp đối chiếu giờ học. Thử chọn riêng dòng lịch.",
+            },
+          ],
+          unrelatedFeedback:
+            "Hãy chọn một dòng có lớp và ngày khớp với lượt xem lịch.",
+        },
+        {
+          id: "compare-evidence-fields",
+          mode: "inspect",
+          prompt: "Hai nguồn nào cho thấy giờ khác nhau?",
+          context:
+            "Xét đúng dòng lịch của lớp M, thứ Ba 07/04/2026. Máy thử và trường dùng cùng múi giờ, màn hình theo định dạng 24 giờ. Chọn hai chỗ cần so.",
+          columns: [
+            {
+              id: "logo",
+              label: "Dòng ảnh logo",
+              clauses: [
+                {
+                  id: "logo-response-clause",
+                  label: "Response",
+                  text: "Dữ liệu ảnh logo",
+                  regions: [
+                    {
+                      id: "logo-response",
+                      label: "Phản hồi ảnh logo",
+                      excerpts: ["Dữ liệu ảnh logo"],
+                      feedback:
+                        "Đây là dữ liệu của ảnh, không cho biết giờ học.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "schedule",
+              label: "Dòng lịch lớp",
+              clauses: [
+                {
+                  id: "schedule-request-clause",
+                  label: "Request",
+                  text: "Lớp M · 07/04/2026",
+                  regions: [
+                    {
+                      id: "schedule-request",
+                      label: "Yêu cầu xem lịch",
+                      excerpts: ["Lớp M · 07/04/2026"],
+                      feedback:
+                        "Lớp và ngày xác định đúng lượt xem; yêu cầu không chứa giờ được trả về.",
+                    },
+                  ],
+                },
+                {
+                  id: "schedule-response-clause",
+                  label: "Response",
+                  text: "14:00 · Phòng B",
+                  regions: [
+                    {
+                      id: "schedule-response",
+                      label: "Giờ trong phản hồi",
+                      excerpts: ["14:00 · Phòng B"],
+                      feedback:
+                        "Đây là giờ và phòng dịch vụ trả về. Cần so với dữ liệu trên màn hình.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "screen",
+              label: "Màn hình",
+              clauses: [
+                {
+                  id: "screen-time-clause",
+                  label: "Giờ và phòng",
+                  text: "04:00 · Phòng B",
+                  regions: [
+                    {
+                      id: "screen-time",
+                      label: "Giờ trên màn hình",
+                      excerpts: ["04:00 · Phòng B"],
+                      feedback:
+                        "Đây là giờ trên màn hình, chưa cho biết dịch vụ đã trả về giờ nào.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          pairs: [
+            {
+              selections: ["schedule-response", "screen-time"],
+              label: "Phản hồi lịch và màn hình",
+              feedback:
+                "Cùng lượt, cùng múi giờ và định dạng 24 giờ: phản hồi ghi 14:00, màn hình hiện 04:00. Có căn cứ ghi nhận giờ hiển thị khác phản hồi, chưa có căn cứ kết luận nguyên nhân.",
+            },
+            {
+              selections: ["schedule-request", "schedule-response"],
+              label: "Yêu cầu và phản hồi lịch",
+              feedback:
+                "Hai mục xác nhận lượt và dữ liệu nhận được, nhưng chưa có giờ trên màn hình để đối chiếu.",
+            },
+            {
+              selections: ["schedule-request", "screen-time"],
+              label: "Yêu cầu lịch và màn hình",
+              feedback:
+                "Hai mục cho biết lượt nào và giờ đang hiện, nhưng còn thiếu giờ dịch vụ trả về.",
+            },
+          ],
+          unrelatedFeedback:
+            "Dòng ảnh không cho biết giờ. Hai mốc cần so là giờ trong phản hồi lịch của đúng lượt và giờ trên màn hình.",
+        },
+      ],
+    },
+  }}
+/>
 
 ### Khi hai bằng chứng không khớp
 
-Theo lịch mẫu đã xác nhận, màn hình phải hiện 14:00. Trong bảng, phản hồi của **đúng lớp M, đúng ngày, đúng lượt yêu cầu** cũng chứa 14:00. Ứng dụng dùng định dạng 24 giờ nhưng hiện 04:00. Bạn đã có hai mốc đối chiếu: dữ liệu nhận được và kết quả hiển thị.
+Bảng đối chiếu dưới đây ghi lại những gì có trong ví dụ, theo đúng lớp M, ngày 07/04/2026, cùng múi giờ và định dạng 24 giờ.
+
+| Nguồn                           | Dữ liệu quan sát được             |
+| ------------------------------- | --------------------------------- |
+| Network · `logo.svg`            | Dữ liệu ảnh logo, không phải lịch |
+| Network · `lich-lop` · Request  | Lớp M, thứ Ba 07/04/2026          |
+| Network · `lich-lop` · Response | 14:00 · Phòng B                   |
+| Màn hình                        | 04:00 · Phòng B                   |
+
+Yêu cầu đúng lớp, đúng ngày; phản hồi và màn hình đều ghi phòng B. Điểm khác là giờ: phản hồi của lượt này ghi **14:00** còn màn hình hiện **04:00**. Hai giá trị cho thấy phản hồi và màn hình không khớp; chúng chưa đủ để xác định nguyên nhân.
 
 <LearningCallout variant="tester" locale="vi">
 
-Hãy ghi cả hai mốc và múi giờ đã dùng. Nếu bạn chỉ có ảnh màn hình 04:00, hãy mô tả giờ đang hiện và đối chiếu với lịch chuẩn do trường cung cấp. Đừng viết “máy chủ gửi 04:00” khi bạn chưa thấy dữ liệu trả về.
+Nếu chỉ còn ảnh màn hình, bạn vẫn có thể ghi “Lịch đã xác nhận là 14:00, màn hình hiện 04:00” và nêu múi giờ đã dùng. Khi chưa xem được phản hồi, phần “dữ liệu dịch vụ trả về” cần để ngỏ.
 
 </LearningCallout>
 
 ## Một lần bấm có thể tạo bao nhiêu yêu cầu?
 
-Điều đó phụ thuộc vào cách ứng dụng tổ chức công việc. Hãy thử đổi bối cảnh sang thư viện ảnh:
+Hãy so hai thao tác trong ứng dụng ảnh. Khi lọc ảnh theo màu, ứng dụng có thể dùng ngay dữ liệu đã tải nên không cần gửi yêu cầu mới, miễn là dữ liệu cần lọc đã có trên thiết bị. Ngược lại, khi mở album mới, ứng dụng có thể lấy danh sách và ảnh thu nhỏ; tên album có thể xuất hiện trước khi ảnh tải xong.
 
-- **Lọc ảnh đã tải** theo màu có thể thực hiện ngay trên thiết bị. Nếu mọi thông tin cần thiết đã có sẵn, bộ lọc không cần hỏi máy chủ.
-- **Mở một album mới** có thể khiến ứng dụng hỏi danh sách ảnh rồi lấy từng ảnh thu nhỏ. Bạn có thể thấy tên album trước khi thấy ảnh cuối cùng.
+<Figure caption="Số lần bấm không cho biết số yêu cầu được gửi.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={requestPathsNarrow}
+      width={288}
+      height={306}
+    />
+    <img
+      src={requestPathsWide}
+      width={624}
+      height={238}
+      alt="Nếu ảnh đã tải, lọc ảnh có thể chỉ dùng dữ liệu trên thiết bị và không gửi thêm yêu cầu. Mở album mới có thể lấy danh sách và ảnh thu nhỏ; tên album có thể hiện trước ảnh."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Đó là lý do hai báo cáo “album không mở” và “tên album đã hiện, ba ảnh cuối vẫn trống sau 10 giây” có giá trị khác nhau. Báo cáo thứ hai chỉ ra **phần kết quả nào đã có và phần nào đang thiếu** mà không đoán số yêu cầu đã gửi.
+“Tên album đã hiện, ba ảnh cuối vẫn trống sau 10 giây” mô tả được phần đã có và phần còn thiếu. Để ghi nhận hiện tượng đó, bạn không cần đoán ứng dụng đã gửi bao nhiêu yêu cầu.
 
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
-- Máy khách yêu cầu, máy chủ xử lý và trả lời theo quy tắc chung.
-- Phản hồi rỗng hoặc báo lỗi khác với việc chưa nhận được phản hồi.
-- Dùng Network để đối chiếu đúng yêu cầu, phản hồi và màn hình. Không suy ra nguyên nhân gốc từ một dòng, hay số yêu cầu từ số lần bấm.
+- Client và Server là vai trò trong một lần trao đổi; hai bên cần quy tắc liên lạc và hiểu cùng một ý nghĩa của dữ liệu.
+- Một phản hồi rỗng hoặc từ chối vẫn là phản hồi. Vòng tròn đang xoay không cho biết ứng dụng đã đi đến chặng nào.
+- Dữ liệu nhận được và kết quả hiển thị là hai bằng chứng khác nhau. Đối chiếu chúng trong cùng một lượt yêu cầu sẽ giúp ghi đúng điều đã thấy.
 
 </LearningBlock>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="463" viewBox="0 0 288 463" role="img" aria-labelledby="graphic-title graphic-desc" lang="vi">
+  <title id="graphic-title">Ba chuỗi làm mới lịch trên cùng thang thời gian</title>
+  <desc id="graphic-desc">Mỗi nhóm có ba lượt. Bình thường: thành công sau 1, 1, 1 giây. Chậm: thành công sau 6, 7, 6 giây. Chập chờn: thành công sau 1 giây, lỗi sau 8 giây, thành công sau 2 giây. Dấu X là lỗi, không phải một lượt thành công.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="#526577" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+  <rect x="0" y="0" width="288" height="463" rx="12" fill="#f8fafc" stroke="none"/>
+  <rect x="12" y="15" width="15" height="11" rx="2" fill="#20527c" stroke="none"/>
+  <text x="33" y="25" fill="#334155" font-size="15" font-weight="400" text-anchor="start">Thanh liền: thành công</text>
+  <rect x="7" y="49" width="274" height="106" rx="8" fill="#e8f2fb" stroke="none"/>
+  <text x="13" y="72" fill="#162335" font-size="17" font-weight="700" text-anchor="start">Bình thường</text>
+  <rect x="7" y="162" width="274" height="106" rx="8" fill="#eef2f6" stroke="none"/>
+  <text x="13" y="185" fill="#162335" font-size="17" font-weight="700" text-anchor="start">Chậm</text>
+  <rect x="7" y="275" width="274" height="106" rx="8" fill="#e8f2fb" stroke="none"/>
+  <text x="13" y="298" fill="#162335" font-size="17" font-weight="700" text-anchor="start">Chập chờn</text>
+  <path d="M76 79V155M76 192V268M76 305V394" fill="none" stroke="#526577" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 79V155M118 192V268M118 305V394" fill="none" stroke="#c6d1dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 79V155M160 192V268M160 305V394" fill="none" stroke="#c6d1dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M202 79V155M202 192V268M202 305V394" fill="none" stroke="#c6d1dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M244 79V155M244 192V268M244 305V394" fill="none" stroke="#c6d1dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="12" y="96" fill="#334155" font-size="15" font-weight="400" text-anchor="start">Lượt 1</text>
+  <rect x="76" y="84" width="21" height="14" rx="2" fill="#20527c" stroke="none"/>
+  <text x="104" y="96" fill="#162335" font-size="15" font-weight="700" text-anchor="start">1</text>
+  <text x="12" y="120" fill="#334155" font-size="15" font-weight="400" text-anchor="start">Lượt 2</text>
+  <rect x="76" y="108" width="21" height="14" rx="2" fill="#20527c" stroke="none"/>
+  <text x="104" y="120" fill="#162335" font-size="15" font-weight="700" text-anchor="start">1</text>
+  <text x="12" y="144" fill="#334155" font-size="15" font-weight="400" text-anchor="start">Lượt 3</text>
+  <rect x="76" y="132" width="21" height="14" rx="2" fill="#20527c" stroke="none"/>
+  <text x="104" y="144" fill="#162335" font-size="15" font-weight="700" text-anchor="start">1</text>
+  <text x="12" y="209" fill="#334155" font-size="15" font-weight="400" text-anchor="start">Lượt 1</text>
+  <rect x="76" y="197" width="126" height="14" rx="2" fill="#20527c" stroke="none"/>
+  <text x="209" y="209" fill="#162335" font-size="15" font-weight="700" text-anchor="start">6</text>
+  <text x="12" y="233" fill="#334155" font-size="15" font-weight="400" text-anchor="start">Lượt 2</text>
+  <rect x="76" y="221" width="147" height="14" rx="2" fill="#20527c" stroke="none"/>
+  <text x="230" y="233" fill="#162335" font-size="15" font-weight="700" text-anchor="start">7</text>
+  <text x="12" y="257" fill="#334155" font-size="15" font-weight="400" text-anchor="start">Lượt 3</text>
+  <rect x="76" y="245" width="126" height="14" rx="2" fill="#20527c" stroke="none"/>
+  <text x="209" y="257" fill="#162335" font-size="15" font-weight="700" text-anchor="start">6</text>
+  <text x="12" y="322" fill="#334155" font-size="15" font-weight="400" text-anchor="start">Lượt 1</text>
+  <rect x="76" y="310" width="21" height="14" rx="2" fill="#20527c" stroke="none"/>
+  <text x="104" y="322" fill="#162335" font-size="15" font-weight="700" text-anchor="start">1</text>
+  <text x="12" y="346" fill="#923931" font-size="15" font-weight="400" text-anchor="start">Lượt 2</text>
+  <path d="M76 347H235" fill="none" stroke="#923931" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M239 342L249 352M239 352L249 342" fill="none" stroke="#923931" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="339" fill="#923931" font-size="14.5" font-weight="700" text-anchor="start">Lỗi sau 8 giây</text>
+  <text x="12" y="370" fill="#334155" font-size="15" font-weight="400" text-anchor="start">Lượt 3</text>
+  <rect x="76" y="358" width="42" height="14" rx="2" fill="#20527c" stroke="none"/>
+  <text x="125" y="370" fill="#162335" font-size="15" font-weight="700" text-anchor="start">2</text>
+  <path d="M76 394H244" fill="none" stroke="#526577" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="76" y="414" fill="#334155" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <text x="118" y="414" fill="#334155" font-size="15" font-weight="400" text-anchor="middle">2</text>
+  <text x="160" y="414" fill="#334155" font-size="15" font-weight="400" text-anchor="middle">4</text>
+  <text x="202" y="414" fill="#334155" font-size="15" font-weight="400" text-anchor="middle">6</text>
+  <text x="244" y="414" fill="#334155" font-size="15" font-weight="400" text-anchor="middle">8</text>
+  <text x="144" y="437" fill="#162335" font-size="15.5" font-weight="700" text-anchor="middle">Thời gian từ lúc bấm</text>
+  <text x="144" y="455" fill="#162335" font-size="15.5" font-weight="700" text-anchor="middle">đến kết quả (giây)</text>
+  </g>
+</svg>

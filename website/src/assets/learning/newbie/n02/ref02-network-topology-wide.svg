@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 336" width="704" height="336" lang="vi">
+  <title>Hai đường đi ở quầy lễ tân: in trong LAN và lấy lịch từ mạng khác</title>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" viewBox="0 0 9 9" refX="8" refY="4.5" orient="auto">
+      <path d="M1 1L7.8 4.5 1 8" fill="none" stroke="#526377" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="remote" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" viewBox="0 0 9 9" refX="8" refY="4.5" orient="auto">
+      <path d="M1 1L7.8 4.5 1 8" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="704" height="336" rx="12" fill="#f8fafc"/>
+  <g fill="#1e293b" font-family="Be Vietnam Pro, DejaVu Sans, sans-serif">
+    <rect x="12" y="12" width="518" height="182" rx="10" fill="#ffffff" stroke="#526377" stroke-width="1.6"/>
+    <text id="label-1" x="30" y="42" text-anchor="start" font-size="21" font-weight="700">LAN ở quầy lễ tân</text>
+    <text id="label-2" x="267" y="72" text-anchor="middle" font-size="20">Gửi phiếu đã có</text>
+    <rect x="28" y="88" width="138" height="88" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <rect x="201" y="88" width="144" height="88" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <rect x="377" y="88" width="145" height="88" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <text id="label-3" x="97" y="115" text-anchor="middle" font-size="21" font-weight="700">Máy tính</text>
+    <text id="label-4" x="97" y="139" text-anchor="middle" font-size="21" font-weight="700">đã có tệp</text>
+    <text id="label-5" x="97" y="163" text-anchor="middle" font-size="21" font-weight="700">phiếu</text>
+    <text id="label-6" x="273" y="115" text-anchor="middle" font-size="21" font-weight="700">Thiết bị</text>
+    <text id="label-7" x="273" y="139" text-anchor="middle" font-size="21" font-weight="700">mạng</text>
+    <text id="label-8" x="273" y="163" text-anchor="middle" font-size="21" font-weight="700">ở quầy</text>
+    <text id="label-9" x="449.5" y="128" text-anchor="middle" font-size="21" font-weight="700">Máy in</text>
+    <text id="label-10" x="449.5" y="155" text-anchor="middle" font-size="20" font-weight="700">dùng chung</text>
+    <path d="M168 132H197" fill="none" stroke="#526377" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <path d="M347 132H373" fill="none" stroke="#526377" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <text id="label-11" x="28" y="227" text-anchor="start" font-size="21" font-weight="700" fill="#7c2d12">Lấy lịch mới</text>
+    <rect x="193" y="241" width="160" height="79" rx="10" fill="#fbf4f0" stroke="#9a3412" stroke-width="1.5"/>
+    <rect x="386" y="241" width="135" height="79" rx="10" fill="#fbf4f0" stroke="#9a3412" stroke-width="1.5"/>
+    <rect x="554" y="241" width="134" height="79" rx="10" fill="#fbf4f0" stroke="#9a3412" stroke-width="1.5"/>
+    <text id="label-12" x="273" y="269" text-anchor="middle" font-size="21" font-weight="700">Đường ra</text>
+    <text id="label-13" x="273" y="296" text-anchor="middle" font-size="21" font-weight="700">Internet</text>
+    <text id="label-14" x="453.5" y="262" text-anchor="middle" font-size="20" font-weight="700">Internet</text>
+    <text id="label-15" x="453.5" y="285" text-anchor="middle" font-size="20" font-weight="700">nối nhiều</text>
+    <text id="r02-mang" x="453.5" y="308" text-anchor="middle" font-size="20" font-weight="700">mạng</text>
+    <text id="label-16" x="621" y="267" text-anchor="middle" font-size="19" font-weight="700">Dịch vụ lịch</text>
+    <text id="label-17" x="621" y="295" text-anchor="middle" font-size="20" font-weight="700">Mạng khác</text>
+    <path d="M273 179V237" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#remote)"/>
+    <path d="M355 280H382" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#remote)"/>
+    <path d="M523 280H550" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#remote)"/>
+  </g>
+</svg>

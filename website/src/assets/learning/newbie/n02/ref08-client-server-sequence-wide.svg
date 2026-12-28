@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="437" viewBox="0 0 624 437" role="img" aria-labelledby="graphic-title graphic-desc" lang="vi">
+  <title id="graphic-title">Lịch lớp: từ yêu cầu đến màn hình</title>
+  <desc id="graphic-desc">Ứng dụng Lịch lớp gửi yêu cầu lớp M ngày 07/04/2026 đến dịch vụ lịch. Dịch vụ tìm lịch trong ví dụ, rồi trả 14:00, phòng B. Giờ đã xác nhận là 14:00, phòng B; màn hình quan sát hiện 04:00, phòng B.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="#526577" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+  <rect x="0" y="0" width="624" height="437" rx="12" fill="#f8fafc" stroke="none"/>
+  <path d="M147 63V302M477 63V274" fill="none" stroke="#9eafbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <rect x="20" y="12" width="254" height="48" rx="8" fill="#e8f2fb" stroke="#20527c"/>
+  <text x="147" y="31" fill="#162335" font-size="17" font-weight="700" text-anchor="middle">Client</text>
+  <text x="147" y="50" fill="#162335" font-size="17" font-weight="700" text-anchor="middle">Ứng dụng Lịch lớp</text>
+  <rect x="350" y="12" width="254" height="48" rx="8" fill="#e6f4ef" stroke="#0f665f"/>
+  <text x="477" y="31" fill="#162335" font-size="17" font-weight="700" text-anchor="middle">Server</text>
+  <text x="477" y="50" fill="#162335" font-size="17" font-weight="700" text-anchor="middle">Dịch vụ lịch</text>
+  <rect x="34" y="72" width="226" height="43" rx="8" fill="#ffffff" stroke="#9eafbf"/>
+  <text x="147" y="99.62" fill="#162335" font-size="18" font-weight="700" text-anchor="middle">Chọn thứ Ba</text>
+  <text x="312" y="137" fill="#20527c" font-size="18" font-weight="700" text-anchor="middle">Request · Lớp M · 07/04/2026</text>
+  <path d="M147 152H477" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="354" y="172" width="246" height="55" rx="8" fill="#e6f4ef" stroke="#0f665f" stroke-dasharray="4 3"/>
+  <text x="477" y="194.28" fill="#162335" font-size="17" font-weight="400" text-anchor="middle">Xử lý trong ví dụ</text>
+  <text x="477" y="217.28" fill="#162335" font-size="17" font-weight="400" text-anchor="middle">Tìm lịch khớp</text>
+  <text x="312" y="249" fill="#0f665f" font-size="18" font-weight="700" text-anchor="middle">Response · 14:00 · Phòng B</text>
+  <path d="M477 264H147" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="34" y="284" width="226" height="43" rx="8" fill="#ffffff" stroke="#9eafbf"/>
+  <text x="147" y="311.62" fill="#162335" font-size="18" font-weight="700" text-anchor="middle">Hiển thị lịch</text>
+  <text x="312" y="349" fill="#162335" font-size="18" font-weight="700" text-anchor="middle">Đối chiếu giờ của cùng lượt</text>
+  <rect x="20" y="360" width="282" height="60" rx="8" fill="#e8f2fb" stroke="#20527c"/>
+  <text x="161" y="384.12" fill="#20527c" font-size="18" font-weight="700" text-anchor="middle">Theo lịch đã xác nhận</text>
+  <text x="161" y="408.12" fill="#20527c" font-size="18" font-weight="700" text-anchor="middle">14:00 · Phòng B</text>
+  <rect x="322" y="360" width="282" height="60" rx="8" fill="#fbecea" stroke="#923931"/>
+  <text x="463" y="384.12" fill="#923931" font-size="18" font-weight="700" text-anchor="middle">Màn hình quan sát</text>
+  <text x="463" y="408.12" fill="#923931" font-size="18" font-weight="700" text-anchor="middle">04:00 · Phòng B</text>
+  </g>
+</svg>

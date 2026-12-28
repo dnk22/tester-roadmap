@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="328" viewBox="0 0 624 328" role="img" aria-labelledby="graphic-title graphic-desc" lang="vi">
+  <title id="graphic-title">Kết nối và lịch hiển thị có thể phục hồi lệch nhau</title>
+  <desc id="graphic-desc">Ban đầu có kết nối và lịch hiện phòng A. Khi mất kết nối, dịch vụ đổi sang phòng B; làm mới không thành công nên màn hình vẫn A. Khi kết nối trở lại, màn hình vẫn A vì chưa bấm Làm mới. Lần làm mới thành công sau đó hiện phòng B.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="#526577" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+  <rect x="0" y="0" width="624" height="328" rx="12" fill="#f8fafc" stroke="none"/>
+  <path d="M90 60H230" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M242 60H382" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M394 60H534" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="84" y="31" fill="#162335" font-size="16.3" font-weight="700" text-anchor="middle">1 · Đang xem</text>
+  <circle cx="84" cy="60" r="4" fill="#526577" stroke="none"/>
+  <rect x="12" y="111" width="144" height="54" rx="8" fill="#e8f2fb" stroke="#20527c"/>
+  <text x="84" y="143.78" fill="#162335" font-size="17" font-weight="400" text-anchor="middle">Có kết nối</text>
+  <rect x="12" y="201" width="144" height="59" rx="8" fill="#ffffff" stroke="#9eafbf"/>
+  <text x="84" y="236.28" fill="#162335" font-size="17" font-weight="700" text-anchor="middle">Phòng A</text>
+  <text x="236" y="31" fill="#162335" font-size="16.3" font-weight="700" text-anchor="middle">2 · Mất kết nối</text>
+  <circle cx="236" cy="60" r="4" fill="#526577" stroke="none"/>
+  <rect x="164" y="111" width="144" height="54" rx="8" fill="#fbecea" stroke="#923931"/>
+  <text x="236" y="143.78" fill="#923931" font-size="17" font-weight="400" text-anchor="middle">Không kết nối</text>
+  <rect x="164" y="201" width="144" height="59" rx="8" fill="#ffffff" stroke="#9eafbf"/>
+  <text x="236" y="225.28" fill="#162335" font-size="17" font-weight="700" text-anchor="middle">Làm mới lỗi</text>
+  <text x="236" y="247.28" fill="#162335" font-size="17" font-weight="700" text-anchor="middle">Vẫn phòng A</text>
+  <text x="388" y="31" fill="#162335" font-size="16.3" font-weight="700" text-anchor="middle">3 · Kết nối lại</text>
+  <circle cx="388" cy="60" r="4" fill="#526577" stroke="none"/>
+  <rect x="316" y="111" width="144" height="54" rx="8" fill="#e8f2fb" stroke="#20527c"/>
+  <text x="388" y="143.78" fill="#162335" font-size="17" font-weight="400" text-anchor="middle">Có kết nối</text>
+  <rect x="316" y="201" width="144" height="59" rx="8" fill="#ffffff" stroke="#9eafbf"/>
+  <text x="388" y="225.28" fill="#162335" font-size="17" font-weight="700" text-anchor="middle">Chưa làm mới</text>
+  <text x="388" y="247.28" fill="#162335" font-size="17" font-weight="700" text-anchor="middle">Vẫn phòng A</text>
+  <text x="540" y="31" fill="#162335" font-size="16.3" font-weight="700" text-anchor="middle">4 · Làm mới</text>
+  <circle cx="540" cy="60" r="4" fill="#526577" stroke="none"/>
+  <rect x="468" y="111" width="144" height="54" rx="8" fill="#e8f2fb" stroke="#20527c"/>
+  <text x="540" y="133.78" fill="#162335" font-size="17" font-weight="400" text-anchor="middle">Làm mới</text>
+  <text x="540" y="153.78" fill="#162335" font-size="17" font-weight="400" text-anchor="middle">thành công</text>
+  <rect x="468" y="201" width="144" height="59" rx="8" fill="#e6f4ef" stroke="#0f665f"/>
+  <text x="540" y="236.28" fill="#162335" font-size="17" font-weight="700" text-anchor="middle">Phòng B</text>
+  <text x="13" y="94" fill="#20527c" font-size="18" font-weight="700" text-anchor="start">Kết nối và thao tác</text>
+  <text x="13" y="191" fill="#162335" font-size="18" font-weight="700" text-anchor="start">Lịch trên màn hình</text>
+  <rect x="164" y="271" width="144" height="45" rx="8" fill="#eef2f6" stroke="#526577" stroke-dasharray="4 3"/>
+  <text x="236" y="289.27" fill="#334155" font-size="15.5" font-weight="400" text-anchor="middle">Dịch vụ đổi lịch</text>
+  <text x="236" y="308.27" fill="#334155" font-size="15.5" font-weight="400" text-anchor="middle">sang phòng B</text>
+  </g>
+</svg>

@@ -38,13 +38,18 @@ references:
     verifiedAt: "2026-12-17"
 ---
 
-import Term from "../../../../../features/learning/Term.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
-import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
-import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import endpointAnatomyNarrow from "../../../../../assets/learning/newbie/n02/ref04-endpoint-anatomy-narrow.svg?url&no-inline";
+import endpointAnatomyWide from "../../../../../assets/learning/newbie/n02/ref04-endpoint-anatomy-wide.svg?url&no-inline";
+import dnsLookupNarrow from "../../../../../assets/learning/newbie/n02/ref05-dns-lookup-narrow.svg?url&no-inline";
+import dnsLookupWide from "../../../../../assets/learning/newbie/n02/ref05-dns-lookup-wide.svg?url&no-inline";
+import localhostPathNarrow from "../../../../../assets/learning/newbie/n02/ref06-localhost-narrow.svg?url&no-inline";
+import localhostPathWide from "../../../../../assets/learning/newbie/n02/ref06-localhost-wide.svg?url&no-inline";
 
-Phiếu thử yêu cầu kiểm tra đơn hàng trên **SIT** tại `sit.shop.example:8443`. Trang bạn đang mở là `uat.shop.example:8443`. Hai trang nhìn giống nhau, nhưng đơn mẫu trong phiếu không có ở đây. Trước khi báo lỗi mất đơn, hãy kiểm tra xem mình đang ở đúng nơi chưa.
+Phiếu thử giao bạn kiểm tra đơn hàng trên **SIT** (System Integration Testing, nơi thử các phần của hệ thống phối hợp với nhau), tại `sit.shop.example:8443`. Trang đang mở lại là `uat.shop.example:8443`. Hai trang nhìn giống nhau, nhưng đơn mẫu trong phiếu không có ở đây. Chi tiết đáng đối chiếu đầu tiên là phần tên trong hai địa chỉ, không phải giao diện trang.
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
@@ -56,104 +61,260 @@ Phiếu thử yêu cầu kiểm tra đơn hàng trên **SIT** tại `sit.shop.ex
 
 ## Địa chỉ nào thuộc lượt thử của bạn?
 
-**Môi trường** là nơi một bản của ứng dụng chạy với cấu hình, dữ liệu và quyền truy cập cụ thể. Cùng một ứng dụng có thể có nhiều môi trường. Đây là cách đặt tên thường gặp, không phải một bộ quy định bắt buộc.
+**Môi trường** là nơi một bản ứng dụng chạy với cấu hình, dữ liệu và quyền truy cập cụ thể. Cùng ứng dụng đơn hàng có thể chạy ở SIT và ở **UAT** (User Acceptance Testing, nơi người dùng đại diện kiểm tra ứng dụng đáp ứng công việc thực tế), nhưng dữ liệu mẫu không nhất thiết giống nhau.
 
-| Môi trường                       | Mục đích thường gặp                                                                             | Địa chỉ minh họa   |
-| -------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------ |
-| Local                            | Chạy trên chính máy hoặc môi trường làm việc hiện tại.                                          | `localhost:3000`   |
-| DEV                              | Nơi nhóm phát triển thử các thay đổi đang làm.                                                  | `dev.shop.example` |
-| SIT (System Integration Testing) | Thử các phần của hệ thống phối hợp với nhau, chẳng hạn đơn đã tạo có sang bước giao hàng không. | `sit.shop.example` |
-| UAT (User Acceptance Testing)    | Người dùng đại diện kiểm tra quy trình có đáp ứng nhu cầu làm việc không.                       | `uat.shop.example` |
-| PROD (Production)                | Hệ thống phục vụ người dùng thật, không dùng để thay thế môi trường thử được giao.              | `shop.example`     |
+| Môi trường        | Mục đích thường gặp                                                       | Địa chỉ minh họa   |
+| ----------------- | ------------------------------------------------------------------------- | ------------------ |
+| Local             | Chạy trong chính môi trường làm việc hiện tại.                            | `localhost:3000`   |
+| DEV               | Nhóm phát triển thử thay đổi đang làm.                                    | `dev.shop.example` |
+| SIT               | Thử các phần phối hợp, chẳng hạn đơn đã tạo có sang bước giao hàng không. | `sit.shop.example` |
+| UAT               | Người dùng đại diện kiểm tra quy trình có đáp ứng công việc không.        | `uat.shop.example` |
+| PROD (Production) | Phục vụ người dùng thật, không thay cho môi trường thử được giao.         | `shop.example`     |
 
-Tên, dữ liệu, quyền truy cập và cách tổ chức có thể khác giữa các dự án. Dùng địa chỉ trong phiếu thử và đối chiếu bản ứng dụng hoặc dữ liệu mẫu nếu nhóm cung cấp. Nếu địa chỉ không khớp, hãy ghi **địa chỉ được cấp**, **địa chỉ đang mở**, **bản hiển thị hoặc dữ liệu đã đối chiếu** và hỏi nhóm trước khi ghi lỗi chức năng.
+Tên, dữ liệu và quyền truy cập có thể khác giữa các dự án. Với phiếu trên, hãy so tên và số cổng ở hai địa chỉ rồi đối chiếu bản ứng dụng hoặc dữ liệu mẫu nếu nhóm có cung cấp. Khi thấy không khớp, bạn có thể ghi địa chỉ được cấp, địa chỉ đang mở và chi tiết đã kiểm tra để hỏi nhóm trước khi báo lỗi chức năng.
 
 ## Đọc tên và cổng trong địa chỉ
 
-Các địa chỉ trong bài là **ví dụ giả định để đọc**, không phải nơi bạn cần truy cập. Ta chỉ xét phần tên hoặc địa chỉ máy kèm số cổng trong thông tin cấu hình được cấp.
+Trong ví dụ `sit.shop.example:8443`, **Domain Name** (tên miền dễ đọc và dễ nhớ, dùng để tìm địa chỉ) là `sit.shop.example`, còn **Port** (điểm nhận dữ liệu được đánh số) là `8443`. Dấu hai chấm chỉ ngăn hai phần, không thuộc phần nào.
 
-Hãy bắt đầu bằng một tòa nhà có nhiều phòng tiếp nhận. Biết tòa nhà giúp bạn đi đúng nơi. Để giao hồ sơ đúng bộ phận, bạn còn cần biết phòng nhận. Trên mạng, hai câu hỏi tương tự là **đi đến địa chỉ nào** và **giao dữ liệu cho nơi nhận nào tại đó**.
+<Figure caption="Tên miền nằm trước dấu hai chấm, còn cổng được đánh số nằm sau.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={endpointAnatomyNarrow}
+      width={288}
+      height={147}
+    />
+    <img
+      src={endpointAnatomyWide}
+      width={704}
+      height={161}
+      alt="Địa chỉ sit.shop.example:8443 được tách thành tên miền sit.shop.example, dấu hai chấm và cổng 8443."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Với `sit.shop.example:8443`, phần trước dấu hai chấm là `sit.shop.example`. Đây là <Term term="domain name" gloss="tên miền" locale="vi" />, một tên mà người dùng có thể đọc và ghi nhớ. Phần sau là số cổng `8443`. Ta sẽ quay lại con số này sau khi tìm hiểu cách dùng tên để tìm đích.
+Phần tên giúp tìm máy đích; số cổng giúp phân biệt nơi tiếp nhận khi một máy có nhiều dịch vụ. Đây là cổng logic trong phần mềm, không phải ổ cắm dây mạng. Các địa chỉ trong bài là ví dụ để đọc, không phải nơi cần truy cập.
 
 ### Máy dùng tên hay dùng số?
 
-Giả sử bạn tìm một người trong danh bạ. Bạn chọn tên, điện thoại dùng số để gọi. Tương tự, khi bạn cung cấp một tên miền, ứng dụng cần tìm địa chỉ số để liên lạc qua mạng.
+**IP Address** (địa chỉ IP dùng để chuyển dữ liệu qua mạng) là địa chỉ mà ứng dụng có thể dùng để liên lạc với đích. `192.0.2.24` là một ví dụ viết bằng bốn nhóm số, nhưng bạn không cần học thuộc kiểu viết này vì địa chỉ IP còn có dạng khác.
 
-<Term term="IP address" gloss="địa chỉ IP" locale="vi" /> là địa chỉ dùng để
-chuyển dữ liệu qua mạng. Chẳng hạn, `192.0.2.24` là một ví dụ về cách viết địa
-chỉ IP bằng bốn nhóm số phân cách bằng dấu chấm. Địa chỉ IP còn có dạng khác,
-nên bạn không cần học thuộc mẫu bốn nhóm số để hiểu vai trò của nó.
+**DNS** (Domain Name System, hệ thống tra cứu thông tin theo tên miền) giúp ứng dụng tìm địa chỉ IP ứng với tên đã nhập. Hãy tách hai việc: tìm được địa chỉ, rồi dùng địa chỉ và cổng để thử kết nối.
 
-<Term term="Domain Name System (DNS)" gloss="hệ thống tên miền" locale="vi" />
-giúp tra cứu thông tin theo tên. Trong ví dụ này, ứng dụng cần tìm địa chỉ IP
-tương ứng với `sit.shop.example`.
+<Figure caption="Sau khi có địa chỉ từ DNS, ứng dụng tự thử kết nối tới dịch vụ ở cổng đã chọn.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={dnsLookupNarrow}
+      width={288}
+      height={577}
+    />
+    <img
+      src={dnsLookupWide}
+      width={704}
+      height={442}
+      alt="Ứng dụng trên máy thử hỏi DNS về tên miền và nhận IP minh họa 192.0.2.24; tiếp theo ứng dụng thử kết nối trực tiếp tới cổng 8443. Cổng 8444 trên cùng máy là một nơi nhận khác."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-**Đường đi trong ví dụ:**
-
-```text
-sit.shop.example  →  DNS tìm địa chỉ  →  192.0.2.24
-                                       kết nối cổng 8443
-                                              ↓
-                                       dịch vụ thử đơn hàng
-```
-
-Đọc sơ đồ từ tên được cấp: DNS giúp tìm địa chỉ IP `192.0.2.24`; ứng dụng dùng địa chỉ đó và cổng `8443` (điểm nhận được đánh số) để thử kết nối đến dịch vụ. Các giá trị chỉ để minh họa, không dùng để truy cập.
-
-Giống như tìm thấy số điện thoại chưa có nghĩa người kia đã nhấc máy, **tra được địa chỉ chưa có nghĩa dịch vụ đã trả lời**. Nếu không tìm được địa chỉ theo tên, kết nối dùng tên có thể dừng ở bước đó. Nếu đã có địa chỉ mà trang không tải, vẫn cần thêm bằng chứng.
+Trong sơ đồ, ứng dụng trên máy thử hỏi DNS về `sit.shop.example` và nhận kết quả minh họa `192.0.2.24`. Sau đó chính ứng dụng thử kết nối tới `192.0.2.24:8443`. Dữ liệu trao đổi với dịch vụ đơn hàng không đi qua DNS trong bước này. Nếu tra tên không cho địa chỉ, lượt kết nối dùng tên có thể dừng ngay ở bước tra cứu. Nếu đã có địa chỉ mà vẫn không mở được trang, riêng kết quả DNS chưa giải thích được vì sao.
 
 ### Một tên có luôn ứng với một địa chỉ?
 
-Một dịch vụ lớn có thể chạy ở nhiều nơi. Cùng một tên miền có thể cho nhiều địa chỉ IP, hoặc trả về địa chỉ khác nhau tùy nơi tra cứu. Vì thế, thấy hai địa chỉ khác nhau chưa đủ để kết luận một máy vào nhầm môi trường.
-
-Ngược lại, địa chỉ IP khớp cũng chưa đủ để nhận diện đúng ứng dụng. Hãy xem phần còn lại của thông tin kết nối.
+Một dịch vụ có thể chạy ở nhiều nơi, nên cùng một tên miền có thể cho nhiều địa chỉ IP hoặc trả địa chỉ khác nhau tùy nơi tra cứu. Hai kết quả IP khác nhau chưa đủ để nói một máy vào nhầm môi trường. Ngược lại, cùng một địa chỉ IP cũng chưa chứng tỏ hai lượt thử đang dùng đúng dịch vụ, đúng bản ứng dụng hay đúng dữ liệu mẫu.
 
 ## Con số sau dấu hai chấm
 
-Một máy có thể chạy nhiều dịch vụ. <Term term="Port" gloss="cổng" locale="vi" /> là điểm liên lạc được đánh số, giúp hệ thống đưa dữ liệu đến nơi nhận phù hợp. Đây là cổng logic trong phần mềm, không phải ổ cắm dây mạng trên thân máy.
+Giả sử nhóm bố trí hai dịch vụ đơn hàng trên cùng máy `192.0.2.24`, dùng cùng cách trao đổi dữ liệu. Khi đổi cổng mà giữ nguyên tên miền, nơi nhận có thể thay đổi:
 
-Giả sử trên cùng một máy, nhóm thử nghiệm bố trí hai dịch vụ dùng cùng cách truyền dữ liệu:
+| Địa chỉ đang dùng       | Nơi nhận trong ví dụ                   |
+| ----------------------- | -------------------------------------- |
+| `sit.shop.example:8443` | Dịch vụ đơn hàng của lượt thử hôm nay. |
+| `sit.shop.example:8444` | Dịch vụ đơn hàng dùng khi hướng dẫn.   |
 
-| Thông tin kết nối       | Dịch vụ được nhóm bố trí              |
-| ----------------------- | ------------------------------------- |
-| `sit.shop.example:8443` | Dịch vụ đơn hàng của lượt thử hôm nay |
-| `sit.shop.example:8444` | Dịch vụ đơn hàng dùng khi hướng dẫn   |
-
-Nếu dùng cổng thứ hai, bạn vẫn có thể thấy một trang đơn hàng trông rất quen nhưng không có đơn mẫu được giao. Nếu không có dịch vụ nào nhận ở cổng thứ hai, bạn có thể không mở được trang.
-
-Số cổng trong bảng là lựa chọn của nhóm ở ví dụ này. Không có quy tắc chung nào nói rằng cứ thấy `8443` là môi trường thử. Hãy so **cả tên lẫn cổng** với tài liệu nhóm đã cấp.
+Trang ở cổng `8444` có thể trông rất quen nhưng không có đơn mẫu được giao. Nếu không có dịch vụ nhận ở cổng bạn dùng, kết quả lại khác: có địa chỉ máy vẫn chưa mở được trang. `8443` chỉ là cổng nhóm chọn cho lượt thử này, không phải dấu hiệu chung để nhận diện SIT.
 
 ## Địa chỉ thay đổi theo người gọi
 
-Một đồng nghiệp mở bản mẫu đang chạy trên máy tính của mình tại `localhost:3000`. Bạn thử đọc lại thông tin đó từ góc nhìn của điện thoại.
+Một đồng nghiệp mở ứng dụng mẫu tại `localhost:3000` bằng trình duyệt chạy trực tiếp trên máy tính của mình. Nếu bạn nhập cùng chuỗi đó trong trình duyệt chạy trực tiếp trên điện thoại, **localhost** chỉ chính môi trường đang thực hiện kết nối, tức điện thoại của bạn.
 
-<Term term="localhost" gloss="máy hiện tại" locale="vi" /> là tên đặc biệt trỏ
-về chính môi trường đang thực hiện kết nối. Có thể hiểu nó giống từ “ở đây”: ai
-nói thì phải nhìn từ vị trí của người ấy.
+<Figure caption="Cùng nhập localhost:3000, mỗi trình duyệt vẫn tìm trong môi trường nơi nó chạy.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={localhostPathNarrow}
+      width={288}
+      height={437}
+    />
+    <img
+      src={localhostPathWide}
+      width={704}
+      height={254}
+      alt="Vòng từ trình duyệt máy tính trở lại máy tính, nơi có ứng dụng mẫu. Vòng từ trình duyệt điện thoại trở lại điện thoại, nơi ví dụ không có ứng dụng mẫu."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-<ConceptGrid>
-  <ConceptCard title="Trình duyệt trên máy tính">
+Trong ví dụ, máy tính có ứng dụng mẫu nhận ở cổng `3000`, còn điện thoại thì không. Hai thiết bị dùng chung Wi-Fi cũng không làm `localhost` trên điện thoại trỏ sang máy tính. Nếu cần kiểm tra bằng điện thoại, bạn có thể hỏi nhóm xem tên hoặc địa chỉ và cổng nào được phép dùng trên thiết bị đó.
 
-Khi trình duyệt chạy trực tiếp trên máy tính của đồng nghiệp, localhost chỉ máy tính đó. Bản mẫu đang chạy ở đó và nhận kết nối tại cổng 3000.
+### So đích kết nối trong ví dụ
 
-  </ConceptCard>
-  <ConceptCard title="Trình duyệt trên điện thoại">
+Bạn đang đọc một phiếu giao kiểm tra đơn hàng ở `sit.shop.example:8443`. Bốn lượt so sánh dưới đây dùng dữ liệu giả lập trên máy tính và điện thoại, với các cổng `8443`, `8444` và `3000`. Mỗi lượt chỉ đổi một đầu vào. Hãy xác định điều thay đổi ở đích hoặc bước dừng, rồi đối chiếu với phiếu trước khi xem lời giải.
 
-Khi trình duyệt chạy trực tiếp trên điện thoại, localhost chỉ điện thoại. Cùng số cổng không đưa bạn sang máy tính của đồng nghiệp.
+<InteractiveBlock
+  definition={{
+    id: "n02-endpoint-comparison",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Chọn kết luận từ dữ kiện về đích kết nối",
+      steps: [
+        {
+          id: "same-name-other-port",
+          context:
+            "Trên cùng máy tính, bạn đổi từ sit.shop.example:8443 sang sit.shop.example:8444. Trong mô hình, tên giữ nguyên và tra được 192.0.2.24.",
+          prompt: "Kết quả nào phù hợp?",
+          options: [
+            {
+              id: "option-1",
+              label:
+                "Cổng mới vẫn vào đúng dịch vụ được giao vì tên không đổi.",
+              feedback:
+                "Tên và địa chỉ máy không đổi, nhưng 8444 nhận cho dịch vụ hướng dẫn. Cùng tên không đồng nghĩa cùng nơi nhận.",
+            },
+            {
+              id: "option-2",
+              label:
+                "Địa chỉ IP giữ nguyên, nhưng đích chuyển sang dịch vụ hướng dẫn.",
+              feedback:
+                "Đúng: cả hai vào cùng địa chỉ IP. Đổi từ 8443 sang 8444 đổi nơi nhận, nên cần đối chiếu lại phiếu.",
+            },
+            {
+              id: "option-3",
+              label: "Tra tên không còn được vì cổng đổi sang 8444.",
+              feedback:
+                "Tên vẫn là sit.shop.example và vẫn cho địa chỉ IP trong mô hình. Số cổng đang đổi nơi nhận, không làm tên mất kết quả.",
+            },
+          ],
+        },
+        {
+          id: "same-port-other-name",
+          context:
+            "Phiếu giao sit.shop.example:8443. Trên cùng máy tính, bạn đổi tên thành uat.shop.example, giữ cổng 8443. Trong mô hình, hai tên lần lượt cho địa chỉ 192.0.2.24 và 192.0.2.25; cả hai địa chỉ đều có dịch vụ đơn hàng nhận ở cổng 8443.",
+          prompt: "Dịch vụ ở lượt sau có khớp phiếu không?",
+          options: [
+            {
+              id: "option-1",
+              label: "Có, vì cả hai địa chỉ kết thúc bằng 8443.",
+              feedback:
+                "Số cổng giống nhau, nhưng tên miền khác nhau và mô hình bố trí hai môi trường khác nhau. Phiếu giao SIT.",
+            },
+            {
+              id: "option-2",
+              label: "Không thể tra địa chỉ của UAT vì phiếu chỉ cấp SIT.",
+              feedback:
+                "Trong mô hình, UAT vẫn có địa chỉ minh họa 192.0.2.25. Việc tra được địa chỉ không tự cấp quyền hay đổi môi trường đã giao.",
+            },
+            {
+              id: "option-3",
+              label:
+                "Không: dịch vụ UAT có thể mở được trong mô hình, nhưng không phải nơi được giao.",
+              feedback:
+                "Đúng: cả hai tên đều có địa chỉ và dịch vụ ở 8443. UAT không khớp phiếu SIT; bạn vẫn cần kiểm tra bản ứng dụng và đơn mẫu được cấp.",
+            },
+          ],
+        },
+        {
+          id: "localhost-other-device",
+          context:
+            "Trình duyệt chạy trực tiếp trên máy tính và điện thoại; cả hai cùng Wi-Fi và nhập localhost:3000. Chỉ máy tính có ứng dụng mẫu ở cổng 3000 trong mô hình.",
+          prompt: "Điện thoại tìm ứng dụng mẫu ở đâu?",
+          options: [
+            {
+              id: "option-1",
+              label:
+                "Trên chính điện thoại, nơi không có ứng dụng mẫu ở cổng này.",
+              feedback:
+                "Đúng: localhost trỏ theo môi trường thực hiện kết nối. Điện thoại không tự tìm sang máy tính; nếu cần thử trên điện thoại, hỏi nhóm địa chỉ và cổng được phép dùng.",
+            },
+            {
+              id: "option-2",
+              label: "Trên máy tính vì đây là địa chỉ đồng nghiệp đưa.",
+              feedback:
+                "Thiết bị nhập địa chỉ mới quyết định đích của localhost. Trình duyệt đang chạy trên điện thoại, không phải máy đồng nghiệp.",
+            },
+            {
+              id: "option-3",
+              label: "Trên máy tính vì hai thiết bị chung Wi-Fi.",
+              feedback:
+                "Cùng Wi-Fi không đổi đích của localhost. Hai trình duyệt vẫn tìm ngay trong hai môi trường riêng.",
+            },
+          ],
+        },
+        {
+          id: "same-port-lookup-or-receiver",
+          context:
+            "Trên cùng máy tính, so unknown.example:3000 với sit.shop.example:3000. Tra tên thứ nhất không cho địa chỉ trong mô hình; tên thứ hai cho 192.0.2.24. Ở địa chỉ đó không có dịch vụ nhận tại cổng 3000.",
+          prompt:
+            "Trong mô hình, nếu không mở được dịch vụ ở cả hai lượt, hai lượt dừng ở đâu?",
+          options: [
+            {
+              id: "option-1",
+              label: "Cả hai dừng ở bước tra tên.",
+              feedback:
+                "unknown.example không có kết quả tra tên, nhưng sit.shop.example vẫn cho địa chỉ minh họa 192.0.2.24. Lượt thứ hai dừng sau bước đó.",
+            },
+            {
+              id: "option-2",
+              label: "Cả hai có địa chỉ rồi nhưng không có dịch vụ nhận.",
+              feedback:
+                "sit.shop.example đã cho địa chỉ nhưng cổng 3000 không có dịch vụ nhận trong mô hình. unknown.example chưa cho địa chỉ để đi tới bước đó.",
+            },
+            {
+              id: "option-3",
+              label: "Hai lượt dừng ở hai bước khác nhau.",
+              feedback:
+                "Đúng: unknown.example dừng ở bước tra tên. sit.shop.example đã cho 192.0.2.24, nhưng không có dịch vụ nhận ở cổng 3000 trong mô hình.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+  locale="vi"
+/>
 
-  </ConceptCard>
-</ConceptGrid>
+**Tra tên và xác định nơi nhận trong mô hình**
+
+| Tên nhập           | Địa chỉ hoặc nơi ứng dụng tìm đến                            | Nơi nhận theo số cổng                                                                                                                          |
+| ------------------ | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sit.shop.example` | `192.0.2.24` trên cả hai thiết bị.                           | `8443`: dịch vụ SIT được giao. `8444`: dịch vụ hướng dẫn. `3000`: không có dịch vụ nhận.                                                       |
+| `uat.shop.example` | `192.0.2.25` trên cả hai thiết bị, chỉ là địa chỉ minh họa.  | `8443`: dịch vụ UAT, không phải nơi được giao. Hai cổng còn lại không có dịch vụ nhận.                                                         |
+| `localhost`        | Chính máy tính hoặc điện thoại đang kết nối.                 | Chỉ máy tính có ứng dụng mẫu ở `3000`. Điện thoại không có ứng dụng mẫu ở `3000`; `8443` và `8444` không có dịch vụ nhận trên cả hai thiết bị. |
+| `unknown.example`  | Không có kết quả tra tên trong mô hình trên cả hai thiết bị. | Dừng trước khi tìm tới nơi nhận, với cả ba cổng.                                                                                               |
+
+Khi giữ nguyên máy tính và cổng `8443` mà đổi tên từ SIT sang UAT, cả hai tên đều tìm được địa chỉ, nhưng UAT không phải môi trường được giao. Với cùng tên SIT, đổi `8443` sang `8444` thì địa chỉ IP vẫn giữ nguyên, còn nơi nhận chuyển sang dịch vụ hướng dẫn.
+
+Nếu giữ máy tính và cổng `3000` để so `unknown.example` với `sit.shop.example`, cả hai đều không mở được dịch vụ trong mô hình. Tên thứ nhất không có địa chỉ trả về; tên thứ hai đã cho `192.0.2.24` nhưng không có nơi nhận ở cổng đã chọn. Với `localhost:3000`, sự khác biệt lại nằm ở thiết bị đang chạy trình duyệt.
 
 <LearningCallout variant="tester" locale="vi">
 
-Hai thiết bị cùng Wi-Fi vẫn là hai thiết bị khác nhau. Thay vì báo “trang thử đơn hàng bị hỏng”, hãy ghi: “Địa chỉ được cung cấp dùng localhost trên máy tính. Tôi cần kiểm tra bằng điện thoại. Nhóm có thể xác nhận địa chỉ và cổng dành cho thiết bị này không?”
+Tìm tới một dịch vụ đang hoạt động mới trả lời câu hỏi “địa chỉ này mở được gì?”. Để trả lời “đây có đúng nơi được giao không?”, bạn vẫn cần phiếu thử, bản ứng dụng hoặc dữ liệu mẫu phù hợp và điều kiện truy cập đã được nhóm xác nhận.
 
 </LearningCallout>
 
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
-- Tên miền giúp gọi tên đích. DNS giúp tìm địa chỉ IP theo tên; kết quả có thể gồm nhiều địa chỉ.
-- Cổng giúp phân biệt điểm nhận dữ liệu. Không tự đổi cổng chỉ vì hai tên máy giống nhau.
-- Kiểm tra môi trường, địa chỉ, cổng và bản/dữ liệu được giao; với localhost, xác định ứng dụng đang thực sự kết nối từ đâu.
+- Tên miền giúp gọi tên đích. DNS có thể trả một hoặc nhiều địa chỉ IP theo tên, nhưng kết quả tra tên chưa chứng tỏ dịch vụ đang hoạt động.
+- Cùng một IP, các cổng khác nhau có thể dẫn đến nơi nhận khác nhau. Cả tên, cổng và thông tin về bản ứng dụng hay dữ liệu mẫu đều hữu ích khi đối chiếu lượt thử.
+- Với `localhost`, đích nằm ngay trong môi trường đang thực hiện kết nối. Cùng nhập `localhost:3000` trên hai thiết bị không có nghĩa cả hai đang tìm ở cùng một máy.
 
 </LearningBlock>

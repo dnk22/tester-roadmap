@@ -8,22 +8,32 @@ locale: vi
 version: 2
 ---
 
-## Đọc một địa chỉ môi trường thử
+## Đọc địa chỉ trong phiếu thử
 
-Nhóm cấp **sit.shop.example:8443** (ví dụ giả định). Nếu thấy **uat.shop.example:8443**, đối chiếu môi trường, bản ứng dụng và dữ liệu mẫu trước khi báo lỗi.
+Phiếu giao thử đơn hàng ở `sit.shop.example:8443`, nhưng trang đang mở là `uat.shop.example:8443`. Trang giống nhau và cùng cổng không có nghĩa là cùng môi trường. Trước khi báo lỗi thiếu đơn mẫu, so tên, cổng và bản ứng dụng hoặc dữ liệu mà nhóm cấp.
 
-**Local** chạy ngay tại môi trường làm việc hiện tại; **DEV** dùng khi phát triển; **SIT** thử các phần hệ thống phối hợp; **UAT** kiểm tra mức đáp ứng nhu cầu người dùng đại diện; **PROD** phục vụ người dùng thật. Tên và quyền truy cập tùy dự án.
+| Môi trường                       | Mục đích thường gặp                                         |
+| -------------------------------- | ----------------------------------------------------------- |
+| Local                            | Chạy trong chính môi trường làm việc hiện tại.              |
+| DEV                              | Nhóm phát triển thử thay đổi đang làm.                      |
+| SIT (System Integration Testing) | Thử các phần của hệ thống phối hợp với nhau.                |
+| UAT (User Acceptance Testing)    | Người dùng đại diện kiểm tra ứng dụng có đáp ứng công việc. |
+| PROD (Production)                | Phục vụ người dùng thật, không thay cho môi trường thử.     |
 
-- **Tên miền (domain name)** là tên dễ đọc, ở đây là **sit.shop.example**.
-- **Địa chỉ IP (IP address)** là địa chỉ số dùng để chuyển dữ liệu đến đích trên mạng. Ví dụ minh họa: **192.0.2.24**.
-- **Hệ thống tên miền (DNS)** giúp tìm địa chỉ IP ứng với tên. Một tên có thể cho nhiều địa chỉ. Tra được địa chỉ chưa chứng tỏ dịch vụ đang hoạt động.
-- **Cổng (port)** là điểm liên lạc được đánh số. Với cùng địa chỉ và cùng cách truyền, số cổng giúp phân biệt nơi nhận dữ liệu. **8443** và **8444** là hai cổng khác nhau; không tự thay thế cho nhau.
+Tên, dữ liệu và quyền truy cập tùy dự án; phiếu thử của nhóm mới cho biết đích cần dùng. Các địa chỉ dưới đây là ví dụ giả định.
+
+## Tra tên trước, thử kết nối sau
+
+Trong `sit.shop.example:8443`, **Domain Name** (tên miền dễ đọc và dễ nhớ, dùng để tìm địa chỉ) là `sit.shop.example`; sau dấu hai chấm là **Port** (điểm nhận dữ liệu được đánh số) `8443`. Đây là cổng logic, không phải ổ cắm dây mạng.
+
+1. Ứng dụng trên máy thử hỏi **DNS** (Domain Name System, hệ thống tra cứu thông tin theo tên miền) về `sit.shop.example`. Kết quả minh họa là `192.0.2.24`. Đây là một **IP Address** (địa chỉ dùng để chuyển dữ liệu qua mạng); một tên có thể cho nhiều địa chỉ IP.
+2. Chính ứng dụng dùng địa chỉ và cổng để thử kết nối tới `192.0.2.24:8443`, không gửi dữ liệu đến dịch vụ qua DNS. Tra được địa chỉ chưa chứng tỏ dịch vụ đang hoạt động. Trên cùng máy trong ví dụ, hai dịch vụ dùng cùng cách trao đổi dữ liệu: cổng `8443` nhận cho dịch vụ đơn hàng của lượt thử, còn `8444` nhận cho dịch vụ hướng dẫn. Cùng IP chưa bảo đảm đúng dịch vụ, bản ứng dụng hay dữ liệu; số `8443` không mặc định chỉ SIT.
+
+Cùng máy tính và cùng cổng `3000`, `unknown.example` không cho địa chỉ trong mô hình, còn `sit.shop.example` cho `192.0.2.24` nhưng ở cổng này không có dịch vụ nhận. Cả hai lượt đều không mở được dịch vụ, dù dừng ở hai bước khác nhau. Một đích mở được cũng có thể sai: `uat.shop.example:8443` mở dịch vụ UAT, không phải SIT trong phiếu.
 
 ## Cùng chữ localhost, khác máy
 
-**localhost** chỉ chính môi trường đang thực hiện kết nối. Khi trình duyệt chạy trực tiếp trên máy tính, **localhost:3000** trỏ về máy tính đó. Nhập cùng chuỗi trên trình duyệt của điện thoại thì đích lại ở điện thoại, dù cả hai cùng dùng một mạng Wi-Fi.
-
-**Ghi nhớ:** so tên/IP và cổng với phiếu thử. Nếu địa chỉ chỉ dùng trên máy đồng nghiệp, xin địa chỉ được phép dùng trên thiết bị của bạn.
+**localhost** chỉ chính môi trường đang thực hiện kết nối. Với trình duyệt chạy trực tiếp trên máy tính, `localhost:3000` tìm ứng dụng mẫu trên máy tính đó. Trên điện thoại, cùng chuỗi tìm ở chính điện thoại, nơi không có ứng dụng mẫu ở cổng `3000` trong ví dụ. Dùng chung Wi-Fi không làm hai đích thành một. Nếu thử trên điện thoại, xin nhóm xác nhận địa chỉ và cổng được phép dùng.
 
 ## Tài liệu tham khảo
 
