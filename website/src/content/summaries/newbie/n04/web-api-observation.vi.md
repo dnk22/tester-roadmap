@@ -8,20 +8,34 @@ locale: "vi"
 version: 1
 ---
 
-## Đọc một dòng Network
+## Tìm đúng dòng của thao tác
 
-Trong môi trường được cấp phép, mở DevTools và chọn **Network** trước khi thao tác. Chọn đúng dòng theo thời điểm, đối tượng và method; đừng chọn tệp ảnh vì trùng tên M07. Bảng dưới dùng dữ liệu giả lập, không phải ảnh chụp.
+Trong một lần cập nhật giả lập lúc **10:15**, mục M07 đang hiện **1**. Bạn chọn **2** và bấm **Cập nhật**. Quy tắc của ví dụ là cùng mục M07 phải hiện 2 sau khi cập nhật thành công.
 
-| Nơi nhìn              | Bằng chứng M07 lúc 10:15                       |
-| --------------------- | ---------------------------------------------- |
-| Dòng đã chọn          | PATCH mục M07; không phải ảnh GET.             |
-| Headers (General)     | /cart/items/M07, PATCH, mã 200.                |
-| Payload               | Gửi số lượng đích 2.                           |
-| Response              | Mục M07, số lượng 2.                           |
-| Timing                | 240 ms cho lượt quan sát, không phải riêng DB. |
-| Màn hình sau cập nhật | M07 vẫn hiện số lượng 1.                       |
+Khi quan sát trong phiên thử được cấp quyền, mở **DevTools** (bộ công cụ của trình duyệt), rồi chọn **Network** (nơi xem các lượt trao đổi) trước khi bấm. **All** hiện các loại dòng, **Doc** lọc tài liệu, **Img** lọc ảnh, **Fetch/XHR** giúp tìm các lượt trao đổi dữ liệu thường gặp. Các dòng có thể cùng mang mã 200; hãy đối chiếu thời điểm, thao tác, đối tượng và method để chọn đúng:
 
-**Cách báo:** “10:15, PATCH M07 gửi 2, HTTP 200 trả 2, nhưng màn hình hiện 1. Tôi sẽ xem lại đúng mục và đối chiếu lượt đọc kế tiếp nếu có.” Đối chiếu, không phát lại yêu cầu và không quy lỗi ngay cho giao diện. Che thông tin nhạy cảm trong URL, header, dữ liệu gửi và dữ liệu trả khi chia sẻ.
+- **Img:** `GET product-M07.svg`, HTTP 200, 30 ms.
+- **Doc:** `GET /catalog`, HTTP 200, 120 ms (minh họa tải danh mục).
+- **Fetch/XHR:** `PATCH /cart/items/M07`, HTTP 200, 240 ms. Đây là dòng cập nhật M07.
+
+## Đối chiếu phản hồi với màn hình
+
+Trên dòng PATCH, mở lần lượt:
+
+1. **Headers · General:** `/cart/items/M07` là đoạn đường dẫn trích từ URL, method `PATCH`, trạng thái `HTTP 200`.
+2. **Payload** (dữ liệu gửi): `{"quantity":2}`. Chỉ tìm Payload khi yêu cầu có dữ liệu gửi; không thấy thẻ này ở một lượt đọc chưa đủ để nói có lỗi.
+3. **Response** (phản hồi nhận về): `{"productId":"M07","quantity":2}`.
+4. **Timing:** chờ phản hồi máy chủ **180 ms**, tổng **240 ms**; không phải số đo riêng cho cơ sở dữ liệu.
+
+Sau thao tác, **màn hình vẫn hiện 1** ở M07. Mã 200 nói về mức HTTP; số 2 là giá trị phản hồi trả về; số 1 là giá trị người dùng nhìn thấy. Chênh lệch này chưa nói lên nguyên nhân.
+
+Khi chia sẻ các quan sát, chỉ dùng dữ liệu giả lập hoặc bằng chứng được phép chia sẻ và đã che thông tin nhạy cảm: URL/query, header xác thực, token, nội dung gửi và trả về, định danh riêng và dữ liệu khách hàng.
+
+## Ghi nhận và xem lại mà không gửi lại yêu cầu
+
+> 10:15, yêu cầu cập nhật M07 gửi số lượng 2 và phản hồi HTTP 200 trả số lượng 2, nhưng màn hình vẫn hiện 1 sau khi thao tác kết thúc. Tôi sẽ xem lại cùng mục M07 và đối chiếu nếu có lượt đọc giỏ tiếp theo.
+
+Chỉ đối chiếu lượt đọc nếu nó xuất hiện khi bạn xem lại đúng M07; không sửa hay phát lại yêu cầu cập nhật.
 
 ## Tài liệu tham khảo
 

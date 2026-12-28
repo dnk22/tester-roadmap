@@ -20,6 +20,7 @@ Use [Vocabulary lifecycle](README.md) and LANG-03. Glosses are editorial startin
 | Domain Name | Tên giúp truy cập tài nguyên mạng dễ nhớ hơn địa chỉ số | Phân biệt DNS. |
 | DNS | Hệ thống phân giải tên miền và thông tin liên quan | Không chỉ là một máy chủ. |
 | Port | Số dùng để phân biệt điểm giao tiếp dịch vụ trên máy | Theo giao thức/ngữ cảnh. |
+| URL | Địa chỉ của tài nguyên, chẳng hạn một trang web | Uniform Resource Locator. Tên miền chỉ là một phần của URL trong ví dụ web; phần `#...` không được gửi trong yêu cầu HTTP. |
 | Client | Bên gửi yêu cầu sử dụng dịch vụ | Vai trò giao tiếp; không nhất thiết là máy riêng biệt. |
 | Server | Bên cung cấp dịch vụ | Vai trò giao tiếp; không nhất thiết là máy riêng biệt. |
 | Frontend | Phần người dùng tương tác | Không mặc định một kiến trúc. |
@@ -28,7 +29,15 @@ Use [Vocabulary lifecycle](README.md) and LANG-03. Glosses are editorial startin
 | HTTPS | HTTP được bảo vệ bằng TLS | Không bảo đảm toàn bộ ứng dụng an toàn. |
 | Request | Yêu cầu gửi đi | Nêu bên gửi, bên nhận và dữ liệu cụ thể. |
 | Response | Phản hồi nhận về | Phân biệt Request. |
+| Method | Phần cho biết bên gửi muốn làm gì trong một yêu cầu HTTP | Ví dụ `GET` để lấy thông tin; tác động cụ thể còn tùy hợp đồng API. |
+| Header | Trường thông tin đi kèm yêu cầu hoặc phản hồi HTTP | Ví dụ `Content-Type` cho biết kiểu nội dung, không phải chính nội dung. |
+| Body | Phần chứa nội dung của yêu cầu hoặc phản hồi HTTP, nếu có | Ví dụ yêu cầu `GET` đọc mục M07 trong giỏ không có Body, còn phản hồi chứa JSON. |
+| Status Code | Mã trong phản hồi cho biết kết quả ở mức HTTP | Mã `200` không tự chứng minh kết quả nghiệp vụ đúng. Nếu không nhận được phản hồi HTTP thì không có mã phản hồi để đọc. |
 | API | Giao diện cho các phần mềm giao tiếp theo hợp đồng | Không đồng nhất với HTTP hoặc UI. |
+| Endpoint | Điểm tiếp nhận yêu cầu tại một địa chỉ của API dùng HTTP | Đối chiếu địa chỉ cùng Method để nhận diện thao tác theo hợp đồng API; không mặc định có một lớp phần mềm riêng. |
+| DevTools | Bộ công cụ dành cho nhà phát triển, tích hợp trong trình duyệt | Chọn thẻ Network khi cần xem các yêu cầu của trình duyệt. |
+| Network | Thẻ trong DevTools để xem các yêu cầu và phản hồi mà trình duyệt ghi nhận | Ở đây là tên thẻ, không phải thuật ngữ chỉ mạng máy tính; thẻ không cho thấy toàn bộ xử lý bên trong dịch vụ. |
+| Payload | Dữ liệu gửi đi trong yêu cầu đang xét | Nghĩa dùng khi đọc thẻ `Payload` của Network, nếu có; phân biệt với dữ liệu máy chủ trả về trong thẻ `Response`. |
 | Integration | Sự phối hợp giữa các thành phần hoặc hệ thống | Nêu các bên trao đổi gì; không suy ra các bên hoàn tất cùng lúc. |
 | Dependency | Sự phụ thuộc vào dữ liệu hoặc kết quả của phần khác | Nêu điều kiện để bước phụ thuộc có thể đi tiếp; không mặc định mọi bước phải chờ nhau. |
 | Database | Nơi tổ chức và lưu trữ dữ liệu để truy xuất/quản lý | Phân biệt tệp và hệ quản trị theo ngữ cảnh. |

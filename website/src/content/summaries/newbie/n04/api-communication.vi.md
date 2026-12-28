@@ -10,27 +10,42 @@ version: 1
 
 ## API và quy ước trao đổi
 
-API cho phần mềm khác gọi một chức năng hoặc đọc dữ liệu. Trong một API HTTP, xem **địa chỉ endpoint và method cùng nhau**. GET thường lấy thông tin; POST gửi xử lý; PUT gửi biểu diễn thay thế; PATCH cập nhật một phần; DELETE yêu cầu loại bỏ tài nguyên/liên kết. Hợp đồng cho biết chính xác đầu vào, phản hồi và tác động. Không phải mọi API dùng HTTP hoặc REST.
+Giao diện danh mục cần tên và giá để hiện một sản phẩm. Nó có thể lấy các dữ liệu này qua **API** (giao diện để các phần mềm giao tiếp theo hợp đồng). Hợp đồng cho biết cần gửi gì, gọi ra sao và có thể nhận lại gì. Với HTTP, đọc **Endpoint** (điểm tiếp nhận yêu cầu API tại một địa chỉ) cùng **Method** (phương thức cho biết ý định của yêu cầu).
 
-## Đọc ví dụ
+API có thể dùng giữa các phần trong một hệ thống hoặc giữa ứng dụng và đối tác, ví dụ bên giao hàng. API không nhất thiết dùng HTTP, và REST chỉ là một cách thiết kế API. Ví dụ, ứng dụng có thể đọc vị trí qua API của nền tảng thiết bị mà không phải gửi yêu cầu HTTP đến một website để gọi API đó.
 
-`GET /products/M07` trả mã `M07`, giá `40000`, đơn vị `VND` và còn hàng. JSON là văn bản có cấu trúc mang các trường đó. Nếu cùng mã M07 trên màn hình hiện 45.000 VND, ghi chênh lệch và kiểm tra quy định giá/điều kiện ưu đãi trước khi kết luận. Chỉ giữ những trường cần đối chiếu, không ghi dữ liệu thật hay thông tin bảo mật.
+- `GET`: lấy thông tin sản phẩm M07.
+- `POST`: gửi yêu cầu thêm sản phẩm vào giỏ, không nhất thiết tạo bản ghi mới.
+- `PUT`: gửi bản dữ liệu thay thế cho tài nguyên tại địa chỉ đích.
+- `PATCH`: gửi thay đổi một phần, như số lượng, nếu API hỗ trợ.
+- `DELETE`: yêu cầu bỏ tài nguyên hoặc liên kết, ví dụ bỏ một mục khỏi giỏ; không khẳng định xóa vật lý dữ liệu.
 
-Với giỏ giả lập, GET mục M07 trả số lượng 1. Khi người dùng chọn 2, lượt cập nhật gửi số lượng **đích**, không phải cộng thêm.
+## Cùng mã M07, hai mức giá
 
-Dữ liệu gửi trong lượt cập nhật M07:
-
-```json
-{ "quantity": 2 }
-```
-
-Dữ liệu trả về theo hợp đồng ví dụ:
+`GET /products/M07` trả **JSON** (định dạng văn bản có cấu trúc để biểu diễn dữ liệu). Màn hình không cần hiện mọi trường trong phản hồi.
 
 ```json
-{ "productId": "M07", "quantity": 2 }
+{
+  "productId": "M07",
+  "name": "Bút xanh",
+  "price": 40000,
+  "currency": "VND",
+  "available": true
+}
 ```
 
-`productId` cho biết mục được nói tới; `quantity` trả về là số lượng mà phản hồi xác nhận. UI kỳ vọng hiện 2 ở đúng M07. Mã 200 không cho biết dữ liệu được lưu theo cách nào.
+Màn hình giả lập hiện M07, Bút xanh còn hàng, giá **45.000 VND**; phản hồi trả **40.000 VND**. Trước khi báo lỗi, kiểm tra cùng mã, đơn vị tiền và điều kiện giá (ưu đãi, thời điểm, thuế).
+
+## Theo dõi một lần cập nhật giỏ
+
+Trong ví dụ giỏ hàng riêng này, bạn theo dõi chính lượt cập nhật, không phải một lượt đọc giỏ sau khi lưu. Theo hợp đồng giả lập, `quantity` là số lượng đích, không phải số cộng thêm.
+
+1. `GET /cart/items/M07` nhận HTTP 200 và trả `{"productId":"M07","quantity":1}`.
+2. Bạn chọn 2, giao diện gửi `PATCH /cart/items/M07` với `{"quantity":2}`.
+3. Hệ thống xử lý theo hợp đồng và phản hồi HTTP 200 với `{"productId":"M07","quantity":2}`.
+4. Giao diện hiển thị **2** tại mục M07.
+
+Giao diện có thể lấy số lượng từ phản hồi cập nhật hoặc lượt đọc sau đó. Phản hồi và màn hình khớp nhau chưa xác nhận dữ liệu có được lưu hay được lưu theo cách nào.
 
 ## Tài liệu tham khảo
 

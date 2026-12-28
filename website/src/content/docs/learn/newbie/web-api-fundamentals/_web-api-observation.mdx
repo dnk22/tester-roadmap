@@ -32,57 +32,272 @@ references:
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
-import networkPanelsUrl from "../../../../../assets/learning/newbie/n04/network-panels.svg?url";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import networkPanelsWide from "../../../../../assets/learning/newbie/n04/network-panels.svg?url";
+import networkPanelsNarrow from "../../../../../assets/learning/newbie/n04/network-panels-narrow.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
 - Tìm dòng liên quan đến thao tác và phân biệt yêu cầu tài liệu, tài nguyên, API.
 - Đọc URL, method, status, nội dung nếu có và thời gian ghi nhận.
-- Viết ghi chú thử có đối chiếu mà không sao chép dữ liệu nhạy cảm.
+- Viết ghi chú so sánh dữ liệu gửi, dữ liệu trả về và kết quả trên màn hình mà không để lộ thông tin nhạy cảm.
 
 </LearningBlock>
 
 ## Trước khi bấm, chọn điều cần nhìn
 
-Trong phiên thử được cấp quyền, mở **DevTools** từ menu công cụ của trình duyệt và chọn **Network** trước khi đổi số lượng M07 từ 1 thành 2. Dùng **All** nếu chưa biết loại dòng, **Doc** để lọc tài liệu hoặc **Fetch/XHR** để thu hẹp các lượt trao đổi dữ liệu thường gặp. Chọn theo thời điểm, đối tượng và method; đừng chọn dòng ảnh chỉ vì có M07. Không phát lại hay chỉnh sửa dữ liệu gửi.
+Lúc **10:15**, giỏ hàng giả lập đang hiện số lượng 1 cho M07. Bạn chọn 2 và bấm **Cập nhật**. Theo quy tắc của ví dụ, nếu cập nhật thành công, cùng mục M07 phải hiện 2. Khác với lượt cập nhật khớp ở bài API, đây là một lần thao tác riêng: màn hình vẫn hiện 1. Bạn sẽ tìm bằng chứng ở đâu để đồng đội kiểm tra tiếp?
 
-<Figure
-  image={{
-    src: networkPanelsUrl,
-    width: 720,
-    height: 707,
-    alt: "Minh họa Network: dòng PATCH M07 được chọn, không phải dòng ảnh GET. Headers cho URL, method và mã 200; Payload là số lượng 2; Response trả M07 với số lượng 2; Timing minh họa chờ phản hồi 180 ms, tổng 240 ms.",
-  }}
-  caption="Sơ đồ thao tác dùng dữ liệu giả lập, không phải ảnh chụp DevTools. Bốn khung cho thấy bốn thẻ được mở lần lượt của đúng dòng đã chọn; không phải chúng hiện cùng lúc."
-/>
-
-Đọc bốn thẻ theo thứ tự trong sơ đồ, rồi nhìn lại màn hình. Nếu lấy bằng chứng, chỉ giữ trường cần dùng và che thông tin nhạy cảm trong URL/query, header, payload, response. Thời lượng của lượt trao đổi không phải thời gian riêng của cơ sở dữ liệu.
+Trong phiên thử được cấp quyền, bạn mở **DevTools** (bộ công cụ có sẵn trong trình duyệt), rồi vào **Network** (nơi xem các lượt trao đổi của trình duyệt) trước khi thao tác. **All** hiện các loại dòng, **Doc** lọc tài liệu, **Fetch/XHR** giúp tìm những lượt trao đổi dữ liệu thường gặp, còn **Img** lọc ảnh. Các dòng bên dưới là dữ liệu giả lập để đọc, không phải thao tác trên một website thật.
 
 ## Một lượt bấm có nhiều dòng: dòng nào giúp trả lời?
 
-Ví dụ giỏ hàng giả lập có quy tắc: sau cập nhật thành công, **cùng mục M07** phải hiện 2. Dữ liệu minh họa để luyện đọc, không phải yêu cầu gửi đến máy chủ.
+<Figure caption="Bốn khung minh họa bốn thẻ bạn mở lần lượt trên cùng dòng cập nhật, không phải bốn thẻ hiện cùng lúc.">
+  <picture>
+    <source
+      media="screen and (max-width: 65rem)"
+      srcSet={networkPanelsNarrow}
+    />
+    <img
+      src={networkPanelsWide}
+      alt="Network giả lập lúc 10:15: chọn dòng PATCH mục M07, không phải GET ảnh hay GET tài liệu. Các thẻ cho thấy HTTP 200, gửi số lượng 2, trả M07 số lượng 2, chờ 180 ms và tổng 240 ms. Màn hình sau thao tác vẫn hiện 1."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-| Quan sát                            | Dữ liệu đã rút gọn                                              |
-| ----------------------------------- | --------------------------------------------------------------- |
-| Lúc bấm 10:15                       | Số lượng cũ 1; chọn 2 và bấm Cập nhật.                          |
-| Dòng cập nhật giỏ                   | `PATCH /cart/items/M07`, status 200, 240 ms, gửi `quantity: 2`. |
-| Phản hồi của dòng trên              | `productId: M07`, `quantity: 2`.                                |
-| Giao diện sau khi thao tác kết thúc | M07 vẫn hiện số lượng 1.                                        |
+Chọn dòng theo thời điểm, thao tác, đối tượng và method, không theo tên tệp hay mã trạng thái riêng lẻ. Trong danh sách giả lập, cả ba dòng đều trả 200:
 
-Ở đây có phản hồi HTTP, và lượng trả về ở dòng cập nhật là 2. Màn hình vẫn hiện 1. Chưa biết thao tác hiển thị dùng phản hồi khác, dữ liệu cũ hay quy tắc nào nữa. Có thể đối chiếu lần đọc giỏ kế tiếp được ghi tự nhiên khi xem lại đúng M07. Không kết luận frontend là nguyên nhân chỉ vì đã thấy một response có giá trị đúng.
+- **Img:** `GET product-M07.svg`, 30 ms.
+- **Doc:** `GET /catalog`, 120 ms (dòng minh họa tải danh mục).
+- **Fetch/XHR, dòng đã chọn:** `PATCH /cart/items/M07`, 240 ms.
+
+Bạn lần lượt mở bốn thẻ của dòng PATCH:
+
+1. **Headers · General** (thông tin chung của lượt trao đổi): `/cart/items/M07` là phần đường dẫn trích từ URL; method là `PATCH`, trạng thái `HTTP 200`.
+2. **Payload** (dữ liệu gửi trong yêu cầu): `{"quantity":2}`. Chỉ tìm thẻ này khi yêu cầu có dữ liệu gửi; một lượt đọc không hiện Payload chưa chắc có vấn đề.
+3. **Response** (phản hồi nhận về): hệ thống trả mục M07 với số lượng 2:
+
+   ```json
+   {
+     "productId": "M07",
+     "quantity": 2
+   }
+   ```
+
+4. **Timing** (thời gian của lượt trao đổi): chờ phản hồi máy chủ **180 ms**, tổng **240 ms**. Hai mốc này không đo riêng thời gian xử lý của cơ sở dữ liệu.
+
+<ConceptGrid>
+  <ConceptCard title="Phản hồi của dòng cập nhật">
+    <p>
+      M07, số lượng <strong>2</strong>
+    </p>
+  </ConceptCard>
+  <ConceptCard title="Màn hình sau thao tác">
+    <p>
+      M07, số lượng <strong>1</strong>
+    </p>
+  </ConceptCard>
+</ConceptGrid>
+
+HTTP 200 là thông tin ở mức HTTP. Để ghi sai lệch, hãy đối chiếu giá trị trong phản hồi với giá trị hiển thị ở đúng mục M07. Hai quan sát này chưa cho biết vì sao màn hình còn 1.
+
+### Tự chọn dòng và bằng chứng cần đối chiếu
+
+Bạn sẽ làm hai bước với dữ liệu giả lập vừa đọc: chọn dòng để mở, rồi chọn bằng chứng để so sánh. Bạn chỉ đánh dấu thông tin có sẵn; bài này không gửi yêu cầu, lưu lựa chọn hay tính điểm.
+
+<InteractiveBlock
+  definition={{
+    id: "n04-network-evidence",
+    engineKey: "artifact-inspector",
+    engineVersion: 1,
+    config: {
+      title: "Tìm dòng cập nhật và đối chiếu bằng chứng",
+      steps: [
+        {
+          id: "choose-row",
+          mode: "status",
+          context:
+            "Trong giỏ giả lập, lúc 10:15 bạn đổi số lượng M07 từ 1 thành 2 rồi bấm Cập nhật.",
+          prompt: "Bạn sẽ mở dòng nào để xem yêu cầu đổi số lượng của M07?",
+          nextLabel: "Đối chiếu bằng chứng",
+          columns: [
+            {
+              id: "network-rows",
+              label: "Danh sách Network giả lập",
+              clauses: [
+                {
+                  id: "image-row",
+                  label: "Img",
+                  text: "GET product-M07.svg · HTTP 200 · 30 ms",
+                },
+                {
+                  id: "document-row",
+                  label: "Doc",
+                  text: "GET /catalog · HTTP 200 · 120 ms (minh họa)",
+                },
+                {
+                  id: "update-row",
+                  label: "Fetch/XHR",
+                  text: "PATCH /cart/items/M07 · HTTP 200 · 240 ms",
+                },
+              ],
+            },
+          ],
+          choices: [
+            {
+              id: "image",
+              label: "Dòng ảnh GET product-M07.svg",
+              feedback:
+                "Dòng này tải ảnh sản phẩm. Tên tệp có M07 và mã 200, nhưng yêu cầu không đổi số lượng trong giỏ.",
+            },
+            {
+              id: "document",
+              label: "Dòng tài liệu GET /catalog",
+              feedback:
+                "Dòng này tải tài liệu danh mục. Nó không ghi lại thao tác cập nhật mục M07.",
+            },
+            {
+              id: "patch",
+              label: "Dòng cập nhật PATCH /cart/items/M07",
+              feedback:
+                "PATCH khớp với thao tác đổi số lượng và địa chỉ chỉ đúng mục M07. Hãy mở dòng này để đọc dữ liệu; mã 200 chưa cho biết màn hình hiện gì.",
+            },
+          ],
+        },
+        {
+          id: "compare-display",
+          mode: "inspect",
+          context:
+            "Ở bước này, bạn luôn xem dữ liệu giả lập của dòng PATCH /cart/items/M07 lúc 10:15 và màn hình sau thao tác cập nhật đó, dù ở bước trước bạn chọn dòng nào.",
+          prompt:
+            "Chọn hai chi tiết cho biết hệ thống trả số lượng nào và màn hình hiện số lượng nào.",
+          columns: [
+            {
+              id: "exchange",
+              label: "Trao đổi HTTP",
+              clauses: [
+                {
+                  id: "headers",
+                  label: "Headers · General",
+                  text: "PATCH /cart/items/M07 · HTTP 200",
+                  regions: [
+                    {
+                      id: "status-code",
+                      label: "Mã HTTP 200",
+                      excerpts: ["HTTP 200"],
+                      feedback:
+                        "Mã 200 cho biết yêu cầu được xử lý thành công ở mức HTTP, không cho biết số lượng được trả hoặc được hiển thị.",
+                    },
+                  ],
+                },
+                {
+                  id: "payload",
+                  label: "Payload",
+                  text: '{"quantity":2}',
+                  regions: [
+                    {
+                      id: "sent-value",
+                      label: "Số lượng gửi đi",
+                      excerpts: ['{"quantity":2}'],
+                      feedback:
+                        "Đây là số lượng 2 mà giao diện yêu cầu. Muốn biết hệ thống trả số nào, hãy đọc phản hồi.",
+                    },
+                  ],
+                },
+                {
+                  id: "response",
+                  label: "Response",
+                  text: '{"productId":"M07","quantity":2}',
+                  regions: [
+                    {
+                      id: "returned-value",
+                      label: "Số lượng trong phản hồi",
+                      excerpts: ['{"productId":"M07","quantity":2}'],
+                      feedback:
+                        "Phản hồi trả số lượng 2 cho M07. Chi tiết này chưa cho biết người dùng thấy số nào.",
+                    },
+                  ],
+                },
+                {
+                  id: "timing",
+                  label: "Timing",
+                  text: "Chờ phản hồi: 180 ms · Tổng: 240 ms",
+                },
+              ],
+            },
+            {
+              id: "display",
+              label: "Màn hình sau thao tác",
+              clauses: [
+                {
+                  id: "screen",
+                  label: "Giỏ hàng",
+                  text: "M07 vẫn hiện số lượng 1",
+                  regions: [
+                    {
+                      id: "displayed-value",
+                      label: "Số lượng trên màn hình",
+                      excerpts: ["M07 vẫn hiện số lượng 1"],
+                      feedback:
+                        "Sau thao tác, người dùng vẫn thấy số lượng 1 ở M07. Màn hình không cho biết phản hồi đã trả gì.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          pairs: [
+            {
+              selections: ["returned-value", "displayed-value"],
+              label: "Số lượng trả về khác số lượng hiển thị",
+              feedback:
+                "Hai quan sát này đủ để ghi nhận sai lệch ở cùng mục M07, chưa đủ để kết luận nguyên nhân. Bạn có thể xem lại đúng mục và đối chiếu một lượt đọc giỏ nếu lượt đọc đó xuất hiện khi xem lại.",
+              comparison: {
+                label: "Đối chiếu số lượng của M07",
+                condition: "Cùng thao tác cập nhật lúc 10:15.",
+                branches: [
+                  {
+                    label: "Phản hồi của yêu cầu cập nhật",
+                    outcome: "M07: 2",
+                  },
+                  {
+                    label: "Màn hình sau thao tác",
+                    outcome: "M07: 1",
+                  },
+                ],
+              },
+            },
+          ],
+          unrelatedFeedback:
+            "Hãy ghép giá trị được trả trong Response với giá trị bạn nhìn thấy trên màn hình. Mã trạng thái, dữ liệu gửi và thời gian không thay thế được một trong hai quan sát đó.",
+        },
+      ],
+    },
+  }}
+  locale="vi"
+/>
 
 ### Thực hành: viết ghi chú để người khác kiểm tra tiếp
 
-Dùng bảng giả lập trên, viết hai câu. Câu đầu nêu thời điểm, đúng mục, dữ liệu gửi/trả và trạng thái màn hình; câu hai nêu lần quan sát an toàn tiếp theo. Chỉ sử dụng dữ liệu trong bảng, không cần mở DevTools thật hay gửi thao tác mới. Sau khi viết, đối chiếu với mẫu:
+Dựa vào ví dụ, viết hai câu. Câu đầu ghi thời điểm, mục trong giỏ, số lượng gửi đi và nhận về, rồi nêu số lượng trên màn hình sau thao tác. Câu sau nêu điều bạn sẽ quan sát tiếp mà không lặp lại thao tác cập nhật.
+
+<details>
+  <summary>Xem ghi chú mẫu</summary>
 
 > 10:15, yêu cầu cập nhật M07 gửi số lượng 2 và phản hồi HTTP 200 trả số lượng 2, nhưng màn hình vẫn hiện 1 sau khi thao tác kết thúc. Tôi sẽ xem lại cùng mục M07 và đối chiếu nếu có lượt đọc giỏ tiếp theo.
 
-Không dán ảnh/video còn header xác thực, token, định danh riêng hay dữ liệu khách hàng. Chỉ giữ giá trị giả lập hoặc đã che thông tin. Tách rõ “đã nhận phản hồi HTTP”, “dữ liệu trả về nói gì” và “người dùng thấy gì”.
+</details>
+
+Khi xem lại M07, bạn có thể đối chiếu thêm nếu có lượt đọc giỏ phát sinh tự nhiên. Không sửa dữ liệu gửi hay phát lại yêu cầu cập nhật. Nếu chia sẻ ảnh, video hoặc ghi chú, chỉ dùng dữ liệu giả lập hoặc bằng chứng đã được phép chia sẻ và đã che thông tin nhạy cảm: URL và query (phần tham số trong URL), header xác thực, token, nội dung gửi và trả về, định danh riêng hay dữ liệu khách hàng.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Ghép dòng Network với thời điểm, thao tác và đối tượng; không đọc cả danh sách như một yêu cầu.
-- Ghi status, trường liên quan và kết quả hiển thị mà không quy nguyên nhân.
-- Dùng dữ liệu được cấp phép, lọc thông tin nhạy cảm và không phát lại thao tác sửa.
+- Một thao tác có thể đi cùng nhiều dòng Network. Thời điểm, đối tượng và method giúp bạn tìm đúng dòng cần đọc.
+- Mã HTTP, dữ liệu trả về và kết quả hiển thị trả lời ba câu hỏi khác nhau. Ghi rõ từng quan sát trước khi tìm nguyên nhân.
+- Ghi chú tốt giúp đồng đội biết nên xem lại gì mà không phải gửi lại thao tác sửa.
 
 </LearningBlock>
