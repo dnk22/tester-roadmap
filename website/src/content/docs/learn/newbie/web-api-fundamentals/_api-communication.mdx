@@ -65,13 +65,11 @@ Giao diện và dịch vụ sản phẩm có thể thuộc cùng một hệ th�
 
 ## Một địa chỉ có thể phục vụ những ý định khác nhau
 
-| Method | Ý định trong ví dụ cửa hàng                                          |
-| ------ | -------------------------------------------------------------------- |
-| GET    | Lấy thông tin sản phẩm M07.                                          |
-| POST   | Gửi yêu cầu thêm sản phẩm vào giỏ.                                   |
-| PUT    | Gửi bản dữ liệu thay thế cho tài nguyên tại địa chỉ đích.            |
-| PATCH  | Gửi thay đổi một phần, như số lượng, nếu API hỗ trợ.                 |
-| DELETE | Yêu cầu loại bỏ tài nguyên hoặc liên kết, ví dụ bỏ một mục khỏi giỏ. |
+- **GET**: Lấy thông tin sản phẩm M07.
+- **POST**: Gửi yêu cầu thêm sản phẩm vào giỏ.
+- **PUT**: Gửi bản dữ liệu thay thế cho tài nguyên tại địa chỉ đích.
+- **PATCH**: Gửi thay đổi một phần, như số lượng, nếu API hỗ trợ.
+- **DELETE**: Yêu cầu loại bỏ tài nguyên hoặc liên kết, ví dụ bỏ một mục khỏi giỏ.
 
 Method giúp bạn nhận ra thao tác, còn hợp đồng cho biết API nhận dữ liệu gì, có thể trả mã nào và xử lý ra sao. Ví dụ, POST không phải lúc nào cũng tạo bản ghi mới. DELETE có thể chỉ bỏ một mục khỏi giỏ; nhìn method chưa biết hệ thống có xóa vật lý dữ liệu hay không.
 
@@ -112,7 +110,7 @@ Ví dụ giỏ hàng dưới đây tách riêng với ví dụ về giá. Ở b�
 
 <Figure caption="Trong ví dụ này, yêu cầu, phản hồi và số lượng hiển thị đều nói về cùng mục M07.">
   <picture>
-    <source media="screen and (max-width: 65rem)" srcSet={cartExchangeNarrow} />
+    <source media="screen and (max-width: 671px), screen and (min-width: 1024px) and (max-width: 1279px)" srcSet={cartExchangeNarrow} />
     <img
       src={cartExchangeWide}
       alt="Giỏ giả lập: GET đọc M07 số lượng 1. Giao diện chọn số lượng đích 2 và gửi PATCH đến hệ thống nhận; HTTP 200 trả M07 số lượng 2, rồi giao diện hiện 2."
