@@ -11,24 +11,52 @@ domainId: "newbie"
 difficulty: "beginner"
 ---
 
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
-Bạn vừa đặt hai hộp bút. Trang xác nhận hiện hai hộp, lịch sử chỉ hiện một. Để báo điều này cho đội dự án, trước hết cần biết bạn đang nhìn ứng dụng nào, thao tác đã đi qua đâu và dữ liệu nào cần đối chiếu.
+Bạn vừa đặt hai hộp bút. Trang xác nhận hiện hai hộp, nhưng trong lịch sử chỉ có một. Hai màn hình cho thấy có chênh lệch, nhưng chưa đủ để biết nguyên nhân. Trước hết, cần xác định bạn đang dùng bản nào và đang đối chiếu thông tin ở đâu.
+
+## Bốn câu hỏi từ một lần đặt hàng
+
+<Figure caption="Bốn góc nhìn về cùng một lần đặt hàng, không phải trình tự xử lý của ứng dụng.">
+
+**Bạn đặt hàng**
+
+<ConceptGrid>
+  <ConceptCard title="Cách mở ứng dụng">
+
+[Bạn đang dùng bản cài trên máy tính, bản web hay bản cài trên điện thoại?](./software-applications/)
+
+  </ConceptCard>
+  <ConceptCard title="Trách nhiệm">
+
+[Phần nào nhận lựa chọn của bạn, phần nào xử lý và phần nào lưu dữ liệu?](./application-components/)
+
+  </ConceptCard>
+  <ConceptCard title="Luồng xử lý">
+
+[Từ lúc gửi yêu cầu đến lúc thấy kết quả, điều gì xảy ra?](./application-flow/)
+
+  </ConceptCard>
+  <ConceptCard title="Các hệ thống phối hợp">
+
+[Kho, thanh toán, giao hàng và thông báo cập nhật ra sao?](./system-integration/)
+
+  </ConceptCard>
+</ConceptGrid>
+</Figure>
 
 <LearningBlock kind="objectives" locale="vi">
 
 - Nhận diện ứng dụng desktop, web, mobile và biết khi nào một thao tác cần hệ thống từ xa.
-- Giải thích vai trò của giao diện, nơi xử lý quy tắc và nơi lưu dữ liệu.
+- Giải thích vai trò của giao diện, phần xử lý quy tắc và phần lưu dữ liệu.
 - Theo dấu đầu vào, kết quả và trạng thái sau cùng của một thao tác.
 - Phân biệt các mốc của đặt hàng, thanh toán, kho và thông báo.
 
 </LearningBlock>
 
-Bạn đã biết thiết bị, hệ điều hành và đường kết nối từ các chương trước. Ở đây, hãy theo một cửa hàng giả lập từ lúc mở ứng dụng tới lúc đơn, thanh toán và giao hàng chuyển trạng thái.
+Kiến thức về thiết bị, hệ điều hành và kết nối từ hai chương trước giúp bạn theo dõi cửa hàng giả lập này. Ví dụ kiểm kê và đặt phòng cho thấy cách quan sát đó còn dùng được ở những sản phẩm khác. Bạn không cần cài công cụ hay thực hiện thanh toán.
 
-1. **Phần mềm và ứng dụng:** xác định bản đang dùng và thao tác nào cần dữ liệu từ xa.
-2. **Các thành phần:** lần theo trách nhiệm của giao diện, nơi thực thi quy tắc và nơi lưu dữ liệu.
-3. **Luồng xử lý:** dùng đơn DH-031 để đối chiếu đầu vào, điều kiện chấp nhận, phản hồi và dữ liệu xem lại.
-4. **Tích hợp:** dùng mã đơn và giờ quan sát để phân biệt kết quả của kho, thanh toán, giao hàng và thông báo.
-
-Ví dụ kiểm kê và đặt phòng giúp bạn chuyển cách đọc này sang sản phẩm khác. Không cần cài công cụ hoặc thực hiện thanh toán. Sang chương Web và API, bạn sẽ quan sát một phần của luồng này: yêu cầu và phản hồi giữa các bên.
+Sang chương **Web và API**, bạn sẽ xem kỹ hơn một phần của luồng này: một bên gửi yêu cầu, bên kia phản hồi ra sao.

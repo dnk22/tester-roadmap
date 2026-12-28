@@ -32,7 +32,8 @@ references:
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
-import orderResponsibilityUrl from "../../../../../assets/learning/newbie/n03/order-responsibility.svg?url";
+import orderResponsibilityNarrow from "../../../../../assets/learning/newbie/n03/ref04-application-responsibility-narrow.svg?url&no-inline";
+import orderResponsibilityWide from "../../../../../assets/learning/newbie/n03/order-responsibility.svg?url&no-inline";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -42,49 +43,80 @@ import orderResponsibilityUrl from "../../../../../assets/learning/newbie/n03/or
 
 </LearningBlock>
 
-## Từ ô đặt phòng đến quyết định có được đặt
+## Ai làm gì khi bạn đặt hàng?
 
-Đặt phòng P02 lúc 9:00 nghe như một việc đơn giản. Nhưng một người khác có thể đang chọn cùng phòng. Khi bạn xem lịch, thứ nhìn thấy chưa phải lượt đặt của mình; khi bấm **Đặt**, ứng dụng mới cần quyết định có thể tạo lượt đó không. Trong công cụ đặt phòng dùng chung, ba vai trò thường phối hợp:
+Bạn chọn số lượng **2** cho sản phẩm có mã **M07** trong cửa hàng giả lập. Giao diện biết bạn muốn mua gì, nhưng trước khi nhận đơn, ứng dụng còn cần biết kho đang có bao nhiêu sản phẩm.
 
-- **Frontend (giao diện):** nhận lựa chọn, hiện lịch và phản hồi. Có thể tự kiểm tra trường bỏ trống ngay tại thiết bị.
-- **Backend (phần xử lý phía sau):** có thể nhận yêu cầu, kiểm tra người dùng có quyền giữ phòng, và áp dụng quy tắc không cho hai lượt trùng giờ.
-- **Cơ sở dữ liệu:** lưu dữ liệu các phòng và các lượt đã đặt, để sau đó có thể truy xuất lại.
+- **Frontend (phần giao diện)** nhận số lượng bạn nhập, gửi yêu cầu và hiển thị kết quả. Giao diện cũng có thể tự nhắc bạn điền một ô bắt buộc còn trống.
+- **Backend (phần xử lý yêu cầu phía sau giao diện)** lấy giá và tồn kho, rồi xét có đủ hàng để nhận đơn hay không.
+- **Database (cơ sở dữ liệu)** lưu và cung cấp lại thông tin như giá, tồn kho hoặc đơn đã tạo.
 
-**Quy tắc nghiệp vụ** mô tả điều phải xảy ra, chẳng hạn “chỉ tạo lượt nếu phòng còn trống”. Đó không phải tên của một máy. Giao diện có thể dùng quy tắc để nhắc sớm, nhưng trạng thái chung vẫn phải được quyết định ở nơi có đủ thông tin về các lượt khác. Một công cụ đổi đơn vị không chia sẻ dữ liệu có thể làm mọi việc ngay trên thiết bị. Các vai trò dùng để hiểu trách nhiệm, không để đếm máy chủ.
+Cửa hàng chỉ nhận đơn khi kho đủ hàng. Đây là một ví dụ về **Business Logic (quy tắc nghiệp vụ)**: các quy tắc quyết định cách hệ thống xử lý nghiệp vụ, chẳng hạn khi nào được tạo đơn và cách tính tổng tiền. Quy tắc có thể được áp dụng ở nhiều phần, không phải một thành phần thứ tư. Quyết định nhận đơn cần dựa vào số lượng hiện có trong kho dùng chung.
 
-Một form báo “Thiếu giờ bắt đầu” trước khi bạn bấm **Đặt** chỉ cho biết cảnh báo xuất hiện sớm. Form có thể tự kiểm tra tại máy, hoặc nhận kết quả từ xa khi bạn chuyển sang ô khác. Từ thời điểm thông báo, chưa đủ căn cứ để nói phần nào đã kiểm tra. Nếu cần phân biệt, dùng quy tắc đã xác nhận trong tài liệu thử nghiệm hoặc đối chiếu với bằng chứng về lần trao đổi dữ liệu trên đúng lượt thử.
+<Figure caption="Đọc giá và tồn kho chưa tạo đơn. Cả hai lượt thử đều có phản hồi về giao diện, nhưng chỉ lượt đủ hàng mới ghi đơn.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1055px)"
+      srcSet={orderResponsibilityNarrow}
+      width={288}
+      height={889}
+    />
+    <img
+      src={orderResponsibilityWide}
+      width={708}
+      height={936}
+      alt="Bản đồ trao đổi giữa Frontend, Backend và Database khi đặt 2 M07. Hai lượt độc lập: kho còn 3 thì ghi một đơn rồi xác nhận; kho còn 1 thì báo thiếu hàng, không ghi đơn."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-**Client-side (phía máy người dùng)** là nơi mã chạy trên thiết bị đang dùng, chẳng hạn trình duyệt báo ô trống ngay khi nhập. **Server-side (phía máy chủ)** là nơi xử lý ở phía dịch vụ: trong ứng dụng này, đối chiếu các lượt đặt của nhiều người trước khi quyết định. Hai cách gọi mô tả nơi xử lý; frontend, backend và cơ sở dữ liệu mô tả trách nhiệm, không phải tên ba máy.
+Trong cả hai lượt, Frontend nhận và gửi yêu cầu mua **2 M07**. Backend đọc từ Database: giá **40.000 đồng mỗi sản phẩm** và tồn kho của lượt thử.
 
-## Một luồng đọc dữ liệu rồi quyết định có tạo đơn
+- **Kho còn 3:** Backend tính **2 × 40.000 đồng = 80.000 đồng**, ghi đúng một đơn gồm 2 M07 vào Database rồi trả mã đơn và tổng tiền để Frontend hiển thị xác nhận.
+- **Lượt độc lập, kho còn 1:** Backend đọc kho và thấy không đủ nên không ghi đơn. Backend trả lý do để Frontend báo từ chối.
 
-Trong cửa hàng thử, giao diện gửi lựa chọn **2 × M07**. Nơi xử lý đọc từ dữ liệu chung: giá M07 là 40.000 đồng và kho còn 3. Quy tắc thử là chỉ tạo đơn khi đủ hàng. Nơi xử lý tính 80.000 đồng, ghi một đơn rồi trả mã để giao diện xác nhận. Trong lượt độc lập chỉ còn 1 M07, cùng đầu vào được hiểu đúng nhưng bị từ chối: hệ thống trả lý do, không có đơn mới để mở lại.
+Trong lượt đủ hàng, mã đơn trên màn hình cho bạn một mốc để tìm lại đúng đơn và đối chiếu số lượng, tổng tiền. Màn hình xác nhận cho biết ứng dụng đã báo gì, không tự chứng minh đơn đã được lưu đúng.
 
-<Figure
-  image={{
-    src: orderResponsibilityUrl,
-    width: 640,
-    height: 588,
-    alt: "Giao diện gửi M07 và số lượng 2. Backend đọc tồn kho 3 và giá 40.000 đồng, xét đủ hàng, ghi một đơn 80.000 đồng vào cơ sở dữ liệu rồi trả kết quả. Nếu thiếu hàng, từ chối và không ghi đơn.",
-  }}
-  caption="Đọc các bước theo chiều từ trên xuống: thao tác của giao diện, quyết định dùng dữ liệu chung và kết quả xem lại là ba điểm khác nhau."
-/>
+## Vai trò khác với nơi mã chạy
 
-**Giao diện gửi lựa chọn → nơi xử lý đọc dữ liệu chung và xét quy tắc → lưu nếu đủ điều kiện → trả kết quả cho giao diện.** Đọc tồn kho không phải tạo đơn. Nếu một công cụ đổi đơn vị chỉ nhận số rồi hiện kết quả ngay tại máy, luồng đó có thể không cần yêu cầu từ xa hay bản ghi dùng chung.
+**Client-side (phía thiết bị người dùng)** là xử lý ngay trên thiết bị, ví dụ trình duyệt tự nhắc khi bạn bỏ trống một ô. **Server-side (phía dịch vụ)** là xử lý ở máy chủ, ví dụ đối chiếu các lượt đặt phòng của nhiều người trước khi quyết định. Hai thuật ngữ này trả lời câu hỏi _mã chạy ở đâu_. Frontend, Backend và Database cho biết _mỗi phần làm việc gì_; ba vai trò không có nghĩa là phải có ba máy riêng.
 
-## Hai bằng chứng quanh một quy tắc
+Một công cụ đổi đơn vị dùng riêng có thể nhận số, tính và hiện kết quả ngay trên thiết bị mà không cần Backend từ xa hay Database.
 
-Trong phiên thử đã được cấp, phòng P02 có sẵn một lượt 9:00. Tài khoản thử thứ hai thực hiện thao tác giữ đúng giờ đó. Nếu yêu cầu là không nhận thêm lượt, hãy đối chiếu hai kết quả:
+Giả sử bạn thấy “Thiếu giờ bắt đầu” trước khi bấm **Đặt**. Giao diện có thể tự kiểm tra khi bạn rời ô nhập, hoặc hiện kết quả từ dịch vụ sau khi bạn rời ô. Thời điểm cảnh báo cho biết nó xuất hiện sớm, chưa cho biết mã kiểm tra chạy ở đâu. Hãy ghi điều bạn thấy; nếu cần xác định nơi xử lý, dựa vào tài liệu kiểm thử đã xác nhận hoặc bằng chứng được phép xem từ chính lần trao đổi dữ liệu của lượt thử đó.
 
-1. Sau thao tác, màn hình giải thích rằng phòng không còn trống.
-2. Khi xem lại lịch cùng phòng và giờ, không có lượt mới của tài khoản thứ hai.
+## Đặt phòng P02: thông báo và lịch cho biết điều gì?
 
-Nếu giao diện báo từ chối mà lịch lại có hai lượt, ghi cả hai trạng thái, mã phòng, giờ và tài khoản thử. Không gọi đó là “lỗi database” chỉ vì danh sách có hai mục: sai lệch có thể nằm ở dữ liệu, cách xử lý hoặc cách danh sách trình bày. Nếu nút không bấm được, bạn mới biết giao diện đã chặn thao tác, chưa có bằng chứng rằng quy tắc được áp dụng tại mọi đường nhập hợp lệ.
+Trong ứng dụng đặt phòng dùng chung, Backend có thể kiểm tra tài khoản có quyền đặt phòng hay không và đối chiếu những lượt đã lưu. Nếu khung giờ còn trống và tài khoản đáp ứng điều kiện đặt phòng, hệ thống có thể lưu lượt mới rồi trả kết quả để giao diện hiển thị.
+
+### Tự chọn bằng chứng
+
+Trong tình huống giả lập, phòng **P02 đã có một lượt đặt lúc 9:00** của tài khoản thử thứ nhất. Yêu cầu là không cho đặt trùng phòng, trùng giờ. Tài khoản thử thứ hai đã gửi yêu cầu cho đúng phòng và giờ đó bằng cách được phép, với dữ liệu nhập hợp lệ. Màn hình báo không đặt được. Bạn vẫn dùng tài khoản thử thứ hai trong cùng môi trường thử và có quyền xem lịch phòng.
+
+Hãy chọn một cách kiểm tra xem có phát sinh lượt đặt sau thông báo từ chối không, rồi mở phần đối chiếu.
+
+<details>
+  <summary>Đối chiếu cách kiểm tra</summary>
+  <p>
+    So lịch P02 lúc 9:00 sau khi làm mới với lịch ban đầu, bằng cùng tài khoản
+    thử và trong cùng môi trường. Nếu thấy người đặt, kiểm tra có lượt mới của
+    tài khoản thứ hai không. Nếu chỉ thấy số lượt, ghi số trước và sau, không
+    suy ra ai đã đặt. Đọc lại thông báo không cho bạn biết lịch đã đổi hay chưa.
+  </p>
+</details>
+
+### Hai kết quả cần đối chiếu
+
+Với khung giờ đã có người đặt, màn hình cần giải thích rằng phòng không còn trống. Khi làm mới lịch cùng phòng, cùng giờ bằng tài khoản thử ấy trong cùng môi trường, bạn chỉ nên thấy lượt ban đầu. Nếu lịch hiện người đặt, hãy đối chiếu xem có lượt mới của tài khoản thứ hai không. Nếu chỉ thấy số lượt, ghi số trước và sau; số lượt không cho biết ai đã đặt.
+
+Nếu màn hình báo từ chối nhưng lịch lại hiện hai lượt, hãy ghi cả hai quan sát, cùng mã phòng P02, giờ 9:00, tài khoản thử và thông tin người đặt nếu lịch cho phép xem. Chênh lệch giữa hai màn hình đáng để kiểm tra tiếp, nhưng chưa chỉ ra sai lệch đến từ dữ liệu, cách xử lý hay cách hiển thị. Tương tự, nút **Đặt** bị vô hiệu hóa chỉ cho thấy giao diện đã chặn cách thao tác đó; chưa chứng minh quy tắc chống trùng áp dụng cho mọi cách gửi hợp lệ.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Frontend, backend và cơ sở dữ liệu mô tả các nhóm trách nhiệm; không ấn định số máy.
-- Quy tắc nghiệp vụ nói khi nào dữ liệu được chấp nhận hoặc tính như thế nào.
-- So cả phản hồi trước mắt và trạng thái xem lại; ghi sai lệch trước khi suy nguyên nhân.
+- Frontend, Backend và Database được phân biệt theo việc mỗi phần làm, không phải theo số máy.
+- Quy tắc đủ hàng giải thích vì sao cùng yêu cầu mua 2 M07 có thể nhận hai phản hồi khác nhau. Đọc tồn kho không làm phát sinh đơn.
+- Thông báo và lịch xem lại trả lời hai câu hỏi khác nhau. Khi chúng không khớp, ghi điều bạn thực sự thấy trước khi nói đến nguyên nhân.
 
 </LearningBlock>

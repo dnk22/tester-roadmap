@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="610" viewBox="0 0 288 610" xml:lang="vi" lang="vi">
+  <title>Ba cách nhập mã và danh sách hàng có thể dùng chung</title>
+  <desc>Ba bản nhập mã từ tệp, bằng tay hoặc quét với quyền camera. Ba mũi tên riêng chỉ khả năng lấy cùng danh sách hàng có M07 khi cần. Gửi phiếu mới là một thao tác khác.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 8.5 5 1 9Z" fill="#526377"/>
+    </marker>
+  </defs>
+  <style>
+    .board{fill:#f8fafc}
+    .node{fill:#f1f5f9;stroke:#526377;stroke-width:1.6}
+    .focus{fill:#fbf4f0;stroke:#9a3412}
+    .separate{fill:#ffffff;stroke:#526377;stroke-width:1.6}
+    .edge{fill:none;stroke:#526377;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 4}
+    text{font-family:"Be Vietnam Pro","DejaVu Sans",Arial,sans-serif;text-anchor:middle;fill:#1e293b}
+    .head{font-size:18px;font-weight:700}
+    .copy{font-size:16px}
+    .label{font-size:16px;fill:#475569;text-anchor:start}
+    .warm{fill:#7c2d12}
+  </style>
+  <rect class="board" x="0" y="0" width="288" height="610" rx="12"/>
+  <path class="edge" d="M192 93H252Q262 93 262 103V387" marker-end="url(#arrow)"/>
+  <path class="edge" d="M192 176H228Q237 176 237 186V387" marker-end="url(#arrow)"/>
+  <path class="edge" d="M192 259H204Q212 259 212 269V387" marker-end="url(#arrow)"/>
+  <rect class="node" x="13" y="52" width="175" height="75" rx="12"/>
+  <rect class="node" x="13" y="135" width="175" height="75" rx="12"/>
+  <rect class="node" x="13" y="218" width="175" height="75" rx="12"/>
+  <rect class="node focus" x="13" y="391" width="262" height="74" rx="12"/>
+  <rect class="separate" x="13" y="490" width="262" height="99" rx="12"/>
+  <text id="r03n-local" class="head" x="144" y="34">Nhập mã trên từng bản</text>
+  <text id="r03n-desktop" class="head" x="100.5" y="77">Desktop</text>
+  <text id="r03n-d-input1" class="copy" x="100.5" y="99">Nhập mã từ tệp</text>
+  <text id="r03n-d-input2" class="copy" x="100.5" y="117">tại máy</text>
+  <text id="r03n-web" class="head" x="100.5" y="160">Web</text>
+  <text id="r03n-w-input1" class="copy" x="100.5" y="182">Nhập M07</text>
+  <text id="r03n-w-input2" class="copy" x="100.5" y="200">bằng tay</text>
+  <text id="r03n-mobile" class="head" x="100.5" y="243">Mobile</text>
+  <text id="r03n-m-input1" class="copy" x="100.5" y="265">Quét M07 nếu có</text>
+  <text id="r03n-m-input2" class="copy" x="100.5" y="283">quyền camera</text>
+  <text id="r03n-legend1" class="label" x="20" y="339">Mỗi mũi tên:</text>
+  <text id="r03n-legend2" class="label" x="20" y="361">Lấy danh sách khi cần</text>
+  <text id="r03n-common1" class="copy warm" x="144" y="421">Có thể dùng chung:</text>
+  <text id="r03n-common2" class="head warm" x="144" y="446">Danh sách hàng có M07</text>
+  <text id="r03n-send1" class="head" x="144" y="517">Thao tác riêng:</text>
+  <text id="r03n-send2" class="head" x="144" y="542">Gửi phiếu mới</text>
+  <text id="r03n-connect" class="copy" x="144" y="570">Có thể cần kết nối</text>
+</svg>

@@ -8,17 +8,26 @@ locale: vi
 version: 2
 ---
 
-## Phân biệt việc từng phần làm
+## Vai trò, quy tắc và nơi xử lý
 
-**Frontend** là phần tương tác và trình bày cho người dùng; có thể xử lý tại máy, chẳng hạn kiểm tra ô bắt buộc bị bỏ trống. **Backend** có thể xử lý yêu cầu, kiểm tra quyền và thực thi quy tắc chung. **Cơ sở dữ liệu** lưu và cung cấp lại dữ liệu. **Quy tắc nghiệp vụ** nói điều nào được phép hoặc cách ra quyết định; ví dụ hai người không thể giữ cùng một phòng trong cùng khung giờ.
+**Frontend (phần giao diện)** nhận thao tác, hiện kết quả và có thể nhắc bạn điền ô bắt buộc. **Backend (phần xử lý yêu cầu phía sau giao diện)** có thể kiểm tra quyền và áp dụng quy tắc dùng chung. **Database (cơ sở dữ liệu)** lưu và cung cấp lại dữ liệu. **Business Logic (quy tắc nghiệp vụ)** nói khi nào được thực hiện một việc hoặc tính kết quả thế nào, không phải thành phần thứ tư.
 
-Trong ứng dụng đặt phòng dùng chung, frontend hiển thị khung 9:00 và nhận thao tác Đặt. Bộ phận xử lý đối chiếu quy tắc với các lượt đã lưu. Nếu khung giờ trống, hệ thống có thể lưu lượt mới và đưa kết quả về để frontend hiển thị. Ba vai trò trên không nhất thiết là ba máy. Ví dụ, ứng dụng đổi đơn vị chạy tại máy có thể không cần backend từ xa hay cơ sở dữ liệu.
+**Client-side (phía thiết bị người dùng)** là xử lý ngay tại thiết bị. **Server-side (phía dịch vụ)** là xử lý ở máy chủ, chẳng hạn đối chiếu các lượt đặt phòng dùng chung. Hai thuật ngữ này nói mã chạy ở đâu. Frontend, Backend và Database nói mỗi phần làm gì, không đòi hỏi ba máy riêng. Công cụ đổi đơn vị dùng riêng có thể tính và hiện kết quả tại máy, không cần Backend từ xa hay Database.
 
-Client-side là xử lý trên thiết bị, ví dụ kiểm tra ô bỏ trống; server-side là xử lý ở dịch vụ, ví dụ xét trạng thái dùng chung trước khi lưu. Với cửa hàng thử, frontend nhận lựa chọn 2 × M07, backend đọc giá 40.000 đồng và kho còn 3, kiểm tra đủ hàng rồi tính 80.000 đồng. Nếu đủ hàng, nơi xử lý ghi đơn và trả mã cho frontend; nếu chỉ còn 1, trả lý do và không tạo đơn mới. Đọc tồn kho và ghi đơn là hai việc khác nhau.
+Cảnh báo “Thiếu giờ bắt đầu” xuất hiện trước khi bấm **Đặt** chưa nói nơi kiểm tra: giao diện có thể tự kiểm tra hoặc nhận kết quả từ dịch vụ khi bạn rời ô. Dựa vào tài liệu kiểm thử đã xác nhận hoặc bằng chứng được phép xem từ chính lần trao đổi dữ liệu của lượt thử đó, không chỉ dựa vào thời điểm cảnh báo.
 
-**Tự kiểm tra:** Dùng phòng P02 đã được giữ lúc 9:00. Tài khoản thử thứ hai không được tạo lượt trùng. Kiểm tra cả thông báo từ chối và danh sách đặt phòng sau khi làm mới. Giao diện tô đỏ chỉ cho biết màn hình báo lỗi; nếu danh sách vẫn có lượt trùng, ghi cả hai bằng chứng thay vì kết luận phần nào gây lỗi.
+## Cửa hàng thử: đọc kho khác với ghi đơn
 
-Cảnh báo “Thiếu giờ bắt đầu” hiện trước khi bấm nút **Đặt** chưa cho biết nơi kiểm tra: form có thể kiểm tra tại thiết bị hoặc nhận kết quả từ xa khi người dùng rời ô nhập. Ghi điều nhìn thấy trước; chỉ xác định nơi xử lý khi có tài liệu thử nghiệm hoặc bằng chứng trao đổi dữ liệu phù hợp.
+Frontend gửi yêu cầu mua **2 M07**. Backend đọc giá và tồn kho từ Database. Giá mỗi sản phẩm là **40.000 đồng**.
+
+- **Kho còn 3:** Đủ hàng, nên Backend tính **2 × 40.000 đồng = 80.000 đồng**, ghi một đơn vào Database rồi trả mã đơn và tổng tiền để Frontend hiển thị.
+- **Lượt độc lập, kho còn 1:** Vẫn đặt 2 M07, nhưng Backend đọc kho và thấy không đủ. Backend trả lý do từ chối để Frontend hiển thị, không ghi đơn. Cả hai lượt có phản hồi, nhưng chỉ lượt đủ hàng tạo đơn.
+
+## P02: kiểm tra thông báo và lịch phòng
+
+Nếu giờ còn trống và tài khoản đáp ứng điều kiện đặt phòng, hệ thống có thể lưu lượt mới rồi trả kết quả về giao diện. Giả sử tài khoản thử thứ nhất đã có một lượt đặt **P02 lúc 9:00** và yêu cầu là không cho đặt trùng. Khi tài khoản thử thứ hai gửi yêu cầu cho cùng phòng và giờ bằng cách được phép, với dữ liệu nhập hợp lệ, hệ thống phải từ chối và không tạo thêm lượt.
+
+Ghi thông báo, rồi dùng chính tài khoản thử có quyền xem lịch để làm mới lịch P02 lúc 9:00 trong cùng môi trường và so với ban đầu. Đối chiếu người đặt nếu lịch hiển thị thông tin đó; nếu chỉ thấy số lượt, ghi số trước và sau, không suy ra ai tạo lượt. Nếu bị từ chối nhưng lịch hiện hai lượt, ghi cả hai quan sát, mã phòng, giờ và tài khoản thử. Hai quan sát chưa chỉ ra lỗi ở cơ sở dữ liệu. Nút không bấm được chỉ chứng minh đường thao tác trên giao diện ấy bị chặn.
 
 ## Tài liệu tham khảo
 

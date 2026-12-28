@@ -23,6 +23,12 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import applicationFlowNarrow from "../../../../../assets/learning/newbie/n03/ref06-application-flow-narrow.svg?url&no-inline";
+import applicationFlowWide from "../../../../../assets/learning/newbie/n03/ref06-application-flow-wide.svg?url&no-inline";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -34,38 +40,384 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## Theo dấu một đơn hàng
 
-Trong cửa hàng thử, M07 có đơn giá 40.000 đồng. Bạn chọn hai sản phẩm rồi bấm **Đặt**. Quy tắc của ví dụ là tổng bằng đơn giá nhân số lượng, không cộng phí hoặc trừ giảm giá. Đó là kỳ vọng có thể đối chiếu; không chỉ dựa vào việc số tiền “trông hợp lý”.
+Khi bạn chọn 2 sản phẩm M07 rồi bấm **Đặt**, cửa hàng thử nhận mã M07 và số lượng 2. Đơn giá 40.000 đồng là dữ liệu cửa hàng dùng để tính tiền, không phải dữ liệu bạn gửi. Trong ví dụ này, tổng tiền bằng số lượng nhân đơn giá, không cộng phí hay trừ giảm giá.
 
-Cả hai lượt đều gửi mã M07 và số lượng 2; 40.000 đồng là đơn giá tham chiếu. Quy tắc kiểm tra đầu vào chỉ hỏi số lượng có phải số nguyên dương hay không. Quy tắc nghiệp vụ mới hỏi kho có đủ hàng để nhận đặt không.
+Trước hết, ứng dụng thực hiện **Input Validation** (kiểm tra dữ liệu đầu vào có hợp lệ không) trước: số lượng phải là số nguyên dương như 1, 2, 3; số 0 và 1,5 không hợp lệ. Khi số lượng hợp lệ, ứng dụng mới áp dụng **Business Logic** (quy tắc quyết định cách hệ thống xử lý nghiệp vụ). Để nhận đơn trong ví dụ này, kho phải có ít nhất số sản phẩm khách đặt.
 
-| Lượt độc lập | Trước thao tác                      | Điều kiện và kết quả kỳ vọng                                                                                     |
-| ------------ | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Chấp nhận    | Chưa có DH-031; kho có 3 M07.       | Số lượng hợp lệ và đủ hàng. Ghi một đơn DH-031: 2 M07, tổng 80.000 đồng. Mở lại cùng mã vẫn thấy hai giá trị đó. |
-| Từ chối      | Chưa có đơn mới; kho chỉ còn 1 M07. | Số 2 đúng dạng nhưng không đủ hàng. Từ chối trước khi tạo, không có đơn mới trong lịch sử.                       |
+<Figure caption="Ứng dụng chỉ kiểm tra kho khi số lượng hợp lệ; người kiểm thử xem lại cùng mã sau khi ứng dụng trả kết quả.">
+  <picture>
+    <source
+      media="screen and (max-width: 527px), screen and (min-width: 1024px) and (max-width: 1055px)"
+      srcSet={applicationFlowNarrow}
+      width={288}
+      height={772}
+    />
+    <img
+      src={applicationFlowWide}
+      width={624}
+      height={558}
+      alt="Luồng đặt 2 M07: số lượng không hợp lệ thì ứng dụng báo lỗi, không kiểm tra kho hay ghi đơn. Nếu số lượng hợp lệ nhưng kho không đủ, ứng dụng báo thiếu hàng và không ghi đơn. Khi kho đủ, ứng dụng ghi một DH-031 cho 2 M07, tổng 80.000 đồng. Người kiểm thử làm mới lịch sử để đối chiếu cùng mã, ngoài luồng của ứng dụng."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Thao tác khác có thể tách tạo đơn và giữ hàng thành hai bước hoặc ghi trạng thái chờ. Dùng yêu cầu của sản phẩm để biết đâu là trạng thái được phép. **Thông báo** là điều đang hiển thị; **trạng thái** là điều hệ thống ghi nhận. Màn hình xác nhận đúng chưa chứng minh dữ liệu xem lại cũng đúng.
+**Kho có 3 M07.** Chưa có đơn DH-031. Số lượng 2 hợp lệ và kho có đủ, nên ứng dụng ghi đúng một đơn DH-031 rồi trả kết quả: 2 M07, tổng 80.000 đồng. Khi làm mới lịch sử, kỳ vọng cùng mã đơn vẫn có số lượng và tổng tiền đó. Ghi đơn làm thay đổi dữ liệu; thông báo xác nhận chỉ cho biết kết quả ứng dụng đang hiển thị.
 
-## Ca đối chiếu: hai màn hình cho cùng mã đơn
+**Kho có 1 M07.** Đây là lượt riêng: chưa có DH-031 và bạn vẫn đặt 2 sản phẩm. Số lượng hợp lệ, nhưng kho không đủ nên ứng dụng trả thông báo từ chối trước khi ghi đơn. Sau khi làm mới lịch sử, kỳ vọng không có đơn mới. Nếu số lượng không hợp lệ ngay từ đầu, ứng dụng không kiểm tra kho và cũng không ghi đơn; phản hồi lúc đó nói về số lượng, không phải lượng hàng trong kho.
 
-| Màn hình                   | Đơn    | Số lượng |   Tổng tiền |
-| -------------------------- | ------ | -------: | ----------: |
-| Xác nhận, 10:15            | DH-031 |        2 | 80.000 đồng |
-| Lịch sử sau làm mới, 10:16 | DH-031 |        1 | 40.000 đồng |
+Xem lại lịch sử là bước kiểm tra của bạn, không phải một bước ứng dụng tự làm sau khi xử lý đơn. Sản phẩm khác có thể tách giữ hàng và tạo đơn hoặc ghi trạng thái chờ. Yêu cầu của sản phẩm cho biết bước nào diễn ra trước và trạng thái nào được phép.
 
-Cùng mã giúp nối hai quan sát với một đối tượng. Nếu so hai đơn khác nhau hoặc hai môi trường thử khác nhau, bạn không còn bằng chứng rằng đó là sai lệch của cùng thao tác.
+## Dự đoán luồng đặt hàng
 
-### Thử viết một ghi chú để đồng đội kiểm tra tiếp
+Sáu lượt dưới đây cho sẵn số lượng đặt và số lượng trong kho. Mỗi lượt bắt đầu riêng, chưa có DH-031 và dùng đơn giá 40.000 đồng cho M07. Hãy dự đoán ứng dụng kiểm tra đến bước nào và trả kết quả gì. Nút **Xác nhận** chỉ cho bạn xem giải thích, không đặt hàng thật.
 
-Dựa vào hai dòng trong bảng, viết hai câu: câu đầu ghi chênh lệch cùng mã đơn và giá trị; câu sau nêu một bước kiểm tra không tạo thêm đơn. Tự đối chiếu với mẫu bên dưới sau khi viết. Bài tập không gửi dữ liệu hoặc tính điểm.
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n03-03-order-flow-predictions",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Sáu lượt đặt hàng giả lập",
+      steps: [
+        {
+          id: "fresh-valid",
+          prompt:
+            "Với số lượng đặt và lượng tồn đã cho, ứng dụng sẽ trả kết quả gì?",
+          context:
+            "Lượt giả lập độc lập, chưa có đơn DH-031. Đơn giá dùng để tính tiền, không có phí hay giảm giá.",
+          records: [
+            {
+              label: "Mã sản phẩm",
+              text: "M07",
+            },
+            {
+              label: "Số lượng đặt",
+              text: "2",
+            },
+            {
+              label: "Số lượng trong kho",
+              text: "3",
+            },
+            {
+              label: "Đơn giá",
+              text: "40.000 đồng",
+            },
+          ],
+          options: [
+            {
+              id: "total-by-stock",
+              label: "Ghi một đơn DH-031, tổng 120.000 đồng.",
+              feedback:
+                "Ứng dụng chấp nhận vì số lượng 2 hợp lệ và kho có 3. Nhưng 3 là lượng tồn, không phải lượng đặt. Ứng dụng ghi đúng một DH-031 cho 2 M07, tổng 2 × 40.000 = 80.000 đồng.",
+            },
+            {
+              id: "accept-two",
+              label: "Ghi một đơn DH-031, tổng 80.000 đồng.",
+              feedback:
+                "Số lượng 2 hợp lệ và kho có 3 nên đủ hàng. Ứng dụng ghi đúng một DH-031 cho 2 M07 rồi trả tổng 2 × 40.000 = 80.000 đồng.",
+            },
+            {
+              id: "stop-at-stock",
+              label: "Dừng ở bước kiểm tra kho, không ghi đơn.",
+              feedback:
+                "Có 3 trong kho là đủ để nhận yêu cầu đặt 2. Cả hai bước kiểm tra đều đạt nên ứng dụng ghi một DH-031 cho 2 M07, tổng 80.000 đồng.",
+            },
+          ],
+        },
+        {
+          id: "fresh-short",
+          prompt: "Yêu cầu đi đến bước nào và có tạo đơn không?",
+          context:
+            "Lượt giả lập độc lập, chưa có đơn DH-031. Đơn giá dùng để tính tiền, không có phí hay giảm giá.",
+          records: [
+            {
+              label: "Mã sản phẩm",
+              text: "M07",
+            },
+            {
+              label: "Số lượng đặt",
+              text: "2",
+            },
+            {
+              label: "Số lượng trong kho",
+              text: "1",
+            },
+            {
+              label: "Đơn giá",
+              text: "40.000 đồng",
+            },
+          ],
+          options: [
+            {
+              id: "invalid-qty",
+              label: "Báo số lượng không hợp lệ, không kiểm tra kho.",
+              feedback:
+                "Số 2 là số nguyên dương nên qua bước kiểm tra số lượng. Ứng dụng kiểm tra kho nhưng 1 không đủ cho 2, vì vậy báo không đủ hàng và không ghi đơn mới.",
+            },
+            {
+              id: "partial-order",
+              label: "Ghi một đơn cho 1 M07 đang còn trong kho.",
+              feedback:
+                "Số lượng 2 hợp lệ, nhưng kho chỉ có 1 M07. Quy tắc ở đây không tự giảm số lượng đặt. Ứng dụng báo không đủ hàng và không ghi đơn mới.",
+            },
+            {
+              id: "stock-reject",
+              label: "Báo không đủ hàng sau khi kiểm tra kho, không ghi đơn.",
+              feedback:
+                "Số lượng 2 hợp lệ nên ứng dụng kiểm tra kho. Vì 1 không đủ cho 2, ứng dụng báo không đủ hàng và bỏ qua bước ghi đơn. Không có đơn mới.",
+            },
+          ],
+        },
+        {
+          id: "fresh-zero-qty",
+          prompt: "Ứng dụng kiểm tra đến bước nào với số lượng đặt này?",
+          context:
+            "Lượt giả lập độc lập, chưa có đơn DH-031. Đơn giá dùng để tính tiền, không có phí hay giảm giá.",
+          records: [
+            {
+              label: "Mã sản phẩm",
+              text: "M07",
+            },
+            {
+              label: "Số lượng đặt",
+              text: "0",
+            },
+            {
+              label: "Số lượng trong kho",
+              text: "3",
+            },
+            {
+              label: "Đơn giá",
+              text: "40.000 đồng",
+            },
+          ],
+          options: [
+            {
+              id: "invalid-before-stock",
+              label: "Báo số lượng không hợp lệ, không kiểm tra kho.",
+              feedback:
+                "Số 0 không phải số nguyên dương. Ứng dụng báo số lượng không hợp lệ ngay ở bước đầu, không kiểm tra kho và không ghi đơn mới.",
+            },
+            {
+              id: "check-stock",
+              label: "Kiểm tra kho rồi báo không đủ hàng.",
+              feedback:
+                "Ứng dụng chưa đến bước kiểm tra kho: số 0 không phải số nguyên dương. Phản hồi là số lượng không hợp lệ, không phải không đủ hàng; không có đơn mới.",
+            },
+            {
+              id: "zero-price",
+              label: "Ghi một đơn DH-031 với tổng bằng 0 đồng.",
+              feedback:
+                "Có thể tính 0 × 40.000, nhưng số 0 không hợp lệ để đặt hàng. Ứng dụng báo số lượng không hợp lệ, không kiểm tra kho và không ghi đơn 0 đồng.",
+            },
+          ],
+        },
+        {
+          id: "fresh-fraction",
+          prompt: "Ứng dụng xử lý số lượng đặt này thế nào?",
+          context:
+            "Lượt giả lập độc lập, chưa có đơn DH-031. Đơn giá dùng để tính tiền, không có phí hay giảm giá.",
+          records: [
+            {
+              label: "Mã sản phẩm",
+              text: "M07",
+            },
+            {
+              label: "Số lượng đặt",
+              text: "1,5",
+            },
+            {
+              label: "Số lượng trong kho",
+              text: "3",
+            },
+            {
+              label: "Đơn giá",
+              text: "40.000 đồng",
+            },
+          ],
+          options: [
+            {
+              id: "price-fraction",
+              label: "Kiểm tra thấy kho đủ và ghi đơn cho 1,5 M07.",
+              feedback:
+                "1,5 nhỏ hơn 3 nhưng không phải số nguyên dương. Ứng dụng báo số lượng không hợp lệ, không kiểm tra kho và không ghi đơn mới.",
+            },
+            {
+              id: "reject-fraction",
+              label: "Báo số lượng không hợp lệ, không kiểm tra kho.",
+              feedback:
+                "1,5 lớn hơn 0 nhưng không phải số nguyên. Ứng dụng dừng ở bước kiểm tra số lượng, không kiểm tra kho và không ghi đơn mới.",
+            },
+            {
+              id: "round-qty",
+              label: "Làm tròn số lượng rồi kiểm tra kho và ghi đơn.",
+              feedback:
+                "Quy tắc của lượt này không làm tròn. 1,5 không phải số nguyên nên ứng dụng báo số lượng không hợp lệ, không kiểm tra kho và không ghi đơn mới.",
+            },
+          ],
+        },
+        {
+          id: "fresh-equal",
+          prompt: "Với hai số lượng đã cho, ứng dụng sẽ xử lý yêu cầu thế nào?",
+          context:
+            "Lượt giả lập độc lập, chưa có đơn DH-031. Đơn giá dùng để tính tiền, không có phí hay giảm giá.",
+          records: [
+            {
+              label: "Mã sản phẩm",
+              text: "M07",
+            },
+            {
+              label: "Số lượng đặt",
+              text: "1",
+            },
+            {
+              label: "Số lượng trong kho",
+              text: "1",
+            },
+            {
+              label: "Đơn giá",
+              text: "40.000 đồng",
+            },
+          ],
+          options: [
+            {
+              id: "require-spare",
+              label: "Báo không đủ hàng vì kho phải còn dư sau khi nhận đơn.",
+              feedback:
+                "Số lượng 1 hợp lệ. Kho có đúng 1 vẫn đủ cho yêu cầu đặt 1; quy tắc không đòi phải còn dư. Ứng dụng ghi một DH-031 cho 1 M07, tổng 40.000 đồng.",
+            },
+            {
+              id: "add-stock-and-qty",
+              label: "Ghi một đơn DH-031 cho 2 M07, tổng 80.000 đồng.",
+              feedback:
+                "Số lượng 1 hợp lệ và kho có 1 là đủ, nhưng lượng tồn không cộng vào lượng đặt. Ứng dụng ghi một DH-031 cho 1 M07, tổng 40.000 đồng.",
+            },
+            {
+              id: "accept-exact",
+              label: "Ghi một đơn DH-031 cho 1 M07, tổng 40.000 đồng.",
+              feedback:
+                "Số lượng 1 hợp lệ; kho có đúng 1 nên vừa đủ. Ứng dụng ghi một DH-031 cho 1 M07 rồi trả tổng 1 × 40.000 = 40.000 đồng.",
+            },
+          ],
+        },
+        {
+          id: "fresh-zero-stock",
+          prompt: "Giá trị nào được xét ở mỗi bước và ứng dụng sẽ phản hồi gì?",
+          context:
+            "Lượt giả lập độc lập, chưa có đơn DH-031. Đơn giá dùng để tính tiền, không có phí hay giảm giá.",
+          records: [
+            {
+              label: "Mã sản phẩm",
+              text: "M07",
+            },
+            {
+              label: "Số lượng đặt",
+              text: "1",
+            },
+            {
+              label: "Số lượng trong kho",
+              text: "0",
+            },
+            {
+              label: "Đơn giá",
+              text: "40.000 đồng",
+            },
+          ],
+          options: [
+            {
+              id: "stock-empty",
+              label: "Kho không đủ, ứng dụng từ chối mà không ghi đơn.",
+              feedback:
+                "Số lượng đặt 1 hợp lệ nên ứng dụng kiểm tra kho. Kho có 0 không đủ cho 1; ứng dụng báo không đủ hàng và không ghi đơn mới.",
+            },
+            {
+              id: "treat-stock-as-qty",
+              label:
+                "Số lượng không hợp lệ, ứng dụng từ chối trước khi kiểm tra kho.",
+              feedback:
+                "Số 0 là lượng tồn, không phải số lượng bạn đặt. Số lượng đặt 1 hợp lệ; ứng dụng kiểm tra kho, báo không đủ hàng và không ghi đơn mới.",
+            },
+            {
+              id: "pending-order",
+              label: "Kho không đủ, ứng dụng ghi một đơn ở trạng thái chờ.",
+              feedback:
+                "Số lượng đặt 1 hợp lệ nhưng kho có 0. Trong ví dụ này, kho không đủ thì ứng dụng báo không đủ hàng, không ghi đơn mới, kể cả đơn chờ.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
 
-> “Xác nhận DH-031 hiển thị 2 sản phẩm, 80.000 đồng; sau làm mới, lịch sử cùng mã hiển thị 1 sản phẩm, 40.000 đồng. Tôi sẽ mở chi tiết DH-031 trong lịch sử để đối chiếu hai giá trị trước khi thử lại.”
+### Đối chiếu các nhánh và trường hợp sát điều kiện
 
-Nếu nơi xem lại báo một trạng thái khác, ghi điều bạn đã thấy và điều còn chưa rõ. Đừng bấm **Đặt** lần nữa chỉ để lấy lại trang xác nhận: với thao tác tạo dữ liệu, lần bấm thứ hai có thể tạo thêm một đối tượng.
+Mỗi cặp số dưới đây là một lượt M07 độc lập, chưa có DH-031. Số lượng đặt phải là số nguyên dương; đơn giá 40.000 đồng, không phí hay giảm giá.
+
+- **Đầu vào không hợp lệ: đặt 0 hoặc 1,5, mỗi lượt kho có 4.** Kiểm tra số lượng không đạt, nên ứng dụng không kiểm tra kho và không ghi đơn. Kết quả là thông báo số lượng không hợp lệ, không có đơn mới.
+- **Số lượng hợp lệ, kho không đủ: đặt 2, kho có 1 hoặc 0.** Số lượng hợp lệ nhưng kiểm tra kho không đạt. Ứng dụng báo không đủ hàng và không ghi đơn mới.
+- **Số lượng bằng lượng tồn: đặt 2, kho có 2.** Số lượng hợp lệ và bằng nhau vẫn đủ hàng. Ứng dụng ghi một đơn DH-031 rồi trả kết quả: 2 M07, 80.000 đồng.
+- **Kho đủ và còn dư: đặt 1, kho có 4.** Số lượng hợp lệ và kho đủ. Ứng dụng ghi một đơn DH-031 rồi trả kết quả: 1 M07, 40.000 đồng.
+
+<span id="ca-đối-chiếu-hai-màn-hình-cho-cùng-mã-đơn" aria-hidden="true" />
+
+## Đối chiếu cùng một đơn hàng trên hai màn hình
+
+Khi hai màn hình cho kết quả khác nhau, một ghi chú hữu ích cho đồng đội có mã đối tượng, thời điểm và giá trị quan sát trên từng màn hình. Ghi điều chưa rõ thay vì đoán nguyên nhân. Khi chưa biết thao tác tạo đã có hiệu lực chưa, ưu tiên đọc lại dữ liệu đã có theo cùng mã; làm lại thao tác tạo có thể sinh thêm một đối tượng.
+
+Đây là một ca quan sát giả lập riêng, không phải kết quả của sáu lượt dự đoán. Kỳ vọng của ca này là khi xem lại cùng mã đơn trong cùng môi trường thử, số lượng vẫn là 2 M07 và tổng tiền vẫn là 80.000 đồng. Hai thẻ ghi lại những gì xuất hiện trên từng màn hình. Chỉ từ hai màn hình này, chưa thể biết những giá trị nào đã thực sự được lưu.
+
+<Figure caption="Dùng mã đơn và thời điểm để nối hai quan sát trong cùng môi trường thử.">
+  <ConceptGrid>
+    <ConceptCard title="Xác nhận">
+      <p>
+        Thời điểm: <strong>10:15</strong>
+      </p>
+      <p>Mã đơn: DH-031</p>
+      <p>
+        Số lượng: <strong>2 M07</strong>
+      </p>
+      <p>
+        Tổng tiền: <strong>80.000 đồng</strong>
+      </p>
+    </ConceptCard>
+    <ConceptCard title="Lịch sử sau làm mới">
+      <p>
+        Thời điểm: <strong>10:16</strong>
+      </p>
+      <p>Mã đơn: DH-031</p>
+      <p>
+        Số lượng: <strong>1 M07</strong>
+      </p>
+      <p>
+        Tổng tiền: <strong>40.000 đồng</strong>
+      </p>
+    </ConceptCard>
+  </ConceptGrid>
+</Figure>
+
+<span id="thử-viết-một-ghi-chú-để-đồng-đội-kiểm-tra-tiếp" aria-hidden="true" />
+
+### Thử viết ghi chú để đồng đội kiểm tra tiếp
+
+Dựa vào hai màn hình, viết hai câu: câu đầu ghi sai lệch với mã đơn và các giá trị bạn thấy; câu sau nêu một bước kiểm tra tiếp mà không tạo thêm đơn. Bạn có thể viết ra giấy hoặc tự nhẩm trước khi mở mẫu để đối chiếu. Bài tập không gửi dữ liệu và không tính điểm.
+
+<details>
+  <summary>Đối chiếu với mẫu ghi</summary>
+  <p>
+    “Xác nhận DH-031 hiển thị 2 sản phẩm, 80.000 đồng; sau làm mới, lịch sử cùng
+    mã hiển thị 1 sản phẩm, 40.000 đồng. Tôi sẽ mở chi tiết DH-031 trong lịch sử
+    để đối chiếu hai giá trị trước khi thử lại.”
+  </p>
+</details>
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Một thao tác có thể làm nhiều việc; luồng của ví dụ không phải quy tắc cho mọi hệ thống.
-- So kết quả cùng đối tượng qua các màn hình, dùng mã và thời gian để liên kết bằng chứng.
-- Khi chưa biết dữ liệu đã được ghi nhận hay chưa, kiểm tra trạng thái trước khi lặp thao tác tạo.
+- Số lượng hợp lệ chưa có nghĩa là kho đủ hàng. Điều kiện không đạt cho biết ứng dụng dừng ở đâu, kể cả khi vẫn có phản hồi.
+- Xác nhận và dữ liệu xem lại là hai quan sát khác nhau. Cùng mã đơn và mốc thời gian giúp nối chúng khi ghi nhận sai lệch.
+- Khi chưa rõ thao tác tạo đã có hiệu lực chưa, đọc lại dữ liệu đã có an toàn hơn lặp thao tác tạo.
 
 </LearningBlock>

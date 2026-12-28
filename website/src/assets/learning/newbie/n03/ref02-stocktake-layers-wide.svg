@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="270" viewBox="0 0 704 270" xml:lang="vi" lang="vi">
+  <title>Từ thao tác quét mã đến camera</title>
+  <desc>Trong ví dụ kiểm kê, bạn chọn quét mã; ứng dụng yêu cầu dùng camera; hệ điều hành áp dụng quyền và điều phối thiết bị. Mũi tên chỉ hướng hành động và yêu cầu.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 8.5 5 1 9Z" fill="#526377"/>
+    </marker>
+  </defs>
+  <style>
+    .board{fill:#f8fafc}
+    .node{fill:#f1f5f9;stroke:#526377;stroke-width:1.6}
+    .focus{fill:#fbf4f0;stroke:#9a3412}
+    .edge{fill:none;stroke:#526377;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    text{font-family:"Be Vietnam Pro","DejaVu Sans",Arial,sans-serif;text-anchor:middle;fill:#1e293b}
+    .head{font-size:23px;font-weight:700}
+    .copy{font-size:21px}
+    .label{font-size:21px;fill:#475569}
+    .warm{fill:#7c2d12}
+  </style>
+  <rect class="board" x="0" y="0" width="704" height="270" rx="12"/>
+  <path class="edge" d="M72 108V88Q72 80 80 80H139Q147 80 147 88V107" marker-end="url(#arrow)"/>
+  <path class="edge" d="M281 108V88Q281 80 289 80H355Q363 80 363 88V107" marker-end="url(#arrow)"/>
+  <path class="edge" d="M482 108V88Q482 80 490 80H568Q576 80 576 88V107" marker-end="url(#arrow)"/>
+  <rect class="node" x="10" y="108" width="76" height="143" rx="12"/>
+  <rect class="node focus" x="104" y="108" width="193" height="143" rx="12"/>
+  <rect class="node" x="316" y="108" width="194" height="143" rx="12"/>
+  <rect class="node" x="529" y="108" width="165" height="143" rx="12"/>
+  <text id="r02w-scan1" class="label" x="109.5" y="36">Chọn</text>
+  <text id="r02w-scan2" class="label" x="109.5" y="60">quét mã</text>
+  <text id="r02w-req1" class="label" x="322" y="36">Yêu cầu</text>
+  <text id="r02w-req2" class="label" x="322" y="60">dùng camera</text>
+  <text id="r02w-coord1" class="label" x="529" y="36">Điều phối</text>
+  <text id="r02w-coord2" class="label" x="529" y="60">thiết bị</text>
+  <text id="r02w-you" class="head" x="48" y="185">Bạn</text>
+  <text id="r02w-app1" class="head warm" x="200.5" y="138">Phần mềm</text>
+  <text id="r02w-app2" class="head warm" x="200.5" y="163">ứng dụng</text>
+  <text id="r02w-app3" class="copy" x="200.5" y="191">Kiểm kê</text>
+  <text id="r02w-app4" class="copy" x="200.5" y="215">Mua hàng</text>
+  <text id="r02w-app5" class="copy" x="200.5" y="239">Soạn văn bản</text>
+  <text id="r02w-os1" class="head" x="413" y="143">Phần mềm</text>
+  <text id="r02w-os2" class="head" x="413" y="169">hệ thống</text>
+  <text id="r02w-os3" class="copy" x="413" y="205">Hệ điều hành:</text>
+  <text id="r02w-os4" class="copy" x="413" y="232">quyền và thiết bị</text>
+  <text id="r02w-hw1" class="head" x="611.5" y="143">Phần cứng</text>
+  <text id="r02w-hw2" class="copy" x="611.5" y="180">Camera</text>
+  <text id="r02w-hw3" class="copy" x="611.5" y="205">CPU (bộ xử lý)</text>
+  <text id="r02w-hw4" class="copy" x="611.5" y="232">Lưu trữ</text>
+</svg>

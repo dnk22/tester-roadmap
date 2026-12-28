@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="558" viewBox="0 0 624 558" role="img" aria-labelledby="graphic-title graphic-desc" lang="vi">
+  <title id="graphic-title">Luồng đặt hàng M07 trong ví dụ</title>
+  <desc id="graphic-desc">Luồng đặt 2 M07: số lượng không hợp lệ thì ứng dụng báo lỗi, không kiểm tra kho hay ghi đơn. Nếu số lượng hợp lệ nhưng kho không đủ, ứng dụng báo thiếu hàng và không ghi đơn. Khi kho đủ, ứng dụng ghi một DH-031 cho 2 M07, tổng 80.000 đồng. Người kiểm thử làm mới lịch sử để đối chiếu cùng mã, ngoài luồng của ứng dụng.</desc>
+  <defs>
+    <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l8 4-8 4" fill="none" stroke="#526577" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="stop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l8 4-8 4" fill="none" stroke="#923931" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="622" height="556" rx="12" fill="#f8fafc" stroke="#bccbda" stroke-width="1"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text id="application-lane" x="18" y="33" fill="#162335" font-size="21" font-weight="700" text-anchor="start">Luồng trong ứng dụng</text>
+    <path id="flow-input-valid" d="M249 88H372" fill="none" stroke="#526577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow-arrow)"/>
+    <path id="flow-valid-stock" d="M490 126V188" fill="none" stroke="#526577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow-arrow)"/>
+    <path id="flow-invalid-terminal" d="M490 172H250" fill="none" stroke="#923931" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#stop-arrow)"/>
+    <path id="flow-stock-write" d="M490 258V368" fill="none" stroke="#526577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow-arrow)"/>
+    <path id="flow-short-terminal" d="M490 306H250" fill="none" stroke="#923931" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#stop-arrow)"/>
+    <path id="flow-write-output" d="M374 403H251" fill="none" stroke="#526577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow-arrow)"/>
+    <text id="valid-branch-label" x="505" y="168" fill="#526577" font-size="18.7" font-weight="700" text-anchor="start">Hợp lệ</text>
+    <text id="invalid-branch-label" x="326" y="157" fill="#923931" font-size="18.7" font-weight="700" text-anchor="middle">Không hợp lệ</text>
+    <text id="enough-branch-label" x="505" y="331" fill="#526577" font-size="18.7" font-weight="700" text-anchor="start">Đủ hàng</text>
+    <text id="short-branch-label" x="311" y="294" fill="#923931" font-size="18.7" font-weight="700" text-anchor="middle">Không đủ</text>
+    <g id="input">
+      <rect id="input-frame" x="18" y="50" width="231" height="76" rx="10" fill="#ffffff" stroke="#5e7487" stroke-width="1.5"/>
+      <text id="input-label-1" x="133.5" y="73" fill="#162335" font-size="20.5" font-weight="700" text-anchor="middle">Đầu vào</text>
+      <text id="input-label-2" x="133.5" y="96" fill="#162335" font-size="18.7" font-weight="400" text-anchor="middle">Nhận mã M07,</text>
+      <text id="input-label-3" x="133.5" y="117" fill="#162335" font-size="18.7" font-weight="400" text-anchor="middle">số lượng 2</text>
+    </g>
+    <g id="valid">
+      <rect id="valid-frame" x="374" y="50" width="232" height="76" rx="10" fill="#e8f2fb" stroke="#20527c" stroke-width="1.5"/>
+      <text id="valid-label-1" x="490" y="73" fill="#162335" font-size="20.5" font-weight="700" text-anchor="middle">Kiểm tra số lượng</text>
+      <text id="valid-label-2" x="490" y="96" fill="#162335" font-size="18.7" font-weight="400" text-anchor="middle">Số lượng là số</text>
+      <text id="valid-label-3" x="490" y="117" fill="#162335" font-size="18.7" font-weight="400" text-anchor="middle">nguyên dương?</text>
+    </g>
+    <g id="invalid">
+      <rect id="invalid-frame" x="18" y="145" width="230" height="80" rx="10" fill="#fbecea" stroke="#923931" stroke-width="1.5"/>
+      <text id="invalid-label-1" x="133" y="169" fill="#923931" font-size="20.5" font-weight="700" text-anchor="middle">Phản hồi từ chối</text>
+      <text id="invalid-label-2" x="133" y="192" fill="#162335" font-size="18.7" font-weight="400" text-anchor="middle">Số lượng không hợp lệ</text>
+      <text id="invalid-label-3" x="133" y="215" fill="#162335" font-size="18.7" font-weight="700" text-anchor="middle">Không tạo đơn mới</text>
+    </g>
+    <g id="stock">
+      <rect id="stock-frame" x="374" y="190" width="232" height="68" rx="10" fill="#e8f2fb" stroke="#20527c" stroke-width="1.5"/>
+      <text id="stock-label-1" x="490" y="218" fill="#162335" font-size="20.5" font-weight="700" text-anchor="middle">Kiểm tra kho</text>
+      <text id="stock-label-2" x="490" y="243" fill="#162335" font-size="18.7" font-weight="400" text-anchor="middle">Kho còn đủ hàng?</text>
+    </g>
+    <g id="short">
+      <rect id="short-frame" x="18" y="268" width="230" height="80" rx="10" fill="#fbecea" stroke="#923931" stroke-width="1.5"/>
+      <text id="short-label-1" x="133" y="292" fill="#923931" font-size="20.5" font-weight="700" text-anchor="middle">Phản hồi từ chối</text>
+      <text id="short-label-2" x="133" y="315" fill="#162335" font-size="18.7" font-weight="400" text-anchor="middle">Kho không đủ hàng</text>
+      <text id="short-label-3" x="133" y="338" fill="#162335" font-size="18.7" font-weight="700" text-anchor="middle">Không tạo đơn mới</text>
+    </g>
+    <g id="write">
+      <rect id="write-frame" x="374" y="370" width="232" height="68" rx="10" fill="#e6f4ef" stroke="#0f665f" stroke-width="1.5"/>
+      <text id="write-label-1" x="490" y="398" fill="#162335" font-size="20.5" font-weight="700" text-anchor="middle">Ghi dữ liệu</text>
+      <text id="write-label-2" x="490" y="423" fill="#162335" font-size="18.7" font-weight="400" text-anchor="middle">Ghi một đơn DH-031</text>
+    </g>
+    <g id="output">
+      <rect id="output-frame" x="18" y="370" width="231" height="68" rx="10" fill="#ffffff" stroke="#5e7487" stroke-width="1.5"/>
+      <text id="output-label-1" x="133.5" y="398" fill="#162335" font-size="20.5" font-weight="700" text-anchor="middle">Phản hồi</text>
+      <text id="output-label-2" x="133.5" y="423" fill="#162335" font-size="18.7" font-weight="400" text-anchor="middle">2 M07, 80.000 đồng</text>
+    </g>
+    <g id="tester">
+      <rect id="tester-frame" x="18" y="468" width="588" height="72" rx="10" fill="#f0f3f9" stroke="#596b81" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text id="tester-label-1" x="312" y="496" fill="#162335" font-size="20.5" font-weight="700" text-anchor="middle">Người kiểm thử</text>
+      <text id="tester-label-2" x="312" y="523" fill="#162335" font-size="18.7" font-weight="400" text-anchor="middle">Làm mới lịch sử, đối chiếu cùng mã DH-031</text>
+    </g>
+  </g>
+</svg>
