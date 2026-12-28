@@ -294,12 +294,16 @@ Bạn đang đọc một phiếu giao kiểm tra đơn hàng ở `sit.shop.examp
 
 **Tra tên và xác định nơi nhận trong mô hình**
 
+<div class="lc-table-scroll" role="region" aria-label="Tra tên và xác định nơi nhận trong mô hình, có thể cuộn ngang" tabIndex="0">
+
 | Tên nhập           | Địa chỉ hoặc nơi ứng dụng tìm đến                            | Nơi nhận theo số cổng                                                                                                                          |
 | ------------------ | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sit.shop.example` | `192.0.2.24` trên cả hai thiết bị.                           | `8443`: dịch vụ SIT được giao. `8444`: dịch vụ hướng dẫn. `3000`: không có dịch vụ nhận.                                                       |
 | `uat.shop.example` | `192.0.2.25` trên cả hai thiết bị, chỉ là địa chỉ minh họa.  | `8443`: dịch vụ UAT, không phải nơi được giao. Hai cổng còn lại không có dịch vụ nhận.                                                         |
 | `localhost`        | Chính máy tính hoặc điện thoại đang kết nối.                 | Chỉ máy tính có ứng dụng mẫu ở `3000`. Điện thoại không có ứng dụng mẫu ở `3000`; `8443` và `8444` không có dịch vụ nhận trên cả hai thiết bị. |
 | `unknown.example`  | Không có kết quả tra tên trong mô hình trên cả hai thiết bị. | Dừng trước khi tìm tới nơi nhận, với cả ba cổng.                                                                                               |
+
+</div>
 
 Khi giữ nguyên máy tính và cổng `8443` mà đổi tên từ SIT sang UAT, cả hai tên đều tìm được địa chỉ, nhưng UAT không phải môi trường được giao. Với cùng tên SIT, đổi `8443` sang `8444` thì địa chỉ IP vẫn giữ nguyên, còn nơi nhận chuyển sang dịch vụ hướng dẫn.
 
