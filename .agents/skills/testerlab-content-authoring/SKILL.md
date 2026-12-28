@@ -28,4 +28,14 @@ Intake pins complete lesson briefs and applicable policy. CP-01 verifies availab
 | Screenshot without context | Annotate exact input, action and observed result |
 | Reveal repeating prose | Predict a result, reveal evidence and reasoning |
 
-Cut duplication, not depth. CP-04 edits language/meaning after drafting; independent EDU-02/10 reviewers locate material ambiguous wording, term/gloss gaps and learner impact in actual text/feedback/standalone Summary, verify correction and AR-08 checks integrated consistency. Material comprehension obstruction fails existing gate; no separate score or workflow. Check desktop layout/mobile readability; density and repetition trigger review, not quotas. Expert reviews use pinned criteria, actual non-author evidence; no blind context or repeated baseline lock. CP-08: AR-06 freezes probes/key before learner dispatch, verifies render support and facts independently. Mít launches Fresh-context Learner (`fork_turns=none`) with render/probes only; AR-06 compares. Strict isolation suspended; for the new-policy pilot apply OPT-03 sanitized bundle under the Verification Loop, preserve exact artifact IDs and report actual access/contamination limits. Use OPT-01 risk checkpoint packaging only as approved; CP-08/09 remain independent. Missing expert evidence/material gaps block.
+### Vietnamese Voice & Readability
+
+Quick application of [LANG-01/03/04/06](../../../docs/content-production/shared-authoring-standards.md#learner-facing-voice-and-meaning) and [PED-04](../../../docs/content-production/lesson/instructional-design.md):
+
+- Concise but coherent; don't fragment connected ideas to satisfy a count.
+- Keep professional terms; use one clear adjacent gloss with abbreviation if needed, and canonical Vocabulary case.
+- Name actors, actions and concrete examples; avoid literal translation and match voice to purpose.
+- Place necessary qualifications beside the relevant evidence; avoid repeated generic warnings while keeping independent context.
+- Takeaways reinforce memorable knowledge, not a routine list of commands.
+
+Cut duplication, not depth. CP-04 edits language/meaning after drafting; independent EDU-02/06/10 reviewers locate material ambiguous wording, term/gloss gaps and learner impact in actual text/feedback/standalone Summary, verify correction and AR-08 checks integrated consistency. Material comprehension obstruction fails existing gate; no separate score or workflow. Check desktop layout/mobile readability; density and repetition trigger review, not quotas. Expert reviews use pinned criteria, actual non-author evidence; no blind context or repeated baseline lock. CP-08: AR-06 freezes probes/key before learner dispatch, verifies render support and facts independently. Mít launches Fresh-context Learner (`fork_turns=none`) with render/probes only; AR-06 compares. Strict isolation suspended; for the new-policy pilot apply OPT-03 sanitized bundle under the Verification Loop, preserve exact artifact IDs and report actual access/contamination limits. Use OPT-01 risk checkpoint packaging only as approved; CP-08/09 remain independent. Missing expert evidence/material gaps block.
