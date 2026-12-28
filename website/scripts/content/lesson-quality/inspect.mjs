@@ -1,4 +1,4 @@
-import { parse, serializeOuter } from "parse5";
+import { html as parse5Html, parse, serializeOuter } from "parse5";
 import { sha256 } from "./scope.mjs";
 import {
   admittedPathIdentity,
@@ -76,6 +76,119 @@ function find(node, predicate) {
   );
 }
 const elements = (node, tag) => find(node, (child) => child.tagName === tag);
+
+function possibleFormOwner(button, formLocations) {
+  const start = button.sourceCodeLocation?.startTag?.startOffset;
+  if (!Number.isInteger(start)) return true;
+  // DOM ancestry alone cannot establish a native button's form owner.
+  // Malformed table/form markup can leave the parser's form pointer active
+  // after the form element has left the stack. Only exclude a preceding
+  // form from consideration if the parser records its explicit closing tag.
+  return formLocations.some((location) => {
+    const formStart = location?.startTag?.startOffset;
+    const formEnd = location?.endTag?.endOffset;
+    return (
+      !Number.isInteger(formStart) ||
+      (formStart < start && (!Number.isInteger(formEnd) || formEnd > start))
+    );
+  });
+}
+
+function expressiveCodeCopy(button, formLocations) {
+  const attributes = attrs(button);
+  const { title, "data-copied": copied, "data-code": payload } = attributes;
+  // This is rendering chrome, not a learner action. Match the emitted button
+  // and its own code frame, rather than trusting a class or label on its own.
+  // Terminal frames can transform their payload; they are not admitted here.
+  if (
+    title !== "Copy to clipboard" ||
+    copied !== "Copied!" ||
+    !payload?.trim() ||
+    Object.keys(attributes).length !== 3 ||
+    possibleFormOwner(button, formLocations)
+  )
+    return false;
+  const hasInlineHandler = (node) =>
+    node.attrs?.some(({ name }) => /^on[a-z]/u.test(name));
+  // The emitted button has no type. It must not also submit a form, inherit
+  // disabled state, navigate a link or run an authored inline handler.
+  // An explicit form attribute is already rejected by the exact attribute set.
+  for (let owner = button.parentNode; owner; owner = owner.parentNode) {
+    if (
+      owner.tagName === "form" ||
+      (owner.tagName === "fieldset" && "disabled" in attrs(owner)) ||
+      (["a", "area"].includes(owner.tagName) && "href" in attrs(owner)) ||
+      hasInlineHandler(owner)
+    )
+      return false;
+  }
+  const significant = (node) =>
+    children(node).filter(
+      (child) =>
+        child.nodeName !== "#comment" &&
+        !(child.nodeName === "#text" && !child.value.trim()),
+    );
+  const is = (node, tag, name) =>
+    node?.tagName === tag && (!name || hasClass(node, name));
+  const emptyDiv = (node) => is(node, "div") && !significant(node).length;
+  const copy = button.parentNode;
+  const frame = copy?.parentNode;
+  if (
+    !is(copy, "div", "copy") ||
+    !is(frame, "figure", "frame") ||
+    !hasClass(frame, "not-content") ||
+    hasClass(frame, "is-terminal") ||
+    !is(frame.parentNode, "div", "expressive-code")
+  )
+    return false;
+  const [header, pre, holder, ...extraFrame] = significant(frame);
+  const [status, control, ...extraCopy] = significant(copy);
+  const [icon, ...extraButton] = significant(button);
+  if (
+    !is(header, "figcaption", "header") ||
+    !is(pre, "pre") ||
+    skip(pre) ||
+    !attrs(pre)["data-language"] ||
+    holder !== copy ||
+    extraFrame.length ||
+    !emptyDiv(status) ||
+    skip(status) ||
+    attrs(status)["aria-live"] !== "polite" ||
+    control !== button ||
+    extraCopy.length ||
+    !emptyDiv(icon) ||
+    skip(icon) ||
+    hasInlineHandler(icon) ||
+    extraButton.length
+  )
+    return false;
+  const [code, ...extraPre] = significant(pre);
+  if (!is(code, "code") || skip(code) || extraPre.length) return false;
+
+  function codeText(node) {
+    if (node.nodeName === "#text") return node.value;
+    if (!is(node, "span") || skip(node)) return null;
+    const parts = children(node).map(codeText);
+    return parts.includes(null) ? null : parts.join("");
+  }
+
+  const lines = [];
+  for (const line of significant(code)) {
+    if (!is(line, "div", "ec-line") || skip(line)) return false;
+    const [content, ...extraLine] = significant(line);
+    if (!is(content, "div", "code") || skip(content) || extraLine.length)
+      return false;
+    const parts = children(content).map(codeText);
+    if (parts.includes(null)) return false;
+    // Expressive Code renders an empty source line as a lone LF.
+    const text = parts.join("");
+    lines.push(text === "\n" ? "" : text);
+  }
+  const displayed = lines.join("\n");
+  return Boolean(
+    displayed.trim() && displayed.replace(/\n/gu, "\x7f") === payload,
+  );
+}
 
 function meaningfulTable(node) {
   const rows = elements(node, "tr").map((row) =>
@@ -431,7 +544,7 @@ function locateSource(lesson, text, section) {
 }
 
 export function inspectLesson(html, lesson, route) {
-  const doc = parse(html);
+  const doc = parse(html, { sourceCodeLocationInfo: true });
   const [body, ...duplicates] = find(
     doc,
     (node) =>
@@ -448,6 +561,11 @@ export function inspectLesson(html, lesson, route) {
       ...(predicate(child) ? [child] : []),
       ...all(child, predicate),
     ]);
+  const formLocations = all(
+    doc,
+    (node) =>
+      node.tagName === "form" && node.namespaceURI === parse5Html.NS.HTML,
+  ).map((node) => node.sourceCodeLocation);
   const issues = [];
   const allIslands = all(body, (child) =>
     hasClass(child, "learning-interactive"),
@@ -636,7 +754,10 @@ export function inspectLesson(html, lesson, route) {
         .filter((item) => item.tagName !== "#text")
         .forEach((child) => visit(child, revealBy));
     } else {
-      if (tag === "button" || ["input", "select", "textarea"].includes(tag))
+      if (
+        (tag === "button" && !expressiveCodeCopy(node, formLocations)) ||
+        ["input", "select", "textarea"].includes(tag)
+      )
         issues.push(
           `Unsupported standalone control in ${section.anchor || section.title}; use native disclosure or a verified shared interaction.`,
         );

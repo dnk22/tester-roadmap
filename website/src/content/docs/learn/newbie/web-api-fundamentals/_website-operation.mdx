@@ -32,61 +32,123 @@ references:
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
 import catalogRenderFlowUrl from "../../../../../assets/learning/newbie/n04/catalog-render-flow.svg?url";
+import catalogRenderFlowNarrowUrl from "../../../../../assets/learning/newbie/n04/catalog-render-flow-narrow.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
-- Tách các phần của URL và phân biệt query với fragment.
+- Tách các phần của địa chỉ web và phân biệt thông tin truy vấn với phần định vị.
 - Giải thích trình duyệt dùng HTML, CSS và JavaScript vào việc gì.
-- Phân biệt điều hướng cả trang với cập nhật một vùng nội dung.
+- Phân biệt mở tài liệu khác với cập nhật một vùng nội dung.
 
 </LearningBlock>
 
-Một trang danh mục đã hiện tiêu đề, nhưng ảnh không thấy và bộ lọc không đổi kết quả. Trang có thể đã mở được mà những phần còn lại chưa hoạt động. Ta cần tách **tài liệu của trang**, **các tài nguyên đi kèm** và **dữ liệu tải thêm**.
+Bạn mở danh mục, thấy tiêu đề nhưng ảnh vẫn trống. Khi đổi bộ lọc, danh sách cũng không đổi. Để mô tả đúng chỗ có vấn đề, hãy lần theo hai việc: trình duyệt hỏi đúng trang nào và trang đó cần thêm gì để hiện đầy đủ.
 
-## Đọc địa chỉ trước khi đọc lỗi
+<span id="đọc-địa-chỉ-trước-khi-đọc-lỗi" aria-hidden="true" />
 
-Địa chỉ minh họa, không cần truy cập: `https://shop.example:8443/catalog?sort=price#results`.
+## Trình duyệt đọc gì từ địa chỉ?
 
-| Phần                    | Giá trị trong ví dụ | Cho biết điều gì?                                                         |
-| ----------------------- | ------------------- | ------------------------------------------------------------------------- |
-| Giao thức (scheme)      | `https`             | Cách truy cập tài nguyên; ở đây là HTTP qua kết nối được bảo vệ.          |
-| Tên máy chủ (host)      | `shop.example`      | Tên mà trình duyệt dùng để xác định nơi liên lạc.                         |
-| Cổng (port)             | `8443`              | Cổng dịch vụ cần kết nối. Nếu bỏ qua, HTTPS thường mặc định 443.          |
-| Đường dẫn (path)        | `/catalog`          | Tài nguyên đích trong ví dụ là trang danh mục.                            |
-| Chuỗi truy vấn (query)  | `sort=price`        | Thông tin kèm địa chỉ. Máy chủ hoặc ứng dụng hiểu giá trị theo thiết kế.  |
-| Phần định vị (fragment) | `results`           | Phần sau dấu `#` do trình duyệt xử lý; không được gửi trong yêu cầu HTTP. |
+Đây là một **URL** (địa chỉ tài nguyên trên web) giả lập:
 
-Nếu đổi `#results` thành một fragment khác, trình duyệt có thể chỉ đổi vị trí đang đọc. Đổi `sort=price` có thể thay đổi dữ liệu sắp xếp nếu ứng dụng hỗ trợ. Đừng gộp hai phần sau đường dẫn thành cùng một tham số.
+<code>
+  {"https://shop.example:8443"}
+  <wbr />
+  {"/catalog?sort=price#results"}
+</code>
 
-## Từ tài liệu đến phần nhìn thấy
+- `https` là **scheme** (cách truy cập tài nguyên), theo sau là `://`. Ví dụ dùng **HTTPS** (cách trao đổi thông tin web qua kết nối được bảo vệ).
+- `shop.example` là **host** (tên máy chủ để trình duyệt xác định nơi liên lạc).
+- `:8443` ghi **port** (cổng của dịch vụ). Dấu `:` ngăn tên máy chủ với số cổng `8443`; nếu không ghi cổng thì HTTPS mặc định dùng `443`.
+- `/catalog` là **path** (đường dẫn tới tài nguyên). Dấu `/` là một phần của đường dẫn tới danh mục.
+- `sort=price` là **query** (phần tham số truy vấn trong URL), đứng sau dấu `?`. Nếu hỗ trợ, ứng dụng có thể dùng `sort=price` để sắp xếp theo giá.
+- `#results` mở **fragment** (phần định vị do trình duyệt xử lý) bằng dấu `#`. Đổi phần `results` có thể chỉ đưa bạn tới vị trí khác trong cùng tài liệu.
 
-Trong một lượt mở trang điển hình, **trình duyệt** gửi yêu cầu lấy tài nguyên tới **máy chủ web**, rồi đọc phản hồi và dựng trang. **HTML** mô tả cấu trúc và nội dung; **CSS** quy định trình bày như bố cục và màu; **JavaScript** có thể xử lý tương tác và lấy dữ liệu thêm. Ảnh, CSS hoặc JavaScript có thể cần các yêu cầu riêng, không nhất thiết từ cùng máy chủ.
+Trong yêu cầu **HTTP** (giao thức trao đổi thông tin trên web) của ví dụ này, đường dẫn và tham số gửi lên máy chủ là `/catalog?sort=price`. Trình duyệt không gửi fragment.
+
+<span id="từ-tài-liệu-đến-phần-nhìn-thấy" aria-hidden="true" />
+
+## Một trang hiện ra từ nhiều phần
+
+Trình duyệt gửi yêu cầu tới máy chủ web, nơi cung cấp tài liệu hoặc tài nguyên được hỏi. Với danh mục này, trình duyệt có thể dùng lại kết nối. Nếu cần kết nối mới, nó dùng địa chỉ đã biết hoặc dùng **DNS** (hệ thống tra cứu thông tin theo tên miền) để tìm địa chỉ cho `shop.example` rồi kết nối tới cổng `8443`.
 
 ### Theo dấu một lượt mở danh mục
 
-<Figure
-  image={{
-    src: catalogRenderFlowUrl,
-    width: 640,
-    height: 588,
-    alt: "Trình duyệt đọc URL, dùng lại hoặc mở kết nối khi cần, nhận HTML để dựng khung rồi thêm tài nguyên hoặc dữ liệu khi có. Sắp xếp có thể cập nhật một vùng mà không mở tài liệu mới.",
-  }}
-  caption="Sơ đồ dùng cho danh mục giả lập; tách lúc có khung trang khỏi lúc có đủ dữ liệu hoặc ảnh."
-/>
+**HTML** (mô tả nội dung và cấu trúc trang) cho trình duyệt phần khung. **CSS** (quy tắc trình bày) quyết định bố cục và màu sắc, còn **JavaScript** (mã có thể chạy trong trình duyệt) có thể xử lý thao tác và lấy thêm dữ liệu. Ảnh, dữ liệu hoặc tệp CSS và JavaScript có thể nằm riêng, nên trình duyệt không nhất thiết nhận tất cả cùng với HTML.
 
-Trong ví dụ, nếu cần kết nối mới thì dùng địa chỉ đã biết hoặc phân giải shop.example bằng DNS rồi nối tới cổng 8443. Trình duyệt yêu cầu `/catalog?sort=price`; `#results` ở lại phía trình duyệt. HTML dựng khung, còn ảnh hoặc dữ liệu có thể tới sau hoặc không tải được.
+<Figure caption="Danh mục giả lập. Các nhánh cho thấy từng phần góp gì vào trang, không ấn định thứ tự tải.">
+  <picture>
+    <source
+      media="screen and (max-width: 671px), screen and (min-width: 1024px) and (max-width: 1279px)"
+      srcSet={catalogRenderFlowNarrowUrl}
+      width={288}
+      height={546}
+    />
+    <img
+      src={catalogRenderFlowUrl}
+      width={640}
+      height={588}
+      alt="Trình duyệt đọc địa chỉ, dùng lại hoặc mở kết nối khi cần, rồi nhận HTML của danh mục. CSS trình bày, JavaScript xử lý tương tác hoặc lấy dữ liệu; ảnh và dữ liệu có thể tải riêng. Danh mục có thể hiện dù chưa có đủ các phần này."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Bấm liên kết sang chi tiết có thể mở tài liệu khác. Bấm **Sắp xếp** có thể chỉ đổi danh sách trên tài liệu đang mở, dùng dữ liệu có sẵn hoặc lấy thêm. URL đổi không tự chứng minh cả trang tải lại, và thứ tự các tài nguyên hoàn tất không nhất thiết giống sơ đồ.
+Một số yêu cầu có thể chạy đồng thời, dùng bản đã lưu hoặc đến từ máy chủ khác. Vì vậy, việc thấy tiêu đề không có nghĩa ảnh đã tải xong hay bộ lọc đã sẵn sàng.
 
-## Tách phần đã mở khỏi phần còn thiếu
+### Mở tài liệu khác hay chỉ đổi danh sách?
 
-Trong môi trường thử được cấp, ghi địa chỉ và thao tác đến lỗi. Ví dụ: “Ở `/catalog?sort=price`, danh mục hiển thị; ba vị trí ảnh vẫn trống sau khi dữ liệu đã hiện.” Nếu bấm đổi bộ lọc, ghi thêm vùng nào đổi, vùng nào giữ nguyên và kết quả mong đợi. Đây là quan sát cụ thể hơn “website không chạy”, nhưng chưa chứng minh lỗi CSS, JavaScript hay máy chủ.
+Cả hai ví dụ đều bắt đầu ở danh mục. Sự khác biệt nằm ở phần trình duyệt thay thế:
+
+<ConceptGrid>
+  <ConceptCard title="Mở chi tiết M07">
+
+Trước: tài liệu danh mục
+
+> Danh sách: M07 ở đầu.
+
+Sau: tài liệu chi tiết M07
+
+> Thông tin: chỉ xem sản phẩm M07.
+
+  </ConceptCard>
+  <ConceptCard title="Bấm Sắp xếp">
+
+Vẫn cùng tài liệu danh mục:
+
+> Trước: M07 ở đầu danh sách.
+>
+> Sau: M07 xuống vị trí thứ hai.
+
+Trong ví dụ này, chỉ vùng danh sách đổi.
+
+  </ConceptCard>
+</ConceptGrid>
+
+Khi sắp xếp, trang có thể dùng dữ liệu sẵn có hoặc lấy thêm mà không mở tài liệu mới. Ngược lại, mở tài liệu khác không có nghĩa mọi phần bạn nhìn thấy đều phải đổi: hai trang có thể có cùng thanh đầu trang.
+
+Bạn bấm Sắp xếp, thứ tự đổi, tiêu đề vẫn giữ nguyên và địa chỉ có thêm `?sort=price`. Bạn sẽ ghi lại điều gì? Chừng đó đã đủ để nói trình duyệt tải tài liệu mới chưa?
+
+<details>
+  <summary>Xem cách đối chiếu</summary>
+
+Hãy ghi danh sách đã đổi thứ tự, tiêu đề không đổi và địa chỉ có thêm `?sort=price`. Chưa đủ căn cứ để nói trình duyệt đã tải tài liệu mới, vì cách cập nhật riêng danh sách cũng cho kết quả mà bạn vừa thấy.
+
+</details>
+
+<span id="tách-phần-đã-mở-khỏi-phần-còn-thiếu" aria-hidden="true" />
+
+## Ghi rõ phần chưa đúng
+
+Trong môi trường thử được cấp, bạn có thể ghi: “Ở `/catalog?sort=price`, danh mục hiển thị; ba vị trí ảnh vẫn trống sau khi dữ liệu đã hiện.” Nếu bộ lọc không làm danh sách thay đổi như mong đợi, hãy ghi tên bộ lọc, thao tác và kết quả bạn chờ thấy. Ghi như vậy giúp người khác kiểm tra đúng chỗ mà chưa vội quy lỗi cho CSS, JavaScript hay máy chủ.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Path, query và fragment có vai trò khác nhau; fragment không đi trong yêu cầu HTTP.
-- Browser có thể tải tài liệu, ảnh và dữ liệu theo các lượt khác nhau.
-- Một vùng đổi không có nghĩa trang tải lại; ghi cụ thể phần thiếu hoặc sai.
+- Địa chỉ vừa chỉ nơi liên lạc, vừa chỉ tài nguyên cần lấy; phần định vị ở lại trong trình duyệt.
+- Tài liệu đã hiện và các phần đi kèm đã sẵn sàng là hai việc khác nhau.
+- Địa chỉ đổi chưa chứng minh trình duyệt mở tài liệu mới. Khi ghi nhận, hãy nêu vùng nào đã đổi hoặc vẫn thiếu.
 
 </LearningBlock>

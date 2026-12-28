@@ -39,28 +39,27 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
 <LearningBlock kind="objectives" locale="vi">
 
-- Nhận diện method, header và body nếu có trong một lượt trao đổi HTTP.
-- Giải thích HTTPS bảo vệ kết nối trong phạm vi nào.
-- Diễn giải nhóm mã HTTP và không nhầm thành công HTTP với thành công nghiệp vụ.
+- Tìm được phần chỉ mục đích, thông tin đi kèm và nội dung, nếu có, trong một lượt trao đổi.
+- Giải thích HTTPS bảo vệ dữ liệu trên đường truyền tới đâu.
+- Đọc các nhóm mã HTTP và phân biệt thành công ở mức HTTP với kết quả nghiệp vụ.
 
 </LearningBlock>
 
-## Một câu hỏi và một câu trả lời có cấu trúc
+<span id="một-câu-hỏi-và-một-câu-trả-lời-có-cấu-trúc" aria-hidden="true" />
 
-Trong HTTP, **request** là yêu cầu từ bên gọi; **response** là phản hồi. Ví dụ khi mở một sản phẩm, trình duyệt có thể gửi `GET /products/M07`; máy chủ trả mã `200` cùng dữ liệu của sản phẩm.
+## Trình duyệt hỏi gì, máy chủ trả gì?
 
-- **Method** nêu ý định của request, như `GET` để lấy thông tin. **Header** cung cấp thông tin kèm theo, chẳng hạn kiểu dữ liệu mà bên gọi chấp nhận.
-- **Body** chứa dữ liệu nếu lượt trao đổi có phần nội dung; không phải yêu cầu hay phản hồi nào cũng có body. Ví dụ thao tác gửi biểu mẫu có thể kèm các trường đã nhập.
-- **Status code** nằm ở response và cho biết kết quả ở mức HTTP. Header phản hồi có thể cho biết nội dung ở dạng nào; body nếu có mới chứa dữ liệu hoặc thông báo cụ thể.
-
-**HTTPS** là HTTP qua kết nối TLS. Khi kết nối và xác thực hợp lệ, TLS giúp bảo vệ dữ liệu khỏi việc đọc hoặc sửa trên đường truyền tới đầu kết nối đã xác thực. Nó không chứng minh nội dung của trang đáng tin, không đảm bảo phép tính đúng và không biến thao tác bị từ chối thành công.
+**HTTP** (giao thức trao đổi thông tin trên web) quy định cách trình duyệt và máy chủ trao đổi. Khi bạn mở sản phẩm M07, trình duyệt có thể gửi `GET /products/M07`; máy chủ có thể trả mã `200` cùng dữ liệu sản phẩm. Để đọc số lượng M07 trong giỏ, trình duyệt dùng địa chỉ khác, như trong cặp bản tin sau.
 
 ### Một cặp bản tin HTTP/1.1 để đọc
 
-Ví dụ minh họa, không cần kết nối. Dòng đầu của yêu cầu cho biết method, đích và phiên bản; **Host** ghi tên máy chủ và cổng của ví dụ (shop.example:8443); **Accept** nêu loại nội dung bên gọi muốn nhận. Dòng trống kết thúc phần header, và GET này không có body. Dòng đầu của phản hồi cho biết phiên bản và mã; **Content-Type** mô tả body trả về. Phản hồi dưới đây có 32 byte JSON, không tính dấu xuống dòng để trình bày.
+#### Trình duyệt → Máy chủ: Request
+
+**Request** (yêu cầu gửi đi) bắt đầu bằng **Method** (mục đích của yêu cầu) `GET` để lấy thông tin, rồi đến đích `/cart/items/M07` và phiên bản `HTTP/1.1`.
 
 ```http
 GET /cart/items/M07 HTTP/1.1
@@ -68,6 +67,12 @@ Host: shop.example:8443
 Accept: application/json
 
 ```
+
+`Host` và `Accept` là các **Header** (thông tin đi kèm): một dòng ghi tên máy chủ và cổng, dòng kia ghi dạng nội dung mà trình duyệt muốn nhận. Dòng trống kết thúc phần header. Lượt GET này không có **Body** (phần chứa dữ liệu nếu có); một lượt gửi biểu mẫu có thể có phần dữ liệu bạn vừa nhập.
+
+#### Máy chủ → Trình duyệt: Response
+
+**Response** (phản hồi nhận về) có **Status Code** (mã cho biết kết quả ở mức HTTP) `200` ở dòng đầu, sau phiên bản.
 
 ```http
 HTTP/1.1 200 OK
@@ -77,27 +82,154 @@ Content-Length: 32
 {"productId":"M07","quantity":1}
 ```
 
-## Đọc mã theo nhóm, rồi đọc tình huống
+`Content-Type` cho biết body là **JSON** (định dạng văn bản có cấu trúc để biểu diễn dữ liệu). Hai trường cho biết đây là sản phẩm M07 và số lượng 1. `Content-Length: 32` là 32 byte của body, không tính dấu xuống dòng chỉ dùng để trình bày ví dụ. Một phản hồi có thể không có body; khi đó mã và header vẫn mang thông tin.
 
-**Chỉ cần nhận diện thêm:** **1xx** là thông tin tạm thời, không phải kết quả cuối. **401** nghĩa là yêu cầu thiếu thông tin xác thực hợp lệ; xem phân biệt xác thực và quyền truy cập ở chương N06. **304** trong ví dụ đọc ảnh chỉ có ý nghĩa với lần xác minh có điều kiện: dùng lại bản đã lưu, không có body và không phải chuyển trang. Bản cache còn mới cũng có thể được dùng mà không cần hỏi máy chủ.
+### HTTPS bảo vệ phần nào?
 
-| Nhóm | Ý nghĩa thực dụng                                                             | Ví dụ                                                                                                                                       |
-| ---- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2xx  | Yêu cầu thành công ở mức HTTP theo ý nghĩa của mã.                            | `200` phản hồi thành công; `201` một hoặc nhiều tài nguyên đã được tạo.                                                                     |
-| 3xx  | Cần xử lý tiếp để dùng kết quả, có thể là chuyển hướng hoặc tái dùng bản lưu. | `301` chuyển địa chỉ lâu dài; `304` cho dùng lại bản đã lưu của yêu cầu có điều kiện, không chuyển sang trang khác.                         |
-| 4xx  | Phản hồi báo vấn đề với yêu cầu hoặc cách truy cập.                           | `400` yêu cầu không hợp lệ; `403` bên phục vụ hiểu nhưng từ chối; `404` không tìm thấy tài nguyên được hỏi hoặc không công khai sự tồn tại. |
-| 5xx  | Phía phục vụ không đáp ứng được yêu cầu như dự kiến.                          | `500` lỗi phía phục vụ không xác định cụ thể; `503` tạm không đáp ứng được.                                                                 |
+**HTTPS** (HTTP được bảo vệ bằng TLS) dùng **TLS** (giao thức bảo vệ dữ liệu khi truyền). Khi kết nối hợp lệ và đầu bên kia đã được xác thực, TLS bảo vệ dữ liệu khỏi bị đọc hoặc sửa trên đường truyền tới đầu đó. Điều này không cho bạn biết nội dung trang có đáng tin hay không, cửa hàng tính giá đúng chưa, hoặc thao tác của bạn có thành công không.
 
-Không gán nguyên nhân chi tiết từ mã. `403` không tự chứng minh mật khẩu sai, và `503` không tự chứng minh database bị hỏng. Nếu trình duyệt không có phản hồi HTTP, đừng tự gán mã 500 cho lỗi kết nối.
+<span id="đọc-mã-theo-nhóm-rồi-đọc-tình-huống" aria-hidden="true" />
 
-## Ca đối chiếu riêng: phản hồi đọc 200 nhưng số lượng chưa đổi
+## Năm nhóm mã HTTP
 
-Một yêu cầu đọc lại giỏ trả `200` kèm `quantity: 1`. Bạn vừa sửa số lượng thành 2 và yêu cầu thử nói rằng sau khi lưu thành công, lần đọc lại phải thấy 2. Phản hồi 200 chỉ cho biết yêu cầu **đọc** đã thành công theo HTTP; dữ liệu đọc ra vẫn khác kỳ vọng. Ghi cả thao tác sửa, mã yêu cầu đang xem và giá trị trả về, thay vì báo “API không lỗi vì xanh 200”.
+- **1xx · Thông tin tạm thời.** Yêu cầu chưa có kết quả cuối.
+- **2xx · Thành công ở mức HTTP.** `200` cho biết yêu cầu đang xét thành công; `201` cho biết tài nguyên đã được tạo.
+- **3xx · Còn bước xử lý để dùng kết quả.** `301` báo chuyển địa chỉ vĩnh viễn. Nếu trình duyệt hỏi có điều kiện xem ảnh đã lưu có thay đổi không, `304` cho dùng lại bản đã lưu: không có body và không chuyển sang trang khác. Nếu bản lưu còn mới, trình duyệt có thể dùng ngay mà không cần hỏi máy chủ.
+- **4xx · Có vấn đề với yêu cầu hoặc cách truy cập.** `400` báo yêu cầu không hợp lệ; `401` báo thiếu thông tin xác thực hợp lệ (chương N06 giải thích thêm). Với `403`, bên phục vụ hiểu yêu cầu nhưng từ chối; chưa thể kết luận mật khẩu sai hay xác định quyền nào có vấn đề. `404` cho biết không tìm thấy tài nguyên hoặc bên phục vụ không công khai tài nguyên có tồn tại hay không.
+- **5xx · Phía phục vụ không đáp ứng được.** `500` không chỉ rõ lỗi cụ thể; `503` báo tạm thời không đáp ứng được, không tự chứng minh nơi lưu dữ liệu bị hỏng.
+
+Nhóm mã giúp đọc phản hồi, chứ không chỉ ra phần giao diện hay phần xử lý nào gây ra vấn đề. Nếu trình duyệt không nhận được phản hồi HTTP, bạn không có mã để ghi; đó không phải một phản hồi `500`.
+
+<span
+  id="ca-đối-chiếu-riêng-phản-hồi-đọc-200-nhưng-số-lượng-chưa-đổi"
+  aria-hidden="true"
+/>
+
+## Đọc thành công, dữ liệu vẫn khác kỳ vọng
+
+Giả sử bạn đổi số lượng M07 trong giỏ từ 1 thành 2. Sau đó, bạn xem lượt `GET /cart/items/M07`:
+
+- Mong đợi nếu đã lưu thành công: số lượng `2` khi đọc lại.
+- Kết quả của lượt đọc: `200`, với `quantity: 1` cho M07.
+
+Lượt đọc thành công theo HTTP, nhưng dữ liệu trả về khác kỳ vọng. Mã `200` thuộc lượt đọc, không phải lượt ghi, nên bạn chưa biết lần ghi đã xảy ra hay lưu thành công chưa. Đây là ví dụ riêng về đọc lại giỏ, không phải lượt cập nhật ở các bài sau.
+
+### Chọn dữ kiện cần đối chiếu
+
+Ba lượt đọc giả lập dưới đây không nối tiếp nhau. Với mỗi lượt, hãy chọn dữ kiện giúp kiểm tra nhận định. Bạn chỉ dùng thông tin có sẵn, không gửi yêu cầu nào.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n04-http-response-reasoning",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Tìm căn cứ để hiểu kết quả đọc M07",
+      steps: [
+        {
+          id: "read-200",
+          context:
+            "Bạn vừa chọn số lượng 2 cho M07. Nếu lưu thành công, lần đọc lại phải trả 2.",
+          records: [
+            { label: "Yêu cầu", text: "GET /cart/items/M07" },
+            { label: "Phản hồi", text: "HTTP 200, quantity: 1" },
+          ],
+          prompt:
+            "Bạn muốn biết chuyện gì đã xảy ra lúc lưu. Bạn cần tìm lại thông tin nào trước?",
+          options: [
+            {
+              id: "read-before-change",
+              label: "Kết quả đọc giỏ trước khi chọn số lượng 2",
+              feedback:
+                "Lượt đọc trước giúp biết số lượng ban đầu, nhưng không cho biết yêu cầu lưu đã được gửi hay phản hồi ra sao.",
+            },
+            {
+              id: "product-image",
+              label: "Yêu cầu tải ảnh của sản phẩm M07",
+              feedback:
+                "Ảnh cùng mã sản phẩm nhưng được lấy trong một lượt khác. Phản hồi ảnh không cho biết thao tác lưu số lượng diễn ra thế nào.",
+            },
+            {
+              id: "write-evidence",
+              label: "Yêu cầu lưu số lượng M07 và phản hồi của nó, nếu có",
+              feedback:
+                "Đúng. Xem lại thông tin trao đổi đã có của lần lưu để biết trình duyệt đã gửi giá trị nào, bên nhận trả gì. Lượt GET hiện tại trả 200 nhưng số lượng là 1 thay vì 2; chưa thể kết luận đã gửi lượt ghi, đã lưu thành công hay nguyên nhân khác biệt.",
+            },
+          ],
+        },
+        {
+          id: "read-403",
+          context:
+            "Bạn đang xem một yêu cầu đọc giỏ nhưng chưa biết điều kiện nào cho phép đọc.",
+          records: [
+            { label: "Yêu cầu", text: "GET /cart/items/M07" },
+            { label: "Phản hồi", text: "HTTP 403" },
+          ],
+          prompt:
+            "Một người cho rằng tài khoản đang thử thiếu quyền đọc giỏ. Thông tin nào giúp bạn kiểm tra trực tiếp nhận định này?",
+          options: [
+            {
+              id: "account-login",
+              label: "Kết quả đăng nhập của tài khoản đang thử",
+              feedback:
+                "Kết quả đăng nhập không cho biết tài khoản được phép đọc giỏ hay không. Mã 403 cũng không đủ để nói mật khẩu sai.",
+            },
+            {
+              id: "access-evidence",
+              label:
+                "Điều kiện được phép đọc giỏ và quyền của tài khoản đang thử",
+              feedback:
+                "Đúng. So sánh điều kiện được phép đọc với quyền thực tế trong tình huống. HTTP 403 cho biết máy chủ hiểu yêu cầu nhưng từ chối, chưa xác nhận lý do từ chối.",
+            },
+            {
+              id: "catalog-display",
+              label: "M07 có xuất hiện trong danh mục sản phẩm hay không",
+              feedback:
+                "Danh mục và giỏ là hai nơi khác nhau. Việc thấy hay không thấy sản phẩm trong danh mục không giải thích quyền đọc giỏ; 403 cũng không xác nhận M07 có tồn tại hay không.",
+            },
+          ],
+        },
+        {
+          id: "read-no-response",
+          context: "Có người ghi rằng lượt đọc giỏ này đã nhận HTTP 500.",
+          records: [
+            { label: "Yêu cầu", text: "GET /cart/items/M07" },
+            { label: "Quan sát", text: "Không nhận được phản hồi HTTP" },
+          ],
+          prompt:
+            "Dữ kiện nào cần có để xác nhận thực sự nhận được mã 500 ở lượt này?",
+          options: [
+            {
+              id: "received-status",
+              label:
+                "Phản hồi của chính lượt GET này có dòng trạng thái HTTP 500",
+              feedback:
+                "Đúng. Phải thực sự nhận được phản hồi mang mã 500 mới có thể ghi mã đó. Hiện chưa có phản hồi HTTP nên không có mã quan sát được.",
+            },
+            {
+              id: "request-address",
+              label: "Địa chỉ và Method của lượt GET này",
+              feedback:
+                "Hai phần này cho biết bạn đang hỏi tài nguyên nào và muốn làm gì, không cho biết máy chủ đã trả mã nào.",
+            },
+            {
+              id: "screen-result",
+              label: "Số lượng M07 chưa xuất hiện trên màn hình",
+              feedback:
+                "Ngay cả khi chưa thấy số lượng, bạn vẫn không thể suy ra mã HTTP hay kết luận máy chủ đã ngừng chạy. Cần phân biệt quan sát với nguyên nhân.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Đọc method, header, body và status đúng bên gửi/nhận.
-- HTTPS bảo vệ trao đổi trên đường truyền, không xác nhận logic nghiệp vụ.
-- Đối chiếu mã HTTP với dữ liệu trả về và kết quả người dùng thực sự thấy.
+- Yêu cầu cho biết trình duyệt muốn làm gì; phản hồi cho biết máy chủ đã trả gì cho lượt đó.
+- Kết nối được bảo vệ và kết quả nghiệp vụ đúng là hai chuyện khác nhau.
+- Để mô tả sai lệch, ghi mã thuộc lượt nào rồi so dữ liệu của cùng đối tượng với kết quả mong đợi trong tình huống thử.
 
 </LearningBlock>

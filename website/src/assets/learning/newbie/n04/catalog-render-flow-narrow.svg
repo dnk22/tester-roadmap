@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="546" viewBox="0 0 288 546" role="img" aria-labelledby="catalog-title catalog-description" lang="vi">
+  <title id="catalog-title">Từ URL đến danh mục</title>
+  <desc id="catalog-description">Trình duyệt đọc URL, dùng lại hoặc mở kết nối (dùng DNS khi cần) rồi nhận HTML. CSS, JavaScript, ảnh và dữ liệu đóng góp vào trang nhưng không có một thứ tự tải cố định. Trang có thể hiện khi chưa đủ ảnh hoặc dữ liệu.</desc>
+  <style>
+    text { font-family: "Be Vietnam Pro", system-ui, Arial, sans-serif; fill: #1e293b; }
+    .muted { fill: #475569; }
+    .canvas { fill: #f8fafc; }
+    .card { fill: #fff; stroke: #64748b; }
+    .group { fill: #f1f5f9; stroke: #64748b; }
+    .result { fill: #fff7ed; stroke: #9a3412; }
+    .link, .branch, .empty { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .link { stroke: #9a3412; stroke-width: 2; }
+    .branch, .empty { stroke: #64748b; stroke-width: 1.5; }
+    .optional { stroke-dasharray: 4 4; }
+    .empty { stroke-dasharray: 3 3; }
+    @media screen and (prefers-color-scheme: dark) {
+      text { fill: #e5e7eb; }
+      .muted { fill: #cbd5e1; }
+      .canvas { fill: #191c22; }
+      .card { fill: #242831; stroke: #94a3b8; }
+      .group { fill: #1e222a; stroke: #94a3b8; }
+      .result { fill: #2d241d; stroke: #fdba74; }
+      .link { stroke: #fdba74; }
+      .branch, .empty { stroke: #94a3b8; }
+    }
+  </style>
+  <rect class="canvas" width="288" height="546" rx="12"/>
+  <text x="14" y="29" font-size="21" font-weight="700">Từ URL đến danh mục</text>
+
+  <rect class="card" x="14" y="42" width="246" height="39" rx="8"/>
+  <text x="26" y="67" font-size="17" font-weight="700">Trình duyệt đọc URL</text>
+
+  <rect class="card" x="14" y="93" width="246" height="52" rx="8"/>
+  <text x="26" y="115" font-size="17" font-weight="700">Dùng lại hoặc mở kết nối</text>
+  <text class="muted" x="26" y="135" font-size="16">Dùng DNS khi cần</text>
+
+  <rect class="card" x="14" y="157" width="246" height="52" rx="8"/>
+  <text x="26" y="179" font-size="17" font-weight="700">Nhận HTML</text>
+  <text class="muted" x="26" y="199" font-size="16">Dựng khung</text>
+
+  <path class="link" d="M137 82v9m-4-4 4 4 4-4M137 146v9m-4-4 4 4 4-4"/>
+  <path class="link" d="M260 183h14v314h-13m5-5-5 5 5 5"/>
+  <path class="branch optional" d="M137 210v12"/>
+
+  <rect class="group" x="14" y="223" width="246" height="225" rx="8"/>
+  <text x="26" y="245" font-size="17" font-weight="700">Các phần đi kèm</text>
+  <path class="branch" d="M34 253v102m0-87h12m-12 38h12m-12 49h12"/>
+
+  <rect class="card" x="46" y="253" width="202" height="30" rx="6"/>
+  <text x="56" y="274" font-size="16"><tspan font-weight="700">CSS:</tspan> trình bày</text>
+
+  <rect class="card" x="46" y="289" width="202" height="43" rx="6"/>
+  <text x="56" y="307" font-size="16"><tspan font-weight="700">JavaScript:</tspan> tương tác,</text>
+  <text class="muted" x="56" y="325" font-size="16">lấy thêm dữ liệu</text>
+
+  <rect class="card" x="46" y="338" width="202" height="43" rx="6"/>
+  <text x="56" y="356" font-size="16" font-weight="700">Ảnh và dữ liệu</text>
+  <text class="muted" x="56" y="374" font-size="16">Có thể tải riêng</text>
+
+  <text class="muted" x="26" y="402" font-size="16">Có thể tải cùng lúc, tải sau,</text>
+  <text class="muted" x="26" y="420" font-size="16">dùng bản lưu hoặc lấy từ</text>
+  <text class="muted" x="26" y="438" font-size="16">máy chủ khác.</text>
+
+  <path class="link" d="M137 449v10m-4-4 4 4 4-4"/>
+  <rect class="result" x="14" y="461" width="246" height="71" rx="8"/>
+  <text x="26" y="484" font-size="17" font-weight="700">Danh mục đã hiện</text>
+  <text class="muted" x="26" y="503" font-size="16">Dù ảnh hoặc dữ liệu</text>
+  <text class="muted" x="26" y="522" font-size="16">chưa đầy đủ.</text>
+  <g class="empty" aria-hidden="true">
+    <rect x="194" y="499" width="14" height="15" rx="2"/>
+    <rect x="212" y="499" width="14" height="15" rx="2"/>
+    <rect x="230" y="499" width="14" height="15" rx="2"/>
+  </g>
+</svg>

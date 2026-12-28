@@ -13,24 +13,19 @@ difficulty: "beginner"
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
-Giỏ thử hiện một món dù bạn vừa đổi số lượng thành hai. Trang không báo lỗi, nhưng màn hình và điều mong đợi không khớp. Chương này bắt đầu từ việc trình duyệt dựng trang, đi qua lời hỏi và lời đáp của HTTP, rồi dùng đúng một dòng Network để mô tả sai lệch.
+Bạn vừa đổi số lượng trong giỏ hàng từ 1 thành 2, nhưng màn hình vẫn hiện 1 và trang không báo lỗi. Trước khi kết luận giỏ hàng có lỗi, bạn cần nhìn vào đâu để biết trình duyệt đã nhận được gì?
+
+Để trả lời, ta bắt đầu từ cách trình duyệt dựng trang, rồi xem **HTTP** (giao thức trao đổi thông tin trên web) mang yêu cầu và phản hồi như thế nào. Khi đã đọc được dữ liệu mà **API** (giao diện để phần mềm trao đổi theo quy ước) trả về, bạn sẽ dùng **Network** (mục trong công cụ trình duyệt cho biết các lượt trao đổi) để đối chiếu với màn hình.
 
 <LearningBlock kind="objectives" locale="vi">
 
-- Đọc đúng các phần của địa chỉ và phân biệt tài liệu trang với tài nguyên đi kèm.
-- Giải thích request, response, HTTPS và mã HTTP trong ngữ cảnh.
-- Nhận diện API và đọc các trường JSON đủ để đối chiếu.
-- Ghi bằng chứng đã lọc từ một tình huống giỏ hàng giả lập.
+- Tách các phần của địa chỉ web và phân biệt tài liệu trang với các tài nguyên đi kèm.
+- Giải thích yêu cầu, phản hồi, **HTTPS** (HTTP qua kết nối được bảo vệ) và mã HTTP trong ngữ cảnh.
+- Nhận diện API và đọc được các trường **JSON** (định dạng văn bản có cấu trúc để biểu diễn dữ liệu) cần đối chiếu.
+- Chọn và ghi lại bằng chứng từ một tình huống giỏ hàng giả lập.
 
 </LearningBlock>
 
-Từ chương trước, bạn đã biết phân biệt giao diện, nơi xử lý và nơi lưu. Chương này nối các phần đó qua những gì trình duyệt nhìn thấy:
+Chương N02 về kết nối và chương N03 về các phần của ứng dụng là điểm tựa, không phải điều kiện để bắt đầu. Ở đây bạn chỉ cần đọc đúng đối tượng và giá trị đang so sánh; chương N05 sẽ đi sâu hơn vào dữ liệu.
 
-1. Theo địa chỉ để hiểu trang được dựng từ tài liệu, tài nguyên và dữ liệu nào.
-2. Đọc đúng phần yêu cầu và phản hồi HTTP; phân biệt truyền tải an toàn với nghiệp vụ đúng.
-3. So dữ liệu của cùng sản phẩm hoặc mục giỏ với hợp đồng API và kết quả trên giao diện.
-4. Dùng Network để chọn đúng dòng, ghi bằng chứng và nêu điều còn chưa biết.
-
-Về sau, chương dữ liệu sẽ giúp bạn hiểu sâu hơn về các trường và bản ghi mà hệ thống nhận hoặc trả; ở đây chỉ cần đọc đúng đối tượng và điều kiện so sánh.
-
-Bạn không cần cài công cụ kiểm thử API, có tài khoản thật hay gửi yêu cầu tới bất kỳ máy chủ nào để học các ví dụ. Bài cuối có một bộ dữ liệu rút gọn để thực hành viết ghi chú trước khi áp dụng vào môi trường được cấp phép.
+Các ví dụ đều giả lập. Bạn không cần cài công cụ thử API, dùng tài khoản thật hay gửi yêu cầu tới máy chủ. Ở bài cuối, bạn sẽ tập viết ghi chú từ dữ liệu mẫu trước khi áp dụng vào môi trường được cấp phép.
