@@ -95,60 +95,62 @@ Actual independent stage verdicts recorded below from the above actual roles/obs
 ```lesson-quality
 {
   "unit": "newbie-n01-computers-hardware-software:vi",
-  "candidate": "8dd278c0b4e31ce39cde384985cde5d5ad775818",
-  "product": "a07e26cecc235ad88473c1d0058479888273e729df9eee054ec0c1dd46d5bab5",
+  "candidate": "6b3968af800fbe76de2901398963ad96bd5d8241",
+  "product": "32c8635d22e588f3256078e44297b3fd4d38ff79cc61f003b4e6269188502c02",
   "mode": "lesson",
-  "source": "c824afa1d034ea72de6166ede9ab87cba63656b76eb5a3f08dbd83a2129cba8e",
+  "source": "ad1957ee193a74750e37f969a4be8ceb0e177d4ff925a5a3dea32e3969dffe38",
   "summary": "a84af89cbd8ae558b0f96b763e4cc08967c36ace4ab48de9d9a0ecd379717981",
   "rendered": {
-    "/learn/newbie/computer-os/computers-hardware-software/": "8ea11b7fcd245316cbfd0ea992b804e47022d2d5a3874146b1aed1c86e19ebe2",
-    "/en/learn/newbie/computer-os/computers-hardware-software/": "8ea11b7fcd245316cbfd0ea992b804e47022d2d5a3874146b1aed1c86e19ebe2"
+    "/learn/newbie/computer-os/computers-hardware-software/": "70e1939699fec268eb5066efb352ff6ba97913c6b004775225661b4a6ba8bc57",
+    "/en/learn/newbie/computer-os/computers-hardware-software/": "70e1939699fec268eb5066efb352ff6ba97913c6b004775225661b4a6ba8bc57"
   },
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52161130618/artifacts/17996332666",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52217366567/artifacts/18018732283",
   "producers": [
     "n01_cp03_design",
     "n01_cp04_a",
     "n01_cp05_a_design",
-    "n01_cp07_a_impl"
+    "n01_cp07_a_impl",
+    "n01_r3_b",
+    "dnk22-owner-copyedit"
   ],
   "reviews": {
     "CP-03": {
-      "reviewer": "n01_cp03_review_ar06",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "R0 verified novice concept progression and camera preview-versus-optional-save action; all .01 material design requirements PASS."
+      "observation": "Independent R3 scoped concept review PASS under original approved outcome/brief; prior accepted design retained. Opposing role/service connectors simplified, no topology/meaning or Capture Fork change. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-04": {
-      "reviewer": "n01_cp04_a_review",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "99.40: verified exact approved source/standalone Summary, original conditions, camera contrast and feedback."
+      "observation": "Exact independent R4 targeted editorial review; all 21 planned prose lines checked across seven pages, all other source lines/blank positions, tables/figures/InteractiveBlock/metadata/Summary preserved. No material issue."
     },
     "CP-05": {
-      "reviewer": "n01_cp04_a_review",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "99.50: actual service and capture fork wide/narrow SVGs inspected, correct optional save, all three literal feedback reasons."
+      "observation": "Independent actual R3 source visual learning fit PASS, both actual SVG variants individually rasterized/inspected, same scoped teaching intent. Opposing request/return direction readable, all node/edge labels retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-06": {
-      "reviewer": "n01_baseline_ar07",
+      "reviewer": "n01_r3_ar07",
       "result": "PASS",
-      "observation": "Independent exact R1 feasibility: real 320–1440 panel breakpoint and no-JS/print selection, 3 ScenarioChoice options, retained unaffected visual/interaction proof."
+      "observation": "Independent actual staged asset/body feasibility; exact 286/472 px raster, existing Picture/no-inline and component contract, 212 HTML/25139 links, no new engine; existing 1024–1040 narrow breakpoint retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-08": {
-      "reviewer": "n01_cp08_ar06",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "99.45: actual final render supports two locked probes including audio transfer and separate save/open evidence; exact restored mistake callout; expert teaching sufficiency, learner NOT_VERIFIED."
+      "observation": "Actual exact R4 scoped expert teaching-sufficiency PASS; all 21 uniquely matched reviewed p/li nodes and 15 original material probe-support groups individually verified in actual current 7 bodies, unchanged all other DOM content verified by inverse neutralization. Historical actual Fresh-context learner contamination NOT_VERIFIED, unchanged R4 re-launch NOT_RUN; no empirical learner score."
     },
     "CP-09": {
-      "reviewer": "n01_baseline_ar07",
+      "reviewer": "n01_r3_ar07",
       "result": "PASS",
-      "observation": "Actual 1-step ScenarioChoice 3 alternatives desktop/touch, Figure currentSrc and emitted SVG, restored icon/gap and responsive/no-JS. Both VI/EN artifact browser states PASS."
+      "observation": "Exact R4 independent actual browser 42/42 across 7 pages, 21 full/22 focus captures, 24/24 official contexts; all current changed text present, no route/HTTP/page overflow, verified exact unchanged 170 emitted assets, 68 Summary JSON, 4 Quiz/Practice route HTML, six VI/EN interactive and representation structures. All6 actual PDF/12 A4 pages unchanged in text/raster. Prior R3 interaction states applicable by verified identity."
     }
   },
   "density": {},
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Opened exact VI/v2 artifact PDF: 2 actual A4 pages, complete hardware/software/data table and substantive preview/save, expected/actual and references tail; no missing glyphs.",
-    "sha256": "f326c436091110fb1c5dbd7867fbbb8dffc8005886e1e8ba2e4bb51e033a4e63"
+    "observation": "Opened exact VI/v2 artifact PDF: 2 actual A4 pages, complete hardware/software/data table and substantive preview/save, expected/actual and references tail; no missing glyphs. R3 actual official PDF captured; full text and all page rasters independently verified equal to predecessor, new generated file hash only. R4 actual official captured PDF full text and all page raster output identical to previous exact product, generated file hash differs only generation; independent applicable receipt.",
+    "sha256": "005d293e9c413579cb2d7a8bc1d04a97d82a2938e3937a9f6c01039573f35993"
   }
 }
 ```
@@ -157,60 +159,63 @@ Actual independent stage verdicts recorded below from the above actual roles/obs
 ```lesson-quality
 {
   "unit": "newbie-n01-cpu-ram-storage:vi",
-  "candidate": "8dd278c0b4e31ce39cde384985cde5d5ad775818",
-  "product": "a07e26cecc235ad88473c1d0058479888273e729df9eee054ec0c1dd46d5bab5",
+  "candidate": "6b3968af800fbe76de2901398963ad96bd5d8241",
+  "product": "32c8635d22e588f3256078e44297b3fd4d38ff79cc61f003b4e6269188502c02",
   "mode": "lesson",
-  "source": "69f9daffc814e52ca138729626cec24b80e0dbbd613ff2fe3830f0e8b137fabe",
+  "source": "09e1d8707e49167ff05f77d9cd13a3d3f4a41ac1e3766693a7bd3475d51d5da4",
   "summary": "adad826250ba893cd041890c10daffbfe7bbf5076655b4a174380d9516823274",
   "rendered": {
-    "/learn/newbie/computer-os/cpu-ram-storage/": "0b88f481e534ea697caca39d70ff6b94c328d6f76fa0f57ec7f3f9dbba59329e",
-    "/en/learn/newbie/computer-os/cpu-ram-storage/": "0b88f481e534ea697caca39d70ff6b94c328d6f76fa0f57ec7f3f9dbba59329e"
+    "/learn/newbie/computer-os/cpu-ram-storage/": "836833f864f358fb6576718fdd49bb62f3a700eecd52be4096ef89933c2979ba",
+    "/en/learn/newbie/computer-os/cpu-ram-storage/": "836833f864f358fb6576718fdd49bb62f3a700eecd52be4096ef89933c2979ba"
   },
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52161130618/artifacts/17996332666",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52217366567/artifacts/18018732283",
   "producers": [
     "n01_cp03_design",
     "n01_cp04_a",
     "n01_cp05_a_design",
-    "n01_cp07_a_impl"
+    "n01_cp07_a_impl",
+    "n01_r3_a",
+    "dnk22-owner-copyedit",
+    "n01_r3_b"
   ],
   "reviews": {
     "CP-03": {
-      "reviewer": "n01_cp03_review_ar06",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "R0 verified paired working-memory and persisted-copy states/prediction teach original causal objective with reusable existing capability, no new engine."
+      "observation": "Independent R3 scoped concept review PASS under original approved outcome/brief; prior accepted design retained. Six separately scaled paired metrics and original numeric table. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-04": {
-      "reviewer": "n01_cp04_a_review",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "99.40: four exact states/data values and all resource metric scopes/caveats; standalone Summary and source preserved."
+      "observation": "Exact independent R4 targeted editorial review; all 21 planned prose lines checked across seven pages, all other source lines/blank positions, tables/figures/InteractiveBlock/metadata/Summary preserved. No material issue."
     },
     "CP-05": {
-      "reviewer": "n01_cp04_a_review",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "98.80: memory role wide/narrow Figure and two decisions/6 specific feedback, actual labels/readability; close border P3 preserved."
+      "observation": "Independent actual R3 source visual learning fit PASS, both actual SVG variants individually rasterized/inspected, same scoped teaching intent. All 12 exact values/labels, per-metric scales and noncausality; table remains. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-06": {
-      "reviewer": "n01_baseline_ar07",
+      "reviewer": "n01_r3_ar07",
       "result": "PASS",
-      "observation": "Actual A R1 320–1440 and no-JS/print media selection, minimum wide 478.688 at 1041 both panels; .02 close tags and arrows readable, exact two-step v1 contract."
+      "observation": "Independent actual staged asset/body feasibility; exact 286/472 px raster, existing Picture/no-inline and component contract, 212 HTML/25139 links, no new engine; existing 1024–1040 narrow breakpoint retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-08": {
-      "reviewer": "n01_cp08_ar06",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "98.90: actual rendered evidence supports calculation, RAM/storage and metric transfer in both probes; independent expert PASS, learner NOT_VERIFIED."
+      "observation": "Actual exact R4 scoped expert teaching-sufficiency PASS; all 21 uniquely matched reviewed p/li nodes and 15 original material probe-support groups individually verified in actual current 7 bodies, unchanged all other DOM content verified by inverse neutralization. Historical actual Fresh-context learner contamination NOT_VERIFIED, unchanged R4 re-launch NOT_RUN; no empirical learner score."
     },
     "CP-09": {
-      "reviewer": "n01_baseline_ar07",
+      "reviewer": "n01_r3_ar07",
       "result": "PASS",
-      "observation": "2-step ScenarioChoice six alternatives desktop/touch, actual currentSrc and exact responsive memory Figure; .02 tag border close but text/association legible; no outer overflow."
+      "observation": "Exact R4 independent actual browser 42/42 across 7 pages, 21 full/22 focus captures, 24/24 official contexts; all current changed text present, no route/HTTP/page overflow, verified exact unchanged 170 emitted assets, 68 Summary JSON, 4 Quiz/Practice route HTML, six VI/EN interactive and representation structures. All6 actual PDF/12 A4 pages unchanged in text/raster. Prior R3 interaction states applicable by verified identity."
     }
   },
   "density": {},
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Opened 2 exact VI/v1 A4 pages; repeated metric table header and all units/rows, interpretation and references substantive; slight I/O wrap not clipped.",
-    "sha256": "eb7456fd16583ce297a970be58045eda93372d57cde396709581e30a4c82c1bc"
+    "observation": "Opened 2 exact VI/v1 A4 pages; repeated metric table header and all units/rows, interpretation and references substantive; slight I/O wrap not clipped. R3 actual official PDF captured; full text and all page rasters independently verified equal to predecessor, new generated file hash only. R4 actual official captured PDF full text and all page raster output identical to previous exact product, generated file hash differs only generation; independent applicable receipt.",
+    "sha256": "ecdb899ab8d42642192c6d6863f9547e30fd8fd1f8f5a97459f960bcdaca762f"
   }
 }
 ```
@@ -219,60 +224,62 @@ Actual independent stage verdicts recorded below from the above actual roles/obs
 ```lesson-quality
 {
   "unit": "newbie-n01-files-folders-paths:vi",
-  "candidate": "8dd278c0b4e31ce39cde384985cde5d5ad775818",
-  "product": "a07e26cecc235ad88473c1d0058479888273e729df9eee054ec0c1dd46d5bab5",
+  "candidate": "6b3968af800fbe76de2901398963ad96bd5d8241",
+  "product": "32c8635d22e588f3256078e44297b3fd4d38ff79cc61f003b4e6269188502c02",
   "mode": "lesson",
-  "source": "9ce224f72e083d8a98a1ff9f1426661215902a424a065247458e96e76616203e",
+  "source": "9682d636fb8aa23f2008966bb2d8efc6e0457d5cc8a8bd716e41d517de9e59c3",
   "summary": "2158350cc23db304346523ccbe7d38ae2053b3f134d3159c02c5a41cdb468ef9",
   "rendered": {
-    "/learn/newbie/computer-os/files-folders-paths/": "96923b9b4d24f44f8aee0df17fcaa831b13777a98d681dfe1cd9251a4d1c074c",
-    "/en/learn/newbie/computer-os/files-folders-paths/": "96923b9b4d24f44f8aee0df17fcaa831b13777a98d681dfe1cd9251a4d1c074c"
+    "/learn/newbie/computer-os/files-folders-paths/": "f8ae3d373f66ffb35dc2dff6e3ae3890e94c0bddf2367337842db04f6cfdcfca",
+    "/en/learn/newbie/computer-os/files-folders-paths/": "f8ae3d373f66ffb35dc2dff6e3ae3890e94c0bddf2367337842db04f6cfdcfca"
   },
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52161130618/artifacts/17996332666",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52217366567/artifacts/18018732283",
   "producers": [
     "n01_cp03_design",
     "n01_cp04_b",
     "n01_cp05_b_design",
-    "n01_cp07_b_impl"
+    "n01_cp07_b_impl",
+    "dnk22-owner-copyedit",
+    "n01_r3_b"
   ],
   "reviews": {
     "CP-03": {
       "reviewer": "n01_cp03_review_ar06",
       "result": "PASS",
-      "observation": "R0 verified actual tree geometry and relative/base vs absolute-invariant learner decisions, static worked path contrast valid without new explorer."
+      "observation": "R0 verified actual tree geometry and relative/base vs absolute-invariant learner decisions, static worked path contrast valid without new explorer. R3 unchanged scoped input/output applicability independently verified (source, VI/EN body, representation, interaction and Summary/resource identity); historical verdict retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-04": {
-      "reviewer": "n01_cp03_review_ar06",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "100.00: exact source/summary and worked path data, same-name and format distinctions and safe source/target checks preserved."
+      "observation": "Exact independent R4 targeted editorial review; all 21 planned prose lines checked across seven pages, all other source lines/blank positions, tables/figures/InteractiveBlock/metadata/Summary preserved. No material issue."
     },
     "CP-05": {
       "reviewer": "n01_cp03_review_ar06",
       "result": "PASS",
-      "observation": "100.00: independently reproduced and inspected actual tree SVG at 500/288/272, native table and two decisions complete."
+      "observation": "100.00: independently reproduced and inspected actual tree SVG at 500/288/272, native table and two decisions complete. R3 unchanged scoped input/output applicability independently verified (source, VI/EN body, representation, interaction and Summary/resource identity); historical verdict retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-06": {
       "reviewer": "n01_cp06_b_review",
       "result": "PASS",
-      "observation": "Independent exact SSR and guard fixture 3/3 accepted/rejected missing fallbacks; actual intrinsic SVG raster variants and registered ScenarioChoice schema fit."
+      "observation": "Independent exact SSR and guard fixture 3/3 accepted/rejected missing fallbacks; actual intrinsic SVG raster variants and registered ScenarioChoice schema fit. R3 unchanged scoped input/output applicability independently verified (source, VI/EN body, representation, interaction and Summary/resource identity); historical verdict retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-08": {
-      "reviewer": "n01_cp08_ar06",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "99.45: actual render supports base/absolute and read/write/export transfer; .04 table times and paths legible, independent expert PASS; learner NOT_VERIFIED."
+      "observation": "Actual exact R4 scoped expert teaching-sufficiency PASS; all 21 uniquely matched reviewed p/li nodes and 15 original material probe-support groups individually verified in actual current 7 bodies, unchanged all other DOM content verified by inverse neutralization. Historical actual Fresh-context learner contamination NOT_VERIFIED, unchanged R4 re-launch NOT_RUN; no empirical learner score."
     },
     "CP-09": {
-      "reviewer": "n01_baseline_ar07",
+      "reviewer": "n01_r3_ar07",
       "result": "PASS",
-      "observation": "Actual 320 region 286/388, doc320, ArrowRight40→102 and touch102, exact paths and intact 08:00/09:00 both visible; 2-step ScenarioChoice six alternatives, VI/EN browser PASS."
+      "observation": "Exact R4 independent actual browser 42/42 across 7 pages, 21 full/22 focus captures, 24/24 official contexts; all current changed text present, no route/HTTP/page overflow, verified exact unchanged 170 emitted assets, 68 Summary JSON, 4 Quiz/Practice route HTML, six VI/EN interactive and representation structures. All6 actual PDF/12 A4 pages unchanged in text/raster. Prior R3 interaction states applicable by verified identity."
     }
   },
   "density": {},
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Opened 2 exact VI/v1 A4 pages; complete absolute paths, both clock literals and read/write/reopen, no clipping or sparse tail.",
-    "sha256": "838750b138b72e4ce02172a4fa4407a3e8a32e1cc6db2c2cb4dd92714df79ac7"
+    "observation": "Opened 2 exact VI/v1 A4 pages; complete absolute paths, both clock literals and read/write/reopen, no clipping or sparse tail. R3 actual official PDF captured; full text and all page rasters independently verified equal to predecessor, new generated file hash only. R4 actual official captured PDF full text and all page raster output identical to previous exact product, generated file hash differs only generation; independent applicable receipt.",
+    "sha256": "20aff30d35a9a3b37b5bbe6e3f0d9068a3b1cfd51e8dec7572e70e7aa55ba79f"
   }
 }
 ```
@@ -281,60 +288,62 @@ Actual independent stage verdicts recorded below from the above actual roles/obs
 ```lesson-quality
 {
   "unit": "newbie-n01-operating-systems:vi",
-  "candidate": "8dd278c0b4e31ce39cde384985cde5d5ad775818",
-  "product": "a07e26cecc235ad88473c1d0058479888273e729df9eee054ec0c1dd46d5bab5",
+  "candidate": "6b3968af800fbe76de2901398963ad96bd5d8241",
+  "product": "32c8635d22e588f3256078e44297b3fd4d38ff79cc61f003b4e6269188502c02",
   "mode": "lesson",
-  "source": "f81bae817508b94289e04dd54ad45390ab0713e416df432fdb2a13a97889d023",
+  "source": "4fed997da1f16dbb6e327c354e963ca867687b3e4cdf19dffdf94e5139043643",
   "summary": "4a3c31c62c2a05e1580e4839e2f890747bbf9c53814c6e28002bb4f7db3df891",
   "rendered": {
-    "/learn/newbie/computer-os/operating-systems/": "32aaefd1349399371e10951484e91be10c6ee42b6f46fb42ae8adf3ddc613e74",
-    "/en/learn/newbie/computer-os/operating-systems/": "32aaefd1349399371e10951484e91be10c6ee42b6f46fb42ae8adf3ddc613e74"
+    "/learn/newbie/computer-os/operating-systems/": "a02d8fd31153a876de7e2d9a9015a30a95fcab25ae498b40bfc2271920a350e0",
+    "/en/learn/newbie/computer-os/operating-systems/": "a02d8fd31153a876de7e2d9a9015a30a95fcab25ae498b40bfc2271920a350e0"
   },
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52161130618/artifacts/17996332666",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52217366567/artifacts/18018732283",
   "producers": [
     "n01_cp03_design",
     "n01_cp04_a",
     "n01_cp05_a_design",
-    "n01_cp07_a_impl"
+    "n01_cp07_a_impl",
+    "dnk22-owner-copyedit",
+    "n01_r3_b"
   ],
   "reviews": {
     "CP-03": {
       "reviewer": "n01_cp03_review_ar06",
       "result": "PASS",
-      "observation": "R0 material missing state coverage reworked R1; all five flag families plus initial six fixed stages and state-specific feedback, independent 100.00 PASS."
+      "observation": "R0 material missing state coverage reworked R1; all five flag families plus initial six fixed stages and state-specific feedback, independent 100.00 PASS. R3 unchanged scoped input/output applicability independently verified (source, VI/EN body, representation, interaction and Summary/resource identity); historical verdict retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-04": {
-      "reviewer": "n01_cp04_a_review",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "99.60: actual teaching 20-card condition unchanged, 5 model rows and 6 stages/18 option-specific feedback; Android/Windows caveats preserved."
+      "observation": "Exact independent R4 targeted editorial review; all 21 planned prose lines checked across seven pages, all other source lines/blank positions, tables/figures/InteractiveBlock/metadata/Summary preserved. No material issue."
     },
     "CP-05": {
       "reviewer": "n01_cp04_a_review",
       "result": "PASS",
-      "observation": "99.50: actual selected-file Figure wide/narrow and visible five-case table, state-specific 18 rationales, reviewed visual complement."
+      "observation": "99.50: actual selected-file Figure wide/narrow and visible five-case table, state-specific 18 rationales, reviewed visual complement. R3 unchanged scoped input/output applicability independently verified (source, VI/EN body, representation, interaction and Summary/resource identity); historical verdict retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-06": {
       "reviewer": "n01_baseline_ar07",
       "result": "PASS",
-      "observation": "Independent A R1 picture/registered six-step contract and actual narrow/wide no-JS/print capability; same material facts verified, R2 uses approved native matrix class locally."
+      "observation": "Independent A R1 picture/registered six-step contract and actual narrow/wide no-JS/print capability; same material facts verified, R2 uses approved native matrix class locally. R3 unchanged scoped input/output applicability independently verified (source, VI/EN body, representation, interaction and Summary/resource identity); historical verdict retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-08": {
-      "reviewer": "n01_cp08_ar06",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "98.70: three material probe-support locations and transfer, actual R2 static truth-grid mobile readability independently verified, no lost import/notification conditions. Expert PASS, learner NOT_VERIFIED."
+      "observation": "Actual exact R4 scoped expert teaching-sufficiency PASS; all 21 uniquely matched reviewed p/li nodes and 15 original material probe-support groups individually verified in actual current 7 bodies, unchanged all other DOM content verified by inverse neutralization. Historical actual Fresh-context learner contamination NOT_VERIFIED, unchanged R4 re-launch NOT_RUN; no empirical learner score."
     },
     "CP-09": {
-      "reviewer": "n01_baseline_ar07",
+      "reviewer": "n01_r3_ar07",
       "result": "PASS",
-      "observation": "Actual R2 named matrix 320/390/1440 JS/no-JS & print, local pan readable 5×5 rows, no fragmented words or page overflow. Six scenario steps 18 alternatives, artifact VI/EN browser PASS; previous exact config touch evidence applicable."
+      "observation": "Exact R4 independent actual browser 42/42 across 7 pages, 21 full/22 focus captures, 24/24 official contexts; all current changed text present, no route/HTTP/page overflow, verified exact unchanged 170 emitted assets, 68 Summary JSON, 4 Quiz/Practice route HTML, six VI/EN interactive and representation structures. All6 actual PDF/12 A4 pages unchanged in text/raster. Prior R3 interaction states applicable by verified identity."
     }
   },
   "density": {},
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Opened 2 exact VI/v1 A4 pages; notification/permission/channel conditions, compatibility and substantive references, no clipping.",
-    "sha256": "5bb627980c2a04d96bc6bcbae7a491c1171ebc947ed220d23fd74b5115174347"
+    "observation": "Opened 2 exact VI/v1 A4 pages; notification/permission/channel conditions, compatibility and substantive references, no clipping. R3 actual official PDF captured; full text and all page rasters independently verified equal to predecessor, new generated file hash only. R4 actual official captured PDF full text and all page raster output identical to previous exact product, generated file hash differs only generation; independent applicable receipt.",
+    "sha256": "3f48ff692424c4ad30039849804c03e9b33ffd1ef7349c862408d83fe372c71b"
   }
 }
 ```
@@ -343,60 +352,62 @@ Actual independent stage verdicts recorded below from the above actual roles/obs
 ```lesson-quality
 {
   "unit": "newbie-n01-permissions-system-context:vi",
-  "candidate": "8dd278c0b4e31ce39cde384985cde5d5ad775818",
-  "product": "a07e26cecc235ad88473c1d0058479888273e729df9eee054ec0c1dd46d5bab5",
+  "candidate": "6b3968af800fbe76de2901398963ad96bd5d8241",
+  "product": "32c8635d22e588f3256078e44297b3fd4d38ff79cc61f003b4e6269188502c02",
   "mode": "lesson",
-  "source": "6fa279d006b1c7395ca623b8e6067b3b181a31d949befa01af1a76a1e78fe63b",
+  "source": "d9f799daed8fd186c73b0034f861c70ba7ac32098c89f2a714009ffb9828ba0b",
   "summary": "e7bffcbd35b2968a355158700bb2fc8561626726adfbd46148dae5894ee3450a",
   "rendered": {
-    "/learn/newbie/computer-os/permissions-system-context/": "6f70f2c7af9f2e84435d5c401e83b2b67a1050cb2e50fca8a13cb95039396bd8",
-    "/en/learn/newbie/computer-os/permissions-system-context/": "6f70f2c7af9f2e84435d5c401e83b2b67a1050cb2e50fca8a13cb95039396bd8"
+    "/learn/newbie/computer-os/permissions-system-context/": "166056407e505a51c8050e5f4597f6864fdaadfd7e463a253dc2cacb383c6836",
+    "/en/learn/newbie/computer-os/permissions-system-context/": "166056407e505a51c8050e5f4597f6864fdaadfd7e463a253dc2cacb383c6836"
   },
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52161130618/artifacts/17996332666",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52217366567/artifacts/18018732283",
   "producers": [
     "n01_cp03_design",
     "n01_cp04_b",
     "n01_cp05_b_design",
-    "n01_cp07_b_impl"
+    "n01_cp07_b_impl",
+    "n01_r3_b",
+    "dnk22-owner-copyedit"
   ],
   "reviews": {
     "CP-03": {
-      "reviewer": "n01_cp03_review_ar06",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "R0 verified role-only independent comparison, three layers, Reader partial requirement/Contributor reopen and native learner action with no new engine."
+      "observation": "Independent R3 scoped concept review PASS under original approved outcome/brief; prior accepted design retained. Prose split by idea, glossary adjacent and no term wall or changed fixture. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-04": {
-      "reviewer": "n01_cp03_review_ar06",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "100.00: exact metadata/refs/outcome and two-role fixture conditions, three evidence actions/feedback and standalone Summary, all original facts retained."
+      "observation": "Exact independent R4 targeted editorial review; all 21 planned prose lines checked across seven pages, all other source lines/blank positions, tables/figures/InteractiveBlock/metadata/Summary preserved. No material issue."
     },
     "CP-05": {
       "reviewer": "n01_cp03_review_ar06",
       "result": "PASS",
-      "observation": "100.00: reviewed meaningful native tables, role steps and 9 specific option reasons, no redundant diagram; actual learner fit."
+      "observation": "100.00: reviewed meaningful native tables, role steps and 9 specific option reasons, no redundant diagram; actual learner fit. R3 .06 diagrams and interaction definitions were unchanged. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-06": {
-      "reviewer": "n01_cp06_b_review",
+      "reviewer": "n01_r3_ar07",
       "result": "PASS",
-      "observation": "Independent exact fixture SSR/ScenarioChoice and guard native fallback, .06 compact3-column comparison feasible; R2 uses previously supported named local scroll/matrix and literal timestamps, no shared change."
+      "observation": "Independent actual staged asset/body feasibility; exact 286/472 px raster, existing Picture/no-inline and component contract, 212 HTML/25139 links, no new engine; existing 1024–1040 narrow breakpoint retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-08": {
-      "reviewer": "n01_cp08_ar06",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "98.50: three actual support maps for permission-layer, role partial/persistence and controlled transfer; R2 four table visual fixes closed; local matrix pan P3 nonmaterial. Expert PASS, learner NOT_VERIFIED."
+      "observation": "Actual exact R4 scoped expert teaching-sufficiency PASS; all 21 uniquely matched reviewed p/li nodes and 15 original material probe-support groups individually verified in actual current 7 bodies, unchanged all other DOM content verified by inverse neutralization. Historical actual Fresh-context learner contamination NOT_VERIFIED, unchanged R4 re-launch NOT_RUN; no empirical learner score."
     },
     "CP-09": {
-      "reviewer": "n01_baseline_ar07",
+      "reviewer": "n01_r3_ar07",
       "result": "PASS",
-      "observation": "Exact R2 four corrected table contexts at320/390/1440 JS/noJS/print, named focus/local pan and row association, role intact timestamps/all columns390, no fragmented/outer overflow. 3-step ScenarioChoice 9 feedback and VI/EN browser PASS."
+      "observation": "Exact R4 independent actual browser 42/42 across 7 pages, 21 full/22 focus captures, 24/24 official contexts; all current changed text present, no route/HTTP/page overflow, verified exact unchanged 170 emitted assets, 68 Summary JSON, 4 Quiz/Practice route HTML, six VI/EN interactive and representation structures. All6 actual PDF/12 A4 pages unchanged in text/raster. Prior R3 interaction states applicable by verified identity."
     }
   },
   "density": {},
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Opened 2 exact VI/v1 A4 pages, three permission layers, Reader/Contributor contrast, actual report and refs; no clipping.",
-    "sha256": "0379abdd1446cbecd62e5d5332602a042e4246f4615446b822f4c6c0691d0f7d"
+    "observation": "Opened 2 exact VI/v1 A4 pages, three permission layers, Reader/Contributor contrast, actual report and refs; no clipping. R3 actual official PDF captured; full text and all page rasters independently verified equal to predecessor, new generated file hash only. R4 actual official captured PDF full text and all page raster output identical to previous exact product, generated file hash differs only generation; independent applicable receipt.",
+    "sha256": "1987fa05ac4cd20f25eb768d575beb8a7e44d7d6835ccdb48839771a42ec6928"
   }
 }
 ```
@@ -405,60 +416,61 @@ Actual independent stage verdicts recorded below from the above actual roles/obs
 ```lesson-quality
 {
   "unit": "newbie-n01-programs-processes-resources:vi",
-  "candidate": "8dd278c0b4e31ce39cde384985cde5d5ad775818",
-  "product": "a07e26cecc235ad88473c1d0058479888273e729df9eee054ec0c1dd46d5bab5",
+  "candidate": "6b3968af800fbe76de2901398963ad96bd5d8241",
+  "product": "32c8635d22e588f3256078e44297b3fd4d38ff79cc61f003b4e6269188502c02",
   "mode": "lesson",
-  "source": "9e0bd342e5ec51a29a24cd2ca4bfbf1930d2c716ca9a6eb8223344928043cd0f",
+  "source": "26bb8338c3dc1b1ad0b51b2749cda121f84bd1c84207dc8c09a76b74d390614a",
   "summary": "fb60b438092940381f7bddbfb2e105c7a045762a1927a6b5e6a49f6ffd89aa91",
   "rendered": {
-    "/learn/newbie/computer-os/programs-processes-resources/": "2b469e6d580dad189cedf02d971f4c978fe37929c98a726ebcc53ac165dbc7ef",
-    "/en/learn/newbie/computer-os/programs-processes-resources/": "2b469e6d580dad189cedf02d971f4c978fe37929c98a726ebcc53ac165dbc7ef"
+    "/learn/newbie/computer-os/programs-processes-resources/": "51906aa2ade0bcb7b3e7a6935088e928ecd6c02d48e762017e8604de45637c26",
+    "/en/learn/newbie/computer-os/programs-processes-resources/": "51906aa2ade0bcb7b3e7a6935088e928ecd6c02d48e762017e8604de45637c26"
   },
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52161130618/artifacts/17996332666",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52217366567/artifacts/18018732283",
   "producers": [
     "n01_cp03_design",
     "n01_cp04_b",
     "n01_cp05_b_design",
-    "n01_cp07_b_impl"
+    "n01_cp07_b_impl",
+    "dnk22-owner-copyedit"
   ],
   "reviews": {
     "CP-03": {
       "reviewer": "n01_cp03_review_ar06",
       "result": "PASS",
-      "observation": "R0 missing inline evidence decision corrected R1; three concrete Inspector evidence steps (scope, named OS exit vs closure, current refreshed/filter vs history), independent100.00."
+      "observation": "R0 missing inline evidence decision corrected R1; three concrete Inspector evidence steps (scope, named OS exit vs closure, current refreshed/filter vs history), independent100.00. R3 unchanged scoped input/output applicability independently verified (source, VI/EN body, representation, interaction and Summary/resource identity); historical verdict retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-04": {
-      "reviewer": "n01_cp03_review_ar06",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "R0 missing native unrelatedFeedback corrected R1 exactly three state-specific strings, independent PASS100, all18 previous reasons preserved; Summary factual timings preserved."
+      "observation": "Exact independent R4 targeted editorial review; all 21 planned prose lines checked across seven pages, all other source lines/blank positions, tables/figures/InteractiveBlock/metadata/Summary preserved. No material issue."
     },
     "CP-05": {
       "reviewer": "n01_cp03_review_ar06",
       "result": "PASS",
-      "observation": "100.00: actual program/process/window and aligned A/B/C timeline SVGs independently reproduced/inspected, all Inspector feedback incl native fallback."
+      "observation": "100.00: actual program/process/window and aligned A/B/C timeline SVGs independently reproduced/inspected, all Inspector feedback incl native fallback. R3 unchanged scoped input/output applicability independently verified (source, VI/EN body, representation, interaction and Summary/resource identity); historical verdict retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-06": {
       "reviewer": "n01_cp06_b_review",
       "result": "PASS",
-      "observation": "Independent pinned SSR fixture and pure Inspector 9 regions/9 singles/18 ordered pair mappings+3 native fallback actual; raster variants legible."
+      "observation": "Independent pinned SSR fixture and pure Inspector 9 regions/9 singles/18 ordered pair mappings+3 native fallback actual; raster variants legible. R3 unchanged scoped input/output applicability independently verified (source, VI/EN body, representation, interaction and Summary/resource identity); historical verdict retained. R4 verified exact unchanged original design, all 170 emitted assets, interaction/representation structures; current actual source/MDX-only text and 42 mobile/desktop/noJS/EN contexts independent revalidation, no new design/engine."
     },
     "CP-08": {
-      "reviewer": "n01_cp08_ar06",
+      "reviewer": "n01_r3_design_ar06",
       "result": "PASS",
-      "observation": "99.00: three actual probe support maps validate process/window, time interval and metric-scope transfer; exact render and standalone PDF, minor secondary wrap only. Expert PASS; learner NOT_VERIFIED."
+      "observation": "Actual exact R4 scoped expert teaching-sufficiency PASS; all 21 uniquely matched reviewed p/li nodes and 15 original material probe-support groups individually verified in actual current 7 bodies, unchanged all other DOM content verified by inverse neutralization. Historical actual Fresh-context learner contamination NOT_VERIFIED, unchanged R4 re-launch NOT_RUN; no empirical learner score."
     },
     "CP-09": {
-      "reviewer": "n01_baseline_ar07",
+      "reviewer": "n01_r3_ar07",
       "result": "PASS",
-      "observation": "3-stage ArtifactInspector 27 desktop+27 touch cases, third selection guard, native inline feedback focus/jump reset/reload independent, R2 rerender exact. Both locale routes browser PASS."
+      "observation": "Exact R4 independent actual browser 42/42 across 7 pages, 21 full/22 focus captures, 24/24 official contexts; all current changed text present, no route/HTTP/page overflow, verified exact unchanged 170 emitted assets, 68 Summary JSON, 4 Quiz/Practice route HTML, six VI/EN interactive and representation structures. All6 actual PDF/12 A4 pages unchanged in text/raster. Prior R3 interaction states applicable by verified identity."
     }
   },
   "density": {},
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Opened 2 exact VI/v1 A4 pages; aligned A/B/C comparison, correct continuation and CPU/RAM table, all readings intact.",
-    "sha256": "ab5b1dff60aaae717141db15acbd00e94dc6dcab11593de8666482e62a98be79"
+    "observation": "Opened 2 exact VI/v1 A4 pages; aligned A/B/C comparison, correct continuation and CPU/RAM table, all readings intact. R3 actual official PDF captured; full text and all page rasters independently verified equal to predecessor, new generated file hash only. R4 actual official captured PDF full text and all page raster output identical to previous exact product, generated file hash differs only generation; independent applicable receipt.",
+    "sha256": "b690b8f9ff4fecf5f76cba797bcf369f92e29dd119c0c51f1a4bb06eaccb8eeb"
   }
 }
 ```
@@ -510,3 +522,14 @@ Actual previously assigned AR-03 `n01_r3_b` resumed on exact owner commit (not o
 - `website/src/content/docs/learn/newbie/computer-os/_operating-systems.mdx` — `7fc9c28ad6ae0332855ba8509c0b880f80ba0e66`
 - `website/src/content/docs/learn/newbie/computer-os/_permissions-system-context.mdx` — `f042d0a184a13427bec2c0c9d5de5de98a3aca2a`
 Actual independent scoped AR-06 CP04 PASS receipt 7,694 B SHA256 `630232e5440068de70de28178d918da8c8d413960ddbdcd9aed3e75777801aee`, actual all 5 hunks and combined 7 files/21 changed lines, all other lines, blank-line positions, actual numeric/table/registered interactive/source/metadata/Summary preserved; zero material finding. This is preintegration editorial acceptance only. Independent AR07 exact render and CP08 affected teaching-sufficiency applicability must verify all changed bodies (not reuse R3 whole-page hashes); R3 raw SVG/interaction/Summary evidence can be reused only by verified applicability, all six current bound receipts must refer to actual R4 source/product. Independent AR08 separate product and ER05 pending. Model/effort actual UNKNOWN; requested Sol Ultra; no new parent task, no user-data/Hosted/PROD changes.
+
+### R4 exact scoped educational and technical evidence — frozen for independent final review
+
+Actual exact current source `6b3968af800fbe76de2901398963ad96bd5d8241`, tree `fedbd701d68fe2e951347ff75d8a936b2b4ce6bd`, product `32c8635d22e588f3256078e44297b3fd4d38ff79cc61f003b4e6269188502c02`; current dev base `bf6de43b8f8e572f36bf85debc6569f4a92af71c`. Producer actual complete receipt 18,787 B SHA256 `ca412b3c59c10cf71855e9dc10da7db9387715b1c8eb08ca696c9270e15e0390`, independent reconstructed product patch tree b55f2ec7503ee0b221b66a5d8de9e411c3f92e28 and exact owner base d3cd2c6bba6f69e1d035c1e9bc64fb49b1c73268. Actual owner external edit was not our child action; record actual origin and reconcile exact diff, no competing branch changes. Separate n01_r3_design_ar06 actual CP04 exact staged and CP08 rendered review, n01_r3_ar07 actual independent technical verification reactivated on exact source, n01_r3_final_ar08 independent final reviewer remains separate from all production and earlier QA. Requested GPT-6.2 Sol Ultra actual runtime model/effort UNKNOWN; no fallback claimed, no solo review.
+
+- **Actual independent CP08 expert PASS** receipt 18,027 B SHA256 `5454f78835b37ff4fdfa5b12cf7ff77e72c1447874db693e3cba07ac3b12e8c7`, all seven current bodies, 21 changed p/li uniquely mapped/visually inspected, all 15 original material teaching-support categories mapped actual current visible anchors. DOM inverse proof: neutralize each of only those 21 current/prior nodes and all seven canonical HTML bodies compare byte-identical, remaining markup/feedback/roles/fixtures preserved. Twelve current VI/EN canonical body digests newly verified, no issues or density. Historical three learner launches contaminated, NOT_VERIFIED; current R4 re-launch NOT_RUN (no changed teaching intent, probe or answer and no resolved contamination mechanism), no empirical learner score; independent expert scope only.
+- **Actual independent CP09 exact current PASS** receipt 6,474 B SHA256 `9bfcf587c8bbff7a8afd188ba3ea406dbae9910da83d999aa975bfa5081af8f6`. Actual current pinned Chrome 160.0.8195.19 isolated local exact product, 42/42 screen visits (all seven across 390 light/dark, 1440 light, 320 light, 390 EN fallback, 320 dark noJS actual Enter disclosure), all 21 revised phrases matched current context, zero document overflow, page errors or failed requests. Seven actual additional normal print-media visits, actual page raster inspection; all diagrams/tables/text present. 21 current full-page screenshots (7×3), 22 current focus crops, six actual Summary downloads. 170/170 emitted asset files and 68/68 Summary JSON byte-identical to prior exact R3, 4 VI/EN Quiz/Practice HTML identical, twelve VI/EN interaction/representation structures equal, only current learner-body fingerprints changed. Existing R3 SVG/interaction evidence reused by actual identity, not assumed current text screenshots. All six PDF extracted text and all 12 A4 page rasters identical across R2/R3/R4; new file bytes generation metadata only. Physical iPhone/Safari, actual screen-reader user and live Hosted Account/DB not run.
+- Official [source Website CI 52217366567](https://github.com/dnk22/tester-roadmap/actions/runs/52217366567) exact tested merge `894ee047267c76df59bcc75200a0d99c08bbffa8`. Actual regression job 161475011768 SUCCESS; lesson candidate 161475011245 and aggregate 161477853619 FAIL only stale R2 source/product/render review bindings, no rendered issue. Actual [candidate artifact 18018732283](https://github.com/dnk22/tester-roadmap/actions/runs/52217366567/artifacts/18018732283) 31,825,716 B SHA256 `f9c6f1a34860a868ed606fd0e5870fd64edbd253f7f5c90b3ec880252cf6d383`, actual 247 CRC-clean entries, 246 canonical hashes verified, 24/24 browser states, twelve current route hashes equal independent local, six actual official PDFs assessed. Raw machine JSON 186,653 B, six tuple evidence file 6,920 B SHA256 `5dcdb71fe95f332a0f76ca85ef21e34e971db74058bcf608388495e9f3b9ac5c`. Current source regression fixture [18017509559](https://github.com/dnk22/tester-roadmap/actions/runs/52217366567/artifacts/18017509559) GitHub metadata 13,390,817 B SHA256 `39a118d90e5b2de2d6bad1ce1c0fe2ea05aff5c5595ae4bdef6ae6b1f583f305`. Source [Database CI 52217366594](https://github.com/dnk22/tester-roadmap/actions/runs/52217366594) actual 4/4 SUCCESS, including isolated browser. No source retry or waived gate. Six canonical fenced review bindings above mechanically updated from the actual current tuple and actual independent scoped verdicts; predecessor immutable records preserve R2/R3 evidence and explicit failures. New exact CI on receipt-only frozen candidate mandatory.
+- Actual R4 supplemental package (not yet sent at freeze) 5,892,898 B SHA256 `8f5ce14df1c62b60f3a49b38c3e598269690f4096369ecbefa3bff7eef374c2e`, 50 CRC-clean entries/48 manifest hashes, owner Library validated: seven current full mobile, all 21 current wording crops, .00 desktop/dark, .02 full chart+caption, six current actual Summary PDFs, seven current learner-visible body resources, local/official actual browser/print/tuple provenance. Actual prior R3 native visual mobile screenshots and corrected .02 crop already delivered PO. This is exact supplemental current product evidence, not Hosted deployment, not empirical learner success or PO acceptance.
+
+Final AR-08 `n01_r3_final_ar08`: actual independent assignment launched during R3 before new PO review, no R3 final verdict issued; amended actual assignment on R4 current exact product. Independently confirmed original PO wording message, exact source owner and correction blobs, all 21 line edits, all protected structures, actual prior mobile ZIP versions, actual current 21 full/22 focus/6 PDF hashes, seven representative/all 21 current focus crops visually inspected, actual official R4 current artifact rehashed 247/246 and 24/24, 12 route hashes tied to local, all6 official text and twelve raster pages unchanged. Independent product and ER-05 distinct actual receipts remain pending on this frozen report; no self-audit or fabricated verdict. ER06 exact resulting CI/branch gate, PO merge separate. Actual one-writer safe expected-head, no production/Hosted DB/main mutation or new task.
