@@ -90,6 +90,10 @@ function expressiveCodeCopy(button) {
     Object.keys(attributes).length !== 3
   )
     return false;
+  // The emitted button has no type. A form owner would also make it submit;
+  // an explicit form attribute is already rejected by the exact attribute set.
+  for (let owner = button.parentNode; owner; owner = owner.parentNode)
+    if (owner.tagName === "form") return false;
   const significant = (node) =>
     children(node).filter(
       (child) =>

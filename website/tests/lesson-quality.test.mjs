@@ -166,6 +166,23 @@ test("copy lookalikes fail closed unless paired with their own visible framework
   }
 });
 
+test("an emitted Copy button that can also submit a form is not chrome", () => {
+  assert.equal(
+    unsupportedControls(table + details + "<form>" + httpCopy + "</form>")
+      .length,
+    1,
+  );
+  assert.equal(
+    unsupportedControls(
+      table +
+        details +
+        '<form id="order-form"></form>' +
+        httpCopy.replace("<button ", '<button form="order-form" '),
+    ).length,
+    1,
+  );
+});
+
 test("framework markup never exempts unrelated buttons or other standalone controls", () => {
   const ordinary = "<button>Run request</button>";
   const insideWrapper = httpCopy.replace(/<\/div>$/u, ordinary + "</div>");
