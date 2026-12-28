@@ -8,6 +8,8 @@
 
 ## Resume / next action
 
+**Intake claim (2026-12-28 ICT).** Exact verified base `a000bf5470d7409c4fa31f35ad325aaa86c3c897`; intended sole branch `content/n02-learning-experience-refinement`. #122/#123/#124 actual merged commits and exact applicable post-merge workflow conclusions verified via GitHub; scoped dependency rows terminal INTEGRATED. Live collaboration registry showed only Mít, matching branch absent, no matching open N02 PR; QA patrol remains separate. CLI task projection verified directly via node after pnpm wrapper failed to create its store. No child dispatched or substantive gate claimed yet. Next: scoped RF-01 reuse/capability baseline and independent storyboard/review; retain research and approved scope.
+
 On next existing intake, verify current dev, #124/#123/#122 merges and exact applicable CI, N01 accepted closure and N02 original integrated source/publication, any actual competing workers/claims/open PRs and applicable findings. If eligible, claim atomically and resolve pinned scoped roles/skills. Use accepted CP research as input, not redo research. Study N01 accepted visuals and central Vocabulary for reuse. Group only applicable risk-tiered checkpoints under OPT/QL; independent review for material instructional design/engine choices and actual candidate, preserve exact evidence and limitations. Follow brief §5–6 and existing MP/ER/QA gates. Return final PR to PO without automatic merge, publication or additional module admission.
 
 ## Checkpoints and verification
