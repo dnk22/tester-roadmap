@@ -21,7 +21,9 @@ version: 2
 Frontend gửi yêu cầu mua **2 M07**. Backend đọc giá và tồn kho từ Database. Giá mỗi sản phẩm là **40.000 đồng**.
 
 - **Kho còn 3:** Đủ hàng, nên Backend tính **2 × 40.000 đồng = 80.000 đồng**, ghi một đơn vào Database rồi trả mã đơn và tổng tiền để Frontend hiển thị.
-- **Lượt độc lập, kho còn 1:** Vẫn đặt 2 M07, nhưng Backend đọc kho và thấy không đủ. Backend trả lý do từ chối để Frontend hiển thị, không ghi đơn. Cả hai tình huống đều có phản hồi; chỉ khi kho đủ thì ứng dụng mới tạo đơn. Để kiểm tra, mở lại đơn theo cùng mã và so sánh số lượng, tổng tiền với màn hình xác nhận. Hai màn hình không tự chứng minh dữ liệu thực sự được lưu đúng.
+- **Lượt độc lập, kho còn 1:** Vẫn đặt 2 M07, nhưng Backend đọc kho và thấy không đủ. Backend trả lý do từ chối để Frontend hiển thị, không ghi đơn. Cả hai tình huống đều có phản hồi; chỉ khi kho đủ thì ứng dụng mới tạo đơn.
+
+Khi đơn đã được tạo ở tình huống kho đủ, mở lại theo cùng mã rồi so sánh số lượng và tổng tiền với màn hình xác nhận. Hai màn hình khớp nhau chưa chứng minh dữ liệu đã được lưu đúng.
 
 ## P02: kiểm tra thông báo và lịch phòng
 
