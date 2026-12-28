@@ -618,7 +618,7 @@ Actual [Website 52320440829](https://github.com/dnk22/tester-roadmap/actions/run
   "unit": "newbie-n04-website-operation:vi",
   "mode": "lesson",
   "source": "058c71b0793fc89b57778b2fdd06a9242e54803703faeda35b25de6a3af09448",
-  "summary": "3faa365293a3fc69169e364339a589d1d245cf5b875b8c69dd0c91a8",
+  "summary": "3faa365293a3fc69169e364339a589d1d21d9451d245cf5b875b8c69dd0c91a8",
   "rendered": {
     "/learn/newbie/web-api-fundamentals/website-operation/": "f1fb655ea869faba20d17d69b4c13ec52bdba85601e199d725d07d20e6c5e1b9",
     "/en/learn/newbie/web-api-fundamentals/website-operation/": "f1fb655ea869faba20d17d69b4c13ec52bdba85601e199d725d07d20e6c5e1b9"
@@ -673,3 +673,7 @@ Actual [Website 52320440829](https://github.com/dnk22/tester-roadmap/actions/run
   }
 }
 ```
+
+### ER05 initial exact metadata retry
+
+Independent AR08 audit of frozen 7b049f57c4c50bcab45e8a897fbf3d0a11188112 RETRY: one truncated literal in website-operation Summary SHA in current binding. Other three complete tuples and historical prefix verified. Mechanical correction restores exact authentic official/source SHA (64 hex characters) above; no product, review result or scope change. No prior ref pushed on this failed audit. Re-audit exact successor required.
