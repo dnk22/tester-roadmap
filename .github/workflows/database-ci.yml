@@ -11,6 +11,8 @@ on:
       - "scripts/pdf.css"
       - "scripts/docs/ci-scope.mjs"
       - "scripts/docs/ci-scope.test.mjs"
+      - "scripts/docs/ci-lanes.mjs"
+      - "scripts/docs/ci-lanes.test.mjs"
       - "scripts/docs/publication-ci-catchup.mjs"
       - "scripts/docs/publication-ci-catchup.test.mjs"
       - "scripts/docs/automatic-task-closure.mjs"
@@ -66,12 +68,14 @@ jobs:
         with:
           fetch-depth: 0 # The Question Bank smoke replays the reviewed historical baseline.
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: website/.node-version
       - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
         with:
           package_json_file: website/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
       - name: Install pinned browser dependencies
         working-directory: website
         run: |
