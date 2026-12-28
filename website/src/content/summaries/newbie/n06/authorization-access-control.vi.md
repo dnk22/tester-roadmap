@@ -48,7 +48,13 @@ Giao diện có thể đưa người dùng về màn hình đăng nhập theo th
 4. **10:06:** Không có phiên khi mở vùng chi tiết. Mã 401, không trả chi tiết đơn.
 5. **10:09:** C có phiên, xem D17 thuộc Bắc. Mã 200, có nút duyệt; C không thực hiện thao tác duyệt.
 
-Ở mốc 10:06, phải so với quy định thiếu phiên, không phải quy định đọc ngoài phạm vi. Cả mã 401 và việc không có chi tiết đơn đều đúng yêu cầu. Khi ghi chú một kết quả, nêu mốc, tài khoản hoặc trạng thái phiên, quy định, điều phải xảy ra và điều đã quan sát. Không kết luận nguyên nhân nội bộ hoặc kết quả của thao tác chưa thực hiện.
+Ở mốc 10:06, phải so với quy định thiếu phiên, không phải quy định đọc ngoài phạm vi. Cả mã 401 và việc không có chi tiết đơn đều đúng yêu cầu.
+
+**Tự đối chiếu:** Dựa vào năm dòng quan sát trên, bạn hãy viết ba dòng:
+
+1. Chỉ ra mốc không đúng yêu cầu, tài khoản hoặc trạng thái phiên và quy định bị vi phạm.
+2. So sánh mã trả về và việc có hay không có chi tiết đơn giữa kỳ vọng và thực tế.
+3. Nêu điều chưa thể kết luận; không suy đoán nguyên nhân nội bộ hay kết quả của thao tác chưa thực hiện.
 
 ## Tài liệu tham khảo
 
