@@ -19,10 +19,10 @@
     .label{font-size:14px}
     .label-strong{font-weight:700;fill:#7c2d12}
   </style>
-  <path class="edge" marker-end="url(#arrow)" d="M94 53V40H291V53"/>
-  <path class="edge" marker-end="url(#arrow)" d="M333 53V40H530V53"/>
-  <path class="edge" marker-end="url(#arrow)" d="M291 119V137H94V119"/>
-  <path class="edge" marker-end="url(#arrow)" d="M530 119V137H333V119"/>
+  <path class="edge" marker-end="url(#arrow)" d="M151 53V46Q151 40 157 40H241Q247 40 247 46V53"/>
+  <path class="edge" marker-end="url(#arrow)" d="M377 53V46Q377 40 383 40H467Q473 40 473 46V53"/>
+  <path class="edge" marker-end="url(#arrow)" d="M247 119V129Q247 137 239 137H159Q151 137 151 129V119"/>
+  <path class="edge" marker-end="url(#arrow)" d="M473 119V129Q473 137 465 137H385Q377 137 377 129V119"/>
   <rect class="node focus" x="7" y="54" width="174" height="64" rx="10"/>
   <text class="main" x="106" y="83">Ứng dụng</text>
   <text class="main" x="106" y="101">Camera</text>

@@ -31,20 +31,20 @@
   <rect class="node" x="5" y="382" width="278" height="62" rx="10"/>
   <text class="main" x="144" y="409">Phần cứng</text>
   <text class="sub" x="144" y="427">CPU, RAM, lưu trữ</text>
-  <path class="edge" marker-end="url(#arrow)" d="M45 154V168H11V216H45V237"/>
-  <path class="edge" marker-end="url(#arrow)" d="M243 238V216H277V168H243V155"/>
-  <path class="edge" marker-end="url(#arrow)" d="M45 300V313H11V358H45V381"/>
-  <path class="edge" marker-end="url(#arrow)" d="M243 382V358H277V313H243V301"/>
-  <rect class="tag" x="16.5" y="177" width="117" height="42" rx="6"/>
-  <text class="label" x="75" y="194">Yêu cầu đọc</text>
-  <text class="label" x="75" y="211">/ hiển thị</text>
-  <rect class="tag" x="152" y="177" width="116" height="42" rx="6"/>
-  <text class="label" x="210" y="194">Dữ liệu</text>
-  <text class="label" x="210" y="211">/ kết quả</text>
-  <rect class="tag" x="17.5" y="317" width="119" height="42" rx="6"/>
-  <text class="label" x="77" y="334">Phối hợp đọc</text>
-  <text class="label" x="77" y="351">và hiển thị</text>
-  <rect class="tag" x="152" y="317" width="116" height="42" rx="6"/>
-  <text class="label" x="210" y="334">Dữ liệu /</text>
-  <text class="label" x="210" y="351">kết quả xử lý</text>
+  <path class="edge" marker-end="url(#arrow)" d="M17 154V237"/>
+  <path class="edge" marker-end="url(#arrow)" d="M271 238V155"/>
+  <path class="edge" marker-end="url(#arrow)" d="M17 300V381"/>
+  <path class="edge" marker-end="url(#arrow)" d="M271 382V301"/>
+  <rect class="tag" x="28" y="177" width="112" height="42" rx="6"/>
+  <text class="label" x="84" y="194">Yêu cầu đọc</text>
+  <text class="label" x="84" y="211">/ hiển thị</text>
+  <rect class="tag" x="148" y="177" width="112" height="42" rx="6"/>
+  <text class="label" x="204" y="194">Dữ liệu</text>
+  <text class="label" x="204" y="211">/ kết quả</text>
+  <rect class="tag" x="28" y="317" width="112" height="42" rx="6"/>
+  <text class="label" x="84" y="334">Phối hợp đọc</text>
+  <text class="label" x="84" y="351">và hiển thị</text>
+  <rect class="tag" x="148" y="317" width="112" height="42" rx="6"/>
+  <text class="label" x="204" y="334">Dữ liệu /</text>
+  <text class="label" x="204" y="351">kết quả xử lý</text>
 </svg>

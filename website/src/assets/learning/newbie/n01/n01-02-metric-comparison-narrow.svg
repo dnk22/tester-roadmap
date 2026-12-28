@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 695" width="288" height="695">
+  <title>So số đo khi mở báo cáo: lượt A và lượt B</title>
+  <style>
+    .panel{fill:#f8fafc;stroke:#bdc9d6}
+    .track{fill:#e0e8ef}
+    .bar-a{fill:#52677e}
+    .bar-b{fill:#15736c}
+    .axis{fill:none;stroke:#69798b;stroke-width:1.3}
+    text{font-family:"Be Vietnam Pro","DejaVu Sans",sans-serif;fill:#1e293b;font-size:16px}
+    .title{font-size:18px;font-weight:700}
+    .scope{fill:#44566a;font-size:15px}
+    .run,.value{font-weight:700}
+    .value,.axis-end{text-anchor:end}
+  </style>
+  <g transform="translate(1 1)">
+    <rect class="panel" x=".5" y=".5" width="285" height="111" rx="9"/>
+    <text class="title" x="12" y="22">Mở đến khi thao tác được</text>
+    <text class="scope" x="12" y="41">Tính từ lúc chọn Mở</text>
+    <rect class="track" x="36" y="51" width="146" height="10"/>
+    <rect class="track" x="36" y="71" width="146" height="10"/>
+    <rect class="bar-a" x="36" y="51" width="73" height="10"/>
+    <rect class="bar-b" x="36" y="71" width="133.83" height="10"/>
+    <text class="run" x="12" y="61">A</text>
+    <text class="run" x="12" y="81">B</text>
+    <text class="value" x="274" y="61">6 giây</text>
+    <text class="value" x="274" y="81">11 giây</text>
+    <path class="axis" d="M36 94V88H182V94"/>
+    <text class="scope" x="36" y="106">0</text>
+    <text class="scope axis-end" x="182" y="106">12 giây</text>
+  </g>
+  <g transform="translate(1 117)">
+    <rect class="panel" x=".5" y=".5" width="285" height="111" rx="9"/>
+    <text class="title" x="12" y="22">CPU toàn máy</text>
+    <text class="scope" x="12" y="41">Trung bình 4 giây đầu</text>
+    <rect class="track" x="36" y="51" width="146" height="10"/>
+    <rect class="track" x="36" y="71" width="146" height="10"/>
+    <rect class="bar-a" x="36" y="51" width="70.08" height="10"/>
+    <rect class="bar-b" x="36" y="71" width="106.58" height="10"/>
+    <text class="run" x="12" y="61">A</text>
+    <text class="run" x="12" y="81">B</text>
+    <text class="value" x="274" y="61">48%</text>
+    <text class="value" x="274" y="81">73%</text>
+    <path class="axis" d="M36 94V88H182V94"/>
+    <text class="scope" x="36" y="106">0</text>
+    <text class="scope axis-end" x="182" y="106">100%</text>
+  </g>
+  <g transform="translate(1 233)">
+    <rect class="panel" x=".5" y=".5" width="285" height="111" rx="9"/>
+    <text class="title" x="12" y="22">RAM toàn máy</text>
+    <text class="scope" x="12" y="41">Đang dùng ở giây thứ 4</text>
+    <rect class="track" x="36" y="51" width="146" height="10"/>
+    <rect class="track" x="36" y="71" width="146" height="10"/>
+    <rect class="bar-a" x="36" y="51" width="102.2" height="10"/>
+    <rect class="bar-b" x="36" y="71" width="124.1" height="10"/>
+    <text class="run" x="12" y="61">A</text>
+    <text class="run" x="12" y="81">B</text>
+    <text class="value" x="274" y="61">5,6 / 8 GB</text>
+    <text class="value" x="274" y="81">6,8 / 8 GB</text>
+    <path class="axis" d="M36 94V88H182V94"/>
+    <text class="scope" x="36" y="106">0</text>
+    <text class="scope axis-end" x="182" y="106">8 GB</text>
+  </g>
+  <g transform="translate(1 349)">
+    <rect class="panel" x=".5" y=".5" width="285" height="111" rx="9"/>
+    <text class="title" x="12" y="22">Chỗ trống trên ổ</text>
+    <text class="scope" x="12" y="41">Trước khi mở, theo thang minh họa</text>
+    <rect class="track" x="36" y="51" width="146" height="10"/>
+    <rect class="track" x="36" y="71" width="146" height="10"/>
+    <rect class="bar-a" x="36" y="51" width="116.8" height="10"/>
+    <rect class="bar-b" x="36" y="71" width="116.8" height="10"/>
+    <text class="run" x="12" y="61">A</text>
+    <text class="run" x="12" y="81">B</text>
+    <text class="value" x="274" y="61">24 GB</text>
+    <text class="value" x="274" y="81">24 GB</text>
+    <path class="axis" d="M36 94V88H182V94"/>
+    <text class="scope" x="36" y="106">0</text>
+    <text class="scope axis-end" x="182" y="106">30 GB</text>
+  </g>
+  <g transform="translate(1 465)">
+    <rect class="panel" x=".5" y=".5" width="285" height="111" rx="9"/>
+    <text class="title" x="12" y="22">Đọc trên ổ theo dõi</text>
+    <text class="scope" x="12" y="41">Trung bình 4 giây đầu</text>
+    <rect class="track" x="36" y="51" width="146" height="10"/>
+    <rect class="track" x="36" y="71" width="146" height="10"/>
+    <rect class="bar-a" x="36" y="51" width="58.4" height="10"/>
+    <rect class="bar-b" x="36" y="71" width="146" height="10"/>
+    <text class="run" x="12" y="61">A</text>
+    <text class="run" x="12" y="81">B</text>
+    <text class="value" x="274" y="61">12 MB/s</text>
+    <text class="value" x="274" y="81">30 MB/s</text>
+    <path class="axis" d="M36 94V88H182V94"/>
+    <text class="scope" x="36" y="106">0</text>
+    <text class="scope axis-end" x="182" y="106">30 MB/s</text>
+  </g>
+  <g transform="translate(1 581)">
+    <rect class="panel" x=".5" y=".5" width="285" height="111" rx="9"/>
+    <text class="title" x="12" y="22">Ghi trên ổ theo dõi</text>
+    <text class="scope" x="12" y="41">Trung bình 4 giây đầu</text>
+    <rect class="track" x="36" y="51" width="146" height="10"/>
+    <rect class="track" x="36" y="71" width="146" height="10"/>
+    <rect class="bar-a" x="36" y="51" width="4.87" height="10"/>
+    <rect class="bar-b" x="36" y="71" width="43.8" height="10"/>
+    <text class="run" x="12" y="61">A</text>
+    <text class="run" x="12" y="81">B</text>
+    <text class="value" x="274" y="61">1 MB/s</text>
+    <text class="value" x="274" y="81">9 MB/s</text>
+    <path class="axis" d="M36 94V88H182V94"/>
+    <text class="scope" x="36" y="106">0</text>
+    <text class="scope axis-end" x="182" y="106">30 MB/s</text>
+  </g>
+</svg>

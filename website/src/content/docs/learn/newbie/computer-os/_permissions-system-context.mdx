@@ -41,7 +41,9 @@ references:
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
-Bạn chọn ảnh lịch học. Ảnh hiện đúng trong ô soạn, nhưng bấm **Gửi** thì ứng dụng báo “Không thể gửi”. Một bạn khác lại gửi được chính ảnh ấy. Trước khi đề nghị cấp thêm quyền đọc ảnh, hãy xác định thao tác nào đã làm được và thao tác nào bị chặn.
+Bạn chọn ảnh lịch học. Ảnh hiện đúng trong ô soạn, nhưng bấm **Gửi** thì ứng dụng báo “Không thể gửi”. Một bạn khác lại gửi được chính ảnh ấy.
+
+Trước khi đề nghị cấp thêm quyền đọc ảnh, hãy xác định thao tác nào đã làm được và thao tác nào bị chặn.
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
@@ -55,7 +57,9 @@ Bạn chọn ảnh lịch học. Ảnh hiện đúng trong ô soạn, nhưng b�
 
 Mai chia sẻ tệp lịch với bạn. Bạn đọc được giờ học nhưng không được ghi đè lên lịch để sửa một dòng. Tài khoản và tệp vẫn như cũ; thứ thay đổi là **thao tác**, từ đọc sang ghi.
 
-**Permission (quyền cho biết ai được làm gì với tài nguyên nào)** có thể áp dụng cho một người, một tài khoản hoặc một ứng dụng. Tài nguyên là thứ bên đó muốn dùng, chẳng hạn tệp ảnh, thư viện ảnh, máy ảnh hoặc phòng trò chuyện. Từ lúc chọn ảnh đến lúc gửi, hãy xem riêng từng nơi quyết định quyền:
+**Permission (quyền cho biết ai được làm gì với tài nguyên nào)** có thể áp dụng cho một người, một tài khoản hoặc một ứng dụng. Tài nguyên là thứ bên đó muốn dùng, chẳng hạn tệp ảnh, thư viện ảnh, máy ảnh hoặc phòng trò chuyện.
+
+Từ lúc chọn ảnh đến lúc gửi, hãy xem riêng từng nơi quyết định quyền:
 
 <div class="lc-table-scroll lc-table-scroll--matrix" role="region" aria-label="So sánh quyền ở ba nơi, có thể cuộn ngang" tabIndex="0">
 
@@ -67,15 +71,28 @@ Mai chia sẻ tệp lịch với bạn. Bạn đọc được giờ học nhưng
 
 </div>
 
-Trên Android, **Photo Picker (bộ chọn ảnh của hệ thống)** có thể [cho ứng dụng nhận riêng ảnh bạn chọn](https://developer.android.com/training/data-storage/shared/photo-picker?hl=vi), thay vì cho đọc cả thư viện. Không phải ứng dụng nào cũng dùng cách này. **Preview (bản xem trước giúp bạn đối chiếu ảnh đã chọn)** chỉ cho thấy ảnh nào xuất hiện trong ô soạn. Nó chưa chứng minh ứng dụng đọc được các ảnh khác, tài khoản được gửi tin hoặc tin sẽ còn khi mở lại phòng.
+Trên Android, **Photo Picker (bộ chọn ảnh của hệ thống)** có thể [cho ứng dụng nhận riêng ảnh bạn chọn](https://developer.android.com/training/data-storage/shared/photo-picker?hl=vi), thay vì cho đọc cả thư viện. Không phải ứng dụng nào cũng dùng cách này.
+
+**Preview (bản xem trước giúp bạn đối chiếu ảnh đã chọn)** chỉ cho thấy ảnh nào xuất hiện trong ô soạn. Nó chưa chứng minh ứng dụng đọc được các ảnh khác, tài khoản được gửi tin hoặc tin sẽ còn khi mở lại phòng.
 
 ### Đã đăng nhập không có nghĩa được làm mọi việc
 
-Cùng một tài khoản học viên có thể đăng tin ở phòng thảo luận nhưng chỉ đọc ở phòng thông báo, nơi chỉ giáo viên được đăng. **Authentication (xác minh bạn là ai)** kiểm tra danh tính khi đăng nhập. **Authorization (xác định tài khoản được phép làm gì)** có thể xét vai trò trong từng phòng. Bạn không cần đổi danh tính để hiểu vì sao kết quả khác nhau giữa hai phòng.
+Cùng một tài khoản học viên có thể đăng tin ở phòng thảo luận nhưng chỉ đọc ở phòng thông báo, nơi chỉ giáo viên được đăng.
+
+- **Authentication (xác minh bạn là ai):** kiểm tra danh tính khi đăng nhập.
+- **Authorization (xác định tài khoản được phép làm gì):** có thể xét vai trò trong từng phòng.
+
+Bạn không cần đổi danh tính để hiểu vì sao kết quả khác nhau giữa hai phòng.
 
 Trên Mac, người dùng tiêu chuẩn có thể đổi thiết lập cá nhân; người quản trị còn có thể quản lý tài khoản khác trên máy. Đó là quyền **trên máy**. Người quản trị máy ở nhà vẫn có thể là học viên không được đăng tin trong phòng thông báo.
 
-**Least privilege (nguyên tắc chỉ dùng quyền cần cho việc đang làm)** giúp tránh cấp thừa quyền và giữ phép thử đúng bối cảnh. Nếu bộ chọn đã cấp riêng ảnh lịch có sẵn, ứng dụng không cần đọc cả thư viện để lấy ảnh đó. Tài khoản vẫn cần quyền gửi vào đúng phòng. Nếu người dùng thường gặp lỗi, thử bằng quyền quản trị có thể làm lỗi biến mất; điều đó không cho biết người dùng ban đầu sẽ gặp gì. Hãy thử bằng quyền đã chuẩn bị; nếu bị từ chối thì ghi kết quả, không tăng quyền hay tìm cách vượt qua. Nếu chưa có tài khoản mẫu phù hợp, ghi điều kiện còn thiếu.
+**Least privilege (nguyên tắc chỉ dùng quyền cần cho việc đang làm)** giúp tránh cấp thừa quyền và giữ phép thử đúng bối cảnh.
+
+Nếu bộ chọn đã cấp riêng ảnh lịch có sẵn, ứng dụng không cần đọc cả thư viện để lấy ảnh đó. Tài khoản vẫn cần quyền gửi vào đúng phòng.
+
+Nếu người dùng thường gặp lỗi, thử bằng quyền quản trị có thể làm lỗi biến mất; điều đó không cho biết người dùng ban đầu sẽ gặp gì.
+
+Hãy thử bằng quyền đã chuẩn bị; nếu bị từ chối thì ghi kết quả, không tăng quyền hay tìm cách vượt qua. Nếu chưa có tài khoản mẫu phù hợp, ghi điều kiện còn thiếu.
 
 ## So sánh hai lượt, chỉ đổi vai trò
 
@@ -84,7 +101,10 @@ Trên Mac, người dùng tiêu chuẩn có thể đổi thiết lập cá nhân
 - **Reader (người chỉ được đọc tin):** phải thấy lời từ chối nói rõ vai trò này không được gửi; phòng không được có tin mới.
 - **Contributor (người được đóng góp tin):** được gửi một tin kèm đúng ảnh; tin phải còn khi mở lại phòng.
 
-**Môi trường kiểm thử** là các điều kiện có mặt khi bạn thử. **Build (bản dựng xác định bản ứng dụng đã cài)** giúp phân biệt hai bản cùng mang tên 2.4. **Locale (thiết lập ngôn ngữ và vùng ảnh hưởng cách hiển thị)** giúp đối chiếu đúng câu tiếng Việt và cách ứng dụng trình bày thông tin.
+**Môi trường kiểm thử** là các điều kiện có mặt khi bạn thử. Hai chi tiết giúp người khác đối chiếu đúng lượt thử:
+
+- **Build (bản dựng xác định bản ứng dụng đã cài):** giúp phân biệt hai bản cùng mang tên 2.4.
+- **Locale (thiết lập ngôn ngữ và vùng ảnh hưởng cách hiển thị):** giúp đối chiếu đúng câu tiếng Việt và cách ứng dụng trình bày thông tin.
 
 <div class="lc-table-scroll lc-table-scroll--matrix" role="region" aria-label="Điều kiện giữ nguyên giữa hai lượt thử, có thể cuộn ngang" tabIndex="0">
 
@@ -97,7 +117,9 @@ Trên Mac, người dùng tiêu chuẩn có thể đổi thiết lập cá nhân
 
 </div>
 
-Đây là **hai lượt mô phỏng độc lập**. Mỗi lượt bắt đầu từ một bản sao của phòng trống, không dùng tiếp phòng sau lượt kia; chỉ vai trò trong phòng đổi từ Reader sang Contributor. Nếu thực tế buộc phải dùng hai tài khoản khác nhau, ghi mã mẫu và vai trò từng tài khoản. Khi đó cả danh tính lẫn vai trò đều đổi, nên chưa thể tách riêng ảnh hưởng của vai trò.
+Đây là **hai lượt mô phỏng độc lập**. Mỗi lượt bắt đầu từ một bản sao của phòng trống, không dùng tiếp phòng sau lượt kia; chỉ vai trò trong phòng đổi từ Reader sang Contributor.
+
+Nếu thực tế buộc phải dùng hai tài khoản khác nhau, ghi mã mẫu và vai trò từng tài khoản. Khi đó cả danh tính lẫn vai trò đều đổi, nên chưa thể tách riêng ảnh hưởng của vai trò.
 
 ### Chọn ảnh, gửi một lần, mở lại
 
@@ -107,7 +129,10 @@ Các giờ dưới đây chỉ minh họa thứ tự, không phải thời gian 
 2. **09:01:** bấm **Gửi** một lần trong ca giả định. Ghi nguyên văn thông báo nếu có và số tin mới.
 3. **09:02:** rời phòng rồi mở lại đúng phòng. Đếm lại tin và đối chiếu ảnh đính kèm nếu có.
 
-**Expected Result (điều cần xảy ra theo yêu cầu)** và **Actual Result (điều thực sự quan sát được trong lượt thử)** phải được xét riêng ở từng bước:
+Ở mỗi bước, hãy đối chiếu riêng hai điều:
+
+- **Expected Result (điều cần xảy ra theo yêu cầu).**
+- **Actual Result (điều thực sự quan sát được trong lượt thử).**
 
 <div class="lc-table-scroll" role="region" aria-label="Đối chiếu các bước và kết quả Reader, Contributor, có thể cuộn ngang" tabIndex="0">
 
@@ -119,7 +144,9 @@ Các giờ dưới đây chỉ minh họa thứ tự, không phải thời gian 
 
 </div>
 
-Ảnh giống nhau đã hiện ở bước đầu; sự khác biệt xuất hiện ở bước gửi. Với Reader, việc chặn gửi là đúng, nhưng câu chung “Không thể gửi” không nói cho người đọc biết vai trò của mình không được gửi. Báo **phần thiếu của yêu cầu**, không quy sang việc cấp thêm quyền đọc ảnh hay dùng máy ảnh.
+Ảnh giống nhau đã hiện ở bước đầu; sự khác biệt xuất hiện ở bước gửi.
+
+Với Reader, việc chặn gửi là đúng, nhưng câu chung “Không thể gửi” không nói cho người đọc biết vai trò của mình không được gửi. Báo **phần thiếu của yêu cầu**, không quy sang việc cấp thêm quyền đọc ảnh hay dùng máy ảnh.
 
 <InteractiveBlock
   locale="vi"
@@ -221,9 +248,14 @@ Các giờ dưới đây chỉ minh họa thứ tự, không phải thời gian 
 
 ### Viết báo cáo sao cho người khác thử lại được
 
-**Phòng mẫu: thông báo không nêu lý do khi Reader gửi ảnh.** Kèm điều kiện trong bảng và ba bước của ca A. Viết mong đợi: “Thông báo nêu rõ người chỉ đọc không được gửi; phòng không có tin mới.” Viết thực tế: “Chỉ hiện ‘Không thể gửi’ ở 09:01; mở lại đúng phòng lúc 09:02, vẫn không có tin.”
+**Phòng mẫu: thông báo không nêu lý do khi Reader gửi ảnh.** Kèm điều kiện trong bảng và ba bước của ca A.
 
-“Ứng dụng có thể dùng chung một câu cho nhiều lần từ chối” là giả thuyết, không phải kết quả quan sát. Nếu cần minh họa, dùng ảnh từ dữ liệu mẫu; cắt phần thừa và che tên, ảnh đại diện, tên phòng và ảnh thu nhỏ. Thay tên riêng trong đường dẫn nhưng giữ cấu trúc cần thử lại. Không chia sẻ mật khẩu, mã thiết bị hay nhật ký thô.
+- **Mong đợi:** “Thông báo nêu rõ người chỉ đọc không được gửi; phòng không có tin mới.”
+- **Thực tế:** “Chỉ hiện ‘Không thể gửi’ ở 09:01; mở lại đúng phòng lúc 09:02, vẫn không có tin.”
+
+“Ứng dụng có thể dùng chung một câu cho nhiều lần từ chối” là giả thuyết, không phải kết quả quan sát.
+
+Nếu cần minh họa, dùng ảnh từ dữ liệu mẫu; cắt phần thừa và che tên, ảnh đại diện, tên phòng và ảnh thu nhỏ. Thay tên riêng trong đường dẫn nhưng giữ cấu trúc cần thử lại. Không chia sẻ mật khẩu, mã thiết bị hay nhật ký thô.
 
 ## Giữ nguyên điều gì khi thử ở nơi khác?
 
@@ -236,9 +268,16 @@ Các giờ dưới đây chỉ minh họa thứ tự, không phải thời gian 
 
 </div>
 
-**Lưu bản sao.** “Không ghi đè được tệp gốc nhưng lưu được ở nơi khác” đã đổi cả thao tác lẫn nơi lưu. Dùng cùng lệnh **Lưu bản sao** ở hai thư mục. Ở nơi chỉ đọc, nếu yêu cầu là giải thích rõ lý do từ chối, không tạo bản sao và không sửa nguồn, kiểm tra đủ ba điều. Ở nơi được tạo và đọc tệp, mở lại bản sao đúng đường dẫn để đối chiếu và kiểm tra nguồn vẫn nguyên. Với câu “Không lưu được”, ghi quyền, vị trí và câu báo; dung lượng trống là điều kiện cần kiểm tra riêng, không phải tên gọi khác của quyền ghi.
+**Lưu bản sao.** “Không ghi đè được tệp gốc nhưng lưu được ở nơi khác” đã đổi cả thao tác lẫn nơi lưu. Dùng cùng lệnh **Lưu bản sao** ở hai thư mục:
 
-**Đọc ngày hẹn.** Đổi vùng làm ngày hiện từ `05/04` thành `04/05`. Kiểm tra quy ước của từng vùng và mở dạng hiển thị có tên tháng. Nếu cả hai đều là 5 tháng 4, chỉ cách viết đổi. Nếu một bên cho thấy 4 tháng 5, báo rõ khác biệt về ngày hẹn. Chưa có căn cứ quy cho quyền đặt lịch.
+- Ở nơi chỉ đọc, nếu yêu cầu là giải thích rõ lý do từ chối, không tạo bản sao và không sửa nguồn, kiểm tra đủ ba điều.
+- Ở nơi được tạo và đọc tệp, mở lại bản sao đúng đường dẫn để đối chiếu và kiểm tra nguồn vẫn nguyên.
+
+Với câu “Không lưu được”, ghi quyền, vị trí và câu báo; dung lượng trống là điều kiện cần kiểm tra riêng, không phải tên gọi khác của quyền ghi.
+
+**Đọc ngày hẹn.** Đổi vùng làm ngày hiện từ `05/04` thành `04/05`. Kiểm tra quy ước của từng vùng và mở dạng hiển thị có tên tháng.
+
+Nếu cả hai đều là 5 tháng 4, chỉ cách viết đổi. Nếu một bên cho thấy 4 tháng 5, báo rõ khác biệt về ngày hẹn. Chưa có căn cứ quy cho quyền đặt lịch.
 
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 

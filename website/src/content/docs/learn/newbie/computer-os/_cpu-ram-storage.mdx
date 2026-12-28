@@ -43,6 +43,8 @@ import Figure from "../../../../../features/learning/content/Figure.astro";
 import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 import memoryRolesNarrow from "../../../../../assets/learning/newbie/n01/n01-02-memory-roles-narrow.svg?url&no-inline";
 import memoryRolesWide from "../../../../../assets/learning/newbie/n01/n01-02-memory-roles-wide.svg?url&no-inline";
+import metricComparisonNarrow from "../../../../../assets/learning/newbie/n01/n01-02-metric-comparison-narrow.svg?url&no-inline";
+import metricComparisonWide from "../../../../../assets/learning/newbie/n01/n01-02-metric-comparison-wide.svg?url&no-inline";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
 
 Bạn sửa một khoản trong bảng chi phí. Ô tổng đổi từ **50** thành **55** dù bạn chưa bấm Lưu. Vì sao số mới đã hiện? Khi đóng bảng và mở lại tệp, số nào sẽ xuất hiện?
@@ -237,6 +239,25 @@ Dưới đây là **số liệu minh họa**. Hai lượt dùng cùng máy, mở
 | Ghi trên ổ theo dõi, trung bình 4 giây đầu  | 1 MB/s     | 9 MB/s     |
 
 </div>
+
+<Figure caption="Chỉ so độ dài thanh A và B trong cùng một ô. Mốc 30 GB ở ô chỗ trống là giới hạn của thang, không phải dung lượng ổ. Các số đo chưa đủ để kết luận vì sao lượt B mở lâu hơn.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={metricComparisonNarrow}
+      width={288}
+      height={695}
+    />
+    <img
+      src={metricComparisonWide}
+      width={592}
+      height={347}
+      alt="Biểu đồ đối chiếu số liệu minh họa ở bảng trên: lượt B mở lâu hơn; CPU, RAM đang dùng và tốc độ đọc, ghi cao hơn. Chỗ trống trên ổ trước khi mở bằng nhau."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
 Lượt B lâu hơn 5 giây. Muốn biết 11 giây có đạt yêu cầu không, cần biết thời gian cho phép. Đọc số đo đúng phạm vi trước khi tìm hiểu vì sao B lâu hơn:
 

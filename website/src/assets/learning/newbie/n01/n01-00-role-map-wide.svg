@@ -20,10 +20,10 @@
     .label-strong{font-weight:700;fill:#7c2d12}
   </style>
   <path class="edge" marker-end="url(#arrow)" d="M142 111H161"/>
-  <path class="edge" marker-end="url(#arrow)" d="M230 76V55H370V76"/>
-  <path class="edge" marker-end="url(#arrow)" d="M410 76V55H550V76"/>
-  <path class="edge" marker-end="url(#arrow)" d="M370 152V171H230V152"/>
-  <path class="edge" marker-end="url(#arrow)" d="M550 152V171H410V152"/>
+  <path class="edge" marker-end="url(#arrow)" d="M266 76V66Q266 56 276 56H332Q342 56 342 66V76"/>
+  <path class="edge" marker-end="url(#arrow)" d="M447 76V66Q447 56 457 56H521Q531 56 531 66V76"/>
+  <path class="edge" marker-end="url(#arrow)" d="M342 152V160Q342 170 332 170H276Q266 170 266 160V152"/>
+  <path class="edge" marker-end="url(#arrow)" d="M531 152V160Q531 170 521 170H457Q447 170 447 160V152"/>
   <rect class="node" x="6" y="77" width="136" height="74" rx="10"/>
   <text class="main" x="74" y="110">Thao tác:</text>
   <text class="main" x="74" y="128">mở ảnh</text>
@@ -44,8 +44,8 @@
   <text class="label" x="304" y="35">Yêu cầu đọc / hiển thị</text>
   <rect class="tag" x="398" y="18" width="182" height="25" rx="6"/>
   <text class="label" x="489" y="35">Phối hợp đọc và hiển thị</text>
-  <rect class="tag" x="246" y="180" width="128" height="25" rx="6"/>
-  <text class="label" x="310" y="197">Dữ liệu / kết quả</text>
-  <rect class="tag" x="383.5" y="180" width="173" height="25" rx="6"/>
-  <text class="label" x="470" y="197">Dữ liệu / kết quả xử lý</text>
+  <rect class="tag" x="240" y="180" width="128" height="25" rx="6"/>
+  <text class="label" x="304" y="197">Dữ liệu / kết quả</text>
+  <rect class="tag" x="402.5" y="180" width="173" height="25" rx="6"/>
+  <text class="label" x="489" y="197">Dữ liệu / kết quả xử lý</text>
 </svg>
