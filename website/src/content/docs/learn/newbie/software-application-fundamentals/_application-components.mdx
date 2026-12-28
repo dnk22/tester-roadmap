@@ -49,11 +49,11 @@ import orderResponsibilityWide from "../../../../../assets/learning/newbie/n03/o
 
 Bạn chọn số lượng **2** cho sản phẩm có mã **M07** trong cửa hàng giả lập. Giao diện biết bạn muốn mua gì, nhưng trước khi nhận đơn, ứng dụng còn cần biết kho đang có bao nhiêu sản phẩm.
 
-- **Frontend (phần giao diện)** nhận số lượng bạn nhập, gửi yêu cầu và hiển thị kết quả. Giao diện cũng có thể tự nhắc bạn điền một ô bắt buộc còn trống.
-- **Backend (phần xử lý yêu cầu phía sau giao diện)** lấy giá và tồn kho, rồi xét có đủ hàng để nhận đơn hay không.
-- **Database (cơ sở dữ liệu)** lưu và cung cấp lại thông tin như giá, tồn kho hoặc đơn đã tạo.
+- **Frontend** (phần giao diện) nhận số lượng bạn nhập, gửi yêu cầu và hiển thị kết quả. Giao diện cũng có thể tự nhắc bạn điền một ô bắt buộc còn trống.
+- **Backend** (phần xử lý yêu cầu phía sau giao diện) lấy giá và tồn kho, rồi xét có đủ hàng để nhận đơn hay không.
+- **Database** (cơ sở dữ liệu) lưu và cung cấp lại thông tin như giá, tồn kho hoặc đơn đã tạo.
 
-Cửa hàng chỉ nhận đơn khi kho đủ hàng. Đây là một ví dụ về **Business Logic (quy tắc nghiệp vụ)**: các quy tắc quyết định cách hệ thống xử lý nghiệp vụ, chẳng hạn khi nào được tạo đơn và cách tính tổng tiền. Quy tắc có thể được áp dụng ở nhiều phần, không phải một thành phần thứ tư. Quyết định nhận đơn cần dựa vào số lượng hiện có trong kho dùng chung.
+Cửa hàng chỉ nhận đơn khi kho đủ hàng. Điều kiện nhận đơn và cách tính tổng tiền là **Business Logic** (quy tắc nghiệp vụ). Nhiều phần có thể áp dụng quy tắc; bản thân quy tắc không phải thành phần thứ tư. Để quyết định có nhận đơn không, Backend cần số lượng hiện có trong kho dùng chung.
 
 <Figure caption="Đọc giá và tồn kho chưa tạo đơn. Cả hai lượt thử đều có phản hồi về giao diện, nhưng chỉ lượt đủ hàng mới ghi đơn.">
   <picture>
@@ -74,50 +74,48 @@ Cửa hàng chỉ nhận đơn khi kho đủ hàng. Đây là một ví dụ v�
   </picture>
 </Figure>
 
-Trong cả hai lượt, Frontend nhận và gửi yêu cầu mua **2 M07**. Backend đọc từ Database: giá **40.000 đồng mỗi sản phẩm** và tồn kho của lượt thử.
+Trong hình, Frontend gửi yêu cầu mua **2 M07**. Backend đọc giá **40.000 đồng mỗi sản phẩm** và lượng tồn từ Database. Nếu kho còn 3, Backend tính **80.000 đồng**, ghi đúng một đơn cho 2 M07 rồi trả mã đơn và tổng tiền để Frontend hiển thị. Nếu thử riêng với kho còn 1, Backend vẫn đọc tồn kho nhưng không ghi đơn; Frontend nhận lý do từ chối và báo thiếu hàng.
 
-- **Kho còn 3:** Backend tính **2 × 40.000 đồng = 80.000 đồng**, ghi đúng một đơn gồm 2 M07 vào Database rồi trả mã đơn và tổng tiền để Frontend hiển thị xác nhận.
-- **Lượt độc lập, kho còn 1:** Backend đọc kho và thấy không đủ nên không ghi đơn. Backend trả lý do để Frontend báo từ chối.
-
-Trong lượt đủ hàng, mã đơn trên màn hình cho bạn một mốc để tìm lại đúng đơn và đối chiếu số lượng, tổng tiền. Màn hình xác nhận cho biết ứng dụng đã báo gì, không tự chứng minh đơn đã được lưu đúng.
+Để kiểm tra kết quả khi kho đủ, bạn hãy mở lại đơn theo cùng mã rồi so sánh số lượng và tổng tiền với màn hình xác nhận. Theo quy tắc, bạn phải thấy 2 M07 và 80.000 đồng. Hai màn hình cho biết ứng dụng hiển thị gì, chưa chứng minh dữ liệu thực sự được lưu đúng hay vì sao có sai lệch.
 
 <span id="từ-ô-đặt-phòng-đến-quyết-định-có-được-đặt" aria-hidden="true" />
 
 ## Vai trò khác với nơi mã chạy
 
-**Client-side (phía thiết bị người dùng)** là xử lý ngay trên thiết bị, ví dụ trình duyệt tự nhắc khi bạn bỏ trống một ô. **Server-side (phía dịch vụ)** là xử lý ở máy chủ, ví dụ đối chiếu các lượt đặt phòng của nhiều người trước khi quyết định. Hai thuật ngữ này trả lời câu hỏi _mã chạy ở đâu_. Frontend, Backend và Database cho biết _mỗi phần làm việc gì_; ba vai trò không có nghĩa là phải có ba máy riêng.
+**Client-side** (phía thiết bị người dùng) là xử lý ngay trên thiết bị, ví dụ trình duyệt tự nhắc khi bạn bỏ trống một ô. **Server-side** (phía dịch vụ) là xử lý ở máy chủ, ví dụ kiểm tra các lịch đặt đã có trước khi nhận thêm một yêu cầu. Hai thuật ngữ này trả lời câu hỏi _mã chạy ở đâu_. Frontend, Backend và Database cho biết _mỗi phần làm việc gì_; ba vai trò không có nghĩa là phải có ba máy riêng.
 
 Một công cụ đổi đơn vị dùng riêng có thể nhận số, tính và hiện kết quả ngay trên thiết bị mà không cần Backend từ xa hay Database.
 
-Giả sử bạn thấy “Thiếu giờ bắt đầu” trước khi bấm **Đặt**. Giao diện có thể tự kiểm tra khi bạn rời ô nhập, hoặc hiện kết quả từ dịch vụ sau khi bạn rời ô. Thời điểm cảnh báo cho biết nó xuất hiện sớm, chưa cho biết mã kiểm tra chạy ở đâu. Hãy ghi điều bạn thấy; nếu cần xác định nơi xử lý, dựa vào tài liệu kiểm thử đã xác nhận hoặc bằng chứng được phép xem từ chính lần trao đổi dữ liệu của lượt thử đó.
+Giả sử bạn thấy “Thiếu giờ bắt đầu” khi rời ô nhập, trước khi bấm **Đặt**. Để biết việc kiểm tra diễn ra ở đâu, bạn có thể xem tài liệu kiểm thử đã được xác nhận hoặc xem dữ liệu trao đổi trong chính lần thử đó, nếu được phép. Chỉ thấy cảnh báo xuất hiện sớm thì chưa đủ: giao diện có thể tự kiểm tra hoặc hiển thị kết quả dịch vụ trả về.
 
 <span id="hai-bằng-chứng-quanh-một-quy-tắc" aria-hidden="true" />
 
 ## Đặt phòng P02: thông báo và lịch cho biết điều gì?
 
-Trong ứng dụng đặt phòng dùng chung, Backend có thể kiểm tra tài khoản có quyền đặt phòng hay không và đối chiếu những lượt đã lưu. Nếu khung giờ còn trống và tài khoản đáp ứng điều kiện đặt phòng, hệ thống có thể lưu lượt mới rồi trả kết quả để giao diện hiển thị.
+Trong ứng dụng đặt phòng dùng chung, Backend có thể kiểm tra quyền của tài khoản và xem phòng đã có ai đặt chưa. Nếu giờ còn trống và tài khoản đáp ứng điều kiện đặt phòng, hệ thống có thể lưu lượt đặt mới rồi gửi kết quả về giao diện.
 
 ### Tự chọn bằng chứng
 
-Trong tình huống giả lập, phòng **P02 đã có một lượt đặt lúc 9:00** của tài khoản thử thứ nhất. Yêu cầu là không cho đặt trùng phòng, trùng giờ. Tài khoản thử thứ hai đã gửi yêu cầu cho đúng phòng và giờ đó bằng cách được phép, với dữ liệu nhập hợp lệ. Màn hình báo không đặt được. Bạn vẫn dùng tài khoản thử thứ hai trong cùng môi trường thử và có quyền xem lịch phòng.
+Trong tình huống giả lập, phòng **P02 đã có một lượt đặt lúc 9:00** của tài khoản thử thứ nhất. Yêu cầu là không cho đặt trùng phòng, trùng giờ. Tài khoản thử thứ hai đã gửi yêu cầu đặt cùng phòng, cùng giờ qua một chức năng được phép sử dụng và với dữ liệu hợp lệ. Màn hình báo không đặt được. Bạn vẫn dùng tài khoản thử thứ hai trong cùng môi trường thử và có quyền xem lịch phòng.
 
-Hãy chọn một cách kiểm tra xem có phát sinh lượt đặt sau thông báo từ chối không, rồi mở phần đối chiếu.
+Bạn sẽ kiểm tra thế nào để biết yêu cầu vừa rồi có tạo thêm lượt đặt không? Chọn cách kiểm tra trước khi mở gợi ý.
 
 <details>
   <summary>Đối chiếu cách kiểm tra</summary>
   <p>
-    So lịch P02 lúc 9:00 sau khi làm mới với lịch ban đầu, bằng cùng tài khoản
-    thử và trong cùng môi trường. Nếu thấy người đặt, kiểm tra có lượt mới của
-    tài khoản thứ hai không. Nếu chỉ thấy số lượt, ghi số trước và sau, không
-    suy ra ai đã đặt. Đọc lại thông báo không cho bạn biết lịch đã đổi hay chưa.
+    Dùng chính tài khoản thử thứ hai trong cùng môi trường để làm mới lịch P02
+    lúc 9:00 và so với trước khi đặt. Nếu lịch hiển thị người đặt, xem có mục
+    mới của tài khoản thứ hai không. Nếu chỉ thấy số lượt, ghi số trước và sau;
+    số đó không cho biết ai đã đặt. Đọc lại thông báo không cho biết lịch đã đổi
+    hay chưa.
   </p>
 </details>
 
 ### Hai kết quả cần đối chiếu
 
-Với khung giờ đã có người đặt, màn hình cần giải thích rằng phòng không còn trống. Khi làm mới lịch cùng phòng, cùng giờ bằng tài khoản thử ấy trong cùng môi trường, bạn chỉ nên thấy lượt ban đầu. Nếu lịch hiện người đặt, hãy đối chiếu xem có lượt mới của tài khoản thứ hai không. Nếu chỉ thấy số lượt, ghi số trước và sau; số lượt không cho biết ai đã đặt.
+Với phòng P02 lúc 9:00, màn hình cần báo phòng không còn trống. Khi xem lại lịch cùng phòng và giờ bằng chính tài khoản thứ hai trong môi trường thử ấy, bạn chỉ nên thấy lượt đặt ban đầu.
 
-Nếu màn hình báo từ chối nhưng lịch lại hiện hai lượt, hãy ghi cả hai quan sát, cùng mã phòng P02, giờ 9:00, tài khoản thử và thông tin người đặt nếu lịch cho phép xem. Chênh lệch giữa hai màn hình đáng để kiểm tra tiếp, nhưng chưa chỉ ra sai lệch đến từ dữ liệu, cách xử lý hay cách hiển thị. Tương tự, nút **Đặt** bị vô hiệu hóa chỉ cho thấy giao diện đã chặn cách thao tác đó; chưa chứng minh quy tắc chống trùng áp dụng cho mọi cách gửi hợp lệ.
+Nếu màn hình báo từ chối nhưng lịch lại hiện hai lượt, hãy ghi lại cả thông báo và nội dung lịch, kèm mã P02, giờ 9:00, tài khoản thử và tên người đặt nếu được phép xem. Điều này cho thấy hai màn hình không khớp, chưa cho biết sai lệch nằm ở dữ liệu, cách xử lý hay cách hiển thị. Nếu nút **Đặt** bị vô hiệu hóa, bạn chỉ biết giao diện chặn cách đặt đó; chưa thể kết luận quy tắc chống trùng áp dụng cho mọi cách gửi hợp lệ.
 
 <LearningBlock kind="takeaways" locale="vi">
 

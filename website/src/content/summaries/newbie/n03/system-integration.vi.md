@@ -24,15 +24,15 @@ Ví dụ ở cửa hàng thử, hệ thống đặt hàng và kho là hai phần
 
 Trong ví dụ giả lập, yêu cầu là đơn phải được xác nhận **trong hai phút sau khi thanh toán thành công**. Cùng đơn DH-047 vẫn hiện **Chờ xác nhận** ở cả năm mốc; 10:02 và 10:03 là hai điểm minh họa để đọc khoảng chờ.
 
-| Mốc   | Thanh toán và cách đọc yêu cầu                                                           |
-| ----- | ---------------------------------------------------------------------------------------- |
-| 10:00 | Đang xử lý; chưa bắt đầu tính hai phút.                                                  |
-| 10:01 | Thành công; bắt đầu tính từ 10:01, hạn xác nhận là 10:03.                                |
-| 10:02 | Đã thành công lúc 10:01; đã qua một phút, còn một phút trong ví dụ.                      |
-| 10:03 | Đã thành công lúc 10:01; chạm mốc hạn. Giờ hiển thị trùng hạn chưa đủ để nói đã quá hạn. |
-| 10:04 | Đã thành công lúc 10:01; khi quan sát, đơn vẫn chờ dù đã qua hạn 10:03.                  |
+| Mốc   | Thanh toán và cách đọc yêu cầu                                                                                                               |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 10:00 | Đang xử lý; chưa bắt đầu tính hai phút.                                                                                                      |
+| 10:01 | Thành công; bắt đầu tính từ 10:01, hạn xác nhận là 10:03.                                                                                    |
+| 10:02 | Đã thành công lúc 10:01; đã qua một phút, còn một phút trong ví dụ.                                                                          |
+| 10:03 | Đã thành công lúc 10:01; chạm mốc hạn. Giờ chỉ hiển thị đến phút nên trùng mốc chưa chứng minh đơn đã quá hạn hay đã được xác nhận đúng hạn. |
+| 10:04 | Đã thành công lúc 10:01; khi quan sát, đơn vẫn chờ dù đã qua hạn 10:03.                                                                      |
 
-Nếu có yêu cầu như trên, ghi lại mã đơn, thời điểm, hai trạng thái và quy tắc dùng để báo sai lệch. Trùng mốc hạn cũng không chứng minh đơn đã xác nhận đúng hạn. Nếu không có quy tắc thời gian, vẫn có thể ghi nhận lần quan sát nhưng chưa thể gọi là quá hạn. Chỉ đối chiếu qua trang chi tiết đơn và màn hình trạng thái mà bạn được phép xem; không tạo giao dịch thật hay thử thanh toán lại.
+Nếu có yêu cầu như trên, ghi lại mã đơn, thời điểm, hai trạng thái và quy tắc dùng để báo sai lệch. Muốn phân định sát 10:03, cần biết quy tắc áp dụng tại đúng hạn và có thời gian chi tiết hơn. Nếu không có quy tắc thời gian, việc đơn vẫn chờ không đủ để gọi là quá hạn. Chỉ đối chiếu qua trang chi tiết đơn và màn hình trạng thái mà bạn được phép xem; không tạo giao dịch thật hay thử thanh toán lại.
 
 ## Tài liệu tham khảo
 

@@ -42,7 +42,7 @@ import applicationFlowWide from "../../../../../assets/learning/newbie/n03/ref06
 
 Khi bạn chọn 2 sản phẩm M07 rồi bấm **Đặt**, cửa hàng thử nhận mã M07 và số lượng 2. Đơn giá 40.000 đồng là dữ liệu cửa hàng dùng để tính tiền, không phải dữ liệu bạn gửi. Trong ví dụ này, tổng tiền bằng số lượng nhân đơn giá, không cộng phí hay trừ giảm giá.
 
-Trước hết, ứng dụng thực hiện **Input Validation** (kiểm tra dữ liệu đầu vào có hợp lệ không) trước: số lượng phải là số nguyên dương như 1, 2, 3; số 0 và 1,5 không hợp lệ. Khi số lượng hợp lệ, ứng dụng mới áp dụng **Business Logic** (quy tắc quyết định cách hệ thống xử lý nghiệp vụ). Để nhận đơn trong ví dụ này, kho phải có ít nhất số sản phẩm khách đặt.
+Ứng dụng bắt đầu bằng **Input Validation** (kiểm tra dữ liệu đầu vào có hợp lệ không). Số lượng phải là số nguyên dương như 1, 2, 3; số 0 và 1,5 không hợp lệ. Chỉ khi số lượng hợp lệ, ứng dụng mới áp dụng **Business Logic** (quy tắc nghiệp vụ): kho phải có ít nhất số sản phẩm bạn đặt thì cửa hàng mới nhận đơn.
 
 <Figure caption="Ứng dụng chỉ kiểm tra kho khi số lượng hợp lệ; người kiểm thử xem lại cùng mã sau khi ứng dụng trả kết quả.">
   <picture>
@@ -63,15 +63,18 @@ Trước hết, ứng dụng thực hiện **Input Validation** (kiểm tra dữ
   </picture>
 </Figure>
 
-**Kho có 3 M07.** Chưa có đơn DH-031. Số lượng 2 hợp lệ và kho có đủ, nên ứng dụng ghi đúng một đơn DH-031 rồi trả kết quả: 2 M07, tổng 80.000 đồng. Khi làm mới lịch sử, kỳ vọng cùng mã đơn vẫn có số lượng và tổng tiền đó. Ghi đơn làm thay đổi dữ liệu; thông báo xác nhận chỉ cho biết kết quả ứng dụng đang hiển thị.
+Hình trên cho thấy ứng dụng rẽ nhánh ở đâu. Hãy xem hai lần đặt riêng: mỗi lần bạn đặt 2 M07 và đều chưa có đơn DH-031.
 
-**Kho có 1 M07.** Đây là lượt riêng: chưa có DH-031 và bạn vẫn đặt 2 sản phẩm. Số lượng hợp lệ, nhưng kho không đủ nên ứng dụng trả thông báo từ chối trước khi ghi đơn. Sau khi làm mới lịch sử, kỳ vọng không có đơn mới. Nếu số lượng không hợp lệ ngay từ đầu, ứng dụng không kiểm tra kho và cũng không ghi đơn; phản hồi lúc đó nói về số lượng, không phải lượng hàng trong kho.
+- **Kho có 3 M07:** Số lượng hợp lệ và kho đủ, nên ứng dụng ghi đúng một DH-031 rồi trả kết quả: 2 M07, tổng 80.000 đồng. Khi làm mới lịch sử, bạn cần thấy cùng số lượng và tổng tiền ở đúng mã đó.
+- **Kho có 1 M07:** Số lượng vẫn hợp lệ, nhưng ứng dụng báo thiếu hàng sau khi kiểm tra kho và bỏ qua bước ghi đơn. Khi làm mới lịch sử, kết quả đúng là không có đơn mới. Nếu số lượng không hợp lệ ngay từ đầu, ứng dụng báo lỗi số lượng, bỏ qua cả kiểm tra kho lẫn ghi đơn.
+
+Ghi đơn làm thay đổi dữ liệu; màn hình xác nhận chỉ cho thấy kết quả ứng dụng hiển thị.
 
 Xem lại lịch sử là bước kiểm tra của bạn, không phải một bước ứng dụng tự làm sau khi xử lý đơn. Sản phẩm khác có thể tách giữ hàng và tạo đơn hoặc ghi trạng thái chờ. Yêu cầu của sản phẩm cho biết bước nào diễn ra trước và trạng thái nào được phép.
 
 ## Dự đoán luồng đặt hàng
 
-Sáu lượt dưới đây cho sẵn số lượng đặt và số lượng trong kho. Mỗi lượt bắt đầu riêng, chưa có DH-031 và dùng đơn giá 40.000 đồng cho M07. Hãy dự đoán ứng dụng kiểm tra đến bước nào và trả kết quả gì. Nút **Xác nhận** chỉ cho bạn xem giải thích, không đặt hàng thật.
+Hãy dự đoán ứng dụng kiểm tra đến bước nào và trả kết quả gì trong mỗi tình huống M07 dưới đây. Các tình huống độc lập, chưa có DH-031 và dùng đơn giá 40.000 đồng. Nút **Xác nhận** chỉ mở phần giải thích, không đặt hàng thật.
 
 <InteractiveBlock
   locale="vi"
@@ -355,20 +358,24 @@ Sáu lượt dưới đây cho sẵn số lượng đặt và số lượng tron
 
 ### Đối chiếu các nhánh và trường hợp sát điều kiện
 
-Mỗi cặp số dưới đây là một lượt M07 độc lập, chưa có DH-031. Số lượng đặt phải là số nguyên dương; đơn giá 40.000 đồng, không phí hay giảm giá.
+Bảng dưới đây dùng các cặp số riêng để bạn so sánh các nhánh. Mỗi dòng là một tình huống M07 riêng, chưa có DH-031. Số lượng đặt phải là số nguyên dương; đơn giá 40.000 đồng, không phí hay giảm giá.
 
-- **Đầu vào không hợp lệ: đặt 0 hoặc 1,5, mỗi lượt kho có 4.** Kiểm tra số lượng không đạt, nên ứng dụng không kiểm tra kho và không ghi đơn. Kết quả là thông báo số lượng không hợp lệ, không có đơn mới.
-- **Số lượng hợp lệ, kho không đủ: đặt 2, kho có 1 hoặc 0.** Số lượng hợp lệ nhưng kiểm tra kho không đạt. Ứng dụng báo không đủ hàng và không ghi đơn mới.
-- **Số lượng bằng lượng tồn: đặt 2, kho có 2.** Số lượng hợp lệ và bằng nhau vẫn đủ hàng. Ứng dụng ghi một đơn DH-031 rồi trả kết quả: 2 M07, 80.000 đồng.
-- **Kho đủ và còn dư: đặt 1, kho có 4.** Số lượng hợp lệ và kho đủ. Ứng dụng ghi một đơn DH-031 rồi trả kết quả: 1 M07, 40.000 đồng.
+| Đặt | Kho | Kết quả                                                                       |
+| --- | --- | ----------------------------------------------------------------------------- |
+| 0   | 4   | Báo số lượng không hợp lệ. Không kiểm tra kho, không ghi đơn.                 |
+| 1,5 | 4   | Báo số lượng không hợp lệ. Không kiểm tra kho, không ghi đơn.                 |
+| 2   | 1   | Số lượng hợp lệ. Kiểm tra kho thấy thiếu hàng nên báo từ chối, không ghi đơn. |
+| 2   | 0   | Số lượng hợp lệ. Kiểm tra kho thấy thiếu hàng nên báo từ chối, không ghi đơn. |
+| 2   | 2   | Số lượng hợp lệ, kho vừa đủ. Ghi một DH-031 cho 2 M07, tổng 80.000 đồng.      |
+| 1   | 4   | Số lượng hợp lệ, kho đủ. Ghi một DH-031 cho 1 M07, tổng 40.000 đồng.          |
 
 <span id="ca-đối-chiếu-hai-màn-hình-cho-cùng-mã-đơn" aria-hidden="true" />
 
 ## Đối chiếu cùng một đơn hàng trên hai màn hình
 
-Khi hai màn hình cho kết quả khác nhau, một ghi chú hữu ích cho đồng đội có mã đối tượng, thời điểm và giá trị quan sát trên từng màn hình. Ghi điều chưa rõ thay vì đoán nguyên nhân. Khi chưa biết thao tác tạo đã có hiệu lực chưa, ưu tiên đọc lại dữ liệu đã có theo cùng mã; làm lại thao tác tạo có thể sinh thêm một đối tượng.
+Khi hai màn hình cho kết quả khác nhau, hãy ghi mã đơn, giờ và giá trị bạn thấy trên từng màn hình. Nếu chưa biết đơn đã được ghi hay chưa, hãy xem lại theo cùng mã. Bấm đặt lần nữa có thể tạo thêm đơn.
 
-Đây là một ca quan sát giả lập riêng, không phải kết quả của sáu lượt dự đoán. Kỳ vọng của ca này là khi xem lại cùng mã đơn trong cùng môi trường thử, số lượng vẫn là 2 M07 và tổng tiền vẫn là 80.000 đồng. Hai thẻ ghi lại những gì xuất hiện trên từng màn hình. Chỉ từ hai màn hình này, chưa thể biết những giá trị nào đã thực sự được lưu.
+Hai thẻ dưới đây ghi lại một tình huống giả lập riêng, không phải kết quả của bài dự đoán. Khi xem lại cùng mã đơn trong cùng môi trường thử, bạn kỳ vọng thấy 2 M07 và tổng 80.000 đồng. Chỉ từ hai màn hình, bạn chưa biết những giá trị nào thực sự được lưu hay vì sao có sai lệch.
 
 <Figure caption="Dùng mã đơn và thời điểm để nối hai quan sát trong cùng môi trường thử.">
   <ConceptGrid>

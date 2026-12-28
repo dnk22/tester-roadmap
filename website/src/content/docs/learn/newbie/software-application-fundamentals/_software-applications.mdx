@@ -49,9 +49,9 @@ Trong kho của cửa hàng giả lập, bạn cần kiểm kê mặt hàng có 
 
 ## Hệ điều hành và ứng dụng lo những việc gì?
 
-Khi bạn chọn quét mã M07, **Operating System (OS, hệ điều hành quản lý tài nguyên của thiết bị)** điều phối việc dùng camera và áp dụng quyền truy cập. Nếu được phép dùng camera, ứng dụng kiểm kê có thể lấy hình ảnh để đọc mã, tìm mặt hàng và mở biểu mẫu.
+Khi bạn chọn quét mã M07, **Operating System** (OS, hệ điều hành quản lý tài nguyên của thiết bị) điều phối việc dùng camera và áp dụng quyền truy cập. Nếu được phép dùng camera, ứng dụng kiểm kê có thể lấy hình ảnh để đọc mã, tìm mặt hàng và mở biểu mẫu.
 
-Hệ điều hành là một ví dụ về **System Software (phần mềm hệ thống hỗ trợ hoạt động của máy)**. Nó tạo môi trường để chương trình chạy. Còn **Application Software (phần mềm ứng dụng giúp bạn làm một việc cụ thể)** phục vụ những việc như kiểm kê, mua hàng hoặc soạn văn bản.
+Hệ điều hành là một ví dụ về **System Software** (phần mềm hệ thống hỗ trợ hoạt động của máy). Nó tạo môi trường để chương trình chạy. Còn **Application Software** (phần mềm ứng dụng giúp bạn làm một việc cụ thể) phục vụ những việc như kiểm kê, mua hàng hoặc soạn văn bản.
 
 <Figure caption="Mũi tên chỉ hướng yêu cầu hoặc điều phối khi quét mã trong ví dụ này. Cho phép dùng camera không đồng nghĩa với việc đã lập phiếu kiểm kê.">
   <picture>
@@ -109,7 +109,7 @@ Bản web có thể lọc danh sách hàng đã tải ngay trong trình duyệt,
 
 </div>
 
-Ranh giới giữa mở trên web và mở từ bản cài không phải lúc nào cũng rõ. Một **Progressive Web App (PWA, ứng dụng web có thể có một số đặc điểm của bản cài)** có thể được cài để mở riêng nếu trình duyệt hỗ trợ. Tính năng được thiết kế để dùng ngoại tuyến vẫn có thể chạy khi mất kết nối, miễn là thiết bị đã có đủ dữ liệu. Ngược lại, bản desktop đã cài vẫn có thể cần kết nối để gửi phiếu.
+Ranh giới giữa mở trên web và mở từ bản cài không phải lúc nào cũng rõ. Một **Progressive Web App** (PWA, ứng dụng web có thể có một số đặc điểm của bản cài) có thể được cài để mở riêng nếu trình duyệt hỗ trợ. Tính năng được thiết kế để dùng ngoại tuyến vẫn có thể chạy khi mất kết nối, miễn là thiết bị đã có đủ dữ liệu. Ngược lại, bản desktop đã cài vẫn có thể cần kết nối để gửi phiếu.
 
 <span id="khi-kết-quả-giữa-hai-bản-khác-nhau" aria-hidden="true" />
 
@@ -117,19 +117,19 @@ Ranh giới giữa mở trên web và mở từ bản cài không phải lúc n�
 
 Điện thoại quét được M07, còn bản web chỉ có ô nhập tay. Hãy đối chiếu yêu cầu của từng bản trước khi báo thiếu chức năng: nếu bản web được thiết kế để nhập tay, việc không có nút quét chưa phải là lỗi.
 
-Để so thao tác **Gửi** trong môi trường thử được giao, dùng một phiếu **Chưa gửi** trên web và một phiếu **Chưa gửi** khác trên mobile. Hai phiếu có cùng mã M07 và cùng số lượng; giữ cùng tài khoản thử và môi trường. Ghi thiết bị, phiên bản ứng dụng, phiên bản trình duyệt nếu thử bản web và quyền camera ở lượt có quét mã.
+Để so thao tác **Gửi** trong môi trường thử được giao, dùng một phiếu **Chưa gửi** trên web và một phiếu **Chưa gửi** khác trên mobile. Hai phiếu có cùng mã M07 và cùng số lượng; giữ cùng tài khoản thử và môi trường. Ghi lại thiết bị và phiên bản ứng dụng. Nếu thử bản web, ghi thêm phiên bản trình duyệt; nếu quét mã, ghi thêm quyền camera.
 
-Sau lần gửi đầu, phiếu đó có thể chuyển sang **Đã gửi** và nút **Gửi** có thể bị khóa. Nếu dùng lại chính phiếu này cho lượt sau, bạn đã đổi trạng thái ban đầu, nên nút bị khóa chưa cho biết hai bản xử lý khác nhau. Dùng hai phiếu thử riêng, không lặp lại thao tác trên một phiếu thật.
+Sau lần gửi đầu, phiếu đó có thể chuyển sang **Đã gửi** và nút **Gửi** có thể bị khóa. Nếu dùng lại phiếu đó để thử bản kia, bạn không còn bắt đầu từ cùng trạng thái. Khi ấy, nút bị khóa chưa cho thấy hai bản xử lý khác nhau. Dùng hai phiếu thử riêng, không lặp lại thao tác trên một phiếu thật.
 
 ### Tự kiểm tra: hai kết quả khác nhau
 
-Trong ví dụ giả lập, bản web vẫn mở được phiếu M07 đã lưu khi mất kết nối. Nếu cần xác định một phiếu M07 mới có tới danh sách đồng nghiệp hay không, bạn sẽ ghi lại điều gì đã thấy và đối chiếu thêm kết quả nào? Hãy thử trả lời bằng hai dòng trước khi mở phần đối chiếu.
+Trong ví dụ giả lập, bản web vẫn mở được phiếu M07 đã lưu khi mất kết nối. Nếu cần xác định một phiếu M07 mới có tới danh sách đồng nghiệp hay không, bạn sẽ ghi lại điều gì đã thấy và kiểm tra thêm ở đâu? Hãy thử trả lời bằng hai dòng trước khi mở phần đối chiếu.
 
 <details>
   <summary>Đối chiếu cách kiểm tra</summary>
 
-- **Phiếu cũ:** Khi mất kết nối, bản web vẫn mở được phiếu đã lưu. Quan sát này chỉ cho biết bản đang thử đọc được dữ liệu sẵn có.
-- **Phiếu mới:** Trong lượt thử riêng, ghi ứng dụng báo gì khi gửi và kiểm tra chính phiếu mới có xuất hiện trong danh sách dùng chung không. Việc mở được phiếu cũ không trả lời câu hỏi đó.
+- **Phiếu cũ:** Khi mất kết nối, bản web vẫn mở được phiếu đã lưu. Điều đó chỉ cho thấy bản bạn đang thử đọc được dữ liệu sẵn có.
+- **Phiếu mới:** Dùng một phiếu mới để thử riêng: ghi lại thông báo khi gửi rồi xem chính phiếu đó có xuất hiện trong danh sách dùng chung không. Việc mở được phiếu cũ không trả lời câu hỏi đó.
 
 </details>
 

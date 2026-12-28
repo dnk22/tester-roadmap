@@ -101,7 +101,7 @@ Lúc 10:00, bạn thấy đơn đang chờ nhưng chưa bắt đầu tính hai p
 
 ### Chọn cách đọc từng mốc
 
-Ở mỗi lượt, hãy đối chiếu hai trạng thái trước khi chọn kết luận. Hai mốc 10:02 và 10:03 được thêm để minh họa cách đọc khoảng chờ; đây không phải những lần quan sát mới. Bạn chỉ xem lại các mốc giả lập, không đặt hàng, thanh toán hay chờ đồng hồ chạy.
+Ở mỗi mốc, hãy đọc cả trạng thái thanh toán và trạng thái đơn trước khi chọn kết luận. Hai mốc 10:02 và 10:03 được thêm để minh họa cách đọc khoảng chờ; đây không phải những lần quan sát mới. Bạn chỉ xem lại các mốc giả lập, không đặt hàng, thanh toán hay chờ đồng hồ chạy.
 
 <InteractiveBlock
   locale="vi"
@@ -252,7 +252,7 @@ Lúc 10:00, bạn thấy đơn đang chờ nhưng chưa bắt đầu tính hai p
             },
           ],
           prompt:
-            "Giờ hiển thị đến phút. Từ hai trạng thái đang thấy, có thể kết luận gì tại 10:03?",
+            "Màn hình chỉ hiển thị giờ và phút, không hiển thị giây. Từ hai trạng thái đang thấy, bạn có thể kết luận gì tại 10:03?",
           options: [
             {
               id: "reading-a",
@@ -322,19 +322,17 @@ Lúc 10:00, bạn thấy đơn đang chờ nhưng chưa bắt đầu tính hai p
 
 ### Đối chiếu lại năm mốc
 
-Trong bảng này, cùng đơn **DH-047** vẫn hiện **Chờ xác nhận** ở cả năm mốc. Mốc thanh toán và mốc xác nhận là hai việc riêng, nên trước hết cần nhìn xem yêu cầu hai phút đã bắt đầu được tính hay chưa.
+Đơn **DH-047** vẫn hiện **Chờ xác nhận** ở cả năm mốc. Hai mốc 10:02 và 10:03 chỉ dùng để minh họa khoảng chờ, không phải lần xem mới.
 
-| Mốc · Thanh toán và cách đọc yêu cầu                                                                                |
-| ------------------------------------------------------------------------------------------------------------------- |
-| **10:00** · Đang xử lý. Chưa bắt đầu tính hai phút.                                                                 |
-| **10:01** · Thành công. Bắt đầu tính từ 10:01; hạn xác nhận là 10:03.                                               |
-| **10:02** · Đã thành công lúc 10:01. Mới qua một phút, còn một phút theo các mốc minh họa.                          |
-| **10:03** · Đã thành công lúc 10:01. Chạm mốc hạn; chỉ thấy giờ hiển thị trùng 10:03 thì chưa đủ để nói đã quá hạn. |
-| **10:04** · Đã thành công lúc 10:01. Khi quan sát, đã qua hạn 10:03 mà đơn vẫn chờ xác nhận.                        |
+| Mốc · Thanh toán và cách đọc yêu cầu                                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **10:00** · Đang xử lý. Chưa bắt đầu tính hai phút.                                                                                                                                                                                       |
+| **10:01** · Thành công. Bắt đầu tính từ 10:01; hạn xác nhận là 10:03.                                                                                                                                                                     |
+| **10:02** · Đã thành công lúc 10:01. Mới qua một phút, còn một phút theo các mốc minh họa.                                                                                                                                                |
+| **10:03** · Đã thành công lúc 10:01. Chạm mốc hạn. Giờ hiển thị chỉ đến phút: trùng mốc chưa chứng minh đơn đã quá hạn hay đã được xác nhận đúng hạn. Muốn phân định sát mốc, cần biết quy tắc tại đúng hạn và có thời gian chi tiết hơn. |
+| **10:04** · Đã thành công lúc 10:01. Khi quan sát, đã qua hạn 10:03 mà đơn vẫn chờ xác nhận.                                                                                                                                              |
 
-Ở 10:03, giờ hiển thị trùng mốc hạn cũng không chứng minh đơn đã được xác nhận đúng hạn. Nếu cần phân định sát mốc này, hãy xem yêu cầu quy định thế nào tại đúng thời điểm hết hạn và màn hình ghi thời gian chi tiết đến đâu.
-
-Khi báo sai lệch ở 10:04, bạn có thể ghi: “Đơn DH-047, thanh toán thành công lúc 10:01; lúc xem lại ở 10:04, đơn vẫn chờ xác nhận. Theo yêu cầu của cửa hàng thử, hạn xác nhận là 10:03.” Hai trạng thái và mốc giờ đủ để mô tả điều khác kỳ vọng, chưa cho biết vì sao. Nếu chưa có yêu cầu về thời gian, vẫn nên ghi lại lần quan sát để kiểm tra tiếp, nhưng chưa đủ căn cứ gọi đơn là quá hạn.
+Khi báo sai lệch ở 10:04, bạn có thể ghi: “Đơn DH-047, thanh toán thành công lúc 10:01; khi tôi xem lại lúc 10:04, đơn vẫn chờ xác nhận. Hạn xác nhận theo yêu cầu của cửa hàng thử là 10:03.” Bạn đã mô tả điểm khác với yêu cầu, chưa xác định nguyên nhân. Nếu không có yêu cầu về thời gian, bạn vẫn có thể ghi lại đơn đã chờ bao lâu, nhưng không thể gọi đơn là quá hạn chỉ vì thời gian đã trôi qua.
 
 <LearningBlock kind="takeaways" locale="vi">
 

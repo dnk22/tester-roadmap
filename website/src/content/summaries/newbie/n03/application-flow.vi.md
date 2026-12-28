@@ -13,7 +13,7 @@ version: 1
 Khi bạn đặt 2 M07 ở cửa hàng thử, ứng dụng nhận mã M07 và số lượng 2. Đơn giá 40.000 đồng là dữ liệu tham chiếu. Tổng tiền bằng số lượng nhân đơn giá, không phí hay giảm giá.
 
 1. **Input Validation** (kiểm tra dữ liệu đầu vào có hợp lệ không): số lượng phải là số nguyên dương. Với 0 hoặc 1,5, ứng dụng báo lỗi số lượng, không kiểm tra kho hay ghi đơn.
-2. **Business Logic** (quy tắc quyết định cách hệ thống xử lý nghiệp vụ): nếu số lượng hợp lệ, ứng dụng mới kiểm tra kho. Thiếu hàng thì báo không đủ hàng và không ghi đơn; lượng tồn bằng số lượng đặt vẫn đủ.
+2. **Business Logic** (quy tắc nghiệp vụ): nếu số lượng hợp lệ, ứng dụng mới kiểm tra kho. Thiếu hàng thì báo không đủ hàng và không ghi đơn; lượng tồn bằng số lượng đặt vẫn đủ.
 3. **Ghi đơn và trả kết quả:** khi đủ hàng, ứng dụng ghi một đơn rồi hiển thị mã đơn, số lượng và tổng tiền.
 
 **Hai lượt độc lập:** mỗi lượt đều đặt 2 M07 và chưa có DH-031. Kho có 3 thì ứng dụng ghi đúng một DH-031, tổng 80.000 đồng; kỳ vọng lịch sử sau làm mới vẫn hiện 2 M07 và tổng đó. Kho chỉ có 1 thì số lượng vẫn hợp lệ, nhưng ứng dụng từ chối và lịch sử không có đơn mới. Kho có 0 cũng dừng ở bước kiểm tra kho.
