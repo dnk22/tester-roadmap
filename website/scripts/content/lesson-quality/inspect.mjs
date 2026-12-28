@@ -77,6 +77,86 @@ function find(node, predicate) {
 }
 const elements = (node, tag) => find(node, (child) => child.tagName === tag);
 
+function expressiveCodeCopy(button) {
+  const attributes = attrs(button);
+  const { title, "data-copied": copied, "data-code": payload } = attributes;
+  // This is rendering chrome, not a learner action. Match the emitted button
+  // and its own code frame, rather than trusting a class or label on its own.
+  // Terminal frames can transform their payload; they are not admitted here.
+  if (
+    title !== "Copy to clipboard" ||
+    copied !== "Copied!" ||
+    !payload?.trim() ||
+    Object.keys(attributes).length !== 3
+  )
+    return false;
+  const significant = (node) =>
+    children(node).filter(
+      (child) =>
+        child.nodeName !== "#comment" &&
+        !(child.nodeName === "#text" && !child.value.trim()),
+    );
+  const is = (node, tag, name) =>
+    node?.tagName === tag && (!name || hasClass(node, name));
+  const emptyDiv = (node) => is(node, "div") && !significant(node).length;
+  const copy = button.parentNode;
+  const frame = copy?.parentNode;
+  if (
+    !is(copy, "div", "copy") ||
+    !is(frame, "figure", "frame") ||
+    !hasClass(frame, "not-content") ||
+    hasClass(frame, "is-terminal") ||
+    !is(frame.parentNode, "div", "expressive-code")
+  )
+    return false;
+  const [header, pre, holder, ...extraFrame] = significant(frame);
+  const [status, control, ...extraCopy] = significant(copy);
+  const [icon, ...extraButton] = significant(button);
+  if (
+    !is(header, "figcaption", "header") ||
+    !is(pre, "pre") ||
+    skip(pre) ||
+    !attrs(pre)["data-language"] ||
+    holder !== copy ||
+    extraFrame.length ||
+    !emptyDiv(status) ||
+    skip(status) ||
+    attrs(status)["aria-live"] !== "polite" ||
+    control !== button ||
+    extraCopy.length ||
+    !emptyDiv(icon) ||
+    skip(icon) ||
+    extraButton.length
+  )
+    return false;
+  const [code, ...extraPre] = significant(pre);
+  if (!is(code, "code") || skip(code) || extraPre.length) return false;
+
+  function codeText(node) {
+    if (node.nodeName === "#text") return node.value;
+    if (!is(node, "span") || skip(node)) return null;
+    const parts = children(node).map(codeText);
+    return parts.includes(null) ? null : parts.join("");
+  }
+
+  const lines = [];
+  for (const line of significant(code)) {
+    if (!is(line, "div", "ec-line") || skip(line)) return false;
+    const [content, ...extraLine] = significant(line);
+    if (!is(content, "div", "code") || skip(content) || extraLine.length)
+      return false;
+    const parts = children(content).map(codeText);
+    if (parts.includes(null)) return false;
+    // Expressive Code renders an empty source line as a lone LF.
+    const text = parts.join("");
+    lines.push(text === "\n" ? "" : text);
+  }
+  const displayed = lines.join("\n");
+  return Boolean(
+    displayed.trim() && displayed.replace(/\n/gu, "\x7f") === payload,
+  );
+}
+
 function meaningfulTable(node) {
   const rows = elements(node, "tr").map((row) =>
     children(row)
@@ -636,7 +716,10 @@ export function inspectLesson(html, lesson, route) {
         .filter((item) => item.tagName !== "#text")
         .forEach((child) => visit(child, revealBy));
     } else {
-      if (tag === "button" || ["input", "select", "textarea"].includes(tag))
+      if (
+        (tag === "button" && !expressiveCodeCopy(node)) ||
+        ["input", "select", "textarea"].includes(tag)
+      )
         issues.push(
           `Unsupported standalone control in ${section.anchor || section.title}; use native disclosure or a verified shared interaction.`,
         );

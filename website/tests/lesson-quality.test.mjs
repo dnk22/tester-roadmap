@@ -89,6 +89,95 @@ test("dead button, dummy/doubled feedback, pre-open or untabbable disclosure are
     );
 });
 
+const unsupportedControls = (body) =>
+  inspect(body).issues.filter((issue) =>
+    issue.startsWith("Unsupported standalone control"),
+  );
+
+// Exact emitted Starlight HTML from the N04 HTTP response and product JSON
+// fences (Expressive Code 0.44.4). DEL separators and the HTTP blank line matter.
+const httpCopy =
+  '<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="http"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">HTTP</span><span style="--0:#D6DEEB;--1:#403F53">/</span><span style="--0:#F78C6C;--1:#AA0982">1.1</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">200</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">OK</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Content-Type</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">application/json</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Content-Length</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">32</span></div></div><div class="ec-line"><div class="code">\n</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span><span style="--0:#7FDBCA;--1:#096E72">"productId"</span><span style="--0:#D6DEEB;--1:#403F53">:</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">M07</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span><span style="--0:#7FDBCA;--1:#096E72">"quantity"</span><span style="--0:#D6DEEB;--1:#403F53">:</span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="HTTP/1.1 200 OK\u007fContent-Type: application/json\u007fContent-Length: 32\u007f\u007f{&quot;productId&quot;:&quot;M07&quot;,&quot;quantity&quot;:1}"><div></div></button></div></figure></div>';
+const jsonCopy =
+  '<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.w36nc.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"productId"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">M07</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"name"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">Bút xanh</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"price"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">40000</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"currency"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">VND</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"available"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{\u007f  &quot;productId&quot;: &quot;M07&quot;,\u007f  &quot;name&quot;: &quot;Bút xanh&quot;,\u007f  &quot;price&quot;: 40000,\u007f  &quot;currency&quot;: &quot;VND&quot;,\u007f  &quot;available&quot;: true\u007f}"><div></div></button></div></figure></div>';
+
+test("framework-generated copy remains chrome, not a teaching representation or action", () => {
+  for (const emitted of [httpCopy, jsonCopy]) {
+    assert.deepEqual(inspect(table + details + emitted).issues, []);
+    const copyOnly = inspect(emitted);
+    assert.deepEqual(copyOnly.representations, []);
+    assert.deepEqual(copyOnly.interactions, []);
+    assert.deepEqual(
+      copyOnly.issues.map((issue) => issue.split(":")[0]),
+      ["CP-QG03", "CP-QG04"],
+    );
+  }
+});
+
+test("copy lookalikes fail closed unless paired with their own visible framework code", () => {
+  const button = httpCopy.match(/<button[^>]*><div><\/div><\/button>/u)[0];
+  const cases = {
+    standalone: button,
+    ordinaryButton: "<button>Copy to clipboard</button>",
+    foreignWrapper: httpCopy.replace(
+      'class="expressive-code"',
+      'class="code-preview"',
+    ),
+    foreignFrame: httpCopy.replace(
+      'class="frame not-content"',
+      'class="frame"',
+    ),
+    unmanagedVariant: httpCopy.replace(
+      'class="frame not-content"',
+      'class="frame is-terminal not-content"',
+    ),
+    foreignHolder: httpCopy.replace('class="copy"', 'class="other"'),
+    missingStatus: httpCopy.replace('<div aria-live="polite"></div>', ""),
+    fakeStatus: httpCopy.replace('aria-live="polite"', 'aria-live="off"'),
+    noPairedCode: httpCopy.replace(/<pre[^>]*>[\s\S]*?<\/pre>/u, ""),
+    offFrameCode: httpCopy.replace(
+      /(<pre[^>]*>[\s\S]*?<\/pre>)([\s\S]*?<\/figure>)/u,
+      "$2$1",
+    ),
+    hiddenCode: httpCopy.replace("<pre ", "<pre hidden "),
+    hiddenToken: httpCopy.replace(
+      "<span style=",
+      '<span aria-hidden="true" style=',
+    ),
+    unrecognizedLanguageMarker: httpCopy.replace(
+      "data-language",
+      "data-format",
+    ),
+    foreignButtonLabel: httpCopy.replace("Copy to clipboard", "Run request"),
+    mismatchedPayload: httpCopy.replace(
+      "Content-Length: 32",
+      "Content-Length: 33",
+    ),
+    missingBlankLine: httpCopy.replace("\u007f\u007f", "\u007f"),
+    disabledCopy: httpCopy.replace("<button ", "<button disabled "),
+    inlineHandler: httpCopy.replace(
+      "<button ",
+      '<button onclick="doSomething()" ',
+    ),
+  };
+  for (const [name, body] of Object.entries(cases)) {
+    assert.notEqual(body, httpCopy, name);
+    assert.equal(unsupportedControls(table + details + body).length, 1, name);
+  }
+});
+
+test("framework markup never exempts unrelated buttons or other standalone controls", () => {
+  const ordinary = "<button>Run request</button>";
+  const insideWrapper = httpCopy.replace(/<\/div>$/u, ordinary + "</div>");
+  assert.equal(unsupportedControls(table + details + insideWrapper).length, 1);
+  const others =
+    '<input value="M07"><select><option>M07</option></select><textarea>M07</textarea>';
+  assert.equal(
+    unsupportedControls(table + details + jsonCopy + ordinary + others).length,
+    4,
+  );
+});
+
 test("identified transport can be called an island only with readable registered static alternative", () => {
   const island =
     '<section class="learning-interactive"><astro-island component-url="/_astro/StepFlow.hash.js"><ol><li>Check order state</li><li>Compare shipment state</li></ol></astro-island></section>';
