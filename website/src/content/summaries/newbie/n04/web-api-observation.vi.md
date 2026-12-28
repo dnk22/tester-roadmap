@@ -27,15 +27,15 @@ Trên dòng PATCH, mở lần lượt:
 3. **Response** (phản hồi nhận về): `{"productId":"M07","quantity":2}`.
 4. **Timing:** chờ phản hồi máy chủ **180 ms**, tổng **240 ms**; không phải số đo riêng cho cơ sở dữ liệu.
 
-Sau thao tác, **màn hình vẫn hiện 1** ở M07. Mã 200 nói về mức HTTP; số 2 là giá trị phản hồi trả về; số 1 là giá trị người dùng nhìn thấy. Chênh lệch này chưa nói lên nguyên nhân.
+Mã 200 cho biết yêu cầu thành công ở mức HTTP, còn phản hồi trả số lượng 2 cho M07. **Màn hình vẫn hiện 1** sau thao tác: đó là sai lệch cần ghi, chưa đủ để xác định nguyên nhân.
 
-Khi chia sẻ các quan sát, chỉ dùng dữ liệu giả lập hoặc bằng chứng được phép chia sẻ và đã che thông tin nhạy cảm: URL/query, header xác thực, token, nội dung gửi và trả về, định danh riêng và dữ liệu khách hàng.
+Khi chia sẻ các quan sát, chỉ dùng dữ liệu giả lập hoặc bằng chứng được phép chia sẻ và đã che thông tin nhạy cảm: URL và query (phần tham số truy vấn trong URL), header xác thực, token, nội dung gửi và trả về, định danh riêng và dữ liệu khách hàng.
 
 ## Ghi nhận và xem lại mà không gửi lại yêu cầu
 
 > 10:15, yêu cầu cập nhật M07 gửi số lượng 2 và phản hồi HTTP 200 trả số lượng 2, nhưng màn hình vẫn hiện 1 sau khi thao tác kết thúc. Tôi sẽ xem lại cùng mục M07 và đối chiếu nếu có lượt đọc giỏ tiếp theo.
 
-Chỉ đối chiếu lượt đọc nếu nó xuất hiện khi bạn xem lại đúng M07; không sửa hay phát lại yêu cầu cập nhật.
+Khi xem lại đúng mục M07, chỉ đối chiếu lượt đọc giỏ nếu nó phát sinh. Không sửa dữ liệu gửi hay phát lại yêu cầu cập nhật.
 
 ## Tài liệu tham khảo
 

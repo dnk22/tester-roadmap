@@ -13,11 +13,11 @@ version: 1
 **URL** (địa chỉ tài nguyên trên web) trong ví dụ là `https://shop.example:8443/catalog?sort=price#results`.
 
 - **scheme** (cách truy cập) là `https`, trước dấu `://`; **host** (tên để xác định máy chủ) là `shop.example`.
-- **Port** (cổng dịch vụ) là `8443`, sau dấu `:`. Nếu không ghi cổng, **HTTPS** (cách trao đổi thông tin web qua kết nối được bảo vệ) mặc định dùng `443`.
-- **path** (đường dẫn tới tài nguyên) là `/catalog`; **query** (thông tin kèm đường dẫn) là `sort=price`, sau dấu `?`. Ứng dụng có thể dùng thông tin này để sắp xếp theo giá.
+- **port** (cổng dịch vụ) là `8443`, sau dấu `:`. Nếu không ghi cổng, **HTTPS** (cách trao đổi thông tin web qua kết nối được bảo vệ) mặc định dùng `443`.
+- **path** (đường dẫn tới tài nguyên) là `/catalog`; **query** (phần tham số truy vấn trong URL) là `sort=price`, sau dấu `?`. Ứng dụng có thể dùng thông tin này để sắp xếp theo giá.
 - **fragment** (phần định vị) là `results`, sau dấu `#`. Đổi phần này có thể chỉ đổi vị trí trong tài liệu.
 
-Đích yêu cầu **HTTP** (giao thức trao đổi thông tin trên web) là `/catalog?sort=price`. Trình duyệt giữ fragment để xử lý, không gửi nó tới máy chủ.
+Trong yêu cầu **HTTP** (giao thức trao đổi thông tin trên web) của ví dụ này, đường dẫn và tham số gửi lên máy chủ là `/catalog?sort=price`. Trình duyệt giữ fragment để xử lý, không gửi nó tới máy chủ.
 
 ## Đọc cách trang được dựng
 

@@ -48,7 +48,7 @@ import networkPanelsNarrow from "../../../../../assets/learning/newbie/n04/netwo
 
 ## Trước khi bấm, chọn điều cần nhìn
 
-Lúc **10:15**, giỏ hàng giả lập đang hiện số lượng 1 cho M07. Bạn chọn 2 và bấm **Cập nhật**. Theo quy tắc của ví dụ, nếu cập nhật thành công, cùng mục M07 phải hiện 2. Khác với lượt cập nhật khớp ở bài API, đây là một lần thao tác riêng: màn hình vẫn hiện 1. Bạn sẽ tìm bằng chứng ở đâu để đồng đội kiểm tra tiếp?
+Trong một lần thử giả lập riêng, lúc **10:15** giỏ hàng đang hiện số lượng 1 cho M07. Bạn chọn 2 và bấm **Cập nhật**. Theo quy tắc của ví dụ, mục này phải hiện 2 nếu cập nhật thành công, nhưng màn hình vẫn hiện 1. Bạn sẽ tìm bằng chứng ở đâu để đồng đội kiểm tra tiếp?
 
 Trong phiên thử được cấp quyền, bạn mở **DevTools** (bộ công cụ có sẵn trong trình duyệt), rồi vào **Network** (nơi xem các lượt trao đổi của trình duyệt) trước khi thao tác. **All** hiện các loại dòng, **Doc** lọc tài liệu, **Fetch/XHR** giúp tìm những lượt trao đổi dữ liệu thường gặp, còn **Img** lọc ảnh. Các dòng bên dưới là dữ liệu giả lập để đọc, không phải thao tác trên một website thật.
 
@@ -103,7 +103,7 @@ Bạn lần lượt mở bốn thẻ của dòng PATCH:
   </ConceptCard>
 </ConceptGrid>
 
-HTTP 200 là thông tin ở mức HTTP. Để ghi sai lệch, hãy đối chiếu giá trị trong phản hồi với giá trị hiển thị ở đúng mục M07. Hai quan sát này chưa cho biết vì sao màn hình còn 1.
+HTTP 200 cho biết yêu cầu thành công ở mức HTTP. Đối chiếu phản hồi với màn hình cho thấy số lượng ở cùng mục M07 không khớp, nhưng chưa giải thích được vì sao màn hình vẫn hiện 1.
 
 ### Tự chọn dòng và bằng chứng cần đối chiếu
 
@@ -255,7 +255,7 @@ Bạn sẽ làm hai bước với dữ liệu giả lập vừa đọc: chọn d
               selections: ["returned-value", "displayed-value"],
               label: "Số lượng trả về khác số lượng hiển thị",
               feedback:
-                "Hai quan sát này đủ để ghi nhận sai lệch ở cùng mục M07, chưa đủ để kết luận nguyên nhân. Bạn có thể xem lại đúng mục và đối chiếu một lượt đọc giỏ nếu lượt đọc đó xuất hiện khi xem lại.",
+                "Phản hồi trả 2 cho M07 nhưng màn hình vẫn hiện 1: đó là sai lệch cần ghi. Nếu lần xem lại M07 có lượt đọc giỏ, hãy đối chiếu kết quả đọc.",
               comparison: {
                 label: "Đối chiếu số lượng của M07",
                 condition: "Cùng thao tác cập nhật lúc 10:15.",
@@ -292,12 +292,12 @@ Dựa vào ví dụ, viết hai câu. Câu đầu ghi thời điểm, mục tron
 
 </details>
 
-Khi xem lại M07, bạn có thể đối chiếu thêm nếu có lượt đọc giỏ phát sinh tự nhiên. Không sửa dữ liệu gửi hay phát lại yêu cầu cập nhật. Nếu chia sẻ ảnh, video hoặc ghi chú, chỉ dùng dữ liệu giả lập hoặc bằng chứng đã được phép chia sẻ và đã che thông tin nhạy cảm: URL và query (phần tham số trong URL), header xác thực, token, nội dung gửi và trả về, định danh riêng hay dữ liệu khách hàng.
+Khi kiểm tra tiếp, chỉ quan sát; không sửa dữ liệu gửi hay phát lại yêu cầu cập nhật. Nếu chia sẻ ảnh, video hoặc ghi chú, chỉ dùng dữ liệu giả lập hoặc bằng chứng đã được phép chia sẻ và đã che thông tin nhạy cảm: URL và query (phần tham số truy vấn trong URL), header xác thực, token, nội dung gửi và trả về, định danh riêng hay dữ liệu khách hàng.
 
 <LearningBlock kind="takeaways" locale="vi">
 
 - Một thao tác có thể đi cùng nhiều dòng Network. Thời điểm, đối tượng và method giúp bạn tìm đúng dòng cần đọc.
-- Mã HTTP, dữ liệu trả về và kết quả hiển thị trả lời ba câu hỏi khác nhau. Ghi rõ từng quan sát trước khi tìm nguyên nhân.
-- Ghi chú tốt giúp đồng đội biết nên xem lại gì mà không phải gửi lại thao tác sửa.
+- Mã HTTP, dữ liệu trả về và kết quả hiển thị trả lời ba câu hỏi khác nhau.
+- Ghi thời điểm, mục trong giỏ và điều cần xem tiếp để đồng đội kiểm tra đúng tình huống.
 
 </LearningBlock>

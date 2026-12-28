@@ -61,12 +61,12 @@ Bạn mở danh mục, thấy tiêu đề nhưng ảnh vẫn trống. Khi đổi
 
 - `https` là **scheme** (cách truy cập tài nguyên), theo sau là `://`. Ví dụ dùng **HTTPS** (cách trao đổi thông tin web qua kết nối được bảo vệ).
 - `shop.example` là **host** (tên máy chủ để trình duyệt xác định nơi liên lạc).
-- `:8443` ghi **Port** (cổng của dịch vụ). Dấu `:` ngăn tên máy chủ với số cổng `8443`; nếu không ghi cổng thì HTTPS mặc định dùng `443`.
+- `:8443` ghi **port** (cổng của dịch vụ). Dấu `:` ngăn tên máy chủ với số cổng `8443`; nếu không ghi cổng thì HTTPS mặc định dùng `443`.
 - `/catalog` là **path** (đường dẫn tới tài nguyên). Dấu `/` là một phần của đường dẫn tới danh mục.
-- `?sort=price` mở **query** (thông tin kèm yêu cầu) bằng dấu `?`. Ứng dụng có thể đọc `sort=price` để sắp xếp theo giá, nếu hỗ trợ.
+- `sort=price` là **query** (phần tham số truy vấn trong URL), đứng sau dấu `?`. Nếu hỗ trợ, ứng dụng có thể dùng `sort=price` để sắp xếp theo giá.
 - `#results` mở **fragment** (phần định vị do trình duyệt xử lý) bằng dấu `#`. Đổi phần `results` có thể chỉ đưa bạn tới vị trí khác trong cùng tài liệu.
 
-Khi gửi yêu cầu bằng **HTTP** (giao thức trao đổi thông tin trên web), trình duyệt ghép path với query. Đích yêu cầu là `/catalog?sort=price`; fragment không được gửi đi.
+Trong yêu cầu **HTTP** (giao thức trao đổi thông tin trên web) của ví dụ này, đường dẫn và tham số gửi lên máy chủ là `/catalog?sort=price`. Trình duyệt không gửi fragment.
 
 <span id="từ-tài-liệu-đến-phần-nhìn-thấy" aria-hidden="true" />
 

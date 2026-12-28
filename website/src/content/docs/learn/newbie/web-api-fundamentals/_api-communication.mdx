@@ -71,7 +71,7 @@ Giao diện và dịch vụ sản phẩm có thể thuộc cùng một hệ th�
 - **PATCH**: Gửi thay đổi một phần, như số lượng, nếu API hỗ trợ.
 - **DELETE**: Yêu cầu loại bỏ tài nguyên hoặc liên kết, ví dụ bỏ một mục khỏi giỏ.
 
-Method giúp bạn nhận ra thao tác, còn hợp đồng cho biết API nhận dữ liệu gì, có thể trả mã nào và xử lý ra sao. Ví dụ, POST không phải lúc nào cũng tạo bản ghi mới. DELETE có thể chỉ bỏ một mục khỏi giỏ; nhìn method chưa biết hệ thống có xóa vật lý dữ liệu hay không.
+Phương thức giúp bạn nhận ra thao tác, còn hợp đồng cho biết API nhận dữ liệu gì, có thể trả mã nào và xử lý ra sao. Ví dụ, POST không phải lúc nào cũng tạo bản ghi mới. DELETE có thể chỉ bỏ một mục khỏi giỏ; chỉ nhìn phương thức thì chưa biết hệ thống có xóa vật lý dữ liệu hay không.
 
 ## Đọc dữ liệu theo từng trường
 
@@ -106,7 +106,7 @@ Bạn có thể ghi nhận phản hồi trả 40.000 VND còn màn hình hiện 
 
 ## Một hợp đồng, cùng một mục giỏ hàng
 
-Ví dụ giỏ hàng dưới đây tách riêng với ví dụ về giá. Ở bài HTTP, bạn xem một lượt đọc sau khi lưu. Lần này, hãy theo dõi chính lượt cập nhật: trong giỏ giả lập, `quantity: 2` nghĩa là đặt số lượng thành **2**, không phải cộng thêm 2.
+Bây giờ hãy theo dõi một thao tác khác: cập nhật số lượng trong giỏ giả lập. Ở đây, `quantity: 2` nghĩa là đặt số lượng thành **2**, không phải cộng thêm 2.
 
 <Figure caption="Trong ví dụ này, yêu cầu, phản hồi và số lượng hiển thị đều nói về cùng mục M07.">
   <picture>
@@ -128,23 +128,22 @@ Ví dụ giỏ hàng dưới đây tách riêng với ví dụ về giá. Ở b�
 3. **Nhận phản hồi:** HTTP 200, `productId` là `M07` và `quantity` là `2`.
 4. **Nhìn lại giỏ:** Màn hình hiện số lượng **2** tại mục M07.
 
-Giao diện có thể dùng dữ liệu từ phản hồi cập nhật hoặc từ một lượt đọc sau đó. Thấy phản hồi và màn hình khớp nhau vẫn chưa đủ để biết dữ liệu có được lưu hay đã được lưu theo cách nào.
+Giao diện có thể lấy số lượng từ phản hồi cập nhật hoặc từ một lượt đọc sau đó. Việc hai giá trị của M07 khớp nhau không cho biết hệ thống có lưu số lượng hay lưu bằng cách nào.
 
 Nếu đồng nghiệp chỉ gửi bạn phản hồi HTTP 200 trả M07 với số lượng 2, bạn đã có thể ghi là màn hình hiện 2 chưa?
 
 <details>
   <summary>Xem cách đối chiếu</summary>
   <p>
-    Chưa. Phản hồi cho biết hệ thống trả gì; bạn phải nhìn đúng mục M07 trên màn
-    hình mới biết người dùng thấy gì. Cả hai quan sát cũng chưa xác nhận việc
-    lưu dữ liệu.
+    Chưa. Số 2 nằm trong phản hồi; hãy nhìn đúng mục M07 trên màn hình để biết
+    người dùng thấy số nào.
   </p>
 </details>
 
 <LearningBlock kind="takeaways" locale="vi">
 
 - API là giao diện có hợp đồng; HTTP chỉ là một cách để hai phần mềm giao tiếp.
-- Địa chỉ và method giúp nhận ra thao tác; hợp đồng cho biết chính xác dữ liệu và tác động.
+- Địa chỉ và phương thức giúp nhận ra thao tác; hợp đồng cho biết chính xác dữ liệu và tác động.
 - Muốn đối chiếu dữ liệu trả về với giao diện, cần ghép đúng đối tượng, đúng trường và đúng điều kiện.
 
 </LearningBlock>

@@ -38,14 +38,14 @@ Màn hình giả lập hiện M07, Bút xanh còn hàng, giá **45.000 VND**; ph
 
 ## Theo dõi một lần cập nhật giỏ
 
-Trong ví dụ giỏ hàng riêng này, bạn theo dõi chính lượt cập nhật, không phải một lượt đọc giỏ sau khi lưu. Theo hợp đồng giả lập, `quantity` là số lượng đích, không phải số cộng thêm.
+Trong một ví dụ khác, bạn chọn số lượng mới cho M07 trong giỏ giả lập. Theo hợp đồng, `quantity` là số lượng đích, không phải số cộng thêm.
 
 1. `GET /cart/items/M07` nhận HTTP 200 và trả `{"productId":"M07","quantity":1}`.
 2. Bạn chọn 2, giao diện gửi `PATCH /cart/items/M07` với `{"quantity":2}`.
 3. Hệ thống xử lý theo hợp đồng và phản hồi HTTP 200 với `{"productId":"M07","quantity":2}`.
 4. Giao diện hiển thị **2** tại mục M07.
 
-Giao diện có thể lấy số lượng từ phản hồi cập nhật hoặc lượt đọc sau đó. Phản hồi và màn hình khớp nhau chưa xác nhận dữ liệu có được lưu hay được lưu theo cách nào.
+Giao diện có thể lấy số lượng từ phản hồi cập nhật hoặc lượt đọc sau đó. Việc hai giá trị của M07 khớp nhau không cho biết hệ thống có lưu số lượng hay lưu bằng cách nào.
 
 ## Tài liệu tham khảo
 

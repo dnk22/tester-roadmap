@@ -23,7 +23,7 @@ Accept: application/json
 
 ```
 
-Máy chủ gửi **Response** (phản hồi nhận về) với **Status Code** (mã cho biết kết quả ở mức HTTP) `200`. `Content-Type` cho biết body dùng **JSON** (dạng văn bản có cấu trúc để biểu diễn dữ liệu); hai trường là mã sản phẩm M07 và số lượng 1. Body dài 32 byte, không tính dấu xuống dòng để trình bày. Không phải phản hồi nào cũng có body.
+Máy chủ gửi **Response** (phản hồi nhận về) với **Status Code** (mã cho biết kết quả ở mức HTTP) `200`. `Content-Type` cho biết body dùng **JSON** (định dạng văn bản có cấu trúc để biểu diễn dữ liệu); hai trường là mã sản phẩm M07 và số lượng 1. Body dài 32 byte, không tính dấu xuống dòng để trình bày. Không phải phản hồi nào cũng có body.
 
 ```http
 HTTP/1.1 200 OK

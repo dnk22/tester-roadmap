@@ -53,7 +53,7 @@ import InteractiveBlock from "../../../../../features/learning/interactive/Inter
 
 ## Trình duyệt hỏi gì, máy chủ trả gì?
 
-**HTTP** (giao thức trao đổi thông tin trên web) quy định cách trình duyệt và máy chủ trao đổi. Khi bạn mở sản phẩm M07, trình duyệt có thể gửi `GET /products/M07`; máy chủ có thể trả mã `200` cùng dữ liệu sản phẩm. Đó là một lượt đọc sản phẩm. Cặp bản tin bên dưới là lượt khác: đọc số lượng M07 trong giỏ.
+**HTTP** (giao thức trao đổi thông tin trên web) quy định cách trình duyệt và máy chủ trao đổi. Khi bạn mở sản phẩm M07, trình duyệt có thể gửi `GET /products/M07`; máy chủ có thể trả mã `200` cùng dữ liệu sản phẩm. Để đọc số lượng M07 trong giỏ, trình duyệt dùng địa chỉ khác, như trong cặp bản tin sau.
 
 ### Một cặp bản tin HTTP/1.1 để đọc
 
@@ -82,7 +82,7 @@ Content-Length: 32
 {"productId":"M07","quantity":1}
 ```
 
-`Content-Type` cho biết body là **JSON** (dạng văn bản có cấu trúc để biểu diễn dữ liệu). Hai trường cho biết đây là sản phẩm M07 và số lượng 1. `Content-Length: 32` là 32 byte của body, không tính dấu xuống dòng chỉ dùng để trình bày ví dụ. Một phản hồi có thể không có body; khi đó mã và header vẫn mang thông tin.
+`Content-Type` cho biết body là **JSON** (định dạng văn bản có cấu trúc để biểu diễn dữ liệu). Hai trường cho biết đây là sản phẩm M07 và số lượng 1. `Content-Length: 32` là 32 byte của body, không tính dấu xuống dòng chỉ dùng để trình bày ví dụ. Một phản hồi có thể không có body; khi đó mã và header vẫn mang thông tin.
 
 ### HTTPS bảo vệ phần nào?
 
@@ -116,7 +116,7 @@ Lượt đọc thành công theo HTTP, nhưng dữ liệu trả về khác kỳ 
 
 ### Chọn dữ kiện cần đối chiếu
 
-Trong ba tình huống độc lập dưới đây, hãy chọn dữ kiện cần tìm thêm để kiểm tra một nhận định. Bạn chỉ xem thông tin giả lập có sẵn, không gửi hoặc gửi lại yêu cầu nào.
+Ba lượt đọc giả lập dưới đây không nối tiếp nhau. Với mỗi lượt, hãy chọn dữ kiện giúp kiểm tra nhận định. Bạn chỉ dùng thông tin có sẵn, không gửi yêu cầu nào.
 
 <InteractiveBlock
   locale="vi"
@@ -161,7 +161,7 @@ Trong ba tình huống độc lập dưới đây, hãy chọn dữ kiện cần
         {
           id: "read-403",
           context:
-            "Trong một lượt độc lập, bạn chưa biết điều kiện nào cho phép đọc giỏ.",
+            "Bạn đang xem một yêu cầu đọc giỏ nhưng chưa biết điều kiện nào cho phép đọc.",
           records: [
             { label: "Yêu cầu", text: "GET /cart/items/M07" },
             { label: "Phản hồi", text: "HTTP 403" },
@@ -192,8 +192,7 @@ Trong ba tình huống độc lập dưới đây, hãy chọn dữ kiện cần
         },
         {
           id: "read-no-response",
-          context:
-            "Trong một lượt đọc riêng khác, có người ghi rằng máy chủ đã trả HTTP 500.",
+          context: "Có người ghi rằng lượt đọc giỏ này đã nhận HTTP 500.",
           records: [
             { label: "Yêu cầu", text: "GET /cart/items/M07" },
             { label: "Quan sát", text: "Không nhận được phản hồi HTTP" },
