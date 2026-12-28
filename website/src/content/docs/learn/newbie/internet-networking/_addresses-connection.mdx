@@ -63,6 +63,8 @@ Phiếu thử giao bạn kiểm tra đơn hàng trên **SIT** (System Integratio
 
 **Môi trường** là nơi một bản ứng dụng chạy với cấu hình, dữ liệu và quyền truy cập cụ thể. Cùng ứng dụng đơn hàng có thể chạy ở SIT và ở **UAT** (User Acceptance Testing, nơi người dùng đại diện kiểm tra ứng dụng đáp ứng công việc thực tế), nhưng dữ liệu mẫu không nhất thiết giống nhau.
 
+<div class="lc-table-scroll lc-table-scroll--matrix" role="region" aria-label="So sánh các môi trường và địa chỉ minh họa, có thể cuộn ngang" tabIndex="0">
+
 | Môi trường        | Mục đích thường gặp                                                       | Địa chỉ minh họa   |
 | ----------------- | ------------------------------------------------------------------------- | ------------------ |
 | Local             | Chạy trong chính môi trường làm việc hiện tại.                            | `localhost:3000`   |
@@ -70,6 +72,8 @@ Phiếu thử giao bạn kiểm tra đơn hàng trên **SIT** (System Integratio
 | SIT               | Thử các phần phối hợp, chẳng hạn đơn đã tạo có sang bước giao hàng không. | `sit.shop.example` |
 | UAT               | Người dùng đại diện kiểm tra quy trình có đáp ứng công việc không.        | `uat.shop.example` |
 | PROD (Production) | Phục vụ người dùng thật, không thay cho môi trường thử được giao.         | `shop.example`     |
+
+</div>
 
 Tên, dữ liệu và quyền truy cập có thể khác giữa các dự án. Với phiếu trên, hãy so tên và số cổng ở hai địa chỉ rồi đối chiếu bản ứng dụng hoặc dữ liệu mẫu nếu nhóm có cung cấp. Khi thấy không khớp, bạn có thể ghi địa chỉ được cấp, địa chỉ đang mở và chi tiết đã kiểm tra để hỏi nhóm trước khi báo lỗi chức năng.
 
@@ -294,7 +298,7 @@ Bạn đang đọc một phiếu giao kiểm tra đơn hàng ở `sit.shop.examp
 
 **Tra tên và xác định nơi nhận trong mô hình**
 
-<div class="lc-table-scroll" role="region" aria-label="Tra tên và xác định nơi nhận trong mô hình, có thể cuộn ngang" tabIndex="0">
+<div class="lc-table-scroll lc-table-scroll--matrix" role="region" aria-label="Tra tên và xác định nơi nhận trong mô hình, có thể cuộn ngang" tabIndex="0">
 
 | Tên nhập           | Địa chỉ hoặc nơi ứng dụng tìm đến                            | Nơi nhận theo số cổng                                                                                                                          |
 | ------------------ | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
