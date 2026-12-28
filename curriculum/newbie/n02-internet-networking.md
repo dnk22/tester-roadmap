@@ -28,3 +28,7 @@ Boundaries: N01 owns computer/OS basics; N02 owns connection and basic communica
 ## Delivery boundary
 
 Follow the current [Module Delivery](../../docs/delivery/module-delivery.md), [publication](../../docs/delivery/publication/publication-standard.md) and [acceptance](../../docs/engineering/modules/content/validation-acceptance.md) rules. The [original approved blueprint and task-specific delivery decision](https://github.com/dnk22/tester-roadmap/blob/3be6a96cc3d2a3b91ce109d0474addf151e4233a/docs/curriculum/newbie/n02-internet-networking.md) remains immutable. Review exact task scope and approved exceptions from the [task index](../../execution/task-index.md); no execution, reopening, or publication authority is conferred here.
+
+## Post-publication Lesson refinement
+
+[N02 Learning Experience Refinement v1.1](n02-learning-experience-refinement.md) — PO-approved design, 2026-12-28 ICT, **NOT ADMITTED**. Retains this blueprint’s outcomes, identities, scope and accepted research. No task assignment or execution is authorized; await N01 completion/acceptance, PO-authorized integration of [CP language clarification #123](https://github.com/dnk22/tester-roadmap/pull/123), and separate explicit PO admission.
