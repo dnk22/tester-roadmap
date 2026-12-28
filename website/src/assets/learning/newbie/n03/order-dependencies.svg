@@ -1,1 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 588" width="640" height="588"><rect width="640" height="588" rx="12" fill="#fff6ea"/><g font-family="sans-serif" fill="#202633"><text x="22" y="38" font-weight="bold" font-size="25">Luồng giả lập · Cùng mã đơn</text><rect x="22" y="62" width="596" height="65" rx="8" fill="#fff" stroke="#7b6a62"/><text x="39" y="88" font-size="24" font-weight="bold">1 · Hệ thống đặt hàng nhận yêu cầu</text><text x="39" y="113" font-size="21">Có mã đơn chưa đồng nghĩa đơn đã xác nhận</text><path d="M320 127v31m-9-9 9 9 9-9" stroke="#87513d" stroke-width="3" fill="none"/><rect x="22" y="164" width="596" height="65" rx="8" fill="#fff" stroke="#7b6a62"/><text x="39" y="190" font-size="24" font-weight="bold">2 · Kho kiểm tra giữ hàng</text><text x="39" y="215" font-size="21">Không giữ được hàng: không sang thanh toán</text><path d="M320 229v31m-9-9 9 9 9-9" stroke="#87513d" stroke-width="3" fill="none"/><rect x="22" y="266" width="596" height="65" rx="8" fill="#fff" stroke="#7b6a62"/><text x="39" y="292" font-size="24" font-weight="bold">3 · Đối tác thanh toán xử lý</text><text x="39" y="317" font-size="21">Đang xử lý: chờ; thất bại: không xác nhận</text><path d="M320 331v31m-9-9 9 9 9-9" stroke="#87513d" stroke-width="3" fill="none"/><rect x="22" y="368" width="596" height="65" rx="8" fill="#fff" stroke="#7b6a62"/><text x="39" y="394" font-size="24" font-weight="bold">4 · Hệ thống đặt hàng xác nhận</text><text x="39" y="419" font-size="21">Theo quy tắc ví dụ: sau thanh toán thành công</text><path d="M320 433v31m-9-9 9 9 9-9" stroke="#87513d" stroke-width="3" fill="none"/><rect x="22" y="470" width="596" height="65" rx="8" fill="#fff" stroke="#7b6a62"/><text x="39" y="496" font-size="24" font-weight="bold">5 · Giao hàng và thông báo</text><text x="39" y="521" font-size="21">Hai kết quả riêng; mỗi bên có thể hoàn thành sau</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1019" width="720" height="1019" lang="vi" role="img" aria-labelledby="title desc">
+  <title id="title">Các hệ thống phối hợp cho cùng một đơn</title>
+  <desc id="desc">Hệ thống đặt hàng gửi mã đơn và số lượng cho kho nội bộ. Kho giữ được hàng thì hệ thống đặt hàng yêu cầu đối tác thanh toán. Nếu thanh toán đang xử lý thì chờ, nếu thất bại thì không xác nhận. Khi thanh toán thành công, hệ thống đặt hàng mới xác nhận đơn rồi gửi yêu cầu riêng cho đối tác vận chuyển và hệ thống thông báo. Mỗi bên trả kết quả riêng; mã giao có thể chưa có và đã gửi không có nghĩa người dùng đã đọc.</desc>
+  <style>.bg{fill:#f8fafc}.panel{fill:#fff;stroke:#9aabbd}.actor{fill:#e9eff6;stroke:#526377}.partner{fill:#fdf0e8;stroke:#9a3412}.gate{fill:#fdf0e8;stroke:#9a3412}.soft{fill:#f1f5f9}.ink{fill:#172537}.muted{fill:#394b61}.accent{fill:#7c2d12}.edge,.edgehead,.guide{fill:none;stroke:#526377;stroke-linecap:round;stroke-linejoin:round}.edge{stroke-width:2.5}.edgehead{stroke-width:1.8}.return{stroke-dasharray:5 4}.guide{stroke-width:1.3}.rail{fill:none;stroke:#9a3412;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.railhead{fill:none;stroke:#9a3412;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}text{font-family:"Be Vietnam Pro","DejaVu Sans",sans-serif} @media(prefers-color-scheme:dark){.bg{fill:#111b2b}.panel{fill:#172437;stroke:#7087a4}.actor{fill:#24374f;stroke:#9cabc0}.partner,.gate{fill:#432b27;stroke:#fdba94}.soft{fill:#213249}.ink{fill:#f6f8fc}.muted{fill:#d6e3f3}.accent{fill:#fed6bf}.edge,.edgehead,.guide{stroke:#a7b9d0}.rail,.railhead{stroke:#fdba94}}</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="edgehead" d="M1 1l7 4-7 4"/></marker>
+    <marker id="condition" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="railhead" d="M1 1l7 4-7 4"/></marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="720" height="1019" rx="16"/>
+  <text id="label-1" class="accent" x="24" y="34" font-size="22" font-weight="700" text-anchor="start">Ví dụ · Cửa hàng thử</text>
+  <text id="label-2" class="ink" x="24" y="73" font-size="28" font-weight="700" text-anchor="start">Các hệ thống phối hợp cho cùng một đơn</text>
+  <g id="store">
+  <rect class="panel" x="20" y="92" width="680" height="266" rx="14"/>
+  <text id="label-3" class="ink" x="38" y="125" font-size="24" font-weight="700" text-anchor="start">Trong cửa hàng thử</text>
+  <rect class="actor" x="38" y="142" width="262" height="88" rx="12"/>
+  <rect class="actor" x="507" y="142" width="175" height="88" rx="12"/>
+  <text id="label-4" class="ink" x="169" y="168" font-size="24" font-weight="700" text-anchor="middle">Hệ thống đặt hàng</text>
+  <text id="label-5" class="muted" x="169" y="196" font-size="22" font-weight="400" text-anchor="middle">Nhận yêu cầu</text>
+  <text id="label-6" class="muted" x="169" y="220" font-size="22" font-weight="400" text-anchor="middle">đặt hàng</text>
+  <text id="label-7" class="ink" x="594.5" y="193" font-size="24" font-weight="700" text-anchor="middle">Kho nội bộ</text>
+  <text id="label-8" class="muted" x="402" y="168" font-size="22" font-weight="400" text-anchor="middle">Có mã đơn</text>
+  <text id="label-9" class="muted" x="402" y="193" font-size="22" font-weight="400" text-anchor="middle">chưa nói đơn</text>
+  <text id="label-10" class="muted" x="402" y="218" font-size="22" font-weight="400" text-anchor="middle">đã xác nhận.</text>
+  <path class="guide" d="M169 231V301M594 231V301"/>
+  <text id="label-11" class="ink" x="372" y="255" font-size="22" font-weight="400" text-anchor="middle">Gửi mã đơn và số lượng</text>
+  <path class="edge" d="M169 265H594" marker-end="url(#arrow)"/>
+  <text id="label-12" class="ink" x="372" y="289" font-size="22" font-weight="400" text-anchor="middle">Giữ được / Không giữ được</text>
+  <path class="edge return" d="M594 301H169" marker-end="url(#arrow)"/>
+  <rect class="soft" x="32" y="307" width="656" height="41" rx="8"/>
+  <text id="label-13" class="muted" x="360" y="333" font-size="22" font-weight="400" text-anchor="middle">Không giữ được: chưa yêu cầu thanh toán</text>
+  </g>
+  <g id="payment">
+  <rect class="panel" x="20" y="370" width="680" height="360" rx="14"/>
+  <text id="label-14" class="accent" x="38" y="403" font-size="24" font-weight="700" text-anchor="start">Chỉ khi kho giữ được hàng</text>
+  <rect class="actor" x="38" y="420" width="262" height="54" rx="12"/>
+  <rect class="partner" x="420" y="420" width="262" height="54" rx="12"/>
+  <text id="label-15" class="ink" x="169" y="454" font-size="24" font-weight="700" text-anchor="middle">Hệ thống đặt hàng</text>
+  <text id="label-16" class="accent" x="551" y="454" font-size="24" font-weight="700" text-anchor="middle">Đối tác thanh toán</text>
+  <path class="guide" d="M169 475V543M551 475V543"/>
+  <text id="label-17" class="ink" x="350" y="497" font-size="22" font-weight="400" text-anchor="middle">Yêu cầu thanh toán</text>
+  <path class="edge" d="M169 505H551" marker-end="url(#arrow)"/>
+  <text id="label-18" class="ink" x="350" y="538" font-size="22" font-weight="400" text-anchor="middle">Phản hồi thanh toán</text>
+  <path class="edge return" d="M551 546H169" marker-end="url(#arrow)"/>
+  <rect class="soft" x="32" y="557" width="656" height="43" rx="8"/>
+  <text id="label-19" class="muted" x="360" y="584" font-size="22" font-weight="400" text-anchor="middle">Đang xử lý: chờ  ·  Thất bại: không xác nhận</text>
+  <rect class="gate" x="150" y="628" width="420" height="35" rx="8"/>
+  <text id="label-20" class="accent" x="360" y="652" font-size="22" font-weight="700" text-anchor="middle">Chỉ khi thanh toán thành công</text>
+  <path class="rail" d="M360 664V687" marker-end="url(#condition)"/>
+  <rect class="actor" x="150" y="688" width="420" height="35" rx="8"/>
+  <text id="label-21" class="ink" x="360" y="712" font-size="23" font-weight="700" text-anchor="middle">Đặt hàng: Đơn đã xác nhận</text>
+  </g>
+  <g id="branches">
+  <path class="rail" d="M360 723V753H184V770M360 753H536V770"/>
+  <path class="rail" d="M184 770V785" marker-end="url(#condition)"/>
+  <path class="rail" d="M536 770V785" marker-end="url(#condition)"/>
+  <rect class="panel" x="20" y="787" width="327" height="214" rx="12"/>
+  <rect class="panel" x="366" y="787" width="334" height="214" rx="12"/>
+  <text id="label-22" class="accent" x="38" y="820" font-size="24" font-weight="700" text-anchor="start">Đối tác vận chuyển</text>
+  <path class="edge" d="M39 844H63" marker-end="url(#arrow)"/>
+  <text id="label-23" class="ink" x="74" y="851" font-size="22" font-weight="400" text-anchor="start">Yêu cầu giao hàng</text>
+  <path class="edge return" d="M63 880H39" marker-end="url(#arrow)"/>
+  <text id="label-24" class="ink" x="74" y="887" font-size="22" font-weight="400" text-anchor="start">Phản hồi giao hàng</text>
+  <text id="label-25" class="muted" x="74" y="916" font-size="22" font-weight="400" text-anchor="start">Mã giao, khi có</text>
+  <text id="label-26" class="muted" x="38" y="950" font-size="22" font-weight="400" text-anchor="start">Phản hồi về hệ thống</text>
+  <text id="label-27" class="muted" x="38" y="977" font-size="22" font-weight="400" text-anchor="start">đặt hàng.</text>
+  <text id="label-28" class="ink" x="384" y="820" font-size="24" font-weight="700" text-anchor="start">Hệ thống thông báo</text>
+  <text id="label-29" class="muted" x="384" y="849" font-size="22" font-weight="400" text-anchor="start">Có thể ở trong hoặc</text>
+  <text id="label-30" class="muted" x="384" y="876" font-size="22" font-weight="400" text-anchor="start">ngoài cửa hàng</text>
+  <path class="edge" d="M385 898H409" marker-end="url(#arrow)"/>
+  <text id="label-31" class="ink" x="420" y="905" font-size="22" font-weight="400" text-anchor="start">Yêu cầu gửi thông báo</text>
+  <text id="label-32" class="ink" x="384" y="933" font-size="22" font-weight="700" text-anchor="start">Bên gửi ghi nhận: Đã gửi</text>
+  <text id="label-33" class="muted" x="384" y="963" font-size="22" font-weight="400" text-anchor="start">Chưa biết người dùng</text>
+  <text id="label-34" class="muted" x="384" y="990" font-size="22" font-weight="400" text-anchor="start">đã nhận hay đọc.</text>
+  </g>
+</svg>

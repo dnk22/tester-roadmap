@@ -32,7 +32,9 @@ references:
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
-import orderDependenciesUrl from "../../../../../assets/learning/newbie/n03/order-dependencies.svg?url";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import systemIntegrationNarrow from "../../../../../assets/learning/newbie/n03/ref09-system-integration-narrow.svg?url&no-inline";
+import systemIntegrationWide from "../../../../../assets/learning/newbie/n03/order-dependencies.svg?url&no-inline";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -42,55 +44,300 @@ import orderDependenciesUrl from "../../../../../assets/learning/newbie/n03/orde
 
 </LearningBlock>
 
-## Một đơn nhưng không chỉ có một trạng thái
+<span id="một-đơn-nhưng-không-chỉ-có-một-trạng-thái" aria-hidden="true" />
 
-Trang đặt hàng có thể cùng làm việc với kho, thanh toán, vận chuyển và thông báo. **Tích hợp** là sự phối hợp giữa các phần hoặc hệ thống để tạo một kết quả. **Phụ thuộc** xuất hiện khi bước này cần hoàn thành hoặc cần dữ liệu từ bước kia. Ví dụ, cửa hàng có thể chờ thanh toán thành công trước khi cho phép giao hàng. Hệ thống khác có thể đặt giữ hàng trước; phải đọc yêu cầu của sản phẩm cụ thể.
+## Một mã đơn, nhiều kết quả
 
-Một hệ thống nội bộ có thể phụ trách đơn và kho; hệ thống bên ngoài có thể thực hiện thanh toán hoặc gửi thông báo. “Đã nhận yêu cầu” chỉ cho biết một nơi đã tiếp nhận công việc. “Hoàn thành” có nghĩa riêng cho từng nơi:
+Bạn đặt mua sản phẩm M07 ở cửa hàng thử. Hệ thống đặt hàng nhận yêu cầu và cấp mã để bạn tra cứu. Lúc này đơn chưa được xác nhận: cửa hàng còn cần kết quả giữ hàng và thanh toán.
 
-- Thanh toán thành công: giao dịch đã đạt trạng thái thanh toán kỳ vọng.
-- Đơn xác nhận: phía đặt hàng ghi nhận đơn đã qua bước xác nhận.
-- Đã gửi thông báo: hệ thống thông báo ghi nhận đã gửi; điều này chưa bảo đảm người dùng đã mở thư.
+**Integration** (sự phối hợp giữa các thành phần hoặc hệ thống) thể hiện ở việc hệ thống đặt hàng gửi yêu cầu giữ hàng và kho trả kết quả. **Dependency** (sự phụ thuộc vào dữ liệu hoặc kết quả của phần khác) thể hiện ở điều kiện đi tiếp: trong ví dụ này, hệ thống đặt hàng chỉ yêu cầu thanh toán khi kho báo giữ được hàng.
 
-## Đơn đi qua các bên như thế nào?
+Ở cửa hàng thử, hệ thống đặt hàng và kho nằm trong nội bộ; thanh toán và vận chuyển do các đối tác xử lý. Hệ thống gửi thông báo có thể do cửa hàng vận hành hoặc do một bên khác cung cấp. Cách phân công và thứ tự dưới đây là quy tắc của cửa hàng thử, không phải cách mọi ứng dụng phải làm.
 
-Cửa hàng thử định nghĩa một luồng: phần đặt hàng gửi mã đơn và số lượng cho kho nội bộ; kho báo giữ được hàng hay không. Nếu giữ được, đơn chuyển sang bước thanh toán với đối tác. Khi thanh toán thành công, phía đặt hàng xác nhận đơn rồi mới chuyển yêu cầu giao cho đối tác vận chuyển. Hệ thống thông báo nhận việc sau khi đơn được xác nhận. Sản phẩm khác có thể đặt thứ tự khác.
+<span id="đơn-đi-qua-các-bên-như-thế-nào" aria-hidden="true" />
 
-<Figure
-  image={{
-    src: orderDependenciesUrl,
-    width: 640,
-    height: 588,
-    alt: "Đặt hàng nhận yêu cầu, kho kiểm tra giữ hàng, đối tác xử lý thanh toán. Theo quy tắc minh họa, chỉ xác nhận sau thanh toán thành công. Sau đó giao hàng và thông báo có kết quả riêng, có thể hoàn tất chậm.",
-  }}
-  caption="Trong luồng này, mốc “đã nhận yêu cầu” ở bước đầu khác với “đã xác nhận” ở bước bốn; bước năm gồm hai kết quả độc lập."
-/>
+<Figure caption="Sau khi đơn được xác nhận, giao hàng và thông báo có kết quả riêng.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1055px)"
+      srcSet={systemIntegrationNarrow}
+      width={288}
+      height={1078}
+    />
+    <img
+      src={systemIntegrationWide}
+      width={720}
+      height={1019}
+      alt="Hệ thống đặt hàng gửi mã đơn và số lượng cho kho nội bộ. Kho giữ được hàng thì hệ thống đặt hàng yêu cầu đối tác thanh toán. Nếu thanh toán đang xử lý thì chờ, nếu thất bại thì không xác nhận. Khi thanh toán thành công, hệ thống đặt hàng mới xác nhận đơn rồi gửi yêu cầu riêng cho đối tác vận chuyển và hệ thống thông báo. Mỗi bên trả kết quả riêng; mã giao có thể chưa có và đã gửi không có nghĩa người dùng đã đọc."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-| Mốc                     | Kết quả để đối chiếu theo cùng mã đơn                                           |
-| ----------------------- | ------------------------------------------------------------------------------- |
-| Kho kiểm tra            | Có thể trả ngay rằng giữ được hoặc không đủ hàng.                               |
-| Thanh toán nhận yêu cầu | Có thể đang xử lý ngay cả khi phía đặt hàng đã tạo phiếu chờ.                   |
-| Xác nhận và chuyển giao | Đơn đã xác nhận vẫn có thể chưa có mã giao nếu bên vận chuyển chưa trả kết quả. |
-| Gửi thông báo           | Chưa thấy email không cho biết đã gửi, đang chờ hay chưa nhận.                  |
+Kho có thể trả kết quả giữ hàng ngay, trong khi bên thanh toán vẫn đang xử lý dù cửa hàng đã có một đơn chờ. Khi thanh toán thành công, hệ thống đặt hàng mới có căn cứ để xác nhận theo quy tắc của ví dụ. Sau khi xác nhận, hệ thống đặt hàng gửi hai yêu cầu riêng. Bên vận chuyển và hệ thống thông báo có thể xử lý yêu cầu mà không phải chờ kết quả của nhau.
 
-Nếu bên vận chuyển không phản hồi sau khi tiền đã thanh toán thành công, đọc quy định xử lý giao hàng trước khi đánh giá. Thiếu mã giao không tự chứng minh rằng tiền đã hoàn hoặc đơn đã bị hủy.
+### Mỗi trạng thái cho bạn biết điều gì?
+
+- **Đã nhận yêu cầu** cho biết một bên đã tiếp nhận công việc, chưa cho biết bên đó làm xong. Chẳng hạn, thanh toán “Đang xử lý” khác với thanh toán “Thành công”; cả hai đều là trạng thái của thanh toán, không thay cho trạng thái đơn.
+- **Đã xác nhận** là kết quả của hệ thống đặt hàng. Đơn có thể đã xác nhận mà chưa có mã giao nếu bên vận chuyển chưa trả kết quả. Nếu đã thanh toán mà vẫn thiếu mã giao, hãy xem yêu cầu xử lý giao hàng trước khi đánh giá; việc thiếu mã không cho biết đơn đã bị hủy hay tiền đã được hoàn.
+- **Đã gửi** là kết quả phía hệ thống thông báo ghi nhận, chưa chứng minh thư đã đến người nhận hoặc họ đã đọc. Nếu chưa thấy email, bạn mới biết thư chưa xuất hiện trong hộp thư đang xem. Có thể đối chiếu trạng thái đơn và các mốc gửi thông báo được phép xem, thay vì lấy việc thiếu email làm bằng chứng thanh toán thất bại.
 
 ## Đọc mốc thời gian của đơn DH-047
 
-Giả sử yêu cầu thử nói đơn phải được xác nhận **trong hai phút sau khi thanh toán thành công**. Bạn có quyền đọc trang chi tiết đơn và màn hình trạng thái thử, không cần truy cập hệ thống thanh toán thật.
+Trong ví dụ giả lập, yêu cầu của cửa hàng là **đơn phải được xác nhận trong hai phút sau khi thanh toán thành công**. Bạn có quyền đọc trang chi tiết đơn và màn hình trạng thái thử. Bảng dưới đây ghi lại những gì hai màn hình hiển thị cho cùng mã DH-047, không cần vào hệ thống thanh toán thật.
 
-| Giờ   | Thanh toán | Đơn hàng     | Cách đọc                                                         |
-| ----- | ---------- | ------------ | ---------------------------------------------------------------- |
-| 10:00 | Đang xử lý | Chờ xác nhận | Chưa bắt đầu tính hai phút theo yêu cầu.                         |
-| 10:01 | Thành công | Chờ xác nhận | Mốc bắt đầu là 10:01; hạn xác nhận là 10:03.                     |
-| 10:04 | Thành công | Chờ xác nhận | Sai lệch so với giới hạn giả định, cần ghi lại và kiểm tra tiếp. |
+<div class="lc-table-scroll" role="region" aria-label="Ba mốc quan sát trên hai màn hình của đơn DH-047" tabIndex="0">
 
-Nếu không có yêu cầu thời gian, 10:04 là một quan sát cần làm rõ, không đủ để kết luận quá hạn. Nếu chỉ thiếu email, đối chiếu tình trạng đơn và nhóm mốc thông báo trước khi kết luận. Đừng lấy việc thiếu email thay cho bằng chứng thanh toán lỗi. Một báo cáo hữu dụng ghi cùng mã đơn, lần quan sát, trạng thái từng phần, và quy tắc bạn dùng để gọi đó là khác kỳ vọng.
+| Giờ   | Thanh toán | Đơn hàng     |
+| ----- | ---------- | ------------ |
+| 10:00 | Đang xử lý | Chờ xác nhận |
+| 10:01 | Thành công | Chờ xác nhận |
+| 10:04 | Thành công | Chờ xác nhận |
+
+</div>
+
+Lúc 10:00, bạn thấy đơn đang chờ nhưng chưa bắt đầu tính hai phút, vì thanh toán vẫn đang xử lý. **Hạn xác nhận là 10:03**: tính từ lúc thanh toán thành công vào 10:01, chứ không tính từ lúc cửa hàng nhận yêu cầu. Ở 10:04, đơn vẫn chờ dù đã qua hạn ghi trong ví dụ.
+
+### Chọn cách đọc từng mốc
+
+Ở mỗi mốc, hãy đọc cả trạng thái thanh toán và trạng thái đơn trước khi chọn kết luận. Hai mốc 10:02 và 10:03 được thêm để minh họa cách đọc khoảng chờ; đây không phải những lần quan sát mới. Bạn chỉ xem lại các mốc giả lập, không đặt hàng, thanh toán hay chờ đồng hồ chạy.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n03-integration-timeline",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Đọc thời gian chờ xác nhận đơn",
+      steps: [
+        {
+          id: "minute-0",
+          context:
+            "Đơn DH-047. Yêu cầu thử: xác nhận đơn trong hai phút sau khi thanh toán thành công.",
+          records: [
+            {
+              label: "Mốc đang xem",
+              text: "10:00",
+            },
+            {
+              label: "Thanh toán",
+              text: "Đang xử lý",
+            },
+            {
+              label: "Đơn hàng",
+              text: "Chờ xác nhận",
+            },
+          ],
+          prompt: "Có bắt đầu tính hai phút cho đơn này chưa?",
+          options: [
+            {
+              id: "reading-a",
+              label: "Có, tính từ 10:00.",
+              feedback:
+                "Chưa. 10:00 là lúc bạn thấy thanh toán còn đang xử lý. Quy tắc chỉ bắt đầu tính khi thanh toán thành công, nên chưa có hạn xác nhận theo quy tắc này.",
+            },
+            {
+              id: "reading-b",
+              label: "Chưa, cần mốc thanh toán thành công.",
+              feedback:
+                "Đúng. Thanh toán còn đang xử lý, nên chưa bắt đầu tính hai phút và chưa xác định hạn xác nhận.",
+            },
+            {
+              id: "reading-c",
+              label: "Có, tính từ khi đơn hiện Chờ xác nhận.",
+              feedback:
+                "Chưa. “Chờ xác nhận” là trạng thái của đơn, không phải mốc bắt đầu. Hai phút chỉ được tính từ lúc thanh toán thành công.",
+            },
+          ],
+        },
+        {
+          id: "minute-1",
+          context:
+            "Đơn DH-047. Yêu cầu thử: xác nhận đơn trong hai phút sau khi thanh toán thành công.",
+          records: [
+            {
+              label: "Mốc đang xem",
+              text: "10:01",
+            },
+            {
+              label: "Thanh toán",
+              text: "Thành công lúc 10:01",
+            },
+            {
+              label: "Đơn hàng",
+              text: "Chờ xác nhận",
+            },
+          ],
+          prompt:
+            "Kết quả mới cho bạn biết gì về thời gian chờ và trạng thái đơn?",
+          options: [
+            {
+              id: "reading-a",
+              label: "Bắt đầu tính hai phút; đơn vẫn chờ xác nhận.",
+              feedback:
+                "Đúng. Thanh toán thành công lúc 10:01 nên hạn xác nhận là 10:03. Màn hình đơn vẫn hiện Chờ xác nhận; thanh toán thành công chưa thay cho bước xác nhận của hệ thống đặt hàng.",
+            },
+            {
+              id: "reading-b",
+              label: "Bắt đầu tính hai phút; đơn đã được xác nhận.",
+              feedback:
+                "Mốc bắt đầu là 10:01 và hạn là 10:03, nhưng màn hình đơn vẫn hiện Chờ xác nhận. Trạng thái thanh toán không thay cho kết quả xác nhận đơn.",
+            },
+            {
+              id: "reading-c",
+              label: "Chưa bắt đầu tính vì đơn chưa được xác nhận.",
+              feedback:
+                "Hai phút tính từ thành công thanh toán lúc 10:01, không đợi đơn đổi trạng thái. Hạn xác nhận là 10:03; khi quan sát, đơn vẫn chờ.",
+            },
+          ],
+        },
+        {
+          id: "minute-2",
+          context:
+            "Đơn DH-047. Yêu cầu thử: xác nhận đơn trong hai phút sau khi thanh toán thành công.",
+          records: [
+            {
+              label: "Mốc đang xem",
+              text: "10:02",
+            },
+            {
+              label: "Thanh toán",
+              text: "Đã thành công lúc 10:01",
+            },
+            {
+              label: "Đơn hàng",
+              text: "Chờ xác nhận",
+            },
+          ],
+          prompt: "Khi xem ở 10:02, bạn đọc khoảng thời gian chờ thế nào?",
+          options: [
+            {
+              id: "reading-a",
+              label: "Hai phút bắt đầu từ 10:02.",
+              feedback:
+                "10:02 là giờ bạn đang xem. Thanh toán đã thành công từ 10:01, nên đã qua một phút và còn một phút đến hạn 10:03 theo các mốc minh họa.",
+            },
+            {
+              id: "reading-b",
+              label: "Đã hết hai phút vì đơn vẫn chờ.",
+              feedback:
+                "Đơn còn chờ không cho biết đã hết thời gian. Từ 10:01 đến 10:02 mới qua một phút, nên còn một phút đến hạn 10:03 theo các mốc minh họa.",
+            },
+            {
+              id: "reading-c",
+              label: "Đã qua một phút và vẫn chưa tới hạn.",
+              feedback:
+                "Đúng. Tính từ 10:01, bạn đã chờ một phút khi xem ở 10:02; còn một phút đến hạn 10:03 theo các mốc minh họa.",
+            },
+          ],
+        },
+        {
+          id: "minute-3",
+          context:
+            "Đơn DH-047. Yêu cầu thử: xác nhận đơn trong hai phút sau khi thanh toán thành công.",
+          records: [
+            {
+              label: "Mốc đang xem",
+              text: "10:03",
+            },
+            {
+              label: "Thanh toán",
+              text: "Đã thành công lúc 10:01",
+            },
+            {
+              label: "Đơn hàng",
+              text: "Chờ xác nhận",
+            },
+          ],
+          prompt:
+            "Màn hình chỉ hiển thị giờ và phút, không hiển thị giây. Từ hai trạng thái đang thấy, bạn có thể kết luận gì tại 10:03?",
+          options: [
+            {
+              id: "reading-a",
+              label: "Đơn chắc chắn đã quá hạn.",
+              feedback:
+                "10:03 trùng hạn, chưa cho thấy thời gian đã vượt hạn. Muốn phân định sát hơn, cần biết yêu cầu xử lý đúng thời điểm hết hạn thế nào và có mốc giờ chi tiết đến đâu.",
+            },
+            {
+              id: "reading-b",
+              label: "Đã chạm mốc hạn, chưa đủ căn cứ nói đã qua hạn.",
+              feedback:
+                "Đúng. Theo các mốc hiển thị, đã đủ hai phút và không còn phút nào tới hạn. Nhưng giờ trùng hạn chưa chứng minh đã qua hạn, cũng không chứng minh đơn đã được xác nhận đúng hạn.",
+            },
+            {
+              id: "reading-c",
+              label: "Đơn đã đáp ứng yêu cầu vì giờ đang trùng hạn.",
+              feedback:
+                "Trùng hạn không chứng minh đã xác nhận đúng hạn. Đơn vẫn hiện Chờ xác nhận; ở mức hiển thị đến phút, cũng chưa đủ căn cứ kết luận đã qua hạn.",
+            },
+          ],
+        },
+        {
+          id: "minute-4",
+          context:
+            "Đơn DH-047. Yêu cầu thử: xác nhận đơn trong hai phút sau khi thanh toán thành công.",
+          records: [
+            {
+              label: "Mốc đang xem",
+              text: "10:04",
+            },
+            {
+              label: "Thanh toán",
+              text: "Đã thành công lúc 10:01",
+            },
+            {
+              label: "Đơn hàng",
+              text: "Chờ xác nhận",
+            },
+          ],
+          prompt: "Đâu là điều có căn cứ để ghi lại ở lần xem này?",
+          options: [
+            {
+              id: "reading-a",
+              label: "Chỉ ghi đơn đang chờ; chưa có căn cứ so với hạn.",
+              feedback:
+                "Ví dụ có yêu cầu hai phút tính từ 10:01, nên lần xem 10:04 đã qua hạn 10:03. Ghi cùng mã DH-047, hai trạng thái, mốc giờ và quy tắc dùng để đối chiếu.",
+            },
+            {
+              id: "reading-b",
+              label: "Ghi bên thanh toán đã thất bại vì đơn vẫn chờ.",
+              feedback:
+                "Ở đây thanh toán hiện đã thành công lúc 10:01. Điều có căn cứ là đơn DH-047 vẫn chờ khi quan sát ở 10:04, sau hạn 10:03; hai màn hình chưa chỉ ra nguyên nhân.",
+            },
+            {
+              id: "reading-c",
+              label:
+                "Ghi đơn vẫn chờ sau hạn và kèm thời điểm, trạng thái ở hai màn hình.",
+              feedback:
+                "Đúng. Với DH-047, thanh toán thành công lúc 10:01 nhưng lúc 10:04 đơn vẫn chờ, sau hạn 10:03 theo yêu cầu thử. Ghi lại sự khác biệt này mà không kết luận bên nào gây ra.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+### Đối chiếu lại năm mốc
+
+Đơn **DH-047** vẫn hiện **Chờ xác nhận** ở cả năm mốc. Hai mốc 10:02 và 10:03 chỉ dùng để minh họa khoảng chờ, không phải lần xem mới.
+
+| Mốc · Thanh toán và cách đọc yêu cầu                                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **10:00** · Đang xử lý. Chưa bắt đầu tính hai phút.                                                                                                                                                                                       |
+| **10:01** · Thành công. Bắt đầu tính từ 10:01; hạn xác nhận là 10:03.                                                                                                                                                                     |
+| **10:02** · Đã thành công lúc 10:01. Mới qua một phút, còn một phút theo các mốc minh họa.                                                                                                                                                |
+| **10:03** · Đã thành công lúc 10:01. Chạm mốc hạn. Giờ hiển thị chỉ đến phút: trùng mốc chưa chứng minh đơn đã quá hạn hay đã được xác nhận đúng hạn. Muốn phân định sát mốc, cần biết quy tắc tại đúng hạn và có thời gian chi tiết hơn. |
+| **10:04** · Đã thành công lúc 10:01. Khi quan sát, đã qua hạn 10:03 mà đơn vẫn chờ xác nhận.                                                                                                                                              |
+
+Khi báo sai lệch ở 10:04, bạn có thể ghi: “Đơn DH-047, thanh toán thành công lúc 10:01; khi tôi xem lại lúc 10:04, đơn vẫn chờ xác nhận. Hạn xác nhận theo yêu cầu của cửa hàng thử là 10:03.” Bạn đã mô tả điểm khác với yêu cầu, chưa xác định nguyên nhân. Nếu không có yêu cầu về thời gian, bạn vẫn có thể ghi lại đơn đã chờ bao lâu, nhưng không thể gọi đơn là quá hạn chỉ vì thời gian đã trôi qua.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Các hệ thống trong cùng luồng có thể hoàn thành vào thời điểm khác nhau.
-- Đọc đúng mốc bắt đầu và điều kiện của từng trạng thái.
-- Ghi trạng thái thực thấy theo cùng mã đối tượng; thiếu thông báo không tự xác định phần gặp lỗi.
+- Một mã đơn giúp nối các kết quả để đối chiếu, không làm các bên hoàn thành cùng lúc.
+- Một bước có thể phải chờ kết quả của bên khác; khi có giới hạn thời gian, sự kiện bắt đầu quan trọng không kém mốc hạn.
+- Một báo cáo hữu ích đặt trạng thái, thời điểm và quy tắc cạnh nhau theo cùng mã đơn.
 
 </LearningBlock>

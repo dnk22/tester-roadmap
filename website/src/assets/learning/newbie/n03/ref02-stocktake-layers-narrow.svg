@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="536" viewBox="0 0 288 536" xml:lang="vi" lang="vi">
+  <title>Từ thao tác quét mã đến camera</title>
+  <desc>Trong ví dụ kiểm kê, bạn chọn quét mã; ứng dụng yêu cầu dùng camera; hệ điều hành áp dụng quyền và điều phối thiết bị. Mũi tên chỉ hướng hành động và yêu cầu.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 8.5 5 1 9Z" fill="#526377"/>
+    </marker>
+  </defs>
+  <style>
+    .board{fill:#f8fafc}
+    .node{fill:#f1f5f9;stroke:#526377;stroke-width:1.6}
+    .focus{fill:#fbf4f0;stroke:#9a3412}
+    .edge{fill:none;stroke:#526377;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    text{font-family:"Be Vietnam Pro","DejaVu Sans",Arial,sans-serif;text-anchor:middle;fill:#1e293b}
+    .head{font-size:18px;font-weight:700}
+    .copy{font-size:16px}
+    .label{font-size:16px;fill:#475569;text-anchor:start}
+    .warm{fill:#7c2d12}
+  </style>
+  <rect class="board" x="0" y="0" width="288" height="536" rx="12"/>
+  <path class="edge" d="M37 75V128" marker-end="url(#arrow)"/>
+  <path class="edge" d="M37 224V279" marker-end="url(#arrow)"/>
+  <path class="edge" d="M37 377V434" marker-end="url(#arrow)"/>
+  <rect class="node" x="14" y="20" width="260" height="54" rx="12"/>
+  <rect class="node focus" x="14" y="132" width="260" height="89" rx="12"/>
+  <rect class="node" x="14" y="283" width="260" height="91" rx="12"/>
+  <rect class="node" x="14" y="438" width="260" height="83" rx="12"/>
+  <text id="r02n-you" class="head" x="144" y="53">Bạn</text>
+  <text id="r02n-scan" class="label" x="58" y="106">Chọn quét mã</text>
+  <text id="r02n-app1" class="head warm" x="144" y="158">Phần mềm ứng dụng</text>
+  <text id="r02n-app2" class="copy" x="144" y="184">Kiểm kê · Mua hàng</text>
+  <text id="r02n-app3" class="copy" x="144" y="205">Soạn văn bản</text>
+  <text id="r02n-req" class="label" x="58" y="257">Yêu cầu dùng camera</text>
+  <text id="r02n-os1" class="head" x="144" y="310">Phần mềm hệ thống</text>
+  <text id="r02n-os2" class="copy" x="144" y="337">Hệ điều hành:</text>
+  <text id="r02n-os3" class="copy" x="144" y="358">quyền và thiết bị</text>
+  <text id="r02n-coord" class="label" x="58" y="411">Điều phối thiết bị</text>
+  <text id="r02n-hw1" class="head" x="144" y="465">Phần cứng</text>
+  <text id="r02n-hw2" class="copy" x="144" y="490">Camera · CPU (bộ xử lý)</text>
+  <text id="r02n-hw3" class="copy" x="144" y="511">Lưu trữ</text>
+</svg>

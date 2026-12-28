@@ -8,23 +8,25 @@ locale: vi
 version: 1
 ---
 
-## Theo dấu dữ liệu từ lúc bấm đến lúc xem lại
+## Từ đầu vào đến kết quả
 
-Một luồng có thể gồm **nhận đầu vào, áp dụng quy tắc, ghi thay đổi trạng thái, rồi hiển thị kết quả**. Cùng một thao tác có thể phát sinh nhiều bước; đây là cách đọc một ví dụ, không phải thứ tự bắt buộc của mọi ứng dụng.
+Khi bạn đặt 2 M07 ở cửa hàng thử, ứng dụng nhận mã M07 và số lượng 2. Đơn giá 40.000 đồng là dữ liệu tham chiếu. Tổng tiền bằng số lượng nhân đơn giá, không phí hay giảm giá.
 
-Trong ca thành công, kho còn 3 M07 và chưa có DH-031. Số lượng 2 đúng dạng và đủ hàng; đơn được ghi rồi trả mã. Ca riêng chỉ còn 1 M07: số 2 vẫn đúng dạng nhưng không đủ hàng. Theo yêu cầu ví dụ, không tạo đơn mới.
+1. **Input Validation** (kiểm tra dữ liệu đầu vào có hợp lệ không): số lượng phải là số nguyên dương. Với 0 hoặc 1,5, ứng dụng báo lỗi số lượng, không kiểm tra kho hay ghi đơn.
+2. **Business Logic** (quy tắc nghiệp vụ): nếu số lượng hợp lệ, ứng dụng mới kiểm tra kho. Thiếu hàng thì báo không đủ hàng và không ghi đơn; lượng tồn bằng số lượng đặt vẫn đủ.
+3. **Ghi đơn và trả kết quả:** khi đủ hàng, ứng dụng ghi một đơn rồi hiển thị mã đơn, số lượng và tổng tiền.
 
-| Điểm cần đối chiếu | Đơn thử DH-031                                                    |
-| ------------------ | ----------------------------------------------------------------- |
-| Đầu vào            | Mã M07, số lượng 2; đơn giá đối chiếu 40.000 đồng.                |
-| Quy tắc giả định   | Thành tiền bằng số lượng nhân đơn giá; không phí, không giảm giá. |
-| Phản hồi thấy ngay | Đã tạo DH-031, số lượng 2, tổng 80.000 đồng.                      |
-| Dữ liệu xem lại    | Sau làm mới, lịch sử hiện DH-031, số lượng 1, tổng 40.000 đồng.   |
+**Hai lượt độc lập:** mỗi lượt đều đặt 2 M07 và chưa có DH-031. Kho có 3 thì ứng dụng ghi đúng một DH-031, tổng 80.000 đồng; kỳ vọng lịch sử sau làm mới vẫn hiện 2 M07 và tổng đó. Kho chỉ có 1 thì số lượng vẫn hợp lệ, nhưng ứng dụng từ chối và lịch sử không có đơn mới. Kho có 0 cũng dừng ở bước kiểm tra kho.
 
-Hai màn hình cho kết quả khác nhau. Ghi điều thấy với cùng mã, không quy nguyên nhân hay tạo lại đơn.
+Xem lại là bước của người kiểm thử, không thuộc luồng ứng dụng. Sản phẩm khác có thể tách giữ hàng và tạo đơn hoặc ghi trạng thái chờ. Yêu cầu xác định trình tự và trạng thái.
 
-**Mẫu ghi:** “10:15, xác nhận DH-031 hiển thị 2 sản phẩm, 80.000 đồng; 10:16, lịch sử sau làm mới hiển thị 1 sản phẩm, 40.000 đồng. Tôi sẽ mở chi tiết cùng mã để đối chiếu trước khi thử lại.”
+## Xác nhận và lịch sử là hai quan sát
 
-## Tài liệu tham khảo
+Trong một ca giả lập riêng, cùng môi trường thử và cùng mã DH-031, kỳ vọng xem lại thấy 2 M07, tổng 80.000 đồng. Các giá trị quan sát được:
 
-- [PostgreSQL 17: phân biệt thay đổi trong giao dịch và thay đổi đã ghi nhận](https://www.postgresql.org/docs/17/tutorial-transactions.html)
+- **10:15, Xác nhận:** 2 M07, 80.000 đồng.
+- **10:16, Lịch sử sau làm mới:** 1 M07, 40.000 đồng.
+
+Xác nhận đúng chưa chứng minh dữ liệu xem lại đúng. Ghi mã đơn, giờ và giá trị từng màn hình để đối chiếu, không suy nguyên nhân. Khi chưa rõ thao tác đã ghi dữ liệu chưa, xem lại theo cùng mã; lặp thao tác tạo có thể sinh thêm đơn.
+
+**Tài liệu tham khảo:** [PostgreSQL 17: thay đổi trong giao dịch và thay đổi đã ghi nhận](https://www.postgresql.org/docs/17/tutorial-transactions.html)

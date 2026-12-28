@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="889" viewBox="0 0 288 889" role="img" aria-labelledby="ref04-title ref04-desc" lang="vi">
+  <title id="ref04-title">Ai làm gì khi đặt 2 M07?</title>
+  <desc id="ref04-desc">Sơ đồ vai trò trong cửa hàng giả lập. Frontend nhận và gửi yêu cầu mua 2 M07. Backend đọc giá và tồn kho; Database trả giá 40.000 đồng mỗi sản phẩm và tồn kho của từng lượt. Kho còn 3: Backend thấy đủ hàng, tính 80.000 đồng, ghi một đơn gồm 2 M07 vào Database rồi trả mã đơn và tổng tiền để Frontend hiển thị xác nhận. Lượt độc lập, kho còn 1: Backend thấy không đủ hàng, không ghi đơn và trả lý do để Frontend báo từ chối. Sơ đồ không chỉ nơi mã chạy. Hai vùng trong sơ đồ có cùng một Backend.</desc>
+  <style>
+    .bg{fill:#f8fafc}.surface{fill:#ffffff;stroke:#bac8d5}.role{fill:#e8eff6;stroke:#a1b2c3}.note{fill:#eaf0f6}.ink{fill:#162335}.muted{fill:#334155}.accent{fill:#9a3412}.guide{stroke:#8b9db0}.arrow,.head{stroke:#526577}
+    @media (prefers-color-scheme: dark){.bg{fill:#111827}.surface{fill:#182333;stroke:#526577}.role{fill:#25364c;stroke:#61778d}.note{fill:#1d2a3c}.ink{fill:#f2f5f9}.muted{fill:#d0dbe7}.accent{fill:#fdba74}.guide{stroke:#7c90a6}.arrow,.head{stroke:#d0dbe7}}
+  </style>
+  <defs>
+    <marker id="ref04-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l7 4-7 4" class="head" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect id="bg" x="0" y="0" width="288" height="889" rx="12" class="bg"/>
+    <text id="label-1" x="14" y="31" class="ink" font-size="20" font-weight="700" text-anchor="start" data-bound="bg">Đặt 2 M07: ai làm gì?</text>
+    <text id="label-2" x="14" y="53" class="muted" font-size="14" font-weight="400" text-anchor="start" data-bound="bg">Cửa hàng giả lập · hai lượt độc lập</text>
+    <text id="label-3" x="14" y="73" class="muted" font-size="14" font-weight="400" text-anchor="start" data-bound="bg">Hai vùng có cùng một Backend.</text>
+    <g transform="translate(0 20)">
+    <rect id="exchange" x="7" y="68" width="274" height="309" rx="8" class="surface"/>
+    <text id="label-4" x="18" y="92" class="ink" font-size="16" font-weight="700" text-anchor="start" data-bound="exchange">Yêu cầu và phản hồi</text>
+    <rect id="frontend" x="18" y="103" width="100" height="29" rx="8" class="role"/>
+    <text id="label-5" x="68" y="123" class="ink" font-size="15" font-weight="700" text-anchor="middle" data-bound="frontend">Frontend</text>
+    <rect id="backend-exchange" x="170" y="103" width="100" height="29" rx="8" class="role"/>
+    <text id="label-6" x="220" y="123" class="ink" font-size="15" font-weight="700" text-anchor="middle" data-bound="backend-exchange">Backend</text>
+    <path class="guide" d="M68 140V158M220 140V158" fill="none" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/>
+    <text id="label-7" x="144" y="153" class="ink" font-size="14" font-weight="400" text-anchor="middle" data-bound="exchange">Gửi M07, số lượng 2</text>
+    <path id="request" data-from="frontend" data-to="backend" d="M70 164H218" class="arrow" fill="none" stroke-width="2" stroke-linecap="round" marker-end="url(#ref04-arrow)"/>
+    <rect id="accepted" x="16" y="179" width="256" height="88" rx="8" class="note"/>
+    <text id="label-8" x="24" y="201" class="ink" font-size="14" font-weight="700" text-anchor="start" data-bound="accepted">Đủ hàng · kho còn 3</text>
+    <text id="label-9" x="144" y="222" class="ink" font-size="14" font-weight="400" text-anchor="middle" data-bound="accepted">Ghi xong: trả mã đơn, tổng tiền</text>
+    <path id="accepted-reply" data-from="backend" data-to="frontend" d="M218 234H70" class="arrow" fill="none" stroke-width="2" stroke-linecap="round" marker-end="url(#ref04-arrow)"/>
+    <text id="label-10" x="144" y="255" class="ink" font-size="14" font-weight="400" text-anchor="middle" data-bound="accepted">Frontend hiện xác nhận</text>
+    <rect id="rejected" x="16" y="276" width="256" height="89" rx="8" class="note"/>
+    <text id="label-11" x="24" y="298" class="ink" font-size="14" font-weight="700" text-anchor="start" data-bound="rejected">Không đủ hàng · kho còn 1</text>
+    <text id="label-12" x="144" y="319" class="ink" font-size="14" font-weight="400" text-anchor="middle" data-bound="rejected">Trả lý do: không đủ hàng</text>
+    <path id="rejected-reply" data-from="backend" data-to="frontend" d="M218 331H70" class="arrow" fill="none" stroke-width="2" stroke-linecap="round" marker-end="url(#ref04-arrow)"/>
+    <text id="label-13" x="144" y="354" class="ink" font-size="14" font-weight="400" text-anchor="middle" data-bound="rejected">Frontend báo từ chối</text>
+    <rect id="data" x="7" y="390" width="274" height="419" rx="8" class="surface"/>
+    <text id="label-14" x="18" y="414" class="ink" font-size="16" font-weight="700" text-anchor="start" data-bound="data">Đọc dữ liệu và ghi đơn</text>
+    <rect id="backend-data" x="18" y="425" width="100" height="29" rx="8" class="role"/>
+    <text id="label-15" x="68" y="445" class="ink" font-size="15" font-weight="700" text-anchor="middle" data-bound="backend-data">Backend</text>
+    <rect id="database" x="170" y="425" width="100" height="29" rx="8" class="role"/>
+    <text id="label-16" x="220" y="445" class="ink" font-size="15" font-weight="700" text-anchor="middle" data-bound="database">Database</text>
+    <path class="guide" d="M68 461V548M220 461V548" fill="none" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/>
+    <text id="label-17" x="144" y="476" class="ink" font-size="14" font-weight="400" text-anchor="middle" data-bound="data">Đọc giá và tồn kho M07</text>
+    <path id="read" data-from="backend" data-to="database" d="M70 487H218" class="arrow" fill="none" stroke-width="2" stroke-linecap="round" marker-end="url(#ref04-arrow)"/>
+    <text id="label-18" x="144" y="513" class="ink" font-size="14" font-weight="400" text-anchor="middle" data-bound="data">40.000 đồng mỗi sản phẩm</text>
+    <text id="label-19" x="144" y="534" class="ink" font-size="14" font-weight="400" text-anchor="middle" data-bound="data">Tồn kho: 3 hoặc 1 theo lượt</text>
+    <path id="read-result" data-from="database" data-to="backend" d="M218 545H70" class="arrow" fill="none" stroke-width="2" stroke-linecap="round" marker-end="url(#ref04-arrow)"/>
+    <text id="label-20" x="18" y="572" class="accent" font-size="16" font-weight="700" text-anchor="start" data-bound="data">Backend áp dụng quy tắc:</text>
+    <text id="label-21" x="18" y="593" class="ink" font-size="14" font-weight="400" text-anchor="start" data-bound="data">Tồn kho dùng chung có đủ không?</text>
+    <text id="label-22" x="18" y="614" class="muted" font-size="14" font-weight="400" text-anchor="start" data-bound="data">Quy tắc không phải phần thứ tư.</text>
+    <rect id="accepted-data" x="16" y="628" width="256" height="107" rx="8" class="note"/>
+    <text id="label-23" x="24" y="650" class="ink" font-size="14" font-weight="700" text-anchor="start" data-bound="accepted-data">Đủ hàng · kho còn 3</text>
+    <text id="label-24" x="24" y="670" class="ink" font-size="14" font-weight="400" text-anchor="start" data-bound="accepted-data">Backend tính tổng tiền</text>
+    <text id="label-25" x="24" y="689" class="ink" font-size="14" font-weight="400" text-anchor="start" data-bound="accepted-data">2 × 40.000 = 80.000 đồng</text>
+    <text id="label-26" x="144" y="712" class="ink" font-size="14" font-weight="400" text-anchor="middle" data-bound="accepted-data">Ghi đúng một đơn: 2 M07</text>
+    <path id="write" data-from="backend" data-to="database" d="M70 722H218" class="arrow" fill="none" stroke-width="2" stroke-linecap="round" marker-end="url(#ref04-arrow)"/>
+    <rect id="rejected-data" x="16" y="744" width="256" height="54" rx="8" class="note"/>
+    <text id="label-27" x="24" y="766" class="ink" font-size="14" font-weight="700" text-anchor="start" data-bound="rejected-data">Không đủ hàng · kho còn 1</text>
+    <text id="label-28" x="24" y="788" class="ink" font-size="14" font-weight="400" text-anchor="start" data-bound="rejected-data">Không ghi đơn, không có đơn mới.</text>
+    </g>
+    <text id="label-29" x="14" y="854" class="muted" font-size="14" font-weight="400" text-anchor="start" data-bound="bg">Vai trò khác với nơi mã chạy.</text>
+    <text id="label-30" x="14" y="875" class="muted" font-size="14" font-weight="400" text-anchor="start" data-bound="bg">Ví dụ khác có thể xử lý tại thiết bị.</text>
+  </g>
+</svg>

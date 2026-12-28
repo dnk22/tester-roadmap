@@ -29,6 +29,8 @@ Use [Vocabulary lifecycle](README.md) and LANG-03. Glosses are editorial startin
 | Request | Yêu cầu gửi đi | Nêu bên gửi, bên nhận và dữ liệu cụ thể. |
 | Response | Phản hồi nhận về | Phân biệt Request. |
 | API | Giao diện cho các phần mềm giao tiếp theo hợp đồng | Không đồng nhất với HTTP hoặc UI. |
+| Integration | Sự phối hợp giữa các thành phần hoặc hệ thống | Nêu các bên trao đổi gì; không suy ra các bên hoàn tất cùng lúc. |
+| Dependency | Sự phụ thuộc vào dữ liệu hoặc kết quả của phần khác | Nêu điều kiện để bước phụ thuộc có thể đi tiếp; không mặc định mọi bước phải chờ nhau. |
 | Database | Nơi tổ chức và lưu trữ dữ liệu để truy xuất/quản lý | Phân biệt tệp và hệ quản trị theo ngữ cảnh. |
 | JSON | Định dạng biểu diễn dữ liệu dạng đối tượng, mảng và giá trị | JavaScript Object Notation; không đồng nhất với cơ sở dữ liệu. |
 | XML | Định dạng biểu diễn dữ liệu bằng thẻ đánh dấu | Extensible Markup Language. |
