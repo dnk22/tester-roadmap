@@ -10,10 +10,10 @@ export function fixtureSteps(scope="full") {
 
 test("only known docs and harness paths qualify; mixed and unknown paths run full",()=>{
   assert.equal(fullWebsite(["AGENTS.md","docs/delivery/README.md","scripts/docs/graph.mjs",".agents/skills/x/SKILL.md"]),false);
-  for(const paths of [[],["docs/a.md","website/src/foo.ts"],["question-bank/a.json"],["supabase/migrations/a.sql"],["scripts/pdf.css"],["scripts/docs/ci-scope.mjs"],["scripts/docs/publication-ci-catchup.mjs"],[".github/workflows/website-ci.yml"],["new-unknown/path"]])assert.equal(fullWebsite(paths),true);
+  for(const paths of [[],["docs/a.md","website/src/foo.ts"],["question-bank/a.json"],["supabase/migrations/a.sql"],["scripts/pdf.css"],["scripts/docs/ci-scope.mjs"],["scripts/docs/ci-lanes.mjs"],["scripts/docs/ci-lanes.test.mjs"],["scripts/docs/publication-ci-catchup.mjs"],[".github/workflows/website-ci.yml"],["new-unknown/path"]])assert.equal(fullWebsite(paths),true);
   assert.equal(fullWebsite(["curriculum/foundation/f02.md","execution/task-index.md","execution/evidence/f01.md"]),false);
   assert.equal(databaseImpact(["docs/engineering/data/data-architecture.md","curriculum/foundation/f02.md","execution/task-index.md"]),false);
-  for(const path of ["website/a","supabase/a","question-bank/a","scripts/docs/ci-scope.mjs",".github/workflows/dev-database-migration.yml",".github/workflows/content-publication.yml"])assert.equal(databaseImpact([path]),true);
+  for(const path of ["website/a","supabase/a","question-bank/a","scripts/docs/ci-scope.mjs","scripts/docs/ci-lanes.mjs","scripts/docs/ci-lanes.test.mjs",".github/workflows/dev-database-migration.yml",".github/workflows/content-publication.yml"])assert.equal(databaseImpact([path]),true);
 });
 test("exact diff route, unknown history and manual dispatch",()=>{
   const base="a".repeat(40),head="b".repeat(40),env={event:"push",base,head};
