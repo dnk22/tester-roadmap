@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="219" viewBox="0 0 624 219" role="img" aria-labelledby="title desc" xml:lang="vi">
+<title id="title">Từ số lượng nhập đến tổng hiển thị</title>
+<desc id="desc">Nhập số lượng 2. Kiểm tra quy tắc: không chấp nhận số âm. Tính tổng với đơn giá 25.000 đồng, không thuế, phí hay giảm giá. Nếu dữ liệu hợp lệ thì lưu; sau đó đọc lại để hiển thị tổng 50.000 ₫. Cách lưu tổng hoặc lưu dữ liệu để tính lại không quan sát được từ giá trị hiển thị.</desc>
+<style>
+.bg {fill:#f3f7ff;stroke:#a4b5cd}
+.card {fill:#fff;stroke:#8295b1}
+.tint {fill:#e8f0fe;stroke:#8295b1}
+.note {fill:#e0f3ee;stroke:#759c91}
+.text {fill:#172b49}
+.secondary {fill:#304966}
+.em {fill:#164f8a}
+.edge {stroke:#185594;fill:none}
+.tip {fill:#185594}
+.count-line {stroke:#536b8a;fill:none}
+.port {fill:#fff;stroke:#185594}
+.badge {fill:#e4eefe;stroke:#7a99bd}
+@media (prefers-color-scheme:dark) {
+.bg {fill:#141f34;stroke:#7185a3}
+.card {fill:#1d2d48;stroke:#8197b8}
+.tint {fill:#233b62;stroke:#8197b8}
+.note {fill:#203d3c;stroke:#86b4a9}
+.text {fill:#f0f5ff}
+.secondary {fill:#d4e2f4}
+.em {fill:#b7dbff}
+.edge {stroke:#acd3ff}
+.tip {fill:#acd3ff}
+.count-line {stroke:#aabedb}
+.port {fill:#1d2d48;stroke:#acd3ff}
+.badge {fill:#284674;stroke:#90b5e1}
+}
+@media print {
+.bg {fill:#fff;stroke:#606060}
+.card,.tint,.note,.port,.badge {fill:#fff;stroke:#606060}
+.text,.secondary,.em,.tip {fill:#111}
+.edge,.count-line {stroke:#111}
+}
+</style>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="tip" d="M0 0L10 5L0 10Z"/></marker></defs>
+<g font-family="system-ui, Arial, sans-serif">
+<rect class="bg" x="1" y="1" width="622" height="217" rx="15" stroke-width="1.15"/>
+<text class="text" x="20" y="34" font-size="22" font-weight="760" text-anchor="start">Từ số lượng nhập đến tổng hiển thị</text>
+<text class="secondary" x="20" y="58" font-size="16" font-weight="500" text-anchor="start">Một luồng mẫu, không phải cách lưu duy nhất.</text>
+<rect class="card" x="17" y="79" width="106" height="89" rx="9" stroke-width="1.15"/>
+<text class="text" x="27" y="106" font-size="16" font-weight="740" text-anchor="start">1. Nhập</text>
+<text class="secondary" x="27" y="132" font-size="15" font-weight="600" text-anchor="start">Số lượng 2</text>
+<path class="edge" d="M124 124H136" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect class="card" x="138" y="79" width="106" height="89" rx="9" stroke-width="1.15"/>
+<text class="text" x="148" y="106" font-size="16" font-weight="740" text-anchor="start">2. Kiểm tra</text>
+<text class="secondary" x="148" y="132" font-size="15" font-weight="600" text-anchor="start">Không nhận</text>
+<text class="secondary" x="148" y="153" font-size="15" font-weight="600" text-anchor="start">số âm</text>
+<path class="edge" d="M245 124H257" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect class="card" x="259" y="79" width="106" height="89" rx="9" stroke-width="1.15"/>
+<text class="text" x="269" y="106" font-size="16" font-weight="740" text-anchor="start">3. Tính tổng</text>
+<text class="secondary" x="269" y="132" font-size="15" font-weight="600" text-anchor="start">2 × 25.000</text>
+<text class="secondary" x="269" y="153" font-size="15" font-weight="600" text-anchor="start">= 50000</text>
+<path class="edge" d="M366 124H378" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect class="card" x="380" y="79" width="106" height="89" rx="9" stroke-width="1.15"/>
+<text class="text" x="390" y="106" font-size="16" font-weight="740" text-anchor="start">4. Lưu</text>
+<text class="secondary" x="390" y="132" font-size="15" font-weight="600" text-anchor="start">Nếu dữ liệu</text>
+<text class="secondary" x="390" y="153" font-size="15" font-weight="600" text-anchor="start">hợp lệ</text>
+<path class="edge" d="M487 124H499" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect class="note" x="501" y="79" width="106" height="89" rx="9" stroke-width="1.15"/>
+<text class="text" x="511" y="106" font-size="16" font-weight="740" text-anchor="start">5. Đọc lại</text>
+<text class="secondary" x="511" y="132" font-size="15" font-weight="600" text-anchor="start">Hiển thị</text>
+<text class="secondary" x="511" y="153" font-size="15" font-weight="600" text-anchor="start">50.000 ₫</text>
+<text class="secondary" x="20" y="198" font-size="16" font-weight="500" text-anchor="start">Đơn giá: 25.000 đồng. Không tính thuế, phí hoặc giảm giá.</text>
+</g>
+</svg>

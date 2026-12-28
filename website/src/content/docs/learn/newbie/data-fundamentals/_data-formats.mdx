@@ -39,6 +39,10 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import dataFormatInspector from "../../../../../assets/learning/newbie/n05/data-format-inspector.ts";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -50,9 +54,9 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## Một sản phẩm, ba cách ghi
 
-Khi trao đổi dữ liệu, ứng dụng thường **tuần tự hóa** (serialize): ghi cấu trúc thành một biểu diễn có thể truyền hoặc lưu. Bạn thường gặp JSON trong phản hồi API, XML trong tài liệu có cấu trúc, CSV khi nhập hoặc xuất bảng. Đây là các ngữ cảnh hay gặp chứ không phải ranh giới: một API cũng có thể gửi XML. Bên đọc phải hiểu định dạng và quy ước của từng trường. Trong ba mẫu dưới đây, hợp đồng giả lập quy định mã phải giữ `0007`, tên là “Bánh mè, nhỏ”, tồn kho bằng 0 và đang mở bán là false.
+Khi cần gửi dữ liệu cho một ứng dụng khác hoặc ghi ra tệp, hệ thống có thể chuyển dữ liệu có cấu trúc sang dạng bên nhận đọc được. Bạn sẽ gặp tên thao tác **Serialize** (chuyển dữ liệu sang dạng có thể gửi hoặc lưu). Trong cả ba mẫu dưới đây, quy ước cần giữ nguyên: mã `0007` có đủ bốn ký tự, tên là “Bánh mè, nhỏ”, tồn kho là số `0`, còn cờ `active` có giá trị Boolean `false`, nghĩa là sản phẩm không mở bán.
 
-**JSON** dùng cặp tên/giá trị trong đối tượng, mảng cho danh sách. Chuỗi nằm trong dấu nháy kép; số, `false` và `null` là các giá trị riêng.
+**JSON** (định dạng biểu diễn đối tượng, mảng và giá trị) thường gặp trong phản hồi **API** (giao diện để các phần mềm trao đổi dữ liệu). Trong một đối tượng JSON, mỗi tên trường đi cùng một giá trị. Chuỗi nằm trong dấu nháy kép; số `0`, cờ `false` và `null` là các giá trị riêng.
 
 ```json
 {
@@ -63,7 +67,7 @@ Khi trao đổi dữ liệu, ứng dụng thường **tuần tự hóa** (serial
 }
 ```
 
-**XML** dùng các phần tử có thẻ mở/đóng và có thể thêm thuộc tính trong thẻ mở. Ở đây `code` là thuộc tính; `name`, `stock` và `active` là các phần tử con. Chữ `false` trong phần tử là văn bản ở ví dụ này; cách chuyển thành boolean đến từ quy ước của hệ thống đọc.
+**XML** (định dạng biểu diễn dữ liệu bằng thẻ đánh dấu) thường gặp trong tài liệu có cấu trúc. Mỗi phần tử là một nút trong cây XML: `product` là phần tử ngoài cùng, `code` là thuộc tính trong thẻ mở, còn `name`, `stock` và `active` là các phần tử con.
 
 ```xml
 <product code="0007">
@@ -73,29 +77,107 @@ Khi trao đổi dữ liệu, ứng dụng thường **tuần tự hóa** (serial
 </product>
 ```
 
-**CSV** sắp trường theo cột, bản ghi theo dòng. Hàng đầu có thể là tên cột nếu bên gửi/bên đọc đã thống nhất. Với CSV phân cách bằng dấu phẩy, cặp dấu nháy kép quanh tên giữ dấu phẩy **trong cùng một ô**.
+**CSV** (định dạng văn bản biểu diễn bảng bằng các trường phân cách) thường dùng khi nhập hoặc xuất dữ liệu dạng bảng. Ở mẫu này, mỗi bản ghi nằm trên một dòng. Dòng đầu có thể ghi tên các cột nếu hai bên đã thống nhất; nếu không có dòng tên cột, hai bên vẫn cần thống nhất thứ tự các trường. Mẫu này có dòng tên cột và dùng dấu phẩy để phân cách.
 
 ```csv
 code,name,stock,active
 0007,"Bánh mè, nhỏ",0,false
 ```
 
-Ba mẫu biểu diễn cùng dữ liệu nghiệp vụ vì người đọc biết `code` phải giữ như chuỗi, `stock` đọc thành số và `active` thành cờ. Việc đặt `0007` trong dấu nháy của CSV không tự đảm bảo mọi công cụ giữ kiểu chuỗi; một bảng tính vẫn có thể tự đổi thành 7. Kiểm tra nội dung tệp gốc và thiết lập nhập trước khi quy lỗi cho chức năng xuất.
+### Tìm cùng một thông tin trong ba mẫu
 
-## Kiểm tra một lần trao đổi
+<ConceptGrid>
+  <ConceptCard title="Mã" example="0007">
 
-Mở tệp thử bằng trình xem văn bản, chọn đúng dòng theo mã sản phẩm và đối chiếu tên trường/cột, tên có dấu và giá trị. Ba triệu chứng cần ghi khác nhau:
+    - **JSON:** trường `code`
+    - **XML:** thuộc tính `code`
+    - **CSV:** trường thứ nhất
 
-- JSON thiếu khóa `active`: thiếu trường so với hợp đồng, không phải cờ false. Nếu khóa này có giá trị `true`, đây lại là giá trị đổi, dù JSON vẫn hợp lệ.
-- CSV có năm ô dưới tiêu đề bốn cột vì tên chứa dấu phẩy không được bao đúng: đáng kiểm tra cấu trúc trường trước khi đọc tồn kho.
-- Tệp gốc ghi đúng “Bánh mè, nhỏ”, màn hình nhập hiện dấu sai: ghi cách mở tệp và so sánh hai nơi. Có thể kiểm tra cách giải mã ký tự, chẳng hạn UTF‑8 theo quy ước; chưa đủ để kết luận tệp gốc hỏng.
+  </ConceptCard>
+  <ConceptCard title="Tên" example="Bánh mè, nhỏ">
 
-Ứng dụng có thể cố ý dùng tên hoặc cấu trúc khác ở từng định dạng; kiểm tra ánh xạ đã thống nhất chứ không yêu cầu ba văn bản giống hệt nhau.
+    - **JSON:** trường `name`
+    - **XML:** bên trong phần tử `name`
+    - **CSV:** trường thứ hai, có bao nháy
+
+  </ConceptCard>
+  <ConceptCard title="Tồn kho" example="0">
+
+    - **JSON:** số trong trường `stock`
+    - **XML:** chữ trong phần tử `stock`
+    - **CSV:** trường thứ ba
+
+  </ConceptCard>
+  <ConceptCard title="Không mở bán" example="false">
+
+    - **JSON:** Boolean trong trường `active`
+    - **XML:** chữ trong phần tử `active`
+    - **CSV:** trường thứ tư
+
+  </ConceptCard>
+</ConceptGrid>
+
+Trong JSON, `0` đã là số và `false` đã là giá trị đúng/sai. Với XML và CSV ở đây, bên đọc dựa vào quy ước để hiểu nội dung tương ứng là số lượng và cờ đúng/sai. Ngay cả khi một tệp CSV đặt mã `0007` trong dấu nháy, bảng tính vẫn có thể tự đọc mã thành số và hiển thị `7`.
+
+API cũng có thể gửi XML; ba ngữ cảnh trên chỉ là ví dụ thường gặp. Tên trường hoặc cách nhóm chúng cũng có thể được quy định khác nhau giữa các định dạng. Điều cần so là thông tin bên đọc nhận được có đúng quy ước hay không, không phải các đoạn văn bản có giống nhau từng chữ.
+
+## Dấu phẩy trong tên có làm tách cột không?
+
+Trong dòng đúng ở trên, dấu nháy kép quanh `"Bánh mè, nhỏ"` cho bên đọc biết dấu phẩy trong tên không phân cách trường. Nếu bỏ cặp dấu nháy nhưng vẫn đọc theo quy ước dấu phẩy, bạn sẽ gặp dòng này:
+
+```csv
+0007,Bánh mè, nhỏ,0,false
+```
+
+**Dòng tên cột có bốn trường theo thứ tự:** `code`, `name`, `stock`, `active`.
+
+<ConceptGrid>
+  <ConceptCard title="Có nháy quanh tên" example="4 trường | Đủ bốn cột">
+
+    1. `0007`
+    2. `Bánh mè, nhỏ`
+    3. `0`
+    4. `false`
+
+  </ConceptCard>
+  <ConceptCard title="Không có nháy quanh tên" example="5 trường | Thừa một trường">
+
+    1. `0007`
+    2. `Bánh mè`
+    3. <code>{" nhỏ"}</code> (bắt đầu bằng một dấu cách)
+    4. `0`
+    5. `false`
+
+  </ConceptCard>
+</ConceptGrid>
+
+Nếu ghép từng trường theo vị trí, phần “ nhỏ” rơi vào chỗ dành cho `stock`, còn `0` sang chỗ của `active`. Dòng có năm trường dưới bốn tên cột là sai khác bạn có thể chỉ ra ngay. Chừng đó chưa cho biết công cụ nhập sẽ từ chối dòng hay xử lý theo cách khác.
+
+## Thử đối chiếu trước khi ghi sai khác
+
+Trong mỗi mẫu, đặt “Quy ước hoặc nguồn” cạnh “Bạn quan sát được”, rồi chọn điều bạn sẽ ghi hoặc kiểm tra. Năm tình huống độc lập và chỉ dùng mẫu giả lập, không cần nhập tệp thật.
+
+Tệp lưu chữ dưới dạng các byte (đơn vị dữ liệu trong tệp). UTF-8 là quy ước mà mẫu dùng để ghi ký tự thành byte và đọc các byte đó trở lại thành chữ. Nếu công cụ đọc theo quy ước khác, tên có dấu tiếng Việt có thể hiển thị sai.
+
+<InteractiveBlock definition={dataFormatInspector} locale="vi" />
+
+### Đối chiếu sau khi thử
+
+**Nội dung JSON.** Quy ước yêu cầu `active` có mặt và bằng Boolean `false`. Hai dòng dưới đây liệt kê đủ các trường bạn đọc được trong từng đối tượng:
+
+- **Mẫu 1:** `"code":"0007"`, `"name":"Bánh mè, nhỏ"`, `"stock":0`. Không có `active` nên đây là thiếu trường, không phải cờ `false`.
+- **Mẫu 2:** `"code":"0007"`, `"name":"Bánh mè, nhỏ"`, `"stock":0`, `"active":true`. Trường `active` có mặt; JSON vẫn đúng cú pháp, nhưng giá trị không khớp với `false`.
+
+**Cấu trúc CSV.** So dòng `0007,Bánh mè, nhỏ,0,false` với dòng đúng `0007,"Bánh mè, nhỏ",0,false` và dòng tên cột `code,name,stock,active`. Dòng không bao nháy có năm trường thay vì bốn vì dấu phẩy trong tên bị đọc thành dấu phân cách. Bạn chưa biết công cụ nhập thực tế có chấp nhận dòng này không.
+
+**Cách đọc mã.** Tệp gốc ghi `0007` nhưng bảng tính hiển thị `7`. Hãy đối chiếu cùng dòng và xem cột mã đang được đọc dưới dạng chuỗi hay số, thay vì kết luận ngay bước xuất ghi sai mã.
+
+**Cách đọc tên.** Trình xem đọc tệp gốc là “Bánh mè, nhỏ”, còn màn hình nhập hiện “Banh me, nho”. Hãy so cách hai công cụ đọc cùng dòng và kiểm tra chúng có đọc tệp theo UTF-8 như đã thống nhất không. Sự khác nhau trên màn hình chưa chứng minh tệp gốc bị hỏng hay xác định chính xác bước làm mất dấu.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Chọn đúng vùng để đọc: tên/giá trị trong JSON, phần tử/thuộc tính trong XML, dòng/cột trong CSV.
-- Văn bản đúng không đảm bảo công cụ nhập hiểu đúng kiểu dữ liệu.
-- Đối chiếu nội dung gốc, quy tắc ánh xạ và kết quả đọc theo cùng bản ghi.
+- Định dạng chỉ cho bạn chỗ tìm thông tin; quy ước cho biết bên đọc phải hiểu và giữ giá trị nào.
+- Thấy một trường bị thiếu, một giá trị bị đổi hay một dòng bị tách sai là ba kết quả khác nhau.
+- Cùng một bản ghi có thể hiện khác giữa văn bản gốc và công cụ đọc. Ghi rõ hai kết quả giúp người khác biết cần kiểm tra bước nào tiếp theo.
 
 </LearningBlock>
