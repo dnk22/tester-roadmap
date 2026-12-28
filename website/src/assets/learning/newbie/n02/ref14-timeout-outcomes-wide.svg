@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="379" viewBox="0 0 624 379" role="img" aria-labelledby="graphic-title graphic-desc" lang="vi">
+  <title id="graphic-title">Một lần hết thời gian chờ, hai khả năng cần kiểm tra</title>
+  <desc id="graphic-desc">Bấm Đặt chỗ một lần rồi hết thời gian chờ sau 8 giây. Có thể dịch vụ chưa nhận yêu cầu nên chưa tạo chỗ, hoặc đã lưu chỗ mà xác nhận chưa về kịp. Đây là hai ví dụ, chưa biết kết quả; làm mới danh sách và kiểm tra đúng tài khoản, buổi học.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="#526577" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+  <rect x="0" y="0" width="624" height="379" rx="12" fill="#f8fafc" stroke="none"/>
+  <path d="M312 55V74" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M312 119V145H153V180" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M312 145H471V180" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M153 255V276H312M471 255V276H312V294" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="142" y="13" width="340" height="41" rx="8" fill="#e8f2fb" stroke="#20527c"/>
+  <text x="312" y="39.62" fill="#162335" font-size="18" font-weight="700" text-anchor="middle">Bấm Đặt chỗ một lần</text>
+  <rect x="142" y="75" width="340" height="42" rx="8" fill="#fbecea" stroke="#923931"/>
+  <text x="312" y="102.12" fill="#923931" font-size="18" font-weight="700" text-anchor="middle">Hết thời gian chờ sau 8 giây</text>
+  <rect x="206" y="151" width="212" height="24" rx="2" fill="#f8fafc" stroke="none"/>
+  <text x="312" y="169" fill="#334155" font-size="16" font-weight="700" text-anchor="middle">Hai khả năng, chưa có kết luận</text>
+  <rect x="12" y="181" width="282" height="73" rx="8" fill="#ffffff" stroke="#526577" stroke-dasharray="4 3"/>
+  <text x="153" y="211.45" fill="#162335" font-size="17.5" font-weight="400" text-anchor="middle">Có thể chưa nhận yêu cầu</text>
+  <text x="153" y="235.45" fill="#162335" font-size="17.5" font-weight="400" text-anchor="middle">Chưa tạo chỗ</text>
+  <rect x="330" y="181" width="282" height="73" rx="8" fill="#ffffff" stroke="#526577" stroke-dasharray="4 3"/>
+  <text x="471" y="211.45" fill="#162335" font-size="17.5" font-weight="400" text-anchor="middle">Có thể đã lưu chỗ</text>
+  <text x="471" y="235.45" fill="#162335" font-size="17.5" font-weight="400" text-anchor="middle">Xác nhận chưa về kịp</text>
+  <rect x="121" y="295" width="382" height="68" rx="8" fill="#e6f4ef" stroke="#0f665f"/>
+  <text x="312" y="321" fill="#162335" font-size="18" font-weight="700" text-anchor="middle">Làm mới danh sách để kiểm tra</text>
+  <text x="312" y="344" fill="#162335" font-size="17" text-anchor="middle">Đúng tài khoản và buổi học</text>
+  </g>
+</svg>

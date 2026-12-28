@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 577" width="288" height="577" lang="vi">
+  <title>Tra địa chỉ qua DNS rồi ứng dụng tự thử kết nối vào cổng 8443</title>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" viewBox="0 0 9 9" refX="8" refY="4.5" orient="auto">
+      <path d="M1 1L7.8 4.5 1 8" fill="none" stroke="#526377" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="remote" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" viewBox="0 0 9 9" refX="8" refY="4.5" orient="auto">
+      <path d="M1 1L7.8 4.5 1 8" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="288" height="577" rx="12" fill="#f8fafc"/>
+  <g fill="#1e293b" font-family="Be Vietnam Pro, DejaVu Sans, sans-serif">
+    <rect x="7" y="9" width="274" height="242" rx="10" fill="#ffffff" stroke="#526377" stroke-width="1.6"/>
+    <rect x="7" y="264" width="274" height="303" rx="10" fill="#ffffff" stroke="#526377" stroke-width="1.6"/>
+    <text id="label-64" x="20" y="35" text-anchor="start" font-size="16" font-weight="700">1. Tra địa chỉ</text>
+    <rect x="19" y="48" width="250" height="45" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <text id="label-65" x="144" y="76" text-anchor="middle" font-size="16" font-weight="700">Ứng dụng trên máy thử</text>
+    <rect x="19" y="193" width="250" height="45" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <text id="label-66" x="144" y="221" text-anchor="middle" font-size="16" font-weight="700">DNS</text>
+    <path d="M34 96V189" fill="none" stroke="#526377" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <path d="M254 190V97" fill="none" stroke="#526377" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <text id="label-67" x="49" y="117" text-anchor="start" font-size="15">Hỏi địa chỉ của</text>
+    <text id="label-68" x="49" y="137" text-anchor="start" font-size="15">sit.shop.example</text>
+    <text id="label-69" x="237" y="156" text-anchor="end" font-size="15">Ví dụ:</text>
+    <text id="label-70" x="237" y="175" text-anchor="end" font-size="15">192.0.2.24</text>
+    <text id="label-71" x="20" y="291" text-anchor="start" font-size="16" font-weight="700">2. Thử kết nối</text>
+    <rect x="19" y="304" width="250" height="44" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <text id="label-72" x="144" y="331" text-anchor="middle" font-size="16" font-weight="700">Ứng dụng trên máy thử</text>
+    <text id="label-73" x="156" y="373" text-anchor="middle" font-size="15" fill="#7c2d12">Thử tới cổng 8443</text>
+    <rect x="35" y="394" width="234" height="157" rx="10" fill="#ffffff" stroke="#526377" stroke-width="1.6"/>
+    <text id="label-74" x="152" y="419" text-anchor="middle" font-size="16" font-weight="700">Máy đích: 192.0.2.24</text>
+    <rect x="46" y="430" width="211" height="49" rx="7" fill="#fbf4f0" stroke="#9a3412" stroke-width="1.5"/>
+    <text id="label-75" x="151.5" y="450" text-anchor="middle" font-size="15" font-weight="700" fill="#7c2d12">8443 · Đơn hàng</text>
+    <text id="label-76" x="151.5" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#7c2d12">Lượt thử hôm nay</text>
+    <rect x="46" y="490" width="211" height="49" rx="7" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <text id="label-77" x="151.5" y="510" text-anchor="middle" font-size="15">8444 · Đơn hàng</text>
+    <text id="label-78" x="151.5" y="528" text-anchor="middle" font-size="15">Bản hướng dẫn</text>
+    <path d="M43 351V360Q43 369 34 369H31Q22 369 22 378V445Q22 454 32 454H42" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#remote)"/>
+  </g>
+</svg>

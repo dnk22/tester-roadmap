@@ -42,8 +42,17 @@ import Term from "../../../../../features/learning/Term.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
 import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import idealTransferNarrow from "../../../../../assets/learning/newbie/n02/ref11-ideal-transfer-narrow.svg?url&no-inline";
+import idealTransferWide from "../../../../../assets/learning/newbie/n02/ref11-ideal-transfer-wide.svg?url&no-inline";
+import refreshQualityNarrow from "../../../../../assets/learning/newbie/n02/ref12-refresh-quality-narrow.svg?url&no-inline";
+import refreshQualityWide from "../../../../../assets/learning/newbie/n02/ref12-refresh-quality-wide.svg?url&no-inline";
+import refreshRecoveryNarrow from "../../../../../assets/learning/newbie/n02/ref13-refresh-recovery-narrow.svg?url&no-inline";
+import refreshRecoveryWide from "../../../../../assets/learning/newbie/n02/ref13-refresh-recovery-wide.svg?url&no-inline";
+import timeoutOutcomesNarrow from "../../../../../assets/learning/newbie/n02/ref14-timeout-outcomes-narrow.svg?url&no-inline";
+import timeoutOutcomesWide from "../../../../../assets/learning/newbie/n02/ref14-timeout-outcomes-wide.svg?url&no-inline";
 
-Một người tải cả tập tài liệu về rất nhanh nhưng mỗi lần chuyển ngày trên lịch lại phải chờ. Người khác thấy lịch hiện ngay, còn tệp đính kèm tải mãi mới xong. Cả hai đều nói “mạng chậm”. Họ đang chờ cùng một thứ hay hai thứ khác nhau?
+Một người tải cả tập tài liệu nhanh nhưng phải chờ mỗi lần chuyển ngày trên lịch. Người kia thấy lịch hiện ngay, còn tệp đính kèm tải lâu. Cả hai đều nói “mạng chậm”, nhưng một người đang đợi lịch hiện lên, người kia đợi tệp tải xong. Hai cách chờ đó không tự cho biết phần nào của kết nối mất thời gian.
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
@@ -55,97 +64,228 @@ Một người tải cả tập tài liệu về rất nhanh nhưng mỗi lần 
 
 ## Một lần tải tệp có hai khoảng chờ dễ thấy
 
-Bạn bấm **Tải tài liệu**. Ban đầu chỉ có dòng “Đang chuẩn bị”. Sau đó, con số cạnh thanh tiến trình tăng dần từ 0 đến 10 MB. Cuối cùng, ứng dụng báo có thể mở tệp.
+Khi bạn bấm **Tải tài liệu**, ứng dụng báo “Đang chuẩn bị”. Sau đó thanh tiến trình tăng từ 0 đến 10 MB, rồi ứng dụng báo có thể mở tệp. Các mốc đó giúp mô tả bạn đã chờ ở đâu; chúng không tự cho biết thời gian dành riêng cho mạng.
 
 ### Chờ dữ liệu đi và về
 
-<Term term="Latency" gloss="độ trễ" locale="vi" /> mô tả khoảng thời gian dữ
-liệu cần để đi qua mạng. Có thể đo một chiều từ nơi gửi đến nơi nhận, hoặc đo cả
-lượt đi và về. Muốn so sánh hai con số, trước tiên cần biết chúng được đo theo
-cách nào và giữa những điểm nào.
+Bạn có thể đo <Term term="Latency" gloss="độ trễ, khoảng thời gian dữ liệu đi qua mạng" locale="vi" /> một chiều từ nơi gửi đến nơi nhận, hoặc đo cả lượt đi và về. Khi so hai giá trị độ trễ, cần biết chúng được đo giữa những điểm nào và theo cách nào. Nếu một lượt đi và về mất **200 ms**, thời gian đó bằng **0,2 giây**.
 
-Giả sử một phép đo cho biết độ trễ khứ hồi là **200 mili giây**, tức 0,2 giây. Với việc cần nhiều lần hỏi đáp nối tiếp, lần sau phải chờ lần trước, từng khoảng trễ nhỏ có thể cộng dồn. Đây là lý do ứng dụng đôi khi phản hồi chậm ngay cả khi mỗi câu trả lời chỉ có vài dòng chữ.
-
-Tuy nhiên, khi thấy “Đang chuẩn bị”, bạn chưa biết bao nhiêu thời gian dành cho truyền qua mạng. Máy chủ có thể còn phải ghép các trang thành tệp; ứng dụng cũng cần xử lý trước khi cập nhật thanh tiến trình.
+Với các lượt hỏi đáp nối tiếp, lần sau phải đợi lần trước nên độ trễ của từng lượt có thể góp vào thời gian chờ. Tuy nhiên, khi ứng dụng còn hiện “Đang chuẩn bị”, dịch vụ có thể đang ghép các trang thành tệp hoặc ứng dụng đang xử lý dữ liệu trước khi cập nhật thanh tiến trình.
 
 ### Chờ truyền đủ dữ liệu
 
-**Tốc độ truyền** cho biết lượng dữ liệu chuyển được trong một khoảng thời gian. Trong ví dụ này, ta dùng MB/s, tức số megabyte mỗi giây. Nếu dữ liệu được truyền đều và ta chỉ tính phần truyền nội dung tệp, thời gian xấp xỉ bằng dung lượng chia cho tốc độ.
+**Tốc độ truyền** cho biết lượng dữ liệu truyền được trong một khoảng thời gian. Trong ví dụ, đơn vị **MB/s** nghĩa là megabyte mỗi giây. Nếu tốc độ giữ đều, thời gian tính **riêng cho phần truyền nội dung** bằng dung lượng (MB) chia cho tốc độ (MB/s). Chẳng hạn, truyền 10 MB ở mức 2 MB/s cần 5 giây trong mô hình này.
 
-| Dung lượng | Tốc độ truyền | Thời gian truyền nội dung |
-| ---------- | ------------- | ------------------------- |
-| 10 MB      | 2 MB/s        | 5 giây                    |
-| 10 MB      | 1 MB/s        | 10 giây                   |
-| 20 MB      | 2 MB/s        | 10 giây                   |
+| Dung lượng (MB) | Tốc độ (MB/s) | Truyền nội dung (giây) |
+| --------------- | ------------- | ---------------------- |
+| 10              | 2             | 5                      |
+| 10              | 1             | 10                     |
+| 20              | 2             | 10                     |
+| 20              | 1             | 20                     |
 
-Cùng mất 10 giây nhưng hàng thứ hai và thứ ba khác nhau ở cả dung lượng lẫn tốc độ. Muốn so sánh hai đường truyền bằng một tệp, hãy dùng **cùng tệp** và cùng đơn vị.
+<Figure caption="Tệp lớn hơn có thể mất cùng thời gian nếu tốc độ truyền cao hơn.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={idealTransferNarrow}
+      width={288}
+      height={301}
+    />
+    <img
+      src={idealTransferWide}
+      width={624}
+      height={295}
+      alt="Thời gian riêng cho truyền nội dung ở tốc độ đều: 10 MB ở 2 hoặc 1 MB/s mất 5 hoặc 10 giây; 20 MB ở hai tốc độ đó mất 10 hoặc 20 giây. Biểu đồ không gồm độ trễ khứ hồi."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Một đường truyền có thể chuyển nhiều dữ liệu mỗi giây sau khi bắt đầu, nhưng vẫn khiến bạn đợi lâu ở những lần hỏi đáp ngắn. Tốc độ truyền cao và độ trễ lớn có thể cùng tồn tại.
+Hai hàng giữa đều mất 10 giây: tệp 20 MB lớn gấp đôi, nhưng tốc độ 2 MB/s cũng gấp đôi. Vì vậy, khi muốn so hai đường truyền bằng thời gian tải, dùng cùng tệp và cùng mốc đo sẽ giúp bạn tránh nhầm ảnh hưởng của dung lượng với ảnh hưởng của tốc độ.
+
+Độ trễ khứ hồi trong bài thử dưới đây được đặt **riêng** với tốc độ truyền. Giá trị giả định nằm trong khoảng 50–500 ms, tức 0,05–0,5 giây; đổi từ ms sang giây bằng cách chia cho 1.000. Sau khi bắt đầu truyền, một kết nối vẫn có thể chuyển nhiều dữ liệu mỗi giây dù một lượt hỏi đáp ngắn mất nhiều thời gian đi và về.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n02-transfer-and-latency",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Dự đoán khoảng thời gian nào thay đổi",
+      steps: [
+        {
+          id: "same-file-lower-rate",
+          context:
+            "Cùng tệp 20 MB, độ trễ khứ hồi giữ ở 200 ms. Tốc độ truyền đều giảm từ 2 xuống 1 MB/s.",
+          prompt: "Thời gian riêng để truyền nội dung thay đổi thế nào?",
+          options: [
+            {
+              id: "unchanged-time",
+              label: "Vẫn là 10 giây",
+              feedback:
+                "Tệp không đổi nhưng mỗi giây truyền được ít dữ liệu hơn. 20 MB chia 1 MB/s là 20 giây.",
+            },
+            {
+              id: "time-doubles",
+              label: "Tăng từ 10 lên 20 giây",
+              feedback:
+                "Với cùng 20 MB, tốc độ giảm một nửa nên thời gian truyền tăng gấp đôi. Độ trễ khứ hồi vẫn là 200 ms trong ví dụ.",
+            },
+            {
+              id: "need-rtt",
+              label: "Chưa tính được vì phải đo lại độ trễ",
+              feedback:
+                "Ở đây chỉ tính phần truyền theo tốc độ đều: chia dung lượng cho tốc độ. Độ trễ khứ hồi đã được giữ cố định.",
+            },
+          ],
+        },
+        {
+          id: "same-rate-higher-rtt",
+          context:
+            "Cùng tệp 10 MB, tốc độ truyền đều giữ ở 2 MB/s. Độ trễ khứ hồi tăng từ 200 lên 500 ms.",
+          prompt: "Giá trị nào thay đổi trong hai số đo đang xét?",
+          options: [
+            {
+              id: "both-increase",
+              label: "Cả độ trễ và thời gian truyền đều tăng",
+              feedback:
+                "Độ trễ tăng, nhưng vẫn truyền 10 MB ở 2 MB/s trong mô hình này. Không suy ra phần truyền lâu hơn.",
+            },
+            {
+              id: "transfer-only",
+              label: "Thời gian truyền tăng; độ trễ khứ hồi không đổi",
+              feedback:
+                "Dữ kiện nói rõ độ trễ đã đổi từ 200 lên 500 ms. Không có thay đổi nào về dung lượng hoặc tốc độ để làm đổi 5 giây truyền nội dung.",
+            },
+            {
+              id: "rtt-only",
+              label: "Độ trễ khứ hồi tăng; thời gian truyền vẫn là 5 giây",
+              feedback:
+                "Độ trễ tăng từ 0,2 lên 0,5 giây. Dung lượng và tốc độ giữ nguyên nên phần truyền vẫn là 5 giây. Chưa có số đo thời gian người dùng chờ.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+**Đối chiếu sau khi dự đoán.** Với tệp 20 MB, giảm tốc độ từ 2 xuống 1 MB/s làm thời gian truyền tăng từ 10 lên 20 giây, còn độ trễ khứ hồi trong ví dụ giữ ở 200 ms. Trái lại, với tệp 10 MB truyền đều ở 2 MB/s, đổi độ trễ khứ hồi từ 200 lên 500 ms không làm đổi 5 giây truyền nội dung. Cả hai so sánh đều chưa đo thời gian chờ trên màn hình.
 
 <LearningCallout variant="mistake" locale="vi" misconception="Bấm Tải đến lúc mở được tệp mất 8 giây, vậy độ trễ mạng là 8 giây.">
 
-Hãy mô tả các mốc bạn thấy: bấm Tải, thanh tiến trình bắt đầu thay đổi, ứng dụng báo hoàn tất. Khoảng 8 giây tính từ đầu đến cuối còn có thể gồm thời gian xử lý ở cả máy khách lẫn máy chủ.
+Tám giây là thời gian bạn chờ từ lúc bấm đến khi tệp sẵn sàng. Khoảng này còn có thể gồm việc dịch vụ chuẩn bị tệp và ứng dụng xử lý, hiển thị kết quả. Không thể coi đó là độ trễ mạng, cũng không thể cộng máy móc một lượt khứ hồi vào thời gian truyền lý tưởng để ra con số trên màn hình.
 
 </LearningCallout>
 
 ## Một lần thử hay cả chuỗi lần thử?
 
-Một lần làm mới lịch mất 6 giây cho biết thời gian của **lượt đó**. Để biết kết quả có ổn định không, hãy xem các lần thử tiếp theo. Bảng dưới là dữ liệu mô phỏng từ cùng môi trường SIT, bản ứng dụng, điện thoại, tài khoản thử và ngày học. Theo yêu cầu của bản thử, khi lịch được làm mới thành công, phòng học phải khớp dữ liệu mẫu đã xác nhận. Mỗi lượt tính từ lúc bấm Làm mới đến lúc lịch nhận bản mới hoặc ứng dụng báo lỗi.
+Bạn làm mới cùng một lịch mẫu trong SIT, giữ nguyên bản ứng dụng, điện thoại, tài khoản thử và ngày học. Bản thử yêu cầu phòng học sau khi làm mới thành công phải khớp dữ liệu mẫu đã xác nhận. Mỗi lượt được tính từ khi bấm **Làm mới** đến khi lịch nhận bản mới hoặc ứng dụng báo lỗi.
 
-| Điều kiện mô phỏng                  | Ba lượt liên tiếp                  | Dấu hiệu                       |
-| ----------------------------------- | ---------------------------------- | ------------------------------ |
-| Kết nối bình thường (mốc đối chiếu) | 1 giây, 1 giây, 1 giây             | Cả ba lượt nhận bản mới.       |
-| Kết nối chậm                        | 6 giây, 7 giây, 6 giây             | Đều nhận được nhưng lâu hơn.   |
-| Kết nối chập chờn                   | 1 giây, báo lỗi sau 8 giây, 2 giây | Xen kẽ thành công và thất bại. |
+<Figure caption="Có cả lượt lỗi: trung bình các lượt thành công không thay thế kết quả từng lượt.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={refreshQualityNarrow}
+      width={288}
+      height={463}
+    />
+    <img
+      src={refreshQualityWide}
+      width={624}
+      height={357}
+      alt="Ba lượt bình thường thành công sau 1, 1, 1 giây; ba lượt chậm sau 6, 7, 6 giây. Nhóm chập chờn thành công sau 1 giây, lỗi sau 8 giây, rồi thành công sau 2 giây."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Nếu chỉ tính trung bình hai lượt thành công ở hàng cuối, bạn sẽ ghi 1,5 giây và làm mất dấu lần thất bại. Hãy giữ từng kết quả: giờ bắt đầu, thời gian đã chờ, thông báo, dữ liệu hiện ra và điều kiện của lượt thử. Nếu có thể lặp lại, ghi rõ bao nhiêu lượt gặp cùng biểu hiện.
+| Điều kiện mô phỏng | Lượt 1         | Lượt 2         | Lượt 3         |
+| ------------------ | -------------- | -------------- | -------------- |
+| Bình thường        | Mới sau 1 giây | Mới sau 1 giây | Mới sau 1 giây |
+| Chậm               | Mới sau 6 giây | Mới sau 7 giây | Mới sau 6 giây |
+| Chập chờn          | Mới sau 1 giây | Lỗi sau 8 giây | Mới sau 2 giây |
 
-Ở đây ta biết trước điều kiện vì đây là tình huống mô phỏng. Khi thử một ứng dụng thật, ba kết quả khác nhau mới cho thấy **trải nghiệm không ổn định**. Muốn quy nguyên nhân cho kết nối, cần thêm bằng chứng. Và muốn kết luận 6 giây có vi phạm yêu cầu hay không, hãy xem sản phẩm quy định mốc nào.
+Ở nhóm chập chờn, trung bình riêng hai lượt thành công là 1,5 giây, nhưng con số đó bỏ mất lượt thứ hai. Khi bàn giao, bạn có thể giữ từng lượt với giờ bắt đầu, thời gian chờ, thông báo và dữ liệu quan sát được; nếu thử lại, ghi rõ số lượt gặp cùng biểu hiện và điều kiện thử.
+
+Điều kiện mạng trong bảng đã được đặt trước vì đây là mô phỏng. Trong một lần thử thật, kết quả lúc nhanh, lúc chậm hoặc có lỗi cho thấy trải nghiệm thiếu ổn định, chưa xác định nguyên nhân. Riêng việc chờ 6 giây có vi phạm yêu cầu hay không còn phụ thuộc vào mốc thời gian sản phẩm quy định.
 
 ## Mạng trở lại, ứng dụng đã phục hồi chưa?
 
-Giả sử ứng dụng giữ bản lịch cũ khi mất mạng. Yêu cầu của bản thử là: **khi kết nối trở lại, người học bấm Làm mới để lấy lịch mới nhất**. Ứng dụng này không tự tải lại.
+Bản thử giữ bản lịch cũ khi mất mạng và **chỉ lấy lịch mới khi bạn bấm Làm mới**. Vì vậy, đường truyền có thể đã hoạt động trở lại trong khi màn hình vẫn hiện bản cũ.
 
-1. **Trước khi ngắt:** trên máy thử, lịch đang hiện phòng A.
-2. **Trong lúc mất kết nối:** người quản lý đổi lịch mẫu sang phòng B ở dịch vụ. Bạn bấm Làm mới trên máy thử. Ứng dụng báo chưa cập nhật được và giữ bản A.
-3. **Sau khi có mạng:** bạn vẫn thấy A. Vì yêu cầu là cập nhật thủ công, riêng dấu hiệu này chưa cho thấy lỗi. Bạn bấm Làm mới và đối chiếu tên phòng với bản B.
+<Figure caption="Kết nối có thể trở lại trước khi lịch được cập nhật.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={refreshRecoveryNarrow}
+      width={288}
+      height={504}
+    />
+    <img
+      src={refreshRecoveryWide}
+      width={624}
+      height={328}
+      alt="Ban đầu có kết nối, màn hình hiện A. Mất kết nối, dịch vụ đổi lịch sang B và làm mới không được nên vẫn hiện A. Kết nối trở lại, chưa bấm làm mới nên vẫn A. Sau làm mới thành công, màn hình hiện B."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Nếu sau lần làm mới cuối cùng màn hình báo thành công nhưng vẫn hiện A, đó là điểm cần ghi nhận. Với một ứng dụng khác được yêu cầu **tự cập nhật**, việc phải bấm tay mới thấy B lại là chi tiết quan trọng. Hãy đọc yêu cầu trước khi chọn mốc kết thúc lần thử.
+1. **Trước khi ngắt kết nối:** máy thử đang hiện lịch ở phòng A.
+2. **Trong lúc mất kết nối:** dịch vụ đổi lịch sang phòng B. Bạn bấm **Làm mới**, ứng dụng báo chưa cập nhật được và vẫn hiện A.
+3. **Khi kết nối trở lại:** chưa bấm lại nên màn hình vẫn hiện A.
+4. **Sau lượt làm mới thành công:** màn hình hiện lịch ở phòng B.
+
+Bước 3 phù hợp với yêu cầu cập nhật thủ công. Nếu lần bấm ở bước 4 báo thành công mà lịch vẫn hiện A, hãy ghi rõ dữ liệu còn cũ và mốc cập nhật nếu ứng dụng có hiển thị. Với bản thử được yêu cầu **tự cập nhật**, việc phải bấm tay mới thấy B lại là thông tin cần ghi nhận.
 
 ## Hết thời gian chờ khi đặt chỗ
 
-<Term term="Timeout" gloss="hết thời gian chờ" locale="vi" /> xảy ra khi một
-thao tác vượt giới hạn chờ đã đặt. Giới hạn là quy định của thao tác cụ thể,
-không phải một con số chung cho mọi ứng dụng.
+<Term term="Timeout" gloss="hết thời gian chờ" locale="vi" /> nghĩa là thao tác
+đã vượt giới hạn chờ được đặt cho nó. Trên bản SIT, bạn bấm **Đặt chỗ** một lần;
+sau 8 giây, ứng dụng ngừng chờ xác nhận và báo “Hết thời gian chờ”. Thông báo
+này chưa cho biết dịch vụ đã lưu lượt đặt hay chưa.
 
-<LearningCallout variant="scenario" locale="vi">
+<Figure caption="Cùng một thông báo có thể đi với hai kết quả khác nhau.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={timeoutOutcomesNarrow}
+      width={288}
+      height={436}
+    />
+    <img
+      src={timeoutOutcomesWide}
+      width={624}
+      height={379}
+      alt="Sau một lần bấm Đặt chỗ, ứng dụng hết thời gian chờ sau 8 giây. Có thể dịch vụ chưa nhận yêu cầu hoặc đã lưu chỗ mà xác nhận chưa về kịp. Làm mới danh sách và kiểm tra đúng tài khoản, buổi học để biết trạng thái."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Trên bản SIT, bạn dùng tài khoản thử và bấm **Đặt chỗ** cho một buổi học mẫu. Sau 8 giây, ứng dụng ngừng chờ xác nhận và báo “Hết thời gian chờ”. Bạn có nên bấm thêm lần nữa không?
-
-</LearningCallout>
-
-Có ít nhất hai diễn biến phù hợp với cùng thông báo:
-
-- **Yêu cầu chưa đến nơi.** Dịch vụ chưa nhận được yêu cầu nên chưa tạo chỗ đặt.
-- **Chỗ đã được ghi nhận.** Dịch vụ đã lưu, nhưng lời xác nhận không về đến điện thoại trong 8 giây.
-
-Khác với việc xem lịch, đặt chỗ làm thay đổi dữ liệu. Trong trường hợp thứ hai, gửi lại có thể tạo thêm một lượt đặt nếu hệ thống không ngăn bản trùng.
+Có ít nhất hai khả năng: dịch vụ chưa nhận được yêu cầu nên chưa tạo chỗ, hoặc chỗ đã được lưu nhưng xác nhận chưa về trong thời gian chờ. Nếu gửi lại khi chỗ đã được lưu, bạn có thể tạo một lượt đặt nữa nếu hệ thống không ngăn bản trùng.
 
 <LearningCallout variant="tester" locale="vi">
 
-Khi kết nối ổn định, hãy kiểm tra danh sách đặt chỗ đã được làm mới, đúng tài khoản và buổi học. Nếu thấy chỗ đã đặt, ghi nhận cả lần báo hết thời gian lẫn kết quả đã lưu. Nếu danh sách chưa cập nhật hoặc kết quả còn chưa rõ, giữ bằng chứng và hỏi lại. Chỉ thử gửi lại khi xác nhận được trạng thái và quy trình thử cho phép.
+Khi kết nối ổn định, kiểm tra danh sách vừa làm mới cho đúng tài khoản và buổi học. Nếu chưa xác định được trạng thái, giữ lại thông báo và hỏi lại theo quy trình thử. Chỉ cân nhắc gửi lại khi đã xác nhận được trạng thái và quy trình cho phép.
 
 </LearningCallout>
 
 ## Ghi lại kết quả để đồng đội kiểm tra tiếp
 
-Đồng đội sắp thử tiếp trên cùng điện thoại, bản ứng dụng và môi trường SIT; các thông tin này đã có ở đầu phiếu thử. Hãy nói hoặc viết nháp hai câu để người đó biết **chuyện gì đã xảy ra** và **cần kiểm tra gì tiếp**. Đây là dữ liệu mô phỏng, bạn không cần đặt chỗ thật hay gửi câu trả lời.
+Đồng đội sẽ thử tiếp trên cùng điện thoại, bản ứng dụng và môi trường SIT đã ghi ở đầu phiếu thử. Từ dữ liệu mô phỏng dưới đây, bạn hãy nháp hai câu: một câu ghi điều đã xảy ra, một câu nêu bước kiểm tra tiếp theo mà không đặt thêm chỗ.
 
-- **9:00:** danh sách vừa cập nhật của tài khoản mẫu M chưa có chỗ cho buổi vẽ chiều nay.
-- **9:02:** bạn bấm Đặt chỗ một lần cho buổi đó. Sau 8 giây, màn hình báo “Hết thời gian chờ”.
-- **9:04:** kết nối đã trở lại. Danh sách vẫn trống, dòng “Cập nhật lúc 9:00” chưa đổi.
+- **9:00:** danh sách vừa làm mới của tài khoản mẫu M chưa có chỗ cho buổi vẽ chiều nay.
+- **9:02:** bạn bấm **Đặt chỗ** một lần cho buổi đó. Sau 8 giây, màn hình báo “Hết thời gian chờ”.
+- **9:04:** kết nối đã trở lại, nhưng danh sách vẫn trống và dòng “Cập nhật lúc 9:00” chưa đổi.
 
-Hãy thử bàn giao trước khi đọc tiếp. Khi có thêm bằng chứng, bạn có thể sửa lại lời nhắn.
+Hãy thử bàn giao trước khi xem kết quả đối chiếu tiếp theo. Bạn không cần đặt chỗ thật hoặc gửi câu trả lời.
 
 <InteractiveBlock
   locale="vi"
@@ -181,10 +321,14 @@ Hãy thử bàn giao trước khi đọc tiếp. Khi có thêm bằng chứng, b
   }}
 />
 
+### Sau khi đối chiếu
+
+Danh sách xem lúc 9:04 vẫn là bản có trước lần bấm; nó chưa cho biết lần đặt đã được lưu hay chưa. Lúc **9:05**, bạn làm mới danh sách của M. Mốc cập nhật đổi sang 9:05 và có đúng một dòng **“Vẽ chiều nay · Đã xác nhận”**. Khi bàn giao, giữ cả lần báo hết thời gian chờ và xác nhận mới để đồng đội biết không đặt thêm. Danh sách xác nhận kết quả đặt chỗ, không giải thích vì sao lần chờ trước đó hết hạn.
+
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
-- Đo cùng thao tác, cùng dữ liệu và cùng mốc trước khi so sánh. Tách thời gian chờ của người dùng khỏi độ trễ mạng.
-- Khi kết nối chập chờn, ghi cả lượt thất bại. Khi mạng trở lại, kiểm tra kết quả thực tế theo yêu cầu phục hồi.
-- Hết thời gian chờ chưa cho biết nguyên nhân hay kết quả lưu. Kiểm tra trạng thái trước khi lặp lại thao tác có thể tạo dữ liệu.
+- Tốc độ truyền, độ trễ mạng và thời gian từ lúc bấm đến khi thấy kết quả trả lời ba câu hỏi khác nhau.
+- Một lượt lỗi vẫn là kết quả cần ghi. Khi mạng đã nối lại, dữ liệu cũ hay mới còn phụ thuộc vào cách ứng dụng được yêu cầu phục hồi.
+- Timeout cho biết ứng dụng đã quá giới hạn chờ. Trạng thái của một thao tác có thể tạo dữ liệu cần căn cứ khác, chẳng hạn danh sách vừa làm mới.
 
 </LearningBlock>

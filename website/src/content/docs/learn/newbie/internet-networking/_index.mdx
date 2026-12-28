@@ -16,25 +16,32 @@ import LearningCallout from "../../../../../features/learning/content/LearningCa
 
 <LearningCallout variant="scenario" locale="vi">
 
-Bạn đến phòng A theo lịch trên điện thoại. Cửa khóa. Cả lớp đã chuyển sang phòng B, và điện thoại của người ngồi cạnh cũng ghi phòng B. Cả hai máy đều có sóng Wi-Fi. Bạn sẽ bắt đầu kiểm tra từ đâu?
+Bạn tới phòng A theo lịch trên điện thoại, nhưng buổi học đã chuyển sang phòng B. Máy của một người cùng lớp đã hiện phòng B, còn máy bạn vẫn ghi phòng A. Cả hai đều có biểu tượng Wi-Fi, nhưng biểu tượng ấy không cho biết ứng dụng đã lấy được lịch mới hay đang hiển thị bản đã lưu.
 
 </LearningCallout>
 
 ## Đi theo một lần làm mới lịch
 
-Ứng dụng có thể mở ngay bản lịch đã lưu trên máy. Để lấy thay đổi từ trường, nó cần tìm đúng nơi cung cấp lịch, gửi yêu cầu và nhận dữ liệu. Cuối cùng, ứng dụng còn phải đưa thông tin mới lên màn hình. Mỗi bước để lại những dấu hiệu khác nhau.
+Giả sử bạn bấm **Làm mới lịch**. Bốn câu hỏi dưới đây giúp bạn biết có thể kiểm tra gì khi hai máy hiện lịch khác nhau:
+
+1. [Kết nối mạng: Có thể liên lạc qua đâu?](./networks-internet/)
+2. [Địa chỉ và điểm kết nối: Cần tìm đến đâu?](./addresses-connection/)
+3. [Client–Server: Ứng dụng trao đổi dữ liệu với dịch vụ lịch thế nào?](./client-server/)
+4. [Chất lượng kết nối: Điều gì xảy ra khi gặp lỗi?](./connection-quality/)
+
+Đây là thứ tự đọc để hiểu một lần làm mới lịch, không phải thứ tự xử lý bắt buộc của mọi ứng dụng.
 
 <LearningBlock kind="objectives" locale="vi" id="muc-tieu-chuong">
 
 - Xác định thao tác nào có thể làm trong mạng cục bộ và thao tác nào trong ví dụ cần đến Internet.
-- Đối chiếu địa chỉ với SIT/UAT được giao trước khi báo lỗi chức năng.
-- Theo dấu yêu cầu và phản hồi trong tab Network, rồi so với màn hình.
-- Ghi nhận biểu hiện chậm, gián đoạn và kết quả sau khi có mạng trở lại.
+- So địa chỉ đang dùng với địa chỉ được giao cho môi trường thử, chẳng hạn SIT hoặc UAT, trước khi báo lỗi chức năng.
+- Theo dấu yêu cầu và phản hồi trong tab Network (thẻ ghi lại hoạt động mạng của trình duyệt), rồi đối chiếu với nội dung trên màn hình.
+- Ghi nhận ứng dụng chậm hay gián đoạn ra sao và điều gì xảy ra khi có mạng trở lại.
 
 </LearningBlock>
 
 ## Từ lời kể đến bằng chứng
 
-“Lỗi mạng” là một phỏng đoán. “Lúc 9 giờ 05, tôi bấm Làm mới trên máy thử. Sau 8 giây, màn hình báo hết thời gian chờ và vẫn hiện phòng A, cập nhật lần cuối lúc 8 giờ” là một quan sát mà người khác có thể kiểm tra tiếp.
+Trong một lượt thử minh họa riêng, bạn ghi: “Lúc 9 giờ 05, tôi bấm Làm mới lịch trên máy thử. Sau 8 giây, màn hình báo hết thời gian chờ và vẫn hiện phòng A, cập nhật lần cuối lúc 8 giờ.” Ghi chép như vậy cho người đọc biết bạn đã làm gì và thấy gì, còn “lỗi mạng” mới chỉ là phỏng đoán.
 
-Trong chương này, bạn sẽ dùng các tình huống giả định, từ máy in trong văn phòng đến ứng dụng đặt chỗ. Bạn sẽ so sánh Wi-Fi với 4G/5G, nhận biết khi cần hỏi về quyền vào môi trường thử và luyện ghi điều đã thấy. Các ví dụ đều dùng dữ liệu giả lập; không cần truy cập hệ thống thật, thiết lập mạng hay cài công cụ.
+Ngoài lịch học, bạn còn gặp ví dụ về máy in văn phòng, kết nối 4G/5G và ứng dụng đặt chỗ. Các ví dụ đều dùng dữ liệu giả lập; bạn không cần truy cập hệ thống thật, thiết lập mạng hay cài công cụ.

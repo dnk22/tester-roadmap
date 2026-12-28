@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="238" viewBox="0 0 624 238" role="img" aria-labelledby="graphic-title graphic-desc" lang="vi">
+  <title id="graphic-title">Hai thao tác, số yêu cầu không cố định</title>
+  <desc id="graphic-desc">Nếu ảnh cần dùng đã tải, lọc ảnh có thể chỉ dùng dữ liệu trên thiết bị và không gửi thêm yêu cầu. Mở album mới có thể lấy danh sách và ảnh thu nhỏ; tên album có thể hiện trước ảnh. Đây là hai khả năng, không phải một số yêu cầu cố định.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="#526577" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+  <rect x="0" y="0" width="624" height="238" rx="12" fill="#f8fafc" stroke="none"/>
+  <text x="18" y="29" fill="#20527c" font-size="18" font-weight="700" text-anchor="start">A · Dữ liệu đã có</text>
+  <path d="M184 71H216" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M402 71H433" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="12" y="42" width="170" height="60" rx="8" fill="#e8f2fb" stroke="#20527c"/>
+  <text x="97" y="78.12" fill="#162335" font-size="18" font-weight="700" text-anchor="middle">Lọc ảnh đã tải</text>
+  <rect x="218" y="42" width="182" height="60" rx="8" fill="#ffffff" stroke="#9eafbf"/>
+  <text x="309" y="66.78" fill="#162335" font-size="17" font-weight="400" text-anchor="middle">Dùng dữ liệu</text>
+  <text x="309" y="89.78" fill="#162335" font-size="17" font-weight="400" text-anchor="middle">đã có trên máy</text>
+  <rect x="435" y="42" width="177" height="60" rx="8" fill="#ffffff" stroke="#9eafbf"/>
+  <text x="523.5" y="66.78" fill="#162335" font-size="17" font-weight="400" text-anchor="middle">Có thể không gửi</text>
+  <text x="523.5" y="89.78" fill="#162335" font-size="17" font-weight="400" text-anchor="middle">thêm yêu cầu</text>
+  <text x="18" y="145" fill="#0f665f" font-size="18" font-weight="700" text-anchor="start">B · Nội dung mới</text>
+  <path d="M184 187H216" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M402 187H433" fill="none" stroke="#526577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="12" y="158" width="170" height="60" rx="8" fill="#e6f4ef" stroke="#0f665f"/>
+  <text x="97" y="194.12" fill="#162335" font-size="18" font-weight="700" text-anchor="middle">Mở album mới</text>
+  <rect x="218" y="158" width="182" height="60" rx="8" fill="#ffffff" stroke="#9eafbf"/>
+  <text x="309" y="176" fill="#162335" font-size="16" text-anchor="middle">Có thể lấy</text>
+  <text x="309" y="193" fill="#162335" font-size="16" text-anchor="middle">danh sách và</text>
+  <text x="309" y="210" fill="#162335" font-size="16" text-anchor="middle">ảnh thu nhỏ</text>
+  <rect x="435" y="158" width="177" height="60" rx="8" fill="#ffffff" stroke="#9eafbf"/>
+  <text x="523.5" y="182.78" fill="#162335" font-size="17" font-weight="400" text-anchor="middle">Tên album có thể</text>
+  <text x="523.5" y="205.78" fill="#162335" font-size="17" font-weight="400" text-anchor="middle">hiện trước ảnh</text>
+  </g>
+</svg>

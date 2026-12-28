@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 161" width="704" height="161" lang="vi">
+  <title>Tên miền, dấu hai chấm và cổng trong sit.shop.example:8443</title>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" viewBox="0 0 9 9" refX="8" refY="4.5" orient="auto">
+      <path d="M1 1L7.8 4.5 1 8" fill="none" stroke="#526377" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="remote" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" viewBox="0 0 9 9" refX="8" refY="4.5" orient="auto">
+      <path d="M1 1L7.8 4.5 1 8" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="704" height="161" rx="12" fill="#f8fafc"/>
+  <g fill="#1e293b" font-family="Be Vietnam Pro, DejaVu Sans, sans-serif">
+    <rect x="80" y="17" width="280" height="62" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <rect x="362" y="17" width="92" height="62" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <rect x="456" y="17" width="168" height="62" rx="10" fill="#fbf4f0" stroke="#9a3412" stroke-width="1.5"/>
+    <text id="label-31" x="220" y="56" text-anchor="middle" font-size="25" font-weight="700" font-family="DejaVu Sans Mono, monospace">sit.shop.example</text>
+    <text id="label-32" x="408" y="56" text-anchor="middle" font-size="25" font-weight="700" font-family="DejaVu Sans Mono, monospace">:</text>
+    <text id="label-33" x="540" y="56" text-anchor="middle" font-size="25" font-weight="700" font-family="DejaVu Sans Mono, monospace" fill="#7c2d12">8443</text>
+    <path d="M220 82v22" fill="none" stroke="#526377" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M408 82v22" fill="none" stroke="#526377" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M540 82v22" fill="none" stroke="#526377" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <text id="label-34" x="220" y="128" text-anchor="middle" font-size="21" font-weight="700">Tên miền</text>
+    <text id="label-35" x="220" y="152" text-anchor="middle" font-size="21" font-weight="700">(Domain Name)</text>
+    <text id="label-36" x="408" y="128" text-anchor="middle" font-size="20">Dấu</text>
+    <text id="label-37" x="408" y="152" text-anchor="middle" font-size="20">phân cách</text>
+    <text id="label-38" x="540" y="128" text-anchor="middle" font-size="21" font-weight="700" fill="#7c2d12">Cổng</text>
+    <text id="label-39" x="540" y="152" text-anchor="middle" font-size="21" font-weight="700" fill="#7c2d12">(Port)</text>
+  </g>
+</svg>

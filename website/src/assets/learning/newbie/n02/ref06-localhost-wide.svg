@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 254" width="704" height="254" lang="vi">
+  <title>Hai trình duyệt nhập localhost:3000 và tìm trên chính thiết bị của mình</title>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" viewBox="0 0 9 9" refX="8" refY="4.5" orient="auto">
+      <path d="M1 1L7.8 4.5 1 8" fill="none" stroke="#526377" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="remote" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" viewBox="0 0 9 9" refX="8" refY="4.5" orient="auto">
+      <path d="M1 1L7.8 4.5 1 8" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="704" height="254" rx="12" fill="#f8fafc"/>
+  <g fill="#1e293b" font-family="Be Vietnam Pro, DejaVu Sans, sans-serif">
+    <rect x="10" y="10" width="334" height="234" rx="10" fill="#ffffff" stroke="#526377" stroke-width="1.6"/>
+    <text id="label-79" x="25" y="41" text-anchor="start" font-size="21" font-weight="700">Máy tính</text>
+    <rect x="25" y="54" width="264" height="63" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <rect x="25" y="161" width="264" height="66" rx="10" fill="#fbf4f0" stroke="#9a3412" stroke-width="1.5"/>
+    <text id="label-80" x="157" y="79" text-anchor="middle" font-size="21" font-weight="700">Trình duyệt</text>
+    <text id="label-81" x="157" y="103" text-anchor="middle" font-size="20" font-family="DejaVu Sans Mono, monospace">Nhập localhost:3000</text>
+    <text id="label-82" x="157" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#7c2d12">Có ứng dụng mẫu</text>
+    <text id="label-83" x="157" y="214" text-anchor="middle" font-size="20" fill="#7c2d12">ở cổng 3000</text>
+    <text id="label-84" x="157" y="143" text-anchor="middle" font-size="20">Tìm trong thiết bị này</text>
+    <path d="M292 85.5H315Q324 85.5 324 94.5V185Q324 194 315 194H293" fill="none" stroke="#526377" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="360" y="10" width="334" height="234" rx="10" fill="#ffffff" stroke="#526377" stroke-width="1.6"/>
+    <text id="label-85" x="375" y="41" text-anchor="start" font-size="21" font-weight="700">Điện thoại</text>
+    <rect x="375" y="54" width="264" height="63" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <rect x="375" y="161" width="264" height="66" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <text id="label-86" x="507" y="79" text-anchor="middle" font-size="21" font-weight="700">Trình duyệt</text>
+    <text id="label-87" x="507" y="103" text-anchor="middle" font-size="20" font-family="DejaVu Sans Mono, monospace">Nhập localhost:3000</text>
+    <text id="label-88" x="507" y="179" text-anchor="middle" font-size="21" font-weight="700">Không có ứng dụng</text>
+    <text id="r06-phone-sample" x="507" y="203" text-anchor="middle" font-size="20">mẫu ở cổng 3000</text>
+    <text id="label-89" x="507" y="223" text-anchor="middle" font-size="19">trong ví dụ</text>
+    <text id="label-90" x="507" y="143" text-anchor="middle" font-size="20">Tìm trong thiết bị này</text>
+    <path d="M642 85.5H665Q674 85.5 674 94.5V185Q674 194 665 194H643" fill="none" stroke="#526377" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+  </g>
+</svg>
