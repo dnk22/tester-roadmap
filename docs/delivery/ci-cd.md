@@ -28,6 +28,10 @@ Use the existing Playwright smoke (pnpm preview plus pnpm smoke, with Chromium i
 Recommended branch rules: require PR and successful Website CI / validate, disallow force-push and deletion of main/dev, require PO release approval. Repository settings enforcement depends on GitHub plan/permissions; the written policy applies even when rules are unavailable. This document does not claim rulesets have been enabled.
 
 
+## Performance implementation
+
+The scope job verifies one exact event candidate and runs the unchanged docs/harness checks. Five independent product lanes execute the existing full command inventory in parallel: static validation, normal site/browser and quiz, content visibility/PDF fixtures, isolated Lesson Quality fixture, and exact candidate quality. `Website CI / validate` fails closed on missing/non-success job results, mismatched candidate or missing/unexpected product step outcomes; preserve the existing marker names and artifact names. Docs-only product steps are explicitly skipped, with successful no-op lane jobs to preserve existing consumers' fail-closed job contract. No test is removed. Preserve independent normal builds and all distinct fixture/Draft builds until a measured exact-candidate artifact transfer improves the critical path. pnpm store cache is enabled only in credential-free dependency jobs; frozen install remains mandatory. Browser binary cache and build sharing remain measurement-dependent; no protected publication cache, database-scope narrowing, history reduction for historical tests or publication protocol changes. Compare equivalent full runs (cold/warm cache, critical path and aggregate runner time) before claiming speed improvement.
+
 ## Existing workflow responsibilities
 
 Website CI: exact candidate validate; Database CI: disposable migration/contract/real-stack browser. Content Publication DEV, Guarded DEV database migration, Publication CI Catch-up and Automatic Task Closure remain separate narrow workflows. No hosted credentials in ordinary CI. [Task lifecycle](../governance/execution-state.md) owns ATC authority and evidence.
