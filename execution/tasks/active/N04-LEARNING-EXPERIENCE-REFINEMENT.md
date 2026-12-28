@@ -119,7 +119,7 @@ Only two approved implementation/test files across guard attempts. The prior ind
 
 Actual official [candidate 18056681012](https://github.com/dnk22/tester-roadmap/actions/runs/52310342112/artifacts/18056681012), 12,335,668 B SHA 789e3e21bb595ef2f9c9ccf6b0d18da899474837e9ed258f325097bb6cf9cb64, 97 unique CRC-clean entries, all 96 actual file refs independently verified. Exact tested merge fa1eb9aaaeee740a0ae71308029697d2e78eff03, sourceHead `1b7177c5b7c640680103c4d0bb71b19c858256cd`, product `9bbdb9306454c86cdc500f64ad13b6f58d51534952d36315512343cfcf3cb31b`. Actual four impacted units had only four CP-QG07/08 missing receipt issues, zero structural and density, 16/16 browser PASS, four fresh UI downloads each two A4, all four pdftotext and all eight 125dpi PNG page bytes exactly equal prior official + local fresh R4 + new official. All local/official route body, representations, interactions, diagnostics and issue arrays equal. Actual exact tuple extraction SHA 87a62fc00f1bbe4d4b1069d74218e866510510657cf3bcd41293e5ccef187605 and four independent positive matchesArtifact probes. Current four entries below bind previous independent actual educational and technical findings only after independent exact unchanged underlying source and rendered-output revalidation; official rerun still required.
 
-```lesson-quality
+```json
 {
   "candidate": "1b7177c5b7c640680103c4d0bb71b19c858256cd",
   "product": "9bbdb9306454c86cdc500f64ad13b6f58d51534952d36315512343cfcf3cb31b",
@@ -181,7 +181,7 @@ Actual official [candidate 18056681012](https://github.com/dnk22/tester-roadmap/
 }
 ```
 
-```lesson-quality
+```json
 {
   "candidate": "1b7177c5b7c640680103c4d0bb71b19c858256cd",
   "product": "9bbdb9306454c86cdc500f64ad13b6f58d51534952d36315512343cfcf3cb31b",
@@ -243,7 +243,7 @@ Actual official [candidate 18056681012](https://github.com/dnk22/tester-roadmap/
 }
 ```
 
-```lesson-quality
+```json
 {
   "candidate": "1b7177c5b7c640680103c4d0bb71b19c858256cd",
   "product": "9bbdb9306454c86cdc500f64ad13b6f58d51534952d36315512343cfcf3cb31b",
@@ -305,7 +305,7 @@ Actual official [candidate 18056681012](https://github.com/dnk22/tester-roadmap/
 }
 ```
 
-```lesson-quality
+```json
 {
   "candidate": "1b7177c5b7c640680103c4d0bb71b19c858256cd",
   "product": "9bbdb9306454c86cdc500f64ad13b6f58d51534952d36315512343cfcf3cb31b",
@@ -382,3 +382,11 @@ This is append-only mechanical incorporation of the actual independent audit, no
 AR07 n04_guard_ar07, separate independent technical reviewer, actual ER06 first bound-head PASS on `359ba3f31b4c7e4df050becf2dbb6c18a73de2ba` / tested merge `56dac6462d39f92c71209887546da776053addad`, base `889cd49824395eaf86aab8c32bfd00132f4d67d1`. Exact record blob fd42a46b31c61923e83db215349e686928911e5a, 52,051 UTF-8 B SHA 1e6f42699539342da4faf721caf8f7d2b3d74059c1183c01975a015d91b755dc, prefix exact frozen ER05 and only append, four current parser/check/matchesArtifact all independently PASS. Product fingerprint 9bbdb9306454c86cdc500f64ad13b6f58d51534952d36315512343cfcf3cb31b exact R4. [Website 52312719320](https://github.com/dnk22/tester-roadmap/actions/runs/52312719320) actual 7/7 complete PASS and [Database 52312719243](https://github.com/dnk22/tester-roadmap/actions/runs/52312719243) actual 4/4 PASS, all named jobs including DB browser. [Bound candidate 18058600025](https://github.com/dnk22/tester-roadmap/actions/runs/52312719320/artifacts/18058600025) 12,336,148 B SHA 91ca1a6504c6b8f8fdd223dba5e8eb2bdd696df80a26dae333a0f53e87472bd7; 97 unique CRC and 96 actual refs authenticated, 4/4 MACHINE_PASS, all four exact previously authenticated R4 artifact links, zero issues/density, 16/16 browser outcomes, four actual two-page A4 PDF text and 8 rasters unchanged, eight rendered exact body/representation/interaction arrays. Actual 16/16 full PNG bytes exact, 65/92 PNG bytes exact, all dimensions same and all 27 local interaction state/animation differences independently visually inspected max 1.6896% no geometry/teaching material change; receipt SHA dddc042a9124f7f11b469828e74ede628fe54d88ad5de90ed375bc1b36dff4b9. Preliminary candidate receipt JSON SHA 988f2a9e7126649f616a6600eb9ac70ac6dcf6ecd346c2653d039bdaf96a5ec7. [Fixture 18057437942](https://github.com/dnk22/tester-roadmap/actions/runs/52312719320/artifacts/18057437942) actual archive SHA c89e09a4db0c455d73b406bd411f0fed299c4c4fb8896daf2feb7ce492174ec8, 13,381,406 B, 235 CRC/232 refs manifest e8f5fada00c87a3c4675f384161aa70195c6ff112da314c87d7ff52418ffced5 sourceRevision 56dac646…, isolated BROWSER_AND_MACHINE_PIPELINE_PASS; valid/equivalent squash MACHINE_PASS, missing/stale/missing bytes FAIL, actual 16 positive browser outcomes and intended negatives rejected. 429 full unit /56 docs /39 focused independently run R4 and full local fixture PASS. No material findings. This independent result is exact first bound head, not future exact reconciliation CI.
 
 Canonical review handoff proposed as atomic metadata-only dev commit `96f2d4ff04c109d2dc455a2eb0ff8e788269569b` (index and linked active record only). Feature reconciliation retains complete immutable audited prefix, previous evidence and four exact binding objects, takes exact new index from dev, appends this actual prior ER06 result; no product/contract or gate change, no force. Separate actual AR07 administrative preflight assignment dispatched for exact metadata transition and reconcile tree. Final actual latest exact CI/ER06 before PR Ready, PO decides merge.
+
+## PO pre-merge editorial refinement — 2026-12-28 21:50 ICT
+
+Direct PO review “Fix đi nhé” for the five listed small editorial improvements. Scope and closure criteria: [N04 pre-merge editorial refinement](../../refinements/N04-LEARNING-EXPERIENCE-REFINEMENT.md). Same existing PR and task, no new branch, approval revision, engine/guard change or authorization to merge/publish. Prior [Ready exact record dd759d7](https://github.com/dnk22/tester-roadmap/blob/dd759d7283d2ce49c8ee439d9f8a3632684c3dac/execution/tasks/active/N04-LEARNING-EXPERIENCE-REFINEMENT.md), Website52315162335 and Database52315162300 PASS, candidate18057328197, fixture18056454550 and actual final independent ER06 PASS. The four old lesson-quality fences above are retained as historical JSON only (same literal contents, changed fence label to avoid duplicate/stale current machine binding). New source requires new official artifact and exact independent binding.
+
+Actual independent scoped assignments: n04_polish_ar03 (AR03 21:50–ongoing; sole producer of nine allowed MDX/Summary text files), n04_polish_ar06 (fresh independent AR06 baseline, source and teaching/learner evidence verification), n04_guard_ar07 (same non-author AR07 technical baseline/follow-up, actual browser/PDF and exact CI). New launches requested GPT-6.2 Sol Ultra and fresh fork; actual model/effort UNKNOWN, no strict isolation claim. Mít orchestration and administrative Git only.
+
+Initial scoped producer R0 exact product commit 2422c8233e7d2be705b0b35feb634ef48916593d/tree629d2ca79e2657efb3061f662c5828db528f372c patch 21,317 B SHA077d1f80e6458eb22ec5e217e4a4673811b5308392629b82736bd413109b363b; nine old/new raw blobs checked, actual 9/9 formatting, frontmatter/headings/imports/anchors/URLs/code/REF12 exact. Independent AR06 R0 HOLD .04: visible same M07 conditional natural read guidance removed (B04-02 answer-hidden support only remaining in keyed feedback and closed model, not adequate); ordinary Method case not consistent in .04 MDX/Summary. Other seven exact files passed scoped source editorial, no new assets. AR07 independently rehashed and applied exact patch tree; no full superseded build counted as independent PASS. Author bounded R1 restores concise always-visible guidance within .04 body and ordinary terminology, two files only. Exact R1 product 1252f0a7de16e7b985672c07807c39a18efe8de4/tree118dd2a3108ba7dc3924bbbbbc2c188fbc4804f7, full patch SHA d9a22041639e49e22bd9375580275baacf1da4b693e2e3b2698e8fe6b2703fda. Actual R1 author .04 MDX f75c855361e47d68558bac642638fa056020a636 SHA73c0394d8cfa2d841a9d5a7aedd753c3f8be35ad61da3199d6f1d98b711ee71c and Summary01ef4c0600716218c6c2e01d7e8ed8a2a98e887d SHA5b5274c74e2a79c87020489ce5d7318aaa37e1bb7616414809bb0d51402f707a. Other seven files exact frozen. Independent R1 source/render/learner applicability pending. No new learner score or stage PASS asserted at this checkpoint.
