@@ -41,7 +41,7 @@ import networkPanelsNarrow from "../../../../../assets/learning/newbie/n04/netwo
 <LearningBlock kind="objectives" locale="vi">
 
 - Tìm dòng liên quan đến thao tác và phân biệt yêu cầu tài liệu, tài nguyên, API.
-- Đọc URL, method, status, nội dung nếu có và thời gian ghi nhận.
+- Đọc URL, phương thức, status, nội dung nếu có và thời gian ghi nhận.
 - Viết ghi chú so sánh dữ liệu gửi, dữ liệu trả về và kết quả trên màn hình mà không để lộ thông tin nhạy cảm.
 
 </LearningBlock>
@@ -69,7 +69,7 @@ Trong phiên thử được cấp quyền, bạn mở **DevTools** (bộ công c
   </picture>
 </Figure>
 
-Chọn dòng theo thời điểm, thao tác, đối tượng và method, không theo tên tệp hay mã trạng thái riêng lẻ. Trong danh sách giả lập, cả ba dòng đều trả 200:
+Chọn dòng theo thời điểm, thao tác, đối tượng và phương thức, không theo tên tệp hay mã trạng thái riêng lẻ. Trong danh sách giả lập, cả ba dòng đều trả 200:
 
 - **Img:** `GET product-M07.svg`, 30 ms.
 - **Doc:** `GET /catalog`, 120 ms (dòng minh họa tải danh mục).
@@ -77,7 +77,7 @@ Chọn dòng theo thời điểm, thao tác, đối tượng và method, không 
 
 Bạn lần lượt mở bốn thẻ của dòng PATCH:
 
-1. **Headers · General** (thông tin chung của lượt trao đổi): `/cart/items/M07` là phần đường dẫn trích từ URL; method là `PATCH`, trạng thái `HTTP 200`.
+1. **Headers · General** (thông tin chung của lượt trao đổi): `/cart/items/M07` là phần đường dẫn trích từ URL; phương thức là `PATCH`, trạng thái `HTTP 200`.
 2. **Payload** (dữ liệu gửi trong yêu cầu): `{"quantity":2}`. Chỉ tìm thẻ này khi yêu cầu có dữ liệu gửi; một lượt đọc không hiện Payload chưa chắc có vấn đề.
 3. **Response** (phản hồi nhận về): hệ thống trả mục M07 với số lượng 2:
 
@@ -292,11 +292,11 @@ Dựa vào ví dụ, viết hai câu. Câu đầu ghi thời điểm, mục tron
 
 </details>
 
-Khi kiểm tra tiếp, chỉ quan sát; không sửa dữ liệu gửi hay phát lại yêu cầu cập nhật. Nếu chia sẻ ảnh, video hoặc ghi chú, chỉ dùng dữ liệu giả lập hoặc bằng chứng đã được phép chia sẻ và đã che thông tin nhạy cảm: URL và query (phần tham số truy vấn trong URL), header xác thực, token, nội dung gửi và trả về, định danh riêng hay dữ liệu khách hàng.
+Khi xem lại đúng mục M07, chỉ đối chiếu với lượt đọc giỏ nếu lượt đó tự phát sinh. Không sửa dữ liệu gửi hay phát lại yêu cầu cập nhật. Nếu chia sẻ ảnh, video hoặc ghi chú, chỉ dùng dữ liệu giả lập hoặc bằng chứng đã được phép chia sẻ và đã che thông tin nhạy cảm: URL và query (phần tham số truy vấn trong URL), header xác thực, token, nội dung gửi và trả về, định danh riêng hay dữ liệu khách hàng.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Một thao tác có thể đi cùng nhiều dòng Network. Thời điểm, đối tượng và method giúp bạn tìm đúng dòng cần đọc.
+- Một thao tác có thể đi cùng nhiều dòng Network. Thời điểm, đối tượng và phương thức giúp bạn tìm đúng dòng cần đọc.
 - Mã HTTP, dữ liệu trả về và kết quả hiển thị trả lời ba câu hỏi khác nhau.
 - Ghi thời điểm, mục trong giỏ và điều cần xem tiếp để đồng đội kiểm tra đúng tình huống.
 

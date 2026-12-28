@@ -12,7 +12,7 @@ version: 1
 
 Trong một lần cập nhật giả lập lúc **10:15**, mục M07 đang hiện **1**. Bạn chọn **2** và bấm **Cập nhật**. Quy tắc của ví dụ là cùng mục M07 phải hiện 2 sau khi cập nhật thành công.
 
-Khi quan sát trong phiên thử được cấp quyền, mở **DevTools** (bộ công cụ của trình duyệt), rồi chọn **Network** (nơi xem các lượt trao đổi) trước khi bấm. **All** hiện các loại dòng, **Doc** lọc tài liệu, **Img** lọc ảnh, **Fetch/XHR** giúp tìm các lượt trao đổi dữ liệu thường gặp. Các dòng có thể cùng mang mã 200; hãy đối chiếu thời điểm, thao tác, đối tượng và method để chọn đúng:
+Khi quan sát trong phiên thử được cấp quyền, mở **DevTools** (bộ công cụ của trình duyệt), rồi chọn **Network** (nơi xem các lượt trao đổi) trước khi bấm. **All** hiện các loại dòng, **Doc** lọc tài liệu, **Img** lọc ảnh, **Fetch/XHR** giúp tìm các lượt trao đổi dữ liệu thường gặp. Các dòng có thể cùng mang mã 200; hãy đối chiếu thời điểm, thao tác, đối tượng và phương thức để chọn đúng:
 
 - **Img:** `GET product-M07.svg`, HTTP 200, 30 ms.
 - **Doc:** `GET /catalog`, HTTP 200, 120 ms (minh họa tải danh mục).
@@ -22,7 +22,7 @@ Khi quan sát trong phiên thử được cấp quyền, mở **DevTools** (bộ
 
 Trên dòng PATCH, mở lần lượt:
 
-1. **Headers · General:** `/cart/items/M07` là đoạn đường dẫn trích từ URL, method `PATCH`, trạng thái `HTTP 200`.
+1. **Headers · General:** `/cart/items/M07` là đoạn đường dẫn trích từ URL, phương thức `PATCH`, trạng thái `HTTP 200`.
 2. **Payload** (dữ liệu gửi): `{"quantity":2}`. Chỉ tìm Payload khi yêu cầu có dữ liệu gửi; không thấy thẻ này ở một lượt đọc chưa đủ để nói có lỗi.
 3. **Response** (phản hồi nhận về): `{"productId":"M07","quantity":2}`.
 4. **Timing:** chờ phản hồi máy chủ **180 ms**, tổng **240 ms**; không phải số đo riêng cho cơ sở dữ liệu.
