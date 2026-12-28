@@ -10,7 +10,7 @@ export function fullWebsite(paths) {
 }
 
 export function databaseImpact(paths) {
-  return paths.some(p => /^(?:supabase\/|website\/|question-bank\/|scripts\/docs\/(?:ci-scope|publication-ci-catchup|automatic-task-closure)(?:\.test)?\.mjs$)/u.test(p) ||
+  return paths.some(p => /^(?:supabase\/|website\/|question-bank\/|scripts\/docs\/(?:ci-scope|ci-lanes|publication-ci-catchup|automatic-task-closure)(?:\.test)?\.mjs$)/u.test(p) ||
     [".github/workflows/database-ci.yml",".github/workflows/website-ci.yml",".github/workflows/content-publication.yml",".github/workflows/dev-database-migration.yml","scripts/pdf.css"].includes(p));
 }
 

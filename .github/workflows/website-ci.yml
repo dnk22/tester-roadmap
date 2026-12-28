@@ -16,12 +16,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  website-regression:
+  scope:
     outputs:
       scope: ${{ steps.scope.outputs.scope }}
-      normal-smoke: ${{ steps.normal-smoke.outcome }}
-      fixture-gate: ${{ steps.lesson-quality-fixture.outcome }}
-      fixture-artifact: ${{ steps.fixture-artifact.outcome }}
+      candidate: ${{ steps.identity.outputs.candidate }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -30,11 +28,21 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
           fetch-depth: 0
+      - name: Verify candidate identity
+        id: identity
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          printf 'candidate=%s\n' "$EXPECTED_SHA" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: website/.node-version
+          package-manager-cache: false
       - name: Detect changed paths
         id: scope
         env:
@@ -53,45 +61,119 @@ jobs:
           else
             node ../scripts/docs/cli.mjs guard --ref "$ref"
           fi
-      - if: steps.scope.outputs.scope == 'full'
+
+  website-regression:
+    needs: scope
+    outputs:
+      identity: ${{ steps.identity.outcome }}
+      static-gate: ${{ steps.static-complete.outcome }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - if: needs.scope.outputs.scope == 'full'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify lane candidate identity
+        if: needs.scope.outputs.scope == 'full'
+        id: identity
+        env:
+          EXPECTED_SHA: ${{ needs.scope.outputs.candidate }}
+          EVENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$EXPECTED_SHA" = "$EVENT_SHA"
+      - if: needs.scope.outputs.scope == 'full'
         uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
         with:
           package_json_file: website/package.json
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
+      - if: needs.scope.outputs.scope == 'full'
         run: pnpm install --frozen-lockfile
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
         run: pnpm check
       - name: Check formatting (show corrections on failure)
-        if: steps.scope.outputs.scope == 'full'
+        if: needs.scope.outputs.scope == 'full'
         run: |
           if ! pnpm format:check; then
             pnpm exec prettier --write . >/tmp/testerlab-format.log
             git diff -- .
             exit 1
           fi
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
         run: pnpm validate:content
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
         run: pnpm questions:validate
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
         run: pnpm pdf:validate
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
         run: pnpm test
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
+        id: static-complete
+        run: echo 'Lane checks completed'
+
+  normal-site:
+    needs: scope
+    outputs:
+      identity: ${{ steps.identity.outcome }}
+      normal-smoke: ${{ steps.normal-smoke.outcome }}
+      normal-gate: ${{ steps.normal-complete.outcome }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - if: needs.scope.outputs.scope == 'full'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify lane candidate identity
+        if: needs.scope.outputs.scope == 'full'
+        id: identity
+        env:
+          EXPECTED_SHA: ${{ needs.scope.outputs.candidate }}
+          EVENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$EXPECTED_SHA" = "$EVENT_SHA"
+      - if: needs.scope.outputs.scope == 'full'
+        uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+        with:
+          package_json_file: website/package.json
+      - if: needs.scope.outputs.scope == 'full'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
+      - if: needs.scope.outputs.scope == 'full'
+        run: pnpm install --frozen-lockfile
+      - if: needs.scope.outputs.scope == 'full'
         run: pnpm build
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
         run: pnpm verify:artifact
-      - if: steps.scope.outputs.scope == 'full'
-        run: node tests/fixtures/content-visibility/smoke.mjs
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
         run: pnpm exec playwright install --with-deps chromium
-      - if: steps.scope.outputs.scope == 'full'
-        run: node tests/fixtures/lesson-pdf/smoke.mjs
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
         run: node tests/fixtures/quiz-integration/feedback.mjs
       - name: Normal built-site smoke
         id: normal-smoke
-        if: steps.scope.outputs.scope == 'full'
+        if: needs.scope.outputs.scope == 'full'
         run: |
           set -euo pipefail
           pnpm preview --host 127.0.0.1 --port 4321 > /tmp/testerlab-preview.log 2>&1 &
@@ -103,8 +185,103 @@ jobs:
           done
           pnpm smoke
 
+      - if: needs.scope.outputs.scope == 'full'
+        id: normal-complete
+        run: echo 'Lane checks completed'
+
+  content-pdf-fixtures:
+    needs: scope
+    outputs:
+      identity: ${{ steps.identity.outcome }}
+      content-gate: ${{ steps.content-visibility.outcome }}
+      pdf-gate: ${{ steps.pdf-smoke.outcome }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - if: needs.scope.outputs.scope == 'full'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify lane candidate identity
+        if: needs.scope.outputs.scope == 'full'
+        id: identity
+        env:
+          EXPECTED_SHA: ${{ needs.scope.outputs.candidate }}
+          EVENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$EXPECTED_SHA" = "$EVENT_SHA"
+      - if: needs.scope.outputs.scope == 'full'
+        uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+        with:
+          package_json_file: website/package.json
+      - if: needs.scope.outputs.scope == 'full'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
+      - if: needs.scope.outputs.scope == 'full'
+        run: pnpm install --frozen-lockfile
+      - if: needs.scope.outputs.scope == 'full'
+        id: content-visibility
+        run: node tests/fixtures/content-visibility/smoke.mjs
+      - if: needs.scope.outputs.scope == 'full'
+        run: pnpm exec playwright install --with-deps chromium
+      - if: needs.scope.outputs.scope == 'full'
+        id: pdf-smoke
+        run: node tests/fixtures/lesson-pdf/smoke.mjs
+
+  lesson-quality-fixture:
+    needs: scope
+    outputs:
+      identity: ${{ steps.identity.outcome }}
+      fixture-gate: ${{ steps.lesson-quality-fixture.outcome }}
+      fixture-artifact: ${{ steps.fixture-artifact.outcome }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - if: needs.scope.outputs.scope == 'full'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify lane candidate identity
+        if: needs.scope.outputs.scope == 'full'
+        id: identity
+        env:
+          EXPECTED_SHA: ${{ needs.scope.outputs.candidate }}
+          EVENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$EXPECTED_SHA" = "$EVENT_SHA"
+      - if: needs.scope.outputs.scope == 'full'
+        uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+        with:
+          package_json_file: website/package.json
+      - if: needs.scope.outputs.scope == 'full'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
+      - if: needs.scope.outputs.scope == 'full'
+        run: pnpm install --frozen-lockfile
+      - if: needs.scope.outputs.scope == 'full'
+        run: pnpm exec playwright install --with-deps chromium
       - name: Lesson quality regression fixture
-        if: steps.scope.outputs.scope == 'full'
+        if: needs.scope.outputs.scope == 'full'
         id: lesson-quality-fixture
         run: node tests/fixtures/lesson-quality/smoke.mjs
       - name: Keep lesson quality regression fixture evidence
@@ -121,9 +298,11 @@ jobs:
           LESSON_EVIDENCE: ${{ steps.fixture-artifact.outputs.artifact-url }}
         run: printf '\n[Lesson quality regression fixture evidence](%s)\n' "$LESSON_EVIDENCE" >> "$GITHUB_STEP_SUMMARY"
 
+
   lesson-quality-candidate:
+    needs: scope
     outputs:
-      scope: ${{ steps.scope.outputs.scope }}
+      identity: ${{ steps.identity.outcome }}
       quality-gate: ${{ steps.lesson-quality-candidate.outcome }}
       quality-artifact: ${{ steps.lesson-quality-artifact.outcome }}
     runs-on: ubuntu-latest
@@ -132,30 +311,40 @@ jobs:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: needs.scope.outputs.scope == 'full'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: website/.node-version
-      - name: Detect changed paths
-        id: scope
+      - name: Verify lane candidate identity
+        if: needs.scope.outputs.scope == 'full'
+        id: identity
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
-        run: node ../scripts/docs/ci-scope.mjs
-      - if: steps.scope.outputs.scope == 'full'
+          EXPECTED_SHA: ${{ needs.scope.outputs.candidate }}
+          EVENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$EXPECTED_SHA" = "$EVENT_SHA"
+      - if: needs.scope.outputs.scope == 'full'
         uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
         with:
           package_json_file: website/package.json
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
+      - if: needs.scope.outputs.scope == 'full'
         run: pnpm install --frozen-lockfile
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
         run: pnpm build
-      - if: steps.scope.outputs.scope == 'full'
+      - if: needs.scope.outputs.scope == 'full'
         run: pnpm exec playwright install --with-deps chromium
       - name: Exact candidate lesson quality gates
-        if: steps.scope.outputs.scope == 'full'
+        if: needs.scope.outputs.scope == 'full'
         id: lesson-quality-candidate
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
@@ -190,49 +379,58 @@ jobs:
           LESSON_EVIDENCE: ${{ steps.lesson-quality-artifact.outputs.artifact-url }}
         run: printf '\n[Lesson quality evidence](%s)\n' "$LESSON_EVIDENCE" >> "$GITHUB_STEP_SUMMARY"
 
-  # Keep the existing required check and its exact scope evidence markers. A
-  # failed, absent or skipped runner lane must not make this check skippable.
+
+  # Required check name and publication evidence marker names are stable.
   validate:
-    needs: [website-regression, lesson-quality-candidate]
+    needs: [scope, website-regression, normal-site, content-pdf-fixtures, lesson-quality-fixture, lesson-quality-candidate]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      REGRESSION_RESULT: ${{ needs.website-regression.result }}
-      CANDIDATE_RESULT: ${{ needs.lesson-quality-candidate.result }}
-      REGRESSION_SCOPE: ${{ needs.website-regression.outputs.scope }}
-      CANDIDATE_SCOPE: ${{ needs.lesson-quality-candidate.outputs.scope }}
-      NORMAL_SMOKE: ${{ needs.website-regression.outputs.normal-smoke }}
-      FIXTURE_GATE: ${{ needs.website-regression.outputs.fixture-gate }}
-      FIXTURE_ARTIFACT: ${{ needs.website-regression.outputs.fixture-artifact }}
-      CANDIDATE_GATE: ${{ needs.lesson-quality-candidate.outputs.quality-gate }}
-      CANDIDATE_ARTIFACT: ${{ needs.lesson-quality-candidate.outputs.quality-artifact }}
+      SCOPE_RESULT: ${{ needs.scope.result }}
+      CI_SCOPE: ${{ needs.scope.outputs.scope }}
+      CI_CANDIDATE: ${{ needs.scope.outputs.candidate }}
+      EVENT_SHA: ${{ github.sha }}
+      WEBSITE_REGRESSION_RESULT: ${{ needs.website-regression.result }}
+      NORMAL_SITE_RESULT: ${{ needs.normal-site.result }}
+      CONTENT_PDF_FIXTURES_RESULT: ${{ needs.content-pdf-fixtures.result }}
+      LESSON_QUALITY_FIXTURE_RESULT: ${{ needs.lesson-quality-fixture.result }}
+      LESSON_QUALITY_CANDIDATE_RESULT: ${{ needs.lesson-quality-candidate.result }}
+      WEBSITE_REGRESSION_IDENTITY: ${{ needs.website-regression.outputs.identity }}
+      NORMAL_SITE_IDENTITY: ${{ needs.normal-site.outputs.identity }}
+      CONTENT_PDF_FIXTURES_IDENTITY: ${{ needs.content-pdf-fixtures.outputs.identity }}
+      LESSON_QUALITY_FIXTURE_IDENTITY: ${{ needs.lesson-quality-fixture.outputs.identity }}
+      LESSON_QUALITY_CANDIDATE_IDENTITY: ${{ needs.lesson-quality-candidate.outputs.identity }}
+      STATIC_GATE: ${{ needs.website-regression.outputs.static-gate }}
+      NORMAL_SMOKE: ${{ needs.normal-site.outputs.normal-smoke }}
+      NORMAL_GATE: ${{ needs.normal-site.outputs.normal-gate }}
+      CONTENT_GATE: ${{ needs.content-pdf-fixtures.outputs.content-gate }}
+      PDF_GATE: ${{ needs.content-pdf-fixtures.outputs.pdf-gate }}
+      FIXTURE_GATE: ${{ needs.lesson-quality-fixture.outputs.fixture-gate }}
+      FIXTURE_ARTIFACT: ${{ needs.lesson-quality-fixture.outputs.fixture-artifact }}
+      QUALITY_GATE: ${{ needs.lesson-quality-candidate.outputs.quality-gate }}
+      QUALITY_ARTIFACT: ${{ needs.lesson-quality-candidate.outputs.quality-artifact }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          package-manager-cache: false
       - name: Verify required CI lanes
-        run: |
-          set -euo pipefail
-          case "$REGRESSION_RESULT:$CANDIDATE_RESULT:$REGRESSION_SCOPE:$CANDIDATE_SCOPE" in
-            success:success:full:full|success:success:docs:docs) ;;
-            *)
-              echo 'Website CI requires two successful lanes with the same verified scope.' >&2
-              exit 1
-              ;;
-          esac
+        run: node scripts/docs/ci-lanes.mjs
       - name: Normal built-site smoke
-        if: env.REGRESSION_SCOPE == 'full'
+        if: env.CI_SCOPE == 'full'
         run: test "$NORMAL_SMOKE" = success
       - name: Exact candidate lesson quality gates
-        if: env.REGRESSION_SCOPE == 'full'
-        run: test "$CANDIDATE_GATE:$CANDIDATE_ARTIFACT" = success:success
+        if: env.CI_SCOPE == 'full'
+        run: test "$QUALITY_GATE:$QUALITY_ARTIFACT" = success:success
       - name: Full Website CI evidence
-        if: env.REGRESSION_SCOPE == 'full'
-        run: |
-          set -euo pipefail
-          test "$FIXTURE_GATE:$FIXTURE_ARTIFACT" = success:success
-          echo 'Full Website CI completed' >> "$GITHUB_STEP_SUMMARY"
+        if: env.CI_SCOPE == 'full'
+        run: echo 'Full Website CI completed' >> "$GITHUB_STEP_SUMMARY"
       - name: Docs-only CI evidence
-        if: env.REGRESSION_SCOPE == 'docs'
-        run: |
-          set -euo pipefail
-          test "$NORMAL_SMOKE:$FIXTURE_GATE:$FIXTURE_ARTIFACT:$CANDIDATE_GATE:$CANDIDATE_ARTIFACT" = skipped:skipped:skipped:skipped:skipped
-          echo 'Docs tests and guard completed; product CI not run' >> "$GITHUB_STEP_SUMMARY"
+        if: env.CI_SCOPE == 'docs'
+        run: echo 'Docs tests and guard completed; product CI not run' >> "$GITHUB_STEP_SUMMARY"
