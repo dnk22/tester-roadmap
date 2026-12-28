@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="450" viewBox="0 0 624 450" role="img" aria-labelledby="diagram-title">
+<title id="diagram-title">Phiên máy chủ và cookie trình duyệt</title>
+<style>
+svg{font-family:Arial,'Liberation Sans',sans-serif;color-scheme:light dark;--base:#f8fafc;--panel:#e4eefc;--paper:#fff;--line:#536982;--guide:#8394ae;--ink:#172c46;--direct:#14548a;--green:#146051;--access:#e3f4ee;--amber:#744514;--refresh:#f9eedb}
+@media screen and (prefers-color-scheme:dark){svg{--base:#141e2c;--panel:#253952;--paper:#1c2a3b;--line:#a4b4cb;--guide:#627794;--ink:#f0f5ff;--direct:#a3cffa;--green:#b2ead8;--access:#223e39;--amber:#ffdb9e;--refresh:#423421}}
+text{font-size:15px;fill:var(--ink)}
+.role,.label,.section{font-weight:700}
+.role,.label{font-size:16px}
+.section{font-size:15px}
+.sub{font-size:14px}
+.ink{fill:var(--ink)}
+.direct{fill:var(--direct)}
+.good,.access{fill:var(--green)}
+.other,.refresh{fill:var(--amber)}
+.rail{stroke:var(--guide);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+.branch,.arrow{stroke:var(--line);stroke-width:1.8;fill:none}
+.arrow.blue{stroke:var(--direct)}
+.arrow.green{stroke:var(--green)}
+.arrow.amber{stroke:var(--amber)}
+.head{fill:var(--line)}
+.head.blue{fill:var(--direct)}
+.head.green{fill:var(--green)}
+.head.amber{fill:var(--amber)}
+</style>
+<rect x="1" y="1" width="622" height="448" rx="14" fill="var(--base)" stroke="var(--line)"/>
+<rect x="33" y="13" width="158" height="33" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+<rect x="433" y="13" width="158" height="33" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+<text x="112" y="35" text-anchor="middle" class="role">Trình duyệt</text>
+<text x="512" y="35" text-anchor="middle" class="role">Máy chủ</text>
+<path d="M112 47 V207 M512 47 V230" class="rail"/>
+<rect x="342" y="58" width="256" height="59" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="470" y="81" text-anchor="middle" class="label"><tspan x="470" y="81">Tạo phiên sau khi</tspan><tspan x="470" y="99">xác thực thành công</tspan></text>
+<rect x="191" y="121" width="242" height="24" rx="3" fill="var(--base)" stroke="var(--base)"/>
+<text x="312" y="137" text-anchor="middle" class="direct label">Đặt cookie mang mã phiên</text>
+<path d="M512 149 H121" class="arrow blue"/>
+<path d="M112 149 l9 -5 v10 Z" class="head blue"/>
+<rect x="112" y="170" width="400" height="52" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="312" y="191" text-anchor="middle" class="direct label">Mở lịch và gửi cookie</text>
+<text x="312" y="211" text-anchor="middle">Nếu đúng quy tắc về nơi nhận, đường dẫn và thời hạn</text>
+<path d="M112 231 H503" class="arrow blue"/>
+<path d="M512 231 l-9 -5 v10 Z" class="head blue"/>
+<path d="M512 232 V250 H312" class="branch"/>
+<rect x="203" y="251" width="218" height="57" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+<text x="312" y="273" text-anchor="middle">Máy chủ tìm phiên</text>
+<text x="312" y="296" text-anchor="middle" class="label">Phiên còn hiệu lực?</text>
+<path d="M312 308 V330 H168 M312 330 H456" class="branch"/>
+<path d="M168 330 V335" class="branch"/>
+<path d="M168 343 l-5 -8 h10 Z" class="head"/>
+<path d="M456 330 V335" class="branch"/>
+<path d="M456 343 l-5 -8 h10 Z" class="head"/>
+<rect x="33" y="343" width="270" height="72" rx="9" fill="var(--access)" stroke="var(--line)"/>
+<rect x="321" y="343" width="270" height="72" rx="9" fill="var(--refresh)" stroke="var(--line)"/>
+<text x="168" y="369" text-anchor="middle" class="good label">Có</text>
+<text x="168" y="393" text-anchor="middle">Máy chủ xét quyền xem lịch</text>
+<text x="456" y="369" text-anchor="middle" class="other label">Không</text>
+<text x="456" y="393" text-anchor="middle">Máy chủ không chấp nhận phiên</text>
+<text x="312" y="437" text-anchor="middle" class="sub">Nếu phiên không hợp lệ, ứng dụng có thể hiện màn hình đăng nhập.</text>
+</svg>

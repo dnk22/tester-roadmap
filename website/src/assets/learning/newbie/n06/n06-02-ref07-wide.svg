@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="452" viewBox="0 0 624 452" role="img" aria-labelledby="diagram-title" lang="vi" xml:lang="vi">
+<title id="diagram-title">Công ty xác thực; Lịch và Chi phí tự quyết định truy cập</title>
+<style>svg{font-family:Arial,'Liberation Sans',sans-serif;color-scheme:light dark;--base:#f8fafc;--paper:#fff;--neutral:#e5eefb;--ink:#182a43;--line:#546984;--positive:#e3f4ec;--positive-ink:#145846;--stop:#faecde;--stop-ink:#713d12}
+@media screen and (prefers-color-scheme:dark){svg{--base:#141e2c;--paper:#1e2c3e;--neutral:#263b55;--ink:#f0f5ff;--line:#a8bad0;--positive:#203e36;--positive-ink:#b4eed9;--stop:#423123;--stop-ink:#ffdaaa}}
+text{font-size:16px;fill:var(--ink)}
+.em{font-weight:700}.major{font-size:17px;font-weight:700}
+.positive-ink{fill:var(--positive-ink)}.stop-ink{fill:var(--stop-ink)}
+.rail{fill:none;stroke:var(--line);stroke-width:1.65}
+.head{fill:var(--line)}</style>
+<rect x="1" y="1" width="622" height="450" rx="15" fill="var(--base)" stroke="var(--line)"/>
+<rect x="199" y="14" width="226" height="59" rx="9" fill="var(--neutral)" stroke="var(--line)"/>
+<text x="312" y="38" text-anchor="middle" class="major">Nhà cung cấp định danh</text>
+<text x="312" y="59" text-anchor="middle">Công ty</text>
+<path class="rail" stroke-dasharray="4 3" d="M312 73 V84 H159 V103 M312 84 H465 V103"/>
+<rect x="16" y="103" width="286" height="35" rx="9" fill="var(--neutral)" stroke="var(--line)"/>
+<text x="159" y="125.5" text-anchor="middle" class="major">A mở Lịch</text>
+<path class="rail" d="M159 138 V153"/>
+<path class="head" d="M155 148 H163 L159 153 Z"/>
+<rect x="322" y="103" width="286" height="35" rx="9" fill="var(--neutral)" stroke="var(--line)"/>
+<text x="465" y="125.5" text-anchor="middle" class="major">A mở Chi phí</text>
+<path class="rail" d="M465 138 V153"/>
+<path class="head" d="M461 148 H469 L465 153 Z"/>
+<rect x="16" y="155" width="286" height="86" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="159" y="203" text-anchor="middle" class="major">Công ty xác thực A</text>
+<rect x="322" y="155" width="286" height="86" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="465" y="182" text-anchor="middle" class="major">Dùng lại phiên Công ty</text>
+<text x="465" y="203" text-anchor="middle">nếu còn hợp lệ và</text>
+<text x="465" y="224" text-anchor="middle">chính sách cho phép</text>
+<path class="rail" d="M159 241 V256"/>
+<path class="head" d="M155 251 H163 L159 256 Z"/>
+<rect x="16" y="258" width="286" height="80" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="159" y="282" text-anchor="middle" class="major">Lịch tin cậy kết quả</text>
+<text x="159" y="303" text-anchor="middle">Tìm tài khoản; xét quyền</text>
+<text x="159" y="324" text-anchor="middle">Có thể mở phiên Lịch riêng</text>
+<path class="rail" d="M465 241 V256"/>
+<path class="head" d="M461 251 H469 L465 256 Z"/>
+<rect x="322" y="258" width="286" height="80" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="465" y="282" text-anchor="middle" class="major">Chi phí tin cậy kết quả</text>
+<text x="465" y="303" text-anchor="middle">Tìm tài khoản; xét điều kiện</text>
+<text x="465" y="324" text-anchor="middle">vào và quyền</text>
+<path class="rail" d="M465 338 V347 H399 M465 347 H543"/>
+<path class="rail" d="M399 347 V356"/>
+<path class="head" d="M395 351 H403 L399 356 Z"/>
+<path class="rail" d="M543 347 V356"/>
+<path class="head" d="M539 351 H547 L543 356 Z"/>
+<rect x="322" y="358" width="154" height="60" rx="9" fill="var(--stop)" stroke="var(--line)"/>
+<text x="399" y="382.5" text-anchor="middle" class="stop-ink">Nếu bị vô hiệu hóa:</text>
+<text x="399" y="403.5" text-anchor="middle" class="stop-ink">có thể bị từ chối</text>
+<rect x="484" y="358" width="124" height="78" rx="9" fill="var(--positive)" stroke="var(--line)"/>
+<text x="546" y="381" text-anchor="middle" class="positive-ink">Nếu được vào:</text>
+<text x="546" y="402" text-anchor="middle" class="positive-ink">có thể mở phiên</text>
+<text x="546" y="423" text-anchor="middle" class="positive-ink">Chi phí riêng</text>
+</svg>

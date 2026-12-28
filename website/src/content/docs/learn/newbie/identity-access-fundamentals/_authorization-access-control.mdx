@@ -39,6 +39,7 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -50,52 +51,319 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## “Ai đang vào?” và “Được làm gì?”
 
-**Xác thực (authentication)** kiểm tra bằng chứng gắn với chủ thể, chẳng hạn bằng chứng cho thấy người dùng kiểm soát phương thức liên kết với tài khoản. **Kiểm tra phiên** xác định phiên hoặc trạng thái xác thực hiện tại còn hiệu lực hay không. **Phân quyền (authorization)** trả lời câu hỏi khác: chủ thể đó có được thực hiện **hành động này** trên **đối tượng này** trong điều kiện hiện tại không? Để đọc một quy tắc, gọi đủ **chủ thể + thao tác + tài nguyên + điều kiện**. Điều kiện có thể là cùng chi nhánh hoặc đơn ở trạng thái được xét duyệt. Đầu ra là cho phép hay từ chối theo chính sách, không phải tên màn hình. Chẳng hạn “A được đọc D17”, “A được sửa D17” và “A được đọc D21” là ba quyết định có thể khác nhau.
+Bạn đăng nhập vào cổng đơn hàng và mở được đơn của mình. Điều đó chưa nói lên bạn có được xem đơn của người khác hay duyệt đơn hay không. Để biết vì sao, bạn hãy tách ba câu hỏi mà ứng dụng cần trả lời.
 
-**Quyền (permission)** là khả năng thực hiện một hành động theo chính sách. **Vai trò (role)** là cách nhóm quyền theo nhiệm vụ để gán cho tài khoản. Trong **RBAC** (kiểm soát truy cập theo vai trò), vai trò được dùng để quyết định quyền; ứng dụng còn có thể giới hạn theo dữ liệu, ví dụ theo chủ sở hữu hoặc chi nhánh. Tên vai trò không phải tên quyền. Hai người cùng vai trò “Khách hàng” có cùng nhóm thao tác, nhưng không có nghĩa họ được xem cùng tập bản ghi.
+- **Authentication** (kiểm tra bằng chứng xác thực) giúp ứng dụng xác định tài khoản đang được dùng có đúng với bằng chứng người dùng đưa ra hay không.
+- **Kiểm tra phiên** cho biết phiên từ lần xác thực ấy còn hiệu lực hay không.
+- **Authorization** (xét quyền làm một thao tác trên tài nguyên) cho biết tài khoản có được làm việc này trên đúng đơn này trong điều kiện hiện tại hay không.
+
+Thử đọc một quyết định trên cổng đơn giả lập. Đừng chỉ nhìn tên vai trò; hãy đọc cả bốn phần của yêu cầu:
+
+- **Ai?** C, nhân viên phụ trách Chi nhánh Bắc.
+- **Làm gì?** Duyệt đơn.
+- **Đơn nào?** D17, thuộc Chi nhánh Bắc.
+- **Trong điều kiện nào?** Phiên của C còn hợp lệ và đơn đáp ứng các điều kiện nghiệp vụ để duyệt, chẳng hạn trạng thái đơn nếu có quy định.
+
+Theo quy định trong ví dụ, C được phép duyệt D17 nếu đủ các điều kiện trên. “Được phép duyệt” không có nghĩa C đã bấm nút hoặc đơn đã được duyệt. Quyền xem, sửa và duyệt là ba quyết định khác nhau.
 
 ## Đọc quyền theo hai trục
 
-Cổng đơn giả lập có D17 của khách A ở Chi nhánh Bắc và D21 của khách B ở Chi nhánh Nam. Nhân viên C phụ trách Bắc. Quy tắc thực hành chỉ áp dụng dữ liệu giả dưới đây.
+Một **Permission** (quyền làm một thao tác cụ thể) có thể cho phép xem hoặc duyệt đơn. Một **Role** (nhóm quyền theo nhiệm vụ) giúp hệ thống gán các quyền đó cho người đảm nhiệm công việc. Với **RBAC** (Role-Based Access Control, kiểm soát truy cập theo vai trò), hệ thống dùng vai trò để xét quyền. Hệ thống còn có thể giới hạn đơn nào được truy cập, chẳng hạn theo chủ sở hữu hoặc chi nhánh. Vì thế, hai khách hàng cùng vai trò không mặc nhiên xem được cùng các đơn.
 
-| Tài khoản            | Xem D17 Bắc | Xem D21 Nam | Duyệt D17 Bắc | Duyệt D21 Nam |
-| -------------------- | ----------- | ----------- | ------------- | ------------- |
-| A · Khách sở hữu D17 | Có          | Không       | Không         | Không         |
-| B · Khách sở hữu D21 | Không       | Có          | Không         | Không         |
-| C · Nhân viên Bắc    | Có          | Không       | Có            | Không         |
+Trong ví dụ, **A** là khách sở hữu đơn **D17** ở Bắc; **B** là khách sở hữu đơn **D21** ở Nam; **C** là nhân viên phụ trách Bắc. Hai bảng giả định cả ba có phiên hợp lệ và các điều kiện nghiệp vụ khác để duyệt đều đã đạt.
 
-Đây là **ma trận quyền theo tài khoản**, giả sử đã có phiên hợp lệ và các điều kiện nghiệp vụ khác để duyệt đều đang thỏa. Khi đặc tả còn yêu cầu trạng thái của đơn, quyền theo vai trò và phạm vi mới chỉ là một phần quyết định; không suy ra duyệt được bất kỳ lúc nào.
+**Quyền xem**
 
-Đối chiếu **quyền theo chức năng** bằng cùng một đơn trong phạm vi để xem ai được duyệt. Đối chiếu **quyền theo dữ liệu** bằng cùng thao tác xem và so hai đơn hoặc hai tài khoản theo mẫu. Đổi tài khoản, hành động và đơn cùng lúc sẽ khó giải thích hơn. Nếu màn hình yêu cầu trạng thái đơn cụ thể trước khi duyệt, phải giữ trạng thái đó giống nhau trong ca so sánh.
+| Tài khoản | D17   | D21   |
+| --------- | ----- | ----- |
+| A         | Có    | Không |
+| B         | Không | Có    |
+| C         | Có    | Không |
+
+**Quyền duyệt**
+
+| Tài khoản | D17   | D21   |
+| --------- | ----- | ----- |
+| A         | Không | Không |
+| B         | Không | Không |
+| C         | Có    | Không |
+
+Cùng xem D17, A được phép còn B thì không vì D17 thuộc A. Giữ nguyên D17 và các điều kiện của đơn, bạn có thể so A với C để thấy quyền duyệt khác nhau theo nhiệm vụ. Cũng có thể giữ nguyên C và thao tác xem, rồi so D17 với D21 để thấy giới hạn theo chi nhánh. Mỗi lần đổi một phần, bạn sẽ dễ giải thích vì sao hai kết quả khác nhau.
 
 ## Nút có thể biến mất; quyết định vẫn ở máy chủ
 
-Giao diện ẩn hoặc vô hiệu nút giúp người dùng hiểu điều họ được làm. Nó không thay thế việc máy chủ quyết định cho từng yêu cầu. Ví dụ nếu C không thấy nút duyệt D21, tester mới quan sát được cách trình bày quyền; chưa có bằng chứng về kết quả kiểm soát dữ liệu của dịch vụ. Ngược lại, thấy nút nhưng dịch vụ từ chối có thể là sai lệch giao diện nếu thiết kế yêu cầu ẩn. Với phần nhập môn này, chỉ dùng **phản hồi hoặc tình huống thử đã cấp** để đối chiếu, không tìm URL của người khác, sửa mã, gửi lại yêu cầu hay thử trên hệ thống thật.
+Nếu nút duyệt không hiện, bạn chỉ biết giao diện không đưa ra lựa chọn đó. Máy chủ vẫn phải xét quyền khi nhận một yêu cầu. Ngược lại, nhìn thấy nút không chứng minh thao tác duyệt đã diễn ra hoặc đã được chấp nhận.
 
-Theo HTTP, **401** cho biết yêu cầu thiếu thông tin xác thực hợp lệ cho tài nguyên, chẳng hạn phiên hết hạn. **403** cho biết máy chủ hiểu yêu cầu nhưng từ chối thực hiện; trong ví dụ này có thể vì không đủ quyền. Máy chủ có thể dùng **404** để không tiết lộ sự tồn tại của tài nguyên bị từ chối. **404 một mình không chứng minh đơn bị xóa hay không tồn tại.** Giao diện web còn có thể điều hướng về trang đăng nhập. Ghi hành vi và đối chiếu hợp đồng HTTP/UI của đúng ứng dụng, không biến các ví dụ thành quy tắc bắt buộc mọi endpoint.
+Khi đọc kết quả từ máy chủ, bạn cần tách tình trạng xác thực khỏi quyền trên đơn cụ thể:
 
-## Thực hành: khoanh đúng sai lệch trước khi bàn giao
+- **401:** Yêu cầu không có thông tin xác thực hợp lệ cho tài nguyên đó. Chẳng hạn, phiên của người dùng có thể đã hết hạn.
+- **403:** Máy chủ hiểu yêu cầu nhưng từ chối thực hiện. Trong cổng giả lập này, đó là kết quả quy định khi tài khoản có phiên hợp lệ nhưng đọc đơn ngoài phạm vi.
+- **404:** Máy chủ có thể dùng mã này để không tiết lộ sự tồn tại của tài nguyên mà người dùng không được xem. Chỉ nhìn mã 404 không thể kết luận đơn đã bị xóa hay không tồn tại.
 
-**Dữ liệu cấp sẵn**, không gửi yêu cầu. Hợp đồng của cổng giả lập: thiếu phiên trả 401; tài khoản đã đăng nhập mà xem đơn ngoài phạm vi nhận 403 và **không có chi tiết đơn**. Trang chỉ nên hiện nút duyệt cho nhân viên được phép. Bảng dưới là các dấu vết giả lập đã lọc thông tin.
+Giao diện web có thể đưa bạn về trang đăng nhập tùy thiết kế. Vì vậy, hãy đọc cả phản hồi của máy chủ lẫn điều giao diện hiển thị. Chẳng hạn, ở mốc 10:00 dưới đây, A thấy mặt hàng trong đơn của mình nhưng không thấy nút duyệt. Bạn có bằng chứng A đã xem được D17 và nút duyệt không hiện; bạn chưa có kết quả của thao tác duyệt.
 
-| Mốc   | Tài khoản và thao tác                                          | Kết quả quan sát                                                          |
-| ----- | -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 10:00 | A có phiên, xem D17 của mình.                                  | 200; thấy dòng tên mặt hàng giả lập. Không hiện nút duyệt.                |
-| 10:02 | B có phiên, xem D21 của mình.                                  | 200; thấy đúng mặt hàng. Không hiện nút duyệt.                            |
-| 10:03 | B có phiên, luồng mẫu được cấp để đối chiếu D17 ngoài phạm vi. | 200; thấy cả dòng mặt hàng của D17.                                       |
-| 10:06 | Không có phiên, mở vùng chi tiết của bài tập.                  | 401; không trả chi tiết.                                                  |
-| 10:09 | C có phiên, xem D17 thuộc Bắc.                                 | 200; hiện nút duyệt. Không thực hiện thao tác duyệt trong tình huống này. |
+<span
+  id="thực-hành-khoanh-đúng-sai-lệch-trước-khi-bàn-giao"
+  aria-hidden="true"
+/>
 
-Trước khi xem đáp án, viết ba dòng: (1) hàng không khớp và quy tắc bị vi phạm, (2) đối chiếu kỳ vọng với thực tế, (3) điều chưa thể kết luận. Tự đối chiếu bằng ví dụ:
+## Tìm kết quả không đúng yêu cầu trước khi bàn giao
 
-> Lúc 10:03, B vẫn có phiên và được xem D21, nhưng không có quyền đọc D17 của A. Kỳ vọng 403 và không có chi tiết; kết quả 200 và có chi tiết mặt hàng D17. Sai lệch nằm ở kết quả truy cập dữ liệu quan sát được; mẫu không cho biết lớp hay quy tắc nội bộ nào gây ra.
+Bạn chỉ cần đọc các dòng quan sát giả lập đã cấp, không gửi yêu cầu mới.
 
-Dòng 10:09 chỉ cho thấy nút duyệt hợp kỳ vọng ở UI, không chứng minh thao tác duyệt đã thành công hay đã kiểm tra quyền trên mọi đơn. Một báo cáo hữu ích tách các phép thử đã thực hiện khỏi những bước chưa thực hiện. Khi chuyển bằng chứng cho đồng đội, chỉ giữ vai trò, alias, bản ghi giả lập, yêu cầu, thời điểm, kết quả và trạng thái. Không đưa thông tin đăng nhập hay dữ liệu cá nhân vào bài.
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n06-access-control-inspector",
+    engineKey: "artifact-inspector",
+    engineVersion: 1,
+    config: {
+      title: "Đối chiếu quy định với quan sát",
+      steps: [
+        {
+          id: "access-evidence",
+          mode: "inspect",
+          context:
+            "Nếu dùng phần tự đối chiếu, các mục ‘Tự đối chiếu cặp đoạn’ được đánh số theo mục đích: cặp 1, đọc ngoài phạm vi khi đã có phiên hợp lệ; cặp 2, đọc khi không có phiên hợp lệ; cặp 3, điều có thể kết luận từ nút duyệt của nhân viên. Hãy chọn quy định và dòng quan sát, rồi tự dự đoán kết quả trước khi mở mục phù hợp.",
+          prompt:
+            "Chọn một quy định và một dòng quan sát để kiểm tra kết quả có đúng yêu cầu không. Trước khi đối chiếu, đọc cả mã trả về và phần chi tiết đơn.",
+          columns: [
+            {
+              id: "rules",
+              label: "Quy định của cổng",
+              clauses: [
+                {
+                  id: "c-auth",
+                  label: "Thiếu phiên",
+                  text: "Nếu không có phiên hợp lệ, cổng trả 401 và không trả chi tiết đơn.",
+                  regions: [
+                    {
+                      id: "rule-auth",
+                      label: "Chọn quy định thiếu phiên",
+                      excerpts: [
+                        "không có phiên hợp lệ",
+                        "401 và không trả chi tiết đơn",
+                      ],
+                      feedback:
+                        "Xem người dùng có phiên hợp lệ hay không trước khi đối chiếu phạm vi của đơn.",
+                    },
+                  ],
+                },
+                {
+                  id: "c-scope",
+                  label: "Ngoài phạm vi",
+                  text: "Nếu có phiên hợp lệ nhưng đọc đơn ngoài phạm vi, cổng trả 403 và không trả chi tiết đơn.",
+                  regions: [
+                    {
+                      id: "rule-scope",
+                      label: "Chọn quy định đọc ngoài phạm vi",
+                      excerpts: [
+                        "có phiên hợp lệ nhưng đọc đơn ngoài phạm vi",
+                        "403 và không trả chi tiết đơn",
+                      ],
+                      feedback:
+                        "Với lần đọc ngoài phạm vi, bạn cần đối chiếu cả mã trả về lẫn việc cổng có trả chi tiết đơn hay không.",
+                    },
+                  ],
+                },
+                {
+                  id: "c-button",
+                  label: "Nút duyệt",
+                  text: "Giao diện chỉ hiện nút duyệt cho nhân viên có quyền.",
+                  regions: [
+                    {
+                      id: "rule-button",
+                      label: "Chọn quy định về nút duyệt",
+                      excerpts: ["chỉ hiện nút duyệt cho nhân viên có quyền"],
+                      feedback:
+                        "Quy định nói về nút có hiện hay không, không nói thao tác duyệt đã được thực hiện hay chưa.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "observations",
+              label: "Các dòng quan sát",
+              clauses: [
+                {
+                  id: "c-1000",
+                  label: "10:00",
+                  text: "A có phiên, xem D17 của mình. Mã 200, có tên mặt hàng giả lập và không hiện nút duyệt.",
+                  regions: [
+                    {
+                      id: "trace-1000",
+                      label: "Chọn dòng 10:00",
+                      excerpts: [
+                        "A có phiên, xem D17 của mình",
+                        "không hiện nút duyệt",
+                      ],
+                      feedback:
+                        "A đã xem được đơn của mình. Việc nút không hiện không phải là kết quả của một lần duyệt đơn.",
+                    },
+                  ],
+                },
+                {
+                  id: "c-1002",
+                  label: "10:02",
+                  text: "B có phiên, xem D21 của mình. Mã 200, thấy đúng mặt hàng và không hiện nút duyệt.",
+                  regions: [
+                    {
+                      id: "trace-1002",
+                      label: "Chọn dòng 10:02",
+                      excerpts: [
+                        "B có phiên, xem D21 của mình",
+                        "không hiện nút duyệt",
+                      ],
+                      feedback:
+                        "D21 thuộc phạm vi của B. Kết quả lần đọc này không cho biết B có thể xem D17 hay không.",
+                    },
+                  ],
+                },
+                {
+                  id: "c-1003",
+                  label: "10:03",
+                  text: "B có phiên, đọc D17 trong dòng quan sát đã cấp. Đơn không thuộc phạm vi của B. Mã 200, có chi tiết mặt hàng D17.",
+                  regions: [
+                    {
+                      id: "trace-1003",
+                      label: "Chọn dòng 10:03",
+                      excerpts: ["B có phiên", "200, có chi tiết mặt hàng D17"],
+                      feedback:
+                        "D17 thuộc A. Hãy chọn quy định dành cho tài khoản có phiên nhưng đọc đơn ngoài phạm vi, rồi so cả mã lẫn chi tiết.",
+                    },
+                  ],
+                },
+                {
+                  id: "c-1006",
+                  label: "10:06",
+                  text: "Không có phiên khi mở vùng chi tiết. Mã 401, không trả chi tiết đơn.",
+                  regions: [
+                    {
+                      id: "trace-1006",
+                      label: "Chọn dòng 10:06",
+                      excerpts: [
+                        "Không có phiên",
+                        "401, không trả chi tiết đơn",
+                      ],
+                      feedback:
+                        "Đối chiếu với quy định thiếu phiên, không phải quy định đã có phiên nhưng đọc ngoài phạm vi.",
+                    },
+                  ],
+                },
+                {
+                  id: "c-1009",
+                  label: "10:09",
+                  text: "C có phiên, xem D17 thuộc Bắc. Mã 200, hiện nút duyệt. C không thực hiện thao tác duyệt trong tình huống này.",
+                  regions: [
+                    {
+                      id: "trace-1009",
+                      label: "Chọn dòng 10:09",
+                      excerpts: [
+                        "hiện nút duyệt",
+                        "không thực hiện thao tác duyệt",
+                      ],
+                      feedback:
+                        "C mới xem D17 và thấy nút. Chưa có kết quả duyệt trong dòng quan sát này.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          pairs: [
+            {
+              selections: ["rule-scope", "trace-1003"],
+              label: "Đọc ngoài phạm vi khi đã có phiên",
+              feedback:
+                "Cả mã lẫn phần chi tiết đều khác yêu cầu. Các dòng đã cấp không cho biết nguyên nhân nội bộ.",
+              comparison: {
+                label: "Đọc ngoài phạm vi khi đã có phiên",
+                condition:
+                  "B có phiên hợp lệ nhưng D17 thuộc A, ngoài phạm vi của B.",
+                branches: [
+                  {
+                    label: "Theo quy định",
+                    outcome: "403, không trả chi tiết đơn",
+                  },
+                  {
+                    label: "Quan sát 10:03",
+                    outcome: "200, có chi tiết mặt hàng D17",
+                  },
+                ],
+              },
+            },
+            {
+              selections: ["rule-auth", "trace-1006"],
+              label: "Đọc khi không có phiên hợp lệ",
+              feedback:
+                "Kết quả phù hợp với quy định cho trường hợp không có phiên hợp lệ. Đây không phải trường hợp có phiên nhưng đọc ngoài phạm vi.",
+              comparison: {
+                label: "Đọc khi không có phiên hợp lệ",
+                condition: "Lần mở vùng chi tiết không có phiên.",
+                branches: [
+                  {
+                    label: "Theo quy định",
+                    outcome: "401, không trả chi tiết đơn",
+                  },
+                  {
+                    label: "Quan sát 10:06",
+                    outcome: "401, không trả chi tiết đơn",
+                  },
+                ],
+              },
+            },
+            {
+              selections: ["rule-button", "trace-1009"],
+              label: "Điều có thể kết luận từ nút duyệt",
+              feedback:
+                "Mã 200 thuộc lần xem đơn. Nút hiện trên giao diện, nhưng C không thực hiện thao tác duyệt nên chưa có kết quả cho thao tác đó.",
+              comparison: {
+                label: "Điều có thể kết luận từ nút duyệt",
+                condition:
+                  "C có phiên, xem D17 thuộc Bắc, nhưng không thực hiện thao tác duyệt.",
+                branches: [
+                  {
+                    label: "Đã thấy",
+                    outcome: "Nút duyệt hiện khi C xem D17 thuộc Bắc",
+                  },
+                  {
+                    label: "Chưa quan sát",
+                    outcome: "Kết quả duyệt đơn",
+                  },
+                ],
+              },
+            },
+          ],
+          unrelatedFeedback:
+            "Có những cặp giúp bạn đối chiếu một phần yêu cầu dù không thuộc ba mục tự đối chiếu ở trên. Chẳng hạn, ghép quy định về nút duyệt với một dòng ghi khách hàng không thấy nút là cách kiểm tra hiển thị hợp lý, nhưng chưa chứng minh máy chủ kiểm tra quyền duyệt. Với việc đọc đơn, hãy ghép quy định và dòng quan sát có cùng điều kiện về phiên, thao tác và phạm vi, rồi so mã trả về và phần chi tiết.",
+        },
+      ],
+    },
+  }}
+/>
+
+Dựa vào các dòng trên, bạn hãy viết một ghi chú để đồng đội kiểm tra tiếp. Viết ba dòng, mỗi dòng trả lời một ý:
+
+1. Mốc nào không đúng yêu cầu và quy định nào được dùng để đối chiếu?
+2. Mã và phần chi tiết phải như thế nào? Quan sát thực tế là gì?
+3. Từ bằng chứng này, điều gì vẫn chưa thể kết luận?
+
+<details>
+  <summary>Xem ghi chú mẫu</summary>
+
+1. **10:03:** B có phiên hợp lệ nhưng D17 thuộc A, ngoài phạm vi B. Theo quy định, tài khoản có phiên không được đọc đơn ngoài phạm vi.
+2. **Kỳ vọng:** 403, không có chi tiết đơn. **Thực tế:** 200, có chi tiết mặt hàng D17.
+3. **Chưa biết nguyên nhân:** Các dòng quan sát không cho biết phần nào của hệ thống hay quy tắc nội bộ nào dẫn đến kết quả này.
+
+</details>
+
+Khi bàn giao, bạn có thể giữ tên gọi quy ước của tài khoản, vai trò, mã đơn giả lập, thời điểm, quy định, điều kiện của lần đọc và kết quả. Không cần ghi thông tin đăng nhập hay dữ liệu cá nhân. Ghi rõ điều đã quan sát để đồng đội không nhầm thao tác còn bỏ ngỏ với một thao tác đã được kiểm tra.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Từng đăng nhập thành công không chứng minh phiên vẫn hợp lệ hay tài khoản được phép xem một đơn cụ thể.
-- Đối chiếu tách quyền thao tác và phạm vi dữ liệu; ẩn nút không thay thế quyết định ở máy chủ.
-- Ghi kỳ vọng, thực tế và điều chưa kết luận; không suy nguyên nhân chỉ từ mã HTTP.
+- Phiên còn hiệu lực không đồng nghĩa tài khoản có quyền trên mọi đơn. Quyết định còn tùy thao tác, đơn và điều kiện.
+- Giao diện cho thấy nút có hiện hay không; quyền thực hiện thao tác vẫn do máy chủ xét.
+- Một ghi chú hữu ích nêu rõ kết quả đáng lẽ xảy ra, điều đã quan sát và điều vẫn chưa biết.
 
 </LearningBlock>
