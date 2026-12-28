@@ -39,11 +39,16 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import cameraServiceNarrow from "../../../../../assets/learning/newbie/n01/n01-01-camera-service-narrow.svg?url&no-inline";
+import cameraServiceWide from "../../../../../assets/learning/newbie/n01/n01-01-camera-service-wide.svg?url&no-inline";
+import captureForkNarrow from "../../../../../assets/learning/newbie/n01/n01-01-capture-fork-narrow.svg?url&no-inline";
+import captureForkWide from "../../../../../assets/learning/newbie/n01/n01-01-capture-fork-wide.svg?url&no-inline";
 import Definition from "../../../../../features/learning/content/Definition.astro";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
 import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
 import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
-import Figure from "../../../../../features/learning/content/Figure.astro";
 import {
   Monitor,
   Laptop,
@@ -51,18 +56,11 @@ import {
   Camera,
   Settings,
   AppWindow,
-  Cpu,
-  ArrowLeftRight,
-  Pointer,
-  Eye,
-  HardDrive,
-  Search,
-  MessageCircleQuestionMark,
 } from "@lucide/astro";
 
 <LearningCallout variant="scenario" icon={Camera} locale="vi">
 
-Bạn chạm nút chụp ảnh trên điện thoại. Cảm biến nhận ánh sáng, hệ thống xử lý tín hiệu, ứng dụng hiện ảnh xem trước và có thể lưu ảnh để mở lại. Một thao tác quen thuộc giúp ta nhìn ra vai trò khác nhau của các thành phần trong máy tính.
+Bạn chạm nút chụp trên điện thoại và thấy ảnh xem trước hiện lên. Nhưng bộ phận nào vừa nhận ánh sáng, và thành phần nào quyết định cách hiển thị ảnh? Nếu mở thư viện mà không thấy ảnh mới, bạn nên ghi nhận điều gì?
 
 </LearningCallout>
 
@@ -77,149 +75,107 @@ Bạn chạm nút chụp ảnh trên điện thoại. Cảm biến nhận ánh s
 
 ## 1. Máy tính là gì?
 
-<Definition term="Computer" gloss="máy tính" locale="vi">
+<Definition term="Computer" gloss="thiết bị thực hiện chỉ dẫn để xử lý dữ liệu" locale="vi">
 
-Thiết bị hoặc hệ thống thực hiện chỉ dẫn của chương trình để tiếp nhận, xử lý dữ liệu, tạo kết quả và lưu dữ liệu khi cần.
+Máy tính nhận dữ liệu, thực hiện chỉ dẫn của chương trình để tạo kết quả và giữ lại dữ liệu khi cần.
 
 </Definition>
 
 <ConceptGrid>
-  <ConceptCard
-    variant="illustrated"
-    icon={Monitor}
-    title="Máy tính để bàn"
-    gloss="Desktop"
-    glossLang="en"
-  >
+  <ConceptCard variant="illustrated" icon={Monitor} title="Desktop" gloss="máy tính để bàn" glossLang="vi">
 
-Máy để tại một vị trí, chẳng hạn máy bạn dùng để mở và chỉnh sửa ảnh.
+Thường đặt ở một chỗ, chẳng hạn máy bạn dùng để mở và chỉnh sửa ảnh.
 
   </ConceptCard>
-  <ConceptCard
-    variant="illustrated"
-    icon={Laptop}
-    title="Máy tính xách tay"
-    gloss="Laptop"
-    glossLang="en"
-  >
+  <ConceptCard variant="illustrated" icon={Laptop} title="Laptop" gloss="máy tính xách tay" glossLang="vi">
 
-Máy có thể mang theo; màn hình và bàn phím thường tích hợp trong cùng thiết bị.
+Có thể mang theo; màn hình và bàn phím thường nằm trong cùng thiết bị.
 
   </ConceptCard>
-  <ConceptCard
-    variant="illustrated"
-    icon={Smartphone}
-    title="Điện thoại thông minh"
-    gloss="Smartphone"
-    glossLang="en"
-  >
+  <ConceptCard variant="illustrated" icon={Smartphone} title="Smartphone" gloss="điện thoại thông minh" glossLang="vi">
 
 Máy tính cầm tay có thể chạy ứng dụng, xử lý tín hiệu camera và lưu ảnh.
 
   </ConceptCard>
 </ConceptGrid>
 
-Dù hình thức và mục đích khác nhau, cả ba đều dùng phần cứng và phần mềm để xử lý thông tin. Không phải mọi máy tính đều có màn hình, cũng không phải mọi kết quả đều được lưu.
+Cả ba đều dùng phần cứng và phần mềm để xử lý thông tin. Không phải máy tính nào cũng có màn hình, và không phải kết quả nào cũng cần được lưu.
 
 ## 2. Hardware: phần cứng
 
-<Definition term="Hardware" gloss="phần cứng" locale="vi">
+<Definition term="Hardware" gloss="các bộ phận vật lý của máy" locale="vi">
 
-Các bộ phận vật lý tham gia tiếp nhận, xử lý, lưu trữ hoặc xuất dữ liệu.
+Mỗi bộ phận có thể tham gia tiếp nhận, xử lý, giữ lại hoặc đưa dữ liệu ra ngoài.
 
 </Definition>
 
-<div class="lc-table-scroll" role="region" aria-label="Nhóm vai trò phần cứng" tabIndex="0">
+<div class="lc-table-scroll" role="region" aria-label="Vai trò và ví dụ phần cứng" tabIndex="0">
 
-| Nhóm theo vai trò | Thiết bị làm gì?                       | Ví dụ                               |
-| ----------------- | -------------------------------------- | ----------------------------------- |
-| Đầu vào           | Tiếp nhận thông tin hoặc thao tác      | Bàn phím, chuột, camera, microphone |
-| Xử lý             | Thực hiện chỉ dẫn và phép tính         | CPU, GPU                            |
-| Bộ nhớ làm việc   | Giữ tạm dữ liệu và chỉ dẫn đang dùng   | RAM                                 |
-| Lưu trữ           | Giữ tệp và chương trình để sử dụng lại | SSD, HDD                            |
-| Đầu ra            | Cung cấp kết quả ra bên ngoài          | Màn hình, loa, máy in               |
+| Vai trò         | Bộ phận làm gì?                        | Ví dụ                                                                   |
+| --------------- | -------------------------------------- | ----------------------------------------------------------------------- |
+| Đầu vào         | Nhận thông tin hoặc thao tác           | Bàn phím, chuột, camera, microphone                                     |
+| Xử lý           | Thực hiện chỉ dẫn hoặc phép tính       | CPU (bộ xử lý thực thi chỉ dẫn), GPU (bộ xử lý hỗ trợ công việc đồ họa) |
+| Bộ nhớ làm việc | Giữ tạm dữ liệu và chỉ dẫn đang dùng   | RAM (bộ nhớ làm việc)                                                   |
+| Lưu trữ         | Giữ tệp và chương trình để mở lại      | Ổ SSD hoặc HDD                                                          |
+| Đầu ra          | Đưa kết quả ra để người dùng nhận được | Màn hình, loa, máy in                                                   |
 
 </div>
 
-<LearningCallout variant="example" locale="vi">
-
-Màn hình cảm ứng **nhận** thao tác chạm nút chụp và **hiện** ảnh xem trước. Cùng một thiết bị có thể vừa là đầu vào vừa là đầu ra. Phân nhóm theo vai trò đang quan sát, không gắn nhãn cố định cho mọi trường hợp.
-
-</LearningCallout>
-
-Bài 2 sẽ đi sâu hơn vào CPU, RAM và lưu trữ.
+Màn hình cảm ứng **nhận** ngón tay chạm nút chụp và **hiện** ảnh xem trước. Cùng một bộ phận vừa làm đầu vào, vừa làm đầu ra. Hãy phân loại theo việc bộ phận đang làm, không theo một nhãn cố định. Bài 2 giải thích thêm về CPU, RAM và ổ lưu trữ.
 
 ## 3. Software: phần mềm
 
-<Definition term="Software" gloss="phần mềm" locale="vi">
+<Definition term="Software" gloss="chương trình và chỉ dẫn giúp máy làm việc" locale="vi">
 
-Các chương trình, chỉ dẫn và thành phần liên quan giúp hệ thống thực hiện công việc. Phần cứng có khả năng thực thi; phần mềm cung cấp logic và chỉ dẫn.
+Phần mềm cung cấp logic và chỉ dẫn. Phần cứng thực hiện những chỉ dẫn đó.
 
 </Definition>
 
 <ConceptGrid>
-  <ConceptCard
-    variant="compact"
-    icon={Settings}
-    title="Phần mềm hệ thống"
-    gloss="System software"
-    glossLang="en"
-    example="Hệ điều hành: Windows, macOS, Android, iOS."
-  >
+  <ConceptCard variant="compact" icon={Settings} title="System Software" gloss="phần mềm hỗ trợ hoạt động của máy" glossLang="vi" example="Windows, macOS, Android, iOS.">
 
-Quản lý và hỗ trợ hoạt động của hệ thống.
+Các ví dụ này đều là hệ điều hành. **Operating System (OS)** là phần mềm quản lý tài nguyên và cung cấp dịch vụ cho ứng dụng.
 
   </ConceptCard>
-  <ConceptCard
-    variant="compact"
-    icon={AppWindow}
-    title="Phần mềm ứng dụng"
-    gloss="Application software"
-    glossLang="en"
-    example="Ví dụ: Chrome, Word, Camera và Zalo."
-  >
+  <ConceptCard variant="compact" icon={AppWindow} title="Application Software" gloss="phần mềm giúp người dùng làm một việc cụ thể" glossLang="vi" example="Chrome, Word, Camera, Zalo.">
 
-Giúp người dùng làm việc cụ thể.
+Camera giúp bạn chụp ảnh; Word giúp bạn soạn văn bản.
 
   </ConceptCard>
 </ConceptGrid>
 
-Hai nhóm trên là cách làm quen, không phải toàn bộ cách phân loại. Chẳng hạn, còn có công cụ lập trình và phần mềm nhúng.
+Đây là hai nhóm dễ nhận ra, không phải toàn bộ cách phân loại. Chẳng hạn, còn có công cụ lập trình và phần mềm nhúng.
 
-<Figure caption="Mô hình khái niệm của một điện thoại thông thường; không phải mọi hệ thống đều có cùng kiến trúc.">
-  <div
-    class="lc-flow"
-    role="img"
-    aria-label="Ứng dụng Camera trao đổi hai chiều với dịch vụ hệ điều hành. Dịch vụ này trao đổi hai chiều với phần cứng."
-  >
-    <div>
-      <Camera aria-hidden="true" />
-      Ứng dụng Camera
-    </div>
-    <ArrowLeftRight aria-hidden="true" />
-    <div>
-      <Settings aria-hidden="true" />
-      Dịch vụ hệ điều hành
-    </div>
-    <ArrowLeftRight aria-hidden="true" />
-    <div>
-      <Cpu aria-hidden="true" />
-      Phần cứng: cảm biến, bộ xử lý và bộ nhớ
-    </div>
-  </div>
+Khi bạn chụp trên một điện thoại thông thường, ứng dụng Camera gửi yêu cầu qua dịch vụ hệ điều hành. Hệ thống phối hợp quyền truy cập với camera, bộ xử lý và bộ nhớ. Kết quả trở về ứng dụng để hiện lên màn hình hoặc lưu lại. Bài 3 đi sâu hơn vào phần việc của hệ điều hành.
+
+<Figure caption="Ví dụ trên điện thoại thông thường: ứng dụng nhờ hệ điều hành phối hợp quyền và phần cứng. Đây không phải sơ đồ bên trong mọi thiết bị.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={cameraServiceNarrow}
+      width={288}
+      height={320}
+    />
+    <img
+      src={cameraServiceWide}
+      width={624}
+      height={182}
+      alt="Ứng dụng Camera gửi yêu cầu chụp qua dịch vụ hệ điều hành. Hệ thống phối hợp quyền, cảm biến, bộ xử lý và bộ nhớ rồi trả kết quả để ứng dụng hiển thị hoặc lưu."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
 </Figure>
-
-Khi chụp, ứng dụng gửi yêu cầu qua dịch vụ hệ điều hành. Hệ thống phối hợp quyền truy cập, camera, bộ xử lý và bộ nhớ. Kết quả trả về để ứng dụng hiển thị hoặc lưu. Bài 3 sẽ giải thích sâu hơn vai trò của hệ điều hành.
 
 ## 4. Data: dữ liệu
 
-<Definition term="Data" gloss="dữ liệu" locale="vi">
+<Definition term="Data" gloss="thông tin ở dạng máy tính xử lý được" locale="vi">
 
-Thông tin được biểu diễn dưới dạng máy tính có thể tiếp nhận, xử lý, truyền hoặc lưu. Ví dụ: chữ, số, hình ảnh, âm thanh, video hay dữ liệu có cấu trúc.
+Chữ, số, ảnh, âm thanh, video và dữ liệu có cấu trúc đều là những ví dụ. Máy tính có thể nhận, xử lý, truyền hoặc lưu dữ liệu.
 
 </Definition>
 
-<div class="lc-table-scroll" role="region" aria-label="So sánh phần cứng, phần mềm và dữ liệu" tabIndex="0">
+<div class="lc-table-scroll" role="region" aria-label="Phần cứng, phần mềm và dữ liệu trong bốn tình huống" tabIndex="0">
 
 | Phần cứng     | Phần mềm        | Dữ liệu            |
 | ------------- | --------------- | ------------------ |
@@ -230,113 +186,118 @@ Thông tin được biểu diễn dưới dạng máy tính có thể tiếp nh�
 
 </div>
 
-Hãy phân biệt theo vai trò trong tình huống. Bản thân chương trình cũng có thể được lưu dưới dạng dữ liệu. Khi mô tả lỗi, nói rõ bạn đang đề cập đến camera vật lý, ứng dụng Camera hay tệp ảnh.
+Bản thân chương trình cũng có thể được lưu dưới dạng dữ liệu. Khi nói “camera có vấn đề”, hãy gọi đúng thứ bạn đang đề cập: chiếc camera vật lý, ứng dụng Camera hay tệp ảnh.
 
 ## 5. Máy tính xử lý thông tin như thế nào?
 
-<ConceptGrid>
-  <ConceptCard
-    variant="compact"
-    icon={Pointer}
-    title="Đầu vào"
-    gloss="Input"
-    glossLang="en"
-  >
+Trong ví dụ chụp ảnh, **Input** (đầu vào máy nhận) là thao tác chạm và ánh sáng cảm biến thu được. Ở phần **Processing** (xử lý dữ liệu theo chỉ dẫn), hệ thống chuyển tín hiệu thành ảnh, có thể chỉnh độ sáng hoặc màu.
 
-Tiếp nhận thao tác hoặc dữ liệu: bạn chạm nút chụp, cảm biến nhận ánh sáng.
+Ảnh sau xử lý có thể đi tới hai kết quả khác nhau. **Output** (đầu ra người dùng nhận được) ở đây là ảnh xem trước trên màn hình. **Storage** (nơi giữ dữ liệu đã ghi) có thể chứa một tệp ảnh để mở lại, nếu thao tác lưu thành công.
 
-  </ConceptCard>
-  <ConceptCard
-    variant="compact"
-    icon={Cpu}
-    title="Xử lý"
-    gloss="Processing"
-    glossLang="en"
-  >
+<Figure caption="Ảnh xem trước và tệp có thể mở lại là hai kết quả khác nhau. Các thao tác có thể lặp lại hoặc diễn ra chồng lấn.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={captureForkNarrow}
+      width={288}
+      height={291}
+    />
+    <img
+      src={captureForkWide}
+      width={624}
+      height={207}
+      alt="Thao tác chạm và ánh sáng được đưa vào phần xử lý. Ảnh đã xử lý có thể hiện trên màn hình; nếu lưu thành công, ảnh còn được ghi thành tệp để mở lại."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Thực hiện chỉ dẫn để chuyển tín hiệu thành ảnh và có thể điều chỉnh độ sáng hoặc màu.
-
-  </ConceptCard>
-  <ConceptCard
-    variant="compact"
-    icon={Eye}
-    title="Đầu ra"
-    gloss="Output"
-    glossLang="en"
-  >
-
-Cung cấp kết quả, chẳng hạn ứng dụng hiện ảnh xem trước.
-
-  </ConceptCard>
-  <ConceptCard
-    variant="compact"
-    icon={HardDrive}
-    title="Lưu trữ"
-    gloss="Storage"
-    glossLang="en"
-  >
-
-Giữ dữ liệu để sử dụng lại: hệ thống ghi ảnh thành tệp có thể mở lại nếu lưu thành công.
-
-  </ConceptCard>
-</ConceptGrid>
-
-Các vai trò có thể chồng lấn, lặp lại hoặc diễn ra theo thứ tự khác. Không phải thao tác nào cũng tạo tệp.
+Đây là các vai trò, không phải bốn bước buộc phải nối đuôi nhau. Có thao tác lặp lại, thực hiện chồng lấn hoặc đi theo thứ tự khác.
 
 <LearningCallout variant="mistake" locale="vi" misconception="Thấy ảnh xem trước nghĩa là ảnh đã được lưu.">
 
-Rời màn hình chụp rồi thử mở ảnh mẫu từ nơi lưu theo yêu cầu. Mở được chỉ xác nhận bạn đọc lại được ảnh ở lần thử đó. Nếu thất bại, riêng hiện tượng này chưa xác định được nguyên nhân.
+Thấy bản xem trước không có nghĩa là đã có tệp. Kiểm tra riêng xem tính năng lưu và mở lại có đạt yêu cầu không. Mở lại được chỉ cho biết tệp đọc được ở lượt thử đó, không xác nhận dữ liệu sẽ còn mãi. Nếu không mở lại được, bằng chứng này cũng chưa chỉ ra bộ phận nào gây lỗi.
 
 </LearningCallout>
 
 ## 6. Góc nhìn Tester: quan sát trước khi kết luận
 
-<LearningCallout variant="tester" locale="vi">
+Bạn chụp một ảnh mẫu. Ứng dụng hiện ảnh xem trước, nhưng khi bạn rời màn hình chụp và mở lại thư viện, không thấy ảnh mới. “Camera bị hỏng” là một chẩn đoán chưa có đủ bằng chứng. “Ứng dụng hiện ảnh xem trước, nhưng mở lại thư viện không thấy ảnh mới” mới là điều quan sát được.
 
-<ConceptGrid>
-  <ConceptCard
-    variant="compact"
-    icon={MessageCircleQuestionMark}
-    title="Kết luận chưa đủ bằng chứng"
-  >
+<div class="lc-table-scroll" role="region" aria-label="Thông tin cần ghi trong lượt chụp ảnh mẫu" tabIndex="0">
 
-“Camera bị hỏng.”
-
-  </ConceptCard>
-  <ConceptCard
-    variant="compact"
-    icon={Search}
-    title="Ghi nhận có thể kiểm chứng"
-  >
-
-“Sau khi chụp, ứng dụng hiển thị ảnh xem trước nhưng khi mở lại thư viện không thấy ảnh mới.”
-
-  </ConceptCard>
-</ConceptGrid>
-
-</LearningCallout>
-
-<div class="lc-table-scroll" role="region" aria-label="Thông tin ghi nhận khi kiểm thử" tabIndex="0">
-
-| Cần ghi                            | Ví dụ                                                                 |
-| ---------------------------------- | --------------------------------------------------------------------- |
-| Môi trường                         | Thiết bị, phiên bản hệ điều hành và ứng dụng                          |
-| Thao tác                           | Mở Camera, chụp ảnh mẫu, mở lại thư viện                              |
-| Kết quả thực tế (Actual Result)    | Không tìm thấy ảnh vừa chụp                                           |
-| Kết quả mong đợi (Expected Result) | Ảnh xuất hiện trong thư viện nếu yêu cầu quy định như vậy             |
-| Bằng chứng                         | Ảnh hoặc video thao tác với dữ liệu mẫu không chứa thông tin riêng tư |
+| Cần ghi                                        | Ví dụ                                                                  |
+| ---------------------------------------------- | ---------------------------------------------------------------------- |
+| Môi trường                                     | Thiết bị, phiên bản hệ điều hành, bản ứng dụng Camera đang cài         |
+| Thao tác                                       | Mở Camera, chụp ảnh mẫu, rời màn hình chụp và mở lại thư viện          |
+| Actual Result (điều quan sát được)             | Có ảnh xem trước; khi mở lại thư viện không tìm thấy ảnh mới           |
+| Expected Result (điều cần xảy ra theo yêu cầu) | Tìm và mở lại được ảnh ở thư viện, nếu đó là nơi lưu theo yêu cầu      |
+| Bằng chứng                                     | Ảnh hoặc video thao tác với dữ liệu mẫu, không chứa thông tin riêng tư |
 
 </div>
 
-Đây là thói quen ghi nhận, chưa phải một Bug Report hoàn chỉnh. Nếu bạn nghi ngờ một nguyên nhân, ghi rõ đó là giả thuyết và cho biết còn thiếu bằng chứng nào.
+Chọn cách ghi nhận, rồi xem giải thích. Bài này chỉ dùng tình huống mẫu, không mở Camera hay thư viện của bạn.
+
+<InteractiveBlock
+  definition={{
+    id: "n01-camera-observation",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Ghi gì khi không thấy ảnh mới?",
+      steps: [
+        {
+          id: "observe-preview",
+          context:
+            "Bạn chụp ảnh mẫu, thấy ảnh xem trước, rồi mở lại thư viện nhưng không thấy ảnh mới. Bạn chưa biết tính năng lưu đã làm gì ở lượt thử này.",
+          records: [
+            {
+              label: "Màn hình Camera",
+              text: "Có ảnh xem trước",
+            },
+            {
+              label: "Khi mở lại thư viện",
+              text: "Chưa tìm thấy ảnh mới",
+            },
+          ],
+          prompt: "Bạn sẽ ghi nhận gì và kiểm tra gì tiếp?",
+          options: [
+            {
+              id: "camera-broken",
+              label: "Kết luận camera vật lý bị hỏng.",
+              feedback:
+                "Bạn đã thấy bản xem trước, nhưng chưa có phép thử nào xác định camera vật lý bị hỏng. Ghi lại cả hai kết quả, rồi đối chiếu việc lưu và mở lại với nơi lưu theo yêu cầu.",
+            },
+            {
+              id: "save-certain",
+              label: "Ghi là ảnh chắc chắn đã lưu vì đã hiện trên màn hình.",
+              feedback:
+                "Hiển thị một ảnh không đồng nghĩa với ghi một tệp. Sau khi rời màn hình chụp, thử tìm và mở lại ảnh mẫu đúng nơi yêu cầu để kiểm tra riêng phần lưu.",
+            },
+            {
+              id: "record-separately",
+              label:
+                "Ghi cả hai điều quan sát được và kiểm tra riêng việc lưu, mở lại.",
+              feedback:
+                "Bạn đã tách được điều thấy trên màn hình khỏi điều cần kiểm tra ở thư viện. Chỉ kỳ vọng ảnh xuất hiện tại thư viện nếu đó là nơi lưu được yêu cầu; mở lại được xác nhận khả năng đọc tệp ở lượt này.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+  locale="vi"
+/>
+
+Thử đổi sang ghi âm: microphone nhận âm, ứng dụng ghi âm xử lý dữ liệu, bản ghi là dữ liệu. Nghe được âm phát lại trong ứng dụng chưa đủ để xác nhận đã có tệp ghi âm ở nơi cần lưu.
+
+Đây mới là phần ghi nhận, chưa phải **Bug Report** (báo cáo lỗi) hoàn chỉnh. Nếu nêu nguyên nhân bạn đang nghi ngờ, ghi đó là giả thuyết và nói rõ còn thiếu bằng chứng nào.
 
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nho">
 
-- Máy tính thực hiện chỉ dẫn để xử lý dữ liệu.
-- Phần cứng, phần mềm và dữ liệu có vai trò khác nhau.
-- Hệ điều hành không đồng nghĩa với ứng dụng đang mở.
-- Đầu vào, xử lý, đầu ra và lưu trữ không phải trình tự bắt buộc.
-- Kiểm tra riêng kết quả hiển thị và khả năng mở lại dữ liệu đã lưu.
-- Thu thập quan sát và bằng chứng trước khi kết luận nguyên nhân.
+- Mỗi thành phần — thiết bị, hệ điều hành, ứng dụng và dữ liệu — đảm nhận một vai trò riêng, nên hãy gọi đúng tên phần bạn đang xét.
+- Phân biệt nhận đầu vào, biến đổi dữ liệu, hiện kết quả và ghi tệp; không mặc định mọi thao tác phải có đủ cả bốn.
+- Nên ghi tách riêng kết quả hiển thị trên màn hình và việc tệp có mở đọc lại được không, rồi đối chiếu từng mục với yêu cầu.
 
 </LearningBlock>

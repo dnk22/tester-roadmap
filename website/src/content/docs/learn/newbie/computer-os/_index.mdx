@@ -12,27 +12,21 @@ difficulty: "beginner"
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
-import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
-import {
-  Image,
-  Pointer,
-  AppWindow,
-  Settings,
-  Cpu,
-  ArrowRight,
-  ArrowLeftRight,
-} from "@lucide/astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
+import roleMapNarrow from "../../../../../assets/learning/newbie/n01/n01-00-role-map-narrow.svg?url&no-inline";
+import roleMapWide from "../../../../../assets/learning/newbie/n01/n01-00-role-map-wide.svg?url&no-inline";
+import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+import { Image } from "@lucide/astro";
 
 <LearningCallout variant="scenario" locale="vi" icon={Image}>
 
-Hai người mở cùng một tệp ảnh trên hai thiết bị. Một người thấy ảnh ngay, người kia phải đợi vài giây. Phần cứng, hệ điều hành, ứng dụng hay tệp ảnh có liên quan không? Hiểu cách các thành phần phối hợp giúp bạn đặt câu hỏi đúng trước khi kết luận.
+Hai người mở cùng một tệp ảnh mẫu trên hai thiết bị: một người thấy ảnh ngay, người kia phải đợi vài giây. Kết quả rõ ràng khác nhau, nhưng bạn chưa biết nên kiểm tra thiết bị, hệ điều hành, ứng dụng hay chính tệp ảnh trước.
 
 </LearningCallout>
 
 ## Vì sao Tester cần biết?
 
-Kiểm thử không chỉ là thao tác rồi so sánh kết quả. Thiết bị, phiên bản hệ điều hành và ứng dụng tạo nên môi trường của lần thử. Biết một số chỉ số tài nguyên nói lên điều gì giúp bạn ghi nhận đúng bằng chứng, để người khác có thể tái hiện thay vì phải đoán.
+Khi biết các thành phần làm gì, bạn sẽ dễ tìm đúng thông tin để đồng đội thử lại. Chẳng hạn, phiên bản hệ điều hành và phiên bản ứng dụng xem ảnh là hai thông tin khác nhau. Ghi một thông tin không thay cho thông tin kia.
 
 <LearningBlock kind="objectives" locale="vi" id="muc-tieu-chuong">
 
@@ -47,36 +41,38 @@ Kiểm thử không chỉ là thao tác rồi so sánh kết quả. Thiết bị
 
 ## Bản đồ kiến thức
 
-<Figure caption="Mô hình giản lược cho hệ thống có hệ điều hành. Khi kiểm thử, ghi thao tác và bằng chứng ở môi trường cụ thể để người khác tái hiện.">
-  <div
-    class="lc-flow"
-    role="img"
-    aria-label="Thao tác người dùng gửi tới ứng dụng. Ứng dụng trao đổi hai chiều với dịch vụ hệ điều hành; dịch vụ hệ điều hành trao đổi hai chiều với phần cứng."
-  >
-    <div>
-      <Pointer aria-hidden="true" />
-      Thao tác người dùng
-    </div>
-    <ArrowRight aria-hidden="true" />
-    <div>
-      <AppWindow aria-hidden="true" />
-      Ứng dụng (chương trình, tiến trình)
-    </div>
-    <ArrowLeftRight aria-hidden="true" />
-    <div>
-      <Settings aria-hidden="true" />
-      Dịch vụ hệ điều hành (tài nguyên, tệp, quyền)
-    </div>
-    <ArrowLeftRight aria-hidden="true" />
-    <div>
-      <Cpu aria-hidden="true" />
-      Phần cứng (CPU, RAM, lưu trữ)
-    </div>
-  </div>
+Khi bạn chọn mở ảnh, ứng dụng xem ảnh nhận thao tác. Ứng dụng có thể nhờ **Operating System** (OS, hệ điều hành quản lý tài nguyên và cung cấp dịch vụ) đọc tệp và đưa ảnh lên màn hình. Hệ điều hành phối hợp với phần cứng để thực hiện yêu cầu. Đây là cách minh họa trong ví dụ mở ảnh; các thiết bị khác nhau có thể phối hợp hơi khác.
+
+<Figure caption="Ví dụ mở ảnh: ứng dụng và hệ điều hành trao đổi yêu cầu, dữ liệu hoặc kết quả. Bản đồ không chỉ ra vì sao hai lần mở có tốc độ khác nhau.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={roleMapNarrow}
+      width={288}
+      height={452}
+    />
+    <img
+      src={roleMapWide}
+      width={624}
+      height={217}
+      alt="Thao tác mở ảnh gửi đến ứng dụng. Ứng dụng nhờ hệ điều hành đọc tệp và hiển thị; hệ điều hành phối hợp với phần cứng. Dữ liệu hoặc kết quả được trả về cho hệ điều hành và ứng dụng."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
 </Figure>
 
-Phần mềm cung cấp chỉ dẫn. Phần cứng thực hiện xử lý vật lý. Hệ điều hành điều phối để ứng dụng sử dụng tài nguyên, tệp và các quyền phù hợp. Đây là bản đồ để phân biệt vai trò, không phải sơ đồ đầy đủ của mọi thiết bị.
+Bắt đầu ở bài 1 để gọi đúng thiết bị, ứng dụng và dữ liệu. Khi muốn biết phần cứng làm việc thế nào, bài 2 tách ba vai trò: **CPU** (bộ xử lý thực thi chỉ dẫn), **RAM** (bộ nhớ làm việc giữ tạm dữ liệu đang dùng) và **Storage** (nơi giữ tệp đã ghi).
+
+Bài 3 chỉ ra việc nào do hệ điều hành làm và việc nào do ứng dụng quyết định. Từ đó, bạn có thể hỏi ứng dụng đang mở tệp nào (bài 4), vì sao đóng cửa sổ mà một **Process** (lần chạy do hệ điều hành quản lý) vẫn có thể còn hoạt động (bài 5), và ai được làm gì với tài nguyên nào trong môi trường đang thử (bài 6).
 
 ## Một cách quan sát xuyên suốt
 
-Ghi **thao tác → môi trường → kết quả thực tế → kết quả mong đợi**. Ví dụ: cùng một tệp mẫu, thiết bị nào mở chậm, trong ứng dụng và phiên bản nào, mất khoảng bao lâu? Nếu nghi một thành phần có liên quan, ghi đó là giả thuyết và nêu thông tin còn thiếu. Không cần cài công cụ hay thay đổi cấu hình hệ thống để học chương này.
+Với hai lượt mở ảnh, hãy ghi những thông tin sau trước khi giải thích chênh lệch:
+
+1. **Thao tác và dữ liệu mẫu:** mở cùng tệp ảnh nào, bằng thao tác gì?
+2. **Môi trường:** thiết bị nào, phiên bản hệ điều hành nào và bản ứng dụng nào đang cài? Bạn có thể xem phiên bản hệ điều hành trong phần Thông tin thiết bị, và phiên bản ứng dụng ở mục Giới thiệu hoặc Thông tin ứng dụng.
+3. **Kết quả:** ghi **Actual Result** (điều thực sự quan sát được), chẳng hạn thời gian từ lúc mở đến lúc ảnh hiện. Ghi riêng **Expected Result** (điều cần xảy ra theo yêu cầu). Nếu chưa rõ thời gian cho phép, bạn nên ghi con số thực tế thay vì dùng cụm “mở ngay” làm yêu cầu.
+4. **Bằng chứng:** ghi thời điểm hoặc giữ ảnh, video thao tác với dữ liệu mẫu nếu cần. Nếu nghi một nguyên nhân, nói rõ đó là giả thuyết và nêu điều còn cần kiểm tra.
+
+Bạn không cần cài công cụ hay đổi thiết lập hệ thống để học chương này.

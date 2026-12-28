@@ -10,27 +10,27 @@ version: 1
 
 ## Phần việc của hệ điều hành và ứng dụng
 
-**Hệ điều hành (OS)** là phần mềm quản lý tài nguyên và cung cấp dịch vụ dùng chung cho ứng dụng. Windows, macOS và Ubuntu là những ví dụ trên máy tính; Android và iOS trên điện thoại.
+**Operating System (OS)** (hệ điều hành quản lý tài nguyên và cung cấp dịch vụ dùng chung) có các ví dụ như Windows, macOS, Ubuntu (một bản phân phối Linux), Android và iOS.
 
-- Khi bạn chọn một tệp thẻ từ bằng bộ chọn tài liệu của Android, hệ thống cho ứng dụng truy cập tệp đã chọn. Ứng dụng đọc từng từ và nghĩa để tạo thẻ. Thao tác này không cần cấp quyền đọc mọi tệp.
-- Nhạc vẫn có thể phát khi nhập thẻ vì hệ điều hành phân chia thời gian xử lý của CPU và quản lý bộ nhớ làm việc (RAM) cho các tiến trình. **Tiến trình** là một chương trình đang chạy. Một ứng dụng có thể dùng nhiều tiến trình.
+Khi bạn chọn tệp **Đồ ăn** bằng bộ chọn tài liệu của Android, hệ điều hành cho ứng dụng truy cập tệp đã chọn, không phải mọi tệp trên máy. Ứng dụng thẻ từ đọc 20 dòng, đưa từ và nghĩa lên hai mặt của từng thẻ. Ứng dụng thư dùng cùng tệp để đính kèm. Việc đọc được tệp không đảm bảo nội dung có dạng ứng dụng cần; thiếu cột nghĩa khác với chưa đọc được tệp.
+
+Nhạc vẫn có thể phát khi nhập thẻ: hệ điều hành phân chia thời gian **CPU** (bộ xử lý thực thi chỉ dẫn) và quản lý **RAM** (bộ nhớ giữ dữ liệu đang dùng) cho các **Process** (tiến trình, tức các lần chạy do hệ điều hành quản lý). Một ứng dụng có thể dùng nhiều tiến trình. Hai ứng dụng cùng chạy không nhất thiết chia đôi CPU hay dùng RAM bằng nhau.
 
 ## Nhập xong nhưng không thấy thông báo
 
-Ứng dụng hiện “Đã thêm 20 thẻ”. Trước khi nhập lại, hãy kiểm tra riêng hai kết quả:
+Ứng dụng báo “Đã thêm 20 thẻ”. Mở bộ thẻ ban đầu trống và đối chiếu đủ 20 từ khác nhau cùng nghĩa với tệp mẫu. Sau đó xem riêng mục của lần nhập trong khu vực thông báo. Nếu thẻ đã đúng, nhập lại có thể tạo thẻ trùng.
 
-1. **Nội dung:** mở đúng bộ thẻ ban đầu trống. Đối chiếu đủ 20 từ và nghĩa với tệp mẫu. Nhập lại ngay có thể tạo thẻ trùng.
-2. **Thông báo hệ thống:** tìm mục của lần nhập này trong khu vực thông báo. Kiểm tra cả quyền thông báo của ứng dụng lẫn kênh “Nhập dữ liệu”. Kênh là một loại thông báo có thể bị tắt riêng dù ứng dụng đã được cấp quyền.
+**Notification Permission** (quyền gửi thông báo của cả ứng dụng) khác với **Notification Channel** (kênh gom từng loại thông báo để bật hoặc tắt riêng). Khi có hai kênh độc lập, “Nhắc ôn bài” có thể bật còn “Nhập dữ liệu” tắt. Quyền và kênh là thiết lập, không chứng minh ứng dụng đã gửi yêu cầu.
 
-Trên Android 13 trở lên, ứng dụng cài mới nhắm tới Android 13 trở lên mặc định chưa được phép gửi thông báo thông thường. Khi nâng cấp hoặc khôi phục, ứng dụng đủ điều kiện có thể đã được cấp quyền. Quyền bật chưa chứng minh ứng dụng đã gửi yêu cầu.
+Trong ví dụ Android giả lập, mục báo nhập xong được kỳ vọng khi ứng dụng đã gửi yêu cầu, quyền của ứng dụng được cho phép, kênh Nhập dữ liệu đang bật và các điều kiện cần khác đều thỏa. Nếu thiếu một hoặc nhiều điều kiện trong ba điều trên, không kỳ vọng có mục; 20 thẻ đúng không đổi. Không thấy mục trên máy thật chưa cho biết điều kiện nào chưa thỏa.
+
+Với bản cài mới trên Android 13 trở lên, nếu ứng dụng cũng chọn Android 13 trở lên làm phiên bản mục tiêu, mặc định ứng dụng chưa được quyền gửi thông báo thông thường. Khi nâng cấp hệ điều hành hoặc khôi phục từ bản sao lưu, ứng dụng đủ điều kiện có thể được cấp quyền sẵn, không phải lúc nào cũng vậy. Trên Windows 11, việc không thấy biểu ngữ chưa cho biết trung tâm thông báo có mục hay không; hai cách hiện có thiết lập riêng.
 
 ## Kiểm tra khả năng tương thích
 
-Cài được ứng dụng chưa đủ để biết tính năng hoạt động đúng. Ghi riêng **thiết bị, phiên bản hệ điều hành, phiên bản ứng dụng đang cài** và thiết lập liên quan.
+**Compatibility** (khả năng ứng dụng hoạt động đúng trong môi trường cần hỗ trợ) không chỉ là cài được. Ghi riêng thiết bị, phiên bản hệ điều hành, phiên bản ứng dụng đang cài và thiết lập liên quan. Bản trên cửa hàng có thể mới hơn bản đang dùng.
 
-Ví dụ: máy A, Android 14, ứng dụng thẻ từ 2.4, tiếng Việt, cỡ hiển thị mặc định. Mở cùng một thẻ, chỉ đổi cỡ chữ hệ thống. Nút hiện đủ “Xem giải thích” ở cỡ mặc định, chỉ còn “Xem giải” ở cỡ lớn. Nếu cả hai mức đều phải hiện đủ nhãn, lượt cỡ lớn không đạt.
-
-**Ghi nhớ:** mô tả bước làm, kết quả thực tế và điều kiện khác nhau. Nhãn bị cắt chưa cho biết lỗi nằm ở ứng dụng hay hệ điều hành.
+Ví dụ: máy A, Android 14, ứng dụng thẻ từ 2.4, tiếng Việt, cỡ hiển thị mặc định. Vào **Đồ ăn → Luyện tập**, mở cùng một thẻ rồi chỉ đổi cỡ chữ hệ thống. Cỡ mặc định hiện đủ “Xem giải thích”, cỡ lớn chỉ còn “Xem giải”. Nếu yêu cầu là thấy trọn nhãn ở cả hai mức, lượt cỡ lớn không đạt. Ghi đường đến nút và phần chữ quan sát được ở mỗi lượt; nhãn bị cắt chưa chỉ ra lỗi nằm ở ứng dụng hay hệ điều hành.
 
 ## Tài liệu tham khảo
 

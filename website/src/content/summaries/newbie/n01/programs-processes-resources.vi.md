@@ -8,30 +8,37 @@ locale: vi
 version: 1
 ---
 
-## Đóng cửa sổ, điều gì còn chạy?
+## Chương trình, tiến trình và cửa sổ
 
-- **Chương trình (program)** là tập hợp chỉ dẫn máy tính thực hiện. Máy có thể đã cài chương trình nhưng chưa chạy nó.
-- **Tiến trình (process)** là một lần thực thi chương trình do hệ điều hành quản lý. CPU xử lý chỉ dẫn, RAM giữ dữ liệu đang dùng. Khi tiến trình kết thúc, hệ điều hành thu hồi tài nguyên riêng của nó. Chương trình vẫn còn trên máy.
-- **Cửa sổ (window)** là phần giao diện bạn thấy. Một ứng dụng có thể dùng nhiều tiến trình. Đếm cửa sổ không cho biết số tiến trình.
-- **Tiến trình nền (background process)** có thể làm việc mà không hiện cửa sổ. Khi chờ, nó có thể giữ dữ liệu trong RAM nhưng dùng rất ít CPU.
+**Program (chương trình chứa chỉ dẫn cho máy)** có thể đã cài mà chưa chạy. **Process (tiến trình, một lần thực thi chương trình do hệ điều hành quản lý)** dùng tài nguyên như **CPU (Central Processing Unit, bộ xử lý thực thi chỉ dẫn)** và **RAM (Random Access Memory, bộ nhớ làm việc giữ tạm dữ liệu đang dùng)**. Khi một tiến trình kết thúc, hệ điều hành thu hồi tài nguyên riêng của nó; tiến trình khác có thể vẫn chạy và chương trình đã cài vẫn còn.
 
-Sau khi đóng cửa sổ, xem danh sách tiến trình hiện tại sau lần cập nhật tiếp theo. Kiểm tra cả bộ lọc: danh sách chỉ hiện cửa sổ có thể bỏ sót tiến trình nền. Mục lịch sử chỉ cho biết hoạt động đã qua.
+**Window (cửa sổ, phần giao diện nhìn thấy)** không cho biết có bao nhiêu tiến trình. Một ứng dụng có thể dùng nhiều tiến trình; bấm biểu tượng lần nữa không nhất thiết tạo tiến trình mới. Một **Background process (tiến trình nền không cần hiện cửa sổ)** có thể giữ dữ liệu trong RAM dù dùng ít CPU. Trên Mac, đóng cửa sổ cuối không đồng nghĩa thoát ứng dụng.
 
-## Ba dấu hiệu cần phân biệt
+Dùng Task Manager (Windows), Activity Monitor (Mac) hoặc System Monitor (GNOME) để **quan sát**, không buộc dừng. So sánh danh sách tiến trình đang chạy trước và sau khi đóng cửa sổ. Chờ công cụ cập nhật; bảo đảm bộ lọc hiện cả tiến trình nền. Lịch sử chỉ nói về lúc trước. Tên còn hiện trong danh sách hiện tại không chứng minh đó là chính tiến trình ban đầu.
 
-Ví dụ: sau khi bấm Tìm, bạn vẫn phải mở được Mục lục trong lúc chờ.
+## Ba lượt thử, ba điều cần ghi
 
-- **Chờ kết quả:** Mục lục mở ngay, kết quả tìm kiếm hiện sau 11 giây. So với yêu cầu thời gian của ứng dụng để biết có chậm quá mức không.
-- **Dấu hiệu treo (hang):** bấm Mục lục, không thấy phản hồi trong 12 giây rồi bảng mới mở. Đây là thời gian chờ bảng mở, không phải thời gian tìm kiếm. Một nút bị khóa theo thiết kế không chứng minh ứng dụng treo.
-- **Dấu hiệu ứng dụng gặp sự cố (crash):** cửa sổ biến mất và hệ điều hành báo ứng dụng đã thoát bất ngờ. Ghi nguyên văn thông báo và thao tác trước đó. Nếu chỉ mất cửa sổ, chưa đủ căn cứ kết luận ứng dụng đã thoát.
+Trợ giúp mẫu 2.4 đã mở ở màn hình tìm kiếm, cùng máy, hệ điều hành và bộ tài liệu. Yêu cầu: đang chờ kết quả vẫn phải mở được Mục lục. **T = 0** là lúc bấm Tìm; các mốc sau tính bằng giây.
 
-## Đọc số đo theo hoàn cảnh
+| Lượt | Quan sát và cách đọc                                                                                                                                                                        |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A    | T+2: Mục lục mở ngay. T+11: có kết quả. Chờ kết quả 11 giây; cần giới hạn trong yêu cầu để gọi là chậm quá mức.                                                                             |
+| B    | Bấm Mục lục ở T+2; T+8 chưa mở; T+14 mới mở. Chờ giao diện 12 giây, dấu hiệu **Hang (giao diện không đáp lại thao tác)** rồi phục hồi. Không biết lúc có kết quả.                           |
+| C    | T+4, cửa sổ biến mất và hệ điều hành báo “Trợ giúp mẫu đã thoát bất ngờ”. Thông báo cụ thể là dấu hiệu **Crash (ứng dụng gặp sự cố và thoát bất ngờ)**. Chỉ mất cửa sổ chưa đủ để kết luận. |
 
-Dùng công cụ sẵn có như Task Manager trên Windows, Giám sát hoạt động trên Mac hoặc System Monitor trên GNOME. Chỉ quan sát, không đổi quyền hay buộc dừng tiến trình.
+Một nút Tìm bị khóa có thể là chủ đích. 12 giây ở B không phải ngưỡng chung để kết luận ứng dụng bị treo.
 
-- Ghi thời điểm, đối tượng và đơn vị trước, trong và sau thao tác. Ví dụ: sau 2 giây, CPU **toàn máy** là 56%, RAM **một tiến trình** là 210 MB.
-- Công cụ có thể bỏ lỡ một đợt tăng ngắn giữa hai lần cập nhật. Số đo giúp mô tả hoàn cảnh, chưa giải thích nguyên nhân.
-- Khi so sánh, giữ cùng máy, phiên bản hệ điều hành và ứng dụng, dữ liệu mẫu và trạng thái ban đầu. Ghi điều mong đợi, điều xảy ra và thời gian. Che thông tin cá nhân trước khi chia sẻ.
+## Đọc số đo và báo lại
+
+| Mốc của lượt A        | CPU toàn máy | RAM của một tiến trình |
+| --------------------- | -----------: | ---------------------: |
+| Trước Tìm             |          12% |                 180 MB |
+| T+2, Mục lục mở       |          56% |                 210 MB |
+| T+12, kết quả đã hiện |          16% |                 195 MB |
+
+56% gồm cả công việc khác của máy; 210 MB không nhất thiết là toàn bộ RAM của ứng dụng. T+12 là mốc đo sau khi có kết quả ở T+11. Các lần đọc rời nhau có thể bỏ lỡ thay đổi giữa chúng và không chỉ ra nguyên nhân.
+
+Ghi máy, phiên bản hệ điều hành và ứng dụng, dữ liệu, trạng thái ban đầu, thao tác, **Expected Result (điều cần xảy ra theo yêu cầu)** và **Actual Result (điều quan sát được khi thử)**. Kèm thời điểm, đối tượng đo, đơn vị và nguyên văn thông báo nếu có. Che dữ liệu riêng trước khi chia sẻ.
 
 ## Tài liệu tham khảo
 

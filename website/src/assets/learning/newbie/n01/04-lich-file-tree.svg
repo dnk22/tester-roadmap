@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="332" viewBox="0 0 500 332" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Cây thư mục lịch trực</title>
+  <desc id="diagram-desc">Từ thư mục /lich có hai nhánh. Nhánh kỳ 1 đi qua ky1 rồi bang đến ca.csv ghi ca thứ Hai lúc 08:00. Nhánh kỳ 2 đi qua ky2 rồi bang đến ca.csv ghi ca thứ Hai lúc 09:00.</desc>
+  <!-- Original deterministic TesterLab synthetic teaching diagram. -->
+  <g font-family="Be Vietnam Pro, Noto Sans, sans-serif">
+  <rect x="1" y="1" width="498" height="330" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M250 63V83H128V103 M250 83H372V103" fill="none" stroke="#64748b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 154V176 M128 226V249 M372 154V176 M372 226V249" fill="none" stroke="#64748b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="165" y="14" width="170" height="49" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="250" y="48" fill="#1e293b" font-size="28" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">/lich</text>
+  <rect x="28" y="103" width="200" height="51" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="128" y="138" fill="#1e293b" font-size="27" font-weight="700" text-anchor="middle">Kỳ 1 · ky1</text>
+  <rect x="46" y="176" width="164" height="50" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="128" y="210" fill="#1e293b" font-size="26" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">bang</text>
+  <path d="M18 249H214l24 24V318H18Z" fill="#fbf4f0" stroke="#9a3412" stroke-width="2"/>
+  <path d="M214 249V273H238" fill="none" stroke="#9a3412" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="128" y="279" fill="#1e293b" font-size="26" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">ca.csv</text>
+  <text x="128" y="306" fill="#1e293b" font-size="25" text-anchor="middle">Ca thứ Hai: 08:00</text>
+  <rect x="272" y="103" width="200" height="51" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="372" y="138" fill="#1e293b" font-size="27" font-weight="700" text-anchor="middle">Kỳ 2 · ky2</text>
+  <rect x="290" y="176" width="164" height="50" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="372" y="210" fill="#1e293b" font-size="26" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">bang</text>
+  <path d="M262 249H458l24 24V318H262Z" fill="#fbf4f0" stroke="#9a3412" stroke-width="2"/>
+  <path d="M458 249V273H482" fill="none" stroke="#9a3412" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="372" y="279" fill="#1e293b" font-size="26" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">ca.csv</text>
+  <text x="372" y="306" fill="#1e293b" font-size="25" text-anchor="middle">Ca thứ Hai: 09:00</text>
+  </g>
+</svg>

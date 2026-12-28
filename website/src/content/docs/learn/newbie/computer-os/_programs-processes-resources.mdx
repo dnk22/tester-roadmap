@@ -32,11 +32,13 @@ references:
     verifiedAt: "2026-12-16"
 ---
 
-import Term from "../../../../../features/learning/Term.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
-import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import programProcessWindow from "../../../../../assets/learning/newbie/n01/05-program-process-window.svg?url&no-inline";
+import observationTimelines from "../../../../../assets/learning/newbie/n01/05-observation-timelines.svg?url&no-inline";
 
-Bạn vừa đóng cửa sổ cuối cùng của trình duyệt. Công cụ theo dõi trên máy vẫn hiện tên trình duyệt. Liệu trình duyệt có còn chạy không?
+Bạn vừa đóng cửa sổ cuối của trình duyệt, nhưng công cụ theo dõi vẫn hiện tên trình duyệt. Để biết còn gì đang chạy, hãy tách thứ bạn **nhìn thấy** trên màn hình khỏi công việc máy **đang thực hiện**.
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
@@ -46,111 +48,371 @@ Bạn vừa đóng cửa sổ cuối cùng của trình duyệt. Công cụ theo
 
 </LearningBlock>
 
-## Từ chương trình đến tiến trình
+## Đóng cửa sổ, điều gì còn chạy?
 
-### Khi mở trình duyệt
+Một **Program (chương trình chứa chỉ dẫn để máy làm việc)** có thể đã được cài từ hôm qua dù hôm nay bạn chưa mở. Khi máy thực hiện các chỉ dẫn, **Operating System (OS, phần mềm quản lý tài nguyên và cung cấp môi trường chạy ứng dụng)** theo dõi công việc đang chạy và phần bộ nhớ đã cấp. Mỗi lần thực thi chương trình mà hệ điều hành quản lý như vậy là một **Process (tiến trình)**.
 
-Một <Term term="Program" gloss="chương trình" locale="vi" /> là tập hợp chỉ dẫn để máy tính thực hiện công việc. Khi bạn cài trình duyệt, máy lưu các chỉ dẫn đó để có thể dùng lại. Trình duyệt có thể đã cài từ hôm qua mà hôm nay bạn chưa hề mở nó.
+Khi bạn đọc trang tin, **CPU (Central Processing Unit, bộ xử lý thực thi các chỉ dẫn)** xử lý nội dung, chẳng hạn tính vị trí chữ và ảnh. **RAM (Random Access Memory, bộ nhớ làm việc giữ tạm dữ liệu đang dùng)** giữ dữ liệu của trang đang xem. Các tiến trình cùng sử dụng hai tài nguyên này.
 
-Khi máy thực hiện các chỉ dẫn, hệ điều hành cần biết đang chạy công việc nào và đã cấp bộ nhớ cho nó ở đâu. Mỗi lần thực thi chương trình được quản lý như vậy gọi là một <Term term="Process" gloss="tiến trình" locale="vi" />.
+<Figure
+  caption="Đếm cửa sổ không cho biết có bao nhiêu công việc đang chạy. Tiến trình nền có thể không hiện cửa sổ."
+  image={{
+    src: programProcessWindow,
+    width: 500,
+    height: 451,
+    alt: "Chương trình đã cài có thể chạy thành một hoặc nhiều tiến trình do hệ điều hành quản lý. Nhiều tiến trình có thể phục vụ một cửa sổ; tiến trình nền có thể chạy không cần cửa sổ.",
+  }}
+/>
 
-Chẳng hạn, khi bạn đọc một trang tin, trình duyệt dùng <Term term="CPU" gloss="bộ xử lý trung tâm" locale="vi" /> để xử lý nội dung và tính vị trí đặt chữ, ảnh. Nó dùng <Term term="RAM" gloss="bộ nhớ làm việc" locale="vi" /> để giữ dữ liệu của trang đang xem. CPU và RAM là hai tài nguyên mà các tiến trình trên máy cùng sử dụng.
+**Window (cửa sổ, phần giao diện bạn nhìn thấy và thao tác)** không phải là một tiến trình. [Chromium chia việc cho nhiều tiến trình](https://www.chromium.org/developers/design-documents/multi-process-architecture/): một tiến trình quản lý giao diện, các tiến trình khác xử lý nội dung trang; một số trang có thể dùng chung tiến trình xử lý nội dung. Vì vậy, đếm cửa sổ không cho biết có bao nhiêu tiến trình. Bấm biểu tượng lần nữa cũng không nhất thiết tạo thêm một tiến trình.
 
-### Khi mở thêm một cửa sổ
+Trên Mac, [đóng cửa sổ cuối và thoát ứng dụng](https://support.apple.com/vi-vn/guide/mac-help/mchl834d18c2/mac) là hai thao tác khác nhau. Một **Background process (tiến trình nền có thể làm việc mà không hiện cửa sổ)** có thể vẫn chạy. Trong lúc chờ dữ liệu mới, nó có thể giữ dữ liệu cũ trong RAM mà dùng rất ít CPU.
 
-Phần giao diện có thanh địa chỉ và các thẻ trang web là một <Term term="Window" gloss="cửa sổ" locale="vi" />. Nếu bạn chỉ thấy một cửa sổ trình duyệt thì có bao nhiêu tiến trình đang phục vụ cửa sổ đó?
+Khi một tiến trình thực sự kết thúc, hệ điều hành thu hồi tài nguyên dành riêng cho nó, chẳng hạn phần bộ nhớ nó dùng riêng. Tiến trình khác của cùng ứng dụng có thể vẫn chạy. Chương trình đã cài vẫn ở đó để mở lần sau.
 
-Chỉ đếm cửa sổ thì chưa biết được. Chẳng hạn, [Chromium chia việc cho nhiều tiến trình](https://www.chromium.org/developers/design-documents/multi-process-architecture/): một tiến trình quản lý giao diện trình duyệt, tiến trình khác xử lý nội dung trang. Một số trang còn có thể dùng chung tiến trình xử lý nội dung.
+### Kiểm tra danh sách nào?
 
-Tương tự, bấm biểu tượng ứng dụng thêm một lần không nhất thiết tạo thêm một tiến trình. Muốn biết số tiến trình có thay đổi hay không, hãy xem danh sách tiến trình trước và sau thao tác.
+Bạn có thể quan sát bằng **Task Manager** (Trình quản lý Tác vụ trên Windows), **Activity Monitor** (Giám sát hoạt động trên Mac) hoặc **System Monitor** (công cụ theo dõi hệ thống trên GNOME). Chỉ xem: không đổi quyền và không buộc dừng tiến trình.
 
-### Khi cửa sổ cuối cùng đóng lại
+Khi đóng cửa sổ cuối, so sánh danh sách **tiến trình hiện tại** trước và sau. Chờ lượt cập nhật tiếp theo rồi kiểm tra bộ lọc có hiện cả tiến trình nền không. Lịch sử có tên trình duyệt và thời điểm đã chạy chỉ nói về hoạt động trước đó.
 
-Trên Mac, [đóng cửa sổ và thoát ứng dụng](https://support.apple.com/vi-vn/guide/mac-help/mchl834d18c2/mac) là hai thao tác khác nhau. Dù không còn cửa sổ nào, ứng dụng vẫn có thể đang chạy.
+Nếu danh sách sau khi cập nhật vẫn hiện tên trình duyệt, hãy ghi đúng điều đó. Trùng tên không xác nhận đó là chính tiến trình ban đầu. Ngược lại, nếu danh sách không hiện tiến trình nền, không thấy tên chưa đủ để nói trình duyệt đã thoát. Xem yêu cầu của ứng dụng: đóng cửa sổ cuối phải thoát hay vẫn cho phép làm việc nền?
 
-Một <Term term="Background process" gloss="tiến trình nền" locale="vi" /> có thể làm việc mà không cần hiện cửa sổ. Ví dụ, trong lúc chờ dữ liệu mới, nó có thể giữ dữ liệu cũ trong RAM mà dùng rất ít CPU.
+Thử áp dụng với trình nghe nhạc: cửa sổ vừa đóng nhưng nhạc vẫn phát. Hãy đối chiếu yêu cầu phát nền, danh sách vừa cập nhật đã hiện cả tiến trình nền hay chưa, và hệ điều hành có báo thoát bất ngờ không. Chỉ nghe nhạc thì chưa biết tiến trình nào đang phát.
 
-Khi một tiến trình kết thúc, hệ điều hành thu hồi tài nguyên dành riêng cho nó, chẳng hạn phần bộ nhớ nó dùng riêng. Các tiến trình khác của ứng dụng có thể vẫn chạy. Chương trình đã cài vẫn còn trên máy để bạn mở lần sau.
+## Bạn đang chờ kết quả hay chờ giao diện đáp lại?
 
-## Chậm, treo và thoát không giống nhau
+Ba lượt thử giả định dưới đây đều dùng **Trợ giúp mẫu 2.4**, cùng máy, phiên bản hệ điều hành và bộ tài liệu. Ứng dụng đã mở sẵn ở màn hình tìm kiếm. Bạn nhập “đổi lịch” rồi bấm **Tìm**. Yêu cầu: vẫn phải mở được **Mục lục** trong lúc chờ kết quả.
 
-Bạn bấm Tìm và chờ mãi chưa thấy kết quả. Trong lúc chờ, **bạn còn làm được việc khác trong ứng dụng không?** Câu trả lời giúp phân biệt việc tìm kiếm mất thời gian với việc giao diện ngừng đáp lại.
+Gọi lúc bấm Tìm là **T = 0**. **T+2** nghĩa là hai giây sau thao tác đó.
 
-Hãy xem ba lượt thử giả định trên ứng dụng **Trợ giúp mẫu 2.4**. Cả ba dùng cùng máy, phiên bản hệ điều hành và bộ tài liệu. Ứng dụng đã mở sẵn ở màn hình tìm kiếm. Bạn nhập “đổi lịch” rồi bấm Tìm. Theo yêu cầu, bạn vẫn phải mở được Mục lục trong khi chờ danh sách kết quả.
+<Figure
+  caption="A đo lúc có kết quả. B đo lúc Mục lục đáp lại. C có thông báo thoát bất ngờ, không chỉ mất cửa sổ."
+  image={{
+    src: observationTimelines,
+    width: 500,
+    height: 560,
+    alt: "Cùng bấm Tìm ở T = 0. Lượt A: T+2 Mục lục mở ngay; T+11 có kết quả, 11 giây tính từ T = 0. Lượt B: T+2 bấm Mục lục nhưng không phản hồi, T+8 bảng chưa mở, T+14 bảng mở; chờ Mục lục 12 giây từ T+2, chưa biết giờ có kết quả. Lượt C: ở T+4 cửa sổ biến mất và hệ điều hành báo “Trợ giúp mẫu đã thoát bất ngờ”.",
+  }}
+/>
 
-Gọi lúc bấm Tìm là **T**. Mốc **T+2** nghĩa là hai giây sau khi bấm Tìm.
+| Lượt | Các mốc quan sát                                                                              | Căn cứ để mô tả                                                                       |
+| ---- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| A    | T+2: bấm Mục lục, bảng mở ngay. T+11: có danh sách kết quả.                                   | Chờ kết quả 11 giây; Mục lục vẫn đáp lại.                                             |
+| B    | T+2: bấm Mục lục, không phản hồi. T+8: bảng vẫn chưa mở. T+14: bảng mở, có thể thao tác tiếp. | Chờ Mục lục mở 12 giây, tính từ lúc bấm ở T+2. Chưa biết lúc nào có kết quả tìm kiếm. |
+| C    | T+4: cửa sổ biến mất; hệ điều hành báo “Trợ giúp mẫu đã thoát bất ngờ”.                       | Có thông báo nêu đúng tên ứng dụng; không chỉ thấy mất cửa sổ.                        |
 
-- **Lượt A** · T+2: bấm Mục lục, bảng mở ngay. T+11: danh sách kết quả hiện ra.
-- **Lượt B** · T+2: bấm Mục lục nhưng giao diện không phản hồi. T+8: bảng vẫn chưa mở. T+14: bảng mở và bạn có thể thao tác tiếp.
-- **Lượt C** · T+4: cửa sổ biến mất. Hệ điều hành báo “Trợ giúp mẫu đã thoát bất ngờ”.
+Ở **A**, 11 giây là khoảng từ lúc bấm Tìm đến lúc có danh sách. Muốn gọi đây là chậm quá mức, cần biết giới hạn trong yêu cầu tìm kiếm với bộ tài liệu đó. Ví dụ này chưa đặt giới hạn.
 
-### Lượt A: chờ kết quả
+Ở **B**, Mục lục không đáp lại như yêu cầu rồi phục hồi. Đây là dấu hiệu **Hang (giao diện ngừng đáp lại thao tác)** trong lượt thử, không phải quy tắc rằng mọi ứng dụng chờ 12 giây đều treo. Không dùng việc bấm Tìm lần nữa để thay bằng chứng này: nút Tìm có thể bị khóa có chủ đích để tránh gửi hai yêu cầu giống nhau.
 
-Từ lúc bấm Tìm đến lúc có danh sách là **11 giây**. Trong thời gian đó, Mục lục vẫn mở ngay. Để biết 11 giây có chậm hơn mức cho phép hay không, bạn cần biết yêu cầu về thời gian tìm kiếm với bộ tài liệu này. Ví dụ chưa đặt ra giới hạn đó.
+Ở **C**, thông báo hệ điều hành nêu tên ứng dụng là bằng chứng mạnh hơn cửa sổ biến mất. Hãy ghi nguyên văn cùng mốc T+4 và thao tác ngay trước đó. Đây là dấu hiệu **Crash (ứng dụng gặp sự cố và thoát bất ngờ)**, chưa cho biết nguyên nhân hay tình trạng của mọi tiến trình liên quan. Nếu chỉ nhìn thấy cửa sổ biến mất, hãy báo đúng hiện tượng ấy. Ví dụ đóng cửa sổ trên Mac ở trên chỉ giúp phân biệt hai hiện tượng; ta không dựa vào đó để khẳng định lượt C chạy trên Mac.
 
-### Lượt B: chờ giao diện phản hồi
+## Một con số đang đo ai?
 
-Đồng hồ lần này bắt đầu ở **T+2**, khi bạn bấm Mục lục. Bảng mở ở T+14. Bạn đã chờ **12 giây để mở Mục lục**. Khoảng không có phản hồi đó là dấu hiệu <Term term="Hang" gloss="treo, không phản hồi" locale="vi" /> rồi hồi phục. Ta chưa biết khi nào có kết quả tìm kiếm.
+Quay lại lượt A. Công cụ giả định hiển thị phần trăm CPU **toàn máy** và RAM của **một tiến trình** Trợ giúp mẫu theo MB (megabyte, đơn vị chỉ lượng dữ liệu). Hãy đọc tên cột trước khi đọc số.
 
-Vì sao lại thử Mục lục thay vì bấm Tìm lần nữa? Ứng dụng có thể chủ động khóa nút Tìm để tránh gửi hai yêu cầu giống nhau. Mục lục mới là thao tác được yêu cầu phải dùng được. Khoảng 12 giây là thời gian quan sát trong lượt này, không phải ngưỡng chung để kết luận mọi ứng dụng bị treo.
+| Mốc của lượt A      | CPU toàn máy | RAM của một tiến trình |
+| ------------------- | -----------: | ---------------------: |
+| Trước khi bấm Tìm   |          12% |                 180 MB |
+| T+2, Mục lục mở     |          56% |                 210 MB |
+| T+12, đã có kết quả |          16% |                 195 MB |
 
-### Lượt C: ứng dụng thoát bất ngờ
+56% gồm cả công việc khác trên máy, không phải CPU riêng của Trợ giúp mẫu. 210 MB chỉ đo tiến trình đang xem; nếu ứng dụng dùng nhiều tiến trình, con số đó có thể không phải toàn bộ RAM của ứng dụng.
 
-Bằng chứng quan trọng ở đây là **thông báo của hệ điều hành nêu tên ứng dụng**. Đây là dấu hiệu <Term term="Crash" gloss="sự cố khiến ứng dụng dừng đột ngột" locale="vi" />. Hãy giữ nguyên thông báo, thời điểm và thao tác ngay trước đó để người khác có thể tìm nguyên nhân.
+Kết quả tìm kiếm đã hiện ở T+11. T+12 là **lúc đọc số đo sau đó**, không phải mốc kết quả mới. Công cụ cập nhật theo đợt nên ba lần đọc không cho biết CPU đã thay đổi ra sao giữa chúng. Một số đo tại T+2 cũng không giải thích nguyên nhân phải chờ 11 giây.
 
-Nếu chỉ thấy cửa sổ biến mất, hãy ghi đúng hiện tượng ấy. Như ở ví dụ trình duyệt, tiến trình có thể vẫn còn chạy.
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n01-process-observation",
+    engineKey: "artifact-inspector",
+    engineVersion: 1,
+    config: {
+      title: "Đọc đúng bằng chứng",
+      steps: [
+        {
+          id: "metric-scope",
+          prompt: "Chọn hai cụm cho biết mỗi con số đang đo đối tượng nào.",
+          context:
+            "Đánh dấu tối đa hai đoạn rồi kiểm tra. Mỗi bước dùng một ghi nhận mẫu riêng.",
+          mode: "inspect",
+          columns: [
+            {
+              id: "cpu",
+              label: "CPU",
+              clauses: [
+                {
+                  id: "cpu-clause",
+                  label: "Phạm vi CPU",
+                  text: "CPU toàn máy: 56%",
+                  regions: [
+                    {
+                      id: "cpu",
+                      label: "Phạm vi CPU",
+                      excerpts: ["CPU toàn máy: 56%"],
+                      feedback:
+                        "Bạn thấy đúng phạm vi CPU: 56% còn tính công việc khác trên máy. Tìm thêm cụm cho biết 210 MB thuộc về đâu.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "ram",
+              label: "RAM",
+              clauses: [
+                {
+                  id: "ram-clause",
+                  label: "Phạm vi RAM",
+                  text: "RAM của một tiến trình: 210 MB",
+                  regions: [
+                    {
+                      id: "ram",
+                      label: "Phạm vi RAM",
+                      excerpts: ["RAM của một tiến trình: 210 MB"],
+                      feedback:
+                        "Bạn thấy 210 MB chỉ thuộc tiến trình đang xem. Tìm thêm cụm xác định phạm vi CPU.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "time",
+              label: "Thời điểm",
+              clauses: [
+                {
+                  id: "time-clause",
+                  label: "Mốc mở Mục lục",
+                  text: "Mục lục mở ở T+2",
+                  regions: [
+                    {
+                      id: "time",
+                      label: "Mốc mở Mục lục",
+                      excerpts: ["Mục lục mở ở T+2"],
+                      feedback:
+                        "Mốc này giúp ghép số đo với thao tác, nhưng không cho biết số nào đo toàn máy hay một tiến trình.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          pairs: [
+            {
+              selections: ["cpu", "ram"],
+              label: "Phạm vi CPU + Phạm vi RAM",
+              feedback:
+                "Đủ hai phạm vi. 56% là CPU toàn máy; 210 MB là RAM của một tiến trình, có thể chưa phải RAM của cả ứng dụng.",
+            },
+            {
+              selections: ["cpu", "time"],
+              label: "Phạm vi CPU + Mốc mở Mục lục",
+              feedback:
+                "56% đã có phạm vi đúng. T+2 cho biết lúc đo, nhưng chưa cho biết 210 MB thuộc một tiến trình hay cả ứng dụng. Hãy tìm cụm RAM.",
+            },
+            {
+              selections: ["ram", "time"],
+              label: "Phạm vi RAM + Mốc mở Mục lục",
+              feedback:
+                "210 MB đã có phạm vi đúng. T+2 không cho biết 56% là CPU riêng của ứng dụng hay của toàn máy. Hãy tìm cụm CPU.",
+            },
+          ],
+          unrelatedFeedback:
+            "Mốc T+2 giúp biết lúc đo, nhưng không cho biết đủ hai phạm vi nếu ghép với chỉ một số đo. Hãy đối chiếu cả nhãn CPU toàn máy và RAM của một tiến trình trước khi kết luận.",
+        },
+        {
+          id: "unexpected-exit",
+          prompt:
+            "Chọn hai ghi nhận đi cùng nhau trong lượt C để giải thích vì sao có dấu hiệu thoát bất ngờ, khác với chỉ thấy cửa sổ đóng.",
+          mode: "inspect",
+          columns: [
+            {
+              id: "run-c",
+              label: "Lượt C",
+              clauses: [
+                {
+                  id: "window-clause",
+                  label: "Cửa sổ ở T+4",
+                  text: "T+4 cửa sổ biến mất",
+                  regions: [
+                    {
+                      id: "window",
+                      label: "Cửa sổ ở T+4",
+                      excerpts: ["T+4 cửa sổ biến mất"],
+                      feedback:
+                        "Bạn đã chọn điều mắt thấy ở T+4. Chỉ mất cửa sổ thì chưa biết tiến trình còn chạy không; hãy tìm ghi nhận cụ thể khác của lượt C.",
+                    },
+                  ],
+                },
+                {
+                  id: "exit-clause",
+                  label: "Thông báo của hệ điều hành",
+                  text: "Hệ điều hành báo: Trợ giúp mẫu đã thoát bất ngờ",
+                  regions: [
+                    {
+                      id: "exit",
+                      label: "Thông báo của hệ điều hành",
+                      excerpts: ["Trợ giúp mẫu đã thoát bất ngờ"],
+                      feedback:
+                        "Thông báo nêu tên ứng dụng là dấu hiệu mạnh cho thấy Trợ giúp mẫu thoát bất ngờ. Ghép thêm sự kiện xảy ra cùng lúc ở lượt C.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "mac-comparison",
+              label: "So sánh riêng: đóng cửa sổ trên Mac",
+              clauses: [
+                {
+                  id: "mac-clause",
+                  label: "Cửa sổ cuối trên Mac",
+                  text: "Đóng cửa sổ cuối không đồng nghĩa thoát ứng dụng",
+                  regions: [
+                    {
+                      id: "mac",
+                      label: "Cửa sổ cuối trên Mac",
+                      excerpts: [
+                        "Đóng cửa sổ cuối không đồng nghĩa thoát ứng dụng",
+                      ],
+                      feedback:
+                        "Điều này giải thích vì sao ứng dụng có thể còn chạy nền dù không có cửa sổ. Đây là ví dụ đối chiếu, không phải dữ kiện của lượt C.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          pairs: [
+            {
+              selections: ["window", "exit"],
+              label: "Cửa sổ ở T+4 + Thông báo của hệ điều hành",
+              feedback:
+                "Ở T+4, bạn vừa thấy cửa sổ biến mất, vừa có thông báo đích danh từ hệ điều hành. Đó là dấu hiệu thoát bất ngờ, không cho biết nguyên nhân hoặc mọi tiến trình có dừng không.",
+            },
+            {
+              selections: ["window", "mac"],
+              label: "Cửa sổ ở T+4 + Cửa sổ cuối trên Mac",
+              feedback:
+                "So sánh với Mac cho thấy chỉ mất cửa sổ là chưa đủ. Hãy thêm thông báo hệ điều hành nêu đích danh Trợ giúp mẫu ở lượt C.",
+            },
+            {
+              selections: ["exit", "mac"],
+              label: "Thông báo của hệ điều hành + Cửa sổ cuối trên Mac",
+              feedback:
+                "Thông báo hệ điều hành là bằng chứng phù hợp. Ví dụ Mac giúp phân biệt hiện tượng nhưng không phải quan sát của lượt C. Ghép thông báo với việc mất cửa sổ ở T+4.",
+            },
+          ],
+          unrelatedFeedback:
+            "Ví dụ Mac giải thích vì sao mất cửa sổ chưa đủ để biết ứng dụng đã thoát. Với lượt C, cần đối chiếu sự kiện cửa sổ biến mất ở T+4 cùng thông báo thoát bất ngờ nêu tên ứng dụng; chưa thể xác định nguyên nhân.",
+        },
+        {
+          id: "current-list",
+          prompt:
+            "Muốn ghi nhận các tiến trình có tên trình duyệt còn xuất hiện sau khi đóng cửa sổ, bạn cần chắc chắn hai điều nào về danh sách đang xem?",
+          context:
+            "Bạn vừa đóng cửa sổ cuối của trình duyệt. Các cụm dưới đây là loại bằng chứng bạn có thể xem, không phải bản ghi từ máy thật.",
+          mode: "inspect",
+          columns: [
+            {
+              id: "current-and-filter",
+              label: "Danh sách và bộ lọc",
+              clauses: [
+                {
+                  id: "fresh-clause",
+                  label: "Danh sách vừa cập nhật",
+                  text: "Danh sách tiến trình hiện tại, sau khi công cụ cập nhật lại",
+                  regions: [
+                    {
+                      id: "fresh",
+                      label: "Danh sách vừa cập nhật",
+                      excerpts: [
+                        "Danh sách tiến trình hiện tại, sau khi công cụ cập nhật lại",
+                      ],
+                      feedback:
+                        "Đây là đúng thời điểm quan sát. Vẫn phải biết danh sách có đang ẩn các tiến trình nền hay không.",
+                    },
+                  ],
+                },
+                {
+                  id: "filter-clause",
+                  label: "Bộ lọc tiến trình nền",
+                  text: "Bộ lọc có hiển thị cả tiến trình nền",
+                  regions: [
+                    {
+                      id: "filter",
+                      label: "Bộ lọc tiến trình nền",
+                      excerpts: ["Bộ lọc có hiển thị cả tiến trình nền"],
+                      feedback:
+                        "Bộ lọc đủ rộng để thấy tiến trình nền. Hãy xác nhận bạn đang xem danh sách hiện tại vừa cập nhật, không phải lịch sử.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "historical",
+              label: "Dữ liệu đã qua",
+              clauses: [
+                {
+                  id: "history-clause",
+                  label: "Tên và giờ trong lịch sử",
+                  text: "Mục lịch sử có tên trình duyệt và thời điểm đã chạy",
+                  regions: [
+                    {
+                      id: "history",
+                      label: "Tên và giờ trong lịch sử",
+                      excerpts: [
+                        "Mục lịch sử có tên trình duyệt và thời điểm đã chạy",
+                      ],
+                      feedback:
+                        "Tên và giờ trong mục này chỉ ghi hoạt động trước đó. Chúng không cho biết tiến trình còn chạy hay có phải cùng tiến trình.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          pairs: [
+            {
+              selections: ["fresh", "filter"],
+              label: "Danh sách vừa cập nhật + Bộ lọc tiến trình nền",
+              feedback:
+                "Bạn đang xem đúng loại danh sách và không bỏ qua tiến trình nền. Nếu thấy tên sau lần cập nhật, chỉ ghi rằng có tiến trình mang tên đó trong danh sách, chưa khẳng định đó là chính tiến trình lúc trước. So với danh sách trước khi đóng cửa sổ và với yêu cầu thoát hoặc chạy nền của ứng dụng.",
+            },
+            {
+              selections: ["fresh", "history"],
+              label: "Danh sách vừa cập nhật + Tên và giờ trong lịch sử",
+              feedback:
+                "Đúng là cần danh sách vừa cập nhật. Tên và thời điểm trong lịch sử không cho biết bộ lọc hiện tại có ẩn tiến trình nền hay không. Hãy kiểm tra bộ lọc.",
+            },
+            {
+              selections: ["filter", "history"],
+              label: "Bộ lọc tiến trình nền + Tên và giờ trong lịch sử",
+              feedback:
+                "Hiện đủ loại tiến trình không biến bản ghi cũ thành quan sát hiện tại. Hãy mở danh sách tiến trình đang chạy và chờ công cụ cập nhật.",
+            },
+          ],
+          unrelatedFeedback:
+            "Tên và thời điểm trong lịch sử chỉ cho biết hoạt động đã qua. Hãy kiểm tra danh sách hiện tại đã cập nhật và bộ lọc hiện cả tiến trình nền. Nếu vẫn thấy tên trình duyệt, chưa thể khẳng định đó là chính tiến trình ban đầu.",
+        },
+      ],
+    },
+  }}
+/>
 
-## Chỉ quan sát, không can thiệp
+### Viết lại để người khác thử được
 
-Bạn có thể dùng **Trình quản lý Tác vụ** (Task Manager) trên Windows, **Giám sát hoạt động** (Activity Monitor) trên Mac hoặc **System Monitor** trên GNOME. Chỉ dùng công cụ sẵn có, không đổi quyền hay buộc tiến trình dừng.
+Ghi cùng một nhóm thông tin: máy, hệ điều hành, phiên bản ứng dụng, bộ tài liệu và màn hình lúc bắt đầu. “Ứng dụng đã mở sẵn ở màn hình tìm kiếm” khác với “vừa khởi động”; khi mới mở, ứng dụng có thể còn phải chờ dữ liệu.
 
-### Đặt số đo bên cạnh từng mốc
-
-Quay lại lượt A. Bảng dưới dùng số liệu giả định. Công cụ hiển thị mức sử dụng CPU của **toàn máy** theo phần trăm và lượng RAM của **một tiến trình** Trợ giúp mẫu theo MB (megabyte, đơn vị đo lượng dữ liệu).
-
-<div
-  class="lc-table-scroll"
-  role="region"
-  aria-label="Các mốc quan sát CPU và RAM của lượt A"
-  tabIndex="0"
->
-
-| Mốc                 | CPU toàn máy | RAM của một tiến trình |
-| ------------------- | ------------ | ---------------------- |
-| Trước khi bấm Tìm   | 12%          | 180 MB                 |
-| T+2, Mục lục mở     | 56%          | 210 MB                 |
-| T+12, đã có kết quả | 16%          | 195 MB                 |
-
-</div>
-
-Ở T+2, có thể nói Trợ giúp mẫu dùng 56% CPU không? Con số này tính cả công việc khác trên máy. Ngược lại, 210 MB chỉ là số đo của tiến trình đang xem, có thể chưa bao gồm hết bộ nhớ ứng dụng dùng.
-
-Công cụ cập nhật theo từng đợt. CPU có thể tăng rồi giảm giữa hai lần đọc. Ba mốc trên cho biết tình hình lúc bạn đo, chưa giải thích vì sao phải chờ 11 giây.
-
-Khi nhờ người khác thử lại, ghi máy, hệ điều hành, phiên bản ứng dụng, dữ liệu và trạng thái ban đầu. Tìm ngay khi vừa khởi động ứng dụng có thể phải chờ thêm dữ liệu so với lúc ứng dụng đã mở sẵn.
-
-Ghi tiếp thao tác, phản hồi mong đợi, điều xảy ra và thời gian. Nếu có số đo, ghi kèm đối tượng, đơn vị và thời điểm như trong bảng. Che tên tài khoản và dữ liệu riêng tư trước khi chia sẻ.
-
-### Trở lại cửa sổ trình duyệt vừa đóng
-
-Bạn đã đóng cửa sổ, còn trình duyệt thì sao? Để biết công việc nào còn tiếp tục, hãy đối chiếu danh sách trước và sau khi đóng:
-
-1. Xem danh sách **hiện tại**, không dùng lịch sử hoạt động. Chờ công cụ cập nhật lại.
-2. Kiểm tra bộ lọc. Nếu chỉ hiện ứng dụng có cửa sổ, bạn có thể bỏ sót tiến trình nền.
-3. Nếu danh sách vẫn hiện tên trình duyệt, ghi lại điều đó. Hai tiến trình có thể trùng tên, nên chỉ dựa vào tên thì chưa biết có phải chính tiến trình ban đầu hay không.
-
-Cuối cùng, hãy đối chiếu với yêu cầu của ứng dụng: đóng cửa sổ cuối phải kết thúc ứng dụng hay vẫn cho phép làm việc nền?
-
-<LearningCallout variant="tester" locale="vi">
-
-**Thử với trình nghe nhạc:** cửa sổ biến mất nhưng bạn vẫn nghe tiếng nhạc. Hãy kiểm tra ứng dụng có hỗ trợ phát nền không, danh sách hiện tại có gì sau khi cập nhật và hệ điều hành có báo thoát bất thường không. Chỉ nghe tiếng nhạc thì chưa biết tiến trình nào đang phát.
-
-</LearningCallout>
+Ghi bước bấm, **Expected Result (điều cần xảy ra theo yêu cầu)**, **Actual Result (điều quan sát được khi thử)** và thời điểm. Với lượt B, hai dòng hữu ích là “Mục lục phải mở được trong lúc chờ kết quả” và “Bấm Mục lục ở T+2; T+8 chưa mở; T+14 mới mở.” Nếu gửi số đo hoặc ảnh chụp, ghi đối tượng được đo, đơn vị, thời điểm và che tên tài khoản hay dữ liệu riêng.
 
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
-- Chương trình chứa chỉ dẫn. Tiến trình là một lần thực thi. Cửa sổ là phần giao diện bạn thấy.
-- Đo riêng thời gian có kết quả và thời gian giao diện đáp lại. Tìm bằng chứng trước khi báo ứng dụng thoát bất ngờ.
-- Mỗi số đo cần đi cùng thời điểm, đơn vị và đối tượng được đo. Tách điều quan sát được khỏi giả thuyết nguyên nhân.
+- Chương trình đã cài, tiến trình đang chạy và cửa sổ đang hiển thị là ba khái niệm khác nhau. Xem kỹ danh sách hiện tại và bộ lọc trước khi kết luận ứng dụng có đang chạy nền hay không.
+- Đo riêng thời gian chờ kết quả và phản hồi của giao diện. Tìm thông báo cụ thể trước khi báo ứng dụng thoát bất ngờ.
+- Mỗi số đo bạn ghi lại nên kèm thời điểm, đơn vị và đối tượng đo. Ở bước báo cáo, hãy nêu đúng điều bạn quan sát được thay vì vội quy kết nguyên nhân.
 
 </LearningBlock>

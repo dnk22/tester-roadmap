@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 217" width="624" height="217">
+  <title>Một lần mở ảnh: thao tác, ứng dụng, hệ điều hành và phần cứng</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l6 3-6 3" fill="none" stroke="#69798b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    .node{fill:#f1f5f9;stroke:#69798b;stroke-width:1.4}
+    .focus{fill:#fbf4f0;stroke:#9a3412}
+    .edge{fill:none;stroke:#69798b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .conditional{stroke-dasharray:5 4}
+    .join{fill:#69798b}
+    .tag{fill:#f8fafc;stroke:#69798b;stroke-width:1}
+    .emphasis{fill:#f9e8de;stroke:#9a3412}
+    text{font-family:"Be Vietnam Pro","DejaVu Sans",sans-serif;text-anchor:middle;fill:#1e293b}
+    .main{font-size:16px;font-weight:700}
+    .sub{font-size:14px}
+    .label{font-size:14px}
+    .label-strong{font-weight:700;fill:#7c2d12}
+  </style>
+  <path class="edge" marker-end="url(#arrow)" d="M142 111H161"/>
+  <path class="edge" marker-end="url(#arrow)" d="M266 76V66Q266 56 276 56H332Q342 56 342 66V76"/>
+  <path class="edge" marker-end="url(#arrow)" d="M447 76V66Q447 56 457 56H521Q531 56 531 66V76"/>
+  <path class="edge" marker-end="url(#arrow)" d="M342 152V160Q342 170 332 170H276Q266 170 266 160V152"/>
+  <path class="edge" marker-end="url(#arrow)" d="M531 152V160Q531 170 521 170H457Q447 170 447 160V152"/>
+  <rect class="node" x="6" y="77" width="136" height="74" rx="10"/>
+  <text class="main" x="74" y="110">Thao tác:</text>
+  <text class="main" x="74" y="128">mở ảnh</text>
+  <rect class="node focus" x="162" y="77" width="136" height="74" rx="10"/>
+  <text class="main" x="230" y="96">Ứng dụng</text>
+  <text class="main" x="230" y="112">xem ảnh</text>
+  <text class="sub" x="230" y="128">Chương trình,</text>
+  <text class="sub" x="230" y="144">tiến trình</text>
+  <rect class="node" x="322" y="77" width="136" height="74" rx="10"/>
+  <text class="main" x="390" y="96">Dịch vụ</text>
+  <text class="main" x="390" y="112">hệ điều hành</text>
+  <text class="sub" x="390" y="128">Tài nguyên,</text>
+  <text class="sub" x="390" y="144">tệp, quyền</text>
+  <rect class="node" x="482" y="77" width="136" height="74" rx="10"/>
+  <text class="main" x="550" y="107">Phần cứng</text>
+  <text class="sub" x="550" y="125">CPU, RAM, lưu trữ</text>
+  <rect class="tag" x="219" y="18" width="170" height="25" rx="6"/>
+  <text class="label" x="304" y="35">Yêu cầu đọc / hiển thị</text>
+  <rect class="tag" x="398" y="18" width="182" height="25" rx="6"/>
+  <text class="label" x="489" y="35">Phối hợp đọc và hiển thị</text>
+  <rect class="tag" x="240" y="180" width="128" height="25" rx="6"/>
+  <text class="label" x="304" y="197">Dữ liệu / kết quả</text>
+  <rect class="tag" x="402.5" y="180" width="173" height="25" rx="6"/>
+  <text class="label" x="489" y="197">Dữ liệu / kết quả xử lý</text>
+</svg>

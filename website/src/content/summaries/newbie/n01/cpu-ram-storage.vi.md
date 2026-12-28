@@ -10,30 +10,33 @@ version: 1
 
 ## Một phép cộng, ba vai trò
 
-Để biết bảng tính đã lưu hay chưa, hãy phân biệt **dữ liệu đang dùng** với **dữ liệu đã ghi**.
-
-- **Ổ lưu trữ (storage)** giữ tệp sau khi tắt máy bình thường. Ổ cứng HDD dùng đĩa từ quay, ổ thể rắn SSD thường dùng bộ nhớ flash. Đọc là lấy dữ liệu để dùng, ghi là tạo hoặc cập nhật dữ liệu ở nơi lưu. Đây là hai thao tác vào/ra (I/O).
-- **RAM** là bộ nhớ làm việc nhanh, cần điện để giữ nội dung. Chương trình có thể dùng lại giá trị trong RAM mà không phải đọc lại tệp sau mỗi lần sửa.
-- **CPU** là bộ xử lý trung tâm. Nó lấy, giải mã và thực thi các chỉ dẫn của chương trình, chẳng hạn cộng hai số. Cập nhật một ô trên màn hình cần nhiều chỉ dẫn.
+- **Storage** (nơi giữ tệp đã ghi) giữ được tệp qua những lần tắt máy bình thường. HDD dùng đĩa từ quay; SSD thường dùng flash, bộ nhớ giữ được dữ liệu khi không có điện. Với tệp, **I/O** (Input/Output: đưa dữ liệu vào hoặc ra) gồm **đọc** để lấy dữ liệu và **ghi** để tạo hoặc cập nhật dữ liệu ở nơi lưu.
+- **Random Access Memory (RAM)** (bộ nhớ làm việc nhanh) giữ tạm dữ liệu và chỉ dẫn đang dùng; nội dung cần điện để duy trì. Ứng dụng có thể dùng lại một số trong RAM mà không đọc lại tệp sau mỗi lần sửa.
+- **Central Processing Unit (CPU)** (bộ xử lý thực thi chỉ dẫn) lấy chỉ dẫn từ hệ thống bộ nhớ, giải mã và thực thi, chẳng hạn cộng hai số. Nhận thao tác và cập nhật màn hình còn cần những chỉ dẫn khác.
 
 ## Tổng mới là 55, sao tệp gốc vẫn là 50?
 
-Tệp **Chi phí** có hai khoản 30 và 20. Ứng dụng tự tính tổng, không tự lưu hay đồng bộ. Sửa 20 thành 25, màn hình hiện 55. Chọn **Lưu thành bản sao**, đóng bảng mẫu mà không lưu thêm vào bản gốc, rồi mở lại từng tệp từ đúng thư mục:
+Bạn mở tệp **Chi phí**, có hai khoản 30 và 20, tổng 50. Ứng dụng tự tính lại nhưng không tự lưu hay đồng bộ. Khi sửa 20 thành 25, bảng đang dùng hiện 55; tệp gốc chưa bị ghi lại, tổng vẫn là 50.
 
-- **Chi phí mới** phải có 30 và 25, tổng 55.
-- **Chi phí** phải còn 30 và 20, tổng 50.
-
-Chỉ kiểm bản sao sẽ bỏ sót trường hợp bản gốc bị ghi đè. Mở lại đúng nội dung xác nhận kết quả của tính năng, không cho biết thời điểm dữ liệu thực sự xuống ổ vì hệ thống có thể ghi qua bộ nhớ đệm.
+Sau khi chọn **Lưu thành bản sao**, đóng các cửa sổ mẫu mà không lưu thêm vào bản gốc. Mở lại từng tệp ở đúng thư mục: **Chi phí mới** phải có 30 và 25, tổng 55; **Chi phí** phải còn 30 và 20, tổng 50. Chỉ kiểm bản sao sẽ bỏ sót lỗi ghi đè bản gốc. Mở lại thành công xác nhận kết quả của tính năng; do hệ thống có thể ghi qua bộ nhớ đệm, nó không cho biết chính xác lúc dữ liệu xuống ổ vật lý.
 
 ## Đọc số liệu khi máy chậm
 
-Ví dụ, cùng một bảng mở trong 6 giây ở lượt A và 11 giây ở lượt B. Lượt B lâu hơn 5 giây. Muốn kết luận có đạt yêu cầu hay không, cần biết thời gian cho phép.
+Cùng máy, cùng tệp, cùng bản ứng dụng đã chạy sẵn. Bấm giờ từ lúc chọn **Mở** đến lúc thao tác được với bảng.
 
-- **CPU toàn máy 73%** trung bình trong 4 giây đầu: mức sử dụng, không phải tốc độ hay phần dùng riêng của ứng dụng.
-- **RAM toàn máy 6,8/8 GB** ở giây thứ 4: một mốc chưa chứng minh ứng dụng giữ bộ nhớ không còn cần dùng (rò rỉ bộ nhớ).
-- **Đọc 30 MB/s** trung bình trong 4 giây: khoảng 120 MB trên ổ đó, có thể từ nhiều tác vụ. MB/s đo lượng dữ liệu mỗi giây; MB, GB đo lượng dữ liệu.
+| Phạm vi đo                                        | Lượt A       | Lượt B       |
+| ------------------------------------------------- | ------------ | ------------ |
+| Thời gian mở                                      | 6 giây       | 11 giây      |
+| CPU toàn máy, trung bình 4 giây đầu               | 48%          | 73%          |
+| RAM toàn máy ở giây thứ 4, đang dùng/tổng         | 5,6/8 GB     | 6,8/8 GB     |
+| Chỗ trống trước khi mở                            | 24 GB        | 24 GB        |
+| Đọc và ghi trên ổ theo dõi, trung bình 4 giây đầu | 12 và 1 MB/s | 30 và 9 MB/s |
 
-**Ghi nhớ:** ghi công cụ, mốc đo, phạm vi và việc khác máy đang làm. Lặp lại cùng thao tác để đối chiếu. Nếu xuất video báo thiếu chỗ, so dung lượng đầu ra dự kiến với chỗ trống ở ổ đích, không phải tổng dung lượng ổ.
+Lượt B lâu hơn 5 giây; muốn biết 11 giây có đạt không phải biết thời gian cho phép. Phần trăm CPU đo mức sử dụng toàn máy trong 4 giây đầu, không phải tốc độ CPU, mức sử dụng riêng của ứng dụng hay số đo cả 11 giây. MB và GB đo lượng dữ liệu; MB/s đo lượng dữ liệu mỗi giây. 30 MB/s trong 4 giây là khoảng **120 MB đọc trên ổ theo dõi**, không phải kích thước tệp. Con số RAM 6,8/8 GB cũng là số toàn máy tại một mốc.
+
+**Memory Leak** (bộ nhớ đã không còn cần nhưng vẫn bị giữ lại) không thể kết luận qua một lần đo RAM. Quan sát qua nhiều lượt mở, đóng và sau khi công việc kết thúc. **Memory Pressure** (chỉ báo macOS về khả năng đáp ứng nhu cầu bộ nhớ) dựa trên nhiều yếu tố, không chỉ phần trăm RAM. B có tác vụ sao chép tệp trên ổ theo dõi; ghi công cụ, mốc đo, phạm vi và tình trạng tệp vừa mở hay chưa. Lặp lại cùng thao tác sau khi sao chép xong để đối chiếu.
+
+Nếu xuất video báo thiếu chỗ, so **ước tính tệp xuất 6 GB** với **4 GB còn trống** ở ổ đích, không so với tổng sức chứa 256 GB. Ví dụ này thiếu khoảng 2 GB. Không dùng kích thước tệp nguồn thay ước tính đầu ra.
 
 ## Tài liệu tham khảo
 

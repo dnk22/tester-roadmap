@@ -38,11 +38,16 @@ references:
     verifiedAt: "2026-12-16"
 ---
 
-import Term from "../../../../../features/learning/Term.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import memoryRolesNarrow from "../../../../../assets/learning/newbie/n01/n01-02-memory-roles-narrow.svg?url&no-inline";
+import memoryRolesWide from "../../../../../assets/learning/newbie/n01/n01-02-memory-roles-wide.svg?url&no-inline";
+import metricComparisonNarrow from "../../../../../assets/learning/newbie/n01/n01-02-metric-comparison-narrow.svg?url&no-inline";
+import metricComparisonWide from "../../../../../assets/learning/newbie/n01/n01-02-metric-comparison-wide.svg?url&no-inline";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
 
-Bạn sửa một khoản trong bảng chi phí. Ô tổng lập tức đổi từ **50** thành **55**, dù bạn chưa bấm Lưu. Máy lấy đâu ra số mới? Và lần sau mở tệp, bạn sẽ thấy số nào?
+Bạn sửa một khoản trong bảng chi phí, ô tổng đổi từ **50** thành **55** dù bạn chưa bấm Lưu. Vì sao số mới đã hiện ra, và nếu đóng bảng rồi mở lại tệp thì số nào sẽ còn?
 
 <LearningBlock kind="objectives" locale="vi" id="mục-tiêu" label="Mục tiêu">
 
@@ -54,100 +59,231 @@ Bạn sửa một khoản trong bảng chi phí. Ô tổng lập tức đổi t�
 
 ## Một bảng chi phí, hai kết quả
 
-Tệp mẫu **Chi phí** có hai khoản 30 và 20. Ô tổng chứa công thức cộng hai khoản, nên khi bạn mở bảng, ô này hiện 50. Ứng dụng tự tính lại khi bạn sửa ô. Trong ví dụ này, tính năng tự lưu và đồng bộ đều tắt.
+Tệp mẫu **Chi phí** có hai khoản 30 và 20, tổng là 50. Công thức cộng có sẵn trong bảng và ứng dụng tự tính lại khi bạn sửa một ô. Trong ví dụ này, **tự lưu và đồng bộ đều tắt**.
 
 ### Lúc bảng còn đang mở
 
-Hãy hình dung bạn cất sổ chi tiêu trên giá, chép hai khoản ra giấy nháp rồi tính trên đó. Bạn có thể sửa số trên giấy bao nhiêu lần tùy thích. Cuốn sổ trên giá vẫn ghi số cũ. Máy tính cũng có nơi giữ tài liệu để dùng lâu dài và nơi làm việc với dữ liệu hiện tại.
+| Thành phần                                                                                   | Phần việc trong ví dụ                                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Storage** (nơi giữ tệp đã ghi)                                                             | Giữ tệp qua những lần tắt máy bình thường. **HDD** (ổ cứng dùng đĩa từ quay) và **SSD** (ổ thể rắn thường dùng flash) đều dùng để lưu tệp. Bộ nhớ flash không cần đĩa quay và vẫn giữ dữ liệu khi ngắt điện.           |
+| **Random Access Memory (RAM)** (bộ nhớ làm việc nhanh, giữ tạm dữ liệu và chỉ dẫn đang dùng) | Hệ điều hành đưa phần chương trình cần dùng vào bộ nhớ khi khởi chạy ứng dụng. Ứng dụng đã chạy có thể mở thêm tài liệu. Khi mở bảng Chi phí, ứng dụng đọc các giá trị cần dùng vào RAM. RAM cần điện để giữ nội dung. |
+| **Central Processing Unit (CPU)** (bộ xử lý thực thi chỉ dẫn)                                | Khi bạn đổi 20 thành 25, số 30 vẫn sẵn trong bộ nhớ. CPU thực hiện chỉ dẫn cộng hai giá trị, và ứng dụng cập nhật ô tổng trên màn hình. Không cần đọc lại tệp từ đầu.                                                  |
 
-**Tệp nằm ở đâu trước khi mở?** <Term term="Storage" gloss="bộ nhớ lưu trữ" locale="vi" /> giữ dữ liệu đã ghi qua những lần tắt máy bình thường. Hai loại ổ lưu trữ thường gặp là <Term term="Hard Disk Drive (HDD)" gloss="ổ đĩa cứng" locale="vi" /> dùng đĩa từ quay và <Term term="Solid-State Drive (SSD)" gloss="ổ thể rắn" locale="vi" /> thường dùng bộ nhớ flash. Bộ nhớ flash giữ được dữ liệu ngay cả khi không có điện và không cần đĩa quay.
+<Figure caption="Bảng đang dùng có thể đổi trước khi ứng dụng ghi bản mới. Đường ghi trong hình là thao tác Lưu thành bản sao của ví dụ.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={memoryRolesNarrow}
+      width={288}
+      height={399}
+    />
+    <img
+      src={memoryRolesWide}
+      width={624}
+      height={338}
+      alt="Ứng dụng đọc tệp Chi phí vào RAM. CPU thực hiện phép cộng khi số liệu đổi và ứng dụng hiện kết quả. Lưu thành bản sao tạo tệp Chi phí mới ở nơi lưu; tệp Chi phí vẫn giữ nguyên."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-**Máy làm việc với dữ liệu ở đâu?** <Term term="Random Access Memory (RAM)" gloss="bộ nhớ truy cập ngẫu nhiên" locale="vi" /> đóng vai trò như tờ nháp. Đây là vùng nhớ nhanh, cần điện để giữ nội dung. Khi bạn khởi chạy ứng dụng bảng tính, hệ điều hành đưa phần chương trình cần dùng vào bộ nhớ. Khi ứng dụng đã chạy, bạn có thể mở thêm tài liệu trong chính ứng dụng đó.
-
-Ứng dụng đọc bảng **Chi phí** và giữ các giá trị cần dùng trong RAM. Bạn đổi 20 thành 25. Số 30 của ô đầu vẫn sẵn để dùng lại, nên ứng dụng có thể tính tổng mới mà không phải đọc lại tệp từ đầu. Khác với tờ nháp, RAM có thể chứa cả dữ liệu lẫn các chỉ dẫn của chương trình.
-
-**Bộ phận nào thực hiện phép cộng?** <Term term="Central Processing Unit (CPU)" gloss="bộ xử lý trung tâm" locale="vi" /> thực thi các chỉ dẫn. Hai số 30 và 25 là dữ liệu. Chỉ dẫn cho biết phải làm gì với dữ liệu ấy. Ở mức đơn giản, với một chỉ dẫn cộng, CPU sẽ:
-
-1. **Lấy** chỉ dẫn từ hệ thống bộ nhớ.
-2. **Giải mã** để biết cần cộng và tìm hai giá trị ở đâu.
-3. **Thực thi** phép cộng để có kết quả 55.
-
-Đó mới là một phần nhỏ của công việc. Chương trình còn cần nhiều chỉ dẫn khác để nhận số bạn gõ, xác định ô nào cần tính lại và cập nhật màn hình. Đến đây bạn đã thấy 55, còn tệp gốc vẫn chứa hai khoản 30 và 20.
+Hai số 30 và 25 là **dữ liệu**. Chỉ dẫn cho CPU biết phải làm gì với hai số đó. Ở mức đơn giản, CPU **lấy** chỉ dẫn từ hệ thống bộ nhớ, **giải mã** để biết phải cộng và lấy giá trị ở đâu, rồi **thực thi** phép cộng, ra 55. Ứng dụng còn cần nhiều chỉ dẫn khác để nhận thao tác gõ và cập nhật màn hình. Hình trên chỉ minh họa phần có ích cho việc phân biệt tính lại và ghi tệp.
 
 ### Ba vai trò khi mở ảnh
 
-Thử thay bảng tính bằng một bức ảnh. Ổ lưu trữ giữ tệp ảnh. RAM giữ dữ liệu hình ảnh đang dùng. CPU thực thi các chỉ dẫn của trình xem ảnh, chẳng hạn tính kích thước mới khi bạn phóng to. Cùng một bức ảnh có thể trông to gấp đôi trên màn hình mà tệp ảnh vẫn giữ nguyên.
+Ổ lưu trữ giữ tệp ảnh, RAM giữ dữ liệu ảnh đang dùng, CPU thực thi chỉ dẫn của trình xem ảnh. Khi bạn phóng to gấp đôi trên màn hình, trình xem có thể tính lại kích thước hiển thị mà tệp ảnh vẫn giữ nguyên.
 
 ### Từ số đang hiện đến tệp đã ghi
 
-Khi làm việc với tệp, bạn thường gặp hai thao tác <Term term="Input/Output (I/O)" gloss="vào/ra" locale="vi" />. **Đọc** lấy dữ liệu từ tệp để dùng. **Ghi** tạo hoặc cập nhật dữ liệu ở nơi lưu. Chính lựa chọn lúc ghi quyết định bạn cần tìm kết quả ở đâu.
+Trong ví dụ làm việc với tệp, **I/O** (Input/Output: thao tác đưa dữ liệu vào hoặc ra) gồm **đọc** để lấy dữ liệu dùng và **ghi** để tạo hoặc cập nhật dữ liệu ở nơi lưu. Việc tính lại ô tổng không thay cho thao tác ghi.
 
-Quay lại bảng đang hiện 55. Bạn muốn giữ cả hai phương án chi tiêu, nên chọn **Lưu thành bản sao** và đặt tên **Chi phí mới**. Theo yêu cầu, thao tác này phải giữ nguyên bản gốc. Ghi lại thư mục của từng tệp. Đóng các cửa sổ bảng tính mẫu, không lưu thêm vào bản gốc. Sau đó mở từng tệp từ đúng vị trí để tránh nhầm với bảng đang mở:
+Bạn muốn giữ cả hai phương án chi tiêu. Khi bảng đang hiện 55, chọn **Lưu thành bản sao**, đặt tên **Chi phí mới**. Theo yêu cầu, thao tác này phải giữ nguyên bản gốc. Bảng dưới theo dõi bản đang dùng và hai tệp ở nơi lưu:
 
-| Tệp mở lại  | Hai khoản cần thấy | Tổng |
-| ----------- | ------------------ | ---- |
-| Chi phí mới | 30 và 25           | 55   |
-| Chi phí     | 30 và 20           | 50   |
+<div class="lc-table-scroll" role="region" aria-label="Bốn trạng thái của bảng đang mở và hai tệp đã ghi" tabIndex="0">
 
-Hai số đều đúng vì chúng thuộc hai tệp khác nhau. Nếu chỉ mở bản sao, bạn có thể bỏ sót việc ứng dụng ghi đè cả bản gốc. Nếu ứng dụng có tự lưu, hãy xác định thay đổi được gửi đến bản nào và vào lúc nào trước khi dự đoán kết quả.
-
-Mở lại tệp giúp kiểm tra tính năng lưu theo cách người dùng trải nghiệm. Bên trong máy, hệ điều hành có thể giữ tạm dữ liệu trong **bộ nhớ đệm** để dùng lại nhanh. Ví dụ, [cơ chế ghi tệp qua bộ nhớ đệm của Windows](https://learn.microsoft.com/en-us/windows/win32/fileio/file-caching) cho phép ghi xuống ổ sau. Vì vậy, mở lại thành công chưa cho biết chính xác lúc nào ổ nhận dữ liệu.
-
-## Đọc một quan sát mẫu
-
-Giả sử mở một bảng báo cáo lớn mất nhiều thời gian hơn hôm qua. Công cụ theo dõi trên máy hiện cùng lúc **8 GB**, **73%** và **30 MB/s**. Mỗi số trả lời một câu hỏi khác nhau.
-
-- **Có bao nhiêu?** <Term term="Byte (B)" gloss="đơn vị đo lượng dữ liệu" locale="vi" /> và các bội số dùng để đo dung lượng. Theo cách đếm thập phân, 1 megabyte (MB) bằng 1 triệu byte, 1 gigabyte (GB) bằng 1.000 MB, 1 terabyte (TB) bằng 1.000 GB. Giữ đúng nhãn công cụ: 1 MiB bằng 1.048.576 byte, khác 1 MB; tương tự, GiB khác GB.
-- **Bận đến mức nào?** Tỷ lệ phần trăm sử dụng CPU toàn máy cho biết phần khả năng xử lý đã dùng trong khoảng đo. Con số này có thể thay đổi liên tục dù máy vẫn dùng cùng một bộ xử lý.
-- **Mỗi giây đọc hoặc ghi bao nhiêu?** MB/s là số megabyte mỗi giây. Một lượt đọc lớn có thể chuyển lượng dữ liệu bằng nhiều lượt nhỏ. Vì thế MB/s đo lượng dữ liệu theo thời gian, khác với số lượt đọc mỗi giây.
-
-Dưới đây là **số liệu minh họa** cho hai lần mở cùng tệp trên cùng máy, cùng bản ứng dụng đã chạy sẵn. Bấm giờ từ lúc chọn **Mở** đến lúc thao tác được với bảng. Ghi chỗ trống trước khi mở, lấy số RAM ở giây thứ 4 và tính các mức trung bình trong 4 giây đầu của mỗi lượt.
-
-<div class="lc-table-scroll" role="region" aria-label="Đối chiếu hai lượt mở tệp báo cáo mẫu" tabIndex="0">
-
-| Quan sát                 | Lượt A     | Lượt B     |
-| ------------------------ | ---------- | ---------- |
-| Thời gian mở             | 6 giây     | 11 giây    |
-| CPU toàn máy, trung bình | 48%        | 73%        |
-| RAM đang dùng / tổng     | 5,6 / 8 GB | 6,8 / 8 GB |
-| Chỗ trống trên ổ         | 24 GB      | 24 GB      |
-| Đọc từ ổ, trung bình     | 12 MB/s    | 30 MB/s    |
-| Ghi vào ổ, trung bình    | 1 MB/s     | 9 MB/s     |
+| Trạng thái                | Đang dùng trong RAM / đang hiện | Tệp Chi phí  | Tệp Chi phí mới |
+| ------------------------- | ------------------------------- | ------------ | --------------- |
+| Ban đầu                   | Chưa mở bảng                    | 30 + 20 = 50 | Chưa có         |
+| Sau khi mở                | Đọc 30 và 20; hiện tổng 50      | 30 + 20 = 50 | Chưa có         |
+| Sau khi sửa 20 thành 25   | Tính lại và hiện 30 + 25 = 55   | 30 + 20 = 50 | Chưa có         |
+| Sau khi lưu thành bản sao | Bảng vẫn hiện 30 + 25 = 55      | 30 + 20 = 50 | 30 + 25 = 55    |
 
 </div>
 
-Lượt B lâu hơn **5 giây**. Để biết 11 giây có đạt yêu cầu hay không, bạn cần thêm ngưỡng thời gian cho phép. Hãy đối chiếu ba nhóm số liệu trước khi giải thích vì sao B lâu hơn:
+Ghi thư mục của từng tệp. Đóng các cửa sổ bảng mẫu mà không lưu thêm vào **Chi phí**, rồi mở lại từng tệp từ đúng thư mục. Tệp mới phải có 30 và 25, tổng 55; tệp gốc phải còn 30 và 20, tổng 50. Nếu chỉ mở bản sao, bạn có thể bỏ sót việc bản gốc cũng bị ghi đè. Với ứng dụng có tự lưu, trước hết phải xác định ứng dụng ghi vào bản nào và lúc nào; không áp nguyên kết quả của bảng trên.
 
-- **CPU:** 73% là trung bình toàn máy trong 4 giây đầu. Khoảng đo này chưa bao gồm 7 giây còn lại, và các ứng dụng khác cũng dùng CPU.
-- **Ổ lưu trữ:** 30 MB/s trong 4 giây tương ứng khoảng 120 MB đọc trên ổ đang theo dõi. Nhiều chương trình có thể cùng đọc ổ đó. Muốn biết kích thước tệp báo cáo, hãy xem thông tin của chính tệp.
-- **RAM:** tại giây thứ 4, toàn máy dùng 6,8 GB trong tổng số 8 GB. Muốn biết riêng ứng dụng bảng tính dùng bao nhiêu, cần xem số liệu của ứng dụng.
+Mở lại thành công kiểm tra hai bản tệp theo cách người dùng sử dụng tính năng. Điều đó không cho biết chính xác lúc dữ liệu được ghi xuống ổ vật lý. Hệ điều hành có thể giữ dữ liệu tạm trong **bộ nhớ đệm** để dùng lại nhanh. Ví dụ, [cơ chế ghi tệp qua bộ nhớ đệm của Windows](https://learn.microsoft.com/en-us/windows/win32/fileio/file-caching) cho phép ghi xuống ổ sau.
 
-<LearningCallout variant="mistake" locale="vi" misconception="RAM dùng nhiều hơn ở lượt B chứng tỏ ứng dụng đang rò rỉ bộ nhớ.">
+Bạn đang đọc các trạng thái đã cho của một bảng mẫu. Tự lưu và đồng bộ đều tắt. Chọn cách giải thích, rồi đối chiếu với phản hồi. Không có thao tác nào mở hoặc ghi tệp trên máy bạn.
 
-Ứng dụng có thể cần thêm bộ nhớ khi xử lý tài liệu. <Term term="Memory leak" gloss="rò rỉ bộ nhớ" locale="vi" /> xảy ra khi bộ nhớ không còn cần thiết vẫn bị giữ lại. Muốn tìm dấu hiệu này, hãy theo dõi ứng dụng qua nhiều lượt mở và đóng tài liệu, kể cả sau khi công việc đã kết thúc.
+<InteractiveBlock
+  definition={{
+    id: "n01-working-memory",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Số đang hiện hay số đã ghi?",
+      steps: [
+        {
+          id: "edit-no-write",
+          context:
+            "Tệp Chi phí ban đầu có 30 và 20. Bạn mở bảng, sửa 20 thành 25 và thấy ô tổng đổi thành 55. Bạn chưa lưu.",
+          records: [
+            {
+              label: "Đang hiện",
+              text: "30 + 25 = 55",
+            },
+            {
+              label: "Bản gốc trước khi sửa",
+              text: "30 + 20 = 50",
+            },
+            {
+              label: "Tự lưu / đồng bộ",
+              text: "Tắt",
+            },
+          ],
+          prompt:
+            "Nếu đóng bảng mà không lưu thêm, điều gì giải thích số sẽ thấy khi mở lại bản gốc?",
+          options: [
+            {
+              id: "edit-overwrites",
+              label: "Mở lại thấy 55 vì ứng dụng đã tính số mới.",
+              feedback:
+                "Ứng dụng đã dùng dữ liệu trong RAM để tính lại. Chưa có thao tác ghi, tự lưu và đồng bộ đều tắt, nên số tính lại không thay bản gốc trong ví dụ này.",
+            },
+            {
+              id: "working-copy-only",
+              label:
+                "Mở lại thấy 50 vì ứng dụng chưa ghi thay đổi vào bản gốc.",
+              feedback:
+                "Đúng: 55 thuộc bảng đang dùng; 50 thuộc tệp đã ghi. Muốn bản gốc đổi, phải có thao tác hoặc tính năng thật sự ghi vào bản gốc.",
+            },
+            {
+              id: "edit-has-no-effect",
+              label: "Mở lại thấy 50 vì sửa ô không làm ứng dụng tính lại.",
+              feedback:
+                "Tệp gốc vẫn là 50, nhưng lý do không đúng. Ứng dụng đã tính lại và màn hình đã hiện 55. Điều chưa xảy ra là ghi thay đổi vào tệp gốc.",
+            },
+          ],
+        },
+        {
+          id: "save-check-both",
+          context:
+            "Từ bảng đang hiện 55, bạn chọn Lưu thành bản sao, đặt tên Chi phí mới rồi đóng cửa sổ mà không lưu thêm vào Chi phí.",
+          records: [
+            {
+              label: "Số đang hiện trước khi lưu",
+              text: "30 + 25 = 55",
+            },
+            {
+              label: "Yêu cầu",
+              text: "Có bản mới, giữ nguyên bản gốc",
+            },
+            {
+              label: "Nơi lưu",
+              text: "Thư mục đã ghi cho từng tệp",
+            },
+          ],
+          prompt:
+            "Nên mở lại tệp nào để phát hiện cả lỗi không lưu bản mới lẫn lỗi ghi đè bản gốc?",
+          options: [
+            {
+              id: "test-copy-only",
+              label: "Chỉ mở Chi phí mới và kiểm tra tổng 55.",
+              feedback:
+                "Đúng tổng 55 trong bản mới vẫn chưa cho biết bản gốc có bị đổi hay không. Mở thêm Chi phí để kiểm tra bản gốc còn 30 và 20.",
+            },
+            {
+              id: "test-original-only",
+              label: "Chỉ mở Chi phí và kiểm tra tổng 50.",
+              feedback:
+                "Đúng tổng 50 trong bản gốc vẫn chưa xác nhận bản mới có mặt và đúng nội dung. Mở thêm Chi phí mới để kiểm tra 30 và 25.",
+            },
+            {
+              id: "test-both",
+              label:
+                "Mở cả Chi phí và Chi phí mới tại đúng thư mục, rồi so hai khoản ở mỗi tệp.",
+              feedback:
+                "Đúng: bản gốc phải giữ 30 và 20, tổng 50; bản mới cần có 30 và 25, tổng 55. Đây là kiểm tra hai tệp mà người dùng mở lại được, không phải phép đo thời điểm ghi xuống ổ vật lý.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+  locale="vi"
+/>
 
-Trên macOS, <Term term="Memory Pressure" gloss="áp lực bộ nhớ" locale="vi" /> cho biết hệ thống đáp ứng nhu cầu bộ nhớ ra sao. Chỉ báo dựa trên nhiều yếu tố, khác với phần trăm RAM đang dùng. Chỉ nhìn vào áp lực bộ nhớ cũng chưa đủ để kết luận có rò rỉ.
+## Đọc một quan sát mẫu
 
-</LearningCallout>
+Bạn mở bảng báo cáo và thấy công cụ theo dõi hiện **8 GB**, **73%**, **30 MB/s**. Ba số không cùng đo một thứ:
+
+| Cách đọc                | Số đang nói về điều gì?                                                                                                                                                                            |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Dung lượng**          | **Byte (B)** là đơn vị đo lượng dữ liệu. Theo hệ thập phân: 1 MB = 1.000.000 B; 1 GB = 1.000 MB; 1 TB = 1.000 GB. Giữ nguyên nhãn công cụ: 1 MiB = 1.048.576 B, không phải 1 MB; GiB cũng khác GB. |
+| **Mức sử dụng**         | Tỷ lệ CPU toàn máy là phần khả năng xử lý đã dùng trong khoảng đo. Tỷ lệ có thể đổi dù bộ xử lý không đổi.                                                                                         |
+| **Tốc độ đọc hoặc ghi** | MB/s là lượng dữ liệu chuyển mỗi giây, không phải số lượt đọc hay ghi mỗi giây. Một lượt đọc lớn có thể chuyển lượng dữ liệu bằng nhiều lượt đọc nhỏ.                                              |
+
+Dưới đây là **số liệu minh họa**. Hai lượt dùng cùng máy, mở cùng tệp, cùng bản ứng dụng đã chạy sẵn. Cả hai lượt đều bắt đầu bấm giờ ngay khi chọn **Mở** và dừng khi thao tác được với bảng.
+
+<div class="lc-table-scroll" role="region" aria-label="Đối chiếu số liệu cùng phạm vi của hai lượt mở báo cáo" tabIndex="0">
+
+| Quan sát                                    | Lượt A     | Lượt B     |
+| ------------------------------------------- | ---------- | ---------- |
+| Thời gian mở đến khi thao tác được          | 6 giây     | 11 giây    |
+| CPU toàn máy, trung bình 4 giây đầu         | 48%        | 73%        |
+| RAM toàn máy đang dùng / tổng, ở giây thứ 4 | 5,6 / 8 GB | 6,8 / 8 GB |
+| Chỗ trống trên ổ trước khi mở               | 24 GB      | 24 GB      |
+| Đọc trên ổ theo dõi, trung bình 4 giây đầu  | 12 MB/s    | 30 MB/s    |
+| Ghi trên ổ theo dõi, trung bình 4 giây đầu  | 1 MB/s     | 9 MB/s     |
+
+</div>
+
+<Figure caption="Chỉ so độ dài thanh A và B trong cùng một ô. Mốc 30 GB ở ô chỗ trống là giới hạn của thang, không phải dung lượng ổ. Các số đo chưa đủ để kết luận vì sao lượt B mở lâu hơn.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1040px)"
+      srcSet={metricComparisonNarrow}
+      width={288}
+      height={695}
+    />
+    <img
+      src={metricComparisonWide}
+      width={592}
+      height={347}
+      alt="Biểu đồ đối chiếu số liệu minh họa ở bảng trên: lượt B mở lâu hơn; CPU, RAM đang dùng và tốc độ đọc, ghi cao hơn. Chỗ trống trên ổ trước khi mở bằng nhau."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Lượt B lâu hơn 5 giây. Muốn biết 11 giây có đạt yêu cầu không, cần biết thời gian cho phép. Đọc số đo đúng phạm vi trước khi tìm hiểu vì sao B lâu hơn:
+
+- **CPU:** 73% là trung bình toàn máy trong 4 giây đầu, không tính 7 giây còn lại và không phải số đo riêng của ứng dụng bảng tính.
+- **RAM:** 6,8/8 GB là số của toàn máy tại giây thứ 4. Muốn biết riêng ứng dụng bảng tính dùng bao nhiêu, hãy tìm số đo của ứng dụng.
+- **Ổ lưu trữ:** 30 MB/s nhân 4 giây là khoảng **120 MB đã đọc trên ổ theo dõi**. Nhiều tác vụ có thể cùng đọc ổ. Muốn biết kích thước tệp báo cáo, xem thông tin của chính tệp.
+
+**Memory Pressure** (chỉ báo trên macOS về khả năng đáp ứng nhu cầu bộ nhớ) dựa trên nhiều yếu tố, không chỉ phần trăm RAM đang dùng. **Memory Leak** (bộ nhớ không còn cần nhưng vẫn bị giữ lại) là một vấn đề khác. Một số đo RAM cao hay một lần thấy áp lực bộ nhớ cao chưa cho thấy ứng dụng bị rò rỉ. Hãy quan sát ứng dụng qua nhiều lần mở, đóng tài liệu và sau khi công việc đã kết thúc.
 
 ## Ghi bằng chứng theo thời điểm
 
-Bạn nhận ra máy đang sao chép tệp trong lượt B. Hãy ghi điều đó cùng kết quả: “Từ lúc chọn Mở đến lúc sửa được ô đầu tiên mất 11 giây. Trong lúc chờ, máy đang sao chép tệp trên cùng ổ.”
+Trong lượt B, máy còn sao chép một tệp trên cùng ổ. Bạn có thể ghi: “Từ lúc chọn Mở đến lúc sửa được ô đầu tiên mất 11 giây. Trong lúc chờ, máy đang sao chép tệp trên cùng ổ.”
 
-Ghi thêm công cụ đo, thời điểm và phạm vi từng chỉ số. Chờ sao chép xong rồi lặp lại vài lần với cùng máy, bản ứng dụng, tệp và cách bấm giờ. Ghi cả việc tệp vừa được mở, vì dữ liệu còn trong bộ nhớ đệm có thể giúp lần sau nhanh hơn. Như vậy, bạn có thêm cơ sở so sánh thay vì quy lần mở chậm cho một việc tình cờ diễn ra cùng lúc.
+Chờ sao chép xong rồi thử lại vài lần với cùng máy, cùng tệp, cùng bản ứng dụng và cách bấm giờ. Ghi công cụ, thời điểm và phạm vi từng số đo. Ghi cả việc tệp vừa được mở hay chưa: dữ liệu còn trong bộ nhớ đệm có thể làm lần sau nhanh hơn. Việc sao chép diễn ra cùng lúc là thông tin để so sánh, chưa đủ để gọi là nguyên nhân.
 
 ### Đổi tình huống: xem trước được, xuất video không xong
 
-Một đoạn phim mẫu phát được, nhưng khi chọn **Xuất video**, bạn thấy “Không đủ chỗ trống”. Xem trước cần đọc và phát nội dung. Xuất còn cần ghi một tệp mới.
+Đoạn phim mẫu phát được, nhưng khi chọn **Xuất video**, ứng dụng báo “Không đủ chỗ trống”. Xem trước cần đọc và phát nội dung. Xuất video còn cần ghi một tệp mới.
 
-Ổ đích có tổng dung lượng 256 GB, còn trống 4 GB. Nếu ứng dụng ước tính tệp xuất cần 6 GB, hãy so **6 GB với 4 GB**. Tệp mới vượt chỗ trống khoảng 2 GB dù nhỏ hơn nhiều so với sức chứa của ổ.
+Ổ đích có 256 GB dung lượng, còn trống 4 GB. Ứng dụng ước tính tệp xuất cần 6 GB: so **6 GB cần ghi** với **4 GB còn trống**, tức thiếu khoảng **2 GB**. Dung lượng toàn ổ không phải số cần so ở đây.
 
-Khi báo lại, nêu thao tác, ổ đích, chỗ trống lúc xuất và nguyên văn thông báo. Nếu chưa có ước tính, ghi rõ điều đó thay vì lấy kích thước tệp nguồn làm kích thước đầu ra. Bạn có thể thu thập bằng chứng này mà không cần làm đầy ổ hay xóa dữ liệu thật. Thiếu chỗ cũng khác với hỏng ổ.
+Ghi thao tác, ổ đích, chỗ trống lúc xuất và nguyên văn thông báo. Nếu chưa có ước tính đầu ra, ghi rõ; đừng lấy kích thước tệp nguồn thay thế. Bạn không cần làm đầy ổ, xóa dữ liệu thật hay kết luận ổ hỏng để ghi nhận tình huống này.
 
 <LearningBlock kind="takeaways" locale="vi" id="ghi-nhớ" label="Ghi nhớ">
 
-- CPU thực thi chỉ dẫn, RAM giữ dữ liệu đang dùng, ổ lưu trữ giữ dữ liệu đã ghi.
-- Khi lưu bản sao, mở lại cả hai tệp để biết bản nào thay đổi.
-- Đọc số đo cùng đơn vị, phạm vi và thời điểm. Đối chiếu nhiều lượt trước khi giải thích nguyên nhân.
+- Tính và hiện số mới không đồng nghĩa với ghi lại tệp. Khi lưu thành bản sao, mở lại cả bản gốc lẫn bản sao.
+- Một số đo chỉ có ý nghĩa khi đi kèm đơn vị, phạm vi và thời điểm. Muốn lý giải một lượt mở chậm, bạn hãy so sánh giữa các lượt có điều kiện tương đồng.
 
 </LearningBlock>
