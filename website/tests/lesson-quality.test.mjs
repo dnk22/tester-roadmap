@@ -183,6 +183,73 @@ test("an emitted Copy button that can also submit a form is not chrome", () => {
   );
 });
 
+test("an emitted Copy button in a native link may navigate and is not chrome", () => {
+  for (const href of ["#copy-target", ""]) {
+    assert.equal(
+      unsupportedControls(
+        table +
+          details +
+          `<a href="${href}">${httpCopy}</a><p id="copy-target">Target</p>`,
+      ).length,
+      1,
+      href,
+    );
+  }
+  assert.equal(
+    unsupportedControls(
+      table +
+        details +
+        '<a href="#copy-target">Separate link</a>' +
+        httpCopy +
+        '<p id="copy-target">Target</p>',
+    ).length,
+    0,
+  );
+  assert.equal(
+    unsupportedControls(table + details + `<a>${httpCopy}</a>`).length,
+    0,
+  );
+});
+
+test("parser-associated form ownership can exist without a form ancestor", () => {
+  const unclosed = '<table><form id="parser-form"></table>';
+  const body = table + details + httpCopy;
+  const shell = wrap(body).replace("<article", unclosed + "<article");
+  assert.equal(
+    unsupportedControls(table + details + unclosed + httpCopy).length,
+    1,
+  );
+  assert.equal(
+    inspectLesson(shell, lesson, "/learn/example/").issues.filter((issue) =>
+      issue.startsWith("Unsupported standalone control"),
+    ).length,
+    1,
+  );
+
+  // Even an apparent closing tag in malformed table context may not be
+  // bound to the form element by the parser. Do not guess its ownership.
+  const ambiguousClosed =
+    '<table><form id="parser-form"></form></table>' + httpCopy;
+  assert.equal(
+    unsupportedControls(table + details + ambiguousClosed).length,
+    1,
+  );
+  const wellFormed = '<form id="closed-form"></form>';
+  for (const copy of [httpCopy, wellFormed + httpCopy, httpCopy + wellFormed]) {
+    assert.equal(unsupportedControls(table + details + copy).length, 0);
+  }
+  const closedShell = wrap(body).replace("<article", wellFormed + "<article");
+  const laterShell = wrap(body).replace("<footer>", "<footer>" + wellFormed);
+  assert.deepEqual(
+    inspectLesson(closedShell, lesson, "/learn/example/").issues,
+    [],
+  );
+  assert.deepEqual(
+    inspectLesson(laterShell, lesson, "/learn/example/").issues,
+    [],
+  );
+});
+
 test("a disabled or repurposed Copy-shaped button is not framework chrome", () => {
   const handler = 'onclick="recordAction()"';
   const cases = {

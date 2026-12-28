@@ -1,4 +1,4 @@
-import { parse, serializeOuter } from "parse5";
+import { html as parse5Html, parse, serializeOuter } from "parse5";
 import { sha256 } from "./scope.mjs";
 import {
   admittedPathIdentity,
@@ -77,7 +77,24 @@ function find(node, predicate) {
 }
 const elements = (node, tag) => find(node, (child) => child.tagName === tag);
 
-function expressiveCodeCopy(button) {
+function possibleFormOwner(button, formLocations) {
+  const start = button.sourceCodeLocation?.startTag?.startOffset;
+  if (!Number.isInteger(start)) return true;
+  // DOM ancestry alone cannot establish a native button's form owner.
+  // Malformed table/form markup can leave the parser's form pointer active
+  // after the form element has left the stack. Only exclude a preceding
+  // form from consideration if the parser records its explicit closing tag.
+  return formLocations.some((location) => {
+    const formStart = location?.startTag?.startOffset;
+    const formEnd = location?.endTag?.endOffset;
+    return (
+      !Number.isInteger(formStart) ||
+      (formStart < start && (!Number.isInteger(formEnd) || formEnd > start))
+    );
+  });
+}
+
+function expressiveCodeCopy(button, formLocations) {
   const attributes = attrs(button);
   const { title, "data-copied": copied, "data-code": payload } = attributes;
   // This is rendering chrome, not a learner action. Match the emitted button
@@ -87,18 +104,20 @@ function expressiveCodeCopy(button) {
     title !== "Copy to clipboard" ||
     copied !== "Copied!" ||
     !payload?.trim() ||
-    Object.keys(attributes).length !== 3
+    Object.keys(attributes).length !== 3 ||
+    possibleFormOwner(button, formLocations)
   )
     return false;
   const hasInlineHandler = (node) =>
     node.attrs?.some(({ name }) => /^on[a-z]/u.test(name));
   // The emitted button has no type. It must not also submit a form, inherit
-  // disabled state or run an authored inline handler along its event path.
+  // disabled state, navigate a link or run an authored inline handler.
   // An explicit form attribute is already rejected by the exact attribute set.
   for (let owner = button.parentNode; owner; owner = owner.parentNode) {
     if (
       owner.tagName === "form" ||
       (owner.tagName === "fieldset" && "disabled" in attrs(owner)) ||
+      (["a", "area"].includes(owner.tagName) && "href" in attrs(owner)) ||
       hasInlineHandler(owner)
     )
       return false;
@@ -525,7 +544,7 @@ function locateSource(lesson, text, section) {
 }
 
 export function inspectLesson(html, lesson, route) {
-  const doc = parse(html);
+  const doc = parse(html, { sourceCodeLocationInfo: true });
   const [body, ...duplicates] = find(
     doc,
     (node) =>
@@ -542,6 +561,11 @@ export function inspectLesson(html, lesson, route) {
       ...(predicate(child) ? [child] : []),
       ...all(child, predicate),
     ]);
+  const formLocations = all(
+    doc,
+    (node) =>
+      node.tagName === "form" && node.namespaceURI === parse5Html.NS.HTML,
+  ).map((node) => node.sourceCodeLocation);
   const issues = [];
   const allIslands = all(body, (child) =>
     hasClass(child, "learning-interactive"),
@@ -731,7 +755,7 @@ export function inspectLesson(html, lesson, route) {
         .forEach((child) => visit(child, revealBy));
     } else {
       if (
-        (tag === "button" && !expressiveCodeCopy(node)) ||
+        (tag === "button" && !expressiveCodeCopy(node, formLocations)) ||
         ["input", "select", "textarea"].includes(tag)
       )
         issues.push(
