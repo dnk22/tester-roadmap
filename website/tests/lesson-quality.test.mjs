@@ -183,6 +183,23 @@ test("an emitted Copy button that can also submit a form is not chrome", () => {
   );
 });
 
+test("a disabled or repurposed Copy-shaped button is not framework chrome", () => {
+  const handler = 'onclick="recordAction()"';
+  const cases = {
+    disabledAncestor: `<fieldset disabled>${httpCopy}</fieldset>`,
+    holderHandler: httpCopy.replace('class="copy"', `class="copy" ${handler}`),
+    iconHandler: httpCopy.replace(
+      "><div></div></button>",
+      `><div ${handler}></div></button>`,
+    ),
+    ancestorHandler: `<section ${handler}>${httpCopy}</section>`,
+  };
+  for (const [name, body] of Object.entries(cases)) {
+    assert.notEqual(body, httpCopy, name);
+    assert.equal(unsupportedControls(table + details + body).length, 1, name);
+  }
+});
+
 test("framework markup never exempts unrelated buttons or other standalone controls", () => {
   const ordinary = "<button>Run request</button>";
   const insideWrapper = httpCopy.replace(/<\/div>$/u, ordinary + "</div>");

@@ -90,10 +90,19 @@ function expressiveCodeCopy(button) {
     Object.keys(attributes).length !== 3
   )
     return false;
-  // The emitted button has no type. A form owner would also make it submit;
-  // an explicit form attribute is already rejected by the exact attribute set.
-  for (let owner = button.parentNode; owner; owner = owner.parentNode)
-    if (owner.tagName === "form") return false;
+  const hasInlineHandler = (node) =>
+    node.attrs?.some(({ name }) => /^on[a-z]/u.test(name));
+  // The emitted button has no type. It must not also submit a form, inherit
+  // disabled state or run an authored inline handler along its event path.
+  // An explicit form attribute is already rejected by the exact attribute set.
+  for (let owner = button.parentNode; owner; owner = owner.parentNode) {
+    if (
+      owner.tagName === "form" ||
+      (owner.tagName === "fieldset" && "disabled" in attrs(owner)) ||
+      hasInlineHandler(owner)
+    )
+      return false;
+  }
   const significant = (node) =>
     children(node).filter(
       (child) =>
@@ -130,6 +139,7 @@ function expressiveCodeCopy(button) {
     extraCopy.length ||
     !emptyDiv(icon) ||
     skip(icon) ||
+    hasInlineHandler(icon) ||
     extraButton.length
   )
     return false;
