@@ -9,7 +9,7 @@
 
 ## Resume / next action
 
-Finish N06 R0 first. Reconcile actual final N06 current head, Ready state, independent evidence/CI, stopped workers/no writes; or integrated terminal record. At first safe existing intake, verify current dev/policy/approved pinned N07 scope, no competing claim/branch/PR/writers and applicable findings; atomically claim N07 on independent fresh dev branch, RF-01 then RF-02–07. Do not repeat research or bypass current gates. Preserve separate PO review/merge authority.
+N06 prerequisite was integrated and obsolete checkout cleanup was completed before N07 exclusive intake. Historical admission and prerequisite evidence remains in the sections below. N07 is the sole active parent in Draft PR #140; its exact reviewed product is 0cca7a7c3d6a99cb9a0cd92d88037415f6f026c0344a446c6a927d1f1ee28d73 (remote source dc86fa0d86e49fcf8d49a863d316101cfc8afc2a). PO authorized existing internal supplemental evidence for before baseline and after Overview/unchanged Quiz journey; use actual CI-linked lesson artifacts, without additional workflow or repackaging. Complete independent ER-05 on corrected frozen report, exact-candidate CI and independent ER-06; no merge/publication or N08/N09 claim within this execution record.
 
 ## Checkpoints and verification
 
@@ -81,6 +81,30 @@ MP before internal exception11:23 as above, after internal exception16:31 record
 ### Independent final product and execution review distinction
 Independent AR08 n07_final_ar08 **PRODUCT PASS**, exact local 7c703d8/product0cca7a7… and remote Draft source dc86fa0, all12 product blobs independently exact. Actual independent product receipt7,383 UTF-8 B SHA2563422408747159d8aa713bf1737c4fe1db868261df9d46a9fecec44c673227daf. No unresolved material N07 product finding, actual scoped before/after PO delivery exceptions, protected source, four official PDF types/eight pages, actual local and official browser/feedback, independent CP03/04/05/06/07/08/local CP09 and distinct learner limitations. All applicable explicit reviews: CP05 .01 PASS99.50 weights30/25/20/15/10 actual 100/98/100/100/100; .02 exact retained prototype99/98.75 and integrated assets/native state, .00 orientation PASS. CP05 B .03/.04 independent explicit PASS actual revised cards, native timeline and board, REF14 closed. Actual exact independent CP06 PASS all4 separately with final live shape/print/noJS and existing mechanism; CP07/local CP09 separate. Actual prior initial Website remains FAIL (missing active bindings and unchanged separate synthetic fixture failure). No CI or ER05/ER06 inferred from product PASS. Freeze this exact record and four machine receipts for independent ER05; only append actual audit afterward, no self approval.
 
+### Agent Registry
+
+See ER01–04 actual role/assignment ledger and RF-01/RF-02 assignment records above for actual agent identifiers, roles, model-selection limits and assignment status. No provider/model telemetry is inferred.
+
+### Assignment Log
+
+See actual exclusive claim, RF-01, RF-02 and RF03–RF07 ledger above for scoped assignments, predecessors, results, evidence and bounded corrections.
+
+### Role Compliance
+
+See Scope, authority and runtime and ER01–04 actual role/assignment ledger above. Lead coordination and administrative Git/materialization are separated from authoring, independent educational/technical review, learner work and product audit.
+
+### Workflow Compliance
+
+See RF-01/RF-02 evidence, Explicit CP05 and CP08 visual/educational coverage, RF06 local actual verification, and machine receipts below. The explicit integrated CP05 native/board receipts for .01/.03/.04 were finalized during final review after earlier design/CP04/08 visual learning-fit evidence, not a standalone CP05 pre-integration PASS. .02 actual prototypes were independently approved before integration. ER-05 and ER-06 are distinct subsequent checks; no green final CI claim is made here.
+
+### Independence Audit
+
+See actual role/assignment ledger, CP05/CP08 learner adjudications and Independent final product and execution review distinction. Strict learner isolation and actual model/effort remain UNKNOWN; no human learner score or unsupported learner PASS. Independent AR-08 audits this frozen report separately.
+
+### Deviations
+
+See Scope, authority and runtime, actual RF03–RF07 evidence and RF06/MP record above for scoped PO supplemental delivery approvals, interrupted/resumed execution, initial official CI failures, candidate rebind and nonmaterial density/pagination dispositions. No governance waiver, DB authority, merge authority or fabricated stage chronology is inferred. Prior report snapshot 88b15ac1eda2ddf5e8f9ada1cb75aafe6796fdd1 (57,158 UTF-8 B; SHA256 dd8f29e3c0a938bdd20497825c6d89659110d35fc42b52201f1d6ec5579bd80b) is preserved; this is its narrow documentation clarification prior to independent ER-05.
+
 ## Active exact four-unit machine receipts
 
 ```lesson-quality
@@ -99,7 +123,7 @@ Independent AR08 n07_final_ar08 **PRODUCT PASS**, exact local 7c703d8/product0cc
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Actual exact official downloadable PDF, two A4 pages, all 4 layout texts and eight page rasters match independently inspected local UI PDFs; readable complete teaching, no clipping or answer-key exposure, nonmaterial pagination disclosed.",
+    "observation": "Actual exact official downloadable PDF, two A4 pages, all 4 layout texts and eight page rasters match independently inspected local UI PDFs; readable complete teaching, no clipping or accidental disclosure of reserved screen assessment/feedback; standalone worked examples retained; answer-hidden bundles exclude protected material; nonmaterial pagination disclosed.",
     "sha256": "595d639f65bc0072ffaf851b6470d897639590c09f367be18ee3223e405e8b5b"
   },
   "producers": [
@@ -173,7 +197,7 @@ Independent AR08 n07_final_ar08 **PRODUCT PASS**, exact local 7c703d8/product0cc
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Actual exact official downloadable PDF, two A4 pages, all 4 layout texts and eight page rasters match independently inspected local UI PDFs; readable complete teaching, no clipping or answer-key exposure, nonmaterial pagination disclosed.",
+    "observation": "Actual exact official downloadable PDF, two A4 pages, all 4 layout texts and eight page rasters match independently inspected local UI PDFs; readable complete teaching, no clipping or accidental disclosure of reserved screen assessment/feedback; standalone worked examples retained; answer-hidden bundles exclude protected material; nonmaterial pagination disclosed.",
     "sha256": "75ecb700709ff257abb7984f764dab2dc2be59778e9723ac37ce047f75ba2ab7"
   },
   "producers": [
@@ -234,7 +258,7 @@ Independent AR08 n07_final_ar08 **PRODUCT PASS**, exact local 7c703d8/product0cc
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Actual exact official downloadable PDF, two A4 pages, all 4 layout texts and eight page rasters match independently inspected local UI PDFs; readable complete teaching, no clipping or answer-key exposure, nonmaterial pagination disclosed.",
+    "observation": "Actual exact official downloadable PDF, two A4 pages, all 4 layout texts and eight page rasters match independently inspected local UI PDFs; readable complete teaching, no clipping or accidental disclosure of reserved screen assessment/feedback; standalone worked examples retained; answer-hidden bundles exclude protected material; nonmaterial pagination disclosed.",
     "sha256": "6d19358d83570af1a9c482128c227bb806009e2247444f5a4aedc59c6e9cce5c"
   },
   "producers": [
@@ -295,7 +319,7 @@ Independent AR08 n07_final_ar08 **PRODUCT PASS**, exact local 7c703d8/product0cc
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "observation": "Actual exact official downloadable PDF, two A4 pages, all 4 layout texts and eight page rasters match independently inspected local UI PDFs; readable complete teaching, no clipping or answer-key exposure, nonmaterial pagination disclosed.",
+    "observation": "Actual exact official downloadable PDF, two A4 pages, all 4 layout texts and eight page rasters match independently inspected local UI PDFs; readable complete teaching, no clipping or accidental disclosure of reserved screen assessment/feedback; standalone worked examples retained; answer-hidden bundles exclude protected material; nonmaterial pagination disclosed.",
     "sha256": "f20cf3214ceaf8d1156078f2785cba886615ff243e401a3e3fe2975e9e791cf3"
   },
   "producers": [
