@@ -1,25 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
-<title>Waterfall: một cách đi qua các mốc</title>
-<desc>Bốn mốc tuần tự làm rõ yêu cầu, thiết kế, phát triển và kiểm tra. Khi có phản hồi, nhóm có thể quay lại có kiểm soát.</desc>
-<rect width="640" height="400" rx="12" fill="#fff6ea"/>
-<g font-family="sans-serif" fill="#202633">
-<text x="24" y="39" font-size="26" font-weight="700">Waterfall · Mốc bàn giao theo trình tự</text>
-<g fill="#fff" stroke="#8b695c" stroke-width="2">
-<rect x="24" y="62" width="390" height="51" rx="8"/>
-<rect x="65" y="136" width="390" height="51" rx="8"/>
-<rect x="106" y="210" width="390" height="51" rx="8"/>
-<rect x="147" y="284" width="390" height="51" rx="8"/>
-</g>
-<g font-size="22" font-weight="700">
-<text x="42" y="94">1 · Chốt yêu cầu báo cáo</text>
-<text x="83" y="168">2 · Bàn giao thiết kế báo cáo</text>
-<text x="124" y="242">3 · Tạo bản chạy</text>
-<text x="165" y="316">4 · Kiểm tra, bàn giao</text>
-</g>
-<g fill="none" stroke="#87513d" stroke-width="3">
-<path d="M125 114v20m-7-7 7 7 7-7 M166 188v20m-7-7 7 7 7-7 M209 262v20m-7-7 7 7 7-7"/>
-<path stroke-dasharray="6 5" d="M539 308h53V161h-135m7-7-7 7 7 7"/>
-</g>
-<text x="24" y="377" font-size="23">Phản hồi có thể đưa nhóm về mốc bị ảnh hưởng.</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" width="672" height="567" role="img" aria-labelledby="waterfall-title waterfall-desc">
+  <title id="waterfall-title">Waterfall: mốc bàn giao báo cáo tháng</title>
+  <desc id="waterfall-desc">Bốn mốc nối từ yêu cầu đã chốt về định dạng và thời điểm chốt kỳ, qua cách chọn kỳ và mẫu báo cáo, rồi đến bản chạy và bằng chứng kiểm tra để bàn giao. Nét đứt từ mốc kiểm tra về mốc thiết kế minh họa việc xem lại thiết kế nếu phản hồi ảnh hưởng đến nó.</desc>
+  <style>
+    svg {
+      --paper: #fcfaf7;
+      --card: #ffffff;
+      --ink: #201e25;
+      --secondary: #494453;
+      --border: #7d6d66;
+      --forward: #5d5255;
+      --return: #9f431d;
+      font-family: Arial, 'Liberation Sans', sans-serif;
+    }
+    @media screen and (prefers-color-scheme: dark) {
+      svg {
+        --paper: #211d20;
+        --card: #30272a;
+        --ink: #f8f1eb;
+        --secondary: #e4d6d1;
+        --border: #a28b82;
+        --forward: #cbbab5;
+        --return: #ffb78b;
+      }
+    }
+    @media print {
+      svg {
+        --paper: #ffffff;
+        --card: #ffffff;
+        --ink: #1e1e1e;
+        --secondary: #303030;
+        --border: #595959;
+        --forward: #343434;
+        --return: #1e1e1e;
+      }
+    }
+    .paper { fill: var(--paper); }
+    .card { fill: var(--card); stroke: var(--border); stroke-width: 2.5; }
+    .heading { fill: var(--ink); font-size: 33px; font-weight: 700; }
+    .output { fill: var(--secondary); font-size: 32px; }
+    .feedback { fill: var(--ink); font-size: 31px; }
+    .move, .return { fill: none; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+    .move { stroke: var(--forward); }
+    .return { stroke: var(--return); }
+    .dash { stroke-dasharray: 9 8; }
+  </style>
+  <rect class="paper" width="640" height="540" rx="16"/>
+  <path class="move" d="M232 109l10 15m-11-2 11 2 2-11 M272 223l10 15m-11-2 11 2 2-11 M312 337l10 15m-11-2 11 2 2-11"/>
+  <path class="return dash" d="M576 402h34V174H501"/>
+  <path class="return" d="m511 165-10 9 10 9"/>
+  <rect class="card" x="18" y="14" width="438" height="92" rx="12"/>
+  <rect class="card" x="58" y="128" width="438" height="92" rx="12"/>
+  <rect class="card" x="98" y="242" width="438" height="92" rx="12"/>
+  <rect class="card" x="138" y="356" width="438" height="92" rx="12"/>
+  <text class="heading" x="39" y="51">1. Chốt yêu cầu</text>
+  <text class="output" x="39" y="88">Định dạng, mốc chốt kỳ</text>
+  <text class="heading" x="79" y="165">2. Bàn giao thiết kế</text>
+  <text class="output" x="79" y="202">Cách chọn kỳ, mẫu báo cáo</text>
+  <text class="heading" x="119" y="279">3. Phát triển</text>
+  <text class="output" x="119" y="316">Bản chạy báo cáo tháng</text>
+  <text class="heading" x="159" y="393">4. Kiểm tra và bàn giao</text>
+  <text class="output" x="159" y="430">Bằng chứng kiểm tra</text>
+  <path class="return dash" d="M24 480h37"/>
+  <text class="feedback" x="77" y="489">Nếu phản hồi ảnh hưởng</text>
+  <text class="feedback" x="77" y="525">đến thiết kế, xem lại mốc 2.</text>
 </svg>

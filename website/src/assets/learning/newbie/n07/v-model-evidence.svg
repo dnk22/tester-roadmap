@@ -1,24 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 466" width="640" height="466">
-<title>V-Model: đối chiếu định nghĩa với bằng chứng</title>
-<desc>Bên trái có yêu cầu, thiết kế phối hợp, quy tắc chi tiết. Đáy là bản chạy. Bên phải có bằng chứng người dùng chọn chi nhánh nào thì báo cáo đúng nơi đó, giá trị đi đúng qua hệ thống và cách lọc đúng kỳ. Đường nối ngang nói về sự tương ứng chứ không phải lịch chạy.</desc>
-<rect width="640" height="466" rx="12" fill="#fff6ea"/>
-<g font-family="sans-serif" fill="#202633">
-<text x="24" y="38" font-size="26" font-weight="700">V-Model · Mỗi kiểm tra dựa vào gì?</text>
-<text x="24" y="78" font-size="24" font-weight="700">Định nghĩa</text><text x="370" y="78" font-size="24" font-weight="700">Bằng chứng</text>
-<g fill="none" stroke="#87513d" stroke-width="3"><path d="M44 120v190l240 66m312-256v190l-240 66"/></g>
-<g fill="none" stroke="#87513d" stroke-width="3" stroke-dasharray="6 5"><path d="M258 116h108M279 195h87M297 274h69"/></g>
-<g fill="#fff" stroke="#8b695c" stroke-width="2">
-<rect x="24" y="92" width="230" height="51" rx="8"/><rect x="369" y="92" width="247" height="51" rx="8"/>
-<rect x="45" y="171" width="230" height="51" rx="8"/><rect x="369" y="171" width="247" height="51" rx="8"/>
-<rect x="63" y="250" width="230" height="51" rx="8"/><rect x="369" y="250" width="228" height="51" rx="8"/>
-<rect x="217" y="350" width="206" height="61" rx="8"/>
-</g>
-<g font-size="20" font-weight="700">
-<text x="37" y="124">Chọn chi nhánh</text><text x="382" y="124">Đúng chi nhánh</text>
-<text x="58" y="203">Gửi mã vùng</text><text x="382" y="203">Mã đến đúng nơi</text>
-<text x="76" y="282">Quy tắc lọc kỳ</text><text x="382" y="282">Lọc đúng kỳ</text>
-<text x="253" y="387" font-size="23">Bản chạy</text>
-</g>
-<text x="24" y="448" font-size="22">Nét đứt nối các cặp, không mô tả lịch chạy thử.</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" width="672" height="630" role="img" aria-labelledby="v-model-title v-model-desc">
+  <title id="v-model-title">V-Model: định nghĩa và điều cần kiểm tra</title>
+  <desc id="v-model-desc">Nhánh trái đi từ yêu cầu theo chi nhánh tới thiết kế truyền mã chi nhánh và quy tắc lọc kỳ. Đáy là hiện thực. Ở các hàng tương ứng, kiểm tra người chọn Bắc nhận đúng báo cáo của Bắc, mã của chi nhánh Bắc đến đúng phần nhận và báo cáo chỉ chứa các dòng thuộc kỳ đã chọn. Nét đứt nối cặp cùng mục đích chứ không thể hiện lịch hay cấp độ kiểm thử.</desc>
+  <style>
+    svg {
+      --paper: #fcfaf7;
+      --card: #ffffff;
+      --base: #eee8e4;
+      --ink: #201e25;
+      --border: #7d6d66;
+      --arm: #5d5255;
+      --pair: #9f431d;
+      font-family: Arial, 'Liberation Sans', sans-serif;
+    }
+    @media screen and (prefers-color-scheme: dark) {
+      svg {
+        --paper: #211d20;
+        --card: #30272a;
+        --base: #48372f;
+        --ink: #f8f1eb;
+        --border: #a28b82;
+        --arm: #cbbab5;
+        --pair: #ffb78b;
+      }
+    }
+    @media print {
+      svg {
+        --paper: #ffffff;
+        --card: #ffffff;
+        --base: #ededed;
+        --ink: #1e1e1e;
+        --border: #595959;
+        --arm: #343434;
+        --pair: #1e1e1e;
+      }
+    }
+    .paper { fill: var(--paper); }
+    .card, .base { fill: var(--card); stroke: var(--border); stroke-width: 2.5; }
+    .base { fill: var(--base); stroke-width: 3.5; }
+    text { fill: var(--ink); font-size: 32px; text-anchor: middle; }
+    .heading { font-size: 31px; font-weight: 700; }
+    .base-label { font-weight: 700; }
+    .arm, .pair { fill: none; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+    .arm { stroke: var(--arm); }
+    .pair { stroke: var(--pair); stroke-dasharray: 8 7; }
+  </style>
+  <rect class="paper" width="640" height="600" rx="16"/>
+  <text class="heading" x="123" y="36">Định nghĩa</text>
+  <text class="heading" x="517" y="36">Cần kiểm tra</text>
+  <path class="pair" d="M228 104H412 M271 240H369 M301 376H339"/>
+  <path class="arm" d="M135 161l19 21m-12-1 12 1 1-12 M173 297l17 21m-12-1 12 1 1-12 M208 433l67 72m-13-1 13 1 1-13"/>
+  <path class="arm" d="M365 505l67-72m-1 13 1-13-13 1 M450 318l17-21m-1 12 1-12-12 1 M486 182l19-21m-1 12 1-12-12 1"/>
+  <rect class="card" x="18" y="50" width="210" height="108" rx="12"/>
+  <rect class="card" x="412" y="50" width="210" height="108" rx="12"/>
+  <rect class="card" x="61" y="186" width="210" height="108" rx="12"/>
+  <rect class="card" x="369" y="186" width="210" height="108" rx="12"/>
+  <rect class="card" x="91" y="322" width="210" height="108" rx="12"/>
+  <rect class="card" x="339" y="322" width="210" height="108" rx="12"/>
+  <rect class="base" x="211" y="510" width="218" height="72" rx="12"/>
+  <text x="123" y="96">Yêu cầu theo<tspan x="123" dy="36">chi nhánh</tspan></text>
+  <text x="517" y="96">Đúng báo cáo<tspan x="517" dy="36">của Bắc</tspan></text>
+  <text x="166" y="232">Truyền mã<tspan x="166" dy="36">chi nhánh</tspan></text>
+  <text x="474" y="232">Mã của Bắc<tspan x="474" dy="36">đến đúng nơi</tspan></text>
+  <text x="196" y="368">Quy tắc<tspan x="196" dy="36">lọc theo kỳ</tspan></text>
+  <text x="444" y="368">Các dòng<tspan x="444" dy="36">đúng kỳ</tspan></text>
+  <text class="base-label" x="320" y="557">Hiện thực</text>
 </svg>
