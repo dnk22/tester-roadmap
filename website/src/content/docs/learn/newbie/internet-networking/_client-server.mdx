@@ -50,6 +50,7 @@ import Term from "../../../../../features/learning/Term.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import LearningCallout from "../../../../../features/learning/content/LearningCallout.astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
+import { EllipsisVertical } from "@lucide/astro";
 import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 import clientServerSequenceNarrow from "../../../../../assets/learning/newbie/n02/ref08-client-server-sequence-narrow.svg?url&no-inline";
 import clientServerSequenceWide from "../../../../../assets/learning/newbie/n02/ref08-client-server-sequence-wide.svg?url&no-inline";
@@ -107,7 +108,7 @@ Nếu dịch vụ trả về danh sách rỗng hoặc trả lời tài khoản k
 
 ### Mở tab Network để nhìn bằng chứng
 
-Giả sử bạn đang thử bản web Lịch lớp trong môi trường kiểm thử SIT, dùng lớp và tài khoản mẫu. Trên Chrome máy tính, mở <Term term="DevTools" gloss="bộ công cụ dành cho nhà phát triển" locale="vi" /> bằng **F12** nếu phím này hoạt động, hoặc chọn **⋮ → Công cụ khác → Công cụ dành cho nhà phát triển**. Vị trí và tên menu có thể khác tùy trình duyệt hoặc hệ điều hành.
+Giả sử bạn đang thử bản web Lịch lớp trong môi trường kiểm thử SIT, dùng lớp và tài khoản mẫu. Trên Chrome máy tính, mở <Term term="DevTools" gloss="bộ công cụ dành cho nhà phát triển" locale="vi" /> bằng **F12** nếu phím này hoạt động, hoặc chọn **<EllipsisVertical size={15} class="lc-inline-icon" aria-label="menu ba chấm" /> → Công cụ khác → Công cụ dành cho nhà phát triển**. Vị trí và tên menu có thể khác tùy trình duyệt hoặc hệ điều hành.
 
 1. Mở tab **Network** trước thao tác, rồi chọn thứ Ba hoặc làm mới khi thứ Ba đang được chọn.
 2. Trong các dòng ở cột **Name**, tìm dòng liên quan đến lịch. Xem thông tin yêu cầu ở **Headers** hoặc **Payload**, tùy phần trình duyệt có hiển thị, để đối chiếu lớp, ngày và đúng lượt vừa thực hiện.

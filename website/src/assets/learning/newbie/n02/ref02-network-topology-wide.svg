@@ -36,7 +36,7 @@
     <text id="label-15" x="453.5" y="285" text-anchor="middle" font-size="20" font-weight="700">nối nhiều</text>
     <text id="r02-mang" x="453.5" y="308" text-anchor="middle" font-size="20" font-weight="700">mạng</text>
     <text id="label-16" x="621" y="267" text-anchor="middle" font-size="19" font-weight="700">Dịch vụ lịch</text>
-    <text id="label-17" x="621" y="295" text-anchor="middle" font-size="20" font-weight="700">Mạng khác</text>
+    <text id="label-17" x="621" y="295" text-anchor="middle" font-size="20" font-weight="700">mạng khác</text>
     <path d="M273 179V237" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#remote)"/>
     <path d="M355 280H382" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#remote)"/>
     <path d="M523 280H550" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#remote)"/>

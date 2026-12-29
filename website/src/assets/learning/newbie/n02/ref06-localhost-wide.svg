@@ -23,12 +23,12 @@
     <rect x="360" y="10" width="334" height="234" rx="10" fill="#ffffff" stroke="#526377" stroke-width="1.6"/>
     <text id="label-85" x="375" y="41" text-anchor="start" font-size="21" font-weight="700">Điện thoại</text>
     <rect x="375" y="54" width="264" height="63" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
-    <rect x="375" y="161" width="264" height="66" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
+    <rect x="375" y="161" width="264" height="68" rx="10" fill="#f1f5f9" stroke="#526377" stroke-width="1.5"/>
     <text id="label-86" x="507" y="79" text-anchor="middle" font-size="21" font-weight="700">Trình duyệt</text>
     <text id="label-87" x="507" y="103" text-anchor="middle" font-size="20" font-family="DejaVu Sans Mono, monospace">Nhập localhost:3000</text>
-    <text id="label-88" x="507" y="179" text-anchor="middle" font-size="21" font-weight="700">Không có ứng dụng</text>
-    <text id="r06-phone-sample" x="507" y="203" text-anchor="middle" font-size="20">mẫu ở cổng 3000</text>
-    <text id="label-89" x="507" y="223" text-anchor="middle" font-size="19">trong ví dụ</text>
+    <text id="label-88" x="507" y="178" text-anchor="middle" font-size="21" font-weight="700">Không có ứng dụng</text>
+    <text id="r06-phone-sample" x="507" y="199" text-anchor="middle" font-size="20">mẫu ở cổng 3000</text>
+    <text id="label-89" x="507" y="220" text-anchor="middle" font-size="19">trong ví dụ</text>
     <text id="label-90" x="507" y="143" text-anchor="middle" font-size="20">Tìm trong thiết bị này</text>
     <path d="M642 85.5H665Q674 85.5 674 94.5V185Q674 194 665 194H643" fill="none" stroke="#526377" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
   </g>

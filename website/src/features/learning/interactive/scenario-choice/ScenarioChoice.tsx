@@ -92,7 +92,7 @@ function ActiveChoice({
       >
         {response && (
           <p>
-            <strong>{response.label}: </strong>
+            <strong>{response.label.replace(/\.+$/, "")}: </strong>
             <DecisionReason>{response.feedback}</DecisionReason>
           </p>
         )}
