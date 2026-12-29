@@ -9,7 +9,11 @@
 
 ## Resume / next action
 
-### Current resume checkpoint — 2026-12-29 ICT
+### PO scope resolution and resumed execution — 2026-12-29 08:08 ICT
+
+The PO explicitly selected “Duyệt một self-check native cho .01” in direct response to the 01:45 ICT question on **one existing native disclosure self-check, initially closed, no new engine/component** (decision message `Sentinel_1b32db1ebd2c81919ef55271cac3f464`, prompted by `Sentinel_c79933d5f6e081918d68bd7643bdebdb`). This is a precisely bounded exception to the final REF03 sentence “No new interactive on this lesson” in the immutable v1.0 blueprint; no other approved scope, acceptance criterion, workflow, ownership, dependency, version, assessment, or security boundary changes. Preserve v1.0 as the original approved revision and record this explicit PO exception alongside it; no self-approved specification amendment or gate waiver. Independent AR-06 separately verified scope authority against pinned ES and governance and recommended documenting the exception before .01 writes; detailed design assessment pending. Resume same PR #134 and branch, reconcile the verified latest dev `987631d835dbf014e55efc3b8081435635e18a88` and exact existing partial head `c994043584f7364fec4cdc41bf07bfcc379306be`, preserving all prior evidence. The previously parked checkpoint below is historical. New AR-06 design review and independent AR-07 feasibility preparation actually launched, requested GPT-6.2 Sol Ultra, effective model/effort UNKNOWN; no source writes until applicable gates permit. One learner decision before native feedback, static/print equivalent, no additional components/interactions, QP/PP or shared/hosted changes. Finish affected CP/QL and full exact MP/ER/CI; no merge or publication authority. N05 remains parked Ready awaiting PO, no parallel parent writes.
+
+### Historical parked partial checkpoint — 2026-12-29 ICT
 
 **PO scope decision pending for N06.01.** Approved v1.0 excludes a new interaction while CP-QG04 requires a meaningful learner action with feedback. Independent design review identified this conflict; at 01:45 ICT Mít requested explicit approval of precisely one default-closed native self-check using existing disclosure, or to hold .01 for Architect. No such decision observed at this checkpoint. .01 remains unchanged, no learner execution or acceptance; no scope expansion or quality waiver. Resume only after verified PO/Architect authority, exact revision reconciliation and affected independent gates. Do not start N07/F05 based on this partial result.
 
