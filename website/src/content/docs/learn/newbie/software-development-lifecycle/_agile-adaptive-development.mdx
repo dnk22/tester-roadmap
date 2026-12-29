@@ -40,6 +40,10 @@ references:
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+
 <LearningBlock kind="objectives" locale="vi">
 
 - Giải thích vì sao nhóm dùng vòng phản hồi ngắn khi nhu cầu chưa chắc chắn.
@@ -50,46 +54,265 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## Chưa thể biết hết trước khi người dùng thử
 
-Nhóm bán hàng dự định hiện tiền giao ở cuối trang thanh toán. Họ chỉ biết khá chắc rằng khách cần thấy tổng chi phí; chưa biết khách muốn thấy ở giỏ hay ở bước thanh toán. Thay vì quyết mọi chi tiết trước, nhóm có thể đưa một phương án nhỏ để dùng thử, quan sát việc khách còn bỏ giỏ hay không và chỉnh bước tiếp theo. Đây là một cách ứng dụng tư duy **Agile**: thu ngắn khoảng từ quyết định đến phản hồi, để còn kịp điều chỉnh.
+Nhóm làm ứng dụng bán hàng biết khách muốn thấy tổng tiền trước khi đặt. Nhưng nên hiện phí giao ngay trong giỏ hay đợi đến bước thanh toán? Nhóm có thể cho khách thử một phương án nhỏ, quan sát họ tìm thông tin ở đâu rồi dùng phản hồi để quyết định nên đổi gì. Đó là cách vận dụng **Agile** (cách phát triển thích ứng qua phản hồi): thử sớm để còn kịp điều chỉnh khi chưa rõ người dùng cần gì.
 
-[Tuyên ngôn Agile](https://agilemanifesto.org/) nêu bốn ưu tiên khi cần cân nhắc. Phía còn lại vẫn có giá trị; ưu tiên không có nghĩa bỏ.
+Theo [Tuyên ngôn Agile](https://agilemanifesto.org/), trong mỗi cặp dưới đây, cả hai vế đều có giá trị, nhưng Agile coi trọng vế trước hơn.
 
-| Ưu tiên                                                | Ví dụ ở tính năng phí giao hàng                                           |
-| ------------------------------------------------------ | ------------------------------------------------------------------------- |
-| Con người và cách họ trao đổi hơn quy trình và công cụ | Cùng xem một ca chưa chọn khu vực trước khi đẩy thêm việc trên bảng.      |
-| Phần mềm hoạt động hơn bộ tài liệu bao quát            | Xem dòng phí trên bản dùng được; vẫn ghi quy tắc để kiểm tra lại.         |
-| Hợp tác với khách hàng hơn thương lượng hợp đồng       | Mời khách góp ý về lúc cần thấy phí, vẫn tôn trọng phạm vi và thỏa thuận. |
-| Thích ứng với thay đổi hơn bám theo kế hoạch           | Điều chỉnh vị trí hiện phí khi phản hồi có căn cứ, không bỏ mọi kế hoạch. |
+<ConceptGrid>
+  <ConceptCard
+    title="Con người và trao đổi hơn quy trình và công cụ"
+    example="Khi khách chưa chọn khu vực, cả nhóm cùng xem họ thấy gì thay vì chỉ chuyển thẻ công việc sang cột khác."
+  />
+  <ConceptCard
+    title="Phần mềm hoạt động hơn tài liệu đầy đủ"
+    example="Thử xem phí trên bản dùng được; vẫn ghi quy tắc để lần sau biết cần kiểm tra gì."
+  />
+  <ConceptCard
+    title="Hợp tác với khách hàng hơn thương lượng hợp đồng"
+    example="Hỏi khách cần thấy phí ở bước nào, đồng thời tôn trọng phạm vi đã thỏa thuận."
+  />
+  <ConceptCard
+    title="Thích ứng với thay đổi hơn bám theo kế hoạch"
+    example="Điều chỉnh vị trí dòng phí nếu lần dùng thử cho thấy khách khó tìm; kế hoạch vẫn giúp nhóm phối hợp."
+  />
+</ConceptGrid>
 
-Theo [các nguyên tắc Agile](https://agilemanifesto.org/principles.html), phần mềm hoạt động là thước đo tiến độ chính; số việc đã chuyển trạng thái chưa chứng minh khách dùng được.
+Theo [các nguyên tắc Agile](https://agilemanifesto.org/principles.html), phần mềm hoạt động là thước đo tiến độ chính. Đóng một việc trên bảng không cho biết khách đã xem được phí hay chưa.
 
 ## Hai câu hỏi khác nhau về một lần thay đổi
 
-**Lặp để cải tiến (iterative):** có quay lại xem/sửa điều đã làm theo phản hồi không?
+- **Iterative** (quay lại cải tiến phần đã làm): Nhóm sửa điều gì trong phần đã có?
+- **Incremental** (bổ sung phần dùng được): Ai làm được việc gì mà trước đây họ chưa làm được?
 
-**Tăng dần (incremental):** phiên bản có thêm phần sử dụng được nào so với khả năng đã có không?
+Một lần thay đổi có thể trả lời cả hai câu hỏi. Ở đây, “dùng được” nghĩa là khách có thể thực hiện việc đang xét trên bản thử; không có nghĩa phiên bản đã mở cho khách ngoài thực tế.
 
-| Thay đổi của cửa hàng giả lập                                                                                   | Điều vừa xảy ra                                                                     | Cách gọi trong ví dụ                                   |
-| --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Bản đầu cho khách xem phí giao khu A ngay trong giỏ.                                                            | Có khả năng mới dùng được mà trước đó chưa có.                                      | Thêm một phần tăng dần.                                |
-| Sau phản hồi, đưa dòng phí từ dưới nút Đặt lên trước nút và đổi lời nhắc. Không thêm khu vực hay hành động mới. | Quay lại cải tiến khả năng đang có.                                                 | Lặp để cải tiến.                                       |
-| Tiếp theo sửa dòng phí khó đọc, đồng thời hỗ trợ khách khu B xem phí theo cùng luồng.                           | Vừa cải tiến phần đang có, vừa bổ sung một khả năng cho nhóm khách mới.             | Có cả hai.                                             |
-| Hoàn tất một phần công việc nội bộ nhưng khách vẫn không thể xem phí.                                           | Nhóm có đầu ra kỹ thuật, nhưng chưa có phần tăng dần dùng được theo mục tiêu ví dụ. | Không đo tiến độ sử dụng chỉ bằng số việc đã hoàn tất. |
+| Trước đó                                                                                             | Ở bản đang xét                                                                                                 |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Bản đầu cho khu A.** Khách khu A chưa có cách nào xem phí giao trước khi đặt đơn.                  | Lần đầu khách khu A xem được phí giao trước khi đặt đơn, ngay trong giỏ.                                       |
+| **Sửa cách hiển thị cho khu A.** Khách khu A đã xem được phí, nhưng dòng phí nằm dưới nút “Đặt đơn”. | Sau phản hồi, nhóm đưa dòng phí lên trước nút “Đặt đơn” và đổi lời nhắc; không thêm khu vực hay hành động mới. |
+| **Sửa dòng phí và thêm khu B.** Chỉ khách khu A xem được phí; dòng phí đang khó đọc.                 | Dòng phí dễ đọc hơn, đồng thời khách khu B cũng xem được phí theo cùng luồng.                                  |
+| **Một việc nội bộ đã xong.** Khách vẫn chưa có cách xem phí giao trong giỏ.                          | Một việc nội bộ được đánh dấu hoàn tất, nhưng khách vẫn chưa xem được phí. Không có mô tả phần đã chỉnh lại.   |
 
-Hai khái niệm có thể đi cùng nhưng không thay thế nhau. “Làm hai lượt” không tự đảm bảo mỗi lượt có phần dùng được; “thêm hai khả năng” không tự nói nhóm đã sửa gì theo phản hồi. Ở một dự án có nhiều ràng buộc, phần dùng được có thể chưa được phát hành cho công chúng; **dùng được** và **đã mở cho khách** khác nhau.
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n07-ref10-development-approach",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Nhìn thay đổi để nhận ra cách phát triển",
+      steps: [
+        {
+          id: "first-a",
+          prompt: "Từ hai mốc này, bạn nhận ra cách phát triển nào?",
+          context: "Bản đầu cho khu A",
+          records: [
+            {
+              label: "Trước đó",
+              text: "Khách khu A chưa có cách nào xem phí giao trước khi đặt đơn.",
+            },
+            {
+              label: "Ở bản đang xét",
+              text: "Ở bản này, lần đầu khách khu A xem được phí giao trước khi đặt đơn, ngay trong giỏ.",
+            },
+          ],
+          options: [
+            {
+              id: "iterative",
+              label: "Lặp để cải tiến",
+              feedback:
+                "Hai mốc chỉ cho thấy một khả năng dùng được mới; chưa có dữ kiện cho thấy nhóm quay lại cải tiến phần đã làm.",
+            },
+            {
+              id: "incremental",
+              label: "Thêm phần dùng được",
+              feedback:
+                "Đúng với hai mốc: từ chưa có cách nào xem phí trước khi đặt đến xem được ngay trong giỏ. Đây là phần dùng được mới cho khu A.",
+            },
+            {
+              id: "both",
+              label: "Có cả hai",
+              feedback:
+                "Có bằng chứng thêm khả năng dùng được cho khu A, nhưng chưa có dữ kiện cho thấy nhóm còn quay lại cải tiến một phần đã làm.",
+            },
+            {
+              id: "insufficient",
+              label: "Chưa đủ dữ kiện",
+              feedback:
+                "Hai mốc đủ để nhận ra phần dùng được mới: trước đó khách khu A chưa xem được phí trước khi đặt, bản này đã xem được. Chưa biết bản đã phát hành hay chưa không làm mất bằng chứng đó.",
+            },
+          ],
+        },
+        {
+          id: "refine-a",
+          prompt: "Từ hai mốc này, bạn nhận ra cách phát triển nào?",
+          context: "Sửa cách hiển thị cho khu A",
+          records: [
+            {
+              label: "Trước đó",
+              text: "Khách khu A đã xem được phí, nhưng dòng phí nằm dưới nút “Đặt đơn”.",
+            },
+            {
+              label: "Ở bản đang xét",
+              text: "Sau phản hồi, nhóm đưa dòng phí lên trước nút “Đặt đơn” và đổi lời nhắc; không thêm khu vực hay hành động mới.",
+            },
+          ],
+          options: [
+            {
+              id: "iterative",
+              label: "Lặp để cải tiến",
+              feedback:
+                "Đúng với dữ kiện này: nhóm quay lại sửa một khả năng đã có để khách dễ thấy phí hơn. Phạm vi sử dụng vẫn như trước.",
+            },
+            {
+              id: "incremental",
+              label: "Thêm phần dùng được",
+              feedback:
+                "Vị trí và lời nhắc thay đổi, nhưng khách khu A vốn đã xem được phí; bản này không thêm khu vực hay hành động mới.",
+            },
+            {
+              id: "both",
+              label: "Có cả hai",
+              feedback:
+                "Ta thấy nhóm cải tiến cách hiển thị. Chưa có phần dùng được nào được bổ sung: vẫn cùng khả năng xem phí cho khu A.",
+            },
+            {
+              id: "insufficient",
+              label: "Chưa đủ dữ kiện",
+              feedback:
+                "Trước và sau đều cho khách khu A xem phí. Vị trí và lời nhắc đã đổi sau phản hồi, nên có đủ dữ kiện để nhận ra phần cải tiến.",
+            },
+          ],
+        },
+        {
+          id: "improve-and-add-b",
+          prompt: "Từ hai mốc này, bạn nhận ra cách phát triển nào?",
+          context: "Sửa dòng phí và thêm khu B",
+          records: [
+            {
+              label: "Trước đó",
+              text: "Chỉ khách khu A xem được phí; dòng phí đang khó đọc.",
+            },
+            {
+              label: "Ở bản đang xét",
+              text: "Dòng phí dễ đọc hơn, đồng thời khách khu B cũng xem được phí theo cùng luồng.",
+            },
+          ],
+          options: [
+            {
+              id: "iterative",
+              label: "Lặp để cải tiến",
+              feedback:
+                "Đúng là nhóm đã sửa dòng phí đang có, nhưng đó chưa phải toàn bộ thay đổi: khách khu B nay cũng xem được phí.",
+            },
+            {
+              id: "incremental",
+              label: "Thêm phần dùng được",
+              feedback:
+                "Đúng là khu B có thêm khả năng xem phí, nhưng nhóm còn chỉnh dòng phí đã có để dễ đọc hơn.",
+            },
+            {
+              id: "both",
+              label: "Có cả hai",
+              feedback:
+                "Đúng với dữ kiện này: sửa dòng phí khó đọc là cải tiến phần đã có, còn hỗ trợ khu B là bổ sung khả năng dùng được.",
+            },
+            {
+              id: "insufficient",
+              label: "Chưa đủ dữ kiện",
+              feedback:
+                "Ở đây có đủ hai dấu hiệu riêng: dòng phí đã có được cải thiện, và khách khu B từ chưa xem được sang xem được.",
+            },
+          ],
+        },
+        {
+          id: "internal-task",
+          prompt: "Từ hai mốc này, bạn nhận ra cách phát triển nào?",
+          context: "Một việc nội bộ đã xong",
+          records: [
+            {
+              label: "Trước đó",
+              text: "Khách vẫn chưa có cách xem phí giao trong giỏ.",
+            },
+            {
+              label: "Ở bản đang xét",
+              text: "Một việc nội bộ được đánh dấu hoàn tất, nhưng khách vẫn chưa xem được phí. Không có mô tả phần đã chỉnh lại.",
+            },
+          ],
+          options: [
+            {
+              id: "iterative",
+              label: "Lặp để cải tiến",
+              feedback:
+                "Chưa biết nhóm đã quay lại cải tiến phần nào vì dữ kiện chỉ cho biết trạng thái của việc nội bộ.",
+            },
+            {
+              id: "incremental",
+              label: "Thêm phần dùng được",
+              feedback:
+                "Việc nội bộ đã xong không chứng minh có thêm phần khách dùng được. Trong tình huống này, khách vẫn chưa xem được phí.",
+            },
+            {
+              id: "both",
+              label: "Có cả hai",
+              feedback:
+                "Không thấy khả năng mới cho khách; cũng chưa có dữ kiện để biết nhóm đã cải tiến phần có sẵn hay chưa.",
+            },
+            {
+              id: "insufficient",
+              label: "Chưa đủ dữ kiện",
+              feedback:
+                "Đúng với dữ kiện này: trạng thái hoàn tất chỉ nói về việc nội bộ. Khách vẫn chưa xem được phí, và chưa biết nhóm đã quay lại chỉnh gì.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+<details>
+<summary>Bản làm trên giấy</summary>
+
+_Bản in:_ Để chỉ in câu hỏi, giữ **Đối chiếu bốn tình huống** đóng. Nếu đã xác nhận đáp án ở phần tương tác, bấm **Đặt lại**; nếu đang đọc bản tĩnh, đóng các mục **Tự đối chiếu bước** đã mở. Muốn in kèm lời giải, mở mục **Đối chiếu bốn tình huống**. Cuộn lên đầu trang rồi in.
+
+Dùng bốn tình huống trong bảng ở trên, từ “Bản đầu cho khu A” đến “Một việc nội bộ đã xong”. Từ hai mốc ở mỗi dòng, bạn nhận ra cách phát triển nào?
+
+- Lặp để cải tiến
+- Thêm phần dùng được
+- Có cả hai
+- Chưa đủ dữ kiện
+
+<details>
+<summary>Đối chiếu bốn tình huống</summary>
+
+1. **Thêm phần dùng được.** Trước đó khách khu A chưa có cách nào xem phí trước khi đặt; nay lần đầu xem được trước khi đặt, ngay trong giỏ. Chưa có dữ kiện cho thấy nhóm quay lại cải tiến phần đã làm.
+2. **Lặp để cải tiến.** Khách khu A vốn đã xem được phí. Nhóm sửa vị trí và lời nhắc để dễ thấy hơn, không thêm khu vực hay hành động mới.
+3. **Có cả hai.** Nhóm làm dòng phí đã có dễ đọc hơn, đồng thời giúp khách khu B từ chưa xem được sang xem được phí.
+4. **Chưa đủ dữ kiện.** Khách vẫn chưa xem được phí, còn trạng thái hoàn tất của việc nội bộ không cho biết nhóm đã quay lại cải tiến phần nào.
+
+</details>
+</details>
 
 ## Một vòng phản hồi cần có quyết định và kiểm tra lại
 
-Ở bản đầu, khách khu A báo “thấy 0 ₫, tưởng miễn phí”. Nhóm xác nhận phản hồi đến từ trạng thái chưa chọn khu vực và quyết định đổi thành lời nhắc “Chọn khu vực để xem phí”. Sau đổi, tester kiểm tra trạng thái chưa chọn **và** khi đã chọn A, vì sửa lời nhắc không được làm mất con số hợp lệ. Nếu yêu cầu mới khác kỳ vọng cũ, ghi rõ ở bản nào quy tắc có hiệu lực. Đây là một vòng **quan sát → học → điều chỉnh → quan sát lại**, không chỉ là dời việc trên bảng.
+Vị trí dòng phí là một chuyện. Việc khách hiểu con số là phí thật hay chưa lại phụ thuộc vào họ đã chọn khu vực hay chưa. Trong một lần dùng thử của cửa hàng giả lập:
 
-Nhóm có thể điều chỉnh kế hoạch sớm khi phản hồi rẻ và có thật, nhưng thay đổi cũng có chi phí và ràng buộc: tích hợp với dịch vụ ngoài, cam kết thời điểm hoặc phần phải kiểm tra trước khi bàn giao. Cách tuần tự giúp chốt mốc rõ hơn trong bối cảnh khá ổn định; cách thích ứng giúp học trước khi đầu tư quá nhiều vào một giả định chưa chắc. Không có cách nào tự bảo đảm chất lượng. Cả hai vẫn cần mục tiêu rõ, bằng chứng và người quyết định thay đổi.
+1. **Quan sát.** Một khách ở khu A thấy 0 ₫ khi chưa chọn khu vực và tưởng giao hàng miễn phí.
+2. **Làm rõ.** Nhóm hỏi khách đã thao tác thế nào và xác nhận họ chưa chọn khu vực khi thấy số 0.
+3. **Điều chỉnh.** Nhóm quyết định hiển thị “Chọn khu vực để xem phí” thay cho số 0 khi chưa chọn, rồi ghi rõ phiên bản bắt đầu áp dụng quy tắc.
+4. **Kiểm tra lại.** Trên bản áp dụng quy tắc mới, tester thử cả hai điều kiện: chưa chọn thì thấy lời nhắc; chọn A thì vẫn thấy đúng phí.
 
-**Agile không phải Scrum.** Scrum là một khung cụ thể để tổ chức vòng làm việc; tư duy thích ứng có thể được thực hiện bằng cách khác. Ngược lại, việc đặt tên các cuộc họp theo Scrum không chứng minh nhóm thu thập phản hồi hay thực sự điều chỉnh.
+Kết quả kiểm tra lại giúp nhóm quyết định có cần điều chỉnh thêm không. Lần thử này cho biết điều gì xảy ra khi chưa chọn khu vực và khi chọn A, chưa đủ để kết luận cả tính năng đã hết lỗi.
+
+Khi yêu cầu đã thống nhất, ít thay đổi và sửa muộn tốn kém, các mốc tuần tự giúp nhóm biết cần chốt gì trước khi đi tiếp. Khi chưa rõ khách cần thấy phí ở đâu và có thể cho khách dùng thử với chi phí thấp, vòng phản hồi ngắn giúp nhóm kiểm tra giả định sớm. Cả hai cách vẫn cần kế hoạch, bằng chứng về hành vi và phải tính đến ràng buộc như thời điểm bàn giao hay việc tích hợp với dịch vụ ngoài.
+
+Agile là một cách tiếp cận. **Scrum** (khung làm việc để phát triển sản phẩm phức tạp) là một cách tổ chức công việc cụ thể, sẽ được giới thiệu ở bài sau. Đặt tên các cuộc họp theo Scrum không cho biết nhóm có học từ phản hồi và điều chỉnh hay không.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Agile ưu tiên phản hồi và thích ứng, không loại bỏ kế hoạch, tài liệu hay chất lượng.
-- Iterative hỏi phần nào được tinh chỉnh; incremental hỏi khả năng dùng được nào được thêm.
-- Ghi phản hồi, quyết định, phiên bản áp dụng và bằng chứng kiểm tra lại.
+- Phản hồi sớm có giá trị nhất khi nó giúp nhóm kiểm tra điều chưa chắc và quyết định nên đổi gì.
+- Iterative nhìn vào phần được cải tiến; Incremental nhìn vào khả năng dùng được mới. Một thay đổi có thể có cả hai.
+- Muốn biết cách điều chỉnh có hiệu quả, cần thử lại trên đúng phiên bản và theo đúng điều kiện của quy tắc mới.
 
 </LearningBlock>

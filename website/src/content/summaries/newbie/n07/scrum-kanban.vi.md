@@ -8,25 +8,36 @@ locale: "vi"
 version: 2
 ---
 
-## Scrum: công việc, mục tiêu và kết quả
+## Scrum nối công việc với mục tiêu và kết quả
 
-Scrum là khung xử lý vấn đề phức tạp theo Sprint, thường xuyên kiểm tra và thích ứng.
+Một cửa hàng giả lập muốn khách biết phí giao trước khi đặt đơn. **Scrum** (khung làm việc để phát triển sản phẩm phức tạp) giúp nhóm kiểm tra kết quả và điều chỉnh qua từng **Sprint** (khoảng làm việc cố định, tối đa một tháng). Sprint này tập trung vào khu A, thay vì làm hết danh sách. Ba **Artifacts** (các phần giúp nhóm nhìn rõ công việc và kết quả) có cam kết đi kèm:
 
-| Hiện vật                                           | Cam kết                                                                      |
-| -------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Product Backlog: danh sách có thứ tự               | Product Goal: đích dài hạn, ví dụ minh bạch phí trước Đặt.                   |
-| Sprint Backlog: mục tiêu, mục đã chọn, kế hoạch    | Sprint Goal: một mục tiêu, ví dụ khách khu A biết phí trước Đặt.             |
-| Increment: phần dùng được, tích hợp với phần đã có | Definition of Done: điều kiện chất lượng; chưa đạt không tính vào Increment. |
+| Artifact cho thấy gì?                                                                                                                                           | Cam kết đi kèm                                                                                                                   |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **Product Backlog** (danh sách công việc sản phẩm có thứ tự, thay đổi khi nhóm hiểu thêm): hiện phí khu A, hỗ trợ khu B và nhắc khách khi họ chưa chọn khu vực. | **Product Goal** (đích dài hạn của sản phẩm): khách biết rõ phí trước khi đặt. Đây là hướng đi, không phải danh sách mục việc.   |
+| **Sprint Backlog** (mục tiêu, việc đã chọn và kế hoạch thực hiện): nhóm chọn hiện phí A và làm lời nhắc; kế hoạch có thể thay đổi.                              | **Sprint Goal** (mục tiêu của Sprint): khách khu A biết phí trước khi đặt. Đóng hết phiếu chưa đủ để kết luận nhóm đạt mục tiêu. |
+| **Increment** (phần kết quả tích hợp dùng được): khách khu A xem được phí trên bản hoạt động cùng luồng giỏ cũ.                                                 | **Definition of Done** (DoD, chuẩn chất lượng chung): kết quả tích hợp phải đạt chuẩn này mới là Increment.                      |
 
-**Sprint** tối đa một tháng: Planning (vì sao, làm gì, làm thế nào), Daily Scrum (chỉnh kế hoạch), Review (xem kết quả và thích ứng với bên liên quan), Retrospective (cải tiến cách làm). Có thể bàn giao Increment đạt DoD trước Review nếu sản phẩm cho phép.
+**Product Owner** (PO, người phụ trách giá trị sản phẩm) chịu trách nhiệm tối đa hóa giá trị mà nhóm tạo ra cho sản phẩm và quản lý Product Backlog hiệu quả, bao gồm việc sắp thứ tự ưu tiên. **Developers** (những người cùng tạo Increment, có thể gồm tester) lập và điều chỉnh kế hoạch. **Scrum Master** (người giúp nhóm áp dụng Scrum hiệu quả) không phải người giao việc hằng ngày.
 
-**Tiêu chí chấp nhận của tính năng:** khu A hiện phí 25.000 ₫ trước khi đặt; chưa chọn khu vực thì nhắc. **DoD dùng chung:** các yêu cầu đã được kiểm chứng, hồi quy liên quan đạt (ví dụ luồng giỏ cũ vẫn chạy), bản tích hợp đạt chuẩn sản phẩm. Một ca đạt hay phiếu đã đóng không đủ căn cứ.
+## Kiểm tra việc gì, vào lúc nào?
 
-## Kanban: thấy và cải tiến luồng
+1. **Sprint Planning** mở Sprint: vì sao Sprint có giá trị, làm gì và dự kiến làm thế nào.
+2. **Daily Scrum** mỗi ngày làm việc: Developers xem tiến độ so với Sprint Goal và chỉnh kế hoạch.
+3. **Sprint Review** gần cuối: nhóm Scrum cùng các bên liên quan xem kết quả và bàn điều cần thích ứng.
+4. **Sprint Retrospective** kết Sprint: nhóm chọn cách cải thiện việc phối hợp và chất lượng.
 
-Kanban giúp thấy, quản lý và cải tiến luồng, kể cả trong Sprint. Chỉ có bảng là chưa đủ.
+Increment đạt DoD có thể được phát hành trước Review nếu chính sách cho phép. Một mục còn dở không trở thành Increment chỉ vì nhóm trình diễn được một phần của nó.
 
-P13 chờ; P11 bị chặn do thiếu dữ liệu thử, P12 đang làm; P10 đã xong. WIP đếm việc đã bắt đầu, chưa xong: P11 + P12 = 2. Chạm giới hạn 2: chưa kéo P13, ưu tiên gỡ chặn hoặc hoàn tất việc đang làm.
+**Acceptance Criteria** (điều kiện để chấp nhận yêu cầu cụ thể) trong ví dụ là khu A thấy đúng 25.000 ₫ trước khi đặt, còn chưa chọn khu vực thì thấy “Chọn khu vực để xem phí”. **DoD** của sản phẩm bao quát hơn: nhóm đã kiểm chứng yêu cầu liên quan, đạt các kiểm tra hồi quy (kiểm tra lại hành vi cũ có thể bị ảnh hưởng, như luồng giỏ cũ) và xác nhận bản tích hợp đạt chất lượng đã thống nhất. Một màn hình đúng phí hay một phiếu đã đóng không thay được các kiểm tra đó.
+
+## Kanban quản lý việc từ lúc bắt đầu đến lúc hoàn tất
+
+**Kanban** (phương pháp quản lý và cải thiện luồng công việc) giúp nhóm nhìn luồng, xử lý việc đang dở và điều chỉnh cách làm. Bảng chỉ giúp nhìn rõ luồng. **Work in Progress** (WIP, việc đã bắt đầu nhưng chưa hoàn tất) được đếm theo điểm bắt đầu và kết thúc. Trong ví dụ, việc vào luồng khi nhóm bắt tay làm, ra khi đạt điều kiện hoàn tất. Giới hạn WIP là 2 cho cả luồng.
+
+Lúc **10:00**, P13 (hỗ trợ khu B) chưa bắt đầu và vẫn nằm trong Product Backlog, không trực tiếp phục vụ mục tiêu cho khu A. Trong phần việc đã khởi động, P11 (tính phí A) bị chặn vì thiếu dữ liệu phí mẫu; P12 (lời nhắc khi chưa chọn khu vực) đã có màn hình mẫu nhưng chưa có kết quả thử trên bản chạy. P10 (sửa chữ ở tiêu đề giỏ) đã đáp ứng điều kiện hoàn tất.
+
+**Đọc bảng lúc 10:00.** WIP là 2 (P11 và P12); việc bị chặn vẫn tính vì chưa ra khỏi luồng. Luồng đã đầy, nên nhóm có thể bổ sung dữ liệu thử để gỡ chặn P11 hoặc hoàn tất việc đang làm theo điều kiện của luồng, thay vì nhận P13. Để đánh giá mục tiêu khu A, nhóm cần thử mức phí trước khi đặt trên bản tích hợp và có kết quả kiểm tra phù hợp với DoD. Mốc này giúp chọn việc cần chú ý; muốn biết chỗ nào thường tắc, cần quan sát thêm. Nhóm có thể quản lý luồng như vậy mà vẫn giữ mục tiêu và nhịp Sprint.
 
 ## Tài liệu tham khảo
 
