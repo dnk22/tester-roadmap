@@ -32,7 +32,11 @@ references:
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
-import orderRelationsUrl from "../../../../../assets/learning/newbie/n05/order-relations.svg?url";
+import orderRelationsWide from "../../../../../assets/learning/newbie/n05/order-relations.svg?url&no-inline";
+import orderRelationsNarrow from "../../../../../assets/learning/newbie/n05/ref09-order-relations-narrow.svg?url&no-inline";
+import relationCountsWide from "../../../../../assets/learning/newbie/n05/ref11-relationship-counts.svg?url&no-inline";
+import relationCountsNarrow from "../../../../../assets/learning/newbie/n05/ref11-relationship-counts-narrow.svg?url&no-inline";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -42,65 +46,623 @@ import orderRelationsUrl from "../../../../../assets/learning/newbie/n05/order-r
 
 </LearningBlock>
 
-## Tại sao thông tin khách không cần lặp ở từng đơn?
-
-**Cơ sở dữ liệu** là tập dữ liệu được tổ chức. **Hệ quản trị cơ sở dữ liệu** (DBMS) là phần mềm giúp ứng dụng ghi, truy vấn và áp dụng các ràng buộc đã khai báo. Mô hình **quan hệ** tổ chức dữ liệu thành bảng; mỗi dòng là một bản ghi, mỗi cột mô tả thuộc tính. Một số hệ phi quan hệ lưu **tài liệu** có cấu trúc lồng nhau. Việc chọn mô hình không làm mất đi yêu cầu nhận diện bản ghi hay giữ dữ liệu nhất quán.
-
-Xét bốn bảng của một ứng dụng giả lập. **PK** (primary key, khóa chính) nhận diện dòng: duy nhất, không null, có thể gồm nhiều cột. Mẫu dùng riêng mã dòng ở bảng Dòng đơn. **FK** (foreign key, khóa ngoại) tham chiếu một khóa hợp lệ ở bảng đích, thường là khóa chính; nó không tự làm cột bắt buộc hay duy nhất. Một FK đơn cột có thể nhận null nếu thiết kế cho phép; còn nếu bắt buộc thì cột phải có thêm điều kiện không null.
-
-Nếu dùng mô hình tài liệu, hệ thống có thể lưu danh sách dòng ngay bên trong tài liệu Đơn, hoặc dùng mã để liên kết tài liệu khác. Cả hai cách vẫn phải giữ đúng khách, đơn và mặt hàng. Phần bên dưới chỉ minh họa cách đọc một mô hình quan hệ, không phải bản thiết kế bắt buộc.
-
-<Figure
-  image={{
-    src: orderRelationsUrl,
-    width: 640,
-    height: 480,
-    alt: "Mã khách ở Đơn trỏ đến Khách. Dòng đơn có mã dòng riêng, mã đơn trỏ đến Đơn và mã sản phẩm trỏ đến Sản phẩm. Khách có thể có nhiều đơn; sản phẩm có thể xuất hiện ở nhiều dòng.",
-  }}
-  caption="Sơ đồ minh họa: lần theo cùng mã ở hai bảng. Quy tắc mỗi đơn đã ghi có ít nhất một dòng là điều kiện của ví dụ, không phải mọi hệ thống."
+<span
+  id="tại-sao-thông-tin-khách-không-cần-lặp-ở-từng-đơn"
+  aria-hidden="true"
 />
 
-| Khách · mã khách (PK) | Tên hiển thị |
-| --------------------- | ------------ |
-| K01                   | Khách thử A  |
-| K02                   | Khách thử B  |
+## Một mã khách nối hai bảng như thế nào?
 
-| Đơn · mã đơn (PK) | Mã khách (FK) |
-| ----------------- | ------------- |
-| D10               | K01           |
-| D11               | K01           |
-| D12               | K02           |
+Bạn mở đơn D10 và thấy mã khách K01, nhưng tên khách không nằm ngay trên đơn. Muốn biết D10 thuộc về ai, bạn cần tìm đúng bản ghi mang mã K01. Mã này giúp nối hai phần thông tin mà không cần ghi lại tên khách trên từng đơn.
 
-| Sản phẩm · mã (PK) | Tên      |
-| ------------------ | -------- |
-| 0007               | Bánh mè  |
-| 0008               | Bánh gạo |
+**Database** (cơ sở dữ liệu, nơi tổ chức và lưu trữ dữ liệu để tra cứu) là phần chứa các bản ghi. **DBMS** (Database Management System, phần mềm quản lý cơ sở dữ liệu) giúp ứng dụng tra cứu, ghi dữ liệu và áp dụng các quy tắc đã khai báo. Dòng D10 là một bản ghi; quy tắc kiểm tra mã khách của D10 do phần mềm quản lý áp dụng nếu thiết kế đã khai báo quy tắc đó.
 
-| Dòng đơn · mã dòng (PK) | Mã đơn (FK) | Mã sản phẩm (FK) | Số lượng |
-| ----------------------- | ----------- | ---------------- | -------- |
-| L01                     | D10         | 0007             | 2        |
-| L02                     | D10         | 0008             | 1        |
-| L03                     | D11         | 0007             | 5        |
-| L04                     | D12         | 0008             | 1        |
+Cùng một đơn D10 có thể được tổ chức theo hai cách dưới đây. Điều thay đổi là cách tìm thông tin, không phải đơn thuộc khách nào hay có những món gì.
 
-Đi từ **K01** đến **D10/D11**. Lần theo **D10**, đọc **L01/L02**, rồi dùng hai mã tìm tên ở bảng Sản phẩm. **0007** cũng có mặt ở D11: số lượng 2 thuộc dòng L01, còn 5 thuộc L03; số lượng này không thuộc toàn bộ sản phẩm. Đơn không cần lặp tên khách để xác định khách nào; Dòng đơn có thể dùng mã sản phẩm thay vì ghi lại tên. Nếu dự án cần giữ tên tại thời điểm bán, đó là quy tắc riêng của dữ liệu lịch sử, không suy ra từ sơ đồ.
+### Nếu dữ liệu nằm trong các bảng
 
-- **Một–một, có thể vắng:** khách có 0 hoặc 1 hồ sơ cài đặt; mỗi hồ sơ thuộc đúng 1 khách trong mẫu.
-- **Một–nhiều:** khách có thể chưa đặt đơn hoặc có nhiều đơn; mỗi đơn của mẫu thuộc đúng 1 khách.
-- **Nhiều–nhiều:** một đơn chứa nhiều sản phẩm; một sản phẩm có thể nằm ở nhiều đơn. Bảng trung gian Dòng đơn biến liên kết trực tiếp thành hai quan hệ một–nhiều: Đơn → Dòng đơn và Sản phẩm → Dòng đơn.
+Trong mô hình quan hệ, mỗi dòng trong bảng là một bản ghi, mỗi cột cho biết một thông tin. Bạn tìm D10 trong bảng **Đơn** để đọc mã khách. Muốn biết D10 gồm các món nào, bạn tìm những dòng có mã đơn D10 trong bảng **Dòng đơn**. Bốn bảng bên dưới là dữ liệu của cách biểu diễn này.
 
-Nếu mã khách là FK bắt buộc, đơn trỏ đến **K99** không tồn tại vi phạm tham chiếu; bỏ mã khách lại vi phạm yêu cầu có giá trị. Hai tên hiển thị giống nhau không vi phạm khóa chính nếu hai mã khách khác nhau. Dùng tên ràng buộc theo điều quan sát được, không gọi chung cả ba là lỗi trùng.
+### Nếu dữ liệu nằm trong một tài liệu
 
-## Dữ liệu tồn tại qua mốc nào?
+Trong một cơ sở dữ liệu hướng tài liệu, bạn có thể mở tài liệu D10 và thấy ngay danh sách dòng hàng bên trong:
 
-Ô đang gõ có thể chỉ nằm trong trạng thái của trang; tải lại có thể mất. Bản nháp có thể được lưu bền ở trình duyệt hoặc bên máy chủ tùy thiết kế. Thấy bản nháp xuất hiện lại khi tải lại trong cùng trình duyệt chỉ chứng minh nó còn qua mốc đó, không chỉ ra nơi lưu. Đơn đã lưu có thể hiện ở thiết bị khác nếu hai nơi dùng cùng tài khoản thử, cùng môi trường và dữ liệu được đồng bộ theo hợp đồng. Đổi trình duyệt không phải phép thử luôn áp dụng được.
+- **Đơn D10**, mã khách **K01**
+  - **Danh sách dòng đơn**
+    - **L01:** mã sản phẩm **0007**, số lượng **2**
+    - **L02:** mã sản phẩm **0008**, số lượng **1**
 
-Khi được phân công kiểm thử danh sách đơn, đối chiếu D10 với K01 qua chi tiết đơn và danh sách của khách trong môi trường thử. Nếu hai màn hình gắn hai mã khách khác nhau, lưu lại mã đơn và mã khách trên từng màn hình. Không cần chạy SQL, mở database thật hay sửa bản ghi để chứng minh sai lệch quan sát được.
+Tài liệu này giữ mã K01 để nhận diện khách và chứa hai dòng hàng. Thay vì lồng dòng hàng vào đơn, một thiết kế khác có thể dùng mã để trỏ đến các tài liệu dòng hàng riêng.
+
+## Đọc khóa và lần theo từng mã
+
+**Primary Key** (PK, khóa chính nhận diện duy nhất một dòng) giúp bạn tìm đúng khách trong bảng Khách: mã K01 xác định bản ghi của Khách thử A.
+
+**Foreign Key** (FK, khóa ngoại tham chiếu một khóa hợp lệ) giúp bạn tìm dữ liệu liên quan. D10 và D11 cùng ghi K01 ở cột Mã khách của bảng Đơn, nên cả hai trỏ đến cùng một khách.
+
+<Figure caption="Mũi tên đi từ khóa ngoại đến khóa được tham chiếu, không thể hiện số bản ghi.">
+  <picture>
+    <source
+      media="screen and (max-width: 599px), screen and (min-width: 1024px) and (max-width: 1119px)"
+      srcSet={orderRelationsNarrow}
+      width={288}
+      height={599}
+    />
+    <img
+      src={orderRelationsWide}
+      width={624}
+      height={318}
+      alt="Đơn tham chiếu Khách qua Mã khách. Dòng đơn tham chiếu Đơn qua Mã đơn và Sản phẩm qua Mã sản phẩm. Dòng đơn còn có Mã dòng và Số lượng."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Đọc theo mũi tên để biết cần đối chiếu cột nào:
+
+- **Đơn.Mã khách (FK) → Khách.Mã khách (PK)**
+- **Dòng đơn.Mã đơn (FK) → Đơn.Mã đơn (PK)**
+- **Dòng đơn.Mã sản phẩm (FK) → Sản phẩm.Mã sản phẩm (PK)**
+
+Khi tra ngược từ khách sang các đơn của khách đó, bạn vẫn đối chiếu cùng hai cột Mã khách. Mỗi bảng có khóa chính riêng: **Mã khách** ở Khách, **Mã đơn** ở Đơn, **Mã sản phẩm** ở Sản phẩm và **Mã dòng** ở Dòng đơn.
+
+**Lưu ý về khóa:**
+
+- **Khóa chính:** Không trùng và không nhận `null` (không có giá trị). Nếu khóa gồm nhiều cột, tổ hợp giá trị phải duy nhất và không cột nào trong khóa được nhận `null`.
+- **Khóa ngoại:** Có thể lặp. Khóa được tham chiếu phải nhận diện duy nhất một dòng, thường là khóa chính, nhưng cũng có thể là khóa duy nhất khác. Khóa ngoại đơn cột có thể nhận `null` nếu thiết kế cho phép. Với Mã khách bắt buộc như ở đây, cần thêm điều kiện không nhận `null`.
+
+### Khách
+
+| Mã khách | Tên hiển thị |
+| -------- | ------------ |
+| K01      | Khách thử A  |
+| K02      | Khách thử B  |
+
+### Đơn
+
+| Mã đơn | Mã khách |
+| ------ | -------- |
+| D10    | K01      |
+| D11    | K01      |
+| D12    | K02      |
+
+### Sản phẩm
+
+| Mã sản phẩm | Tên      |
+| ----------- | -------- |
+| 0007        | Bánh mè  |
+| 0008        | Bánh gạo |
+
+### Dòng đơn
+
+| Mã dòng | Mã đơn | Mã sản phẩm | Số lượng |
+| ------- | ------ | ----------- | -------- |
+| L01     | D10    | 0007        | 2        |
+| L02     | D10    | 0008        | 1        |
+| L03     | D11    | 0007        | 5        |
+| L04     | D12    | 0008        | 1        |
+
+Thử tìm một món trong các đơn của Khách thử A. Bảng Khách cho bạn mã **K01**. Tìm đúng mã đó ở cột **Mã khách** của bảng Đơn, bạn thấy **D10** và **D11**. Chọn D10, rồi đối chiếu cột **Mã đơn** ở bảng Dòng đơn: dòng **L01** ghi mã sản phẩm **0007** và số lượng **2**. Bảng Sản phẩm cho biết 0007 là **Bánh mè**; số lượng 2 lấy từ L01, không lấy từ bản ghi Bánh mè.
+
+Cũng là mã 0007 nhưng ở **L03** của D11, số lượng là **5**. Đó vẫn là cùng sản phẩm. Nếu dự án phải giữ đúng tên khách hoặc tên sản phẩm **tại thời điểm bán**, hãy đối chiếu theo quy tắc dữ liệu lịch sử của dự án. Bảng mẫu dùng mã để nối bản ghi nhưng không cho biết tên trước đây là gì.
+
+## Mỗi đầu của quan hệ có thể có bao nhiêu bản ghi?
+
+Chọn một bản ghi rồi đọc số bản ghi có thể nối với nó ở bên kia. Sau đó đọc ngược lại: “không có hoặc có một” khác “phải có đúng một”.
+
+<Figure caption="Hồ sơ cài đặt là ví dụ riêng. Trong dữ liệu của bài, mỗi đơn đã ghi có ít nhất một dòng.">
+  <picture>
+    <source
+      media="screen and (max-width: 599px), screen and (min-width: 1024px) and (max-width: 1119px)"
+      srcSet={relationCountsNarrow}
+      width={288}
+      height={774}
+    />
+    <img
+      src={relationCountsWide}
+      width={624}
+      height={402}
+      alt="Mỗi khách có thể có không hoặc một hồ sơ cài đặt, và có thể có nhiều đơn. Đơn và Sản phẩm có quan hệ nhiều–nhiều qua Dòng đơn. Bảng ngay dưới hình đọc đủ số bản ghi ở hai đầu."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+| Cặp bản ghi           | Từ trái sang phải    | Từ phải sang trái |
+| --------------------- | -------------------- | ----------------- |
+| Khách / Hồ sơ cài đặt | 0 hoặc 1 hồ sơ       | Đúng 1 khách      |
+| Khách / Đơn           | 0, 1 hoặc nhiều đơn  | Đúng 1 khách      |
+| Đơn đã ghi / Dòng đơn | Ít nhất 1 dòng       | Đúng 1 đơn        |
+| Sản phẩm / Dòng đơn   | 0, 1 hoặc nhiều dòng | Đúng 1 sản phẩm   |
+
+Hồ sơ cài đặt chỉ minh họa quan hệ một–một, không nằm trong bốn bảng mẫu. Khách và Đơn là quan hệ một–nhiều.
+
+Đơn và Sản phẩm có quan hệ **nhiều–nhiều qua Dòng đơn**. Hãy lần theo **D10 qua L01 đến 0007**, **D10 qua L02 đến 0008** và **D11 qua L03 đến 0007**: D10 có hai sản phẩm, còn 0007 có mặt trong hai đơn. Hai quan hệ một–nhiều gặp nhau ở Dòng đơn, nơi ghi số lượng của từng món. Không có khóa ngoại đi thẳng từ Đơn sang Sản phẩm.
+
+Khi một quy tắc không được đáp ứng, hãy xem cột nào có vấn đề. Nếu một đơn mẫu ghi **K99**, mã khách đã có nhưng không khớp khách nào trong bảng. Nếu đơn **bỏ mã khách** và trường này bắt buộc, vấn đề là không có giá trị mà quy tắc yêu cầu. Còn hai khách trùng tên hiển thị nhưng khác mã thì không trùng khóa chính: ở bảng này, **mã khách** mới là khóa.
+
+## Tự lần theo mã trong các bảng
+
+Dựa vào tên cột và giá trị cụ thể để giải thích vì sao hai dòng đi cùng nhau. Khi cần tìm tên sản phẩm trong một đơn, hãy kiểm tra cả mã đơn trên dòng hàng lẫn mã nối dòng đó với bảng Sản phẩm.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n05-database-relationship-explorer",
+    engineKey: "artifact-inspector",
+    engineVersion: 1,
+    config: {
+      title: "Lần theo mã khách, mã đơn và mã sản phẩm",
+      steps: [
+        {
+          id: "customer-orders",
+          mode: "status",
+          context:
+            "Bắt đầu từ Mã khách trong bảng Khách. Đối chiếu cùng tên cột trong bảng Đơn.",
+          prompt:
+            "Nhìn vào cột Mã khách, bạn tìm được những đơn nào của từng khách?",
+          columns: [
+            {
+              id: "customers",
+              label: "Khách · Mã khách",
+              clauses: [
+                {
+                  id: "record-k01",
+                  label: "Bản ghi K01",
+                  text: "K01",
+                },
+                {
+                  id: "record-k02",
+                  label: "Bản ghi K02",
+                  text: "K02",
+                },
+              ],
+            },
+            {
+              id: "orders",
+              label: "Đơn · Mã đơn và Mã khách",
+              clauses: [
+                {
+                  id: "record-d10",
+                  label: "Bản ghi D10",
+                  text: "D10 · K01",
+                },
+                {
+                  id: "record-d11",
+                  label: "Bản ghi D11",
+                  text: "D11 · K01",
+                },
+                {
+                  id: "record-d12",
+                  label: "Bản ghi D12",
+                  text: "D12 · K02",
+                },
+              ],
+            },
+          ],
+          choices: [
+            {
+              id: "split-d11",
+              label: "K01: D10; K02: D11 và D12",
+              feedback:
+                "D11 ghi K01 chứ không phải K02. Hãy lấy mã khách ở từng dòng để xếp đơn.",
+            },
+            {
+              id: "match-customers",
+              label: "K01: D10 và D11; K02: D12",
+              feedback:
+                "D10 và D11 cùng ghi K01; D12 ghi K02. Cột Mã khách cho bạn biết phải xếp đơn vào đâu.",
+            },
+            {
+              id: "same-table",
+              label: "K01: D10, D11 và D12; K02: không có đơn",
+              feedback:
+                "D12 nằm trong cùng bảng nhưng ghi K02. Nằm cùng bảng không có nghĩa là thuộc cùng khách.",
+            },
+          ],
+        },
+        {
+          id: "d10-product",
+          mode: "inspect",
+          prompt: "Chọn hai bản ghi đủ để chỉ ra dòng nào của D10 là Bánh gạo.",
+          columns: [
+            {
+              id: "order-lines",
+              label: "Dòng đơn · Mã dòng, Mã đơn, Mã sản phẩm và Số lượng",
+              clauses: [
+                {
+                  id: "record-l01",
+                  label: "Bản ghi L01",
+                  text: "L01 · D10 · 0007 · Số lượng 2",
+                  regions: [
+                    {
+                      id: "l01",
+                      label: "L01",
+                      excerpts: ["L01 · D10 · 0007 · Số lượng 2"],
+                      feedback:
+                        "L01 đúng là của D10, nhưng mã sản phẩm ở đây là 0007. Hãy kiểm tra tên khớp với mã này.",
+                    },
+                  ],
+                },
+                {
+                  id: "record-l02",
+                  label: "Bản ghi L02",
+                  text: "L02 · D10 · 0008 · Số lượng 1",
+                  regions: [
+                    {
+                      id: "l02",
+                      label: "L02",
+                      excerpts: ["L02 · D10 · 0008 · Số lượng 1"],
+                      feedback:
+                        "L02 thuộc D10 và ghi mã 0008. Cần thêm bản ghi Sản phẩm để biết tên.",
+                    },
+                  ],
+                },
+                {
+                  id: "record-l04",
+                  label: "Bản ghi L04",
+                  text: "L04 · D12 · 0008 · Số lượng 1",
+                  regions: [
+                    {
+                      id: "l04",
+                      label: "L04",
+                      excerpts: ["L04 · D12 · 0008 · Số lượng 1"],
+                      feedback:
+                        "L04 cũng ghi 0008, nhưng cột Mã đơn cho thấy dòng này thuộc D12.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "products",
+              label: "Sản phẩm · Mã sản phẩm và Tên",
+              clauses: [
+                {
+                  id: "record-0007",
+                  label: "Bản ghi 0007",
+                  text: "0007 · Bánh mè",
+                  regions: [
+                    {
+                      id: "0007",
+                      label: "0007",
+                      excerpts: ["0007 · Bánh mè"],
+                      feedback:
+                        "Bản ghi này cho biết tên của 0007 là Bánh mè, chưa cho biết đơn nào có món đó.",
+                    },
+                  ],
+                },
+                {
+                  id: "record-0008",
+                  label: "Bản ghi 0008",
+                  text: "0008 · Bánh gạo",
+                  regions: [
+                    {
+                      id: "0008",
+                      label: "0008",
+                      excerpts: ["0008 · Bánh gạo"],
+                      feedback:
+                        "Bạn đã tìm đúng mã của Bánh gạo. Cần một dòng của D10 có cùng mã 0008.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          pairs: [
+            {
+              selections: ["l02", "0008"],
+              label: "L02 + 0008",
+              feedback:
+                "L02 ghi cả D10 và 0008. Bảng Sản phẩm cho biết 0008 là Bánh gạo, nên L02 là dòng bạn cần.",
+            },
+            {
+              selections: ["l04", "0008"],
+              label: "L04 + 0008",
+              feedback:
+                "Mã sản phẩm khớp Bánh gạo, nhưng L04 thuộc D12. Hãy tìm dòng ghi D10.",
+            },
+            {
+              selections: ["l01", "0007"],
+              label: "L01 + 0007",
+              feedback:
+                "Hai bản ghi nối đúng mã, nhưng tên sản phẩm là Bánh mè. Đề bài hỏi Bánh gạo.",
+            },
+            {
+              selections: ["l01", "l02"],
+              label: "L01 + L02",
+              feedback:
+                "Cả hai dòng thuộc D10, nhưng không dòng nào ghi tên. Hãy dùng Mã sản phẩm để tìm bản ghi cho biết tên.",
+            },
+          ],
+          unrelatedFeedback:
+            "Bạn cần một dòng của D10 và bản ghi Sản phẩm mang cùng mã. Tìm mã đi với tên Bánh gạo rồi đối chiếu cột Mã sản phẩm của dòng đơn.",
+        },
+        {
+          id: "k02-order-path",
+          mode: "status",
+          context:
+            "Bạn đang tra khách K02. Các cột bên dưới trích đúng dữ liệu của bốn bảng đã đọc.",
+          prompt:
+            "Nếu bắt đầu từ mã khách K02, bạn lần được đến sản phẩm theo đường nào?",
+          columns: [
+            {
+              id: "orders",
+              label: "Đơn · Mã đơn và Mã khách",
+              clauses: [
+                {
+                  id: "record-d10",
+                  label: "Bản ghi D10",
+                  text: "D10 · K01",
+                },
+                {
+                  id: "record-d11",
+                  label: "Bản ghi D11",
+                  text: "D11 · K01",
+                },
+                {
+                  id: "record-d12",
+                  label: "Bản ghi D12",
+                  text: "D12 · K02",
+                },
+              ],
+            },
+            {
+              id: "order-lines",
+              label: "Dòng đơn · Mã dòng, Mã đơn và Mã sản phẩm",
+              clauses: [
+                {
+                  id: "record-l02",
+                  label: "Bản ghi L02",
+                  text: "L02 · D10 · 0008",
+                },
+                {
+                  id: "record-l03",
+                  label: "Bản ghi L03",
+                  text: "L03 · D11 · 0007",
+                },
+                {
+                  id: "record-l04",
+                  label: "Bản ghi L04",
+                  text: "L04 · D12 · 0008",
+                },
+              ],
+            },
+            {
+              id: "products",
+              label: "Sản phẩm · Mã sản phẩm và Tên",
+              clauses: [
+                {
+                  id: "record-0007",
+                  label: "Bản ghi 0007",
+                  text: "0007 · Bánh mè",
+                },
+                {
+                  id: "record-0008",
+                  label: "Bản ghi 0008",
+                  text: "0008 · Bánh gạo",
+                },
+              ],
+            },
+          ],
+          choices: [
+            {
+              id: "via-d10",
+              label: "D10 → L02 → 0008",
+              feedback:
+                "L02 chỉ đến Bánh gạo, nhưng D10 mang mã khách K01. Hãy tìm đơn có mã K02 trước.",
+            },
+            {
+              id: "via-d12",
+              label: "D12 → L04 → 0008",
+              feedback:
+                "Tìm K02 ở Đơn được D12. L04 ghi mã đơn D12 và mã sản phẩm 0008, nên bạn lần được đến Bánh gạo.",
+            },
+            {
+              id: "via-d11",
+              label: "D11 → L03 → 0007",
+              feedback:
+                "Mã D11, L03 và 0007 nối được với nhau, nhưng D11 thuộc K01. Đường này không đi từ K02.",
+            },
+          ],
+        },
+        {
+          id: "quantity-by-line",
+          mode: "inspect",
+          prompt:
+            "Chọn hai dòng chứng minh cùng mã sản phẩm 0007 có thể có số lượng khác nhau.",
+          columns: [
+            {
+              id: "order-lines",
+              label: "Dòng đơn · Mã dòng, Mã đơn, Mã sản phẩm và Số lượng",
+              clauses: [
+                {
+                  id: "record-l01",
+                  label: "Bản ghi L01",
+                  text: "L01 · D10 · 0007 · Số lượng 2",
+                  regions: [
+                    {
+                      id: "l01",
+                      label: "L01",
+                      excerpts: ["L01 · D10 · 0007 · Số lượng 2"],
+                      feedback:
+                        "D10 có 2 món mã 0007 ở L01. Tìm thêm một dòng có cùng mã sản phẩm để so.",
+                    },
+                  ],
+                },
+                {
+                  id: "record-l02",
+                  label: "Bản ghi L02",
+                  text: "L02 · D10 · 0008 · Số lượng 1",
+                  regions: [
+                    {
+                      id: "l02",
+                      label: "L02",
+                      excerpts: ["L02 · D10 · 0008 · Số lượng 1"],
+                      feedback:
+                        "L02 của D10 ghi số lượng 1, nhưng mã ở đây là 0008.",
+                    },
+                  ],
+                },
+                {
+                  id: "record-l03",
+                  label: "Bản ghi L03",
+                  text: "L03 · D11 · 0007 · Số lượng 5",
+                  regions: [
+                    {
+                      id: "l03",
+                      label: "L03",
+                      excerpts: ["L03 · D11 · 0007 · Số lượng 5"],
+                      feedback:
+                        "D11 có 5 món mã 0007 ở L03. Bạn cần so với một dòng khác cũng ghi 0007.",
+                    },
+                  ],
+                },
+                {
+                  id: "record-l04",
+                  label: "Bản ghi L04",
+                  text: "L04 · D12 · 0008 · Số lượng 1",
+                  regions: [
+                    {
+                      id: "l04",
+                      label: "L04",
+                      excerpts: ["L04 · D12 · 0008 · Số lượng 1"],
+                      feedback:
+                        "L04 của D12 cũng có số lượng 1 cho 0008, không phải mã đang xét.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          pairs: [
+            {
+              selections: ["l01", "l03"],
+              label: "L01 + L03",
+              feedback:
+                "Cùng mã 0007, nhưng L01 của D10 có 2 món và L03 của D11 có 5. Hai số lượng thuộc hai dòng khác nhau.",
+            },
+            {
+              selections: ["l02", "l04"],
+              label: "L02 + L04",
+              feedback:
+                "Hai dòng cùng có mã 0008 và số lượng 1. Chúng không cho thấy chênh lệch cho mã 0007.",
+            },
+          ],
+          unrelatedFeedback:
+            "Hai dòng này thuộc hai sản phẩm khác nhau. Để so số lượng của cùng một sản phẩm, hãy chọn hai dòng cùng ghi 0007.",
+        },
+        {
+          id: "customer-key-rules",
+          mode: "status",
+          context:
+            "Chỉ có K01 và K02 trong bảng Khách. Đơn phải có Mã khách và mã đó phải tham chiếu một khách đã có. Hai trường hợp bên dưới độc lập.",
+          prompt: "Hai trường hợp này không đáp ứng điều kiện nào?",
+          columns: [
+            {
+              id: "hypothetical-orders",
+              label: "Hai đơn giả định",
+              clauses: [
+                {
+                  id: "unknown-code",
+                  label: "Trường hợp 1",
+                  text: "Đơn ghi Mã khách K99.",
+                },
+                {
+                  id: "missing-code",
+                  label: "Trường hợp 2",
+                  text: "Đơn bỏ Mã khách.",
+                },
+              ],
+            },
+          ],
+          choices: [
+            {
+              id: "duplicate-key",
+              label: "Cả hai đều trùng khóa",
+              feedback:
+                "Không trường hợp nào cho thấy hai bản ghi dùng cùng khóa chính. Hãy tách việc có giá trị và việc tìm được khách khớp mã.",
+            },
+            {
+              id: "different-conditions",
+              label:
+                "K99 không khớp khách nào; bỏ mã khách là thiếu giá trị bắt buộc",
+              feedback:
+                "K99 đã được ghi nhưng không tìm thấy trong bảng Khách. Trường hợp còn lại không có giá trị để đối chiếu.",
+            },
+            {
+              id: "any-present-code",
+              label: "K99 hợp lệ vì đã có mã; bỏ mã chỉ sai khóa ngoại",
+              feedback:
+                "Có ghi mã chưa đủ: mã phải trỏ đến một khách có trong bảng. Yêu cầu phải có giá trị là một điều kiện riêng.",
+            },
+          ],
+        },
+        {
+          id: "customer-name-key",
+          mode: "status",
+          context:
+            "Giả sử K01 và K02 có cùng Tên hiển thị. Hai Mã khách vẫn khác nhau.",
+          prompt:
+            "Chỉ riêng việc trùng tên có làm trùng khóa chính của bảng Khách không?",
+          columns: [
+            {
+              id: "customers",
+              label: "Khách · Mã khách và Tên hiển thị",
+              clauses: [
+                {
+                  id: "record-k01",
+                  label: "Bản ghi K01",
+                  text: "K01 · cùng tên hiển thị",
+                },
+                {
+                  id: "record-k02",
+                  label: "Bản ghi K02",
+                  text: "K02 · cùng tên hiển thị",
+                },
+              ],
+            },
+          ],
+          choices: [
+            {
+              id: "name-always-unique",
+              label: "Có, tên hiển thị phải luôn khác nhau",
+              feedback:
+                "Trong bảng này, tên hiển thị không phải cột nhận diện duy nhất một khách.",
+            },
+            {
+              id: "customer-code-key",
+              label: "Không, hai mã khách vẫn khác nhau",
+              feedback:
+                "Khóa chính là Mã khách. Trùng tên không làm trùng khóa chính; ví dụ không đặt thêm quy tắc tên phải duy nhất.",
+            },
+            {
+              id: "depends-order",
+              label: "Chưa biết; cần xem đơn D10",
+              feedback:
+                "Bạn có thể đối chiếu ngay ở bảng Khách, vì khóa chính của bảng này không phụ thuộc đơn nào đang dùng mã khách.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+<span id="dữ-liệu-tồn-tại-qua-mốc-nào" aria-hidden="true" />
+
+## Dữ liệu có còn sau khi tải lại?
+
+Phần bạn đang gõ có thể chỉ nằm ở trang đang mở, nên tải lại có thể làm mất. Nếu một bản nháp xuất hiện lại trong cùng trình duyệt, bạn biết nó còn sau lần tải lại đó. Chỉ với lần đọc này, bạn chưa biết trình duyệt giữ bản nháp hay ứng dụng lấy lại từ máy chủ. Chỉ so sánh trên thiết bị khác khi thiết kế yêu cầu đồng bộ và bạn được phép dùng cùng tài khoản thử trong cùng môi trường.
+
+Nếu được giao kiểm thử danh sách của khách K01, hãy mở chi tiết D10 rồi tìm đúng D10 trong danh sách đó. Nếu mã khách của D10 khác nhau, hãy ghi mã đơn, mã khách ở từng màn hình và giờ bạn đọc. Để ghi nhận chênh lệch này, bạn không cần mở cơ sở dữ liệu thật hay sửa bản ghi.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- DBMS quản lý cách đọc/ghi; bảng và khóa giúp nối thông tin đúng bản ghi.
-- Khóa chính, trường bắt buộc, duy nhất và khóa ngoại bảo vệ các điều kiện khác nhau.
-- Qua được một lần tải lại không chứng minh dữ liệu nằm ở database máy chủ.
+- Cơ sở dữ liệu chứa bản ghi; hệ quản trị giúp đọc, ghi và áp dụng các quy tắc đã khai báo.
+- Đối chiếu khóa ngoại với khóa được tham chiếu để nối bản ghi; đọc quan hệ theo cả hai chiều để biết mỗi bên nối được với bao nhiêu bản ghi.
+- Bản nháp còn sau một lần tải lại là điều bạn thấy, không phải bằng chứng cho biết bản nháp được lưu ở đâu.
 
 </LearningBlock>

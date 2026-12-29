@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="599" viewBox="0 0 288 599" role="img" aria-labelledby="title desc" xml:lang="vi">
+<title id="title">Bốn bảng và ba khóa ngoại</title>
+<desc id="desc">Đơn.Mã khách (FK) tham chiếu Khách.Mã khách (PK); Dòng đơn.Mã đơn (FK) tham chiếu Đơn.Mã đơn (PK); Dòng đơn.Mã sản phẩm (FK) tham chiếu Sản phẩm.Mã sản phẩm (PK). Dòng đơn có Mã dòng (PK) và Số lượng. Mũi tên không biểu diễn số lượng bản ghi.</desc>
+<style>
+.bg {fill:#f3f7ff;stroke:#a4b5cd}
+.card {fill:#fff;stroke:#8295b1}
+.tint {fill:#e8f0fe;stroke:#8295b1}
+.note {fill:#e0f3ee;stroke:#759c91}
+.text {fill:#172b49}
+.secondary {fill:#304966}
+.em {fill:#164f8a}
+.edge {stroke:#185594;fill:none}
+.tip {fill:#185594}
+.count-line {stroke:#536b8a;fill:none}
+.port {fill:#fff;stroke:#185594}
+.badge {fill:#e4eefe;stroke:#7a99bd}
+@media (prefers-color-scheme:dark) {
+.bg {fill:#141f34;stroke:#7185a3}
+.card {fill:#1d2d48;stroke:#8197b8}
+.tint {fill:#233b62;stroke:#8197b8}
+.note {fill:#203d3c;stroke:#86b4a9}
+.text {fill:#f0f5ff}
+.secondary {fill:#d4e2f4}
+.em {fill:#b7dbff}
+.edge {stroke:#acd3ff}
+.tip {fill:#acd3ff}
+.count-line {stroke:#aabedb}
+.port {fill:#1d2d48;stroke:#acd3ff}
+.badge {fill:#284674;stroke:#90b5e1}
+}
+@media print {
+.bg {fill:#fff;stroke:#606060}
+.card,.tint,.note,.port,.badge {fill:#fff;stroke:#606060}
+.text,.secondary,.em,.tip {fill:#111}
+.edge,.count-line {stroke:#111}
+}
+</style>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="tip" d="M0 0L10 5L0 10Z"/></marker></defs>
+<g font-family="system-ui, Arial, sans-serif">
+<rect class="bg" x="1" y="1" width="286" height="597" rx="15" stroke-width="1.15"/>
+<text class="text" x="15" y="30" font-size="20" font-weight="760" text-anchor="start">Bốn bảng, ba khóa ngoại</text>
+<text class="secondary" x="15" y="54" font-size="15" font-weight="500" text-anchor="start">FK: khóa ngoại · PK: khóa chính</text>
+<rect class="card" x="30" y="75" width="216" height="178" rx="9" stroke-width="1.15"/>
+<rect class="tint" x="31" y="76" width="214" height="35" rx="8" stroke-width="1.15"/>
+<text class="text" x="42" y="100" font-size="20" font-weight="740" text-anchor="start">Dòng đơn</text>
+<text class="text" x="42" y="134" font-size="17" font-weight="500" text-anchor="start">Mã dòng</text>
+<rect class="badge" x="203" y="117" width="32" height="22" rx="5" stroke-width="1.15"/>
+<text class="em" x="219" y="133" font-size="14" font-weight="750" text-anchor="middle">PK</text>
+<text class="text" x="42" y="168" font-size="17" font-weight="500" text-anchor="start">Mã đơn</text>
+<rect class="badge" x="203" y="151" width="32" height="22" rx="5" stroke-width="1.15"/>
+<text class="em" x="219" y="167" font-size="14" font-weight="750" text-anchor="middle">FK</text>
+<text class="text" x="42" y="202" font-size="17" font-weight="500" text-anchor="start">Mã sản phẩm</text>
+<rect class="badge" x="203" y="185" width="32" height="22" rx="5" stroke-width="1.15"/>
+<text class="em" x="219" y="201" font-size="14" font-weight="750" text-anchor="middle">FK</text>
+<text class="text" x="42" y="236" font-size="17" font-weight="500" text-anchor="start">Số lượng</text>
+<rect class="card" x="30" y="276" width="216" height="110" rx="9" stroke-width="1.15"/>
+<rect class="tint" x="31" y="277" width="214" height="35" rx="8" stroke-width="1.15"/>
+<text class="text" x="42" y="301" font-size="20" font-weight="740" text-anchor="start">Đơn</text>
+<text class="text" x="42" y="335" font-size="17" font-weight="500" text-anchor="start">Mã đơn</text>
+<rect class="badge" x="203" y="318" width="32" height="22" rx="5" stroke-width="1.15"/>
+<text class="em" x="219" y="334" font-size="14" font-weight="750" text-anchor="middle">PK</text>
+<text class="text" x="42" y="369" font-size="17" font-weight="500" text-anchor="start">Mã khách</text>
+<rect class="badge" x="203" y="352" width="32" height="22" rx="5" stroke-width="1.15"/>
+<text class="em" x="219" y="368" font-size="14" font-weight="750" text-anchor="middle">FK</text>
+<rect class="card" x="30" y="408" width="216" height="76" rx="9" stroke-width="1.15"/>
+<rect class="tint" x="31" y="409" width="214" height="35" rx="8" stroke-width="1.15"/>
+<text class="text" x="42" y="433" font-size="20" font-weight="740" text-anchor="start">Khách</text>
+<text class="text" x="42" y="467" font-size="17" font-weight="500" text-anchor="start">Mã khách</text>
+<rect class="badge" x="203" y="450" width="32" height="22" rx="5" stroke-width="1.15"/>
+<text class="em" x="219" y="466" font-size="14" font-weight="750" text-anchor="middle">PK</text>
+<rect class="card" x="30" y="505" width="216" height="76" rx="9" stroke-width="1.15"/>
+<rect class="tint" x="31" y="506" width="214" height="35" rx="8" stroke-width="1.15"/>
+<text class="text" x="42" y="530" font-size="20" font-weight="740" text-anchor="start">Sản phẩm</text>
+<text class="text" x="42" y="564" font-size="17" font-weight="500" text-anchor="start">Mã sản phẩm</text>
+<rect class="badge" x="203" y="547" width="32" height="22" rx="5" stroke-width="1.15"/>
+<text class="em" x="219" y="563" font-size="14" font-weight="750" text-anchor="middle">PK</text>
+<path class="edge" d="M30 163 H17V330H30" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<circle class="port" cx="30" cy="163" r="2.8" stroke-width="1.7"/>
+<path class="edge" d="M246 364 H259V462H246" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<circle class="port" cx="246" cy="364" r="2.8" stroke-width="1.7"/>
+<path class="edge" d="M246 197 H274V559H246" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<circle class="port" cx="246" cy="197" r="2.8" stroke-width="1.7"/>
+</g>
+</svg>

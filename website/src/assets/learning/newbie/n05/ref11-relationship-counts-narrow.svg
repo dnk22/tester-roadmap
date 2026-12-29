@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="774" viewBox="0 0 288 774" role="img" aria-labelledby="title desc" xml:lang="vi">
+<title id="title">Đọc số bản ghi ở mỗi đầu</title>
+<desc id="desc">Khách có 0 hoặc 1 hồ sơ cài đặt trong ví dụ riêng; mỗi hồ sơ có đúng 1 khách. Khách có 0, 1 hoặc nhiều đơn; mỗi đơn có đúng 1 khách. Mỗi đơn đã ghi có ít nhất 1 dòng; mỗi dòng có đúng 1 đơn và đúng 1 sản phẩm; mỗi sản phẩm có 0, 1 hoặc nhiều dòng.</desc>
+<style>
+.bg {fill:#f3f7ff;stroke:#a4b5cd}
+.card {fill:#fff;stroke:#8295b1}
+.tint {fill:#e8f0fe;stroke:#8295b1}
+.note {fill:#e0f3ee;stroke:#759c91}
+.text {fill:#172b49}
+.secondary {fill:#304966}
+.em {fill:#164f8a}
+.edge {stroke:#185594;fill:none}
+.tip {fill:#185594}
+.count-line {stroke:#536b8a;fill:none}
+.port {fill:#fff;stroke:#185594}
+.badge {fill:#e4eefe;stroke:#7a99bd}
+@media (prefers-color-scheme:dark) {
+.bg {fill:#141f34;stroke:#7185a3}
+.card {fill:#1d2d48;stroke:#8197b8}
+.tint {fill:#233b62;stroke:#8197b8}
+.note {fill:#203d3c;stroke:#86b4a9}
+.text {fill:#f0f5ff}
+.secondary {fill:#d4e2f4}
+.em {fill:#b7dbff}
+.edge {stroke:#acd3ff}
+.tip {fill:#acd3ff}
+.count-line {stroke:#aabedb}
+.port {fill:#1d2d48;stroke:#acd3ff}
+.badge {fill:#284674;stroke:#90b5e1}
+}
+@media print {
+.bg {fill:#fff;stroke:#606060}
+.card,.tint,.note,.port,.badge {fill:#fff;stroke:#606060}
+.text,.secondary,.em,.tip {fill:#111}
+.edge,.count-line {stroke:#111}
+}
+</style>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="tip" d="M0 0L10 5L0 10Z"/></marker></defs>
+<g font-family="system-ui, Arial, sans-serif">
+<rect class="bg" x="1" y="1" width="286" height="772" rx="15" stroke-width="1.15"/>
+<text class="text" x="14" y="29" font-size="19.5" font-weight="760" text-anchor="start">Đọc số bản ghi ở mỗi đầu</text>
+<text class="secondary" x="14" y="54" font-size="16" font-weight="500" text-anchor="start">Với một bản ghi ở đầu kia,</text>
+<text class="secondary" x="14" y="76" font-size="16" font-weight="500" text-anchor="start">nhìn số ghi ở đầu này.</text>
+<rect class="card" x="14" y="94" width="260" height="196" rx="9" stroke-width="1.15"/>
+<text class="text" x="28" y="120" font-size="18" font-weight="730" text-anchor="start">Một–một, có thể vắng</text>
+<text class="secondary" x="28" y="143" font-size="16" font-weight="600" text-anchor="start">Ví dụ riêng</text>
+<rect class="tint" x="32" y="154" width="224" height="37" rx="8" stroke-width="1.15"/>
+<text class="text" x="144.0" y="178" font-size="17" font-weight="690" text-anchor="middle">Khách</text>
+<rect class="tint" x="32" y="246" width="224" height="37" rx="8" stroke-width="1.15"/>
+<text class="text" x="144.0" y="270" font-size="17" font-weight="690" text-anchor="middle">Hồ sơ cài đặt</text>
+<path class="count-line" d="M144 191V246" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="em" x="155" y="208" font-size="16" font-weight="720" text-anchor="start">đúng 1</text>
+<text class="em" x="155" y="240" font-size="16" font-weight="720" text-anchor="start">0 hoặc 1</text>
+<rect class="card" x="14" y="304" width="260" height="174" rx="9" stroke-width="1.15"/>
+<text class="text" x="28" y="330" font-size="18" font-weight="730" text-anchor="start">Một–nhiều</text>
+<rect class="tint" x="32" y="342" width="224" height="37" rx="8" stroke-width="1.15"/>
+<text class="text" x="144.0" y="366" font-size="17" font-weight="690" text-anchor="middle">Khách</text>
+<rect class="tint" x="32" y="434" width="224" height="37" rx="8" stroke-width="1.15"/>
+<text class="text" x="144.0" y="458" font-size="17" font-weight="690" text-anchor="middle">Đơn</text>
+<path class="count-line" d="M144 379V434" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="em" x="155" y="396" font-size="16" font-weight="720" text-anchor="start">đúng 1</text>
+<text class="em" x="155" y="428" font-size="16" font-weight="720" text-anchor="start">0 đến nhiều</text>
+<rect class="card" x="14" y="492" width="260" height="266" rx="9" stroke-width="1.15"/>
+<text class="text" x="28" y="518" font-size="18" font-weight="730" text-anchor="start">Nhiều–nhiều</text>
+<rect class="tint" x="32" y="530" width="224" height="37" rx="8" stroke-width="1.15"/>
+<text class="text" x="144.0" y="554" font-size="17" font-weight="690" text-anchor="middle">Đơn</text>
+<rect class="tint" x="32" y="622" width="224" height="37" rx="8" stroke-width="1.15"/>
+<text class="text" x="144.0" y="646" font-size="17" font-weight="690" text-anchor="middle">Dòng đơn</text>
+<rect class="tint" x="32" y="714" width="224" height="37" rx="8" stroke-width="1.15"/>
+<text class="text" x="144.0" y="738" font-size="17" font-weight="690" text-anchor="middle">Sản phẩm</text>
+<path class="count-line" d="M144 567V622" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="em" x="155" y="584" font-size="16" font-weight="720" text-anchor="start">đúng 1</text>
+<text class="em" x="155" y="616" font-size="16" font-weight="720" text-anchor="start">ít nhất 1</text>
+<path class="count-line" d="M144 659V714" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="em" x="155" y="676" font-size="16" font-weight="720" text-anchor="start">0 đến nhiều</text>
+<text class="em" x="155" y="708" font-size="16" font-weight="720" text-anchor="start">đúng 1</text>
+</g>
+</svg>
