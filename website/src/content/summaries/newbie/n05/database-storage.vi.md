@@ -16,7 +16,12 @@ Cơ sở dữ liệu quan hệ chia thông tin thành bảng: mỗi dòng là m�
 
 ## Đọc khóa và các bảng mẫu
 
-**Primary Key** (PK, khóa chính nhận diện duy nhất một dòng) không trùng và không nhận null. Nếu khóa gồm nhiều cột, tổ hợp giá trị phải duy nhất và không cột nào trong khóa nhận null. **Foreign Key** (FK, khóa ngoại) tham chiếu một khóa hợp lệ, thường là khóa chính. Khóa ngoại không tự làm cột duy nhất hay bắt buộc. Khóa ngoại đơn cột có thể nhận null nếu được phép; nếu giá trị là bắt buộc thì cần thêm điều kiện không nhận null.
+**Primary Key** (PK, khóa chính nhận diện duy nhất một dòng) giúp bạn tìm đúng Khách thử A bằng mã K01. **Foreign Key** (FK, khóa ngoại tham chiếu một khóa hợp lệ) giúp bạn tìm dữ liệu liên quan: mã K01 trên cả D10 và D11 trỏ tới cùng một khách.
+
+**Lưu ý về khóa:**
+
+- Khóa chính không trùng và không nhận `null` (không có giá trị). Nếu khóa gồm nhiều cột, tổ hợp giá trị phải duy nhất và không cột nào trong khóa được nhận `null`.
+- Khóa ngoại có thể lặp. Khóa được tham chiếu thường là khóa chính, nhưng cũng có thể là khóa duy nhất khác. Khóa ngoại đơn cột có thể nhận `null` nếu được phép. Mã khách bắt buộc cần thêm điều kiện không nhận `null`.
 
 ### Khách
 
@@ -59,13 +64,18 @@ Khóa chính của từng bảng là **Mã khách**, **Mã đơn**, **Mã sản 
 
 ## Đếm bản ghi từ hai đầu
 
-| Quan hệ                      | Điều kiện trong ví dụ                                                                                                                                |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Một–một, có thể vắng**     | Mỗi khách có 0 hoặc 1 hồ sơ cài đặt; mỗi hồ sơ thuộc đúng 1 khách. Đây là ví dụ riêng, không có trong bốn bảng trên.                                 |
-| **Một–nhiều**                | Mỗi khách có 0, 1 hoặc nhiều đơn; mỗi đơn thuộc đúng 1 khách.                                                                                        |
-| **Nhiều–nhiều qua Dòng đơn** | Mỗi đơn đã ghi có ít nhất 1 dòng; mỗi dòng thuộc đúng 1 đơn. Một sản phẩm có thể xuất hiện ở 0, 1 hoặc nhiều dòng; mỗi dòng trỏ đến đúng 1 sản phẩm. |
+| Cặp bản ghi           | Từ trái sang phải    | Từ phải sang trái |
+| --------------------- | -------------------- | ----------------- |
+| Khách / Hồ sơ cài đặt | 0 hoặc 1 hồ sơ       | Đúng 1 khách      |
+| Khách / Đơn           | 0, 1 hoặc nhiều đơn  | Đúng 1 khách      |
+| Đơn đã ghi / Dòng đơn | Ít nhất 1 dòng       | Đúng 1 đơn        |
+| Sản phẩm / Dòng đơn   | 0, 1 hoặc nhiều dòng | Đúng 1 sản phẩm   |
 
-D10 có L01 và L02 nên nối với cả 0007 và 0008; D11 có L03 cũng nối với 0007. Không có khóa ngoại đi thẳng từ Đơn sang Sản phẩm. Nếu Mã khách là bắt buộc, **K99** sai vì không khớp khách nào, còn **bỏ mã khách** là thiếu giá trị bắt buộc. Hai tên hiển thị trùng nhau không làm trùng khóa chính khi hai mã khách khác nhau.
+Hồ sơ cài đặt minh họa quan hệ một–một và không nằm trong bốn bảng mẫu. Khách và Đơn là quan hệ một–nhiều.
+
+Đơn và Sản phẩm có quan hệ nhiều–nhiều qua Dòng đơn: D10 qua L01 đến 0007 và qua L02 đến 0008; D11 qua L03 đến 0007. Không có khóa ngoại đi thẳng từ Đơn sang Sản phẩm.
+
+Nếu Mã khách là bắt buộc, **K99** không khớp khách nào, còn **bỏ mã khách** là thiếu giá trị bắt buộc. Hai tên hiển thị trùng nhau không làm trùng khóa chính khi hai mã khách khác nhau.
 
 ## Kiểm tra bằng những gì bạn đọc được
 

@@ -157,13 +157,18 @@ Nếu ghép từng trường theo vị trí, phần “ nhỏ” rơi vào chỗ
 
 ## Thử đối chiếu trước khi ghi sai khác
 
-Trong mỗi mẫu, đặt “Quy ước hoặc nguồn” cạnh “Bạn quan sát được”, rồi chọn điều bạn sẽ ghi hoặc kiểm tra. Năm tình huống độc lập và chỉ dùng mẫu giả lập, không cần nhập tệp thật.
+Trong từng tình huống, hãy đọc hai cột “Quy ước hoặc nguồn” và “Bạn quan sát được”, rồi chọn điều bạn sẽ ghi lại hoặc kiểm tra thêm. Năm tình huống độc lập với nhau và đều dùng dữ liệu giả lập, nên bạn không cần nhập tệp thật.
 
-Tệp lưu chữ dưới dạng các byte (đơn vị dữ liệu trong tệp). UTF-8 là quy ước mà mẫu dùng để ghi ký tự thành byte và đọc các byte đó trở lại thành chữ. Nếu công cụ đọc theo quy ước khác, tên có dấu tiếng Việt có thể hiển thị sai.
+Khi ghi chữ vào tệp, ứng dụng chuyển ký tự thành các byte (đơn vị lưu trữ dữ liệu). Mẫu này dùng UTF-8 để ghi ký tự thành byte và đọc các byte đó trở lại thành chữ. Nếu công cụ đọc theo quy ước khác, tên tiếng Việt có thể hiện sai dấu.
 
 <InteractiveBlock definition={dataFormatInspector} locale="vi" />
 
 ### Đối chiếu sau khi thử
+
+Mở phần dưới đây để đọc đủ năm mẫu và lời giải, kể cả khi không dùng công cụ. Nếu muốn in kèm lời giải, hãy mở phần này trước khi in.
+
+<details>
+  <summary>Xem lời giải cho năm tình huống</summary>
 
 **Nội dung JSON.** Quy ước yêu cầu `active` có mặt và bằng Boolean `false`. Hai dòng dưới đây liệt kê đủ các trường bạn đọc được trong từng đối tượng:
 
@@ -175,6 +180,8 @@ Tệp lưu chữ dưới dạng các byte (đơn vị dữ liệu trong tệp). 
 **Cách đọc mã.** Tệp gốc ghi `0007` nhưng bảng tính hiển thị `7`. Hãy đối chiếu cùng dòng và xem cột mã đang được đọc dưới dạng chuỗi hay số, thay vì kết luận ngay bước xuất ghi sai mã.
 
 **Cách đọc tên.** Trình xem đọc tệp gốc là “Bánh mè, nhỏ”, còn màn hình nhập hiện “Banh me, nho”. Hãy so cách hai công cụ đọc cùng dòng và kiểm tra chúng có đọc tệp theo UTF-8 như đã thống nhất không. Sự khác nhau trên màn hình chưa chứng minh tệp gốc bị hỏng hay xác định chính xác bước làm mất dấu.
+
+</details>
 
 <LearningBlock kind="takeaways" locale="vi">
 

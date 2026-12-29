@@ -76,7 +76,8 @@ Số điện thoại cũng có thể dùng kiểu chuỗi nếu cần giữ số
 
 - **Ngày trên lịch:** `2026-12-19` và `19/12/2026` là hai cách ghi cùng một ngày.
 - **Giờ trên đồng hồ:** `09:00` cho biết giờ và phút. Riêng cách ghi này không đủ để xác định một thời điểm, vì chưa có ngày và thông tin về múi giờ.
-  **Cùng một thời điểm, hai cách ghi**
+
+### Cùng một thời điểm, hai cách ghi
 
 <ConceptGrid>
   <ConceptCard title="UTC+07:00" example="2026-12-19T09:00:00+07:00">
@@ -106,7 +107,7 @@ Trong cặp cuối, `+07:00` nghĩa là giờ ghi trong mẫu đi trước giờ
 
 ### Số lượng và cờ lưu trữ
 
-- `"quantity": 0`: trường có giá trị số bằng 0.
+- `"quantity": 0`: trường có giá trị số bằng 0. Việc đặt hàng với số lượng này có được phép hay không còn tùy quy tắc đặt hàng.
 - `"archived": false`: trường có giá trị Boolean `false`.
 - **Không gửi `archived` khi tạo phiếu:** nếu quy ước của ví dụ yêu cầu, hệ thống điền `false`. Đây là **Default Value** (giá trị hệ thống dùng khi điều kiện đã định được đáp ứng), không phải một kiểu dữ liệu.
 
@@ -149,28 +150,28 @@ Quy tắc điền mặc định trong ví dụ nói về trường bị bỏ đi
 
 ### Thử đọc khi danh sách đổi thứ tự
 
-Trong bản xem thử, hai phần tử của `items` đổi chỗ, nhưng mã và số lượng của từng phần tử giữ nguyên. Bạn sẽ dựa vào đâu để tìm số lượng của sản phẩm `0007`, và sẽ ghi số nào? Hãy tự trả lời trước khi mở phần đối chiếu.
+Giả sử hai phần tử trong `items` đổi chỗ, nhưng mỗi sản phẩm vẫn giữ nguyên mã và số lượng. Bạn sẽ nhìn vào đâu để tìm sản phẩm `0007`, và sẽ ghi số lượng bao nhiêu?
+
+Hãy tự trả lời rồi mở phần đối chiếu. Nếu muốn in kèm lời giải, hãy mở phần này trước khi in.
 
 <details>
   <summary>Đối chiếu cách tìm số lượng của 0007</summary>
 
-Hãy tìm phần tử có `productCode` là `"0007"`, rồi đọc `quantity` trong chính phần tử đó. Kết quả là `0`. Nếu vẫn đọc theo vị trí cũ, bạn sẽ lấy số `2` của sản phẩm `0008`.
-
-</details>
-
-**Đối chiếu sau khi tự trả lời**
+Sau khi đổi chỗ:
 
 - Vị trí 1: mã `0008`, số lượng `2`.
 - Vị trí 2: mã `0007`, số lượng `0`.
 
-Dòng đầu giờ là của `0008`. Đọc `productCode` trước rồi mới đọc `quantity` của cùng phần tử giúp bạn tìm đúng số lượng `0` của `0007` dù thứ tự thay đổi.
+Tìm phần tử có `productCode` là `"0007"` rồi đọc `quantity` trong chính phần tử đó: kết quả vẫn là `0`. Nếu đọc theo vị trí cũ, bạn sẽ lấy nhầm số `2` của sản phẩm `0008`.
 
-Số `0` là giá trị bạn đọc được, không phải bằng chứng phiếu được phép đặt với số lượng đó. Nếu cùng phiếu này có mã `0072` ở nguồn nhưng tệp xuất ghi `72`, hãy ghi lại hai cách ghi cùng yêu cầu giữ đủ bốn ký tự. Sự khác nhau đó chưa cho biết hai số 0 mất ở bước nào.
+</details>
+
+Nếu cùng phiếu này có mã `0072` ở nguồn nhưng tệp xuất ghi `72`, hãy ghi cả hai mã và yêu cầu giữ đủ bốn ký tự. Bạn thấy mã không khớp, nhưng chưa biết hai số 0 mất ở bước nào.
 
 <LearningBlock kind="takeaways" locale="vi">
 
 - Chức năng của trường giúp bạn đọc đúng giá trị, kể cả khi hai cách hiển thị nhìn gần giống nhau.
 - Trường vắng mặt khác với trường có giá trị, dù giá trị đó là `null`, chuỗi rỗng, `0` hay `false`. Mặc định là quy tắc điền, không phải một trạng thái bạn đã gửi.
-- Trong một mảng, vị trí có thể thay đổi; mã giúp bạn tìm đúng phần tử trước khi đọc những trường còn lại.
+- Trong một mảng, mã và số lượng của cùng một sản phẩm vẫn đi cùng nhau khi hai phần tử đổi chỗ.
 
 </LearningBlock>

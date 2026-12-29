@@ -41,6 +41,8 @@ version: 1
 
 **Object** (đối tượng gom dữ liệu theo tên trường) ngoài cùng chứa mã phiếu `orderCode` và `items`. **Array** (mảng, danh sách phần tử có thứ tự) `items` chứa hai đối tượng. Ở mẫu này, `0007` có số lượng `0` và `0008` có số lượng `2`. Đổi chỗ hai phần tử thì dòng đầu là `0008` với `2`; để tìm `0007`, đọc `productCode` trước rồi lấy `quantity` trong chính phần tử đó, vẫn là `0`.
 
+Số `0` là giá trị đọc được trong mẫu, không có nghĩa quy tắc đặt hàng cho phép số lượng đó.
+
 Nếu cùng phiếu có mã `0072` ở nguồn và `72` trong tệp xuất, ghi cả hai cùng yêu cầu giữ đủ bốn ký tự. Bạn biết mã không khớp, nhưng chưa biết hai số 0 mất ở bước nào.
 
 ## Tài liệu tham khảo

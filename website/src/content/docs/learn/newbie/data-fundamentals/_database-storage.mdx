@@ -59,8 +59,6 @@ Bạn mở đơn D10 và thấy mã khách K01, nhưng tên khách không nằm 
 
 Cùng một đơn D10 có thể được tổ chức theo hai cách dưới đây. Điều thay đổi là cách tìm thông tin, không phải đơn thuộc khách nào hay có những món gì.
 
-{/* REF08: Use this native comparator or an independently reviewed equivalent. The nested list is the document-side representation, not JSON for import. */}
-
 ### Nếu dữ liệu nằm trong các bảng
 
 Trong mô hình quan hệ, mỗi dòng trong bảng là một bản ghi, mỗi cột cho biết một thông tin. Bạn tìm D10 trong bảng **Đơn** để đọc mã khách. Muốn biết D10 gồm các món nào, bạn tìm những dòng có mã đơn D10 trong bảng **Dòng đơn**. Bốn bảng bên dưới là dữ liệu của cách biểu diễn này.
@@ -74,13 +72,13 @@ Trong một cơ sở dữ liệu hướng tài liệu, bạn có thể mở tài
     - **L01:** mã sản phẩm **0007**, số lượng **2**
     - **L02:** mã sản phẩm **0008**, số lượng **1**
 
-Ở đây tài liệu giữ mã K01 để nhận diện khách và chứa hai dòng hàng. Một thiết kế khác có thể dùng mã để trỏ đến các tài liệu dòng hàng riêng thay vì lồng chúng vào đơn. Hai cách minh họa không quy định hệ thống thật phải lưu theo mô hình nào.
+Tài liệu này giữ mã K01 để nhận diện khách và chứa hai dòng hàng. Thay vì lồng dòng hàng vào đơn, một thiết kế khác có thể dùng mã để trỏ đến các tài liệu dòng hàng riêng.
 
 ## Đọc khóa và lần theo từng mã
 
-Trong bảng Khách, K01 chỉ được dùng để nhận diện một dòng. **Primary Key** (PK, khóa chính nhận diện duy nhất một dòng) không được trùng và không nhận null. Một khóa chính có thể gồm nhiều cột: khi đó tổ hợp các giá trị phải duy nhất và không cột nào trong khóa được nhận null.
+**Primary Key** (PK, khóa chính nhận diện duy nhất một dòng) giúp bạn tìm đúng khách trong bảng Khách: mã K01 xác định bản ghi của Khách thử A.
 
-Bảng Đơn dùng **Foreign Key** (FK, khóa ngoại tham chiếu một khóa hợp lệ ở bảng đích) để nối Mã khách với bảng Khách. Khóa được tham chiếu thường là khóa chính. D10 và D11 có thể cùng ghi K01 vì khóa ngoại không tự bắt các giá trị phải khác nhau. Một khóa ngoại đơn cột cũng có thể nhận null nếu thiết kế cho phép không có giá trị; nếu mã khách là bắt buộc như ở đây thì cần thêm điều kiện không nhận null.
+**Foreign Key** (FK, khóa ngoại tham chiếu một khóa hợp lệ) giúp bạn tìm dữ liệu liên quan. D10 và D11 cùng ghi K01 ở cột Mã khách của bảng Đơn, nên cả hai trỏ đến cùng một khách.
 
 <Figure caption="Mũi tên đi từ khóa ngoại đến khóa được tham chiếu, không thể hiện số bản ghi.">
   <picture>
@@ -101,13 +99,18 @@ Bảng Đơn dùng **Foreign Key** (FK, khóa ngoại tham chiếu một khóa h
   </picture>
 </Figure>
 
-Mũi tên đi **từ cột giữ khóa ngoại đến khóa được tham chiếu**. Nó không cho biết có bao nhiêu bản ghi ở mỗi đầu:
+Đọc theo mũi tên để biết cần đối chiếu cột nào:
 
 - **Đơn.Mã khách (FK) → Khách.Mã khách (PK)**
 - **Dòng đơn.Mã đơn (FK) → Đơn.Mã đơn (PK)**
 - **Dòng đơn.Mã sản phẩm (FK) → Sản phẩm.Mã sản phẩm (PK)**
 
-Mỗi bảng còn có cách nhận diện dòng của mình: **Mã khách** ở Khách, **Mã đơn** ở Đơn, **Mã sản phẩm** ở Sản phẩm và **Mã dòng** ở Dòng đơn. Các đường nối cho bạn biết phải đối chiếu cột nào, kể cả khi bạn tra ngược từ khách sang các đơn của khách đó.
+Khi tra ngược từ khách sang các đơn của khách đó, bạn vẫn đối chiếu cùng hai cột Mã khách. Mỗi bảng có khóa chính riêng: **Mã khách** ở Khách, **Mã đơn** ở Đơn, **Mã sản phẩm** ở Sản phẩm và **Mã dòng** ở Dòng đơn.
+
+**Lưu ý về khóa:**
+
+- **Khóa chính:** Không trùng và không nhận `null` (không có giá trị). Nếu khóa gồm nhiều cột, tổ hợp giá trị phải duy nhất và không cột nào trong khóa được nhận `null`.
+- **Khóa ngoại:** Có thể lặp. Khóa được tham chiếu phải nhận diện duy nhất một dòng, thường là khóa chính, nhưng cũng có thể là khóa duy nhất khác. Khóa ngoại đơn cột có thể nhận `null` nếu thiết kế cho phép. Với Mã khách bắt buộc như ở đây, cần thêm điều kiện không nhận `null`.
 
 ### Khách
 
@@ -146,7 +149,7 @@ Cũng là mã 0007 nhưng ở **L03** của D11, số lượng là **5**. Đó v
 
 ## Mỗi đầu của quan hệ có thể có bao nhiêu bản ghi?
 
-Để đọc quan hệ, hãy hỏi theo cả hai chiều: với một bản ghi ở bên này, bên kia có thể có bao nhiêu? “Không có hoặc có một” khác “phải có đúng một”.
+Chọn một bản ghi rồi đọc số bản ghi có thể nối với nó ở bên kia. Sau đó đọc ngược lại: “không có hoặc có một” khác “phải có đúng một”.
 
 <Figure caption="Hồ sơ cài đặt là ví dụ riêng. Trong dữ liệu của bài, mỗi đơn đã ghi có ít nhất một dòng.">
   <picture>
@@ -167,13 +170,16 @@ Cũng là mã 0007 nhưng ở **L03** của D11, số lượng là **5**. Đó v
   </picture>
 </Figure>
 
-| Kiểu quan hệ                     | Đọc từ hai đầu                                                                                                                                                                                                                                     |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Một–một, có thể vắng**         | Mỗi khách có **0 hoặc 1** hồ sơ cài đặt;<br /> mỗi hồ sơ thuộc **đúng 1** khách.<br /> Hồ sơ cài đặt là ví dụ riêng để đọc quan hệ, không phải bảng thứ năm trong dữ liệu trên.                                                                    |
-| **Một–nhiều: Khách và Đơn**      | Mỗi khách có thể có **0, 1 hoặc nhiều đơn**;<br /> mỗi đơn thuộc **đúng 1** khách.                                                                                                                                                                 |
-| **Nhiều–nhiều: Đơn và Sản phẩm** | Đơn nối với Sản phẩm **qua Dòng đơn**.<br /> Trong mẫu này, mỗi đơn đã ghi có **ít nhất 1 dòng**;<br /> mỗi dòng thuộc **đúng 1 đơn**.<br /> Một sản phẩm có thể xuất hiện ở **0, 1 hoặc nhiều dòng**;<br /> mỗi dòng trỏ đến **đúng 1 sản phẩm**. |
+| Cặp bản ghi           | Từ trái sang phải    | Từ phải sang trái |
+| --------------------- | -------------------- | ----------------- |
+| Khách / Hồ sơ cài đặt | 0 hoặc 1 hồ sơ       | Đúng 1 khách      |
+| Khách / Đơn           | 0, 1 hoặc nhiều đơn  | Đúng 1 khách      |
+| Đơn đã ghi / Dòng đơn | Ít nhất 1 dòng       | Đúng 1 đơn        |
+| Sản phẩm / Dòng đơn   | 0, 1 hoặc nhiều dòng | Đúng 1 sản phẩm   |
 
-Bạn có thể đọc ba đường nối sau bằng các bảng trên: **D10 qua L01 đến 0007**, **D10 qua L02 đến 0008** và **D11 qua L03 đến 0007**. D10 có hai sản phẩm; 0007 có mặt trong hai đơn. Đó là hai quan hệ một–nhiều gặp nhau ở Dòng đơn, không phải một khóa ngoại đi thẳng từ Đơn sang Sản phẩm. Dòng đơn cũng là chỗ ghi số lượng của mỗi món trong từng đơn.
+Hồ sơ cài đặt chỉ minh họa quan hệ một–một, không nằm trong bốn bảng mẫu. Khách và Đơn là quan hệ một–nhiều.
+
+Đơn và Sản phẩm có quan hệ **nhiều–nhiều qua Dòng đơn**. Hãy lần theo **D10 qua L01 đến 0007**, **D10 qua L02 đến 0008** và **D11 qua L03 đến 0007**: D10 có hai sản phẩm, còn 0007 có mặt trong hai đơn. Hai quan hệ một–nhiều gặp nhau ở Dòng đơn, nơi ghi số lượng của từng món. Không có khóa ngoại đi thẳng từ Đơn sang Sản phẩm.
 
 Khi một quy tắc không được đáp ứng, hãy xem cột nào có vấn đề. Nếu một đơn mẫu ghi **K99**, mã khách đã có nhưng không khớp khách nào trong bảng. Nếu đơn **bỏ mã khách** và trường này bắt buộc, vấn đề là không có giá trị mà quy tắc yêu cầu. Còn hai khách trùng tên hiển thị nhưng khác mã thì không trùng khóa chính: ở bảng này, **mã khách** mới là khóa.
 
@@ -546,7 +552,7 @@ Dựa vào tên cột và giá trị cụ thể để giải thích vì sao hai 
             },
           ],
           unrelatedFeedback:
-            "Hai dòng đang mang hai mã sản phẩm khác nhau. Muốn so số lượng của một sản phẩm, chọn hai dòng cùng ghi 0007.",
+            "Hai dòng này thuộc hai sản phẩm khác nhau. Để so số lượng của cùng một sản phẩm, hãy chọn hai dòng cùng ghi 0007.",
         },
         {
           id: "customer-key-rules",
@@ -651,12 +657,12 @@ Dựa vào tên cột và giá trị cụ thể để giải thích vì sao hai 
 
 Phần bạn đang gõ có thể chỉ nằm ở trang đang mở, nên tải lại có thể làm mất. Nếu một bản nháp xuất hiện lại trong cùng trình duyệt, bạn biết nó còn sau lần tải lại đó. Chỉ với lần đọc này, bạn chưa biết trình duyệt giữ bản nháp hay ứng dụng lấy lại từ máy chủ. Chỉ so sánh trên thiết bị khác khi thiết kế yêu cầu đồng bộ và bạn được phép dùng cùng tài khoản thử trong cùng môi trường.
 
-Nếu được giao kiểm thử danh sách của khách K01, hãy mở chi tiết D10 rồi tìm đúng D10 trong danh sách đó. Khi hai nơi gắn cùng đơn với hai mã khách khác nhau, hãy ghi mã đơn, mã khách bạn thấy ở mỗi nơi và thời điểm đọc. Đây là bằng chứng về sai lệch mà bạn quan sát được; bạn không cần mở cơ sở dữ liệu thật hay sửa bản ghi.
+Nếu được giao kiểm thử danh sách của khách K01, hãy mở chi tiết D10 rồi tìm đúng D10 trong danh sách đó. Nếu mã khách của D10 khác nhau, hãy ghi mã đơn, mã khách ở từng màn hình và giờ bạn đọc. Để ghi nhận chênh lệch này, bạn không cần mở cơ sở dữ liệu thật hay sửa bản ghi.
 
 <LearningBlock kind="takeaways" locale="vi">
 
 - Cơ sở dữ liệu chứa bản ghi; hệ quản trị giúp đọc, ghi và áp dụng các quy tắc đã khai báo.
-- Để nối đúng hai bản ghi, đối chiếu giá trị ở cột giữ khóa ngoại với khóa được tham chiếu. Để biết một bên có thể có bao nhiêu bản ghi, đọc quy tắc ở cả hai đầu.
+- Đối chiếu khóa ngoại với khóa được tham chiếu để nối bản ghi; đọc quan hệ theo cả hai chiều để biết mỗi bên nối được với bao nhiêu bản ghi.
 - Bản nháp còn sau một lần tải lại là điều bạn thấy, không phải bằng chứng cho biết bản nháp được lưu ở đâu.
 
 </LearningBlock>

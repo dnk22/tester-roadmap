@@ -45,9 +45,28 @@ Nếu bỏ dấu nháy kép quanh tên, dòng dưới đây có năm trường t
 
 ## So văn bản gốc với kết quả đọc
 
-- **Nội dung:** Một đối tượng JSON đầy đủ không có `active` thì thiếu trường, không phải có cờ `false`. Nếu có `"active":true`, giá trị không khớp với `false` dù JSON đúng cú pháp.
+Quy ước yêu cầu mỗi đối tượng JSON có trường `active` với giá trị Boolean `false`. Hai mẫu dưới đây là hai phản hồi riêng, mỗi mẫu là một đối tượng đầy đủ.
+
+### Mẫu 1: Thiếu trường
+
+```json
+{ "code": "0007", "name": "Bánh mè, nhỏ", "stock": 0 }
+```
+
+Không thấy trường `active`, khác với trường có giá trị `false`.
+
+### Mẫu 2: Giá trị không khớp
+
+```json
+{ "code": "0007", "name": "Bánh mè, nhỏ", "stock": 0, "active": true }
+```
+
+`active` có mặt và JSON đúng cú pháp, nhưng `true` không khớp với `false` theo quy ước.
+
+### Khi công cụ đọc tệp
+
 - **Mã hiển thị:** Nếu tệp gốc ghi `0007` còn bảng tính hiện `7`, đối chiếu cùng dòng và kiểm tra bảng tính đọc cột mã dưới dạng chuỗi hay số. Dấu nháy trong CSV không bảo đảm bảng tính giữ các số 0 đầu.
-- **Dấu tiếng Việt:** UTF-8 là quy ước ghi ký tự thành các byte trong tệp và đọc các byte đó trở lại thành chữ. Dùng sai quy ước khi đọc có thể làm dấu hiện sai. Nếu tệp gốc đọc được “Bánh mè, nhỏ” nhưng màn hình hiện “Banh me, nho”, hãy kiểm tra cách hai công cụ đọc cùng dòng theo quy ước UTF-8 của mẫu. Chưa đủ căn cứ nói cách đọc là nguyên nhân hay tệp gốc bị hỏng.
+- **Dấu tiếng Việt:** UTF-8 là quy ước ghi ký tự thành các byte (đơn vị lưu trữ dữ liệu) rồi đọc các byte đó trở lại thành chữ. Nếu trình xem đọc cùng dòng là “Bánh mè, nhỏ” nhưng màn hình nhập hiện “Banh me, nho”, hãy kiểm tra hai công cụ có dùng UTF-8 như đã thống nhất không. Riêng sự khác nhau đó chưa cho biết nguyên nhân hay chứng minh tệp gốc bị hỏng.
 
 ## Tài liệu tham khảo
 
