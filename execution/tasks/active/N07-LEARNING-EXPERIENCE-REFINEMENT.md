@@ -109,9 +109,9 @@ See actual role/assignment ledger, CP05/CP08 learner adjudications and Independe
 
 See Scope, authority and runtime, actual RF03–RF07 evidence and RF06/MP record above for scoped PO supplemental delivery approvals, interrupted/resumed execution, initial official CI failures, candidate rebind and nonmaterial density/pagination dispositions. No governance waiver, DB authority, merge authority or fabricated stage chronology is inferred. Prior report snapshot 88b15ac1eda2ddf5e8f9ada1cb75aafe6796fdd1 (57,158 UTF-8 B; SHA256 dd8f29e3c0a938bdd20497825c6d89659110d35fc42b52201f1d6ec5579bd80b) is preserved; this is its narrow documentation clarification prior to independent ER-05.
 
-## Active exact four-unit machine receipts
+## Historical exact four-unit machine receipts — prior pre-R0 product only
 
-```lesson-quality
+```json
 {
   "unit": "newbie-n07-agile-adaptive-development:vi",
   "mode": "lesson",
@@ -185,7 +185,7 @@ See Scope, authority and runtime, actual RF03–RF07 evidence and RF06/MP record
 }
 ```
 
-```lesson-quality
+```json
 {
   "unit": "newbie-n07-scrum-kanban:vi",
   "mode": "lesson",
@@ -246,7 +246,7 @@ See Scope, authority and runtime, actual RF03–RF07 evidence and RF06/MP record
 }
 ```
 
-```lesson-quality
+```json
 {
   "unit": "newbie-n07-sdlc:vi",
   "mode": "lesson",
@@ -307,7 +307,7 @@ See Scope, authority and runtime, actual RF03–RF07 evidence and RF06/MP record
 }
 ```
 
-```lesson-quality
+```json
 {
   "unit": "newbie-n07-traditional-development-models:vi",
   "mode": "lesson",
@@ -387,3 +387,13 @@ Separate [synthetic fixture artifact](https://github.com/dnk22/tester-roadmap/ac
 ## Exact candidate metadata reconciliation — audit applicability
 
 After IN_REVIEW handoff, the record-only conflict was resolved by merging verified dev `734c993065bc8bcda8477c9eecac20bd1aa45575` into the same feature branch (head `55f1adb249b41660c536725ca9ac55fbee27711a`, tested merge `53c51674b6b589fbfacb90c083facaf7a6ff59c9`). Independent AR07 confirmed the product and all four machine receipt blocks remain byte-identical; the candidate check failed solely because the native changed-record scope excluded the identical task record on base and head. [Website CI 52495181541](https://github.com/dnk22/tester-roadmap/actions/runs/52495181541) candidate job 162403294478; [artifact](https://github.com/dnk22/tester-roadmap/actions/runs/52495181541/artifacts/18132573703) verified 15,645,142 B SHA256 ff5b9a8a81426414666471466ebac18e4e647fd1d713b48790651b7c5d9dad8e, manifest c8e9145a0111ed28b23398a1f81a4a7e02a282d2079041d5a8c7618902840494: all four missing-bound-review issues, 16/16 browser PASS, source/Summary/render/resource/diagnostics exact. This narrow record-only append makes the existing four unchanged independently audited receipts discoverable at the new base; no duplicated bindings or source, CI, guard, approval or scope change. Await newly triggered exact CI and independent final rebind; no new dev metadata write required, no merge or publication.
+
+## R0 exact source correction and Draft evidence checkpoint — 2026-12-29 ICT
+
+Independent AR07 baseline release for scoped editorial authoring on actual branch claim fffb27da1f07c2e19e754487f482a797f67fbd8b and fresh dev e8094f3025fdb7e47d8a8c1ea6f42039699434a4. Actual existing synthetic merge 6d11b649c3f70b8baa7053737f86b667f8db46cc contains both branches, only 3 DEV metadata files (task-index and N08/N09 records) disjoint from 14 N07-only paths. Prior exact [before artifact](https://github.com/dnk22/tester-roadmap/actions/runs/52495877184/artifacts/18132773879) 15,644,369 B SHAce88f694752a3c6f5dfc87afc9db0dd602015b41145f8e3499ea1620fa653da2, 129 CRC-clean/128 payload hashes, four 2-page A4 PDFs, 4 MACHINE_PASS and exact prior Website7/7 Database4/4. This is historical pre-R0 product only, not current gate. Previous machine JSON blocks kept intact above as historical `json` fences, with immutable previous exact execution record at [4bbd5fc](https://github.com/dnk22/tester-roadmap/blob/4bbd5fc3ce032c56b86c33782a031ef27d93ade1/execution/tasks/active/N07-LEARNING-EXPERIENCE-REFINEMENT.md); only fence type/historical heading changed to prevent old receipts from appearing active, no historical JSON fields lost. Actual prior internal Overview/unchanged Quiz supplemental remains scoped PO-approved separate. Current R0 receipts will bind new actual product/candidate.
+- AR07 verified 40 distinct published v1 questions, five v1 configs count5/5/5/5/10, no N07 standalone Practice, lesson/Summary versions1/1/1/2; actual controls .01/.03 registered ScenarioChoice Reset, nested paper and distinct closed key, .02/.04 native no Reset. Prior actual before word-like counts same-product (not original RF01) .00 272/.01 1139/.02 812/.03 1152/.04 1353. Actual approved scenario caption “Đặt đơn” not live checkout; exact .03 four quoted “Đặt” references targeted. Readonly executor limits exact new-base CLI execution; actual exact dev index/authority/metadata and equivalent pinned unchanged capability/resolve routes independently verified. No invented current visual result.
+- A AR03 isolated authorship five paths exact initial patch SHA830922627b81dac9b53b509fd4593ac58cb91eea41dc14eaa59ee8414beeea86; independent AR06 review verified source/semantic fidelity and 12/12 shorter distinct option-level typed/static reasons, A/C/D exact. Localized R0-01 print note RETRY: explicit top scroll and conditional Reset vs static fallback. Actual independent historical .01 PDF observed noJS-all three fallback panels opened print 12 reasons even when outer/inner paper closed, noJS-default 0; JS answered even closed key printed reasons, reset worksheet 0. B analogous .03 four fallback panels 16 reasons. A R1 cumulative patch33,775 B SHA1619bc47596eb5e86787a84faa7413e01fceed574c2523053b58123d6fc73c53, only .01 and .02 two print notes changed vs authored R0. Independent exact localized CP04 source PASS re-applied 5/5, prior semantic findings resolved, receipt 5,526B in verified reviewer return. .01 real interactive confirmed Reset vs static opened Tự đối chiếu, separate named paper key closed/open and explicit scroll to top; .02 native key closed/open and top, no fictitious Reset. Other 3 A files exact unchanged from R0.
+- B AR03 isolated four paths exact R0→R1 cumulative patch28,909B SHA5a49f2ea45c6e26691c4372181a2a39deb607d924c9bcc815699639b63f57333; delta2,521B SHA1537c6a723464167bae4b0a065908c2e1e83ebba62c94ed8573b65367f093ddc only .03 L277 and .04 L154 print directions, both Summary exact R0. Independent B CP04 localized source PASS, same actual conditional print controls; native .04 no Reset. Eight R0 editorial changes source-level independently verified, exact G07/fee/Agile values/Royce/Scrum commitments/WIP/existing references/outcomes and example limits/12 distinct rationale parity preserved. No shared Vocabulary change (existing entries aligned), no new diagrams/assessment/engine/guard/CI/DB or source identity change. Prior learner A28/29 and B26/30 sufficiency remains historical, unknown isolation/runtime as before; exact current support review and CP08 expert pending, no learner rerun solely seeking green.
+- Linked approved A/B replacement exact 9 paths mechanically reconstructed by independent assigned AR05 in memory (no writable executor). Actual before blobs match exact reviewed old source, claim, and synthetic merge. All patch contexts and expected output blob/SHA exact, 9/9 repo-pinned Prettier and 5/5 actual MDX compile, frontmatter/imports exact. Independently computed expected branch product tree376841fc0d0c9a5c133ae8ba3b55a08080b29528 and expected fresh dev synthetic product tree0937ddba907a0604101955e5fa107d9975eeffa8 (before new record append); canonical product 0024b1c89b85656ecee21a3ec197098b7f596b6ddd3350594301abac49d19598. All24 protected path blobs exact incl four QP banks, five configs, guard/official fixture (N09 changes remain parked outside), Vocabulary and both prior SVGs unchanged. Root mechanically materialized nine verified exact repository blobs and same product tree, separate [product commit](https://github.com/dnk22/tester-roadmap/commit/579db484d4b56fd5ab71eb9b37e35ffea796e9c6). No authoritative Git operations by children.
+- Current #140 remains Draft for actual initial exact CI artifact and subsequent independent CP08/09/current render/actual print/PDF/scope and final AR08/ER05/06. Local full build/browser/print unavailable in readonly executor at integration; official candidate CI supplies exact actual evidence and no test/gate claim from static compilation. Current actual before/after artifact and targeted proof required; no older CI result assumed valid for new product. No product outside approved scope, no merge/Hosted/DB/PROD, no new task/PR/overlap. Requested GPT-6.2 Sol Ultra all actual child launches, runtime model/effort UNKNOWN absent telemetry.
+
