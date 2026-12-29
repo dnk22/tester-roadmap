@@ -86,7 +86,11 @@ Chiều ngược lại, **Pull** lấy thay đổi từ kho từ xa rồi tích 
 
 CART-27 ghi rằng tổng phụ giỏ hàng không được tính lại khi thêm A lần thứ hai. Nhóm mẫu dùng `dev` để tích hợp thay đổi. Các mã dưới đây là hồ sơ minh họa để đọc, không yêu cầu dùng lệnh Git hay mở kho thật.
 
-Trên nền tảng phối hợp, **Pull Request (PR)**, hay **Merge Request (MR)** ở một số nơi, là đề xuất để nhóm xem xét và đưa thay đổi từ nhánh nguồn vào nhánh đích. PR không phải một đối tượng lịch sử của Git như commit. Người xem có thể bấm **Approve** (đồng ý với phần đã xem); **check** là kết quả một việc kiểm tra đã chạy. Hãy đọc riêng trạng thái của đề xuất: **Open** là còn mở; **Merged** cho biết đề xuất đã được hợp nhất vào nhánh đích. Tùy cách tích hợp, nhóm có thể gộp thay đổi vào một commit (**squash**) hoặc đặt lại chuỗi commit trên nền khác (**rebase**). Không phải PR nào khi hợp nhất cũng tạo nút hai cha như trong hình.
+Trên nền tảng phối hợp, **Pull Request (PR)**, hay **Merge Request (MR)** ở một số nơi, là đề xuất để nhóm xem xét và đưa thay đổi từ nhánh nguồn vào nhánh đích. PR không phải một đối tượng lịch sử của Git như commit.
+
+Người xem có thể bấm **Approve** (đồng ý với phần đã xem); **check** là kết quả một việc kiểm tra đã chạy. Hãy đọc riêng trạng thái của đề xuất: **Open** là còn mở; **Merged** cho biết đề xuất đã được hợp nhất vào nhánh đích.
+
+Tùy cách tích hợp, nhóm có thể gộp thay đổi vào một commit (**squash**) hoặc đặt lại chuỗi commit trên nền khác (**rebase**). Không phải PR nào khi hợp nhất cũng tạo nút hai cha như trong hình.
 
 <Figure
   image={{

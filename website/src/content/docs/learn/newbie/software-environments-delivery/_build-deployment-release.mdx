@@ -284,7 +284,11 @@ Với môi trường do đội quản lý, người thử nhờ đầu mối có
 
 **Tự suy nghĩ:** Trong một lần thử khác, Release Notes có ghi tính năng nhắc hẹn, tài khoản đang dùng không thấy nút và bạn chưa biết tài khoản thuộc nhóm nào. Từ những thông tin này, bạn kết luận được điều gì và cần hỏi thêm điều gì?
 
-**Hotfix** là thay đổi tập trung để xử lý sự cố gấp, vẫn theo các bước kiểm tra và phê duyệt của đội. Mức độ khẩn cấp không cho phép bỏ qua những bước này hay tự sửa trực tiếp trên PROD. **Rollback** là quay về bản hoặc trạng thái đã biết khi hệ thống hỗ trợ, do người có quyền quyết định. Chẳng hạn, nếu một bản mới đã chạy và đội thực sự đưa bản cũ trở lại thì cần bản ghi xác nhận lần quay về. Một lần triển khai dở không tự chứng minh có rollback; đổi gói cũng không tự hoàn tác dữ liệu hay cấu trúc dữ liệu đã thay đổi; đội phải tính đến [tính tương thích của dữ liệu khi quay về](https://learn.microsoft.com/en-us/power-platform/well-architected/operational-excellence/safe-deployments).
+### Hotfix và Rollback: hai việc khác nhau
+
+**Hotfix** là thay đổi tập trung để xử lý sự cố gấp, vẫn theo các bước kiểm tra và phê duyệt của đội. Mức độ khẩn cấp không cho phép bỏ qua những bước này hay tự sửa trực tiếp trên PROD.
+
+**Rollback** là quay về bản hoặc trạng thái đã biết khi hệ thống hỗ trợ, do người có quyền quyết định. Chẳng hạn, nếu một bản mới đã chạy và đội thực sự đưa bản cũ trở lại thì cần bản ghi xác nhận lần quay về. Một lần triển khai dở không tự chứng minh có rollback; đổi gói cũng không tự hoàn tác dữ liệu hay cấu trúc dữ liệu đã thay đổi; đội phải tính đến [tính tương thích của dữ liệu khi quay về](https://learn.microsoft.com/en-us/power-platform/well-architected/operational-excellence/safe-deployments).
 
 <LearningBlock kind="takeaways" locale="vi">
 
