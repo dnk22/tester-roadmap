@@ -8,25 +8,25 @@ locale: "vi"
 version: 1
 ---
 
-## Khi nhìn theo mốc: Waterfall
+## Waterfall: dùng mốc để bàn giao
 
-Yêu cầu đã chốt dẫn đến thiết kế, bản chạy, kiểm tra và bàn giao. Mỗi chặng dựa vào đầu ra đã rõ của chặng trước, có thể phản hồi về mốc bị ảnh hưởng. Quy tắc ổn định giúp chọn đúng bản làm căn cứ; phát hiện giả định sai muộn có thể kéo theo nhiều đầu ra phải sửa.
+**Waterfall** là mô hình phát triển tuần tự. Với báo cáo tháng, nhóm thống nhất định dạng và thời điểm chốt kỳ, rồi dùng yêu cầu đó để thiết kế. Thiết kế là căn cứ làm bản chạy; kết quả kiểm tra bản chạy giúp nhóm quyết định bàn giao. Khi yêu cầu khá ổn định, mốc bàn giao giúp người nhận biết bản nào đang được dùng. Nếu một giả định thay đổi muộn, nhóm có thể phải quay lại sửa những kết quả đã dựa vào nó.
 
-## Khi nhìn theo cặp: V-Model
+## V-model: nối điều đã định nghĩa với cách kiểm tra
 
-Chữ V đi từ yêu cầu đến thiết kế ở **nhánh trái**, hiện thực ở **đáy**, rồi từ kiểm tra quy tắc chi tiết đến kết quả người dùng cần ở **nhánh phải**.
+Nhánh trái của chữ V đi từ yêu cầu đến thiết kế và quy tắc chi tiết. Đáy là hiện thực trong chương trình. Nhánh phải đi từ kiểm tra chi tiết đến kết quả người dùng cần. Đọc ngang để nối mỗi đầu ra với câu hỏi kiểm tra tương ứng:
 
-| Bên định nghĩa, từ rộng đến chi tiết | Bên kiểm tra sau khi có phần chạy             |
-| ------------------------------------ | --------------------------------------------- |
-| Yêu cầu xuất đúng chi nhánh          | Người dùng chọn Bắc có nhận đúng báo cáo Bắc? |
-| Thiết kế truyền lựa chọn Bắc         | Các phần phối hợp giữ đúng mã chi nhánh?      |
-| Quy tắc lọc kỳ báo cáo               | Phần lọc chọn đúng các dòng của kỳ?           |
+| Điều đã định nghĩa                  | Điều cần kiểm tra                                 |
+| ----------------------------------- | ------------------------------------------------- |
+| Xuất báo cáo của chi nhánh đã chọn. | Chọn Bắc có nhận đúng báo cáo Bắc không?          |
+| Thiết kế truyền mã chi nhánh.       | Mã của chi nhánh Bắc có đến đúng phần nhận không? |
+| Quy tắc lọc kỳ báo cáo.             | Báo cáo có chọn đúng các dòng thuộc kỳ không?     |
 
-Mỗi hàng nối ngang một đầu ra với bằng chứng, không phải lịch thực thi. Lên tiêu chí sớm không có nghĩa đã chạy kiểm thử. Tên đầu ra tùy dự án.
+Mỗi hàng nói về mục đích, không xếp lịch hay ấn định cấp độ kiểm thử. Chẳng hạn, nhóm có thể chuẩn bị bộ dữ liệu và câu hỏi về mã chi nhánh ngay lúc đọc thiết kế. Để biết mã thực sự có đến đúng phần nhận không, cần kiểm tra khi phần chương trình tương ứng đã chạy được. Nhóm có thể dùng mốc bàn giao mà vẫn chuẩn bị kiểm tra sớm; cả hai cách tổ chức đều không thay cho kết quả kiểm tra trên bản chạy.
 
-## R1 sang R2
+## R1 sang R2: dùng đúng yêu cầu cho từng bản
 
-R1 xuất chi nhánh đã chọn; R2 thêm tùy chọn mọi chi nhánh được phép. Xem lại thiết kế, dữ liệu và quyền, rồi kiểm tra cách chọn cũ vẫn đúng trên bản mới. Giữ bằng chứng R1 theo yêu cầu R1, không đánh giá bản cũ bằng điều chưa có hiệu lực.
+**R1** chỉ xuất dữ liệu của chi nhánh đã chọn. **R2** giữ lựa chọn đó và thêm cách xuất tất cả chi nhánh mà người dùng có quyền xem. Nhóm cần xét lựa chọn mới trên màn hình, dữ liệu của các chi nhánh và phạm vi được phép. Trên bản áp dụng R2, báo cáo theo tùy chọn mới không được lẫn dữ liệu ngoài quyền; khi chọn riêng Bắc, báo cáo vẫn phải trả đúng dữ liệu Bắc. Giữ kết quả đã quan sát ở R1 dưới nhãn R1, ngay cả khi chuẩn bị kiểm tra lại lựa chọn cũ trên bản mới.
 
 ## Tài liệu tham khảo
 
