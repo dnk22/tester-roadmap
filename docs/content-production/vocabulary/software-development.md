@@ -59,13 +59,24 @@ Use [Vocabulary lifecycle](README.md) and LANG-03. Glosses are editorial startin
 | Cache | Bộ nhớ đệm giữ dữ liệu để dùng tiếp | Hai màn hình chưa khớp không đủ để kết luận do bộ nhớ đệm. |
 | Data Consistency | Tính nhất quán: cùng dữ liệu cho kết quả phù hợp ở các nơi đọc theo quy tắc đã định | Đối chiếu đúng dữ liệu và mốc áp dụng; không mặc định mọi nơi phải khớp ngay. |
 | Data Persistence | Khả năng dữ liệu được lưu và giữ lại để dùng tiếp | Thấy dữ liệu khi tải lại chỉ là bằng chứng ở lần quan sát, không cho biết nơi hoặc cách lưu. |
+| Account | Bản ghi ứng dụng quản lý để gắn thông tin và hoạt động với người dùng | Không đồng nhất với người dùng, mã định danh hay phiên đăng nhập. |
+| Identity | Thông tin dùng để phân biệt một chủ thể trong phạm vi hệ thống | Không mặc định là danh tính ngoài đời hoặc có ý nghĩa giống nhau ở các hệ thống. |
+| Identifier | Giá trị dùng để chỉ ra đúng đối tượng trong phạm vi đã định | Mã người dùng có thể là một ví dụ; biết mã hay tên đăng nhập không phải bằng chứng xác thực. |
+| Credential | Trong ngữ cảnh NIST SP 800-63B-4, thông tin liên kết định danh với một hoặc nhiều phương thức xác thực | Không dùng như từ đồng nghĩa với riêng email, tên đăng nhập hay mật khẩu trong ngữ cảnh này. |
 | Authentication | Xác minh người dùng hoặc thực thể là ai | Phân biệt Authorization. |
+| OTP (One-Time Password) | Mã dùng một lần | Xét mã chứng minh điều gì; chỉ thấy ô nhập OTP chưa đủ để kết luận có MFA. |
+| MFA (Multi-Factor Authentication) | Xác thực bằng ít nhất hai loại yếu tố khác nhau | Xét loại bằng chứng được kiểm tra, không đếm màn hình hoặc số bước. |
+| SSO (Single Sign-On) | Đăng nhập một lần để dùng nhiều ứng dụng có quan hệ tin cậy | Có thể dùng lại phiên nhà cung cấp nếu phiên còn hợp lệ và chính sách cho phép; từng ứng dụng vẫn xét điều kiện truy cập và có thể có phiên riêng. |
 | Authorization | Xác định thực thể được phép làm gì | Không đồng nhất với đăng nhập. |
 | Session | Phiên tương tác với ứng dụng | Kiểm tra cách quản lý phiên thực tế. |
+| Session ID | Mã dùng để tham chiếu một phiên | Không phải mã tài khoản; trong mô hình máy chủ giữ phiên, Cookie có thể mang mã phiên. |
 | Cookie | Dữ liệu trình duyệt lưu và gửi theo quy tắc HTTP | Không đồng nhất với Session. |
 | Token | Giá trị đại diện cho thông tin hoặc quyền theo hợp đồng | Không phải mọi Token là JWT hoặc quyền truy cập. |
+| Access Token | Giá trị dùng để truy cập tài nguyên trong phạm vi và thời hạn đã cấp | Ứng dụng gửi access token cho dịch vụ tài nguyên; dịch vụ kiểm tra hiệu lực, phạm vi token và quyền truy cập. |
+| Refresh Token | Giá trị dùng để xin access token mới nếu hệ thống hỗ trợ | Khi làm mới và refresh token còn hợp lệ, ứng dụng chỉ gửi nó cho bên cấp token; không gửi cho dịch vụ tài nguyên. |
 | Role | Vai trò trong mô hình phân quyền | Nêu mô hình quyền thực tế. |
 | Permission | Quyền thực hiện hành động cụ thể | Phân biệt Role. |
+| RBAC (Role-Based Access Control) | Kiểm soát truy cập theo vai trò | Ứng dụng còn có thể giới hạn quyền theo chủ sở hữu, chi nhánh hoặc điều kiện nghiệp vụ. |
 | SDLC | Vòng đời phát triển phần mềm | Software Development Lifecycle; không mặc định một mô hình tuần tự. |
 | Waterfall | Mô hình phát triển tuần tự | Không mặc định mọi dự án áp dụng giống nhau. |
 | V-model | Mô hình thể hiện quan hệ giữa phát triển và kiểm thử | Không áp đặt mọi mức test chạy theo một thứ tự. |

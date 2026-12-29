@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="340" viewBox="0 0 624 340" role="img" aria-labelledby="diagram-title" lang="vi" xml:lang="vi">
+<title id="diagram-title">Cùng bằng chứng ban đầu, hai kết quả xác thực</title>
+<style>svg{font-family:Arial,'Liberation Sans',sans-serif;color-scheme:light dark;--base:#f8fafc;--paper:#fff;--neutral:#e5eefb;--ink:#182a43;--line:#546984;--positive:#e3f4ec;--positive-ink:#145846;--stop:#faecde;--stop-ink:#713d12}
+@media screen and (prefers-color-scheme:dark){svg{--base:#141e2c;--paper:#1e2c3e;--neutral:#263b55;--ink:#f0f5ff;--line:#a8bad0;--positive:#203e36;--positive-ink:#b4eed9;--stop:#423123;--stop-ink:#ffdaaa}}
+text{font-size:16px;fill:var(--ink)}
+.em{font-weight:700}.major{font-size:17px;font-weight:700}
+.positive-ink{fill:var(--positive-ink)}.stop-ink{fill:var(--stop-ink)}
+.rail{fill:none;stroke:var(--line);stroke-width:1.65}
+.head{fill:var(--line)}</style>
+<rect x="1" y="1" width="622" height="338" rx="15" fill="var(--base)" stroke="var(--line)"/>
+<rect x="114" y="14" width="396" height="90" rx="9" fill="var(--neutral)" stroke="var(--line)"/>
+<text x="312" y="43" text-anchor="middle" class="major">A chọn tài khoản</text>
+<text x="312" y="64" text-anchor="middle">Mật khẩu đúng</text>
+<text x="312" y="85" text-anchor="middle">OTP từ thiết bị đã liên kết với A</text>
+<path class="rail" d="M312 104 V119 H161 M312 119 H463"/>
+<path class="rail" d="M161 119 V135"/>
+<path class="head" d="M157 130 H165 L161 135 Z"/>
+<rect x="20" y="137" width="282" height="58" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="161" y="160.5" text-anchor="middle" class="major">OTP còn hiệu lực</text>
+<text x="161" y="181.5" text-anchor="middle">Đủ các điều kiện khác</text>
+<path class="rail" d="M161 195 V210"/>
+<path class="head" d="M157 205 H165 L161 210 Z"/>
+<rect x="20" y="212" width="282" height="76" rx="9" fill="var(--positive)" stroke="var(--line)"/>
+<text x="161" y="234" text-anchor="middle" class="major positive-ink">Xác thực thành công</text>
+<text x="161" y="255" text-anchor="middle" class="positive-ink">Tạo phiên mới nếu</text>
+<text x="161" y="276" text-anchor="middle" class="positive-ink">thiết kế yêu cầu</text>
+<path class="rail" d="M463 119 V135"/>
+<path class="head" d="M459 130 H467 L463 135 Z"/>
+<rect x="322" y="137" width="282" height="58" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="463" y="171" text-anchor="middle" class="major">OTP mẫu đã hết hạn</text>
+<path class="rail" d="M463 195 V210"/>
+<path class="head" d="M459 205 H467 L463 210 Z"/>
+<rect x="322" y="212" width="282" height="76" rx="9" fill="var(--stop)" stroke="var(--line)"/>
+<text x="463" y="234" text-anchor="middle" class="major stop-ink">Từ chối lượt xác thực</text>
+<text x="463" y="255" text-anchor="middle" class="stop-ink">Không tạo phiên mới;</text>
+<text x="463" y="276" text-anchor="middle" class="stop-ink">vẫn ở bước xác thực</text>
+<rect x="20" y="299" width="282" height="26" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="161" y="317" text-anchor="middle">Quyền được xét riêng</text>
+</svg>
