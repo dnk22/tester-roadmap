@@ -44,6 +44,10 @@ Use [Vocabulary lifecycle](README.md) and LANG-03. Glosses are editorial startin
 | JSON | Định dạng biểu diễn dữ liệu dạng đối tượng, mảng và giá trị | JavaScript Object Notation; không đồng nhất với cơ sở dữ liệu. |
 | XML | Định dạng biểu diễn dữ liệu bằng thẻ đánh dấu | Extensible Markup Language. |
 | CSV | Định dạng văn bản biểu diễn dữ liệu dạng bảng bằng các trường phân cách | Comma-Separated Values; kiểm tra quy ước phân cách thực tế. |
+| Account | Bản ghi ứng dụng quản lý để gắn thông tin và hoạt động với người dùng | Không đồng nhất với người dùng, mã định danh hay phiên đăng nhập. |
+| Identity | Thông tin dùng để phân biệt một chủ thể trong phạm vi hệ thống | Không mặc định là danh tính ngoài đời hoặc có ý nghĩa giống nhau ở các hệ thống. |
+| Identifier | Giá trị dùng để chỉ ra đúng đối tượng trong phạm vi đã định | Mã người dùng có thể là một ví dụ; biết mã hay tên đăng nhập không phải bằng chứng xác thực. |
+| Credential | Trong ngữ cảnh NIST SP 800-63B-4, thông tin liên kết định danh với một hoặc nhiều phương thức xác thực | Không dùng như từ đồng nghĩa với riêng email, tên đăng nhập hay mật khẩu trong ngữ cảnh này. |
 | Authentication | Xác minh người dùng hoặc thực thể là ai | Phân biệt Authorization. |
 | OTP (One-Time Password) | Mã dùng một lần | Xét mã chứng minh điều gì; chỉ thấy ô nhập OTP chưa đủ để kết luận có MFA. |
 | MFA (Multi-Factor Authentication) | Xác thực bằng ít nhất hai loại yếu tố khác nhau | Xét loại bằng chứng được kiểm tra, không đếm màn hình hoặc số bước. |

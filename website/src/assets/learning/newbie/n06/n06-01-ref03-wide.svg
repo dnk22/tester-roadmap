@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="448" viewBox="0 0 624 448" role="img" aria-labelledby="diagram-title" lang="vi" xml:lang="vi">
+<title id="diagram-title">Các trạng thái và ngả chuyển trong một vòng đời tài khoản giả lập</title>
+<style>
+svg{font-family:Arial,'Liberation Sans',sans-serif}
+.base{stroke-width:1.2}.card,.active,.separate{stroke-width:1.35}.separate{stroke-dasharray:5 4}.rail{stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.label{font-size:16px}.labelMobile{font-size:15px}.major{font-size:18px;font-weight:700}.small{font-size:14.5px}.lead{font-size:15px;font-weight:700}
+.base{fill:#f8fafc;stroke:#cbd5e1}.card{fill:#ffffff;stroke:#64748b}.active{fill:#f9e8de;stroke:#64748b}.separate{fill:#f1f5f9;stroke:#64748b}.rail{fill:none;stroke:#526379}.tip{fill:#526379}.label{fill:#1e293b}.major{fill:#1e293b}.small{fill:#1e293b}.lead{fill:#1e293b}.labelMobile{fill:#1e293b}
+@media screen and (prefers-color-scheme:dark){.base{fill:#191c22;stroke:#505b6a}.card{fill:#22262e;stroke:#9ca3af}.active{fill:#35271f;stroke:#9ca3af}.separate{fill:#22262e;stroke:#9ca3af}.rail{fill:none;stroke:#b4bdca}.tip{fill:#b4bdca}.label{fill:#e5e7eb}.major{fill:#e5e7eb}.small{fill:#e5e7eb}.lead{fill:#e5e7eb}.labelMobile{fill:#e5e7eb}}
+</style>
+<rect class="base" x="1" y="1" width="622" height="446" rx="14"/>
+<rect class="card" x="236" y="17" width="152" height="36" rx="18"/>
+<rect class="card" x="18" y="116" width="252" height="57" rx="10"/>
+<rect class="active" x="98" y="206" width="428" height="57" rx="10"/>
+<rect class="card" x="24" y="341" width="264" height="48" rx="10"/>
+<rect class="card" x="336" y="341" width="264" height="48" rx="10"/>
+<rect class="separate" x="16" y="398" width="352" height="40" rx="8"/>
+<path class="rail" d="M312 53 L312 74"/>
+<path class="rail" d="M312 74 L144 74 L144 116"/>
+<path class="tip" d="M144 116 L148.2 109 L139.8 109 Z"/>
+<path class="rail" d="M312 74 L488 74 L488 195 L378 195 L378 206"/>
+<path class="tip" d="M378 206 L382.2 199 L373.8 199 Z"/>
+<path class="rail" d="M144 173 L144 199 L245 199 L245 206"/>
+<path class="tip" d="M245 206 L249.2 199 L240.8 199 Z"/>
+<path class="rail" d="M267 263 L267 341"/>
+<path class="tip" d="M267 341 L271.2 334 L262.8 334 Z"/>
+<path class="rail" d="M111 341 L111 263"/>
+<path class="tip" d="M111 263 L106.8 270 L115.2 270 Z"/>
+<path class="rail" d="M346 263 L346 341"/>
+<path class="tip" d="M346 341 L350.2 334 L341.8 334 Z"/>
+<path class="rail" d="M513 341 L513 263"/>
+<path class="tip" d="M513 263 L508.8 270 L517.2 270 Z"/>
+<text class="major" x="312" y="41" text-anchor="middle">Đăng ký</text>
+<text class="label" x="156" y="101">Nếu cần xác minh</text>
+<text class="major" x="144" y="139" text-anchor="middle">Chờ kích hoạt</text>
+<text class="label" x="144" y="161" text-anchor="middle">Có bản ghi; chưa cho đăng nhập</text>
+<text class="label" x="477" y="113" text-anchor="end">Nếu không cần chờ</text>
+<text class="label" x="477" y="132" text-anchor="end">và đủ điều kiện khác</text>
+<text class="label" x="155" y="190">Đã xác minh, đủ điều kiện khác</text>
+<text class="major" x="312" y="229" text-anchor="middle">Đang hoạt động</text>
+<text class="label" x="312" y="251" text-anchor="middle">Vẫn phải xác thực và đủ điều kiện</text>
+<text class="label" x="255" y="288" text-anchor="end">Nếu bị tạm khóa</text>
+<text class="label" x="122" y="313">Mở khóa nếu</text>
+<text class="label" x="122" y="331">đủ điều kiện</text>
+<text class="label" x="368" y="288">Nếu bị vô hiệu hóa</text>
+<text class="label" x="502" y="313" text-anchor="end">Bật lại nếu</text>
+<text class="label" x="502" y="331" text-anchor="end">chính sách cho phép</text>
+<text class="major" x="156" y="361" text-anchor="middle">Tạm khóa</text>
+<text class="label" x="156" y="381" text-anchor="middle">Chặn đăng nhập mới</text>
+<text class="major" x="468" y="361" text-anchor="middle">Vô hiệu hóa</text>
+<text class="label" x="468" y="381" text-anchor="middle">Ngừng sử dụng theo chính sách</text>
+<text class="lead" x="29" y="413">Quyết định xóa riêng</text>
+<text class="major" x="29" y="431">Đã xóa</text>
+<text class="label" x="103" y="431">Không tiếp tục truy cập</text>
+<text class="label" x="388" y="414">Phiên đã mở và dữ liệu:</text>
+<text class="label" x="388" y="433">xem yêu cầu riêng.</text>
+</svg>

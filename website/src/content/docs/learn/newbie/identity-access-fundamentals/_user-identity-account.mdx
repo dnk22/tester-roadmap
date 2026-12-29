@@ -31,6 +31,11 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import lifecycleNarrow from "../../../../../assets/learning/newbie/n06/n06-01-ref03-narrow.svg?url&no-inline";
+import lifecycleWide from "../../../../../assets/learning/newbie/n06/n06-01-ref03-wide.svg?url&no-inline";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -42,44 +47,153 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## Một người không đồng nghĩa với một tài khoản
 
-**Người dùng** là người tương tác với ứng dụng. **Tài khoản** là bản ghi mà ứng dụng quản lý để gắn thông tin và hoạt động với một định danh trong hệ thống. Một người có thể có tài khoản khác nhau ở hai dịch vụ, hoặc có tài khoản riêng để thử vai trò khác nhau theo quy định môi trường kiểm thử. Ngược lại, hai tài khoản có tên hiển thị giống nhau không phải cùng một tài khoản.
+Bạn có thể mở một cửa hàng trực tuyến và xem danh mục ngay, dù chưa đăng nhập. **Account** (tài khoản) là bản ghi mà ứng dụng quản lý để gắn thông tin và hoạt động với một người dùng trong hệ thống. Người dùng là người đang thao tác, không phải bản ghi. Cùng một người có thể có tài khoản khác nhau ở hai dịch vụ, hoặc dùng hai tài khoản thử để kiểm tra hai vai trò.
 
-**Khách (guest)** là trạng thái sử dụng một số chức năng mà không có phiên đăng nhập bằng tài khoản trong ví dụ này. Điều đó không có nghĩa sản phẩm không hề có dữ liệu cục bộ hay không cấp mã kỹ thuật để nhận diện giỏ khách. Chẳng hạn hai khách đều được xem danh mục; giỏ đang hiển thị trên máy A không tự xuất hiện trên máy B. Có chuyển giỏ khách vào tài khoản sau đăng nhập hay không là quy tắc sản phẩm, không phải hệ quả của việc tạo tài khoản.
+Hai người vẫn có thể xem danh mục với tư cách khách, nghĩa là chưa có phiên đăng nhập bằng tài khoản. Cửa hàng trong ví dụ có thể gắn mã riêng cho giỏ khách. Giỏ đang hiện trên máy của người này không tự xuất hiện trên máy của người kia. Việc đồng bộ giỏ giữa các máy hay đưa giỏ vào tài khoản sau khi đăng nhập là hai quy tắc riêng của sản phẩm.
 
 ## “Mã nào?” khác “Làm sao biết đúng người?”
 
-Trong ứng dụng, **định danh** nói đến việc nhận diện chủ thể trong một phạm vi, còn **mã định danh** (identifier) là giá trị giúp chỉ ra đúng bản ghi. Tài khoản là bản ghi có nhiều thuộc tính, không phải chỉ một mã. Bằng chứng **xác thực** giúp ứng dụng kiểm tra người thao tác có kiểm soát phương thức đã gắn với tài khoản không. Từ **credential** (thông tin xác thực) được dùng khác nhau tùy ngữ cảnh: trong chuẩn NIST, nó liên kết định danh với phương thức xác thực; nó không đồng nghĩa với tên tài khoản, email hay riêng một mật khẩu. Tên đăng nhập hoặc email chỉ dùng để chọn tài khoản không thay cho bằng chứng xác thực.
+Một tên như “Minh” giúp bạn đọc màn hình, nhưng hai người có thể cùng đặt tên hiển thị đó. **Identity** (định danh trong một hệ thống) là thông tin để hệ thống phân biệt người này với người khác. **Identifier** (mã định danh) là một giá trị chỉ ra đúng đối tượng, chẳng hạn mã người dùng U17 của hồ sơ dưới đây.
 
-| Trường trong hồ sơ thử    | Dùng để làm gì?                                                              | Không thể tự khẳng định                                                               |
-| ------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Mã người dùng U17         | Đối chiếu cùng một bản ghi nếu hợp đồng nói mã ổn định trong hệ thống này.   | Hai hệ thống dùng cùng chữ U17 không có nghĩa là cùng một người.                      |
-| Tên đăng nhập             | Chỉ ra bản ghi sẽ được dùng khi bắt đầu đăng nhập.                           | Biết tên đăng nhập không chứng minh có quyền vào.                                     |
-| Email hoặc số điện thoại  | Có thể dùng để liên hệ, đăng nhập hoặc nhận thông tin xác minh tùy ứng dụng. | Tự nhập một địa chỉ không chứng minh còn kiểm soát hộp thư đó.                        |
-| Tên hiển thị              | Giúp con người đọc màn hình.                                                 | Có thể trùng hoặc đổi; không dùng thay mã bản ghi khi yêu cầu cần định danh duy nhất. |
-| Mật khẩu hoặc mã xác thực | Dùng để chứng minh khả năng xác thực theo phương thức đã thiết kế.           | Không dùng làm thông tin đính kèm báo lỗi.                                            |
+**Người đang thao tác:** người dùng thử.
 
-Một email có thể đảm nhiệm hai vai trò trong cùng sản phẩm: khi nhập địa chỉ, đó là thông tin giúp tìm tài khoản; khi hoàn tất bước xác minh do sản phẩm quy định, người dùng cung cấp bằng chứng về quyền kiểm soát kênh tại thời điểm đó. Xác minh hộp thư không tự chứng minh danh tính ngoài đời.
+<ConceptCard title="Tài khoản trong hệ thống giả lập">
+  <ul>
+    <li>
+      <strong>Mã người dùng:</strong> U17. Yêu cầu quy định mã này không đổi khi
+      cập nhật email.
+    </li>
+    <li>
+      <strong>Tên đăng nhập:</strong> <code>{"truoc@hoso.test"}</code>. Ứng dụng
+      dùng giá trị này để tìm tài khoản khi bắt đầu đăng nhập.
+    </li>
+    <li>
+      <strong>Email liên hệ:</strong> <code>{"truoc@hoso.test"}</code>. Trong hệ
+      thống này, cùng một địa chỉ dùng để liên hệ và làm tên đăng nhập.
+    </li>
+    <li>
+      <strong>Số điện thoại:</strong> Ví dụ không có số mẫu. Tùy ứng dụng, số
+      điện thoại có thể dùng để liên hệ, đăng nhập hoặc xác minh.
+    </li>
+    <li>
+      <strong>Tên hiển thị:</strong> Minh. Tên này có thể trùng hoặc thay đổi,
+      nên không thay được mã người dùng.
+    </li>
+    <li>
+      <strong>Phương thức xác thực:</strong> mật khẩu. Phiếu chỉ ghi tên phương
+      thức, không ghi mật khẩu.
+    </li>
+  </ul>
+</ConceptCard>
 
-**Ví dụ nối sang N05:** quy tắc nói đổi email chỉ sửa phương thức liên hệ và tên đăng nhập, không tạo tài khoản mới. Trước đổi, hồ sơ hiển thị U17 và có phiếu D10. Sau đổi, hồ sơ vẫn phải là U17 và giữ lịch sử D10. Dùng đúng hai mốc trước/sau; không đối chiếu riêng tên hiển thị rồi kết luận dữ liệu thất lạc.
+Mã U17 chỉ có ý nghĩa trong hệ thống đang xét. Nếu một dịch vụ khác cũng có mã U17, riêng mã đó không cho bạn biết hai bản ghi có thuộc cùng một người hay không.
+
+**Authentication** (xác thực) không dừng ở việc tìm đúng tài khoản: hệ thống còn kiểm tra bằng chứng cho thấy người thao tác kiểm soát phương thức đã gắn với tài khoản. Mật khẩu hay mã xác thực có thể làm bằng chứng tùy phương thức; đừng đưa giá trị của chúng vào phiếu lỗi. Trong cách dùng của NIST, **Credential** (thông tin liên kết định danh với một hoặc nhiều phương thức xác thực) không có nghĩa là riêng email, tên đăng nhập hay mật khẩu.
+
+Trong ví dụ, nhập địa chỉ email chỉ giúp tìm bản ghi. Hoàn tất bước xác minh hộp thư mới cho thấy người thao tác kiểm soát được hộp thư ở thời điểm ấy, chứ không tự chứng minh danh tính ngoài đời.
+
+**Đối chiếu hai mốc khi đổi email.** Trong ví dụ, yêu cầu nói rằng thay email chỉ cập nhật địa chỉ liên hệ và tên đăng nhập, không tạo tài khoản mới. Hai ô dưới đây cho thấy hồ sơ theo yêu cầu trước và sau khi đổi.
+
+<ConceptGrid>
+  <ConceptCard title="Trước khi đổi">
+    <ul>
+      <li>
+        <strong>Email liên hệ và tên đăng nhập:</strong>{" "}
+        <code>{"truoc@hoso.test"}</code>
+      </li>
+      <li>
+        <strong>Mã người dùng:</strong> U17
+      </li>
+      <li>
+        <strong>Lịch sử:</strong> phiếu D10
+      </li>
+    </ul>
+  </ConceptCard>
+  <ConceptCard title="Sau khi đổi">
+    <ul>
+      <li>
+        <strong>Email liên hệ và tên đăng nhập:</strong>{" "}
+        <code>{"sau@hoso.test"}</code>
+      </li>
+      <li>
+        <strong>Mã người dùng:</strong> U17
+      </li>
+      <li>
+        <strong>Lịch sử:</strong> phiếu D10
+      </li>
+    </ul>
+  </ConceptCard>
+</ConceptGrid>
+
+**Điều thay đổi** là địa chỉ liên hệ và tên đăng nhập. **Điều giữ nguyên** là mã U17 và phiếu D10 trong lịch sử. Cũng như khi đối chiếu bản ghi ở N05, bạn nhìn vào cùng mã trong cùng hệ thống để biết mình đang so đúng đối tượng. Nếu một phiếu biến mất khỏi màn hình sau khi đổi email, tên hiển thị không giúp xác định dữ liệu đã mất hay vì sao màn hình không còn hiện phiếu.
 
 ## Vòng đời được định nghĩa bằng hành vi quan sát được
 
-Các trạng thái không tạo một chuỗi bắt buộc cho mọi ứng dụng. Ví dụ, **đăng ký → chờ kích hoạt → đã kích hoạt** nếu hệ thống cần xác minh; không phải ứng dụng nào cũng có bước chờ. Từ trạng thái hoạt động, tài khoản có thể bị tạm khóa rồi mở khi đủ điều kiện, hoặc bị vô hiệu hóa và được bật lại theo chính sách. Xóa là một quyết định khác; kiểm tra riêng điều gì xảy ra với dữ liệu và phiên đang mở. Bảng này mô tả tài khoản thử, không phải mọi giai đoạn mà mỗi người đều phải trải qua.
+Đăng ký là một sự kiện: ứng dụng ghi nhận việc tạo tài khoản. “Chờ kích hoạt” hay “Đang hoạt động” là các trạng thái mà hồ sơ có thể ở sau đó. Khi đọc sơ đồ, hãy xem điều kiện trên từng mũi tên: không phải tài khoản nào cũng đi qua bước chờ, bị khóa, bị vô hiệu hóa rồi mới bị xóa.
 
-| Mốc hoặc trạng thái    | Hành vi theo yêu cầu giả lập                                                                    | Điểm quan sát                                                             |
-| ---------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Đăng ký, chờ kích hoạt | Có bản ghi, chưa cho đăng nhập tới khi xác minh địa chỉ liên hệ.                                | Thông báo sau đăng ký và màn hình khi thử đúng quy trình lần đầu.         |
-| Đã kích hoạt           | Có thể xác thực nếu dùng đúng phương thức và không có hạn chế khác.                             | Màn hình sau khi kích hoạt và sau xác thực.                               |
-| Tạm khóa               | Tạm dừng đăng nhập mới; chỉ mở lại theo quy tắc đã công bố.                                     | Mốc bắt đầu, mốc hết khóa; không thử lặp hàng loạt để suy đoán ngưỡng.    |
-| Vô hiệu hóa            | Không tiếp tục sử dụng theo quy định quản trị; cách bật lại do sản phẩm quy định.               | Thông báo và hành vi, không yêu cầu truy cập quản trị nếu không được cấp. |
-| Đã xóa                 | Không cho tiếp tục truy cập tài khoản theo yêu cầu; xử lý dữ liệu và phiên cũ là quy tắc riêng. | Kiểm tra kết quả từ kịch bản đã cấp, không tự xóa tài khoản thật.         |
+<Figure caption="Vòng đời trong ví dụ: bước chờ chỉ có khi cần xác minh; tạm khóa, vô hiệu hóa và xóa không phải những bước bắt buộc nối tiếp nhau.">
+  <picture>
+    <source
+      media="screen and (max-width: 36rem), screen and (min-width: 1024px) and (max-width: 1079px)"
+      srcSet={lifecycleNarrow}
+      width={288}
+      height={696}
+    />
+    <img
+      src={lifecycleWide}
+      width={624}
+      height={448}
+      alt="Đăng ký: nếu cần xác minh, tài khoản chờ kích hoạt rồi mới hoạt động khi đã xác minh và đủ điều kiện. Nếu sản phẩm không cần bước chờ, tài khoản có thể hoạt động khi đủ điều kiện. Từ trạng thái hoạt động, tạm khóa và vô hiệu hóa là hai nhánh tùy chọn độc lập, chỉ quay lại hoạt động khi đủ điều kiện mở khóa hoặc chính sách cho phép bật lại. Đã xóa là trường hợp riêng, không phải bước cuối bắt buộc."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Nếu giao diện chỉ báo “Không thể đăng nhập” thì chưa biết trạng thái nào gây ra. Một thông báo chung có thể là yêu cầu an toàn. Đừng yêu cầu ứng dụng tiết lộ tài khoản tồn tại hay không chỉ để tester dễ phân loại. Hãy so với trạng thái đã được cung cấp trên bộ dữ liệu thử, ghi alias (mã gọi tên thử) và thời điểm, không đưa email cá nhân hay dữ liệu nhận diện thật vào phiếu lỗi.
+- **Chờ kích hoạt:** Bản ghi đã có, nhưng ứng dụng trong ví dụ chưa chấp nhận lượt đăng nhập mới khi chưa xác minh kênh liên hệ. Nếu không cần bước chờ, tài khoản có thể vào thẳng trạng thái hoạt động khi đáp ứng các điều kiện của sản phẩm.
+- **Đang hoạt động:** Lượt đăng nhập vẫn phải vượt qua bước xác thực và đáp ứng các điều kiện còn lại. Trạng thái hoạt động không bảo đảm lượt nào cũng vào được.
+- **Tạm khóa:** Yêu cầu chặn lượt đăng nhập mới trong thời gian khóa. Dựa vào mốc khóa và điều kiện mở khóa đã cho để biết khi nào có thể trở lại trạng thái hoạt động.
+- **Vô hiệu hóa hoặc đã xóa:** Khi tài khoản bị vô hiệu hóa, người dùng không được tiếp tục sử dụng tài khoản theo quy định quản trị. Tài khoản chỉ được bật lại nếu chính sách cho phép. Tài khoản đã xóa không còn dùng để truy cập theo yêu cầu của ví dụ. Việc giữ dữ liệu hay xử lý các phiên đã mở là các quy tắc riêng.
+
+**Đọc phiếu hồ sơ thử P lúc 14:20.** Hồ sơ P đang chờ kích hoạt và kênh liên hệ chưa xác minh. Quy định yêu cầu xác minh trước mọi lượt đăng nhập mới.
+
+<ConceptCard title="Hồ sơ thử P · 14:20">
+  <ul>
+    <li>
+      <strong>Theo yêu cầu:</strong> Không chấp nhận lượt đăng nhập mới và không
+      tạo phiên đăng nhập mới.
+    </li>
+    <li>
+      <strong>Kết quả ghi trong phiếu giả lập:</strong> Lượt đăng nhập mới được
+      chấp nhận; phiên đăng nhập mới được tạo.
+    </li>
+  </ul>
+</ConceptCard>
+
+Bạn có thể ghi: “P, 14:20, hồ sơ chờ kích hoạt và chưa xác minh. Theo yêu cầu, ứng dụng chưa được cho đăng nhập, nhưng phiếu ghi nhận hệ thống chấp nhận lượt mới và tạo phiên mới.” Sai lệch nằm ở hai kết quả được ghi rõ, không phải ở cách bạn đọc một thông báo. Phiếu không cho biết nguyên nhân, các phiên đã mở ra sao hay dữ liệu và trạng thái hồ sơ có thay đổi không.
+
+Nếu chỉ thấy “Không thể đăng nhập”, bạn chưa biết tài khoản có tồn tại hay đang ở trạng thái nào. Sản phẩm có thể cố ý dùng một thông báo chung. Khi ghi nhận, hãy lấy trạng thái đã biết từ hồ sơ thử và dẫn đúng kết quả được cho, với mã hồ sơ thử và thời điểm nếu phiếu có ghi. Không đưa email cá nhân hay dữ liệu nhận diện thật vào phiếu lỗi.
+
+**Tự đối chiếu với hồ sơ thử Q.** Hồ sơ cho biết tài khoản đang **Tạm khóa**. Khi có một lượt đăng nhập mới, màn hình báo “Không thể đăng nhập”. Phiếu không ghi kết quả của phiên đã mở.
+
+Cách đọc nào bám sát điều phiếu cho biết?
+
+1. Màn hình báo “Không thể đăng nhập”; chưa có kết quả về phiên đã mở.
+2. Màn hình báo “Không thể đăng nhập”; mọi phiên đã mở đều bị đóng.
+
+<details>
+<summary>Đối chiếu cách đọc phiếu</summary>
+
+Cách đọc 1 khớp với dữ kiện. Bạn biết Q đang tạm khóa nhờ hồ sơ thử, không phải nhờ câu báo trên màn hình. Yêu cầu chặn lượt đăng nhập mới và thông báo hiển thị phù hợp với yêu cầu đó. Riêng thông báo không xác nhận hệ thống có tạo phiên mới ở bên trong hay không. Phiếu cũng không nói các phiên đã mở bị đóng, khi nào mở khóa hay nguyên nhân bên trong hệ thống.
+
+Bạn có thể ghi: “Q, trạng thái tạm khóa theo hồ sơ thử. Màn hình báo ‘Không thể đăng nhập’ ở lượt mới; chưa có kết quả về phiên đã mở.”
+
+</details>
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Một người, một tài khoản và một phiên sử dụng là ba khái niệm khác nhau.
-- Định danh giúp tìm đúng bản ghi; thông tin xác thực giúp kiểm tra người thao tác có kiểm soát phương thức đã liên kết hay không.
-- Xác minh hành vi của từng trạng thái bằng yêu cầu và dữ liệu thử, không suy ra từ thông báo chung.
+- Người thao tác, tài khoản và phiên đăng nhập là ba đối tượng khác nhau. Khách chưa đăng nhập vẫn có thể có giỏ hàng.
+- Mã định danh giúp tìm đúng bản ghi trong hệ thống; xác thực cần bằng chứng về phương thức đã gắn với tài khoản.
+- Đối chiếu quy tắc của trạng thái đã biết với điều phiếu ghi nhận. Một thông báo chung không đủ để xác định trạng thái hay suy ra nguyên nhân.
 
 </LearningBlock>
