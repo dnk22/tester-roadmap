@@ -49,18 +49,20 @@ import workItemLinksUrl from "../../../../../assets/learning/newbie/n08/work-ite
 
 ## Vì sao nhóm cần ghi lại công việc?
 
-Đồng đội nhắn “Có issue mới ở giỏ hàng”. Đó có thể là việc thêm ô nhập số lượng, cũng có thể là vấn đề về tổng tiền. Muốn biết cần xem gì, bạn mở bản ghi và đọc loại, mô tả cùng các liên kết. **Work Item** là mục công việc được ghi lại để theo dõi. Nhiều công cụ gọi chung bản ghi này là **Ticket** hoặc **Issue**, không chỉ dùng cho lỗi.
+Đồng đội nhắn “Có issue mới ở giỏ hàng”. Họ có thể đang nói đến việc thêm ô nhập số lượng hoặc một vấn đề về tổng tiền. Hãy mở bản ghi để xem loại việc, mô tả và các liên kết.
 
-Trong dự án bán hàng này, danh sách lồng nhau cho biết mục nào thuộc phạm vi của mục cha:
+**Work Item** (mục công việc được ghi lại để theo dõi) có thể là việc cần làm hoặc vấn đề cần xem xét. Tùy công cụ, bạn có thể gặp tên **Ticket** hay **Issue** (phiếu theo dõi công việc); thấy chữ Issue chưa có nghĩa đó là lỗi.
 
-- **Epic** SHOP-1: Mua hàng trực tuyến (sáng kiến lớn).
-  - **Feature** F10: Giỏ hàng (khả năng sản phẩm).
-    - **Story** GI-12: Thêm nhiều mã vào giỏ (điều người dùng cần làm được).
-      - **Task** T11: Ô nhập số lượng (việc cụ thể).
-        - **Subtask** T11a: Chỉnh nhãn (phần nhỏ của T11).
-      - Task T12: Dữ liệu giá và tồn kho.
-  - Feature F20: Thanh toán.
-    - Story PAY-20: Thanh toán bằng thẻ.
+Trong dự án bán hàng này, mỗi nhánh cho biết phần việc thuộc phạm vi nào:
+
+- Mua hàng trực tuyến (SHOP-1): **Epic** (sáng kiến lớn).
+  - Giỏ hàng (F10): **Feature** (khả năng của sản phẩm).
+    - Thêm nhiều mã vào giỏ (GI-12): **Story** (điều người dùng cần làm được).
+      - Ô nhập số lượng (T11): **Task** (việc cụ thể).
+        - Chỉnh nhãn (T11a): **Subtask** (phần nhỏ của riêng T11).
+      - Dữ liệu giá và tồn kho (T12): Task.
+  - Thanh toán (F20): Feature.
+    - Thanh toán bằng thẻ (PAY-20): Story.
 
 <Figure
   image={{
@@ -72,81 +74,79 @@ Trong dự án bán hàng này, danh sách lồng nhau cho biết mục nào thu
   caption="Cây cho biết việc nào nằm trong phạm vi nào. Hai liên kết bên dưới cho biết vấn đề liên quan đến đâu và phần thử nào đang phải chờ."
 />
 
-Đường cha–con cho bạn biết phạm vi, không quy định làm việc nào trước. **Bug** ghi vấn đề được báo. BUG-27 có liên kết “Liên quan đến” tiêu chí chấp nhận AC2 của GI-12, không nằm dưới T11 và chưa chỉ ra nguyên nhân. Còn PAY-20 “Bị chặn bởi” SB-3 khi thử thanh toán bằng thẻ: đọc theo chiều ngược lại, SB-3 đang chặn phần thử đó, không phải cả sáng kiến.
+Đường cha–con cho biết phạm vi, không quy định thứ tự làm. Hãy để ý hai đường nằm ngoài cây:
 
-Jira là một ví dụ: phân cấp mặc định có Epic, nhóm phiếu chuẩn như Story/Task/Bug, rồi Subtask; nhóm có thể cấu hình khác. Feature trong hình không phải tầng bắt buộc. Nhóm cũng có thể ghi việc kiểm tra trong Story hoặc giao một phiếu riêng, tùy cách theo dõi.
+- **Liên quan đến:** BUG-27 là một **Bug** (phiếu ghi vấn đề được báo) liên quan đến tiêu chí chấp nhận AC2 của GI-12. Nó không phải phiếu con của T11 và chưa cho biết nguyên nhân.
+- **Chặn:** SB-3 chặn phần thử thẻ của PAY-20, không chặn cả sáng kiến. Nếu đọc từ PAY-20 thì chiều ngược lại là “Bị chặn bởi”.
+
+Trong cấu hình mặc định của Jira, các tầng là Epic, nhóm phiếu chuẩn như Story/Task/Bug, rồi Subtask. Nhóm có thể cấu hình khác; Feature trong hình không phải tầng bắt buộc. Việc kiểm tra có thể được ghi ngay trong Story hoặc theo dõi bằng một phiếu riêng.
 
 <span id="đọc-bảng-trước-khi-gọi-bị-chặn"></span>
 
 ## Bảng đang nói việc nào cần chờ?
 
-**Backlog** là danh sách các việc có thể cần làm, được sắp theo bối cảnh của nhóm. Tính năng đổi ngôn ngữ còn ở backlog; GI-12 và PAY-20 đã được chọn cho đợt này. Các thẻ dưới đây là ảnh chụp thông tin được ghi ở cùng một thời điểm, không phải một bảng để kéo thả.
+Đổi ngôn ngữ vẫn nằm trong **Backlog** (danh sách các việc có thể cần làm, được sắp theo cách của nhóm). Việc thêm nhiều mã vào giỏ và thanh toán bằng thẻ đã được chọn cho đợt này. Các thẻ là bản chụp thông tin ở cùng một thời điểm, không phải bảng kéo thả.
 
-Bạn có thể đọc ba nhóm thông tin trên mỗi thẻ: việc gì, đang ở đâu và cần hỏi ai. **Priority** là mức ưu tiên xử lý lúc này. **Reporter** là người ghi nhận vấn đề hoặc đưa việc vào bảng; **Assignee** là người hay đầu mối được giao phụ trách. Một người có thể giữ cả hai vai trò. Nếu thiếu dữ kiện ban đầu, hỏi người báo; nếu cần biết bước đang được xử lý hoặc khi nào có bản mới, hỏi đầu mối phụ trách.
+Đọc tên việc trước, rồi xem trạng thái và **Priority** (mức ưu tiên xử lý lúc này). Khi cần thêm bối cảnh ban đầu, hỏi **Reporter** (người báo hoặc ghi nhận việc). Khi cần biết việc đang được xử lý ra sao hoặc khi nào có bản mới, hỏi **Assignee** (người hoặc đầu mối được giao phụ trách). Hai vai trò có thể do cùng một người đảm nhiệm.
 
 <ConceptGrid>
-  <ConceptCard title="GI-12 · Story" variant="compact">
+  <ConceptCard title="Thêm nhiều mã vào giỏ" gloss="Story GI-12" variant="compact">
 
-**Thêm nhiều mã vào giỏ**  
-Trạng thái: **In Progress** · Ưu tiên: cao  
-Người báo: Minh · Phụ trách: nhóm Giỏ (Lan là đầu mối)  
-Căn cứ: AC2 yêu cầu tính lại tổng tiền hàng; liên quan BUG-27.
-
-  </ConceptCard>
-  <ConceptCard title="T11 · Task" variant="compact">
-
-**Ô nhập số lượng**  
-Trạng thái: **Done** · Ưu tiên: thường  
-Người báo: Lan · Phụ trách: Huy  
-Phạm vi: phiếu con của GI-12, chỉ làm giao diện nhập số lượng.
+**In Progress** · Ưu tiên cao\
+Người báo: Minh · Phụ trách: nhóm Giỏ (đầu mối: Lan)\
+Theo AC2, khi tăng số lượng, tổng tiền hàng phải được tính lại. Xem kết quả ghi trong BUG-27.
 
   </ConceptCard>
-  <ConceptCard title="BUG-27 · Bug" variant="compact">
+  <ConceptCard title="Ô nhập số lượng" gloss="Task T11" variant="compact">
 
-**Tổng tiền hàng không đổi khi tăng số lượng A**  
-Trạng thái: **To Do** · Ưu tiên: cao  
-Người báo: Mai (Tester) · Phụ trách: Huy  
-Ghi nhận: trên B14, thêm A lần hai, tổng vẫn 65.000 ₫. Liên quan GI-12/AC2.
-
-  </ConceptCard>
-  <ConceptCard title="PAY-20 · Story" variant="compact">
-
-**Thanh toán bằng thẻ**  
-Trạng thái: **Blocked** · Ưu tiên: cao  
-Người báo: Lan · Phụ trách: Bình  
-Điều kiện: phần thử thẻ cần SB-3. Môi trường thử hiện không sẵn sàng; ca này chưa chạy.
+**Done** (đã hoàn tất theo quy trình của nhóm) · Ưu tiên thường\
+Người báo: Lan · Phụ trách: Huy\
+Việc này thuộc GI-12 và chỉ gồm giao diện nhập số lượng.
 
   </ConceptCard>
-  <ConceptCard title="SB-3 · Việc khôi phục môi trường" variant="compact">
+  <ConceptCard title="Tổng tiền hàng không đổi khi tăng số lượng A" gloss="Bug BUG-27" variant="compact">
 
-**Khôi phục môi trường thanh toán thử**  
-Trạng thái: **In Progress** · Ưu tiên: cao  
-Người báo: Bình · Phụ trách: người phụ trách môi trường  
-Điều cần làm: khôi phục môi trường mô phỏng (sandbox) và báo khi dùng được để thử thẻ cho PAY-20.
+**To Do** · Ưu tiên cao\
+Người báo: Mai (Tester) · Phụ trách: Huy\
+Trên B14, khi thêm A lần hai, tổng vẫn là 65.000 ₫. Đối chiếu GI-12/AC2.
+
+  </ConceptCard>
+  <ConceptCard title="Thanh toán bằng thẻ" gloss="Story PAY-20" variant="compact">
+
+**Blocked** · Ưu tiên cao\
+Người báo: Lan · Phụ trách: Bình\
+Phần thử thẻ cần môi trường từ SB-3. Môi trường chưa sẵn sàng nên ca này chưa chạy.
+
+  </ConceptCard>
+  <ConceptCard title="Khôi phục môi trường thanh toán thử" gloss="SB-3" variant="compact">
+
+**In Progress** · Ưu tiên cao\
+Người báo: Bình · Phụ trách: người phụ trách môi trường\
+Khôi phục môi trường mô phỏng (sandbox), rồi báo khi có thể dùng để thử thẻ cho PAY-20.
 
   </ConceptCard>
 </ConceptGrid>
 
-Một nhóm có thể dùng **To Do** (chưa bắt đầu), **In Progress** (đang làm), **In Review** (đang xem xét), **Testing** (đang kiểm tra trên bản thử) và **Done** (đã hoàn tất theo quy trình của nhóm). Đây là cách ghi tiến độ, không phải mọi phiếu đều đi qua từng bước. Nếu lần kiểm tra không đạt, nhóm có thể đưa việc về xử lý hoặc mở lại. **Blocked** (đang bị chặn) có thể là trạng thái hoặc cờ.
+**To Do** là chưa bắt đầu, **In Progress** là đang làm. Nhóm có thể dùng thêm **In Review** (đang xem xét) hoặc **Testing** (đang kiểm tra trên bản thử). Không phải phiếu nào cũng đi qua mọi bước; nếu kiểm tra không đạt, nhóm có thể đưa việc về xử lý hoặc mở lại. **Blocked** (đang bị chặn) có thể là trạng thái hoặc cờ.
 
-**Dependency** là sự phụ thuộc vào dữ liệu hoặc kết quả của phần khác. **Blocker** là vướng mắc hiện tại khiến bước dự định chưa thể tiếp tục. Chẳng hạn, dữ liệu thẻ mẫu vẫn cần cho PAY-20 nhưng nhóm đã có dữ liệu giả lập được phép dùng. Điều kiện này đã đáp ứng; bảng ghi tình trạng môi trường bằng một phiếu khác.
+**Dependency** (sự phụ thuộc vào dữ liệu hoặc kết quả của phần khác) trả lời câu hỏi: “Muốn làm bước này thì cần gì?”. **Blocker** (vướng mắc hiện tại) trả lời: “Điều gì đang khiến bước này chưa thể làm?”. PAY-20 cần dữ liệu thẻ mẫu và môi trường thử. Nhóm đã có dữ liệu giả lập được phép dùng; phần thử chỉ còn phải chờ môi trường.
 
 <span id="một-phiếu-lỗi-đủ-thông-tin-để-người-khác-tiếp-tục"></span>
 
 ## Tìm dữ liệu trong BUG-27
 
-Giả sử bạn là Mai và cần để Huy kiểm tra lại mà không phải hỏi mình đã thao tác gì. Ghi tiêu chí và bản thử trước, rồi đặt kết quả mong đợi cạnh điều thấy được từ cùng thao tác.
+Giả sử bạn là Mai. Để Huy biết cần kiểm tra lại điều gì, ghi tiêu chí, bản thử và thao tác. Sau đó đặt kết quả mong đợi cạnh kết quả của chính thao tác đó.
 
 | Phần cần đọc              | Dữ kiện trong BUG-27                                                                 |
 | ------------------------- | ------------------------------------------------------------------------------------ |
-| Căn cứ                    | GI-12/R1, AC2: khi thêm A lần nữa, tăng số lượng trên dòng hiện có và tính lại tổng. |
+| Tiêu chí áp dụng          | GI-12/R1, AC2: khi thêm A lần nữa, tăng số lượng trên dòng hiện có và tính lại tổng. |
 | Bản thử và thao tác       | B14. Giỏ có A = 1, B = 1, tổng 65.000 ₫. Thêm 1 A trên dòng hiện có.                 |
 | Kết quả mong đợi theo AC2 | A = 2, B = 1; tổng 105.000 ₫.                                                        |
 | Thực tế trên B14          | A = 2, B = 1; tổng vẫn 65.000 ₫.                                                     |
 
 Số lượng đã đổi đúng, còn tổng tiền hàng thì không. Mai giữ dữ liệu trước và sau cùng bản B14 và tiêu chí AC2. Huy xem còn thiếu dữ kiện nào, điều tra rồi báo khi có bản sửa để Mai kiểm tra lại trong cùng điều kiện. Tên người phụ trách cho biết ai theo dõi bước tiếp theo, không cho biết lỗi bắt đầu từ đâu.
 
-**Severity** cho biết vấn đề ảnh hưởng đến ai và đến mức nào; Priority cho biết lúc này nên xử lý việc nào trước. Ba tình huống sau cho thấy hai câu hỏi đó có thể có câu trả lời khác nhau.
+**Severity** (mức độ ảnh hưởng) cho biết vấn đề ảnh hưởng đến ai và đến mức nào. Priority cho biết lúc này nên xử lý việc nào trước. Hai mức có thể khác nhau, như trong ba tình huống sau.
 
 | Tình huống                                        | Ảnh hưởng                                                          | Vì sao nhóm có thể chọn thứ tự đó?                                                             |
 | ------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
@@ -160,11 +160,11 @@ Không có bảng quy đổi cố định từ mức ảnh hưởng sang thứ t
 
 ## Tìm bằng chứng trước khi kết luận
 
-Bạn sẽ đọc bảng và chọn chi tiết làm căn cứ cho từng nhận định. Nếu học trên giấy, đọc các câu dưới đây rồi ghi tên phiếu, dòng dữ liệu bạn dựa vào và kết luận của mình. Các câu đầu dùng lại bảng và BUG-27 ở trên; hai tình huống cuối có thêm dữ kiện riêng.
+Với mỗi câu, chọn chi tiết giúp bạn giải thích kết luận. Nếu học trên giấy, ghi tên phiếu, dòng dữ liệu và kết luận của bạn. Ba câu đầu dùng bảng và BUG-27 ở trên; hai câu cuối có thêm dữ kiện.
 
 1. **GI-12 và tổng tiền:** Cần ghép hai nguồn nào để biết tổng trên B14 có khớp AC2 không?
 2. **PAY-20 trên bảng:** Hai bản ghi nào cho biết phần việc cần kiểm tra và tình trạng điều kiện của phần việc đó? Bạn kết luận được gì ở thời điểm này?
-3. **T11 và GI-12:** Khi T11 ghi Done, phạm vi nào được xác nhận? Tìm thêm căn cứ liên quan đến AC2.
+3. **T11 và GI-12:** Khi T11 ghi Done, phần việc nào đã xong? Tìm dòng cho biết AC2 yêu cầu gì.
 4. **Giả sử SB-3 báo môi trường đã khôi phục:** PAY-20 vẫn cần môi trường thanh toán thử, dữ liệu thẻ mẫu đã có. Bạn sẽ làm gì tiếp theo? Thông báo khôi phục cho phép kết luận gì và chưa cho phép kết luận gì?
 5. **Chuyển sang đặt lịch:** Mẫu email nhắc lịch đã được duyệt hôm qua; máy chủ gửi email giả lập đang dừng. Phần việc nào có thể tiếp tục? Phần nào phải chờ, và cần hỏi ai?
 
@@ -484,7 +484,7 @@ Bạn sẽ đọc bảng và chọn chi tiết làm căn cứ cho từng nhận 
               feedback:
                 "Tìm điều kiện của PAY-20 và nội dung SB-3 đã báo. Chúng có phải bản ghi kết quả của một ca thử mới không?",
               completeFeedback:
-                "Môi trường trở lại chỉ cho biết có thể xác nhận điều kiện để chạy. Không có quan sát mới, nên chưa có căn cứ ghi ca đạt.",
+                "Thông báo khôi phục chưa phải kết quả kiểm thử. Xác nhận môi trường dùng được, rồi chạy ca thử thẻ trước khi ghi đạt hay không đạt.",
             },
           ],
         },
@@ -549,7 +549,7 @@ Bạn sẽ đọc bảng và chọn chi tiết làm căn cứ cho từng nhận 
               feedback:
                 "Chọn cả dấu hiệu cho thấy mẫu sẵn và dấu hiệu cho thấy việc gửi chưa chạy được. Chỉ một chi tiết chưa giải thích được hai việc.",
               completeFeedback:
-                "Bạn có thể đọc mẫu đã duyệt. Hỏi đầu mối môi trường khi nào máy chủ sẵn để thử gửi; chưa có căn cứ kết luận tính năng gửi bị lỗi.",
+                "Bạn có thể đọc mẫu đã duyệt. Hỏi đầu mối môi trường khi nào máy chủ dùng được để thử gửi. Máy chủ đang dừng chưa cho biết tính năng gửi có lỗi hay không.",
             },
             {
               id: "stop-both",

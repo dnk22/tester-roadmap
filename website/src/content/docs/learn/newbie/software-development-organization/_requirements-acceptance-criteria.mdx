@@ -60,8 +60,6 @@ import InteractiveBlock from "../../../../../features/learning/interactive/Inter
 
 Cửa hàng muốn khách mua nhiều sản phẩm trong một đơn. Đó là mục tiêu, chưa nói phần mềm cần làm gì. **Requirements** (các yêu cầu) ghi lại khả năng, kết quả hoặc điều kiện mà giải pháp cần đáp ứng.
 
-**Vì sao cần làm?** Để khách mua nhiều sản phẩm trong một đơn.
-
 - **Hệ thống cần làm gì?** Cho khách thêm từng mã hàng vào cùng một giỏ. Đây là yêu cầu chức năng phục vụ mục tiêu trên.
 - **Hành vi đó có giới hạn nào?** **Business Rule** (quy tắc nghiệp vụ cần tuân theo) quy định số lượng mỗi mã không vượt tồn áp dụng. Quy tắc này giới hạn việc thêm hàng, chưa quy định câu chữ thông báo.
 
@@ -80,7 +78,7 @@ Phần mềm phải tích hợp với dịch vụ tồn kho do cửa hàng chọ
 
 Yêu cầu 2 giây chỉ có nghĩa khi giữ đúng các điều kiện đo; đó không phải ngưỡng mặc định cho mọi giỏ hàng. Hai nhánh chất lượng và tích hợp ở trên được ghi riêng, không mặc nhiên là tiêu chí chấp nhận của GI-12.
 
-**User Story** (cách mô tả ai cần gì và vì sao) giúp nhóm bắt đầu trao đổi về một nhu cầu. Không phải yêu cầu nào cũng cần viết thành User Story. Nhóm có thể ghi riêng quy tắc, yêu cầu chất lượng hoặc giới hạn kỹ thuật rồi liên kết chúng với phần việc liên quan.
+**User Story** (cách mô tả ai cần gì và vì sao) giúp nhóm bắt đầu trao đổi về một nhu cầu. Không phải yêu cầu nào cũng cần viết theo cách này: nhóm có thể ghi riêng quy tắc, yêu cầu chất lượng hoặc giới hạn kỹ thuật rồi liên kết với phần việc liên quan. Khi các tài liệu chưa rõ, **Business Analyst** (BA, người phân tích nghiệp vụ) có thể cùng bạn đọc và tìm chỗ cần làm rõ.
 
 <span id="đọc-một-mảnh-yêu-cầu-đủ-điều-kiện-suy-luận" aria-hidden="true" />
 
@@ -99,7 +97,22 @@ Yêu cầu 2 giây chỉ có nghĩa khi giữ đúng các điều kiện đo; đ
 - **AC2 · Thêm lại mã đã có.** Từ kết quả AC1, thêm 1 A. Giỏ vẫn có hai dòng, A = 2 và B = 1, tổng 105.000 ₫ (2 × 40.000 ₫ + 25.000 ₫).
 - **AC3 · Đã bằng tồn áp dụng.** Nếu giỏ có A = 3 và tồn áp dụng là 3, thử thêm 1 A. Hệ thống phải từ chối, giữ nguyên lượng A và tổng tiền hàng trước thao tác. R1 chưa quy định câu chữ thông báo.
 
-**Ví dụ đã làm:** giả sử một ảnh minh họa cho thấy kết quả sau khi thêm 1 A từ giỏ A = 1, B = 1. Ảnh cho thấy hai dòng, A = 2, B = 1 và tổng 105.000 ₫. Để đọc AC2, bạn kiểm tra cả việc tăng lượng trên dòng A lẫn tổng tiền hàng. Hai phần đều khớp trong ảnh minh họa; đây không phải kết quả đo ở một bản thử.
+**Ví dụ đã làm (giả định):** giỏ đang có A = 1, B = 1. Bạn thêm 1 A. Hai thẻ dưới đây tách điều AC2 yêu cầu khỏi kết quả giả định trên màn hình sau thao tác. Đây không phải kết quả đo ở một bản thử.
+
+<ConceptGrid>
+  <ConceptCard title="Expected Result" gloss="kết quả mong đợi" glossLang="vi" variant="compact">
+
+Theo AC2: hai dòng, A = 2 và B = 1; tổng tiền hàng phải là 105.000 ₫.
+
+  </ConceptCard>
+  <ConceptCard title="Actual Result" gloss="kết quả thực tế" glossLang="vi" variant="compact">
+
+Giả sử màn hình hiện hai dòng, A = 2 và B = 1; tổng tiền hàng là 105.000 ₫.
+
+  </ConceptCard>
+</ConceptGrid>
+
+Hai bên khớp cả số dòng, lượng từng mã và tổng tiền hàng. Khi ghi kết quả thực tế, bạn ghi điều đã thấy trong ca đang xét, không dùng kết quả đó để thay cho quy tắc.
 
 <span id="bốn-thứ-bên-cạnh-ac-mà-không-phải-ac" aria-hidden="true" />
 
@@ -107,9 +120,8 @@ Yêu cầu 2 giây chỉ có nghĩa khi giữ đúng các điều kiện đo; đ
 
 - **Mẫu giao diện** cho thấy tổng nằm dưới danh sách. Vị trí trên màn hình khác với quy tắc tính số tiền.
 - **Nhiệm vụ triển khai** có thể ghi “dùng dịch vụ tồn kho đã chọn”. Dòng này chỉ cách thực hiện, chưa cho biết bản chạy có làm đúng không.
-- **Test Case** (ca kiểm thử) ghi điều kiện, dữ liệu, thao tác và **Expected Result** (kết quả mong đợi) cho một lần kiểm tra. Một AC có thể cần nhiều Test Case, chẳng hạn thử đạt đúng giới hạn tồn và thử vượt giới hạn.
+- **Test Case** (ca kiểm thử) ghi điều kiện, dữ liệu, thao tác và kết quả mong đợi cho một lần kiểm tra. Một AC có thể cần nhiều ca, chẳng hạn thử đạt đúng giới hạn tồn và thử vượt giới hạn.
 - **Definition of Done** (DoD, chuẩn chất lượng để phần tăng thêm của sản phẩm được coi là hoàn thành trong Scrum) có thể yêu cầu phần thay đổi được tích hợp và qua kiểm tra hồi quy theo chuẩn chung. Đạt các AC chưa chứng minh đã đạt DoD, thử đủ mọi ca hay phát hành.
-- **Actual Result** (kết quả thực tế) ghi điều thấy khi thực hiện thao tác, chẳng hạn số tiền màn hình hiện. Đó là thông tin đem so với AC, không phải quy tắc mới.
 
 <span id="bản-thử-nói-gì-và-chưa-nói-gì" aria-hidden="true" />
 
@@ -117,7 +129,7 @@ Yêu cầu 2 giây chỉ có nghĩa khi giữ đúng các điều kiện đo; đ
 
 ### Bốn kết quả để tự đối chiếu
 
-Bạn có thể dùng GI-12/R1 để trả lời trên giấy, hoặc thử cùng bốn ca với phần tương tác bên dưới. Điều gì khớp, điều gì không khớp? Nếu chưa đủ căn cứ, bạn cần hỏi thêm gì?
+Dùng GI-12/R1 để tự đối chiếu bốn ca dưới đây trên giấy, hoặc trả lời và xem phản hồi trong phần tương tác. Với mỗi ca, ghi điều bạn thấy và xác định có đủ thông tin để nói kết quả khớp hay không.
 
 1. Từ giỏ rỗng, thêm 1 A rồi 1 B. Màn hình hiện hai dòng, A = 1, B = 1 và tổng tiền hàng 65.000 ₫.
 2. Ở bản thử giả lập B14, từ A = 1, B = 1, thêm 1 A. Màn hình hiện hai dòng, A = 2, B = 1 và tổng tiền hàng 65.000 ₫.
@@ -247,7 +259,7 @@ Bạn có thể dùng GI-12/R1 để trả lời trên giấy, hoặc thử cùn
               id: "does-not-match",
               label: "Không khớp",
               feedback:
-                "Nhận định sai lệch tổng có căn cứ trong hai giá trị; đánh dấu cả hai mẩu để nêu rõ quy tắc và quan sát. Chưa thể quy nguyên nhân.",
+                "Để chỉ ra tổng tiền hàng lệch ở đâu, hãy đánh dấu số tiền AC2 yêu cầu và số tiền B14 hiển thị. Hai số chưa cho biết nguyên nhân.",
               completeFeedback:
                 "Hai mẩu 105.000 ₫ theo AC2 và 65.000 ₫ ở B14 chỉ rõ tổng khác nhau dù hai dòng A2/B1 đã đúng. Đủ để ghi chênh lệch này, chưa đủ xác định nguyên nhân.",
             },
@@ -255,9 +267,9 @@ Bạn có thể dùng GI-12/R1 để trả lời trên giấy, hoặc thử cùn
               id: "not-enough",
               label: "Chưa đủ căn cứ",
               feedback:
-                "Bạn cần phân biệt chưa biết nguyên nhân với chưa có căn cứ nhận định. Hãy tìm tổng phải có và tổng thực tế.",
+                "Chưa biết vì sao khác không có nghĩa là chưa biết có khác hay không. Hãy tìm tổng phải có và tổng trên màn hình.",
               completeFeedback:
-                "Bạn đã chọn đủ hai mẩu: 105.000 ₫ theo R1 và 65.000 ₫ ở B14. Đủ căn cứ nhận định tổng không khớp; điều chưa biết là nguyên nhân.",
+                "Hai mẩu bạn chọn cho thấy tổng theo R1 là 105.000 ₫, còn B14 hiện 65.000 ₫. Bạn có thể ghi tổng không khớp, dù chưa biết vì sao.",
             },
           ],
           completeEvidence: ["r1-ac2-total", "b14-subtotal"],
@@ -310,7 +322,7 @@ Bạn có thể dùng GI-12/R1 để trả lời trên giấy, hoặc thử cùn
               id: "not-enough",
               label: "Chưa đủ căn cứ",
               feedback:
-                "R1 không nêu câu chữ thông báo nên chưa thể đánh giá chữ hiển thị. Nhưng ca này có đầy đủ quan sát cho AC3: từ chối, giữ A = 3 và tổng 120.000 ₫ trước/sau. Đủ căn cứ nhận định các điều kiện của AC3 đều khớp.",
+                "R1 không nêu câu chữ thông báo nên chưa thể đánh giá chữ hiển thị. Những gì AC3 yêu cầu đều khớp: hệ thống từ chối, A vẫn bằng 3 và tổng vẫn là 120.000 ₫.",
             },
           ],
         },
@@ -367,7 +379,7 @@ Bạn có thể dùng GI-12/R1 để trả lời trên giấy, hoặc thử cùn
               id: "not-enough",
               label: "Chưa đủ căn cứ",
               feedback:
-                "Loại voucher khỏi tiền hàng không cho biết có được dùng chung ưu đãi ở bước khác không. Nhờ BA tìm căn cứ và người có thẩm quyền chốt quy tắc trước khi đặt kỳ vọng.",
+                "Việc không tính voucher vào tiền hàng không trả lời câu hỏi dùng chung ở bước khác. Nhờ BA tìm chính sách; hỏi người có thẩm quyền chốt quy tắc trước khi đặt kỳ vọng.",
             },
           ],
         },
@@ -380,14 +392,15 @@ Bạn có thể dùng GI-12/R1 để trả lời trên giấy, hoặc thử cùn
 
 ## Hỏi gì khi yêu cầu chưa rõ?
 
-Đôi khi nhóm đã có câu trả lời nhưng chưa ghi cạnh ví dụ. Khi có hai tài liệu mâu thuẫn hoặc chưa ai chốt quy tắc, câu hỏi cần được giải quyết trước khi dùng một cách hiểu làm kỳ vọng.
+Nếu một yêu cầu chưa đủ rõ để đem ra thử, hãy chỉ ra thông tin còn thiếu. Đôi khi nhóm đã có câu trả lời, chỉ chưa ghi cạnh ví dụ.
 
 - **“Luôn cho thêm A.”** Còn được thêm khi A đã bằng tồn áp dụng không? Với GI-12, AC3 đã nêu lúc cần từ chối.
 - **“Tính đúng tổng.”** Cần giá từng mã, số lượng ban đầu và các khoản phải loại khỏi tổng.
 - **“Thêm trùng xử lý hợp lý.”** Tăng trên dòng cũ hay tạo dòng mới? AC2 đã ghi rõ cách xử lý cho GI-12.
 - **“Cập nhật tổng nhanh.”** Bao lâu, đo từ lúc nào đến lúc nào và trong điều kiện nào? Giỏ 20 dòng, mạng và tải T1 ở môi trường thử đã chỉ định là ví dụ về cách ghi đủ bối cảnh.
-- **“Tăng trên cùng một dòng” và “mỗi lần thêm tạo một dòng”.** Ghi cả hai nguồn và phiên bản, kèm thao tác mà hai câu cùng mô tả. Nhờ BA tìm căn cứ và hỏi người được quyền chốt.
 - **“Được hủy trước giờ hẹn.”** Còn ít nhất bao nhiêu giờ, và đúng mốc có được hủy không?
+
+**Khi hai tài liệu mâu thuẫn:** cùng nói về thao tác thêm một sản phẩm đã có trong giỏ, một tài liệu yêu cầu tăng số lượng trên dòng cũ, tài liệu kia yêu cầu tạo dòng mới mỗi lần thêm. Ghi tên và phiên bản của cả hai nguồn, kèm thao tác đang xét. Nhờ BA đối chiếu rồi hỏi người có quyền chốt quy tắc nào áp dụng. Trước khi có quyết định, đừng tự chọn một cách để đặt kỳ vọng kiểm thử.
 
 **Ví dụ đổi bối cảnh:** giả sử phòng khám đã chốt “được hủy khi còn ít nhất 24 giờ”. Với lịch hẹn 10:00 thứ Ba, trong cùng múi giờ, hủy lúc 10:00 thứ Hai còn đúng 24 giờ nên được phép. Lúc 10:01 thứ Hai chỉ còn 23 giờ 59 phút nên không được hủy theo quy tắc giả định này. Nếu tài liệu chưa ghi có tính đúng mốc hay không, nhóm cần làm rõ trước khi dùng ví dụ này làm kỳ vọng.
 

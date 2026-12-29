@@ -54,12 +54,12 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## Vì sao nhóm cần thống nhất cách tính?
 
-Khách cần biết có dùng được mã SALE20 trước khi bấm “Đặt đơn”. **PO** (Product Owner, người phụ trách giá trị sản phẩm) ưu tiên công việc DIS-31 vì mục tiêu đó. Nhóm không phải chờ xong mẫu giao diện mới đọc yêu cầu: mỗi người có thể góp phần vào cùng mục tiêu bằng một thứ khác nhau.
+Khách cần biết có dùng được mã SALE20 trước khi bấm “Đặt đơn”. **PO** (Product Owner, người phụ trách giá trị sản phẩm) ưu tiên công việc DIS-31 vì mục tiêu đó. Trong khi nhóm làm mẫu giao diện, người kiểm thử đã có thể đọc yêu cầu và nêu chỗ chưa rõ.
 
 <ConceptGrid>
-  <ConceptCard title="BA · Yêu cầu DIS-31/R1" variant="compact">
+  <ConceptCard title="Yêu cầu · DIS-31/R1" variant="compact">
 
-Người phân tích nghiệp vụ ghi: SALE20 giảm 20.000 ₫ nếu giá trị đơn tối thiểu 200.000 ₫. Chưa nói tính trước hay sau ưu đãi tự động, cũng chưa nói có tính phí giao hàng không.
+**BA** (Business Analyst, người phân tích nghiệp vụ) ghi: SALE20 giảm 20.000 ₫ nếu giá trị đơn từ 200.000 ₫ trở lên. R1 chưa nói lấy số tiền trước hay sau ưu đãi tự động, cũng chưa nói có tính phí giao hàng không.
 
   </ConceptCard>
   <ConceptCard title="Designer · Mẫu giao diện" variant="compact">
@@ -81,7 +81,7 @@ Người kiểm thử đọc R1 ngay khi nhóm còn chỉnh mẫu, rồi ghi đi
 
 Dù mỗi người đóng góp khác nhau và có thể đảm nhiệm nhiều vai trò, cả nhóm cùng chịu trách nhiệm về chất lượng; quyền chốt quy tắc vẫn theo thẩm quyền được giao.
 
-Mẫu giúp nhóm bàn cách giải thích cho khách. Yêu cầu là căn cứ để xác định chương trình phải tính thế nào; bản thử và dữ liệu cho thấy điều thực sự xảy ra. Nếu yêu cầu chưa nói rõ cách tính, câu hỏi từ lần thử cần quay về BA và người có quyền chốt chính sách. Thứ tự ưu tiên của PO không thay cho quyết định về quy tắc của chương trình.
+Mẫu giao diện giúp nhóm bàn cách giải thích cho khách. Đọc yêu cầu để biết chương trình phải tính thế nào; xem bản thử với dữ liệu cụ thể để biết điều gì thực sự xảy ra. Nếu yêu cầu chưa rõ, BA giúp tìm chính sách và người có thẩm quyền chốt cách tính. Việc PO xếp ưu tiên không thay cho quyết định đó.
 
 ### Cùng một giỏ, hai cách hiểu
 
@@ -100,18 +100,18 @@ Trên **B23**, tiền hàng 220.000 ₫ trừ ưu đãi tự động 30.000 ₫,
   </ConceptCard>
 </ConceptGrid>
 
-Hai cách hiểu chỉ thay đổi mốc dùng để so tiền, không xác lập chính sách về phí giao hàng. Con số và thông báo trên B23 là **quan sát**. Chọn một mốc khi chưa được xác nhận là **giả định**. Một **quyết định** có thể dùng làm căn cứ khi người có thẩm quyền đã chốt và nhóm ghi vào đúng phiên bản yêu cầu.
+Hai cách trên mới so số tiền trước và sau ưu đãi tự động; câu hỏi về phí giao hàng vẫn còn. Số tiền và thông báo trên B23 là **quan sát**. Tự chọn mốc để so khi R1 chưa nói là **giả định**. Nhóm chỉ dùng quy tắc để xác định kết quả mong đợi khi người có thẩm quyền đã **quyết định** và nhóm đã ghi vào đúng phiên bản yêu cầu.
 
-Nhóm vẫn có thể ghi điều thấy trên B23 trong khi chờ trả lời. Đó là câu hỏi về quy tắc, không phải vướng mắc khiến bạn không mở được bản thử. Muốn báo sai lệch, bạn cần một kỳ vọng đã chốt cho chính điều kiện đang thử. Tin nhắn “Backend tính sai” vừa bỏ qua kỳ vọng còn thiếu, vừa quy nguyên nhân khi chưa có căn cứ. Với dữ liệu đã có, bạn có thể bàn giao như sau:
+Bạn vẫn mở được B23 và ghi lại điều đã thấy trong khi chờ trả lời. Để báo sai lệch, bạn cần biết kết quả mong đợi cho chính giỏ đang thử. Tin “Backend tính sai” bỏ qua bước đó và vội quy nguyên nhân. Một tin bàn giao có thể viết như sau:
 
-> DIS-31/R1, B23: tiền hàng 220.000 ₫, ưu đãi tự động 30.000 ₫, còn 190.000 ₫ trước phí. SALE20 báo “Chưa đủ 200.000 ₫”. R1 chưa nói lấy số tiền trước hay sau ưu đãi để so. BA có thể kiểm tra chính sách để người sở hữu chương trình chốt cách tính và PO xác nhận phạm vi áp dụng cho DIS-31 không?
+> DIS-31/R1, B23: tiền hàng 220.000 ₫, ưu đãi tự động 30.000 ₫, còn 190.000 ₫ trước phí. SALE20 báo “Chưa đủ 200.000 ₫”. R1 chưa nói lấy số tiền trước hay sau ưu đãi tự động, hoặc có tính phí giao hàng không. Nhờ BA đối chiếu chính sách để người sở hữu chương trình chốt hai điểm này và PO xác nhận phạm vi áp dụng cho DIS-31.
 
 <span id="khi-đổi-yêu-cầu-và-khi-điều-kiện-kiểm-thử-không-còn"></span>
 
 ## Từ quyết định mới đến kiểm tra lại
 
 1. **Giữ R1 và quan sát trên B23.** Nhóm giữ bản ghi từ lần đã thử, không dùng quy tắc chốt sau để đổi lại kết luận của lần đó.
-2. **Ghi quy tắc vào DIS-31/R2.** BA tìm lại chính sách; người sở hữu chương trình chốt tính **sau ưu đãi tự động, trước phí giao hàng, từ 200.000 ₫ trở lên**. PO xác nhận phạm vi áp dụng của công việc. Nhóm ghi người chốt và quy tắc vào R2. Designer sửa lời nhắc, Developer cập nhật cách xử lý trong B24, Tester dùng R2 làm căn cứ cho kết quả mong đợi.
+2. **Ghi quy tắc vào DIS-31/R2.** BA tìm lại chính sách; người sở hữu chương trình chốt tính **sau ưu đãi tự động, trước phí giao hàng, từ 200.000 ₫ trở lên**. PO xác nhận phạm vi áp dụng của công việc. Nhóm ghi người chốt và quy tắc vào R2. Designer sửa lời nhắc, Developer cập nhật cách xử lý trong B24, Tester xác định kết quả mong đợi theo R2.
 3. **Chạy lại trên B24 đã có ở nơi thử.** Khi có bản và dữ liệu, Tester chạy hai giỏ rồi ghi cả kết quả thực tế lẫn mong đợi vào DIS-31/R2.
 
 | Dữ liệu trước phí giao hàng                           | Mong đợi theo R2                         | Thực tế trên B24                     |
@@ -134,32 +134,36 @@ Nêu ca nào chưa thể chạy vì thiếu cấu hình giả lập nào. Hỏi 
 
 ### Phản hồi sau B24
 
-Trong lần chạy đã ghi nhận, cả hai kết quả về số tiền khớp R2. Sau đó, nhân viên hỗ trợ góp ý với Designer: thông báo vẫn chưa nói rõ ngưỡng tính sau ưu đãi. Điều này không làm thay đổi dữ liệu đã ghi ở B24. Một kết luận nói ứng dụng tính đúng trong hai ca; kết luận còn lại cần xem khách có hiểu cách tính từ câu thông báo hay không.
+Cả hai kết quả về số tiền trên B24 đều khớp R2. Sau đó, nhân viên hỗ trợ góp ý với Designer rằng thông báo chưa nói rõ ngưỡng được tính sau ưu đãi. Phản hồi này mở ra một việc khác: xem khách có hiểu cách tính từ câu thông báo không. Nó không thay đổi kết quả của hai ca đã chạy.
 
 PO ưu tiên làm rõ câu chữ cho lần tiếp theo. BA ghi yêu cầu về câu chữ khi đã thống nhất. Trên bản áp dụng thay đổi, nhóm đọc lại thông báo và chạy lại cả ca 190.000 ₫ lẫn ca 200.000 ₫. Nếu sau này chương trình đổi ngưỡng lên 250.000 ₫, nhóm ghi quyết định thành phiên bản mới, chỉ rõ bản nào áp dụng và ca nào cần kiểm tra lại. Quan sát cũ vẫn gắn với bản đã thử.
 
-“Phiếu Done”, “mẫu đã duyệt” và “kết quả hai ca khớp R2” cho nhóm ba loại thông tin khác nhau. Đánh giá sẵn sàng còn cần căn cứ theo phạm vi và tiêu chí của dự án.
+Phiếu ghi **Done** (đã hoàn tất theo quy trình của nhóm), mẫu đã duyệt và kết quả hai ca khớp R2 cho biết ba việc khác nhau. Muốn biết có thể phát hành chưa, nhóm còn phải xét phạm vi và tiêu chí của dự án.
 
 ## Thực hành: viết tin bàn giao cho một ca mới
 
-Một tin bàn giao hữu ích giúp người nhận tìm đúng yêu cầu, bản thử và biết cần làm gì tiếp. Ghi mã công việc, phiên bản yêu cầu, bản thử, mốc giờ, dữ liệu và điều đã quan sát; nếu quy tắc của phiên bản yêu cầu đó đã được thống nhất, ghi cả kết quả mong đợi theo quy tắc. Cuối cùng, nêu câu hỏi hoặc điều kiện còn thiếu và bước tiếp theo. Thử áp dụng cách viết đó sang một việc đặt lịch khác với ví dụ SALE20.
+Một tin bàn giao giúp người nhận tìm đúng lần thử và biết cần làm gì tiếp. Hãy thử viết về việc đặt lịch thay vì ví dụ SALE20.
 
-**BOOK-14/R1** yêu cầu gửi lời nhắc SMS cho lịch khám đã xác nhận. R1 chưa nói xử lý lời nhắc cũ thế nào nếu người dùng đổi giờ khi lời nhắc đã được xếp hàng. Trên bản thử **B31**, lịch giả **H05** đổi từ **09:00** sang **11:00**. Nhật ký giả lúc **08:00** ghi “nhắc H05 09:00”. Bản **B32** chưa có ở nơi thử. Bài này dùng toàn dữ liệu giả, không cần số điện thoại hay dịch vụ SMS thật.
+**BOOK-14/R1** yêu cầu gửi lời nhắc SMS cho lịch khám đã xác nhận. R1 chưa nói xử lý lời nhắc cũ thế nào nếu người dùng đổi giờ khi lời nhắc đã được xếp hàng. Trên bản thử **B31**, lịch giả **H05** đổi từ **09:00** sang **11:00**. Nhật ký giả lúc **08:00** ghi “nhắc H05 09:00”. Bản **B32** chưa có ở nơi thử. Bài này chỉ dùng dữ liệu giả, không cần số điện thoại hay dịch vụ SMS thật.
 
-Hãy viết ba câu trong ghi chú hoặc trên giấy:
+Ghi một ý cho mỗi câu dưới đây. Sau đó, bạn có thể ghép các ý thành một tin bàn giao.
 
-1. Ghi mã công việc, phiên bản yêu cầu, bản thử, mốc giờ và dữ liệu bạn quan sát được; phân biệt điều nhật ký B31 cho biết với điều có thể kết luận về việc SMS thực sự được gửi.
-2. Đặt câu hỏi cụ thể về cách xử lý lời nhắc cũ, nêu ai cần tham gia, ai có quyền chốt và quyết định đã thống nhất sẽ được ghi ở đâu.
-3. Nêu phần kiểm tra nào đang bị chặn và cần hỏi ai về thời điểm B32 dùng được; khi quy tắc đã được thống nhất và B32 dùng được, bạn sẽ mong đợi kết quả gì theo quy tắc đó và cần kiểm tra tiếp điều gì trong nhật ký?
+1. **Bạn đã thấy gì?** Ghi mã và phiên bản yêu cầu, bản thử, mốc giờ, dữ liệu và dòng nhật ký.
+2. **Điều gì còn chưa rõ?** Quy tắc nào về lời nhắc cũ còn thiếu? Dòng nhật ký có cho biết SMS đã thực sự được gửi không?
+3. **Bạn cần hỏi ai?** Xác định ai giúp làm rõ yêu cầu, ai có quyền chốt và đầu mối nào biết khi nào B32 dùng được.
+4. **Bạn sẽ làm gì tiếp?** Nêu phần kiểm tra phải chờ B32 và nơi ghi quy tắc đã chốt. Khi đã có quy tắc và bản thử, bạn sẽ mong đợi gì theo quy tắc đó và kiểm tra lại gì trong nhật ký?
 
 <details>
 <summary>So sánh với tin bàn giao mẫu</summary>
 
-> BOOK-14/R1, B31: H05 đã đổi 09:00 thành 11:00 nhưng nhật ký giả lúc 08:00 vẫn ghi lời nhắc 09:00. BA giúp đối chiếu quy tắc đổi lịch sau khi đã xếp hàng nhắc; PO hoặc người sở hữu quy trình xác nhận cần hủy, thay hay giữ lời nhắc trước, rồi ghi vào phiếu. Chưa thể kiểm tra B32 vì chưa có ở nơi thử; nhờ đầu mối báo khi dùng được để đối chiếu nhật ký nhắc trên B32 theo quy tắc vừa chốt, chưa kết luận lỗi gửi SMS.
+> BOOK-14/R1, B31: Lịch giả H05 đổi từ 09:00 sang 11:00; nhật ký giả lúc 08:00 ghi “nhắc H05 09:00”. Dòng này chưa chứng minh đã gửi SMS. Nhờ BA đối chiếu quy tắc đổi lịch sau khi lời nhắc đã xếp hàng, để người sở hữu quy trình có thẩm quyền chốt cần hủy, thay hay giữ lời nhắc cũ. PO chỉ chốt nếu được giao quyền. Nhóm ghi quyết định vào phiên bản yêu cầu áp dụng. Chưa thể kiểm tra B32 vì bản này chưa có ở nơi thử; nhờ đầu mối môi trường báo khi dùng được. Khi đã có cả quy tắc lẫn B32, tôi sẽ ghi kết quả mong đợi theo cách xử lý đã chốt, chạy lại ca với dữ liệu giả và đối chiếu nhật ký trên B32.
 
-**Tự chấm:** câu đầu phải tách nhật ký quan sát từ việc hệ thống thực sự gửi SMS; câu hai hỏi quy tắc hủy/thay/giữ và xác định người có quyền chốt; câu ba ghi đúng blocker là thiếu B32, không biến nó thành defect. Nêu được kết quả mong đợi khi có quy tắc và sắp bước kiểm tra lại. Nếu cả hai bản đang hiển thị khác nhau, báo phiên bản đã quan sát thay vì gộp.
+**Tự chấm:**
 
-Dòng nhật ký lúc 08:00 ghi lời nhắc cho 09:00, chưa xác nhận đã gửi SMS. PO chỉ chốt quy tắc khi có thẩm quyền được giao. Kết quả mong đợi về lời nhắc cũ phụ thuộc vào quy tắc sẽ được thống nhất; chỉ đối chiếu nhật ký trên B32 khi đã rõ quy tắc đó và B32 dùng được. Không tự chọn hủy, thay hay giữ khi chưa có quyết định.
+- Đủ mã, phiên bản, bản thử, mốc giờ và dữ liệu; không đánh đồng dòng nhật ký với việc gửi SMS.
+- Hỏi rõ hủy, thay hay giữ lời nhắc; phân biệt BA với người có quyền chốt. Ghi quyết định vào đúng phiên bản yêu cầu.
+- Nêu thiếu B32 là **Blocker** (vướng mắc khiến phần kiểm tra chưa thể chạy), không báo thành lỗi. Hỏi đầu mối môi trường khi nào bản dùng được.
+- Kết quả mong đợi phải theo quy tắc đã chốt, không tự chọn một cách xử lý. Chỉ kiểm tra lại khi B32 dùng được và quy tắc đã rõ. Nếu hai bản hiển thị khác nhau, ghi rõ điều đã thấy trên từng bản, không gộp.
 
 </details>
 
