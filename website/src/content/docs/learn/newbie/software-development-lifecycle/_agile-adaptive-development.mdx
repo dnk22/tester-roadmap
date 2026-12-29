@@ -56,7 +56,7 @@ import InteractiveBlock from "../../../../../features/learning/interactive/Inter
 
 Nhóm làm ứng dụng bán hàng biết khách muốn thấy tổng tiền trước khi đặt. Nhưng nên hiện phí giao ngay trong giỏ hay đợi đến bước thanh toán? Nhóm có thể cho khách thử một phương án nhỏ, quan sát họ tìm thông tin ở đâu rồi dùng phản hồi để quyết định nên đổi gì. Đó là cách vận dụng **Agile** (cách phát triển thích ứng qua phản hồi): thử sớm để còn kịp điều chỉnh khi chưa rõ người dùng cần gì.
 
-[Tuyên ngôn Agile](https://agilemanifesto.org/) đặt vế trước cao hơn khi phải cân nhắc. Những điều ở vế sau vẫn có ích.
+Theo [Tuyên ngôn Agile](https://agilemanifesto.org/), trong mỗi cặp dưới đây, cả hai vế đều có giá trị, nhưng Agile coi trọng vế trước hơn.
 
 <ConceptGrid>
   <ConceptCard
@@ -86,12 +86,12 @@ Theo [các nguyên tắc Agile](https://agilemanifesto.org/principles.html), ph�
 
 Một lần thay đổi có thể trả lời cả hai câu hỏi. Ở đây, “dùng được” nghĩa là khách có thể thực hiện việc đang xét trên bản thử; không có nghĩa phiên bản đã mở cho khách ngoài thực tế.
 
-| Trước đó                                                                                         | Ở bản đang xét                                                                                               |
-| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| **Bản đầu cho khu A.** Khách khu A chưa có cách nào xem phí giao trước khi đặt đơn.              | Lần đầu khách khu A xem được phí giao trước khi đặt đơn, ngay trong giỏ.                                     |
-| **Sửa cách hiển thị cho khu A.** Khách khu A đã xem được phí, nhưng dòng phí nằm dưới nút “Đặt”. | Sau phản hồi, nhóm đưa dòng phí lên trước nút “Đặt” và đổi lời nhắc; không thêm khu vực hay hành động mới.   |
-| **Sửa dòng phí và thêm khu B.** Chỉ khách khu A xem được phí; dòng phí đang khó đọc.             | Dòng phí dễ đọc hơn, đồng thời khách khu B cũng xem được phí theo cùng luồng.                                |
-| **Một việc nội bộ đã xong.** Khách vẫn chưa có cách xem phí giao trong giỏ.                      | Một việc nội bộ được đánh dấu hoàn tất, nhưng khách vẫn chưa xem được phí. Không có mô tả phần đã chỉnh lại. |
+| Trước đó                                                                                             | Ở bản đang xét                                                                                                 |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Bản đầu cho khu A.** Khách khu A chưa có cách nào xem phí giao trước khi đặt đơn.                  | Lần đầu khách khu A xem được phí giao trước khi đặt đơn, ngay trong giỏ.                                       |
+| **Sửa cách hiển thị cho khu A.** Khách khu A đã xem được phí, nhưng dòng phí nằm dưới nút “Đặt đơn”. | Sau phản hồi, nhóm đưa dòng phí lên trước nút “Đặt đơn” và đổi lời nhắc; không thêm khu vực hay hành động mới. |
+| **Sửa dòng phí và thêm khu B.** Chỉ khách khu A xem được phí; dòng phí đang khó đọc.                 | Dòng phí dễ đọc hơn, đồng thời khách khu B cũng xem được phí theo cùng luồng.                                  |
+| **Một việc nội bộ đã xong.** Khách vẫn chưa có cách xem phí giao trong giỏ.                          | Một việc nội bộ được đánh dấu hoàn tất, nhưng khách vẫn chưa xem được phí. Không có mô tả phần đã chỉnh lại.   |
 
 <InteractiveBlock
   locale="vi"
@@ -150,11 +150,11 @@ Một lần thay đổi có thể trả lời cả hai câu hỏi. Ở đây, �
           records: [
             {
               label: "Trước đó",
-              text: "Khách khu A đã xem được phí, nhưng dòng phí nằm dưới nút “Đặt”.",
+              text: "Khách khu A đã xem được phí, nhưng dòng phí nằm dưới nút “Đặt đơn”.",
             },
             {
               label: "Ở bản đang xét",
-              text: "Sau phản hồi, nhóm đưa dòng phí lên trước nút “Đặt” và đổi lời nhắc; không thêm khu vực hay hành động mới.",
+              text: "Sau phản hồi, nhóm đưa dòng phí lên trước nút “Đặt đơn” và đổi lời nhắc; không thêm khu vực hay hành động mới.",
             },
           ],
           options: [
@@ -271,10 +271,10 @@ Một lần thay đổi có thể trả lời cả hai câu hỏi. Ở đây, �
   }}
 />
 
-Để in bản chỉ có câu hỏi sau khi đã trả lời trên màn hình, chọn **Đặt lại** trước. Mở **Bản làm trên giấy**; nếu muốn in kèm lời giải, mở thêm **Đối chiếu bốn tình huống**. Sau cùng, cuộn lên đầu trang rồi in khổ A4.
-
 <details>
 <summary>Bản làm trên giấy</summary>
+
+_Bản in:_ Để chỉ in câu hỏi, giữ **Đối chiếu bốn tình huống** đóng. Nếu đã xác nhận đáp án ở phần tương tác, bấm **Đặt lại**; nếu đang đọc bản tĩnh, đóng các mục **Tự đối chiếu bước** đã mở. Muốn in kèm lời giải, mở mục **Đối chiếu bốn tình huống**. Cuộn lên đầu trang rồi in.
 
 Dùng bốn tình huống trong bảng ở trên, từ “Bản đầu cho khu A” đến “Một việc nội bộ đã xong”. Từ hai mốc ở mỗi dòng, bạn nhận ra cách phát triển nào?
 
@@ -303,7 +303,7 @@ Vị trí dòng phí là một chuyện. Việc khách hiểu con số là phí 
 3. **Điều chỉnh.** Nhóm quyết định hiển thị “Chọn khu vực để xem phí” thay cho số 0 khi chưa chọn, rồi ghi rõ phiên bản bắt đầu áp dụng quy tắc.
 4. **Kiểm tra lại.** Trên bản áp dụng quy tắc mới, tester thử cả hai điều kiện: chưa chọn thì thấy lời nhắc; chọn A thì vẫn thấy đúng phí.
 
-Những gì khách và tester thấy sau lần đổi lại là đầu vào cho vòng phản hồi sau. Hai lần thử trên cho biết hành vi nào đã được kiểm tra, không bảo đảm cả tính năng không còn lỗi. Trong ví dụ này, nhóm quyết định lời nhắc **sau** phản hồi. Ở ví dụ G07 trong bài Vòng đời phát triển phần mềm, nhóm đã thống nhất phải hiện lời nhắc **trước** lúc thử.
+Kết quả kiểm tra lại giúp nhóm quyết định có cần điều chỉnh thêm không. Lần thử này cho biết điều gì xảy ra khi chưa chọn khu vực và khi chọn A, chưa đủ để kết luận cả tính năng đã hết lỗi.
 
 Khi yêu cầu đã thống nhất, ít thay đổi và sửa muộn tốn kém, các mốc tuần tự giúp nhóm biết cần chốt gì trước khi đi tiếp. Khi chưa rõ khách cần thấy phí ở đâu và có thể cho khách dùng thử với chi phí thấp, vòng phản hồi ngắn giúp nhóm kiểm tra giả định sớm. Cả hai cách vẫn cần kế hoạch, bằng chứng về hành vi và phải tính đến ràng buộc như thời điểm bàn giao hay việc tích hợp với dịch vụ ngoài.
 
@@ -312,7 +312,7 @@ Agile là một cách tiếp cận. **Scrum** (khung làm việc để phát tri
 <LearningBlock kind="takeaways" locale="vi">
 
 - Phản hồi sớm có giá trị nhất khi nó giúp nhóm kiểm tra điều chưa chắc và quyết định nên đổi gì.
-- Iterative nhìn vào phần được cải tiến; incremental nhìn vào khả năng dùng được mới. Một thay đổi có thể có cả hai.
+- Iterative nhìn vào phần được cải tiến; Incremental nhìn vào khả năng dùng được mới. Một thay đổi có thể có cả hai.
 - Muốn biết cách điều chỉnh có hiệu quả, cần thử lại trên đúng phiên bản và theo đúng điều kiện của quy tắc mới.
 
 </LearningBlock>

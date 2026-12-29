@@ -47,7 +47,7 @@ import InteractiveBlock from "../../../../../features/learning/interactive/Inter
 
 ## Một nhu cầu chưa phải là một yêu cầu hoàn chỉnh
 
-Khách muốn biết phí giao hàng trước khi đặt đơn. Đó là nhu cầu. Muốn thiết kế và kiểm tra màn hình, nhóm phải nói rõ khách sẽ thấy gì khi đã chọn khu vực và khi chưa chọn. Yêu cầu thống nhất hành vi cần có; thiết kế mới quyết định hệ thống sẽ làm bằng cách nào.
+Khách muốn biết phí giao hàng trước khi bấm **Đặt đơn**. Đó là nhu cầu. Muốn thiết kế và kiểm tra màn hình, nhóm phải nói rõ khách sẽ thấy gì khi đã chọn khu vực và khi chưa chọn. Yêu cầu thống nhất hành vi cần có; thiết kế mới quyết định hệ thống sẽ làm bằng cách nào.
 
 **SDLC** (vòng đời phát triển phần mềm) bao quát công việc từ khi có nhu cầu đến lúc phần mềm được xây dựng, đưa vào sử dụng và duy trì. Mô hình SDLC mô tả cách các hoạt động liên hệ với nhau, không phải lịch làm việc cụ thể của một nhóm.
 
@@ -55,7 +55,7 @@ Khách muốn biết phí giao hàng trước khi đặt đơn. Đó là nhu c�
 
 ## Mỗi hoạt động tạo ra kết quả gì?
 
-Một kết quả có thể được dùng để làm tiếp việc khác. Chẳng hạn, nhóm có thể đi theo một lượt như dưới đây. Mũi tên nối những công việc có dùng kết quả của nhau, chứ không biểu thị mốc thời gian.
+Khi đọc sơ đồ, hãy nhìn xem kết quả ở mỗi ô giúp nhóm làm tiếp việc gì. Mũi tên nối các hoạt động có dùng kết quả của nhau, không ấn định mốc thời gian.
 
 <Figure caption="Một lượt từ hành vi đã thống nhất đến phản hồi khi sử dụng.">
   <div class="lc-flow" role="img" aria-label="Làm rõ yêu cầu để thống nhất hành vi. Nhóm dùng yêu cầu để thiết kế, rồi dùng thiết kế để phát triển bản chạy.">
@@ -103,14 +103,11 @@ Các việc có thể gối nhau, lặp lại hoặc diễn ra theo thứ tự k
 
 ### Từ ý tưởng đến bản chạy và những thay đổi tiếp theo
 
-Với ví dụ cửa hàng, mỗi hoạt động để lại một kết quả cụ thể:
+- **Yêu cầu:** Khi khách chọn khu A, giỏ hàng hiện **25.000 ₫** trước nút **Đặt đơn**. Nếu khách chưa chọn khu vực, giỏ hiện **“Chọn khu vực để xem phí”**, không hiện 0 ₫.
+- **Thiết kế:** Nhóm đặt dòng phí trước nút **Đặt đơn** và để giỏ hàng lấy số tiền từ dịch vụ tính phí.
+- **Kết quả thử:** Nhóm làm bản giả lập **G07** để thử phần thay đổi. Khi để giỏ chưa chọn khu vực, người kiểm thử thấy **0 ₫** thay vì lời nhắc đã thống nhất.
 
-- **Từ nhu cầu đến yêu cầu:** nếu khách chọn khu A, giỏ hàng hiện **25.000 ₫** trước nút **Đặt đơn**. Khi chưa chọn khu vực, giỏ hiện **“Chọn khu vực để xem phí”**, không hiện 0 ₫.
-- **Từ yêu cầu đến thiết kế:** nhóm đặt dòng phí trước nút Đặt đơn và chọn cách để giỏ hàng lấy phí từ dịch vụ tính phí.
-- **Từ thiết kế đến bản chạy:** nhóm phát triển bản giả lập **G07** để có thể thử phần thay đổi.
-- **Từ bản chạy đến kết quả thử:** trên G07, người kiểm thử để giỏ chưa chọn khu vực. Thay vì lời nhắc đã thống nhất, màn hình hiện **0 ₫**.
-- **Từ bản được chọn đến môi trường đích:** triển khai đưa bản phần mềm tới một nơi xác định, chẳng hạn môi trường thử. Việc đó chưa cho biết khách đã dùng được tính năng.
-- **Từ vận hành đến lần xem xét tiếp theo:** thông tin khu C chưa được phục vụ là một đầu vào để nhóm cân nhắc; nó không cho biết G07 đã được mở cho khách.
+Đưa một bản lên môi trường đích, chẳng hạn môi trường thử, chưa có nghĩa là khách đã dùng được tính năng. Phản hồi từ vận hành rằng khu C chưa được phục vụ là thông tin để nhóm cân nhắc cho lần sau; nó không cho biết G07 đã được mở cho khách.
 
 ## Vì sao kiểm thử có thể bắt đầu trước khi có bản chạy?
 
@@ -119,7 +116,7 @@ Người kiểm thử có thể giúp nhóm làm rõ kỳ vọng từ khi đọc
 <ConceptGrid>
   <ConceptCard title="Trước khi có bản chạy" variant="compact" example="Dữ liệu chuẩn bị: giỏ chưa chọn khu vực; giỏ đã chọn A (chưa chạy thử).">
 
-Nếu chưa biết khu vực, liệu khách có hiểu nhầm 0 ₫ là miễn phí? Người kiểm thử có thể nêu câu hỏi này khi đọc yêu cầu, rồi xem trên bản mẫu liệu khách có nhìn thấy dòng phí trước khi bấm Đặt đơn.
+Nếu chưa biết khu vực, liệu khách có hiểu nhầm 0 ₫ là miễn phí? Người kiểm thử có thể nêu câu hỏi này khi đọc yêu cầu, rồi xem trên bản mẫu liệu khách có thấy dòng phí trước khi bấm **Đặt đơn**.
 
   </ConceptCard>
   <ConceptCard title="Khi đã có G07" variant="compact" example="Điều đã quan sát: G07, giỏ chưa chọn khu vực, màn hình hiện 0 ₫.">
@@ -168,25 +165,25 @@ Cùng liên quan đến phí giao hàng, nhưng không phải ghi nhận nào c�
               id: "g07-deviation",
               label: "Lệch yêu cầu của bản đang xét",
               feedback:
-                "Yêu cầu của G07 nêu rõ lời nhắc khi chưa chọn khu vực, nhưng ứng dụng lại hiện 0 ₫ trong đúng điều kiện ấy. Đây là sai lệch cần ghi lại; chưa đủ thông tin để biết nguyên nhân.",
+                "G07 hiện 0 ₫ khi chưa chọn khu vực, trái với yêu cầu hiện lời nhắc. Cần ghi lại sai lệch này; nguyên nhân chưa rõ.",
             },
             {
               id: "g07-proposed-change",
               label: "Đề xuất đổi yêu cầu",
               feedback:
-                "Ghi nhận chỉ mô tả yêu cầu của G07 và điều quan sát được khi thử bản đó; không có đề xuất sửa yêu cầu. Cần đối chiếu kết quả với quy tắc đang áp dụng.",
+                "Ghi nhận đối chiếu kết quả thử với quy tắc đang áp dụng cho G07, không đề nghị đổi yêu cầu.",
             },
             {
               id: "g07-outside-scope",
               label: "Phản hồi ngoài phạm vi đã chốt",
               feedback:
-                "Yêu cầu của G07 đã quy định hành vi khi chưa chọn khu vực. Đây là điều kiện thuộc phạm vi đã chốt, không phải nhu cầu ngoài phạm vi.",
+                "Yêu cầu G07 đã quy định hành vi khi chưa chọn khu vực, nên tình huống này nằm trong phạm vi.",
             },
             {
               id: "g07-insufficient",
               label: "Chưa đủ dữ kiện để phân loại",
               feedback:
-                "Bạn đã biết bản chạy, điều kiện thử, kết quả mong đợi và kết quả thực tế nên đủ căn cứ nhận ra sai lệch. Riêng ảnh 0 ₫ không kèm các dữ kiện ấy sẽ chưa đủ; nguyên nhân vẫn chưa biết.",
+                "Đã biết bản chạy, điều kiện thử, kết quả mong đợi và thực tế nên đủ để nhận ra sai lệch. Riêng ảnh 0 ₫ thì chưa đủ; nguyên nhân vẫn chưa rõ.",
             },
           ],
         },
@@ -211,25 +208,25 @@ Cùng liên quan đến phí giao hàng, nhưng không phải ghi nhận nào c�
               id: "future-outside-scope",
               label: "Phản hồi ngoài phạm vi đã chốt",
               feedback:
-                "Đề nghị này thay đổi cách chọn khu vực đã có; khác với phản hồi về một khu vực không thuộc phạm vi giao hàng ban đầu.",
+                "Đề nghị chỉnh cách chọn khu vực đã có, không phải phản hồi về một khu vực ngoài phạm vi giao hàng ban đầu.",
             },
             {
               id: "future-deviation",
               label: "Lệch yêu cầu của bản đang xét",
               feedback:
-                "Không thể dùng đề nghị dành cho bản tiếp theo để kết luận G07 sai. Yêu cầu có hiệu lực trên G07 vẫn là lời nhắc khi khách chưa chọn khu vực.",
+                "G07 vẫn phải hiện lời nhắc khi khách chưa chọn khu vực. Đề nghị cho bản sau không chứng minh G07 làm sai.",
             },
             {
               id: "future-proposed-change",
               label: "Đề xuất đổi yêu cầu",
               feedback:
-                "Mặc định chọn A là đề xuất đổi cách ứng dụng chọn khu vực. Chỉ khi quy tắc mới được thống nhất và có hiệu lực thì nhóm mới dùng nó để đánh giá bản tương ứng. Bằng chứng cũ của G07 vẫn giữ nguyên.",
+                "Mặc định chọn A là đề xuất đổi quy tắc; chỉ dùng quy tắc mới để đánh giá bản tương ứng khi đã thống nhất và có hiệu lực. Bằng chứng đã ghi của G07 vẫn giữ nguyên.",
             },
             {
               id: "future-insufficient",
               label: "Chưa đủ dữ kiện để phân loại",
               feedback:
-                "Ghi nhận nói rõ đây là đề nghị cho bản tiếp theo, đủ để phân biệt nó với yêu cầu đang áp dụng. Chưa có dữ kiện để đánh giá bản tương lai có đáp ứng đề nghị đó hay không.",
+                "Đủ dữ kiện để nhận ra đây là đề nghị cho bản sau, không phải yêu cầu hiện hành. Chưa biết bản sau có đáp ứng đề nghị đó không.",
             },
           ],
         },
@@ -257,25 +254,25 @@ Cùng liên quan đến phí giao hàng, nhưng không phải ghi nhận nào c�
               id: "area-c-proposed-change",
               label: "Đề xuất đổi yêu cầu",
               feedback:
-                "Phản hồi có thể khiến nhóm đề xuất mở rộng phạm vi, nhưng ghi nhận chưa nói nhóm đã xác định một yêu cầu mới. Hãy giữ đúng nội dung ghi nhận, chưa coi đó là yêu cầu đã thay đổi.",
+                "Phản hồi có thể gợi ý mở rộng phạm vi, nhưng ghi nhận chưa cho thấy nhóm đã xác định một yêu cầu mới.",
             },
             {
               id: "area-c-deviation",
               label: "Lệch yêu cầu của bản đang xét",
               feedback:
-                "Yêu cầu ban đầu chưa bao gồm khu C. Chỉ từ việc khu C chưa được phục vụ, bạn không thể kết luận bản cũ có lỗi.",
+                "Khu C không nằm trong yêu cầu ban đầu. Việc chưa phục vụ khu C không chứng minh bản cũ có lỗi.",
             },
             {
               id: "area-c-insufficient",
               label: "Chưa đủ dữ kiện để phân loại",
               feedback:
-                "Phản hồi và phạm vi đã chốt đủ để xác định khu C nằm ngoài yêu cầu ban đầu. Chúng chưa cho biết lý do chưa phục vụ khu C hoặc nhóm có quyết định mở rộng hay không.",
+                "Phản hồi và phạm vi đã chốt đủ để biết khu C nằm ngoài yêu cầu ban đầu. Chưa biết lý do chưa phục vụ hoặc nhóm có quyết định mở rộng không.",
             },
             {
               id: "area-c-outside-scope",
               label: "Phản hồi ngoài phạm vi đã chốt",
               feedback:
-                "Đây là phản hồi về tình trạng phục vụ ở một khu vực ngoài phạm vi đã thống nhất. Nhóm có thể dùng thông tin đó để xem xét thay đổi cho lần tiếp theo; nó không tự trở thành bằng chứng lỗi của bản cũ hay một yêu cầu mới đã được chốt.",
+                "Khu C nằm ngoài phạm vi đã chốt. Nhóm có thể dùng phản hồi này để cân nhắc mở rộng, nhưng phản hồi chưa chứng minh bản cũ có lỗi hay xác nhận một yêu cầu mới đã chốt.",
             },
           ],
         },
@@ -284,12 +281,12 @@ Cùng liên quan đến phí giao hàng, nhưng không phải ghi nhận nào c�
   }}
 />
 
-Để chỉ in câu hỏi, nếu đã trả lời ở trên, hãy bấm **Đặt lại** trước. Mở **Bản làm trên giấy** để xem cả ba tình huống; chỉ mở **Đối chiếu ba câu** nếu muốn in kèm lời giải. Cuối cùng, cuộn lên đầu trang rồi dùng lệnh in của trình duyệt.
-
 <details>
 <summary>Bản làm trên giấy</summary>
 
 Chọn một phương án cho mỗi tình huống trước khi xem phần đối chiếu.
+
+_Bản in:_ Nếu đã xác nhận đáp án ở bài tương tác, bấm **Đặt lại** trước khi chỉ in câu hỏi. Với bản tĩnh, đóng các mục **Tự đối chiếu bước** đang mở nếu chỉ in câu hỏi. Giữ **Đối chiếu ba câu** đóng, hoặc mở để in kèm lời giải. Cuộn lên đầu trang rồi in.
 
 1. Bạn có một ghi nhận kiểm thử trên bản chạy giả lập G07.
 
@@ -334,24 +331,24 @@ Chọn một phương án cho mỗi tình huống trước khi xem phần đối
 
 1. **Phương án phù hợp: A. Lệch yêu cầu của bản đang xét.**
 
-   - **A. Lệch yêu cầu của bản đang xét:** Yêu cầu của G07 nêu rõ lời nhắc khi chưa chọn khu vực, nhưng ứng dụng lại hiện 0 ₫ trong đúng điều kiện ấy. Đây là sai lệch cần ghi lại; chưa đủ thông tin để biết nguyên nhân.
-   - **B. Đề xuất đổi yêu cầu:** Ghi nhận chỉ mô tả yêu cầu của G07 và điều quan sát được khi thử bản đó; không có đề xuất sửa yêu cầu. Cần đối chiếu kết quả với quy tắc đang áp dụng.
-   - **C. Phản hồi ngoài phạm vi đã chốt:** Yêu cầu của G07 đã quy định hành vi khi chưa chọn khu vực. Đây là điều kiện thuộc phạm vi đã chốt, không phải nhu cầu ngoài phạm vi.
-   - **D. Chưa đủ dữ kiện để phân loại:** Bạn đã biết bản chạy, điều kiện thử, kết quả mong đợi và kết quả thực tế nên đủ căn cứ nhận ra sai lệch. Riêng ảnh 0 ₫ không kèm các dữ kiện ấy sẽ chưa đủ; nguyên nhân vẫn chưa biết.
+   - **A. Lệch yêu cầu của bản đang xét:** G07 hiện 0 ₫ khi chưa chọn khu vực, trái với yêu cầu hiện lời nhắc. Cần ghi lại sai lệch này; nguyên nhân chưa rõ.
+   - **B. Đề xuất đổi yêu cầu:** Ghi nhận đối chiếu kết quả thử với quy tắc đang áp dụng cho G07, không đề nghị đổi yêu cầu.
+   - **C. Phản hồi ngoài phạm vi đã chốt:** Yêu cầu G07 đã quy định hành vi khi chưa chọn khu vực, nên tình huống này nằm trong phạm vi.
+   - **D. Chưa đủ dữ kiện để phân loại:** Đã biết bản chạy, điều kiện thử, kết quả mong đợi và thực tế nên đủ để nhận ra sai lệch. Riêng ảnh 0 ₫ thì chưa đủ; nguyên nhân vẫn chưa rõ.
 
 2. **Phương án phù hợp: C. Đề xuất đổi yêu cầu.**
 
-   - **A. Phản hồi ngoài phạm vi đã chốt:** Đề nghị này thay đổi cách chọn khu vực đã có; khác với phản hồi về một khu vực không thuộc phạm vi giao hàng ban đầu.
-   - **B. Lệch yêu cầu của bản đang xét:** Không thể dùng đề nghị dành cho bản tiếp theo để kết luận G07 sai. Yêu cầu có hiệu lực trên G07 vẫn là lời nhắc khi khách chưa chọn khu vực.
-   - **C. Đề xuất đổi yêu cầu:** Mặc định chọn A là đề xuất đổi cách ứng dụng chọn khu vực. Chỉ khi quy tắc mới được thống nhất và có hiệu lực thì nhóm mới dùng nó để đánh giá bản tương ứng. Bằng chứng cũ của G07 vẫn giữ nguyên.
-   - **D. Chưa đủ dữ kiện để phân loại:** Ghi nhận nói rõ đây là đề nghị cho bản tiếp theo, đủ để phân biệt nó với yêu cầu đang áp dụng. Chưa có dữ kiện để đánh giá bản tương lai có đáp ứng đề nghị đó hay không.
+   - **A. Phản hồi ngoài phạm vi đã chốt:** Đề nghị chỉnh cách chọn khu vực đã có, không phải phản hồi về một khu vực ngoài phạm vi giao hàng ban đầu.
+   - **B. Lệch yêu cầu của bản đang xét:** G07 vẫn phải hiện lời nhắc khi khách chưa chọn khu vực. Đề nghị cho bản sau không chứng minh G07 làm sai.
+   - **C. Đề xuất đổi yêu cầu:** Mặc định chọn A là đề xuất đổi quy tắc; chỉ dùng quy tắc mới để đánh giá bản tương ứng khi đã thống nhất và có hiệu lực. Bằng chứng đã ghi của G07 vẫn giữ nguyên.
+   - **D. Chưa đủ dữ kiện để phân loại:** Đủ dữ kiện để nhận ra đây là đề nghị cho bản sau, không phải yêu cầu hiện hành. Chưa biết bản sau có đáp ứng đề nghị đó không.
 
 3. **Phương án phù hợp: D. Phản hồi ngoài phạm vi đã chốt.**
 
-   - **A. Đề xuất đổi yêu cầu:** Phản hồi có thể khiến nhóm đề xuất mở rộng phạm vi, nhưng ghi nhận chưa nói nhóm đã xác định một yêu cầu mới. Hãy giữ đúng nội dung ghi nhận, chưa coi đó là yêu cầu đã thay đổi.
-   - **B. Lệch yêu cầu của bản đang xét:** Yêu cầu ban đầu chưa bao gồm khu C. Chỉ từ việc khu C chưa được phục vụ, bạn không thể kết luận bản cũ có lỗi.
-   - **C. Chưa đủ dữ kiện để phân loại:** Phản hồi và phạm vi đã chốt đủ để xác định khu C nằm ngoài yêu cầu ban đầu. Chúng chưa cho biết lý do chưa phục vụ khu C hoặc nhóm có quyết định mở rộng hay không.
-   - **D. Phản hồi ngoài phạm vi đã chốt:** Đây là phản hồi về tình trạng phục vụ ở một khu vực ngoài phạm vi đã thống nhất. Nhóm có thể dùng thông tin đó để xem xét thay đổi cho lần tiếp theo; nó không tự trở thành bằng chứng lỗi của bản cũ hay một yêu cầu mới đã được chốt.
+   - **A. Đề xuất đổi yêu cầu:** Phản hồi có thể gợi ý mở rộng phạm vi, nhưng ghi nhận chưa cho thấy nhóm đã xác định một yêu cầu mới.
+   - **B. Lệch yêu cầu của bản đang xét:** Khu C không nằm trong yêu cầu ban đầu. Việc chưa phục vụ khu C không chứng minh bản cũ có lỗi.
+   - **C. Chưa đủ dữ kiện để phân loại:** Phản hồi và phạm vi đã chốt đủ để biết khu C nằm ngoài yêu cầu ban đầu. Chưa biết lý do chưa phục vụ hoặc nhóm có quyết định mở rộng không.
+   - **D. Phản hồi ngoài phạm vi đã chốt:** Khu C nằm ngoài phạm vi đã chốt. Nhóm có thể dùng phản hồi này để cân nhắc mở rộng, nhưng phản hồi chưa chứng minh bản cũ có lỗi hay xác nhận một yêu cầu mới đã chốt.
 
 </details>
 </details>

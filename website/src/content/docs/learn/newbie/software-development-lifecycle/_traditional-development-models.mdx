@@ -59,7 +59,7 @@ Nhóm làm báo cáo tháng cần thống nhất định dạng và thời đi�
 
 Khi yêu cầu tương đối ổn định, mốc bàn giao giúp người nhận biết bản nào của yêu cầu hay thiết kế đang được dùng. Ví dụ, nếu thời điểm chốt kỳ thay đổi sau khi nhóm đã có bản chạy, cả phần thiết kế, chương trình và tiêu chí kiểm tra có thể phải xem lại.
 
-Bài viết của Royce minh họa rủi ro khi nhóm phát hiện vấn đề quan trọng quá muộn và cách bổ sung phản hồi. Làm việc theo mốc không có nghĩa là cấm quay lại. Đọc yêu cầu sớm vẫn giúp nhóm phát hiện giả định cần làm rõ trước khi viết chương trình.
+Winston W. Royce viết về cách phát triển các hệ thống phần mềm lớn. Ông nêu rủi ro khi nhóm phát hiện vấn đề quan trọng quá muộn và minh họa cách dùng phản hồi để quay lại phần cần sửa. Làm việc theo mốc không có nghĩa là cấm quay lại. Đọc yêu cầu sớm vẫn giúp nhóm nhận ra giả định cần làm rõ trước khi viết chương trình.
 
 <span id="đọc-hai-nhánh-của-v-model" aria-hidden="true" />
 
@@ -90,9 +90,11 @@ Giả sử nhóm bổ sung một cách xuất báo cáo. Điều được phép 
 - **R1:** báo cáo chỉ xuất dữ liệu của chi nhánh đã chọn, chẳng hạn Bắc.
 - **R2:** giữ lựa chọn từng chi nhánh và thêm tùy chọn xuất dữ liệu của tất cả chi nhánh **mà người dùng có quyền xem**. R2 chỉ là căn cứ kiểm tra cho bản mà yêu cầu này đã có hiệu lực.
 
-Thay đổi chạm tới lựa chọn trên màn hình, dữ liệu báo cáo và phạm vi người dùng được xem. Khi cần xác định bản thiết kế nào được dùng tiếp, hãy nhìn vào các mốc bàn giao. Khi cần chọn bằng chứng để kiểm tra một thay đổi, hãy nhìn vào điều mà từng yêu cầu hay thiết kế đòi hỏi. Nhóm có thể dùng cả hai cách nhìn, nhưng chất lượng của bản chạy vẫn cần được kiểm tra bằng kết quả thực tế.
+Thay đổi chạm tới lựa chọn trên màn hình, dữ liệu báo cáo và phạm vi người dùng được xem. Khi cần xác định bản thiết kế nào được dùng tiếp, hãy nhìn vào các mốc bàn giao. Khi cần chọn bằng chứng để kiểm tra một thay đổi, hãy nhìn vào điều mà từng yêu cầu hay thiết kế đòi hỏi. Nhóm có thể dùng cả hai cách nhìn để chuẩn bị, rồi kiểm tra thực tế trên bản chạy.
 
-Bạn có một kết quả đã ghi ở R1 khi chọn Bắc. Khi R2 có hiệu lực, cần kiểm tra gì cho tùy chọn mới, kiểm tra lại gì với lựa chọn cũ, và ghi kết quả R1 thế nào?
+Bạn đã ghi kết quả khi chọn Bắc trên bản áp dụng R1. Khi R2 có hiệu lực, bạn sẽ kiểm tra gì với tùy chọn mới, thử lại gì với lựa chọn cũ và lưu kết quả R1 thế nào?
+
+_Bản in:_ Giữ **Đối chiếu cách chọn bằng chứng** đóng để chỉ in câu hỏi; mở mục này để in kèm lời giải. Cuộn lên đầu trang rồi in.
 
 <details>
 <summary>Đối chiếu cách chọn bằng chứng</summary>
@@ -107,6 +109,6 @@ Bạn có một kết quả đã ghi ở R1 khi chọn Bắc. Khi R2 có hiệu 
 
 - Waterfall làm rõ kết quả bàn giao giữa các chặng. Phản hồi có thể khiến nhóm quay lại sửa phần bị ảnh hưởng.
 - V-model cho thấy mỗi yêu cầu hay quyết định thiết kế cần loại bằng chứng nào. Lên kế hoạch sớm không có nghĩa là đã chạy kiểm thử.
-- Khi yêu cầu thay đổi, bản cũ vẫn được hiểu theo quy tắc lúc nó được thử. Kết quả của bản mới cần được quan sát trên bản mới.
+- Khi yêu cầu thay đổi, bản cũ vẫn được hiểu theo quy tắc lúc nó được thử. Muốn biết bản mới có làm đúng không, hãy thử trên chính bản đó.
 
 </LearningBlock>

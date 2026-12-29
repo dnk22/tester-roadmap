@@ -47,7 +47,7 @@ import ConceptCard from "../../../../../features/learning/content/ConceptCard.as
 
 Nhóm làm cửa hàng muốn khách biết phí giao trước khi đặt đơn. Sản phẩm còn nhiều việc, nhưng trong đợt này nhóm tập trung vào khu A. **Scrum** (khung làm việc để phát triển sản phẩm phức tạp) giúp nhóm đặt một mục tiêu ngắn hạn, kiểm tra kết quả và điều chỉnh khi học được điều mới. **Sprint** (khoảng làm việc có độ dài cố định) kéo dài tối đa một tháng và bao gồm cả việc lập kế hoạch, kiểm tra kết quả và cải tiến cách làm.
 
-Theo [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html), mỗi hiện vật làm rõ công việc, kế hoạch hoặc kết quả. Cam kết đi kèm cho biết nhóm dựa vào đâu để đọc tiến độ hoặc chất lượng.
+Theo [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html), Scrum có ba **Artifacts** (những phần giúp cả nhóm nhìn rõ công việc và kết quả): danh sách việc của sản phẩm, kế hoạch Sprint và phần kết quả đã tích hợp, có thể sử dụng được. Mỗi Artifact có một cam kết để cả nhóm biết dựa vào đâu khi xem tiến độ hoặc chất lượng.
 
 <ConceptGrid>
   <ConceptCard
@@ -77,14 +77,14 @@ Cam kết: **Sprint Goal** (mục tiêu của Sprint). Ở Sprint này, mục ti
     example="Kết quả: chức năng xem phí khu A hoạt động trên bản tích hợp cùng luồng giỏ đang có."
   >
 
-Cam kết: **Definition of Done** (DoD, chuẩn chất lượng chung mà mỗi Increment phải đáp ứng). Nhìn vào DoD để biết kết quả tích hợp đã đạt chất lượng cần thiết chưa.
+Cam kết: **Definition of Done** (DoD, chuẩn chất lượng chung mà mỗi Increment phải đáp ứng). Đối chiếu kết quả trên bản tích hợp với chuẩn này để biết phần vừa làm đã đạt chất lượng cần thiết chưa.
 
   </ConceptCard>
 </ConceptGrid>
 
-Cùng một tính năng, nhóm cần phân biệt hai thứ khi kiểm tra:
+Khi kiểm tra tính năng xem phí, nhóm cần phân biệt hành vi của yêu cầu với chất lượng của bản tích hợp:
 
-- **Hành vi của mục việc.** **Acceptance Criteria** (điều kiện để chấp nhận một yêu cầu cụ thể) ở đây là: chọn khu A thì thấy đúng 25.000 ₫ trước khi đặt; chưa chọn khu vực thì thấy lời nhắc “Chọn khu vực để xem phí”.
+- **Hành vi của một yêu cầu.** **Acceptance Criteria** (điều kiện để chấp nhận một yêu cầu cụ thể) ở đây là: chọn khu A thì thấy đúng 25.000 ₫ trước khi đặt; chưa chọn khu vực thì thấy lời nhắc “Chọn khu vực để xem phí”.
 - **Chất lượng của bản tích hợp.** DoD của sản phẩm trong ví dụ đòi hỏi nhóm kiểm chứng các yêu cầu liên quan, đạt các kiểm tra hồi quy (kiểm tra lại hành vi cũ có thể bị ảnh hưởng, ví dụ luồng giỏ cũ vẫn chạy) và xác nhận bản tích hợp đạt chuẩn chất lượng đã thống nhất. Một ảnh cho thấy đúng 25.000 ₫ giúp xác nhận một hành vi, chưa thay thế các kiểm tra còn lại.
 
 **Product Owner** (PO, người phụ trách giá trị sản phẩm) chịu trách nhiệm tối đa hóa giá trị mà nhóm tạo ra cho sản phẩm và quản lý Product Backlog hiệu quả, trong đó có việc sắp thứ tự ưu tiên. **Developers** (những người góp phần tạo Increment) lập và điều chỉnh kế hoạch để có kết quả dùng được. Tester có thể thuộc nhóm này, chẳng hạn góp phần bằng cách làm rõ yêu cầu và kiểm tra bản tích hợp. **Scrum Master** (người giúp nhóm áp dụng Scrum hiệu quả) không phải người giao việc hằng ngày.
@@ -98,13 +98,13 @@ Các sự kiện giúp nhóm xem lại những việc khác nhau trong cùng m�
 3. **Gần cuối: Sprint Review.** Scrum Team (nhóm Scrum) cùng các bên liên quan xem kết quả, nhìn lại thay đổi trong bối cảnh và bàn điều cần thích ứng tiếp.
 4. **Khi kết thúc: Sprint Retrospective.** Scrum Team xem cách mình phối hợp và làm việc để chọn điều chỉnh giúp tăng chất lượng và hiệu quả.
 
-Nếu chính sách sản phẩm cho phép, nhóm có thể phát hành một Increment đạt DoD trước Sprint Review; Review không phải cửa bắt buộc đi qua. Ngược lại, trình diễn được một màn hình chưa đạt DoD không biến phần việc đó thành Increment.
+Nếu chính sách sản phẩm cho phép, nhóm có thể phát hành một Increment đạt DoD mà không cần đợi Sprint Review. Ngược lại, trình diễn được một màn hình chưa đạt DoD không biến phần việc đó thành Increment.
 
 ## Kanban: tối ưu dòng việc chứ không chỉ vẽ cột
 
 **Kanban** (phương pháp quản lý và cải thiện luồng công việc) giúp nhóm nhìn thấy việc đang ở đâu, xử lý việc đang dở và điều chỉnh cách vận hành luồng. Theo [The Kanban Guide, tháng 5/2025](https://kanbanguides.org/the-kanban-guide/2025.5/), muốn quản lý luồng, nhóm cần thống nhất điểm bắt đầu, điểm kết thúc và chính sách làm việc; bảng không bắt buộc có một bộ cột hay một cột chuyển giao riêng cho tester.
 
-**WIP** (work in progress, việc đã bắt đầu nhưng chưa hoàn tất) được đếm theo các điểm đó. Việc bị chặn vẫn đang dở nếu chưa qua điểm kết thúc. Khi luồng còn chỗ, nhóm có thể nhận thêm việc theo chính sách; khi chạm giới hạn, nhóm xem việc nào có thể gỡ chặn hoặc hoàn tất trước.
+Khi đếm **Work in Progress** (WIP, việc đã bắt đầu nhưng chưa hoàn tất), nhóm dựa vào hai điểm đó. Việc bị chặn vẫn được tính nếu chưa qua điểm kết thúc. Khi luồng còn chỗ, nhóm có thể nhận thêm việc theo chính sách; khi chạm giới hạn, nhóm xem việc nào có thể gỡ chặn hoặc hoàn tất trước.
 
 ### Bảng công việc lúc 10:00
 
@@ -151,6 +151,8 @@ Dựa vào bảng lúc 10:00 và mục tiêu để khách khu A biết phí trư
 2. Trước khi nhận P13, nhóm nên làm gì?
 3. Bạn cần thấy kết quả gì mới có căn cứ nói nhóm đạt mục tiêu Sprint?
 
+_Bản in:_ Giữ **Đối chiếu ba dòng bạn vừa viết** đóng để chỉ in câu hỏi; mở mục này để in kèm lời giải. Cuộn lên đầu trang rồi in.
+
 <details>
 <summary>Đối chiếu ba dòng bạn vừa viết</summary>
 
@@ -160,14 +162,12 @@ Dựa vào bảng lúc 10:00 và mục tiêu để khách khu A biết phí trư
 
 </details>
 
-Nếu muốn in kèm lời giải, mở **Đối chiếu ba dòng bạn vừa viết**. Sau khi để phần lời giải ở trạng thái bạn muốn, cuộn lên đầu trang rồi in khổ A4.
-
 Scrum và Kanban có thể dùng cùng nhau: nhóm giữ mục tiêu và nhịp Sprint, đồng thời dùng giới hạn WIP để quản lý việc đang dở.
 
 <LearningBlock kind="takeaways" locale="vi">
 
 - Mục tiêu Sprint nói nhóm muốn đạt điều gì; DoD cho biết kết quả tích hợp cần đạt chất lượng nào.
 - Sprint Review nhìn vào kết quả với các bên liên quan; Sprint Retrospective nhìn vào cách làm để cải thiện.
-- Kanban dùng điểm bắt đầu và kết thúc để biết luồng còn sức chứa hay không. Trạng thái trên bảng không thay cho kết quả kiểm tra trên bản chạy.
+- Trong Kanban, việc bị chặn vẫn chiếm chỗ nếu đã bắt đầu mà chưa ra khỏi luồng.
 
 </LearningBlock>

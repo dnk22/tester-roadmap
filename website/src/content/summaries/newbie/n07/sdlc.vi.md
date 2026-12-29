@@ -23,15 +23,17 @@ version: 1
 
 ## Ví dụ: phí giao hàng trên G07
 
-Khách muốn biết phí trước khi đặt. Nhóm thống nhất: chọn khu A thì hiện **25.000 ₫** trước nút **Đặt đơn**; nếu chưa chọn khu vực, hiện **“Chọn khu vực để xem phí”**, không hiện 0 ₫. Thiết kế đặt dòng phí trước nút và để giỏ hàng lấy phí từ dịch vụ tính phí.
+Khách muốn biết phí giao hàng trước khi bấm **Đặt đơn**. Nhóm thống nhất: chọn khu A thì hiện **25.000 ₫** trước nút **Đặt đơn**; nếu chưa chọn khu vực, hiện **“Chọn khu vực để xem phí”**, không hiện 0 ₫. Thiết kế đặt dòng phí trước nút và để giỏ hàng lấy phí từ dịch vụ tính phí.
 
-Trước khi có bản chạy, người kiểm thử có thể hỏi khách sẽ hiểu 0 ₫ thế nào, xem mẫu màn hình và chuẩn bị hai trạng thái giỏ. Trên bản giả lập G07, người kiểm thử mới thu được ghi nhận sau:
+Trước khi có bản chạy, người kiểm thử có thể hỏi khách sẽ hiểu 0 ₫ thế nào, xem mẫu màn hình và chuẩn bị hai trạng thái giỏ. Khi thử bản giả lập G07, người kiểm thử ghi lại:
 
 - **Điều kiện:** giỏ chưa chọn khu vực trên G07.
 - **Mong đợi:** màn hình hiện “Chọn khu vực để xem phí”.
 - **Quan sát:** màn hình hiện 0 ₫. Điều này lệch yêu cầu, chưa cho biết nguyên nhân.
 
-Giữ ghi nhận G07 cùng điều kiện thử và yêu cầu có hiệu lực lúc thử, kể cả khi nhóm thống nhất một quy tắc khác cho bản sau. Một đề nghị mặc định chọn A cho bản sau chưa làm thay đổi yêu cầu của G07. Thông tin từ vận hành rằng khu C chưa được phục vụ cũng không chứng minh bản cũ có lỗi: C nằm ngoài phạm vi đã thống nhất. Đó là thông tin để nhóm cân nhắc, chưa phải quyết định mở rộng phạm vi.
+Hãy giữ kết quả G07 cùng điều kiện thử và yêu cầu có hiệu lực lúc thử. Đề nghị mặc định chọn khu A cho bản sau không làm thay đổi yêu cầu đã dùng khi thử G07.
+
+Khu C nằm ngoài phạm vi đã thống nhất. Việc khu C chưa được phục vụ là phản hồi để nhóm cân nhắc mở rộng, chưa phải quyết định đổi phạm vi hay bằng chứng bản cũ có lỗi.
 
 ## Tài liệu tham khảo
 
