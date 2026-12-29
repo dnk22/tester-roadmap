@@ -364,3 +364,8 @@ See Scope, authority and runtime, actual RF03–RF07 evidence and RF06/MP record
   "density": {}
 }
 ```
+
+
+## Independent ER-05 audit — corrected frozen record
+
+Separate AR-08 `n07_final_ar08` **ER-05 PASS** on immutable corrected report [3ef6496](https://github.com/dnk22/tester-roadmap/blob/3ef6496a9c2d80376c6226353364b6643f1bb6e3/execution/tasks/active/N07-LEARNING-EXPERIENCE-REFINEMENT.md), tree 9f90be9b8a371602587062c0e4f4c8eb0e423412, blob b96361a3043cee238057212f643035ae8b1b8382, 60,084 UTF-8 B, SHA256 7b278c1a6b639c4e66e792b6a9140bf3be2391708f1fdeb6be33bd2b8f1f588a. Distinct independent audit receipt 6,656 UTF-8 B, SHA256 3c8f8a08f510550a9146764dc541a979bfb7b969f7c65ec36ee61c6543d56dcc. Reviewer confirmed six required headings, corrected current Resume and chronology, scope of PDF observations, four native receipt/artifact checks PASS and 25/25 tamper controls rejected. Earlier frozen record remains immutable; four machine bindings unchanged except PDF observation prose. No material role/workflow deviation. Product review remains separately PASS on exact product 0cca7a7c3d6a99cb9a0cd92d88037415f6f026c0344a446c6a927d1f1ee28d73. This append records reviewer verdict, not a new self-review. Exact final Website/Database CI, ER-06, final artifact and owner acceptance are pending.
