@@ -13,17 +13,22 @@ difficulty: "beginner"
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
-Một phiếu đặt hàng có mã `0072`, nhưng tệp xuất lại ghi `72`. Nếu chỉ nhìn thấy hai con số giống nhau, bạn có thể bỏ qua việc mã dùng để tìm đúng phiếu đã đổi. Chương này giúp bạn đọc dữ liệu theo ý nghĩa của nó, không chỉ theo cách màn hình trình bày.
+Bạn xuất một phiếu đặt hàng có mã `0072`, nhưng khi mở tệp, bạn chỉ thấy `72`. Nếu đang đọc số lượng, hai cách viết có thể chỉ cùng một giá trị. Với mã dùng để tìm phiếu, quy ước ở đây yêu cầu giữ đủ bốn ký tự, nên `72` không còn khớp với mã ban đầu.
 
 <LearningBlock kind="objectives" locale="vi">
 
 - Phân biệt giá trị, kiểu dữ liệu và cách hiển thị.
 - Đọc cùng một mẫu dữ liệu ở JSON, XML và CSV.
 - Giải thích bảng, khóa và quan hệ giữa bản ghi.
-- Đối chiếu dữ liệu trước và sau khi lưu, rồi ghi lại bằng chứng không quy kết nguyên nhân.
+- Đối chiếu dữ liệu trước và sau khi lưu, rồi ghi lại điều bạn thấy, chưa vội đoán nguyên nhân.
 
 </LearningBlock>
 
-Chương nối từ trạng thái ứng dụng ở N03 và dữ liệu đi qua Web/API ở N04. [Bài 1](/learn/newbie/data-fundamentals/data-types-structures/) giúp nhận ra kiểu của từng giá trị trong một bản ghi. [Bài 2](/learn/newbie/data-fundamentals/data-formats/) đọc một mẫu sản phẩm ở ba định dạng. [Bài 3](/learn/newbie/data-fundamentals/database-storage/) chuyển từ một bản ghi sang các bảng có liên hệ. [Bài 4](/learn/newbie/data-fundamentals/application-data-flow/) nối đầu vào, phép tính, lưu và đọc lại để biết nên so sánh gì, ở thời điểm nào.
+Sau khi tìm hiểu cách ứng dụng xử lý thao tác ở N03 và cách dữ liệu đi qua Web/API ở N04, bạn sẽ nhìn kỹ hơn vào chính dữ liệu đó:
 
-Bốn bài dùng dữ liệu giả lập. Bạn không cần viết mã, cài cơ sở dữ liệu hay đăng nhập hệ thống thật. Bài cuối có một lượt thực hành đối chiếu phiếu đặt hàng qua màn hình chi tiết và danh sách.
+- [Bài 1](/learn/newbie/data-fundamentals/data-types-structures/): Bắt đầu từ mã và số lượng trong một phiếu.
+- [Bài 2](/learn/newbie/data-fundamentals/data-formats/): Tìm cùng một thông tin trong ba dạng văn bản.
+- [Bài 3](/learn/newbie/data-fundamentals/database-storage/): Lần từ phiếu đặt hàng sang khách và các dòng sản phẩm liên quan.
+- [Bài 4](/learn/newbie/data-fundamentals/application-data-flow/): Đọc lại một phiếu đã lưu và so sánh thông tin ở hai màn hình.
+
+Bốn bài dùng dữ liệu giả lập. Bạn không cần viết mã, cài cơ sở dữ liệu hay đăng nhập hệ thống thật.

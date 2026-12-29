@@ -40,10 +40,25 @@ Use [Vocabulary lifecycle](README.md) and LANG-03. Glosses are editorial startin
 | Payload | Dữ liệu gửi đi trong yêu cầu đang xét | Nghĩa dùng khi đọc thẻ `Payload` của Network, nếu có; phân biệt với dữ liệu máy chủ trả về trong thẻ `Response`. |
 | Integration | Sự phối hợp giữa các thành phần hoặc hệ thống | Nêu các bên trao đổi gì; không suy ra các bên hoàn tất cùng lúc. |
 | Dependency | Sự phụ thuộc vào dữ liệu hoặc kết quả của phần khác | Nêu điều kiện để bước phụ thuộc có thể đi tiếp; không mặc định mọi bước phải chờ nhau. |
+| Data Type | Kiểu cho biết hệ thống hiểu và xử lý giá trị ra sao | Cách một giá trị hiển thị không tự cho biết kiểu lưu trữ. |
+| String | Chuỗi ký tự | Dùng cho mã hoặc số điện thoại khi cần giữ số 0 đầu hay dấu cộng; không đọc thành số chỉ vì có chữ số. |
+| Integer | Số nguyên | Kiểu số nguyên không quyết định trường có cho nhập số âm hay không. |
+| Boolean | Kiểu có hai giá trị đúng hoặc sai | Phân biệt giá trị `false` với chuỗi `"false"`. |
+| Null | Giá trị biểu thị chưa có hoặc không có thông tin theo quy ước | Phân biệt `null` với trường vắng mặt, chuỗi rỗng, `0` và `false`. |
+| Object | Đối tượng gom các giá trị theo tên trường | Trong mẫu JSON, đọc tên trường để tìm giá trị. |
+| Array | Mảng, danh sách phần tử có thứ tự | Khi cần tìm theo mã, đừng mặc định phần tử vẫn ở vị trí cũ. |
+| Default Value | Giá trị hệ thống dùng khi điều kiện đã định được đáp ứng | Không phải một kiểu dữ liệu; gửi `null` không mặc nhiên kích hoạt mặc định. |
 | Database | Nơi tổ chức và lưu trữ dữ liệu để truy xuất/quản lý | Phân biệt tệp và hệ quản trị theo ngữ cảnh. |
+| DBMS | Phần mềm quản lý cơ sở dữ liệu | Database Management System; hỗ trợ đọc, ghi và áp dụng quy tắc đã khai báo, không phải tập dữ liệu được quản lý. |
+| Primary Key (PK) | Khóa chính nhận diện duy nhất một bản ghi trong bảng | Có thể gồm nhiều cột: tổ hợp phải duy nhất và không cột nào trong khóa được nhận `null`. |
+| Foreign Key (FK) | Khóa ngoại tham chiếu một khóa hợp lệ | Khóa đích thường là khóa chính; khóa ngoại không tự làm giá trị duy nhất hay bắt buộc. |
 | JSON | Định dạng biểu diễn dữ liệu dạng đối tượng, mảng và giá trị | JavaScript Object Notation; không đồng nhất với cơ sở dữ liệu. |
 | XML | Định dạng biểu diễn dữ liệu bằng thẻ đánh dấu | Extensible Markup Language. |
 | CSV | Định dạng văn bản biểu diễn dữ liệu dạng bảng bằng các trường phân cách | Comma-Separated Values; kiểm tra quy ước phân cách thực tế. |
+| CRUD | Bốn nhóm thao tác dữ liệu: tạo, đọc, cập nhật, xóa | Create, Read, Update, Delete; gọi tên mục đích thao tác, không chỉ ra cơ chế xử lý hay lưu. |
+| Cache | Bộ nhớ đệm giữ dữ liệu để dùng tiếp | Hai màn hình chưa khớp không đủ để kết luận do bộ nhớ đệm. |
+| Data Consistency | Tính nhất quán: cùng dữ liệu cho kết quả phù hợp ở các nơi đọc theo quy tắc đã định | Đối chiếu đúng dữ liệu và mốc áp dụng; không mặc định mọi nơi phải khớp ngay. |
+| Data Persistence | Khả năng dữ liệu được lưu và giữ lại để dùng tiếp | Thấy dữ liệu khi tải lại chỉ là bằng chứng ở lần quan sát, không cho biết nơi hoặc cách lưu. |
 | Authentication | Xác minh người dùng hoặc thực thể là ai | Phân biệt Authorization. |
 | Authorization | Xác định thực thể được phép làm gì | Không đồng nhất với đăng nhập. |
 | Session | Phiên tương tác với ứng dụng | Kiểm tra cách quản lý phiên thực tế. |

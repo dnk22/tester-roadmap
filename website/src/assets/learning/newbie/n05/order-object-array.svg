@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420" role="img" aria-labelledby="title desc" xml:lang="vi">
+<title id="title">Cây dữ liệu phiếu 0072</title>
+<desc id="desc">Đối tượng gốc có trường orderCode là chuỗi 0072 và mảng items. Vị trí 1: productCode là chuỗi 0007, quantity là số 0. Vị trí 2: productCode là chuỗi 0008, quantity là số 2.</desc>
+<rect x="1" y="1" width="558" height="418" rx="14" fill="#f6fafb" stroke="#77909c" stroke-width="1"/>
+<path d="M280 76 V96 H115 V116 M280 96 H385 V116" fill="none" stroke="#77909c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="280" cy="96" r="3" fill="#77909c"/>
+<path d="M385 177 V198 H166 V226 M385 198 H416 V226" fill="none" stroke="#39708a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="385" cy="198" r="3" fill="#39708a"/>
+<rect x="165" y="15" width="230" height="61" rx="9" fill="#e8f2f6" stroke="#39708a" stroke-width="1.25"/>
+<text x="178" y="41" fill="#17242c" font-family="system-ui, sans-serif" font-size="21" font-weight="700">Object gốc</text>
+<text x="178" y="63" fill="#344958" font-family="system-ui, sans-serif" font-size="18" font-weight="520">Hai trường trong phiếu</text>
+<rect x="15" y="116" width="200" height="70" rx="9" fill="#ffffff" stroke="#77909c" stroke-width="1.25"/>
+<text x="28" y="141" fill="#17242c" font-family="monospace" font-size="20" font-weight="640">orderCode</text>
+<text x="28" y="165" fill="#17242c" font-family="monospace" font-size="20" font-weight="700">&quot;0072&quot;</text>
+<text x="107" y="165" fill="#344958" font-family="system-ui, sans-serif" font-size="18" font-weight="500">chuỗi</text>
+<rect x="260" y="116" width="250" height="61" rx="9" fill="#e8f2f6" stroke="#39708a" stroke-width="1.25"/>
+<text x="273" y="142" fill="#17242c" font-family="system-ui, sans-serif" font-size="21" font-weight="700">items · Array</text>
+<text x="273" y="164" fill="#344958" font-family="system-ui, sans-serif" font-size="18" font-weight="520">Danh sách có thứ tự</text>
+<rect x="50" y="226" width="232" height="173" rx="9" fill="#ffffff" stroke="#366c60" stroke-width="1.25"/>
+<rect x="51" y="227" width="230" height="42" rx="8" fill="#e8f5ef"/>
+<text x="63" y="254" fill="#17242c" font-family="system-ui, sans-serif" font-size="21" font-weight="720">Vị trí 1 · Object</text>
+<text x="63" y="293" fill="#17242c" font-family="monospace" font-size="20" font-weight="600">productCode</text>
+<text x="63" y="317" fill="#344958" font-family="system-ui, sans-serif" font-size="19" font-weight="510">&quot;0007&quot; · chuỗi</text>
+<text x="63" y="348" fill="#17242c" font-family="monospace" font-size="20" font-weight="600">quantity</text>
+<text x="63" y="372" fill="#344958" font-family="system-ui, sans-serif" font-size="19" font-weight="510">0 · số</text>
+<rect x="300" y="226" width="232" height="173" rx="9" fill="#ffffff" stroke="#366c60" stroke-width="1.25"/>
+<rect x="301" y="227" width="230" height="42" rx="8" fill="#e8f5ef"/>
+<text x="313" y="254" fill="#17242c" font-family="system-ui, sans-serif" font-size="21" font-weight="720">Vị trí 2 · Object</text>
+<text x="313" y="293" fill="#17242c" font-family="monospace" font-size="20" font-weight="600">productCode</text>
+<text x="313" y="317" fill="#344958" font-family="system-ui, sans-serif" font-size="19" font-weight="510">&quot;0008&quot; · chuỗi</text>
+<text x="313" y="348" fill="#17242c" font-family="monospace" font-size="20" font-weight="600">quantity</text>
+<text x="313" y="372" fill="#344958" font-family="system-ui, sans-serif" font-size="19" font-weight="510">2 · số</text>
+</svg>
