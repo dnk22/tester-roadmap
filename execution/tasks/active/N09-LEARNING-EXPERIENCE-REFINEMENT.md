@@ -84,7 +84,7 @@ Independent n09_final_ar08 PRODUCT PASS exact local R2 e8670a79ebf5a95c7f98dcf47
 {
   "unit": "newbie-n09-build-deployment-release:vi",
   "mode": "lesson",
-  "candidate": "00b7506ddde73ee416a064e90eb44bc98eabb7d2",
+  "candidate": "9efb9f9c845ed939fc97d973acea613758174bca",
   "product": "bb8f6f93a187c6e6d3a6f9d53cfcd7c7eb37ea67238bd16ade631d2053f0a874",
   "source": "dcaca2ec1b73bd32867ec7342ecad0efc558fa4fb74f061719817b11e1564680",
   "summary": "2921d298e4e99d19a38d0707343ffad366c65b9114dd905d28a5cdd91308d641",
@@ -145,7 +145,7 @@ Independent n09_final_ar08 PRODUCT PASS exact local R2 e8670a79ebf5a95c7f98dcf47
 {
   "unit": "newbie-n09-software-environments:vi",
   "mode": "lesson",
-  "candidate": "00b7506ddde73ee416a064e90eb44bc98eabb7d2",
+  "candidate": "9efb9f9c845ed939fc97d973acea613758174bca",
   "product": "bb8f6f93a187c6e6d3a6f9d53cfcd7c7eb37ea67238bd16ade631d2053f0a874",
   "source": "2dc5da2a63c2e8d0bbe4decc2f35076aa069b82a7b10681c5f4c810ea4d6429f",
   "summary": "ebfc21b57c6a0a8a1e4725694e4354d5cae35ac6c673913d6ecd1a11d2bdab07",
@@ -206,7 +206,7 @@ Independent n09_final_ar08 PRODUCT PASS exact local R2 e8670a79ebf5a95c7f98dcf47
 {
   "unit": "newbie-n09-source-version-control:vi",
   "mode": "lesson",
-  "candidate": "00b7506ddde73ee416a064e90eb44bc98eabb7d2",
+  "candidate": "9efb9f9c845ed939fc97d973acea613758174bca",
   "product": "bb8f6f93a187c6e6d3a6f9d53cfcd7c7eb37ea67238bd16ade631d2053f0a874",
   "source": "e9c7bd32ec7293d7bf7654a6c5b8f625ddb2b7a07b788ee44961055137167627",
   "summary": "a0352d0eabdadf99467a372b673c8ee33002943afbae2a2f45071360adef4972",
@@ -267,7 +267,7 @@ Independent n09_final_ar08 PRODUCT PASS exact local R2 e8670a79ebf5a95c7f98dcf47
 {
   "unit": "newbie-n09-system-state-observation:vi",
   "mode": "lesson",
-  "candidate": "00b7506ddde73ee416a064e90eb44bc98eabb7d2",
+  "candidate": "9efb9f9c845ed939fc97d973acea613758174bca",
   "product": "bb8f6f93a187c6e6d3a6f9d53cfcd7c7eb37ea67238bd16ade631d2053f0a874",
   "source": "c3a57a2fa2a16f83f8dbac0e565eebf447476212153ee416cfe0e69d3735c253",
   "summary": "523f63018608deda9ebb0d68c930926cabaa11292c281ee3869e626657b599d2",
@@ -340,3 +340,11 @@ Independent n09_final_ar08 PRODUCT PASS exact local R2 e8670a79ebf5a95c7f98dcf47
 ## Independent ER05 audit (actual frozen R1)
 
 Independent distinct n09_er05_ar08 ER05 **PASS** on exactly 57,518 UTF-8 B frozen R1, SHA256 7605bc3e5c5f1579ef4f048396d8cf3ef42c121a37d627511a99696db8920b7a. Independent receipt 9,375 B SHA256 be1d13a57dc3b9274daa16ef9ca44b23af71f8242f65cdf1f6a3ca129fe1b959, actual durable exact readback. Initial frozen report SHA9d8013ee64b3415165e84fd00c24c8f3202f5f0a51f2cccb728739d1f1b05c52 RETRY only on stale actual audit reviewer identity; corrected administrative R1 actual separate reviewer, historical resume/HOLD labels, stage clarification and initial artifact attempt/expiry; four complete machine fences unchanged byte-for-byte, LF-separated SHA083e7383887a453c42142108d7d1d5cf1fc99b8f5579ae1e7bcb4c0a64d0338d. Auditor independently recomputed frozen R1 hash, verified actual six-section ER compliance, exact 13-path product and 136 official archive refs, four actual two-page A4 PDFs and 12 isolated Quiz captures, repo receipt parser and checkReceipt found zero issues for all four fences. This is ER05 review of exact frozen R1, not ER06 or CI result. Mít appended only this independent actual outcome; no modification to reviewed prior bytes or machine fences. Exact final PR CI and independent ER06, then Ready/PO review, are next; no merge/publication.
+
+## Corrected receipt sourceHead binding — metadata only (prior first final CI failure retained)
+
+At 21:15 ICT on 2026-12-29, exact first final head 1b98c5d30b4155e39da910c123cba271fbd88466, [Website CI 52538391632](https://github.com/dnk22/tester-roadmap/actions/runs/52538391632) candidate lane 162549714576 failed at Exact candidate lesson quality gates. Official failed [artifact 18150529494](https://github.com/dnk22/tester-roadmap/actions/runs/52538391632/artifacts/18150529494) (21,022,104 B, 137 unique CRC-clean entries/all136 references independently verified), actual16/16 browser checks and20/20 interaction PASS, no product regression. Exact reviewer diagnosis: the four prior R1 machine receipt candidate values were mistakenly copied by Mít from initial artifact tested merge SHA00b7506ddde73ee416a064e90eb44bc98eabb7d2 instead of authenticated manifest sourceHead9efb9f9c845ed939fc97d973acea613758174bca. Pinned artifact.mjs:863 explicitly compares manifest.sourceHead to receipt.candidate, causing exactly four linked artifact binding rejections; README requires sourceHead, not tested merge. Corrected only those four JSON candidate values above. The original initial reviewed official artifact18148651622, all source/summary/render/product/PDF/reviewer/density fields and product source/identity stay identical. The prior R1 ER05 receipt is retained as historical audit of its exact frozen bytes; current metadata-only R2 record requires new independent ER05 audit and new exact final CI/ER06. No retry of failed SHA or bypass of criteria. No product code/lesson/assessment/engine/Hosted/PROD or merge change.
+
+## Independent ER05 R2 binding audit (actual frozen metadata correction)
+
+Independent n09_er05_ar08 ER05 **PASS** on exact frozen R2 60,457 UTF-8 B, SHA256 379d5331c8119595967e6a921622be345c29c4fa354df2392c0033115833a622; actual durable receipt 7,175 B SHA799b5316bca30a8da0ab918678fc97a48ea98681149de060a73ff9d0b51fb055. Actual whole prior prefix byte-equal except exactly four candidate fields replaced with original authenticated artifact sourceHead9efb9f9c..., plus historical binding diagnosis appended. Exact four corrected literal fences LF-separated18,287 B SHAaa6b4b5ab961f9a40f6290af15ece3261c4183e263c38647279926071777abca. Independent actual canonical verifyEvidenceFiles verified all136 original linked files; checkReceipt=[] before and after; matchesArtifact=false4/4 for old erroneous links, true4/4 for corrected links against actual failed-CI current rendered descriptors. Distinct n09_er06_ar07 independently replayed exact pinned matcher old false→new true. Prior ER05 R1 audit exercised checkReceipt but not subsequent linked matcher; this actual R2 audit closes that gap, preserves the first failed CI as history and does not claim its success. Mít appended only this independent outcome; no frozen prior field change, no product or gate change. New exact final CI and independent ER06 remain mandatory. No merge/publication.
