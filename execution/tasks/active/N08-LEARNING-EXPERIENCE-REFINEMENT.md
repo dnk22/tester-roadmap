@@ -20,7 +20,7 @@ N07 verified exact Ready non-draft #140 handoff and PO directs leaving it unmerg
 | Checkpoint | Input revision | Output revision | Actual result | Evidence | Remaining gate / next action |
 | --- | --- | --- | --- | --- | --- |
 | N08 specification | `dd4abe6190a63cd6b962c8173637c4ee50eee207` | `48ff9e1bf061e3df6e86302b68fbc544fe48acff` | PO-approved integrated docs-only brief; exact PR and postmerge Website CI 7/7 each | #138 and both runs above | Conditional predecessor handoff, exclusive claim |
-| N07 dependency | PO approval 2026-12-29 ICT | v1.0 §6 | N07 canonical APPROVED waiting for N06 R0; no completion claimed | [N07 record](N07-LEARNING-EXPERIENCE-REFINEMENT.md); #134 Draft | N07 final independent acceptance, exact CI, Ready and safe stop or verified INTEGRATED |
+| N07 dependency | PO approval 2026-12-29 ICT | v1.0 §6 | N07 canonical APPROVED waiting for N06 R0; no completion claimed | [N07 record](https://github.com/dnk22/tester-roadmap/blob/48ff9e1bf061e3df6e86302b68fbc544fe48acff/execution/tasks/active/N07-LEARNING-EXPERIENCE-REFINEMENT.md); #134 Draft | N07 final independent acceptance, exact CI, Ready and safe stop or verified INTEGRATED |
 
 
 ## Actual exclusive claim — 2026-12-29 17:06 ICT
