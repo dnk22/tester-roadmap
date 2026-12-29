@@ -9,7 +9,7 @@
 
 ## Resume / next action
 
-Honor N06 R0 → N07 → N08 priority. Finish and verify N07 final independent acceptance/audit, current Ready PR exact CI and safe stop, or integrated terminal record; reconcile no outstanding earlier writer. At first safe existing intake verify fresh dev/policy/pinned scope, no competing claims/branch/PR/workers and applicable findings, atomically claim N08; create independent fresh dev branch; RF-01 then RF-02–07. Do not repeat research or bypass gates. Preserve separate PO review/merge authority.
+N07 verified exact Ready non-draft #140 handoff and PO directs leaving it unmerged; N06 terminal integrated. Claim N08 exclusively from fresh dev on its independent branch, RF-01 actual protected baseline/source and render/PDF/behavior independently, then RF-02–07 only after applicable predecessor gates. Preserve QP/PP, exact approved v1.0 and original source scope. No N07/N09 merge/publication or parallel parent implementation.
 
 ## Checkpoints and verification
 
@@ -17,3 +17,8 @@ Honor N06 R0 → N07 → N08 priority. Finish and verify N07 final independent a
 | --- | --- | --- | --- | --- | --- |
 | N08 specification | `dd4abe6190a63cd6b962c8173637c4ee50eee207` | `48ff9e1bf061e3df6e86302b68fbc544fe48acff` | PO-approved integrated docs-only brief; exact PR and postmerge Website CI 7/7 each | #138 and both runs above | Conditional predecessor handoff, exclusive claim |
 | N07 dependency | PO approval 2026-12-29 ICT | v1.0 §6 | N07 canonical APPROVED waiting for N06 R0; no completion claimed | [N07 record](N07-LEARNING-EXPERIENCE-REFINEMENT.md); #134 Draft | N07 final independent acceptance, exact CI, Ready and safe stop or verified INTEGRATED |
+
+
+## Actual exclusive claim — 2026-12-29 17:06 ICT
+
+PO directs “Ok. Để N07 đó. Tiếp tục với N08 đi.” Fresh origin/dev `734c993065bc8bcda8477c9eecac20bd1aa45575`, pinned N08 v1.0 integrated #138 at 48ff9e1, blob a0c2ad8bbc84ad055614e416fa4ae93ad748783b, exact Website CI PR/postmerge SUCCESS; N08-DEVELOPMENT and N08-DEV-PUBLICATION INTEGRATED. N07 actual [#140](https://github.com/dnk22/tester-roadmap/pull/140) open Ready non-draft, mergeable, head 4bbd5fc3ce032c56b86c33782a031ef27d93ade1, base 734c993065bc8bcda8477c9eecac20bd1aa45575, tested merge cd4c1d4c0b9c6acaf9a1859aa3ba0cbd259fa532, [Website CI 52495877184](https://github.com/dnk22/tester-roadmap/actions/runs/52495877184) 7/7 PASS and [DB CI 52495877100](https://github.com/dnk22/tester-roadmap/actions/runs/52495877100) 4/4 PASS. Independent product/ER05/ER06 final rebind PASS (ER06 independent receipt 4376 B SHA256 e2c58fe15e0a098f0f4b6bb3b1ef9eb3b79f229c97d60f88d3d3ab0ee9392bd9), N07 canonical IN_REVIEW, prior workers stopped; N06 terminal INTEGRATED. Review findings historical P1–P3 PO accepted; shared patrol observations separate QA/CD scope; no applicable material gate preventing admission. No existing N08 branch/open PR observed; no other IN_PROGRESS parent. Mít sole accountable orchestrator and Git/record writer. Standalone branch content/n08-learning-experience-refinement from verified atomic claim commit; never stack #140. Runtime advertises GPT-6.2 Sol Ultra; actual model/effort recorded per assignment, no launch presumed. No new scope, Hosted DB, merge/publication or PROD authority. N09 unchanged APPROVED. RF-01 independent actual baseline/source and protected checks next.
