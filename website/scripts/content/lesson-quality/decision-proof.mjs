@@ -416,21 +416,60 @@ export async function verifyDecision(item, card, fallback, { stem, mobile }) {
       const evidence = active.getByRole("checkbox");
       const requiresChoice = (await choices.count()) > 0;
       const submit = button(active, "confirm");
+      const retryEvidenceSnapshot = () =>
+        active.evaluate((node) => ({
+          marks: Array.from(
+            node.querySelectorAll('input[type="checkbox"]:checked'),
+            (mark) => ({
+              value: mark.value,
+              describedBy: mark.getAttribute("aria-describedby"),
+            }),
+          ),
+          excerpts: Array.from(
+            node.querySelectorAll("[data-inspection-highlight]"),
+            (excerpt) => ({ id: excerpt.id, text: excerpt.textContent }),
+          ),
+        }));
+      let retainedEvidence;
+      const assertRetainedEvidence = async () => {
+        if (retainedEvidence)
+          assert.deepEqual(
+            await retryEvidenceSnapshot(),
+            retainedEvidence,
+            "Retry must retain the same checked marker and literal linked excerpts.",
+          );
+      };
       // Status evidence is optional context, not a submitted status. Its
       // checkboxes can precede the radios in DOM order.
       if (requiresChoice && (await evidence.count()) > 0) {
         const mark = evidence.first();
         await use(mark, mobile);
         assert.equal(await mark.isChecked(), true);
-        assert.ok(await mark.getAttribute("aria-describedby"));
+        const describedBy = await mark.getAttribute("aria-describedby");
+        assert.ok(describedBy);
         assert.equal(
           await active.locator('input[type="radio"]:checked').count(),
           0,
         );
         await noAnswer(active);
+        retainedEvidence = await retryEvidenceSnapshot();
+        assert.deepEqual(retainedEvidence.marks, [
+          { value: await mark.inputValue(), describedBy },
+        ]);
+        assert.deepEqual(
+          retainedEvidence.excerpts.map(({ id }) => id).sort(),
+          describedBy.split(" ").sort(),
+        );
+        assert.ok(retainedEvidence.excerpts.every(({ text }) => text.trim()));
         assert.equal(await submit.getAttribute("aria-disabled"), "true");
         await use(submit, false, "Enter");
         await noAnswer(active);
+        await assertRetainedEvidence();
+        assert.equal(await submit.getAttribute("aria-disabled"), "true");
+        assert.equal(
+          await active.locator('input[type="radio"]:checked').count(),
+          0,
+        );
       }
       const retryControl = requiresChoice ? choices.first() : evidence.first();
       await use(retryControl, mobile);
@@ -438,9 +477,11 @@ export async function verifyDecision(item, card, fallback, { stem, mobile }) {
       if (!requiresChoice)
         assert.ok(await retryControl.getAttribute("aria-describedby"));
       await noAnswer(active);
+      await assertRetainedEvidence();
       assert.equal(await submit.getAttribute("aria-disabled"), "false");
       await use(submit, mobile, "Enter");
       await feedback(active);
+      await assertRetainedEvidence();
       assert.equal(await submit.getAttribute("aria-disabled"), "true");
     }
     if (index < item.stepIds.length - 1) {
