@@ -1,52 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 488" width="380" height="488" role="img" aria-labelledby="title desc">
-  <title id="title">Cây phiếu SHOP-1 và liên kết ngoài cây</title>
-  <desc id="desc">SHOP-1 có hai nhánh F10 Giỏ hàng và F20 Thanh toán. F10 có GI-12; GI-12 có T11 và T12, T11 có T11a. F20 có PAY-20. Ngoài cây, BUG-27 liên quan GI-12 và SB-3 chặn phần thử PAY-20.</desc>
-  <rect x="1" y="1" width="378" height="486" rx="16" fill="#fff" stroke="#d1d5db"/>
-  <g fill="none" stroke="#475569" stroke-width="2.5">
-    <path d="M190 83v12H94v13m96-13h92v13"/>
-    <path d="M94 148v14m188-14v14"/>
-    <path d="M94 202v12H53v13m41-13h42v13m-83 36v14"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="508" viewBox="0 0 360 508" role="img" aria-labelledby="title desc">
+  <title id="title">Cây phiếu SHOP-1 và hai liên kết ngoài cây</title>
+  <desc id="desc">Epic SHOP-1 có hai nhánh: Feature F10 Giỏ hàng và Feature F20 Thanh toán. F10 có Story GI-12; GI-12 có Task T11 ô nhập số lượng và Task T12 dữ liệu giá và tồn kho; T11 có Subtask T11a chỉnh nhãn. F20 có Story PAY-20 thanh toán bằng thẻ. Ngoài cây, BUG-27 liên quan GI-12/AC2, không phải phiếu con của T11. SB-3 chặn riêng phần thử thẻ của PAY-20, không chặn cả SHOP-1.</desc>
+  <style>
+    svg{--sheet:#f8fafc;--outline:#a8b6c7;--node:#fff;--root:#e6edf5;--ink:#1e293b;--line:#4b5f78;--related:#f1f5f9;--blocked:#fbf4f0;--warn:#883717;font-family:Arial,"Liberation Sans",sans-serif}
+    .sheet{fill:var(--sheet);stroke:var(--outline);stroke-width:1.2}
+    .node,.root,.related,.blocked{stroke:var(--line);stroke-width:1.5}
+    .node{fill:var(--node)}.root{fill:var(--root)}.related{fill:var(--related)}.blocked{fill:var(--blocked);stroke:var(--warn)}
+    .tree,.association,.blocker{fill:none;stroke:var(--line);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .association{stroke-dasharray:6 5}.blocker{stroke:var(--warn);stroke-dasharray:8 4 1 4}
+    .end{fill:var(--warn)}
+    text{fill:var(--ink);font-size:19px;text-anchor:middle}
+    .major{font-weight:700;font-size:20px}.label{font-weight:700}.block-label{fill:var(--warn)}
+    @media screen and (prefers-color-scheme:dark){
+      svg{--sheet:#191c22;--outline:#526171;--node:#22262e;--root:#303a48;--ink:#e5e7eb;--line:#aebacc;--related:#22262e;--blocked:#35271f;--warn:#fdba74}
+    }
+    @media print{svg{--sheet:#fff;--outline:#737373;--node:#fff;--root:#f0f0f0;--ink:#171717;--line:#373737;--related:#fff;--blocked:#fff;--warn:#373737}}
+  </style>
+  <rect class="sheet" x="1" y="1" width="358" height="343" rx="13"/>
+  <path class="tree" d="M16 22h21"/>
+  <text class="label" x="49" y="28" style="text-anchor:start">Cha → con (nét liền)</text>
+
+  <g aria-hidden="true" class="tree">
+    <path d="M180 90v8H92v10m88-10h88v10"/>
+    <path d="M92 159v18m176-18v18"/>
+    <path d="M92 228v8H51v10m41-10h41v10"/>
+    <path d="M51 282v17"/>
   </g>
-  <g fill="#f1f5f9" stroke="#64748b" stroke-width="1.5">
-    <rect x="100" y="43" width="180" height="40" rx="8"/>
-    <rect x="16" y="108" width="156" height="40" rx="8"/>
-    <rect x="204" y="108" width="156" height="40" rx="8"/>
-    <rect x="16" y="162" width="156" height="40" rx="8"/>
-    <rect x="204" y="162" width="156" height="40" rx="8"/>
-    <rect x="16" y="227" width="74" height="36" rx="8"/>
-    <rect x="100" y="227" width="72" height="36" rx="8"/>
-    <rect x="16" y="277" width="74" height="36" rx="8"/>
+  <g>
+    <rect class="root" id="box-shop" x="101" y="41" width="158" height="49" rx="7"/>
+    <text class="major" x="180" y="60" data-box="box-shop">SHOP-1 · Epic</text>
+    <text x="180" y="83" data-box="box-shop">Mua hàng</text>
+    <rect class="node" id="box-f10" x="13" y="108" width="158" height="51" rx="7"/>
+    <text class="major" x="92" y="128" data-box="box-f10">F10 · Feature</text>
+    <text x="92" y="152" data-box="box-f10">Giỏ hàng</text>
+    <rect class="node" id="box-f20" x="189" y="108" width="158" height="51" rx="7"/>
+    <text class="major" x="268" y="128" data-box="box-f20">F20 · Feature</text>
+    <text x="268" y="152" data-box="box-f20">Thanh toán</text>
+    <rect class="node" id="box-gi" x="13" y="177" width="158" height="51" rx="7"/>
+    <text class="major" x="92" y="197" data-box="box-gi">GI-12 · Story</text>
+    <text x="92" y="221" data-box="box-gi">Thêm nhiều mã</text>
+    <rect class="node" id="box-pay" x="189" y="177" width="158" height="51" rx="7"/>
+    <text class="major" x="268" y="197" data-box="box-pay">PAY-20 · Story</text>
+    <text x="268" y="221" data-box="box-pay">Trả bằng thẻ</text>
+    <rect class="node" id="box-t11" x="13" y="246" width="76" height="36" rx="7"/>
+    <text class="major" x="51" y="271" data-box="box-t11">T11</text>
+    <rect class="node" id="box-t12" x="95" y="246" width="76" height="36" rx="7"/>
+    <text class="major" x="133" y="271" data-box="box-t12">T12</text>
+    <rect class="node" id="box-t11a" x="13" y="299" width="76" height="32" rx="7"/>
+    <text class="major" x="51" y="322" data-box="box-t11a">T11a</text>
   </g>
-  <g fill="#172554" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">
-    <text x="190" y="28" font-weight="700">Cây cha → con (nét liền)</text>
-    <text x="190" y="69" font-weight="700">SHOP-1 · Mua hàng</text>
-    <text x="94" y="134">F10 · Giỏ hàng</text>
-    <text x="282" y="134">F20 · Thanh toán</text>
-    <text x="94" y="188">GI-12 · Thêm mã</text>
-    <text x="282" y="188">PAY-20 · Dùng thẻ</text>
-    <text x="53" y="251">T11</text>
-    <text x="136" y="251">T12</text>
-    <text x="53" y="301">T11a</text>
-  </g>
-  <path d="M16 329h348" stroke="#cbd5e1" stroke-width="1.5"/>
-  <g fill="#fff7ed" stroke="#9a3412" stroke-width="1.5">
-    <rect x="16" y="367" width="104" height="38" rx="8"/>
-    <rect x="260" y="367" width="100" height="38" rx="8"/>
-    <rect x="16" y="430" width="104" height="38" rx="8"/>
-    <rect x="260" y="430" width="100" height="38" rx="8"/>
-  </g>
-  <g fill="none" stroke="#9a3412" stroke-width="2.5">
-    <path d="M120 391h140" stroke-dasharray="7 5"/>
-    <path d="M120 455h135m-7-5 7 5-7 5" stroke-dasharray="7 5"/>
-    <path d="m248 450 7 5-7 5"/>
-  </g>
-  <g fill="#7c2d12" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">
-    <text x="190" y="353" font-weight="700">Liên kết ngoài cây (nét đứt)</text>
-    <text x="68" y="391">BUG-27</text>
-    <text x="310" y="391">GI-12</text>
-    <text x="190" y="380">liên quan</text>
-    <text x="68" y="455">SB-3</text>
-    <text x="310" y="455">PAY-20</text>
-    <text x="190" y="444">chặn phần thử</text>
-  </g>
+
+  <rect class="sheet" x="1" y="353" width="358" height="154" rx="13"/>
+  <text class="label" x="180" y="381">Liên kết ngoài cây</text>
+  <text x="170" y="406">liên quan đến</text>
+  <path class="association" d="M105 420h123"/>
+  <rect class="related" id="box-bug" x="13" y="403" width="92" height="34" rx="7"/>
+  <text class="major" x="59" y="427" data-box="box-bug">BUG-27</text>
+  <rect class="related" id="box-ac2" x="228" y="403" width="119" height="34" rx="7"/>
+  <text class="major" x="287.5" y="427" data-box="box-ac2">GI-12/AC2</text>
+  <text class="block-label" x="180" y="463">chặn phần thử thẻ</text>
+  <path class="blocker" d="M82 478h166"/>
+  <path class="end" d="M248 472l10 6-10 6z"/>
+  <rect class="blocked" id="box-sb" x="13" y="461" width="69" height="34" rx="7"/>
+  <text class="major block-label" x="47.5" y="485" data-box="box-sb">SB-3</text>
+  <rect class="blocked" id="box-pay-target" x="258" y="461" width="89" height="34" rx="7"/>
+  <text class="major block-label" x="302.5" y="485" data-box="box-pay-target">PAY-20</text>
 </svg>

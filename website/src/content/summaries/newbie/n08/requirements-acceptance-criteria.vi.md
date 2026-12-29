@@ -8,27 +8,48 @@ locale: "vi"
 version: 1
 ---
 
-## Từ nhu cầu đến điều có thể đối chiếu
+## Từ mục tiêu đến hành vi cần kiểm tra
 
-Mục tiêu: mua nhiều mã trong một đơn. Chức năng: thêm từng mã. Quy tắc: không vượt tồn. Chất lượng: ví dụ hiện tổng mới trong 2 giây từ lúc tăng lượng, giỏ 20 dòng, mạng/tải T1. Ràng buộc: dùng dịch vụ tồn kho đã chọn. Story nêu ai cần gì, vì sao; không thay các yêu cầu khác.
+Cửa hàng muốn khách mua nhiều sản phẩm trong một đơn. Mục tiêu này dẫn tới yêu cầu chức năng: cho khách thêm từng mã vào cùng một giỏ. **Business Rule** (quy tắc nghiệp vụ cần tuân theo) giới hạn số lượng mỗi mã ở mức tồn áp dụng, chưa quy định câu thông báo.
 
-## GI-12/R1 và ba tiêu chí chấp nhận (AC)
+- **Yêu cầu chất lượng:** tại môi trường thử đã chỉ định, với giỏ 20 dòng, cả mạng và tải đều theo cấu hình T1, tổng mới phải hiện trong 2 giây kể từ lúc tăng số lượng. Mốc này không phải ngưỡng chung.
+- **Ràng buộc giải pháp:** tích hợp với dịch vụ tồn kho do cửa hàng chọn. Cả giới hạn tích hợp và yêu cầu 2 giây đều ghi riêng, không tự trở thành tiêu chí chấp nhận của GI-12.
 
-Giỏ rỗng; A 40.000 ₫, tồn 3; B 25.000 ₫, tồn 5. Tổng chưa gồm ưu đãi, phí và thuế.
+## GI-12/R1: Thêm nhiều sản phẩm vào giỏ hàng
 
-| Điều kiện và thao tác             | Kết quả theo R1                               |
-| --------------------------------- | --------------------------------------------- |
-| AC1: thêm 1 A rồi 1 B             | Hai dòng, mỗi dòng 1, tổng 65.000 ₫.          |
-| AC2: từ AC1, thêm 1 A             | Vẫn hai dòng, A = 2 và B = 1, tổng 105.000 ₫. |
-| AC3: A đang 3 với tồn 3, thêm 1 A | Từ chối, giữ lượng và tổng trước đó.          |
+**User Story** (cách mô tả ai cần gì và vì sao): người mua muốn thêm nhiều sản phẩm vào cùng giỏ để mua chung một đơn. Không phải yêu cầu nào cũng cần viết thành User Story.
 
-**Thiết kế UI** mô tả màn hình và tương tác; **việc triển khai** nêu phần cần xây. **AC** nêu điều kiện chấp nhận. **Test case** ghi điều kiện, dữ liệu, thao tác và kết quả mong đợi; một AC có thể cần nhiều ca.
+Giỏ ban đầu rỗng. A giá 40.000 ₫, tồn 3; B giá 25.000 ₫, tồn 5. Giá và tồn cố định trong ví dụ. Tổng chỉ tính tiền hàng, chưa gồm voucher, phí và thuế. Thêm lại một mã thì tăng lượng trên dòng có sẵn. R1 không nói cách xử lý tồn thay đổi đồng thời hay cách giữ hàng.
 
-**DoD** là chuẩn chất lượng chung của Increment (phần tăng thêm) trong Scrum; đạt AC chưa chứng minh đạt DoD hay đã phát hành. **Quan sát B14:** A lên 2 nhưng tổng là 65.000 ₫, thay vì 105.000 ₫ theo AC2. Đây là kết quả thực tế, không phải yêu cầu; nguyên nhân chưa biết.
+**Acceptance Criteria** (AC, các điều kiện để chấp nhận yêu cầu) cho biết kết quả cần thấy:
 
-## Nhìn ra chỗ còn thiếu
+- **AC1:** từ giỏ rỗng, thêm 1 A rồi 1 B. Hai dòng A = 1, B = 1; tổng 65.000 ₫ (40.000 + 25.000).
+- **AC2:** từ kết quả AC1, thêm 1 A. Vẫn hai dòng A = 2, B = 1; tổng 105.000 ₫ (2 × 40.000 + 25.000).
+- **AC3:** A đã là 3, tồn áp dụng 3; thử thêm 1 A. Hệ thống từ chối, giữ nguyên lượng A và tổng trước thao tác. R1 không quy định câu chữ thông báo.
 
-“Hợp lý” là gộp hay tạo dòng? “Nhanh” bao lâu, trong điều kiện nào? Nếu quy tắc cho hủy trước hẹn ít nhất 24 giờ, với hẹn 10:00 thứ Ba thì 10:00 thứ Hai được, 10:01 không (cùng múi giờ). Thiếu quy tắc voucher hoặc có mâu thuẫn: ghi nguồn và hỏi người có quyền chốt.
+### Các thông tin đi cùng AC
+
+Mẫu giao diện đặt tổng dưới danh sách; nhiệm vụ triển khai có thể ghi cách dùng dịch vụ tồn kho. **Test Case** (ca kiểm thử) ghi điều kiện, dữ liệu, thao tác và **Expected Result** (kết quả mong đợi theo quy tắc). Một AC có thể cần nhiều ca.
+
+**Definition of Done** (DoD, chuẩn chất lượng để phần tăng thêm của sản phẩm được coi là hoàn thành trong Scrum) có thể yêu cầu đã tích hợp thay đổi và qua kiểm tra hồi quy. Đạt các AC không chứng minh đạt DoD, thử đủ mọi ca hay phát hành.
+
+## Đọc kết quả và giới hạn kết luận
+
+**Actual Result** (kết quả thực tế) là điều bạn ghi khi thử. Ví dụ, sau khi thêm hai mã như AC1, màn hình hiện hai dòng A = 1, B = 1 và tổng 65.000 ₫. Kết quả khớp AC1, nhưng không thay cho các ca khác.
+
+**Ca minh họa riêng cho AC3:** giỏ chỉ có một dòng A = 3, tồn áp dụng 3, tổng 120.000 ₫ (3 × 40.000). Thử thêm 1 A, hệ thống từ chối và giữ nguyên lượng, tổng; khớp AC3. R1 không quy định câu thông báo.
+
+**Tự đối chiếu B14:** ở bản thử giả lập, từ giỏ A = 1, B = 1, bạn thêm 1 A. Màn hình hiện hai dòng A = 2, B = 1 và tổng tiền hàng 65.000 ₫. So từng phần với AC2: màn hình khớp điều nào, không khớp điều nào? Việc nhận ra chênh lệch, nếu có, không đồng nghĩa với biết nguyên nhân.
+
+**Voucher:** loại voucher khỏi tổng tiền hàng không cho biết có được dùng chung với ưu đãi khác hay không. Nhờ **Business Analyst** (BA, người phân tích nghiệp vụ) tìm chính sách; người có quyền mới chốt quy tắc. Chưa tự đặt kỳ vọng hay ghi lỗi.
+
+## Đặt câu hỏi khi tài liệu còn thiếu
+
+Với “luôn cho thêm”, hỏi về giới hạn tồn. Với “tính đúng tổng”, ghi giá, lượng và khoản loại trừ. Với “cập nhật nhanh”, ghi thời gian, mốc bắt đầu và kết thúc, môi trường, số dòng, mạng và tải.
+
+Nếu cùng nói về thêm một mã đã có mà một tài liệu yêu cầu tăng lượng trên dòng cũ, tài liệu kia yêu cầu mỗi lần thêm tạo một dòng mới, ghi lại tên và phiên bản của cả hai nguồn. Nhờ BA đối chiếu và hỏi người được quyền chốt quy tắc nào áp dụng trước khi dùng làm kỳ vọng.
+
+“Được hủy trước giờ hẹn” cần nói rõ phải còn bao lâu, có tính đúng mốc không. Giả sử quy tắc là “còn ít nhất 24 giờ”, hẹn 10:00 thứ Ba, cùng múi giờ: hủy lúc 10:00 thứ Hai (còn đúng 24 giờ) thì được; 10:01 (còn 23 giờ 59 phút) thì không. Chỉ dùng mốc này làm kỳ vọng khi đã chốt quy tắc.
 
 ## Tài liệu tham khảo
 

@@ -96,12 +96,20 @@ Use [Vocabulary lifecycle](README.md) and LANG-03. Glosses are editorial startin
 | BA (Business Analyst) | Người phân tích nghiệp vụ và nhu cầu | Không gọi mọi business representative là BA. |
 | PO (Product Owner) | Người đảm nhiệm trách nhiệm về giá trị sản phẩm trong ngữ cảnh vai trò này | Không đánh đồng với PM. |
 | PM (Project Manager) | Người quản lý dự án | Abbreviation có thể khác trong ngữ cảnh, xác minh khi dùng. |
+| Product Manager | Người tìm hiểu nhu cầu và định hướng sản phẩm | Chữ PM có thể chỉ Product Manager hoặc Project Manager; không đồng nhất với Product Owner. |
 | Developer | Người phát triển phần mềm | Trong câu thường dùng tiếng Việt tự nhiên. |
 | Tester | Người kiểm thử | Trong câu thường dùng tiếng Việt tự nhiên. |
 | DevOps | Cách tiếp cận cộng tác và cải tiến giữa phát triển, vận hành | Không chỉ là một chức danh. |
 | User Story | Mô tả nhu cầu người dùng và giá trị họ muốn nhận | Không đồng nhất với toàn bộ đặc tả. |
 | Acceptance Criteria | Điều kiện cần đáp ứng để chấp nhận công việc | Có thể là căn cứ cho kiểm thử; không tự đồng nhất với Test Case. |
 | Requirements | Các nhu cầu, điều kiện hoặc khả năng hệ thống cần đáp ứng | Giữ chính xác phạm vi/ngữ cảnh. |
+| Business Rule | Quy tắc nghiệp vụ cần tuân theo | Có thể giới hạn hành vi; không tự quy định mọi chi tiết triển khai hoặc câu chữ thông báo. |
+| Work Item | Mục công việc được ghi lại để theo dõi | Có thể là việc cần làm, nhu cầu hoặc vấn đề; không mặc định mọi mục là Bug. Xem [Severity và Priority](core-testing.md) khi đánh giá vấn đề. |
+| Ticket / Issue | Phiếu theo dõi công việc (tên gọi tùy công cụ) | Trong ngữ cảnh Work Item, không mặc định là lỗi. |
+| Backlog | Danh sách các việc có thể cần làm, được sắp theo cách của nhóm | Không đồng nhất với việc đã chọn; không mặc định là Product Backlog hoặc Sprint Backlog của Scrum. |
+| Reporter | Người ghi nhận vấn đề hoặc đưa việc vào hệ thống theo dõi | Có thể là cùng người với Assignee. |
+| Assignee | Người hoặc đầu mối được giao phụ trách một mục công việc | Phân công không chỉ ra nguyên nhân gây lỗi. |
+| Blocker | Vướng mắc khiến phần việc dự định hiện chưa thể tiếp tục | Nêu đúng phần bị chặn và điều kiện còn thiếu; quan hệ Dependency vẫn còn khi điều kiện đã được đáp ứng và không còn chặn bước đó. |
 | DEV | Môi trường phát triển | Tên và chức năng tùy dự án. |
 | TEST | Môi trường kiểm thử | Tên và chức năng tùy dự án. |
 | UAT | Kiểm thử chấp nhận của người dùng; có thể chỉ môi trường phục vụ hoạt động này | Không đồng nhất hoạt động với môi trường. |
